@@ -69,6 +69,10 @@
     <string name="setting_show_timestamps">显示时间戳</string>
     <string name="setting_timestamp_format">时间格式 (Java)</string>
     <string name="setting_hide_motd">连接时隐藏 MOTD</string>
+    <string name="setting_read_messages_aloud">使用屏幕阅读器朗读消息</string>
+    <string name="setting_read_events_aloud">同时朗读加入、离开、昵称变更等事件</string>
+    <string name="section_accessibility">无障碍</string>
+    <string name="settings_cat_accessibility_desc">使用屏幕阅读器朗读新消息</string>
     <string name="setting_channel_events">频道事件</string>
     <string name="setting_events_all_shown">已全部显示</string>
     <string name="setting_events_all_hidden">已全部隐藏</string>

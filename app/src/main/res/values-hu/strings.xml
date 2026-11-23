@@ -69,6 +69,10 @@
     <string name="setting_show_timestamps">Időbélyegek megjelenítése</string>
     <string name="setting_timestamp_format">Időbélyeg formátum (Java)</string>
     <string name="setting_hide_motd">MOTD elrejtése kapcsolódáskor</string>
+    <string name="setting_read_messages_aloud">Üzenetek felolvasása képernyőolvasóval</string>
+    <string name="setting_read_events_aloud">Belépések, kilépések, névváltások és más események felolvasása is</string>
+    <string name="section_accessibility">Akadálymentesítés</string>
+    <string name="settings_cat_accessibility_desc">Képernyőolvasó beszéd az új üzenetekhez</string>
     <string name="setting_channel_events">Csatornaesemények</string>
     <string name="setting_events_all_shown">Mind látható</string>
     <string name="setting_events_all_hidden">Mind rejtett</string>

@@ -69,6 +69,10 @@
     <string name="setting_show_timestamps">Zeitstempel anzeigen</string>
     <string name="setting_timestamp_format">Zeitstempelformat (Java)</string>
     <string name="setting_hide_motd">MOTD beim Verbinden ausblenden</string>
+    <string name="setting_read_messages_aloud">Nachrichten mit dem Screenreader vorlesen</string>
+    <string name="setting_read_events_aloud">Auch Beitritte, Austritte, Nickwechsel und andere Ereignisse vorlesen</string>
+    <string name="section_accessibility">Barrierefreiheit</string>
+    <string name="settings_cat_accessibility_desc">Screenreader-Sprachausgabe für neue Nachrichten</string>
     <string name="setting_channel_events">Kanalereignisse</string>
     <string name="setting_events_all_shown">Alle sichtbar</string>
     <string name="setting_events_all_hidden">Alle ausgeblendet</string>

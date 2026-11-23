@@ -212,6 +212,12 @@ val SETTINGS_SEARCH_INDEX: List<SettingsSearchEntry> = listOf(
     SettingsSearchEntry(R.string.vibration_intensity, SettingsCategory.NOTIFICATIONS,
         keywords = "vibrate haptic strength"),
 
+    // Accessibility
+    SettingsSearchEntry(R.string.setting_read_messages_aloud, SettingsCategory.ACCESSIBILITY,
+        keywords = "accessibility screen reader talkback speech speak announce read aloud"),
+    SettingsSearchEntry(R.string.setting_read_events_aloud, SettingsCategory.ACCESSIBILITY,
+        keywords = "accessibility screen reader talkback speech join part quit nick events"),
+
     // Logging
     SettingsSearchEntry(R.string.setting_enable_logging, SettingsCategory.LOGGING,
         keywords = "log history file"),

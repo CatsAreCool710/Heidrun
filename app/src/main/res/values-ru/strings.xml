@@ -69,6 +69,10 @@
     <string name="setting_show_timestamps">Показывать метки времени</string>
     <string name="setting_timestamp_format">Формат времени (Java)</string>
     <string name="setting_hide_motd">Скрывать MOTD при подключении</string>
+    <string name="setting_read_messages_aloud">Читать сообщения вслух программой чтения с экрана</string>
+    <string name="setting_read_events_aloud">Также читать входы, выходы, смены ника и другие события</string>
+    <string name="section_accessibility">Специальные возможности</string>
+    <string name="settings_cat_accessibility_desc">Озвучивание новых сообщений программой чтения с экрана</string>
     <string name="setting_channel_events">События канала</string>
     <string name="setting_events_all_shown">Все показаны</string>
     <string name="setting_events_all_hidden">Все скрыты</string>

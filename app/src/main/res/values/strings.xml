@@ -69,6 +69,10 @@
     <string name="setting_show_timestamps">Show timestamps</string>
     <string name="setting_timestamp_format">Timestamp format (Java)</string>
     <string name="setting_hide_motd">Hide MOTD on connect</string>
+    <string name="setting_read_messages_aloud">Read messages aloud using screen reader</string>
+    <string name="setting_read_events_aloud">Also read joins, parts, nick changes and other events</string>
+    <string name="section_accessibility">Accessibility</string>
+    <string name="settings_cat_accessibility_desc">Screen reader speech for new messages</string>
     <string name="setting_channel_events">Channel events</string>
     <string name="setting_events_all_shown">All shown</string>
     <string name="setting_events_all_hidden">All hidden</string>

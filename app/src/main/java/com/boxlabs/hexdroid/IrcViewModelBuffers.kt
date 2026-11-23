@@ -18,6 +18,9 @@
 
 package com.boxlabs.hexdroid
 
+import android.content.Context
+import android.view.accessibility.AccessibilityEvent
+import android.view.accessibility.AccessibilityManager
 import androidx.lifecycle.viewModelScope
 import com.boxlabs.hexdroid.IrcViewModel.Companion.DEFERRED_REPLAY_TIMEOUT_MS
 import com.boxlabs.hexdroid.IrcViewModel.Companion.LOG_REORDER_WINDOW_MS
@@ -1301,6 +1304,17 @@ internal fun IrcViewModel.append(
         && st.screen == AppScreen.CHAT
         && AppVisibility.isForeground) || bufferKey in bubblesShowing
     if (isActivelyVisible && !isHistory && from != null && !isFromMe) sendReadReceipt(bufferKey)
+    // Read aloud: live lines from others in the buffer in view, and event lines when asked for.
+    if (isActivelyVisible && st.settings.readMessagesAloud && !isHistory && !staleLive && !isFromMe &&
+        (from != null || st.settings.readEventsAloud)) {
+        val cleanText = stripIrcFormatting(text)
+        val spoken = when {
+            from == null -> cleanText.trimStart('*', ' ')
+            isAction -> "$from $cleanText"
+            else -> "$from: $cleanText"
+        }
+        announceForScreenReader(spoken)
+    }
     if (effectiveHighlight && !isPrivate && !isLocal && !isFromMe && from != null &&
         splitKey(bufferKey).let { (n, b) -> isChannelOnNet(n, b) }) {
         recordMention(bufferKey, from, text, ts, msgId, seen = isActivelyVisible || isHistory)
@@ -1363,6 +1377,23 @@ internal fun IrcViewModel.append(
             }
         }
     }
+}
+
+/**
+ * Has the screen reader say [text], as an accessibility announcement. Announcements are read in
+ * order, where a live region drops the updates still waiting to be read when a newer one comes,
+ * which in a busy channel loses lines. Does nothing while no accessibility service is on.
+ */
+@Suppress("DEPRECATION") // TYPE_ANNOUNCEMENT and obtain(): deprecated, still read by TalkBack.
+private fun IrcViewModel.announceForScreenReader(text: String) {
+    if (text.isBlank()) return
+    val manager = appContext.getSystemService(Context.ACCESSIBILITY_SERVICE) as? AccessibilityManager ?: return
+    if (!manager.isEnabled) return
+    val event = AccessibilityEvent.obtain(AccessibilityEvent.TYPE_ANNOUNCEMENT)
+    event.text.add(text)
+    event.className = IrcViewModel::class.java.name
+    event.packageName = appContext.packageName
+    runCatching { manager.sendAccessibilityEvent(event) }
 }
 
 /**

@@ -249,6 +249,10 @@ data class UiSettings(
     val nicklistFontOffset: Int = 0,
     val showTopicBar: Boolean = true,
     val hideMotdOnConnect: Boolean = false,
+    /** The screen reader reads new messages in the open buffer aloud, as announcements. */
+    val readMessagesAloud: Boolean = false,
+    /** With [readMessagesAloud], joins, parts, nick changes and other event lines are read too. */
+    val readEventsAloud: Boolean = false,
     /** Channel events left out of chat. Your own nick changes and kicks always show. */
     val hideJoins: Boolean = false,
     val hideParts: Boolean = false,

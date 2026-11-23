@@ -69,6 +69,10 @@
     <string name="setting_show_timestamps">Tijdstempels tonen</string>
     <string name="setting_timestamp_format">Tijdstempelopmaak (Java)</string>
     <string name="setting_hide_motd">MOTD verbergen bij verbinding</string>
+    <string name="setting_read_messages_aloud">Berichten voorlezen met de schermlezer</string>
+    <string name="setting_read_events_aloud">Ook joins, parts, nickwijzigingen en andere gebeurtenissen voorlezen</string>
+    <string name="section_accessibility">Toegankelijkheid</string>
+    <string name="settings_cat_accessibility_desc">Spraak van de schermlezer voor nieuwe berichten</string>
     <string name="setting_channel_events">Kanaalgebeurtenissen</string>
     <string name="setting_events_all_shown">Alle zichtbaar</string>
     <string name="setting_events_all_hidden">Alle verborgen</string>

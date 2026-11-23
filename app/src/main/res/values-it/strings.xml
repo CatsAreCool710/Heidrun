@@ -69,6 +69,10 @@
     <string name="setting_show_timestamps">Mostra orari</string>
     <string name="setting_timestamp_format">Formato ora (Java)</string>
     <string name="setting_hide_motd">Nascondi MOTD alla connessione</string>
+    <string name="setting_read_messages_aloud">Leggi i messaggi ad alta voce con lo screen reader</string>
+    <string name="setting_read_events_aloud">Leggi anche ingressi, uscite, cambi di nick e altri eventi</string>
+    <string name="section_accessibility">Accessibilità</string>
+    <string name="settings_cat_accessibility_desc">Sintesi vocale dello screen reader per i nuovi messaggi</string>
     <string name="setting_channel_events">Eventi del canale</string>
     <string name="setting_events_all_shown">Tutti visibili</string>
     <string name="setting_events_all_hidden">Tutti nascosti</string>

@@ -69,6 +69,10 @@
     <string name="setting_show_timestamps">إظهار الطوابع الزمنية</string>
     <string name="setting_timestamp_format">تنسيق الوقت (Java)</string>
     <string name="setting_hide_motd">إخفاء MOTD عند الاتصال</string>
+    <string name="setting_read_messages_aloud">قراءة الرسائل بصوت عالٍ باستخدام قارئ الشاشة</string>
+    <string name="setting_read_events_aloud">قراءة الانضمام والمغادرة وتغيير الأسماء والأحداث الأخرى أيضًا</string>
+    <string name="section_accessibility">إمكانية الوصول</string>
+    <string name="settings_cat_accessibility_desc">نطق قارئ الشاشة للرسائل الجديدة</string>
     <string name="setting_channel_events">أحداث القناة</string>
     <string name="setting_events_all_shown">كلها ظاهرة</string>
     <string name="setting_events_all_hidden">كلها مخفية</string>

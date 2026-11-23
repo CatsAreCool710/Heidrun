@@ -69,6 +69,10 @@
     <string name="setting_show_timestamps">타임스탬프 표시</string>
     <string name="setting_timestamp_format">타임스탬프 형식 (Java)</string>
     <string name="setting_hide_motd">연결 시 MOTD 숨기기</string>
+    <string name="setting_read_messages_aloud">스크린 리더로 메시지 읽어 주기</string>
+    <string name="setting_read_events_aloud">입장, 퇴장, 닉네임 변경 등 이벤트도 읽어 주기</string>
+    <string name="section_accessibility">접근성</string>
+    <string name="settings_cat_accessibility_desc">새 메시지를 스크린 리더로 읽기</string>
     <string name="setting_channel_events">채널 이벤트</string>
     <string name="setting_events_all_shown">모두 표시됨</string>
     <string name="setting_events_all_hidden">모두 숨겨짐</string>

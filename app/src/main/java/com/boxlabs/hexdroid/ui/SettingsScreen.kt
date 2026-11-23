@@ -143,6 +143,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.automirrored.filled.Article
 import androidx.compose.material.icons.automirrored.filled.Chat
+import androidx.compose.material.icons.filled.Accessibility
 import androidx.compose.material.icons.filled.AlternateEmail
 import androidx.compose.material.icons.filled.Backup
 import androidx.compose.material.icons.filled.Dns
@@ -352,6 +353,7 @@ enum class SettingsCategory(
     HIGHLIGHTS(R.string.section_highlights, R.string.settings_cat_highlights_desc, Icons.Filled.AlternateEmail),
     IRC(R.string.section_irc, R.string.settings_cat_irc_desc, Icons.Filled.Dns),
     NOTIFICATIONS(R.string.section_notifications, R.string.settings_cat_notifications_desc, Icons.Filled.Notifications),
+    ACCESSIBILITY(R.string.section_accessibility, R.string.settings_cat_accessibility_desc, Icons.Filled.Accessibility),
     LOGGING(R.string.section_logging, R.string.settings_cat_logging_desc, Icons.AutoMirrored.Filled.Article),
     PRIVACY(R.string.section_privacy, R.string.settings_cat_privacy_desc, Icons.Filled.Lock),
     HISTORY(R.string.section_ircv3_history, R.string.settings_cat_history_desc, Icons.Filled.History),
@@ -1682,6 +1684,16 @@ fun SettingsScreen(
                         onUpdate { copy(vibrateIntensity = picked) }
                     }
                 }
+            }
+
+            }
+
+            if (onePage || current == SettingsCategory.ACCESSIBILITY) {
+            if (onePage) item(key = "hdr_ACCESSIBILITY") { OnePageHeader(SettingsCategory.ACCESSIBILITY) }
+
+            item { SettingToggle(stringResource(R.string.setting_read_messages_aloud), s.readMessagesAloud) { onUpdate { copy(readMessagesAloud = !readMessagesAloud) } } }
+            if (s.readMessagesAloud) {
+                item { SettingToggle(stringResource(R.string.setting_read_events_aloud), s.readEventsAloud) { onUpdate { copy(readEventsAloud = !readEventsAloud) } } }
             }
 
             }

@@ -69,6 +69,10 @@
     <string name="setting_show_timestamps">Zaman damgalarını göster</string>
     <string name="setting_timestamp_format">Zaman biçimi (Java)</string>
     <string name="setting_hide_motd">Bağlantıda MOTD\'yi gizle</string>
+    <string name="setting_read_messages_aloud">Mesajları ekran okuyucuyla sesli oku</string>
+    <string name="setting_read_events_aloud">Katılma, ayrılma, takma ad değişikliği ve diğer olayları da oku</string>
+    <string name="section_accessibility">Erişilebilirlik</string>
+    <string name="settings_cat_accessibility_desc">Yeni mesajlar için ekran okuyucu konuşması</string>
     <string name="setting_channel_events">Kanal olayları</string>
     <string name="setting_events_all_shown">Tümü görünür</string>
     <string name="setting_events_all_hidden">Tümü gizli</string>

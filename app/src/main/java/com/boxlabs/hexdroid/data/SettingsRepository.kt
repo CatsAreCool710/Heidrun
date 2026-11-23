@@ -346,6 +346,8 @@ class SettingsRepository(private val ctx: Context) {
                 showTopicBar = o.optBoolean("showTopicBar", true),
                 hideTopicOnEntry = o.optBoolean("hideTopicOnEntry", false),
                 hideMotdOnConnect = o.optBoolean("hideMotdOnConnect", false),
+                readMessagesAloud = o.optBoolean("readMessagesAloud", false),
+                readEventsAloud = o.optBoolean("readEventsAloud", false),
                 defaultShowNickList = o.optBoolean("defaultShowNickList", true),
                 defaultShowBufferList = o.optBoolean("defaultShowBufferList", true),
 
@@ -485,6 +487,8 @@ class SettingsRepository(private val ctx: Context) {
         o.put("showTopicBar", s.showTopicBar)
         o.put("hideTopicOnEntry", s.hideTopicOnEntry)
         o.put("hideMotdOnConnect", s.hideMotdOnConnect)
+        o.put("readMessagesAloud", s.readMessagesAloud)
+        o.put("readEventsAloud", s.readEventsAloud)
         o.put("defaultShowNickList", s.defaultShowNickList)
         o.put("defaultShowBufferList", s.defaultShowBufferList)
 

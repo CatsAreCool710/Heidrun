@@ -73,6 +73,16 @@
     <string name="setting_read_events_aloud">Leggi anche ingressi, uscite, cambi di nick e altri eventi</string>
     <string name="section_accessibility">Accessibilità</string>
     <string name="settings_cat_accessibility_desc">Sintesi vocale dello screen reader per i nuovi messaggi</string>
+    <string name="setting_read_own_messages_aloud">Leggi anche i tuoi messaggi e azioni</string>
+    <string name="setting_speech_order">Ordine di lettura</string>
+    <string name="speech_order_nick_first">Nick, poi messaggio</string>
+    <string name="speech_order_message_first">Messaggio, poi nick</string>
+    <string name="setting_speech_time">Leggi l\'ora</string>
+    <string name="speech_time_off">Disattivato</string>
+    <string name="speech_time_before">Prima del messaggio</string>
+    <string name="speech_time_after">Dopo il messaggio</string>
+    <string name="setting_speech_template">Formato personalizzato (avanzato)</string>
+    <string name="setting_speech_template_desc">Lascia vuoto per usare le scelte sopra. {time}, {nick} e {message} vengono sostituiti. Azioni ed eventi seguono le scelte sopra.</string>
     <string name="setting_channel_events">Eventi del canale</string>
     <string name="setting_events_all_shown">Tutti visibili</string>
     <string name="setting_events_all_hidden">Tutti nascosti</string>

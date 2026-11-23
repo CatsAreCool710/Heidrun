@@ -1,0 +1,57 @@
+/*
+* HexDroidIRC - An IRC Client for Android
+* Copyright (C) 2026 boxlabs
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*
+* You should have received a copy of the GNU General Public License
+* along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+package com.boxlabs.hexdroid
+
+private val SPEECH_PLACEHOLDER = Regex("""\{(time|nick|message)\}""")
+
+/**
+ * The line the screen reader reads aloud for a chat line. [from] is null for an event line,
+ * [text] has its IRC formatting stripped already, and [time] is formatted the way the chat
+ * shows it. A non-blank [template] lays out messages from people, filling {time}, {nick} and
+ * {message} in one pass so a message that contains them is read as written. Actions and event
+ * lines always follow [order] and [timePlace].
+ */
+internal fun spokenLine(
+    from: String?,
+    text: String,
+    isAction: Boolean,
+    time: String,
+    order: SpeechOrder,
+    timePlace: SpeechTime,
+    template: String,
+): String {
+    val body = when {
+        from == null -> text.trimStart('*', ' ')
+        isAction -> "$from $text"
+        template.isNotBlank() -> return SPEECH_PLACEHOLDER.replace(template) { match ->
+            when (match.groupValues[1]) {
+                "time" -> time
+                "nick" -> from
+                else -> text
+            }
+        }.trim()
+        order == SpeechOrder.MESSAGE_FIRST -> "$text, $from"
+        else -> "$from: $text"
+    }
+    return when (timePlace) {
+        SpeechTime.OFF -> body
+        SpeechTime.BEFORE -> "$time, $body"
+        SpeechTime.AFTER -> "$body, $time"
+    }
+}

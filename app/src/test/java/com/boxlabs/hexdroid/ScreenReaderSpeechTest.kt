@@ -1,0 +1,61 @@
+/*
+* HexDroidIRC - An IRC Client for Android
+* Copyright (C) 2026 boxlabs
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*
+* You should have received a copy of the GNU General Public License
+* along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+package com.boxlabs.hexdroid
+
+import org.junit.Assert.assertEquals
+import org.junit.Test
+
+class ScreenReaderSpeechTest {
+
+    private fun line(
+        from: String?,
+        text: String,
+        isAction: Boolean = false,
+        order: SpeechOrder = SpeechOrder.NICK_FIRST,
+        timePlace: SpeechTime = SpeechTime.OFF,
+        template: String = "",
+    ) = spokenLine(from, text, isAction, "14:05:12", order, timePlace, template)
+
+    @Test
+    fun messagesFollowTheOrder() {
+        assertEquals("alice: hi", line("alice", "hi"))
+        assertEquals("hi, alice", line("alice", "hi", order = SpeechOrder.MESSAGE_FIRST))
+    }
+
+    @Test
+    fun timeGoesBeforeOrAfter() {
+        assertEquals("14:05:12, alice: hi", line("alice", "hi", timePlace = SpeechTime.BEFORE))
+        assertEquals("alice: hi, 14:05:12", line("alice", "hi", timePlace = SpeechTime.AFTER))
+    }
+
+    @Test
+    fun actionsAndEventsKeepTheirShape() {
+        assertEquals("alice waves", line("alice", "waves", isAction = true, order = SpeechOrder.MESSAGE_FIRST))
+        assertEquals("bob has joined #chan", line(null, "* bob has joined #chan"))
+        assertEquals("14:05:12, bob has joined #chan", line(null, "* bob has joined #chan", timePlace = SpeechTime.BEFORE))
+        assertEquals("alice waves", line("alice", "waves", isAction = true, template = "{message} from {nick}"))
+    }
+
+    @Test
+    fun templateLaysOutMessages() {
+        assertEquals("alice says hi at 14:05:12", line("alice", "hi", template = "{nick} says {message} at {time}"))
+        // The template wins over the pickers, and a message's own braces are read as written.
+        assertEquals("{nick}, alice", line("alice", "{nick}", timePlace = SpeechTime.BEFORE, template = "{message}, {nick}"))
+    }
+}

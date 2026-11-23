@@ -73,6 +73,16 @@
     <string name="setting_read_events_aloud">Katılma, ayrılma, takma ad değişikliği ve diğer olayları da oku</string>
     <string name="section_accessibility">Erişilebilirlik</string>
     <string name="settings_cat_accessibility_desc">Yeni mesajlar için ekran okuyucu konuşması</string>
+    <string name="setting_read_own_messages_aloud">Kendi mesajlarını ve eylemlerini de oku</string>
+    <string name="setting_speech_order">Okuma sırası</string>
+    <string name="speech_order_nick_first">Takma ad, sonra mesaj</string>
+    <string name="speech_order_message_first">Mesaj, sonra takma ad</string>
+    <string name="setting_speech_time">Saati oku</string>
+    <string name="speech_time_off">Kapalı</string>
+    <string name="speech_time_before">Mesajdan önce</string>
+    <string name="speech_time_after">Mesajdan sonra</string>
+    <string name="setting_speech_template">Özel biçim (gelişmiş)</string>
+    <string name="setting_speech_template_desc">Yukarıdaki seçimleri kullanmak için boş bırakın. {time}, {nick} ve {message} doldurulur. Eylemler ve olaylar yukarıdaki seçimlere uyar.</string>
     <string name="setting_channel_events">Kanal olayları</string>
     <string name="setting_events_all_shown">Tümü görünür</string>
     <string name="setting_events_all_hidden">Tümü gizli</string>

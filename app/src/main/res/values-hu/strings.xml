@@ -73,6 +73,16 @@
     <string name="setting_read_events_aloud">Belépések, kilépések, névváltások és más események felolvasása is</string>
     <string name="section_accessibility">Akadálymentesítés</string>
     <string name="settings_cat_accessibility_desc">Képernyőolvasó beszéd az új üzenetekhez</string>
+    <string name="setting_read_own_messages_aloud">Saját üzenetek és műveletek felolvasása is</string>
+    <string name="setting_speech_order">Felolvasási sorrend</string>
+    <string name="speech_order_nick_first">Név, majd üzenet</string>
+    <string name="speech_order_message_first">Üzenet, majd név</string>
+    <string name="setting_speech_time">Idő felolvasása</string>
+    <string name="speech_time_off">Ki</string>
+    <string name="speech_time_before">Az üzenet előtt</string>
+    <string name="speech_time_after">Az üzenet után</string>
+    <string name="setting_speech_template">Egyéni formátum (haladó)</string>
+    <string name="setting_speech_template_desc">Hagyja üresen a fenti beállítások használatához. A {time}, {nick} és {message} helyére kerül az érték. A műveletek és események a fenti beállításokat követik.</string>
     <string name="setting_channel_events">Csatornaesemények</string>
     <string name="setting_events_all_shown">Mind látható</string>
     <string name="setting_events_all_hidden">Mind rejtett</string>

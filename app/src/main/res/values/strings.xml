@@ -73,6 +73,16 @@
     <string name="setting_read_events_aloud">Also read joins, parts, nick changes and other events</string>
     <string name="section_accessibility">Accessibility</string>
     <string name="settings_cat_accessibility_desc">Screen reader speech for new messages</string>
+    <string name="setting_read_own_messages_aloud">Also read your own messages and actions</string>
+    <string name="setting_speech_order">Read order</string>
+    <string name="speech_order_nick_first">Nick, then message</string>
+    <string name="speech_order_message_first">Message, then nick</string>
+    <string name="setting_speech_time">Read the time</string>
+    <string name="speech_time_off">Off</string>
+    <string name="speech_time_before">Before the message</string>
+    <string name="speech_time_after">After the message</string>
+    <string name="setting_speech_template">Custom format (advanced)</string>
+    <string name="setting_speech_template_desc">Leave empty to use the choices above. {time}, {nick} and {message} are filled in. Actions and events keep the choices above.</string>
     <string name="setting_channel_events">Channel events</string>
     <string name="setting_events_all_shown">All shown</string>
     <string name="setting_events_all_hidden">All hidden</string>

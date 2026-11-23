@@ -1304,16 +1304,27 @@ internal fun IrcViewModel.append(
         && st.screen == AppScreen.CHAT
         && AppVisibility.isForeground) || bufferKey in bubblesShowing
     if (isActivelyVisible && !isHistory && from != null && !isFromMe) sendReadReceipt(bufferKey)
-    // Read aloud: live lines from others in the buffer in view, and event lines when asked for.
-    if (isActivelyVisible && st.settings.readMessagesAloud && !isHistory && !staleLive && !isFromMe &&
-        (from != null || st.settings.readEventsAloud)) {
-        val cleanText = stripIrcFormatting(text)
-        val spoken = when {
-            from == null -> cleanText.trimStart('*', ' ')
-            isAction -> "$from $cleanText"
-            else -> "$from: $cleanText"
+    // Read aloud: live lines in the buffer in view; event lines and our own only when asked for.
+    val readSettings = st.settings
+    if (isActivelyVisible && readSettings.readMessagesAloud && !isHistory && !staleLive &&
+        (!isFromMe || readSettings.readOwnMessagesAloud) &&
+        (from != null || readSettings.readEventsAloud)) {
+        val time = if (readSettings.speechTime != SpeechTime.OFF || "{time}" in readSettings.speechTemplate) {
+            val format = runCatching { java.text.SimpleDateFormat(readSettings.timestampFormat, java.util.Locale.getDefault()) }
+                .getOrElse { java.text.SimpleDateFormat("HH:mm:ss", java.util.Locale.getDefault()) }
+            format.format(java.util.Date(ts))
+        } else {
+            ""
         }
-        announceForScreenReader(spoken)
+        announceForScreenReader(spokenLine(
+            from = from,
+            text = stripIrcFormatting(text),
+            isAction = isAction,
+            time = time,
+            order = readSettings.speechOrder,
+            timePlace = readSettings.speechTime,
+            template = readSettings.speechTemplate,
+        ))
     }
     if (effectiveHighlight && !isPrivate && !isLocal && !isFromMe && from != null &&
         splitKey(bufferKey).let { (n, b) -> isChannelOnNet(n, b) }) {

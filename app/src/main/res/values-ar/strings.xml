@@ -73,6 +73,16 @@
     <string name="setting_read_events_aloud">قراءة الانضمام والمغادرة وتغيير الأسماء والأحداث الأخرى أيضًا</string>
     <string name="section_accessibility">إمكانية الوصول</string>
     <string name="settings_cat_accessibility_desc">نطق قارئ الشاشة للرسائل الجديدة</string>
+    <string name="setting_read_own_messages_aloud">قراءة رسائلك وأفعالك أيضًا</string>
+    <string name="setting_speech_order">ترتيب القراءة</string>
+    <string name="speech_order_nick_first">الاسم ثم الرسالة</string>
+    <string name="speech_order_message_first">الرسالة ثم الاسم</string>
+    <string name="setting_speech_time">قراءة الوقت</string>
+    <string name="speech_time_off">إيقاف</string>
+    <string name="speech_time_before">قبل الرسالة</string>
+    <string name="speech_time_after">بعد الرسالة</string>
+    <string name="setting_speech_template">تنسيق مخصص (متقدم)</string>
+    <string name="setting_speech_template_desc">اتركه فارغًا لاستخدام الخيارات أعلاه. يتم ملء {time} و{nick} و{message}. تبقى الأفعال والأحداث وفق الخيارات أعلاه.</string>
     <string name="setting_channel_events">أحداث القناة</string>
     <string name="setting_events_all_shown">كلها ظاهرة</string>
     <string name="setting_events_all_hidden">كلها مخفية</string>

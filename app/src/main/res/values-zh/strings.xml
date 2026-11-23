@@ -73,6 +73,16 @@
     <string name="setting_read_events_aloud">同时朗读加入、离开、昵称变更等事件</string>
     <string name="section_accessibility">无障碍</string>
     <string name="settings_cat_accessibility_desc">使用屏幕阅读器朗读新消息</string>
+    <string name="setting_read_own_messages_aloud">同时朗读你自己的消息和动作</string>
+    <string name="setting_speech_order">朗读顺序</string>
+    <string name="speech_order_nick_first">先昵称，后消息</string>
+    <string name="speech_order_message_first">先消息，后昵称</string>
+    <string name="setting_speech_time">朗读时间</string>
+    <string name="speech_time_off">关闭</string>
+    <string name="speech_time_before">在消息之前</string>
+    <string name="speech_time_after">在消息之后</string>
+    <string name="setting_speech_template">自定义格式（高级）</string>
+    <string name="setting_speech_template_desc">留空则使用上面的选项。会填入 {time}、{nick} 和 {message}。动作和事件仍按上面的选项。</string>
     <string name="setting_channel_events">频道事件</string>
     <string name="setting_events_all_shown">已全部显示</string>
     <string name="setting_events_all_hidden">已全部隐藏</string>

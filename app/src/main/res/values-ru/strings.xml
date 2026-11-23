@@ -73,6 +73,16 @@
     <string name="setting_read_events_aloud">Также читать входы, выходы, смены ника и другие события</string>
     <string name="section_accessibility">Специальные возможности</string>
     <string name="settings_cat_accessibility_desc">Озвучивание новых сообщений программой чтения с экрана</string>
+    <string name="setting_read_own_messages_aloud">Также читать свои сообщения и действия</string>
+    <string name="setting_speech_order">Порядок чтения</string>
+    <string name="speech_order_nick_first">Ник, затем сообщение</string>
+    <string name="speech_order_message_first">Сообщение, затем ник</string>
+    <string name="setting_speech_time">Читать время</string>
+    <string name="speech_time_off">Выкл.</string>
+    <string name="speech_time_before">Перед сообщением</string>
+    <string name="speech_time_after">После сообщения</string>
+    <string name="setting_speech_template">Свой формат (дополнительно)</string>
+    <string name="setting_speech_template_desc">Оставьте пустым, чтобы использовать выбор выше. Подставляются {time}, {nick} и {message}. Действия и события следуют выбору выше.</string>
     <string name="setting_channel_events">События канала</string>
     <string name="setting_events_all_shown">Все показаны</string>
     <string name="setting_events_all_hidden">Все скрыты</string>

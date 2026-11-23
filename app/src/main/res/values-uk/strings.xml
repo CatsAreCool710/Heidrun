@@ -73,6 +73,16 @@
     <string name="setting_read_events_aloud">Також читати входи, виходи, зміни ніка та інші події</string>
     <string name="section_accessibility">Спеціальні можливості</string>
     <string name="settings_cat_accessibility_desc">Озвучення нових повідомлень програмою зчитування з екрана</string>
+    <string name="setting_read_own_messages_aloud">Також читати власні повідомлення та дії</string>
+    <string name="setting_speech_order">Порядок читання</string>
+    <string name="speech_order_nick_first">Нік, потім повідомлення</string>
+    <string name="speech_order_message_first">Повідомлення, потім нік</string>
+    <string name="setting_speech_time">Читати час</string>
+    <string name="speech_time_off">Вимк.</string>
+    <string name="speech_time_before">Перед повідомленням</string>
+    <string name="speech_time_after">Після повідомлення</string>
+    <string name="setting_speech_template">Власний формат (додатково)</string>
+    <string name="setting_speech_template_desc">Залиште порожнім, щоб використовувати вибір вище. Підставляються {time}, {nick} і {message}. Дії та події дотримуються вибору вище.</string>
     <string name="setting_channel_events">Події каналу</string>
     <string name="setting_events_all_shown">Усі показано</string>
     <string name="setting_events_all_hidden">Усі приховано</string>

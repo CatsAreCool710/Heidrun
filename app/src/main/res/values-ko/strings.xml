@@ -73,6 +73,16 @@
     <string name="setting_read_events_aloud">입장, 퇴장, 닉네임 변경 등 이벤트도 읽어 주기</string>
     <string name="section_accessibility">접근성</string>
     <string name="settings_cat_accessibility_desc">새 메시지를 스크린 리더로 읽기</string>
+    <string name="setting_read_own_messages_aloud">내 메시지와 동작도 읽어 주기</string>
+    <string name="setting_speech_order">읽는 순서</string>
+    <string name="speech_order_nick_first">닉네임, 그다음 메시지</string>
+    <string name="speech_order_message_first">메시지, 그다음 닉네임</string>
+    <string name="setting_speech_time">시간 읽어 주기</string>
+    <string name="speech_time_off">끄기</string>
+    <string name="speech_time_before">메시지 앞</string>
+    <string name="speech_time_after">메시지 뒤</string>
+    <string name="setting_speech_template">사용자 지정 형식(고급)</string>
+    <string name="setting_speech_template_desc">비워 두면 위의 선택을 사용합니다. {time}, {nick}, {message}가 채워집니다. 동작과 이벤트는 위의 선택을 따릅니다.</string>
     <string name="setting_channel_events">채널 이벤트</string>
     <string name="setting_events_all_shown">모두 표시됨</string>
     <string name="setting_events_all_hidden">모두 숨겨짐</string>

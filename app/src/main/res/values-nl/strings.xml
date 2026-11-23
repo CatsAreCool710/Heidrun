@@ -73,6 +73,16 @@
     <string name="setting_read_events_aloud">Ook joins, parts, nickwijzigingen en andere gebeurtenissen voorlezen</string>
     <string name="section_accessibility">Toegankelijkheid</string>
     <string name="settings_cat_accessibility_desc">Spraak van de schermlezer voor nieuwe berichten</string>
+    <string name="setting_read_own_messages_aloud">Ook je eigen berichten en acties voorlezen</string>
+    <string name="setting_speech_order">Voorleesvolgorde</string>
+    <string name="speech_order_nick_first">Nick, dan bericht</string>
+    <string name="speech_order_message_first">Bericht, dan nick</string>
+    <string name="setting_speech_time">Tijd voorlezen</string>
+    <string name="speech_time_off">Uit</string>
+    <string name="speech_time_before">Voor het bericht</string>
+    <string name="speech_time_after">Na het bericht</string>
+    <string name="setting_speech_template">Eigen indeling (geavanceerd)</string>
+    <string name="setting_speech_template_desc">Laat leeg om de keuzes hierboven te gebruiken. {time}, {nick} en {message} worden ingevuld. Acties en gebeurtenissen volgen de keuzes hierboven.</string>
     <string name="setting_channel_events">Kanaalgebeurtenissen</string>
     <string name="setting_events_all_shown">Alle zichtbaar</string>
     <string name="setting_events_all_hidden">Alle verborgen</string>

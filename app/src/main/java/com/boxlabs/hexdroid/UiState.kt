@@ -176,6 +176,12 @@ enum class NickStyle(val open: String, val close: String) {
 
 enum class VibrateIntensity { LOW, MEDIUM, HIGH }
 
+/** Whether a message read aloud starts with the nick or with the message. */
+enum class SpeechOrder { NICK_FIRST, MESSAGE_FIRST }
+
+/** Where the time goes in a line read aloud, if anywhere. */
+enum class SpeechTime { OFF, BEFORE, AFTER }
+
 /**
  * Accent colour for the Light, Dark and System themes. [DYNAMIC] follows the wallpaper on
  * Android 12 and later; [CUSTOM] uses [UiSettings.themeColorCustomInt]. Matrix and Terminal keep
@@ -253,6 +259,13 @@ data class UiSettings(
     val readMessagesAloud: Boolean = false,
     /** With [readMessagesAloud], joins, parts, nick changes and other event lines are read too. */
     val readEventsAloud: Boolean = false,
+    /** With [readMessagesAloud], your own messages and actions are read too. */
+    val readOwnMessagesAloud: Boolean = false,
+    val speechOrder: SpeechOrder = SpeechOrder.NICK_FIRST,
+    /** The time is read in [timestampFormat], the format the chat shows. */
+    val speechTime: SpeechTime = SpeechTime.OFF,
+    /** When not blank, lays out messages read aloud with {time}, {nick} and {message}. */
+    val speechTemplate: String = "",
     /** Channel events left out of chat. Your own nick changes and kicks always show. */
     val hideJoins: Boolean = false,
     val hideParts: Boolean = false,

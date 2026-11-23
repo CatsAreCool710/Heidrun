@@ -348,6 +348,18 @@ class SettingsRepository(private val ctx: Context) {
                 hideMotdOnConnect = o.optBoolean("hideMotdOnConnect", false),
                 readMessagesAloud = o.optBoolean("readMessagesAloud", false),
                 readEventsAloud = o.optBoolean("readEventsAloud", false),
+                readOwnMessagesAloud = o.optBoolean("readOwnMessagesAloud", false),
+                speechOrder = runCatching {
+                    com.boxlabs.hexdroid.SpeechOrder.valueOf(
+                        o.optString("speechOrder", com.boxlabs.hexdroid.SpeechOrder.NICK_FIRST.name)
+                    )
+                }.getOrDefault(com.boxlabs.hexdroid.SpeechOrder.NICK_FIRST),
+                speechTime = runCatching {
+                    com.boxlabs.hexdroid.SpeechTime.valueOf(
+                        o.optString("speechTime", com.boxlabs.hexdroid.SpeechTime.OFF.name)
+                    )
+                }.getOrDefault(com.boxlabs.hexdroid.SpeechTime.OFF),
+                speechTemplate = o.optString("speechTemplate", ""),
                 defaultShowNickList = o.optBoolean("defaultShowNickList", true),
                 defaultShowBufferList = o.optBoolean("defaultShowBufferList", true),
 
@@ -489,6 +501,10 @@ class SettingsRepository(private val ctx: Context) {
         o.put("hideMotdOnConnect", s.hideMotdOnConnect)
         o.put("readMessagesAloud", s.readMessagesAloud)
         o.put("readEventsAloud", s.readEventsAloud)
+        o.put("readOwnMessagesAloud", s.readOwnMessagesAloud)
+        o.put("speechOrder", s.speechOrder.name)
+        o.put("speechTime", s.speechTime.name)
+        o.put("speechTemplate", s.speechTemplate)
         o.put("defaultShowNickList", s.defaultShowNickList)
         o.put("defaultShowBufferList", s.defaultShowBufferList)
 

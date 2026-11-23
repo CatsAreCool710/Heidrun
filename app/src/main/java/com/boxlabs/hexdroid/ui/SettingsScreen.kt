@@ -135,6 +135,8 @@ import com.boxlabs.hexdroid.TimestampStyle
 import com.boxlabs.hexdroid.UiSettings
 import com.boxlabs.hexdroid.UiState
 import com.boxlabs.hexdroid.VibrateIntensity
+import com.boxlabs.hexdroid.SpeechOrder
+import com.boxlabs.hexdroid.SpeechTime
 import com.boxlabs.hexdroid.data.ThemeMode
 import com.boxlabs.hexdroid.ui.tour.TourTarget
 import com.boxlabs.hexdroid.ui.tour.tourTarget
@@ -1694,6 +1696,40 @@ fun SettingsScreen(
             item { SettingToggle(stringResource(R.string.setting_read_messages_aloud), s.readMessagesAloud) { onUpdate { copy(readMessagesAloud = !readMessagesAloud) } } }
             if (s.readMessagesAloud) {
                 item { SettingToggle(stringResource(R.string.setting_read_events_aloud), s.readEventsAloud) { onUpdate { copy(readEventsAloud = !readEventsAloud) } } }
+                item { SettingToggle(stringResource(R.string.setting_read_own_messages_aloud), s.readOwnMessagesAloud) { onUpdate { copy(readOwnMessagesAloud = !readOwnMessagesAloud) } } }
+                item {
+                    ChoicePicker(
+                        label = stringResource(R.string.setting_speech_order),
+                        choices = listOf(
+                            SpeechOrder.NICK_FIRST to stringResource(R.string.speech_order_nick_first),
+                            SpeechOrder.MESSAGE_FIRST to stringResource(R.string.speech_order_message_first),
+                        ),
+                        current = s.speechOrder,
+                    ) { v -> onUpdate { copy(speechOrder = v) } }
+                }
+                item {
+                    ChoicePicker(
+                        label = stringResource(R.string.setting_speech_time),
+                        choices = listOf(
+                            SpeechTime.OFF to stringResource(R.string.speech_time_off),
+                            SpeechTime.BEFORE to stringResource(R.string.speech_time_before),
+                            SpeechTime.AFTER to stringResource(R.string.speech_time_after),
+                        ),
+                        current = s.speechTime,
+                    ) { v -> onUpdate { copy(speechTime = v) } }
+                }
+                item {
+                    Column(Modifier.fillMaxWidth()) {
+                        OutlinedTextField(
+                            value = s.speechTemplate,
+                            onValueChange = { v -> onUpdate { copy(speechTemplate = v) } },
+                            label = { Text(stringResource(R.string.setting_speech_template)) },
+                            singleLine = true,
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                        Text(stringResource(R.string.setting_speech_template_desc), style = MaterialTheme.typography.bodySmall)
+                    }
+                }
             }
 
             }
@@ -2591,6 +2627,33 @@ private fun VibrateIntensityPicker(current: VibrateIntensity, onPick: (VibrateIn
             DropdownMenuItem(text = { Text(stringResource(R.string.vibration_low)) }, onClick = { onPick(VibrateIntensity.LOW); expanded = false })
             DropdownMenuItem(text = { Text(stringResource(R.string.vibration_medium)) }, onClick = { onPick(VibrateIntensity.MEDIUM); expanded = false })
             DropdownMenuItem(text = { Text(stringResource(R.string.vibration_high)) }, onClick = { onPick(VibrateIntensity.HIGH); expanded = false })
+        }
+    }
+}
+
+/** Dropdown of [choices], each value paired with its label; the field shows [current]'s label. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun <T> ChoicePicker(label: String, choices: List<Pair<T, String>>, current: T, onPick: (T) -> Unit) {
+    var expanded by remember { mutableStateOf(false) }
+
+    ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = !expanded }) {
+        OutlinedTextField(
+            value = choices.firstOrNull { it.first == current }?.second.orEmpty(),
+            onValueChange = {},
+            readOnly = true,
+            label = { Text(label) },
+            modifier = Modifier
+                .fillMaxWidth()
+                .focusHighlight(RoundedCornerShape(4.dp))
+                // D-pad path, as in VibrateIntensityPicker.
+                .dpadActivate { expanded = !expanded }
+                .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
+        )
+        ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+            for ((value, text) in choices) {
+                DropdownMenuItem(text = { Text(text) }, onClick = { onPick(value); expanded = false })
+            }
         }
     }
 }

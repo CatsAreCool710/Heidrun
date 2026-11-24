@@ -78,7 +78,6 @@
     <string name="speech_order_nick_first">ニック、次にメッセージ</string>
     <string name="speech_order_message_first">メッセージ、次にニック</string>
     <string name="setting_speech_time">時刻を読み上げる</string>
-    <string name="speech_time_off">オフ</string>
     <string name="speech_time_before">メッセージの前</string>
     <string name="speech_time_after">メッセージの後</string>
     <string name="setting_speech_template">カスタム形式（詳細）</string>

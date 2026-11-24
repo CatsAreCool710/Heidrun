@@ -356,9 +356,9 @@ class SettingsRepository(private val ctx: Context) {
                 }.getOrDefault(com.boxlabs.hexdroid.SpeechOrder.NICK_FIRST),
                 speechTime = runCatching {
                     com.boxlabs.hexdroid.SpeechTime.valueOf(
-                        o.optString("speechTime", com.boxlabs.hexdroid.SpeechTime.OFF.name)
+                        o.optString("speechTime", com.boxlabs.hexdroid.SpeechTime.BEFORE.name)
                     )
-                }.getOrDefault(com.boxlabs.hexdroid.SpeechTime.OFF),
+                }.getOrNull()?.takeIf { it != com.boxlabs.hexdroid.SpeechTime.OFF } ?: com.boxlabs.hexdroid.SpeechTime.BEFORE,
                 speechTemplate = o.optString("speechTemplate", ""),
                 defaultShowNickList = o.optBoolean("defaultShowNickList", true),
                 defaultShowBufferList = o.optBoolean("defaultShowBufferList", true),

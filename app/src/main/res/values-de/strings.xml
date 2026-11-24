@@ -78,7 +78,6 @@
     <string name="speech_order_nick_first">Nick, dann Nachricht</string>
     <string name="speech_order_message_first">Nachricht, dann Nick</string>
     <string name="setting_speech_time">Uhrzeit vorlesen</string>
-    <string name="speech_time_off">Aus</string>
     <string name="speech_time_before">Vor der Nachricht</string>
     <string name="speech_time_after">Nach der Nachricht</string>
     <string name="setting_speech_template">Eigenes Format (erweitert)</string>

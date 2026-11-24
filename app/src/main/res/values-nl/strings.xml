@@ -78,7 +78,6 @@
     <string name="speech_order_nick_first">Nick, dan bericht</string>
     <string name="speech_order_message_first">Bericht, dan nick</string>
     <string name="setting_speech_time">Tijd voorlezen</string>
-    <string name="speech_time_off">Uit</string>
     <string name="speech_time_before">Voor het bericht</string>
     <string name="speech_time_after">Na het bericht</string>
     <string name="setting_speech_template">Eigen indeling (geavanceerd)</string>

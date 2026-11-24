@@ -78,7 +78,6 @@
     <string name="speech_order_nick_first">Nick, poi messaggio</string>
     <string name="speech_order_message_first">Messaggio, poi nick</string>
     <string name="setting_speech_time">Leggi l\'ora</string>
-    <string name="speech_time_off">Disattivato</string>
     <string name="speech_time_before">Prima del messaggio</string>
     <string name="speech_time_after">Dopo il messaggio</string>
     <string name="setting_speech_template">Formato personalizzato (avanzato)</string>

@@ -1707,11 +1707,10 @@ fun SettingsScreen(
                         current = s.speechOrder,
                     ) { v -> onUpdate { copy(speechOrder = v) } }
                 }
-                item {
+                if (s.showTimestamps) item {
                     ChoicePicker(
                         label = stringResource(R.string.setting_speech_time),
                         choices = listOf(
-                            SpeechTime.OFF to stringResource(R.string.speech_time_off),
                             SpeechTime.BEFORE to stringResource(R.string.speech_time_before),
                             SpeechTime.AFTER to stringResource(R.string.speech_time_after),
                         ),

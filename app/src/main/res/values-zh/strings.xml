@@ -78,7 +78,6 @@
     <string name="speech_order_nick_first">先昵称，后消息</string>
     <string name="speech_order_message_first">先消息，后昵称</string>
     <string name="setting_speech_time">朗读时间</string>
-    <string name="speech_time_off">关闭</string>
     <string name="speech_time_before">在消息之前</string>
     <string name="speech_time_after">在消息之后</string>
     <string name="setting_speech_template">自定义格式（高级）</string>

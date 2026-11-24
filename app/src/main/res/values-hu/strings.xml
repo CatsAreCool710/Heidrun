@@ -78,7 +78,6 @@
     <string name="speech_order_nick_first">Név, majd üzenet</string>
     <string name="speech_order_message_first">Üzenet, majd név</string>
     <string name="setting_speech_time">Idő felolvasása</string>
-    <string name="speech_time_off">Ki</string>
     <string name="speech_time_before">Az üzenet előtt</string>
     <string name="speech_time_after">Az üzenet után</string>
     <string name="setting_speech_template">Egyéni formátum (haladó)</string>

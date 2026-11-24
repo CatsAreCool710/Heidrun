@@ -78,7 +78,6 @@
     <string name="speech_order_nick_first">Нік, потім повідомлення</string>
     <string name="speech_order_message_first">Повідомлення, потім нік</string>
     <string name="setting_speech_time">Читати час</string>
-    <string name="speech_time_off">Вимк.</string>
     <string name="speech_time_before">Перед повідомленням</string>
     <string name="speech_time_after">Після повідомлення</string>
     <string name="setting_speech_template">Власний формат (додатково)</string>

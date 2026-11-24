@@ -1309,7 +1309,9 @@ internal fun IrcViewModel.append(
     if (isActivelyVisible && readSettings.readMessagesAloud && !isHistory && !staleLive &&
         (!isFromMe || readSettings.readOwnMessagesAloud) &&
         (from != null || readSettings.readEventsAloud)) {
-        val time = if (readSettings.speechTime != SpeechTime.OFF || "{time}" in readSettings.speechTemplate) {
+        // The time is read only while the chat shows it.
+        val timePlace = if (readSettings.showTimestamps) readSettings.speechTime else SpeechTime.OFF
+        val time = if (timePlace != SpeechTime.OFF || "{time}" in readSettings.speechTemplate) {
             val format = runCatching { java.text.SimpleDateFormat(readSettings.timestampFormat, java.util.Locale.getDefault()) }
                 .getOrElse { java.text.SimpleDateFormat("HH:mm:ss", java.util.Locale.getDefault()) }
             format.format(java.util.Date(ts))
@@ -1322,7 +1324,7 @@ internal fun IrcViewModel.append(
             isAction = isAction,
             time = time,
             order = readSettings.speechOrder,
-            timePlace = readSettings.speechTime,
+            timePlace = timePlace,
             template = readSettings.speechTemplate,
         ))
     }

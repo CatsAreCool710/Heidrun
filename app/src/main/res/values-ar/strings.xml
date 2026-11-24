@@ -78,7 +78,6 @@
     <string name="speech_order_nick_first">الاسم ثم الرسالة</string>
     <string name="speech_order_message_first">الرسالة ثم الاسم</string>
     <string name="setting_speech_time">قراءة الوقت</string>
-    <string name="speech_time_off">إيقاف</string>
     <string name="speech_time_before">قبل الرسالة</string>
     <string name="speech_time_after">بعد الرسالة</string>
     <string name="setting_speech_template">تنسيق مخصص (متقدم)</string>

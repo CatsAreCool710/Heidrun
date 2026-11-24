@@ -78,7 +78,6 @@
     <string name="speech_order_nick_first">Takma ad, sonra mesaj</string>
     <string name="speech_order_message_first">Mesaj, sonra takma ad</string>
     <string name="setting_speech_time">Saati oku</string>
-    <string name="speech_time_off">Kapalı</string>
     <string name="speech_time_before">Mesajdan önce</string>
     <string name="speech_time_after">Mesajdan sonra</string>
     <string name="setting_speech_template">Özel biçim (gelişmiş)</string>

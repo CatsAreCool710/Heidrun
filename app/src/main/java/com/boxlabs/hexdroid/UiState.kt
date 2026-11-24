@@ -179,7 +179,7 @@ enum class VibrateIntensity { LOW, MEDIUM, HIGH }
 /** Whether a message read aloud starts with the nick or with the message. */
 enum class SpeechOrder { NICK_FIRST, MESSAGE_FIRST }
 
-/** Where the time goes in a line read aloud, if anywhere. */
+/** Where the time goes in a line read aloud. OFF is used while the chat hides timestamps. */
 enum class SpeechTime { OFF, BEFORE, AFTER }
 
 /**
@@ -262,8 +262,8 @@ data class UiSettings(
     /** With [readMessagesAloud], your own messages and actions are read too. */
     val readOwnMessagesAloud: Boolean = false,
     val speechOrder: SpeechOrder = SpeechOrder.NICK_FIRST,
-    /** The time is read in [timestampFormat], the format the chat shows. */
-    val speechTime: SpeechTime = SpeechTime.OFF,
+    /** Read only while [showTimestamps] is on, in [timestampFormat], the format the chat shows. */
+    val speechTime: SpeechTime = SpeechTime.BEFORE,
     /** When not blank, lays out messages read aloud with {time}, {nick} and {message}. */
     val speechTemplate: String = "",
     /** Channel events left out of chat. Your own nick changes and kicks always show. */

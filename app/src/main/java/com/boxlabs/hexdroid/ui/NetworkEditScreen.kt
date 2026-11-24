@@ -30,6 +30,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.Icons
@@ -58,6 +59,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.boxlabs.hexdroid.CapPrefs
 import com.boxlabs.hexdroid.ClientCertDraft
@@ -601,7 +603,8 @@ fun NetworkEditScreen(
                         }
                     },
                     label = { Text(stringResource(R.string.network_host_label)) },
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
                 )
                 OutlinedTextField(
                     value = port,
@@ -611,7 +614,8 @@ fun NetworkEditScreen(
                     supportingText = if (portError) {
                         { Text(stringResource(R.string.netedit_port_range)) }
                     } else null,
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 )
 
                 HorizontalDivider(Modifier.padding(vertical = 12.dp))
@@ -825,13 +829,15 @@ fun NetworkEditScreen(
                     value = nick,
                     onValueChange = { nick = it },
                     label = { Text(stringResource(R.string.network_nickname_label)) },
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
+                    keyboardOptions = KeyboardOptions(autoCorrectEnabled = false),
                 )
                 OutlinedTextField(
                     value = altNick,
                     onValueChange = { altNick = it },
                     label = { Text(stringResource(R.string.network_alt_nick_label)) },
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
+                    keyboardOptions = KeyboardOptions(autoCorrectEnabled = false),
                 )
                 // Username (ident) is the IRC USER command's third field. for direct IRCd
                 // connections this is the local "ident" name. For bouncer profiles the
@@ -845,7 +851,8 @@ fun NetworkEditScreen(
                         value = username,
                         onValueChange = { username = it },
                         label = { Text(stringResource(R.string.network_username_label)) },
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier.fillMaxWidth(),
+                        keyboardOptions = KeyboardOptions(autoCorrectEnabled = false),
                     )
                 }
                 OutlinedTextField(
@@ -957,7 +964,8 @@ fun NetworkEditScreen(
                                     onValueChange = { username = it },
                                     label = { Text(stringResource(R.string.network_bouncer_username_label)) },
                                     singleLine = true,
-                                    modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
+                                    modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                                    keyboardOptions = KeyboardOptions(autoCorrectEnabled = false)
                                 )
                                 OutlinedTextField(
                                     value = bouncerNetworkName,
@@ -975,7 +983,8 @@ fun NetworkEditScreen(
                                         onValueChange = { bouncerClientId = it },
                                         label = { Text(stringResource(R.string.network_bouncer_clientid_label)) },
                                         singleLine = true,
-                                        modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
+                                        modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                                        keyboardOptions = KeyboardOptions(autoCorrectEnabled = false)
                                     )
                                 }
                             }
@@ -993,7 +1002,8 @@ fun NetworkEditScreen(
                     onValueChange = { serverPassword = it },
                     label = { Text(stringResource(R.string.network_server_password_label)) },
                     singleLine = true,
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
+                    keyboardOptions = KeyboardOptions(autoCorrectEnabled = false),
                 )
             }
 
@@ -1050,14 +1060,16 @@ fun NetworkEditScreen(
                                 onValueChange = { saslAuthcid = it },
                                 label = { Text(stringResource(R.string.network_sasl_username_label)) },
                                 singleLine = true,
-                                modifier = Modifier.fillMaxWidth()
+                                modifier = Modifier.fillMaxWidth(),
+                                keyboardOptions = KeyboardOptions(autoCorrectEnabled = false)
                             )
                             OutlinedTextField(
                                 value = saslPassword,
                                 onValueChange = { saslPassword = it },
                                 label = { Text(stringResource(R.string.network_sasl_password_label)) },
                                 singleLine = true,
-                                modifier = Modifier.fillMaxWidth()
+                                modifier = Modifier.fillMaxWidth(),
+                                keyboardOptions = KeyboardOptions(autoCorrectEnabled = false)
                             )
                         } else {
                             Text(
@@ -1265,7 +1277,8 @@ fun NetworkEditScreen(
                         onValueChange = { pendingKeyPassword = it },
                         modifier = Modifier.fillMaxWidth(),
                         singleLine = true,
-                        label = { Text(stringResource(R.string.network_key_password_label)) }
+                        label = { Text(stringResource(R.string.network_key_password_label)) },
+                        keyboardOptions = KeyboardOptions(autoCorrectEnabled = false)
                     )
 
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -1313,7 +1326,8 @@ fun NetworkEditScreen(
                     modifier = Modifier.fillMaxWidth(),
                     supportingText = {
                         Text(stringResource(R.string.network_command_delay_desc))
-                    }
+                    },
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 )
 
                 OutlinedTextField(
@@ -1436,7 +1450,8 @@ fun NetworkEditScreen(
                                 onValueChange = { proxyHost = it.trim() },
                                 label = { Text(stringResource(R.string.network_proxy_host_label)) },
                                 singleLine = true,
-                                modifier = Modifier.weight(1f)
+                                modifier = Modifier.weight(1f),
+                                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri)
                             )
                             OutlinedTextField(
                                 value = proxyPort,
@@ -1450,7 +1465,8 @@ fun NetworkEditScreen(
                                 supportingText = if (proxyPortError) {
                                     { Text(stringResource(R.string.netedit_port_range)) }
                                 } else null,
-                                modifier = Modifier.width(120.dp)
+                                modifier = Modifier.width(120.dp),
+                                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
                             )
                         }
 
@@ -1461,7 +1477,8 @@ fun NetworkEditScreen(
                             onValueChange = { proxyUsername = it },
                             label = { Text(stringResource(R.string.network_proxy_username_label)) },
                             singleLine = true,
-                            modifier = Modifier.fillMaxWidth()
+                            modifier = Modifier.fillMaxWidth(),
+                            keyboardOptions = KeyboardOptions(autoCorrectEnabled = false)
                         )
                         AnimatedVisibility(visible = proxyType == ProxyType.SOCKS5) {
                             OutlinedTextField(
@@ -1469,7 +1486,8 @@ fun NetworkEditScreen(
                                 onValueChange = { proxyPassword = it },
                                 label = { Text(stringResource(R.string.network_proxy_password_label)) },
                                 singleLine = true,
-                                modifier = Modifier.fillMaxWidth()
+                                modifier = Modifier.fillMaxWidth(),
+                                keyboardOptions = KeyboardOptions(autoCorrectEnabled = false)
                             )
                         }
 

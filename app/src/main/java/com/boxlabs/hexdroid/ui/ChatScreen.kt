@@ -244,6 +244,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.LineHeightStyle
@@ -4365,7 +4366,8 @@ fun ChatScreen(
                             onValueChange = { keyInput = it },
                             modifier = Modifier.weight(1f),
                             singleLine = true,
-                            label = { Text(stringResource(R.string.chat_key_password_label)) }
+                            label = { Text(stringResource(R.string.chat_key_password_label)) },
+                            keyboardOptions = KeyboardOptions(autoCorrectEnabled = false)
                         )
                         Button(onClick = {
                             val k = keyInput.trim()
@@ -4389,7 +4391,8 @@ fun ChatScreen(
                             onValueChange = { if (it.all { c -> c.isDigit() }) limitInput = it },
                             modifier = Modifier.weight(1f),
                             singleLine = true,
-                            label = { Text(stringResource(R.string.chat_max_users_label)) }
+                            label = { Text(stringResource(R.string.chat_max_users_label)) },
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
                         )
                         Button(onClick = {
                             val l = limitInput.trim()
@@ -4409,7 +4412,8 @@ fun ChatScreen(
                         onValueChange = { opsNick = it },
                         modifier = Modifier.fillMaxWidth(),
                         singleLine = true,
-                        label = { Text(stringResource(R.string.chat_nick)) }
+                        label = { Text(stringResource(R.string.chat_nick)) },
+                        keyboardOptions = KeyboardOptions(autoCorrectEnabled = false)
                     )
                     OutlinedTextField(
                         value = opsReason,

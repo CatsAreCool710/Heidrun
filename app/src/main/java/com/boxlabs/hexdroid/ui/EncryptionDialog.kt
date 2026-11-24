@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -621,6 +622,7 @@ private fun BlowfishControls(
                       isError = importError != null,
                       singleLine = true,
                       modifier = Modifier.fillMaxWidth(),
+                      keyboardOptions = KeyboardOptions(autoCorrectEnabled = false),
     )
     if (importError != null) {
         Text(importError, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall,

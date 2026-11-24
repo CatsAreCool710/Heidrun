@@ -35,6 +35,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
@@ -165,7 +166,8 @@ fun IgnoreListScreen(
                     onValueChange = { addNick = it },
                     label = { Text(stringResource(R.string.ignore_nick_label)) },
                     singleLine = true,
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.weight(1f),
+                    keyboardOptions = KeyboardOptions(autoCorrectEnabled = false)
                 )
                 Button(
                     modifier = Modifier.focusHighlight(RoundedCornerShape(50)),

@@ -32,6 +32,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AdminPanelSettings
@@ -104,7 +105,8 @@ internal fun IrcOpToolsSheet(netName: String, onSend: (String) -> Unit, onDismis
             OutlinedTextField(
                 value = opTarget, onValueChange = { opTarget = it },
                 modifier = Modifier.fillMaxWidth(), singleLine = true,
-                label = { Text(stringResource(R.string.chat_nick_mask_label)) }
+                label = { Text(stringResource(R.string.chat_nick_mask_label)) },
+                keyboardOptions = KeyboardOptions(autoCorrectEnabled = false)
             )
             OutlinedTextField(
                 value = opReason, onValueChange = { opReason = it },

@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
@@ -43,6 +44,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -135,6 +137,7 @@ fun RegistrationDialog(
                             label = { Text(stringResource(R.string.register_code)) },
                             singleLine = true,
                             modifier = Modifier.fillMaxWidth().tvInitialFocus(),
+                            keyboardOptions = KeyboardOptions(autoCorrectEnabled = false),
                         )
                     }
 
@@ -158,6 +161,7 @@ fun RegistrationDialog(
                                 label = { Text(stringResource(R.string.register_account_optional)) },
                                 singleLine = true,
                                 modifier = Modifier.fillMaxWidth(),
+                                keyboardOptions = KeyboardOptions(autoCorrectEnabled = false),
                             )
                         }
                         OutlinedTextField(
@@ -176,6 +180,7 @@ fun RegistrationDialog(
                                 { Text(stringResource(R.string.register_email_missing)) }
                             } else null,
                             modifier = Modifier.fillMaxWidth(),
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
                         )
                         OutlinedTextField(
                             value = password,
@@ -184,6 +189,7 @@ fun RegistrationDialog(
                             singleLine = true,
                             visualTransformation = PasswordVisualTransformation(),
                             modifier = Modifier.fillMaxWidth(),
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                         )
                         OutlinedTextField(
                             value = confirm,
@@ -196,6 +202,7 @@ fun RegistrationDialog(
                                 { Text(stringResource(R.string.register_password_mismatch)) }
                             } else null,
                             modifier = Modifier.fillMaxWidth(),
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                         )
                     }
                 }

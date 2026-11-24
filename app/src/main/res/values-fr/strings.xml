@@ -920,6 +920,11 @@
 
     <!-- Nick tap sheet -->
     <string name="nick_away">Absent</string>
+    <string name="nick_mode_owner">propriétaire</string>
+    <string name="nick_mode_admin">admin</string>
+    <string name="nick_mode_op">op</string>
+    <string name="nick_mode_halfop">demi-op</string>
+    <string name="nick_mode_voice">voix</string>
     <string name="nick_bot">Bot</string>
 
     <!-- Ban/extban editor -->
@@ -1618,6 +1623,12 @@
     <string name="chat_select_hint">Touchez les messages pour les sélectionner</string>
     <string name="chat_font_preview">Portez ce vieux whisky au juge blond qui fume</string>
     <string name="chat_bot_prefix">"[bot] "</string>
+    <string name="chat_oper_prefix">"[oper] "</string>
+    <string name="chat_in_reply_to_from">En réponse à %1$s : %2$s</string>
+    <string name="chat_in_reply_to">En réponse à : %1$s</string>
+    <string name="chat_go_to_original">Aller à l\'original</string>
+    <string name="chat_modes_label">Modes : %1$s</string>
+    <string name="menu_secure_chat">Discussion sécurisée</string>
 
     <!-- Slash-command help shown in the command autocomplete popup. -->
     <string name="cmd_script_command">Commande de script</string>

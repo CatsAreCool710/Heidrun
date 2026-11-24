@@ -920,6 +920,11 @@
 
     <!-- Nick tap sheet -->
     <string name="nick_away">غائب</string>
+    <string name="nick_mode_owner">مالك</string>
+    <string name="nick_mode_admin">مشرف</string>
+    <string name="nick_mode_op">مشغّل</string>
+    <string name="nick_mode_halfop">نصف مشغّل</string>
+    <string name="nick_mode_voice">صوت</string>
     <string name="nick_bot">بوت</string>
 
     <!-- Ban/extban editor -->
@@ -1618,6 +1623,12 @@
     <string name="chat_select_hint">اضغط على الرسائل لتحديدها</string>
     <string name="chat_font_preview">نص حكيم له سر قاطع وذو شأن عظيم مكتوب على ثوب أخضر ومغلف بجلد أزرق</string>
     <string name="chat_bot_prefix">"[بوت] "</string>
+    <string name="chat_oper_prefix">"[مشغّل] "</string>
+    <string name="chat_in_reply_to_from">ردًا على %1$s: %2$s</string>
+    <string name="chat_in_reply_to">ردًا على: %1$s</string>
+    <string name="chat_go_to_original">الانتقال إلى الأصل</string>
+    <string name="chat_modes_label">الأوضاع: %1$s</string>
+    <string name="menu_secure_chat">محادثة آمنة</string>
 
     <!-- Slash-command help shown in the command autocomplete popup. -->
     <string name="cmd_script_command">‏أمر من سكربت</string>

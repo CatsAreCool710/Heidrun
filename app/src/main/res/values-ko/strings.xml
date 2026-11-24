@@ -920,6 +920,11 @@
 
     <!-- Nick tap sheet -->
     <string name="nick_away">자리 비움</string>
+    <string name="nick_mode_owner">소유자</string>
+    <string name="nick_mode_admin">관리자</string>
+    <string name="nick_mode_op">운영자</string>
+    <string name="nick_mode_halfop">하프옵</string>
+    <string name="nick_mode_voice">보이스</string>
     <string name="nick_bot">봇</string>
 
     <!-- Ban/extban editor -->
@@ -1618,6 +1623,12 @@
     <string name="chat_select_hint">메시지를 눌러 선택하세요</string>
     <string name="chat_font_preview">다람쥐 헌 쳇바퀴에 타고파</string>
     <string name="chat_bot_prefix">"[봇] "</string>
+    <string name="chat_oper_prefix">"[운영자] "</string>
+    <string name="chat_in_reply_to_from">%1$s에게 답장: %2$s</string>
+    <string name="chat_in_reply_to">답장 대상: %1$s</string>
+    <string name="chat_go_to_original">원본으로 이동</string>
+    <string name="chat_modes_label">모드: %1$s</string>
+    <string name="menu_secure_chat">보안 채팅</string>
 
     <!-- Slash-command help shown in the command autocomplete popup. -->
     <string name="cmd_script_command">스크립트 명령</string>

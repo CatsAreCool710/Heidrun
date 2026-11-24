@@ -920,6 +920,11 @@
 
     <!-- Nick tap sheet -->
     <string name="nick_away">離席中</string>
+    <string name="nick_mode_owner">オーナー</string>
+    <string name="nick_mode_admin">管理者</string>
+    <string name="nick_mode_op">オペレーター</string>
+    <string name="nick_mode_halfop">ハーフオペレーター</string>
+    <string name="nick_mode_voice">ボイス</string>
     <string name="nick_bot">ボット</string>
 
     <!-- Ban/extban editor -->
@@ -1618,6 +1623,12 @@
     <string name="chat_select_hint">メッセージをタップして選択</string>
     <string name="chat_font_preview">いろはにほへと ちりぬるを 我が世誰ぞ 常ならむ</string>
     <string name="chat_bot_prefix">"[bot] "</string>
+    <string name="chat_oper_prefix">"[オペレーター] "</string>
+    <string name="chat_in_reply_to_from">%1$s への返信: %2$s</string>
+    <string name="chat_in_reply_to">返信先: %1$s</string>
+    <string name="chat_go_to_original">元のメッセージへ移動</string>
+    <string name="chat_modes_label">モード: %1$s</string>
+    <string name="menu_secure_chat">セキュアチャット</string>
 
     <!-- Slash-command help shown in the command autocomplete popup. -->
     <string name="cmd_script_command">スクリプトのコマンド</string>

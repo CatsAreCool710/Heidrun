@@ -218,6 +218,18 @@ internal fun SingleMessageItem(
         }
     )
 
+    val operInline: Map<String, InlineTextContent> = if (!m.fromOper) emptyMap() else mapOf(
+        OPER_INLINE_ID to InlineTextContent(
+            Placeholder(
+                width = 1.0.em,
+                height = 1.0.em,
+                placeholderVerticalAlign = PlaceholderVerticalAlign.Center,
+            )
+        ) {
+            Text("\u2605", color = Color(0xFFE0A030))
+        }
+    )
+
     val encInline: Map<String, InlineTextContent> = encScheme?.let { scheme ->
         mapOf(
             ENC_INLINE_ID to InlineTextContent(
@@ -264,7 +276,7 @@ internal fun SingleMessageItem(
         }
     )
 
-    val inlineBadges = encInline + botInline + statusInline
+    val inlineBadges = encInline + operInline + botInline + statusInline
 
     // Collapse multiline messages to the first COLLAPSE_LINES and offer to expand.
     val bodyLineCount = remember(m.text) { m.text.count { it == '\n' } + 1 }
@@ -465,14 +477,15 @@ internal fun SingleMessageItem(
                 val fromDisplay = displayNick(fromNick)
                 val fromBase = baseNick(fromDisplay)
                 val botPrefix = stringResource(R.string.chat_bot_prefix)
+                val operPrefix = stringResource(R.string.chat_oper_prefix)
                 val annotated = remember(ts, fromDisplay, fromBase, bodyText, colorizeNicks,
-                    mircColorsEnabled, ansiColorsEnabled, linkStyle, encScheme, m.fromOper, m.fromBot, displayName, botPrefix,
+                    mircColorsEnabled, ansiColorsEnabled, linkStyle, encScheme, m.fromOper, m.fromBot, displayName, botPrefix, operPrefix,
                     timestampColor, readByPeer, readLabel) {
                     buildAnnotatedString {
                         if (encScheme != null) { appendInlineContent(ENC_INLINE_ID, encAlt); append(" ") }
                         appendTimestamp(ts, timestampColor); append("* ")
-                        // draft/oper-tag: amber star marks messages from IRC operators.
-                        if (m.fromOper) withStyle(SpanStyle(color = Color(0xFFE0A030))) { append("\u2605") }
+                        // draft/oper-tag: an amber star marks messages from IRC operators, read as its prefix.
+                        if (m.fromOper) appendInlineContent(OPER_INLINE_ID, operPrefix)
                         // Bot Mode: a robot icon marks messages from bots.
                         if (m.fromBot) { appendInlineContent(BOT_INLINE_ID, botPrefix); }
                         pushStringAnnotation(tag = ANN_NICK, annotation = fromBase)
@@ -493,14 +506,15 @@ internal fun SingleMessageItem(
                 val fromDisplay = displayNick(fromNick)
                 val fromBase = baseNick(fromDisplay)
                 val botPrefix = stringResource(R.string.chat_bot_prefix)
+                val operPrefix = stringResource(R.string.chat_oper_prefix)
                 val annotated = remember(ts, fromDisplay, fromBase, bodyText, colorizeNicks,
-                    mircColorsEnabled, ansiColorsEnabled, linkStyle, encScheme, m.fromOper, m.fromBot, displayName, botPrefix,
+                    mircColorsEnabled, ansiColorsEnabled, linkStyle, encScheme, m.fromOper, m.fromBot, displayName, botPrefix, operPrefix,
                     timestampColor, nickStyle, readByPeer, readLabel) {
                     buildAnnotatedString {
                         if (encScheme != null) { appendInlineContent(ENC_INLINE_ID, encAlt); append(" ") }
                         appendTimestamp(ts, timestampColor); append(nickStyle.open)
-                        // draft/oper-tag: amber star marks messages from IRC operators.
-                        if (m.fromOper) withStyle(SpanStyle(color = Color(0xFFE0A030))) { append("\u2605") }
+                        // draft/oper-tag: an amber star marks messages from IRC operators, read as its prefix.
+                        if (m.fromOper) appendInlineContent(OPER_INLINE_ID, operPrefix)
                         // Bot Mode: a robot icon marks messages from bots.
                         if (m.fromBot) { appendInlineContent(BOT_INLINE_ID, botPrefix); }
                         pushStringAnnotation(tag = ANN_NICK, annotation = fromBase)
@@ -806,3 +820,4 @@ internal const val ANN_CHAN = "CHAN"
 internal const val ANN_NICK = "NICK"
 
 private const val ENC_INLINE_ID = "encbadge"
+private const val OPER_INLINE_ID = "operbadge"

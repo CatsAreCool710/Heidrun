@@ -1606,6 +1606,10 @@ fun ChatScreen(
                     val isAway = awayNicks.contains(cleaned.lowercase())
                     val isBot = botNicks.contains(cleaned.lowercase())
                     val nickAvatar = metadataAvatars[cleaned.lowercase()]
+                    val rowState = listOfNotNull(
+                        nickModeName(nickPrefix(n)),
+                        if (isAway) stringResource(R.string.nick_away) else null,
+                    ).joinToString(", ")
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         modifier = Modifier
@@ -1621,6 +1625,9 @@ fun ChatScreen(
                                 onClick = { openNickActions(n) },
                                 onLongClick = { openNickActions(n) },
                             )
+                            // Read as "alice, op, away": the mode symbol in words, and the away
+                            // state that is otherwise only a tint and a red or green dot.
+                            .semantics { if (rowState.isNotEmpty()) stateDescription = rowState }
                             // Scales with the nick font so the gap stays proportional down to the
                             // 10sp minimum.
                             .padding(vertical = (nickFontSp * 0.08f).dp)
@@ -1682,7 +1689,8 @@ fun ChatScreen(
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                             // Fade an away nick a touch further, on top of the row tint.
-                            modifier = Modifier.alpha(if (isAway) 0.6f else 1f),
+                            modifier = Modifier.alpha(if (isAway) 0.6f else 1f)
+                                .clearAndSetSemantics { contentDescription = cleaned },
                         )
 // Bot mode: a robot icon marks bot users.
                         if (isBot) {
@@ -2158,7 +2166,7 @@ fun ChatScreen(
                         )
                         if (topBarSubtitle != null) {
                             Text(
-                                text = "Modes: $topBarSubtitle",
+                                text = stringResource(R.string.chat_modes_label, topBarSubtitle),
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
                                 style = MaterialTheme.typography.labelSmall.copy(lineHeight = 12.sp),
@@ -2374,7 +2382,7 @@ fun ChatScreen(
                                     selBufName != "*server*" &&
                                     selBufName != "*status*"
                                 ) {
-                                    add(MenuEntry("Secure Chat") { overflowExpanded = false; showEncryptionDialog = true })
+                                    add(MenuEntry(stringResource(R.string.menu_secure_chat)) { overflowExpanded = false; showEncryptionDialog = true })
                                     add(MenuEntry(stringResource(
                                         if (isChannel) R.string.menu_channel_settings else R.string.menu_conversation_settings
                                     )) { overflowExpanded = false; showChannelSettings = true })
@@ -5635,13 +5643,15 @@ fun ChatScreen(
                     val dispNick = nickDisplayByBase[selectedNick.lowercase()]
                     val prefix = dispNick?.let { nickPrefix(it) }
                     if (prefix != null) {
-                        val (badgeColor, badgeLabel) = when (prefix) {
-                            '~' -> Pair(Color(0xFFFF6B35), "owner")
-                            '&' -> Pair(Color(0xFFE63946), "admin")
-                            '@' -> Pair(Color(0xFF2196F3), "op")
-                            '%' -> Pair(Color(0xFF4CAF50), "halfop")
-                            '+' -> Pair(Color(0xFF9E9E9E), "voice")
-                            else -> Pair(MaterialTheme.colorScheme.surfaceVariant, prefix.toString())
+                        // Translated, as it is read aloud too.
+                        val badgeLabel = nickModeName(prefix) ?: prefix.toString()
+                        val badgeColor = when (prefix) {
+                            '~' -> Color(0xFFFF6B35)
+                            '&' -> Color(0xFFE63946)
+                            '@' -> Color(0xFF2196F3)
+                            '%' -> Color(0xFF4CAF50)
+                            '+' -> Color(0xFF9E9E9E)
+                            else -> MaterialTheme.colorScheme.surfaceVariant
                         }
                         Surface(
                             shape = RoundedCornerShape(4.dp),

@@ -920,6 +920,11 @@
 
     <!-- Nick tap sheet -->
     <string name="nick_away">Відсутній</string>
+    <string name="nick_mode_owner">власник</string>
+    <string name="nick_mode_admin">адмін</string>
+    <string name="nick_mode_op">оп</string>
+    <string name="nick_mode_halfop">напівоп</string>
+    <string name="nick_mode_voice">голос</string>
     <string name="nick_bot">Бот</string>
 
     <!-- Ban/extban editor -->
@@ -1618,6 +1623,12 @@
     <string name="chat_select_hint">Натискайте на повідомлення, щоб вибрати їх</string>
     <string name="chat_font_preview">Чуєш їх, доцю, га? Кумедна ж ти, прощайся без ґольфів!</string>
     <string name="chat_bot_prefix">"[бот] "</string>
+    <string name="chat_oper_prefix">"[оператор] "</string>
+    <string name="chat_in_reply_to_from">У відповідь %1$s: %2$s</string>
+    <string name="chat_in_reply_to">У відповідь на: %1$s</string>
+    <string name="chat_go_to_original">Перейти до оригіналу</string>
+    <string name="chat_modes_label">Режими: %1$s</string>
+    <string name="menu_secure_chat">Захищений чат</string>
 
     <!-- Slash-command help shown in the command autocomplete popup. -->
     <string name="cmd_script_command">Команда скрипта</string>

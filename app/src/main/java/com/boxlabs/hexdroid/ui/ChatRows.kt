@@ -52,6 +52,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -165,6 +166,13 @@ internal fun ReplyQuote(
         entry.first != null    -> "↩ ${entry.first}: ${stripIrcFormatting(entry.second).take(80)}"
         else                   -> "↩ ${stripIrcFormatting(entry.second).take(80)}"
     }
+    // Read without the arrow, as "In reply to alice: hi", and its tap named.
+    val spoken = when {
+        entry == null          -> stringResource(R.string.chat_in_reply_to, stringResource(R.string.chat_reply_not_loaded))
+        entry.first != null    -> stringResource(R.string.chat_in_reply_to_from, entry.first!!, stripIrcFormatting(entry.second).take(80))
+        else                   -> stringResource(R.string.chat_in_reply_to, stripIrcFormatting(entry.second).take(80))
+    }
+    val goLabel = stringResource(R.string.chat_go_to_original)
     Text(
         text = label,
         style = MaterialTheme.typography.labelSmall,
@@ -177,8 +185,10 @@ internal fun ReplyQuote(
             // Jumps to the original, or fetches it when outside the loaded window.
             .clickable(
                 enabled = canScroll || (entry == null && onFetch != null),
+                onClickLabel = goLabel,
                 onClick = if (canScroll) onTap else (onFetch ?: {}),
             )
+            .semantics { contentDescription = spoken }
             .background(
                 MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
                 RoundedCornerShape(4.dp)
@@ -281,3 +291,14 @@ internal fun connectionDescription(connected: Boolean, connecting: Boolean): Str
         else -> R.string.vm_status_disconnected
     }
 )
+
+/** The word for a nick's channel mode prefix (~ & @ % +), or null for none. */
+@Composable
+internal fun nickModeName(prefix: Char?): String? = when (prefix) {
+    '~' -> stringResource(R.string.nick_mode_owner)
+    '&' -> stringResource(R.string.nick_mode_admin)
+    '@' -> stringResource(R.string.nick_mode_op)
+    '%' -> stringResource(R.string.nick_mode_halfop)
+    '+' -> stringResource(R.string.nick_mode_voice)
+    else -> null
+}

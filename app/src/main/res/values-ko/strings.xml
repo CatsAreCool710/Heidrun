@@ -664,6 +664,8 @@
     <string name="setting_line_spacing_normal">보통</string>
     <string name="setting_line_spacing_relaxed">넓게</string>
     <string name="setting_nicklist_font_label">닉 목록 글자 크기</string>
+    <string name="setting_size_smaller">작게</string>
+    <string name="setting_size_larger">크게</string>
     <string name="setting_nicklist_font_desc">너비와 별도로 닉 목록을 조정합니다. 패널을 넓히면 글자도 계속 커집니다.</string>
     <string name="setting_log_internal">내부 저장소</string>
     <string name="setting_logs_none">아직 저장된 로그가 없습니다</string>

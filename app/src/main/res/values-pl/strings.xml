@@ -664,6 +664,8 @@
     <string name="setting_line_spacing_normal">Normalny</string>
     <string name="setting_line_spacing_relaxed">Luźny</string>
     <string name="setting_nicklist_font_label">Rozmiar tekstu listy nicków</string>
+    <string name="setting_size_smaller">Mniejszy</string>
+    <string name="setting_size_larger">Większy</string>
     <string name="setting_nicklist_font_desc">Dostosowuje listę nicków niezależnie od jej szerokości. Poszerzenie panelu nadal powiększa tekst.</string>
     <string name="setting_log_internal">Pamięć wewnętrzna</string>
     <string name="setting_logs_none">Brak zapisanych logów</string>

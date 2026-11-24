@@ -664,6 +664,8 @@
     <string name="setting_line_spacing_normal">Normaal</string>
     <string name="setting_line_spacing_relaxed">Ruim</string>
     <string name="setting_nicklist_font_label">Tekstgrootte van de nicklijst</string>
+    <string name="setting_size_smaller">Kleiner</string>
+    <string name="setting_size_larger">Groter</string>
     <string name="setting_nicklist_font_desc">Past de nicklijst aan naast de breedte ervan. Het paneel breder maken vergroot de tekst nog steeds.</string>
     <string name="setting_log_internal">Interne opslag</string>
     <string name="setting_logs_none">Nog geen logs opgeslagen</string>

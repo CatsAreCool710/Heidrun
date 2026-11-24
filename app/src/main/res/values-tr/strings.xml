@@ -664,6 +664,8 @@
     <string name="setting_line_spacing_normal">Normal</string>
     <string name="setting_line_spacing_relaxed">Geniş</string>
     <string name="setting_nicklist_font_label">Kullanıcı listesi metin boyutu</string>
+    <string name="setting_size_smaller">Daha küçük</string>
+    <string name="setting_size_larger">Daha büyük</string>
     <string name="setting_nicklist_font_desc">Kullanıcı listesini genişliğinin yanı sıra ayarlar. Paneli genişletmek metni yine de büyütür.</string>
     <string name="setting_log_internal">Dahili depolama</string>
     <string name="setting_logs_none">Henüz kayıtlı günlük yok</string>

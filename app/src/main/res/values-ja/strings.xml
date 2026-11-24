@@ -664,6 +664,8 @@
     <string name="setting_line_spacing_normal">標準</string>
     <string name="setting_line_spacing_relaxed">広い</string>
     <string name="setting_nicklist_font_label">ニックリストの文字サイズ</string>
+    <string name="setting_size_smaller">小さく</string>
+    <string name="setting_size_larger">大きく</string>
     <string name="setting_nicklist_font_desc">幅の調整に加えてニックリストを調整します。パネルを広げると文字も大きくなります。</string>
     <string name="setting_log_internal">内部ストレージ</string>
     <string name="setting_logs_none">保存されたログはまだありません</string>

@@ -664,6 +664,8 @@
     <string name="setting_line_spacing_normal">正常</string>
     <string name="setting_line_spacing_relaxed">宽松</string>
     <string name="setting_nicklist_font_label">昵称列表文字大小</string>
+    <string name="setting_size_smaller">更小</string>
+    <string name="setting_size_larger">更大</string>
     <string name="setting_nicklist_font_desc">在宽度之外单独调整昵称列表。加宽面板仍会放大文字。</string>
     <string name="setting_log_internal">内部存储</string>
     <string name="setting_logs_none">尚未保存日志</string>

@@ -664,6 +664,8 @@
     <string name="setting_line_spacing_normal">Normal</string>
     <string name="setting_line_spacing_relaxed">Aéré</string>
     <string name="setting_nicklist_font_label">Taille du texte de la liste de pseudos</string>
+    <string name="setting_size_smaller">Plus petit</string>
+    <string name="setting_size_larger">Plus grand</string>
     <string name="setting_nicklist_font_desc">Ajuste la liste de pseudos en plus de sa largeur. Élargir le panneau agrandit toujours le texte.</string>
     <string name="setting_log_internal">Stockage interne</string>
     <string name="setting_logs_none">Aucun journal enregistré</string>

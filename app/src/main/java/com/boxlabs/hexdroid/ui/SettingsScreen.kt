@@ -912,7 +912,7 @@ fun SettingsScreen(
                             onClick = { if (currentIdx > 0) onUpdate { copy(fontScale = fontSteps[currentIdx - 1]) } },
                             enabled = currentIdx > 0,
                             modifier = Modifier.widthIn(min = 40.dp).focusHighlight(RoundedCornerShape(50))
-                        ) { Text("−") }
+                        ) { SymbolIcon("−", stringResource(R.string.setting_size_smaller)) }
                         Text(
                             "${(s.fontScale * 100).toInt()}%",
                             style = MaterialTheme.typography.bodyMedium,
@@ -922,7 +922,7 @@ fun SettingsScreen(
                             onClick = { if (currentIdx < fontSteps.lastIndex) onUpdate { copy(fontScale = fontSteps[currentIdx + 1]) } },
                             enabled = currentIdx < fontSteps.lastIndex,
                             modifier = Modifier.widthIn(min = 40.dp).focusHighlight(RoundedCornerShape(50))
-                        ) { Text("+") }
+                        ) { SymbolIcon("+", stringResource(R.string.setting_size_larger)) }
                     }
                     // Not on TV. A Slider consumes D-pad left and right to change its value
                     // and centre does nothing, so focus lands on it and cannot be moved off
@@ -1006,7 +1006,7 @@ fun SettingsScreen(
                             onClick = { onUpdate { copy(nicklistFontOffset = nicklistFontOffset - 1) } },
                             enabled = s.nicklistFontOffset > -3,
                             modifier = Modifier.widthIn(min = 40.dp).focusHighlight(RoundedCornerShape(50))
-                        ) { Text("\u2212") }
+                        ) { SymbolIcon("\u2212", stringResource(R.string.setting_size_smaller)) }
                         Text(
                             if (s.nicklistFontOffset > 0) "+${s.nicklistFontOffset}" else "${s.nicklistFontOffset}",
                             style = MaterialTheme.typography.bodyMedium,
@@ -1016,7 +1016,7 @@ fun SettingsScreen(
                             onClick = { onUpdate { copy(nicklistFontOffset = nicklistFontOffset + 1) } },
                             enabled = s.nicklistFontOffset < 4,
                             modifier = Modifier.widthIn(min = 40.dp).focusHighlight(RoundedCornerShape(50))
-                        ) { Text("+") }
+                        ) { SymbolIcon("+", stringResource(R.string.setting_size_larger)) }
                     }
                     Text(
                         stringResource(R.string.setting_nicklist_font_desc),

@@ -664,6 +664,8 @@
     <string name="setting_line_spacing_normal">Звичайний</string>
     <string name="setting_line_spacing_relaxed">Просторий</string>
     <string name="setting_nicklist_font_label">Розмір тексту списку ніків</string>
+    <string name="setting_size_smaller">Менше</string>
+    <string name="setting_size_larger">Більше</string>
     <string name="setting_nicklist_font_desc">Налаштовує список ніків додатково до його ширини. Розширення панелі й далі збільшує текст.</string>
     <string name="setting_log_internal">Внутрішнє сховище</string>
     <string name="setting_logs_none">Збережених журналів ще немає</string>

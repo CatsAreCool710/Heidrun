@@ -664,6 +664,8 @@
     <string name="setting_line_spacing_normal">عادي</string>
     <string name="setting_line_spacing_relaxed">واسع</string>
     <string name="setting_nicklist_font_label">حجم نص قائمة المستخدمين</string>
+    <string name="setting_size_smaller">أصغر</string>
+    <string name="setting_size_larger">أكبر</string>
     <string name="setting_nicklist_font_desc">يضبط قائمة المستخدمين إضافةً إلى عرضها. توسيع اللوحة يظل يكبّر النص.</string>
     <string name="setting_log_internal">التخزين الداخلي</string>
     <string name="setting_logs_none">لا توجد سجلات محفوظة بعد</string>

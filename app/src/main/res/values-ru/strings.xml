@@ -664,6 +664,8 @@
     <string name="setting_line_spacing_normal">Обычный</string>
     <string name="setting_line_spacing_relaxed">Просторный</string>
     <string name="setting_nicklist_font_label">Размер текста списка псевдонимов</string>
+    <string name="setting_size_smaller">Меньше</string>
+    <string name="setting_size_larger">Больше</string>
     <string name="setting_nicklist_font_desc">Настраивает список псевдонимов в дополнение к его ширине. Расширение панели по-прежнему увеличивает текст.</string>
     <string name="setting_log_internal">Внутренняя память</string>
     <string name="setting_logs_none">Сохранённых журналов пока нет</string>

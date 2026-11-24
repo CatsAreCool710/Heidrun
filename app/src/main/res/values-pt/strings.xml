@@ -664,6 +664,8 @@
     <string name="setting_line_spacing_normal">Normal</string>
     <string name="setting_line_spacing_relaxed">Amplo</string>
     <string name="setting_nicklist_font_label">Tamanho do texto da lista de nicks</string>
+    <string name="setting_size_smaller">Mais pequeno</string>
+    <string name="setting_size_larger">Maior</string>
     <string name="setting_nicklist_font_desc">Ajusta a lista de nicks além da largura dela. Alargar o painel continua aumentando o texto.</string>
     <string name="setting_log_internal">Armazenamento interno</string>
     <string name="setting_logs_none">Ainda não há registros salvos</string>

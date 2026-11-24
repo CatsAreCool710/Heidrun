@@ -664,6 +664,8 @@
     <string name="setting_line_spacing_normal">Normál</string>
     <string name="setting_line_spacing_relaxed">Laza</string>
     <string name="setting_nicklist_font_label">Becenévlista szövegmérete</string>
+    <string name="setting_size_smaller">Kisebb</string>
+    <string name="setting_size_larger">Nagyobb</string>
     <string name="setting_nicklist_font_desc">A becenévlistát a szélességén felül állítja. A panel szélesítése továbbra is nagyítja a szöveget.</string>
     <string name="setting_log_internal">Belső tárhely</string>
     <string name="setting_logs_none">Még nincsenek mentett naplók</string>

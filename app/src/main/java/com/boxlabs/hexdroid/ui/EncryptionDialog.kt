@@ -57,6 +57,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextOverflow
@@ -200,7 +201,7 @@ fun EncryptionDialog(
                         onClick = { pickedScheme = E2eScheme.AGE; importError = null },
                         label = { Text("+AGE") },
                                leadingIcon = if (pickedScheme == E2eScheme.AGE) {
-                                   { Text("🛡") }
+                                   { Text("🛡", Modifier.clearAndSetSemantics {}) }
                                } else null,
                     )
                     FilterChip(

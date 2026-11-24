@@ -664,6 +664,8 @@
     <string name="setting_line_spacing_normal">Normal</string>
     <string name="setting_line_spacing_relaxed">Locker</string>
     <string name="setting_nicklist_font_label">Textgröße der Nickliste</string>
+    <string name="setting_size_smaller">Kleiner</string>
+    <string name="setting_size_larger">Größer</string>
     <string name="setting_nicklist_font_desc">Passt die Nickliste zusätzlich zu ihrer Breite an. Ein Verbreitern des Bereichs vergrößert den Text weiterhin.</string>
     <string name="setting_log_internal">Interner Speicher</string>
     <string name="setting_logs_none">Noch keine Protokolle gespeichert</string>

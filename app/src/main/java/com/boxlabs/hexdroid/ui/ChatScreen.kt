@@ -231,6 +231,7 @@ import androidx.compose.ui.semantics.expand
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
@@ -4187,7 +4188,10 @@ fun ChatScreen(
 
         // Bottom sheet mode (original behaviour) – only when overlay is disabled
         if (!state.settings.portraitNicklistOverlay && showNickSheet && isChannel) {
+            // Named as a pane, so the screen reader says which sheet opened.
+            val sheetTitle = stringResource(R.string.chat_user_list)
             ModalBottomSheet(
+                modifier = Modifier.semantics { paneTitle = sheetTitle },
                 onDismissRequest = {
                     showNickSheet = false
                 }
@@ -4208,7 +4212,10 @@ fun ChatScreen(
         }
         // contentWindowInsets = WindowInsets(0) so we control insets ourselves.
         // imePadding() goes on the OUTER container, not inside the scroll
+        // Named as a pane, so the screen reader says which sheet opened.
+        val sheetTitle = stringResource(R.string.chat_channel_tools)
         ModalBottomSheet(
+            modifier = Modifier.semantics { paneTitle = sheetTitle },
             onDismissRequest = { showChanOps = false },
             contentWindowInsets = { WindowInsets(0) },
         ) {
@@ -4502,7 +4509,10 @@ fun ChatScreen(
 
         // Insets are handled by the content, not the sheet: see the note on the channel
         // tools sheet above.
+        // Named as a pane, so the screen reader says which sheet opened.
+        val sheetTitle = stringResource(R.string.chat_text_formatting)
         ModalBottomSheet(
+            modifier = Modifier.semantics { paneTitle = sheetTitle },
             onDismissRequest = { showColorPicker = false },
             sheetMaxWidth = 600.dp,
             contentWindowInsets = { WindowInsets(0) },
@@ -4922,7 +4932,10 @@ fun ChatScreen(
 
         // Insets are handled by the content, not the sheet: see the note on the channel
         // tools sheet above.
+        // Named as a pane, so the screen reader says which sheet opened.
+        val sheetTitle = ui.title
         ModalBottomSheet(
+            modifier = Modifier.semantics { paneTitle = sheetTitle },
             onDismissRequest = { showChanListSheet = false },
             contentWindowInsets = { WindowInsets(0) },
         ) {
@@ -5312,7 +5325,9 @@ fun ChatScreen(
             if (ctxMsg.from != null) append("<${ctxMsg.from}> ")
             append(stripIrcFormatting(ctxMsg.text))
         }
-        ModalBottomSheet(onDismissRequest = { longPressedMessage = null }) {
+        // Named as a pane, so the screen reader says which sheet opened.
+        val sheetTitle = stringResource(R.string.chat_message_actions)
+        ModalBottomSheet(onDismissRequest = { longPressedMessage = null }, modifier = Modifier.semantics { paneTitle = sheetTitle }) {
             Column(
                 Modifier
                     .fillMaxWidth()
@@ -5564,7 +5579,9 @@ fun ChatScreen(
     if (showNickActions && selectedNick.isNotBlank()) {
         val dccEnabled = state.settings.dccEnabled
         val dccSecure  = state.settings.dccSecure
-        ModalBottomSheet(onDismissRequest = { showNickActions = false }) {
+        // Named as a pane, so the screen reader says which sheet opened.
+        val sheetTitle = selectedNick
+        ModalBottomSheet(onDismissRequest = { showNickActions = false }, modifier = Modifier.semantics { paneTitle = sheetTitle }) {
             Column(
                 Modifier
                     .fillMaxWidth()

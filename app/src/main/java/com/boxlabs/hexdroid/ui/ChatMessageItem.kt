@@ -88,6 +88,7 @@ import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.expand
 import androidx.compose.ui.semantics.focused
 import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
@@ -637,7 +638,9 @@ internal fun ReactionDetailsSheet(
         if (selected == null) everyone else reactions[selected].orEmpty().map { it to emptyList() }
     val youLabel = stringResource(R.string.chat_reaction_you)
 
-    ModalBottomSheet(onDismissRequest = onDismiss) {
+    // Named as a pane, so the screen reader says which sheet opened.
+    val sheetTitle = stringResource(R.string.chat_reactions_title)
+    ModalBottomSheet(onDismissRequest = onDismiss, modifier = Modifier.semantics { paneTitle = sheetTitle }) {
         Column(
             Modifier
                 .fillMaxWidth()

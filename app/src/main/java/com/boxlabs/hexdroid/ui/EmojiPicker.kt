@@ -53,6 +53,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -154,7 +155,10 @@ fun EmojiPickerSheet(onPick: (String) -> Unit, onDismiss: () -> Unit) {
     var tab by remember { mutableIntStateOf(if (recents.isEmpty()) 1 else 0) }
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val recentLabel = stringResource(R.string.emoji_recent)
+    // Named as a pane, so the screen reader says which sheet opened.
+    val sheetTitle = stringResource(R.string.chat_cd_emoji)
     ModalBottomSheet(
+        modifier = Modifier.semantics { paneTitle = sheetTitle },
         onDismissRequest = onDismiss,
         sheetState = sheetState,
         contentWindowInsets = { WindowInsets(0) },

@@ -93,6 +93,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -918,7 +919,10 @@ fun NetworksScreen(
     }
 
     if (!railLayout && sheetProfile != null) {
+        // Named as a pane, so the screen reader says which sheet opened.
+        val sheetTitle = sheetProfile.name
         ModalBottomSheet(
+            modifier = Modifier.semantics { paneTitle = sheetTitle },
             onDismissRequest = { sheetId = null },
             sheetState = sheetState,
             contentWindowInsets = { WindowInsets(0) },

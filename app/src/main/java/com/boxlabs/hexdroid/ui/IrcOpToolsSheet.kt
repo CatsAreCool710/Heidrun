@@ -52,6 +52,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.paneTitle
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.boxlabs.hexdroid.R
@@ -62,7 +64,10 @@ import com.boxlabs.hexdroid.R
 internal fun IrcOpToolsSheet(netName: String, onSend: (String) -> Unit, onDismiss: () -> Unit) {
     // Insets are handled by the content, not the sheet: see the note on the channel
     // tools sheet in ChatScreen.
+    // Named as a pane, so the screen reader says which sheet opened.
+    val sheetTitle = stringResource(R.string.chat_ircop_tools)
     ModalBottomSheet(
+        modifier = Modifier.semantics { paneTitle = sheetTitle },
         onDismissRequest = onDismiss,
         contentWindowInsets = { WindowInsets(0) },
     ) {

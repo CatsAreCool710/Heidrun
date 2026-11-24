@@ -23,9 +23,12 @@ import android.content.Context
 import android.content.res.Configuration
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.focusable
+import androidx.compose.foundation.gestures.animateScrollBy
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.relocation.BringIntoViewRequester
@@ -45,6 +48,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onKeyEvent
@@ -287,5 +291,39 @@ fun Modifier.dpadActivate(onActivate: () -> Unit): Modifier {
         } else {
             false
         }
+    }
+}
+
+/**
+ * Page Up and Page Down scroll [state] by most of a screen while focus is anywhere inside it,
+ * for keyboard users. The scrolling column doesn't become a focus stop of its own, as the CVS
+ * scrolling-columns technique would make it: a screen reader reads such a stop as one long
+ * item holding the whole screen.
+ */
+@Composable
+fun Modifier.pageKeyScroll(state: ScrollState): Modifier {
+    val scope = rememberCoroutineScope()
+    return onKeyEvent { ev ->
+        pageKey(ev) { pages -> scope.launch { state.animateScrollBy(pages * state.viewportSize * 0.9f) } }
+    }
+}
+
+/** [pageKeyScroll] for a lazy list. */
+@Composable
+fun Modifier.pageKeyScroll(state: LazyListState): Modifier {
+    val scope = rememberCoroutineScope()
+    return onKeyEvent { ev ->
+        pageKey(ev) { pages ->
+            scope.launch { state.animateScrollBy(pages * state.layoutInfo.viewportSize.height * 0.9f) }
+        }
+    }
+}
+
+private fun pageKey(ev: KeyEvent, scroll: (Float) -> Unit): Boolean {
+    if (ev.type != KeyEventType.KeyDown) return false
+    return when (ev.key) {
+        Key.PageDown -> { scroll(1f); true }
+        Key.PageUp -> { scroll(-1f); true }
+        else -> false
     }
 }

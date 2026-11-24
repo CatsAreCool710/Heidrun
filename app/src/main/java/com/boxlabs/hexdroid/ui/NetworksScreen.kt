@@ -407,9 +407,11 @@ private fun NetworkDetailPane(
         profile.bouncerNetworkName.isNullOrBlank() &&
         isConn
 
+    val detailScroll = rememberScrollState()
     Column(
         modifier = modifier
-            .verticalScroll(rememberScrollState())
+            .pageKeyScroll(detailScroll)
+            .verticalScroll(detailScroll)
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {

@@ -192,6 +192,7 @@ fun AboutScreen(
                 .fillMaxSize()
                 .background(SITE_BG)
                 .padding(padding)
+                .pageKeyScroll(scroll)
                 .verticalScroll(scroll)
                 .padding(horizontal = 20.dp, vertical = 16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,

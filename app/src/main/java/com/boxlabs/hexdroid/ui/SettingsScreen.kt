@@ -798,6 +798,7 @@ fun SettingsScreen(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxHeight()
+                    .pageKeyScroll(listState)
                     .padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
 

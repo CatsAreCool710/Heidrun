@@ -904,6 +904,8 @@
     <string name="register_email_optional">E-posta (isteğe bağlı)</string>
     <string name="register_password">Parola</string>
     <string name="register_password_confirm">Parolayı doğrulayın</string>
+    <string name="register_email_missing">Bir e-posta adresi girin.</string>
+    <string name="register_password_mismatch">Parolalar eşleşmiyor.</string>
     <string name="register_action">Kaydol</string>
     <string name="register_code">Doğrulama kodu</string>
     <string name="register_verify_action">Doğrula</string>
@@ -1925,6 +1927,10 @@
     <string name="log_search_results">Sonuç: %1$d</string>
     <string name="log_search_more">En yeni %1$d sonuç gösteriliyor. Eskileri görmek için aramayı daraltın.</string>
     <string name="log_search_none">Eşleşme yok.</string>
+    <string name="find_previous_match">Önceki eşleşme</string>
+    <string name="find_next_match">Sonraki eşleşme</string>
+    <string name="find_close">Aramayı kapat</string>
+    <string name="find_position">%2$d eşleşmeden %1$d.</string>
     <string name="log_search_logging_off">Kayıt tutma kapalı, bu yüzden yalnızca daha önce kaydedilmiş kayıtlarda arama yapılabilir.</string>
     <string name="log_search_go">Mesaja git</string>
     <string name="log_search_searching">Aranıyor…</string>

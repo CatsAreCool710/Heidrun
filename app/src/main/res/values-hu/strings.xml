@@ -904,6 +904,8 @@
     <string name="register_email_optional">E-mail (nem kötelező)</string>
     <string name="register_password">Jelszó</string>
     <string name="register_password_confirm">Jelszó megerősítése</string>
+    <string name="register_email_missing">Adj meg egy e-mail-címet.</string>
+    <string name="register_password_mismatch">A jelszavak nem egyeznek.</string>
     <string name="register_action">Regisztráció</string>
     <string name="register_code">Ellenőrző kód</string>
     <string name="register_verify_action">Ellenőrzés</string>
@@ -1925,6 +1927,10 @@
     <string name="log_search_results">Találatok: %1$d</string>
     <string name="log_search_more">A legújabb %1$d látszik. A régebbiekhez szűkítsd a keresést.</string>
     <string name="log_search_none">Nincs találat.</string>
+    <string name="find_previous_match">Előző találat</string>
+    <string name="find_next_match">Következő találat</string>
+    <string name="find_close">Keresés bezárása</string>
+    <string name="find_position">%2$d találatból %1$d.</string>
     <string name="log_search_logging_off">A naplózás ki van kapcsolva, így csak a korábban mentett naplókban lehet keresni.</string>
     <string name="log_search_go">Ugrás az üzenethez</string>
     <string name="log_search_searching">Keresés…</string>

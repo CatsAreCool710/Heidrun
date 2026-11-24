@@ -57,8 +57,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -534,17 +537,19 @@ private fun AgmControls(
         HorizontalDivider()
     }
 
-    Text(stringResource(R.string.enc_paste_key), style = MaterialTheme.typography.labelMedium)
     OutlinedTextField(
         value = importText,
         onValueChange = onImportTextChange,
+        label = { Text(stringResource(R.string.enc_paste_key)) },
         placeholder = { Text(stringResource(R.string.enc_key_placeholder)) },
                       isError = importError != null,
                       singleLine = false,
                       modifier = Modifier.fillMaxWidth(),
     )
     if (importError != null) {
-        Text(importError, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+        Text(importError, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall,
+            // Read out as it appears, not only when focus reaches it.
+            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
     }
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
         OutlinedButton(onClick = onPasteFromClipboard, modifier = Modifier.weight(1f).focusHighlight(RoundedCornerShape(50))) { Text(stringResource(R.string.paste)) }
@@ -607,13 +612,15 @@ private fun BlowfishControls(
     OutlinedTextField(
         value = passphrase,
         onValueChange = onPassphraseChange,
-        placeholder = { Text(stringResource(R.string.enc_passphrase_placeholder)) },
+        label = { Text(stringResource(R.string.enc_passphrase_placeholder)) },
                       isError = importError != null,
                       singleLine = true,
                       modifier = Modifier.fillMaxWidth(),
     )
     if (importError != null) {
-        Text(importError, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+        Text(importError, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall,
+            // Read out as it appears, not only when focus reaches it.
+            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
     } else if (passphrase.isNotEmpty() && passphrase.length < 8) {
         Text(
             stringResource(R.string.enc_passphrase_weak),

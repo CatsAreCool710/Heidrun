@@ -727,6 +727,7 @@ fun SettingsScreen(
             OutlinedTextField(
                 value = searchQuery,
                 onValueChange = { searchQuery = it },
+                label = { Text(stringResource(R.string.buffer_toolbar_search_action)) },
                 singleLine = true,
                 leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
                 trailingIcon = {
@@ -1277,13 +1278,14 @@ fun SettingsScreen(
             }
             item {
                 Column(Modifier.fillMaxWidth()) {
-                    Text(stringResource(R.string.setting_paste_service), style = MaterialTheme.typography.titleSmall)
                     Text(stringResource(R.string.setting_paste_service_desc), style = MaterialTheme.typography.bodySmall)
                     Spacer(Modifier.height(4.dp))
                     val urlOk = s.pasteServiceUrl.isBlank() || PasteService.isUsable(s.pasteServiceUrl)
+                    // The field's own label, so a screen reader names it (a title above isn't tied to it).
                     OutlinedTextField(
                         value = s.pasteServiceUrl,
                         onValueChange = { v -> onUpdate { copy(pasteServiceUrl = v.trim()) } },
+                        label = { Text(stringResource(R.string.setting_paste_service)) },
                         placeholder = { Text("https://paste.example/api.php") },
                         isError = !urlOk,
                         supportingText = if (urlOk) null else ({ Text(stringResource(R.string.setting_paste_service_https)) }),
@@ -1444,20 +1446,20 @@ fun SettingsScreen(
             }
 
             item {
-                Text(stringResource(R.string.setting_quit_message), style = MaterialTheme.typography.titleSmall)
                 OutlinedTextField(
                     value = s.quitMessage,
                     onValueChange = { v -> onUpdate { copy(quitMessage = v) } },
+                    label = { Text(stringResource(R.string.setting_quit_message)) },
                     modifier = Modifier.fillMaxWidth(),
                     singleLine = true
                 )
             }
 
             item {
-                Text(stringResource(R.string.setting_part_message), style = MaterialTheme.typography.titleSmall)
                 OutlinedTextField(
                     value = s.partMessage,
                     onValueChange = { v -> onUpdate { copy(partMessage = v) } },
+                    label = { Text(stringResource(R.string.setting_part_message)) },
                     modifier = Modifier.fillMaxWidth(),
                     singleLine = true
                 )

@@ -904,6 +904,8 @@
     <string name="register_email_optional">البريد الإلكتروني (اختياري)</string>
     <string name="register_password">كلمة المرور</string>
     <string name="register_password_confirm">تأكيد كلمة المرور</string>
+    <string name="register_email_missing">أدخل عنوان بريد إلكتروني.</string>
+    <string name="register_password_mismatch">كلمتا المرور غير متطابقتين.</string>
     <string name="register_action">تسجيل</string>
     <string name="register_code">رمز التحقق</string>
     <string name="register_verify_action">تحقّق</string>
@@ -1925,6 +1927,10 @@
     <string name="log_search_results">النتائج: %1$d</string>
     <string name="log_search_more">تُعرض أحدث %1$d نتيجة. ضيّق البحث لرؤية الأقدم.</string>
     <string name="log_search_none">لا توجد نتائج.</string>
+    <string name="find_previous_match">التطابق السابق</string>
+    <string name="find_next_match">التطابق التالي</string>
+    <string name="find_close">إغلاق البحث</string>
+    <string name="find_position">التطابق %1$d من %2$d</string>
     <string name="log_search_logging_off">التسجيل متوقف، لذا يمكن البحث فقط في السجلات المحفوظة سابقاً.</string>
     <string name="log_search_go">الانتقال إلى الرسالة</string>
     <string name="log_search_searching">جارٍ البحث…</string>

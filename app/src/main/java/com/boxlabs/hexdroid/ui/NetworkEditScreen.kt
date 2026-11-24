@@ -1299,6 +1299,7 @@ fun NetworkEditScreen(
                 OutlinedTextField(
                     value = autoJoinText,
                     onValueChange = { autoJoinText = it },
+                    label = { Text(stringResource(R.string.network_section_autojoin)) },
                     minLines = 4,
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -1333,6 +1334,7 @@ fun NetworkEditScreen(
                 OutlinedTextField(
                     value = autoCommandsText,
                     onValueChange = { autoCommandsText = it },
+                    label = { Text(stringResource(R.string.network_section_postcmds)) },
                     minLines = 3,
                     modifier = Modifier.fillMaxWidth(),
                     supportingText = {
@@ -1544,10 +1546,6 @@ fun NetworkEditScreen(
                 }
 
                 Text(
-                    stringResource(R.string.network_highlight_ignore_label),
-                    style = MaterialTheme.typography.bodyMedium
-                )
-                Text(
                     stringResource(R.string.network_highlight_ignore_desc),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -1555,6 +1553,7 @@ fun NetworkEditScreen(
                 OutlinedTextField(
                     value = highlightIgnoreText,
                     onValueChange = { highlightIgnoreText = it },
+                    label = { Text(stringResource(R.string.network_highlight_ignore_label)) },
                     placeholder = { Text(stringResource(R.string.network_highlight_ignore_hint)) },
                     modifier = Modifier.fillMaxWidth(),
                     minLines = 2

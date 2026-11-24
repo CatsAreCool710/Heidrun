@@ -904,6 +904,8 @@
     <string name="register_email_optional">Эл. почта (необязательно)</string>
     <string name="register_password">Пароль</string>
     <string name="register_password_confirm">Подтвердите пароль</string>
+    <string name="register_email_missing">Введите адрес электронной почты.</string>
+    <string name="register_password_mismatch">Пароли не совпадают.</string>
     <string name="register_action">Зарегистрировать</string>
     <string name="register_code">Код подтверждения</string>
     <string name="register_verify_action">Подтвердить</string>
@@ -1925,6 +1927,10 @@
     <string name="log_search_results">Найдено: %1$d</string>
     <string name="log_search_more">Показаны %1$d самых новых. Уточните поиск, чтобы увидеть более старые.</string>
     <string name="log_search_none">Ничего не найдено.</string>
+    <string name="find_previous_match">Предыдущее совпадение</string>
+    <string name="find_next_match">Следующее совпадение</string>
+    <string name="find_close">Закрыть поиск</string>
+    <string name="find_position">Совпадение %1$d из %2$d</string>
     <string name="log_search_logging_off">Запись логов выключена, поэтому искать можно только в сохранённых ранее логах.</string>
     <string name="log_search_go">К сообщению</string>
     <string name="log_search_searching">Поиск…</string>

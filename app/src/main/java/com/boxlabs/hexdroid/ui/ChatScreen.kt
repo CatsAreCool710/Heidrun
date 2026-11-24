@@ -221,10 +221,12 @@ import androidx.compose.ui.platform.toClipEntry
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
@@ -1183,7 +1185,7 @@ fun ChatScreen(
 							OutlinedTextField(
 								value = query,
 								onValueChange = { query = it },
-								placeholder = { Text(stringResource(R.string.buffer_toolbar_search_placeholder)) },
+								label = { Text(stringResource(R.string.buffer_toolbar_search_placeholder)) },
 								singleLine = true,
 								modifier = Modifier.fillMaxWidth()
 							)
@@ -3057,23 +3059,30 @@ fun ChatScreen(
                         modifier = Modifier.weight(1f, fill = false).widthIn(max = 180.dp),
                     )
                     Spacer(Modifier.width(6.dp))
+                    // Read as "Match 3 of 10", and announced as Next and Previous move it.
+                    val positionText = stringResource(R.string.find_position, cur + 1, matchCount)
                     Text(
                         text = "${cur + 1} / $matchCount",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.clearAndSetSemantics {
+                            contentDescription = positionText
+                            liveRegion = LiveRegionMode.Polite
+                        },
                     )
+                    // Standard IconButton size: a 48dp touch target around the small arrow.
                     IconButton(onClick = { onFindNavigate(-1) }, enabled = cur > 0,
-                        modifier = Modifier.size(32.dp).focusHighlight(CircleShape)) {
-                        Icon(Icons.Default.KeyboardArrowUp, "Previous match",
+                        modifier = Modifier.focusHighlight(CircleShape)) {
+                        Icon(Icons.Default.KeyboardArrowUp, stringResource(R.string.find_previous_match),
                             modifier = Modifier.size(18.dp))
                     }
                     IconButton(onClick = { onFindNavigate(1) }, enabled = cur < matchCount - 1,
-                        modifier = Modifier.size(32.dp).focusHighlight(CircleShape)) {
-                        Icon(Icons.Default.KeyboardArrowDown, "Next match",
+                        modifier = Modifier.focusHighlight(CircleShape)) {
+                        Icon(Icons.Default.KeyboardArrowDown, stringResource(R.string.find_next_match),
                             modifier = Modifier.size(18.dp))
                     }
-                    IconButton(onClick = onCloseFindOverlay, modifier = Modifier.size(32.dp).focusHighlight(CircleShape)) {
-                        Icon(Icons.Default.Close, "Close search", modifier = Modifier.size(18.dp))
+                    IconButton(onClick = onCloseFindOverlay, modifier = Modifier.focusHighlight(CircleShape)) {
+                        Icon(Icons.Default.Close, stringResource(R.string.find_close), modifier = Modifier.size(18.dp))
                     }
                 }
             }

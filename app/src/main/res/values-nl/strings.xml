@@ -904,6 +904,8 @@
     <string name="register_email_optional">E-mail (optioneel)</string>
     <string name="register_password">Wachtwoord</string>
     <string name="register_password_confirm">Wachtwoord bevestigen</string>
+    <string name="register_email_missing">Voer een e-mailadres in.</string>
+    <string name="register_password_mismatch">De wachtwoorden komen niet overeen.</string>
     <string name="register_action">Registreren</string>
     <string name="register_code">Verificatiecode</string>
     <string name="register_verify_action">Verifiëren</string>
@@ -1925,6 +1927,10 @@
     <string name="log_search_results">Resultaten: %1$d</string>
     <string name="log_search_more">De nieuwste %1$d worden getoond. Verfijn de zoekopdracht om oudere te zien.</string>
     <string name="log_search_none">Geen resultaten.</string>
+    <string name="find_previous_match">Vorige overeenkomst</string>
+    <string name="find_next_match">Volgende overeenkomst</string>
+    <string name="find_close">Zoeken sluiten</string>
+    <string name="find_position">Overeenkomst %1$d van %2$d</string>
     <string name="log_search_logging_off">Loggen staat uit, dus alleen eerder opgeslagen logs kunnen worden doorzocht.</string>
     <string name="log_search_go">Naar bericht</string>
     <string name="log_search_searching">Zoeken…</string>

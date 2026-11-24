@@ -904,6 +904,8 @@
     <string name="register_email_optional">メールアドレス (任意)</string>
     <string name="register_password">パスワード</string>
     <string name="register_password_confirm">パスワードの確認</string>
+    <string name="register_email_missing">メールアドレスを入力してください。</string>
+    <string name="register_password_mismatch">パスワードが一致しません。</string>
     <string name="register_action">登録</string>
     <string name="register_code">確認コード</string>
     <string name="register_verify_action">確認</string>
@@ -1925,6 +1927,10 @@
     <string name="log_search_results">結果: %1$d 件</string>
     <string name="log_search_more">新しい順に %1$d 件を表示しています。古いものを見るには検索を絞り込んでください。</string>
     <string name="log_search_none">見つかりませんでした。</string>
+    <string name="find_previous_match">前の一致</string>
+    <string name="find_next_match">次の一致</string>
+    <string name="find_close">検索を閉じる</string>
+    <string name="find_position">%2$d 件中 %1$d 件目</string>
     <string name="log_search_logging_off">ログ記録がオフのため、以前に保存されたログだけを検索できます。</string>
     <string name="log_search_go">メッセージへ移動</string>
     <string name="log_search_searching">検索中…</string>

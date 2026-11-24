@@ -905,6 +905,8 @@
     <string name="register_email_optional">Email (optional)</string>
     <string name="register_password">Password</string>
     <string name="register_password_confirm">Confirm password</string>
+    <string name="register_email_missing">Enter an email address.</string>
+    <string name="register_password_mismatch">The passwords don\'t match.</string>
     <string name="register_action">Register</string>
     <string name="register_code">Verification code</string>
     <string name="register_verify_action">Verify</string>
@@ -1924,6 +1926,10 @@
     <string name="log_search_results">Results: %1$d</string>
     <string name="log_search_more">Showing the newest %1$d. Narrow the search to see older ones.</string>
     <string name="log_search_none">No matches.</string>
+    <string name="find_previous_match">Previous match</string>
+    <string name="find_next_match">Next match</string>
+    <string name="find_close">Close search</string>
+    <string name="find_position">Match %1$d of %2$d</string>
     <string name="log_search_logging_off">Logging is off, so only logs saved before can be searched.</string>
     <string name="log_search_go">Go to message</string>
     <string name="log_search_searching">Searching…</string>

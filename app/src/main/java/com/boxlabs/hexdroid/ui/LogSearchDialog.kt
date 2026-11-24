@@ -120,7 +120,7 @@ fun LogSearchDialog(
                         onValueChange = { text = it },
                         modifier = Modifier.fillMaxWidth(),
                         singleLine = true,
-                        placeholder = { Text(stringResource(R.string.log_search_hint)) },
+                        label = { Text(stringResource(R.string.log_search_hint)) },
                         leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
                         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                         keyboardActions = KeyboardActions(onSearch = { run() }),

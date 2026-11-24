@@ -904,6 +904,8 @@
     <string name="register_email_optional">电子邮件（可选）</string>
     <string name="register_password">密码</string>
     <string name="register_password_confirm">确认密码</string>
+    <string name="register_email_missing">请输入电子邮件地址。</string>
+    <string name="register_password_mismatch">两次输入的密码不一致。</string>
     <string name="register_action">注册</string>
     <string name="register_code">验证码</string>
     <string name="register_verify_action">验证</string>
@@ -1925,6 +1927,10 @@
     <string name="log_search_results">结果:%1$d 条</string>
     <string name="log_search_more">显示最新的 %1$d 条。缩小搜索范围可查看更早的结果。</string>
     <string name="log_search_none">没有匹配结果。</string>
+    <string name="find_previous_match">上一个匹配</string>
+    <string name="find_next_match">下一个匹配</string>
+    <string name="find_close">关闭搜索</string>
+    <string name="find_position">第 %1$d 个，共 %2$d 个</string>
     <string name="log_search_logging_off">日志记录已关闭,只能搜索以前保存的日志。</string>
     <string name="log_search_go">跳到消息</string>
     <string name="log_search_searching">正在搜索…</string>

@@ -39,6 +39,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -203,13 +206,8 @@ fun WelcomeScreen(
 
                     Spacer(Modifier.height(24.dp))
 
-                    Text(
-                        text = stringResource(R.string.welcome_nick_label),
-                        style = MaterialTheme.typography.titleSmall,
-                        modifier = Modifier.fillMaxWidth()
-                    )
-                    Spacer(Modifier.height(8.dp))
                     OutlinedTextField(
+                        label = { Text(stringResource(R.string.welcome_nick_label)) },
                         value = nick,
                         onValueChange = { v ->
                             nick = v.trim().take(16)
@@ -222,7 +220,8 @@ fun WelcomeScreen(
                         placeholder = { Text(stringResource(R.string.welcome_nick_hint)) },
                         supportingText = {
                             if (nickError != null) {
-                                Text(nickError!!, color = MaterialTheme.colorScheme.error)
+                                Text(nickError!!, color = MaterialTheme.colorScheme.error,
+                                    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
                             } else {
                                 Text(stringResource(R.string.welcome_nick_helper))
                             }

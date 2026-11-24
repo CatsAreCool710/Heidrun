@@ -904,6 +904,8 @@
     <string name="register_email_optional">E-mail (opcjonalnie)</string>
     <string name="register_password">Hasło</string>
     <string name="register_password_confirm">Potwierdź hasło</string>
+    <string name="register_email_missing">Wpisz adres e-mail.</string>
+    <string name="register_password_mismatch">Hasła nie są zgodne.</string>
     <string name="register_action">Zarejestruj</string>
     <string name="register_code">Kod weryfikacyjny</string>
     <string name="register_verify_action">Zweryfikuj</string>
@@ -1925,6 +1927,10 @@
     <string name="log_search_results">Wyniki: %1$d</string>
     <string name="log_search_more">Pokazano %1$d najnowszych. Zawęź wyszukiwanie, aby zobaczyć starsze.</string>
     <string name="log_search_none">Brak wyników.</string>
+    <string name="find_previous_match">Poprzednie dopasowanie</string>
+    <string name="find_next_match">Następne dopasowanie</string>
+    <string name="find_close">Zamknij wyszukiwanie</string>
+    <string name="find_position">Dopasowanie %1$d z %2$d</string>
     <string name="log_search_logging_off">Logowanie jest wyłączone, więc można przeszukać tylko wcześniej zapisane logi.</string>
     <string name="log_search_go">Przejdź do wiadomości</string>
     <string name="log_search_searching">Wyszukiwanie…</string>

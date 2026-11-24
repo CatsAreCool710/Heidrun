@@ -904,6 +904,8 @@
     <string name="register_email_optional">Ел. пошта (необов\'язково)</string>
     <string name="register_password">Пароль</string>
     <string name="register_password_confirm">Підтвердьте пароль</string>
+    <string name="register_email_missing">Введіть адресу електронної пошти.</string>
+    <string name="register_password_mismatch">Паролі не збігаються.</string>
     <string name="register_action">Зареєструвати</string>
     <string name="register_code">Код підтвердження</string>
     <string name="register_verify_action">Підтвердити</string>
@@ -1925,6 +1927,10 @@
     <string name="log_search_results">Знайдено: %1$d</string>
     <string name="log_search_more">Показано %1$d найновіших. Уточніть пошук, щоб побачити старіші.</string>
     <string name="log_search_none">Нічого не знайдено.</string>
+    <string name="find_previous_match">Попередній збіг</string>
+    <string name="find_next_match">Наступний збіг</string>
+    <string name="find_close">Закрити пошук</string>
+    <string name="find_position">Збіг %1$d з %2$d</string>
     <string name="log_search_logging_off">Запис логів вимкнено, тож шукати можна лише в раніше збережених логах.</string>
     <string name="log_search_go">До повідомлення</string>
     <string name="log_search_searching">Пошук…</string>

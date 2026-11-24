@@ -171,6 +171,10 @@ fun RegistrationDialog(
                             },
                             singleLine = true,
                             isError = emailRequired && email.isBlank(),
+                            // Said in words, not only by the red outline, so a screen reader reads it.
+                            supportingText = if (emailRequired && email.isBlank()) {
+                                { Text(stringResource(R.string.register_email_missing)) }
+                            } else null,
                             modifier = Modifier.fillMaxWidth(),
                         )
                         OutlinedTextField(
@@ -188,6 +192,9 @@ fun RegistrationDialog(
                             singleLine = true,
                             visualTransformation = PasswordVisualTransformation(),
                             isError = confirm.isNotEmpty() && confirm != password,
+                            supportingText = if (confirm.isNotEmpty() && confirm != password) {
+                                { Text(stringResource(R.string.register_password_mismatch)) }
+                            } else null,
                             modifier = Modifier.fillMaxWidth(),
                         )
                     }

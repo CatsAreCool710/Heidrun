@@ -904,6 +904,8 @@
     <string name="register_email_optional">이메일 (선택)</string>
     <string name="register_password">비밀번호</string>
     <string name="register_password_confirm">비밀번호 확인</string>
+    <string name="register_email_missing">이메일 주소를 입력하세요.</string>
+    <string name="register_password_mismatch">비밀번호가 일치하지 않습니다.</string>
     <string name="register_action">등록</string>
     <string name="register_code">인증 코드</string>
     <string name="register_verify_action">인증</string>
@@ -1925,6 +1927,10 @@
     <string name="log_search_results">결과: %1$d개</string>
     <string name="log_search_more">최신 %1$d개를 표시합니다. 이전 결과를 보려면 검색 범위를 좁히세요.</string>
     <string name="log_search_none">결과가 없습니다.</string>
+    <string name="find_previous_match">이전 결과</string>
+    <string name="find_next_match">다음 결과</string>
+    <string name="find_close">검색 닫기</string>
+    <string name="find_position">%2$d개 중 %1$d번째</string>
     <string name="log_search_logging_off">로그 기록이 꺼져 있어 이전에 저장된 로그만 검색할 수 있습니다.</string>
     <string name="log_search_go">메시지로 이동</string>
     <string name="log_search_searching">검색 중…</string>

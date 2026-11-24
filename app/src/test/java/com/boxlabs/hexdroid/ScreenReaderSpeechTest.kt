@@ -74,6 +74,8 @@ class ScreenReaderSpeechTest {
         val on = UiSettings(readMessagesAloud = true, readEventsAloud = false)
         assertEquals(true, readsAloud(off, from = null, isFromMe = false, isConnAlert = true))
         assertEquals(true, readsAloud(on, from = null, isFromMe = false, isConnAlert = true))
+        // With events read too, it is still one decision, so one reading.
+        assertEquals(true, readsAloud(on.copy(readEventsAloud = true), from = null, isFromMe = false, isConnAlert = true))
         // Other event lines still follow the settings.
         assertEquals(false, readsAloud(on, from = null, isFromMe = false, isConnAlert = false))
         assertEquals(false, readsAloud(off, from = "alice", isFromMe = false, isConnAlert = false))

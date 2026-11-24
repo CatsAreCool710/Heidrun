@@ -553,6 +553,8 @@ class IrcViewModel(
         java.util.concurrent.ConcurrentHashMap()
     internal val connStatusLock = Any()
     internal val CONN_STATUS_DEDUP_WINDOW_MS = 60_000L
+    /** The connection alert last read aloud, keyed "netId|text", and when: see firstConnAlert. */
+    internal val lastSpokenConnAlert = java.util.concurrent.atomic.AtomicReference<Pair<String, Long>?>(null)
     /**
      * The last server `ERROR :...` per network, as (text, epoch ms), so a disconnect with a generic
      * reason can recover the server's explanation (e.g. "SASL required"). Only used within

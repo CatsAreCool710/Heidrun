@@ -20,6 +20,9 @@
 
 package com.boxlabs.hexdroid.ui
 
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.material3.minimumInteractiveComponentSize
+import androidx.compose.ui.semantics.Role
 import com.boxlabs.hexdroid.ui.tour.TourTarget
 import com.boxlabs.hexdroid.ui.tour.tourTarget
 
@@ -879,17 +882,16 @@ fun TransfersScreen(
                     if (section == TransfersSection.SETTINGS) {
                         item {
                             Row(
-                                Modifier.fillMaxWidth(),
+                                Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(16.dp)).toggleable(value = dccEnabled, role = Role.Switch, onValueChange = { onSetDccEnabled(it) }),
                                 horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 Text(stringResource(R.string.transfers_enable_dcc))
                                 Switch(
                                     checked = dccEnabled,
-                                    onCheckedChange = { onSetDccEnabled(it) },
+                                    onCheckedChange = null,
                                     modifier = Modifier
-                                        .tourTarget(TourTarget.TRANSFERS_ENABLE_DCC)
-                                        .focusHighlight(RoundedCornerShape(16.dp)),
+                                        .tourTarget(TourTarget.TRANSFERS_ENABLE_DCC).minimumInteractiveComponentSize(),
                                 )
                             }
                         }

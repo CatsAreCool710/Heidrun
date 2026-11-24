@@ -81,6 +81,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -158,6 +159,7 @@ import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.VerticalDivider
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.material3.ripple
 import androidx.compose.material3.surfaceColorAtElevation
@@ -218,6 +220,7 @@ import androidx.compose.ui.platform.toClipEntry
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextRange
@@ -1162,10 +1165,11 @@ fun ChatScreen(
 								singleLine = true,
 								modifier = Modifier.fillMaxWidth()
 							)
-							Row(verticalAlignment = Alignment.CenterVertically) {
+							Row(Modifier.toggleable(value = globalSearch, role = Role.Checkbox, onValueChange = { globalSearch = it }), verticalAlignment = Alignment.CenterVertically) {
 								androidx.compose.material3.Checkbox(
 									checked = globalSearch,
-									onCheckedChange = { globalSearch = it }
+									onCheckedChange = null,
+									modifier = Modifier.minimumInteractiveComponentSize(),
 								)
 								Text(
 									stringResource(R.string.buffer_toolbar_search_global),
@@ -4168,12 +4172,12 @@ fun ChatScreen(
                             Modifier
                                 .fillMaxWidth()
                                 .focusHighlight(RoundedCornerShape(8.dp))
-                                .clickable { toggle() }
+                                .toggleable(value = active, role = Role.Switch, onValueChange = { toggle() })
                                 .padding(vertical = 6.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(12.dp)
                         ) {
-                            Switch(checked = active, onCheckedChange = { toggle() })
+                            Switch(checked = active, onCheckedChange = null, modifier = Modifier.minimumInteractiveComponentSize())
                             Column(Modifier.weight(1f)) {
                                 Text(label, style = MaterialTheme.typography.bodyMedium)
                                 Text(

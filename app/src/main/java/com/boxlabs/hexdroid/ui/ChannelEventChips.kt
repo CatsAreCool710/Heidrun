@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
@@ -37,10 +38,12 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.boxlabs.hexdroid.R
 import com.boxlabs.hexdroid.data.EventPrefs
@@ -118,7 +121,7 @@ internal fun ChannelEventChips(
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(16.dp)).toggleable(value = prefs.smartFilter, role = Role.Switch, onValueChange = { on -> onChange { p -> p.copy(smartFilter = on) } }), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text(stringResource(R.string.setting_smart_filter))
                 Text(
@@ -129,8 +132,8 @@ internal fun ChannelEventChips(
             }
             Switch(
                 checked = prefs.smartFilter,
-                onCheckedChange = { on -> onChange { p -> p.copy(smartFilter = on) } },
-                modifier = Modifier.focusHighlight(RoundedCornerShape(16.dp)),
+                onCheckedChange = null,
+                modifier = Modifier.minimumInteractiveComponentSize(),
             )
         }
     }

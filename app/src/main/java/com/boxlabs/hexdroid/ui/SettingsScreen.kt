@@ -1419,7 +1419,7 @@ fun SettingsScreen(
             item {
                 Card(Modifier.fillMaxWidth()) {
                     Row(
-                        Modifier.fillMaxWidth().padding(12.dp),
+                        Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(16.dp)).toggleable(value = s.rawLog, role = Role.Switch, onValueChange = { want -> onUpdate { copy(rawLog = want) } }).padding(12.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Column(Modifier.weight(1f)) {
@@ -1428,8 +1428,8 @@ fun SettingsScreen(
                         }
                         Switch(
                             checked = s.rawLog,
-                            onCheckedChange = { want -> onUpdate { copy(rawLog = want) } },
-                            modifier = Modifier.focusHighlight(RoundedCornerShape(16.dp)),
+                            onCheckedChange = null,
+                            modifier = Modifier.minimumInteractiveComponentSize(),
                         )
                     }
                 }
@@ -1517,7 +1517,7 @@ fun SettingsScreen(
                 // disabled (and forced off) rather than doing nothing.
                 Column(Modifier.fillMaxWidth()) {
                     Row(
-                        Modifier.fillMaxWidth(),
+                        Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(16.dp)).toggleable(value = s.connectOnBoot, enabled = s.keepAliveInBackground, role = Role.Switch, onValueChange = { want -> onUpdate { copy(connectOnBoot = want) } }),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
@@ -1529,8 +1529,8 @@ fun SettingsScreen(
                             // on when keep-alive was re-enabled.
                             checked = s.connectOnBoot,
                             enabled = s.keepAliveInBackground,
-                            onCheckedChange = { want -> onUpdate { copy(connectOnBoot = want) } },
-                            modifier = Modifier.focusHighlight(RoundedCornerShape(16.dp)),
+                            onCheckedChange = null,
+                            modifier = Modifier.minimumInteractiveComponentSize(),
                         )
                     }
                     Text(
@@ -1539,7 +1539,7 @@ fun SettingsScreen(
                     )
 
                     Row(
-                        Modifier.fillMaxWidth().padding(top = 8.dp),
+                        Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(16.dp)).toggleable(value = s.connectOnBootWifiOnly, enabled = s.keepAliveInBackground && s.connectOnBoot, role = Role.Switch, onValueChange = { want -> onUpdate { copy(connectOnBootWifiOnly = want) } }).padding(top = 8.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
@@ -1554,8 +1554,8 @@ fun SettingsScreen(
                         Switch(
                             checked = s.connectOnBootWifiOnly,
                             enabled = s.keepAliveInBackground && s.connectOnBoot,
-                            onCheckedChange = { want -> onUpdate { copy(connectOnBootWifiOnly = want) } },
-                            modifier = Modifier.focusHighlight(RoundedCornerShape(16.dp)),
+                            onCheckedChange = null,
+                            modifier = Modifier.minimumInteractiveComponentSize(),
                         )
                     }
                 }
@@ -1569,7 +1569,13 @@ fun SettingsScreen(
                 val current = com.boxlabs.hexdroid.push.WebPushManager.currentDistributor(ctx)
                 Column(Modifier.fillMaxWidth()) {
                     Row(
-                        Modifier.fillMaxWidth(),
+                        Modifier
+                            .fillMaxWidth()
+                            .focusHighlight(RoundedCornerShape(16.dp))
+                            .toggleable(value = s.webPushEnabled, enabled = distributors.isNotEmpty(), role = Role.Switch) { want ->
+                                onUpdate { copy(webPushEnabled = want) }
+                                onWebPushToggled(want)
+                            },
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
@@ -1577,11 +1583,8 @@ fun SettingsScreen(
                         Switch(
                             checked = s.webPushEnabled,
                             enabled = distributors.isNotEmpty(),
-                            onCheckedChange = { want ->
-                                onUpdate { copy(webPushEnabled = want) }
-                                onWebPushToggled(want)
-                            },
-                            modifier = Modifier.focusHighlight(RoundedCornerShape(16.dp)),
+                            onCheckedChange = null,
+                            modifier = Modifier.minimumInteractiveComponentSize(),
                         )
                     }
                     Text(

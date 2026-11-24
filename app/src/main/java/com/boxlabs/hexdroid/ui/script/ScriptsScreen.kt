@@ -23,12 +23,15 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.width
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import com.boxlabs.hexdroid.R
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.foundation.layout.Column
@@ -305,7 +308,7 @@ private fun ScriptRow(
 ) {
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(12.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.focusHighlight(RoundedCornerShape(16.dp)).toggleable(value = s.enabled, role = Role.Switch, onValueChange = { onToggle(s.name, it) }), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         Text(s.name, fontWeight = FontWeight.SemiBold)
@@ -316,8 +319,8 @@ private fun ScriptRow(
                 }
                 Switch(
                     checked = s.enabled,
-                    onCheckedChange = { onToggle(s.name, it) },
-                    modifier = Modifier.focusHighlight(RoundedCornerShape(16.dp)),
+                    onCheckedChange = null,
+                    modifier = Modifier.minimumInteractiveComponentSize(),
                 )
             }
             // Show the load error in full

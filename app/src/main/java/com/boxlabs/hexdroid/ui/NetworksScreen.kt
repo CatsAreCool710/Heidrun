@@ -19,6 +19,9 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
 package com.boxlabs.hexdroid.ui
 
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.material3.minimumInteractiveComponentSize
+import androidx.compose.ui.semantics.Role
 import com.boxlabs.hexdroid.ui.tour.TourTarget
 import com.boxlabs.hexdroid.ui.tour.tourTarget
 
@@ -114,7 +117,7 @@ private fun DetailSwitch(
             .fillMaxWidth()
             .clip(shape)
             .focusHighlight(shape)
-            .clickable { onCheckedChange(!checked) }
+            .toggleable(value = checked, role = Role.Switch, onValueChange = onCheckedChange)
             .padding(horizontal = 4.dp)
             .heightIn(min = 44.dp)
     ) {
@@ -127,7 +130,7 @@ private fun DetailSwitch(
                 .weight(1f)
                 .padding(end = 8.dp)
         )
-        Switch(checked = checked, onCheckedChange = onCheckedChange)
+        Switch(checked = checked, onCheckedChange = null, modifier = Modifier.minimumInteractiveComponentSize())
     }
 }
 
@@ -147,7 +150,7 @@ private fun CompactSwitch(
         modifier = modifier
             .clip(shape)
             .focusHighlight(shape)
-            .clickable { onCheckedChange(!checked) }
+            .toggleable(value = checked, role = Role.Switch, onValueChange = onCheckedChange)
             .padding(start = 4.dp)
             .heightIn(min = 36.dp)
     ) {
@@ -163,8 +166,8 @@ private fun CompactSwitch(
         )
         Switch(
             checked = checked,
-            onCheckedChange = onCheckedChange,
-            modifier = Modifier.graphicsLayer { scaleX = 0.8f; scaleY = 0.8f }
+            onCheckedChange = null,
+            modifier = Modifier.graphicsLayer { scaleX = 0.8f; scaleY = 0.8f }.minimumInteractiveComponentSize()
         )
     }
 }

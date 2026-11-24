@@ -28,6 +28,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -45,6 +46,7 @@ import androidx.compose.material.icons.filled.Translate
 import androidx.compose.material.icons.filled.VpnKey
 import androidx.compose.material3.*
 import android.widget.Toast
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.runtime.*
@@ -611,33 +613,33 @@ fun NetworkEditScreen(
                 HorizontalDivider(Modifier.padding(vertical = 12.dp))
 
                 Row(
-                    Modifier.fillMaxWidth(),
+                    Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(16.dp)).toggleable(value = tls, role = Role.Switch, onValueChange = { tls = it }),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(stringResource(R.string.network_use_tls_label))
-                    Switch(checked = tls, onCheckedChange = { tls = it }, modifier = Modifier.focusHighlight(RoundedCornerShape(16.dp)))
+                    Switch(checked = tls, onCheckedChange = null, modifier = Modifier.minimumInteractiveComponentSize())
                 }
 
                 AnimatedVisibility(visible = !tls) {
                     Row(
-                        Modifier.fillMaxWidth(),
+                        Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(16.dp)).toggleable(value = allowInsecurePlaintext, role = Role.Switch, onValueChange = { allowInsecurePlaintext = it }),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(stringResource(R.string.network_allow_plaintext))
-                        Switch(checked = allowInsecurePlaintext, onCheckedChange = { allowInsecurePlaintext = it }, modifier = Modifier.focusHighlight(RoundedCornerShape(16.dp)))
+                        Switch(checked = allowInsecurePlaintext, onCheckedChange = null, modifier = Modifier.minimumInteractiveComponentSize())
                     }
                 }
 
                 if (tls) {
                     Row(
-                        Modifier.fillMaxWidth(),
+                        Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(16.dp)).toggleable(value = allowInvalidCerts, role = Role.Switch, onValueChange = { allowInvalidCerts = it }),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(stringResource(R.string.network_allow_invalid_certs))
-                        Switch(checked = allowInvalidCerts, onCheckedChange = { allowInvalidCerts = it }, modifier = Modifier.focusHighlight(RoundedCornerShape(16.dp)))
+                        Switch(checked = allowInvalidCerts, onCheckedChange = null, modifier = Modifier.minimumInteractiveComponentSize())
                     }
 
                     // STS: with a TLS-only policy for this host, connections use TLS with strict
@@ -852,31 +854,31 @@ fun NetworkEditScreen(
 
             CardSection(stringResource(R.string.network_section_autoconnect), visible = shown(NetEditSection.AUTOCONNECT)) {
                 Row(
-                    Modifier.fillMaxWidth(),
+                    Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(16.dp)).toggleable(value = autoConnect, role = Role.Switch, onValueChange = { autoConnect = it }),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(stringResource(R.string.network_auto_connect_label))
-                    Switch(checked = autoConnect, onCheckedChange = { autoConnect = it }, modifier = Modifier.focusHighlight(RoundedCornerShape(16.dp)))
+                    Switch(checked = autoConnect, onCheckedChange = null, modifier = Modifier.minimumInteractiveComponentSize())
                 }
                 Row(
-                    Modifier.fillMaxWidth(),
+                    Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(16.dp)).toggleable(value = showInSidebar, role = Role.Switch, onValueChange = { showInSidebar = it }),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(stringResource(R.string.network_show_in_switcher_label))
-                    Switch(checked = showInSidebar, onCheckedChange = { showInSidebar = it }, modifier = Modifier.focusHighlight(RoundedCornerShape(16.dp)))
+                    Switch(checked = showInSidebar, onCheckedChange = null, modifier = Modifier.minimumInteractiveComponentSize())
                 }
                 Row(
-                    Modifier.fillMaxWidth(),
+                    Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(16.dp)).toggleable(value = autoReconnect, role = Role.Switch, onValueChange = { autoReconnect = it }),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(stringResource(R.string.network_auto_reconnect_label))
-                    Switch(checked = autoReconnect, onCheckedChange = { autoReconnect = it }, modifier = Modifier.focusHighlight(RoundedCornerShape(16.dp)))
+                    Switch(checked = autoReconnect, onCheckedChange = null, modifier = Modifier.minimumInteractiveComponentSize())
                 }
                 Row(
-                    Modifier.fillMaxWidth(),
+                    Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(16.dp)).toggleable(value = isBouncer, role = Role.Switch, onValueChange = { isBouncer = it }),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -888,7 +890,7 @@ fun NetworkEditScreen(
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
-                    Switch(checked = isBouncer, onCheckedChange = { isBouncer = it }, modifier = Modifier.focusHighlight(RoundedCornerShape(16.dp)))
+                    Switch(checked = isBouncer, onCheckedChange = null, modifier = Modifier.minimumInteractiveComponentSize())
                 }
 
                 // Bouncer kind selector. Determines how IrcConfig.effectiveAuthIdentity
@@ -993,12 +995,12 @@ fun NetworkEditScreen(
 
             CardSection(stringResource(R.string.network_section_sasl), visible = shown(NetEditSection.SASL)) {
                 Row(
-                    Modifier.fillMaxWidth(),
+                    Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(16.dp)).toggleable(value = saslEnabled, role = Role.Switch, onValueChange = { saslEnabled = it }),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(stringResource(R.string.network_enable_sasl))
-                    Switch(checked = saslEnabled, onCheckedChange = { saslEnabled = it }, modifier = Modifier.focusHighlight(RoundedCornerShape(16.dp)))
+                    Switch(checked = saslEnabled, onCheckedChange = null, modifier = Modifier.minimumInteractiveComponentSize())
                 }
                 // Nudge bouncer users towards SASL, it's the structured auth path that
                 // works regardless of which bouncer the user has, whereas PASS requires
@@ -1076,15 +1078,15 @@ fun NetworkEditScreen(
                     // The network's own certificate, used when none is imported.
                     if (activeLabel == null) {
                         Row(
-                            Modifier.fillMaxWidth(),
+                            Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(16.dp)).toggleable(value = autoClientCert, role = Role.Switch, onValueChange = { autoClientCert = it }),
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Text(stringResource(R.string.netcert_title), modifier = Modifier.weight(1f))
                             Switch(
                                 checked = autoClientCert,
-                                onCheckedChange = { autoClientCert = it },
-                                modifier = Modifier.focusHighlight(RoundedCornerShape(16.dp)),
+                                onCheckedChange = null,
+                                modifier = Modifier.minimumInteractiveComponentSize(),
                             )
                         }
                         Text(
@@ -1522,7 +1524,7 @@ fun NetworkEditScreen(
 
             CardSection(stringResource(R.string.network_section_notifications), visible = shown(NetEditSection.NOTIFICATIONS)) {
                 Row(
-                    Modifier.fillMaxWidth(),
+                    Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(16.dp)).toggleable(value = notifyOnErrors, role = Role.Switch, onValueChange = { notifyOnErrors = it }),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -1534,7 +1536,7 @@ fun NetworkEditScreen(
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
-                    Switch(checked = notifyOnErrors, onCheckedChange = { notifyOnErrors = it }, modifier = Modifier.focusHighlight(RoundedCornerShape(16.dp)))
+                    Switch(checked = notifyOnErrors, onCheckedChange = null, modifier = Modifier.minimumInteractiveComponentSize())
                 }
 
                 Text(
@@ -1557,15 +1559,15 @@ fun NetworkEditScreen(
 
             CardSection(stringResource(R.string.network_section_ircv3), visible = shown(NetEditSection.IRCV3)) {
                 Row(
-                    Modifier.fillMaxWidth(),
+                    Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(16.dp)).toggleable(value = showAdvancedCaps, role = Role.Switch, onValueChange = { showAdvancedCaps = it }),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(stringResource(R.string.network_edit_advanced_caps))
                     Switch(
                         checked = showAdvancedCaps,
-                        onCheckedChange = { showAdvancedCaps = it },
-                        modifier = Modifier.focusHighlight(RoundedCornerShape(16.dp))
+                        onCheckedChange = null,
+                        modifier = Modifier.minimumInteractiveComponentSize()
                     )
                 }
 
@@ -1654,7 +1656,7 @@ private fun CapSwitch(
     onCheckedChange: (Boolean) -> Unit
 ) {
     Row(
-        Modifier.fillMaxWidth(),
+        Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(16.dp)).toggleable(value = checked, role = Role.Switch, onValueChange = onCheckedChange),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
@@ -1668,7 +1670,7 @@ private fun CapSwitch(
                 )
             }
         }
-        Switch(checked = checked, onCheckedChange = onCheckedChange, modifier = Modifier.focusHighlight(RoundedCornerShape(16.dp)))
+        Switch(checked = checked, onCheckedChange = null, modifier = Modifier.minimumInteractiveComponentSize())
     }
 }
 

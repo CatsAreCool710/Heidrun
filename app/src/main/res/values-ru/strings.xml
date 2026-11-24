@@ -71,7 +71,7 @@
     <string name="setting_hide_motd">Скрывать MOTD при подключении</string>
     <string name="setting_read_messages_aloud">Читать сообщения вслух программой чтения с экрана</string>
     <string name="setting_read_events_aloud">Также читать входы, выходы, смены ника и другие события</string>
-    <string name="setting_read_events_aloud_desc">Читаются только события, показанные в чате. Если выключено, они по-прежнему видны в чате, но не читаются вслух.</string>
+    <string name="setting_read_events_aloud_desc">Читаются только события, показанные в чате. Если выключено, они по-прежнему видны в чате, но не читаются вслух. О потере и восстановлении соединения сообщается всегда.</string>
     <string name="section_accessibility">Специальные возможности</string>
     <string name="settings_cat_accessibility_desc">Озвучивание новых сообщений программой чтения с экрана</string>
     <string name="setting_read_own_messages_aloud">Также читать свои сообщения и действия</string>

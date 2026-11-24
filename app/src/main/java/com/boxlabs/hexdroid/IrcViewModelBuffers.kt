@@ -1107,6 +1107,12 @@ internal fun IrcViewModel.append(
     fromOper: Boolean = false,
     /** Bot Mode: sender is a bot (see UiMessage.fromBot). */
     fromBot: Boolean = false,
+    /**
+     * A connection drop or return copied into every buffer (see appendConnStatus). The
+     * screen reader says it in the buffer in view whatever the read-aloud settings, as
+     * nothing else tells a blind user the connection has gone.
+     */
+    isConnAlert: Boolean = false,
 ) {
     val nowMs = System.currentTimeMillis()
     val ts = timeMs ?: nowMs
@@ -1306,9 +1312,7 @@ internal fun IrcViewModel.append(
     if (isActivelyVisible && !isHistory && from != null && !isFromMe) sendReadReceipt(bufferKey)
     // Read aloud: live lines in the buffer in view; event lines and our own only when asked for.
     val readSettings = st.settings
-    if (isActivelyVisible && readSettings.readMessagesAloud && !isHistory && !staleLive &&
-        (!isFromMe || readSettings.readOwnMessagesAloud) &&
-        (from != null || readSettings.readEventsAloud)) {
+    if (isActivelyVisible && !isHistory && !staleLive && readsAloud(readSettings, from, isFromMe, isConnAlert)) {
         // The time is read only while the chat shows it.
         val timePlace = if (readSettings.showTimestamps) readSettings.speechTime else SpeechTime.OFF
         val time = if (timePlace != SpeechTime.OFF || "{time}" in readSettings.speechTemplate) {

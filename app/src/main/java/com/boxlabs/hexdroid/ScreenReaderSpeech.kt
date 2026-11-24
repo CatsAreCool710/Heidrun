@@ -63,3 +63,13 @@ internal fun spokenLine(
         SpeechTime.AFTER -> "$body$gap$spokenTime"
     }
 }
+
+/**
+ * Whether a live line in the buffer in view is read aloud. [from] is null for an event line.
+ * A connection alert, a drop or return copied into every buffer, is read whatever the
+ * settings, as nothing else tells a blind user the connection has gone.
+ */
+internal fun readsAloud(settings: UiSettings, from: String?, isFromMe: Boolean, isConnAlert: Boolean): Boolean =
+    isConnAlert || (settings.readMessagesAloud &&
+        (!isFromMe || settings.readOwnMessagesAloud) &&
+        (from != null || settings.readEventsAloud))

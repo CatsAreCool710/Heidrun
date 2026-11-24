@@ -71,7 +71,7 @@
     <string name="setting_hide_motd">연결 시 MOTD 숨기기</string>
     <string name="setting_read_messages_aloud">스크린 리더로 메시지 읽어 주기</string>
     <string name="setting_read_events_aloud">입장, 퇴장, 닉네임 변경 등 이벤트도 읽어 주기</string>
-    <string name="setting_read_events_aloud_desc">채팅에 표시되는 이벤트만 읽어 줍니다. 끄면 채팅에는 계속 표시되고 읽어 주지만 않습니다.</string>
+    <string name="setting_read_events_aloud_desc">채팅에 표시되는 이벤트만 읽어 줍니다. 끄면 채팅에는 계속 표시되고 읽어 주지만 않습니다. 연결 끊김과 복구는 항상 읽습니다.</string>
     <string name="section_accessibility">접근성</string>
     <string name="settings_cat_accessibility_desc">새 메시지를 스크린 리더로 읽기</string>
     <string name="setting_read_own_messages_aloud">내 메시지와 동작도 읽어 주기</string>

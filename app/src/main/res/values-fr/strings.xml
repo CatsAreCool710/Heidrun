@@ -71,7 +71,7 @@
     <string name="setting_hide_motd">Masquer le MOTD à la connexion</string>
     <string name="setting_read_messages_aloud">Lire les messages à voix haute avec le lecteur d\'écran</string>
     <string name="setting_read_events_aloud">Lire aussi les arrivées, départs, changements de pseudo et autres événements</string>
-    <string name="setting_read_events_aloud_desc">Seuls les événements affichés dans le chat sont lus. Désactivé, ils restent affichés dans le chat mais ne sont pas lus à voix haute.</string>
+    <string name="setting_read_events_aloud_desc">Seuls les événements affichés dans le chat sont lus. Désactivé, ils restent affichés dans le chat mais ne sont pas lus à voix haute. Les pertes et rétablissements de connexion sont toujours lus.</string>
     <string name="section_accessibility">Accessibilité</string>
     <string name="settings_cat_accessibility_desc">Synthèse vocale du lecteur d\'écran pour les nouveaux messages</string>
     <string name="setting_read_own_messages_aloud">Lire aussi vos propres messages et actions</string>

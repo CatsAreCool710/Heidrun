@@ -648,7 +648,8 @@ internal fun IrcViewModel.appendConnStatus(
                 // past it). Fall through and append fresh as a new line.
         }
 
-        append(bufferKey, from = from, text = text, isHighlight = isHighlight, doNotify = doNotify, isError = isError)
+        append(bufferKey, from = from, text = text, isHighlight = isHighlight, doNotify = doNotify, isError = isError,
+            isConnAlert = broadcast)
         lastConnStatusLine[netId] = ConnStatusDedupEntry(
             key = key,
             baseText = text,
@@ -683,6 +684,7 @@ internal fun IrcViewModel.broadcastConnStatusToOtherBuffers(netId: String, text:
             text = text,
             isLocal = true,
             doNotify = false,
+            isConnAlert = true,
         )
     }
 }

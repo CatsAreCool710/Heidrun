@@ -67,4 +67,16 @@ class ScreenReaderSpeechTest {
         // The template wins over the pickers, and a message's own braces are read as written.
         assertEquals("{nick}, alice", line("alice", "{nick}", timePlace = SpeechTime.BEFORE, template = "{message}, {nick}"))
     }
+
+    @Test
+    fun connectionAlertsAreAlwaysRead() {
+        val off = UiSettings(readMessagesAloud = false)
+        val on = UiSettings(readMessagesAloud = true, readEventsAloud = false)
+        assertEquals(true, readsAloud(off, from = null, isFromMe = false, isConnAlert = true))
+        assertEquals(true, readsAloud(on, from = null, isFromMe = false, isConnAlert = true))
+        // Other event lines still follow the settings.
+        assertEquals(false, readsAloud(on, from = null, isFromMe = false, isConnAlert = false))
+        assertEquals(false, readsAloud(off, from = "alice", isFromMe = false, isConnAlert = false))
+        assertEquals(true, readsAloud(on, from = "alice", isFromMe = false, isConnAlert = false))
+    }
 }

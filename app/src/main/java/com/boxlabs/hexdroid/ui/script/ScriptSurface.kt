@@ -56,6 +56,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
@@ -221,7 +222,7 @@ private fun Render(v: ScriptView, onAction: (String, List<String>) -> Unit, modi
                 if (v.props.elevationDp > 0) bm = bm.shadow((v.props.elevationDp * s).dp, shape)
                 Box(
                     bm.focusHighlight(shape).clip(shape).background(bg)
-                        .clickable { onAction(v.actionId, v.args) }
+                        .clickable(role = Role.Button) { onAction(v.actionId, v.args) }
                         .padding(horizontal = (12 * s).dp, vertical = (6 * s).dp),
                     contentAlignment = Alignment.Center,
                 ) {

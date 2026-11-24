@@ -1572,6 +1572,7 @@
     <string name="chat_fmt_underline">A</string>
     <string name="chat_fmt_reverse">Ters</string>
     <string name="chat_fmt_colour">R</string>
+    <string name="chat_fmt_colour_code">Renk %1$d</string>
 
     <!-- ListScreen sort chips -->
     <string name="list_sort_size">Boyut</string>

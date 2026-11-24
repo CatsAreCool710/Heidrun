@@ -1572,6 +1572,7 @@
     <string name="chat_fmt_underline">Ч</string>
     <string name="chat_fmt_reverse">Инв</string>
     <string name="chat_fmt_colour">Ц</string>
+    <string name="chat_fmt_colour_code">Цвет %1$d</string>
 
     <!-- ListScreen sort chips -->
     <string name="list_sort_size">Размер</string>

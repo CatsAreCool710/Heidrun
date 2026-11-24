@@ -49,6 +49,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -441,7 +442,7 @@ internal fun CommandHints(
                                 MaterialTheme.colorScheme.primaryContainer
                             else
                                 MaterialTheme.colorScheme.surfaceVariant,
-                            modifier = Modifier.focusHighlight(RoundedCornerShape(50)).clickable {
+                            modifier = Modifier.focusHighlight(RoundedCornerShape(50)).clickable(role = Role.Button) {
                                 highlighted = cmd
                                 onPick("/${cmd.name} ")
                             }
@@ -553,7 +554,7 @@ internal fun SubCommandHints(
                                 MaterialTheme.colorScheme.primaryContainer
                             else
                                 MaterialTheme.colorScheme.surfaceVariant,
-                            modifier = Modifier.focusHighlight(RoundedCornerShape(50)).clickable {
+                            modifier = Modifier.focusHighlight(RoundedCornerShape(50)).clickable(role = Role.Button) {
                                 highlighted = cmd
                                 onPick("/$parentCmd ${cmd.name} ")
                             }
@@ -672,7 +673,7 @@ internal fun NickHints(
                                 MaterialTheme.colorScheme.primaryContainer
                             else
                                 MaterialTheme.colorScheme.surfaceVariant,
-                            modifier = Modifier.focusHighlight().clickable {
+                            modifier = Modifier.focusHighlight().clickable(role = Role.Button) {
                                 highlighted = nick
                                 // "nick: " if cursor is at start of blank input, "nick " otherwise
                                 val completion = if (inputText.trimStart().startsWith("@$prefix", ignoreCase = true) &&

@@ -1572,6 +1572,7 @@
     <string name="chat_fmt_underline">O</string>
     <string name="chat_fmt_reverse">Inv</string>
     <string name="chat_fmt_colour">K</string>
+    <string name="chat_fmt_colour_code">Kleur %1$d</string>
 
     <!-- ListScreen sort chips -->
     <string name="list_sort_size">Grootte</string>

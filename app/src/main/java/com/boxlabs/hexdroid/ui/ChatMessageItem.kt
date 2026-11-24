@@ -80,6 +80,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
@@ -518,7 +519,7 @@ internal fun SingleMessageItem(
                 color = MaterialTheme.colorScheme.primary,
                 modifier = Modifier
                     .focusHighlight()
-                    .clickable(enabled = !copyRangeMode, onClick = onToggleExpanded)
+                    .clickable(role = Role.Button, enabled = !copyRangeMode, onClick = onToggleExpanded)
                     .padding(top = 2.dp, bottom = 2.dp),
             )
         }
@@ -732,6 +733,7 @@ private fun ReactionRow(
                         else Modifier
                             .focusHighlight(shape)
                             .combinedClickable(
+                                role = Role.Button,
                                 onLongClickLabel = whoLabel,
                                 onLongClick = onShowWho?.let { show -> { show(text) } },
                                 onClick = {
@@ -768,7 +770,7 @@ private fun ReactionRow(
                     .clip(shape)
                     .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f))
                     .focusHighlight(shape)
-                    .clickable(onClick = onAdd)
+                    .clickable(role = Role.Button, onClick = onAdd)
                     .padding(horizontal = 6.dp, vertical = 1.dp),
             ) {
                 Icon(

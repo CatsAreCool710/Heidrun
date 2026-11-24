@@ -226,6 +226,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.text.SpanStyle
@@ -1489,7 +1490,7 @@ fun ChatScreen(
 											modifier = Modifier
 												.size(16.dp)
 												.focusHighlight()
-												.clickable { onToggleNetworkExpanded(item.netId) },
+												.clickable(role = Role.Button) { onToggleNetworkExpanded(item.netId) },
 											tint = MaterialTheme.colorScheme.onSurfaceVariant
 										)
 									}
@@ -2182,6 +2183,7 @@ fun ChatScreen(
                                 .scale(if (colorPressed) 0.92f else 1f)
                                 .focusHighlight(CircleShape)
                                 .clickable(
+                                    role = Role.Button,
                                     interactionSource = colorInteraction,
                                     indication = ripple(bounded = false),
                                     onClick = { showColorPicker = true }
@@ -2238,6 +2240,7 @@ fun ChatScreen(
                                 .then(
                                     if (isChannel) {
                                         Modifier.focusHighlight(CircleShape).clickable(
+                                            role = Role.Button,
                                             interactionSource = nicklistInteraction,
                                             indication = ripple(bounded = false),
                                             onClick = {
@@ -2702,7 +2705,7 @@ fun ChatScreen(
                                         modifier = Modifier
                                             .clip(RoundedCornerShape(4.dp))
                                             .focusHighlight(RoundedCornerShape(4.dp))
-                                            .clickable { artShownAsText.add(item.msgs.first().id) }
+                                            .clickable(role = Role.Button) { artShownAsText.add(item.msgs.first().id) }
                                             .padding(horizontal = 6.dp, vertical = 2.dp),
                                     )
                                 }
@@ -2945,6 +2948,7 @@ fun ChatScreen(
                         .zIndex(1f)
                         .focusHighlight(CircleShape)
                         .clickable(
+                            role = Role.Button,
                             interactionSource = remember { MutableInteractionSource() },
                             indication = ripple(bounded = true)
                         ) {
@@ -2998,6 +3002,7 @@ fun ChatScreen(
                         .size(40.dp)
                         .focusHighlight(CircleShape)
                         .clickable(
+                            role = Role.Button,
                             interactionSource = remember { MutableInteractionSource() },
                             indication = ripple(bounded = false)
                         ) {
@@ -3291,7 +3296,7 @@ fun ChatScreen(
                                                     .size(16.dp)
                                                     .clip(CircleShape)
                                                     .focusHighlight(CircleShape)
-                                                    .clickable { onSend("/closekey $key") }
+                                                    .clickable(role = Role.Button) { onSend("/closekey $key") }
                                             )
                                         }
                                     }
@@ -3730,6 +3735,7 @@ fun ChatScreen(
                             )
                             .focusHighlight(RoundedCornerShape(4.dp))
                             .clickable(
+                                role = Role.Button,
                                 interactionSource = opsInteraction,
                                 indication = ripple(bounded = false),
                                 onClick = { showChanOps = true }
@@ -3761,6 +3767,7 @@ fun ChatScreen(
                             )
                             .focusHighlight(RoundedCornerShape(4.dp))
                             .clickable(
+                                role = Role.Button,
                                 interactionSource = sendInteraction,
                                 indication = ripple(bounded = false),
                                 onClick = ::sendNow
@@ -4488,7 +4495,7 @@ fun ChatScreen(
                             modifier = Modifier
                                 .size(28.dp)
                                 .focusHighlight(CircleShape)
-                                .clickable { selectedFgColor = null }
+                                .clickable(role = Role.Button) { selectedFgColor = null }
                         ) {
                             Box(contentAlignment = Alignment.Center) {
                                 Text(stringResource(R.string.chat_fmt_colour), style = MaterialTheme.typography.labelSmall,
@@ -4505,7 +4512,7 @@ fun ChatScreen(
                             modifier = Modifier
                                 .size(28.dp)
                                 .focusHighlight(CircleShape)
-                                .clickable { selectedBgColor = null }
+                                .clickable(role = Role.Button) { selectedBgColor = null }
                         ) {}
                     }
                 }
@@ -4524,7 +4531,7 @@ fun ChatScreen(
                         modifier = Modifier
                             .weight(1f)
                             .focusHighlight(RoundedCornerShape(8.dp))
-                            .clickable { colorMode = 0 }
+                            .selectable(selected = colorMode == 0, role = Role.Tab) { colorMode = 0 }
                     ) {
                         Row(
                             Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
@@ -4560,7 +4567,7 @@ fun ChatScreen(
                         modifier = Modifier
                             .weight(1f)
                             .focusHighlight(RoundedCornerShape(8.dp))
-                            .clickable { colorMode = 1 }
+                            .selectable(selected = colorMode == 1, role = Role.Tab) { colorMode = 1 }
                     ) {
                         Row(
                             Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
@@ -4600,15 +4607,21 @@ fun ChatScreen(
                 fun ColorSwatch(code: Int, modifier: Modifier = Modifier) {
                     val col = mircColor(code) ?: return
                     val isSelected = activeSel == code
+                    val colourLabel = stringResource(R.string.chat_fmt_colour_code, code)
                     Box(
                         modifier = modifier
+                            // Named by its mIRC number, as IRC users know the colours.
+                            .semantics {
+                                contentDescription = colourLabel
+                                this.selected = isSelected
+                            }
                             .background(col)
                             .then(
                                 if (isSelected) Modifier.border(2.dp, Color.White)
                                 else Modifier
                             )
                             .focusHighlight(RoundedCornerShape(4.dp))
-                            .clickable {
+                            .clickable(role = Role.Button) {
                                 val range = colourForSelection
                                 if (range != null) {
                                     input = colourFormat(
@@ -5240,6 +5253,7 @@ fun ChatScreen(
                                 modifier = Modifier
                                     .focusHighlight(RoundedCornerShape(24.dp))
                                     .clickable(
+                                        role = Role.Button,
                                         interactionSource = remember { MutableInteractionSource() },
                                         indication = ripple(bounded = false, radius = 24.dp),
                                     ) {
@@ -5266,6 +5280,7 @@ fun ChatScreen(
                             modifier = Modifier
                                 .focusHighlight(RoundedCornerShape(24.dp))
                                 .clickable(
+                                    role = Role.Button,
                                     interactionSource = remember { MutableInteractionSource() },
                                     indication = ripple(bounded = false, radius = 24.dp),
                                 ) {

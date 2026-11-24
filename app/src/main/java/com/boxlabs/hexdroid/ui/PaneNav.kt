@@ -28,6 +28,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -82,7 +83,8 @@ fun SectionRow(
             modifier = Modifier
                 .clip(shape)
                 .focusHighlight(shape)
-                .clickable(onClick = onClick)
+                // Selectable, so the open section is announced as selected.
+                .selectable(selected = selected, onClick = onClick)
                 .padding(horizontal = 14.dp, vertical = 12.dp)
                 .heightIn(min = 40.dp),
             verticalAlignment = Alignment.CenterVertically,

@@ -1572,6 +1572,7 @@
     <string name="chat_fmt_underline">S</string>
     <string name="chat_fmt_reverse">Inv</string>
     <string name="chat_fmt_colour">C</string>
+    <string name="chat_fmt_colour_code">Cor %1$d</string>
 
     <!-- ListScreen sort chips -->
     <string name="list_sort_size">Tamanho</string>

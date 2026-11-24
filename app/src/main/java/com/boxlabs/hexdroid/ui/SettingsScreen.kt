@@ -1116,6 +1116,7 @@ fun SettingsScreen(
                     ) {
                         if (customColor != null) {
                             // Swatch showing current colour — tap to re-pick
+                            val pickLabel = stringResource(R.string.setting_own_nick_colour_pick)
                             Box(
                                 modifier = Modifier
                                     .size(28.dp)
@@ -1123,7 +1124,8 @@ fun SettingsScreen(
                                     .background(customColor)
                                     .border(1.5.dp, MaterialTheme.colorScheme.outline, CircleShape)
                                     .focusHighlight(CircleShape)
-                                    .clickable { showPicker = true }
+                                    .semantics { contentDescription = pickLabel }
+                                    .clickable(role = Role.Button) { showPicker = true }
                             )
                             TextButton(onClick = { onUpdate { copy(ownNickColorInt = null) } }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
                                 Text(stringResource(R.string.setting_own_nick_colour_reset))
@@ -1196,6 +1198,7 @@ fun SettingsScreen(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         if (tsColor != null) {
+                            val pickLabel = stringResource(R.string.setting_own_nick_colour_pick)
                             Box(
                                 modifier = Modifier
                                     .size(28.dp)
@@ -1203,7 +1206,8 @@ fun SettingsScreen(
                                     .background(tsColor)
                                     .border(1.5.dp, MaterialTheme.colorScheme.outline, CircleShape)
                                     .focusHighlight(CircleShape)
-                                    .clickable { showPicker = true }
+                                    .semantics { contentDescription = pickLabel }
+                                    .clickable(role = Role.Button) { showPicker = true }
                             )
                             TextButton(onClick = { onUpdate { copy(timestampColorInt = null) } }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
                                 Text(stringResource(R.string.setting_own_nick_colour_reset))
@@ -2385,7 +2389,7 @@ private fun ThemeColorPicker(
                             color = if (selected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.outlineVariant,
                             shape = CircleShape,
                         )
-                        .clickable { if (c == ThemeColor.CUSTOM) onCustom() else onPick(c) }
+                        .clickable(role = Role.RadioButton) { if (c == ThemeColor.CUSTOM) onCustom() else onPick(c) }
                         .semantics {
                             contentDescription = label
                             this.selected = selected

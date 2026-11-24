@@ -1572,6 +1572,7 @@
     <string name="chat_fmt_underline">下划线</string>
     <string name="chat_fmt_reverse">反色</string>
     <string name="chat_fmt_colour">颜色</string>
+    <string name="chat_fmt_colour_code">颜色 %1$d</string>
 
     <!-- ListScreen sort chips -->
     <string name="list_sort_size">人数</string>

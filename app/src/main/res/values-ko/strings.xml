@@ -1572,6 +1572,7 @@
     <string name="chat_fmt_underline">밑줄</string>
     <string name="chat_fmt_reverse">반전</string>
     <string name="chat_fmt_colour">색</string>
+    <string name="chat_fmt_colour_code">색 %1$d</string>
 
     <!-- ListScreen sort chips -->
     <string name="list_sort_size">크기</string>

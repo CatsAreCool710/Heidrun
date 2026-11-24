@@ -61,6 +61,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import kotlinx.coroutines.Dispatchers
@@ -692,8 +693,8 @@ fun InlinePreview(
                             .clip(RoundedCornerShape(8.dp))
                             .background(MaterialTheme.colorScheme.surfaceVariant)
                             .then(when {
-                                s.isYouTube       -> Modifier.focusHighlight().clickable { isPlaying = true }
-                                s.isTwitterVideo  -> Modifier.focusHighlight().clickable {
+                                s.isYouTube       -> Modifier.focusHighlight().clickable(role = Role.Button) { isPlaying = true }
+                                s.isTwitterVideo  -> Modifier.focusHighlight().clickable(role = Role.Button) {
                                     // Play inline when we have a trusted video URL; otherwise
                                     // fall back to opening the tweet in the browser.
                                     if (s.twitterVideoUrl != null) isPlaying = true

@@ -1572,6 +1572,7 @@
     <string name="chat_fmt_underline">P</string>
     <string name="chat_fmt_reverse">Inw</string>
     <string name="chat_fmt_colour">A</string>
+    <string name="chat_fmt_colour_code">Kolor %1$d</string>
 
     <!-- ListScreen sort chips -->
     <string name="list_sort_size">Rozmiar</string>

@@ -80,6 +80,8 @@
     <string name="setting_speech_time">Idő felolvasása</string>
     <string name="speech_time_before">Az üzenet előtt</string>
     <string name="speech_time_after">Az üzenet után</string>
+    <string name="setting_speech_strip_brackets">Zárójelek elhagyása</string>
+    <string name="setting_speech_strip_brackets_desc">Elhagyja a zárójeleket az idő és a név körül. Kapcsolja ki, hogy hallja őket, ha a képernyőolvasó felolvassa az írásjeleket.</string>
     <string name="setting_speech_template">Egyéni formátum (haladó)</string>
     <string name="setting_speech_template_desc">Hagyja üresen a fenti beállítások használatához. A {time}, {nick} és {message} helyére kerül az érték. A műveletek és események a fenti beállításokat követik.</string>
     <string name="setting_channel_events">Csatornaesemények</string>

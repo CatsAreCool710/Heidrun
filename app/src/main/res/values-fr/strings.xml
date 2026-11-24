@@ -80,6 +80,8 @@
     <string name="setting_speech_time">Lire l\'heure</string>
     <string name="speech_time_before">Avant le message</string>
     <string name="speech_time_after">Après le message</string>
+    <string name="setting_speech_strip_brackets">Retirer les crochets</string>
+    <string name="setting_speech_strip_brackets_desc">Omet les crochets autour de l\'heure et du pseudo. Désactivez pour les entendre si votre lecteur d\'écran lit la ponctuation.</string>
     <string name="setting_speech_template">Format personnalisé (avancé)</string>
     <string name="setting_speech_template_desc">Laissez vide pour utiliser les choix ci-dessus. {time}, {nick} et {message} sont remplacés. Les actions et les événements suivent les choix ci-dessus.</string>
     <string name="setting_channel_events">Événements du canal</string>

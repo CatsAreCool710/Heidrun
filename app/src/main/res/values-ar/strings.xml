@@ -80,6 +80,8 @@
     <string name="setting_speech_time">قراءة الوقت</string>
     <string name="speech_time_before">قبل الرسالة</string>
     <string name="speech_time_after">بعد الرسالة</string>
+    <string name="setting_speech_strip_brackets">إزالة الأقواس</string>
+    <string name="setting_speech_strip_brackets_desc">يحذف الأقواس حول الوقت والاسم. أوقفه لسماعها إذا كان قارئ الشاشة ينطق علامات الترقيم.</string>
     <string name="setting_speech_template">تنسيق مخصص (متقدم)</string>
     <string name="setting_speech_template_desc">اتركه فارغًا لاستخدام الخيارات أعلاه. يتم ملء {time} و{nick} و{message}. تبقى الأفعال والأحداث وفق الخيارات أعلاه.</string>
     <string name="setting_channel_events">أحداث القناة</string>

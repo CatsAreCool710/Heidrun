@@ -223,6 +223,8 @@ val SETTINGS_SEARCH_INDEX: List<SettingsSearchEntry> = listOf(
         keywords = "accessibility screen reader speech order nick first message first"),
     SettingsSearchEntry(R.string.setting_speech_time, SettingsCategory.ACCESSIBILITY,
         keywords = "accessibility screen reader speech time timestamp"),
+    SettingsSearchEntry(R.string.setting_speech_strip_brackets, SettingsCategory.ACCESSIBILITY,
+        descRes = R.string.setting_speech_strip_brackets_desc, keywords = "accessibility screen reader speech brackets punctuation symbols"),
     SettingsSearchEntry(R.string.setting_speech_template, SettingsCategory.ACCESSIBILITY,
         descRes = R.string.setting_speech_template_desc, keywords = "accessibility screen reader speech format template"),
 

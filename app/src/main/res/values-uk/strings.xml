@@ -80,6 +80,8 @@
     <string name="setting_speech_time">Читати час</string>
     <string name="speech_time_before">Перед повідомленням</string>
     <string name="speech_time_after">Після повідомлення</string>
+    <string name="setting_speech_strip_brackets">Прибирати дужки</string>
+    <string name="setting_speech_strip_brackets_desc">Не читає дужки навколо часу та ніка. Вимкніть, щоб чути їх, якщо програма зчитування з екрана вимовляє розділові знаки.</string>
     <string name="setting_speech_template">Власний формат (додатково)</string>
     <string name="setting_speech_template_desc">Залиште порожнім, щоб використовувати вибір вище. Підставляються {time}, {nick} і {message}. Дії та події дотримуються вибору вище.</string>
     <string name="setting_channel_events">Події каналу</string>

@@ -80,6 +80,8 @@
     <string name="setting_speech_time">時刻を読み上げる</string>
     <string name="speech_time_before">メッセージの前</string>
     <string name="speech_time_after">メッセージの後</string>
+    <string name="setting_speech_strip_brackets">括弧を省く</string>
+    <string name="setting_speech_strip_brackets_desc">時刻とニックの周りの括弧を省きます。スクリーンリーダーが句読点を読む場合、オフにすると読み上げられます。</string>
     <string name="setting_speech_template">カスタム形式（詳細）</string>
     <string name="setting_speech_template_desc">空欄にすると上の選択を使います。{time}、{nick}、{message} が置き換えられます。アクションとイベントは上の選択に従います。</string>
     <string name="setting_channel_events">チャンネルイベント</string>

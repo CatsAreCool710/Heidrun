@@ -1719,6 +1719,12 @@ fun SettingsScreen(
                 }
                 item {
                     Column(Modifier.fillMaxWidth()) {
+                        SettingToggle(stringResource(R.string.setting_speech_strip_brackets), s.speechStripBrackets) { onUpdate { copy(speechStripBrackets = !speechStripBrackets) } }
+                        Text(stringResource(R.string.setting_speech_strip_brackets_desc), style = MaterialTheme.typography.bodySmall)
+                    }
+                }
+                item {
+                    Column(Modifier.fillMaxWidth()) {
                         OutlinedTextField(
                             value = s.speechTemplate,
                             onValueChange = { v -> onUpdate { copy(speechTemplate = v) } },

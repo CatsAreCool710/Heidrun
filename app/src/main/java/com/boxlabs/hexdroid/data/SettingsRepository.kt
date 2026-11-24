@@ -360,6 +360,7 @@ class SettingsRepository(private val ctx: Context) {
                     )
                 }.getOrNull()?.takeIf { it != com.boxlabs.hexdroid.SpeechTime.OFF } ?: com.boxlabs.hexdroid.SpeechTime.BEFORE,
                 speechTemplate = o.optString("speechTemplate", ""),
+                speechStripBrackets = o.optBoolean("speechStripBrackets", true),
                 defaultShowNickList = o.optBoolean("defaultShowNickList", true),
                 defaultShowBufferList = o.optBoolean("defaultShowBufferList", true),
 
@@ -505,6 +506,7 @@ class SettingsRepository(private val ctx: Context) {
         o.put("speechOrder", s.speechOrder.name)
         o.put("speechTime", s.speechTime.name)
         o.put("speechTemplate", s.speechTemplate)
+        o.put("speechStripBrackets", s.speechStripBrackets)
         o.put("defaultShowNickList", s.defaultShowNickList)
         o.put("defaultShowBufferList", s.defaultShowBufferList)
 

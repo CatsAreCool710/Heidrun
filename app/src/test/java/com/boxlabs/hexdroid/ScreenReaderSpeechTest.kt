@@ -30,7 +30,9 @@ class ScreenReaderSpeechTest {
         order: SpeechOrder = SpeechOrder.NICK_FIRST,
         timePlace: SpeechTime = SpeechTime.OFF,
         template: String = "",
-    ) = spokenLine(from, text, isAction, "14:05:12", order, timePlace, template)
+        nickStyle: NickStyle? = null,
+        timeStyle: TimestampStyle? = null,
+    ) = spokenLine(from, text, isAction, "14:05:12", order, timePlace, template, nickStyle, timeStyle)
 
     @Test
     fun messagesFollowTheOrder() {
@@ -50,6 +52,13 @@ class ScreenReaderSpeechTest {
         assertEquals("bob has joined #chan", line(null, "* bob has joined #chan"))
         assertEquals("14:05:12, bob has joined #chan", line(null, "* bob has joined #chan", timePlace = SpeechTime.BEFORE))
         assertEquals("alice waves", line("alice", "waves", isAction = true, template = "{message} from {nick}"))
+    }
+
+    @Test
+    fun keptBracketsReadLikeTheChat() {
+        assertEquals("[14:05:12] <alice> hi",
+            line("alice", "hi", timePlace = SpeechTime.BEFORE, nickStyle = NickStyle.ANGLE, timeStyle = TimestampStyle.SQUARE))
+        assertEquals("hi, (alice)", line("alice", "hi", order = SpeechOrder.MESSAGE_FIRST, nickStyle = NickStyle.ROUND))
     }
 
     @Test

@@ -80,6 +80,8 @@
     <string name="setting_speech_time">Read the time</string>
     <string name="speech_time_before">Before the message</string>
     <string name="speech_time_after">After the message</string>
+    <string name="setting_speech_strip_brackets">Strip brackets</string>
+    <string name="setting_speech_strip_brackets_desc">Leaves out the brackets around the time and nick. Turn off to hear them, if your screen reader speaks punctuation.</string>
     <string name="setting_speech_template">Custom format (advanced)</string>
     <string name="setting_speech_template_desc">Leave empty to use the choices above. {time}, {nick} and {message} are filled in. Actions and events keep the choices above.</string>
     <string name="setting_channel_events">Channel events</string>

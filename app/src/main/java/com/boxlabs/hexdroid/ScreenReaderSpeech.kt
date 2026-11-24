@@ -25,7 +25,8 @@ private val SPEECH_PLACEHOLDER = Regex("""\{(time|nick|message)\}""")
  * [text] has its IRC formatting stripped already, and [time] is formatted the way the chat
  * shows it. A non-blank [template] lays out messages from people, filling {time}, {nick} and
  * {message} in one pass so a message that contains them is read as written. Actions and event
- * lines always follow [order] and [timePlace].
+ * lines always follow [order] and [timePlace]. [nickStyle] and [timeStyle] are the chat's
+ * brackets, kept around the nick and time, or null to leave them out.
  */
 internal fun spokenLine(
     from: String?,
@@ -35,6 +36,8 @@ internal fun spokenLine(
     order: SpeechOrder,
     timePlace: SpeechTime,
     template: String,
+    nickStyle: NickStyle? = null,
+    timeStyle: TimestampStyle? = null,
 ): String {
     val body = when {
         from == null -> text.trimStart('*', ' ')
@@ -46,12 +49,17 @@ internal fun spokenLine(
                 else -> text
             }
         }.trim()
-        order == SpeechOrder.MESSAGE_FIRST -> "$text, $from"
+        order == SpeechOrder.MESSAGE_FIRST -> "$text, ${nickStyle?.let { it.open + from + it.close } ?: from}"
+        nickStyle != null -> "${nickStyle.open}$from${nickStyle.close} $text"
         else -> "$from: $text"
     }
+    // Kept brackets read like the chat line, "[14:05:12] <alice> hi"; without them a comma
+    // gives the screen reader a pause instead.
+    val spokenTime = timeStyle?.let { it.open + time + it.close } ?: time
+    val gap = if (timeStyle != null) " " else ", "
     return when (timePlace) {
         SpeechTime.OFF -> body
-        SpeechTime.BEFORE -> "$time, $body"
-        SpeechTime.AFTER -> "$body, $time"
+        SpeechTime.BEFORE -> "$spokenTime$gap$body"
+        SpeechTime.AFTER -> "$body$gap$spokenTime"
     }
 }

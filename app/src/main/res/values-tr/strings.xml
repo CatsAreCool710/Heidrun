@@ -80,6 +80,8 @@
     <string name="setting_speech_time">Saati oku</string>
     <string name="speech_time_before">Mesajdan önce</string>
     <string name="speech_time_after">Mesajdan sonra</string>
+    <string name="setting_speech_strip_brackets">Parantezleri çıkar</string>
+    <string name="setting_speech_strip_brackets_desc">Saat ve takma adın etrafındaki parantezleri atlar. Ekran okuyucunuz noktalama işaretlerini okuyorsa duymak için kapatın.</string>
     <string name="setting_speech_template">Özel biçim (gelişmiş)</string>
     <string name="setting_speech_template_desc">Yukarıdaki seçimleri kullanmak için boş bırakın. {time}, {nick} ve {message} doldurulur. Eylemler ve olaylar yukarıdaki seçimlere uyar.</string>
     <string name="setting_channel_events">Kanal olayları</string>

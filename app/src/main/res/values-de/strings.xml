@@ -80,6 +80,8 @@
     <string name="setting_speech_time">Uhrzeit vorlesen</string>
     <string name="speech_time_before">Vor der Nachricht</string>
     <string name="speech_time_after">Nach der Nachricht</string>
+    <string name="setting_speech_strip_brackets">Klammern entfernen</string>
+    <string name="setting_speech_strip_brackets_desc">Lässt die Klammern um Uhrzeit und Nick weg. Ausschalten, um sie zu hören, wenn dein Screenreader Satzzeichen spricht.</string>
     <string name="setting_speech_template">Eigenes Format (erweitert)</string>
     <string name="setting_speech_template_desc">Leer lassen, um die Auswahl oben zu verwenden. {time}, {nick} und {message} werden ersetzt. Aktionen und Ereignisse folgen der Auswahl oben.</string>
     <string name="setting_channel_events">Kanalereignisse</string>

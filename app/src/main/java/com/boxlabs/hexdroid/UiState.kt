@@ -266,6 +266,8 @@ data class UiSettings(
     val speechTime: SpeechTime = SpeechTime.BEFORE,
     /** When not blank, lays out messages read aloud with {time}, {nick} and {message}. */
     val speechTemplate: String = "",
+    /** Leave the chat's brackets out of lines read aloud; when off, the screen reader's punctuation level decides. */
+    val speechStripBrackets: Boolean = true,
     /** Channel events left out of chat. Your own nick changes and kicks always show. */
     val hideJoins: Boolean = false,
     val hideParts: Boolean = false,

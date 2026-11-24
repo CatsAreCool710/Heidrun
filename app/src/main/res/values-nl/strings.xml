@@ -80,6 +80,8 @@
     <string name="setting_speech_time">Tijd voorlezen</string>
     <string name="speech_time_before">Voor het bericht</string>
     <string name="speech_time_after">Na het bericht</string>
+    <string name="setting_speech_strip_brackets">Haakjes weglaten</string>
+    <string name="setting_speech_strip_brackets_desc">Laat de haakjes rond de tijd en nick weg. Zet uit om ze te horen, als je schermlezer leestekens uitspreekt.</string>
     <string name="setting_speech_template">Eigen indeling (geavanceerd)</string>
     <string name="setting_speech_template_desc">Laat leeg om de keuzes hierboven te gebruiken. {time}, {nick} en {message} worden ingevuld. Acties en gebeurtenissen volgen de keuzes hierboven.</string>
     <string name="setting_channel_events">Kanaalgebeurtenissen</string>

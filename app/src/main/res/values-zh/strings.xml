@@ -80,6 +80,8 @@
     <string name="setting_speech_time">朗读时间</string>
     <string name="speech_time_before">在消息之前</string>
     <string name="speech_time_after">在消息之后</string>
+    <string name="setting_speech_strip_brackets">去掉括号</string>
+    <string name="setting_speech_strip_brackets_desc">省略时间和昵称周围的括号。如果你的屏幕阅读器会读标点，关闭后就能听到。</string>
     <string name="setting_speech_template">自定义格式（高级）</string>
     <string name="setting_speech_template_desc">留空则使用上面的选项。会填入 {time}、{nick} 和 {message}。动作和事件仍按上面的选项。</string>
     <string name="setting_channel_events">频道事件</string>

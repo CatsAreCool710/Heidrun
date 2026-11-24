@@ -80,6 +80,8 @@
     <string name="setting_speech_time">Leer la hora</string>
     <string name="speech_time_before">Antes del mensaje</string>
     <string name="speech_time_after">Después del mensaje</string>
+    <string name="setting_speech_strip_brackets">Quitar corchetes</string>
+    <string name="setting_speech_strip_brackets_desc">Omite los corchetes alrededor de la hora y el nick. Desactívalo para oírlos si tu lector de pantalla lee la puntuación.</string>
     <string name="setting_speech_template">Formato personalizado (avanzado)</string>
     <string name="setting_speech_template_desc">Déjalo vacío para usar las opciones de arriba. Se rellenan {time}, {nick} y {message}. Las acciones y los eventos siguen las opciones de arriba.</string>
     <string name="setting_channel_events">Eventos del canal</string>

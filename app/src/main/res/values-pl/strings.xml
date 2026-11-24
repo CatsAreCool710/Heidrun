@@ -80,6 +80,8 @@
     <string name="setting_speech_time">Odczytuj godzinę</string>
     <string name="speech_time_before">Przed wiadomością</string>
     <string name="speech_time_after">Po wiadomości</string>
+    <string name="setting_speech_strip_brackets">Usuń nawiasy</string>
+    <string name="setting_speech_strip_brackets_desc">Pomija nawiasy wokół godziny i nicka. Wyłącz, aby je słyszeć, jeśli czytnik ekranu czyta interpunkcję.</string>
     <string name="setting_speech_template">Własny format (zaawansowane)</string>
     <string name="setting_speech_template_desc">Zostaw puste, aby użyć powyższych wyborów. {time}, {nick} i {message} są uzupełniane. Akcje i zdarzenia używają powyższych wyborów.</string>
     <string name="setting_channel_events">Zdarzenia kanału</string>

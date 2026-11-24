@@ -80,6 +80,8 @@
     <string name="setting_speech_time">Leggi l\'ora</string>
     <string name="speech_time_before">Prima del messaggio</string>
     <string name="speech_time_after">Dopo il messaggio</string>
+    <string name="setting_speech_strip_brackets">Togli le parentesi</string>
+    <string name="setting_speech_strip_brackets_desc">Omette le parentesi intorno all\'ora e al nick. Disattiva per sentirle, se il tuo lettore di schermo legge la punteggiatura.</string>
     <string name="setting_speech_template">Formato personalizzato (avanzato)</string>
     <string name="setting_speech_template_desc">Lascia vuoto per usare le scelte sopra. {time}, {nick} e {message} vengono sostituiti. Azioni ed eventi seguono le scelte sopra.</string>
     <string name="setting_channel_events">Eventi del canale</string>

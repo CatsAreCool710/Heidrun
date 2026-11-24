@@ -80,6 +80,8 @@
     <string name="setting_speech_time">Ler a hora</string>
     <string name="speech_time_before">Antes da mensagem</string>
     <string name="speech_time_after">Depois da mensagem</string>
+    <string name="setting_speech_strip_brackets">Remover parênteses</string>
+    <string name="setting_speech_strip_brackets_desc">Omite os parênteses à volta da hora e do nick. Desligue para os ouvir, se o leitor de ecrã ler a pontuação.</string>
     <string name="setting_speech_template">Formato personalizado (avançado)</string>
     <string name="setting_speech_template_desc">Deixe vazio para usar as opções acima. {time}, {nick} e {message} são preenchidos. Ações e eventos seguem as opções acima.</string>
     <string name="setting_channel_events">Eventos do canal</string>

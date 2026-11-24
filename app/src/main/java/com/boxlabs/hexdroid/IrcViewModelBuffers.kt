@@ -1326,6 +1326,8 @@ internal fun IrcViewModel.append(
             order = readSettings.speechOrder,
             timePlace = timePlace,
             template = readSettings.speechTemplate,
+            nickStyle = if (readSettings.speechStripBrackets) null else readSettings.nickStyle,
+            timeStyle = if (readSettings.speechStripBrackets) null else readSettings.timestampStyle,
         ))
     }
     if (effectiveHighlight && !isPrivate && !isLocal && !isFromMe && from != null &&

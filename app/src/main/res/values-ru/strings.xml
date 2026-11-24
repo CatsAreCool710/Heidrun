@@ -80,6 +80,8 @@
     <string name="setting_speech_time">Читать время</string>
     <string name="speech_time_before">Перед сообщением</string>
     <string name="speech_time_after">После сообщения</string>
+    <string name="setting_speech_strip_brackets">Убирать скобки</string>
+    <string name="setting_speech_strip_brackets_desc">Не читает скобки вокруг времени и ника. Выключите, чтобы слышать их, если программа чтения с экрана произносит знаки препинания.</string>
     <string name="setting_speech_template">Свой формат (дополнительно)</string>
     <string name="setting_speech_template_desc">Оставьте пустым, чтобы использовать выбор выше. Подставляются {time}, {nick} и {message}. Действия и события следуют выбору выше.</string>
     <string name="setting_channel_events">События канала</string>

@@ -5508,9 +5508,8 @@ fun ChatScreen(
                         selectedMsgIds = if (m != null) setOf(m.id) else emptySet()
                     }
                 )
-                // Links contained in the message. Inline links open by tap position
-                // only, which D-pad and keyboard navigation can never reach, so this
-                // list is the accessible path (Android TV, ChromeOS, hardware keys).
+                // Links contained in the message, listed here too: a quick path from
+                // the actions sheet, alongside the inline links themselves.
                 val ctxUrls = remember(ctxMsg.id, ctxMsg.text) {
                     messageUrls(ctxMsg.text).distinct().take(5).toList()
                 }

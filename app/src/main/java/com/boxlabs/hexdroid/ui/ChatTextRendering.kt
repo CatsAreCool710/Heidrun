@@ -37,6 +37,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.buildAnnotatedString
@@ -44,6 +45,7 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.withStyle
 import com.boxlabs.hexdroid.isAsciiDigit
 import com.boxlabs.hexdroid.isAsciiHexDigit
@@ -143,13 +145,22 @@ private fun appendLinkified(builder: AnnotatedString.Builder, text: String, link
         builder.append(text.substring(i, s.start))
 
         val displayStart = builder.length
-        builder.withStyle(linkStyle) { append(s.display) }
-        builder.addStringAnnotation(
-            tag = s.tag,
-            annotation = s.annotation,
-            start = displayStart,
-            end = displayStart + s.display.length
-        )
+        if (s.tag == ANN_URL) {
+            // A real link: TalkBack lists it in its Links menu, and a keyboard can reach it. It
+            // opens through the app's UriHandler, as the tap handler did, so URLs carry no
+            // string annotation, or a tap would open them twice.
+            builder.withLink(LinkAnnotation.Url(s.annotation)) {
+                withStyle(linkStyle) { append(s.display) }
+            }
+        } else {
+            builder.withStyle(linkStyle) { append(s.display) }
+            builder.addStringAnnotation(
+                tag = s.tag,
+                annotation = s.annotation,
+                start = displayStart,
+                end = displayStart + s.display.length
+            )
+        }
 
         val trailingStartInSrc = s.start + s.display.length
         if (trailingStartInSrc < s.originalEnd) {

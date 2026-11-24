@@ -405,8 +405,8 @@ internal fun SingleMessageItem(
                         onClick(label = actionsLabel) { onLongPress(); true }
                     }
                     if (!copyRangeMode) {
-                        // Reply, and each link in the message: links open by tap position,
-                        // which a screen reader can't reach.
+                        // Reply, and each link in the message, as actions alongside the
+                        // screen reader's own Links menu.
                         customActions = listOfNotNull(
                             if (canSwipeReply && replyLabel != null)
                                 CustomAccessibilityAction(replyLabel) { onSwipeReply(); true }

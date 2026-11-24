@@ -897,26 +897,29 @@ fun NetworkEditScreen(
                 // `@` and producing the wrong order silently misroutes the connection.
                 AnimatedVisibility(visible = isBouncer) {
                     Column(Modifier.fillMaxWidth().padding(top = 8.dp)) {
+                        val bouncerKindText = stringResource(when (bouncerKind) {
+                            com.boxlabs.hexdroid.BouncerKind.NONE -> R.string.network_bouncer_kind_none
+                            com.boxlabs.hexdroid.BouncerKind.SOJU -> R.string.network_bouncer_kind_soju
+                            com.boxlabs.hexdroid.BouncerKind.ZNC -> R.string.network_bouncer_kind_znc
+                            com.boxlabs.hexdroid.BouncerKind.GENERIC -> R.string.network_bouncer_kind_generic
+                        })
                         ExposedDropdownMenuBox(
                             expanded = bouncerKindExpanded,
                             onExpandedChange = { bouncerKindExpanded = it }
                         ) {
-                            OutlinedTextField(
-                                value = stringResource(when (bouncerKind) {
-                                    com.boxlabs.hexdroid.BouncerKind.NONE -> R.string.network_bouncer_kind_none
-                                    com.boxlabs.hexdroid.BouncerKind.SOJU -> R.string.network_bouncer_kind_soju
-                                    com.boxlabs.hexdroid.BouncerKind.ZNC -> R.string.network_bouncer_kind_znc
-                                    com.boxlabs.hexdroid.BouncerKind.GENERIC -> R.string.network_bouncer_kind_generic
-                                }),
-                                onValueChange = {},
-                                readOnly = true,
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
-                                    .dpadActivate { bouncerKindExpanded = !bouncerKindExpanded },
-                                label = { Text(stringResource(R.string.network_bouncer_kind_label)) },
-                                trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = bouncerKindExpanded) }
-                            )
+                            Box(Modifier.dropdownSemantics(stringResource(R.string.network_bouncer_kind_label), bouncerKindText) { bouncerKindExpanded = !bouncerKindExpanded }) {
+                                OutlinedTextField(
+                                    value = bouncerKindText,
+                                    onValueChange = {},
+                                    readOnly = true,
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
+                                        .dpadActivate { bouncerKindExpanded = !bouncerKindExpanded },
+                                    label = { Text(stringResource(R.string.network_bouncer_kind_label)) },
+                                    trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = bouncerKindExpanded) }
+                                )
+                            }
                             ExposedDropdownMenu(
                                 expanded = bouncerKindExpanded,
                                 onDismissRequest = { bouncerKindExpanded = false }
@@ -1013,15 +1016,18 @@ fun NetworkEditScreen(
                 AnimatedVisibility(visible = saslEnabled) {
                     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         var mechExpanded by remember { mutableStateOf(false) }
+                        val mechText = mechLabels[saslMechanism] ?: saslMechanism.name
                         ExposedDropdownMenuBox(mechExpanded, { mechExpanded = it }) {
-                            OutlinedTextField(
-                                value = mechLabels[saslMechanism] ?: saslMechanism.name,
-                                onValueChange = {},
-                                readOnly = true,
-                                label = { Text(stringResource(R.string.network_sasl_mechanism_label)) },
-                                trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = mechExpanded) },
-                                modifier = Modifier.menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable).fillMaxWidth().dpadActivate { mechExpanded = !mechExpanded }
-                            )
+                            Box(Modifier.dropdownSemantics(stringResource(R.string.network_sasl_mechanism_label), mechText) { mechExpanded = !mechExpanded }) {
+                                OutlinedTextField(
+                                    value = mechText,
+                                    onValueChange = {},
+                                    readOnly = true,
+                                    label = { Text(stringResource(R.string.network_sasl_mechanism_label)) },
+                                    trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = mechExpanded) },
+                                    modifier = Modifier.menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable).fillMaxWidth().dpadActivate { mechExpanded = !mechExpanded }
+                                )
+                            }
                             ExposedDropdownMenu(mechExpanded, { mechExpanded = false }) {
                                 SaslMechanism.entries.forEach { mech ->
                                     DropdownMenuItem(
@@ -1150,14 +1156,16 @@ fun NetworkEditScreen(
                             ClientCertFormat.CERT_AND_KEY -> stringResource(R.string.netedit_cert_crtkey)
                             ClientCertFormat.PKCS12 -> "PKCS#12 (.p12/.pfx)"
                         }
-                        OutlinedTextField(
-                            value = label,
-                            onValueChange = {},
-                            readOnly = true,
-                            label = { Text(stringResource(R.string.network_cert_format_label)) },
-                            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = certFormatExpanded) },
-                            modifier = Modifier.menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable).fillMaxWidth().dpadActivate { certFormatExpanded = !certFormatExpanded }
-                        )
+                        Box(Modifier.dropdownSemantics(stringResource(R.string.network_cert_format_label), label) { certFormatExpanded = !certFormatExpanded }) {
+                            OutlinedTextField(
+                                value = label,
+                                onValueChange = {},
+                                readOnly = true,
+                                label = { Text(stringResource(R.string.network_cert_format_label)) },
+                                trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = certFormatExpanded) },
+                                modifier = Modifier.menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable).fillMaxWidth().dpadActivate { certFormatExpanded = !certFormatExpanded }
+                            )
+                        }
                         ExposedDropdownMenu(
                             expanded = certFormatExpanded,
                             onDismissRequest = { certFormatExpanded = false }
@@ -1332,25 +1340,28 @@ fun NetworkEditScreen(
                 // modern proxy; SOCKS4a is offered for legacy proxies. Both resolve the
                 // destination host at the proxy (remote DNS), which is what lets `.onion`
                 // hosts work and stops the IRC server hostname leaking to the local resolver.
+                val proxyTypeText = stringResource(when (proxyType) {
+                    ProxyType.NONE -> R.string.network_proxy_type_none
+                    ProxyType.SOCKS5 -> R.string.network_proxy_type_socks5
+                    ProxyType.SOCKS4A -> R.string.network_proxy_type_socks4a
+                })
                 ExposedDropdownMenuBox(
                     expanded = proxyTypeExpanded,
                     onExpandedChange = { proxyTypeExpanded = it }
                 ) {
-                    OutlinedTextField(
-                        value = stringResource(when (proxyType) {
-                            ProxyType.NONE -> R.string.network_proxy_type_none
-                            ProxyType.SOCKS5 -> R.string.network_proxy_type_socks5
-                            ProxyType.SOCKS4A -> R.string.network_proxy_type_socks4a
-                        }),
-                        onValueChange = {},
-                        readOnly = true,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
-                            .dpadActivate { proxyTypeExpanded = !proxyTypeExpanded },
-                        label = { Text(stringResource(R.string.network_proxy_type_label)) },
-                        trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = proxyTypeExpanded) }
-                    )
+                    Box(Modifier.dropdownSemantics(stringResource(R.string.network_proxy_type_label), proxyTypeText) { proxyTypeExpanded = !proxyTypeExpanded }) {
+                        OutlinedTextField(
+                            value = proxyTypeText,
+                            onValueChange = {},
+                            readOnly = true,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
+                                .dpadActivate { proxyTypeExpanded = !proxyTypeExpanded },
+                            label = { Text(stringResource(R.string.network_proxy_type_label)) },
+                            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = proxyTypeExpanded) }
+                        )
+                    }
                     ExposedDropdownMenu(
                         expanded = proxyTypeExpanded,
                         onDismissRequest = { proxyTypeExpanded = false }
@@ -1464,21 +1475,24 @@ fun NetworkEditScreen(
             }
 
             CardSection(stringResource(R.string.network_section_encoding), visible = shown(NetEditSection.ENCODING)) {
+                val encodingText = EncodingHelper.ENCODING_DISPLAY_NAMES[encoding] ?: encoding
                 ExposedDropdownMenuBox(
                     expanded = encodingExpanded,
                     onExpandedChange = { encodingExpanded = it }
                 ) {
-                    OutlinedTextField(
-                        value = EncodingHelper.ENCODING_DISPLAY_NAMES[encoding] ?: encoding,
-                        onValueChange = {},
-                        readOnly = true,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
-                            .dpadActivate { encodingExpanded = !encodingExpanded },
-                        label = { Text(stringResource(R.string.network_encoding_label)) },
-                        trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = encodingExpanded) }
-                    )
+                    Box(Modifier.dropdownSemantics(stringResource(R.string.network_encoding_label), encodingText) { encodingExpanded = !encodingExpanded }) {
+                        OutlinedTextField(
+                            value = encodingText,
+                            onValueChange = {},
+                            readOnly = true,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
+                                .dpadActivate { encodingExpanded = !encodingExpanded },
+                            label = { Text(stringResource(R.string.network_encoding_label)) },
+                            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = encodingExpanded) }
+                        )
+                    }
                     ExposedDropdownMenu(
                         expanded = encodingExpanded,
                         onDismissRequest = { encodingExpanded = false }

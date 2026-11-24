@@ -2190,19 +2190,21 @@ private fun LanguagePicker(currentCode: String?, onPick: (String) -> Unit) {
     val currentLabel = languages.firstOrNull { it.code == currentCode }?.nativeName ?: systemLabel
 
     ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = !expanded }) {
-        OutlinedTextField(
-            value = currentLabel,
-            onValueChange = {},
-            readOnly = true,
-            label = { Text(stringResource(R.string.welcome_language_label)) },
-            modifier = Modifier
-                .fillMaxWidth()
-                .focusHighlight(RoundedCornerShape(4.dp))
-                // D-pad path: the anchor opens its menu from a tap detector, so a
-                // remote or keyboard select needs to toggle the menu explicitly.
-                .dpadActivate { expanded = !expanded }
-                .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
-        )
+        Box(Modifier.dropdownSemantics(stringResource(R.string.welcome_language_label), currentLabel) { expanded = !expanded }) {
+            OutlinedTextField(
+                value = currentLabel,
+                onValueChange = {},
+                readOnly = true,
+                label = { Text(stringResource(R.string.welcome_language_label)) },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .focusHighlight(RoundedCornerShape(4.dp))
+                    // D-pad path: the anchor opens its menu from a tap detector, so a
+                    // remote or keyboard select needs to toggle the menu explicitly.
+                    .dpadActivate { expanded = !expanded }
+                    .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
+            )
+        }
         ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             for (lang in languages) {
                 DropdownMenuItem(
@@ -2420,19 +2422,21 @@ private fun ThemePicker(current: ThemeMode, onPick: (ThemeMode) -> Unit) {
     }
 
     ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = !expanded }) {
-        OutlinedTextField(
-            value = label,
-            onValueChange = {},
-            readOnly = true,
-            label = { Text(stringResource(R.string.theme_label)) },
-            modifier = Modifier
-                .fillMaxWidth()
-                .focusHighlight(RoundedCornerShape(4.dp))
-                // D-pad path: the anchor opens its menu from a tap detector, so a
-                // remote or keyboard select needs to toggle the menu explicitly.
-                .dpadActivate { expanded = !expanded }
-                .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
-        )
+        Box(Modifier.dropdownSemantics(stringResource(R.string.theme_label), label) { expanded = !expanded }) {
+            OutlinedTextField(
+                value = label,
+                onValueChange = {},
+                readOnly = true,
+                label = { Text(stringResource(R.string.theme_label)) },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .focusHighlight(RoundedCornerShape(4.dp))
+                    // D-pad path: the anchor opens its menu from a tap detector, so a
+                    // remote or keyboard select needs to toggle the menu explicitly.
+                    .dpadActivate { expanded = !expanded }
+                    .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
+            )
+        }
         ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             DropdownMenuItem(text = { Text(stringResource(R.string.theme_dark)) }, onClick = { onPick(ThemeMode.DARK); expanded = false })
             DropdownMenuItem(text = { Text(stringResource(R.string.theme_light)) }, onClick = { onPick(ThemeMode.LIGHT); expanded = false })
@@ -2461,19 +2465,21 @@ private fun FontPicker(
     }
 
     ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = !expanded }) {
-        OutlinedTextField(
-            value = currentLabel,
-            onValueChange = {},
-            readOnly = true,
-            label = { Text(fieldLabel) },
-            modifier = Modifier
-                .fillMaxWidth()
-                .focusHighlight(RoundedCornerShape(4.dp))
-                // D-pad path: the anchor opens its menu from a tap detector, so a
-                // remote or keyboard select needs to toggle the menu explicitly.
-                .dpadActivate { expanded = !expanded }
-                .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
-        )
+        Box(Modifier.dropdownSemantics(fieldLabel, currentLabel) { expanded = !expanded }) {
+            OutlinedTextField(
+                value = currentLabel,
+                onValueChange = {},
+                readOnly = true,
+                label = { Text(fieldLabel) },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .focusHighlight(RoundedCornerShape(4.dp))
+                    // D-pad path: the anchor opens its menu from a tap detector, so a
+                    // remote or keyboard select needs to toggle the menu explicitly.
+                    .dpadActivate { expanded = !expanded }
+                    .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
+            )
+        }
         ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             // Open Sans is the default UI font.
             DropdownMenuItem(text = { Text(stringResource(R.string.font_open_sans)) }, onClick = { onPick(FontChoice.OPEN_SANS); expanded = false })
@@ -2504,19 +2510,21 @@ private fun ChatFontStylePicker(current: ChatFontStyle, onPick: (ChatFontStyle) 
     }
 
     ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = !expanded }) {
-        OutlinedTextField(
-            value = currentLabel,
-            onValueChange = {},
-            readOnly = true,
-            label = { Text(stringResource(R.string.chat_font_style)) },
-            modifier = Modifier
-                .fillMaxWidth()
-                .focusHighlight(RoundedCornerShape(4.dp))
-                // D-pad path: the anchor opens its menu from a tap detector, so a
-                // remote or keyboard select needs to toggle the menu explicitly.
-                .dpadActivate { expanded = !expanded }
-                .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
-        )
+        Box(Modifier.dropdownSemantics(stringResource(R.string.chat_font_style), currentLabel) { expanded = !expanded }) {
+            OutlinedTextField(
+                value = currentLabel,
+                onValueChange = {},
+                readOnly = true,
+                label = { Text(stringResource(R.string.chat_font_style)) },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .focusHighlight(RoundedCornerShape(4.dp))
+                    // D-pad path: the anchor opens its menu from a tap detector, so a
+                    // remote or keyboard select needs to toggle the menu explicitly.
+                    .dpadActivate { expanded = !expanded }
+                    .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
+            )
+        }
         ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             DropdownMenuItem(text = { Text(stringResource(R.string.style_regular)) }, onClick = { onPick(ChatFontStyle.REGULAR); expanded = false })
             DropdownMenuItem(text = { Text(stringResource(R.string.style_bold)) }, onClick = { onPick(ChatFontStyle.BOLD); expanded = false })
@@ -2566,17 +2574,19 @@ private fun TimestampStylePicker(current: TimestampStyle, onPick: (TimestampStyl
         if (style == TimestampStyle.NONE) "12:34:56" else "${style.open}12:34:56${style.close}"
 
     ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = !expanded }) {
-        OutlinedTextField(
-            value = label(current),
-            onValueChange = {},
-            readOnly = true,
-            label = { Text(stringResource(R.string.setting_timestamp_style)) },
-            modifier = Modifier
-                .fillMaxWidth()
-                .focusHighlight(RoundedCornerShape(4.dp))
-                .dpadActivate { expanded = !expanded }
-                .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
-        )
+        Box(Modifier.dropdownSemantics(stringResource(R.string.setting_timestamp_style), label(current)) { expanded = !expanded }) {
+            OutlinedTextField(
+                value = label(current),
+                onValueChange = {},
+                readOnly = true,
+                label = { Text(stringResource(R.string.setting_timestamp_style)) },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .focusHighlight(RoundedCornerShape(4.dp))
+                    .dpadActivate { expanded = !expanded }
+                    .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
+            )
+        }
         ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             TimestampStyle.values().forEach { style ->
                 DropdownMenuItem(
@@ -2595,17 +2605,19 @@ private fun NickStylePicker(current: NickStyle, onPick: (NickStyle) -> Unit) {
     fun label(style: NickStyle): String = "${style.open}nick${style.close}"
 
     ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = !expanded }) {
-        OutlinedTextField(
-            value = label(current),
-            onValueChange = {},
-            readOnly = true,
-            label = { Text(stringResource(R.string.setting_nick_style)) },
-            modifier = Modifier
-                .fillMaxWidth()
-                .focusHighlight(RoundedCornerShape(4.dp))
-                .dpadActivate { expanded = !expanded }
-                .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
-        )
+        Box(Modifier.dropdownSemantics(stringResource(R.string.setting_nick_style), label(current)) { expanded = !expanded }) {
+            OutlinedTextField(
+                value = label(current),
+                onValueChange = {},
+                readOnly = true,
+                label = { Text(stringResource(R.string.setting_nick_style)) },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .focusHighlight(RoundedCornerShape(4.dp))
+                    .dpadActivate { expanded = !expanded }
+                    .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
+            )
+        }
         ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             NickStyle.values().forEach { style ->
                 DropdownMenuItem(
@@ -2628,19 +2640,21 @@ private fun VibrateIntensityPicker(current: VibrateIntensity, onPick: (VibrateIn
     }
 
     ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = !expanded }) {
-        OutlinedTextField(
-            value = label,
-            onValueChange = {},
-            readOnly = true,
-            label = { Text(stringResource(R.string.vibration_intensity)) },
-            modifier = Modifier
-                .fillMaxWidth()
-                .focusHighlight(RoundedCornerShape(4.dp))
-                // D-pad path: the anchor opens its menu from a tap detector, so a
-                // remote or keyboard select needs to toggle the menu explicitly.
-                .dpadActivate { expanded = !expanded }
-                .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
-        )
+        Box(Modifier.dropdownSemantics(stringResource(R.string.vibration_intensity), label) { expanded = !expanded }) {
+            OutlinedTextField(
+                value = label,
+                onValueChange = {},
+                readOnly = true,
+                label = { Text(stringResource(R.string.vibration_intensity)) },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .focusHighlight(RoundedCornerShape(4.dp))
+                    // D-pad path: the anchor opens its menu from a tap detector, so a
+                    // remote or keyboard select needs to toggle the menu explicitly.
+                    .dpadActivate { expanded = !expanded }
+                    .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
+            )
+        }
         ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             DropdownMenuItem(text = { Text(stringResource(R.string.vibration_low)) }, onClick = { onPick(VibrateIntensity.LOW); expanded = false })
             DropdownMenuItem(text = { Text(stringResource(R.string.vibration_medium)) }, onClick = { onPick(VibrateIntensity.MEDIUM); expanded = false })

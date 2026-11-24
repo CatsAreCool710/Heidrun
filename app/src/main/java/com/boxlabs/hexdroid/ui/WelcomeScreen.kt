@@ -160,19 +160,21 @@ fun WelcomeScreen(
                         expanded = langMenu,
                         onExpandedChange = { langMenu = !langMenu },
                     ) {
-                        OutlinedTextField(
-                            value = selectedName,
-                            onValueChange = {},
-                            readOnly = true,
-                            singleLine = true,
-                            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = langMenu) },
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .tvInitialFocus()
-                                .focusHighlight(RoundedCornerShape(4.dp))
-                                .dpadActivate { langMenu = !langMenu }
-                                .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
-                        )
+                        Box(Modifier.dropdownSemantics(stringResource(R.string.welcome_language_label), selectedName) { langMenu = !langMenu }) {
+                            OutlinedTextField(
+                                value = selectedName,
+                                onValueChange = {},
+                                readOnly = true,
+                                singleLine = true,
+                                trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = langMenu) },
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .tvInitialFocus()
+                                    .focusHighlight(RoundedCornerShape(4.dp))
+                                    .dpadActivate { langMenu = !langMenu }
+                                    .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
+                            )
+                        }
                         ExposedDropdownMenu(
                             expanded = langMenu,
                             onDismissRequest = { langMenu = false },

@@ -86,8 +86,13 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -179,12 +184,20 @@ private fun CompactSwitch(
  * Status dot, or a spinner while a connection attempt is in flight.
  */
 @Composable
-private fun StatusDot(connected: Boolean, connecting: Boolean) {
+private fun StatusDot(connected: Boolean, connecting: Boolean, announce: Boolean = true) {
+    // Screen readers hear the state in words, and hear it change while [announce] is on.
+    // The dot, not the status text, is the live region: that text ticks through a
+    // reconnect countdown, which would be read out every second.
+    val description = connectionDescription(connected, connecting)
+    val a11y = Modifier.clearAndSetSemantics {
+        contentDescription = description
+        if (announce) liveRegion = LiveRegionMode.Polite
+    }
     if (connecting) {
-        CircularProgressIndicator(modifier = Modifier.size(10.dp), strokeWidth = 1.5.dp)
+        CircularProgressIndicator(modifier = a11y.size(10.dp), strokeWidth = 1.5.dp)
     } else {
         Box(
-            Modifier
+            a11y
                 .size(8.dp)
                 .background(
                     color = if (connected) CONNECTED_DOT
@@ -230,6 +243,8 @@ private fun NetworkRow(
     connectModifier: Modifier = Modifier,
     showControls: Boolean = true,
     dragHandle: (@Composable () -> Unit)? = null,
+    /** Announce connection changes; off while this network's details are open, which announce them. */
+    announceStatus: Boolean = true,
 ) {
     val shape = RoundedCornerShape(12.dp)
     val bg = if (isSelected) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surface
@@ -251,7 +266,7 @@ private fun NetworkRow(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
-                    StatusDot(connected = connected, connecting = connecting)
+                    StatusDot(connected = connected, connecting = connecting, announce = announceStatus)
 
                     // ICON / draft/ICON ISUPPORT token: server-advertised icon (ICON=<url>,
                     // optional literal {size} template). Gated on the global image-previews
@@ -276,7 +291,7 @@ private fun NetworkRow(
                             if (profile.isFavourite) {
                                 Icon(
                                     Icons.Filled.Star,
-                                    contentDescription = null,
+                                    contentDescription = stringResource(R.string.networks_favourite),
                                     tint = MaterialTheme.colorScheme.primary,
                                     modifier = Modifier.size(14.dp),
                                 )
@@ -382,7 +397,7 @@ private fun NetworkDetailPane(
     val conn = state.connections[profile.id]
     val isConn = conn?.connected == true
     val isConnecting = conn?.connecting == true
-    val status = conn?.status ?: stringResource(R.string.networks_disconnect)
+    val status = conn?.status ?: stringResource(R.string.vm_status_disconnected)
     val index = orderedIds.indexOf(profile.id)
 
     // Bouncer discovery only applies to a live root bouncer profile: an imported
@@ -397,7 +412,13 @@ private fun NetworkDetailPane(
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text(profile.name, style = MaterialTheme.typography.titleLarge, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        Text(
+            profile.name,
+            style = MaterialTheme.typography.titleLarge,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.semantics { heading() },
+        )
 
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -462,7 +483,11 @@ private fun NetworkDetailPane(
         HorizontalDivider()
 
         // Reorder without dragging, which is the only way to do it from a remote.
-        Text(stringResource(R.string.networks_order), style = MaterialTheme.typography.titleSmall)
+        Text(
+            stringResource(R.string.networks_order),
+            style = MaterialTheme.typography.titleSmall,
+            modifier = Modifier.semantics { heading() },
+        )
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
             OutlinedButton(
                 onClick = { if (index > 0) onReorder(index, index - 1) },
@@ -735,7 +760,7 @@ fun NetworksScreen(
                         val conn = state.connections[n.id]
                         val isConn = conn?.connected == true
                         val isConnecting = conn?.connecting == true
-                        val status = conn?.status ?: stringResource(R.string.networks_disconnect)
+                        val status = conn?.status ?: stringResource(R.string.vm_status_disconnected)
 
                         val isAfterNet = n.id.equals("AfterNET", ignoreCase = true) ||
                                          n.name.equals("AfterNET", ignoreCase = true)
@@ -764,6 +789,7 @@ fun NetworksScreen(
                                 connecting = isConnecting,
                                 status = status,
                                 isSelected = railLayout && n.id == detailProfile?.id,
+                                announceStatus = !(railLayout && n.id == detailProfile?.id) && n.id != sheetId,
                                 iconUrl = iconUrl,
                                 onClick = {
                                     selectedId = n.id

@@ -88,6 +88,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.withFrameNanos
+import androidx.compose.ui.semantics.heading
 import kotlinx.coroutines.CancellationException
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.rememberUpdatedState
@@ -435,6 +436,7 @@ private fun OnePageHeader(category: SettingsCategory) {
             stringResource(category.titleRes),
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.semantics { heading() },
         )
     }
 }
@@ -2181,7 +2183,7 @@ fun SettingsScreen(
 
 @Composable
 private fun SectionTitle(t: String, modifier: Modifier = Modifier) {
-    Text(t, style = MaterialTheme.typography.titleMedium, modifier = modifier)
+    Text(t, style = MaterialTheme.typography.titleMedium, modifier = modifier.semantics { heading() })
 }
 
 @OptIn(ExperimentalMaterial3Api::class)

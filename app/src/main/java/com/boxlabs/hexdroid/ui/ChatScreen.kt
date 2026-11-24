@@ -224,6 +224,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.PlatformTextStyle
@@ -4121,7 +4122,11 @@ fun ChatScreen(
                     .padding(top = 4.dp, bottom = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(2.dp)
             ) {
-                Text(stringResource(R.string.chat_channel_tools), style = MaterialTheme.typography.titleMedium)
+                Text(
+                    stringResource(R.string.chat_channel_tools),
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.semantics { heading() },
+                )
                 Row(
                     Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -4414,7 +4419,11 @@ fun ChatScreen(
             ) {
 
                 // ── Header ────────────────────────────────────────────────────
-                Text(stringResource(R.string.chat_text_formatting), style = MaterialTheme.typography.titleMedium)
+                Text(
+                    stringResource(R.string.chat_text_formatting),
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.semantics { heading() },
+                )
 
                 // ── Live preview ──────────────────────────────────────────────
                 val previewText = buildAnnotatedString {
@@ -4825,7 +4834,7 @@ fun ChatScreen(
                     Text(
                         ui.title,
                         style = MaterialTheme.typography.titleLarge,
-                        modifier = Modifier.weight(1f)
+                        modifier = Modifier.weight(1f).semantics { heading() }
                     )
                     if (ui.loading) {
                         CircularProgressIndicator(
@@ -5495,7 +5504,11 @@ fun ChatScreen(
                             }
                         }
                         Column {
-                            Text(selectedNick, style = MaterialTheme.typography.titleLarge)
+                            Text(
+                                selectedNick,
+                                style = MaterialTheme.typography.titleLarge,
+                                modifier = Modifier.semantics { heading() },
+                            )
                             if (sheetBot) {
                                 Text(
                                     stringResource(R.string.nick_bot),

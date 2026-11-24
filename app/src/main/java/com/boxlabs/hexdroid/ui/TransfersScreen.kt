@@ -90,6 +90,8 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -832,6 +834,7 @@ fun TransfersScreen(
                             Text(
                                 stringResource(R.string.transfers_send_file_section),
                                 style = MaterialTheme.typography.titleMedium,
+                                modifier = Modifier.semantics { heading() },
                             )
                         }
                         item {
@@ -859,6 +862,7 @@ fun TransfersScreen(
                             Text(
                                 stringResource(R.string.transfers_dcc_chat_section),
                                 style = MaterialTheme.typography.titleMedium,
+                                modifier = Modifier.semantics { heading() },
                             )
                         }
                         item {

@@ -1574,8 +1574,6 @@
     <string name="replace">استبدال</string>
     <string name="expand">توسيع</string>
     <string name="collapse">طيّ</string>
-    <string name="state_expanded">موسّع</string>
-    <string name="state_collapsed">مطويّ</string>
     <string name="sort_ascending">تصاعدي</string>
     <string name="sort_descending">تنازلي</string>
 

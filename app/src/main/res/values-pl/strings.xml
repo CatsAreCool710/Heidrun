@@ -1574,8 +1574,6 @@
     <string name="replace">Zastąp</string>
     <string name="expand">Rozwiń</string>
     <string name="collapse">Zwiń</string>
-    <string name="state_expanded">Rozwinięte</string>
-    <string name="state_collapsed">Zwinięte</string>
     <string name="sort_ascending">Rosnąco</string>
     <string name="sort_descending">Malejąco</string>
 

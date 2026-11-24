@@ -1574,8 +1574,6 @@
     <string name="replace">Substituir</string>
     <string name="expand">Expandir</string>
     <string name="collapse">Recolher</string>
-    <string name="state_expanded">Expandido</string>
-    <string name="state_collapsed">Recolhido</string>
     <string name="sort_ascending">Crescente</string>
     <string name="sort_descending">Decrescente</string>
 

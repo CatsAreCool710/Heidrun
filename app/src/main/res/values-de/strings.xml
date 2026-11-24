@@ -1574,8 +1574,6 @@
     <string name="replace">Ersetzen</string>
     <string name="expand">Ausklappen</string>
     <string name="collapse">Einklappen</string>
-    <string name="state_expanded">Ausgeklappt</string>
-    <string name="state_collapsed">Eingeklappt</string>
     <string name="sort_ascending">Aufsteigend</string>
     <string name="sort_descending">Absteigend</string>
 

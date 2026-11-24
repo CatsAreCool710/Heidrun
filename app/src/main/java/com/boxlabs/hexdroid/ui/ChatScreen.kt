@@ -224,8 +224,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.collapse
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.disabled
+import androidx.compose.ui.semantics.expand
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.onClick
@@ -1431,7 +1433,6 @@ fun ChatScreen(
 						when (item) {
 							is SidebarItem.Header -> {
 								val (lagLabel, lagProgress) = lagInfoByNet[item.netId] ?: ("—" to 0f)
-								val headerState = stringResource(if (item.expanded) R.string.state_expanded else R.string.state_collapsed)
 								Column(
 									Modifier.padding(start = 6.dp, top = 12.dp, bottom = 8.dp)
 								) {
@@ -1442,8 +1443,12 @@ fun ChatScreen(
 											.clickable(
 												onClickLabel = stringResource(if (item.expanded) R.string.collapse else R.string.expand),
 											) { onToggleNetworkExpanded(item.netId) }
-											// Says whether the network is expanded, rather than labelling it Collapse or Expand.
-											.semantics { stateDescription = headerState },
+											// Expanded or collapsed is told by the expand and collapse actions, which the screen
+											// reader announces as the state; a state description would duplicate it.
+											.semantics {
+												if (item.expanded) collapse { onToggleNetworkExpanded(item.netId); true }
+												else expand { onToggleNetworkExpanded(item.netId); true }
+											},
 										verticalAlignment = Alignment.CenterVertically
 									) {
 										Icon(
@@ -2519,7 +2524,12 @@ fun ChatScreen(
                             Spacer(Modifier.width(8.dp))
                             TextButton(
                                 onClick = { topicExpanded = !topicExpanded },
-                                contentPadding = PaddingValues(0.dp), modifier = Modifier.focusHighlight(RoundedCornerShape(50))
+                                contentPadding = PaddingValues(0.dp),
+                                // The topic's folded state, as expand and collapse actions.
+                                modifier = Modifier.focusHighlight(RoundedCornerShape(50)).semantics {
+                                    if (topicExpanded) collapse { topicExpanded = false; true }
+                                    else expand { topicExpanded = true; true }
+                                }
                             ) { Text(stringResource(if (topicExpanded) R.string.chat_topic_less else R.string.chat_topic_more)) }
                         }
                         if (canTopic) {

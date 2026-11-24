@@ -1574,8 +1574,6 @@
     <string name="replace">Замінити</string>
     <string name="expand">Розгорнути</string>
     <string name="collapse">Згорнути</string>
-    <string name="state_expanded">Розгорнуто</string>
-    <string name="state_collapsed">Згорнуто</string>
     <string name="sort_ascending">За зростанням</string>
     <string name="sort_descending">За спаданням</string>
 

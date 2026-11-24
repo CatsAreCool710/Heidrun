@@ -1574,8 +1574,6 @@
     <string name="replace">Değiştir</string>
     <string name="expand">Genişlet</string>
     <string name="collapse">Daralt</string>
-    <string name="state_expanded">Genişletildi</string>
-    <string name="state_collapsed">Daraltıldı</string>
     <string name="sort_ascending">Artan</string>
     <string name="sort_descending">Azalan</string>
 

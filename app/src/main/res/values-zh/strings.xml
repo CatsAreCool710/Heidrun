@@ -1574,8 +1574,6 @@
     <string name="replace">替换</string>
     <string name="expand">展开</string>
     <string name="collapse">收起</string>
-    <string name="state_expanded">已展开</string>
-    <string name="state_collapsed">已折叠</string>
     <string name="sort_ascending">升序</string>
     <string name="sort_descending">降序</string>
 

@@ -1574,8 +1574,6 @@
     <string name="replace">Заменить</string>
     <string name="expand">Развернуть</string>
     <string name="collapse">Свернуть</string>
-    <string name="state_expanded">Развёрнуто</string>
-    <string name="state_collapsed">Свёрнуто</string>
     <string name="sort_ascending">По возрастанию</string>
     <string name="sort_descending">По убыванию</string>
 

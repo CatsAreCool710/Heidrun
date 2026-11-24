@@ -1574,8 +1574,6 @@
     <string name="replace">Csere</string>
     <string name="expand">Kibontás</string>
     <string name="collapse">Összecsukás</string>
-    <string name="state_expanded">Kibontva</string>
-    <string name="state_collapsed">Összecsukva</string>
     <string name="sort_ascending">Növekvő</string>
     <string name="sort_descending">Csökkenő</string>
 

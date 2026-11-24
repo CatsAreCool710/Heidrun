@@ -1574,8 +1574,6 @@
     <string name="replace">Vervangen</string>
     <string name="expand">Uitvouwen</string>
     <string name="collapse">Invouwen</string>
-    <string name="state_expanded">Uitgevouwen</string>
-    <string name="state_collapsed">Ingeklapt</string>
     <string name="sort_ascending">Oplopend</string>
     <string name="sort_descending">Aflopend</string>
 

@@ -82,8 +82,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.collapse
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.expand
 import androidx.compose.ui.semantics.focused
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.selected
@@ -557,6 +559,11 @@ internal fun SingleMessageItem(
                 modifier = Modifier
                     .focusHighlight()
                     .clickable(role = Role.Button, enabled = !copyRangeMode, onClick = onToggleExpanded)
+                    // The message's folded state, as expand and collapse actions.
+                    .semantics {
+                        if (isExpanded) collapse { onToggleExpanded(); true }
+                        else expand { onToggleExpanded(); true }
+                    }
                     .padding(top = 2.dp, bottom = 2.dp),
             )
         }

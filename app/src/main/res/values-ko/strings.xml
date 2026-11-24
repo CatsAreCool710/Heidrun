@@ -1574,8 +1574,6 @@
     <string name="replace">교체</string>
     <string name="expand">펼치기</string>
     <string name="collapse">접기</string>
-    <string name="state_expanded">펼쳐짐</string>
-    <string name="state_collapsed">접힘</string>
     <string name="sort_ascending">오름차순</string>
     <string name="sort_descending">내림차순</string>
 

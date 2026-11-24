@@ -1578,8 +1578,6 @@
     <string name="replace">Replace</string>
     <string name="expand">Expand</string>
     <string name="collapse">Collapse</string>
-    <string name="state_expanded">Expanded</string>
-    <string name="state_collapsed">Collapsed</string>
     <string name="sort_ascending">Ascending</string>
     <string name="sort_descending">Descending</string>
 

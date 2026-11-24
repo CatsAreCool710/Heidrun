@@ -1041,15 +1041,17 @@ fun ChatScreen(
 			out
 		}
 
-		val lagInfoByNet = remember(state.networks, state.connections) {
+		val connectingLabel = stringResource(R.string.bouncer_networks_state_connecting)
+		val disconnectedLabel = stringResource(R.string.bouncer_networks_state_disconnected)
+		val lagInfoByNet = remember(state.networks, state.connections, connectingLabel, disconnectedLabel) {
 			state.networks.associate { net ->
 				val con = state.connections[net.id]
 				val lagMs = con?.lagMs
 				val lagS = if (lagMs == null) null else (lagMs / 1000f)
 				val label = when {
 					con == null -> "—"
-					con.connecting -> "connecting"
-					!con.connected -> "disconnected"
+					con.connecting -> connectingLabel
+					!con.connected -> disconnectedLabel
 					lagS == null -> "…"
 					else -> String.format(Locale.getDefault(), "%.1fs", lagS)
 				}

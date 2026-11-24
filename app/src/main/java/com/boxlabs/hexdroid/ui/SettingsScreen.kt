@@ -2469,8 +2469,8 @@ private fun FontPicker(
     val currentLabel = when (current) {
         FontChoice.OPEN_SANS -> "Open Sans"
         FontChoice.INTER -> "Inter"
-        FontChoice.MONOSPACE -> "Monospace"
-        FontChoice.CUSTOM -> customFontName ?: "Custom"
+        FontChoice.MONOSPACE -> stringResource(R.string.font_monospace)
+        FontChoice.CUSTOM -> customFontName ?: stringResource(R.string.theme_colour_custom)
     }
 
     ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = !expanded }) {
@@ -2512,10 +2512,10 @@ private fun FontPicker(
 private fun ChatFontStylePicker(current: ChatFontStyle, onPick: (ChatFontStyle) -> Unit) {
     var expanded by remember { mutableStateOf(false) }
     val currentLabel = when (current) {
-        ChatFontStyle.REGULAR -> "Regular"
-        ChatFontStyle.BOLD -> "Bold"
-        ChatFontStyle.ITALIC -> "Italic"
-        ChatFontStyle.BOLD_ITALIC -> "Bold + Italic"
+        ChatFontStyle.REGULAR -> stringResource(R.string.style_regular)
+        ChatFontStyle.BOLD -> stringResource(R.string.style_bold)
+        ChatFontStyle.ITALIC -> stringResource(R.string.style_italic)
+        ChatFontStyle.BOLD_ITALIC -> stringResource(R.string.style_bold_italic)
     }
 
     ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = !expanded }) {
@@ -2643,9 +2643,9 @@ private fun NickStylePicker(current: NickStyle, onPick: (NickStyle) -> Unit) {
 private fun VibrateIntensityPicker(current: VibrateIntensity, onPick: (VibrateIntensity) -> Unit) {
     var expanded by remember { mutableStateOf(false) }
     val label = when (current) {
-        VibrateIntensity.LOW -> "Low"
-        VibrateIntensity.MEDIUM -> "Medium"
-        VibrateIntensity.HIGH -> "High"
+        VibrateIntensity.LOW -> stringResource(R.string.vibration_low)
+        VibrateIntensity.MEDIUM -> stringResource(R.string.vibration_medium)
+        VibrateIntensity.HIGH -> stringResource(R.string.vibration_high)
     }
 
     ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = !expanded }) {

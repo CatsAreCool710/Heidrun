@@ -50,6 +50,9 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -105,10 +108,19 @@ internal fun SidebarDragHandle(
     val drag by rememberUpdatedState(onDrag)
     val end by rememberUpdatedState(onEnd)
     val cancel by rememberUpdatedState(onCancel)
+    val moveUpLabel = stringResource(R.string.networks_move_up)
+    val moveDownLabel = stringResource(R.string.networks_move_down)
     Box(
         modifier = Modifier
             .size(24.dp)
             .dpadReorder(onMoveUp = onMoveUp, onMoveDown = onMoveDown)
+            // Screen readers can't drag, so the same moves are offered as actions.
+            .semantics {
+                customActions = listOf(
+                    CustomAccessibilityAction(moveUpLabel) { onMoveUp(); true },
+                    CustomAccessibilityAction(moveDownLabel) { onMoveDown(); true },
+                )
+            }
             .pointerInput(Unit) {
                 var accumulated = 0f
                 detectDragGesturesAfterLongPress(

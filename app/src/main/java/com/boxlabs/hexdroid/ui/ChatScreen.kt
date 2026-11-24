@@ -221,6 +221,8 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextRange
@@ -2409,6 +2411,7 @@ fun ChatScreen(
                     tonalElevation = 1.dp,
                     modifier = if (canTopic) Modifier.focusHighlight().combinedClickable(
                         onClick = { topicExpanded = !topicExpanded },
+                        onLongClickLabel = stringResource(R.string.chat_cd_edit_topic),
                         onLongClick = { showTopicQuickEdit = true },
                     ) else Modifier
                 ) {
@@ -2616,20 +2619,26 @@ fun ChatScreen(
                             // Preserve encounter order so the list reads chronologically.
                             val senders = item.msgs.mapNotNull { it.from }
                                 .distinct()
+                            val copyLabel = stringResource(R.string.copy)
+                            val copyBlock = {
+                                scope.launch {
+                                    clipboard.setClipEntry(
+                                        android.content.ClipData.newPlainText("", blockText).toClipEntry()
+                                    )
+                                }
+                            }
                             androidx.compose.foundation.layout.Column(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .clipToBounds()
                                     .focusHighlight()
+                                    // A screen reader's double-tap copies too, where a sighted
+                                    // tap does nothing. Being outer, this wins over the click below.
+                                    .semantics { onClick(label = copyLabel) { copyBlock(); true } }
                                     .combinedClickable(
                                         onClick = {},
-                                        onLongClick = {
-                                            scope.launch {
-                                                clipboard.setClipEntry(
-                                                    android.content.ClipData.newPlainText("", blockText).toClipEntry()
-                                                )
-                                            }
-                                        }
+                                        onLongClickLabel = copyLabel,
+                                        onLongClick = { copyBlock() }
                                     )
                             ) {
                                 // Single attribution row above the block: "▸ bort  brot  boat  snot"

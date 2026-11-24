@@ -19,9 +19,6 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
 package com.boxlabs.hexdroid.ui
 
-import androidx.compose.foundation.selection.toggleable
-import androidx.compose.material3.minimumInteractiveComponentSize
-import androidx.compose.ui.semantics.Role
 import com.boxlabs.hexdroid.ui.tour.TourTarget
 import com.boxlabs.hexdroid.ui.tour.tourTarget
 
@@ -35,6 +32,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -69,6 +67,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.VerticalDivider
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -86,6 +85,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -563,6 +566,19 @@ fun NetworksScreen(
     val currentNaturalIds by rememberUpdatedState(naturalIds)
     val favouriteById by rememberUpdatedState(state.networks.associate { it.id to it.isFavourite })
 
+    // A screen reader's move action on a drag handle: one place up or down the list as
+    // shown, kept within the favourites or the rest, as a drag is.
+    fun canMoveNetwork(id: String, by: Int): Boolean {
+        val other = orderedIds.getOrNull(orderedIds.indexOf(id) + by) ?: return false
+        return favouriteById[other] == favouriteById[id]
+    }
+    fun moveNetwork(id: String, by: Int) {
+        if (!canMoveNetwork(id, by)) return
+        val from = orderedIds.indexOf(id)
+        val dropped = orderedIds.toMutableList().apply { add(from + by, removeAt(from)) }
+        reorderIndices(naturalIds, dropped, id)?.let { (a, b) -> onReorder(a, b) }
+    }
+
     // Hold the dropped order on screen until the saved order matches it, otherwise the
     // list flicks back to the old positions for the frame before the save lands.
     LaunchedEffect(naturalIds, reorder.previewOrder, reorder.draggedId) {
@@ -776,9 +792,21 @@ fun NetworksScreen(
                                 // stays a single focus stop for a remote. The detail
                                 // pane's move buttons are the D-pad equivalent.
                                 dragHandle = if (railLayout) null else ({
+                                    val moveUpLabel = stringResource(R.string.networks_move_up)
+                                    val moveDownLabel = stringResource(R.string.networks_move_down)
                                     Box(
                                         modifier = Modifier
                                             .size(40.dp)
+                                            .semantics {
+                                                customActions = listOfNotNull(
+                                                    if (canMoveNetwork(n.id, -1)) CustomAccessibilityAction(moveUpLabel) {
+                                                        moveNetwork(n.id, -1); true
+                                                    } else null,
+                                                    if (canMoveNetwork(n.id, 1)) CustomAccessibilityAction(moveDownLabel) {
+                                                        moveNetwork(n.id, 1); true
+                                                    } else null,
+                                                )
+                                            }
                                             .pointerInput(n.id) {
                                                 var accumulated = 0f
                                                 detectDragGesturesAfterLongPress(

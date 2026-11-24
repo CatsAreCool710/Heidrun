@@ -505,6 +505,7 @@
     <string name="menu_exit">Esci</string>
     <string name="menu_float">Finestra mobile</string>
     <string name="float_needs_permission">Consenti a HexDroid di apparire sopra le altre app per usare la finestra mobile</string>
+    <string name="float_resize">Ridimensiona finestra</string>
 
     <!-- ChatScreen tail -->
     <string name="chat_cd_launch_scripts">Avvia gli script</string>

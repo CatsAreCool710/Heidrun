@@ -505,6 +505,7 @@
     <string name="menu_exit">종료</string>
     <string name="menu_float">플로팅 창</string>
     <string name="float_needs_permission">플로팅 창을 사용하려면 HexDroid가 다른 앱 위에 표시되도록 허용하세요</string>
+    <string name="float_resize">창 크기 조절</string>
 
     <!-- ChatScreen tail -->
     <string name="chat_cd_launch_scripts">스크립트 실행</string>

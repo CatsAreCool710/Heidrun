@@ -505,6 +505,7 @@
     <string name="menu_exit">Çıkış</string>
     <string name="menu_float">Yüzen pencere</string>
     <string name="float_needs_permission">Yüzen pencereyi kullanmak için HexDroid\'in diğer uygulamaların üzerinde görüntülenmesine izin verin</string>
+    <string name="float_resize">Pencereyi yeniden boyutlandır</string>
 
     <!-- ChatScreen tail -->
     <string name="chat_cd_launch_scripts">Betikleri çalıştır</string>

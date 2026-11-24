@@ -505,6 +505,7 @@
     <string name="menu_exit">終了</string>
     <string name="menu_float">フローティングウィンドウ</string>
     <string name="float_needs_permission">フローティングウィンドウを使うには、HexDroid に他のアプリの上に重ねて表示する権限を許可してください</string>
+    <string name="float_resize">ウィンドウのサイズを変更</string>
 
     <!-- ChatScreen tail -->
     <string name="chat_cd_launch_scripts">スクリプトを実行</string>

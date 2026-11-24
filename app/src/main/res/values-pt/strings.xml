@@ -505,6 +505,7 @@
     <string name="menu_exit">Sair</string>
     <string name="menu_float">Janela flutuante</string>
     <string name="float_needs_permission">Permita que o HexDroid seja apresentado sobre outras apps para usar a janela flutuante</string>
+    <string name="float_resize">Redimensionar janela</string>
 
     <!-- ChatScreen tail -->
     <string name="chat_cd_launch_scripts">Iniciar scripts</string>

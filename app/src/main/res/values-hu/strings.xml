@@ -505,6 +505,7 @@
     <string name="menu_exit">Kilépés</string>
     <string name="menu_float">Lebegő ablak</string>
     <string name="float_needs_permission">Engedélyezd, hogy a HexDroid más alkalmazások fölött jelenjen meg, a lebegő ablak használatához</string>
+    <string name="float_resize">Ablak átméretezése</string>
 
     <!-- ChatScreen tail -->
     <string name="chat_cd_launch_scripts">Szkriptek indítása</string>

@@ -505,6 +505,7 @@
     <string name="menu_exit">Quitter</string>
     <string name="menu_float">Fenêtre flottante</string>
     <string name="float_needs_permission">Autorisez HexDroid à s\'afficher par-dessus les autres applis pour utiliser la fenêtre flottante</string>
+    <string name="float_resize">Redimensionner la fenêtre</string>
 
     <!-- ChatScreen tail -->
     <string name="chat_cd_launch_scripts">Lancer les scripts</string>

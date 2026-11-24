@@ -505,6 +505,7 @@
     <string name="menu_exit">Beenden</string>
     <string name="menu_float">Schwebendes Fenster</string>
     <string name="float_needs_permission">Erlaube HexDroid, über anderen Apps angezeigt zu werden, um das schwebende Fenster zu nutzen</string>
+    <string name="float_resize">Fenstergröße ändern</string>
 
     <!-- ChatScreen tail -->
     <string name="chat_cd_launch_scripts">Skripte starten</string>

@@ -505,6 +505,7 @@
     <string name="menu_exit">Afsluiten</string>
     <string name="menu_float">Zwevend venster</string>
     <string name="float_needs_permission">Sta HexDroid toe om over andere apps heen te tonen om het zwevende venster te gebruiken</string>
+    <string name="float_resize">Venstergrootte wijzigen</string>
 
     <!-- ChatScreen tail -->
     <string name="chat_cd_launch_scripts">Scripts starten</string>

@@ -507,6 +507,7 @@
     <string name="menu_exit">Exit</string>
     <string name="menu_float">Float</string>
     <string name="float_needs_permission">Allow HexDroid to display over other apps to use the floating window</string>
+    <string name="float_resize">Resize window</string>
 
     <!-- ChatScreen tail -->
     <string name="chat_cd_launch_scripts">Launch scripts</string>

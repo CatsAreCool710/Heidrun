@@ -505,6 +505,7 @@
     <string name="menu_exit">Salir</string>
     <string name="menu_float">Ventana flotante</string>
     <string name="float_needs_permission">Permite que HexDroid se muestre sobre otras apps para usar la ventana flotante</string>
+    <string name="float_resize">Cambiar tamaño de la ventana</string>
 
     <!-- ChatScreen tail -->
     <string name="chat_cd_launch_scripts">Ejecutar scripts</string>

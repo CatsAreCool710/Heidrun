@@ -505,6 +505,7 @@
     <string name="menu_exit">خروج</string>
     <string name="menu_float">نافذة عائمة</string>
     <string name="float_needs_permission">اسمح لـ HexDroid بالظهور فوق التطبيقات الأخرى لاستخدام النافذة العائمة</string>
+    <string name="float_resize">تغيير حجم النافذة</string>
 
     <!-- ChatScreen tail -->
     <string name="chat_cd_launch_scripts">تشغيل السكربتات</string>

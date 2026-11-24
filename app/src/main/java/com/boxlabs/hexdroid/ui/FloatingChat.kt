@@ -35,6 +35,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -57,6 +58,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -65,6 +73,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.boxlabs.hexdroid.IrcViewModel
+import com.boxlabs.hexdroid.R
 import com.boxlabs.hexdroid.data.NetworkProfile
 import com.boxlabs.hexdroid.UiMessage
 import com.boxlabs.hexdroid.stripIrcFormatting
@@ -171,17 +180,27 @@ private fun FloatingHeader(
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
         )
-        Icon(
-            imageVector = Icons.Filled.OpenInFull,
-            contentDescription = null,
-            modifier = Modifier.size(16.dp).clickable(onClick = onOpenApp),
-        )
-        Box(Modifier.size(8.dp))
-        Icon(
-            imageVector = Icons.Filled.Close,
-            contentDescription = null,
-            modifier = Modifier.size(16.dp).clickable(onClick = onClose),
-        )
+        // Each button fills the bar's height, a larger target than the icon, and is named.
+        Box(
+            modifier = Modifier.size(28.dp).clickable(role = Role.Button, onClick = onOpenApp),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                imageVector = Icons.Filled.OpenInFull,
+                contentDescription = stringResource(R.string.bubble_open_app),
+                modifier = Modifier.size(16.dp),
+            )
+        }
+        Box(
+            modifier = Modifier.size(28.dp).clickable(role = Role.Button, onClick = onClose),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                imageVector = Icons.Filled.Close,
+                contentDescription = stringResource(R.string.close),
+                modifier = Modifier.size(16.dp),
+            )
+        }
     }
 }
 
@@ -204,6 +223,7 @@ private fun FloatingTabs(
             val name = labelOf(key)
             val isSelected = key == selected
             val unread = unreadOf(key)
+            val unreadText = unreadDescription(unread, 0)
             Box(
                 modifier = Modifier
                     .clip(RoundedCornerShape(6.dp))
@@ -211,7 +231,11 @@ private fun FloatingTabs(
                         if (isSelected) MaterialTheme.colorScheme.primary.copy(alpha = 0.22f)
                         else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f)
                     )
-                    .clickable { onSelect(key) }
+                    // A tab that says it is selected, with its count in words not "(3)".
+                    .selectable(selected = isSelected, role = Role.Tab) { onSelect(key) }
+                    .clearAndSetSemantics {
+                        contentDescription = if (unread > 0) "$name, $unreadText" else name
+                    }
                     .padding(horizontal = 5.dp, vertical = 1.dp),
             ) {
                 Text(
@@ -263,17 +287,33 @@ private fun FloatingComposer(
             .onFocusChanged { onKeyboard(it.isFocused) },
         singleLine = true,
         textStyle = TextStyle(fontSize = 13.sp),
-        placeholder = { Text("…", style = MaterialTheme.typography.labelSmall) },
+        placeholder = {
+            // Shown as "…" to save room; read as the field's name.
+            val hint = stringResource(R.string.bubble_message_hint)
+            Text("…", style = MaterialTheme.typography.labelSmall, modifier = Modifier.clearAndSetSemantics { contentDescription = hint })
+        },
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
         keyboardActions = KeyboardActions(onSend = {
             val t = text.trim()
             if (t.isNotEmpty()) { onSend(t); text = "" }
         }),
     )
-    // Resize grip, in the corner where one is expected.
+    // Resize grip, in the corner where one is expected. Screen readers can't drag it, so
+    // it offers Smaller and Larger as actions, a step each way.
+    val resizeLabel = stringResource(R.string.float_resize)
+    val smallerLabel = stringResource(R.string.setting_size_smaller)
+    val largerLabel = stringResource(R.string.setting_size_larger)
+    val stepPx = with(LocalDensity.current) { 48.dp.toPx() }
     Box(
         modifier = Modifier
             .size(20.dp)
+            .clearAndSetSemantics {
+                contentDescription = resizeLabel
+                customActions = listOf(
+                    CustomAccessibilityAction(smallerLabel) { onResize(-stepPx, -stepPx); true },
+                    CustomAccessibilityAction(largerLabel) { onResize(stepPx, stepPx); true },
+                )
+            }
             .pointerInput(Unit) {
                 detectDragGestures { change, drag ->
                     change.consume()

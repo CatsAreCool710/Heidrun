@@ -505,6 +505,7 @@
     <string name="menu_exit">Выход</string>
     <string name="menu_float">Плавающее окно</string>
     <string name="float_needs_permission">Разрешите HexDroid показываться поверх других приложений, чтобы использовать плавающее окно</string>
+    <string name="float_resize">Изменить размер окна</string>
 
     <!-- ChatScreen tail -->
     <string name="chat_cd_launch_scripts">Запустить скрипты</string>

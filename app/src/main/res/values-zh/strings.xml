@@ -529,6 +529,7 @@
     <string name="chat_delete_message_no_id">无法删除：服务器未给这条消息分配 ID</string>
     <string name="chat_copy_messages">复制消息…</string>
     <string name="chat_copy_messages_desc">选择多条消息以复制</string>
+    <string name="chat_message_actions">消息操作</string>
 
     <!-- IRCop tools -->
     <string name="ircop_kline">K-line</string>

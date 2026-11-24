@@ -529,6 +529,7 @@
     <string name="chat_delete_message_no_id">Kan niet worden verwijderd: de server heeft dit bericht geen ID gegeven</string>
     <string name="chat_copy_messages">Berichten kopiëren…</string>
     <string name="chat_copy_messages_desc">Selecteer meerdere berichten om te kopiëren</string>
+    <string name="chat_message_actions">Berichtacties</string>
 
     <!-- IRCop tools -->
     <string name="ircop_kline">K-line</string>

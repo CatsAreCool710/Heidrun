@@ -79,8 +79,13 @@ import androidx.compose.ui.input.pointer.positionChange
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.Placeholder
 import androidx.compose.ui.text.PlaceholderVerticalAlign
 import androidx.compose.ui.text.SpanStyle
@@ -175,6 +180,8 @@ internal fun SingleMessageItem(
     fun baseNick(display: String) = display.trimStart('~', '&', '@', '%', '+')
     val swipeOffsetX = remember { Animatable(0f) }
     val canSwipeReply = fromNick != null && !m.isMotd
+    val actionsLabel = stringResource(R.string.chat_message_actions)
+    val replyLabel = fromNick?.let { stringResource(R.string.chat_reply_to, baseNick(it)) }
 
     // Encryption badge: a Material icon at the start of the line, as an InlineTextContent
     // placeholder so the line stays one Text node and selection, copy and link offsets are
@@ -359,7 +366,24 @@ internal fun SingleMessageItem(
                 // actions there. Touch keeps long press, where a select-to-open row
                 // would fight with tapping links inside the message.
                 .then(if (isTv) Modifier.focusHighlight(RoundedCornerShape(4.dp)) else Modifier)
+                // Screen readers: double-tap opens the message actions (a sighted tap on a
+                // phone does nothing, so links inside stay easy to hit), and swipe-to-reply
+                // is offered as a named action. Being outer, this onClick wins over the
+                // one combinedClickable sets.
+                .semantics {
+                    if (copyRangeMode) {
+                        selected = isSelectedForCopy
+                    } else {
+                        onClick(label = actionsLabel) { onLongPress(); true }
+                    }
+                    if (canSwipeReply && replyLabel != null && !copyRangeMode) {
+                        customActions = listOf(
+                            CustomAccessibilityAction(replyLabel) { onSwipeReply(); true }
+                        )
+                    }
+                }
                 .combinedClickable(
+                    onLongClickLabel = if (copyRangeMode) null else actionsLabel,
                     onClick = {
                         when {
                             copyRangeMode -> onToggleSelected()

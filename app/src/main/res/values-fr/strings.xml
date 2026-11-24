@@ -529,6 +529,7 @@
     <string name="chat_delete_message_no_id">Suppression impossible : le serveur n\'a attribué aucun identifiant à ce message</string>
     <string name="chat_copy_messages">Copier des messages…</string>
     <string name="chat_copy_messages_desc">Sélectionner plusieurs messages à copier</string>
+    <string name="chat_message_actions">Actions du message</string>
 
     <!-- IRCop tools -->
     <string name="ircop_kline">K-line</string>

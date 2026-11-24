@@ -529,6 +529,7 @@
     <string name="chat_delete_message_no_id">Impossibile eliminarlo: il server non ha assegnato un ID a questo messaggio</string>
     <string name="chat_copy_messages">Copia messaggi…</string>
     <string name="chat_copy_messages_desc">Seleziona più messaggi da copiare</string>
+    <string name="chat_message_actions">Azioni del messaggio</string>
 
     <!-- IRCop tools -->
     <string name="ircop_kline">K-line</string>

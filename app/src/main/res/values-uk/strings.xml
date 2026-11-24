@@ -529,6 +529,7 @@
     <string name="chat_delete_message_no_id">Неможливо видалити: сервер не надав цьому повідомленню ID</string>
     <string name="chat_copy_messages">Копіювати повідомлення…</string>
     <string name="chat_copy_messages_desc">Виберіть кілька повідомлень для копіювання</string>
+    <string name="chat_message_actions">Дії з повідомленням</string>
 
     <!-- IRCop tools -->
     <string name="ircop_kline">K-line</string>

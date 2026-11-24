@@ -531,6 +531,7 @@
     <string name="chat_delete_message_no_id">Can\'t be deleted: the server gave this message no ID</string>
     <string name="chat_copy_messages">Copy messages…</string>
     <string name="chat_copy_messages_desc">Select multiple messages to copy</string>
+    <string name="chat_message_actions">Message actions</string>
 
     <!-- IRCop tools -->
     <string name="ircop_kline">K-line</string>

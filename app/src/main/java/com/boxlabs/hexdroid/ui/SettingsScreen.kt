@@ -2655,19 +2655,22 @@ private fun VibrateIntensityPicker(current: VibrateIntensity, onPick: (VibrateIn
 private fun <T> ChoicePicker(label: String, choices: List<Pair<T, String>>, current: T, onPick: (T) -> Unit) {
     var expanded by remember { mutableStateOf(false) }
 
+    val currentText = choices.firstOrNull { it.first == current }?.second.orEmpty()
     ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = !expanded }) {
-        OutlinedTextField(
-            value = choices.firstOrNull { it.first == current }?.second.orEmpty(),
-            onValueChange = {},
-            readOnly = true,
-            label = { Text(label) },
-            modifier = Modifier
-                .fillMaxWidth()
-                .focusHighlight(RoundedCornerShape(4.dp))
-                // D-pad path, as in VibrateIntensityPicker.
-                .dpadActivate { expanded = !expanded }
-                .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
-        )
+        Box(Modifier.dropdownSemantics(label, currentText) { expanded = !expanded }) {
+            OutlinedTextField(
+                value = currentText,
+                onValueChange = {},
+                readOnly = true,
+                label = { Text(label) },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .focusHighlight(RoundedCornerShape(4.dp))
+                    // D-pad path, as in VibrateIntensityPicker.
+                    .dpadActivate { expanded = !expanded }
+                    .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
+            )
+        }
         ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             for ((value, text) in choices) {
                 DropdownMenuItem(text = { Text(text) }, onClick = { onPick(value); expanded = false })

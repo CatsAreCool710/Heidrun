@@ -279,7 +279,7 @@
     <string name="tour_connect_title">Connetti</string>
     <string name="tour_connect_body">Tocca Connetti per aprire una connessione. Puoi avere più reti connesse contemporaneamente.</string>
     <string name="tour_switcher_title">Elenco buffer</string>
-    <string name="tour_switcher_body">Questo pannello elenca tutti i server, canali e messaggi privati aperti. Scorri o tocca ☰ per mostrarlo. Tocca un elemento per passare ad esso</string>
+    <string name="tour_switcher_body">Questo pannello elenca tutti i server, canali e messaggi privati aperti. Scorri o tocca “Elenco buffer” per mostrarlo. Tocca un elemento per passare ad esso</string>
     <string name="tour_send_title">Inviare messaggi</string>
     <string name="tour_send_body">Scrivi qui per chattare. Anche i comandi slash funzionano: /join #canale, /msg nick testo, /part, /whois nick, /me azione testo e altri.</string>
     <string name="tour_more_title">Altre azioni</string>
@@ -544,6 +544,7 @@
     <string name="chat_copy_messages">Copia messaggi…</string>
     <string name="chat_copy_messages_desc">Seleziona più messaggi da copiare</string>
     <string name="chat_message_actions">Azioni del messaggio</string>
+    <string name="chat_command_suggestions">Suggerimenti comandi</string>
     <string name="chat_open_link">Apri %1$s</string>
 
     <!-- IRCop tools -->
@@ -1278,6 +1279,10 @@
     <!-- Screen tails: About/NetworkEdit/Settings -->
     <string name="ok">OK</string>
     <string name="remove">Rimuovi</string>
+    <string name="edit_named">Modifica %1$s</string>
+    <string name="remove_named">Rimuovi %1$s</string>
+    <string name="clear_named">Cancella %1$s</string>
+    <string name="cancel_named">Annulla %1$s</string>
     <string name="add">Aggiungi</string>
     <string name="about_logo_desc">Logo di HexDroid</string>
     <string name="about_boxlabs_desc">boxlabs</string>

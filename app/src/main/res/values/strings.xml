@@ -283,7 +283,7 @@
     <string name="tour_connect_title">Connect</string>
     <string name="tour_connect_body">Tap Connect to open a connection. You can have multiple networks connected at once.</string>
     <string name="tour_switcher_title">Buffer list</string>
-    <string name="tour_switcher_body">This panel lists every server, channel, and private message you have open. Swipe or tap the ☰ button to show it. Tap any item to switch to it</string>
+    <string name="tour_switcher_body">This panel lists every server, channel, and private message you have open. Swipe or tap the “Buffer list” button to show it. Tap any item to switch to it</string>
     <string name="tour_send_title">Send messages</string>
     <string name="tour_send_body">Type here to chat. Slash commands work too: /join #channel, /msg nick text, /part, /whois nick, /me action text, and more.</string>
     <string name="tour_more_title">More actions</string>
@@ -546,6 +546,7 @@
     <string name="chat_copy_messages">Copy messages…</string>
     <string name="chat_copy_messages_desc">Select multiple messages to copy</string>
     <string name="chat_message_actions">Message actions</string>
+    <string name="chat_command_suggestions">Command suggestions</string>
     <string name="chat_open_link">Open %1$s</string>
 
     <!-- IRCop tools -->
@@ -1282,6 +1283,10 @@
     <!-- Screen tails: About/NetworkEdit/Settings -->
     <string name="ok">OK</string>
     <string name="remove">Remove</string>
+    <string name="edit_named">Edit %1$s</string>
+    <string name="remove_named">Remove %1$s</string>
+    <string name="clear_named">Clear %1$s</string>
+    <string name="cancel_named">Cancel %1$s</string>
     <string name="add">Add</string>
     <string name="about_logo_desc">HexDroid logo</string>
     <string name="about_boxlabs_desc">boxlabs</string>

@@ -279,7 +279,7 @@
     <string name="tour_connect_title">연결</string>
     <string name="tour_connect_body">연결을 탭하여 연결을 엽니다. 여러 네트워크를 동시에 연결할 수 있습니다.</string>
     <string name="tour_switcher_title">버퍼 목록</string>
-    <string name="tour_switcher_body">이 패널은 열려 있는 모든 서버, 채널, 개인 메시지를 표시합니다. 스와이프하거나 ☰ 버튼을 탭하여 표시하세요. 항목을 탭하여 전환할 수 있습니다</string>
+    <string name="tour_switcher_body">이 패널은 열려 있는 모든 서버, 채널, 개인 메시지를 표시합니다. 스와이프하거나 “버퍼 목록” 버튼을 탭하여 표시하세요. 항목을 탭하여 전환할 수 있습니다</string>
     <string name="tour_send_title">메시지 보내기</string>
     <string name="tour_send_body">여기에 입력하여 채팅하세요. 슬래시 명령도 사용할 수 있습니다: /join #channel, /msg nick text, /part, /whois nick, /me action text 등.</string>
     <string name="tour_more_title">추가 작업</string>
@@ -544,6 +544,7 @@
     <string name="chat_copy_messages">메시지 복사…</string>
     <string name="chat_copy_messages_desc">복사할 메시지를 여러 개 선택하세요</string>
     <string name="chat_message_actions">메시지 작업</string>
+    <string name="chat_command_suggestions">명령 제안</string>
     <string name="chat_open_link">%1$s 열기</string>
 
     <!-- IRCop tools -->
@@ -1278,6 +1279,10 @@
     <!-- Screen tails: About/NetworkEdit/Settings -->
     <string name="ok">확인</string>
     <string name="remove">제거</string>
+    <string name="edit_named">%1$s 편집</string>
+    <string name="remove_named">%1$s 제거</string>
+    <string name="clear_named">%1$s 지우기</string>
+    <string name="cancel_named">%1$s 취소</string>
     <string name="add">추가</string>
     <string name="about_logo_desc">HexDroid 로고</string>
     <string name="about_boxlabs_desc">boxlabs</string>

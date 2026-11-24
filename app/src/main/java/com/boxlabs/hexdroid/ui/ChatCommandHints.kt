@@ -50,6 +50,8 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.paneTitle
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -414,6 +416,7 @@ internal fun CommandHints(
     }
 
     // Track which chip the user has highlighted (defaults to first match)
+    val suggestionsTitle = stringResource(R.string.chat_command_suggestions)
     var highlighted by remember(matches) { mutableStateOf(matches.firstOrNull()) }
 
     AnimatedVisibility(
@@ -425,7 +428,8 @@ internal fun CommandHints(
             tonalElevation = 6.dp,
             shadowElevation = 4.dp,
             shape = RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp),
-            modifier = Modifier.fillMaxWidth()
+            // A pane, so the screen reader says suggestions appeared, once, not on every key.
+            modifier = Modifier.fillMaxWidth().semantics { paneTitle = suggestionsTitle }
         ) {
             Column {
                 // Tabs
@@ -526,6 +530,7 @@ internal fun SubCommandHints(
     }
 
     // Track which chip the user has highlighted (defaults to first match)
+    val suggestionsTitle = stringResource(R.string.chat_command_suggestions)
     var highlighted by remember(matches) { mutableStateOf(matches.firstOrNull()) }
 
     AnimatedVisibility(
@@ -537,7 +542,8 @@ internal fun SubCommandHints(
             tonalElevation = 6.dp,
             shadowElevation = 4.dp,
             shape = RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp),
-            modifier = Modifier.fillMaxWidth()
+            // A pane, so the screen reader says suggestions appeared, once, not on every key.
+            modifier = Modifier.fillMaxWidth().semantics { paneTitle = suggestionsTitle }
         ) {
             Column {
                 // Chip row
@@ -645,6 +651,7 @@ internal fun NickHints(
              .take(16)
     }
 
+    val suggestionsTitle = stringResource(R.string.chat_command_suggestions)
     var highlighted by remember(matches) { mutableStateOf(matches.firstOrNull()) }
 
     AnimatedVisibility(
@@ -656,7 +663,8 @@ internal fun NickHints(
             tonalElevation = 6.dp,
             shadowElevation = 4.dp,
             shape = RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp),
-            modifier = Modifier.fillMaxWidth()
+            // A pane, so the screen reader says suggestions appeared, once, not on every key.
+            modifier = Modifier.fillMaxWidth().semantics { paneTitle = suggestionsTitle }
         ) {
             Column {
                 LazyRow(

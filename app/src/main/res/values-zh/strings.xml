@@ -279,7 +279,7 @@
     <string name="tour_connect_title">连接</string>
     <string name="tour_connect_body">点按“连接”以打开连接。你可以同时连接多个网络。</string>
     <string name="tour_switcher_title">缓冲区列表</string>
-    <string name="tour_switcher_body">此面板列出所有打开的服务器、频道和私聊。滑动或点按 ☰ 按钮显示。点按任意项即可切换</string>
+    <string name="tour_switcher_body">此面板列出所有打开的服务器、频道和私聊。滑动或点按 “缓冲区列表” 按钮显示。点按任意项即可切换</string>
     <string name="tour_send_title">发送消息</string>
     <string name="tour_send_body">在此输入以聊天。斜杠命令同样可用：/join #channel、/msg nick text、/part、/whois nick、/me action text 等。</string>
     <string name="tour_more_title">更多操作</string>
@@ -544,6 +544,7 @@
     <string name="chat_copy_messages">复制消息…</string>
     <string name="chat_copy_messages_desc">选择多条消息以复制</string>
     <string name="chat_message_actions">消息操作</string>
+    <string name="chat_command_suggestions">命令建议</string>
     <string name="chat_open_link">打开 %1$s</string>
 
     <!-- IRCop tools -->
@@ -1278,6 +1279,10 @@
     <!-- Screen tails: About/NetworkEdit/Settings -->
     <string name="ok">确定</string>
     <string name="remove">移除</string>
+    <string name="edit_named">编辑 %1$s</string>
+    <string name="remove_named">移除 %1$s</string>
+    <string name="clear_named">清除 %1$s</string>
+    <string name="cancel_named">取消 %1$s</string>
     <string name="add">添加</string>
     <string name="about_logo_desc">HexDroid 徽标</string>
     <string name="about_boxlabs_desc">boxlabs</string>

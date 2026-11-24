@@ -51,6 +51,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -171,7 +172,7 @@ fun EmojiPickerSheet(onPick: (String) -> Unit, onDismiss: () -> Unit) {
                     modifier = Modifier
                         .focusHighlight()
                         .semantics { contentDescription = recentLabel },
-                    text = { Text("🕘", fontSize = 20.sp) },
+                    text = { Text("🕘", fontSize = 20.sp, modifier = Modifier.clearAndSetSemantics {}) },
                 )
                 EMOJI_CATEGORIES.forEachIndexed { i, cat ->
                     val label = stringResource(cat.labelRes)
@@ -181,7 +182,8 @@ fun EmojiPickerSheet(onPick: (String) -> Unit, onDismiss: () -> Unit) {
                         modifier = Modifier
                             .focusHighlight()
                             .semantics { contentDescription = label },
-                        text = { Text(cat.tab, fontSize = 20.sp) },
+                        // The glyph is decoration: the tab's label already names it, and both were read.
+                        text = { Text(cat.tab, fontSize = 20.sp, modifier = Modifier.clearAndSetSemantics {}) },
                     )
                 }
             }

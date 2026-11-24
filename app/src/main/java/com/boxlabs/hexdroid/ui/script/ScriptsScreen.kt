@@ -32,6 +32,8 @@ import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import com.boxlabs.hexdroid.R
@@ -342,14 +344,17 @@ private fun ScriptRow(
                 }
             }
             Spacer(Modifier.height(4.dp))
+            // Each button names its script, as every card has an Edit and a Remove.
+            val editLabel = stringResource(R.string.edit_named, s.name)
+            val removeLabel = stringResource(R.string.remove_named, s.name)
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                 TextButton(
                     { onEdit(s.name) },
-                    Modifier.focusHighlight(RoundedCornerShape(50)),
+                    Modifier.focusHighlight(RoundedCornerShape(50)).semantics { contentDescription = editLabel },
                 ) { Text(stringResource(R.string.edit)) }
                 TextButton(
                     { onRemove(s.name) },
-                    Modifier.focusHighlight(RoundedCornerShape(50)),
+                    Modifier.focusHighlight(RoundedCornerShape(50)).semantics { contentDescription = removeLabel },
                 ) { Text(stringResource(R.string.remove), color = MaterialTheme.colorScheme.error) }
             }
         }
@@ -422,6 +427,8 @@ private fun ScriptEditorScreen(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.End,
                 modifier = Modifier
+                    // Line numbers are for the eye; a screen reader would read them all first.
+                    .clearAndSetSemantics {}
                     .background(MaterialTheme.colorScheme.surfaceVariant)
                     .widthIn(min = 40.dp)
                     .padding(start = 8.dp, end = 8.dp, top = 10.dp, bottom = 10.dp),
@@ -509,6 +516,8 @@ private fun PasteDialog(ext: String, onDismiss: () -> Unit, onConfirm: (String, 
         confirmButton = {
             TextButton(
                 onClick = { if (name.isNotBlank() && body.isNotBlank()) onConfirm(name.trim(), body) },
+                // Disabled until both are filled, rather than doing nothing when tapped.
+                enabled = name.isNotBlank() && body.isNotBlank(),
                 modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
             ) { Text(stringResource(R.string.add)) }
         },

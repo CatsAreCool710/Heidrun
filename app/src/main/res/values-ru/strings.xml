@@ -279,7 +279,7 @@
     <string name="tour_connect_title">Подключиться</string>
     <string name="tour_connect_body">Нажмите Подключиться, чтобы открыть соединение. Вы можете подключаться к нескольким сетям одновременно.</string>
     <string name="tour_switcher_title">Список буферов</string>
-    <string name="tour_switcher_body">На этой панели перечислены все открытые серверы, каналы и личные сообщения. Проведите пальцем или нажмите ☰, чтобы показать её. Нажмите на любой элемент, чтобы переключиться</string>
+    <string name="tour_switcher_body">На этой панели перечислены все открытые серверы, каналы и личные сообщения. Проведите пальцем или нажмите “Список буферов”, чтобы показать её. Нажмите на любой элемент, чтобы переключиться</string>
     <string name="tour_send_title">Отправка сообщений</string>
     <string name="tour_send_body">Печатайте здесь, чтобы общаться. Команды со слешем тоже работают: /join #канал, /msg ник текст, /part, /whois ник, /me действие текст и другие.</string>
     <string name="tour_more_title">Больше действий</string>
@@ -544,6 +544,7 @@
     <string name="chat_copy_messages">Копировать сообщения…</string>
     <string name="chat_copy_messages_desc">Выберите несколько сообщений для копирования</string>
     <string name="chat_message_actions">Действия с сообщением</string>
+    <string name="chat_command_suggestions">Подсказки команд</string>
     <string name="chat_open_link">Открыть %1$s</string>
 
     <!-- IRCop tools -->
@@ -1278,6 +1279,10 @@
     <!-- Screen tails: About/NetworkEdit/Settings -->
     <string name="ok">OK</string>
     <string name="remove">Удалить</string>
+    <string name="edit_named">Изменить %1$s</string>
+    <string name="remove_named">Удалить %1$s</string>
+    <string name="clear_named">Убрать %1$s</string>
+    <string name="cancel_named">Отменить %1$s</string>
     <string name="add">Добавить</string>
     <string name="about_logo_desc">Логотип HexDroid</string>
     <string name="about_boxlabs_desc">boxlabs</string>

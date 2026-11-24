@@ -279,7 +279,7 @@
     <string name="tour_connect_title">اتصال</string>
     <string name="tour_connect_body">اضغط اتصال لفتح اتصال. يمكنك الاتصال بعدة شبكات في الوقت نفسه.</string>
     <string name="tour_switcher_title">قائمة المخازن</string>
-    <string name="tour_switcher_body">تعرض هذه اللوحة كل الخوادم والقنوات والرسائل الخاصة المفتوحة. اسحب أو اضغط ☰ لإظهارها. اضغط على أي عنصر للتبديل إليه</string>
+    <string name="tour_switcher_body">تعرض هذه اللوحة كل الخوادم والقنوات والرسائل الخاصة المفتوحة. اسحب أو اضغط “قائمة المخازن” لإظهارها. اضغط على أي عنصر للتبديل إليه</string>
     <string name="tour_send_title">إرسال الرسائل</string>
     <string name="tour_send_body">اكتب هنا للدردشة. أوامر السلاش تعمل أيضاً: ‎/join #channel، ‎/msg nick text، ‎/part، ‎/whois nick، ‎/me action text، وغيرها.</string>
     <string name="tour_more_title">إجراءات إضافية</string>
@@ -544,6 +544,7 @@
     <string name="chat_copy_messages">نسخ الرسائل…</string>
     <string name="chat_copy_messages_desc">حدّد عدة رسائل لنسخها</string>
     <string name="chat_message_actions">إجراءات الرسالة</string>
+    <string name="chat_command_suggestions">اقتراحات الأوامر</string>
     <string name="chat_open_link">فتح %1$s</string>
 
     <!-- IRCop tools -->
@@ -1278,6 +1279,10 @@
     <!-- Screen tails: About/NetworkEdit/Settings -->
     <string name="ok">موافق</string>
     <string name="remove">إزالة</string>
+    <string name="edit_named">تعديل %1$s</string>
+    <string name="remove_named">إزالة %1$s</string>
+    <string name="clear_named">مسح %1$s</string>
+    <string name="cancel_named">إلغاء %1$s</string>
     <string name="add">إضافة</string>
     <string name="about_logo_desc">شعار HexDroid</string>
     <string name="about_boxlabs_desc">‏boxlabs</string>

@@ -279,7 +279,7 @@
     <string name="tour_connect_title">Kapcsolódás</string>
     <string name="tour_connect_body">Koppints a Kapcsolódás-ra a csatlakozáshoz. Több hálózathoz is kapcsolódhatsz egyidőben.</string>
     <string name="tour_switcher_title">Puffer lista</string>
-    <string name="tour_switcher_body">Ez a panel listáz minden szervert, csatornát és megnyitott privát üzenetet. Húzd el, vagy koppints a ☰ gombra a megjelenítéshez. Koppints bármely elemre a váltáshoz</string>
+    <string name="tour_switcher_body">Ez a panel listáz minden szervert, csatornát és megnyitott privát üzenetet. Húzd el, vagy koppints a “Puffer lista” gombra a megjelenítéshez. Koppints bármely elemre a váltáshoz</string>
     <string name="tour_send_title">Üzenetküldés</string>
     <string name="tour_send_body">Ide írva cseveghetsz. Perjeles parancsok is használhatók: /join #csatorna, /msg becenév szöveg, /part, /whois becenév, /me cselekvés szöveg, stb.</string>
     <string name="tour_more_title">További műveletek</string>
@@ -544,6 +544,7 @@
     <string name="chat_copy_messages">Üzenetek másolása…</string>
     <string name="chat_copy_messages_desc">Válassz ki több üzenetet a másoláshoz</string>
     <string name="chat_message_actions">Üzenetműveletek</string>
+    <string name="chat_command_suggestions">Parancsjavaslatok</string>
     <string name="chat_open_link">%1$s megnyitása</string>
 
     <!-- IRCop tools -->
@@ -1278,6 +1279,10 @@
     <!-- Screen tails: About/NetworkEdit/Settings -->
     <string name="ok">OK</string>
     <string name="remove">Eltávolítás</string>
+    <string name="edit_named">%1$s szerkesztése</string>
+    <string name="remove_named">%1$s eltávolítása</string>
+    <string name="clear_named">%1$s törlése</string>
+    <string name="cancel_named">%1$s megszakítása</string>
     <string name="add">Hozzáadás</string>
     <string name="about_logo_desc">HexDroid logó</string>
     <string name="about_boxlabs_desc">boxlabs</string>

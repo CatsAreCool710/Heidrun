@@ -279,7 +279,7 @@
     <string name="tour_connect_title">Połącz</string>
     <string name="tour_connect_body">Dotknij Połącz, aby otworzyć połączenie. Możesz mieć wiele sieci połączonych jednocześnie.</string>
     <string name="tour_switcher_title">Lista buforów</string>
-    <string name="tour_switcher_body">Ten panel pokazuje wszystkie otwarte serwery, kanały i wiadomości prywatne. Przesuń lub dotknij ☰, aby go pokazać. Dotknij elementu, aby się na niego przełączyć</string>
+    <string name="tour_switcher_body">Ten panel pokazuje wszystkie otwarte serwery, kanały i wiadomości prywatne. Przesuń lub dotknij “Lista buforów”, aby go pokazać. Dotknij elementu, aby się na niego przełączyć</string>
     <string name="tour_send_title">Wysyłanie wiadomości</string>
     <string name="tour_send_body">Pisz tutaj, aby rozmawiać. Komendy slash też działają: /join #kanał, /msg nick tekst, /part, /whois nick, /me akcja tekst i inne.</string>
     <string name="tour_more_title">Więcej akcji</string>
@@ -544,6 +544,7 @@
     <string name="chat_copy_messages">Kopiuj wiadomości…</string>
     <string name="chat_copy_messages_desc">Zaznacz kilka wiadomości do skopiowania</string>
     <string name="chat_message_actions">Działania wiadomości</string>
+    <string name="chat_command_suggestions">Podpowiedzi poleceń</string>
     <string name="chat_open_link">Otwórz %1$s</string>
 
     <!-- IRCop tools -->
@@ -1278,6 +1279,10 @@
     <!-- Screen tails: About/NetworkEdit/Settings -->
     <string name="ok">OK</string>
     <string name="remove">Usuń</string>
+    <string name="edit_named">Edytuj %1$s</string>
+    <string name="remove_named">Usuń %1$s</string>
+    <string name="clear_named">Wyczyść %1$s</string>
+    <string name="cancel_named">Anuluj %1$s</string>
     <string name="add">Dodaj</string>
     <string name="about_logo_desc">Logo HexDroida</string>
     <string name="about_boxlabs_desc">boxlabs</string>

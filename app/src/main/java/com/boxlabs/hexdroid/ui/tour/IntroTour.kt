@@ -66,7 +66,7 @@ fun buildIntroTour(context: Context? = null): List<IntroTourStep> {
             target = TourTarget.NETWORKS_CONNECT_BUTTON,
             title  = s(R.string.tour_connect_title, "Connect"),
             body   = s(R.string.tour_connect_body,
-                "Tap Connect to open a connection. The button turns green when you're online. " +
+                "Tap Connect to open a connection. " +
                 "You can have multiple networks connected at once."),
         ),
         // 3. Chat — buffer/channel switcher sidebar
@@ -76,7 +76,7 @@ fun buildIntroTour(context: Context? = null): List<IntroTourStep> {
             title  = s(R.string.tour_switcher_title, "Buffer list"),
             body   = s(R.string.tour_switcher_body,
                 "This panel lists every server, channel, and private message you have open. " +
-                "Swipe or tap the ☰ button to show it. " +
+                "Swipe or tap the “Buffer list” button to show it. " +
                 "Tap any item to switch to it — unread counts are shown here too."),
         ),
         // 4. Chat — input box

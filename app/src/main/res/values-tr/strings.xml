@@ -279,7 +279,7 @@
     <string name="tour_connect_title">Bağlan</string>
     <string name="tour_connect_body">Bağlantı açmak için Bağlan\'a dokunun. Aynı anda birden fazla ağa bağlanabilirsiniz.</string>
     <string name="tour_switcher_title">Tampon listesi</string>
-    <string name="tour_switcher_body">Bu panel açık olan tüm sunucuları, kanalları ve özel mesajları listeler. Göstermek için kaydırın veya ☰ düğmesine dokunun. Geçiş yapmak için herhangi bir öğeye dokunun</string>
+    <string name="tour_switcher_body">Bu panel açık olan tüm sunucuları, kanalları ve özel mesajları listeler. Göstermek için kaydırın veya “Tampon listesi” düğmesine dokunun. Geçiş yapmak için herhangi bir öğeye dokunun</string>
     <string name="tour_send_title">Mesaj gönder</string>
     <string name="tour_send_body">Sohbet etmek için buraya yazın. Slash komutları da çalışır: /join #kanal, /msg nick metin, /part, /whois nick, /me eylem metni ve daha fazlası.</string>
     <string name="tour_more_title">Daha fazla eylem</string>
@@ -544,6 +544,7 @@
     <string name="chat_copy_messages">Mesajları kopyala…</string>
     <string name="chat_copy_messages_desc">Kopyalamak için birden fazla mesaj seçin</string>
     <string name="chat_message_actions">Mesaj işlemleri</string>
+    <string name="chat_command_suggestions">Komut önerileri</string>
     <string name="chat_open_link">%1$s aç</string>
 
     <!-- IRCop tools -->
@@ -1278,6 +1279,10 @@
     <!-- Screen tails: About/NetworkEdit/Settings -->
     <string name="ok">Tamam</string>
     <string name="remove">Kaldır</string>
+    <string name="edit_named">%1$s düzenle</string>
+    <string name="remove_named">%1$s kaldır</string>
+    <string name="clear_named">%1$s temizle</string>
+    <string name="cancel_named">%1$s iptal et</string>
     <string name="add">Ekle</string>
     <string name="about_logo_desc">HexDroid logosu</string>
     <string name="about_boxlabs_desc">boxlabs</string>

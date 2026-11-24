@@ -86,11 +86,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -105,6 +109,7 @@ import com.boxlabs.hexdroid.UiState
 
 /** Green used for the completed state, matching the connected dot elsewhere. */
 private val DONE_GREEN = Color(0xFF4CAF50)
+private val DONE_GREEN_ON_LIGHT = Color(0xFF2E7D32)
 
 /** Format a byte count into a human-readable string: "1.4 MB", "823 KB", etc. */
 private fun formatBytes(bytes: Long): String = when {
@@ -201,6 +206,10 @@ private fun TransferCard(
 ) {
     val now = System.currentTimeMillis()
     val running = !done && error == null
+    // The bright green is too faint as text on a light surface (about 2.8:1); a darker one there.
+    val doneGreen = if (MaterialTheme.colorScheme.surface.luminance() > 0.5f) DONE_GREEN_ON_LIGHT else DONE_GREEN
+    val clearLabel = stringResource(R.string.clear_named, filename)
+    val cancelLabel = stringResource(R.string.cancel_named, filename)
     val pct = if (total > 0) (transferred.toDouble() / total * 100.0).coerceIn(0.0, 100.0) else 0.0
     val elapsedSec = ((now - startTimeMs) / 1000.0).coerceAtLeast(0.1)
     val speedBps = transferred / elapsedSec
@@ -308,7 +317,8 @@ private fun TransferCard(
                         colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
                         modifier = Modifier
                             .align(Alignment.End)
-                            .focusHighlight(RoundedCornerShape(50)),
+                            .focusHighlight(RoundedCornerShape(50))
+                            .semantics { contentDescription = cancelLabel },
                     ) {
                         Icon(Icons.Default.Close, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(Modifier.width(4.dp))
@@ -335,8 +345,9 @@ private fun TransferCard(
                             formatSpeed(transferred / elapsedDoneSec),
                         ),
                         style = MaterialTheme.typography.bodySmall,
-                        color = DONE_GREEN,
-                        modifier = Modifier.weight(1f),
+                        color = doneGreen,
+                        // Read out as it finishes, not only when focus reaches it.
+                        modifier = Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite },
                     )
                     IconButton(
                         onClick = onClear,
@@ -344,7 +355,7 @@ private fun TransferCard(
                     ) {
                         Icon(
                             Icons.Default.Close,
-                            contentDescription = stringResource(R.string.clear),
+                            contentDescription = clearLabel,
                             modifier = Modifier.size(16.dp),
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -368,7 +379,7 @@ private fun TransferCard(
                         stringResource(R.string.transfers_error, error),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.error,
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite },
                     )
                     IconButton(
                         onClick = onClear,
@@ -376,7 +387,7 @@ private fun TransferCard(
                     ) {
                         Icon(
                             Icons.Default.Close,
-                            contentDescription = stringResource(R.string.clear),
+                            contentDescription = clearLabel,
                             modifier = Modifier.size(16.dp),
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         )

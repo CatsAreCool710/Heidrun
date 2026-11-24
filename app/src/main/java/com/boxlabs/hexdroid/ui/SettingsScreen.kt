@@ -1695,7 +1695,12 @@ fun SettingsScreen(
 
             item { SettingToggle(stringResource(R.string.setting_read_messages_aloud), s.readMessagesAloud) { onUpdate { copy(readMessagesAloud = !readMessagesAloud) } } }
             if (s.readMessagesAloud) {
-                item { SettingToggle(stringResource(R.string.setting_read_events_aloud), s.readEventsAloud) { onUpdate { copy(readEventsAloud = !readEventsAloud) } } }
+                item {
+                    Column(Modifier.fillMaxWidth()) {
+                        SettingToggle(stringResource(R.string.setting_read_events_aloud), s.readEventsAloud) { onUpdate { copy(readEventsAloud = !readEventsAloud) } }
+                        Text(stringResource(R.string.setting_read_events_aloud_desc), style = MaterialTheme.typography.bodySmall)
+                    }
+                }
                 item { SettingToggle(stringResource(R.string.setting_read_own_messages_aloud), s.readOwnMessagesAloud) { onUpdate { copy(readOwnMessagesAloud = !readOwnMessagesAloud) } } }
                 item {
                     ChoicePicker(

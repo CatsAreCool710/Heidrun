@@ -216,7 +216,7 @@ val SETTINGS_SEARCH_INDEX: List<SettingsSearchEntry> = listOf(
     SettingsSearchEntry(R.string.setting_read_messages_aloud, SettingsCategory.ACCESSIBILITY,
         keywords = "accessibility screen reader talkback speech speak announce read aloud"),
     SettingsSearchEntry(R.string.setting_read_events_aloud, SettingsCategory.ACCESSIBILITY,
-        keywords = "accessibility screen reader talkback speech join part quit nick events"),
+        descRes = R.string.setting_read_events_aloud_desc, keywords = "accessibility screen reader talkback speech join part quit nick events"),
     SettingsSearchEntry(R.string.setting_read_own_messages_aloud, SettingsCategory.ACCESSIBILITY,
         keywords = "accessibility screen reader talkback speech own sent echo"),
     SettingsSearchEntry(R.string.setting_speech_order, SettingsCategory.ACCESSIBILITY,

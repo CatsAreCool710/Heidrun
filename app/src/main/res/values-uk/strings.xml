@@ -71,6 +71,7 @@
     <string name="setting_hide_motd">Приховувати MOTD під час підключення</string>
     <string name="setting_read_messages_aloud">Читати повідомлення вголос програмою зчитування з екрана</string>
     <string name="setting_read_events_aloud">Також читати входи, виходи, зміни ніка та інші події</string>
+    <string name="setting_read_events_aloud_desc">Читаються лише події, показані в чаті. Якщо вимкнено, вони й далі видні в чаті, але не читаються вголос.</string>
     <string name="section_accessibility">Спеціальні можливості</string>
     <string name="settings_cat_accessibility_desc">Озвучення нових повідомлень програмою зчитування з екрана</string>
     <string name="setting_read_own_messages_aloud">Також читати власні повідомлення та дії</string>

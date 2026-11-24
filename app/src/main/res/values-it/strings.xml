@@ -71,6 +71,7 @@
     <string name="setting_hide_motd">Nascondi MOTD alla connessione</string>
     <string name="setting_read_messages_aloud">Leggi i messaggi ad alta voce con lo screen reader</string>
     <string name="setting_read_events_aloud">Leggi anche ingressi, uscite, cambi di nick e altri eventi</string>
+    <string name="setting_read_events_aloud_desc">Vengono letti solo gli eventi mostrati nella chat. Se disattivato, restano visibili nella chat ma non vengono letti ad alta voce.</string>
     <string name="section_accessibility">Accessibilità</string>
     <string name="settings_cat_accessibility_desc">Sintesi vocale dello screen reader per i nuovi messaggi</string>
     <string name="setting_read_own_messages_aloud">Leggi anche i tuoi messaggi e azioni</string>

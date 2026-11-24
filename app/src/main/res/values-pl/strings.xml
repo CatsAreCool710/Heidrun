@@ -71,6 +71,7 @@
     <string name="setting_hide_motd">Ukryj MOTD przy połączeniu</string>
     <string name="setting_read_messages_aloud">Odczytuj wiadomości na głos czytnikiem ekranu</string>
     <string name="setting_read_events_aloud">Odczytuj też wejścia, wyjścia, zmiany nicka i inne zdarzenia</string>
+    <string name="setting_read_events_aloud_desc">Odczytywane są tylko zdarzenia widoczne w czacie. Po wyłączeniu nadal są widoczne w czacie, tylko nie są odczytywane.</string>
     <string name="section_accessibility">Ułatwienia dostępu</string>
     <string name="settings_cat_accessibility_desc">Mowa czytnika ekranu dla nowych wiadomości</string>
     <string name="setting_read_own_messages_aloud">Odczytuj też własne wiadomości i akcje</string>

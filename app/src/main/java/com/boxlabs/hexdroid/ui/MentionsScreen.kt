@@ -55,6 +55,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -215,5 +217,11 @@ internal fun MentionsDot(show: Boolean, content: @Composable () -> Unit) {
         content()
         return
     }
-    BadgedBox(badge = { Badge(containerColor = MaterialTheme.colorScheme.error) }) { content() }
+    val description = stringResource(R.string.chat_new_mentions)
+    BadgedBox(badge = {
+        Badge(
+            containerColor = MaterialTheme.colorScheme.error,
+            modifier = Modifier.semantics { contentDescription = description },
+        )
+    }) { content() }
 }

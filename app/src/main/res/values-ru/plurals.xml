@@ -90,4 +90,10 @@
         <item quantity="many">Загрузка %1$d файлов…</item>
         <item quantity="other">Загрузка %1$d файла…</item>
     </plurals>
+    <plurals name="chat_mention_count">
+        <item quantity="one">%1$d упоминание</item>
+        <item quantity="few">%1$d упоминания</item>
+        <item quantity="many">%1$d упоминаний</item>
+        <item quantity="other">%1$d упоминания</item>
+    </plurals>
 </resources>

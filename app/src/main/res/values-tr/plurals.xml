@@ -60,4 +60,8 @@
         <item quantity="one">%1$d dosya yükleniyor…</item>
         <item quantity="other">%1$d dosya yükleniyor…</item>
     </plurals>
+    <plurals name="chat_mention_count">
+        <item quantity="one">%1$d bahsetme</item>
+        <item quantity="other">%1$d bahsetme</item>
+    </plurals>
 </resources>

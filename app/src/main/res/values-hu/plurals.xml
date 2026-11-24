@@ -60,4 +60,8 @@
         <item quantity="one">%1$d fájl feltöltése…</item>
         <item quantity="other">%1$d fájl feltöltése…</item>
     </plurals>
+    <plurals name="chat_mention_count">
+        <item quantity="one">%1$d említés</item>
+        <item quantity="other">%1$d említés</item>
+    </plurals>
 </resources>

@@ -49,6 +49,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.customActions
@@ -263,3 +264,20 @@ internal fun UnreadSeparator() {
         )
     }
 }
+
+/** What an unread badge counts, in words, since only its colour marks mentions. */
+@Composable
+internal fun unreadDescription(unread: Int, mentions: Int): String = listOfNotNull(
+    if (unread > 0) pluralStringResource(R.plurals.chat_unread_count, unread, unread) else null,
+    if (mentions > 0) pluralStringResource(R.plurals.chat_mention_count, mentions, mentions) else null,
+).joinToString(", ")
+
+/** A network's connection state, in words, for the dot that shows it by colour. */
+@Composable
+internal fun connectionDescription(connected: Boolean, connecting: Boolean): String = stringResource(
+    when {
+        connected -> R.string.vm_status_connected
+        connecting -> R.string.vm_status_connecting
+        else -> R.string.vm_status_disconnected
+    }
+)

@@ -1974,6 +1974,7 @@
     <string name="emoji_flags">旗</string>
     <string name="menu_mentions">メンション</string>
     <string name="menu_mentions_count">メンション (%1$d)</string>
+    <string name="chat_new_mentions">新しいメンション</string>
     <string name="mentions_title">メンション</string>
     <string name="mentions_empty">あなたについて言及したメッセージがここに表示されます。</string>
     <string name="mentions_clear">クリア</string>

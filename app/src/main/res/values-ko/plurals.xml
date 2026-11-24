@@ -46,4 +46,7 @@
     <plurals name="share_uploading">
         <item quantity="other">파일 %1$d개 업로드 중…</item>
     </plurals>
+    <plurals name="chat_mention_count">
+        <item quantity="other">멘션 %1$d개</item>
+    </plurals>
 </resources>

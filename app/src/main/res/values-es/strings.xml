@@ -1974,6 +1974,7 @@
     <string name="emoji_flags">Banderas</string>
     <string name="menu_mentions">Menciones</string>
     <string name="menu_mentions_count">Menciones (%1$d)</string>
+    <string name="chat_new_mentions">Menciones nuevas</string>
     <string name="mentions_title">Menciones</string>
     <string name="mentions_empty">Aquí aparecerán los mensajes que te mencionen.</string>
     <string name="mentions_clear">Borrar</string>

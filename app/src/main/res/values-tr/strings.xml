@@ -1974,6 +1974,7 @@
     <string name="emoji_flags">Bayraklar</string>
     <string name="menu_mentions">Bahsetmeler</string>
     <string name="menu_mentions_count">Bahsetmeler (%1$d)</string>
+    <string name="chat_new_mentions">Yeni bahsetmeler</string>
     <string name="mentions_title">Bahsetmeler</string>
     <string name="mentions_empty">Senden bahseden mesajlar burada görünür.</string>
     <string name="mentions_clear">Temizle</string>

@@ -60,4 +60,8 @@
         <item quantity="one">Téléversement de %1$d fichier…</item>
         <item quantity="other">Téléversement de %1$d fichiers…</item>
     </plurals>
+    <plurals name="chat_mention_count">
+        <item quantity="one">%1$d mention</item>
+        <item quantity="other">%1$d mentions</item>
+    </plurals>
 </resources>

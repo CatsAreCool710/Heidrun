@@ -79,4 +79,8 @@
         <item quantity="one">Uploading %1$d file…</item>
         <item quantity="other">Uploading %1$d files…</item>
     </plurals>
+    <plurals name="chat_mention_count">
+        <item quantity="one">%1$d mention</item>
+        <item quantity="other">%1$d mentions</item>
+    </plurals>
 </resources>

@@ -81,6 +81,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -221,6 +222,8 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.PlatformTextStyle
@@ -454,7 +457,8 @@ fun ChatScreen(
             Modifier
                 .fillMaxWidth()
                 .focusHighlight()
-                .clickable {
+                // Selectable, so the open buffer is announced as selected and not only bold.
+                .selectable(selected = key == selected) {
                     scope.launch { if (!isWide) drawerState.close() }
                     onSelectBuffer(key)
                 }
@@ -494,28 +498,38 @@ fun ChatScreen(
 
                 if (!lagLabel.isNullOrBlank()) {
                     Spacer(Modifier.width(8.dp))
+                    val conText = connectionDescription(rowConn?.connected == true, rowConn?.connecting == true)
                     Text(
                         lagLabel,
                         style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        // Lag means nothing until connected; say the connection state instead.
+                        modifier = if (rowConn?.connected == true) Modifier
+                            else Modifier.semantics { contentDescription = conText },
                     )
                 }
 
+                val badgeDescription = unreadDescription(unread, hi)
                 if (hi > 0) {
                     Spacer(Modifier.width(8.dp))
-                    Badge(containerColor = MaterialTheme.colorScheme.error) { Text("$hi") }
+                    Badge(
+                        containerColor = MaterialTheme.colorScheme.error,
+                        modifier = Modifier.clearAndSetSemantics { contentDescription = badgeDescription },
+                    ) { Text("$hi") }
                 } else if (unread > 0) {
                     Spacer(Modifier.width(8.dp))
-                    Badge { Text("$unread") }
+                    Badge(Modifier.clearAndSetSemantics { contentDescription = badgeDescription }) { Text("$unread") }
                 }
 
                 if (closable) {
                     Spacer(Modifier.width(8.dp))
+                    val closeLabel = stringResource(R.string.chat_cd_close_label, label)
                     Text(
                         text = "✕",
                         modifier = Modifier
                             .focusHighlight(RoundedCornerShape(50))
-                            .clickable { onClose() }
+                            .semantics { contentDescription = closeLabel }
+                            .clickable(role = Role.Button) { onClose() }
                             .padding(horizontal = 6.dp, vertical = 2.dp),
                         style = MaterialTheme.typography.bodySmall
                     )
@@ -1305,7 +1319,8 @@ fun ChatScreen(
 										verticalAlignment = Alignment.CenterVertically,
 										horizontalArrangement = Arrangement.spacedBy(6.dp)
 									) {
-										Box(Modifier.size(8.dp).clip(CircleShape).background(dot))
+										val conText = connectionDescription(con?.connected == true, con?.connecting == true)
+										Box(Modifier.size(8.dp).clip(CircleShape).background(dot).semantics { contentDescription = conText })
 										networkIconOf(net.id)?.let { iconUrl ->
 											var tbmp by remember(iconUrl) { mutableStateOf(RemoteImage.cached(iconUrl)) }
 											LaunchedEffect(iconUrl) { if (tbmp == null) tbmp = RemoteImage.fetch(iconUrl) }
@@ -1320,10 +1335,12 @@ fun ChatScreen(
 											}
 										}
 										Text(net.name, maxLines = 1, overflow = TextOverflow.Ellipsis)
+										val badgeText = unreadDescription(unread, hi)
 										if (unread > 0) {
 											Badge(
 												containerColor = if (hi > 0) MaterialTheme.colorScheme.error
-												                 else MaterialTheme.colorScheme.secondary
+												                 else MaterialTheme.colorScheme.secondary,
+												modifier = Modifier.clearAndSetSemantics { contentDescription = badgeText },
 											) { Text(if (unread > 99) "99+" else "$unread") }
 										}
 									}
@@ -1425,10 +1442,15 @@ fun ChatScreen(
 											fontWeight = FontWeight.Bold,
 											modifier = Modifier.weight(1f)
 										)
+										val headerCon = state.connections[item.netId]
+										val headerConText = connectionDescription(headerCon?.connected == true, headerCon?.connecting == true)
 										Text(
 											lagLabel,
 											style = MaterialTheme.typography.bodySmall,
-											color = MaterialTheme.colorScheme.onSurfaceVariant
+											color = MaterialTheme.colorScheme.onSurfaceVariant,
+											// Lag means nothing until connected; say the connection state instead.
+											modifier = if (headerCon?.connected == true) Modifier
+												else Modifier.semantics { contentDescription = headerConText },
 										)
 										if (rootNetId != null) {
 											SidebarDragHandle(
@@ -3232,7 +3254,8 @@ fun ChatScreen(
                                         // The connection dot rides each network's server tab; the
                                         // conversation tabs under it are named alone.
                                         if (isServerTab) {
-                                            Box(Modifier.size(8.dp).clip(CircleShape).background(dot))
+                                            val conText = connectionDescription(con?.connected == true, con?.connecting == true)
+                                            Box(Modifier.size(8.dp).clip(CircleShape).background(dot).semantics { contentDescription = conText })
                                             networkIconOf(keyNet)?.let { iconUrl ->
                                                 var sbmp by remember(iconUrl) { mutableStateOf(RemoteImage.cached(iconUrl)) }
                                                 LaunchedEffect(iconUrl) { if (sbmp == null) sbmp = RemoteImage.fetch(iconUrl) }
@@ -3248,10 +3271,12 @@ fun ChatScreen(
                                             }
                                         }
                                         Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                        val badgeText = unreadDescription(unread, hi)
                                         if (unread > 0) {
                                             Badge(
                                                 containerColor = if (hi > 0) MaterialTheme.colorScheme.error
-                                                                 else MaterialTheme.colorScheme.secondary
+                                                                 else MaterialTheme.colorScheme.secondary,
+                                                modifier = Modifier.clearAndSetSemantics { contentDescription = badgeText },
                                             ) { Text(if (unread > 99) "99+" else "$unread") }
                                         }
                                         // Close button on conversation tabs.

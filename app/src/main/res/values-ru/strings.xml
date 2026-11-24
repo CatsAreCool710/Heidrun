@@ -1974,6 +1974,7 @@
     <string name="emoji_flags">Флаги</string>
     <string name="menu_mentions">Упоминания</string>
     <string name="menu_mentions_count">Упоминания (%1$d)</string>
+    <string name="chat_new_mentions">Новые упоминания</string>
     <string name="mentions_title">Упоминания</string>
     <string name="mentions_empty">Здесь появятся сообщения, в которых вас упоминают.</string>
     <string name="mentions_clear">Очистить</string>

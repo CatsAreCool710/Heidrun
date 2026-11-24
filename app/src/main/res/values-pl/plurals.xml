@@ -91,4 +91,10 @@
         <item quantity="many">Przesyłanie %1$d plików…</item>
         <item quantity="other">Przesyłanie %1$d pliku…</item>
     </plurals>
+    <plurals name="chat_mention_count">
+        <item quantity="one">%1$d wzmianka</item>
+        <item quantity="few">%1$d wzmianki</item>
+        <item quantity="many">%1$d wzmianek</item>
+        <item quantity="other">%1$d wzmianki</item>
+    </plurals>
 </resources>

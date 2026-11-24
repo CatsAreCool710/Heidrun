@@ -74,4 +74,8 @@
         <item quantity="many">A carregar %1$d de ficheiros…</item>
         <item quantity="other">A carregar %1$d ficheiros…</item>
     </plurals>
+    <plurals name="chat_mention_count">
+        <item quantity="one">%1$d menção</item>
+        <item quantity="other">%1$d menções</item>
+    </plurals>
 </resources>

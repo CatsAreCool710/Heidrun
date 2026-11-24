@@ -1974,6 +1974,7 @@
     <string name="emoji_flags">Прапори</string>
     <string name="menu_mentions">Згадки</string>
     <string name="menu_mentions_count">Згадки (%1$d)</string>
+    <string name="chat_new_mentions">Нові згадки</string>
     <string name="mentions_title">Згадки</string>
     <string name="mentions_empty">Тут з’являться повідомлення, у яких вас згадують.</string>
     <string name="mentions_clear">Очистити</string>

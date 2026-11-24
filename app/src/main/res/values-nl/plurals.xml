@@ -60,4 +60,8 @@
         <item quantity="one">%1$d bestand uploaden…</item>
         <item quantity="other">%1$d bestanden uploaden…</item>
     </plurals>
+    <plurals name="chat_mention_count">
+        <item quantity="one">%1$d vermelding</item>
+        <item quantity="other">%1$d vermeldingen</item>
+    </plurals>
 </resources>

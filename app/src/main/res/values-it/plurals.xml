@@ -60,4 +60,8 @@
         <item quantity="one">Caricamento di %1$d file…</item>
         <item quantity="other">Caricamento di %1$d file…</item>
     </plurals>
+    <plurals name="chat_mention_count">
+        <item quantity="one">%1$d menzione</item>
+        <item quantity="other">%1$d menzioni</item>
+    </plurals>
 </resources>

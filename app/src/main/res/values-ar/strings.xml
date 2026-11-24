@@ -1974,6 +1974,7 @@
     <string name="emoji_flags">الأعلام</string>
     <string name="menu_mentions">الإشارات</string>
     <string name="menu_mentions_count">الإشارات (%1$d)</string>
+    <string name="chat_new_mentions">إشارات جديدة</string>
     <string name="mentions_title">الإشارات</string>
     <string name="mentions_empty">ستظهر هنا الرسائل التي تُذكر فيها.</string>
     <string name="mentions_clear">مسح</string>

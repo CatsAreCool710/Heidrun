@@ -1974,6 +1974,7 @@
     <string name="emoji_flags">旗帜</string>
     <string name="menu_mentions">提及</string>
     <string name="menu_mentions_count">提及 (%1$d)</string>
+    <string name="chat_new_mentions">新提及</string>
     <string name="mentions_title">提及</string>
     <string name="mentions_empty">提到你的消息会显示在这里。</string>
     <string name="mentions_clear">清空</string>

@@ -1974,6 +1974,7 @@
     <string name="emoji_flags">깃발</string>
     <string name="menu_mentions">멘션</string>
     <string name="menu_mentions_count">멘션 (%1$d)</string>
+    <string name="chat_new_mentions">새 멘션</string>
     <string name="mentions_title">멘션</string>
     <string name="mentions_empty">나를 언급한 메시지가 여기에 표시됩니다.</string>
     <string name="mentions_clear">지우기</string>

@@ -48,6 +48,7 @@ import androidx.compose.material3.*
 import android.widget.Toast
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.foundation.text.selection.SelectionContainer
@@ -303,14 +304,15 @@ fun NetworkEditScreen(
     // Back closes the open section first, then the editor.
     BackHandler(enabled = !onePage && !railLayout && open != null) { picked = null }
 
+    val screenTitle = if (!onePage && !railLayout && section != null) stringResource(section.titleRes)
+        else stringResource(R.string.network_edit_title)
+    // The pane title has the screen reader say which screen or section opened.
     Scaffold(
+        modifier = Modifier.semantics { paneTitle = screenTitle },
         topBar = {
             TopAppBar(
                 title = {
-                    Text(
-                        if (!onePage && !railLayout && section != null) stringResource(section.titleRes)
-                        else stringResource(R.string.network_edit_title)
-                    )
+                    Text(screenTitle, modifier = Modifier.semantics { heading() })
                 },
                 navigationIcon = {
                     IconButton(

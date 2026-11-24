@@ -37,6 +37,8 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.boxlabs.hexdroid.UiState
@@ -91,7 +93,7 @@ fun ListScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(R.string.list_channels_title)) },
+                title = { Text(stringResource(R.string.list_channels_title), modifier = Modifier.semantics { heading() }) },
                 navigationIcon = { IconButton(onClick = onBack, modifier = Modifier.tvInitialFocus().focusHighlight()) { SymbolIcon("←", stringResource(R.string.back)) } },
                 actions = {
                     IconButton(onClick = { onRefresh(minUsers, maxUsers) }, modifier = Modifier.focusHighlight()) { SymbolIcon("⟳", stringResource(R.string.chat_refresh)) }

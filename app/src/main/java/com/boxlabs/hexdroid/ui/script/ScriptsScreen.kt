@@ -32,6 +32,8 @@ import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import com.boxlabs.hexdroid.R
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.foundation.layout.Column
@@ -120,7 +122,7 @@ fun ScriptsScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(R.string.scripts_title)) },
+                title = { Text(stringResource(R.string.scripts_title), modifier = Modifier.semantics { heading() }) },
                 navigationIcon = {
                     TextButton(
                         onClick = onBack,
@@ -487,7 +489,7 @@ private fun PasteDialog(ext: String, onDismiss: () -> Unit, onConfirm: (String, 
     var body by remember { mutableStateOf("") }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.scripts_paste_title)) },
+        title = { Text(stringResource(R.string.scripts_paste_title), modifier = Modifier.semantics { heading() }) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(

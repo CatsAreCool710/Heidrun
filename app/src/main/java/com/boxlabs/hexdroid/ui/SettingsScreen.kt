@@ -89,6 +89,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.paneTitle
 import kotlinx.coroutines.CancellationException
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.rememberUpdatedState
@@ -624,14 +625,15 @@ fun SettingsScreen(
         if (searchOpen) closeSearch() else picked = null
     }
 
+    val screenTitle = if (!onePage && !railLayout && current != null) stringResource(current.titleRes)
+        else stringResource(R.string.settings_title)
+    // The pane title has the screen reader say which screen or section opened.
     Scaffold(
+        modifier = Modifier.semantics { paneTitle = screenTitle },
         topBar = {
             TopAppBar(
                 title = {
-                    Text(
-                        if (!onePage && !railLayout && current != null) stringResource(current.titleRes)
-                        else stringResource(R.string.settings_title)
-                    )
+                    Text(screenTitle, modifier = Modifier.semantics { heading() })
                 },
                 navigationIcon = {
                     IconButton(

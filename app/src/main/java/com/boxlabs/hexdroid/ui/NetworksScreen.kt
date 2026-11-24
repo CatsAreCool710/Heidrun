@@ -651,7 +651,7 @@ fun NetworksScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(R.string.networks_title)) },
+                title = { Text(stringResource(R.string.networks_title), modifier = Modifier.semantics { heading() }) },
                 navigationIcon = { IconButton(onClick = onBack, modifier = Modifier.focusHighlight()) { SymbolIcon("←", stringResource(R.string.back)) } },
                 actions = {
                     IconButton(
@@ -953,7 +953,7 @@ fun NetworksScreen(
         val hostPort = if (prof != null) "${prof.host}:${prof.port}" else stringResource(R.string.net_this_network)
         AlertDialog(
             onDismissRequest = onDismissPlaintextWarning,
-            title = { Text(stringResource(R.string.networks_insecure_title)) },
+            title = { Text(stringResource(R.string.networks_insecure_title), modifier = Modifier.semantics { heading() }) },
             text = {
                 Column {
                     Text(stringResource(R.string.networks_insecure_body))
@@ -989,7 +989,7 @@ fun NetworksScreen(
         }
         AlertDialog(
             onDismissRequest = onDismissLocalNetworkWarning,
-            title = { Text(stringResource(R.string.networks_local_title)) },
+            title = { Text(stringResource(R.string.networks_local_title), modifier = Modifier.semantics { heading() }) },
             text = { Text(stringResource(R.string.networks_local_body, hostPort)) },
             confirmButton = {
                 TextButton(onClick = { onRequestLocalNetworkPermission(localWarnNetId) }, modifier = Modifier.tvInitialFocus().focusHighlight(RoundedCornerShape(50))) {

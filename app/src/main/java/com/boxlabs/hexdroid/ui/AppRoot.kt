@@ -31,6 +31,8 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.semantics.paneTitle
+import androidx.compose.ui.semantics.semantics
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.key
 import androidx.compose.runtime.getValue
@@ -285,7 +287,25 @@ fun AppRoot(
             }
 
 
-            Box(modifier = Modifier.fillMaxSize()) {
+            // A pane title per screen, so the screen reader says where a navigation landed;
+            // in chat it is the buffer, so switching buffers says which one opened. Settings
+            // and the network editor set their own, as their sections change the title too.
+            val screenTitle: String? = when (state.screen) {
+                AppScreen.CHAT -> state.selectedBuffer.takeIf { it.isNotBlank() }
+                    ?.let { bufferLabel(it, state.networks) }
+                AppScreen.NETWORKS -> stringResource(R.string.networks_title)
+                AppScreen.LIST -> stringResource(R.string.list_channels_title)
+                AppScreen.SCRIPTS -> stringResource(R.string.scripts_title)
+                AppScreen.TRANSFERS -> stringResource(R.string.transfers_title)
+                AppScreen.ABOUT -> stringResource(R.string.about_title)
+                AppScreen.DCC_TRUSTED -> stringResource(R.string.dcc_trusted_title)
+                AppScreen.IGNORE -> stringResource(R.string.ignore_title)
+                AppScreen.MENTIONS -> stringResource(R.string.mentions_title)
+                else -> null
+            }
+            Box(modifier = Modifier.fillMaxSize().then(
+                if (screenTitle != null) Modifier.semantics { paneTitle = screenTitle } else Modifier
+            )) {
 
             // Preserve each screen's rememberSaveable state across navigation.
             val screenStateHolder = rememberSaveableStateHolder()

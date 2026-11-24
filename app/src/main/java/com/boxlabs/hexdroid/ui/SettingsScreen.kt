@@ -638,7 +638,7 @@ fun SettingsScreen(
                             }
                         },
                         modifier = Modifier.focusHighlight()
-                    ) { Text("←") }
+                    ) { SymbolIcon("←", stringResource(R.string.back)) }
                 },
                 actions = {
                     OnePageToggle(onePage = s.settingsOnePage) {
@@ -655,7 +655,7 @@ fun SettingsScreen(
                             )
                         )
                     }
-                    IconButton(onClick = onOpenNetworks, modifier = Modifier.focusHighlight()) { Text("🌐") }
+                    IconButton(onClick = onOpenNetworks, modifier = Modifier.focusHighlight()) { SymbolIcon("🌐", stringResource(R.string.menu_networks)) }
                 }
             )
         }

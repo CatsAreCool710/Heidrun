@@ -107,7 +107,7 @@ fun IgnoreListScreen(
         topBar = {
             TopAppBar(
                 title = { Text(stringResource(R.string.ignore_title)) },
-                navigationIcon = { IconButton(onClick = onBack, modifier = Modifier.tvInitialFocus().focusHighlight()) { Text("←") } },
+                navigationIcon = { IconButton(onClick = onBack, modifier = Modifier.tvInitialFocus().focusHighlight()) { SymbolIcon("←", stringResource(R.string.back)) } },
             )
         }
     ) { padding ->

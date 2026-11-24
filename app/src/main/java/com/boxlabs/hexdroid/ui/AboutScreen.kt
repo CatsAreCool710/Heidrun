@@ -174,7 +174,7 @@ fun AboutScreen(
         topBar = {
             TopAppBar(
                 title = { Text(stringResource(R.string.about_title)) },
-                navigationIcon = { IconButton(onClick = onBack, modifier = Modifier.tvInitialFocus().focusHighlight()) { Text("←") } },
+                navigationIcon = { IconButton(onClick = onBack, modifier = Modifier.tvInitialFocus().focusHighlight()) { SymbolIcon("←", stringResource(R.string.back)) } },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = SITE_BG
                 )

@@ -2092,14 +2092,14 @@ fun ChatScreen(
                             size = iconBtnSize,
                             onClick = onToggleBufferList,
                             modifier = Modifier.tourTarget(TourTarget.CHAT_DRAWER_BUTTON),
-                        ) { MentionsDot(state.unseenMentions > 0) { Text("☰") } }
+                        ) { MentionsDot(state.unseenMentions > 0) { SymbolIcon("☰", stringResource(R.string.tour_switcher_title)) } }
                     } else if (!state.settings.networkTabsAtBottom) {
                         // The bottom bar replaces the drawer in this mode, so drop the opener.
                         BarIconButton(
                             size = iconBtnSize,
                             onClick = { scope.launch { drawerState.open() } },
                             modifier = Modifier.tourTarget(TourTarget.CHAT_DRAWER_BUTTON),
-                        ) { MentionsDot(state.unseenMentions > 0) { Text("☰") } }
+                        ) { MentionsDot(state.unseenMentions > 0) { SymbolIcon("☰", stringResource(R.string.tour_switcher_title)) } }
                     }
 
                     Column(Modifier.weight(1f)) {
@@ -2272,7 +2272,7 @@ fun ChatScreen(
                             onClick = { openMenu { overflowExpanded = true } },
                             modifier = Modifier.tourTarget(TourTarget.CHAT_OVERFLOW_BUTTON),
                             initialFocus = false,
-                        ) { Text("⋮") }
+                        ) { SymbolIcon("⋮", stringResource(R.string.tour_more_title)) }
                         DropdownMenu(
                             expanded = overflowExpanded,
                             onDismissRequest = { overflowExpanded = false }

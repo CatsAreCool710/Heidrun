@@ -92,10 +92,10 @@ fun ListScreen(
         topBar = {
             TopAppBar(
                 title = { Text(stringResource(R.string.list_channels_title)) },
-                navigationIcon = { IconButton(onClick = onBack, modifier = Modifier.tvInitialFocus().focusHighlight()) { Text("←") } },
+                navigationIcon = { IconButton(onClick = onBack, modifier = Modifier.tvInitialFocus().focusHighlight()) { SymbolIcon("←", stringResource(R.string.back)) } },
                 actions = {
-                    IconButton(onClick = { onRefresh(minUsers, maxUsers) }, modifier = Modifier.focusHighlight()) { Text("⟳") }
-                    IconButton(onClick = onOpenSettings, modifier = Modifier.focusHighlight(CircleShape)) { Text("⚙") }
+                    IconButton(onClick = { onRefresh(minUsers, maxUsers) }, modifier = Modifier.focusHighlight()) { SymbolIcon("⟳", stringResource(R.string.chat_refresh)) }
+                    IconButton(onClick = onOpenSettings, modifier = Modifier.focusHighlight(CircleShape)) { SymbolIcon("⚙", stringResource(R.string.menu_settings)) }
                 }
             )
         }

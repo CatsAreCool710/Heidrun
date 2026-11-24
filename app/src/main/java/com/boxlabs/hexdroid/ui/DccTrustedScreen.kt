@@ -115,7 +115,7 @@ fun DccTrustedScreen(
         topBar = {
             TopAppBar(
                 title = { Text(stringResource(R.string.dcc_trusted_title)) },
-                navigationIcon = { IconButton(onClick = onBack, modifier = Modifier.tvInitialFocus().focusHighlight()) { Text("←") } },
+                navigationIcon = { IconButton(onClick = onBack, modifier = Modifier.tvInitialFocus().focusHighlight()) { SymbolIcon("←", stringResource(R.string.back)) } },
             )
         }
     ) { padding ->

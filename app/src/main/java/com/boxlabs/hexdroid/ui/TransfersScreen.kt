@@ -686,7 +686,7 @@ fun TransfersScreen(
             TopAppBar(
                 title = { Text(stringResource(R.string.transfers_title)) },
                 navigationIcon = {
-                    IconButton(onClick = onBack, modifier = Modifier.focusHighlight()) { Text("←") }
+                    IconButton(onClick = onBack, modifier = Modifier.focusHighlight()) { SymbolIcon("←", stringResource(R.string.back)) }
                 }
             )
         }

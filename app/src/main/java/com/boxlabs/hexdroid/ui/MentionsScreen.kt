@@ -114,7 +114,7 @@ fun MentionsScreen(
             TopAppBar(
                 title = { Text(stringResource(R.string.mentions_title)) },
                 navigationIcon = {
-                    IconButton(onClick = onBack, modifier = Modifier.tvInitialFocus().focusHighlight()) { Text("←") }
+                    IconButton(onClick = onBack, modifier = Modifier.tvInitialFocus().focusHighlight()) { SymbolIcon("←", stringResource(R.string.back)) }
                 },
                 actions = {
                     if (entries.isNotEmpty()) {

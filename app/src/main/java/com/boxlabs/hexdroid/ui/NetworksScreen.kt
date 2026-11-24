@@ -608,12 +608,12 @@ fun NetworksScreen(
         topBar = {
             TopAppBar(
                 title = { Text(stringResource(R.string.networks_title)) },
-                navigationIcon = { IconButton(onClick = onBack, modifier = Modifier.focusHighlight()) { Text("←") } },
+                navigationIcon = { IconButton(onClick = onBack, modifier = Modifier.focusHighlight()) { SymbolIcon("←", stringResource(R.string.back)) } },
                 actions = {
                     IconButton(
                         onClick = onOpenSettings,
                         modifier = Modifier.tourTarget(TourTarget.NETWORKS_SETTINGS).focusHighlight()
-                    ) { Text("⚙") }
+                    ) { SymbolIcon("⚙", stringResource(R.string.menu_settings)) }
                 }
             )
         },

@@ -40,6 +40,7 @@ import androidx.compose.ui.text.input.TransformedText
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
 import com.boxlabs.hexdroid.isAsciiDigit
 
@@ -64,7 +65,7 @@ internal fun BarIconButton(
             .then(if (initialFocus) Modifier.tvInitialFocus() else Modifier)
             .focusHighlight(CircleShape)
             .clip(CircleShape)
-            .clickable(onClick = onClick),
+            .clickable(role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) { content() }
 }

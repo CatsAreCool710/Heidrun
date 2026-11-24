@@ -28,7 +28,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -43,6 +42,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -83,8 +84,10 @@ fun SectionRow(
             modifier = Modifier
                 .clip(shape)
                 .focusHighlight(shape)
-                // Selectable, so the open section is announced as selected.
-                .selectable(selected = selected, onClick = onClick)
+                .clickable(onClick = onClick)
+                // Only the section open beside the rail is marked: marking every row
+                // selectable has TalkBack say "not selected" before each one.
+                .then(if (selected) Modifier.semantics { this.selected = true } else Modifier)
                 .padding(horizontal = 14.dp, vertical = 12.dp)
                 .heightIn(min = 40.dp),
             verticalAlignment = Alignment.CenterVertically,

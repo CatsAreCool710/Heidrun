@@ -459,11 +459,13 @@ fun ChatScreen(
             Modifier
                 .fillMaxWidth()
                 .focusHighlight()
-                // Selectable, so the open buffer is announced as selected and not only bold.
-                .selectable(selected = key == selected) {
+                .clickable {
                     scope.launch { if (!isWide) drawerState.close() }
                     onSelectBuffer(key)
                 }
+                // The open buffer is announced as selected, not only shown bold. Only it is
+                // marked: marking every row has TalkBack say "not selected" before each one.
+                .then(if (key == selected) Modifier.semantics { this.selected = true } else Modifier)
                 .padding(start = indent, end = 12.dp, top = 8.dp, bottom = 8.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {

@@ -272,6 +272,7 @@
     <string name="tour_send_title">发送消息</string>
     <string name="tour_send_body">在此输入以聊天。斜杠命令同样可用：/join #channel、/msg nick text、/part、/whois nick、/me action text 等。</string>
     <string name="tour_more_title">更多操作</string>
+    <string name="tour_step_of">第 %1$d 步，共 %2$d 步</string>
     <string name="tour_more_body">此菜单可进入频道列表、文件传输、忽略列表、网络设置等。当你是 op 时还会显示频道模式和话题管理。</string>
     <string name="tour_settings_title">外观与设置</string>
     <string name="tour_settings_body">选择主题、调整字体大小、通知声音、隐私选项等等。更改即时生效。</string>

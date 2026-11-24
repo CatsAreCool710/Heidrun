@@ -272,6 +272,7 @@
     <string name="tour_send_title">Mesaj gönder</string>
     <string name="tour_send_body">Sohbet etmek için buraya yazın. Slash komutları da çalışır: /join #kanal, /msg nick metin, /part, /whois nick, /me eylem metni ve daha fazlası.</string>
     <string name="tour_more_title">Daha fazla eylem</string>
+    <string name="tour_step_of">%2$d adımdan %1$d.</string>
     <string name="tour_more_body">Bu menü kanal listesi, dosya transferleri, yoksayma listesi, ağ ayarları ve daha fazlasına ulaşır. Op olduğunuzda kanal modu ve konu yönetimini de gösterir.</string>
     <string name="tour_settings_title">Görünüm ve ayarlar</string>
     <string name="tour_settings_body">Bir tema seçin, yazı tipi boyutunu, bildirim seslerini, gizlilik seçeneklerini ve çok daha fazlasını ayarlayın. Değişiklikler anında uygulanır.</string>

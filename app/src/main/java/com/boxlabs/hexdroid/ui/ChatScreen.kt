@@ -228,6 +228,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
@@ -2177,6 +2178,14 @@ fun ChatScreen(
                         val hasActiveFormatting =
                             selectedFgColor != null || selectedBgColor != null ||
                                     boldActive || italicActive || underlineActive || reverseActive
+                        val formattingLabel = stringResource(R.string.chat_text_formatting)
+                        val activeStyles = listOfNotNull(
+                            if (boldActive) stringResource(R.string.format_bold) else null,
+                            if (italicActive) stringResource(R.string.format_italic) else null,
+                            if (underlineActive) stringResource(R.string.format_underline) else null,
+                            if (selectedFgColor != null) stringResource(R.string.chat_text_colour) else null,
+                            if (selectedBgColor != null) stringResource(R.string.chat_bg_colour) else null,
+                        ).joinToString(", ")
                         val fontSweep = remember {
                             Brush.sweepGradient(
                                 colors = listOf(
@@ -2202,6 +2211,13 @@ fun ChatScreen(
                                     indication = ripple(bounded = false),
                                     onClick = { showColorPicker = true }
                                 )
+                                // One name whatever it shows: the B/I/U indicator would read as letters.
+                                .clearAndSetSemantics {
+                                    contentDescription = formattingLabel
+                                    role = Role.Button
+                                    if (activeStyles.isNotEmpty()) stateDescription = activeStyles
+                                    onClick { showColorPicker = true; true }
+                                }
                                 .padding(4.dp),
                             contentAlignment = Alignment.Center
                         ) {

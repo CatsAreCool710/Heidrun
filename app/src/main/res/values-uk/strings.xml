@@ -272,6 +272,7 @@
     <string name="tour_send_title">Надсилання повідомлень</string>
     <string name="tour_send_body">Пишіть тут, щоб спілкуватися. Команди зі слешем також працюють: /join #channel, /msg nick text, /part, /whois nick, /me action text та інші.</string>
     <string name="tour_more_title">Інші дії</string>
+    <string name="tour_step_of">крок %1$d з %2$d</string>
     <string name="tour_more_body">З цього меню доступні список каналів, передавання файлів, список ігнорування, налаштування мережі та інше. Там же з\'являється керування режимами каналу й темою, якщо ви оператор.</string>
     <string name="tour_settings_title">Вигляд &amp; налаштування</string>
     <string name="tour_settings_body">Виберіть тему оформлення, змініть розмір шрифту, налаштуйте звуки сповіщень, параметри приватності та багато іншого. Зміни застосовуються одразу.</string>

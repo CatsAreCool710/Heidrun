@@ -272,6 +272,7 @@
     <string name="tour_send_title">Inviare messaggi</string>
     <string name="tour_send_body">Scrivi qui per chattare. Anche i comandi slash funzionano: /join #canale, /msg nick testo, /part, /whois nick, /me azione testo e altri.</string>
     <string name="tour_more_title">Altre azioni</string>
+    <string name="tour_step_of">passaggio %1$d di %2$d</string>
     <string name="tour_more_body">Questo menu raggiunge l\'elenco canali, i trasferimenti file, l\'elenco ignorati, le impostazioni di rete e altro. Mostra anche la gestione modalità canale e topic quando sei op.</string>
     <string name="tour_settings_title">Aspetto e impostazioni</string>
     <string name="tour_settings_body">Scegli un tema, regola dimensione carattere, suoni di notifica, opzioni di privacy e molto altro. Le modifiche si applicano immediatamente.</string>

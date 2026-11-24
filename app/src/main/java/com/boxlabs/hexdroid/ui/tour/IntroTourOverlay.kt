@@ -77,6 +77,9 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.paneTitle
+import androidx.compose.ui.semantics.semantics
 import com.boxlabs.hexdroid.ui.focusHighlight
 import com.boxlabs.hexdroid.ui.tvInitialFocus
 import androidx.compose.ui.layout.onSizeChanged
@@ -235,10 +238,13 @@ fun IntroTourOverlay(
                 val maxCardWidth  = (maxW - 32.dp).coerceAtLeast(0.dp).coerceAtMost(420.dp)
                 val maxCardHeight = (maxH - 32.dp).coerceAtLeast(0.dp)
 
+                // Each step is a pane, so the screen reader says its title and place as it opens.
+                val stepPane = step.title + ", " + stringResource(R.string.tour_step_of, stepIndex + 1, stepCount)
                 Surface(
                     tonalElevation = 6.dp,
                     shape = MaterialTheme.shapes.extraLarge,
                     modifier = Modifier
+                        .semantics { paneTitle = stepPane }
                         .widthIn(max = maxCardWidth)
                         .heightIn(max = maxCardHeight)
                         .offset { IntOffset(xPx.roundToInt(), yPx.roundToInt()) }
@@ -261,7 +267,7 @@ fun IntroTourOverlay(
                             Text(
                                 step.title,
                                 style = MaterialTheme.typography.titleMedium,
-                                modifier = Modifier.weight(1f),
+                                modifier = Modifier.weight(1f).semantics { heading() },
                             )
                             IconButton(
                                 onClick = onSkip,

@@ -31,6 +31,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -309,6 +310,9 @@ fun AppRoot(
 
             // Preserve each screen's rememberSaveable state across navigation.
             val screenStateHolder = rememberSaveableStateHolder()
+            // The tour's scrim blocks touch to the screen under it; hide the screen from the
+            // screen reader too, so the tour card is all it can reach.
+            Box(Modifier.fillMaxSize().then(if (tourActive) Modifier.clearAndSetSemantics {} else Modifier)) {
             screenStateHolder.SaveableStateProvider(state.screen) {
 
             when (state.screen) {
@@ -521,6 +525,7 @@ fun AppRoot(
                 )
 }
             }
+            } // end screen content
 
 
     val step = currentTourStep

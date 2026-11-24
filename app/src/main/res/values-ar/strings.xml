@@ -272,6 +272,7 @@
     <string name="tour_send_title">إرسال الرسائل</string>
     <string name="tour_send_body">اكتب هنا للدردشة. أوامر السلاش تعمل أيضاً: ‎/join #channel، ‎/msg nick text، ‎/part، ‎/whois nick، ‎/me action text، وغيرها.</string>
     <string name="tour_more_title">إجراءات إضافية</string>
+    <string name="tour_step_of">الخطوة %1$d من %2$d</string>
     <string name="tour_more_body">تصل هذه القائمة إلى قائمة القنوات، نقل الملفات، قائمة التجاهل، إعدادات الشبكة وأكثر. كما تُظهر إدارة وضع القناة والموضوع عندما تكون مشرفاً.</string>
     <string name="tour_settings_title">المظهر والإعدادات</string>
     <string name="tour_settings_body">اختر نسقاً، اضبط حجم الخط، أصوات الإشعارات، خيارات الخصوصية وأكثر بكثير. تُطبَّق التغييرات فوراً.</string>

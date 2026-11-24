@@ -272,6 +272,7 @@
     <string name="tour_send_title">Üzenetküldés</string>
     <string name="tour_send_body">Ide írva cseveghetsz. Perjeles parancsok is használhatók: /join #csatorna, /msg becenév szöveg, /part, /whois becenév, /me cselekvés szöveg, stb.</string>
     <string name="tour_more_title">További műveletek</string>
+    <string name="tour_step_of">%1$d. lépés a(z) %2$d közül</string>
     <string name="tour_more_body">Ebben a menüben érhető el a csatornalista, fájlátvitelek, mellőzési lista, hálózati beállítások és egyebek. Emellett csatonamódokat és topikkezelést is tartalmaz, ha Op vagy.</string>
     <string name="tour_settings_title">Megjelenés &amp; beállítások</string>
     <string name="tour_settings_body">Válassz témát, állítsd be a betűméretet, értesítési hangokat, adatvédelmi lehetőségeket és még sok egyebet. A módosítások azonnaliak.</string>

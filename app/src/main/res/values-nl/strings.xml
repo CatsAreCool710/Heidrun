@@ -272,6 +272,7 @@
     <string name="tour_send_title">Berichten versturen</string>
     <string name="tour_send_body">Typ hier om te chatten. Slash-commando\'s werken ook: /join #kanaal, /msg nick tekst, /part, /whois nick, /me actie tekst, en meer.</string>
     <string name="tour_more_title">Meer acties</string>
+    <string name="tour_step_of">stap %1$d van %2$d</string>
     <string name="tour_more_body">Dit menu opent de kanaallijst, bestandsoverdrachten, negeerlijst, netwerkinstellingen en meer. Het toont ook kanaalmodus- en topic-beheer wanneer je op bent.</string>
     <string name="tour_settings_title">Uiterlijk &amp; instellingen</string>
     <string name="tour_settings_body">Kies een thema, pas lettergrootte, meldingsgeluiden, privacy-opties en meer aan. Wijzigingen worden direct toegepast.</string>

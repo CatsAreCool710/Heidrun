@@ -276,6 +276,7 @@
     <string name="tour_send_title">Send messages</string>
     <string name="tour_send_body">Type here to chat. Slash commands work too: /join #channel, /msg nick text, /part, /whois nick, /me action text, and more.</string>
     <string name="tour_more_title">More actions</string>
+    <string name="tour_step_of">step %1$d of %2$d</string>
     <string name="tour_more_body">This menu reaches channel list, file transfers, ignore list, network settings, and more. It also shows channel mode and topic management when you\'re an op.</string>
     <string name="tour_settings_title">Appearance &amp; settings</string>
     <string name="tour_settings_body">Choose a theme, adjust font size, tweak notification sounds, privacy options, and much more. Changes apply instantly.</string>

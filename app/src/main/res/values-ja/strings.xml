@@ -272,6 +272,7 @@
     <string name="tour_send_title">メッセージを送信</string>
     <string name="tour_send_body">ここに入力してチャットします。スラッシュコマンドも使えます: /join #channel、/msg nick text、/part、/whois nick、/me action text など。</string>
     <string name="tour_more_title">その他の操作</string>
+    <string name="tour_step_of">%2$d 中 %1$d 番目のステップ</string>
     <string name="tour_more_body">このメニューからチャンネル一覧、ファイル転送、無視リスト、ネットワーク設定などにアクセスできます。オペレーター時にはチャンネルモードとトピック管理も表示されます。</string>
     <string name="tour_settings_title">外観と設定</string>
     <string name="tour_settings_body">テーマの選択、フォントサイズ、通知音、プライバシーオプションなど多数を調整できます。変更は即座に反映されます。</string>

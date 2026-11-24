@@ -40,6 +40,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -221,7 +222,11 @@ fun WelcomeScreen(
                         supportingText = {
                             if (nickError != null) {
                                 Text(nickError!!, color = MaterialTheme.colorScheme.error,
-                                    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+                                    // A live region is only read reliably with its text as contentDescription too (issue 225780131).
+                                    modifier = Modifier.semantics {
+                                        contentDescription = nickError!!
+                                        liveRegion = LiveRegionMode.Polite
+                                    })
                             } else {
                                 Text(stringResource(R.string.welcome_nick_helper))
                             }

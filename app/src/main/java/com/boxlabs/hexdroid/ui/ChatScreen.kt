@@ -1768,6 +1768,16 @@ fun ChatScreen(
     // while the user is scrolling up toward unread messages, not disappear the moment
     // scrolling starts.
     var hasReachedUnread by remember(selected) { mutableStateOf(false) }
+    // The message the screen reader's focus moves to after a jump, by id or msgid. Cleared a
+    // moment later, so the same jump can move it again; not at once, as accessibility events
+    // are batched and a flag set and cleared within one batch would never be sent.
+    var a11yFocusKey by remember(selected) { mutableStateOf<Any?>(null) }
+    LaunchedEffect(a11yFocusKey) {
+        if (a11yFocusKey != null) {
+            kotlinx.coroutines.delay(1000)
+            a11yFocusKey = null
+        }
+    }
 
     // Watch for user-driven scrolls away from the bottom.
     LaunchedEffect(selected) {
@@ -2817,6 +2827,9 @@ fun ChatScreen(
                             !m.failed && !m.pending && m.from != null && m.from.equals(myNick, ignoreCase = true)
                         SingleMessageItem(
                             m = m,
+                            a11yFocus = a11yFocusKey != null &&
+                                (a11yFocusKey == m.id || (m.msgId != null && a11yFocusKey == m.msgId)),
+                            onJumpedToReply = { a11yFocusKey = it },
                             readByPeer = readByPeer,
                             ts = ts,
                             nickStyle = state.settings.nickStyle,
@@ -2999,10 +3012,12 @@ fun ChatScreen(
                             // Read once
                             val target = unreadScrollTarget
                             if (target >= 0) {
+                                val landOn = firstUnreadMsg?.id
                                 scope.launch {
                                     runCatching { listState.animateScrollToItem(target) }
                                     userScrolledUp = true
                                     hasReachedUnread = true
+                                    a11yFocusKey = landOn
                                 }
                             }
                         }
@@ -3053,7 +3068,11 @@ fun ChatScreen(
                         ) {
                             onMarkRead(selected)
                             userScrolledUp = false
-                            scope.launch { listState.scrollToItem(0) }
+                            val landOn = messages.lastOrNull()?.id
+                            scope.launch {
+                                listState.scrollToItem(0)
+                                a11yFocusKey = landOn
+                            }
                         }
                 ) {
                     Box(contentAlignment = Alignment.Center) {

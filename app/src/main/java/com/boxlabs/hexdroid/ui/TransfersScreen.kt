@@ -337,17 +337,22 @@ private fun TransferCard(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
+                    val completeText = stringResource(
+                        R.string.transfers_complete,
+                        formatBytes(transferred),
+                        formatEta(elapsedDoneSec.toLong()),
+                        formatSpeed(transferred / elapsedDoneSec),
+                    )
                     Text(
-                        stringResource(
-                            R.string.transfers_complete,
-                            formatBytes(transferred),
-                            formatEta(elapsedDoneSec.toLong()),
-                            formatSpeed(transferred / elapsedDoneSec),
-                        ),
+                        completeText,
                         style = MaterialTheme.typography.bodySmall,
                         color = doneGreen,
                         // Read out as it finishes, not only when focus reaches it.
-                        modifier = Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite },
+                        // A live region is only read reliably with its text as contentDescription too (issue 225780131).
+                        modifier = Modifier.weight(1f).semantics {
+                            contentDescription = completeText
+                            liveRegion = LiveRegionMode.Polite
+                        },
                     )
                     IconButton(
                         onClick = onClear,
@@ -375,11 +380,15 @@ private fun TransferCard(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
+                    val errorText = stringResource(R.string.transfers_error, error)
                     Text(
-                        stringResource(R.string.transfers_error, error),
+                        errorText,
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.error,
-                        modifier = Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite },
+                        modifier = Modifier.weight(1f).semantics {
+                            contentDescription = errorText
+                            liveRegion = LiveRegionMode.Polite
+                        },
                     )
                     IconButton(
                         onClick = onClear,

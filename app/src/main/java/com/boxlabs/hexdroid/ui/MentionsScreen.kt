@@ -48,6 +48,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -56,6 +57,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.focused
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -148,19 +150,32 @@ fun MentionsScreen(
             }
             return@Scaffold
         }
+        // Dismissing a row removes it, and the screen reader's focus with it; move the focus to
+        // the next mention (or the one before, after the last). Cleared a moment later, as
+        // accessibility events are batched.
+        fun entryKey(e: MentionEntry) = "${e.bufferKey}|${e.timeMs}|${e.from}|${e.msgId}|${e.text.hashCode()}"
+        var focusKey by remember { mutableStateOf<String?>(null) }
+        LaunchedEffect(focusKey) {
+            if (focusKey != null) {
+                kotlinx.coroutines.delay(1000)
+                focusKey = null
+            }
+        }
         LazyColumn(
             Modifier.fillMaxSize().padding(padding),
             contentPadding = PaddingValues(vertical = 4.dp),
         ) {
-            items(entries, key = { "${it.bufferKey}|${it.timeMs}|${it.from}|${it.msgId}|${it.text.hashCode()}" }) { m ->
+            items(entries, key = { entryKey(it) }) { m ->
                 val buffer = m.bufferKey.substringAfter("::")
                 val net = netNames[m.netId] ?: m.netId
                 val time = if (m.timeMs >= startOfToday) timeFmt.format(Date(m.timeMs))
                     else dateFmt.format(Date(m.timeMs)) + " " + timeFmt.format(Date(m.timeMs))
+                val wantsFocus = focusKey == entryKey(m)
                 Row(
                     Modifier
                         .fillMaxWidth()
                         .focusHighlight()
+                        .semantics { if (wantsFocus) focused = true }
                         .clickable { onOpen(m) }
                         .padding(start = 16.dp, end = 4.dp, top = 8.dp, bottom = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
@@ -194,8 +209,13 @@ fun MentionsScreen(
                         )
                     }
                     IconButton(
-                        onClick = { onDismiss(m) },
-                        modifier = Modifier.size(40.dp).focusHighlight(CircleShape),
+                        onClick = {
+                            val i = entries.indexOf(m)
+                            val next = entries.getOrNull(i + 1) ?: entries.getOrNull(i - 1)
+                            onDismiss(m)
+                            focusKey = next?.let { entryKey(it) }
+                        },
+                        modifier = Modifier.focusHighlight(CircleShape),
                     ) {
                         Icon(
                             Icons.Default.Close,

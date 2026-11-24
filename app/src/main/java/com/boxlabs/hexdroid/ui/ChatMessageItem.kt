@@ -84,6 +84,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.focused
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
@@ -169,6 +170,10 @@ internal fun SingleMessageItem(
     onToggleSelected: () -> Unit,
     onLongPress: () -> Unit,
     onSwipeReply: () -> Unit,
+    /** True briefly after a jump lands here, to move the screen reader's focus to this message. */
+    a11yFocus: Boolean = false,
+    /** A reply quote's jump finished at the message with this msgid. */
+    onJumpedToReply: (String) -> Unit = {},
     /**
      * draft/metadata-2 display-name for this message's sender, already sanitised,
      * or null when unset / identical to the nick. Rendered AFTER the real nick
@@ -319,7 +324,10 @@ internal fun SingleMessageItem(
                 onTap = {
                     // O(1): index already resolved above via msgStrToDisplayIdx.
                     if (replyDisplayIdx >= 0) {
-                        scope.launch { listState.animateScrollToItem(replyDisplayIdx) }
+                        scope.launch {
+                            listState.animateScrollToItem(replyDisplayIdx)
+                            onJumpedToReply(m.replyToMsgId)
+                        }
                     }
                 },
             )
@@ -406,6 +414,9 @@ internal fun SingleMessageItem(
                     }
                     // A held message is only dimmed on screen; say it is still sending.
                     if (m.pending) stateDescription = sendingLabel
+                    // After a jump lands here, move the screen reader's focus to this message
+                    // (FocusRequester only moves keyboard focus). Set only while wanted.
+                    if (a11yFocus) focused = true
                 }
                 .combinedClickable(
                     onLongClickLabel = if (copyRangeMode) null else actionsLabel,

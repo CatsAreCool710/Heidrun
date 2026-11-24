@@ -60,6 +60,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
@@ -549,7 +550,11 @@ private fun AgmControls(
     if (importError != null) {
         Text(importError, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall,
             // Read out as it appears, not only when focus reaches it.
-            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+            // A live region is only read reliably with its text as contentDescription too (issue 225780131).
+            modifier = Modifier.semantics {
+                contentDescription = importError
+                liveRegion = LiveRegionMode.Polite
+            })
     }
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
         OutlinedButton(onClick = onPasteFromClipboard, modifier = Modifier.weight(1f).focusHighlight(RoundedCornerShape(50))) { Text(stringResource(R.string.paste)) }
@@ -620,7 +625,11 @@ private fun BlowfishControls(
     if (importError != null) {
         Text(importError, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall,
             // Read out as it appears, not only when focus reaches it.
-            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+            // A live region is only read reliably with its text as contentDescription too (issue 225780131).
+            modifier = Modifier.semantics {
+                contentDescription = importError
+                liveRegion = LiveRegionMode.Polite
+            })
     } else if (passphrase.isNotEmpty() && passphrase.length < 8) {
         Text(
             stringResource(R.string.enc_passphrase_weak),

@@ -440,6 +440,9 @@ private fun ScriptEditorScreen(
                 cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
                 modifier = Modifier
                     .weight(1f)
+                    // Named after the script, as the title above names it; a field labelled from
+                    // outside takes its name this way (CVS Compose accessibility techniques).
+                    .semantics { contentDescription = name }
                     .focusHighlight(RoundedCornerShape(4.dp))
                     .padding(start = 10.dp, top = 10.dp, end = 10.dp, bottom = 10.dp)
                     .horizontalScroll(hscroll),

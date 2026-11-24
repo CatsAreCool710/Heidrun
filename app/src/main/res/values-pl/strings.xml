@@ -310,6 +310,7 @@
     <string name="settings_raw_log_desc">Pokazuje każdą wysłaną i odebraną linię w buforze Raw dla każdej sieci. Hasła są ukrywane. Do debugowania.</string>
     <string name="chat_show_less">Pokaż mniej</string>
     <string name="chat_not_delivered">Nie dostarczono</string>
+    <string name="chat_sending">Wysyłanie</string>
     <string name="chat_status_read">Przeczytano</string>
     <string name="vm_multiline_rejected">Serwer odrzucił wiadomość (%1$s): %2$s</string>
     <string name="network_edit_cap_also">żąda również %1$s</string>
@@ -531,6 +532,7 @@
     <string name="chat_copy_messages">Kopiuj wiadomości…</string>
     <string name="chat_copy_messages_desc">Zaznacz kilka wiadomości do skopiowania</string>
     <string name="chat_message_actions">Działania wiadomości</string>
+    <string name="chat_open_link">Otwórz %1$s</string>
 
     <!-- IRCop tools -->
     <string name="ircop_kline">K-line</string>
@@ -978,6 +980,7 @@
     <string name="img_youtube_thumb">Miniatura z YouTube</string>
     <string name="img_twitter_video_thumb">Miniatura filmu z Twittera/X</string>
     <string name="img_preview">Podgląd obrazu</string>
+    <string name="img_preview_named">Podgląd obrazu, %1$s</string>
     <string name="img_play_video">Odtwórz film</string>
     <string name="img_open_tweet_video">Otwórz film z tweeta</string>
     <string name="img_dismiss_preview">Zamknij podgląd</string>
@@ -1545,6 +1548,8 @@
     <string name="replace">Zastąp</string>
     <string name="expand">Rozwiń</string>
     <string name="collapse">Zwiń</string>
+    <string name="state_expanded">Rozwinięte</string>
+    <string name="state_collapsed">Zwinięte</string>
     <string name="sort_ascending">Rosnąco</string>
     <string name="sort_descending">Malejąco</string>
 

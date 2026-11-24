@@ -310,6 +310,7 @@
     <string name="settings_raw_log_desc">Minden elküldött és fogadott sor megjelenítése hálózatonként egy Raw pufferben. A jelszavak rejtve maradnak. Hibakereséshez.</string>
     <string name="chat_show_less">Kevesebb megjelenítése</string>
     <string name="chat_not_delivered">Nem kézbesítve</string>
+    <string name="chat_sending">Küldés</string>
     <string name="chat_status_read">Olvasva</string>
     <string name="vm_multiline_rejected">A kiszolgáló elutasította az üzenetet (%1$s): %2$s</string>
     <string name="network_edit_cap_also">emellett kéri: %1$s</string>
@@ -531,6 +532,7 @@
     <string name="chat_copy_messages">Üzenetek másolása…</string>
     <string name="chat_copy_messages_desc">Válassz ki több üzenetet a másoláshoz</string>
     <string name="chat_message_actions">Üzenetműveletek</string>
+    <string name="chat_open_link">%1$s megnyitása</string>
 
     <!-- IRCop tools -->
     <string name="ircop_kline">K-line</string>
@@ -978,6 +980,7 @@
     <string name="img_youtube_thumb">YouTube-bélyegkép</string>
     <string name="img_twitter_video_thumb">Twitter/X videó bélyegképe</string>
     <string name="img_preview">Képelőnézet</string>
+    <string name="img_preview_named">Képelőnézet, %1$s</string>
     <string name="img_play_video">Videó lejátszása</string>
     <string name="img_open_tweet_video">Tweet videójának megnyitása</string>
     <string name="img_dismiss_preview">Előnézet elvetése</string>
@@ -1545,6 +1548,8 @@
     <string name="replace">Csere</string>
     <string name="expand">Kibontás</string>
     <string name="collapse">Összecsukás</string>
+    <string name="state_expanded">Kibontva</string>
+    <string name="state_collapsed">Összecsukva</string>
     <string name="sort_ascending">Növekvő</string>
     <string name="sort_descending">Csökkenő</string>
 

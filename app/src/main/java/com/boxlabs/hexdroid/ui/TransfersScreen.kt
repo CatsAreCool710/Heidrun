@@ -340,7 +340,7 @@ private fun TransferCard(
                     )
                     IconButton(
                         onClick = onClear,
-                        modifier = Modifier.size(32.dp).focusHighlight(),
+                        modifier = Modifier.focusHighlight(),
                     ) {
                         Icon(
                             Icons.Default.Close,
@@ -372,7 +372,7 @@ private fun TransferCard(
                     )
                     IconButton(
                         onClick = onClear,
-                        modifier = Modifier.size(32.dp).focusHighlight(),
+                        modifier = Modifier.focusHighlight(),
                     ) {
                         Icon(
                             Icons.Default.Close,

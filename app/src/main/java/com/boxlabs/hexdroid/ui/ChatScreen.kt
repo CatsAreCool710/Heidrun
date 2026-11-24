@@ -230,6 +230,7 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextRange
@@ -1097,7 +1098,7 @@ fun ChatScreen(
 				) {
 					IconButton(
 						onClick = onCollapseAllNetworks,
-						modifier = Modifier.size(28.dp).focusHighlight(CircleShape)
+						modifier = Modifier.focusHighlight(CircleShape)
 					) {
 						Icon(
 							imageVector = Icons.Default.UnfoldLess,
@@ -1108,7 +1109,7 @@ fun ChatScreen(
 					}
 					IconButton(
 						onClick = onMarkAllBuffersRead,
-						modifier = Modifier.size(28.dp).focusHighlight(CircleShape)
+						modifier = Modifier.focusHighlight(CircleShape)
 					) {
 						Icon(
 							imageVector = Icons.Default.MarkChatRead,
@@ -1123,7 +1124,7 @@ fun ChatScreen(
 								scope.launch { if (!isWide) drawerState.close() }
 								viewModel.openMentions()
 							},
-							modifier = Modifier.size(28.dp).focusHighlight(CircleShape)
+							modifier = Modifier.focusHighlight(CircleShape)
 						) {
 							BadgedBox(badge = {
 								if (state.unseenMentions > 0) {
@@ -1147,7 +1148,7 @@ fun ChatScreen(
 									scope.launch { if (!isWide) drawerState.close() }
 									showNotifyList = true
 								},
-								modifier = Modifier.size(28.dp).focusHighlight(CircleShape)
+								modifier = Modifier.focusHighlight(CircleShape)
 							) {
 								Icon(
 									imageVector = Icons.Default.People,
@@ -1160,7 +1161,7 @@ fun ChatScreen(
 					}
 					IconButton(
 						onClick = { showSearchDialog = true },
-						modifier = Modifier.size(28.dp).focusHighlight(CircleShape)
+						modifier = Modifier.focusHighlight(CircleShape)
 					) {
 						Icon(
 							imageVector = Icons.Default.Search,
@@ -1428,6 +1429,7 @@ fun ChatScreen(
 						when (item) {
 							is SidebarItem.Header -> {
 								val (lagLabel, lagProgress) = lagInfoByNet[item.netId] ?: ("—" to 0f)
+								val headerState = stringResource(if (item.expanded) R.string.state_expanded else R.string.state_collapsed)
 								Column(
 									Modifier.padding(start = 6.dp, top = 12.dp, bottom = 8.dp)
 								) {
@@ -1435,13 +1437,17 @@ fun ChatScreen(
 										Modifier
 											.fillMaxWidth()
 											.focusHighlight()
-											.clickable { onToggleNetworkExpanded(item.netId) },
+											.clickable(
+												onClickLabel = stringResource(if (item.expanded) R.string.collapse else R.string.expand),
+											) { onToggleNetworkExpanded(item.netId) }
+											// Says whether the network is expanded, rather than labelling it Collapse or Expand.
+											.semantics { stateDescription = headerState },
 										verticalAlignment = Alignment.CenterVertically
 									) {
 										Icon(
 											imageVector = if (item.expanded) Icons.Default.KeyboardArrowDown
 														  else Icons.AutoMirrored.Filled.KeyboardArrowRight,
-											contentDescription = if (item.expanded) stringResource(R.string.collapse) else stringResource(R.string.expand),
+											contentDescription = null,
 											modifier = Modifier.size(16.dp),
 											tint = MaterialTheme.colorScheme.onSurfaceVariant
 										)
@@ -1494,9 +1500,10 @@ fun ChatScreen(
 														  else Icons.AutoMirrored.Filled.KeyboardArrowRight,
 											contentDescription = if (item.expanded) stringResource(R.string.collapse) else stringResource(R.string.expand),
 											modifier = Modifier
-												.size(16.dp)
+												.minimumInteractiveComponentSize()
 												.focusHighlight()
-												.clickable(role = Role.Button) { onToggleNetworkExpanded(item.netId) },
+												.clickable(role = Role.Button) { onToggleNetworkExpanded(item.netId) }
+												.padding(16.dp),
 											tint = MaterialTheme.colorScheme.onSurfaceVariant
 										)
 									}
@@ -2115,7 +2122,7 @@ fun ChatScreen(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(barHeight)
+                        .heightIn(min = barHeight)
                         .padding(horizontal = barHPadding),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(barSpacing)
@@ -2185,6 +2192,7 @@ fun ChatScreen(
 
                         Box(
                             modifier = Modifier
+                                .minimumInteractiveComponentSize()
                                 .size(accentBtnSize)
                                 .scale(if (colorPressed) 0.92f else 1f)
                                 .focusHighlight(CircleShape)
@@ -2240,6 +2248,7 @@ fun ChatScreen(
                         val nicklistPressed by nicklistInteraction.collectIsPressedAsState()
                         Box(
                             modifier = Modifier
+                                .minimumInteractiveComponentSize()
                                 .size(accentBtnSize)
                                 .scale(if (nicklistPressed) 0.92f else 1f)
                                 .alpha(if (isChannel) 1f else 0.4f)
@@ -3005,6 +3014,7 @@ fun ChatScreen(
                         .align(Alignment.BottomEnd)
                         .padding(end = 12.dp, bottom = 8.dp)
                         .zIndex(1f)
+                        .minimumInteractiveComponentSize()
                         .size(40.dp)
                         .focusHighlight(CircleShape)
                         .clickable(
@@ -3306,10 +3316,11 @@ fun ChatScreen(
                                                 tint = MaterialTheme.colorScheme.onSurfaceVariant
                                                     .copy(alpha = 0.6f),
                                                 modifier = Modifier
-                                                    .size(16.dp)
+                                                    .minimumInteractiveComponentSize()
                                                     .clip(CircleShape)
                                                     .focusHighlight(CircleShape)
                                                     .clickable(role = Role.Button) { onSend("/closekey $key") }
+                                                    .padding(16.dp)
                                             )
                                         }
                                     }
@@ -3459,7 +3470,7 @@ fun ChatScreen(
                     )
                     IconButton(
                         onClick = { pendingReply = null },
-                        modifier = Modifier.size(20.dp).focusHighlight(CircleShape),
+                        modifier = Modifier.focusHighlight(CircleShape),
                     ) {
                         Icon(
                             imageVector = Icons.Default.Close,
@@ -3488,7 +3499,7 @@ fun ChatScreen(
                     if (keyInfo != null) {
                         IconButton(
                             onClick = { showEncryptionDialog = true },
-                            modifier = Modifier.size(28.dp).focusHighlight(CircleShape),
+                            modifier = Modifier.focusHighlight(CircleShape),
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Lock,
@@ -3662,7 +3673,7 @@ fun ChatScreen(
 											keyboard?.hide()
 											showEmojiPicker = true
 										},
-										modifier = Modifier.size(40.dp).focusHighlight(CircleShape),
+										modifier = Modifier.minimumInteractiveComponentSize().size(40.dp).focusHighlight(CircleShape),
 									) {
 										Icon(
 											imageVector = Icons.Default.EmojiEmotions,
@@ -3691,7 +3702,15 @@ fun ChatScreen(
 									}
 									if (canAttach) {
 										if (uploading) {
-											Box(Modifier.size(40.dp), contentAlignment = Alignment.Center) {
+											// Named and live, so the screen reader says the upload began where the attach button was.
+											val uploadingText = stringResource(R.string.paste_uploading)
+											Box(
+												Modifier.size(40.dp).semantics {
+													contentDescription = uploadingText
+													liveRegion = LiveRegionMode.Polite
+												},
+												contentAlignment = Alignment.Center,
+											) {
 												CircularProgressIndicator(
 													modifier = Modifier.size(18.dp),
 													strokeWidth = 2.dp
@@ -3700,7 +3719,7 @@ fun ChatScreen(
 										} else {
 											IconButton(
 												onClick = { filePicker.launchPicker(ctxUpload, arrayOf("*/*")) },
-												modifier = Modifier.size(40.dp).focusHighlight(CircleShape),
+												modifier = Modifier.minimumInteractiveComponentSize().size(40.dp).focusHighlight(CircleShape),
 											) {
 												Icon(
 													imageVector = Icons.Default.AttachFile,
@@ -3740,6 +3759,7 @@ fun ChatScreen(
 
                     Box(
                         modifier = Modifier
+                            .minimumInteractiveComponentSize()
                             .size(40.dp)
                             .scale(if (opsPressed) 0.92f else 1f)
                             .background(
@@ -3772,6 +3792,7 @@ fun ChatScreen(
 
                     Box(
                         modifier = Modifier
+                            .minimumInteractiveComponentSize()
                             .size(40.dp)
                             .scale(if (sendPressed) 0.92f else 1f)
                             .background(

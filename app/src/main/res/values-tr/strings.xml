@@ -310,6 +310,7 @@
     <string name="settings_raw_log_desc">Gönderilen ve alınan her satırı ağ başına bir Raw tamponunda gösterir. Parolalar gizlenir. Hata ayıklama içindir.</string>
     <string name="chat_show_less">Daha az göster</string>
     <string name="chat_not_delivered">İletilmedi</string>
+    <string name="chat_sending">Gönderiliyor</string>
     <string name="chat_status_read">Okundu</string>
     <string name="vm_multiline_rejected">Sunucu mesajı reddetti (%1$s): %2$s</string>
     <string name="network_edit_cap_also">ayrıca %1$s ister</string>
@@ -531,6 +532,7 @@
     <string name="chat_copy_messages">Mesajları kopyala…</string>
     <string name="chat_copy_messages_desc">Kopyalamak için birden fazla mesaj seçin</string>
     <string name="chat_message_actions">Mesaj işlemleri</string>
+    <string name="chat_open_link">%1$s aç</string>
 
     <!-- IRCop tools -->
     <string name="ircop_kline">K-line</string>
@@ -978,6 +980,7 @@
     <string name="img_youtube_thumb">YouTube küçük resmi</string>
     <string name="img_twitter_video_thumb">Twitter/X video küçük resmi</string>
     <string name="img_preview">Görsel önizlemesi</string>
+    <string name="img_preview_named">Görüntü önizlemesi, %1$s</string>
     <string name="img_play_video">Videoyu oynat</string>
     <string name="img_open_tweet_video">Tweet videosunu aç</string>
     <string name="img_dismiss_preview">Önizlemeyi kapat</string>
@@ -1545,6 +1548,8 @@
     <string name="replace">Değiştir</string>
     <string name="expand">Genişlet</string>
     <string name="collapse">Daralt</string>
+    <string name="state_expanded">Genişletildi</string>
+    <string name="state_collapsed">Daraltıldı</string>
     <string name="sort_ascending">Artan</string>
     <string name="sort_descending">Azalan</string>
 

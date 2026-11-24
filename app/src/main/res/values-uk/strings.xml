@@ -310,6 +310,7 @@
     <string name="settings_raw_log_desc">Показувати кожен надісланий і отриманий рядок у буфері Raw для кожної мережі. Паролі приховано. Для налагодження.</string>
     <string name="chat_show_less">Показати менше</string>
     <string name="chat_not_delivered">Не доставлено</string>
+    <string name="chat_sending">Надсилання</string>
     <string name="chat_status_read">Прочитано</string>
     <string name="vm_multiline_rejected">Сервер відхилив повідомлення (%1$s): %2$s</string>
     <string name="network_edit_cap_also">також запитує %1$s</string>
@@ -531,6 +532,7 @@
     <string name="chat_copy_messages">Копіювати повідомлення…</string>
     <string name="chat_copy_messages_desc">Виберіть кілька повідомлень для копіювання</string>
     <string name="chat_message_actions">Дії з повідомленням</string>
+    <string name="chat_open_link">Відкрити %1$s</string>
 
     <!-- IRCop tools -->
     <string name="ircop_kline">K-line</string>
@@ -978,6 +980,7 @@
     <string name="img_youtube_thumb">Мініатюра YouTube</string>
     <string name="img_twitter_video_thumb">Мініатюра відео Twitter/X</string>
     <string name="img_preview">Перегляд зображення</string>
+    <string name="img_preview_named">Попередній перегляд зображення, %1$s</string>
     <string name="img_play_video">Відтворити відео</string>
     <string name="img_open_tweet_video">Відкрити відео з твіту</string>
     <string name="img_dismiss_preview">Закрити перегляд</string>
@@ -1545,6 +1548,8 @@
     <string name="replace">Замінити</string>
     <string name="expand">Розгорнути</string>
     <string name="collapse">Згорнути</string>
+    <string name="state_expanded">Розгорнуто</string>
+    <string name="state_collapsed">Згорнуто</string>
     <string name="sort_ascending">За зростанням</string>
     <string name="sort_descending">За спаданням</string>
 

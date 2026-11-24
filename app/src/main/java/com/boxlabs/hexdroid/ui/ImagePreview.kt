@@ -717,7 +717,12 @@ fun InlinePreview(
                                 contentDescription = when {
                                     s.isYouTube      -> stringResource(R.string.img_youtube_thumb)
                                     s.isTwitterVideo -> stringResource(R.string.img_twitter_video_thumb)
-                                    else             -> stringResource(R.string.img_preview)
+                                    // Named by its file, so two previews aren't both just "Image preview".
+                                    else             -> url.substringBefore('?').substringBefore('#')
+                                        .trimEnd('/').substringAfterLast('/')
+                                        .takeIf { it.isNotBlank() && !it.contains(':') }
+                                        ?.let { stringResource(R.string.img_preview_named, it) }
+                                        ?: stringResource(R.string.img_preview)
                                 },
                                 contentScale = ContentScale.Crop,
                                 modifier     = Modifier.fillMaxWidth().heightIn(max = 240.dp),

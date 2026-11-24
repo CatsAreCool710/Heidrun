@@ -199,7 +199,7 @@ fun NotifyListDialog(
                                 }
                                 IconButton(
                                     onClick = { onRemove(nick) },
-                                    modifier = Modifier.size(32.dp).focusHighlight(CircleShape),
+                                    modifier = Modifier.focusHighlight(CircleShape),
                                 ) {
                                     Icon(
                                         Icons.Default.Close,

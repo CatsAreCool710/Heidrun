@@ -87,6 +87,7 @@ import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.Placeholder
 import androidx.compose.ui.text.PlaceholderVerticalAlign
 import androidx.compose.ui.text.SpanStyle
@@ -183,6 +184,9 @@ internal fun SingleMessageItem(
     val canSwipeReply = fromNick != null && !m.isMotd
     val actionsLabel = stringResource(R.string.chat_message_actions)
     val replyLabel = fromNick?.let { stringResource(R.string.chat_reply_to, baseNick(it)) }
+    val sendingLabel = stringResource(R.string.chat_sending)
+    val linkUrls = remember(m.text) { messageUrls(m.text).distinct().take(3).toList() }
+    val linkLabels = linkUrls.map { stringResource(R.string.chat_open_link, it) }
 
     // Encryption badge: a Material icon at the start of the line, as an InlineTextContent
     // placeholder so the line stays one Text node and selection, copy and link offsets are
@@ -194,7 +198,7 @@ internal fun SingleMessageItem(
     val encAlt = when (encScheme) {
         com.boxlabs.hexdroid.crypto.E2eScheme.AGM      -> "\uD83D\uDD12"  // 🔒 fallback / copy text
         com.boxlabs.hexdroid.crypto.E2eScheme.AGE      -> "\uD83D\uDEE1" // 🛡
-        com.boxlabs.hexdroid.crypto.E2eScheme.BLOWFISH -> "\uD83D\uDD13" // 🔓 (legacy)
+        com.boxlabs.hexdroid.crypto.E2eScheme.BLOWFISH -> "\uD83D\uDD12" // closed lock: the open one read as "unlocked"
         null                                           -> ""
     }
     val botInline: Map<String, InlineTextContent> = if (!m.fromBot) emptyMap() else mapOf(
@@ -377,11 +381,19 @@ internal fun SingleMessageItem(
                     } else {
                         onClick(label = actionsLabel) { onLongPress(); true }
                     }
-                    if (canSwipeReply && replyLabel != null && !copyRangeMode) {
-                        customActions = listOf(
-                            CustomAccessibilityAction(replyLabel) { onSwipeReply(); true }
-                        )
+                    if (!copyRangeMode) {
+                        // Reply, and each link in the message: links open by tap position,
+                        // which a screen reader can't reach.
+                        customActions = listOfNotNull(
+                            if (canSwipeReply && replyLabel != null)
+                                CustomAccessibilityAction(replyLabel) { onSwipeReply(); true }
+                            else null,
+                        ) + linkUrls.zip(linkLabels) { url, label ->
+                            CustomAccessibilityAction(label) { onAnnotationClick(ANN_URL, url); true }
+                        }
                     }
+                    // A held message is only dimmed on screen; say it is still sending.
+                    if (m.pending) stateDescription = sendingLabel
                 }
                 .combinedClickable(
                     onLongClickLabel = if (copyRangeMode) null else actionsLabel,

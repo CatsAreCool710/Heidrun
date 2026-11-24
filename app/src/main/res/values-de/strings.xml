@@ -310,6 +310,7 @@
     <string name="settings_raw_log_desc">Jede gesendete und empfangene Zeile in einem Raw-Puffer pro Netzwerk anzeigen. Passwörter werden ausgeblendet. Für die Fehlersuche.</string>
     <string name="chat_show_less">Weniger anzeigen</string>
     <string name="chat_not_delivered">Nicht zugestellt</string>
+    <string name="chat_sending">Wird gesendet</string>
     <string name="chat_status_read">Gelesen</string>
     <string name="vm_multiline_rejected">Der Server hat die Nachricht abgelehnt (%1$s): %2$s</string>
     <string name="network_edit_cap_also">fordert außerdem %1$s an</string>
@@ -531,6 +532,7 @@
     <string name="chat_copy_messages">Nachrichten kopieren…</string>
     <string name="chat_copy_messages_desc">Mehrere Nachrichten zum Kopieren auswählen</string>
     <string name="chat_message_actions">Nachrichtenaktionen</string>
+    <string name="chat_open_link">%1$s öffnen</string>
 
     <!-- IRCop tools -->
     <string name="ircop_kline">K-line</string>
@@ -978,6 +980,7 @@
     <string name="img_youtube_thumb">YouTube-Vorschaubild</string>
     <string name="img_twitter_video_thumb">Twitter-/X-Videovorschaubild</string>
     <string name="img_preview">Bildvorschau</string>
+    <string name="img_preview_named">Bildvorschau, %1$s</string>
     <string name="img_play_video">Video abspielen</string>
     <string name="img_open_tweet_video">Tweet-Video öffnen</string>
     <string name="img_dismiss_preview">Vorschau schließen</string>
@@ -1545,6 +1548,8 @@
     <string name="replace">Ersetzen</string>
     <string name="expand">Ausklappen</string>
     <string name="collapse">Einklappen</string>
+    <string name="state_expanded">Ausgeklappt</string>
+    <string name="state_collapsed">Eingeklappt</string>
     <string name="sort_ascending">Aufsteigend</string>
     <string name="sort_descending">Absteigend</string>
 

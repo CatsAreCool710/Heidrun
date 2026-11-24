@@ -310,6 +310,7 @@
     <string name="settings_raw_log_desc">Toont elke verzonden en ontvangen regel in een Raw-buffer per netwerk. Wachtwoorden worden verborgen. Voor foutopsporing.</string>
     <string name="chat_show_less">Minder tonen</string>
     <string name="chat_not_delivered">Niet afgeleverd</string>
+    <string name="chat_sending">Wordt verzonden</string>
     <string name="chat_status_read">Gelezen</string>
     <string name="vm_multiline_rejected">De server heeft het bericht geweigerd (%1$s): %2$s</string>
     <string name="network_edit_cap_also">vraagt ook %1$s aan</string>
@@ -531,6 +532,7 @@
     <string name="chat_copy_messages">Berichten kopiëren…</string>
     <string name="chat_copy_messages_desc">Selecteer meerdere berichten om te kopiëren</string>
     <string name="chat_message_actions">Berichtacties</string>
+    <string name="chat_open_link">%1$s openen</string>
 
     <!-- IRCop tools -->
     <string name="ircop_kline">K-line</string>
@@ -978,6 +980,7 @@
     <string name="img_youtube_thumb">YouTube-miniatuur</string>
     <string name="img_twitter_video_thumb">Twitter/X-videominiatuur</string>
     <string name="img_preview">Afbeeldingsvoorbeeld</string>
+    <string name="img_preview_named">Afbeeldingsvoorbeeld, %1$s</string>
     <string name="img_play_video">Video afspelen</string>
     <string name="img_open_tweet_video">Tweetvideo openen</string>
     <string name="img_dismiss_preview">Voorbeeld sluiten</string>
@@ -1545,6 +1548,8 @@
     <string name="replace">Vervangen</string>
     <string name="expand">Uitvouwen</string>
     <string name="collapse">Invouwen</string>
+    <string name="state_expanded">Uitgevouwen</string>
+    <string name="state_collapsed">Ingeklapt</string>
     <string name="sort_ascending">Oplopend</string>
     <string name="sort_descending">Aflopend</string>
 

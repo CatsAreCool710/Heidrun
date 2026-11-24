@@ -310,6 +310,7 @@
     <string name="settings_raw_log_desc">Muestra cada línea enviada y recibida en un búfer Raw por red. Las contraseñas se ocultan. Para depuración.</string>
     <string name="chat_show_less">Mostrar menos</string>
     <string name="chat_not_delivered">No entregado</string>
+    <string name="chat_sending">Enviando</string>
     <string name="chat_status_read">Leído</string>
     <string name="vm_multiline_rejected">El servidor rechazó el mensaje (%1$s): %2$s</string>
     <string name="network_edit_cap_also">también solicita %1$s</string>
@@ -531,6 +532,7 @@
     <string name="chat_copy_messages">Copiar mensajes…</string>
     <string name="chat_copy_messages_desc">Selecciona varios mensajes para copiarlos</string>
     <string name="chat_message_actions">Acciones del mensaje</string>
+    <string name="chat_open_link">Abrir %1$s</string>
 
     <!-- IRCop tools -->
     <string name="ircop_kline">K-line</string>
@@ -978,6 +980,7 @@
     <string name="img_youtube_thumb">Miniatura de YouTube</string>
     <string name="img_twitter_video_thumb">Miniatura de vídeo de Twitter/X</string>
     <string name="img_preview">Vista previa de la imagen</string>
+    <string name="img_preview_named">Vista previa de imagen, %1$s</string>
     <string name="img_play_video">Reproducir el vídeo</string>
     <string name="img_open_tweet_video">Abrir el vídeo del tweet</string>
     <string name="img_dismiss_preview">Descartar la vista previa</string>
@@ -1545,6 +1548,8 @@
     <string name="replace">Reemplazar</string>
     <string name="expand">Expandir</string>
     <string name="collapse">Contraer</string>
+    <string name="state_expanded">Expandido</string>
+    <string name="state_collapsed">Contraído</string>
     <string name="sort_ascending">Ascendente</string>
     <string name="sort_descending">Descendente</string>
 

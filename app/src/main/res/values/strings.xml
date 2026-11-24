@@ -312,6 +312,7 @@
     <string name="settings_raw_log_desc">Show every line sent and received in a Raw buffer per network. Passwords are hidden. For debugging.</string>
     <string name="chat_show_less">Show less</string>
     <string name="chat_not_delivered">Not delivered</string>
+    <string name="chat_sending">Sending</string>
     <string name="chat_status_read">Read</string>
     <string name="vm_multiline_rejected">The server rejected the message (%1$s): %2$s</string>
     <string name="network_edit_cap_also">also requests %1$s</string>
@@ -533,6 +534,7 @@
     <string name="chat_copy_messages">Copy messages…</string>
     <string name="chat_copy_messages_desc">Select multiple messages to copy</string>
     <string name="chat_message_actions">Message actions</string>
+    <string name="chat_open_link">Open %1$s</string>
 
     <!-- IRCop tools -->
     <string name="ircop_kline">K-line</string>
@@ -979,6 +981,7 @@
     <string name="img_youtube_thumb">YouTube thumbnail</string>
     <string name="img_twitter_video_thumb">Twitter/X video thumbnail</string>
     <string name="img_preview">Image preview</string>
+    <string name="img_preview_named">Image preview, %1$s</string>
     <string name="img_play_video">Play video</string>
     <string name="img_open_tweet_video">Open tweet video</string>
     <string name="img_dismiss_preview">Dismiss preview</string>
@@ -1549,6 +1552,8 @@
     <string name="replace">Replace</string>
     <string name="expand">Expand</string>
     <string name="collapse">Collapse</string>
+    <string name="state_expanded">Expanded</string>
+    <string name="state_collapsed">Collapsed</string>
     <string name="sort_ascending">Ascending</string>
     <string name="sort_descending">Descending</string>
 

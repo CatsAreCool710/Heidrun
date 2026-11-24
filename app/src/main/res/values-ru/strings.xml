@@ -310,6 +310,7 @@
     <string name="settings_raw_log_desc">Показывать каждую отправленную и полученную строку в буфере Raw для каждой сети. Пароли скрываются. Для отладки.</string>
     <string name="chat_show_less">Показать меньше</string>
     <string name="chat_not_delivered">Не доставлено</string>
+    <string name="chat_sending">Отправка</string>
     <string name="chat_status_read">Прочитано</string>
     <string name="vm_multiline_rejected">Сервер отклонил сообщение (%1$s): %2$s</string>
     <string name="network_edit_cap_also">также запрашивает %1$s</string>
@@ -531,6 +532,7 @@
     <string name="chat_copy_messages">Копировать сообщения…</string>
     <string name="chat_copy_messages_desc">Выберите несколько сообщений для копирования</string>
     <string name="chat_message_actions">Действия с сообщением</string>
+    <string name="chat_open_link">Открыть %1$s</string>
 
     <!-- IRCop tools -->
     <string name="ircop_kline">K-line</string>
@@ -978,6 +980,7 @@
     <string name="img_youtube_thumb">Превью YouTube</string>
     <string name="img_twitter_video_thumb">Превью видео Twitter/X</string>
     <string name="img_preview">Превью изображения</string>
+    <string name="img_preview_named">Предпросмотр изображения, %1$s</string>
     <string name="img_play_video">Воспроизвести видео</string>
     <string name="img_open_tweet_video">Открыть видео из твита</string>
     <string name="img_dismiss_preview">Скрыть превью</string>
@@ -1545,6 +1548,8 @@
     <string name="replace">Заменить</string>
     <string name="expand">Развернуть</string>
     <string name="collapse">Свернуть</string>
+    <string name="state_expanded">Развёрнуто</string>
+    <string name="state_collapsed">Свёрнуто</string>
     <string name="sort_ascending">По возрастанию</string>
     <string name="sort_descending">По убыванию</string>
 

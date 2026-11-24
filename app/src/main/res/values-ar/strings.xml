@@ -310,6 +310,7 @@
     <string name="settings_raw_log_desc">إظهار كل سطر مُرسل ومستلم في مخزن Raw لكل شبكة. تُخفى كلمات المرور. لأغراض تصحيح الأخطاء.</string>
     <string name="chat_show_less">إظهار أقل</string>
     <string name="chat_not_delivered">لم يُسلَّم</string>
+    <string name="chat_sending">جارٍ الإرسال</string>
     <string name="chat_status_read">قُرئت</string>
     <string name="vm_multiline_rejected">رفض الخادم الرسالة (%1$s): %2$s</string>
     <string name="network_edit_cap_also">ويطلب أيضًا %1$s</string>
@@ -531,6 +532,7 @@
     <string name="chat_copy_messages">نسخ الرسائل…</string>
     <string name="chat_copy_messages_desc">حدّد عدة رسائل لنسخها</string>
     <string name="chat_message_actions">إجراءات الرسالة</string>
+    <string name="chat_open_link">فتح %1$s</string>
 
     <!-- IRCop tools -->
     <string name="ircop_kline">K-line</string>
@@ -978,6 +980,7 @@
     <string name="img_youtube_thumb">صورة مصغّرة من YouTube</string>
     <string name="img_twitter_video_thumb">صورة مصغّرة لفيديو Twitter/X</string>
     <string name="img_preview">معاينة الصورة</string>
+    <string name="img_preview_named">معاينة صورة، %1$s</string>
     <string name="img_play_video">تشغيل الفيديو</string>
     <string name="img_open_tweet_video">فتح فيديو التغريدة</string>
     <string name="img_dismiss_preview">إخفاء المعاينة</string>
@@ -1545,6 +1548,8 @@
     <string name="replace">استبدال</string>
     <string name="expand">توسيع</string>
     <string name="collapse">طيّ</string>
+    <string name="state_expanded">موسّع</string>
+    <string name="state_collapsed">مطويّ</string>
     <string name="sort_ascending">تصاعدي</string>
     <string name="sort_descending">تنازلي</string>
 

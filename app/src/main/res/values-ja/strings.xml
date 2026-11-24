@@ -310,6 +310,7 @@
     <string name="settings_raw_log_desc">送受信したすべての行をネットワークごとの Raw バッファに表示します。パスワードは隠されます。デバッグ用です。</string>
     <string name="chat_show_less">折りたたむ</string>
     <string name="chat_not_delivered">未配信</string>
+    <string name="chat_sending">送信中</string>
     <string name="chat_status_read">既読</string>
     <string name="vm_multiline_rejected">サーバーがメッセージを拒否しました (%1$s): %2$s</string>
     <string name="network_edit_cap_also">%1$s も要求します</string>
@@ -531,6 +532,7 @@
     <string name="chat_copy_messages">メッセージをコピー…</string>
     <string name="chat_copy_messages_desc">コピーするメッセージを複数選択してください</string>
     <string name="chat_message_actions">メッセージの操作</string>
+    <string name="chat_open_link">%1$s を開く</string>
 
     <!-- IRCop tools -->
     <string name="ircop_kline">K-line</string>
@@ -978,6 +980,7 @@
     <string name="img_youtube_thumb">YouTube のサムネイル</string>
     <string name="img_twitter_video_thumb">Twitter/X の動画サムネイル</string>
     <string name="img_preview">画像プレビュー</string>
+    <string name="img_preview_named">画像プレビュー、%1$s</string>
     <string name="img_play_video">動画を再生</string>
     <string name="img_open_tweet_video">ツイートの動画を開く</string>
     <string name="img_dismiss_preview">プレビューを閉じる</string>
@@ -1545,6 +1548,8 @@
     <string name="replace">置き換え</string>
     <string name="expand">展開</string>
     <string name="collapse">折りたたむ</string>
+    <string name="state_expanded">展開済み</string>
+    <string name="state_collapsed">折りたたみ済み</string>
     <string name="sort_ascending">昇順</string>
     <string name="sort_descending">降順</string>
 

@@ -265,7 +265,7 @@ fun IntroTourOverlay(
                             )
                             IconButton(
                                 onClick = onSkip,
-                                modifier = Modifier.size(32.dp).focusHighlight(CircleShape),
+                                modifier = Modifier.focusHighlight(CircleShape),
                             ) {
                                 Icon(
                                     Icons.Default.Close,
@@ -298,7 +298,7 @@ fun IntroTourOverlay(
                             if (onBack != null) {
                                 IconButton(
                                     onClick = onBack,
-                                    modifier = Modifier.size(36.dp).focusHighlight(CircleShape),
+                                    modifier = Modifier.focusHighlight(CircleShape),
                                 ) {
                                     Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back), modifier = Modifier.size(18.dp))
                                 }
@@ -331,7 +331,6 @@ fun IntroTourOverlay(
                                 IconButton(
                                     onClick = onNext,
                                     modifier = Modifier
-                                        .size(36.dp)
                                         .tvInitialFocus()
                                         .focusHighlight(CircleShape),
                                 ) {

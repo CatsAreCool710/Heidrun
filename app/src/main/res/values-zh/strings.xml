@@ -310,6 +310,7 @@
     <string name="settings_raw_log_desc">在每个网络的 Raw 缓冲区中显示收发的每一行。密码会被隐藏。用于调试。</string>
     <string name="chat_show_less">收起</string>
     <string name="chat_not_delivered">未送达</string>
+    <string name="chat_sending">正在发送</string>
     <string name="chat_status_read">已读</string>
     <string name="vm_multiline_rejected">服务器拒绝了该消息（%1$s）：%2$s</string>
     <string name="network_edit_cap_also">同时请求 %1$s</string>
@@ -531,6 +532,7 @@
     <string name="chat_copy_messages">复制消息…</string>
     <string name="chat_copy_messages_desc">选择多条消息以复制</string>
     <string name="chat_message_actions">消息操作</string>
+    <string name="chat_open_link">打开 %1$s</string>
 
     <!-- IRCop tools -->
     <string name="ircop_kline">K-line</string>
@@ -978,6 +980,7 @@
     <string name="img_youtube_thumb">YouTube 缩略图</string>
     <string name="img_twitter_video_thumb">Twitter/X 视频缩略图</string>
     <string name="img_preview">图片预览</string>
+    <string name="img_preview_named">图片预览，%1$s</string>
     <string name="img_play_video">播放视频</string>
     <string name="img_open_tweet_video">打开推文视频</string>
     <string name="img_dismiss_preview">关闭预览</string>
@@ -1545,6 +1548,8 @@
     <string name="replace">替换</string>
     <string name="expand">展开</string>
     <string name="collapse">收起</string>
+    <string name="state_expanded">已展开</string>
+    <string name="state_collapsed">已折叠</string>
     <string name="sort_ascending">升序</string>
     <string name="sort_descending">降序</string>
 

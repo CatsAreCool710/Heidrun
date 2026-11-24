@@ -310,6 +310,7 @@
     <string name="settings_raw_log_desc">네트워크마다 Raw 버퍼에 주고받은 모든 줄을 표시합니다. 비밀번호는 가려집니다. 디버깅용입니다.</string>
     <string name="chat_show_less">간략히 보기</string>
     <string name="chat_not_delivered">전달되지 않음</string>
+    <string name="chat_sending">보내는 중</string>
     <string name="chat_status_read">읽음</string>
     <string name="vm_multiline_rejected">서버가 메시지를 거부했습니다 (%1$s): %2$s</string>
     <string name="network_edit_cap_also">%1$s도 함께 요청함</string>
@@ -531,6 +532,7 @@
     <string name="chat_copy_messages">메시지 복사…</string>
     <string name="chat_copy_messages_desc">복사할 메시지를 여러 개 선택하세요</string>
     <string name="chat_message_actions">메시지 작업</string>
+    <string name="chat_open_link">%1$s 열기</string>
 
     <!-- IRCop tools -->
     <string name="ircop_kline">K-line</string>
@@ -978,6 +980,7 @@
     <string name="img_youtube_thumb">YouTube 썸네일</string>
     <string name="img_twitter_video_thumb">Twitter/X 동영상 썸네일</string>
     <string name="img_preview">이미지 미리보기</string>
+    <string name="img_preview_named">이미지 미리보기, %1$s</string>
     <string name="img_play_video">동영상 재생</string>
     <string name="img_open_tweet_video">트윗 동영상 열기</string>
     <string name="img_dismiss_preview">미리보기 닫기</string>
@@ -1545,6 +1548,8 @@
     <string name="replace">교체</string>
     <string name="expand">펼치기</string>
     <string name="collapse">접기</string>
+    <string name="state_expanded">펼쳐짐</string>
+    <string name="state_collapsed">접힘</string>
     <string name="sort_ascending">오름차순</string>
     <string name="sort_descending">내림차순</string>
 

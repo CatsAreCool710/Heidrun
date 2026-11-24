@@ -19,6 +19,17 @@
     <string name="save">حفظ</string>
     <string name="delete">حذف</string>
     <string name="close">إغلاق</string>
+    <string name="card_face_down">ورقة مقلوبة</string>
+    <string name="card_empty">فارغ</string>
+    <string name="card_of">%1$s %2$s</string>
+    <string name="card_ace">آص</string>
+    <string name="card_king">ملك</string>
+    <string name="card_queen">ملكة</string>
+    <string name="card_jack">ولد</string>
+    <string name="card_spades">البستوني</string>
+    <string name="card_hearts">الكبة</string>
+    <string name="card_diamonds">الديناري</string>
+    <string name="card_clubs">السباتي</string>
     <string name="done">تم</string>
     <string name="next">التالي</string>
     <string name="skip">تخطي</string>
@@ -562,6 +573,10 @@
 
     <!-- About screen -->
     <string name="about_title">حول</string>
+    <string name="about_free_app_by">تطبيق مجاني (وبلا إعلانات) من</string>
+    <string name="about_credits_development">التطوير</string>
+    <string name="about_credits_translations">الترجمات</string>
+    <string name="about_credits_thanks">شكر خاص</string>
     <string name="about_open_website">فتح الموقع</string>
 
     <!-- DCC mode options -->

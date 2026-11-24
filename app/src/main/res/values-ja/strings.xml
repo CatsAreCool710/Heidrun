@@ -19,6 +19,17 @@
     <string name="save">保存</string>
     <string name="delete">削除</string>
     <string name="close">閉じる</string>
+    <string name="card_face_down">裏向きのカード</string>
+    <string name="card_empty">空き</string>
+    <string name="card_of">%2$sの%1$s</string>
+    <string name="card_ace">エース</string>
+    <string name="card_king">キング</string>
+    <string name="card_queen">クイーン</string>
+    <string name="card_jack">ジャック</string>
+    <string name="card_spades">スペード</string>
+    <string name="card_hearts">ハート</string>
+    <string name="card_diamonds">ダイヤ</string>
+    <string name="card_clubs">クラブ</string>
     <string name="done">完了</string>
     <string name="next">次へ</string>
     <string name="skip">スキップ</string>
@@ -562,6 +573,10 @@
 
     <!-- About screen -->
     <string name="about_title">このアプリについて</string>
+    <string name="about_free_app_by">無料（広告なし）のアプリ 作成：</string>
+    <string name="about_credits_development">開発</string>
+    <string name="about_credits_translations">翻訳</string>
+    <string name="about_credits_thanks">スペシャルサンクス</string>
     <string name="about_open_website">ウェブサイトを開く</string>
 
     <!-- DCC mode options -->

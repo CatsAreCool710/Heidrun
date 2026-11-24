@@ -19,6 +19,17 @@
     <string name="save">Opslaan</string>
     <string name="delete">Verwijderen</string>
     <string name="close">Sluiten</string>
+    <string name="card_face_down">Omgekeerde kaart</string>
+    <string name="card_empty">Leeg</string>
+    <string name="card_of">%2$s %1$s</string>
+    <string name="card_ace">Aas</string>
+    <string name="card_king">Heer</string>
+    <string name="card_queen">Vrouw</string>
+    <string name="card_jack">Boer</string>
+    <string name="card_spades">schoppen</string>
+    <string name="card_hearts">harten</string>
+    <string name="card_diamonds">ruiten</string>
+    <string name="card_clubs">klaveren</string>
     <string name="done">Klaar</string>
     <string name="next">Volgende</string>
     <string name="skip">Overslaan</string>
@@ -562,6 +573,10 @@
 
     <!-- About screen -->
     <string name="about_title">Over</string>
+    <string name="about_free_app_by">Een gratis (en reclamevrije) app van</string>
+    <string name="about_credits_development">Ontwikkeling</string>
+    <string name="about_credits_translations">Vertalingen</string>
+    <string name="about_credits_thanks">Speciale dank</string>
     <string name="about_open_website">Website openen</string>
 
     <!-- DCC mode options -->

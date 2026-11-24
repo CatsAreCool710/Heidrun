@@ -19,6 +19,17 @@
     <string name="save">Сохранить</string>
     <string name="delete">Удалить</string>
     <string name="close">Закрыть</string>
+    <string name="card_face_down">Карта рубашкой вверх</string>
+    <string name="card_empty">Пусто</string>
+    <string name="card_of">%1$s %2$s</string>
+    <string name="card_ace">Туз</string>
+    <string name="card_king">Король</string>
+    <string name="card_queen">Дама</string>
+    <string name="card_jack">Валет</string>
+    <string name="card_spades">пик</string>
+    <string name="card_hearts">червей</string>
+    <string name="card_diamonds">бубен</string>
+    <string name="card_clubs">треф</string>
     <string name="done">Готово</string>
     <string name="next">Далее</string>
     <string name="skip">Пропустить</string>
@@ -562,6 +573,10 @@
 
     <!-- About screen -->
     <string name="about_title">О программе</string>
+    <string name="about_free_app_by">Бесплатное (и без рекламы) приложение от</string>
+    <string name="about_credits_development">Разработка</string>
+    <string name="about_credits_translations">Переводы</string>
+    <string name="about_credits_thanks">Особая благодарность</string>
     <string name="about_open_website">Открыть сайт</string>
 
     <!-- DCC mode options -->

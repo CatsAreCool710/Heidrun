@@ -42,6 +42,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -51,6 +54,7 @@ import androidx.compose.ui.window.DialogWindowProvider
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import com.boxlabs.hexdroid.R
 import com.boxlabs.hexdroid.script.ScriptView
 import com.boxlabs.hexdroid.ui.focusHighlight
 import com.boxlabs.hexdroid.ui.tvInitialFocus
@@ -132,12 +136,15 @@ fun ScriptViewHost(
                             .focusHighlight(RoundedCornerShape(14.dp)),
                     ) {
                         Box(contentAlignment = Alignment.Center) {
+                            val closeLabel = stringResource(R.string.close)
                             Text(
                                 "✕",
                                 color = Color.White,
                                 fontWeight = FontWeight.Medium,
                                 fontSize = 16.sp,
-                                modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+                                // Named, not read as a multiplication sign.
+                                modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp)
+                                    .clearAndSetSemantics { contentDescription = closeLabel },
                             )
                         }
                     }

@@ -19,6 +19,17 @@
     <string name="save">Save</string>
     <string name="delete">Delete</string>
     <string name="close">Close</string>
+    <string name="card_face_down">Face-down card</string>
+    <string name="card_empty">Empty</string>
+    <string name="card_of">%1$s of %2$s</string>
+    <string name="card_ace">Ace</string>
+    <string name="card_king">King</string>
+    <string name="card_queen">Queen</string>
+    <string name="card_jack">Jack</string>
+    <string name="card_spades">spades</string>
+    <string name="card_hearts">hearts</string>
+    <string name="card_diamonds">diamonds</string>
+    <string name="card_clubs">clubs</string>
     <string name="done">Done</string>
     <string name="next">Next</string>
     <string name="skip">Skip</string>
@@ -563,6 +574,10 @@
 
     <!-- About screen -->
     <string name="about_title">About</string>
+    <string name="about_free_app_by">A free (and ad-free) app by</string>
+    <string name="about_credits_development">Development</string>
+    <string name="about_credits_translations">Translations</string>
+    <string name="about_credits_thanks">Special thanks</string>
     <string name="about_open_website">Open Website</string>
 
     <!-- DCC mode options -->

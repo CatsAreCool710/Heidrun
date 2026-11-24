@@ -19,6 +19,17 @@
     <string name="save">保存</string>
     <string name="delete">删除</string>
     <string name="close">关闭</string>
+    <string name="card_face_down">背面朝上的牌</string>
+    <string name="card_empty">空</string>
+    <string name="card_of">%2$s%1$s</string>
+    <string name="card_ace">A</string>
+    <string name="card_king">K</string>
+    <string name="card_queen">Q</string>
+    <string name="card_jack">J</string>
+    <string name="card_spades">黑桃</string>
+    <string name="card_hearts">红心</string>
+    <string name="card_diamonds">方块</string>
+    <string name="card_clubs">梅花</string>
     <string name="done">完成</string>
     <string name="next">下一步</string>
     <string name="skip">跳过</string>
@@ -562,6 +573,10 @@
 
     <!-- About screen -->
     <string name="about_title">关于</string>
+    <string name="about_free_app_by">免费（且无广告）应用，作者：</string>
+    <string name="about_credits_development">开发</string>
+    <string name="about_credits_translations">翻译</string>
+    <string name="about_credits_thanks">特别感谢</string>
     <string name="about_open_website">打开网站</string>
 
     <!-- DCC mode options -->

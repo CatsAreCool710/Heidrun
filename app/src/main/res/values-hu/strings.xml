@@ -19,6 +19,17 @@
     <string name="save">Mentés</string>
     <string name="delete">Törlés</string>
     <string name="close">Bezár</string>
+    <string name="card_face_down">Lefordított lap</string>
+    <string name="card_empty">Üres</string>
+    <string name="card_of">%2$s %1$s</string>
+    <string name="card_ace">Ász</string>
+    <string name="card_king">Király</string>
+    <string name="card_queen">Dáma</string>
+    <string name="card_jack">Bubi</string>
+    <string name="card_spades">pikk</string>
+    <string name="card_hearts">kőr</string>
+    <string name="card_diamonds">káró</string>
+    <string name="card_clubs">treff</string>
     <string name="done">Kész</string>
     <string name="next">Következő</string>
     <string name="skip">Kihagy</string>
@@ -562,6 +573,10 @@
 
     <!-- About screen -->
     <string name="about_title">Névjegy</string>
+    <string name="about_free_app_by">Ingyenes (és reklámmentes) alkalmazás, készítette:</string>
+    <string name="about_credits_development">Fejlesztés</string>
+    <string name="about_credits_translations">Fordítások</string>
+    <string name="about_credits_thanks">Külön köszönet</string>
     <string name="about_open_website">Weblap Megnyitás</string>
 
     <!-- DCC mode options -->

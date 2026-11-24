@@ -97,6 +97,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -137,23 +138,23 @@ private const val WEBSITE_LABEL = "hexdroid.org"
  *  CONTRIBUTORS
  */
 private data class Credit(val name: String, val detail: String? = null, val url: String? = null)
-private data class CreditGroup(val title: String, val members: List<Credit>)
+private data class CreditGroup(@androidx.annotation.StringRes val title: Int, val members: List<Credit>)
 
 private val CREDITS: List<CreditGroup> = listOf(
     CreditGroup(
-        "Development",
+        R.string.about_credits_development,
         listOf(
             Credit("eck", "Lead", "https://github.com/boxlabss"),
         ),
     ),
     CreditGroup(
-        "Translations",
+        R.string.about_credits_translations,
         listOf(
             Credit("cyberdyne-sys", "Hungarian", "https://github.com/cyberdyne-sys"),
         ),
     ),
     CreditGroup(
-        "Special thanks",
+        R.string.about_credits_thanks,
         listOf(
             //Credit("name", "something", "url")
         ),
@@ -179,7 +180,9 @@ fun AboutScreen(
                 title = { Text(stringResource(R.string.about_title), modifier = Modifier.semantics { heading() }) },
                 navigationIcon = { IconButton(onClick = onBack, modifier = Modifier.tvInitialFocus().focusHighlight()) { SymbolIcon("←", stringResource(R.string.back)) } },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = SITE_BG
+                    containerColor = SITE_BG,
+                    titleContentColor = Color.White,
+                    navigationIconContentColor = Color.White,
                 )
             )
         }
@@ -246,9 +249,9 @@ private fun BoxlabsSignature() {
         modifier = Modifier.fillMaxWidth()
     ) {
         Text(
-            "A free (and ad-free) app by",
+            stringResource(R.string.about_free_app_by),
             style = MaterialTheme.typography.labelMedium,
-            color = Color.White.copy(alpha = 0.4f),
+            color = Color.White.copy(alpha = 0.7f),
         )
         FlaskHero(
             modifier = Modifier
@@ -308,7 +311,7 @@ private fun AboutContent(ctx: Context, website: String, sourceUrl: String, onDeb
         Text(
             SUPPORT_CHANNEL_LABEL,
             style = MaterialTheme.typography.labelMedium,
-            color = Color.White.copy(alpha = 0.45f),
+            color = Color.White.copy(alpha = 0.7f),
         )
         HorizontalDivider(color = Color.White.copy(alpha = 0.06f))
         LinkRow(
@@ -340,7 +343,7 @@ private fun AboutContent(ctx: Context, website: String, sourceUrl: String, onDeb
     Text(
         stringResource(R.string.about_footer_stack),
         style = MaterialTheme.typography.bodySmall,
-        color = Color.White.copy(alpha = 0.45f),
+        color = Color.White.copy(alpha = 0.7f),
         textAlign = TextAlign.Center,
     )
     Row(
@@ -350,9 +353,9 @@ private fun AboutContent(ctx: Context, website: String, sourceUrl: String, onDeb
         Text(
             "GPLv3",
             style = MaterialTheme.typography.bodySmall,
-            color = Color.White.copy(alpha = 0.45f),
+            color = Color.White.copy(alpha = 0.7f),
         )
-        Text("·", style = MaterialTheme.typography.bodySmall, color = Color.White.copy(alpha = 0.3f))
+        Text("·", style = MaterialTheme.typography.bodySmall, color = Color.White.copy(alpha = 0.3f), modifier = Modifier.clearAndSetSemantics {})
         Text(
             "GitHub",
             style = MaterialTheme.typography.bodySmall,
@@ -360,7 +363,7 @@ private fun AboutContent(ctx: Context, website: String, sourceUrl: String, onDeb
             color = accent.copy(alpha = 0.85f),
             modifier = Modifier.focusHighlight().clickable { openUrl(ctx, sourceUrl) }
         )
-        Text("·", style = MaterialTheme.typography.bodySmall, color = Color.White.copy(alpha = 0.3f))
+        Text("·", style = MaterialTheme.typography.bodySmall, color = Color.White.copy(alpha = 0.3f), modifier = Modifier.clearAndSetSemantics {})
         Text(
             WEBSITE_LABEL,
             style = MaterialTheme.typography.bodySmall,
@@ -420,7 +423,7 @@ private fun AboutCard(
                     fontWeight = FontWeight.SemiBold,
                     letterSpacing = 1.sp,
                     color = Color.White.copy(alpha = 0.62f),
-                    modifier = Modifier.padding(start = 8.dp)
+                    modifier = Modifier.padding(start = 8.dp).semantics { heading() }
                 )
             }
             content()
@@ -506,7 +509,7 @@ private fun CreditsCard(ctx: Context, accent: Color, repoUrl: String) {
         groups.forEach { group ->
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
-                    group.title,
+                    stringResource(group.title),
                     style = MaterialTheme.typography.labelSmall,
                     fontWeight = FontWeight.SemiBold,
                     color = Color.White.copy(alpha = 0.5f)

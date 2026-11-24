@@ -225,6 +225,7 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.onClick
@@ -2292,7 +2293,11 @@ fun ChatScreen(
                                                 }
                                             }
                                         )
-                                    } else Modifier
+                                    } else Modifier.semantics(mergeDescendants = true) {
+                                        // Read as a disabled button, not only shown faded.
+                                        role = Role.Button
+                                        disabled()
+                                    }
                                 )
                                 .padding(4.dp),
                             contentAlignment = Alignment.Center
@@ -5675,7 +5680,8 @@ fun ChatScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .focusHighlight(RoundedCornerShape(8.dp))
-                            .let { if (enabled) it.clickable(onClick = onClick) else it }
+                            // Disabled rows say so, rather than only looking faded.
+                            .clickable(enabled = enabled, onClick = onClick)
                             .padding(horizontal = 16.dp, vertical = 12.dp)
                             .alpha(if (enabled) 1f else 0.38f),
                         verticalAlignment = Alignment.CenterVertically,

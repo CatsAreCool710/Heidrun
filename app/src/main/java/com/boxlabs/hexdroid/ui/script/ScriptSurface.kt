@@ -56,7 +56,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
@@ -71,6 +74,7 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.Layout
+import com.boxlabs.hexdroid.R
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import com.boxlabs.hexdroid.script.ScriptView
@@ -263,6 +267,9 @@ private fun Render(v: ScriptView, onAction: (String, List<String>) -> Unit, modi
                 .graphicsLayer { scaleX = cardScale; scaleY = cardScale; rotationZ = cardShake }
                 .then(m)
             if (v.props.elevationDp > 0) cm = cm.shadow((v.props.elevationDp * s).dp, cardShape)
+            // One name for the card, not its rank and suit symbols read one by one.
+            val cardSpoken = cardDescription(v.back, blank, v.face)
+            cm = cm.clearAndSetSemantics { contentDescription = cardSpoken }
             Surface(
                 cm,
                 shape = cardShape,
@@ -425,4 +432,26 @@ private fun String?.toColor(): Color? {
         val v = s.toLong(16)
         when (s.length) { 6 -> Color(0xFF000000 or v); 8 -> Color(v); else -> null }
     } catch (_: Throwable) { null }
+}
+
+/** A card as words: "Ace of spades", "Face-down card" or "Empty". */
+@Composable
+private fun cardDescription(back: Boolean, blank: Boolean, face: String): String {
+    if (back) return stringResource(R.string.card_face_down)
+    if (blank) return stringResource(R.string.card_empty)
+    val rank = when (cardRank(face).uppercase()) {
+        "A" -> stringResource(R.string.card_ace)
+        "K" -> stringResource(R.string.card_king)
+        "Q" -> stringResource(R.string.card_queen)
+        "J" -> stringResource(R.string.card_jack)
+        else -> cardRank(face)
+    }
+    val suit = when (cardSuit(face)) {
+        "♠" -> stringResource(R.string.card_spades)
+        "♥" -> stringResource(R.string.card_hearts)
+        "♦" -> stringResource(R.string.card_diamonds)
+        "♣" -> stringResource(R.string.card_clubs)
+        else -> return rank
+    }
+    return stringResource(R.string.card_of, rank, suit)
 }

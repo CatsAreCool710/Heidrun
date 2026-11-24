@@ -19,6 +19,17 @@
     <string name="save">Kaydet</string>
     <string name="delete">Sil</string>
     <string name="close">Kapat</string>
+    <string name="card_face_down">Kapalı kart</string>
+    <string name="card_empty">Boş</string>
+    <string name="card_of">%2$s %1$s</string>
+    <string name="card_ace">As</string>
+    <string name="card_king">Papaz</string>
+    <string name="card_queen">Kız</string>
+    <string name="card_jack">Vale</string>
+    <string name="card_spades">maça</string>
+    <string name="card_hearts">kupa</string>
+    <string name="card_diamonds">karo</string>
+    <string name="card_clubs">sinek</string>
     <string name="done">Tamam</string>
     <string name="next">İleri</string>
     <string name="skip">Atla</string>
@@ -562,6 +573,10 @@
 
     <!-- About screen -->
     <string name="about_title">Hakkında</string>
+    <string name="about_free_app_by">Ücretsiz (ve reklamsız) bir uygulama:</string>
+    <string name="about_credits_development">Geliştirme</string>
+    <string name="about_credits_translations">Çeviriler</string>
+    <string name="about_credits_thanks">Özel teşekkürler</string>
     <string name="about_open_website">Web sitesini aç</string>
 
     <!-- DCC mode options -->

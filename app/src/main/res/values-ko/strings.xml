@@ -19,6 +19,17 @@
     <string name="save">저장</string>
     <string name="delete">삭제</string>
     <string name="close">닫기</string>
+    <string name="card_face_down">뒤집힌 카드</string>
+    <string name="card_empty">비어 있음</string>
+    <string name="card_of">%2$s %1$s</string>
+    <string name="card_ace">에이스</string>
+    <string name="card_king">킹</string>
+    <string name="card_queen">퀸</string>
+    <string name="card_jack">잭</string>
+    <string name="card_spades">스페이드</string>
+    <string name="card_hearts">하트</string>
+    <string name="card_diamonds">다이아몬드</string>
+    <string name="card_clubs">클럽</string>
     <string name="done">완료</string>
     <string name="next">다음</string>
     <string name="skip">건너뛰기</string>
@@ -562,6 +573,10 @@
 
     <!-- About screen -->
     <string name="about_title">정보</string>
+    <string name="about_free_app_by">무료(광고 없는) 앱 제작:</string>
+    <string name="about_credits_development">개발</string>
+    <string name="about_credits_translations">번역</string>
+    <string name="about_credits_thanks">특별히 감사한 분들</string>
     <string name="about_open_website">웹사이트 열기</string>
 
     <!-- DCC mode options -->

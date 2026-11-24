@@ -19,6 +19,17 @@
     <string name="save">Enregistrer</string>
     <string name="delete">Supprimer</string>
     <string name="close">Fermer</string>
+    <string name="card_face_down">Carte face cachée</string>
+    <string name="card_empty">Vide</string>
+    <string name="card_of">%1$s de %2$s</string>
+    <string name="card_ace">As</string>
+    <string name="card_king">Roi</string>
+    <string name="card_queen">Dame</string>
+    <string name="card_jack">Valet</string>
+    <string name="card_spades">pique</string>
+    <string name="card_hearts">cœur</string>
+    <string name="card_diamonds">carreau</string>
+    <string name="card_clubs">trèfle</string>
     <string name="done">Terminé</string>
     <string name="next">Suivant</string>
     <string name="skip">Passer</string>
@@ -562,6 +573,10 @@
 
     <!-- About screen -->
     <string name="about_title">À propos</string>
+    <string name="about_free_app_by">Une appli gratuite (et sans pub) de</string>
+    <string name="about_credits_development">Développement</string>
+    <string name="about_credits_translations">Traductions</string>
+    <string name="about_credits_thanks">Remerciements</string>
     <string name="about_open_website">Ouvrir le site web</string>
 
     <!-- DCC mode options -->

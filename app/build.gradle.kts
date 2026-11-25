@@ -6,7 +6,7 @@ android {
     namespace = "com.boxlabs.hexdroid"
     compileSdk = 37
     defaultConfig {
-        applicationId = "com.boxlabs.hexdroid"
+        applicationId = "fail.terrible.dev.heydrun"
         minSdk = 26
         targetSdk = 37
         versionCode = 37

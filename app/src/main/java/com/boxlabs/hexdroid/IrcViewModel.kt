@@ -3675,7 +3675,7 @@ fun startAddNetwork() {
         val timeFmt = DateTimeFormatter.ofPattern("HH:mm:ss")
         fun clock(ms: Long) = Instant.ofEpochMilli(ms).atZone(ZoneId.systemDefault()).format(timeFmt)
         val out = StringBuilder()
-        out.appendLine("HexDroid debug info")
+        out.appendLine("Heydrun debug info")
         out.appendLine("App: ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})")
         out.appendLine("Android: ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT}), ${Build.MANUFACTURER} ${Build.MODEL}")
         out.appendLine("Generated: ${Instant.now()}")

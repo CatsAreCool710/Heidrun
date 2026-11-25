@@ -1194,7 +1194,7 @@ class SettingsRepository(private val ctx: Context) {
         val appBackupVersion = 6  // this build's highest supported backup version
         if (minCompat > appBackupVersion) {
             throw IllegalArgumentException(
-                "This backup requires a newer version of HexDroid (backup minCompatVersion=$minCompat, app supports up to $appBackupVersion). Please update the app."
+                "This backup requires a newer version of Heydrun (backup minCompatVersion=$minCompat, app supports up to $appBackupVersion). Please update the app."
             )
         }
         // version > appBackupVersion but minCompat <= appBackupVersion:

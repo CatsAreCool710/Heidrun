@@ -163,7 +163,7 @@ internal object LinkTitleFetcher {
         if (!accepts(url)) return null
         val request = Request.Builder()
             .url(url)
-            .header("User-Agent", "Mozilla/5.0 (compatible; HexDroid IRC link preview)")
+            .header("User-Agent", "Mozilla/5.0 (compatible; Heydrun IRC link preview)")
             .header("Accept", "text/html,application/xhtml+xml;q=0.9")
             .header("Accept-Language", Locale.getDefault().toLanguageTag())
             .build()

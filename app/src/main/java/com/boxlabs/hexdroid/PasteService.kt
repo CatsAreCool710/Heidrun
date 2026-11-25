@@ -174,7 +174,7 @@ internal object PasteService {
             conn.connectTimeout = 15_000
             conn.readTimeout = 30_000
             conn.instanceFollowRedirects = false
-            conn.setRequestProperty("User-Agent", "HexDroid IRC")
+            conn.setRequestProperty("User-Agent", "Heydrun IRC")
             conn.setRequestProperty(
                 "Content-Type",
                 if (api) "application/json; charset=utf-8" else "text/plain; charset=utf-8",

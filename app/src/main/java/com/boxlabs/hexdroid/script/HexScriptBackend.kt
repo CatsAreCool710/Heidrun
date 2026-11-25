@@ -55,7 +55,7 @@ class HexScriptBackend : ScriptBackend {
         for (b in blocks) owners[b] = name
         // A handler for an event that is never raised would load cleanly and never run; say so.
         for (b in blocks) if (b.kind == HexBlock.Kind.EVENT && !b.name.startsWith("SIGNAL:") && b.name !in KNOWN_EVENTS) {
-            cb.log("[$name] warning: 'on ${b.name}' is not an event HexDroid raises, so this handler never runs")
+            cb.log("[$name] warning: 'on ${b.name}' is not an event Heydrun raises, so this handler never runs")
         }
         for (b in blocks) when (b.kind) {
             HexBlock.Kind.EVENT -> cb.registerEvent(b.name, b)              // engine uppercases the key

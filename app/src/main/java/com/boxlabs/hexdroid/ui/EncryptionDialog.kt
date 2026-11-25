@@ -522,7 +522,7 @@ private fun AgmControls(
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                 OutlinedButton(
-                    onClick = { copyToClipboard(ctx, "HexDroid encryption key", cur.keyB64) },
+                    onClick = { copyToClipboard(ctx, "Heydrun encryption key", cur.keyB64) },
                                modifier = Modifier.weight(1f).focusHighlight(RoundedCornerShape(50)),
                 ) { Text(stringResource(R.string.copy)) }
                 OutlinedButton(
@@ -665,7 +665,7 @@ private fun copyToClipboard(ctx: Context, label: String, text: String) {
 
 private fun shareAgmKey(ctx: Context, keyB64: String, fingerprint: String) {
     val body = buildString {
-        appendLine("HexDroid end-to-end encryption key")
+        appendLine("Heydrun end-to-end encryption key")
         appendLine()
         appendLine("Scheme: AES-256-GCM (+AGM)")
         appendLine("Safety number: $fingerprint")
@@ -676,7 +676,7 @@ private fun shareAgmKey(ctx: Context, keyB64: String, fingerprint: String) {
     val intent = Intent(Intent.ACTION_SEND).apply {
         type = "text/plain"
         putExtra(Intent.EXTRA_TEXT, body)
-        putExtra(Intent.EXTRA_SUBJECT, "HexDroid encryption key")
+        putExtra(Intent.EXTRA_SUBJECT, "Heydrun encryption key")
         addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
     }
     ctx.startActivity(Intent.createChooser(intent, "Share encryption key").apply {

@@ -171,7 +171,7 @@ fun AboutScreen(
     val ctx = LocalContext.current
     var showDebugInfo by remember { mutableStateOf(false) }
     val website = "https://hexdroid.org"
-    val sourceUrl = "https://github.com/boxlabss/HexDroid"
+    val sourceUrl = "https://github.com/CatsAreCool710/HexDroid"
     val scroll = rememberScrollState()
 
     Scaffold(

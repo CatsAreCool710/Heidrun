@@ -1,40 +1,41 @@
-# HexDroid
+# Heydrun
 
 <div align="center">
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 [![Android](https://img.shields.io/badge/Android-8.0%2B-green.svg)](https://developer.android.com)
-[![Kotlin](https://img.shields.io/badge/Kotlin-100%25-7F52FF.svg)](https://kotlinlang.org)
-[![GitHub release](https://img.shields.io/github/v/release/boxlabss/HexDroid)](https://github.com/boxlabss/HexDroid/releases)
-[![GitHub stars](https://img.shields.io/github/stars/boxlabss/HexDroid)](https://github.com/boxlabss/HexDroid/stargazers)
-[![Build](https://github.com/boxlabss/HexDroid/actions/workflows/build.yml/badge.svg)](https://github.com/boxlabss/HexDroid/actions)
-[![RB Status](https://shields.rbtlog.dev/simple/com.boxlabs.hexdroid)](https://shields.rbtlog.dev/com.boxlabs.hexdroid)
 
-**A fast, modern IRC client for Android.**
-
-[Google Play](https://play.google.com/store/apps/details?id=com.boxlabs.hexdroid) &nbsp;·&nbsp; [IzzyOnDroid](https://apt.izzysoft.de/packages/com.boxlabs.hexdroid) &nbsp;·&nbsp; [Direct Download](https://hexdroid.org/releases/hexdroid-latest.apk) &nbsp;·&nbsp; [Documentation](https://hexdroid.org/)
+**An accessible IRC client for Android, made for screen reader users.**
 
 </div>
 
 ---
 
-HexDroid is a free and open source IRC client for Android. It provides a clean, modern interface while supporting the features users expect from a desktop client — including IRCv3 capabilities, SASL authentication, TLS encryption, bouncer support, DCC file transfers, end-to-end encrypted chat, TOR, scripting support and an array of commands.
+Heydrun is a free and open source IRC client for Android, built to work well with TalkBack and other screen readers. It is based on [HexDroid](https://github.com/boxlabss/HexDroid) by boxlabs, and keeps all of HexDroid's features: IRCv3, SASL, TLS, bouncers, DCC file transfers, end-to-end encrypted chat, Tor, scripting and more.
 
 > **Requirements:** Android 8.0 (API 26) or higher &nbsp;·&nbsp; **License:** GPLv3
 
 ---
 
-## Screenshots
+## Accessibility
 
-<div align="center">
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="30%" alt="Chat screen" />
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="30%" alt="Networks screen" />
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="30%" alt="Settings" />
-</div>
+- New messages and connection alerts can be read aloud, without the same alert being spoken twice
+- Messages have screen reader actions: reply, react, copy, open each link, and more, without hunting for small buttons
+- Links in messages are real links, so they show up in TalkBack's Links menu
+- Every button, icon and symbol has a spoken name; unread counts, mentions, nick modes and away status are read in words
+- Screens and sheets announce their names, titles are headings, and connection status is announced as it changes
+- Lists say which item is selected, sections say whether they're expanded or collapsed, and disabled controls say so
+- After jumping to unread messages, a mention or a replied-to message, screen reader focus moves there too
+- Reordering networks with drag handles also works with Move up and Move down actions
+- Text fields have labels, the right keyboard (number pad for ports, URL keyboard for hosts) and Next/Done keys
+- Keyboard users can reach links, and Page Up and Page Down scroll long screens
+
+Found something that doesn't work with your screen reader? Please report it, along with the screen reader and Android version you use.
 
 ---
+
 ## Features
- 
+
 - Multiple network profiles, each with its own nick, SASL, TLS, autojoin, and encoding settings
 - Tor and SOCKS proxy support
 - Comprehensive IRCv3 support
@@ -51,128 +52,73 @@ HexDroid is a free and open source IRC client for Android. It provides a clean, 
 
 ---
 
-### Documentation
+## Works with HexDroid
 
-Information about what HexDroid does, including what is available for IRCv3 supported servers, with scripting and troubleshooting guides are available at [hexdroid.org](https://hexdroid.org)
+Heydrun speaks the same protocols as HexDroid, so you can chat with HexDroid users as normal:
 
-## Installation
+- **Encrypted chats** (`+AGE`, `+AGM`, `+OK`) work between Heydrun, HexDroid, and HexDroid's plugins for HexChat, irssi and WeeChat in [`aes-client-plugins`](aes-client-plugins). The protocols are documented in [`docs`](docs).
+- **Read receipts** work between Heydrun and HexDroid users.
+- **Backups** made by HexDroid can be restored in Heydrun.
 
-<table>
-<tr>
-<td align="center">
+Heydrun and HexDroid install as separate apps, so you can have both.
 
-**Google Play**
-
-[<img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" height="50" alt="Get it on Google Play">](https://play.google.com/store/apps/details?id=com.boxlabs.hexdroid)
-
-</td>
-<td align="center">
-
-**IzzyOnDroid**
-
-[<img src="https://gitlab.com/IzzyOnDroid/repo/-/raw/master/assets/IzzyOnDroidButtonGreyBorder_nofont.png" height="35" alt="Get it at IzzyOnDroid">](https://apt.izzysoft.de/packages/com.boxlabs.hexdroid)
-
-*Available via the [IzzyOnDroid F-Droid repo](https://apt.izzysoft.de/fdroid/).*
-
-</td>
-<td align="center">
-
-**Direct APK**
-
-[hexdroid-latest.apk](https://hexdroid.org/releases/hexdroid-latest.apk)
-
-</td>
-</tr>
-</table>
-
-**Build from source:**
-
-```bash
-git clone https://github.com/boxlabss/hexdroid.git
-cd hexdroid
-./gradlew assembleRelease
-```
 ---
+
+## Documentation
+
+HexDroid's guides at [hexdroid.org](https://hexdroid.org) cover Heydrun too: [getting started](https://hexdroid.org/getting-started), [commands](https://hexdroid.org/commands), [scripting](https://hexdroid.org/scripting), [encryption](https://hexdroid.org/encryption) and [troubleshooting](https://hexdroid.org/troubleshooting).
 
 ## Quick Start
 
-1. Tap **Networks** and the **+ button** to enter a server hostname and port (`6697` for TLS)
+1. Open **Networks** and choose **Add network** to enter a server hostname and port (`6697` for TLS)
 2. Set your nickname; optionally configure SASL credentials
-3. Save and tap **Connect**
-4. Use `/join #channel` or tap **Channel list** to browse
+3. Save and choose **Connect**
+4. Use `/join #channel` or open **Channel list** to browse
 
-**To encrypt a conversation:** open the channel or DM, tap the overflow menu (⋮) **Secure Chat**, generate a key, and share it with your contact. Import the same key on their device and confirm the safety numbers match. See the [encryption guide](https://hexdroid.org/encryption) for step-by-step instructions.
+---
+
+## Build from source
+
+```bash
+git clone https://github.com/CatsAreCool710/Heydrun.git
+cd Heydrun
+./gradlew assembleRelease
+```
+
+Building a signed release requires all four of `KEYSTORE_FILE`, `KEYSTORE_PASSWORD`, `KEY_ALIAS` and `KEY_PASSWORD`. Setting only some of them fails the build. Automated or scripted release builds should pass `-PrequireSigning=true`, which fails the build if nothing will sign the output.
 
 ---
 
 ## Privacy
 
-No ads, analytics, crash reporters, or third-party SDKs. The app communicates only with the IRC servers you configure. All data is stored locally and deleted with the app. End-to-end encryption keys never leave the device. See the full [privacy policy](https://hexdroid.org/privacy).
+No ads, analytics, crash reporters, or third-party SDKs. The app communicates only with the IRC servers you configure, and with web addresses you ask it to use, such as link previews and paste and upload services. All data is stored locally and deleted with the app. End-to-end encryption keys never leave the device.
 
 ---
 
 ## Changelog
 
-See [CHANGELOG.md](CHANGELOG.md) for the full version history.
-
----
-
-## Support
-
-| Where | Link |
-|---|---|
-| Email | android@boxlabs.co.uk |
-| IRC | [ircs://irc.afternet.org:6697/HexDroid](ircs://irc.afternet.org:6697/HexDroid) |
+See [CHANGELOG.md](CHANGELOG.md). It includes HexDroid's history, which Heydrun shares.
 
 ---
 
 ## Contributing
 
-Bug reports and pull requests are welcome. Please open an issue before submitting a PR for non-trivial changes.
-
-**Bug reports should include:**
+Bug reports and pull requests are welcome, especially from screen reader users. Bug reports should include:
 
 - Device model and Android version
-- HexDroid version (Settings → About)
+- Screen reader and its version, if you use one
+- Heydrun version (Settings → About)
 - Steps to reproduce
-- Relevant logcat output (Android Studio > Logcat, filter by `hexdroid`)
 
-**Developers:**
+Translations are in the string resources under `app/src/main/res/values-*/`.
 
-Plugins for E2E +AGM encryption are available for some desktop and a terminal client in `/aes-client-plugins`
-The docs for both +AGM and +AGE are in `/docs` and client authors wanting to interoperate with HexDroid's encryption should start there.
-
-Translations are managed in the string resources under `app/src/main/res/values-*/`. If your language is missing or incomplete, a PR updating the relevant `strings.xml` is very welcome.
+Fixes that aren't specific to Heydrun are offered back to HexDroid where they fit.
 
 ---
 
-## Reproducible Builds
+## Credits and license
 
-The Play Store and IzzyOnDroid releases are [reproducibly buildable](https://reproducible-builds.org/). The `RB Status` badge above links to the verification record.
-
-To verify locally:
-
-```bash
-# 1. Build from a clean checkout. No KEYSTORE_* variables set.
-./gradlew clean assembleRelease
-#    -> app/build/outputs/apk/release/app-release-unsigned.apk
-
-# 2. Fetch the published APK you want to check against.
-curl -LO https://hexdroid.org/releases/hexdroid-latest.apk
-
-# 3. Compare. apksigcopier's "compare" does this properly: it copies the signature across and diffs everything else.
-pip install apksigcopier
-apksigcopier compare hexdroid-latest.apk --unsigned \
-    app/build/outputs/apk/release/app-release-unsigned.apk
-```
-
-A clean run prints nothing and exits 0. For a byte-level look at any difference, `diffoscope` over the two APKs is the usual next step.
-
-Building a signed release requires all four of `KEYSTORE_FILE`, `KEYSTORE_PASSWORD`, `KEY_ALIAS` and `KEY_PASSWORD`. Setting only some of them fails the build. Automated or scripted release builds should pass `-PrequireSigning=true`, which fails the build if nothing will sign the output, so a misconfigured runner cannot quietly produce an unsigned APK.
-
----
-
-## License
+Heydrun is a fork of [HexDroid](https://github.com/boxlabss/HexDroid), © boxlabs and contributors. Thank you to them for the client this is built on.
 
 ```
 This program is free software: you can redistribute it and/or modify
@@ -182,11 +128,3 @@ the Free Software Foundation, either version 3 of the License, or
 ```
 
 Full license text in [LICENSE](LICENSE).
-
----
-
-<div align="center">
-
-*Built with [Kotlin](https://kotlinlang.org/) · [Jetpack Compose](https://developer.android.com/jetpack/compose) · [Material Design 3](https://m3.material.io/)*
-
-</div>

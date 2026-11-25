@@ -509,7 +509,7 @@ fun SettingsScreen(
     // Filename for the backup uses a timestamp so files don't collide
     val backupFileName = remember {
         val ts = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss"))
-        "hexdroid_backup_$ts.json"
+        "heydrun_backup_$ts.json"
     }
 
     // Logs in app storage can't be reached from outside the app, so Logging offers their size,
@@ -1838,7 +1838,7 @@ fun SettingsScreen(
                                 OutlinedButton(
                                     onClick = {
                                         val ts = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss"))
-                                        exportLogsLauncher.launchPicker(ctx, "hexdroid_logs_$ts.zip")
+                                        exportLogsLauncher.launchPicker(ctx, "heydrun_logs_$ts.zip")
                                     },
                                     modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
                                 ) { Text(stringResource(R.string.setting_logs_export)) }

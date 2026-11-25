@@ -1,1 +1,1 @@
-A lightweight, modern IRC client for Android
+An accessible IRC client for Android, made for screen reader users

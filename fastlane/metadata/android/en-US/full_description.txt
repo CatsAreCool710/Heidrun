@@ -1,4 +1,12 @@
-HexDroid is a clean, fast, open-source IRC client for modern Android. Connect to your favourite networks, chat with friends and communities, and never miss a mention—all from a Material Design interface built for mobile.
+Heydrun is an open-source IRC client for Android, built to work well with TalkBack and other screen readers. Connect to your favourite networks, chat with friends and communities, and never miss a mention.
+
+<b>Made for screen readers</b>
+- New messages and connection alerts can be read aloud
+- Screen reader actions on every message: reply, react, copy and open links
+- Links in messages appear in TalkBack's Links menu
+- Every button and icon has a spoken name; unread counts, mentions and status are read in words
+- Screens announce their names, titles are headings, and focus follows you when you jump to unread messages or a reply
+- Labelled text fields with the right keyboard, and Page Up and Page Down for keyboard users
 
 <b>Connect anywhere</b>
 - Always Connected for persistent sessions and automatic reconnection
@@ -34,7 +42,8 @@ No ads, no analytics and no tracking. Your messages and credentials are sent onl
 
 IRCv3 features depend on server support. Background connectivity may vary depending on your device's battery settings.
 
-Free and open source software, licensed under GPLv3.
+<b>Works with HexDroid</b>
+Heydrun is based on HexDroid by boxlabs. Encrypted chats and read receipts work between Heydrun and HexDroid, and with HexDroid's encryption plugins for HexChat, irssi and WeeChat.
 
-Support: irc.afternet.org #HexDroid
-Privacy policy: https://hexdroid.boxlabs.uk/privacy
+Free and open source software, licensed under GPLv3.
+Source: https://github.com/CatsAreCool710/Heydrun

@@ -292,9 +292,9 @@
     <string name="tour_send_file_title">파일 보내기</string>
     <string name="tour_send_file_body">대상 닉을 입력한 다음 저장소에서 파일을 선택하세요. 들어오는 DCC 제안도 여기에 도착하며, 알림에서 수락하거나 거부할 수 있습니다.</string>
     <string name="tour_support_title">도움이 필요하신가요?</string>
-    <string name="tour_support_body">AfterNET에 연결하고 #HexDroid에 참여하여 지원을 받거나 기능 요청을 하거나 다른 HexDroid 사용자들과 대화하세요.</string>
-    <string name="tour_support_fallback">AfterNET이 아직 목록에 없습니다: AfterNET 추가를 탭하여 추가한 다음 연결하고 지원을 위해 #HexDroid에 참여하세요.</string>
-    <string name="tour_support_action">AfterNET 추가</string>
+    <string name="tour_support_body">Stormux에 연결하고 #heydrun에 참여하여 지원을 받거나 기능 요청을 하거나 다른 Heydrun 사용자들과 대화하세요.</string>
+    <string name="tour_support_fallback">Stormux이 아직 목록에 없습니다: Stormux 추가를 탭하여 추가한 다음 연결하고 지원을 위해 #heydrun에 참여하세요.</string>
+    <string name="tour_support_action">Stormux 추가</string>
     <string name="tour_replay_title">이 투어 다시 보기</string>
     <string name="tour_replay_body">설정 → 정보에서 언제든지 워크스루를 다시 실행할 수 있습니다. 완료를 탭하여 종료하세요.</string>
 

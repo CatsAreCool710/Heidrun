@@ -894,6 +894,26 @@ class SettingsRepository(private val ctx: Context) {
     }
 
     internal fun defaultNetworks(): List<NetworkProfile> = listOf(
+        // Heydrun's support channel.
+        NetworkProfile(
+            id = "Stormux",
+            name = "Stormux",
+            host = "irc.stormux.org",
+            port = 6697,
+            useTls = true,
+            allowInvalidCerts = false,
+            serverPassword = null,
+            nick = "HeydrunUser",
+            altNick = "HeydrunUser",
+            username = "hexdroid",
+            realname = "Heydrun IRC for Android",
+            saslEnabled = false,
+            saslMechanism = SaslMechanism.PLAIN,
+            saslAuthcid = null,
+            saslPassword = null,
+            caps = CapPrefs(),
+            autoJoin = listOf(AutoJoinChannel("#heydrun", null))
+        ),
         NetworkProfile(
             id = "AfterNET",
             name = "AfterNET",
@@ -911,7 +931,8 @@ class SettingsRepository(private val ctx: Context) {
             saslAuthcid = null,
             saslPassword = null,
             caps = CapPrefs(),
-            autoJoin = listOf(AutoJoinChannel("#hexdroid", null))
+            autoJoin = emptyList(),
+            showInSidebar = false
         ),
         NetworkProfile(
             id = "Libera",
@@ -1509,7 +1530,7 @@ data class NetworkProfile(
     /**
      * If true, this network appears in the buffer drawer / channel switcher. Default true so
      * app updates never silently hide a user's existing or edited networks. The shipped preset
-     * networks are seeded false (except AfterNET) so they don't clog the switcher out of the box;
+     * networks are seeded false (except Stormux, for support) so they don't clog the switcher out of the box;
      * the network you're actively viewing is always shown regardless of this flag.
      */
     val showInSidebar: Boolean = true,

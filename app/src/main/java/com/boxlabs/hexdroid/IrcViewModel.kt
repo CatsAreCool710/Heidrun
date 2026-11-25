@@ -1425,17 +1425,17 @@ class IrcViewModel(
     }
 
     /**
-     * Restore the built-in AfterNET profile (used for support) if the user deleted it.
-     * Safe to call multiple times; it no-ops if a profile named/id AfterNET already exists.
+     * Restore the built-in Stormux profile (used for support) if the user deleted it.
+     * Safe to call multiple times; it no-ops if a profile named/id Stormux already exists.
      */
-    fun addAfterNetDefaults() {
+    fun addSupportNetwork() {
         viewModelScope.launch {
             val st = _state.value
-            val exists = st.networks.any { it.id.equals("AfterNET", ignoreCase = true) || it.name.equals("AfterNET", ignoreCase = true) }
+            val exists = st.networks.any { it.id.equals("Stormux", ignoreCase = true) || it.name.equals("Stormux", ignoreCase = true) }
             if (exists) return@launch
 
             // The same profile a fresh install starts with.
-            val n = repo.defaultNetworks().firstOrNull { it.id == "AfterNET" } ?: return@launch
+            val n = repo.defaultNetworks().firstOrNull { it.id == "Stormux" } ?: return@launch
             repo.upsertNetwork(n)
         }
     }

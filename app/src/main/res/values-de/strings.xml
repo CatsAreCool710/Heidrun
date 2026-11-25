@@ -292,9 +292,9 @@
     <string name="tour_send_file_title">Datei senden</string>
     <string name="tour_send_file_body">Gib den Ziel-Nick ein und wähle dann eine Datei aus dem Speicher. Eingehende DCC-Angebote landen ebenfalls hier; du kannst sie über die Benachrichtigungen annehmen oder ablehnen.</string>
     <string name="tour_support_title">Brauchst du Hilfe?</string>
-    <string name="tour_support_body">Verbinde dich mit AfterNET und betritt #HexDroid für Unterstützung, Feature-Wünsche oder einfach zum Plaudern mit anderen HexDroid-Nutzern.</string>
-    <string name="tour_support_fallback">AfterNET ist noch nicht in deiner Liste: Tippe auf AfterNET hinzufügen, verbinde dich dann und betritt #HexDroid für Unterstützung.</string>
-    <string name="tour_support_action">AfterNET hinzufügen</string>
+    <string name="tour_support_body">Verbinde dich mit Stormux und betritt #heydrun für Unterstützung, Feature-Wünsche oder einfach zum Plaudern mit anderen Heydrun-Nutzern.</string>
+    <string name="tour_support_fallback">Stormux ist noch nicht in deiner Liste: Tippe auf Stormux hinzufügen, verbinde dich dann und betritt #heydrun für Unterstützung.</string>
+    <string name="tour_support_action">Stormux hinzufügen</string>
     <string name="tour_replay_title">Diese Tour wiederholen</string>
     <string name="tour_replay_body">Du kannst den Rundgang jederzeit über Einstellungen → Über erneut starten. Tippe auf Fertig zum Beenden.</string>
 

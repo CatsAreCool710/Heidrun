@@ -130,8 +130,8 @@ private val CONTENT_MAX_WIDTH = 420.dp
  * Fixed links shared with hexdroid.org
  *
  */
-private const val SUPPORT_IRC_URL = "ircs://irc.afternet.org:6697/HexDroid"
-private const val SUPPORT_CHANNEL_LABEL = "#HexDroid on irc.afternet.org"
+private const val SUPPORT_IRC_URL = "ircs://irc.stormux.org:6697/heydrun"
+private const val SUPPORT_CHANNEL_LABEL = "#heydrun on irc.stormux.org"
 private const val WEBSITE_LABEL = "hexdroid.org"
 
 /*

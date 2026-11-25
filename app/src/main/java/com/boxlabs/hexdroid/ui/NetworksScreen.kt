@@ -683,15 +683,15 @@ fun NetworksScreen(
         },
         snackbarHost = { SnackbarHost(snackbarHostState) }
     ) { padding ->
-        // Tour: scroll AfterNET into view when highlighted
+        // Tour: scroll the support network into view when highlighted
         LaunchedEffect(tourActive, tourTarget, state.networks) {
             if (!tourActive) return@LaunchedEffect
-            if (tourTarget == TourTarget.NETWORKS_AFTERNET_ITEM ||
+            if (tourTarget == TourTarget.NETWORKS_SUPPORT_ITEM ||
                 tourTarget == TourTarget.NETWORKS_CONNECT_BUTTON
             ) {
                 val idx = sortedNetworks.indexOfFirst {
-                    it.id.equals("AfterNET", ignoreCase = true) ||
-                    it.name.equals("AfterNET", ignoreCase = true)
+                    it.id.equals("Stormux", ignoreCase = true) ||
+                    it.name.equals("Stormux", ignoreCase = true)
                 }
                 if (idx >= 0) {
                     runCatching { listState.animateScrollToItem(idx) }
@@ -765,8 +765,8 @@ fun NetworksScreen(
                         val isConnecting = conn?.connecting == true
                         val status = conn?.status ?: stringResource(R.string.vm_status_disconnected)
 
-                        val isAfterNet = n.id.equals("AfterNET", ignoreCase = true) ||
-                                         n.name.equals("AfterNET", ignoreCase = true)
+                        val isSupportNetwork = n.id.equals("Stormux", ignoreCase = true) ||
+                                               n.name.equals("Stormux", ignoreCase = true)
 
                         val isDragging = reorder.isDragging(n.id)
 
@@ -810,8 +810,8 @@ fun NetworksScreen(
                                 } else {
                                     Modifier
                                 },
-                                modifier = (if (isAfterNet) {
-                                    Modifier.tourTarget(TourTarget.NETWORKS_AFTERNET_ITEM)
+                                modifier = (if (isSupportNetwork) {
+                                    Modifier.tourTarget(TourTarget.NETWORKS_SUPPORT_ITEM)
                                 } else {
                                     Modifier
                                 })

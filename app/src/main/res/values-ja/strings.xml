@@ -292,9 +292,9 @@
     <string name="tour_send_file_title">ファイルを送信</string>
     <string name="tour_send_file_body">宛先のニックを入力し、ストレージからファイルを選びます。受信した DCC のオファーもここに届きます。通知から承認または拒否できます。</string>
     <string name="tour_support_title">サポートが必要ですか？</string>
-    <string name="tour_support_body">AfterNET に接続して #HexDroid に参加してください。サポート、機能リクエスト、または他のユーザーとの雑談にどうぞ。</string>
-    <string name="tour_support_fallback">AfterNET はまだ一覧にありません。「AfterNET を追加」をタップして追加し、接続して #HexDroid に参加してください。</string>
-    <string name="tour_support_action">AfterNET を追加</string>
+    <string name="tour_support_body">Stormux に接続して #heydrun に参加してください。サポート、機能リクエスト、または他のユーザーとの雑談にどうぞ。</string>
+    <string name="tour_support_fallback">Stormux はまだ一覧にありません。「Stormux を追加」をタップして追加し、接続して #heydrun に参加してください。</string>
+    <string name="tour_support_action">Stormux を追加</string>
     <string name="tour_replay_title">ツアーを再生</string>
     <string name="tour_replay_body">ウォークスルーは設定 → アプリ情報からいつでも再実行できます。「完了」をタップして終了します。</string>
 

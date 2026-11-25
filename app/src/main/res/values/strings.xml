@@ -296,9 +296,9 @@
     <string name="tour_send_file_title">Send a file</string>
     <string name="tour_send_file_body">Enter the target nick, then pick a file from storage. Incoming DCC offers also arrive here, accept or reject them from notifications.</string>
     <string name="tour_support_title">Need help?</string>
-    <string name="tour_support_body">Connect to AfterNET and join #HexDroid for support, feature requests, or just to chat with other HexDroid users.</string>
-    <string name="tour_support_fallback">AfterNET isn\'t in your list yet: tap Add AfterNET to add it, then connect and join #HexDroid for support.</string>
-    <string name="tour_support_action">Add AfterNET</string>
+    <string name="tour_support_body">Connect to Stormux and join #heydrun for support, feature requests, or just to chat with other Heydrun users.</string>
+    <string name="tour_support_fallback">Stormux isn\'t in your list yet: tap Add Stormux to add it, then connect and join #heydrun for support.</string>
+    <string name="tour_support_action">Add Stormux</string>
     <string name="tour_replay_title">Replay this tour</string>
     <string name="tour_replay_body">You can run the walkthrough again any time from Settings → About. Tap Done to finish.</string>
 

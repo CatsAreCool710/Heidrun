@@ -292,9 +292,9 @@
     <string name="tour_send_file_title">إرسال ملف</string>
     <string name="tour_send_file_body">أدخل اللقب المستهدف، ثم اختر ملفاً من التخزين. تصل عروض DCC الواردة هنا أيضاً، اقبلها أو ارفضها من الإشعارات.</string>
     <string name="tour_support_title">تحتاج إلى مساعدة؟</string>
-    <string name="tour_support_body">اتصل بـ AfterNET وانضم إلى ‎#HexDroid للدعم أو طلبات الميزات أو مجرد الدردشة مع مستخدمي HexDroid الآخرين.</string>
-    <string name="tour_support_fallback">AfterNET ليست في قائمتك بعد: اضغط على إضافة AfterNET لإضافتها، ثم اتصل وانضم إلى ‎#HexDroid للدعم.</string>
-    <string name="tour_support_action">إضافة AfterNET</string>
+    <string name="tour_support_body">اتصل بـ Stormux وانضم إلى ‎#heydrun للدعم أو طلبات الميزات أو مجرد الدردشة مع مستخدمي Heydrun الآخرين.</string>
+    <string name="tour_support_fallback">Stormux ليست في قائمتك بعد: اضغط على إضافة Stormux لإضافتها، ثم اتصل وانضم إلى ‎#heydrun للدعم.</string>
+    <string name="tour_support_action">إضافة Stormux</string>
     <string name="tour_replay_title">إعادة تشغيل الجولة</string>
     <string name="tour_replay_body">يمكنك تشغيل الجولة التعريفية مجدداً في أي وقت من الإعدادات ← حول. اضغط تم للإنهاء.</string>
 

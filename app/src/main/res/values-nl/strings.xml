@@ -292,9 +292,9 @@
     <string name="tour_send_file_title">Bestand verzenden</string>
     <string name="tour_send_file_body">Voer de doelnick in en kies een bestand uit de opslag. Inkomende DCC-aanbiedingen komen hier ook binnen, accepteer of weiger ze via meldingen.</string>
     <string name="tour_support_title">Hulp nodig?</string>
-    <string name="tour_support_body">Verbind met AfterNET en kom naar #HexDroid voor support, functieverzoeken, of om te chatten met andere HexDroid-gebruikers.</string>
-    <string name="tour_support_fallback">AfterNET staat nog niet in je lijst: tik op AfterNET toevoegen, verbind dan en kom naar #HexDroid.</string>
-    <string name="tour_support_action">AfterNET toevoegen</string>
+    <string name="tour_support_body">Verbind met Stormux en kom naar #heydrun voor support, functieverzoeken, of om te chatten met andere Heydrun-gebruikers.</string>
+    <string name="tour_support_fallback">Stormux staat nog niet in je lijst: tik op Stormux toevoegen, verbind dan en kom naar #heydrun.</string>
+    <string name="tour_support_action">Stormux toevoegen</string>
     <string name="tour_replay_title">Tour opnieuw afspelen</string>
     <string name="tour_replay_body">Je kunt de rondleiding altijd opnieuw starten via Instellingen → Over. Tik op Klaar om te eindigen.</string>
 

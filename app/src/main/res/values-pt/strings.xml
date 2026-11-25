@@ -292,9 +292,9 @@
     <string name="tour_send_file_title">Enviar um arquivo</string>
     <string name="tour_send_file_body">Insira o nick de destino e escolha um arquivo no armazenamento. Ofertas DCC recebidas também aparecem aqui, aceite-as ou rejeite-as pelas notificações.</string>
     <string name="tour_support_title">Precisa de ajuda?</string>
-    <string name="tour_support_body">Conecte-se à AfterNET e entre em #HexDroid para suporte, sugestões ou apenas para conversar com outros usuários do HexDroid.</string>
-    <string name="tour_support_fallback">AfterNET ainda não está na sua lista: toque em Adicionar AfterNET para adicioná-la, depois conecte-se e entre em #HexDroid.</string>
-    <string name="tour_support_action">Adicionar AfterNET</string>
+    <string name="tour_support_body">Conecte-se à Stormux e entre em #heydrun para suporte, sugestões ou apenas para conversar com outros usuários do Heydrun.</string>
+    <string name="tour_support_fallback">Stormux ainda não está na sua lista: toque em Adicionar Stormux para adicioná-la, depois conecte-se e entre em #heydrun.</string>
+    <string name="tour_support_action">Adicionar Stormux</string>
     <string name="tour_replay_title">Refazer este tour</string>
     <string name="tour_replay_body">Você pode executar o tutorial novamente a qualquer momento em Configurações → Sobre. Toque em Concluído para finalizar.</string>
 

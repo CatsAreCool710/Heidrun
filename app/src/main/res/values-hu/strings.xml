@@ -404,7 +404,7 @@
     <string name="setting_receive_typing">Többiek gépelési jelének megjelenítése</string>
     <string name="setting_receive_typing_desc">Tájékoztatás megjelenítése, amikor valaki más csatornán, vagy privátban üzenetet ír.</string>
     <string name="setting_read_receipts">Olvasási visszaigazolás</string>
-    <string name="setting_read_receipts_desc">Privát üzenetekben jelzi a többieknek, ha elolvastad az üzeneteiket, és mutatja, ha ők elolvasták a tieidet. Csak más HexDroid-felhasználókkal működik.</string>
+    <string name="setting_read_receipts_desc">Privát üzenetekben jelzi a többieknek, ha elolvastad az üzeneteiket, és mutatja, ha ők elolvasták a tieidet. Csak más Heydrun- és HexDroid-felhasználókkal működik.</string>
 
     <!-- draft/channel-rename -->
     <string name="channel_renamed">A %1$s csatorna átnevezve erre: %2$s</string>

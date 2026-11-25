@@ -404,7 +404,7 @@
     <string name="setting_receive_typing">Показувати індикатори набору інших</string>
     <string name="setting_receive_typing_desc">Показувати індикатор, коли хтось інший складає повідомлення в каналі або приватному чаті.</string>
     <string name="setting_read_receipts">Сповіщення про прочитання</string>
-    <string name="setting_read_receipts_desc">В особистих повідомленнях повідомляє співрозмовнику, що ви прочитали його повідомлення, і показує, коли він прочитав ваші. Працює лише з іншими користувачами HexDroid.</string>
+    <string name="setting_read_receipts_desc">В особистих повідомленнях повідомляє співрозмовнику, що ви прочитали його повідомлення, і показує, коли він прочитав ваші. Працює лише з іншими користувачами Heydrun або HexDroid.</string>
 
     <!-- draft/channel-rename -->
     <string name="channel_renamed">Канал перейменовано з %1$s на %2$s</string>

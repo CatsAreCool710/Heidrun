@@ -404,7 +404,7 @@
     <string name="setting_receive_typing">다른 사람의 입력 중 표시 보기</string>
     <string name="setting_receive_typing_desc">채널이나 DM에서 다른 사람이 메시지를 작성 중일 때 표시기를 표시합니다.</string>
     <string name="setting_read_receipts">읽음 확인</string>
-    <string name="setting_read_receipts_desc">개인 메시지에서 상대방의 메시지를 읽었음을 알리고, 상대방이 내 메시지를 읽었는지 표시합니다. 다른 HexDroid 사용자와만 작동합니다.</string>
+    <string name="setting_read_receipts_desc">개인 메시지에서 상대방의 메시지를 읽었음을 알리고, 상대방이 내 메시지를 읽었는지 표시합니다. 다른 Heydrun 또는 HexDroid 사용자와만 작동합니다.</string>
 
     <!-- draft/channel-rename -->
     <string name="channel_renamed">채널이 %1$s에서 %2$s로 이름 변경됨</string>

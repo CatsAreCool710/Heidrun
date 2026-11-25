@@ -404,7 +404,7 @@
     <string name="setting_receive_typing">Afficher les indicateurs de frappe des autres</string>
     <string name="setting_receive_typing_desc">Afficher un indicateur quand quelqu\'un d\'autre rédige un message dans un canal ou en privé.</string>
     <string name="setting_read_receipts">Accusés de lecture</string>
-    <string name="setting_read_receipts_desc">Dans les messages privés, indique aux autres quand vous avez lu leurs messages et affiche quand ils ont lu les vôtres. Ne fonctionne qu\'avec d\'autres utilisateurs de HexDroid.</string>
+    <string name="setting_read_receipts_desc">Dans les messages privés, indique aux autres quand vous avez lu leurs messages et affiche quand ils ont lu les vôtres. Ne fonctionne qu\'avec d\'autres utilisateurs de Heydrun ou HexDroid.</string>
 
     <!-- draft/channel-rename -->
     <string name="channel_renamed">Salon renommé de %1$s en %2$s</string>

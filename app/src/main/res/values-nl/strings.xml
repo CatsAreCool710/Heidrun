@@ -404,7 +404,7 @@
     <string name="setting_receive_typing">Typtindicatoren van anderen weergeven</string>
     <string name="setting_receive_typing_desc">Toon een indicator wanneer iemand anders een bericht aan het typen is in een kanaal of privé.</string>
     <string name="setting_read_receipts">Leesbevestigingen</string>
-    <string name="setting_read_receipts_desc">Laat in privéberichten weten wanneer je berichten hebt gelezen, en zie wanneer de ander de jouwe heeft gelezen. Werkt alleen met andere HexDroid-gebruikers.</string>
+    <string name="setting_read_receipts_desc">Laat in privéberichten weten wanneer je berichten hebt gelezen, en zie wanneer de ander de jouwe heeft gelezen. Werkt alleen met andere Heydrun- en HexDroid-gebruikers.</string>
 
     <!-- draft/channel-rename -->
     <string name="channel_renamed">Kanaal hernoemd van %1$s naar %2$s</string>

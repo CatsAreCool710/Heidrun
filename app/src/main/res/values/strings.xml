@@ -406,7 +406,7 @@
     <string name="setting_receive_typing">Show others\' typing indicators</string>
     <string name="setting_receive_typing_desc">Display an indicator when someone else is composing a message in a channel or query.</string>
     <string name="setting_read_receipts">Read receipts</string>
-    <string name="setting_read_receipts_desc">In private messages, let people know when you\'ve read their messages, and see when they\'ve read yours. Only works with other HexDroid users.</string>
+    <string name="setting_read_receipts_desc">In private messages, let people know when you\'ve read their messages, and see when they\'ve read yours. Only works with other Heydrun or HexDroid users.</string>
 
     <!-- draft/channel-rename -->
     <string name="channel_renamed">Channel renamed from %1$s to %2$s</string>

@@ -404,7 +404,7 @@
     <string name="setting_receive_typing">Mostra indicatori di digitazione degli altri</string>
     <string name="setting_receive_typing_desc">Mostra un indicatore quando qualcun altro sta scrivendo in un canale o in privato.</string>
     <string name="setting_read_receipts">Conferme di lettura</string>
-    <string name="setting_read_receipts_desc">Nei messaggi privati fa sapere agli altri quando hai letto i loro messaggi e mostra quando hanno letto i tuoi. Funziona solo con altri utenti HexDroid.</string>
+    <string name="setting_read_receipts_desc">Nei messaggi privati fa sapere agli altri quando hai letto i loro messaggi e mostra quando hanno letto i tuoi. Funziona solo con altri utenti Heydrun o HexDroid.</string>
 
     <!-- draft/channel-rename -->
     <string name="channel_renamed">Canale rinominato da %1$s in %2$s</string>

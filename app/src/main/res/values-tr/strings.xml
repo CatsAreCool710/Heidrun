@@ -404,7 +404,7 @@
     <string name="setting_receive_typing">Diğerlerinin yazma göstergelerini göster</string>
     <string name="setting_receive_typing_desc">Bir kanal veya özel mesajda başkası mesaj yazarken gösterge göster.</string>
     <string name="setting_read_receipts">Okundu bilgisi</string>
-    <string name="setting_read_receipts_desc">Özel mesajlarda, karşı tarafa mesajlarını okuduğunuzu bildirir ve sizinkileri ne zaman okuduklarını gösterir. Yalnızca diğer HexDroid kullanıcılarıyla çalışır.</string>
+    <string name="setting_read_receipts_desc">Özel mesajlarda, karşı tarafa mesajlarını okuduğunuzu bildirir ve sizinkileri ne zaman okuduklarını gösterir. Yalnızca diğer Heydrun veya HexDroid kullanıcılarıyla çalışır.</string>
 
     <!-- draft/channel-rename -->
     <string name="channel_renamed">Kanal %1$s\'dan %2$s\'ye yeniden adlandırıldı</string>

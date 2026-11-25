@@ -404,7 +404,7 @@
     <string name="setting_receive_typing">显示他人的输入状态</string>
     <string name="setting_receive_typing_desc">当频道或私信中有人正在输入时显示提示。</string>
     <string name="setting_read_receipts">已读回执</string>
-    <string name="setting_read_receipts_desc">在私信中告知对方你已读其消息，并显示对方何时读了你的消息。仅适用于其他 HexDroid 用户。</string>
+    <string name="setting_read_receipts_desc">在私信中告知对方你已读其消息，并显示对方何时读了你的消息。仅适用于其他 Heydrun 或 HexDroid 用户。</string>
 
     <!-- draft/channel-rename -->
     <string name="channel_renamed">频道已从 %1$s 重命名为 %2$s</string>

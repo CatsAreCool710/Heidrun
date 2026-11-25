@@ -404,7 +404,7 @@
     <string name="setting_receive_typing">他のユーザーの入力中インジケーターを表示する</string>
     <string name="setting_receive_typing_desc">チャンネルやDMで他のユーザーが入力中のときにインジケーターを表示します。</string>
     <string name="setting_read_receipts">既読通知</string>
-    <string name="setting_read_receipts_desc">個人メッセージで、相手のメッセージを読んだことを伝え、相手があなたのメッセージを読んだかどうかを表示します。他の HexDroid ユーザーとの間でのみ機能します。</string>
+    <string name="setting_read_receipts_desc">個人メッセージで、相手のメッセージを読んだことを伝え、相手があなたのメッセージを読んだかどうかを表示します。他の Heydrun または HexDroid ユーザーとの間でのみ機能します。</string>
 
     <!-- draft/channel-rename -->
     <string name="channel_renamed">チャンネル名が%1$sから%2$sに変更されました</string>

@@ -1,4 +1,4 @@
-; WHOIS filter for HexDroid
+; WHOIS filter for Heydrun
 ;
 ; Hides the WHOIS reply lines you don't care about. Everything else the server sends
 ; is left alone, including the same numerics when they arrive outside a WHOIS (a 301
@@ -32,7 +32,7 @@ on LOAD {
 }
 
 on NUMERIC {
-  ; $whois is true only for a line HexDroid matched to a WHOIS you ran
+  ; $whois is true only for a line Heydrun matched to a WHOIS you ran
   if ($whois != true) { return }
 
   if (%wf_mode == keep) {

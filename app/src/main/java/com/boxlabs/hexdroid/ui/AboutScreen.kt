@@ -266,8 +266,8 @@ private fun BoxlabsSignature() {
 
 @Composable
 private fun AboutContent(ctx: Context, website: String, sourceUrl: String, onDebugInfo: (() -> Unit)? = null) {
-    // Cyan accent, used only for links, the version line and the flask
-    val accent = Color(0xFF00B4F4)
+    // Heydrun's amber, used only for links, the version line and the flask
+    val accent = Color(0xFFFFC93C)
 
     AboutHeader(accent)
 

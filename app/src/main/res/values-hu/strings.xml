@@ -574,7 +574,7 @@
 
     <!-- About screen -->
     <string name="about_title">Névjegy</string>
-    <string name="about_free_app_by">Ingyenes (és reklámmentes) alkalmazás, készítette:</string>
+    <string name="about_free_app_by">A HexDroidon alapul, amely ingyenes (és reklámmentes) alkalmazás, készítette:</string>
     <string name="about_credits_development">Fejlesztés</string>
     <string name="about_credits_translations">Fordítások</string>
     <string name="about_credits_thanks">Külön köszönet</string>
@@ -820,7 +820,7 @@
     <!-- AboutScreen -->
     <string name="about_tagline">IRC Kliens Androidra</string>
     <string name="about_support_title">Dokumentáció &amp; Támogatás</string>
-    <string name="about_support_desc">Útmutatásért látogass el a honlapra, nézd meg a GyIK-et (FAQ), valamint problémákat is ott jelezhetsz.</string>
+    <string name="about_support_desc">A HexDroid honlapján lévő útmutatók és GyIK a Heydrunra is érvényesek.</string>
     <string name="about_credits_title">Közreműködők</string>
     <string name="about_credits_contribute">Szeretnél közreműködni?</string>
     <string name="about_doc_getting_started">Első lépések</string>

@@ -574,7 +574,7 @@
 
     <!-- About screen -->
     <string name="about_title">このアプリについて</string>
-    <string name="about_free_app_by">無料（広告なし）のアプリ 作成：</string>
+    <string name="about_free_app_by">HexDroid がベースです。無料（広告なし）のアプリ 作成：</string>
     <string name="about_credits_development">開発</string>
     <string name="about_credits_translations">翻訳</string>
     <string name="about_credits_thanks">スペシャルサンクス</string>
@@ -820,7 +820,7 @@
     <!-- AboutScreen -->
     <string name="about_tagline">AndroidのIRCクライアント</string>
     <string name="about_support_title">ドキュメント &amp; サポート</string>
-    <string name="about_support_desc">ガイド、FAQ、問題の報告はウェブサイトをご覧ください。</string>
+    <string name="about_support_desc">HexDroid のウェブサイトのガイドと FAQ は Heydrun にも当てはまります。</string>
     <string name="about_credits_title">貢献者</string>
     <string name="about_credits_contribute">貢献しませんか？</string>
     <string name="about_doc_getting_started">はじめに</string>

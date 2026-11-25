@@ -574,7 +574,7 @@
 
     <!-- About screen -->
     <string name="about_title">Acerca de</string>
-    <string name="about_free_app_by">Una app gratuita (y sin anuncios) de</string>
+    <string name="about_free_app_by">Basada en HexDroid, una app gratuita (y sin anuncios) de</string>
     <string name="about_credits_development">Desarrollo</string>
     <string name="about_credits_translations">Traducciones</string>
     <string name="about_credits_thanks">Agradecimientos especiales</string>
@@ -820,7 +820,7 @@
     <!-- AboutScreen -->
     <string name="about_tagline">Cliente IRC para Android</string>
     <string name="about_support_title">Documentación &amp; Soporte</string>
-    <string name="about_support_desc">Visita la web para guías, preguntas frecuentes y para reportar problemas.</string>
+    <string name="about_support_desc">La web de HexDroid tiene guías y preguntas frecuentes que también sirven para Heydrun.</string>
     <string name="about_credits_title">Colaboraciones</string>
     <string name="about_credits_contribute">¿Quieres colaborar?</string>
     <string name="about_doc_getting_started">Primeros pasos</string>

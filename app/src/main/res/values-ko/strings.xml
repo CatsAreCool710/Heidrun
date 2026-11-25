@@ -574,7 +574,7 @@
 
     <!-- About screen -->
     <string name="about_title">정보</string>
-    <string name="about_free_app_by">무료(광고 없는) 앱 제작:</string>
+    <string name="about_free_app_by">HexDroid 기반. 무료(광고 없는) 앱 제작:</string>
     <string name="about_credits_development">개발</string>
     <string name="about_credits_translations">번역</string>
     <string name="about_credits_thanks">특별히 감사한 분들</string>
@@ -820,7 +820,7 @@
     <!-- AboutScreen -->
     <string name="about_tagline">Android용 IRC 클라이언트</string>
     <string name="about_support_title">문서 &amp; 지원</string>
-    <string name="about_support_desc">가이드, FAQ 및 문제 신고를 위해 웹사이트를 방문하세요.</string>
+    <string name="about_support_desc">HexDroid 웹사이트의 가이드와 FAQ는 Heydrun에도 적용됩니다.</string>
     <string name="about_credits_title">기여자</string>
     <string name="about_credits_contribute">기여하고 싶으신가요?</string>
     <string name="about_doc_getting_started">시작하기</string>

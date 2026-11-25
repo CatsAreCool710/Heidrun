@@ -574,7 +574,7 @@
 
     <!-- About screen -->
     <string name="about_title">Over</string>
-    <string name="about_free_app_by">Een gratis (en reclamevrije) app van</string>
+    <string name="about_free_app_by">Gebaseerd op HexDroid, een gratis (en reclamevrije) app van</string>
     <string name="about_credits_development">Ontwikkeling</string>
     <string name="about_credits_translations">Vertalingen</string>
     <string name="about_credits_thanks">Speciale dank</string>
@@ -820,7 +820,7 @@
     <!-- AboutScreen -->
     <string name="about_tagline">IRC-client voor Android</string>
     <string name="about_support_title">Documentatie &amp; Ondersteuning</string>
-    <string name="about_support_desc">Bezoek de website voor handleidingen, veelgestelde vragen en het melden van problemen.</string>
+    <string name="about_support_desc">De website van HexDroid heeft handleidingen en veelgestelde vragen die ook voor Heydrun gelden.</string>
     <string name="about_credits_title">Bijdragers</string>
     <string name="about_credits_contribute">Wil je bijdragen?</string>
     <string name="about_doc_getting_started">Aan de slag</string>

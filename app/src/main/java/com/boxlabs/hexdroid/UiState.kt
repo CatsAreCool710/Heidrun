@@ -355,7 +355,7 @@ data class UiSettings(
     val dccIncomingPortMax: Int = 5010,
     val dccDownloadFolderUri: String? = null,
 
-    val quitMessage: String = "An IRC client for Android - https://github.com/CatsAreCool710/HexDroid",
+    val quitMessage: String = "An IRC client for Android - https://github.com/CatsAreCool710/Heydrun",
     val partMessage: String = "Leaving",
 
     val colorizeNicks: Boolean = true,

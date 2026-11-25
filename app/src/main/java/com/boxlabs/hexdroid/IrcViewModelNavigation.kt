@@ -94,7 +94,7 @@ internal fun IrcViewModel.handleIrcUri(ircUri: IrcUri) {
         // Inherit the nick from an existing network, or fall back to app default.
         val defaultNick = st.networks.firstOrNull()?.nick
             ?: st.myNick.takeIf { it != "me" }
-            ?: "HexDroidUser"
+            ?: "HeydrunUser"
 
         val existing = st.networks.firstOrNull { n ->
             n.host.equals(ircUri.host, ignoreCase = true) &&
@@ -142,7 +142,7 @@ internal fun IrcViewModel.handleIrcUri(ircUri: IrcUri) {
                 nick = defaultNick,
                 altNick = "${defaultNick}_",
                 username = defaultNick.lowercase(),
-                realname = "HexDroid IRC",
+                realname = "Heydrun IRC",
                 serverPassword = ircUri.serverPassword,
                 saslEnabled = false,
                 saslMechanism = SaslMechanism.PLAIN,

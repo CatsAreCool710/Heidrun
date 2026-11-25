@@ -52,7 +52,7 @@ internal fun IrcViewModel.syncActiveNetworkSummary(st: UiState): UiState {
 fun IrcViewModel.updateAllDefaultNetworkNicks(nick: String) {
     viewModelScope.launch {
         val st = _state.value
-        val defaultNicks = setOf("HexDroidUser", "HexDroid", "HexDroidUser_")
+        val defaultNicks = setOf("HeydrunUser", "Heydrun", "HeydrunUser_", "HexDroidUser", "HexDroid", "HexDroidUser_")
         for (net in st.networks) {
             if (net.nick in defaultNicks) {
                 val updated = net.copy(
@@ -164,7 +164,7 @@ internal fun IrcViewModel.buildSysInfoLine(): String {
 
     val gpu = cachedGpu ?: readGpuRendererBestEffort().also { cachedGpu = it }
 
-    return "HexDroid v${BuildConfig.VERSION_NAME} | " +
+    return "Heydrun v${BuildConfig.VERSION_NAME} | " +
         "Device: $device running Android $release $codename (API $api), CPU: ${cpuCores}-core $cpuModel, " +
         "Memory: ${fmtBytes(totalMem)} total, ${fmtBytes(usedMem)} (${fmtPct(usedMemPct)}) used, ${fmtBytes(availMem)} (${fmtPct(1.0 - usedMemPct)}) free, " +
         "Storage: ${fmtBytes(totalStorage)} total, ${fmtBytes(usedStorage)} (${fmtPct(usedStoPct)}) used, ${fmtBytes(freeStorage)} (${fmtPct(1.0 - usedStoPct)}) free, " +

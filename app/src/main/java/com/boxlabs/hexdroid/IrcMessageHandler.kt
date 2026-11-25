@@ -222,7 +222,7 @@ internal suspend fun IrcClient.handleMessageCommand(
                                 // Build the reply at call time so it always reflects the
                                 // installed app version - never stale from a saved config.
                                 ctcpLastReplyMs[senderKey] = now
-                                val reply = "VERSION HexDroid v${BuildConfig.VERSION_NAME} - https://hexdroid.org"
+                                val reply = "VERSION Heydrun v${BuildConfig.VERSION_NAME}, based on HexDroid - https://github.com/CatsAreCool710/HexDroid"
                                 sendCtcpReply(safeSender, reply)
                                 send(IrcEvent.CtcpExchange(fromNick = safeSender, request = ctcpContent, reply = reply))
                                 return
@@ -262,7 +262,7 @@ internal suspend fun IrcClient.handleMessageCommand(
                             }
                             "SOURCE" -> {
                                 ctcpLastReplyMs[senderKey] = now
-                                val reply = "SOURCE https://hexdroid.org"
+                                val reply = "SOURCE https://github.com/CatsAreCool710/HexDroid"
                                 sendCtcpReply(safeSender, reply)
                                 send(IrcEvent.CtcpExchange(fromNick = safeSender, request = ctcpContent, reply = reply))
                                 return

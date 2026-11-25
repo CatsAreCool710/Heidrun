@@ -2,7 +2,7 @@
     <string name="app_name">Heydrun</string>
 
     <!-- Welcome / Setup Screen -->
-    <string name="welcome_title">Witamy w HexDroid</string>
+    <string name="welcome_title">Witamy w Heydrun</string>
     <string name="welcome_subtitle">Skonfigurujmy wszystko przed rozpoczęciem.</string>
     <string name="welcome_language_label">Język</string>
     <string name="welcome_nick_label">Pseudonim</string>
@@ -275,7 +275,7 @@
 
     <!-- Tour steps -->
     <string name="tour_add_network_title">Twoje sieci</string>
-    <string name="tour_add_network_body">Dotknij +, aby dodać serwer, lub edytuj istniejące. HexDroid zawiera kilka domyślnych.</string>
+    <string name="tour_add_network_body">Dotknij +, aby dodać serwer, lub edytuj istniejące. Heydrun zawiera kilka domyślnych.</string>
     <string name="tour_connect_title">Połącz</string>
     <string name="tour_connect_body">Dotknij Połącz, aby otworzyć połączenie. Możesz mieć wiele sieci połączonych jednocześnie.</string>
     <string name="tour_switcher_title">Lista buforów</string>
@@ -517,7 +517,7 @@
     <string name="menu_disconnect">Rozłącz</string>
     <string name="menu_exit">Wyjdź</string>
     <string name="menu_float">Pływające okno</string>
-    <string name="float_needs_permission">Zezwól HexDroid na wyświetlanie nad innymi aplikacjami, aby używać pływającego okna</string>
+    <string name="float_needs_permission">Zezwól Heydrun na wyświetlanie nad innymi aplikacjami, aby używać pływającego okna</string>
     <string name="float_resize">Zmień rozmiar okna</string>
 
     <!-- ChatScreen tail -->
@@ -644,15 +644,15 @@
     <string name="network_cert_selected">Wybrano: %1$s</string>
     <string name="network_cert_none">Nie wybrano certyfikatu.</string>
     <string name="netcert_title">Certyfikat dla tej sieci</string>
-    <string name="netcert_desc">HexDroid przedstawia certyfikat utworzony tylko dla tej sieci, więc możesz logować się przez SASL EXTERNAL.</string>
+    <string name="netcert_desc">Heydrun przedstawia certyfikat utworzony tylko dla tej sieci, więc możesz logować się przez SASL EXTERNAL.</string>
     <string name="netcert_pending">Tworzony przy pierwszym połączeniu</string>
     <string name="netcert_fingerprint">Odcisk: %1$s</string>
     <string name="netcert_add_nickserv">Dodaj do konta %1$s</string>
     <string name="netcert_add_sent">Wysłano certyfikat do %1$s. Sprawdź odpowiedź w buforze serwera, a następnie przełącz SASL na EXTERNAL.</string>
     <string name="netcert_not_connected">Najpierw połącz się z tą siecią i zidentyfikuj się w jej usługach</string>
     <string name="core_netcert_unavailable">*** Nie udało się utworzyć certyfikatu tej sieci, więc połączono bez niego.</string>
-    <string name="core_netcert_created">*** HexDroid przedstawia teraz certyfikat utworzony tylko dla tej sieci, więc możesz logować się przez SASL EXTERNAL. Możesz to wyłączyć w ustawieniach certyfikatu TLS sieci.</string>
-    <string name="vm_auth_sasl_netcert">Jeśli HexDroid został ponownie zainstalowany lub przywrócony, certyfikat tej sieci jest nowy: zidentyfikuj się hasłem, a potem dodaj go ponownie do konta w ustawieniach certyfikatu sieci.</string>
+    <string name="core_netcert_created">*** Heydrun przedstawia teraz certyfikat utworzony tylko dla tej sieci, więc możesz logować się przez SASL EXTERNAL. Możesz to wyłączyć w ustawieniach certyfikatu TLS sieci.</string>
+    <string name="vm_auth_sasl_netcert">Jeśli Heydrun został ponownie zainstalowany lub przywrócony, certyfikat tej sieci jest nowy: zidentyfikuj się hasłem, a potem dodaj go ponownie do konta w ustawieniach certyfikatu sieci.</string>
     <string name="network_cert_pem_hint">Plik .pem powinien zawierać zarówno certyfikat, jak i klucz prywatny.</string>
     <string name="network_cert_choose_pem">Wybierz .pem / .crt / .cer</string>
     <string name="network_cert_replace_pem">Zastąp .pem / .crt / .cer</string>
@@ -826,7 +826,7 @@
     <string name="about_doc_getting_started">Pierwsze kroki</string>
     <string name="about_doc_getting_started_desc">Połącz się w trzech krokach, a potem skonfiguruj konta i bouncery.</string>
     <string name="about_doc_features">Funkcje</string>
-    <string name="about_doc_features_desc">Co robi HexDroid i jak się z niego korzysta.</string>
+    <string name="about_doc_features_desc">Co robi Heydrun i jak się z niego korzysta.</string>
     <string name="about_doc_reference">Dokumentacja</string>
     <string name="about_doc_reference_desc">Wszystkie możliwości IRCv3 i wszystkie ustawienia, w całości.</string>
     <string name="about_doc_commands">Komendy</string>
@@ -1197,7 +1197,7 @@
     <string name="vm_names_none">NAMES dla %1$s: (brak)</string>
     <string name="vm_names_header">NAMES dla %1$s (%2$s):</string>
     <string name="vm_log_write_failed">Zapis dziennika nie powiódł się dla %1$s: %2$s</string>
-    <string name="vm_dcc_lan_perm">DCC od %1$s: wymagane uprawnienie do sieci lokalnej (Android 17+). Przyznaj je w Ustawienia → Aplikacje → HexDroid → Uprawnienia.</string>
+    <string name="vm_dcc_lan_perm">DCC od %1$s: wymagane uprawnienie do sieci lokalnej (Android 17+). Przyznaj je w Ustawienia → Aplikacje → Heydrun → Uprawnienia.</string>
     <string name="vm_dcc_accepted_passive">Zaakceptowano pasywną ofertę DCC: %1$s (nasłuchiwanie na %2$s)%3$s</string>
     <string name="vm_dcc_resume_requested">Zażądano DCC RESUME dla %1$s od bajtu %2$s…</string>
     <string name="vm_dcc_resume_agreed">Nadawca zaakceptował RESUME od bajtu %1$s (prosiliśmy o %2$s)</string>
@@ -1214,7 +1214,7 @@
     <string name="vm_dcc_chat_connected">DCC CHAT połączony z %1$s</string>
     <string name="vm_dcc_chat_not_connected">DCC CHAT nie jest połączony.</string>
     <string name="vm_dcc_chat_send_failed">Wysyłanie w DCC CHAT nie powiodło się: %1$s</string>
-    <string name="vm_dcc_chat_lan_perm">DCC CHAT od %1$s: wymagane uprawnienie do sieci lokalnej (Android 17+). Przyznaj je w Ustawienia → Aplikacje → HexDroid → Uprawnienia.</string>
+    <string name="vm_dcc_chat_lan_perm">DCC CHAT od %1$s: wymagane uprawnienie do sieci lokalnej (Android 17+). Przyznaj je w Ustawienia → Aplikacje → Heydrun → Uprawnienia.</string>
     <string name="vm_dcc_chat_connecting">Łączenie DCC CHAT z %1$s (%2$s:%3$s)…</string>
     <string name="vm_dcc_chat_connect_failed">Połączenie DCC CHAT nie powiodło się: %1$s</string>
     <string name="vm_dcc_chat_rejected">Odrzucono ofertę DCC CHAT od %1$s</string>
@@ -1304,7 +1304,7 @@
     <string name="core_disconnect_server_error">Błąd serwera: %1$s</string>
     <string name="core_disconnect_tls_fingerprint_changed">Zmienił się odcisk palca certyfikatu TLS</string>
     <string name="core_disconnect_tls_hostname_mismatch">Certyfikat TLS nie jest ważny dla tego hosta</string>
-    <string name="vm_cert_hostname_grace">Niezgodna nazwa hosta w certyfikacie: połączono z %1$s, ale certyfikat wystawiono dla: %2$s. HexDroid wcześniej tego nie sprawdzał, więc te nazwy zostały jednorazowo zaakceptowane, aby ten profil nadal działał, a połączenie jest ponawiane. Jeśli się tego nie spodziewasz, otwórz ustawienia sieci i dotknij „Przestań ufać tym nazwom”.</string>
+    <string name="vm_cert_hostname_grace">Niezgodna nazwa hosta w certyfikacie: połączono z %1$s, ale certyfikat wystawiono dla: %2$s. Heydrun wcześniej tego nie sprawdzał, więc te nazwy zostały jednorazowo zaakceptowane, aby ten profil nadal działał, a połączenie jest ponawiane. Jeśli się tego nie spodziewasz, otwórz ustawienia sieci i dotknij „Przestań ufać tym nazwom”.</string>
     <string name="core_disconnect_connect_failed">Połączenie nie powiodło się: %1$s</string>
     <string name="core_disconnect_connection_error">Błąd połączenia: %1$s</string>
     <string name="core_disconnect_registration_timeout">Przekroczono czas rejestracji</string>
@@ -1391,7 +1391,7 @@
     <string name="core_reg_hint_invalid_code">(sprawdź ponownie kod z wiadomości weryfikacyjnej)</string>
     <string name="core_reg_hint_not_connected">(poczekaj na pełne połączenie i spróbuj ponownie)</string>
     <string name="core_reg_hint_temp_unavailable">(spróbuj później)</string>
-    <string name="core_age_plaintext_refused">+AGE jest włączone dla %1$s, ale ta wiadomość nie była zaszyfrowana, więc NIE została wysłana (HexDroid nie wyśle jej otwartym tekstem). Wyłącz tutaj +AGE, aby rozmawiać normalnie.</string>
+    <string name="core_age_plaintext_refused">+AGE jest włączone dla %1$s, ale ta wiadomość nie była zaszyfrowana, więc NIE została wysłana (Heydrun nie wyśle jej otwartym tekstem). Wyłącz tutaj +AGE, aby rozmawiać normalnie.</string>
     <string name="core_nick_still_in_use">%1$s jest nadal zajęty; ponawianie odbywa się po cichu w tle (zawieszona sesja zwykle znika w ciągu kilku minut).</string>
     <string name="core_nick_gave_up">Zaprzestano prób odzyskania %1$s, nick jest nadal zajęty. Użyj /nick %1$s, aby spróbować ponownie.</string>
     <string name="core_oversize_line_dropped">Odrzucono zbyt duży przychodzący wiersz IRC (&gt;32 KiB). Połączenie utrzymane; kolejne odrzucenia będą ciche.</string>
@@ -1921,8 +1921,8 @@
     <string name="notif_reply_hint">Odpowiedz…</string>
     <string name="notif_quit">Rozłącz</string>
     <string name="notif_reply_not_sent_title">Nie wysłano odpowiedzi: brak połączenia</string>
-    <string name="notif_reply_not_sent_text">Otwórz HexDroid i połącz się ponownie, aby wysłać odpowiedź do %1$s</string>
-    <string name="notif_channel_connection_desc">Stan połączenia, gdy HexDroid IRC jest połączony</string>
+    <string name="notif_reply_not_sent_text">Otwórz Heydrun i połącz się ponownie, aby wysłać odpowiedź do %1$s</string>
+    <string name="notif_channel_connection_desc">Stan połączenia, gdy Heydrun jest połączony</string>
     <string name="notif_channel_errors">Błędy IRC</string>
     <string name="notif_channel_errors_desc">Błędy serwera i połączenia (tylko gdy włączone dla danej sieci)</string>
     <string name="notif_channel_group_networks">Sieci IRC</string>
@@ -1950,7 +1950,7 @@
     <string name="channel_settings_reset">Resetuj</string>
     <string name="notif_self_name">Ty</string>
     <string name="bubble_label">Rozmowa</string>
-    <string name="bubble_open_app">Otwórz w HexDroid</string>
+    <string name="bubble_open_app">Otwórz w Heydrun</string>
     <string name="bubble_message_hint">Wiadomość</string>
     <string name="bubble_send">Wyślij</string>
     <string name="menu_search_logs">Przeszukaj logi</string>
@@ -2026,7 +2026,7 @@
     <string name="mentions_dismiss">Usuń z listy</string>
     <string name="menu_notify_list">Lista obserwowanych</string>
     <string name="notify_list_title">Lista obserwowanych: %1$s</string>
-    <string name="notify_list_desc">Serwer informuje HexDroid, gdy te osoby łączą się lub rozłączają.</string>
+    <string name="notify_list_desc">Serwer informuje Heydrun, gdy te osoby łączą się lub rozłączają.</string>
     <string name="notify_add">Dodaj</string>
     <string name="notify_add_hint">Nick</string>
     <string name="notify_empty">Na liście obserwowanych nie ma jeszcze nikogo.</string>
@@ -2078,18 +2078,18 @@
     <string name="setting_paste_service_desc">Dokąd „Prześlij jako paste” wysyła długi tekst. Domyślnie pastebin.cloud. Możesz wpisać adres api.php innej witryny Paste lub dowolną usługę, która przyjmuje tekst jako treść żądania i odpowiada linkiem. Zostaw puste, aby zamiast tego użyć usługi przesyłania sieci, jeśli ją ma.</string>
     <string name="setting_paste_service_https">Musi to być adres https://</string>
     <string name="setting_link_previews">Podgląd linków</string>
-    <string name="setting_link_previews_desc">Pokazuje tytuł podlinkowanej strony pod wiadomością. HexDroid sam pobiera stronę, więc witryna widzi twój adres IP. Tylko linki https w publicznym internecie i nigdy w sieci korzystającej z proxy.</string>
+    <string name="setting_link_previews_desc">Pokazuje tytuł podlinkowanej strony pod wiadomością. Heydrun sam pobiera stronę, więc witryna widzi twój adres IP. Tylko linki https w publicznym internecie i nigdy w sieci korzystającej z proxy.</string>
     <string name="setting_notify_list_alerts">Alerty listy obserwowanych</string>
     <string name="setting_notify_list_alerts_desc">Pokaż powiadomienie, gdy ktoś z listy obserwowanych danej sieci się połączy.</string>
     <string name="setting_auto_away">Automatyczna nieobecność</string>
-    <string name="setting_auto_away_desc">Oznacza cię jako nieobecnego, gdy HexDroid jest przez jakiś czas w tle, i jako obecnego po powrocie. Nieobecność ustawiona przez ciebie pozostaje bez zmian.</string>
+    <string name="setting_auto_away_desc">Oznacza cię jako nieobecnego, gdy Heydrun jest przez jakiś czas w tle, i jako obecnego po powrocie. Nieobecność ustawiona przez ciebie pozostaje bez zmian.</string>
     <string name="setting_auto_away_minutes">Minuty w tle</string>
     <string name="setting_auto_away_message">Wiadomość nieobecności</string>
     <string name="setting_auto_away_bouncers">Także dla połączeń przez bouncer</string>
     <string name="setting_auto_away_bouncers_desc">Domyślnie wyłączone, bo bouncer zwykle sam oznacza cię jako nieobecnego, gdy nie jest połączony żaden klient.</string>
     <string name="auto_away_default">Nieobecny (auto)</string>
     <string name="setting_theme_colour">Kolor akcentu</string>
-    <string name="theme_colour_default">Niebieski HexDroid</string>
+    <string name="theme_colour_default">Niebieski Heydrun</string>
     <string name="theme_colour_dynamic">Kolory tapety</string>
     <string name="theme_colour_teal">Morski</string>
     <string name="theme_colour_green">Zielony</string>

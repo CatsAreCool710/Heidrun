@@ -2,7 +2,7 @@
     <string name="app_name">‏Heydrun</string>
 
     <!-- Welcome / Setup Screen -->
-    <string name="welcome_title">مرحبًا في HexDroid</string>
+    <string name="welcome_title">مرحبًا في Heydrun</string>
     <string name="welcome_subtitle">دعنا نعدّك قبل البدء.</string>
     <string name="welcome_language_label">اللغة</string>
     <string name="welcome_nick_label">الاسم المستعار</string>
@@ -275,7 +275,7 @@
 
     <!-- Tour steps -->
     <string name="tour_add_network_title">شبكاتك</string>
-    <string name="tour_add_network_body">اضغط + لإضافة خادم، أو عدّل الموجود. يأتي HexDroid مع بعض الشبكات الافتراضية.</string>
+    <string name="tour_add_network_body">اضغط + لإضافة خادم، أو عدّل الموجود. يأتي Heydrun مع بعض الشبكات الافتراضية.</string>
     <string name="tour_connect_title">اتصال</string>
     <string name="tour_connect_body">اضغط اتصال لفتح اتصال. يمكنك الاتصال بعدة شبكات في الوقت نفسه.</string>
     <string name="tour_switcher_title">قائمة المخازن</string>
@@ -517,7 +517,7 @@
     <string name="menu_disconnect">قطع الاتصال</string>
     <string name="menu_exit">خروج</string>
     <string name="menu_float">نافذة عائمة</string>
-    <string name="float_needs_permission">اسمح لـ HexDroid بالظهور فوق التطبيقات الأخرى لاستخدام النافذة العائمة</string>
+    <string name="float_needs_permission">اسمح لـ Heydrun بالظهور فوق التطبيقات الأخرى لاستخدام النافذة العائمة</string>
     <string name="float_resize">تغيير حجم النافذة</string>
 
     <!-- ChatScreen tail -->
@@ -644,15 +644,15 @@
     <string name="network_cert_selected">المحدد: %1$s</string>
     <string name="network_cert_none">لم يتم اختيار شهادة.</string>
     <string name="netcert_title">شهادة لهذه الشبكة</string>
-    <string name="netcert_desc">يقدّم HexDroid شهادة مخصّصة لهذه الشبكة فقط، لتتمكن من تسجيل الدخول عبر SASL EXTERNAL.</string>
+    <string name="netcert_desc">يقدّم Heydrun شهادة مخصّصة لهذه الشبكة فقط، لتتمكن من تسجيل الدخول عبر SASL EXTERNAL.</string>
     <string name="netcert_pending">تُنشأ عند أول اتصال</string>
     <string name="netcert_fingerprint">البصمة: %1$s</string>
     <string name="netcert_add_nickserv">إضافة إلى حساب %1$s</string>
     <string name="netcert_add_sent">أُرسلت الشهادة إلى %1$s. راجع مخزن الخادم لرؤية الرد، ثم غيّر SASL إلى EXTERNAL.</string>
     <string name="netcert_not_connected">اتصل بهذه الشبكة وعرّف نفسك لدى خدماتها أولًا</string>
     <string name="core_netcert_unavailable">*** تعذّر إنشاء شهادة هذه الشبكة، لذا أنت متصل بدونها.</string>
-    <string name="core_netcert_created">*** يقدّم HexDroid الآن شهادة مخصّصة لهذه الشبكة فقط، لتتمكن من تسجيل الدخول عبر SASL EXTERNAL. يمكنك إيقاف ذلك من إعدادات شهادة TLS للشبكة.</string>
-    <string name="vm_auth_sasl_netcert">إن أُعيد تثبيت HexDroid أو استعادته، فشهادة هذه الشبكة جديدة: عرّف نفسك بكلمة المرور، ثم أضفها إلى حسابك مجددًا من إعدادات شهادة الشبكة.</string>
+    <string name="core_netcert_created">*** يقدّم Heydrun الآن شهادة مخصّصة لهذه الشبكة فقط، لتتمكن من تسجيل الدخول عبر SASL EXTERNAL. يمكنك إيقاف ذلك من إعدادات شهادة TLS للشبكة.</string>
+    <string name="vm_auth_sasl_netcert">إن أُعيد تثبيت Heydrun أو استعادته، فشهادة هذه الشبكة جديدة: عرّف نفسك بكلمة المرور، ثم أضفها إلى حسابك مجددًا من إعدادات شهادة الشبكة.</string>
     <string name="network_cert_pem_hint">يجب أن يتضمن ملف .pem كلاً من شهادتك والمفتاح الخاص.</string>
     <string name="network_cert_choose_pem">اختيار .pem / .crt / .cer</string>
     <string name="network_cert_replace_pem">استبدال .pem / .crt / .cer</string>
@@ -826,7 +826,7 @@
     <string name="about_doc_getting_started">البدء</string>
     <string name="about_doc_getting_started_desc">اتصل في ثلاث خطوات، ثم اضبط الحسابات وخوادم البونسر.</string>
     <string name="about_doc_features">الميزات</string>
-    <string name="about_doc_features_desc">ما يفعله HexDroid وكيف يبدو استخدامه.</string>
+    <string name="about_doc_features_desc">ما يفعله Heydrun وكيف يبدو استخدامه.</string>
     <string name="about_doc_reference">المرجع</string>
     <string name="about_doc_reference_desc">كل قدرات IRCv3 وكل إعداد، بالكامل.</string>
     <string name="about_doc_commands">الأوامر</string>
@@ -1197,7 +1197,7 @@
     <string name="vm_names_none">‏NAMES لـ %1$s: (لا شيء)</string>
     <string name="vm_names_header">‏NAMES لـ %1$s (%2$s):</string>
     <string name="vm_log_write_failed">فشلت كتابة السجل لـ %1$s: %2$s</string>
-    <string name="vm_dcc_lan_perm">‏DCC من %1$s: يلزم إذن الشبكة المحلية (Android 17+). امنحه من الإعدادات ← التطبيقات ← HexDroid ← الأذونات.</string>
+    <string name="vm_dcc_lan_perm">‏DCC من %1$s: يلزم إذن الشبكة المحلية (Android 17+). امنحه من الإعدادات ← التطبيقات ← Heydrun ← الأذونات.</string>
     <string name="vm_dcc_accepted_passive">قُبل عرض DCC السلبي: %1$s (الإنصات على %2$s)%3$s</string>
     <string name="vm_dcc_resume_requested">طُلب DCC RESUME لـ %1$s عند %2$s بايت…</string>
     <string name="vm_dcc_resume_agreed">قبل المرسل RESUME عند %1$s بايت (طلبنا %2$s)</string>
@@ -1214,7 +1214,7 @@
     <string name="vm_dcc_chat_connected">اتصل DCC CHAT بـ %1$s</string>
     <string name="vm_dcc_chat_not_connected">‏DCC CHAT غير متصل.</string>
     <string name="vm_dcc_chat_send_failed">فشل الإرسال في DCC CHAT: %1$s</string>
-    <string name="vm_dcc_chat_lan_perm">‏DCC CHAT من %1$s: يلزم إذن الشبكة المحلية (Android 17+). امنحه من الإعدادات ← التطبيقات ← HexDroid ← الأذونات.</string>
+    <string name="vm_dcc_chat_lan_perm">‏DCC CHAT من %1$s: يلزم إذن الشبكة المحلية (Android 17+). امنحه من الإعدادات ← التطبيقات ← Heydrun ← الأذونات.</string>
     <string name="vm_dcc_chat_connecting">جارٍ توصيل DCC CHAT بـ %1$s (%2$s:%3$s)…</string>
     <string name="vm_dcc_chat_connect_failed">فشل اتصال DCC CHAT: %1$s</string>
     <string name="vm_dcc_chat_rejected">رُفض عرض DCC CHAT من %1$s</string>
@@ -1304,7 +1304,7 @@
     <string name="core_disconnect_server_error">خطأ الخادم: %1$s</string>
     <string name="core_disconnect_tls_fingerprint_changed">تغيّرت بصمة شهادة TLS</string>
     <string name="core_disconnect_tls_hostname_mismatch">شهادة TLS غير صالحة لهذا المضيف</string>
-    <string name="vm_cert_hostname_grace">عدم تطابق اسم المضيف في الشهادة: متصل بـ %1$s لكن الشهادة صادرة لـ: %2$s. لم يكن HexDroid يتحقق من ذلك سابقًا، لذا قُبلت هذه الأسماء مرة واحدة ليستمر هذا الملف الشخصي في العمل، وتجري إعادة محاولة الاتصال. إذا لم تكن تتوقع ذلك، فافتح إعدادات الشبكة واضغط «التوقف عن الوثوق بهذه الأسماء».</string>
+    <string name="vm_cert_hostname_grace">عدم تطابق اسم المضيف في الشهادة: متصل بـ %1$s لكن الشهادة صادرة لـ: %2$s. لم يكن Heydrun يتحقق من ذلك سابقًا، لذا قُبلت هذه الأسماء مرة واحدة ليستمر هذا الملف الشخصي في العمل، وتجري إعادة محاولة الاتصال. إذا لم تكن تتوقع ذلك، فافتح إعدادات الشبكة واضغط «التوقف عن الوثوق بهذه الأسماء».</string>
     <string name="core_disconnect_connect_failed">فشل الاتصال: %1$s</string>
     <string name="core_disconnect_connection_error">خطأ في الاتصال: %1$s</string>
     <string name="core_disconnect_registration_timeout">انتهت مهلة التسجيل</string>
@@ -1391,7 +1391,7 @@
     <string name="core_reg_hint_invalid_code">(أعد التحقق من الرمز الوارد في رسالة التحقق)</string>
     <string name="core_reg_hint_not_connected">(انتظر حتى يكتمل الاتصال، ثم حاول مرة أخرى)</string>
     <string name="core_reg_hint_temp_unavailable">(حاول مرة أخرى لاحقاً)</string>
-    <string name="core_age_plaintext_refused">‏+AGE مفعّل لـ %1$s لكن هذه الرسالة لم تكن مشفّرة، لذا لم تُرسل (لن يضعها HexDroid على الشبكة كنص واضح). عطّل +AGE هنا للدردشة بشكل طبيعي.</string>
+    <string name="core_age_plaintext_refused">‏+AGE مفعّل لـ %1$s لكن هذه الرسالة لم تكن مشفّرة، لذا لم تُرسل (لن يضعها Heydrun على الشبكة كنص واضح). عطّل +AGE هنا للدردشة بشكل طبيعي.</string>
     <string name="core_nick_still_in_use">‏%1$s ما زال مستخدماً؛ تُعاد المحاولة بهدوء في الخلفية (عادةً ما تنتهي الجلسة العالقة خلال بضع دقائق).</string>
     <string name="core_nick_gave_up">توقفت محاولات استعادة %1$s، وما زال مستخدماً. استخدم ‎/nick %1$s لإعادة المحاولة.</string>
     <string name="core_oversize_line_dropped">أُسقط سطر IRC وارد كبير جداً (&gt;32 كيبيبايت). تم إبقاء الاتصال؛ وستكون عمليات الإسقاط اللاحقة صامتة.</string>
@@ -1921,8 +1921,8 @@
     <string name="notif_reply_hint">رد…</string>
     <string name="notif_quit">قطع الاتصال</string>
     <string name="notif_reply_not_sent_title">لم يُرسل الرد: غير متصل</string>
-    <string name="notif_reply_not_sent_text">افتح HexDroid وأعد الاتصال لإرسال ردك إلى %1$s</string>
-    <string name="notif_channel_connection_desc">حالة الاتصال أثناء اتصال HexDroid IRC</string>
+    <string name="notif_reply_not_sent_text">افتح Heydrun وأعد الاتصال لإرسال ردك إلى %1$s</string>
+    <string name="notif_channel_connection_desc">حالة الاتصال أثناء اتصال Heydrun</string>
     <string name="notif_channel_errors">أخطاء IRC</string>
     <string name="notif_channel_errors_desc">أخطاء الخادم والاتصال (فقط عند تفعيلها لكل شبكة)</string>
     <string name="notif_channel_group_networks">شبكات IRC</string>
@@ -1950,7 +1950,7 @@
     <string name="channel_settings_reset">إعادة تعيين</string>
     <string name="notif_self_name">أنت</string>
     <string name="bubble_label">محادثة</string>
-    <string name="bubble_open_app">فتح في HexDroid</string>
+    <string name="bubble_open_app">فتح في Heydrun</string>
     <string name="bubble_message_hint">رسالة</string>
     <string name="bubble_send">إرسال</string>
     <string name="menu_search_logs">البحث في السجلات</string>
@@ -2026,7 +2026,7 @@
     <string name="mentions_dismiss">إزالة من القائمة</string>
     <string name="menu_notify_list">قائمة التنبيه</string>
     <string name="notify_list_title">قائمة التنبيه: %1$s</string>
-    <string name="notify_list_desc">يُعلم الخادم HexDroid عندما يتصل هؤلاء الأشخاص أو ينقطعون.</string>
+    <string name="notify_list_desc">يُعلم الخادم Heydrun عندما يتصل هؤلاء الأشخاص أو ينقطعون.</string>
     <string name="notify_add">إضافة</string>
     <string name="notify_add_hint">الاسم المستعار</string>
     <string name="notify_empty">لا أحد في قائمة التنبيه بعد.</string>
@@ -2078,18 +2078,18 @@
     <string name="setting_paste_service_desc">المكان الذي يرسل إليه خيار «رفع كـ paste» النص الطويل. الخدمة الافتراضية هي pastebin.cloud. يمكنك إدخال عنوان api.php لموقع Paste آخر، أو أي خدمة تقبل النص كمحتوى الطلب وترد برابط. اتركه فارغًا لاستخدام خدمة الرفع الخاصة بالشبكة بدلًا من ذلك، إن وُجدت.</string>
     <string name="setting_paste_service_https">يجب أن يكون عنوان https://</string>
     <string name="setting_link_previews">معاينة الروابط</string>
-    <string name="setting_link_previews_desc">يعرض عنوان صفحة الويب المرتبطة أسفل الرسالة. يجلب HexDroid الصفحة بنفسه، لذا يرى الموقع عنوان IP الخاص بك. روابط https على الإنترنت العام فقط، وأبدًا على شبكة تستخدم وكيلًا.</string>
+    <string name="setting_link_previews_desc">يعرض عنوان صفحة الويب المرتبطة أسفل الرسالة. يجلب Heydrun الصفحة بنفسه، لذا يرى الموقع عنوان IP الخاص بك. روابط https على الإنترنت العام فقط، وأبدًا على شبكة تستخدم وكيلًا.</string>
     <string name="setting_notify_list_alerts">تنبيهات قائمة التنبيه</string>
     <string name="setting_notify_list_alerts_desc">عرض إشعار عندما يتصل شخص من قائمة التنبيه لشبكة ما.</string>
     <string name="setting_auto_away">الغياب التلقائي</string>
-    <string name="setting_auto_away_desc">يضعك في حالة غياب عندما يبقى HexDroid في الخلفية لفترة، ويعيدك عند عودتك. لا يغيّر حالة الغياب التي تضبطها بنفسك.</string>
+    <string name="setting_auto_away_desc">يضعك في حالة غياب عندما يبقى Heydrun في الخلفية لفترة، ويعيدك عند عودتك. لا يغيّر حالة الغياب التي تضبطها بنفسك.</string>
     <string name="setting_auto_away_minutes">الدقائق في الخلفية</string>
     <string name="setting_auto_away_message">رسالة الغياب</string>
     <string name="setting_auto_away_bouncers">على اتصالات الـ bouncer أيضًا</string>
     <string name="setting_auto_away_bouncers_desc">متوقف افتراضيًا، لأن الـ bouncer يضعك عادة في حالة غياب بنفسه عندما لا يكون أي عميل متصلًا.</string>
     <string name="auto_away_default">غائب (تلقائي)</string>
     <string name="setting_theme_colour">لون التمييز</string>
-    <string name="theme_colour_default">أزرق HexDroid</string>
+    <string name="theme_colour_default">أزرق Heydrun</string>
     <string name="theme_colour_dynamic">ألوان الخلفية</string>
     <string name="theme_colour_teal">أزرق مخضر</string>
     <string name="theme_colour_green">أخضر</string>

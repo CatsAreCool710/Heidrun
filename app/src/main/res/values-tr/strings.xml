@@ -2,7 +2,7 @@
     <string name="app_name">Heydrun</string>
 
     <!-- Welcome / Setup Screen -->
-    <string name="welcome_title">HexDroid\'e Hoş Geldiniz</string>
+    <string name="welcome_title">Heydrun\'e Hoş Geldiniz</string>
     <string name="welcome_subtitle">Başlamadan önce sizi ayarlayalım.</string>
     <string name="welcome_language_label">Dil</string>
     <string name="welcome_nick_label">Takma ad</string>
@@ -275,7 +275,7 @@
 
     <!-- Tour steps -->
     <string name="tour_add_network_title">Ağlarınız</string>
-    <string name="tour_add_network_body">Bir sunucu eklemek için + simgesine dokunun veya mevcut olanları düzenleyin. HexDroid birkaç varsayılanla birlikte gelir.</string>
+    <string name="tour_add_network_body">Bir sunucu eklemek için + simgesine dokunun veya mevcut olanları düzenleyin. Heydrun birkaç varsayılanla birlikte gelir.</string>
     <string name="tour_connect_title">Bağlan</string>
     <string name="tour_connect_body">Bağlantı açmak için Bağlan\'a dokunun. Aynı anda birden fazla ağa bağlanabilirsiniz.</string>
     <string name="tour_switcher_title">Tampon listesi</string>
@@ -517,7 +517,7 @@
     <string name="menu_disconnect">Bağlantıyı kes</string>
     <string name="menu_exit">Çıkış</string>
     <string name="menu_float">Yüzen pencere</string>
-    <string name="float_needs_permission">Yüzen pencereyi kullanmak için HexDroid\'in diğer uygulamaların üzerinde görüntülenmesine izin verin</string>
+    <string name="float_needs_permission">Yüzen pencereyi kullanmak için Heydrun\'in diğer uygulamaların üzerinde görüntülenmesine izin verin</string>
     <string name="float_resize">Pencereyi yeniden boyutlandır</string>
 
     <!-- ChatScreen tail -->
@@ -644,15 +644,15 @@
     <string name="network_cert_selected">Seçildi: %1$s</string>
     <string name="network_cert_none">Sertifika seçilmedi.</string>
     <string name="netcert_title">Bu ağ için sertifika</string>
-    <string name="netcert_desc">HexDroid yalnızca bu ağ için oluşturulmuş bir sertifika sunar; böylece SASL EXTERNAL ile giriş yapabilirsiniz.</string>
+    <string name="netcert_desc">Heydrun yalnızca bu ağ için oluşturulmuş bir sertifika sunar; böylece SASL EXTERNAL ile giriş yapabilirsiniz.</string>
     <string name="netcert_pending">İlk bağlantıda oluşturulur</string>
     <string name="netcert_fingerprint">Parmak izi: %1$s</string>
     <string name="netcert_add_nickserv">%1$s hesabına ekle</string>
     <string name="netcert_add_sent">Sertifika %1$s\'e gönderildi. Yanıtı sunucu arabelleğinde kontrol edin, ardından SASL\'ı EXTERNAL olarak değiştirin.</string>
     <string name="netcert_not_connected">Önce bu ağa bağlanın ve ağın hizmetlerinde kimliğinizi doğrulayın</string>
     <string name="core_netcert_unavailable">*** Bu ağın sertifikası oluşturulamadı, bu yüzden sertifikasız bağlandınız.</string>
-    <string name="core_netcert_created">*** HexDroid artık yalnızca bu ağ için oluşturulmuş bir sertifika sunuyor; böylece SASL EXTERNAL ile giriş yapabilirsiniz. Bunu ağın TLS sertifikası ayarlarından kapatabilirsiniz.</string>
-    <string name="vm_auth_sasl_netcert">HexDroid yeniden yüklendiyse veya geri yüklendiyse bu ağın sertifikası yenidir: parolanızla kimliğinizi doğrulayın, ardından ağın sertifika ayarlarından hesabınıza yeniden ekleyin.</string>
+    <string name="core_netcert_created">*** Heydrun artık yalnızca bu ağ için oluşturulmuş bir sertifika sunuyor; böylece SASL EXTERNAL ile giriş yapabilirsiniz. Bunu ağın TLS sertifikası ayarlarından kapatabilirsiniz.</string>
+    <string name="vm_auth_sasl_netcert">Heydrun yeniden yüklendiyse veya geri yüklendiyse bu ağın sertifikası yenidir: parolanızla kimliğinizi doğrulayın, ardından ağın sertifika ayarlarından hesabınıza yeniden ekleyin.</string>
     <string name="network_cert_pem_hint">.pem hem sertifikanızı hem de özel anahtarınızı içermelidir.</string>
     <string name="network_cert_choose_pem">.pem / .crt / .cer seç</string>
     <string name="network_cert_replace_pem">.pem / .crt / .cer değiştir</string>
@@ -826,7 +826,7 @@
     <string name="about_doc_getting_started">Başlarken</string>
     <string name="about_doc_getting_started_desc">Üç adımda bağlanın, ardından hesapları ve bouncer\'ları ayarlayın.</string>
     <string name="about_doc_features">Özellikler</string>
-    <string name="about_doc_features_desc">HexDroid ne yapar ve kullanımı nasıldır.</string>
+    <string name="about_doc_features_desc">Heydrun ne yapar ve kullanımı nasıldır.</string>
     <string name="about_doc_reference">Başvuru</string>
     <string name="about_doc_reference_desc">Tüm IRCv3 yetenekleri ve tüm ayarlar, eksiksiz.</string>
     <string name="about_doc_commands">Komutlar</string>
@@ -1197,7 +1197,7 @@
     <string name="vm_names_none">%1$s için NAMES: (yok)</string>
     <string name="vm_names_header">%1$s için NAMES (%2$s):</string>
     <string name="vm_log_write_failed">%1$s için günlük yazma başarısız: %2$s</string>
-    <string name="vm_dcc_lan_perm">%1$s kaynaklı DCC: yerel ağ izni gerekiyor (Android 17+). Ayarlar → Uygulamalar → HexDroid → İzinler yolundan verin.</string>
+    <string name="vm_dcc_lan_perm">%1$s kaynaklı DCC: yerel ağ izni gerekiyor (Android 17+). Ayarlar → Uygulamalar → Heydrun → İzinler yolundan verin.</string>
     <string name="vm_dcc_accepted_passive">Pasif DCC teklifi kabul edildi: %1$s (%2$s üzerinde dinleniyor)%3$s</string>
     <string name="vm_dcc_resume_requested">%1$s için %2$s bayttan DCC RESUME istendi…</string>
     <string name="vm_dcc_resume_agreed">Gönderen %1$s bayttan RESUME kabul etti (biz %2$s istemiştik)</string>
@@ -1214,7 +1214,7 @@
     <string name="vm_dcc_chat_connected">DCC CHAT bağlandı: %1$s</string>
     <string name="vm_dcc_chat_not_connected">DCC CHAT bağlı değil.</string>
     <string name="vm_dcc_chat_send_failed">DCC CHAT gönderimi başarısız: %1$s</string>
-    <string name="vm_dcc_chat_lan_perm">%1$s kaynaklı DCC CHAT: yerel ağ izni gerekiyor (Android 17+). Ayarlar → Uygulamalar → HexDroid → İzinler yolundan verin.</string>
+    <string name="vm_dcc_chat_lan_perm">%1$s kaynaklı DCC CHAT: yerel ağ izni gerekiyor (Android 17+). Ayarlar → Uygulamalar → Heydrun → İzinler yolundan verin.</string>
     <string name="vm_dcc_chat_connecting">DCC CHAT bağlanıyor: %1$s (%2$s:%3$s)…</string>
     <string name="vm_dcc_chat_connect_failed">DCC CHAT bağlantısı başarısız: %1$s</string>
     <string name="vm_dcc_chat_rejected">%1$s kaynaklı DCC CHAT teklifi reddedildi</string>
@@ -1304,7 +1304,7 @@
     <string name="core_disconnect_server_error">Sunucu hatası: %1$s</string>
     <string name="core_disconnect_tls_fingerprint_changed">TLS sertifikası parmak izi değişti</string>
     <string name="core_disconnect_tls_hostname_mismatch">TLS sertifikası bu ana makine için geçerli değil</string>
-    <string name="vm_cert_hostname_grace">Sertifika ana makine adı uyuşmuyor: %1$s adresine bağlanıldı ancak sertifika şunun için verilmiş: %2$s. HexDroid bunu daha önce denetlemiyordu, bu yüzden bu profil çalışmaya devam etsin diye bu adlar bir kez kabul edildi ve bağlantı yeniden deneniyor. Bunu beklemiyorsanız ağ ayarlarını açıp \'Bu adlara güvenmeyi bırak\' düğmesine dokunun.</string>
+    <string name="vm_cert_hostname_grace">Sertifika ana makine adı uyuşmuyor: %1$s adresine bağlanıldı ancak sertifika şunun için verilmiş: %2$s. Heydrun bunu daha önce denetlemiyordu, bu yüzden bu profil çalışmaya devam etsin diye bu adlar bir kez kabul edildi ve bağlantı yeniden deneniyor. Bunu beklemiyorsanız ağ ayarlarını açıp \'Bu adlara güvenmeyi bırak\' düğmesine dokunun.</string>
     <string name="core_disconnect_connect_failed">Bağlantı kurulamadı: %1$s</string>
     <string name="core_disconnect_connection_error">Bağlantı hatası: %1$s</string>
     <string name="core_disconnect_registration_timeout">Kayıt zaman aşımı</string>
@@ -1391,7 +1391,7 @@
     <string name="core_reg_hint_invalid_code">(doğrulama mesajındaki kodu yeniden denetleyin)</string>
     <string name="core_reg_hint_not_connected">(tam olarak bağlanmayı bekleyip yeniden deneyin)</string>
     <string name="core_reg_hint_temp_unavailable">(daha sonra yeniden deneyin)</string>
-    <string name="core_age_plaintext_refused">%1$s için +AGE açık ancak bu mesaj şifrelenmemişti, bu yüzden gönderilmedi (HexDroid onu ağa açık biçimde koymaz). Normal sohbet için +AGE özelliğini burada kapatın.</string>
+    <string name="core_age_plaintext_refused">%1$s için +AGE açık ancak bu mesaj şifrelenmemişti, bu yüzden gönderilmedi (Heydrun onu ağa açık biçimde koymaz). Normal sohbet için +AGE özelliğini burada kapatın.</string>
     <string name="core_nick_still_in_use">%1$s hâlâ kullanımda; arka planda sessizce yeniden deneniyor (askıda kalan oturum genellikle birkaç dakika içinde temizlenir).</string>
     <string name="core_nick_gave_up">%1$s geri alınmaya çalışılmaktan vazgeçildi, hâlâ kullanımda. Yeniden denemek için /nick %1$s kullanın.</string>
     <string name="core_oversize_line_dropped">Aşırı büyük bir gelen IRC satırı atıldı (&gt;32 KiB). Bağlantı korundu; sonraki atmalar sessiz olacak.</string>
@@ -1921,8 +1921,8 @@
     <string name="notif_reply_hint">Yanıtla…</string>
     <string name="notif_quit">Bağlantıyı kes</string>
     <string name="notif_reply_not_sent_title">Yanıt gönderilmedi: bağlı değil</string>
-    <string name="notif_reply_not_sent_text">Yanıtınızı %1$s hedefine göndermek için HexDroid\'i açıp yeniden bağlanın</string>
-    <string name="notif_channel_connection_desc">HexDroid IRC bağlıyken bağlantı durumu</string>
+    <string name="notif_reply_not_sent_text">Yanıtınızı %1$s hedefine göndermek için Heydrun\'i açıp yeniden bağlanın</string>
+    <string name="notif_channel_connection_desc">Heydrun bağlıyken bağlantı durumu</string>
     <string name="notif_channel_errors">IRC hataları</string>
     <string name="notif_channel_errors_desc">Sunucu ve bağlantı hataları (yalnızca ağ başına açıldığında)</string>
     <string name="notif_channel_group_networks">IRC ağları</string>
@@ -1950,7 +1950,7 @@
     <string name="channel_settings_reset">Sıfırla</string>
     <string name="notif_self_name">Siz</string>
     <string name="bubble_label">Sohbet</string>
-    <string name="bubble_open_app">HexDroid\'de aç</string>
+    <string name="bubble_open_app">Heydrun\'de aç</string>
     <string name="bubble_message_hint">Mesaj</string>
     <string name="bubble_send">Gönder</string>
     <string name="menu_search_logs">Kayıtlarda ara</string>
@@ -2026,7 +2026,7 @@
     <string name="mentions_dismiss">Listeden kaldır</string>
     <string name="menu_notify_list">Bildirim listesi</string>
     <string name="notify_list_title">Bildirim listesi: %1$s</string>
-    <string name="notify_list_desc">Sunucu, bu kişiler çevrimiçi ya da çevrimdışı olduğunda HexDroid’e haber verir.</string>
+    <string name="notify_list_desc">Sunucu, bu kişiler çevrimiçi ya da çevrimdışı olduğunda Heydrun’e haber verir.</string>
     <string name="notify_add">Ekle</string>
     <string name="notify_add_hint">Nick</string>
     <string name="notify_empty">Bildirim listesinde henüz kimse yok.</string>
@@ -2078,18 +2078,18 @@
     <string name="setting_paste_service_desc">“Paste olarak yükle”nin uzun metni gönderdiği yer. Varsayılan pastebin.cloud. Başka bir Paste sitesinin api.php adresini ya da metni istek gövdesi olarak alıp bağlantıyla yanıt veren herhangi bir hizmeti girebilirsin. Bunun yerine ağın kendi yükleme hizmetini kullanmak için boş bırak (varsa).</string>
     <string name="setting_paste_service_https">https:// adresi olmalı</string>
     <string name="setting_link_previews">Bağlantı önizlemeleri</string>
-    <string name="setting_link_previews_desc">Bağlantı verilen web sayfasının başlığını mesajın altında gösterir. Sayfayı HexDroid kendisi indirir, bu yüzden site IP adresini görür. Yalnızca genel internetteki https bağlantıları ve proxy kullanan bir ağda asla.</string>
+    <string name="setting_link_previews_desc">Bağlantı verilen web sayfasının başlığını mesajın altında gösterir. Sayfayı Heydrun kendisi indirir, bu yüzden site IP adresini görür. Yalnızca genel internetteki https bağlantıları ve proxy kullanan bir ağda asla.</string>
     <string name="setting_notify_list_alerts">Bildirim listesi uyarıları</string>
     <string name="setting_notify_list_alerts_desc">Bir ağın bildirim listesindeki biri çevrimiçi olduğunda bildirim göster.</string>
     <string name="setting_auto_away">Otomatik uzakta</string>
-    <string name="setting_auto_away_desc">HexDroid bir süre arka planda kaldığında seni uzakta, döndüğünde de geri döndü olarak işaretler. Kendin ayarladığın uzakta durumuna dokunmaz.</string>
+    <string name="setting_auto_away_desc">Heydrun bir süre arka planda kaldığında seni uzakta, döndüğünde de geri döndü olarak işaretler. Kendin ayarladığın uzakta durumuna dokunmaz.</string>
     <string name="setting_auto_away_minutes">Arka planda geçen dakika</string>
     <string name="setting_auto_away_message">Uzakta mesajı</string>
     <string name="setting_auto_away_bouncers">Bouncer bağlantılarında da</string>
     <string name="setting_auto_away_bouncers_desc">Varsayılan olarak kapalı, çünkü bouncer genellikle bağlı istemci yokken seni kendisi uzakta olarak işaretler.</string>
     <string name="auto_away_default">Uzakta (otomatik)</string>
     <string name="setting_theme_colour">Vurgu rengi</string>
-    <string name="theme_colour_default">HexDroid mavisi</string>
+    <string name="theme_colour_default">Heydrun mavisi</string>
     <string name="theme_colour_dynamic">Duvar kâğıdı renkleri</string>
     <string name="theme_colour_teal">Camgöbeği</string>
     <string name="theme_colour_green">Yeşil</string>

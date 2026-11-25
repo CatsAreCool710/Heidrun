@@ -2,7 +2,7 @@
     <string name="app_name">Heydrun</string>
 
     <!-- Welcome / Setup Screen -->
-    <string name="welcome_title">欢迎使用 HexDroid</string>
+    <string name="welcome_title">欢迎使用 Heydrun</string>
     <string name="welcome_subtitle">在开始之前，让我们先完成设置。</string>
     <string name="welcome_language_label">语言</string>
     <string name="welcome_nick_label">昵称</string>
@@ -275,7 +275,7 @@
 
     <!-- Tour steps -->
     <string name="tour_add_network_title">你的网络</string>
-    <string name="tour_add_network_body">点按 + 添加服务器，或编辑已有项。HexDroid 自带几个默认网络。</string>
+    <string name="tour_add_network_body">点按 + 添加服务器，或编辑已有项。Heydrun 自带几个默认网络。</string>
     <string name="tour_connect_title">连接</string>
     <string name="tour_connect_body">点按“连接”以打开连接。你可以同时连接多个网络。</string>
     <string name="tour_switcher_title">缓冲区列表</string>
@@ -517,7 +517,7 @@
     <string name="menu_disconnect">断开连接</string>
     <string name="menu_exit">退出</string>
     <string name="menu_float">悬浮窗</string>
-    <string name="float_needs_permission">允许 HexDroid 显示在其他应用上层，以使用悬浮窗</string>
+    <string name="float_needs_permission">允许 Heydrun 显示在其他应用上层，以使用悬浮窗</string>
     <string name="float_resize">调整窗口大小</string>
 
     <!-- ChatScreen tail -->
@@ -644,15 +644,15 @@
     <string name="network_cert_selected">已选择: %1$s</string>
     <string name="network_cert_none">未选择证书。</string>
     <string name="netcert_title">此网络专用证书</string>
-    <string name="netcert_desc">HexDroid 会出示仅为此网络创建的证书，因此你可以用 SASL EXTERNAL 登录。</string>
+    <string name="netcert_desc">Heydrun 会出示仅为此网络创建的证书，因此你可以用 SASL EXTERNAL 登录。</string>
     <string name="netcert_pending">首次连接时创建</string>
     <string name="netcert_fingerprint">指纹：%1$s</string>
     <string name="netcert_add_nickserv">添加到 %1$s 帐户</string>
     <string name="netcert_add_sent">已将证书发送给 %1$s。请在服务器缓冲区查看回复，然后将 SASL 改为 EXTERNAL。</string>
     <string name="netcert_not_connected">请先连接此网络并在其服务中完成身份验证</string>
     <string name="core_netcert_unavailable">*** 无法创建此网络的证书，因此你在没有证书的情况下连接。</string>
-    <string name="core_netcert_created">*** HexDroid 现在会出示仅为此网络创建的证书，因此你可以用 SASL EXTERNAL 登录。可在该网络的 TLS 证书设置中关闭此功能。</string>
-    <string name="vm_auth_sasl_netcert">如果重新安装或恢复了 HexDroid，此网络的证书是新的：请先用密码完成身份验证，然后在网络的证书设置中重新将它添加到你的帐户。</string>
+    <string name="core_netcert_created">*** Heydrun 现在会出示仅为此网络创建的证书，因此你可以用 SASL EXTERNAL 登录。可在该网络的 TLS 证书设置中关闭此功能。</string>
+    <string name="vm_auth_sasl_netcert">如果重新安装或恢复了 Heydrun，此网络的证书是新的：请先用密码完成身份验证，然后在网络的证书设置中重新将它添加到你的帐户。</string>
     <string name="network_cert_pem_hint">.pem 应包含您的证书和私钥。</string>
     <string name="network_cert_choose_pem">选择 .pem / .crt / .cer</string>
     <string name="network_cert_replace_pem">替换 .pem / .crt / .cer</string>
@@ -826,7 +826,7 @@
     <string name="about_doc_getting_started">快速上手</string>
     <string name="about_doc_getting_started_desc">三步完成连接，然后设置账户和 bouncer。</string>
     <string name="about_doc_features">功能</string>
-    <string name="about_doc_features_desc">HexDroid 能做什么，用起来是什么感觉。</string>
+    <string name="about_doc_features_desc">Heydrun 能做什么，用起来是什么感觉。</string>
     <string name="about_doc_reference">参考</string>
     <string name="about_doc_reference_desc">全部 IRCv3 能力和全部设置，完整收录。</string>
     <string name="about_doc_commands">命令</string>
@@ -1197,7 +1197,7 @@
     <string name="vm_names_none">%1$s 的 NAMES：（无）</string>
     <string name="vm_names_header">%1$s 的 NAMES（%2$s）：</string>
     <string name="vm_log_write_failed">%1$s 的日志写入失败：%2$s</string>
-    <string name="vm_dcc_lan_perm">来自 %1$s 的 DCC：需要本地网络权限（Android 17 及以上）。请在 设置 → 应用 → HexDroid → 权限 中授予。</string>
+    <string name="vm_dcc_lan_perm">来自 %1$s 的 DCC：需要本地网络权限（Android 17 及以上）。请在 设置 → 应用 → Heydrun → 权限 中授予。</string>
     <string name="vm_dcc_accepted_passive">已接受被动 DCC 请求：%1$s（正在 %2$s 上监听）%3$s</string>
     <string name="vm_dcc_resume_requested">已请求 %1$s 的 DCC RESUME，从第 %2$s 字节开始…</string>
     <string name="vm_dcc_resume_agreed">发送方接受了从第 %1$s 字节开始的 RESUME（我们请求的是 %2$s）</string>
@@ -1214,7 +1214,7 @@
     <string name="vm_dcc_chat_connected">DCC CHAT 已连接到 %1$s</string>
     <string name="vm_dcc_chat_not_connected">DCC CHAT 未连接。</string>
     <string name="vm_dcc_chat_send_failed">DCC CHAT 发送失败：%1$s</string>
-    <string name="vm_dcc_chat_lan_perm">来自 %1$s 的 DCC CHAT：需要本地网络权限（Android 17 及以上）。请在 设置 → 应用 → HexDroid → 权限 中授予。</string>
+    <string name="vm_dcc_chat_lan_perm">来自 %1$s 的 DCC CHAT：需要本地网络权限（Android 17 及以上）。请在 设置 → 应用 → Heydrun → 权限 中授予。</string>
     <string name="vm_dcc_chat_connecting">正在将 DCC CHAT 连接到 %1$s（%2$s:%3$s）…</string>
     <string name="vm_dcc_chat_connect_failed">DCC CHAT 连接失败：%1$s</string>
     <string name="vm_dcc_chat_rejected">已拒绝来自 %1$s 的 DCC CHAT 请求</string>
@@ -1304,7 +1304,7 @@
     <string name="core_disconnect_server_error">服务器错误：%1$s</string>
     <string name="core_disconnect_tls_fingerprint_changed">TLS 证书指纹已更改</string>
     <string name="core_disconnect_tls_hostname_mismatch">TLS 证书对此主机无效</string>
-    <string name="vm_cert_hostname_grace">证书主机名不匹配：已连接到 %1$s，但证书颁发给：%2$s。HexDroid 以前不检查这一点，因此已一次性接受这些名称以保证此配置继续可用，并正在重试连接。如果这出乎你的意料，请打开网络设置并点按“不再信任这些名称”。</string>
+    <string name="vm_cert_hostname_grace">证书主机名不匹配：已连接到 %1$s，但证书颁发给：%2$s。Heydrun 以前不检查这一点，因此已一次性接受这些名称以保证此配置继续可用，并正在重试连接。如果这出乎你的意料，请打开网络设置并点按“不再信任这些名称”。</string>
     <string name="core_disconnect_connect_failed">连接失败：%1$s</string>
     <string name="core_disconnect_connection_error">连接错误：%1$s</string>
     <string name="core_disconnect_registration_timeout">注册超时</string>
@@ -1391,7 +1391,7 @@
     <string name="core_reg_hint_invalid_code">（请再次核对验证消息中的验证码）</string>
     <string name="core_reg_hint_not_connected">（请等待完全连接后重试）</string>
     <string name="core_reg_hint_temp_unavailable">（请稍后重试）</string>
-    <string name="core_age_plaintext_refused">%1$s 已启用 +AGE，但这条消息未加密，因此没有发送（HexDroid 不会以明文发出）。若要正常聊天，请在此关闭 +AGE。</string>
+    <string name="core_age_plaintext_refused">%1$s 已启用 +AGE，但这条消息未加密，因此没有发送（Heydrun 不会以明文发出）。若要正常聊天，请在此关闭 +AGE。</string>
     <string name="core_nick_still_in_use">%1$s 仍被占用；正在后台静默重试（滞留的会话通常会在几分钟内释放）。</string>
     <string name="core_nick_gave_up">已放弃取回 %1$s，该昵称仍被占用。可使用 /nick %1$s 重试。</string>
     <string name="core_oversize_line_dropped">已丢弃过大的传入 IRC 行（超过 32 KiB）。连接保持不变；后续丢弃不再提示。</string>
@@ -1921,8 +1921,8 @@
     <string name="notif_reply_hint">回复…</string>
     <string name="notif_quit">断开连接</string>
     <string name="notif_reply_not_sent_title">回复未发送：未连接</string>
-    <string name="notif_reply_not_sent_text">打开 HexDroid 并重新连接，即可将回复发送给 %1$s</string>
-    <string name="notif_channel_connection_desc">HexDroid IRC 连接期间的连接状态</string>
+    <string name="notif_reply_not_sent_text">打开 Heydrun 并重新连接，即可将回复发送给 %1$s</string>
+    <string name="notif_channel_connection_desc">Heydrun 连接期间的连接状态</string>
     <string name="notif_channel_errors">IRC 错误</string>
     <string name="notif_channel_errors_desc">服务器和连接错误（仅在为网络启用时）</string>
     <string name="notif_channel_group_networks">IRC 网络</string>
@@ -1950,7 +1950,7 @@
     <string name="channel_settings_reset">重置</string>
     <string name="notif_self_name">你</string>
     <string name="bubble_label">对话</string>
-    <string name="bubble_open_app">在 HexDroid 中打开</string>
+    <string name="bubble_open_app">在 Heydrun 中打开</string>
     <string name="bubble_message_hint">消息</string>
     <string name="bubble_send">发送</string>
     <string name="menu_search_logs">搜索日志</string>
@@ -2026,7 +2026,7 @@
     <string name="mentions_dismiss">从列表中移除</string>
     <string name="menu_notify_list">关注列表</string>
     <string name="notify_list_title">关注列表：%1$s</string>
-    <string name="notify_list_desc">当这些人上线或下线时，服务器会通知 HexDroid。</string>
+    <string name="notify_list_desc">当这些人上线或下线时，服务器会通知 Heydrun。</string>
     <string name="notify_add">添加</string>
     <string name="notify_add_hint">昵称</string>
     <string name="notify_empty">关注列表中还没有任何人。</string>
@@ -2078,18 +2078,18 @@
     <string name="setting_paste_service_desc">“上传为粘贴”发送长文本的目标。默认是 pastebin.cloud。你可以填写其他 Paste 站点的 api.php 地址，或任何以请求正文接收文本并返回链接的服务。留空则改用网络自带的上传服务（如有）。</string>
     <string name="setting_paste_service_https">必须是 https:// 地址</string>
     <string name="setting_link_previews">链接预览</string>
-    <string name="setting_link_previews_desc">在消息下方显示所链接网页的标题。HexDroid 会自行获取页面，因此该网站能看到你的 IP 地址。仅限公共互联网上的 https 链接，在使用代理的网络中从不显示。</string>
+    <string name="setting_link_previews_desc">在消息下方显示所链接网页的标题。Heydrun 会自行获取页面，因此该网站能看到你的 IP 地址。仅限公共互联网上的 https 链接，在使用代理的网络中从不显示。</string>
     <string name="setting_notify_list_alerts">关注列表提醒</string>
     <string name="setting_notify_list_alerts_desc">当某个网络关注列表中的人上线时显示通知。</string>
     <string name="setting_auto_away">自动离开</string>
-    <string name="setting_auto_away_desc">HexDroid 在后台一段时间后将你标记为离开，回来时再标记为返回。不会更改你自己设置的离开状态。</string>
+    <string name="setting_auto_away_desc">Heydrun 在后台一段时间后将你标记为离开，回来时再标记为返回。不会更改你自己设置的离开状态。</string>
     <string name="setting_auto_away_minutes">在后台的分钟数</string>
     <string name="setting_auto_away_message">离开消息</string>
     <string name="setting_auto_away_bouncers">也用于 bouncer 连接</string>
     <string name="setting_auto_away_bouncers_desc">默认关闭，因为没有客户端连接时，bouncer 通常会自行将你标记为离开。</string>
     <string name="auto_away_default">离开（自动）</string>
     <string name="setting_theme_colour">强调色</string>
-    <string name="theme_colour_default">HexDroid 蓝</string>
+    <string name="theme_colour_default">Heydrun 蓝</string>
     <string name="theme_colour_dynamic">壁纸颜色</string>
     <string name="theme_colour_teal">青色</string>
     <string name="theme_colour_green">绿色</string>

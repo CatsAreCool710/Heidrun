@@ -2,7 +2,7 @@
     <string name="app_name">Heydrun</string>
 
     <!-- Welcome / Setup Screen -->
-    <string name="welcome_title">Üdvözöl a HexDroid</string>
+    <string name="welcome_title">Üdvözöl a Heydrun</string>
     <string name="welcome_subtitle">Mielőtt belevágnánk, lássuk a beállításokat.</string>
     <string name="welcome_language_label">Nyelv</string>
     <string name="welcome_nick_label">Becenév</string>
@@ -275,7 +275,7 @@
 
     <!-- Tour steps -->
     <string name="tour_add_network_title">Hálózataid</string>
-    <string name="tour_add_network_body">Szerver hozzáadásához koppints: +, vagy szerkessz itt meglévőket. A HexDroid alapból tartalmaz néhányat.</string>
+    <string name="tour_add_network_body">Szerver hozzáadásához koppints: +, vagy szerkessz itt meglévőket. A Heydrun alapból tartalmaz néhányat.</string>
     <string name="tour_connect_title">Kapcsolódás</string>
     <string name="tour_connect_body">Koppints a Kapcsolódás-ra a csatlakozáshoz. Több hálózathoz is kapcsolódhatsz egyidőben.</string>
     <string name="tour_switcher_title">Puffer lista</string>
@@ -517,7 +517,7 @@
     <string name="menu_disconnect">Lecsatlakozás</string>
     <string name="menu_exit">Kilépés</string>
     <string name="menu_float">Lebegő ablak</string>
-    <string name="float_needs_permission">Engedélyezd, hogy a HexDroid más alkalmazások fölött jelenjen meg, a lebegő ablak használatához</string>
+    <string name="float_needs_permission">Engedélyezd, hogy a Heydrun más alkalmazások fölött jelenjen meg, a lebegő ablak használatához</string>
     <string name="float_resize">Ablak átméretezése</string>
 
     <!-- ChatScreen tail -->
@@ -644,15 +644,15 @@
     <string name="network_cert_selected">Választott: %1$s</string>
     <string name="network_cert_none">Nincs kiválasztott tanúsítvány.</string>
     <string name="netcert_title">Tanúsítvány ehhez a hálózathoz</string>
-    <string name="netcert_desc">A HexDroid egy csak ehhez a hálózathoz készült tanúsítványt használ, így SASL EXTERNAL-lal léphetsz be.</string>
+    <string name="netcert_desc">A Heydrun egy csak ehhez a hálózathoz készült tanúsítványt használ, így SASL EXTERNAL-lal léphetsz be.</string>
     <string name="netcert_pending">Az első csatlakozáskor jön létre</string>
     <string name="netcert_fingerprint">Ujjlenyomat: %1$s</string>
     <string name="netcert_add_nickserv">Hozzáadás a(z) %1$s-fiókhoz</string>
     <string name="netcert_add_sent">Tanúsítvány elküldve ide: %1$s. Nézd meg a választ a szerverpufferben, majd állítsd a SASL-t EXTERNAL-ra.</string>
     <string name="netcert_not_connected">Előbb csatlakozz ehhez a hálózathoz, és azonosítsd magad a szolgáltatásainál</string>
     <string name="core_netcert_unavailable">*** A hálózat tanúsítványát nem sikerült létrehozni, ezért nélküle csatlakoztál.</string>
-    <string name="core_netcert_created">*** A HexDroid mostantól egy csak ehhez a hálózathoz készült tanúsítványt használ, így SASL EXTERNAL-lal léphetsz be. Ezt a hálózat TLS-tanúsítvány beállításaiban kapcsolhatod ki.</string>
-    <string name="vm_auth_sasl_netcert">Ha a HexDroidot újratelepítették vagy visszaállították, a hálózat tanúsítványa új: azonosítsd magad a jelszavaddal, majd add hozzá újra a fiókodhoz a hálózat tanúsítványbeállításaiban.</string>
+    <string name="core_netcert_created">*** A Heydrun mostantól egy csak ehhez a hálózathoz készült tanúsítványt használ, így SASL EXTERNAL-lal léphetsz be. Ezt a hálózat TLS-tanúsítvány beállításaiban kapcsolhatod ki.</string>
+    <string name="vm_auth_sasl_netcert">Ha a Heydrunot újratelepítették vagy visszaállították, a hálózat tanúsítványa új: azonosítsd magad a jelszavaddal, majd add hozzá újra a fiókodhoz a hálózat tanúsítványbeállításaiban.</string>
     <string name="network_cert_pem_hint">A .pem fájl kell tartalmazza mind a tanúsítványt, mind a privát kulcsot.</string>
     <string name="network_cert_choose_pem">PEM választás</string>
     <string name="network_cert_replace_pem">PEM cseréje</string>
@@ -826,7 +826,7 @@
     <string name="about_doc_getting_started">Első lépések</string>
     <string name="about_doc_getting_started_desc">Csatlakozz három lépésben, majd állítsd be a fiókokat és a bouncereket.</string>
     <string name="about_doc_features">Funkciók</string>
-    <string name="about_doc_features_desc">Mit tud a HexDroid, és milyen használni.</string>
+    <string name="about_doc_features_desc">Mit tud a Heydrun, és milyen használni.</string>
     <string name="about_doc_reference">Referencia</string>
     <string name="about_doc_reference_desc">Minden IRCv3 képesség és minden beállítás, teljes egészében.</string>
     <string name="about_doc_commands">Parancsok</string>
@@ -1197,7 +1197,7 @@
     <string name="vm_names_none">NAMES ehhez: %1$s: (nincs)</string>
     <string name="vm_names_header">NAMES ehhez: %1$s (%2$s):</string>
     <string name="vm_log_write_failed">A naplóírás nem sikerült ehhez: %1$s: %2$s</string>
-    <string name="vm_dcc_lan_perm">DCC tőle: %1$s: helyi hálózati engedély szükséges (Android 17+). Add meg itt: Beállítások → Alkalmazások → HexDroid → Engedélyek.</string>
+    <string name="vm_dcc_lan_perm">DCC tőle: %1$s: helyi hálózati engedély szükséges (Android 17+). Add meg itt: Beállítások → Alkalmazások → Heydrun → Engedélyek.</string>
     <string name="vm_dcc_accepted_passive">Passzív DCC ajánlat elfogadva: %1$s (figyelés ezen: %2$s)%3$s</string>
     <string name="vm_dcc_resume_requested">DCC RESUME kérve ehhez: %1$s, %2$s bájttól…</string>
     <string name="vm_dcc_resume_agreed">A küldő elfogadta a RESUME kérést %1$s bájtnál (mi %2$s bájtot kértünk)</string>
@@ -1214,7 +1214,7 @@
     <string name="vm_dcc_chat_connected">DCC CHAT kapcsolódva ehhez: %1$s</string>
     <string name="vm_dcc_chat_not_connected">A DCC CHAT nincs kapcsolódva.</string>
     <string name="vm_dcc_chat_send_failed">A DCC CHAT küldés nem sikerült: %1$s</string>
-    <string name="vm_dcc_chat_lan_perm">DCC CHAT tőle: %1$s: helyi hálózati engedély szükséges (Android 17+). Add meg itt: Beállítások → Alkalmazások → HexDroid → Engedélyek.</string>
+    <string name="vm_dcc_chat_lan_perm">DCC CHAT tőle: %1$s: helyi hálózati engedély szükséges (Android 17+). Add meg itt: Beállítások → Alkalmazások → Heydrun → Engedélyek.</string>
     <string name="vm_dcc_chat_connecting">DCC CHAT kapcsolódás ehhez: %1$s (%2$s:%3$s)…</string>
     <string name="vm_dcc_chat_connect_failed">A DCC CHAT kapcsolódás nem sikerült: %1$s</string>
     <string name="vm_dcc_chat_rejected">DCC CHAT ajánlat elutasítva tőle: %1$s</string>
@@ -1304,7 +1304,7 @@
     <string name="core_disconnect_server_error">Kiszolgálóhiba: %1$s</string>
     <string name="core_disconnect_tls_fingerprint_changed">A TLS tanúsítvány ujjlenyomata megváltozott</string>
     <string name="core_disconnect_tls_hostname_mismatch">A TLS-tanúsítvány nem érvényes erre a gépre</string>
-    <string name="vm_cert_hostname_grace">A tanúsítvány gépneve nem egyezik: kapcsolódás ide: %1$s, de a tanúsítványt erre állították ki: %2$s. A HexDroid ezt korábban nem ellenőrizte, ezért ezeket a neveket egyszer elfogadtuk, hogy a profil továbbra is működjön, és a kapcsolódás újrapróbálása folyamatban van. Ha erre nem számítottál, nyisd meg a hálózat beállításait, és koppints a „Nevek elfogadásának visszavonása” gombra.</string>
+    <string name="vm_cert_hostname_grace">A tanúsítvány gépneve nem egyezik: kapcsolódás ide: %1$s, de a tanúsítványt erre állították ki: %2$s. A Heydrun ezt korábban nem ellenőrizte, ezért ezeket a neveket egyszer elfogadtuk, hogy a profil továbbra is működjön, és a kapcsolódás újrapróbálása folyamatban van. Ha erre nem számítottál, nyisd meg a hálózat beállításait, és koppints a „Nevek elfogadásának visszavonása” gombra.</string>
     <string name="core_disconnect_connect_failed">A kapcsolódás nem sikerült: %1$s</string>
     <string name="core_disconnect_connection_error">Kapcsolódási hiba: %1$s</string>
     <string name="core_disconnect_registration_timeout">Regisztrációs időtúllépés</string>
@@ -1391,7 +1391,7 @@
     <string name="core_reg_hint_invalid_code">(ellenőrizd újra az ellenőrző üzenetben kapott kódot)</string>
     <string name="core_reg_hint_not_connected">(várd meg a teljes kapcsolódást, majd próbáld újra)</string>
     <string name="core_reg_hint_temp_unavailable">(próbáld újra később)</string>
-    <string name="core_age_plaintext_refused">A +AGE be van kapcsolva ehhez: %1$s, de ez az üzenet nem volt titkosítva, ezért NEM lett elküldve (a HexDroid nem küldi ki titkosítatlanul). A normál csevegéshez kapcsold ki itt a +AGE-t.</string>
+    <string name="core_age_plaintext_refused">A +AGE be van kapcsolva ehhez: %1$s, de ez az üzenet nem volt titkosítva, ezért NEM lett elküldve (a Heydrun nem küldi ki titkosítatlanul). A normál csevegéshez kapcsold ki itt a +AGE-t.</string>
     <string name="core_nick_still_in_use">%1$s még mindig foglalt; a próbálkozás csendben folyik a háttérben (a bennragadt munkamenet általában néhány percen belül feloldódik).</string>
     <string name="core_nick_gave_up">Feladtuk a becenév visszaszerzését: %1$s, még mindig foglalt. Az újrapróbálkozáshoz használd a /nick %1$s parancsot.</string>
     <string name="core_oversize_line_dropped">Egy túl nagy bejövő IRC sor eldobva (&gt;32 KiB). A kapcsolat megmarad; a további eldobások csendben történnek.</string>
@@ -1921,8 +1921,8 @@
     <string name="notif_reply_hint">Válasz…</string>
     <string name="notif_quit">Kapcsolat bontása</string>
     <string name="notif_reply_not_sent_title">A válasz nem lett elküldve: nincs kapcsolat</string>
-    <string name="notif_reply_not_sent_text">Nyisd meg a HexDroidot, és csatlakozz újra a válasz elküldéséhez ide: %1$s</string>
-    <string name="notif_channel_connection_desc">Kapcsolat állapota, amíg a HexDroid IRC csatlakozva van</string>
+    <string name="notif_reply_not_sent_text">Nyisd meg a Heydrunot, és csatlakozz újra a válasz elküldéséhez ide: %1$s</string>
+    <string name="notif_channel_connection_desc">Kapcsolat állapota, amíg a Heydrun csatlakozva van</string>
     <string name="notif_channel_errors">IRC Hibák</string>
     <string name="notif_channel_errors_desc">Szerver- és kapcsolati hibák (csak ha hálózatonként be van kapcsolva)</string>
     <string name="notif_channel_group_networks">IRC Hálózatok</string>
@@ -1950,7 +1950,7 @@
     <string name="channel_settings_reset">Visszaállítás</string>
     <string name="notif_self_name">Te</string>
     <string name="bubble_label">Beszélgetés</string>
-    <string name="bubble_open_app">Megnyitás a HexDroidban</string>
+    <string name="bubble_open_app">Megnyitás a Heydrunban</string>
     <string name="bubble_message_hint">Üzenet</string>
     <string name="bubble_send">Küldés</string>
     <string name="menu_search_logs">Keresés a naplókban</string>
@@ -2026,7 +2026,7 @@
     <string name="mentions_dismiss">Eltávolítás a listáról</string>
     <string name="menu_notify_list">Figyelőlista</string>
     <string name="notify_list_title">Figyelőlista: %1$s</string>
-    <string name="notify_list_desc">A kiszolgáló jelzi a HexDroidnak, amikor ezek a személyek online vagy offline állapotba kerülnek.</string>
+    <string name="notify_list_desc">A kiszolgáló jelzi a Heydrunnak, amikor ezek a személyek online vagy offline állapotba kerülnek.</string>
     <string name="notify_add">Hozzáadás</string>
     <string name="notify_add_hint">Becenév</string>
     <string name="notify_empty">Még senki sincs a figyelőlistán.</string>
@@ -2078,18 +2078,18 @@
     <string name="setting_paste_service_desc">Ahová a „Feltöltés pasteként” a hosszú szöveget küldi. Alapértelmezés: pastebin.cloud. Megadhatod egy másik Paste oldal api.php címét, vagy bármely szolgáltatást, amely a kérés törzseként fogadja a szöveget és hivatkozással válaszol. Hagyd üresen, ha inkább a hálózat saját feltöltési szolgáltatását használnád, ha van ilyen.</string>
     <string name="setting_paste_service_https">https:// címnek kell lennie</string>
     <string name="setting_link_previews">Hivatkozás-előnézetek</string>
-    <string name="setting_link_previews_desc">Az üzenet alatt megjeleníti a hivatkozott weboldal címét. Az oldalt a HexDroid maga tölti le, így a webhely látja az IP-címedet. Csak a nyilvános interneten elérhető https hivatkozásoknál, proxyt használó hálózaton soha.</string>
+    <string name="setting_link_previews_desc">Az üzenet alatt megjeleníti a hivatkozott weboldal címét. Az oldalt a Heydrun maga tölti le, így a webhely látja az IP-címedet. Csak a nyilvános interneten elérhető https hivatkozásoknál, proxyt használó hálózaton soha.</string>
     <string name="setting_notify_list_alerts">Figyelőlista-értesítések</string>
     <string name="setting_notify_list_alerts_desc">Értesítés megjelenítése, amikor valaki egy hálózat figyelőlistájáról online lesz.</string>
     <string name="setting_auto_away">Automatikus távollét</string>
-    <string name="setting_auto_away_desc">Távollévőnek jelöl, ha a HexDroid egy ideje a háttérben van, és visszajelöl, amikor visszatérsz. Az általad beállított távollétet nem módosítja.</string>
+    <string name="setting_auto_away_desc">Távollévőnek jelöl, ha a Heydrun egy ideje a háttérben van, és visszajelöl, amikor visszatérsz. Az általad beállított távollétet nem módosítja.</string>
     <string name="setting_auto_away_minutes">Percek a háttérben</string>
     <string name="setting_auto_away_message">Távolléti üzenet</string>
     <string name="setting_auto_away_bouncers">Bouncer-kapcsolatoknál is</string>
     <string name="setting_auto_away_bouncers_desc">Alapból ki van kapcsolva, mert a bouncer általában magától távollévőnek jelöl, amikor nincs csatlakozott kliens.</string>
     <string name="auto_away_default">Távol (automatikus)</string>
     <string name="setting_theme_colour">Kiemelőszín</string>
-    <string name="theme_colour_default">HexDroid kék</string>
+    <string name="theme_colour_default">Heydrun kék</string>
     <string name="theme_colour_dynamic">Háttérkép színei</string>
     <string name="theme_colour_teal">Kékeszöld</string>
     <string name="theme_colour_green">Zöld</string>

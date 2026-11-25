@@ -57,7 +57,7 @@ fun buildIntroTour(context: Context? = null): List<IntroTourStep> {
             title  = s(R.string.tour_add_network_title, "Your networks"),
             body   = s(R.string.tour_add_network_body,
                 "Tap + to add a server, or edit the ones already here. " +
-                "HexDroid ships with a few defaults — Libera, Freenode, and AfterNET — " +
+                "Heydrun ships with a few defaults — Libera, Freenode, and AfterNET — " +
                 "so you can connect straight away."),
         ),
         // 2. Networks list — the Connect button

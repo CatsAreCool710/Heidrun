@@ -440,7 +440,7 @@
     <string name="network_bouncer_network_label">Hálózatnév (elhagyható)</string>
     <string name="network_bouncer_network_help">Mely upstream hálózatot célozza ez a profil a bounceren (pl. \"afternet\", \"libera\"). A fenti bouncer felhasználónév mezővel együttesen és attól függően, milyen hitelesítési módot választasz az SASL, vagy PASS sorban.</string>
     <string name="network_bouncer_clientid_label">Kliens ID (elhagyható)</string>
-    <string name="network_bouncer_clientid_help">Az eszköz egy rövid azonosítója, pl. \"telefon\" vagy \"hexdroid\". Lehetővé teszi a kliensenkénti puffert és előzményeket, ha a bouncer támogatja (ZNC klienspuffer, soju kliensenkénti előzmények). Minden kliens számára közös pufferhez, hagyd üresen.</string>
+    <string name="network_bouncer_clientid_help">Az eszköz egy rövid azonosítója, pl. \"telefon\" vagy \"heydrun\". Lehetővé teszi a kliensenkénti puffert és előzményeket, ha a bouncer támogatja (ZNC klienspuffer, soju kliensenkénti előzmények). Minden kliens számára közös pufferhez, hagyd üresen.</string>
     <string name="network_server_password_label">Szerver jelszó (PASS)</string>
     <string name="network_enable_sasl">SASL bekapcsolása</string>
     <string name="network_sasl_mechanism_label">Eljárás</string>

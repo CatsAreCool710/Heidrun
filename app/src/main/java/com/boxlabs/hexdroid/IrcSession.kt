@@ -26,7 +26,7 @@ import java.util.Locale
  * uses the nick instead. Must match the default in the NetworkProfile constructor calls in
  * data/SettingsRepository.kt.
  */
-private const val DEFAULT_USERNAME = "hexdroid"
+private const val DEFAULT_USERNAME = "heydrun"
 
 /**
  * Base64 backed by java.util.Base64 rather than android.util.Base64.

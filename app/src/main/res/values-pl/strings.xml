@@ -440,7 +440,7 @@
     <string name="network_bouncer_network_label">Nazwa sieci (opcjonalna)</string>
     <string name="network_bouncer_network_help">Którą sieć upstream na bouncerze obsługuje ten profil (np. \"afternet\", \"libera\"). Jest łączona z polem nazwy użytkownika bouncera powyżej i, zależnie od wybranej metody uwierzytelniania, wysyłana w SASL lub w linii PASS.</string>
     <string name="network_bouncer_clientid_label">ID klienta (opcjonalne)</string>
-    <string name="network_bouncer_clientid_help">Krótki identyfikator tego urządzenia, np. \"phone\" lub \"hexdroid\". Włącza bufory i historię na klienta, jeśli bouncer to obsługuje (ZNC clientbuffer, historia per-client w soju). Pozostaw puste, aby współdzielić jeden bufor między wszystkimi klientami.</string>
+    <string name="network_bouncer_clientid_help">Krótki identyfikator tego urządzenia, np. \"phone\" lub \"heydrun\". Włącza bufory i historię na klienta, jeśli bouncer to obsługuje (ZNC clientbuffer, historia per-client w soju). Pozostaw puste, aby współdzielić jeden bufor między wszystkimi klientami.</string>
     <string name="network_server_password_label">Hasło serwera (PASS)</string>
     <string name="network_enable_sasl">Włącz SASL</string>
     <string name="network_sasl_mechanism_label">Mechanizm</string>

@@ -440,7 +440,7 @@
     <string name="network_bouncer_network_label">Назва мережі (необов\'язково)</string>
     <string name="network_bouncer_network_help">Яку висхідну мережу на bouncer\'і використовує цей профіль (напр. \"afternet\", \"libera\"). Поєднується з полем імені користувача bouncer\'а вище і, залежно від вибраного способу автентифікації, використовується в SASL або в рядку PASS.</string>
     <string name="network_bouncer_clientid_label">Ідентифікатор клієнта (необов\'язково)</string>
-    <string name="network_bouncer_clientid_help">Короткий ідентифікатор цього пристрою, напр. \"phone\" або \"hexdroid\". Дає змогу мати окремі буфери та історію для кожного клієнта, якщо bouncer це підтримує (ZNC clientbuffer, soju per-client history). Залиште порожнім, щоб усі клієнти використовували спільний буфер.</string>
+    <string name="network_bouncer_clientid_help">Короткий ідентифікатор цього пристрою, напр. \"phone\" або \"heydrun\". Дає змогу мати окремі буфери та історію для кожного клієнта, якщо bouncer це підтримує (ZNC clientbuffer, soju per-client history). Залиште порожнім, щоб усі клієнти використовували спільний буфер.</string>
     <string name="network_server_password_label">Пароль сервера (PASS)</string>
     <string name="network_enable_sasl">Увімкнути SASL</string>
     <string name="network_sasl_mechanism_label">Механізм</string>

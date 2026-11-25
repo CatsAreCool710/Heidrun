@@ -442,7 +442,7 @@
     <string name="network_bouncer_network_label">Network name (optional)</string>
     <string name="network_bouncer_network_help">Which upstream network on the bouncer this profile targets (e.g. \"afternet\", \"libera\"). Combined with the bouncer username field above and, depending on which auth method you choose, in SASL or the PASS line.</string>
     <string name="network_bouncer_clientid_label">Client ID (optional)</string>
-    <string name="network_bouncer_clientid_help">A short identifier for this device, e.g. \"phone\" or \"hexdroid\". Enables per-client buffers and history when the bouncer supports it (ZNC clientbuffer, soju per-client history). Leave blank to share a single buffer across all clients.</string>
+    <string name="network_bouncer_clientid_help">A short identifier for this device, e.g. \"phone\" or \"heydrun\". Enables per-client buffers and history when the bouncer supports it (ZNC clientbuffer, soju per-client history). Leave blank to share a single buffer across all clients.</string>
     <string name="network_server_password_label">Server password (PASS)</string>
     <string name="network_enable_sasl">Enable SASL</string>
     <string name="network_sasl_mechanism_label">Mechanism</string>

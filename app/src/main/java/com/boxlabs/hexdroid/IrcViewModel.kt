@@ -1466,7 +1466,7 @@ fun startAddNetwork() {
 		allowInvalidCerts = false,
 		nick = "HeydrunUser",
 		altNick = "HeydrunUser_",
-		username = "hexdroid",
+		username = "heydrun",
 		realname = "Heydrun IRC",
 		saslEnabled = false,
 		saslMechanism = SaslMechanism.PLAIN,

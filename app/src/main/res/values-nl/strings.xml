@@ -440,7 +440,7 @@
     <string name="network_bouncer_network_label">Netwerknaam (optioneel)</string>
     <string name="network_bouncer_network_help">Welk upstream-netwerk op de bouncer dit profiel gebruikt (bijv. \"afternet\", \"libera\"). Wordt gecombineerd met het bouncergebruikersnaamveld hierboven en, afhankelijk van de gekozen authenticatiemethode, verstuurd in SASL of de PASS-regel.</string>
     <string name="network_bouncer_clientid_label">Client-ID (optioneel)</string>
-    <string name="network_bouncer_clientid_help">Een korte identificatie voor dit apparaat, bv. \"phone\" of \"hexdroid\". Schakelt buffers en geschiedenis per client in wanneer de bouncer dit ondersteunt (ZNC clientbuffer, soju per-client history). Laat leeg om één buffer met alle clients te delen.</string>
+    <string name="network_bouncer_clientid_help">Een korte identificatie voor dit apparaat, bv. \"phone\" of \"heydrun\". Schakelt buffers en geschiedenis per client in wanneer de bouncer dit ondersteunt (ZNC clientbuffer, soju per-client history). Laat leeg om één buffer met alle clients te delen.</string>
     <string name="network_server_password_label">Serverwachtwoord (PASS)</string>
     <string name="network_enable_sasl">SASL inschakelen</string>
     <string name="network_sasl_mechanism_label">Mechanisme</string>

@@ -440,7 +440,7 @@
     <string name="network_bouncer_network_label">اسم الشبكة (اختياري)</string>
     <string name="network_bouncer_network_help">الشبكة الأصلية على الـ bouncer التي يستهدفها هذا الملف الشخصي (مثل \"afternet\" أو \"libera\"). تُدمج مع حقل اسم مستخدم الـ bouncer أعلاه، وتُرسل في SASL أو في سطر PASS حسب طريقة المصادقة التي تختارها.</string>
     <string name="network_bouncer_clientid_label">معرّف العميل (اختياري)</string>
-    <string name="network_bouncer_clientid_help">معرّف قصير لهذا الجهاز، مثل \"phone\" أو \"hexdroid\". يُمكّن المخازن وسجل المحادثات لكل عميل عندما يدعم الـ bouncer ذلك (ZNC clientbuffer، سجل المحادثات لكل عميل في soju). اتركه فارغاً لمشاركة مخزن واحد بين جميع العملاء.</string>
+    <string name="network_bouncer_clientid_help">معرّف قصير لهذا الجهاز، مثل \"phone\" أو \"heydrun\". يُمكّن المخازن وسجل المحادثات لكل عميل عندما يدعم الـ bouncer ذلك (ZNC clientbuffer، سجل المحادثات لكل عميل في soju). اتركه فارغاً لمشاركة مخزن واحد بين جميع العملاء.</string>
     <string name="network_server_password_label">كلمة مرور الخادم (PASS)</string>
     <string name="network_enable_sasl">تمكين SASL</string>
     <string name="network_sasl_mechanism_label">الآلية</string>

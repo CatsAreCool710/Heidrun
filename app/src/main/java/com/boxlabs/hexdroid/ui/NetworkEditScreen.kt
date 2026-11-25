@@ -448,7 +448,7 @@ fun NetworkEditScreen(
                                 autoClientCert = autoClientCert,
                                 nick = nick.trim().ifBlank { "HeydrunUser" },
                                 altNick = altNick.trim().takeIf { it.isNotBlank() },
-                                username = username.trim().ifBlank { "hexdroid" },
+                                username = username.trim().ifBlank { "heydrun" },
                                 realname = realname.trim().ifBlank { "Heydrun IRC" },
                                 saslEnabled = saslEnabled,
                                 saslMechanism = saslMechanism,

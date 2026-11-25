@@ -440,7 +440,7 @@
     <string name="network_bouncer_network_label">网络名称 (可选)</string>
     <string name="network_bouncer_network_help">此配置文件在 bouncer 上对应的上游网络（例如 \"afternet\"、\"libera\"）。它会与上方的 bouncer 用户名字段组合，并根据你选择的认证方式放在 SASL 或 PASS 行中发送。</string>
     <string name="network_bouncer_clientid_label">客户端 ID (可选)</string>
-    <string name="network_bouncer_clientid_help">此设备的短标识符,例如 \"phone\" 或 \"hexdroid\"。当 bouncer 支持时(ZNC clientbuffer、soju 的每客户端历史),启用按客户端的缓冲区和历史记录。留空以让所有客户端共享单个缓冲区。</string>
+    <string name="network_bouncer_clientid_help">此设备的短标识符,例如 \"phone\" 或 \"heydrun\"。当 bouncer 支持时(ZNC clientbuffer、soju 的每客户端历史),启用按客户端的缓冲区和历史记录。留空以让所有客户端共享单个缓冲区。</string>
     <string name="network_server_password_label">服务器密码 (PASS)</string>
     <string name="network_enable_sasl">启用 SASL</string>
     <string name="network_sasl_mechanism_label">机制</string>

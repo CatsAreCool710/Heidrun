@@ -440,7 +440,7 @@
     <string name="network_bouncer_network_label">ネットワーク名 (任意)</string>
     <string name="network_bouncer_network_help">このプロファイルが対象とするバウンサー上のアップストリームネットワーク (例: \"afternet\"、\"libera\")。上のバウンサーユーザー名フィールドと組み合わされ、選んだ認証方式に応じて SASL または PASS 行で送信されます。</string>
     <string name="network_bouncer_clientid_label">クライアント ID (任意)</string>
-    <string name="network_bouncer_clientid_help">このデバイスの短い識別子 (例: \"phone\" や \"hexdroid\")。バウンサーが対応している場合 (ZNC clientbuffer、soju のクライアント別履歴)、クライアントごとのバッファと履歴を有効にします。すべてのクライアントで単一のバッファを共有する場合は空欄にしてください。</string>
+    <string name="network_bouncer_clientid_help">このデバイスの短い識別子 (例: \"phone\" や \"heydrun\")。バウンサーが対応している場合 (ZNC clientbuffer、soju のクライアント別履歴)、クライアントごとのバッファと履歴を有効にします。すべてのクライアントで単一のバッファを共有する場合は空欄にしてください。</string>
     <string name="network_server_password_label">サーバーパスワード (PASS)</string>
     <string name="network_enable_sasl">SASLを有効にする</string>
     <string name="network_sasl_mechanism_label">メカニズム</string>

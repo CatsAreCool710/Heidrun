@@ -1284,7 +1284,7 @@
     <string name="clear_named">清除 %1$s</string>
     <string name="cancel_named">取消 %1$s</string>
     <string name="add">添加</string>
-    <string name="about_logo_desc">HexDroid 徽标</string>
+    <string name="about_logo_desc">Heydrun 徽标</string>
     <string name="about_boxlabs_desc">boxlabs</string>
     <string name="netedit_port_range">端口必须介于 1 和 65535 之间</string>
     <string name="netedit_sasl_external">EXTERNAL（客户端证书）</string>

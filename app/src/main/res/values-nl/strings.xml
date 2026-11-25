@@ -1284,7 +1284,7 @@
     <string name="clear_named">%1$s wissen</string>
     <string name="cancel_named">%1$s annuleren</string>
     <string name="add">Toevoegen</string>
-    <string name="about_logo_desc">HexDroid-logo</string>
+    <string name="about_logo_desc">Heydrun-logo</string>
     <string name="about_boxlabs_desc">boxlabs</string>
     <string name="netedit_port_range">De poort moet tussen 1 en 65535 liggen</string>
     <string name="netedit_sasl_external">EXTERNAL (clientcertificaat)</string>

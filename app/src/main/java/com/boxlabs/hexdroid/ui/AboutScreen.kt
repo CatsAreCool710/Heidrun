@@ -216,7 +216,7 @@ private fun AboutHeader(accent: Color) {
         horizontalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         Image(
-            painter = painterResource(R.drawable.hexdroid_logo),
+            painter = painterResource(R.drawable.heydrun_logo),
             contentDescription = stringResource(R.string.about_logo_desc),
             modifier = Modifier.size(64.dp)
         )
@@ -896,7 +896,7 @@ private fun FlaskHero(
         Box(modifier = Modifier.fillMaxSize()) {
             if (logoSize != null) {
                 Image(
-                    painter = painterResource(R.drawable.hexdroid_logo),
+                    painter = painterResource(R.drawable.heydrun_logo),
                     contentDescription = stringResource(R.string.about_logo_desc),
                     modifier = Modifier
                         .size(logoSize)

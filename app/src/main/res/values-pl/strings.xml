@@ -1284,7 +1284,7 @@
     <string name="clear_named">Wyczyść %1$s</string>
     <string name="cancel_named">Anuluj %1$s</string>
     <string name="add">Dodaj</string>
-    <string name="about_logo_desc">Logo HexDroida</string>
+    <string name="about_logo_desc">Logo Heydruna</string>
     <string name="about_boxlabs_desc">boxlabs</string>
     <string name="netedit_port_range">Port musi mieścić się w zakresie od 1 do 65535</string>
     <string name="netedit_sasl_external">EXTERNAL (certyfikat klienta)</string>

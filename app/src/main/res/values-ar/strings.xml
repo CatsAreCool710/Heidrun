@@ -1284,7 +1284,7 @@
     <string name="clear_named">مسح %1$s</string>
     <string name="cancel_named">إلغاء %1$s</string>
     <string name="add">إضافة</string>
-    <string name="about_logo_desc">شعار HexDroid</string>
+    <string name="about_logo_desc">شعار Heydrun</string>
     <string name="about_boxlabs_desc">‏boxlabs</string>
     <string name="netedit_port_range">يجب أن يكون المنفذ بين 1 و 65535</string>
     <string name="netedit_sasl_external">‏EXTERNAL (شهادة العميل)</string>

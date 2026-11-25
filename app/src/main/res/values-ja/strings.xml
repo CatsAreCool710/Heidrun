@@ -1284,7 +1284,7 @@
     <string name="clear_named">%1$s をクリア</string>
     <string name="cancel_named">%1$s をキャンセル</string>
     <string name="add">追加</string>
-    <string name="about_logo_desc">HexDroid のロゴ</string>
+    <string name="about_logo_desc">Heydrun のロゴ</string>
     <string name="about_boxlabs_desc">boxlabs</string>
     <string name="netedit_port_range">ポートは 1〜65535 の範囲で指定してください</string>
     <string name="netedit_sasl_external">EXTERNAL (クライアント証明書)</string>

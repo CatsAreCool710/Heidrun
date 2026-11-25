@@ -1284,7 +1284,7 @@
     <string name="clear_named">%1$s temizle</string>
     <string name="cancel_named">%1$s iptal et</string>
     <string name="add">Ekle</string>
-    <string name="about_logo_desc">HexDroid logosu</string>
+    <string name="about_logo_desc">Heydrun logosu</string>
     <string name="about_boxlabs_desc">boxlabs</string>
     <string name="netedit_port_range">Bağlantı noktası 1 ile 65535 arasında olmalıdır</string>
     <string name="netedit_sasl_external">EXTERNAL (istemci sertifikası)</string>

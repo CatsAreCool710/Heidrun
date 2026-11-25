@@ -1284,7 +1284,7 @@
     <string name="clear_named">%1$s 지우기</string>
     <string name="cancel_named">%1$s 취소</string>
     <string name="add">추가</string>
-    <string name="about_logo_desc">HexDroid 로고</string>
+    <string name="about_logo_desc">Heydrun 로고</string>
     <string name="about_boxlabs_desc">boxlabs</string>
     <string name="netedit_port_range">포트는 1에서 65535 사이여야 합니다</string>
     <string name="netedit_sasl_external">EXTERNAL (클라이언트 인증서)</string>

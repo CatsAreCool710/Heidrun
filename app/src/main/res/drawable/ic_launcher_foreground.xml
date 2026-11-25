@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Heydrun: a # for an IRC channel, with two sound waves for reading it aloud. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M35,34 H38 A2,2 0 0 1 40,36 V72 A2,2 0 0 1 38,74 H35 A2,2 0 0 1 33,72 V36 A2,2 0 0 1 35,34 Z M48,34 H51 A2,2 0 0 1 53,36 V72 A2,2 0 0 1 51,74 H48 A2,2 0 0 1 46,72 V36 A2,2 0 0 1 48,34 Z M28,44 H58 A2,2 0 0 1 60,46 V49 A2,2 0 0 1 58,51 H28 A2,2 0 0 1 26,49 V46 A2,2 0 0 1 28,44 Z M28,57 H58 A2,2 0 0 1 60,59 V62 A2,2 0 0 1 58,64 H28 A2,2 0 0 1 26,62 V59 A2,2 0 0 1 28,57 Z"
+        android:fillColor="#FFC93C" />
+    <path
+        android:pathData="M65.00,43.28 A14,14 0 0 1 65.00,64.72"
+        android:strokeColor="#FFC93C"
+        android:strokeWidth="6.5"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M70.78,36.38 A23,23 0 0 1 70.78,71.62"
+        android:strokeColor="#FFC93C"
+        android:strokeWidth="6.5"
+        android:strokeLineCap="round" />
+</vector>

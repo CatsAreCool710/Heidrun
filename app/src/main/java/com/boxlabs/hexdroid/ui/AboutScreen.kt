@@ -117,7 +117,7 @@ private val CREDITS: List<CreditGroup> = listOf(
     CreditGroup(
         R.string.about_credits_thanks,
         listOf(
-            //Credit("name", "something", "url")
+            Credit("irssi-sound", "Sounds, by Jeremiah Ticket and Storm Dragon", "https://git.stormux.org/storm/irssi-sound"),
         ),
     ),
 )

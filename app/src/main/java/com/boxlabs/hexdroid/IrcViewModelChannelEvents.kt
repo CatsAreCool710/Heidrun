@@ -136,6 +136,8 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
             // they spoke here recently.
             val joinShown = if (isSelfJoin) showsEvent(chanKey, ChannelEventKind.JOIN)
                 else showsOthersEvent(netId, chanKey, ChannelEventKind.JOIN, ev.nick, ev.timeMs)
+            // Sounds follow what's shown, so hidden or smart-filtered joins stay quiet.
+            if (joinShown && !ev.isHistory && isBufferInView(chanKey)) playAppSound(AppSound.JOIN)
             val holdJoin = !joinShown && !isSelfJoin && showsEvent(chanKey, ChannelEventKind.JOIN) && smartFilterOn(chanKey) &&
                 !isIgnoredSender(netId, ev.nick, IgnoreType.EVENTS, ev.userHost)
             if ((joinShown || holdJoin) && !(ev.isHistory && isSelfJoin)) {
@@ -323,6 +325,7 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
 
             val partShown = if (isMe) showsEvent(chanKey, ChannelEventKind.PART)
                 else showsOthersEvent(netId, chanKey, ChannelEventKind.PART, ev.nick, ev.timeMs)
+            if (partShown && !ev.isHistory && isBufferInView(chanKey)) playAppSound(AppSound.PART)
             if (!isMe) smartFilter.left(chanKey, casefoldText(netId, ev.nick))
             if (partShown) {
                 val msg = if (isMe) {
@@ -383,6 +386,8 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
                 val kickedMe = ev.victim.equals(myNick, ignoreCase = true)
                 if (!kickedMe) smartFilter.left(chanKey, casefoldText(netId, ev.victim))
                 if (!kickedMe && !showsEvent(chanKey, ChannelEventKind.KICK)) return@run
+                // A kick sounds like a part, as in irssi-sound.
+                if (!ev.isHistory && isBufferInView(chanKey)) playAppSound(AppSound.PART)
                 val by = ev.byNick ?: "?"
                 val reason = ev.reason?.takeIf { it.isNotBlank() }
                 val msg = if (kickedMe) {
@@ -498,6 +503,7 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
                 else showsOthersEvent(netId, k, ChannelEventKind.QUIT, ev.nick, ev.timeMs)
             }
             if (!isMeQuit) for (k in targets) smartFilter.left(k, foldedNick)
+            if (!ev.isHistory && !ownReplay && shownTargets.any { isBufferInView(it) }) playAppSound(AppSound.QUIT)
             if (shownTargets.isNotEmpty() && !ownReplay) {
                 val host = ev.userHost ?: "*!*@*"
                 val line = if (st0.settings.hideHostnames) {

@@ -343,6 +343,14 @@ data class UiSettings(
     val playSoundOnHighlight: Boolean = false,
     val vibrateOnHighlight: Boolean = false,
     val vibrateIntensity: VibrateIntensity = VibrateIntensity.MEDIUM,
+    /**
+     * Sounds inside the app, for what notifications stay quiet about: the conversation on
+     * screen, your own sent messages, and connections coming and going. Off by default.
+     */
+    val appSoundsEnabled: Boolean = false,
+    /** [AppSound.toggle]s turned off. Kept as the ones off, so a new sound starts on. */
+    val appSoundsOff: Set<String> = emptySet(),
+    val appSoundVolume: Float = 0.7f,
 
     val loggingEnabled: Boolean = false,
     val logServerBuffer: Boolean = false,

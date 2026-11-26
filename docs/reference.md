@@ -68,6 +68,8 @@ Your own slash commands. Give each one a name, without the `/`, and the command 
 - **Conversation bubbles**: lets message notifications open the conversation as a floating bubble.
 - **Notify list alerts**: tells you when someone on a network's notify list comes online. Add people with `/notify nick`.
 - **Sound on highlight**, **Vibrate on highlight** and **Vibration intensity**.
+- **Play sounds in the app**: short sounds while Heydrun is open, for what notifications stay quiet about: the conversation on screen, your own messages, and connecting and disconnecting. Off by default. Once on, each kind of sound has its own switch: new messages, messages you send, actions, your actions, notices, your notices, private messages, your private messages, mentions, joins, parts and kicks, quits, and connecting and disconnecting. **Sound volume** sets how loud they are, within the notification volume. Joins, parts and quits sound only when their line is shown, so hidden or smart-filtered ones stay quiet. Most sounds come from irssi-sound, by Jeremiah Ticket and Storm Dragon.
+- Mention and private message notifications use the same sounds as the app. You can change them in Android's notification settings for Heydrun.
 
 ## Accessibility
 

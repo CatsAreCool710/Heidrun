@@ -467,6 +467,9 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
                 replyToMsgId = ev.replyToMsgId,
                 encryption = ev.encryption,
             )
+            if (!replayedNotice && isBufferInView(destKey)) {
+                playAppSound(if (isMyNick(netId, ev.from)) AppSound.OWN_NOTICE else AppSound.NOTICE)
+            }
         }
 
         is IrcEvent.CtcpReply -> {

@@ -410,6 +410,11 @@ class SettingsRepository(private val ctx: Context) {
                         o.optString("vibrateIntensity", com.boxlabs.hexdroid.VibrateIntensity.MEDIUM.name)
                     )
                 }.getOrDefault(com.boxlabs.hexdroid.VibrateIntensity.MEDIUM),
+                appSoundsEnabled = o.optBoolean("appSoundsEnabled", false),
+                appSoundsOff = o.optJSONArray("appSoundsOff")?.let { a ->
+                    (0 until a.length()).mapNotNull { a.optString(it).takeIf { s -> s.isNotBlank() } }.toSet()
+                } ?: emptySet(),
+                appSoundVolume = o.optDouble("appSoundVolume", 0.7).toFloat().coerceIn(0f, 1f),
 
                 loggingEnabled = o.optBoolean("loggingEnabled", false),
                 logServerBuffer = o.optBoolean("logServerBuffer", false),
@@ -555,6 +560,9 @@ class SettingsRepository(private val ctx: Context) {
         o.put("playSoundOnHighlight", s.playSoundOnHighlight)
         o.put("vibrateOnHighlight", s.vibrateOnHighlight)
         o.put("vibrateIntensity", s.vibrateIntensity.name)
+        o.put("appSoundsEnabled", s.appSoundsEnabled)
+        o.put("appSoundsOff", JSONArray(s.appSoundsOff.sorted()))
+        o.put("appSoundVolume", s.appSoundVolume.toDouble())
 
         o.put("loggingEnabled", s.loggingEnabled)
         o.put("logServerBuffer", s.logServerBuffer)

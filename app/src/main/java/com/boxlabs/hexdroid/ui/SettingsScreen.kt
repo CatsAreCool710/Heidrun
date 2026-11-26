@@ -96,6 +96,7 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.stateDescription
+import com.boxlabs.hexdroid.AppSound
 import com.boxlabs.hexdroid.SpeechEngine
 import kotlinx.coroutines.CancellationException
 import androidx.compose.runtime.LaunchedEffect
@@ -1787,6 +1788,44 @@ fun SettingsScreen(
                 item(key = "set_66") {
                     VibrateIntensityPicker(current = s.vibrateIntensity) { picked ->
                         onUpdate { copy(vibrateIntensity = picked) }
+                    }
+                }
+            }
+
+            item(key = "app_sounds") {
+                Column(Modifier.fillMaxWidth()) {
+                    SettingToggle(stringResource(R.string.setting_app_sounds), s.appSoundsEnabled) {
+                        onUpdate { copy(appSoundsEnabled = !appSoundsEnabled) }
+                    }
+                    Text(stringResource(R.string.setting_app_sounds_desc), style = MaterialTheme.typography.bodySmall)
+                }
+            }
+            if (s.appSoundsEnabled) {
+                // A switch per kind of sound. Keys are the setting names, which are unique.
+                for (snd in AppSound.toggles) {
+                    item(key = "app_sound_" + snd.toggle) {
+                        SettingToggle(stringResource(snd.labelRes), snd.toggle !in s.appSoundsOff) {
+                            onUpdate {
+                                copy(appSoundsOff = if (snd.toggle in appSoundsOff) appSoundsOff - snd.toggle else appSoundsOff + snd.toggle)
+                            }
+                        }
+                    }
+                }
+                item(key = "app_sound_volume") {
+                    val volumeLabel = stringResource(R.string.setting_sound_volume)
+                    val volumeValue = "${(s.appSoundVolume * 100).toInt()}%"
+                    Column(Modifier.fillMaxWidth()) {
+                        Text(volumeLabel, style = MaterialTheme.typography.titleSmall, modifier = Modifier.clearAndSetSemantics {})
+                        Slider(
+                            value = s.appSoundVolume,
+                            onValueChange = { v -> onUpdate { copy(appSoundVolume = v) } },
+                            valueRange = 0f..1f,
+                            steps = 9,
+                            modifier = Modifier.fillMaxWidth().semantics {
+                                contentDescription = volumeLabel
+                                stateDescription = volumeValue
+                            },
+                        )
                     }
                 }
             }

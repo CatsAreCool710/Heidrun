@@ -561,6 +561,10 @@ class IrcViewModel(
     @Volatile internal var lastUserCommandAtMs = 0L
     /** Reads lines aloud when the user chose text-to-speech over the screen reader. */
     internal val ttsSpeaker by lazy { TtsSpeaker(appContext) }
+    /** The app's own sounds; loaded the first time one is wanted. */
+    internal val appSounds by lazy { AppSounds(appContext) }
+    /** A /notice just sent sounds as a notice, not again as the message line it echoes as. */
+    @Volatile internal var ownSoundQuietUntilMs = 0L
     /** The connection alert last read aloud, keyed "netId|text", and when: see firstConnAlert. */
     internal val lastSpokenConnAlert = java.util.concurrent.atomic.AtomicReference<Pair<String, Long>?>(null)
     /**
@@ -873,6 +877,7 @@ class IrcViewModel(
         KeepAliveService.gracefulQuitOnSwipe = gracefulQuitHook
         launchExpandedNetworkIdsSync()
         launchNotificationAvatarSync()
+        launchConnectionSounds()
         startAwayPolling()
         // Hydrate flap-paused state from DataStore before any connections start.
         // This must be a suspend call, so we run it in viewModelScope. It completes almost
@@ -3750,6 +3755,7 @@ fun startAddNetwork() {
     override fun onCleared() {
         super.onCleared()
         ttsSpeaker.shutdown()
+        appSounds.release()
         flushHeldOwnLines()
         val cm = appContext.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager
         networkCallback?.let { cb -> runCatching { cm?.unregisterNetworkCallback(cb) } }

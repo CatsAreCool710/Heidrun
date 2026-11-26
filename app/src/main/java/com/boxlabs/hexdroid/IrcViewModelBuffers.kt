@@ -1342,6 +1342,21 @@ internal fun IrcViewModel.append(
             timeStyle = if (readSettings.speechStripBrackets) null else readSettings.timestampStyle,
         ))
     }
+    // Sounds for the conversation on screen, where notifications stay quiet.
+    if (isActivelyVisible && !isHistory && !staleLive && from != null) {
+        when {
+            // Our own lines sound once, as they're sent, not again when the server echoes them.
+            isFromMe -> if (isLocal) playAppSound(when {
+                isAction -> AppSound.OWN_ACTION
+                isPrivate -> AppSound.OWN_PRIVATE
+                else -> AppSound.OWN_MESSAGE
+            })
+            effectiveHighlight -> playAppSound(AppSound.MENTION)
+            isAction -> playAppSound(AppSound.ACTION)
+            isPrivate -> playAppSound(AppSound.PRIVATE)
+            else -> playAppSound(AppSound.MESSAGE)
+        }
+    }
     if (effectiveHighlight && !isPrivate && !isLocal && !isFromMe && from != null &&
         splitKey(bufferKey).let { (n, b) -> isChannelOnNet(n, b) }) {
         recordMention(bufferKey, from, text, ts, msgId, seen = isActivelyVisible || isHistory)

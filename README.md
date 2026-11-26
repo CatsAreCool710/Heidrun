@@ -130,6 +130,8 @@ Fixes that aren't specific to Heydrun are offered back to HexDroid where they fi
 
 Heydrun is a fork of [HexDroid](https://github.com/boxlabss/HexDroid), © boxlabs and contributors. Thank you to them for the client this is built on.
 
+Most of Heydrun's sounds come from [irssi-sound](https://git.stormux.org/storm/irssi-sound), by Jeremiah Ticket and Storm Dragon, released under the WTFPL.
+
 ```
 This program is free software: you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by

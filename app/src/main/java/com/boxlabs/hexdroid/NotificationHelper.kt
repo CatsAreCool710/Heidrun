@@ -188,6 +188,16 @@ class NotificationHelper(private val ctx: Context) {
             runCatching(block).getOrNull()
     }
 
+    /** One of Heydrun's sounds in res/raw, as a channel sound. */
+    private fun rawSoundUri(res: Int): android.net.Uri =
+        android.net.Uri.parse("android.resource://${ctx.packageName}/$res")
+
+    /** Channel sounds for messages, played as instant communication. */
+    private fun messageSoundAttributes(): AudioAttributes = AudioAttributes.Builder()
+        .setUsage(AudioAttributes.USAGE_NOTIFICATION_COMMUNICATION_INSTANT)
+        .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+        .build()
+
     /** Create (or no-op if already exists) per-network notification channels for [networkName].
      *  Called lazily when the first notification for that network fires.
      *  Android deduplicates channel creation so repeated calls are cheap. */
@@ -207,9 +217,11 @@ class NotificationHelper(private val ctx: Context) {
         }
         val sound = NotificationChannel(soundId, ctx.getString(R.string.notif_channel_net_highlight_sound, networkName), NotificationManager.IMPORTANCE_DEFAULT).apply {
             group = "hexdroid_networks"
+            setSound(rawSoundUri(R.raw.snd_mention), messageSoundAttributes())
         }
         val pm = NotificationChannel(pmId, ctx.getString(R.string.notif_channel_net_pm, networkName), NotificationManager.IMPORTANCE_DEFAULT).apply {
             group = "hexdroid_networks"
+            setSound(rawSoundUri(R.raw.snd_private), messageSoundAttributes())
         }
         runCatching {
             nm.createNotificationChannelGroup(android.app.NotificationChannelGroup("hexdroid_networks", ctx.getString(R.string.notif_channel_group_networks)))
@@ -242,8 +254,12 @@ class NotificationHelper(private val ctx: Context) {
                 .build())
             enableVibration(false)
         }
-        val highlightSound = NotificationChannel(CH_HIGHLIGHT_SOUND, ctx.getString(R.string.notif_channel_highlight_sound), NotificationManager.IMPORTANCE_DEFAULT)
-        val pm  = NotificationChannel(CH_PM, ctx.getString(R.string.notif_channel_pm), NotificationManager.IMPORTANCE_DEFAULT)
+        val highlightSound = NotificationChannel(CH_HIGHLIGHT_SOUND, ctx.getString(R.string.notif_channel_highlight_sound), NotificationManager.IMPORTANCE_DEFAULT).apply {
+            setSound(rawSoundUri(R.raw.snd_mention), messageSoundAttributes())
+        }
+        val pm  = NotificationChannel(CH_PM, ctx.getString(R.string.notif_channel_pm), NotificationManager.IMPORTANCE_DEFAULT).apply {
+            setSound(rawSoundUri(R.raw.snd_private), messageSoundAttributes())
+        }
         val dcc = NotificationChannel(CH_DCC, ctx.getString(R.string.notif_channel_dcc), NotificationManager.IMPORTANCE_HIGH)
         val error = NotificationChannel(CH_ERROR, ctx.getString(R.string.notif_channel_errors), NotificationManager.IMPORTANCE_DEFAULT).apply {
             description = ctx.getString(R.string.notif_channel_errors_desc)

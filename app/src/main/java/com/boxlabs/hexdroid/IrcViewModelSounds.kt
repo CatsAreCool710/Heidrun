@@ -1,0 +1,64 @@
+/*
+* HexDroidIRC - An IRC Client for Android
+* Copyright (C) 2026 boxlabs
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*
+* You should have received a copy of the GNU General Public License
+* along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+package com.boxlabs.hexdroid
+
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
+
+/**
+ * Plays [sound] if the app's sounds and that sound are on, and the app is in the foreground:
+ * in the background, notifications make their own sounds.
+ */
+internal fun IrcViewModel.playAppSound(sound: AppSound) {
+    val s = _state.value.settings
+    if (!s.appSoundsEnabled || !AppVisibility.isForeground) return
+    if (sound.toggle in s.appSoundsOff) return
+    if (System.currentTimeMillis() < ownSoundQuietUntilMs && sound == AppSound.OWN_MESSAGE) return
+    appSounds.play(sound, s.appSoundVolume)
+}
+
+/** Whether [bufferKey] is the conversation on screen, with the app in the foreground. */
+internal fun IrcViewModel.isBufferInView(bufferKey: String): Boolean {
+    val st = _state.value
+    return st.selectedBuffer == bufferKey && st.screen == AppScreen.CHAT && AppVisibility.isForeground
+}
+
+/**
+ * Plays the connected and disconnected sounds as networks come and go. Watches the
+ * connection state rather than each place that changes it.
+ */
+internal fun IrcViewModel.launchConnectionSounds() {
+    viewModelScope.launch {
+        var previous: Map<String, Boolean>? = null
+        _state
+            .map { st -> st.connections.mapValues { it.value.connected } }
+            .distinctUntilChanged()
+            .collect { now ->
+                val before = previous
+                previous = now
+                if (before == null) return@collect
+                when {
+                    now.any { (id, up) -> up && before[id] != true } -> playAppSound(AppSound.CONNECTED)
+                    now.any { (id, up) -> !up && before[id] == true } -> playAppSound(AppSound.DISCONNECTED)
+                }
+            }
+    }
+}

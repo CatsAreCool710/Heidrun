@@ -21,7 +21,7 @@ Heydrun connects only to the IRC servers you set up, or through the proxy you ch
 - Your nick, username and real name. By default, the username is `heydrun` and the real name is "Heydrun IRC for Android". You can change both for each network.
 - Your IP address, unless you connect through a proxy, Tor or a bouncer.
 - Your account name and password, if you log in. They're sent only to the server, over TLS when TLS is on.
-- Your quit message when you leave. By default, it links to Heydrun's source code. You can change it in Settings, under IRC.
+- Your quit message when you leave. By default, it links to Heydrun's website. You can change it in Settings, under IRC.
 - Heydrun's name and version, to anyone who sends a CTCP VERSION request. Turn off Answer CTCP requests, in Settings under Privacy, to stop this.
 - That you're typing, if you turn on Send typing indicators. Off by default.
 - That you've read a private message, if you turn on Read receipts. Off by default.

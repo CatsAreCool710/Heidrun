@@ -371,7 +371,7 @@ data class UiSettings(
     val dccIncomingPortMax: Int = 5010,
     val dccDownloadFolderUri: String? = null,
 
-    val quitMessage: String = "An IRC client for Android - https://github.com/CatsAreCool710/Heydrun",
+    val quitMessage: String = "Heydrun, an accessible IRC client for Android - https://dev.terrible.fail/heydrun",
     val partMessage: String = "Leaving",
 
     val colorizeNicks: Boolean = true,

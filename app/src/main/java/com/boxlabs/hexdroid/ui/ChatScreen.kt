@@ -3511,6 +3511,11 @@ fun ChatScreen(
             // Reply bar: shown when the user long-pressed a message to reply to it.
             // Must be in the Column (not the Row) so it stacks vertically above the input.
             val replyTarget = pendingReply
+            // Choosing Reply moves to the message field, and the bar below says what the
+            // reply is to, so the screen reader user knows it took.
+            LaunchedEffect(replyTarget) {
+                if (replyTarget != null) runCatching { inputFocus.requestFocus() }
+            }
             if (replyTarget != null) {
                 Row(
                     modifier = Modifier
@@ -3526,16 +3531,18 @@ fun ChatScreen(
                         modifier = Modifier.size(14.dp),
                         tint = MaterialTheme.colorScheme.onSecondaryContainer,
                     )
+                    val replyText = buildString {
+                        if (replyTarget.from != null) append("${replyTarget.from}: ")
+                        append(stripIrcFormatting(replyTarget.text).take(80))
+                    }
                     Text(
-                        text = buildString {
-                            if (replyTarget.from != null) append("${replyTarget.from}: ")
-                            append(stripIrcFormatting(replyTarget.text).take(80))
-                        },
+                        text = replyText,
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSecondaryContainer,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier.weight(1f)
+                            .announcedError(stringResource(R.string.chat_replying_to, replyText)),
                     )
                     IconButton(
                         onClick = { pendingReply = null },

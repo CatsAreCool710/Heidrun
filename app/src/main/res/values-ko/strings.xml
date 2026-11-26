@@ -250,6 +250,9 @@
     <string name="chat_reactions_who">반응한 사람 보기</string>
     <string name="chat_reaction_you">나</string>
     <string name="chat_reaction_cd">%1$s, %2$s 님이 반응함</string>
+    <string name="chat_reaction_add">내 반응 추가</string>
+    <string name="chat_reaction_remove">내 반응 삭제</string>
+    <string name="chat_reaction_yours">반응함</string>
     <string name="chat_reply_not_loaded">이전 메시지에 대한 답장</string>
 
     <!-- Network screens -->
@@ -545,6 +548,7 @@
     <string name="chat_cd_scroll_bottom">맨 아래로 스크롤</string>
     <string name="chat_cd_close_label">%1$s 닫기</string>
     <string name="chat_cd_cancel_reply">답장 취소</string>
+    <string name="chat_replying_to">%1$s에 답장</string>
     <string name="chat_cd_encryption_configured">암호화 설정됨 (%1$s, %2$s)</string>
     <string name="chat_cd_upload_file">서버에 파일 업로드</string>
     <string name="chat_reply_to">%1$s에게 답장</string>
@@ -1924,6 +1928,7 @@
     <string name="vm_waiting_for_wifi">연결하기 전에 Wi-Fi를 기다리는 중입니다.</string>
     <string name="chat_history_load_older">이전 메시지 불러오기</string>
     <string name="chat_history_loading">이전 메시지를 불러오는 중…</string>
+    <string name="chat_history_loaded">이전 메시지를 불러왔습니다</string>
     <string name="push_invite">%1$s님이 %2$s에 초대했습니다</string>
     <string name="setting_webpush">푸시 알림</string>
     <string name="setting_webpush_desc">지원하는 서버가 푸시 배포자를 통해 메시지를 전달하도록 합니다. 연결을 유지하지 않아도 알림을 받을 수 있습니다.</string>

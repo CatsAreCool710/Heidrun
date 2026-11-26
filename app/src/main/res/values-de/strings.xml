@@ -250,6 +250,9 @@
     <string name="chat_reactions_who">Reaktionen anzeigen</string>
     <string name="chat_reaction_you">du</string>
     <string name="chat_reaction_cd">%1$s, reagiert von %2$s</string>
+    <string name="chat_reaction_add">Deine Reaktion hinzufügen</string>
+    <string name="chat_reaction_remove">Deine Reaktion entfernen</string>
+    <string name="chat_reaction_yours">Du hast reagiert</string>
     <string name="chat_reply_not_loaded">Antwort auf eine frühere Nachricht</string>
 
     <!-- Network screens -->
@@ -545,6 +548,7 @@
     <string name="chat_cd_scroll_bottom">Nach unten scrollen</string>
     <string name="chat_cd_close_label">%1$s schließen</string>
     <string name="chat_cd_cancel_reply">Antwort abbrechen</string>
+    <string name="chat_replying_to">Antwort auf %1$s</string>
     <string name="chat_cd_encryption_configured">Verschlüsselung eingerichtet (%1$s, %2$s)</string>
     <string name="chat_cd_upload_file">Datei auf den Server hochladen</string>
     <string name="chat_reply_to">Auf %1$s antworten</string>
@@ -1924,6 +1928,7 @@
     <string name="vm_waiting_for_wifi">Warte auf WLAN, bevor verbunden wird.</string>
     <string name="chat_history_load_older">Ältere Nachrichten laden</string>
     <string name="chat_history_loading">Ältere Nachrichten werden geladen…</string>
+    <string name="chat_history_loaded">Ältere Nachrichten geladen</string>
     <string name="push_invite">%1$s hat dich zu %2$s eingeladen</string>
     <string name="setting_webpush">Push-Benachrichtigungen</string>
     <string name="setting_webpush_desc">Server, die dies unterstützen, können Nachrichten über einen Push-Verteiler zustellen, sodass du benachrichtigt wirst, ohne eine Verbindung offen zu halten.</string>

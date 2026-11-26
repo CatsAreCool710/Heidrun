@@ -41,9 +41,13 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -52,9 +56,12 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -209,6 +216,21 @@ internal fun LoadOlderHistoryRow(
     loading: Boolean,
     onLoad: () -> Unit,
 ) {
+    // One button throughout, rather than a button swapped for a spinner, so the screen
+    // reader's focus stays put; it says "Loading" and then that the messages arrived.
+    var wasLoading by remember { mutableStateOf(loading) }
+    var justLoaded by remember { mutableStateOf(false) }
+    LaunchedEffect(loading) {
+        if (wasLoading && !loading) {
+            justLoaded = true
+            wasLoading = false
+            kotlinx.coroutines.delay(4_000)
+            justLoaded = false
+        }
+        wasLoading = loading
+    }
+    val loadingText = stringResource(R.string.chat_history_loading)
+    val loadedText = stringResource(R.string.chat_history_loaded)
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -216,28 +238,31 @@ internal fun LoadOlderHistoryRow(
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (loading) {
-            CircularProgressIndicator(
-                modifier = Modifier.size(16.dp),
-                strokeWidth = 2.dp,
-                color = MaterialTheme.colorScheme.primary,
-            )
-            Spacer(Modifier.width(8.dp))
-            Text(
-                text = stringResource(R.string.chat_history_loading),
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        } else {
-            TextButton(
-                onClick = onLoad,
-                modifier = Modifier.focusHighlight(RoundedCornerShape(16.dp)),
-            ) {
-                Text(
-                    text = stringResource(R.string.chat_history_load_older),
-                    style = MaterialTheme.typography.labelSmall,
+        TextButton(
+            onClick = onLoad,
+            enabled = !loading,
+            modifier = Modifier
+                .focusHighlight(RoundedCornerShape(16.dp))
+                .semantics {
+                    when {
+                        loading -> stateDescription = loadingText
+                        justLoaded -> stateDescription = loadedText
+                    }
+                    liveRegion = LiveRegionMode.Polite
+                },
+        ) {
+            if (loading) {
+                CircularProgressIndicator(
+                    modifier = Modifier.size(16.dp),
+                    strokeWidth = 2.dp,
+                    color = MaterialTheme.colorScheme.primary,
                 )
+                Spacer(Modifier.width(8.dp))
             }
+            Text(
+                text = if (loading) loadingText else stringResource(R.string.chat_history_load_older),
+                style = MaterialTheme.typography.labelSmall,
+            )
         }
     }
 }

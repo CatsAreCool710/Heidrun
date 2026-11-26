@@ -254,6 +254,9 @@
     <string name="chat_reactions_who">See who reacted</string>
     <string name="chat_reaction_you">you</string>
     <string name="chat_reaction_cd">%1$s, reacted by %2$s</string>
+    <string name="chat_reaction_add">Add your reaction</string>
+    <string name="chat_reaction_remove">Remove your reaction</string>
+    <string name="chat_reaction_yours">You reacted</string>
     <string name="chat_reply_not_loaded">Replying to an earlier message</string>
 
     <!-- Network screens -->
@@ -547,6 +550,7 @@
     <string name="chat_cd_scroll_bottom">Scroll to bottom</string>
     <string name="chat_cd_close_label">Close %1$s</string>
     <string name="chat_cd_cancel_reply">Cancel reply</string>
+    <string name="chat_replying_to">Replying to %1$s</string>
     <string name="chat_cd_encryption_configured">Encryption configured (%1$s, %2$s)</string>
     <string name="chat_cd_upload_file">Upload file to server</string>
     <string name="chat_reply_to">Reply to %1$s</string>
@@ -1618,6 +1622,7 @@
     <string name="chat_unread_divider">"  unread  "</string>
     <string name="chat_history_load_older">Load older messages</string>
     <string name="chat_history_loading">Loading older messages…</string>
+    <string name="chat_history_loaded">Older messages loaded</string>
     <string name="chat_fmt_bold">B</string>
     <string name="chat_fmt_italic">I</string>
     <string name="chat_fmt_underline">U</string>

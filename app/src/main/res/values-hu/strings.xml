@@ -250,6 +250,9 @@
     <string name="chat_reactions_who">Ki reagált?</string>
     <string name="chat_reaction_you">te</string>
     <string name="chat_reaction_cd">%1$s, reagált: %2$s</string>
+    <string name="chat_reaction_add">Reakciód hozzáadása</string>
+    <string name="chat_reaction_remove">Reakciód eltávolítása</string>
+    <string name="chat_reaction_yours">Reagáltál</string>
     <string name="chat_reply_not_loaded">Válasz egy korábbi üzenetre</string>
 
     <!-- Network screens -->
@@ -545,6 +548,7 @@
     <string name="chat_cd_scroll_bottom">Görgetés az aljára</string>
     <string name="chat_cd_close_label">Bezárás: %1$s</string>
     <string name="chat_cd_cancel_reply">Válasz elvetése</string>
+    <string name="chat_replying_to">Válasz erre: %1$s</string>
     <string name="chat_cd_encryption_configured">Titkosítás beállítva (%1$s, %2$s)</string>
     <string name="chat_cd_upload_file">Fájl feltöltése a kiszolgálóra</string>
     <string name="chat_reply_to">Válasz neki: %1$s</string>
@@ -1924,6 +1928,7 @@
     <string name="vm_waiting_for_wifi">Várakozás Wi-Fi-re a csatlakozás előtt.</string>
     <string name="chat_history_load_older">Régebbi üzenetek betöltése</string>
     <string name="chat_history_loading">Régebbi üzenetek betöltése…</string>
+    <string name="chat_history_loaded">Régebbi üzenetek betöltve</string>
     <string name="push_invite">%1$s meghívott ide: %2$s</string>
     <string name="setting_webpush">Push-értesítések</string>
     <string name="setting_webpush_desc">Lehetővé teszi, hogy az ezt támogató kiszolgálók push-elosztón keresztül kézbesítsék az üzeneteket, így nyitva tartott kapcsolat nélkül is kapsz értesítést.</string>

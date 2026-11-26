@@ -65,6 +65,7 @@ import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
@@ -779,9 +780,14 @@ private fun ReactionRow(
             val mine = myNick != null && nicks.any { it.equals(myNick, ignoreCase = true) }
             val shape = RoundedCornerShape(10.dp)
             val description = stringResource(R.string.chat_reaction_cd, text, nicks.joinToString(", "))
+            val yoursLabel = stringResource(R.string.chat_reaction_yours)
+            // Say what a double tap does: it adds or takes back your reaction, for everyone.
+            val toggleLabel = stringResource(if (mine) R.string.chat_reaction_remove else R.string.chat_reaction_add)
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier
+                    // A 48dp touch area around the small chip, without making it look bigger.
+                    .minimumInteractiveComponentSize()
                     .clip(shape)
                     .background(
                         if (mine) MaterialTheme.colorScheme.primary.copy(alpha = 0.18f)
@@ -793,6 +799,7 @@ private fun ReactionRow(
                             .focusHighlight(shape)
                             .combinedClickable(
                                 role = Role.Button,
+                                onClickLabel = if (onToggle != null) toggleLabel else whoLabel,
                                 onLongClickLabel = whoLabel,
                                 onLongClick = onShowWho?.let { show -> { show(text) } },
                                 onClick = {
@@ -800,7 +807,10 @@ private fun ReactionRow(
                                 },
                             )
                     )
-                    .clearAndSetSemantics { contentDescription = description }
+                    .clearAndSetSemantics {
+                        contentDescription = description
+                        if (mine) stateDescription = yoursLabel
+                    }
                     .padding(horizontal = 6.dp, vertical = 1.dp),
             ) {
                 Text(
@@ -826,6 +836,7 @@ private fun ReactionRow(
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier
+                    .minimumInteractiveComponentSize()
                     .clip(shape)
                     .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f))
                     .focusHighlight(shape)

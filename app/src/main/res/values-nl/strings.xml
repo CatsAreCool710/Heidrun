@@ -250,6 +250,9 @@
     <string name="chat_reactions_who">Bekijk wie reageerde</string>
     <string name="chat_reaction_you">jij</string>
     <string name="chat_reaction_cd">%1$s, gereageerd door %2$s</string>
+    <string name="chat_reaction_add">Jouw reactie toevoegen</string>
+    <string name="chat_reaction_remove">Jouw reactie verwijderen</string>
+    <string name="chat_reaction_yours">Je hebt gereageerd</string>
     <string name="chat_reply_not_loaded">Antwoord op een eerder bericht</string>
 
     <!-- Network screens -->
@@ -545,6 +548,7 @@
     <string name="chat_cd_scroll_bottom">Naar beneden scrollen</string>
     <string name="chat_cd_close_label">%1$s sluiten</string>
     <string name="chat_cd_cancel_reply">Antwoord annuleren</string>
+    <string name="chat_replying_to">Antwoord op %1$s</string>
     <string name="chat_cd_encryption_configured">Versleuteling ingesteld (%1$s, %2$s)</string>
     <string name="chat_cd_upload_file">Bestand naar server uploaden</string>
     <string name="chat_reply_to">Antwoorden aan %1$s</string>
@@ -1924,6 +1928,7 @@
     <string name="vm_waiting_for_wifi">Wachten op Wi-Fi voordat er verbinding wordt gemaakt.</string>
     <string name="chat_history_load_older">Oudere berichten laden</string>
     <string name="chat_history_loading">Oudere berichten laden…</string>
+    <string name="chat_history_loaded">Oudere berichten geladen</string>
     <string name="push_invite">%1$s heeft je uitgenodigd voor %2$s</string>
     <string name="setting_webpush">Pushmeldingen</string>
     <string name="setting_webpush_desc">Laat servers die dit ondersteunen berichten bezorgen via een pushdistributeur, zodat je meldingen krijgt zonder een verbinding open te houden.</string>

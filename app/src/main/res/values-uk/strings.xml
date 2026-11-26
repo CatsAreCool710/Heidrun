@@ -250,6 +250,9 @@
     <string name="chat_reactions_who">Хто відреагував</string>
     <string name="chat_reaction_you">ви</string>
     <string name="chat_reaction_cd">%1$s, відреагували: %2$s</string>
+    <string name="chat_reaction_add">Додати свою реакцію</string>
+    <string name="chat_reaction_remove">Прибрати свою реакцію</string>
+    <string name="chat_reaction_yours">Ви відреагували</string>
     <string name="chat_reply_not_loaded">Відповідь на попереднє повідомлення</string>
 
     <!-- Network screens -->
@@ -545,6 +548,7 @@
     <string name="chat_cd_scroll_bottom">Прокрутити донизу</string>
     <string name="chat_cd_close_label">Закрити %1$s</string>
     <string name="chat_cd_cancel_reply">Скасувати відповідь</string>
+    <string name="chat_replying_to">Відповідь на %1$s</string>
     <string name="chat_cd_encryption_configured">Шифрування налаштовано (%1$s, %2$s)</string>
     <string name="chat_cd_upload_file">Завантажити файл на сервер</string>
     <string name="chat_reply_to">Відповісти %1$s</string>
@@ -1924,6 +1928,7 @@
     <string name="vm_waiting_for_wifi">Очікування Wi-Fi перед підключенням.</string>
     <string name="chat_history_load_older">Завантажити давніші повідомлення</string>
     <string name="chat_history_loading">Завантаження давніших повідомлень…</string>
+    <string name="chat_history_loaded">Старіші повідомлення завантажено</string>
     <string name="push_invite">%1$s запросив вас до %2$s</string>
     <string name="setting_webpush">Push-сповіщення</string>
     <string name="setting_webpush_desc">Дозволяє серверам із підтримкою цієї функції доставляти повідомлення через push-розповсюджувач, щоб отримувати сповіщення без постійного з’єднання.</string>

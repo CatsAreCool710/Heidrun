@@ -250,6 +250,9 @@
     <string name="chat_reactions_who">リアクションした人を表示</string>
     <string name="chat_reaction_you">あなた</string>
     <string name="chat_reaction_cd">%1$s、%2$s がリアクション</string>
+    <string name="chat_reaction_add">リアクションを追加</string>
+    <string name="chat_reaction_remove">リアクションを取り消す</string>
+    <string name="chat_reaction_yours">リアクション済み</string>
     <string name="chat_reply_not_loaded">以前のメッセージへの返信</string>
 
     <!-- Network screens -->
@@ -545,6 +548,7 @@
     <string name="chat_cd_scroll_bottom">一番下へスクロール</string>
     <string name="chat_cd_close_label">%1$s を閉じる</string>
     <string name="chat_cd_cancel_reply">返信を取り消す</string>
+    <string name="chat_replying_to">%1$s への返信</string>
     <string name="chat_cd_encryption_configured">暗号化を設定済み (%1$s、%2$s)</string>
     <string name="chat_cd_upload_file">サーバーにファイルをアップロード</string>
     <string name="chat_reply_to">%1$s に返信</string>
@@ -1924,6 +1928,7 @@
     <string name="vm_waiting_for_wifi">接続前に Wi-Fi を待っています。</string>
     <string name="chat_history_load_older">過去のメッセージを読み込む</string>
     <string name="chat_history_loading">過去のメッセージを読み込んでいます…</string>
+    <string name="chat_history_loaded">以前のメッセージを読み込みました</string>
     <string name="push_invite">%1$s さんが %2$s に招待しました</string>
     <string name="setting_webpush">プッシュ通知</string>
     <string name="setting_webpush_desc">対応するサーバーがプッシュディストリビューター経由でメッセージを配信できるようにします。接続を維持しなくても通知を受け取れます。</string>

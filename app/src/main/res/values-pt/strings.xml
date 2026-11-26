@@ -250,6 +250,9 @@
     <string name="chat_reactions_who">Ver quem reagiu</string>
     <string name="chat_reaction_you">você</string>
     <string name="chat_reaction_cd">%1$s, reação de %2$s</string>
+    <string name="chat_reaction_add">Adicionar sua reação</string>
+    <string name="chat_reaction_remove">Remover sua reação</string>
+    <string name="chat_reaction_yours">Você reagiu</string>
     <string name="chat_reply_not_loaded">Resposta a uma mensagem anterior</string>
 
     <!-- Network screens -->
@@ -545,6 +548,7 @@
     <string name="chat_cd_scroll_bottom">Deslocar para o fim</string>
     <string name="chat_cd_close_label">Fechar %1$s</string>
     <string name="chat_cd_cancel_reply">Cancelar a resposta</string>
+    <string name="chat_replying_to">Respondendo a %1$s</string>
     <string name="chat_cd_encryption_configured">Cifragem configurada (%1$s, %2$s)</string>
     <string name="chat_cd_upload_file">Carregar ficheiro para o servidor</string>
     <string name="chat_reply_to">Responder a %1$s</string>
@@ -1924,6 +1928,7 @@
     <string name="vm_waiting_for_wifi">Aguardando o Wi-Fi antes de conectar.</string>
     <string name="chat_history_load_older">Carregar mensagens antigas</string>
     <string name="chat_history_loading">A carregar mensagens antigas…</string>
+    <string name="chat_history_loaded">Mensagens antigas carregadas</string>
     <string name="push_invite">%1$s convidou-te para %2$s</string>
     <string name="setting_webpush">Notificações push</string>
     <string name="setting_webpush_desc">Permite que servidores compatíveis entreguem mensagens através de um distribuidor push, para seres notificado sem manter uma ligação aberta.</string>

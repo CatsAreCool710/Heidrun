@@ -250,6 +250,9 @@
     <string name="chat_reactions_who">Zobacz, kto zareagował</string>
     <string name="chat_reaction_you">ty</string>
     <string name="chat_reaction_cd">%1$s, reakcja od: %2$s</string>
+    <string name="chat_reaction_add">Dodaj swoją reakcję</string>
+    <string name="chat_reaction_remove">Usuń swoją reakcję</string>
+    <string name="chat_reaction_yours">Zareagowano</string>
     <string name="chat_reply_not_loaded">Odpowiedź na wcześniejszą wiadomość</string>
 
     <!-- Network screens -->
@@ -545,6 +548,7 @@
     <string name="chat_cd_scroll_bottom">Przewiń na dół</string>
     <string name="chat_cd_close_label">Zamknij %1$s</string>
     <string name="chat_cd_cancel_reply">Anuluj odpowiedź</string>
+    <string name="chat_replying_to">Odpowiedź na %1$s</string>
     <string name="chat_cd_encryption_configured">Szyfrowanie skonfigurowane (%1$s, %2$s)</string>
     <string name="chat_cd_upload_file">Wyślij plik na serwer</string>
     <string name="chat_reply_to">Odpowiedz: %1$s</string>
@@ -1924,6 +1928,7 @@
     <string name="vm_waiting_for_wifi">Oczekiwanie na Wi-Fi przed połączeniem.</string>
     <string name="chat_history_load_older">Wczytaj starsze wiadomości</string>
     <string name="chat_history_loading">Wczytywanie starszych wiadomości…</string>
+    <string name="chat_history_loaded">Wczytano starsze wiadomości</string>
     <string name="push_invite">%1$s zaprosił(a) Cię na %2$s</string>
     <string name="setting_webpush">Powiadomienia push</string>
     <string name="setting_webpush_desc">Pozwala obsługującym to serwerom dostarczać wiadomości przez dystrybutora push, dzięki czemu otrzymasz powiadomienie bez utrzymywania otwartego połączenia.</string>

@@ -250,6 +250,9 @@
     <string name="chat_reactions_who">Kimlerin tepki verdiğini gör</string>
     <string name="chat_reaction_you">siz</string>
     <string name="chat_reaction_cd">%1$s, tepki verenler: %2$s</string>
+    <string name="chat_reaction_add">Tepkini ekle</string>
+    <string name="chat_reaction_remove">Tepkini kaldır</string>
+    <string name="chat_reaction_yours">Tepki verdin</string>
     <string name="chat_reply_not_loaded">Daha önceki bir mesaja yanıt</string>
 
     <!-- Network screens -->
@@ -545,6 +548,7 @@
     <string name="chat_cd_scroll_bottom">En alta kaydır</string>
     <string name="chat_cd_close_label">Kapat: %1$s</string>
     <string name="chat_cd_cancel_reply">Yanıtı iptal et</string>
+    <string name="chat_replying_to">%1$s yanıtlanıyor</string>
     <string name="chat_cd_encryption_configured">Şifreleme yapılandırıldı (%1$s, %2$s)</string>
     <string name="chat_cd_upload_file">Sunucuya dosya yükle</string>
     <string name="chat_reply_to">Yanıtla: %1$s</string>
@@ -1924,6 +1928,7 @@
     <string name="vm_waiting_for_wifi">Bağlanmadan önce Wi-Fi bekleniyor.</string>
     <string name="chat_history_load_older">Daha eski iletileri yükle</string>
     <string name="chat_history_loading">Daha eski iletiler yükleniyor…</string>
+    <string name="chat_history_loaded">Eski mesajlar yüklendi</string>
     <string name="push_invite">%1$s seni %2$s kanalına davet etti</string>
     <string name="setting_webpush">Anlık bildirimler</string>
     <string name="setting_webpush_desc">Destekleyen sunucuların iletileri bir anlık bildirim dağıtıcısı üzerinden göndermesine izin verir; böylece bağlantıyı açık tutmadan bildirim alırsın.</string>

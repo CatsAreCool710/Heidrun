@@ -250,6 +250,9 @@
     <string name="chat_reactions_who">查看谁做了回应</string>
     <string name="chat_reaction_you">你</string>
     <string name="chat_reaction_cd">%1$s，回应者：%2$s</string>
+    <string name="chat_reaction_add">添加你的回应</string>
+    <string name="chat_reaction_remove">移除你的回应</string>
+    <string name="chat_reaction_yours">你已回应</string>
     <string name="chat_reply_not_loaded">回复一条较早的消息</string>
 
     <!-- Network screens -->
@@ -545,6 +548,7 @@
     <string name="chat_cd_scroll_bottom">滚动到底部</string>
     <string name="chat_cd_close_label">关闭 %1$s</string>
     <string name="chat_cd_cancel_reply">取消回复</string>
+    <string name="chat_replying_to">回复 %1$s</string>
     <string name="chat_cd_encryption_configured">已配置加密（%1$s、%2$s）</string>
     <string name="chat_cd_upload_file">上传文件到服务器</string>
     <string name="chat_reply_to">回复 %1$s</string>
@@ -1924,6 +1928,7 @@
     <string name="vm_waiting_for_wifi">连接前正在等待 Wi-Fi。</string>
     <string name="chat_history_load_older">加载更早的消息</string>
     <string name="chat_history_loading">正在加载更早的消息…</string>
+    <string name="chat_history_loaded">已加载较早的消息</string>
     <string name="push_invite">%1$s 邀请你加入 %2$s</string>
     <string name="setting_webpush">推送通知</string>
     <string name="setting_webpush_desc">让支持该功能的服务器通过推送分发器发送消息，无需保持连接也能收到通知。</string>

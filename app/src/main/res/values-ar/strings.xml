@@ -250,6 +250,9 @@
     <string name="chat_reactions_who">عرض من تفاعل</string>
     <string name="chat_reaction_you">أنت</string>
     <string name="chat_reaction_cd">%1$s، تفاعل بها %2$s</string>
+    <string name="chat_reaction_add">أضف تفاعلك</string>
+    <string name="chat_reaction_remove">أزل تفاعلك</string>
+    <string name="chat_reaction_yours">تفاعلت</string>
     <string name="chat_reply_not_loaded">رد على رسالة سابقة</string>
 
     <!-- Network screens -->
@@ -545,6 +548,7 @@
     <string name="chat_cd_scroll_bottom">التمرير إلى الأسفل</string>
     <string name="chat_cd_close_label">إغلاق %1$s</string>
     <string name="chat_cd_cancel_reply">إلغاء الرد</string>
+    <string name="chat_replying_to">الرد على %1$s</string>
     <string name="chat_cd_encryption_configured">تم إعداد التشفير (%1$s، %2$s)</string>
     <string name="chat_cd_upload_file">رفع ملف إلى الخادم</string>
     <string name="chat_reply_to">الرد على %1$s</string>
@@ -1924,6 +1928,7 @@
     <string name="vm_waiting_for_wifi">في انتظار Wi-Fi قبل الاتصال.</string>
     <string name="chat_history_load_older">تحميل الرسائل الأقدم</string>
     <string name="chat_history_loading">جارٍ تحميل الرسائل الأقدم…</string>
+    <string name="chat_history_loaded">تم تحميل الرسائل الأقدم</string>
     <string name="push_invite">دعاك %1$s إلى %2$s</string>
     <string name="setting_webpush">الإشعارات الفورية</string>
     <string name="setting_webpush_desc">يتيح للخوادم التي تدعم ذلك تسليم الرسائل عبر موزّع إشعارات، فتصلك التنبيهات دون إبقاء اتصال مفتوح.</string>

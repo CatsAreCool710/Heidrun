@@ -116,7 +116,13 @@
     <string name="a11y_group_reading">Como as mensagens são lidas</string>
     <string name="a11y_group_aloud">Ler em voz alta</string>
     <string name="a11y_group_alerts">Alertas falados</string>
-    <string name="a11y_group_seeing">Visão e toque</string>
+    <string name="a11y_group_vision">Visão</string>
+    <string name="a11y_group_hearing">Audição</string>
+    <string name="a11y_group_interaction">Interação</string>
+    <string name="setting_a11y_high_contrast">Alto contraste</string>
+    <string name="setting_a11y_high_contrast_desc">Texto em intensidade total sobre preto ou branco puro, mantendo sua escolha clara ou escura. O mesmo que os temas de alto contraste em Aparência.</string>
+    <string name="setting_a11y_readable_font">Fonte mais fácil de ler</string>
+    <string name="setting_a11y_readable_font_desc">Atkinson Hyperlegible para o app e o chat, desenhada para que I, l e 1 se distingam. Desligado volta às fontes padrão.</string>
     <string name="section_accessibility">Acessibilidade</string>
     <string name="settings_cat_accessibility_desc">Voz do leitor de tela para novas mensagens</string>
     <string name="setting_read_own_messages_aloud">Ler também as suas mensagens e ações</string>

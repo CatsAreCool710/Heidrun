@@ -116,7 +116,13 @@
     <string name="a11y_group_reading">メッセージの読み方</string>
     <string name="a11y_group_aloud">読み上げ</string>
     <string name="a11y_group_alerts">音声での通知</string>
-    <string name="a11y_group_seeing">見え方と操作</string>
+    <string name="a11y_group_vision">視覚</string>
+    <string name="a11y_group_hearing">聴覚</string>
+    <string name="a11y_group_interaction">操作</string>
+    <string name="setting_a11y_high_contrast">ハイコントラスト</string>
+    <string name="setting_a11y_high_contrast_desc">ライトかダークかの選択はそのままに、純粋な黒または白の背景にはっきりした文字を表示します。外観のハイコントラストテーマと同じです。</string>
+    <string name="setting_a11y_readable_font">読みやすいフォント</string>
+    <string name="setting_a11y_readable_font_desc">アプリとチャットに Atkinson Hyperlegible を使い、I、l、1 などを見分けやすくします。オフにすると既定のフォントに戻ります。</string>
     <string name="section_accessibility">ユーザー補助</string>
     <string name="settings_cat_accessibility_desc">新しいメッセージのスクリーンリーダー読み上げ</string>
     <string name="setting_read_own_messages_aloud">自分のメッセージとアクションも読み上げる</string>

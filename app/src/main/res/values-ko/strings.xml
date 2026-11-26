@@ -116,7 +116,13 @@
     <string name="a11y_group_reading">메시지 읽는 방식</string>
     <string name="a11y_group_aloud">소리 내어 읽기</string>
     <string name="a11y_group_alerts">음성 알림</string>
-    <string name="a11y_group_seeing">보기와 터치</string>
+    <string name="a11y_group_vision">시각</string>
+    <string name="a11y_group_hearing">청각</string>
+    <string name="a11y_group_interaction">상호작용</string>
+    <string name="setting_a11y_high_contrast">고대비</string>
+    <string name="setting_a11y_high_contrast_desc">밝은/어두운 선택은 그대로 두고 순수한 검정 또는 흰색 위에 선명한 글자를 표시합니다. 모양의 고대비 테마와 같습니다.</string>
+    <string name="setting_a11y_readable_font">읽기 쉬운 글꼴</string>
+    <string name="setting_a11y_readable_font_desc">앱과 채팅에 Atkinson Hyperlegible을 사용해 I, l, 1 같은 글자를 구별하기 쉽게 합니다. 끄면 기본 글꼴로 돌아갑니다.</string>
     <string name="section_accessibility">접근성</string>
     <string name="settings_cat_accessibility_desc">새 메시지를 스크린 리더로 읽기</string>
     <string name="setting_read_own_messages_aloud">내 메시지와 동작도 읽어 주기</string>

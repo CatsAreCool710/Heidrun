@@ -116,7 +116,13 @@
     <string name="a11y_group_reading">Wie Nachrichten gelesen werden</string>
     <string name="a11y_group_aloud">Vorlesen</string>
     <string name="a11y_group_alerts">Gesprochene Hinweise</string>
-    <string name="a11y_group_seeing">Sehen und Berühren</string>
+    <string name="a11y_group_vision">Sehen</string>
+    <string name="a11y_group_hearing">Hören</string>
+    <string name="a11y_group_interaction">Interaktion</string>
+    <string name="setting_a11y_high_contrast">Hoher Kontrast</string>
+    <string name="setting_a11y_high_contrast_desc">Text in voller Stärke auf reinem Schwarz oder Weiß, mit deiner Wahl hell oder dunkel. Wie die Kontrastdesigns unter Darstellung.</string>
+    <string name="setting_a11y_readable_font">Leichter lesbare Schrift</string>
+    <string name="setting_a11y_readable_font_desc">Atkinson Hyperlegible für App und Chat, so gezeichnet, dass Zeichen wie I, l und 1 verschieden aussehen. Aus stellt die Standardschriften wieder her.</string>
     <string name="section_accessibility">Barrierefreiheit</string>
     <string name="settings_cat_accessibility_desc">Screenreader-Sprachausgabe für neue Nachrichten</string>
     <string name="setting_read_own_messages_aloud">Auch eigene Nachrichten und Aktionen vorlesen</string>

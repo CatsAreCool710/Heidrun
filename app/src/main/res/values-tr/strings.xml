@@ -116,7 +116,13 @@
     <string name="a11y_group_reading">Mesajlar nasıl okunur</string>
     <string name="a11y_group_aloud">Sesli okuma</string>
     <string name="a11y_group_alerts">Sesli uyarılar</string>
-    <string name="a11y_group_seeing">Görme ve dokunma</string>
+    <string name="a11y_group_vision">Görme</string>
+    <string name="a11y_group_hearing">İşitme</string>
+    <string name="a11y_group_interaction">Etkileşim</string>
+    <string name="setting_a11y_high_contrast">Yüksek karşıtlık</string>
+    <string name="setting_a11y_high_contrast_desc">Açık ya da koyu seçiminizi koruyarak saf siyah veya beyaz üzerinde tam güçte metin. Görünüm\'deki yüksek karşıtlık temalarıyla aynı.</string>
+    <string name="setting_a11y_readable_font">Daha kolay okunan yazı tipi</string>
+    <string name="setting_a11y_readable_font_desc">Uygulama ve sohbet için Atkinson Hyperlegible; I, l ve 1 gibi harfler farklı görünür. Kapatınca varsayılan yazı tiplerine döner.</string>
     <string name="section_accessibility">Erişilebilirlik</string>
     <string name="settings_cat_accessibility_desc">Yeni mesajlar için ekran okuyucu konuşması</string>
     <string name="setting_read_own_messages_aloud">Kendi mesajlarını ve eylemlerini de oku</string>

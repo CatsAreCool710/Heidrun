@@ -116,7 +116,13 @@
     <string name="a11y_group_reading">Lecture des messages</string>
     <string name="a11y_group_aloud">Lecture à voix haute</string>
     <string name="a11y_group_alerts">Alertes parlées</string>
-    <string name="a11y_group_seeing">Vue et toucher</string>
+    <string name="a11y_group_vision">Vision</string>
+    <string name="a11y_group_hearing">Audition</string>
+    <string name="a11y_group_interaction">Interaction</string>
+    <string name="setting_a11y_high_contrast">Contraste élevé</string>
+    <string name="setting_a11y_high_contrast_desc">Texte pleine intensité sur noir ou blanc pur, en gardant votre choix clair ou sombre. Comme les thèmes à contraste élevé dans Apparence.</string>
+    <string name="setting_a11y_readable_font">Police plus lisible</string>
+    <string name="setting_a11y_readable_font_desc">Atkinson Hyperlegible pour l\'appli et la discussion, dessinée pour que I, l et 1 se distinguent. Désactivé rétablit les polices par défaut.</string>
     <string name="section_accessibility">Accessibilité</string>
     <string name="settings_cat_accessibility_desc">Synthèse vocale du lecteur d\'écran pour les nouveaux messages</string>
     <string name="setting_read_own_messages_aloud">Lire aussi vos propres messages et actions</string>

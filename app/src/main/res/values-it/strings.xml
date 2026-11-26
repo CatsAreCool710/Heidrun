@@ -116,7 +116,13 @@
     <string name="a11y_group_reading">Come si leggono i messaggi</string>
     <string name="a11y_group_aloud">Lettura ad alta voce</string>
     <string name="a11y_group_alerts">Avvisi parlati</string>
-    <string name="a11y_group_seeing">Vista e tatto</string>
+    <string name="a11y_group_vision">Vista</string>
+    <string name="a11y_group_hearing">Udito</string>
+    <string name="a11y_group_interaction">Interazione</string>
+    <string name="setting_a11y_high_contrast">Alto contrasto</string>
+    <string name="setting_a11y_high_contrast_desc">Testo a piena intensità su nero o bianco puro, mantenendo la scelta chiara o scura. Come i temi ad alto contrasto in Aspetto.</string>
+    <string name="setting_a11y_readable_font">Carattere più leggibile</string>
+    <string name="setting_a11y_readable_font_desc">Atkinson Hyperlegible per app e chat, disegnato perché I, l e 1 si distinguano. Disattivato torna ai caratteri predefiniti.</string>
     <string name="section_accessibility">Accessibilità</string>
     <string name="settings_cat_accessibility_desc">Sintesi vocale dello screen reader per i nuovi messaggi</string>
     <string name="setting_read_own_messages_aloud">Leggi anche i tuoi messaggi e azioni</string>

@@ -116,7 +116,13 @@
     <string name="a11y_group_reading">Як читаються повідомлення</string>
     <string name="a11y_group_aloud">Читання вголос</string>
     <string name="a11y_group_alerts">Голосові сповіщення</string>
-    <string name="a11y_group_seeing">Зір і дотик</string>
+    <string name="a11y_group_vision">Зір</string>
+    <string name="a11y_group_hearing">Слух</string>
+    <string name="a11y_group_interaction">Взаємодія</string>
+    <string name="setting_a11y_high_contrast">Висока контрастність</string>
+    <string name="setting_a11y_high_contrast_desc">Текст повної яскравості на чисто чорному чи білому тлі, зі збереженням світлої чи темної теми. Те саме, що теми високої контрастності в «Вигляді».</string>
+    <string name="setting_a11y_readable_font">Легший для читання шрифт</string>
+    <string name="setting_a11y_readable_font_desc">Atkinson Hyperlegible для застосунку й чату: літери як I, l і 1 відрізняються. Вимкнення повертає типові шрифти.</string>
     <string name="section_accessibility">Спеціальні можливості</string>
     <string name="settings_cat_accessibility_desc">Озвучення нових повідомлень програмою зчитування з екрана</string>
     <string name="setting_read_own_messages_aloud">Також читати власні повідомлення та дії</string>

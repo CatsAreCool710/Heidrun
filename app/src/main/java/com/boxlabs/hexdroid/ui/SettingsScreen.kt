@@ -2193,7 +2193,43 @@ fun SettingsScreen(
                     Text(stringResource(R.string.setting_typing_alert_desc), style = MaterialTheme.typography.bodySmall)
                 }
             }
-            item(key = "a11y_hdr_seeing") { SettingsSubheading(stringResource(R.string.a11y_group_seeing)) }
+            item(key = "a11y_hdr_vision") { SettingsSubheading(stringResource(R.string.a11y_group_vision)) }
+            // Shortcuts to the Appearance settings low vision needs most, kept in step with them.
+            item(key = "a11y_high_contrast") {
+                val systemDark = androidx.compose.foundation.isSystemInDarkTheme()
+                val on = s.themeMode == ThemeMode.HIGH_CONTRAST_DARK || s.themeMode == ThemeMode.HIGH_CONTRAST_LIGHT
+                Column(Modifier.fillMaxWidth()) {
+                    SettingToggle(stringResource(R.string.setting_a11y_high_contrast), on) {
+                        val dark = when (s.themeMode) {
+                            ThemeMode.LIGHT, ThemeMode.HIGH_CONTRAST_LIGHT -> false
+                            ThemeMode.SYSTEM -> systemDark
+                            else -> true
+                        }
+                        onUpdate {
+                            copy(themeMode = when {
+                                on && dark -> ThemeMode.DARK
+                                on -> ThemeMode.LIGHT
+                                dark -> ThemeMode.HIGH_CONTRAST_DARK
+                                else -> ThemeMode.HIGH_CONTRAST_LIGHT
+                            })
+                        }
+                    }
+                    Text(stringResource(R.string.setting_a11y_high_contrast_desc), style = MaterialTheme.typography.bodySmall)
+                }
+            }
+            item(key = "a11y_readable_font") {
+                val on = s.fontChoice == FontChoice.ATKINSON_HYPERLEGIBLE && s.chatFontChoice == FontChoice.ATKINSON_HYPERLEGIBLE
+                Column(Modifier.fillMaxWidth()) {
+                    SettingToggle(stringResource(R.string.setting_a11y_readable_font), on) {
+                        onUpdate {
+                            if (on) copy(fontChoice = FontChoice.OPEN_SANS, chatFontChoice = FontChoice.MONOSPACE)
+                            else copy(fontChoice = FontChoice.ATKINSON_HYPERLEGIBLE, chatFontChoice = FontChoice.ATKINSON_HYPERLEGIBLE)
+                        }
+                    }
+                    Text(stringResource(R.string.setting_a11y_readable_font_desc), style = MaterialTheme.typography.bodySmall)
+                }
+            }
+            item(key = "a11y_hdr_hearing") { SettingsSubheading(stringResource(R.string.a11y_group_hearing)) }
             item(key = "flash_mention") {
                 Column(Modifier.fillMaxWidth()) {
                     SettingToggle(stringResource(R.string.setting_flash_mention), s.flashOnMention) {
@@ -2202,6 +2238,7 @@ fun SettingsScreen(
                     Text(stringResource(R.string.setting_flash_mention_desc), style = MaterialTheme.typography.bodySmall)
                 }
             }
+            item(key = "a11y_hdr_interaction") { SettingsSubheading(stringResource(R.string.a11y_group_interaction)) }
             item(key = "larger_targets") {
                 Column(Modifier.fillMaxWidth()) {
                     SettingToggle(stringResource(R.string.setting_larger_targets), s.largerTargets) {

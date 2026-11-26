@@ -116,7 +116,13 @@
     <string name="a11y_group_reading">كيف تُقرأ الرسائل</string>
     <string name="a11y_group_aloud">القراءة بصوت عالٍ</string>
     <string name="a11y_group_alerts">تنبيهات منطوقة</string>
-    <string name="a11y_group_seeing">الرؤية واللمس</string>
+    <string name="a11y_group_vision">الرؤية</string>
+    <string name="a11y_group_hearing">السمع</string>
+    <string name="a11y_group_interaction">التفاعل</string>
+    <string name="setting_a11y_high_contrast">تباين عالٍ</string>
+    <string name="setting_a11y_high_contrast_desc">نص بكامل قوته على أسود أو أبيض خالص، مع إبقاء اختيارك الفاتح أو الداكن. مثل سمات التباين العالي في المظهر.</string>
+    <string name="setting_a11y_readable_font">خط أسهل قراءة</string>
+    <string name="setting_a11y_readable_font_desc">Atkinson Hyperlegible للتطبيق والدردشة، مرسوم لتبدو أحرف مثل I وl و1 مختلفة. الإيقاف يعيد الخطوط الافتراضية.</string>
     <string name="section_accessibility">إمكانية الوصول</string>
     <string name="settings_cat_accessibility_desc">نطق قارئ الشاشة للرسائل الجديدة</string>
     <string name="setting_read_own_messages_aloud">قراءة رسائلك وأفعالك أيضًا</string>

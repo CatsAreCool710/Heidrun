@@ -116,7 +116,13 @@
     <string name="a11y_group_reading">Jak czytane są wiadomości</string>
     <string name="a11y_group_aloud">Czytanie na głos</string>
     <string name="a11y_group_alerts">Alerty mówione</string>
-    <string name="a11y_group_seeing">Wzrok i dotyk</string>
+    <string name="a11y_group_vision">Wzrok</string>
+    <string name="a11y_group_hearing">Słuch</string>
+    <string name="a11y_group_interaction">Interakcja</string>
+    <string name="setting_a11y_high_contrast">Wysoki kontrast</string>
+    <string name="setting_a11y_high_contrast_desc">Tekst o pełnej sile na czystej czerni lub bieli, z zachowaniem wyboru jasny/ciemny. To samo co motywy o wysokim kontraście w Wyglądzie.</string>
+    <string name="setting_a11y_readable_font">Czytelniejsza czcionka</string>
+    <string name="setting_a11y_readable_font_desc">Atkinson Hyperlegible w aplikacji i czacie, by litery jak I, l i 1 się różniły. Wyłączenie przywraca domyślne czcionki.</string>
     <string name="section_accessibility">Ułatwienia dostępu</string>
     <string name="settings_cat_accessibility_desc">Mowa czytnika ekranu dla nowych wiadomości</string>
     <string name="setting_read_own_messages_aloud">Odczytuj też własne wiadomości i akcje</string>

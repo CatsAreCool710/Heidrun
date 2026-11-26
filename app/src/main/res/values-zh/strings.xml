@@ -116,7 +116,13 @@
     <string name="a11y_group_reading">消息的读法</string>
     <string name="a11y_group_aloud">朗读</string>
     <string name="a11y_group_alerts">语音提醒</string>
-    <string name="a11y_group_seeing">视觉与触控</string>
+    <string name="a11y_group_vision">视觉</string>
+    <string name="a11y_group_hearing">听觉</string>
+    <string name="a11y_group_interaction">交互</string>
+    <string name="setting_a11y_high_contrast">高对比度</string>
+    <string name="setting_a11y_high_contrast_desc">在纯黑或纯白背景上显示全强度文字，保留你的浅色或深色选择。与“外观”中的高对比度主题相同。</string>
+    <string name="setting_a11y_readable_font">更易阅读的字体</string>
+    <string name="setting_a11y_readable_font_desc">应用和聊天都使用 Atkinson Hyperlegible，让 I、l、1 等字符更易区分。关闭后恢复默认字体。</string>
     <string name="section_accessibility">无障碍</string>
     <string name="settings_cat_accessibility_desc">使用屏幕阅读器朗读新消息</string>
     <string name="setting_read_own_messages_aloud">同时朗读你自己的消息和动作</string>

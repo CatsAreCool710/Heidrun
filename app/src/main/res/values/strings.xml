@@ -116,7 +116,13 @@
     <string name="a11y_group_reading">How messages read</string>
     <string name="a11y_group_aloud">Read aloud</string>
     <string name="a11y_group_alerts">Spoken alerts</string>
-    <string name="a11y_group_seeing">Seeing and touch</string>
+    <string name="a11y_group_vision">Vision</string>
+    <string name="a11y_group_hearing">Hearing</string>
+    <string name="a11y_group_interaction">Interaction</string>
+    <string name="setting_a11y_high_contrast">High contrast</string>
+    <string name="setting_a11y_high_contrast_desc">Full-strength text on pure black or white, keeping your light or dark choice. The same as the high contrast themes in Appearance.</string>
+    <string name="setting_a11y_readable_font">Easier-to-read font</string>
+    <string name="setting_a11y_readable_font_desc">Atkinson Hyperlegible for the app and the chat, drawn so letters like I, l and 1 look different. Off goes back to the default fonts.</string>
     <string name="section_accessibility">Accessibility</string>
     <string name="settings_cat_accessibility_desc">Screen reader speech for new messages</string>
     <string name="setting_read_own_messages_aloud">Also read your own messages and actions</string>

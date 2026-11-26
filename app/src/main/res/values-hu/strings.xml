@@ -116,7 +116,13 @@
     <string name="a11y_group_reading">Az üzenetek felolvasása</string>
     <string name="a11y_group_aloud">Felolvasás</string>
     <string name="a11y_group_alerts">Hangos értesítések</string>
-    <string name="a11y_group_seeing">Látás és érintés</string>
+    <string name="a11y_group_vision">Látás</string>
+    <string name="a11y_group_hearing">Hallás</string>
+    <string name="a11y_group_interaction">Interakció</string>
+    <string name="setting_a11y_high_contrast">Nagy kontraszt</string>
+    <string name="setting_a11y_high_contrast_desc">Teljes erejű szöveg tiszta fekete vagy fehér háttéren, megtartva a világos vagy sötét választást. Ugyanaz, mint a nagy kontrasztú témák a Megjelenésben.</string>
+    <string name="setting_a11y_readable_font">Könnyebben olvasható betűtípus</string>
+    <string name="setting_a11y_readable_font_desc">Atkinson Hyperlegible az alkalmazáshoz és a csevegéshez, hogy az I, l és 1 eltérjen. Kikapcsolva visszaállnak az alapértelmezett betűtípusok.</string>
     <string name="section_accessibility">Akadálymentesítés</string>
     <string name="settings_cat_accessibility_desc">Képernyőolvasó beszéd az új üzenetekhez</string>
     <string name="setting_read_own_messages_aloud">Saját üzenetek és műveletek felolvasása is</string>

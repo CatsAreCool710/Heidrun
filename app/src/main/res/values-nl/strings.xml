@@ -116,7 +116,13 @@
     <string name="a11y_group_reading">Hoe berichten worden gelezen</string>
     <string name="a11y_group_aloud">Voorlezen</string>
     <string name="a11y_group_alerts">Gesproken meldingen</string>
-    <string name="a11y_group_seeing">Zien en aanraken</string>
+    <string name="a11y_group_vision">Zicht</string>
+    <string name="a11y_group_hearing">Gehoor</string>
+    <string name="a11y_group_interaction">Interactie</string>
+    <string name="setting_a11y_high_contrast">Hoog contrast</string>
+    <string name="setting_a11y_high_contrast_desc">Tekst op volle sterkte op puur zwart of wit, met je keuze voor licht of donker. Hetzelfde als de thema\'s met hoog contrast bij Weergave.</string>
+    <string name="setting_a11y_readable_font">Beter leesbaar lettertype</string>
+    <string name="setting_a11y_readable_font_desc">Atkinson Hyperlegible voor app en chat, zo getekend dat I, l en 1 er anders uitzien. Uit zet de standaardlettertypes terug.</string>
     <string name="section_accessibility">Toegankelijkheid</string>
     <string name="settings_cat_accessibility_desc">Spraak van de schermlezer voor nieuwe berichten</string>
     <string name="setting_read_own_messages_aloud">Ook je eigen berichten en acties voorlezen</string>

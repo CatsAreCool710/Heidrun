@@ -559,6 +559,8 @@ class IrcViewModel(
      * a command such as /find found nothing.
      */
     @Volatile internal var lastUserCommandAtMs = 0L
+    /** A mention or private message arrived, for Flash for mentions. */
+    val mentionFlash = kotlinx.coroutines.flow.MutableSharedFlow<Unit>(extraBufferCapacity = 1)
     /** Conversations in the order the chat lists them, for /window and the Alt number keys. */
     @Volatile internal var conversationOrder: List<String> = emptyList()
     /** Reads lines aloud when the user chose text-to-speech over the screen reader. */

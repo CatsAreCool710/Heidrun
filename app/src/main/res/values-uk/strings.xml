@@ -128,6 +128,8 @@
     <string name="setting_typing_alert_desc">Коли хтось починає писати вам в особистій розмові, поки Heydrun відкритий. Це надсилають лише деякі сервери й застосунки. Кожна розмова, і канали теж, може вибрати своє в налаштуваннях.</string>
     <string name="setting_speech_brief">Стислі формулювання</string>
     <string name="setting_speech_brief_desc">Коротше для брайлівських дисплеїв і мовлення: без часу, без «37 з 400» і без user@host у входах і виходах. На екрані вони лишаються.</string>
+    <string name="setting_flash_mention">Спалах при згадках</string>
+    <string name="setting_flash_mention_desc">Кольорова рамка на мить з\'являється по краю екрана, коли вас згадують або пишуть особисто, поки Heydrun відкритий, — якщо ви не чуєте звуків.</string>
     <string name="setting_speech_symbols">Емодзі в повідомленнях</string>
     <string name="setting_speech_symbols_desc">Як емодзі читаються й показуються на брайлівському дисплеї. Короткі назви англійською, повтори рахуються, як «3 face with tears of joy».</string>
     <string name="speech_symbols_screen_reader">Як читає програма зчитування з екрана</string>

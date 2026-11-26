@@ -128,6 +128,8 @@
     <string name="setting_typing_alert_desc">Heydrun を開いている間、プライベート会話で誰かが入力を始めたとき。一部のサーバーとアプリだけが送信します。各会話（チャンネルも）は設定で個別に選べます。</string>
     <string name="setting_speech_brief">簡潔な表現</string>
     <string name="setting_speech_brief_desc">点字ディスプレイと音声向けに短くします。時刻、「400 件中 37」、参加・退出・切断の user@host を省きます。画面には表示されたままです。</string>
+    <string name="setting_flash_mention">メンションで画面を点滅</string>
+    <string name="setting_flash_mention_desc">Heydrun を開いている間にメンションやプライベートメッセージが届くと、画面の縁に色付きの枠が一瞬表示されます。音が聞こえないときのために。</string>
     <string name="setting_speech_symbols">メッセージ内の絵文字</string>
     <string name="setting_speech_symbols_desc">絵文字の読み上げと点字ディスプレイでの表示方法。短い名前は英語で、同じものが続くと「3 face with tears of joy」のように数えます。</string>
     <string name="speech_symbols_screen_reader">スクリーンリーダーの読み方のまま</string>

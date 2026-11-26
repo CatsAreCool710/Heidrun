@@ -1349,6 +1349,12 @@ internal fun IrcViewModel.append(
         )
         appSoundForOther(if (isPrivate) AppSound.PRIVATE else AppSound.MENTION)
     }
+    // A frame round the screen for a mention or private message, in any conversation.
+    if (readSettings.flashOnMention && AppVisibility.isForeground && !isHistory && !staleLive &&
+        from != null && !isFromMe && (effectiveHighlight || isPrivate)
+    ) {
+        mentionFlash.tryEmit(Unit)
+    }
     // Sounds for the conversation on screen, where notifications stay quiet.
     if (isActivelyVisible && !isHistory && !staleLive && from != null) {
         when {

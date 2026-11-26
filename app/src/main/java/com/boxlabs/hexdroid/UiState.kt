@@ -303,6 +303,8 @@ data class UiSettings(
     val speechBusySummary: Boolean = false,
     /** While the app is open, read mentions and private messages from conversations not on screen. */
     val announceOtherConversations: Boolean = false,
+    /** Flash a frame round the screen for mentions and private messages while the app is open. */
+    val flashOnMention: Boolean = false,
     /** How emoji in messages are read and brailled. */
     val speechSymbols: SpeechSymbols = SpeechSymbols.SCREEN_READER,
     /** Shorter lines for braille and speech: no time, no list position, no user@host on joins. */

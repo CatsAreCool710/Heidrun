@@ -128,6 +128,8 @@
     <string name="setting_typing_alert_desc">Gdy ktoś zaczyna do ciebie pisać w rozmowie prywatnej, gdy Heydrun jest otwarty. Wysyłają to tylko niektóre serwery i aplikacje. Każda rozmowa, także kanały, może wybrać własne w ustawieniach.</string>
     <string name="setting_speech_brief">Zwięzłe sformułowania</string>
     <string name="setting_speech_brief_desc">Krótsze wiadomości dla monitorów brajlowskich i mowy: bez godziny, bez „37 z 400” i bez user@host przy wejściach i wyjściach. Ekran nadal je pokazuje.</string>
+    <string name="setting_flash_mention">Błysk przy wzmiankach</string>
+    <string name="setting_flash_mention_desc">Kolorowa ramka na chwilę pojawia się wokół ekranu, gdy ktoś cię wspomni lub wyśle prywatną wiadomość, gdy Heydrun jest otwarty – gdy nie słyszysz dźwięków.</string>
     <string name="setting_speech_symbols">Emoji w wiadomościach</string>
     <string name="setting_speech_symbols_desc">Jak emoji są czytane i pokazywane na monitorze brajlowskim. Krótkie nazwy są po angielsku, a powtórzenia liczone, np. „3 face with tears of joy”.</string>
     <string name="speech_symbols_screen_reader">Tak, jak czyta je czytnik ekranu</string>

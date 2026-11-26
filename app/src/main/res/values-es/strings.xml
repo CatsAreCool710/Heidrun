@@ -128,6 +128,8 @@
     <string name="setting_typing_alert_desc">Cuando alguien empieza a escribirte en una conversación privada, con Heydrun abierto. Solo algunos servidores y apps lo envían. Cada conversación, también los canales, puede elegir lo suyo en sus ajustes.</string>
     <string name="setting_speech_brief">Redacción breve</string>
     <string name="setting_speech_brief_desc">Mensajes más cortos para líneas braille y voz: sin hora, sin «37 de 400» y sin user@host en entradas, salidas y desconexiones. La pantalla los sigue mostrando.</string>
+    <string name="setting_flash_mention">Destello con menciones</string>
+    <string name="setting_flash_mention_desc">Aparece un marco de color un momento alrededor de la pantalla cuando te mencionan o te envían un mensaje privado con Heydrun abierto, por si no oyes los sonidos.</string>
     <string name="setting_speech_symbols">Emoji en los mensajes</string>
     <string name="setting_speech_symbols_desc">Cómo se leen los emoji y se muestran en la línea braille. Los nombres cortos están en inglés y los repetidos se cuentan, como «3 face with tears of joy».</string>
     <string name="speech_symbols_screen_reader">Como los lee el lector de pantalla</string>

@@ -25,6 +25,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.CompositionLocalProvider
@@ -256,7 +257,14 @@ fun AppRoot(
             customFontPath = state.settings.customFontPath
         ) {
         Surface(modifier = Modifier.fillMaxSize()) {
-        Box(modifier = Modifier.fillMaxSize()) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .then(
+                    if (state.settings.flashOnMention) Modifier.mentionFlash(vm.mentionFlash, MaterialTheme.colorScheme.tertiary)
+                    else Modifier
+                )
+        ) {
 
         // Welcome screen gate: shown before everything else on first launch.
         if (showWelcome) {

@@ -128,6 +128,8 @@
     <string name="setting_typing_alert_desc">Als iemand in een privégesprek naar je begint te typen, terwijl Heydrun open is. Alleen sommige servers en apps sturen dit. Elk gesprek, ook kanalen, kan in zijn instellingen zelf kiezen.</string>
     <string name="setting_speech_brief">Beknopte bewoording</string>
     <string name="setting_speech_brief_desc">Kortere berichten voor brailleleesregels en spraak: geen tijd, geen \"37 van 400\" en geen user@host bij joins, parts en quits. Het scherm toont ze nog.</string>
+    <string name="setting_flash_mention">Flitsen bij vermeldingen</string>
+    <string name="setting_flash_mention_desc">Er verschijnt even een gekleurde rand rond het scherm als je wordt vermeld of een privébericht krijgt terwijl Heydrun open is, voor als je de geluiden niet hoort.</string>
     <string name="setting_speech_symbols">Emoji in berichten</string>
     <string name="setting_speech_symbols_desc">Hoe emoji worden voorgelezen en op een brailleleesregel getoond. Korte namen zijn Engels, en meerdere dezelfde worden geteld, zoals \"3 face with tears of joy\".</string>
     <string name="speech_symbols_screen_reader">Zoals de schermlezer ze leest</string>

@@ -128,6 +128,8 @@
     <string name="setting_typing_alert_desc">When someone starts typing to you in a private conversation, while Heydrun is open. Only some servers and apps send this. Each conversation, channels too, can choose its own in its settings.</string>
     <string name="setting_speech_brief">Brief wording</string>
     <string name="setting_speech_brief_desc">Shorter messages for braille displays and speech: no time, no \"37 of 400\", and no user@host in joins, parts and quits. The screen still shows them.</string>
+    <string name="setting_flash_mention">Flash for mentions</string>
+    <string name="setting_flash_mention_desc">A coloured frame shows round the screen for a moment when you\'re mentioned or sent a private message while Heydrun is open, for when you can\'t hear the sounds.</string>
     <string name="setting_speech_symbols">Emoji in messages</string>
     <string name="setting_speech_symbols_desc">How emoji are read and shown on a braille display. Short names are in English, and several of the same are counted, such as \"3 face with tears of joy\".</string>
     <string name="speech_symbols_screen_reader">As the screen reader reads them</string>

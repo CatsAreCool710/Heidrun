@@ -10,11 +10,8 @@ the rest, nick and topic changes 4 dB quieter as they come often:
     sh tools/sounds/render_heydrun_sounds.sh <folder>
     python tools/sounds/levels.py <folder> apply -14 -1 phone
 
-Typing, too: Typing is a soft double tick, levelled
-4 dB below the others because it can come often:
-
-    sox -n -r 44100 -b 16 snd_typing.wav synth 0.025 tri 2400 tri 3600 remix 1v0.7,2v0.3 fade h 0 0.025 0.02 pad 0 0.07 repeat 1 highpass 400 norm -3 channels 1
-    python tools/sounds/levels.py <its folder> apply -18 -1 phone
+Typing and the About screen's bloom chime are in the same script; typing is levelled
+with nick and topic changes, 4 dB below the rest.
 
 To rebuild them, with SoX installed:
 

@@ -140,6 +140,8 @@
     <string name="setting_speech_brief_desc">Kortere berichten voor brailleleesregels en spraak: geen tijd, geen \"37 van 400\" en geen user@host bij joins, parts en quits. Het scherm toont ze nog.</string>
     <string name="setting_flash_mention">Flitsen bij vermeldingen</string>
     <string name="setting_flash_mention_desc">Er verschijnt even een gekleurde rand rond het scherm als je wordt vermeld of een privébericht krijgt terwijl Heydrun open is, voor als je de geluiden niet hoort.</string>
+    <string name="setting_sound_captions">Bijschriften voor geluiden</string>
+    <string name="setting_sound_captions_desc">Een kort bijschrift bovenaan zegt waar elk geluid voor is, zoals \"Joins: alice\": vermeldingen, privéberichten, joins, parts, uitnodigingen, meldlijst, kicks, aanbiedingen, nick- en onderwerpwijzigingen, typen en verbinden. Verschijnt met of zonder geluid.</string>
     <string name="setting_larger_targets">Grotere aanraakgebieden</string>
     <string name="setting_larger_targets_desc">Knoppen, schakelaars en andere bediening reageren op aanrakingen over minstens 56 dp in plaats van 48, en antwoordcitaten en gegroepeerde joins worden hoger, voor minder precieze tikken.</string>
     <string name="setting_speech_symbols">Emoji in berichten</string>

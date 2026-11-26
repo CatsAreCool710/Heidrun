@@ -341,6 +341,7 @@ class SettingsRepository(private val ctx: Context) {
                 speechBrief = o.optBoolean("speechBrief", false),
                 flashOnMention = o.optBoolean("flashOnMention", false),
                 largerTargets = o.optBoolean("largerTargets", false),
+                soundCaptions = o.optBoolean("soundCaptions", false),
                 speechSymbols = runCatching { com.boxlabs.hexdroid.SpeechSymbols.valueOf(o.optString("speechSymbols", "SCREEN_READER")) }
                     .getOrDefault(com.boxlabs.hexdroid.SpeechSymbols.SCREEN_READER),
                 typingAlert = runCatching { com.boxlabs.hexdroid.TypingAlert.valueOf(o.optString("typingAlert", "OFF")) }
@@ -532,6 +533,7 @@ class SettingsRepository(private val ctx: Context) {
         o.put("speechBrief", s.speechBrief)
         o.put("flashOnMention", s.flashOnMention)
         o.put("largerTargets", s.largerTargets)
+        o.put("soundCaptions", s.soundCaptions)
         o.put("speechSymbols", s.speechSymbols.name)
         o.put("typingAlert", s.typingAlert.name)
         o.put("speechTemplate", s.speechTemplate)

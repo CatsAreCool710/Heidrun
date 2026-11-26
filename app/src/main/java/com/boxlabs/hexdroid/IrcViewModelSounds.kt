@@ -27,9 +27,10 @@ import kotlinx.coroutines.launch
  * Plays [sound], and its vibration, as far as the app's sounds and vibrations and that kind of
  * event are on, while the app is in the foreground: in the background, notifications do it.
  */
-internal fun IrcViewModel.playAppSound(sound: AppSound) {
+internal fun IrcViewModel.playAppSound(sound: AppSound, detail: String? = null) {
     val s = _state.value.settings
     if (!AppVisibility.isForeground) return
+    captionSound(sound, detail)
     // Sound and vibration each have their own switch per event.
     val withSound = s.appSoundsEnabled && sound.toggle !in s.appSoundsOff
     val withHaptic = s.appHapticsEnabled && sound.toggle !in s.appHapticsOff
@@ -47,16 +48,36 @@ internal fun IrcViewModel.playAppSound(sound: AppSound) {
  * Plays [sound] for a line from a conversation not on screen, as Announce mentions from other
  * conversations does: [playAppSound] is otherwise only for the conversation in view.
  */
-internal fun IrcViewModel.appSoundForOther(sound: AppSound) = playAppSound(sound)
+internal fun IrcViewModel.appSoundForOther(sound: AppSound, detail: String? = null) = playAppSound(sound, detail)
+
+/** Events whose caption says something the screen doesn't already show. */
+private val CAPTIONED = setOf(
+    AppSound.MENTION, AppSound.PRIVATE, AppSound.JOIN, AppSound.PART, AppSound.QUIT, AppSound.TYPING,
+    AppSound.NOTIFY_ONLINE, AppSound.NOTIFY_OFFLINE, AppSound.INVITE, AppSound.KICKED, AppSound.DCC_OFFER,
+    AppSound.NICK, AppSound.TOPIC, AppSound.CONNECTED, AppSound.DISCONNECTED,
+)
+
+/**
+ * Captions for sounds: "Joins: alice", for those who can't hear them. Shown whether or not
+ * sounds are on, since that's who it's for, but not for an event switched off.
+ */
+internal fun IrcViewModel.captionSound(sound: AppSound, detail: String?) {
+    val s = _state.value.settings
+    if (!s.soundCaptions || !AppVisibility.isForeground || sound !in CAPTIONED) return
+    if (s.appSoundsEnabled && sound.toggle in s.appSoundsOff) return
+    val label = appContext.getString(sound.labelRes)
+    soundCaption.tryEmit(if (detail.isNullOrBlank()) label else "$label: $detail")
+}
 
 /**
  * Plays a mention or private message's sound where no notification will: in the conversation on
  * screen, or elsewhere with Notify while open off. Plays even with in-app sounds off, unless they're
  * on and this one is switched off; vibrates as in-app vibration, or Vibrate on highlight, say.
  */
-internal fun IrcViewModel.playAlertSound(sound: AppSound) {
+internal fun IrcViewModel.playAlertSound(sound: AppSound, detail: String? = null) {
     val s = _state.value.settings
     if (!AppVisibility.isForeground) return
+    captionSound(sound, detail)
     if (!(s.appSoundsEnabled && sound.toggle in s.appSoundsOff)) {
         val player = appSoundsFor(s.appSoundStream)
         player.applyCustom(s.appSoundCustom)

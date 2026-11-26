@@ -140,6 +140,8 @@
     <string name="setting_speech_brief_desc">Messaggi più brevi per barre braille e voce: senza ora, senza «37 di 400» e senza user@host in ingressi, uscite e disconnessioni. Lo schermo li mostra ancora.</string>
     <string name="setting_flash_mention">Lampeggio per le menzioni</string>
     <string name="setting_flash_mention_desc">Una cornice colorata appare per un attimo intorno allo schermo quando vieni menzionato o ricevi un messaggio privato con Heydrun aperto, se non senti i suoni.</string>
+    <string name="setting_sound_captions">Didascalie dei suoni</string>
+    <string name="setting_sound_captions_desc">Una breve didascalia in alto dice a cosa serve ogni suono, come «Ingressi: alice»: menzioni, privati, ingressi, uscite, inviti, lista notifiche, espulsioni, offerte, cambi di nick e argomento, chi scrive e connessione. Appare con o senza suoni.</string>
     <string name="setting_larger_targets">Aree di tocco più grandi</string>
     <string name="setting_larger_targets_desc">Pulsanti, interruttori e altri controlli accettano tocchi su almeno 56 dp invece di 48, e citazioni di risposta e ingressi raggruppati sono più alti, per tocchi meno precisi.</string>
     <string name="setting_speech_symbols">Emoji nei messaggi</string>

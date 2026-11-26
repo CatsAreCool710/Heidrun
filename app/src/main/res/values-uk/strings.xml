@@ -140,6 +140,8 @@
     <string name="setting_speech_brief_desc">Коротше для брайлівських дисплеїв і мовлення: без часу, без «37 з 400» і без user@host у входах і виходах. На екрані вони лишаються.</string>
     <string name="setting_flash_mention">Спалах при згадках</string>
     <string name="setting_flash_mention_desc">Кольорова рамка на мить з\'являється по краю екрана, коли вас згадують або пишуть особисто, поки Heydrun відкритий, — якщо ви не чуєте звуків.</string>
+    <string name="setting_sound_captions">Субтитри для звуків</string>
+    <string name="setting_sound_captions_desc">Короткий підпис угорі екрана каже, до чого звук, наприклад «Входи: alice»: згадки, особисті, входи, виходи, запрошення, список стеження, вигнання, пропозиції, зміна ніка й теми, набір тексту та під\'єднання. Показується зі звуками й без.</string>
     <string name="setting_larger_targets">Більші області дотику</string>
     <string name="setting_larger_targets_desc">Кнопки, перемикачі та інші елементи приймають дотики на площі щонайменше 56 dp замість 48, а цитати відповідей і згруповані входи вищі — для менш точних дотиків.</string>
     <string name="setting_speech_symbols">Емодзі в повідомленнях</string>

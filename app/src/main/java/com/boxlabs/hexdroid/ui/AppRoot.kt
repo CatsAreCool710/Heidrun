@@ -32,6 +32,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
@@ -670,6 +671,10 @@ fun AppRoot(
 }
 
         } // end else (welcome completed)
+        // Captions for sounds, over everything, at the top.
+        if (state.settings.soundCaptions) {
+            SoundCaptions(vm.soundCaption, Modifier.align(Alignment.TopCenter))
+        }
         } // end Box (TV safe-area inset)
         }
         }

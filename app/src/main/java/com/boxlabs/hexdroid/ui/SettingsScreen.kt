@@ -2230,6 +2230,14 @@ fun SettingsScreen(
                 }
             }
             item(key = "a11y_hdr_hearing") { SettingsSubheading(stringResource(R.string.a11y_group_hearing)) }
+            item(key = "sound_captions") {
+                Column(Modifier.fillMaxWidth()) {
+                    SettingToggle(stringResource(R.string.setting_sound_captions), s.soundCaptions) {
+                        onUpdate { copy(soundCaptions = !soundCaptions) }
+                    }
+                    Text(stringResource(R.string.setting_sound_captions_desc), style = MaterialTheme.typography.bodySmall)
+                }
+            }
             item(key = "flash_mention") {
                 Column(Modifier.fillMaxWidth()) {
                     SettingToggle(stringResource(R.string.setting_flash_mention), s.flashOnMention) {

@@ -239,6 +239,8 @@ val SETTINGS_SEARCH_INDEX: List<SettingsSearchEntry> = listOf(
         descRes = R.string.setting_a11y_readable_font_desc, keywords = "font atkinson hyperlegible dyslexia readable vision"),
     SettingsSearchEntry(R.string.setting_larger_targets, SettingsCategory.ACCESSIBILITY,
         descRes = R.string.setting_larger_targets_desc, keywords = "larger touch targets buttons motor tremor size"),
+    SettingsSearchEntry(R.string.setting_sound_captions, SettingsCategory.ACCESSIBILITY,
+        descRes = R.string.setting_sound_captions_desc, keywords = "captions subtitles deaf hard of hearing sound visual"),
     SettingsSearchEntry(R.string.setting_flash_mention, SettingsCategory.ACCESSIBILITY,
         descRes = R.string.setting_flash_mention_desc, keywords = "flash visual deaf hard of hearing mention alert screen"),
     SettingsSearchEntry(R.string.setting_speech_symbols, SettingsCategory.ACCESSIBILITY,

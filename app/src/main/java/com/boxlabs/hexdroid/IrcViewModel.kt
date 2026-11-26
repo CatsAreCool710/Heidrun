@@ -559,6 +559,8 @@ class IrcViewModel(
      * a command such as /find found nothing.
      */
     @Volatile internal var lastUserCommandAtMs = 0L
+    /** Captions for sounds: "Joins: alice", shown briefly at the top of the screen. */
+    val soundCaption = kotlinx.coroutines.flow.MutableSharedFlow<String>(extraBufferCapacity = 4)
     /** A mention or private message arrived, for Flash for mentions. */
     val mentionFlash = kotlinx.coroutines.flow.MutableSharedFlow<Unit>(extraBufferCapacity = 1)
     /** Conversations in the order the chat lists them, for /window and the Alt number keys. */

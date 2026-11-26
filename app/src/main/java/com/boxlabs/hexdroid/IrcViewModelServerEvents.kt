@@ -996,7 +996,7 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                         val lineColoured = colorEvent(line, 10)  // cyan
                         // Someone else's nick change, in the conversation on screen.
                         if (!ev.isHistory && !isMe && targets.any { isBufferInView(it) && showsEvent(it, IrcViewModel.ChannelEventKind.NICK) }) {
-                            playAppSound(AppSound.NICK)
+                            playAppSound(AppSound.NICK, "${ev.oldNick} → ${ev.newNick}")
                         }
                         val nickAt = ev.timeMs ?: System.currentTimeMillis()
                         val oldNickFold = casefoldText(netId, ev.oldNick)

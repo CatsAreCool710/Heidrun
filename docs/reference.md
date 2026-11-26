@@ -81,7 +81,7 @@ Your own slash commands. Give each one a name, without the `/`, and the command 
 
 ## Accessibility
 
-Settings for hearing new messages through your screen reader. See [Using Heydrun with a screen reader](screen-readers.md#hearing-new-messages).
+Seven groups: How messages read, Read aloud, Spoken alerts, Vision, Hearing, Interaction and Keyboard shortcuts. Each is described in [Using Heydrun with a screen reader](screen-readers.md#accessibility-settings).
 
 ## Logging
 

@@ -44,6 +44,13 @@ To send a message that starts with `/`, use `/say`. You can also make your own c
 | `/search <text>` | Alias for /find |
 | `/gsearch <text>` | Search messages across all buffers on this network |
 | `/gfind <text>` | Alias for /gsearch |
+| `/window <number>` | Go to buffer number 1 to 20, in the order of the buffer list. `/w` for short |
+| `/window goto <name>` | Go to the buffer whose name matches best |
+| `/window next`, `/window prev` | Go to the next or previous buffer |
+| `/window list` | List the buffers with their numbers |
+| `/window close` | Close the current buffer. `/wc` for short |
+| `/j <channel>` | Short for /join |
+| `/q <nick> [message]` | Short for /query |
 
 ## You and other users
 
@@ -147,6 +154,9 @@ For `/ban`, `/kb` and `/mute`, the letter chooses what the ban matches: `h` the 
 | `/quote <command>` | Alias for /raw — send a raw IRC line to the server |
 | `/sysinfo` | Post device system info to chat |
 | `/flip` | Flip a table |
+| `/set [name] [value]` | List settings, or one setting, or change it, as in irssi: `/set group_presence on`. `/set -default <name>` resets one |
+| `/toggle <name> [on\|off]` | Turn an on/off setting the other way |
+| `/chanset [speech\|mute\|highlight\|typing] [value]` | Show or change this buffer's own settings |
 
 ## Private messages and services
 

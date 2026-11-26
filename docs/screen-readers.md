@@ -42,40 +42,72 @@ When you jump to your first unread message, to a mention, or to the message a re
 
 `/mentions` opens a list of the messages that mention you.
 
-## Hearing new messages
+## Accessibility settings
 
-Heydrun can have your screen reader speak new messages as they arrive, so you don't have to move focus to hear them. Turn it on in Settings, under Accessibility:
+Settings, Accessibility has seven groups, each a heading, so heading navigation moves between them.
 
-- **Read messages aloud**: speaks new messages in the conversation on screen, while Heydrun is open. Messages fetched from history aren't read.
-- **Also read joins, parts, nick changes and other events**: off by default. Only events shown in the chat are read. Dropped and restored connections are always read.
-- **Also read your own messages and actions**.
+### How messages read
+
+These change what you hear when you swipe to a message, what a braille display shows, and what's read aloud.
+
 - **Read order**: "Nick, then message" or "Message, then nick".
 - **Read the time**: before or after the message. The time is only read when Settings shows timestamps, under Chat & Messages.
 - **Strip brackets**: leaves out the brackets around the time and nick, in case your screen reader speaks punctuation.
-- **Speak with**: Screen reader uses your screen reader's voice. Text-to-speech uses Android's speech engine at the accessibility volume. Android 16 deprecated the way apps ask a screen reader to speak, so if your screen reader ever stops reading new messages, choose Text-to-speech.
-- **Announce mentions from other conversations**: off by default. While Heydrun is open, mentions and private messages from conversations you aren't looking at are read, such as "alice in #rust: hi", with their sound. Ctrl+Alt+S reads how many conversations are unread.
-- **High contrast** and **Easier-to-read font**, under Vision: shortcuts to the high-contrast themes and Atkinson Hyperlegible in Appearance. High contrast keeps your light or dark choice.
-- **Bold chat text**, **Don't dim text** and **Thicker focus outline**, under Vision: bold message text; descriptions, timestamps and unsent messages at full strength rather than faded; and a 4 dp focus outline with a contrasting inner ring for keyboard and switch users.
-- **Shapes before nicks**, under Vision: a shape before each nick, the same for a nick every time, so people can be told apart without relying on colour. Screen readers don't read it.
-- ASCII art blocks can be zoomed by pinching with two fingers, up to four times, and scrolled sideways once zoomed; Zoom in, Zoom out and Reset zoom are also actions.
-- **Swipe to reply**, under Interaction: on by default. Turn it off if replies start by accident while scrolling; Reply stays in each message's actions.
-- **Larger touch targets**: off by default. Buttons, switches and other controls take touches over at least 56 dp instead of 48, and reply quotes and grouped joins are taller.
-- With the phone's **Remove animations** on (Settings, Accessibility), Heydrun's scrolls jump instead of gliding, and the message you jump to is highlighted steadily instead of flashing.
-- **Captions for sounds**: off by default. A short caption at the top of the screen says what each sound is for, such as "Joins: alice", for those who can't hear them; it shows whether or not sounds are on. Screen readers don't read the captions, as speech and sounds already say these.
-- **Camera light for mentions**: off by default. The camera light blinks twice when you're mentioned or sent a private message while Heydrun is open.
-- **Flash for mentions**: off by default. A coloured frame shows round the screen for a moment when you're mentioned or sent a private message while Heydrun is open, for when you can't hear the sounds. With the phone's Remove animations on, it appears and goes without fading.
-- **Emoji in messages**: as the screen reader reads them, by default, which is every one. **Count repeats** reads a run of the same emoji once, with how many, such as "3 face with tears of joy", still named by your screen reader in your language; **Leave them out** skips them. This also changes what a braille display shows.
-- **Brief wording**: off by default. Shorter messages for a braille display and for speech: no time, no "37 of 400", and no user@host in joins, parts and quits. The screen still shows them.
-- **Someone typing**: off by default. When someone starts typing to you in a private conversation while Heydrun is open, play a soft sound, say "alice is typing", or both. Only some servers and apps send typing notices. Each conversation, channels included, can choose its own in its settings or with `/chanset typing sound`.
-- **Summarise busy conversations**: off by default. When lines come faster than they can be read, Heydrun reads a count once it quiets down, such as "12 more messages in #linux", instead of every line. Mentions are always read.
-- **Each conversation's own choice**: in a channel's or private conversation's settings, **Read aloud** can follow the app setting, read all messages, read only mentions (channels), or be off. So a busy channel can read only mentions while private conversations read everything.
 - **Custom format (advanced)**: your own wording, using `{time}`, `{nick}` and `{message}`. For example, `{nick} says {message}`. Leave it empty to use the choices above.
+- **Brief wording**: off by default. Shorter messages for a braille display and for speech: no time, no "37 of 400", and no user@host in joins, parts and quits. The screen still shows them.
+- **Emoji in messages**: as the screen reader reads them, by default, which is every one. **Count repeats** reads a run of the same emoji once, with how many, such as "3 face with tears of joy", still named by your screen reader in your language; **Leave them out** skips them.
 
-Connection alerts, such as a lost or restored connection, are spoken once, not repeated. They're spoken even with these settings off, and so are the results of a command you type, such as `/find` finding nothing.
+Messages that mention you are read with "Mentions you", and marked on screen with a bar down the left edge and the sender in bold.
 
-## Sounds
+### Read aloud
 
-Heydrun can play a short sound for what happens in the conversation on screen: new messages, your own messages, actions, notices, private messages, mentions, joins, parts and quits, and networks connecting and disconnecting. Turn them on in Settings, under Notifications, with Play sounds in the app. Each sound has its own switch, **Play** to hear it, and **Change** to use another sound. **Sound channel** set to Accessibility makes them follow your screen reader's volume, and play even when your phone is on vibrate or silent.
+- **Read messages aloud**: speaks new messages in the buffer on screen, while Heydrun is open. Messages fetched from history aren't read. Once it's on:
+  - **Also read joins, parts, nick changes and other events**: off by default. Only events shown in the chat are read.
+  - **Also read your own messages and actions**.
+  - **Summarise busy conversations**: off by default. When lines come faster than they can be read, Heydrun reads a count once it quiets down, such as "12 more messages in #linux", instead of every line. Mentions are always read.
+- **Each buffer's own choice**: in a channel's or private conversation's settings, or with `/chanset speech`, **Read aloud** can follow the app setting, read all messages, read only mentions (channels), or be off. So a busy channel can read only mentions while private conversations read everything.
+
+Connection alerts, such as a lost or restored connection, are spoken once, not repeated. They're spoken even with reading aloud off, and so are the results of a command you type, such as `/find` finding nothing.
+
+### Spoken alerts
+
+- **Speak with**: Screen reader uses your screen reader's voice. Text-to-speech uses Android's speech engine at the accessibility volume. Android 16 deprecated the way apps ask a screen reader to speak, so if your screen reader ever stops reading new messages, choose Text-to-speech.
+- **Announce mentions from other conversations**: off by default. While Heydrun is open, mentions and private messages from buffers you aren't looking at are read, such as "alice in #rust: hi", with their sound.
+- **Someone typing**: off by default. When someone starts typing to you in a private conversation while Heydrun is open, play a soft sound, say "alice is typing", or both. Only some servers and apps send typing notices. Each buffer, channels included, can choose its own in its settings or with `/chanset typing sound`.
+
+### Vision
+
+- **High contrast**: switches to the high-contrast version of your light or dark theme, with full-strength text on pure black or white; every pairing is at least 7:1.
+- **Easier-to-read font**: Atkinson Hyperlegible for the app and the chat, drawn so letters like I, l and 1 look different.
+- **Bold chat text**.
+- **Don't dim text**: descriptions, timestamps and unsent messages in the main text colour rather than a fainter one.
+- **Shapes before nicks**: a shape such as ● or ▲ before each nick, the same for a nick every time, so people can be told apart without relying on colour. Screen readers don't read it.
+- **Thicker focus outline**: a 4 dp outline with a contrasting inner ring round the control you're on, for keyboard and switch users.
+
+Text size, themes and fonts are also in Settings, Appearance; text goes up to 200%. ASCII art can be zoomed by pinching with two fingers, up to four times, and scrolled sideways once zoomed; Zoom in, Zoom out and Reset zoom are also actions.
+
+### Hearing
+
+- **Captions for sounds**: off by default. A short caption at the top of the screen says what each sound is for, such as "Joins: alice"; it shows whether or not sounds are on. Screen readers don't read the captions, as speech and sounds already say these.
+- **Camera light for mentions**: off by default. The camera light blinks twice when you're mentioned or sent a private message while Heydrun is open.
+- **Flash for mentions**: off by default. A coloured frame shows round the screen for a moment when you're mentioned or sent a private message while Heydrun is open.
+
+### Interaction
+
+- **Swipe to reply**: on by default. Turn it off if replies start by accident while scrolling; Reply stays in each message's actions.
+- **Larger touch targets**: off by default. Buttons, switches and other controls take touches over at least 56 dp instead of 48, and reply quotes and grouped joins are taller.
+
+With the phone's **Remove animations** on (Settings, Accessibility), Heydrun's scrolls jump instead of gliding, the message you jump to is highlighted steadily instead of flashing, and the mention flash appears and goes without fading. Short notices such as "Copied" stay on screen for about four seconds.
+
+### Keyboard shortcuts
+
+Each chat action's key can be changed: activate one, press the new keys, and Save; Reset goes back to the default and Turn off leaves it without a key. A key another action had moves to the new one. The modifier held with the number keys, for buffers 1 to 20 and for reading recent messages, can be Alt, Ctrl, Ctrl+Alt, Alt+Shift, Ctrl+Shift or off. **Reset all keyboard shortcuts** puts every default back. See [Keyboards](#keyboards) for the defaults.
+
+## Sounds and vibration
+
+Heydrun can play a short sound and a vibration for what happens in the buffer on screen: new messages, your own messages, actions, notices, private messages, mentions, joins, parts and kicks, quits, someone typing, and connecting and disconnecting. Being kicked, invites, file and chat offers, and people on your notify list coming online or going offline sound wherever you are in Heydrun; nick and topic changes only in the buffer on screen. Turn them on in Settings, under Notifications, with **Play sounds in the app** and **Vibrate in the app**. Each event has its own sound switch with **Play** and **Change**, and its own vibrate switch with **Preview**, so something can vibrate without a sound or sound without vibrating. **Sound channel** set to Accessibility makes the sounds follow your screen reader's volume, and play even when your phone is on vibrate or silent.
+
+The vibrations use textures TalkBack doesn't, so they stand out from its taps: a message is a knock, a mention two strong knocks and a thud, a private message a swirl and two knocks, a join a thud that settles, a part or kick a swell into a thud, and a quit a fall between two thuds. With a screen reader on, Preview waits for its own tap to finish first.
 
 ## Lists and buttons
 

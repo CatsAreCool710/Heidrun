@@ -55,6 +55,11 @@ When you send a file or start a DCC chat, the other person's client connects to 
 - Turn on Smart filter, in Settings under Chat & Messages, so joins and parts show only for people who spoke recently.
 - Change the Read order, or write a shorter Custom format.
 
+## Some keyboard shortcuts don't work
+
+- Your screen reader may use some keys itself before Heydrun sees them: TalkBack's default keyboard shortcuts use Alt, so Alt+Left and Alt+Right, for example, may never arrive.
+- Change the keys in Settings, Accessibility, under Keyboard shortcuts. The number keys for buffers can use Ctrl+Alt or Alt+Shift instead of Alt, and each action's key can be anything you like.
+
 ## Reporting a problem
 
 1. Open About, then choose Copy debug info. It copies your Heydrun version, connection details, the server's features and recent errors. Check it before sharing.

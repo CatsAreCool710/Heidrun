@@ -2,7 +2,14 @@
 
 ## Made for screen readers
 
-Heydrun is built and tested with TalkBack. Messages have screen reader actions, new messages can be read aloud, focus follows you when you jump, and every control has a spoken name. See [Using Heydrun with a screen reader](screen-readers.md).
+Heydrun is built and tested with TalkBack, for screen reader and braille users first. See [Using Heydrun with a screen reader](screen-readers.md).
+
+- New messages read aloud through the screen reader or a voice of its own, in the wording you choose, per buffer, with busy buffers summarised. Mentions from other buffers and someone typing can be announced.
+- Messages read the same when swiped to or on a braille display, with Brief wording and emoji counted or left out. Days and the first unread are headings; mentions are marked.
+- Every message has screen reader actions, every control a spoken name, and focus follows you when you jump.
+- irssi's keys and commands, Ctrl+1 to Ctrl+0 to read recent messages, and every shortcut adjustable.
+- Sounds and a distinct vibration for each event, each with its own switch and preview.
+- High contrast themes, text up to 200%, Atkinson Hyperlegible, bold text, shapes before nicks, captions for sounds, a flash and the camera light for mentions, and larger touch targets.
 
 ## Networks
 
@@ -20,6 +27,7 @@ Heydrun is built and tested with TalkBack. Messages have screen reader actions, 
 - Channels, private messages, notices and actions.
 - Replies, emoji reactions and message deletion, on servers that support them.
 - Search one conversation with `/find`, or every conversation on a network with `/gsearch`.
+- Search the saved logs, and a soju bouncer's history, from More actions, Search logs: in this buffer, this network, or everywhere. Each result shows its line with the lines around it, and opens the buffer at that line.
 - A list of the messages that mention you, with `/mentions`.
 - Nick completion with Tab, and command suggestions as you type `/`.
 - Your own commands, with custom aliases.

@@ -225,13 +225,7 @@ private fun MadeBy(ctx: Context, accent: Color, onBloom: () -> Unit = {}) {
             color = accent,
             modifier = Modifier.minimumInteractiveComponentSize().focusHighlight().clickable(role = Role.Button) { openUrl(ctx, AUTHOR_URL) }
         )
-        Text(
-            stringResource(R.string.about_based_on, "HexDroid", "boxlabs"),
-            style = MaterialTheme.typography.labelMedium,
-            color = accent.copy(alpha = 0.85f),
-            modifier = Modifier.minimumInteractiveComponentSize().focusHighlight().clickable(role = Role.Button) { openUrl(ctx, HEXDROID_URL) }
-        )
-        // For The Cait Cait, in her purple. Tapping her name five times makes a blue rose bloom.
+        // For The Cait Cait, in her purple. Tapping her name five times makes a red rose bloom.
         Text(
             stringResource(R.string.about_tested_by, "The Cait Cait"),
             style = MaterialTheme.typography.labelLarge,
@@ -246,6 +240,12 @@ private fun MadeBy(ctx: Context, accent: Color, onBloom: () -> Unit = {}) {
                     lastTapMs = now
                     if (taps >= 5) { taps = 0; onBloom() }
                 }
+        )
+        Text(
+            stringResource(R.string.about_based_on, "HexDroid", "boxlabs"),
+            style = MaterialTheme.typography.labelMedium,
+            color = accent.copy(alpha = 0.85f),
+            modifier = Modifier.minimumInteractiveComponentSize().focusHighlight().clickable(role = Role.Button) { openUrl(ctx, HEXDROID_URL) }
         )
     }
 }

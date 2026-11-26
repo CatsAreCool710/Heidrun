@@ -1,6 +1,48 @@
 # Changelog
 All notable changes to Heydrun are documented here, including HexDroid's history from before the fork.
 
+## [Unreleased]
+Heydrun's first release under its own name: HexDroid, taken rather too far for screen reader and braille users.
+
+### Heydrun
+- Heydrun is a fork of HexDroid by boxlabs, with its own name, icon, package (`fail.terrible.dev.heydrun`), guides, support channel (#heydrun on irc.stormux.org) and website (dev.terrible.fail/heydrun). It installs beside HexDroid and still talks to it: encrypted chats, read receipts and HexDroid backups all work.
+- Releases come in two channels on GitHub: stable, and dev pre-releases built from the `dev` branch on every change. Obtainium can follow either.
+- The setup asks for notifications and unrestricted battery on a permissions step, explaining each, with phone makers' own battery limits and a link to dontkillmyapp.com, instead of at launch.
+
+### Screen readers and braille
+- Read new messages aloud, through the screen reader or a text-to-speech voice of its own, with the word order, time, brackets and a template of your choosing. Each buffer can read everything, only mentions, or nothing. Busy buffers can be summarised instead of read line by line. Events and your own messages can be read too.
+- Messages are read the same way when you swipe to them or feel them on a braille display. Brief wording leaves out the time, the "37 of 400" position and user@host on joins. Repeated emoji can be counted ("3 face with tears of joy") or left out.
+- Mentions and private messages from other buffers can be announced, such as "alice in #rust: hi", and someone starting to type can be said or sounded, per buffer.
+- Each day and the first unread message are headings; buffers can open at the first unread. Messages that mention you are marked with a bar and a bold sender, and read with "Mentions you".
+- Every message has screen reader actions: reply, react, copy, open each link, nick and channel. Failed sends say "Not delivered" and offer Send again; deleting asks first. Jumps move screen reader focus too.
+- Every button, symbol and status has a spoken name; unread counts, mentions, nick modes, away, encryption and reply quotes are read in words; screens, sheets and dialogs announce themselves; headings, list positions, expand and collapse, and disabled states are all reported. Bullets, which screen readers read as "bullet", are gone from what's shown.
+- The script editor, intro tour, setup steps, colour picker, channel list, log search and transfers were reworked for screen readers.
+
+### Keyboard
+- irssi's keys: Alt+1 to Alt+0 and Alt+Q to Alt+O for buffers 1 to 19, Alt+A for the next with activity, Ctrl+N and Ctrl+P, Ctrl+X for the next network, and Ctrl+A (twice to select all), Ctrl+E, Ctrl+U, Ctrl+W, Ctrl+B, Ctrl+K, Ctrl+- and Ctrl+O in the message field.
+- Ctrl+1 to Ctrl+0 read the last ten messages without leaving the message field; Alt+Up and Down step through them; Ctrl+Space stops speech. Ctrl+G goes to a buffer by name, Ctrl+Alt+S says what's unread, Ctrl+J jumps to the first unread, Page Up and Down scroll.
+- Every chat shortcut can be changed in Settings, Keyboard shortcuts, including the modifier held with the number keys, for when a screen reader takes Alt keys first.
+- irssi's commands: `/window`, `/w`, `/wc`, `/j` and `/q`, and `/set`, `/toggle` and `/chanset`, which read and change every setting by typing.
+
+### Sound and vibration
+- Sounds for what happens in the buffer on screen, mostly from irssi-sound by Jeremiah Ticket and Storm Dragon, plus Heydrun's own for the notify list, invites, being kicked, file offers, nick and topic changes and someone typing. They're levelled to be heard through a phone speaker, on the audio channel you choose (notification, media, accessibility or alarm), and can each be played, changed or turned off.
+- A distinct vibration for each event, built from the phone's rich haptics in textures TalkBack doesn't use, with its own switch and a Preview for each. Vibrate on highlight uses the same patterns and can be previewed.
+- Mentions and private messages in the buffer on screen still sound, as most chat apps do, and notifications while Heydrun is open can be turned off in favour of the sound alone. The mention and private message notification sounds can be previewed.
+
+### Vision, hearing and interaction
+- High contrast dark and light themes (every pairing at least 7:1), text up to 200%, Atkinson Hyperlegible, bold chat text, Don't dim text, a thicker focus outline, and shapes before nicks for telling people apart without colour.
+- Captions for sounds, a flash round the screen and the camera light for mentions, for those who can't hear them.
+- Larger touch targets, swipe to reply can be turned off, short notices stay longer, and the phone's Remove animations is followed. ASCII art can be pinch-zoomed.
+- Joins, parts and quits can be grouped into one line, such as "3 joined, 1 left".
+
+### Compatibility
+- The side-by-side layout goes by width, so cover screens get the phone layout and tablets get the panes upright too. The chat keeps clear of camera cutouts, and folding, switching dark mode or connecting a keyboard no longer restarts the screen.
+
+### Fixed
+- Mention and private message notifications played the wrong sound after sounds were added; sounds are now linked by name.
+- Renaming a network lost its log history from the scrollback and search, and left its notification categories behind.
+- Encryption key fingerprints no longer depend on the order schemes are listed in the code.
+- The bundled fonts' licences now ship with the app.
 - Upload as a paste goes to the paste service (pastebin.cloud by default) instead of the network's file host, which asked for a login on servers where you were not authenticated. Clearing the paste service setting uses the file host again.
 
 ## [1.7.9] 2026-11-23

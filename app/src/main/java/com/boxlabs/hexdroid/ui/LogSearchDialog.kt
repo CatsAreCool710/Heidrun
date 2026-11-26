@@ -56,6 +56,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -63,11 +64,21 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.CollectionInfo
+import androidx.compose.ui.semantics.CollectionItemInfo
+import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.collapse
+import androidx.compose.ui.semantics.collectionInfo
+import androidx.compose.ui.semantics.collectionItemInfo
+import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.expand
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
@@ -109,20 +120,26 @@ fun LogSearchDialog(
 
     fun run() = viewModel.searchLogs(text, scope, bufferKey)
 
+    // Focus starts in the search box, so typing can begin straight away.
+    val fieldFocus = remember { FocusRequester() }
+    LaunchedEffect(Unit) { runCatching { fieldFocus.requestFocus() } }
+    val title = stringResource(R.string.log_search_title)
+
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-        Surface(Modifier.fillMaxSize()) {
+        // Named, so a screen reader says what opened.
+        Surface(Modifier.fillMaxSize().semantics { paneTitle = title }) {
             Column(Modifier.fillMaxSize().safeDrawingPadding().imePadding()) {
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(4.dp)) {
                     IconButton(onClick = onDismiss, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.close))
                     }
-                    Text(stringResource(R.string.log_search_title), style = MaterialTheme.typography.titleLarge)
+                    Text(title, style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
                 }
                 Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedTextField(
                         value = text,
                         onValueChange = { text = it },
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().focusRequester(fieldFocus),
                         singleLine = true,
                         label = { Text(stringResource(R.string.log_search_hint)) },
                         leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
@@ -159,11 +176,13 @@ fun LogSearchDialog(
                     when {
                         search.running -> Row(verticalAlignment = Alignment.CenterVertically) {
                             CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
-                            Text(stringResource(R.string.log_search_searching), modifier = Modifier.padding(start = 8.dp))
+                            val searching = stringResource(R.string.log_search_searching)
+                            Text(searching, modifier = Modifier.padding(start = 8.dp).announcedWhenSettled(searching))
                         }
                         search.searched && search.hits.isEmpty() && search.serverRunning -> Unit
                         search.searched && search.hits.isEmpty() -> Column {
-                            Text(stringResource(R.string.log_search_none))
+                            val none = stringResource(R.string.log_search_none)
+                            Text(none, modifier = Modifier.announcedWhenSettled(none))
                             if (!loggingEnabled && search.serverSearched == 0) {
                                 Text(
                                     stringResource(R.string.log_search_logging_off),
@@ -172,11 +191,11 @@ fun LogSearchDialog(
                                 )
                             }
                         }
-                        search.searched -> Text(
-                            if (search.truncated) stringResource(R.string.log_search_more, search.hits.size)
-                            else stringResource(R.string.log_search_results, search.hits.size),
-                            style = MaterialTheme.typography.labelLarge,
-                        )
+                        search.searched -> {
+                            val count = if (search.truncated) stringResource(R.string.log_search_more, search.hits.size)
+                                else stringResource(R.string.log_search_results, search.hits.size)
+                            Text(count, style = MaterialTheme.typography.labelLarge, modifier = Modifier.announcedWhenSettled(count))
+                        }
                     }
                     when {
                         search.serverRunning -> Row(verticalAlignment = Alignment.CenterVertically) {
@@ -195,13 +214,16 @@ fun LogSearchDialog(
                     }
                 }
                 LazyColumn(
-                    modifier = Modifier.weight(1f).fillMaxWidth(),
+                    modifier = Modifier.weight(1f).fillMaxWidth().semantics {
+                        collectionInfo = CollectionInfo(rowCount = search.hits.size, columnCount = 1)
+                    },
                     contentPadding = PaddingValues(16.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     // The same file name can turn up in app storage and in a chosen folder.
-                    itemsIndexed(search.hits, key = { i, h -> "$i/${h.networkDir}/${h.buffer}/${h.lineNo}" }) { _, hit ->
+                    itemsIndexed(search.hits, key = { i, h -> "$i/${h.networkDir}/${h.buffer}/${h.lineNo}" }) { i, hit ->
                         LogHitCard(
+                            index = i,
                             hit = hit,
                             terms = terms,
                             showWhere = scope != LogSearchScope.BUFFER,
@@ -217,6 +239,7 @@ fun LogSearchDialog(
 
 @Composable
 private fun LogHitCard(
+    index: Int,
     hit: LogSearchHit,
     terms: List<String>,
     showWhere: Boolean,
@@ -226,6 +249,7 @@ private fun LogHitCard(
     var expanded by remember { mutableStateOf(false) }
     val mark = MaterialTheme.colorScheme.tertiaryContainer
     val dim = MaterialTheme.colorScheme.onSurfaceVariant
+    val goLabel = stringResource(R.string.log_search_go)
     Card(Modifier.fillMaxWidth()) {
         Column(
             Modifier
@@ -233,6 +257,9 @@ private fun LogHitCard(
                 .clickable(role = Role.Button) { expanded = !expanded }
                 .semantics {
                     if (expanded) collapse { expanded = false; true } else expand { expanded = true; true }
+                    collectionItemInfo = CollectionItemInfo(index, 1, 0, 1)
+                    // Straight to the line, without opening the card first.
+                    if (canOpen) customActions = listOf(CustomAccessibilityAction(goLabel) { onOpen(); true })
                 }
                 .focusHighlight(RoundedCornerShape(12.dp))
                 .padding(12.dp),

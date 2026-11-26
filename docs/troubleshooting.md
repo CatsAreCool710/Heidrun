@@ -57,8 +57,9 @@ When you send a file or start a DCC chat, the other person's client connects to 
 
 ## Some keyboard shortcuts don't work
 
-- Your screen reader may use some keys itself before Heydrun sees them: TalkBack's default keyboard shortcuts use Alt, so Alt+Left and Alt+Right, for example, may never arrive.
-- Change the keys in Settings, Accessibility, under Keyboard shortcuts. The number keys for buffers can use Ctrl+Alt or Alt+Shift instead of Alt, and each action's key can be anything you like.
+- Heydrun's keys use Ctrl because screen readers keep Alt: TalkBack's and SandFly's shortcut key is Alt unless you change it, and a key held with it goes to the screen reader first. If you've set Heydrun's keys to use Alt, such as irssi's own layout, set your screen reader's key to something else, such as Meta or Insert.
+- Pressing Ctrl on its own stops TalkBack's speech, so a Ctrl shortcut also cuts off whatever was being read. That's expected.
+- Change any key in Settings, Accessibility, under Keyboard shortcuts.
 
 ## Reporting a problem
 

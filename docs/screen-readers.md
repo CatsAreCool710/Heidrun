@@ -33,7 +33,7 @@ A message you've sent that is still on its way says "Sending".
 
 You can hear recent messages without leaving the message field. They're read the way Read messages aloud reads them, with your order, time and format settings.
 
-- **With a keyboard:** Ctrl+1 reads the newest message, Ctrl+2 the one before, and so on to Ctrl+0 for the tenth. Alt+Up and Alt+Down step back and forward from there, and Alt+End reads the newest again. Ctrl+Space stops speech.
+- **With a keyboard:** Ctrl+Shift+1 reads the newest message, Ctrl+Shift+2 the one before, and so on to Ctrl+Shift+0 for the tenth. Ctrl+Shift+Up and Ctrl+Shift+Down step back and forward from there, and Ctrl+Shift+End reads the newest again. Ctrl+Space stops speech.
 - **By touch:** explore the messages on screen, or use Jump to unread. With Speak with set to Text-to-speech, the message field has a Stop speaking action.
 
 ## Jumping
@@ -128,7 +128,7 @@ Text fields have labels, and open the right keyboard: a number pad for ports, an
 
 ## Keyboards
 
-With a Bluetooth or USB keyboard:
+With a Bluetooth or USB keyboard, Heydrun's keys are irssi-style: the same ideas as irssi, held with Ctrl rather than Alt. Screen readers keep Alt for themselves (TalkBack's and SandFly's shortcut key is Alt unless you change it), so keys with Alt would never reach Heydrun; none of them claims Ctrl without its own key held.
 
 | Key | What it does |
 | --- | --- |
@@ -137,30 +137,29 @@ With a Bluetooth or USB keyboard:
 | Tab | Complete the nick you're typing. Press again for the next match. With no match, Tab moves to the next control |
 | Shift+Tab | Go back to the previous nick match |
 | Escape | Cancel a reply, or leave the message field |
-| Ctrl+1 to Ctrl+0 | Read the newest message, or the one 2 to 10 back |
-| Alt+Up, Alt+Down | Read the previous or next message |
-| Alt+End | Read the newest message |
-| Ctrl+Space | Stop speaking |
 | Up arrow | Bring back the message you sent before |
 | Down arrow | Go forward again through the messages you sent |
+| Ctrl+1 to Ctrl+0 | Go to buffer 1 to 10, in the order of the buffer list |
+| Ctrl+Alt+1 to Ctrl+Alt+0 | Go to buffer 11 to 20 |
+| Ctrl+N, Ctrl+Page Down, Ctrl+Tab | Next buffer |
+| Ctrl+P, Ctrl+Page Up, Ctrl+Shift+Tab | Previous buffer |
+| Ctrl+Shift+A | Next buffer with unread messages, mentions first |
+| Ctrl+X | First buffer of the next network. With text selected, cuts it instead |
+| Ctrl+G | Go to a buffer by name |
+| Ctrl+Shift+1 to Ctrl+Shift+0 | Read the newest message, or the one 2 to 10 back |
+| Ctrl+Shift+Up, Ctrl+Shift+Down | Read the previous or next message |
+| Ctrl+Shift+End | Read the newest message |
+| Ctrl+Space | Stop speaking |
+| Ctrl+Shift+S | Say how many buffers are unread, and how many have mentions |
+| Ctrl+J | Jump to the first unread message |
+| Ctrl+End | Jump to the newest message |
 | Page Up, Page Down | Scroll long screens, and the messages a screen at a time |
-| Alt+1 to Alt+0 | Go to conversation 1 to 10, in the order of the conversation list |
-| Alt+Q to Alt+O | Go to conversation 11 to 19 |
-| Alt+A | Next conversation with unread messages, mentions first |
-| Ctrl+N, Alt+Right, Ctrl+Page Down, Ctrl+Tab | Next conversation |
-| Ctrl+P, Alt+Left, Ctrl+Page Up, Ctrl+Shift+Tab | Previous conversation |
-| Ctrl+X | First conversation of the next network. With text selected, cuts it instead |
-| Alt+Shift+Down, Alt+Shift+Up | Next or previous conversation with unread messages; going forward, mentions first |
-| Ctrl+G | Go to a conversation by name |
 | Ctrl+A, Ctrl+E | Move to the start or end of the message. Ctrl+A twice quickly selects all of it |
 | Ctrl+U | Delete from the cursor back to the start |
 | Ctrl+W | Delete the word before the cursor |
 | Ctrl+B, Ctrl+K, Ctrl+-, Ctrl+O | Put in bold, a colour code, underline, or reset formatting |
-| Ctrl+Alt+S | Say how many conversations are unread, and how many have mentions |
-| Ctrl+J | Jump to the first unread message |
-| Ctrl+End | Jump to the newest message |
 
-The keys that change conversation and edit the line are irssi's, so they work as they do there. You can change them in Settings, Accessibility, under Keyboard shortcuts: each action's key (press the new keys, or reset or turn one off), and the modifier held with the number keys for buffers and for reading recent messages. That helps if your screen reader takes some Alt keys first. Line editing and Page Up and Down stay as they are. So do the commands `/window 3`, `/window goto rust`, `/window next`, `/window prev`, `/window list` and `/window close`, and the short forms `/w`, `/wc`, `/j` and `/q`.
+Every key that isn't line editing can be changed in Settings, Accessibility, under Keyboard shortcuts, and Previous buffer with activity can be given a key there too. For irssi's own layout, set the number keys for buffers to Alt: Alt+1 to Alt+0, and Alt+Q to Alt+O for 11 to 19. That works best with your screen reader's key set to something other than Alt, such as Meta or Insert. irssi-style commands work too: `/window 3`, `/window goto rust`, `/window next`, `/window prev`, `/window list` and `/window close`, and the short forms `/w`, `/wc`, `/j` and `/q`.
 
 Up and Down only recall messages when the cursor is on the first line, so they still move the cursor in a message with several lines.
 

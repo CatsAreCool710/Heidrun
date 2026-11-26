@@ -7,7 +7,7 @@ Heydrun is built and tested with TalkBack, for screen reader and braille users f
 - New messages read aloud through the screen reader or a voice of its own, in the wording you choose, per buffer, with busy buffers summarised. Mentions from other buffers and someone typing can be announced.
 - Messages read the same when swiped to or on a braille display, with Brief wording and emoji counted or left out. Days and the first unread are headings; mentions are marked.
 - Every message has screen reader actions, every control a spoken name, and focus follows you when you jump.
-- irssi's keys and commands, Ctrl+1 to Ctrl+0 to read recent messages, and every shortcut adjustable.
+- irssi-style keys and commands, on Ctrl so they don't clash with screen readers, Ctrl+Shift+1 to Ctrl+Shift+0 to read recent messages, and every shortcut adjustable.
 - Sounds and a distinct vibration for each event, each with its own switch and preview.
 - High contrast themes, text up to 200%, Atkinson Hyperlegible, bold text, shapes before nicks, captions for sounds, a flash and the camera light for mentions, and larger touch targets.
 

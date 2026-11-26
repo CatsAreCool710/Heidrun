@@ -11,7 +11,7 @@
 
 ---
 
-Heydrun is a free and open source IRC client for Android, built first for screen reader and braille users, and then taken rather too far: it talks, plays sounds, vibrates in a dozen distinct patterns, takes irssi's keys and commands, and has a setting for nearly everything, which you can also change by typing. It is based on [HexDroid](https://github.com/boxlabss/HexDroid) by boxlabs, and keeps all of HexDroid's features: IRCv3, SASL, TLS, bouncers, DCC file transfers, end-to-end encrypted chat, Tor, scripting and more.
+Heydrun is a free and open source IRC client for Android, built first for screen reader and braille users, and then taken rather too far: it talks, plays sounds, vibrates in a dozen distinct patterns, takes irssi-style keys and commands, and has a setting for nearly everything, which you can also change by typing. It is based on [HexDroid](https://github.com/boxlabss/HexDroid) by boxlabs, and keeps all of HexDroid's features: IRCv3, SASL, TLS, bouncers, DCC file transfers, end-to-end encrypted chat, Tor, scripting and more.
 
 > **Requirements:** Android 8.0 (API 26) or higher &nbsp;·&nbsp; **License:** GPLv3
 
@@ -38,9 +38,10 @@ Heydrun is a free and open source IRC client for Android, built first for screen
 
 ### Keyboard
 
-- irssi's keys: Alt+1 to Alt+0 and Alt+Q to Alt+O for conversations, Alt+A to the next with activity, Ctrl+N and Ctrl+P, Ctrl+X for the next network, and Ctrl+A, Ctrl+E, Ctrl+U and Ctrl+W in the message field
-- Ctrl+1 to Ctrl+0 read the last ten messages without leaving the field; Ctrl+G goes to a conversation by name; Ctrl+Alt+S says what's unread
-- irssi's commands: `/window`, `/set`, `/toggle`, `/w`, `/wc`, `/j` and `/q`, and `/chanset` for one conversation
+- irssi-style keys, held with Ctrl because screen readers keep Alt: Ctrl+1 to Ctrl+0 and Ctrl+Alt+1 to Ctrl+Alt+0 for buffers 1 to 20, Ctrl+N and Ctrl+P, Ctrl+Shift+A for the next with activity, Ctrl+X for the next network, and Ctrl+A, Ctrl+E, Ctrl+U and Ctrl+W in the message field
+- Ctrl+Shift+1 to Ctrl+Shift+0 read the last ten messages without leaving the field; Ctrl+G goes to a buffer by name; Ctrl+Shift+S says what's unread
+- Every shortcut can be changed, including irssi's own Alt layout for those whose screen reader uses another key
+- irssi-style commands: `/window`, `/set`, `/toggle`, `/w`, `/wc`, `/j` and `/q`, and `/chanset` for one buffer
 
 ### Low vision
 
@@ -51,7 +52,7 @@ Heydrun is a free and open source IRC client for Android, built first for screen
 
 ### Everything, by command
 
-Every setting can be read and changed by typing, as in irssi: `/set` lists them, `/set group_presence on` changes one, `/toggle` flips one, and `/set -default` puts one back.
+Every setting can be read and changed by typing, irssi-style: `/set` lists them, `/set group_presence on` changes one, `/toggle` flips one, and `/set -default` puts one back.
 
 Found something that doesn't work with your screen reader? Please report it, along with the screen reader and Android version you use.
 

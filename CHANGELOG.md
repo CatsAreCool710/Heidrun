@@ -19,10 +19,10 @@ Heydrun's first release under its own name: HexDroid, taken rather too far for s
 - The script editor, intro tour, setup steps, colour picker, channel list, log search and transfers were reworked for screen readers.
 
 ### Keyboard
-- irssi's keys: Alt+1 to Alt+0 and Alt+Q to Alt+O for buffers 1 to 19, Alt+A for the next with activity, Ctrl+N and Ctrl+P, Ctrl+X for the next network, and Ctrl+A (twice to select all), Ctrl+E, Ctrl+U, Ctrl+W, Ctrl+B, Ctrl+K, Ctrl+- and Ctrl+O in the message field.
-- Ctrl+1 to Ctrl+0 read the last ten messages without leaving the message field; Alt+Up and Down step through them; Ctrl+Space stops speech. Ctrl+G goes to a buffer by name, Ctrl+Alt+S says what's unread, Ctrl+J jumps to the first unread, Page Up and Down scroll.
-- Every chat shortcut can be changed in Settings, Keyboard shortcuts, including the modifier held with the number keys, for when a screen reader takes Alt keys first.
-- irssi's commands: `/window`, `/w`, `/wc`, `/j` and `/q`, and `/set`, `/toggle` and `/chanset`, which read and change every setting by typing.
+- irssi-style keys, held with Ctrl because TalkBack, SandFly and other screen readers keep Alt: Ctrl+1 to Ctrl+0 and Ctrl+Alt+1 to Ctrl+Alt+0 for buffers 1 to 20, Ctrl+Shift+A for the next with activity, Ctrl+N and Ctrl+P, Ctrl+X for the next network, and Ctrl+A (twice to select all), Ctrl+E, Ctrl+U, Ctrl+W, Ctrl+B, Ctrl+K, Ctrl+- and Ctrl+O in the message field.
+- Ctrl+Shift+1 to Ctrl+Shift+0 read the last ten messages without leaving the message field; Ctrl+Shift+Up and Down step through them; Ctrl+Space stops speech. Ctrl+G goes to a buffer by name, Ctrl+Shift+S says what's unread, Ctrl+J jumps to the first unread, Page Up and Down scroll.
+- Every chat shortcut can be changed in Settings, Keyboard shortcuts, including the modifier held with the number keys; choosing Alt gives irssi's own layout.
+- irssi-style commands: `/window`, `/w`, `/wc`, `/j` and `/q`, and `/set`, `/toggle` and `/chanset`, which read and change every setting by typing.
 
 ### Sound and vibration
 - Sounds for what happens in the buffer on screen, mostly from irssi-sound by Jeremiah Ticket and Storm Dragon, plus Heydrun's own for the notify list, invites, being kicked, file offers, nick and topic changes and someone typing. They're levelled to be heard through a phone speaker, on the audio channel you choose (notification, media, accessibility or alarm), and can each be played, changed or turned off.

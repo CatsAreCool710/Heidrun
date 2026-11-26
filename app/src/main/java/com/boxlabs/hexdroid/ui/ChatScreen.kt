@@ -60,6 +60,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -73,6 +74,7 @@ import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
@@ -379,7 +381,10 @@ fun ChatScreen(
     val snackbarHostState = remember { androidx.compose.material3.SnackbarHostState() }
     val clipboard = LocalClipboard.current
     val cfg = LocalConfiguration.current
-    val isWide = cfg.orientation == Configuration.ORIENTATION_LANDSCAPE || cfg.screenWidthDp >= 840
+    // Side-by-side panes by width, Material's 600 dp "medium" breakpoint, not by orientation: a
+    // cover screen (the Razr's is wider than tall) is too small for them, and a tablet held
+    // upright has room.
+    val isWide = cfg.screenWidthDp >= 600
 
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
 
@@ -4451,8 +4456,10 @@ fun ChatScreen(
                     runCatching { inputFocus.requestFocus() }
                     true
                 }
+                // Clear of the navigation bar and of camera cutouts at the sides, as on a cover
+                // screen or a phone held sideways.
                 .windowInsetsPadding(
-                    WindowInsets.navigationBars.only(
+                    WindowInsets.navigationBars.union(WindowInsets.displayCutout).only(
                         WindowInsetsSides.Horizontal
                     )
                 ),

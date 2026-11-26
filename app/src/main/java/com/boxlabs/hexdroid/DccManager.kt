@@ -367,6 +367,7 @@ class DccManager(ctx: Context) {
         return Pair(outputStream, newFile.uri.toString())
     }
 
+    @androidx.annotation.RequiresApi(Build.VERSION_CODES.Q)
     private fun createMediaStoreOutputStream(filename: String): Pair<OutputStream, String> {
         val resolver = ctx.contentResolver
         

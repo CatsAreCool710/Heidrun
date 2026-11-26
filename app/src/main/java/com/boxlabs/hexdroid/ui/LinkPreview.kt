@@ -217,7 +217,7 @@ fun LinkPreviewCard(url: String, wifiOnly: Boolean) {
             .padding(top = 4.dp)
             .fillMaxWidth(0.85f)
             .focusHighlight(RoundedCornerShape(8.dp))
-            .clickable { runCatching { uriHandler.openUri(url) } },
+            .clickable(role = androidx.compose.ui.semantics.Role.Button) { runCatching { uriHandler.openUri(url) } },
     ) {
         Row(Modifier.height(IntrinsicSize.Min)) {
             Box(

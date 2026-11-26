@@ -185,7 +185,7 @@ fun ShareTargetDialog(
                                 Modifier
                                     .fillMaxWidth()
                                     .focusHighlight(RoundedCornerShape(8.dp))
-                                    .clickable { onPick(key) }
+                                    .clickable(role = androidx.compose.ui.semantics.Role.Button) { onPick(key) }
                                     .padding(vertical = 8.dp, horizontal = 4.dp)
                             ) {
                                 Text(name, style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)

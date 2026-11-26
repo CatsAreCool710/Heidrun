@@ -2842,6 +2842,7 @@ private fun FontPicker(
         FontChoice.OPEN_SANS -> "Open Sans"
         FontChoice.INTER -> "Inter"
         FontChoice.MONOSPACE -> stringResource(R.string.font_monospace)
+        FontChoice.ATKINSON_HYPERLEGIBLE -> stringResource(R.string.font_atkinson)
         FontChoice.CUSTOM -> customFontName ?: stringResource(R.string.theme_colour_custom)
     }
 
@@ -2866,6 +2867,7 @@ private fun FontPicker(
             DropdownMenuItem(text = { Text(stringResource(R.string.font_open_sans)) }, onClick = { onPick(FontChoice.OPEN_SANS); expanded = false })
             DropdownMenuItem(text = { Text(stringResource(R.string.font_inter)) }, onClick = { onPick(FontChoice.INTER); expanded = false })
             DropdownMenuItem(text = { Text(stringResource(R.string.font_monospace)) }, onClick = { onPick(FontChoice.MONOSPACE); expanded = false })
+            DropdownMenuItem(text = { Text(stringResource(R.string.font_atkinson)) }, onClick = { onPick(FontChoice.ATKINSON_HYPERLEGIBLE); expanded = false })
             if (onPickCustom != null) {
                 DropdownMenuItem(
                     text = { Text(stringResource(R.string.settings_custom_font)) },

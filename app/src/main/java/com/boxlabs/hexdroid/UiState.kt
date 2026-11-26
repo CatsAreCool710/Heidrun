@@ -157,7 +157,7 @@ data class UiBuffer(
     val messages: PersistentList<UiMessage> get() = log.messages
 }
 
-enum class FontChoice { OPEN_SANS, INTER, MONOSPACE, CUSTOM }
+enum class FontChoice { OPEN_SANS, INTER, MONOSPACE, ATKINSON_HYPERLEGIBLE, CUSTOM }
 
 /** Default style applied to chat text (buffer + input). IRC formatting codes can still override this per-span. */
 enum class ChatFontStyle { REGULAR, BOLD, ITALIC, BOLD_ITALIC }

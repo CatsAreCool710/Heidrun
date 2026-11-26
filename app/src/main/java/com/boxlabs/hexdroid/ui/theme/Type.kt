@@ -50,6 +50,17 @@ private val AppAltSans = FontFamily(
     Font(R.font.inter_bold_italic, weight = FontWeight.Bold, style = FontStyle.Italic),
 )
 
+/**
+ * Atkinson Hyperlegible, from the Braille Institute: letters drawn to be told apart at a
+ * glance (I, l and 1; O and 0; b, d, p and q), for low vision.
+ */
+private val AppHyperlegible = FontFamily(
+    Font(R.font.atkinson_hyperlegible_regular, weight = FontWeight.Normal, style = FontStyle.Normal),
+    Font(R.font.atkinson_hyperlegible_italic, weight = FontWeight.Normal, style = FontStyle.Italic),
+    Font(R.font.atkinson_hyperlegible_bold, weight = FontWeight.Bold, style = FontStyle.Normal),
+    Font(R.font.atkinson_hyperlegible_bold_italic, weight = FontWeight.Bold, style = FontStyle.Italic),
+)
+
 private val AppMono = FontFamily(
     Font(R.font.jetbrains_mono_regular, weight = FontWeight.Normal, style = FontStyle.Normal),
     Font(R.font.jetbrains_mono_italic, weight = FontWeight.Normal, style = FontStyle.Italic),
@@ -117,6 +128,7 @@ fun fontFamilyForChoice(choice: FontChoice, customFontPath: String? = null): Fon
     FontChoice.OPEN_SANS -> AppDefault
     FontChoice.INTER -> AppAltSans
     FontChoice.MONOSPACE -> AppMono
+    FontChoice.ATKINSON_HYPERLEGIBLE -> AppHyperlegible
     FontChoice.CUSTOM -> loadCustomFontFamily(customFontPath) ?: AppDefault
 }
 

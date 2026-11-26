@@ -302,6 +302,7 @@
     <!-- Font picker -->
     <string name="font_open_sans">Open Sans</string>
     <string name="font_inter">Inter</string>
+    <string name="font_atkinson">Atkinson Hyperlegible (easier to read)</string>
     <string name="font_monospace">Monospace</string>
     <string name="font_custom">Custom font file…</string>
 

@@ -155,3 +155,7 @@ the Free Software Foundation, either version 3 of the License, or
 ```
 
 Full license text in [LICENSE](LICENSE).
+
+## Fonts
+
+Heydrun bundles Open Sans, Inter, JetBrains Mono and Atkinson Hyperlegible, unmodified, each under the SIL Open Font License 1.1. Their licences and copyrights are in [app/src/main/assets/licenses](app/src/main/assets/licenses), which ship inside the app.

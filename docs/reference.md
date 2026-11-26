@@ -8,6 +8,7 @@ Settings are grouped into categories. To see them all on one page, choose One pa
 - **Theme**: Dark, Light, Matrix, Terminal, High contrast dark, High contrast light, or System default. The high-contrast themes put full-strength text on pure black or white, with one strong colour and an outline round every control; every pairing is at least 7:1.
 - **Accent colour**: one of several colours, Wallpaper colours, or Custom.
 - **UI font** and **Chat font**: Open Sans, Inter, Monospace, or a font file of your own. **Chat font style** sets regular, bold or italic.
+- **Font**: Open Sans, Inter, Monospace, Atkinson Hyperlegible, or a font file of your own. Atkinson Hyperlegible, from the Braille Institute, draws easily confused letters (I, l and 1; O and 0; b, d, p and q) so they're told apart at a glance.
 - **Font size**: the size of chat text, from 60% to 200%. Reset to 100% puts it back.
 - **Chat line spacing**: the space between one message and the next.
 - **Font line height**: the space between the lines of one long message.

@@ -298,6 +298,7 @@
     <!-- Font picker -->
     <string name="font_open_sans">Open Sans</string>
     <string name="font_inter">Inter</string>
+    <string name="font_atkinson">Atkinson Hyperlegible (легше читати)</string>
     <string name="font_monospace">Monospace</string>
     <string name="font_custom">Власний файл шрифту…</string>
 

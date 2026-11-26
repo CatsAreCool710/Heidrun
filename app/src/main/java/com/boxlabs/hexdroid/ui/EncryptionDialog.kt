@@ -611,13 +611,13 @@ private fun OtrControls(
         var showAnswer by remember { mutableStateOf(false) }
         OutlinedTextField(
             value = answer,
-            visualTransformation = secretTransformation(showAnswer),
+            visualTransformation = secretTransformation(showAnswer, answer),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
             trailingIcon = { SecretToggle(showAnswer) { showAnswer = it } },
             onValueChange = { answer = it },
             label = { Text(stringResource(R.string.enc_otr_answer)) },
             singleLine = true,
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().secretField(showAnswer),
         )
         Button(
             onClick = { onAnswer(answer.trim()); answer = "" },
@@ -640,13 +640,13 @@ private fun OtrControls(
         var showAnswer by remember { mutableStateOf(false) }
         OutlinedTextField(
             value = answer,
-            visualTransformation = secretTransformation(showAnswer),
+            visualTransformation = secretTransformation(showAnswer, answer),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
             trailingIcon = { SecretToggle(showAnswer) { showAnswer = it } },
             onValueChange = { answer = it },
             label = { Text(stringResource(R.string.enc_otr_answer)) },
             singleLine = true,
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().secretField(showAnswer),
         )
         Button(
             onClick = { onVerify(question.trim(), answer.trim()); question = ""; answer = "" },
@@ -786,13 +786,13 @@ private fun BlowfishControls(
     var showPassphrase by remember { mutableStateOf(false) }
     OutlinedTextField(
         value = passphrase,
-        visualTransformation = secretTransformation(showPassphrase),
+        visualTransformation = secretTransformation(showPassphrase, passphrase),
         trailingIcon = { SecretToggle(showPassphrase) { showPassphrase = it } },
         onValueChange = onPassphraseChange,
         label = { Text(stringResource(R.string.enc_passphrase_placeholder)) },
                       isError = importError != null,
                       singleLine = true,
-                      modifier = Modifier.fillMaxWidth(),
+                      modifier = Modifier.fillMaxWidth().secretField(showPassphrase),
                       keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, autoCorrectEnabled = false),
     )
     if (importError != null) {

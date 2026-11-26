@@ -24,19 +24,69 @@ import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconToggleButton
+import android.provider.Settings
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.password
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.input.OffsetMapping
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.TransformedText
 import androidx.compose.ui.text.input.VisualTransformation
+import kotlinx.coroutines.delay
 import com.boxlabs.hexdroid.R
 
 /**
- * A secret field's text: dots while hidden, which also marks the field as a password so screen
- * readers don't speak what's typed; as typed once [shown].
+ * A secret field's [text]: dots while hidden, as typed once [shown]. With the system's "Show
+ * passwords" setting on, each character typed shows for a moment before it turns to a dot, as in
+ * the system's own password fields.
  */
-fun secretTransformation(shown: Boolean): VisualTransformation =
-    if (shown) VisualTransformation.None else PasswordVisualTransformation()
+@Composable
+fun secretTransformation(shown: Boolean, text: String): VisualTransformation {
+    val context = LocalContext.current
+    var previous by remember { mutableStateOf(text) }
+    var revealed by remember { mutableIntStateOf(-1) }
+    LaunchedEffect(text) {
+        val before = previous
+        previous = text
+        // Read each time, so a change to the setting applies without reopening the screen.
+        val systemShows = Settings.System.getInt(context.contentResolver, Settings.System.TEXT_SHOW_PASSWORD, 1) == 1
+        val at = text.indices.firstOrNull { it >= before.length || text[it] != before[it] } ?: -1
+        revealed = if (systemShows && text.length == before.length + 1 && text.removeRange(at, at + 1) == before) at else -1
+        if (revealed >= 0) {
+            delay(1500)
+            revealed = -1
+        }
+    }
+    return when {
+        shown -> VisualTransformation.None
+        revealed in text.indices -> RevealOne(revealed)
+        else -> PasswordVisualTransformation()
+    }
+}
+
+/** Dots, but for the character at [index]. */
+private class RevealOne(private val index: Int) : VisualTransformation {
+    override fun filter(text: AnnotatedString) = TransformedText(
+        AnnotatedString(String(CharArray(text.length) { if (it == index) text[it] else '\u2022' })),
+        OffsetMapping.Identity,
+    )
+}
+
+/**
+ * Marks a secret field as a password while hidden. Compose does that itself only for its own
+ * dots, not while [secretTransformation] shows a character just typed.
+ */
+fun Modifier.secretField(shown: Boolean): Modifier = if (shown) this else semantics { password() }
 
 /** The checkbox at the end of a secret field that shows what's typed in it. */
 @Composable

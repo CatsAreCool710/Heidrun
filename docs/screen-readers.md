@@ -128,7 +128,7 @@ With a Bluetooth or USB keyboard:
 | Ctrl+J | Jump to the first unread message |
 | Ctrl+End | Jump to the newest message |
 
-The keys that change conversation and edit the line are irssi's, so they work as they do there. So do the commands `/window 3`, `/window goto rust`, `/window next`, `/window prev`, `/window list` and `/window close`, and the short forms `/w`, `/wc`, `/j` and `/q`.
+The keys that change conversation and edit the line are irssi's, so they work as they do there. You can change them in Settings, Accessibility, under Keyboard shortcuts: each action's key (press the new keys, or reset or turn one off), and the modifier held with the number keys for buffers and for reading recent messages. That helps if your screen reader takes some Alt keys first. Line editing and Page Up and Down stay as they are. So do the commands `/window 3`, `/window goto rust`, `/window next`, `/window prev`, `/window list` and `/window close`, and the short forms `/w`, `/wc`, `/j` and `/q`.
 
 Up and Down only recall messages when the cursor is on the first line, so they still move the cursor in a message with several lines.
 

@@ -346,6 +346,13 @@ class SettingsRepository(private val ctx: Context) {
                 thickFocus = o.optBoolean("thickFocus", false),
                 nickMarkers = o.optBoolean("nickMarkers", false),
                 swipeToReply = o.optBoolean("swipeToReply", true),
+                keyBindings = o.optJSONObject("keyBindings")?.let { m ->
+                    m.keys().asSequence().associateWith { k -> m.optString(k, "") }
+                } ?: emptyMap(),
+                bufferNumberModifier = runCatching { com.boxlabs.hexdroid.NumberModifier.valueOf(o.optString("bufferNumberModifier", "ALT")) }
+                    .getOrDefault(com.boxlabs.hexdroid.NumberModifier.ALT),
+                reviewNumberModifier = runCatching { com.boxlabs.hexdroid.NumberModifier.valueOf(o.optString("reviewNumberModifier", "CTRL")) }
+                    .getOrDefault(com.boxlabs.hexdroid.NumberModifier.CTRL),
                 fullStrengthText = o.optBoolean("fullStrengthText", false),
                 speechSymbols = runCatching { com.boxlabs.hexdroid.SpeechSymbols.valueOf(o.optString("speechSymbols", "SCREEN_READER")) }
                     .getOrDefault(com.boxlabs.hexdroid.SpeechSymbols.SCREEN_READER),
@@ -543,6 +550,9 @@ class SettingsRepository(private val ctx: Context) {
         o.put("thickFocus", s.thickFocus)
         o.put("nickMarkers", s.nickMarkers)
         o.put("swipeToReply", s.swipeToReply)
+        o.put("keyBindings", JSONObject(s.keyBindings))
+        o.put("bufferNumberModifier", s.bufferNumberModifier.name)
+        o.put("reviewNumberModifier", s.reviewNumberModifier.name)
         o.put("fullStrengthText", s.fullStrengthText)
         o.put("speechSymbols", s.speechSymbols.name)
         o.put("typingAlert", s.typingAlert.name)

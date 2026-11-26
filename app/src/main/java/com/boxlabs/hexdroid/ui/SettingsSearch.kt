@@ -244,6 +244,7 @@ val SETTINGS_SEARCH_INDEX: List<SettingsSearchEntry> = listOf(
         descRes = R.string.setting_nick_markers_desc, keywords = "colour blind color blindness nick shape symbol marker"),
     SettingsSearchEntry(R.string.setting_thick_focus, SettingsCategory.ACCESSIBILITY,
         descRes = R.string.setting_thick_focus_desc, keywords = "focus outline keyboard switch access indicator"),
+    SettingsSearchEntry(R.string.key_group, SettingsCategory.ACCESSIBILITY, keywords = "keyboard shortcuts keys hotkeys bindings irssi alt ctrl"),
     SettingsSearchEntry(R.string.setting_swipe_to_reply, SettingsCategory.ACCESSIBILITY,
         descRes = R.string.setting_swipe_to_reply_desc, keywords = "swipe reply gesture accidental tremor"),
     SettingsSearchEntry(R.string.setting_larger_targets, SettingsCategory.ACCESSIBILITY,

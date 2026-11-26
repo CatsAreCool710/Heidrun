@@ -102,6 +102,8 @@ import com.boxlabs.hexdroid.AppSound
 import com.boxlabs.hexdroid.AppSoundStream
 import com.boxlabs.hexdroid.HapticType
 import com.boxlabs.hexdroid.SpeechEngine
+import com.boxlabs.hexdroid.actionFor
+import com.boxlabs.hexdroid.keyFor
 import kotlinx.coroutines.CancellationException
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.rememberUpdatedState
@@ -2292,6 +2294,57 @@ fun SettingsScreen(
                 }
             }
             item(key = "a11y_hdr_interaction") { SettingsSubheading(stringResource(R.string.a11y_group_interaction)) }
+            item(key = "a11y_hdr_keys") { SettingsSubheading(stringResource(R.string.key_group)) }
+            item(key = "keys_buffer_numbers") {
+                ChoicePicker(
+                    label = stringResource(R.string.key_buffer_numbers),
+                    choices = com.boxlabs.hexdroid.NumberModifier.entries.map { it to (it.label ?: stringResource(R.string.speech_off)) },
+                    current = s.bufferNumberModifier,
+                ) { v -> onUpdate { copy(bufferNumberModifier = v) } }
+            }
+            item(key = "keys_review_numbers") {
+                ChoicePicker(
+                    label = stringResource(R.string.key_review_numbers),
+                    choices = com.boxlabs.hexdroid.NumberModifier.entries.map { it to (it.label ?: stringResource(R.string.speech_off)) },
+                    current = s.reviewNumberModifier,
+                ) { v -> onUpdate { copy(reviewNumberModifier = v) } }
+            }
+            for (action in com.boxlabs.hexdroid.ChatAction.entries) {
+                item(key = "key_" + action.id) {
+                    var capturing by remember { mutableStateOf(false) }
+                    val label = stringResource(action.labelRes)
+                    val current = s.keyFor(action)?.describe() ?: stringResource(R.string.speech_off)
+                    OutlinedButton(
+                        onClick = { capturing = true },
+                        modifier = Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(50)),
+                    ) { Text(stringResource(R.string.key_row, label, current)) }
+                    if (capturing) {
+                        val labels = com.boxlabs.hexdroid.ChatAction.entries.associateWith { stringResource(it.labelRes) }
+                        KeyCaptureDialog(
+                            actionLabel = label,
+                            usedBy = { combo -> s.actionFor(combo)?.takeIf { it != action }?.let { labels[it] } },
+                            onSave = { combo ->
+                                // The key moves here from any action that had it.
+                                val taken = s.actionFor(combo)?.takeIf { it != action }
+                                onUpdate {
+                                    copy(keyBindings = keyBindings + (action.id to combo.encode()) +
+                                        (if (taken != null) mapOf(taken.id to "") else emptyMap()))
+                                }
+                                capturing = false
+                            },
+                            onReset = { onUpdate { copy(keyBindings = keyBindings - action.id) }; capturing = false },
+                            onTurnOff = { onUpdate { copy(keyBindings = keyBindings + (action.id to "")) }; capturing = false },
+                            onDismiss = { capturing = false },
+                        )
+                    }
+                }
+            }
+            item(key = "keys_reset_all") {
+                TextButton(
+                    onClick = { onUpdate { copy(keyBindings = emptyMap(), bufferNumberModifier = com.boxlabs.hexdroid.NumberModifier.ALT, reviewNumberModifier = com.boxlabs.hexdroid.NumberModifier.CTRL) } },
+                    modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
+                ) { Text(stringResource(R.string.key_reset_all)) }
+            }
             item(key = "swipe_to_reply") {
                 Column(Modifier.fillMaxWidth()) {
                     SettingToggle(stringResource(R.string.setting_swipe_to_reply), s.swipeToReply) {

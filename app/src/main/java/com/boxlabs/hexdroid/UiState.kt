@@ -305,6 +305,12 @@ data class UiSettings(
     val speechBusySummary: Boolean = false,
     /** While the app is open, read mentions and private messages from conversations not on screen. */
     val announceOtherConversations: Boolean = false,
+    /** Keys chosen for chat actions, by ChatAction id: "ctrl+alt+47", or "" for none. Missing ones use their default. */
+    val keyBindings: Map<String, String> = emptyMap(),
+    /** The modifier held with the number keys to go to buffers 1 to 20. */
+    val bufferNumberModifier: NumberModifier = NumberModifier.ALT,
+    /** The modifier held with the number keys to read the last 1 to 10 messages. */
+    val reviewNumberModifier: NumberModifier = NumberModifier.CTRL,
     /** Swipe a message sideways to reply; off stops accidental replies while scrolling. Reply stays in its actions. */
     val swipeToReply: Boolean = true,
     /** A shape before each nick, the same for a nick every time, so people can be told apart without colour. */

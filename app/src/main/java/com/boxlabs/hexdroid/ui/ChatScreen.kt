@@ -208,8 +208,10 @@ import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.isAltPressed
 import androidx.compose.ui.input.key.isCtrlPressed
+import androidx.compose.ui.input.key.isMetaPressed
 import androidx.compose.ui.input.key.isShiftPressed
 import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.nativeKeyCode
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.PointerEventPass
@@ -270,8 +272,11 @@ import androidx.compose.material.icons.filled.People
 import androidx.compose.material.icons.filled.PersonAdd
 import androidx.compose.material.icons.filled.PersonRemove
 import androidx.compose.material3.BadgedBox
+import com.boxlabs.hexdroid.ChatAction
 import com.boxlabs.hexdroid.ChatFontStyle
+import com.boxlabs.hexdroid.KeyCombo
 import com.boxlabs.hexdroid.SlashInput
+import com.boxlabs.hexdroid.actionFor
 import com.boxlabs.hexdroid.addToNotifyList
 import com.boxlabs.hexdroid.bufferKeyFor
 import com.boxlabs.hexdroid.openMentions
@@ -1930,32 +1935,45 @@ fun ChatScreen(
         val ctrl = ev.isCtrlPressed
         val alt = ev.isAltPressed
         val shift = ev.isShiftPressed
-        // irssi's window keys: Alt+1 to Alt+0 are 1 to 10, Alt+Q to Alt+O are 11 to 20.
-        val windowNumber = if (alt && !ctrl && !shift) when (ev.key) {
+        // irssi's window keys: Alt+1 to Alt+0 are 1 to 10, Alt+Q to Alt+O are 11 to 20 (the
+        // modifier can be changed in Settings).
+        val settings = state.settings
+        val windowNumber = if (settings.bufferNumberModifier.matches(ctrl, alt, shift)) when (ev.key) {
             Key.One -> 1; Key.Two -> 2; Key.Three -> 3; Key.Four -> 4; Key.Five -> 5
             Key.Six -> 6; Key.Seven -> 7; Key.Eight -> 8; Key.Nine -> 9; Key.Zero -> 10
             Key.Q -> 11; Key.W -> 12; Key.E -> 13; Key.R -> 14; Key.T -> 15
             Key.Y -> 16; Key.U -> 17; Key.I -> 18; Key.O -> 19
             else -> 0
         } else 0
+        if (windowNumber > 0) { orderedKeys.getOrNull(windowNumber - 1)?.let(onSelectBuffer); return true }
+        // The keys chosen in Settings, Keyboard shortcuts.
+        val combo = KeyCombo.of(ctrl, alt, shift, ev.isMetaPressed, ev.key.nativeKeyCode)
+        val action = combo?.let { settings.actionFor(it) }
+        // A key that cuts, copies or pastes still does while text is selected in the message field.
+        val editingKey = combo != null && combo.ctrl && !combo.alt &&
+            combo.keyCode in setOf(android.view.KeyEvent.KEYCODE_X, android.view.KeyEvent.KEYCODE_C, android.view.KeyEvent.KEYCODE_V)
+        if (action != null && !(editingKey && !input.selection.collapsed)) {
+            when (action) {
+                ChatAction.NEXT_BUFFER -> goToRelative(1)
+                ChatAction.PREV_BUFFER -> goToRelative(-1)
+                ChatAction.NEXT_ACTIVE -> goToUnread(true)
+                ChatAction.NEXT_NETWORK -> goToNextNetwork()
+                ChatAction.GO_TO -> showSwitcher = true
+                ChatAction.UNREAD_SUMMARY -> viewModel?.speakUnreadSummary()
+                ChatAction.FIRST_UNREAD -> jumpToFirstUnread()
+                ChatAction.NEWEST -> scope.launch { runCatching { listState.scrollToItemMotion(reduceMotion, 0) } }
+                ChatAction.STOP_SPEAKING -> viewModel?.stopSpeaking()
+            }
+            return true
+        }
         return when {
-            windowNumber > 0 -> { orderedKeys.getOrNull(windowNumber - 1)?.let(onSelectBuffer); true }
-            alt && !ctrl && !shift && ev.key == Key.A -> { goToUnread(true); true }
             alt && !ctrl && !shift && ev.key == Key.DirectionRight -> { goToRelative(1); true }
             alt && !ctrl && !shift && ev.key == Key.DirectionLeft -> { goToRelative(-1); true }
-            ctrl && !alt && ev.key == Key.N -> { goToRelative(1); true }
-            ctrl && !alt && ev.key == Key.P -> { goToRelative(-1); true }
-            // Ctrl+X still cuts when text is selected in the message field.
-            ctrl && !alt && ev.key == Key.X && input.selection.collapsed -> { goToNextNetwork(); true }
             ctrl && ev.key == Key.PageDown -> { goToRelative(1); true }
             ctrl && ev.key == Key.PageUp -> { goToRelative(-1); true }
             ctrl && ev.key == Key.Tab -> { goToRelative(if (shift) -1 else 1); true }
             alt && shift && ev.key == Key.DirectionDown -> { goToUnread(true); true }
             alt && shift && ev.key == Key.DirectionUp -> { goToUnread(false); true }
-            ctrl && ev.key == Key.G -> { showSwitcher = true; true }
-            ctrl && alt && ev.key == Key.S -> { viewModel?.speakUnreadSummary(); true }
-            ctrl && ev.key == Key.J -> { jumpToFirstUnread(); true }
-            ctrl && ev.key == Key.MoveEnd -> { scope.launch { runCatching { listState.scrollToItemMotion(reduceMotion, 0) } }; true }
             !ctrl && !alt && (ev.key == Key.PageUp || ev.key == Key.PageDown) -> {
                 // The list is newest-first, so older messages are a positive scroll.
                 val page = listState.layoutInfo.viewportSize.height * 0.9f
@@ -3896,7 +3914,7 @@ fun ChatScreen(
                             // Reviewing messages without leaving the field: Ctrl+1 to Ctrl+0 the
                             // newest ten, Alt+Up and Down step back and forth, Alt+End the newest,
                             // Ctrl+Space stops speech.
-                            if (ev.isCtrlPressed && !ev.isAltPressed) {
+                            if (state.settings.reviewNumberModifier.matches(ev.isCtrlPressed, ev.isAltPressed, ev.isShiftPressed)) {
                                 val n = when (ev.key) {
                                     Key.One -> 1; Key.Two -> 2; Key.Three -> 3; Key.Four -> 4; Key.Five -> 5
                                     Key.Six -> 6; Key.Seven -> 7; Key.Eight -> 8; Key.Nine -> 9; Key.Zero -> 10
@@ -3952,10 +3970,6 @@ fun ChatScreen(
                                     ev.key == Key.DirectionDown -> { reviewNext(); return@onPreviewKeyEvent true }
                                     ev.key == Key.MoveEnd -> { reviewLast(1); return@onPreviewKeyEvent true }
                                 }
-                            }
-                            if (ev.isCtrlPressed && ev.key == Key.Spacebar) {
-                                viewModel?.stopSpeaking()
-                                return@onPreviewKeyEvent true
                             }
                             when (ev.key) {
                                 Key.Enter, Key.NumPadEnter -> {

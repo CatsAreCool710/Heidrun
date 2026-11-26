@@ -187,6 +187,9 @@ enum class VibrateIntensity { LOW, MEDIUM, HIGH }
 /** Whether a message read aloud starts with the nick or with the message. */
 enum class SpeechOrder { NICK_FIRST, MESSAGE_FIRST }
 
+/** How emoji are read: as the screen reader reads them, as short names, or left out. */
+enum class SpeechSymbols { SCREEN_READER, NAMES, DROP }
+
 /**
  * The audio channel the app's sounds play on, which decides their volume control and whether
  * vibrate, silent and Do Not Disturb quiet them: notification sounds are silenced by all three;
@@ -300,6 +303,8 @@ data class UiSettings(
     val speechBusySummary: Boolean = false,
     /** While the app is open, read mentions and private messages from conversations not on screen. */
     val announceOtherConversations: Boolean = false,
+    /** How emoji in messages are read and brailled. */
+    val speechSymbols: SpeechSymbols = SpeechSymbols.SCREEN_READER,
     /** Shorter lines for braille and speech: no time, no list position, no user@host on joins. */
     val speechBrief: Boolean = false,
     /** When someone starts typing in a private conversation; conversations can choose their own. */

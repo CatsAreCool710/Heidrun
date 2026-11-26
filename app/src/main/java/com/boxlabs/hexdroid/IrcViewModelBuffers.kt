@@ -1461,7 +1461,7 @@ internal fun IrcViewModel.speechFor(
     // Brief wording leaves the user@host out of joins, parts and quits: "alice has joined #rust".
     val plain = stripIrcFormatting(text).let { t ->
         if (s.speechBrief && from == null) t.replace(BRIEF_USERHOST, "") else t
-    }
+    }.let { speakableSymbols(it, s.speechSymbols) }
     return encPrefix + spokenLine(
         from = from,
         text = plain,

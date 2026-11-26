@@ -81,4 +81,16 @@ class ScreenReaderSpeechTest {
         assertEquals(false, readsAloud(off, from = "alice", isFromMe = false, isConnAlert = false))
         assertEquals(true, readsAloud(on, from = "alice", isFromMe = false, isConnAlert = false))
     }
+
+    @Test
+    fun emojiBecomeShortNamesOrAreLeftOut() {
+        val joy = "\uD83D\uDE02"
+        assertEquals("ha face with tears of joy", speakableSymbols("ha $joy", SpeechSymbols.NAMES))
+        assertEquals("ha 3 face with tears of joy", speakableSymbols("ha $joy$joy$joy", SpeechSymbols.NAMES))
+        assertEquals("ha", speakableSymbols("ha $joy$joy", SpeechSymbols.DROP))
+        // A thumbs up with a skin tone is still just a thumbs up.
+        assertEquals("ok thumbs up sign", speakableSymbols("ok \uD83D\uDC4D\uD83C\uDFFD", SpeechSymbols.NAMES))
+        assertEquals("ha $joy", speakableSymbols("ha $joy", SpeechSymbols.SCREEN_READER))
+        assertEquals("plain text, unchanged", speakableSymbols("plain text, unchanged", SpeechSymbols.DROP))
+    }
 }

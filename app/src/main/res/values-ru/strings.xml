@@ -128,6 +128,11 @@
     <string name="setting_typing_alert_desc">Когда кто-то начинает писать вам в личном разговоре, пока Heydrun открыт. Это отправляют лишь некоторые серверы и приложения. Каждый разговор, и каналы тоже, может выбрать своё в настройках.</string>
     <string name="setting_speech_brief">Краткие формулировки</string>
     <string name="setting_speech_brief_desc">Короче для брайлевских дисплеев и речи: без времени, без «37 из 400» и без user@host во входах и выходах. На экране они остаются.</string>
+    <string name="setting_speech_symbols">Эмодзи в сообщениях</string>
+    <string name="setting_speech_symbols_desc">Как эмодзи читаются и показываются на брайлевском дисплее. Короткие имена на английском, повторы считаются, например «3 face with tears of joy».</string>
+    <string name="speech_symbols_screen_reader">Как читает программа чтения с экрана</string>
+    <string name="speech_symbols_names">Короткие имена</string>
+    <string name="speech_symbols_drop">Пропускать</string>
     <string name="typing_alert_sound">Звук</string>
     <string name="typing_alert_speak">Говорить, кто печатает</string>
     <string name="typing_alert_both">Оба</string>

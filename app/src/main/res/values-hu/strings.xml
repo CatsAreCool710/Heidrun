@@ -128,6 +128,11 @@
     <string name="setting_typing_alert_desc">Amikor valaki privát beszélgetésben írni kezd neked, amíg a Heydrun nyitva van. Csak néhány szerver és alkalmazás küldi ezt. Minden beszélgetés, a csatornák is, a saját beállításaiban választhat.</string>
     <string name="setting_speech_brief">Tömör megfogalmazás</string>
     <string name="setting_speech_brief_desc">Rövidebb üzenetek Braille-kijelzőhöz és beszédhez: idő, „37 / 400” és user@host nélkül a belépéseknél, kilépéseknél. A képernyő továbbra is mutatja őket.</string>
+    <string name="setting_speech_symbols">Emojik az üzenetekben</string>
+    <string name="setting_speech_symbols_desc">Hogyan olvassa és jeleníti meg az emojikat a Braille-kijelző. A rövid nevek angolul vannak, az ismétlődőket megszámolja, pl. „3 face with tears of joy”.</string>
+    <string name="speech_symbols_screen_reader">Ahogy a képernyőolvasó olvassa</string>
+    <string name="speech_symbols_names">Rövid nevek</string>
+    <string name="speech_symbols_drop">Kihagyás</string>
     <string name="typing_alert_sound">Hang lejátszása</string>
     <string name="typing_alert_speak">Bemondja, ki gépel</string>
     <string name="typing_alert_both">Mindkettő</string>

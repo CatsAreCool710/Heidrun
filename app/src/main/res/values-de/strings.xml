@@ -128,6 +128,11 @@
     <string name="setting_typing_alert_desc">Wenn jemand in einer privaten Unterhaltung an dich zu tippen beginnt, solange Heydrun offen ist. Nur manche Server und Apps senden das. Jede Unterhaltung, auch Kanäle, kann in ihren Einstellungen eigenes wählen.</string>
     <string name="setting_speech_brief">Kurze Formulierung</string>
     <string name="setting_speech_brief_desc">Kürzere Nachrichten für Braillezeilen und Sprache: keine Uhrzeit, kein „37 von 400“ und kein user@host bei Beitritten, Austritten und Quits. Der Bildschirm zeigt sie weiterhin.</string>
+    <string name="setting_speech_symbols">Emoji in Nachrichten</string>
+    <string name="setting_speech_symbols_desc">Wie Emoji gelesen und auf der Braillezeile gezeigt werden. Kurznamen sind englisch, mehrere gleiche werden gezählt, etwa „3 face with tears of joy“.</string>
+    <string name="speech_symbols_screen_reader">Wie der Screenreader sie liest</string>
+    <string name="speech_symbols_names">Kurznamen</string>
+    <string name="speech_symbols_drop">Weglassen</string>
     <string name="typing_alert_sound">Ton abspielen</string>
     <string name="typing_alert_speak">Sagen, wer tippt</string>
     <string name="typing_alert_both">Beides</string>

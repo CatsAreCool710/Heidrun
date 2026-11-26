@@ -128,6 +128,11 @@
     <string name="setting_typing_alert_desc">Heydrun이 열려 있을 때 개인 대화에서 누군가 입력을 시작하면 알립니다. 일부 서버와 앱만 이를 보냅니다. 각 대화(채널 포함)는 설정에서 따로 고를 수 있습니다.</string>
     <string name="setting_speech_brief">간결한 표현</string>
     <string name="setting_speech_brief_desc">점자 디스플레이와 음성을 위해 메시지를 짧게 합니다. 시간, \"400개 중 37\", 입장·퇴장·종료의 user@host를 뺍니다. 화면에는 계속 보입니다.</string>
+    <string name="setting_speech_symbols">메시지의 이모지</string>
+    <string name="setting_speech_symbols_desc">이모지를 읽고 점자 디스플레이에 보여 주는 방식입니다. 짧은 이름은 영어이며 같은 것이 여러 개면 \"3 face with tears of joy\"처럼 셉니다.</string>
+    <string name="speech_symbols_screen_reader">스크린 리더가 읽는 대로</string>
+    <string name="speech_symbols_names">짧은 이름</string>
+    <string name="speech_symbols_drop">생략</string>
     <string name="typing_alert_sound">소리 재생</string>
     <string name="typing_alert_speak">누가 입력 중인지 말하기</string>
     <string name="typing_alert_both">둘 다</string>

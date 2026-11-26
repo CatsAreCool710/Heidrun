@@ -339,6 +339,8 @@ class SettingsRepository(private val ctx: Context) {
                 speechBusySummary = o.optBoolean("speechBusySummary", false),
                 announceOtherConversations = o.optBoolean("announceOtherConversations", false),
                 speechBrief = o.optBoolean("speechBrief", false),
+                speechSymbols = runCatching { com.boxlabs.hexdroid.SpeechSymbols.valueOf(o.optString("speechSymbols", "SCREEN_READER")) }
+                    .getOrDefault(com.boxlabs.hexdroid.SpeechSymbols.SCREEN_READER),
                 typingAlert = runCatching { com.boxlabs.hexdroid.TypingAlert.valueOf(o.optString("typingAlert", "OFF")) }
                     .getOrDefault(com.boxlabs.hexdroid.TypingAlert.OFF),
                 speechEngine = runCatching {
@@ -521,6 +523,7 @@ class SettingsRepository(private val ctx: Context) {
         o.put("speechBusySummary", s.speechBusySummary)
         o.put("announceOtherConversations", s.announceOtherConversations)
         o.put("speechBrief", s.speechBrief)
+        o.put("speechSymbols", s.speechSymbols.name)
         o.put("typingAlert", s.typingAlert.name)
         o.put("speechTemplate", s.speechTemplate)
         o.put("speechStripBrackets", s.speechStripBrackets)

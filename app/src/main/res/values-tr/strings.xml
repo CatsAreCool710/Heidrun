@@ -128,6 +128,11 @@
     <string name="setting_typing_alert_desc">Heydrun açıkken biri özel sohbette size yazmaya başladığında. Bunu yalnızca bazı sunucular ve uygulamalar gönderir. Her sohbet, kanallar da, ayarlarında kendininkini seçebilir.</string>
     <string name="setting_speech_brief">Kısa ifade</string>
     <string name="setting_speech_brief_desc">Braille ekranlar ve konuşma için daha kısa: saat yok, \"400\'de 37\" yok, katılma/ayrılma/çıkışlarda user@host yok. Ekran yine gösterir.</string>
+    <string name="setting_speech_symbols">Mesajlardaki emojiler</string>
+    <string name="setting_speech_symbols_desc">Emojilerin nasıl okunacağı ve Braille ekranda nasıl gösterileceği. Kısa adlar İngilizcedir; aynı olanlar \"3 face with tears of joy\" gibi sayılır.</string>
+    <string name="speech_symbols_screen_reader">Ekran okuyucunun okuduğu gibi</string>
+    <string name="speech_symbols_names">Kısa adlar</string>
+    <string name="speech_symbols_drop">Atla</string>
     <string name="typing_alert_sound">Ses çal</string>
     <string name="typing_alert_speak">Kimin yazdığını söyle</string>
     <string name="typing_alert_both">İkisi de</string>

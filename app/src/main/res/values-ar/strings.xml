@@ -128,6 +128,11 @@
     <string name="setting_typing_alert_desc">عندما يبدأ أحدهم الكتابة إليك في محادثة خاصة، أثناء فتح Heydrun. ترسل ذلك بعض الخوادم والتطبيقات فقط. يمكن لكل محادثة، والقنوات أيضًا، اختيار ما يخصها في إعداداتها.</string>
     <string name="setting_speech_brief">صياغة موجزة</string>
     <string name="setting_speech_brief_desc">رسائل أقصر لأسطر برايل والكلام: بلا وقت، وبلا «37 من 400»، وبلا user@host في الانضمام والمغادرة والخروج. تبقى ظاهرة على الشاشة.</string>
+    <string name="setting_speech_symbols">الرموز التعبيرية في الرسائل</string>
+    <string name="setting_speech_symbols_desc">كيفية قراءة الرموز التعبيرية وعرضها على سطر برايل. الأسماء القصيرة بالإنجليزية، ويُعدّ المتكرر منها، مثل «3 face with tears of joy».</string>
+    <string name="speech_symbols_screen_reader">كما يقرؤها قارئ الشاشة</string>
+    <string name="speech_symbols_names">أسماء قصيرة</string>
+    <string name="speech_symbols_drop">حذفها</string>
     <string name="typing_alert_sound">تشغيل صوت</string>
     <string name="typing_alert_speak">قول من يكتب</string>
     <string name="typing_alert_both">كلاهما</string>

@@ -128,6 +128,11 @@
     <string name="setting_typing_alert_desc">Quand quelqu\'un commence à vous écrire en privé, Heydrun ouvert. Seuls certains serveurs et applis l\'envoient. Chaque conversation, salons compris, peut choisir le sien dans ses réglages.</string>
     <string name="setting_speech_brief">Formulation brève</string>
     <string name="setting_speech_brief_desc">Messages plus courts pour les plages braille et la parole : sans heure, sans « 37 sur 400 » et sans user@host dans les arrivées, départs et déconnexions. L\'écran les affiche toujours.</string>
+    <string name="setting_speech_symbols">Emoji dans les messages</string>
+    <string name="setting_speech_symbols_desc">Comment les emoji sont lus et affichés sur la plage braille. Les noms courts sont en anglais, et les répétitions comptées, comme « 3 face with tears of joy ».</string>
+    <string name="speech_symbols_screen_reader">Comme le lecteur d\'écran les lit</string>
+    <string name="speech_symbols_names">Noms courts</string>
+    <string name="speech_symbols_drop">Les omettre</string>
     <string name="typing_alert_sound">Jouer un son</string>
     <string name="typing_alert_speak">Dire qui écrit</string>
     <string name="typing_alert_both">Les deux</string>

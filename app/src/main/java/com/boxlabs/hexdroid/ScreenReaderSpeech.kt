@@ -35,6 +35,49 @@ private val SPEECH_PLACEHOLDER = Regex("""\{(time|nick|message)\}""")
  * lines always follow [order] and [timePlace]. [nickStyle] and [timeStyle] are the chat's
  * brackets, kept around the nick and time, or null to leave them out.
  */
+private fun isEmojiPart(cp: Int): Boolean =
+    cp in 0x1F000..0x1FAFF || cp in 0x2600..0x27BF || cp in 0x2B00..0x2BFF || cp in 0x2300..0x23FF
+
+/** Joiners, variation selectors, skin tones and keycap marks, which say nothing on their own. */
+private fun isEmojiModifier(cp: Int): Boolean =
+    cp == 0x200D || cp == 0xFE0F || cp == 0xFE0E || cp == 0x20E3 || cp in 0x1F3FB..0x1F3FF
+
+/**
+ * [text] with its emoji as short names ("face with tears of joy"), a run of the same one counted
+ * ("3 face with tears of joy"), or left out, for [SpeechSymbols.NAMES] and [SpeechSymbols.DROP].
+ * Screen readers' own emoji names are long and a braille display shows them in full.
+ */
+internal fun speakableSymbols(text: String, mode: SpeechSymbols): String {
+    if (mode == SpeechSymbols.SCREEN_READER) return text
+    val out = StringBuilder(text.length)
+    var lastName: String? = null
+    var repeat = 0
+    fun flush() {
+        val name = lastName ?: return
+        if (mode == SpeechSymbols.NAMES) out.append(' ').append(if (repeat > 1) "$repeat $name" else name).append(' ')
+        lastName = null
+        repeat = 0
+    }
+    var i = 0
+    var changed = false
+    while (i < text.length) {
+        val cp = text.codePointAt(i)
+        i += Character.charCount(cp)
+        when {
+            isEmojiModifier(cp) -> changed = true
+            isEmojiPart(cp) -> {
+                changed = true
+                val name = (Character.getName(cp) ?: "").lowercase()
+                if (name == lastName) repeat++ else { flush(); lastName = name; repeat = 1 }
+            }
+            else -> { flush(); out.appendCodePoint(cp) }
+        }
+    }
+    flush()
+    if (!changed) return text
+    return out.toString().replace(Regex(" {2,}"), " ").replace(Regex(" ([,.!?;:])"), "$1").trim()
+}
+
 internal fun spokenLine(
     from: String?,
     text: String,

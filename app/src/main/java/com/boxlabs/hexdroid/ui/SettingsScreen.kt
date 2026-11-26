@@ -2021,6 +2021,20 @@ fun SettingsScreen(
                         Text(stringResource(R.string.setting_speech_engine_desc), style = MaterialTheme.typography.bodySmall)
                     }
                 }
+                item(key = "speech_symbols") {
+                    Column(Modifier.fillMaxWidth()) {
+                        ChoicePicker(
+                            label = stringResource(R.string.setting_speech_symbols),
+                            choices = listOf(
+                                com.boxlabs.hexdroid.SpeechSymbols.SCREEN_READER to stringResource(R.string.speech_symbols_screen_reader),
+                                com.boxlabs.hexdroid.SpeechSymbols.NAMES to stringResource(R.string.speech_symbols_names),
+                                com.boxlabs.hexdroid.SpeechSymbols.DROP to stringResource(R.string.speech_symbols_drop),
+                            ),
+                            current = s.speechSymbols,
+                        ) { v -> onUpdate { copy(speechSymbols = v) } }
+                        Text(stringResource(R.string.setting_speech_symbols_desc), style = MaterialTheme.typography.bodySmall)
+                    }
+                }
                 item(key = "speech_brief") {
                     Column(Modifier.fillMaxWidth()) {
                         SettingToggle(stringResource(R.string.setting_speech_brief), s.speechBrief) {

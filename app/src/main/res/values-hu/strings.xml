@@ -209,6 +209,14 @@
     <string name="setting_connection_status">Kapcsolati állapotértesítések megjelenítése</string>
     <string name="setting_sound_highlight">Hang kiemeléskor</string>
     <string name="setting_vibrate_highlight">Rezgés kiemeléskor</string>
+    <string name="notif_play_mention">Említés hangjának lejátszása</string>
+    <string name="notif_play_pm">Privát üzenet hangjának lejátszása</string>
+    <string name="notif_play_mention_cd">Az említés értesítési hangjának lejátszása</string>
+    <string name="notif_play_pm_cd">A privát üzenet értesítési hangjának lejátszása</string>
+    <string name="setting_mention_in_view">Hang az említésekhez a megnyitott beszélgetésben</string>
+    <string name="setting_mention_in_view_desc">A nézett beszélgetésben az említés vagy privát üzenet nem ad értesítést. Ez helyette lejátssza a hangját, és rezeg az Említéskor rezgés beállítással, kikapcsolt alkalmazáshangok mellett is.</string>
+    <string name="setting_notify_while_open">Értesítés, amíg a Heydrun nyitva van</string>
+    <string name="setting_notify_while_open_desc">A más beszélgetések említései és privát üzenetei értesítést adnak akkor is, ha a Heydrun nyitva van. Kikapcsolva csak a hangjuk szól, amíg el nem hagyod az alkalmazást.</string>
     <string name="setting_app_sounds">Hangok lejátszása az alkalmazásban</string>
     <string name="setting_app_sounds_desc">Rövid hangok arra, amiről az értesítések hallgatnak, amíg a Heydrun nyitva van: a megjelenített beszélgetés üzenetei, a saját üzeneteid, valamint a csatlakozás és bontás.</string>
     <string name="setting_app_haptics">Rezgés az alkalmazásban</string>

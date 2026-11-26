@@ -1335,6 +1335,13 @@ internal fun IrcViewModel.append(
             announceForScreenReader(speechFor(from, text, isAction, ts, encryption), bufferKey)
         }
     }
+    // Whether a notification with a sound will be posted for this line, so nothing else sounds too.
+    val notifyNow = mayNotify && !isActivelyVisible && !quiet && st.settings.notificationsEnabled &&
+        (st.settings.notifyWhileOpen || !AppVisibility.isForeground) &&
+        !senderNotifyIgnored && !isBufferMuted(bufferKey)
+    val notificationWillSound = notifyNow && !isError &&
+        ((isPrivate && st.settings.notifyOnPrivateMessages) ||
+            (!isPrivate && effectiveHighlight && st.settings.notifyOnHighlights && st.settings.playSoundOnHighlight))
     // Mentions and private messages from conversations not on screen, read while the app is open,
     // with their sound, when asked for; a conversation set not to read aloud stays quiet.
     if (readSettings.announceOtherConversations && !isActivelyVisible && AppVisibility.isForeground &&
@@ -1347,7 +1354,7 @@ internal fun IrcViewModel.append(
             if (isPrivate) appContext.getString(R.string.announce_private, from, line)
             else appContext.getString(R.string.announce_mention, from, where, line)
         )
-        appSoundForOther(if (isPrivate) AppSound.PRIVATE else AppSound.MENTION)
+        if (!notificationWillSound) appSoundForOther(if (isPrivate) AppSound.PRIVATE else AppSound.MENTION)
     }
     // A frame round the screen for a mention or private message, in any conversation.
     if (readSettings.flashOnMention && AppVisibility.isForeground && !isHistory && !staleLive &&
@@ -1364,9 +1371,10 @@ internal fun IrcViewModel.append(
                 isPrivate -> AppSound.OWN_PRIVATE
                 else -> AppSound.OWN_MESSAGE
             })
-            effectiveHighlight -> playAppSound(AppSound.MENTION)
+            // No notification here, so a mention or private message still sounds, as set.
+            effectiveHighlight -> if (st.settings.mentionSoundInView && !isBufferMuted(bufferKey)) playAlertSound(AppSound.MENTION) else playAppSound(AppSound.MENTION)
             isAction -> playAppSound(AppSound.ACTION)
-            isPrivate -> playAppSound(AppSound.PRIVATE)
+            isPrivate -> if (st.settings.mentionSoundInView && !isBufferMuted(bufferKey)) playAlertSound(AppSound.PRIVATE) else playAppSound(AppSound.PRIVATE)
             else -> playAppSound(AppSound.MESSAGE)
         }
     }
@@ -1374,7 +1382,16 @@ internal fun IrcViewModel.append(
         splitKey(bufferKey).let { (n, b) -> isChannelOnNet(n, b) }) {
         recordMention(bufferKey, from, text, ts, msgId, seen = isActivelyVisible || isHistory)
     }
-    if (mayNotify && !isActivelyVisible && !quiet && st.settings.notificationsEnabled) {
+    // Notify while open off: no notification while the app is open, just the sound.
+    if (mayNotify && !isActivelyVisible && !quiet && st.settings.notificationsEnabled &&
+        AppVisibility.isForeground && !st.settings.notifyWhileOpen && !senderNotifyIgnored &&
+        !isBufferMuted(bufferKey) && !isHistory && from != null && !isFromMe &&
+        ((isPrivate && st.settings.notifyOnPrivateMessages) || (effectiveHighlight && st.settings.notifyOnHighlights))
+    ) {
+        playAlertSound(if (isPrivate) AppSound.PRIVATE else AppSound.MENTION)
+    }
+    if (mayNotify && !isActivelyVisible && !quiet && st.settings.notificationsEnabled &&
+        (st.settings.notifyWhileOpen || !AppVisibility.isForeground)) {
         val (netId, bufferName) = splitKey(bufferKey)
         val cleanText = stripIrcFormatting(text)
         val preview = when {

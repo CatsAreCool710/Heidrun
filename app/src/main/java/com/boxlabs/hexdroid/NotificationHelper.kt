@@ -188,6 +188,23 @@ class NotificationHelper(private val ctx: Context) {
             runCatching(block).getOrNull()
     }
 
+    /**
+     * Plays the sound the mention ([pm] false) or private message notifications make now, as
+     * the user may have changed it in Android's settings for the category, for Settings' Play.
+     */
+    fun previewChannelSound(pm: Boolean) {
+        ensureChannels()
+        val fallback = rawSoundUri(if (pm) R.raw.snd_private else R.raw.snd_mention)
+        val (uri, attrs) = if (Build.VERSION.SDK_INT >= 26) {
+            val nm = ctx.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
+            val ch = nm?.getNotificationChannel(if (pm) CH_PM else CH_HIGHLIGHT_SOUND)
+            (ch?.sound ?: fallback) to (ch?.audioAttributes ?: messageSoundAttributes())
+        } else fallback to messageSoundAttributes()
+        runCatching {
+            android.media.RingtoneManager.getRingtone(ctx, uri)?.apply { audioAttributes = attrs }?.play()
+        }
+    }
+
     /** One of Heydrun's sounds in res/raw, as a channel sound. */
     private fun rawSoundUri(res: Int): android.net.Uri =
         android.net.Uri.parse("android.resource://${ctx.packageName}/$res")

@@ -49,6 +49,23 @@ internal fun IrcViewModel.playAppSound(sound: AppSound) {
  */
 internal fun IrcViewModel.appSoundForOther(sound: AppSound) = playAppSound(sound)
 
+/**
+ * Plays a mention or private message's sound where no notification will: in the conversation on
+ * screen, or elsewhere with Notify while open off. Plays even with in-app sounds off, unless they're
+ * on and this one is switched off; vibrates as in-app vibration, or Vibrate on highlight, say.
+ */
+internal fun IrcViewModel.playAlertSound(sound: AppSound) {
+    val s = _state.value.settings
+    if (!AppVisibility.isForeground) return
+    if (!(s.appSoundsEnabled && sound.toggle in s.appSoundsOff)) {
+        val player = appSoundsFor(s.appSoundStream)
+        player.applyCustom(s.appSoundCustom)
+        player.play(sound, s.appSoundVolume)
+    }
+    val haptic = if (s.appHapticsEnabled) sound.toggle !in s.appHapticsOff else s.vibrateOnHighlight
+    if (haptic) appHaptics.play(sound, s.appHapticType, s.appHapticStrength, s.appHapticWhenSilent)
+}
+
 /** "Unread: 3 conversations, 1 with mentions", for Ctrl+Alt+S. */
 fun IrcViewModel.speakUnreadSummary() {
     val bufs = _state.value.buffers

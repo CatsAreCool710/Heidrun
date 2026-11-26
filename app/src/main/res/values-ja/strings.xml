@@ -209,6 +209,14 @@
     <string name="setting_connection_status">接続状態通知を表示</string>
     <string name="setting_sound_highlight">ハイライト時に音</string>
     <string name="setting_vibrate_highlight">ハイライト時に振動</string>
+    <string name="notif_play_mention">メンションの音を再生</string>
+    <string name="notif_play_pm">プライベートメッセージの音を再生</string>
+    <string name="notif_play_mention_cd">メンション通知の音を再生</string>
+    <string name="notif_play_pm_cd">プライベートメッセージ通知の音を再生</string>
+    <string name="setting_mention_in_view">開いている会話でのメンションの音</string>
+    <string name="setting_mention_in_view_desc">表示中の会話でのメンションやプライベートメッセージは通知されません。代わりにその音を鳴らし、「メンションで振動」がオンなら振動します。アプリ内サウンドがオフでも鳴ります。</string>
+    <string name="setting_notify_while_open">Heydrun を開いている間も通知</string>
+    <string name="setting_notify_while_open_desc">他の会話のメンションやプライベートメッセージは、Heydrun を開いている間も通知されます。オフにすると、アプリを離れるまでは音だけが鳴ります。</string>
     <string name="setting_app_sounds">アプリ内でサウンドを再生</string>
     <string name="setting_app_sounds_desc">Heydrun を開いている間、通知では鳴らないものに短いサウンドを鳴らします: 表示中の会話のメッセージ、自分のメッセージ、接続と切断。</string>
     <string name="setting_app_haptics">アプリ内でバイブレーション</string>

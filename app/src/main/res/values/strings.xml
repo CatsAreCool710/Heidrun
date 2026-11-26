@@ -209,6 +209,14 @@
     <string name="setting_connection_status">Show connection status notification</string>
     <string name="setting_sound_highlight">Sound on highlight</string>
     <string name="setting_vibrate_highlight">Vibrate on highlight</string>
+    <string name="notif_play_mention">Play mention sound</string>
+    <string name="notif_play_pm">Play private message sound</string>
+    <string name="notif_play_mention_cd">Play the mention notification sound</string>
+    <string name="notif_play_pm_cd">Play the private message notification sound</string>
+    <string name="setting_mention_in_view">Sound for mentions in the open conversation</string>
+    <string name="setting_mention_in_view_desc">A mention or private message in the conversation you\'re looking at shows no notification. This plays its sound instead, and vibrates with Vibrate on highlight, even with in-app sounds off.</string>
+    <string name="setting_notify_while_open">Notify while Heydrun is open</string>
+    <string name="setting_notify_while_open_desc">Mentions and private messages in other conversations show a notification even while Heydrun is open. When off, they only play their sound until you leave the app.</string>
     <string name="setting_app_sounds">Play sounds in the app</string>
     <string name="setting_app_sounds_desc">Short sounds for what notifications stay quiet about while Heydrun is open: messages in the conversation on screen, your own messages, and connecting and disconnecting.</string>
     <string name="setting_app_haptics">Vibrate in the app</string>

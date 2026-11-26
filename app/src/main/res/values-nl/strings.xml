@@ -209,6 +209,14 @@
     <string name="setting_connection_status">Verbindingsstatus tonen</string>
     <string name="setting_sound_highlight">Geluid bij markering</string>
     <string name="setting_vibrate_highlight">Trillen bij markering</string>
+    <string name="notif_play_mention">Vermeldingsgeluid afspelen</string>
+    <string name="notif_play_pm">Geluid privébericht afspelen</string>
+    <string name="notif_play_mention_cd">Meldingsgeluid voor vermeldingen afspelen</string>
+    <string name="notif_play_pm_cd">Meldingsgeluid voor privéberichten afspelen</string>
+    <string name="setting_mention_in_view">Geluid voor vermeldingen in het open gesprek</string>
+    <string name="setting_mention_in_view_desc">Een vermelding of privébericht in het gesprek dat je bekijkt geeft geen melding. Dit speelt in plaats daarvan het geluid, en trilt met Trillen bij vermelding, ook als app-geluiden uit staan.</string>
+    <string name="setting_notify_while_open">Meldingen terwijl Heydrun open is</string>
+    <string name="setting_notify_while_open_desc">Vermeldingen en privéberichten in andere gesprekken geven een melding, ook als Heydrun open is. Uit: alleen hun geluid, tot je de app verlaat.</string>
     <string name="setting_app_sounds">Geluiden afspelen in de app</string>
     <string name="setting_app_sounds_desc">Korte geluiden voor wat meldingen stil laten terwijl Heydrun open is: berichten in het gesprek op het scherm, je eigen berichten en verbinden en verbreken.</string>
     <string name="setting_app_haptics">Trillen in de app</string>

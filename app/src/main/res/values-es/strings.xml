@@ -209,6 +209,14 @@
     <string name="setting_connection_status">Mostrar notificación de estado de conexión</string>
     <string name="setting_sound_highlight">Sonido al resaltar</string>
     <string name="setting_vibrate_highlight">Vibrar al resaltar</string>
+    <string name="notif_play_mention">Reproducir sonido de mención</string>
+    <string name="notif_play_pm">Reproducir sonido de mensaje privado</string>
+    <string name="notif_play_mention_cd">Reproducir el sonido de notificación de menciones</string>
+    <string name="notif_play_pm_cd">Reproducir el sonido de notificación de mensajes privados</string>
+    <string name="setting_mention_in_view">Sonido para menciones en la conversación abierta</string>
+    <string name="setting_mention_in_view_desc">Una mención o mensaje privado en la conversación que estás viendo no muestra notificación. Esto reproduce su sonido en su lugar, y vibra con Vibrar al mencionar, aunque los sonidos de la app estén desactivados.</string>
+    <string name="setting_notify_while_open">Notificar con Heydrun abierto</string>
+    <string name="setting_notify_while_open_desc">Las menciones y mensajes privados de otras conversaciones muestran notificación aun con Heydrun abierto. Si está desactivado, solo suenan hasta que salgas de la app.</string>
     <string name="setting_app_sounds">Reproducir sonidos en la app</string>
     <string name="setting_app_sounds_desc">Sonidos breves para lo que las notificaciones no avisan con Heydrun abierto: mensajes en la conversación en pantalla, tus propios mensajes y las conexiones y desconexiones.</string>
     <string name="setting_app_haptics">Vibrar en la app</string>

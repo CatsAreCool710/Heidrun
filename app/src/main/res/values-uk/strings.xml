@@ -209,6 +209,14 @@
     <string name="setting_connection_status">Показувати сповіщення про стан з\'єднання</string>
     <string name="setting_sound_highlight">Звук при виділенні</string>
     <string name="setting_vibrate_highlight">Вібрація при виділенні</string>
+    <string name="notif_play_mention">Звук згадки</string>
+    <string name="notif_play_pm">Звук особистого повідомлення</string>
+    <string name="notif_play_mention_cd">Відтворити звук сповіщення про згадку</string>
+    <string name="notif_play_pm_cd">Відтворити звук сповіщення про особисте повідомлення</string>
+    <string name="setting_mention_in_view">Звук згадок у відкритій розмові</string>
+    <string name="setting_mention_in_view_desc">Згадка чи особисте повідомлення у відкритій розмові не показує сповіщення. Натомість грає його звук, з вібрацією при ввімкненій «Вібрації при згадці», навіть якщо звуки застосунку вимкнено.</string>
+    <string name="setting_notify_while_open">Сповіщати, поки Heydrun відкритий</string>
+    <string name="setting_notify_while_open_desc">Згадки й особисті повідомлення в інших розмовах показують сповіщення, навіть поки Heydrun відкритий. Якщо вимкнено, до виходу із застосунку лише звучить їхній звук.</string>
     <string name="setting_app_sounds">Звуки в застосунку</string>
     <string name="setting_app_sounds_desc">Короткі звуки для того, про що мовчать сповіщення, поки Heydrun відкритий: повідомлення у відкритій розмові, ваші повідомлення, підключення та відключення.</string>
     <string name="setting_app_haptics">Вібрація в застосунку</string>

@@ -209,6 +209,14 @@
     <string name="setting_connection_status">显示连接状态通知</string>
     <string name="setting_sound_highlight">高亮时播放声音</string>
     <string name="setting_vibrate_highlight">高亮时振动</string>
+    <string name="notif_play_mention">播放提及提示音</string>
+    <string name="notif_play_pm">播放私信提示音</string>
+    <string name="notif_play_mention_cd">播放提及通知的提示音</string>
+    <string name="notif_play_pm_cd">播放私信通知的提示音</string>
+    <string name="setting_mention_in_view">打开的对话中提及的提示音</string>
+    <string name="setting_mention_in_view_desc">你正在查看的对话中的提及或私信不会显示通知。此选项改为播放其提示音，开启“提及时振动”时还会振动，即使应用内声音已关闭。</string>
+    <string name="setting_notify_while_open">Heydrun 打开时也通知</string>
+    <string name="setting_notify_while_open_desc">其他对话中的提及和私信即使在 Heydrun 打开时也会显示通知。关闭后，在你离开应用前只播放提示音。</string>
     <string name="setting_app_sounds">在应用内播放声音</string>
     <string name="setting_app_sounds_desc">Heydrun 打开时，为通知不会提醒的事情播放简短的声音：屏幕上对话中的消息、你自己的消息，以及连接和断开。</string>
     <string name="setting_app_haptics">在应用内振动</string>

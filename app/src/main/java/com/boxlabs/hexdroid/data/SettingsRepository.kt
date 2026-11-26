@@ -401,6 +401,8 @@ class SettingsRepository(private val ctx: Context) {
                 appSoundsOff = o.optJSONArray("appSoundsOff")?.let { a ->
                     (0 until a.length()).mapNotNull { a.optString(it).takeIf { s -> s.isNotBlank() } }.toSet()
                 } ?: emptySet(),
+                mentionSoundInView = o.optBoolean("mentionSoundInView", true),
+                notifyWhileOpen = o.optBoolean("notifyWhileOpen", true),
                 appHapticsOff = o.optJSONArray("appHapticsOff")?.let { a ->
                     (0 until a.length()).mapNotNull { a.optString(it).takeIf { s -> s.isNotBlank() } }.toSet()
                 } ?: emptySet(),
@@ -575,6 +577,8 @@ class SettingsRepository(private val ctx: Context) {
         o.put("appSoundsEnabled", s.appSoundsEnabled)
         o.put("appSoundsOff", JSONArray(s.appSoundsOff.sorted()))
         o.put("appHapticsOff", JSONArray(s.appHapticsOff.sorted()))
+        o.put("mentionSoundInView", s.mentionSoundInView)
+        o.put("notifyWhileOpen", s.notifyWhileOpen)
         o.put("appSoundCustom", JSONObject(s.appSoundCustom))
         o.put("appSoundVolume", s.appSoundVolume.toDouble())
         o.put("appSoundStream", s.appSoundStream.name)

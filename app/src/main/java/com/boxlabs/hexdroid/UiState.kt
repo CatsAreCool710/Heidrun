@@ -394,6 +394,13 @@ data class UiSettings(
     val appSoundsEnabled: Boolean = false,
     /** [AppSound.toggle]s turned off. Kept as the ones off, so a new sound starts on. */
     val appSoundsOff: Set<String> = emptySet(),
+    /**
+     * A mention or private message in the conversation on screen, which posts no notification,
+     * still plays its sound (and vibration, with Vibrate on highlight), even with in-app sounds off.
+     */
+    val mentionSoundInView: Boolean = true,
+    /** Post notifications for other conversations while Heydrun is open; when off, only their sound plays. */
+    val notifyWhileOpen: Boolean = true,
     /** Events whose vibration is off, by the same names as [appSoundsOff]; separate, so one can vibrate without a sound. */
     val appHapticsOff: Set<String> = emptySet(),
     /** Sounds the user picked in place of Heydrun's, by [AppSound.toggle], as content URIs. */

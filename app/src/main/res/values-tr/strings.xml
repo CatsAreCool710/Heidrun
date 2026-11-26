@@ -209,6 +209,14 @@
     <string name="setting_connection_status">Bağlantı durumu bildirimini göster</string>
     <string name="setting_sound_highlight">Vurgu sesi</string>
     <string name="setting_vibrate_highlight">Vurgu titreşimi</string>
+    <string name="notif_play_mention">Bahsetme sesini çal</string>
+    <string name="notif_play_pm">Özel mesaj sesini çal</string>
+    <string name="notif_play_mention_cd">Bahsetme bildirim sesini çal</string>
+    <string name="notif_play_pm_cd">Özel mesaj bildirim sesini çal</string>
+    <string name="setting_mention_in_view">Açık sohbetteki bahsetmeler için ses</string>
+    <string name="setting_mention_in_view_desc">Baktığınız sohbetteki bahsetme veya özel mesaj bildirim göstermez. Bunun yerine sesini çalar, Bahsedilince titret açıksa titrer; uygulama sesleri kapalı olsa bile.</string>
+    <string name="setting_notify_while_open">Heydrun açıkken bildir</string>
+    <string name="setting_notify_while_open_desc">Diğer sohbetlerdeki bahsetmeler ve özel mesajlar Heydrun açıkken de bildirim gösterir. Kapalıyken, uygulamadan çıkana kadar yalnızca sesleri çalar.</string>
     <string name="setting_app_sounds">Uygulama içinde ses çal</string>
     <string name="setting_app_sounds_desc">Heydrun açıkken bildirimlerin ses çıkarmadığı şeyler için kısa sesler: ekrandaki sohbetteki mesajlar, kendi mesajlarınız ve bağlanma ile bağlantı kesilmesi.</string>
     <string name="setting_app_haptics">Uygulama içinde titreşim</string>

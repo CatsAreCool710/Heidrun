@@ -39,6 +39,7 @@ class NotificationReplyReceiver : BroadcastReceiver() {
             when (intent.action) {
                 NotificationHelper.ACTION_MARK_READ -> handleMarkRead(ctx, intent)
                 NotificationHelper.ACTION_MUTE_FOR -> handleMute(ctx, intent)
+                NotificationHelper.ACTION_DECLINE_DCC -> handleDeclineDcc(ctx, intent)
                 else -> handleReply(ctx, intent)
             }
         } catch (t: Throwable) {
@@ -53,6 +54,16 @@ class NotificationReplyReceiver : BroadcastReceiver() {
         val vm = (ctx.applicationContext as? HexDroidApp)?.ircViewModelOrNull
         if (vm != null) vm.markReadFromNotification(netId, buffer)
         else NotificationHelper(ctx).cancelBuffer(netId, buffer)
+    }
+
+    /** Rejects an incoming file offer from its notification, and clears the notification. */
+    private fun handleDeclineDcc(ctx: Context, intent: Intent) {
+        val notifId = intent.getIntExtra(NotificationHelper.EXTRA_NOTIF_ID, -1)
+        if (notifId >= 0) androidx.core.app.NotificationManagerCompat.from(ctx).cancel(notifId)
+        val netId = intent.getStringExtra(NotificationHelper.EXTRA_NETWORK_ID) ?: return
+        val from = intent.getStringExtra(NotificationHelper.EXTRA_DCC_FROM) ?: return
+        val filename = intent.getStringExtra(NotificationHelper.EXTRA_DCC_FILENAME) ?: return
+        (ctx.applicationContext as? HexDroidApp)?.ircViewModelOrNull?.declineDccFromNotification(netId, from, filename)
     }
 
     /** Silences the conversation for [NotificationHelper.MUTE_FOR_MS] and clears its notification. */

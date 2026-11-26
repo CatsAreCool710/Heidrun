@@ -121,6 +121,7 @@ class NotificationHelper(private val ctx: Context) {
         const val ACTION_OPEN_CONVERSATION = "com.boxlabs.hexdroid.OPEN_CONVERSATION"
         /** Accept the DCC file offer identified by [EXTRA_DCC_FROM] + [EXTRA_DCC_FILENAME]. */
         const val ACTION_ACCEPT_DCC       = "action_accept_dcc"
+        const val ACTION_DECLINE_DCC      = "com.boxlabs.hexdroid.DECLINE_DCC"
         const val EXTRA_DCC_FROM          = "extra_dcc_from"
         const val EXTRA_DCC_FILENAME      = "extra_dcc_filename"
 
@@ -353,6 +354,9 @@ class NotificationHelper(private val ctx: Context) {
             )
                 .addRemoteInput(remoteInput)
                 .setAllowGeneratedReplies(true)
+                // Lets the system, watches and car screens offer it as the conversation's reply.
+                .setSemanticAction(NotificationCompat.Action.SEMANTIC_ACTION_REPLY)
+                .setShowsUserInterface(false)
                 .build()
         }.getOrNull()
     }
@@ -820,6 +824,7 @@ class NotificationHelper(private val ctx: Context) {
             .setSmallIcon(android.R.drawable.stat_sys_download_done)
             .setContentTitle(ctx.getString(R.string.notif_dcc_file_done_title))
             .setContentText(ctx.getString(R.string.notif_dcc_file_done_text, filename, where))
+            .setCategory(NotificationCompat.CATEGORY_STATUS)
             .setAutoCancel(true)
         openTransfersPendingIntent(networkId)?.let { builder.setContentIntent(it) }
         NotificationManagerCompat.from(ctx).notify(nextNotifId(), builder.build())
@@ -844,9 +849,25 @@ class NotificationHelper(private val ctx: Context) {
             .setSmallIcon(android.R.drawable.stat_sys_download)
             .setContentTitle(ctx.getString(R.string.notif_dcc_incoming_file_title, from))
             .setContentText(filename)
+            .setCategory(NotificationCompat.CATEGORY_PROGRESS)
             .setAutoCancel(true)
         openTransfersPendingIntent(networkId)?.let { builder.setContentIntent(it) }
         if (acceptPi != null) builder.addAction(0, ctx.getString(R.string.transfers_accept), acceptPi)
+        // Reject without opening the app.
+        val declineIntent = Intent(ctx, NotificationReplyReceiver::class.java).apply {
+            action = ACTION_DECLINE_DCC
+            putExtra(EXTRA_NETWORK_ID, networkId)
+            putExtra(EXTRA_DCC_FROM, from)
+            putExtra(EXTRA_DCC_FILENAME, filename)
+            putExtra(EXTRA_NOTIF_ID, notifId)
+        }
+        safePi { PendingIntent.getBroadcast(ctx, nextPiRequestCode(), declineIntent, piFlags) }?.let {
+            builder.addAction(
+                NotificationCompat.Action.Builder(0, ctx.getString(R.string.transfers_reject), it)
+                    .setShowsUserInterface(false)
+                    .build()
+            )
+        }
         NotificationManagerCompat.from(ctx).notify(notifId, builder.build())
     }
 
@@ -862,6 +883,7 @@ class NotificationHelper(private val ctx: Context) {
             .setSmallIcon(android.R.drawable.stat_notify_chat)
             .setContentTitle(ctx.getString(R.string.notif_dcc_incoming_chat_title, from))
             .setContentText(ctx.getString(R.string.notif_dcc_incoming_chat_text))
+            .setCategory(NotificationCompat.CATEGORY_MESSAGE)
             .setAutoCancel(true)
         contentIntent?.let { builder.setContentIntent(it) }
         openTransfersPendingIntent(networkId)?.let { builder.addAction(0, ctx.getString(R.string.notif_open_transfers), it) }

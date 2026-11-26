@@ -3208,6 +3208,14 @@ fun startAddNetwork() {
         }
     }
 
+    /** Decline the pending offer of [filename] from [from] on [netId], from its notification. */
+    fun declineDccFromNotification(netId: String, from: String, filename: String) {
+        val offer = _state.value.dccOffers.firstOrNull { o ->
+            o.netId == netId && o.from.equals(from, ignoreCase = true) && o.filename == filename
+        } ?: return
+        rejectDcc(offer)
+    }
+
     fun rejectDcc(offer: DccOffer) {
         _state.value = _state.value.copy(dccOffers = _state.value.dccOffers.filterNot { it == offer })
         val netId = offer.netId.takeIf { it.isNotBlank() } ?: _state.value.activeNetworkId ?: return

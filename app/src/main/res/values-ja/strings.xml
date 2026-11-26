@@ -306,7 +306,7 @@
     <string name="networks_edit">編集</string>
     <string name="networks_add">ネットワーク追加</string>
     <string name="networks_empty_title">ネットワークがまだありません</string>
-    <string name="networks_empty_body">まずネットワークを追加してください。迷ったら AfterNET から始めるのがおすすめです。</string>
+    <string name="networks_empty_body">まずネットワークを追加してください。最初は Stormux がおすすめです。Heydrun のサポートチャンネル #heydrun があります。</string>
     <string name="networks_auto_connect">自動接続</string>
     <string name="network_edit_title">ネットワークを編集</string>
     <string name="network_add_title">ネットワークを追加</string>
@@ -891,9 +891,9 @@
     <string name="list_sort_label">並べ替え:</string>
     <string name="list_count">チャンネル: %2$d 件中 %1$d 件</string>
     <!-- AboutScreen -->
-    <string name="about_tagline">AndroidのIRCクライアント</string>
+    <string name="about_tagline">Android 向けのアクセシブルな IRC クライアント</string>
     <string name="about_support_title">ドキュメント &amp; サポート</string>
-    <string name="about_support_desc">ガイド、FAQ、問題の報告はウェブサイトをご覧ください。</string>
+    <string name="about_support_desc">Heydrun のガイドとヘルプはウェブサイトにあります。</string>
     <string name="about_credits_title">貢献者</string>
     <string name="about_credits_contribute">貢献しませんか？</string>
     <string name="about_doc_getting_started">はじめに</string>

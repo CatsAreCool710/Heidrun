@@ -306,7 +306,7 @@
     <string name="networks_edit">Змінити</string>
     <string name="networks_add">Додати мережу</string>
     <string name="networks_empty_title">Ще немає мереж</string>
-    <string name="networks_empty_body">Додайте мережу, щоб почати. Якщо не впевнені, AfterNET — гарний початок.</string>
+    <string name="networks_empty_body">Додайте мережу, щоб почати. Stormux — гарний вибір для початку: там є #heydrun, канал підтримки Heydrun.</string>
     <string name="networks_auto_connect">Автопідключення</string>
     <string name="network_edit_title">Змінити мережу</string>
     <string name="network_add_title">Додати мережу</string>
@@ -891,9 +891,9 @@
     <string name="list_sort_label">Сортування:</string>
     <string name="list_count">Канали: %1$d з %2$d</string>
     <!-- AboutScreen -->
-    <string name="about_tagline">Клієнт IRC для Android</string>
+    <string name="about_tagline">Доступний IRC-клієнт для Android</string>
     <string name="about_support_title">Документація &amp; підтримка</string>
-    <string name="about_support_desc">Відвідайте вебсайт, щоб знайти інструкції, відповіді на питання та повідомити про проблеми.</string>
+    <string name="about_support_desc">Інструкції та довідка Heydrun — на його сайті.</string>
     <string name="about_credits_title">Учасники</string>
     <string name="about_credits_contribute">Хочете допомогти проєкту?</string>
     <string name="about_doc_getting_started">Перші кроки</string>

@@ -310,7 +310,7 @@
     <string name="networks_edit">Edit</string>
     <string name="networks_add">Add network</string>
     <string name="networks_empty_title">No networks yet</string>
-    <string name="networks_empty_body">Add a network to get started. AfterNET is a good first stop if you are not sure.</string>
+    <string name="networks_empty_body">Add a network to get started. Stormux is a good first stop: Heydrun\'s support channel, #heydrun, is there.</string>
     <string name="networks_auto_connect">Auto-connect</string>
     <string name="network_edit_title">Edit network</string>
     <string name="network_add_title">Add network</string>
@@ -892,9 +892,9 @@
     <string name="list_sort_label">Sort:</string>
     <string name="list_count">Channels: %1$d of %2$d</string>
     <!-- AboutScreen -->
-    <string name="about_tagline">An IRC Client for Android</string>
+    <string name="about_tagline">An accessible IRC client for Android</string>
     <string name="about_support_title">Documentation &amp; Support</string>
-    <string name="about_support_desc">Visit the website for guides, FAQs, and to report issues.</string>
+    <string name="about_support_desc">Guides and help for Heydrun are on its website.</string>
     <string name="about_credits_title">Contribs</string>
     <string name="about_credits_contribute">Want to contribute?</string>
     <string name="about_doc_getting_started">Getting Started</string>

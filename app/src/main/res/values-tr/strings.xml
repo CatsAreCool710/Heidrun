@@ -306,7 +306,7 @@
     <string name="networks_edit">Düzenle</string>
     <string name="networks_add">Ağ ekle</string>
     <string name="networks_empty_title">Henüz ağ yok</string>
-    <string name="networks_empty_body">Başlamak için bir ağ ekleyin. Emin değilseniz AfterNET iyi bir başlangıçtır.</string>
+    <string name="networks_empty_body">Başlamak için bir ağ ekleyin. Stormux iyi bir başlangıçtır: Heydrun\'ın destek kanalı #heydrun oradadır.</string>
     <string name="networks_auto_connect">Otomatik bağlan</string>
     <string name="network_edit_title">Ağı düzenle</string>
     <string name="network_add_title">Ağ ekle</string>
@@ -891,9 +891,9 @@
     <string name="list_sort_label">Sırala:</string>
     <string name="list_count">Kanallar: %2$d kanaldan %1$d</string>
     <!-- AboutScreen -->
-    <string name="about_tagline">Android için IRC İstemcisi</string>
+    <string name="about_tagline">Android için erişilebilir bir IRC istemcisi</string>
     <string name="about_support_title">Belgeler &amp; Destek</string>
-    <string name="about_support_desc">Kılavuzlar, SSS ve sorun bildirmek için web sitesini ziyaret edin.</string>
+    <string name="about_support_desc">Heydrun kılavuzları ve yardımı web sitesinde.</string>
     <string name="about_credits_title">Katkıda bulunanlar</string>
     <string name="about_credits_contribute">Katkıda bulunmak ister misiniz?</string>
     <string name="about_doc_getting_started">Başlarken</string>

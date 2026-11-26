@@ -57,7 +57,7 @@ fun buildIntroTour(context: Context? = null): List<IntroTourStep> {
             title  = s(R.string.tour_add_network_title, "Your networks"),
             body   = s(R.string.tour_add_network_body,
                 "Choose Add network to add a server, or edit the ones already here. " +
-                "Heydrun ships with a few defaults — Stormux, Libera, and AfterNET — " +
+                "Heydrun ships with a few defaults, with Stormux first — " +
                 "so you can connect straight away."),
         ),
         // 2. Networks list — the Connect button

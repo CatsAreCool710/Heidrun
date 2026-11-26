@@ -306,7 +306,7 @@
     <string name="networks_edit">Szerkeszt</string>
     <string name="networks_add">Hálózat hozzáadás</string>
     <string name="networks_empty_title">Még nincs hálózat</string>
-    <string name="networks_empty_body">Adj hozzá egy hálózatot a kezdéshez. Ha bizonytalan vagy, az AfterNET jó kiindulópont.</string>
+    <string name="networks_empty_body">Kezdésként adj hozzá egy hálózatot. A Stormux jó kiindulópont: ott van a #heydrun, a Heydrun támogatási csatornája.</string>
     <string name="networks_auto_connect">Auto-kapcsolódás</string>
     <string name="network_edit_title">Hálózat szerkesztés</string>
     <string name="network_add_title">Hálózat hozzáadás</string>
@@ -891,9 +891,9 @@
     <string name="list_sort_label">Rendezés:</string>
     <string name="list_count">Csatornák: %1$d / %2$d</string>
     <!-- AboutScreen -->
-    <string name="about_tagline">IRC Kliens Androidra</string>
+    <string name="about_tagline">Akadálymentes IRC-kliens Androidra</string>
     <string name="about_support_title">Dokumentáció &amp; Támogatás</string>
-    <string name="about_support_desc">Útmutatásért látogass el a honlapra, nézd meg a GyIK-et (FAQ), valamint problémákat is ott jelezhetsz.</string>
+    <string name="about_support_desc">A Heydrun útmutatói és súgója a honlapján találhatók.</string>
     <string name="about_credits_title">Közreműködők</string>
     <string name="about_credits_contribute">Szeretnél közreműködni?</string>
     <string name="about_doc_getting_started">Első lépések</string>

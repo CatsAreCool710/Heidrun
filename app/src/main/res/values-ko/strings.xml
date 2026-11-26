@@ -306,7 +306,7 @@
     <string name="networks_edit">편집</string>
     <string name="networks_add">네트워크 추가</string>
     <string name="networks_empty_title">아직 네트워크가 없습니다</string>
-    <string name="networks_empty_body">네트워크를 추가해 시작하세요. 잘 모르겠다면 AfterNET이 좋은 출발점입니다.</string>
+    <string name="networks_empty_body">시작하려면 네트워크를 추가하세요. 처음에는 Stormux가 좋습니다. Heydrun 지원 채널 #heydrun이 있습니다.</string>
     <string name="networks_auto_connect">자동 연결</string>
     <string name="network_edit_title">네트워크 편집</string>
     <string name="network_add_title">네트워크 추가</string>
@@ -891,9 +891,9 @@
     <string name="list_sort_label">정렬:</string>
     <string name="list_count">채널: %2$d개 중 %1$d개</string>
     <!-- AboutScreen -->
-    <string name="about_tagline">Android용 IRC 클라이언트</string>
+    <string name="about_tagline">Android용 접근성 높은 IRC 클라이언트</string>
     <string name="about_support_title">문서 &amp; 지원</string>
-    <string name="about_support_desc">가이드, FAQ 및 문제 신고를 위해 웹사이트를 방문하세요.</string>
+    <string name="about_support_desc">Heydrun 가이드와 도움말은 웹사이트에 있습니다.</string>
     <string name="about_credits_title">기여자</string>
     <string name="about_credits_contribute">기여하고 싶으신가요?</string>
     <string name="about_doc_getting_started">시작하기</string>

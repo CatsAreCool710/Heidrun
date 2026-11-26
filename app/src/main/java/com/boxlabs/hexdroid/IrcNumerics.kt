@@ -148,6 +148,8 @@ internal fun IrcClient.buildNumericHandlers(
             if (nickRegainEnabled && !nickEquals(me, config.nick)) {
                 launch { runNickReclaim() }
             }
+            // Polls the notify list with ISON on servers with neither MONITOR nor WATCH.
+            launch { isonLoop() }
             // znc.in/playback holds back private buffers as well as channels. Channels are
             // played as each JOIN arrives; ask which private buffers ZNC holds, and play those
             // as the LIST answers.
@@ -188,6 +190,7 @@ internal fun IrcClient.buildNumericHandlers(
                         "CLIENTTAGDENY" -> clientTagDeny = null
                         "ELIST" -> elistTokens = null
                         "MONITOR" -> monitorLimit = -1
+                        "WATCH" -> watchLimit = -1
                         "SOJU.IM/FILEHOST", "DRAFT/FILEHOST", "FILEHOST" -> filehostUrl = null
                         "DRAFT/ICON", "ICON" -> networkIconUrl = null
                         "BOT" -> botModeChar = null
@@ -289,11 +292,17 @@ internal fun IrcClient.buildNumericHandlers(
                         monitorLimit = if (v.isNullOrBlank()) Int.MAX_VALUE
                                        else v.toIntOrNull()?.takeIf { it >= 0 } ?: Int.MAX_VALUE
                     }
+                    // WATCH=<n>: the older notify list, used when there's no MONITOR.
+                    "WATCH" -> {
+                        watchLimit = if (v.isNullOrBlank()) Int.MAX_VALUE
+                                     else v.toIntOrNull()?.takeIf { it >= 0 } ?: Int.MAX_VALUE
+                    }
                 }
             }
 
             chantypes = chant
             caseMapping = cm
+            if (monitorLimit != -1) notifyBegin()
             statusMsg = sm
             chanModes = chm
             prefixModes = pm
@@ -596,6 +605,24 @@ internal fun IrcClient.buildNumericHandlers(
             val reason = msg.trailing ?: tr(R.string.core_cannot_join)
             send(IrcEvent.JoinError(chan, reason, code = msg.command))
         },
+
+        // End of the MOTD, or none: every ISUPPORT line is in, so the notify list's method is known.
+        "376" to handler@{ _, _, _, _ ->
+            notifyMotdDone = true
+            notifyBegin()
+        },
+        "422" to handler@{ _, _, _, _ ->
+            notifyMotdDone = true
+            notifyBegin()
+        },
+        // ISON (303): our poll's answer, or a /ison typed by hand.
+        "303" to handler@{ msg, serverTime, _, _ -> onIsonReply(this@buildNumericHandlers, msg.trailing ?: msg.params.drop(1).joinToString(" "), serverTime) },
+        // WATCH: 604 and 605 answer the list, 600 and 601 report changes, 602 confirms a removal.
+        "604" to handler@{ msg, serverTime, _, _ -> onWatchReply(msg.params, online = true, serverTime) },
+        "600" to handler@{ msg, serverTime, _, _ -> onWatchReply(msg.params, online = true, serverTime) },
+        "605" to handler@{ msg, serverTime, _, _ -> onWatchReply(msg.params, online = false, serverTime) },
+        "601" to handler@{ msg, serverTime, _, _ -> onWatchReply(msg.params, online = false, serverTime) },
+        "602" to handler@{ _, _, _, _ -> },
 
         // MONITOR numerics: 730 online (target[!user@host] [account], comma-separated), 731 offline,
         // 732 list page, 733 end of list, 734 list full (with the targets that could not be added).

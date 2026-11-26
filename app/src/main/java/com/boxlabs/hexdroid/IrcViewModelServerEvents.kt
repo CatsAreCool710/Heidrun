@@ -706,10 +706,7 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
 
                         noteBouncerNetId(netId, ev.bouncerNetId)
 
-                        // MONITOR support is known once ISUPPORT arrives after registration.
-                        runtimes[netId]?.client?.takeIf { it.registered }?.let { cl ->
-                            setNetConn(netId) { it.copy(monitorSupported = cl.monitorLimit != -1) }
-                        }
+                        // The notify list works on every server: MONITOR, else WATCH, else ISON.
                         maybeSendNotifyList(netId)
 
                         // Surface the filehost upload endpoint (soju.im/FILEHOST) to the UI so

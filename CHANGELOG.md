@@ -44,6 +44,7 @@ Heydrun's first release under its own name: HexDroid, taken rather too far for s
 - `/playback` and `/controlpanel` (`/cp`), with hints. The Client ID's use for clientbuffer is explained, and the guide shows how to get push notifications through znc-push and ntfy.
 
 ### Compatibility
+- The notify list works on servers without MONITOR, using WATCH or, failing that, asking once a minute with ISON.
 - The side-by-side layout goes by width, so cover screens get the phone layout and tablets get the panes upright too. The chat keeps clear of camera cutouts, and folding, switching dark mode or connecting a keyboard no longer restarts the screen.
 
 ### Fixed

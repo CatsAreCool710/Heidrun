@@ -404,6 +404,29 @@ class IrcClient(val config: IrcConfig) {
      */
     @Volatile internal var monitorLimit: Int = -1
 
+    /** WATCH=<n> from ISUPPORT, the older notify list of UnrealIRCd and others; -1 when not offered. */
+    @Volatile internal var watchLimit: Int = -1
+
+    // The notify list, watched by MONITOR, WATCH or ISON polls (see IrcNotify.kt). Guarded by notifyLock.
+    internal val notifyLock = Any()
+    /** Watched nicks as given, by casefold. */
+    internal val notifyWatched = LinkedHashMap<String, String>()
+    /** The ViewModel has handed over this connection's list. */
+    @Volatile internal var notifyListGiven = false
+    /** The list has gone to the server by its method. */
+    @Volatile internal var notifyStarted = false
+    /** The MOTD has ended, so every ISUPPORT line is in and the method is known. */
+    @Volatile internal var notifyMotdDone = false
+    /** ISON replies still due for the poll in flight, and the nicks they've named online so far. */
+    internal var isonPending = 0
+    /** A poll was asked for while one was in flight. */
+    internal var isonAgain = false
+    internal val isonSeen = HashSet<String>()
+    /** Each watched nick's state at the last poll, by casefold: true online, false offline. */
+    internal val isonOnline = HashMap<String, Boolean>()
+    /** Asks the ISON poller to poll now rather than at its next turn. */
+    internal val isonKick = kotlinx.coroutines.channels.Channel<Unit>(kotlinx.coroutines.channels.Channel.CONFLATED)
+
     /**
      * CLIENTTAGDENY from ISUPPORT: client-only tags this server won't relay. Null = no restriction.
      * Comma-separated; "*" denies all, "-name" re-allows one. Interpreted by [clientTagAllowed].
@@ -2298,6 +2321,17 @@ class IrcClient(val config: IrcConfig) {
         netsplitBuffer.clear()
         monitorListBuffer.clear()
         monitorLimit = -1
+        watchLimit = -1
+        synchronized(notifyLock) {
+            notifyWatched.clear()
+            isonPending = 0
+            isonAgain = false
+            isonSeen.clear()
+            isonOnline.clear()
+        }
+        notifyListGiven = false
+        notifyStarted = false
+        notifyMotdDone = false
         clientTagDeny = null
         filehostUrl = null
         networkIconUrl = null
@@ -2753,6 +2787,7 @@ class IrcClient(val config: IrcConfig) {
 					}
 				}
 				val specialNumericCodes = setOf(
+					"303","600","601","602","604","605", // notify list: ISON and WATCH, see IrcNotify.kt
 					"315",           // RPL_ENDOFWHO (sent after WHOX nicklist query; suppress from buffers)
 					"324",
 					"354",           // WHOX reply (handled silently; WhoxReply event emitted)
@@ -2806,6 +2841,8 @@ class IrcClient(val config: IrcConfig) {
 						// friendly status line; 774 retries the sync). Suppress the raw
 						// "[NNN] ..." fallback so they don't also spam the server window.
 						"761","766","770","771","772","774",
+						// The notify list's WATCH and ISON answers, handled in IrcNotify.kt.
+						"303","600","601","602","604","605",
 						// SASL numerics: emitted as Status/Error by IrcSession's CAP state
 						// machine. Suppress the raw-form fallback so the user sees each
 						// event once, not twice.

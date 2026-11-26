@@ -67,7 +67,7 @@ Your own slash commands. Give each one a name, without the `/`, and the command 
 
 - **Enable notifications**, **Highlight notifications** and **Private message notifications**.
 - **Conversation bubbles**: lets message notifications open the conversation as a floating bubble.
-- **Notify list alerts**: tells you when someone on a network's notify list comes online. Add people with `/notify nick`.
+- **Notify list alerts**: tells you when someone on a network's notify list comes online. Add people with `/notify nick`. It works on every server: by MONITOR where the server offers it, otherwise WATCH, otherwise by asking the server once a minute (ISON), so on those servers someone may show as online up to a minute late.
 - **Sound on highlight**, **Vibrate on highlight** and **Vibration intensity**. **Vibrate on highlight** uses the same patterns as the in-app vibrations, two knocks and a thud for a mention and a swirl and two knocks for a private message; **Preview mention** and **Preview private message** let you feel them. **Play mention sound** and **Play private message sound** play those notifications' sounds as Android has them now, including a sound you chose in Android's settings for the category.
 - **Sound for mentions in the open conversation**: on by default. A mention or private message in the conversation you're looking at shows no notification, as in most chat apps; this plays its sound instead, and vibrates with Vibrate on highlight, even with in-app sounds off.
 - **Notify while Heydrun is open**: on by default. When off, mentions and private messages in other conversations only play their sound while Heydrun is open, and notify as usual once you leave it.

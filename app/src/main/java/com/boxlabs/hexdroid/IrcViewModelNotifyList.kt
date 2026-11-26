@@ -59,12 +59,12 @@ fun IrcViewModel.isOnNotifyList(netId: String, nick: String): Boolean {
 }
 
 /**
- * Whether [netId]'s server offers MONITOR: null when not registered or not yet known.
+ * Whether [netId]'s server can watch the notify list: null when not registered. Always true once
+ * it is, since servers without MONITOR are asked with WATCH or ISON instead.
  */
 fun IrcViewModel.monitorAvailable(netId: String): Boolean? {
     val c = runtimes[netId]?.client ?: return null
-    if (!c.registered) return null
-    return c.monitorLimit != -1
+    return if (c.registered) true else null
 }
 
 /** Adds [nick] to [netId]'s notify list and starts watching it on a live connection. */
@@ -80,9 +80,7 @@ fun IrcViewModel.addToNotifyList(netId: String, nick: String) {
         }
     }
     val c = runtimes[netId]?.client ?: return
-    if (c.registered && c.monitorLimit != -1) {
-        viewModelScope.launch { MonitorLines.build('+', listOf(clean)).forEach { runCatching { c.sendRaw(it) } } }
-    }
+    if (c.registered) viewModelScope.launch { runCatching { c.notifyAdd(clean) } }
 }
 
 /** Removes [nick] from [netId]'s notify list and stops watching it. */
@@ -95,26 +93,23 @@ fun IrcViewModel.removeFromNotifyList(netId: String, nick: String) {
     }
     setNetConn(netId) { it.copy(watchOnline = it.watchOnline - fold, watchOffline = it.watchOffline - fold) }
     val c = runtimes[netId]?.client ?: return
-    if (c.registered && c.monitorLimit != -1) {
-        viewModelScope.launch { MonitorLines.build('-', listOf(nick.trim())).forEach { runCatching { c.sendRaw(it) } } }
-    }
+    if (c.registered) viewModelScope.launch { runCatching { c.notifyRemove(nick.trim()) } }
 }
 
 /**
- * Sends [netId]'s notify list to the server once per connection, after MONITOR support is
- * known. Called on registration and on each ISUPPORT line.
+ * Hands [netId]'s notify list to the connection once it's registered. The connection sends it by
+ * MONITOR, WATCH or ISON, whichever the server offers, once it knows which. Called on
+ * registration and on each ISUPPORT line.
  */
 internal fun IrcViewModel.maybeSendNotifyList(netId: String) {
     val rt = runtimes[netId] ?: return
     val c = rt.client
-    if (!c.registered || c.monitorLimit == -1) return
+    if (!c.registered) return
     if (rt.notifyListSent) return
     rt.notifyListSent = true
     setNetConn(netId) { it.copy(watchOnline = emptySet(), watchOffline = emptySet(), monitorSupported = true) }
     val nicks = notifyListFor(netId)
-    if (nicks.isEmpty()) return
-    val lines = MonitorLines.build('+', nicks, c.monitorLimit)
-    viewModelScope.launch { for (line in lines) runCatching { c.sendBackground(line) } }
+    viewModelScope.launch { runCatching { c.notifyStart(nicks) } }
 }
 
 /**

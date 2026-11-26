@@ -113,6 +113,10 @@
     <string name="setting_read_messages_aloud">Üzenetek felolvasása</string>
     <string name="setting_read_events_aloud">Belépések, kilépések, névváltások és más események felolvasása is</string>
     <string name="setting_read_events_aloud_desc">Csak a csevegésben megjelenő események kerülnek felolvasásra. Kikapcsolva továbbra is látszanak a csevegésben, csak nem lesznek felolvasva. A megszakadt és helyreállt kapcsolatokat mindig felolvassa.</string>
+    <string name="a11y_group_reading">Az üzenetek felolvasása</string>
+    <string name="a11y_group_aloud">Felolvasás</string>
+    <string name="a11y_group_alerts">Hangos értesítések</string>
+    <string name="a11y_group_seeing">Látás és érintés</string>
     <string name="section_accessibility">Akadálymentesítés</string>
     <string name="settings_cat_accessibility_desc">Képernyőolvasó beszéd az új üzenetekhez</string>
     <string name="setting_read_own_messages_aloud">Saját üzenetek és műveletek felolvasása is</string>

@@ -113,6 +113,10 @@
     <string name="setting_read_messages_aloud">Nachrichten vorlesen</string>
     <string name="setting_read_events_aloud">Auch Beitritte, Austritte, Nickwechsel und andere Ereignisse vorlesen</string>
     <string name="setting_read_events_aloud_desc">Nur Ereignisse, die im Chat angezeigt werden, werden vorgelesen. Ausgeschaltet bleiben sie im Chat sichtbar, werden aber nicht vorgelesen. Verbindungsabbrüche und Wiederverbindungen werden immer vorgelesen.</string>
+    <string name="a11y_group_reading">Wie Nachrichten gelesen werden</string>
+    <string name="a11y_group_aloud">Vorlesen</string>
+    <string name="a11y_group_alerts">Gesprochene Hinweise</string>
+    <string name="a11y_group_seeing">Sehen und Berühren</string>
     <string name="section_accessibility">Barrierefreiheit</string>
     <string name="settings_cat_accessibility_desc">Screenreader-Sprachausgabe für neue Nachrichten</string>
     <string name="setting_read_own_messages_aloud">Auch eigene Nachrichten und Aktionen vorlesen</string>

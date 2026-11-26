@@ -113,6 +113,10 @@
     <string name="setting_read_messages_aloud">朗读消息</string>
     <string name="setting_read_events_aloud">同时朗读加入、离开、昵称变更等事件</string>
     <string name="setting_read_events_aloud_desc">只朗读聊天中显示的事件。关闭后它们仍会显示在聊天中，只是不会被朗读。连接断开和恢复总会朗读。</string>
+    <string name="a11y_group_reading">消息的读法</string>
+    <string name="a11y_group_aloud">朗读</string>
+    <string name="a11y_group_alerts">语音提醒</string>
+    <string name="a11y_group_seeing">视觉与触控</string>
     <string name="section_accessibility">无障碍</string>
     <string name="settings_cat_accessibility_desc">使用屏幕阅读器朗读新消息</string>
     <string name="setting_read_own_messages_aloud">同时朗读你自己的消息和动作</string>

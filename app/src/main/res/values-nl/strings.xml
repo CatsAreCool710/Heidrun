@@ -113,6 +113,10 @@
     <string name="setting_read_messages_aloud">Berichten voorlezen</string>
     <string name="setting_read_events_aloud">Ook joins, parts, nickwijzigingen en andere gebeurtenissen voorlezen</string>
     <string name="setting_read_events_aloud_desc">Alleen gebeurtenissen die in de chat staan worden voorgelezen. Uit: ze blijven in de chat staan, maar worden niet voorgelezen. Verbroken en herstelde verbindingen worden altijd voorgelezen.</string>
+    <string name="a11y_group_reading">Hoe berichten worden gelezen</string>
+    <string name="a11y_group_aloud">Voorlezen</string>
+    <string name="a11y_group_alerts">Gesproken meldingen</string>
+    <string name="a11y_group_seeing">Zien en aanraken</string>
     <string name="section_accessibility">Toegankelijkheid</string>
     <string name="settings_cat_accessibility_desc">Spraak van de schermlezer voor nieuwe berichten</string>
     <string name="setting_read_own_messages_aloud">Ook je eigen berichten en acties voorlezen</string>

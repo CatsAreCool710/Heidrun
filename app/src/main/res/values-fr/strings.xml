@@ -113,6 +113,10 @@
     <string name="setting_read_messages_aloud">Lire les messages à voix haute</string>
     <string name="setting_read_events_aloud">Lire aussi les arrivées, départs, changements de pseudo et autres événements</string>
     <string name="setting_read_events_aloud_desc">Seuls les événements affichés dans le chat sont lus. Désactivé, ils restent affichés dans le chat mais ne sont pas lus à voix haute. Les pertes et rétablissements de connexion sont toujours lus.</string>
+    <string name="a11y_group_reading">Lecture des messages</string>
+    <string name="a11y_group_aloud">Lecture à voix haute</string>
+    <string name="a11y_group_alerts">Alertes parlées</string>
+    <string name="a11y_group_seeing">Vue et toucher</string>
     <string name="section_accessibility">Accessibilité</string>
     <string name="settings_cat_accessibility_desc">Synthèse vocale du lecteur d\'écran pour les nouveaux messages</string>
     <string name="setting_read_own_messages_aloud">Lire aussi vos propres messages et actions</string>

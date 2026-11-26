@@ -578,6 +578,17 @@ private fun IntroTourCard(onRunTour: () -> Unit) {
 }
 
 /** A category heading in the one-page layout. */
+/** A heading within a settings section, so heading navigation can move between groups. */
+@Composable
+private fun SettingsSubheading(text: String) {
+    Text(
+        text,
+        style = MaterialTheme.typography.titleSmall,
+        color = MaterialTheme.colorScheme.primary,
+        modifier = Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 2.dp).semantics { heading() },
+    )
+}
+
 @Composable
 private fun OnePageHeader(category: SettingsCategory) {
     Row(
@@ -2019,6 +2030,68 @@ fun SettingsScreen(
             if (onePage || current == SettingsCategory.ACCESSIBILITY) {
             if (onePage) item(key = "hdr_ACCESSIBILITY") { OnePageHeader(SettingsCategory.ACCESSIBILITY) }
 
+            item(key = "a11y_hdr_reading") { SettingsSubheading(stringResource(R.string.a11y_group_reading)) }
+            item(key = "set_71") {
+                ChoicePicker(
+                    label = stringResource(R.string.setting_speech_order),
+                    choices = listOf(
+                        SpeechOrder.NICK_FIRST to stringResource(R.string.speech_order_nick_first),
+                        SpeechOrder.MESSAGE_FIRST to stringResource(R.string.speech_order_message_first),
+                    ),
+                    current = s.speechOrder,
+                ) { v -> onUpdate { copy(speechOrder = v) } }
+            }
+            if (s.showTimestamps) item {
+                ChoicePicker(
+                    label = stringResource(R.string.setting_speech_time),
+                    choices = listOf(
+                        SpeechTime.BEFORE to stringResource(R.string.speech_time_before),
+                        SpeechTime.AFTER to stringResource(R.string.speech_time_after),
+                    ),
+                    current = s.speechTime,
+                ) { v -> onUpdate { copy(speechTime = v) } }
+            }
+            item(key = "set_72") {
+                Column(Modifier.fillMaxWidth()) {
+                    SettingToggle(stringResource(R.string.setting_speech_strip_brackets), s.speechStripBrackets) { onUpdate { copy(speechStripBrackets = !speechStripBrackets) } }
+                    Text(stringResource(R.string.setting_speech_strip_brackets_desc), style = MaterialTheme.typography.bodySmall)
+                }
+            }
+            item(key = "set_73") {
+                Column(Modifier.fillMaxWidth()) {
+                    OutlinedTextField(
+                        value = s.speechTemplate,
+                        onValueChange = { v -> onUpdate { copy(speechTemplate = v) } },
+                        label = { Text(stringResource(R.string.setting_speech_template)) },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    Text(stringResource(R.string.setting_speech_template_desc), style = MaterialTheme.typography.bodySmall)
+                }
+            }
+            item(key = "speech_brief") {
+                Column(Modifier.fillMaxWidth()) {
+                    SettingToggle(stringResource(R.string.setting_speech_brief), s.speechBrief) {
+                        onUpdate { copy(speechBrief = !speechBrief) }
+                    }
+                    Text(stringResource(R.string.setting_speech_brief_desc), style = MaterialTheme.typography.bodySmall)
+                }
+            }
+            item(key = "speech_symbols") {
+                Column(Modifier.fillMaxWidth()) {
+                    ChoicePicker(
+                        label = stringResource(R.string.setting_speech_symbols),
+                        choices = listOf(
+                            com.boxlabs.hexdroid.SpeechSymbols.SCREEN_READER to stringResource(R.string.speech_symbols_screen_reader),
+                            com.boxlabs.hexdroid.SpeechSymbols.COUNT to stringResource(R.string.speech_symbols_count),
+                            com.boxlabs.hexdroid.SpeechSymbols.DROP to stringResource(R.string.speech_symbols_drop),
+                        ),
+                        current = s.speechSymbols,
+                    ) { v -> onUpdate { copy(speechSymbols = v) } }
+                    Text(stringResource(R.string.setting_speech_symbols_desc), style = MaterialTheme.typography.bodySmall)
+                }
+            }
+            item(key = "a11y_hdr_aloud") { SettingsSubheading(stringResource(R.string.a11y_group_aloud)) }
             item(key = "set_67") { SettingToggle(stringResource(R.string.setting_read_messages_aloud), s.readMessagesAloud) { onUpdate { copy(readMessagesAloud = !readMessagesAloud) } } }
             if (s.readMessagesAloud) {
                 item(key = "set_68") {
@@ -2028,80 +2101,6 @@ fun SettingsScreen(
                     }
                 }
                 item(key = "set_69") { SettingToggle(stringResource(R.string.setting_read_own_messages_aloud), s.readOwnMessagesAloud) { onUpdate { copy(readOwnMessagesAloud = !readOwnMessagesAloud) } } }
-                item(key = "set_70") {
-                    Column(Modifier.fillMaxWidth()) {
-                        ChoicePicker(
-                            label = stringResource(R.string.setting_speech_engine),
-                            choices = listOf(
-                                SpeechEngine.SCREEN_READER to stringResource(R.string.speech_engine_screen_reader),
-                                SpeechEngine.TEXT_TO_SPEECH to stringResource(R.string.speech_engine_tts),
-                            ),
-                            current = s.speechEngine,
-                        ) { v -> onUpdate { copy(speechEngine = v) } }
-                        Text(stringResource(R.string.setting_speech_engine_desc), style = MaterialTheme.typography.bodySmall)
-                    }
-                }
-                item(key = "larger_targets") {
-                    Column(Modifier.fillMaxWidth()) {
-                        SettingToggle(stringResource(R.string.setting_larger_targets), s.largerTargets) {
-                            onUpdate { copy(largerTargets = !largerTargets) }
-                        }
-                        Text(stringResource(R.string.setting_larger_targets_desc), style = MaterialTheme.typography.bodySmall)
-                    }
-                }
-                item(key = "flash_mention") {
-                    Column(Modifier.fillMaxWidth()) {
-                        SettingToggle(stringResource(R.string.setting_flash_mention), s.flashOnMention) {
-                            onUpdate { copy(flashOnMention = !flashOnMention) }
-                        }
-                        Text(stringResource(R.string.setting_flash_mention_desc), style = MaterialTheme.typography.bodySmall)
-                    }
-                }
-                item(key = "speech_symbols") {
-                    Column(Modifier.fillMaxWidth()) {
-                        ChoicePicker(
-                            label = stringResource(R.string.setting_speech_symbols),
-                            choices = listOf(
-                                com.boxlabs.hexdroid.SpeechSymbols.SCREEN_READER to stringResource(R.string.speech_symbols_screen_reader),
-                                com.boxlabs.hexdroid.SpeechSymbols.COUNT to stringResource(R.string.speech_symbols_count),
-                                com.boxlabs.hexdroid.SpeechSymbols.DROP to stringResource(R.string.speech_symbols_drop),
-                            ),
-                            current = s.speechSymbols,
-                        ) { v -> onUpdate { copy(speechSymbols = v) } }
-                        Text(stringResource(R.string.setting_speech_symbols_desc), style = MaterialTheme.typography.bodySmall)
-                    }
-                }
-                item(key = "speech_brief") {
-                    Column(Modifier.fillMaxWidth()) {
-                        SettingToggle(stringResource(R.string.setting_speech_brief), s.speechBrief) {
-                            onUpdate { copy(speechBrief = !speechBrief) }
-                        }
-                        Text(stringResource(R.string.setting_speech_brief_desc), style = MaterialTheme.typography.bodySmall)
-                    }
-                }
-                item(key = "typing_alert") {
-                    Column(Modifier.fillMaxWidth()) {
-                        ChoicePicker(
-                            label = stringResource(R.string.setting_typing_alert),
-                            choices = listOf(
-                                com.boxlabs.hexdroid.TypingAlert.OFF to stringResource(R.string.speech_off),
-                                com.boxlabs.hexdroid.TypingAlert.SOUND to stringResource(R.string.typing_alert_sound),
-                                com.boxlabs.hexdroid.TypingAlert.SPEAK to stringResource(R.string.typing_alert_speak),
-                                com.boxlabs.hexdroid.TypingAlert.BOTH to stringResource(R.string.typing_alert_both),
-                            ),
-                            current = s.typingAlert,
-                        ) { v -> onUpdate { copy(typingAlert = v) } }
-                        Text(stringResource(R.string.setting_typing_alert_desc), style = MaterialTheme.typography.bodySmall)
-                    }
-                }
-                item(key = "announce_other") {
-                    Column(Modifier.fillMaxWidth()) {
-                        SettingToggle(stringResource(R.string.setting_announce_other), s.announceOtherConversations) {
-                            onUpdate { copy(announceOtherConversations = !announceOtherConversations) }
-                        }
-                        Text(stringResource(R.string.setting_announce_other_desc), style = MaterialTheme.typography.bodySmall)
-                    }
-                }
                 item(key = "speech_busy") {
                     Column(Modifier.fillMaxWidth()) {
                         SettingToggle(stringResource(R.string.setting_busy_summary), s.speechBusySummary) {
@@ -2110,46 +2109,61 @@ fun SettingsScreen(
                         Text(stringResource(R.string.setting_busy_summary_desc), style = MaterialTheme.typography.bodySmall)
                     }
                 }
-                item(key = "set_71") {
+            }
+            item(key = "a11y_hdr_alerts") { SettingsSubheading(stringResource(R.string.a11y_group_alerts)) }
+            item(key = "set_70") {
+                Column(Modifier.fillMaxWidth()) {
                     ChoicePicker(
-                        label = stringResource(R.string.setting_speech_order),
+                        label = stringResource(R.string.setting_speech_engine),
                         choices = listOf(
-                            SpeechOrder.NICK_FIRST to stringResource(R.string.speech_order_nick_first),
-                            SpeechOrder.MESSAGE_FIRST to stringResource(R.string.speech_order_message_first),
+                            SpeechEngine.SCREEN_READER to stringResource(R.string.speech_engine_screen_reader),
+                            SpeechEngine.TEXT_TO_SPEECH to stringResource(R.string.speech_engine_tts),
                         ),
-                        current = s.speechOrder,
-                    ) { v -> onUpdate { copy(speechOrder = v) } }
-                }
-                if (s.showTimestamps) item {
-                    ChoicePicker(
-                        label = stringResource(R.string.setting_speech_time),
-                        choices = listOf(
-                            SpeechTime.BEFORE to stringResource(R.string.speech_time_before),
-                            SpeechTime.AFTER to stringResource(R.string.speech_time_after),
-                        ),
-                        current = s.speechTime,
-                    ) { v -> onUpdate { copy(speechTime = v) } }
-                }
-                item(key = "set_72") {
-                    Column(Modifier.fillMaxWidth()) {
-                        SettingToggle(stringResource(R.string.setting_speech_strip_brackets), s.speechStripBrackets) { onUpdate { copy(speechStripBrackets = !speechStripBrackets) } }
-                        Text(stringResource(R.string.setting_speech_strip_brackets_desc), style = MaterialTheme.typography.bodySmall)
-                    }
-                }
-                item(key = "set_73") {
-                    Column(Modifier.fillMaxWidth()) {
-                        OutlinedTextField(
-                            value = s.speechTemplate,
-                            onValueChange = { v -> onUpdate { copy(speechTemplate = v) } },
-                            label = { Text(stringResource(R.string.setting_speech_template)) },
-                            singleLine = true,
-                            modifier = Modifier.fillMaxWidth()
-                        )
-                        Text(stringResource(R.string.setting_speech_template_desc), style = MaterialTheme.typography.bodySmall)
-                    }
+                        current = s.speechEngine,
+                    ) { v -> onUpdate { copy(speechEngine = v) } }
+                    Text(stringResource(R.string.setting_speech_engine_desc), style = MaterialTheme.typography.bodySmall)
                 }
             }
-
+            item(key = "announce_other") {
+                Column(Modifier.fillMaxWidth()) {
+                    SettingToggle(stringResource(R.string.setting_announce_other), s.announceOtherConversations) {
+                        onUpdate { copy(announceOtherConversations = !announceOtherConversations) }
+                    }
+                    Text(stringResource(R.string.setting_announce_other_desc), style = MaterialTheme.typography.bodySmall)
+                }
+            }
+            item(key = "typing_alert") {
+                Column(Modifier.fillMaxWidth()) {
+                    ChoicePicker(
+                        label = stringResource(R.string.setting_typing_alert),
+                        choices = listOf(
+                            com.boxlabs.hexdroid.TypingAlert.OFF to stringResource(R.string.speech_off),
+                            com.boxlabs.hexdroid.TypingAlert.SOUND to stringResource(R.string.typing_alert_sound),
+                            com.boxlabs.hexdroid.TypingAlert.SPEAK to stringResource(R.string.typing_alert_speak),
+                            com.boxlabs.hexdroid.TypingAlert.BOTH to stringResource(R.string.typing_alert_both),
+                        ),
+                        current = s.typingAlert,
+                    ) { v -> onUpdate { copy(typingAlert = v) } }
+                    Text(stringResource(R.string.setting_typing_alert_desc), style = MaterialTheme.typography.bodySmall)
+                }
+            }
+            item(key = "a11y_hdr_seeing") { SettingsSubheading(stringResource(R.string.a11y_group_seeing)) }
+            item(key = "flash_mention") {
+                Column(Modifier.fillMaxWidth()) {
+                    SettingToggle(stringResource(R.string.setting_flash_mention), s.flashOnMention) {
+                        onUpdate { copy(flashOnMention = !flashOnMention) }
+                    }
+                    Text(stringResource(R.string.setting_flash_mention_desc), style = MaterialTheme.typography.bodySmall)
+                }
+            }
+            item(key = "larger_targets") {
+                Column(Modifier.fillMaxWidth()) {
+                    SettingToggle(stringResource(R.string.setting_larger_targets), s.largerTargets) {
+                        onUpdate { copy(largerTargets = !largerTargets) }
+                    }
+                    Text(stringResource(R.string.setting_larger_targets_desc), style = MaterialTheme.typography.bodySmall)
+                }
+            }
             }
 
             if (onePage || current == SettingsCategory.LOGGING) {

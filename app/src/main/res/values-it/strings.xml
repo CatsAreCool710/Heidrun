@@ -113,6 +113,10 @@
     <string name="setting_read_messages_aloud">Leggi i messaggi ad alta voce</string>
     <string name="setting_read_events_aloud">Leggi anche ingressi, uscite, cambi di nick e altri eventi</string>
     <string name="setting_read_events_aloud_desc">Vengono letti solo gli eventi mostrati nella chat. Se disattivato, restano visibili nella chat ma non vengono letti ad alta voce. Le connessioni perse e ripristinate vengono sempre lette.</string>
+    <string name="a11y_group_reading">Come si leggono i messaggi</string>
+    <string name="a11y_group_aloud">Lettura ad alta voce</string>
+    <string name="a11y_group_alerts">Avvisi parlati</string>
+    <string name="a11y_group_seeing">Vista e tatto</string>
     <string name="section_accessibility">Accessibilità</string>
     <string name="settings_cat_accessibility_desc">Sintesi vocale dello screen reader per i nuovi messaggi</string>
     <string name="setting_read_own_messages_aloud">Leggi anche i tuoi messaggi e azioni</string>

@@ -113,6 +113,10 @@
     <string name="setting_read_messages_aloud">Read messages aloud</string>
     <string name="setting_read_events_aloud">Also read joins, parts, nick changes and other events</string>
     <string name="setting_read_events_aloud_desc">Only events shown in the chat are read. When off, they still show in the chat, just not read aloud. Dropped and restored connections are always read.</string>
+    <string name="a11y_group_reading">How messages read</string>
+    <string name="a11y_group_aloud">Read aloud</string>
+    <string name="a11y_group_alerts">Spoken alerts</string>
+    <string name="a11y_group_seeing">Seeing and touch</string>
     <string name="section_accessibility">Accessibility</string>
     <string name="settings_cat_accessibility_desc">Screen reader speech for new messages</string>
     <string name="setting_read_own_messages_aloud">Also read your own messages and actions</string>

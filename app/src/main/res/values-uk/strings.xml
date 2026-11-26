@@ -113,6 +113,10 @@
     <string name="setting_read_messages_aloud">Читати повідомлення вголос</string>
     <string name="setting_read_events_aloud">Також читати входи, виходи, зміни ніка та інші події</string>
     <string name="setting_read_events_aloud_desc">Читаються лише події, показані в чаті. Якщо вимкнено, вони й далі видні в чаті, але не читаються вголос. Про втрату й відновлення з\'єднання повідомляється завжди.</string>
+    <string name="a11y_group_reading">Як читаються повідомлення</string>
+    <string name="a11y_group_aloud">Читання вголос</string>
+    <string name="a11y_group_alerts">Голосові сповіщення</string>
+    <string name="a11y_group_seeing">Зір і дотик</string>
     <string name="section_accessibility">Спеціальні можливості</string>
     <string name="settings_cat_accessibility_desc">Озвучення нових повідомлень програмою зчитування з екрана</string>
     <string name="setting_read_own_messages_aloud">Також читати власні повідомлення та дії</string>

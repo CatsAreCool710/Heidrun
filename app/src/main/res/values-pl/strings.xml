@@ -113,6 +113,10 @@
     <string name="setting_read_messages_aloud">Czytaj wiadomości na głos</string>
     <string name="setting_read_events_aloud">Odczytuj też wejścia, wyjścia, zmiany nicka i inne zdarzenia</string>
     <string name="setting_read_events_aloud_desc">Odczytywane są tylko zdarzenia widoczne w czacie. Po wyłączeniu nadal są widoczne w czacie, tylko nie są odczytywane. Utrata i przywrócenie połączenia są zawsze odczytywane.</string>
+    <string name="a11y_group_reading">Jak czytane są wiadomości</string>
+    <string name="a11y_group_aloud">Czytanie na głos</string>
+    <string name="a11y_group_alerts">Alerty mówione</string>
+    <string name="a11y_group_seeing">Wzrok i dotyk</string>
     <string name="section_accessibility">Ułatwienia dostępu</string>
     <string name="settings_cat_accessibility_desc">Mowa czytnika ekranu dla nowych wiadomości</string>
     <string name="setting_read_own_messages_aloud">Odczytuj też własne wiadomości i akcje</string>

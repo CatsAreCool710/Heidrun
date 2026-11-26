@@ -113,6 +113,10 @@
     <string name="setting_read_messages_aloud">قراءة الرسائل بصوت عالٍ</string>
     <string name="setting_read_events_aloud">قراءة الانضمام والمغادرة وتغيير الأسماء والأحداث الأخرى أيضًا</string>
     <string name="setting_read_events_aloud_desc">تُقرأ فقط الأحداث الظاهرة في الدردشة. عند الإيقاف تبقى ظاهرة في الدردشة لكن لا تُقرأ بصوت عالٍ. يُقرأ انقطاع الاتصال وعودته دائمًا.</string>
+    <string name="a11y_group_reading">كيف تُقرأ الرسائل</string>
+    <string name="a11y_group_aloud">القراءة بصوت عالٍ</string>
+    <string name="a11y_group_alerts">تنبيهات منطوقة</string>
+    <string name="a11y_group_seeing">الرؤية واللمس</string>
     <string name="section_accessibility">إمكانية الوصول</string>
     <string name="settings_cat_accessibility_desc">نطق قارئ الشاشة للرسائل الجديدة</string>
     <string name="setting_read_own_messages_aloud">قراءة رسائلك وأفعالك أيضًا</string>

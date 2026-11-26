@@ -128,6 +128,11 @@
     <string name="setting_full_strength_text_desc">Açıklamalar, zaman damgaları ve gönderilmekte olan mesajlar, tema ne olursa olsun daha soluk yerine ana metin renginde görünür.</string>
     <string name="setting_thick_focus">Daha kalın odak çerçevesi</string>
     <string name="setting_thick_focus_desc">Klavye veya anahtarla, üzerinde bulunduğunuz denetim kontrastlı bir iç halkayla daha kalın bir çerçeve alır, takip etmesi kolaylaşır.</string>
+    <string name="setting_nick_markers">Takma adlardan önce şekiller</string>
+    <string name="setting_nick_markers_desc">Her takma addan önce ● veya ▲ gibi, bir ad için hep aynı olan bir şekil; kişileri renge dayanmadan ayırt etmek için. Ekran okuyucular okumaz.</string>
+    <string name="art_zoom_in">Yakınlaştır</string>
+    <string name="art_zoom_out">Uzaklaştır</string>
+    <string name="art_zoom_reset">Yakınlaştırmayı sıfırla</string>
     <string name="section_accessibility">Erişilebilirlik</string>
     <string name="settings_cat_accessibility_desc">Yeni mesajlar için ekran okuyucu konuşması</string>
     <string name="setting_read_own_messages_aloud">Kendi mesajlarını ve eylemlerini de oku</string>

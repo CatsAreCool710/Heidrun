@@ -42,6 +42,7 @@ import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.calculateZoom
 import androidx.compose.foundation.gestures.draggable
 import androidx.compose.foundation.gestures.rememberDraggableState
 import androidx.compose.foundation.horizontalScroll
@@ -2956,14 +2957,42 @@ fun ChatScreen(
                                 // for the pane at the minimum size scrolls sideways as one piece,
                                 // with a fade on whichever edge has more to see.
                                 val artScroll = rememberScrollState()
-                                Box(Modifier.fillMaxWidth()) {
+                                // Pinch with two fingers to zoom, up to 4x; one finger still scrolls
+                                // the chat. Zoom in and out are also actions, for switch users.
+                                var artZoom by remember(item.key) { mutableFloatStateOf(1f) }
+                                val zoomInLabel = stringResource(R.string.art_zoom_in)
+                                val zoomOutLabel = stringResource(R.string.art_zoom_out)
+                                val zoomResetLabel = stringResource(R.string.art_zoom_reset)
+                                Box(
+                                    Modifier
+                                        .fillMaxWidth()
+                                        .pointerInput(item.key) {
+                                            awaitEachGesture {
+                                                awaitFirstDown(requireUnconsumed = false)
+                                                do {
+                                                    val event = awaitPointerEvent()
+                                                    if (event.changes.count { it.pressed } >= 2) {
+                                                        artZoom = (artZoom * event.calculateZoom()).coerceIn(1f, 4f)
+                                                        event.changes.forEach { it.consume() }
+                                                    }
+                                                } while (event.changes.any { it.pressed })
+                                            }
+                                        }
+                                        .semantics {
+                                            customActions = listOfNotNull(
+                                                if (artZoom < 4f) CustomAccessibilityAction(zoomInLabel) { artZoom = (artZoom * 1.5f).coerceAtMost(4f); true } else null,
+                                                if (artZoom > 1f) CustomAccessibilityAction(zoomOutLabel) { artZoom = (artZoom / 1.5f).coerceAtLeast(1f); true } else null,
+                                                if (artZoom > 1f) CustomAccessibilityAction(zoomResetLabel) { artZoom = 1f; true } else null,
+                                            )
+                                        }
+                                ) {
                                     androidx.compose.foundation.layout.Column(
-                                        modifier = if (item.overflows) Modifier.horizontalScroll(artScroll) else Modifier
+                                        modifier = if (item.overflows || artZoom > 1f) Modifier.horizontalScroll(artScroll) else Modifier
                                     ) {
                                         for (msg in item.msgs) {
                                             MotdLine(
                                                 text = msg.text,
-                                                fontSizeSp = item.fontSizeSp,
+                                                fontSizeSp = item.fontSizeSp * artZoom,
                                                 style = motdStyle,
                                                 mircColorsEnabled = state.settings.mircColorsEnabled,
                                                 ansiColorsEnabled = state.settings.ansiColorsEnabled,
@@ -2972,7 +3001,7 @@ fun ChatScreen(
                                             )
                                         }
                                     }
-                                    if (item.overflows) {
+                                    if (item.overflows || artZoom > 1f) {
                                         val edge = MaterialTheme.colorScheme.background
                                         if (artScroll.canScrollForward) {
                                             Box(

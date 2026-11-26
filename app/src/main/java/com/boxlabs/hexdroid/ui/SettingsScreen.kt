@@ -2250,6 +2250,14 @@ fun SettingsScreen(
                     Text(stringResource(R.string.setting_full_strength_text_desc), style = MaterialTheme.typography.bodySmall)
                 }
             }
+            item(key = "a11y_nick_markers") {
+                Column(Modifier.fillMaxWidth()) {
+                    SettingToggle(stringResource(R.string.setting_nick_markers), s.nickMarkers) {
+                        onUpdate { copy(nickMarkers = !nickMarkers) }
+                    }
+                    Text(stringResource(R.string.setting_nick_markers_desc), style = MaterialTheme.typography.bodySmall)
+                }
+            }
             item(key = "a11y_thick_focus") {
                 Column(Modifier.fillMaxWidth()) {
                     SettingToggle(stringResource(R.string.setting_thick_focus), s.thickFocus) {

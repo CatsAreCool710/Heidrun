@@ -240,6 +240,8 @@ val SETTINGS_SEARCH_INDEX: List<SettingsSearchEntry> = listOf(
     SettingsSearchEntry(R.string.setting_a11y_bold_text, SettingsCategory.ACCESSIBILITY, keywords = "bold text weight vision"),
     SettingsSearchEntry(R.string.setting_full_strength_text, SettingsCategory.ACCESSIBILITY,
         descRes = R.string.setting_full_strength_text_desc, keywords = "dim grey faded contrast text vision"),
+    SettingsSearchEntry(R.string.setting_nick_markers, SettingsCategory.ACCESSIBILITY,
+        descRes = R.string.setting_nick_markers_desc, keywords = "colour blind color blindness nick shape symbol marker"),
     SettingsSearchEntry(R.string.setting_thick_focus, SettingsCategory.ACCESSIBILITY,
         descRes = R.string.setting_thick_focus_desc, keywords = "focus outline keyboard switch access indicator"),
     SettingsSearchEntry(R.string.setting_larger_targets, SettingsCategory.ACCESSIBILITY,

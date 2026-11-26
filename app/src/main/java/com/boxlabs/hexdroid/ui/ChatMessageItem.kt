@@ -204,6 +204,8 @@ internal fun SingleMessageItem(
     val notDeliveredLabel = stringResource(R.string.chat_not_delivered)
     val mentionLabel = stringResource(R.string.chat_mentions_you)
     val mentionColor = MaterialTheme.colorScheme.tertiary
+    // Visual only: what a screen reader says comes from spokenText, without the shape.
+    val markers = LocalNickMarkers.current
     val linkUrls = remember(m.text) { messageUrls(m.text).distinct().take(3).toList() }
     val linkLabels = linkUrls.map { stringResource(R.string.chat_open_link, it) }
     // A sighted user taps the nick or a #channel in the line; these are the same as actions.
@@ -540,7 +542,7 @@ internal fun SingleMessageItem(
                 val operPrefix = stringResource(R.string.chat_oper_prefix)
                 val annotated = remember(ts, fromDisplay, fromBase, bodyText, colorizeNicks,
                     mircColorsEnabled, ansiColorsEnabled, linkStyle, encScheme, m.fromOper, m.fromBot, displayName, botPrefix, operPrefix,
-                    timestampColor, readByPeer, readLabel, m.isMention) {
+                    timestampColor, readByPeer, readLabel, m.isMention, markers) {
                     buildAnnotatedString {
                         if (encScheme != null) { appendInlineContent(ENC_INLINE_ID, encAlt); append(" ") }
                         appendTimestamp(ts, timestampColor); append("* ")
@@ -553,6 +555,7 @@ internal fun SingleMessageItem(
                             color = if (colorizeNicks) nickColor(fromBase) else Color.Unspecified,
                             fontWeight = if (m.isMention) androidx.compose.ui.text.font.FontWeight.Bold else null,
                         )) {
+                            if (markers) append(nickMarker(fromBase)).append(' ')
                             append(fromDisplay)
                         }
                         pop()
@@ -572,7 +575,7 @@ internal fun SingleMessageItem(
                 val operPrefix = stringResource(R.string.chat_oper_prefix)
                 val annotated = remember(ts, fromDisplay, fromBase, bodyText, colorizeNicks,
                     mircColorsEnabled, ansiColorsEnabled, linkStyle, encScheme, m.fromOper, m.fromBot, displayName, botPrefix, operPrefix,
-                    timestampColor, nickStyle, readByPeer, readLabel, m.isMention) {
+                    timestampColor, nickStyle, readByPeer, readLabel, m.isMention, markers) {
                     buildAnnotatedString {
                         if (encScheme != null) { appendInlineContent(ENC_INLINE_ID, encAlt); append(" ") }
                         appendTimestamp(ts, timestampColor); append(nickStyle.open)
@@ -585,6 +588,7 @@ internal fun SingleMessageItem(
                             color = if (colorizeNicks) nickColor(fromBase) else Color.Unspecified,
                             fontWeight = if (m.isMention) androidx.compose.ui.text.font.FontWeight.Bold else null,
                         )) {
+                            if (markers) append(nickMarker(fromBase)).append(' ')
                             append(fromDisplay)
                         }
                         pop()
@@ -899,6 +903,16 @@ private const val COLLAPSE_LINES = 8
 
 /** A message's place in the chat list, counted from the oldest (0), and the list's size. */
 internal data class ListPosition(val row: Int, val count: Int)
+
+/** Nick markers is on: a shape before each nick, for telling people apart without colour. */
+internal val LocalNickMarkers = androidx.compose.runtime.staticCompositionLocalOf { false }
+
+/** Shapes that look different from each other at a glance, without colour. */
+private const val NICK_MARKERS = "●▲■◆★▼✚◐◇○"
+
+/** The shape for [nick], the same every time: chosen from its folded name. */
+internal fun nickMarker(nick: String): Char =
+    NICK_MARKERS[(nick.lowercase().hashCode() and 0x7fffffff) % NICK_MARKERS.length]
 
 /** Don't dim text is on: unsent messages aren't faded (their state is said in words too). */
 internal val LocalFullStrengthText = androidx.compose.runtime.staticCompositionLocalOf { false }

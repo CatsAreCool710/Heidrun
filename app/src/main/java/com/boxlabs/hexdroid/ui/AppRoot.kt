@@ -289,6 +289,7 @@ fun AppRoot(
             LocalTourRegistry provides tourRegistry,
             LocalReduceMotion provides reduceMotion,
             LocalThickFocus provides state.settings.thickFocus,
+            LocalNickMarkers provides state.settings.nickMarkers,
             LocalFullStrengthText provides state.settings.fullStrengthText,
             androidx.compose.material3.LocalMinimumInteractiveComponentSize provides
                 (if (state.settings.largerTargets) 56.dp else 48.dp),

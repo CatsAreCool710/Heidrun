@@ -128,6 +128,11 @@
     <string name="setting_full_strength_text_desc">Descrizioni, orari e messaggi in invio appaiono nel colore principale del testo invece che in uno più tenue, con qualsiasi tema.</string>
     <string name="setting_thick_focus">Contorno del focus più spesso</string>
     <string name="setting_thick_focus_desc">Con tastiera o sensore, il controllo attivo ha un contorno più spesso con un anello interno a contrasto, più facile da seguire.</string>
+    <string name="setting_nick_markers">Forme prima dei nick</string>
+    <string name="setting_nick_markers_desc">Una forma prima di ogni nick, come ● o ▲, sempre la stessa per un nick, per distinguere le persone senza affidarsi al colore. Gli screen reader non la leggono.</string>
+    <string name="art_zoom_in">Ingrandisci</string>
+    <string name="art_zoom_out">Riduci</string>
+    <string name="art_zoom_reset">Ripristina zoom</string>
     <string name="section_accessibility">Accessibilità</string>
     <string name="settings_cat_accessibility_desc">Sintesi vocale dello screen reader per i nuovi messaggi</string>
     <string name="setting_read_own_messages_aloud">Leggi anche i tuoi messaggi e azioni</string>

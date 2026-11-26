@@ -128,6 +128,11 @@
     <string name="setting_full_strength_text_desc">Descriptions, horodatages et messages en cours d\'envoi s\'affichent dans la couleur principale du texte plutôt qu\'une plus pâle, quel que soit le thème.</string>
     <string name="setting_thick_focus">Contour de focus plus épais</string>
     <string name="setting_thick_focus_desc">Au clavier ou au contacteur, la commande active a un contour plus épais avec un anneau intérieur contrasté, plus facile à suivre.</string>
+    <string name="setting_nick_markers">Formes devant les pseudos</string>
+    <string name="setting_nick_markers_desc">Une forme devant chaque pseudo, comme ● ou ▲, toujours la même pour un pseudo, pour distinguer les gens sans dépendre de la couleur. Les lecteurs d\'écran ne la lisent pas.</string>
+    <string name="art_zoom_in">Zoom avant</string>
+    <string name="art_zoom_out">Zoom arrière</string>
+    <string name="art_zoom_reset">Réinitialiser le zoom</string>
     <string name="section_accessibility">Accessibilité</string>
     <string name="settings_cat_accessibility_desc">Synthèse vocale du lecteur d\'écran pour les nouveaux messages</string>
     <string name="setting_read_own_messages_aloud">Lire aussi vos propres messages et actions</string>

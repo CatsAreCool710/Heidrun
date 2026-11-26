@@ -128,6 +128,11 @@
     <string name="setting_full_strength_text_desc">Описания, отметки времени и отправляемые сообщения отображаются основным цветом текста, а не бледным, в любой теме.</string>
     <string name="setting_thick_focus">Толстая рамка фокуса</string>
     <string name="setting_thick_focus_desc">При работе с клавиатурой или переключателем текущий элемент получает толстую рамку с контрастным внутренним кольцом, чтобы за ним было легче следить.</string>
+    <string name="setting_nick_markers">Фигуры перед никами</string>
+    <string name="setting_nick_markers_desc">Фигура перед каждым ником, например ● или ▲, всегда одна и та же для ника, чтобы различать людей без опоры на цвет. Программы чтения с экрана её не читают.</string>
+    <string name="art_zoom_in">Увеличить</string>
+    <string name="art_zoom_out">Уменьшить</string>
+    <string name="art_zoom_reset">Сбросить масштаб</string>
     <string name="section_accessibility">Специальные возможности</string>
     <string name="settings_cat_accessibility_desc">Озвучивание новых сообщений программой чтения с экрана</string>
     <string name="setting_read_own_messages_aloud">Также читать свои сообщения и действия</string>

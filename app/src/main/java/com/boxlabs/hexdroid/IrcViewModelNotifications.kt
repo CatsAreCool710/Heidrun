@@ -151,7 +151,7 @@ internal fun IrcViewModel.refreshConnectionNotification(statusOverride: String? 
                 appContext.getString(R.string.vm_notif_networks, wanted.size, namesWanted.joinToString(", "))
             } else {
                 val net = st.networks.firstOrNull { it.id == wanted.first() }
-                if (net != null) "${net.name} • ${net.host}:${net.port}" else appContext.getString(R.string.app_name)
+                if (net != null) "${net.name}, ${net.host}:${net.port}" else appContext.getString(R.string.app_name)
             }
             val netIdForIntent = st.activeNetworkId?.takeIf { wanted.contains(it) } ?: wanted.first()
             val statusTxt = if (!hasInternetConnection()) appContext.getString(R.string.vm_status_waiting_network)
@@ -183,7 +183,7 @@ internal fun IrcViewModel.refreshConnectionNotification(statusOverride: String? 
         appContext.getString(R.string.vm_notif_networks, displayIds.size, names.joinToString(", "))
     } else {
         val net = st.networks.firstOrNull { it.id == displayIds.first() }
-        if (net != null) "${net.name} • ${net.host}:${net.port}" else appContext.getString(R.string.app_name)
+        if (net != null) "${net.name}, ${net.host}:${net.port}" else appContext.getString(R.string.app_name)
     }
 
     val status = statusOverride ?: when {

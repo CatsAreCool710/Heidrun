@@ -240,7 +240,7 @@ private fun LogHitCard(
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    if (showWhere) "${hit.buffer} · ${hit.networkDir}" else hit.buffer,
+                    if (showWhere) "${hit.buffer}, ${hit.networkDir}" else hit.buffer,
                     style = MaterialTheme.typography.labelLarge,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,

@@ -629,6 +629,10 @@
     <string name="chat_delete_message_desc">Lo rimuove per tutti tramite il server</string>
     <string name="chat_delete_message_others_desc">Lo rimuove per tutti, se il server te lo consente</string>
     <string name="chat_delete_message_no_id">Impossibile eliminarlo: il server non ha assegnato un ID a questo messaggio</string>
+    <string name="chat_send_again">Invia di nuovo</string>
+    <string name="chat_delete_confirm_title">Eliminare questo messaggio?</string>
+    <string name="chat_delete_confirm_body">Viene rimosso per tutti nella conversazione, se il server lo consente. Non si può annullare.</string>
+    <string name="chat_cd_scroll_bottom_count">Vai in fondo, %1$d più recenti</string>
     <string name="chat_copy_messages">Copia messaggi…</string>
     <string name="chat_copy_messages_desc">Seleziona più messaggi da copiare</string>
     <string name="chat_message_actions">Azioni del messaggio</string>

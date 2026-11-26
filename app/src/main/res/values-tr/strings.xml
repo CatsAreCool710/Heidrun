@@ -629,6 +629,10 @@
     <string name="chat_delete_message_desc">Sunucu üzerinden herkes için kaldırır</string>
     <string name="chat_delete_message_others_desc">Sunucu izin veriyorsa herkes için kaldırır</string>
     <string name="chat_delete_message_no_id">Silinemez: sunucu bu mesaja bir kimlik vermedi</string>
+    <string name="chat_send_again">Yeniden gönder</string>
+    <string name="chat_delete_confirm_title">Bu mesaj silinsin mi?</string>
+    <string name="chat_delete_confirm_body">Sunucu izin verirse sohbetteki herkes için kaldırılır. Geri alınamaz.</string>
+    <string name="chat_cd_scroll_bottom_count">En alta kaydır, %1$d daha yeni</string>
     <string name="chat_copy_messages">Mesajları kopyala…</string>
     <string name="chat_copy_messages_desc">Kopyalamak için birden fazla mesaj seçin</string>
     <string name="chat_message_actions">Mesaj işlemleri</string>

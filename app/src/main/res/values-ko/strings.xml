@@ -629,6 +629,10 @@
     <string name="chat_delete_message_desc">서버를 통해 모든 사람에게서 삭제합니다</string>
     <string name="chat_delete_message_others_desc">서버가 허용하는 경우 모두에게서 삭제합니다</string>
     <string name="chat_delete_message_no_id">삭제할 수 없음: 서버가 이 메시지에 ID를 부여하지 않았습니다</string>
+    <string name="chat_send_again">다시 보내기</string>
+    <string name="chat_delete_confirm_title">이 메시지를 삭제할까요?</string>
+    <string name="chat_delete_confirm_body">서버가 허용하면 대화의 모든 사람에게서 삭제됩니다. 되돌릴 수 없습니다.</string>
+    <string name="chat_cd_scroll_bottom_count">맨 아래로 스크롤, 최신 %1$d개</string>
     <string name="chat_copy_messages">메시지 복사…</string>
     <string name="chat_copy_messages_desc">복사할 메시지를 여러 개 선택하세요</string>
     <string name="chat_message_actions">메시지 작업</string>

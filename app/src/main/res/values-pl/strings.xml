@@ -629,6 +629,10 @@
     <string name="chat_delete_message_desc">Usuwa ją u wszystkich przez serwer</string>
     <string name="chat_delete_message_others_desc">Usuwa ją dla wszystkich, jeśli serwer na to pozwala</string>
     <string name="chat_delete_message_no_id">Nie można usunąć: serwer nie nadał tej wiadomości identyfikatora</string>
+    <string name="chat_send_again">Wyślij ponownie</string>
+    <string name="chat_delete_confirm_title">Usunąć tę wiadomość?</string>
+    <string name="chat_delete_confirm_body">Zostanie usunięta dla wszystkich w rozmowie, jeśli serwer na to pozwala. Tego nie można cofnąć.</string>
+    <string name="chat_cd_scroll_bottom_count">Przewiń na dół, nowszych: %1$d</string>
     <string name="chat_copy_messages">Kopiuj wiadomości…</string>
     <string name="chat_copy_messages_desc">Zaznacz kilka wiadomości do skopiowania</string>
     <string name="chat_message_actions">Działania wiadomości</string>

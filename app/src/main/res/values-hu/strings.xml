@@ -629,6 +629,10 @@
     <string name="chat_delete_message_desc">A kiszolgálón keresztül mindenkinél eltávolítja</string>
     <string name="chat_delete_message_others_desc">Mindenkinél eltávolítja, ha a szerver engedi</string>
     <string name="chat_delete_message_no_id">Nem törölhető: a szerver nem adott azonosítót ennek az üzenetnek</string>
+    <string name="chat_send_again">Küldés újra</string>
+    <string name="chat_delete_confirm_title">Törlöd ezt az üzenetet?</string>
+    <string name="chat_delete_confirm_body">Mindenkinél eltűnik a beszélgetésből, ha a szerver engedi. Nem vonható vissza.</string>
+    <string name="chat_cd_scroll_bottom_count">Görgetés az aljára, %1$d újabb</string>
     <string name="chat_copy_messages">Üzenetek másolása…</string>
     <string name="chat_copy_messages_desc">Válassz ki több üzenetet a másoláshoz</string>
     <string name="chat_message_actions">Üzenetműveletek</string>

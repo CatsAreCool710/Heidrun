@@ -629,6 +629,10 @@
     <string name="chat_delete_message_desc">通过服务器为所有人删除</string>
     <string name="chat_delete_message_others_desc">若服务器允许，将为所有人删除</string>
     <string name="chat_delete_message_no_id">无法删除：服务器未给这条消息分配 ID</string>
+    <string name="chat_send_again">重新发送</string>
+    <string name="chat_delete_confirm_title">删除这条消息？</string>
+    <string name="chat_delete_confirm_body">如果服务器允许，它会对对话中的所有人删除。此操作无法撤销。</string>
+    <string name="chat_cd_scroll_bottom_count">滚动到底部，还有 %1$d 条更新</string>
     <string name="chat_copy_messages">复制消息…</string>
     <string name="chat_copy_messages_desc">选择多条消息以复制</string>
     <string name="chat_message_actions">消息操作</string>

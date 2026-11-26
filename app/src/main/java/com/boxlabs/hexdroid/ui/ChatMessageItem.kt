@@ -200,6 +200,7 @@ internal fun SingleMessageItem(
     val actionsLabel = stringResource(R.string.chat_message_actions)
     val replyLabel = fromNick?.let { stringResource(R.string.chat_reply_to, baseNick(it)) }
     val sendingLabel = stringResource(R.string.chat_sending)
+    val notDeliveredLabel = stringResource(R.string.chat_not_delivered)
     val linkUrls = remember(m.text) { messageUrls(m.text).distinct().take(3).toList() }
     val linkLabels = linkUrls.map { stringResource(R.string.chat_open_link, it) }
     // A sighted user taps the nick or a #channel in the line; these are the same as actions.
@@ -328,10 +329,12 @@ internal fun SingleMessageItem(
             .alpha(if (m.pending || m.failed) 0.5f else 1f)
     ) {
         if (m.failed) {
+            // Read as the message's state instead, so it isn't a stop of its own.
             Text(
-                stringResource(R.string.chat_not_delivered),
+                notDeliveredLabel,
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.error,
+                modifier = Modifier.clearAndSetSemantics { },
             )
         }
         if (m.replyToMsgId != null) {
@@ -445,6 +448,7 @@ internal fun SingleMessageItem(
                     listPosition?.let { collectionItemInfo = CollectionItemInfo(it.row, 1, 0, 1) }
                     if (spokenText != null && !copyRangeMode) contentDescription = spokenText
                     if (m.pending) stateDescription = sendingLabel
+                    else if (m.failed) stateDescription = notDeliveredLabel
                     else if (isFindCurrent) stateDescription = findCurrentLabel
                     // After a jump lands here, move the screen reader's focus to this message
                     // (FocusRequester only moves keyboard focus). Set only while wanted.

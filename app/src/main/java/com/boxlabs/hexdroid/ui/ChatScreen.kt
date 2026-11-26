@@ -861,6 +861,8 @@ fun ChatScreen(
     var selectedNick by remember { mutableStateOf("") }
     /** Message long-pressed: shown in a small context sheet with Copy / Reply options. */
     var longPressedMessage by remember { mutableStateOf<UiMessage?>(null) }
+    // Network, conversation and msgid of a message waiting on "Delete this message?".
+    var confirmRedact by remember { mutableStateOf<Triple<String, String, String>?>(null) }
     /** msgid awaiting a typed reaction, or null when the prompt is closed. */
     var customReactionFor by remember { mutableStateOf<String?>(null) }
     // The message whose reactions are being shown, and the reaction picked (null for all).
@@ -3179,7 +3181,7 @@ fun ChatScreen(
                     ) {
                         Icon(
                             imageVector = Icons.Default.KeyboardArrowUp,
-                            contentDescription = if (unreadCount > 0) stringResource(R.string.chat_cd_jump_unread) else null,
+                            contentDescription = null,
                             tint = MaterialTheme.colorScheme.onTertiaryContainer,
                             modifier = Modifier.size(16.dp),
                         )
@@ -3228,7 +3230,12 @@ fun ChatScreen(
                     Box(contentAlignment = Alignment.Center) {
                         Icon(
                             imageVector = Icons.Default.KeyboardArrowDown,
-                            contentDescription = stringResource(R.string.chat_cd_scroll_bottom),
+                            // How far there is to go: the list is newest-first, so the items
+                            // above the first one on screen are the newer ones.
+                            contentDescription = listState.firstVisibleItemIndex.let { newer ->
+                                if (newer > 0) stringResource(R.string.chat_cd_scroll_bottom_count, newer)
+                                else stringResource(R.string.chat_cd_scroll_bottom)
+                            },
                             tint = MaterialTheme.colorScheme.onPrimaryContainer,
                             modifier = Modifier.size(24.dp)
                         )
@@ -5418,6 +5425,23 @@ fun ChatScreen(
         )
     }
 
+    confirmRedact?.let { (net, buf, msgId) ->
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { confirmRedact = null },
+            title = { Text(stringResource(R.string.chat_delete_confirm_title)) },
+            text = { Text(stringResource(R.string.chat_delete_confirm_body)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    viewModel?.redactMessage(net, buf, msgId)
+                    confirmRedact = null
+                }) { Text(stringResource(R.string.delete)) }
+            },
+            dismissButton = {
+                TextButton(onClick = { confirmRedact = null }) { Text(stringResource(R.string.cancel)) }
+            },
+        )
+    }
+
     // Typed reaction: draft/react carries arbitrary text, not just emoji.
     customReactionFor?.let { reactMsgId ->
         var reactionText by remember(reactMsgId) { mutableStateOf("") }
@@ -5630,6 +5654,26 @@ fun ChatScreen(
                         }
                     )
                 }
+                // Send again, for one of ours the server refused.
+                if (ctxMsg.failed) {
+                    ListItem(
+                        headlineContent = { Text(stringResource(R.string.chat_send_again)) },
+                        leadingContent = {
+                            Icon(Icons.AutoMirrored.Filled.Send, contentDescription = null)
+                        },
+                        modifier = Modifier.focusHighlight().clickable {
+                            // "//" keeps a line that starts with "/" from running as a command.
+                            onSend(
+                                when {
+                                    ctxMsg.isAction -> "/me ${ctxMsg.text}"
+                                    ctxMsg.text.startsWith("/") -> "/${ctxMsg.text}"
+                                    else -> ctxMsg.text
+                                }
+                            )
+                            longPressedMessage = null
+                        }
+                    )
+                }
                 // Reply; only for channel/PM messages that have a real sender
                 if (ctxMsg.from != null && !ctxMsg.isMotd) {
                     ListItem(
@@ -5671,11 +5715,11 @@ fun ChatScreen(
                         },
                         modifier = if (redactId != null) {
                             Modifier.focusHighlight().clickable {
-                                viewModel.redactMessage(selNetId, selBufName, redactId)
+                                confirmRedact = Triple(selNetId, selBufName, redactId)
                                 longPressedMessage = null
                             }
                         } else {
-                            Modifier.alpha(0.5f)
+                            Modifier.alpha(0.5f).semantics { disabled() }
                         }
                     )
                 }

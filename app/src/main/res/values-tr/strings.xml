@@ -384,16 +384,16 @@
 
     <!-- Tour steps -->
     <string name="tour_add_network_title">Ağlarınız</string>
-    <string name="tour_add_network_body">Sunucu eklemek için Ağ ekle\'yi seçin veya mevcut olanları düzenleyin. Heydrun birkaç varsayılanla birlikte gelir.</string>
+    <string name="tour_add_network_body">Sağ alttaki Ağ ekle bir sunucu ekler; değiştirmek için listeden bir ağ seçin. Heydrun başlamak için birkaç ağla gelir.</string>
     <string name="tour_connect_title">Bağlan</string>
-    <string name="tour_connect_body">Bağlantı açmak için Bağlan\'a dokunun. Aynı anda birden fazla ağa bağlanabilirsiniz.</string>
+    <string name="tour_connect_body">Bağlanmak için ağın yanındaki Bağlan\'ı seçin. Aynı anda birden fazla ağa bağlı olabilirsiniz.</string>
     <string name="tour_switcher_title">Tampon listesi</string>
-    <string name="tour_switcher_body">Bu panel açık olan tüm sunucuları, kanalları ve özel mesajları listeler. Göstermek için kaydırın veya “Tampon listesi” düğmesine dokunun. Geçiş yapmak için herhangi bir öğeye dokunun</string>
+    <string name="tour_switcher_body">Sol üstteki Tampon listesi düğmesi açık tüm sunucu, kanal ve özel mesajları okunmamış sayılarıyla listeler; gitmek için birini seçin. Geniş ekranda liste solda kalır. Klavyede Ctrl+G ada göre, Alt+1–Alt+0 numaraya göre gider.</string>
     <string name="tour_send_title">Mesaj gönder</string>
-    <string name="tour_send_body">Sohbet etmek için buraya yazın. Slash komutları da çalışır: /join #kanal, /msg nick metin, /part, /whois nick, /me eylem metni ve daha fazlası.</string>
+    <string name="tour_send_body">Mesaj alanı en alttadır. Sohbet için oraya yazın; eğik çizgi komutları da çalışır: /join #kanal, /msg nick metin, /part, /whois nick, /me eylem ve daha fazlası.</string>
     <string name="tour_more_title">Daha fazla eylem</string>
     <string name="tour_step_of">%2$d adımdan %1$d.</string>
-    <string name="tour_more_body">Bu menü kanal listesi, dosya transferleri, yoksayma listesi, ağ ayarları ve daha fazlasına ulaşır. Op olduğunuzda kanal modu ve konu yönetimini de gösterir.</string>
+    <string name="tour_more_body">Sağ üstteki Daha fazla eylem kanal listesi, dosya aktarımları, yok sayma listesi, ağ ayarları ve daha fazlasını açar; op iseniz kanal modları ve konusunu da.</string>
     <string name="tour_settings_title">Görünüm ve ayarlar</string>
     <string name="tour_settings_body">Bir tema seçin, yazı tipi boyutunu, bildirim seslerini, gizlilik seçeneklerini ve çok daha fazlasını ayarlayın. Değişiklikler anında uygulanır.</string>
     <string name="tour_dcc_title">Dosya transferleri (DCC)</string>
@@ -406,6 +406,8 @@
     <string name="tour_support_action">Stormux Ekle</string>
     <string name="tour_replay_title">Bu turu tekrar oynat</string>
     <string name="tour_replay_body">Tanıtımı istediğiniz zaman Ayarlar\'daki Tanıtım turu bölümünden tekrar başlatabilirsiniz. Bitirmek için Bitti\'yi seçin.</string>
+    <string name="tour_a11y_title">Ekran okuyucular ve klavyeler</string>
+    <string name="tour_a11y_body">Ayarlar, Erişilebilirlik altında yeni mesajlar sesli okunabilir, ses veya titreşim verilebilir ve kimin yazdığı söylenebilir. Klavyede Ctrl+1–Ctrl+0 son mesajları okur, Alt+A etkinliği olan sonraki sohbete gider, /set her ayarı değiştirir. Kullanım kılavuzu hepsini anlatır.</string>
 
     <!-- Language names -->
     <!-- <string name="lang_en" translatable="false">English</string> -->

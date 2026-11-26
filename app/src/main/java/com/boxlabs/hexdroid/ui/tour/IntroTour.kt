@@ -56,9 +56,7 @@ fun buildIntroTour(context: Context? = null): List<IntroTourStep> {
             target = TourTarget.NETWORKS_ADD_FAB,
             title  = s(R.string.tour_add_network_title, "Your networks"),
             body   = s(R.string.tour_add_network_body,
-                "Choose Add network to add a server, or edit the ones already here. " +
-                "Heydrun ships with a few defaults, with Stormux first — " +
-                "so you can connect straight away."),
+                "Add network, at the bottom right, adds a server; choose a network in the list to change it. Heydrun comes with a few to start with."),
         ),
         // 2. Networks list — the Connect button
         IntroTourStep(
@@ -66,8 +64,7 @@ fun buildIntroTour(context: Context? = null): List<IntroTourStep> {
             target = TourTarget.NETWORKS_CONNECT_BUTTON,
             title  = s(R.string.tour_connect_title, "Connect"),
             body   = s(R.string.tour_connect_body,
-                "Tap Connect to open a connection. " +
-                "You can have multiple networks connected at once."),
+                "Choose Connect beside a network to connect to it. You can be connected to several networks at once."),
         ),
         // 3. Chat — buffer/channel switcher sidebar
         IntroTourStep(
@@ -75,9 +72,7 @@ fun buildIntroTour(context: Context? = null): List<IntroTourStep> {
             target = TourTarget.CHAT_BUFFER_DRAWER,
             title  = s(R.string.tour_switcher_title, "Buffer list"),
             body   = s(R.string.tour_switcher_body,
-                "This panel lists every server, channel, and private message you have open. " +
-                "Swipe or tap the “Buffer list” button to show it. " +
-                "Tap any item to switch to it — unread counts are shown here too."),
+                "The Buffer list button, at the top left, opens the list of every server, channel and private message you have open, with unread counts; choose one to go to it. On a wide screen the list stays on the left. With a keyboard, Ctrl+G goes to one by name, and Alt+1 to Alt+0 by number."),
         ),
         // 4. Chat — input box
         IntroTourStep(
@@ -85,8 +80,7 @@ fun buildIntroTour(context: Context? = null): List<IntroTourStep> {
             target = TourTarget.CHAT_INPUT,
             title  = s(R.string.tour_send_title, "Send messages"),
             body   = s(R.string.tour_send_body,
-                "Type here to chat. Slash commands work too: " +
-                "/join #channel, /msg nick text, /part, /whois nick, /me action text, and more."),
+                "The message field is at the bottom. Type there to chat; slash commands work too: /join #channel, /msg nick text, /part, /whois nick, /me action text, and more."),
         ),
         // 5. Chat — overflow menu
         IntroTourStep(
@@ -94,8 +88,7 @@ fun buildIntroTour(context: Context? = null): List<IntroTourStep> {
             target = TourTarget.CHAT_OVERFLOW_BUTTON,
             title  = s(R.string.tour_more_title, "More actions"),
             body   = s(R.string.tour_more_body,
-                "This menu reaches channel list, file transfers, ignore list, network settings, " +
-                "and more. It also shows channel mode and topic management when you're an op."),
+                "More actions, at the top right, opens the channel list, file transfers, ignore list, network settings and more, and channel modes and topic when you're an op."),
         ),
         // 6. Settings — appearance section
         IntroTourStep(
@@ -105,6 +98,15 @@ fun buildIntroTour(context: Context? = null): List<IntroTourStep> {
             body   = s(R.string.tour_settings_body,
                 "Choose a theme, adjust font size, tweak notification sounds, privacy options, " +
                 "and much more. Changes apply instantly — no restart needed."),
+        ),
+        // 6b. Settings — what there is for screen readers and keyboards
+        IntroTourStep(
+            screen = AppScreen.SETTINGS,
+            title  = s(R.string.tour_a11y_title, "Screen readers and keyboards"),
+            body   = s(R.string.tour_a11y_body,
+                "Settings, Accessibility can read new messages aloud, play sounds or vibrate, and say who's typing. " +
+                "With a keyboard, Ctrl+1 to Ctrl+0 read recent messages, Alt+A goes to the next conversation " +
+                "with activity, and /set changes any setting. The user guide lists everything."),
         ),
         // 7. Transfers — enable DCC toggle
         IntroTourStep(

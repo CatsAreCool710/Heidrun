@@ -384,16 +384,16 @@
 
     <!-- Tour steps -->
     <string name="tour_add_network_title">你的网络</string>
-    <string name="tour_add_network_body">选择“添加网络”来添加服务器，或编辑已有项。Heydrun 自带几个默认网络。</string>
+    <string name="tour_add_network_body">右下角的“添加网络”用于添加服务器；在列表中选择一个网络即可修改。Heydrun 自带几个网络供你开始使用。</string>
     <string name="tour_connect_title">连接</string>
-    <string name="tour_connect_body">点按“连接”以打开连接。你可以同时连接多个网络。</string>
+    <string name="tour_connect_body">选择网络旁的“连接”即可连接。你可以同时连接多个网络。</string>
     <string name="tour_switcher_title">缓冲区列表</string>
-    <string name="tour_switcher_body">此面板列出所有打开的服务器、频道和私聊。滑动或点按 “缓冲区列表” 按钮显示。点按任意项即可切换</string>
+    <string name="tour_switcher_body">左上角的“缓冲区列表”按钮会打开所有已打开的服务器、频道和私信列表，并显示未读数；选择一项即可前往。宽屏上列表一直显示在左侧。使用键盘时，Ctrl+G 按名称前往，Alt+1 到 Alt+0 按编号前往。</string>
     <string name="tour_send_title">发送消息</string>
-    <string name="tour_send_body">在此输入以聊天。斜杠命令同样可用：/join #channel、/msg nick text、/part、/whois nick、/me action text 等。</string>
+    <string name="tour_send_body">消息输入框在底部。在这里输入即可聊天；也可以使用斜杠命令：/join #频道、/msg 昵称 文本、/part、/whois 昵称、/me 动作等。</string>
     <string name="tour_more_title">更多操作</string>
     <string name="tour_step_of">第 %1$d 步，共 %2$d 步</string>
-    <string name="tour_more_body">此菜单可进入频道列表、文件传输、忽略列表、网络设置等。当你是 op 时还会显示频道模式和话题管理。</string>
+    <string name="tour_more_body">右上角的“更多操作”可打开频道列表、文件传输、忽略列表、网络设置等；你是管理员时还有频道模式和主题。</string>
     <string name="tour_settings_title">外观与设置</string>
     <string name="tour_settings_body">选择主题、调整字体大小、通知声音、隐私选项等等。更改即时生效。</string>
     <string name="tour_dcc_title">文件传输 (DCC)</string>
@@ -406,6 +406,8 @@
     <string name="tour_support_action">添加 Stormux</string>
     <string name="tour_replay_title">重新播放本导览</string>
     <string name="tour_replay_body">你随时可以在“设置”的“入门导览”中再次运行此向导。选择“完成”结束。</string>
+    <string name="tour_a11y_title">屏幕阅读器与键盘</string>
+    <string name="tour_a11y_body">在“设置”的“无障碍”中，可以朗读新消息、播放声音或振动，以及说出谁在输入。使用键盘时，Ctrl+1 到 Ctrl+0 朗读最近的消息，Alt+A 转到下一个有动态的对话，/set 可更改任何设置。用户指南列出了全部内容。</string>
 
     <!-- Language names -->
     <!-- <string name="lang_en" translatable="false">English</string> -->

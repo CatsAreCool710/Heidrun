@@ -384,16 +384,16 @@
 
     <!-- Tour steps -->
     <string name="tour_add_network_title">شبكاتك</string>
-    <string name="tour_add_network_body">اختر إضافة شبكة لإضافة خادم، أو عدّل الموجود. يأتي Heydrun مع بعض الشبكات الافتراضية.</string>
+    <string name="tour_add_network_body">«إضافة شبكة»، أسفل اليمين، تضيف خادمًا؛ اختر شبكة في القائمة لتغييرها. يأتي Heydrun ببعض الشبكات للبدء.</string>
     <string name="tour_connect_title">اتصال</string>
-    <string name="tour_connect_body">اضغط اتصال لفتح اتصال. يمكنك الاتصال بعدة شبكات في الوقت نفسه.</string>
+    <string name="tour_connect_body">اختر «اتصال» بجانب شبكة للاتصال بها. يمكنك الاتصال بعدة شبكات في الوقت نفسه.</string>
     <string name="tour_switcher_title">قائمة المخازن</string>
-    <string name="tour_switcher_body">تعرض هذه اللوحة كل الخوادم والقنوات والرسائل الخاصة المفتوحة. اسحب أو اضغط “قائمة المخازن” لإظهارها. اضغط على أي عنصر للتبديل إليه</string>
+    <string name="tour_switcher_body">زر «قائمة المخازن»، أعلى اليسار، يفتح قائمة كل خادم وقناة ورسالة خاصة مفتوحة، مع عدد غير المقروء؛ اختر أحدها للانتقال إليه. على الشاشة العريضة تبقى القائمة على اليسار. بلوحة المفاتيح، Ctrl+G ينتقل بالاسم، وAlt+1 إلى Alt+0 بالرقم.</string>
     <string name="tour_send_title">إرسال الرسائل</string>
-    <string name="tour_send_body">اكتب هنا للدردشة. أوامر السلاش تعمل أيضاً: ‎/join #channel، ‎/msg nick text، ‎/part، ‎/whois nick، ‎/me action text، وغيرها.</string>
+    <string name="tour_send_body">حقل الرسالة في الأسفل. اكتب فيه للدردشة؛ وتعمل أوامر الشرطة المائلة أيضًا: ‎/join #channel، ‎/msg nick text، ‎/part، ‎/whois nick، ‎/me action text، وغيرها.</string>
     <string name="tour_more_title">إجراءات إضافية</string>
     <string name="tour_step_of">الخطوة %1$d من %2$d</string>
-    <string name="tour_more_body">تصل هذه القائمة إلى قائمة القنوات، نقل الملفات، قائمة التجاهل، إعدادات الشبكة وأكثر. كما تُظهر إدارة وضع القناة والموضوع عندما تكون مشرفاً.</string>
+    <string name="tour_more_body">«إجراءات إضافية»، أعلى اليمين، يفتح قائمة القنوات ونقل الملفات وقائمة التجاهل وإعدادات الشبكة وغيرها، وأوضاع القناة وموضوعها عندما تكون مشرفًا.</string>
     <string name="tour_settings_title">المظهر والإعدادات</string>
     <string name="tour_settings_body">اختر نسقاً، اضبط حجم الخط، أصوات الإشعارات، خيارات الخصوصية وأكثر بكثير. تُطبَّق التغييرات فوراً.</string>
     <string name="tour_dcc_title">نقل الملفات (DCC)</string>
@@ -406,6 +406,8 @@
     <string name="tour_support_action">إضافة Stormux</string>
     <string name="tour_replay_title">إعادة تشغيل الجولة</string>
     <string name="tour_replay_body">يمكنك تشغيل الجولة التعريفية مجدداً في أي وقت من الإعدادات، ضمن الجولة التعريفية. اختر تم للإنهاء.</string>
+    <string name="tour_a11y_title">قارئات الشاشة ولوحات المفاتيح</string>
+    <string name="tour_a11y_body">في الإعدادات، إمكانية الوصول، يمكن قراءة الرسائل الجديدة بصوت عالٍ وتشغيل أصوات أو اهتزاز وقول من يكتب. بلوحة المفاتيح، Ctrl+1 إلى Ctrl+0 تقرأ الرسائل الأخيرة، وAlt+A ينتقل إلى المحادثة التالية ذات النشاط، و‎/set يغيّر أي إعداد. دليل المستخدم يذكر كل شيء.</string>
 
     <!-- Language names -->
     <!-- <string name="lang_en" translatable="false">English</string> -->

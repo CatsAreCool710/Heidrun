@@ -384,16 +384,16 @@
 
     <!-- Tour steps -->
     <string name="tour_add_network_title">ネットワーク</string>
-    <string name="tour_add_network_body">「ネットワークを追加」でサーバーを追加するか、既存のものを編集します。Heydrun にはいくつかのデフォルトが含まれています。</string>
+    <string name="tour_add_network_body">右下の「ネットワーク追加」でサーバーを追加します。一覧のネットワークを選ぶと変更できます。最初からいくつか用意されています。</string>
     <string name="tour_connect_title">接続</string>
-    <string name="tour_connect_body">「接続」をタップすると接続が開きます。複数のネットワークに同時に接続できます。</string>
+    <string name="tour_connect_body">ネットワーク横の「接続」を選ぶと接続します。複数のネットワークに同時に接続できます。</string>
     <string name="tour_switcher_title">バッファ一覧</string>
-    <string name="tour_switcher_body">このパネルには開いているすべてのサーバー、チャンネル、プライベートメッセージが表示されます。スワイプするか “バッファ一覧” ボタンをタップして表示します。任意の項目をタップすると切り替わります。</string>
+    <string name="tour_switcher_body">左上の「バッファ一覧」ボタンで、開いているサーバー・チャンネル・プライベートメッセージの一覧を未読数付きで開きます。選ぶと移動します。広い画面では一覧が左に表示されたままです。キーボードでは Ctrl+G で名前、Alt+1〜Alt+0 で番号で移動します。</string>
     <string name="tour_send_title">メッセージを送信</string>
-    <string name="tour_send_body">ここに入力してチャットします。スラッシュコマンドも使えます: /join #channel、/msg nick text、/part、/whois nick、/me action text など。</string>
+    <string name="tour_send_body">メッセージ欄は下にあります。ここに入力してチャットします。/join #channel、/msg nick text、/part、/whois nick、/me action text などのコマンドも使えます。</string>
     <string name="tour_more_title">その他の操作</string>
     <string name="tour_step_of">%2$d 中 %1$d 番目のステップ</string>
-    <string name="tour_more_body">このメニューからチャンネル一覧、ファイル転送、無視リスト、ネットワーク設定などにアクセスできます。オペレーター時にはチャンネルモードとトピック管理も表示されます。</string>
+    <string name="tour_more_body">右上の「その他の操作」で、チャンネル一覧、ファイル転送、無視リスト、ネットワーク設定などを開きます。オペレーターならチャンネルモードとトピックも。</string>
     <string name="tour_settings_title">外観と設定</string>
     <string name="tour_settings_body">テーマの選択、フォントサイズ、通知音、プライバシーオプションなど多数を調整できます。変更は即座に反映されます。</string>
     <string name="tour_dcc_title">ファイル転送 (DCC)</string>
@@ -406,6 +406,8 @@
     <string name="tour_support_action">Stormux を追加</string>
     <string name="tour_replay_title">ツアーを再生</string>
     <string name="tour_replay_body">ウォークスルーは設定の「イントロツアー」からいつでも再実行できます。「完了」を選んで終了します。</string>
+    <string name="tour_a11y_title">スクリーンリーダーとキーボード</string>
+    <string name="tour_a11y_body">設定のユーザー補助で、新着メッセージの読み上げ、サウンドや振動、入力中の人の読み上げを設定できます。キーボードでは Ctrl+1〜Ctrl+0 で最近のメッセージを読み、Alt+A で次の動きのある会話へ移動し、/set で任意の設定を変更できます。詳しくはユーザーガイドへ。</string>
 
     <!-- Language names -->
     <!-- <string name="lang_en" translatable="false">English</string> -->

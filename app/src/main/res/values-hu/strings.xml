@@ -384,16 +384,16 @@
 
     <!-- Tour steps -->
     <string name="tour_add_network_title">Hálózataid</string>
-    <string name="tour_add_network_body">Szerver hozzáadásához válaszd a Hálózat hozzáadása lehetőséget, vagy szerkeszd a meglévőket. A Heydrun alapból tartalmaz néhányat.</string>
+    <string name="tour_add_network_body">A jobb alsó Hálózat hozzáadás gomb szervert ad hozzá; a listában egy hálózatot választva módosíthatod. A Heydrun néhánnyal érkezik.</string>
     <string name="tour_connect_title">Kapcsolódás</string>
-    <string name="tour_connect_body">Koppints a Kapcsolódás-ra a csatlakozáshoz. Több hálózathoz is kapcsolódhatsz egyidőben.</string>
+    <string name="tour_connect_body">Válaszd a Csatlakozás gombot egy hálózat mellett. Egyszerre több hálózathoz is kapcsolódhatsz.</string>
     <string name="tour_switcher_title">Puffer lista</string>
-    <string name="tour_switcher_body">Ez a panel listáz minden szervert, csatornát és megnyitott privát üzenetet. Húzd el, vagy koppints a “Puffer lista” gombra a megjelenítéshez. Koppints bármely elemre a váltáshoz</string>
+    <string name="tour_switcher_body">A bal felső Puffer lista gomb megnyitja az összes nyitott szerver, csatorna és privát üzenet listáját az olvasatlanokkal; válassz egyet az odaugráshoz. Széles képernyőn a lista balra marad. Billentyűzettel Ctrl+G név, Alt+1–Alt+0 szám szerint ugrik.</string>
     <string name="tour_send_title">Üzenetküldés</string>
-    <string name="tour_send_body">Ide írva cseveghetsz. Perjeles parancsok is használhatók: /join #csatorna, /msg becenév szöveg, /part, /whois becenév, /me cselekvés szöveg, stb.</string>
+    <string name="tour_send_body">Az üzenetmező alul van. Írj oda a csevegéshez; a perjeles parancsok is működnek: /join #csatorna, /msg nick szöveg, /part, /whois nick, /me cselekvés és mások.</string>
     <string name="tour_more_title">További műveletek</string>
     <string name="tour_step_of">%1$d. lépés a(z) %2$d közül</string>
-    <string name="tour_more_body">Ebben a menüben érhető el a csatornalista, fájlátvitelek, mellőzési lista, hálózati beállítások és egyebek. Emellett csatonamódokat és topikkezelést is tartalmaz, ha Op vagy.</string>
+    <string name="tour_more_body">A jobb felső További műveletek megnyitja a csatornalistát, fájlátvitelt, tiltólistát, hálózati beállításokat és mást, operátorként a csatornamódokat és a témát is.</string>
     <string name="tour_settings_title">Megjelenés &amp; beállítások</string>
     <string name="tour_settings_body">Válassz témát, állítsd be a betűméretet, értesítési hangokat, adatvédelmi lehetőségeket és még sok egyebet. A módosítások azonnaliak.</string>
     <string name="tour_dcc_title">Fájlátvitelek (DCC)</string>
@@ -406,6 +406,8 @@
     <string name="tour_support_action">Stormux hozzáadása</string>
     <string name="tour_replay_title">Bemutató újrakezdése</string>
     <string name="tour_replay_body">Az áttekintést bármikor újrakezdheted a Beállításokban, a Bemutató résznél. Befejezéshez válaszd a Kész gombot.</string>
+    <string name="tour_a11y_title">Képernyőolvasók és billentyűzetek</string>
+    <string name="tour_a11y_body">A Beállítások, Akadálymentesség alatt felolvashatók az új üzenetek, hang vagy rezgés jelezhet, és bemondja, ki gépel. Billentyűzettel a Ctrl+1–Ctrl+0 a legutóbbi üzeneteket olvassa, az Alt+A a következő aktív beszélgetésre ugrik, a /set bármely beállítást módosít. A kézikönyv mindent leír.</string>
 
     <!-- Language names -->
     <!-- <string name="lang_en" translatable="false">English</string> -->

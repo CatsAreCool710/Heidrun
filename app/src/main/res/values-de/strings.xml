@@ -384,16 +384,16 @@
 
     <!-- Tour steps -->
     <string name="tour_add_network_title">Deine Netzwerke</string>
-    <string name="tour_add_network_body">Wähle Netzwerk hinzufügen, um einen Server hinzuzufügen, oder bearbeite die vorhandenen. Heydrun bringt einige Vorgaben mit.</string>
+    <string name="tour_add_network_body">„Netzwerk hinzufügen“ unten rechts fügt einen Server hinzu; wähle ein Netzwerk in der Liste, um es zu ändern. Heydrun bringt einige zum Start mit.</string>
     <string name="tour_connect_title">Verbinden</string>
-    <string name="tour_connect_body">Tippe auf Verbinden, um eine Verbindung aufzubauen. Du kannst mit mehreren Netzwerken gleichzeitig verbunden sein.</string>
+    <string name="tour_connect_body">Wähle „Verbinden“ neben einem Netzwerk, um dich zu verbinden. Du kannst mit mehreren Netzwerken gleichzeitig verbunden sein.</string>
     <string name="tour_switcher_title">Pufferliste</string>
-    <string name="tour_switcher_body">Dieses Panel listet jeden geöffneten Server, Kanal und privaten Chat auf. Wische oder tippe auf “Pufferliste”, um es anzuzeigen. Tippe auf einen Eintrag, um dorthin zu wechseln</string>
+    <string name="tour_switcher_body">Die Schaltfläche „Pufferliste“ oben links öffnet die Liste aller offenen Server, Kanäle und privaten Nachrichten mit Ungelesen-Zahlen; wähle einen Eintrag, um dorthin zu gehen. Auf breiten Bildschirmen bleibt die Liste links. Mit Tastatur: Strg+G nach Name, Alt+1 bis Alt+0 nach Nummer.</string>
     <string name="tour_send_title">Nachrichten senden</string>
-    <string name="tour_send_body">Hier tippst du zum Chatten. Slash-Befehle funktionieren ebenfalls: /join #channel, /msg nick text, /part, /whois nick, /me action text und mehr.</string>
+    <string name="tour_send_body">Das Nachrichtenfeld ist unten. Tippe dort, um zu chatten; Slash-Befehle gehen auch: /join #kanal, /msg nick text, /part, /whois nick, /me aktion und mehr.</string>
     <string name="tour_more_title">Weitere Aktionen</string>
     <string name="tour_step_of">Schritt %1$d von %2$d</string>
-    <string name="tour_more_body">Über dieses Menü erreichst du Kanalliste, Dateiübertragungen, Ignorierliste, Netzwerkeinstellungen und mehr. Als Op findest du dort auch die Verwaltung von Kanalmodi und Thema.</string>
+    <string name="tour_more_body">„Weitere Aktionen“ oben rechts öffnet Kanalliste, Dateiübertragungen, Ignorierliste, Netzwerkeinstellungen und mehr, als Op auch Kanalmodi und Thema.</string>
     <string name="tour_settings_title">Darstellung &amp; Einstellungen</string>
     <string name="tour_settings_body">Wähle ein Design, passe die Schriftgröße an, ändere Benachrichtigungstöne, Datenschutzoptionen und vieles mehr. Änderungen greifen sofort.</string>
     <string name="tour_dcc_title">Dateiübertragungen (DCC)</string>
@@ -406,6 +406,8 @@
     <string name="tour_support_action">Stormux hinzufügen</string>
     <string name="tour_replay_title">Diese Tour wiederholen</string>
     <string name="tour_replay_body">Du kannst den Rundgang jederzeit in den Einstellungen unter Einführungstour erneut starten. Wähle Fertig zum Beenden.</string>
+    <string name="tour_a11y_title">Screenreader und Tastaturen</string>
+    <string name="tour_a11y_body">Unter Einstellungen, Bedienungshilfen lassen sich neue Nachrichten vorlesen, Töne oder Vibration abspielen und ansagen, wer tippt. Mit Tastatur lesen Strg+1 bis Strg+0 die letzten Nachrichten, Alt+A geht zur nächsten Unterhaltung mit Aktivität und /set ändert jede Einstellung. Das Handbuch listet alles.</string>
 
     <!-- Language names -->
     <!-- <string name="lang_en" translatable="false">English</string> -->

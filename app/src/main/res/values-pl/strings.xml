@@ -384,16 +384,16 @@
 
     <!-- Tour steps -->
     <string name="tour_add_network_title">Twoje sieci</string>
-    <string name="tour_add_network_body">Wybierz Dodaj sieć, aby dodać serwer, lub edytuj istniejące. Heydrun zawiera kilka domyślnych.</string>
+    <string name="tour_add_network_body">Dodaj sieć, w prawym dolnym rogu, dodaje serwer; wybierz sieć z listy, by ją zmienić. Heydrun ma kilka na start.</string>
     <string name="tour_connect_title">Połącz</string>
-    <string name="tour_connect_body">Dotknij Połącz, aby otworzyć połączenie. Możesz mieć wiele sieci połączonych jednocześnie.</string>
+    <string name="tour_connect_body">Wybierz Połącz obok sieci, by się połączyć. Możesz być połączony z kilkoma sieciami naraz.</string>
     <string name="tour_switcher_title">Lista buforów</string>
-    <string name="tour_switcher_body">Ten panel pokazuje wszystkie otwarte serwery, kanały i wiadomości prywatne. Przesuń lub dotknij “Lista buforów”, aby go pokazać. Dotknij elementu, aby się na niego przełączyć</string>
+    <string name="tour_switcher_body">Przycisk Lista buforów, w lewym górnym rogu, otwiera listę otwartych serwerów, kanałów i wiadomości prywatnych z liczbą nieprzeczytanych; wybierz jeden, by przejść. Na szerokim ekranie lista zostaje po lewej. Z klawiatury Ctrl+G przechodzi po nazwie, Alt+1–Alt+0 po numerze.</string>
     <string name="tour_send_title">Wysyłanie wiadomości</string>
-    <string name="tour_send_body">Pisz tutaj, aby rozmawiać. Komendy slash też działają: /join #kanał, /msg nick tekst, /part, /whois nick, /me akcja tekst i inne.</string>
+    <string name="tour_send_body">Pole wiadomości jest na dole. Pisz tam, by czatować; działają też polecenia: /join #kanał, /msg nick tekst, /part, /whois nick, /me akcja i inne.</string>
     <string name="tour_more_title">Więcej akcji</string>
     <string name="tour_step_of">krok %1$d z %2$d</string>
-    <string name="tour_more_body">To menu prowadzi do listy kanałów, transferów plików, listy ignorowanych, ustawień sieci i więcej. Pokazuje też zarządzanie trybem kanału i tematem, gdy jesteś op.</string>
+    <string name="tour_more_body">Więcej akcji, w prawym górnym rogu, otwiera listę kanałów, przesyłanie plików, listę ignorowanych, ustawienia sieci i inne, a jako op tryby i temat kanału.</string>
     <string name="tour_settings_title">Wygląd i ustawienia</string>
     <string name="tour_settings_body">Wybierz motyw, dostosuj rozmiar czcionki, dźwięki powiadomień, opcje prywatności i wiele więcej. Zmiany stosowane są natychmiast.</string>
     <string name="tour_dcc_title">Transfery plików (DCC)</string>
@@ -406,6 +406,8 @@
     <string name="tour_support_action">Dodaj Stormux</string>
     <string name="tour_replay_title">Powtórz przewodnik</string>
     <string name="tour_replay_body">Przewodnik możesz uruchomić ponownie w dowolnym momencie w Ustawieniach, w sekcji Przewodnik. Wybierz Gotowe, aby zakończyć.</string>
+    <string name="tour_a11y_title">Czytniki ekranu i klawiatury</string>
+    <string name="tour_a11y_body">W Ustawienia, Dostępność można czytać na głos nowe wiadomości, mieć dźwięki lub wibracje i słyszeć, kto pisze. Z klawiatury Ctrl+1–Ctrl+0 czytają ostatnie wiadomości, Alt+A przechodzi do następnej aktywnej rozmowy, a /set zmienia każde ustawienie. Przewodnik opisuje wszystko.</string>
 
     <!-- Language names -->
     <!-- <string name="lang_en" translatable="false">English</string> -->

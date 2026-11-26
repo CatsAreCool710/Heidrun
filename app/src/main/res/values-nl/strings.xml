@@ -384,16 +384,16 @@
 
     <!-- Tour steps -->
     <string name="tour_add_network_title">Jouw netwerken</string>
-    <string name="tour_add_network_body">Kies Netwerk toevoegen om een server toe te voegen, of bewerk de bestaande. Heydrun heeft een paar standaardnetwerken.</string>
+    <string name="tour_add_network_body">Netwerk toevoegen, rechtsonder, voegt een server toe; kies een netwerk in de lijst om het te wijzigen. Heydrun heeft er een paar om mee te beginnen.</string>
     <string name="tour_connect_title">Verbinden</string>
-    <string name="tour_connect_body">Tik op Verbinden om een verbinding te openen. Je kunt meerdere netwerken tegelijk verbinden.</string>
+    <string name="tour_connect_body">Kies Verbinden naast een netwerk om ermee te verbinden. Je kunt met meerdere netwerken tegelijk verbonden zijn.</string>
     <string name="tour_switcher_title">Bufferlijst</string>
-    <string name="tour_switcher_body">Dit paneel toont alle geopende servers, kanalen en privéberichten. Veeg of tik op “Bufferlijst” om het te tonen. Tik op een item om ernaartoe te schakelen</string>
+    <string name="tour_switcher_body">De knop Bufferlijst, linksboven, opent de lijst van alle open servers, kanalen en privéberichten, met ongelezen aantallen; kies er een om erheen te gaan. Op een breed scherm blijft de lijst links. Met een toetsenbord gaat Ctrl+G op naam en Alt+1 tot Alt+0 op nummer.</string>
     <string name="tour_send_title">Berichten versturen</string>
-    <string name="tour_send_body">Typ hier om te chatten. Slash-commando\'s werken ook: /join #kanaal, /msg nick tekst, /part, /whois nick, /me actie tekst, en meer.</string>
+    <string name="tour_send_body">Het berichtveld staat onderaan. Typ daar om te chatten; slash-opdrachten werken ook: /join #kanaal, /msg nick tekst, /part, /whois nick, /me actie en meer.</string>
     <string name="tour_more_title">Meer acties</string>
     <string name="tour_step_of">stap %1$d van %2$d</string>
-    <string name="tour_more_body">Dit menu opent de kanaallijst, bestandsoverdrachten, negeerlijst, netwerkinstellingen en meer. Het toont ook kanaalmodus- en topic-beheer wanneer je op bent.</string>
+    <string name="tour_more_body">Meer acties, rechtsboven, opent de kanaallijst, bestandsoverdrachten, negeerlijst, netwerkinstellingen en meer, en kanaalmodi en onderwerp als je op bent.</string>
     <string name="tour_settings_title">Uiterlijk &amp; instellingen</string>
     <string name="tour_settings_body">Kies een thema, pas lettergrootte, meldingsgeluiden, privacy-opties en meer aan. Wijzigingen worden direct toegepast.</string>
     <string name="tour_dcc_title">Bestandsoverdrachten (DCC)</string>
@@ -406,6 +406,8 @@
     <string name="tour_support_action">Stormux toevoegen</string>
     <string name="tour_replay_title">Tour opnieuw afspelen</string>
     <string name="tour_replay_body">Je kunt de rondleiding altijd opnieuw starten via Instellingen, bij Introductierondleiding. Kies Klaar om te eindigen.</string>
+    <string name="tour_a11y_title">Schermlezers en toetsenborden</string>
+    <string name="tour_a11y_body">Onder Instellingen, Toegankelijkheid kun je nieuwe berichten laten voorlezen, geluiden of trillingen krijgen en horen wie typt. Met een toetsenbord lezen Ctrl+1 tot Ctrl+0 recente berichten, gaat Alt+A naar het volgende actieve gesprek en wijzigt /set elke instelling. De handleiding noemt alles.</string>
 
     <!-- Language names -->
     <!-- <string name="lang_en" translatable="false">English</string> -->

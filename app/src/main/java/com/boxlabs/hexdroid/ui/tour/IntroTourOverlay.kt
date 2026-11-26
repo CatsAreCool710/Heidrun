@@ -76,10 +76,18 @@ import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.semantics.focused
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.traversalIndex
 import com.boxlabs.hexdroid.ui.focusHighlight
 import com.boxlabs.hexdroid.ui.tvInitialFocus
 import androidx.compose.ui.layout.onSizeChanged
@@ -151,7 +159,32 @@ fun IntroTourOverlay(
         val gapPx   = with(density) { 12.dp.toPx() }
         val marginPx = with(density) { 16.dp.toPx() }
 
-        Box(modifier = Modifier.fillMaxSize()) {
+        // Each new step moves the screen reader to its title, so it reads on from there: the
+        // text, then the buttons. Cleared a moment later so the next step can move it again.
+        var focusTitle by remember(stepIndex) { mutableStateOf(false) }
+        LaunchedEffect(stepIndex, showFallbackCard, primaryRect != null) {
+            if (primaryRect != null || showFallbackCard) {
+                delay(150)
+                focusTitle = true
+                delay(600)
+                focusTitle = false
+            }
+        }
+
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                // From a keyboard: Escape skips, Page Down goes on, Page Up goes back.
+                .onPreviewKeyEvent { ev ->
+                    if (ev.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
+                    when (ev.key) {
+                        Key.Escape -> { onSkip(); true }
+                        Key.PageDown -> { onNext(); true }
+                        Key.PageUp -> { onBack?.invoke(); onBack != null }
+                        else -> false
+                    }
+                }
+        ) {
             // Scrim + cutout
             CanvasScrim(rect = targetRect, screenWpx = screenWpx, screenHpx = screenHpx)
 
@@ -254,6 +287,7 @@ fun IntroTourOverlay(
                     val bodyText = if (usingFallback && step.fallbackBody != null) step.fallbackBody else step.body
                     Column(
                         modifier = Modifier
+                            .semantics { isTraversalGroup = true }
                             .padding(horizontal = 16.dp, vertical = 12.dp)
                             .verticalScroll(rememberScrollState()),
                         verticalArrangement = Arrangement.spacedBy(10.dp)
@@ -267,11 +301,17 @@ fun IntroTourOverlay(
                             Text(
                                 step.title,
                                 style = MaterialTheme.typography.titleMedium,
-                                modifier = Modifier.weight(1f).semantics { heading() },
+                                modifier = Modifier.weight(1f).semantics {
+                                    heading()
+                                    if (focusTitle) focused = true
+                                },
                             )
+                            // Shown beside the title, read last: after the step and its buttons.
                             IconButton(
                                 onClick = onSkip,
-                                modifier = Modifier.focusHighlight(CircleShape),
+                                modifier = Modifier
+                                    .semantics { traversalIndex = 1f }
+                                    .focusHighlight(CircleShape),
                             ) {
                                 Icon(
                                     Icons.Default.Close,

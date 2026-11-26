@@ -384,16 +384,16 @@
 
     <!-- Tour steps -->
     <string name="tour_add_network_title">내 네트워크</string>
-    <string name="tour_add_network_body">네트워크 추가를 선택해 서버를 추가하거나 기존 항목을 편집하세요. Heydrun에는 몇 가지 기본값이 포함되어 있습니다.</string>
+    <string name="tour_add_network_body">오른쪽 아래의 네트워크 추가로 서버를 추가합니다. 목록에서 네트워크를 선택하면 바꿀 수 있습니다. 처음부터 몇 개가 들어 있습니다.</string>
     <string name="tour_connect_title">연결</string>
-    <string name="tour_connect_body">연결을 탭하여 연결을 엽니다. 여러 네트워크를 동시에 연결할 수 있습니다.</string>
+    <string name="tour_connect_body">네트워크 옆의 연결을 선택하면 연결됩니다. 여러 네트워크에 동시에 연결할 수 있습니다.</string>
     <string name="tour_switcher_title">버퍼 목록</string>
-    <string name="tour_switcher_body">이 패널은 열려 있는 모든 서버, 채널, 개인 메시지를 표시합니다. 스와이프하거나 “버퍼 목록” 버튼을 탭하여 표시하세요. 항목을 탭하여 전환할 수 있습니다</string>
+    <string name="tour_switcher_body">왼쪽 위의 버퍼 목록 버튼은 열린 서버, 채널, 개인 메시지 목록을 읽지 않은 수와 함께 엽니다. 하나를 선택하면 이동합니다. 넓은 화면에서는 목록이 왼쪽에 계속 보입니다. 키보드로는 Ctrl+G로 이름, Alt+1~Alt+0으로 번호로 이동합니다.</string>
     <string name="tour_send_title">메시지 보내기</string>
-    <string name="tour_send_body">여기에 입력하여 채팅하세요. 슬래시 명령도 사용할 수 있습니다: /join #channel, /msg nick text, /part, /whois nick, /me action text 등.</string>
+    <string name="tour_send_body">메시지 입력란은 아래에 있습니다. 여기에 입력해 대화하세요. /join #channel, /msg nick text, /part, /whois nick, /me action text 같은 명령도 됩니다.</string>
     <string name="tour_more_title">추가 작업</string>
     <string name="tour_step_of">%2$d단계 중 %1$d단계</string>
-    <string name="tour_more_body">이 메뉴에서 채널 목록, 파일 전송, 무시 목록, 네트워크 설정 등에 접근할 수 있습니다. 운영자일 때는 채널 모드와 주제 관리도 표시됩니다.</string>
+    <string name="tour_more_body">오른쪽 위의 추가 작업은 채널 목록, 파일 전송, 무시 목록, 네트워크 설정 등을 엽니다. 운영자일 때는 채널 모드와 주제도 있습니다.</string>
     <string name="tour_settings_title">모양 및 설정</string>
     <string name="tour_settings_body">테마 선택, 글꼴 크기, 알림음, 개인 정보 보호 옵션 등을 조정하세요. 변경 사항은 즉시 적용됩니다.</string>
     <string name="tour_dcc_title">파일 전송 (DCC)</string>
@@ -406,6 +406,8 @@
     <string name="tour_support_action">Stormux 추가</string>
     <string name="tour_replay_title">이 투어 다시 보기</string>
     <string name="tour_replay_body">설정의 소개 둘러보기에서 언제든지 다시 실행할 수 있습니다. 완료를 선택해 종료하세요.</string>
+    <string name="tour_a11y_title">스크린 리더와 키보드</string>
+    <string name="tour_a11y_body">설정의 접근성에서 새 메시지 소리 내어 읽기, 소리나 진동, 입력 중인 사람 알리기를 설정할 수 있습니다. 키보드로는 Ctrl+1~Ctrl+0으로 최근 메시지를 읽고, Alt+A로 다음 활동 있는 대화로 가며, /set으로 모든 설정을 바꿉니다. 사용자 가이드에 모두 있습니다.</string>
 
     <!-- Language names -->
     <!-- <string name="lang_en" translatable="false">English</string> -->

@@ -1,0 +1,72 @@
+# Getting started
+
+## First run
+
+The first time you open Heydrun, it asks for your language and a nickname. Your nickname is used on all the built-in networks. It can be up to 16 characters.
+
+Android then asks whether Heydrun may show notifications. Allow it if you want to hear about mentions and private messages while Heydrun is in the background.
+
+A short tour follows. It walks through the main screens. You can run it again at any time from Settings, under Intro tour.
+
+## Connect to a network
+
+1. Open the Networks screen. Heydrun comes with a few networks already set up, with Stormux at the top.
+2. Choose a network, then choose Connect.
+3. When you're connected, Heydrun opens the network's server buffer, where the server's messages appear.
+
+You can be connected to several networks at once.
+
+Stormux joins #heydrun for you when it connects. That's Heydrun's support channel, so you can ask questions there.
+
+## Add a network
+
+On the Networks screen, choose Add network. The fields you need are:
+
+- **Network Name**: what Heydrun calls the network.
+- **Host**: the server's address, for example irc.libera.chat.
+- **Port**: usually 6697 for TLS.
+- **Use TLS**: leave this on unless the network has no TLS.
+- **Nickname** and **Alternate Nick**: the alternate is used if your nickname is taken.
+- **Auto-join Channels**: one per line. A channel with a key is written `#channel key`.
+
+Everything else can be left as it is. The [settings reference](reference.md#network-options) describes each option.
+
+## Join and leave channels
+
+- Type `/join #channel` in the message field and send it.
+- To find channels, type `/list`, or choose Channel list from the More actions menu.
+- To leave, type `/part`, or close the buffer.
+
+To join a channel every time you connect, add it to the network's Auto-join Channels.
+
+## Talk to someone privately
+
+Type `/query nick`, or `/msg nick message`. Each private conversation gets its own buffer.
+
+## Move between conversations
+
+The buffer list holds every server, channel and private conversation you have open. Each one says how many messages are unread and whether you were mentioned.
+
+## Log in to your account
+
+Most networks let you register your nickname, so nobody else can use it. Once you have an account, let Heydrun log you in as you connect:
+
+1. Edit the network.
+2. Under SASL Authentication, turn on Enable SASL.
+3. Leave the Mechanism as PLAIN unless the network recommends another.
+4. Enter your account name as the Username and your Password.
+
+To register a new account, use `/register` on networks that support it, or `/ns REGISTER password email` on networks with NickServ. Each network's website says which.
+
+## Use a bouncer
+
+A bouncer, such as ZNC or soju, stays connected for you and replays what you missed. Edit the network, turn on Bouncer Mode, and choose the bouncer type. Heydrun then skips auto-join and asks the bouncer for the messages you missed. The [settings reference](reference.md#bouncers) explains the username format for each bouncer.
+
+## Stay connected
+
+Android may stop Heydrun in the background to save battery. If you lose your connection while the screen is off, see [Troubleshooting](troubleshooting.md#heydrun-disconnects-in-the-background).
+
+## Next
+
+- [Using Heydrun with a screen reader](screen-readers.md)
+- [Commands](commands.md)

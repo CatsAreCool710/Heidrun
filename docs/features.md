@@ -1,0 +1,62 @@
+# Features
+
+## Made for screen readers
+
+Heydrun is built and tested with TalkBack. Messages have screen reader actions, new messages can be read aloud, focus follows you when you jump, and every control has a spoken name. See [Using Heydrun with a screen reader](screen-readers.md).
+
+## Networks
+
+- Connect to several networks at once. Each has its own nick, login, channels and settings.
+- Stormux, home of Heydrun's support channel, is set up already, along with other popular networks.
+- Log in with SASL: PLAIN, SCRAM-SHA-256 or EXTERNAL, which uses a client certificate. Heydrun can make a certificate for each network.
+- Connect through a SOCKS proxy or Tor, including .onion addresses.
+- Use a ZNC or soju bouncer, with history replay and a separate history for each device.
+- Open `irc://` and `ircs://` links from other apps.
+- Stay connected in the background, reconnect automatically, and reconnect after your phone restarts.
+- Push notifications through UnifiedPush, on servers that support it, so you can get messages without staying connected.
+
+## Chatting
+
+- Channels, private messages, notices and actions.
+- Replies, emoji reactions and message deletion, on servers that support them.
+- Search one conversation with `/find`, or every conversation on a network with `/gsearch`.
+- A list of the messages that mention you, with `/mentions`.
+- Nick completion with Tab, and command suggestions as you type `/`.
+- Your own commands, with custom aliases.
+- Ask before sending long pastes, with the option to upload them to a paste site.
+- Typing indicators and read receipts, both optional.
+- Image and video previews, and web page titles, when you turn them on.
+- mIRC and ANSI colours, and text art that fits on screen.
+
+## IRCv3
+
+Heydrun supports a wide range of IRCv3 features, including chat history, read markers, account registration, message tags, replies, reactions, redaction, multiline messages, MONITOR and Strict Transport Security. The [settings reference](reference.md#network-options) explains how to choose which ones Heydrun asks for.
+
+## Security and privacy
+
+- TLS by default, with a warning before any unencrypted connection.
+- End-to-end encryption for channels and private messages: +AGE, +AGM and FiSH. See [Encryption](encryption.md).
+- Trust on first use for self-signed certificates.
+- No ads, no trackers, no account. See [Privacy](privacy.md).
+
+## Channel operators and IRC operators
+
+- Kick, ban, quiet, op and voice with commands or menus, and see the ban, quiet and exception lists.
+- An IRCop tools screen and commands for network operators.
+
+## File transfers
+
+- Send and receive files with DCC, and chat directly with DCC CHAT.
+- TLS-encrypted transfers and chats (SDCC), resuming interrupted transfers, and IPv6.
+
+## Scripting
+
+`.hex` scripts can add commands, react to messages and other events, show their own screens, and call web services. Scripts run sandboxed. See [Scripting](hex-scripting.md).
+
+## And more
+
+- Themes, fonts and text sizes.
+- Chat logs, with export.
+- Backup and restore of your networks and settings, including backups made by HexDroid.
+- English and 15 other languages.
+- Phones, tablets, Chromebooks and Android TV.

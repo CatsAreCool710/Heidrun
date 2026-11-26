@@ -1,0 +1,63 @@
+# Troubleshooting
+
+If none of this helps, ask in #heydrun on irc.stormux.org, or report the problem at https://github.com/CatsAreCool710/Heydrun/issues. See [Reporting a problem](#reporting-a-problem) for what to include.
+
+## Heydrun won't connect
+
+- **Check the address and port.** Most networks use port 6697 for TLS. Port 6667 is usually for unencrypted connections, which need Use TLS turned off.
+- **"Insecure connection blocked"**: the network is set up without TLS. Heydrun asks before sending your messages and password unencrypted. If the network has TLS, turn on Use TLS and use its TLS port instead. Otherwise choose Allow & Connect.
+- **Certificate errors**: the server's certificate couldn't be checked. This is normal for servers with self-signed certificates. If you trust the server, turn on Allow invalid certificates in the network's settings. Heydrun then remembers the certificate and warns you if it changes. If the server has a Strict Transport Security policy, certificate errors can't be bypassed.
+- **A server on your home network**: on Android 17 and later, connecting to a local address, such as a bouncer at home, needs the Local Network permission. Heydrun asks for it when you connect.
+- **Through Tor**: make sure Orbot or Tor Browser is running, and that the network allows Tor connections. Many networks require SASL over Tor.
+
+To see exactly what's going on, turn on Raw protocol log in Settings, under IRC. Each network then gets a Raw buffer showing every line sent and received, with passwords hidden.
+
+## Heydrun disconnects in the background
+
+Android stops apps in the background to save battery. To stay connected:
+
+1. Turn on Keep the connection alive in Settings, under IRC. Heydrun then shows a notification while it's connected.
+2. Turn off battery optimisation for Heydrun. In Settings, choose Open app settings, then set battery use to Unrestricted. The wording differs between phone makers.
+3. On some phones, including OnePlus, Samsung and Xiaomi, also allow background activity and auto-launch, and lock Heydrun in the recent apps list.
+
+If your server supports it, Push notifications can tell you about messages without Heydrun staying connected.
+
+## No notifications
+
+- Check that Android allows Heydrun to show notifications, in Android's settings for the app.
+- Check Enable notifications, Highlight notifications and Private message notifications in Settings, under Notifications.
+- You don't get a notification for messages in the conversation you have open on screen.
+- To be notified when a word other than your nick is said, add it under Highlights.
+
+## My nick is taken
+
+Heydrun connects with your Alternate Nick instead. If Regain primary nick is on, it keeps trying to switch back for a few minutes.
+
+If the nick is yours and registered, someone, or an old connection of yours, may be using it. Use `/ns GHOST nick password` or `/ns RECOVER nick password`, depending on the network's services.
+
+## Logging in fails
+
+- Check the SASL Username and Password. The username is your account name, which may differ from your nick.
+- SCRAM-SHA-256 and EXTERNAL need the network to support them. If unsure, use PLAIN.
+- With EXTERNAL and a certificate Heydrun made, the certificate is new after you reinstall Heydrun or restore a backup. Log in with your password once, then add the new certificate to your account again from the network's certificate settings.
+
+## File transfers fail
+
+When you send a file or start a DCC chat, the other person's client connects to your phone. On mobile data, and on most Wi-Fi networks, your phone can't accept incoming connections, so sending fails even though receiving works.
+
+- On your own Wi-Fi, forward the ports set in Incoming port min and Incoming port max to your phone.
+- Receiving needs your phone to reach the sender. If their network blocks incoming connections, their client may offer passive (reverse) DCC instead, which Heydrun accepts.
+- Encrypted transfers (SDCC) only work if both clients support them.
+
+## Too much is being read aloud
+
+- Turn off Also read joins, parts, nick changes and other events, in Settings under Accessibility.
+- Turn on Smart filter, in Settings under Chat & Messages, so joins and parts show only for people who spoke recently.
+- Change the Read order, or write a shorter Custom format.
+
+## Reporting a problem
+
+1. Open About, then choose Copy debug info. It copies your Heydrun version, connection details, the server's features and recent errors. Check it before sharing.
+2. Describe what you did, what you expected, and what happened instead.
+3. If it's about accessibility, say which screen reader and Android version you use.
+4. Post it in #heydrun on irc.stormux.org, or at https://github.com/CatsAreCool710/Heydrun/issues.

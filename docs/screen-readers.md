@@ -1,0 +1,85 @@
+# Using Heydrun with a screen reader
+
+Heydrun is built to be used with TalkBack and other Android screen readers. This page covers what works differently from a sighted user's description of the app.
+
+If something here doesn't work with your screen reader, please tell us in #heydrun on irc.stormux.org, or at https://github.com/CatsAreCool710/Heydrun/issues. Say which screen reader and Android version you use.
+
+## Messages
+
+Each message is one item. Your screen reader reads the time, the nick and the message together.
+
+**Double-tap a message** to open Message actions. Depending on the message and the server, it offers:
+
+- Reactions: common emoji, Custom reaction, and See who reacted.
+- Reply to, followed by the sender's nick.
+- Copy, which copies this message.
+- Copy messages…, which lets you select several messages to copy at once. While selecting, each message says whether it's selected, and double-tapping it selects or unselects it.
+- Delete message, which removes your message for everyone, if the server supports it.
+
+Some actions are also on the message itself, in your screen reader's actions menu (in TalkBack, swipe up then right, or tap with three fingers):
+
+- **Reply to**, followed by the sender's nick.
+- **Open**, followed by the address, once for each link in the message.
+
+Links are real links, so they also appear in TalkBack's Links menu.
+
+A message you've sent that is still on its way says "Sending".
+
+## Jumping
+
+When you jump to your first unread message, to a mention, or to the message a reply answers, your screen reader's focus moves there too. You don't have to find it yourself.
+
+`/mentions` opens a list of the messages that mention you.
+
+## Hearing new messages
+
+Heydrun can have your screen reader speak new messages as they arrive, so you don't have to move focus to hear them. Turn it on in Settings, under Accessibility:
+
+- **Read messages aloud using screen reader**: speaks new messages in the conversation on screen, while Heydrun is open. Messages fetched from history aren't read.
+- **Also read joins, parts, nick changes and other events**: off by default. Only events shown in the chat are read. Dropped and restored connections are always read.
+- **Also read your own messages and actions**.
+- **Read order**: "Nick, then message" or "Message, then nick".
+- **Read the time**: before or after the message. The time is only read when Settings shows timestamps, under Chat & Messages.
+- **Strip brackets**: leaves out the brackets around the time and nick, in case your screen reader speaks punctuation.
+- **Custom format (advanced)**: your own wording, using `{time}`, `{nick}` and `{message}`. For example, `{nick} says {message}`. Leave it empty to use the choices above.
+
+Connection alerts, such as a lost or restored connection, are spoken once, not repeated.
+
+## Lists and buttons
+
+- Every button and icon has a spoken name. Unread counts, mentions, nick modes such as op and voice, and away status are read in words.
+- Screens and sheets announce their names when they open, and screen titles are headings, so you can move by heading.
+- Lists say which item is selected. Sections say whether they're expanded or collapsed. Buttons that can't be used right now say they're disabled.
+- Connection status is announced as it changes.
+
+## Reordering
+
+Networks can be dragged into a different order. With a screen reader, use the **Move up** and **Move down** actions instead. They're on each network on the Networks screen, and on the drag handles in the buffer list.
+
+The floating chat window has **Smaller** and **Larger** actions to resize it.
+
+## Typing
+
+Text fields have labels, and open the right keyboard: a number pad for ports, and a web address keyboard for hosts. The keyboard's Next key moves to the next field, and Done finishes.
+
+## Keyboards
+
+With a Bluetooth or USB keyboard:
+
+| Key | What it does |
+| --- | --- |
+| Enter | Send the message |
+| Shift+Enter | Start a new line in the message |
+| Tab | Complete the nick you're typing. Press again for the next match |
+| Shift+Tab | Go back to the previous nick match |
+| Up arrow | Bring back the message you sent before |
+| Down arrow | Go forward again through the messages you sent |
+| Page Up, Page Down | Scroll long screens |
+
+Up and Down only recall messages when the cursor is on the first line, so they still move the cursor in a message with several lines.
+
+Links can be reached with the keyboard.
+
+## Commands instead of menus
+
+Almost everything in Heydrun's menus is also a slash command, which can be quicker than finding a button. For example `/join #channel`, `/whois nick`, `/find text` or `/close`. See [Commands](commands.md).

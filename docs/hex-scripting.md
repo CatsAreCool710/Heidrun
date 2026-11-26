@@ -1,4 +1,4 @@
-# HexDroid's scripting
+# Heydrun's scripting
 
 A `.hex` script is a small, sandboxed program that reacts to chat events, talks to
 the network, draws UI, and calls HTTP/JSON. The interpreter (parser + backend +
@@ -141,7 +141,7 @@ Register with `on <EVENT> {... }`. Event names are case-insensitive.
 | `RAWMODE` | any channel MODE line, once | `$text` e.g. `+bv *!*@host alice` |
 | `TOPIC` | the topic changes | `$text` is the new topic |
 | `INVITE` | you're invited | `$nick` invited you to `$chan`; `echo $chan` would open that buffer, so use `echo -a` |
-| `CTCP` | a CTCP request (not `/me`) | `$text` e.g. `VERSION` or `PING 1234`; HexDroid still answers the ones it knows |
+| `CTCP` | a CTCP request (not `/me`) | `$text` e.g. `VERSION` or `PING 1234`; Heydrun still answers the ones it knows |
 | `CTCPREPLY` | a reply to a CTCP you sent | `$text` is the command and reply |
 | `SNOTICE` | a server notice, alongside NOTICE | |
 | `NOTIFY` / `UNOTIFY` | someone on your `/monitor` list comes online / goes offline | `$nick` |
@@ -161,12 +161,12 @@ numeric by testing `$code` in the body.
 
 Headers pasted from mIRC work too: `on *:TEXT:*hello*:#:{` is read as
 `<level>:<event>:<match>:<target>:`. The level (and prefixes such as `@` or `!`) is
-ignored, since HexDroid has no user levels. The match text works like a filter (it may
+ignored, since Heydrun has no user levels. The match text works like a filter (it may
 contain spaces and colons); with a `$` in the level it's a regex instead, as in
 `on $*:TEXT:/^!seen (\S+)/i:#:{`. The target is `#` for channels, `?` for private
 messages, `*` for both, or a comma list such as `#help,#dev`. `on *:SIGNAL:name:` and
 `on *:START:` work too, as `on SIGNAL:name` and `on LOAD`. For JOIN, PART, KICK and MODE the target is
-the channel list. A handler for an event HexDroid never raises is reported in the script
+the channel list. A handler for an event Heydrun never raises is reported in the script
 log at load, rather than silently never running.
 
 The IRC events (JOIN through DISCONNECT) fire only for live traffic, never for history
@@ -538,7 +538,7 @@ media.pick   [-m <mime>] <signal> [ctx…]
 media.upload [-h <name:value>] [-p <name=value>] [-f <field>] [-r] <url> <token> <signal> [ctx…]
 ```
 
-`media.pick` does not open anything by itself. HexDroid shows a prompt naming the
+`media.pick` does not open anything by itself. Heydrun shows a prompt naming the
 buffer and network the script is running in, and only if the user agrees does the
 system file picker appear. The script is then handed a **token** for that one file,
 never a path, and can read nothing else on the device. Tokens last until scripts are

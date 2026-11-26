@@ -1,0 +1,140 @@
+# Settings reference
+
+Settings are grouped into categories. To see them all on one page, choose One page at the top of Settings instead of Categories. Settings also has a search.
+
+## Appearance
+
+- **Language**: Heydrun's language, or System to follow your phone.
+- **Theme**: Dark, Light, Matrix, Terminal, or System default.
+- **Accent colour**: one of several colours, Wallpaper colours, or Custom.
+- **UI font** and **Chat font**: Open Sans, Inter, Monospace, or a font file of your own. **Chat font style** sets regular, bold or italic.
+- **Font size**: the size of chat text. Reset to 100% puts it back.
+- **Chat line spacing**: the space between one message and the next.
+- **Font line height**: the space between the lines of one long message.
+- **Nicklist text size**.
+- **Compact mode**.
+- **Network tabs**: shows networks as tabs instead of a tree.
+- **Network bar above input**: shows the channel switcher at the bottom of the chat.
+
+## Chat & Messages
+
+- **Colourise nicks**, **Show nick icons** and **My nick colour**.
+- **Enable mIRC colours** and **Enable ANSI colours**: show the colours people use in their messages.
+- **Shrink ASCII/ANSI art**: fits text art on screen.
+- **Coloured channel events**.
+- **Show topic bar**.
+- **Show timestamps**, **Timestamp format (Java)**, **Timestamp colour**, **Timestamp brackets** and **Nick brackets**.
+- **Hide MOTD on connect**: hides the server's message of the day.
+- Hiding events: **Hide hostnames in join/part/quit messages**, **Hide topic on entry**, and **Hide away/back messages**. **Smart filter** shows joins, parts, quits and nick changes only for people who spoke recently, within the number of minutes you choose. If someone speaks soon after joining, their join is shown then.
+- **Landscape Sidebar Settings**: whether the network list and the nicklist show by default in landscape.
+- **Portrait Nicklist**: **Side pane nicklist** shows the nicklist as a side pane instead of a popup.
+- **Long pastes**: **Ask before sending long pastes** asks what to do when a message would go out as many lines: send them, join them into one line, or upload them as a paste. **Ask above this many lines** sets when it asks. **Paste service** is where pastes are uploaded. The default is pastebin.cloud.
+
+## Media Previews
+
+- **Enable image & video previews**: allows previews for images and YouTube links. Previews load only when you ask for them.
+- **Link previews**: shows the title of a linked web page under the message. Heydrun fetches the page itself, so the site sees your IP address.
+- **Wi-Fi only**: loads previews only on Wi-Fi.
+
+## Custom Aliases
+
+Your own slash commands. Give each one a name, without the `/`, and the command it runs, also without the `/`. You can also manage them with `/alias`.
+
+## Highlights
+
+- **Highlight on nick**: a message containing your nick counts as a mention.
+- **Extra highlight words (one per line)**: other words that count as mentions.
+
+## IRC
+
+- **Ignore list**: hides messages and DCC offers from the nicks you choose, per network.
+- **Scripts**: loads and manages `.hex` scripts. See [Scripting](hex-scripting.md).
+- **Raw protocol log**: shows every line sent and received in a Raw buffer for each network. Passwords are hidden. Useful for reporting problems.
+- **Quit message** and **Part message**.
+- **Auto-away**: marks you away after Heydrun has been in the background for the number of minutes you choose, and back when you return. An away status you set yourself is left alone. **Also on bouncer connections** is off by default, because a bouncer usually marks you away itself.
+- **Show connection status notification**.
+- **Keep the connection alive**: keeps Heydrun connected in the background.
+- **Reconnect after device restart**: reconnects networks marked auto-connect after your phone restarts, without opening the app. Needs Keep the connection alive. **Wait for Wi-Fi** holds the connection until Wi-Fi is up.
+- **Auto-reconnect** and **Reconnect interval (seconds)**: whether and how often to retry when the connection drops.
+- **Push notifications**: lets servers that support it deliver messages through a push app, such as ntfy, so you can be notified without keeping a connection open.
+- **Rejoin on kick**: rejoins a channel after you're kicked. A second kick within 60 seconds isn't rejoined.
+- **Regain primary nick**: if your nick was taken when you connected, keeps trying to get it back for a few minutes.
+
+## Notifications
+
+- **Enable notifications**, **Highlight notifications** and **Private message notifications**.
+- **Conversation bubbles**: lets message notifications open the conversation as a floating bubble.
+- **Notify list alerts**: tells you when someone on a network's notify list comes online. Add people with `/notify nick`.
+- **Sound on highlight**, **Vibrate on highlight** and **Vibration intensity**.
+
+## Accessibility
+
+Settings for hearing new messages through your screen reader. See [Using Heydrun with a screen reader](screen-readers.md#hearing-new-messages).
+
+## Logging
+
+- **Enable logging** and **Log server buffer**.
+- **Log folder**: Heydrun's own storage, or a folder you choose.
+- **Export logs** and **Delete logs**.
+- **Retention days**: how long logs are kept. 0 keeps them forever.
+- **Max scrollback lines**: how many lines each conversation keeps. The default is 800.
+
+## Privacy
+
+- **Send typing indicators**: lets others see when you're typing. Off by default.
+- **Show others' typing indicators**.
+- **Read receipts**: in private messages, lets people know when you've read their messages, and shows when they've read yours. Only works with other Heydrun or HexDroid users.
+- **Answer CTCP requests**: turn off to stop answering VERSION, TIME, PING and similar requests.
+
+## IRCv3 History
+
+- **History fetch limit**: how many past messages to fetch when you join a channel, on servers that keep history. 0 turns it off.
+- **Count fetched history as unread** and **Trigger notifications for fetched history**.
+
+## File transfers
+
+- **Enable DCC**.
+- **Use SDCC (TLS encryption)**: encrypts the files and chats you start. The other person's client must support it too.
+- **Download folder**.
+- **Incoming port min** and **Incoming port max**: the ports Heydrun listens on for transfers.
+
+## Backup & Restore
+
+- **Export backup**: saves your networks and settings to a file. Passwords can be included, encrypted with a passphrase you choose.
+- **Restore backup**: replaces all your networks and settings with the ones in the file. Backups made by HexDroid can be restored too.
+
+## Intro tour
+
+Runs the welcome tour again.
+
+## Network options
+
+Each network has its own settings. Choose Edit on a network to change them.
+
+- **Connection**: Network Name, Host, Port and Use TLS.
+- **Identity**: Nickname, Alternate Nick, Username (ident) and Real Name.
+- **Auto-connect & Password**: Connect on app start, Auto-reconnect on disconnect, and Server password (PASS).
+- **SASL Authentication**: logs in to your account as you connect. Turn on Enable SASL, choose the Mechanism, and fill in the Username (authcid) and Password. EXTERNAL logs in with a TLS client certificate instead of a password.
+- **TLS Client Certificate**: a certificate that identifies you. Heydrun can make one just for this network, so you can log in with SASL EXTERNAL.
+- **Auto-join Channels**: one per line, written `#channel` or `#channel key`.
+- **Post-connect Commands**: commands to run once connected. **Delay before commands (seconds)** waits before running them.
+- **Proxy (SOCKS/Tor)**: sends this network's connection through a SOCKS5 or SOCKS4a proxy. The Tor (Orbot) and Tor Browser choices fill in the details for Tor. Addresses are looked up through the proxy, so .onion addresses work.
+- **Character Encoding**: Auto is recommended. It starts with UTF-8 and detects other encodings.
+- **Notifications**: error alerts and ignored highlights for this network.
+- **Advanced IRCv3 caps**: the IRCv3 features Heydrun asks for. The basic ones are on by default.
+
+### Certificates
+
+- **Allow invalid certificates**: for servers with self-signed certificates. With this on, Heydrun remembers the server's certificate the first time and warns you if it changes (trust on first use).
+- **Trust these certificate names**: other names the server's certificate may use.
+- If a server publishes a Strict Transport Security policy, Heydrun always uses TLS for it and doesn't let you bypass certificate errors.
+
+### Bouncers
+
+Turn on **Bouncer Mode** for a ZNC, soju or similar bouncer. Heydrun then skips auto-join, because the bouncer keeps you in your channels, and asks for the messages you missed.
+
+- **Bouncer type**: tells Heydrun how to combine your username with the network and client ID. soju uses `user/network@clientid`, ZNC uses `user@clientid/network`, and Generic uses `user/network`.
+- **Network name (optional)**: which of the bouncer's networks this profile connects to.
+- **Client ID (optional)**: a short name for this device, such as `phone`. Bouncers that support it keep separate history for each device.
+
+SASL is recommended for bouncers. Leave the SASL username blank to use the bouncer username.

@@ -124,6 +124,14 @@
     <string name="setting_busy_summary_desc">当消息来得太快来不及朗读时，等安静下来后朗读数量，例如“#linux 中又有 12 条消息”，而不是逐行朗读。提及总会朗读。</string>
     <string name="setting_announce_other">播报其他对话中的提及</string>
     <string name="setting_announce_other_desc">Heydrun 打开时，朗读你未在查看的对话中的提及和私信，例如“alice 在 #rust：你好”，并播放其声音。Ctrl+Alt+S 朗读有多少对话未读。</string>
+    <string name="setting_typing_alert">有人正在输入</string>
+    <string name="setting_typing_alert_desc">Heydrun 打开时，有人在私聊中开始给你输入。只有部分服务器和应用会发送此信息。每个对话（包括频道）都可在其设置中自行选择。</string>
+    <string name="typing_alert_sound">播放声音</string>
+    <string name="typing_alert_speak">说出谁在输入</string>
+    <string name="typing_alert_both">两者</string>
+    <string name="typing_now">%1$s 正在输入</string>
+    <string name="typing_in">%1$s 正在 %2$s 中输入</string>
+    <string name="setting_sound_typing">有人正在输入</string>
     <string name="announce_mention">%1$s 在 %2$s：%3$s</string>
     <string name="announce_private">%1$s 私信：%2$s</string>
     <string name="unread_summary">未读：%1$d 个对话，其中 %2$d 个有提及</string>

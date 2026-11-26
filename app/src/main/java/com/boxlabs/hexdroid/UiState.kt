@@ -24,6 +24,9 @@ import com.boxlabs.hexdroid.data.NetworkProfile
 import com.boxlabs.hexdroid.data.ThemeMode
 import kotlinx.collections.immutable.PersistentList
 
+/** What happens when someone starts typing to you: nothing, a sound, it's said, or both. */
+enum class TypingAlert { OFF, SOUND, SPEAK, BOTH }
+
 /** Which comings and goings a line records, so runs of them can be folded into one. */
 enum class Presence { JOIN, PART, QUIT }
 
@@ -297,6 +300,8 @@ data class UiSettings(
     val speechBusySummary: Boolean = false,
     /** While the app is open, read mentions and private messages from conversations not on screen. */
     val announceOtherConversations: Boolean = false,
+    /** When someone starts typing in a private conversation; conversations can choose their own. */
+    val typingAlert: TypingAlert = TypingAlert.OFF,
     /** When not blank, lays out messages read aloud with {time}, {nick} and {message}. */
     val speechTemplate: String = "",
     /** Leave the chat's brackets out of lines read aloud; when off, the screen reader's punctuation level decides. */

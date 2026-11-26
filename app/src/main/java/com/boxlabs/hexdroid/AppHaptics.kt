@@ -65,6 +65,7 @@ internal class AppHaptics(context: Context) {
             AppSound.JOIN -> listOf(Pulse(30, 0.45f, primitive = rise))
             AppSound.PART -> listOf(Pulse(30, 0.45f, primitive = fall))
             AppSound.QUIT -> listOf(Pulse(70, 0.5f, primitive = thud))
+            AppSound.TYPING -> listOf(Pulse(10, 0.3f, 60, tick), Pulse(10, 0.3f, primitive = tick))
             AppSound.CONNECTED -> listOf(Pulse(20, 0.5f, 90, tick), Pulse(80, 0.8f, primitive = click))
             AppSound.DISCONNECTED -> listOf(Pulse(80, 0.8f, 90, click), Pulse(20, 0.5f, primitive = tick))
         }

@@ -124,6 +124,14 @@
     <string name="setting_busy_summary_desc">عندما تصل الأسطر أسرع من قراءتها، تُقرأ أعدادها عند الهدوء، مثل «12 رسالة أخرى في ‎#linux»، بدلاً من كل سطر. تُقرأ الإشارات دائمًا.</string>
     <string name="setting_announce_other">الإعلان عن الإشارات من المحادثات الأخرى</string>
     <string name="setting_announce_other_desc">أثناء فتح Heydrun، تُقرأ الإشارات والرسائل الخاصة من المحادثات التي لا تنظر إليها، مثل «alice في ‎#rust: مرحبًا»، مع صوتها. يقرأ Ctrl+Alt+S عدد المحادثات غير المقروءة.</string>
+    <string name="setting_typing_alert">شخص يكتب</string>
+    <string name="setting_typing_alert_desc">عندما يبدأ أحدهم الكتابة إليك في محادثة خاصة، أثناء فتح Heydrun. ترسل ذلك بعض الخوادم والتطبيقات فقط. يمكن لكل محادثة، والقنوات أيضًا، اختيار ما يخصها في إعداداتها.</string>
+    <string name="typing_alert_sound">تشغيل صوت</string>
+    <string name="typing_alert_speak">قول من يكتب</string>
+    <string name="typing_alert_both">كلاهما</string>
+    <string name="typing_now">%1$s يكتب</string>
+    <string name="typing_in">%1$s يكتب في %2$s</string>
+    <string name="setting_sound_typing">شخص يكتب</string>
     <string name="announce_mention">%1$s في %2$s: %3$s</string>
     <string name="announce_private">%1$s بشكل خاص: %2$s</string>
     <string name="unread_summary">غير المقروء: %1$d محادثة، %2$d فيها إشارات</string>

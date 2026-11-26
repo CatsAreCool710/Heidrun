@@ -384,6 +384,19 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
             // target that is a nick but not the sender.
             val bufferName = if (isChannelOnNet(netId, ev.target)) ev.target else ev.nick
             val targetKey = resolveBufferKey(netId, bufferName)
+            // Someone starting to type (not already shown as typing): a sound, or said, as set.
+            val startedTyping = ev.state == "active" && _state.value.buffers[targetKey]?.typingNicks?.contains(ev.nick) == false
+            if (startedTyping && AppVisibility.isForeground) {
+                val alert = channelPrefsFor(targetKey).typing
+                    ?: if (!isChannelOnNet(netId, bufferName)) _state.value.settings.typingAlert else TypingAlert.OFF
+                if (alert == TypingAlert.SOUND || alert == TypingAlert.BOTH) playAppSound(AppSound.TYPING)
+                if (alert == TypingAlert.SPEAK || alert == TypingAlert.BOTH) {
+                    speakNow(
+                        if (isChannelOnNet(netId, bufferName)) appContext.getString(R.string.typing_in, ev.nick, bufferName)
+                        else appContext.getString(R.string.typing_now, ev.nick)
+                    )
+                }
+            }
             _state.update { st ->
                 val buf = st.buffers[targetKey] ?: return@update st
                 val updatedTyping = when (ev.state) {

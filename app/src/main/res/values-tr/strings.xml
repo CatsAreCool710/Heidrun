@@ -124,6 +124,14 @@
     <string name="setting_busy_summary_desc">Satırlar okunabileceğinden hızlı gelirse, sakinleşince her satır yerine \"#linux içinde 12 mesaj daha\" gibi bir sayı okunur. Bahsedilmeler her zaman okunur.</string>
     <string name="setting_announce_other">Diğer sohbetlerdeki bahsedilmeleri duyur</string>
     <string name="setting_announce_other_desc">Heydrun açıkken bakmadığınız sohbetlerdeki bahsedilmeleri ve özel mesajları \"#rust içinde alice: selam\" gibi sesiyle okur. Ctrl+Alt+S kaç sohbetin okunmadığını söyler.</string>
+    <string name="setting_typing_alert">Biri yazıyor</string>
+    <string name="setting_typing_alert_desc">Heydrun açıkken biri özel sohbette size yazmaya başladığında. Bunu yalnızca bazı sunucular ve uygulamalar gönderir. Her sohbet, kanallar da, ayarlarında kendininkini seçebilir.</string>
+    <string name="typing_alert_sound">Ses çal</string>
+    <string name="typing_alert_speak">Kimin yazdığını söyle</string>
+    <string name="typing_alert_both">İkisi de</string>
+    <string name="typing_now">%1$s yazıyor</string>
+    <string name="typing_in">%1$s, %2$s içinde yazıyor</string>
+    <string name="setting_sound_typing">Biri yazıyor</string>
     <string name="announce_mention">%2$s içinde %1$s: %3$s</string>
     <string name="announce_private">%1$s özel: %2$s</string>
     <string name="unread_summary">Okunmamış: %1$d sohbet, %2$d bahsedilme içeriyor</string>

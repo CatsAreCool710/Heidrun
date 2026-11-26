@@ -124,6 +124,14 @@
     <string name="setting_busy_summary_desc">읽을 수 있는 것보다 빨리 줄이 오면, 조용해진 뒤 \"#linux에 메시지 12개 더\"처럼 개수를 읽습니다. 멘션은 항상 읽습니다.</string>
     <string name="setting_announce_other">다른 대화의 멘션 알리기</string>
     <string name="setting_announce_other_desc">Heydrun이 열려 있는 동안 보고 있지 않은 대화의 멘션과 개인 메시지를 \"#rust의 alice: 안녕\"처럼 소리와 함께 읽습니다. Ctrl+Alt+S는 읽지 않은 대화 수를 읽습니다.</string>
+    <string name="setting_typing_alert">누군가 입력 중</string>
+    <string name="setting_typing_alert_desc">Heydrun이 열려 있을 때 개인 대화에서 누군가 입력을 시작하면 알립니다. 일부 서버와 앱만 이를 보냅니다. 각 대화(채널 포함)는 설정에서 따로 고를 수 있습니다.</string>
+    <string name="typing_alert_sound">소리 재생</string>
+    <string name="typing_alert_speak">누가 입력 중인지 말하기</string>
+    <string name="typing_alert_both">둘 다</string>
+    <string name="typing_now">%1$s 입력 중</string>
+    <string name="typing_in">%2$s에서 %1$s 입력 중</string>
+    <string name="setting_sound_typing">누군가 입력 중</string>
     <string name="announce_mention">%2$s의 %1$s: %3$s</string>
     <string name="announce_private">%1$s 개인 메시지: %2$s</string>
     <string name="unread_summary">읽지 않음: 대화 %1$d개, 멘션 있음 %2$d개</string>

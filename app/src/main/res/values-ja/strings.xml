@@ -124,6 +124,14 @@
     <string name="setting_busy_summary_desc">読み上げが追いつかないほど行が届く場合、落ち着いてから「#linux に新着 12 件」のように件数を読み上げます。メンションは常に読み上げます。</string>
     <string name="setting_announce_other">他の会話のメンションを読み上げる</string>
     <string name="setting_announce_other_desc">Heydrun を開いている間、表示していない会話のメンションとプライベートメッセージを「#rust の alice: こんにちは」のように、サウンド付きで読み上げます。Ctrl+Alt+S で未読の会話数を読み上げます。</string>
+    <string name="setting_typing_alert">誰かが入力中</string>
+    <string name="setting_typing_alert_desc">Heydrun を開いている間、プライベート会話で誰かが入力を始めたとき。一部のサーバーとアプリだけが送信します。各会話（チャンネルも）は設定で個別に選べます。</string>
+    <string name="typing_alert_sound">サウンドを鳴らす</string>
+    <string name="typing_alert_speak">誰が入力中か読み上げる</string>
+    <string name="typing_alert_both">両方</string>
+    <string name="typing_now">%1$s が入力中</string>
+    <string name="typing_in">%2$s で %1$s が入力中</string>
+    <string name="setting_sound_typing">誰かが入力中</string>
     <string name="announce_mention">%2$s の %1$s: %3$s</string>
     <string name="announce_private">%1$s（プライベート）: %2$s</string>
     <string name="unread_summary">未読: %1$d 件の会話、うちメンションあり %2$d 件</string>

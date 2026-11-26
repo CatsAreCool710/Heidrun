@@ -124,6 +124,14 @@
     <string name="setting_busy_summary_desc">Kommen Zeilen schneller, als sie gelesen werden können, wird nach einer Pause eine Zahl vorgelesen, etwa „12 weitere Nachrichten in #linux“, statt jeder Zeile. Erwähnungen werden immer vorgelesen.</string>
     <string name="setting_announce_other">Erwähnungen aus anderen Unterhaltungen ansagen</string>
     <string name="setting_announce_other_desc">Solange Heydrun offen ist, werden Erwähnungen und private Nachrichten aus anderen Unterhaltungen vorgelesen, etwa „alice in #rust: hi“, mit ihrem Ton. Strg+Alt+S sagt, wie viele Unterhaltungen ungelesen sind.</string>
+    <string name="setting_typing_alert">Jemand tippt</string>
+    <string name="setting_typing_alert_desc">Wenn jemand in einer privaten Unterhaltung an dich zu tippen beginnt, solange Heydrun offen ist. Nur manche Server und Apps senden das. Jede Unterhaltung, auch Kanäle, kann in ihren Einstellungen eigenes wählen.</string>
+    <string name="typing_alert_sound">Ton abspielen</string>
+    <string name="typing_alert_speak">Sagen, wer tippt</string>
+    <string name="typing_alert_both">Beides</string>
+    <string name="typing_now">%1$s tippt</string>
+    <string name="typing_in">%1$s tippt in %2$s</string>
+    <string name="setting_sound_typing">Jemand tippt</string>
     <string name="announce_mention">%1$s in %2$s: %3$s</string>
     <string name="announce_private">%1$s privat: %2$s</string>
     <string name="unread_summary">Ungelesen: %1$d Unterhaltungen, %2$d mit Erwähnungen</string>

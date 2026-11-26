@@ -2021,6 +2021,21 @@ fun SettingsScreen(
                         Text(stringResource(R.string.setting_speech_engine_desc), style = MaterialTheme.typography.bodySmall)
                     }
                 }
+                item(key = "typing_alert") {
+                    Column(Modifier.fillMaxWidth()) {
+                        ChoicePicker(
+                            label = stringResource(R.string.setting_typing_alert),
+                            choices = listOf(
+                                com.boxlabs.hexdroid.TypingAlert.OFF to stringResource(R.string.speech_off),
+                                com.boxlabs.hexdroid.TypingAlert.SOUND to stringResource(R.string.typing_alert_sound),
+                                com.boxlabs.hexdroid.TypingAlert.SPEAK to stringResource(R.string.typing_alert_speak),
+                                com.boxlabs.hexdroid.TypingAlert.BOTH to stringResource(R.string.typing_alert_both),
+                            ),
+                            current = s.typingAlert,
+                        ) { v -> onUpdate { copy(typingAlert = v) } }
+                        Text(stringResource(R.string.setting_typing_alert_desc), style = MaterialTheme.typography.bodySmall)
+                    }
+                }
                 item(key = "announce_other") {
                     Column(Modifier.fillMaxWidth()) {
                         SettingToggle(stringResource(R.string.setting_announce_other), s.announceOtherConversations) {

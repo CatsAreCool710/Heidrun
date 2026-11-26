@@ -41,6 +41,7 @@ enum class AppSound(val res: Int, val toggle: String, val labelRes: Int) {
     JOIN(R.raw.snd_join, "JOIN", R.string.setting_sound_joins),
     PART(R.raw.snd_part, "PART", R.string.setting_sound_parts),
     QUIT(R.raw.snd_quit, "QUIT", R.string.setting_sound_quits),
+    TYPING(R.raw.snd_typing, "TYPING", R.string.setting_sound_typing),
     CONNECTED(R.raw.snd_connected, "CONNECTED", R.string.setting_sound_connected),
     DISCONNECTED(R.raw.snd_disconnected, "DISCONNECTED", R.string.setting_sound_disconnected);
 

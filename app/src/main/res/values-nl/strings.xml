@@ -124,6 +124,14 @@
     <string name="setting_busy_summary_desc">Komen regels sneller binnen dan ze voorgelezen kunnen worden, dan wordt na een stilte een aantal voorgelezen, zoals \"12 berichten meer in #linux\". Vermeldingen worden altijd voorgelezen.</string>
     <string name="setting_announce_other">Vermeldingen uit andere gesprekken aankondigen</string>
     <string name="setting_announce_other_desc">Zolang Heydrun open is, worden vermeldingen en privéberichten uit gesprekken die je niet bekijkt voorgelezen, zoals \"alice in #rust: hoi\", met hun geluid. Ctrl+Alt+S zegt hoeveel gesprekken ongelezen zijn.</string>
+    <string name="setting_typing_alert">Iemand typt</string>
+    <string name="setting_typing_alert_desc">Als iemand in een privégesprek naar je begint te typen, terwijl Heydrun open is. Alleen sommige servers en apps sturen dit. Elk gesprek, ook kanalen, kan in zijn instellingen zelf kiezen.</string>
+    <string name="typing_alert_sound">Geluid afspelen</string>
+    <string name="typing_alert_speak">Zeggen wie er typt</string>
+    <string name="typing_alert_both">Beide</string>
+    <string name="typing_now">%1$s typt</string>
+    <string name="typing_in">%1$s typt in %2$s</string>
+    <string name="setting_sound_typing">Iemand typt</string>
     <string name="announce_mention">%1$s in %2$s: %3$s</string>
     <string name="announce_private">%1$s privé: %2$s</string>
     <string name="unread_summary">Ongelezen: %1$d gesprekken, %2$d met vermeldingen</string>

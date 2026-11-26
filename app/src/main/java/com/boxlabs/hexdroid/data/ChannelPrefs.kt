@@ -57,8 +57,10 @@ data class ChannelPrefs(
     val mutedUntilMs: Long = 0L,
     /** What this conversation reads aloud, or null to follow the app-wide setting. */
     val speech: ChannelSpeech? = null,
+    /** When someone starts typing here, or null to follow the app-wide setting (private conversations only). */
+    val typing: com.boxlabs.hexdroid.TypingAlert? = null,
 ) {
-    val isDefault: Boolean get() = !muted && highlightWords.isEmpty() && events == null && !syncedMute && mutedUntilMs <= 0L && speech == null
+    val isDefault: Boolean get() = !muted && highlightWords.isEmpty() && events == null && !syncedMute && mutedUntilMs <= 0L && speech == null && typing == null
 
     /** True when notifications from this buffer are silenced at [nowMs]. */
     fun isMutedAt(nowMs: Long): Boolean = muted || mutedUntilMs > nowMs
@@ -103,6 +105,7 @@ object ChannelPrefsCodec {
             if (p.syncedMute) o.put("syncedMute", true)
             if (p.mutedUntilMs > 0L) o.put("mutedUntilMs", p.mutedUntilMs)
             p.speech?.let { o.put("speech", it.name) }
+            p.typing?.let { o.put("typing", it.name) }
             if (p.highlightWords.isNotEmpty()) o.put("highlightWords", JSONArray(p.highlightWords))
             p.events?.let { e ->
                 o.put("events", JSONObject().apply {
@@ -152,6 +155,8 @@ object ChannelPrefsCodec {
                 mutedUntilMs = o.optLong("mutedUntilMs", 0L),
                 speech = o.optString("speech", "").takeIf { it.isNotBlank() }
                     ?.let { runCatching { ChannelSpeech.valueOf(it) }.getOrNull() },
+                typing = o.optString("typing", "").takeIf { it.isNotBlank() }
+                    ?.let { runCatching { com.boxlabs.hexdroid.TypingAlert.valueOf(it) }.getOrNull() },
             )
             if (!p.isDefault) out[keyFor(key)] = p
         }

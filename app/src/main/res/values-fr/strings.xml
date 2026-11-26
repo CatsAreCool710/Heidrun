@@ -124,6 +124,14 @@
     <string name="setting_busy_summary_desc">Quand les lignes arrivent plus vite qu\'elles ne peuvent être lues, un décompte est lu au calme, comme « 12 messages de plus dans #linux », au lieu de chaque ligne. Les mentions sont toujours lues.</string>
     <string name="setting_announce_other">Annoncer les mentions des autres conversations</string>
     <string name="setting_announce_other_desc">Quand Heydrun est ouvert, lit les mentions et messages privés des conversations que vous ne regardez pas, comme « alice dans #rust : salut », avec leur son. Ctrl+Alt+S dit combien de conversations ont des non-lus.</string>
+    <string name="setting_typing_alert">Quelqu\'un écrit</string>
+    <string name="setting_typing_alert_desc">Quand quelqu\'un commence à vous écrire en privé, Heydrun ouvert. Seuls certains serveurs et applis l\'envoient. Chaque conversation, salons compris, peut choisir le sien dans ses réglages.</string>
+    <string name="typing_alert_sound">Jouer un son</string>
+    <string name="typing_alert_speak">Dire qui écrit</string>
+    <string name="typing_alert_both">Les deux</string>
+    <string name="typing_now">%1$s écrit</string>
+    <string name="typing_in">%1$s écrit dans %2$s</string>
+    <string name="setting_sound_typing">Quelqu\'un écrit</string>
     <string name="announce_mention">%1$s dans %2$s : %3$s</string>
     <string name="announce_private">%1$s en privé : %2$s</string>
     <string name="unread_summary">Non lus : %1$d conversations, %2$d avec mentions</string>

@@ -115,7 +115,7 @@ internal fun IrcViewModel.setCommand(args: String, toggle: Boolean, say: (String
     say("${snake(key)} = ${shown(landed)}")
 }
 
-/** /chanset [name [value]] for the conversation in [bufferKey]: speech, mute, highlight. */
+/** /chanset [name [value]] for the conversation in [bufferKey]: speech, mute, highlight, typing. */
 internal fun IrcViewModel.chansetCommand(bufferKey: String, args: String, say: (String) -> Unit) {
     val p = channelPrefsFor(bufferKey)
     val name = args.trim().substringBefore(' ').lowercase()
@@ -125,6 +125,7 @@ internal fun IrcViewModel.chansetCommand(bufferKey: String, args: String, say: (
         say("speech = ${speechShown()}")
         say("mute = ${shown(p.muted)}")
         say("highlight = ${p.highlightWords.joinToString(" ")}")
+        say("typing = ${p.typing?.name ?: "DEFAULT"}")
     }
     when (name) {
         "" -> showAll()
@@ -150,6 +151,14 @@ internal fun IrcViewModel.chansetCommand(bufferKey: String, args: String, say: (
             val list = value.split(Regex("[\\s,]+")).filter { it.isNotBlank() }
             setChannelPrefs(bufferKey, p.copy(highlightWords = list))
             say("highlight = ${list.joinToString(" ")}")
+        }
+        "typing" -> {
+            if (value.isEmpty()) { say("typing = ${p.typing?.name ?: "DEFAULT"}"); return }
+            val t = if (value.equals("default", true)) null
+                else runCatching { TypingAlert.valueOf(value.uppercase()) }.getOrNull()
+                    ?: run { say(appContext.getString(R.string.set_bad_value, value, "typing")); return }
+            setChannelPrefs(bufferKey, p.copy(typing = t))
+            say("typing = ${t?.name ?: "DEFAULT"}")
         }
         else -> say(appContext.getString(R.string.set_unknown, name))
     }

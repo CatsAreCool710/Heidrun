@@ -124,6 +124,14 @@
     <string name="setting_busy_summary_desc">When lines come faster than they can be read, read a count once it quiets down, such as \"12 more messages in #linux\", instead of every line. Mentions are always read.</string>
     <string name="setting_announce_other">Announce mentions from other conversations</string>
     <string name="setting_announce_other_desc">While Heydrun is open, read mentions and private messages from conversations you aren\'t looking at, such as \"alice in #rust: hi\", with their sound. Ctrl+Alt+S reads how many conversations are unread.</string>
+    <string name="setting_typing_alert">Someone typing</string>
+    <string name="setting_typing_alert_desc">When someone starts typing to you in a private conversation, while Heydrun is open. Only some servers and apps send this. Each conversation, channels too, can choose its own in its settings.</string>
+    <string name="typing_alert_sound">Play a sound</string>
+    <string name="typing_alert_speak">Say who\'s typing</string>
+    <string name="typing_alert_both">Both</string>
+    <string name="typing_now">%1$s is typing</string>
+    <string name="typing_in">%1$s is typing in %2$s</string>
+    <string name="setting_sound_typing">Someone typing</string>
     <string name="announce_mention">%1$s in %2$s: %3$s</string>
     <string name="announce_private">%1$s privately: %2$s</string>
     <string name="unread_summary">Unread: %1$d conversations, %2$d with mentions</string>

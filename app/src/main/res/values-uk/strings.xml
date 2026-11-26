@@ -124,6 +124,14 @@
     <string name="setting_busy_summary_desc">Якщо рядки надходять швидше, ніж їх можна прочитати, після затишшя читається число, наприклад «ще 12 повідомлень у #linux», а не кожен рядок. Згадки читаються завжди.</string>
     <string name="setting_announce_other">Оголошувати згадки з інших розмов</string>
     <string name="setting_announce_other_desc">Поки Heydrun відкритий, читає згадки та особисті повідомлення з розмов, які ви не дивитеся, наприклад «alice у #rust: привіт», зі звуком. Ctrl+Alt+S каже, скільки розмов непрочитано.</string>
+    <string name="setting_typing_alert">Хтось друкує</string>
+    <string name="setting_typing_alert_desc">Коли хтось починає писати вам в особистій розмові, поки Heydrun відкритий. Це надсилають лише деякі сервери й застосунки. Кожна розмова, і канали теж, може вибрати своє в налаштуваннях.</string>
+    <string name="typing_alert_sound">Звук</string>
+    <string name="typing_alert_speak">Казати, хто друкує</string>
+    <string name="typing_alert_both">Обидва</string>
+    <string name="typing_now">%1$s друкує</string>
+    <string name="typing_in">%1$s друкує в %2$s</string>
+    <string name="setting_sound_typing">Хтось друкує</string>
     <string name="announce_mention">%1$s у %2$s: %3$s</string>
     <string name="announce_private">%1$s особисто: %2$s</string>
     <string name="unread_summary">Непрочитано: розмов %1$d, зі згадками %2$d</string>

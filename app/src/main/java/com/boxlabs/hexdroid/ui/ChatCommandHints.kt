@@ -97,7 +97,7 @@ internal val IRC_COMMANDS = listOf(
     IrcCommand("wc", "/wc", R.string.cmd_close),
     IrcCommand("set", "/set [name] [value] | -default <name>", R.string.cmd_set),
     IrcCommand("toggle", "/toggle <name> [on|off]", R.string.cmd_toggle),
-    IrcCommand("chanset", "/chanset [speech|mute|highlight] [value]", R.string.cmd_chanset),
+    IrcCommand("chanset", "/chanset [speech|mute|highlight|typing] [value]", R.string.cmd_chanset),
     IrcCommand("window", "/window <number> | goto <name> | next | prev | list | close", R.string.cmd_window),
     IrcCommand("closekey", "/closekey <net::buffer>", R.string.cmd_closekey),
     IrcCommand("find", "/find <text>", R.string.cmd_find),

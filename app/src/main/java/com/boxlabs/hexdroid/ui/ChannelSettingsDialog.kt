@@ -51,6 +51,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.boxlabs.hexdroid.R
+import com.boxlabs.hexdroid.TypingAlert
 import com.boxlabs.hexdroid.data.ChannelPrefs
 import com.boxlabs.hexdroid.data.ChannelSpeech
 import com.boxlabs.hexdroid.data.EventPrefs
@@ -74,6 +75,7 @@ fun ChannelSettingsDialog(
     var custom by remember { mutableStateOf(prefs.events != null) }
     var events by remember { mutableStateOf(prefs.events ?: globalEvents) }
     var speech by remember { mutableStateOf(prefs.speech) }
+    var typing by remember { mutableStateOf(prefs.typing) }
 
     fun current() = ChannelPrefs(
         muted = muted,
@@ -81,6 +83,7 @@ fun ChannelSettingsDialog(
         events = if (isChannel && custom) events else null,
         mutedUntilMs = mutedUntil,
         speech = speech,
+        typing = typing,
     )
 
     AlertDialog(
@@ -137,6 +140,20 @@ fun ChannelSettingsDialog(
                         ChoiceRow(stringResource(R.string.speech_mentions), selected = speech == ChannelSpeech.MENTIONS) { speech = ChannelSpeech.MENTIONS }
                     }
                     ChoiceRow(stringResource(R.string.speech_off), selected = speech == ChannelSpeech.OFF) { speech = ChannelSpeech.OFF }
+                }
+                // When someone starts typing here.
+                HorizontalDivider()
+                Text(
+                    stringResource(R.string.setting_typing_alert),
+                    style = MaterialTheme.typography.titleSmall,
+                    modifier = Modifier.semantics { heading() },
+                )
+                Column(Modifier.selectableGroup()) {
+                    ChoiceRow(stringResource(R.string.speech_follow), selected = typing == null) { typing = null }
+                    ChoiceRow(stringResource(R.string.typing_alert_sound), selected = typing == TypingAlert.SOUND) { typing = TypingAlert.SOUND }
+                    ChoiceRow(stringResource(R.string.typing_alert_speak), selected = typing == TypingAlert.SPEAK) { typing = TypingAlert.SPEAK }
+                    ChoiceRow(stringResource(R.string.typing_alert_both), selected = typing == TypingAlert.BOTH) { typing = TypingAlert.BOTH }
+                    ChoiceRow(stringResource(R.string.speech_off), selected = typing == TypingAlert.OFF) { typing = TypingAlert.OFF }
                 }
                 if (isChannel) {
                     HorizontalDivider()

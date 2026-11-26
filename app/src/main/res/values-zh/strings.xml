@@ -220,6 +220,10 @@
     <string name="notif_play_pm">播放私信提示音</string>
     <string name="notif_play_mention_cd">播放提及通知的提示音</string>
     <string name="notif_play_pm_cd">播放私信通知的提示音</string>
+    <string name="vibrate_preview_mention">预览提及</string>
+    <string name="vibrate_preview_pm">预览私信</string>
+    <string name="vibrate_preview_mention_cd">预览提及的振动</string>
+    <string name="vibrate_preview_pm_cd">预览私信的振动</string>
     <string name="setting_mention_in_view">打开的对话中提及的提示音</string>
     <string name="setting_mention_in_view_desc">你正在查看的对话中的提及或私信不会显示通知。此选项改为播放其提示音，开启“提及时振动”时还会振动，即使应用内声音已关闭。</string>
     <string name="setting_notify_while_open">Heydrun 打开时也通知</string>

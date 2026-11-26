@@ -68,8 +68,22 @@ internal fun IrcViewModel.stopKeepAliveService() {
 }
 
 /** Vibrate once at [intensity] */
-internal fun IrcViewModel.vibrateForHighlight(intensity: VibrateIntensity) =
-    com.boxlabs.hexdroid.vibrateForHighlight(appContext, intensity)
+internal fun IrcViewModel.vibrateForHighlight(intensity: VibrateIntensity, private: Boolean = false) =
+    com.boxlabs.hexdroid.vibrateForHighlight(appContext, intensity, private)
+
+/**
+ * Vibrate on highlight's vibration for a mention or ([private]) a private message, at the set
+ * intensity, for Settings' Preview. With a screen reader on, after its activation tap.
+ */
+fun IrcViewModel.previewHighlightVibration(private: Boolean) {
+    val intensity = _state.value.settings.vibrateIntensity
+    val a11y = appContext.getSystemService(android.view.accessibility.AccessibilityManager::class.java)
+    val wait = if (a11y?.isTouchExplorationEnabled == true) 350L else 0L
+    viewModelScope.launch {
+        kotlinx.coroutines.delay(wait)
+        AppHaptics(appContext).play(if (private) AppSound.PRIVATE else AppSound.MENTION, HapticType.EFFECTS, intensity, whenSilent = true)
+    }
+}
 
 /**
  * Give [netId] the device's push endpoint, if there is one and the server wants it.

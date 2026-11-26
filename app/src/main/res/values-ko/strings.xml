@@ -220,6 +220,10 @@
     <string name="notif_play_pm">개인 메시지 소리 재생</string>
     <string name="notif_play_mention_cd">멘션 알림 소리 재생</string>
     <string name="notif_play_pm_cd">개인 메시지 알림 소리 재생</string>
+    <string name="vibrate_preview_mention">멘션 미리 보기</string>
+    <string name="vibrate_preview_pm">개인 메시지 미리 보기</string>
+    <string name="vibrate_preview_mention_cd">멘션 진동 미리 보기</string>
+    <string name="vibrate_preview_pm_cd">개인 메시지 진동 미리 보기</string>
     <string name="setting_mention_in_view">열린 대화의 멘션 소리</string>
     <string name="setting_mention_in_view_desc">보고 있는 대화의 멘션이나 개인 메시지는 알림이 뜨지 않습니다. 대신 그 소리를 재생하고, 멘션 시 진동이 켜져 있으면 진동합니다. 앱 소리가 꺼져 있어도 재생됩니다.</string>
     <string name="setting_notify_while_open">Heydrun이 열려 있을 때도 알림</string>

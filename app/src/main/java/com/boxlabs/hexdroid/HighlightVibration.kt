@@ -19,41 +19,20 @@
 package com.boxlabs.hexdroid
 
 import android.content.Context
-import android.os.Build
-import android.os.VibrationEffect
-import android.os.Vibrator
-import android.os.VibratorManager
 
 /**
- * Buzz once for a highlight or private message at [intensity].
+ * Vibrate for a highlight, or ([private]) a private message, at [intensity].
  *
  * Top-level rather than a ViewModel member because the push service alerts for the same
  * messages with no ViewModel in the process.
  */
-fun vibrateForHighlight(ctx: Context, intensity: VibrateIntensity) {
-    val vibrator: Vibrator? = if (Build.VERSION.SDK_INT >= 31) {
-        ctx.getSystemService(VibratorManager::class.java)?.defaultVibrator
-    } else {
-        @Suppress("DEPRECATION")
-        ctx.getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator
-    }
-
-    if (vibrator == null || !vibrator.hasVibrator()) return
-
-    val (durationMs, amplitude) = when (intensity) {
-        VibrateIntensity.LOW -> 25L to 80
-        VibrateIntensity.MEDIUM -> 40L to 160
-        VibrateIntensity.HIGH -> 70L to 255
-    }
-
-    try {
-        if (Build.VERSION.SDK_INT >= 26) {
-            vibrator.vibrate(VibrationEffect.createOneShot(durationMs, amplitude))
-        } else {
-            @Suppress("DEPRECATION")
-            vibrator.vibrate(durationMs)
-        }
-    } catch (_: Throwable) {
-        // Ignore vibration failures.
-    }
+fun vibrateForHighlight(ctx: Context, intensity: VibrateIntensity, private: Boolean = false) {
+    // The same patterns as the in-app vibrations, so a mention (two knocks and a thud) and a
+    // private message (a swirl and two knocks) can be told apart, rather than one plain buzz.
+    AppHaptics(ctx).play(
+        if (private) AppSound.PRIVATE else AppSound.MENTION,
+        HapticType.EFFECTS,
+        intensity,
+        whenSilent = false,
+    )
 }

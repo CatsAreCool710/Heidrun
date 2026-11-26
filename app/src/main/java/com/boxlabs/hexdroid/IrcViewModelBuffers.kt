@@ -1437,7 +1437,7 @@ internal fun IrcViewModel.append(
                 val posted = runCatching { notifier.notifyPm(netId, bufferForNotif, preview, msg.id, notifTitle, from = senderNick, originalText = originalSnippet, msgAnchor = msgAnchor, networkName = netDisplayName, body = notifBody, timeMs = ts, selfName = selfNick) }
                     .getOrDefault(false)
                 if (posted && st.settings.vibrateOnHighlight) {
-                    runCatching { vibrateForHighlight(st.settings.vibrateIntensity) }
+                    runCatching { vibrateForHighlight(st.settings.vibrateIntensity, private = true) }
                 }
             }
             effectiveHighlight && st.settings.notifyOnHighlights -> {

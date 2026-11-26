@@ -653,6 +653,7 @@ fun SettingsScreen(
     /** Plays one of the app's sounds, for its Play button. */
     onPreviewSound: (AppSound) -> Unit = {},
     onPreviewHaptic: (AppSound) -> Unit = {},
+    onPreviewHighlightVibration: (Boolean) -> Unit = {},
 ) {
     val s = state.settings
     val ctx = LocalContext.current
@@ -1947,6 +1948,20 @@ fun SettingsScreen(
                 item(key = "set_66") {
                     VibrateIntensityPicker(current = s.vibrateIntensity) { picked ->
                         onUpdate { copy(vibrateIntensity = picked) }
+                    }
+                }
+                item(key = "highlight_vibration_preview") {
+                    val mentionLabel = stringResource(R.string.vibrate_preview_mention_cd)
+                    val pmLabel = stringResource(R.string.vibrate_preview_pm_cd)
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                        OutlinedButton(
+                            onClick = { onPreviewHighlightVibration(false) },
+                            modifier = Modifier.focusHighlight(RoundedCornerShape(50)).semantics { contentDescription = mentionLabel },
+                        ) { Text(stringResource(R.string.vibrate_preview_mention)) }
+                        OutlinedButton(
+                            onClick = { onPreviewHighlightVibration(true) },
+                            modifier = Modifier.focusHighlight(RoundedCornerShape(50)).semantics { contentDescription = pmLabel },
+                        ) { Text(stringResource(R.string.vibrate_preview_pm)) }
                     }
                 }
             }

@@ -220,6 +220,10 @@
     <string name="notif_play_pm">Ton für private Nachrichten abspielen</string>
     <string name="notif_play_mention_cd">Benachrichtigungston für Erwähnungen abspielen</string>
     <string name="notif_play_pm_cd">Benachrichtigungston für private Nachrichten abspielen</string>
+    <string name="vibrate_preview_mention">Vorschau Erwähnung</string>
+    <string name="vibrate_preview_pm">Vorschau private Nachricht</string>
+    <string name="vibrate_preview_mention_cd">Vibration für eine Erwähnung in der Vorschau</string>
+    <string name="vibrate_preview_pm_cd">Vibration für eine private Nachricht in der Vorschau</string>
     <string name="setting_mention_in_view">Ton für Erwähnungen in der offenen Unterhaltung</string>
     <string name="setting_mention_in_view_desc">Eine Erwähnung oder private Nachricht in der Unterhaltung, die du ansiehst, zeigt keine Benachrichtigung. Stattdessen spielt hier ihr Ton, mit Vibration bei „Bei Erwähnung vibrieren“, auch wenn App-Töne aus sind.</string>
     <string name="setting_notify_while_open">Benachrichtigen, während Heydrun offen ist</string>

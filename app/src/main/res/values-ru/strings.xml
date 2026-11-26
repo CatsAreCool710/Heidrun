@@ -220,6 +220,10 @@
     <string name="notif_play_pm">Звук личного сообщения</string>
     <string name="notif_play_mention_cd">Воспроизвести звук уведомления об упоминании</string>
     <string name="notif_play_pm_cd">Воспроизвести звук уведомления о личном сообщении</string>
+    <string name="vibrate_preview_mention">Просмотр: упоминание</string>
+    <string name="vibrate_preview_pm">Просмотр: личное сообщение</string>
+    <string name="vibrate_preview_mention_cd">Просмотр вибрации упоминания</string>
+    <string name="vibrate_preview_pm_cd">Просмотр вибрации личного сообщения</string>
     <string name="setting_mention_in_view">Звук упоминаний в открытом разговоре</string>
     <string name="setting_mention_in_view_desc">Упоминание или личное сообщение в открытом разговоре не показывает уведомление. Вместо этого играет его звук, с вибрацией при включённой «Вибрации при упоминании», даже если звуки приложения выключены.</string>
     <string name="setting_notify_while_open">Уведомлять, пока Heydrun открыт</string>

@@ -220,6 +220,10 @@
     <string name="notif_play_pm">プライベートメッセージの音を再生</string>
     <string name="notif_play_mention_cd">メンション通知の音を再生</string>
     <string name="notif_play_pm_cd">プライベートメッセージ通知の音を再生</string>
+    <string name="vibrate_preview_mention">メンションをプレビュー</string>
+    <string name="vibrate_preview_pm">プライベートメッセージをプレビュー</string>
+    <string name="vibrate_preview_mention_cd">メンションの振動をプレビュー</string>
+    <string name="vibrate_preview_pm_cd">プライベートメッセージの振動をプレビュー</string>
     <string name="setting_mention_in_view">開いている会話でのメンションの音</string>
     <string name="setting_mention_in_view_desc">表示中の会話でのメンションやプライベートメッセージは通知されません。代わりにその音を鳴らし、「メンションで振動」がオンなら振動します。アプリ内サウンドがオフでも鳴ります。</string>
     <string name="setting_notify_while_open">Heydrun を開いている間も通知</string>

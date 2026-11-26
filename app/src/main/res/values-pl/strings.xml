@@ -220,6 +220,10 @@
     <string name="notif_play_pm">Odtwórz dźwięk wiadomości prywatnej</string>
     <string name="notif_play_mention_cd">Odtwórz dźwięk powiadomienia o wzmiance</string>
     <string name="notif_play_pm_cd">Odtwórz dźwięk powiadomienia o wiadomości prywatnej</string>
+    <string name="vibrate_preview_mention">Podgląd wzmianki</string>
+    <string name="vibrate_preview_pm">Podgląd wiadomości prywatnej</string>
+    <string name="vibrate_preview_mention_cd">Podgląd wibracji wzmianki</string>
+    <string name="vibrate_preview_pm_cd">Podgląd wibracji wiadomości prywatnej</string>
     <string name="setting_mention_in_view">Dźwięk wzmianek w otwartej rozmowie</string>
     <string name="setting_mention_in_view_desc">Wzmianka lub wiadomość prywatna w oglądanej rozmowie nie pokazuje powiadomienia. To odtwarza jej dźwięk, a z wibracją przy wzmiance wibruje, nawet przy wyłączonych dźwiękach aplikacji.</string>
     <string name="setting_notify_while_open">Powiadamiaj, gdy Heydrun jest otwarty</string>

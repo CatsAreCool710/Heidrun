@@ -58,6 +58,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import com.boxlabs.hexdroid.AppScreen
 import com.boxlabs.hexdroid.previewAppHaptic
 import com.boxlabs.hexdroid.previewAppSound
+import com.boxlabs.hexdroid.previewHighlightVibration
 import com.boxlabs.hexdroid.ui.script.ScriptsScreen
 import com.boxlabs.hexdroid.ui.script.ScriptViewHost
 import com.boxlabs.hexdroid.IrcViewModel
@@ -471,6 +472,7 @@ fun AppRoot(
                     onSelectPushDistributor = vm::selectPushDistributor,
                     onPreviewSound = { vm.previewAppSound(it) },
                     onPreviewHaptic = { vm.previewAppHaptic(it) },
+                    onPreviewHighlightVibration = { vm.previewHighlightVibration(it) },
                 )
 
                 AppScreen.SCRIPTS -> {

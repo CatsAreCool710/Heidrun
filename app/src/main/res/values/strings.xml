@@ -220,6 +220,10 @@
     <string name="notif_play_pm">Play private message sound</string>
     <string name="notif_play_mention_cd">Play the mention notification sound</string>
     <string name="notif_play_pm_cd">Play the private message notification sound</string>
+    <string name="vibrate_preview_mention">Preview mention</string>
+    <string name="vibrate_preview_pm">Preview private message</string>
+    <string name="vibrate_preview_mention_cd">Preview the vibration for a mention</string>
+    <string name="vibrate_preview_pm_cd">Preview the vibration for a private message</string>
     <string name="setting_mention_in_view">Sound for mentions in the open conversation</string>
     <string name="setting_mention_in_view_desc">A mention or private message in the conversation you\'re looking at shows no notification. This plays its sound instead, and vibrates with Vibrate on highlight, even with in-app sounds off.</string>
     <string name="setting_notify_while_open">Notify while Heydrun is open</string>

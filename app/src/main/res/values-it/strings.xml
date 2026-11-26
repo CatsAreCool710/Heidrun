@@ -220,6 +220,10 @@
     <string name="notif_play_pm">Riproduci suono messaggio privato</string>
     <string name="notif_play_mention_cd">Riproduci il suono di notifica delle menzioni</string>
     <string name="notif_play_pm_cd">Riproduci il suono di notifica dei messaggi privati</string>
+    <string name="vibrate_preview_mention">Anteprima menzione</string>
+    <string name="vibrate_preview_pm">Anteprima messaggio privato</string>
+    <string name="vibrate_preview_mention_cd">Anteprima della vibrazione per una menzione</string>
+    <string name="vibrate_preview_pm_cd">Anteprima della vibrazione per un messaggio privato</string>
     <string name="setting_mention_in_view">Suono per le menzioni nella conversazione aperta</string>
     <string name="setting_mention_in_view_desc">Una menzione o un messaggio privato nella conversazione che stai guardando non mostra notifiche. Questo ne riproduce il suono, e vibra con Vibra per le menzioni, anche con i suoni dell\'app disattivati.</string>
     <string name="setting_notify_while_open">Notifica con Heydrun aperto</string>

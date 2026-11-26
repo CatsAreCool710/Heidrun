@@ -220,6 +220,10 @@
     <string name="notif_play_pm">Privát üzenet hangjának lejátszása</string>
     <string name="notif_play_mention_cd">Az említés értesítési hangjának lejátszása</string>
     <string name="notif_play_pm_cd">A privát üzenet értesítési hangjának lejátszása</string>
+    <string name="vibrate_preview_mention">Említés előnézete</string>
+    <string name="vibrate_preview_pm">Privát üzenet előnézete</string>
+    <string name="vibrate_preview_mention_cd">Az említés rezgésének előnézete</string>
+    <string name="vibrate_preview_pm_cd">A privát üzenet rezgésének előnézete</string>
     <string name="setting_mention_in_view">Hang az említésekhez a megnyitott beszélgetésben</string>
     <string name="setting_mention_in_view_desc">A nézett beszélgetésben az említés vagy privát üzenet nem ad értesítést. Ez helyette lejátssza a hangját, és rezeg az Említéskor rezgés beállítással, kikapcsolt alkalmazáshangok mellett is.</string>
     <string name="setting_notify_while_open">Értesítés, amíg a Heydrun nyitva van</string>

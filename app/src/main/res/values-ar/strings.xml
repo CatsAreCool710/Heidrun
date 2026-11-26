@@ -220,6 +220,10 @@
     <string name="notif_play_pm">تشغيل صوت الرسالة الخاصة</string>
     <string name="notif_play_mention_cd">تشغيل صوت إشعار الإشارة</string>
     <string name="notif_play_pm_cd">تشغيل صوت إشعار الرسالة الخاصة</string>
+    <string name="vibrate_preview_mention">معاينة الإشارة</string>
+    <string name="vibrate_preview_pm">معاينة الرسالة الخاصة</string>
+    <string name="vibrate_preview_mention_cd">معاينة اهتزاز الإشارة</string>
+    <string name="vibrate_preview_pm_cd">معاينة اهتزاز الرسالة الخاصة</string>
     <string name="setting_mention_in_view">صوت للإشارات في المحادثة المفتوحة</string>
     <string name="setting_mention_in_view_desc">لا يظهر إشعار للإشارة أو الرسالة الخاصة في المحادثة التي تنظر إليها. يشغّل هذا صوتها بدلًا من ذلك، ويهتز مع «الاهتزاز عند الإشارة»، حتى مع إيقاف أصوات التطبيق.</string>
     <string name="setting_notify_while_open">الإشعار أثناء فتح Heydrun</string>

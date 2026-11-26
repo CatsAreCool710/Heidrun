@@ -1289,6 +1289,8 @@
     <string name="session_sasl_external_aborted">‏SASL EXTERNAL: أنهى الخادم المصادقة</string>
     <string name="session_sasl_external_unexpected">‏SASL EXTERNAL: تحدٍّ غير متوقع من الخادم &quot;%1$s&quot;، جارٍ الإلغاء</string>
     <string name="session_sasl_scram_no_pw">أُلغي SASL SCRAM-SHA-256: لا توجد كلمة مرور محددة لهذا الملف الشخصي. افتح إعدادات الشبكة وأعد إدخال كلمة مرور SASL (كلمات المرور غير مضمّنة في النسخ الاحتياطية لأسباب أمنية).</string>
+    <string name="session_sasl_ecdsa_no_key">SASL: لا يوجد مفتاح ECDSA لهذه الشبكة. حرّر الشبكة واختر تسجيل الدخول بمفتاح ECDSA لإنشاء واحد.</string>
+    <string name="session_sasl_ecdsa_failed">SASL: تعذّر توقيع تحدي تسجيل الدخول: %1$s</string>
     <string name="session_sasl_decode_fail">‏SASL: تعذّر فك ترميز حِمل AUTHENTICATE من الخادم</string>
     <string name="session_scram_state_missing">حالة SCRAM مفقودة</string>
     <string name="session_sasl_scram_aborted">أُلغي SASL SCRAM-SHA-256: %1$s</string>
@@ -1532,6 +1534,10 @@
     <string name="about_logo_desc">شعار Heydrun</string>
     <string name="netedit_port_range">يجب أن يكون المنفذ بين 1 و 65535</string>
     <string name="netedit_sasl_external">‏EXTERNAL (شهادة العميل)</string>
+    <string name="netedit_sasl_ecdsa">مفتاح ECDSA ‏(ECDSA-NIST256P-CHALLENGE)</string>
+    <string name="netedit_ecdsa_help">يسجّل الدخول بمفتاح محفوظ على هذا الهاتف بدل كلمة المرور؛ ولا يغادره المفتاح الخاص أبدًا. سجّل المفتاح العام أدناه مرة واحدة وأنت داخل حسابك: ‎/msg NickServ SET PUBKEY ثم المفتاح. تدعم ذلك خدمات Atheme، مثل خدمات Libera.Chat.</string>
+    <string name="netedit_ecdsa_key_label">المفتاح العام</string>
+    <string name="netedit_ecdsa_copy">نسخ أمر NickServ</string>
     <string name="netedit_cert_pem">‏PEM (.pem)</string>
     <string name="netedit_cert_crtkey">‏CRT + KEY (.crt/.key)</string>
     <string name="settings_reset_100">إعادة التعيين إلى 100%</string>

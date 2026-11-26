@@ -1289,6 +1289,8 @@
     <string name="session_sasl_external_aborted">SASL EXTERNAL：服务器中止了认证</string>
     <string name="session_sasl_external_unexpected">SASL EXTERNAL：服务器发来意外的质询 &quot;%1$s&quot;，正在中止</string>
     <string name="session_sasl_scram_no_pw">SASL SCRAM-SHA-256 已中止：此配置未设置密码。请打开网络设置并重新输入 SASL 密码（出于安全考虑，备份中不包含密码）。</string>
+    <string name="session_sasl_ecdsa_no_key">SASL：此网络没有 ECDSA 密钥。编辑网络并选择 ECDSA 密钥登录即可创建。</string>
+    <string name="session_sasl_ecdsa_failed">SASL：无法签署登录质询：%1$s</string>
     <string name="session_sasl_decode_fail">SASL：无法解码服务器的 AUTHENTICATE 载荷</string>
     <string name="session_scram_state_missing">缺少 SCRAM 状态</string>
     <string name="session_sasl_scram_aborted">SASL SCRAM-SHA-256 已中止：%1$s</string>
@@ -1532,6 +1534,10 @@
     <string name="about_logo_desc">Heydrun 徽标</string>
     <string name="netedit_port_range">端口必须介于 1 和 65535 之间</string>
     <string name="netedit_sasl_external">EXTERNAL（客户端证书）</string>
+    <string name="netedit_sasl_ecdsa">ECDSA 密钥（ECDSA-NIST256P-CHALLENGE）</string>
+    <string name="netedit_ecdsa_help">用保存在此手机上的密钥代替密码登录；私钥绝不会离开手机。登录账户后，将下方公钥注册一次：/msg NickServ SET PUBKEY 加上密钥。Atheme 服务（如 Libera.Chat）支持此方式。</string>
+    <string name="netedit_ecdsa_key_label">公钥</string>
+    <string name="netedit_ecdsa_copy">复制 NickServ 命令</string>
     <string name="netedit_cert_pem">PEM (.pem)</string>
     <string name="netedit_cert_crtkey">CRT + KEY (.crt/.key)</string>
     <string name="settings_reset_100">重置为 100%</string>

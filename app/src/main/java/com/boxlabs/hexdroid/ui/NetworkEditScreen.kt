@@ -292,6 +292,7 @@ fun NetworkEditScreen(
         SaslMechanism.EXTERNAL to stringResource(R.string.netedit_sasl_external),
         SaslMechanism.SCRAM_SHA_256 to "SCRAM-SHA-256",
         SaslMechanism.SCRAM_SHA_512 to "SCRAM-SHA-512",
+        SaslMechanism.ECDSA_NIST256P_CHALLENGE to stringResource(R.string.netedit_sasl_ecdsa),
     )
 
     // Two level navigation: a rail beside the form on TV and tablets, a hub page that
@@ -1165,7 +1166,17 @@ fun NetworkEditScreen(
                             }
                         }
 
-                        if (saslMechanism != SaslMechanism.EXTERNAL) {
+                        if (saslMechanism == SaslMechanism.ECDSA_NIST256P_CHALLENGE) {
+                            OutlinedTextField(
+                                value = saslAuthcid,
+                                onValueChange = { saslAuthcid = it },
+                                label = { Text(stringResource(R.string.network_sasl_username_label)) },
+                                singleLine = true,
+                                modifier = Modifier.fillMaxWidth(),
+                                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done, autoCorrectEnabled = false)
+                            )
+                            EcdsaKeyPanel(n0.id)
+                        } else if (saslMechanism != SaslMechanism.EXTERNAL) {
                             OutlinedTextField(
                                 value = saslAuthcid,
                                 onValueChange = { saslAuthcid = it },
@@ -1827,5 +1838,40 @@ private fun CardSection(
             Text(title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
             content()
         }
+    }
+}
+
+/**
+ * The ECDSA login key for [networkId]: made in the background the first time, its public key
+ * shown, and the NickServ command that registers it copied with one button.
+ */
+@Composable
+private fun EcdsaKeyPanel(networkId: String) {
+    val ctx = LocalContext.current
+    var publicKey by remember(networkId) { mutableStateOf<String?>(null) }
+    LaunchedEffect(networkId) {
+        publicKey = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            runCatching { com.boxlabs.hexdroid.SaslEcdsaKeys.ensure(networkId) }
+            com.boxlabs.hexdroid.SaslEcdsaKeys.publicKey(networkId)
+        }
+    }
+    Text(
+        stringResource(R.string.netedit_ecdsa_help),
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant
+    )
+    val key = publicKey
+    if (key != null) {
+        Text(stringResource(R.string.netedit_ecdsa_key_label), style = MaterialTheme.typography.labelSmall)
+        androidx.compose.foundation.text.selection.SelectionContainer {
+            Text(key, style = MaterialTheme.typography.bodyMedium.copy(fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace))
+        }
+        OutlinedButton(
+            onClick = {
+                val cm = ctx.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as? android.content.ClipboardManager
+                cm?.setPrimaryClip(android.content.ClipData.newPlainText("NickServ", "/msg NickServ SET PUBKEY $key"))
+            },
+            modifier = Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(50)),
+        ) { Text(stringResource(R.string.netedit_ecdsa_copy)) }
     }
 }

@@ -66,7 +66,7 @@ Found something that doesn't work with your screen reader? Please report it, alo
 - Bouncer support (ZNC, soju) with profile discovery; ZNC playback of missed messages, private ones included, chosen per network, plus self-message, buffextras events and `/playback` and `/controlpanel`
 - End-to-end encrypted chat per channel/PM: automatic `+AGE`, AES-256-GCM (`+AGM`), Blowfish/FiSH (`+OK`), and Off-the-Record (OTR) for private conversations with irssi-otr, Pidgin and other OTR clients
 - Scripting engine: sandboxed `.hex` scripts add commands, react to events, draw native UI, and call HTTP APIs
-- TOFU certificate pinning, SASL (PLAIN / SCRAM-SHA-256 / SCRAM-SHA-512 / EXTERNAL), client certificates
+- TOFU certificate pinning, SASL (PLAIN / SCRAM-SHA-256 / SCRAM-SHA-512 / EXTERNAL / ECDSA-NIST256P-CHALLENGE), client certificates
 - DCC SEND/CHAT, including TLS-encrypted SSEND/SCHAT. RESUME support for file transfers and IPv6 support
 - `irc://` / `ircs://` link handling, image/video previews, mIRC + ANSI colour and ASCII art rendering
 - Per-network ignore list, mute list, channel op tools, IRCop panel

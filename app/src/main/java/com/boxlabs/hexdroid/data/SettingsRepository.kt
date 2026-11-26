@@ -1693,7 +1693,7 @@ data class NetworkProfile(
         val sasl = if (!saslEnabled) SaslConfig.Disabled else SaslConfig.Enabled(
             mechanism = saslMechanism,
             authcid = saslAuthcid,
-            password = if (saslMechanism == SaslMechanism.EXTERNAL) null else effectivePassword
+            password = if (saslMechanism == SaslMechanism.EXTERNAL || saslMechanism == SaslMechanism.ECDSA_NIST256P_CHALLENGE) null else effectivePassword
         )
         return com.boxlabs.hexdroid.IrcConfig(
             host = host,

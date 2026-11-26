@@ -126,7 +126,7 @@ Each network has its own settings. Choose Edit on a network to change them.
 - **Connection**: Network Name, Host, Port and Use TLS.
 - **Identity**: Nickname, Alternate Nick, Username (ident) and Real Name.
 - **Auto-connect & Password**: Connect on app start, Auto-reconnect on disconnect, and Server password (PASS).
-- **SASL Authentication**: logs in to your account as you connect. Turn on Enable SASL, choose the Mechanism, and fill in the Username (authcid) and Password. EXTERNAL logs in with a TLS client certificate instead of a password.
+- **SASL Authentication**: logs in to your account as you connect. Turn on Enable SASL, choose the Mechanism, and fill in the Username (authcid) and Password. EXTERNAL logs in with a TLS client certificate instead of a password. ECDSA key logs in with a key Heydrun makes for this network and keeps on the phone: register its public key once with `/msg NickServ SET PUBKEY` and the key (the Copy button gives you the whole command), on networks with Atheme services such as Libera.Chat. SCRAM-SHA-256 and SCRAM-SHA-512 never send your password; with PLAIN chosen, Heydrun switches to SCRAM by itself when the network offers it.
 - **TLS Client Certificate**: a certificate that identifies you. Heydrun can make one just for this network, so you can log in with SASL EXTERNAL.
 - **Auto-join Channels**: one per line, written `#channel` or `#channel key`.
 - **Post-connect Commands**: commands to run once connected. **Delay before commands (seconds)** waits before running them.

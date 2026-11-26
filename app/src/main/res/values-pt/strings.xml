@@ -1289,6 +1289,8 @@
     <string name="session_sasl_external_aborted">SASL EXTERNAL: o servidor cancelou a autenticação</string>
     <string name="session_sasl_external_unexpected">SASL EXTERNAL: desafio inesperado do servidor &quot;%1$s&quot;, a cancelar</string>
     <string name="session_sasl_scram_no_pw">SASL SCRAM-SHA-256 cancelado: não há palavra-passe definida para este perfil. Abra as definições de rede e introduza novamente a palavra-passe SASL (por razões de segurança, as palavras-passe não são incluídas nas cópias de segurança).</string>
+    <string name="session_sasl_ecdsa_no_key">SASL: não há chave ECDSA para esta rede. Edite a rede e escolha o login com chave ECDSA para criar uma.</string>
+    <string name="session_sasl_ecdsa_failed">SASL: não foi possível assinar o desafio de login: %1$s</string>
     <string name="session_sasl_decode_fail">SASL: não foi possível descodificar o conteúdo AUTHENTICATE do servidor</string>
     <string name="session_scram_state_missing">Estado SCRAM em falta</string>
     <string name="session_sasl_scram_aborted">SASL SCRAM-SHA-256 cancelado: %1$s</string>
@@ -1532,6 +1534,10 @@
     <string name="about_logo_desc">Logótipo do Heydrun</string>
     <string name="netedit_port_range">A porta tem de estar entre 1 e 65535</string>
     <string name="netedit_sasl_external">EXTERNAL (certificado de cliente)</string>
+    <string name="netedit_sasl_ecdsa">Chave ECDSA (ECDSA-NIST256P-CHALLENGE)</string>
+    <string name="netedit_ecdsa_help">Entra com uma chave guardada neste telefone em vez de uma senha; a chave privada nunca sai dele. Registre a chave pública abaixo uma vez, com a conta conectada: /msg NickServ SET PUBKEY e a chave. Os serviços Atheme, como os da Libera.Chat, suportam isso.</string>
+    <string name="netedit_ecdsa_key_label">Chave pública</string>
+    <string name="netedit_ecdsa_copy">Copiar o comando do NickServ</string>
     <string name="netedit_cert_pem">PEM (.pem)</string>
     <string name="netedit_cert_crtkey">CRT + KEY (.crt/.key)</string>
     <string name="settings_reset_100">Repor a 100%</string>

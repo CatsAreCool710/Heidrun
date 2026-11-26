@@ -1289,6 +1289,8 @@
     <string name="session_sasl_external_aborted">SASL EXTERNAL: de server heeft de authenticatie afgebroken</string>
     <string name="session_sasl_external_unexpected">SASL EXTERNAL: onverwachte serveruitdaging &quot;%1$s&quot;, afbreken</string>
     <string name="session_sasl_scram_no_pw">SASL SCRAM-SHA-256 afgebroken: er is geen wachtwoord ingesteld voor dit profiel. Open de netwerkinstellingen en voer het SASL-wachtwoord opnieuw in (wachtwoorden staan om veiligheidsredenen niet in back-ups).</string>
+    <string name="session_sasl_ecdsa_no_key">SASL: geen ECDSA-sleutel voor dit netwerk. Bewerk het netwerk en kies inloggen met ECDSA-sleutel om er een te maken.</string>
+    <string name="session_sasl_ecdsa_failed">SASL: kon de inloguitdaging niet ondertekenen: %1$s</string>
     <string name="session_sasl_decode_fail">SASL: kon de AUTHENTICATE-payload van de server niet decoderen</string>
     <string name="session_scram_state_missing">SCRAM-status ontbreekt</string>
     <string name="session_sasl_scram_aborted">SASL SCRAM-SHA-256 afgebroken: %1$s</string>
@@ -1532,6 +1534,10 @@
     <string name="about_logo_desc">Heydrun-logo</string>
     <string name="netedit_port_range">De poort moet tussen 1 en 65535 liggen</string>
     <string name="netedit_sasl_external">EXTERNAL (clientcertificaat)</string>
+    <string name="netedit_sasl_ecdsa">ECDSA-sleutel (ECDSA-NIST256P-CHALLENGE)</string>
+    <string name="netedit_ecdsa_help">Logt in met een sleutel op deze telefoon in plaats van een wachtwoord; de privésleutel verlaat hem nooit. Registreer de openbare sleutel hieronder één keer, ingelogd op je account: /msg NickServ SET PUBKEY en de sleutel. Atheme-diensten, zoals die van Libera.Chat, ondersteunen dit.</string>
+    <string name="netedit_ecdsa_key_label">Openbare sleutel</string>
+    <string name="netedit_ecdsa_copy">NickServ-opdracht kopiëren</string>
     <string name="netedit_cert_pem">PEM (.pem)</string>
     <string name="netedit_cert_crtkey">CRT + KEY (.crt/.key)</string>
     <string name="settings_reset_100">Terugzetten naar 100%</string>

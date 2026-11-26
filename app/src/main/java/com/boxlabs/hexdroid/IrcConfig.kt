@@ -21,14 +21,19 @@ package com.boxlabs.hexdroid
 import com.boxlabs.hexdroid.connection.ConnectionConstants
 import com.boxlabs.hexdroid.data.AutoJoinChannel
 
-enum class SaslMechanism { PLAIN, EXTERNAL, SCRAM_SHA_256, SCRAM_SHA_512 }
+enum class SaslMechanism { PLAIN, EXTERNAL, SCRAM_SHA_256, SCRAM_SHA_512, ECDSA_NIST256P_CHALLENGE }
 
 sealed class SaslConfig {
     data object Disabled : SaslConfig()
     data class Enabled(
         val mechanism: SaslMechanism,
         val authcid: String?,
-        val password: String?
+        val password: String?,
+        /**
+         * For ECDSA-NIST256P-CHALLENGE: signs the server's challenge with this network's key,
+         * returning a DER signature. Null when there's no key.
+         */
+        val ecdsaSign: ((ByteArray) -> ByteArray)? = null,
     ) : SaslConfig()
 }
 

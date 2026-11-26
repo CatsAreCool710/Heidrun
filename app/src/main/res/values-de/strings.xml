@@ -1289,6 +1289,8 @@
     <string name="session_sasl_external_aborted">SASL EXTERNAL: Der Server hat die Authentifizierung abgebrochen</string>
     <string name="session_sasl_external_unexpected">SASL EXTERNAL: unerwartete Server-Challenge &quot;%1$s&quot;, Abbruch</string>
     <string name="session_sasl_scram_no_pw">SASL SCRAM-SHA-256 abgebrochen: Für dieses Profil ist kein Passwort gesetzt. Öffne die Netzwerkeinstellungen und gib das SASL-Passwort erneut ein (Passwörter sind aus Sicherheitsgründen nicht in Backups enthalten).</string>
+    <string name="session_sasl_ecdsa_no_key">SASL: kein ECDSA-Schlüssel für dieses Netzwerk. Bearbeite das Netzwerk und wähle die Anmeldung mit ECDSA-Schlüssel, um einen zu erstellen.</string>
+    <string name="session_sasl_ecdsa_failed">SASL: Die Anmelde-Challenge konnte nicht signiert werden: %1$s</string>
     <string name="session_sasl_decode_fail">SASL: AUTHENTICATE-Payload des Servers konnte nicht dekodiert werden</string>
     <string name="session_scram_state_missing">SCRAM-Status fehlt</string>
     <string name="session_sasl_scram_aborted">SASL SCRAM-SHA-256 abgebrochen: %1$s</string>
@@ -1532,6 +1534,10 @@
     <string name="about_logo_desc">Heydrun-Logo</string>
     <string name="netedit_port_range">Der Port muss zwischen 1 und 65535 liegen</string>
     <string name="netedit_sasl_external">EXTERNAL (Clientzertifikat)</string>
+    <string name="netedit_sasl_ecdsa">ECDSA-Schlüssel (ECDSA-NIST256P-CHALLENGE)</string>
+    <string name="netedit_ecdsa_help">Meldet dich mit einem Schlüssel auf diesem Telefon statt eines Passworts an; der private Schlüssel verlässt es nie. Registriere den öffentlichen Schlüssel unten einmal, während du angemeldet bist: /msg NickServ SET PUBKEY und der Schlüssel. Atheme-Dienste, etwa bei Libera.Chat, unterstützen das.</string>
+    <string name="netedit_ecdsa_key_label">Öffentlicher Schlüssel</string>
+    <string name="netedit_ecdsa_copy">NickServ-Befehl kopieren</string>
     <string name="netedit_cert_pem">PEM (.pem)</string>
     <string name="netedit_cert_crtkey">CRT + KEY (.crt/.key)</string>
     <string name="settings_reset_100">Auf 100 % zurücksetzen</string>

@@ -1289,6 +1289,8 @@
     <string name="session_sasl_external_aborted">SASL EXTERNAL: 서버가 인증을 중단했습니다</string>
     <string name="session_sasl_external_unexpected">SASL EXTERNAL: 예기치 않은 서버 챌린지 &quot;%1$s&quot;, 중단합니다</string>
     <string name="session_sasl_scram_no_pw">SASL SCRAM-SHA-256 중단: 이 프로필에 비밀번호가 설정되어 있지 않습니다. 네트워크 설정을 열고 SASL 비밀번호를 다시 입력하세요 (보안상 비밀번호는 백업에 포함되지 않습니다).</string>
+    <string name="session_sasl_ecdsa_no_key">SASL: 이 네트워크의 ECDSA 키가 없습니다. 네트워크를 편집하고 ECDSA 키 로그인을 선택하면 만들어집니다.</string>
+    <string name="session_sasl_ecdsa_failed">SASL: 로그인 챌린지에 서명하지 못했습니다: %1$s</string>
     <string name="session_sasl_decode_fail">SASL: 서버의 AUTHENTICATE 페이로드를 디코딩하지 못했습니다</string>
     <string name="session_scram_state_missing">SCRAM 상태 없음</string>
     <string name="session_sasl_scram_aborted">SASL SCRAM-SHA-256 중단: %1$s</string>
@@ -1532,6 +1534,10 @@
     <string name="about_logo_desc">Heydrun 로고</string>
     <string name="netedit_port_range">포트는 1에서 65535 사이여야 합니다</string>
     <string name="netedit_sasl_external">EXTERNAL (클라이언트 인증서)</string>
+    <string name="netedit_sasl_ecdsa">ECDSA 키(ECDSA-NIST256P-CHALLENGE)</string>
+    <string name="netedit_ecdsa_help">비밀번호 대신 이 휴대폰에 저장된 키로 로그인합니다. 개인 키는 휴대폰을 떠나지 않습니다. 계정에 로그인한 상태에서 아래 공개 키를 한 번 등록하세요: /msg NickServ SET PUBKEY 와 키. Libera.Chat 같은 Atheme 서비스가 지원합니다.</string>
+    <string name="netedit_ecdsa_key_label">공개 키</string>
+    <string name="netedit_ecdsa_copy">NickServ 명령 복사</string>
     <string name="netedit_cert_pem">PEM (.pem)</string>
     <string name="netedit_cert_crtkey">CRT + KEY (.crt/.key)</string>
     <string name="settings_reset_100">100%로 초기화</string>

@@ -1289,6 +1289,8 @@
     <string name="session_sasl_external_aborted">SASL EXTERNAL: sunucu kimlik doğrulamayı iptal etti</string>
     <string name="session_sasl_external_unexpected">SASL EXTERNAL: sunucudan beklenmeyen istek &quot;%1$s&quot;, iptal ediliyor</string>
     <string name="session_sasl_scram_no_pw">SASL SCRAM-SHA-256 iptal edildi: bu profil için parola ayarlanmamış. Ağ Ayarları bölümünü açıp SASL parolasını yeniden girin (güvenlik nedeniyle parolalar yedeklere dahil edilmez).</string>
+    <string name="session_sasl_ecdsa_no_key">SASL: bu ağ için ECDSA anahtarı yok. Ağı düzenleyip ECDSA anahtarıyla girişi seçerek bir tane oluşturun.</string>
+    <string name="session_sasl_ecdsa_failed">SASL: giriş sınaması imzalanamadı: %1$s</string>
     <string name="session_sasl_decode_fail">SASL: sunucunun AUTHENTICATE yükü çözülemedi</string>
     <string name="session_scram_state_missing">SCRAM durumu eksik</string>
     <string name="session_sasl_scram_aborted">SASL SCRAM-SHA-256 iptal edildi: %1$s</string>
@@ -1532,6 +1534,10 @@
     <string name="about_logo_desc">Heydrun logosu</string>
     <string name="netedit_port_range">Bağlantı noktası 1 ile 65535 arasında olmalıdır</string>
     <string name="netedit_sasl_external">EXTERNAL (istemci sertifikası)</string>
+    <string name="netedit_sasl_ecdsa">ECDSA anahtarı (ECDSA-NIST256P-CHALLENGE)</string>
+    <string name="netedit_ecdsa_help">Parola yerine bu telefonda tutulan bir anahtarla giriş yapar; özel anahtar telefondan hiç çıkmaz. Hesabınıza girişliyken aşağıdaki açık anahtarı bir kez kaydedin: /msg NickServ SET PUBKEY ve anahtar. Libera.Chat gibi Atheme hizmetleri bunu destekler.</string>
+    <string name="netedit_ecdsa_key_label">Açık anahtar</string>
+    <string name="netedit_ecdsa_copy">NickServ komutunu kopyala</string>
     <string name="netedit_cert_pem">PEM (.pem)</string>
     <string name="netedit_cert_crtkey">CRT + KEY (.crt/.key)</string>
     <string name="settings_reset_100">100% olarak sıfırla</string>

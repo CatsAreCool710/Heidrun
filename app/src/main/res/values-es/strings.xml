@@ -1289,6 +1289,8 @@
     <string name="session_sasl_external_aborted">SASL EXTERNAL: el servidor canceló la autenticación</string>
     <string name="session_sasl_external_unexpected">SASL EXTERNAL: desafío inesperado del servidor «%1$s», cancelando</string>
     <string name="session_sasl_scram_no_pw">SASL SCRAM-SHA-256 cancelado: este perfil no tiene contraseña. Abre los ajustes de red y vuelve a introducir la contraseña SASL (las contraseñas no se incluyen en las copias de seguridad por seguridad).</string>
+    <string name="session_sasl_ecdsa_no_key">SASL: no hay clave ECDSA para esta red. Edita la red y elige el inicio con clave ECDSA para crear una.</string>
+    <string name="session_sasl_ecdsa_failed">SASL: no se pudo firmar el desafío de inicio de sesión: %1$s</string>
     <string name="session_sasl_decode_fail">SASL: no se pudo decodificar la carga AUTHENTICATE del servidor</string>
     <string name="session_scram_state_missing">Falta el estado de SCRAM</string>
     <string name="session_sasl_scram_aborted">SASL SCRAM-SHA-256 cancelado: %1$s</string>
@@ -1532,6 +1534,10 @@
     <string name="about_logo_desc">Logotipo de Heydrun</string>
     <string name="netedit_port_range">El puerto debe estar entre 1 y 65535</string>
     <string name="netedit_sasl_external">EXTERNAL (certificado de cliente)</string>
+    <string name="netedit_sasl_ecdsa">Clave ECDSA (ECDSA-NIST256P-CHALLENGE)</string>
+    <string name="netedit_ecdsa_help">Inicia sesión con una clave guardada en este teléfono en lugar de una contraseña; la clave privada nunca sale de él. Registra la clave pública de abajo una vez, con la sesión iniciada: /msg NickServ SET PUBKEY y la clave. Lo admiten los servicios Atheme, como los de Libera.Chat.</string>
+    <string name="netedit_ecdsa_key_label">Clave pública</string>
+    <string name="netedit_ecdsa_copy">Copiar el comando de NickServ</string>
     <string name="netedit_cert_pem">PEM (.pem)</string>
     <string name="netedit_cert_crtkey">CRT + KEY (.crt/.key)</string>
     <string name="settings_reset_100">Restablecer al 100 %</string>

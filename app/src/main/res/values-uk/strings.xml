@@ -1289,6 +1289,8 @@
     <string name="session_sasl_external_aborted">SASL EXTERNAL: сервер перервав автентифікацію</string>
     <string name="session_sasl_external_unexpected">SASL EXTERNAL: неочікуваний запит сервера &quot;%1$s&quot;, перервано</string>
     <string name="session_sasl_scram_no_pw">SASL SCRAM-SHA-256 перервано: для цього профілю не задано пароль. Відкрийте налаштування мережі та введіть пароль SASL заново (паролі не включаються до резервних копій з причин безпеки).</string>
+    <string name="session_sasl_ecdsa_no_key">SASL: немає ключа ECDSA для цієї мережі. Змініть мережу й виберіть вхід за ключем ECDSA, щоб створити його.</string>
+    <string name="session_sasl_ecdsa_failed">SASL: не вдалося підписати запит входу: %1$s</string>
     <string name="session_sasl_decode_fail">SASL: не вдалося декодувати вміст AUTHENTICATE від сервера</string>
     <string name="session_scram_state_missing">відсутній стан SCRAM</string>
     <string name="session_sasl_scram_aborted">SASL SCRAM-SHA-256 перервано: %1$s</string>
@@ -1532,6 +1534,10 @@
     <string name="about_logo_desc">Логотип Heydrun</string>
     <string name="netedit_port_range">Порт має бути від 1 до 65535</string>
     <string name="netedit_sasl_external">EXTERNAL (клієнтський сертифікат)</string>
+    <string name="netedit_sasl_ecdsa">Ключ ECDSA (ECDSA-NIST256P-CHALLENGE)</string>
+    <string name="netedit_ecdsa_help">Вхід за ключем, що зберігається на цьому телефоні, замість пароля; закритий ключ ніколи його не залишає. Один раз зареєструйте відкритий ключ нижче, увійшовши в обліковий запис: /msg NickServ SET PUBKEY і ключ. Це підтримують служби Atheme, наприклад на Libera.Chat.</string>
+    <string name="netedit_ecdsa_key_label">Відкритий ключ</string>
+    <string name="netedit_ecdsa_copy">Скопіювати команду NickServ</string>
     <string name="netedit_cert_pem">PEM (.pem)</string>
     <string name="netedit_cert_crtkey">CRT + KEY (.crt/.key)</string>
     <string name="settings_reset_100">Скинути до 100%</string>

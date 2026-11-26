@@ -1731,7 +1731,10 @@ fun startAddNetwork() {
             runCatching { repo.secretStore.clearAllE2eKeysForNetwork(id) }
             e2eKeyStore.forgetNetwork(id)
             runCatching { repo.removeChannelPrefsForNetwork(id) }
-            withContext(Dispatchers.IO) { NetworkCertificates.delete(NetworkCertificates.aliasFor(id)) }
+            withContext(Dispatchers.IO) {
+                NetworkCertificates.delete(NetworkCertificates.aliasFor(id))
+                SaslEcdsaKeys.delete(id)
+            }
             // Drop self-send replay-dedup signatures for this network's buffers.
             val pfx = "$id::"
             recentSelfSends.keys.filter { it.startsWith(pfx) }.forEach { recentSelfSends.remove(it) }

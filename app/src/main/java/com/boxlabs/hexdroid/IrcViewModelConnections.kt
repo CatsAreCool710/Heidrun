@@ -825,7 +825,13 @@ internal suspend fun IrcViewModel.connectNetworkInternal(netId: String, force: B
                     initialAwayMessage = awayMessages[netId],
                     ctcpRepliesEnabled = st.settings.ctcpRepliesEnabled,
                     zncLastSeen = if (profile.isBouncer) zncLastSeen.forNetwork(netId) else emptyMap(),
-                )
+                ).let { c ->
+                    // ECDSA login signs with this network's key in Android Keystore.
+                    val sasl = c.sasl
+                    if (sasl is SaslConfig.Enabled && sasl.mechanism == SaslMechanism.ECDSA_NIST256P_CHALLENGE) {
+                        c.copy(sasl = sasl.copy(ecdsaSign = SaslEcdsaKeys.signer(netId)))
+                    } else c
+                }
 
     // IRCv3 STS enforcement. A one-shot upgrade port (from an insecure CAP LS
     // `sts port=` moments ago) or an unexpired stored policy for this host forces

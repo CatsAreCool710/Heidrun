@@ -1290,6 +1290,8 @@
     <string name="session_sasl_external_aborted">SASL EXTERNAL: server aborted authentication</string>
     <string name="session_sasl_external_unexpected">SASL EXTERNAL: unexpected server challenge &quot;%1$s&quot;, aborting</string>
     <string name="session_sasl_scram_no_pw">SASL SCRAM-SHA-256 aborted: no password set for this profile. Open Network Settings and re-enter the SASL password (passwords are not included in backups for security reasons).</string>
+    <string name="session_sasl_ecdsa_no_key">SASL: no ECDSA key for this network. Edit the network and choose the ECDSA key login to make one.</string>
+    <string name="session_sasl_ecdsa_failed">SASL: couldn\'t sign the login challenge: %1$s</string>
     <string name="session_sasl_decode_fail">SASL: could not decode server AUTHENTICATE payload</string>
     <string name="session_scram_state_missing">SCRAM state missing</string>
     <string name="session_sasl_scram_aborted">SASL SCRAM-SHA-256 aborted: %1$s</string>
@@ -1536,6 +1538,10 @@
     <string name="about_logo_desc">Heydrun logo</string>
     <string name="netedit_port_range">Port must be between 1 and 65535</string>
     <string name="netedit_sasl_external">EXTERNAL (client cert)</string>
+    <string name="netedit_sasl_ecdsa">ECDSA key (ECDSA-NIST256P-CHALLENGE)</string>
+    <string name="netedit_ecdsa_help">Logs in with a key kept on this phone instead of a password; the private key never leaves it. Register the public key below once, while logged in to your account: /msg NickServ SET PUBKEY and the key. Atheme services, such as Libera.Chat\'s, support this.</string>
+    <string name="netedit_ecdsa_key_label">Public key</string>
+    <string name="netedit_ecdsa_copy">Copy the NickServ command</string>
     <string name="netedit_cert_pem">PEM (.pem)</string>
     <string name="netedit_cert_crtkey">CRT + KEY (.crt/.key)</string>
     <string name="settings_reset_100">Reset to 100%</string>

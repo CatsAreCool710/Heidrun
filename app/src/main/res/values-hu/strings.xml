@@ -1289,6 +1289,8 @@
     <string name="session_sasl_external_aborted">SASL EXTERNAL: a kiszolgáló megszakította a hitelesítést</string>
     <string name="session_sasl_external_unexpected">SASL EXTERNAL: váratlan kiszolgálói kihívás &quot;%1$s&quot;, megszakítás</string>
     <string name="session_sasl_scram_no_pw">SASL SCRAM-SHA-256 megszakítva: ehhez a profilhoz nincs jelszó beállítva. Nyisd meg a Hálózati beállításokat, és add meg újra a SASL jelszót (a jelszavak biztonsági okból nem kerülnek a mentésekbe).</string>
+    <string name="session_sasl_ecdsa_no_key">SASL: nincs ECDSA-kulcs ehhez a hálózathoz. Szerkeszd a hálózatot, és válaszd az ECDSA-kulcsos bejelentkezést egy létrehozásához.</string>
+    <string name="session_sasl_ecdsa_failed">SASL: nem sikerült aláírni a bejelentkezési kihívást: %1$s</string>
     <string name="session_sasl_decode_fail">SASL: nem sikerült dekódolni a kiszolgáló AUTHENTICATE adatát</string>
     <string name="session_scram_state_missing">Hiányzó SCRAM állapot</string>
     <string name="session_sasl_scram_aborted">SASL SCRAM-SHA-256 megszakítva: %1$s</string>
@@ -1532,6 +1534,10 @@
     <string name="about_logo_desc">Heydrun logó</string>
     <string name="netedit_port_range">A portnak 1 és 65535 között kell lennie</string>
     <string name="netedit_sasl_external">EXTERNAL (kliens tanúsítvány)</string>
+    <string name="netedit_sasl_ecdsa">ECDSA-kulcs (ECDSA-NIST256P-CHALLENGE)</string>
+    <string name="netedit_ecdsa_help">Jelszó helyett a telefonon tárolt kulccsal jelentkezik be; a privát kulcs sosem hagyja el. Regisztráld egyszer az alábbi nyilvános kulcsot bejelentkezve: /msg NickServ SET PUBKEY és a kulcs. Az Atheme szolgáltatások, például a Libera.Chat-é, támogatják.</string>
+    <string name="netedit_ecdsa_key_label">Nyilvános kulcs</string>
+    <string name="netedit_ecdsa_copy">NickServ-parancs másolása</string>
     <string name="netedit_cert_pem">PEM (.pem)</string>
     <string name="netedit_cert_crtkey">CRT + KEY (.crt/.key)</string>
     <string name="settings_reset_100">Visszaállítás 100%-ra</string>

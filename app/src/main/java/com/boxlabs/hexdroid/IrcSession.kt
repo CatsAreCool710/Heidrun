@@ -180,6 +180,8 @@ class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
     /** The capabilities enabled now, sorted. */
     fun enabledCapsList(): List<String> = runCatching { enabledCaps.toList().sorted() }.getOrDefault(emptyList())
     private var scram: ScramSha256Client? = null
+    /** ECDSA-NIST256P-CHALLENGE: the account name has gone, so the next payload is the challenge. */
+    private var ecdsaNameSent = false
 
     // Buffer for incoming SASL AUTHENTICATE payloads (servers may split into 400-byte chunks).
     private var saslIncomingB64: StringBuilder? = null
@@ -603,6 +605,7 @@ class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
         SaslMechanism.EXTERNAL -> "EXTERNAL"
         SaslMechanism.SCRAM_SHA_256 -> "SCRAM-SHA-256"
         SaslMechanism.SCRAM_SHA_512 -> "SCRAM-SHA-512"
+        SaslMechanism.ECDSA_NIST256P_CHALLENGE -> "ECDSA-NIST256P-CHALLENGE"
     }
 
     private fun isScram(m: SaslMechanism) = m == SaslMechanism.SCRAM_SHA_256 || m == SaslMechanism.SCRAM_SHA_512
@@ -753,6 +756,32 @@ class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
                     out += IrcAction.Send("AUTHENTICATE *")
                     saslAbort(out)
                 }
+            }
+            // The account name first, then a signature of the server's 32-byte challenge.
+            SaslMechanism.ECDSA_NIST256P_CHALLENGE -> {
+                val sign = s.ecdsaSign
+                if (sign == null) {
+                    out += IrcAction.EmitError(tr(R.string.session_sasl_ecdsa_no_key))
+                    out += IrcAction.Send("AUTHENTICATE *")
+                    saslAbort(out)
+                    return out
+                }
+                if (serverPayload == "+" && !ecdsaNameSent) {
+                    ecdsaNameSent = true
+                    val account = s.authcid?.takeIf { it.isNotBlank() } ?: config.nick
+                    out += chunkAuthenticate(B64.encode(config.effectiveAuthIdentity(account).toByteArray(Charsets.UTF_8)))
+                    return out
+                }
+                val fullB64 = consumeSaslServerB64Chunk(serverPayload) ?: return out
+                val signature = try {
+                    sign(B64.decode(fullB64))
+                } catch (t: Throwable) {
+                    out += IrcAction.EmitError(tr(R.string.session_sasl_ecdsa_failed, t.message ?: t.javaClass.simpleName))
+                    out += IrcAction.Send("AUTHENTICATE *")
+                    saslAbort(out)
+                    return out
+                }
+                out += chunkAuthenticate(B64.encode(signature))
             }
             SaslMechanism.EXTERNAL -> when (serverPayload) {
                 "+" -> out += IrcAction.Send("AUTHENTICATE +")

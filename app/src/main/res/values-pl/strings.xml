@@ -1289,6 +1289,8 @@
     <string name="session_sasl_external_aborted">SASL EXTERNAL: serwer przerwał uwierzytelnianie</string>
     <string name="session_sasl_external_unexpected">SASL EXTERNAL: nieoczekiwane wyzwanie serwera &quot;%1$s&quot;, przerywanie</string>
     <string name="session_sasl_scram_no_pw">SASL SCRAM-SHA-256 przerwane: dla tego profilu nie ustawiono hasła. Otwórz ustawienia sieci i wpisz hasło SASL ponownie (ze względów bezpieczeństwa hasła nie są zapisywane w kopiach zapasowych).</string>
+    <string name="session_sasl_ecdsa_no_key">SASL: brak klucza ECDSA dla tej sieci. Edytuj sieć i wybierz logowanie kluczem ECDSA, aby go utworzyć.</string>
+    <string name="session_sasl_ecdsa_failed">SASL: nie udało się podpisać wyzwania logowania: %1$s</string>
     <string name="session_sasl_decode_fail">SASL: nie udało się zdekodować danych AUTHENTICATE z serwera</string>
     <string name="session_scram_state_missing">Brak stanu SCRAM</string>
     <string name="session_sasl_scram_aborted">SASL SCRAM-SHA-256 przerwane: %1$s</string>
@@ -1532,6 +1534,10 @@
     <string name="about_logo_desc">Logo Heydruna</string>
     <string name="netedit_port_range">Port musi mieścić się w zakresie od 1 do 65535</string>
     <string name="netedit_sasl_external">EXTERNAL (certyfikat klienta)</string>
+    <string name="netedit_sasl_ecdsa">Klucz ECDSA (ECDSA-NIST256P-CHALLENGE)</string>
+    <string name="netedit_ecdsa_help">Loguje kluczem zapisanym na tym telefonie zamiast hasłem; klucz prywatny nigdy go nie opuszcza. Zarejestruj poniższy klucz publiczny raz, będąc zalogowanym: /msg NickServ SET PUBKEY i klucz. Obsługują to usługi Atheme, np. na Libera.Chat.</string>
+    <string name="netedit_ecdsa_key_label">Klucz publiczny</string>
+    <string name="netedit_ecdsa_copy">Kopiuj polecenie NickServ</string>
     <string name="netedit_cert_pem">PEM (.pem)</string>
     <string name="netedit_cert_crtkey">CRT + KEY (.crt/.key)</string>
     <string name="settings_reset_100">Przywróć 100%</string>

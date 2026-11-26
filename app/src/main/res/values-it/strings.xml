@@ -299,7 +299,7 @@
 
     <!-- Tour steps -->
     <string name="tour_add_network_title">Le tue reti</string>
-    <string name="tour_add_network_body">Tocca + per aggiungere un server o modificare quelli esistenti. Heydrun include alcune reti predefinite.</string>
+    <string name="tour_add_network_body">Scegli Aggiungi rete per aggiungere un server o modifica quelli esistenti. Heydrun include alcune reti predefinite.</string>
     <string name="tour_connect_title">Connetti</string>
     <string name="tour_connect_body">Tocca Connetti per aprire una connessione. Puoi avere più reti connesse contemporaneamente.</string>
     <string name="tour_switcher_title">Elenco buffer</string>
@@ -320,7 +320,7 @@
     <string name="tour_support_fallback">Stormux non è ancora nel tuo elenco: tocca Aggiungi Stormux per aggiungerlo, poi connettiti e unisciti a #heydrun.</string>
     <string name="tour_support_action">Aggiungi Stormux</string>
     <string name="tour_replay_title">Ripeti questo tour</string>
-    <string name="tour_replay_body">Puoi riavviare la guida quando vuoi da Impostazioni → Informazioni. Tocca Fatto per terminare.</string>
+    <string name="tour_replay_body">Puoi riavviare la guida quando vuoi da Impostazioni, alla voce Tour introduttivo. Scegli Fatto per terminare.</string>
 
     <!-- Language names -->
     <!-- <string name="lang_en" translatable="false">English</string> -->

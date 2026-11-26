@@ -299,7 +299,7 @@
 
     <!-- Tour steps -->
     <string name="tour_add_network_title">Ağlarınız</string>
-    <string name="tour_add_network_body">Bir sunucu eklemek için + simgesine dokunun veya mevcut olanları düzenleyin. Heydrun birkaç varsayılanla birlikte gelir.</string>
+    <string name="tour_add_network_body">Sunucu eklemek için Ağ ekle\'yi seçin veya mevcut olanları düzenleyin. Heydrun birkaç varsayılanla birlikte gelir.</string>
     <string name="tour_connect_title">Bağlan</string>
     <string name="tour_connect_body">Bağlantı açmak için Bağlan\'a dokunun. Aynı anda birden fazla ağa bağlanabilirsiniz.</string>
     <string name="tour_switcher_title">Tampon listesi</string>
@@ -320,7 +320,7 @@
     <string name="tour_support_fallback">Stormux henüz listenizde değil: Stormux Ekle\'ye dokunun, ardından bağlanıp destek için #heydrun kanalına katılın.</string>
     <string name="tour_support_action">Stormux Ekle</string>
     <string name="tour_replay_title">Bu turu tekrar oynat</string>
-    <string name="tour_replay_body">Tanıtımı istediğiniz zaman Ayarlar → Hakkında üzerinden tekrar başlatabilirsiniz. Bitirmek için Bitti\'ye dokunun.</string>
+    <string name="tour_replay_body">Tanıtımı istediğiniz zaman Ayarlar\'daki Tanıtım turu bölümünden tekrar başlatabilirsiniz. Bitirmek için Bitti\'yi seçin.</string>
 
     <!-- Language names -->
     <!-- <string name="lang_en" translatable="false">English</string> -->

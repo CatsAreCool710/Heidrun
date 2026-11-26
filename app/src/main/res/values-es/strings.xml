@@ -299,7 +299,7 @@
 
     <!-- Tour steps -->
     <string name="tour_add_network_title">Tus redes</string>
-    <string name="tour_add_network_body">Toca + para añadir un servidor o edita los que ya están. Heydrun incluye varios por defecto.</string>
+    <string name="tour_add_network_body">Elige Añadir red para añadir un servidor o edita los que ya están. Heydrun incluye varios por defecto.</string>
     <string name="tour_connect_title">Conectar</string>
     <string name="tour_connect_body">Toca Conectar para abrir una conexión. Puedes tener varias redes conectadas a la vez.</string>
     <string name="tour_switcher_title">Lista de búferes</string>
@@ -320,7 +320,7 @@
     <string name="tour_support_fallback">Stormux aún no está en tu lista: toca Añadir Stormux para añadirlo, luego conéctate y únete a #heydrun para obtener soporte.</string>
     <string name="tour_support_action">Añadir Stormux</string>
     <string name="tour_replay_title">Repetir esta visita guiada</string>
-    <string name="tour_replay_body">Puedes ejecutar el recorrido de nuevo desde Ajustes → Acerca de. Toca Listo para terminar.</string>
+    <string name="tour_replay_body">Puedes repetir el recorrido cuando quieras desde Ajustes, en Recorrido de introducción. Elige Listo para terminar.</string>
 
     <!-- Language names -->
     <!-- <string name="lang_en" translatable="false">English</string> -->

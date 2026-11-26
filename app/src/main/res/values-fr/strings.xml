@@ -299,7 +299,7 @@
 
     <!-- Tour steps -->
     <string name="tour_add_network_title">Vos réseaux</string>
-    <string name="tour_add_network_body">Appuyez sur + pour ajouter un serveur ou modifier ceux déjà présents. Heydrun est livré avec quelques réseaux par défaut.</string>
+    <string name="tour_add_network_body">Choisissez Ajouter un réseau pour ajouter un serveur ou modifiez ceux déjà présents. Heydrun est livré avec quelques réseaux par défaut.</string>
     <string name="tour_connect_title">Se connecter</string>
     <string name="tour_connect_body">Appuyez sur Connecter pour ouvrir une connexion. Vous pouvez avoir plusieurs réseaux connectés en même temps.</string>
     <string name="tour_switcher_title">Liste des tampons</string>
@@ -320,7 +320,7 @@
     <string name="tour_support_fallback">Stormux n\'est pas encore dans votre liste : appuyez sur Ajouter Stormux, puis connectez-vous et rejoignez #heydrun.</string>
     <string name="tour_support_action">Ajouter Stormux</string>
     <string name="tour_replay_title">Rejouer cette visite</string>
-    <string name="tour_replay_body">Vous pouvez relancer la visite guidée à tout moment depuis Paramètres → À propos. Appuyez sur Terminé pour finir.</string>
+    <string name="tour_replay_body">Vous pouvez relancer la visite guidée à tout moment dans Paramètres, sous Visite guidée. Choisissez Terminé pour finir.</string>
 
     <!-- Language names -->
     <!-- <string name="lang_en" translatable="false">English</string> -->

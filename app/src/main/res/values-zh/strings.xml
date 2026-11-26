@@ -299,7 +299,7 @@
 
     <!-- Tour steps -->
     <string name="tour_add_network_title">你的网络</string>
-    <string name="tour_add_network_body">点按 + 添加服务器，或编辑已有项。Heydrun 自带几个默认网络。</string>
+    <string name="tour_add_network_body">选择“添加网络”来添加服务器，或编辑已有项。Heydrun 自带几个默认网络。</string>
     <string name="tour_connect_title">连接</string>
     <string name="tour_connect_body">点按“连接”以打开连接。你可以同时连接多个网络。</string>
     <string name="tour_switcher_title">缓冲区列表</string>
@@ -320,7 +320,7 @@
     <string name="tour_support_fallback">Stormux 还不在你的列表中：点按“添加 Stormux”以添加，然后连接并加入 #heydrun 获取支持。</string>
     <string name="tour_support_action">添加 Stormux</string>
     <string name="tour_replay_title">重新播放本导览</string>
-    <string name="tour_replay_body">你随时可以从“设置 → 关于”再次运行此向导。点按“完成”结束。</string>
+    <string name="tour_replay_body">你随时可以在“设置”的“入门导览”中再次运行此向导。选择“完成”结束。</string>
 
     <!-- Language names -->
     <!-- <string name="lang_en" translatable="false">English</string> -->

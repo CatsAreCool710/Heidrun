@@ -299,7 +299,7 @@
 
     <!-- Tour steps -->
     <string name="tour_add_network_title">Ваші мережі</string>
-    <string name="tour_add_network_body">Натисніть +, щоб додати сервер, або змініть наявні. Heydrun постачається з кількома типовими.</string>
+    <string name="tour_add_network_body">Виберіть «Додати мережу», щоб додати сервер, або змініть наявні. У Heydrun є кілька типових мереж.</string>
     <string name="tour_connect_title">Підключення</string>
     <string name="tour_connect_body">Натисніть «Підключитися», щоб установити з\'єднання. Можна бути підключеним до кількох мереж одночасно.</string>
     <string name="tour_switcher_title">Список буферів</string>
@@ -320,7 +320,7 @@
     <string name="tour_support_fallback">Stormux ще немає у вашому списку: натисніть «Додати Stormux», потім підключіться і зайдіть у #heydrun за підтримкою.</string>
     <string name="tour_support_action">Додати Stormux</string>
     <string name="tour_replay_title">Повторити цей тур</string>
-    <string name="tour_replay_body">Ви можете пройти огляд ще раз у будь-який час через Налаштування → Про програму. Натисніть «Готово», щоб завершити.</string>
+    <string name="tour_replay_body">Огляд можна пройти ще раз будь-коли в Налаштуваннях, у розділі «Вступний огляд». Виберіть «Готово», щоб завершити.</string>
 
     <!-- Language names -->
     <!-- <string name="lang_en" translatable="false">English</string> -->

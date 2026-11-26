@@ -299,7 +299,7 @@
 
     <!-- Tour steps -->
     <string name="tour_add_network_title">ネットワーク</string>
-    <string name="tour_add_network_body">+ をタップしてサーバーを追加するか、既存のものを編集します。Heydrun にはいくつかのデフォルトが含まれています。</string>
+    <string name="tour_add_network_body">「ネットワークを追加」でサーバーを追加するか、既存のものを編集します。Heydrun にはいくつかのデフォルトが含まれています。</string>
     <string name="tour_connect_title">接続</string>
     <string name="tour_connect_body">「接続」をタップすると接続が開きます。複数のネットワークに同時に接続できます。</string>
     <string name="tour_switcher_title">バッファ一覧</string>
@@ -320,7 +320,7 @@
     <string name="tour_support_fallback">Stormux はまだ一覧にありません。「Stormux を追加」をタップして追加し、接続して #heydrun に参加してください。</string>
     <string name="tour_support_action">Stormux を追加</string>
     <string name="tour_replay_title">ツアーを再生</string>
-    <string name="tour_replay_body">ウォークスルーは設定 → アプリ情報からいつでも再実行できます。「完了」をタップして終了します。</string>
+    <string name="tour_replay_body">ウォークスルーは設定の「イントロツアー」からいつでも再実行できます。「完了」を選んで終了します。</string>
 
     <!-- Language names -->
     <!-- <string name="lang_en" translatable="false">English</string> -->

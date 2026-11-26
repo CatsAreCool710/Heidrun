@@ -1631,7 +1631,10 @@ fun ChatScreen(
                                 if (isAway) MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f)
                                 else Color.Transparent
                             )
+                            // At least 32dp tall, so a row is a fair target even at small nick sizes.
+                            .heightIn(min = 32.dp)
                             .combinedClickable(
+                                role = Role.Button,
                                 onClick = { openNickActions(n) },
                                 onLongClick = { openNickActions(n) },
                             )
@@ -2476,7 +2479,7 @@ fun ChatScreen(
                                         .fillMaxWidth()
                                         .heightIn(min = rowHeightDp)
                                         .focusHighlight()
-                                        .clickable(enabled = enabled, onClick = onClick)
+                                        .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
                                         .padding(horizontal = 16.dp, vertical = rowPadV),
                                     contentAlignment = Alignment.CenterStart
                                 ) {

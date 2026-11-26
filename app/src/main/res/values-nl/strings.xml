@@ -299,7 +299,7 @@
 
     <!-- Tour steps -->
     <string name="tour_add_network_title">Jouw netwerken</string>
-    <string name="tour_add_network_body">Tik op + om een server toe te voegen of bewerk de bestaande. Heydrun heeft een paar standaardnetwerken.</string>
+    <string name="tour_add_network_body">Kies Netwerk toevoegen om een server toe te voegen, of bewerk de bestaande. Heydrun heeft een paar standaardnetwerken.</string>
     <string name="tour_connect_title">Verbinden</string>
     <string name="tour_connect_body">Tik op Verbinden om een verbinding te openen. Je kunt meerdere netwerken tegelijk verbinden.</string>
     <string name="tour_switcher_title">Bufferlijst</string>
@@ -320,7 +320,7 @@
     <string name="tour_support_fallback">Stormux staat nog niet in je lijst: tik op Stormux toevoegen, verbind dan en kom naar #heydrun.</string>
     <string name="tour_support_action">Stormux toevoegen</string>
     <string name="tour_replay_title">Tour opnieuw afspelen</string>
-    <string name="tour_replay_body">Je kunt de rondleiding altijd opnieuw starten via Instellingen → Over. Tik op Klaar om te eindigen.</string>
+    <string name="tour_replay_body">Je kunt de rondleiding altijd opnieuw starten via Instellingen, bij Introductierondleiding. Kies Klaar om te eindigen.</string>
 
     <!-- Language names -->
     <!-- <string name="lang_en" translatable="false">English</string> -->

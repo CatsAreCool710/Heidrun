@@ -299,7 +299,7 @@
 
     <!-- Tour steps -->
     <string name="tour_add_network_title">Hálózataid</string>
-    <string name="tour_add_network_body">Szerver hozzáadásához koppints: +, vagy szerkessz itt meglévőket. A Heydrun alapból tartalmaz néhányat.</string>
+    <string name="tour_add_network_body">Szerver hozzáadásához válaszd a Hálózat hozzáadása lehetőséget, vagy szerkeszd a meglévőket. A Heydrun alapból tartalmaz néhányat.</string>
     <string name="tour_connect_title">Kapcsolódás</string>
     <string name="tour_connect_body">Koppints a Kapcsolódás-ra a csatlakozáshoz. Több hálózathoz is kapcsolódhatsz egyidőben.</string>
     <string name="tour_switcher_title">Puffer lista</string>
@@ -320,7 +320,7 @@
     <string name="tour_support_fallback">A Stormux még nincs a listádon: támogatásért koppints a Stormux hozzáadására, majd kapcsolódj és lépj be a #heydrun csatornára.</string>
     <string name="tour_support_action">Stormux hozzáadása</string>
     <string name="tour_replay_title">Bemutató újrakezdése</string>
-    <string name="tour_replay_body">Az áttekintést bármikor újrakezdheted innen: Beállítások - Névjegy. Befejezéshez koppints erre: Kész</string>
+    <string name="tour_replay_body">Az áttekintést bármikor újrakezdheted a Beállításokban, a Bemutató résznél. Befejezéshez válaszd a Kész gombot.</string>
 
     <!-- Language names -->
     <!-- <string name="lang_en" translatable="false">English</string> -->

@@ -303,7 +303,7 @@
 
     <!-- Tour steps -->
     <string name="tour_add_network_title">Your networks</string>
-    <string name="tour_add_network_body">Tap + to add a server, or edit the ones already here. Heydrun ships with a few defaults.</string>
+    <string name="tour_add_network_body">Choose Add network to add a server, or edit the ones already here. Heydrun ships with a few defaults.</string>
     <string name="tour_connect_title">Connect</string>
     <string name="tour_connect_body">Tap Connect to open a connection. You can have multiple networks connected at once.</string>
     <string name="tour_switcher_title">Buffer list</string>
@@ -324,7 +324,7 @@
     <string name="tour_support_fallback">Stormux isn\'t in your list yet: tap Add Stormux to add it, then connect and join #heydrun for support.</string>
     <string name="tour_support_action">Add Stormux</string>
     <string name="tour_replay_title">Replay this tour</string>
-    <string name="tour_replay_body">You can run the walkthrough again any time from Settings → About. Tap Done to finish.</string>
+    <string name="tour_replay_body">You can run the walkthrough again any time from Settings, under Intro tour. Choose Done to finish.</string>
 
     <!-- Language names -->
     <string name="lang_en" translatable="false">English</string>

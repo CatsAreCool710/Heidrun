@@ -299,7 +299,7 @@
 
     <!-- Tour steps -->
     <string name="tour_add_network_title">Twoje sieci</string>
-    <string name="tour_add_network_body">Dotknij +, aby dodać serwer, lub edytuj istniejące. Heydrun zawiera kilka domyślnych.</string>
+    <string name="tour_add_network_body">Wybierz Dodaj sieć, aby dodać serwer, lub edytuj istniejące. Heydrun zawiera kilka domyślnych.</string>
     <string name="tour_connect_title">Połącz</string>
     <string name="tour_connect_body">Dotknij Połącz, aby otworzyć połączenie. Możesz mieć wiele sieci połączonych jednocześnie.</string>
     <string name="tour_switcher_title">Lista buforów</string>
@@ -320,7 +320,7 @@
     <string name="tour_support_fallback">Stormux nie jest jeszcze na twojej liście: dotknij Dodaj Stormux, aby dodać, potem połącz się i wejdź na #heydrun.</string>
     <string name="tour_support_action">Dodaj Stormux</string>
     <string name="tour_replay_title">Powtórz przewodnik</string>
-    <string name="tour_replay_body">Możesz uruchomić przewodnik ponownie w dowolnym momencie z Ustawienia → O programie. Dotknij Gotowe, aby zakończyć.</string>
+    <string name="tour_replay_body">Przewodnik możesz uruchomić ponownie w dowolnym momencie w Ustawieniach, w sekcji Przewodnik. Wybierz Gotowe, aby zakończyć.</string>
 
     <!-- Language names -->
     <!-- <string name="lang_en" translatable="false">English</string> -->

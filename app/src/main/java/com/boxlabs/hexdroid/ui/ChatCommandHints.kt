@@ -38,6 +38,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -446,7 +447,7 @@ internal fun CommandHints(
                                 MaterialTheme.colorScheme.primaryContainer
                             else
                                 MaterialTheme.colorScheme.surfaceVariant,
-                            modifier = Modifier.focusHighlight(RoundedCornerShape(50)).clickable(role = Role.Button) {
+                            modifier = Modifier.minimumInteractiveComponentSize().focusHighlight(RoundedCornerShape(50)).clickable(role = Role.Button) {
                                 highlighted = cmd
                                 onPick("/${cmd.name} ")
                             }
@@ -560,7 +561,7 @@ internal fun SubCommandHints(
                                 MaterialTheme.colorScheme.primaryContainer
                             else
                                 MaterialTheme.colorScheme.surfaceVariant,
-                            modifier = Modifier.focusHighlight(RoundedCornerShape(50)).clickable(role = Role.Button) {
+                            modifier = Modifier.minimumInteractiveComponentSize().focusHighlight(RoundedCornerShape(50)).clickable(role = Role.Button) {
                                 highlighted = cmd
                                 onPick("/$parentCmd ${cmd.name} ")
                             }

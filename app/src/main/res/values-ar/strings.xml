@@ -299,7 +299,7 @@
 
     <!-- Tour steps -->
     <string name="tour_add_network_title">شبكاتك</string>
-    <string name="tour_add_network_body">اضغط + لإضافة خادم، أو عدّل الموجود. يأتي Heydrun مع بعض الشبكات الافتراضية.</string>
+    <string name="tour_add_network_body">اختر إضافة شبكة لإضافة خادم، أو عدّل الموجود. يأتي Heydrun مع بعض الشبكات الافتراضية.</string>
     <string name="tour_connect_title">اتصال</string>
     <string name="tour_connect_body">اضغط اتصال لفتح اتصال. يمكنك الاتصال بعدة شبكات في الوقت نفسه.</string>
     <string name="tour_switcher_title">قائمة المخازن</string>
@@ -320,7 +320,7 @@
     <string name="tour_support_fallback">Stormux ليست في قائمتك بعد: اضغط على إضافة Stormux لإضافتها، ثم اتصل وانضم إلى ‎#heydrun للدعم.</string>
     <string name="tour_support_action">إضافة Stormux</string>
     <string name="tour_replay_title">إعادة تشغيل الجولة</string>
-    <string name="tour_replay_body">يمكنك تشغيل الجولة التعريفية مجدداً في أي وقت من الإعدادات ← حول. اضغط تم للإنهاء.</string>
+    <string name="tour_replay_body">يمكنك تشغيل الجولة التعريفية مجدداً في أي وقت من الإعدادات، ضمن الجولة التعريفية. اختر تم للإنهاء.</string>
 
     <!-- Language names -->
     <!-- <string name="lang_en" translatable="false">English</string> -->

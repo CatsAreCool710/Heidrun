@@ -56,7 +56,7 @@ fun buildIntroTour(context: Context? = null): List<IntroTourStep> {
             target = TourTarget.NETWORKS_ADD_FAB,
             title  = s(R.string.tour_add_network_title, "Your networks"),
             body   = s(R.string.tour_add_network_body,
-                "Tap + to add a server, or edit the ones already here. " +
+                "Choose Add network to add a server, or edit the ones already here. " +
                 "Heydrun ships with a few defaults — Stormux, Libera, and AfterNET — " +
                 "so you can connect straight away."),
         ),
@@ -148,7 +148,7 @@ fun buildIntroTour(context: Context? = null): List<IntroTourStep> {
             target = TourTarget.SETTINGS_RUN_TOUR,
             title  = s(R.string.tour_replay_title, "Replay this tour"),
             body   = s(R.string.tour_replay_body,
-                "You can run the walkthrough again any time from Settings → About. Tap Done to finish."),
+                "You can run the walkthrough again any time from Settings, under Intro tour. Choose Done to finish."),
         ),
     )
 }

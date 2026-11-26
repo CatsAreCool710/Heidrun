@@ -131,9 +131,9 @@
     <string name="setting_flash_mention">وميض للإشارات</string>
     <string name="setting_flash_mention_desc">يظهر إطار ملون حول الشاشة لحظة عند الإشارة إليك أو تلقي رسالة خاصة أثناء فتح Heydrun، لمن لا يسمع الأصوات.</string>
     <string name="setting_speech_symbols">الرموز التعبيرية في الرسائل</string>
-    <string name="setting_speech_symbols_desc">كيفية قراءة الرموز التعبيرية وعرضها على سطر برايل. الأسماء القصيرة بالإنجليزية، ويُعدّ المتكرر منها، مثل «3 face with tears of joy».</string>
+    <string name="setting_speech_symbols_desc">كيفية قراءة الرموز التعبيرية وعرضها على سطر برايل. «عدّ المتكرر» يقرأ سلسلة الرمز نفسه مرة واحدة مع عددها، مثل 3 ثم اسمه، بدل كل واحد.</string>
     <string name="speech_symbols_screen_reader">كما يقرؤها قارئ الشاشة</string>
-    <string name="speech_symbols_names">أسماء قصيرة</string>
+    <string name="speech_symbols_count">عدّ المتكرر</string>
     <string name="speech_symbols_drop">حذفها</string>
     <string name="typing_alert_sound">تشغيل صوت</string>
     <string name="typing_alert_speak">قول من يكتب</string>

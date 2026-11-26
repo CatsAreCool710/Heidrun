@@ -187,8 +187,8 @@ enum class VibrateIntensity { LOW, MEDIUM, HIGH }
 /** Whether a message read aloud starts with the nick or with the message. */
 enum class SpeechOrder { NICK_FIRST, MESSAGE_FIRST }
 
-/** How emoji are read: as the screen reader reads them, as short names, or left out. */
-enum class SpeechSymbols { SCREEN_READER, NAMES, DROP }
+/** How emoji are read: as the screen reader reads them, with repeats counted, or left out. */
+enum class SpeechSymbols { SCREEN_READER, COUNT, DROP }
 
 /**
  * The audio channel the app's sounds play on, which decides their volume control and whether

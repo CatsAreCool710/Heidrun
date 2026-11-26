@@ -131,9 +131,9 @@
     <string name="setting_flash_mention">Villanás említéskor</string>
     <string name="setting_flash_mention_desc">Színes keret villan a képernyő szélén, ha megemlítenek vagy privát üzenetet kapsz, amíg a Heydrun nyitva van – ha nem hallod a hangokat.</string>
     <string name="setting_speech_symbols">Emojik az üzenetekben</string>
-    <string name="setting_speech_symbols_desc">Hogyan olvassa és jeleníti meg az emojikat a Braille-kijelző. A rövid nevek angolul vannak, az ismétlődőket megszámolja, pl. „3 face with tears of joy”.</string>
+    <string name="setting_speech_symbols_desc">Hogyan olvassa és jeleníti meg az emojikat a Braille-kijelző. Az ismétlések számolása egy sorozatot egyszer mond ki a darabszámmal, pl. 3 és a neve, nem mindet.</string>
     <string name="speech_symbols_screen_reader">Ahogy a képernyőolvasó olvassa</string>
-    <string name="speech_symbols_names">Rövid nevek</string>
+    <string name="speech_symbols_count">Ismétlések számolása</string>
     <string name="speech_symbols_drop">Kihagyás</string>
     <string name="typing_alert_sound">Hang lejátszása</string>
     <string name="typing_alert_speak">Bemondja, ki gépel</string>

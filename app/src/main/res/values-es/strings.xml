@@ -131,9 +131,9 @@
     <string name="setting_flash_mention">Destello con menciones</string>
     <string name="setting_flash_mention_desc">Aparece un marco de color un momento alrededor de la pantalla cuando te mencionan o te envían un mensaje privado con Heydrun abierto, por si no oyes los sonidos.</string>
     <string name="setting_speech_symbols">Emoji en los mensajes</string>
-    <string name="setting_speech_symbols_desc">Cómo se leen los emoji y se muestran en la línea braille. Los nombres cortos están en inglés y los repetidos se cuentan, como «3 face with tears of joy».</string>
+    <string name="setting_speech_symbols_desc">Cómo se leen los emoji y se muestran en la línea braille. Contar repeticiones dice una serie del mismo una vez con cuántos, como 3 y su nombre, en vez de cada uno.</string>
     <string name="speech_symbols_screen_reader">Como los lee el lector de pantalla</string>
-    <string name="speech_symbols_names">Nombres cortos</string>
+    <string name="speech_symbols_count">Contar repeticiones</string>
     <string name="speech_symbols_drop">Omitirlos</string>
     <string name="typing_alert_sound">Reproducir un sonido</string>
     <string name="typing_alert_speak">Decir quién escribe</string>

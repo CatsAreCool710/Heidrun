@@ -131,9 +131,9 @@
     <string name="setting_flash_mention">멘션 시 화면 깜박임</string>
     <string name="setting_flash_mention_desc">Heydrun이 열려 있을 때 멘션이나 개인 메시지를 받으면 화면 가장자리에 색 테두리가 잠깐 나타납니다. 소리를 들을 수 없을 때를 위한 기능입니다.</string>
     <string name="setting_speech_symbols">메시지의 이모지</string>
-    <string name="setting_speech_symbols_desc">이모지를 읽고 점자 디스플레이에 보여 주는 방식입니다. 짧은 이름은 영어이며 같은 것이 여러 개면 \"3 face with tears of joy\"처럼 셉니다.</string>
+    <string name="setting_speech_symbols_desc">이모지를 읽고 점자 디스플레이에 보여 주는 방식입니다. 반복 세기는 같은 이모지가 이어지면 하나씩 읽지 않고 3과 이름처럼 개수와 함께 한 번 읽습니다.</string>
     <string name="speech_symbols_screen_reader">스크린 리더가 읽는 대로</string>
-    <string name="speech_symbols_names">짧은 이름</string>
+    <string name="speech_symbols_count">반복 세기</string>
     <string name="speech_symbols_drop">생략</string>
     <string name="typing_alert_sound">소리 재생</string>
     <string name="typing_alert_speak">누가 입력 중인지 말하기</string>

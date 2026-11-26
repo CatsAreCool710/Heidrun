@@ -83,13 +83,16 @@ class ScreenReaderSpeechTest {
     }
 
     @Test
-    fun emojiBecomeShortNamesOrAreLeftOut() {
+    fun repeatedEmojiAreCountedOrLeftOut() {
         val joy = "\uD83D\uDE02"
-        assertEquals("ha face with tears of joy", speakableSymbols("ha $joy", SpeechSymbols.NAMES))
-        assertEquals("ha 3 face with tears of joy", speakableSymbols("ha $joy$joy$joy", SpeechSymbols.NAMES))
+        val thumb = "\uD83D\uDC4D\uD83C\uDFFD"
+        assertEquals("ha $joy", speakableSymbols("ha $joy", SpeechSymbols.COUNT))
+        assertEquals("ha 3 $joy", speakableSymbols("ha $joy$joy$joy", SpeechSymbols.COUNT))
+        assertEquals("ha 2 $joy", speakableSymbols("ha $joy $joy", SpeechSymbols.COUNT))
         assertEquals("ha", speakableSymbols("ha $joy$joy", SpeechSymbols.DROP))
-        // A thumbs up with a skin tone is still just a thumbs up.
-        assertEquals("ok thumbs up sign", speakableSymbols("ok \uD83D\uDC4D\uD83C\uDFFD", SpeechSymbols.NAMES))
+        // A skin tone stays with its emoji.
+        assertEquals("ok 2 $thumb", speakableSymbols("ok $thumb$thumb", SpeechSymbols.COUNT))
+        assertEquals("ok $thumb $joy", speakableSymbols("ok $thumb $joy", SpeechSymbols.COUNT))
         assertEquals("ha $joy", speakableSymbols("ha $joy", SpeechSymbols.SCREEN_READER))
         assertEquals("plain text, unchanged", speakableSymbols("plain text, unchanged", SpeechSymbols.DROP))
     }

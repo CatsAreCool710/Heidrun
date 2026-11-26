@@ -131,9 +131,9 @@
     <string name="setting_flash_mention">提及时闪烁</string>
     <string name="setting_flash_mention_desc">Heydrun 打开时，有人提及你或给你发私信，屏幕边缘会短暂显示彩色边框，适合听不到声音时使用。</string>
     <string name="setting_speech_symbols">消息中的表情符号</string>
-    <string name="setting_speech_symbols_desc">表情符号如何朗读并在盲文显示器上显示。短名称为英文，重复的会计数，例如“3 face with tears of joy”。</string>
+    <string name="setting_speech_symbols_desc">表情符号如何朗读并在盲文显示器上显示。“计数重复”会把一串相同的表情只读一次并带上数量，例如“3”加名称，而不是逐个朗读。</string>
     <string name="speech_symbols_screen_reader">按屏幕阅读器的方式</string>
-    <string name="speech_symbols_names">短名称</string>
+    <string name="speech_symbols_count">计数重复</string>
     <string name="speech_symbols_drop">省略</string>
     <string name="typing_alert_sound">播放声音</string>
     <string name="typing_alert_speak">说出谁在输入</string>

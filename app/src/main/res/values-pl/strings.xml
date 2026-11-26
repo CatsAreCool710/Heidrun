@@ -131,9 +131,9 @@
     <string name="setting_flash_mention">Błysk przy wzmiankach</string>
     <string name="setting_flash_mention_desc">Kolorowa ramka na chwilę pojawia się wokół ekranu, gdy ktoś cię wspomni lub wyśle prywatną wiadomość, gdy Heydrun jest otwarty – gdy nie słyszysz dźwięków.</string>
     <string name="setting_speech_symbols">Emoji w wiadomościach</string>
-    <string name="setting_speech_symbols_desc">Jak emoji są czytane i pokazywane na monitorze brajlowskim. Krótkie nazwy są po angielsku, a powtórzenia liczone, np. „3 face with tears of joy”.</string>
+    <string name="setting_speech_symbols_desc">Jak emoji są czytane i pokazywane na monitorze brajlowskim. Licz powtórzenia czyta serię tego samego raz z liczbą, np. 3 i nazwę, zamiast każdego.</string>
     <string name="speech_symbols_screen_reader">Tak, jak czyta je czytnik ekranu</string>
-    <string name="speech_symbols_names">Krótkie nazwy</string>
+    <string name="speech_symbols_count">Licz powtórzenia</string>
     <string name="speech_symbols_drop">Pomijaj</string>
     <string name="typing_alert_sound">Odtwórz dźwięk</string>
     <string name="typing_alert_speak">Powiedz, kto pisze</string>

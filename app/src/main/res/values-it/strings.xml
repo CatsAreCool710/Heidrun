@@ -131,9 +131,9 @@
     <string name="setting_flash_mention">Lampeggio per le menzioni</string>
     <string name="setting_flash_mention_desc">Una cornice colorata appare per un attimo intorno allo schermo quando vieni menzionato o ricevi un messaggio privato con Heydrun aperto, se non senti i suoni.</string>
     <string name="setting_speech_symbols">Emoji nei messaggi</string>
-    <string name="setting_speech_symbols_desc">Come gli emoji vengono letti e mostrati sulla barra braille. I nomi brevi sono in inglese e quelli ripetuti vengono contati, come «3 face with tears of joy».</string>
+    <string name="setting_speech_symbols_desc">Come gli emoji vengono letti e mostrati sulla barra braille. Conta le ripetizioni dice una serie dello stesso una volta sola con quanti sono, come 3 e il nome, invece di ciascuno.</string>
     <string name="speech_symbols_screen_reader">Come li legge lo screen reader</string>
-    <string name="speech_symbols_names">Nomi brevi</string>
+    <string name="speech_symbols_count">Conta le ripetizioni</string>
     <string name="speech_symbols_drop">Ometterli</string>
     <string name="typing_alert_sound">Riproduci un suono</string>
     <string name="typing_alert_speak">Dire chi scrive</string>

@@ -131,9 +131,9 @@
     <string name="setting_flash_mention">Bahsedilince ekranı yak</string>
     <string name="setting_flash_mention_desc">Heydrun açıkken sizden bahsedildiğinde veya özel mesaj geldiğinde ekranın çevresinde bir an renkli çerçeve görünür; sesleri duyamadığınızda işe yarar.</string>
     <string name="setting_speech_symbols">Mesajlardaki emojiler</string>
-    <string name="setting_speech_symbols_desc">Emojilerin nasıl okunacağı ve Braille ekranda nasıl gösterileceği. Kısa adlar İngilizcedir; aynı olanlar \"3 face with tears of joy\" gibi sayılır.</string>
+    <string name="setting_speech_symbols_desc">Emojilerin nasıl okunacağı ve Braille ekranda gösterileceği. Tekrarları say, aynı emoji dizisini her birini değil, 3 ve adı gibi sayısıyla bir kez söyler.</string>
     <string name="speech_symbols_screen_reader">Ekran okuyucunun okuduğu gibi</string>
-    <string name="speech_symbols_names">Kısa adlar</string>
+    <string name="speech_symbols_count">Tekrarları say</string>
     <string name="speech_symbols_drop">Atla</string>
     <string name="typing_alert_sound">Ses çal</string>
     <string name="typing_alert_speak">Kimin yazdığını söyle</string>

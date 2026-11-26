@@ -131,9 +131,9 @@
     <string name="setting_flash_mention">Bei Erwähnungen aufblinken</string>
     <string name="setting_flash_mention_desc">Ein farbiger Rahmen erscheint kurz am Bildschirmrand, wenn du erwähnt wirst oder eine private Nachricht bekommst, solange Heydrun offen ist – falls du die Töne nicht hörst.</string>
     <string name="setting_speech_symbols">Emoji in Nachrichten</string>
-    <string name="setting_speech_symbols_desc">Wie Emoji gelesen und auf der Braillezeile gezeigt werden. Kurznamen sind englisch, mehrere gleiche werden gezählt, etwa „3 face with tears of joy“.</string>
+    <string name="setting_speech_symbols_desc">Wie Emoji gelesen und auf der Braillezeile gezeigt werden. Wiederholungen zählen sagt eine Reihe gleicher einmal mit Anzahl, etwa 3 und dann den Namen, statt jedes einzeln.</string>
     <string name="speech_symbols_screen_reader">Wie der Screenreader sie liest</string>
-    <string name="speech_symbols_names">Kurznamen</string>
+    <string name="speech_symbols_count">Wiederholungen zählen</string>
     <string name="speech_symbols_drop">Weglassen</string>
     <string name="typing_alert_sound">Ton abspielen</string>
     <string name="typing_alert_speak">Sagen, wer tippt</string>

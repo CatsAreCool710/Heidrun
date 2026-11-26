@@ -2036,7 +2036,7 @@ fun SettingsScreen(
                             label = stringResource(R.string.setting_speech_symbols),
                             choices = listOf(
                                 com.boxlabs.hexdroid.SpeechSymbols.SCREEN_READER to stringResource(R.string.speech_symbols_screen_reader),
-                                com.boxlabs.hexdroid.SpeechSymbols.NAMES to stringResource(R.string.speech_symbols_names),
+                                com.boxlabs.hexdroid.SpeechSymbols.COUNT to stringResource(R.string.speech_symbols_count),
                                 com.boxlabs.hexdroid.SpeechSymbols.DROP to stringResource(R.string.speech_symbols_drop),
                             ),
                             current = s.speechSymbols,

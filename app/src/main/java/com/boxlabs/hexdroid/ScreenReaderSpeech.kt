@@ -43,37 +43,56 @@ private fun isEmojiModifier(cp: Int): Boolean =
     cp == 0x200D || cp == 0xFE0F || cp == 0xFE0E || cp == 0x20E3 || cp in 0x1F3FB..0x1F3FF
 
 /**
- * [text] with its emoji as short names ("face with tears of joy"), a run of the same one counted
- * ("3 face with tears of joy"), or left out, for [SpeechSymbols.NAMES] and [SpeechSymbols.DROP].
- * Screen readers' own emoji names are long and a braille display shows them in full.
+ * [text] with each run of the same emoji said once and counted ("3 😂", which the screen reader
+ * reads as "3 face with tears of joy" in its own language), or with emoji left out, for
+ * [SpeechSymbols.COUNT] and [SpeechSymbols.DROP]. Screen readers read every one of a run.
  */
 internal fun speakableSymbols(text: String, mode: SpeechSymbols): String {
     if (mode == SpeechSymbols.SCREEN_READER) return text
     val out = StringBuilder(text.length)
-    var lastName: String? = null
+    // The emoji being gathered, with its skin tone and joined parts, and the run before it.
+    val cluster = StringBuilder()
+    var last: String? = null
     var repeat = 0
-    fun flush() {
-        val name = lastName ?: return
-        if (mode == SpeechSymbols.NAMES) out.append(' ').append(if (repeat > 1) "$repeat $name" else name).append(' ')
-        lastName = null
+    var changed = false
+    fun flushRun() {
+        val c = last ?: return
+        if (mode == SpeechSymbols.COUNT) out.append(if (repeat > 1) "$repeat $c" else c)
+        else changed = true
+        last = null
         repeat = 0
     }
+    fun endCluster() {
+        if (cluster.isEmpty()) return
+        val c = cluster.toString()
+        cluster.setLength(0)
+        if (c == last) { repeat++; changed = true } else { flushRun(); last = c; repeat = 1 }
+    }
     var i = 0
-    var changed = false
+    var joining = false
     while (i < text.length) {
         val cp = text.codePointAt(i)
         i += Character.charCount(cp)
         when {
-            isEmojiModifier(cp) -> changed = true
+            cp == 0x200D -> { cluster.appendCodePoint(cp); joining = true }
+            isEmojiModifier(cp) && cluster.isNotEmpty() -> cluster.appendCodePoint(cp)
             isEmojiPart(cp) -> {
-                changed = true
-                val name = (Character.getName(cp) ?: "").lowercase()
-                if (name == lastName) repeat++ else { flush(); lastName = name; repeat = 1 }
+                if (!joining) endCluster()
+                cluster.appendCodePoint(cp)
+                joining = false
             }
-            else -> { flush(); out.appendCodePoint(cp) }
+            else -> {
+                endCluster()
+                // A space between repeats doesn't break the run.
+                if (cp == ' '.code && last != null && i < text.length && isEmojiPart(text.codePointAt(i))) continue
+                flushRun()
+                joining = false
+                out.appendCodePoint(cp)
+            }
         }
     }
-    flush()
+    endCluster()
+    flushRun()
     if (!changed) return text
     return out.toString().replace(Regex(" {2,}"), " ").replace(Regex(" ([,.!?;:])"), "$1").trim()
 }

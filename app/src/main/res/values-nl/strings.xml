@@ -131,9 +131,9 @@
     <string name="setting_flash_mention">Flitsen bij vermeldingen</string>
     <string name="setting_flash_mention_desc">Er verschijnt even een gekleurde rand rond het scherm als je wordt vermeld of een privébericht krijgt terwijl Heydrun open is, voor als je de geluiden niet hoort.</string>
     <string name="setting_speech_symbols">Emoji in berichten</string>
-    <string name="setting_speech_symbols_desc">Hoe emoji worden voorgelezen en op een brailleleesregel getoond. Korte namen zijn Engels, en meerdere dezelfde worden geteld, zoals \"3 face with tears of joy\".</string>
+    <string name="setting_speech_symbols_desc">Hoe emoji worden voorgelezen en op een brailleleesregel getoond. Herhalingen tellen zegt een reeks van dezelfde één keer met het aantal, zoals 3 en dan de naam, in plaats van elk.</string>
     <string name="speech_symbols_screen_reader">Zoals de schermlezer ze leest</string>
-    <string name="speech_symbols_names">Korte namen</string>
+    <string name="speech_symbols_count">Herhalingen tellen</string>
     <string name="speech_symbols_drop">Weglaten</string>
     <string name="typing_alert_sound">Geluid afspelen</string>
     <string name="typing_alert_speak">Zeggen wie er typt</string>

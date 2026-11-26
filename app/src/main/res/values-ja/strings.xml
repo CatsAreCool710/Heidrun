@@ -131,9 +131,9 @@
     <string name="setting_flash_mention">メンションで画面を点滅</string>
     <string name="setting_flash_mention_desc">Heydrun を開いている間にメンションやプライベートメッセージが届くと、画面の縁に色付きの枠が一瞬表示されます。音が聞こえないときのために。</string>
     <string name="setting_speech_symbols">メッセージ内の絵文字</string>
-    <string name="setting_speech_symbols_desc">絵文字の読み上げと点字ディスプレイでの表示方法。短い名前は英語で、同じものが続くと「3 face with tears of joy」のように数えます。</string>
+    <string name="setting_speech_symbols_desc">絵文字の読み上げと点字ディスプレイでの表示方法。「繰り返しを数える」では、同じ絵文字の連続を一つずつではなく、3 と名前のように数を付けて一度だけ読みます。</string>
     <string name="speech_symbols_screen_reader">スクリーンリーダーの読み方のまま</string>
-    <string name="speech_symbols_names">短い名前</string>
+    <string name="speech_symbols_count">繰り返しを数える</string>
     <string name="speech_symbols_drop">省く</string>
     <string name="typing_alert_sound">サウンドを鳴らす</string>
     <string name="typing_alert_speak">誰が入力中か読み上げる</string>

@@ -131,9 +131,9 @@
     <string name="setting_flash_mention">Спалах при згадках</string>
     <string name="setting_flash_mention_desc">Кольорова рамка на мить з\'являється по краю екрана, коли вас згадують або пишуть особисто, поки Heydrun відкритий, — якщо ви не чуєте звуків.</string>
     <string name="setting_speech_symbols">Емодзі в повідомленнях</string>
-    <string name="setting_speech_symbols_desc">Як емодзі читаються й показуються на брайлівському дисплеї. Короткі назви англійською, повтори рахуються, як «3 face with tears of joy».</string>
+    <string name="setting_speech_symbols_desc">Як емодзі читаються й показуються на брайлівському дисплеї. «Рахувати повтори» читає серію однакових один раз із кількістю, як 3 і назва, а не кожен.</string>
     <string name="speech_symbols_screen_reader">Як читає програма зчитування з екрана</string>
-    <string name="speech_symbols_names">Короткі назви</string>
+    <string name="speech_symbols_count">Рахувати повтори</string>
     <string name="speech_symbols_drop">Пропускати</string>
     <string name="typing_alert_sound">Звук</string>
     <string name="typing_alert_speak">Казати, хто друкує</string>

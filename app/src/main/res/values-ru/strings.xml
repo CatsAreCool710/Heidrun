@@ -131,9 +131,9 @@
     <string name="setting_flash_mention">Вспышка при упоминаниях</string>
     <string name="setting_flash_mention_desc">Цветная рамка на мгновение появляется по краю экрана, когда вас упоминают или пишут лично, пока Heydrun открыт, — если вы не слышите звуки.</string>
     <string name="setting_speech_symbols">Эмодзи в сообщениях</string>
-    <string name="setting_speech_symbols_desc">Как эмодзи читаются и показываются на брайлевском дисплее. Короткие имена на английском, повторы считаются, например «3 face with tears of joy».</string>
+    <string name="setting_speech_symbols_desc">Как эмодзи читаются и показываются на брайлевском дисплее. «Считать повторы» читает серию одинаковых один раз с числом, например 3 и название, а не каждый.</string>
     <string name="speech_symbols_screen_reader">Как читает программа чтения с экрана</string>
-    <string name="speech_symbols_names">Короткие имена</string>
+    <string name="speech_symbols_count">Считать повторы</string>
     <string name="speech_symbols_drop">Пропускать</string>
     <string name="typing_alert_sound">Звук</string>
     <string name="typing_alert_speak">Говорить, кто печатает</string>

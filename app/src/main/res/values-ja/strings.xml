@@ -1775,6 +1775,8 @@
     <string name="vm_otr_distrusted">%1$s のフィンガープリントの信頼を取り消しました。</string>
     <string name="vm_otr_no_key">%1$s との Off-the-Record の会話はまだありません。/otr init で始めてください。</string>
     <string name="vm_otr_usage">使い方: /otr init | finish | info | trust | distrust | auth &lt;答え&gt; | authq &lt;質問&gt;? &lt;答え&gt; | authabort</string>
+    <string name="vm_sasl_again_off">このネットワークでは SASL がオンになっていません。先にネットワークの設定でオンにしてください。</string>
+    <string name="vm_sasl_again_unavailable">今は再ログインできません: このサーバーは SASL を提供していないか、ログインが進行中です。</string>
     <string name="otr_state_encrypted">暗号化済み、未確認</string>
     <string name="otr_state_verified">暗号化済み、確認済み</string>
     <string name="otr_state_finished">相手が終了</string>
@@ -2078,6 +2080,7 @@
     <string name="cmd_otr">個人の会話での Off-the-Record 暗号化</string>
     <string name="cmd_accept">+g 中でも相手からのメッセージを許可（-nick で削除、* で一覧）</string>
     <string name="cmd_silence">サーバーで相手をブロック（+mask で追加、-mask で削除、単独で一覧）</string>
+    <string name="cmd_sasl">このネットワークの SASL 設定で今すぐ再ログイン</string>
     <string name="cmd_playback">ZNC の playback モジュールにコマンドを送る</string>
     <string name="cmd_controlpanel">ZNC の controlpanel モジュールにコマンドを送る</string>
     <string name="cmd_bouncerserv">soju の BouncerServ にコマンドを送ります</string>

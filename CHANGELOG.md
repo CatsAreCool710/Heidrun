@@ -44,6 +44,7 @@ Heydrun's first release under its own name: HexDroid, taken rather too far for s
 - `/playback` and `/controlpanel` (`/cp`), with hints. The Client ID's use for clientbuffer is explained, and the guide shows how to get push notifications through znc-push and ntfy.
 
 ### Compatibility
+- `/sasl` logs in again with the network's current SASL settings without reconnecting.
 - SASL adds SCRAM-SHA-512, preferred when the network offers it, and ECDSA-NIST256P-CHALLENGE: a login key kept in the phone's Keystore, registered once with NickServ.
 - The notify list works on servers without MONITOR, using WATCH or, failing that, asking once a minute with ISON.
 - On servers with SILENCE, people you ignore in private are blocked on the server too, so their messages never reach the phone.

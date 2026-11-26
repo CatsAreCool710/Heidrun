@@ -286,6 +286,22 @@ class IrcClient(val config: IrcConfig) {
     /** Off-the-Record for this network's private conversations; kept by the ViewModel across reconnects. */
     @Volatile var otr: com.boxlabs.hexdroid.crypto.OtrBridge? = null
 
+    /**
+     * Logs in again with [sasl] on a registered connection, as /sasl does. False when the server
+     * didn't give us SASL or a login is already under way.
+     */
+    suspend fun reauthenticate(sasl: SaslConfig.Enabled): Boolean {
+        if (!registered) return false
+        val actions = sessionRef?.startReauth(sasl) ?: return false
+        for (a in actions) when (a) {
+            is IrcAction.Send -> sendRaw(a.line)
+            is IrcAction.EmitStatus -> commandEvents.send(IrcEvent.Status(a.text))
+            is IrcAction.EmitError -> commandEvents.send(IrcEvent.Error(a.text))
+            else -> {}
+        }
+        return true
+    }
+
     /** True while an OTR conversation with [target] is on or waiting to be ended. */
     internal fun otrActive(target: String): Boolean =
         !isChannelName(target) &&

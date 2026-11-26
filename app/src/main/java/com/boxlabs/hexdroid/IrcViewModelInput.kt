@@ -327,6 +327,10 @@ private suspend fun IrcViewModel.runSingleInput(
                 otrCommand(netId, bufferName, currentKey, cmdLine.substringAfter(' ', "").trim())
                 return
             }
+            "sasl" -> {
+                saslLoginAgain(netId, currentKey)
+                return
+            }
             "set", "toggle" -> {
                 val say = { t: String -> append(currentKey, from = null, text = t, isLocal = true, doNotify = false) }
                 setCommand(cmdLine.substringAfter(' ', ""), toggle = cmd == "toggle", say = say)

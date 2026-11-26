@@ -1775,6 +1775,8 @@
     <string name="vm_otr_distrusted">%1$s parmak izine artık güvenilmiyor.</string>
     <string name="vm_otr_no_key">%1$s ile henüz Off-the-Record konuşması yok. /otr init ile başlatın.</string>
     <string name="vm_otr_usage">Kullanım: /otr init | finish | info | trust | distrust | auth &lt;yanıt&gt; | authq &lt;soru&gt;? &lt;yanıt&gt; | authabort</string>
+    <string name="vm_sasl_again_off">Bu ağ için SASL açık değil. Önce ağ ayarlarından açın.</string>
+    <string name="vm_sasl_again_unavailable">Şimdi yeniden giriş yapılamıyor: bu sunucu SASL sunmuyor ya da bir giriş zaten sürüyor.</string>
     <string name="otr_state_encrypted">şifreli, doğrulanmadı</string>
     <string name="otr_state_verified">şifreli ve doğrulandı</string>
     <string name="otr_state_finished">karşı taraf bitirdi</string>
@@ -2078,6 +2080,7 @@
     <string name="cmd_otr">Özel konuşmada Off-the-Record şifreleme</string>
     <string name="cmd_accept">+g açıkken birinin size yazmasına izin ver; -nick kaldırır, * listeler</string>
     <string name="cmd_silence">Sunucuda engelle: +maske ekler, -maske kaldırır, tek başına listeler</string>
+    <string name="cmd_sasl">Bu ağın SASL ayarlarıyla şimdi yeniden giriş yap</string>
     <string name="cmd_playback">ZNC\'nin playback modülüne komut gönder</string>
     <string name="cmd_controlpanel">ZNC\'nin controlpanel modülüne komut gönder</string>
     <string name="cmd_bouncerserv">soju BouncerServ birimine komut gönderir</string>

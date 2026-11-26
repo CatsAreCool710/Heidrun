@@ -1775,6 +1775,8 @@
     <string name="vm_otr_distrusted">Fingerabdruck von %1$s wird nicht mehr vertraut.</string>
     <string name="vm_otr_no_key">Noch kein Off-the-Record-Gespräch mit %1$s. Starte eines mit /otr init.</string>
     <string name="vm_otr_usage">Verwendung: /otr init | finish | info | trust | distrust | auth &lt;Antwort&gt; | authq &lt;Frage&gt;? &lt;Antwort&gt; | authabort</string>
+    <string name="vm_sasl_again_off">SASL ist für dieses Netzwerk nicht eingeschaltet. Schalte es zuerst in den Netzwerkeinstellungen ein.</string>
+    <string name="vm_sasl_again_unavailable">Erneute Anmeldung gerade nicht möglich: Dieser Server bietet kein SASL, oder eine Anmeldung läuft bereits.</string>
     <string name="otr_state_encrypted">verschlüsselt, nicht überprüft</string>
     <string name="otr_state_verified">verschlüsselt und überprüft</string>
     <string name="otr_state_finished">von der anderen Seite beendet</string>
@@ -2078,6 +2080,7 @@
     <string name="cmd_otr">Off-the-Record-Verschlüsselung im privaten Gespräch</string>
     <string name="cmd_accept">Jemandem Nachrichten erlauben, während du +g hast; -nick entfernt, * listet</string>
     <string name="cmd_silence">Jemanden auf dem Server blockieren: +Maske fügt hinzu, -Maske entfernt, allein listet</string>
+    <string name="cmd_sasl">Jetzt erneut mit den SASL-Einstellungen dieses Netzwerks anmelden</string>
     <string name="cmd_playback">Befehl an ZNCs Playback-Modul senden</string>
     <string name="cmd_controlpanel">Befehl an ZNCs Controlpanel-Modul senden</string>
     <string name="cmd_bouncerserv">Sendet einen Befehl an BouncerServ von soju</string>

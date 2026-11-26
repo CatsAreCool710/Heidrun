@@ -1775,6 +1775,8 @@
     <string name="vm_otr_distrusted">%1$s ujjlenyomata már nem megbízható.</string>
     <string name="vm_otr_no_key">Még nincs Off-the-Record beszélgetés vele: %1$s. Indíts egyet: /otr init.</string>
     <string name="vm_otr_usage">Használat: /otr init | finish | info | trust | distrust | auth &lt;válasz&gt; | authq &lt;kérdés&gt;? &lt;válasz&gt; | authabort</string>
+    <string name="vm_sasl_again_off">A SASL nincs bekapcsolva ennél a hálózatnál. Előbb kapcsold be a hálózat beállításaiban.</string>
+    <string name="vm_sasl_again_unavailable">Most nem lehet újra bejelentkezni: ez a szerver nem kínál SASL-t, vagy már folyamatban van egy bejelentkezés.</string>
     <string name="otr_state_encrypted">titkosítva, nincs ellenőrizve</string>
     <string name="otr_state_verified">titkosítva és ellenőrizve</string>
     <string name="otr_state_finished">a másik fél befejezte</string>
@@ -2078,6 +2080,7 @@
     <string name="cmd_otr">Off-the-Record titkosítás privát beszélgetésben</string>
     <string name="cmd_accept">Valakinek engedélyezi, hogy +g mellett írjon; -nick eltávolít, * listáz</string>
     <string name="cmd_silence">Valaki letiltása a szerveren: +maszk hozzáad, -maszk eltávolít, önmagában listáz</string>
+    <string name="cmd_sasl">Újra bejelentkezés most a hálózat SASL-beállításaival</string>
     <string name="cmd_playback">Parancs küldése a ZNC playback moduljának</string>
     <string name="cmd_controlpanel">Parancs küldése a ZNC controlpanel moduljának</string>
     <string name="cmd_bouncerserv">Parancs küldése a soju BouncerServ moduljának</string>

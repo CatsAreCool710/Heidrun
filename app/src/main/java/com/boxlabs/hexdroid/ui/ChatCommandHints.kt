@@ -196,6 +196,7 @@ internal val IRC_COMMANDS = listOf(
     IrcCommand("otr", "/otr <command>", R.string.cmd_otr),
     IrcCommand("accept", "/accept <nick> | -<nick> | *", R.string.cmd_accept),
     IrcCommand("silence", "/silence [+mask | -mask]", R.string.cmd_silence),
+    IrcCommand("sasl", "/sasl", R.string.cmd_sasl),
     IrcCommand("playback", "/playback <command>", R.string.cmd_playback),
     IrcCommand("controlpanel", "/controlpanel <command>", R.string.cmd_controlpanel),
     IrcCommand("bouncerserv", "/bouncerserv <command>", R.string.cmd_bouncerserv),

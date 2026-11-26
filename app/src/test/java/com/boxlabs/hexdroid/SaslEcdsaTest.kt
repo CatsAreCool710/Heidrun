@@ -75,6 +75,24 @@ class SaslEcdsaTest {
     }
 
     @Test
+    fun loggingInAgainAfterRegistrationEndsNoNegotiation() {
+        val h = IrcTestHarness("echo-message sasl=ECDSA-NIST256P-CHALLENGE").also { harnesses += it }
+        assertTrue(h.client.hasCap("sasl"))
+        val sasl = SaslConfig.Enabled(SaslMechanism.ECDSA_NIST256P_CHALLENGE, "acct", null,
+            ecdsaSign = { SaslEcdsaKeys.sign(kp.private, it) })
+        assertTrue(h.run { h.client.reauthenticate(sasl) })
+        assertEquals("AUTHENTICATE ECDSA-NIST256P-CHALLENGE", h.server.expect { it.startsWith("AUTHENTICATE") })
+        h.server.send("AUTHENTICATE +")
+        h.server.expect { it.startsWith("AUTHENTICATE") }
+        h.server.send("AUTHENTICATE " + Base64.getEncoder().encodeToString(ByteArray(32)))
+        h.server.expect { it.startsWith("AUTHENTICATE") }
+        h.server.send(":srv 903 me :SASL authentication successful")
+        h.sync("loggedin")
+        // Registration was over long ago: no second CAP END.
+        assertTrue(h.server.pending().none { it == "CAP END" })
+    }
+
+    @Test
     fun thePublicKeyIsTheCompressedPoint() {
         val pub = kp.public as ECPublicKey
         val bytes = Base64.getDecoder().decode(SaslEcdsaKeys.compressed(pub))

@@ -1775,6 +1775,8 @@
     <string name="vm_otr_distrusted">不再信任 %1$s 的指纹。</string>
     <string name="vm_otr_no_key">还没有与 %1$s 的 Off-the-Record 对话。用 /otr init 开始一个。</string>
     <string name="vm_otr_usage">用法：/otr init | finish | info | trust | distrust | auth &lt;答案&gt; | authq &lt;问题&gt;? &lt;答案&gt; | authabort</string>
+    <string name="vm_sasl_again_off">此网络未开启 SASL。请先在网络设置中开启。</string>
+    <string name="vm_sasl_again_unavailable">现在无法重新登录：此服务器不提供 SASL，或登录已在进行中。</string>
     <string name="otr_state_encrypted">已加密，未验证</string>
     <string name="otr_state_verified">已加密并验证</string>
     <string name="otr_state_finished">对方已结束</string>
@@ -2078,6 +2080,7 @@
     <string name="cmd_otr">私聊中的 Off-the-Record 加密</string>
     <string name="cmd_accept">在 +g 时允许某人给你发消息；-nick 移除，* 列出</string>
     <string name="cmd_silence">在服务器上屏蔽：+mask 添加，-mask 移除，单独使用列出</string>
+    <string name="cmd_sasl">立即用此网络的 SASL 设置重新登录</string>
     <string name="cmd_playback">向 ZNC 的 playback 模块发送命令</string>
     <string name="cmd_controlpanel">向 ZNC 的 controlpanel 模块发送命令</string>
     <string name="cmd_bouncerserv">向 soju 的 BouncerServ 发送命令</string>

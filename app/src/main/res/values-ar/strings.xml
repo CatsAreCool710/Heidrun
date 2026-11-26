@@ -1775,6 +1775,8 @@
     <string name="vm_otr_distrusted">لم تعد بصمة %1$s موثوقة.</string>
     <string name="vm_otr_no_key">لا توجد محادثة Off-the-Record مع %1$s بعد. ابدأ واحدة بالأمر /otr init.</string>
     <string name="vm_otr_usage">الاستخدام: /otr init | finish | info | trust | distrust | auth &lt;الإجابة&gt; | authq &lt;السؤال&gt;? &lt;الإجابة&gt; | authabort</string>
+    <string name="vm_sasl_again_off">SASL غير مفعّل لهذه الشبكة. فعّله أولًا في إعدادات الشبكة.</string>
+    <string name="vm_sasl_again_unavailable">تعذّر تسجيل الدخول مجددًا الآن: لا يوفّر هذا الخادم SASL، أو هناك تسجيل دخول جارٍ.</string>
     <string name="otr_state_encrypted">مشفّرة، غير موثَّقة</string>
     <string name="otr_state_verified">مشفّرة وموثَّقة</string>
     <string name="otr_state_finished">أنهاها الطرف الآخر</string>
@@ -2078,6 +2080,7 @@
     <string name="cmd_otr">تشفير Off-the-Record في محادثة خاصة</string>
     <string name="cmd_accept">السماح لشخص بمراسلتك أثناء +g؛ ‎-nick يزيله، و* يعرض القائمة</string>
     <string name="cmd_silence">حظر شخص على الخادم: ‎+mask يضيف، ‎-mask يزيل، وحده يعرض القائمة</string>
+    <string name="cmd_sasl">تسجيل الدخول مجددًا الآن بإعدادات SASL لهذه الشبكة</string>
     <string name="cmd_playback">إرسال أمر إلى وحدة playback في ZNC</string>
     <string name="cmd_controlpanel">إرسال أمر إلى وحدة controlpanel في ZNC</string>
     <string name="cmd_bouncerserv">يرسل أمراً إلى BouncerServ في soju</string>

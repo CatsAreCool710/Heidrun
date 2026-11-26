@@ -1775,6 +1775,8 @@
     <string name="vm_otr_distrusted">L\'empreinte de %1$s n\'est plus approuvée.</string>
     <string name="vm_otr_no_key">Pas encore de conversation Off-the-Record avec %1$s. Commencez-en une avec /otr init.</string>
     <string name="vm_otr_usage">Usage : /otr init | finish | info | trust | distrust | auth &lt;réponse&gt; | authq &lt;question&gt;? &lt;réponse&gt; | authabort</string>
+    <string name="vm_sasl_again_off">SASL n\'est pas activé pour ce réseau. Activez-le d\'abord dans les réglages du réseau.</string>
+    <string name="vm_sasl_again_unavailable">Impossible de se reconnecter maintenant : ce serveur ne propose pas SASL, ou une connexion est déjà en cours.</string>
     <string name="otr_state_encrypted">chiffrée, non vérifiée</string>
     <string name="otr_state_verified">chiffrée et vérifiée</string>
     <string name="otr_state_finished">terminée par l\'autre personne</string>
@@ -2078,6 +2080,7 @@
     <string name="cmd_otr">Chiffrement Off-the-Record dans une conversation privée</string>
     <string name="cmd_accept">Autoriser quelqu\'un à vous écrire avec +g ; -nick le retire, * liste</string>
     <string name="cmd_silence">Bloquer quelqu\'un sur le serveur : +masque ajoute, -masque retire, seul liste</string>
+    <string name="cmd_sasl">Se reconnecter maintenant avec les réglages SASL de ce réseau</string>
     <string name="cmd_playback">Envoyer une commande au module playback de ZNC</string>
     <string name="cmd_controlpanel">Envoyer une commande au module controlpanel de ZNC</string>
     <string name="cmd_bouncerserv">Envoie une commande au BouncerServ de soju</string>

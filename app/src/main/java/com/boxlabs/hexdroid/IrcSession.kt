@@ -75,6 +75,8 @@ class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
 
     private val wantSasl = config.sasl is SaslConfig.Enabled
     private var saslInProgress = false
+    /** The settings for a login started after registration, which may differ from those at connect. */
+    private var saslOverride: SaslConfig.Enabled? = null
     private var saslDone = false
 
     /**
@@ -186,6 +188,29 @@ class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
     // Buffer for incoming SASL AUTHENTICATE payloads (servers may split into 400-byte chunks).
     private var saslIncomingB64: StringBuilder? = null
 
+    /**
+     * Logs in again once registered, with [sasl] (the network's current settings), as IRCv3.2
+     * allows. Null when the server didn't give us the sasl capability or a login is under way.
+     */
+    @Synchronized
+    fun startReauth(sasl: SaslConfig.Enabled): List<IrcAction>? {
+        if (!enabledCaps.contains("sasl") || saslInProgress) return null
+        saslOverride = sasl
+        val out = mutableListOf<IrcAction>()
+        val chosen = chooseMechanism(out) ?: return out
+        activeMechanism = chosen
+        saslInProgress = true
+        saslDone = false
+        saslAuthFailedEmitted = false
+        scram = null
+        saslIncomingB64 = null
+        ecdsaNameSent = false
+        out += IrcAction.EmitStatus(tr(R.string.session_starting_sasl))
+        out += IrcAction.Send(startSasl(chosen))
+        return out
+    }
+
+    @Synchronized
     fun onMessage(m: IrcMessage): List<IrcAction> {
         val out = mutableListOf<IrcAction>()
 
@@ -452,7 +477,8 @@ class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
         if (config.capPrefs.setname) req += "setname"
 
         // SASL (only if configured)
-        if (wantSasl) req += "sasl"
+        // Asked for whenever offered: harmless without logging in, and it lets /sasl log in later.
+        req += "sasl"
 
         // Optional / draft
         if (config.capPrefs.draftRelaymsg) req += "draft/relaymsg"
@@ -622,7 +648,7 @@ class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
      *   - EXTERNAL is never substituted in either direction.
      */
     private fun chooseMechanism(out: MutableList<IrcAction>): SaslMechanism? {
-        val configured = (config.sasl as SaslConfig.Enabled).mechanism
+        val configured = (saslOverride ?: config.sasl as SaslConfig.Enabled).mechanism
         val advertised = capValues["sasl"]
             ?.split(',')
             ?.map { it.trim().uppercase(Locale.ROOT) }
@@ -691,7 +717,7 @@ class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
 
     private fun handleAuthenticate(serverPayload: String): List<IrcAction> {
         val out = mutableListOf<IrcAction>()
-        val s = config.sasl as? SaslConfig.Enabled ?: return out
+        val s = saslOverride ?: config.sasl as? SaslConfig.Enabled ?: return out
 
         // activeMechanism, not s.mechanism: chooseMechanism() may have substituted one
         // the server actually supports, and the rest of the exchange has to follow it.

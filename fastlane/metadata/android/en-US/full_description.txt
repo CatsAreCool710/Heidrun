@@ -1,12 +1,24 @@
-Heydrun is an open-source IRC client for Android, built to work well with TalkBack and other screen readers. Connect to your favourite networks, chat with friends and communities, and never miss a mention.
+Heydrun is an accessible, gloriously overengineered open-source IRC client for Android. It's built first for screen reader and braille users, and then taken rather too far: it talks, plays sounds, vibrates in distinct patterns, takes irssi's keys and commands, and has a setting for nearly everything.
 
-<b>Made for screen readers</b>
-- New messages and connection alerts can be read aloud
-- Screen reader actions on every message: reply, react, copy and open links
-- Links in messages appear in TalkBack's Links menu
-- Every button and icon has a spoken name; unread counts, mentions and status are read in words
-- Screens announce their names, titles are headings, and focus follows you when you jump to unread messages or a reply
-- Labelled text fields with the right keyboard, and Page Up and Page Down for keyboard users
+<b>Made for screen readers and braille</b>
+- Messages read the same swiped, read aloud or on a braille display, in the order and wording you choose
+- Read aloud through TalkBack or a voice of its own, per conversation, with summaries when a channel gets busy
+- Brief wording for braille displays, and repeated emoji counted or left out
+- Mentions from other conversations announced, and someone typing said or sounded
+- Days and unread messages are headings; screen reader actions on every message; focus follows every jump
+
+<b>Sound and vibration</b>
+- Sounds from irssi-sound, levelled for a phone speaker, on the audio channel you choose
+- A distinct vibration for each event, felt clearly over TalkBack's own
+- Separate sound and vibration switches for each event, with Play and Preview
+
+<b>Keyboard, the irssi way</b>
+- Alt+1 to Alt+0 for conversations, Alt+A for activity, Ctrl+1 to Ctrl+0 to read recent messages
+- /window, /set, /toggle and /chanset: every setting can be changed by typing
+
+<b>Low vision</b>
+- High-contrast themes, text up to 200%, and the Atkinson Hyperlegible font
+- A flash for mentions, larger touch targets, and Remove animations followed
 
 <b>Connect anywhere</b>
 - Always Connected for persistent sessions and automatic reconnection

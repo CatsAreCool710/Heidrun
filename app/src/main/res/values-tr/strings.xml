@@ -959,7 +959,7 @@
     <string name="list_sort_label">Sırala:</string>
     <string name="list_count">Kanallar: %2$d kanaldan %1$d</string>
     <!-- AboutScreen -->
-    <string name="about_tagline">Android için erişilebilir bir IRC istemcisi</string>
+    <string name="about_tagline">Android için erişilebilir, görkemli biçimde aşırı mühendislik ürünü bir IRC istemcisi</string>
     <string name="about_support_title">Belgeler &amp; Destek</string>
     <string name="about_support_desc">Heydrun kılavuzları ve yardımı web sitesinde.</string>
     <string name="about_credits_title">Katkıda bulunanlar</string>
@@ -986,7 +986,7 @@
     <string name="about_report_issue_desc">GitHub üzerinde hatalar ve özellik istekleri.</string>
     <string name="about_privacy_policy">Gizlilik politikası</string>
     <string name="about_privacy_policy_desc">Uygulamanın neyi sakladığı ve asla neyi göndermediği.</string>
-    <string name="about_footer_stack">Kotlin \u00b7 Jetpack Compose \u00b7 Material 3</string>
+    <string name="about_footer_stack">Kotlin, Jetpack Compose, Material 3</string>
 
     <!-- SDCC settings -->
     <string name="setting_dcc_secure">SDCC kullan (TLS şifrelemesi)</string>

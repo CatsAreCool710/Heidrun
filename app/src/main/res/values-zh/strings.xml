@@ -959,7 +959,7 @@
     <string name="list_sort_label">排序：</string>
     <string name="list_count">频道：%1$d / %2$d</string>
     <!-- AboutScreen -->
-    <string name="about_tagline">适用于 Android 的无障碍 IRC 客户端</string>
+    <string name="about_tagline">一款无障碍、过度设计得恰到好处的 Android IRC 客户端</string>
     <string name="about_support_title">文档 &amp; 支持</string>
     <string name="about_support_desc">Heydrun 的指南和帮助在其网站上。</string>
     <string name="about_credits_title">贡献者</string>
@@ -986,7 +986,7 @@
     <string name="about_report_issue_desc">在 GitHub 上提交错误和功能请求。</string>
     <string name="about_privacy_policy">隐私政策</string>
     <string name="about_privacy_policy_desc">应用会保存什么，以及绝不会发送什么。</string>
-    <string name="about_footer_stack">Kotlin \u00b7 Jetpack Compose \u00b7 Material 3</string>
+    <string name="about_footer_stack">Kotlin, Jetpack Compose, Material 3</string>
 
     <!-- SDCC settings -->
     <string name="setting_dcc_secure">使用 SDCC（TLS 加密）</string>

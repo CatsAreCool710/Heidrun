@@ -5,13 +5,13 @@
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 [![Android](https://img.shields.io/badge/Android-8.0%2B-green.svg)](https://developer.android.com)
 
-**An accessible IRC client for Android, made for screen reader users.**
+**An accessible, gloriously overengineered IRC client for Android.**
 
 </div>
 
 ---
 
-Heydrun is a free and open source IRC client for Android, built to work well with TalkBack and other screen readers. It is based on [HexDroid](https://github.com/boxlabss/HexDroid) by boxlabs, and keeps all of HexDroid's features: IRCv3, SASL, TLS, bouncers, DCC file transfers, end-to-end encrypted chat, Tor, scripting and more.
+Heydrun is a free and open source IRC client for Android, built first for screen reader and braille users, and then taken rather too far: it talks, plays sounds, vibrates in a dozen distinct patterns, takes irssi's keys and commands, and has a setting for nearly everything, which you can also change by typing. It is based on [HexDroid](https://github.com/boxlabss/HexDroid) by boxlabs, and keeps all of HexDroid's features: IRCv3, SASL, TLS, bouncers, DCC file transfers, end-to-end encrypted chat, Tor, scripting and more.
 
 > **Requirements:** Android 8.0 (API 26) or higher &nbsp;·&nbsp; **License:** GPLv3
 
@@ -19,16 +19,39 @@ Heydrun is a free and open source IRC client for Android, built to work well wit
 
 ## Accessibility
 
-- New messages and connection alerts can be read aloud, without the same alert being spoken twice
-- Messages have screen reader actions: reply, react, copy, open each link, and more, without hunting for small buttons
-- Links in messages are real links, so they show up in TalkBack's Links menu
-- Every button, icon and symbol has a spoken name; unread counts, mentions, nick modes and away status are read in words
-- Screens and sheets announce their names, titles are headings, and connection status is announced as it changes
-- Lists say which item is selected, sections say whether they're expanded or collapsed, and disabled controls say so
-- After jumping to unread messages, a mention or a replied-to message, screen reader focus moves there too
-- Reordering networks with drag handles also works with Move up and Move down actions
-- Text fields have labels, the right keyboard (number pad for ports, URL keyboard for hosts) and Next/Done keys
-- Keyboard users can reach links, and Page Up and Page Down scroll long screens
+### Screen readers and braille
+
+- Every message reads the same whether you swipe to it, hear it read aloud, or feel it on a braille display, in an order and wording you choose: nick first or message first, the time before, after or not at all, or your own template
+- **Read messages aloud** through TalkBack or a text-to-speech voice of its own, with a choice per conversation (all, only mentions, or nothing), and a short summary instead of every line when a channel gets busy
+- **Brief wording** leaves out the time, the "37 of 400" position and the user@host on joins, so a line fits a braille display sooner; repeated emoji can be counted ("3 face with tears of joy") or left out
+- Mentions and private messages from other conversations can be read as they arrive, such as "alice in #rust: hi", and someone starting to type can be said or sounded
+- Days and the first unread message are headings, so heading navigation moves through the backlog a day at a time; conversations can open at the first unread
+- Messages have screen reader actions: reply, react, copy, open each link, and more; failed sends say so and offer Send again; deleting asks first
+- Every button, icon and symbol has a spoken name; unread counts, mentions, nick modes and away status are read in words; screens, sheets and dialogs announce themselves, and focus follows you after a jump
+- The intro tour, the setup steps and the script editor all work with a screen reader
+
+### Sound and vibration
+
+- Short sounds for what happens in the conversation on screen, mostly from [irssi-sound](https://git.stormux.org/storm/irssi-sound), levelled to be heard through a phone speaker, on the audio channel you choose
+- A distinct vibration for each kind of event, using the phone's rich haptics and textures TalkBack doesn't, so a message, a mention, a private message, a join and a part can be told apart by touch alone
+- Each event has its own sound switch and vibration switch, with Play and Preview, so anything can sound, vibrate, both, or neither
+
+### Keyboard
+
+- irssi's keys: Alt+1 to Alt+0 and Alt+Q to Alt+O for conversations, Alt+A to the next with activity, Ctrl+N and Ctrl+P, Ctrl+X for the next network, and Ctrl+A, Ctrl+E, Ctrl+U and Ctrl+W in the message field
+- Ctrl+1 to Ctrl+0 read the last ten messages without leaving the field; Ctrl+G goes to a conversation by name; Ctrl+Alt+S says what's unread
+- irssi's commands: `/window`, `/set`, `/toggle`, `/w`, `/wc`, `/j` and `/q`, and `/chanset` for one conversation
+
+### Low vision
+
+- High contrast dark and light themes, every pairing at least 7:1
+- Text up to 200%, and Atkinson Hyperlegible, a font drawn so easily confused letters look different
+- A coloured frame flashes round the screen for mentions, for when sounds can't be heard
+- Larger touch targets, and the phone's Remove animations is followed
+
+### Everything, by command
+
+Every setting can be read and changed by typing, as in irssi: `/set` lists them, `/set group_presence on` changes one, `/toggle` flips one, and `/set -default` puts one back.
 
 Found something that doesn't work with your screen reader? Please report it, along with the screen reader and Android version you use.
 
@@ -46,8 +69,9 @@ Found something that doesn't work with your screen reader? Please report it, alo
 - DCC SEND/CHAT, including TLS-encrypted SSEND/SCHAT. RESUME support for file transfers and IPv6 support
 - `irc://` / `ircs://` link handling, image/video previews, mIRC + ANSI colour and ASCII art rendering
 - Per-network ignore list, mute list, channel op tools, IRCop panel
+- Joins, parts and quits can be hidden, filtered to people who spoke recently, or grouped into one line
 - Channel /list, lag indicator, nick `@` and `/command` autocompletion
-- Material Design 3 light, dark, and Matrix themes; adjustable fonts; 15 languages
+- Light, dark, Matrix, Terminal and high-contrast themes; adjustable fonts; 16 languages
 - Backup/restore: network profiles and settings exported as JSON
 
 ---

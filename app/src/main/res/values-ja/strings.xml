@@ -959,7 +959,7 @@
     <string name="list_sort_label">並べ替え:</string>
     <string name="list_count">チャンネル: %2$d 件中 %1$d 件</string>
     <!-- AboutScreen -->
-    <string name="about_tagline">Android 向けのアクセシブルな IRC クライアント</string>
+    <string name="about_tagline">アクセシブルで、見事に作り込みすぎた Android 用 IRC クライアント</string>
     <string name="about_support_title">ドキュメント &amp; サポート</string>
     <string name="about_support_desc">Heydrun のガイドとヘルプはウェブサイトにあります。</string>
     <string name="about_credits_title">貢献者</string>
@@ -986,7 +986,7 @@
     <string name="about_report_issue_desc">GitHub でのバグ報告と機能リクエスト。</string>
     <string name="about_privacy_policy">プライバシーポリシー</string>
     <string name="about_privacy_policy_desc">アプリが保存するものと、決して送信しないもの。</string>
-    <string name="about_footer_stack">Kotlin \u00b7 Jetpack Compose \u00b7 Material 3</string>
+    <string name="about_footer_stack">Kotlin, Jetpack Compose, Material 3</string>
 
     <!-- SDCC settings -->
     <string name="setting_dcc_secure">SDCC を使用（TLS 暗号化）</string>

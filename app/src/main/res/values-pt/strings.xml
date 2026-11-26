@@ -959,7 +959,7 @@
     <string name="list_sort_label">Ordenar:</string>
     <string name="list_count">Canais: %1$d de %2$d</string>
     <!-- AboutScreen -->
-    <string name="about_tagline">Um cliente IRC acessível para Android</string>
+    <string name="about_tagline">Um cliente IRC para Android acessível e gloriosamente superprojetado</string>
     <string name="about_support_title">Documentação &amp; Suporte</string>
     <string name="about_support_desc">Os guias e a ajuda do Heydrun estão no site.</string>
     <string name="about_credits_title">Colaboradores</string>
@@ -986,7 +986,7 @@
     <string name="about_report_issue_desc">Erros e pedidos de recursos no GitHub.</string>
     <string name="about_privacy_policy">Política de privacidade</string>
     <string name="about_privacy_policy_desc">O que o aplicativo guarda e o que ele nunca envia.</string>
-    <string name="about_footer_stack">Kotlin \u00b7 Jetpack Compose \u00b7 Material 3</string>
+    <string name="about_footer_stack">Kotlin, Jetpack Compose, Material 3</string>
 
     <!-- SDCC settings -->
     <string name="setting_dcc_secure">Usar SDCC (criptografia TLS)</string>

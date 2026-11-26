@@ -1928,10 +1928,22 @@ fun SettingsScreen(
                                 AppSoundStream.NOTIFICATION to stringResource(R.string.sound_stream_notification),
                                 AppSoundStream.MEDIA to stringResource(R.string.sound_stream_media),
                                 AppSoundStream.ACCESSIBILITY to stringResource(R.string.sound_stream_accessibility),
+                                AppSoundStream.ALARM to stringResource(R.string.sound_stream_alarm),
                             ),
                             current = s.appSoundStream,
                         ) { v -> onUpdate { copy(appSoundStream = v) } }
-                        Text(stringResource(R.string.setting_sound_stream_desc), style = MaterialTheme.typography.bodySmall)
+                        // What the chosen channel means: its volume, and when it stays quiet.
+                        Text(
+                            stringResource(
+                                when (s.appSoundStream) {
+                                    AppSoundStream.NOTIFICATION -> R.string.sound_stream_notification_desc
+                                    AppSoundStream.MEDIA -> R.string.sound_stream_media_desc
+                                    AppSoundStream.ACCESSIBILITY -> R.string.sound_stream_accessibility_desc
+                                    AppSoundStream.ALARM -> R.string.sound_stream_alarm_desc
+                                }
+                            ),
+                            style = MaterialTheme.typography.bodySmall,
+                        )
                     }
                 }
             }

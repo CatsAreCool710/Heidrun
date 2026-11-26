@@ -51,7 +51,7 @@ enum class AppSound(val res: Int, val toggle: String, val labelRes: Int) {
 }
 
 /**
- * Plays [AppSound]s inside the app, at the volume of [AppSoundStream] chosen.
+ * Plays [AppSound]s inside the app, on the [AppSoundStream] chosen.
  * The sounds are all normalised to the same loudness (-12 dBFS RMS, peaks at most -1 dBFS). Sounds load once, in the
  * background; one asked for before it has loaded is skipped rather than played late.
  */
@@ -65,6 +65,7 @@ internal class AppSounds(context: Context, stream: AppSoundStream) {
                         AppSoundStream.NOTIFICATION -> AudioAttributes.USAGE_NOTIFICATION_EVENT
                         AppSoundStream.MEDIA -> AudioAttributes.USAGE_MEDIA
                         AppSoundStream.ACCESSIBILITY -> AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY
+                        AppSoundStream.ALARM -> AudioAttributes.USAGE_ALARM
                     }
                 )
                 .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)

@@ -180,10 +180,12 @@ enum class VibrateIntensity { LOW, MEDIUM, HIGH }
 enum class SpeechOrder { NICK_FIRST, MESSAGE_FIRST }
 
 /**
- * Which of Android's volume controls the app's sounds follow. Accessibility is the screen
- * reader's own volume, so one control can set both.
+ * The audio channel the app's sounds play on, which decides their volume control and whether
+ * vibrate, silent and Do Not Disturb quiet them: notification sounds are silenced by all three;
+ * media and accessibility ignore the ringer mode; alarm plays through silent and, usually,
+ * Do Not Disturb. Accessibility is the screen reader's own volume.
  */
-enum class AppSoundStream { NOTIFICATION, MEDIA, ACCESSIBILITY }
+enum class AppSoundStream { NOTIFICATION, MEDIA, ACCESSIBILITY, ALARM }
 
 /** Where the time goes in a line read aloud. OFF is used while the chat hides timestamps. */
 enum class SpeechTime { OFF, BEFORE, AFTER }
@@ -359,7 +361,7 @@ data class UiSettings(
     /** Sounds the user picked in place of Heydrun's, by [AppSound.toggle], as content URIs. */
     val appSoundCustom: Map<String, String> = emptyMap(),
     val appSoundVolume: Float = 1.0f,
-    /** Which of Android's volumes the app's sounds follow. */
+    /** The audio channel the app's sounds play on. */
     val appSoundStream: AppSoundStream = AppSoundStream.NOTIFICATION,
 
     val loggingEnabled: Boolean = false,

@@ -50,7 +50,7 @@ Connection alerts, such as a lost or restored connection, are spoken once, not r
 
 ## Sounds
 
-Heydrun can play a short sound for what happens in the conversation on screen: new messages, your own messages, actions, notices, private messages, mentions, joins, parts and quits, and networks connecting and disconnecting. Turn them on in Settings, under Notifications, with Play sounds in the app. Each sound has its own switch, **Play** to hear it, and **Change** to use another sound. **Play sounds at** can make them follow your screen reader's volume.
+Heydrun can play a short sound for what happens in the conversation on screen: new messages, your own messages, actions, notices, private messages, mentions, joins, parts and quits, and networks connecting and disconnecting. Turn them on in Settings, under Notifications, with Play sounds in the app. Each sound has its own switch, **Play** to hear it, and **Change** to use another sound. **Sound channel** set to Accessibility makes them follow your screen reader's volume, and play even when your phone is on vibrate or silent.
 
 ## Lists and buttons
 

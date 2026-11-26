@@ -557,6 +557,9 @@
     <string name="chat_message_actions">메시지 작업</string>
     <string name="chat_command_suggestions">명령 제안</string>
     <string name="chat_open_link">%1$s 열기</string>
+    <string name="chat_join_channel">%1$s 참여</string>
+    <string name="chat_user_options">%1$s 옵션</string>
+    <string name="chat_find_current">현재 일치 항목</string>
 
     <!-- IRCop tools -->
     <string name="ircop_kline">K-line</string>

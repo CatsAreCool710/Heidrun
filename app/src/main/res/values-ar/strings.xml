@@ -557,6 +557,9 @@
     <string name="chat_message_actions">إجراءات الرسالة</string>
     <string name="chat_command_suggestions">اقتراحات الأوامر</string>
     <string name="chat_open_link">فتح %1$s</string>
+    <string name="chat_join_channel">الانضمام إلى %1$s</string>
+    <string name="chat_user_options">خيارات %1$s</string>
+    <string name="chat_find_current">النتيجة الحالية</string>
 
     <!-- IRCop tools -->
     <string name="ircop_kline">K-line</string>

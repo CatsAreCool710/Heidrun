@@ -557,6 +557,9 @@
     <string name="chat_message_actions">Azioni del messaggio</string>
     <string name="chat_command_suggestions">Suggerimenti comandi</string>
     <string name="chat_open_link">Apri %1$s</string>
+    <string name="chat_join_channel">Entra in %1$s</string>
+    <string name="chat_user_options">Opzioni per %1$s</string>
+    <string name="chat_find_current">Risultato attuale</string>
 
     <!-- IRCop tools -->
     <string name="ircop_kline">K-line</string>

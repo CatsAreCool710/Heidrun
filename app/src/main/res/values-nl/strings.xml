@@ -557,6 +557,9 @@
     <string name="chat_message_actions">Berichtacties</string>
     <string name="chat_command_suggestions">Opdrachtsuggesties</string>
     <string name="chat_open_link">%1$s openen</string>
+    <string name="chat_join_channel">%1$s binnengaan</string>
+    <string name="chat_user_options">Opties voor %1$s</string>
+    <string name="chat_find_current">Huidige overeenkomst</string>
 
     <!-- IRCop tools -->
     <string name="ircop_kline">K-line</string>

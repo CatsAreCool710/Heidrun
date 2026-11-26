@@ -557,6 +557,9 @@
     <string name="chat_message_actions">メッセージの操作</string>
     <string name="chat_command_suggestions">コマンドの候補</string>
     <string name="chat_open_link">%1$s を開く</string>
+    <string name="chat_join_channel">%1$s に参加</string>
+    <string name="chat_user_options">%1$s のオプション</string>
+    <string name="chat_find_current">現在の一致</string>
 
     <!-- IRCop tools -->
     <string name="ircop_kline">K-line</string>

@@ -1948,6 +1948,8 @@ fun ChatScreen(
         listState.animateScrollToItem(displayIdx)
         // Use the pre-built reverse map for O(1) msgId lookup instead of a linear scan.
         flickerMsgId = displayIdxToMsgIdHoisted[displayIdx]
+        // The flash is only seen; move the screen reader there too.
+        a11yFocusKey = flickerMsgId
         repeat(3) {
             flickerAlpha.animateTo(0.38f, animationSpec = tween(durationMillis = 130))
             flickerAlpha.animateTo(0f,    animationSpec = tween(durationMillis = 220))
@@ -1993,12 +1995,19 @@ fun ChatScreen(
             } else if (targetKey == selected) {
                 val displayIdx = msgIdToDisplayIdxHoisted[targetId]
                     ?: reversedMessages.indexOfFirst { it.id == targetId }
-                if (displayIdx >= 0) listState.animateScrollToItem(displayIdx)
+                if (displayIdx >= 0) {
+                    listState.animateScrollToItem(displayIdx)
+                    a11yFocusKey = targetId
+                }
             }
         } else {
             val displayIdx = msgIdToDisplayIdxHoisted[targetId]
                 ?: reversedMessages.indexOfFirst { it.id == targetId }
-            if (displayIdx >= 0) listState.animateScrollToItem(displayIdx)
+            // Focus the match too, so the screen reader reads it, not just the count.
+            if (displayIdx >= 0) {
+                listState.animateScrollToItem(displayIdx)
+                a11yFocusKey = targetId
+            }
         }
     }
     // Only show the separator when the user has scrolled up to read history.

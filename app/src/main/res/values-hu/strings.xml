@@ -557,6 +557,9 @@
     <string name="chat_message_actions">Üzenetműveletek</string>
     <string name="chat_command_suggestions">Parancsjavaslatok</string>
     <string name="chat_open_link">%1$s megnyitása</string>
+    <string name="chat_join_channel">Belépés: %1$s</string>
+    <string name="chat_user_options">%1$s beállításai</string>
+    <string name="chat_find_current">Aktuális találat</string>
 
     <!-- IRCop tools -->
     <string name="ircop_kline">K-line</string>

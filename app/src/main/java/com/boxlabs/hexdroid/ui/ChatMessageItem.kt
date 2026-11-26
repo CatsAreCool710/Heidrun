@@ -195,6 +195,11 @@ internal fun SingleMessageItem(
     val sendingLabel = stringResource(R.string.chat_sending)
     val linkUrls = remember(m.text) { messageUrls(m.text).distinct().take(3).toList() }
     val linkLabels = linkUrls.map { stringResource(R.string.chat_open_link, it) }
+    // A sighted user taps the nick or a #channel in the line; these are the same as actions.
+    val nickActionsLabel = fromNick?.takeIf { !m.isMotd }?.let { stringResource(R.string.chat_user_options, baseNick(it)) }
+    val channels = remember(m.text) { messageChannels(m.text).distinct().take(3) }
+    val channelLabels = channels.map { stringResource(R.string.chat_join_channel, it) }
+    val findCurrentLabel = stringResource(R.string.chat_find_current)
 
     // Encryption badge: a Material icon at the start of the line, as an InlineTextContent
     // placeholder so the line stays one Text node and selection, copy and link offsets are
@@ -413,10 +418,17 @@ internal fun SingleMessageItem(
                             else null,
                         ) + linkUrls.zip(linkLabels) { url, label ->
                             CustomAccessibilityAction(label) { onAnnotationClick(ANN_URL, url); true }
-                        }
+                        } + channels.zip(channelLabels) { chan, label ->
+                            CustomAccessibilityAction(label) { onAnnotationClick(ANN_CHAN, chan); true }
+                        } + listOfNotNull(
+                            nickActionsLabel?.let { label ->
+                                CustomAccessibilityAction(label) { onAnnotationClick(ANN_NICK, baseNick(fromNick)); true }
+                            }
+                        )
                     }
                     // A held message is only dimmed on screen; say it is still sending.
                     if (m.pending) stateDescription = sendingLabel
+                    else if (isFindCurrent) stateDescription = findCurrentLabel
                     // After a jump lands here, move the screen reader's focus to this message
                     // (FocusRequester only moves keyboard focus). Set only while wanted.
                     if (a11yFocus) focused = true

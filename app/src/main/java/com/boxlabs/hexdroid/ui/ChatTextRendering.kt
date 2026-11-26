@@ -93,6 +93,10 @@ internal fun messageUrls(text: String): Sequence<String> =
         .map { splitTrailingPunctuation(it.value).first }
         .filter { it.contains("://") && !it.endsWith("://") }
 
+/** The #channels a message mentions, outside its URLs, for the screen reader's actions. */
+internal fun messageChannels(text: String): List<String> =
+    computeLinkSpans(stripIrcFormatting(text)).filter { it.tag == ANN_CHAN }.map { it.annotation }
+
 private fun computeLinkSpans(text: String): List<LinkSpan> {
     // Fast path: this runs two regexes, and mIRC-coloured text (especially ASCII art) is split
     // into hundreds of short runs that each call here. If a run can't contain a URL ("://") or a

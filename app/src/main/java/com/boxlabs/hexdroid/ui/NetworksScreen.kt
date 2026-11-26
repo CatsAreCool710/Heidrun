@@ -262,7 +262,7 @@ private fun NetworkRow(
                         .weight(1f)
                         .clip(shape)
                         .focusHighlight(shape)
-                        .clickable(onClick = onClick)
+                        .clickable(role = Role.Button, onClick = onClick)
                         .padding(horizontal = 12.dp, vertical = 10.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(10.dp),

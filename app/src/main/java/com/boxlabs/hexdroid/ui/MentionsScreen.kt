@@ -56,6 +56,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.focused
 import androidx.compose.ui.semantics.heading
@@ -176,7 +177,7 @@ fun MentionsScreen(
                         .fillMaxWidth()
                         .focusHighlight()
                         .semantics { if (wantsFocus) focused = true }
-                        .clickable { onOpen(m) }
+                        .clickable(role = Role.Button) { onOpen(m) }
                         .padding(start = 16.dp, end = 4.dp, top = 8.dp, bottom = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {

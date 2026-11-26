@@ -52,6 +52,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -215,13 +216,13 @@ private fun MadeBy(ctx: Context, accent: Color) {
             style = MaterialTheme.typography.labelLarge,
             fontWeight = FontWeight.Medium,
             color = accent,
-            modifier = Modifier.focusHighlight().clickable { openUrl(ctx, AUTHOR_URL) }
+            modifier = Modifier.minimumInteractiveComponentSize().focusHighlight().clickable(role = Role.Button) { openUrl(ctx, AUTHOR_URL) }
         )
         Text(
             stringResource(R.string.about_based_on, "HexDroid", "boxlabs"),
             style = MaterialTheme.typography.labelMedium,
             color = accent.copy(alpha = 0.85f),
-            modifier = Modifier.focusHighlight().clickable { openUrl(ctx, HEXDROID_URL) }
+            modifier = Modifier.minimumInteractiveComponentSize().focusHighlight().clickable(role = Role.Button) { openUrl(ctx, HEXDROID_URL) }
         )
     }
 }
@@ -324,7 +325,7 @@ private fun AboutContent(ctx: Context, website: String, sourceUrl: String, onDeb
             style = MaterialTheme.typography.bodySmall,
             fontWeight = FontWeight.Medium,
             color = accent.copy(alpha = 0.85f),
-            modifier = Modifier.focusHighlight().clickable { openUrl(ctx, sourceUrl) }
+            modifier = Modifier.minimumInteractiveComponentSize().focusHighlight().clickable(role = Role.Button) { openUrl(ctx, sourceUrl) }
         )
         Text("·", style = MaterialTheme.typography.bodySmall, color = Color.White.copy(alpha = 0.3f), modifier = Modifier.clearAndSetSemantics {})
         Text(
@@ -332,7 +333,7 @@ private fun AboutContent(ctx: Context, website: String, sourceUrl: String, onDeb
             style = MaterialTheme.typography.bodySmall,
             fontWeight = FontWeight.Medium,
             color = accent.copy(alpha = 0.85f),
-            modifier = Modifier.focusHighlight().clickable { openUrl(ctx, website) }
+            modifier = Modifier.minimumInteractiveComponentSize().focusHighlight().clickable(role = Role.Button) { openUrl(ctx, website) }
         )
     }
     Spacer(Modifier.height(4.dp))
@@ -438,7 +439,7 @@ private fun LinkRow(
             .fillMaxWidth()
             .clip(RoundedCornerShape(10.dp))
             .focusHighlight(RoundedCornerShape(10.dp))
-            .clickable(onClick = onClick)
+            .clickable(role = Role.Button, onClick = onClick)
             .padding(vertical = 6.dp)
     ) {
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -491,7 +492,7 @@ private fun CreditsCard(ctx: Context, accent: Color, repoUrl: String) {
             style = MaterialTheme.typography.bodySmall,
             fontWeight = FontWeight.Medium,
             color = accent.copy(alpha = 0.85f),
-            modifier = Modifier.focusHighlight().clickable { openUrl(ctx, repoUrl) }
+            modifier = Modifier.minimumInteractiveComponentSize().focusHighlight().clickable(role = Role.Button) { openUrl(ctx, repoUrl) }
         )
     }
 }
@@ -510,7 +511,7 @@ private fun CreditChip(ctx: Context, credit: Credit, accent: Color) {
                 RoundedCornerShape(50)
             )
             .then(
-                if (hasLink) Modifier.focusHighlight(RoundedCornerShape(50)).clickable {
+                if (hasLink) Modifier.focusHighlight(RoundedCornerShape(50)).clickable(role = Role.Button) {
                     runCatching {
                         ctx.startActivity(
                             Intent(Intent.ACTION_VIEW, credit.url.toUri())

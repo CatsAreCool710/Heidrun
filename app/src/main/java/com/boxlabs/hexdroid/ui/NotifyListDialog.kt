@@ -179,7 +179,7 @@ fun NotifyListDialog(
                                 Modifier
                                     .fillMaxWidth()
                                     .focusHighlight(RoundedCornerShape(8.dp))
-                                    .clickable { onOpenQuery(nick) }
+                                    .clickable(role = Role.Button) { onOpenQuery(nick) }
                                     .padding(vertical = 4.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(10.dp),

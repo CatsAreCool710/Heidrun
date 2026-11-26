@@ -37,6 +37,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -269,7 +270,7 @@ fun ListScreen(
                         Modifier
                             .fillMaxWidth()
                             .focusHighlight()
-                            .clickable { onJoin(ch.channel) }
+                            .clickable(role = Role.Button) { onJoin(ch.channel) }
                             .padding(vertical = 10.dp),
                     ) {
                         Row(

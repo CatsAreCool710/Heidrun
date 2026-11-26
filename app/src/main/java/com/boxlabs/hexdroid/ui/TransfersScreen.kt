@@ -982,7 +982,7 @@ fun TransfersScreen(
                                     Modifier
                                         .fillMaxWidth()
                                         .focusHighlight(RoundedCornerShape(12.dp))
-                                        .clickable { onOpenTrusted() }
+                                        .clickable(role = Role.Button) { onOpenTrusted() }
                                         .padding(vertical = 8.dp),
                                     horizontalArrangement = Arrangement.SpaceBetween,
                                     verticalAlignment = Alignment.CenterVertically,

@@ -93,6 +93,23 @@ class IrcClientNotifyTest {
     }
 
     @Test
+    fun olderServersAreAskedForFullNamesByProtoctl() {
+        // userhost-in-names is off by default, so only NAMESX is asked for.
+        val h = server("NAMESX UHNAMES")
+        assertEquals("PROTOCTL NAMESX", h.server.expect { it.startsWith("PROTOCTL") })
+    }
+
+    @Test
+    fun protoctlIsntSentWhenTheCapabilitiesDoIt() {
+        val h = IrcTestHarness(
+            "echo-message multi-prefix userhost-in-names",
+            listOf(":srv 001 me :Welcome", ":srv 005 me CHANTYPES=# NAMESX UHNAMES :are supported", ":srv 376 me :End"),
+        ).also { harnesses += it }
+        h.sync("registered")
+        assertFalse(h.server.pending().any { it.startsWith("PROTOCTL") })
+    }
+
+    @Test
     fun monitorIsUsedWhenOffered() {
         val h = server("MONITOR=100")
         h.run { h.client.notifyStart(listOf("alice", "bob")) }

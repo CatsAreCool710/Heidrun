@@ -420,6 +420,9 @@ class IrcClient(val config: IrcConfig) {
      */
     @Volatile internal var monitorLimit: Int = -1
 
+    /** PROTOCTL NAMESX/UHNAMES has been sent on this connection. */
+    @Volatile internal var protoctlSent = false
+
     /** SILENCE=<n> from ISUPPORT, server-side ignore; -1 when not offered. */
     @Volatile internal var silenceLimit: Int = -1
     /** Masks the ignore list wants silenced, by lower case, and those the server has. Guarded by notifyLock. */
@@ -2357,6 +2360,7 @@ class IrcClient(val config: IrcConfig) {
         notifyMotdDone = false
         silenceLimit = -1
         silenceGiven = false
+        protoctlSent = false
         synchronized(notifyLock) {
             silenceWanted.clear()
             silenceSent.clear()

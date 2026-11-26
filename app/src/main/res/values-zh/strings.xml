@@ -12,6 +12,17 @@
     <string name="welcome_nick_error_empty">昵称不能为空</string>
     <string name="welcome_nick_error_invalid">昵称包含无效字符</string>
     <string name="welcome_nick_error_long">昵称不能超过 16 个字符</string>
+    <string name="perm_title">权限</string>
+    <string name="perm_subtitle">授予这些权限后 Heydrun 效果最佳。在你选择之前不会请求任何权限。</string>
+    <string name="perm_notif_title">通知</string>
+    <string name="perm_notif_desc">在 Heydrun 处于后台时通知你提及、私信和连接中断。</string>
+    <string name="perm_battery_title">保持连接</string>
+    <string name="perm_battery_desc">Android 可能会为节省电量而关闭后台的 Heydrun。若要在屏幕关闭时保持连接，请将 Heydrun 的电池使用设为“不受限制”。</string>
+    <string name="perm_allow">允许</string>
+    <string name="perm_open_settings">打开设置</string>
+    <string name="perm_allowed">已允许</string>
+    <string name="perm_not_allowed">尚未允许</string>
+    <string name="perm_later">你之后可以在 Android 的 Heydrun 设置中更改这些。</string>
 
     <!-- Common / Navigation -->
     <string name="back">返回</string>

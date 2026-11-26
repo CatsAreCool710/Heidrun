@@ -12,6 +12,17 @@
     <string name="welcome_nick_error_empty">Псевдоним не может быть пустым</string>
     <string name="welcome_nick_error_invalid">Псевдоним содержит недопустимые символы</string>
     <string name="welcome_nick_error_long">Псевдоним должен содержать не более 16 символов</string>
+    <string name="perm_title">Разрешения</string>
+    <string name="perm_subtitle">Heydrun лучше всего работает с этими разрешениями. Ничего не запрашивается, пока вы сами не выберете.</string>
+    <string name="perm_notif_title">Уведомления</string>
+    <string name="perm_notif_desc">Чтобы сообщать об упоминаниях, личных сообщениях и потере соединения, пока Heydrun работает в фоне.</string>
+    <string name="perm_battery_title">Оставаться на связи</string>
+    <string name="perm_battery_desc">Android может закрывать Heydrun в фоне ради экономии батареи. Чтобы оставаться на связи с выключенным экраном, установите для Heydrun режим батареи «Без ограничений».</string>
+    <string name="perm_allow">Разрешить</string>
+    <string name="perm_open_settings">Открыть настройки</string>
+    <string name="perm_allowed">Разрешено</string>
+    <string name="perm_not_allowed">Пока не разрешено</string>
+    <string name="perm_later">Это можно изменить позже в настройках Android для Heydrun.</string>
 
     <!-- Common / Navigation -->
     <string name="back">Назад</string>

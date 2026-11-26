@@ -388,6 +388,8 @@ data class UiSettings(
     val artDetectionEnabled: Boolean = true,
 
     val welcomeCompleted: Boolean = false,
+    /** The setup step after the welcome screen, asking for notifications. */
+    val permissionsStepDone: Boolean = false,
     val appLanguage: String? = null,
     val portraitNicklistOverlay: Boolean = true,
     // Same intent as nickPaneFracLandscape: start at the narrowest allowed.

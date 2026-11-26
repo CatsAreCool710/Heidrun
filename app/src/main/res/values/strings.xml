@@ -12,6 +12,17 @@
     <string name="welcome_nick_error_empty">Nickname can\'t be empty</string>
     <string name="welcome_nick_error_invalid">Nickname contains invalid characters</string>
     <string name="welcome_nick_error_long">Nickname must be 16 characters or fewer</string>
+    <string name="perm_title">Permissions</string>
+    <string name="perm_subtitle">Heydrun works best with these. Nothing is asked until you choose to.</string>
+    <string name="perm_notif_title">Notifications</string>
+    <string name="perm_notif_desc">To tell you about mentions, private messages and lost connections while Heydrun is in the background.</string>
+    <string name="perm_battery_title">Stay connected</string>
+    <string name="perm_battery_desc">Android may close Heydrun in the background to save battery. To stay connected with the screen off, set Heydrun\'s battery use to Unrestricted.</string>
+    <string name="perm_allow">Allow</string>
+    <string name="perm_open_settings">Open settings</string>
+    <string name="perm_allowed">Allowed</string>
+    <string name="perm_not_allowed">Not allowed yet</string>
+    <string name="perm_later">You can change these later in Android\'s settings for Heydrun.</string>
 
     <!-- Common / Navigation -->
     <string name="back">Back</string>

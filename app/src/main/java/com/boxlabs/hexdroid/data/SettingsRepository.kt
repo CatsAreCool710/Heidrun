@@ -440,6 +440,8 @@ class SettingsRepository(private val ctx: Context) {
                 artDetectionEnabled = o.optBoolean("artDetectionEnabled", true),
                 introTourSeenVersion = o.optInt("introTourSeenVersion", 0),
                 welcomeCompleted = o.optBoolean("welcomeCompleted", false),
+                // Anyone who finished setup before this step existed has already been asked.
+                permissionsStepDone = o.optBoolean("permissionsStepDone", o.optBoolean("welcomeCompleted", false)),
                 appLanguage = o.optString("appLanguage", "").takeIf { it.isNotBlank() },
                 portraitNicklistOverlay = o.optBoolean("portraitNicklistOverlay", true),
                 portraitNickPaneFrac = o.optDouble("portraitNickPaneFrac", 0.20).toFloat(),
@@ -576,6 +578,7 @@ class SettingsRepository(private val ctx: Context) {
         o.put("artDetectionEnabled", s.artDetectionEnabled)
         o.put("introTourSeenVersion", s.introTourSeenVersion)
         o.put("welcomeCompleted", s.welcomeCompleted)
+        o.put("permissionsStepDone", s.permissionsStepDone)
         o.put("appLanguage", s.appLanguage ?: "")
         o.put("portraitNicklistOverlay", s.portraitNicklistOverlay)
         o.put("portraitNickPaneFrac", s.portraitNickPaneFrac.toDouble())

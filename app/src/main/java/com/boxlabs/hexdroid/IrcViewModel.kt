@@ -1444,6 +1444,10 @@ class IrcViewModel(
      * Called from the WelcomeScreen to persist the chosen language and nick, mark welcome as done,
      * and apply the nick to all default network profiles.
      */
+    fun completePermissionsStep() {
+        updateSettings { copy(permissionsStepDone = true) }
+    }
+
     fun completeWelcome(languageCode: String, nick: String) {
         updateAllDefaultNetworkNicks(nick)
         updateSettings {

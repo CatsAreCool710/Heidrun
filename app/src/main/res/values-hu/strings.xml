@@ -12,6 +12,17 @@
     <string name="welcome_nick_error_empty">A becenév nem hiányozhat</string>
     <string name="welcome_nick_error_invalid">A becenév érvénytelen karaktereket tartalmaz</string>
     <string name="welcome_nick_error_long">A becenév legfeljebb 16 karakterből állhat</string>
+    <string name="perm_title">Engedélyek</string>
+    <string name="perm_subtitle">A Heydrun ezekkel működik a legjobban. Semmit sem kér, amíg te nem választod.</string>
+    <string name="perm_notif_title">Értesítések</string>
+    <string name="perm_notif_desc">Hogy értesítsen az említésekről, privát üzenetekről és megszakadt kapcsolatokról, amíg a Heydrun a háttérben fut.</string>
+    <string name="perm_battery_title">Kapcsolatban maradni</string>
+    <string name="perm_battery_desc">Az Android az akkumulátor kímélése érdekében bezárhatja a háttérben a Heydrunt. Hogy kikapcsolt képernyővel is kapcsolatban maradj, állítsd a Heydrun akkuhasználatát Korlátlanra.</string>
+    <string name="perm_allow">Engedélyezés</string>
+    <string name="perm_open_settings">Beállítások megnyitása</string>
+    <string name="perm_allowed">Engedélyezve</string>
+    <string name="perm_not_allowed">Még nincs engedélyezve</string>
+    <string name="perm_later">Ezeket később a Heydrun Android-beállításaiban módosíthatod.</string>
 
     <!-- Common / Navigation -->
     <string name="back">Vissza</string>

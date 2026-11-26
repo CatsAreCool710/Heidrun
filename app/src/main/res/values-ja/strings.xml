@@ -12,6 +12,17 @@
     <string name="welcome_nick_error_empty">ニックネームを入力してください</string>
     <string name="welcome_nick_error_invalid">ニックネームに無効な文字が含まれています</string>
     <string name="welcome_nick_error_long">ニックネームは16文字以内にしてください</string>
+    <string name="perm_title">権限</string>
+    <string name="perm_subtitle">Heydrun はこれらがあると最もよく動作します。選ぶまで何も求められません。</string>
+    <string name="perm_notif_title">通知</string>
+    <string name="perm_notif_desc">Heydrun がバックグラウンドにあるときに、メンション、プライベートメッセージ、接続の切断を知らせるため。</string>
+    <string name="perm_battery_title">接続を維持</string>
+    <string name="perm_battery_desc">Android はバッテリー節約のためにバックグラウンドの Heydrun を終了することがあります。画面オフでも接続を保つには、Heydrun のバッテリー使用量を「制限なし」にしてください。</string>
+    <string name="perm_allow">許可</string>
+    <string name="perm_open_settings">設定を開く</string>
+    <string name="perm_allowed">許可済み</string>
+    <string name="perm_not_allowed">まだ許可されていません</string>
+    <string name="perm_later">これらは後で Android の Heydrun の設定から変更できます。</string>
 
     <!-- Common / Navigation -->
     <string name="back">戻る</string>

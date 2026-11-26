@@ -12,6 +12,17 @@
     <string name="welcome_nick_error_empty">닉네임을 입력해주세요</string>
     <string name="welcome_nick_error_invalid">닉네임에 잘못된 문자가 포함되어 있습니다</string>
     <string name="welcome_nick_error_long">닉네임은 16자 이내여야 합니다</string>
+    <string name="perm_title">권한</string>
+    <string name="perm_subtitle">Heydrun은 이 권한이 있을 때 가장 잘 작동합니다. 직접 선택하기 전에는 요청하지 않습니다.</string>
+    <string name="perm_notif_title">알림</string>
+    <string name="perm_notif_desc">Heydrun이 백그라운드에 있을 때 멘션, 개인 메시지, 연결 끊김을 알려 드리기 위해 필요합니다.</string>
+    <string name="perm_battery_title">연결 유지</string>
+    <string name="perm_battery_desc">Android는 배터리를 아끼기 위해 백그라운드의 Heydrun을 종료할 수 있습니다. 화면이 꺼져도 연결을 유지하려면 Heydrun의 배터리 사용을 제한 없음으로 설정하세요.</string>
+    <string name="perm_allow">허용</string>
+    <string name="perm_open_settings">설정 열기</string>
+    <string name="perm_allowed">허용됨</string>
+    <string name="perm_not_allowed">아직 허용되지 않음</string>
+    <string name="perm_later">나중에 Android의 Heydrun 설정에서 바꿀 수 있습니다.</string>
 
     <!-- Common / Navigation -->
     <string name="back">뒤로</string>

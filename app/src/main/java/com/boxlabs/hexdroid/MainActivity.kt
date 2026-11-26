@@ -18,7 +18,6 @@
 
 package com.boxlabs.hexdroid
 
-import android.Manifest
 import android.os.Build
 import android.os.Bundle
 import android.view.View
@@ -26,7 +25,6 @@ import android.os.Handler
 import android.os.Looper
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.activity.result.contract.ActivityResultContracts
 import com.boxlabs.hexdroid.ui.AppRoot
 import com.boxlabs.hexdroid.ui.FloatingWindow
 
@@ -74,14 +72,6 @@ class MainActivity : ComponentActivity() {
         // A recreated activity still carries the intent it was first started with; acting on it
         // again would repeat a notification action such as Quit.
         if (savedInstanceState == null) processIntent(intent)
-
-        val requestNotif = registerForActivityResult(
-            ActivityResultContracts.RequestPermission()
-        ) { /* ignore */ }
-
-        if (Build.VERSION.SDK_INT >= 33) {
-            requestNotif.launch(Manifest.permission.POST_NOTIFICATIONS)
-        }
 
         setContent {
             AppRoot(

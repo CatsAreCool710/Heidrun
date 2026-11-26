@@ -12,6 +12,17 @@
     <string name="welcome_nick_error_empty">O apelido não pode estar vazio</string>
     <string name="welcome_nick_error_invalid">O apelido contém caracteres inválidos</string>
     <string name="welcome_nick_error_long">O apelido deve ter no máximo 16 caracteres</string>
+    <string name="perm_title">Permissões</string>
+    <string name="perm_subtitle">O Heydrun funciona melhor com estas permissões. Nada é pedido até você escolher.</string>
+    <string name="perm_notif_title">Notificações</string>
+    <string name="perm_notif_desc">Para avisar sobre menções, mensagens privadas e conexões perdidas enquanto o Heydrun está em segundo plano.</string>
+    <string name="perm_battery_title">Manter conectado</string>
+    <string name="perm_battery_desc">O Android pode fechar o Heydrun em segundo plano para poupar bateria. Para continuar conectado com a tela desligada, defina o uso de bateria do Heydrun como Sem restrições.</string>
+    <string name="perm_allow">Permitir</string>
+    <string name="perm_open_settings">Abrir configurações</string>
+    <string name="perm_allowed">Permitido</string>
+    <string name="perm_not_allowed">Ainda não permitido</string>
+    <string name="perm_later">Você pode alterar isso depois nas configurações do Android para o Heydrun.</string>
 
     <!-- Common / Navigation -->
     <string name="back">Voltar</string>

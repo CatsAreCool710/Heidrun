@@ -144,6 +144,9 @@ fun AppRoot(
 	val showWelcome = state.settingsLoaded &&
 		!state.settings.welcomeCompleted &&
 		!welcomeCompletedThisSession
+	// Then the permissions step. It is saved, since choosing a language on the welcome screen
+	// can recreate the activity.
+	val showPermissions = state.settingsLoaded && !showWelcome && !state.settings.permissionsStepDone
 
 	// Keep the step list stable while the tour is running.
 	// (Dynamic insertion/removal can cause the tour to "jump" screens unexpectedly.)
@@ -260,6 +263,8 @@ fun AppRoot(
                     welcomeCompletedThisSession = true
                 }
             )
+        } else if (showPermissions) {
+            PermissionsScreen(onContinue = { vm.completePermissionsStep() })
         } else {
 
         CompositionLocalProvider(LocalDensity provides scaledDensity, LocalTourRegistry provides tourRegistry) {

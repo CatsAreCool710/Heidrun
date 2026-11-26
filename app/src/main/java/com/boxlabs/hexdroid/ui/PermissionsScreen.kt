@@ -1,0 +1,236 @@
+/*
+* HexDroidIRC - An IRC Client for Android
+* Copyright (C) 2026 boxlabs
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*
+* You should have received a copy of the GNU General Public License
+* along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+package com.boxlabs.hexdroid.ui
+
+import android.Manifest
+import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.net.Uri
+import android.os.Build
+import android.os.PowerManager
+import android.provider.Settings
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.paneTitle
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.core.app.NotificationManagerCompat
+import androidx.core.content.ContextCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import com.boxlabs.hexdroid.R
+
+private fun notificationsAllowed(ctx: Context): Boolean =
+    if (Build.VERSION.SDK_INT >= 33) {
+        ContextCompat.checkSelfPermission(ctx, Manifest.permission.POST_NOTIFICATIONS) ==
+            PackageManager.PERMISSION_GRANTED
+    } else {
+        NotificationManagerCompat.from(ctx).areNotificationsEnabled()
+    }
+
+private fun batteryUnrestricted(ctx: Context): Boolean =
+    ctx.getSystemService(PowerManager::class.java)?.isIgnoringBatteryOptimizations(ctx.packageName) == true
+
+/**
+ * Second setup step, after the welcome screen: asks for notifications and explains staying
+ * connected in the background. Nothing is asked until the user chooses Allow, so the
+ * system prompt never appears before they know what it is for.
+ */
+@Composable
+fun PermissionsScreen(onContinue: () -> Unit) {
+    val ctx = LocalContext.current
+    var notifAllowed by remember { mutableStateOf(notificationsAllowed(ctx)) }
+    var notifDenied by remember { mutableStateOf(false) }
+    var batteryAllowed by remember { mutableStateOf(batteryUnrestricted(ctx)) }
+
+    // The user may change either one in Android's settings and come back.
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner) {
+        val obs = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                notifAllowed = notificationsAllowed(ctx)
+                batteryAllowed = batteryUnrestricted(ctx)
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(obs)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(obs) }
+    }
+
+    val requestNotif = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        notifAllowed = granted
+        // Once refused, Android may not show its prompt again, so offer its settings instead.
+        notifDenied = !granted
+    }
+
+    val title = stringResource(R.string.perm_title)
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background)
+            .systemBarsPadding()
+            .semantics { paneTitle = title }
+    ) {
+        Column(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 24.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Spacer(Modifier.height(48.dp))
+            Text(
+                text = title,
+                style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold),
+                textAlign = TextAlign.Center,
+                modifier = Modifier.semantics { heading() }
+            )
+            Spacer(Modifier.height(8.dp))
+            Text(
+                text = stringResource(R.string.perm_subtitle),
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center
+            )
+            Spacer(Modifier.height(24.dp))
+
+            PermissionCard(
+                title = stringResource(R.string.perm_notif_title),
+                description = stringResource(R.string.perm_notif_desc),
+                allowed = notifAllowed,
+                buttonLabel = stringResource(if (notifDenied) R.string.perm_open_settings else R.string.perm_allow),
+                firstFocus = true,
+            ) {
+                if (Build.VERSION.SDK_INT >= 33 && !notifDenied) {
+                    requestNotif.launch(Manifest.permission.POST_NOTIFICATIONS)
+                } else {
+                    ctx.startActivityOrToast(
+                        Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).apply {
+                            putExtra(Settings.EXTRA_APP_PACKAGE, ctx.packageName)
+                            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                        }
+                    )
+                }
+            }
+            Spacer(Modifier.height(16.dp))
+            PermissionCard(
+                title = stringResource(R.string.perm_battery_title),
+                description = stringResource(R.string.perm_battery_desc),
+                allowed = batteryAllowed,
+                buttonLabel = stringResource(R.string.perm_open_settings),
+            ) {
+                // The list of apps rather than a direct request: Play only allows a direct
+                // request for a few kinds of app.
+                ctx.startActivityOrToast(
+                    Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS).apply {
+                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    }
+                )
+            }
+            Spacer(Modifier.height(16.dp))
+            Text(
+                text = stringResource(R.string.perm_later),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center
+            )
+            Spacer(Modifier.height(24.dp))
+        }
+
+        // Outside the scroll, like the welcome screen's, so it is always on screen.
+        Button(
+            onClick = onContinue,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 24.dp, vertical = 16.dp)
+                .heightIn(min = 52.dp)
+                .focusHighlight(),
+            shape = RoundedCornerShape(14.dp)
+        ) {
+            Text(
+                stringResource(R.string.welcome_continue),
+                style = MaterialTheme.typography.titleMedium
+            )
+        }
+    }
+}
+
+@Composable
+private fun PermissionCard(
+    title: String,
+    description: String,
+    allowed: Boolean,
+    buttonLabel: String,
+    firstFocus: Boolean = false,
+    onClick: () -> Unit,
+) {
+    Card(modifier = Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(
+                title,
+                style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.semantics { heading() }
+            )
+            Text(description, style = MaterialTheme.typography.bodyMedium)
+            val status = stringResource(if (allowed) R.string.perm_allowed else R.string.perm_not_allowed)
+            Text(
+                status,
+                style = MaterialTheme.typography.labelLarge,
+                color = if (allowed) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                // Read out when it changes, after the system prompt or a trip to settings.
+                // A live region is only read reliably with its text as contentDescription too.
+                modifier = Modifier.semantics {
+                    contentDescription = status
+                    liveRegion = LiveRegionMode.Polite
+                }
+            )
+            if (!allowed) {
+                OutlinedButton(
+                    onClick = onClick,
+                    modifier = Modifier
+                        .then(if (firstFocus) Modifier.tvInitialFocus() else Modifier)
+                        .focusHighlight(RoundedCornerShape(50))
+                ) {
+                    Text(buttonLabel)
+                }
+            }
+        }
+    }
+}

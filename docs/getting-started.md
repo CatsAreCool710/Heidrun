@@ -4,7 +4,12 @@
 
 The first time you open Heydrun, it asks for your language and a nickname. Your nickname is used on all the built-in networks. It can be up to 16 characters.
 
-Android then asks whether Heydrun may show notifications. Allow it if you want to hear about mentions and private messages while Heydrun is in the background.
+Next, the Permissions screen offers two things. Nothing is asked until you choose it:
+
+- **Notifications**: choose Allow, and Android asks whether Heydrun may show notifications. Allow it if you want to hear about mentions and private messages while Heydrun is in the background.
+- **Stay connected**: choose Open settings to set Heydrun's battery use to Unrestricted, so Android doesn't close it in the background.
+
+Choose Continue when you're done. You can change both later in Android's settings.
 
 A short tour follows. It walks through the main screens. You can run it again at any time from Settings, under Intro tour.
 

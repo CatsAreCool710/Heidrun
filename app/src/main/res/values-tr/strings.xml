@@ -12,6 +12,17 @@
     <string name="welcome_nick_error_empty">Takma ad boş olamaz</string>
     <string name="welcome_nick_error_invalid">Takma ad geçersiz karakterler içeriyor</string>
     <string name="welcome_nick_error_long">Takma ad 16 karakter veya daha kısa olmalıdır</string>
+    <string name="perm_title">İzinler</string>
+    <string name="perm_subtitle">Heydrun bu izinlerle en iyi çalışır. Siz seçene kadar hiçbir şey istenmez.</string>
+    <string name="perm_notif_title">Bildirimler</string>
+    <string name="perm_notif_desc">Heydrun arka plandayken bahsedilmeler, özel mesajlar ve kopan bağlantılar hakkında sizi bilgilendirmek için.</string>
+    <string name="perm_battery_title">Bağlı kalın</string>
+    <string name="perm_battery_desc">Android pil tasarrufu için Heydrun\'ı arka planda kapatabilir. Ekran kapalıyken bağlı kalmak için Heydrun\'ın pil kullanımını Kısıtlanmamış olarak ayarlayın.</string>
+    <string name="perm_allow">İzin ver</string>
+    <string name="perm_open_settings">Ayarları aç</string>
+    <string name="perm_allowed">İzin verildi</string>
+    <string name="perm_not_allowed">Henüz izin verilmedi</string>
+    <string name="perm_later">Bunları daha sonra Android\'in Heydrun ayarlarından değiştirebilirsiniz.</string>
 
     <!-- Common / Navigation -->
     <string name="back">Geri</string>

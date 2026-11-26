@@ -12,6 +12,17 @@
     <string name="welcome_nick_error_empty">Pseudonim nie może być pusty</string>
     <string name="welcome_nick_error_invalid">Pseudonim zawiera nieprawidłowe znaki</string>
     <string name="welcome_nick_error_long">Pseudonim może mieć maksymalnie 16 znaków</string>
+    <string name="perm_title">Uprawnienia</string>
+    <string name="perm_subtitle">Heydrun działa najlepiej z tymi uprawnieniami. Nic nie zostanie zapytane, dopóki tego nie wybierzesz.</string>
+    <string name="perm_notif_title">Powiadomienia</string>
+    <string name="perm_notif_desc">Aby informować o wzmiankach, prywatnych wiadomościach i utraconych połączeniach, gdy Heydrun działa w tle.</string>
+    <string name="perm_battery_title">Pozostań połączony</string>
+    <string name="perm_battery_desc">Android może zamykać Heydrun w tle, aby oszczędzać baterię. Aby pozostać połączonym przy wyłączonym ekranie, ustaw zużycie baterii przez Heydrun na Bez ograniczeń.</string>
+    <string name="perm_allow">Zezwól</string>
+    <string name="perm_open_settings">Otwórz ustawienia</string>
+    <string name="perm_allowed">Dozwolone</string>
+    <string name="perm_not_allowed">Jeszcze niedozwolone</string>
+    <string name="perm_later">Możesz to później zmienić w ustawieniach Androida dla Heydrun.</string>
 
     <!-- Common / Navigation -->
     <string name="back">Wstecz</string>

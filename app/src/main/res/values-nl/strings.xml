@@ -12,6 +12,17 @@
     <string name="welcome_nick_error_empty">Bijnaam mag niet leeg zijn</string>
     <string name="welcome_nick_error_invalid">Bijnaam bevat ongeldige tekens</string>
     <string name="welcome_nick_error_long">Bijnaam mag maximaal 16 tekens zijn</string>
+    <string name="perm_title">Machtigingen</string>
+    <string name="perm_subtitle">Heydrun werkt het best met deze machtigingen. Er wordt pas iets gevraagd als jij dat kiest.</string>
+    <string name="perm_notif_title">Meldingen</string>
+    <string name="perm_notif_desc">Om je te laten weten over vermeldingen, privéberichten en verbroken verbindingen terwijl Heydrun op de achtergrond draait.</string>
+    <string name="perm_battery_title">Verbonden blijven</string>
+    <string name="perm_battery_desc">Android kan Heydrun op de achtergrond sluiten om batterij te sparen. Zet het batterijgebruik van Heydrun op Onbeperkt om verbonden te blijven met het scherm uit.</string>
+    <string name="perm_allow">Toestaan</string>
+    <string name="perm_open_settings">Instellingen openen</string>
+    <string name="perm_allowed">Toegestaan</string>
+    <string name="perm_not_allowed">Nog niet toegestaan</string>
+    <string name="perm_later">Je kunt dit later wijzigen in de Android-instellingen voor Heydrun.</string>
 
     <!-- Common / Navigation -->
     <string name="back">Terug</string>

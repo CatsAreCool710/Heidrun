@@ -76,10 +76,11 @@ internal class AppHaptics(context: Context) {
             AppSound.OWN_PRIVATE -> listOf(Pulse(40, 0.7f, 60, fall), Pulse(30, 0.7f, primitive = click))
             // A mention: two full knocks and a thud, the strongest.
             AppSound.MENTION -> listOf(Pulse(50, 1f, 100, click), Pulse(50, 1f, 100, click), Pulse(90, 1f, primitive = thud))
-            // Comings rise, goings fall.
-            AppSound.JOIN -> listOf(Pulse(50, 0.7f, primitive = rise))
-            AppSound.PART -> listOf(Pulse(50, 0.7f, primitive = fall))
-            AppSound.QUIT -> listOf(Pulse(50, 0.7f, 50, fall), Pulse(70, 0.5f, primitive = thud))
+            // Comings step up, goings step down: soft then full, or full then soft. A quit
+            // is a part that lands on a thud, as it leaves the whole network.
+            AppSound.JOIN -> listOf(Pulse(30, 0.5f, 80, click), Pulse(40, 1f, primitive = click))
+            AppSound.PART -> listOf(Pulse(40, 1f, 80, click), Pulse(30, 0.5f, primitive = click))
+            AppSound.QUIT -> listOf(Pulse(40, 1f, 80, click), Pulse(30, 0.5f, 60, click), Pulse(80, 0.7f, primitive = thud))
             // Someone typing: a light patter.
             AppSound.TYPING -> listOf(Pulse(15, 1f, 70, lowTick), Pulse(15, 1f, primitive = lowTick))
             // Connecting swells up and lands; disconnecting drops away.

@@ -83,6 +83,12 @@
     <string name="setting_own_nick_colour_auto">تلقائي</string>
     <string name="setting_own_nick_colour_custom">مخصص</string>
     <string name="setting_own_nick_colour_pick">اختر اللون</string>
+    <string name="colour_wheel">عجلة الألوان</string>
+    <string name="colour_preview">اللون %1$s</string>
+    <string name="colour_hex">رمز Hex</string>
+    <string name="colour_hue">درجة اللون</string>
+    <string name="colour_saturation">التشبع</string>
+    <string name="colour_brightness">السطوع</string>
     <string name="setting_own_nick_colour_reset">إعادة تعيين</string>
     <string name="setting_mirc_colours">تفعيل ألوان mIRC</string>
     <string name="setting_ansi_colours">تفعيل ألوان ANSI</string>

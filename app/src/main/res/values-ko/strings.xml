@@ -83,6 +83,12 @@
     <string name="setting_own_nick_colour_auto">자동</string>
     <string name="setting_own_nick_colour_custom">사용자 지정</string>
     <string name="setting_own_nick_colour_pick">색상 선택</string>
+    <string name="colour_wheel">색상환</string>
+    <string name="colour_preview">색상 %1$s</string>
+    <string name="colour_hex">16진수 코드</string>
+    <string name="colour_hue">색조</string>
+    <string name="colour_saturation">채도</string>
+    <string name="colour_brightness">밝기</string>
     <string name="setting_own_nick_colour_reset">초기화</string>
     <string name="setting_mirc_colours">mIRC 색상 활성화</string>
     <string name="setting_ansi_colours">ANSI 색상 사용</string>

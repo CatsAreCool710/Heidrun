@@ -83,6 +83,12 @@
     <string name="setting_own_nick_colour_auto">自動</string>
     <string name="setting_own_nick_colour_custom">カスタム</string>
     <string name="setting_own_nick_colour_pick">色を選ぶ</string>
+    <string name="colour_wheel">カラーホイール</string>
+    <string name="colour_preview">色 %1$s</string>
+    <string name="colour_hex">16 進コード</string>
+    <string name="colour_hue">色相</string>
+    <string name="colour_saturation">彩度</string>
+    <string name="colour_brightness">明るさ</string>
     <string name="setting_own_nick_colour_reset">リセット</string>
     <string name="setting_mirc_colours">mIRCカラーを有効化</string>
     <string name="setting_ansi_colours">ANSI カラーを有効にする</string>

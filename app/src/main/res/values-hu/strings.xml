@@ -83,6 +83,12 @@
     <string name="setting_own_nick_colour_auto">Auto</string>
     <string name="setting_own_nick_colour_custom">Egyedi</string>
     <string name="setting_own_nick_colour_pick">Színválasztás</string>
+    <string name="colour_wheel">Színkerék</string>
+    <string name="colour_preview">Szín: %1$s</string>
+    <string name="colour_hex">Hexakód</string>
+    <string name="colour_hue">Színárnyalat</string>
+    <string name="colour_saturation">Telítettség</string>
+    <string name="colour_brightness">Fényerő</string>
     <string name="setting_own_nick_colour_reset">Visszaállítás</string>
     <string name="setting_mirc_colours">mIRC színek bekapcsolása</string>
     <string name="setting_ansi_colours">ANSI színek bekapcsolása</string>

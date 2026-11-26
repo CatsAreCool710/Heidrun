@@ -83,6 +83,12 @@
     <string name="setting_own_nick_colour_auto">Otomatik</string>
     <string name="setting_own_nick_colour_custom">Özel</string>
     <string name="setting_own_nick_colour_pick">Renk seç</string>
+    <string name="colour_wheel">Renk çarkı</string>
+    <string name="colour_preview">Renk %1$s</string>
+    <string name="colour_hex">Onaltılık kod</string>
+    <string name="colour_hue">Ton</string>
+    <string name="colour_saturation">Doygunluk</string>
+    <string name="colour_brightness">Parlaklık</string>
     <string name="setting_own_nick_colour_reset">Sıfırla</string>
     <string name="setting_mirc_colours">mIRC renklerini etkinleştir</string>
     <string name="setting_ansi_colours">ANSI renklerini etkinleştir</string>

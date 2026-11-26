@@ -83,6 +83,12 @@
     <string name="setting_own_nick_colour_auto">Авто</string>
     <string name="setting_own_nick_colour_custom">Пользовательский</string>
     <string name="setting_own_nick_colour_pick">Выбрать цвет</string>
+    <string name="colour_wheel">Цветовой круг</string>
+    <string name="colour_preview">Цвет %1$s</string>
+    <string name="colour_hex">Шестнадцатеричный код</string>
+    <string name="colour_hue">Оттенок</string>
+    <string name="colour_saturation">Насыщенность</string>
+    <string name="colour_brightness">Яркость</string>
     <string name="setting_own_nick_colour_reset">Сбросить</string>
     <string name="setting_mirc_colours">Включить цвета mIRC</string>
     <string name="setting_ansi_colours">Включить цвета ANSI</string>

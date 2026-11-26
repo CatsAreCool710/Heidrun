@@ -83,6 +83,12 @@
     <string name="setting_own_nick_colour_auto">Automático</string>
     <string name="setting_own_nick_colour_custom">Personalizado</string>
     <string name="setting_own_nick_colour_pick">Elegir color</string>
+    <string name="colour_wheel">Rueda de color</string>
+    <string name="colour_preview">Color %1$s</string>
+    <string name="colour_hex">Código hexadecimal</string>
+    <string name="colour_hue">Tono</string>
+    <string name="colour_saturation">Saturación</string>
+    <string name="colour_brightness">Brillo</string>
     <string name="setting_own_nick_colour_reset">Restablecer</string>
     <string name="setting_mirc_colours">Habilitar colores mIRC</string>
     <string name="setting_ansi_colours">Activar colores ANSI</string>

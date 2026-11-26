@@ -89,7 +89,10 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.withFrameNanos
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.stateDescription
@@ -248,21 +251,46 @@ private fun NickColourPickerDialog(
         title = { Text(title ?: stringResource(R.string.setting_own_nick_colour_title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                // Colour preview swatch
+                // Colour preview swatch, which says the colour as a hex code.
+                val pickedHex = colourHex(picked)
+                val previewLabel = stringResource(R.string.colour_preview, pickedHex)
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(40.dp)
                         .clip(MaterialTheme.shapes.medium)
                         .background(picked)
+                        .semantics { contentDescription = previewLabel }
                 )
 
-                // Hue wheel
+                // Typing a hex code sets the colour without the wheel.
+                var hexText by remember { mutableStateOf(pickedHex) }
+                LaunchedEffect(pickedHex) { if (parseHexColour(hexText) != picked) hexText = pickedHex }
+                OutlinedTextField(
+                    value = hexText,
+                    onValueChange = { t ->
+                        hexText = t.take(7)
+                        parseHexColour(hexText)?.let { c ->
+                            val hsv = FloatArray(3)
+                            android.graphics.Color.colorToHSV(c.toArgb(), hsv)
+                            hue = hsv[0]; sat = hsv[1]; value = hsv[2].coerceIn(0.1f, 1f)
+                        }
+                    },
+                    label = { Text(stringResource(R.string.colour_hex)) },
+                    singleLine = true,
+                    isError = parseHexColour(hexText) == null,
+                    modifier = Modifier.fillMaxWidth(),
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Ascii, imeAction = ImeAction.Done),
+                )
+
+                // Hue wheel. For touch and D-pad; the sliders below do the same by name.
+                val wheelLabel = stringResource(R.string.colour_wheel)
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
                         .aspectRatio(1f)
                         .clip(CircleShape)
+                        .semantics { contentDescription = wheelLabel; stateDescription = pickedHex }
                         // D-pad path (Android TV / hardware keyboards): select engages
                         // adjust mode, then left/right = hue, up/down = saturation.
                         // Touch drag below is unaffected.
@@ -332,21 +360,41 @@ private fun NickColourPickerDialog(
                     }
                 }
 
-                // Value (brightness) slider
-                Text(
-                    "Brightness",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                Slider(
-                    value = value,
-                    onValueChange = { value = it },
-                    valueRange = 0.1f..1f,
-                    modifier = Modifier.fillMaxWidth(),
-                )
+                // Hue, saturation and brightness by name, each saying its value.
+                val hueLabel = stringResource(R.string.colour_hue)
+                val satLabel = stringResource(R.string.colour_saturation)
+                val brightLabel = stringResource(R.string.colour_brightness)
+                ColourSlider(hueLabel, hue, 0f..359f, "${hue.toInt()}°") { hue = it }
+                ColourSlider(satLabel, sat, 0f..1f, "${(sat * 100).toInt()}%") { sat = it }
+                ColourSlider(brightLabel, value, 0.1f..1f, "${(value * 100).toInt()}%") { value = it }
             }
         }
     )
+}
+
+/** A colour as #RRGGBB, which is how the picker and its swatches say it. */
+internal fun colourHex(c: Color): String = "#%06X".format(c.toArgb() and 0xFFFFFF)
+
+/** #RRGGBB or RRGGBB to a colour, or null. */
+internal fun parseHexColour(t: String): Color? {
+    val h = t.trim().removePrefix("#")
+    if (h.length != 6) return null
+    return h.toIntOrNull(16)?.let { Color(0xFF000000.toInt() or it) }
+}
+
+/** A labelled slider for the colour picker, whose value is read as [spoken]. */
+@Composable
+private fun ColourSlider(label: String, v: Float, range: ClosedFloatingPointRange<Float>, spoken: String, onChange: (Float) -> Unit) {
+    Column {
+        Text(label, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.clearAndSetSemantics {})
+        Slider(
+            value = v,
+            onValueChange = onChange,
+            valueRange = range,
+            modifier = Modifier.fillMaxWidth().semantics { contentDescription = label; stateDescription = spoken },
+        )
+    }
 }
 
 /**
@@ -1146,14 +1194,16 @@ fun SettingsScreen(
                         if (customColor != null) {
                             // Swatch showing current colour — tap to re-pick
                             val pickLabel = stringResource(R.string.setting_own_nick_colour_pick)
+                            val swatchHex = colourHex(customColor)
                             Box(
                                 modifier = Modifier
+                                    .minimumInteractiveComponentSize()
                                     .size(28.dp)
                                     .clip(CircleShape)
                                     .background(customColor)
                                     .border(1.5.dp, MaterialTheme.colorScheme.outline, CircleShape)
                                     .focusHighlight(CircleShape)
-                                    .semantics { contentDescription = pickLabel }
+                                    .semantics { contentDescription = pickLabel; stateDescription = swatchHex }
                                     .clickable(role = Role.Button) { showPicker = true }
                             )
                             TextButton(onClick = { onUpdate { copy(ownNickColorInt = null) } }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
@@ -1228,14 +1278,16 @@ fun SettingsScreen(
                     ) {
                         if (tsColor != null) {
                             val pickLabel = stringResource(R.string.setting_own_nick_colour_pick)
+                            val swatchHex = colourHex(tsColor)
                             Box(
                                 modifier = Modifier
+                                    .minimumInteractiveComponentSize()
                                     .size(28.dp)
                                     .clip(CircleShape)
                                     .background(tsColor)
                                     .border(1.5.dp, MaterialTheme.colorScheme.outline, CircleShape)
                                     .focusHighlight(CircleShape)
-                                    .semantics { contentDescription = pickLabel }
+                                    .semantics { contentDescription = pickLabel; stateDescription = swatchHex }
                                     .clickable(role = Role.Button) { showPicker = true }
                             )
                             TextButton(onClick = { onUpdate { copy(timestampColorInt = null) } }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {

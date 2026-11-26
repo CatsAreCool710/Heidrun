@@ -83,6 +83,12 @@
     <string name="setting_own_nick_colour_auto">Automatisch</string>
     <string name="setting_own_nick_colour_custom">Aangepast</string>
     <string name="setting_own_nick_colour_pick">Kleur kiezen</string>
+    <string name="colour_wheel">Kleurenwiel</string>
+    <string name="colour_preview">Kleur %1$s</string>
+    <string name="colour_hex">Hexcode</string>
+    <string name="colour_hue">Tint</string>
+    <string name="colour_saturation">Verzadiging</string>
+    <string name="colour_brightness">Helderheid</string>
     <string name="setting_own_nick_colour_reset">Herstellen</string>
     <string name="setting_mirc_colours">mIRC-kleuren inschakelen</string>
     <string name="setting_ansi_colours">ANSI-kleuren inschakelen</string>

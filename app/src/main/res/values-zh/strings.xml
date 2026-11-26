@@ -83,6 +83,12 @@
     <string name="setting_own_nick_colour_auto">自动</string>
     <string name="setting_own_nick_colour_custom">自定义</string>
     <string name="setting_own_nick_colour_pick">选择颜色</string>
+    <string name="colour_wheel">色轮</string>
+    <string name="colour_preview">颜色 %1$s</string>
+    <string name="colour_hex">十六进制代码</string>
+    <string name="colour_hue">色相</string>
+    <string name="colour_saturation">饱和度</string>
+    <string name="colour_brightness">亮度</string>
     <string name="setting_own_nick_colour_reset">重置</string>
     <string name="setting_mirc_colours">启用 mIRC 颜色</string>
     <string name="setting_ansi_colours">启用 ANSI 颜色</string>

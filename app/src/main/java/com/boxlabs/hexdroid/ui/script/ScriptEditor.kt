@@ -72,6 +72,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextRange
@@ -216,7 +217,7 @@ internal fun ScriptEditorScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(name, fontFamily = FontFamily.Monospace, maxLines = 1) },
+                title = { Text(name, fontFamily = FontFamily.Monospace, maxLines = 1, modifier = Modifier.semantics { heading() }) },
                 navigationIcon = {
                     TextButton(onClick = { leave() }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
                         Text(stringResource(R.string.cancel))

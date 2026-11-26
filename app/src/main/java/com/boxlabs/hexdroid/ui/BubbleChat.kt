@@ -119,7 +119,7 @@ fun BubbleChat(
                     onValueChange = { text = it.replace("\n", "") },
                     modifier = Modifier.weight(1f),
                     singleLine = true,
-                    placeholder = { Text(stringResource(R.string.bubble_message_hint)) },
+                    label = { Text(stringResource(R.string.bubble_message_hint)) },
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
                     keyboardActions = KeyboardActions(onSend = { send() }),
                 )

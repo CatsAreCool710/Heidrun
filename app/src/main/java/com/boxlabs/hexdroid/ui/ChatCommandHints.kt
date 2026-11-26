@@ -550,7 +550,7 @@ internal fun CommandHints(
                             text = cmd.descriptionRes?.let { stringResource(it) } ?: cmd.description.orEmpty(),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            maxLines = 1,
+                            maxLines = 2,
                             overflow = TextOverflow.Ellipsis,
                         )
                     }
@@ -669,7 +669,7 @@ internal fun SubCommandHints(
                             text = cmd.descriptionRes?.let { stringResource(it) } ?: cmd.description.orEmpty(),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            maxLines = 1,
+                            maxLines = 2,
                             overflow = TextOverflow.Ellipsis,
                         )
                     }

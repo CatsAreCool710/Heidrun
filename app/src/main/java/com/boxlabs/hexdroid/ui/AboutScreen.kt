@@ -201,7 +201,7 @@ private fun AboutHeader(accent: Color) {
             Text(
                 stringResource(R.string.about_tagline),
                 style = MaterialTheme.typography.bodyMedium,
-                color = Color.White.copy(alpha = 0.55f),
+                color = Color.White.copy(alpha = 0.72f),
             )
             Text(
                 "v${BuildConfig.VERSION_NAME}",
@@ -421,7 +421,7 @@ private fun AboutCard(
                     style = MaterialTheme.typography.labelMedium,
                     fontWeight = FontWeight.SemiBold,
                     letterSpacing = 1.sp,
-                    color = Color.White.copy(alpha = 0.62f),
+                    color = Color.White.copy(alpha = 0.72f),
                     modifier = Modifier.padding(start = 8.dp).semantics { heading() }
                 )
             }
@@ -487,7 +487,7 @@ private fun LinkRow(
             Text(
                 subtitle,
                 style = MaterialTheme.typography.bodySmall,
-                color = Color.White.copy(alpha = 0.5f)
+                color = Color.White.copy(alpha = 0.72f)
             )
         }
         Text(
@@ -511,7 +511,7 @@ private fun CreditsCard(ctx: Context, accent: Color, repoUrl: String) {
                     stringResource(group.title),
                     style = MaterialTheme.typography.labelSmall,
                     fontWeight = FontWeight.SemiBold,
-                    color = Color.White.copy(alpha = 0.5f)
+                    color = Color.White.copy(alpha = 0.72f)
                 )
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -567,7 +567,7 @@ private fun CreditChip(ctx: Context, credit: Credit, accent: Color) {
             Text(
                 " · ${credit.detail}",
                 style = MaterialTheme.typography.labelMedium,
-                color = Color.White.copy(alpha = 0.5f)
+                color = Color.White.copy(alpha = 0.72f)
             )
         }
     }

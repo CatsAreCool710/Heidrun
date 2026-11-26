@@ -2980,7 +2980,7 @@ fun ChatScreen(
                                         text = stringResource(R.string.chat_art_show_as_text),
                                         style = MaterialTheme.typography.labelSmall,
                                         color = MaterialTheme.colorScheme.primary,
-                                        maxLines = 1,
+                                        maxLines = 2,
                                         modifier = Modifier
                                             .clip(RoundedCornerShape(4.dp))
                                             .focusHighlight(RoundedCornerShape(4.dp))

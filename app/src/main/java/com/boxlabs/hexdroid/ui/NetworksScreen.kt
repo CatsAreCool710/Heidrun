@@ -308,7 +308,7 @@ private fun NetworkRow(
                             "${profile.host}:${profile.port}, $status",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            maxLines = 1,
+                            maxLines = 2,
                             overflow = TextOverflow.Ellipsis,
                         )
                         if (!profile.useTls) {
@@ -341,13 +341,13 @@ private fun NetworkRow(
                             onClick = onDisconnect,
                             contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
                             modifier = connectModifier.focusHighlight(RoundedCornerShape(50)),
-                        ) { Text(stringResource(R.string.networks_disconnect), maxLines = 1) }
+                        ) { Text(stringResource(R.string.networks_disconnect), maxLines = 2) }
                     } else {
                         Button(
                             onClick = onConnect,
                             contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
                             modifier = connectModifier.focusHighlight(RoundedCornerShape(50)),
-                        ) { Text(stringResource(R.string.networks_connect), maxLines = 1) }
+                        ) { Text(stringResource(R.string.networks_connect), maxLines = 2) }
                     }
 
                     Column(Modifier.weight(1f)) {

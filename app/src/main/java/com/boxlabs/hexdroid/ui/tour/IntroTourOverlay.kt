@@ -423,7 +423,7 @@ private fun CanvasScrim(rect: Rect?, screenWpx: Float, screenHpx: Float) {
             )
             // Highlight border ring
             drawRoundRect(
-                color = Color.White.copy(alpha = 0.25f),
+                color = Color.White.copy(alpha = 0.9f),
                 topLeft = Offset(clamped.left - 2f, clamped.top - 2f),
                 size = Size(clamped.width + 4f, clamped.height + 4f),
                 cornerRadius = CornerRadius(radiusPx + 2f, radiusPx + 2f),

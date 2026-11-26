@@ -126,6 +126,8 @@
     <string name="setting_announce_other_desc">Пока Heydrun открыт, читает упоминания и личные сообщения из разговоров, которые вы не смотрите, например «alice в #rust: привет», со звуком. Ctrl+Alt+S говорит, сколько разговоров непрочитано.</string>
     <string name="setting_typing_alert">Кто-то печатает</string>
     <string name="setting_typing_alert_desc">Когда кто-то начинает писать вам в личном разговоре, пока Heydrun открыт. Это отправляют лишь некоторые серверы и приложения. Каждый разговор, и каналы тоже, может выбрать своё в настройках.</string>
+    <string name="setting_speech_brief">Краткие формулировки</string>
+    <string name="setting_speech_brief_desc">Короче для брайлевских дисплеев и речи: без времени, без «37 из 400» и без user@host во входах и выходах. На экране они остаются.</string>
     <string name="typing_alert_sound">Звук</string>
     <string name="typing_alert_speak">Говорить, кто печатает</string>
     <string name="typing_alert_both">Оба</string>

@@ -126,6 +126,8 @@
     <string name="setting_announce_other_desc">Con Heydrun aperto, legge menzioni e messaggi privati delle conversazioni che non stai guardando, come «alice in #rust: ciao», con il loro suono. Ctrl+Alt+S dice quante conversazioni hanno non letti.</string>
     <string name="setting_typing_alert">Qualcuno scrive</string>
     <string name="setting_typing_alert_desc">Quando qualcuno inizia a scriverti in privato, con Heydrun aperto. Solo alcuni server e app lo inviano. Ogni conversazione, anche i canali, può scegliere il proprio nelle impostazioni.</string>
+    <string name="setting_speech_brief">Formulazione breve</string>
+    <string name="setting_speech_brief_desc">Messaggi più brevi per barre braille e voce: senza ora, senza «37 di 400» e senza user@host in ingressi, uscite e disconnessioni. Lo schermo li mostra ancora.</string>
     <string name="typing_alert_sound">Riproduci un suono</string>
     <string name="typing_alert_speak">Dire chi scrive</string>
     <string name="typing_alert_both">Entrambi</string>

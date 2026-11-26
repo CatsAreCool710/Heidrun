@@ -1448,8 +1448,8 @@ internal fun IrcViewModel.speechFor(
     encryption: com.boxlabs.hexdroid.crypto.E2eScheme?,
 ): String {
     val s = _state.value.settings
-    // The time is read only while the chat shows it.
-    val timePlace = if (s.showTimestamps) s.speechTime else SpeechTime.OFF
+    // The time is read only while the chat shows it, and not in brief wording.
+    val timePlace = if (s.showTimestamps && !s.speechBrief) s.speechTime else SpeechTime.OFF
     val time = if (timePlace != SpeechTime.OFF || "{time}" in s.speechTemplate) {
         val format = runCatching { java.text.SimpleDateFormat(s.timestampFormat, java.util.Locale.getDefault()) }
             .getOrElse { java.text.SimpleDateFormat("HH:mm:ss", java.util.Locale.getDefault()) }
@@ -1458,9 +1458,13 @@ internal fun IrcViewModel.speechFor(
         ""
     }
     val encPrefix = encryption?.let { appContext.getString(encryptionPrefixRes(it)) + " " } ?: ""
+    // Brief wording leaves the user@host out of joins, parts and quits: "alice has joined #rust".
+    val plain = stripIrcFormatting(text).let { t ->
+        if (s.speechBrief && from == null) t.replace(BRIEF_USERHOST, "") else t
+    }
     return encPrefix + spokenLine(
         from = from,
-        text = stripIrcFormatting(text),
+        text = plain,
         isAction = isAction,
         time = time,
         order = s.speechOrder,
@@ -1470,6 +1474,9 @@ internal fun IrcViewModel.speechFor(
         timeStyle = if (s.speechStripBrackets) null else s.timestampStyle,
     )
 }
+
+/** "(user@host)" in an event line, with the space before it. */
+private val BRIEF_USERHOST = Regex("\\s*\\([^()\\s]*@[^()\\s]*\\)")
 
 /** The words read for [m], as [speechFor]. */
 fun IrcViewModel.spokenMessage(m: UiMessage): String = speechFor(m.from, m.text, m.isAction, m.timeMs, m.encryption)

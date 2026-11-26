@@ -126,6 +126,8 @@
     <string name="setting_announce_other_desc">Heydrun이 열려 있는 동안 보고 있지 않은 대화의 멘션과 개인 메시지를 \"#rust의 alice: 안녕\"처럼 소리와 함께 읽습니다. Ctrl+Alt+S는 읽지 않은 대화 수를 읽습니다.</string>
     <string name="setting_typing_alert">누군가 입력 중</string>
     <string name="setting_typing_alert_desc">Heydrun이 열려 있을 때 개인 대화에서 누군가 입력을 시작하면 알립니다. 일부 서버와 앱만 이를 보냅니다. 각 대화(채널 포함)는 설정에서 따로 고를 수 있습니다.</string>
+    <string name="setting_speech_brief">간결한 표현</string>
+    <string name="setting_speech_brief_desc">점자 디스플레이와 음성을 위해 메시지를 짧게 합니다. 시간, \"400개 중 37\", 입장·퇴장·종료의 user@host를 뺍니다. 화면에는 계속 보입니다.</string>
     <string name="typing_alert_sound">소리 재생</string>
     <string name="typing_alert_speak">누가 입력 중인지 말하기</string>
     <string name="typing_alert_both">둘 다</string>

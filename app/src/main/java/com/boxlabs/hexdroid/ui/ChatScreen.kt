@@ -2852,7 +2852,8 @@ fun ChatScreen(
             ) {
                     itemsIndexed(items = displayItems, key = { _, item -> item.key }) { displayIdx, item ->
                     CompositionLocalProvider(
-                        LocalListPosition provides ListPosition(displayItems.size - 1 - displayIdx, displayItems.size),
+                        // Brief wording leaves out "37 of 400".
+                        LocalListPosition provides (if (state.settings.speechBrief) null else ListPosition(displayItems.size - 1 - displayIdx, displayItems.size)),
                         LocalMessageSpeech provides messageSpeech,
                     ) {
                         // A day heading where the day changes from the message before (older).

@@ -126,6 +126,8 @@
     <string name="setting_announce_other_desc">Amíg a Heydrun nyitva van, felolvassa a nem nézett beszélgetések említéseit és privát üzeneteit, például „alice itt: #rust: szia”, a hangjukkal. A Ctrl+Alt+S megmondja, hány beszélgetés olvasatlan.</string>
     <string name="setting_typing_alert">Valaki gépel</string>
     <string name="setting_typing_alert_desc">Amikor valaki privát beszélgetésben írni kezd neked, amíg a Heydrun nyitva van. Csak néhány szerver és alkalmazás küldi ezt. Minden beszélgetés, a csatornák is, a saját beállításaiban választhat.</string>
+    <string name="setting_speech_brief">Tömör megfogalmazás</string>
+    <string name="setting_speech_brief_desc">Rövidebb üzenetek Braille-kijelzőhöz és beszédhez: idő, „37 / 400” és user@host nélkül a belépéseknél, kilépéseknél. A képernyő továbbra is mutatja őket.</string>
     <string name="typing_alert_sound">Hang lejátszása</string>
     <string name="typing_alert_speak">Bemondja, ki gépel</string>
     <string name="typing_alert_both">Mindkettő</string>

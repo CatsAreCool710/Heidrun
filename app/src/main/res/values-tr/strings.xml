@@ -126,6 +126,8 @@
     <string name="setting_announce_other_desc">Heydrun açıkken bakmadığınız sohbetlerdeki bahsedilmeleri ve özel mesajları \"#rust içinde alice: selam\" gibi sesiyle okur. Ctrl+Alt+S kaç sohbetin okunmadığını söyler.</string>
     <string name="setting_typing_alert">Biri yazıyor</string>
     <string name="setting_typing_alert_desc">Heydrun açıkken biri özel sohbette size yazmaya başladığında. Bunu yalnızca bazı sunucular ve uygulamalar gönderir. Her sohbet, kanallar da, ayarlarında kendininkini seçebilir.</string>
+    <string name="setting_speech_brief">Kısa ifade</string>
+    <string name="setting_speech_brief_desc">Braille ekranlar ve konuşma için daha kısa: saat yok, \"400\'de 37\" yok, katılma/ayrılma/çıkışlarda user@host yok. Ekran yine gösterir.</string>
     <string name="typing_alert_sound">Ses çal</string>
     <string name="typing_alert_speak">Kimin yazdığını söyle</string>
     <string name="typing_alert_both">İkisi de</string>

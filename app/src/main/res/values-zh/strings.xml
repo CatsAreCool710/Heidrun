@@ -126,6 +126,8 @@
     <string name="setting_announce_other_desc">Heydrun 打开时，朗读你未在查看的对话中的提及和私信，例如“alice 在 #rust：你好”，并播放其声音。Ctrl+Alt+S 朗读有多少对话未读。</string>
     <string name="setting_typing_alert">有人正在输入</string>
     <string name="setting_typing_alert_desc">Heydrun 打开时，有人在私聊中开始给你输入。只有部分服务器和应用会发送此信息。每个对话（包括频道）都可在其设置中自行选择。</string>
+    <string name="setting_speech_brief">简洁措辞</string>
+    <string name="setting_speech_brief_desc">为盲文显示器和语音缩短消息：不含时间、不含“400 条中的第 37 条”，加入/离开/退出中不含 user@host。屏幕上仍会显示。</string>
     <string name="typing_alert_sound">播放声音</string>
     <string name="typing_alert_speak">说出谁在输入</string>
     <string name="typing_alert_both">两者</string>

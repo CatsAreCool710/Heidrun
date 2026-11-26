@@ -2021,6 +2021,14 @@ fun SettingsScreen(
                         Text(stringResource(R.string.setting_speech_engine_desc), style = MaterialTheme.typography.bodySmall)
                     }
                 }
+                item(key = "speech_brief") {
+                    Column(Modifier.fillMaxWidth()) {
+                        SettingToggle(stringResource(R.string.setting_speech_brief), s.speechBrief) {
+                            onUpdate { copy(speechBrief = !speechBrief) }
+                        }
+                        Text(stringResource(R.string.setting_speech_brief_desc), style = MaterialTheme.typography.bodySmall)
+                    }
+                }
                 item(key = "typing_alert") {
                     Column(Modifier.fillMaxWidth()) {
                         ChoicePicker(

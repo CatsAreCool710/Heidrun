@@ -126,6 +126,8 @@
     <string name="setting_announce_other_desc">While Heydrun is open, read mentions and private messages from conversations you aren\'t looking at, such as \"alice in #rust: hi\", with their sound. Ctrl+Alt+S reads how many conversations are unread.</string>
     <string name="setting_typing_alert">Someone typing</string>
     <string name="setting_typing_alert_desc">When someone starts typing to you in a private conversation, while Heydrun is open. Only some servers and apps send this. Each conversation, channels too, can choose its own in its settings.</string>
+    <string name="setting_speech_brief">Brief wording</string>
+    <string name="setting_speech_brief_desc">Shorter messages for braille displays and speech: no time, no \"37 of 400\", and no user@host in joins, parts and quits. The screen still shows them.</string>
     <string name="typing_alert_sound">Play a sound</string>
     <string name="typing_alert_speak">Say who\'s typing</string>
     <string name="typing_alert_both">Both</string>

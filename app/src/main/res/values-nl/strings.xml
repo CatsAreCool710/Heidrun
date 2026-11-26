@@ -126,6 +126,8 @@
     <string name="setting_announce_other_desc">Zolang Heydrun open is, worden vermeldingen en privéberichten uit gesprekken die je niet bekijkt voorgelezen, zoals \"alice in #rust: hoi\", met hun geluid. Ctrl+Alt+S zegt hoeveel gesprekken ongelezen zijn.</string>
     <string name="setting_typing_alert">Iemand typt</string>
     <string name="setting_typing_alert_desc">Als iemand in een privégesprek naar je begint te typen, terwijl Heydrun open is. Alleen sommige servers en apps sturen dit. Elk gesprek, ook kanalen, kan in zijn instellingen zelf kiezen.</string>
+    <string name="setting_speech_brief">Beknopte bewoording</string>
+    <string name="setting_speech_brief_desc">Kortere berichten voor brailleleesregels en spraak: geen tijd, geen \"37 van 400\" en geen user@host bij joins, parts en quits. Het scherm toont ze nog.</string>
     <string name="typing_alert_sound">Geluid afspelen</string>
     <string name="typing_alert_speak">Zeggen wie er typt</string>
     <string name="typing_alert_both">Beide</string>

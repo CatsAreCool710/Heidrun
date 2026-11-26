@@ -126,6 +126,8 @@
     <string name="setting_announce_other_desc">Solange Heydrun offen ist, werden Erwähnungen und private Nachrichten aus anderen Unterhaltungen vorgelesen, etwa „alice in #rust: hi“, mit ihrem Ton. Strg+Alt+S sagt, wie viele Unterhaltungen ungelesen sind.</string>
     <string name="setting_typing_alert">Jemand tippt</string>
     <string name="setting_typing_alert_desc">Wenn jemand in einer privaten Unterhaltung an dich zu tippen beginnt, solange Heydrun offen ist. Nur manche Server und Apps senden das. Jede Unterhaltung, auch Kanäle, kann in ihren Einstellungen eigenes wählen.</string>
+    <string name="setting_speech_brief">Kurze Formulierung</string>
+    <string name="setting_speech_brief_desc">Kürzere Nachrichten für Braillezeilen und Sprache: keine Uhrzeit, kein „37 von 400“ und kein user@host bei Beitritten, Austritten und Quits. Der Bildschirm zeigt sie weiterhin.</string>
     <string name="typing_alert_sound">Ton abspielen</string>
     <string name="typing_alert_speak">Sagen, wer tippt</string>
     <string name="typing_alert_both">Beides</string>

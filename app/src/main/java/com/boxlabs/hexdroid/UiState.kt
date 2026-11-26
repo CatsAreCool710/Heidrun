@@ -300,6 +300,8 @@ data class UiSettings(
     val speechBusySummary: Boolean = false,
     /** While the app is open, read mentions and private messages from conversations not on screen. */
     val announceOtherConversations: Boolean = false,
+    /** Shorter lines for braille and speech: no time, no list position, no user@host on joins. */
+    val speechBrief: Boolean = false,
     /** When someone starts typing in a private conversation; conversations can choose their own. */
     val typingAlert: TypingAlert = TypingAlert.OFF,
     /** When not blank, lays out messages read aloud with {time}, {nick} and {message}. */

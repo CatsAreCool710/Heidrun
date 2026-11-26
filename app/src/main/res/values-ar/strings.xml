@@ -1822,6 +1822,14 @@
     <string name="cmd_window">الانتقال إلى محادثة برقمها أو اسمها، كما في irssi</string>
     <string name="window_no_such">لا توجد محادثة %1$s</string>
     <string name="window_usage">الاستخدام: /window &lt;رقم&gt;، /window goto &lt;اسم&gt;، /window next، /window prev، /window list، /window close</string>
+    <string name="cmd_set">عرض إعداد أو تغييره، كما في irssi</string>
+    <string name="cmd_toggle">عكس إعداد تشغيل/إيقاف</string>
+    <string name="cmd_chanset">عرض إعدادات هذه المحادثة أو تغييرها</string>
+    <string name="set_usage">الاستخدام: /toggle name [on|off]</string>
+    <string name="set_unknown">لا يوجد إعداد باسم %1$s</string>
+    <string name="set_bad_value">%1$s ليست قيمة يقبلها %2$s</string>
+    <string name="set_not_boolean">%1$s ليس تشغيل/إيقاف؛ استخدم /set</string>
+    <string name="set_unavailable">لا يمكن تغيير الإعدادات بالأوامر الآن؛ استخدم شاشة الإعدادات</string>
     <string name="cmd_closekey">يغلق مخزناً مؤقتاً محدداً حسب مفتاحه</string>
     <string name="cmd_find">يبحث في رسائل المخزن المؤقت الحالي</string>
     <string name="cmd_grep">اختصار لـ ‎/find</string>

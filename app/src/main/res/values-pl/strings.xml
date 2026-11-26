@@ -1822,6 +1822,14 @@
     <string name="cmd_window">Przejdź do rozmowy po numerze lub nazwie, jak w irssi</string>
     <string name="window_no_such">Brak rozmowy %1$s</string>
     <string name="window_usage">Użycie: /window &lt;numer&gt;, /window goto &lt;nazwa&gt;, /window next, /window prev, /window list, /window close</string>
+    <string name="cmd_set">Pokaż lub zmień ustawienie, jak w irssi</string>
+    <string name="cmd_toggle">Przełącz ustawienie wł./wył.</string>
+    <string name="cmd_chanset">Pokaż lub zmień ustawienia tej rozmowy</string>
+    <string name="set_usage">Użycie: /toggle name [on|off]</string>
+    <string name="set_unknown">Brak ustawienia %1$s</string>
+    <string name="set_bad_value">%1$s to nieprawidłowa wartość dla %2$s</string>
+    <string name="set_not_boolean">%1$s nie jest wł./wył.; użyj /set</string>
+    <string name="set_unavailable">Teraz nie można zmieniać ustawień poleceniem; użyj ekranu Ustawienia</string>
     <string name="cmd_closekey">Zamyka wskazany bufor według klucza</string>
     <string name="cmd_find">Szuka wiadomości w bieżącym buforze</string>
     <string name="cmd_grep">To samo co /find</string>

@@ -1822,6 +1822,14 @@
     <string name="cmd_window">Zu einer Unterhaltung nach Nummer oder Name wechseln, wie in irssi</string>
     <string name="window_no_such">Keine Unterhaltung %1$s</string>
     <string name="window_usage">Verwendung: /window &lt;Nummer&gt;, /window goto &lt;Name&gt;, /window next, /window prev, /window list, /window close</string>
+    <string name="cmd_set">Eine Einstellung zeigen oder ändern, wie in irssi</string>
+    <string name="cmd_toggle">Eine Ein/Aus-Einstellung umschalten</string>
+    <string name="cmd_chanset">Einstellungen dieser Unterhaltung zeigen oder ändern</string>
+    <string name="set_usage">Verwendung: /toggle name [on|off]</string>
+    <string name="set_unknown">Keine Einstellung namens %1$s</string>
+    <string name="set_bad_value">%1$s ist kein möglicher Wert für %2$s</string>
+    <string name="set_not_boolean">%1$s ist kein Ein/Aus; /set verwenden</string>
+    <string name="set_unavailable">Einstellungen lassen sich gerade nicht per Befehl ändern; nutze den Einstellungsbildschirm</string>
     <string name="cmd_closekey">Schließt einen bestimmten Puffer anhand des Schlüssels</string>
     <string name="cmd_find">Durchsucht die Nachrichten im aktuellen Puffer</string>
     <string name="cmd_grep">Alias für /find</string>

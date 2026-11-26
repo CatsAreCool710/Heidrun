@@ -1829,6 +1829,14 @@
     <string name="cmd_window">Go to a conversation by number or name, as in irssi</string>
     <string name="window_no_such">No conversation %1$s</string>
     <string name="window_usage">Usage: /window &lt;number&gt;, /window goto &lt;name&gt;, /window next, /window prev, /window list, /window close</string>
+    <string name="cmd_set">Show or change a setting, as in irssi</string>
+    <string name="cmd_toggle">Turn an on/off setting the other way</string>
+    <string name="cmd_chanset">Show or change this conversation\'s settings</string>
+    <string name="set_usage">Usage: /toggle name [on|off]</string>
+    <string name="set_unknown">No setting called %1$s</string>
+    <string name="set_bad_value">%1$s isn\'t a value %2$s can take</string>
+    <string name="set_not_boolean">%1$s isn\'t on or off; use /set</string>
+    <string name="set_unavailable">Settings can\'t be changed by command right now; use the Settings screen</string>
     <string name="cmd_closekey">Close a specific buffer by key</string>
     <string name="cmd_find">Search messages in the current buffer</string>
     <string name="cmd_grep">Alias for /find</string>

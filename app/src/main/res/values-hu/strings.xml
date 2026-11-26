@@ -1822,6 +1822,14 @@
     <string name="cmd_window">Ugrás beszélgetésre szám vagy név szerint, mint az irssiben</string>
     <string name="window_no_such">Nincs %1$s beszélgetés</string>
     <string name="window_usage">Használat: /window &lt;szám&gt;, /window goto &lt;név&gt;, /window next, /window prev, /window list, /window close</string>
+    <string name="cmd_set">Beállítás megjelenítése vagy módosítása, mint az irssiben</string>
+    <string name="cmd_toggle">Be/ki beállítás átváltása</string>
+    <string name="cmd_chanset">A beszélgetés beállításainak megjelenítése vagy módosítása</string>
+    <string name="set_usage">Használat: /toggle name [on|off]</string>
+    <string name="set_unknown">Nincs %1$s nevű beállítás</string>
+    <string name="set_bad_value">%1$s nem érvényes érték ehhez: %2$s</string>
+    <string name="set_not_boolean">%1$s nem be/ki; használd a /set-et</string>
+    <string name="set_unavailable">A beállítások most nem módosíthatók paranccsal; használd a Beállítások képernyőt</string>
     <string name="cmd_closekey">Adott puffer bezárása kulcs alapján</string>
     <string name="cmd_find">Keresés a jelenlegi puffer üzeneteiben</string>
     <string name="cmd_grep">A /find másik neve</string>

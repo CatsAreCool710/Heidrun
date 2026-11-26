@@ -263,7 +263,7 @@ class SettingsRepository(private val ctx: Context) {
 
 
     // Settings JSON
-    private fun parseSettings(json: String?): UiSettings {
+    internal fun parseSettings(json: String?): UiSettings {
         if (json.isNullOrBlank()) return UiSettings()
         return try {
             val o = JSONObject(json)
@@ -481,7 +481,7 @@ class SettingsRepository(private val ctx: Context) {
         }
     }
 
-    private fun toSettingsJson(s: UiSettings): JSONObject {
+    internal fun toSettingsJson(s: UiSettings): JSONObject {
         val o = JSONObject()
         o.put("themeMode", s.themeMode.name)
         o.put("themeColor", s.themeColor.name)

@@ -1822,6 +1822,14 @@
     <string name="cmd_window">irssi のように番号か名前で会話へ移動</string>
     <string name="window_no_such">会話 %1$s はありません</string>
     <string name="window_usage">使い方: /window &lt;番号&gt;、/window goto &lt;名前&gt;、/window next、/window prev、/window list、/window close</string>
+    <string name="cmd_set">irssi のように設定を表示・変更</string>
+    <string name="cmd_toggle">オン/オフの設定を切り替え</string>
+    <string name="cmd_chanset">この会話の設定を表示・変更</string>
+    <string name="set_usage">使い方: /toggle name [on|off]</string>
+    <string name="set_unknown">%1$s という設定はありません</string>
+    <string name="set_bad_value">%1$s は %2$s に使えない値です</string>
+    <string name="set_not_boolean">%1$s はオン/オフではありません。/set を使ってください</string>
+    <string name="set_unavailable">今はコマンドで設定を変更できません。設定画面を使ってください</string>
     <string name="cmd_closekey">キーで指定したバッファを閉じます</string>
     <string name="cmd_find">現在のバッファ内のメッセージを検索します</string>
     <string name="cmd_grep">/find の別名</string>

@@ -323,6 +323,16 @@ private suspend fun IrcViewModel.runSingleInput(
                     else -> say("*** " + appContext.getString(R.string.vm_age_usage))
                 }
             }
+            "set", "toggle" -> {
+                val say = { t: String -> append(currentKey, from = null, text = t, isLocal = true, doNotify = false) }
+                setCommand(cmdLine.substringAfter(' ', ""), toggle = cmd == "toggle", say = say)
+                return
+            }
+            "chanset" -> {
+                val say = { t: String -> append(currentKey, from = null, text = t, isLocal = true, doNotify = false) }
+                chansetCommand(currentKey, cmdLine.substringAfter(' ', ""), say)
+                return
+            }
             "window" -> {
                 // /window <n>, /window goto <name>, /window next | prev, /window list,
                 // /window close, as in irssi. Numbers follow the conversation list.

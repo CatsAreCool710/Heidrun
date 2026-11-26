@@ -147,3 +147,13 @@ Turn on **Bouncer Mode** for a ZNC, soju or similar bouncer. Heydrun then skips 
 - **Client ID (optional)**: a short name for this device, such as `phone`. Bouncers that support it keep separate history for each device.
 
 SASL is recommended for bouncers. Leave the SASL username blank to use the bouncer username.
+
+## Settings by command
+
+Every setting can also be read and changed by typing a command, as in irssi. Names are the setting's name in lower case with underscores, such as `group_presence` or `speech_engine`.
+
+- `/set` lists every setting and its value. `/set speech` lists the ones whose name contains "speech".
+- `/set group_presence on` changes one. Choices are typed as words, such as `/set speech_engine text_to_speech`.
+- `/set -default group_presence` puts it back to how it started.
+- `/toggle group_presence` turns an on/off setting the other way.
+- `/chanset` shows this conversation's own settings: `/chanset speech mentions` (all, mentions, off or default), `/chanset mute on`, and `/chanset highlight word another`.

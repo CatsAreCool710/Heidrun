@@ -1822,6 +1822,14 @@
     <string name="cmd_window">Ir a una conversación por número o nombre, como en irssi</string>
     <string name="window_no_such">No hay conversación %1$s</string>
     <string name="window_usage">Uso: /window &lt;número&gt;, /window goto &lt;nombre&gt;, /window next, /window prev, /window list, /window close</string>
+    <string name="cmd_set">Ver o cambiar un ajuste, como en irssi</string>
+    <string name="cmd_toggle">Cambiar un ajuste de activar/desactivar</string>
+    <string name="cmd_chanset">Ver o cambiar los ajustes de esta conversación</string>
+    <string name="set_usage">Uso: /toggle name [on|off]</string>
+    <string name="set_unknown">No hay ningún ajuste llamado %1$s</string>
+    <string name="set_bad_value">%1$s no es un valor válido para %2$s</string>
+    <string name="set_not_boolean">%1$s no es de activar o desactivar; usa /set</string>
+    <string name="set_unavailable">Ahora no se pueden cambiar los ajustes por comando; usa la pantalla de Ajustes</string>
     <string name="cmd_closekey">Cierra un búfer concreto por su clave</string>
     <string name="cmd_find">Busca mensajes en el búfer actual</string>
     <string name="cmd_grep">Alias de /find</string>

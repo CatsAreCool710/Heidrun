@@ -1822,6 +1822,14 @@
     <string name="cmd_window">Перейти до розмови за номером або назвою, як в irssi</string>
     <string name="window_no_such">Немає розмови %1$s</string>
     <string name="window_usage">Використання: /window &lt;номер&gt;, /window goto &lt;назва&gt;, /window next, /window prev, /window list, /window close</string>
+    <string name="cmd_set">Показати або змінити налаштування, як в irssi</string>
+    <string name="cmd_toggle">Перемкнути налаштування увімк./вимк.</string>
+    <string name="cmd_chanset">Показати або змінити налаштування цієї розмови</string>
+    <string name="set_usage">Використання: /toggle name [on|off]</string>
+    <string name="set_unknown">Немає налаштування %1$s</string>
+    <string name="set_bad_value">%1$s — неприпустиме значення для %2$s</string>
+    <string name="set_not_boolean">%1$s не вмик./вимк.; використайте /set</string>
+    <string name="set_unavailable">Зараз налаштування не можна змінити командою; скористайтеся екраном налаштувань</string>
     <string name="cmd_closekey">Закриває конкретний буфер за його ключем</string>
     <string name="cmd_find">Шукає повідомлення в поточному буфері</string>
     <string name="cmd_grep">Те саме, що /find</string>

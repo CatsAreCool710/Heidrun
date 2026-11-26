@@ -1822,6 +1822,14 @@
     <string name="cmd_window">irssi\'deki gibi numara veya adla sohbete git</string>
     <string name="window_no_such">%1$s sohbeti yok</string>
     <string name="window_usage">Kullanım: /window &lt;numara&gt;, /window goto &lt;ad&gt;, /window next, /window prev, /window list, /window close</string>
+    <string name="cmd_set">irssi\'deki gibi bir ayarı göster veya değiştir</string>
+    <string name="cmd_toggle">Açık/kapalı ayarını değiştir</string>
+    <string name="cmd_chanset">Bu sohbetin ayarlarını göster veya değiştir</string>
+    <string name="set_usage">Kullanım: /toggle name [on|off]</string>
+    <string name="set_unknown">%1$s adlı ayar yok</string>
+    <string name="set_bad_value">%1$s, %2$s için geçerli bir değer değil</string>
+    <string name="set_not_boolean">%1$s açık/kapalı değil; /set kullanın</string>
+    <string name="set_unavailable">Ayarlar şu an komutla değiştirilemiyor; Ayarlar ekranını kullanın</string>
     <string name="cmd_closekey">Anahtarına göre belirli bir arabelleği kapatır</string>
     <string name="cmd_find">Geçerli arabellekteki mesajlarda arar</string>
     <string name="cmd_grep">/find için takma ad</string>

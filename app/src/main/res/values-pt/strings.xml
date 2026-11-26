@@ -1822,6 +1822,14 @@
     <string name="cmd_window">Ir para uma conversa por número ou nome, como no irssi</string>
     <string name="window_no_such">Nenhuma conversa %1$s</string>
     <string name="window_usage">Uso: /window &lt;número&gt;, /window goto &lt;nome&gt;, /window next, /window prev, /window list, /window close</string>
+    <string name="cmd_set">Ver ou mudar uma configuração, como no irssi</string>
+    <string name="cmd_toggle">Inverter uma configuração liga/desliga</string>
+    <string name="cmd_chanset">Ver ou mudar as configurações desta conversa</string>
+    <string name="set_usage">Uso: /toggle name [on|off]</string>
+    <string name="set_unknown">Nenhuma configuração chamada %1$s</string>
+    <string name="set_bad_value">%1$s não é um valor válido para %2$s</string>
+    <string name="set_not_boolean">%1$s não é liga/desliga; use /set</string>
+    <string name="set_unavailable">Agora não é possível mudar configurações por comando; use a tela Configurações</string>
     <string name="cmd_closekey">Fecha um buffer específico pela sua chave</string>
     <string name="cmd_find">Procura mensagens no buffer atual</string>
     <string name="cmd_grep">Alias de /find</string>

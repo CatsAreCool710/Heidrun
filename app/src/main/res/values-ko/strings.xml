@@ -1822,6 +1822,14 @@
     <string name="cmd_window">irssi처럼 번호나 이름으로 대화로 이동</string>
     <string name="window_no_such">%1$s 대화가 없습니다</string>
     <string name="window_usage">사용법: /window &lt;번호&gt;, /window goto &lt;이름&gt;, /window next, /window prev, /window list, /window close</string>
+    <string name="cmd_set">irssi처럼 설정 보기 또는 변경</string>
+    <string name="cmd_toggle">켜기/끄기 설정 전환</string>
+    <string name="cmd_chanset">이 대화의 설정 보기 또는 변경</string>
+    <string name="set_usage">사용법: /toggle name [on|off]</string>
+    <string name="set_unknown">%1$s 설정이 없습니다</string>
+    <string name="set_bad_value">%1$s은(는) %2$s에 쓸 수 없는 값입니다</string>
+    <string name="set_not_boolean">%1$s은(는) 켜기/끄기가 아닙니다. /set을 쓰세요</string>
+    <string name="set_unavailable">지금은 명령으로 설정을 바꿀 수 없습니다. 설정 화면을 쓰세요</string>
     <string name="cmd_closekey">키로 지정한 버퍼를 닫습니다</string>
     <string name="cmd_find">현재 버퍼에서 메시지를 검색합니다</string>
     <string name="cmd_grep">/find의 다른 이름</string>

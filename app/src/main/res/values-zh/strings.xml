@@ -1822,6 +1822,14 @@
     <string name="cmd_window">像 irssi 一样按编号或名称转到对话</string>
     <string name="window_no_such">没有对话 %1$s</string>
     <string name="window_usage">用法：/window &lt;编号&gt;、/window goto &lt;名称&gt;、/window next、/window prev、/window list、/window close</string>
+    <string name="cmd_set">像 irssi 一样查看或更改设置</string>
+    <string name="cmd_toggle">切换开/关设置</string>
+    <string name="cmd_chanset">查看或更改此对话的设置</string>
+    <string name="set_usage">用法：/toggle name [on|off]</string>
+    <string name="set_unknown">没有名为 %1$s 的设置</string>
+    <string name="set_bad_value">%1$s 不是 %2$s 可用的值</string>
+    <string name="set_not_boolean">%1$s 不是开/关设置；请使用 /set</string>
+    <string name="set_unavailable">现在无法用命令更改设置；请使用设置界面</string>
     <string name="cmd_closekey">按键名关闭指定的缓冲区</string>
     <string name="cmd_find">在当前缓冲区中搜索消息</string>
     <string name="cmd_grep">/find 的别名</string>

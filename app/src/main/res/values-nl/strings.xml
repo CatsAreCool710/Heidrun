@@ -123,6 +123,11 @@
     <string name="setting_a11y_high_contrast_desc">Tekst op volle sterkte op puur zwart of wit, met je keuze voor licht of donker. Hetzelfde als de thema\'s met hoog contrast bij Weergave.</string>
     <string name="setting_a11y_readable_font">Beter leesbaar lettertype</string>
     <string name="setting_a11y_readable_font_desc">Atkinson Hyperlegible voor app en chat, zo getekend dat I, l en 1 er anders uitzien. Uit zet de standaardlettertypes terug.</string>
+    <string name="setting_a11y_bold_text">Vetgedrukte chattekst</string>
+    <string name="setting_full_strength_text">Tekst niet dimmen</string>
+    <string name="setting_full_strength_text_desc">Beschrijvingen, tijden en berichten die nog verzonden worden verschijnen in de hoofdtekstkleur in plaats van een flauwere, bij elk thema.</string>
+    <string name="setting_thick_focus">Dikkere focusrand</string>
+    <string name="setting_thick_focus_desc">Met toetsenbord of schakelaar krijgt het actieve element een dikkere rand met een contrasterende binnenring, zodat je het makkelijker volgt.</string>
     <string name="section_accessibility">Toegankelijkheid</string>
     <string name="settings_cat_accessibility_desc">Spraak van de schermlezer voor nieuwe berichten</string>
     <string name="setting_read_own_messages_aloud">Ook je eigen berichten en acties voorlezen</string>

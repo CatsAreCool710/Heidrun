@@ -305,6 +305,10 @@ data class UiSettings(
     val speechBusySummary: Boolean = false,
     /** While the app is open, read mentions and private messages from conversations not on screen. */
     val announceOtherConversations: Boolean = false,
+    /** A thicker focus outline, with a contrasting inner ring, for keyboard and switch users. */
+    val thickFocus: Boolean = false,
+    /** Secondary text (descriptions, timestamps, unsent messages) at full strength, not dimmed. */
+    val fullStrengthText: Boolean = false,
     /** Blink the camera light for mentions and private messages while the app is open. */
     val cameraFlashOnMention: Boolean = false,
     /** Show a short caption for each in-app sound's event, for when sounds can't be heard. */

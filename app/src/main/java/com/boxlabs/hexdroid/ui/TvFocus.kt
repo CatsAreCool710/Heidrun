@@ -43,6 +43,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
@@ -88,6 +89,9 @@ fun Modifier.tvInitialFocus(): Modifier {
     return this.focusRequester(fr)
 }
 
+/** Thicker focus outline is on: 4 dp, with a contrasting inner ring. */
+internal val LocalThickFocus = androidx.compose.runtime.staticCompositionLocalOf { false }
+
 /**
  * A visible border and tint while focused, for D-pad and keyboard navigation. Touch is unaffected,
  * since touch mode doesn't focus clickables. Place before the clickable/focusable modifier.
@@ -97,6 +101,8 @@ fun Modifier.tvInitialFocus(): Modifier {
 fun Modifier.focusHighlight(shape: Shape = RoundedCornerShape(8.dp)): Modifier {
     var focused by remember { mutableStateOf(false) }
     val color = MaterialTheme.colorScheme.primary
+    val thick = LocalThickFocus.current
+    val inner = MaterialTheme.colorScheme.surface
     val requester = remember { BringIntoViewRequester() }
     val scope = rememberCoroutineScope()
     val base = this
@@ -107,7 +113,22 @@ fun Modifier.focusHighlight(shape: Shape = RoundedCornerShape(8.dp)): Modifier {
             if (it.isFocused) scope.launch { runCatching { requester.bringIntoView() } }
         }
     return if (focused) {
-        base
+        if (thick) base
+            .border(4.dp, color, shape)
+            .border(6.dp, inner.copy(alpha = 0f), shape)
+            .drawWithContent {
+                drawContent()
+                val inset = 4.dp.toPx()
+                drawRoundRect(
+                    color = inner,
+                    topLeft = androidx.compose.ui.geometry.Offset(inset, inset),
+                    size = androidx.compose.ui.geometry.Size(size.width - inset * 2, size.height - inset * 2),
+                    cornerRadius = androidx.compose.ui.geometry.CornerRadius(6.dp.toPx()),
+                    style = androidx.compose.ui.graphics.drawscope.Stroke(2.dp.toPx()),
+                )
+            }
+            .background(color.copy(alpha = 0.16f), shape)
+        else base
             .border(2.dp, color, shape)
             .background(color.copy(alpha = 0.12f), shape)
     } else {

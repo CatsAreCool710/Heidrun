@@ -259,7 +259,8 @@ fun AppRoot(
             themeColor = state.settings.themeColor,
             themeColorCustomInt = state.settings.themeColorCustomInt,
             fontChoice = state.settings.fontChoice,
-            customFontPath = state.settings.customFontPath
+            customFontPath = state.settings.customFontPath,
+            fullStrengthText = state.settings.fullStrengthText,
         ) {
         Surface(modifier = Modifier.fillMaxSize()) {
         Box(
@@ -287,6 +288,8 @@ fun AppRoot(
             LocalDensity provides scaledDensity,
             LocalTourRegistry provides tourRegistry,
             LocalReduceMotion provides reduceMotion,
+            LocalThickFocus provides state.settings.thickFocus,
+            LocalFullStrengthText provides state.settings.fullStrengthText,
             androidx.compose.material3.LocalMinimumInteractiveComponentSize provides
                 (if (state.settings.largerTargets) 56.dp else 48.dp),
             com.boxlabs.hexdroid.ui.script.LocalScriptImagesAllowed provides state.settings.scriptImagesEnabled,

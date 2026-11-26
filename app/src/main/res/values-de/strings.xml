@@ -123,6 +123,11 @@
     <string name="setting_a11y_high_contrast_desc">Text in voller Stärke auf reinem Schwarz oder Weiß, mit deiner Wahl hell oder dunkel. Wie die Kontrastdesigns unter Darstellung.</string>
     <string name="setting_a11y_readable_font">Leichter lesbare Schrift</string>
     <string name="setting_a11y_readable_font_desc">Atkinson Hyperlegible für App und Chat, so gezeichnet, dass Zeichen wie I, l und 1 verschieden aussehen. Aus stellt die Standardschriften wieder her.</string>
+    <string name="setting_a11y_bold_text">Fetter Chattext</string>
+    <string name="setting_full_strength_text">Text nicht abdunkeln</string>
+    <string name="setting_full_strength_text_desc">Beschreibungen, Zeitstempel und noch sendende Nachrichten erscheinen in der Haupttextfarbe statt blasser, egal welches Design.</string>
+    <string name="setting_thick_focus">Dickerer Fokusrahmen</string>
+    <string name="setting_thick_focus_desc">Mit Tastatur oder Schalter hat das aktuelle Element einen dickeren Rahmen mit kontrastierendem Innenring, damit man ihm leichter folgen kann.</string>
     <string name="section_accessibility">Barrierefreiheit</string>
     <string name="settings_cat_accessibility_desc">Screenreader-Sprachausgabe für neue Nachrichten</string>
     <string name="setting_read_own_messages_aloud">Auch eigene Nachrichten und Aktionen vorlesen</string>

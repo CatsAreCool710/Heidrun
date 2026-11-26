@@ -123,6 +123,11 @@
     <string name="setting_a11y_high_contrast_desc">밝은/어두운 선택은 그대로 두고 순수한 검정 또는 흰색 위에 선명한 글자를 표시합니다. 모양의 고대비 테마와 같습니다.</string>
     <string name="setting_a11y_readable_font">읽기 쉬운 글꼴</string>
     <string name="setting_a11y_readable_font_desc">앱과 채팅에 Atkinson Hyperlegible을 사용해 I, l, 1 같은 글자를 구별하기 쉽게 합니다. 끄면 기본 글꼴로 돌아갑니다.</string>
+    <string name="setting_a11y_bold_text">채팅 글자 굵게</string>
+    <string name="setting_full_strength_text">글자 흐리게 하지 않기</string>
+    <string name="setting_full_strength_text_desc">설명, 시간, 보내는 중인 메시지를 테마와 관계없이 흐린 색 대신 기본 글자색으로 표시합니다.</string>
+    <string name="setting_thick_focus">더 두꺼운 포커스 테두리</string>
+    <string name="setting_thick_focus_desc">키보드나 스위치로 이동 중인 컨트롤에 대비되는 안쪽 링이 있는 두꺼운 테두리를 표시해 따라가기 쉽게 합니다.</string>
     <string name="section_accessibility">접근성</string>
     <string name="settings_cat_accessibility_desc">새 메시지를 스크린 리더로 읽기</string>
     <string name="setting_read_own_messages_aloud">내 메시지와 동작도 읽어 주기</string>

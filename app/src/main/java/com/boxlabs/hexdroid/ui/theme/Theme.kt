@@ -326,6 +326,8 @@ fun HexDroidIRCTheme(
     themeColorCustomInt: Int? = null,
     fontChoice: FontChoice = FontChoice.OPEN_SANS,
     customFontPath: String? = null,
+    /** Secondary text at full strength: the dimmed text roles use the main text colour. */
+    fullStrengthText: Boolean = false,
     // Deprecated parameter kept for source-compatibility with call sites that pass darkTheme directly.
     // New callers should use themeMode instead.
     darkTheme: Boolean? = null,
@@ -371,7 +373,10 @@ fun HexDroidIRCTheme(
 
     CompositionLocalProvider(LocalAccentColors provides seededAccents) {
         MaterialTheme(
-            colorScheme = colorScheme,
+            colorScheme = if (fullStrengthText) colorScheme.copy(
+                onSurfaceVariant = colorScheme.onSurface,
+                outline = colorScheme.onSurface,
+            ) else colorScheme,
             typography = typography,
             shapes = HexShapes,
             content = content

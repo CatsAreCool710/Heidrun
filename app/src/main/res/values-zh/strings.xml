@@ -123,6 +123,11 @@
     <string name="setting_a11y_high_contrast_desc">在纯黑或纯白背景上显示全强度文字，保留你的浅色或深色选择。与“外观”中的高对比度主题相同。</string>
     <string name="setting_a11y_readable_font">更易阅读的字体</string>
     <string name="setting_a11y_readable_font_desc">应用和聊天都使用 Atkinson Hyperlegible，让 I、l、1 等字符更易区分。关闭后恢复默认字体。</string>
+    <string name="setting_a11y_bold_text">聊天文字加粗</string>
+    <string name="setting_full_strength_text">不调暗文字</string>
+    <string name="setting_full_strength_text_desc">无论使用哪个主题，说明、时间戳和正在发送的消息都以主文字颜色显示，而不是较浅的颜色。</string>
+    <string name="setting_thick_focus">更粗的焦点轮廓</string>
+    <string name="setting_thick_focus_desc">使用键盘或开关时，当前控件会显示带对比色内圈的更粗轮廓，更容易跟随。</string>
     <string name="section_accessibility">无障碍</string>
     <string name="settings_cat_accessibility_desc">使用屏幕阅读器朗读新消息</string>
     <string name="setting_read_own_messages_aloud">同时朗读你自己的消息和动作</string>

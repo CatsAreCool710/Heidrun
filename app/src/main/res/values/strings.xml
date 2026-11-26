@@ -123,6 +123,11 @@
     <string name="setting_a11y_high_contrast_desc">Full-strength text on pure black or white, keeping your light or dark choice. The same as the high contrast themes in Appearance.</string>
     <string name="setting_a11y_readable_font">Easier-to-read font</string>
     <string name="setting_a11y_readable_font_desc">Atkinson Hyperlegible for the app and the chat, drawn so letters like I, l and 1 look different. Off goes back to the default fonts.</string>
+    <string name="setting_a11y_bold_text">Bold chat text</string>
+    <string name="setting_full_strength_text">Don\'t dim text</string>
+    <string name="setting_full_strength_text_desc">Descriptions, timestamps and messages still sending show in the main text colour instead of a fainter one, whatever the theme.</string>
+    <string name="setting_thick_focus">Thicker focus outline</string>
+    <string name="setting_thick_focus_desc">With a keyboard or switch, the control you\'re on has a thicker outline with a contrasting inner ring, so it\'s easier to follow.</string>
     <string name="section_accessibility">Accessibility</string>
     <string name="settings_cat_accessibility_desc">Screen reader speech for new messages</string>
     <string name="setting_read_own_messages_aloud">Also read your own messages and actions</string>

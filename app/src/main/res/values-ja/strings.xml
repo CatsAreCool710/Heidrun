@@ -123,6 +123,11 @@
     <string name="setting_a11y_high_contrast_desc">ライトかダークかの選択はそのままに、純粋な黒または白の背景にはっきりした文字を表示します。外観のハイコントラストテーマと同じです。</string>
     <string name="setting_a11y_readable_font">読みやすいフォント</string>
     <string name="setting_a11y_readable_font_desc">アプリとチャットに Atkinson Hyperlegible を使い、I、l、1 などを見分けやすくします。オフにすると既定のフォントに戻ります。</string>
+    <string name="setting_a11y_bold_text">チャットの文字を太字に</string>
+    <string name="setting_full_strength_text">文字を薄くしない</string>
+    <string name="setting_full_strength_text_desc">説明、時刻、送信中のメッセージを、テーマに関係なく薄い色ではなく通常の文字色で表示します。</string>
+    <string name="setting_thick_focus">フォーカス枠を太く</string>
+    <string name="setting_thick_focus_desc">キーボードやスイッチで操作中の項目に、対照的な内側の線付きの太い枠を表示し、追いやすくします。</string>
     <string name="section_accessibility">ユーザー補助</string>
     <string name="settings_cat_accessibility_desc">新しいメッセージのスクリーンリーダー読み上げ</string>
     <string name="setting_read_own_messages_aloud">自分のメッセージとアクションも読み上げる</string>

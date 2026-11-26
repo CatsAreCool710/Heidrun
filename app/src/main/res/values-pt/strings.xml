@@ -123,6 +123,11 @@
     <string name="setting_a11y_high_contrast_desc">Texto em intensidade total sobre preto ou branco puro, mantendo sua escolha clara ou escura. O mesmo que os temas de alto contraste em Aparência.</string>
     <string name="setting_a11y_readable_font">Fonte mais fácil de ler</string>
     <string name="setting_a11y_readable_font_desc">Atkinson Hyperlegible para o app e o chat, desenhada para que I, l e 1 se distingam. Desligado volta às fontes padrão.</string>
+    <string name="setting_a11y_bold_text">Texto do chat em negrito</string>
+    <string name="setting_full_strength_text">Não esmaecer o texto</string>
+    <string name="setting_full_strength_text_desc">Descrições, horários e mensagens ainda enviando aparecem na cor principal do texto em vez de uma mais fraca, com qualquer tema.</string>
+    <string name="setting_thick_focus">Contorno de foco mais grosso</string>
+    <string name="setting_thick_focus_desc">Com teclado ou acionador, o controle atual tem um contorno mais grosso com um anel interno contrastante, mais fácil de acompanhar.</string>
     <string name="section_accessibility">Acessibilidade</string>
     <string name="settings_cat_accessibility_desc">Voz do leitor de tela para novas mensagens</string>
     <string name="setting_read_own_messages_aloud">Ler também as suas mensagens e ações</string>

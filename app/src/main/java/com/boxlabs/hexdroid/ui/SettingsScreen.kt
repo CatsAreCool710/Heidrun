@@ -2229,6 +2229,35 @@ fun SettingsScreen(
                     Text(stringResource(R.string.setting_a11y_readable_font_desc), style = MaterialTheme.typography.bodySmall)
                 }
             }
+            item(key = "a11y_bold_text") {
+                val on = s.chatFontStyle == ChatFontStyle.BOLD || s.chatFontStyle == ChatFontStyle.BOLD_ITALIC
+                SettingToggle(stringResource(R.string.setting_a11y_bold_text), on) {
+                    onUpdate {
+                        copy(chatFontStyle = when (chatFontStyle) {
+                            ChatFontStyle.REGULAR -> ChatFontStyle.BOLD
+                            ChatFontStyle.ITALIC -> ChatFontStyle.BOLD_ITALIC
+                            ChatFontStyle.BOLD -> ChatFontStyle.REGULAR
+                            ChatFontStyle.BOLD_ITALIC -> ChatFontStyle.ITALIC
+                        })
+                    }
+                }
+            }
+            item(key = "a11y_full_strength") {
+                Column(Modifier.fillMaxWidth()) {
+                    SettingToggle(stringResource(R.string.setting_full_strength_text), s.fullStrengthText) {
+                        onUpdate { copy(fullStrengthText = !fullStrengthText) }
+                    }
+                    Text(stringResource(R.string.setting_full_strength_text_desc), style = MaterialTheme.typography.bodySmall)
+                }
+            }
+            item(key = "a11y_thick_focus") {
+                Column(Modifier.fillMaxWidth()) {
+                    SettingToggle(stringResource(R.string.setting_thick_focus), s.thickFocus) {
+                        onUpdate { copy(thickFocus = !thickFocus) }
+                    }
+                    Text(stringResource(R.string.setting_thick_focus_desc), style = MaterialTheme.typography.bodySmall)
+                }
+            }
             item(key = "a11y_hdr_hearing") { SettingsSubheading(stringResource(R.string.a11y_group_hearing)) }
             item(key = "sound_captions") {
                 Column(Modifier.fillMaxWidth()) {

@@ -123,6 +123,11 @@
     <string name="setting_a11y_high_contrast_desc">Tekst o pełnej sile na czystej czerni lub bieli, z zachowaniem wyboru jasny/ciemny. To samo co motywy o wysokim kontraście w Wyglądzie.</string>
     <string name="setting_a11y_readable_font">Czytelniejsza czcionka</string>
     <string name="setting_a11y_readable_font_desc">Atkinson Hyperlegible w aplikacji i czacie, by litery jak I, l i 1 się różniły. Wyłączenie przywraca domyślne czcionki.</string>
+    <string name="setting_a11y_bold_text">Pogrubiony tekst czatu</string>
+    <string name="setting_full_strength_text">Nie przyciemniaj tekstu</string>
+    <string name="setting_full_strength_text_desc">Opisy, znaczniki czasu i wysyłane wiadomości mają główny kolor tekstu zamiast bledszego, w każdym motywie.</string>
+    <string name="setting_thick_focus">Grubsza ramka fokusu</string>
+    <string name="setting_thick_focus_desc">Przy klawiaturze lub przełączniku aktywna kontrolka ma grubszą ramkę z kontrastowym pierścieniem w środku, łatwiejszą do śledzenia.</string>
     <string name="section_accessibility">Ułatwienia dostępu</string>
     <string name="settings_cat_accessibility_desc">Mowa czytnika ekranu dla nowych wiadomości</string>
     <string name="setting_read_own_messages_aloud">Odczytuj też własne wiadomości i akcje</string>

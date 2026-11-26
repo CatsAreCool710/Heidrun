@@ -123,6 +123,11 @@
     <string name="setting_a11y_high_contrast_desc">Teljes erejű szöveg tiszta fekete vagy fehér háttéren, megtartva a világos vagy sötét választást. Ugyanaz, mint a nagy kontrasztú témák a Megjelenésben.</string>
     <string name="setting_a11y_readable_font">Könnyebben olvasható betűtípus</string>
     <string name="setting_a11y_readable_font_desc">Atkinson Hyperlegible az alkalmazáshoz és a csevegéshez, hogy az I, l és 1 eltérjen. Kikapcsolva visszaállnak az alapértelmezett betűtípusok.</string>
+    <string name="setting_a11y_bold_text">Félkövér csevegőszöveg</string>
+    <string name="setting_full_strength_text">Ne halványítsa a szöveget</string>
+    <string name="setting_full_strength_text_desc">A leírások, időbélyegek és küldés alatt álló üzenetek a fő szövegszínnel jelennek meg halványabb helyett, bármely témában.</string>
+    <string name="setting_thick_focus">Vastagabb fókuszkeret</string>
+    <string name="setting_thick_focus_desc">Billentyűzettel vagy kapcsolóval az aktuális vezérlő vastagabb keretet kap kontrasztos belső gyűrűvel, hogy könnyebb legyen követni.</string>
     <string name="section_accessibility">Akadálymentesítés</string>
     <string name="settings_cat_accessibility_desc">Képernyőolvasó beszéd az új üzenetekhez</string>
     <string name="setting_read_own_messages_aloud">Saját üzenetek és műveletek felolvasása is</string>

@@ -123,6 +123,11 @@
     <string name="setting_a11y_high_contrast_desc">نص بكامل قوته على أسود أو أبيض خالص، مع إبقاء اختيارك الفاتح أو الداكن. مثل سمات التباين العالي في المظهر.</string>
     <string name="setting_a11y_readable_font">خط أسهل قراءة</string>
     <string name="setting_a11y_readable_font_desc">Atkinson Hyperlegible للتطبيق والدردشة، مرسوم لتبدو أحرف مثل I وl و1 مختلفة. الإيقاف يعيد الخطوط الافتراضية.</string>
+    <string name="setting_a11y_bold_text">نص دردشة عريض</string>
+    <string name="setting_full_strength_text">عدم تعتيم النص</string>
+    <string name="setting_full_strength_text_desc">تظهر الأوصاف والطوابع الزمنية والرسائل قيد الإرسال بلون النص الرئيسي بدل لون أبهت، مهما كانت السمة.</string>
+    <string name="setting_thick_focus">إطار تركيز أسمك</string>
+    <string name="setting_thick_focus_desc">مع لوحة المفاتيح أو المفتاح، يحصل عنصر التحكم الحالي على إطار أسمك مع حلقة داخلية متباينة، ليسهل تتبعه.</string>
     <string name="section_accessibility">إمكانية الوصول</string>
     <string name="settings_cat_accessibility_desc">نطق قارئ الشاشة للرسائل الجديدة</string>
     <string name="setting_read_own_messages_aloud">قراءة رسائلك وأفعالك أيضًا</string>

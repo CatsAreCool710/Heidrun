@@ -123,6 +123,11 @@
     <string name="setting_a11y_high_contrast_desc">Текст повної яскравості на чисто чорному чи білому тлі, зі збереженням світлої чи темної теми. Те саме, що теми високої контрастності в «Вигляді».</string>
     <string name="setting_a11y_readable_font">Легший для читання шрифт</string>
     <string name="setting_a11y_readable_font_desc">Atkinson Hyperlegible для застосунку й чату: літери як I, l і 1 відрізняються. Вимкнення повертає типові шрифти.</string>
+    <string name="setting_a11y_bold_text">Жирний текст чату</string>
+    <string name="setting_full_strength_text">Не приглушувати текст</string>
+    <string name="setting_full_strength_text_desc">Описи, позначки часу й повідомлення, що надсилаються, показуються основним кольором тексту, а не блідим, у будь-якій темі.</string>
+    <string name="setting_thick_focus">Товстіша рамка фокуса</string>
+    <string name="setting_thick_focus_desc">З клавіатурою чи перемикачем поточний елемент має товстішу рамку з контрастним внутрішнім кільцем, щоб за ним було легше стежити.</string>
     <string name="section_accessibility">Спеціальні можливості</string>
     <string name="settings_cat_accessibility_desc">Озвучення нових повідомлень програмою зчитування з екрана</string>
     <string name="setting_read_own_messages_aloud">Також читати власні повідомлення та дії</string>

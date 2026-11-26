@@ -123,6 +123,11 @@
     <string name="setting_a11y_high_contrast_desc">Texte pleine intensité sur noir ou blanc pur, en gardant votre choix clair ou sombre. Comme les thèmes à contraste élevé dans Apparence.</string>
     <string name="setting_a11y_readable_font">Police plus lisible</string>
     <string name="setting_a11y_readable_font_desc">Atkinson Hyperlegible pour l\'appli et la discussion, dessinée pour que I, l et 1 se distinguent. Désactivé rétablit les polices par défaut.</string>
+    <string name="setting_a11y_bold_text">Texte de discussion en gras</string>
+    <string name="setting_full_strength_text">Ne pas estomper le texte</string>
+    <string name="setting_full_strength_text_desc">Descriptions, horodatages et messages en cours d\'envoi s\'affichent dans la couleur principale du texte plutôt qu\'une plus pâle, quel que soit le thème.</string>
+    <string name="setting_thick_focus">Contour de focus plus épais</string>
+    <string name="setting_thick_focus_desc">Au clavier ou au contacteur, la commande active a un contour plus épais avec un anneau intérieur contrasté, plus facile à suivre.</string>
     <string name="section_accessibility">Accessibilité</string>
     <string name="settings_cat_accessibility_desc">Synthèse vocale du lecteur d\'écran pour les nouveaux messages</string>
     <string name="setting_read_own_messages_aloud">Lire aussi vos propres messages et actions</string>

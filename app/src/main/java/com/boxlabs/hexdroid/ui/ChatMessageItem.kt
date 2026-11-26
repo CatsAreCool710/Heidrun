@@ -330,7 +330,7 @@ internal fun SingleMessageItem(
             // Chat line spacing. MOTD lines opt out: the server banner is a character
             // grid, and spacing its rows apart shears the art.
             .padding(top = if (m.isMotd) 0.dp else itemGap)
-            .alpha(if (m.pending || m.failed) 0.5f else 1f)
+            .alpha(if ((m.pending || m.failed) && !LocalFullStrengthText.current) 0.5f else 1f)
     ) {
         if (m.failed) {
             // Read as the message's state instead, so it isn't a stop of its own.
@@ -899,6 +899,9 @@ private const val COLLAPSE_LINES = 8
 
 /** A message's place in the chat list, counted from the oldest (0), and the list's size. */
 internal data class ListPosition(val row: Int, val count: Int)
+
+/** Don't dim text is on: unsent messages aren't faded (their state is said in words too). */
+internal val LocalFullStrengthText = androidx.compose.runtime.staticCompositionLocalOf { false }
 
 /** How a message is read when focused: the speech settings' wording, as read-aloud uses. */
 internal val LocalMessageSpeech = androidx.compose.runtime.compositionLocalOf<((UiMessage) -> String)?> { null }

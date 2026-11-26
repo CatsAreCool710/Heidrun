@@ -123,6 +123,11 @@
     <string name="setting_a11y_high_contrast_desc">Текст полной яркости на чисто чёрном или белом фоне, с сохранением светлой или тёмной темы. То же, что темы высокой контрастности во «Внешнем виде».</string>
     <string name="setting_a11y_readable_font">Более читаемый шрифт</string>
     <string name="setting_a11y_readable_font_desc">Atkinson Hyperlegible для приложения и чата: буквы вроде I, l и 1 различаются. Выключение возвращает стандартные шрифты.</string>
+    <string name="setting_a11y_bold_text">Жирный текст чата</string>
+    <string name="setting_full_strength_text">Не приглушать текст</string>
+    <string name="setting_full_strength_text_desc">Описания, отметки времени и отправляемые сообщения отображаются основным цветом текста, а не бледным, в любой теме.</string>
+    <string name="setting_thick_focus">Толстая рамка фокуса</string>
+    <string name="setting_thick_focus_desc">При работе с клавиатурой или переключателем текущий элемент получает толстую рамку с контрастным внутренним кольцом, чтобы за ним было легче следить.</string>
     <string name="section_accessibility">Специальные возможности</string>
     <string name="settings_cat_accessibility_desc">Озвучивание новых сообщений программой чтения с экрана</string>
     <string name="setting_read_own_messages_aloud">Также читать свои сообщения и действия</string>

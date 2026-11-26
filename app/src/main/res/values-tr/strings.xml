@@ -123,6 +123,11 @@
     <string name="setting_a11y_high_contrast_desc">Açık ya da koyu seçiminizi koruyarak saf siyah veya beyaz üzerinde tam güçte metin. Görünüm\'deki yüksek karşıtlık temalarıyla aynı.</string>
     <string name="setting_a11y_readable_font">Daha kolay okunan yazı tipi</string>
     <string name="setting_a11y_readable_font_desc">Uygulama ve sohbet için Atkinson Hyperlegible; I, l ve 1 gibi harfler farklı görünür. Kapatınca varsayılan yazı tiplerine döner.</string>
+    <string name="setting_a11y_bold_text">Kalın sohbet metni</string>
+    <string name="setting_full_strength_text">Metni soluklaştırma</string>
+    <string name="setting_full_strength_text_desc">Açıklamalar, zaman damgaları ve gönderilmekte olan mesajlar, tema ne olursa olsun daha soluk yerine ana metin renginde görünür.</string>
+    <string name="setting_thick_focus">Daha kalın odak çerçevesi</string>
+    <string name="setting_thick_focus_desc">Klavye veya anahtarla, üzerinde bulunduğunuz denetim kontrastlı bir iç halkayla daha kalın bir çerçeve alır, takip etmesi kolaylaşır.</string>
     <string name="section_accessibility">Erişilebilirlik</string>
     <string name="settings_cat_accessibility_desc">Yeni mesajlar için ekran okuyucu konuşması</string>
     <string name="setting_read_own_messages_aloud">Kendi mesajlarını ve eylemlerini de oku</string>

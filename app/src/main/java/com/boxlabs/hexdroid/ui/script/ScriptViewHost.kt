@@ -34,6 +34,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -46,8 +47,10 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -114,8 +117,12 @@ fun ScriptViewHost(
         // The screen's name for the screen reader: the script's first heading, if it has one.
         val fallbackTitle = stringResource(R.string.script_screen_title)
         val title = remember(view) { firstHeading(view) } ?: fallbackTitle
+        // The background is always dark, so the colours are too: on the light theme, script text
+        // left at its default colour would otherwise be dark on dark.
+        MaterialTheme(colorScheme = darkColorScheme(), typography = MaterialTheme.typography, shapes = MaterialTheme.shapes) {
         Surface(Modifier.fillMaxSize().semantics { paneTitle = title }, color = Color(0xFF0B0B14)) {
-            BoxWithConstraints(Modifier.fillMaxSize()) {
+            // Close first for the screen reader, though it's drawn over the content.
+            BoxWithConstraints(Modifier.fillMaxSize().semantics { isTraversalGroup = true }) {
                 val viewportH = maxHeight
                 Box(
                     Modifier
@@ -147,6 +154,7 @@ fun ScriptViewHost(
                         shape = RoundedCornerShape(14.dp),
                         color = Color(0x33FFFFFF),
                         modifier = Modifier
+                            .semantics { traversalIndex = -1f }
                             .padding(6.dp)
                             .defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)
                             .tvInitialFocus()
@@ -167,6 +175,7 @@ fun ScriptViewHost(
                     }
                 }
             }
+        }
         }
     }
 }

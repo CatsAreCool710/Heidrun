@@ -499,6 +499,9 @@ class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
             // rather than receiving a fixed replay window every connect. Not asked for when
             // it's off, so ZNC replays its buffers its own way.
             if (config.zncPlayback != ZncPlayback.OFF) req += "znc.in/playback"
+            // What you send from your other clients, private messages included, so a
+            // conversation reads the same on every device.
+            req += "znc.in/self-message"
             // soju/pounce: multi-upstream network context (lets us show per-upstream trees).
             req += "soju.im/bouncer-networks"
             req += "soju.im/bouncer-networks-notify"

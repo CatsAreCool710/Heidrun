@@ -22,6 +22,7 @@ package com.boxlabs.hexdroid
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /** ZNC's playback module: what's played, from when, and when it isn't used. */
@@ -80,7 +81,18 @@ class IrcClientZncTest {
         assertFalse(h.server.pending().any { it.contains("*playback") })
     }
 
+    @Test
+    fun yourMessagesFromOtherClientsGoToTheirConversation() {
+        val h = znc()
+        assertTrue(h.client.hasCap("znc.in/self-message"))
+        h.server.send(":me!u@h PRIVMSG bob :sent from my laptop")
+        val msg = h.await<IrcEvent.ChatMessage> { it.text == "sent from my laptop" }
+        assertEquals("me", msg.from)
+        assertEquals("bob", msg.target)
+        assertTrue(msg.isPrivate)
+    }
+
     companion object {
-        const val ZNC_CAPS = "echo-message batch message-tags server-time znc.in/playback"
+        const val ZNC_CAPS = "echo-message batch message-tags server-time znc.in/playback znc.in/self-message"
     }
 }

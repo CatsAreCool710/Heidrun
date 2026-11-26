@@ -64,13 +64,59 @@ internal class AppSounds(context: Context) {
                 .build()
         )
         .build()
+    private val appContext = context.applicationContext
     private val loaded = ConcurrentHashMap.newKeySet<Int>()
     private val ids: Map<AppSound, Int>
     private val lastPlayed = ConcurrentHashMap<AppSound, Long>()
+    /** Sounds the user chose instead, loaded from their URIs. */
+    private val custom = ConcurrentHashMap<AppSound, Int>()
+    private var appliedCustom: Map<String, String> = emptyMap()
+    /** A preview asked for before its sound had loaded, played when it does. */
+    @Volatile private var pendingPreview: Pair<Int, Float>? = null
 
     init {
-        pool.setOnLoadCompleteListener { _, id, status -> if (status == 0) loaded.add(id) }
-        ids = AppSound.entries.associateWith { pool.load(context.applicationContext, it.res, 1) }
+        pool.setOnLoadCompleteListener { p, id, status ->
+            if (status != 0) return@setOnLoadCompleteListener
+            loaded.add(id)
+            pendingPreview?.takeIf { it.first == id }?.let { (_, v) ->
+                pendingPreview = null
+                p.play(id, v, v, 1, 0, 1f)
+            }
+        }
+        ids = AppSound.entries.associateWith { pool.load(appContext, it.res, 1) }
+    }
+
+    /**
+     * Loads the user's chosen sounds, from [chosen] by [AppSound.toggle], in place of Heydrun's.
+     * A sound that can't be opened, such as a file since deleted, falls back to Heydrun's.
+     */
+    @Synchronized
+    fun applyCustom(chosen: Map<String, String>) {
+        if (chosen == appliedCustom) return
+        appliedCustom = chosen
+        custom.values.toSet().forEach { runCatching { pool.unload(it) }; loaded.remove(it) }
+        custom.clear()
+        val byUri = HashMap<String, Int>()
+        for (sound in AppSound.entries) {
+            val uri = chosen[sound.toggle] ?: continue
+            val id = byUri[uri] ?: runCatching {
+                appContext.contentResolver.openAssetFileDescriptor(android.net.Uri.parse(uri), "r")?.use { afd ->
+                    pool.load(afd, 1)
+                }
+            }.getOrNull()?.takeIf { it > 0 } ?: continue
+            byUri[uri] = id
+            custom[sound] = id
+        }
+    }
+
+    private fun idFor(sound: AppSound): Int? = custom[sound] ?: ids[sound]
+
+    /** Plays [sound] now, for a preview in Settings, waiting for it to load if need be. */
+    fun preview(sound: AppSound, volume: Float) {
+        val id = idFor(sound) ?: return
+        val v = volume.coerceIn(0f, 1f)
+        if (id in loaded) runCatching { pool.play(id, v, v, 1, 0, 1f) }
+        else pendingPreview = id to v
     }
 
     /**
@@ -78,7 +124,7 @@ internal class AppSounds(context: Context) {
      * plays at most every 250 ms, so a busy channel or a netsplit doesn't become a din.
      */
     fun play(sound: AppSound, volume: Float) {
-        val id = ids[sound] ?: return
+        val id = idFor(sound) ?: return
         if (id !in loaded) return
         val now = System.currentTimeMillis()
         val prev = lastPlayed[sound]

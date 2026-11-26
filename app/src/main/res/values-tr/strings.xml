@@ -182,6 +182,16 @@
     <string name="setting_sound_connection">Bağlanma ve bağlantı kesilmesi</string>
     <string name="setting_sound_sent">Gönderdiğiniz mesajlar</string>
     <string name="setting_sound_volume">Ses düzeyi</string>
+    <string name="setting_notif_categories">Bildirim kategorileri</string>
+    <string name="setting_notif_categories_desc">Android ayarlarında her bildirim türünün sesini, titreşimini ve önemini ayarlayın ya da bazılarını kapatın.</string>
+    <string name="sound_play">Çal</string>
+    <string name="sound_play_cd">%1$s sesini çal</string>
+    <string name="sound_change">Değiştir</string>
+    <string name="sound_change_cd">%1$s sesini değiştir</string>
+    <string name="sound_android">Android sesleri</string>
+    <string name="sound_file">Ses dosyası</string>
+    <string name="sound_reset">Heydrun sesi</string>
+    <string name="sound_custom">Kendi sesiniz kullanılıyor</string>
     <string name="setting_enable_logging">Günlüğü etkinleştir</string>
     <string name="setting_log_server">Sunucu tamponunu kaydet</string>
     <string name="setting_log_folder">Günlük klasörü</string>

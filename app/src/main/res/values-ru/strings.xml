@@ -182,6 +182,16 @@
     <string name="setting_sound_connection">Подключение и отключение</string>
     <string name="setting_sound_sent">Отправленные сообщения</string>
     <string name="setting_sound_volume">Громкость звуков</string>
+    <string name="setting_notif_categories">Категории уведомлений</string>
+    <string name="setting_notif_categories_desc">Задайте звук, вибрацию и важность каждого типа уведомлений или отключите некоторые в настройках Android.</string>
+    <string name="sound_play">Прослушать</string>
+    <string name="sound_play_cd">Прослушать звук «%1$s»</string>
+    <string name="sound_change">Изменить</string>
+    <string name="sound_change_cd">Изменить звук «%1$s»</string>
+    <string name="sound_android">Звуки Android</string>
+    <string name="sound_file">Аудиофайл</string>
+    <string name="sound_reset">Звук Heydrun</string>
+    <string name="sound_custom">Используется свой звук</string>
     <string name="setting_enable_logging">Включить журналирование</string>
     <string name="setting_log_server">Журналировать буфер сервера</string>
     <string name="setting_log_folder">Папка журналов</string>

@@ -182,6 +182,16 @@
     <string name="setting_sound_connection">Verbinden en verbreken</string>
     <string name="setting_sound_sent">Berichten die je verstuurt</string>
     <string name="setting_sound_volume">Geluidsvolume</string>
+    <string name="setting_notif_categories">Meldingscategorieën</string>
+    <string name="setting_notif_categories_desc">Stel in de Android-instellingen per soort melding het geluid, de trilling en het belang in, of zet er enkele uit.</string>
+    <string name="sound_play">Afspelen</string>
+    <string name="sound_play_cd">Geluid voor %1$s afspelen</string>
+    <string name="sound_change">Wijzigen</string>
+    <string name="sound_change_cd">Geluid voor %1$s wijzigen</string>
+    <string name="sound_android">Android-geluiden</string>
+    <string name="sound_file">Audiobestand</string>
+    <string name="sound_reset">Heydrun-geluid</string>
+    <string name="sound_custom">Eigen geluid</string>
     <string name="setting_enable_logging">Logboek inschakelen</string>
     <string name="setting_log_server">Serverbuffer loggen</string>
     <string name="setting_log_folder">Logmap</string>

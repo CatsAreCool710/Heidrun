@@ -417,6 +417,9 @@ class SettingsRepository(private val ctx: Context) {
                 appSoundsOff = o.optJSONArray("appSoundsOff")?.let { a ->
                     (0 until a.length()).mapNotNull { a.optString(it).takeIf { s -> s.isNotBlank() } }.toSet()
                 } ?: emptySet(),
+                appSoundCustom = o.optJSONObject("appSoundCustom")?.let { m ->
+                    m.keys().asSequence().mapNotNull { k -> m.optString(k).takeIf { it.isNotBlank() }?.let { k to it } }.toMap()
+                } ?: emptyMap(),
                 appSoundVolume = o.optDouble("appSoundVolume", 0.7).toFloat().coerceIn(0f, 1f),
 
                 loggingEnabled = o.optBoolean("loggingEnabled", false),
@@ -565,6 +568,7 @@ class SettingsRepository(private val ctx: Context) {
         o.put("vibrateIntensity", s.vibrateIntensity.name)
         o.put("appSoundsEnabled", s.appSoundsEnabled)
         o.put("appSoundsOff", JSONArray(s.appSoundsOff.sorted()))
+        o.put("appSoundCustom", JSONObject(s.appSoundCustom))
         o.put("appSoundVolume", s.appSoundVolume.toDouble())
 
         o.put("loggingEnabled", s.loggingEnabled)

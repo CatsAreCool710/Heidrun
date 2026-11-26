@@ -54,6 +54,7 @@ import androidx.compose.ui.unit.Density
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import com.boxlabs.hexdroid.AppScreen
+import com.boxlabs.hexdroid.previewAppSound
 import com.boxlabs.hexdroid.ui.script.ScriptsScreen
 import com.boxlabs.hexdroid.ui.script.ScriptViewHost
 import com.boxlabs.hexdroid.IrcViewModel
@@ -454,6 +455,7 @@ fun AppRoot(
                     onClearBackupMessage = vm::clearBackupMessage,
                     onWebPushToggled = vm::applyWebPushSetting,
                     onSelectPushDistributor = vm::selectPushDistributor,
+                    onPreviewSound = { vm.previewAppSound(it) },
                 )
 
                 AppScreen.SCRIPTS -> {

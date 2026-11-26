@@ -182,6 +182,16 @@
     <string name="setting_sound_connection">Verbinden und Trennen</string>
     <string name="setting_sound_sent">Gesendete Nachrichten</string>
     <string name="setting_sound_volume">Lautstärke der Töne</string>
+    <string name="setting_notif_categories">Benachrichtigungskategorien</string>
+    <string name="setting_notif_categories_desc">Lege in den Android-Einstellungen Ton, Vibration und Wichtigkeit jeder Benachrichtigungsart fest oder schalte einige aus.</string>
+    <string name="sound_play">Abspielen</string>
+    <string name="sound_play_cd">Ton für %1$s abspielen</string>
+    <string name="sound_change">Ändern</string>
+    <string name="sound_change_cd">Ton für %1$s ändern</string>
+    <string name="sound_android">Android-Töne</string>
+    <string name="sound_file">Audiodatei</string>
+    <string name="sound_reset">Heydrun-Ton</string>
+    <string name="sound_custom">Eigener Ton</string>
     <string name="setting_enable_logging">Protokollierung aktivieren</string>
     <string name="setting_log_server">Serverpuffer protokollieren</string>
     <string name="setting_log_folder">Protokollordner</string>

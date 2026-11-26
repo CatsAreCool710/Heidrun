@@ -32,7 +32,15 @@ internal fun IrcViewModel.playAppSound(sound: AppSound) {
     if (!s.appSoundsEnabled || !AppVisibility.isForeground) return
     if (sound.toggle in s.appSoundsOff) return
     if (System.currentTimeMillis() < ownSoundQuietUntilMs && sound == AppSound.OWN_MESSAGE) return
+    appSounds.applyCustom(s.appSoundCustom)
     appSounds.play(sound, s.appSoundVolume)
+}
+
+/** Plays [sound] as it's set now, for Settings' Play button, whatever the switches say. */
+fun IrcViewModel.previewAppSound(sound: AppSound) {
+    val s = _state.value.settings
+    appSounds.applyCustom(s.appSoundCustom)
+    appSounds.preview(sound, s.appSoundVolume)
 }
 
 /** Whether [bufferKey] is the conversation on screen, with the app in the foreground. */

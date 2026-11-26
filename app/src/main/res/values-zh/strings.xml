@@ -182,6 +182,16 @@
     <string name="setting_sound_connection">连接与断开</string>
     <string name="setting_sound_sent">你发送的消息</string>
     <string name="setting_sound_volume">声音音量</string>
+    <string name="setting_notif_categories">通知类别</string>
+    <string name="setting_notif_categories_desc">在 Android 设置中设定每种通知的声音、振动和重要性，或关闭部分通知。</string>
+    <string name="sound_play">播放</string>
+    <string name="sound_play_cd">播放“%1$s”声音</string>
+    <string name="sound_change">更改</string>
+    <string name="sound_change_cd">更改“%1$s”声音</string>
+    <string name="sound_android">Android 声音</string>
+    <string name="sound_file">音频文件</string>
+    <string name="sound_reset">Heydrun 的声音</string>
+    <string name="sound_custom">正在使用你自己的声音</string>
     <string name="setting_enable_logging">启用日志</string>
     <string name="setting_log_server">记录服务器缓冲区</string>
     <string name="setting_log_folder">日志文件夹</string>

@@ -182,6 +182,16 @@
     <string name="setting_sound_connection">Connexion et déconnexion</string>
     <string name="setting_sound_sent">Messages que vous envoyez</string>
     <string name="setting_sound_volume">Volume des sons</string>
+    <string name="setting_notif_categories">Catégories de notifications</string>
+    <string name="setting_notif_categories_desc">Réglez le son, la vibration et l\'importance de chaque type de notification, ou désactivez-en, dans les paramètres Android.</string>
+    <string name="sound_play">Écouter</string>
+    <string name="sound_play_cd">Écouter le son « %1$s »</string>
+    <string name="sound_change">Changer</string>
+    <string name="sound_change_cd">Changer le son « %1$s »</string>
+    <string name="sound_android">Sons Android</string>
+    <string name="sound_file">Fichier audio</string>
+    <string name="sound_reset">Son de Heydrun</string>
+    <string name="sound_custom">Votre propre son</string>
     <string name="setting_enable_logging">Activer la journalisation</string>
     <string name="setting_log_server">Journaliser le tampon serveur</string>
     <string name="setting_log_folder">Dossier de journaux</string>

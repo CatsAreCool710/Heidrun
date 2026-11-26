@@ -21,6 +21,7 @@
 package com.boxlabs.hexdroid.ui
 
 import android.content.Intent
+import android.media.RingtoneManager
 import android.net.Uri
 import android.os.Build
 import android.os.PowerManager
@@ -66,6 +67,7 @@ import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
+import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.FilterChip
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.material3.HorizontalDivider
@@ -373,6 +375,81 @@ private fun NickColourPickerDialog(
     )
 }
 
+/**
+ * One of the app's sounds: its switch, Play to hear it, and Change to pick an Android sound or
+ * an audio file instead, or go back to Heydrun's.
+ */
+@Composable
+private fun SoundRow(
+    snd: AppSound,
+    s: UiSettings,
+    onUpdate: (UiSettings.() -> UiSettings) -> Unit,
+    onPreview: (AppSound) -> Unit,
+) {
+    val ctx = LocalContext.current
+    val label = stringResource(snd.labelRes)
+    val chosen = s.appSoundCustom[snd.toggle]
+    fun setChosen(uri: String?) = onUpdate {
+        copy(appSoundCustom = if (uri == null) appSoundCustom - snd.toggle else appSoundCustom + (snd.toggle to uri))
+    }
+    val androidPicker = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->
+        val uri = r.data?.let { androidx.core.content.IntentCompat.getParcelableExtra(it, RingtoneManager.EXTRA_RINGTONE_PICKED_URI, Uri::class.java) }
+        if (r.resultCode == android.app.Activity.RESULT_OK && uri != null) setChosen(uri.toString())
+    }
+    val filePicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) {
+            // Kept, so the sound still plays after a restart.
+            runCatching { ctx.contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION) }
+            setChosen(uri.toString())
+        }
+    }
+    var menu by remember { mutableStateOf(false) }
+    val playLabel = stringResource(R.string.sound_play_cd, label)
+    val changeLabel = stringResource(R.string.sound_change_cd, label)
+    Column(Modifier.fillMaxWidth()) {
+        SettingToggle(label, snd.toggle !in s.appSoundsOff) {
+            onUpdate { copy(appSoundsOff = if (snd.toggle in appSoundsOff) appSoundsOff - snd.toggle else appSoundsOff + snd.toggle) }
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            OutlinedButton(
+                onClick = { onPreview(snd) },
+                modifier = Modifier.focusHighlight(RoundedCornerShape(50)).semantics { contentDescription = playLabel },
+            ) { Text(stringResource(R.string.sound_play)) }
+            Box {
+                OutlinedButton(
+                    onClick = { menu = true },
+                    modifier = Modifier.focusHighlight(RoundedCornerShape(50)).semantics { contentDescription = changeLabel },
+                ) { Text(stringResource(R.string.sound_change)) }
+                DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                    DropdownMenuItem(text = { Text(stringResource(R.string.sound_android)) }, onClick = {
+                        menu = false
+                        androidPicker.launch(Intent(RingtoneManager.ACTION_RINGTONE_PICKER).apply {
+                            putExtra(RingtoneManager.EXTRA_RINGTONE_TYPE, RingtoneManager.TYPE_NOTIFICATION)
+                            putExtra(RingtoneManager.EXTRA_RINGTONE_SHOW_SILENT, false)
+                            putExtra(RingtoneManager.EXTRA_RINGTONE_SHOW_DEFAULT, false)
+                            putExtra(RingtoneManager.EXTRA_RINGTONE_TITLE, label)
+                            chosen?.let { putExtra(RingtoneManager.EXTRA_RINGTONE_EXISTING_URI, Uri.parse(it)) }
+                        })
+                    })
+                    DropdownMenuItem(text = { Text(stringResource(R.string.sound_file)) }, onClick = {
+                        menu = false
+                        filePicker.launch(arrayOf("audio/*"))
+                    })
+                    if (chosen != null) {
+                        DropdownMenuItem(text = { Text(stringResource(R.string.sound_reset)) }, onClick = {
+                            menu = false
+                            setChosen(null)
+                        })
+                    }
+                }
+            }
+            if (chosen != null) {
+                Text(stringResource(R.string.sound_custom), style = MaterialTheme.typography.bodySmall)
+            }
+        }
+    }
+}
+
 /** A colour as #RRGGBB, which is how the picker and its swatches say it. */
 internal fun colourHex(c: Color): String = "#%06X".format(c.toArgb() and 0xFFFFFF)
 
@@ -541,6 +618,8 @@ fun SettingsScreen(
      * Pick [distributor] as the UnifiedPush target and subscribe with the server's VAPID key
      */
     onSelectPushDistributor: (distributor: String) -> Unit = {},
+    /** Plays one of the app's sounds, for its Play button. */
+    onPreviewSound: (AppSound) -> Unit = {},
 ) {
     val s = state.settings
     val ctx = LocalContext.current
@@ -1791,6 +1870,23 @@ fun SettingsScreen(
                 }
             }
 
+            // Android's own settings for each notification category: sound, vibration, importance.
+            item(key = "notif_categories") {
+                Column(Modifier.fillMaxWidth()) {
+                    OutlinedButton(
+                        onClick = {
+                            com.boxlabs.hexdroid.NotificationHelper(ctx).ensureChannels()
+                            ctx.startActivityOrToast(
+                                Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                                    .putExtra(Settings.EXTRA_APP_PACKAGE, ctx.packageName)
+                                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                            )
+                        },
+                        modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
+                    ) { Text(stringResource(R.string.setting_notif_categories)) }
+                    Text(stringResource(R.string.setting_notif_categories_desc), style = MaterialTheme.typography.bodySmall)
+                }
+            }
             item(key = "app_sounds") {
                 Column(Modifier.fillMaxWidth()) {
                     SettingToggle(stringResource(R.string.setting_app_sounds), s.appSoundsEnabled) {
@@ -1800,15 +1896,10 @@ fun SettingsScreen(
                 }
             }
             if (s.appSoundsEnabled) {
-                // A switch per kind of sound. Keys are the setting names, which are unique.
+                // A switch per kind of sound, each with Play and Change. Keys are the setting
+                // names, which are unique.
                 for (snd in AppSound.toggles) {
-                    item(key = "app_sound_" + snd.toggle) {
-                        SettingToggle(stringResource(snd.labelRes), snd.toggle !in s.appSoundsOff) {
-                            onUpdate {
-                                copy(appSoundsOff = if (snd.toggle in appSoundsOff) appSoundsOff - snd.toggle else appSoundsOff + snd.toggle)
-                            }
-                        }
-                    }
+                    item(key = "app_sound_" + snd.toggle) { SoundRow(snd, s, onUpdate, onPreviewSound) }
                 }
                 item(key = "app_sound_volume") {
                     val volumeLabel = stringResource(R.string.setting_sound_volume)

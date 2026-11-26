@@ -215,6 +215,8 @@ val SETTINGS_SEARCH_INDEX: List<SettingsSearchEntry> = listOf(
         keywords = "sound audio alert"),
     SettingsSearchEntry(R.string.setting_vibrate_highlight, SettingsCategory.NOTIFICATIONS,
         keywords = "vibrate haptic buzz"),
+    SettingsSearchEntry(R.string.setting_notif_categories, SettingsCategory.NOTIFICATIONS,
+        descRes = R.string.setting_notif_categories_desc, keywords = "notification channel category sound vibration importance android"),
     SettingsSearchEntry(R.string.setting_app_sounds, SettingsCategory.NOTIFICATIONS,
         descRes = R.string.setting_app_sounds_desc, keywords = "sound audio earcon beep tone in-app"),
     SettingsSearchEntry(R.string.vibration_intensity, SettingsCategory.NOTIFICATIONS,

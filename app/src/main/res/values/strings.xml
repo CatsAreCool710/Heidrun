@@ -182,6 +182,16 @@
     <string name="setting_sound_connection">Connecting and disconnecting</string>
     <string name="setting_sound_sent">Messages you send</string>
     <string name="setting_sound_volume">Sound volume</string>
+    <string name="setting_notif_categories">Notification categories</string>
+    <string name="setting_notif_categories_desc">Set the sound, vibration and importance of each kind of notification, or turn some off, in Android\'s settings.</string>
+    <string name="sound_play">Play</string>
+    <string name="sound_play_cd">Play the %1$s sound</string>
+    <string name="sound_change">Change</string>
+    <string name="sound_change_cd">Change the %1$s sound</string>
+    <string name="sound_android">Android sounds</string>
+    <string name="sound_file">Audio file</string>
+    <string name="sound_reset">Heydrun\'s sound</string>
+    <string name="sound_custom">Using your own sound</string>
     <string name="setting_enable_logging">Enable logging</string>
     <string name="setting_log_server">Log server buffer</string>
     <string name="setting_log_folder">Log folder</string>

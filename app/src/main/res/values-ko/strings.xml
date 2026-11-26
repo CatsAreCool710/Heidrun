@@ -182,6 +182,16 @@
     <string name="setting_sound_connection">연결 및 연결 끊김</string>
     <string name="setting_sound_sent">보낸 메시지</string>
     <string name="setting_sound_volume">소리 볼륨</string>
+    <string name="setting_notif_categories">알림 카테고리</string>
+    <string name="setting_notif_categories_desc">Android 설정에서 알림 종류별 소리, 진동, 중요도를 정하거나 일부를 끌 수 있습니다.</string>
+    <string name="sound_play">재생</string>
+    <string name="sound_play_cd">%1$s 소리 재생</string>
+    <string name="sound_change">변경</string>
+    <string name="sound_change_cd">%1$s 소리 변경</string>
+    <string name="sound_android">Android 소리</string>
+    <string name="sound_file">오디오 파일</string>
+    <string name="sound_reset">Heydrun 소리</string>
+    <string name="sound_custom">직접 고른 소리 사용 중</string>
     <string name="setting_enable_logging">로그 활성화</string>
     <string name="setting_log_server">서버 버퍼 로그</string>
     <string name="setting_log_folder">로그 폴더</string>

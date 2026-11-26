@@ -182,6 +182,16 @@
     <string name="setting_sound_connection">接続と切断</string>
     <string name="setting_sound_sent">送信したメッセージ</string>
     <string name="setting_sound_volume">サウンドの音量</string>
+    <string name="setting_notif_categories">通知カテゴリ</string>
+    <string name="setting_notif_categories_desc">通知の種類ごとの音、バイブレーション、重要度を Android の設定で変更したり、オフにしたりできます。</string>
+    <string name="sound_play">再生</string>
+    <string name="sound_play_cd">「%1$s」のサウンドを再生</string>
+    <string name="sound_change">変更</string>
+    <string name="sound_change_cd">「%1$s」のサウンドを変更</string>
+    <string name="sound_android">Android のサウンド</string>
+    <string name="sound_file">音声ファイル</string>
+    <string name="sound_reset">Heydrun のサウンド</string>
+    <string name="sound_custom">独自のサウンドを使用中</string>
     <string name="setting_enable_logging">ログを有効化</string>
     <string name="setting_log_server">サーバーバッファをログ</string>
     <string name="setting_log_folder">ログフォルダ</string>

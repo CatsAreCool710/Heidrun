@@ -182,6 +182,16 @@
     <string name="setting_sound_connection">الاتصال وقطع الاتصال</string>
     <string name="setting_sound_sent">الرسائل التي ترسلها</string>
     <string name="setting_sound_volume">مستوى الصوت</string>
+    <string name="setting_notif_categories">فئات الإشعارات</string>
+    <string name="setting_notif_categories_desc">اضبط صوت كل نوع من الإشعارات واهتزازه وأهميته، أو أوقف بعضها، من إعدادات Android.</string>
+    <string name="sound_play">تشغيل</string>
+    <string name="sound_play_cd">تشغيل صوت %1$s</string>
+    <string name="sound_change">تغيير</string>
+    <string name="sound_change_cd">تغيير صوت %1$s</string>
+    <string name="sound_android">أصوات Android</string>
+    <string name="sound_file">ملف صوتي</string>
+    <string name="sound_reset">صوت Heydrun</string>
+    <string name="sound_custom">يستخدم صوتك الخاص</string>
     <string name="setting_enable_logging">تفعيل التسجيل</string>
     <string name="setting_log_server">تسجيل نافذة الخادم</string>
     <string name="setting_log_folder">مجلد السجلات</string>

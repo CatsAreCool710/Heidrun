@@ -182,6 +182,16 @@
     <string name="setting_sound_connection">Łączenie i rozłączanie</string>
     <string name="setting_sound_sent">Wysyłane wiadomości</string>
     <string name="setting_sound_volume">Głośność dźwięków</string>
+    <string name="setting_notif_categories">Kategorie powiadomień</string>
+    <string name="setting_notif_categories_desc">W ustawieniach Androida ustaw dźwięk, wibracje i ważność każdego rodzaju powiadomień albo wyłącz niektóre.</string>
+    <string name="sound_play">Odtwórz</string>
+    <string name="sound_play_cd">Odtwórz dźwięk: %1$s</string>
+    <string name="sound_change">Zmień</string>
+    <string name="sound_change_cd">Zmień dźwięk: %1$s</string>
+    <string name="sound_android">Dźwięki Androida</string>
+    <string name="sound_file">Plik audio</string>
+    <string name="sound_reset">Dźwięk Heydrun</string>
+    <string name="sound_custom">Używany własny dźwięk</string>
     <string name="setting_enable_logging">Włącz logowanie</string>
     <string name="setting_log_server">Loguj bufor serwera</string>
     <string name="setting_log_folder">Folder logów</string>

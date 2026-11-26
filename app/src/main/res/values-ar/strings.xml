@@ -1234,6 +1234,7 @@
     <string name="enc_paste_key">لصق مفتاح من مستخدم آخر</string>
     <string name="enc_key_placeholder">مفتاح 32 بايت بترميز base64</string>
     <string name="enc_reveal_passphrase">إظهار عبارة المرور</string>
+    <string name="show_secret">إظهار ما كُتب</string>
     <string name="enc_passphrase">عبارة المرور</string>
     <string name="enc_passphrase_desc">اكتب عبارة المرور نفسها التي سيستخدمها مُراسلك على FiSH.</string>
     <string name="enc_passphrase_placeholder">عبارة المرور (4-56 حرفاً)…</string>

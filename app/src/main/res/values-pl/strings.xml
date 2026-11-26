@@ -1234,6 +1234,7 @@
     <string name="enc_paste_key">Wklej klucz od innego użytkownika</string>
     <string name="enc_key_placeholder">32-bajtowy klucz zakodowany w base64</string>
     <string name="enc_reveal_passphrase">Pokaż hasło dostępu</string>
+    <string name="show_secret">Pokaż wpisany tekst</string>
     <string name="enc_passphrase">Hasło dostępu</string>
     <string name="enc_passphrase_desc">Wpisz to samo hasło dostępu, którego użyje twój kontakt FiSH.</string>
     <string name="enc_passphrase_placeholder">Hasło dostępu (4-56 znaków)…</string>

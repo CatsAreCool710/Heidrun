@@ -1234,6 +1234,7 @@
     <string name="enc_paste_key">다른 사용자의 키 붙여넣기</string>
     <string name="enc_key_placeholder">base64로 인코딩된 32바이트 키</string>
     <string name="enc_reveal_passphrase">암호문 표시</string>
+    <string name="show_secret">입력 내용 표시</string>
     <string name="enc_passphrase">암호문</string>
     <string name="enc_passphrase_desc">FiSH 상대가 사용할 암호문과 동일하게 입력하세요.</string>
     <string name="enc_passphrase_placeholder">암호문 (4-56자)…</string>

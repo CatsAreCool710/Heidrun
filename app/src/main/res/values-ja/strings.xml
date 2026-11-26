@@ -1234,6 +1234,7 @@
     <string name="enc_paste_key">他のユーザーの鍵を貼り付け</string>
     <string name="enc_key_placeholder">base64でエンコードした32バイトの鍵</string>
     <string name="enc_reveal_passphrase">パスフレーズを表示</string>
+    <string name="show_secret">入力内容を表示</string>
     <string name="enc_passphrase">パスフレーズ</string>
     <string name="enc_passphrase_desc">FiSH の相手が使うものと同じパスフレーズを入力してください。</string>
     <string name="enc_passphrase_placeholder">パスフレーズ (4〜56文字)…</string>

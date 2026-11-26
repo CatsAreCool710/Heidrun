@@ -1234,6 +1234,7 @@
     <string name="enc_paste_key">Вставити ключ від іншого користувача</string>
     <string name="enc_key_placeholder">32-байтовий ключ у base64</string>
     <string name="enc_reveal_passphrase">Показати парольну фразу</string>
+    <string name="show_secret">Показати введене</string>
     <string name="enc_passphrase">Парольна фраза</string>
     <string name="enc_passphrase_desc">Введіть ту саму парольну фразу, яку використає ваш контакт FiSH.</string>
     <string name="enc_passphrase_placeholder">Парольна фраза (4-56 символів)…</string>

@@ -1235,6 +1235,7 @@
     <string name="enc_paste_key">Paste a key from another user</string>
     <string name="enc_key_placeholder">Base64-enc 32-byte key</string>
     <string name="enc_reveal_passphrase">Reveal passphrase</string>
+    <string name="show_secret">Show what\'s typed</string>
     <string name="enc_passphrase">Passphrase</string>
     <string name="enc_passphrase_desc">Type the same passphrase your FiSH contact will use.</string>
     <string name="enc_passphrase_placeholder">Passphrase (4-56 chars)…</string>

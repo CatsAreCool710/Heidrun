@@ -1234,6 +1234,7 @@
     <string name="enc_paste_key">Colar uma chave de outro utilizador</string>
     <string name="enc_key_placeholder">Chave de 32 bytes codificada em base64</string>
     <string name="enc_reveal_passphrase">Mostrar a frase-passe</string>
+    <string name="show_secret">Mostrar o que foi digitado</string>
     <string name="enc_passphrase">Frase-passe</string>
     <string name="enc_passphrase_desc">Escreva a mesma frase-passe que o seu contacto do FiSH vai usar.</string>
     <string name="enc_passphrase_placeholder">Frase-passe (4-56 caracteres)…</string>

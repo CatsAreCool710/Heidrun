@@ -73,6 +73,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.boxlabs.hexdroid.IrcViewModel
@@ -607,8 +608,12 @@ private fun OtrControls(
             else stringResource(R.string.enc_otr_asks_secret, target),
             style = MaterialTheme.typography.bodyMedium,
         )
+        var showAnswer by remember { mutableStateOf(false) }
         OutlinedTextField(
             value = answer,
+            visualTransformation = secretTransformation(showAnswer),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+            trailingIcon = { SecretToggle(showAnswer) { showAnswer = it } },
             onValueChange = { answer = it },
             label = { Text(stringResource(R.string.enc_otr_answer)) },
             singleLine = true,
@@ -632,8 +637,12 @@ private fun OtrControls(
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
         )
+        var showAnswer by remember { mutableStateOf(false) }
         OutlinedTextField(
             value = answer,
+            visualTransformation = secretTransformation(showAnswer),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+            trailingIcon = { SecretToggle(showAnswer) { showAnswer = it } },
             onValueChange = { answer = it },
             label = { Text(stringResource(R.string.enc_otr_answer)) },
             singleLine = true,
@@ -774,14 +783,17 @@ private fun BlowfishControls(
          style = MaterialTheme.typography.bodySmall,
          color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
+    var showPassphrase by remember { mutableStateOf(false) }
     OutlinedTextField(
         value = passphrase,
+        visualTransformation = secretTransformation(showPassphrase),
+        trailingIcon = { SecretToggle(showPassphrase) { showPassphrase = it } },
         onValueChange = onPassphraseChange,
         label = { Text(stringResource(R.string.enc_passphrase_placeholder)) },
                       isError = importError != null,
                       singleLine = true,
                       modifier = Modifier.fillMaxWidth(),
-                      keyboardOptions = KeyboardOptions(autoCorrectEnabled = false),
+                      keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, autoCorrectEnabled = false),
     )
     if (importError != null) {
         Text(importError, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall,

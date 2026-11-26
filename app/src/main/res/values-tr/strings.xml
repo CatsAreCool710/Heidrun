@@ -1234,6 +1234,7 @@
     <string name="enc_paste_key">Başka bir kullanıcıdan anahtar yapıştır</string>
     <string name="enc_key_placeholder">Base64 kodlu 32 baytlık anahtar</string>
     <string name="enc_reveal_passphrase">Parola cümlesini göster</string>
+    <string name="show_secret">Yazılanı göster</string>
     <string name="enc_passphrase">Parola cümlesi</string>
     <string name="enc_passphrase_desc">FiSH kişinizin kullanacağı parola cümlesinin aynısını yazın.</string>
     <string name="enc_passphrase_placeholder">Parola cümlesi (4-56 karakter)…</string>

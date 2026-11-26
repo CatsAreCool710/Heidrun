@@ -1234,6 +1234,7 @@
     <string name="enc_paste_key">粘贴其他用户的密钥</string>
     <string name="enc_key_placeholder">base64 编码的 32 字节密钥</string>
     <string name="enc_reveal_passphrase">显示口令</string>
+    <string name="show_secret">显示输入内容</string>
     <string name="enc_passphrase">口令</string>
     <string name="enc_passphrase_desc">请输入与你的 FiSH 联系人相同的口令。</string>
     <string name="enc_passphrase_placeholder">口令（4-56 个字符）…</string>

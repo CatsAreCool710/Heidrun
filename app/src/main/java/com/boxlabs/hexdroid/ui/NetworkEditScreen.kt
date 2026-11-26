@@ -1109,13 +1109,16 @@ fun NetworkEditScreen(
                     }
                 }
 
+                var showServerPassword by remember { mutableStateOf(false) }
                 OutlinedTextField(
                     value = serverPassword,
+                    visualTransformation = secretTransformation(showServerPassword),
+                    trailingIcon = { SecretToggle(showServerPassword) { showServerPassword = it } },
                     onValueChange = { serverPassword = it },
                     label = { Text(stringResource(R.string.network_server_password_label)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done, autoCorrectEnabled = false),
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Done, autoCorrectEnabled = false),
                 )
             }
 
@@ -1185,13 +1188,16 @@ fun NetworkEditScreen(
                                 modifier = Modifier.fillMaxWidth(),
                                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next, autoCorrectEnabled = false)
                             )
+                            var showSaslPassword by remember { mutableStateOf(false) }
                             OutlinedTextField(
                                 value = saslPassword,
+                                visualTransformation = secretTransformation(showSaslPassword),
+                                trailingIcon = { SecretToggle(showSaslPassword) { showSaslPassword = it } },
                                 onValueChange = { saslPassword = it },
                                 label = { Text(stringResource(R.string.network_sasl_password_label)) },
                                 singleLine = true,
                                 modifier = Modifier.fillMaxWidth(),
-                                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done, autoCorrectEnabled = false)
+                                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Done, autoCorrectEnabled = false)
                             )
                         } else {
                             Text(
@@ -1605,13 +1611,16 @@ fun NetworkEditScreen(
                             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next, autoCorrectEnabled = false)
                         )
                         AnimatedVisibility(visible = proxyType == ProxyType.SOCKS5) {
+                            var showProxyPassword by remember { mutableStateOf(false) }
                             OutlinedTextField(
                                 value = proxyPassword,
+                                visualTransformation = secretTransformation(showProxyPassword),
+                                trailingIcon = { SecretToggle(showProxyPassword) { showProxyPassword = it } },
                                 onValueChange = { proxyPassword = it },
                                 label = { Text(stringResource(R.string.network_proxy_password_label)) },
                                 singleLine = true,
                                 modifier = Modifier.fillMaxWidth(),
-                                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done, autoCorrectEnabled = false)
+                                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Done, autoCorrectEnabled = false)
                             )
                         }
 

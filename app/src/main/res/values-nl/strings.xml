@@ -1234,6 +1234,7 @@
     <string name="enc_paste_key">Een sleutel van een andere gebruiker plakken</string>
     <string name="enc_key_placeholder">Base64-gecodeerde sleutel van 32 bytes</string>
     <string name="enc_reveal_passphrase">Wachtwoordzin tonen</string>
+    <string name="show_secret">Getypte tekst tonen</string>
     <string name="enc_passphrase">Wachtwoordzin</string>
     <string name="enc_passphrase_desc">Typ dezelfde wachtwoordzin die je FiSH-contact gebruikt.</string>
     <string name="enc_passphrase_placeholder">Wachtwoordzin (4-56 tekens)…</string>

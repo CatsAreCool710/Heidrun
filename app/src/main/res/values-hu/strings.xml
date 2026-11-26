@@ -1234,6 +1234,7 @@
     <string name="enc_paste_key">Kulcs beillesztése másik felhasználótól</string>
     <string name="enc_key_placeholder">Base64 kódolású 32 bájtos kulcs</string>
     <string name="enc_reveal_passphrase">Jelmondat megjelenítése</string>
+    <string name="show_secret">Beírt szöveg mutatása</string>
     <string name="enc_passphrase">Jelmondat</string>
     <string name="enc_passphrase_desc">Írd be ugyanazt a jelmondatot, amelyet a FiSH-ismerősöd használ.</string>
     <string name="enc_passphrase_placeholder">Jelmondat (4-56 karakter)…</string>

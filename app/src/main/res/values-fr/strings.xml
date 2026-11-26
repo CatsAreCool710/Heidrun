@@ -1234,6 +1234,7 @@
     <string name="enc_paste_key">Coller une clé venant d\'un autre utilisateur</string>
     <string name="enc_key_placeholder">Clé de 32 octets encodée en base64</string>
     <string name="enc_reveal_passphrase">Révéler la phrase secrète</string>
+    <string name="show_secret">Afficher la saisie</string>
     <string name="enc_passphrase">Phrase secrète</string>
     <string name="enc_passphrase_desc">Saisissez la même phrase secrète que celle qu\'utilisera votre contact FiSH.</string>
     <string name="enc_passphrase_placeholder">Phrase secrète (4 à 56 caractères)…</string>

@@ -840,6 +840,8 @@
     <string name="setting_lang_system">시스템</string>
     <string name="theme_matrix">Matrix</string>
     <string name="theme_terminal">터미널</string>
+    <string name="theme_high_contrast_dark">고대비 어둡게</string>
+    <string name="theme_high_contrast_light">고대비 밝게</string>
     <string name="section_media_previews">미디어 미리보기</string>
     <string name="setting_image_previews">이미지 및 동영상 미리보기 사용</string>
     <string name="setting_image_previews_desc">채팅에 게시된 이미지와 YouTube 링크의 미리보기를 허용합니다. Twitter/X 링크는 fxtwitter.com을 통해 확인됩니다 - 미리보기는 자동으로 표시되지 않습니다.</string>

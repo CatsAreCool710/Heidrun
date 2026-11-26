@@ -160,6 +160,77 @@ private val TerminalColorScheme = darkColorScheme(
 )
 
 /**
+ * High contrast, for low vision: pure black or white behind full-strength text (no grey
+ * secondary text), one strong accent, and outlines that show every control's edge. Each
+ * pairing is at least 7:1, WCAG's enhanced level.
+ */
+private val HighContrastDarkScheme = darkColorScheme(
+    primary             = Color(0xFFFFFF00),
+    onPrimary           = Color.Black,
+    primaryContainer    = Color(0xFFFFFF00),
+    onPrimaryContainer  = Color.Black,
+    secondary           = Color(0xFF00FFFF),
+    onSecondary         = Color.Black,
+    secondaryContainer  = Color(0xFF00FFFF),
+    onSecondaryContainer = Color.Black,
+    tertiary            = Color(0xFF00FFFF),
+    onTertiary          = Color.Black,
+    tertiaryContainer   = Color(0xFF00FFFF),
+    onTertiaryContainer = Color.Black,
+    background          = Color.Black,
+    onBackground        = Color.White,
+    surface             = Color.Black,
+    onSurface           = Color.White,
+    surfaceVariant      = Color.Black,
+    onSurfaceVariant    = Color.White,
+    surfaceContainerLowest  = Color.Black,
+    surfaceContainerLow     = Color.Black,
+    surfaceContainer        = Color.Black,
+    surfaceContainerHigh    = Color(0xFF121212),
+    surfaceContainerHighest = Color(0xFF1C1C1C),
+    outline             = Color.White,
+    outlineVariant      = Color.White,
+    error               = Color(0xFFFF8080),
+    onError             = Color.Black,
+    errorContainer      = Color(0xFFFF8080),
+    onErrorContainer    = Color.Black,
+    scrim               = Color(0xE6000000),
+)
+
+private val HighContrastLightScheme = lightColorScheme(
+    primary             = Color(0xFF0000A0),
+    onPrimary           = Color.White,
+    primaryContainer    = Color(0xFF0000A0),
+    onPrimaryContainer  = Color.White,
+    secondary           = Color(0xFF5B0080),
+    onSecondary         = Color.White,
+    secondaryContainer  = Color(0xFF5B0080),
+    onSecondaryContainer = Color.White,
+    tertiary            = Color(0xFF5B0080),
+    onTertiary          = Color.White,
+    tertiaryContainer   = Color(0xFF5B0080),
+    onTertiaryContainer = Color.White,
+    background          = Color.White,
+    onBackground        = Color.Black,
+    surface             = Color.White,
+    onSurface           = Color.Black,
+    surfaceVariant      = Color.White,
+    onSurfaceVariant    = Color.Black,
+    surfaceContainerLowest  = Color.White,
+    surfaceContainerLow     = Color.White,
+    surfaceContainer        = Color.White,
+    surfaceContainerHigh    = Color(0xFFF0F0F0),
+    surfaceContainerHighest = Color(0xFFE6E6E6),
+    outline             = Color.Black,
+    outlineVariant      = Color.Black,
+    error               = Color(0xFFA00000),
+    onError             = Color.White,
+    errorContainer      = Color(0xFFA00000),
+    onErrorContainer    = Color.White,
+    scrim               = Color(0xE6000000),
+)
+
+/**
  * Colours for the accent buttons in the message input bar.
  * Held here so a theme can carry its own.
  */
@@ -184,6 +255,18 @@ private val MatrixAccents = AccentColors(
     send = listOf(MatrixGreen, Color(0xFF39FF6A)),
     channelTools = listOf(MatrixGreenDim, MatrixGreenMuted),
     onAccent = MatrixBackground,
+)
+
+private val HighContrastDarkAccents = AccentColors(
+    send = listOf(Color(0xFFFFFF00), Color(0xFFFFFF00)),
+    channelTools = listOf(Color(0xFF00FFFF), Color(0xFF00FFFF)),
+    onAccent = Color.Black,
+)
+
+private val HighContrastLightAccents = AccentColors(
+    send = listOf(Color(0xFF0000A0), Color(0xFF0000A0)),
+    channelTools = listOf(Color(0xFF5B0080), Color(0xFF5B0080)),
+    onAccent = Color.White,
 )
 
 private val TerminalAccents = AccentColors(
@@ -251,8 +334,8 @@ fun HexDroidIRCTheme(
     val isMatrix = themeMode == ThemeMode.MATRIX
     val isTerminal = themeMode == ThemeMode.TERMINAL
     val resolvedDark = darkTheme ?: when (themeMode) {
-        ThemeMode.DARK, ThemeMode.MATRIX, ThemeMode.TERMINAL -> true
-        ThemeMode.LIGHT -> false
+        ThemeMode.DARK, ThemeMode.MATRIX, ThemeMode.TERMINAL, ThemeMode.HIGH_CONTRAST_DARK -> true
+        ThemeMode.LIGHT, ThemeMode.HIGH_CONTRAST_LIGHT -> false
         ThemeMode.SYSTEM -> isSystemInDarkTheme()
     }
 
@@ -264,8 +347,10 @@ fun HexDroidIRCTheme(
     }
     // Matrix and Terminal keep their own palettes. Dynamic colour needs Android 12; below it
     // the default palette is used.
-    val (colorScheme, seededAccents) = remember(isMatrix, isTerminal, resolvedDark, themeColor, seed) {
+    val (colorScheme, seededAccents) = remember(themeMode, resolvedDark, themeColor, seed) {
         when {
+            themeMode == ThemeMode.HIGH_CONTRAST_DARK -> HighContrastDarkScheme to HighContrastDarkAccents
+            themeMode == ThemeMode.HIGH_CONTRAST_LIGHT -> HighContrastLightScheme to HighContrastLightAccents
             isMatrix -> MatrixColorScheme to MatrixAccents
             isTerminal -> TerminalColorScheme to TerminalAccents
             themeColor == ThemeColor.DYNAMIC && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {

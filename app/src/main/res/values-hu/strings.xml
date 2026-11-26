@@ -840,6 +840,8 @@
     <string name="setting_lang_system">Rendszer</string>
     <string name="theme_matrix">Mátrix</string>
     <string name="theme_terminal">Terminal</string>
+    <string name="theme_high_contrast_dark">Nagy kontraszt, sötét</string>
+    <string name="theme_high_contrast_light">Nagy kontraszt, világos</string>
     <string name="section_media_previews">Média Előnézet</string>
     <string name="setting_image_previews">Kép &amp; videó előnézet bekapcsolása</string>
     <string name="setting_image_previews_desc">Csevegésben közzétett kép és YouTube link előnézet engedélyezése. A Twitter/X linkek feloldása fxtwitter.com-on keresztül történik - Az előnézet nem automatikus.</string>

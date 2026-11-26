@@ -211,8 +211,8 @@ fun AppRoot(
 
     val themeMode = state.settings.themeMode
     val darkTheme = when (themeMode) {
-        ThemeMode.DARK, ThemeMode.MATRIX, ThemeMode.TERMINAL -> true
-        ThemeMode.LIGHT -> false
+        ThemeMode.DARK, ThemeMode.MATRIX, ThemeMode.TERMINAL, ThemeMode.HIGH_CONTRAST_DARK -> true
+        ThemeMode.LIGHT, ThemeMode.HIGH_CONTRAST_LIGHT -> false
         ThemeMode.SYSTEM -> isSystemInDarkTheme()
     }
 
@@ -242,7 +242,7 @@ fun AppRoot(
     }
 
     val baseDensity = LocalDensity.current
-    val fontScale = state.settings.fontScale.coerceIn(0.60f, 1.50f)
+    val fontScale = state.settings.fontScale.coerceIn(0.60f, 2.00f)
     // Replacing the density drops Android 14's non-linear font scaling, so only when needed.
     val scaledDensity = if (fontScale == 1f) baseDensity
         else Density(density = baseDensity.density, fontScale = baseDensity.fontScale * fontScale)

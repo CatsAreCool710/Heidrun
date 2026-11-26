@@ -959,7 +959,8 @@ fun SettingsScreen(
                 ThemePicker(s.themeMode) { mode -> onUpdate { copy(themeMode = mode) } }
             }
 
-            if (s.themeMode != ThemeMode.MATRIX && s.themeMode != ThemeMode.TERMINAL) {
+            if (s.themeMode != ThemeMode.MATRIX && s.themeMode != ThemeMode.TERMINAL &&
+                s.themeMode != ThemeMode.HIGH_CONTRAST_DARK && s.themeMode != ThemeMode.HIGH_CONTRAST_LIGHT) {
                 item(key = "set_4") {
                     var showCustom by remember { mutableStateOf(false) }
                     if (showCustom) {
@@ -1043,7 +1044,7 @@ fun SettingsScreen(
 
             item(key = "set_10") {
                 val fontSteps = listOf(0.60f, 0.70f, 0.75f, 0.80f, 0.85f, 0.90f, 0.95f, 1.00f,
-                                       1.05f, 1.10f, 1.15f, 1.20f, 1.30f, 1.40f, 1.50f)
+                                       1.05f, 1.10f, 1.15f, 1.20f, 1.30f, 1.40f, 1.50f, 1.75f, 2.00f)
                 val currentIdx = fontSteps.indexOfMinBy { kotlin.math.abs(it - s.fontScale) }
                     .coerceIn(0, fontSteps.lastIndex)
                 Column {
@@ -2778,6 +2779,8 @@ private fun ThemePicker(current: ThemeMode, onPick: (ThemeMode) -> Unit) {
         ThemeMode.LIGHT -> stringResource(R.string.theme_light)
         ThemeMode.MATRIX -> stringResource(R.string.theme_matrix)
         ThemeMode.TERMINAL -> stringResource(R.string.theme_terminal)
+        ThemeMode.HIGH_CONTRAST_DARK -> stringResource(R.string.theme_high_contrast_dark)
+        ThemeMode.HIGH_CONTRAST_LIGHT -> stringResource(R.string.theme_high_contrast_light)
         ThemeMode.SYSTEM -> stringResource(R.string.theme_system_default)
     }
 
@@ -2802,6 +2805,8 @@ private fun ThemePicker(current: ThemeMode, onPick: (ThemeMode) -> Unit) {
             DropdownMenuItem(text = { Text(stringResource(R.string.theme_light)) }, onClick = { onPick(ThemeMode.LIGHT); expanded = false })
             DropdownMenuItem(text = { Text(stringResource(R.string.settings_matrix_theme)) }, onClick = { onPick(ThemeMode.MATRIX); expanded = false })
             DropdownMenuItem(text = { Text(stringResource(R.string.theme_terminal)) }, onClick = { onPick(ThemeMode.TERMINAL); expanded = false })
+            DropdownMenuItem(text = { Text(stringResource(R.string.theme_high_contrast_dark)) }, onClick = { onPick(ThemeMode.HIGH_CONTRAST_DARK); expanded = false })
+            DropdownMenuItem(text = { Text(stringResource(R.string.theme_high_contrast_light)) }, onClick = { onPick(ThemeMode.HIGH_CONTRAST_LIGHT); expanded = false })
             DropdownMenuItem(text = { Text(stringResource(R.string.settings_system_default)) }, onClick = { onPick(ThemeMode.SYSTEM); expanded = false })
         }
     }

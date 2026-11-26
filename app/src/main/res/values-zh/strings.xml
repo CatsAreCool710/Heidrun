@@ -840,6 +840,8 @@
     <string name="setting_lang_system">系统</string>
     <string name="theme_matrix">Matrix</string>
     <string name="theme_terminal">终端</string>
+    <string name="theme_high_contrast_dark">高对比度深色</string>
+    <string name="theme_high_contrast_light">高对比度浅色</string>
     <string name="section_media_previews">媒体预览</string>
     <string name="setting_image_previews">启用图片和视频预览</string>
     <string name="setting_image_previews_desc">允许预览聊天中发布的图片和 YouTube 链接。Twitter/X 链接通过 fxtwitter.com 解析 - 预览不会自动加载。</string>

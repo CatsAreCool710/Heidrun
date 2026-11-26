@@ -840,6 +840,8 @@
     <string name="setting_lang_system">Sistema</string>
     <string name="theme_matrix">Matrix</string>
     <string name="theme_terminal">Terminal</string>
+    <string name="theme_high_contrast_dark">Alto contraste oscuro</string>
+    <string name="theme_high_contrast_light">Alto contraste claro</string>
     <string name="section_media_previews">Vistas previas de medios</string>
     <string name="setting_image_previews">Activar vistas previas de imágenes y vídeos</string>
     <string name="setting_image_previews_desc">Permitir vistas previas de imágenes y enlaces de YouTube publicados en el chat. Los enlaces de Twitter/X se resuelven a través de fxtwitter.com - Las vistas previas no son automáticas.</string>

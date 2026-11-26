@@ -1465,7 +1465,7 @@ class SettingsRepository(private val ctx: Context) {
     }
 }
 
-enum class ThemeMode { SYSTEM, LIGHT, DARK, MATRIX, TERMINAL }
+enum class ThemeMode { SYSTEM, LIGHT, DARK, MATRIX, TERMINAL, HIGH_CONTRAST_DARK, HIGH_CONTRAST_LIGHT }
 
 data class AutoJoinChannel(val channel: String, val key: String? = null) {
     fun toLine(): String = if (key.isNullOrBlank()) channel else "$channel $key"

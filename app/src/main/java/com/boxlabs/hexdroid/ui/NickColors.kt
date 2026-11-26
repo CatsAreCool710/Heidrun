@@ -19,6 +19,8 @@
 package com.boxlabs.hexdroid.ui
 
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.toArgb
 
 /**
  * Nick colours. Every nick gets a stable hash-based colour ([colorForNick]) everywhere. The sidebar
@@ -98,11 +100,33 @@ object NickColors {
         val hueJitter = (positiveMod(mixHash(h xor 0x2f6a8b3c), 7) - 3) * 1.2f
         val satJitter = (positiveMod(mixHash(h xor 0x45678901), 7) - 3) * 0.012f
         val lumJitter = (positiveMod(mixHash(h xor 0x6b43a9b5), 5) - 2) * 0.012f
-        return Color.hsl(
+        return readable(Color.hsl(
             (hueSlots[hueIdx] + hueJitter + 360f) % 360f,
             (band.saturation + satJitter).coerceIn(0.30f, 0.98f),
             (band.lightness  + lumJitter).coerceIn(0.10f, 0.93f),
-        )
+        ), bgLum)
+    }
+
+    /**
+     * [c] stepped lighter (on a dark background) or darker (on a light one) until it has the
+     * 4.5:1 contrast text needs against a background of luminance [bgLum]. Most colours already
+     * have it and come back unchanged.
+     */
+    private fun readable(c: Color, bgLum: Float): Color {
+        fun ratio(x: Color): Float {
+            val l = x.luminance()
+            return (maxOf(l, bgLum) + 0.05f) / (minOf(l, bgLum) + 0.05f)
+        }
+        if (ratio(c) >= 4.5f) return c
+        val hsl = FloatArray(3)
+        androidx.core.graphics.ColorUtils.colorToHSL(c.toArgb(), hsl)
+        val step = if (bgLum < 0.5f) 0.02f else -0.02f
+        repeat(50) {
+            hsl[2] = (hsl[2] + step).coerceIn(0f, 1f)
+            val next = Color(androidx.core.graphics.ColorUtils.HSLToColor(hsl))
+            if (ratio(next) >= 4.5f) return next
+        }
+        return if (bgLum < 0.5f) Color.White else Color.Black
     }
 
     /**
@@ -135,11 +159,11 @@ object NickColors {
             val band      = bands[bandIdx]
             val satJitter = (positiveMod(mixHash(h xor 0x45678901), 7) - 3) * 0.012f
             val lumJitter = (positiveMod(mixHash(h xor 0x6b43a9b5), 5) - 2) * 0.012f
-            Color.hsl(
+            readable(Color.hsl(
                 hues[i],
                 (band.saturation + satJitter).coerceIn(0.30f, 0.98f),
                 (band.lightness  + lumJitter).coerceIn(0.10f, 0.93f),
-            )
+            ), bgLum)
         }
     }
 

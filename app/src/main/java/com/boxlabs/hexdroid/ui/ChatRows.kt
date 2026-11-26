@@ -288,7 +288,7 @@ internal fun UnreadSeparator() {
         Text(
             text = stringResource(R.string.chat_unread_divider),
             style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.primary.copy(alpha = 0.75f),
+            color = MaterialTheme.colorScheme.primary,
             fontWeight = FontWeight.SemiBold,
             letterSpacing = 0.8.sp
         )

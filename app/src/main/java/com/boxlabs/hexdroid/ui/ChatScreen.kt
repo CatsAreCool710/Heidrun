@@ -821,9 +821,9 @@ fun ChatScreen(
         val lum = c.luminance()
         val lighter = maxOf(lum, bgLum)
         val darker = minOf(lum, bgLum)
-        // WCAG-style contrast ratio; below ~2.5 the nick is hard to read on this theme.
+        // WCAG contrast ratio; below 4.5:1, the minimum for text, the hash colour is used.
         val contrast = (lighter + 0.05f) / (darker + 0.05f)
-        return if (contrast < 2.5f) null else c
+        return if (contrast < 4.5f) null else c
     }
 
     fun nickColor(nick: String): Color {
@@ -2758,7 +2758,7 @@ fun ChatScreen(
                                         Text(
                                             text = "▸",
                                             style = MaterialTheme.typography.labelSmall,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                                         )
                                         for (sender in senders) {
                                             Text(
@@ -3646,7 +3646,7 @@ fun ChatScreen(
 				val interactionSource = remember { MutableInteractionSource() }
 				val tfColors = OutlinedTextFieldDefaults.colors(
 					focusedBorderColor = MaterialTheme.colorScheme.primary,
-					unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant,
+					unfocusedBorderColor = MaterialTheme.colorScheme.outline,
 					focusedTextColor = MaterialTheme.colorScheme.onSurface,
 					unfocusedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
 					cursorColor = MaterialTheme.colorScheme.primary

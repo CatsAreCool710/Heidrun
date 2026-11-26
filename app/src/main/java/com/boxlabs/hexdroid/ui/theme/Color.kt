@@ -36,12 +36,12 @@ val HexSteelDark  = Color(0xFF8B98A8)  // desaturated blue-grey
 val LightBackground    = Color(0xFFF8FAFC)  // near-white
 val LightSurface       = Color(0xFFFFFFFF)
 val LightSurfaceVariant = Color(0xFFEFF2F7) // subtle card background
-val LightOutline       = Color(0xFFCBD5E1)  // slate-300
+val LightOutline       = Color(0xFF64748B)  // slate-500: 4.2:1 or more on the light surfaces
 
 val DarkBackground     = Color(0xFF0D1117)  // GitHub-dark styledark navy
 val DarkSurface        = Color(0xFF161B22)  // slightly lighter panel
 val DarkSurfaceVariant = Color(0xFF1C2330)  // card / sidebar
-val DarkOutline        = Color(0xFF526070)  // steel-blue mid-grey
+val DarkOutline        = Color(0xFF8B98A8)  // blue-grey: 5.3:1 or more on the dark surfaces
 val DarkOutlineVariant = Color(0xFF2D3748)  // subtle dividers
 
 // Matrix / "old school terminal" green theme palette
@@ -51,7 +51,7 @@ val MatrixGreenMuted     = Color(0xFF007A1C)   // subtle green for outlines / co
 val MatrixBackground     = Color(0xFF000000)   // true black optimal on OLED
 val MatrixSurface        = Color(0xFF030D03)   // near-black with faint green tint
 val MatrixSurfaceVariant = Color(0xFF0A1A0A)   // slightly lighter surface for cards
-val MatrixOutline        = Color(0xFF0F2B0F)   // dark green border
+val MatrixOutline        = Color(0xFF007A1C)   // green border, 3.2:1 or more on the Matrix surfaces
 
 // Terminal / amber phosphor theme palette
 val TerminalAmber          = Color(0xFFFFB300)   // warm amber phosphor glow
@@ -60,4 +60,4 @@ val TerminalAmberMuted     = Color(0xFF7A5200)   // subtle amber for outlines / 
 val TerminalBackground     = Color(0xFF000000)   // true black: OLED optimal
 val TerminalSurface        = Color(0xFF0D0900)   // near-black with faint amber tint
 val TerminalSurfaceVariant = Color(0xFF1A1100)   // slightly lighter surface for sidebars / cards
-val TerminalOutline        = Color(0xFF2B1E00)   // dark amber border
+val TerminalOutline        = Color(0xFF9A6A00)   // amber border, 3.9:1 or more on the Terminal surfaces

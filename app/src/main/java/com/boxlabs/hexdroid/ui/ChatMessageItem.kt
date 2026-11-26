@@ -202,6 +202,8 @@ internal fun SingleMessageItem(
     val channels = remember(m.text) { messageChannels(m.text).distinct().take(3) }
     val channelLabels = channels.map { stringResource(R.string.chat_join_channel, it) }
     val findCurrentLabel = stringResource(R.string.chat_find_current)
+    // For readable mIRC colours. A theme change rebuilds the whole tree, so it needn't be a key.
+    val chatBackground = MaterialTheme.colorScheme.background
 
     // Encryption badge: a Material icon at the start of the line, as an InlineTextContent
     // placeholder so the line stays one Text node and selection, copy and link offsets are
@@ -525,7 +527,7 @@ internal fun SingleMessageItem(
                             withStyle(SpanStyle(color = Color.Gray)) { append(" ($displayName)") }
                         }
                         append(" ")
-                        appendIrcStyledLinkified(bodyText, linkStyle, mircColorsEnabled, ansiColorsEnabled)
+                        appendIrcStyledLinkified(bodyText, linkStyle, mircColorsEnabled, ansiColorsEnabled, chatBackground)
                         if (readByPeer) { append(" "); appendInlineContent(STATUS_INLINE_ID, readLabel) }
                     }
                 }
@@ -554,7 +556,7 @@ internal fun SingleMessageItem(
                             withStyle(SpanStyle(color = Color.Gray)) { append(" ($displayName)") }
                         }
                         append(nickStyle.close); append(" ")
-                        appendIrcStyledLinkified(bodyText, linkStyle, mircColorsEnabled, ansiColorsEnabled)
+                        appendIrcStyledLinkified(bodyText, linkStyle, mircColorsEnabled, ansiColorsEnabled, chatBackground)
                         if (readByPeer) { append(" "); appendInlineContent(STATUS_INLINE_ID, readLabel) }
                     }
                 }

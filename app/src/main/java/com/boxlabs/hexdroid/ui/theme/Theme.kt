@@ -112,6 +112,11 @@ private val MatrixColorScheme = darkColorScheme(
     onSurface           = MatrixGreen,
     surfaceVariant      = MatrixSurfaceVariant,
     onSurfaceVariant    = MatrixGreenDim,
+    surfaceContainerLowest  = MatrixBackground,
+    surfaceContainerLow     = MatrixSurface,
+    surfaceContainer        = MatrixSurfaceVariant,
+    surfaceContainerHigh    = Color(0xFF0F240F),
+    surfaceContainerHighest = Color(0xFF143014),
     outline             = MatrixOutline,
     outlineVariant      = MatrixGreenMuted,
     error               = Color(0xFFFF4040),
@@ -140,6 +145,11 @@ private val TerminalColorScheme = darkColorScheme(
     onSurface           = TerminalAmber,
     surfaceVariant      = TerminalSurfaceVariant,
     onSurfaceVariant    = TerminalAmberDim,
+    surfaceContainerLowest  = TerminalBackground,
+    surfaceContainerLow     = TerminalSurface,
+    surfaceContainer        = TerminalSurfaceVariant,
+    surfaceContainerHigh    = Color(0xFF241800),
+    surfaceContainerHighest = Color(0xFF2E1F00),
     outline             = TerminalOutline,
     outlineVariant      = TerminalAmberMuted,
     error               = Color(0xFFFF4040),
@@ -164,8 +174,9 @@ data class AccentColors(
 )
 
 private val DefaultAccents = AccentColors(
-    send = listOf(Color(0xFF5B86E5), Color(0xFF36D1DC)),
-    channelTools = listOf(Color(0xFFFF9500), Color(0xFFFF5E3A)),
+    // Dark enough at both ends for the white icon: 4.7:1, and 3.9:1 to 5.2:1.
+    send = listOf(Color(0xFF3F6FD8), Color(0xFF17808C)),
+    channelTools = listOf(Color(0xFFC26A00), Color(0xFFC2410C)),
     onAccent = Color.White,
 )
 

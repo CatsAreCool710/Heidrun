@@ -35,6 +35,8 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.LinkAnnotation
@@ -487,11 +489,36 @@ private fun parseMircRuns(input: String): List<MircRun> {
     return out
 }
 
+/**
+ * [this] with its text colour made readable on [bg], when it sets a colour but no background
+ * of its own: navy on the dark theme or yellow on the light one would otherwise be all but
+ * invisible. With a background set, as ASCII art does, both are kept as sent.
+ */
+internal fun SpanStyle.readableOn(bg: Color): SpanStyle {
+    if (bg == Color.Unspecified || color == Color.Unspecified || background != Color.Unspecified) return this
+    fun ratio(x: Color): Float {
+        val a = x.luminance(); val b = bg.luminance()
+        return (maxOf(a, b) + 0.05f) / (minOf(a, b) + 0.05f)
+    }
+    if (ratio(color) >= 4.5f) return this
+    val hsl = FloatArray(3)
+    androidx.core.graphics.ColorUtils.colorToHSL(color.toArgb(), hsl)
+    val step = if (bg.luminance() < 0.5f) 0.02f else -0.02f
+    repeat(50) {
+        hsl[2] = (hsl[2] + step).coerceIn(0f, 1f)
+        val next = Color(androidx.core.graphics.ColorUtils.HSLToColor(hsl))
+        if (ratio(next) >= 4.5f) return copy(color = next)
+    }
+    return copy(color = if (bg.luminance() < 0.5f) Color.White else Color.Black)
+}
+
 internal fun AnnotatedString.Builder.appendIrcStyledLinkified(
     text: String,
     linkStyle: SpanStyle,
     mircColorsEnabled: Boolean,
     ansiColorsEnabled: Boolean = false,
+    /** The background the text is shown on, for [readableOn]. */
+    background: Color = Color.Unspecified,
 ) {
     val hasAnsi = ansiColorsEnabled && text.contains('\u001b')
     val hasMirc = mircColorsEnabled && !hasAnsi &&
@@ -504,7 +531,7 @@ internal fun AnnotatedString.Builder.appendIrcStyledLinkified(
             if (runs.isEmpty()) return
             for (r in runs) {
                 if (r.style.hasAnyStyle()) {
-                    withStyle(r.style.ansiToSpanStyle()) { appendLinkified(this, r.text, linkStyle) }
+                    withStyle(r.style.ansiToSpanStyle().readableOn(background)) { appendLinkified(this, r.text, linkStyle) }
                 } else {
                     appendLinkified(this, r.text, linkStyle)
                 }
@@ -515,7 +542,7 @@ internal fun AnnotatedString.Builder.appendIrcStyledLinkified(
             if (runs.isEmpty()) return
             for (r in runs) {
                 if (r.style.hasAnyStyle()) {
-                    withStyle(r.style.toSpanStyle()) { appendLinkified(this, r.text, linkStyle) }
+                    withStyle(r.style.toSpanStyle().readableOn(background)) { appendLinkified(this, r.text, linkStyle) }
                 } else {
                     appendLinkified(this, r.text, linkStyle)
                 }

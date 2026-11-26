@@ -140,6 +140,8 @@
     <string name="setting_speech_brief_desc">Messages plus courts pour les plages braille et la parole : sans heure, sans « 37 sur 400 » et sans user@host dans les arrivées, départs et déconnexions. L\'écran les affiche toujours.</string>
     <string name="setting_flash_mention">Flash pour les mentions</string>
     <string name="setting_flash_mention_desc">Un cadre coloré apparaît un instant autour de l\'écran quand on vous mentionne ou vous envoie un message privé, Heydrun ouvert, si vous n\'entendez pas les sons.</string>
+    <string name="setting_camera_flash">Flash de l\'appareil photo pour les mentions</string>
+    <string name="setting_camera_flash_desc">Le flash de l\'appareil photo clignote deux fois quand on vous mentionne ou vous écrit en privé, Heydrun ouvert, comme les notifications flash du téléphone.</string>
     <string name="setting_sound_captions">Sous-titres des sons</string>
     <string name="setting_sound_captions_desc">Un court sous-titre en haut indique à quoi correspond chaque son, comme « Arrivées : alice » : mentions, messages privés, arrivées, départs, invitations, liste de suivi, expulsions, offres, changements de pseudo et de sujet, saisie et connexion. Affiché avec ou sans sons.</string>
     <string name="setting_larger_targets">Zones tactiles plus grandes</string>

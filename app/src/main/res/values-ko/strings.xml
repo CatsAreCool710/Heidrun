@@ -140,6 +140,8 @@
     <string name="setting_speech_brief_desc">점자 디스플레이와 음성을 위해 메시지를 짧게 합니다. 시간, \"400개 중 37\", 입장·퇴장·종료의 user@host를 뺍니다. 화면에는 계속 보입니다.</string>
     <string name="setting_flash_mention">멘션 시 화면 깜박임</string>
     <string name="setting_flash_mention_desc">Heydrun이 열려 있을 때 멘션이나 개인 메시지를 받으면 화면 가장자리에 색 테두리가 잠깐 나타납니다. 소리를 들을 수 없을 때를 위한 기능입니다.</string>
+    <string name="setting_camera_flash">멘션 시 카메라 플래시</string>
+    <string name="setting_camera_flash_desc">Heydrun이 열려 있을 때 멘션이나 개인 메시지를 받으면 휴대폰의 플래시 알림처럼 카메라 플래시가 두 번 깜박입니다.</string>
     <string name="setting_sound_captions">소리 자막</string>
     <string name="setting_sound_captions_desc">화면 위에 짧은 자막으로 각 소리가 무엇인지 보여 줍니다(예: \"입장: alice\"). 멘션, 개인 메시지, 입장, 퇴장, 초대, 알림 목록, 추방, 제안, 닉네임/주제 변경, 입력 중, 연결이 해당됩니다. 소리가 켜져 있든 아니든 표시됩니다.</string>
     <string name="setting_larger_targets">더 큰 터치 영역</string>

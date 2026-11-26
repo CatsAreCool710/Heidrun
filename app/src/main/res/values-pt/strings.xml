@@ -140,6 +140,8 @@
     <string name="setting_speech_brief_desc">Mensagens mais curtas para linhas braille e voz: sem hora, sem \"37 de 400\" e sem user@host em entradas, saídas e desconexões. A tela continua mostrando.</string>
     <string name="setting_flash_mention">Piscar em menções</string>
     <string name="setting_flash_mention_desc">Uma moldura colorida aparece por um instante ao redor da tela quando você é mencionado ou recebe uma mensagem privada com o Heydrun aberto, para quando não ouve os sons.</string>
+    <string name="setting_camera_flash">Luz da câmera em menções</string>
+    <string name="setting_camera_flash_desc">A luz da câmera pisca duas vezes quando você é mencionado ou recebe uma mensagem privada com o Heydrun aberto, como as notificações com flash do telefone.</string>
     <string name="setting_sound_captions">Legendas de sons</string>
     <string name="setting_sound_captions_desc">Uma legenda curta no topo diz para que é cada som, como \"Entradas: alice\": menções, privadas, entradas, saídas, convites, lista de aviso, expulsões, ofertas, mudanças de apelido e tópico, digitação e conexão. Aparece com ou sem sons.</string>
     <string name="setting_larger_targets">Áreas de toque maiores</string>

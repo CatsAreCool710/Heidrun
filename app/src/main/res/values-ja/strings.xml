@@ -140,6 +140,8 @@
     <string name="setting_speech_brief_desc">点字ディスプレイと音声向けに短くします。時刻、「400 件中 37」、参加・退出・切断の user@host を省きます。画面には表示されたままです。</string>
     <string name="setting_flash_mention">メンションで画面を点滅</string>
     <string name="setting_flash_mention_desc">Heydrun を開いている間にメンションやプライベートメッセージが届くと、画面の縁に色付きの枠が一瞬表示されます。音が聞こえないときのために。</string>
+    <string name="setting_camera_flash">メンションでカメラライト</string>
+    <string name="setting_camera_flash_desc">Heydrun を開いている間にメンションやプライベートメッセージが届くと、スマートフォンのフラッシュ通知のようにカメラライトが 2 回点滅します。</string>
     <string name="setting_sound_captions">音の字幕</string>
     <string name="setting_sound_captions_desc">画面上部に短い字幕で、各音が何の音かを表示します（例:「参加: alice」）。メンション、プライベートメッセージ、参加、退出、招待、通知リスト、キック、申し出、ニックやトピックの変更、入力中、接続が対象です。音のオン・オフに関係なく表示します。</string>
     <string name="setting_larger_targets">タップ領域を大きくする</string>

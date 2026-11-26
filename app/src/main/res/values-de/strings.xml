@@ -140,6 +140,8 @@
     <string name="setting_speech_brief_desc">Kürzere Nachrichten für Braillezeilen und Sprache: keine Uhrzeit, kein „37 von 400“ und kein user@host bei Beitritten, Austritten und Quits. Der Bildschirm zeigt sie weiterhin.</string>
     <string name="setting_flash_mention">Bei Erwähnungen aufblinken</string>
     <string name="setting_flash_mention_desc">Ein farbiger Rahmen erscheint kurz am Bildschirmrand, wenn du erwähnt wirst oder eine private Nachricht bekommst, solange Heydrun offen ist – falls du die Töne nicht hörst.</string>
+    <string name="setting_camera_flash">Kameralicht bei Erwähnungen</string>
+    <string name="setting_camera_flash_desc">Das Kameralicht blinkt zweimal, wenn du erwähnt wirst oder eine private Nachricht bekommst, solange Heydrun offen ist, wie die Blitzbenachrichtigungen des Telefons.</string>
     <string name="setting_sound_captions">Untertitel für Töne</string>
     <string name="setting_sound_captions_desc">Eine kurze Beschriftung oben sagt, wofür jeder Ton steht, etwa „Beitritte: alice“: Erwähnungen, private Nachrichten, Beitritte, Austritte, Einladungen, Benachrichtigungsliste, Kicks, Angebote, Nick- und Themenänderungen, Tippen und Verbindungen. Sie erscheint mit und ohne Töne.</string>
     <string name="setting_larger_targets">Größere Tippflächen</string>

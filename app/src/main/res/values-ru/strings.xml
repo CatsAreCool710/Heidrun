@@ -140,6 +140,8 @@
     <string name="setting_speech_brief_desc">Короче для брайлевских дисплеев и речи: без времени, без «37 из 400» и без user@host во входах и выходах. На экране они остаются.</string>
     <string name="setting_flash_mention">Вспышка при упоминаниях</string>
     <string name="setting_flash_mention_desc">Цветная рамка на мгновение появляется по краю экрана, когда вас упоминают или пишут лично, пока Heydrun открыт, — если вы не слышите звуки.</string>
+    <string name="setting_camera_flash">Вспышка камеры при упоминаниях</string>
+    <string name="setting_camera_flash_desc">Вспышка камеры мигает дважды, когда вас упоминают или пишут лично, пока Heydrun открыт, как вспышка-уведомления телефона.</string>
     <string name="setting_sound_captions">Субтитры для звуков</string>
     <string name="setting_sound_captions_desc">Короткая подпись вверху экрана сообщает, к чему звук, например «Входы: alice»: упоминания, личные, входы, выходы, приглашения, список отслеживания, исключения, предложения, смена ника и темы, набор текста и подключение. Показывается со звуками и без.</string>
     <string name="setting_larger_targets">Увеличенные области касания</string>

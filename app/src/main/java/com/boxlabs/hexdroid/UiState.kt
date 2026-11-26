@@ -305,6 +305,8 @@ data class UiSettings(
     val speechBusySummary: Boolean = false,
     /** While the app is open, read mentions and private messages from conversations not on screen. */
     val announceOtherConversations: Boolean = false,
+    /** Blink the camera light for mentions and private messages while the app is open. */
+    val cameraFlashOnMention: Boolean = false,
     /** Show a short caption for each in-app sound's event, for when sounds can't be heard. */
     val soundCaptions: Boolean = false,
     /** Touch targets of at least 56 dp instead of Material's 48, and taller small rows. */

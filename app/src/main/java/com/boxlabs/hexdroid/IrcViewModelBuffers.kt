@@ -1364,6 +1364,12 @@ internal fun IrcViewModel.append(
     ) {
         mentionFlash.tryEmit(Unit)
     }
+    // The camera light, too, when asked for.
+    if (readSettings.cameraFlashOnMention && AppVisibility.isForeground && !isHistory && !staleLive &&
+        from != null && !isFromMe && (effectiveHighlight || isPrivate)
+    ) {
+        viewModelScope.launch { blinkCameraLight(appContext) }
+    }
     // Sounds for the conversation on screen, where notifications stay quiet.
     if (isActivelyVisible && !isHistory && !staleLive && from != null) {
         when {

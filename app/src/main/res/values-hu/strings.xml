@@ -140,6 +140,8 @@
     <string name="setting_speech_brief_desc">Rövidebb üzenetek Braille-kijelzőhöz és beszédhez: idő, „37 / 400” és user@host nélkül a belépéseknél, kilépéseknél. A képernyő továbbra is mutatja őket.</string>
     <string name="setting_flash_mention">Villanás említéskor</string>
     <string name="setting_flash_mention_desc">Színes keret villan a képernyő szélén, ha megemlítenek vagy privát üzenetet kapsz, amíg a Heydrun nyitva van – ha nem hallod a hangokat.</string>
+    <string name="setting_camera_flash">Kameravaku említéskor</string>
+    <string name="setting_camera_flash_desc">A kameravaku kétszer villan, ha megemlítenek vagy privát üzenetet kapsz, amíg a Heydrun nyitva van, mint a telefon villanó értesítései.</string>
     <string name="setting_sound_captions">Feliratok a hangokhoz</string>
     <string name="setting_sound_captions_desc">Rövid felirat a képernyő tetején mondja meg, mit jelez a hang, pl. „Belépések: alice”: említések, privát üzenetek, belépések, kilépések, meghívások, figyelőlista, kirúgás, ajánlatok, név- és témaváltás, gépelés és kapcsolódás. Hangokkal és nélkülük is megjelenik.</string>
     <string name="setting_larger_targets">Nagyobb érintési területek</string>

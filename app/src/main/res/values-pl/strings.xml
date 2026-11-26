@@ -140,6 +140,8 @@
     <string name="setting_speech_brief_desc">Krótsze wiadomości dla monitorów brajlowskich i mowy: bez godziny, bez „37 z 400” i bez user@host przy wejściach i wyjściach. Ekran nadal je pokazuje.</string>
     <string name="setting_flash_mention">Błysk przy wzmiankach</string>
     <string name="setting_flash_mention_desc">Kolorowa ramka na chwilę pojawia się wokół ekranu, gdy ktoś cię wspomni lub wyśle prywatną wiadomość, gdy Heydrun jest otwarty – gdy nie słyszysz dźwięków.</string>
+    <string name="setting_camera_flash">Lampa aparatu przy wzmiankach</string>
+    <string name="setting_camera_flash_desc">Lampa aparatu mignie dwa razy, gdy ktoś cię wspomni lub napisze prywatnie, gdy Heydrun jest otwarty, jak powiadomienia z lampą błyskową w telefonie.</string>
     <string name="setting_sound_captions">Napisy do dźwięków</string>
     <string name="setting_sound_captions_desc">Krótki napis u góry ekranu mówi, czego dotyczy dźwięk, np. „Wejścia: alice”: wzmianki, prywatne, wejścia, wyjścia, zaproszenia, lista powiadomień, wyrzucenia, oferty, zmiany nicku i tematu, pisanie i połączenia. Widoczny z dźwiękami i bez.</string>
     <string name="setting_larger_targets">Większe obszary dotyku</string>

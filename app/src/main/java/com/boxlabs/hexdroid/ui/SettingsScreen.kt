@@ -2238,6 +2238,14 @@ fun SettingsScreen(
                     Text(stringResource(R.string.setting_sound_captions_desc), style = MaterialTheme.typography.bodySmall)
                 }
             }
+            item(key = "camera_flash_mention") {
+                Column(Modifier.fillMaxWidth()) {
+                    SettingToggle(stringResource(R.string.setting_camera_flash), s.cameraFlashOnMention) {
+                        onUpdate { copy(cameraFlashOnMention = !cameraFlashOnMention) }
+                    }
+                    Text(stringResource(R.string.setting_camera_flash_desc), style = MaterialTheme.typography.bodySmall)
+                }
+            }
             item(key = "flash_mention") {
                 Column(Modifier.fillMaxWidth()) {
                     SettingToggle(stringResource(R.string.setting_flash_mention), s.flashOnMention) {

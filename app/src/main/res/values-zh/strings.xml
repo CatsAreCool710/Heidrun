@@ -140,6 +140,8 @@
     <string name="setting_speech_brief_desc">为盲文显示器和语音缩短消息：不含时间、不含“400 条中的第 37 条”，加入/离开/退出中不含 user@host。屏幕上仍会显示。</string>
     <string name="setting_flash_mention">提及时闪烁</string>
     <string name="setting_flash_mention_desc">Heydrun 打开时，有人提及你或给你发私信，屏幕边缘会短暂显示彩色边框，适合听不到声音时使用。</string>
+    <string name="setting_camera_flash">提及时闪烁相机灯</string>
+    <string name="setting_camera_flash_desc">Heydrun 打开时，有人提及你或给你发私信，相机灯会闪两下，就像手机的闪光通知。</string>
     <string name="setting_sound_captions">声音字幕</string>
     <string name="setting_sound_captions_desc">屏幕顶部的简短字幕说明每个声音代表什么，例如“加入：alice”：提及、私信、加入、离开、邀请、通知列表、被踢出、请求、昵称和主题变更、有人输入以及连接。无论声音是否开启都会显示。</string>
     <string name="setting_larger_targets">更大的触控区域</string>

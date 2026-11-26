@@ -1490,7 +1490,7 @@ fun startAddNetwork() {
 		nick = "HeydrunUser",
 		altNick = "HeydrunUser_",
 		username = "heydrun",
-		realname = "Heydrun IRC",
+		realname = "Heydrun IRC for Android",
 		saslEnabled = false,
 		saslMechanism = SaslMechanism.PLAIN,
 		caps = CapPrefs(),

@@ -7,8 +7,10 @@
 ; ENDPOINT: point %tr_ep at any LibreTranslate server. A bare base URL is fine, the script
 ; appends the "/translate" API path for you.
 ;
-; The public https://libretranslate.com endpoint REQUIRES an API key; a self-hosted
-; instance usually does not. Edit via Scripts -> translate.hex -> Edit, then Reload.
+; There is no default server: lines you read would be sent to whoever runs it, so choose
+; one you trust. The public https://libretranslate.com endpoint REQUIRES an API key; a
+; self-hosted instance usually does not. Edit via Scripts -> translate.hex -> Edit, then Reload.
+; Until %tr_ep is set, nothing is sent anywhere and /tr says how to set it.
 ;
 ; WHAT COUNTS AS "FOREIGN": by default the script only spends a server round-trip on a
 ; line written in a script you DON'T read (Cyrillic, CJK, Arabic, Greek, ... for a Latin
@@ -51,7 +53,7 @@ on LOAD {
   set %tr_lang $setting(applang)
   if ($len(%tr_lang) == 0) { set %tr_lang en }
   ; ===== EDIT THESE =================================================
-  set %tr_ep https://translate.boxlabs.uk   ; your LibreTranslate server (base URL is fine)
+  set %tr_ep                                ; your LibreTranslate server (base URL is fine)
   set %tr_apikey                            ; API key (blank = none / self-hosted)
   set %tr_auto_samescript 0                 ; 0 = only translate a DIFFERENT script from yours
                                             ; 1 = also translate same-script langs (more requests)
@@ -67,8 +69,10 @@ on LOAD {
   set %tr_stopwords $list(the,and,you,are,for,that,this,with,have,not,but,was,what,your,from,they,will,just,like,dont,cant,its,here,there,when,then,them,how,why,who,yeah,lol)
   ; normalise %tr_ep to the POST /translate path: drop a trailing slash, then add /translate
   ; unless it's already there (matching the path, not the "translate" that may be in a host).
-  if ($right(%tr_ep, 1) == /) { set %tr_ep $left(%tr_ep, $calc($len(%tr_ep) - 1)) }
-  if ($right(%tr_ep, 10) != /translate) { set %tr_ep %tr_ep/translate }
+  if ($len(%tr_ep) > 0) {
+    if ($right(%tr_ep, 1) == /) { set %tr_ep $left(%tr_ep, $calc($len(%tr_ep) - 1)) }
+    if ($right(%tr_ep, 10) != /translate) { set %tr_ep %tr_ep/translate }
+  }
 }
 
 ; Build the LibreTranslate request body for text $1-, honouring an optional API key. The
@@ -96,6 +100,8 @@ alias tr_diag {
 ; ($1 = buffer, $2 = nick, $3- = original) so the callback can place the result, attribute
 ; it, show the language pair, skip our own language, and reject same-language garble.
 on TEXT {
+  ; no server chosen yet: send nothing
+  if ($len(%tr_ep) == 0) { return }
   ; --- never translate our own lines. $isme is the primary signal, but a bouncer replaying
   ; our messages (CHATHISTORY / echo-message) can arrive without it, so also match our nick.
   if ($isme == true) { return }
@@ -184,6 +190,7 @@ on SIGNAL:tr_auto {
 ; manual: /tr <text>  (always translates, ignoring the auto-skips)
 alias tr {
   if ($len($1-) == 0) { echo $chan usage: /tr <text> | return }
+  if ($len(%tr_ep) == 0) { echo $chan *** translate.hex has no server yet. Set tr_ep to a LibreTranslate server in Scripts, translate.hex, Edit, then Reload. | return }
   http.post %tr_ep $tr_body($1-) tr_show $chan
 }
 on SIGNAL:tr_show {

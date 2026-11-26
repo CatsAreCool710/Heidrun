@@ -24,7 +24,7 @@
 ; script is handed a token for that one file, not a path, and can read nothing else.
 
 on LOAD {
-  set %img_ep https://paste.boxlabs.uk/api.php?action=upload
+  set %img_ep https://pastebin.cloud/api.php?action=upload
   set %img_field file
   set %img_auth
 }

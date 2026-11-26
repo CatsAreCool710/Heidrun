@@ -637,7 +637,7 @@ class SettingsRepository(private val ctx: Context) {
                         nick = o.optString("nick", "HeydrunUser"),
                         altNick = o.optString("altNick", "").takeIf { it.isNotBlank() },
                         username = o.optString("username", "heydrun"),
-                        realname = o.optString("realname", "Heydrun IRC"),
+                        realname = o.optString("realname", "Heydrun IRC for Android"),
     
                         saslEnabled = o.optBoolean("saslEnabled", false),
                         saslMechanism = runCatching {

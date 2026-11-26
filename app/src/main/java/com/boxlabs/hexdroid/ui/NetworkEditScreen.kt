@@ -473,7 +473,7 @@ fun NetworkEditScreen(
                                 nick = nick.trim().ifBlank { "HeydrunUser" },
                                 altNick = altNick.trim().takeIf { it.isNotBlank() },
                                 username = username.trim().ifBlank { "heydrun" },
-                                realname = realname.trim().ifBlank { "Heydrun IRC" },
+                                realname = realname.trim().ifBlank { "Heydrun IRC for Android" },
                                 saslEnabled = saslEnabled,
                                 saslMechanism = saslMechanism,
                                 saslAuthcid = saslAuthcid.trim().takeIf { it.isNotBlank() },

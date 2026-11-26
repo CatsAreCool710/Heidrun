@@ -142,7 +142,7 @@ internal fun IrcViewModel.handleIrcUri(ircUri: IrcUri) {
                 nick = defaultNick,
                 altNick = "${defaultNick}_",
                 username = defaultNick.lowercase(),
-                realname = "Heydrun IRC",
+                realname = "Heydrun IRC for Android",
                 serverPassword = ircUri.serverPassword,
                 saslEnabled = false,
                 saslMechanism = SaslMechanism.PLAIN,

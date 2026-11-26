@@ -19,8 +19,11 @@
     <string name="perm_battery_title">Stay connected</string>
     <string name="perm_battery_desc">Android may close Heydrun in the background to save battery. To stay connected with the screen off, set Heydrun\'s battery use to Unrestricted.</string>
     <string name="battery_phone_tips">Tips for your phone</string>
+    <string name="battery_phone_tips_cd">Tips for your phone, opens dontkillmyapp.com</string>
     <string name="battery_maker_note">Even with unrestricted battery use, some phone makers add their own power saving that can still close Heydrun or cut its connection. dontkillmyapp.com explains what to change on your phone.</string>
     <string name="perm_allow">Allow</string>
+    <string name="perm_allow_notifications">Allow notifications</string>
+    <string name="perm_allow_battery">Allow unrestricted battery use</string>
     <string name="perm_open_settings">Open settings</string>
     <string name="perm_allowed">Allowed</string>
     <string name="perm_not_allowed">Not allowed yet</string>
@@ -99,7 +102,7 @@
     <string name="setting_show_timestamps">Show timestamps</string>
     <string name="setting_timestamp_format">Timestamp format (Java)</string>
     <string name="setting_hide_motd">Hide MOTD on connect</string>
-    <string name="setting_read_messages_aloud">Read messages aloud using screen reader</string>
+    <string name="setting_read_messages_aloud">Read messages aloud</string>
     <string name="setting_read_events_aloud">Also read joins, parts, nick changes and other events</string>
     <string name="setting_read_events_aloud_desc">Only events shown in the chat are read. When off, they still show in the chat, just not read aloud. Dropped and restored connections are always read.</string>
     <string name="section_accessibility">Accessibility</string>
@@ -781,7 +784,7 @@
     <string name="setting_restore_confirm">This will replace all current networks and settings with those in the backup file. Passwords were not included in the backup and will need to be re-entered. This cannot be undone.</string>
     <string name="setting_backup_error">Error</string>
     <string name="setting_backup_done">Done</string>
-    <string name="setting_battery_tip">To stay connected overnight, please disable Battery Optimization for this app and allow background activity.</string>
+    <string name="setting_battery_tip">To stay connected with the screen off, let Heydrun run unrestricted in the background.</string>
     <string name="setting_battery_oneplus">OnePlus tip: also lock the app in Recents (padlock) and ensure background activity / auto-launch is allowed in battery settings.</string>
     <string name="setting_lang_system">System</string>
     <string name="theme_matrix">Matrix</string>

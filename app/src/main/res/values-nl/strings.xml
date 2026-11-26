@@ -19,8 +19,11 @@
     <string name="perm_battery_title">Verbonden blijven</string>
     <string name="perm_battery_desc">Android kan Heydrun op de achtergrond sluiten om batterij te sparen. Zet het batterijgebruik van Heydrun op Onbeperkt om verbonden te blijven met het scherm uit.</string>
     <string name="battery_phone_tips">Tips voor je telefoon</string>
+    <string name="battery_phone_tips_cd">Tips voor je telefoon, opent dontkillmyapp.com</string>
     <string name="battery_maker_note">Ook met onbeperkt batterijgebruik voegen sommige fabrikanten hun eigen energiebesparing toe die Heydrun alsnog kan sluiten of de verbinding kan verbreken. dontkillmyapp.com legt uit wat je op je telefoon moet wijzigen.</string>
     <string name="perm_allow">Toestaan</string>
+    <string name="perm_allow_notifications">Meldingen toestaan</string>
+    <string name="perm_allow_battery">Onbeperkt batterijgebruik toestaan</string>
     <string name="perm_open_settings">Instellingen openen</string>
     <string name="perm_allowed">Toegestaan</string>
     <string name="perm_not_allowed">Nog niet toegestaan</string>
@@ -99,7 +102,7 @@
     <string name="setting_show_timestamps">Tijdstempels tonen</string>
     <string name="setting_timestamp_format">Tijdstempelopmaak (Java)</string>
     <string name="setting_hide_motd">MOTD verbergen bij verbinding</string>
-    <string name="setting_read_messages_aloud">Berichten voorlezen met de schermlezer</string>
+    <string name="setting_read_messages_aloud">Berichten voorlezen</string>
     <string name="setting_read_events_aloud">Ook joins, parts, nickwijzigingen en andere gebeurtenissen voorlezen</string>
     <string name="setting_read_events_aloud_desc">Alleen gebeurtenissen die in de chat staan worden voorgelezen. Uit: ze blijven in de chat staan, maar worden niet voorgelezen. Verbroken en herstelde verbindingen worden altijd voorgelezen.</string>
     <string name="section_accessibility">Toegankelijkheid</string>
@@ -779,7 +782,7 @@
     <string name="setting_restore_confirm">Dit vervangt alle huidige netwerken en instellingen door die in het back-upbestand. Wachtwoorden waren niet inbegrepen in de back-up en moeten opnieuw worden ingevoerd. Dit kan niet ongedaan worden gemaakt.</string>
     <string name="setting_backup_error">Fout</string>
     <string name="setting_backup_done">Klaar</string>
-    <string name="setting_battery_tip">Om \'s nachts verbonden te blijven, schakel batterijoptimalisatie uit voor deze app en sta achtergrondactiviteit toe.</string>
+    <string name="setting_battery_tip">Laat Heydrun onbeperkt op de achtergrond draaien om verbonden te blijven met het scherm uit.</string>
     <string name="setting_battery_oneplus">OnePlus-tip: vergrendel de app ook in Recents (hangslot) en zorg ervoor dat achtergrondactiviteit/automatisch starten is toegestaan in de batterijinstellingen.</string>
     <string name="setting_lang_system">Systeem</string>
     <string name="theme_matrix">Matrix</string>

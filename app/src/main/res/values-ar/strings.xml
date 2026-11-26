@@ -19,8 +19,11 @@
     <string name="perm_battery_title">البقاء متصلاً</string>
     <string name="perm_battery_desc">قد يغلق Android تطبيق Heydrun في الخلفية لتوفير البطارية. للبقاء متصلاً والشاشة مطفأة، اضبط استخدام البطارية لـ Heydrun على غير مقيد.</string>
     <string name="battery_phone_tips">نصائح لهاتفك</string>
+    <string name="battery_phone_tips_cd">نصائح لهاتفك، يفتح dontkillmyapp.com</string>
     <string name="battery_maker_note">حتى مع استخدام البطارية غير المقيد، تضيف بعض الشركات المصنعة للهواتف ميزات توفير طاقة خاصة بها قد تُغلق Heydrun أو تقطع اتصاله. يشرح موقع dontkillmyapp.com ما يجب تغييره في هاتفك.</string>
     <string name="perm_allow">سماح</string>
+    <string name="perm_allow_notifications">السماح بالإشعارات</string>
+    <string name="perm_allow_battery">السماح باستخدام البطارية دون قيود</string>
     <string name="perm_open_settings">فتح الإعدادات</string>
     <string name="perm_allowed">مسموح</string>
     <string name="perm_not_allowed">غير مسموح بعد</string>
@@ -99,7 +102,7 @@
     <string name="setting_show_timestamps">إظهار الطوابع الزمنية</string>
     <string name="setting_timestamp_format">تنسيق الوقت (Java)</string>
     <string name="setting_hide_motd">إخفاء MOTD عند الاتصال</string>
-    <string name="setting_read_messages_aloud">قراءة الرسائل بصوت عالٍ باستخدام قارئ الشاشة</string>
+    <string name="setting_read_messages_aloud">قراءة الرسائل بصوت عالٍ</string>
     <string name="setting_read_events_aloud">قراءة الانضمام والمغادرة وتغيير الأسماء والأحداث الأخرى أيضًا</string>
     <string name="setting_read_events_aloud_desc">تُقرأ فقط الأحداث الظاهرة في الدردشة. عند الإيقاف تبقى ظاهرة في الدردشة لكن لا تُقرأ بصوت عالٍ. يُقرأ انقطاع الاتصال وعودته دائمًا.</string>
     <string name="section_accessibility">إمكانية الوصول</string>
@@ -779,7 +782,7 @@
     <string name="setting_restore_confirm">سيستبدل هذا جميع الشبكات والإعدادات الحالية بتلك الموجودة في ملف النسخ الاحتياطي. لم تكن كلمات المرور مضمنة في النسخ الاحتياطي وستحتاج إلى إعادة إدخالها. لا يمكن التراجع عن هذا.</string>
     <string name="setting_backup_error">خطأ</string>
     <string name="setting_backup_done">تم</string>
-    <string name="setting_battery_tip">للبقاء متصلاً طوال الليل، يرجى تعطيل تحسين البطارية لهذا التطبيق والسماح بالنشاط في الخلفية.</string>
+    <string name="setting_battery_tip">للبقاء متصلاً والشاشة مطفأة، اسمح لتطبيق Heydrun بالعمل في الخلفية دون قيود.</string>
     <string name="setting_battery_oneplus">نصيحة OnePlus: أيضًا قم بقفل التطبيق في التطبيقات الأخيرة (القفل) وتأكد من السماح بالنشاط في الخلفية/التشغيل التلقائي في إعدادات البطارية.</string>
     <string name="setting_lang_system">النظام</string>
     <string name="theme_matrix">Matrix</string>

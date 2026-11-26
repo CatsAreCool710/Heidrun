@@ -51,6 +51,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -203,7 +204,7 @@ private fun FloatingHeader(
         )
         // Each button fills the bar's height, a larger target than the icon, and is named.
         Box(
-            modifier = Modifier.size(28.dp).focusHighlight().clickable(role = Role.Button, onClick = onOpenApp),
+            modifier = Modifier.minimumInteractiveComponentSize().size(28.dp).focusHighlight().clickable(role = Role.Button, onClick = onOpenApp),
             contentAlignment = Alignment.Center,
         ) {
             Icon(
@@ -213,7 +214,7 @@ private fun FloatingHeader(
             )
         }
         Box(
-            modifier = Modifier.size(28.dp).focusHighlight().clickable(role = Role.Button, onClick = onClose),
+            modifier = Modifier.minimumInteractiveComponentSize().size(28.dp).focusHighlight().clickable(role = Role.Button, onClick = onClose),
             contentAlignment = Alignment.Center,
         ) {
             Icon(

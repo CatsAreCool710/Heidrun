@@ -19,8 +19,11 @@
     <string name="perm_battery_title">Restare connessi</string>
     <string name="perm_battery_desc">Android può chiudere Heydrun in background per risparmiare batteria. Per restare connessi a schermo spento, imposta l\'uso della batteria di Heydrun su Senza restrizioni.</string>
     <string name="battery_phone_tips">Consigli per il tuo telefono</string>
+    <string name="battery_phone_tips_cd">Consigli per il tuo telefono, apre dontkillmyapp.com</string>
     <string name="battery_maker_note">Anche con l\'uso della batteria senza restrizioni, alcuni produttori aggiungono un proprio risparmio energetico che può comunque chiudere Heydrun o interromperne la connessione. dontkillmyapp.com spiega cosa cambiare sul tuo telefono.</string>
     <string name="perm_allow">Consenti</string>
+    <string name="perm_allow_notifications">Consenti notifiche</string>
+    <string name="perm_allow_battery">Consenti uso della batteria senza restrizioni</string>
     <string name="perm_open_settings">Apri impostazioni</string>
     <string name="perm_allowed">Consentito</string>
     <string name="perm_not_allowed">Non ancora consentito</string>
@@ -99,7 +102,7 @@
     <string name="setting_show_timestamps">Mostra orari</string>
     <string name="setting_timestamp_format">Formato ora (Java)</string>
     <string name="setting_hide_motd">Nascondi MOTD alla connessione</string>
-    <string name="setting_read_messages_aloud">Leggi i messaggi ad alta voce con lo screen reader</string>
+    <string name="setting_read_messages_aloud">Leggi i messaggi ad alta voce</string>
     <string name="setting_read_events_aloud">Leggi anche ingressi, uscite, cambi di nick e altri eventi</string>
     <string name="setting_read_events_aloud_desc">Vengono letti solo gli eventi mostrati nella chat. Se disattivato, restano visibili nella chat ma non vengono letti ad alta voce. Le connessioni perse e ripristinate vengono sempre lette.</string>
     <string name="section_accessibility">Accessibilità</string>
@@ -779,7 +782,7 @@
     <string name="setting_restore_confirm">Questo sostituirà tutte le reti e impostazioni attuali con quelle nel file di backup. Le password non erano incluse nel backup e dovranno essere reinserite. Questa operazione non può essere annullata.</string>
     <string name="setting_backup_error">Errore</string>
     <string name="setting_backup_done">Fatto</string>
-    <string name="setting_battery_tip">Per rimanere connessi di notte, disabilita l\'ottimizzazione della batteria per questa app e consenti l\'attività in background.</string>
+    <string name="setting_battery_tip">Per restare connessi a schermo spento, lascia che Heydrun funzioni senza restrizioni in background.</string>
     <string name="setting_battery_oneplus">Suggerimento OnePlus: blocca anche l\'app in Recenti (lucchetto) e assicurati che l\'attività in background / l\'avvio automatico sia consentito nelle impostazioni della batteria.</string>
     <string name="setting_lang_system">Sistema</string>
     <string name="theme_matrix">Matrix</string>

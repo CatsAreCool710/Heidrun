@@ -19,8 +19,11 @@
     <string name="perm_battery_title">Bağlı kalın</string>
     <string name="perm_battery_desc">Android pil tasarrufu için Heydrun\'ı arka planda kapatabilir. Ekran kapalıyken bağlı kalmak için Heydrun\'ın pil kullanımını Kısıtlanmamış olarak ayarlayın.</string>
     <string name="battery_phone_tips">Telefonunuz için ipuçları</string>
+    <string name="battery_phone_tips_cd">Telefonunuz için ipuçları, dontkillmyapp.com\'u açar</string>
     <string name="battery_maker_note">Pil kullanımı kısıtlanmamış olsa bile bazı telefon üreticileri, Heydrun\'ı yine de kapatabilen veya bağlantısını kesebilen kendi güç tasarrufu özelliklerini ekler. dontkillmyapp.com telefonunuzda neyi değiştirmeniz gerektiğini açıklar.</string>
     <string name="perm_allow">İzin ver</string>
+    <string name="perm_allow_notifications">Bildirimlere izin ver</string>
+    <string name="perm_allow_battery">Kısıtlamasız pil kullanımına izin ver</string>
     <string name="perm_open_settings">Ayarları aç</string>
     <string name="perm_allowed">İzin verildi</string>
     <string name="perm_not_allowed">Henüz izin verilmedi</string>
@@ -99,7 +102,7 @@
     <string name="setting_show_timestamps">Zaman damgalarını göster</string>
     <string name="setting_timestamp_format">Zaman biçimi (Java)</string>
     <string name="setting_hide_motd">Bağlantıda MOTD\'yi gizle</string>
-    <string name="setting_read_messages_aloud">Mesajları ekran okuyucuyla sesli oku</string>
+    <string name="setting_read_messages_aloud">Mesajları sesli oku</string>
     <string name="setting_read_events_aloud">Katılma, ayrılma, takma ad değişikliği ve diğer olayları da oku</string>
     <string name="setting_read_events_aloud_desc">Yalnızca sohbette gösterilen olaylar okunur. Kapalıyken sohbette görünmeye devam eder, yalnızca sesli okunmaz. Kopan ve yeniden kurulan bağlantılar her zaman okunur.</string>
     <string name="section_accessibility">Erişilebilirlik</string>
@@ -779,7 +782,7 @@
     <string name="setting_restore_confirm">Bu, tüm mevcut ağları ve ayarları yedek dosyasındakilerle değiştirir. Şifreler yedekte yer almıyordu ve yeniden girilmesi gerekecek. Bu işlem geri alınamaz.</string>
     <string name="setting_backup_error">Hata</string>
     <string name="setting_backup_done">Tamam</string>
-    <string name="setting_battery_tip">Gece boyunca bağlı kalmak için bu uygulama için pil optimizasyonunu devre dışı bırakın ve arka plan etkinliğine izin verin.</string>
+    <string name="setting_battery_tip">Ekran kapalıyken bağlı kalmak için Heydrun\'ın arka planda kısıtlamasız çalışmasına izin verin.</string>
     <string name="setting_battery_oneplus">OnePlus ipucu: uygulamayı Recents\'te de kilitleyin (asma kilit) ve pil ayarlarında arka plan etkinliği / otomatik başlatmaya izin verildiğinden emin olun.</string>
     <string name="setting_lang_system">Sistem</string>
     <string name="theme_matrix">Matrix</string>

@@ -19,8 +19,11 @@
     <string name="perm_battery_title">接続を維持</string>
     <string name="perm_battery_desc">Android はバッテリー節約のためにバックグラウンドの Heydrun を終了することがあります。画面オフでも接続を保つには、Heydrun のバッテリー使用量を「制限なし」にしてください。</string>
     <string name="battery_phone_tips">お使いの端末向けのヒント</string>
+    <string name="battery_phone_tips_cd">お使いの端末向けのヒント、dontkillmyapp.com を開きます</string>
     <string name="battery_maker_note">バッテリー使用を「制限なし」にしても、メーカー独自の省電力機能が Heydrun を終了させたり接続を切ったりすることがあります。dontkillmyapp.com で、お使いの端末で変更すべき設定を確認できます。</string>
     <string name="perm_allow">許可</string>
+    <string name="perm_allow_notifications">通知を許可</string>
+    <string name="perm_allow_battery">バッテリーの無制限使用を許可</string>
     <string name="perm_open_settings">設定を開く</string>
     <string name="perm_allowed">許可済み</string>
     <string name="perm_not_allowed">まだ許可されていません</string>
@@ -99,7 +102,7 @@
     <string name="setting_show_timestamps">タイムスタンプを表示</string>
     <string name="setting_timestamp_format">タイムスタンプ形式 (Java)</string>
     <string name="setting_hide_motd">接続時にMOTDを非表示</string>
-    <string name="setting_read_messages_aloud">スクリーンリーダーでメッセージを読み上げる</string>
+    <string name="setting_read_messages_aloud">メッセージを読み上げる</string>
     <string name="setting_read_events_aloud">参加、退出、ニック変更などのイベントも読み上げる</string>
     <string name="setting_read_events_aloud_desc">チャットに表示されるイベントだけが読み上げられます。オフにしてもチャットには表示され、読み上げられないだけです。接続の切断と復帰は常に読み上げます。</string>
     <string name="section_accessibility">ユーザー補助</string>
@@ -779,7 +782,7 @@
     <string name="setting_restore_confirm">現在のすべてのネットワークと設定がバックアップファイルのものに置き換えられます。パスワードはバックアップに含まれておらず、再入力が必要です。 この操作は元に戻せません。</string>
     <string name="setting_backup_error">エラー</string>
     <string name="setting_backup_done">完了</string>
-    <string name="setting_battery_tip">夜間も接続を維持するには、このアプリのバッテリー最適化を無効にし、バックグラウンド活動を許可してください。</string>
+    <string name="setting_battery_tip">画面オフでも接続を保つには、Heydrun をバックグラウンドで制限なく実行できるようにしてください。</string>
     <string name="setting_battery_oneplus">OnePlusのヒント: Recentsでアプリをロック（南京錠）し、バッテリー設定でバックグラウンド活動/自動起動が許可されていることを確認してください。</string>
     <string name="setting_lang_system">システム</string>
     <string name="theme_matrix">Matrix</string>

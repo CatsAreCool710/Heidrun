@@ -19,8 +19,11 @@
     <string name="perm_battery_title">Manter conectado</string>
     <string name="perm_battery_desc">O Android pode fechar o Heydrun em segundo plano para poupar bateria. Para continuar conectado com a tela desligada, defina o uso de bateria do Heydrun como Sem restrições.</string>
     <string name="battery_phone_tips">Dicas para o seu telefone</string>
+    <string name="battery_phone_tips_cd">Dicas para o seu telefone, abre dontkillmyapp.com</string>
     <string name="battery_maker_note">Mesmo com o uso de bateria sem restrições, alguns fabricantes adicionam sua própria economia de energia, que ainda pode fechar o Heydrun ou cortar a conexão. O dontkillmyapp.com explica o que mudar no seu telefone.</string>
     <string name="perm_allow">Permitir</string>
+    <string name="perm_allow_notifications">Permitir notificações</string>
+    <string name="perm_allow_battery">Permitir uso de bateria sem restrições</string>
     <string name="perm_open_settings">Abrir configurações</string>
     <string name="perm_allowed">Permitido</string>
     <string name="perm_not_allowed">Ainda não permitido</string>
@@ -99,7 +102,7 @@
     <string name="setting_show_timestamps">Mostrar carimbos de hora</string>
     <string name="setting_timestamp_format">Formato de hora (Java)</string>
     <string name="setting_hide_motd">Ocultar MOTD ao conectar</string>
-    <string name="setting_read_messages_aloud">Ler mensagens em voz alta com o leitor de tela</string>
+    <string name="setting_read_messages_aloud">Ler mensagens em voz alta</string>
     <string name="setting_read_events_aloud">Ler também entradas, saídas, mudanças de nick e outros eventos</string>
     <string name="setting_read_events_aloud_desc">Só são lidos os eventos mostrados no chat. Desligado, continuam a aparecer no chat, só não são lidos em voz alta. Conexões perdidas e restabelecidas são sempre lidas.</string>
     <string name="section_accessibility">Acessibilidade</string>
@@ -779,7 +782,7 @@
     <string name="setting_restore_confirm">Isto substituirá todas as redes e configurações atuais pelas do ficheiro de cópia de segurança. As palavras-passe não estavam incluídas na cópia de segurança e terão de ser reintroduzidas. Isto não pode ser desfeito.</string>
     <string name="setting_backup_error">Erro</string>
     <string name="setting_backup_done">Concluído</string>
-    <string name="setting_battery_tip">Para ficar ligado durante a noite, desative a otimização de bateria para esta app e permita a atividade em segundo plano.</string>
+    <string name="setting_battery_tip">Para continuar conectado com a tela desligada, deixe o Heydrun funcionar sem restrições em segundo plano.</string>
     <string name="setting_battery_oneplus">Dica OnePlus: bloqueia também a app nos Recentes (cadeado) e garante que a atividade em segundo plano/início automático está permitido nas definições de bateria.</string>
     <string name="setting_lang_system">Sistema</string>
     <string name="theme_matrix">Matrix</string>

@@ -420,7 +420,9 @@ translucent `gradient` over it as a readability tint).
 Screen reader props: `alt "<text>"` describes an `image`; an image without it is
 treated as decoration and skipped. `heading` makes a `text` a heading, which screen
 reader users can jump between, and the first heading also names the script's screen.
-`live` reads a `text` out whenever it changes, such as a score or whose turn it is.
+`live` reads a `text` out whenever it changes, such as a score or whose turn it is. Use it
+for changes that matter, not for text that updates every second, such as a timer: each change
+interrupts the screen reader.
 A script's pictures load only while Settings > IRC > Let scripts load images is on.
 
 A remote image loads from its URL with no bundled asset, so rich table art costs no

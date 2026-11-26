@@ -19,8 +19,11 @@
     <string name="perm_battery_title">Оставаться на связи</string>
     <string name="perm_battery_desc">Android может закрывать Heydrun в фоне ради экономии батареи. Чтобы оставаться на связи с выключенным экраном, установите для Heydrun режим батареи «Без ограничений».</string>
     <string name="battery_phone_tips">Советы для вашего телефона</string>
+    <string name="battery_phone_tips_cd">Советы для вашего телефона, открывает dontkillmyapp.com</string>
     <string name="battery_maker_note">Даже при неограниченном использовании батареи некоторые производители добавляют собственное энергосбережение, которое может закрыть Heydrun или разорвать соединение. На dontkillmyapp.com объясняется, что изменить на вашем телефоне.</string>
     <string name="perm_allow">Разрешить</string>
+    <string name="perm_allow_notifications">Разрешить уведомления</string>
+    <string name="perm_allow_battery">Разрешить работу батареи без ограничений</string>
     <string name="perm_open_settings">Открыть настройки</string>
     <string name="perm_allowed">Разрешено</string>
     <string name="perm_not_allowed">Пока не разрешено</string>
@@ -99,7 +102,7 @@
     <string name="setting_show_timestamps">Показывать метки времени</string>
     <string name="setting_timestamp_format">Формат времени (Java)</string>
     <string name="setting_hide_motd">Скрывать MOTD при подключении</string>
-    <string name="setting_read_messages_aloud">Читать сообщения вслух программой чтения с экрана</string>
+    <string name="setting_read_messages_aloud">Читать сообщения вслух</string>
     <string name="setting_read_events_aloud">Также читать входы, выходы, смены ника и другие события</string>
     <string name="setting_read_events_aloud_desc">Читаются только события, показанные в чате. Если выключено, они по-прежнему видны в чате, но не читаются вслух. О потере и восстановлении соединения сообщается всегда.</string>
     <string name="section_accessibility">Специальные возможности</string>
@@ -779,7 +782,7 @@
     <string name="setting_restore_confirm">Это заменит все текущие сети и настройки данными из файла резервной копии. Пароли не были включены в резервную копию и должны быть введены повторно. Это действие нельзя отменить.</string>
     <string name="setting_backup_error">Ошибка</string>
     <string name="setting_backup_done">Готово</string>
-    <string name="setting_battery_tip">Чтобы оставаться онлайн ночью, отключите оптимизацию батареи для этого приложения и разрешите фоновую активность.</string>
+    <string name="setting_battery_tip">Чтобы оставаться на связи с выключенным экраном, разрешите Heydrun работать в фоне без ограничений.</string>
     <string name="setting_battery_oneplus">Совет OnePlus: также заблокируйте приложение в Последних (замок) и убедитесь, что фоновая активность/автозапуск разрешены в настройках батареи.</string>
     <string name="setting_lang_system">Система</string>
     <string name="theme_matrix">Matrix</string>

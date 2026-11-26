@@ -19,8 +19,11 @@
     <string name="perm_battery_title">Kapcsolatban maradni</string>
     <string name="perm_battery_desc">Az Android az akkumulátor kímélése érdekében bezárhatja a háttérben a Heydrunt. Hogy kikapcsolt képernyővel is kapcsolatban maradj, állítsd a Heydrun akkuhasználatát Korlátlanra.</string>
     <string name="battery_phone_tips">Tippek a telefonodhoz</string>
+    <string name="battery_phone_tips_cd">Tippek a telefonodhoz, megnyitja a dontkillmyapp.com oldalt</string>
     <string name="battery_maker_note">Korlátlan akkuhasználat mellett is egyes gyártók saját energiatakarékos funkciókat adnak hozzá, amelyek így is bezárhatják a Heydrunt vagy megszakíthatják a kapcsolatát. A dontkillmyapp.com elmagyarázza, mit kell módosítani a telefonodon.</string>
     <string name="perm_allow">Engedélyezés</string>
+    <string name="perm_allow_notifications">Értesítések engedélyezése</string>
+    <string name="perm_allow_battery">Korlátlan akkuhasználat engedélyezése</string>
     <string name="perm_open_settings">Beállítások megnyitása</string>
     <string name="perm_allowed">Engedélyezve</string>
     <string name="perm_not_allowed">Még nincs engedélyezve</string>
@@ -99,7 +102,7 @@
     <string name="setting_show_timestamps">Időbélyegek megjelenítése</string>
     <string name="setting_timestamp_format">Időbélyeg formátum (Java)</string>
     <string name="setting_hide_motd">MOTD elrejtése kapcsolódáskor</string>
-    <string name="setting_read_messages_aloud">Üzenetek felolvasása képernyőolvasóval</string>
+    <string name="setting_read_messages_aloud">Üzenetek felolvasása</string>
     <string name="setting_read_events_aloud">Belépések, kilépések, névváltások és más események felolvasása is</string>
     <string name="setting_read_events_aloud_desc">Csak a csevegésben megjelenő események kerülnek felolvasásra. Kikapcsolva továbbra is látszanak a csevegésben, csak nem lesznek felolvasva. A megszakadt és helyreállt kapcsolatokat mindig felolvassa.</string>
     <string name="section_accessibility">Akadálymentesítés</string>
@@ -779,7 +782,7 @@
     <string name="setting_restore_confirm">Ez felülír minden jelenlegi hálózatot és beállítást a mentett fájlban lévőkkel. Jelszó azonban nem lett eltárolva, ezért azokat ismét meg kell adni. A művelet nem visszavonható.</string>
     <string name="setting_backup_error">Hiba</string>
     <string name="setting_backup_done">Kész</string>
-    <string name="setting_battery_tip">A kapcsolat éjjeli fenntartásához, kapcsold ki az Akkumulátor Optimalizálást az alkalmazáshoz és engedélyezd a háttérfolyamatokat.</string>
+    <string name="setting_battery_tip">Hogy kikapcsolt képernyővel is kapcsolatban maradj, engedd a Heydrunt korlátozás nélkül futni a háttérben.</string>
     <string name="setting_battery_oneplus">OnePlus tipp: zárold az alkalmazást a Legutóbbiak-ban (lakat) és ellenőrizd, hogy a háttérfolyamatok / auto-indítás engedélyezett az akkumulátorbeállításokban.</string>
     <string name="setting_lang_system">Rendszer</string>
     <string name="theme_matrix">Mátrix</string>

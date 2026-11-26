@@ -20,6 +20,8 @@ Some actions are also on the message itself, in your screen reader's actions men
 
 - **Reply to**, followed by the sender's nick.
 - **Open**, followed by the address, once for each link in the message.
+- **Join**, followed by the channel, once for each #channel the message mentions.
+- **Options for**, followed by the sender's nick: whois, private message, ignore and the rest.
 
 Links are real links, so they also appear in TalkBack's Links menu.
 
@@ -35,7 +37,7 @@ When you jump to your first unread message, to a mention, or to the message a re
 
 Heydrun can have your screen reader speak new messages as they arrive, so you don't have to move focus to hear them. Turn it on in Settings, under Accessibility:
 
-- **Read messages aloud using screen reader**: speaks new messages in the conversation on screen, while Heydrun is open. Messages fetched from history aren't read.
+- **Read messages aloud**: speaks new messages in the conversation on screen, while Heydrun is open. Messages fetched from history aren't read.
 - **Also read joins, parts, nick changes and other events**: off by default. Only events shown in the chat are read. Dropped and restored connections are always read.
 - **Also read your own messages and actions**.
 - **Read order**: "Nick, then message" or "Message, then nick".
@@ -45,6 +47,10 @@ Heydrun can have your screen reader speak new messages as they arrive, so you do
 - **Custom format (advanced)**: your own wording, using `{time}`, `{nick}` and `{message}`. For example, `{nick} says {message}`. Leave it empty to use the choices above.
 
 Connection alerts, such as a lost or restored connection, are spoken once, not repeated. They're spoken even with these settings off, and so are the results of a command you type, such as `/find` finding nothing.
+
+## Sounds
+
+Heydrun can play a short sound for what happens in the conversation on screen: new messages, your own messages, actions, notices, private messages, mentions, joins, parts and quits, and networks connecting and disconnecting. Turn them on in Settings, under Notifications, with Play sounds in the app. Each sound has its own switch, **Play** to hear it, and **Change** to use another sound. **Play sounds at** can make them follow your screen reader's volume.
 
 ## Lists and buttons
 
@@ -71,8 +77,9 @@ With a Bluetooth or USB keyboard:
 | --- | --- |
 | Enter | Send the message |
 | Shift+Enter | Start a new line in the message |
-| Tab | Complete the nick you're typing. Press again for the next match |
+| Tab | Complete the nick you're typing. Press again for the next match. With no match, Tab moves to the next control |
 | Shift+Tab | Go back to the previous nick match |
+| Escape | Cancel a reply, or leave the message field |
 | Up arrow | Bring back the message you sent before |
 | Down arrow | Go forward again through the messages you sent |
 | Page Up, Page Down | Scroll long screens |

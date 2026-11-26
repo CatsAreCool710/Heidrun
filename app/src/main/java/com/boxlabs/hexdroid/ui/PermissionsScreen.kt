@@ -41,6 +41,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.focused
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.paneTitle
@@ -136,6 +137,7 @@ fun PermissionsScreen(onContinue: () -> Unit) {
                 description = stringResource(R.string.perm_notif_desc),
                 allowed = notifAllowed,
                 buttonLabel = stringResource(if (notifDenied) R.string.perm_open_settings else R.string.perm_allow),
+                buttonDescription = stringResource(if (notifDenied) R.string.perm_open_settings else R.string.perm_allow_notifications),
                 firstFocus = true,
             ) {
                 if (Build.VERSION.SDK_INT >= 33 && !notifDenied) {
@@ -155,9 +157,11 @@ fun PermissionsScreen(onContinue: () -> Unit) {
                 description = stringResource(R.string.perm_battery_desc),
                 allowed = batteryAllowed,
                 buttonLabel = stringResource(R.string.perm_allow),
+                buttonDescription = stringResource(R.string.perm_allow_battery),
             ) { requestUnrestrictedBattery(ctx) }
             // Some makers add their own battery limits on top of Android's, so say so before
             // offering the tips, as Tasker does.
+            val tipsDescription = stringResource(R.string.battery_phone_tips_cd)
             Spacer(Modifier.height(8.dp))
             Text(
                 stringResource(R.string.battery_maker_note),
@@ -170,7 +174,9 @@ fun PermissionsScreen(onContinue: () -> Unit) {
                         Intent(Intent.ACTION_VIEW, Uri.parse(dontKillMyAppUrl())).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                     )
                 },
-                modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
+                modifier = Modifier.focusHighlight(RoundedCornerShape(50)).semantics {
+                    contentDescription = tipsDescription
+                },
             ) { Text(stringResource(R.string.battery_phone_tips)) }
             Spacer(Modifier.height(16.dp))
             Text(
@@ -206,9 +212,22 @@ private fun PermissionCard(
     description: String,
     allowed: Boolean,
     buttonLabel: String,
+    /** The button's name for the screen reader, saying what it allows. */
+    buttonDescription: String = buttonLabel,
     firstFocus: Boolean = false,
     onClick: () -> Unit,
 ) {
+    // Once allowed, the button goes, so the screen reader's focus moves to the new status.
+    var wasAllowed by remember { mutableStateOf(allowed) }
+    var focusStatus by remember { mutableStateOf(false) }
+    LaunchedEffect(allowed) {
+        if (allowed && !wasAllowed) {
+            focusStatus = true
+            kotlinx.coroutines.delay(1000)
+            focusStatus = false
+        }
+        wasAllowed = allowed
+    }
     Card(modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
@@ -222,11 +241,9 @@ private fun PermissionCard(
                 status,
                 style = MaterialTheme.typography.labelLarge,
                 color = if (allowed) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-                // Read out when it changes, after the system prompt or a trip to settings.
-                // A live region is only read reliably with its text as contentDescription too.
                 modifier = Modifier.semantics {
                     contentDescription = status
-                    liveRegion = LiveRegionMode.Polite
+                    if (focusStatus) focused = true
                 }
             )
             if (!allowed) {
@@ -236,7 +253,7 @@ private fun PermissionCard(
                         .then(if (firstFocus) Modifier.tvInitialFocus() else Modifier)
                         .focusHighlight(RoundedCornerShape(50))
                 ) {
-                    Text(buttonLabel)
+                    Text(buttonLabel, modifier = Modifier.semantics { contentDescription = buttonDescription })
                 }
             }
         }

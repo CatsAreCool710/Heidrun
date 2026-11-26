@@ -19,8 +19,11 @@
     <string name="perm_battery_title">Pozostań połączony</string>
     <string name="perm_battery_desc">Android może zamykać Heydrun w tle, aby oszczędzać baterię. Aby pozostać połączonym przy wyłączonym ekranie, ustaw zużycie baterii przez Heydrun na Bez ograniczeń.</string>
     <string name="battery_phone_tips">Wskazówki dla Twojego telefonu</string>
+    <string name="battery_phone_tips_cd">Wskazówki dla Twojego telefonu, otwiera dontkillmyapp.com</string>
     <string name="battery_maker_note">Nawet przy nieograniczonym zużyciu baterii niektórzy producenci dodają własne oszczędzanie energii, które może zamknąć Heydrun lub przerwać połączenie. dontkillmyapp.com wyjaśnia, co zmienić w Twoim telefonie.</string>
     <string name="perm_allow">Zezwól</string>
+    <string name="perm_allow_notifications">Zezwól na powiadomienia</string>
+    <string name="perm_allow_battery">Zezwól na nieograniczone zużycie baterii</string>
     <string name="perm_open_settings">Otwórz ustawienia</string>
     <string name="perm_allowed">Dozwolone</string>
     <string name="perm_not_allowed">Jeszcze niedozwolone</string>
@@ -99,7 +102,7 @@
     <string name="setting_show_timestamps">Pokaż znaczniki czasu</string>
     <string name="setting_timestamp_format">Format czasu (Java)</string>
     <string name="setting_hide_motd">Ukryj MOTD przy połączeniu</string>
-    <string name="setting_read_messages_aloud">Odczytuj wiadomości na głos czytnikiem ekranu</string>
+    <string name="setting_read_messages_aloud">Czytaj wiadomości na głos</string>
     <string name="setting_read_events_aloud">Odczytuj też wejścia, wyjścia, zmiany nicka i inne zdarzenia</string>
     <string name="setting_read_events_aloud_desc">Odczytywane są tylko zdarzenia widoczne w czacie. Po wyłączeniu nadal są widoczne w czacie, tylko nie są odczytywane. Utrata i przywrócenie połączenia są zawsze odczytywane.</string>
     <string name="section_accessibility">Ułatwienia dostępu</string>
@@ -779,7 +782,7 @@
     <string name="setting_restore_confirm">Spowoduje to zastąpienie wszystkich bieżących sieci i ustawień tymi z pliku kopii zapasowej. Hasła nie zostały uwzględnione w kopii zapasowej i będą musiały zostać ponownie wprowadzone. Tej operacji nie można cofnąć.</string>
     <string name="setting_backup_error">Błąd</string>
     <string name="setting_backup_done">Gotowe</string>
-    <string name="setting_battery_tip">Aby pozostać połączonym przez noc, wyłącz optymalizację baterii dla tej aplikacji i zezwól na aktywność w tle.</string>
+    <string name="setting_battery_tip">Aby pozostać połączonym przy wyłączonym ekranie, pozwól Heydrun działać w tle bez ograniczeń.</string>
     <string name="setting_battery_oneplus">Wskazówka OnePlus: zablokuj też aplikację w ostatnich (kłódka) i upewnij się, że aktywność w tle/automatyczne uruchamianie jest dozwolone w ustawieniach baterii.</string>
     <string name="setting_lang_system">System</string>
     <string name="theme_matrix">Matrix</string>

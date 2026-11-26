@@ -19,8 +19,11 @@
     <string name="perm_battery_title">保持连接</string>
     <string name="perm_battery_desc">Android 可能会为节省电量而关闭后台的 Heydrun。若要在屏幕关闭时保持连接，请将 Heydrun 的电池使用设为“不受限制”。</string>
     <string name="battery_phone_tips">适用于你手机的提示</string>
+    <string name="battery_phone_tips_cd">适用于你手机的提示，将打开 dontkillmyapp.com</string>
     <string name="battery_maker_note">即使电池使用设为不受限制，部分手机厂商也会加入自己的省电机制，仍可能关闭 Heydrun 或断开其连接。dontkillmyapp.com 会说明你的手机需要更改哪些设置。</string>
     <string name="perm_allow">允许</string>
+    <string name="perm_allow_notifications">允许通知</string>
+    <string name="perm_allow_battery">允许不受限制地使用电池</string>
     <string name="perm_open_settings">打开设置</string>
     <string name="perm_allowed">已允许</string>
     <string name="perm_not_allowed">尚未允许</string>
@@ -99,7 +102,7 @@
     <string name="setting_show_timestamps">显示时间戳</string>
     <string name="setting_timestamp_format">时间格式 (Java)</string>
     <string name="setting_hide_motd">连接时隐藏 MOTD</string>
-    <string name="setting_read_messages_aloud">使用屏幕阅读器朗读消息</string>
+    <string name="setting_read_messages_aloud">朗读消息</string>
     <string name="setting_read_events_aloud">同时朗读加入、离开、昵称变更等事件</string>
     <string name="setting_read_events_aloud_desc">只朗读聊天中显示的事件。关闭后它们仍会显示在聊天中，只是不会被朗读。连接断开和恢复总会朗读。</string>
     <string name="section_accessibility">无障碍</string>
@@ -779,7 +782,7 @@
     <string name="setting_restore_confirm">这将用备份文件中的网络和设置替换所有当前的网络和设置。备份中不包含密码，需要重新输入。 此操作无法撤销。</string>
     <string name="setting_backup_error">错误</string>
     <string name="setting_backup_done">完成</string>
-    <string name="setting_battery_tip">要整夜保持连接，请为此应用禁用电池优化并允许后台活动。</string>
+    <string name="setting_battery_tip">若要在屏幕关闭时保持连接，请允许 Heydrun 在后台不受限制地运行。</string>
     <string name="setting_battery_oneplus">OnePlus 提示：在最近任务中锁定应用（挂锁），并确保在电池设置中允许后台活动/自动启动。</string>
     <string name="setting_lang_system">系统</string>
     <string name="theme_matrix">Matrix</string>

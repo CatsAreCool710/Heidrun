@@ -19,8 +19,11 @@
     <string name="perm_battery_title">Verbunden bleiben</string>
     <string name="perm_battery_desc">Android kann Heydrun im Hintergrund schließen, um Akku zu sparen. Damit du bei ausgeschaltetem Bildschirm verbunden bleibst, stelle die Akkunutzung von Heydrun auf Nicht eingeschränkt.</string>
     <string name="battery_phone_tips">Tipps für dein Telefon</string>
+    <string name="battery_phone_tips_cd">Tipps für dein Telefon, öffnet dontkillmyapp.com</string>
     <string name="battery_maker_note">Auch bei nicht eingeschränkter Akkunutzung fügen manche Hersteller eigene Energiesparfunktionen hinzu, die Heydrun trotzdem beenden oder seine Verbindung trennen können. dontkillmyapp.com erklärt, was du auf deinem Telefon ändern musst.</string>
     <string name="perm_allow">Erlauben</string>
+    <string name="perm_allow_notifications">Benachrichtigungen erlauben</string>
+    <string name="perm_allow_battery">Uneingeschränkte Akkunutzung erlauben</string>
     <string name="perm_open_settings">Einstellungen öffnen</string>
     <string name="perm_allowed">Erlaubt</string>
     <string name="perm_not_allowed">Noch nicht erlaubt</string>
@@ -99,7 +102,7 @@
     <string name="setting_show_timestamps">Zeitstempel anzeigen</string>
     <string name="setting_timestamp_format">Zeitstempelformat (Java)</string>
     <string name="setting_hide_motd">MOTD beim Verbinden ausblenden</string>
-    <string name="setting_read_messages_aloud">Nachrichten mit dem Screenreader vorlesen</string>
+    <string name="setting_read_messages_aloud">Nachrichten vorlesen</string>
     <string name="setting_read_events_aloud">Auch Beitritte, Austritte, Nickwechsel und andere Ereignisse vorlesen</string>
     <string name="setting_read_events_aloud_desc">Nur Ereignisse, die im Chat angezeigt werden, werden vorgelesen. Ausgeschaltet bleiben sie im Chat sichtbar, werden aber nicht vorgelesen. Verbindungsabbrüche und Wiederverbindungen werden immer vorgelesen.</string>
     <string name="section_accessibility">Barrierefreiheit</string>
@@ -779,7 +782,7 @@
     <string name="setting_restore_confirm">Dadurch werden alle aktuellen Netzwerke und Einstellungen durch die aus der Backup-Datei ersetzt. Passwörter waren nicht im Backup enthalten und müssen neu eingegeben werden. Das lässt sich nicht rückgängig machen.</string>
     <string name="setting_backup_error">Fehler</string>
     <string name="setting_backup_done">Fertig</string>
-    <string name="setting_battery_tip">Damit die Verbindung über Nacht bestehen bleibt, deaktiviere bitte die Akkuoptimierung für diese App und erlaube Hintergrundaktivität.</string>
+    <string name="setting_battery_tip">Damit du bei ausgeschaltetem Bildschirm verbunden bleibst, lass Heydrun uneingeschränkt im Hintergrund laufen.</string>
     <string name="setting_battery_oneplus">OnePlus-Tipp: Sperre die App zusätzlich in der Übersicht (Schloss-Symbol) und stelle sicher, dass Hintergrundaktivität / automatischer Start in den Akkueinstellungen erlaubt ist.</string>
     <string name="setting_lang_system">System</string>
     <string name="theme_matrix">Matrix</string>

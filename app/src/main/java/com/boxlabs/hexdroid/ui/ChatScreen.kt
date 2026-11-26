@@ -2964,7 +2964,7 @@ fun ChatScreen(
                             text = selectionText,
                             style = MaterialTheme.typography.labelLarge,
                             color = MaterialTheme.colorScheme.onPrimaryContainer,
-                            modifier = Modifier.weight(1f).announcedError(selectionText),
+                            modifier = Modifier.weight(1f),
                         )
                         TextButton(
                             onClick = {

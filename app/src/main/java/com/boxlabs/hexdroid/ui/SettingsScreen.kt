@@ -277,12 +277,13 @@ private fun NickColourPickerDialog(
                         parseHexColour(hexText)?.let { c ->
                             val hsv = FloatArray(3)
                             android.graphics.Color.colorToHSV(c.toArgb(), hsv)
-                            hue = hsv[0]; sat = hsv[1]; value = hsv[2].coerceIn(0.1f, 1f)
+                            hue = hsv[0]; sat = hsv[1]; value = hsv[2]
                         }
                     },
                     label = { Text(stringResource(R.string.colour_hex)) },
                     singleLine = true,
-                    isError = parseHexColour(hexText) == null,
+                    // Only a complete code can be wrong; part-typed is fine.
+                    isError = hexText.removePrefix("#").length >= 6 && parseHexColour(hexText) == null,
                     modifier = Modifier.fillMaxWidth(),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Ascii, imeAction = ImeAction.Done),
                 )
@@ -370,7 +371,7 @@ private fun NickColourPickerDialog(
                 val brightLabel = stringResource(R.string.colour_brightness)
                 ColourSlider(hueLabel, hue, 0f..359f, "${hue.toInt()}°") { hue = it }
                 ColourSlider(satLabel, sat, 0f..1f, "${(sat * 100).toInt()}%") { sat = it }
-                ColourSlider(brightLabel, value, 0.1f..1f, "${(value * 100).toInt()}%") { value = it }
+                ColourSlider(brightLabel, value, 0f..1f, "${(value * 100).toInt()}%") { value = it }
             }
         }
     )
@@ -2393,6 +2394,17 @@ fun SettingsScreen(
                     // Before the buttons: unrestricted battery use isn't always enough.
                     Spacer(Modifier.height(8.dp))
                     Text(stringResource(R.string.battery_maker_note))
+                    val tipsDescription = stringResource(R.string.battery_phone_tips_cd)
+                    TextButton(onClick = {
+                        showBatteryHelpDialog = false
+                        ctx.startActivityOrToast(
+                            Intent(Intent.ACTION_VIEW, Uri.parse(dontKillMyAppUrl())).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                        )
+                    }, modifier = Modifier.focusHighlight(RoundedCornerShape(50)).semantics {
+                        contentDescription = tipsDescription
+                    }) {
+                        Text(stringResource(R.string.battery_phone_tips))
+                    }
                 }
             },
             confirmButton = {
@@ -2404,18 +2416,8 @@ fun SettingsScreen(
                 }
             },
             dismissButton = {
-                Row {
-                    TextButton(onClick = {
-                        showBatteryHelpDialog = false
-                        ctx.startActivityOrToast(
-                            Intent(Intent.ACTION_VIEW, Uri.parse(dontKillMyAppUrl())).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                        )
-                    }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
-                        Text(stringResource(R.string.battery_phone_tips))
-                    }
-                    TextButton(onClick = { showBatteryHelpDialog = false }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
-                        Text(stringResource(R.string.not_now))
-                    }
+                TextButton(onClick = { showBatteryHelpDialog = false }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
+                    Text(stringResource(R.string.not_now))
                 }
             }
         )

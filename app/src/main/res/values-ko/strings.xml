@@ -19,8 +19,11 @@
     <string name="perm_battery_title">연결 유지</string>
     <string name="perm_battery_desc">Android는 배터리를 아끼기 위해 백그라운드의 Heydrun을 종료할 수 있습니다. 화면이 꺼져도 연결을 유지하려면 Heydrun의 배터리 사용을 제한 없음으로 설정하세요.</string>
     <string name="battery_phone_tips">내 휴대폰을 위한 팁</string>
+    <string name="battery_phone_tips_cd">내 휴대폰을 위한 팁, dontkillmyapp.com 열기</string>
     <string name="battery_maker_note">배터리 사용을 제한 없음으로 해도, 일부 제조사는 자체 절전 기능을 더해 Heydrun을 종료하거나 연결을 끊을 수 있습니다. dontkillmyapp.com에서 휴대폰에서 바꿔야 할 설정을 안내합니다.</string>
     <string name="perm_allow">허용</string>
+    <string name="perm_allow_notifications">알림 허용</string>
+    <string name="perm_allow_battery">배터리 제한 없음 허용</string>
     <string name="perm_open_settings">설정 열기</string>
     <string name="perm_allowed">허용됨</string>
     <string name="perm_not_allowed">아직 허용되지 않음</string>
@@ -99,7 +102,7 @@
     <string name="setting_show_timestamps">타임스탬프 표시</string>
     <string name="setting_timestamp_format">타임스탬프 형식 (Java)</string>
     <string name="setting_hide_motd">연결 시 MOTD 숨기기</string>
-    <string name="setting_read_messages_aloud">스크린 리더로 메시지 읽어 주기</string>
+    <string name="setting_read_messages_aloud">메시지 소리 내어 읽기</string>
     <string name="setting_read_events_aloud">입장, 퇴장, 닉네임 변경 등 이벤트도 읽어 주기</string>
     <string name="setting_read_events_aloud_desc">채팅에 표시되는 이벤트만 읽어 줍니다. 끄면 채팅에는 계속 표시되고 읽어 주지만 않습니다. 연결 끊김과 복구는 항상 읽습니다.</string>
     <string name="section_accessibility">접근성</string>
@@ -779,7 +782,7 @@
     <string name="setting_restore_confirm">이렇게 하면 현재의 모든 네트워크와 설정이 백업 파일의 것으로 교체됩니다. 비밀번호는 백업에 포함되지 않았으므로 다시 입력해야 합니다. 이 작업은 취소할 수 없습니다.</string>
     <string name="setting_backup_error">오류</string>
     <string name="setting_backup_done">완료</string>
-    <string name="setting_battery_tip">밤새 연결을 유지하려면 이 앱의 배터리 최적화를 비활성화하고 백그라운드 활동을 허용하세요.</string>
+    <string name="setting_battery_tip">화면이 꺼져도 연결을 유지하려면 Heydrun이 백그라운드에서 제한 없이 실행되도록 허용하세요.</string>
     <string name="setting_battery_oneplus">OnePlus 팁: 최근 항목에서 앱을 잠그고(자물쇠) 배터리 설정에서 백그라운드 활동/자동 시작이 허용되는지 확인하세요.</string>
     <string name="setting_lang_system">시스템</string>
     <string name="theme_matrix">Matrix</string>

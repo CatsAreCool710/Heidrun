@@ -616,6 +616,8 @@ fun ChatScreen(
         )
     }
     var input by inputState
+    // Remove animations: scrolls jump, and highlights hold still instead of flashing.
+    val reduceMotion = LocalReduceMotion.current
     /** The buffer and composer on screen now, for async results that outlive the ones they started from. */
     val liveSelected by rememberUpdatedState(selected)
     val liveInputState by rememberUpdatedState(inputState)
@@ -1869,7 +1871,7 @@ fun ChatScreen(
         if (target < 0) return false
         val landOn = reversedMessages.getOrNull(target)?.id
         scope.launch {
-            runCatching { listState.animateScrollToItem(target) }
+            runCatching { listState.scrollToItemMotion(reduceMotion, target) }
             userScrolledUp = true
             hasReachedUnread = true
             a11yFocusKey = landOn
@@ -1945,11 +1947,11 @@ fun ChatScreen(
             ctrl && ev.key == Key.G -> { showSwitcher = true; true }
             ctrl && alt && ev.key == Key.S -> { viewModel?.speakUnreadSummary(); true }
             ctrl && ev.key == Key.J -> { jumpToFirstUnread(); true }
-            ctrl && ev.key == Key.MoveEnd -> { scope.launch { runCatching { listState.animateScrollToItem(0) } }; true }
+            ctrl && ev.key == Key.MoveEnd -> { scope.launch { runCatching { listState.scrollToItemMotion(reduceMotion, 0) } }; true }
             !ctrl && !alt && (ev.key == Key.PageUp || ev.key == Key.PageDown) -> {
                 // The list is newest-first, so older messages are a positive scroll.
                 val page = listState.layoutInfo.viewportSize.height * 0.9f
-                scope.launch { runCatching { listState.animateScrollBy(if (ev.key == Key.PageUp) page else -page) } }
+                scope.launch { runCatching { listState.scrollByMotion(reduceMotion, if (ev.key == Key.PageUp) page else -page) } }
                 true
             }
             else -> false
@@ -2099,15 +2101,19 @@ fun ChatScreen(
             // guard mirrors the unresolvable-anchor timeout), the next pass falls
             // through and completes with the approximate index rather than leaving
             // the anchor to interfere with future taps.
-            listState.animateScrollToItem(displayIdx)
+            listState.scrollToItemMotion(reduceMotion, displayIdx)
             return@LaunchedEffect
         }
-        listState.animateScrollToItem(displayIdx)
+        listState.scrollToItemMotion(reduceMotion, displayIdx)
         // Use the pre-built reverse map for O(1) msgId lookup instead of a linear scan.
         flickerMsgId = displayIdxToMsgIdHoisted[displayIdx]
         // The flash is only seen; move the screen reader there too.
         a11yFocusKey = flickerMsgId
-        repeat(3) {
+        if (reduceMotion) {
+            flickerAlpha.snapTo(0.38f)
+            delay(1000)
+            flickerAlpha.snapTo(0f)
+        } else repeat(3) {
             flickerAlpha.animateTo(0.38f, animationSpec = tween(durationMillis = 130))
             flickerAlpha.animateTo(0f,    animationSpec = tween(durationMillis = 220))
         }
@@ -2153,7 +2159,7 @@ fun ChatScreen(
                 val displayIdx = msgIdToDisplayIdxHoisted[targetId]
                     ?: reversedMessages.indexOfFirst { it.id == targetId }
                 if (displayIdx >= 0) {
-                    listState.animateScrollToItem(displayIdx)
+                    listState.scrollToItemMotion(reduceMotion, displayIdx)
                     a11yFocusKey = targetId
                 }
             }
@@ -2162,7 +2168,7 @@ fun ChatScreen(
                 ?: reversedMessages.indexOfFirst { it.id == targetId }
             // Focus the match too, so the screen reader reads it, not just the count.
             if (displayIdx >= 0) {
-                listState.animateScrollToItem(displayIdx)
+                listState.scrollToItemMotion(reduceMotion, displayIdx)
                 a11yFocusKey = targetId
             }
         }
@@ -4268,7 +4274,7 @@ fun ChatScreen(
                 showResizeHint = false
             }
             // Composed only while hinting: a running infinite transition asks for every frame.
-            val handleAlpha = if (showResizeHint) {
+            val handleAlpha = if (showResizeHint && !reduceMotion) {
                 val inf = rememberInfiniteTransition(label = "splitHint")
                 val pulseAlpha by inf.animateFloat(
                     initialValue = 0.25f,

@@ -21,6 +21,8 @@ package com.boxlabs.hexdroid.ui
 import android.provider.Settings
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.gestures.animateScrollBy
+import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -48,6 +50,24 @@ internal fun rememberReduceMotion(): Boolean {
     }
 }
 
+/** Remove animations, as [rememberReduceMotion] found it, for anything that moves. */
+internal val LocalReduceMotion = androidx.compose.runtime.staticCompositionLocalOf { false }
+
+/** Scrolls to [index]: animated, or straight there when [reduce] (Remove animations) is on. */
+internal suspend fun androidx.compose.foundation.lazy.LazyListState.scrollToItemMotion(reduce: Boolean, index: Int) {
+    if (reduce) scrollToItem(index) else animateScrollToItem(index)
+}
+
+/** Scrolls by [px]: animated, or straight there when [reduce] (Remove animations) is on. */
+internal suspend fun androidx.compose.foundation.lazy.LazyListState.scrollByMotion(reduce: Boolean, px: Float) {
+    if (reduce) scrollBy(px) else animateScrollBy(px)
+}
+
+/** The height of a small tappable row (a reply quote, folded joins): taller with Larger touch targets. */
+@Composable
+internal fun smallRowHeight(): androidx.compose.ui.unit.Dp =
+    if (androidx.compose.material3.LocalMinimumInteractiveComponentSize.current > 48.dp) 48.dp else 32.dp
+
 /**
  * Draws a thick frame of [color] round everything, for a moment, each time [events] fires: a
  * mention or private message seen without hearing it. With Remove animations on it shows and
@@ -56,7 +76,7 @@ internal fun rememberReduceMotion(): Boolean {
 @Composable
 internal fun Modifier.mentionFlash(events: Flow<Unit>, color: Color): Modifier {
     val alpha = remember { Animatable(0f) }
-    val reduceMotion = rememberReduceMotion()
+    val reduceMotion = LocalReduceMotion.current
     LaunchedEffect(events, reduceMotion) {
         events.collect {
             alpha.snapTo(1f)

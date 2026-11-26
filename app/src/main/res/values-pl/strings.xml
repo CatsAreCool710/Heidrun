@@ -130,6 +130,8 @@
     <string name="setting_speech_brief_desc">Krótsze wiadomości dla monitorów brajlowskich i mowy: bez godziny, bez „37 z 400” i bez user@host przy wejściach i wyjściach. Ekran nadal je pokazuje.</string>
     <string name="setting_flash_mention">Błysk przy wzmiankach</string>
     <string name="setting_flash_mention_desc">Kolorowa ramka na chwilę pojawia się wokół ekranu, gdy ktoś cię wspomni lub wyśle prywatną wiadomość, gdy Heydrun jest otwarty – gdy nie słyszysz dźwięków.</string>
+    <string name="setting_larger_targets">Większe obszary dotyku</string>
+    <string name="setting_larger_targets_desc">Przyciski, przełączniki i inne kontrolki przyjmują dotyk na co najmniej 56 dp zamiast 48, a cytaty odpowiedzi i zgrupowane wejścia są wyższe, dla mniej precyzyjnych dotknięć.</string>
     <string name="setting_speech_symbols">Emoji w wiadomościach</string>
     <string name="setting_speech_symbols_desc">Jak emoji są czytane i pokazywane na monitorze brajlowskim. Licz powtórzenia czyta serię tego samego raz z liczbą, np. 3 i nazwę, zamiast każdego.</string>
     <string name="speech_symbols_screen_reader">Tak, jak czyta je czytnik ekranu</string>

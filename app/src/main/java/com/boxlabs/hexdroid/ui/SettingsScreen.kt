@@ -2022,6 +2022,14 @@ fun SettingsScreen(
                         Text(stringResource(R.string.setting_speech_engine_desc), style = MaterialTheme.typography.bodySmall)
                     }
                 }
+                item(key = "larger_targets") {
+                    Column(Modifier.fillMaxWidth()) {
+                        SettingToggle(stringResource(R.string.setting_larger_targets), s.largerTargets) {
+                            onUpdate { copy(largerTargets = !largerTargets) }
+                        }
+                        Text(stringResource(R.string.setting_larger_targets_desc), style = MaterialTheme.typography.bodySmall)
+                    }
+                }
                 item(key = "flash_mention") {
                     Column(Modifier.fillMaxWidth()) {
                         SettingToggle(stringResource(R.string.setting_flash_mention), s.flashOnMention) {

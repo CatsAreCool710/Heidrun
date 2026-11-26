@@ -209,6 +209,7 @@ internal fun SingleMessageItem(
     val channelLabels = channels.map { stringResource(R.string.chat_join_channel, it) }
     val findCurrentLabel = stringResource(R.string.chat_find_current)
     val listPosition = LocalListPosition.current
+    val reduceMotion = LocalReduceMotion.current
     // The same words read-aloud uses, so swiping and listening agree (order, time, brackets).
     val spokenText = LocalMessageSpeech.current?.invoke(m)
     // For readable mIRC colours. A theme change rebuilds the whole tree, so it needn't be a key.
@@ -348,7 +349,7 @@ internal fun SingleMessageItem(
                     // O(1): index already resolved above via msgStrToDisplayIdx.
                     if (replyDisplayIdx >= 0) {
                         scope.launch {
-                            listState.animateScrollToItem(replyDisplayIdx)
+                            listState.scrollToItemMotion(reduceMotion, replyDisplayIdx)
                             onJumpedToReply(m.replyToMsgId)
                         }
                     }

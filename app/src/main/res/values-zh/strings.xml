@@ -130,6 +130,8 @@
     <string name="setting_speech_brief_desc">为盲文显示器和语音缩短消息：不含时间、不含“400 条中的第 37 条”，加入/离开/退出中不含 user@host。屏幕上仍会显示。</string>
     <string name="setting_flash_mention">提及时闪烁</string>
     <string name="setting_flash_mention_desc">Heydrun 打开时，有人提及你或给你发私信，屏幕边缘会短暂显示彩色边框，适合听不到声音时使用。</string>
+    <string name="setting_larger_targets">更大的触控区域</string>
+    <string name="setting_larger_targets_desc">按钮、开关等控件的触控范围至少为 56 dp（而非 48），回复引用和合并的加入行也会更高，适合不太精确的点按。</string>
     <string name="setting_speech_symbols">消息中的表情符号</string>
     <string name="setting_speech_symbols_desc">表情符号如何朗读并在盲文显示器上显示。“计数重复”会把一串相同的表情只读一次并带上数量，例如“3”加名称，而不是逐个朗读。</string>
     <string name="speech_symbols_screen_reader">按屏幕阅读器的方式</string>

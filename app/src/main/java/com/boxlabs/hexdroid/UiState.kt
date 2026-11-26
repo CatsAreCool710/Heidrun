@@ -303,6 +303,8 @@ data class UiSettings(
     val speechBusySummary: Boolean = false,
     /** While the app is open, read mentions and private messages from conversations not on screen. */
     val announceOtherConversations: Boolean = false,
+    /** Touch targets of at least 56 dp instead of Material's 48, and taller small rows. */
+    val largerTargets: Boolean = false,
     /** Flash a frame round the screen for mentions and private messages while the app is open. */
     val flashOnMention: Boolean = false,
     /** How emoji in messages are read and brailled. */

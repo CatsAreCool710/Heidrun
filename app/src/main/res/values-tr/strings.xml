@@ -130,6 +130,8 @@
     <string name="setting_speech_brief_desc">Braille ekranlar ve konuşma için daha kısa: saat yok, \"400\'de 37\" yok, katılma/ayrılma/çıkışlarda user@host yok. Ekran yine gösterir.</string>
     <string name="setting_flash_mention">Bahsedilince ekranı yak</string>
     <string name="setting_flash_mention_desc">Heydrun açıkken sizden bahsedildiğinde veya özel mesaj geldiğinde ekranın çevresinde bir an renkli çerçeve görünür; sesleri duyamadığınızda işe yarar.</string>
+    <string name="setting_larger_targets">Daha büyük dokunma alanları</string>
+    <string name="setting_larger_targets_desc">Düğmeler, anahtarlar ve diğer denetimler dokunuşları 48 yerine en az 56 dp alanda alır; yanıt alıntıları ve gruplanmış katılmalar daha uzun olur, daha az hassas dokunuşlar için.</string>
     <string name="setting_speech_symbols">Mesajlardaki emojiler</string>
     <string name="setting_speech_symbols_desc">Emojilerin nasıl okunacağı ve Braille ekranda gösterileceği. Tekrarları say, aynı emoji dizisini her birini değil, 3 ve adı gibi sayısıyla bir kez söyler.</string>
     <string name="speech_symbols_screen_reader">Ekran okuyucunun okuduğu gibi</string>

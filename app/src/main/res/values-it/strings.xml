@@ -130,6 +130,8 @@
     <string name="setting_speech_brief_desc">Messaggi più brevi per barre braille e voce: senza ora, senza «37 di 400» e senza user@host in ingressi, uscite e disconnessioni. Lo schermo li mostra ancora.</string>
     <string name="setting_flash_mention">Lampeggio per le menzioni</string>
     <string name="setting_flash_mention_desc">Una cornice colorata appare per un attimo intorno allo schermo quando vieni menzionato o ricevi un messaggio privato con Heydrun aperto, se non senti i suoni.</string>
+    <string name="setting_larger_targets">Aree di tocco più grandi</string>
+    <string name="setting_larger_targets_desc">Pulsanti, interruttori e altri controlli accettano tocchi su almeno 56 dp invece di 48, e citazioni di risposta e ingressi raggruppati sono più alti, per tocchi meno precisi.</string>
     <string name="setting_speech_symbols">Emoji nei messaggi</string>
     <string name="setting_speech_symbols_desc">Come gli emoji vengono letti e mostrati sulla barra braille. Conta le ripetizioni dice una serie dello stesso una volta sola con quanti sono, come 3 e il nome, invece di ciascuno.</string>
     <string name="speech_symbols_screen_reader">Come li legge lo screen reader</string>

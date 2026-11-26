@@ -130,6 +130,8 @@
     <string name="setting_speech_brief_desc">점자 디스플레이와 음성을 위해 메시지를 짧게 합니다. 시간, \"400개 중 37\", 입장·퇴장·종료의 user@host를 뺍니다. 화면에는 계속 보입니다.</string>
     <string name="setting_flash_mention">멘션 시 화면 깜박임</string>
     <string name="setting_flash_mention_desc">Heydrun이 열려 있을 때 멘션이나 개인 메시지를 받으면 화면 가장자리에 색 테두리가 잠깐 나타납니다. 소리를 들을 수 없을 때를 위한 기능입니다.</string>
+    <string name="setting_larger_targets">더 큰 터치 영역</string>
+    <string name="setting_larger_targets_desc">버튼, 스위치 등 컨트롤이 48 대신 최소 56 dp 범위에서 터치를 받고, 답장 인용과 묶인 입장 줄도 더 높아집니다. 정확히 누르기 어려울 때 좋습니다.</string>
     <string name="setting_speech_symbols">메시지의 이모지</string>
     <string name="setting_speech_symbols_desc">이모지를 읽고 점자 디스플레이에 보여 주는 방식입니다. 반복 세기는 같은 이모지가 이어지면 하나씩 읽지 않고 3과 이름처럼 개수와 함께 한 번 읽습니다.</string>
     <string name="speech_symbols_screen_reader">스크린 리더가 읽는 대로</string>

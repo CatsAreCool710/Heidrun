@@ -130,6 +130,8 @@
     <string name="setting_speech_brief_desc">Kürzere Nachrichten für Braillezeilen und Sprache: keine Uhrzeit, kein „37 von 400“ und kein user@host bei Beitritten, Austritten und Quits. Der Bildschirm zeigt sie weiterhin.</string>
     <string name="setting_flash_mention">Bei Erwähnungen aufblinken</string>
     <string name="setting_flash_mention_desc">Ein farbiger Rahmen erscheint kurz am Bildschirmrand, wenn du erwähnt wirst oder eine private Nachricht bekommst, solange Heydrun offen ist – falls du die Töne nicht hörst.</string>
+    <string name="setting_larger_targets">Größere Tippflächen</string>
+    <string name="setting_larger_targets_desc">Schaltflächen, Schalter und andere Bedienelemente nehmen Berührungen auf mindestens 56 dp statt 48 an, und Antwortzitate und zusammengefasste Beitritte werden höher, für ungenauere Tipps.</string>
     <string name="setting_speech_symbols">Emoji in Nachrichten</string>
     <string name="setting_speech_symbols_desc">Wie Emoji gelesen und auf der Braillezeile gezeigt werden. Wiederholungen zählen sagt eine Reihe gleicher einmal mit Anzahl, etwa 3 und dann den Namen, statt jedes einzeln.</string>
     <string name="speech_symbols_screen_reader">Wie der Screenreader sie liest</string>

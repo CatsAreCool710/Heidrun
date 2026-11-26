@@ -192,7 +192,7 @@ internal fun ReplyQuote(
         modifier = Modifier
             .fillMaxWidth()
             // Full width already; 32dp tall makes it a fair target too.
-            .heightIn(min = 32.dp)
+            .heightIn(min = smallRowHeight())
             .focusHighlight(RoundedCornerShape(4.dp))
             // Jumps to the original, or fetches it when outside the loaded window.
             .clickable(
@@ -356,7 +356,7 @@ internal fun PresenceSummary(msgs: List<com.boxlabs.hexdroid.UiMessage>, onShow:
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier
             .fillMaxWidth()
-            .heightIn(min = 32.dp)
+            .heightIn(min = smallRowHeight())
             .focusHighlight(RoundedCornerShape(4.dp))
             .clickable(onClickLabel = stringResource(R.string.presence_show), onClick = onShow)
             .padding(vertical = 4.dp),

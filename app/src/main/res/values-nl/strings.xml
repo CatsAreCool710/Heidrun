@@ -130,6 +130,8 @@
     <string name="setting_speech_brief_desc">Kortere berichten voor brailleleesregels en spraak: geen tijd, geen \"37 van 400\" en geen user@host bij joins, parts en quits. Het scherm toont ze nog.</string>
     <string name="setting_flash_mention">Flitsen bij vermeldingen</string>
     <string name="setting_flash_mention_desc">Er verschijnt even een gekleurde rand rond het scherm als je wordt vermeld of een privébericht krijgt terwijl Heydrun open is, voor als je de geluiden niet hoort.</string>
+    <string name="setting_larger_targets">Grotere aanraakgebieden</string>
+    <string name="setting_larger_targets_desc">Knoppen, schakelaars en andere bediening reageren op aanrakingen over minstens 56 dp in plaats van 48, en antwoordcitaten en gegroepeerde joins worden hoger, voor minder precieze tikken.</string>
     <string name="setting_speech_symbols">Emoji in berichten</string>
     <string name="setting_speech_symbols_desc">Hoe emoji worden voorgelezen en op een brailleleesregel getoond. Herhalingen tellen zegt een reeks van dezelfde één keer met het aantal, zoals 3 en dan de naam, in plaats van elk.</string>
     <string name="speech_symbols_screen_reader">Zoals de schermlezer ze leest</string>

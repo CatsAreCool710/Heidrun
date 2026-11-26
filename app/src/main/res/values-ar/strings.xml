@@ -130,6 +130,8 @@
     <string name="setting_speech_brief_desc">رسائل أقصر لأسطر برايل والكلام: بلا وقت، وبلا «37 من 400»، وبلا user@host في الانضمام والمغادرة والخروج. تبقى ظاهرة على الشاشة.</string>
     <string name="setting_flash_mention">وميض للإشارات</string>
     <string name="setting_flash_mention_desc">يظهر إطار ملون حول الشاشة لحظة عند الإشارة إليك أو تلقي رسالة خاصة أثناء فتح Heydrun، لمن لا يسمع الأصوات.</string>
+    <string name="setting_larger_targets">أهداف لمس أكبر</string>
+    <string name="setting_larger_targets_desc">تستقبل الأزرار والمفاتيح وعناصر التحكم الأخرى اللمس على 56 dp على الأقل بدل 48، وتصبح اقتباسات الرد والانضمامات المجمعة أطول، للنقر الأقل دقة.</string>
     <string name="setting_speech_symbols">الرموز التعبيرية في الرسائل</string>
     <string name="setting_speech_symbols_desc">كيفية قراءة الرموز التعبيرية وعرضها على سطر برايل. «عدّ المتكرر» يقرأ سلسلة الرمز نفسه مرة واحدة مع عددها، مثل 3 ثم اسمه، بدل كل واحد.</string>
     <string name="speech_symbols_screen_reader">كما يقرؤها قارئ الشاشة</string>

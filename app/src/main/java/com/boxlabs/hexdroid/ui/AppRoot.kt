@@ -35,6 +35,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.key
 import androidx.compose.runtime.getValue
@@ -210,6 +211,7 @@ fun AppRoot(
     }
 
 
+    val reduceMotion = rememberReduceMotion()
     val themeMode = state.settings.themeMode
     val darkTheme = when (themeMode) {
         ThemeMode.DARK, ThemeMode.MATRIX, ThemeMode.TERMINAL, ThemeMode.HIGH_CONTRAST_DARK -> true
@@ -281,6 +283,9 @@ fun AppRoot(
         CompositionLocalProvider(
             LocalDensity provides scaledDensity,
             LocalTourRegistry provides tourRegistry,
+            LocalReduceMotion provides reduceMotion,
+            androidx.compose.material3.LocalMinimumInteractiveComponentSize provides
+                (if (state.settings.largerTargets) 56.dp else 48.dp),
             com.boxlabs.hexdroid.ui.script.LocalScriptImagesAllowed provides state.settings.scriptImagesEnabled,
         ) {
 

@@ -143,7 +143,7 @@
     <string name="setting_busy_summary">Summarise busy conversations</string>
     <string name="setting_busy_summary_desc">When lines come faster than they can be read, read a count once it quiets down, such as \"12 more messages in #linux\", instead of every line. Mentions are always read.</string>
     <string name="setting_announce_other">Announce mentions from other conversations</string>
-    <string name="setting_announce_other_desc">While Heydrun is open, read mentions and private messages from conversations you aren\'t looking at, such as \"alice in #rust: hi\", with their sound. Ctrl+Alt+S reads how many conversations are unread.</string>
+    <string name="setting_announce_other_desc">While Heydrun is open, read mentions and private messages from conversations you aren\'t looking at, such as \"alice in #rust: hi\", with their sound. Ctrl+Shift+S reads how many conversations are unread.</string>
     <string name="setting_typing_alert">Someone typing</string>
     <string name="setting_typing_alert_desc">When someone starts typing to you in a private conversation, while Heydrun is open. Only some servers and apps send this. Each conversation, channels too, can choose its own in its settings.</string>
     <string name="setting_speech_brief">Brief wording</string>
@@ -169,6 +169,10 @@
     <string name="key_unread_summary">Say what\'s unread</string>
     <string name="key_first_unread">Jump to the first unread message</string>
     <string name="key_newest">Jump to the newest message</string>
+    <string name="key_prev_active">Previous buffer with activity</string>
+    <string name="key_review_previous">Read the message before</string>
+    <string name="key_review_next">Read the message after</string>
+    <string name="key_review_newest">Read the newest message</string>
     <string name="key_change_title">Change key</string>
     <string name="key_press_for">Press the keys for %1$s. Escape cancels.</string>
     <string name="key_waiting">Waiting for keys</string>
@@ -459,7 +463,7 @@
     <string name="tour_connect_title">Connect</string>
     <string name="tour_connect_body">Choose Connect beside a network to connect to it. You can be connected to several networks at once.</string>
     <string name="tour_switcher_title">Buffer list</string>
-    <string name="tour_switcher_body">The Buffer list button, at the top left, opens the list of every server, channel and private message you have open, with unread counts; choose one to go to it. On a wide screen the list stays on the left. With a keyboard, Ctrl+G goes to one by name, and Alt+1 to Alt+0 by number.</string>
+    <string name="tour_switcher_body">The Buffer list button, at the top left, opens the list of every server, channel and private message you have open, with unread counts; choose one to go to it. On a wide screen the list stays on the left. With a keyboard, Ctrl+G goes to one by name, and Ctrl+1 to Ctrl+0 by number.</string>
     <string name="tour_send_title">Send messages</string>
     <string name="tour_send_body">The message field is at the bottom. Type there to chat; slash commands work too: /join #channel, /msg nick text, /part, /whois nick, /me action text, and more.</string>
     <string name="tour_more_title">More actions</string>
@@ -478,7 +482,7 @@
     <string name="tour_replay_title">Replay this tour</string>
     <string name="tour_replay_body">You can run the walkthrough again any time from Settings, under Intro tour. Choose Done to finish.</string>
     <string name="tour_a11y_title">Screen readers and keyboards</string>
-    <string name="tour_a11y_body">Settings, Accessibility can read new messages aloud, play sounds or vibrate, and say who\'s typing. With a keyboard, Ctrl+1 to Ctrl+0 read recent messages, Alt+A goes to the next conversation with activity, and /set changes any setting. The user guide lists everything.</string>
+    <string name="tour_a11y_body">Settings, Accessibility can read new messages aloud, play sounds or vibrate, and say who\'s typing. With a keyboard, Ctrl+Shift+1 to Ctrl+Shift+0 read recent messages, Ctrl+Shift+A goes to the next conversation with activity, and /set changes any setting. The user guide lists everything.</string>
 
     <!-- Language names -->
     <string name="lang_en" translatable="false">English</string>

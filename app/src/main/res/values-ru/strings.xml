@@ -143,7 +143,7 @@
     <string name="setting_busy_summary">Сводка для оживлённых разговоров</string>
     <string name="setting_busy_summary_desc">Если строки приходят быстрее, чем их можно прочитать, после затишья читается число, например «ещё 12 сообщений в #linux», а не каждая строка. Упоминания читаются всегда.</string>
     <string name="setting_announce_other">Объявлять упоминания из других разговоров</string>
-    <string name="setting_announce_other_desc">Пока Heydrun открыт, читает упоминания и личные сообщения из разговоров, которые вы не смотрите, например «alice в #rust: привет», со звуком. Ctrl+Alt+S говорит, сколько разговоров непрочитано.</string>
+    <string name="setting_announce_other_desc">Пока Heydrun открыт, читает упоминания и личные сообщения из разговоров, которые вы не смотрите, например «alice в #rust: привет», со звуком. Ctrl+Shift+S говорит, сколько разговоров непрочитано.</string>
     <string name="setting_typing_alert">Кто-то печатает</string>
     <string name="setting_typing_alert_desc">Когда кто-то начинает писать вам в личном разговоре, пока Heydrun открыт. Это отправляют лишь некоторые серверы и приложения. Каждый разговор, и каналы тоже, может выбрать своё в настройках.</string>
     <string name="setting_speech_brief">Краткие формулировки</string>
@@ -169,6 +169,10 @@
     <string name="key_unread_summary">Сказать о непрочитанном</string>
     <string name="key_first_unread">К первому непрочитанному</string>
     <string name="key_newest">К самому новому сообщению</string>
+    <string name="key_prev_active">Предыдущий активный буфер</string>
+    <string name="key_review_previous">Прочитать предыдущее сообщение</string>
+    <string name="key_review_next">Прочитать следующее сообщение</string>
+    <string name="key_review_newest">Прочитать самое новое сообщение</string>
     <string name="key_change_title">Изменить клавишу</string>
     <string name="key_press_for">Нажмите клавиши для «%1$s». Escape — отмена.</string>
     <string name="key_waiting">Ожидание клавиш</string>
@@ -455,7 +459,7 @@
     <string name="tour_connect_title">Подключиться</string>
     <string name="tour_connect_body">Выберите «Подключиться» рядом с сетью. Можно быть подключённым к нескольким сетям сразу.</string>
     <string name="tour_switcher_title">Список буферов</string>
-    <string name="tour_switcher_body">Кнопка «Список буферов» слева вверху открывает список открытых серверов, каналов и личных сообщений с числом непрочитанных; выберите нужный. На широком экране список остаётся слева. С клавиатуры Ctrl+G — по имени, Alt+1–Alt+0 — по номеру.</string>
+    <string name="tour_switcher_body">Кнопка «Список буферов» слева вверху открывает список открытых серверов, каналов и личных сообщений с числом непрочитанных; выберите нужный. На широком экране список остаётся слева. С клавиатуры Ctrl+G — по имени, Ctrl+1–Ctrl+0 — по номеру.</string>
     <string name="tour_send_title">Отправка сообщений</string>
     <string name="tour_send_body">Поле сообщения внизу. Пишите в нём; работают и команды: /join #канал, /msg ник текст, /part, /whois ник, /me действие и другие.</string>
     <string name="tour_more_title">Больше действий</string>
@@ -474,7 +478,7 @@
     <string name="tour_replay_title">Повторить тур</string>
     <string name="tour_replay_body">Тур можно пройти снова в любое время в Настройках, в разделе «Вводный тур». Выберите «Готово», чтобы завершить.</string>
     <string name="tour_a11y_title">Программы чтения с экрана и клавиатуры</string>
-    <string name="tour_a11y_body">В разделе «Настройки», «Специальные возможности» можно включить чтение новых сообщений вслух, звуки или вибрацию и сообщения о том, кто печатает. С клавиатуры Ctrl+1–Ctrl+0 читают последние сообщения, Alt+A переходит к следующему активному разговору, /set меняет любую настройку. Всё описано в руководстве.</string>
+    <string name="tour_a11y_body">В разделе «Настройки», «Специальные возможности» можно включить чтение новых сообщений вслух, звуки или вибрацию и сообщения о том, кто печатает. С клавиатуры Ctrl+Shift+1–Ctrl+Shift+0 читают последние сообщения, Ctrl+Shift+A переходит к следующему активному разговору, /set меняет любую настройку. Всё описано в руководстве.</string>
 
     <!-- Language names -->
     <!-- <string name="lang_en" translatable="false">English</string> -->

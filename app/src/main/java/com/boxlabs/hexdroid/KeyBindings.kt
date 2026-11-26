@@ -80,18 +80,40 @@ data class KeyCombo(
 enum class ChatAction(val id: String, val labelRes: Int, val default: KeyCombo) {
     NEXT_BUFFER("next_buffer", R.string.key_next_buffer, KeyCombo(ctrl = true, keyCode = KeyEvent.KEYCODE_N)),
     PREV_BUFFER("prev_buffer", R.string.key_prev_buffer, KeyCombo(ctrl = true, keyCode = KeyEvent.KEYCODE_P)),
-    NEXT_ACTIVE("next_active", R.string.key_next_active, KeyCombo(alt = true, keyCode = KeyEvent.KEYCODE_A)),
+    NEXT_ACTIVE("next_active", R.string.key_next_active, KeyCombo(ctrl = true, shift = true, keyCode = KeyEvent.KEYCODE_A)),
+    // No key by default: irssi has none, and Alt+Shift+Up, the obvious one, is a screen reader's.
+    PREV_ACTIVE("prev_active", R.string.key_prev_active, KeyCombo(keyCode = KeyEvent.KEYCODE_UNKNOWN)),
     NEXT_NETWORK("next_network", R.string.key_next_network, KeyCombo(ctrl = true, keyCode = KeyEvent.KEYCODE_X)),
     GO_TO("go_to", R.string.switcher_title, KeyCombo(ctrl = true, keyCode = KeyEvent.KEYCODE_G)),
-    UNREAD_SUMMARY("unread_summary", R.string.key_unread_summary, KeyCombo(ctrl = true, alt = true, keyCode = KeyEvent.KEYCODE_S)),
+    UNREAD_SUMMARY("unread_summary", R.string.key_unread_summary, KeyCombo(ctrl = true, shift = true, keyCode = KeyEvent.KEYCODE_S)),
     FIRST_UNREAD("first_unread", R.string.key_first_unread, KeyCombo(ctrl = true, keyCode = KeyEvent.KEYCODE_J)),
     NEWEST("newest", R.string.key_newest, KeyCombo(ctrl = true, keyCode = KeyEvent.KEYCODE_MOVE_END)),
     STOP_SPEAKING("stop_speaking", R.string.review_stop, KeyCombo(ctrl = true, keyCode = KeyEvent.KEYCODE_SPACE)),
+    // Reviewing messages from the message field, one at a time.
+    REVIEW_PREVIOUS("review_previous", R.string.key_review_previous, KeyCombo(ctrl = true, shift = true, keyCode = KeyEvent.KEYCODE_DPAD_UP)),
+    REVIEW_NEXT("review_next", R.string.key_review_next, KeyCombo(ctrl = true, shift = true, keyCode = KeyEvent.KEYCODE_DPAD_DOWN)),
+    REVIEW_NEWEST("review_newest", R.string.key_review_newest, KeyCombo(ctrl = true, shift = true, keyCode = KeyEvent.KEYCODE_MOVE_END)),
+    ;
+
+    /** Actions for the message field, handled there rather than chat-wide. */
+    val inMessageField: Boolean get() = this == REVIEW_PREVIOUS || this == REVIEW_NEXT || this == REVIEW_NEWEST
 }
 
 /** The modifier held with the number keys: for buffers 1 to 20, or for reading recent messages. */
 enum class NumberModifier(val label: String?) {
     ALT("Alt"), CTRL("Ctrl"), CTRL_ALT("Ctrl+Alt"), ALT_SHIFT("Alt+Shift"), CTRL_SHIFT("Ctrl+Shift"), OFF(null);
+
+    /**
+     * Buffers 11 to 20: with Alt in the modifier, irssi's letter row Q to O; otherwise the number
+     * row with Alt added, so Ctrl gives Ctrl+Alt+1 to Ctrl+Alt+0.
+     */
+    val upperRowIsLetters: Boolean get() = this == ALT || this == ALT_SHIFT || this == CTRL_ALT
+
+    fun matchesUpper(ctrl: Boolean, alt: Boolean, shift: Boolean): Boolean = when (this) {
+        CTRL -> ctrl && alt && !shift
+        CTRL_SHIFT -> ctrl && alt && shift
+        else -> matches(ctrl, alt, shift)
+    }
 
     fun matches(ctrl: Boolean, alt: Boolean, shift: Boolean): Boolean = when (this) {
         ALT -> alt && !ctrl && !shift
@@ -105,7 +127,7 @@ enum class NumberModifier(val label: String?) {
 
 /** The key for [action]: the one chosen, none if turned off (saved as ""), or its default. */
 fun UiSettings.keyFor(action: ChatAction): KeyCombo? {
-    val saved = keyBindings[action.id] ?: return action.default
+    val saved = keyBindings[action.id] ?: return action.default.takeIf { it.keyCode != KeyEvent.KEYCODE_UNKNOWN }
     return if (saved.isEmpty()) null else KeyCombo.decode(saved) ?: action.default
 }
 

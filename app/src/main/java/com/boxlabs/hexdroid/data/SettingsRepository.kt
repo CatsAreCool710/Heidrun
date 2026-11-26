@@ -349,10 +349,11 @@ class SettingsRepository(private val ctx: Context) {
                 keyBindings = o.optJSONObject("keyBindings")?.let { m ->
                     m.keys().asSequence().associateWith { k -> m.optString(k, "") }
                 } ?: emptyMap(),
-                bufferNumberModifier = runCatching { com.boxlabs.hexdroid.NumberModifier.valueOf(o.optString("bufferNumberModifier", "ALT")) }
-                    .getOrDefault(com.boxlabs.hexdroid.NumberModifier.ALT),
-                reviewNumberModifier = runCatching { com.boxlabs.hexdroid.NumberModifier.valueOf(o.optString("reviewNumberModifier", "CTRL")) }
+                // Saved under new names since the defaults moved off Alt, which screen readers take.
+                bufferNumberModifier = runCatching { com.boxlabs.hexdroid.NumberModifier.valueOf(o.optString("bufferNumberKeys", "CTRL")) }
                     .getOrDefault(com.boxlabs.hexdroid.NumberModifier.CTRL),
+                reviewNumberModifier = runCatching { com.boxlabs.hexdroid.NumberModifier.valueOf(o.optString("reviewNumberKeys", "CTRL_SHIFT")) }
+                    .getOrDefault(com.boxlabs.hexdroid.NumberModifier.CTRL_SHIFT),
                 fullStrengthText = o.optBoolean("fullStrengthText", false),
                 speechSymbols = runCatching { com.boxlabs.hexdroid.SpeechSymbols.valueOf(o.optString("speechSymbols", "SCREEN_READER")) }
                     .getOrDefault(com.boxlabs.hexdroid.SpeechSymbols.SCREEN_READER),
@@ -551,8 +552,8 @@ class SettingsRepository(private val ctx: Context) {
         o.put("nickMarkers", s.nickMarkers)
         o.put("swipeToReply", s.swipeToReply)
         o.put("keyBindings", JSONObject(s.keyBindings))
-        o.put("bufferNumberModifier", s.bufferNumberModifier.name)
-        o.put("reviewNumberModifier", s.reviewNumberModifier.name)
+        o.put("bufferNumberKeys", s.bufferNumberModifier.name)
+        o.put("reviewNumberKeys", s.reviewNumberModifier.name)
         o.put("fullStrengthText", s.fullStrengthText)
         o.put("speechSymbols", s.speechSymbols.name)
         o.put("typingAlert", s.typingAlert.name)

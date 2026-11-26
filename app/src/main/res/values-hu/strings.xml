@@ -143,7 +143,7 @@
     <string name="setting_busy_summary">Forgalmas beszélgetések összegzése</string>
     <string name="setting_busy_summary_desc">Ha a sorok gyorsabban jönnek, mint ahogy felolvashatók, a csend után egy szám hangzik el, például „még 12 üzenet itt: #linux”, minden sor helyett. Az említések mindig elhangzanak.</string>
     <string name="setting_announce_other">Más beszélgetések említéseinek bemondása</string>
-    <string name="setting_announce_other_desc">Amíg a Heydrun nyitva van, felolvassa a nem nézett beszélgetések említéseit és privát üzeneteit, például „alice itt: #rust: szia”, a hangjukkal. A Ctrl+Alt+S megmondja, hány beszélgetés olvasatlan.</string>
+    <string name="setting_announce_other_desc">Amíg a Heydrun nyitva van, felolvassa a nem nézett beszélgetések említéseit és privát üzeneteit, például „alice itt: #rust: szia”, a hangjukkal. A Ctrl+Shift+S megmondja, hány beszélgetés olvasatlan.</string>
     <string name="setting_typing_alert">Valaki gépel</string>
     <string name="setting_typing_alert_desc">Amikor valaki privát beszélgetésben írni kezd neked, amíg a Heydrun nyitva van. Csak néhány szerver és alkalmazás küldi ezt. Minden beszélgetés, a csatornák is, a saját beállításaiban választhat.</string>
     <string name="setting_speech_brief">Tömör megfogalmazás</string>
@@ -169,6 +169,10 @@
     <string name="key_unread_summary">Olvasatlanok bemondása</string>
     <string name="key_first_unread">Ugrás az első olvasatlan üzenetre</string>
     <string name="key_newest">Ugrás a legújabb üzenetre</string>
+    <string name="key_prev_active">Előző aktív puffer</string>
+    <string name="key_review_previous">Előző üzenet felolvasása</string>
+    <string name="key_review_next">Következő üzenet felolvasása</string>
+    <string name="key_review_newest">Legújabb üzenet felolvasása</string>
     <string name="key_change_title">Billentyű módosítása</string>
     <string name="key_press_for">Nyomd le a(z) %1$s billentyűit. Az Escape megszakítja.</string>
     <string name="key_waiting">Billentyűre vár</string>
@@ -455,7 +459,7 @@
     <string name="tour_connect_title">Kapcsolódás</string>
     <string name="tour_connect_body">Válaszd a Csatlakozás gombot egy hálózat mellett. Egyszerre több hálózathoz is kapcsolódhatsz.</string>
     <string name="tour_switcher_title">Puffer lista</string>
-    <string name="tour_switcher_body">A bal felső Puffer lista gomb megnyitja az összes nyitott szerver, csatorna és privát üzenet listáját az olvasatlanokkal; válassz egyet az odaugráshoz. Széles képernyőn a lista balra marad. Billentyűzettel Ctrl+G név, Alt+1–Alt+0 szám szerint ugrik.</string>
+    <string name="tour_switcher_body">A bal felső Puffer lista gomb megnyitja az összes nyitott szerver, csatorna és privát üzenet listáját az olvasatlanokkal; válassz egyet az odaugráshoz. Széles képernyőn a lista balra marad. Billentyűzettel Ctrl+G név, Ctrl+1–Ctrl+0 szám szerint ugrik.</string>
     <string name="tour_send_title">Üzenetküldés</string>
     <string name="tour_send_body">Az üzenetmező alul van. Írj oda a csevegéshez; a perjeles parancsok is működnek: /join #csatorna, /msg nick szöveg, /part, /whois nick, /me cselekvés és mások.</string>
     <string name="tour_more_title">További műveletek</string>
@@ -474,7 +478,7 @@
     <string name="tour_replay_title">Bemutató újrakezdése</string>
     <string name="tour_replay_body">Az áttekintést bármikor újrakezdheted a Beállításokban, a Bemutató résznél. Befejezéshez válaszd a Kész gombot.</string>
     <string name="tour_a11y_title">Képernyőolvasók és billentyűzetek</string>
-    <string name="tour_a11y_body">A Beállítások, Akadálymentesség alatt felolvashatók az új üzenetek, hang vagy rezgés jelezhet, és bemondja, ki gépel. Billentyűzettel a Ctrl+1–Ctrl+0 a legutóbbi üzeneteket olvassa, az Alt+A a következő aktív beszélgetésre ugrik, a /set bármely beállítást módosít. A kézikönyv mindent leír.</string>
+    <string name="tour_a11y_body">A Beállítások, Akadálymentesség alatt felolvashatók az új üzenetek, hang vagy rezgés jelezhet, és bemondja, ki gépel. Billentyűzettel a Ctrl+Shift+1–Ctrl+Shift+0 a legutóbbi üzeneteket olvassa, az Ctrl+Shift+A a következő aktív beszélgetésre ugrik, a /set bármely beállítást módosít. A kézikönyv mindent leír.</string>
 
     <!-- Language names -->
     <!-- <string name="lang_en" translatable="false">English</string> -->

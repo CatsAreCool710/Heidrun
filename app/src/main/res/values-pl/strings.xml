@@ -143,7 +143,7 @@
     <string name="setting_busy_summary">Podsumowuj ruchliwe rozmowy</string>
     <string name="setting_busy_summary_desc">Gdy wiersze przychodzą szybciej, niż można je przeczytać, po uspokojeniu czytana jest liczba, np. „12 więcej wiadomości w #linux”, zamiast każdego wiersza. Wzmianki są zawsze czytane.</string>
     <string name="setting_announce_other">Ogłaszaj wzmianki z innych rozmów</string>
-    <string name="setting_announce_other_desc">Gdy Heydrun jest otwarty, czyta wzmianki i prywatne wiadomości z rozmów, których nie oglądasz, np. „alice w #rust: cześć”, z ich dźwiękiem. Ctrl+Alt+S mówi, ile rozmów jest nieprzeczytanych.</string>
+    <string name="setting_announce_other_desc">Gdy Heydrun jest otwarty, czyta wzmianki i prywatne wiadomości z rozmów, których nie oglądasz, np. „alice w #rust: cześć”, z ich dźwiękiem. Ctrl+Shift+S mówi, ile rozmów jest nieprzeczytanych.</string>
     <string name="setting_typing_alert">Ktoś pisze</string>
     <string name="setting_typing_alert_desc">Gdy ktoś zaczyna do ciebie pisać w rozmowie prywatnej, gdy Heydrun jest otwarty. Wysyłają to tylko niektóre serwery i aplikacje. Każda rozmowa, także kanały, może wybrać własne w ustawieniach.</string>
     <string name="setting_speech_brief">Zwięzłe sformułowania</string>
@@ -169,6 +169,10 @@
     <string name="key_unread_summary">Powiedz, co nieprzeczytane</string>
     <string name="key_first_unread">Przejdź do pierwszej nieprzeczytanej</string>
     <string name="key_newest">Przejdź do najnowszej wiadomości</string>
+    <string name="key_prev_active">Poprzedni aktywny bufor</string>
+    <string name="key_review_previous">Czytaj poprzednią wiadomość</string>
+    <string name="key_review_next">Czytaj następną wiadomość</string>
+    <string name="key_review_newest">Czytaj najnowszą wiadomość</string>
     <string name="key_change_title">Zmień klawisz</string>
     <string name="key_press_for">Naciśnij klawisze dla: %1$s. Escape anuluje.</string>
     <string name="key_waiting">Oczekiwanie na klawisze</string>
@@ -455,7 +459,7 @@
     <string name="tour_connect_title">Połącz</string>
     <string name="tour_connect_body">Wybierz Połącz obok sieci, by się połączyć. Możesz być połączony z kilkoma sieciami naraz.</string>
     <string name="tour_switcher_title">Lista buforów</string>
-    <string name="tour_switcher_body">Przycisk Lista buforów, w lewym górnym rogu, otwiera listę otwartych serwerów, kanałów i wiadomości prywatnych z liczbą nieprzeczytanych; wybierz jeden, by przejść. Na szerokim ekranie lista zostaje po lewej. Z klawiatury Ctrl+G przechodzi po nazwie, Alt+1–Alt+0 po numerze.</string>
+    <string name="tour_switcher_body">Przycisk Lista buforów, w lewym górnym rogu, otwiera listę otwartych serwerów, kanałów i wiadomości prywatnych z liczbą nieprzeczytanych; wybierz jeden, by przejść. Na szerokim ekranie lista zostaje po lewej. Z klawiatury Ctrl+G przechodzi po nazwie, Ctrl+1–Ctrl+0 po numerze.</string>
     <string name="tour_send_title">Wysyłanie wiadomości</string>
     <string name="tour_send_body">Pole wiadomości jest na dole. Pisz tam, by czatować; działają też polecenia: /join #kanał, /msg nick tekst, /part, /whois nick, /me akcja i inne.</string>
     <string name="tour_more_title">Więcej akcji</string>
@@ -474,7 +478,7 @@
     <string name="tour_replay_title">Powtórz przewodnik</string>
     <string name="tour_replay_body">Przewodnik możesz uruchomić ponownie w dowolnym momencie w Ustawieniach, w sekcji Przewodnik. Wybierz Gotowe, aby zakończyć.</string>
     <string name="tour_a11y_title">Czytniki ekranu i klawiatury</string>
-    <string name="tour_a11y_body">W Ustawienia, Dostępność można czytać na głos nowe wiadomości, mieć dźwięki lub wibracje i słyszeć, kto pisze. Z klawiatury Ctrl+1–Ctrl+0 czytają ostatnie wiadomości, Alt+A przechodzi do następnej aktywnej rozmowy, a /set zmienia każde ustawienie. Przewodnik opisuje wszystko.</string>
+    <string name="tour_a11y_body">W Ustawienia, Dostępność można czytać na głos nowe wiadomości, mieć dźwięki lub wibracje i słyszeć, kto pisze. Z klawiatury Ctrl+Shift+1–Ctrl+Shift+0 czytają ostatnie wiadomości, Ctrl+Shift+A przechodzi do następnej aktywnej rozmowy, a /set zmienia każde ustawienie. Przewodnik opisuje wszystko.</string>
 
     <!-- Language names -->
     <!-- <string name="lang_en" translatable="false">English</string> -->

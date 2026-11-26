@@ -143,7 +143,7 @@
     <string name="setting_busy_summary">Yoğun sohbetleri özetle</string>
     <string name="setting_busy_summary_desc">Satırlar okunabileceğinden hızlı gelirse, sakinleşince her satır yerine \"#linux içinde 12 mesaj daha\" gibi bir sayı okunur. Bahsedilmeler her zaman okunur.</string>
     <string name="setting_announce_other">Diğer sohbetlerdeki bahsedilmeleri duyur</string>
-    <string name="setting_announce_other_desc">Heydrun açıkken bakmadığınız sohbetlerdeki bahsedilmeleri ve özel mesajları \"#rust içinde alice: selam\" gibi sesiyle okur. Ctrl+Alt+S kaç sohbetin okunmadığını söyler.</string>
+    <string name="setting_announce_other_desc">Heydrun açıkken bakmadığınız sohbetlerdeki bahsedilmeleri ve özel mesajları \"#rust içinde alice: selam\" gibi sesiyle okur. Ctrl+Shift+S kaç sohbetin okunmadığını söyler.</string>
     <string name="setting_typing_alert">Biri yazıyor</string>
     <string name="setting_typing_alert_desc">Heydrun açıkken biri özel sohbette size yazmaya başladığında. Bunu yalnızca bazı sunucular ve uygulamalar gönderir. Her sohbet, kanallar da, ayarlarında kendininkini seçebilir.</string>
     <string name="setting_speech_brief">Kısa ifade</string>
@@ -169,6 +169,10 @@
     <string name="key_unread_summary">Okunmamışları söyle</string>
     <string name="key_first_unread">İlk okunmamış mesaja git</string>
     <string name="key_newest">En yeni mesaja git</string>
+    <string name="key_prev_active">Etkinliği olan önceki arabellek</string>
+    <string name="key_review_previous">Önceki mesajı oku</string>
+    <string name="key_review_next">Sonraki mesajı oku</string>
+    <string name="key_review_newest">En yeni mesajı oku</string>
     <string name="key_change_title">Tuşu değiştir</string>
     <string name="key_press_for">%1$s için tuşlara basın. Escape iptal eder.</string>
     <string name="key_waiting">Tuşlar bekleniyor</string>
@@ -455,7 +459,7 @@
     <string name="tour_connect_title">Bağlan</string>
     <string name="tour_connect_body">Bağlanmak için ağın yanındaki Bağlan\'ı seçin. Aynı anda birden fazla ağa bağlı olabilirsiniz.</string>
     <string name="tour_switcher_title">Tampon listesi</string>
-    <string name="tour_switcher_body">Sol üstteki Tampon listesi düğmesi açık tüm sunucu, kanal ve özel mesajları okunmamış sayılarıyla listeler; gitmek için birini seçin. Geniş ekranda liste solda kalır. Klavyede Ctrl+G ada göre, Alt+1–Alt+0 numaraya göre gider.</string>
+    <string name="tour_switcher_body">Sol üstteki Tampon listesi düğmesi açık tüm sunucu, kanal ve özel mesajları okunmamış sayılarıyla listeler; gitmek için birini seçin. Geniş ekranda liste solda kalır. Klavyede Ctrl+G ada göre, Ctrl+1–Ctrl+0 numaraya göre gider.</string>
     <string name="tour_send_title">Mesaj gönder</string>
     <string name="tour_send_body">Mesaj alanı en alttadır. Sohbet için oraya yazın; eğik çizgi komutları da çalışır: /join #kanal, /msg nick metin, /part, /whois nick, /me eylem ve daha fazlası.</string>
     <string name="tour_more_title">Daha fazla eylem</string>
@@ -474,7 +478,7 @@
     <string name="tour_replay_title">Bu turu tekrar oynat</string>
     <string name="tour_replay_body">Tanıtımı istediğiniz zaman Ayarlar\'daki Tanıtım turu bölümünden tekrar başlatabilirsiniz. Bitirmek için Bitti\'yi seçin.</string>
     <string name="tour_a11y_title">Ekran okuyucular ve klavyeler</string>
-    <string name="tour_a11y_body">Ayarlar, Erişilebilirlik altında yeni mesajlar sesli okunabilir, ses veya titreşim verilebilir ve kimin yazdığı söylenebilir. Klavyede Ctrl+1–Ctrl+0 son mesajları okur, Alt+A etkinliği olan sonraki sohbete gider, /set her ayarı değiştirir. Kullanım kılavuzu hepsini anlatır.</string>
+    <string name="tour_a11y_body">Ayarlar, Erişilebilirlik altında yeni mesajlar sesli okunabilir, ses veya titreşim verilebilir ve kimin yazdığı söylenebilir. Klavyede Ctrl+Shift+1–Ctrl+Shift+0 son mesajları okur, Ctrl+Shift+A etkinliği olan sonraki sohbete gider, /set her ayarı değiştirir. Kullanım kılavuzu hepsini anlatır.</string>
 
     <!-- Language names -->
     <!-- <string name="lang_en" translatable="false">English</string> -->

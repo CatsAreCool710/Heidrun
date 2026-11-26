@@ -143,7 +143,7 @@
     <string name="setting_busy_summary">Підсумки для жвавих розмов</string>
     <string name="setting_busy_summary_desc">Якщо рядки надходять швидше, ніж їх можна прочитати, після затишшя читається число, наприклад «ще 12 повідомлень у #linux», а не кожен рядок. Згадки читаються завжди.</string>
     <string name="setting_announce_other">Оголошувати згадки з інших розмов</string>
-    <string name="setting_announce_other_desc">Поки Heydrun відкритий, читає згадки та особисті повідомлення з розмов, які ви не дивитеся, наприклад «alice у #rust: привіт», зі звуком. Ctrl+Alt+S каже, скільки розмов непрочитано.</string>
+    <string name="setting_announce_other_desc">Поки Heydrun відкритий, читає згадки та особисті повідомлення з розмов, які ви не дивитеся, наприклад «alice у #rust: привіт», зі звуком. Ctrl+Shift+S каже, скільки розмов непрочитано.</string>
     <string name="setting_typing_alert">Хтось друкує</string>
     <string name="setting_typing_alert_desc">Коли хтось починає писати вам в особистій розмові, поки Heydrun відкритий. Це надсилають лише деякі сервери й застосунки. Кожна розмова, і канали теж, може вибрати своє в налаштуваннях.</string>
     <string name="setting_speech_brief">Стислі формулювання</string>
@@ -169,6 +169,10 @@
     <string name="key_unread_summary">Сказати про непрочитане</string>
     <string name="key_first_unread">До першого непрочитаного</string>
     <string name="key_newest">До найновішого повідомлення</string>
+    <string name="key_prev_active">Попередній активний буфер</string>
+    <string name="key_review_previous">Прочитати попереднє повідомлення</string>
+    <string name="key_review_next">Прочитати наступне повідомлення</string>
+    <string name="key_review_newest">Прочитати найновіше повідомлення</string>
     <string name="key_change_title">Змінити клавішу</string>
     <string name="key_press_for">Натисніть клавіші для «%1$s». Escape — скасувати.</string>
     <string name="key_waiting">Очікування клавіш</string>
@@ -455,7 +459,7 @@
     <string name="tour_connect_title">Підключення</string>
     <string name="tour_connect_body">Виберіть «Під\'єднатися» поруч із мережею. Можна бути під\'єднаним до кількох мереж одночасно.</string>
     <string name="tour_switcher_title">Список буферів</string>
-    <string name="tour_switcher_body">Кнопка «Список буферів» ліворуч угорі відкриває список відкритих серверів, каналів і особистих повідомлень із кількістю непрочитаних; виберіть потрібний. На широкому екрані список лишається ліворуч. З клавіатури Ctrl+G — за назвою, Alt+1–Alt+0 — за номером.</string>
+    <string name="tour_switcher_body">Кнопка «Список буферів» ліворуч угорі відкриває список відкритих серверів, каналів і особистих повідомлень із кількістю непрочитаних; виберіть потрібний. На широкому екрані список лишається ліворуч. З клавіатури Ctrl+G — за назвою, Ctrl+1–Ctrl+0 — за номером.</string>
     <string name="tour_send_title">Надсилання повідомлень</string>
     <string name="tour_send_body">Поле повідомлення внизу. Пишіть у ньому; працюють і команди: /join #канал, /msg нік текст, /part, /whois нік, /me дія та інші.</string>
     <string name="tour_more_title">Інші дії</string>
@@ -474,7 +478,7 @@
     <string name="tour_replay_title">Повторити цей тур</string>
     <string name="tour_replay_body">Огляд можна пройти ще раз будь-коли в Налаштуваннях, у розділі «Вступний огляд». Виберіть «Готово», щоб завершити.</string>
     <string name="tour_a11y_title">Програми зчитування з екрана та клавіатури</string>
-    <string name="tour_a11y_body">У «Налаштування», «Спеціальні можливості» можна ввімкнути читання нових повідомлень уголос, звуки чи вібрацію й повідомлення про те, хто друкує. З клавіатури Ctrl+1–Ctrl+0 читають останні повідомлення, Alt+A переходить до наступної активної розмови, /set змінює будь-яке налаштування. Усе описано в посібнику.</string>
+    <string name="tour_a11y_body">У «Налаштування», «Спеціальні можливості» можна ввімкнути читання нових повідомлень уголос, звуки чи вібрацію й повідомлення про те, хто друкує. З клавіатури Ctrl+Shift+1–Ctrl+Shift+0 читають останні повідомлення, Ctrl+Shift+A переходить до наступної активної розмови, /set змінює будь-яке налаштування. Усе описано в посібнику.</string>
 
     <!-- Language names -->
     <!-- <string name="lang_en" translatable="false">English</string> -->

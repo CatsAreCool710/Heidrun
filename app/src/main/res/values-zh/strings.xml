@@ -143,7 +143,7 @@
     <string name="setting_busy_summary">汇总繁忙的对话</string>
     <string name="setting_busy_summary_desc">当消息来得太快来不及朗读时，等安静下来后朗读数量，例如“#linux 中又有 12 条消息”，而不是逐行朗读。提及总会朗读。</string>
     <string name="setting_announce_other">播报其他对话中的提及</string>
-    <string name="setting_announce_other_desc">Heydrun 打开时，朗读你未在查看的对话中的提及和私信，例如“alice 在 #rust：你好”，并播放其声音。Ctrl+Alt+S 朗读有多少对话未读。</string>
+    <string name="setting_announce_other_desc">Heydrun 打开时，朗读你未在查看的对话中的提及和私信，例如“alice 在 #rust：你好”，并播放其声音。Ctrl+Shift+S 朗读有多少对话未读。</string>
     <string name="setting_typing_alert">有人正在输入</string>
     <string name="setting_typing_alert_desc">Heydrun 打开时，有人在私聊中开始给你输入。只有部分服务器和应用会发送此信息。每个对话（包括频道）都可在其设置中自行选择。</string>
     <string name="setting_speech_brief">简洁措辞</string>
@@ -169,6 +169,10 @@
     <string name="key_unread_summary">说出未读内容</string>
     <string name="key_first_unread">跳到第一条未读消息</string>
     <string name="key_newest">跳到最新消息</string>
+    <string name="key_prev_active">上一个有动态的缓冲区</string>
+    <string name="key_review_previous">朗读上一条消息</string>
+    <string name="key_review_next">朗读下一条消息</string>
+    <string name="key_review_newest">朗读最新消息</string>
     <string name="key_change_title">更改按键</string>
     <string name="key_press_for">按下“%1$s”的按键。Escape 取消。</string>
     <string name="key_waiting">正在等待按键</string>
@@ -455,7 +459,7 @@
     <string name="tour_connect_title">连接</string>
     <string name="tour_connect_body">选择网络旁的“连接”即可连接。你可以同时连接多个网络。</string>
     <string name="tour_switcher_title">缓冲区列表</string>
-    <string name="tour_switcher_body">左上角的“缓冲区列表”按钮会打开所有已打开的服务器、频道和私信列表，并显示未读数；选择一项即可前往。宽屏上列表一直显示在左侧。使用键盘时，Ctrl+G 按名称前往，Alt+1 到 Alt+0 按编号前往。</string>
+    <string name="tour_switcher_body">左上角的“缓冲区列表”按钮会打开所有已打开的服务器、频道和私信列表，并显示未读数；选择一项即可前往。宽屏上列表一直显示在左侧。使用键盘时，Ctrl+G 按名称前往，Ctrl+1 到 Ctrl+0 按编号前往。</string>
     <string name="tour_send_title">发送消息</string>
     <string name="tour_send_body">消息输入框在底部。在这里输入即可聊天；也可以使用斜杠命令：/join #频道、/msg 昵称 文本、/part、/whois 昵称、/me 动作等。</string>
     <string name="tour_more_title">更多操作</string>
@@ -474,7 +478,7 @@
     <string name="tour_replay_title">重新播放本导览</string>
     <string name="tour_replay_body">你随时可以在“设置”的“入门导览”中再次运行此向导。选择“完成”结束。</string>
     <string name="tour_a11y_title">屏幕阅读器与键盘</string>
-    <string name="tour_a11y_body">在“设置”的“无障碍”中，可以朗读新消息、播放声音或振动，以及说出谁在输入。使用键盘时，Ctrl+1 到 Ctrl+0 朗读最近的消息，Alt+A 转到下一个有动态的对话，/set 可更改任何设置。用户指南列出了全部内容。</string>
+    <string name="tour_a11y_body">在“设置”的“无障碍”中，可以朗读新消息、播放声音或振动，以及说出谁在输入。使用键盘时，Ctrl+Shift+1 到 Ctrl+Shift+0 朗读最近的消息，Ctrl+Shift+A 转到下一个有动态的对话，/set 可更改任何设置。用户指南列出了全部内容。</string>
 
     <!-- Language names -->
     <!-- <string name="lang_en" translatable="false">English</string> -->

@@ -143,7 +143,7 @@
     <string name="setting_busy_summary">Resumir conversas movimentadas</string>
     <string name="setting_busy_summary_desc">Quando as linhas chegam mais rápido do que podem ser lidas, uma contagem é lida quando acalma, como \"mais 12 mensagens em #linux\", em vez de cada linha. Menções são sempre lidas.</string>
     <string name="setting_announce_other">Anunciar menções de outras conversas</string>
-    <string name="setting_announce_other_desc">Com o Heydrun aberto, lê menções e mensagens privadas de conversas que você não está vendo, como \"alice em #rust: oi\", com o som delas. Ctrl+Alt+S diz quantas conversas têm não lidas.</string>
+    <string name="setting_announce_other_desc">Com o Heydrun aberto, lê menções e mensagens privadas de conversas que você não está vendo, como \"alice em #rust: oi\", com o som delas. Ctrl+Shift+S diz quantas conversas têm não lidas.</string>
     <string name="setting_typing_alert">Alguém digitando</string>
     <string name="setting_typing_alert_desc">Quando alguém começa a digitar para você numa conversa privada, com o Heydrun aberto. Só alguns servidores e apps enviam isso. Cada conversa, inclusive canais, pode escolher o seu nas configurações.</string>
     <string name="setting_speech_brief">Texto breve</string>
@@ -169,6 +169,10 @@
     <string name="key_unread_summary">Dizer o não lido</string>
     <string name="key_first_unread">Ir à primeira mensagem não lida</string>
     <string name="key_newest">Ir à mensagem mais recente</string>
+    <string name="key_prev_active">Buffer anterior com atividade</string>
+    <string name="key_review_previous">Ler a mensagem anterior</string>
+    <string name="key_review_next">Ler a próxima mensagem</string>
+    <string name="key_review_newest">Ler a mensagem mais recente</string>
     <string name="key_change_title">Mudar tecla</string>
     <string name="key_press_for">Pressione as teclas para %1$s. Escape cancela.</string>
     <string name="key_waiting">Aguardando teclas</string>
@@ -455,7 +459,7 @@
     <string name="tour_connect_title">Conectar</string>
     <string name="tour_connect_body">Escolha Conectar ao lado de uma rede para se conectar. Você pode estar conectado a várias redes ao mesmo tempo.</string>
     <string name="tour_switcher_title">Lista de buffers</string>
-    <string name="tour_switcher_body">O botão Lista de buffers, no canto superior esquerdo, abre a lista de servidores, canais e mensagens privadas abertos, com os não lidos; escolha um para ir até ele. Em telas largas a lista fica à esquerda. No teclado, Ctrl+G vai pelo nome e Alt+1 a Alt+0 pelo número.</string>
+    <string name="tour_switcher_body">O botão Lista de buffers, no canto superior esquerdo, abre a lista de servidores, canais e mensagens privadas abertos, com os não lidos; escolha um para ir até ele. Em telas largas a lista fica à esquerda. No teclado, Ctrl+G vai pelo nome e Ctrl+1 a Ctrl+0 pelo número.</string>
     <string name="tour_send_title">Enviar mensagens</string>
     <string name="tour_send_body">O campo de mensagem fica embaixo. Digite ali para conversar; comandos também funcionam: /join #canal, /msg nick texto, /part, /whois nick, /me ação e mais.</string>
     <string name="tour_more_title">Mais ações</string>
@@ -474,7 +478,7 @@
     <string name="tour_replay_title">Refazer este tour</string>
     <string name="tour_replay_body">Você pode executar o tutorial novamente a qualquer momento em Configurações, em Tour de introdução. Escolha Concluído para finalizar.</string>
     <string name="tour_a11y_title">Leitores de tela e teclados</string>
-    <string name="tour_a11y_body">Em Configurações, Acessibilidade, você pode ouvir as novas mensagens em voz alta, ter sons ou vibração e saber quem está digitando. No teclado, Ctrl+1 a Ctrl+0 leem mensagens recentes, Alt+A vai à próxima conversa com atividade e /set muda qualquer configuração. O guia explica tudo.</string>
+    <string name="tour_a11y_body">Em Configurações, Acessibilidade, você pode ouvir as novas mensagens em voz alta, ter sons ou vibração e saber quem está digitando. No teclado, Ctrl+Shift+1 a Ctrl+Shift+0 leem mensagens recentes, Ctrl+Shift+A vai à próxima conversa com atividade e /set muda qualquer configuração. O guia explica tudo.</string>
 
     <!-- Language names -->
     <!-- <string name="lang_en" translatable="false">English</string> -->

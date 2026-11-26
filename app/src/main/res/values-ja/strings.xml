@@ -143,7 +143,7 @@
     <string name="setting_busy_summary">活発な会話を要約</string>
     <string name="setting_busy_summary_desc">読み上げが追いつかないほど行が届く場合、落ち着いてから「#linux に新着 12 件」のように件数を読み上げます。メンションは常に読み上げます。</string>
     <string name="setting_announce_other">他の会話のメンションを読み上げる</string>
-    <string name="setting_announce_other_desc">Heydrun を開いている間、表示していない会話のメンションとプライベートメッセージを「#rust の alice: こんにちは」のように、サウンド付きで読み上げます。Ctrl+Alt+S で未読の会話数を読み上げます。</string>
+    <string name="setting_announce_other_desc">Heydrun を開いている間、表示していない会話のメンションとプライベートメッセージを「#rust の alice: こんにちは」のように、サウンド付きで読み上げます。Ctrl+Shift+S で未読の会話数を読み上げます。</string>
     <string name="setting_typing_alert">誰かが入力中</string>
     <string name="setting_typing_alert_desc">Heydrun を開いている間、プライベート会話で誰かが入力を始めたとき。一部のサーバーとアプリだけが送信します。各会話（チャンネルも）は設定で個別に選べます。</string>
     <string name="setting_speech_brief">簡潔な表現</string>
@@ -169,6 +169,10 @@
     <string name="key_unread_summary">未読を読み上げる</string>
     <string name="key_first_unread">最初の未読メッセージへ</string>
     <string name="key_newest">最新のメッセージへ</string>
+    <string name="key_prev_active">前の動きのあるバッファ</string>
+    <string name="key_review_previous">前のメッセージを読む</string>
+    <string name="key_review_next">次のメッセージを読む</string>
+    <string name="key_review_newest">最新のメッセージを読む</string>
     <string name="key_change_title">キーを変更</string>
     <string name="key_press_for">%1$s のキーを押してください。Escape でキャンセル。</string>
     <string name="key_waiting">キー入力を待っています</string>
@@ -455,7 +459,7 @@
     <string name="tour_connect_title">接続</string>
     <string name="tour_connect_body">ネットワーク横の「接続」を選ぶと接続します。複数のネットワークに同時に接続できます。</string>
     <string name="tour_switcher_title">バッファ一覧</string>
-    <string name="tour_switcher_body">左上の「バッファ一覧」ボタンで、開いているサーバー・チャンネル・プライベートメッセージの一覧を未読数付きで開きます。選ぶと移動します。広い画面では一覧が左に表示されたままです。キーボードでは Ctrl+G で名前、Alt+1〜Alt+0 で番号で移動します。</string>
+    <string name="tour_switcher_body">左上の「バッファ一覧」ボタンで、開いているサーバー・チャンネル・プライベートメッセージの一覧を未読数付きで開きます。選ぶと移動します。広い画面では一覧が左に表示されたままです。キーボードでは Ctrl+G で名前、Ctrl+1〜Ctrl+0 で番号で移動します。</string>
     <string name="tour_send_title">メッセージを送信</string>
     <string name="tour_send_body">メッセージ欄は下にあります。ここに入力してチャットします。/join #channel、/msg nick text、/part、/whois nick、/me action text などのコマンドも使えます。</string>
     <string name="tour_more_title">その他の操作</string>
@@ -474,7 +478,7 @@
     <string name="tour_replay_title">ツアーを再生</string>
     <string name="tour_replay_body">ウォークスルーは設定の「イントロツアー」からいつでも再実行できます。「完了」を選んで終了します。</string>
     <string name="tour_a11y_title">スクリーンリーダーとキーボード</string>
-    <string name="tour_a11y_body">設定のユーザー補助で、新着メッセージの読み上げ、サウンドや振動、入力中の人の読み上げを設定できます。キーボードでは Ctrl+1〜Ctrl+0 で最近のメッセージを読み、Alt+A で次の動きのある会話へ移動し、/set で任意の設定を変更できます。詳しくはユーザーガイドへ。</string>
+    <string name="tour_a11y_body">設定のユーザー補助で、新着メッセージの読み上げ、サウンドや振動、入力中の人の読み上げを設定できます。キーボードでは Ctrl+Shift+1〜Ctrl+Shift+0 で最近のメッセージを読み、Ctrl+Shift+A で次の動きのある会話へ移動し、/set で任意の設定を変更できます。詳しくはユーザーガイドへ。</string>
 
     <!-- Language names -->
     <!-- <string name="lang_en" translatable="false">English</string> -->

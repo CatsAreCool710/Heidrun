@@ -1923,12 +1923,11 @@ fun ChatScreen(
         buffersByNet[next]?.let { g -> (listOfNotNull(g.serverKey) + g.others).firstOrNull() }?.let(onSelectBuffer)
     }
     /**
-     * Chat-wide keys, as in irssi where there is an irssi key: Alt+1 to Alt+0 and Alt+Q to
-     * Alt+O for conversations 1 to 20, Alt+A to the next with activity, Ctrl+N / Ctrl+P and
-     * Alt+Right / Left to the next or previous, Ctrl+X to the next network. Also Ctrl+Page
-     * Down / Up and Ctrl+(Shift+)Tab, Alt+Shift+Down / Up through those with unread messages,
-     * Ctrl+G to go to one by name, Page Up / Down through the messages, Ctrl+J to the first
-     * unread, Ctrl+End to the newest.
+     * Chat-wide keys, irssi-style but on Ctrl, which screen readers leave alone (TalkBack and
+     * SandFly hold Alt): Ctrl+1 to Ctrl+0 and Ctrl+Alt+1 to Ctrl+Alt+0 for buffers 1 to 20,
+     * Ctrl+N / Ctrl+P to the next or previous, Ctrl+X to the next network, Ctrl+Shift+A to the
+     * next with activity, Ctrl+G to go to one by name. Each can be changed in Settings, Keyboard
+     * shortcuts. Ctrl+Page Down / Up, Ctrl+(Shift+)Tab and Page Up / Down are fixed.
      */
     fun chatShortcut(ev: androidx.compose.ui.input.key.KeyEvent): Boolean {
         if (ev.type != KeyEventType.KeyDown) return false
@@ -1938,13 +1937,24 @@ fun ChatScreen(
         // irssi's window keys: Alt+1 to Alt+0 are 1 to 10, Alt+Q to Alt+O are 11 to 20 (the
         // modifier can be changed in Settings).
         val settings = state.settings
-        val windowNumber = if (settings.bufferNumberModifier.matches(ctrl, alt, shift)) when (ev.key) {
+        val numbers = settings.bufferNumberModifier
+        val digit = when (ev.key) {
             Key.One -> 1; Key.Two -> 2; Key.Three -> 3; Key.Four -> 4; Key.Five -> 5
             Key.Six -> 6; Key.Seven -> 7; Key.Eight -> 8; Key.Nine -> 9; Key.Zero -> 10
+            else -> 0
+        }
+        val letter = when (ev.key) {
             Key.Q -> 11; Key.W -> 12; Key.E -> 13; Key.R -> 14; Key.T -> 15
             Key.Y -> 16; Key.U -> 17; Key.I -> 18; Key.O -> 19
             else -> 0
-        } else 0
+        }
+        // 1 to 10 on the number row; 11 to 20 on irssi's letter row (Alt) or the number row with Alt added (Ctrl).
+        val windowNumber = when {
+            digit > 0 && numbers.matches(ctrl, alt, shift) -> digit
+            numbers.upperRowIsLetters && letter > 0 && numbers.matches(ctrl, alt, shift) -> letter
+            !numbers.upperRowIsLetters && digit > 0 && numbers.matchesUpper(ctrl, alt, shift) -> digit + 10
+            else -> 0
+        }
         if (windowNumber > 0) { orderedKeys.getOrNull(windowNumber - 1)?.let(onSelectBuffer); return true }
         // The keys chosen in Settings, Keyboard shortcuts.
         val combo = KeyCombo.of(ctrl, alt, shift, ev.isMetaPressed, ev.key.nativeKeyCode)
@@ -1952,28 +1962,26 @@ fun ChatScreen(
         // A key that cuts, copies or pastes still does while text is selected in the message field.
         val editingKey = combo != null && combo.ctrl && !combo.alt &&
             combo.keyCode in setOf(android.view.KeyEvent.KEYCODE_X, android.view.KeyEvent.KEYCODE_C, android.view.KeyEvent.KEYCODE_V)
-        if (action != null && !(editingKey && !input.selection.collapsed)) {
+        if (action != null && !action.inMessageField && !(editingKey && !input.selection.collapsed)) {
             when (action) {
                 ChatAction.NEXT_BUFFER -> goToRelative(1)
                 ChatAction.PREV_BUFFER -> goToRelative(-1)
                 ChatAction.NEXT_ACTIVE -> goToUnread(true)
+                ChatAction.PREV_ACTIVE -> goToUnread(false)
                 ChatAction.NEXT_NETWORK -> goToNextNetwork()
                 ChatAction.GO_TO -> showSwitcher = true
                 ChatAction.UNREAD_SUMMARY -> viewModel?.speakUnreadSummary()
                 ChatAction.FIRST_UNREAD -> jumpToFirstUnread()
                 ChatAction.NEWEST -> scope.launch { runCatching { listState.scrollToItemMotion(reduceMotion, 0) } }
                 ChatAction.STOP_SPEAKING -> viewModel?.stopSpeaking()
+                ChatAction.REVIEW_PREVIOUS, ChatAction.REVIEW_NEXT, ChatAction.REVIEW_NEWEST -> Unit
             }
             return true
         }
         return when {
-            alt && !ctrl && !shift && ev.key == Key.DirectionRight -> { goToRelative(1); true }
-            alt && !ctrl && !shift && ev.key == Key.DirectionLeft -> { goToRelative(-1); true }
             ctrl && ev.key == Key.PageDown -> { goToRelative(1); true }
             ctrl && ev.key == Key.PageUp -> { goToRelative(-1); true }
             ctrl && ev.key == Key.Tab -> { goToRelative(if (shift) -1 else 1); true }
-            alt && shift && ev.key == Key.DirectionDown -> { goToUnread(true); true }
-            alt && shift && ev.key == Key.DirectionUp -> { goToUnread(false); true }
             !ctrl && !alt && (ev.key == Key.PageUp || ev.key == Key.PageDown) -> {
                 // The list is newest-first, so older messages are a positive scroll.
                 val page = listState.layoutInfo.viewportSize.height * 0.9f
@@ -3911,9 +3919,9 @@ fun ChatScreen(
                             // attached to Android tablets, where pressing Enter would otherwise
                             // insert a newline rather than send. Preview catches the key first.
                             if (ev.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
-                            // Reviewing messages without leaving the field: Ctrl+1 to Ctrl+0 the
-                            // newest ten, Alt+Up and Down step back and forth, Alt+End the newest,
-                            // Ctrl+Space stops speech.
+                            // Reviewing messages without leaving the field: Ctrl+Shift+1 to Ctrl+Shift+0 (as set) the
+                            // newest ten; stepping back and forth and stopping speech are on the keys set in Keyboard
+                            // shortcuts (Ctrl+Shift+Up, Down and End, and Ctrl+Space, by default).
                             if (state.settings.reviewNumberModifier.matches(ev.isCtrlPressed, ev.isAltPressed, ev.isShiftPressed)) {
                                 val n = when (ev.key) {
                                     Key.One -> 1; Key.Two -> 2; Key.Three -> 3; Key.Four -> 4; Key.Five -> 5
@@ -3964,13 +3972,17 @@ fun ChatScreen(
                                     else -> {}
                                 }
                             }
-                            if (ev.isAltPressed) {
-                                when {
-                                    ev.key == Key.DirectionUp -> { reviewPrevious(); return@onPreviewKeyEvent true }
-                                    ev.key == Key.DirectionDown -> { reviewNext(); return@onPreviewKeyEvent true }
-                                    ev.key == Key.MoveEnd -> { reviewLast(1); return@onPreviewKeyEvent true }
+                            // Stepping through recent messages, on the keys set in Keyboard shortcuts.
+                            KeyCombo.of(ev.isCtrlPressed, ev.isAltPressed, ev.isShiftPressed, ev.isMetaPressed, ev.key.nativeKeyCode)
+                                ?.let { state.settings.actionFor(it) }
+                                ?.let { action ->
+                                    when (action) {
+                                        ChatAction.REVIEW_PREVIOUS -> { reviewPrevious(); return@onPreviewKeyEvent true }
+                                        ChatAction.REVIEW_NEXT -> { reviewNext(); return@onPreviewKeyEvent true }
+                                        ChatAction.REVIEW_NEWEST -> { reviewLast(1); return@onPreviewKeyEvent true }
+                                        else -> Unit
+                                    }
                                 }
-                            }
                             when (ev.key) {
                                 Key.Enter, Key.NumPadEnter -> {
                                     // Shift+Enter inserts a newline (multiline editing); plain

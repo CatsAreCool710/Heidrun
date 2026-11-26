@@ -143,7 +143,7 @@
     <string name="setting_busy_summary">Drukke gesprekken samenvatten</string>
     <string name="setting_busy_summary_desc">Komen regels sneller binnen dan ze voorgelezen kunnen worden, dan wordt na een stilte een aantal voorgelezen, zoals \"12 berichten meer in #linux\". Vermeldingen worden altijd voorgelezen.</string>
     <string name="setting_announce_other">Vermeldingen uit andere gesprekken aankondigen</string>
-    <string name="setting_announce_other_desc">Zolang Heydrun open is, worden vermeldingen en privéberichten uit gesprekken die je niet bekijkt voorgelezen, zoals \"alice in #rust: hoi\", met hun geluid. Ctrl+Alt+S zegt hoeveel gesprekken ongelezen zijn.</string>
+    <string name="setting_announce_other_desc">Zolang Heydrun open is, worden vermeldingen en privéberichten uit gesprekken die je niet bekijkt voorgelezen, zoals \"alice in #rust: hoi\", met hun geluid. Ctrl+Shift+S zegt hoeveel gesprekken ongelezen zijn.</string>
     <string name="setting_typing_alert">Iemand typt</string>
     <string name="setting_typing_alert_desc">Als iemand in een privégesprek naar je begint te typen, terwijl Heydrun open is. Alleen sommige servers en apps sturen dit. Elk gesprek, ook kanalen, kan in zijn instellingen zelf kiezen.</string>
     <string name="setting_speech_brief">Beknopte bewoording</string>
@@ -169,6 +169,10 @@
     <string name="key_unread_summary">Ongelezen zeggen</string>
     <string name="key_first_unread">Naar het eerste ongelezen bericht</string>
     <string name="key_newest">Naar het nieuwste bericht</string>
+    <string name="key_prev_active">Vorige buffer met activiteit</string>
+    <string name="key_review_previous">Vorig bericht lezen</string>
+    <string name="key_review_next">Volgend bericht lezen</string>
+    <string name="key_review_newest">Nieuwste bericht lezen</string>
     <string name="key_change_title">Toets wijzigen</string>
     <string name="key_press_for">Druk op de toetsen voor %1$s. Escape annuleert.</string>
     <string name="key_waiting">Wacht op toetsen</string>
@@ -455,7 +459,7 @@
     <string name="tour_connect_title">Verbinden</string>
     <string name="tour_connect_body">Kies Verbinden naast een netwerk om ermee te verbinden. Je kunt met meerdere netwerken tegelijk verbonden zijn.</string>
     <string name="tour_switcher_title">Bufferlijst</string>
-    <string name="tour_switcher_body">De knop Bufferlijst, linksboven, opent de lijst van alle open servers, kanalen en privéberichten, met ongelezen aantallen; kies er een om erheen te gaan. Op een breed scherm blijft de lijst links. Met een toetsenbord gaat Ctrl+G op naam en Alt+1 tot Alt+0 op nummer.</string>
+    <string name="tour_switcher_body">De knop Bufferlijst, linksboven, opent de lijst van alle open servers, kanalen en privéberichten, met ongelezen aantallen; kies er een om erheen te gaan. Op een breed scherm blijft de lijst links. Met een toetsenbord gaat Ctrl+G op naam en Ctrl+1 tot Ctrl+0 op nummer.</string>
     <string name="tour_send_title">Berichten versturen</string>
     <string name="tour_send_body">Het berichtveld staat onderaan. Typ daar om te chatten; slash-opdrachten werken ook: /join #kanaal, /msg nick tekst, /part, /whois nick, /me actie en meer.</string>
     <string name="tour_more_title">Meer acties</string>
@@ -474,7 +478,7 @@
     <string name="tour_replay_title">Tour opnieuw afspelen</string>
     <string name="tour_replay_body">Je kunt de rondleiding altijd opnieuw starten via Instellingen, bij Introductierondleiding. Kies Klaar om te eindigen.</string>
     <string name="tour_a11y_title">Schermlezers en toetsenborden</string>
-    <string name="tour_a11y_body">Onder Instellingen, Toegankelijkheid kun je nieuwe berichten laten voorlezen, geluiden of trillingen krijgen en horen wie typt. Met een toetsenbord lezen Ctrl+1 tot Ctrl+0 recente berichten, gaat Alt+A naar het volgende actieve gesprek en wijzigt /set elke instelling. De handleiding noemt alles.</string>
+    <string name="tour_a11y_body">Onder Instellingen, Toegankelijkheid kun je nieuwe berichten laten voorlezen, geluiden of trillingen krijgen en horen wie typt. Met een toetsenbord lezen Ctrl+Shift+1 tot Ctrl+Shift+0 recente berichten, gaat Ctrl+Shift+A naar het volgende actieve gesprek en wijzigt /set elke instelling. De handleiding noemt alles.</string>
 
     <!-- Language names -->
     <!-- <string name="lang_en" translatable="false">English</string> -->

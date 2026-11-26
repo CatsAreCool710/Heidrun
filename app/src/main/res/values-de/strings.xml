@@ -169,6 +169,10 @@
     <string name="key_unread_summary">Ungelesenes ansagen</string>
     <string name="key_first_unread">Zur ersten ungelesenen Nachricht</string>
     <string name="key_newest">Zur neuesten Nachricht</string>
+    <string name="key_prev_active">Vorheriger Puffer mit Aktivität</string>
+    <string name="key_review_previous">Vorherige Nachricht lesen</string>
+    <string name="key_review_next">Nächste Nachricht lesen</string>
+    <string name="key_review_newest">Neueste Nachricht lesen</string>
     <string name="key_change_title">Taste ändern</string>
     <string name="key_press_for">Drücke die Tasten für %1$s. Escape bricht ab.</string>
     <string name="key_waiting">Warte auf Tasten</string>
@@ -455,7 +459,7 @@
     <string name="tour_connect_title">Verbinden</string>
     <string name="tour_connect_body">Wähle „Verbinden“ neben einem Netzwerk, um dich zu verbinden. Du kannst mit mehreren Netzwerken gleichzeitig verbunden sein.</string>
     <string name="tour_switcher_title">Pufferliste</string>
-    <string name="tour_switcher_body">Die Schaltfläche „Pufferliste“ oben links öffnet die Liste aller offenen Server, Kanäle und privaten Nachrichten mit Ungelesen-Zahlen; wähle einen Eintrag, um dorthin zu gehen. Auf breiten Bildschirmen bleibt die Liste links. Mit Tastatur: Strg+G nach Name, Alt+1 bis Alt+0 nach Nummer.</string>
+    <string name="tour_switcher_body">Die Schaltfläche „Pufferliste“ oben links öffnet die Liste aller offenen Server, Kanäle und privaten Nachrichten mit Ungelesen-Zahlen; wähle einen Eintrag, um dorthin zu gehen. Auf breiten Bildschirmen bleibt die Liste links. Mit Tastatur: Strg+G nach Name, Ctrl+1 bis Ctrl+0 nach Nummer.</string>
     <string name="tour_send_title">Nachrichten senden</string>
     <string name="tour_send_body">Das Nachrichtenfeld ist unten. Tippe dort, um zu chatten; Slash-Befehle gehen auch: /join #kanal, /msg nick text, /part, /whois nick, /me aktion und mehr.</string>
     <string name="tour_more_title">Weitere Aktionen</string>
@@ -474,7 +478,7 @@
     <string name="tour_replay_title">Diese Tour wiederholen</string>
     <string name="tour_replay_body">Du kannst den Rundgang jederzeit in den Einstellungen unter Einführungstour erneut starten. Wähle Fertig zum Beenden.</string>
     <string name="tour_a11y_title">Screenreader und Tastaturen</string>
-    <string name="tour_a11y_body">Unter Einstellungen, Bedienungshilfen lassen sich neue Nachrichten vorlesen, Töne oder Vibration abspielen und ansagen, wer tippt. Mit Tastatur lesen Strg+1 bis Strg+0 die letzten Nachrichten, Alt+A geht zur nächsten Unterhaltung mit Aktivität und /set ändert jede Einstellung. Das Handbuch listet alles.</string>
+    <string name="tour_a11y_body">Unter Einstellungen, Bedienungshilfen lassen sich neue Nachrichten vorlesen, Töne oder Vibration abspielen und ansagen, wer tippt. Mit Tastatur lesen Strg+1 bis Strg+0 die letzten Nachrichten, Ctrl+Shift+A geht zur nächsten Unterhaltung mit Aktivität und /set ändert jede Einstellung. Das Handbuch listet alles.</string>
 
     <!-- Language names -->
     <!-- <string name="lang_en" translatable="false">English</string> -->

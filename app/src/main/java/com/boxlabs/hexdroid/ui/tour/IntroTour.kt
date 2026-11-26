@@ -72,7 +72,7 @@ fun buildIntroTour(context: Context? = null): List<IntroTourStep> {
             target = TourTarget.CHAT_BUFFER_DRAWER,
             title  = s(R.string.tour_switcher_title, "Buffer list"),
             body   = s(R.string.tour_switcher_body,
-                "The Buffer list button, at the top left, opens the list of every server, channel and private message you have open, with unread counts; choose one to go to it. On a wide screen the list stays on the left. With a keyboard, Ctrl+G goes to one by name, and Alt+1 to Alt+0 by number."),
+                "The Buffer list button, at the top left, opens the list of every server, channel and private message you have open, with unread counts; choose one to go to it. On a wide screen the list stays on the left. With a keyboard, Ctrl+G goes to one by name, and Ctrl+1 to Ctrl+0 by number."),
         ),
         // 4. Chat — input box
         IntroTourStep(
@@ -105,7 +105,7 @@ fun buildIntroTour(context: Context? = null): List<IntroTourStep> {
             title  = s(R.string.tour_a11y_title, "Screen readers and keyboards"),
             body   = s(R.string.tour_a11y_body,
                 "Settings, Accessibility can read new messages aloud, play sounds or vibrate, and say who's typing. " +
-                "With a keyboard, Ctrl+1 to Ctrl+0 read recent messages, Alt+A goes to the next conversation " +
+                "With a keyboard, Ctrl+Shift+1 to Ctrl+Shift+0 read recent messages, Ctrl+Shift+A goes to the next conversation " +
                 "with activity, and /set changes any setting. The user guide lists everything."),
         ),
         // 7. Transfers — enable DCC toggle

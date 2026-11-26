@@ -33,8 +33,12 @@ private data class Pulse(val ms: Long, val level: Float, val gapAfter: Long = 0,
 
 /**
  * Plays a distinct vibration for each [AppSound], so events can be told apart by touch alone,
- * with or without the sounds. Mentions and private messages are the strongest; your own lines
- * and other people's comings and goings the lightest.
+ * with or without the sounds.
+ *
+ * Built to be felt over a screen reader: TalkBack taps with ticks and clicks on every move, so
+ * these use the textures it doesn't (thud, spin, rise and fall), at the three levels Android's
+ * guidance suggests (0.5, 0.7, 1.0, each at least 1.4 times the last) rather than faint ones.
+ * Mentions and private messages are the strongest and longest; frequent events are short.
  */
 internal class AppHaptics(context: Context) {
     private val appContext = context.applicationContext
@@ -46,28 +50,41 @@ internal class AppHaptics(context: Context) {
     }
 
     private fun patternFor(sound: AppSound): List<Pulse> {
-        // The phone's own effects, from API 30; -1 where a plain pulse is right.
+        // The phone's own effects, from API 30 (thud and low tick from 31); -1 where a plain
+        // pulse is right. Each pulse's gap is the pause before the next.
         val tick = if (Build.VERSION.SDK_INT >= 30) VibrationEffect.Composition.PRIMITIVE_TICK else -1
         val click = if (Build.VERSION.SDK_INT >= 30) VibrationEffect.Composition.PRIMITIVE_CLICK else -1
         val thud = if (Build.VERSION.SDK_INT >= 31) VibrationEffect.Composition.PRIMITIVE_THUD else -1
+        val spin = if (Build.VERSION.SDK_INT >= 31) VibrationEffect.Composition.PRIMITIVE_SPIN else -1
         val rise = if (Build.VERSION.SDK_INT >= 30) VibrationEffect.Composition.PRIMITIVE_QUICK_RISE else -1
+        val slowRise = if (Build.VERSION.SDK_INT >= 30) VibrationEffect.Composition.PRIMITIVE_SLOW_RISE else -1
         val fall = if (Build.VERSION.SDK_INT >= 30) VibrationEffect.Composition.PRIMITIVE_QUICK_FALL else -1
+        val lowTick = if (Build.VERSION.SDK_INT >= 31) VibrationEffect.Composition.PRIMITIVE_LOW_TICK else -1
         return when (sound) {
-            AppSound.MESSAGE -> listOf(Pulse(20, 0.6f, primitive = tick))
-            AppSound.OWN_MESSAGE -> listOf(Pulse(12, 0.35f, primitive = tick))
-            AppSound.ACTION -> listOf(Pulse(20, 0.6f, 70, tick), Pulse(20, 0.6f, primitive = tick))
-            AppSound.OWN_ACTION -> listOf(Pulse(12, 0.35f, 70, tick), Pulse(12, 0.35f, primitive = tick))
-            AppSound.NOTICE -> listOf(Pulse(40, 0.45f, primitive = thud))
-            AppSound.OWN_NOTICE -> listOf(Pulse(25, 0.3f, primitive = thud))
-            AppSound.PRIVATE -> listOf(Pulse(35, 0.85f, 80, click), Pulse(35, 0.85f, 80, click), Pulse(35, 0.85f, primitive = click))
-            AppSound.OWN_PRIVATE -> listOf(Pulse(15, 0.4f, 70, tick), Pulse(15, 0.4f, 70, tick), Pulse(15, 0.4f, primitive = tick))
-            AppSound.MENTION -> listOf(Pulse(50, 1f, 110, click), Pulse(50, 1f, primitive = click))
-            AppSound.JOIN -> listOf(Pulse(30, 0.45f, primitive = rise))
-            AppSound.PART -> listOf(Pulse(30, 0.45f, primitive = fall))
-            AppSound.QUIT -> listOf(Pulse(70, 0.5f, primitive = thud))
-            AppSound.TYPING -> listOf(Pulse(10, 0.3f, 60, tick), Pulse(10, 0.3f, primitive = tick))
-            AppSound.CONNECTED -> listOf(Pulse(20, 0.5f, 90, tick), Pulse(80, 0.8f, primitive = click))
-            AppSound.DISCONNECTED -> listOf(Pulse(80, 0.8f, 90, click), Pulse(20, 0.5f, primitive = tick))
+            // A knock: a quick swell into a click. Frequent, so short.
+            AppSound.MESSAGE -> listOf(Pulse(40, 0.5f, 0, rise), Pulse(30, 1f, primitive = click))
+            // Yours go out: a falling sweep.
+            AppSound.OWN_MESSAGE -> listOf(Pulse(40, 0.7f, primitive = fall))
+            // Actions swirl.
+            AppSound.ACTION -> listOf(Pulse(60, 0.7f, 0, spin), Pulse(30, 1f, primitive = click))
+            AppSound.OWN_ACTION -> listOf(Pulse(60, 0.5f, primitive = spin))
+            // Notices are a dull thud.
+            AppSound.NOTICE -> listOf(Pulse(80, 0.7f, primitive = thud))
+            AppSound.OWN_NOTICE -> listOf(Pulse(60, 0.5f, primitive = thud))
+            // A private message: a swirl, then two firm knocks.
+            AppSound.PRIVATE -> listOf(Pulse(60, 0.7f, 60, spin), Pulse(40, 1f, 90, click), Pulse(40, 1f, primitive = click))
+            AppSound.OWN_PRIVATE -> listOf(Pulse(40, 0.7f, 60, fall), Pulse(30, 0.7f, primitive = click))
+            // A mention: two full knocks and a thud, the strongest.
+            AppSound.MENTION -> listOf(Pulse(50, 1f, 100, click), Pulse(50, 1f, 100, click), Pulse(90, 1f, primitive = thud))
+            // Comings rise, goings fall.
+            AppSound.JOIN -> listOf(Pulse(50, 0.7f, primitive = rise))
+            AppSound.PART -> listOf(Pulse(50, 0.7f, primitive = fall))
+            AppSound.QUIT -> listOf(Pulse(50, 0.7f, 50, fall), Pulse(70, 0.5f, primitive = thud))
+            // Someone typing: a light patter.
+            AppSound.TYPING -> listOf(Pulse(15, 1f, 70, lowTick), Pulse(15, 1f, primitive = lowTick))
+            // Connecting swells up and lands; disconnecting drops away.
+            AppSound.CONNECTED -> listOf(Pulse(120, 0.7f, 0, slowRise), Pulse(40, 1f, primitive = click))
+            AppSound.DISCONNECTED -> listOf(Pulse(60, 1f, 40, fall), Pulse(100, 1f, primitive = thud))
         }
     }
 
@@ -75,13 +92,13 @@ internal class AppHaptics(context: Context) {
     fun play(sound: AppSound, type: HapticType, strength: VibrateIntensity, whenSilent: Boolean) {
         val v = vibrator ?: return
         if (!v.hasVibrator() || Build.VERSION.SDK_INT < 26) return
-        if (!whenSilent) {
-            val am = appContext.getSystemService(AudioManager::class.java)
-            if (am?.ringerMode == AudioManager.RINGER_MODE_SILENT) return
-        }
+        val am = appContext.getSystemService(AudioManager::class.java)
+        val silent = am?.ringerMode == AudioManager.RINGER_MODE_SILENT
+        if (silent && !whenSilent) return
+        // Strength moves every pattern down a step at a time, keeping their differences.
         val scale = when (strength) {
-            VibrateIntensity.LOW -> 0.45f
-            VibrateIntensity.MEDIUM -> 0.75f
+            VibrateIntensity.LOW -> 0.7f
+            VibrateIntensity.MEDIUM -> 0.85f
             VibrateIntensity.HIGH -> 1f
         }
         val pulses = patternFor(sound)
@@ -115,6 +132,17 @@ internal class AppHaptics(context: Context) {
                 }
             }
         }.getOrNull() ?: return
-        runCatching { v.vibrate(effect) }
+        // Named as notification vibrations, so the phone's notification vibration strength
+        // applies; as alarm ones when the phone is silent and they're asked to come through.
+        runCatching {
+            if (Build.VERSION.SDK_INT >= 33) {
+                val usage = if (silent) android.os.VibrationAttributes.USAGE_ALARM else android.os.VibrationAttributes.USAGE_NOTIFICATION
+                v.vibrate(effect, android.os.VibrationAttributes.Builder().setUsage(usage).build())
+            } else {
+                val usage = if (silent) android.media.AudioAttributes.USAGE_ALARM else android.media.AudioAttributes.USAGE_NOTIFICATION_EVENT
+                @Suppress("DEPRECATION")
+                v.vibrate(effect, android.media.AudioAttributes.Builder().setUsage(usage).build())
+            }
+        }
     }
 }

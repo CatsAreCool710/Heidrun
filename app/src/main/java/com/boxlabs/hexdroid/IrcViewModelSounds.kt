@@ -71,7 +71,14 @@ fun IrcViewModel.previewAppSound(sound: AppSound) {
 /** Vibrates for [sound] as it's set now, for the Preview button beside each vibrate switch, whatever the switches say. */
 fun IrcViewModel.previewAppHaptic(sound: AppSound) {
     val s = _state.value.settings
-    appHaptics.play(sound, s.appHapticType, s.appHapticStrength, whenSilent = true)
+    // A screen reader vibrates as the button is activated, and a new vibration cuts off the one
+    // playing; so wait for its tap to finish, or the preview is lost under it.
+    val a11y = appContext.getSystemService(android.view.accessibility.AccessibilityManager::class.java)
+    val wait = if (a11y?.isTouchExplorationEnabled == true) 350L else 0L
+    viewModelScope.launch {
+        kotlinx.coroutines.delay(wait)
+        appHaptics.play(sound, s.appHapticType, s.appHapticStrength, whenSilent = true)
+    }
 }
 
 /** Whether [bufferKey] is the conversation on screen, with the app in the foreground. */

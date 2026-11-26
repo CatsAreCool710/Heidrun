@@ -25,10 +25,19 @@ package com.boxlabs.hexdroid.crypto
  *   +AGE           identity-based, forward-secret; declared last so the other ordinals don't shift.
  *     Its messages go through AgeChannel/AgeWire, not E2eCodec (see cipherFor).
  */
-enum class E2eScheme(val wirePrefix: String, val displayName: String) {
-    AGM("+AGM", "AES-256-GCM"),
-    BLOWFISH("+OK", "FiSH"),
-    AGE("+AGE", "Authenticated Group Exchange");
+enum class E2eScheme(
+    val wirePrefix: String,
+    val displayName: String,
+    /**
+     * Mixed into key fingerprints. Fixed here rather than taken from the order of this list,
+     * so moving or adding a scheme can't change every fingerprint people compare; these are
+     * the values the order gave, so fingerprints are unchanged.
+     */
+    val fingerprintTag: Byte,
+) {
+    AGM("+AGM", "AES-256-GCM", 0),
+    BLOWFISH("+OK", "FiSH", 1),
+    AGE("+AGE", "Authenticated Group Exchange", 2);
 
     companion object {
         /** Returns the scheme whose wire prefix matches the start of [text], or null. */

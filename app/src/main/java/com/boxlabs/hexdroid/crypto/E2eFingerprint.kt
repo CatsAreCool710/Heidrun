@@ -29,7 +29,7 @@ object E2eFingerprint {
 
     fun compute(scheme: E2eScheme, key: ByteArray): String {
         val sha = MessageDigest.getInstance("SHA-256")
-        sha.update(byteArrayOf(scheme.ordinal.toByte()))
+        sha.update(byteArrayOf(scheme.fingerprintTag))
         sha.update(key)
         // First 40 bits -> 8 base32 chars, grouped 4-4: identical output to the
         // previous inline encoder (verified byte-for-byte over random inputs).

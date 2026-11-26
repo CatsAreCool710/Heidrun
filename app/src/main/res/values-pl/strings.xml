@@ -114,6 +114,9 @@
     <string name="speech_engine_screen_reader">Czytnik ekranu</string>
     <string name="speech_engine_tts">Zamiana tekstu na mowę</string>
     <string name="setting_speech_engine_desc">Czytnik ekranu mówi głosem Twojego czytnika ekranu. Zamiana tekstu na mowę używa silnika mowy Androida z głośnością ułatwień dostępu i działa, nawet jeśli czytnik ekranu przestanie odczytywać komunikaty.</string>
+    <string name="setting_busy_summary">Podsumowuj ruchliwe rozmowy</string>
+    <string name="setting_busy_summary_desc">Gdy wiersze przychodzą szybciej, niż można je przeczytać, po uspokojeniu czytana jest liczba, np. „12 więcej wiadomości w #linux”, zamiast każdego wiersza. Wzmianki są zawsze czytane.</string>
+    <string name="busy_summary">%1$d więcej wiadomości w %2$s</string>
     <string name="setting_speech_order">Kolejność odczytu</string>
     <string name="speech_order_nick_first">Nick, potem wiadomość</string>
     <string name="speech_order_message_first">Wiadomość, potem nick</string>
@@ -2073,6 +2076,11 @@
     <string name="channel_settings_title">Ustawienia: %1$s</string>
     <string name="channel_settings_mute">Wycisz powiadomienia</string>
     <string name="channel_settings_mute_desc">Nic stąd nie wywoła powiadomienia. Liczniki nieprzeczytanych nadal są widoczne.</string>
+    <string name="channel_settings_speech">Czytanie na głos</string>
+    <string name="speech_follow">Według ustawienia aplikacji</string>
+    <string name="speech_all">Wszystkie wiadomości</string>
+    <string name="speech_mentions">Tylko wzmianki</string>
+    <string name="speech_off">Wyłączone</string>
     <string name="channel_settings_words">Słowa wyróżniające</string>
     <string name="channel_settings_words_desc">Wyróżniaj tu także te słowa, oprócz tych z Ustawień. Oddziel je przecinkami.</string>
     <string name="channel_settings_events_follow">Jak w Ustawieniach</string>

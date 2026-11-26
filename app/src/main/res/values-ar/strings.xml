@@ -114,6 +114,9 @@
     <string name="speech_engine_screen_reader">قارئ الشاشة</string>
     <string name="speech_engine_tts">تحويل النص إلى كلام</string>
     <string name="setting_speech_engine_desc">يتحدث قارئ الشاشة بصوت قارئ الشاشة لديك. يستخدم تحويل النص إلى كلام محرك الكلام في Android بمستوى صوت إمكانية الوصول، ويعمل حتى إذا توقف قارئ الشاشة عن قراءة الإعلانات.</string>
+    <string name="setting_busy_summary">تلخيص المحادثات المزدحمة</string>
+    <string name="setting_busy_summary_desc">عندما تصل الأسطر أسرع من قراءتها، تُقرأ أعدادها عند الهدوء، مثل «12 رسالة أخرى في ‎#linux»، بدلاً من كل سطر. تُقرأ الإشارات دائمًا.</string>
+    <string name="busy_summary">%1$d رسالة أخرى في %2$s</string>
     <string name="setting_speech_order">ترتيب القراءة</string>
     <string name="speech_order_nick_first">الاسم ثم الرسالة</string>
     <string name="speech_order_message_first">الرسالة ثم الاسم</string>
@@ -2073,6 +2076,11 @@
     <string name="channel_settings_title">إعدادات %1$s</string>
     <string name="channel_settings_mute">كتم الإشعارات</string>
     <string name="channel_settings_mute_desc">لا شيء هنا يرسل إشعاراً. تبقى أعداد غير المقروء ظاهرة.</string>
+    <string name="channel_settings_speech">القراءة بصوت عالٍ</string>
+    <string name="speech_follow">اتباع إعداد التطبيق</string>
+    <string name="speech_all">كل الرسائل</string>
+    <string name="speech_mentions">الإشارات فقط</string>
+    <string name="speech_off">إيقاف</string>
     <string name="channel_settings_words">كلمات التمييز</string>
     <string name="channel_settings_words_desc">التمييز هنا عند هذه الكلمات أيضاً، إضافة إلى كلمات الإعدادات. افصل بينها بفواصل.</string>
     <string name="channel_settings_events_follow">كما في الإعدادات</string>

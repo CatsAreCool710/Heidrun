@@ -114,6 +114,9 @@
     <string name="speech_engine_screen_reader">Lecteur d\'écran</string>
     <string name="speech_engine_tts">Synthèse vocale</string>
     <string name="setting_speech_engine_desc">Lecteur d\'écran parle avec la voix de votre lecteur d\'écran. Synthèse vocale utilise le moteur vocal d\'Android au volume d\'accessibilité, et fonctionne même si un lecteur d\'écran cesse de lire les annonces.</string>
+    <string name="setting_busy_summary">Résumer les conversations chargées</string>
+    <string name="setting_busy_summary_desc">Quand les lignes arrivent plus vite qu\'elles ne peuvent être lues, un décompte est lu au calme, comme « 12 messages de plus dans #linux », au lieu de chaque ligne. Les mentions sont toujours lues.</string>
+    <string name="busy_summary">%1$d messages de plus dans %2$s</string>
     <string name="setting_speech_order">Ordre de lecture</string>
     <string name="speech_order_nick_first">Pseudo, puis message</string>
     <string name="speech_order_message_first">Message, puis pseudo</string>
@@ -2073,6 +2076,11 @@
     <string name="channel_settings_title">Paramètres de %1$s</string>
     <string name="channel_settings_mute">Couper les notifications</string>
     <string name="channel_settings_mute_desc">Rien ici ne déclenche de notification. Les compteurs de non-lus restent visibles.</string>
+    <string name="channel_settings_speech">Lecture à voix haute</string>
+    <string name="speech_follow">Suivre le réglage de l\'appli</string>
+    <string name="speech_all">Tous les messages</string>
+    <string name="speech_mentions">Seulement les mentions</string>
+    <string name="speech_off">Désactivé</string>
     <string name="channel_settings_words">Mots de mise en évidence</string>
     <string name="channel_settings_words_desc">Mettre aussi en évidence ces mots ici, en plus de ceux des paramètres. Séparez-les par des virgules.</string>
     <string name="channel_settings_events_follow">Comme dans les paramètres</string>

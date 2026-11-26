@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -46,9 +47,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.boxlabs.hexdroid.R
 import com.boxlabs.hexdroid.data.ChannelPrefs
+import com.boxlabs.hexdroid.data.ChannelSpeech
 import com.boxlabs.hexdroid.data.EventPrefs
 
 /**
@@ -69,12 +73,14 @@ fun ChannelSettingsDialog(
     var words by remember { mutableStateOf(prefs.highlightWords.joinToString(", ")) }
     var custom by remember { mutableStateOf(prefs.events != null) }
     var events by remember { mutableStateOf(prefs.events ?: globalEvents) }
+    var speech by remember { mutableStateOf(prefs.speech) }
 
     fun current() = ChannelPrefs(
         muted = muted,
         highlightWords = words.split(',').map { it.trim() }.filter { it.isNotEmpty() }.distinct(),
         events = if (isChannel && custom) events else null,
         mutedUntilMs = mutedUntil,
+        speech = speech,
     )
 
     AlertDialog(
@@ -117,7 +123,23 @@ fun ChannelSettingsDialog(
                         ) { Text(stringResource(R.string.channel_settings_unmute_now)) }
                     }
                 }
+                // What this conversation reads aloud, whatever the app-wide setting.
+                HorizontalDivider()
+                Text(
+                    stringResource(R.string.channel_settings_speech),
+                    style = MaterialTheme.typography.titleSmall,
+                    modifier = Modifier.semantics { heading() },
+                )
+                Column(Modifier.selectableGroup()) {
+                    ChoiceRow(stringResource(R.string.speech_follow), selected = speech == null) { speech = null }
+                    ChoiceRow(stringResource(R.string.speech_all), selected = speech == ChannelSpeech.ALL) { speech = ChannelSpeech.ALL }
+                    if (isChannel) {
+                        ChoiceRow(stringResource(R.string.speech_mentions), selected = speech == ChannelSpeech.MENTIONS) { speech = ChannelSpeech.MENTIONS }
+                    }
+                    ChoiceRow(stringResource(R.string.speech_off), selected = speech == ChannelSpeech.OFF) { speech = ChannelSpeech.OFF }
+                }
                 if (isChannel) {
+                    HorizontalDivider()
                     OutlinedTextField(
                         value = words,
                         onValueChange = { words = it },

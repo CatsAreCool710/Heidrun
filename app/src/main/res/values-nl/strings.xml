@@ -114,6 +114,9 @@
     <string name="speech_engine_screen_reader">Schermlezer</string>
     <string name="speech_engine_tts">Tekst-naar-spraak</string>
     <string name="setting_speech_engine_desc">Schermlezer spreekt met de stem van je schermlezer. Tekst-naar-spraak gebruikt de spraakengine van Android op het toegankelijkheidsvolume en werkt ook als een schermlezer geen meldingen meer voorleest.</string>
+    <string name="setting_busy_summary">Drukke gesprekken samenvatten</string>
+    <string name="setting_busy_summary_desc">Komen regels sneller binnen dan ze voorgelezen kunnen worden, dan wordt na een stilte een aantal voorgelezen, zoals \"12 berichten meer in #linux\". Vermeldingen worden altijd voorgelezen.</string>
+    <string name="busy_summary">%1$d berichten meer in %2$s</string>
     <string name="setting_speech_order">Voorleesvolgorde</string>
     <string name="speech_order_nick_first">Nick, dan bericht</string>
     <string name="speech_order_message_first">Bericht, dan nick</string>
@@ -2073,6 +2076,11 @@
     <string name="channel_settings_title">Instellingen voor %1$s</string>
     <string name="channel_settings_mute">Meldingen dempen</string>
     <string name="channel_settings_mute_desc">Niets hier geeft een melding. Ongelezen-tellers blijven zichtbaar.</string>
+    <string name="channel_settings_speech">Voorlezen</string>
+    <string name="speech_follow">App-instelling volgen</string>
+    <string name="speech_all">Alle berichten</string>
+    <string name="speech_mentions">Alleen vermeldingen</string>
+    <string name="speech_off">Uit</string>
     <string name="channel_settings_words">Markeerwoorden</string>
     <string name="channel_settings_words_desc">Ook op deze woorden markeren, naast die in Instellingen. Scheid ze met komma\'s.</string>
     <string name="channel_settings_events_follow">Zoals in Instellingen</string>

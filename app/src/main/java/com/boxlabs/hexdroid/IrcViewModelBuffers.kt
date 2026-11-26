@@ -1316,10 +1316,21 @@ internal fun IrcViewModel.append(
     val readSettings = st.settings
     val isCommandResult = isLocal && from == null && !isHistory &&
         nowMs - lastUserCommandAtMs < COMMAND_RESULT_WINDOW_MS
-    if (isActivelyVisible && !isHistory && !staleLive &&
-        readsAloud(readSettings, from, isFromMe, isConnAlert || isCommandResult) &&
+    // A conversation's own Read aloud choice overrides the app-wide one.
+    val speaks = isConnAlert || isCommandResult || when (channelPrefsFor(bufferKey).speech) {
+        null -> readsAloud(readSettings, from, isFromMe, false)
+        com.boxlabs.hexdroid.data.ChannelSpeech.ALL -> readsAloud(readSettings.copy(readMessagesAloud = true), from, isFromMe, false)
+        com.boxlabs.hexdroid.data.ChannelSpeech.MENTIONS -> from != null && !isFromMe && (effectiveHighlight || isPrivate)
+        com.boxlabs.hexdroid.data.ChannelSpeech.OFF -> false
+    }
+    if (isActivelyVisible && !isHistory && !staleLive && speaks &&
         (!isConnAlert || firstConnAlert("${splitKey(bufferKey).first}|$text"))) {
-        announceForScreenReader(speechFor(from, text, isAction, ts, encryption), bufferKey)
+        // In a busy conversation, ordinary lines become a count; alerts, results and mentions
+        // are always read.
+        val always = isConnAlert || isCommandResult || effectiveHighlight
+        if (always || !speechBusy(bufferKey)) {
+            announceForScreenReader(speechFor(from, text, isAction, ts, encryption), bufferKey)
+        }
     }
     // Sounds for the conversation on screen, where notifications stay quiet.
     if (isActivelyVisible && !isHistory && !staleLive && from != null) {

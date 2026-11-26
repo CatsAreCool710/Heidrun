@@ -114,6 +114,9 @@
     <string name="speech_engine_screen_reader">Screenreader</string>
     <string name="speech_engine_tts">Text-in-Sprache</string>
     <string name="setting_speech_engine_desc">Screenreader spricht mit der Stimme deines Screenreaders. Text-in-Sprache nutzt die Sprachausgabe von Android mit der Bedienungshilfen-Lautstärke und funktioniert auch, wenn ein Screenreader keine Ansagen mehr liest.</string>
+    <string name="setting_busy_summary">Belebte Unterhaltungen zusammenfassen</string>
+    <string name="setting_busy_summary_desc">Kommen Zeilen schneller, als sie gelesen werden können, wird nach einer Pause eine Zahl vorgelesen, etwa „12 weitere Nachrichten in #linux“, statt jeder Zeile. Erwähnungen werden immer vorgelesen.</string>
+    <string name="busy_summary">%1$d weitere Nachrichten in %2$s</string>
     <string name="setting_speech_order">Lesereihenfolge</string>
     <string name="speech_order_nick_first">Nick, dann Nachricht</string>
     <string name="speech_order_message_first">Nachricht, dann Nick</string>
@@ -2073,6 +2076,11 @@
     <string name="channel_settings_title">Einstellungen für %1$s</string>
     <string name="channel_settings_mute">Benachrichtigungen stummschalten</string>
     <string name="channel_settings_mute_desc">Von hier kommen keine Benachrichtigungen. Ungelesen-Zähler bleiben sichtbar.</string>
+    <string name="channel_settings_speech">Vorlesen</string>
+    <string name="speech_follow">App-Einstellung folgen</string>
+    <string name="speech_all">Alle Nachrichten</string>
+    <string name="speech_mentions">Nur Erwähnungen</string>
+    <string name="speech_off">Aus</string>
     <string name="channel_settings_words">Hervorhebungswörter</string>
     <string name="channel_settings_words_desc">Hier zusätzlich zu den Wörtern in den Einstellungen hervorheben. Mit Kommas trennen.</string>
     <string name="channel_settings_events_follow">Wie in den Einstellungen</string>

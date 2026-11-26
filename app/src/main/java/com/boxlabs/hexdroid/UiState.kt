@@ -288,6 +288,8 @@ data class UiSettings(
     /** Read only while [showTimestamps] is on, in [timestampFormat], the format the chat shows. */
     val speechTime: SpeechTime = SpeechTime.BEFORE,
     val speechEngine: SpeechEngine = SpeechEngine.SCREEN_READER,
+    /** When lines come faster than they can be read, read a count instead; mentions still read. Off by default. */
+    val speechBusySummary: Boolean = false,
     /** When not blank, lays out messages read aloud with {time}, {nick} and {message}. */
     val speechTemplate: String = "",
     /** Leave the chat's brackets out of lines read aloud; when off, the screen reader's punctuation level decides. */

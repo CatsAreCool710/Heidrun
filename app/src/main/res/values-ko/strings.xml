@@ -114,6 +114,9 @@
     <string name="speech_engine_screen_reader">스크린 리더</string>
     <string name="speech_engine_tts">텍스트 음성 변환</string>
     <string name="setting_speech_engine_desc">스크린 리더는 스크린 리더의 음성으로 읽습니다. 텍스트 음성 변환은 접근성 볼륨으로 Android 음성 엔진을 사용하며, 스크린 리더가 안내를 읽지 않게 되어도 작동합니다.</string>
+    <string name="setting_busy_summary">바쁜 대화 요약</string>
+    <string name="setting_busy_summary_desc">읽을 수 있는 것보다 빨리 줄이 오면, 조용해진 뒤 \"#linux에 메시지 12개 더\"처럼 개수를 읽습니다. 멘션은 항상 읽습니다.</string>
+    <string name="busy_summary">%2$s에 메시지 %1$d개 더</string>
     <string name="setting_speech_order">읽는 순서</string>
     <string name="speech_order_nick_first">닉네임, 그다음 메시지</string>
     <string name="speech_order_message_first">메시지, 그다음 닉네임</string>
@@ -2073,6 +2076,11 @@
     <string name="channel_settings_title">%1$s 설정</string>
     <string name="channel_settings_mute">알림 끄기</string>
     <string name="channel_settings_mute_desc">여기서는 알림이 오지 않습니다. 읽지 않은 수는 계속 표시됩니다.</string>
+    <string name="channel_settings_speech">소리 내어 읽기</string>
+    <string name="speech_follow">앱 설정 따르기</string>
+    <string name="speech_all">모든 메시지</string>
+    <string name="speech_mentions">멘션만</string>
+    <string name="speech_off">끄기</string>
     <string name="channel_settings_words">강조 단어</string>
     <string name="channel_settings_words_desc">설정의 단어에 더해 여기서는 이 단어로도 강조합니다. 쉼표로 구분하세요.</string>
     <string name="channel_settings_events_follow">설정과 동일</string>

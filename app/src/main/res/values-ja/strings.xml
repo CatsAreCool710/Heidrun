@@ -114,6 +114,9 @@
     <string name="speech_engine_screen_reader">スクリーンリーダー</string>
     <string name="speech_engine_tts">テキスト読み上げ</string>
     <string name="setting_speech_engine_desc">スクリーンリーダーはスクリーンリーダーの音声で読み上げます。テキスト読み上げは Android の音声エンジンをユーザー補助の音量で使い、スクリーンリーダーがアナウンスを読まなくなっても動作します。</string>
+    <string name="setting_busy_summary">活発な会話を要約</string>
+    <string name="setting_busy_summary_desc">読み上げが追いつかないほど行が届く場合、落ち着いてから「#linux に新着 12 件」のように件数を読み上げます。メンションは常に読み上げます。</string>
+    <string name="busy_summary">%2$s に新着 %1$d 件</string>
     <string name="setting_speech_order">読み上げ順</string>
     <string name="speech_order_nick_first">ニック、次にメッセージ</string>
     <string name="speech_order_message_first">メッセージ、次にニック</string>
@@ -2073,6 +2076,11 @@
     <string name="channel_settings_title">%1$s の設定</string>
     <string name="channel_settings_mute">通知をミュート</string>
     <string name="channel_settings_mute_desc">ここからは通知しません。未読数は引き続き表示されます。</string>
+    <string name="channel_settings_speech">読み上げ</string>
+    <string name="speech_follow">アプリの設定に従う</string>
+    <string name="speech_all">すべてのメッセージ</string>
+    <string name="speech_mentions">メンションのみ</string>
+    <string name="speech_off">オフ</string>
     <string name="channel_settings_words">ハイライト語</string>
     <string name="channel_settings_words_desc">設定の語に加えて、ここではこれらの語でもハイライトします。カンマで区切ってください。</string>
     <string name="channel_settings_events_follow">設定と同じ</string>

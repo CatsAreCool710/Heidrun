@@ -37,6 +37,9 @@ data class EventPrefs(
 )
 
 /** Settings for one channel or query that apply on top of the app-wide ones. */
+/** What a conversation reads aloud, overriding the app-wide Read messages aloud. */
+enum class ChannelSpeech { ALL, MENTIONS, OFF }
+
 data class ChannelPrefs(
     /** No notifications from this buffer. Unread counts and highlight colours still show. */
     val muted: Boolean = false,
@@ -52,8 +55,10 @@ data class ChannelPrefs(
     val syncedMute: Boolean = false,
     /** Notifications are silenced until this time (epoch ms), as from "Mute for 1 hour"; 0 when not. */
     val mutedUntilMs: Long = 0L,
+    /** What this conversation reads aloud, or null to follow the app-wide setting. */
+    val speech: ChannelSpeech? = null,
 ) {
-    val isDefault: Boolean get() = !muted && highlightWords.isEmpty() && events == null && !syncedMute && mutedUntilMs <= 0L
+    val isDefault: Boolean get() = !muted && highlightWords.isEmpty() && events == null && !syncedMute && mutedUntilMs <= 0L && speech == null
 
     /** True when notifications from this buffer are silenced at [nowMs]. */
     fun isMutedAt(nowMs: Long): Boolean = muted || mutedUntilMs > nowMs
@@ -97,6 +102,7 @@ object ChannelPrefsCodec {
             if (p.muted) o.put("muted", true)
             if (p.syncedMute) o.put("syncedMute", true)
             if (p.mutedUntilMs > 0L) o.put("mutedUntilMs", p.mutedUntilMs)
+            p.speech?.let { o.put("speech", it.name) }
             if (p.highlightWords.isNotEmpty()) o.put("highlightWords", JSONArray(p.highlightWords))
             p.events?.let { e ->
                 o.put("events", JSONObject().apply {
@@ -144,6 +150,8 @@ object ChannelPrefsCodec {
                 events = events,
                 syncedMute = o.optBoolean("syncedMute", false),
                 mutedUntilMs = o.optLong("mutedUntilMs", 0L),
+                speech = o.optString("speech", "").takeIf { it.isNotBlank() }
+                    ?.let { runCatching { ChannelSpeech.valueOf(it) }.getOrNull() },
             )
             if (!p.isDefault) out[keyFor(key)] = p
         }

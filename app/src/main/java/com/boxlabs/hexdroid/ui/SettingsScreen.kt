@@ -2013,6 +2013,14 @@ fun SettingsScreen(
                         Text(stringResource(R.string.setting_speech_engine_desc), style = MaterialTheme.typography.bodySmall)
                     }
                 }
+                item(key = "speech_busy") {
+                    Column(Modifier.fillMaxWidth()) {
+                        SettingToggle(stringResource(R.string.setting_busy_summary), s.speechBusySummary) {
+                            onUpdate { copy(speechBusySummary = !speechBusySummary) }
+                        }
+                        Text(stringResource(R.string.setting_busy_summary_desc), style = MaterialTheme.typography.bodySmall)
+                    }
+                }
                 item(key = "set_71") {
                     ChoicePicker(
                         label = stringResource(R.string.setting_speech_order),

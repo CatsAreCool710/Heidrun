@@ -114,6 +114,9 @@
     <string name="speech_engine_screen_reader">Képernyőolvasó</string>
     <string name="speech_engine_tts">Szövegfelolvasó</string>
     <string name="setting_speech_engine_desc">A Képernyőolvasó a képernyőolvasód hangján szól. A Szövegfelolvasó az Android beszédmotorját használja a kisegítő hangerőn, és akkor is működik, ha egy képernyőolvasó nem olvassa fel a bejelentéseket.</string>
+    <string name="setting_busy_summary">Forgalmas beszélgetések összegzése</string>
+    <string name="setting_busy_summary_desc">Ha a sorok gyorsabban jönnek, mint ahogy felolvashatók, a csend után egy szám hangzik el, például „még 12 üzenet itt: #linux”, minden sor helyett. Az említések mindig elhangzanak.</string>
+    <string name="busy_summary">Még %1$d üzenet itt: %2$s</string>
     <string name="setting_speech_order">Felolvasási sorrend</string>
     <string name="speech_order_nick_first">Név, majd üzenet</string>
     <string name="speech_order_message_first">Üzenet, majd név</string>
@@ -2073,6 +2076,11 @@
     <string name="channel_settings_title">%1$s beállításai</string>
     <string name="channel_settings_mute">Értesítések némítása</string>
     <string name="channel_settings_mute_desc">Innen semmi sem küld értesítést. Az olvasatlan számlálók látszanak.</string>
+    <string name="channel_settings_speech">Felolvasás</string>
+    <string name="speech_follow">Az alkalmazás beállítását követi</string>
+    <string name="speech_all">Minden üzenet</string>
+    <string name="speech_mentions">Csak említések</string>
+    <string name="speech_off">Ki</string>
     <string name="channel_settings_words">Kiemelő szavak</string>
     <string name="channel_settings_words_desc">Itt ezekre a szavakra is kiemel, a Beállításokban megadottakon felül. Vesszővel válaszd el őket.</string>
     <string name="channel_settings_events_follow">Ahogy a Beállításokban</string>

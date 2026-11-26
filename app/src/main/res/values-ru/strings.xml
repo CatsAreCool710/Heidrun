@@ -114,6 +114,9 @@
     <string name="speech_engine_screen_reader">Программа чтения с экрана</string>
     <string name="speech_engine_tts">Синтез речи</string>
     <string name="setting_speech_engine_desc">Программа чтения с экрана говорит её голосом. Синтез речи использует речевой движок Android с громкостью специальных возможностей и работает, даже если программа чтения перестанет читать объявления.</string>
+    <string name="setting_busy_summary">Сводка для оживлённых разговоров</string>
+    <string name="setting_busy_summary_desc">Если строки приходят быстрее, чем их можно прочитать, после затишья читается число, например «ещё 12 сообщений в #linux», а не каждая строка. Упоминания читаются всегда.</string>
+    <string name="busy_summary">Ещё %1$d сообщ. в %2$s</string>
     <string name="setting_speech_order">Порядок чтения</string>
     <string name="speech_order_nick_first">Ник, затем сообщение</string>
     <string name="speech_order_message_first">Сообщение, затем ник</string>
@@ -2073,6 +2076,11 @@
     <string name="channel_settings_title">Настройки: %1$s</string>
     <string name="channel_settings_mute">Отключить уведомления</string>
     <string name="channel_settings_mute_desc">Отсюда не приходят уведомления. Счётчики непрочитанного остаются.</string>
+    <string name="channel_settings_speech">Чтение вслух</string>
+    <string name="speech_follow">Как в настройках приложения</string>
+    <string name="speech_all">Все сообщения</string>
+    <string name="speech_mentions">Только упоминания</string>
+    <string name="speech_off">Выкл.</string>
     <string name="channel_settings_words">Слова для подсветки</string>
     <string name="channel_settings_words_desc">Подсвечивать здесь и эти слова, помимо указанных в настройках. Разделяйте их запятыми.</string>
     <string name="channel_settings_events_follow">Как в настройках</string>

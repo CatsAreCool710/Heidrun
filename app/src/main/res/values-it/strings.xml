@@ -114,6 +114,9 @@
     <string name="speech_engine_screen_reader">Screen reader</string>
     <string name="speech_engine_tts">Sintesi vocale</string>
     <string name="setting_speech_engine_desc">Screen reader parla con la voce del tuo screen reader. Sintesi vocale usa il motore vocale di Android al volume di accessibilità e funziona anche se uno screen reader smette di leggere gli annunci.</string>
+    <string name="setting_busy_summary">Riassumi le conversazioni affollate</string>
+    <string name="setting_busy_summary_desc">Quando le righe arrivano più velocemente di quanto si possano leggere, si legge un conteggio quando si calma, come «12 messaggi in più in #linux», invece di ogni riga. Le menzioni sono sempre lette.</string>
+    <string name="busy_summary">%1$d messaggi in più in %2$s</string>
     <string name="setting_speech_order">Ordine di lettura</string>
     <string name="speech_order_nick_first">Nick, poi messaggio</string>
     <string name="speech_order_message_first">Messaggio, poi nick</string>
@@ -2073,6 +2076,11 @@
     <string name="channel_settings_title">Impostazioni di %1$s</string>
     <string name="channel_settings_mute">Silenzia notifiche</string>
     <string name="channel_settings_mute_desc">Niente qui genera notifiche. I contatori dei non letti restano visibili.</string>
+    <string name="channel_settings_speech">Lettura ad alta voce</string>
+    <string name="speech_follow">Segui l\'impostazione dell\'app</string>
+    <string name="speech_all">Tutti i messaggi</string>
+    <string name="speech_mentions">Solo menzioni</string>
+    <string name="speech_off">Disattivato</string>
     <string name="channel_settings_words">Parole evidenziate</string>
     <string name="channel_settings_words_desc">Evidenzia anche queste parole qui, oltre a quelle nelle Impostazioni. Separale con virgole.</string>
     <string name="channel_settings_events_follow">Come nelle Impostazioni</string>

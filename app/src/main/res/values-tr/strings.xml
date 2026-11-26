@@ -114,6 +114,9 @@
     <string name="speech_engine_screen_reader">Ekran okuyucu</string>
     <string name="speech_engine_tts">Metin okuma</string>
     <string name="setting_speech_engine_desc">Ekran okuyucu, ekran okuyucunuzun sesiyle konuşur. Metin okuma, Android\'in konuşma motorunu erişilebilirlik ses düzeyinde kullanır ve bir ekran okuyucu duyuruları okumayı bıraksa bile çalışır.</string>
+    <string name="setting_busy_summary">Yoğun sohbetleri özetle</string>
+    <string name="setting_busy_summary_desc">Satırlar okunabileceğinden hızlı gelirse, sakinleşince her satır yerine \"#linux içinde 12 mesaj daha\" gibi bir sayı okunur. Bahsedilmeler her zaman okunur.</string>
+    <string name="busy_summary">%2$s içinde %1$d mesaj daha</string>
     <string name="setting_speech_order">Okuma sırası</string>
     <string name="speech_order_nick_first">Takma ad, sonra mesaj</string>
     <string name="speech_order_message_first">Mesaj, sonra takma ad</string>
@@ -2073,6 +2076,11 @@
     <string name="channel_settings_title">%1$s ayarları</string>
     <string name="channel_settings_mute">Bildirimleri sessize al</string>
     <string name="channel_settings_mute_desc">Buradan hiçbir şey bildirim oluşturmaz. Okunmamış sayıları görünmeye devam eder.</string>
+    <string name="channel_settings_speech">Sesli okuma</string>
+    <string name="speech_follow">Uygulama ayarını izle</string>
+    <string name="speech_all">Tüm mesajlar</string>
+    <string name="speech_mentions">Yalnızca bahsedilmeler</string>
+    <string name="speech_off">Kapalı</string>
     <string name="channel_settings_words">Vurgulama sözcükleri</string>
     <string name="channel_settings_words_desc">Ayarlardakilere ek olarak burada bu sözcükleri de vurgula. Virgülle ayırın.</string>
     <string name="channel_settings_events_follow">Ayarlardaki gibi</string>

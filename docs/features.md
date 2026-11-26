@@ -17,7 +17,7 @@ Heydrun is built and tested with TalkBack, for screen reader and braille users f
 - Stormux, home of Heydrun's support channel, is set up already, along with other popular networks.
 - Log in with SASL: PLAIN, SCRAM-SHA-256 or EXTERNAL, which uses a client certificate. Heydrun can make a certificate for each network.
 - Connect through a SOCKS proxy or Tor, including .onion addresses.
-- Use a ZNC or soju bouncer, with history replay and a separate history for each device.
+- Use a ZNC or soju bouncer, with history replay and a separate history for each device. With ZNC, choose per network whether to play back missed messages, everything ZNC kept, or neither; private conversations are played back too, your messages from other devices show up, and buffextras' joins and parts show as events. See [Bouncers](reference.md#bouncers).
 - Open `irc://` and `ircs://` links from other apps.
 - Stay connected in the background, reconnect automatically, and reconnect after your phone restarts.
 - Push notifications through UnifiedPush, on servers that support it, so you can get messages without staying connected.
@@ -43,7 +43,8 @@ Heydrun supports a wide range of IRCv3 features, including chat history, read ma
 ## Security and privacy
 
 - TLS by default, with a warning before any unencrypted connection.
-- End-to-end encryption for channels and private messages: +AGE, +AGM and FiSH. See [Encryption](encryption.md).
+- End-to-end encryption for channels and private messages: +AGE, +AGM and FiSH, and Off-the-Record (OTR) for private conversations with irssi-otr, Pidgin and other OTR clients. See [Encryption](encryption.md).
+- About, Licences lists Heydrun's licence and those of every library, font and sound it includes.
 - Trust on first use for self-signed certificates.
 - No ads, no trackers, no account. See [Privacy](privacy.md).
 

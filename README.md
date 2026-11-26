@@ -63,7 +63,7 @@ Found something that doesn't work with your screen reader? Please report it, alo
 - Multiple network profiles, each with its own nick, SASL, TLS, autojoin, and encoding settings
 - Tor and SOCKS proxy support
 - Comprehensive IRCv3 support
-- Bouncer support (ZNC, soju) with profile discovery
+- Bouncer support (ZNC, soju) with profile discovery; ZNC playback of missed messages, private ones included, chosen per network, plus self-message, buffextras events and `/playback` and `/controlpanel`
 - End-to-end encrypted chat per channel/PM: automatic `+AGE`, AES-256-GCM (`+AGM`), Blowfish/FiSH (`+OK`), and Off-the-Record (OTR) for private conversations with irssi-otr, Pidgin and other OTR clients
 - Scripting engine: sandboxed `.hex` scripts add commands, react to events, draw native UI, and call HTTP APIs
 - TOFU certificate pinning, SASL (PLAIN / SCRAM-SHA-256 / EXTERNAL), client certificates

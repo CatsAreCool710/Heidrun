@@ -24,13 +24,13 @@ Heydrun is an accessible, gloriously overengineered open-source IRC client for A
 - Always Connected for persistent sessions and automatic reconnection
 - Multiple network profiles with independent settings
 - Auto-connect, auto-join and optional post-connect commands
-- ZNC and soju bouncer support
+- ZNC and soju bouncer support, with ZNC playback of only the messages you missed
 
 <b>Security</b>
 - TLS by default with Trust On First Use (TOFU) pinning for self-signed certificates
 - SASL authentication: PLAIN, EXTERNAL (client certificates) and SCRAM-SHA-256
 - Credentials encrypted with the Android Keystore
-- Secure Chat with AES-256-GCM end-to-end encryption, Authenticated Group Exchange, FiSH for backwards compatibility.
+- Secure Chat with AES-256-GCM end-to-end encryption, Authenticated Group Exchange, FiSH for backwards compatibility, and Off-the-Record (OTR) for private conversations with irssi-otr, Pidgin and other OTR clients.
 - Tor and SOCKS proxy support
 
 <b>Chat experience</b>

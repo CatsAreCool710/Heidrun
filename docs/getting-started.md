@@ -65,7 +65,7 @@ To register a new account, use `/register` on networks that support it, or `/ns 
 
 ## Use a bouncer
 
-A bouncer, such as ZNC or soju, stays connected for you and replays what you missed. Edit the network, turn on Bouncer Mode, and choose the bouncer type. Heydrun then skips auto-join and asks the bouncer for the messages you missed. The [settings reference](reference.md#bouncers) explains the username format for each bouncer.
+A bouncer, such as ZNC or soju, stays connected for you and replays what you missed. Edit the network, turn on Bouncer Mode, and choose the bouncer type. Heydrun then skips auto-join and asks the bouncer for the messages you missed. With ZNC, Playback chooses whether that's only what you missed (the default), everything ZNC kept, or left to ZNC. The [settings reference](reference.md#bouncers) explains the username format for each bouncer, and how to get push notifications through ZNC.
 
 ## Stay connected
 

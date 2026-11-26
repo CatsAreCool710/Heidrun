@@ -29,4 +29,4 @@ Join #heydrun on irc.stormux.org (port 6697, TLS). Heydrun has it in its network
 
 ## License
 
-Heydrun and these docs are free software under the GNU General Public License, version 3 or later. The scripting guide and the protocol documents come from HexDroid, by boxlabs.
+Heydrun and these docs are free software under the GNU General Public License, version 3 or later. The scripting guide and the protocol documents come from HexDroid, by boxlabs. The libraries, fonts and sounds Heydrun includes, and their licences, are listed in the app under About, Licences.

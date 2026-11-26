@@ -2,6 +2,34 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
 }
+
+// Versions
+//
+// The version code is the number of commits in the history (git rev-list --count HEAD), so it
+// rises with every commit and needs no hand-numbering. A stable release, made by merging dev
+// into main, always has more commits than the dev builds it contains, so stable can always
+// update dev. It's the same on any machine with the full history, which reproducible-build
+// verifiers have; -PversionCode=N overrides it where there's no history.
+//
+// The version name is baseVersionName for stable builds. Dev builds (-Pdev=true, as the dev
+// workflow passes) add "-dev.<version code>", so a bug report names the exact build.
+val baseVersionName = "1.7.9"
+val isDevBuild: Boolean = providers.gradleProperty("dev").map { it == "true" }.getOrElse(false)
+val gitCommitCount: Int = runCatching {
+    providers.exec { commandLine("git", "rev-list", "--count", "HEAD") }
+        .standardOutput.asText.get().trim().toInt()
+}.getOrDefault(0)
+val appVersionCode: Int = providers.gradleProperty("versionCode").map { it.toInt() }
+    .getOrElse(gitCommitCount)
+    // Never below the last hand-numbered release, 37.
+    .coerceAtLeast(38)
+val appVersionName: String = if (isDevBuild) "$baseVersionName-dev.$appVersionCode" else baseVersionName
+
+/** Prints the version name, for the release workflows to name tags and files. */
+tasks.register("printVersionName") {
+    val name = appVersionName
+    doLast { println(name) }
+}
 android {
     namespace = "com.boxlabs.hexdroid"
     compileSdk = 37
@@ -9,8 +37,8 @@ android {
         applicationId = "fail.terrible.dev.heydrun"
         minSdk = 26
         targetSdk = 37
-        versionCode = 37
-        versionName = "1.7.9"
+        versionCode = appVersionCode
+        versionName = appVersionName
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     // Release signing

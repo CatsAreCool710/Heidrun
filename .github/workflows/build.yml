@@ -4,6 +4,8 @@ on:
   push:
     tags:
       - 'v*'
+      # Dev pre-releases (v1.8.0-dev.N) are published by dev.yml, never as stable releases.
+      - '!v*-dev.*'
   workflow_dispatch:
 
 jobs:
@@ -13,6 +15,9 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v5
+        with:
+          # The full history: the version code is the number of commits.
+          fetch-depth: 0
 
       - name: Set up JDK 17
         uses: actions/setup-java@v5
@@ -42,9 +47,14 @@ jobs:
         if: always()
         run: rm -f $GITHUB_WORKSPACE/release.keystore
 
+      - name: Name the APK
+        run: |
+          VERSION=$(./gradlew -q --no-daemon :app:printVersionName | tail -n 1)
+          mv app/build/outputs/apk/release/app-release.apk "heydrun-v$VERSION.apk"
+
       - name: Create release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v3
         with:
-          files: app/build/outputs/apk/release/*.apk
+          files: heydrun-v*.apk
           generate_release_notes: true

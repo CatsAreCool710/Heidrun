@@ -11,13 +11,13 @@ Changelog: https://github.com/CatsAreCool710/Heydrun/blob/HEAD/CHANGELOG.md
 RepoType: git
 Repo: https://github.com/CatsAreCool710/Heydrun.git
 
-Binaries: https://github.com/CatsAreCool710/Heydrun/releases/download/v%v/app-release.apk
+Binaries: https://github.com/CatsAreCool710/Heydrun/releases/download/v%v/heydrun-v%v.apk
 
 AllowedAPKSigningKeys: FILL_IN
 
 Builds:
   - versionName: 1.7.9
-    versionCode: 37
+    versionCode: FILL_IN
     commit: FILL_IN
     subdir: app
     gradle:
@@ -26,4 +26,4 @@ Builds:
 AutoUpdateMode: Version v%v
 UpdateCheckMode: Tags ^v[0-9.]+$
 CurrentVersion: 1.7.9
-CurrentVersionCode: 37
+CurrentVersionCode: FILL_IN

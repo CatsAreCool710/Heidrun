@@ -78,6 +78,19 @@ The guides are in [`docs`](docs/index.md), and will be published at [dev.terribl
 - [Privacy](docs/privacy.md)
 - [Scripting](docs/scripting.md)
 
+## Install
+
+Heydrun's APKs are on the [releases page](https://github.com/CatsAreCool710/Heydrun/releases).
+
+- **Stable:** the latest release that isn't marked pre-release.
+- **Dev:** pre-releases named like `v1.8.0-dev.300`, built from the `dev` branch on every change. They have the newest features and fixes, and may have new bugs.
+
+Both are the same app, signed with the same key, so you can move from stable to dev, and back to the next stable release, without uninstalling.
+
+**Keeping up to date with [Obtainium](https://github.com/ImranR98/Obtainium):** add Heydrun with [this link](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/CatsAreCool710/Heydrun), or add `https://github.com/CatsAreCool710/Heydrun` in Obtainium yourself. For dev builds, turn on **Include prereleases** in Heydrun's settings in Obtainium.
+
+---
+
 ## Quick Start
 
 1. Open **Networks** and choose **Add network** to enter a server hostname and port (`6697` for TLS)
@@ -112,6 +125,8 @@ See [CHANGELOG.md](CHANGELOG.md). It includes HexDroid's history, which Heydrun 
 ---
 
 ## Contributing
+
+Work goes to the `dev` branch, which publishes a dev pre-release on every push; `main` holds stable releases. See [docs/releasing.md](docs/releasing.md).
 
 Bug reports and pull requests are welcome, especially from screen reader users. Bug reports should include:
 

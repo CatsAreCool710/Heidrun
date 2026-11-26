@@ -35,8 +35,10 @@ class NotificationHelper(private val ctx: Context) {
 
         const val CH_CONNECTION      = "hexdroid_connection"
         const val CH_HIGHLIGHT_SILENT = "hexdroid_highlight_silent"
-        const val CH_HIGHLIGHT_SOUND  = "hexdroid_highlight_sound"
-        const val CH_PM  = "hexdroid_pm"
+        // "_v2": the first channels with sounds named theirs by resource number, which moves
+        // when a sound is added, and a channel's sound can't be changed once made.
+        const val CH_HIGHLIGHT_SOUND  = "hexdroid_highlight_sound_v2"
+        const val CH_PM  = "hexdroid_pm_v2"
         const val CH_DCC = "hexdroid_dcc"
         const val CH_ERROR = "hexdroid_error"
 
@@ -45,10 +47,15 @@ class NotificationHelper(private val ctx: Context) {
          *  channel on API < 26 where channels don't exist. */
         fun networkHighlightChannelId(networkName: String, sound: Boolean): String {
             val safe = channelSafeName(networkName)
-            return if (sound) "hexdroid_net_${safe}_sound" else "hexdroid_net_${safe}_silent"
+            return if (sound) "hexdroid_net_${safe}_sound_v2" else "hexdroid_net_${safe}_silent"
         }
         fun networkPmChannelId(networkName: String): String =
-            "hexdroid_net_${channelSafeName(networkName)}_pm"
+            "hexdroid_net_${channelSafeName(networkName)}_pm_v2"
+
+        /** Channels with sounds from before "_v2", whose sound now points at the wrong file. */
+        private fun isOldSoundChannel(id: String): Boolean =
+            id == "hexdroid_highlight_sound" || id == "hexdroid_pm" ||
+                (id.startsWith("hexdroid_net_") && (id.endsWith("_sound") || id.endsWith("_pm")))
 
         /**
          * [networkName] reduced to channel-id characters. A name with non-ASCII characters also
@@ -207,7 +214,9 @@ class NotificationHelper(private val ctx: Context) {
 
     /** One of Heydrun's sounds in res/raw, as a channel sound. */
     private fun rawSoundUri(res: Int): android.net.Uri =
-        android.net.Uri.parse("android.resource://${ctx.packageName}/$res")
+        // By name, not number: resource numbers change as sounds are added, and a channel
+        // keeps whatever link it was made with.
+        android.net.Uri.parse("android.resource://${ctx.packageName}/raw/${ctx.resources.getResourceEntryName(res)}")
 
     /** Channel sounds for messages, played as instant communication. */
     private fun messageSoundAttributes(): AudioAttributes = AudioAttributes.Builder()
@@ -282,6 +291,10 @@ class NotificationHelper(private val ctx: Context) {
             description = ctx.getString(R.string.notif_channel_errors_desc)
         }
 
+        // Remove the channels whose sound links went stale (see CH_HIGHLIGHT_SOUND).
+        runCatching {
+            nm.notificationChannels.filter { isOldSoundChannel(it.id) }.forEach { nm.deleteNotificationChannel(it.id) }
+        }
         try {
             nm.createNotificationChannel(conn)
             nm.createNotificationChannel(highlightSilent)

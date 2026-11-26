@@ -1898,24 +1898,50 @@ fun ChatScreen(
         val target = (if (forward) withMention else null) ?: order.firstOrNull { (state.buffers[it]?.unread ?: 0) > 0 }
         if (target != null) onSelectBuffer(target)
     }
+    /** The first conversation of the next network, as irssi's Ctrl+X. */
+    fun goToNextNetwork() {
+        val nets = state.networks.map { it.id }.filter { !buffersByNet[it]?.let { g -> listOfNotNull(g.serverKey) + g.others }.isNullOrEmpty() }
+        if (nets.size < 2) return
+        val cur = nets.indexOf(splitKey(selected).first)
+        val next = nets[((if (cur < 0) 0 else cur) + 1).mod(nets.size)]
+        buffersByNet[next]?.let { g -> (listOfNotNull(g.serverKey) + g.others).firstOrNull() }?.let(onSelectBuffer)
+    }
     /**
-     * Chat-wide keys: Ctrl+Page Down / Up or Ctrl+(Shift+)Tab to change conversation,
-     * Alt+Shift+Down / Up to the next or previous one with unread messages, Ctrl+K to go to
-     * one by name, Page Up / Down through the messages, Ctrl+J to the first unread, Ctrl+End
-     * to the newest.
+     * Chat-wide keys, as in irssi where there is an irssi key: Alt+1 to Alt+0 and Alt+Q to
+     * Alt+O for conversations 1 to 20, Alt+A to the next with activity, Ctrl+N / Ctrl+P and
+     * Alt+Right / Left to the next or previous, Ctrl+X to the next network. Also Ctrl+Page
+     * Down / Up and Ctrl+(Shift+)Tab, Alt+Shift+Down / Up through those with unread messages,
+     * Ctrl+G to go to one by name, Page Up / Down through the messages, Ctrl+J to the first
+     * unread, Ctrl+End to the newest.
      */
     fun chatShortcut(ev: androidx.compose.ui.input.key.KeyEvent): Boolean {
         if (ev.type != KeyEventType.KeyDown) return false
         val ctrl = ev.isCtrlPressed
         val alt = ev.isAltPressed
         val shift = ev.isShiftPressed
+        // irssi's window keys: Alt+1 to Alt+0 are 1 to 10, Alt+Q to Alt+O are 11 to 20.
+        val windowNumber = if (alt && !ctrl && !shift) when (ev.key) {
+            Key.One -> 1; Key.Two -> 2; Key.Three -> 3; Key.Four -> 4; Key.Five -> 5
+            Key.Six -> 6; Key.Seven -> 7; Key.Eight -> 8; Key.Nine -> 9; Key.Zero -> 10
+            Key.Q -> 11; Key.W -> 12; Key.E -> 13; Key.R -> 14; Key.T -> 15
+            Key.Y -> 16; Key.U -> 17; Key.I -> 18; Key.O -> 19
+            else -> 0
+        } else 0
         return when {
+            windowNumber > 0 -> { orderedKeys.getOrNull(windowNumber - 1)?.let(onSelectBuffer); true }
+            alt && !ctrl && !shift && ev.key == Key.A -> { goToUnread(true); true }
+            alt && !ctrl && !shift && ev.key == Key.DirectionRight -> { goToRelative(1); true }
+            alt && !ctrl && !shift && ev.key == Key.DirectionLeft -> { goToRelative(-1); true }
+            ctrl && !alt && ev.key == Key.N -> { goToRelative(1); true }
+            ctrl && !alt && ev.key == Key.P -> { goToRelative(-1); true }
+            // Ctrl+X still cuts when text is selected in the message field.
+            ctrl && !alt && ev.key == Key.X && input.selection.collapsed -> { goToNextNetwork(); true }
             ctrl && ev.key == Key.PageDown -> { goToRelative(1); true }
             ctrl && ev.key == Key.PageUp -> { goToRelative(-1); true }
             ctrl && ev.key == Key.Tab -> { goToRelative(if (shift) -1 else 1); true }
             alt && shift && ev.key == Key.DirectionDown -> { goToUnread(true); true }
             alt && shift && ev.key == Key.DirectionUp -> { goToUnread(false); true }
-            ctrl && ev.key == Key.K -> { showSwitcher = true; true }
+            ctrl && ev.key == Key.G -> { showSwitcher = true; true }
             ctrl && alt && ev.key == Key.S -> { viewModel?.speakUnreadSummary(); true }
             ctrl && ev.key == Key.J -> { jumpToFirstUnread(); true }
             ctrl && ev.key == Key.MoveEnd -> { scope.launch { runCatching { listState.animateScrollToItem(0) } }; true }
@@ -3823,17 +3849,50 @@ fun ChatScreen(
                             // attached to Android tablets, where pressing Enter would otherwise
                             // insert a newline rather than send. Preview catches the key first.
                             if (ev.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
-                            // Reviewing messages without leaving the field: Alt+1 to 9 the
-                            // newest few, Alt+Up and Down step back and forth, Alt+End the newest,
+                            // Reviewing messages without leaving the field: Ctrl+1 to Ctrl+0 the
+                            // newest ten, Alt+Up and Down step back and forth, Alt+End the newest,
                             // Ctrl+Space stops speech.
-                            if (ev.isAltPressed) {
+                            if (ev.isCtrlPressed && !ev.isAltPressed) {
                                 val n = when (ev.key) {
                                     Key.One -> 1; Key.Two -> 2; Key.Three -> 3; Key.Four -> 4; Key.Five -> 5
-                                    Key.Six -> 6; Key.Seven -> 7; Key.Eight -> 8; Key.Nine -> 9
+                                    Key.Six -> 6; Key.Seven -> 7; Key.Eight -> 8; Key.Nine -> 9; Key.Zero -> 10
                                     else -> 0
                                 }
+                                if (n > 0) { reviewLast(n); return@onPreviewKeyEvent true }
+                            }
+                            // irssi's line editing: Ctrl+A and Ctrl+E to the start and end, Ctrl+U
+                            // deletes to the start, Ctrl+W the word before the cursor. Ctrl+B,
+                            // Ctrl+K, Ctrl+_ and Ctrl+O put in bold, colour, underline and reset.
+                            if (ev.isCtrlPressed && !ev.isAltPressed && !ev.isShiftPressed) {
+                                val t = input.text
+                                val cur = input.selection.min
+                                fun put(v: String, at: Int) {
+                                    input = TextFieldValue(v, androidx.compose.ui.text.TextRange(at))
+                                }
+                                fun insert(code: Char) {
+                                    val v = t.substring(0, cur) + code + t.substring(input.selection.max)
+                                    put(v, cur + 1)
+                                }
+                                when (ev.key) {
+                                    Key.A -> { put(t, 0); return@onPreviewKeyEvent true }
+                                    Key.E -> { put(t, t.length); return@onPreviewKeyEvent true }
+                                    Key.U -> { put(t.substring(cur), 0); return@onPreviewKeyEvent true }
+                                    Key.W -> {
+                                        var start = cur
+                                        while (start > 0 && t[start - 1].isWhitespace()) start--
+                                        while (start > 0 && !t[start - 1].isWhitespace()) start--
+                                        put(t.substring(0, start) + t.substring(cur), start)
+                                        return@onPreviewKeyEvent true
+                                    }
+                                    Key.B -> { insert('\u0002'); return@onPreviewKeyEvent true }
+                                    Key.K -> { insert('\u0003'); return@onPreviewKeyEvent true }
+                                    Key.Minus -> { insert('\u001F'); return@onPreviewKeyEvent true }
+                                    Key.O -> { insert('\u000F'); return@onPreviewKeyEvent true }
+                                    else -> {}
+                                }
+                            }
+                            if (ev.isAltPressed) {
                                 when {
-                                    n > 0 -> { reviewLast(n); return@onPreviewKeyEvent true }
                                     ev.key == Key.DirectionUp -> { reviewPrevious(); return@onPreviewKeyEvent true }
                                     ev.key == Key.DirectionDown -> { reviewNext(); return@onPreviewKeyEvent true }
                                     ev.key == Key.MoveEnd -> { reviewLast(1); return@onPreviewKeyEvent true }

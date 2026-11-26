@@ -212,6 +212,7 @@ fun NetworkEditScreen(
     var bouncerClientId by remember(n0.id) { mutableStateOf(n0.bouncerClientId ?: "") }
     var zncPlayback by remember(n0.id) { mutableStateOf(n0.zncPlayback) }
     var zncPlaybackExpanded by remember { mutableStateOf(false) }
+    var zncClearAfterPlayback by remember(n0.id) { mutableStateOf(n0.zncClearAfterPlayback) }
     var encoding by remember(n0.id) { mutableStateOf(n0.encoding) }
     var encodingExpanded by remember { mutableStateOf(false) }
 
@@ -496,6 +497,7 @@ fun NetworkEditScreen(
                                 bouncerNetworkName = bouncerNetworkName.trim().takeIf { it.isNotBlank() },
                                 bouncerClientId = bouncerClientId.trim().takeIf { it.isNotBlank() },
                                 zncPlayback = zncPlayback,
+                                zncClearAfterPlayback = zncClearAfterPlayback,
                                 autoCommandDelaySeconds = postDelayText.toIntOrNull() ?: 0,
                                 serviceAuthCommand = serviceAuthCommand.trim().takeIf { it.isNotBlank() },
                                 autoCommandsText = autoCommandsText,
@@ -1076,6 +1078,23 @@ fun NetworkEditScreen(
                                             style = MaterialTheme.typography.bodySmall,
                                             color = MaterialTheme.colorScheme.onSurfaceVariant
                                         )
+                                        AnimatedVisibility(visible = zncPlayback != com.boxlabs.hexdroid.ZncPlayback.OFF) {
+                                            Row(
+                                                Modifier.fillMaxWidth().padding(top = 8.dp).focusHighlight(RoundedCornerShape(16.dp)).toggleable(value = zncClearAfterPlayback, role = Role.Switch, onValueChange = { zncClearAfterPlayback = it }),
+                                                horizontalArrangement = Arrangement.SpaceBetween,
+                                                verticalAlignment = Alignment.CenterVertically
+                                            ) {
+                                                Column(Modifier.weight(1f)) {
+                                                    Text(stringResource(R.string.network_znc_clear_label))
+                                                    Text(
+                                                        stringResource(R.string.network_znc_clear_desc),
+                                                        style = MaterialTheme.typography.bodySmall,
+                                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                                    )
+                                                }
+                                                Switch(checked = zncClearAfterPlayback, onCheckedChange = null, modifier = Modifier.minimumInteractiveComponentSize())
+                                            }
+                                        }
                                     }
                                 }
                             }

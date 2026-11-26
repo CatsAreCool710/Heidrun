@@ -106,7 +106,7 @@ internal suspend fun IrcClient.handleMessageCommand(
                             if (!isChannelName(name)) {
                                 val from = zncPlayFrom(name)
                                 if (newest > from) {
-                                    sendBackground("PRIVMSG *playback :PLAY $name ${zncTime(from)}")
+                                    zncPlay(name, from)
                                     historyExpectUntil[casefold(name)] = nowMs + 15_000L
                                 }
                             }
@@ -633,7 +633,7 @@ internal suspend fun IrcClient.handleMessageCommand(
                         && irc.hasCap("znc.in/playback")
                         && !chanHist
                     ) {
-                        sendBackground("PRIVMSG *playback :PLAY $chan ${zncTime(zncPlayFrom(chan))}")
+                        zncPlay(chan, zncPlayFrom(chan))
                         historyExpectUntil[casefold(chan)] = nowMs + 15_000L
                     }
 

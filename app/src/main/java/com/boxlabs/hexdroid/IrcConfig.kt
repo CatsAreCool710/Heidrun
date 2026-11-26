@@ -228,6 +228,8 @@ data class IrcConfig(
     val bouncerClientId: String? = null,
     /** How ZNC's playback module is used; see [ZncPlayback]. */
     val zncPlayback: ZncPlayback = ZncPlayback.MISSED,
+    /** After playing a buffer, ask ZNC to clear it, so it isn't kept on the bouncer. */
+    val zncClearAfterPlayback: Boolean = false,
     /**
      * When each buffer was last seen, in epoch seconds, keyed by lower-cased buffer name.
      * Saved by the ViewModel between connections, so playback can start where it left off.

@@ -129,6 +129,15 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
             val rest = parts.drop(1).joinToString(" ").trim()
             if (rest.isNotBlank()) privmsg("*status", rest)
         }
+        // ZNC's playback and controlpanel modules, the same way.
+        "playback" -> {
+            val rest = parts.drop(1).joinToString(" ").trim()
+            if (rest.isNotBlank()) privmsg("*playback", rest)
+        }
+        "controlpanel", "cp" -> {
+            val rest = parts.drop(1).joinToString(" ").trim()
+            if (rest.isNotBlank()) privmsg("*controlpanel", rest)
+        }
         // soju bouncer control: /bouncerserv <command> → PRIVMSG BouncerServ :<command>
         // BouncerServ is soju's equivalent of *status. Note BouncerServ is a normal nick
         // (not a *-prefixed pseudo-user) so it routes through the regular PRIVMSG path;

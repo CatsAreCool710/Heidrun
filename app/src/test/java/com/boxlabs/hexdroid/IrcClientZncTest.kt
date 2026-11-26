@@ -30,9 +30,9 @@ class IrcClientZncTest {
 
     private val harnesses = mutableListOf<IrcTestHarness>()
 
-    private fun znc(mode: ZncPlayback = ZncPlayback.MISSED, seen: Map<String, Double> = emptyMap()) =
+    private fun znc(mode: ZncPlayback = ZncPlayback.MISSED, seen: Map<String, Double> = emptyMap(), clear: Boolean = false) =
         IrcTestHarness(ZNC_CAPS, configure = {
-            it.copy(bouncerKind = BouncerKind.ZNC, zncPlayback = mode, zncLastSeen = seen)
+            it.copy(bouncerKind = BouncerKind.ZNC, zncPlayback = mode, zncLastSeen = seen, zncClearAfterPlayback = clear)
         }).also { harnesses += it }
 
     @After
@@ -70,6 +70,14 @@ class IrcClientZncTest {
         val h = znc(mode = ZncPlayback.ALL, seen = mapOf("#chan" to 1000.0))
         h.server.send(":me!u@h JOIN #chan")
         assertEquals("PRIVMSG *playback :PLAY #chan 0", h.server.expect { it.startsWith("PRIVMSG *playback :PLAY") })
+    }
+
+    @Test
+    fun clearingAfterPlaybackFollowsEachPlay() {
+        val h = znc(clear = true)
+        h.server.send(":me!u@h JOIN #chan")
+        assertEquals("PRIVMSG *playback :PLAY #chan 0", h.server.expect { it.startsWith("PRIVMSG *playback :PLAY") })
+        assertEquals("PRIVMSG *playback :CLEAR #chan", h.server.expect { it.startsWith("PRIVMSG *playback :") })
     }
 
     @Test

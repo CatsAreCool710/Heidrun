@@ -193,6 +193,8 @@ internal val IRC_COMMANDS = listOf(
 
     // Bouncer shortcuts
     IrcCommand("znc", "/znc <command>", R.string.cmd_znc),
+    IrcCommand("playback", "/playback <command>", R.string.cmd_playback),
+    IrcCommand("controlpanel", "/controlpanel <command>", R.string.cmd_controlpanel),
     IrcCommand("bouncerserv", "/bouncerserv <command>", R.string.cmd_bouncerserv),
     IrcCommand("bnc", "/bnc <command>", R.string.cmd_bnc),
 
@@ -351,6 +353,28 @@ private val SUB_COMMANDS: Map<String, List<IrcCommand>> = mapOf(
         IrcCommand("SaveConfig", "SaveConfig", R.string.cmd_znc_saveconfig),
         IrcCommand("ShowMOTD", "ShowMOTD", R.string.cmd_znc_showmotd),
     ),
+    // ZNC *playback — every command of the playback module
+    "playback" to listOf(
+        IrcCommand("PLAY", "PLAY <buffer(s)> [from] [to]", R.string.cmd_playback_play),
+        IrcCommand("LIST", "LIST [buffer(s)]", R.string.cmd_playback_list),
+        IrcCommand("CLEAR", "CLEAR <buffer(s)>", R.string.cmd_playback_clear),
+        IrcCommand("LIMIT", "LIMIT <client> [limit]", R.string.cmd_playback_limit),
+    ),
+    // ZNC *controlpanel — the common commands
+    "controlpanel" to listOf(
+        IrcCommand("Help", "Help [filter]", R.string.cmd_cp_help),
+        IrcCommand("Get", "Get <variable> [username]", R.string.cmd_cp_get),
+        IrcCommand("Set", "Set <variable> <username> <value>", R.string.cmd_cp_set),
+        IrcCommand("GetNetwork", "GetNetwork <variable> [username] [network]", R.string.cmd_cp_getnetwork),
+        IrcCommand("SetNetwork", "SetNetwork <variable> <username> <network> <value>", R.string.cmd_cp_setnetwork),
+        IrcCommand("GetChan", "GetChan <variable> [username] <network> <chan>", R.string.cmd_cp_getchan),
+        IrcCommand("SetChan", "SetChan <variable> <username> <network> <chan> <value>", R.string.cmd_cp_setchan),
+        IrcCommand("ListNetworks", "ListNetworks [username]", R.string.cmd_cp_listnetworks),
+        IrcCommand("ListMods", "ListMods <username>", R.string.cmd_cp_listmods),
+        IrcCommand("LoadModule", "LoadModule <username> <module> [args]", R.string.cmd_cp_loadmodule),
+        IrcCommand("UnLoadModule", "UnLoadModule <username> <module>", R.string.cmd_cp_unloadmodule),
+        IrcCommand("ListUsers", "ListUsers", R.string.cmd_cp_listusers),
+    ),
     // soju BouncerServ — curated from soju(1) manpage; commands parsed as shell tokens
     "bouncerserv" to listOf(
         IrcCommand("help", "help [command]", R.string.cmd_soju_help),
@@ -378,6 +402,7 @@ private val SUB_COMMANDS: Map<String, List<IrcCommand>> = mapOf(
  */
 private val SUB_COMMAND_ALIASES: Map<String, String> = mapOf(
     "bnc" to "bouncerserv",
+    "cp" to "controlpanel",
 )
 
 /**

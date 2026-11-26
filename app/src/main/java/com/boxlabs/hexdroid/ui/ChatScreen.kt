@@ -1319,8 +1319,8 @@ fun ChatScreen(
 							val con = state.connections[net.id]
 							val dot = when {
 								con?.connected == true  -> MaterialTheme.colorScheme.primary
-								con?.connecting == true -> Color(0xFFE0A030)
-								else -> MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f)
+								con?.connecting == true -> connectingDotColour()
+								else -> MaterialTheme.colorScheme.onSurfaceVariant
 							}
 							val grouped = buffersByNet[net.id]
 							val keys = listOfNotNull(grouped?.serverKey) + (grouped?.others ?: emptyList())
@@ -1684,7 +1684,7 @@ fun ChatScreen(
                                         .size(avatarSize * 0.5f)
                                         .clip(CircleShape)
                                         .background(
-                                            if (isAway) Color(0xFFD05A5A) else Color(0xFF5AB77B)
+                                            if (isAway) Color(0xFFD05A5A) else onlineDotColour()
                                         )
                                 )
                             }
@@ -3342,8 +3342,8 @@ fun ChatScreen(
                             val con = state.connections[keyNet]
                             val dot = when {
                                 con?.connected == true  -> MaterialTheme.colorScheme.primary
-                                con?.connecting == true -> Color(0xFFE0A030)
-                                else -> MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f)
+                                con?.connecting == true -> connectingDotColour()
+                                else -> MaterialTheme.colorScheme.onSurfaceVariant
                             }
                             val b = state.buffers[key]
                             val unread = b?.unread ?: 0

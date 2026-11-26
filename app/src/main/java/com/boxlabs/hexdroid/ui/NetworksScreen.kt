@@ -107,7 +107,6 @@ import com.boxlabs.hexdroid.data.NetworkProfile
 import kotlinx.coroutines.delay
 
 /** Green status dot */
-private val CONNECTED_DOT = Color(0xFF4CAF50)
 
 /**
  * Label plus a switch, used for the per-network toggles in the detail pane.
@@ -201,8 +200,8 @@ private fun StatusDot(connected: Boolean, connecting: Boolean, announce: Boolean
             a11y
                 .size(8.dp)
                 .background(
-                    color = if (connected) CONNECTED_DOT
-                            else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.45f),
+                    color = if (connected) onlineDotColour()
+                            else MaterialTheme.colorScheme.onSurfaceVariant,
                     shape = RoundedCornerShape(50)
                 )
         )

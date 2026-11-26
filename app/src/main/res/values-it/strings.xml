@@ -1065,6 +1065,13 @@
     <string name="about_report_issue_desc">Bug e richieste di funzionalità su GitHub.</string>
     <string name="about_privacy_policy">Informativa sulla privacy</string>
     <string name="about_privacy_policy_desc">Cosa memorizza l\'app e cosa non invia mai.</string>
+    <string name="licenses_title">Licenze</string>
+    <string name="about_licenses_desc">La licenza di Heydrun e quelle delle librerie, dei caratteri e dei suoni che include</string>
+    <string name="licenses_intro">Heydrun è software libero sotto la GNU General Public License 3.0. Include le opere qui sotto, ognuna con la propria licenza. Aprine una per leggerla per intero.</string>
+    <string name="licenses_group_app">Heydrun</string>
+    <string name="licenses_group_libraries">Librerie</string>
+    <string name="licenses_group_fonts">Caratteri</string>
+    <string name="licenses_group_sounds">Suoni</string>
     <string name="about_footer_stack">Kotlin, Jetpack Compose, Material 3</string>
 
     <!-- SDCC settings -->

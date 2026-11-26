@@ -1065,6 +1065,13 @@
     <string name="about_report_issue_desc">الأخطاء وطلبات الميزات على GitHub.</string>
     <string name="about_privacy_policy">سياسة الخصوصية</string>
     <string name="about_privacy_policy_desc">ما يخزّنه التطبيق وما لا يرسله أبدًا.</string>
+    <string name="licenses_title">التراخيص</string>
+    <string name="about_licenses_desc">ترخيص Heydrun، وتراخيص المكتبات والخطوط والأصوات التي يتضمنها</string>
+    <string name="licenses_intro">Heydrun برنامج حر بموجب رخصة جنو العمومية العامة 3.0. ويتضمن الأعمال أدناه، لكل منها ترخيصه. افتح أيًّا منها لقراءته كاملًا.</string>
+    <string name="licenses_group_app">Heydrun</string>
+    <string name="licenses_group_libraries">المكتبات</string>
+    <string name="licenses_group_fonts">الخطوط</string>
+    <string name="licenses_group_sounds">الأصوات</string>
     <string name="about_footer_stack">Kotlin, Jetpack Compose, Material 3</string>
 
     <!-- SDCC settings -->

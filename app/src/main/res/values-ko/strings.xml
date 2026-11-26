@@ -1065,6 +1065,13 @@
     <string name="about_report_issue_desc">GitHub의 버그 및 기능 요청.</string>
     <string name="about_privacy_policy">개인정보처리방침</string>
     <string name="about_privacy_policy_desc">앱이 저장하는 것과 절대 보내지 않는 것.</string>
+    <string name="licenses_title">라이선스</string>
+    <string name="about_licenses_desc">Heydrun의 라이선스와 포함된 라이브러리, 글꼴, 소리의 라이선스</string>
+    <string name="licenses_intro">Heydrun은 GNU General Public License 3.0의 자유 소프트웨어입니다. 아래 작품을 포함하며 각각 고유한 라이선스가 있습니다. 열면 전문을 읽을 수 있습니다.</string>
+    <string name="licenses_group_app">Heydrun</string>
+    <string name="licenses_group_libraries">라이브러리</string>
+    <string name="licenses_group_fonts">글꼴</string>
+    <string name="licenses_group_sounds">소리</string>
     <string name="about_footer_stack">Kotlin, Jetpack Compose, Material 3</string>
 
     <!-- SDCC settings -->

@@ -1065,6 +1065,13 @@
     <string name="about_report_issue_desc">Hibák és funkciókérések a GitHubon.</string>
     <string name="about_privacy_policy">Adatvédelmi irányelvek</string>
     <string name="about_privacy_policy_desc">Mit tárol az alkalmazás, és mit nem küld el soha.</string>
+    <string name="licenses_title">Licencek</string>
+    <string name="about_licenses_desc">A Heydrun licence, és a benne lévő könyvtárak, betűtípusok és hangok licencei</string>
+    <string name="licenses_intro">A Heydrun szabad szoftver a GNU General Public License 3.0 alatt. Az alábbi műveket tartalmazza, mindegyiket a saját licence alatt. Nyiss meg egyet a teljes szöveghez.</string>
+    <string name="licenses_group_app">Heydrun</string>
+    <string name="licenses_group_libraries">Könyvtárak</string>
+    <string name="licenses_group_fonts">Betűtípusok</string>
+    <string name="licenses_group_sounds">Hangok</string>
     <string name="about_footer_stack">Kotlin, Jetpack Compose, Material 3</string>
 
     <!-- SDCC settings -->

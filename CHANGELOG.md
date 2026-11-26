@@ -50,7 +50,7 @@ Heydrun's first release under its own name: HexDroid, taken rather too far for s
 - Mention and private message notifications played the wrong sound after sounds were added; sounds are now linked by name.
 - Renaming a network lost its log history from the scrollback and search, and left its notification categories behind.
 - Encryption key fingerprints no longer depend on the order schemes are listed in the code.
-- The bundled fonts' licences now ship with the app.
+- A Licences screen in About lists Heydrun's licence and those of every library, font and sound it includes, each readable in full.
 - Upload as a paste goes to the paste service (pastebin.cloud by default) instead of the network's file host, which asked for a login on servers where you were not authenticated. Clearing the paste service setting uses the file host again.
 
 ## [1.7.9] 2026-11-23

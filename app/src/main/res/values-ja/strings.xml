@@ -1065,6 +1065,13 @@
     <string name="about_report_issue_desc">GitHub でのバグ報告と機能リクエスト。</string>
     <string name="about_privacy_policy">プライバシーポリシー</string>
     <string name="about_privacy_policy_desc">アプリが保存するものと、決して送信しないもの。</string>
+    <string name="licenses_title">ライセンス</string>
+    <string name="about_licenses_desc">Heydrun のライセンスと、含まれるライブラリ・フォント・サウンドのライセンス</string>
+    <string name="licenses_intro">Heydrun は GNU General Public License 3.0 のフリーソフトウェアです。以下の作品を含み、それぞれに独自のライセンスがあります。開くと全文を読めます。</string>
+    <string name="licenses_group_app">Heydrun</string>
+    <string name="licenses_group_libraries">ライブラリ</string>
+    <string name="licenses_group_fonts">フォント</string>
+    <string name="licenses_group_sounds">サウンド</string>
     <string name="about_footer_stack">Kotlin, Jetpack Compose, Material 3</string>
 
     <!-- SDCC settings -->

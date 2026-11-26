@@ -174,6 +174,8 @@ Most of Heydrun's sounds come from [irssi-sound](https://git.stormux.org/storm/i
 
 Off-the-Record uses [otr4j](https://github.com/jitsi/otr4j), under the Apache License 2.0.
 
+Every library, font and sound Heydrun includes, with its licence, is listed in About, Licences; the texts are in [app/src/main/assets/licenses](app/src/main/assets/licenses).
+
 ```
 This program is free software: you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by

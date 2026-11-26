@@ -1704,6 +1704,14 @@
     <string name="core_admin_info_line">관리자 정보: %1$s</string>
     <string name="core_admin_contact">관리자 연락처: %1$s</string>
     <string name="core_admin_extended">확장 관리자 정보: %1$s</string>
+    <string name="core_callerid_blocked">%1$s (%2$s) 님이 메시지를 보내려 했지만 +g 모드가 수락 목록에 없는 사람을 막고 있습니다. 허용하려면 /accept %3$s 를 입력하세요.</string>
+    <string name="core_callerid_informed">%1$s 님에게 메시지를 보내려 했다는 사실이 전달되었습니다.</string>
+    <string name="core_callerid_target">%1$s 님은 수락한 사람의 개인 메시지만 받으므로(+g) 전달되지 않았습니다.</string>
+    <string name="core_accept_entry">수락 목록: %1$s</string>
+    <string name="core_accept_end">수락 목록 끝</string>
+    <string name="core_accept_full">수락 목록이 가득 찼습니다.</string>
+    <string name="core_accept_exists">%1$s 님은 이미 수락 목록에 있습니다.</string>
+    <string name="core_accept_not">%1$s 님은 수락 목록에 없습니다.</string>
     <!-- IrcViewModel: setup, credentials, backup and restore -->
     <string name="vm_netcallback_failed">네트워크 콜백 등록에 실패했습니다: %1$s. 이 기기에서는 네트워크가 바뀔 때 자동 재연결이 동작하지 않을 수 있습니다.</string>
     <string name="vm_keystore_error">키스토어 오류</string>
@@ -2059,6 +2067,7 @@
     <string name="cmd_bs">/msg BotServ의 다른 이름</string>
     <string name="cmd_znc">ZNC의 *status에 명령을 보냅니다</string>
     <string name="cmd_otr">개인 대화의 Off-the-Record 암호화</string>
+    <string name="cmd_accept">+g 상태에서 상대의 메시지 허용(-nick 제거, * 목록)</string>
     <string name="cmd_playback">ZNC playback 모듈에 명령 보내기</string>
     <string name="cmd_controlpanel">ZNC controlpanel 모듈에 명령 보내기</string>
     <string name="cmd_bouncerserv">soju의 BouncerServ에 명령을 보냅니다</string>

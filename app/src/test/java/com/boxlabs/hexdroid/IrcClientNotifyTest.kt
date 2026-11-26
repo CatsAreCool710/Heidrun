@@ -45,6 +45,17 @@ class IrcClientNotifyTest {
         await<IrcEvent.MonitorStatus> { it.nick == nick && it.online == online }
 
     @Test
+    fun callerIdNumericsAreReadable() {
+        val h = server("CALLERID=g")
+        h.server.send(":srv 718 me spammer s@host.example :is messaging you, and you have umode +g.")
+        val blocked = h.await<IrcEvent.ServerText> { it.code == "718" }
+        // Strings are stubbed as "s<id>" in tests; the nick and host must still be passed in.
+        assertFalse(blocked.text.startsWith("[718]"))
+        h.server.send(":srv 457 me alice :is already on your accept list")
+        h.await<IrcEvent.ServerText> { it.code == "457" && !it.text.startsWith("[457]") }
+    }
+
+    @Test
     fun monitorIsUsedWhenOffered() {
         val h = server("MONITOR=100")
         h.run { h.client.notifyStart(listOf("alice", "bob")) }

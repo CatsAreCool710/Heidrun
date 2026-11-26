@@ -190,6 +190,7 @@ For `/ban`, `/kb` and `/mute`, the letter chooses what the ban matches: `h` the 
 | `/monitor +nick \| -nick \| C \| L \| S` | Watch for nicks coming online (IRCv3 MONITOR) |
 | `/notify [nick]` | Show the notify list, or add a nick to it |
 | `/unnotify <nick>` | Remove a nick from the notify list |
+| `/accept <nick>` | With user mode +g, which blocks private messages from people you haven't accepted, let this nick message you. `/accept -nick` removes them, `/accept *` lists everyone accepted |
 | `/mentions` | Open the list of messages that mention you |
 | `/register [account] [email] <password>` | Create a services account (IRCv3 account-registration) |
 | `/verify [account] <code>` | Complete account verification (email/CAPTCHA code) |

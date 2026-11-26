@@ -1704,6 +1704,14 @@
     <string name="core_admin_info_line">管理者の情報: %1$s</string>
     <string name="core_admin_contact">管理者の連絡先: %1$s</string>
     <string name="core_admin_extended">管理者の詳細情報: %1$s</string>
+    <string name="core_callerid_blocked">%1$s (%2$s) がメッセージを送ろうとしましたが、あなたの +g モードは許可リストにない人をブロックしています。許可するには /accept %3$s と入力してください。</string>
+    <string name="core_callerid_informed">%1$s に、あなたがメッセージを送ろうとしたことが伝えられました。</string>
+    <string name="core_callerid_target">%1$s は許可した相手からしか個人メッセージを受け取らない設定（+g）なので、届きませんでした。</string>
+    <string name="core_accept_entry">許可リスト: %1$s</string>
+    <string name="core_accept_end">許可リストの終わり</string>
+    <string name="core_accept_full">許可リストがいっぱいです。</string>
+    <string name="core_accept_exists">%1$s はすでに許可リストにいます。</string>
+    <string name="core_accept_not">%1$s は許可リストにいません。</string>
     <!-- IrcViewModel: setup, credentials, backup and restore -->
     <string name="vm_netcallback_failed">ネットワークコールバックの登録に失敗しました: %1$s。この端末ではネットワーク切り替え時の自動再接続が働かない可能性があります。</string>
     <string name="vm_keystore_error">キーストアのエラー</string>
@@ -2059,6 +2067,7 @@
     <string name="cmd_bs">/msg BotServ の別名</string>
     <string name="cmd_znc">ZNC の *status にコマンドを送ります</string>
     <string name="cmd_otr">個人の会話での Off-the-Record 暗号化</string>
+    <string name="cmd_accept">+g 中でも相手からのメッセージを許可（-nick で削除、* で一覧）</string>
     <string name="cmd_playback">ZNC の playback モジュールにコマンドを送る</string>
     <string name="cmd_controlpanel">ZNC の controlpanel モジュールにコマンドを送る</string>
     <string name="cmd_bouncerserv">soju の BouncerServ にコマンドを送ります</string>

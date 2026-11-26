@@ -1704,6 +1704,14 @@
     <string name="core_admin_info_line">معلومات المسؤول: %1$s</string>
     <string name="core_admin_contact">جهة اتصال المسؤول: %1$s</string>
     <string name="core_admin_extended">معلومات المسؤول الموسّعة: %1$s</string>
+    <string name="core_callerid_blocked">حاول %1$s (%2$s) مراسلتك، لكن وضع +g لديك يحجب من ليسوا في قائمة القبول. للسماح له، اكتب /accept %3$s.</string>
+    <string name="core_callerid_informed">تم إعلام %1$s بأنك حاولت مراسلته.</string>
+    <string name="core_callerid_target">لا يقبل %1$s الرسائل الخاصة إلا ممن قبلهم (+g)، لذا لم تُسلَّم هذه الرسالة.</string>
+    <string name="core_accept_entry">في قائمة القبول: %1$s</string>
+    <string name="core_accept_end">نهاية قائمة القبول</string>
+    <string name="core_accept_full">قائمة القبول ممتلئة.</string>
+    <string name="core_accept_exists">%1$s موجود بالفعل في قائمة القبول.</string>
+    <string name="core_accept_not">%1$s ليس في قائمة القبول.</string>
     <!-- IrcViewModel: setup, credentials, backup and restore -->
     <string name="vm_netcallback_failed">فشل تسجيل استدعاء الشبكة: %1$s. قد لا تعمل إعادة الاتصال التلقائية عند تغيّر الشبكة على هذا الجهاز.</string>
     <string name="vm_keystore_error">خطأ في keystore</string>
@@ -2059,6 +2067,7 @@
     <string name="cmd_bs">اختصار لـ ‎/msg BotServ</string>
     <string name="cmd_znc">يرسل أمراً إلى *status في ZNC</string>
     <string name="cmd_otr">تشفير Off-the-Record في محادثة خاصة</string>
+    <string name="cmd_accept">السماح لشخص بمراسلتك أثناء +g؛ ‎-nick يزيله، و* يعرض القائمة</string>
     <string name="cmd_playback">إرسال أمر إلى وحدة playback في ZNC</string>
     <string name="cmd_controlpanel">إرسال أمر إلى وحدة controlpanel في ZNC</string>
     <string name="cmd_bouncerserv">يرسل أمراً إلى BouncerServ في soju</string>

@@ -1704,6 +1704,14 @@
     <string name="core_admin_info_line">Informations sur l\'admin : %1$s</string>
     <string name="core_admin_contact">Contact de l\'admin : %1$s</string>
     <string name="core_admin_extended">Informations admin étendues : %1$s</string>
+    <string name="core_callerid_blocked">%1$s (%2$s) a essayé de vous écrire, mais votre mode +g bloque ceux qui ne sont pas sur votre liste d\'acceptation. Pour l\'autoriser, tapez /accept %3$s.</string>
+    <string name="core_callerid_informed">%1$s a été prévenu que vous avez essayé de lui écrire.</string>
+    <string name="core_callerid_target">%1$s n\'accepte les messages privés que des personnes qu\'il a acceptées (+g) ; celui-ci n\'a donc pas été remis.</string>
+    <string name="core_accept_entry">Sur votre liste d\'acceptation : %1$s</string>
+    <string name="core_accept_end">Fin de votre liste d\'acceptation</string>
+    <string name="core_accept_full">Votre liste d\'acceptation est pleine.</string>
+    <string name="core_accept_exists">%1$s est déjà sur votre liste d\'acceptation.</string>
+    <string name="core_accept_not">%1$s n\'est pas sur votre liste d\'acceptation.</string>
     <!-- IrcViewModel: setup, credentials, backup and restore -->
     <string name="vm_netcallback_failed">Échec de l\'enregistrement du rappel réseau : %1$s. La reconnexion automatique lors d\'un changement de réseau risque de ne pas fonctionner sur cet appareil.</string>
     <string name="vm_keystore_error">erreur du keystore</string>
@@ -2059,6 +2067,7 @@
     <string name="cmd_bs">Alias de /msg BotServ</string>
     <string name="cmd_znc">Envoie une commande au *status de ZNC</string>
     <string name="cmd_otr">Chiffrement Off-the-Record dans une conversation privée</string>
+    <string name="cmd_accept">Autoriser quelqu\'un à vous écrire avec +g ; -nick le retire, * liste</string>
     <string name="cmd_playback">Envoyer une commande au module playback de ZNC</string>
     <string name="cmd_controlpanel">Envoyer une commande au module controlpanel de ZNC</string>
     <string name="cmd_bouncerserv">Envoie une commande au BouncerServ de soju</string>

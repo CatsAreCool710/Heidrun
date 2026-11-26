@@ -1704,6 +1704,14 @@
     <string name="core_admin_info_line">Admin-Info: %1$s</string>
     <string name="core_admin_contact">Admin-Kontakt: %1$s</string>
     <string name="core_admin_extended">Erweiterte Admin-Infos: %1$s</string>
+    <string name="core_callerid_blocked">%1$s (%2$s) wollte dir schreiben, aber dein Modus +g blockiert alle, die nicht auf deiner Accept-Liste stehen. Um es zu erlauben, tippe /accept %3$s.</string>
+    <string name="core_callerid_informed">%1$s wurde mitgeteilt, dass du schreiben wolltest.</string>
+    <string name="core_callerid_target">%1$s nimmt private Nachrichten nur von akzeptierten Personen an (+g), daher wurde sie nicht zugestellt.</string>
+    <string name="core_accept_entry">Auf deiner Accept-Liste: %1$s</string>
+    <string name="core_accept_end">Ende deiner Accept-Liste</string>
+    <string name="core_accept_full">Deine Accept-Liste ist voll.</string>
+    <string name="core_accept_exists">%1$s steht schon auf deiner Accept-Liste.</string>
+    <string name="core_accept_not">%1$s steht nicht auf deiner Accept-Liste.</string>
     <!-- IrcViewModel: setup, credentials, backup and restore -->
     <string name="vm_netcallback_failed">Registrierung des Netzwerk-Callbacks fehlgeschlagen: %1$s. Die automatische Wiederverbindung bei Netzwerkwechsel funktioniert auf diesem Gerät möglicherweise nicht.</string>
     <string name="vm_keystore_error">Keystore-Fehler</string>
@@ -2059,6 +2067,7 @@
     <string name="cmd_bs">Alias für /msg BotServ</string>
     <string name="cmd_znc">Sendet einen Befehl an *status von ZNC</string>
     <string name="cmd_otr">Off-the-Record-Verschlüsselung im privaten Gespräch</string>
+    <string name="cmd_accept">Jemandem Nachrichten erlauben, während du +g hast; -nick entfernt, * listet</string>
     <string name="cmd_playback">Befehl an ZNCs Playback-Modul senden</string>
     <string name="cmd_controlpanel">Befehl an ZNCs Controlpanel-Modul senden</string>
     <string name="cmd_bouncerserv">Sendet einen Befehl an BouncerServ von soju</string>

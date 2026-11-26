@@ -1704,6 +1704,14 @@
     <string name="core_admin_info_line">Yönetici bilgisi: %1$s</string>
     <string name="core_admin_contact">Yönetici iletişimi: %1$s</string>
     <string name="core_admin_extended">Genişletilmiş yönetici bilgisi: %1$s</string>
+    <string name="core_callerid_blocked">%1$s (%2$s) size mesaj göndermeye çalıştı, ancak +g modunuz kabul listenizde olmayanları engelliyor. İzin vermek için /accept %3$s yazın.</string>
+    <string name="core_callerid_informed">%1$s, ona mesaj göndermeye çalıştığınız konusunda bilgilendirildi.</string>
+    <string name="core_callerid_target">%1$s yalnızca kabul ettiği kişilerden özel mesaj alıyor (+g), bu yüzden bu iletilmedi.</string>
+    <string name="core_accept_entry">Kabul listenizde: %1$s</string>
+    <string name="core_accept_end">Kabul listesinin sonu</string>
+    <string name="core_accept_full">Kabul listeniz dolu.</string>
+    <string name="core_accept_exists">%1$s zaten kabul listenizde.</string>
+    <string name="core_accept_not">%1$s kabul listenizde değil.</string>
     <!-- IrcViewModel: setup, credentials, backup and restore -->
     <string name="vm_netcallback_failed">Ağ geri çağırma kaydı başarısız: %1$s. Bu cihazda ağ değişiminde otomatik yeniden bağlanma çalışmayabilir.</string>
     <string name="vm_keystore_error">keystore hatası</string>
@@ -2059,6 +2067,7 @@
     <string name="cmd_bs">/msg BotServ için takma ad</string>
     <string name="cmd_znc">ZNC *status birimine komut gönderir</string>
     <string name="cmd_otr">Özel konuşmada Off-the-Record şifreleme</string>
+    <string name="cmd_accept">+g açıkken birinin size yazmasına izin ver; -nick kaldırır, * listeler</string>
     <string name="cmd_playback">ZNC\'nin playback modülüne komut gönder</string>
     <string name="cmd_controlpanel">ZNC\'nin controlpanel modülüne komut gönder</string>
     <string name="cmd_bouncerserv">soju BouncerServ birimine komut gönderir</string>

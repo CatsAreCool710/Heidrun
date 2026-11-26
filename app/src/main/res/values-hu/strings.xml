@@ -1704,6 +1704,14 @@
     <string name="core_admin_info_line">Adminisztrátori információ: %1$s</string>
     <string name="core_admin_contact">Adminisztrátor elérhetősége: %1$s</string>
     <string name="core_admin_extended">Bővített adminisztrátori információ: %1$s</string>
+    <string name="core_callerid_blocked">%1$s (%2$s) üzenni próbált neked, de a +g módod letiltja azokat, akik nincsenek az elfogadási listádon. Engedélyezéshez írd be: /accept %3$s.</string>
+    <string name="core_callerid_informed">%1$s értesítést kapott, hogy üzenni próbáltál neki.</string>
+    <string name="core_callerid_target">%1$s csak az általa elfogadottaktól fogad privát üzenetet (+g), ezért ez nem lett kézbesítve.</string>
+    <string name="core_accept_entry">Az elfogadási listádon: %1$s</string>
+    <string name="core_accept_end">Az elfogadási lista vége</string>
+    <string name="core_accept_full">Az elfogadási listád megtelt.</string>
+    <string name="core_accept_exists">%1$s már az elfogadási listádon van.</string>
+    <string name="core_accept_not">%1$s nincs az elfogadási listádon.</string>
     <!-- IrcViewModel: setup, credentials, backup and restore -->
     <string name="vm_netcallback_failed">A hálózati visszahívás regisztrálása nem sikerült: %1$s. Ezen az eszközön előfordulhat, hogy hálózatváltáskor nem működik az automatikus újracsatlakozás.</string>
     <string name="vm_keystore_error">keystore hiba</string>
@@ -2059,6 +2067,7 @@
     <string name="cmd_bs">A /msg BotServ másik neve</string>
     <string name="cmd_znc">Parancs küldése a ZNC *status moduljának</string>
     <string name="cmd_otr">Off-the-Record titkosítás privát beszélgetésben</string>
+    <string name="cmd_accept">Valakinek engedélyezi, hogy +g mellett írjon; -nick eltávolít, * listáz</string>
     <string name="cmd_playback">Parancs küldése a ZNC playback moduljának</string>
     <string name="cmd_controlpanel">Parancs küldése a ZNC controlpanel moduljának</string>
     <string name="cmd_bouncerserv">Parancs küldése a soju BouncerServ moduljának</string>

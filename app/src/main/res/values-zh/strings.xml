@@ -1704,6 +1704,14 @@
     <string name="core_admin_info_line">管理员信息：%1$s</string>
     <string name="core_admin_contact">管理员联系方式：%1$s</string>
     <string name="core_admin_extended">管理员扩展信息：%1$s</string>
+    <string name="core_callerid_blocked">%1$s（%2$s）想给你发消息，但你的 +g 模式会拦截不在接受列表中的人。要允许对方，请输入 /accept %3$s。</string>
+    <string name="core_callerid_informed">已告知 %1$s 你曾尝试给其发消息。</string>
+    <string name="core_callerid_target">%1$s 只接收其接受过的人的私信（+g），因此未送达。</string>
+    <string name="core_accept_entry">接受列表中：%1$s</string>
+    <string name="core_accept_end">接受列表结束</string>
+    <string name="core_accept_full">接受列表已满。</string>
+    <string name="core_accept_exists">%1$s 已在接受列表中。</string>
+    <string name="core_accept_not">%1$s 不在接受列表中。</string>
     <!-- IrcViewModel: setup, credentials, backup and restore -->
     <string name="vm_netcallback_failed">网络回调注册失败：%1$s。此设备上切换网络时的自动重连可能无法正常工作。</string>
     <string name="vm_keystore_error">密钥库错误</string>
@@ -2059,6 +2067,7 @@
     <string name="cmd_bs">/msg BotServ 的别名</string>
     <string name="cmd_znc">向 ZNC 的 *status 发送命令</string>
     <string name="cmd_otr">私聊中的 Off-the-Record 加密</string>
+    <string name="cmd_accept">在 +g 时允许某人给你发消息；-nick 移除，* 列出</string>
     <string name="cmd_playback">向 ZNC 的 playback 模块发送命令</string>
     <string name="cmd_controlpanel">向 ZNC 的 controlpanel 模块发送命令</string>
     <string name="cmd_bouncerserv">向 soju 的 BouncerServ 发送命令</string>

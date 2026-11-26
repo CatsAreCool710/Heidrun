@@ -1704,6 +1704,14 @@
     <string name="core_admin_info_line">Beheerdersinformatie: %1$s</string>
     <string name="core_admin_contact">Contact beheerder: %1$s</string>
     <string name="core_admin_extended">Uitgebreide beheerdersinformatie: %1$s</string>
+    <string name="core_callerid_blocked">%1$s (%2$s) probeerde je te berichten, maar je modus +g blokkeert wie niet op je acceptatielijst staat. Typ /accept %3$s om het toe te staan.</string>
+    <string name="core_callerid_informed">%1$s is verteld dat je hem probeerde te berichten.</string>
+    <string name="core_callerid_target">%1$s accepteert alleen privéberichten van mensen die hij heeft toegestaan (+g), dus dit is niet afgeleverd.</string>
+    <string name="core_accept_entry">Op je acceptatielijst: %1$s</string>
+    <string name="core_accept_end">Einde van je acceptatielijst</string>
+    <string name="core_accept_full">Je acceptatielijst is vol.</string>
+    <string name="core_accept_exists">%1$s staat al op je acceptatielijst.</string>
+    <string name="core_accept_not">%1$s staat niet op je acceptatielijst.</string>
     <!-- IrcViewModel: setup, credentials, backup and restore -->
     <string name="vm_netcallback_failed">Registratie van de netwerkcallback mislukt: %1$s. Automatisch opnieuw verbinden bij netwerkwissel werkt mogelijk niet op dit apparaat.</string>
     <string name="vm_keystore_error">keystore-fout</string>
@@ -2059,6 +2067,7 @@
     <string name="cmd_bs">Alias voor /msg BotServ</string>
     <string name="cmd_znc">Stuurt een commando naar *status van ZNC</string>
     <string name="cmd_otr">Off-the-Record-versleuteling in een privégesprek</string>
+    <string name="cmd_accept">Iemand toestaan je te berichten met +g; -nick verwijdert, * toont de lijst</string>
     <string name="cmd_playback">Een opdracht naar ZNC\'s playback-module sturen</string>
     <string name="cmd_controlpanel">Een opdracht naar ZNC\'s controlpanel-module sturen</string>
     <string name="cmd_bouncerserv">Stuurt een commando naar BouncerServ van soju</string>

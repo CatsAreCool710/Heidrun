@@ -252,6 +252,17 @@ internal fun IrcClient.formatNumeric(msg: IrcMessage): String? {
         "259" -> t?.let { tr(R.string.core_admin_contact, it) }
         "260" -> t?.let { tr(R.string.core_admin_extended, it) }
 
+        // CALLERID (user mode +g, on Solanum, Charybdis, Hybrid and others): private messages
+        // only from people on the accept list.
+        "718" -> p(1)?.let { nick -> tr(R.string.core_callerid_blocked, nick, p(2) ?: "", nick) }
+        "717" -> p(1)?.let { tr(R.string.core_callerid_informed, it) }
+        "716" -> p(1)?.let { tr(R.string.core_callerid_target, it) }
+        "281" -> p(1)?.let { tr(R.string.core_accept_entry, it) }
+        "282" -> tr(R.string.core_accept_end)
+        "456" -> tr(R.string.core_accept_full)
+        "457" -> p(1)?.let { tr(R.string.core_accept_exists, it) }
+        "458" -> p(1)?.let { tr(R.string.core_accept_not, it) }
+
         // Generic fallback
         else -> {
             val bodyParts = msg.params.drop(1).map { stripIrcFormatting(it) } + listOfNotNull(t)

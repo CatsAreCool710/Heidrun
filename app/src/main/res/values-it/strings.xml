@@ -1704,6 +1704,14 @@
     <string name="core_admin_info_line">Informazioni sull\'amministratore: %1$s</string>
     <string name="core_admin_contact">Contatto dell\'amministratore: %1$s</string>
     <string name="core_admin_extended">Informazioni estese sull\'amministratore: %1$s</string>
+    <string name="core_callerid_blocked">%1$s (%2$s) ha provato a scriverti, ma la tua modalità +g blocca chi non è nella tua lista di accettazione. Per permetterlo, scrivi /accept %3$s.</string>
+    <string name="core_callerid_informed">%1$s è stato avvisato che hai provato a scrivergli.</string>
+    <string name="core_callerid_target">%1$s accetta messaggi privati solo da chi ha accettato (+g), quindi questo non è stato consegnato.</string>
+    <string name="core_accept_entry">Nella tua lista di accettazione: %1$s</string>
+    <string name="core_accept_end">Fine della lista di accettazione</string>
+    <string name="core_accept_full">La tua lista di accettazione è piena.</string>
+    <string name="core_accept_exists">%1$s è già nella tua lista di accettazione.</string>
+    <string name="core_accept_not">%1$s non è nella tua lista di accettazione.</string>
     <!-- IrcViewModel: setup, credentials, backup and restore -->
     <string name="vm_netcallback_failed">Registrazione del callback di rete non riuscita: %1$s. La riconnessione automatica al cambio di rete potrebbe non funzionare su questo dispositivo.</string>
     <string name="vm_keystore_error">errore del keystore</string>
@@ -2059,6 +2067,7 @@
     <string name="cmd_bs">Alias di /msg BotServ</string>
     <string name="cmd_znc">Invia un comando allo *status di ZNC</string>
     <string name="cmd_otr">Cifratura Off-the-Record in una conversazione privata</string>
+    <string name="cmd_accept">Permetti a qualcuno di scriverti con +g; -nick lo toglie, * elenca</string>
     <string name="cmd_playback">Invia un comando al modulo playback di ZNC</string>
     <string name="cmd_controlpanel">Invia un comando al modulo controlpanel di ZNC</string>
     <string name="cmd_bouncerserv">Invia un comando al BouncerServ di soju</string>

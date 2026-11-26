@@ -1704,6 +1704,14 @@
     <string name="core_admin_info_line">Informacje o administratorze: %1$s</string>
     <string name="core_admin_contact">Kontakt do administratora: %1$s</string>
     <string name="core_admin_extended">Rozszerzone informacje o administratorze: %1$s</string>
+    <string name="core_callerid_blocked">%1$s (%2$s) próbował do ciebie napisać, ale twój tryb +g blokuje osoby spoza listy akceptacji. Aby zezwolić, wpisz /accept %3$s.</string>
+    <string name="core_callerid_informed">%1$s został powiadomiony, że próbowałeś do niego napisać.</string>
+    <string name="core_callerid_target">%1$s przyjmuje prywatne wiadomości tylko od zaakceptowanych osób (+g), więc ta nie została dostarczona.</string>
+    <string name="core_accept_entry">Na liście akceptacji: %1$s</string>
+    <string name="core_accept_end">Koniec listy akceptacji</string>
+    <string name="core_accept_full">Lista akceptacji jest pełna.</string>
+    <string name="core_accept_exists">%1$s jest już na liście akceptacji.</string>
+    <string name="core_accept_not">%1$s nie ma na liście akceptacji.</string>
     <!-- IrcViewModel: setup, credentials, backup and restore -->
     <string name="vm_netcallback_failed">Rejestracja wywołania zwrotnego sieci nie powiodła się: %1$s. Automatyczne łączenie po zmianie sieci może nie działać na tym urządzeniu.</string>
     <string name="vm_keystore_error">błąd keystore</string>
@@ -2059,6 +2067,7 @@
     <string name="cmd_bs">To samo co /msg BotServ</string>
     <string name="cmd_znc">Wysyła polecenie do *status w ZNC</string>
     <string name="cmd_otr">Szyfrowanie Off-the-Record w prywatnej rozmowie</string>
+    <string name="cmd_accept">Pozwól komuś pisać do ciebie przy +g; -nick usuwa, * wyświetla</string>
     <string name="cmd_playback">Wyślij polecenie do modułu playback ZNC</string>
     <string name="cmd_controlpanel">Wyślij polecenie do modułu controlpanel ZNC</string>
     <string name="cmd_bouncerserv">Wysyła polecenie do BouncerServ w soju</string>

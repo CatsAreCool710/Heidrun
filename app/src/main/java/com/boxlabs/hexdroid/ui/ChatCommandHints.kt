@@ -194,6 +194,7 @@ internal val IRC_COMMANDS = listOf(
     // Bouncer shortcuts
     IrcCommand("znc", "/znc <command>", R.string.cmd_znc),
     IrcCommand("otr", "/otr <command>", R.string.cmd_otr),
+    IrcCommand("accept", "/accept <nick> | -<nick> | *", R.string.cmd_accept),
     IrcCommand("playback", "/playback <command>", R.string.cmd_playback),
     IrcCommand("controlpanel", "/controlpanel <command>", R.string.cmd_controlpanel),
     IrcCommand("bouncerserv", "/bouncerserv <command>", R.string.cmd_bouncerserv),

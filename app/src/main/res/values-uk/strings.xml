@@ -1704,6 +1704,14 @@
     <string name="core_admin_info_line">Дані адміністратора: %1$s</string>
     <string name="core_admin_contact">Контакт адміністратора: %1$s</string>
     <string name="core_admin_extended">Розширені дані адміністратора: %1$s</string>
+    <string name="core_callerid_blocked">%1$s (%2$s) намагався написати вам, але ваш режим +g блокує тих, кого немає у списку дозволених. Щоб дозволити, введіть /accept %3$s.</string>
+    <string name="core_callerid_informed">%1$s повідомили, що ви намагалися йому написати.</string>
+    <string name="core_callerid_target">%1$s приймає особисті повідомлення лише від дозволених (+g), тож це не доставлено.</string>
+    <string name="core_accept_entry">У списку дозволених: %1$s</string>
+    <string name="core_accept_end">Кінець списку дозволених</string>
+    <string name="core_accept_full">Список дозволених заповнений.</string>
+    <string name="core_accept_exists">%1$s уже у списку дозволених.</string>
+    <string name="core_accept_not">%1$s немає у списку дозволених.</string>
     <!-- IrcViewModel: setup, credentials, backup and restore -->
     <string name="vm_netcallback_failed">Не вдалося зареєструвати мережевий зворотний виклик: %1$s. Автоперепідключення після зміни мережі може не працювати на цьому пристрої.</string>
     <string name="vm_keystore_error">помилка keystore</string>
@@ -2059,6 +2067,7 @@
     <string name="cmd_bs">Те саме, що /msg BotServ</string>
     <string name="cmd_znc">Надсилає команду до *status ZNC</string>
     <string name="cmd_otr">Шифрування Off-the-Record в особистій розмові</string>
+    <string name="cmd_accept">Дозволити комусь писати вам при +g; -nick прибирає, * показує список</string>
     <string name="cmd_playback">Надіслати команду модулю playback у ZNC</string>
     <string name="cmd_controlpanel">Надіслати команду модулю controlpanel у ZNC</string>
     <string name="cmd_bouncerserv">Надсилає команду до BouncerServ soju</string>

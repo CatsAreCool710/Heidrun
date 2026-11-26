@@ -1704,6 +1704,14 @@
     <string name="core_admin_info_line">Información del administrador: %1$s</string>
     <string name="core_admin_contact">Contacto del administrador: %1$s</string>
     <string name="core_admin_extended">Información ampliada del administrador: %1$s</string>
+    <string name="core_callerid_blocked">%1$s (%2$s) intentó escribirte, pero tu modo +g bloquea a quien no está en tu lista de aceptados. Para permitirlo, escribe /accept %3$s.</string>
+    <string name="core_callerid_informed">Se avisó a %1$s de que intentaste escribirle.</string>
+    <string name="core_callerid_target">%1$s solo acepta mensajes privados de quien ha aceptado (+g), así que este no se entregó.</string>
+    <string name="core_accept_entry">En tu lista de aceptados: %1$s</string>
+    <string name="core_accept_end">Fin de tu lista de aceptados</string>
+    <string name="core_accept_full">Tu lista de aceptados está llena.</string>
+    <string name="core_accept_exists">%1$s ya está en tu lista de aceptados.</string>
+    <string name="core_accept_not">%1$s no está en tu lista de aceptados.</string>
     <!-- IrcViewModel: setup, credentials, backup and restore -->
     <string name="vm_netcallback_failed">Falló el registro del callback de red: %1$s. Puede que la reconexión automática al cambiar de red no funcione en este dispositivo.</string>
     <string name="vm_keystore_error">error del keystore</string>
@@ -2059,6 +2067,7 @@
     <string name="cmd_bs">Alias de /msg BotServ</string>
     <string name="cmd_znc">Envía un comando al *status de ZNC</string>
     <string name="cmd_otr">Cifrado Off-the-Record en una conversación privada</string>
+    <string name="cmd_accept">Permitir que alguien te escriba con +g; -nick lo quita, * lista</string>
     <string name="cmd_playback">Enviar un comando al módulo playback de ZNC</string>
     <string name="cmd_controlpanel">Enviar un comando al módulo controlpanel de ZNC</string>
     <string name="cmd_bouncerserv">Envía un comando al BouncerServ de soju</string>

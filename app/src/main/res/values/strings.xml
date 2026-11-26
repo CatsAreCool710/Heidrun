@@ -1708,6 +1708,14 @@
     <string name="core_admin_info_line">Admin info: %1$s</string>
     <string name="core_admin_contact">Admin contact: %1$s</string>
     <string name="core_admin_extended">Extended admin info: %1$s</string>
+    <string name="core_callerid_blocked">%1$s (%2$s) tried to message you, but your +g mode blocks people who aren\'t on your accept list. To let them, type /accept %3$s.</string>
+    <string name="core_callerid_informed">%1$s has been told you tried to message them.</string>
+    <string name="core_callerid_target">%1$s only takes private messages from people they\'ve accepted (+g), so this wasn\'t delivered.</string>
+    <string name="core_accept_entry">On your accept list: %1$s</string>
+    <string name="core_accept_end">End of your accept list</string>
+    <string name="core_accept_full">Your accept list is full.</string>
+    <string name="core_accept_exists">%1$s is already on your accept list.</string>
+    <string name="core_accept_not">%1$s isn\'t on your accept list.</string>
     <!-- IrcViewModel: setup, credentials, backup and restore -->
     <string name="vm_netcallback_failed">Network callback registration failed: %1$s. Auto-reconnect on network change may not work on this device.</string>
     <string name="vm_keystore_error">keystore error</string>
@@ -2066,6 +2074,7 @@
     <string name="cmd_bs">Alias for /msg BotServ</string>
     <string name="cmd_znc">Send a command to ZNC\'s *status</string>
     <string name="cmd_otr">Off-the-Record encryption in a private conversation</string>
+    <string name="cmd_accept">Let someone message you while you have +g; -nick removes them, * lists</string>
     <string name="cmd_playback">Send a command to ZNC\'s playback module</string>
     <string name="cmd_controlpanel">Send a command to ZNC\'s controlpanel module</string>
     <string name="cmd_bouncerserv">Send a command to soju\'s BouncerServ</string>

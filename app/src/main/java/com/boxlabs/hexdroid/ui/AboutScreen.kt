@@ -127,12 +127,12 @@ private val CARD_BG = Color(0xFF171B21)
 private val CONTENT_MAX_WIDTH = 420.dp
 
 /*
- * Fixed links shared with hexdroid.org
+ * Fixed links: the support channel and Heydrun's website
  *
  */
 private const val SUPPORT_IRC_URL = "ircs://irc.stormux.org:6697/heydrun"
 private const val SUPPORT_CHANNEL_LABEL = "#heydrun on irc.stormux.org"
-private const val WEBSITE_LABEL = "hexdroid.org"
+private const val WEBSITE_LABEL = "dev.terrible.fail/heydrun"
 
 /*
  *  CONTRIBUTORS
@@ -170,7 +170,7 @@ fun AboutScreen(
 ) {
     val ctx = LocalContext.current
     var showDebugInfo by remember { mutableStateOf(false) }
-    val website = "https://hexdroid.org"
+    val website = "https://dev.terrible.fail/heydrun"
     val sourceUrl = "https://github.com/CatsAreCool710/Heydrun"
     val scroll = rememberScrollState()
 

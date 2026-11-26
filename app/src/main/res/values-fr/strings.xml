@@ -820,7 +820,7 @@
     <!-- AboutScreen -->
     <string name="about_tagline">Client IRC pour Android</string>
     <string name="about_support_title">Documentation &amp; Support</string>
-    <string name="about_support_desc">Le site de HexDroid propose des guides et des FAQ qui s\'appliquent aussi à Heydrun.</string>
+    <string name="about_support_desc">Visitez le site web pour des guides, des FAQ et pour signaler des problèmes.</string>
     <string name="about_credits_title">Contributions</string>
     <string name="about_credits_contribute">Envie de contribuer ?</string>
     <string name="about_doc_getting_started">Premiers pas</string>

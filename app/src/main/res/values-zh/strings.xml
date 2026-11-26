@@ -820,7 +820,7 @@
     <!-- AboutScreen -->
     <string name="about_tagline">Android IRC 客户端</string>
     <string name="about_support_title">文档 &amp; 支持</string>
-    <string name="about_support_desc">HexDroid 网站上的指南和常见问题解答同样适用于 Heydrun。</string>
+    <string name="about_support_desc">访问网站获取指南、常见问题解答和报告问题。</string>
     <string name="about_credits_title">贡献者</string>
     <string name="about_credits_contribute">想要参与贡献吗？</string>
     <string name="about_doc_getting_started">快速上手</string>

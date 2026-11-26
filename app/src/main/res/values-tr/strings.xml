@@ -820,7 +820,7 @@
     <!-- AboutScreen -->
     <string name="about_tagline">Android için IRC İstemcisi</string>
     <string name="about_support_title">Belgeler &amp; Destek</string>
-    <string name="about_support_desc">HexDroid\'in web sitesindeki kılavuzlar ve SSS, Heydrun için de geçerlidir.</string>
+    <string name="about_support_desc">Kılavuzlar, SSS ve sorun bildirmek için web sitesini ziyaret edin.</string>
     <string name="about_credits_title">Katkıda bulunanlar</string>
     <string name="about_credits_contribute">Katkıda bulunmak ister misiniz?</string>
     <string name="about_doc_getting_started">Başlarken</string>

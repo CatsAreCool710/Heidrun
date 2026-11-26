@@ -56,7 +56,7 @@ Found something that doesn't work with your screen reader? Please report it, alo
 
 Heydrun speaks the same protocols as HexDroid, so you can chat with HexDroid users as normal:
 
-- **Encrypted chats** (`+AGE`, `+AGM`, `+OK`) work between Heydrun, HexDroid, and HexDroid's plugins for HexChat, irssi and WeeChat in [`aes-client-plugins`](aes-client-plugins). The protocols are documented in [`docs`](docs).
+- **Encrypted chats** (`+AGE`, `+AGM`, `+OK`) work between Heydrun and HexDroid. `+AGM` also works with HexDroid's plugins for HexChat, irssi and WeeChat, in [`aes-client-plugins`](aes-client-plugins). The protocols are documented in [`docs`](docs).
 - **Read receipts** work between Heydrun and HexDroid users.
 - **Backups** made by HexDroid can be restored in Heydrun.
 
@@ -66,7 +66,17 @@ Heydrun and HexDroid install as separate apps, so you can have both.
 
 ## Documentation
 
-HexDroid's guides at [hexdroid.org](https://hexdroid.org) cover Heydrun too: [getting started](https://hexdroid.org/getting-started), [commands](https://hexdroid.org/commands), [scripting](https://hexdroid.org/scripting), [encryption](https://hexdroid.org/encryption) and [troubleshooting](https://hexdroid.org/troubleshooting).
+The guides are in [`docs`](docs/index.md), and will be published at [dev.terrible.fail/heydrun](https://dev.terrible.fail/heydrun):
+
+- [Getting started](docs/getting-started.md)
+- [Using Heydrun with a screen reader](docs/screen-readers.md)
+- [Features](docs/features.md)
+- [Commands](docs/commands.md)
+- [Settings reference](docs/reference.md)
+- [Encryption](docs/encryption.md)
+- [Troubleshooting](docs/troubleshooting.md)
+- [Privacy](docs/privacy.md)
+- [Scripting](docs/hex-scripting.md)
 
 ## Quick Start
 

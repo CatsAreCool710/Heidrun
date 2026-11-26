@@ -820,7 +820,7 @@
     <!-- AboutScreen -->
     <string name="about_tagline">عميل IRC لنظام Android</string>
     <string name="about_support_title">التوثيق &amp; الدعم</string>
-    <string name="about_support_desc">يحتوي موقع HexDroid على أدلة وأسئلة شائعة تنطبق على Heydrun أيضًا.</string>
+    <string name="about_support_desc">قم بزيارة الموقع للأدلة والأسئلة الشائعة والإبلاغ عن المشكلات.</string>
     <string name="about_credits_title">المساهمون</string>
     <string name="about_credits_contribute">هل تريد المساهمة؟</string>
     <string name="about_doc_getting_started">البدء</string>

@@ -465,6 +465,7 @@
     <string name="settings_raw_log_desc">在每个网络的 Raw 缓冲区中显示收发的每一行。密码会被隐藏。用于调试。</string>
     <string name="chat_show_less">收起</string>
     <string name="chat_not_delivered">未送达</string>
+    <string name="chat_mentions_you">提及了你</string>
     <string name="chat_sending">正在发送</string>
     <string name="chat_status_read">已读</string>
     <string name="vm_multiline_rejected">服务器拒绝了该消息（%1$s）：%2$s</string>

@@ -465,6 +465,7 @@
     <string name="settings_raw_log_desc">Показувати кожен надісланий і отриманий рядок у буфері Raw для кожної мережі. Паролі приховано. Для налагодження.</string>
     <string name="chat_show_less">Показати менше</string>
     <string name="chat_not_delivered">Не доставлено</string>
+    <string name="chat_mentions_you">Згадує вас</string>
     <string name="chat_sending">Надсилання</string>
     <string name="chat_status_read">Прочитано</string>
     <string name="vm_multiline_rejected">Сервер відхилив повідомлення (%1$s): %2$s</string>

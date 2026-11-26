@@ -465,6 +465,7 @@
     <string name="settings_raw_log_desc">Jede gesendete und empfangene Zeile in einem Raw-Puffer pro Netzwerk anzeigen. Passwörter werden ausgeblendet. Für die Fehlersuche.</string>
     <string name="chat_show_less">Weniger anzeigen</string>
     <string name="chat_not_delivered">Nicht zugestellt</string>
+    <string name="chat_mentions_you">Erwähnt dich</string>
     <string name="chat_sending">Wird gesendet</string>
     <string name="chat_status_read">Gelesen</string>
     <string name="vm_multiline_rejected">Der Server hat die Nachricht abgelehnt (%1$s): %2$s</string>

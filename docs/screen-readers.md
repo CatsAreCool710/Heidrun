@@ -150,3 +150,5 @@ Almost everything in Heydrun's menus is also a slash command, which can be quick
 ## The intro tour
 
 The intro tour shows the main screens one step at a time. Each step moves your screen reader to its title, so swiping reads the step's text and then its buttons: Back, Next (Done on the last), and Skip. The screen behind is hidden while the tour runs. With a keyboard, Page Down goes on, Page Up goes back, and Escape skips. Run it again from Settings, under Intro tour.
+
+Messages that mention you have a coloured bar down their left edge and the sender in bold, and are read with "Mentions you".

@@ -465,6 +465,7 @@
     <string name="settings_raw_log_desc">네트워크마다 Raw 버퍼에 주고받은 모든 줄을 표시합니다. 비밀번호는 가려집니다. 디버깅용입니다.</string>
     <string name="chat_show_less">간략히 보기</string>
     <string name="chat_not_delivered">전달되지 않음</string>
+    <string name="chat_mentions_you">나를 멘션함</string>
     <string name="chat_sending">보내는 중</string>
     <string name="chat_status_read">읽음</string>
     <string name="vm_multiline_rejected">서버가 메시지를 거부했습니다 (%1$s): %2$s</string>

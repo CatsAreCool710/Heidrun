@@ -465,6 +465,7 @@
     <string name="settings_raw_log_desc">Affiche chaque ligne envoyée et reçue dans un tampon Raw par réseau. Les mots de passe sont masqués. Pour le débogage.</string>
     <string name="chat_show_less">Afficher moins</string>
     <string name="chat_not_delivered">Non remis</string>
+    <string name="chat_mentions_you">Vous mentionne</string>
     <string name="chat_sending">Envoi en cours</string>
     <string name="chat_status_read">Lu</string>
     <string name="vm_multiline_rejected">Le serveur a rejeté le message (%1$s) : %2$s</string>

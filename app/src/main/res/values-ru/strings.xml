@@ -465,6 +465,7 @@
     <string name="settings_raw_log_desc">Показывать каждую отправленную и полученную строку в буфере Raw для каждой сети. Пароли скрываются. Для отладки.</string>
     <string name="chat_show_less">Показать меньше</string>
     <string name="chat_not_delivered">Не доставлено</string>
+    <string name="chat_mentions_you">Упоминает вас</string>
     <string name="chat_sending">Отправка</string>
     <string name="chat_status_read">Прочитано</string>
     <string name="vm_multiline_rejected">Сервер отклонил сообщение (%1$s): %2$s</string>

@@ -465,6 +465,7 @@
     <string name="settings_raw_log_desc">Gönderilen ve alınan her satırı ağ başına bir Raw tamponunda gösterir. Parolalar gizlenir. Hata ayıklama içindir.</string>
     <string name="chat_show_less">Daha az göster</string>
     <string name="chat_not_delivered">İletilmedi</string>
+    <string name="chat_mentions_you">Sizden bahsediyor</string>
     <string name="chat_sending">Gönderiliyor</string>
     <string name="chat_status_read">Okundu</string>
     <string name="vm_multiline_rejected">Sunucu mesajı reddetti (%1$s): %2$s</string>

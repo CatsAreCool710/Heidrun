@@ -104,6 +104,8 @@ data class UiMessage(
     val fromBot: Boolean = false,
     /** Set on join, part and quit lines, for Group joins, parts and quits. */
     val presence: Presence? = null,
+    /** Someone's message that mentions you, marked in the chat and read as a mention. */
+    val isMention: Boolean = false,
 )
 data class UiBuffer(
     val name: String,

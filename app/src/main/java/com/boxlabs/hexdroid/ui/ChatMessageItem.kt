@@ -73,6 +73,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.pointer.pointerInput
@@ -201,6 +202,8 @@ internal fun SingleMessageItem(
     val replyLabel = fromNick?.let { stringResource(R.string.chat_reply_to, baseNick(it)) }
     val sendingLabel = stringResource(R.string.chat_sending)
     val notDeliveredLabel = stringResource(R.string.chat_not_delivered)
+    val mentionLabel = stringResource(R.string.chat_mentions_you)
+    val mentionColor = MaterialTheme.colorScheme.tertiary
     val linkUrls = remember(m.text) { messageUrls(m.text).distinct().take(3).toList() }
     val linkLabels = linkUrls.map { stringResource(R.string.chat_open_link, it) }
     // A sighted user taps the nick or a #channel in the line; these are the same as actions.
@@ -372,6 +375,14 @@ internal fun SingleMessageItem(
                         isFindMatch   -> Modifier.background(
                             MaterialTheme.colorScheme.tertiary.copy(alpha = 0.10f)
                         )
+                        // A mention: a bar down the left edge and a light tint, with the
+                        // sender in bold, so it stands out by shape as well as colour.
+                        m.isMention   -> Modifier
+                            .background(mentionColor.copy(alpha = 0.08f))
+                            .drawBehind {
+                                drawRect(mentionColor, size = androidx.compose.ui.geometry.Size(4.dp.toPx(), size.height))
+                            }
+                            .padding(start = 8.dp)
                         else          -> Modifier
                     }
                 )
@@ -451,6 +462,7 @@ internal fun SingleMessageItem(
                     if (m.pending) stateDescription = sendingLabel
                     else if (m.failed) stateDescription = notDeliveredLabel
                     else if (isFindCurrent) stateDescription = findCurrentLabel
+                    else if (m.isMention) stateDescription = mentionLabel
                     // After a jump lands here, move the screen reader's focus to this message
                     // (FocusRequester only moves keyboard focus). Set only while wanted.
                     if (a11yFocus) focused = true
@@ -528,7 +540,7 @@ internal fun SingleMessageItem(
                 val operPrefix = stringResource(R.string.chat_oper_prefix)
                 val annotated = remember(ts, fromDisplay, fromBase, bodyText, colorizeNicks,
                     mircColorsEnabled, ansiColorsEnabled, linkStyle, encScheme, m.fromOper, m.fromBot, displayName, botPrefix, operPrefix,
-                    timestampColor, readByPeer, readLabel) {
+                    timestampColor, readByPeer, readLabel, m.isMention) {
                     buildAnnotatedString {
                         if (encScheme != null) { appendInlineContent(ENC_INLINE_ID, encAlt); append(" ") }
                         appendTimestamp(ts, timestampColor); append("* ")
@@ -537,7 +549,10 @@ internal fun SingleMessageItem(
                         // Bot Mode: a robot icon marks messages from bots.
                         if (m.fromBot) { appendInlineContent(BOT_INLINE_ID, botPrefix); }
                         pushStringAnnotation(tag = ANN_NICK, annotation = fromBase)
-                        withStyle(SpanStyle(color = if (colorizeNicks) nickColor(fromBase) else Color.Unspecified)) {
+                        withStyle(SpanStyle(
+                            color = if (colorizeNicks) nickColor(fromBase) else Color.Unspecified,
+                            fontWeight = if (m.isMention) androidx.compose.ui.text.font.FontWeight.Bold else null,
+                        )) {
                             append(fromDisplay)
                         }
                         pop()
@@ -557,7 +572,7 @@ internal fun SingleMessageItem(
                 val operPrefix = stringResource(R.string.chat_oper_prefix)
                 val annotated = remember(ts, fromDisplay, fromBase, bodyText, colorizeNicks,
                     mircColorsEnabled, ansiColorsEnabled, linkStyle, encScheme, m.fromOper, m.fromBot, displayName, botPrefix, operPrefix,
-                    timestampColor, nickStyle, readByPeer, readLabel) {
+                    timestampColor, nickStyle, readByPeer, readLabel, m.isMention) {
                     buildAnnotatedString {
                         if (encScheme != null) { appendInlineContent(ENC_INLINE_ID, encAlt); append(" ") }
                         appendTimestamp(ts, timestampColor); append(nickStyle.open)
@@ -566,7 +581,10 @@ internal fun SingleMessageItem(
                         // Bot Mode: a robot icon marks messages from bots.
                         if (m.fromBot) { appendInlineContent(BOT_INLINE_ID, botPrefix); }
                         pushStringAnnotation(tag = ANN_NICK, annotation = fromBase)
-                        withStyle(SpanStyle(color = if (colorizeNicks) nickColor(fromBase) else Color.Unspecified)) {
+                        withStyle(SpanStyle(
+                            color = if (colorizeNicks) nickColor(fromBase) else Color.Unspecified,
+                            fontWeight = if (m.isMention) androidx.compose.ui.text.font.FontWeight.Bold else null,
+                        )) {
                             append(fromDisplay)
                         }
                         pop()

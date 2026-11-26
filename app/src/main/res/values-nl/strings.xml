@@ -465,6 +465,7 @@
     <string name="settings_raw_log_desc">Toont elke verzonden en ontvangen regel in een Raw-buffer per netwerk. Wachtwoorden worden verborgen. Voor foutopsporing.</string>
     <string name="chat_show_less">Minder tonen</string>
     <string name="chat_not_delivered">Niet afgeleverd</string>
+    <string name="chat_mentions_you">Vermeldt je</string>
     <string name="chat_sending">Wordt verzonden</string>
     <string name="chat_status_read">Gelezen</string>
     <string name="vm_multiline_rejected">De server heeft het bericht geweigerd (%1$s): %2$s</string>

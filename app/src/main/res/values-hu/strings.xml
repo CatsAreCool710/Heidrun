@@ -465,6 +465,7 @@
     <string name="settings_raw_log_desc">Minden elküldött és fogadott sor megjelenítése hálózatonként egy Raw pufferben. A jelszavak rejtve maradnak. Hibakereséshez.</string>
     <string name="chat_show_less">Kevesebb megjelenítése</string>
     <string name="chat_not_delivered">Nem kézbesítve</string>
+    <string name="chat_mentions_you">Említ téged</string>
     <string name="chat_sending">Küldés</string>
     <string name="chat_status_read">Olvasva</string>
     <string name="vm_multiline_rejected">A kiszolgáló elutasította az üzenetet (%1$s): %2$s</string>

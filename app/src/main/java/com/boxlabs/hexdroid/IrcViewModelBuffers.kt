@@ -1180,6 +1180,7 @@ internal fun IrcViewModel.append(
         fromOper = fromOper,
         fromBot = fromBot,
         presence = presence,
+        isMention = effectiveHighlight && from != null,
     )
 
     val origin = if (isHistory) MessageOrigin.REPLAY else MessageOrigin.LIVE

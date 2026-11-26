@@ -465,6 +465,7 @@
     <string name="settings_raw_log_desc">Muestra cada línea enviada y recibida en un búfer Raw por red. Las contraseñas se ocultan. Para depuración.</string>
     <string name="chat_show_less">Mostrar menos</string>
     <string name="chat_not_delivered">No entregado</string>
+    <string name="chat_mentions_you">Te menciona</string>
     <string name="chat_sending">Enviando</string>
     <string name="chat_status_read">Leído</string>
     <string name="vm_multiline_rejected">El servidor rechazó el mensaje (%1$s): %2$s</string>

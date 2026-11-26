@@ -465,6 +465,7 @@
     <string name="settings_raw_log_desc">إظهار كل سطر مُرسل ومستلم في مخزن Raw لكل شبكة. تُخفى كلمات المرور. لأغراض تصحيح الأخطاء.</string>
     <string name="chat_show_less">إظهار أقل</string>
     <string name="chat_not_delivered">لم يُسلَّم</string>
+    <string name="chat_mentions_you">يشير إليك</string>
     <string name="chat_sending">جارٍ الإرسال</string>
     <string name="chat_status_read">قُرئت</string>
     <string name="vm_multiline_rejected">رفض الخادم الرسالة (%1$s): %2$s</string>

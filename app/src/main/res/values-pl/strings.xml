@@ -465,6 +465,7 @@
     <string name="settings_raw_log_desc">Pokazuje każdą wysłaną i odebraną linię w buforze Raw dla każdej sieci. Hasła są ukrywane. Do debugowania.</string>
     <string name="chat_show_less">Pokaż mniej</string>
     <string name="chat_not_delivered">Nie dostarczono</string>
+    <string name="chat_mentions_you">Wspomina cię</string>
     <string name="chat_sending">Wysyłanie</string>
     <string name="chat_status_read">Przeczytano</string>
     <string name="vm_multiline_rejected">Serwer odrzucił wiadomość (%1$s): %2$s</string>

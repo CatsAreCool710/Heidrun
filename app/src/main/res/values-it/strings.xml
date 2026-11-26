@@ -465,6 +465,7 @@
     <string name="settings_raw_log_desc">Mostra ogni riga inviata e ricevuta in un buffer Raw per rete. Le password sono nascoste. Per il debug.</string>
     <string name="chat_show_less">Mostra meno</string>
     <string name="chat_not_delivered">Non consegnato</string>
+    <string name="chat_mentions_you">Ti menziona</string>
     <string name="chat_sending">Invio in corso</string>
     <string name="chat_status_read">Letto</string>
     <string name="vm_multiline_rejected">Il server ha rifiutato il messaggio (%1$s): %2$s</string>

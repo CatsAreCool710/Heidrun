@@ -465,6 +465,7 @@
     <string name="settings_raw_log_desc">送受信したすべての行をネットワークごとの Raw バッファに表示します。パスワードは隠されます。デバッグ用です。</string>
     <string name="chat_show_less">折りたたむ</string>
     <string name="chat_not_delivered">未配信</string>
+    <string name="chat_mentions_you">あなたへのメンション</string>
     <string name="chat_sending">送信中</string>
     <string name="chat_status_read">既読</string>
     <string name="vm_multiline_rejected">サーバーがメッセージを拒否しました (%1$s): %2$s</string>

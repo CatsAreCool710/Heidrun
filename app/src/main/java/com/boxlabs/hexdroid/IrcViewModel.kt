@@ -909,7 +909,6 @@ class IrcViewModel(
         }
         viewModelScope.launch {
             repo.migrateLegacySecretsIfNeeded()
-            repo.migrateLegacyQuitMessageIfNeeded()
             var prevLogFolderUri: String? = null
             var lastPurgeKey: Triple<Boolean, Int, String?>? = null
             repo.settingsFlow.collect { s ->

@@ -33,14 +33,12 @@ private fun parseFontChoice(raw: String?, fallback: com.boxlabs.hexdroid.FontCho
 private val Context.dataStore by preferencesDataStore(name = "hexdroid_prefs")
 
 /**
- * Update older defaulted quit messages
+ * HexDroid's default quit messages, replaced by Heydrun's when read, as from a restored HexDroid backup.
  */
 private val LEGACY_DEFAULT_QUIT_MESSAGES = setOf(
     "HexDroid IRC - https://hexdroid.boxlabs.uk",
     "HexDroid IRC - https://hexdroid.boxlabs.uk/",
-    // Earlier defaults, which pointed at HexDroid's site or Heydrun's source repository.
     "An IRC client for Android - https://hexdroid.org",
-    "An IRC client for Android - https://github.com/CatsAreCool710/Heydrun",
 )
 
 class SettingsRepository(private val ctx: Context) {
@@ -54,7 +52,6 @@ class SettingsRepository(private val ctx: Context) {
         val SECRETS_MIGRATED_V1 = booleanPreferencesKey("secrets_migrated_v1")
     
         val SECRETS_MIGRATED_V2 = booleanPreferencesKey("secrets_migrated_v2")
-        val QUIT_MSG_MIGRATED_V2 = booleanPreferencesKey("quit_msg_migrated_v2")
         val CHANNEL_PREFS_JSON = stringPreferencesKey("channel_prefs_json")
     }
 
@@ -179,30 +176,6 @@ class SettingsRepository(private val ctx: Context) {
     }
 }
 
-    /**
-     * rewrite a defaulted quit message so new versions are updated to use hexdroid.org
-     */
-    suspend fun migrateLegacyQuitMessageIfNeeded() {
-        ctx.dataStore.edit { prefs ->
-            if (prefs[Keys.QUIT_MSG_MIGRATED_V2] == true) return@edit
-
-            val raw = prefs[Keys.SETTINGS_JSON]
-            if (!raw.isNullOrBlank()) {
-                runCatching {
-                    val o = JSONObject(raw)
-                    val stored = if (o.has("quitMessage")) o.optString("quitMessage", "") else null
-                    if (stored != null && stored in LEGACY_DEFAULT_QUIT_MESSAGES) {
-                        o.put("quitMessage", UiSettings().quitMessage)
-                        prefs[Keys.SETTINGS_JSON] = o.toString()
-                    }
-                }.onFailure { e ->
-                    android.util.Log.e("SettingsRepo", "Quit message migration failed, marking done", e)
-                }
-            }
-
-            prefs[Keys.QUIT_MSG_MIGRATED_V2] = true
-        }
-    }
 
 	suspend fun updateSettings(update: (UiSettings) -> UiSettings) {
         ctx.dataStore.edit { prefs ->
@@ -414,16 +387,11 @@ class SettingsRepository(private val ctx: Context) {
                     )
                 }.getOrDefault(com.boxlabs.hexdroid.VibrateIntensity.MEDIUM),
                 appSoundsEnabled = o.optBoolean("appSoundsEnabled", false),
-                // "CONNECTION" was one switch for both the connected and disconnected sounds.
                 appSoundsOff = o.optJSONArray("appSoundsOff")?.let { a ->
-                    (0 until a.length()).mapNotNull { a.optString(it).takeIf { s -> s.isNotBlank() } }
-                        .flatMap { if (it == "CONNECTION") listOf("CONNECTED", "DISCONNECTED") else listOf(it) }
-                        .toSet()
+                    (0 until a.length()).mapNotNull { a.optString(it).takeIf { s -> s.isNotBlank() } }.toSet()
                 } ?: emptySet(),
                 appSoundCustom = o.optJSONObject("appSoundCustom")?.let { m ->
-                    m.keys().asSequence().mapNotNull { k -> m.optString(k).takeIf { it.isNotBlank() }?.let { k to it } }
-                        .flatMap { (k, v) -> if (k == "CONNECTION") sequenceOf("CONNECTED" to v, "DISCONNECTED" to v) else sequenceOf(k to v) }
-                        .toMap()
+                    m.keys().asSequence().mapNotNull { k -> m.optString(k).takeIf { it.isNotBlank() }?.let { k to it } }.toMap()
                 } ?: emptyMap(),
                 appSoundVolume = o.optDouble("appSoundVolume", 1.0).toFloat().coerceIn(0f, 1f),
                 appSoundStream = runCatching {
@@ -452,7 +420,10 @@ class SettingsRepository(private val ctx: Context) {
 
                 // A legacy ctcpVersionReply key is ignored; the VERSION reply is derived from
                 // BuildConfig.
-                quitMessage = o.optString("quitMessage", UiSettings().quitMessage),
+                // HexDroid's default quit messages, as a restored HexDroid backup carries them,
+                // become Heydrun's; a quit message the user wrote is kept.
+                quitMessage = o.optString("quitMessage", UiSettings().quitMessage)
+                    .let { if (it in LEGACY_DEFAULT_QUIT_MESSAGES) UiSettings().quitMessage else it },
                 partMessage = o.optString("partMessage", UiSettings().partMessage),
                 colorizeNicks = o.optBoolean("colorizeNicks", true),
                 showNickIcons = o.optBoolean("showNickIcons", true),
@@ -464,8 +435,7 @@ class SettingsRepository(private val ctx: Context) {
                 artDetectionEnabled = o.optBoolean("artDetectionEnabled", true),
                 introTourSeenVersion = o.optInt("introTourSeenVersion", 0),
                 welcomeCompleted = o.optBoolean("welcomeCompleted", false),
-                // Anyone who finished setup before this step existed has already been asked.
-                permissionsStepDone = o.optBoolean("permissionsStepDone", o.optBoolean("welcomeCompleted", false)),
+                permissionsStepDone = o.optBoolean("permissionsStepDone", false),
                 appLanguage = o.optString("appLanguage", "").takeIf { it.isNotBlank() },
                 portraitNicklistOverlay = o.optBoolean("portraitNicklistOverlay", true),
                 portraitNickPaneFrac = o.optDouble("portraitNickPaneFrac", 0.20).toFloat(),
@@ -474,8 +444,7 @@ class SettingsRepository(private val ctx: Context) {
                 settingsOnePage = o.optBoolean("settingsOnePage", false),
                 receiveTypingIndicator = o.optBoolean("receiveTypingIndicator", true),
                 imagePreviewsEnabled = o.optBoolean("imagePreviewsEnabled", false),
-                // Avatars followed image previews before they had a setting of their own.
-                avatarsEnabled = o.optBoolean("avatarsEnabled", o.optBoolean("imagePreviewsEnabled", false)),
+                avatarsEnabled = o.optBoolean("avatarsEnabled", false),
                 scriptImagesEnabled = o.optBoolean("scriptImagesEnabled", true),
                 imagePreviewsWifiOnly = o.optBoolean("imagePreviewsWifiOnly", true),
                 linkPreviewsEnabled = o.optBoolean("linkPreviewsEnabled", false),
@@ -1139,7 +1108,7 @@ class SettingsRepository(private val ctx: Context) {
         //   an older build would silently change behaviour.
         root.put("version", 7)
         root.put("minCompatVersion", 1)
-        root.put("app", "HexDroid")
+        root.put("app", "Heydrun")
         root.put("exportedAt", java.time.Instant.now().toString())
         root.put(
             "note",

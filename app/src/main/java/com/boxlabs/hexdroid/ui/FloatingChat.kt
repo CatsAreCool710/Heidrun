@@ -37,13 +37,16 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.OpenInFull
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
@@ -314,6 +317,22 @@ private fun FloatingComposer(
             if (t.isNotEmpty()) { onSend(t); text = "" }
         }),
     )
+    // A Send button too, for keyboards without a send key and for screen readers.
+    if (text.isNotBlank()) {
+        IconButton(
+            onClick = {
+                val t = text.trim()
+                if (t.isNotEmpty()) { onSend(t); text = "" }
+            },
+            modifier = Modifier.focusHighlight(CircleShape),
+        ) {
+            Icon(
+                imageVector = Icons.AutoMirrored.Filled.Send,
+                contentDescription = stringResource(R.string.chat_send_message),
+                modifier = Modifier.size(20.dp),
+            )
+        }
+    }
     // Resize grip, in the corner where one is expected. Screen readers can't drag it, so
     // it offers Smaller and Larger as actions, a step each way.
     val resizeLabel = stringResource(R.string.float_resize)

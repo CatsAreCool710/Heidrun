@@ -29,15 +29,18 @@ import kotlinx.coroutines.launch
  */
 internal fun IrcViewModel.playAppSound(sound: AppSound) {
     val s = _state.value.settings
-    if ((!s.appSoundsEnabled && !s.appHapticsEnabled) || !AppVisibility.isForeground) return
-    if (sound.toggle in s.appSoundsOff) return
+    if (!AppVisibility.isForeground) return
+    // Sound and vibration each have their own switch per event.
+    val withSound = s.appSoundsEnabled && sound.toggle !in s.appSoundsOff
+    val withHaptic = s.appHapticsEnabled && sound.toggle !in s.appHapticsOff
+    if (!withSound && !withHaptic) return
     if (System.currentTimeMillis() < ownSoundQuietUntilMs && sound == AppSound.OWN_MESSAGE) return
-    if (s.appSoundsEnabled) {
+    if (withSound) {
         val player = appSoundsFor(s.appSoundStream)
         player.applyCustom(s.appSoundCustom)
         player.play(sound, s.appSoundVolume)
     }
-    if (s.appHapticsEnabled) appHaptics.play(sound, s.appHapticType, s.appHapticStrength, s.appHapticWhenSilent)
+    if (withHaptic) appHaptics.play(sound, s.appHapticType, s.appHapticStrength, s.appHapticWhenSilent)
 }
 
 /**
@@ -63,8 +66,12 @@ fun IrcViewModel.previewAppSound(sound: AppSound) {
     val player = appSoundsFor(s.appSoundStream)
     player.applyCustom(s.appSoundCustom)
     player.preview(sound, s.appSoundVolume)
-    // The preview includes the vibration, so it can be felt as well as heard.
-    if (s.appHapticsEnabled) appHaptics.play(sound, s.appHapticType, s.appHapticStrength, whenSilent = true)
+}
+
+/** Vibrates for [sound] as it's set now, for Settings' Feel button, whatever the switches say. */
+fun IrcViewModel.previewAppHaptic(sound: AppSound) {
+    val s = _state.value.settings
+    appHaptics.play(sound, s.appHapticType, s.appHapticStrength, whenSilent = true)
 }
 
 /** Whether [bufferKey] is the conversation on screen, with the app in the foreground. */

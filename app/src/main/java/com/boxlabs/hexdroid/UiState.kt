@@ -394,6 +394,8 @@ data class UiSettings(
     val appSoundsEnabled: Boolean = false,
     /** [AppSound.toggle]s turned off. Kept as the ones off, so a new sound starts on. */
     val appSoundsOff: Set<String> = emptySet(),
+    /** Events whose vibration is off, by the same names as [appSoundsOff]; separate, so one can vibrate without a sound. */
+    val appHapticsOff: Set<String> = emptySet(),
     /** Sounds the user picked in place of Heydrun's, by [AppSound.toggle], as content URIs. */
     val appSoundCustom: Map<String, String> = emptyMap(),
     val appSoundVolume: Float = 1.0f,

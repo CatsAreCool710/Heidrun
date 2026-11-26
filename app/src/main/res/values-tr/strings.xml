@@ -244,6 +244,9 @@
     <string name="sound_play_cd">%1$s sesini çal</string>
     <string name="sound_change">Değiştir</string>
     <string name="sound_change_cd">%1$s sesini değiştir</string>
+    <string name="haptic_for">%1$s: titreşim</string>
+    <string name="haptic_feel">Hisset</string>
+    <string name="haptic_feel_cd">%1$s titreşimini hisset</string>
     <string name="sound_android">Android sesleri</string>
     <string name="sound_file">Ses dosyası</string>
     <string name="sound_reset">Heydrun sesi</string>

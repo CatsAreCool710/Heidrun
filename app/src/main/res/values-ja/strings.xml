@@ -244,6 +244,9 @@
     <string name="sound_play_cd">「%1$s」のサウンドを再生</string>
     <string name="sound_change">変更</string>
     <string name="sound_change_cd">「%1$s」のサウンドを変更</string>
+    <string name="haptic_for">%1$s: 振動</string>
+    <string name="haptic_feel">試す</string>
+    <string name="haptic_feel_cd">%1$s の振動を試す</string>
     <string name="sound_android">Android のサウンド</string>
     <string name="sound_file">音声ファイル</string>
     <string name="sound_reset">Heydrun のサウンド</string>

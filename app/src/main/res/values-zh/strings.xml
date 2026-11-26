@@ -244,6 +244,9 @@
     <string name="sound_play_cd">播放“%1$s”声音</string>
     <string name="sound_change">更改</string>
     <string name="sound_change_cd">更改“%1$s”声音</string>
+    <string name="haptic_for">%1$s：振动</string>
+    <string name="haptic_feel">感受</string>
+    <string name="haptic_feel_cd">感受 %1$s 的振动</string>
     <string name="sound_android">Android 声音</string>
     <string name="sound_file">音频文件</string>
     <string name="sound_reset">Heydrun 的声音</string>

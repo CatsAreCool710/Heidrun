@@ -388,6 +388,7 @@ private fun SoundRow(
     s: UiSettings,
     onUpdate: (UiSettings.() -> UiSettings) -> Unit,
     onPreview: (AppSound) -> Unit,
+    onFeel: (AppSound) -> Unit,
 ) {
     val ctx = LocalContext.current
     val label = stringResource(snd.labelRes)
@@ -409,11 +410,27 @@ private fun SoundRow(
     var menu by remember { mutableStateOf(false) }
     val playLabel = stringResource(R.string.sound_play_cd, label)
     val changeLabel = stringResource(R.string.sound_change_cd, label)
+    val feelLabel = stringResource(R.string.haptic_feel_cd, label)
     Column(Modifier.fillMaxWidth()) {
-        SettingToggle(label, snd.toggle !in s.appSoundsOff) {
-            onUpdate { copy(appSoundsOff = if (snd.toggle in appSoundsOff) appSoundsOff - snd.toggle else appSoundsOff + snd.toggle) }
+        // The sound and the vibration each have a switch, so an event can vibrate without a sound.
+        if (s.appSoundsEnabled) {
+            SettingToggle(label, snd.toggle !in s.appSoundsOff) {
+                onUpdate { copy(appSoundsOff = if (snd.toggle in appSoundsOff) appSoundsOff - snd.toggle else appSoundsOff + snd.toggle) }
+            }
+        }
+        if (s.appHapticsEnabled) {
+            SettingToggle(stringResource(R.string.haptic_for, label), snd.toggle !in s.appHapticsOff) {
+                onUpdate { copy(appHapticsOff = if (snd.toggle in appHapticsOff) appHapticsOff - snd.toggle else appHapticsOff + snd.toggle) }
+            }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            if (s.appHapticsEnabled) {
+                OutlinedButton(
+                    onClick = { onFeel(snd) },
+                    modifier = Modifier.focusHighlight(RoundedCornerShape(50)).semantics { contentDescription = feelLabel },
+                ) { Text(stringResource(R.string.haptic_feel)) }
+            }
+            if (s.appSoundsEnabled) {
             OutlinedButton(
                 onClick = { onPreview(snd) },
                 modifier = Modifier.focusHighlight(RoundedCornerShape(50)).semantics { contentDescription = playLabel },
@@ -446,7 +463,8 @@ private fun SoundRow(
                     }
                 }
             }
-            if (chosen != null) {
+            }
+            if (chosen != null && s.appSoundsEnabled) {
                 Text(stringResource(R.string.sound_custom), style = MaterialTheme.typography.bodySmall)
             }
         }
@@ -623,6 +641,7 @@ fun SettingsScreen(
     onSelectPushDistributor: (distributor: String) -> Unit = {},
     /** Plays one of the app's sounds, for its Play button. */
     onPreviewSound: (AppSound) -> Unit = {},
+    onPreviewHaptic: (AppSound) -> Unit = {},
 ) {
     val s = state.settings
     val ctx = LocalContext.current
@@ -1948,7 +1967,7 @@ fun SettingsScreen(
                 // A switch per kind of sound, each with Play and Change. Keys are the setting
                 // names, which are unique.
                 for (snd in AppSound.toggles) {
-                    item(key = "app_sound_" + snd.toggle) { SoundRow(snd, s, onUpdate, onPreviewSound) }
+                    item(key = "app_sound_" + snd.toggle) { SoundRow(snd, s, onUpdate, onPreviewSound, onPreviewHaptic) }
                 }
                 item(key = "app_sound_volume") {
                     val volumeLabel = stringResource(R.string.setting_sound_volume)

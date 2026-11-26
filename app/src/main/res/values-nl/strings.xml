@@ -244,6 +244,9 @@
     <string name="sound_play_cd">Geluid voor %1$s afspelen</string>
     <string name="sound_change">Wijzigen</string>
     <string name="sound_change_cd">Geluid voor %1$s wijzigen</string>
+    <string name="haptic_for">%1$s: trillen</string>
+    <string name="haptic_feel">Voelen</string>
+    <string name="haptic_feel_cd">Trilling voor %1$s voelen</string>
     <string name="sound_android">Android-geluiden</string>
     <string name="sound_file">Audiobestand</string>
     <string name="sound_reset">Heydrun-geluid</string>

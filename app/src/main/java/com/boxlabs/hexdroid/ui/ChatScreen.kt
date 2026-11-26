@@ -1448,6 +1448,7 @@ fun ChatScreen(
 											// Expanded or collapsed is told by the expand and collapse actions, which the screen
 											// reader announces as the state; a state description would duplicate it.
 											.semantics {
+												heading()
 												if (item.expanded) collapse { onToggleNetworkExpanded(item.netId); true }
 												else expand { onToggleNetworkExpanded(item.netId); true }
 											},
@@ -1592,6 +1593,7 @@ fun ChatScreen(
                 text = pluralStringResource(R.plurals.chat_nicklist_users, nicklist.size, nicklist.size),
                 style = MaterialTheme.typography.labelSmall.copy(fontSize = (nickFontSp - 2f).coerceAtLeast(8f).sp),
                 modifier = Modifier
+                    .semantics { heading() }
                     .fillMaxWidth()
                     .padding(bottom = 4.dp),
                 textAlign = androidx.compose.ui.text.style.TextAlign.Center
@@ -2186,6 +2188,7 @@ fun ChatScreen(
                             text = topBarTitle,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.semantics { heading() },
                             // Line height tightened to its own font size: the default leading
                             // would push the two-line stack past the fixed bar height at
                             // larger system font scales.
@@ -2546,7 +2549,7 @@ fun ChatScreen(
                         if (canTopic) {
                             Icon(
                                 Icons.Default.KeyboardArrowDown,
-                                contentDescription = stringResource(R.string.chat_cd_edit_topic),
+                                contentDescription = null,
                                 modifier = Modifier
                                     .size(16.dp)
                                     .alpha(0.5f),
@@ -2951,12 +2954,13 @@ fun ChatScreen(
                             .padding(horizontal = 12.dp, vertical = 6.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
+                        val selectionText = if (selectedMsgIds.isEmpty()) stringResource(R.string.chat_select_hint)
+                                   else stringResource(R.string.chat_selected_count, selectedMsgIds.size)
                         Text(
-                            text = if (selectedMsgIds.isEmpty()) stringResource(R.string.chat_select_hint)
-                                   else "${selectedMsgIds.size} selected",
+                            text = selectionText,
                             style = MaterialTheme.typography.labelLarge,
                             color = MaterialTheme.colorScheme.onPrimaryContainer,
-                            modifier = Modifier.weight(1f),
+                            modifier = Modifier.weight(1f).announcedError(selectionText),
                         )
                         TextButton(
                             onClick = {
@@ -3050,7 +3054,7 @@ fun ChatScreen(
                     ) {
                         Icon(
                             imageVector = Icons.Default.KeyboardArrowUp,
-                            contentDescription = stringResource(R.string.chat_cd_jump_unread),
+                            contentDescription = if (unreadCount > 0) stringResource(R.string.chat_cd_jump_unread) else null,
                             tint = MaterialTheme.colorScheme.onTertiaryContainer,
                             modifier = Modifier.size(16.dp),
                         )
@@ -3490,7 +3494,8 @@ fun ChatScreen(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 2.dp),
+                        .padding(horizontal = 16.dp, vertical = 2.dp)
+                        .clearAndSetSemantics { contentDescription = typingLabel },
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(4.dp),
                 ) {

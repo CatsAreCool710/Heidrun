@@ -850,6 +850,8 @@
     <!-- ListScreen -->
     <string name="list_loading">読み込み中… (%1$d)</string>
     <string name="list_join_button">参加</string>
+    <string name="list_sort_label">並べ替え:</string>
+    <string name="list_count">チャンネル: %2$d 件中 %1$d 件</string>
     <!-- AboutScreen -->
     <string name="about_tagline">AndroidのIRCクライアント</string>
     <string name="about_support_title">ドキュメント &amp; サポート</string>
@@ -1674,6 +1676,7 @@
     <string name="chat_topic_less">折りたたむ</string>
     <string name="chat_topic_more">続き</string>
     <string name="chat_select_hint">メッセージをタップして選択</string>
+    <string name="chat_selected_count">選択済み: %1$d</string>
     <string name="chat_font_preview">いろはにほへと ちりぬるを 我が世誰ぞ 常ならむ</string>
     <string name="chat_bot_prefix">"[bot] "</string>
     <string name="chat_oper_prefix">"[オペレーター] "</string>

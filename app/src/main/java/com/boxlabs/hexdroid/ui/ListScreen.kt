@@ -37,7 +37,10 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -185,7 +188,7 @@ fun ListScreen(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    "Sort:",
+                    stringResource(R.string.list_sort_label),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -212,15 +215,19 @@ fun ListScreen(
             ) {
                 if (state.listInProgress) {
                     CircularProgressIndicator(modifier = Modifier.size(14.dp), strokeWidth = 2.dp)
+                    val loadingText = stringResource(R.string.list_loading, state.channelDirectory.size)
                     Text(
-                        stringResource(R.string.list_loading, state.channelDirectory.size),
+                        loadingText,
                         style = MaterialTheme.typography.bodySmall,
                     )
                 } else {
+                    // Read out when the list finishes loading or the filter changes it.
+                    val countText = stringResource(R.string.list_count, items.size, state.channelDirectory.size)
                     Text(
-                        "${items.size} / ${state.channelDirectory.size} channels",
+                        countText,
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.announcedError(countText),
                     )
                 }
             }
@@ -240,7 +247,7 @@ fun ListScreen(
                     Text(
                         msg,
                         style = MaterialTheme.typography.bodySmall,
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier.weight(1f).announcedError(msg),
                     )
                     TextButton(onClick = { onRefresh(minUsers, maxUsers) }, modifier = Modifier.focusHighlight()) {
                         Text(stringResource(R.string.list_retry))
@@ -266,11 +273,13 @@ fun ListScreen(
                 // key lambda is safe (duplicate keys make Compose throw from its measure pass
                 // and crash on fling).
                 items(items, key = { it.channel }) { ch ->
+                    val usersText = pluralStringResource(R.plurals.chat_nicklist_users, ch.users, ch.users)
                     Column(
                         Modifier
                             .fillMaxWidth()
                             .focusHighlight()
-                            .clickable(role = Role.Button) { onJoin(ch.channel) }
+                            // "Join" is the action, said once, rather than a word in the row.
+                            .clickable(role = Role.Button, onClickLabel = stringResource(R.string.list_join_button)) { onJoin(ch.channel) }
                             .padding(vertical = 10.dp),
                     ) {
                         Row(
@@ -286,12 +295,14 @@ fun ListScreen(
                                 "${ch.users}",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.semantics { contentDescription = usersText },
                             )
                             Spacer(Modifier.width(8.dp))
                             Text(
                                 stringResource(R.string.list_join_button),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.clearAndSetSemantics {},
                             )
                         }
                         if (ch.topic.isNotBlank()) {

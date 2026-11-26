@@ -850,6 +850,8 @@
     <!-- ListScreen -->
     <string name="list_loading">Laden… (%1$d)</string>
     <string name="list_join_button">Deelnemen</string>
+    <string name="list_sort_label">Sorteren:</string>
+    <string name="list_count">Kanalen: %1$d van %2$d</string>
     <!-- AboutScreen -->
     <string name="about_tagline">IRC-client voor Android</string>
     <string name="about_support_title">Documentatie &amp; Ondersteuning</string>
@@ -1674,6 +1676,7 @@
     <string name="chat_topic_less">minder</string>
     <string name="chat_topic_more">meer</string>
     <string name="chat_select_hint">Tik op berichten om te selecteren</string>
+    <string name="chat_selected_count">Geselecteerd: %1$d</string>
     <string name="chat_font_preview">Pa\'s wijze lynx bezag vroom het fikse aquaduct</string>
     <string name="chat_bot_prefix">"[bot] "</string>
     <string name="chat_oper_prefix">"[oper] "</string>

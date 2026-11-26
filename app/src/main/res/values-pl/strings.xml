@@ -850,6 +850,8 @@
     <!-- ListScreen -->
     <string name="list_loading">Ładowanie… (%1$d)</string>
     <string name="list_join_button">Dołącz</string>
+    <string name="list_sort_label">Sortuj:</string>
+    <string name="list_count">Kanały: %1$d z %2$d</string>
     <!-- AboutScreen -->
     <string name="about_tagline">Klient IRC dla systemu Android</string>
     <string name="about_support_title">Dokumentacja &amp; Wsparcie</string>
@@ -1674,6 +1676,7 @@
     <string name="chat_topic_less">mniej</string>
     <string name="chat_topic_more">więcej</string>
     <string name="chat_select_hint">Dotykaj wiadomości, aby je zaznaczyć</string>
+    <string name="chat_selected_count">Zaznaczono: %1$d</string>
     <string name="chat_font_preview">Pchnąć w tę łódź jeża lub ośm skrzyń fig</string>
     <string name="chat_bot_prefix">"[bot] "</string>
     <string name="chat_oper_prefix">"[oper] "</string>

@@ -850,6 +850,8 @@
     <!-- ListScreen -->
     <string name="list_loading">Завантаження… (%1$d)</string>
     <string name="list_join_button">Увійти</string>
+    <string name="list_sort_label">Сортування:</string>
+    <string name="list_count">Канали: %1$d з %2$d</string>
     <!-- AboutScreen -->
     <string name="about_tagline">Клієнт IRC для Android</string>
     <string name="about_support_title">Документація &amp; підтримка</string>
@@ -1674,6 +1676,7 @@
     <string name="chat_topic_less">менше</string>
     <string name="chat_topic_more">більше</string>
     <string name="chat_select_hint">Натискайте на повідомлення, щоб вибрати їх</string>
+    <string name="chat_selected_count">Вибрано: %1$d</string>
     <string name="chat_font_preview">Чуєш їх, доцю, га? Кумедна ж ти, прощайся без ґольфів!</string>
     <string name="chat_bot_prefix">"[бот] "</string>
     <string name="chat_oper_prefix">"[оператор] "</string>

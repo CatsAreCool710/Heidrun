@@ -851,6 +851,8 @@
     <!-- ListScreen -->
     <string name="list_loading">Loading… (%1$d)</string>
     <string name="list_join_button">Join</string>
+    <string name="list_sort_label">Sort:</string>
+    <string name="list_count">Channels: %1$d of %2$d</string>
     <!-- AboutScreen -->
     <string name="about_tagline">An IRC Client for Android</string>
     <string name="about_support_title">Documentation &amp; Support</string>
@@ -1681,6 +1683,7 @@
     <string name="chat_topic_less">less</string>
     <string name="chat_topic_more">more</string>
     <string name="chat_select_hint">Tap messages to select</string>
+    <string name="chat_selected_count">Selected: %1$d</string>
     <string name="chat_font_preview">The quick brown fox jumps over the lazy dog</string>
     <string name="chat_bot_prefix">"[bot] "</string>
     <string name="chat_oper_prefix">"[oper] "</string>

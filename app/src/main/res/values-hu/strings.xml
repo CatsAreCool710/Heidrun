@@ -850,6 +850,8 @@
     <!-- ListScreen -->
     <string name="list_loading">Betöltés… (%1$d)</string>
     <string name="list_join_button">Belépés</string>
+    <string name="list_sort_label">Rendezés:</string>
+    <string name="list_count">Csatornák: %1$d / %2$d</string>
     <!-- AboutScreen -->
     <string name="about_tagline">IRC Kliens Androidra</string>
     <string name="about_support_title">Dokumentáció &amp; Támogatás</string>
@@ -1674,6 +1676,7 @@
     <string name="chat_topic_less">kevesebb</string>
     <string name="chat_topic_more">több</string>
     <string name="chat_select_hint">Koppints az üzenetekre a kijelöléshez</string>
+    <string name="chat_selected_count">Kijelölve: %1$d</string>
     <string name="chat_font_preview">Árvíztűrő tükörfúrógép jó nyugodt fixen</string>
     <string name="chat_bot_prefix">"[bot] "</string>
     <string name="chat_oper_prefix">"[oper] "</string>

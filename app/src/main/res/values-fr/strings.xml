@@ -850,6 +850,8 @@
     <!-- ListScreen -->
     <string name="list_loading">Chargement… (%1$d)</string>
     <string name="list_join_button">Rejoindre</string>
+    <string name="list_sort_label">Trier :</string>
+    <string name="list_count">Salons : %1$d sur %2$d</string>
     <!-- AboutScreen -->
     <string name="about_tagline">Client IRC pour Android</string>
     <string name="about_support_title">Documentation &amp; Support</string>
@@ -1674,6 +1676,7 @@
     <string name="chat_topic_less">moins</string>
     <string name="chat_topic_more">plus</string>
     <string name="chat_select_hint">Touchez les messages pour les sélectionner</string>
+    <string name="chat_selected_count">Sélectionnés : %1$d</string>
     <string name="chat_font_preview">Portez ce vieux whisky au juge blond qui fume</string>
     <string name="chat_bot_prefix">"[bot] "</string>
     <string name="chat_oper_prefix">"[oper] "</string>

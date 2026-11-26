@@ -850,6 +850,8 @@
     <!-- ListScreen -->
     <string name="list_loading">Lädt… (%1$d)</string>
     <string name="list_join_button">Betreten</string>
+    <string name="list_sort_label">Sortieren:</string>
+    <string name="list_count">Kanäle: %1$d von %2$d</string>
     <!-- AboutScreen -->
     <string name="about_tagline">IRC-Client für Android</string>
     <string name="about_support_title">Dokumentation &amp; Support</string>
@@ -1674,6 +1676,7 @@
     <string name="chat_topic_less">weniger</string>
     <string name="chat_topic_more">mehr</string>
     <string name="chat_select_hint">Zum Auswählen auf Nachrichten tippen</string>
+    <string name="chat_selected_count">Ausgewählt: %1$d</string>
     <string name="chat_font_preview">Franz jagt im komplett verwahrlosten Taxi quer durch Bayern</string>
     <string name="chat_bot_prefix">"[Bot] "</string>
     <string name="chat_oper_prefix">"[Oper] "</string>

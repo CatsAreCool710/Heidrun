@@ -850,6 +850,8 @@
     <!-- ListScreen -->
     <string name="list_loading">Caricamento… (%1$d)</string>
     <string name="list_join_button">Entra</string>
+    <string name="list_sort_label">Ordina:</string>
+    <string name="list_count">Canali: %1$d di %2$d</string>
     <!-- AboutScreen -->
     <string name="about_tagline">Client IRC per Android</string>
     <string name="about_support_title">Documentazione &amp; Supporto</string>
@@ -1674,6 +1676,7 @@
     <string name="chat_topic_less">meno</string>
     <string name="chat_topic_more">altro</string>
     <string name="chat_select_hint">Tocca i messaggi per selezionarli</string>
+    <string name="chat_selected_count">Selezionati: %1$d</string>
     <string name="chat_font_preview">Ma la volpe, col suo balzo, ha raggiunto il quieto Fido</string>
     <string name="chat_bot_prefix">"[bot] "</string>
     <string name="chat_oper_prefix">"[oper] "</string>

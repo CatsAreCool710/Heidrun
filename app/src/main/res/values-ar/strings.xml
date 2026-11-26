@@ -850,6 +850,8 @@
     <!-- ListScreen -->
     <string name="list_loading">جارٍ التحميل… (%1$d)</string>
     <string name="list_join_button">انضم</string>
+    <string name="list_sort_label">الترتيب:</string>
+    <string name="list_count">القنوات: %1$d من %2$d</string>
     <!-- AboutScreen -->
     <string name="about_tagline">عميل IRC لنظام Android</string>
     <string name="about_support_title">التوثيق &amp; الدعم</string>
@@ -1674,6 +1676,7 @@
     <string name="chat_topic_less">أقل</string>
     <string name="chat_topic_more">المزيد</string>
     <string name="chat_select_hint">اضغط على الرسائل لتحديدها</string>
+    <string name="chat_selected_count">المحدد: %1$d</string>
     <string name="chat_font_preview">نص حكيم له سر قاطع وذو شأن عظيم مكتوب على ثوب أخضر ومغلف بجلد أزرق</string>
     <string name="chat_bot_prefix">"[بوت] "</string>
     <string name="chat_oper_prefix">"[مشغّل] "</string>

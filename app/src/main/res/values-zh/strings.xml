@@ -850,6 +850,8 @@
     <!-- ListScreen -->
     <string name="list_loading">加载中… (%1$d)</string>
     <string name="list_join_button">加入</string>
+    <string name="list_sort_label">排序：</string>
+    <string name="list_count">频道：%1$d / %2$d</string>
     <!-- AboutScreen -->
     <string name="about_tagline">Android IRC 客户端</string>
     <string name="about_support_title">文档 &amp; 支持</string>
@@ -1674,6 +1676,7 @@
     <string name="chat_topic_less">收起</string>
     <string name="chat_topic_more">更多</string>
     <string name="chat_select_hint">点按消息即可选择</string>
+    <string name="chat_selected_count">已选择：%1$d</string>
     <string name="chat_font_preview">天地玄黄 宇宙洪荒 日月盈昃 辰宿列张</string>
     <string name="chat_bot_prefix">"[机器人] "</string>
     <string name="chat_oper_prefix">"[操作员] "</string>

@@ -90,9 +90,12 @@ import androidx.compose.ui.semantics.expand
 import androidx.compose.ui.semantics.focused
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.paneTitle
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.semantics.toggleableState
+import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.Placeholder
 import androidx.compose.ui.text.PlaceholderVerticalAlign
 import androidx.compose.ui.text.SpanStyle
@@ -409,7 +412,9 @@ internal fun SingleMessageItem(
                 // one combinedClickable sets.
                 .semantics {
                     if (copyRangeMode) {
-                        selected = isSelectedForCopy
+                        // A checkbox while choosing messages to copy, so each says checked or not.
+                        role = Role.Checkbox
+                        toggleableState = ToggleableState(isSelectedForCopy)
                     } else {
                         onClick(label = actionsLabel) { onLongPress(); true }
                     }

@@ -850,6 +850,8 @@
     <!-- ListScreen -->
     <string name="list_loading">Yükleniyor… (%1$d)</string>
     <string name="list_join_button">Katıl</string>
+    <string name="list_sort_label">Sırala:</string>
+    <string name="list_count">Kanallar: %2$d kanaldan %1$d</string>
     <!-- AboutScreen -->
     <string name="about_tagline">Android için IRC İstemcisi</string>
     <string name="about_support_title">Belgeler &amp; Destek</string>
@@ -1674,6 +1676,7 @@
     <string name="chat_topic_less">daha az</string>
     <string name="chat_topic_more">daha fazla</string>
     <string name="chat_select_hint">Seçmek için mesajlara dokunun</string>
+    <string name="chat_selected_count">Seçilen: %1$d</string>
     <string name="chat_font_preview">Pijamalı hasta yağız şoföre çabucak güvendi</string>
     <string name="chat_bot_prefix">"[bot] "</string>
     <string name="chat_oper_prefix">"[oper] "</string>

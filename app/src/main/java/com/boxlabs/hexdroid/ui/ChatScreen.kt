@@ -3684,10 +3684,15 @@ fun ChatScreen(
                                     true
                                 }
                                 Key.Tab -> {
-                                    // Consumed even when nothing matched, so Tab does not
-                                    // move focus out of the input mid-word.
-                                    completeNick(backwards = ev.isShiftPressed) ||
-                                        completionNicks.isNotEmpty()
+                                    // Consumed only when it completed a nick; otherwise Tab
+                                    // moves focus on, so keyboard users can always leave.
+                                    completeNick(backwards = ev.isShiftPressed)
+                                }
+                                Key.Escape -> {
+                                    // Cancels a reply first, then leaves the field.
+                                    if (pendingReply != null) pendingReply = null
+                                    else focusManager.clearFocus()
+                                    true
                                 }
                                 Key.DirectionUp -> {
                                     // Up-arrow recalls input history. Only intercepted when the

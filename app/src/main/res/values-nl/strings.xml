@@ -1330,6 +1330,7 @@
     <string name="settings_add_alias">Alias toevoegen</string>
     <string name="settings_scripts">Scripts</string>
     <string name="settings_scripts_desc">.hex-scripts laden en beheren (spellen, hulpmiddelen, eigen commando\'s).</string>
+    <string name="script_screen_title">Script</string>
     <string name="setting_script_images">Scripts mogen afbeeldingen laden</string>
     <string name="setting_script_images_desc">Scripts kunnen afbeeldingen van internet tonen, zoals speelkaarten. Uit toont een lege ruimte.</string>
     <string name="net_this_network">dit netwerk</string>

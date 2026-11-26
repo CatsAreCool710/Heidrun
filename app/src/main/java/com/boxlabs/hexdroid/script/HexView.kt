@@ -85,6 +85,12 @@ data class ViewProps(
      * (pot, board); it just stops guessing the size.
      */
     val felt: Boolean = false,
+    /** image: what the picture shows, read by screen readers. Without it the image is skipped. */
+    val alt: String? = null,
+    /** text: a heading, which screen readers can jump between. */
+    val heading: Boolean = false,
+    /** text: read out by screen readers whenever it changes, such as a score or whose turn it is. */
+    val live: Boolean = false,
 )
 
 /**
@@ -188,6 +194,9 @@ class HexViewParser(body: String) {
                 "ellipse" -> p = p.copy(ellipse = true)
                 "stadium" -> p = p.copy(stadium = true)
                 "felt" -> p = p.copy(felt = true)
+                "heading" -> p = p.copy(heading = true)
+                "live" -> p = p.copy(live = true)
+                "alt" -> { p = p.copy(alt = toks.getOrNull(++k)) }
                 "crop" -> p = p.copy(scale = "crop")
                 "fit" -> p = p.copy(scale = "fit")
                 "stretch" -> p = p.copy(scale = "stretch")
@@ -224,9 +233,9 @@ class HexViewParser(body: String) {
      * any) become [ViewProps]; everything else stays a positional arg.
      */
     private fun splitButtonTokens(toks: List<String>): Pair<List<String>, ViewProps> {
-        val flagMods = setOf("bold", "fill", "circle", "red", "back", "ellipse", "crop", "fit", "stretch")
+        val flagMods = setOf("bold", "fill", "circle", "red", "back", "ellipse", "crop", "fit", "stretch", "heading", "live")
         val valueMods = setOf("radius", "width", "height", "offsetx", "offsety",
-            "size", "textsize", "color", "bg", "bgimage", "weight", "pad", "gap", "align", "gradient", "elevation", "elev")
+            "size", "textsize", "color", "bg", "bgimage", "weight", "pad", "gap", "align", "gradient", "elevation", "elev", "alt")
         val modToks = ArrayList<String>()
         val args = ArrayList<String>()
         var k = 0

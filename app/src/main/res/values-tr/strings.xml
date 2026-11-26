@@ -1330,6 +1330,7 @@
     <string name="settings_add_alias">Takma komut ekle</string>
     <string name="settings_scripts">Betikler</string>
     <string name="settings_scripts_desc">.hex betiklerini yükleyin ve yönetin (oyunlar, araçlar, özel komutlar).</string>
+    <string name="script_screen_title">Betik</string>
     <string name="setting_script_images">Betiklerin resim yüklemesine izin ver</string>
     <string name="setting_script_images_desc">Betikler internetten oyun kartı gibi resimler gösterebilir. Kapalıyken yerine boş bir alan görünür.</string>
     <string name="net_this_network">bu ağ</string>

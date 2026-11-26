@@ -1334,6 +1334,7 @@
     <string name="settings_add_alias">Add alias</string>
     <string name="settings_scripts">Scripts</string>
     <string name="settings_scripts_desc">Load and manage .hex scripts (games, tools, custom commands).</string>
+    <string name="script_screen_title">Script</string>
     <string name="setting_script_images">Let scripts load images</string>
     <string name="setting_script_images_desc">Scripts can show pictures from the internet, such as playing cards. When off, an empty space shows instead.</string>
     <string name="net_this_network">this network</string>

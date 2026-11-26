@@ -40,6 +40,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
@@ -57,9 +58,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
@@ -215,7 +220,17 @@ private fun Render(v: ScriptView, onAction: (String, List<String>) -> Unit, modi
         }
 
         is ScriptView.Text -> Text(
-            v.text, m,
+            v.text,
+            m.then(
+                if (v.props.heading || v.props.live) Modifier.semantics {
+                    if (v.props.heading) heading()
+                    if (v.props.live) {
+                        // Read reliably only with the text as contentDescription too.
+                        contentDescription = v.text
+                        liveRegion = LiveRegionMode.Polite
+                    }
+                } else Modifier
+            ),
             color = v.props.color.toColor() ?: MaterialTheme.colorScheme.onSurface,
             fontSize = ((v.props.textSp ?: 14) * s).sp,
             fontWeight = if (v.props.bold) FontWeight.Bold else FontWeight.Normal,
@@ -228,7 +243,7 @@ private fun Render(v: ScriptView, onAction: (String, List<String>) -> Unit, modi
                 var bm = m
                 if (v.props.elevationDp > 0) bm = bm.shadow((v.props.elevationDp * s).dp, shape)
                 Box(
-                    bm.focusHighlight(shape).clip(shape).background(bg)
+                    bm.minimumInteractiveComponentSize().focusHighlight(shape).clip(shape).background(bg)
                         .clickable(role = Role.Button) { onAction(v.actionId, v.args) }
                         .padding(horizontal = (12 * s).dp, vertical = (6 * s).dp),
                     contentAlignment = Alignment.Center,
@@ -330,6 +345,7 @@ private fun Render(v: ScriptView, onAction: (String, List<String>) -> Unit, modi
             modifier = (if (v.props.sizeDp != null) m.size((v.props.sizeDp * s).dp) else m.fillMaxWidth())
                 .then(if (v.props.circle) Modifier.clip(CircleShape) else Modifier),
             scale = v.props.scale,
+            alt = v.props.alt,
         )
 
         is ScriptView.Spacer -> Spacer(Modifier.size(((v.props.sizeDp ?: 8) * s).dp))
@@ -340,7 +356,7 @@ private fun Render(v: ScriptView, onAction: (String, List<String>) -> Unit, modi
  * Minimal self-contained network image
  */
 @Composable
-private fun RemoteImage(url: String, modifier: Modifier, scale: String? = null) {
+private fun RemoteImage(url: String, modifier: Modifier, scale: String? = null, alt: String? = null) {
     var bitmap by remember(url) { mutableStateOf<ImageBitmap?>(null) }
     val allowed = LocalScriptImagesAllowed.current
     LaunchedEffect(url, allowed) {
@@ -364,9 +380,12 @@ private fun RemoteImage(url: String, modifier: Modifier, scale: String? = null) 
             "stretch" -> ContentScale.FillBounds
             else -> ContentScale.Crop
         }
-        Image(bitmap = b, contentDescription = null, modifier = modifier, contentScale = cs)
+        // With no alt text the picture is decoration, and skipped.
+        Image(bitmap = b, contentDescription = alt, modifier = modifier, contentScale = cs)
     } else {
-        Box(modifier.background(Color(0x22000000)))
+        Box(modifier.background(Color(0x22000000)).then(
+            if (alt != null) Modifier.semantics { contentDescription = alt } else Modifier
+        ))
     }
 }
 

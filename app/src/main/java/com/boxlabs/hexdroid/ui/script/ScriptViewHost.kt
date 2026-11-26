@@ -37,6 +37,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -45,6 +46,8 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.paneTitle
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -58,6 +61,17 @@ import com.boxlabs.hexdroid.R
 import com.boxlabs.hexdroid.script.ScriptView
 import com.boxlabs.hexdroid.ui.focusHighlight
 import com.boxlabs.hexdroid.ui.tvInitialFocus
+
+/** The text of the first heading in [v], depth first. */
+private fun firstHeading(v: ScriptView): String? = when (v) {
+    is ScriptView.Text -> v.text.takeIf { v.props.heading }
+    is ScriptView.Column -> v.children.firstNotNullOfOrNull { firstHeading(it) }
+    is ScriptView.Row -> v.children.firstNotNullOfOrNull { firstHeading(it) }
+    is ScriptView.Stack -> v.children.firstNotNullOfOrNull { firstHeading(it) }
+    is ScriptView.Ring -> v.children.firstNotNullOfOrNull { firstHeading(it) }
+    is ScriptView.Surface -> v.child?.let { firstHeading(it) }
+    else -> null
+}
 
 /**
  * Full-screen surface for a script's [ScriptView]: its own edge-to-edge window with an opaque
@@ -97,7 +111,10 @@ fun ScriptViewHost(
             ) onScreenChanged()
         }
 
-        Surface(Modifier.fillMaxSize(), color = Color(0xFF0B0B14)) {
+        // The screen's name for the screen reader: the script's first heading, if it has one.
+        val fallbackTitle = stringResource(R.string.script_screen_title)
+        val title = remember(view) { firstHeading(view) } ?: fallbackTitle
+        Surface(Modifier.fillMaxSize().semantics { paneTitle = title }, color = Color(0xFF0B0B14)) {
             BoxWithConstraints(Modifier.fillMaxSize()) {
                 val viewportH = maxHeight
                 Box(

@@ -1330,6 +1330,7 @@
     <string name="settings_add_alias">エイリアスを追加</string>
     <string name="settings_scripts">スクリプト</string>
     <string name="settings_scripts_desc">.hex スクリプトの読み込みと管理 (ゲーム、ツール、カスタムコマンド)。</string>
+    <string name="script_screen_title">スクリプト</string>
     <string name="setting_script_images">スクリプトによる画像の読み込みを許可</string>
     <string name="setting_script_images_desc">スクリプトはトランプなどインターネット上の画像を表示できます。オフにすると代わりに空白が表示されます。</string>
     <string name="net_this_network">このネットワーク</string>

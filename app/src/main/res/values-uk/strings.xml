@@ -1330,6 +1330,7 @@
     <string name="settings_add_alias">Додати аліас</string>
     <string name="settings_scripts">Скрипти</string>
     <string name="settings_scripts_desc">Завантаження та керування скриптами .hex (ігри, інструменти, власні команди).</string>
+    <string name="script_screen_title">Скрипт</string>
     <string name="setting_script_images">Дозволити скриптам завантажувати зображення</string>
     <string name="setting_script_images_desc">Скрипти можуть показувати зображення з інтернету, наприклад гральні карти. Якщо вимкнено, замість них порожнє місце.</string>
     <string name="net_this_network">ця мережа</string>

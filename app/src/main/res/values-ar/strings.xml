@@ -1330,6 +1330,7 @@
     <string name="settings_add_alias">إضافة اختصار</string>
     <string name="settings_scripts">السكربتات</string>
     <string name="settings_scripts_desc">تحميل وإدارة سكربتات .hex (ألعاب وأدوات وأوامر مخصصة).</string>
+    <string name="script_screen_title">نص برمجي</string>
     <string name="setting_script_images">السماح للنصوص البرمجية بتحميل الصور</string>
     <string name="setting_script_images_desc">يمكن للنصوص البرمجية عرض صور من الإنترنت، مثل أوراق اللعب. عند الإيقاف، تظهر مساحة فارغة بدلاً منها.</string>
     <string name="net_this_network">هذه الشبكة</string>

@@ -1330,6 +1330,7 @@
     <string name="settings_add_alias">Adicionar alias</string>
     <string name="settings_scripts">Scripts</string>
     <string name="settings_scripts_desc">Carregar e gerir scripts .hex (jogos, ferramentas, comandos personalizados).</string>
+    <string name="script_screen_title">Script</string>
     <string name="setting_script_images">Permitir que scripts carreguem imagens</string>
     <string name="setting_script_images_desc">Scripts podem mostrar imagens da internet, como cartas de baralho. Desligado, aparece um espaço vazio.</string>
     <string name="net_this_network">esta rede</string>

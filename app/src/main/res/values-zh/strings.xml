@@ -1330,6 +1330,7 @@
     <string name="settings_add_alias">添加别名</string>
     <string name="settings_scripts">脚本</string>
     <string name="settings_scripts_desc">加载和管理 .hex 脚本（游戏、工具、自定义命令）。</string>
+    <string name="script_screen_title">脚本</string>
     <string name="setting_script_images">允许脚本加载图片</string>
     <string name="setting_script_images_desc">脚本可以显示来自互联网的图片，例如扑克牌。关闭时将显示空白。</string>
     <string name="net_this_network">此网络</string>

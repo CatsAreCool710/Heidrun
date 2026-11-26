@@ -1330,6 +1330,7 @@
     <string name="settings_add_alias">Alias hinzufügen</string>
     <string name="settings_scripts">Skripte</string>
     <string name="settings_scripts_desc">.hex-Skripte laden und verwalten (Spiele, Werkzeuge, eigene Befehle).</string>
+    <string name="script_screen_title">Skript</string>
     <string name="setting_script_images">Skripte dürfen Bilder laden</string>
     <string name="setting_script_images_desc">Skripte können Bilder aus dem Internet zeigen, etwa Spielkarten. Wenn aus, erscheint stattdessen eine leere Fläche.</string>
     <string name="net_this_network">dieses Netzwerk</string>

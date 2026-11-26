@@ -416,6 +416,12 @@ Value props: `width <dp>`, `height <dp>`, `size <dp>`, `radius <dp>`,
 `bgimage <url>` (a `surface` background image, painted behind its child - layer a
 translucent `gradient` over it as a readability tint).
 
+Screen reader props: `alt "<text>"` describes an `image`; an image without it is
+treated as decoration and skipped. `heading` makes a `text` a heading, which screen
+reader users can jump between, and the first heading also names the script's screen.
+`live` reads a `text` out whenever it changes, such as a score or whose turn it is.
+A script's pictures load only while Settings > IRC > Let scripts load images is on.
+
 A remote image loads from its URL with no bundled asset, so rich table art costs no
 APK size. Compose a scene by layering: an outer `surface` with a `bgimage`, an
 `ellipse` felt `surface` on top, `image <url> circle` avatars, and `card`s.

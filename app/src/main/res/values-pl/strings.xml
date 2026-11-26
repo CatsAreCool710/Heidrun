@@ -1330,6 +1330,7 @@
     <string name="settings_add_alias">Dodaj alias</string>
     <string name="settings_scripts">Skrypty</string>
     <string name="settings_scripts_desc">Wczytywanie skryptów .hex i zarządzanie nimi (gry, narzędzia, własne polecenia).</string>
+    <string name="script_screen_title">Skrypt</string>
     <string name="setting_script_images">Pozwól skryptom wczytywać obrazy</string>
     <string name="setting_script_images_desc">Skrypty mogą pokazywać obrazy z internetu, np. karty do gry. Po wyłączeniu w ich miejscu jest puste pole.</string>
     <string name="net_this_network">ta sieć</string>

@@ -245,8 +245,8 @@
     <string name="sound_change">Змінити</string>
     <string name="sound_change_cd">Змінити звук «%1$s»</string>
     <string name="haptic_for">%1$s: вібрація</string>
-    <string name="haptic_feel">Відчути</string>
-    <string name="haptic_feel_cd">Відчути вібрацію: %1$s</string>
+    <string name="haptic_feel">Попередній перегляд</string>
+    <string name="haptic_feel_cd">Попередній перегляд вібрації: %1$s</string>
     <string name="sound_android">Звуки Android</string>
     <string name="sound_file">Аудіофайл</string>
     <string name="sound_reset">Звук Heydrun</string>

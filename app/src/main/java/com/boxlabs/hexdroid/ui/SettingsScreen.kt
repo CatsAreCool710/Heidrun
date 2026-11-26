@@ -388,7 +388,7 @@ private fun SoundRow(
     s: UiSettings,
     onUpdate: (UiSettings.() -> UiSettings) -> Unit,
     onPreview: (AppSound) -> Unit,
-    onFeel: (AppSound) -> Unit,
+    onPreviewVibration: (AppSound) -> Unit,
 ) {
     val ctx = LocalContext.current
     val label = stringResource(snd.labelRes)
@@ -410,7 +410,7 @@ private fun SoundRow(
     var menu by remember { mutableStateOf(false) }
     val playLabel = stringResource(R.string.sound_play_cd, label)
     val changeLabel = stringResource(R.string.sound_change_cd, label)
-    val feelLabel = stringResource(R.string.haptic_feel_cd, label)
+    val previewVibrationLabel = stringResource(R.string.haptic_feel_cd, label)
     Column(Modifier.fillMaxWidth()) {
         // The sound and the vibration each have a switch, so an event can vibrate without a sound.
         if (s.appSoundsEnabled) {
@@ -426,8 +426,8 @@ private fun SoundRow(
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             if (s.appHapticsEnabled) {
                 OutlinedButton(
-                    onClick = { onFeel(snd) },
-                    modifier = Modifier.focusHighlight(RoundedCornerShape(50)).semantics { contentDescription = feelLabel },
+                    onClick = { onPreviewVibration(snd) },
+                    modifier = Modifier.focusHighlight(RoundedCornerShape(50)).semantics { contentDescription = previewVibrationLabel },
                 ) { Text(stringResource(R.string.haptic_feel)) }
             }
             if (s.appSoundsEnabled) {

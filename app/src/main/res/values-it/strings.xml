@@ -245,8 +245,8 @@
     <string name="sound_change">Cambia</string>
     <string name="sound_change_cd">Cambia il suono di %1$s</string>
     <string name="haptic_for">%1$s: vibrazione</string>
-    <string name="haptic_feel">Senti</string>
-    <string name="haptic_feel_cd">Senti la vibrazione per %1$s</string>
+    <string name="haptic_feel">Anteprima</string>
+    <string name="haptic_feel_cd">Anteprima della vibrazione per %1$s</string>
     <string name="sound_android">Suoni di Android</string>
     <string name="sound_file">File audio</string>
     <string name="sound_reset">Suono di Heydrun</string>

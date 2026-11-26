@@ -68,7 +68,7 @@ fun IrcViewModel.previewAppSound(sound: AppSound) {
     player.preview(sound, s.appSoundVolume)
 }
 
-/** Vibrates for [sound] as it's set now, for Settings' Feel button, whatever the switches say. */
+/** Vibrates for [sound] as it's set now, for the Preview button beside each vibrate switch, whatever the switches say. */
 fun IrcViewModel.previewAppHaptic(sound: AppSound) {
     val s = _state.value.settings
     appHaptics.play(sound, s.appHapticType, s.appHapticStrength, whenSilent = true)

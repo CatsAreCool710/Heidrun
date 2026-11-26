@@ -245,8 +245,8 @@
     <string name="sound_change">تغيير</string>
     <string name="sound_change_cd">تغيير صوت %1$s</string>
     <string name="haptic_for">%1$s: اهتزاز</string>
-    <string name="haptic_feel">تجربة</string>
-    <string name="haptic_feel_cd">تجربة اهتزاز %1$s</string>
+    <string name="haptic_feel">معاينة</string>
+    <string name="haptic_feel_cd">معاينة اهتزاز %1$s</string>
     <string name="sound_android">أصوات Android</string>
     <string name="sound_file">ملف صوتي</string>
     <string name="sound_reset">صوت Heydrun</string>

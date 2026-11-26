@@ -628,9 +628,6 @@
     <string name="chat_join_channel">Dołącz do %1$s</string>
     <string name="chat_user_options">Opcje dla %1$s</string>
     <string name="chat_find_current">Bieżące dopasowanie</string>
-    <string name="review_read_last">Czytaj ostatnią wiadomość</string>
-    <string name="review_read_previous">Czytaj poprzednią wiadomość</string>
-    <string name="review_read_next">Czytaj następną wiadomość</string>
     <string name="review_stop">Zatrzymaj czytanie</string>
     <string name="review_none">Brak wiadomości</string>
     <string name="review_no_older">Brak wczytanych starszych wiadomości</string>

@@ -628,9 +628,6 @@
     <string name="chat_join_channel">Войти в %1$s</string>
     <string name="chat_user_options">Действия с %1$s</string>
     <string name="chat_find_current">Текущее совпадение</string>
-    <string name="review_read_last">Прочитать последнее сообщение</string>
-    <string name="review_read_previous">Прочитать предыдущее сообщение</string>
-    <string name="review_read_next">Прочитать следующее сообщение</string>
     <string name="review_stop">Остановить чтение</string>
     <string name="review_none">Сообщений пока нет</string>
     <string name="review_no_older">Более старых загруженных сообщений нет</string>

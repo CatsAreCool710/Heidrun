@@ -630,9 +630,6 @@
     <string name="chat_join_channel">Join %1$s</string>
     <string name="chat_user_options">Options for %1$s</string>
     <string name="chat_find_current">Current match</string>
-    <string name="review_read_last">Read last message</string>
-    <string name="review_read_previous">Read previous message</string>
-    <string name="review_read_next">Read next message</string>
     <string name="review_stop">Stop speaking</string>
     <string name="review_none">No messages yet</string>
     <string name="review_no_older">No older messages loaded</string>

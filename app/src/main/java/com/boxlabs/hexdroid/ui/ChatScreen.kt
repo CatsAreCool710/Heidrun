@@ -3717,10 +3717,6 @@ fun ChatScreen(
 				)
 				// The input shows formatting as it will look; selecting text adds formatting items to
 				// the text menu (see formatMenu).
-				val readLastLabel = stringResource(R.string.review_read_last)
-				val readPreviousLabel = stringResource(R.string.review_read_previous)
-				val readNextLabel = stringResource(R.string.review_read_next)
-				val jumpUnreadLabel = stringResource(R.string.chat_cd_jump_unread)
 				val stopSpeakingLabel = stringResource(R.string.review_stop)
 				BasicTextField(
 					value = input,
@@ -3737,17 +3733,18 @@ fun ChatScreen(
 						.appendTextContextMenuComponents(formatMenu)
 						.focusRequester(inputFocus)
 						.onFocusChanged { inputHasFocus = it.isFocused }
-						// The review cursor as screen reader actions, so recent messages can be
-						// heard without leaving the field.
-						.semantics {
-							customActions = listOf(
-								CustomAccessibilityAction(readLastLabel) { reviewLast(1); true },
-								CustomAccessibilityAction(readPreviousLabel) { reviewPrevious(); true },
-								CustomAccessibilityAction(readNextLabel) { reviewNext(); true },
-								CustomAccessibilityAction(jumpUnreadLabel) { jumpToFirstUnread(); true },
-								CustomAccessibilityAction(stopSpeakingLabel) { viewModel?.stopSpeaking(); true },
-							)
-						}
+						// Kept short: the messages are on screen to explore by touch, and Jump to
+						// unread is a button. Only stopping the text-to-speech engine has nowhere
+						// else to be, as TalkBack's own gestures stop only TalkBack.
+						.then(
+							if (state.settings.speechEngine == com.boxlabs.hexdroid.SpeechEngine.TEXT_TO_SPEECH)
+								Modifier.semantics {
+									customActions = listOf(
+										CustomAccessibilityAction(stopSpeakingLabel) { viewModel?.stopSpeaking(); true },
+									)
+								}
+							else Modifier
+						)
 						.onPreviewKeyEvent { ev ->
                             // onPreviewKeyEvent rather than onKeyEvent because the text field's
                             // own key handling consumes Enter for newline insertion before

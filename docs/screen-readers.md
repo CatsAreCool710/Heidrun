@@ -32,7 +32,7 @@ A message you've sent that is still on its way says "Sending".
 You can hear recent messages without leaving the message field. They're read the way Read messages aloud reads them, with your order, time and format settings.
 
 - **With a keyboard:** Alt+1 reads the newest message, Alt+2 the one before, and so on to Alt+9. Alt+Up and Alt+Down step back and forward from there, and Alt+End reads the newest again. Ctrl+Space stops speech.
-- **With TalkBack:** the message field's actions (swipe up then right, or tap with three fingers) include Read last message, Read previous message, Read next message, Jump to unread and Stop speaking.
+- **By touch:** explore the messages on screen, or use Jump to unread. With Speak with set to Text-to-speech, the message field has a Stop speaking action.
 
 ## Jumping
 

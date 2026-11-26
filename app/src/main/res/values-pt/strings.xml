@@ -628,9 +628,6 @@
     <string name="chat_join_channel">Entrar em %1$s</string>
     <string name="chat_user_options">Opções para %1$s</string>
     <string name="chat_find_current">Resultado atual</string>
-    <string name="review_read_last">Ler a última mensagem</string>
-    <string name="review_read_previous">Ler a mensagem anterior</string>
-    <string name="review_read_next">Ler a próxima mensagem</string>
     <string name="review_stop">Parar de falar</string>
     <string name="review_none">Ainda não há mensagens</string>
     <string name="review_no_older">Nenhuma mensagem anterior carregada</string>

@@ -151,6 +151,28 @@ Turn on **Bouncer Mode** for a ZNC, soju or similar bouncer. Heydrun then skips 
 
 SASL is recommended for bouncers. Leave the SASL username blank to use the bouncer username.
 
+#### ZNC
+
+- **Playback**: shown for ZNC. With ZNC's playback module loaded, **Missed messages**, the default, plays each channel and private conversation from the last line Heydrun saw in it, even after Heydrun was closed. **Everything ZNC kept** plays the whole of each buffer every time you connect. **Off** doesn't use the module, so ZNC replays its buffers its own way. Load the module with `/znc LoadMod playback`.
+- **Clear ZNC's copy after playback**: once a buffer is played here, ZNC forgets those lines, for all your clients. Leave it off if you also use ZNC from another device.
+- **Client ID**: ZNC logs this device in as `user@phone/network`. The clientbuffer module uses that to keep this device's place apart from your other clients'; add the client first with `/msg *clientbuffer AddClient phone`. The route_replies module needs nothing from Heydrun: it already sends each reply, such as a WHOIS, only to the client that asked.
+- **Your messages from other clients**: Heydrun asks ZNC for what you send from your other devices, so private conversations read the same everywhere.
+- **buffextras**: with ZNC's buffextras module, joins, parts, quits, kicks, nick changes, topics and modes kept in a channel's buffer are shown as those events, grouped, sounded and hidden like any other, rather than as messages from *buffextras. A ZNC set to another language words them differently; those are shown as they come.
+
+`/playback` and `/controlpanel` (or `/cp`) send commands to those modules, with hints as you type; see [Commands](commands.md#bouncers).
+
+#### Push notifications through ZNC with ntfy
+
+While Heydrun isn't connected, ZNC can still tell your phone about mentions and private messages with the [znc-push](https://github.com/jreese/znc-push) module and [ntfy](https://ntfy.sh). Install the ntfy app, subscribe to a topic name that's hard to guess (anyone who knows it can read it), then, with znc-push loaded:
+
+```
+/msg *push set service url
+/msg *push set message_uri https://ntfy.sh/your-topic/publish?title={context}&message={nick}:%20{message}
+/msg *push set message_uri_post no
+```
+
+Use your own ntfy server's address instead of ntfy.sh if you have one; a protected topic takes `/msg *push set username` and `/msg *push set secret` for its login. `/msg *push test hello` sends a test.
+
 ## Settings by command
 
 Every setting can also be read and changed by typing a command, as in irssi. Names are the setting's name in lower case with underscores, such as `group_presence` or `speech_engine`.

@@ -35,6 +35,11 @@ Heydrun's first release under its own name: HexDroid, taken rather too far for s
 - Larger touch targets, swipe to reply is off by default (Reply is in every message's actions), short notices stay longer, and the phone's Remove animations is followed. ASCII art can be pinch-zoomed.
 - Joins, parts and quits can be grouped into one line, such as "3 joined, 1 left".
 
+### ZNC
+- Playback is chosen per network: missed messages (the default), everything ZNC kept, or left to ZNC. Missed messages start from the last line seen in each buffer, remembered across restarts, and private conversations are played too, which ZNC otherwise holds back. ZNC's copy can be cleared after playback.
+- Your messages from other clients arrive through znc.in/self-message, and buffextras' joins, parts and other lines show as the events they were.
+- `/playback` and `/controlpanel` (`/cp`), with hints. The Client ID's use for clientbuffer is explained, and the guide shows how to get push notifications through znc-push and ntfy.
+
 ### Compatibility
 - The side-by-side layout goes by width, so cover screens get the phone layout and tablets get the panes upright too. The chat keeps clear of camera cutouts, and folding, switching dark mode or connecting a keyboard no longer restarts the screen.
 

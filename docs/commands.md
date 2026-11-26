@@ -176,6 +176,8 @@ For `/ban`, `/kb` and `/mute`, the letter chooses what the ban matches: `h` the 
 | Command | What it does |
 | --- | --- |
 | `/znc <command>` | Send a command to ZNC's *status |
+| `/playback <command>` | Send a command to ZNC's playback module |
+| `/controlpanel <command>` | Send a command to ZNC's controlpanel module. `/cp` for short |
 | `/bouncerserv <command>` | Send a command to soju's BouncerServ |
 | `/bnc <command>` | Alias for /bouncerserv |
 
@@ -363,6 +365,34 @@ After `/ns`, `/cs` and the other services commands, Heydrun suggests the common 
 | `Rehash` | Reload znc.conf |
 | `SaveConfig` | Write znc.conf |
 | `ShowMOTD` | Show the ZNC MOTD |
+
+### ZNC playback (/playback)
+
+Buffers can be several, separated by commas, and can use `*` and `?`. Times are seconds since 1970.
+
+| Command | What it does |
+| --- | --- |
+| `PLAY <buffer(s)> [from] [to]` | Play buffers, optionally from and to a time |
+| `LIST [buffer(s)]` | List buffers with their first and last times |
+| `CLEAR <buffer(s)>` | Clear buffers on ZNC |
+| `LIMIT <client> [limit]` | Set how many lines a client is played |
+
+### ZNC controlpanel (/controlpanel or /cp)
+
+| Command | What it does |
+| --- | --- |
+| `Help [filter]` | List controlpanel's commands |
+| `Get <variable> [username]` | Show a user setting |
+| `Set <variable> <username> <value>` | Change a user setting |
+| `GetNetwork <variable> [username] [network]` | Show a network setting |
+| `SetNetwork <variable> <username> <network> <value>` | Change a network setting |
+| `GetChan <variable> [username] <network> <chan>` | Show a channel setting, such as its buffer size |
+| `SetChan <variable> <username> <network> <chan> <value>` | Change a channel setting |
+| `ListNetworks [username]` | List a user's networks |
+| `ListMods <username>` | List a user's modules |
+| `LoadModule <username> <module> [args]` | Load a module for a user |
+| `UnLoadModule <username> <module>` | Unload a user's module |
+| `ListUsers` | List ZNC's users (admin) |
 
 ### soju BouncerServ (/bouncerserv or /bnc)
 

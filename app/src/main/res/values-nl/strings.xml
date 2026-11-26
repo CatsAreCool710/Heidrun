@@ -628,6 +628,13 @@
     <string name="chat_join_channel">%1$s binnengaan</string>
     <string name="chat_user_options">Opties voor %1$s</string>
     <string name="chat_find_current">Huidige overeenkomst</string>
+    <string name="review_read_last">Laatste bericht voorlezen</string>
+    <string name="review_read_previous">Vorig bericht voorlezen</string>
+    <string name="review_read_next">Volgend bericht voorlezen</string>
+    <string name="review_stop">Stoppen met voorlezen</string>
+    <string name="review_none">Nog geen berichten</string>
+    <string name="review_no_older">Geen oudere berichten geladen</string>
+    <string name="review_newest">Dat is het nieuwste bericht</string>
 
     <!-- IRCop tools -->
     <string name="ircop_kline">K-line</string>

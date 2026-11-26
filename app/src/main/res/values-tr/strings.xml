@@ -628,6 +628,13 @@
     <string name="chat_join_channel">%1$s kanalına katıl</string>
     <string name="chat_user_options">%1$s seçenekleri</string>
     <string name="chat_find_current">Geçerli eşleşme</string>
+    <string name="review_read_last">Son mesajı oku</string>
+    <string name="review_read_previous">Önceki mesajı oku</string>
+    <string name="review_read_next">Sonraki mesajı oku</string>
+    <string name="review_stop">Konuşmayı durdur</string>
+    <string name="review_none">Henüz mesaj yok</string>
+    <string name="review_no_older">Yüklenmiş daha eski mesaj yok</string>
+    <string name="review_newest">Bu en yeni mesaj</string>
 
     <!-- IRCop tools -->
     <string name="ircop_kline">K-line</string>

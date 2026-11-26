@@ -202,6 +202,8 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.isAltPressed
+import androidx.compose.ui.input.key.isCtrlPressed
 import androidx.compose.ui.input.key.isShiftPressed
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
@@ -223,12 +225,14 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CollectionInfo
+import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.collapse
 import androidx.compose.ui.semantics.collectionInfo
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.semantics.expand
 import androidx.compose.ui.semantics.heading
@@ -274,6 +278,8 @@ import com.boxlabs.hexdroid.UiMessage
 import com.boxlabs.hexdroid.UiSettings
 import com.boxlabs.hexdroid.UiState
 import com.boxlabs.hexdroid.data.eventPrefs
+import com.boxlabs.hexdroid.speakNow
+import com.boxlabs.hexdroid.spokenMessage
 import com.boxlabs.hexdroid.stripIrcFormatting
 import com.boxlabs.hexdroid.ui.components.LagBar
 import com.boxlabs.hexdroid.ui.theme.LocalAccentColors
@@ -1863,6 +1869,30 @@ fun ChatScreen(
             a11yFocusKey = landOn
         }
         return true
+    }
+
+    // The review cursor: read recent messages without leaving the message field, as the keys
+    // and actions below do. It's a place in [messages], oldest first; -1 before the first use.
+    var reviewPos by remember(selected) { mutableStateOf(-1) }
+    val noMessagesText = stringResource(R.string.review_none)
+    val noOlderText = stringResource(R.string.review_no_older)
+    val newestText = stringResource(R.string.review_newest)
+    fun reviewSay(i: Int) {
+        val m = messages.getOrNull(i) ?: return
+        reviewPos = i
+        viewModel?.let { it.speakNow(it.spokenMessage(m)) }
+    }
+    /** Reads the [n]th newest message. */
+    fun reviewLast(n: Int = 1) {
+        if (messages.isEmpty()) { viewModel?.speakNow(noMessagesText); return }
+        reviewSay((messages.size - n).coerceAtLeast(0))
+    }
+    fun reviewPrevious() {
+        val from = if (reviewPos < 0) messages.size else reviewPos
+        if (from - 1 < 0) viewModel?.speakNow(noOlderText) else reviewSay(from - 1)
+    }
+    fun reviewNext() {
+        if (reviewPos < 0 || reviewPos + 1 >= messages.size) viewModel?.speakNow(newestText) else reviewSay(reviewPos + 1)
     }
 
     // With Open conversations at the first unread message on, switching to a conversation with
@@ -3687,6 +3717,11 @@ fun ChatScreen(
 				)
 				// The input shows formatting as it will look; selecting text adds formatting items to
 				// the text menu (see formatMenu).
+				val readLastLabel = stringResource(R.string.review_read_last)
+				val readPreviousLabel = stringResource(R.string.review_read_previous)
+				val readNextLabel = stringResource(R.string.review_read_next)
+				val jumpUnreadLabel = stringResource(R.string.chat_cd_jump_unread)
+				val stopSpeakingLabel = stringResource(R.string.review_stop)
 				BasicTextField(
 					value = input,
 					onValueChange = { new ->
@@ -3702,6 +3737,17 @@ fun ChatScreen(
 						.appendTextContextMenuComponents(formatMenu)
 						.focusRequester(inputFocus)
 						.onFocusChanged { inputHasFocus = it.isFocused }
+						// The review cursor as screen reader actions, so recent messages can be
+						// heard without leaving the field.
+						.semantics {
+							customActions = listOf(
+								CustomAccessibilityAction(readLastLabel) { reviewLast(1); true },
+								CustomAccessibilityAction(readPreviousLabel) { reviewPrevious(); true },
+								CustomAccessibilityAction(readNextLabel) { reviewNext(); true },
+								CustomAccessibilityAction(jumpUnreadLabel) { jumpToFirstUnread(); true },
+								CustomAccessibilityAction(stopSpeakingLabel) { viewModel?.stopSpeaking(); true },
+							)
+						}
 						.onPreviewKeyEvent { ev ->
                             // onPreviewKeyEvent rather than onKeyEvent because the text field's
                             // own key handling consumes Enter for newline insertion before
@@ -3709,6 +3755,26 @@ fun ChatScreen(
                             // attached to Android tablets, where pressing Enter would otherwise
                             // insert a newline rather than send. Preview catches the key first.
                             if (ev.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
+                            // Reviewing messages without leaving the field: Alt+1 to 9 the
+                            // newest few, Alt+Up and Down step back and forth, Alt+End the newest,
+                            // Ctrl+Space stops speech.
+                            if (ev.isAltPressed) {
+                                val n = when (ev.key) {
+                                    Key.One -> 1; Key.Two -> 2; Key.Three -> 3; Key.Four -> 4; Key.Five -> 5
+                                    Key.Six -> 6; Key.Seven -> 7; Key.Eight -> 8; Key.Nine -> 9
+                                    else -> 0
+                                }
+                                when {
+                                    n > 0 -> { reviewLast(n); return@onPreviewKeyEvent true }
+                                    ev.key == Key.DirectionUp -> { reviewPrevious(); return@onPreviewKeyEvent true }
+                                    ev.key == Key.DirectionDown -> { reviewNext(); return@onPreviewKeyEvent true }
+                                    ev.key == Key.MoveEnd -> { reviewLast(1); return@onPreviewKeyEvent true }
+                                }
+                            }
+                            if (ev.isCtrlPressed && ev.key == Key.Spacebar) {
+                                viewModel?.stopSpeaking()
+                                return@onPreviewKeyEvent true
+                            }
                             when (ev.key) {
                                 Key.Enter, Key.NumPadEnter -> {
                                     // Shift+Enter inserts a newline (multiline editing); plain

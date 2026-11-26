@@ -628,6 +628,13 @@
     <string name="chat_join_channel">加入 %1$s</string>
     <string name="chat_user_options">%1$s 的选项</string>
     <string name="chat_find_current">当前匹配</string>
+    <string name="review_read_last">朗读最新消息</string>
+    <string name="review_read_previous">朗读上一条消息</string>
+    <string name="review_read_next">朗读下一条消息</string>
+    <string name="review_stop">停止朗读</string>
+    <string name="review_none">还没有消息</string>
+    <string name="review_no_older">没有已加载的更早消息</string>
+    <string name="review_newest">这是最新消息</string>
 
     <!-- IRCop tools -->
     <string name="ircop_kline">K-line</string>

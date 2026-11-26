@@ -27,6 +27,13 @@ Links are real links, so they also appear in TalkBack's Links menu.
 
 A message you've sent that is still on its way says "Sending".
 
+## Reviewing messages from the message field
+
+You can hear recent messages without leaving the message field. They're read the way Read messages aloud reads them, with your order, time and format settings.
+
+- **With a keyboard:** Alt+1 reads the newest message, Alt+2 the one before, and so on to Alt+9. Alt+Up and Alt+Down step back and forward from there, and Alt+End reads the newest again. Ctrl+Space stops speech.
+- **With TalkBack:** the message field's actions (swipe up then right, or tap with three fingers) include Read last message, Read previous message, Read next message, Jump to unread and Stop speaking.
+
 ## Jumping
 
 When you jump to your first unread message, to a mention, or to the message a reply answers, your screen reader's focus moves there too. You don't have to find it yourself.
@@ -80,6 +87,10 @@ With a Bluetooth or USB keyboard:
 | Tab | Complete the nick you're typing. Press again for the next match. With no match, Tab moves to the next control |
 | Shift+Tab | Go back to the previous nick match |
 | Escape | Cancel a reply, or leave the message field |
+| Alt+1 to Alt+9 | Read the newest message, or the one 2 to 9 back |
+| Alt+Up, Alt+Down | Read the previous or next message |
+| Alt+End | Read the newest message |
+| Ctrl+Space | Stop speaking |
 | Up arrow | Bring back the message you sent before |
 | Down arrow | Go forward again through the messages you sent |
 | Page Up, Page Down | Scroll long screens |

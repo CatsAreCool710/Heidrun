@@ -628,6 +628,13 @@
     <string name="chat_join_channel">Entra in %1$s</string>
     <string name="chat_user_options">Opzioni per %1$s</string>
     <string name="chat_find_current">Risultato attuale</string>
+    <string name="review_read_last">Leggi l\'ultimo messaggio</string>
+    <string name="review_read_previous">Leggi il messaggio precedente</string>
+    <string name="review_read_next">Leggi il messaggio successivo</string>
+    <string name="review_stop">Interrompi la lettura</string>
+    <string name="review_none">Ancora nessun messaggio</string>
+    <string name="review_no_older">Nessun messaggio precedente caricato</string>
+    <string name="review_newest">Questo è il messaggio più recente</string>
 
     <!-- IRCop tools -->
     <string name="ircop_kline">K-line</string>

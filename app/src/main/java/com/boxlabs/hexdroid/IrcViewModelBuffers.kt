@@ -1319,28 +1319,7 @@ internal fun IrcViewModel.append(
     if (isActivelyVisible && !isHistory && !staleLive &&
         readsAloud(readSettings, from, isFromMe, isConnAlert || isCommandResult) &&
         (!isConnAlert || firstConnAlert("${splitKey(bufferKey).first}|$text"))) {
-        // The time is read only while the chat shows it.
-        val timePlace = if (readSettings.showTimestamps) readSettings.speechTime else SpeechTime.OFF
-        val time = if (timePlace != SpeechTime.OFF || "{time}" in readSettings.speechTemplate) {
-            val format = runCatching { java.text.SimpleDateFormat(readSettings.timestampFormat, java.util.Locale.getDefault()) }
-                .getOrElse { java.text.SimpleDateFormat("HH:mm:ss", java.util.Locale.getDefault()) }
-            format.format(java.util.Date(ts))
-        } else {
-            ""
-        }
-        // Encrypted lines say so first, as the badge on screen does.
-        val encPrefix = encryption?.let { appContext.getString(encryptionPrefixRes(it)) + " " } ?: ""
-        announceForScreenReader(encPrefix + spokenLine(
-            from = from,
-            text = stripIrcFormatting(text),
-            isAction = isAction,
-            time = time,
-            order = readSettings.speechOrder,
-            timePlace = timePlace,
-            template = readSettings.speechTemplate,
-            nickStyle = if (readSettings.speechStripBrackets) null else readSettings.nickStyle,
-            timeStyle = if (readSettings.speechStripBrackets) null else readSettings.timestampStyle,
-        ), bufferKey)
+        announceForScreenReader(speechFor(from, text, isAction, ts, encryption), bufferKey)
     }
     // Sounds for the conversation on screen, where notifications stay quiet.
     if (isActivelyVisible && !isHistory && !staleLive && from != null) {
@@ -1427,6 +1406,48 @@ internal fun IrcViewModel.append(
  */
 /** How long after a typed command its local result lines are read out: see lastUserCommandAtMs. */
 private const val COMMAND_RESULT_WINDOW_MS = 3_000L
+
+/**
+ * The words read for a chat line, following the speech settings: order, time, brackets, the
+ * custom format, and encryption said first, as the badge on screen does. Read-aloud, the review
+ * keys and actions, and a message's own description all use it, so a line always sounds the same.
+ */
+internal fun IrcViewModel.speechFor(
+    from: String?,
+    text: String,
+    isAction: Boolean,
+    ts: Long,
+    encryption: com.boxlabs.hexdroid.crypto.E2eScheme?,
+): String {
+    val s = _state.value.settings
+    // The time is read only while the chat shows it.
+    val timePlace = if (s.showTimestamps) s.speechTime else SpeechTime.OFF
+    val time = if (timePlace != SpeechTime.OFF || "{time}" in s.speechTemplate) {
+        val format = runCatching { java.text.SimpleDateFormat(s.timestampFormat, java.util.Locale.getDefault()) }
+            .getOrElse { java.text.SimpleDateFormat("HH:mm:ss", java.util.Locale.getDefault()) }
+        format.format(java.util.Date(ts))
+    } else {
+        ""
+    }
+    val encPrefix = encryption?.let { appContext.getString(encryptionPrefixRes(it)) + " " } ?: ""
+    return encPrefix + spokenLine(
+        from = from,
+        text = stripIrcFormatting(text),
+        isAction = isAction,
+        time = time,
+        order = s.speechOrder,
+        timePlace = timePlace,
+        template = s.speechTemplate,
+        nickStyle = if (s.speechStripBrackets) null else s.nickStyle,
+        timeStyle = if (s.speechStripBrackets) null else s.timestampStyle,
+    )
+}
+
+/** The words read for [m], as [speechFor]. */
+fun IrcViewModel.spokenMessage(m: UiMessage): String = speechFor(m.from, m.text, m.isAction, m.timeMs, m.encryption)
+
+/** Says [text] now through the chosen speech engine, as for reviewing messages. */
+fun IrcViewModel.speakNow(text: String) = announceForScreenReader(text)
 
 private fun IrcViewModel.firstConnAlert(key: String): Boolean {
     val now = System.currentTimeMillis()

@@ -628,6 +628,13 @@
     <string name="chat_join_channel">%1$s に参加</string>
     <string name="chat_user_options">%1$s のオプション</string>
     <string name="chat_find_current">現在の一致</string>
+    <string name="review_read_last">最後のメッセージを読む</string>
+    <string name="review_read_previous">前のメッセージを読む</string>
+    <string name="review_read_next">次のメッセージを読む</string>
+    <string name="review_stop">読み上げを停止</string>
+    <string name="review_none">まだメッセージはありません</string>
+    <string name="review_no_older">これより古いメッセージは読み込まれていません</string>
+    <string name="review_newest">これが最新のメッセージです</string>
 
     <!-- IRCop tools -->
     <string name="ircop_kline">K-line</string>

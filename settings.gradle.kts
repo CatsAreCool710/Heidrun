@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "HexDroidIRC"
+rootProject.name = "Heydrun"
 include(":app")

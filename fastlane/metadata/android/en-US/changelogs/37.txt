@@ -1,7 +1,7 @@
 New:
 - Notify list: know when friends come online
 - Mentions view
-- Share text, images and videos to HexDroid
+- Share text, images and videos to Heydrun
 - Mark read and Mute actions on notifications
 - Paste guard for long pastes
 - Optional auto-away

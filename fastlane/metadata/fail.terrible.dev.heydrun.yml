@@ -1,0 +1,29 @@
+Categories:
+  - Internet
+  - Connectivity
+License: GPL-3.0-or-later
+AuthorName: Terrible Fail
+WebSite: https://dev.terrible.fail/heydrun
+SourceCode: https://github.com/CatsAreCool710/Heydrun
+IssueTracker: https://github.com/CatsAreCool710/Heydrun/issues
+Changelog: https://github.com/CatsAreCool710/Heydrun/blob/HEAD/CHANGELOG.md
+
+RepoType: git
+Repo: https://github.com/CatsAreCool710/Heydrun.git
+
+Binaries: https://github.com/CatsAreCool710/Heydrun/releases/download/v%v/app-release.apk
+
+AllowedAPKSigningKeys: FILL_IN
+
+Builds:
+  - versionName: 1.7.9
+    versionCode: 37
+    commit: FILL_IN
+    subdir: app
+    gradle:
+      - yes
+
+AutoUpdateMode: Version v%v
+UpdateCheckMode: Tags ^v[0-9.]+$
+CurrentVersion: 1.7.9
+CurrentVersionCode: 37

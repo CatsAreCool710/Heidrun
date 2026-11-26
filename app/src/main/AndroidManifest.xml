@@ -23,7 +23,7 @@
                      tools:ignore="ProtectedPermissions" />
 
     <!--
-    Android TV support. HexDroid is fully usable with a D-pad/remote via Compose
+    Android TV support. Heydrun is fully usable with a D-pad/remote via Compose
     focus navigation, so declare that neither a touchscreen nor the Leanback UI
     library is required. LEANBACK_LAUNCHER (below) makes the app appear in the TV
     home screen; touch-only launchers ignore it.

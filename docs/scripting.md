@@ -655,7 +655,7 @@ callbacks.
 
 ---
 
-## 14. `age.*` encrypted transport for scripted games **(HexDroid)**
+## 14. `age.*` encrypted transport for scripted games **(Heydrun)**
 
 These are part of the app, not core language, used by games eg: `poker.hex` to run over the `+AGE`
 encrypted channel/among peers (and to drive practice bots locally):

@@ -2,7 +2,7 @@
 
 Heydrun is an IRC client for Android, built to work well with TalkBack and other screen readers. It is based on HexDroid by boxlabs.
 
-These pages are published on [Heydrun's website](https://dev.terrible.fail/heydrun). Each page's address is the site's address followed by the file name without `.md`, so `getting-started.md` is the page called getting-started.
+These pages will be published on [Heydrun's website](https://dev.terrible.fail/heydrun). Each page's address is the site's address followed by the file name without `.md`, so `getting-started.md` is the page called getting-started.
 
 ## Using Heydrun
 

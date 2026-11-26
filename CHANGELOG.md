@@ -1,5 +1,5 @@
 # Changelog
-All notable changes to HexDroid are documented here.
+All notable changes to Heydrun are documented here, including HexDroid's history from before the fork.
 
 - Upload as a paste goes to the paste service (pastebin.cloud by default) instead of the network's file host, which asked for a login on servers where you were not authenticated. Clearing the paste service setting uses the file host again.
 

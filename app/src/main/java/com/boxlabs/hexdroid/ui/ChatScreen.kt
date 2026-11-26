@@ -540,6 +540,7 @@ fun ChatScreen(
                     Text(
                         text = "✕",
                         modifier = Modifier
+                            .minimumInteractiveComponentSize()
                             .focusHighlight(RoundedCornerShape(50))
                             .semantics { contentDescription = closeLabel }
                             .clickable(role = Role.Button) { onClose() }
@@ -3051,7 +3052,7 @@ fun ChatScreen(
                         }
                 ) {
                     Row(
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                        modifier = Modifier.heightIn(min = 48.dp).padding(horizontal = 12.dp, vertical = 6.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
                     ) {

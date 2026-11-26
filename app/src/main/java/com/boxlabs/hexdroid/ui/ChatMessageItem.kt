@@ -579,6 +579,7 @@ internal fun SingleMessageItem(
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.primary,
                 modifier = Modifier
+                    .minimumInteractiveComponentSize()
                     .focusHighlight()
                     .clickable(role = Role.Button, enabled = !copyRangeMode, onClick = onToggleExpanded)
                     // The message's folded state, as expand and collapse actions.

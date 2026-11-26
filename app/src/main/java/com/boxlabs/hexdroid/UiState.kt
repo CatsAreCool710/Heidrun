@@ -305,6 +305,8 @@ data class UiSettings(
     val speechBusySummary: Boolean = false,
     /** While the app is open, read mentions and private messages from conversations not on screen. */
     val announceOtherConversations: Boolean = false,
+    /** Swipe a message sideways to reply; off stops accidental replies while scrolling. Reply stays in its actions. */
+    val swipeToReply: Boolean = true,
     /** A shape before each nick, the same for a nick every time, so people can be told apart without colour. */
     val nickMarkers: Boolean = false,
     /** A thicker focus outline, with a contrasting inner ring, for keyboard and switch users. */

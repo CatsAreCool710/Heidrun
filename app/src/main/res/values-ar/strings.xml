@@ -156,6 +156,8 @@
     <string name="setting_sound_captions_desc">تسمية قصيرة أعلى الشاشة تقول لأي شيء كل صوت، مثل «الانضمام: alice»: الإشارات والرسائل الخاصة والانضمام والمغادرة والدعوات وقائمة التنبيه والطرد والعروض وتغييرات الاسم والموضوع ومن يكتب والاتصال. تظهر سواء كانت الأصوات مفعّلة أم لا.</string>
     <string name="setting_larger_targets">أهداف لمس أكبر</string>
     <string name="setting_larger_targets_desc">تستقبل الأزرار والمفاتيح وعناصر التحكم الأخرى اللمس على 56 dp على الأقل بدل 48، وتصبح اقتباسات الرد والانضمامات المجمعة أطول، للنقر الأقل دقة.</string>
+    <string name="setting_swipe_to_reply">السحب للرد</string>
+    <string name="setting_swipe_to_reply_desc">سحب رسالة جانبيًا يبدأ ردًا. أوقفه إن بدأت الردود عن غير قصد أثناء التمرير؛ يبقى «رد» في إجراءات الرسالة.</string>
     <string name="setting_speech_symbols">الرموز التعبيرية في الرسائل</string>
     <string name="setting_speech_symbols_desc">كيفية قراءة الرموز التعبيرية وعرضها على سطر برايل. «عدّ المتكرر» يقرأ سلسلة الرمز نفسه مرة واحدة مع عددها، مثل 3 ثم اسمه، بدل كل واحد.</string>
     <string name="speech_symbols_screen_reader">كما يقرؤها قارئ الشاشة</string>

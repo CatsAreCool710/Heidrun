@@ -156,6 +156,8 @@
     <string name="setting_sound_captions_desc">Krótki napis u góry ekranu mówi, czego dotyczy dźwięk, np. „Wejścia: alice”: wzmianki, prywatne, wejścia, wyjścia, zaproszenia, lista powiadomień, wyrzucenia, oferty, zmiany nicku i tematu, pisanie i połączenia. Widoczny z dźwiękami i bez.</string>
     <string name="setting_larger_targets">Większe obszary dotyku</string>
     <string name="setting_larger_targets_desc">Przyciski, przełączniki i inne kontrolki przyjmują dotyk na co najmniej 56 dp zamiast 48, a cytaty odpowiedzi i zgrupowane wejścia są wyższe, dla mniej precyzyjnych dotknięć.</string>
+    <string name="setting_swipe_to_reply">Przesuń, by odpowiedzieć</string>
+    <string name="setting_swipe_to_reply_desc">Przesunięcie wiadomości w bok zaczyna odpowiedź. Wyłącz, jeśli odpowiedzi zaczynają się przypadkiem podczas przewijania; Odpowiedz zostaje w działaniach wiadomości.</string>
     <string name="setting_speech_symbols">Emoji w wiadomościach</string>
     <string name="setting_speech_symbols_desc">Jak emoji są czytane i pokazywane na monitorze brajlowskim. Licz powtórzenia czyta serię tego samego raz z liczbą, np. 3 i nazwę, zamiast każdego.</string>
     <string name="speech_symbols_screen_reader">Tak, jak czyta je czytnik ekranu</string>

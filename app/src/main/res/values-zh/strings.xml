@@ -156,6 +156,8 @@
     <string name="setting_sound_captions_desc">屏幕顶部的简短字幕说明每个声音代表什么，例如“加入：alice”：提及、私信、加入、离开、邀请、通知列表、被踢出、请求、昵称和主题变更、有人输入以及连接。无论声音是否开启都会显示。</string>
     <string name="setting_larger_targets">更大的触控区域</string>
     <string name="setting_larger_targets_desc">按钮、开关等控件的触控范围至少为 56 dp（而非 48），回复引用和合并的加入行也会更高，适合不太精确的点按。</string>
+    <string name="setting_swipe_to_reply">滑动回复</string>
+    <string name="setting_swipe_to_reply_desc">将消息向侧边滑动会开始回复。如果滚动时经常误触开始回复，请关闭此项；“回复”仍在消息操作中。</string>
     <string name="setting_speech_symbols">消息中的表情符号</string>
     <string name="setting_speech_symbols_desc">表情符号如何朗读并在盲文显示器上显示。“计数重复”会把一串相同的表情只读一次并带上数量，例如“3”加名称，而不是逐个朗读。</string>
     <string name="speech_symbols_screen_reader">按屏幕阅读器的方式</string>

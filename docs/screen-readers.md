@@ -58,6 +58,7 @@ Heydrun can have your screen reader speak new messages as they arrive, so you do
 - **Bold chat text**, **Don't dim text** and **Thicker focus outline**, under Vision: bold message text; descriptions, timestamps and unsent messages at full strength rather than faded; and a 4 dp focus outline with a contrasting inner ring for keyboard and switch users.
 - **Shapes before nicks**, under Vision: a shape before each nick, the same for a nick every time, so people can be told apart without relying on colour. Screen readers don't read it.
 - ASCII art blocks can be zoomed by pinching with two fingers, up to four times, and scrolled sideways once zoomed; Zoom in, Zoom out and Reset zoom are also actions.
+- **Swipe to reply**, under Interaction: on by default. Turn it off if replies start by accident while scrolling; Reply stays in each message's actions.
 - **Larger touch targets**: off by default. Buttons, switches and other controls take touches over at least 56 dp instead of 48, and reply quotes and grouped joins are taller.
 - With the phone's **Remove animations** on (Settings, Accessibility), Heydrun's scrolls jump instead of gliding, and the message you jump to is highlighted steadily instead of flashing.
 - **Captions for sounds**: off by default. A short caption at the top of the screen says what each sound is for, such as "Joins: alice", for those who can't hear them; it shows whether or not sounds are on. Screen readers don't read the captions, as speech and sounds already say these.

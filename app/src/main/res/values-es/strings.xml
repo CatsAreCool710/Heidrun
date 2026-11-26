@@ -156,6 +156,8 @@
     <string name="setting_sound_captions_desc">Un subtítulo breve arriba dice para qué es cada sonido, como «Entradas: alice»: menciones, privados, entradas, salidas, invitaciones, lista de aviso, expulsiones, ofertas, cambios de apodo y tema, quién escribe y conexión. Aparece con o sin sonidos.</string>
     <string name="setting_larger_targets">Áreas táctiles más grandes</string>
     <string name="setting_larger_targets_desc">Botones, interruptores y otros controles aceptan toques en al menos 56 dp en vez de 48, y las citas de respuesta y entradas agrupadas son más altas, para toques menos precisos.</string>
+    <string name="setting_swipe_to_reply">Deslizar para responder</string>
+    <string name="setting_swipe_to_reply_desc">Deslizar un mensaje hacia el lado inicia una respuesta. Desactívalo si empiezas respuestas sin querer al desplazarte; Responder sigue en las acciones del mensaje.</string>
     <string name="setting_speech_symbols">Emoji en los mensajes</string>
     <string name="setting_speech_symbols_desc">Cómo se leen los emoji y se muestran en la línea braille. Contar repeticiones dice una serie del mismo una vez con cuántos, como 3 y su nombre, en vez de cada uno.</string>
     <string name="speech_symbols_screen_reader">Como los lee el lector de pantalla</string>

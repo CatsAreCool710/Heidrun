@@ -345,6 +345,7 @@ class SettingsRepository(private val ctx: Context) {
                 cameraFlashOnMention = o.optBoolean("cameraFlashOnMention", false),
                 thickFocus = o.optBoolean("thickFocus", false),
                 nickMarkers = o.optBoolean("nickMarkers", false),
+                swipeToReply = o.optBoolean("swipeToReply", true),
                 fullStrengthText = o.optBoolean("fullStrengthText", false),
                 speechSymbols = runCatching { com.boxlabs.hexdroid.SpeechSymbols.valueOf(o.optString("speechSymbols", "SCREEN_READER")) }
                     .getOrDefault(com.boxlabs.hexdroid.SpeechSymbols.SCREEN_READER),
@@ -541,6 +542,7 @@ class SettingsRepository(private val ctx: Context) {
         o.put("cameraFlashOnMention", s.cameraFlashOnMention)
         o.put("thickFocus", s.thickFocus)
         o.put("nickMarkers", s.nickMarkers)
+        o.put("swipeToReply", s.swipeToReply)
         o.put("fullStrengthText", s.fullStrengthText)
         o.put("speechSymbols", s.speechSymbols.name)
         o.put("typingAlert", s.typingAlert.name)

@@ -156,6 +156,8 @@
     <string name="setting_sound_captions_desc">Eine kurze Beschriftung oben sagt, wofür jeder Ton steht, etwa „Beitritte: alice“: Erwähnungen, private Nachrichten, Beitritte, Austritte, Einladungen, Benachrichtigungsliste, Kicks, Angebote, Nick- und Themenänderungen, Tippen und Verbindungen. Sie erscheint mit und ohne Töne.</string>
     <string name="setting_larger_targets">Größere Tippflächen</string>
     <string name="setting_larger_targets_desc">Schaltflächen, Schalter und andere Bedienelemente nehmen Berührungen auf mindestens 56 dp statt 48 an, und Antwortzitate und zusammengefasste Beitritte werden höher, für ungenauere Tipps.</string>
+    <string name="setting_swipe_to_reply">Wischen zum Antworten</string>
+    <string name="setting_swipe_to_reply_desc">Eine Nachricht seitlich wischen startet eine Antwort. Schalte das aus, wenn beim Scrollen versehentlich Antworten starten; Antworten bleibt in den Aktionen der Nachricht.</string>
     <string name="setting_speech_symbols">Emoji in Nachrichten</string>
     <string name="setting_speech_symbols_desc">Wie Emoji gelesen und auf der Braillezeile gezeigt werden. Wiederholungen zählen sagt eine Reihe gleicher einmal mit Anzahl, etwa 3 und dann den Namen, statt jedes einzeln.</string>
     <string name="speech_symbols_screen_reader">Wie der Screenreader sie liest</string>

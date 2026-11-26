@@ -156,6 +156,8 @@
     <string name="setting_sound_captions_desc">Rövid felirat a képernyő tetején mondja meg, mit jelez a hang, pl. „Belépések: alice”: említések, privát üzenetek, belépések, kilépések, meghívások, figyelőlista, kirúgás, ajánlatok, név- és témaváltás, gépelés és kapcsolódás. Hangokkal és nélkülük is megjelenik.</string>
     <string name="setting_larger_targets">Nagyobb érintési területek</string>
     <string name="setting_larger_targets_desc">A gombok, kapcsolók és más vezérlők legalább 56 dp-n fogadják az érintést 48 helyett, a válaszidézetek és csoportosított belépések magasabbak, a pontatlanabb érintéshez.</string>
+    <string name="setting_swipe_to_reply">Húzás a válaszhoz</string>
+    <string name="setting_swipe_to_reply_desc">Egy üzenet oldalra húzása választ indít. Kapcsold ki, ha görgetés közben véletlenül indulnak válaszok; a Válasz megmarad az üzenet műveleteiben.</string>
     <string name="setting_speech_symbols">Emojik az üzenetekben</string>
     <string name="setting_speech_symbols_desc">Hogyan olvassa és jeleníti meg az emojikat a Braille-kijelző. Az ismétlések számolása egy sorozatot egyszer mond ki a darabszámmal, pl. 3 és a neve, nem mindet.</string>
     <string name="speech_symbols_screen_reader">Ahogy a képernyőolvasó olvassa</string>

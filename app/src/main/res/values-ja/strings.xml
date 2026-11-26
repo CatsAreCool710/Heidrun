@@ -156,6 +156,8 @@
     <string name="setting_sound_captions_desc">画面上部に短い字幕で、各音が何の音かを表示します（例:「参加: alice」）。メンション、プライベートメッセージ、参加、退出、招待、通知リスト、キック、申し出、ニックやトピックの変更、入力中、接続が対象です。音のオン・オフに関係なく表示します。</string>
     <string name="setting_larger_targets">タップ領域を大きくする</string>
     <string name="setting_larger_targets_desc">ボタンやスイッチなどの操作部が 48 ではなく 56 dp 以上の範囲でタップを受け付け、返信の引用やまとめた参加行も高くなります。正確にタップしにくいときに。</string>
+    <string name="setting_swipe_to_reply">スワイプで返信</string>
+    <string name="setting_swipe_to_reply_desc">メッセージを横にスワイプすると返信を始めます。スクロール中に誤って返信が始まる場合はオフにしてください。返信はメッセージの操作に残ります。</string>
     <string name="setting_speech_symbols">メッセージ内の絵文字</string>
     <string name="setting_speech_symbols_desc">絵文字の読み上げと点字ディスプレイでの表示方法。「繰り返しを数える」では、同じ絵文字の連続を一つずつではなく、3 と名前のように数を付けて一度だけ読みます。</string>
     <string name="speech_symbols_screen_reader">スクリーンリーダーの読み方のまま</string>

@@ -389,7 +389,7 @@ internal fun SingleMessageItem(
                     }
                 )
                 .then(
-                    if (canSwipeReply) Modifier.pointerInput(m.id) {
+                    if (canSwipeReply && LocalSwipeToReply.current) Modifier.pointerInput(m.id) {
                         val deadZonePx = 64.dp.toPx()
                         awaitEachGesture {
                             val down = awaitFirstDown(requireUnconsumed = false)
@@ -903,6 +903,9 @@ private const val COLLAPSE_LINES = 8
 
 /** A message's place in the chat list, counted from the oldest (0), and the list's size. */
 internal data class ListPosition(val row: Int, val count: Int)
+
+/** Swipe to reply is on; when off, Reply is only in the message's actions. */
+internal val LocalSwipeToReply = androidx.compose.runtime.staticCompositionLocalOf { true }
 
 /** Nick markers is on: a shape before each nick, for telling people apart without colour. */
 internal val LocalNickMarkers = androidx.compose.runtime.staticCompositionLocalOf { false }

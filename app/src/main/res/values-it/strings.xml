@@ -156,6 +156,8 @@
     <string name="setting_sound_captions_desc">Una breve didascalia in alto dice a cosa serve ogni suono, come «Ingressi: alice»: menzioni, privati, ingressi, uscite, inviti, lista notifiche, espulsioni, offerte, cambi di nick e argomento, chi scrive e connessione. Appare con o senza suoni.</string>
     <string name="setting_larger_targets">Aree di tocco più grandi</string>
     <string name="setting_larger_targets_desc">Pulsanti, interruttori e altri controlli accettano tocchi su almeno 56 dp invece di 48, e citazioni di risposta e ingressi raggruppati sono più alti, per tocchi meno precisi.</string>
+    <string name="setting_swipe_to_reply">Scorri per rispondere</string>
+    <string name="setting_swipe_to_reply_desc">Scorrere un messaggio di lato avvia una risposta. Disattivalo se le risposte partono per sbaglio scorrendo; Rispondi resta tra le azioni del messaggio.</string>
     <string name="setting_speech_symbols">Emoji nei messaggi</string>
     <string name="setting_speech_symbols_desc">Come gli emoji vengono letti e mostrati sulla barra braille. Conta le ripetizioni dice una serie dello stesso una volta sola con quanti sono, come 3 e il nome, invece di ciascuno.</string>
     <string name="speech_symbols_screen_reader">Come li legge lo screen reader</string>

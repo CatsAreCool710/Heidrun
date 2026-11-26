@@ -156,6 +156,8 @@
     <string name="setting_sound_captions_desc">Un court sous-titre en haut indique à quoi correspond chaque son, comme « Arrivées : alice » : mentions, messages privés, arrivées, départs, invitations, liste de suivi, expulsions, offres, changements de pseudo et de sujet, saisie et connexion. Affiché avec ou sans sons.</string>
     <string name="setting_larger_targets">Zones tactiles plus grandes</string>
     <string name="setting_larger_targets_desc">Boutons, interrupteurs et autres commandes acceptent les touchers sur au moins 56 dp au lieu de 48, et les citations de réponse et arrivées regroupées sont plus hautes, pour des appuis moins précis.</string>
+    <string name="setting_swipe_to_reply">Balayer pour répondre</string>
+    <string name="setting_swipe_to_reply_desc">Balayer un message sur le côté commence une réponse. Désactivez-le si des réponses démarrent par erreur en défilant ; Répondre reste dans les actions du message.</string>
     <string name="setting_speech_symbols">Emoji dans les messages</string>
     <string name="setting_speech_symbols_desc">Comment les emoji sont lus et affichés sur la plage braille. Compter les répétitions dit une suite du même une seule fois avec leur nombre, comme 3 puis son nom, au lieu de chacun.</string>
     <string name="speech_symbols_screen_reader">Comme le lecteur d\'écran les lit</string>

@@ -2292,6 +2292,14 @@ fun SettingsScreen(
                 }
             }
             item(key = "a11y_hdr_interaction") { SettingsSubheading(stringResource(R.string.a11y_group_interaction)) }
+            item(key = "swipe_to_reply") {
+                Column(Modifier.fillMaxWidth()) {
+                    SettingToggle(stringResource(R.string.setting_swipe_to_reply), s.swipeToReply) {
+                        onUpdate { copy(swipeToReply = !swipeToReply) }
+                    }
+                    Text(stringResource(R.string.setting_swipe_to_reply_desc), style = MaterialTheme.typography.bodySmall)
+                }
+            }
             item(key = "larger_targets") {
                 Column(Modifier.fillMaxWidth()) {
                     SettingToggle(stringResource(R.string.setting_larger_targets), s.largerTargets) {

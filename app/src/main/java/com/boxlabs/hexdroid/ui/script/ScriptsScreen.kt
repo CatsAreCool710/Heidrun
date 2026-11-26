@@ -114,8 +114,10 @@ fun ScriptsScreen(
             name = editing,
             initialSource = onRead(editing) ?: "",
             canRevert = state.scripts.firstOrNull { it.name == editing }?.bundled == true,
+            info = state.scripts.firstOrNull { it.name == editing },
             onBack = { editingName = null },
-            onSave = { src -> onPaste(editing, src); editingName = null },
+            // Saving keeps the editor open: it says Saved, and shows a load error with its line.
+            onSave = { src -> onPaste(editing, src) },
             onRevert = { onRevert(editing) },
         )
         return
@@ -358,115 +360,6 @@ private fun ScriptRow(
                 ) { Text(stringResource(R.string.remove), color = MaterialTheme.colorScheme.error) }
             }
         }
-    }
-}
-
-/**
- * Script editor
- */
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
-@Composable
-private fun ScriptEditorScreen(
-    name: String,
-    initialSource: String,
-    canRevert: Boolean,
-    onBack: () -> Unit,
-    onSave: (String) -> Unit,
-    onRevert: () -> String?,
-) {
-    var text by remember(name) { mutableStateOf(initialSource) }
-    var confirmRevert by remember { mutableStateOf(false) }
-    val mono = TextStyle(
-        fontFamily = FontFamily.Monospace,
-        fontSize = 13.sp,
-        lineHeight = 20.sp,
-    )
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text(name, fontFamily = FontFamily.Monospace, maxLines = 1) },
-                navigationIcon = {
-                    TextButton(
-                        onClick = onBack,
-                        modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-                    ) { Text(stringResource(R.string.cancel)) }
-                },
-                actions = {
-                    if (canRevert) {
-                        TextButton(
-                            { confirmRevert = true },
-                            Modifier.focusHighlight(RoundedCornerShape(50)),
-                        ) { Text(stringResource(R.string.scripts_revert)) }
-                    }
-                    TextButton(
-                        { onSave(text) },
-                        Modifier.focusHighlight(RoundedCornerShape(50)),
-                    ) { Text(stringResource(R.string.save)) }
-                },
-            )
-        },
-    ) { pad ->
-        val vscroll = rememberScrollState()
-        val hscroll = rememberScrollState()
-        val lineCount = remember(text) { text.count { it == '\n' } + 1 }
-        // The app draws edge-to-edge, so the keyboard doesn't shrink the window: pad for it here, or
-        // the end of the script and the line being typed sit behind it where they can't be scrolled to.
-        Row(
-            Modifier
-                .fillMaxSize()
-                .padding(pad)
-                .consumeWindowInsets(pad)
-                .imePadding()
-                .verticalScroll(vscroll)
-        ) {
-            // Line numbers
-            val gutter = remember(lineCount) { (1..lineCount).joinToString("\n") }
-            Text(
-                text = gutter,
-                style = mono,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.End,
-                modifier = Modifier
-                    // Line numbers are for the eye; a screen reader would read them all first.
-                    .clearAndSetSemantics {}
-                    .background(MaterialTheme.colorScheme.surfaceVariant)
-                    .widthIn(min = 40.dp)
-                    .padding(start = 8.dp, end = 8.dp, top = 10.dp, bottom = 10.dp),
-            )
-            BasicTextField(
-                value = text,
-                onValueChange = { text = it },
-                textStyle = mono.copy(color = MaterialTheme.colorScheme.onSurface),
-                cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-                modifier = Modifier
-                    .weight(1f)
-                    // Named after the script, as the title above names it; a field labelled from
-                    // outside takes its name this way (CVS Compose accessibility techniques).
-                    .semantics { contentDescription = name }
-                    .focusHighlight(RoundedCornerShape(4.dp))
-                    .padding(start = 10.dp, top = 10.dp, end = 10.dp, bottom = 10.dp)
-                    .horizontalScroll(hscroll),
-            )
-        }
-    }
-    if (confirmRevert) {
-        AlertDialog(
-            onDismissRequest = { confirmRevert = false },
-            title = { Text(stringResource(R.string.scripts_revert_title, name)) },
-            text = { Text(stringResource(R.string.scripts_revert_body)) },
-            confirmButton = {
-                TextButton(
-                    { onRevert()?.let { text = it }; confirmRevert = false },
-                    Modifier.tvInitialFocus().focusHighlight(RoundedCornerShape(50)),
-                ) { Text(stringResource(R.string.scripts_revert)) }
-            },
-            dismissButton = {
-                TextButton(
-                    { confirmRevert = false },
-                    Modifier.focusHighlight(RoundedCornerShape(50)),
-                ) { Text(stringResource(R.string.cancel)) }
-            },
-        )
     }
 }
 

@@ -88,6 +88,21 @@ Up and Down only recall messages when the cursor is on the first line, so they s
 
 Links can be reached with the keyboard.
 
+## Editing scripts
+
+The script editor, in Settings under IRC, then Scripts, is a normal text field, so your screen reader's reading controls move through it by character, word or line. The keyboard doesn't autocorrect or capitalise, so code stays as you type it. **Tools** in the toolbar has the rest, and each has a keyboard shortcut:
+
+| Tool | Shortcut | What it does |
+| --- | --- | --- |
+| Where am I | Ctrl+L | Says the line, the number of lines and the column |
+| Read line | | Reads the line the cursor is on |
+| Go to line | Ctrl+G | Moves to a line by number and reads it |
+| Find | Ctrl+F | Opens Find. Next and Previous, or F3 and Shift+F3, move to each match, say "Match 2 of 5" and read its line |
+| Undo, Redo | Ctrl+Z, Ctrl+Y | Undo and redo, a word or a line at a time |
+| Wrap long lines | | On by default, so nothing hides off the edge |
+
+Save, or Ctrl+S, keeps the editor open and says "Saved". If the script then fails to load, the error appears at the top with **Go to error**, which moves to the line it names. Leaving with unsaved changes asks first.
+
 ## Commands instead of menus
 
 Almost everything in Heydrun's menus is also a slash command, which can be quicker than finding a button. For example `/join #channel`, `/whois nick`, `/find text` or `/close`. See [Commands](commands.md).

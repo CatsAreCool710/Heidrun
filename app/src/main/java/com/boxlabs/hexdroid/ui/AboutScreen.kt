@@ -101,17 +101,13 @@ private const val HEXDROID_URL = "https://hexdroid.org"
 private data class Credit(val name: String, val detail: String? = null, val url: String? = null)
 private data class CreditGroup(@androidx.annotation.StringRes val title: Int, val members: List<Credit>)
 
+// Heydrun's own people. HexDroid's, whose work this builds on, are credited by the
+// "Based on HexDroid by boxlabs" line at the foot of the screen.
 private val CREDITS: List<CreditGroup> = listOf(
     CreditGroup(
         R.string.about_credits_development,
         listOf(
-            Credit("eck", "Lead", "https://github.com/boxlabss"),
-        ),
-    ),
-    CreditGroup(
-        R.string.about_credits_translations,
-        listOf(
-            Credit("cyberdyne-sys", "Hungarian", "https://github.com/cyberdyne-sys"),
+            Credit(AUTHOR_NAME, null, AUTHOR_URL),
         ),
     ),
     CreditGroup(

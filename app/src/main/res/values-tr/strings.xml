@@ -171,6 +171,13 @@
     <string name="setting_vibrate_highlight">Vurgu titreşimi</string>
     <string name="setting_app_sounds">Uygulama içinde ses çal</string>
     <string name="setting_app_sounds_desc">Heydrun açıkken bildirimlerin ses çıkarmadığı şeyler için kısa sesler: ekrandaki sohbetteki mesajlar, kendi mesajlarınız ve bağlanma ile bağlantı kesilmesi.</string>
+    <string name="setting_app_haptics">Uygulama içinde titreşim</string>
+    <string name="setting_app_haptics_desc">Her olay türü için farklı bir titreşim; seslerle aynı olaylar, sesli ya da sessiz. Her türü aşağıda açıp kapatın.</string>
+    <string name="setting_haptic_type">Titreşim türü</string>
+    <string name="haptic_type_effects">Dokunsal efektler</string>
+    <string name="haptic_type_pulses">Darbeler</string>
+    <string name="haptic_type_on_off">Açık ve kapalı</string>
+    <string name="setting_haptic_silent">Telefon sessizdeyken titreş</string>
     <string name="setting_sound_messages">Yeni mesajlar</string>
     <string name="setting_sound_mentions">Bahsedilmeler</string>
     <string name="setting_sound_private">Özel mesajlar</string>

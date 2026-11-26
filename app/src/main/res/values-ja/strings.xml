@@ -171,6 +171,13 @@
     <string name="setting_vibrate_highlight">ハイライト時に振動</string>
     <string name="setting_app_sounds">アプリ内でサウンドを再生</string>
     <string name="setting_app_sounds_desc">Heydrun を開いている間、通知では鳴らないものに短いサウンドを鳴らします: 表示中の会話のメッセージ、自分のメッセージ、接続と切断。</string>
+    <string name="setting_app_haptics">アプリ内でバイブレーション</string>
+    <string name="setting_app_haptics_desc">イベントの種類ごとに異なるバイブレーション。サウンドと同じイベントで、サウンドの有無は問いません。下で種類ごとにオン/オフできます。</string>
+    <string name="setting_haptic_type">バイブレーションの種類</string>
+    <string name="haptic_type_effects">触覚エフェクト</string>
+    <string name="haptic_type_pulses">パルス</string>
+    <string name="haptic_type_on_off">オンとオフ</string>
+    <string name="setting_haptic_silent">サイレント時もバイブレーション</string>
     <string name="setting_sound_messages">新しいメッセージ</string>
     <string name="setting_sound_mentions">メンション</string>
     <string name="setting_sound_private">プライベートメッセージ</string>

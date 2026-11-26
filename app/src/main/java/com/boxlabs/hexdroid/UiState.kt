@@ -187,6 +187,12 @@ enum class SpeechOrder { NICK_FIRST, MESSAGE_FIRST }
  */
 enum class AppSoundStream { NOTIFICATION, MEDIA, ACCESSIBILITY, ALARM }
 
+/**
+ * How the app's vibrations are made. Haptic effects use the phone's own crisp effects where it
+ * has them; pulses vary strength; on and off is plain buzzing, for phones without fine control.
+ */
+enum class HapticType { EFFECTS, PULSES, ON_OFF }
+
 /** Where the time goes in a line read aloud. OFF is used while the chat hides timestamps. */
 enum class SpeechTime { OFF, BEFORE, AFTER }
 
@@ -364,6 +370,12 @@ data class UiSettings(
     val appSoundVolume: Float = 1.0f,
     /** The audio channel the app's sounds play on. */
     val appSoundStream: AppSoundStream = AppSoundStream.NOTIFICATION,
+    /** Vibrations for the same events as the app's sounds, with or without the sounds. */
+    val appHapticsEnabled: Boolean = false,
+    val appHapticType: HapticType = HapticType.EFFECTS,
+    val appHapticStrength: VibrateIntensity = VibrateIntensity.MEDIUM,
+    /** Vibrate even with the ringer on silent; off leaves a silenced phone still. */
+    val appHapticWhenSilent: Boolean = false,
 
     val loggingEnabled: Boolean = false,
     val logServerBuffer: Boolean = false,

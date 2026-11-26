@@ -171,6 +171,13 @@
     <string name="setting_vibrate_highlight">Вібрація при виділенні</string>
     <string name="setting_app_sounds">Звуки в застосунку</string>
     <string name="setting_app_sounds_desc">Короткі звуки для того, про що мовчать сповіщення, поки Heydrun відкритий: повідомлення у відкритій розмові, ваші повідомлення, підключення та відключення.</string>
+    <string name="setting_app_haptics">Вібрація в застосунку</string>
+    <string name="setting_app_haptics_desc">Своя вібрація для кожного типу подій — тих самих, що й у звуків, зі звуком чи без. Кожен тип вмикається нижче.</string>
+    <string name="setting_haptic_type">Тип вібрації</string>
+    <string name="haptic_type_effects">Тактильні ефекти</string>
+    <string name="haptic_type_pulses">Імпульси</string>
+    <string name="haptic_type_on_off">Увімк. і вимк.</string>
+    <string name="setting_haptic_silent">Вібрувати в беззвучному режимі</string>
     <string name="setting_sound_messages">Нові повідомлення</string>
     <string name="setting_sound_mentions">Згадки</string>
     <string name="setting_sound_private">Особисті повідомлення</string>

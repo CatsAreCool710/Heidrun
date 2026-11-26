@@ -171,6 +171,13 @@
     <string name="setting_vibrate_highlight">Wibracja przy podświetleniu</string>
     <string name="setting_app_sounds">Odtwarzaj dźwięki w aplikacji</string>
     <string name="setting_app_sounds_desc">Krótkie dźwięki dla tego, o czym powiadomienia milczą, gdy Heydrun jest otwarty: wiadomości w rozmowie na ekranie, Twoje wiadomości oraz łączenie i rozłączanie.</string>
+    <string name="setting_app_haptics">Wibruj w aplikacji</string>
+    <string name="setting_app_haptics_desc">Inna wibracja dla każdego rodzaju zdarzenia, tych samych co dźwięki, z dźwiękami lub bez. Każdy rodzaj włączysz lub wyłączysz poniżej.</string>
+    <string name="setting_haptic_type">Rodzaj wibracji</string>
+    <string name="haptic_type_effects">Efekty haptyczne</string>
+    <string name="haptic_type_pulses">Impulsy</string>
+    <string name="haptic_type_on_off">Włącz i wyłącz</string>
+    <string name="setting_haptic_silent">Wibruj, gdy telefon jest wyciszony</string>
     <string name="setting_sound_messages">Nowe wiadomości</string>
     <string name="setting_sound_mentions">Wzmianki</string>
     <string name="setting_sound_private">Prywatne wiadomości</string>

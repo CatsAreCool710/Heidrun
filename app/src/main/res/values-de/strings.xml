@@ -171,6 +171,13 @@
     <string name="setting_vibrate_highlight">Vibration bei Highlight</string>
     <string name="setting_app_sounds">Töne in der App abspielen</string>
     <string name="setting_app_sounds_desc">Kurze Töne für das, worüber Benachrichtigungen schweigen, während Heydrun offen ist: Nachrichten in der angezeigten Unterhaltung, deine eigenen Nachrichten sowie Verbinden und Trennen.</string>
+    <string name="setting_app_haptics">In der App vibrieren</string>
+    <string name="setting_app_haptics_desc">Eine eigene Vibration für jede Art von Ereignis, dieselben wie bei den Tönen, mit oder ohne sie. Jede Art kannst du unten ein- oder ausschalten.</string>
+    <string name="setting_haptic_type">Vibrationsart</string>
+    <string name="haptic_type_effects">Haptische Effekte</string>
+    <string name="haptic_type_pulses">Impulse</string>
+    <string name="haptic_type_on_off">An und aus</string>
+    <string name="setting_haptic_silent">Vibrieren, wenn das Telefon lautlos ist</string>
     <string name="setting_sound_messages">Neue Nachrichten</string>
     <string name="setting_sound_mentions">Erwähnungen</string>
     <string name="setting_sound_private">Private Nachrichten</string>

@@ -171,6 +171,13 @@
     <string name="setting_vibrate_highlight">강조 시 진동</string>
     <string name="setting_app_sounds">앱에서 소리 재생</string>
     <string name="setting_app_sounds_desc">Heydrun이 열려 있을 때 알림이 울리지 않는 일에 짧은 소리를 냅니다: 화면의 대화 메시지, 내 메시지, 연결과 연결 끊김.</string>
+    <string name="setting_app_haptics">앱에서 진동</string>
+    <string name="setting_app_haptics_desc">이벤트 종류마다 다른 진동으로, 소리와 같은 이벤트에 소리와 함께 또는 따로 울립니다. 아래에서 종류별로 켜고 끕니다.</string>
+    <string name="setting_haptic_type">진동 유형</string>
+    <string name="haptic_type_effects">햅틱 효과</string>
+    <string name="haptic_type_pulses">펄스</string>
+    <string name="haptic_type_on_off">켜기와 끄기</string>
+    <string name="setting_haptic_silent">휴대폰이 무음일 때도 진동</string>
     <string name="setting_sound_messages">새 메시지</string>
     <string name="setting_sound_mentions">멘션</string>
     <string name="setting_sound_private">개인 메시지</string>

@@ -171,6 +171,13 @@
     <string name="setting_vibrate_highlight">高亮时振动</string>
     <string name="setting_app_sounds">在应用内播放声音</string>
     <string name="setting_app_sounds_desc">Heydrun 打开时，为通知不会提醒的事情播放简短的声音：屏幕上对话中的消息、你自己的消息，以及连接和断开。</string>
+    <string name="setting_app_haptics">在应用内振动</string>
+    <string name="setting_app_haptics_desc">每种事件有不同的振动，与声音的事件相同，可配合声音或单独使用。在下方逐项开关。</string>
+    <string name="setting_haptic_type">振动类型</string>
+    <string name="haptic_type_effects">触感效果</string>
+    <string name="haptic_type_pulses">脉冲</string>
+    <string name="haptic_type_on_off">开和关</string>
+    <string name="setting_haptic_silent">手机静音时也振动</string>
     <string name="setting_sound_messages">新消息</string>
     <string name="setting_sound_mentions">提及</string>
     <string name="setting_sound_private">私信</string>

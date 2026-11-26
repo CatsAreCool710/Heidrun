@@ -561,6 +561,8 @@ class IrcViewModel(
     @Volatile internal var lastUserCommandAtMs = 0L
     /** Reads lines aloud when the user chose text-to-speech over the screen reader. */
     internal val ttsSpeaker by lazy { TtsSpeaker(appContext) }
+    /** The app's vibrations, one for each kind of event. */
+    internal val appHaptics by lazy { AppHaptics(appContext) }
     /** The app's own sounds, for the volume they follow; made the first time one is wanted. */
     private var soundPlayer: Pair<AppSoundStream, AppSounds>? = null
 

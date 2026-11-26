@@ -171,6 +171,13 @@
     <string name="setting_vibrate_highlight">اهتزاز عند التمييز</string>
     <string name="setting_app_sounds">تشغيل الأصوات داخل التطبيق</string>
     <string name="setting_app_sounds_desc">أصوات قصيرة لما لا تُنبّه عنه الإشعارات أثناء فتح Heydrun: الرسائل في المحادثة الظاهرة، ورسائلك، والاتصال وقطعه.</string>
+    <string name="setting_app_haptics">الاهتزاز داخل التطبيق</string>
+    <string name="setting_app_haptics_desc">اهتزاز مختلف لكل نوع من الأحداث، للأحداث نفسها التي لها أصوات، مع الأصوات أو بدونها. شغّل كل نوع أو أوقفه أدناه.</string>
+    <string name="setting_haptic_type">نوع الاهتزاز</string>
+    <string name="haptic_type_effects">تأثيرات لمسية</string>
+    <string name="haptic_type_pulses">نبضات</string>
+    <string name="haptic_type_on_off">تشغيل وإيقاف</string>
+    <string name="setting_haptic_silent">الاهتزاز عندما يكون الهاتف صامتًا</string>
     <string name="setting_sound_messages">الرسائل الجديدة</string>
     <string name="setting_sound_mentions">الإشارات</string>
     <string name="setting_sound_private">الرسائل الخاصة</string>

@@ -394,6 +394,12 @@ class SettingsRepository(private val ctx: Context) {
                     m.keys().asSequence().mapNotNull { k -> m.optString(k).takeIf { it.isNotBlank() }?.let { k to it } }.toMap()
                 } ?: emptyMap(),
                 appSoundVolume = o.optDouble("appSoundVolume", 1.0).toFloat().coerceIn(0f, 1f),
+                appHapticsEnabled = o.optBoolean("appHapticsEnabled", false),
+                appHapticType = runCatching { com.boxlabs.hexdroid.HapticType.valueOf(o.optString("appHapticType", "EFFECTS")) }
+                    .getOrDefault(com.boxlabs.hexdroid.HapticType.EFFECTS),
+                appHapticStrength = runCatching { com.boxlabs.hexdroid.VibrateIntensity.valueOf(o.optString("appHapticStrength", "MEDIUM")) }
+                    .getOrDefault(com.boxlabs.hexdroid.VibrateIntensity.MEDIUM),
+                appHapticWhenSilent = o.optBoolean("appHapticWhenSilent", false),
                 appSoundStream = runCatching {
                     com.boxlabs.hexdroid.AppSoundStream.valueOf(o.optString("appSoundStream", "NOTIFICATION"))
                 }.getOrDefault(com.boxlabs.hexdroid.AppSoundStream.NOTIFICATION),
@@ -548,6 +554,10 @@ class SettingsRepository(private val ctx: Context) {
         o.put("appSoundCustom", JSONObject(s.appSoundCustom))
         o.put("appSoundVolume", s.appSoundVolume.toDouble())
         o.put("appSoundStream", s.appSoundStream.name)
+        o.put("appHapticsEnabled", s.appHapticsEnabled)
+        o.put("appHapticType", s.appHapticType.name)
+        o.put("appHapticStrength", s.appHapticStrength.name)
+        o.put("appHapticWhenSilent", s.appHapticWhenSilent)
 
         o.put("loggingEnabled", s.loggingEnabled)
         o.put("logServerBuffer", s.logServerBuffer)

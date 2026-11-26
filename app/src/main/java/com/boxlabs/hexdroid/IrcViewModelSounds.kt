@@ -24,17 +24,20 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 /**
- * Plays [sound] if the app's sounds and that sound are on, and the app is in the foreground:
- * in the background, notifications make their own sounds.
+ * Plays [sound], and its vibration, as far as the app's sounds and vibrations and that kind of
+ * event are on, while the app is in the foreground: in the background, notifications do it.
  */
 internal fun IrcViewModel.playAppSound(sound: AppSound) {
     val s = _state.value.settings
-    if (!s.appSoundsEnabled || !AppVisibility.isForeground) return
+    if ((!s.appSoundsEnabled && !s.appHapticsEnabled) || !AppVisibility.isForeground) return
     if (sound.toggle in s.appSoundsOff) return
     if (System.currentTimeMillis() < ownSoundQuietUntilMs && sound == AppSound.OWN_MESSAGE) return
-    val player = appSoundsFor(s.appSoundStream)
-    player.applyCustom(s.appSoundCustom)
-    player.play(sound, s.appSoundVolume)
+    if (s.appSoundsEnabled) {
+        val player = appSoundsFor(s.appSoundStream)
+        player.applyCustom(s.appSoundCustom)
+        player.play(sound, s.appSoundVolume)
+    }
+    if (s.appHapticsEnabled) appHaptics.play(sound, s.appHapticType, s.appHapticStrength, s.appHapticWhenSilent)
 }
 
 /** Plays [sound] as it's set now, for Settings' Play button, whatever the switches say. */
@@ -43,6 +46,8 @@ fun IrcViewModel.previewAppSound(sound: AppSound) {
     val player = appSoundsFor(s.appSoundStream)
     player.applyCustom(s.appSoundCustom)
     player.preview(sound, s.appSoundVolume)
+    // The preview includes the vibration, so it can be felt as well as heard.
+    if (s.appHapticsEnabled) appHaptics.play(sound, s.appHapticType, s.appHapticStrength, whenSilent = true)
 }
 
 /** Whether [bufferKey] is the conversation on screen, with the app in the foreground. */

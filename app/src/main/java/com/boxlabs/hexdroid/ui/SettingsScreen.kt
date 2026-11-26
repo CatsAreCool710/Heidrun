@@ -100,6 +100,7 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.stateDescription
 import com.boxlabs.hexdroid.AppSound
 import com.boxlabs.hexdroid.AppSoundStream
+import com.boxlabs.hexdroid.HapticType
 import com.boxlabs.hexdroid.SpeechEngine
 import kotlinx.coroutines.CancellationException
 import androidx.compose.runtime.LaunchedEffect
@@ -1897,7 +1898,36 @@ fun SettingsScreen(
                     Text(stringResource(R.string.setting_app_sounds_desc), style = MaterialTheme.typography.bodySmall)
                 }
             }
-            if (s.appSoundsEnabled) {
+            item(key = "app_haptics") {
+                Column(Modifier.fillMaxWidth()) {
+                    SettingToggle(stringResource(R.string.setting_app_haptics), s.appHapticsEnabled) {
+                        onUpdate { copy(appHapticsEnabled = !appHapticsEnabled) }
+                    }
+                    Text(stringResource(R.string.setting_app_haptics_desc), style = MaterialTheme.typography.bodySmall)
+                }
+            }
+            if (s.appHapticsEnabled) {
+                item(key = "app_haptic_type") {
+                    ChoicePicker(
+                        label = stringResource(R.string.setting_haptic_type),
+                        choices = listOf(
+                            HapticType.EFFECTS to stringResource(R.string.haptic_type_effects),
+                            HapticType.PULSES to stringResource(R.string.haptic_type_pulses),
+                            HapticType.ON_OFF to stringResource(R.string.haptic_type_on_off),
+                        ),
+                        current = s.appHapticType,
+                    ) { v -> onUpdate { copy(appHapticType = v) } }
+                }
+                item(key = "app_haptic_strength") {
+                    VibrateIntensityPicker(current = s.appHapticStrength) { picked -> onUpdate { copy(appHapticStrength = picked) } }
+                }
+                item(key = "app_haptic_silent") {
+                    SettingToggle(stringResource(R.string.setting_haptic_silent), s.appHapticWhenSilent) {
+                        onUpdate { copy(appHapticWhenSilent = !appHapticWhenSilent) }
+                    }
+                }
+            }
+            if (s.appSoundsEnabled || s.appHapticsEnabled) {
                 // A switch per kind of sound, each with Play and Change. Keys are the setting
                 // names, which are unique.
                 for (snd in AppSound.toggles) {

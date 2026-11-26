@@ -10,7 +10,7 @@ the rest, nick and topic changes 4 dB quieter as they come often:
     sh tools/sounds/render_heydrun_sounds.sh <folder>
     python tools/sounds/levels.py <folder> apply -14 -1 phone
 
-Typing and the About screen's bloom chime are in the same script; typing is levelled
+Typing is in the same script; it's levelled
 with nick and topic changes, 4 dB below the rest.
 
 To rebuild them, with SoX installed:
@@ -26,3 +26,9 @@ loudness as a phone speaker plays it (400 Hz high-pass), to -14 dB RMS with peak
 
 `python tools/sounds/levels.py app/src/main/res/raw phone` shows each sound's peak and
 phone-speaker loudness without changing anything.
+
+The About screen's bloom chime is soft bell tones in F major, made by `render_bloom.sh`
+and levelled 2 dB below the rest:
+
+    sh tools/sounds/render_bloom.sh <folder>
+    python tools/sounds/levels.py <folder> apply -16 -1 phone

@@ -13,4 +13,3 @@ r snd_dcc_offer      synth 0.16 sin 659 sin 880 delay 0 0.16 remix - lowpass 250
 r snd_nick           synth 0.08 tri 500:700 lowpass 2500 fade h 0 0.08 0.04 norm -3
 r snd_topic          synth 0.2 sin 350:525 sin 700:1050 remix 1v0.6,2v0.4 lowpass 2500 fade h 0 0.2 0.09 norm -3
 r snd_typing         synth 0.03 tri 1200 tri 1800 remix 1v0.7,2v0.3 lowpass 2500 fade h 0 0.03 0.02 pad 0 0.07 repeat 1 highpass 300 norm -3
-r snd_bloom          synth pl C4 pl E4 pl G4 pl B4 pl D5 pl G5 delay 0 0.14 0.28 0.42 0.56 0.8 remix - lowpass 2500 reverb 80 60 100 fade p 0.02 3 1.5 norm -3

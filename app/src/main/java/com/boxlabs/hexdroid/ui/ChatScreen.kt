@@ -1871,6 +1871,9 @@ fun ChatScreen(
         return true
     }
 
+    // How a message is read when focused, the same words read-aloud uses.
+    val messageSpeech: ((UiMessage) -> String)? = viewModel?.let { vm -> { m: UiMessage -> vm.spokenMessage(m) } }
+
     // The review cursor: read recent messages without leaving the message field, as the keys
     // and actions below do. It's a place in [messages], oldest first; -1 before the first use.
     var reviewPos by remember(selected) { mutableStateOf(-1) }
@@ -2772,9 +2775,18 @@ fun ChatScreen(
                 contentPadding = PaddingValues(top = 4.dp, bottom = 8.dp)
             ) {
                     itemsIndexed(items = displayItems, key = { _, item -> item.key }) { displayIdx, item ->
-                    CompositionLocalProvider(LocalListPosition provides ListPosition(displayItems.size - 1 - displayIdx, displayItems.size)) {
+                    CompositionLocalProvider(
+                        LocalListPosition provides ListPosition(displayItems.size - 1 - displayIdx, displayItems.size),
+                        LocalMessageSpeech provides messageSpeech,
+                    ) {
+                        // A day heading where the day changes from the message before (older).
+                        val itemTime = item.firstTimeMs()
+                        val olderTime = displayItems.getOrNull(displayIdx + 1)?.firstTimeMs()
+                        if (itemTime != null && (olderTime == null || !sameDay(itemTime, olderTime))) {
+                            DayHeader(itemTime)
+                        }
                         if (displayIdx == unreadDisplayIdx) {
-                            UnreadSeparator()
+                            UnreadSeparator(buf?.unread ?: 0)
                         }
 
                         when (item) {

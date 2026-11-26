@@ -208,6 +208,8 @@ internal fun SingleMessageItem(
     val channelLabels = channels.map { stringResource(R.string.chat_join_channel, it) }
     val findCurrentLabel = stringResource(R.string.chat_find_current)
     val listPosition = LocalListPosition.current
+    // The same words read-aloud uses, so swiping and listening agree (order, time, brackets).
+    val spokenText = LocalMessageSpeech.current?.invoke(m)
     // For readable mIRC colours. A theme change rebuilds the whole tree, so it needn't be a key.
     val chatBackground = MaterialTheme.colorScheme.background
 
@@ -441,6 +443,7 @@ internal fun SingleMessageItem(
                     // A held message is only dimmed on screen; say it is still sending.
                     // "37 of 400": where this message is in the backlog.
                     listPosition?.let { collectionItemInfo = CollectionItemInfo(it.row, 1, 0, 1) }
+                    if (spokenText != null && !copyRangeMode) contentDescription = spokenText
                     if (m.pending) stateDescription = sendingLabel
                     else if (isFindCurrent) stateDescription = findCurrentLabel
                     // After a jump lands here, move the screen reader's focus to this message
@@ -873,6 +876,9 @@ private const val COLLAPSE_LINES = 8
 
 /** A message's place in the chat list, counted from the oldest (0), and the list's size. */
 internal data class ListPosition(val row: Int, val count: Int)
+
+/** How a message is read when focused: the speech settings' wording, as read-aloud uses. */
+internal val LocalMessageSpeech = androidx.compose.runtime.compositionLocalOf<((UiMessage) -> String)?> { null }
 
 /** Set by the chat list around each item, so the message can say where it is. */
 internal val LocalListPosition = androidx.compose.runtime.compositionLocalOf<ListPosition?> { null }

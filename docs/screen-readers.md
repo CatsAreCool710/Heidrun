@@ -6,7 +6,9 @@ If something here doesn't work with your screen reader, please tell us in #heydr
 
 ## Messages
 
-Each message is one item. Your screen reader reads the time, the nick and the message together.
+Each message is one item, read the way Read messages aloud reads it: your read order, time and bracket settings apply when you swipe through messages too. Your screen reader can also say where you are, such as "37 of 400".
+
+The chat has headings: one for each day (Today, Yesterday, or the date) and one at the unread messages saying how many, so your screen reader's heading navigation moves a day at a time or straight to what's new.
 
 **Double-tap a message** to open Message actions. Depending on the message and the server, it offers:
 

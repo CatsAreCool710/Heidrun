@@ -1726,6 +1726,8 @@
          The toolbar labels are the initials of Bold/Italic/Underline/Reverse and the
          colour swatch, so they are translated, not fixed glyphs. -->
     <string name="chat_unread_divider">"  okunmamış  "</string>
+    <string name="chat_day_today">Bugün</string>
+    <string name="chat_day_yesterday">Dün</string>
     <string name="chat_fmt_bold">K</string>
     <string name="chat_fmt_italic">İ</string>
     <string name="chat_fmt_underline">A</string>

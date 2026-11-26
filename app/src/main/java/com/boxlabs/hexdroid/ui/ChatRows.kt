@@ -58,8 +58,10 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
@@ -276,10 +278,14 @@ internal fun LoadOlderHistoryRow(
  * Also integrated into the app.
  */
 @Composable
-internal fun UnreadSeparator() {
+internal fun UnreadSeparator(count: Int = 0) {
+    // A heading saying how many, so heading navigation jumps straight to the unread messages.
+    val spoken = if (count > 0) pluralStringResource(R.plurals.chat_unread_count, count, count)
+        else stringResource(R.string.chat_unread_divider).trim()
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .clearAndSetSemantics { heading(); contentDescription = spoken }
             .padding(vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -301,6 +307,33 @@ internal fun UnreadSeparator() {
             thickness = 1.dp
         )
     }
+}
+
+/**
+ * A heading for the day the messages below were sent: Today, Yesterday, or the date. Heading
+ * navigation then moves through the backlog a day at a time.
+ */
+@Composable
+internal fun DayHeader(timeMs: Long) {
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    val label = when {
+        android.text.format.DateUtils.isToday(timeMs) -> stringResource(R.string.chat_day_today)
+        android.text.format.DateUtils.isToday(timeMs + android.text.format.DateUtils.DAY_IN_MILLIS) -> stringResource(R.string.chat_day_yesterday)
+        else -> android.text.format.DateUtils.formatDateTime(
+            ctx, timeMs,
+            android.text.format.DateUtils.FORMAT_SHOW_WEEKDAY or android.text.format.DateUtils.FORMAT_SHOW_DATE,
+        )
+    }
+    Text(
+        text = label,
+        style = MaterialTheme.typography.labelMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 6.dp)
+            .semantics { heading() },
+    )
 }
 
 /** What an unread badge counts, in words, since only its colour marks mentions. */

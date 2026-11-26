@@ -1730,6 +1730,8 @@
          The toolbar labels are the initials of Bold/Italic/Underline/Reverse and the
          colour swatch, so they are translated, not fixed glyphs. -->
     <string name="chat_unread_divider">"  unread  "</string>
+    <string name="chat_day_today">Today</string>
+    <string name="chat_day_yesterday">Yesterday</string>
     <string name="chat_history_load_older">Load older messages</string>
     <string name="chat_history_loading">Loading older messages…</string>
     <string name="chat_history_loaded">Older messages loaded</string>

@@ -192,8 +192,22 @@ private sealed class RawItem {
     data class Art(val msgs: List<UiMessage>) : RawItem()  // chronological
 }
 
+/** Whether two times fall on the same local calendar day. */
+internal fun sameDay(a: Long, b: Long): Boolean {
+    val ca = java.util.Calendar.getInstance().apply { timeInMillis = a }
+    val cb = java.util.Calendar.getInstance().apply { timeInMillis = b }
+    return ca.get(java.util.Calendar.YEAR) == cb.get(java.util.Calendar.YEAR) &&
+        ca.get(java.util.Calendar.DAY_OF_YEAR) == cb.get(java.util.Calendar.DAY_OF_YEAR)
+}
+
 internal sealed class DisplayItem {
     abstract val key: Any
+
+    /** When this item's first message was sent, for day headings. */
+    fun firstTimeMs(): Long? = when (this) {
+        is Single -> msg.timeMs
+        is Art -> msgs.firstOrNull()?.timeMs
+    }
     data class Single(val msg: UiMessage) : DisplayItem() {
         // Type-tagged string keys can't collide across types: "S:<id>" for a single message,
         // "A:<firstId>:<size>" for an art block, whose key changes as the block grows or shrinks.

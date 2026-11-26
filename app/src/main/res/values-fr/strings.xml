@@ -1726,6 +1726,8 @@
          The toolbar labels are the initials of Bold/Italic/Underline/Reverse and the
          colour swatch, so they are translated, not fixed glyphs. -->
     <string name="chat_unread_divider">"  non lus  "</string>
+    <string name="chat_day_today">Aujourd\'hui</string>
+    <string name="chat_day_yesterday">Hier</string>
     <string name="chat_fmt_bold">G</string>
     <string name="chat_fmt_italic">I</string>
     <string name="chat_fmt_underline">S</string>

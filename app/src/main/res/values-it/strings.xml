@@ -1660,6 +1660,9 @@
     <string name="chat_font_preview">Ma la volpe, col suo balzo, ha raggiunto il quieto Fido</string>
     <string name="chat_bot_prefix">"[bot] "</string>
     <string name="chat_oper_prefix">"[oper] "</string>
+    <string name="chat_enc_agm_prefix">[cifrato]</string>
+    <string name="chat_enc_age_prefix">[cifrato, forward secrecy]</string>
+    <string name="chat_enc_fish_prefix">[cifratura debole]</string>
     <string name="chat_in_reply_to_from">In risposta a %1$s: %2$s</string>
     <string name="chat_in_reply_to">In risposta a: %1$s</string>
     <string name="chat_go_to_original">Vai all\'originale</string>

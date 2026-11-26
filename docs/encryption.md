@@ -2,7 +2,7 @@
 
 IRC servers can read everything you send. Heydrun can encrypt a channel or private conversation end to end, so only the people taking part can read it. The server still sees who is talking, when, and in which channel.
 
-Encryption is set up for each conversation separately. Open the conversation, then choose Secure Chat from the More actions menu. Once a conversation is encrypted, a lock button appears at the start of the message field, which opens the same screen.
+Encryption is set up for each conversation separately. Open the conversation, then choose Secure Chat from the More actions menu. Once a conversation is encrypted, a lock button appears at the start of the message field, which opens the same screen. Each encrypted message starts with [encrypted], [encrypted, forward secret] or [weak encryption], so you can hear how it was sent. Messages read aloud start with the same words.
 
 Heydrun supports three kinds of encryption. They are the same as HexDroid's, so they work between Heydrun and HexDroid users.
 

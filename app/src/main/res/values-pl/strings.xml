@@ -1660,6 +1660,9 @@
     <string name="chat_font_preview">Pchnąć w tę łódź jeża lub ośm skrzyń fig</string>
     <string name="chat_bot_prefix">"[bot] "</string>
     <string name="chat_oper_prefix">"[oper] "</string>
+    <string name="chat_enc_agm_prefix">[zaszyfrowane]</string>
+    <string name="chat_enc_age_prefix">[zaszyfrowane, utajnianie przekazywania]</string>
+    <string name="chat_enc_fish_prefix">[słabe szyfrowanie]</string>
     <string name="chat_in_reply_to_from">W odpowiedzi do %1$s: %2$s</string>
     <string name="chat_in_reply_to">W odpowiedzi na: %1$s</string>
     <string name="chat_go_to_original">Przejdź do oryginału</string>

@@ -1660,6 +1660,9 @@
     <string name="chat_font_preview">天地玄黄 宇宙洪荒 日月盈昃 辰宿列张</string>
     <string name="chat_bot_prefix">"[机器人] "</string>
     <string name="chat_oper_prefix">"[操作员] "</string>
+    <string name="chat_enc_agm_prefix">[已加密]</string>
+    <string name="chat_enc_age_prefix">[已加密，前向保密]</string>
+    <string name="chat_enc_fish_prefix">[弱加密]</string>
     <string name="chat_in_reply_to_from">回复 %1$s：%2$s</string>
     <string name="chat_in_reply_to">回复：%1$s</string>
     <string name="chat_go_to_original">转到原消息</string>

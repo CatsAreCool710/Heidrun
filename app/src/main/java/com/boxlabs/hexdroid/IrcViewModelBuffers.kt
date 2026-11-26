@@ -1328,7 +1328,9 @@ internal fun IrcViewModel.append(
         } else {
             ""
         }
-        announceForScreenReader(spokenLine(
+        // Encrypted lines say so first, as the badge on screen does.
+        val encPrefix = encryption?.let { appContext.getString(encryptionPrefixRes(it)) + " " } ?: ""
+        announceForScreenReader(encPrefix + spokenLine(
             from = from,
             text = stripIrcFormatting(text),
             isAction = isAction,

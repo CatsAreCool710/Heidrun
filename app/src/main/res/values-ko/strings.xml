@@ -1660,6 +1660,9 @@
     <string name="chat_font_preview">다람쥐 헌 쳇바퀴에 타고파</string>
     <string name="chat_bot_prefix">"[봇] "</string>
     <string name="chat_oper_prefix">"[운영자] "</string>
+    <string name="chat_enc_agm_prefix">[암호화됨]</string>
+    <string name="chat_enc_age_prefix">[암호화됨, 전방 보안]</string>
+    <string name="chat_enc_fish_prefix">[약한 암호화]</string>
     <string name="chat_in_reply_to_from">%1$s에게 답장: %2$s</string>
     <string name="chat_in_reply_to">답장 대상: %1$s</string>
     <string name="chat_go_to_original">원본으로 이동</string>

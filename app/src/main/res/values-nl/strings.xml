@@ -1660,6 +1660,9 @@
     <string name="chat_font_preview">Pa\'s wijze lynx bezag vroom het fikse aquaduct</string>
     <string name="chat_bot_prefix">"[bot] "</string>
     <string name="chat_oper_prefix">"[oper] "</string>
+    <string name="chat_enc_agm_prefix">[versleuteld]</string>
+    <string name="chat_enc_age_prefix">[versleuteld, forward secrecy]</string>
+    <string name="chat_enc_fish_prefix">[zwakke versleuteling]</string>
     <string name="chat_in_reply_to_from">Antwoord op %1$s: %2$s</string>
     <string name="chat_in_reply_to">Antwoord op: %1$s</string>
     <string name="chat_go_to_original">Naar origineel</string>

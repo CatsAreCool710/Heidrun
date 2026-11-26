@@ -1660,6 +1660,9 @@
     <string name="chat_font_preview">Portez ce vieux whisky au juge blond qui fume</string>
     <string name="chat_bot_prefix">"[bot] "</string>
     <string name="chat_oper_prefix">"[oper] "</string>
+    <string name="chat_enc_agm_prefix">[chiffré]</string>
+    <string name="chat_enc_age_prefix">[chiffré, confidentialité persistante]</string>
+    <string name="chat_enc_fish_prefix">[chiffrement faible]</string>
     <string name="chat_in_reply_to_from">En réponse à %1$s : %2$s</string>
     <string name="chat_in_reply_to">En réponse à : %1$s</string>
     <string name="chat_go_to_original">Aller à l\'original</string>

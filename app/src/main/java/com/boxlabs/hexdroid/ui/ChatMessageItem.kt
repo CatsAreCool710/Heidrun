@@ -105,6 +105,7 @@ import androidx.compose.ui.unit.em
 import com.boxlabs.hexdroid.NickStyle
 import com.boxlabs.hexdroid.R
 import com.boxlabs.hexdroid.UiMessage
+import com.boxlabs.hexdroid.encryptionPrefixRes
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
@@ -209,11 +210,11 @@ internal fun SingleMessageItem(
     //   AGE  -> filled Shield  (double ratchet, forward secret)  primary tint
     //   +OK  -> outlined Lock  (Blowfish/FiSH, legacy)           amber tint
     val encScheme = m.encryption
+    // The badge's alternate text is what the screen reader says for it, in words, telling
+    // the strong schemes from weak FiSH. Copying uses the plain message, not this.
     val encAlt = when (encScheme) {
-        com.boxlabs.hexdroid.crypto.E2eScheme.AGM      -> "\uD83D\uDD12"  // 🔒 fallback / copy text
-        com.boxlabs.hexdroid.crypto.E2eScheme.AGE      -> "\uD83D\uDEE1" // 🛡
-        com.boxlabs.hexdroid.crypto.E2eScheme.BLOWFISH -> "\uD83D\uDD12" // closed lock: the open one read as "unlocked"
-        null                                           -> ""
+        null -> ""
+        else -> stringResource(encryptionPrefixRes(encScheme))
     }
     val botInline: Map<String, InlineTextContent> = if (!m.fromBot) emptyMap() else mapOf(
         BOT_INLINE_ID to InlineTextContent(

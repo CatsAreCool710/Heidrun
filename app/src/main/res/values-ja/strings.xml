@@ -1660,6 +1660,9 @@
     <string name="chat_font_preview">いろはにほへと ちりぬるを 我が世誰ぞ 常ならむ</string>
     <string name="chat_bot_prefix">"[bot] "</string>
     <string name="chat_oper_prefix">"[オペレーター] "</string>
+    <string name="chat_enc_agm_prefix">[暗号化]</string>
+    <string name="chat_enc_age_prefix">[暗号化、前方秘匿]</string>
+    <string name="chat_enc_fish_prefix">[弱い暗号化]</string>
     <string name="chat_in_reply_to_from">%1$s への返信: %2$s</string>
     <string name="chat_in_reply_to">返信先: %1$s</string>
     <string name="chat_go_to_original">元のメッセージへ移動</string>

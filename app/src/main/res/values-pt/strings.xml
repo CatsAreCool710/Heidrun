@@ -1660,6 +1660,9 @@
     <string name="chat_font_preview">Um pequeno jabuti xereta viu dez cegonhas felizes</string>
     <string name="chat_bot_prefix">"[bot] "</string>
     <string name="chat_oper_prefix">"[oper] "</string>
+    <string name="chat_enc_agm_prefix">[criptografada]</string>
+    <string name="chat_enc_age_prefix">[criptografada, sigilo futuro]</string>
+    <string name="chat_enc_fish_prefix">[criptografia fraca]</string>
     <string name="chat_in_reply_to_from">Em resposta a %1$s: %2$s</string>
     <string name="chat_in_reply_to">Em resposta a: %1$s</string>
     <string name="chat_go_to_original">Ir para o original</string>

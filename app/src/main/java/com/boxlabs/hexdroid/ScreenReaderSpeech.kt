@@ -18,6 +18,13 @@
 
 package com.boxlabs.hexdroid
 
+/** The words for an encrypted message's badge, also spoken before it when read aloud. */
+internal fun encryptionPrefixRes(scheme: com.boxlabs.hexdroid.crypto.E2eScheme): Int = when (scheme) {
+    com.boxlabs.hexdroid.crypto.E2eScheme.AGM -> R.string.chat_enc_agm_prefix
+    com.boxlabs.hexdroid.crypto.E2eScheme.AGE -> R.string.chat_enc_age_prefix
+    com.boxlabs.hexdroid.crypto.E2eScheme.BLOWFISH -> R.string.chat_enc_fish_prefix
+}
+
 private val SPEECH_PLACEHOLDER = Regex("""\{(time|nick|message)\}""")
 
 /**

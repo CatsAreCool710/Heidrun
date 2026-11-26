@@ -1660,6 +1660,9 @@
     <string name="chat_font_preview">Съешь же ещё этих мягких французских булок да выпей чаю</string>
     <string name="chat_bot_prefix">"[бот] "</string>
     <string name="chat_oper_prefix">"[оператор] "</string>
+    <string name="chat_enc_agm_prefix">[зашифровано]</string>
+    <string name="chat_enc_age_prefix">[зашифровано, прямая секретность]</string>
+    <string name="chat_enc_fish_prefix">[слабое шифрование]</string>
     <string name="chat_in_reply_to_from">В ответ %1$s: %2$s</string>
     <string name="chat_in_reply_to">В ответ на: %1$s</string>
     <string name="chat_go_to_original">Перейти к оригиналу</string>

@@ -1660,6 +1660,9 @@
     <string name="chat_font_preview">نص حكيم له سر قاطع وذو شأن عظيم مكتوب على ثوب أخضر ومغلف بجلد أزرق</string>
     <string name="chat_bot_prefix">"[بوت] "</string>
     <string name="chat_oper_prefix">"[مشغّل] "</string>
+    <string name="chat_enc_agm_prefix">[مشفّرة]</string>
+    <string name="chat_enc_age_prefix">[مشفّرة، سرية أمامية]</string>
+    <string name="chat_enc_fish_prefix">[تشفير ضعيف]</string>
     <string name="chat_in_reply_to_from">ردًا على %1$s: %2$s</string>
     <string name="chat_in_reply_to">ردًا على: %1$s</string>
     <string name="chat_go_to_original">الانتقال إلى الأصل</string>

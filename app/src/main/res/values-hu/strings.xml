@@ -1660,6 +1660,9 @@
     <string name="chat_font_preview">Árvíztűrő tükörfúrógép jó nyugodt fixen</string>
     <string name="chat_bot_prefix">"[bot] "</string>
     <string name="chat_oper_prefix">"[oper] "</string>
+    <string name="chat_enc_agm_prefix">[titkosított]</string>
+    <string name="chat_enc_age_prefix">[titkosított, előre titkos]</string>
+    <string name="chat_enc_fish_prefix">[gyenge titkosítás]</string>
     <string name="chat_in_reply_to_from">Válasz neki: %1$s: %2$s</string>
     <string name="chat_in_reply_to">Válasz erre: %1$s</string>
     <string name="chat_go_to_original">Ugrás az eredetire</string>

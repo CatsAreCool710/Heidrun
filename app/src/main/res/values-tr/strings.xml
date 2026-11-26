@@ -1660,6 +1660,9 @@
     <string name="chat_font_preview">Pijamalı hasta yağız şoföre çabucak güvendi</string>
     <string name="chat_bot_prefix">"[bot] "</string>
     <string name="chat_oper_prefix">"[oper] "</string>
+    <string name="chat_enc_agm_prefix">[şifreli]</string>
+    <string name="chat_enc_age_prefix">[şifreli, ileri gizlilik]</string>
+    <string name="chat_enc_fish_prefix">[zayıf şifreleme]</string>
     <string name="chat_in_reply_to_from">%1$s yanıtı: %2$s</string>
     <string name="chat_in_reply_to">Yanıtlanan: %1$s</string>
     <string name="chat_go_to_original">Orijinale git</string>

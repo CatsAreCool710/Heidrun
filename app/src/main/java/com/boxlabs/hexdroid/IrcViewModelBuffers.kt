@@ -1340,7 +1340,7 @@ internal fun IrcViewModel.append(
             template = readSettings.speechTemplate,
             nickStyle = if (readSettings.speechStripBrackets) null else readSettings.nickStyle,
             timeStyle = if (readSettings.speechStripBrackets) null else readSettings.timestampStyle,
-        ))
+        ), bufferKey)
     }
     // Sounds for the conversation on screen, where notifications stay quiet.
     if (isActivelyVisible && !isHistory && !staleLive && from != null) {
@@ -1440,12 +1440,10 @@ private fun IrcViewModel.firstConnAlert(key: String): Boolean {
  * which in a busy channel loses lines. Does nothing while no accessibility service is on.
  */
 @Suppress("DEPRECATION") // TYPE_ANNOUNCEMENT and obtain(): deprecated, still read by TalkBack.
-private fun IrcViewModel.announceForScreenReader(text: String) {
+private fun IrcViewModel.announceForScreenReader(text: String, key: String? = null) {
     if (text.isBlank()) return
-    if (_state.value.settings.speechEngine == SpeechEngine.TEXT_TO_SPEECH) {
-        ttsSpeaker.speak(text)
-        return
-    }
+    // Text-to-speech, unless its engine can't be used right now: then the screen reader.
+    if (_state.value.settings.speechEngine == SpeechEngine.TEXT_TO_SPEECH && ttsSpeaker.speak(text, key)) return
     val manager = appContext.getSystemService(Context.ACCESSIBILITY_SERVICE) as? AccessibilityManager ?: return
     if (!manager.isEnabled) return
     val event = AccessibilityEvent.obtain(AccessibilityEvent.TYPE_ANNOUNCEMENT)

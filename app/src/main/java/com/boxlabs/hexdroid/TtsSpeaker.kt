@@ -21,37 +21,73 @@ package com.boxlabs.hexdroid
 import android.content.Context
 import android.media.AudioAttributes
 import android.speech.tts.TextToSpeech
+import android.speech.tts.UtteranceProgressListener
 import java.util.concurrent.atomic.AtomicInteger
 
 /**
  * Reads lines aloud with Android's text-to-speech engine, in order, at the accessibility
  * volume, for those who choose it over screen reader announcements. The engine starts on first
  * use; lines that come before it's ready wait for it.
+ *
+ * It never goes quiet for good: if the engine fails to start, [speak] says so by returning
+ * false, so the caller can use the screen reader instead, and the engine is tried again a
+ * minute later. A busy channel can't build an endless backlog: past [MAX_BACKLOG] lines
+ * waiting, the old ones are dropped, as they are when the conversation changes or the app
+ * goes to the background ([stop]).
  */
 internal class TtsSpeaker(private val context: Context) {
     private var tts: TextToSpeech? = null
     private var ready = false
+    private var failedAtMs = 0L
+    private var lastKey: String? = null
     private val waiting = ArrayList<String>()
     private val ids = AtomicInteger()
+    /** Lines handed to the engine and not yet finished. */
+    private val pending = AtomicInteger()
 
+    /**
+     * Speaks [text], from the conversation [key]. Returns false when the engine can't be used
+     * right now, so the caller can fall back to the screen reader.
+     */
     @Synchronized
-    fun speak(text: String) {
-        if (text.isBlank()) return
+    fun speak(text: String, key: String? = null): Boolean {
+        if (text.isBlank()) return true
+        if (failedAtMs != 0L && System.currentTimeMillis() - failedAtMs < RETRY_AFTER_MS) return false
+        // A new conversation starts afresh rather than after the old one's backlog.
+        val flush = key != null && lastKey != null && key != lastKey
+        lastKey = key ?: lastKey
         if (ready) {
-            say(text)
-            return
+            say(text, flush || pending.get() >= MAX_BACKLOG)
+            return true
         }
-        if (waiting.size < 20) waiting.add(text)
+        if (flush) waiting.clear()
+        if (waiting.size >= MAX_BACKLOG) waiting.removeAt(0)
+        waiting.add(text)
         if (tts == null) {
+            failedAtMs = 0L
             tts = TextToSpeech(context.applicationContext) { status -> onInit(status) }
         }
+        return true
+    }
+
+    /** Stops speaking and drops anything waiting. */
+    @Synchronized
+    fun stop() {
+        waiting.clear()
+        pending.set(0)
+        runCatching { tts?.stop() }
     }
 
     @Synchronized
     private fun onInit(status: Int) {
         val engine = tts ?: return
         if (status != TextToSpeech.SUCCESS) {
+            // Give up on this engine for now; speak() returns false until it's time to retry.
+            runCatching { engine.shutdown() }
+            tts = null
+            ready = false
             waiting.clear()
+            failedAtMs = System.currentTimeMillis()
             return
         }
         engine.setAudioAttributes(
@@ -60,13 +96,24 @@ internal class TtsSpeaker(private val context: Context) {
                 .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
                 .build()
         )
+        engine.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
+            override fun onStart(utteranceId: String?) {}
+            override fun onDone(utteranceId: String?) { pending.updateAndGet { (it - 1).coerceAtLeast(0) } }
+            @Deprecated("Deprecated in Java")
+            override fun onError(utteranceId: String?) { pending.updateAndGet { (it - 1).coerceAtLeast(0) } }
+        })
         ready = true
-        waiting.forEach { say(it) }
+        waiting.forEach { say(it, false) }
         waiting.clear()
     }
 
-    private fun say(text: String) {
-        tts?.speak(text, TextToSpeech.QUEUE_ADD, null, "line" + ids.incrementAndGet())
+    private fun say(text: String, flush: Boolean) {
+        val engine = tts ?: return
+        if (flush) pending.set(0)
+        val mode = if (flush) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD
+        if (engine.speak(text, mode, null, "line" + ids.incrementAndGet()) == TextToSpeech.SUCCESS) {
+            pending.incrementAndGet()
+        }
     }
 
     @Synchronized
@@ -75,5 +122,12 @@ internal class TtsSpeaker(private val context: Context) {
         tts = null
         ready = false
         waiting.clear()
+    }
+
+    private companion object {
+        /** Lines that may wait to be spoken before older ones are dropped. */
+        const val MAX_BACKLOG = 5
+        /** How long after the engine failed to start before trying it again. */
+        const val RETRY_AFTER_MS = 60_000L
     }
 }

@@ -3758,6 +3758,11 @@ fun startAddNetwork() {
         return out.toString()
     }
 
+    /** Stops text-to-speech and drops what's waiting, as when the app goes to the background. */
+    fun stopSpeaking() {
+        ttsSpeaker.stop()
+    }
+
     override fun onCleared() {
         super.onCleared()
         ttsSpeaker.shutdown()

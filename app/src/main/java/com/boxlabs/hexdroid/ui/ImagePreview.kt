@@ -45,6 +45,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -62,6 +63,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import kotlinx.coroutines.Dispatchers
@@ -487,10 +490,11 @@ private fun TwitterVideoPlayer(videoUrl: String, onClose: () -> Unit) {
  * On API 26/27 falls back to [android.graphics.drawable.AnimationDrawable] via [android.graphics.Movie].
  */
 @Composable
-private fun AnimatedGif(bytes: ByteArray, modifier: Modifier = Modifier) {
+private fun AnimatedGif(bytes: ByteArray, modifier: Modifier = Modifier, description: String? = null) {
     AndroidView(
         factory = { ctx ->
             android.widget.ImageView(ctx).apply {
+                contentDescription = description
                 scaleType = android.widget.ImageView.ScaleType.CENTER_CROP
                 if (android.os.Build.VERSION.SDK_INT >= 28) {
                     val source = android.graphics.ImageDecoder.createSource(
@@ -663,7 +667,8 @@ fun InlinePreview(
                     .background(MaterialTheme.colorScheme.surfaceVariant),
                 contentAlignment = Alignment.Center,
             ) {
-                CircularProgressIndicator(modifier = Modifier.size(28.dp), strokeWidth = 2.dp)
+                val loadingLabel = stringResource(R.string.img_loading)
+                CircularProgressIndicator(modifier = Modifier.size(28.dp).semantics { contentDescription = loadingLabel }, strokeWidth = 2.dp)
             }
         }
 
@@ -708,6 +713,7 @@ fun InlinePreview(
                             AnimatedGif(
                                 bytes = s.rawBytes,
                                 modifier = Modifier.fillMaxWidth().heightIn(max = 240.dp),
+                                description = stringResource(R.string.img_animated),
                             )
                         } else if (s.bitmap != null && !s.bitmap.isRecycled && s.bitmap.width > 0 && s.bitmap.height > 0) {
                             // A recycled or zero-sized bitmap throws when drawn, so draw nothing in
@@ -743,6 +749,7 @@ fun InlinePreview(
                             modifier = Modifier
                                 .align(Alignment.TopEnd)
                                 .padding(4.dp)
+                                .minimumInteractiveComponentSize()
                                 .size(28.dp)
                                 .focusHighlight(RoundedCornerShape(14.dp))
                                 .background(Color.Black.copy(alpha = 0.55f), RoundedCornerShape(14.dp)),

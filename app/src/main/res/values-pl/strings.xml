@@ -543,6 +543,10 @@
     <string name="menu_float">Pływające okno</string>
     <string name="float_needs_permission">Zezwól Heydrun na wyświetlanie nad innymi aplikacjami, aby używać pływającego okna</string>
     <string name="float_resize">Zmień rozmiar okna</string>
+    <string name="float_move_up">Przesuń w górę</string>
+    <string name="float_move_down">Przesuń w dół</string>
+    <string name="float_move_left">Przesuń w lewo</string>
+    <string name="float_move_right">Przesuń w prawo</string>
 
     <!-- ChatScreen tail -->
     <string name="chat_cd_launch_scripts">Uruchom skrypty</string>
@@ -1020,6 +1024,7 @@
     <string name="enc_turn_off_age">Wyłącz +AGE</string>
     <string name="enc_age_enable_desc">Włącz tutaj szyfrowanie oparte na tożsamości (Ed25519) z utajnianiem z wyprzedzeniem (X25519/X3DH). Klucze są wymieniane automatycznie, gdy obie strony ogłoszą +AGE.</string>
     <string name="enc_turn_on_age">Włącz +AGE</string>
+    <string name="enc_age_unavailable">+AGE nie jest dostępne na tym urządzeniu.</string>
     <string name="enc_reveal_key">Pokaż klucz do udostępnienia</string>
     <string name="enc_key_bytes">Klucz (32 bajty, base64)</string>
     <string name="enc_key_leak_warn">Każdy, kto ma ten ciąg, może odszyfrować wiadomości dla tego odbiorcy.</string>
@@ -1042,6 +1047,8 @@
     <string name="img_open_tweet_video">Otwórz film z tweeta</string>
     <string name="img_dismiss_preview">Zamknij podgląd</string>
     <string name="img_failed_load">Nie udało się wczytać podglądu</string>
+    <string name="img_loading">Wczytywanie podglądu</string>
+    <string name="img_animated">Animowany obraz</string>
     <string name="img_too_large">Podgląd za duży (maks. 5 MB)</string>
     <string name="img_no_media">Ten tweet nie zawiera multimediów</string>
     <string name="img_wifi_only">Tylko Wi-Fi – połącz się z Wi-Fi</string>

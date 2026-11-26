@@ -543,6 +543,10 @@
     <string name="menu_float">Schwebendes Fenster</string>
     <string name="float_needs_permission">Erlaube Heydrun, über anderen Apps angezeigt zu werden, um das schwebende Fenster zu nutzen</string>
     <string name="float_resize">Fenstergröße ändern</string>
+    <string name="float_move_up">Nach oben verschieben</string>
+    <string name="float_move_down">Nach unten verschieben</string>
+    <string name="float_move_left">Nach links verschieben</string>
+    <string name="float_move_right">Nach rechts verschieben</string>
 
     <!-- ChatScreen tail -->
     <string name="chat_cd_launch_scripts">Skripte starten</string>
@@ -1020,6 +1024,7 @@
     <string name="enc_turn_off_age">+AGE ausschalten</string>
     <string name="enc_age_enable_desc">Schalte hier identitätsbasierte (Ed25519), forward-secret (X25519/X3DH) Verschlüsselung ein. Schlüssel werden automatisch getauscht, sobald beide Seiten +AGE ankündigen.</string>
     <string name="enc_turn_on_age">+AGE einschalten</string>
+    <string name="enc_age_unavailable">+AGE ist auf diesem Gerät nicht verfügbar.</string>
     <string name="enc_reveal_key">Schlüssel zum Teilen anzeigen</string>
     <string name="enc_key_bytes">Schlüssel (32 Byte, Base64)</string>
     <string name="enc_key_leak_warn">Wer diese Zeichenkette hat, kann Nachrichten für dieses Ziel entschlüsseln.</string>
@@ -1042,6 +1047,8 @@
     <string name="img_open_tweet_video">Tweet-Video öffnen</string>
     <string name="img_dismiss_preview">Vorschau schließen</string>
     <string name="img_failed_load">Vorschau konnte nicht geladen werden</string>
+    <string name="img_loading">Vorschau wird geladen</string>
+    <string name="img_animated">Animiertes Bild</string>
     <string name="img_too_large">Vorschau zu groß (max. 5 MB)</string>
     <string name="img_no_media">Keine Medien in diesem Tweet</string>
     <string name="img_wifi_only">Nur WLAN – mit WLAN verbinden</string>

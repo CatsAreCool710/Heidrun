@@ -66,6 +66,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -159,12 +160,26 @@ private fun FloatingHeader(
     onOpenApp: () -> Unit,
     onClose: () -> Unit,
 ) {
+    // Screen readers can't drag the bar, so it offers moves a step each way as actions.
+    val stepPx = with(LocalDensity.current) { 48.dp.toPx() }
+    val moveUp = stringResource(R.string.float_move_up)
+    val moveDown = stringResource(R.string.float_move_down)
+    val moveLeft = stringResource(R.string.float_move_left)
+    val moveRight = stringResource(R.string.float_move_right)
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = 28.dp)
             .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.7f))
+            .semantics {
+                customActions = listOf(
+                    CustomAccessibilityAction(moveUp) { onDrag(0f, -stepPx); true },
+                    CustomAccessibilityAction(moveDown) { onDrag(0f, stepPx); true },
+                    CustomAccessibilityAction(moveLeft) { onDrag(-stepPx, 0f); true },
+                    CustomAccessibilityAction(moveRight) { onDrag(stepPx, 0f); true },
+                )
+            }
             .pointerInput(Unit) {
                 detectDragGestures { change, drag ->
                     change.consume()
@@ -183,7 +198,7 @@ private fun FloatingHeader(
         )
         // Each button fills the bar's height, a larger target than the icon, and is named.
         Box(
-            modifier = Modifier.size(28.dp).clickable(role = Role.Button, onClick = onOpenApp),
+            modifier = Modifier.size(28.dp).focusHighlight().clickable(role = Role.Button, onClick = onOpenApp),
             contentAlignment = Alignment.Center,
         ) {
             Icon(
@@ -193,7 +208,7 @@ private fun FloatingHeader(
             )
         }
         Box(
-            modifier = Modifier.size(28.dp).clickable(role = Role.Button, onClick = onClose),
+            modifier = Modifier.size(28.dp).focusHighlight().clickable(role = Role.Button, onClick = onClose),
             contentAlignment = Alignment.Center,
         ) {
             Icon(

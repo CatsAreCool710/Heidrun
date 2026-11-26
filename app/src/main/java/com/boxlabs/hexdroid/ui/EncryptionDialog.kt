@@ -312,10 +312,12 @@ fun EncryptionDialog(
                 }
                 if (pendingRegen) {
                     HorizontalDivider()
+                    val regenText = stringResource(R.string.enc_regen_confirm)
                     Text(
-                        stringResource(R.string.enc_regen_confirm),
+                        regenText,
                          style = MaterialTheme.typography.bodySmall,
                          color = MaterialTheme.colorScheme.error,
+                         modifier = Modifier.announcedError(regenText),
                     )
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                         OutlinedButton(onClick = { pendingRegen = false }, modifier = Modifier.weight(1f).focusHighlight(RoundedCornerShape(50))) { Text(stringResource(R.string.cancel)) }
@@ -332,10 +334,12 @@ fun EncryptionDialog(
                 }
                 if (pendingClear) {
                     HorizontalDivider()
+                    val clearText = stringResource(R.string.enc_clear_confirm, targetKind(target))
                     Text(
-                        stringResource(R.string.enc_clear_confirm, targetKind(target)),
+                        clearText,
                          style = MaterialTheme.typography.bodySmall,
                          color = MaterialTheme.colorScheme.error,
+                         modifier = Modifier.announcedError(clearText),
                     )
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                         OutlinedButton(onClick = { pendingClear = false }, modifier = Modifier.weight(1f).focusHighlight(RoundedCornerShape(50))) { Text(stringResource(R.string.cancel)) }
@@ -382,7 +386,7 @@ private fun AgeControls(
 ) {
     if (!info.available) {
         Text(
-            "+AGE isn't available on this device.",
+            stringResource(R.string.enc_age_unavailable),
              style = MaterialTheme.typography.bodyMedium,
              color = MaterialTheme.colorScheme.error,
         )

@@ -543,6 +543,10 @@
     <string name="menu_float">Yüzen pencere</string>
     <string name="float_needs_permission">Yüzen pencereyi kullanmak için Heydrun\'in diğer uygulamaların üzerinde görüntülenmesine izin verin</string>
     <string name="float_resize">Pencereyi yeniden boyutlandır</string>
+    <string name="float_move_up">Yukarı taşı</string>
+    <string name="float_move_down">Aşağı taşı</string>
+    <string name="float_move_left">Sola taşı</string>
+    <string name="float_move_right">Sağa taşı</string>
 
     <!-- ChatScreen tail -->
     <string name="chat_cd_launch_scripts">Betikleri çalıştır</string>
@@ -1020,6 +1024,7 @@
     <string name="enc_turn_off_age">+AGE kapat</string>
     <string name="enc_age_enable_desc">Burada kimlik tabanlı (Ed25519), ileri gizlilikli (X25519/X3DH) şifrelemeyi açın. İki taraf da +AGE duyurduğunda anahtarlar otomatik olarak değişilir.</string>
     <string name="enc_turn_on_age">+AGE aç</string>
+    <string name="enc_age_unavailable">+AGE bu cihazda kullanılamıyor.</string>
     <string name="enc_reveal_key">Paylaşmak için anahtarı göster</string>
     <string name="enc_key_bytes">Anahtar (32 bayt, base64)</string>
     <string name="enc_key_leak_warn">Bu dizeye sahip olan herkes bu hedefe ait mesajların şifresini çözebilir.</string>
@@ -1042,6 +1047,8 @@
     <string name="img_open_tweet_video">Tweet videosunu aç</string>
     <string name="img_dismiss_preview">Önizlemeyi kapat</string>
     <string name="img_failed_load">Önizleme yüklenemedi</string>
+    <string name="img_loading">Önizleme yükleniyor</string>
+    <string name="img_animated">Hareketli resim</string>
     <string name="img_too_large">Önizleme çok büyük (en fazla 5 MB)</string>
     <string name="img_no_media">Bu tweette medya yok</string>
     <string name="img_wifi_only">Yalnızca Wi-Fi – Wi-Fi ağına bağlanın</string>

@@ -543,6 +543,10 @@
     <string name="menu_float">Finestra mobile</string>
     <string name="float_needs_permission">Consenti a Heydrun di apparire sopra le altre app per usare la finestra mobile</string>
     <string name="float_resize">Ridimensiona finestra</string>
+    <string name="float_move_up">Sposta su</string>
+    <string name="float_move_down">Sposta giù</string>
+    <string name="float_move_left">Sposta a sinistra</string>
+    <string name="float_move_right">Sposta a destra</string>
 
     <!-- ChatScreen tail -->
     <string name="chat_cd_launch_scripts">Avvia gli script</string>
@@ -1020,6 +1024,7 @@
     <string name="enc_turn_off_age">Disattiva +AGE</string>
     <string name="enc_age_enable_desc">Attiva qui la cifratura basata sull\'identità (Ed25519) con forward secrecy (X25519/X3DH). Le chiavi vengono scambiate automaticamente quando entrambe le parti annunciano +AGE.</string>
     <string name="enc_turn_on_age">Attiva +AGE</string>
+    <string name="enc_age_unavailable">+AGE non è disponibile su questo dispositivo.</string>
     <string name="enc_reveal_key">Mostra la chiave da condividere</string>
     <string name="enc_key_bytes">Chiave (32 byte, base64)</string>
     <string name="enc_key_leak_warn">Chiunque abbia questa stringa può decifrare i messaggi per questa destinazione.</string>
@@ -1042,6 +1047,8 @@
     <string name="img_open_tweet_video">Apri il video del tweet</string>
     <string name="img_dismiss_preview">Chiudi l\'anteprima</string>
     <string name="img_failed_load">Impossibile caricare l\'anteprima</string>
+    <string name="img_loading">Caricamento anteprima</string>
+    <string name="img_animated">Immagine animata</string>
     <string name="img_too_large">Anteprima troppo grande (max 5 MB)</string>
     <string name="img_no_media">Nessun contenuto multimediale in questo tweet</string>
     <string name="img_wifi_only">Solo Wi-Fi – connettiti al Wi-Fi</string>

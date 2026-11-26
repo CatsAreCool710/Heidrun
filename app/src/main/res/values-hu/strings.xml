@@ -543,6 +543,10 @@
     <string name="menu_float">Lebegő ablak</string>
     <string name="float_needs_permission">Engedélyezd, hogy a Heydrun más alkalmazások fölött jelenjen meg, a lebegő ablak használatához</string>
     <string name="float_resize">Ablak átméretezése</string>
+    <string name="float_move_up">Mozgatás fel</string>
+    <string name="float_move_down">Mozgatás le</string>
+    <string name="float_move_left">Mozgatás balra</string>
+    <string name="float_move_right">Mozgatás jobbra</string>
 
     <!-- ChatScreen tail -->
     <string name="chat_cd_launch_scripts">Szkriptek indítása</string>
@@ -1020,6 +1024,7 @@
     <string name="enc_turn_off_age">+AGE kikapcsolása</string>
     <string name="enc_age_enable_desc">Kapcsold be itt az identitásalapú (Ed25519), előretitkosított (X25519/X3DH) titkosítást. A kulcsok automatikusan cserélődnek, amint mindkét fél meghirdeti a +AGE-t.</string>
     <string name="enc_turn_on_age">+AGE bekapcsolása</string>
+    <string name="enc_age_unavailable">A +AGE nem érhető el ezen az eszközön.</string>
     <string name="enc_reveal_key">Kulcs megjelenítése megosztáshoz</string>
     <string name="enc_key_bytes">Kulcs (32 bájt, base64)</string>
     <string name="enc_key_leak_warn">Aki ismeri ezt a karakterláncot, vissza tudja fejteni az ehhez a címzetthez tartozó üzeneteket.</string>
@@ -1042,6 +1047,8 @@
     <string name="img_open_tweet_video">Tweet videójának megnyitása</string>
     <string name="img_dismiss_preview">Előnézet elvetése</string>
     <string name="img_failed_load">Nem sikerült betölteni az előnézetet</string>
+    <string name="img_loading">Előnézet betöltése</string>
+    <string name="img_animated">Animált kép</string>
     <string name="img_too_large">Az előnézet túl nagy (legfeljebb 5 MB)</string>
     <string name="img_no_media">Ebben a tweetben nincs médiatartalom</string>
     <string name="img_wifi_only">Csak Wi-Fi – csatlakozz Wi-Fi hálózathoz</string>

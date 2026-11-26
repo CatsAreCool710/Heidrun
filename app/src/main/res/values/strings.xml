@@ -545,6 +545,10 @@
     <string name="menu_float">Float</string>
     <string name="float_needs_permission">Allow Heydrun to display over other apps to use the floating window</string>
     <string name="float_resize">Resize window</string>
+    <string name="float_move_up">Move up</string>
+    <string name="float_move_down">Move down</string>
+    <string name="float_move_left">Move left</string>
+    <string name="float_move_right">Move right</string>
 
     <!-- ChatScreen tail -->
     <string name="chat_cd_launch_scripts">Launch scripts</string>
@@ -1021,6 +1025,7 @@
     <string name="enc_turn_off_age">Turn off +AGE</string>
     <string name="enc_age_enable_desc">Turn on identity-based (Ed25519) forward-secret (X25519/X3DH) encryption here. Keys are exchanged automatically once both sides advertise +AGE.</string>
     <string name="enc_turn_on_age">Turn on +AGE</string>
+    <string name="enc_age_unavailable">+AGE isn\'t available on this device.</string>
     <string name="enc_reveal_key">Reveal key to share</string>
     <string name="enc_key_bytes">Key (32 bytes, base64)</string>
     <string name="enc_key_leak_warn">Anyone with this string can decrypt messages for this target.</string>
@@ -1043,6 +1048,8 @@
     <string name="img_open_tweet_video">Open tweet video</string>
     <string name="img_dismiss_preview">Dismiss preview</string>
     <string name="img_failed_load">Failed to load preview</string>
+    <string name="img_loading">Loading preview</string>
+    <string name="img_animated">Animated image</string>
     <string name="img_too_large">Preview too large (max 5 MB)</string>
     <string name="img_no_media">No media in this tweet</string>
     <string name="img_wifi_only">Wi-Fi only – connect to Wi-Fi</string>

@@ -41,6 +41,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.error
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
@@ -78,6 +80,7 @@ fun ExportBackupDialog(onExport: (passphrase: String?) -> Unit, onDismiss: () ->
                     )
                 }
                 if (include) {
+                    val shortText = stringResource(R.string.backup_passphrase_short, BackupCrypto.MIN_PASSPHRASE_LENGTH)
                     OutlinedTextField(
                         value = pass,
                         onValueChange = { pass = it },
@@ -87,7 +90,9 @@ fun ExportBackupDialog(onExport: (passphrase: String?) -> Unit, onDismiss: () ->
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                         isError = pass.isNotEmpty() && tooShort,
                         supportingText = { Text(stringResource(R.string.backup_passphrase_short, BackupCrypto.MIN_PASSPHRASE_LENGTH)) },
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().semantics {
+                            if (pass.isNotEmpty() && tooShort) error(shortText)
+                        },
                     )
                     OutlinedTextField(
                         value = repeat,

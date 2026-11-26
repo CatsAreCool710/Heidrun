@@ -543,6 +543,10 @@
     <string name="menu_float">悬浮窗</string>
     <string name="float_needs_permission">允许 Heydrun 显示在其他应用上层，以使用悬浮窗</string>
     <string name="float_resize">调整窗口大小</string>
+    <string name="float_move_up">上移</string>
+    <string name="float_move_down">下移</string>
+    <string name="float_move_left">左移</string>
+    <string name="float_move_right">右移</string>
 
     <!-- ChatScreen tail -->
     <string name="chat_cd_launch_scripts">运行脚本</string>
@@ -1020,6 +1024,7 @@
     <string name="enc_turn_off_age">关闭 +AGE</string>
     <string name="enc_age_enable_desc">在此启用基于身份（Ed25519）且具备前向保密（X25519/X3DH）的加密。双方都公布 +AGE 后，密钥会自动交换。</string>
     <string name="enc_turn_on_age">开启 +AGE</string>
+    <string name="enc_age_unavailable">此设备不支持 +AGE。</string>
     <string name="enc_reveal_key">显示密钥以便分享</string>
     <string name="enc_key_bytes">密钥（32 字节，base64）</string>
     <string name="enc_key_leak_warn">任何拿到此字符串的人都能解密发往该对象的消息。</string>
@@ -1042,6 +1047,8 @@
     <string name="img_open_tweet_video">打开推文视频</string>
     <string name="img_dismiss_preview">关闭预览</string>
     <string name="img_failed_load">预览加载失败</string>
+    <string name="img_loading">正在加载预览</string>
+    <string name="img_animated">动态图片</string>
     <string name="img_too_large">预览过大（最大 5 MB）</string>
     <string name="img_no_media">此推文没有媒体内容</string>
     <string name="img_wifi_only">仅限 Wi-Fi – 请连接 Wi-Fi</string>

@@ -543,6 +543,10 @@
     <string name="menu_float">플로팅 창</string>
     <string name="float_needs_permission">플로팅 창을 사용하려면 Heydrun가 다른 앱 위에 표시되도록 허용하세요</string>
     <string name="float_resize">창 크기 조절</string>
+    <string name="float_move_up">위로 이동</string>
+    <string name="float_move_down">아래로 이동</string>
+    <string name="float_move_left">왼쪽으로 이동</string>
+    <string name="float_move_right">오른쪽으로 이동</string>
 
     <!-- ChatScreen tail -->
     <string name="chat_cd_launch_scripts">스크립트 실행</string>
@@ -1020,6 +1024,7 @@
     <string name="enc_turn_off_age">+AGE 끄기</string>
     <string name="enc_age_enable_desc">여기서 신원 기반(Ed25519), 순방향 비밀성(X25519/X3DH) 암호화를 켭니다. 양쪽이 +AGE를 알리면 키가 자동으로 교환됩니다.</string>
     <string name="enc_turn_on_age">+AGE 켜기</string>
+    <string name="enc_age_unavailable">이 기기에서는 +AGE를 사용할 수 없습니다.</string>
     <string name="enc_reveal_key">공유할 키 표시</string>
     <string name="enc_key_bytes">키 (32바이트, base64)</string>
     <string name="enc_key_leak_warn">이 문자열을 가진 사람은 누구나 이 대상의 메시지를 복호화할 수 있습니다.</string>
@@ -1042,6 +1047,8 @@
     <string name="img_open_tweet_video">트윗 동영상 열기</string>
     <string name="img_dismiss_preview">미리보기 닫기</string>
     <string name="img_failed_load">미리보기를 불러오지 못했습니다</string>
+    <string name="img_loading">미리보기 불러오는 중</string>
+    <string name="img_animated">움직이는 이미지</string>
     <string name="img_too_large">미리보기가 너무 큽니다 (최대 5MB)</string>
     <string name="img_no_media">이 트윗에는 미디어가 없습니다</string>
     <string name="img_wifi_only">Wi-Fi 전용 – Wi-Fi에 연결하세요</string>

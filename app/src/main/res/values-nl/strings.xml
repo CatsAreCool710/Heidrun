@@ -543,6 +543,10 @@
     <string name="menu_float">Zwevend venster</string>
     <string name="float_needs_permission">Sta Heydrun toe om over andere apps heen te tonen om het zwevende venster te gebruiken</string>
     <string name="float_resize">Venstergrootte wijzigen</string>
+    <string name="float_move_up">Omhoog verplaatsen</string>
+    <string name="float_move_down">Omlaag verplaatsen</string>
+    <string name="float_move_left">Naar links verplaatsen</string>
+    <string name="float_move_right">Naar rechts verplaatsen</string>
 
     <!-- ChatScreen tail -->
     <string name="chat_cd_launch_scripts">Scripts starten</string>
@@ -1020,6 +1024,7 @@
     <string name="enc_turn_off_age">+AGE uitschakelen</string>
     <string name="enc_age_enable_desc">Schakel hier identiteitsgebaseerde (Ed25519), forward-secret (X25519/X3DH) versleuteling in. Sleutels worden automatisch uitgewisseld zodra beide kanten +AGE aankondigen.</string>
     <string name="enc_turn_on_age">+AGE inschakelen</string>
+    <string name="enc_age_unavailable">+AGE is niet beschikbaar op dit apparaat.</string>
     <string name="enc_reveal_key">Sleutel tonen om te delen</string>
     <string name="enc_key_bytes">Sleutel (32 bytes, base64)</string>
     <string name="enc_key_leak_warn">Iedereen met deze tekenreeks kan berichten voor dit doel ontsleutelen.</string>
@@ -1042,6 +1047,8 @@
     <string name="img_open_tweet_video">Tweetvideo openen</string>
     <string name="img_dismiss_preview">Voorbeeld sluiten</string>
     <string name="img_failed_load">Kon het voorbeeld niet laden</string>
+    <string name="img_loading">Voorbeeld laden</string>
+    <string name="img_animated">Geanimeerde afbeelding</string>
     <string name="img_too_large">Voorbeeld te groot (max. 5 MB)</string>
     <string name="img_no_media">Geen media in deze tweet</string>
     <string name="img_wifi_only">Alleen wifi – maak verbinding met wifi</string>

@@ -543,6 +543,10 @@
     <string name="menu_float">フローティングウィンドウ</string>
     <string name="float_needs_permission">フローティングウィンドウを使うには、Heydrun に他のアプリの上に重ねて表示する権限を許可してください</string>
     <string name="float_resize">ウィンドウのサイズを変更</string>
+    <string name="float_move_up">上へ移動</string>
+    <string name="float_move_down">下へ移動</string>
+    <string name="float_move_left">左へ移動</string>
+    <string name="float_move_right">右へ移動</string>
 
     <!-- ChatScreen tail -->
     <string name="chat_cd_launch_scripts">スクリプトを実行</string>
@@ -1020,6 +1024,7 @@
     <string name="enc_turn_off_age">+AGE をオフ</string>
     <string name="enc_age_enable_desc">ここで識別情報ベース (Ed25519) かつ前方秘匿 (X25519/X3DH) の暗号化を有効にします。両者が +AGE を通知すると鍵は自動的に交換されます。</string>
     <string name="enc_turn_on_age">+AGE をオン</string>
+    <string name="enc_age_unavailable">このデバイスでは +AGE を利用できません。</string>
     <string name="enc_reveal_key">共有用に鍵を表示</string>
     <string name="enc_key_bytes">鍵 (32バイト、base64)</string>
     <string name="enc_key_leak_warn">この文字列を知っている人は誰でも、この相手宛てのメッセージを復号できます。</string>
@@ -1042,6 +1047,8 @@
     <string name="img_open_tweet_video">ツイートの動画を開く</string>
     <string name="img_dismiss_preview">プレビューを閉じる</string>
     <string name="img_failed_load">プレビューを読み込めませんでした</string>
+    <string name="img_loading">プレビューを読み込み中</string>
+    <string name="img_animated">アニメーション画像</string>
     <string name="img_too_large">プレビューが大きすぎます (最大5MB)</string>
     <string name="img_no_media">このツイートにメディアはありません</string>
     <string name="img_wifi_only">Wi-Fi のみ – Wi-Fi に接続してください</string>

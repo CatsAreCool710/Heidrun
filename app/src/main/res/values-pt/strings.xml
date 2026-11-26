@@ -543,6 +543,10 @@
     <string name="menu_float">Janela flutuante</string>
     <string name="float_needs_permission">Permita que o Heydrun seja apresentado sobre outras apps para usar a janela flutuante</string>
     <string name="float_resize">Redimensionar janela</string>
+    <string name="float_move_up">Mover para cima</string>
+    <string name="float_move_down">Mover para baixo</string>
+    <string name="float_move_left">Mover para a esquerda</string>
+    <string name="float_move_right">Mover para a direita</string>
 
     <!-- ChatScreen tail -->
     <string name="chat_cd_launch_scripts">Iniciar scripts</string>
@@ -1020,6 +1024,7 @@
     <string name="enc_turn_off_age">Desativar o +AGE</string>
     <string name="enc_age_enable_desc">Ative aqui a cifragem baseada em identidade (Ed25519) com sigilo persistente (X25519/X3DH). As chaves são trocadas automaticamente assim que ambas as partes anunciarem +AGE.</string>
     <string name="enc_turn_on_age">Ativar o +AGE</string>
+    <string name="enc_age_unavailable">+AGE não está disponível neste dispositivo.</string>
     <string name="enc_reveal_key">Mostrar a chave para partilhar</string>
     <string name="enc_key_bytes">Chave (32 bytes, base64)</string>
     <string name="enc_key_leak_warn">Qualquer pessoa com esta cadeia consegue decifrar as mensagens deste destinatário.</string>
@@ -1042,6 +1047,8 @@
     <string name="img_open_tweet_video">Abrir o vídeo do tweet</string>
     <string name="img_dismiss_preview">Dispensar a pré-visualização</string>
     <string name="img_failed_load">Não foi possível carregar a pré-visualização</string>
+    <string name="img_loading">Carregando prévia</string>
+    <string name="img_animated">Imagem animada</string>
     <string name="img_too_large">Pré-visualização demasiado grande (máx. 5 MB)</string>
     <string name="img_no_media">Este tweet não tem multimédia</string>
     <string name="img_wifi_only">Apenas Wi-Fi – ligue-se a uma rede Wi-Fi</string>

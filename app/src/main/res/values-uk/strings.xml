@@ -543,6 +543,10 @@
     <string name="menu_float">Плаваюче вікно</string>
     <string name="float_needs_permission">Дозвольте Heydrun показуватися поверх інших застосунків, щоб використовувати плаваюче вікно</string>
     <string name="float_resize">Змінити розмір вікна</string>
+    <string name="float_move_up">Перемістити вгору</string>
+    <string name="float_move_down">Перемістити вниз</string>
+    <string name="float_move_left">Перемістити вліво</string>
+    <string name="float_move_right">Перемістити вправо</string>
 
     <!-- ChatScreen tail -->
     <string name="chat_cd_launch_scripts">Запустити скрипти</string>
@@ -1020,6 +1024,7 @@
     <string name="enc_turn_off_age">Вимкнути +AGE</string>
     <string name="enc_age_enable_desc">Увімкнути тут шифрування на основі ідентичності (Ed25519) з прямою секретністю (X25519/X3DH). Ключі обмінюються автоматично, щойно обидві сторони оголосять +AGE.</string>
     <string name="enc_turn_on_age">Увімкнути +AGE</string>
+    <string name="enc_age_unavailable">+AGE недоступний на цьому пристрої.</string>
     <string name="enc_reveal_key">Показати ключ для передавання</string>
     <string name="enc_key_bytes">Ключ (32 байти, base64)</string>
     <string name="enc_key_leak_warn">Будь-хто, у кого є цей рядок, зможе розшифрувати повідомлення для цієї цілі.</string>
@@ -1042,6 +1047,8 @@
     <string name="img_open_tweet_video">Відкрити відео з твіту</string>
     <string name="img_dismiss_preview">Закрити перегляд</string>
     <string name="img_failed_load">Не вдалося завантажити перегляд</string>
+    <string name="img_loading">Завантаження попереднього перегляду</string>
+    <string name="img_animated">Анімоване зображення</string>
     <string name="img_too_large">Перегляд завеликий (макс. 5 МБ)</string>
     <string name="img_no_media">У цьому твіті немає медіа</string>
     <string name="img_wifi_only">Лише Wi-Fi – підключіться до Wi-Fi</string>

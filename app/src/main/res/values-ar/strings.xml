@@ -543,6 +543,10 @@
     <string name="menu_float">نافذة عائمة</string>
     <string name="float_needs_permission">اسمح لـ Heydrun بالظهور فوق التطبيقات الأخرى لاستخدام النافذة العائمة</string>
     <string name="float_resize">تغيير حجم النافذة</string>
+    <string name="float_move_up">تحريك لأعلى</string>
+    <string name="float_move_down">تحريك لأسفل</string>
+    <string name="float_move_left">تحريك لليسار</string>
+    <string name="float_move_right">تحريك لليمين</string>
 
     <!-- ChatScreen tail -->
     <string name="chat_cd_launch_scripts">تشغيل السكربتات</string>
@@ -1020,6 +1024,7 @@
     <string name="enc_turn_off_age">تعطيل +AGE</string>
     <string name="enc_age_enable_desc">فعّل هنا التشفير المبني على الهوية (Ed25519) مع السرية التامة المستقبلية (X25519/X3DH). تُتبادل المفاتيح تلقائياً بمجرد أن يُعلن الطرفان +AGE.</string>
     <string name="enc_turn_on_age">تفعيل +AGE</string>
+    <string name="enc_age_unavailable">‏+AGE غير متاح على هذا الجهاز.</string>
     <string name="enc_reveal_key">إظهار المفتاح للمشاركة</string>
     <string name="enc_key_bytes">المفتاح (32 بايت، base64)</string>
     <string name="enc_key_leak_warn">أي شخص يمتلك هذه السلسلة يمكنه فك تشفير الرسائل الموجهة إلى هذا الهدف.</string>
@@ -1042,6 +1047,8 @@
     <string name="img_open_tweet_video">فتح فيديو التغريدة</string>
     <string name="img_dismiss_preview">إخفاء المعاينة</string>
     <string name="img_failed_load">فشل تحميل المعاينة</string>
+    <string name="img_loading">جارٍ تحميل المعاينة</string>
+    <string name="img_animated">صورة متحركة</string>
     <string name="img_too_large">المعاينة كبيرة جداً (الحد الأقصى 5 ميجابايت)</string>
     <string name="img_no_media">لا توجد وسائط في هذه التغريدة</string>
     <string name="img_wifi_only">‏Wi-Fi فقط – اتصل بشبكة Wi-Fi</string>

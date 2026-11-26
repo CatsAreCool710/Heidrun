@@ -101,6 +101,12 @@
     <string name="setting_show_topic_bar">Mostra barra argomento</string>
     <string name="setting_open_first_unread">Apri le conversazioni al primo messaggio non letto</string>
     <string name="setting_open_first_unread_desc">Se una conversazione ha messaggi non letti, inizia dal primo invece che dal più recente. Vai ai non letti fa lo stesso in qualsiasi momento.</string>
+    <string name="setting_group_presence">Raggruppa ingressi, uscite e disconnessioni</string>
+    <string name="setting_group_presence_desc">Tre o più di fila appaiono come una riga, come «3 entrati, 1 uscito». Attivala per vederli tutti.</string>
+    <string name="presence_joined">%1$d entrati</string>
+    <string name="presence_left">%1$d usciti</string>
+    <string name="presence_quit">%1$d disconnessi</string>
+    <string name="presence_show">mostra ciascuno</string>
     <string name="setting_show_timestamps">Mostra orari</string>
     <string name="setting_timestamp_format">Formato ora (Java)</string>
     <string name="setting_hide_motd">Nascondi MOTD alla connessione</string>

@@ -1311,6 +1311,14 @@ fun SettingsScreen(
                 SettingToggle(stringResource(R.string.setting_art_detection), s.artDetectionEnabled) { onUpdate { copy(artDetectionEnabled = !artDetectionEnabled) } }
             }
             item(key = "set_23") { SettingToggle(stringResource(R.string.setting_color_channel_events), s.colorChannelEvents) { onUpdate { copy(colorChannelEvents = !colorChannelEvents) } } }
+            item(key = "group_presence") {
+                Column(Modifier.fillMaxWidth()) {
+                    SettingToggle(stringResource(R.string.setting_group_presence), s.groupPresence) {
+                        onUpdate { copy(groupPresence = !groupPresence) }
+                    }
+                    Text(stringResource(R.string.setting_group_presence_desc), style = MaterialTheme.typography.bodySmall)
+                }
+            }
             item(key = "set_24") { SettingToggle(stringResource(R.string.setting_show_topic_bar), s.showTopicBar) { onUpdate { copy(showTopicBar = !showTopicBar) } } }
             item(key = "open_first_unread") {
                 Column(Modifier.fillMaxWidth()) {

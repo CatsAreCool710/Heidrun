@@ -110,6 +110,8 @@ val SETTINGS_SEARCH_INDEX: List<SettingsSearchEntry> = listOf(
         keywords = "ascii art"),
     SettingsSearchEntry(R.string.setting_color_channel_events, SettingsCategory.CHAT,
         keywords = "join part quit colour color"),
+    SettingsSearchEntry(R.string.setting_group_presence, SettingsCategory.CHAT,
+        descRes = R.string.setting_group_presence_desc, keywords = "group fold collapse join part quit"),
     SettingsSearchEntry(R.string.setting_show_topic_bar, SettingsCategory.CHAT,
         keywords = "topic bar"),
     SettingsSearchEntry(R.string.setting_show_timestamps, SettingsCategory.CHAT,

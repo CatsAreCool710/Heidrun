@@ -579,6 +579,8 @@ fun ChatScreen(
     val peerReadAtMs = if (state.settings.readReceiptsEnabled) buf?.peerReadAtMs else null
     // Art blocks the user chose to read as ordinary lines, by first message id.
     val artShownAsText = remember(selected) { mutableStateListOf<Long>() }
+    // Folded joins, parts and quits opened to show each line, by their oldest message id.
+    val presenceShown = remember(selected) { mutableStateListOf<Long>() }
 
     // Separator position. Advances with each message on the active buffer; cleared by the scroll-to-bottom button.
     val firstUnreadIndex = remember(messages, buf?.lastReadTimestamp, buf?.unread) {
@@ -2752,8 +2754,11 @@ fun ChatScreen(
                 // ever slips through, so a one-line .distinctBy in front of it is much
                 // cheaper than a crash. List traversal here is O(n) and runs only when
                 // displayItems changes (i.e. once per buffer mutation), not per frame.
-                val displayItems = remember(rawDisplayItems) {
-                    rawDisplayItems.distinctBy { it.key }
+                val groupPresence = state.settings.groupPresence
+                val presenceShownSet = presenceShown.toSet()
+                val displayItems = remember(rawDisplayItems, groupPresence, presenceShownSet) {
+                    (if (groupPresence) foldPresence(rawDisplayItems, presenceShownSet) else rawDisplayItems)
+                        .distinctBy { it.key }
                 }
                 // Map message ID → display item index for unread separator placement
                 // and highlight scrolling. Also synced to msgIdToDisplayIdxHoisted so
@@ -2761,10 +2766,7 @@ fun ChatScreen(
                 val msgIdToDisplayIdx = remember(displayItems) {
                     val map = HashMap<Long, Int>(displayItems.size * 2)
                     for ((i, item) in displayItems.withIndex()) {
-                        when (item) {
-                            is DisplayItem.Single -> map[item.msg.id] = i
-                            is DisplayItem.Art    -> item.msgs.forEach { map[it.id] = i }
-                        }
+                        for (m in item.messages()) map[m.id] = i
                     }
                     map
                 }
@@ -2773,12 +2775,7 @@ fun ChatScreen(
                 val msgStrToDisplayIdx = remember(displayItems) {
                     val map = HashMap<String, Int>(displayItems.size * 2)
                     for ((i, item) in displayItems.withIndex()) {
-                        when (item) {
-                            is DisplayItem.Single ->
-                                item.msg.msgId?.let { map[it] = i }
-                            is DisplayItem.Art    ->
-                                item.msgs.forEach { m -> m.msgId?.let { map[it] = i } }
-                        }
+                        for (m in item.messages()) m.msgId?.let { map[it] = i }
                     }
                     map
                 }
@@ -2786,11 +2783,7 @@ fun ChatScreen(
                 val msgIdToText = remember(displayItems) {
                     val map = HashMap<String, Pair<String?, String>>(displayItems.size * 2)
                     for (item in displayItems) {
-                        val msgs = when (item) {
-                            is DisplayItem.Single -> listOf(item.msg)
-                            is DisplayItem.Art    -> item.msgs
-                        }
-                        for (m in msgs) m.msgId?.let { map[it] = m.from to m.text }
+                        for (m in item.messages()) m.msgId?.let { map[it] = m.from to m.text }
                     }
                     map
                 }
@@ -2969,6 +2962,11 @@ fun ChatScreen(
                                 }
                                 Spacer(Modifier.height(4.dp))
                             }
+                        }
+
+                        // ── Joins, parts and quits, folded ───────────────────────────────────
+                        is DisplayItem.Presence -> {
+                            PresenceSummary(item.msgs) { presenceShown.add(item.msgs.first().id) }
                         }
 
                         // ── Normal / single message ───────────────────────────────────────────

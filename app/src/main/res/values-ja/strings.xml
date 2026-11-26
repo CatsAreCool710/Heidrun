@@ -101,6 +101,12 @@
     <string name="setting_show_topic_bar">トピックバーを表示</string>
     <string name="setting_open_first_unread">会話を最初の未読メッセージで開く</string>
     <string name="setting_open_first_unread_desc">未読メッセージがある会話は、最新ではなく最初の未読から表示します。「未読へ移動」でいつでも同じことができます。</string>
+    <string name="setting_group_presence">参加・退出・切断をまとめる</string>
+    <string name="setting_group_presence_desc">3 件以上続くと「3 人参加、1 人退出」のように 1 行にまとめます。実行すると各行を表示します。</string>
+    <string name="presence_joined">%1$d 人参加</string>
+    <string name="presence_left">%1$d 人退出</string>
+    <string name="presence_quit">%1$d 人切断</string>
+    <string name="presence_show">各行を表示</string>
     <string name="setting_show_timestamps">タイムスタンプを表示</string>
     <string name="setting_timestamp_format">タイムスタンプ形式 (Java)</string>
     <string name="setting_hide_motd">接続時にMOTDを非表示</string>

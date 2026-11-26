@@ -24,6 +24,9 @@ import com.boxlabs.hexdroid.data.NetworkProfile
 import com.boxlabs.hexdroid.data.ThemeMode
 import kotlinx.collections.immutable.PersistentList
 
+/** Which comings and goings a line records, so runs of them can be folded into one. */
+enum class Presence { JOIN, PART, QUIT }
+
 enum class AppScreen { CHAT, LIST, SETTINGS, NETWORKS, NETWORK_EDIT, TRANSFERS, ABOUT, IGNORE, SCRIPTS, DCC_TRUSTED, MENTIONS }
 
 /**
@@ -96,6 +99,8 @@ data class UiMessage(
     val fromOper: Boolean = false,
     /** Bot Mode `bot` tag: the sender is a bot; rendered as a badge before the nick. */
     val fromBot: Boolean = false,
+    /** Set on join, part and quit lines, for Group joins, parts and quits. */
+    val presence: Presence? = null,
 )
 data class UiBuffer(
     val name: String,
@@ -296,6 +301,8 @@ data class UiSettings(
     val speechTemplate: String = "",
     /** Leave the chat's brackets out of lines read aloud; when off, the screen reader's punctuation level decides. */
     val speechStripBrackets: Boolean = true,
+    /** Fold three or more joins, parts and quits in a row into one line, such as "3 joined, 1 left". */
+    val groupPresence: Boolean = false,
     /** Channel events left out of chat. Your own nick changes and kicks always show. */
     val hideJoins: Boolean = false,
     val hideParts: Boolean = false,

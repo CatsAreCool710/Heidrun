@@ -101,6 +101,12 @@
     <string name="setting_show_topic_bar">Show topic bar</string>
     <string name="setting_open_first_unread">Open conversations at the first unread message</string>
     <string name="setting_open_first_unread_desc">When a conversation has unread messages, start at the first of them instead of the newest. Jump to unread does the same at any time.</string>
+    <string name="setting_group_presence">Group joins, parts and quits</string>
+    <string name="setting_group_presence_desc">Three or more in a row show as one line, such as \"3 joined, 1 left\". Activate it to show each one.</string>
+    <string name="presence_joined">%1$d joined</string>
+    <string name="presence_left">%1$d left</string>
+    <string name="presence_quit">%1$d quit</string>
+    <string name="presence_show">show each</string>
     <string name="setting_show_timestamps">Show timestamps</string>
     <string name="setting_timestamp_format">Timestamp format (Java)</string>
     <string name="setting_hide_motd">Hide MOTD on connect</string>

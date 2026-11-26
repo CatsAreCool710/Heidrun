@@ -165,6 +165,7 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
                         chanKey,
                         from = null,
                         text = colorEvent(msg, 3),  // green
+                        presence = Presence.JOIN,
                         isLocal = suppressUnread,
                         timeMs = ev.timeMs,
                         isHistory = ev.isHistory,
@@ -343,6 +344,7 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
                     chanKey,
                     from = null,
                     text = colorEvent(msg, 7),  // orange
+                    presence = Presence.PART,
                     isLocal = suppressUnread,
                     timeMs = ev.timeMs,
                     isHistory = ev.isHistory,
@@ -518,6 +520,7 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
                         k,
                         from = null,
                         text = coloured,
+                        presence = Presence.QUIT,
                         isLocal = suppressUnread,
                         timeMs = ev.timeMs,
                         isHistory = ev.isHistory,

@@ -101,6 +101,12 @@
     <string name="setting_show_topic_bar">Onderwerpbalk tonen</string>
     <string name="setting_open_first_unread">Gesprekken openen bij het eerste ongelezen bericht</string>
     <string name="setting_open_first_unread_desc">Heeft een gesprek ongelezen berichten, begin dan bij het eerste in plaats van het nieuwste. Naar ongelezen springen doet dit altijd.</string>
+    <string name="setting_group_presence">Joins, parts en quits groeperen</string>
+    <string name="setting_group_presence_desc">Drie of meer achter elkaar tonen als één regel, zoals \"3 binnen, 1 weg\". Activeer om ze allemaal te tonen.</string>
+    <string name="presence_joined">%1$d binnen</string>
+    <string name="presence_left">%1$d weg</string>
+    <string name="presence_quit">%1$d gestopt</string>
+    <string name="presence_show">elk tonen</string>
     <string name="setting_show_timestamps">Tijdstempels tonen</string>
     <string name="setting_timestamp_format">Tijdstempelopmaak (Java)</string>
     <string name="setting_hide_motd">MOTD verbergen bij verbinding</string>

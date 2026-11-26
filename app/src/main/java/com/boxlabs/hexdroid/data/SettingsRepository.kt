@@ -363,6 +363,7 @@ class SettingsRepository(private val ctx: Context) {
                 smartFilterMinutes = o.optInt("smartFilterMinutes", 10).coerceIn(1, 60),
                 hideHostnames = o.optBoolean("hideHostnames", false),
                 colorChannelEvents = o.optBoolean("colorChannelEvents", true),
+                groupPresence = o.optBoolean("groupPresence", false),
                 hideAwayNotify = o.optBoolean("hideAwayNotify", false),
 
                 highlightOnNick = o.optBoolean("highlightOnNick", true),
@@ -535,6 +536,7 @@ class SettingsRepository(private val ctx: Context) {
         o.put("smartFilterMinutes", s.smartFilterMinutes)
         o.put("hideHostnames", s.hideHostnames)
         o.put("colorChannelEvents", s.colorChannelEvents)
+        o.put("groupPresence", s.groupPresence)
         o.put("hideAwayNotify", s.hideAwayNotify)
 
         o.put("highlightOnNick", s.highlightOnNick)

@@ -101,6 +101,12 @@
     <string name="setting_show_topic_bar">显示主题栏</string>
     <string name="setting_open_first_unread">在第一条未读消息处打开对话</string>
     <string name="setting_open_first_unread_desc">对话有未读消息时，从第一条未读开始，而不是从最新一条。“跳到未读”可随时执行同样操作。</string>
+    <string name="setting_group_presence">合并加入、离开和退出</string>
+    <string name="setting_group_presence_desc">连续三条及以上显示为一行，例如“3 人加入，1 人离开”。激活它可显示每一条。</string>
+    <string name="presence_joined">%1$d 人加入</string>
+    <string name="presence_left">%1$d 人离开</string>
+    <string name="presence_quit">%1$d 人退出</string>
+    <string name="presence_show">逐条显示</string>
     <string name="setting_show_timestamps">显示时间戳</string>
     <string name="setting_timestamp_format">时间格式 (Java)</string>
     <string name="setting_hide_motd">连接时隐藏 MOTD</string>

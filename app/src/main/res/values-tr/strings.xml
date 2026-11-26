@@ -101,6 +101,12 @@
     <string name="setting_show_topic_bar">Konu çubuğunu göster</string>
     <string name="setting_open_first_unread">Sohbetleri ilk okunmamış mesajda aç</string>
     <string name="setting_open_first_unread_desc">Sohbette okunmamış mesaj varsa en yeniden değil ilkinden başla. Okunmamışa git bunu her zaman yapar.</string>
+    <string name="setting_group_presence">Katılma, ayrılma ve çıkışları grupla</string>
+    <string name="setting_group_presence_desc">Art arda üç veya daha fazlası \"3 katıldı, 1 ayrıldı\" gibi tek satır görünür. Her birini görmek için etkinleştirin.</string>
+    <string name="presence_joined">%1$d katıldı</string>
+    <string name="presence_left">%1$d ayrıldı</string>
+    <string name="presence_quit">%1$d çıktı</string>
+    <string name="presence_show">her birini göster</string>
     <string name="setting_show_timestamps">Zaman damgalarını göster</string>
     <string name="setting_timestamp_format">Zaman biçimi (Java)</string>
     <string name="setting_hide_motd">Bağlantıda MOTD\'yi gizle</string>

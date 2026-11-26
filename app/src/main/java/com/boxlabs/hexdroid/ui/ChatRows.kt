@@ -336,6 +336,33 @@ internal fun DayHeader(timeMs: Long) {
     )
 }
 
+/**
+ * Joins, parts and quits in a row, as one line such as "3 joined, 1 left". Activating it shows
+ * each line.
+ */
+@Composable
+internal fun PresenceSummary(msgs: List<com.boxlabs.hexdroid.UiMessage>, onShow: () -> Unit) {
+    val joined = msgs.count { it.presence == com.boxlabs.hexdroid.Presence.JOIN }
+    val left = msgs.count { it.presence == com.boxlabs.hexdroid.Presence.PART }
+    val quit = msgs.count { it.presence == com.boxlabs.hexdroid.Presence.QUIT }
+    val summary = listOfNotNull(
+        joined.takeIf { it > 0 }?.let { stringResource(R.string.presence_joined, it) },
+        left.takeIf { it > 0 }?.let { stringResource(R.string.presence_left, it) },
+        quit.takeIf { it > 0 }?.let { stringResource(R.string.presence_quit, it) },
+    ).joinToString(", ")
+    Text(
+        text = summary,
+        style = MaterialTheme.typography.labelMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 32.dp)
+            .focusHighlight(RoundedCornerShape(4.dp))
+            .clickable(onClickLabel = stringResource(R.string.presence_show), onClick = onShow)
+            .padding(vertical = 4.dp),
+    )
+}
+
 /** What an unread badge counts, in words, since only its colour marks mentions. */
 @Composable
 internal fun unreadDescription(unread: Int, mentions: Int): String = listOfNotNull(

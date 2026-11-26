@@ -101,6 +101,12 @@
     <string name="setting_show_topic_bar">Themenleiste anzeigen</string>
     <string name="setting_open_first_unread">Unterhaltungen bei der ersten ungelesenen Nachricht öffnen</string>
     <string name="setting_open_first_unread_desc">Hat eine Unterhaltung ungelesene Nachrichten, beginne bei der ersten statt bei der neuesten. „Zu Ungelesenem springen“ tut das jederzeit.</string>
+    <string name="setting_group_presence">Beitritte, Austritte und Quits zusammenfassen</string>
+    <string name="setting_group_presence_desc">Drei oder mehr hintereinander erscheinen als eine Zeile, etwa „3 beigetreten, 1 gegangen“. Aktivieren zeigt jede einzeln.</string>
+    <string name="presence_joined">%1$d beigetreten</string>
+    <string name="presence_left">%1$d gegangen</string>
+    <string name="presence_quit">%1$d getrennt</string>
+    <string name="presence_show">einzeln zeigen</string>
     <string name="setting_show_timestamps">Zeitstempel anzeigen</string>
     <string name="setting_timestamp_format">Zeitstempelformat (Java)</string>
     <string name="setting_hide_motd">MOTD beim Verbinden ausblenden</string>

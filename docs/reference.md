@@ -25,7 +25,7 @@ Settings are grouped into categories. To see them all on one page, choose One pa
 - **Show topic bar**.
 - **Show timestamps**, **Timestamp format (Java)**, **Timestamp colour**, **Timestamp brackets** and **Nick brackets**.
 - **Hide MOTD on connect**: hides the server's message of the day.
-- Hiding events: **Hide hostnames in join/part/quit messages**, **Hide topic on entry**, and **Hide away/back messages**. **Smart filter** shows joins, parts, quits and nick changes only for people who spoke recently, within the number of minutes you choose. If someone speaks soon after joining, their join is shown then.
+- Hiding events: **Hide hostnames in join/part/quit messages**, **Hide topic on entry**, and **Hide away/back messages**. **Smart filter** shows joins, parts, quits and nick changes only for people who spoke recently, within the number of minutes you choose. If someone speaks soon after joining, their join is shown then. **Group joins, parts and quits**, off by default, shows three or more in a row as one line, such as "3 joined, 1 left"; activate it to show each one.
 - **Landscape Sidebar Settings**: whether the network list and the nicklist show by default in landscape.
 - **Portrait Nicklist**: **Side pane nicklist** shows the nicklist as a side pane instead of a popup.
 - **Long pastes**: **Ask before sending long pastes** asks what to do when a message would go out as many lines: send them, join them into one line, or upload them as a paste. **Ask above this many lines** sets when it asks. **Paste service** is where pastes are uploaded. The default is pastebin.cloud.

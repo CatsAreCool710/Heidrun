@@ -101,6 +101,12 @@
     <string name="setting_show_topic_bar">Topiksáv megjelenítése</string>
     <string name="setting_open_first_unread">Beszélgetések megnyitása az első olvasatlan üzenetnél</string>
     <string name="setting_open_first_unread_desc">Ha a beszélgetésben olvasatlan üzenetek vannak, az elsőnél kezd a legújabb helyett. Az Ugrás az olvasatlanra bármikor ugyanezt teszi.</string>
+    <string name="setting_group_presence">Belépések, kilépések és lecsatlakozások csoportosítása</string>
+    <string name="setting_group_presence_desc">Három vagy több egymás után egy sorként jelenik meg, például „3 belépett, 1 kilépett”. Aktiválva mindet mutatja.</string>
+    <string name="presence_joined">%1$d belépett</string>
+    <string name="presence_left">%1$d kilépett</string>
+    <string name="presence_quit">%1$d lecsatlakozott</string>
+    <string name="presence_show">mind mutatása</string>
     <string name="setting_show_timestamps">Időbélyegek megjelenítése</string>
     <string name="setting_timestamp_format">Időbélyeg formátum (Java)</string>
     <string name="setting_hide_motd">MOTD elrejtése kapcsolódáskor</string>

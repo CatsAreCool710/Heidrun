@@ -207,6 +207,14 @@ internal sealed class DisplayItem {
     fun firstTimeMs(): Long? = when (this) {
         is Single -> msg.timeMs
         is Art -> msgs.firstOrNull()?.timeMs
+        is Presence -> msgs.firstOrNull()?.timeMs
+    }
+
+    /** The messages this item shows. */
+    fun messages(): List<UiMessage> = when (this) {
+        is Single -> listOf(msg)
+        is Art -> msgs
+        is Presence -> msgs
     }
     data class Single(val msg: UiMessage) : DisplayItem() {
         // Type-tagged string keys can't collide across types: "S:<id>" for a single message,
@@ -221,6 +229,31 @@ internal sealed class DisplayItem {
     ) : DisplayItem() {
         override val key: Any = "A:${msgs.first().id}:${msgs.size}"
     }
+    /** Joins, parts and quits in a row, folded into one line. Oldest first. */
+    data class Presence(val msgs: List<UiMessage>) : DisplayItem() {
+        override val key: Any = "P:${msgs.first().id}:${msgs.size}"
+    }
+}
+
+/**
+ * [items] (newest first) with each run of [minRun] or more joins, parts and quits folded into
+ * one [DisplayItem.Presence], except the runs whose oldest message id is in [shown].
+ */
+internal fun foldPresence(items: List<DisplayItem>, shown: Set<Long>, minRun: Int = 3): List<DisplayItem> {
+    val out = ArrayList<DisplayItem>(items.size)
+    val run = ArrayList<DisplayItem.Single>()
+    fun flush() {
+        val oldestFirst = run.asReversed().map { it.msg }
+        if (run.size >= minRun && oldestFirst.first().id !in shown) out.add(DisplayItem.Presence(oldestFirst))
+        else out.addAll(run)
+        run.clear()
+    }
+    for (item in items) {
+        if (item is DisplayItem.Single && item.msg.presence != null) run.add(item)
+        else { flush(); out.add(item) }
+    }
+    flush()
+    return out
 }
 
 /**

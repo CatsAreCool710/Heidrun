@@ -101,6 +101,12 @@
     <string name="setting_show_topic_bar">Pokaż pasek tematu</string>
     <string name="setting_open_first_unread">Otwieraj rozmowy na pierwszej nieprzeczytanej wiadomości</string>
     <string name="setting_open_first_unread_desc">Gdy rozmowa ma nieprzeczytane wiadomości, zacznij od pierwszej zamiast najnowszej. Przejdź do nieprzeczytanych robi to w każdej chwili.</string>
+    <string name="setting_group_presence">Grupuj wejścia, wyjścia i rozłączenia</string>
+    <string name="setting_group_presence_desc">Trzy lub więcej z rzędu pokazują się jako jedna linia, np. „weszło: 3, wyszło: 1”. Aktywuj, by zobaczyć każdą.</string>
+    <string name="presence_joined">weszło: %1$d</string>
+    <string name="presence_left">wyszło: %1$d</string>
+    <string name="presence_quit">rozłączyło się: %1$d</string>
+    <string name="presence_show">pokaż każde</string>
     <string name="setting_show_timestamps">Pokaż znaczniki czasu</string>
     <string name="setting_timestamp_format">Format czasu (Java)</string>
     <string name="setting_hide_motd">Ukryj MOTD przy połączeniu</string>

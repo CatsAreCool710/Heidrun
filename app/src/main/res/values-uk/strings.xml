@@ -101,6 +101,12 @@
     <string name="setting_show_topic_bar">Показувати панель теми</string>
     <string name="setting_open_first_unread">Відкривати розмови з першого непрочитаного повідомлення</string>
     <string name="setting_open_first_unread_desc">Якщо в розмові є непрочитані, починати з першого з них, а не з найновішого. «До непрочитаних» робить те саме будь-коли.</string>
+    <string name="setting_group_presence">Групувати входи, виходи та відключення</string>
+    <string name="setting_group_presence_desc">Три й більше поспіль показуються одним рядком, як «увійшли: 3, вийшли: 1». Активуйте, щоб побачити кожен.</string>
+    <string name="presence_joined">увійшли: %1$d</string>
+    <string name="presence_left">вийшли: %1$d</string>
+    <string name="presence_quit">відключились: %1$d</string>
+    <string name="presence_show">показати кожне</string>
     <string name="setting_show_timestamps">Показувати позначки часу</string>
     <string name="setting_timestamp_format">Формат позначки часу (Java)</string>
     <string name="setting_hide_motd">Приховувати MOTD під час підключення</string>

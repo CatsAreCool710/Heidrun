@@ -1107,6 +1107,8 @@ internal fun IrcViewModel.append(
     fromOper: Boolean = false,
     /** Bot Mode: sender is a bot (see UiMessage.fromBot). */
     fromBot: Boolean = false,
+    /** A join, part or quit line (see UiMessage.presence). */
+    presence: Presence? = null,
     /**
      * A connection drop or return copied into every buffer (see appendConnStatus). The
      * screen reader says it in the buffer in view whatever the read-aloud settings, as
@@ -1177,6 +1179,7 @@ internal fun IrcViewModel.append(
         pending = pending,
         fromOper = fromOper,
         fromBot = fromBot,
+        presence = presence,
     )
 
     val origin = if (isHistory) MessageOrigin.REPLAY else MessageOrigin.LIVE

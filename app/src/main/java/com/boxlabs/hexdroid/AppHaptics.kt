@@ -77,10 +77,10 @@ internal class AppHaptics(context: Context) {
             // A mention: two full knocks and a thud, the strongest.
             AppSound.MENTION -> listOf(Pulse(50, 1f, 100, click), Pulse(50, 1f, 100, click), Pulse(90, 1f, primitive = thud))
             // Built on the thud, the heaviest effect, as clicks are too brief to feel here.
-            // A join swells up into it; a part (or kick) thuds and falls away; a quit, which
-            // leaves the whole network, falls between two thuds.
-            AppSound.JOIN -> listOf(Pulse(50, 1f, 0, rise), Pulse(100, 1f, primitive = thud))
-            AppSound.PART -> listOf(Pulse(100, 1f, 0, thud), Pulse(50, 1f, primitive = fall))
+            // A join lands with a thud and settles; a part (or kick) builds up and thuds out
+            // the door; a quit, which leaves the whole network, falls between two thuds.
+            AppSound.JOIN -> listOf(Pulse(100, 1f, 0, thud), Pulse(50, 1f, primitive = fall))
+            AppSound.PART -> listOf(Pulse(50, 1f, 0, rise), Pulse(100, 1f, primitive = thud))
             AppSound.QUIT -> listOf(Pulse(100, 1f, 0, thud), Pulse(50, 1f, 60, fall), Pulse(100, 1f, primitive = thud))
             // Someone typing: a light patter.
             AppSound.TYPING -> listOf(Pulse(15, 1f, 70, lowTick), Pulse(15, 1f, primitive = lowTick))

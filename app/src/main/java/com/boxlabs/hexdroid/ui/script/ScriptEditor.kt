@@ -74,6 +74,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.TextStyle
@@ -215,6 +216,8 @@ internal fun ScriptEditorScreen(
 
     val mono = TextStyle(fontFamily = FontFamily.Monospace, fontSize = 13.sp, lineHeight = 20.sp)
     Scaffold(
+        // Opened over the script list: say which script, not just Scripts.
+        modifier = Modifier.semantics { paneTitle = name },
         topBar = {
             TopAppBar(
                 title = { Text(name, fontFamily = FontFamily.Monospace, maxLines = 1, modifier = Modifier.semantics { heading() }) },

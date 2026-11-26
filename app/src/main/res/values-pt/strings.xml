@@ -701,6 +701,8 @@
     <string name="setting_ui_font">Fonte da interface</string>
     <string name="setting_chat_font">Fonte do chat</string>
     <string name="setting_font_size_label">Tamanho da fonte</string>
+    <string name="settings_search_none">Nenhuma configuração encontrada</string>
+    <string name="settings_search_count">Resultados: %1$d</string>
     <string name="setting_line_spacing_label">Espaçamento das linhas do chat</string>
     <string name="setting_line_spacing_desc">Espaço entre uma mensagem e a próxima. O tamanho do texto não muda.</string>
     <string name="setting_font_line_height_label">Altura da linha da fonte</string>

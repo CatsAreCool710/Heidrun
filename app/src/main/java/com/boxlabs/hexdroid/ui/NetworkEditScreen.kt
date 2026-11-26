@@ -294,6 +294,8 @@ fun NetworkEditScreen(
     // opens one section at a time on phones.
     val railLayout = useSideRailNav()
     var picked by rememberSaveable { mutableStateOf<NetEditSection?>(null) }
+    // The section last opened, so the list puts focus back on it when the user returns.
+    var lastPicked by rememberSaveable { mutableStateOf<NetEditSection?>(null) }
     val sections = NetEditSection.values().filter { it != NetEditSection.TLS_CERT || tls }
     val open = picked?.takeIf { it in sections }
     val section = if (railLayout) (open ?: NetEditSection.CONNECTION) else open
@@ -538,10 +540,11 @@ fun NetworkEditScreen(
                     SectionRail(
                         entries = sections,
                         selected = section,
+                        returnTo = if (section == null) lastPicked else null,
                         label = { stringResource(it.titleRes) },
                         summary = if (railLayout) null else ({ stringResource(it.summaryRes) }),
                         icon = { it.icon },
-                        onSelect = { picked = it },
+                        onSelect = { picked = it; lastPicked = it },
                         modifier = if (railLayout) {
                             Modifier.width(RAIL_WIDTH).fillMaxHeight()
                         } else {

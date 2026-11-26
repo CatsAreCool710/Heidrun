@@ -701,6 +701,8 @@
     <string name="setting_ui_font">Police de l\'interface</string>
     <string name="setting_chat_font">Police du chat</string>
     <string name="setting_font_size_label">Taille de police</string>
+    <string name="settings_search_none">Aucun paramètre ne correspond</string>
+    <string name="settings_search_count">Résultats : %1$d</string>
     <string name="setting_line_spacing_label">Espacement des lignes du chat</string>
     <string name="setting_line_spacing_desc">Espace entre un message et le suivant. La taille du texte est inchangée.</string>
     <string name="setting_font_line_height_label">Hauteur de ligne de la police</string>

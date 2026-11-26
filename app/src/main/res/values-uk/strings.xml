@@ -701,6 +701,8 @@
     <string name="setting_ui_font">Шрифт інтерфейсу</string>
     <string name="setting_chat_font">Шрифт чату</string>
     <string name="setting_font_size_label">Розмір шрифту</string>
+    <string name="settings_search_none">Немає відповідних налаштувань</string>
+    <string name="settings_search_count">Результати: %1$d</string>
     <string name="setting_line_spacing_label">Міжрядковий інтервал у чаті</string>
     <string name="setting_line_spacing_desc">Відстань між одним повідомленням і наступним. Розмір тексту не змінюється.</string>
     <string name="setting_font_line_height_label">Висота рядка шрифту</string>

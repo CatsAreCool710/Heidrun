@@ -701,6 +701,8 @@
     <string name="setting_ui_font">Czcionka interfejsu</string>
     <string name="setting_chat_font">Czcionka czatu</string>
     <string name="setting_font_size_label">Rozmiar czcionki</string>
+    <string name="settings_search_none">Brak pasujących ustawień</string>
+    <string name="settings_search_count">Wyniki: %1$d</string>
     <string name="setting_line_spacing_label">Odstęp między wierszami czatu</string>
     <string name="setting_line_spacing_desc">Odstęp między jedną wiadomością a następną. Rozmiar tekstu bez zmian.</string>
     <string name="setting_font_line_height_label">Wysokość wiersza czcionki</string>

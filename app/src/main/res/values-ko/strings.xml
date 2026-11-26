@@ -701,6 +701,8 @@
     <string name="setting_ui_font">UI 글꼴</string>
     <string name="setting_chat_font">채팅 글꼴</string>
     <string name="setting_font_size_label">글꼴 크기</string>
+    <string name="settings_search_none">일치하는 설정이 없습니다</string>
+    <string name="settings_search_count">결과: %1$d개</string>
     <string name="setting_line_spacing_label">채팅 줄 간격</string>
     <string name="setting_line_spacing_desc">메시지와 다음 메시지 사이의 간격입니다. 글자 크기는 바뀌지 않습니다.</string>
     <string name="setting_font_line_height_label">글꼴 줄 높이</string>

@@ -701,6 +701,8 @@
     <string name="setting_ui_font">UI-lettertype</string>
     <string name="setting_chat_font">Chatlettertype</string>
     <string name="setting_font_size_label">Lettergrootte</string>
+    <string name="settings_search_none">Geen instellingen gevonden</string>
+    <string name="settings_search_count">Resultaten: %1$d</string>
     <string name="setting_line_spacing_label">Regelafstand in de chat</string>
     <string name="setting_line_spacing_desc">Ruimte tussen het ene bericht en het volgende. De tekstgrootte verandert niet.</string>
     <string name="setting_font_line_height_label">Regelhoogte van het lettertype</string>

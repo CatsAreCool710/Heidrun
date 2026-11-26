@@ -23,6 +23,7 @@ import android.content.res.Configuration
 import android.content.res.Resources
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -32,6 +33,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.SearchOff
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
@@ -387,9 +389,10 @@ fun SettingsSearchResults(
     modifier: Modifier = Modifier,
 ) {
     if (results.isEmpty()) {
-        Box(
+        val none = stringResource(R.string.settings_search_none)
+        Column(
             modifier = modifier.fillMaxWidth().padding(32.dp),
-            contentAlignment = Alignment.Center,
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Icon(
                 Icons.Filled.SearchOff,
@@ -397,15 +400,32 @@ fun SettingsSearchResults(
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.size(48.dp),
             )
+            // In words as well as the picture, and read out as it appears.
+            Text(
+                none,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(top = 8.dp).announcedError(none),
+            )
         }
         return
     }
 
+    val count = stringResource(R.string.settings_search_count, results.size)
     LazyColumn(
         modifier = modifier,
         contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
+        // How many matched, read out as the query changes.
+        item(key = "count") {
+            Text(
+                count,
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = 8.dp).announcedError(count),
+            )
+        }
         items(results.size) { index ->
             val entry = results[index]
             SettingsSearchRow(entry = entry, onOpen = onOpen)

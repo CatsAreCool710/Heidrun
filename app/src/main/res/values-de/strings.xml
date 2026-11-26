@@ -701,6 +701,8 @@
     <string name="setting_ui_font">Schriftart der Oberfläche</string>
     <string name="setting_chat_font">Chat-Schriftart</string>
     <string name="setting_font_size_label">Schriftgröße</string>
+    <string name="settings_search_none">Keine passenden Einstellungen</string>
+    <string name="settings_search_count">Ergebnisse: %1$d</string>
     <string name="setting_line_spacing_label">Chat-Zeilenabstand</string>
     <string name="setting_line_spacing_desc">Abstand zwischen einer Nachricht und der nächsten. Die Textgröße bleibt unverändert.</string>
     <string name="setting_font_line_height_label">Schrift-Zeilenhöhe</string>

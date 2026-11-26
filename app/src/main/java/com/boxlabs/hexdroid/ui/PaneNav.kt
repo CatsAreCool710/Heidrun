@@ -28,6 +28,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -36,17 +37,26 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.focused
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.delay
 
 /** Width of the section rail shown beside the content pane on TV and tablets. */
 val RAIL_WIDTH = 260.dp
@@ -74,8 +84,22 @@ fun SectionRow(
     summary: String? = null,
     icon: ImageVector? = null,
     selected: Boolean = false,
+    /** Move focus here, keyboard and screen reader, as when returning to this list. */
+    takeFocus: Boolean = false,
 ) {
     val shape = RoundedCornerShape(12.dp)
+    val focusRequester = remember { FocusRequester() }
+    var a11yFocus by remember { mutableStateOf(false) }
+    LaunchedEffect(takeFocus) {
+        if (!takeFocus) return@LaunchedEffect
+        delay(150)
+        runCatching { focusRequester.requestFocus() }
+        // Set briefly: accessibility events are batched, and a flag set and cleared at once
+        // would never be sent.
+        a11yFocus = true
+        delay(1000)
+        a11yFocus = false
+    }
     val bg = if (selected) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surface
     val fg = if (selected) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurface
 
@@ -83,11 +107,13 @@ fun SectionRow(
         Row(
             modifier = Modifier
                 .clip(shape)
+                .focusRequester(focusRequester)
                 .focusHighlight(shape)
-                .clickable(onClick = onClick)
+                .clickable(role = Role.Button, onClick = onClick)
                 // Only the section open beside the rail is marked: marking every row
                 // selectable has TalkBack say "not selected" before each one.
                 .then(if (selected) Modifier.semantics { this.selected = true } else Modifier)
+                .then(if (a11yFocus) Modifier.semantics { focused = true } else Modifier)
                 .padding(horizontal = 14.dp, vertical = 12.dp)
                 .heightIn(min = 40.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -133,8 +159,17 @@ fun <T> SectionRail(
     summary: (@Composable (T) -> String?)? = null,
     entryModifier: (@Composable (T) -> Modifier)? = null,
     header: @Composable (() -> Unit)? = null,
+    /** The entry the user is coming back from: scrolled to and focused. */
+    returnTo: T? = null,
 ) {
+    val listState = rememberLazyListState()
+    val headerCount = if (header != null) 1 else 0
+    LaunchedEffect(returnTo) {
+        val i = entries.indexOf(returnTo)
+        if (i >= 0) runCatching { listState.scrollToItem(i + headerCount) }
+    }
     LazyColumn(
+        state = listState,
         modifier = modifier,
         contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -150,6 +185,7 @@ fun <T> SectionRail(
                 summary = summary?.invoke(entry),
                 icon = icon?.invoke(entry),
                 selected = isSelected,
+                takeFocus = returnTo != null && entry == returnTo,
                 onClick = { onSelect(entry) },
                 modifier = (entryModifier?.invoke(entry) ?: Modifier)
                     .then(if (isSelected) Modifier.tvInitialFocus() else Modifier),

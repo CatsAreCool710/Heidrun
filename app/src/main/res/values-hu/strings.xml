@@ -701,6 +701,8 @@
     <string name="setting_ui_font">Felület betűtípus</string>
     <string name="setting_chat_font">Csevegés betűtípus</string>
     <string name="setting_font_size_label">Betűméret</string>
+    <string name="settings_search_none">Nincs egyező beállítás</string>
+    <string name="settings_search_count">Találatok: %1$d</string>
     <string name="setting_line_spacing_label">Csevegés sortávolsága</string>
     <string name="setting_line_spacing_desc">Az egyik üzenet és a következő közötti távolság. A szövegméret nem változik.</string>
     <string name="setting_font_line_height_label">Betűtípus sormagassága</string>

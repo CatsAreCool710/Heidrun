@@ -701,6 +701,8 @@
     <string name="setting_ui_font">خط الواجهة</string>
     <string name="setting_chat_font">خط المحادثة</string>
     <string name="setting_font_size_label">حجم الخط</string>
+    <string name="settings_search_none">لا توجد إعدادات مطابقة</string>
+    <string name="settings_search_count">النتائج: %1$d</string>
     <string name="setting_line_spacing_label">تباعد أسطر الدردشة</string>
     <string name="setting_line_spacing_desc">المسافة بين رسالة وأخرى. حجم النص لا يتغير.</string>
     <string name="setting_font_line_height_label">ارتفاع سطر الخط</string>

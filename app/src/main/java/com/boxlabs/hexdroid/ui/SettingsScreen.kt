@@ -33,6 +33,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.scrollBy
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.filled.ViewAgenda
 import androidx.compose.foundation.clickable
@@ -90,6 +91,8 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.paneTitle
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.stateDescription
 import com.boxlabs.hexdroid.SpeechEngine
 import kotlinx.coroutines.CancellationException
 import androidx.compose.runtime.LaunchedEffect
@@ -380,10 +383,12 @@ private fun SettingsNavPanel(
     onSelect: (SettingsCategory) -> Unit,
     onRunTour: () -> Unit,
     modifier: Modifier = Modifier,
+    returnTo: SettingsCategory? = null,
 ) {
     SectionRail(
         entries = SettingsCategory.values().toList(),
         selected = current,
+        returnTo = returnTo,
         label = { stringResource(it.titleRes) },
         summary = if (rail) null else ({ stringResource(it.summaryRes) }),
         icon = { it.icon },
@@ -601,6 +606,8 @@ fun SettingsScreen(
     // that opens one category at a time on phones.
     val railLayout = useSideRailNav()
     var picked by rememberSaveable { mutableStateOf<SettingsCategory?>(null) }
+    // The category last opened, so the list puts focus back on it when the user returns.
+    var lastPicked by rememberSaveable { mutableStateOf<SettingsCategory?>(null) }
     val current = if (railLayout) (picked ?: SettingsCategory.APPEARANCE) else picked
 
     // One page: every category in one continuous list. The tour points at the category
@@ -782,7 +789,8 @@ fun SettingsScreen(
                 SettingsNavPanel(
                     current = current,
                     rail = railLayout,
-                    onSelect = { picked = it },
+                    returnTo = if (current == null) lastPicked else null,
+                    onSelect = { picked = it; lastPicked = it },
                     onRunTour = onRunTour,
                     modifier = if (railLayout) {
                         Modifier.width(RAIL_WIDTH).fillMaxHeight()
@@ -804,10 +812,10 @@ fun SettingsScreen(
                 verticalArrangement = Arrangement.spacedBy(12.dp)
 
 ) {
-            if (onePage) item { IntroTourCard(onRunTour) }
+            if (onePage) item(key = "set_1") { IntroTourCard(onRunTour) }
             if (onePage || current == SettingsCategory.APPEARANCE) {
             if (onePage) item(key = "hdr_APPEARANCE") { OnePageHeader(SettingsCategory.APPEARANCE) }
-            item {
+            item(key = "set_2") {
                 LanguagePicker(
                     currentCode = s.appLanguage,
                     onPick = { code ->
@@ -817,12 +825,12 @@ fun SettingsScreen(
                 )
             }
 
-            item {
+            item(key = "set_3") {
                 ThemePicker(s.themeMode) { mode -> onUpdate { copy(themeMode = mode) } }
             }
 
             if (s.themeMode != ThemeMode.MATRIX && s.themeMode != ThemeMode.TERMINAL) {
-                item {
+                item(key = "set_4") {
                     var showCustom by remember { mutableStateOf(false) }
                     if (showCustom) {
                         NickColourPickerDialog(
@@ -844,7 +852,7 @@ fun SettingsScreen(
                 }
             }
 
-            item {
+            item(key = "set_5") {
                 FontPicker(
                     fieldLabel = stringResource(R.string.setting_ui_font),
                     current = s.fontChoice,
@@ -858,7 +866,7 @@ fun SettingsScreen(
                 )
             }
 
-            item {
+            item(key = "set_6") {
                 FontPicker(
                     fieldLabel = stringResource(R.string.setting_chat_font),
                     current = s.chatFontChoice,
@@ -872,17 +880,17 @@ fun SettingsScreen(
                 )
             }
 
-            item {
+            item(key = "set_7") {
                 ChatFontStylePicker(current = s.chatFontStyle) { style ->
                     onUpdate { copy(chatFontStyle = style) }
                 }
             }
 
-            item {
+            item(key = "set_8") {
                 SettingToggle(stringResource(R.string.setting_compact_mode), s.compactMode) { onUpdate { copy(compactMode = !compactMode) } }
             }
 
-            item {
+            item(key = "set_9") {
                 Column {
                     SettingToggle(stringResource(R.string.setting_network_tabs), s.networkTabs) {
                         onUpdate { copy(networkTabs = !networkTabs) }
@@ -903,7 +911,7 @@ fun SettingsScreen(
                 }
             }
 
-            item {
+            item(key = "set_10") {
                 val fontSteps = listOf(0.60f, 0.70f, 0.75f, 0.80f, 0.85f, 0.90f, 0.95f, 1.00f,
                                        1.05f, 1.10f, 1.15f, 1.20f, 1.30f, 1.40f, 1.50f)
                 val currentIdx = fontSteps.indexOfMinBy { kotlin.math.abs(it - s.fontScale) }
@@ -939,6 +947,8 @@ fun SettingsScreen(
                     // again. The minus and plus buttons above cover the same ground with the
                     // remote, so the slider is simply not offered there.
                     if (!isTvDevice()) {
+                        val sliderName = stringResource(R.string.setting_font_size_label)
+                        val sliderValue = "${(s.fontScale * 100).toInt()}%"
                         Slider(
                             value = currentIdx.toFloat(),
                             onValueChange = { v ->
@@ -947,6 +957,11 @@ fun SettingsScreen(
                             },
                             valueRange = 0f..(fontSteps.lastIndex.toFloat()),
                             steps = fontSteps.lastIndex - 1,
+                            // The slider moves over step numbers; say the size they stand for.
+                            modifier = Modifier.semantics {
+                                contentDescription = sliderName
+                                stateDescription = sliderValue
+                            },
                         )
                     }
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween,
@@ -965,7 +980,7 @@ fun SettingsScreen(
                 }
             }
 
-            item {
+            item(key = "set_11") {
                 // Gap between messages. Glyph size is the font-size slider above and the
                 // leading within a message is the control below, so all three are
                 // independent of each other.
@@ -983,7 +998,7 @@ fun SettingsScreen(
                 )
             }
 
-            item {
+            item(key = "set_12") {
                 // Leading within one message. Applied with Trim.None in ChatScreen so the
                 // row pitch is identical across JetBrains Mono, Inter, Open Sans and any
                 // custom font, instead of following each font's own vertical metrics.
@@ -1001,7 +1016,7 @@ fun SettingsScreen(
                 )
             }
 
-            item {
+            item(key = "set_13") {
                 // Offset, not an absolute size: the nicklist font is derived from the
                 // pane width so dragging it wider still enlarges the text. This shifts
                 // that whole ramp up or down.
@@ -1042,7 +1057,7 @@ fun SettingsScreen(
             if (onePage || current == SettingsCategory.MEDIA) {
             if (onePage) item(key = "hdr_MEDIA") { OnePageHeader(SettingsCategory.MEDIA) }
 
-            item {
+            item(key = "set_14") {
                 Column(Modifier.fillMaxWidth()) {
                     SettingToggle(stringResource(R.string.setting_image_previews), s.imagePreviewsEnabled) {
                         onUpdate { copy(imagePreviewsEnabled = !imagePreviewsEnabled) }
@@ -1051,7 +1066,7 @@ fun SettingsScreen(
                 }
             }
 
-            item {
+            item(key = "set_15") {
                 Column(Modifier.fillMaxWidth()) {
                     SettingToggle(stringResource(R.string.setting_avatars), s.avatarsEnabled) {
                         onUpdate { copy(avatarsEnabled = !avatarsEnabled) }
@@ -1060,7 +1075,7 @@ fun SettingsScreen(
                 }
             }
 
-            item {
+            item(key = "set_16") {
                 Column(Modifier.fillMaxWidth()) {
                     SettingToggle(stringResource(R.string.setting_link_previews), s.linkPreviewsEnabled) {
                         onUpdate { copy(linkPreviewsEnabled = !linkPreviewsEnabled) }
@@ -1070,7 +1085,7 @@ fun SettingsScreen(
             }
 
             if (s.imagePreviewsEnabled || s.linkPreviewsEnabled) {
-                item {
+                item(key = "set_17") {
                     Column(Modifier.fillMaxWidth()) {
                         SettingToggle(stringResource(R.string.setting_previews_wifi_only), s.imagePreviewsWifiOnly) {
                             onUpdate { copy(imagePreviewsWifiOnly = !imagePreviewsWifiOnly) }
@@ -1084,13 +1099,13 @@ fun SettingsScreen(
 
             if (onePage || current == SettingsCategory.CHAT) {
             if (onePage) item(key = "hdr_CHAT") { OnePageHeader(SettingsCategory.CHAT) }
-            item {
+            item(key = "set_18") {
                 SettingToggle(stringResource(R.string.setting_colorise_nicks), s.colorizeNicks) { onUpdate { copy(colorizeNicks = !colorizeNicks) } }
                 SettingToggle(stringResource(R.string.setting_show_nick_icons), s.showNickIcons) { onUpdate { copy(showNickIcons = !showNickIcons) } }
             }
 
             // Own nick colour: Auto (hash-based) or Custom (colour wheel)
-            item {
+            item(key = "set_19") {
                 var showPicker by remember { mutableStateOf(false) }
                 val customArgb = s.ownNickColorInt
                 val customColor = if (customArgb != null) Color(customArgb) else null
@@ -1153,20 +1168,20 @@ fun SettingsScreen(
                 }
             }
 
-            item {
+            item(key = "set_20") {
                 SettingToggle(stringResource(R.string.setting_mirc_colours), s.mircColorsEnabled) { onUpdate { copy(mircColorsEnabled = !mircColorsEnabled) } }
             }
 
-            item {
+            item(key = "set_21") {
                 SettingToggle(stringResource(R.string.setting_ansi_colours), s.ansiColorsEnabled) { onUpdate { copy(ansiColorsEnabled = !ansiColorsEnabled) } }
             }
-            item {
+            item(key = "set_22") {
                 SettingToggle(stringResource(R.string.setting_art_detection), s.artDetectionEnabled) { onUpdate { copy(artDetectionEnabled = !artDetectionEnabled) } }
             }
-            item { SettingToggle(stringResource(R.string.setting_color_channel_events), s.colorChannelEvents) { onUpdate { copy(colorChannelEvents = !colorChannelEvents) } } }
-            item { SettingToggle(stringResource(R.string.setting_show_topic_bar), s.showTopicBar) { onUpdate { copy(showTopicBar = !showTopicBar) } } }
-            item { SettingToggle(stringResource(R.string.setting_show_timestamps), s.showTimestamps) { onUpdate { copy(showTimestamps = !showTimestamps) } } }
-            item {
+            item(key = "set_23") { SettingToggle(stringResource(R.string.setting_color_channel_events), s.colorChannelEvents) { onUpdate { copy(colorChannelEvents = !colorChannelEvents) } } }
+            item(key = "set_24") { SettingToggle(stringResource(R.string.setting_show_topic_bar), s.showTopicBar) { onUpdate { copy(showTopicBar = !showTopicBar) } } }
+            item(key = "set_25") { SettingToggle(stringResource(R.string.setting_show_timestamps), s.showTimestamps) { onUpdate { copy(showTimestamps = !showTimestamps) } } }
+            item(key = "set_26") {
                 OutlinedTextField(
                     value = s.timestampFormat,
                     onValueChange = { v -> onUpdate { copy(timestampFormat = v) } },
@@ -1175,8 +1190,8 @@ fun SettingsScreen(
                     modifier = Modifier.fillMaxWidth()
                 )
             }
-            item { TimestampStylePicker(s.timestampStyle) { v -> onUpdate { copy(timestampStyle = v) } } }
-            item {
+            item(key = "set_27") { TimestampStylePicker(s.timestampStyle) { v -> onUpdate { copy(timestampStyle = v) } } }
+            item(key = "set_28") {
                 var showPicker by remember { mutableStateOf(false) }
                 val tsColor = s.timestampColorInt?.let { Color(it) }
 
@@ -1234,16 +1249,16 @@ fun SettingsScreen(
                     }
                 }
             }
-            item { NickStylePicker(s.nickStyle) { v -> onUpdate { copy(nickStyle = v) } } }
-            item {
+            item(key = "set_29") { NickStylePicker(s.nickStyle) { v -> onUpdate { copy(nickStyle = v) } } }
+            item(key = "set_30") {
                 ChatFormatPreview(
                     timestampStyle = s.timestampStyle,
                     timestampColor = s.timestampColorInt?.let { Color(it) },
                     nickStyle = s.nickStyle,
                 )
             }
-            item { SettingToggle(stringResource(R.string.setting_hide_motd), s.hideMotdOnConnect) { onUpdate { copy(hideMotdOnConnect = !hideMotdOnConnect) } } }
-            item {
+            item(key = "set_31") { SettingToggle(stringResource(R.string.setting_hide_motd), s.hideMotdOnConnect) { onUpdate { copy(hideMotdOnConnect = !hideMotdOnConnect) } } }
+            item(key = "set_32") {
                 ChannelEventsCard(
                     s = s,
                     // The window applies wherever the filter is on, including a channel's own setting.
@@ -1251,12 +1266,12 @@ fun SettingsScreen(
                     onUpdate = onUpdate,
                 )
             }
-            item { SectionTitle(stringResource(R.string.section_landscape)) }
-            item { SettingToggle(stringResource(R.string.setting_show_buffers_default), s.defaultShowBufferList) { onUpdate { copy(defaultShowBufferList = !defaultShowBufferList) } } }
-            item { SettingToggle(stringResource(R.string.setting_show_nicklist_default), s.defaultShowNickList) { onUpdate { copy(defaultShowNickList = !defaultShowNickList) } } }
+            item(key = "set_33") { SectionTitle(stringResource(R.string.section_landscape)) }
+            item(key = "set_34") { SettingToggle(stringResource(R.string.setting_show_buffers_default), s.defaultShowBufferList) { onUpdate { copy(defaultShowBufferList = !defaultShowBufferList) } } }
+            item(key = "set_35") { SettingToggle(stringResource(R.string.setting_show_nicklist_default), s.defaultShowNickList) { onUpdate { copy(defaultShowNickList = !defaultShowNickList) } } }
 
-            item { SectionTitle(stringResource(R.string.section_portrait)) }
-            item {
+            item(key = "set_36") { SectionTitle(stringResource(R.string.section_portrait)) }
+            item(key = "set_37") {
                 Column {
                     SettingToggle(stringResource(R.string.setting_portrait_nicklist_overlay), s.portraitNicklistOverlay) {
                         onUpdate { copy(portraitNicklistOverlay = !portraitNicklistOverlay) }
@@ -1269,8 +1284,8 @@ fun SettingsScreen(
                 }
             }
 
-            item { SectionTitle(stringResource(R.string.section_paste_guard)) }
-            item {
+            item(key = "set_38") { SectionTitle(stringResource(R.string.section_paste_guard)) }
+            item(key = "set_39") {
                 Column(Modifier.fillMaxWidth()) {
                     SettingToggle(stringResource(R.string.setting_paste_guard), s.pasteGuardEnabled) {
                         onUpdate { copy(pasteGuardEnabled = !pasteGuardEnabled) }
@@ -1287,7 +1302,7 @@ fun SettingsScreen(
                     )
                 }
             }
-            item {
+            item(key = "set_40") {
                 Column(Modifier.fillMaxWidth()) {
                     Text(stringResource(R.string.setting_paste_service_desc), style = MaterialTheme.typography.bodySmall)
                     Spacer(Modifier.height(4.dp))
@@ -1310,7 +1325,7 @@ fun SettingsScreen(
 
             if (onePage || current == SettingsCategory.ALIASES) {
             if (onePage) item(key = "hdr_ALIASES") { OnePageHeader(SettingsCategory.ALIASES) }
-            item {
+            item(key = "set_41") {
                 Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)) {
                     Text(
                         "Define your own commands. In the expansion use \$channel (current buffer), " +
@@ -1385,9 +1400,9 @@ fun SettingsScreen(
             if (onePage || current == SettingsCategory.HIGHLIGHTS) {
             if (onePage) item(key = "hdr_HIGHLIGHTS") { OnePageHeader(SettingsCategory.HIGHLIGHTS) }
 
-            item { SettingToggle(stringResource(R.string.setting_highlight_on_nick), s.highlightOnNick) { onUpdate { copy(highlightOnNick = !highlightOnNick) } } }
+            item(key = "set_42") { SettingToggle(stringResource(R.string.setting_highlight_on_nick), s.highlightOnNick) { onUpdate { copy(highlightOnNick = !highlightOnNick) } } }
 
-            item {
+            item(key = "set_43") {
                 var wordsText by remember(s.extraHighlightWords) { mutableStateOf(s.extraHighlightWords.joinToString("\n")) }
                 OutlinedTextField(
                     value = wordsText,
@@ -1407,7 +1422,7 @@ fun SettingsScreen(
             if (onePage || current == SettingsCategory.IRC) {
             if (onePage) item(key = "hdr_IRC") { OnePageHeader(SettingsCategory.IRC) }
 
-            item {
+            item(key = "set_44") {
                 Card(Modifier.fillMaxWidth()) {
                     Row(
                         Modifier.fillMaxWidth().padding(12.dp),
@@ -1422,7 +1437,7 @@ fun SettingsScreen(
                 }
             }
 
-            item {
+            item(key = "set_45") {
                 Card(Modifier.fillMaxWidth()) {
                     Row(
                         Modifier.fillMaxWidth().padding(12.dp),
@@ -1437,7 +1452,7 @@ fun SettingsScreen(
                 }
             }
 
-            item {
+            item(key = "set_46") {
                 Column(Modifier.fillMaxWidth()) {
                     SettingToggle(stringResource(R.string.setting_script_images), s.scriptImagesEnabled) {
                         onUpdate { copy(scriptImagesEnabled = !scriptImagesEnabled) }
@@ -1446,7 +1461,7 @@ fun SettingsScreen(
                 }
             }
 
-            item {
+            item(key = "set_47") {
                 Card(Modifier.fillMaxWidth()) {
                     Row(
                         Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(16.dp)).toggleable(value = s.rawLog, role = Role.Switch, onValueChange = { want -> onUpdate { copy(rawLog = want) } }).padding(12.dp),
@@ -1465,7 +1480,7 @@ fun SettingsScreen(
                 }
             }
 
-            item {
+            item(key = "set_48") {
                 OutlinedTextField(
                     value = s.quitMessage,
                     onValueChange = { v -> onUpdate { copy(quitMessage = v) } },
@@ -1475,7 +1490,7 @@ fun SettingsScreen(
                 )
             }
 
-            item {
+            item(key = "set_49") {
                 OutlinedTextField(
                     value = s.partMessage,
                     onValueChange = { v -> onUpdate { copy(partMessage = v) } },
@@ -1484,7 +1499,7 @@ fun SettingsScreen(
                     singleLine = true
                 )
             }
-            item {
+            item(key = "set_50") {
                 Column(Modifier.fillMaxWidth()) {
                     SettingToggle(stringResource(R.string.setting_auto_away), s.autoAwayEnabled) {
                         onUpdate { copy(autoAwayEnabled = !autoAwayEnabled) }
@@ -1515,8 +1530,8 @@ fun SettingsScreen(
                     }
                 }
             }
-            item { SettingToggle(stringResource(R.string.setting_connection_status), s.showConnectionStatusNotification) { onUpdate { copy(showConnectionStatusNotification = !showConnectionStatusNotification) } } }
-            item {
+            item(key = "set_51") { SettingToggle(stringResource(R.string.setting_connection_status), s.showConnectionStatusNotification) { onUpdate { copy(showConnectionStatusNotification = !showConnectionStatusNotification) } } }
+            item(key = "set_52") {
                 SettingToggle(
                     stringResource(R.string.setting_keep_alive),
                     s.keepAliveInBackground
@@ -1541,7 +1556,7 @@ fun SettingsScreen(
                 }
             }
 
-            item {
+            item(key = "set_53") {
                 // Only meaningful with keep-alive on: without the foreground service a
                 // boot-time connection is killed almost immediately, so the toggle is
                 // disabled (and forced off) rather than doing nothing.
@@ -1591,9 +1606,9 @@ fun SettingsScreen(
                 }
             }
 
-            item { SettingToggle(stringResource(R.string.setting_auto_reconnect), s.autoReconnectEnabled) { onUpdate { copy(autoReconnectEnabled = !autoReconnectEnabled) } } }
+            item(key = "set_54") { SettingToggle(stringResource(R.string.setting_auto_reconnect), s.autoReconnectEnabled) { onUpdate { copy(autoReconnectEnabled = !autoReconnectEnabled) } } }
 
-            item {
+            item(key = "set_55") {
                 // Web Push. Needs both a distributor app on the device and a server that supports the extension
                 val distributors = remember { com.boxlabs.hexdroid.push.WebPushManager.availableDistributors(ctx) }
                 val current = com.boxlabs.hexdroid.push.WebPushManager.currentDistributor(ctx)
@@ -1647,7 +1662,7 @@ fun SettingsScreen(
                 }
             }
 
-            item {
+            item(key = "set_56") {
                 Column(Modifier.fillMaxWidth()) {
                     Text(stringResource(R.string.setting_reconnect_interval), style = MaterialTheme.typography.titleSmall)
                     Text(stringResource(R.string.setting_reconnect_interval_desc), style = MaterialTheme.typography.bodySmall)
@@ -1663,7 +1678,7 @@ fun SettingsScreen(
                 }
             }
 
-            item {
+            item(key = "set_57") {
                 Column(Modifier.fillMaxWidth()) {
                     SettingToggle(stringResource(R.string.setting_rejoin_on_kick), s.rejoinOnKick) {
                         onUpdate { copy(rejoinOnKick = !rejoinOnKick) }
@@ -1676,7 +1691,7 @@ fun SettingsScreen(
                 }
             }
 
-            item {
+            item(key = "set_58") {
                 Column(Modifier.fillMaxWidth()) {
                     SettingToggle(stringResource(R.string.setting_nick_regain), s.nickRegainEnabled) {
                         onUpdate { copy(nickRegainEnabled = !nickRegainEnabled) }
@@ -1693,11 +1708,11 @@ fun SettingsScreen(
             if (onePage || current == SettingsCategory.NOTIFICATIONS) {
             if (onePage) item(key = "hdr_NOTIFICATIONS") { OnePageHeader(SettingsCategory.NOTIFICATIONS) }
 
-            item { SettingToggle(stringResource(R.string.setting_enable_notifications), s.notificationsEnabled) { onUpdate { copy(notificationsEnabled = !notificationsEnabled) } } }
-            item { SettingToggle(stringResource(R.string.setting_notify_highlights), s.notifyOnHighlights) { onUpdate { copy(notifyOnHighlights = !notifyOnHighlights) } } }
-            item { SettingToggle(stringResource(R.string.setting_notify_pm), s.notifyOnPrivateMessages) { onUpdate { copy(notifyOnPrivateMessages = !notifyOnPrivateMessages) } } }
+            item(key = "set_59") { SettingToggle(stringResource(R.string.setting_enable_notifications), s.notificationsEnabled) { onUpdate { copy(notificationsEnabled = !notificationsEnabled) } } }
+            item(key = "set_60") { SettingToggle(stringResource(R.string.setting_notify_highlights), s.notifyOnHighlights) { onUpdate { copy(notifyOnHighlights = !notifyOnHighlights) } } }
+            item(key = "set_61") { SettingToggle(stringResource(R.string.setting_notify_pm), s.notifyOnPrivateMessages) { onUpdate { copy(notifyOnPrivateMessages = !notifyOnPrivateMessages) } } }
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                item {
+                item(key = "set_62") {
                     Column(Modifier.fillMaxWidth()) {
                         SettingToggle(stringResource(R.string.setting_bubbles), s.bubblesEnabled) {
                             onUpdate { copy(bubblesEnabled = !bubblesEnabled) }
@@ -1706,7 +1721,7 @@ fun SettingsScreen(
                     }
                 }
             }
-            item {
+            item(key = "set_63") {
                 Column(Modifier.fillMaxWidth()) {
                     SettingToggle(stringResource(R.string.setting_notify_list_alerts), s.notifyListAlerts) {
                         onUpdate { copy(notifyListAlerts = !notifyListAlerts) }
@@ -1714,10 +1729,10 @@ fun SettingsScreen(
                     Text(stringResource(R.string.setting_notify_list_alerts_desc), style = MaterialTheme.typography.bodySmall)
                 }
             }
-            item { SettingToggle(stringResource(R.string.setting_sound_highlight), s.playSoundOnHighlight) { onUpdate { copy(playSoundOnHighlight = !playSoundOnHighlight) } } }
-            item { SettingToggle(stringResource(R.string.setting_vibrate_highlight), s.vibrateOnHighlight) { onUpdate { copy(vibrateOnHighlight = !vibrateOnHighlight) } } }
+            item(key = "set_64") { SettingToggle(stringResource(R.string.setting_sound_highlight), s.playSoundOnHighlight) { onUpdate { copy(playSoundOnHighlight = !playSoundOnHighlight) } } }
+            item(key = "set_65") { SettingToggle(stringResource(R.string.setting_vibrate_highlight), s.vibrateOnHighlight) { onUpdate { copy(vibrateOnHighlight = !vibrateOnHighlight) } } }
             if (s.vibrateOnHighlight) {
-                item {
+                item(key = "set_66") {
                     VibrateIntensityPicker(current = s.vibrateIntensity) { picked ->
                         onUpdate { copy(vibrateIntensity = picked) }
                     }
@@ -1729,16 +1744,16 @@ fun SettingsScreen(
             if (onePage || current == SettingsCategory.ACCESSIBILITY) {
             if (onePage) item(key = "hdr_ACCESSIBILITY") { OnePageHeader(SettingsCategory.ACCESSIBILITY) }
 
-            item { SettingToggle(stringResource(R.string.setting_read_messages_aloud), s.readMessagesAloud) { onUpdate { copy(readMessagesAloud = !readMessagesAloud) } } }
+            item(key = "set_67") { SettingToggle(stringResource(R.string.setting_read_messages_aloud), s.readMessagesAloud) { onUpdate { copy(readMessagesAloud = !readMessagesAloud) } } }
             if (s.readMessagesAloud) {
-                item {
+                item(key = "set_68") {
                     Column(Modifier.fillMaxWidth()) {
                         SettingToggle(stringResource(R.string.setting_read_events_aloud), s.readEventsAloud) { onUpdate { copy(readEventsAloud = !readEventsAloud) } }
                         Text(stringResource(R.string.setting_read_events_aloud_desc), style = MaterialTheme.typography.bodySmall)
                     }
                 }
-                item { SettingToggle(stringResource(R.string.setting_read_own_messages_aloud), s.readOwnMessagesAloud) { onUpdate { copy(readOwnMessagesAloud = !readOwnMessagesAloud) } } }
-                item {
+                item(key = "set_69") { SettingToggle(stringResource(R.string.setting_read_own_messages_aloud), s.readOwnMessagesAloud) { onUpdate { copy(readOwnMessagesAloud = !readOwnMessagesAloud) } } }
+                item(key = "set_70") {
                     Column(Modifier.fillMaxWidth()) {
                         ChoicePicker(
                             label = stringResource(R.string.setting_speech_engine),
@@ -1751,7 +1766,7 @@ fun SettingsScreen(
                         Text(stringResource(R.string.setting_speech_engine_desc), style = MaterialTheme.typography.bodySmall)
                     }
                 }
-                item {
+                item(key = "set_71") {
                     ChoicePicker(
                         label = stringResource(R.string.setting_speech_order),
                         choices = listOf(
@@ -1771,13 +1786,13 @@ fun SettingsScreen(
                         current = s.speechTime,
                     ) { v -> onUpdate { copy(speechTime = v) } }
                 }
-                item {
+                item(key = "set_72") {
                     Column(Modifier.fillMaxWidth()) {
                         SettingToggle(stringResource(R.string.setting_speech_strip_brackets), s.speechStripBrackets) { onUpdate { copy(speechStripBrackets = !speechStripBrackets) } }
                         Text(stringResource(R.string.setting_speech_strip_brackets_desc), style = MaterialTheme.typography.bodySmall)
                     }
                 }
-                item {
+                item(key = "set_73") {
                     Column(Modifier.fillMaxWidth()) {
                         OutlinedTextField(
                             value = s.speechTemplate,
@@ -1796,10 +1811,10 @@ fun SettingsScreen(
             if (onePage || current == SettingsCategory.LOGGING) {
             if (onePage) item(key = "hdr_LOGGING") { OnePageHeader(SettingsCategory.LOGGING) }
 
-            item { SettingToggle(stringResource(R.string.setting_enable_logging), s.loggingEnabled) { onUpdate { copy(loggingEnabled = !loggingEnabled) } } }
-            item { SettingToggle(stringResource(R.string.setting_log_server), s.logServerBuffer) { onUpdate { copy(logServerBuffer = !logServerBuffer) } } }
+            item(key = "set_74") { SettingToggle(stringResource(R.string.setting_enable_logging), s.loggingEnabled) { onUpdate { copy(loggingEnabled = !loggingEnabled) } } }
+            item(key = "set_75") { SettingToggle(stringResource(R.string.setting_log_server), s.logServerBuffer) { onUpdate { copy(logServerBuffer = !logServerBuffer) } } }
 
-            item {
+            item(key = "set_76") {
                 val label = if (s.logFolderUri.isNullOrBlank()) stringResource(R.string.setting_log_internal) else stringResource(R.string.setting_log_custom)
                 Column(Modifier.fillMaxWidth()) {
                     Text(stringResource(R.string.setting_log_folder), style = MaterialTheme.typography.titleSmall)
@@ -1884,7 +1899,7 @@ fun SettingsScreen(
                 }
             }
 
-            item {
+            item(key = "set_77") {
                 NumberSettingField(
                     value = s.retentionDays,
                     range = 0..365,
@@ -1899,7 +1914,7 @@ fun SettingsScreen(
                 )
             }
 
-            item {
+            item(key = "set_78") {
                 NumberSettingField(
                     value = s.maxScrollbackLines,
                     range = 200..5000,
@@ -1913,7 +1928,7 @@ fun SettingsScreen(
             if (onePage || current == SettingsCategory.PRIVACY) {
             if (onePage) item(key = "hdr_PRIVACY") { OnePageHeader(SettingsCategory.PRIVACY) }
 
-            item {
+            item(key = "set_79") {
                 Column(Modifier.fillMaxWidth()) {
                     SettingToggle(stringResource(R.string.setting_send_typing), s.sendTypingIndicator) {
                         onUpdate { copy(sendTypingIndicator = !sendTypingIndicator) }
@@ -1922,7 +1937,7 @@ fun SettingsScreen(
                 }
             }
 
-            item {
+            item(key = "set_80") {
                 Column(Modifier.fillMaxWidth()) {
                     SettingToggle(stringResource(R.string.setting_receive_typing), s.receiveTypingIndicator) {
                         onUpdate { copy(receiveTypingIndicator = !receiveTypingIndicator) }
@@ -1931,7 +1946,7 @@ fun SettingsScreen(
                 }
             }
 
-            item {
+            item(key = "set_81") {
                 Column(Modifier.fillMaxWidth()) {
                     SettingToggle(stringResource(R.string.setting_read_receipts), s.readReceiptsEnabled) {
                         onUpdate { copy(readReceiptsEnabled = !readReceiptsEnabled) }
@@ -1940,7 +1955,7 @@ fun SettingsScreen(
                 }
             }
 
-            item {
+            item(key = "set_82") {
                 Column(Modifier.fillMaxWidth()) {
                     SettingToggle(stringResource(R.string.setting_ctcp_replies), s.ctcpRepliesEnabled) {
                         onUpdate { copy(ctcpRepliesEnabled = !ctcpRepliesEnabled) }
@@ -1954,7 +1969,7 @@ fun SettingsScreen(
             if (onePage || current == SettingsCategory.HISTORY) {
             if (onePage) item(key = "hdr_HISTORY") { OnePageHeader(SettingsCategory.HISTORY) }
 
-            item {
+            item(key = "set_83") {
                 Column(Modifier.fillMaxWidth()) {
                     Text(stringResource(R.string.setting_history_limit), style = MaterialTheme.typography.titleSmall)
                     Text(stringResource(R.string.setting_history_limit_desc), style = MaterialTheme.typography.bodySmall)
@@ -1968,23 +1983,23 @@ fun SettingsScreen(
                 }
             }
 
-            item { SettingToggle(stringResource(R.string.setting_count_unread), s.ircHistoryCountsAsUnread) { onUpdate { copy(ircHistoryCountsAsUnread = !ircHistoryCountsAsUnread) } } }
-            item { SettingToggle(stringResource(R.string.setting_trigger_notif), s.ircHistoryTriggersNotifications) { onUpdate { copy(ircHistoryTriggersNotifications = !ircHistoryTriggersNotifications) } } }
+            item(key = "set_84") { SettingToggle(stringResource(R.string.setting_count_unread), s.ircHistoryCountsAsUnread) { onUpdate { copy(ircHistoryCountsAsUnread = !ircHistoryCountsAsUnread) } } }
+            item(key = "set_85") { SettingToggle(stringResource(R.string.setting_trigger_notif), s.ircHistoryTriggersNotifications) { onUpdate { copy(ircHistoryTriggersNotifications = !ircHistoryTriggersNotifications) } } }
 
             }
 
             if (onePage || current == SettingsCategory.TRANSFERS) {
             if (onePage) item(key = "hdr_TRANSFERS") { OnePageHeader(SettingsCategory.TRANSFERS) }
 
-            item { SettingToggle(stringResource(R.string.setting_enable_dcc), s.dccEnabled) { onUpdate { copy(dccEnabled = !dccEnabled) } } }
+            item(key = "set_86") { SettingToggle(stringResource(R.string.setting_enable_dcc), s.dccEnabled) { onUpdate { copy(dccEnabled = !dccEnabled) } } }
 
             if (s.dccEnabled) {
-                item {
+                item(key = "set_87") {
                     SettingToggle(stringResource(R.string.setting_dcc_secure), s.dccSecure) {
                         onUpdate { copy(dccSecure = !dccSecure) }
                     }
                 }
-                item {
+                item(key = "set_88") {
                     Text(
                         stringResource(R.string.setting_dcc_secure_desc),
                         style = MaterialTheme.typography.bodySmall,
@@ -1993,7 +2008,7 @@ fun SettingsScreen(
                 }
             }
 
-            item {
+            item(key = "set_89") {
                 val dccFolderLabel = if (s.dccDownloadFolderUri.isNullOrBlank()) stringResource(R.string.setting_dcc_downloads_default) else stringResource(R.string.setting_dcc_downloads_custom)
                 Column(Modifier.fillMaxWidth()) {
                     Text(stringResource(R.string.setting_download_folder), style = MaterialTheme.typography.titleSmall)
@@ -2016,7 +2031,7 @@ fun SettingsScreen(
                 }
             }
 
-            item {
+            item(key = "set_90") {
                 NumberSettingField(
                     value = s.dccIncomingPortMin,
                     range = 1..65535,
@@ -2027,7 +2042,7 @@ fun SettingsScreen(
                 )
             }
 
-            item {
+            item(key = "set_91") {
                 NumberSettingField(
                     value = s.dccIncomingPortMax,
                     range = 1..65535,
@@ -2043,7 +2058,7 @@ fun SettingsScreen(
             if (onePage || current == SettingsCategory.BACKUP) {
             if (onePage) item(key = "hdr_BACKUP") { OnePageHeader(SettingsCategory.BACKUP) }
 
-            item {
+            item(key = "set_92") {
                 Column(Modifier.fillMaxWidth()) {
                     Text(
                         stringResource(R.string.setting_backup_export_desc),
@@ -2069,7 +2084,7 @@ fun SettingsScreen(
                 }
             }
 
-            item { Spacer(Modifier.height(16.dp)) }
+            item(key = "set_93") { Spacer(Modifier.height(16.dp)) }
                 }
             }
             }
@@ -2761,21 +2776,24 @@ private fun SpacingStepRow(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(bottom = 6.dp)
         )
+        // One choice of three, so each says whether it's the one chosen, not just its look.
         Row(
-            Modifier.fillMaxWidth(),
+            Modifier.fillMaxWidth().selectableGroup(),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             steps.forEach { (value, labelRes) ->
                 val selected = kotlin.math.abs(current - value) < 0.02f
+                val choice = Modifier.weight(1f).focusHighlight(RoundedCornerShape(50))
+                    .semantics { this.selected = selected; role = Role.RadioButton }
                 if (selected) {
                     Button(
                         onClick = { onSelect(value) },
-                        modifier = Modifier.weight(1f).focusHighlight(RoundedCornerShape(50))
+                        modifier = choice
                     ) { Text(stringResource(labelRes), style = MaterialTheme.typography.labelLarge) }
                 } else {
                     OutlinedButton(
                         onClick = { onSelect(value) },
-                        modifier = Modifier.weight(1f).focusHighlight(RoundedCornerShape(50))
+                        modifier = choice
                     ) { Text(stringResource(labelRes), style = MaterialTheme.typography.labelLarge) }
                 }
             }

@@ -701,6 +701,8 @@
     <string name="setting_ui_font">Arayüz yazı tipi</string>
     <string name="setting_chat_font">Sohbet yazı tipi</string>
     <string name="setting_font_size_label">Yazı tipi boyutu</string>
+    <string name="settings_search_none">Eşleşen ayar yok</string>
+    <string name="settings_search_count">Sonuçlar: %1$d</string>
     <string name="setting_line_spacing_label">Sohbet satır aralığı</string>
     <string name="setting_line_spacing_desc">Bir mesajla bir sonraki arasındaki boşluk. Metin boyutu değişmez.</string>
     <string name="setting_font_line_height_label">Yazı tipi satır yüksekliği</string>

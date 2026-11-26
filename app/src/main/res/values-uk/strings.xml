@@ -1712,6 +1712,9 @@
     <string name="core_accept_full">Список дозволених заповнений.</string>
     <string name="core_accept_exists">%1$s уже у списку дозволених.</string>
     <string name="core_accept_not">%1$s немає у списку дозволених.</string>
+    <string name="core_silence_entry">Заблоковано на сервері: %1$s</string>
+    <string name="core_silence_end">Кінець списку блокування сервера</string>
+    <string name="core_silence_full">Список блокування сервера заповнений, тож %1$s ігнорується лише на цьому пристрої.</string>
     <!-- IrcViewModel: setup, credentials, backup and restore -->
     <string name="vm_netcallback_failed">Не вдалося зареєструвати мережевий зворотний виклик: %1$s. Автоперепідключення після зміни мережі може не працювати на цьому пристрої.</string>
     <string name="vm_keystore_error">помилка keystore</string>
@@ -2068,6 +2071,7 @@
     <string name="cmd_znc">Надсилає команду до *status ZNC</string>
     <string name="cmd_otr">Шифрування Off-the-Record в особистій розмові</string>
     <string name="cmd_accept">Дозволити комусь писати вам при +g; -nick прибирає, * показує список</string>
+    <string name="cmd_silence">Заблокувати на сервері: +маска додає, -маска прибирає, без аргументів показує</string>
     <string name="cmd_playback">Надіслати команду модулю playback у ZNC</string>
     <string name="cmd_controlpanel">Надіслати команду модулю controlpanel у ZNC</string>
     <string name="cmd_bouncerserv">Надсилає команду до BouncerServ soju</string>

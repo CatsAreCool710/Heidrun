@@ -404,6 +404,13 @@ class IrcClient(val config: IrcConfig) {
      */
     @Volatile internal var monitorLimit: Int = -1
 
+    /** SILENCE=<n> from ISUPPORT, server-side ignore; -1 when not offered. */
+    @Volatile internal var silenceLimit: Int = -1
+    /** Masks the ignore list wants silenced, by lower case, and those the server has. Guarded by notifyLock. */
+    internal val silenceWanted = LinkedHashMap<String, String>()
+    internal val silenceSent = LinkedHashMap<String, String>()
+    @Volatile internal var silenceGiven = false
+
     /** WATCH=<n> from ISUPPORT, the older notify list of UnrealIRCd and others; -1 when not offered. */
     @Volatile internal var watchLimit: Int = -1
 
@@ -2332,6 +2339,12 @@ class IrcClient(val config: IrcConfig) {
         notifyListGiven = false
         notifyStarted = false
         notifyMotdDone = false
+        silenceLimit = -1
+        silenceGiven = false
+        synchronized(notifyLock) {
+            silenceWanted.clear()
+            silenceSent.clear()
+        }
         clientTagDeny = null
         filehostUrl = null
         networkIconUrl = null

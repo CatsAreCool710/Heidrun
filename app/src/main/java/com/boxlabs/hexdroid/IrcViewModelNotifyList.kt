@@ -110,6 +110,35 @@ internal fun IrcViewModel.maybeSendNotifyList(netId: String) {
     setNetConn(netId) { it.copy(watchOnline = emptySet(), watchOffline = emptySet(), monitorSupported = true) }
     val nicks = notifyListFor(netId)
     viewModelScope.launch { runCatching { c.notifyStart(nicks) } }
+    syncSilence(netId)
+}
+
+/**
+ * Ignore entries that drop all of someone's private traffic (messages, notices, CTCP and
+ * invites, as /ignore does by default) as SILENCE masks. A plain nick becomes nick!*@*. Masks
+ * that would match everyone are left out.
+ */
+internal fun silenceMasks(profile: com.boxlabs.hexdroid.data.NetworkProfile): List<String> {
+    val needed = setOf(
+        com.boxlabs.hexdroid.data.IgnoreType.PRIVATE, com.boxlabs.hexdroid.data.IgnoreType.NOTICES,
+        com.boxlabs.hexdroid.data.IgnoreType.CTCP, com.boxlabs.hexdroid.data.IgnoreType.INVITES,
+    )
+    return profile.ignoredNicks.mapNotNull { entry ->
+        val e = entry.trim()
+        if (e.isEmpty() || ' ' in e) return@mapNotNull null
+        if (!com.boxlabs.hexdroid.data.IgnoreRules.typesFor(profile.ignoreLevels, e).containsAll(needed)) return@mapNotNull null
+        val mask = if (com.boxlabs.hexdroid.data.IgnoreRules.isHostMask(e)) e else "$e!*@*"
+        mask.takeIf { m -> m.any { it != '*' && it != '!' && it != '@' && it != '?' } }
+    }
+}
+
+/** Sends [netId]'s current SILENCE masks to its connection, which syncs the difference. */
+internal fun IrcViewModel.syncSilence(netId: String) {
+    val c = runtimes[netId]?.client ?: return
+    if (!c.registered) return
+    val profile = _state.value.networks.firstOrNull { it.id == netId } ?: return
+    val masks = silenceMasks(profile)
+    viewModelScope.launch { runCatching { c.silenceSync(masks) } }
 }
 
 /**

@@ -1712,6 +1712,9 @@
     <string name="core_accept_full">Kabul listeniz dolu.</string>
     <string name="core_accept_exists">%1$s zaten kabul listenizde.</string>
     <string name="core_accept_not">%1$s kabul listenizde değil.</string>
+    <string name="core_silence_entry">Sunucuda engellendi: %1$s</string>
+    <string name="core_silence_end">Sunucunun engel listesinin sonu</string>
+    <string name="core_silence_full">Sunucunun engel listesi dolu, bu yüzden %1$s yalnızca bu cihazda yok sayılıyor.</string>
     <!-- IrcViewModel: setup, credentials, backup and restore -->
     <string name="vm_netcallback_failed">Ağ geri çağırma kaydı başarısız: %1$s. Bu cihazda ağ değişiminde otomatik yeniden bağlanma çalışmayabilir.</string>
     <string name="vm_keystore_error">keystore hatası</string>
@@ -2068,6 +2071,7 @@
     <string name="cmd_znc">ZNC *status birimine komut gönderir</string>
     <string name="cmd_otr">Özel konuşmada Off-the-Record şifreleme</string>
     <string name="cmd_accept">+g açıkken birinin size yazmasına izin ver; -nick kaldırır, * listeler</string>
+    <string name="cmd_silence">Sunucuda engelle: +maske ekler, -maske kaldırır, tek başına listeler</string>
     <string name="cmd_playback">ZNC\'nin playback modülüne komut gönder</string>
     <string name="cmd_controlpanel">ZNC\'nin controlpanel modülüne komut gönder</string>
     <string name="cmd_bouncerserv">soju BouncerServ birimine komut gönderir</string>

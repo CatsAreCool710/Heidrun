@@ -45,6 +45,7 @@ Heydrun's first release under its own name: HexDroid, taken rather too far for s
 
 ### Compatibility
 - The notify list works on servers without MONITOR, using WATCH or, failing that, asking once a minute with ISON.
+- On servers with SILENCE, people you ignore in private are blocked on the server too, so their messages never reach the phone.
 - User mode +g (CALLERID) is explained in words: who was blocked and how to let them through with `/accept`, and why a message to someone with +g wasn't delivered.
 - The side-by-side layout goes by width, so cover screens get the phone layout and tablets get the panes upright too. The chat keeps clear of camera cutouts, and folding, switching dark mode or connecting a keyboard no longer restarts the screen.
 

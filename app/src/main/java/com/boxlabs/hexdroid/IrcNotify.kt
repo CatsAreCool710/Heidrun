@@ -180,3 +180,31 @@ internal suspend fun ProducerScope<IrcEvent>.onWatchReply(params: List<String>, 
     val host = params.getOrNull(3)?.takeIf { it.isNotBlank() && it != "*" }
     send(IrcEvent.MonitorStatus(nick, online = online, timeMs = serverTime, ident = user, host = host))
 }
+
+/**
+ * Keeps the server's SILENCE list in step with [masks], the ignore entries that drop all private
+ * traffic, so those people's messages never reach this device. Only on servers offering SILENCE,
+ * and only once the MOTD has ended; until then the masks wait.
+ */
+suspend fun IrcClient.silenceSync(masks: List<String>) {
+    synchronized(notifyLock) {
+        silenceWanted.clear()
+        for (m in masks) silenceWanted[m.lowercase(Locale.ROOT)] = m
+    }
+    silenceGiven = true
+    silenceApply()
+}
+
+internal suspend fun IrcClient.silenceApply() {
+    if (!silenceGiven || !notifyMotdDone || silenceLimit == -1) return
+    val (add, remove) = synchronized(notifyLock) {
+        val gone = silenceSent.filterKeys { it !in silenceWanted }.values.toList()
+        gone.forEach { silenceSent.remove(it.lowercase(Locale.ROOT)) }
+        val room = (silenceLimit - silenceSent.size).coerceAtLeast(0)
+        val new = silenceWanted.filterKeys { it !in silenceSent }.values.take(room)
+        new.forEach { silenceSent[it.lowercase(Locale.ROOT)] = it }
+        new to gone
+    }
+    for (m in remove) sendBackground("SILENCE -$m")
+    for (m in add) sendBackground("SILENCE +$m")
+}

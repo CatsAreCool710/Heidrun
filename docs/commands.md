@@ -63,6 +63,7 @@ To send a message that starts with `/`, use `/say`. You can also make your own c
 | `/who <mask>` | Query users matching a mask |
 | `/ignore [nick]` | Ignore a user (no args = list ignored) |
 | `/unignore <nick>` | Remove a user from the ignore list |
+| `/silence [+mask \| -mask]` | Show the server's own block list, or add or remove a mask by hand. Ignored people are added for you on servers that offer it |
 | `/quit [reason]` | Quit IRC and disconnect |
 | `/disconnect [reason]` | Another name for /quit |
 

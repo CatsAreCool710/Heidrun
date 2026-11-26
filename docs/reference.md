@@ -49,7 +49,7 @@ Your own slash commands. Give each one a name, without the `/`, and the command 
 
 ## IRC
 
-- **Ignore list**: hides messages and DCC offers from the nicks you choose, per network.
+- **Ignore list**: hides messages and DCC offers from the nicks you choose, per network. On servers that offer SILENCE (UnrealIRCd, InspIRCd, Hybrid and others), anyone you ignore completely in private, as `/ignore` does by default, is also blocked on the server, so their private messages, notices and invites never reach your phone at all. If the server's list is full, the rest are ignored on your phone only.
 - **Scripts**: loads and manages `.hex` scripts. See [Scripting](scripting.md).
 - **Let scripts load images**: lets scripts show pictures from the internet, such as playing cards. On by default.
 - **Raw protocol log**: shows every line sent and received in a Raw buffer for each network. Passwords are hidden. Useful for reporting problems.

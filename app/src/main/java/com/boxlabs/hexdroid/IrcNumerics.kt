@@ -191,6 +191,7 @@ internal fun IrcClient.buildNumericHandlers(
                         "ELIST" -> elistTokens = null
                         "MONITOR" -> monitorLimit = -1
                         "WATCH" -> watchLimit = -1
+                        "SILENCE" -> silenceLimit = -1
                         "SOJU.IM/FILEHOST", "DRAFT/FILEHOST", "FILEHOST" -> filehostUrl = null
                         "DRAFT/ICON", "ICON" -> networkIconUrl = null
                         "BOT" -> botModeChar = null
@@ -290,6 +291,11 @@ internal fun IrcClient.buildNumericHandlers(
                     // by /monitor to report when the limit is reached.
                     "MONITOR" -> {
                         monitorLimit = if (v.isNullOrBlank()) Int.MAX_VALUE
+                                       else v.toIntOrNull()?.takeIf { it >= 0 } ?: Int.MAX_VALUE
+                    }
+                    // SILENCE=<n>: server-side ignore, kept in step with the ignore list.
+                    "SILENCE" -> {
+                        silenceLimit = if (v.isNullOrBlank()) Int.MAX_VALUE
                                        else v.toIntOrNull()?.takeIf { it >= 0 } ?: Int.MAX_VALUE
                     }
                     // WATCH=<n>: the older notify list, used when there's no MONITOR.
@@ -610,10 +616,12 @@ internal fun IrcClient.buildNumericHandlers(
         "376" to handler@{ _, _, _, _ ->
             notifyMotdDone = true
             notifyBegin()
+            silenceApply()
         },
         "422" to handler@{ _, _, _, _ ->
             notifyMotdDone = true
             notifyBegin()
+            silenceApply()
         },
         // ISON (303): our poll's answer, or a /ison typed by hand.
         "303" to handler@{ msg, serverTime, _, _ -> onIsonReply(this@buildNumericHandlers, msg.trailing ?: msg.params.drop(1).joinToString(" "), serverTime) },

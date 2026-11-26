@@ -1716,6 +1716,9 @@
     <string name="core_accept_full">Your accept list is full.</string>
     <string name="core_accept_exists">%1$s is already on your accept list.</string>
     <string name="core_accept_not">%1$s isn\'t on your accept list.</string>
+    <string name="core_silence_entry">Blocked on the server: %1$s</string>
+    <string name="core_silence_end">End of the server\'s block list</string>
+    <string name="core_silence_full">The server\'s block list is full, so %1$s is only ignored on this device.</string>
     <!-- IrcViewModel: setup, credentials, backup and restore -->
     <string name="vm_netcallback_failed">Network callback registration failed: %1$s. Auto-reconnect on network change may not work on this device.</string>
     <string name="vm_keystore_error">keystore error</string>
@@ -2075,6 +2078,7 @@
     <string name="cmd_znc">Send a command to ZNC\'s *status</string>
     <string name="cmd_otr">Off-the-Record encryption in a private conversation</string>
     <string name="cmd_accept">Let someone message you while you have +g; -nick removes them, * lists</string>
+    <string name="cmd_silence">Block someone on the server: +mask adds, -mask removes, alone lists</string>
     <string name="cmd_playback">Send a command to ZNC\'s playback module</string>
     <string name="cmd_controlpanel">Send a command to ZNC\'s controlpanel module</string>
     <string name="cmd_bouncerserv">Send a command to soju\'s BouncerServ</string>

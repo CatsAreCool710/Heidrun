@@ -2781,6 +2781,7 @@ fun startAddNetwork() {
             .distinctBy { it.lowercase() }
         val updated = net.copy(ignoredNicks = nextList)
         updateNetworkInState(updated)
+        syncSilence(netId)
         viewModelScope.launch { repo.upsertNetwork(updated) }
         val sel = _state.value.selectedBuffer
         val (selNet, _) = splitKey(sel)
@@ -2798,6 +2799,7 @@ fun startAddNetwork() {
         if (levels == net.ignoreLevels) return
         val updated = net.copy(ignoreLevels = levels)
         updateNetworkInState(updated)
+        syncSilence(netId)
         viewModelScope.launch { repo.upsertNetwork(updated) }
     }
 
@@ -2808,6 +2810,7 @@ fun startAddNetwork() {
         val nextList = net.ignoredNicks.filterNot { it.equals(base, ignoreCase = true) }
         val updated = net.copy(ignoredNicks = nextList, ignoreLevels = net.ignoreLevels - IgnoreRules.key(base))
         updateNetworkInState(updated)
+        syncSilence(netId)
         viewModelScope.launch { repo.upsertNetwork(updated) }
         val sel = _state.value.selectedBuffer
         val (selNet, _) = splitKey(sel)

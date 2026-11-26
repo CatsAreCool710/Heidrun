@@ -1712,6 +1712,9 @@
     <string name="core_accept_full">قائمة القبول ممتلئة.</string>
     <string name="core_accept_exists">%1$s موجود بالفعل في قائمة القبول.</string>
     <string name="core_accept_not">%1$s ليس في قائمة القبول.</string>
+    <string name="core_silence_entry">محظور على الخادم: %1$s</string>
+    <string name="core_silence_end">نهاية قائمة الحظر على الخادم</string>
+    <string name="core_silence_full">قائمة الحظر على الخادم ممتلئة، لذا يُتجاهل %1$s على هذا الجهاز فقط.</string>
     <!-- IrcViewModel: setup, credentials, backup and restore -->
     <string name="vm_netcallback_failed">فشل تسجيل استدعاء الشبكة: %1$s. قد لا تعمل إعادة الاتصال التلقائية عند تغيّر الشبكة على هذا الجهاز.</string>
     <string name="vm_keystore_error">خطأ في keystore</string>
@@ -2068,6 +2071,7 @@
     <string name="cmd_znc">يرسل أمراً إلى *status في ZNC</string>
     <string name="cmd_otr">تشفير Off-the-Record في محادثة خاصة</string>
     <string name="cmd_accept">السماح لشخص بمراسلتك أثناء +g؛ ‎-nick يزيله، و* يعرض القائمة</string>
+    <string name="cmd_silence">حظر شخص على الخادم: ‎+mask يضيف، ‎-mask يزيل، وحده يعرض القائمة</string>
     <string name="cmd_playback">إرسال أمر إلى وحدة playback في ZNC</string>
     <string name="cmd_controlpanel">إرسال أمر إلى وحدة controlpanel في ZNC</string>
     <string name="cmd_bouncerserv">يرسل أمراً إلى BouncerServ في soju</string>

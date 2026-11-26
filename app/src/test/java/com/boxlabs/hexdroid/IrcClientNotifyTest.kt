@@ -56,6 +56,43 @@ class IrcClientNotifyTest {
     }
 
     @Test
+    fun silenceFollowsTheIgnoreListOnceTheMotdIsOver() {
+        val h = server("SILENCE=2")
+        h.run { h.client.silenceSync(listOf("troll!*@*", "*!*@spam.example", "third!*@*")) }
+        // Only as many as the server allows.
+        assertEquals("SILENCE +troll!*@*", h.server.expect { it.startsWith("SILENCE") })
+        assertEquals("SILENCE +*!*@spam.example", h.server.expect { it.startsWith("SILENCE") })
+        // Unignoring someone takes them off, and makes room for the next.
+        h.run { h.client.silenceSync(listOf("*!*@spam.example", "third!*@*")) }
+        assertEquals("SILENCE -troll!*@*", h.server.expect { it.startsWith("SILENCE") })
+        assertEquals("SILENCE +third!*@*", h.server.expect { it.startsWith("SILENCE") })
+        // The server's echo of the change isn't shown as anything.
+        h.server.send(":me!u@h SILENCE +third!*@*")
+        h.sync("synced")
+        assertFalse(h.events.any { it is IrcEvent.ChatMessage || (it is IrcEvent.ServerText && it.text.contains("SILENCE +")) })
+    }
+
+    @Test
+    fun silenceIsLeftAloneWithoutServerSupport() {
+        val h = server("NICKLEN=30")
+        h.run { h.client.silenceSync(listOf("troll!*@*")) }
+        h.sync("synced")
+        assertFalse(h.server.pending().any { it.startsWith("SILENCE") })
+    }
+
+    @Test
+    fun onlyEntriesDroppingAllPrivateTrafficAreSilenced() {
+        val p = com.boxlabs.hexdroid.data.NetworkProfile(
+            id = "n", name = "n", host = "h", port = 6697, useTls = true, allowInvalidCerts = false,
+            nick = "me", altNick = null, username = "u", realname = "r",
+            saslEnabled = false, saslMechanism = SaslMechanism.PLAIN, caps = CapPrefs(), autoJoin = emptyList(),
+            ignoredNicks = listOf("troll", "*!*@spam.example", "chatty", "*", "*!*@*"),
+            ignoreLevels = mapOf("chatty" to setOf(com.boxlabs.hexdroid.data.IgnoreType.CHANNEL)),
+        )
+        assertEquals(listOf("troll!*@*", "*!*@spam.example"), silenceMasks(p))
+    }
+
+    @Test
     fun monitorIsUsedWhenOffered() {
         val h = server("MONITOR=100")
         h.run { h.client.notifyStart(listOf("alice", "bob")) }

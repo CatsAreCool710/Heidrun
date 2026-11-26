@@ -1712,6 +1712,9 @@
     <string name="core_accept_full">수락 목록이 가득 찼습니다.</string>
     <string name="core_accept_exists">%1$s 님은 이미 수락 목록에 있습니다.</string>
     <string name="core_accept_not">%1$s 님은 수락 목록에 없습니다.</string>
+    <string name="core_silence_entry">서버에서 차단됨: %1$s</string>
+    <string name="core_silence_end">서버 차단 목록 끝</string>
+    <string name="core_silence_full">서버 차단 목록이 가득 차서 %1$s 님은 이 기기에서만 무시됩니다.</string>
     <!-- IrcViewModel: setup, credentials, backup and restore -->
     <string name="vm_netcallback_failed">네트워크 콜백 등록에 실패했습니다: %1$s. 이 기기에서는 네트워크가 바뀔 때 자동 재연결이 동작하지 않을 수 있습니다.</string>
     <string name="vm_keystore_error">키스토어 오류</string>
@@ -2068,6 +2071,7 @@
     <string name="cmd_znc">ZNC의 *status에 명령을 보냅니다</string>
     <string name="cmd_otr">개인 대화의 Off-the-Record 암호화</string>
     <string name="cmd_accept">+g 상태에서 상대의 메시지 허용(-nick 제거, * 목록)</string>
+    <string name="cmd_silence">서버에서 차단(+mask 추가, -mask 제거, 단독으로 목록)</string>
     <string name="cmd_playback">ZNC playback 모듈에 명령 보내기</string>
     <string name="cmd_controlpanel">ZNC controlpanel 모듈에 명령 보내기</string>
     <string name="cmd_bouncerserv">soju의 BouncerServ에 명령을 보냅니다</string>

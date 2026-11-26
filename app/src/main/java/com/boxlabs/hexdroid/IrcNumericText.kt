@@ -263,6 +263,11 @@ internal fun IrcClient.formatNumeric(msg: IrcMessage): String? {
         "457" -> p(1)?.let { tr(R.string.core_accept_exists, it) }
         "458" -> p(1)?.let { tr(R.string.core_accept_not, it) }
 
+        // SILENCE: the server's own ignore list.
+        "271" -> (p(2) ?: p(1))?.let { tr(R.string.core_silence_entry, it) }
+        "272" -> tr(R.string.core_silence_end)
+        "511" -> tr(R.string.core_silence_full, p(1) ?: "")
+
         // Generic fallback
         else -> {
             val bodyParts = msg.params.drop(1).map { stripIrcFormatting(it) } + listOfNotNull(t)

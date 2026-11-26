@@ -1712,6 +1712,9 @@
     <string name="core_accept_full">Votre liste d\'acceptation est pleine.</string>
     <string name="core_accept_exists">%1$s est déjà sur votre liste d\'acceptation.</string>
     <string name="core_accept_not">%1$s n\'est pas sur votre liste d\'acceptation.</string>
+    <string name="core_silence_entry">Bloqué sur le serveur : %1$s</string>
+    <string name="core_silence_end">Fin de la liste de blocage du serveur</string>
+    <string name="core_silence_full">La liste de blocage du serveur est pleine, %1$s n\'est donc ignoré que sur cet appareil.</string>
     <!-- IrcViewModel: setup, credentials, backup and restore -->
     <string name="vm_netcallback_failed">Échec de l\'enregistrement du rappel réseau : %1$s. La reconnexion automatique lors d\'un changement de réseau risque de ne pas fonctionner sur cet appareil.</string>
     <string name="vm_keystore_error">erreur du keystore</string>
@@ -2068,6 +2071,7 @@
     <string name="cmd_znc">Envoie une commande au *status de ZNC</string>
     <string name="cmd_otr">Chiffrement Off-the-Record dans une conversation privée</string>
     <string name="cmd_accept">Autoriser quelqu\'un à vous écrire avec +g ; -nick le retire, * liste</string>
+    <string name="cmd_silence">Bloquer quelqu\'un sur le serveur : +masque ajoute, -masque retire, seul liste</string>
     <string name="cmd_playback">Envoyer une commande au module playback de ZNC</string>
     <string name="cmd_controlpanel">Envoyer une commande au module controlpanel de ZNC</string>
     <string name="cmd_bouncerserv">Envoie une commande au BouncerServ de soju</string>

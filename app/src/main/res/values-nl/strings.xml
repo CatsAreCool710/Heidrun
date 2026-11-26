@@ -1712,6 +1712,9 @@
     <string name="core_accept_full">Je acceptatielijst is vol.</string>
     <string name="core_accept_exists">%1$s staat al op je acceptatielijst.</string>
     <string name="core_accept_not">%1$s staat niet op je acceptatielijst.</string>
+    <string name="core_silence_entry">Geblokkeerd op de server: %1$s</string>
+    <string name="core_silence_end">Einde van de blokkeerlijst van de server</string>
+    <string name="core_silence_full">De blokkeerlijst van de server is vol, dus %1$s wordt alleen op dit apparaat genegeerd.</string>
     <!-- IrcViewModel: setup, credentials, backup and restore -->
     <string name="vm_netcallback_failed">Registratie van de netwerkcallback mislukt: %1$s. Automatisch opnieuw verbinden bij netwerkwissel werkt mogelijk niet op dit apparaat.</string>
     <string name="vm_keystore_error">keystore-fout</string>
@@ -2068,6 +2071,7 @@
     <string name="cmd_znc">Stuurt een commando naar *status van ZNC</string>
     <string name="cmd_otr">Off-the-Record-versleuteling in een privégesprek</string>
     <string name="cmd_accept">Iemand toestaan je te berichten met +g; -nick verwijdert, * toont de lijst</string>
+    <string name="cmd_silence">Iemand blokkeren op de server: +masker voegt toe, -masker verwijdert, alleen toont de lijst</string>
     <string name="cmd_playback">Een opdracht naar ZNC\'s playback-module sturen</string>
     <string name="cmd_controlpanel">Een opdracht naar ZNC\'s controlpanel-module sturen</string>
     <string name="cmd_bouncerserv">Stuurt een commando naar BouncerServ van soju</string>

@@ -1712,6 +1712,9 @@
     <string name="core_accept_full">Lista akceptacji jest pełna.</string>
     <string name="core_accept_exists">%1$s jest już na liście akceptacji.</string>
     <string name="core_accept_not">%1$s nie ma na liście akceptacji.</string>
+    <string name="core_silence_entry">Zablokowany na serwerze: %1$s</string>
+    <string name="core_silence_end">Koniec listy blokad serwera</string>
+    <string name="core_silence_full">Lista blokad serwera jest pełna, więc %1$s jest ignorowany tylko na tym urządzeniu.</string>
     <!-- IrcViewModel: setup, credentials, backup and restore -->
     <string name="vm_netcallback_failed">Rejestracja wywołania zwrotnego sieci nie powiodła się: %1$s. Automatyczne łączenie po zmianie sieci może nie działać na tym urządzeniu.</string>
     <string name="vm_keystore_error">błąd keystore</string>
@@ -2068,6 +2071,7 @@
     <string name="cmd_znc">Wysyła polecenie do *status w ZNC</string>
     <string name="cmd_otr">Szyfrowanie Off-the-Record w prywatnej rozmowie</string>
     <string name="cmd_accept">Pozwól komuś pisać do ciebie przy +g; -nick usuwa, * wyświetla</string>
+    <string name="cmd_silence">Zablokuj kogoś na serwerze: +maska dodaje, -maska usuwa, samo wyświetla</string>
     <string name="cmd_playback">Wyślij polecenie do modułu playback ZNC</string>
     <string name="cmd_controlpanel">Wyślij polecenie do modułu controlpanel ZNC</string>
     <string name="cmd_bouncerserv">Wysyła polecenie do BouncerServ w soju</string>

@@ -1712,6 +1712,9 @@
     <string name="core_accept_full">Az elfogadási listád megtelt.</string>
     <string name="core_accept_exists">%1$s már az elfogadási listádon van.</string>
     <string name="core_accept_not">%1$s nincs az elfogadási listádon.</string>
+    <string name="core_silence_entry">Letiltva a szerveren: %1$s</string>
+    <string name="core_silence_end">A szerver tiltólistájának vége</string>
+    <string name="core_silence_full">A szerver tiltólistája megtelt, így %1$s csak ezen az eszközön van figyelmen kívül hagyva.</string>
     <!-- IrcViewModel: setup, credentials, backup and restore -->
     <string name="vm_netcallback_failed">A hálózati visszahívás regisztrálása nem sikerült: %1$s. Ezen az eszközön előfordulhat, hogy hálózatváltáskor nem működik az automatikus újracsatlakozás.</string>
     <string name="vm_keystore_error">keystore hiba</string>
@@ -2068,6 +2071,7 @@
     <string name="cmd_znc">Parancs küldése a ZNC *status moduljának</string>
     <string name="cmd_otr">Off-the-Record titkosítás privát beszélgetésben</string>
     <string name="cmd_accept">Valakinek engedélyezi, hogy +g mellett írjon; -nick eltávolít, * listáz</string>
+    <string name="cmd_silence">Valaki letiltása a szerveren: +maszk hozzáad, -maszk eltávolít, önmagában listáz</string>
     <string name="cmd_playback">Parancs küldése a ZNC playback moduljának</string>
     <string name="cmd_controlpanel">Parancs küldése a ZNC controlpanel moduljának</string>
     <string name="cmd_bouncerserv">Parancs küldése a soju BouncerServ moduljának</string>

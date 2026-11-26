@@ -23,6 +23,7 @@ internal fun encryptionPrefixRes(scheme: com.boxlabs.hexdroid.crypto.E2eScheme):
     com.boxlabs.hexdroid.crypto.E2eScheme.AGM -> R.string.chat_enc_agm_prefix
     com.boxlabs.hexdroid.crypto.E2eScheme.AGE -> R.string.chat_enc_age_prefix
     com.boxlabs.hexdroid.crypto.E2eScheme.BLOWFISH -> R.string.chat_enc_fish_prefix
+    com.boxlabs.hexdroid.crypto.E2eScheme.OTR -> R.string.chat_enc_otr_prefix
 }
 
 private val SPEECH_PLACEHOLDER = Regex("""\{(time|nick|message)\}""")

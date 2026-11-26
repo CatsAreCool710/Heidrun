@@ -1,0 +1,113 @@
+/*
+* HexDroidIRC - An IRC Client for Android
+* Copyright (C) 2026 boxlabs
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*
+* You should have received a copy of the GNU General Public License
+* along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+
+package com.boxlabs.hexdroid
+
+import com.boxlabs.hexdroid.crypto.E2eScheme
+import com.boxlabs.hexdroid.crypto.OtrBridge
+import com.boxlabs.hexdroid.crypto.OtrKeyStore
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.asCoroutineDispatcher
+import kotlinx.coroutines.launch
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import java.security.KeyPairGenerator
+import java.util.concurrent.Executors
+
+/** OTR through the IRC client: "me" on Heydrun, "bob" on another OTR client behind the server. */
+class IrcClientOtrTest {
+
+    private class MemoryKeys : OtrKeyStore {
+        private val kp = KeyPairGenerator.getInstance("DSA").apply { initialize(1024) }.generateKeyPair()
+        override fun keyPair() = kp
+        override fun isTrusted(networkId: String, nick: String, fingerprint: String) = false
+        override fun setTrusted(networkId: String, nick: String, fingerprint: String, trusted: Boolean) {}
+    }
+
+    private val h = IrcTestHarness("echo-message message-tags server-time")
+    private val sender = Executors.newSingleThreadExecutor()
+    private val events = mutableListOf<OtrBridge.OtrEvent>()
+    private val me = OtrBridge("net", MemoryKeys(), { synchronized(events) { events += it } }) { nick, line ->
+        // As the ViewModel does: OTR's own lines go out in order through the client.
+        CoroutineScope(sender.asCoroutineDispatcher()).launch { h.client.sendRaw("PRIVMSG $nick :$line") }
+    }
+    /** Lines bob's client sends, to be delivered to us. */
+    private val toMe = ArrayDeque<String>()
+    private val bob = OtrBridge("net", MemoryKeys(), {}) { _, line -> toMe += line }
+    private val bobSaw = mutableListOf<OtrBridge.Received>()
+
+    init { h.client.otr = me }
+
+    @After
+    fun tearDown() {
+        h.close()
+        sender.shutdownNow()
+    }
+
+    /** Delivers bob's lines to us and ours to bob, until both are quiet. */
+    private fun exchange(rounds: Int = 12) {
+        repeat(rounds) {
+            while (toMe.isNotEmpty()) h.server.send(":bob!b@host PRIVMSG me :${toMe.removeFirst()}")
+            h.sync("round$it")
+            Thread.sleep(50)
+            for (line in h.server.pending().filter { it.startsWith("PRIVMSG bob :") }) {
+                h.server.expect { it == line }
+                bob.receive("me", line.removePrefix("PRIVMSG bob :"))?.let { bobSaw += it }
+            }
+        }
+    }
+
+    @Test
+    fun aConversationBobStartsIsEncryptedBothWays() {
+        bob.start("me")
+        exchange()
+        assertEquals(OtrBridge.State.ENCRYPTED, me.state("bob"))
+        assertTrue(h.client.otrActive("bob"))
+        assertFalse(h.client.multilineSendAvailable("bob"))
+
+        // What we send goes out as OTR, and bob reads it.
+        h.run { h.client.privmsg("bob", "hello from Heydrun") }
+        exchange(3)
+        assertEquals(OtrBridge.Received("hello from Heydrun", encrypted = true), bobSaw.last())
+
+        // What bob sends arrives as a chat message, decrypted and marked.
+        bob.encrypt("me", "hi back", 350)!!.forEach { toMe += it }
+        exchange(2)
+        val msg = h.await<IrcEvent.ChatMessage> { it.text == "hi back" }
+        assertEquals(E2eScheme.OTR, msg.encryption)
+        assertTrue(msg.isPrivate)
+        // None of OTR's own lines showed up as messages.
+        assertFalse(h.events.any { it is IrcEvent.ChatMessage && it.text.contains("?OTR") })
+    }
+
+    @Test
+    fun aLongMessageGoesInFragmentsThatFitALine() {
+        bob.start("me")
+        exchange()
+        val long = "lorem ipsum ".repeat(120).trim()
+        h.run { h.client.privmsg("bob", long) }
+        exchange(3)
+        val sent = bobSaw.last()
+        assertEquals(long, sent.text)
+        assertTrue(sent.encrypted)
+    }
+}

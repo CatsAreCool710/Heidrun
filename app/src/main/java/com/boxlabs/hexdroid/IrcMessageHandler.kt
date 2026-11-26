@@ -52,7 +52,7 @@ internal suspend fun IrcClient.handleMessageCommand(
                 val rawTarget = msg.params.getOrNull(0) ?: return
                 val target = normalizeMsgTarget(rawTarget)
                 // The text is the last parameter, sent without a colon when it is one word.
-                val textRaw = msg.trailing ?: msg.params.getOrNull(1) ?: ""
+                var textRaw = msg.trailing ?: msg.params.getOrNull(1) ?: ""
 
                 // IRCv3 multiline: if this line is part of an open multiline batch
                 // for our session, accumulate its body into the batch state instead
@@ -204,6 +204,31 @@ internal suspend fun IrcClient.handleMessageCommand(
                     }
                 } else {
                     target
+                }
+
+                // Off-the-Record, in private conversations: its own lines (the key exchange,
+                // verifying, fragments) are handled here, and encrypted ones read.
+                var otrEncrypted = false
+                val otrBridge = otr
+                if (otrBridge != null && isPrivate && !isServerPrefix) {
+                    if (nickEquals(from, currentNick)) {
+                        // Ours, echoed back or sent from another client. OTR can't read its own
+                        // ciphertext; the echo settles the send, which already shows what was typed.
+                        if (textRaw.startsWith("?OTR")) {
+                            if (ownSend != null && !ownSend.suppress) {
+                                send(IrcEvent.SendResolved(listOf(ownSend.id), failed = false))
+                            }
+                            return
+                        }
+                    } else if (playbackHistory || isHeuristicHistory(buf, serverTimeMs, nowMs)) {
+                        // Played back by a bouncer: old OTR lines can't be read now, and mustn't
+                        // disturb the conversation going on.
+                        if (textRaw.startsWith("?OTR")) return
+                    } else {
+                        val r = otrBridge.receive(from, textRaw) ?: return
+                        textRaw = r.text
+                        otrEncrypted = r.encrypted
+                    }
                 }
 
                 // Handle CTCP requests
@@ -363,7 +388,9 @@ internal suspend fun IrcClient.handleMessageCommand(
                     (serverTimeMs != null && serverTimeMs < nowMs - BufferLog.REPLAY_SUSPICION_MS)
                 val codecResult = e2eCodec?.decryptIncoming(buf, rawText, currentNick, replay = replayedLine)
                 val text = codecResult?.text ?: rawText
-                val encryption: com.boxlabs.hexdroid.crypto.E2eScheme? = codecResult?.let { r ->
+                val encryption: com.boxlabs.hexdroid.crypto.E2eScheme? = if (otrEncrypted) {
+                    com.boxlabs.hexdroid.crypto.E2eScheme.OTR
+                } else codecResult?.let { r ->
                     when (r.outcome) {
                         com.boxlabs.hexdroid.crypto.E2eCodec.Outcome.PASSTHROUGH -> null
                         com.boxlabs.hexdroid.crypto.E2eCodec.Outcome.DECRYPTED -> r.scheme

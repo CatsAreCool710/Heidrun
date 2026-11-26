@@ -572,6 +572,17 @@ class SecretStore(private val ctx: Context) {
         prefs.edit().remove("age:pins").apply()
     }
 
+    // ── Off-the-Record: the DSA key and trusted fingerprints, as opaque blobs ──
+
+    fun getOtrBlob(name: String): ByteArray? {
+        val enc = prefs.getString("otr:$name", null) ?: return null
+        return decryptFromB64(enc)
+    }
+
+    fun setOtrBlob(name: String, blob: ByteArray) {
+        prefs.edit().putString("otr:$name", encryptToB64(blob)).apply()
+    }
+
     // ── +AGE held-PM outbox ──
     // PMs held until the peer's handshake completes, persisted (encrypted, like the identity) so an
     // app kill doesn't lose them. One blob per network; the bridge serialises it.

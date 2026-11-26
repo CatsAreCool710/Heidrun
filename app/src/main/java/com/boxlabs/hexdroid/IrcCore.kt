@@ -282,6 +282,14 @@ class IrcClient(val config: IrcConfig) {
      * text per target and decrypts incoming text. Null when no keys are configured on this network.
      */
     @Volatile var e2eCodec: com.boxlabs.hexdroid.crypto.E2eCodec? = null
+
+    /** Off-the-Record for this network's private conversations; kept by the ViewModel across reconnects. */
+    @Volatile var otr: com.boxlabs.hexdroid.crypto.OtrBridge? = null
+
+    /** True while an OTR conversation with [target] is on or waiting to be ended. */
+    internal fun otrActive(target: String): Boolean =
+        !isChannelName(target) &&
+            (otr?.state(target) ?: com.boxlabs.hexdroid.crypto.OtrBridge.State.PLAINTEXT) != com.boxlabs.hexdroid.crypto.OtrBridge.State.PLAINTEXT
     /** Set by the VM: returns true when the user has manually turned on +AGE for [target].
      *  Used by [privmsg] to fail closed so a +AGE buffer never ships plaintext (see guard there). */
     @Volatile var ageEnabledForTarget: ((target: String) -> Boolean)? = null
@@ -1783,6 +1791,23 @@ class IrcClient(val config: IrcConfig) {
         // This is a safeguard in case callers don't pre-split multiline messages.
         val sanitizedText = text.replace("\r", "").replace("\n", " ")
 
+        // Off-the-Record, while a conversation with [target] is on: sent in fragments that fit
+        // a line once the server adds our prefix. The first fragment's echo settles the send;
+        // the others' are dropped. Nothing goes out once they've ended it.
+        if (!isChannelName(target)) {
+            val fragmentSize = ((serverLinelen ?: 512) - 160).coerceIn(200, 4000)
+            otr?.encrypt(target, sanitizedText, fragmentSize)?.let { parts ->
+                if (parts.isEmpty()) return null
+                var firstId: Long? = null
+                parts.forEachIndexed { i, part ->
+                    val track = newSendTrack(notice = false, target = target, text = part, label = null, suppress = suppressEcho || i > 0)
+                    sendTracked("PRIVMSG $target :$part", track)
+                    if (i == 0) firstId = track?.id
+                }
+                return firstId
+            }
+        }
+
         // Encrypt when a key is configured for [target]. For CTCP, only the payload is encrypted
         // and the \u0001 framing stays clear.
         val payload = e2eCodec?.let { codec ->
@@ -1850,6 +1875,7 @@ class IrcClient(val config: IrcConfig) {
         if (!hasCap("batch")) return false
         if (!hasCap("draft/multiline") && !hasCap("multiline")) return false
         if (ageEnabledForTarget?.invoke(target) == true) return false
+        if (otrActive(target)) return false
         val codec = e2eCodec ?: return true
         // encryptOutgoing returns the argument identity-unchanged when no key is set.
         val probe = "\u0000probe"

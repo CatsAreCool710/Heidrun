@@ -280,6 +280,8 @@ import com.boxlabs.hexdroid.actionFor
 import com.boxlabs.hexdroid.addToNotifyList
 import com.boxlabs.hexdroid.bufferKeyFor
 import com.boxlabs.hexdroid.openMentions
+import com.boxlabs.hexdroid.otrStateWords
+import com.boxlabs.hexdroid.otrUiInfo
 import com.boxlabs.hexdroid.removeFromNotifyList
 import com.boxlabs.hexdroid.FontChoice
 import com.boxlabs.hexdroid.R
@@ -3803,14 +3805,21 @@ fun ChatScreen(
                     val keyInfo = remember(selNetId, selBufName, state.e2eKeyVersion) {
                         viewModel.getE2eKeyInfo(selNetId, selBufName)
                     }
-                    if (keyInfo != null) {
+                    // An Off-the-Record conversation shows the padlock too, saying how it stands.
+                    val otrWords = remember(selNetId, selBufName, state.e2eKeyVersion) {
+                        viewModel.otrUiInfo(selNetId, selBufName)
+                            .takeIf { it.state != com.boxlabs.hexdroid.crypto.OtrBridge.State.PLAINTEXT }
+                            ?.let { viewModel.otrStateWords(it) }
+                    }
+                    if (keyInfo != null || otrWords != null) {
                         IconButton(
                             onClick = { showEncryptionDialog = true },
                             modifier = Modifier.focusHighlight(CircleShape),
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Lock,
-                                contentDescription = stringResource(R.string.chat_cd_encryption_configured, keyInfo.scheme.displayName, keyInfo.fingerprint),
+                                contentDescription = if (otrWords != null) stringResource(R.string.chat_cd_otr, otrWords)
+                                    else stringResource(R.string.chat_cd_encryption_configured, keyInfo!!.scheme.displayName, keyInfo.fingerprint),
                                 tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(16.dp),
                             )

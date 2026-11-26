@@ -34,3 +34,6 @@
 -keep,allowobfuscation class com.boxlabs.hexdroid.ui.ChatMessageItemKt {
     *** SingleMessageItem*(...);
 }
+
+# otr4j reads its message classes by type; keep it whole.
+-keep class net.java.otr4j.** { *; }

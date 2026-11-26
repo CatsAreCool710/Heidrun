@@ -1412,7 +1412,7 @@ class IrcViewModel(
             // trip. Look up the per-target key at send-time, NOT at append-time, so a
             // key cleared between send and echo doesn't retroactively mark the local
             // line as cleartext.
-            val localEncryption = e2eKeyStore.get(networkId, buffer)?.scheme
+            val localEncryption = this@IrcViewModel.localEncryption(networkId, buffer)
             sentChunks.forEachIndexed { idx, chunk ->
                 append(key, from = myNick, text = chunk, isLocal = true,
                     replyToMsgId = if (idx == 0 && hasReplyTagCap && msgId != null) msgId else null,
@@ -2068,6 +2068,12 @@ fun startAddNetwork() {
             )
         }.getOrNull()
     }
+    /** The Off-the-Record key and trusted fingerprints. */
+    internal val otrKeys by lazy { com.boxlabs.hexdroid.crypto.OtrSecretKeyStore(repo.secretStore) }
+    /** Each network's Off-the-Record conversations, kept across reconnects. */
+    internal val otrBridges = java.util.concurrent.ConcurrentHashMap<String, com.boxlabs.hexdroid.crypto.OtrBridge>()
+    /** This device's OTR fingerprint, once the key exists. */
+    @Volatile internal var otrOurFingerprint: String? = null
     /** When each buffer on a ZNC network last had a line, for playback. */
     internal val zncLastSeen by lazy { com.boxlabs.hexdroid.data.ZncLastSeenStore(appContext, viewModelScope) }
     internal val ageEnabledPrefs by lazy {

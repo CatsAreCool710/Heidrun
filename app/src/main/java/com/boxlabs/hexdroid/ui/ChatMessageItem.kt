@@ -278,6 +278,8 @@ internal fun SingleMessageItem(
                         Icons.Filled.Shield to MaterialTheme.colorScheme.primary
                     com.boxlabs.hexdroid.crypto.E2eScheme.BLOWFISH ->
                         Icons.Outlined.Lock to Color(0xFFE0A030)
+                    com.boxlabs.hexdroid.crypto.E2eScheme.OTR      ->
+                        Icons.Filled.Lock to MaterialTheme.colorScheme.primary
                 }
                 Icon(
                     imageVector = icon,

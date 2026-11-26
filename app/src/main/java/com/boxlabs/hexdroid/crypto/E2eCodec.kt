@@ -45,6 +45,7 @@ class E2eCodec(
                 // stored as a 1:1 E2eKeyStore entry, so this branch is unreachable here;
                 // it exists only to keep the `when` exhaustive after registering +AGE.
                 E2eScheme.AGE      -> error("+AGE is carried by AgeChannel, not the 1:1 E2eCodec")
+                E2eScheme.OTR      -> error("OTR is carried by OtrBridge, not the 1:1 E2eCodec")
             }
         }
 

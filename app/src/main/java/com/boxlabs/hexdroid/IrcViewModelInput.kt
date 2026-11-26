@@ -323,6 +323,10 @@ private suspend fun IrcViewModel.runSingleInput(
                     else -> say("*** " + appContext.getString(R.string.vm_age_usage))
                 }
             }
+            "otr" -> {
+                otrCommand(netId, bufferName, currentKey, cmdLine.substringAfter(' ', "").trim())
+                return
+            }
             "set", "toggle" -> {
                 val say = { t: String -> append(currentKey, from = null, text = t, isLocal = true, doNotify = false) }
                 setCommand(cmdLine.substringAfter(' ', ""), toggle = cmd == "toggle", say = say)
@@ -578,7 +582,7 @@ private suspend fun IrcViewModel.runSingleInput(
                     if (c != null) sendAgeText(netId, currentKey, bufferName, line)
                     else append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_not_connected), doNotify = false)
                 } else if (!isPseudoBuffer(bufferName) && c != null) {
-                    val enc = e2eKeyStore.get(netId, bufferName)?.scheme
+                    val enc = localEncryption(netId, bufferName)
                     for (chunk in outgoingChunks(netId, bufferName, line)) {
                         val siId = c.privmsg(bufferName, chunk)
                         recordLocalSend(netId, currentKey, chunk, isAction = false, sendIds = listOf(siId))
@@ -711,7 +715,7 @@ private suspend fun IrcViewModel.runSingleInput(
                     return
                 }
                 val myNick = _state.value.connections[netId]?.myNick ?: _state.value.myNick
-                val enc = e2eKeyStore.get(netId, bufferName)?.scheme
+                val enc = localEncryption(netId, bufferName)
                 frames.forEachIndexed { i, f ->
                     if (i > 0) delay(800L)
                     val id = rt.client.privmsg(bufferName, f)
@@ -844,7 +848,7 @@ private suspend fun IrcViewModel.runSingleInput(
                 // for /me lines only - a particularly confusing partial-failure
                 // for anyone debugging "why does my chat message look encrypted
                 // but my /me line doesn't?".
-                val actionEnc = e2eKeyStore.get(netId, target)?.scheme
+                val actionEnc = localEncryption(netId, target)
                 val meNick = st.connections[netId]?.myNick ?: st.myNick
                 // "ACTION " and the CTCP framing ride inside the payload.
                 val actionBudget = (outgoingByteBudget(netId, target) - 9).coerceAtLeast(64)
@@ -883,7 +887,7 @@ private suspend fun IrcViewModel.runSingleInput(
                 // Route through ctcp() so privmsg()'s E2E hook can encrypt the ACTION
                 // body when a per-target key is set, exactly like /me above.
                 val id = c.ctcp(target, "ACTION $msg")
-                val actionEnc = e2eKeyStore.get(netId, target)?.scheme
+                val actionEnc = localEncryption(netId, target)
                 recordLocalSend(netId, currentKey, msg, isAction = true, sendIds = listOf(id))
                 append(currentKey, from = st.connections[netId]?.myNick ?: st.myNick, text = msg, isAction = true, isLocal = true, encryption = actionEnc)
                 return
@@ -1218,9 +1222,14 @@ private suspend fun IrcViewModel.runSingleInput(
         sendAgeText(netId, currentKey, bufferName, fullMessage)
         return
     }
+    // They ended the Off-the-Record conversation: nothing goes out until it's ended or restarted here.
+    if (otrState(netId, bufferName) == com.boxlabs.hexdroid.crypto.OtrBridge.State.FINISHED) {
+        append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_otr_not_sent, bufferName), doNotify = false)
+        return
+    }
 
     val myNick = st.connections[netId]?.myNick ?: st.myNick
-    val sendEncryption = e2eKeyStore.get(netId, bufferName)?.scheme
+    val sendEncryption = localEncryption(netId, bufferName)
     val maxMsgLen = outgoingByteBudget(netId, bufferName)
 
     // Paste guard: text that would go out as more lines than the limit waits for the user.
@@ -1288,7 +1297,8 @@ internal fun IrcViewModel.outgoingByteBudget(netId: String, bufferName: String):
             ((baseBudget - 5) * 3 / 4) - 29 - 2          // +AGE is framed by AgeChannel and never
                                                          // reaches this path; mirrors AGM as a
                                                          // conservative fallback
-        null -> baseBudget
+        // OTR splits its own ciphertext into fragments that fit a line.
+        com.boxlabs.hexdroid.crypto.E2eScheme.OTR, null -> baseBudget
     }.coerceAtLeast(64)
 }
 

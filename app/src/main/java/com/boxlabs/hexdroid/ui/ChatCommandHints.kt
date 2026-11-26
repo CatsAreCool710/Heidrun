@@ -193,6 +193,7 @@ internal val IRC_COMMANDS = listOf(
 
     // Bouncer shortcuts
     IrcCommand("znc", "/znc <command>", R.string.cmd_znc),
+    IrcCommand("otr", "/otr <command>", R.string.cmd_otr),
     IrcCommand("playback", "/playback <command>", R.string.cmd_playback),
     IrcCommand("controlpanel", "/controlpanel <command>", R.string.cmd_controlpanel),
     IrcCommand("bouncerserv", "/bouncerserv <command>", R.string.cmd_bouncerserv),
@@ -352,6 +353,17 @@ private val SUB_COMMANDS: Map<String, List<IrcCommand>> = mapOf(
         IrcCommand("Rehash", "Rehash", R.string.cmd_znc_rehash),
         IrcCommand("SaveConfig", "SaveConfig", R.string.cmd_znc_saveconfig),
         IrcCommand("ShowMOTD", "ShowMOTD", R.string.cmd_znc_showmotd),
+    ),
+    // Off-the-Record, with irssi-otr's command names
+    "otr" to listOf(
+        IrcCommand("init", "init", R.string.cmd_otr_init),
+        IrcCommand("finish", "finish", R.string.cmd_otr_finish),
+        IrcCommand("info", "info", R.string.cmd_otr_info),
+        IrcCommand("trust", "trust", R.string.cmd_otr_trust),
+        IrcCommand("distrust", "distrust", R.string.cmd_otr_distrust),
+        IrcCommand("auth", "auth <answer>", R.string.cmd_otr_auth),
+        IrcCommand("authq", "authq <question>? <answer>", R.string.cmd_otr_authq),
+        IrcCommand("authabort", "authabort", R.string.cmd_otr_authabort),
     ),
     // ZNC *playback — every command of the playback module
     "playback" to listOf(

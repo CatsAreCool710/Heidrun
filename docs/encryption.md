@@ -2,9 +2,11 @@
 
 IRC servers can read everything you send. Heydrun can encrypt a channel or private conversation end to end, so only the people taking part can read it. The server still sees who is talking, when, and in which channel.
 
-Encryption is set up for each conversation separately. Open the conversation, then choose Secure Chat from the More actions menu. Once a conversation is encrypted, a lock button appears at the start of the message field, which opens the same screen. Each encrypted message starts with [encrypted], [encrypted, forward secret] or [weak encryption], so you can hear how it was sent. Messages read aloud start with the same words.
+Encryption is set up for each conversation separately. Open the conversation, then choose Secure Chat from the More actions menu. Once a conversation is encrypted, a lock button appears at the start of the message field, which opens the same screen. Each encrypted message starts with [encrypted], [encrypted, forward secret], [Off-the-Record] or [weak encryption], so you can hear how it was sent. Messages read aloud start with the same words.
 
-Heydrun supports three kinds of encryption. They are the same as HexDroid's, so they work between Heydrun and HexDroid users.
+Heydrun supports four kinds of encryption. +AGE, +AGM and FiSH are the same as HexDroid's, so they work between Heydrun and HexDroid users; Off-the-Record works with irssi-otr, Pidgin and other OTR clients.
+
+Only one encrypts a conversation at a time. +AGE comes first when it's on, then Off-the-Record while a conversation is on, then a saved +AGM or FiSH key. A saved key is kept while +AGE or Off-the-Record is in use, and used again once they're off.
 
 ## +AGE: automatic, for private conversations
 
@@ -38,6 +40,16 @@ The same can be done with commands: `/agm-key gen`, `/agm-key set`, `/agm-key cl
 
 +AGM also works with desktop clients. HexDroid's plugins for HexChat, irssi and WeeChat are in the [aes-client-plugins](https://github.com/CatsAreCool710/Heydrun/tree/main/aes-client-plugins) folder, each with instructions.
 
+## Off-the-Record (OTR), for private conversations with other clients
+
+Off-the-Record (OTR versions 2 and 3) is the encryption irssi-otr, Pidgin, WeeChat's OTR script and many other clients use for private conversations. There's nothing to set up beforehand. In Secure Chat choose OTR, then Start Off-the-Record, or type `/otr init`; the other person's client answers by itself. If they start one, Heydrun answers too. Each conversation gets fresh keys, so it stays private even if your key is taken later.
+
+To be sure you're talking to the right person, either compare fingerprints, shown in Secure Chat or with `/otr info`, over some other channel and then switch on "I've checked their fingerprint" (`/otr trust`); or ask a question only they can answer (`/otr authq Where did we meet? at the station`). They're asked to answer in their client, and if the answers match, each of you is marked as verified. When someone asks you, the question appears in the conversation and in Secure Chat, where you can answer, or answer with `/otr auth` and the answer.
+
+End it with End Off-the-Record or `/otr finish`. If the other person ends it, nothing you type is sent until you end it too, or start again, so a message meant to be private never goes out unencrypted. Off-the-Record lasts while Heydrun is running; reconnecting keeps it, and a conversation restarts by itself if one side lost it. Messages a bouncer plays back from an earlier OTR conversation can't be read, and are skipped.
+
+Heydrun uses [otr4j](https://github.com/jitsi/otr4j) for OTR, under the Apache License 2.0.
+
 ## +OK: FiSH, for older clients
 
 +OK is the Blowfish encryption known as FiSH, which many older IRC clients support. It's much weaker than the other two. Use it only when the other side can't use +AGM or +AGE.
@@ -46,7 +58,7 @@ For FiSH, you and the other person type the same Passphrase. Use at least 12 cha
 
 ## Turning encryption off
 
-In Secure Chat, choose Clear to remove the key, or Turn off +AGE. Messages in that conversation are then sent unencrypted.
+In Secure Chat, choose Clear to remove the key, Turn off +AGE, or End Off-the-Record. Messages in that conversation are then sent unencrypted, unless another kind is still set up.
 
 ## How it works
 
@@ -55,3 +67,4 @@ The protocols are documented for anyone who wants to check them or support them 
 - [+AGE handshake](age-handshake-spec.md)
 - [+AGE wire format](age-wire-format.md)
 - [+AGM wire format](agm-wire-format.md)
+- Off-the-Record: the [OTR version 3 protocol](https://otr.cypherpunks.ca/Protocol-v3-4.1.1.html)

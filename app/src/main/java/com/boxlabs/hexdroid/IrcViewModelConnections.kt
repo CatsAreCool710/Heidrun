@@ -942,6 +942,7 @@ internal suspend fun IrcViewModel.connectNetworkInternal(netId: String, force: B
     // network with no keys configured pays only the per-message null-check
     // since encryptOutgoing/decryptIncoming short-circuit on an empty cache.
     client.e2eCodec = com.boxlabs.hexdroid.crypto.E2eCodec(netId, e2eKeyStore)
+    client.otr = otrBridgeFor(netId)
     // Fail-closed predicate for the +AGE manual path: tells IrcCore.privmsg to refuse plaintext
     // on any buffer where the user has turned on +AGE (typed +AGE messaging isn't wired yet).
     client.ageEnabledForTarget = { tgt -> ageEnabledPrefs.getBoolean(ageKey(netId, tgt), false) }

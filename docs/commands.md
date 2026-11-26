@@ -209,6 +209,13 @@ Most people set up encryption from Secure Chat in the More actions menu. See [En
 | `/age pending` | List people whose +AGE identity changed and is waiting for your decision |
 | `/age trust <nick>` | Accept the new +AGE identity for that nick |
 | `/age reject <nick>` | Refuse the new +AGE identity and keep the old one |
+| `/otr init` | Start an Off-the-Record conversation in this private conversation. `/otr start` also works |
+| `/otr finish` | End it. `/otr end` also works |
+| `/otr info` | Show how it stands, with their fingerprint and yours |
+| `/otr trust`, `/otr distrust` | Trust their fingerprint once you've checked it, or stop trusting it |
+| `/otr auth <answer>` | Verify them by a secret you both know, or answer the question they asked |
+| `/otr authq <question>? <answer>` | Verify them with a question only they can answer |
+| `/otr authabort` | Stop verifying |
 
 ## Services and bouncer commands
 

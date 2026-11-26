@@ -551,7 +551,7 @@ fun IrcViewModel.scriptSendMessage(network: String?, buffer: String, text: Strin
             val showLocally = !rt.client.hasCap("echo-message") && !ageOn(net, buffer)
             val key = resolveBufferKey(net, buffer)
             val myNick = _state.value.connections[net]?.myNick ?: _state.value.myNick
-            val enc = e2eKeyStore.get(net, buffer)?.scheme
+            val enc = localEncryption(net, buffer)
             for (chunk in outgoingChunks(net, buffer, text)) {
                 rt.client.privmsg(buffer, chunk)
                 if (showLocally) append(key, from = myNick, text = chunk, isLocal = true, encryption = enc)

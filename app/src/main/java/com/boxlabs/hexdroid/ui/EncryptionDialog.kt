@@ -24,8 +24,11 @@ import android.content.Context
 import android.content.Intent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Spacer
@@ -48,9 +51,12 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.res.stringResource
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -59,17 +65,29 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.boxlabs.hexdroid.IrcViewModel
+import com.boxlabs.hexdroid.OtrUiInfo
 import com.boxlabs.hexdroid.crypto.E2eScheme
 import com.boxlabs.hexdroid.R
+import com.boxlabs.hexdroid.crypto.OtrBridge
+import com.boxlabs.hexdroid.otrAnswer
+import com.boxlabs.hexdroid.otrEnd
+import com.boxlabs.hexdroid.otrPrepare
+import com.boxlabs.hexdroid.otrSetTrusted
+import com.boxlabs.hexdroid.otrStart
+import com.boxlabs.hexdroid.otrStateWords
+import com.boxlabs.hexdroid.otrUiInfo
+import com.boxlabs.hexdroid.otrVerify
 
 /**
  * Per-target encryption settings dialog for three schemes: +AGM (AES-256-GCM, a shared key
@@ -77,6 +95,7 @@ import com.boxlabs.hexdroid.R
  * no key to paste) and Blowfish (FiSH, for fishlim interop). +AGE's panel shows the safety number,
  * the contact's pin status and an enable toggle instead of a key field.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun EncryptionDialog(
     networkId: String,
@@ -90,13 +109,23 @@ fun EncryptionDialog(
     // conversation always starts from that conversation's real state instead of a stale snapshot.
     var current by remember(networkId, target) { mutableStateOf(viewModel.getE2eKeyInfo(networkId, target)) }
     var ageInfo by remember(networkId, target) { mutableStateOf(viewModel.getAgeUiInfo(networkId, target)) }
+    // Off-the-Record, for private conversations: refreshed as it changes, since the other side's
+    // client answers in its own time.
+    val isPrivate = targetTypeLabel(target) == "query"
+    val encVersion = viewModel.state.collectAsState().value.e2eKeyVersion
+    val otrInfo = remember(networkId, target, encVersion) { viewModel.otrUiInfo(networkId, target) }
+    val otrOn = otrInfo.state != OtrBridge.State.PLAINTEXT
 
     // Scheme the user has selected for the next action. Defaults to whatever is actually active for
     // sending: +AGE wins when it is on (the send path checks it first), otherwise the configured keyed
     // scheme, otherwise AGM. Landing on the active scheme's panel avoids the dialog opening on AGM while
     // +AGE is the thing really encrypting the conversation.
     var pickedScheme by remember(networkId, target) {
-        mutableStateOf(if (ageInfo.enabled) E2eScheme.AGE else current?.scheme ?: E2eScheme.AGM)
+        mutableStateOf(if (ageInfo.enabled) E2eScheme.AGE else if (otrOn) E2eScheme.OTR else current?.scheme ?: E2eScheme.AGM)
+    }
+    // The OTR key is made the first time OTR is looked at, in the background.
+    LaunchedEffect(networkId, pickedScheme) {
+        if (pickedScheme == E2eScheme.OTR) viewModel.otrPrepare(networkId)
     }
 
     var revealKey by remember(networkId, target) { mutableStateOf(false) }
@@ -120,7 +149,9 @@ fun EncryptionDialog(
     // What is actually used for sending right now, for the title + header line. +AGE takes precedence
     // over a keyed scheme because the send path checks +AGE first, so report it first too rather than
     // letting a leftover AGM/Blowfish key claim to be active while +AGE is really doing the work.
-    val activeLabel: String? = if (ageInfo.enabled) E2eScheme.AGE.displayName else current?.scheme?.displayName
+    // Off-the-Record comes next: while it's on, it encrypts instead of a saved key.
+    val activeLabel: String? = if (ageInfo.enabled) E2eScheme.AGE.displayName
+        else if (otrOn) E2eScheme.OTR.displayName else current?.scheme?.displayName
     val anythingActive = activeLabel != null
 
     AlertDialog(
@@ -168,6 +199,12 @@ fun EncryptionDialog(
                              style = MaterialTheme.typography.bodySmall,
                              color = MaterialTheme.colorScheme.tertiary,
                         )
+                        // OTR encrypts instead of the saved key until it ends; its fingerprints are in its panel.
+                        otrOn && cur != null -> Text(
+                            stringResource(R.string.enc_otr_dormant_key, cur.scheme.displayName),
+                             style = MaterialTheme.typography.bodySmall,
+                             color = MaterialTheme.colorScheme.tertiary,
+                        )
                         // A keyed scheme is active (no +AGE): show its safety number to compare out of band.
                         cur != null -> {
                             Text(stringResource(R.string.enc_safety_number), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -190,7 +227,7 @@ fun EncryptionDialog(
 
                 // ── Scheme picker ─────────────────────────────────────────────────
                 Text(stringResource(R.string.enc_cipher), style = MaterialTheme.typography.labelMedium)
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                     FilterChip(
                         modifier = Modifier.focusHighlight(),
                         selected = pickedScheme == E2eScheme.AGM,
@@ -215,6 +252,14 @@ fun EncryptionDialog(
                         onClick = { pickedScheme = E2eScheme.BLOWFISH; importError = null },
                         label = { Text("FiSH") },
                     )
+                    if (isPrivate) {
+                        FilterChip(
+                            modifier = Modifier.focusHighlight(),
+                            selected = pickedScheme == E2eScheme.OTR,
+                            onClick = { pickedScheme = E2eScheme.OTR; importError = null },
+                            label = { Text("OTR") },
+                        )
+                    }
                 }
                 when (pickedScheme) {
                     E2eScheme.AGM -> Text(
@@ -231,6 +276,11 @@ fun EncryptionDialog(
                         stringResource(R.string.enc_fish_desc),
                          style = MaterialTheme.typography.bodySmall,
                          color = MaterialTheme.colorScheme.tertiary,
+                    )
+                    E2eScheme.OTR -> Text(
+                        stringResource(R.string.enc_otr_desc),
+                         style = MaterialTheme.typography.bodySmall,
+                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
 
@@ -291,6 +341,16 @@ fun EncryptionDialog(
                                                                    is IrcViewModel.E2eImportResult.Failure -> { importError = r.reason }
                                                                }
                                                            },
+                    )
+                    E2eScheme.OTR -> OtrControls(
+                        target = target,
+                        info = otrInfo,
+                        stateWords = viewModel.otrStateWords(otrInfo),
+                        onStart = { viewModel.otrStart(networkId, target) },
+                        onEnd = { viewModel.otrEnd(networkId, target) },
+                        onTrust = { viewModel.otrSetTrusted(networkId, target, it) },
+                        onVerify = { q, a -> viewModel.otrVerify(networkId, target, q, a) },
+                        onAnswer = { viewModel.otrAnswer(networkId, target, it) },
                     )
                 }
 
@@ -489,6 +549,101 @@ private fun AgeControls(
              color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Button(onClick = onEnable, modifier = Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(50))) { Text(stringResource(R.string.enc_turn_on_age)) }
+    }
+}
+
+/**
+ * Off-the-Record: start or end it, the fingerprints to compare, trusting theirs once checked,
+ * and verifying by a question only they can answer, or answering theirs.
+ */
+@Composable
+private fun OtrControls(
+    target: String,
+    info: OtrUiInfo,
+    stateWords: String,
+    onStart: () -> Unit,
+    onEnd: () -> Unit,
+    onTrust: (Boolean) -> Unit,
+    onVerify: (String, String) -> Unit,
+    onAnswer: (String) -> Unit,
+) {
+    var question by remember(target) { mutableStateOf("") }
+    var answer by remember(target) { mutableStateOf("") }
+    Text(stringResource(R.string.enc_otr_state_label, stateWords), style = MaterialTheme.typography.bodyMedium)
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+        if (info.state != OtrBridge.State.ENCRYPTED) {
+            Button(onClick = onStart, modifier = Modifier.weight(1f).focusHighlight(RoundedCornerShape(50))) {
+                Text(stringResource(R.string.enc_otr_start))
+            }
+        }
+        if (info.state != OtrBridge.State.PLAINTEXT) {
+            OutlinedButton(onClick = onEnd, modifier = Modifier.weight(1f).focusHighlight(RoundedCornerShape(50))) {
+                Text(stringResource(R.string.enc_otr_end))
+            }
+        }
+    }
+    info.theirFingerprint?.let { fp ->
+        Text(stringResource(R.string.enc_otr_their_fp), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        SelectionContainer { Text(fp, style = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace)) }
+    }
+    info.ourFingerprint?.let { fp ->
+        Text(stringResource(R.string.enc_otr_your_fp), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        SelectionContainer { Text(fp, style = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace)) }
+    }
+    if (info.state != OtrBridge.State.ENCRYPTED) return
+    Row(
+        Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(16.dp))
+            .toggleable(value = info.verified, role = Role.Switch, onValueChange = onTrust),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(stringResource(R.string.enc_otr_trust), modifier = Modifier.weight(1f))
+        Switch(checked = info.verified, onCheckedChange = null)
+    }
+    HorizontalDivider()
+    if (info.asked) {
+        Text(
+            if (info.question != null) stringResource(R.string.enc_otr_asks, target, info.question)
+            else stringResource(R.string.enc_otr_asks_secret, target),
+            style = MaterialTheme.typography.bodyMedium,
+        )
+        OutlinedTextField(
+            value = answer,
+            onValueChange = { answer = it },
+            label = { Text(stringResource(R.string.enc_otr_answer)) },
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth(),
+        )
+        Button(
+            onClick = { onAnswer(answer.trim()); answer = "" },
+            enabled = answer.isNotBlank(),
+            modifier = Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(50)),
+        ) { Text(stringResource(R.string.enc_otr_reply)) }
+    } else {
+        Text(
+            stringResource(R.string.enc_otr_verify_heading),
+            style = MaterialTheme.typography.labelMedium,
+            modifier = Modifier.semantics { heading() },
+        )
+        OutlinedTextField(
+            value = question,
+            onValueChange = { question = it },
+            label = { Text(stringResource(R.string.enc_otr_question)) },
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth(),
+        )
+        OutlinedTextField(
+            value = answer,
+            onValueChange = { answer = it },
+            label = { Text(stringResource(R.string.enc_otr_answer)) },
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth(),
+        )
+        Button(
+            onClick = { onVerify(question.trim(), answer.trim()); question = ""; answer = "" },
+            enabled = answer.isNotBlank(),
+            modifier = Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(50)),
+        ) { Text(stringResource(R.string.enc_otr_ask)) }
     }
 }
 

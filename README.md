@@ -64,7 +64,7 @@ Found something that doesn't work with your screen reader? Please report it, alo
 - Tor and SOCKS proxy support
 - Comprehensive IRCv3 support
 - Bouncer support (ZNC, soju) with profile discovery
-- End-to-end encrypted chat per channel/PM: automatic `+AGE`, AES-256-GCM (`+AGM`), and Blowfish/FiSH (`+OK`)
+- End-to-end encrypted chat per channel/PM: automatic `+AGE`, AES-256-GCM (`+AGM`), Blowfish/FiSH (`+OK`), and Off-the-Record (OTR) for private conversations with irssi-otr, Pidgin and other OTR clients
 - Scripting engine: sandboxed `.hex` scripts add commands, react to events, draw native UI, and call HTTP APIs
 - TOFU certificate pinning, SASL (PLAIN / SCRAM-SHA-256 / EXTERNAL), client certificates
 - DCC SEND/CHAT, including TLS-encrypted SSEND/SCHAT. RESUME support for file transfers and IPv6 support
@@ -171,6 +171,8 @@ Fixes that aren't specific to Heydrun are offered back to HexDroid where they fi
 Heydrun is a fork of [HexDroid](https://github.com/boxlabss/HexDroid), © boxlabs and contributors. Thank you to them for the client this is built on.
 
 Most of Heydrun's sounds come from [irssi-sound](https://git.stormux.org/storm/irssi-sound), by Jeremiah Ticket and Storm Dragon, released under the WTFPL.
+
+Off-the-Record uses [otr4j](https://github.com/jitsi/otr4j), under the Apache License 2.0.
 
 ```
 This program is free software: you can redistribute it and/or modify

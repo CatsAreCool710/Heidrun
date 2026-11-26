@@ -58,6 +58,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
@@ -304,6 +306,23 @@ fun NetworkEditScreen(
         runCatching { formScroll.scrollTo(0) }
     }
 
+    // When Save finds a bad field, open its section and move focus there, so the user hears
+    // the field and its error instead of Save silently doing nothing.
+    val portFocus = remember { FocusRequester() }
+    val proxyPortFocus = remember { FocusRequester() }
+    var errorFocus by remember { mutableStateOf<FocusRequester?>(null) }
+    LaunchedEffect(errorFocus) {
+        val target = errorFocus ?: return@LaunchedEffect
+        // Give the section a frame to compose before focusing into it.
+        kotlinx.coroutines.delay(150)
+        runCatching { target.requestFocus() }
+        errorFocus = null
+    }
+    fun showError(s: NetEditSection, focus: FocusRequester?) {
+        if (!onePage) picked = s
+        errorFocus = focus
+    }
+
     // Back closes the open section first, then the editor.
     BackHandler(enabled = !onePage && !railLayout && open != null) { picked = null }
 
@@ -332,6 +351,7 @@ fun NetworkEditScreen(
                         // validate port is in the legal TCP range before saving.
                         if (p !in 1..65535) {
                             portError = true
+                            showError(NetEditSection.CONNECTION, portFocus)
                             return@Button
                         }
                         portError = false
@@ -342,6 +362,7 @@ fun NetworkEditScreen(
                             val pp = proxyPort.filter { it.isDigit() }.toIntOrNull() ?: 0
                             if (pp !in 1..65535) {
                                 proxyPortError = true
+                                showError(NetEditSection.PROXY, proxyPortFocus)
                                 return@Button
                             }
                         }
@@ -420,6 +441,7 @@ fun NetworkEditScreen(
                                 )
                                 pendingCertUri != null || pendingKeyUri != null -> {
                                     clientCertUiError = ctx.getString(R.string.network_cert_error)
+                                    showError(NetEditSection.TLS_CERT, null)
                                     return@Button
                                 }
                                 else -> null
@@ -617,9 +639,9 @@ fun NetworkEditScreen(
                     label = { Text(stringResource(R.string.network_port_label)) },
                     isError = portError,
                     supportingText = if (portError) {
-                        { Text(stringResource(R.string.netedit_port_range)) }
+                        { Text(stringResource(R.string.netedit_port_range), modifier = Modifier.announcedError(stringResource(R.string.netedit_port_range))) }
                     } else null,
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().focusRequester(portFocus),
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next, keyboardType = KeyboardType.Number),
                 )
@@ -1172,7 +1194,8 @@ fun NetworkEditScreen(
                     }
 
                     if (clientCertUiError != null) {
-                        Text(clientCertUiError!!, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+                        Text(clientCertUiError!!, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall,
+                            modifier = Modifier.announcedError(clientCertUiError!!))
                     }
 
                     ExposedDropdownMenuBox(
@@ -1475,9 +1498,9 @@ fun NetworkEditScreen(
                                 singleLine = true,
                                 isError = proxyPortError,
                                 supportingText = if (proxyPortError) {
-                                    { Text(stringResource(R.string.netedit_port_range)) }
+                                    { Text(stringResource(R.string.netedit_port_range), modifier = Modifier.announcedError(stringResource(R.string.netedit_port_range))) }
                                 } else null,
-                                modifier = Modifier.width(120.dp),
+                                modifier = Modifier.width(120.dp).focusRequester(proxyPortFocus),
                                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next, keyboardType = KeyboardType.Number)
                             )
                         }

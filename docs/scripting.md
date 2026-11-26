@@ -3,7 +3,8 @@
 A `.hex` script is a small, sandboxed program that reacts to chat events, talks to
 the network, draws UI, and calls HTTP/JSON. The interpreter (parser + backend +
 view renderer) ships inside the APK; **features ship as `.hex` scripts** that the
-engine loads. The bundled examples are `poker.hex` and `translate.hex`.
+engine loads. The scripts that come with Heydrun are `imgpaste.hex`, `translate.hex` and
+`whoisfilter.hex`; the poker table below is an example of a script that draws a screen.
 
 Implementations: (`HexParser`, `HexScriptBackend`,
 `HexView`, `ScriptSurface`, `ScriptEngine`, `HexDroidScriptHost`)
@@ -429,7 +430,8 @@ APK size. Compose a scene by layering: an outer `surface` with a `bgimage`, an
 ```
 view {
   column gap 8 pad 12 {
-    text "Table" bold
+    text "Table" bold heading
+    text "$turn to play" live
     row gap 6 wrap {
       foreach %fp %seats { card $get(%hole,%fp) width 30 }
     }

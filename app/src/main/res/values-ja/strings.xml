@@ -574,7 +574,8 @@
 
     <!-- About screen -->
     <string name="about_title">このアプリについて</string>
-    <string name="about_free_app_by">HexDroid がベースです。無料（広告なし）のアプリ 作成：</string>
+    <string name="about_made_by">作成：%1$s</string>
+    <string name="about_based_on">ベース：%2$s の %1$s</string>
     <string name="about_credits_development">開発</string>
     <string name="about_credits_translations">翻訳</string>
     <string name="about_credits_thanks">スペシャルサンクス</string>
@@ -1285,7 +1286,6 @@
     <string name="cancel_named">%1$s をキャンセル</string>
     <string name="add">追加</string>
     <string name="about_logo_desc">Heydrun のロゴ</string>
-    <string name="about_boxlabs_desc">boxlabs</string>
     <string name="netedit_port_range">ポートは 1〜65535 の範囲で指定してください</string>
     <string name="netedit_sasl_external">EXTERNAL (クライアント証明書)</string>
     <string name="netedit_cert_pem">PEM (.pem)</string>

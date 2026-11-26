@@ -574,7 +574,8 @@
 
     <!-- About screen -->
     <string name="about_title">Hakkında</string>
-    <string name="about_free_app_by">HexDroid tabanlıdır. Ücretsiz (ve reklamsız) bir uygulama:</string>
+    <string name="about_made_by">Geliştiren: %1$s</string>
+    <string name="about_based_on">%2$s tarafından geliştirilen %1$s tabanlıdır</string>
     <string name="about_credits_development">Geliştirme</string>
     <string name="about_credits_translations">Çeviriler</string>
     <string name="about_credits_thanks">Özel teşekkürler</string>
@@ -1285,7 +1286,6 @@
     <string name="cancel_named">%1$s iptal et</string>
     <string name="add">Ekle</string>
     <string name="about_logo_desc">Heydrun logosu</string>
-    <string name="about_boxlabs_desc">boxlabs</string>
     <string name="netedit_port_range">Bağlantı noktası 1 ile 65535 arasında olmalıdır</string>
     <string name="netedit_sasl_external">EXTERNAL (istemci sertifikası)</string>
     <string name="netedit_cert_pem">PEM (.pem)</string>

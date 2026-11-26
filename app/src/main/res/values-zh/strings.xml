@@ -574,7 +574,8 @@
 
     <!-- About screen -->
     <string name="about_title">关于</string>
-    <string name="about_free_app_by">基于 HexDroid，免费（且无广告）应用，作者：</string>
+    <string name="about_made_by">作者：%1$s</string>
+    <string name="about_based_on">基于 %2$s 的 %1$s</string>
     <string name="about_credits_development">开发</string>
     <string name="about_credits_translations">翻译</string>
     <string name="about_credits_thanks">特别感谢</string>
@@ -1285,7 +1286,6 @@
     <string name="cancel_named">取消 %1$s</string>
     <string name="add">添加</string>
     <string name="about_logo_desc">Heydrun 徽标</string>
-    <string name="about_boxlabs_desc">boxlabs</string>
     <string name="netedit_port_range">端口必须介于 1 和 65535 之间</string>
     <string name="netedit_sasl_external">EXTERNAL（客户端证书）</string>
     <string name="netedit_cert_pem">PEM (.pem)</string>

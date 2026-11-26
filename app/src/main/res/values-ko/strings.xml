@@ -574,7 +574,8 @@
 
     <!-- About screen -->
     <string name="about_title">정보</string>
-    <string name="about_free_app_by">HexDroid 기반. 무료(광고 없는) 앱 제작:</string>
+    <string name="about_made_by">제작: %1$s</string>
+    <string name="about_based_on">기반: %2$s의 %1$s</string>
     <string name="about_credits_development">개발</string>
     <string name="about_credits_translations">번역</string>
     <string name="about_credits_thanks">특별히 감사한 분들</string>
@@ -1285,7 +1286,6 @@
     <string name="cancel_named">%1$s 취소</string>
     <string name="add">추가</string>
     <string name="about_logo_desc">Heydrun 로고</string>
-    <string name="about_boxlabs_desc">boxlabs</string>
     <string name="netedit_port_range">포트는 1에서 65535 사이여야 합니다</string>
     <string name="netedit_sasl_external">EXTERNAL (클라이언트 인증서)</string>
     <string name="netedit_cert_pem">PEM (.pem)</string>

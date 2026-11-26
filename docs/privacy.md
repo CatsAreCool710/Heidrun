@@ -53,4 +53,4 @@ Each of these happens only when you turn it on or ask for it.
 
 Ask questions in #heydrun on irc.stormux.org, or at https://github.com/CatsAreCool710/Heydrun/issues.
 
-This policy covers Heydrun, from terrible.fail. Heydrun is based on HexDroid, which has its own privacy policy.
+This policy covers Heydrun, made by Terrible Fail. Heydrun is based on HexDroid, which has its own privacy policy.

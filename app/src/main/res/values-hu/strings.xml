@@ -574,7 +574,8 @@
 
     <!-- About screen -->
     <string name="about_title">Névjegy</string>
-    <string name="about_free_app_by">A HexDroidon alapul, amely ingyenes (és reklámmentes) alkalmazás, készítette:</string>
+    <string name="about_made_by">Készítette: %1$s</string>
+    <string name="about_based_on">Alapja: %1$s, készítette: %2$s</string>
     <string name="about_credits_development">Fejlesztés</string>
     <string name="about_credits_translations">Fordítások</string>
     <string name="about_credits_thanks">Külön köszönet</string>
@@ -1285,7 +1286,6 @@
     <string name="cancel_named">%1$s megszakítása</string>
     <string name="add">Hozzáadás</string>
     <string name="about_logo_desc">Heydrun logó</string>
-    <string name="about_boxlabs_desc">boxlabs</string>
     <string name="netedit_port_range">A portnak 1 és 65535 között kell lennie</string>
     <string name="netedit_sasl_external">EXTERNAL (kliens tanúsítvány)</string>
     <string name="netedit_cert_pem">PEM (.pem)</string>

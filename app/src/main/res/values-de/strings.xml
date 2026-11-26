@@ -574,7 +574,8 @@
 
     <!-- About screen -->
     <string name="about_title">Über</string>
-    <string name="about_free_app_by">Basiert auf HexDroid, einer kostenlosen (und werbefreien) App von</string>
+    <string name="about_made_by">Entwickelt von %1$s</string>
+    <string name="about_based_on">Basiert auf %1$s von %2$s</string>
     <string name="about_credits_development">Entwicklung</string>
     <string name="about_credits_translations">Übersetzungen</string>
     <string name="about_credits_thanks">Besonderer Dank</string>
@@ -1285,7 +1286,6 @@
     <string name="cancel_named">%1$s abbrechen</string>
     <string name="add">Hinzufügen</string>
     <string name="about_logo_desc">Heydrun-Logo</string>
-    <string name="about_boxlabs_desc">boxlabs</string>
     <string name="netedit_port_range">Der Port muss zwischen 1 und 65535 liegen</string>
     <string name="netedit_sasl_external">EXTERNAL (Clientzertifikat)</string>
     <string name="netedit_cert_pem">PEM (.pem)</string>

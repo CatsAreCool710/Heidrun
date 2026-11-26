@@ -1252,6 +1252,7 @@
     <string name="img_dismiss_preview">Chiudi l\'anteprima</string>
     <string name="img_failed_load">Impossibile caricare l\'anteprima</string>
     <string name="img_loading">Caricamento anteprima</string>
+    <string name="a11y_loading">Caricamento</string>
     <string name="img_animated">Immagine animata</string>
     <string name="img_too_large">Anteprima troppo grande (max 5 MB)</string>
     <string name="img_no_media">Nessun contenuto multimediale in questo tweet</string>

@@ -1252,6 +1252,7 @@
     <string name="img_dismiss_preview">Закрити перегляд</string>
     <string name="img_failed_load">Не вдалося завантажити перегляд</string>
     <string name="img_loading">Завантаження попереднього перегляду</string>
+    <string name="a11y_loading">Завантаження</string>
     <string name="img_animated">Анімоване зображення</string>
     <string name="img_too_large">Перегляд завеликий (макс. 5 МБ)</string>
     <string name="img_no_media">У цьому твіті немає медіа</string>

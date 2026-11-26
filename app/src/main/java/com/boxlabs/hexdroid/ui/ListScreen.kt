@@ -214,7 +214,7 @@ fun ListScreen(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 if (state.listInProgress) {
-                    CircularProgressIndicator(modifier = Modifier.size(14.dp), strokeWidth = 2.dp)
+                    CircularProgressIndicator(modifier = Modifier.size(14.dp).clearAndSetSemantics {}, strokeWidth = 2.dp)
                     val loadingText = stringResource(R.string.list_loading, state.channelDirectory.size)
                     Text(
                         loadingText,

@@ -1252,6 +1252,7 @@
     <string name="img_dismiss_preview">미리보기 닫기</string>
     <string name="img_failed_load">미리보기를 불러오지 못했습니다</string>
     <string name="img_loading">미리보기 불러오는 중</string>
+    <string name="a11y_loading">불러오는 중</string>
     <string name="img_animated">움직이는 이미지</string>
     <string name="img_too_large">미리보기가 너무 큽니다 (최대 5MB)</string>
     <string name="img_no_media">이 트윗에는 미디어가 없습니다</string>

@@ -1252,6 +1252,7 @@
     <string name="img_dismiss_preview">Descartar la vista previa</string>
     <string name="img_failed_load">No se pudo cargar la vista previa</string>
     <string name="img_loading">Cargando vista previa</string>
+    <string name="a11y_loading">Cargando</string>
     <string name="img_animated">Imagen animada</string>
     <string name="img_too_large">Vista previa demasiado grande (máx. 5 MB)</string>
     <string name="img_no_media">Este tweet no tiene contenido multimedia</string>

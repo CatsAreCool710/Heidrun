@@ -72,6 +72,7 @@ import androidx.compose.ui.semantics.CollectionInfo
 import androidx.compose.ui.semantics.CollectionItemInfo
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.collapse
 import androidx.compose.ui.semantics.collectionInfo
 import androidx.compose.ui.semantics.collectionItemInfo
@@ -175,7 +176,7 @@ fun LogSearchDialog(
                     )
                     when {
                         search.running -> Row(verticalAlignment = Alignment.CenterVertically) {
-                            CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
+                            CircularProgressIndicator(Modifier.size(18.dp).clearAndSetSemantics {}, strokeWidth = 2.dp)
                             val searching = stringResource(R.string.log_search_searching)
                             Text(searching, modifier = Modifier.padding(start = 8.dp).announcedWhenSettled(searching))
                         }
@@ -199,7 +200,7 @@ fun LogSearchDialog(
                     }
                     when {
                         search.serverRunning -> Row(verticalAlignment = Alignment.CenterVertically) {
-                            CircularProgressIndicator(Modifier.size(14.dp), strokeWidth = 2.dp)
+                            CircularProgressIndicator(Modifier.size(14.dp).clearAndSetSemantics {}, strokeWidth = 2.dp)
                             Text(
                                 stringResource(R.string.log_search_server_searching),
                                 style = MaterialTheme.typography.bodySmall,

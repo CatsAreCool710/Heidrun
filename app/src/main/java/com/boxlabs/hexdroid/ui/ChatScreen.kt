@@ -4110,7 +4110,7 @@ fun ChatScreen(
 												contentAlignment = Alignment.Center,
 											) {
 												CircularProgressIndicator(
-													modifier = Modifier.size(18.dp),
+													modifier = Modifier.size(18.dp).clearAndSetSemantics {},
 													strokeWidth = 2.dp
 												)
 											}
@@ -5315,8 +5315,9 @@ fun ChatScreen(
                         modifier = Modifier.weight(1f).semantics { heading() }
                     )
                     if (ui.loading) {
+                        val loadingLabel = stringResource(R.string.a11y_loading)
                         CircularProgressIndicator(
-                            modifier = Modifier.size(20.dp),
+                            modifier = Modifier.size(20.dp).semantics { contentDescription = loadingLabel },
                             strokeWidth = 2.dp
                         )
                     }

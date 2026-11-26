@@ -1252,6 +1252,7 @@
     <string name="img_dismiss_preview">Voorbeeld sluiten</string>
     <string name="img_failed_load">Kon het voorbeeld niet laden</string>
     <string name="img_loading">Voorbeeld laden</string>
+    <string name="a11y_loading">Laden</string>
     <string name="img_animated">Geanimeerde afbeelding</string>
     <string name="img_too_large">Voorbeeld te groot (max. 5 MB)</string>
     <string name="img_no_media">Geen media in deze tweet</string>

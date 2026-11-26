@@ -1252,6 +1252,7 @@
     <string name="img_dismiss_preview">Önizlemeyi kapat</string>
     <string name="img_failed_load">Önizleme yüklenemedi</string>
     <string name="img_loading">Önizleme yükleniyor</string>
+    <string name="a11y_loading">Yükleniyor</string>
     <string name="img_animated">Hareketli resim</string>
     <string name="img_too_large">Önizleme çok büyük (en fazla 5 MB)</string>
     <string name="img_no_media">Bu tweette medya yok</string>

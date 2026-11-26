@@ -741,6 +741,8 @@
     <string name="section_media_previews">Попередній перегляд медіа</string>
     <string name="setting_image_previews">Увімкнути перегляд зображень &amp; відео</string>
     <string name="setting_image_previews_desc">Дозволити попередній перегляд зображень і посилань YouTube, надісланих у чат. Посилання Twitter/X розпізнаються через fxtwitter.com - перегляд не відбувається автоматично.</string>
+    <string name="setting_avatars">Показувати аватари</string>
+    <string name="setting_avatars_desc">Зображення, які люди встановили для себе, у списку ніків і в сповіщеннях. Heydrun завантажує їх з адреси, яку обрала кожна людина, тож ці сайти бачать вашу IP-адресу. Ніколи в мережі з проксі.</string>
     <string name="setting_previews_wifi_only">Лише Wi-Fi</string>
     <string name="setting_previews_wifi_only_desc">Завантажувати перегляди лише за підключення до Wi-Fi, щоб не витрачати мобільні дані.</string>
     <string name="theme_system_default">Системна</string>
@@ -1320,6 +1322,8 @@
     <string name="settings_add_alias">Додати аліас</string>
     <string name="settings_scripts">Скрипти</string>
     <string name="settings_scripts_desc">Завантаження та керування скриптами .hex (ігри, інструменти, власні команди).</string>
+    <string name="setting_script_images">Дозволити скриптам завантажувати зображення</string>
+    <string name="setting_script_images_desc">Скрипти можуть показувати зображення з інтернету, наприклад гральні карти. Якщо вимкнено, замість них порожнє місце.</string>
     <string name="net_this_network">ця мережа</string>
     <!-- Connection / disconnect reasons emitted by IrcCore. -->
     <string name="core_disconnected">Відключено</string>

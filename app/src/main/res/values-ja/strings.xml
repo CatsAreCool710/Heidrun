@@ -741,6 +741,8 @@
     <string name="section_media_previews">メディアプレビュー</string>
     <string name="setting_image_previews">画像・動画プレビューを有効にする</string>
     <string name="setting_image_previews_desc">チャットに投稿された画像や YouTube リンクのプレビューを許可します。Twitter/X のリンクは fxtwitter.com を通じて解決されます - プレビューは自動では表示されません。</string>
+    <string name="setting_avatars">アバターを表示</string>
+    <string name="setting_avatars_desc">各自が設定した画像を、ニックリストと通知に表示します。Heydrun は各自が指定したアドレスから取得するため、そのサイトにあなたの IP アドレスが知られます。プロキシを使うネットワークでは取得しません。</string>
     <string name="setting_previews_wifi_only">Wi-Fiのみ</string>
     <string name="setting_previews_wifi_only_desc">モバイルデータの消費を避けるため、Wi-Fi接続時のみプレビューを読み込みます。</string>
     <string name="theme_system_default">システムデフォルト</string>
@@ -1320,6 +1322,8 @@
     <string name="settings_add_alias">エイリアスを追加</string>
     <string name="settings_scripts">スクリプト</string>
     <string name="settings_scripts_desc">.hex スクリプトの読み込みと管理 (ゲーム、ツール、カスタムコマンド)。</string>
+    <string name="setting_script_images">スクリプトによる画像の読み込みを許可</string>
+    <string name="setting_script_images_desc">スクリプトはトランプなどインターネット上の画像を表示できます。オフにすると代わりに空白が表示されます。</string>
     <string name="net_this_network">このネットワーク</string>
     <!-- Connection / disconnect reasons emitted by IrcCore. -->
     <string name="core_disconnected">切断</string>

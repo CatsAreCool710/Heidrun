@@ -1053,6 +1053,15 @@ fun SettingsScreen(
 
             item {
                 Column(Modifier.fillMaxWidth()) {
+                    SettingToggle(stringResource(R.string.setting_avatars), s.avatarsEnabled) {
+                        onUpdate { copy(avatarsEnabled = !avatarsEnabled) }
+                    }
+                    Text(stringResource(R.string.setting_avatars_desc), style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(bottom = 8.dp))
+                }
+            }
+
+            item {
+                Column(Modifier.fillMaxWidth()) {
                     SettingToggle(stringResource(R.string.setting_link_previews), s.linkPreviewsEnabled) {
                         onUpdate { copy(linkPreviewsEnabled = !linkPreviewsEnabled) }
                     }
@@ -1425,6 +1434,15 @@ fun SettingsScreen(
                         }
                         OutlinedButton(onClick = onOpenScripts, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) { Text(stringResource(R.string.manage)) }
                     }
+                }
+            }
+
+            item {
+                Column(Modifier.fillMaxWidth()) {
+                    SettingToggle(stringResource(R.string.setting_script_images), s.scriptImagesEnabled) {
+                        onUpdate { copy(scriptImagesEnabled = !scriptImagesEnabled) }
+                    }
+                    Text(stringResource(R.string.setting_script_images_desc), style = MaterialTheme.typography.bodySmall)
                 }
             }
 

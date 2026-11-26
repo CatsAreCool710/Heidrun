@@ -741,6 +741,8 @@
     <string name="section_media_previews">媒体预览</string>
     <string name="setting_image_previews">启用图片和视频预览</string>
     <string name="setting_image_previews_desc">允许预览聊天中发布的图片和 YouTube 链接。Twitter/X 链接通过 fxtwitter.com 解析 - 预览不会自动加载。</string>
+    <string name="setting_avatars">显示头像</string>
+    <string name="setting_avatars_desc">人们为自己设置的图片，显示在昵称列表和通知中。Heydrun 从每个人选择的地址获取图片，因此这些网站会看到你的 IP 地址。使用代理的网络中从不获取。</string>
     <string name="setting_previews_wifi_only">仅限 Wi-Fi</string>
     <string name="setting_previews_wifi_only_desc">仅在连接 Wi-Fi 时加载预览，以避免消耗移动数据流量。</string>
     <string name="theme_system_default">系统默认</string>
@@ -1320,6 +1322,8 @@
     <string name="settings_add_alias">添加别名</string>
     <string name="settings_scripts">脚本</string>
     <string name="settings_scripts_desc">加载和管理 .hex 脚本（游戏、工具、自定义命令）。</string>
+    <string name="setting_script_images">允许脚本加载图片</string>
+    <string name="setting_script_images_desc">脚本可以显示来自互联网的图片，例如扑克牌。关闭时将显示空白。</string>
     <string name="net_this_network">此网络</string>
     <!-- Connection / disconnect reasons emitted by IrcCore. -->
     <string name="core_disconnected">已断开</string>

@@ -743,6 +743,8 @@
     <string name="section_media_previews">Media Previews</string>
     <string name="setting_image_previews">Enable image &amp; video previews</string>
     <string name="setting_image_previews_desc">Allow previews for images and YouTube links posted in chat. Twitter/X links are resolved via fxtwitter.com - Previews are not automatic.</string>
+    <string name="setting_avatars">Show avatars</string>
+    <string name="setting_avatars_desc">Pictures people set for themselves, in the nicklist and in notifications. Heydrun fetches them from the address each person chose, so those sites see your IP address. Never on a network that uses a proxy.</string>
     <string name="setting_previews_wifi_only">Wi-Fi only</string>
     <string name="setting_previews_wifi_only_desc">Only load previews when connected to Wi-Fi to avoid using mobile data.</string>
     <string name="theme_system_default">System default</string>
@@ -1324,6 +1326,8 @@
     <string name="settings_add_alias">Add alias</string>
     <string name="settings_scripts">Scripts</string>
     <string name="settings_scripts_desc">Load and manage .hex scripts (games, tools, custom commands).</string>
+    <string name="setting_script_images">Let scripts load images</string>
+    <string name="setting_script_images_desc">Scripts can show pictures from the internet, such as playing cards. When off, an empty space shows instead.</string>
     <string name="net_this_network">this network</string>
     <!-- Connection / disconnect reasons emitted by IrcCore. -->
     <string name="core_disconnected">Disconnected</string>

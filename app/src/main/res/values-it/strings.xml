@@ -741,6 +741,8 @@
     <string name="section_media_previews">Anteprime multimediali</string>
     <string name="setting_image_previews">Abilita anteprime di immagini e video</string>
     <string name="setting_image_previews_desc">Consenti le anteprime di immagini e link YouTube pubblicati nella chat. I link Twitter/X vengono risolti tramite fxtwitter.com - Le anteprime non sono automatiche.</string>
+    <string name="setting_avatars">Mostra avatar</string>
+    <string name="setting_avatars_desc">Le immagini che ognuno imposta per sé, nella lista dei nick e nelle notifiche. Heydrun le scarica dall\'indirizzo scelto da ciascuno, quindi quei siti vedono il tuo indirizzo IP. Mai su una rete che usa un proxy.</string>
     <string name="setting_previews_wifi_only">Solo Wi-Fi</string>
     <string name="setting_previews_wifi_only_desc">Carica le anteprime solo con il Wi-Fi per evitare l’uso dei dati mobili.</string>
     <string name="theme_system_default">Predefinito di sistema</string>
@@ -1320,6 +1322,8 @@
     <string name="settings_add_alias">Aggiungi un alias</string>
     <string name="settings_scripts">Script</string>
     <string name="settings_scripts_desc">Carica e gestisci gli script .hex (giochi, strumenti, comandi personalizzati).</string>
+    <string name="setting_script_images">Consenti agli script di caricare immagini</string>
+    <string name="setting_script_images_desc">Gli script possono mostrare immagini da internet, come le carte da gioco. Se disattivato, appare uno spazio vuoto.</string>
     <string name="net_this_network">questa rete</string>
     <!-- Connection / disconnect reasons emitted by IrcCore. -->
     <string name="core_disconnected">Disconnesso</string>

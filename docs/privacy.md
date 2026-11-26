@@ -36,6 +36,7 @@ Each of these happens only when you turn it on or ask for it.
 - **Image and video previews**, off by default: when you open a preview, Heydrun fetches the image or video from the site it's on. YouTube thumbnails come from img.youtube.com, and YouTube videos play in YouTube's own player. Twitter and X links are looked up through api.fxtwitter.com.
 - **Pastes**: when you choose Upload as a paste, the text is sent to your paste service. The default is pastebin.cloud.
 - **Push notifications**, off by default: the IRC server sends your messages through the push app you installed, such as ntfy, and that app's server.
+- **Avatars**, off by default: with Show avatars on, Heydrun fetches the pictures people set for themselves from the addresses they chose, so those sites see your IP address. Never on a network that uses a proxy.
 - **Scripts** you load can make web requests. Of the scripts that come with Heydrun, translate and imgpaste do.
 - **Backups and logs** go only where you save or share them. Passwords in a backup are included only if you choose to, encrypted with a passphrase you set.
 - **Debug info**, from About, is copied only when you ask. Read it before you share it.

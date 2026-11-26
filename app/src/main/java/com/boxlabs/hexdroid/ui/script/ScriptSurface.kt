@@ -92,6 +92,9 @@ import kotlin.math.sin
  * Buttons report back via [onAction] (actionId, args) > the script's `on SIGNAL:<id>`.
  */
 private val LocalUiScale = compositionLocalOf { 1f }
+
+/** Whether scripts may load images from the internet: the Let scripts load images setting. */
+val LocalScriptImagesAllowed = compositionLocalOf { true }
 private const val BASELINE_W = 360f
 
 @Composable
@@ -339,7 +342,12 @@ private fun Render(v: ScriptView, onAction: (String, List<String>) -> Unit, modi
 @Composable
 private fun RemoteImage(url: String, modifier: Modifier, scale: String? = null) {
     var bitmap by remember(url) { mutableStateOf<ImageBitmap?>(null) }
-    LaunchedEffect(url) {
+    val allowed = LocalScriptImagesAllowed.current
+    LaunchedEffect(url, allowed) {
+        if (!allowed) {
+            bitmap = null
+            return@LaunchedEffect
+        }
         bitmap = withContext(Dispatchers.IO) {
             runCatching {
                 val conn = java.net.URL(url).openConnection() as java.net.HttpURLConnection

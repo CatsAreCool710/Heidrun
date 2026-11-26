@@ -414,6 +414,10 @@ data class UiSettings(
 
     /** Show inline image and YouTube thumbnail previews in chat. */
     val imagePreviewsEnabled: Boolean = false,
+    /** Fetch draft/metadata-2 avatars for the nicklist and notifications (unproxied networks only). */
+    val avatarsEnabled: Boolean = false,
+    /** Let .hex scripts load images from the internet. */
+    val scriptImagesEnabled: Boolean = true,
     /** When true, only load previews on Wi-Fi to save mobile data. */
     val imagePreviewsWifiOnly: Boolean = true,
     /** Show the title of a linked web page under the message. Off by default. */

@@ -741,6 +741,8 @@
     <string name="section_media_previews">Medya Önizlemeleri</string>
     <string name="setting_image_previews">Resim ve video önizlemelerini etkinleştir</string>
     <string name="setting_image_previews_desc">Sohbete gönderilen resimler ve YouTube bağlantıları için önizlemelere izin ver. Twitter/X bağlantıları fxtwitter.com aracılığıyla çözümlenir - Önizlemeler otomatik değildir.</string>
+    <string name="setting_avatars">Avatarları göster</string>
+    <string name="setting_avatars_desc">İnsanların kendileri için belirlediği resimler, takma ad listesinde ve bildirimlerde. Heydrun bunları her kişinin seçtiği adresten alır, bu yüzden o siteler IP adresinizi görür. Vekil sunucu kullanan ağlarda asla.</string>
     <string name="setting_previews_wifi_only">Yalnızca Wi-Fi</string>
     <string name="setting_previews_wifi_only_desc">Mobil veri kullanımını önlemek için önizlemeleri yalnızca Wi-Fi bağlantısında yükle.</string>
     <string name="theme_system_default">Sistem varsayılanı</string>
@@ -1320,6 +1322,8 @@
     <string name="settings_add_alias">Takma komut ekle</string>
     <string name="settings_scripts">Betikler</string>
     <string name="settings_scripts_desc">.hex betiklerini yükleyin ve yönetin (oyunlar, araçlar, özel komutlar).</string>
+    <string name="setting_script_images">Betiklerin resim yüklemesine izin ver</string>
+    <string name="setting_script_images_desc">Betikler internetten oyun kartı gibi resimler gösterebilir. Kapalıyken yerine boş bir alan görünür.</string>
     <string name="net_this_network">bu ağ</string>
     <!-- Connection / disconnect reasons emitted by IrcCore. -->
     <string name="core_disconnected">Bağlantı kesildi</string>

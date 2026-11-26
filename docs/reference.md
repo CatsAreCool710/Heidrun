@@ -34,6 +34,7 @@ Settings are grouped into categories. To see them all on one page, choose One pa
 
 - **Enable image & video previews**: allows previews for images and YouTube links. Previews load only when you ask for them.
 - **Link previews**: shows the title of a linked web page under the message. Heydrun fetches the page itself, so the site sees your IP address.
+- **Show avatars**: shows the pictures people set for themselves, in the nicklist and in notifications. Heydrun fetches them from the address each person chose, so those sites see your IP address. Never on a network that uses a proxy.
 - **Wi-Fi only**: loads previews only on Wi-Fi.
 
 ## Custom Aliases
@@ -49,6 +50,7 @@ Your own slash commands. Give each one a name, without the `/`, and the command 
 
 - **Ignore list**: hides messages and DCC offers from the nicks you choose, per network.
 - **Scripts**: loads and manages `.hex` scripts. See [Scripting](hex-scripting.md).
+- **Let scripts load images**: lets scripts show pictures from the internet, such as playing cards. On by default.
 - **Raw protocol log**: shows every line sent and received in a Raw buffer for each network. Passwords are hidden. Useful for reporting problems.
 - **Quit message** and **Part message**.
 - **Auto-away**: marks you away after Heydrun has been in the background for the number of minutes you choose, and back when you return. An away status you set yourself is left alone. **Also on bouncer connections** is off by default, because a bouncer usually marks you away itself.

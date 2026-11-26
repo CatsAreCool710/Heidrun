@@ -282,7 +282,7 @@ internal fun IrcViewModel.launchNotificationAvatarSync() {
     viewModelScope.launch {
         _state
             .map { st ->
-                if (!st.settings.imagePreviewsEnabled) emptyMap()
+                if (!st.settings.avatarsEnabled) emptyMap()
                 else st.networks.mapNotNull { net ->
                     val urls = st.connections[net.id]?.avatarUrls
                     if (net.proxyType != ProxyType.NONE || urls.isNullOrEmpty()) null else net.id to urls

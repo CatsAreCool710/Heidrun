@@ -741,6 +741,8 @@
     <string name="section_media_previews">Vistas previas de medios</string>
     <string name="setting_image_previews">Activar vistas previas de imágenes y vídeos</string>
     <string name="setting_image_previews_desc">Permitir vistas previas de imágenes y enlaces de YouTube publicados en el chat. Los enlaces de Twitter/X se resuelven a través de fxtwitter.com - Las vistas previas no son automáticas.</string>
+    <string name="setting_avatars">Mostrar avatares</string>
+    <string name="setting_avatars_desc">Imágenes que cada persona elige para sí, en la lista de nicks y en las notificaciones. Heydrun las descarga de la dirección que eligió cada persona, así que esos sitios ven tu dirección IP. Nunca en una red que usa proxy.</string>
     <string name="setting_previews_wifi_only">Solo Wi-Fi</string>
     <string name="setting_previews_wifi_only_desc">Cargar vistas previas solo cuando estés conectado a Wi-Fi para evitar usar datos móviles.</string>
     <string name="theme_system_default">Predeterminado del sistema</string>
@@ -1320,6 +1322,8 @@
     <string name="settings_add_alias">Añadir alias</string>
     <string name="settings_scripts">Scripts</string>
     <string name="settings_scripts_desc">Cargar y gestionar scripts .hex (juegos, herramientas, comandos personalizados).</string>
+    <string name="setting_script_images">Permitir que los scripts carguen imágenes</string>
+    <string name="setting_script_images_desc">Los scripts pueden mostrar imágenes de internet, como naipes. Si está desactivado, se muestra un espacio vacío.</string>
     <string name="net_this_network">esta red</string>
     <!-- Connection / disconnect reasons emitted by IrcCore. -->
     <string name="core_disconnected">Desconectado</string>

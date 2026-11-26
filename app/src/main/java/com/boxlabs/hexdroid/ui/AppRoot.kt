@@ -267,7 +267,11 @@ fun AppRoot(
             PermissionsScreen(onContinue = { vm.completePermissionsStep() })
         } else {
 
-        CompositionLocalProvider(LocalDensity provides scaledDensity, LocalTourRegistry provides tourRegistry) {
+        CompositionLocalProvider(
+            LocalDensity provides scaledDensity,
+            LocalTourRegistry provides tourRegistry,
+            com.boxlabs.hexdroid.ui.script.LocalScriptImagesAllowed provides state.settings.scriptImagesEnabled,
+        ) {
 
 	            // Tour back handling: step back, or exit the tour on the first step.
 	            BackHandler(enabled = tourActive) {

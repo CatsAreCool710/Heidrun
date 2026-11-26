@@ -455,6 +455,9 @@ class SettingsRepository(private val ctx: Context) {
                 settingsOnePage = o.optBoolean("settingsOnePage", false),
                 receiveTypingIndicator = o.optBoolean("receiveTypingIndicator", true),
                 imagePreviewsEnabled = o.optBoolean("imagePreviewsEnabled", false),
+                // Avatars followed image previews before they had a setting of their own.
+                avatarsEnabled = o.optBoolean("avatarsEnabled", o.optBoolean("imagePreviewsEnabled", false)),
+                scriptImagesEnabled = o.optBoolean("scriptImagesEnabled", true),
                 imagePreviewsWifiOnly = o.optBoolean("imagePreviewsWifiOnly", true),
                 linkPreviewsEnabled = o.optBoolean("linkPreviewsEnabled", false),
                 pasteGuardEnabled = o.optBoolean("pasteGuardEnabled", true),
@@ -593,6 +596,8 @@ class SettingsRepository(private val ctx: Context) {
         o.put("settingsOnePage", s.settingsOnePage)
         o.put("receiveTypingIndicator", s.receiveTypingIndicator)
         o.put("imagePreviewsEnabled", s.imagePreviewsEnabled)
+        o.put("avatarsEnabled", s.avatarsEnabled)
+        o.put("scriptImagesEnabled", s.scriptImagesEnabled)
         o.put("imagePreviewsWifiOnly", s.imagePreviewsWifiOnly)
         o.put("linkPreviewsEnabled", s.linkPreviewsEnabled)
         o.put("pasteGuardEnabled", s.pasteGuardEnabled)

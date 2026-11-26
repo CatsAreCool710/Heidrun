@@ -741,6 +741,8 @@
     <string name="section_media_previews">معاينات الوسائط</string>
     <string name="setting_image_previews">تمكين معاينات الصور والفيديو</string>
     <string name="setting_image_previews_desc">السماح بمعاينات الصور وروابط YouTube المنشورة في الدردشة. تُحلّ روابط Twitter/X عبر fxtwitter.com - المعاينات ليست تلقائية.</string>
+    <string name="setting_avatars">إظهار الصور الرمزية</string>
+    <string name="setting_avatars_desc">الصور التي يضعها الأشخاص لأنفسهم، في قائمة الأسماء وفي الإشعارات. يجلبها Heydrun من العنوان الذي اختاره كل شخص، لذا ترى تلك المواقع عنوان IP الخاص بك. لا يحدث ذلك أبدًا على شبكة تستخدم وكيلاً.</string>
     <string name="setting_previews_wifi_only">Wi-Fi فقط</string>
     <string name="setting_previews_wifi_only_desc">تحميل المعاينات فقط عند الاتصال بشبكة Wi-Fi لتجنب استهلاك بيانات الهاتف.</string>
     <string name="theme_system_default">إعداد النظام الافتراضي</string>
@@ -1320,6 +1322,8 @@
     <string name="settings_add_alias">إضافة اختصار</string>
     <string name="settings_scripts">السكربتات</string>
     <string name="settings_scripts_desc">تحميل وإدارة سكربتات .hex (ألعاب وأدوات وأوامر مخصصة).</string>
+    <string name="setting_script_images">السماح للنصوص البرمجية بتحميل الصور</string>
+    <string name="setting_script_images_desc">يمكن للنصوص البرمجية عرض صور من الإنترنت، مثل أوراق اللعب. عند الإيقاف، تظهر مساحة فارغة بدلاً منها.</string>
     <string name="net_this_network">هذه الشبكة</string>
     <!-- Connection / disconnect reasons emitted by IrcCore. -->
     <string name="core_disconnected">غير متصل</string>

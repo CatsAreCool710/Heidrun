@@ -632,6 +632,8 @@
     <string name="chat_user_options">%1$s seçenekleri</string>
     <string name="chat_find_current">Geçerli eşleşme</string>
     <string name="review_stop">Konuşmayı durdur</string>
+    <string name="switcher_title">Sohbete git</string>
+    <string name="switcher_label">Aranacak ad</string>
     <string name="review_none">Henüz mesaj yok</string>
     <string name="review_no_older">Yüklenmiş daha eski mesaj yok</string>
     <string name="review_newest">Bu en yeni mesaj</string>

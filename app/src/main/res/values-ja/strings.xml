@@ -632,6 +632,8 @@
     <string name="chat_user_options">%1$s のオプション</string>
     <string name="chat_find_current">現在の一致</string>
     <string name="review_stop">読み上げを停止</string>
+    <string name="switcher_title">会話へ移動</string>
+    <string name="switcher_label">検索する名前</string>
     <string name="review_none">まだメッセージはありません</string>
     <string name="review_no_older">これより古いメッセージは読み込まれていません</string>
     <string name="review_newest">これが最新のメッセージです</string>

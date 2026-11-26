@@ -39,6 +39,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.gestures.Orientation
+import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.draggable
@@ -1869,6 +1870,57 @@ fun ChatScreen(
             a11yFocusKey = landOn
         }
         return true
+    }
+
+    // Conversations in buffer list order, for moving between them from the keyboard.
+    val orderedKeys = state.networks.flatMap { n ->
+        buffersByNet[n.id]?.let { g -> listOfNotNull(g.serverKey) + g.others } ?: emptyList()
+    }
+    var showSwitcher by remember { mutableStateOf(false) }
+    fun goToRelative(step: Int) {
+        if (orderedKeys.isEmpty()) return
+        val i = orderedKeys.indexOf(selected)
+        val next = orderedKeys[((if (i < 0) 0 else i) + step).mod(orderedKeys.size)]
+        onSelectBuffer(next)
+    }
+    /** The next (or previous) conversation with unread messages; mentions first going forward. */
+    fun goToUnread(forward: Boolean) {
+        val n = orderedKeys.size
+        if (n == 0) return
+        val start = orderedKeys.indexOf(selected).coerceAtLeast(0)
+        val order = (1..n).map { d -> orderedKeys[(start + if (forward) d else -d).mod(n)] }.filter { it != selected }
+        val withMention = order.firstOrNull { (state.buffers[it]?.highlights ?: 0) > 0 }
+        val target = (if (forward) withMention else null) ?: order.firstOrNull { (state.buffers[it]?.unread ?: 0) > 0 }
+        if (target != null) onSelectBuffer(target)
+    }
+    /**
+     * Chat-wide keys: Ctrl+Page Down / Up or Ctrl+(Shift+)Tab to change conversation,
+     * Alt+Shift+Down / Up to the next or previous one with unread messages, Ctrl+K to go to
+     * one by name, Page Up / Down through the messages, Ctrl+J to the first unread, Ctrl+End
+     * to the newest.
+     */
+    fun chatShortcut(ev: androidx.compose.ui.input.key.KeyEvent): Boolean {
+        if (ev.type != KeyEventType.KeyDown) return false
+        val ctrl = ev.isCtrlPressed
+        val alt = ev.isAltPressed
+        val shift = ev.isShiftPressed
+        return when {
+            ctrl && ev.key == Key.PageDown -> { goToRelative(1); true }
+            ctrl && ev.key == Key.PageUp -> { goToRelative(-1); true }
+            ctrl && ev.key == Key.Tab -> { goToRelative(if (shift) -1 else 1); true }
+            alt && shift && ev.key == Key.DirectionDown -> { goToUnread(true); true }
+            alt && shift && ev.key == Key.DirectionUp -> { goToUnread(false); true }
+            ctrl && ev.key == Key.K -> { showSwitcher = true; true }
+            ctrl && ev.key == Key.J -> { jumpToFirstUnread(); true }
+            ctrl && ev.key == Key.MoveEnd -> { scope.launch { runCatching { listState.animateScrollToItem(0) } }; true }
+            !ctrl && !alt && (ev.key == Key.PageUp || ev.key == Key.PageDown) -> {
+                // The list is newest-first, so older messages are a positive scroll.
+                val page = listState.layoutInfo.viewportSize.height * 0.9f
+                scope.launch { runCatching { listState.animateScrollBy(if (ev.key == Key.PageUp) page else -page) } }
+                true
+            }
+            else -> false
+        }
     }
 
     // How a message is read when focused, the same words read-aloud uses.
@@ -4264,10 +4316,26 @@ fun ChatScreen(
         }
     }
 
+    if (showSwitcher) {
+        val unreadFmt = @Composable { u: Int, h: Int -> unreadDescription(u, h).takeIf { it.isNotBlank() } }
+        val entries = orderedKeys.map { k ->
+            val (net, name) = splitKey(k)
+            val b = state.buffers[k]
+            SwitcherEntry(
+                key = k,
+                name = if (name == "*server*") (state.networks.firstOrNull { it.id == net }?.name ?: net) else name,
+                network = state.networks.firstOrNull { it.id == net }?.name ?: net,
+                unread = unreadFmt(b?.unread ?: 0, b?.highlights ?: 0),
+            )
+        }
+        QuickSwitcher(entries, onPick = { k -> showSwitcher = false; onSelectBuffer(k) }, onDismiss = { showSwitcher = false })
+    }
+
     val scaffold: @Composable () -> Unit = {
         Scaffold(
             modifier = Modifier
                 .onPreviewKeyEvent { ev ->
+                    if (chatShortcut(ev)) return@onPreviewKeyEvent true
                     // With a physical keyboard, typing anywhere in the chat goes to the
                     // message field the way a desktop client behaves.
                     if (!hardwareKeyboard || inputHasFocus) return@onPreviewKeyEvent false

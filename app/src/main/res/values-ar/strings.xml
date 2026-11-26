@@ -632,6 +632,8 @@
     <string name="chat_user_options">خيارات %1$s</string>
     <string name="chat_find_current">النتيجة الحالية</string>
     <string name="review_stop">إيقاف النطق</string>
+    <string name="switcher_title">الانتقال إلى محادثة</string>
+    <string name="switcher_label">الاسم المطلوب</string>
     <string name="review_none">لا توجد رسائل بعد</string>
     <string name="review_no_older">لا توجد رسائل أقدم محمّلة</string>
     <string name="review_newest">هذه أحدث رسالة</string>

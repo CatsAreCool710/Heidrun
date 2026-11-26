@@ -97,7 +97,13 @@ With a Bluetooth or USB keyboard:
 | Ctrl+Space | Stop speaking |
 | Up arrow | Bring back the message you sent before |
 | Down arrow | Go forward again through the messages you sent |
-| Page Up, Page Down | Scroll long screens |
+| Page Up, Page Down | Scroll long screens, and the messages a screen at a time |
+| Ctrl+Page Down, Ctrl+Tab | Next conversation |
+| Ctrl+Page Up, Ctrl+Shift+Tab | Previous conversation |
+| Alt+Shift+Down, Alt+Shift+Up | Next or previous conversation with unread messages; going forward, mentions first |
+| Ctrl+K | Go to a conversation by name |
+| Ctrl+J | Jump to the first unread message |
+| Ctrl+End | Jump to the newest message |
 
 Up and Down only recall messages when the cursor is on the first line, so they still move the cursor in a message with several lines.
 

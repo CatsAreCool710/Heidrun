@@ -632,6 +632,8 @@
     <string name="chat_user_options">%1$s 옵션</string>
     <string name="chat_find_current">현재 일치 항목</string>
     <string name="review_stop">읽기 중지</string>
+    <string name="switcher_title">대화로 이동</string>
+    <string name="switcher_label">찾을 이름</string>
     <string name="review_none">아직 메시지가 없습니다</string>
     <string name="review_no_older">불러온 이전 메시지가 없습니다</string>
     <string name="review_newest">가장 최근 메시지입니다</string>

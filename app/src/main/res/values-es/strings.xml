@@ -632,6 +632,8 @@
     <string name="chat_user_options">Opciones de %1$s</string>
     <string name="chat_find_current">Coincidencia actual</string>
     <string name="review_stop">Dejar de hablar</string>
+    <string name="switcher_title">Ir a la conversación</string>
+    <string name="switcher_label">Nombre a buscar</string>
     <string name="review_none">Aún no hay mensajes</string>
     <string name="review_no_older">No hay mensajes anteriores cargados</string>
     <string name="review_newest">Ese es el mensaje más reciente</string>

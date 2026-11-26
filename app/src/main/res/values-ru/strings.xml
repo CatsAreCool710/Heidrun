@@ -632,6 +632,8 @@
     <string name="chat_user_options">Действия с %1$s</string>
     <string name="chat_find_current">Текущее совпадение</string>
     <string name="review_stop">Остановить чтение</string>
+    <string name="switcher_title">Перейти к разговору</string>
+    <string name="switcher_label">Имя для поиска</string>
     <string name="review_none">Сообщений пока нет</string>
     <string name="review_no_older">Более старых загруженных сообщений нет</string>
     <string name="review_newest">Это самое новое сообщение</string>

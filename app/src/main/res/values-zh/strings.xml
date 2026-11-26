@@ -632,6 +632,8 @@
     <string name="chat_user_options">%1$s 的选项</string>
     <string name="chat_find_current">当前匹配</string>
     <string name="review_stop">停止朗读</string>
+    <string name="switcher_title">转到对话</string>
+    <string name="switcher_label">要查找的名称</string>
     <string name="review_none">还没有消息</string>
     <string name="review_no_older">没有已加载的更早消息</string>
     <string name="review_newest">这是最新消息</string>

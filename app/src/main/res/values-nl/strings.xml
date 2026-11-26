@@ -632,6 +632,8 @@
     <string name="chat_user_options">Opties voor %1$s</string>
     <string name="chat_find_current">Huidige overeenkomst</string>
     <string name="review_stop">Stoppen met voorlezen</string>
+    <string name="switcher_title">Ga naar gesprek</string>
+    <string name="switcher_label">Te zoeken naam</string>
     <string name="review_none">Nog geen berichten</string>
     <string name="review_no_older">Geen oudere berichten geladen</string>
     <string name="review_newest">Dat is het nieuwste bericht</string>

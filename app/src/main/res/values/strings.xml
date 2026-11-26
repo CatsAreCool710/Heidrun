@@ -634,6 +634,8 @@
     <string name="chat_user_options">Options for %1$s</string>
     <string name="chat_find_current">Current match</string>
     <string name="review_stop">Stop speaking</string>
+    <string name="switcher_title">Go to conversation</string>
+    <string name="switcher_label">Name to find</string>
     <string name="review_none">No messages yet</string>
     <string name="review_no_older">No older messages loaded</string>
     <string name="review_newest">That\'s the newest message</string>

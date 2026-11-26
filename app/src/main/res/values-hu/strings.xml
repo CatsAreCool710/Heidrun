@@ -632,6 +632,8 @@
     <string name="chat_user_options">%1$s beállításai</string>
     <string name="chat_find_current">Aktuális találat</string>
     <string name="review_stop">Felolvasás leállítása</string>
+    <string name="switcher_title">Ugrás beszélgetésre</string>
+    <string name="switcher_label">Keresett név</string>
     <string name="review_none">Még nincs üzenet</string>
     <string name="review_no_older">Nincs régebbi betöltött üzenet</string>
     <string name="review_newest">Ez a legújabb üzenet</string>

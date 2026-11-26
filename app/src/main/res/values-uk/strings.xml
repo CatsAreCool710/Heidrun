@@ -116,6 +116,12 @@
     <string name="setting_speech_engine_desc">Програма зчитування говорить своїм голосом. Синтез мовлення використовує мовний рушій Android з гучністю спеціальних можливостей і працює, навіть якщо програма зчитування перестане читати оголошення.</string>
     <string name="setting_busy_summary">Підсумки для жвавих розмов</string>
     <string name="setting_busy_summary_desc">Якщо рядки надходять швидше, ніж їх можна прочитати, після затишшя читається число, наприклад «ще 12 повідомлень у #linux», а не кожен рядок. Згадки читаються завжди.</string>
+    <string name="setting_announce_other">Оголошувати згадки з інших розмов</string>
+    <string name="setting_announce_other_desc">Поки Heydrun відкритий, читає згадки та особисті повідомлення з розмов, які ви не дивитеся, наприклад «alice у #rust: привіт», зі звуком. Ctrl+Alt+S каже, скільки розмов непрочитано.</string>
+    <string name="announce_mention">%1$s у %2$s: %3$s</string>
+    <string name="announce_private">%1$s особисто: %2$s</string>
+    <string name="unread_summary">Непрочитано: розмов %1$d, зі згадками %2$d</string>
+    <string name="unread_summary_none">Непрочитаного немає</string>
     <string name="busy_summary">Ще %1$d повідомл. у %2$s</string>
     <string name="setting_speech_order">Порядок читання</string>
     <string name="speech_order_nick_first">Нік, потім повідомлення</string>

@@ -116,6 +116,12 @@
     <string name="setting_speech_engine_desc">屏幕阅读器使用你的屏幕阅读器的声音朗读。文字转语音以无障碍音量使用 Android 的语音引擎，即使屏幕阅读器不再朗读通知也能工作。</string>
     <string name="setting_busy_summary">汇总繁忙的对话</string>
     <string name="setting_busy_summary_desc">当消息来得太快来不及朗读时，等安静下来后朗读数量，例如“#linux 中又有 12 条消息”，而不是逐行朗读。提及总会朗读。</string>
+    <string name="setting_announce_other">播报其他对话中的提及</string>
+    <string name="setting_announce_other_desc">Heydrun 打开时，朗读你未在查看的对话中的提及和私信，例如“alice 在 #rust：你好”，并播放其声音。Ctrl+Alt+S 朗读有多少对话未读。</string>
+    <string name="announce_mention">%1$s 在 %2$s：%3$s</string>
+    <string name="announce_private">%1$s 私信：%2$s</string>
+    <string name="unread_summary">未读：%1$d 个对话，其中 %2$d 个有提及</string>
+    <string name="unread_summary_none">没有未读</string>
     <string name="busy_summary">%2$s 中又有 %1$d 条消息</string>
     <string name="setting_speech_order">朗读顺序</string>
     <string name="speech_order_nick_first">先昵称，后消息</string>

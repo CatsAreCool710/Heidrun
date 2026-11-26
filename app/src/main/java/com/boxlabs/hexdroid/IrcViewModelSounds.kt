@@ -40,6 +40,23 @@ internal fun IrcViewModel.playAppSound(sound: AppSound) {
     if (s.appHapticsEnabled) appHaptics.play(sound, s.appHapticType, s.appHapticStrength, s.appHapticWhenSilent)
 }
 
+/**
+ * Plays [sound] for a line from a conversation not on screen, as Announce mentions from other
+ * conversations does: [playAppSound] is otherwise only for the conversation in view.
+ */
+internal fun IrcViewModel.appSoundForOther(sound: AppSound) = playAppSound(sound)
+
+/** "Unread: 3 conversations, 1 with mentions", for Ctrl+Alt+S. */
+fun IrcViewModel.speakUnreadSummary() {
+    val bufs = _state.value.buffers
+    val unread = bufs.count { it.value.unread > 0 }
+    val mentions = bufs.count { it.value.highlights > 0 }
+    speakNow(
+        if (unread == 0) appContext.getString(R.string.unread_summary_none)
+        else appContext.getString(R.string.unread_summary, unread, mentions)
+    )
+}
+
 /** Plays [sound] as it's set now, for Settings' Play button, whatever the switches say. */
 fun IrcViewModel.previewAppSound(sound: AppSound) {
     val s = _state.value.settings

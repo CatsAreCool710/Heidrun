@@ -116,6 +116,12 @@
     <string name="setting_speech_engine_desc">Schermlezer spreekt met de stem van je schermlezer. Tekst-naar-spraak gebruikt de spraakengine van Android op het toegankelijkheidsvolume en werkt ook als een schermlezer geen meldingen meer voorleest.</string>
     <string name="setting_busy_summary">Drukke gesprekken samenvatten</string>
     <string name="setting_busy_summary_desc">Komen regels sneller binnen dan ze voorgelezen kunnen worden, dan wordt na een stilte een aantal voorgelezen, zoals \"12 berichten meer in #linux\". Vermeldingen worden altijd voorgelezen.</string>
+    <string name="setting_announce_other">Vermeldingen uit andere gesprekken aankondigen</string>
+    <string name="setting_announce_other_desc">Zolang Heydrun open is, worden vermeldingen en privéberichten uit gesprekken die je niet bekijkt voorgelezen, zoals \"alice in #rust: hoi\", met hun geluid. Ctrl+Alt+S zegt hoeveel gesprekken ongelezen zijn.</string>
+    <string name="announce_mention">%1$s in %2$s: %3$s</string>
+    <string name="announce_private">%1$s privé: %2$s</string>
+    <string name="unread_summary">Ongelezen: %1$d gesprekken, %2$d met vermeldingen</string>
+    <string name="unread_summary_none">Niets ongelezen</string>
     <string name="busy_summary">%1$d berichten meer in %2$s</string>
     <string name="setting_speech_order">Voorleesvolgorde</string>
     <string name="speech_order_nick_first">Nick, dan bericht</string>

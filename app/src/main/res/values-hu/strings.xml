@@ -116,6 +116,12 @@
     <string name="setting_speech_engine_desc">A Képernyőolvasó a képernyőolvasód hangján szól. A Szövegfelolvasó az Android beszédmotorját használja a kisegítő hangerőn, és akkor is működik, ha egy képernyőolvasó nem olvassa fel a bejelentéseket.</string>
     <string name="setting_busy_summary">Forgalmas beszélgetések összegzése</string>
     <string name="setting_busy_summary_desc">Ha a sorok gyorsabban jönnek, mint ahogy felolvashatók, a csend után egy szám hangzik el, például „még 12 üzenet itt: #linux”, minden sor helyett. Az említések mindig elhangzanak.</string>
+    <string name="setting_announce_other">Más beszélgetések említéseinek bemondása</string>
+    <string name="setting_announce_other_desc">Amíg a Heydrun nyitva van, felolvassa a nem nézett beszélgetések említéseit és privát üzeneteit, például „alice itt: #rust: szia”, a hangjukkal. A Ctrl+Alt+S megmondja, hány beszélgetés olvasatlan.</string>
+    <string name="announce_mention">%1$s itt: %2$s: %3$s</string>
+    <string name="announce_private">%1$s privátban: %2$s</string>
+    <string name="unread_summary">Olvasatlan: %1$d beszélgetés, %2$d említéssel</string>
+    <string name="unread_summary_none">Nincs olvasatlan</string>
     <string name="busy_summary">Még %1$d üzenet itt: %2$s</string>
     <string name="setting_speech_order">Felolvasási sorrend</string>
     <string name="speech_order_nick_first">Név, majd üzenet</string>

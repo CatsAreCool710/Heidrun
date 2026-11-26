@@ -116,6 +116,12 @@
     <string name="setting_speech_engine_desc">Screen reader speaks in your screen reader\'s voice. Text-to-speech uses Android\'s speech engine at the accessibility volume, and works even if a screen reader stops reading announcements.</string>
     <string name="setting_busy_summary">Summarise busy conversations</string>
     <string name="setting_busy_summary_desc">When lines come faster than they can be read, read a count once it quiets down, such as \"12 more messages in #linux\", instead of every line. Mentions are always read.</string>
+    <string name="setting_announce_other">Announce mentions from other conversations</string>
+    <string name="setting_announce_other_desc">While Heydrun is open, read mentions and private messages from conversations you aren\'t looking at, such as \"alice in #rust: hi\", with their sound. Ctrl+Alt+S reads how many conversations are unread.</string>
+    <string name="announce_mention">%1$s in %2$s: %3$s</string>
+    <string name="announce_private">%1$s privately: %2$s</string>
+    <string name="unread_summary">Unread: %1$d conversations, %2$d with mentions</string>
+    <string name="unread_summary_none">Nothing unread</string>
     <string name="busy_summary">%1$d more messages in %2$s</string>
     <string name="setting_speech_order">Read order</string>
     <string name="speech_order_nick_first">Nick, then message</string>

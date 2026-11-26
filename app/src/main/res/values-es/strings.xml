@@ -116,6 +116,12 @@
     <string name="setting_speech_engine_desc">Lector de pantalla habla con la voz de tu lector de pantalla. Texto a voz usa el motor de voz de Android con el volumen de accesibilidad y funciona aunque un lector de pantalla deje de leer los anuncios.</string>
     <string name="setting_busy_summary">Resumir conversaciones con mucha actividad</string>
     <string name="setting_busy_summary_desc">Cuando las líneas llegan más rápido de lo que se pueden leer, se lee un recuento al calmarse, como «12 mensajes más en #linux», en lugar de cada línea. Las menciones siempre se leen.</string>
+    <string name="setting_announce_other">Anunciar menciones de otras conversaciones</string>
+    <string name="setting_announce_other_desc">Con Heydrun abierto, lee menciones y mensajes privados de conversaciones que no estás viendo, como «alice en #rust: hola», con su sonido. Ctrl+Alt+S dice cuántas conversaciones tienen mensajes sin leer.</string>
+    <string name="announce_mention">%1$s en %2$s: %3$s</string>
+    <string name="announce_private">%1$s en privado: %2$s</string>
+    <string name="unread_summary">Sin leer: %1$d conversaciones, %2$d con menciones</string>
+    <string name="unread_summary_none">Nada sin leer</string>
     <string name="busy_summary">%1$d mensajes más en %2$s</string>
     <string name="setting_speech_order">Orden de lectura</string>
     <string name="speech_order_nick_first">Nick, luego mensaje</string>

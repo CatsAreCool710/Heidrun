@@ -53,6 +53,7 @@ Heydrun can have your screen reader speak new messages as they arrive, so you do
 - **Read the time**: before or after the message. The time is only read when Settings shows timestamps, under Chat & Messages.
 - **Strip brackets**: leaves out the brackets around the time and nick, in case your screen reader speaks punctuation.
 - **Speak with**: Screen reader uses your screen reader's voice. Text-to-speech uses Android's speech engine at the accessibility volume. Android 16 deprecated the way apps ask a screen reader to speak, so if your screen reader ever stops reading new messages, choose Text-to-speech.
+- **Announce mentions from other conversations**: off by default. While Heydrun is open, mentions and private messages from conversations you aren't looking at are read, such as "alice in #rust: hi", with their sound. Ctrl+Alt+S reads how many conversations are unread.
 - **Summarise busy conversations**: off by default. When lines come faster than they can be read, Heydrun reads a count once it quiets down, such as "12 more messages in #linux", instead of every line. Mentions are always read.
 - **Each conversation's own choice**: in a channel's or private conversation's settings, **Read aloud** can follow the app setting, read all messages, read only mentions (channels), or be off. So a busy channel can read only mentions while private conversations read everything.
 - **Custom format (advanced)**: your own wording, using `{time}`, `{nick}` and `{message}`. For example, `{nick} says {message}`. Leave it empty to use the choices above.
@@ -102,6 +103,7 @@ With a Bluetooth or USB keyboard:
 | Ctrl+Page Up, Ctrl+Shift+Tab | Previous conversation |
 | Alt+Shift+Down, Alt+Shift+Up | Next or previous conversation with unread messages; going forward, mentions first |
 | Ctrl+K | Go to a conversation by name |
+| Ctrl+Alt+S | Say how many conversations are unread, and how many have mentions |
 | Ctrl+J | Jump to the first unread message |
 | Ctrl+End | Jump to the newest message |
 

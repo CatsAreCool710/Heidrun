@@ -116,6 +116,12 @@
     <string name="setting_speech_engine_desc">Screenreader spricht mit der Stimme deines Screenreaders. Text-in-Sprache nutzt die Sprachausgabe von Android mit der Bedienungshilfen-Lautstärke und funktioniert auch, wenn ein Screenreader keine Ansagen mehr liest.</string>
     <string name="setting_busy_summary">Belebte Unterhaltungen zusammenfassen</string>
     <string name="setting_busy_summary_desc">Kommen Zeilen schneller, als sie gelesen werden können, wird nach einer Pause eine Zahl vorgelesen, etwa „12 weitere Nachrichten in #linux“, statt jeder Zeile. Erwähnungen werden immer vorgelesen.</string>
+    <string name="setting_announce_other">Erwähnungen aus anderen Unterhaltungen ansagen</string>
+    <string name="setting_announce_other_desc">Solange Heydrun offen ist, werden Erwähnungen und private Nachrichten aus anderen Unterhaltungen vorgelesen, etwa „alice in #rust: hi“, mit ihrem Ton. Strg+Alt+S sagt, wie viele Unterhaltungen ungelesen sind.</string>
+    <string name="announce_mention">%1$s in %2$s: %3$s</string>
+    <string name="announce_private">%1$s privat: %2$s</string>
+    <string name="unread_summary">Ungelesen: %1$d Unterhaltungen, %2$d mit Erwähnungen</string>
+    <string name="unread_summary_none">Nichts ungelesen</string>
     <string name="busy_summary">%1$d weitere Nachrichten in %2$s</string>
     <string name="setting_speech_order">Lesereihenfolge</string>
     <string name="speech_order_nick_first">Nick, dann Nachricht</string>

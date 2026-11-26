@@ -280,6 +280,7 @@ import com.boxlabs.hexdroid.UiSettings
 import com.boxlabs.hexdroid.UiState
 import com.boxlabs.hexdroid.data.eventPrefs
 import com.boxlabs.hexdroid.speakNow
+import com.boxlabs.hexdroid.speakUnreadSummary
 import com.boxlabs.hexdroid.spokenMessage
 import com.boxlabs.hexdroid.stripIrcFormatting
 import com.boxlabs.hexdroid.ui.components.LagBar
@@ -1911,6 +1912,7 @@ fun ChatScreen(
             alt && shift && ev.key == Key.DirectionDown -> { goToUnread(true); true }
             alt && shift && ev.key == Key.DirectionUp -> { goToUnread(false); true }
             ctrl && ev.key == Key.K -> { showSwitcher = true; true }
+            ctrl && alt && ev.key == Key.S -> { viewModel?.speakUnreadSummary(); true }
             ctrl && ev.key == Key.J -> { jumpToFirstUnread(); true }
             ctrl && ev.key == Key.MoveEnd -> { scope.launch { runCatching { listState.animateScrollToItem(0) } }; true }
             !ctrl && !alt && (ev.key == Key.PageUp || ev.key == Key.PageDown) -> {

@@ -116,6 +116,12 @@
     <string name="setting_speech_engine_desc">스크린 리더는 스크린 리더의 음성으로 읽습니다. 텍스트 음성 변환은 접근성 볼륨으로 Android 음성 엔진을 사용하며, 스크린 리더가 안내를 읽지 않게 되어도 작동합니다.</string>
     <string name="setting_busy_summary">바쁜 대화 요약</string>
     <string name="setting_busy_summary_desc">읽을 수 있는 것보다 빨리 줄이 오면, 조용해진 뒤 \"#linux에 메시지 12개 더\"처럼 개수를 읽습니다. 멘션은 항상 읽습니다.</string>
+    <string name="setting_announce_other">다른 대화의 멘션 알리기</string>
+    <string name="setting_announce_other_desc">Heydrun이 열려 있는 동안 보고 있지 않은 대화의 멘션과 개인 메시지를 \"#rust의 alice: 안녕\"처럼 소리와 함께 읽습니다. Ctrl+Alt+S는 읽지 않은 대화 수를 읽습니다.</string>
+    <string name="announce_mention">%2$s의 %1$s: %3$s</string>
+    <string name="announce_private">%1$s 개인 메시지: %2$s</string>
+    <string name="unread_summary">읽지 않음: 대화 %1$d개, 멘션 있음 %2$d개</string>
+    <string name="unread_summary_none">읽지 않은 항목 없음</string>
     <string name="busy_summary">%2$s에 메시지 %1$d개 더</string>
     <string name="setting_speech_order">읽는 순서</string>
     <string name="speech_order_nick_first">닉네임, 그다음 메시지</string>

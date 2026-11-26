@@ -116,6 +116,12 @@
     <string name="setting_speech_engine_desc">Программа чтения с экрана говорит её голосом. Синтез речи использует речевой движок Android с громкостью специальных возможностей и работает, даже если программа чтения перестанет читать объявления.</string>
     <string name="setting_busy_summary">Сводка для оживлённых разговоров</string>
     <string name="setting_busy_summary_desc">Если строки приходят быстрее, чем их можно прочитать, после затишья читается число, например «ещё 12 сообщений в #linux», а не каждая строка. Упоминания читаются всегда.</string>
+    <string name="setting_announce_other">Объявлять упоминания из других разговоров</string>
+    <string name="setting_announce_other_desc">Пока Heydrun открыт, читает упоминания и личные сообщения из разговоров, которые вы не смотрите, например «alice в #rust: привет», со звуком. Ctrl+Alt+S говорит, сколько разговоров непрочитано.</string>
+    <string name="announce_mention">%1$s в %2$s: %3$s</string>
+    <string name="announce_private">%1$s лично: %2$s</string>
+    <string name="unread_summary">Непрочитано: разговоров %1$d, с упоминаниями %2$d</string>
+    <string name="unread_summary_none">Непрочитанного нет</string>
     <string name="busy_summary">Ещё %1$d сообщ. в %2$s</string>
     <string name="setting_speech_order">Порядок чтения</string>
     <string name="speech_order_nick_first">Ник, затем сообщение</string>

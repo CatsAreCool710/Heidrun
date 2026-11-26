@@ -116,6 +116,12 @@
     <string name="setting_speech_engine_desc">يتحدث قارئ الشاشة بصوت قارئ الشاشة لديك. يستخدم تحويل النص إلى كلام محرك الكلام في Android بمستوى صوت إمكانية الوصول، ويعمل حتى إذا توقف قارئ الشاشة عن قراءة الإعلانات.</string>
     <string name="setting_busy_summary">تلخيص المحادثات المزدحمة</string>
     <string name="setting_busy_summary_desc">عندما تصل الأسطر أسرع من قراءتها، تُقرأ أعدادها عند الهدوء، مثل «12 رسالة أخرى في ‎#linux»، بدلاً من كل سطر. تُقرأ الإشارات دائمًا.</string>
+    <string name="setting_announce_other">الإعلان عن الإشارات من المحادثات الأخرى</string>
+    <string name="setting_announce_other_desc">أثناء فتح Heydrun، تُقرأ الإشارات والرسائل الخاصة من المحادثات التي لا تنظر إليها، مثل «alice في ‎#rust: مرحبًا»، مع صوتها. يقرأ Ctrl+Alt+S عدد المحادثات غير المقروءة.</string>
+    <string name="announce_mention">%1$s في %2$s: %3$s</string>
+    <string name="announce_private">%1$s بشكل خاص: %2$s</string>
+    <string name="unread_summary">غير المقروء: %1$d محادثة، %2$d فيها إشارات</string>
+    <string name="unread_summary_none">لا يوجد شيء غير مقروء</string>
     <string name="busy_summary">%1$d رسالة أخرى في %2$s</string>
     <string name="setting_speech_order">ترتيب القراءة</string>
     <string name="speech_order_nick_first">الاسم ثم الرسالة</string>

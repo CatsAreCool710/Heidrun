@@ -2013,6 +2013,14 @@ fun SettingsScreen(
                         Text(stringResource(R.string.setting_speech_engine_desc), style = MaterialTheme.typography.bodySmall)
                     }
                 }
+                item(key = "announce_other") {
+                    Column(Modifier.fillMaxWidth()) {
+                        SettingToggle(stringResource(R.string.setting_announce_other), s.announceOtherConversations) {
+                            onUpdate { copy(announceOtherConversations = !announceOtherConversations) }
+                        }
+                        Text(stringResource(R.string.setting_announce_other_desc), style = MaterialTheme.typography.bodySmall)
+                    }
+                }
                 item(key = "speech_busy") {
                     Column(Modifier.fillMaxWidth()) {
                         SettingToggle(stringResource(R.string.setting_busy_summary), s.speechBusySummary) {

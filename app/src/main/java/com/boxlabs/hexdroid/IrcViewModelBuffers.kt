@@ -1332,6 +1332,20 @@ internal fun IrcViewModel.append(
             announceForScreenReader(speechFor(from, text, isAction, ts, encryption), bufferKey)
         }
     }
+    // Mentions and private messages from conversations not on screen, read while the app is open,
+    // with their sound, when asked for; a conversation set not to read aloud stays quiet.
+    if (readSettings.announceOtherConversations && !isActivelyVisible && AppVisibility.isForeground &&
+        !isHistory && !staleLive && from != null && !isFromMe && (effectiveHighlight || isPrivate) &&
+        channelPrefsFor(bufferKey).speech != com.boxlabs.hexdroid.data.ChannelSpeech.OFF
+    ) {
+        val where = splitKey(bufferKey).second
+        val line = stripIrcFormatting(text)
+        announceForScreenReader(
+            if (isPrivate) appContext.getString(R.string.announce_private, from, line)
+            else appContext.getString(R.string.announce_mention, from, where, line)
+        )
+        appSoundForOther(if (isPrivate) AppSound.PRIVATE else AppSound.MENTION)
+    }
     // Sounds for the conversation on screen, where notifications stay quiet.
     if (isActivelyVisible && !isHistory && !staleLive && from != null) {
         when {

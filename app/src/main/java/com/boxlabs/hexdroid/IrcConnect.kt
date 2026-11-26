@@ -336,7 +336,7 @@ internal fun IrcClient.openSocket(): Socket {
             val peerShort = peer?.substringAfter("CN=")?.substringBefore(',')?.takeIf { it.isNotBlank() }
                 ?: peer
                 ?: "peer"
-            "$proto $cipher $verified • $peerShort"
+            "$proto $cipher $verified, $peerShort"
         }.getOrNull()
 
         // Apply socket options on the wrapped SSLSocket as well.

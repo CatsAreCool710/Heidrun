@@ -1464,9 +1464,9 @@
     <string name="vm_ref">(odn.: %1$s)</string>
 
     <!-- IrcViewModel misc -->
-    <string name="vm_cert_changed">Odcisk palca certyfikatu serwera ZMIENIŁ SIĘ! Oczekiwano: %1$s  •  Otrzymano: %2$s  - Odmówiono połączenia. Automatyczne łączenie zatrzymane. Jeśli ten serwer korzysta z DNS round-robin (irc.example.tld), otwórz ustawienia sieci i dotknij \'Zaufaj również temu serwerowi (DNS round-robin)\', aby dodać nowy odcisk bez utraty pozostałych. Jeśli certyfikat wymieniono lub odnowiono, dotknij zamiast tego \'Resetuj i przypnij ponownie (czyści wszystko)\' - to odrzuca wszystkie dotychczas zaufane odciski i uczy się od nowa.</string>
+    <string name="vm_cert_changed">Odcisk palca certyfikatu serwera ZMIENIŁ SIĘ! Oczekiwano: %1$s. Otrzymano: %2$s  - Odmówiono połączenia. Automatyczne łączenie zatrzymane. Jeśli ten serwer korzysta z DNS round-robin (irc.example.tld), otwórz ustawienia sieci i dotknij \'Zaufaj również temu serwerowi (DNS round-robin)\', aby dodać nowy odcisk bez utraty pozostałych. Jeśli certyfikat wymieniono lub odnowiono, dotknij zamiast tego \'Resetuj i przypnij ponownie (czyści wszystko)\' - to odrzuca wszystkie dotychczas zaufane odciski i uczy się od nowa.</string>
     <string name="vm_no_local_profile">brak lokalnego profilu dla \"%1$s\" - utwórz go, aby połączyć się z tą siecią nadrzędną.</string>
-    <string name="vm_scrollback_divider">Historia z dzienników • Ostatnia wiadomość: %1$s</string>
+    <string name="vm_scrollback_divider">Historia z dzienników, Ostatnia wiadomość: %1$s</string>
 
     <!-- Screen tails: About/NetworkEdit/Settings -->
     <string name="ok">OK</string>
@@ -1745,7 +1745,7 @@
     <string name="vm_ev_list_ratelimited">Serwer ogranicza częstotliwość LIST (spróbuj za chwilę).</string>
     <string name="vm_ev_message_deleted">(wiadomość usunięta przez %1$s)</string>
     <string name="vm_ev_message_deleted_reason">(wiadomość usunięta przez %1$s: %2$s)</string>
-    <string name="vm_history_divider">── Historia rozmowy • Ostatnia wiadomość: %1$s ──</string>
+    <string name="vm_history_divider">── Historia rozmowy, Ostatnia wiadomość: %1$s ──</string>
     <string name="vm_history_gap">── Nadal brakuje niektórych starszych wiadomości. Otwórz tę rozmowę ponownie, aby kontynuować ich wczytywanie ──</string>
 
     <!-- IrcViewModel: notifications -->

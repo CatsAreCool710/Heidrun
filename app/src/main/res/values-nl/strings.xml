@@ -1464,9 +1464,9 @@
     <string name="vm_ref">(ref: %1$s)</string>
 
     <!-- IrcViewModel misc -->
-    <string name="vm_cert_changed">De certificaatvingerafdruk van de server is GEWIJZIGD! Verwacht: %1$s  •  Ontvangen: %2$s  - Verbinding geweigerd. Automatisch opnieuw verbinden gestopt. Als deze server round-robin DNS gebruikt (irc.example.tld), open dan de netwerkinstellingen en tik op \'Vertrouw ook deze server\' om de nieuwe vingerafdruk toe te voegen zonder de andere te verliezen. Is het certificaat vervangen of vernieuwd, tik dan op \'Resetten en opnieuw vastzetten\' - dat verwerpt elke eerder vertrouwde vingerafdruk en begint opnieuw met leren.</string>
+    <string name="vm_cert_changed">De certificaatvingerafdruk van de server is GEWIJZIGD! Verwacht: %1$s. Ontvangen: %2$s  - Verbinding geweigerd. Automatisch opnieuw verbinden gestopt. Als deze server round-robin DNS gebruikt (irc.example.tld), open dan de netwerkinstellingen en tik op \'Vertrouw ook deze server\' om de nieuwe vingerafdruk toe te voegen zonder de andere te verliezen. Is het certificaat vervangen of vernieuwd, tik dan op \'Resetten en opnieuw vastzetten\' - dat verwerpt elke eerder vertrouwde vingerafdruk en begint opnieuw met leren.</string>
     <string name="vm_no_local_profile">geen lokaal profiel voor \"%1$s\" - maak er een aan om met deze upstream te verbinden.</string>
-    <string name="vm_scrollback_divider">Terugblik uit logboeken • Laatste bericht: %1$s</string>
+    <string name="vm_scrollback_divider">Terugblik uit logboeken, Laatste bericht: %1$s</string>
 
     <!-- Screen tails: About/NetworkEdit/Settings -->
     <string name="ok">OK</string>
@@ -1745,7 +1745,7 @@
     <string name="vm_ev_list_ratelimited">De server beperkt de snelheid van LIST (probeer het zo dadelijk opnieuw).</string>
     <string name="vm_ev_message_deleted">(bericht verwijderd door %1$s)</string>
     <string name="vm_ev_message_deleted_reason">(bericht verwijderd door %1$s: %2$s)</string>
-    <string name="vm_history_divider">── Chatgeschiedenis • Laatste bericht: %1$s ──</string>
+    <string name="vm_history_divider">── Chatgeschiedenis, Laatste bericht: %1$s ──</string>
     <string name="vm_history_gap">── Sommige oudere berichten ontbreken nog. Open dit gesprek opnieuw om ze verder te laden ──</string>
 
     <!-- IrcViewModel: notifications -->

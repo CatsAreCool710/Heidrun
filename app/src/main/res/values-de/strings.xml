@@ -1464,9 +1464,9 @@
     <string name="vm_ref">(Ref: %1$s)</string>
 
     <!-- IrcViewModel misc -->
-    <string name="vm_cert_changed">Der Fingerabdruck des Serverzertifikats hat sich GEÄNDERT! Erwartet: %1$s  •  Erhalten: %2$s  - Verbindung abgelehnt. Automatische Wiederverbindung gestoppt. Wenn dieser Server Round-Robin-DNS nutzt (irc.example.tld), öffne die Netzwerkeinstellungen und tippe auf \'Diesem Server ebenfalls vertrauen\', um den neuen Fingerabdruck hinzuzufügen, ohne die anderen zu verlieren. Wurde das Zertifikat gewechselt oder erneuert, tippe stattdessen auf \'Zurücksetzen &amp; neu anheften\' - das verwirft alle bisher vertrauten Fingerabdrücke und lernt von Neuem.</string>
+    <string name="vm_cert_changed">Der Fingerabdruck des Serverzertifikats hat sich GEÄNDERT! Erwartet: %1$s. Erhalten: %2$s  - Verbindung abgelehnt. Automatische Wiederverbindung gestoppt. Wenn dieser Server Round-Robin-DNS nutzt (irc.example.tld), öffne die Netzwerkeinstellungen und tippe auf \'Diesem Server ebenfalls vertrauen\', um den neuen Fingerabdruck hinzuzufügen, ohne die anderen zu verlieren. Wurde das Zertifikat gewechselt oder erneuert, tippe stattdessen auf \'Zurücksetzen &amp; neu anheften\' - das verwirft alle bisher vertrauten Fingerabdrücke und lernt von Neuem.</string>
     <string name="vm_no_local_profile">kein lokales Profil für \"%1$s\" - lege eines an, um dich mit diesem Upstream zu verbinden.</string>
-    <string name="vm_scrollback_divider">Verlauf aus Protokollen • Letzte Nachricht: %1$s</string>
+    <string name="vm_scrollback_divider">Verlauf aus Protokollen, Letzte Nachricht: %1$s</string>
 
     <!-- Screen tails: About/NetworkEdit/Settings -->
     <string name="ok">OK</string>
@@ -1745,7 +1745,7 @@
     <string name="vm_ev_list_ratelimited">Der Server begrenzt LIST (versuche es gleich erneut).</string>
     <string name="vm_ev_message_deleted">(Nachricht von %1$s gelöscht)</string>
     <string name="vm_ev_message_deleted_reason">(Nachricht von %1$s gelöscht: %2$s)</string>
-    <string name="vm_history_divider">── Chatverlauf • Letzte Nachricht: %1$s ──</string>
+    <string name="vm_history_divider">── Chatverlauf, Letzte Nachricht: %1$s ──</string>
     <string name="vm_history_gap">── Einige ältere Nachrichten fehlen noch. Öffne diese Unterhaltung erneut, um sie weiter zu laden ──</string>
 
     <!-- IrcViewModel: notifications -->

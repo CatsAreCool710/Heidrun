@@ -1464,9 +1464,9 @@
     <string name="vm_ref">（引用：%1$s）</string>
 
     <!-- IrcViewModel misc -->
-    <string name="vm_cert_changed">服务器证书指纹已更改！预期：%1$s  •  收到：%2$s  - 已拒绝连接。自动重连已停止。如果此服务器使用轮询 DNS（irc.example.tld），请打开网络设置并点按「也信任此服务器」，即可在不丢失其他指纹的情况下添加新指纹。如果证书是更换或续期的，请改为点按「重置并重新固定」，这会丢弃此前信任的全部指纹并重新开始学习。</string>
+    <string name="vm_cert_changed">服务器证书指纹已更改！预期：%1$s. 收到：%2$s  - 已拒绝连接。自动重连已停止。如果此服务器使用轮询 DNS（irc.example.tld），请打开网络设置并点按「也信任此服务器」，即可在不丢失其他指纹的情况下添加新指纹。如果证书是更换或续期的，请改为点按「重置并重新固定」，这会丢弃此前信任的全部指纹并重新开始学习。</string>
     <string name="vm_no_local_profile">没有对应「%1$s」的本地配置 - 请创建一个以连接到该上游网络。</string>
-    <string name="vm_scrollback_divider">来自日志的回溯 • 最后一条消息：%1$s</string>
+    <string name="vm_scrollback_divider">来自日志的回溯, 最后一条消息：%1$s</string>
 
     <!-- Screen tails: About/NetworkEdit/Settings -->
     <string name="ok">确定</string>
@@ -1745,7 +1745,7 @@
     <string name="vm_ev_list_ratelimited">服务器正在限制 LIST 的频率（请稍后重试）。</string>
     <string name="vm_ev_message_deleted">（%1$s 删除了一条消息）</string>
     <string name="vm_ev_message_deleted_reason">（%1$s 删除了一条消息：%2$s）</string>
-    <string name="vm_history_divider">── 聊天记录 • 最后一条消息：%1$s ──</string>
+    <string name="vm_history_divider">── 聊天记录, 最后一条消息：%1$s ──</string>
     <string name="vm_history_gap">── 仍缺少部分较早的消息。重新打开此对话以继续加载 ──</string>
 
     <!-- IrcViewModel: notifications -->

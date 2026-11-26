@@ -1464,9 +1464,9 @@
     <string name="vm_ref">(参照: %1$s)</string>
 
     <!-- IrcViewModel misc -->
-    <string name="vm_cert_changed">サーバー証明書のフィンガープリントが変わりました！ 予期した値: %1$s  •  受け取った値: %2$s  - 接続を拒否しました。自動再接続を停止しました。このサーバーがラウンドロビン DNS (irc.example.tld) を使っている場合は、ネットワーク設定を開いて「このサーバーも信頼する」をタップすると、既存のフィンガープリントを失わずに新しいものを追加できます。証明書が入れ替わったか更新された場合は、代わりに「リセットして再ピン留め」をタップしてください。これまで信頼したフィンガープリントをすべて破棄し、最初から学習し直します。</string>
+    <string name="vm_cert_changed">サーバー証明書のフィンガープリントが変わりました！ 予期した値: %1$s. 受け取った値: %2$s  - 接続を拒否しました。自動再接続を停止しました。このサーバーがラウンドロビン DNS (irc.example.tld) を使っている場合は、ネットワーク設定を開いて「このサーバーも信頼する」をタップすると、既存のフィンガープリントを失わずに新しいものを追加できます。証明書が入れ替わったか更新された場合は、代わりに「リセットして再ピン留め」をタップしてください。これまで信頼したフィンガープリントをすべて破棄し、最初から学習し直します。</string>
     <string name="vm_no_local_profile">「%1$s」に対応するローカルプロファイルがありません - この上位ネットワークに接続するには作成してください。</string>
-    <string name="vm_scrollback_divider">ログから読み込んだ履歴 • 最後のメッセージ: %1$s</string>
+    <string name="vm_scrollback_divider">ログから読み込んだ履歴, 最後のメッセージ: %1$s</string>
 
     <!-- Screen tails: About/NetworkEdit/Settings -->
     <string name="ok">OK</string>
@@ -1745,7 +1745,7 @@
     <string name="vm_ev_list_ratelimited">サーバーが LIST の頻度を制限しています (少ししてからもう一度お試しください)。</string>
     <string name="vm_ev_message_deleted">(%1$s がメッセージを削除しました)</string>
     <string name="vm_ev_message_deleted_reason">(%1$s がメッセージを削除しました: %2$s)</string>
-    <string name="vm_history_divider">── チャット履歴 • 最後のメッセージ: %1$s ──</string>
+    <string name="vm_history_divider">── チャット履歴, 最後のメッセージ: %1$s ──</string>
     <string name="vm_history_gap">── 古いメッセージの一部がまだありません。この会話を開き直すと引き続き読み込みます ──</string>
 
     <!-- IrcViewModel: notifications -->

@@ -1464,9 +1464,9 @@
     <string name="vm_ref">(مرجع: %1$s)</string>
 
     <!-- IrcViewModel misc -->
-    <string name="vm_cert_changed">تغيّرت بصمة شهادة الخادم! المتوقع: %1$s  •  المستلَم: %2$s  - رُفض الاتصال. أُوقفت إعادة الاتصال التلقائية. إذا كان هذا الخادم يستخدم DNS من نوع round-robin (irc.example.tld)، فافتح إعدادات الشبكة واضغط \'ثق أيضاً بهذا الخادم (DNS بالتناوب)\' لإضافة البصمة الجديدة دون فقدان البصمات الأخرى. وإذا جرى تدوير الشهادة أو تجديدها، فاضغط \'إعادة الضبط وإعادة التثبيت (يمسح الكل)\' بدلاً من ذلك - فهذا يتجاهل كل بصمة موثوقة سابقاً ويبدأ التعلّم من جديد.</string>
+    <string name="vm_cert_changed">تغيّرت بصمة شهادة الخادم! المتوقع: %1$s. المستلَم: %2$s  - رُفض الاتصال. أُوقفت إعادة الاتصال التلقائية. إذا كان هذا الخادم يستخدم DNS من نوع round-robin (irc.example.tld)، فافتح إعدادات الشبكة واضغط \'ثق أيضاً بهذا الخادم (DNS بالتناوب)\' لإضافة البصمة الجديدة دون فقدان البصمات الأخرى. وإذا جرى تدوير الشهادة أو تجديدها، فاضغط \'إعادة الضبط وإعادة التثبيت (يمسح الكل)\' بدلاً من ذلك - فهذا يتجاهل كل بصمة موثوقة سابقاً ويبدأ التعلّم من جديد.</string>
     <string name="vm_no_local_profile">لا يوجد ملف محلي لـ \"%1$s\" - أضف واحداً للاتصال بهذه الشبكة الأعلى.</string>
-    <string name="vm_scrollback_divider">السجل من الملفات • آخر رسالة: %1$s</string>
+    <string name="vm_scrollback_divider">السجل من الملفات, آخر رسالة: %1$s</string>
 
     <!-- Screen tails: About/NetworkEdit/Settings -->
     <string name="ok">موافق</string>
@@ -1745,7 +1745,7 @@
     <string name="vm_ev_list_ratelimited">يحدّ الخادم من معدل LIST (حاول مرة أخرى بعد قليل).</string>
     <string name="vm_ev_message_deleted">(حذف %1$s الرسالة)</string>
     <string name="vm_ev_message_deleted_reason">(حذف %1$s الرسالة: %2$s)</string>
-    <string name="vm_history_divider">── سجل الدردشة • آخر رسالة: %1$s ──</string>
+    <string name="vm_history_divider">── سجل الدردشة, آخر رسالة: %1$s ──</string>
     <string name="vm_history_gap">── لا تزال بعض الرسائل الأقدم مفقودة. أعد فتح هذه المحادثة لمتابعة تحميلها ──</string>
 
     <!-- IrcViewModel: notifications -->

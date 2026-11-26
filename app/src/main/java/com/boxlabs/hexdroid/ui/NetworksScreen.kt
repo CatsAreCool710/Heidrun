@@ -305,7 +305,7 @@ private fun NetworkRow(
                             )
                         }
                         Text(
-                            "${profile.host}:${profile.port}  •  $status",
+                            "${profile.host}:${profile.port}, $status",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1,
@@ -431,7 +431,7 @@ private fun NetworkDetailPane(
         }
 
         Text(
-            "${profile.host}:${profile.port}  •  TLS ${if (profile.useTls) "on" else "off"}  •  " +
+            "${profile.host}:${profile.port}, TLS ${if (profile.useTls) "on" else "off"}, " +
                 "${profile.nick}${profile.altNick?.let { " / $it" } ?: ""}",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,

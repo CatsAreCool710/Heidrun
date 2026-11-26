@@ -622,6 +622,8 @@ fun ChatScreen(
         )
     }
     var input by inputState
+    // When Ctrl+A was last pressed, so a second press can select all.
+    var lastCtrlAMs by remember { mutableStateOf(0L) }
     // Remove animations: scrolls jump, and highlights hold still instead of flashing.
     val reduceMotion = LocalReduceMotion.current
     /** The buffer and composer on screen now, for async results that outlive the ones they started from. */
@@ -3916,7 +3918,18 @@ fun ChatScreen(
                                     put(v, cur + 1)
                                 }
                                 when (ev.key) {
-                                    Key.A -> { put(t, 0); return@onPreviewKeyEvent true }
+                                    Key.A -> {
+                                        // Once to the start, as in irssi; twice quickly to select all.
+                                        val now = System.currentTimeMillis()
+                                        if (now - lastCtrlAMs < 500) {
+                                            input = TextFieldValue(t, androidx.compose.ui.text.TextRange(0, t.length))
+                                            lastCtrlAMs = 0L
+                                        } else {
+                                            put(t, 0)
+                                            lastCtrlAMs = now
+                                        }
+                                        return@onPreviewKeyEvent true
+                                    }
                                     Key.E -> { put(t, t.length); return@onPreviewKeyEvent true }
                                     Key.U -> { put(t.substring(cur), 0); return@onPreviewKeyEvent true }
                                     Key.W -> {
@@ -4548,7 +4561,7 @@ fun ChatScreen(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        "$selNetName • $selBufName",
+                        "$selNetName, $selBufName",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -5273,7 +5286,7 @@ fun ChatScreen(
                         )
                     }
                 }
-                Text("$selNetName • $selBufName", style = MaterialTheme.typography.bodySmall)
+                Text("$selNetName, $selBufName", style = MaterialTheme.typography.bodySmall)
 
                 // Get context once, safely inside the composable scope
                 val context = LocalContext.current

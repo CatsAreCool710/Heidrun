@@ -1464,9 +1464,9 @@
     <string name="vm_ref">(rif: %1$s)</string>
 
     <!-- IrcViewModel misc -->
-    <string name="vm_cert_changed">L\'impronta del certificato del server è CAMBIATA! Attesa: %1$s  •  Ricevuta: %2$s  - Connessione rifiutata. Riconnessione automatica interrotta. Se questo server usa un DNS round-robin (irc.example.tld), apri le impostazioni di rete e tocca \'Fidati anche di questo server\' per aggiungere la nuova impronta senza perdere le altre. Se il certificato è stato sostituito o rinnovato, tocca invece \'Reimposta e rifissa\' - questo scarta ogni impronta considerata affidabile in precedenza e riparte da zero.</string>
+    <string name="vm_cert_changed">L\'impronta del certificato del server è CAMBIATA! Attesa: %1$s. Ricevuta: %2$s  - Connessione rifiutata. Riconnessione automatica interrotta. Se questo server usa un DNS round-robin (irc.example.tld), apri le impostazioni di rete e tocca \'Fidati anche di questo server\' per aggiungere la nuova impronta senza perdere le altre. Se il certificato è stato sostituito o rinnovato, tocca invece \'Reimposta e rifissa\' - questo scarta ogni impronta considerata affidabile in precedenza e riparte da zero.</string>
     <string name="vm_no_local_profile">nessun profilo locale per \"%1$s\" - creane uno per connetterti a questo upstream.</string>
-    <string name="vm_scrollback_divider">Cronologia dai log • Ultimo messaggio: %1$s</string>
+    <string name="vm_scrollback_divider">Cronologia dai log, Ultimo messaggio: %1$s</string>
 
     <!-- Screen tails: About/NetworkEdit/Settings -->
     <string name="ok">OK</string>
@@ -1745,7 +1745,7 @@
     <string name="vm_ev_list_ratelimited">Il server sta limitando la frequenza di LIST (riprova tra poco).</string>
     <string name="vm_ev_message_deleted">(messaggio eliminato da %1$s)</string>
     <string name="vm_ev_message_deleted_reason">(messaggio eliminato da %1$s: %2$s)</string>
-    <string name="vm_history_divider">── Cronologia della chat • Ultimo messaggio: %1$s ──</string>
+    <string name="vm_history_divider">── Cronologia della chat, Ultimo messaggio: %1$s ──</string>
     <string name="vm_history_gap">── Mancano ancora alcuni messaggi precedenti. Riapri questa conversazione per continuare a caricarli ──</string>
 
     <!-- IrcViewModel: notifications -->

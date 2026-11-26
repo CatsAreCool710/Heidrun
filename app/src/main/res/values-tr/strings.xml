@@ -1464,9 +1464,9 @@
     <string name="vm_ref">(referans: %1$s)</string>
 
     <!-- IrcViewModel misc -->
-    <string name="vm_cert_changed">Sunucu sertifikasının parmak izi DEĞİŞTİ! Beklenen: %1$s  •  Alınan: %2$s  - Bağlantı reddedildi. Otomatik yeniden bağlanma durduruldu. Bu sunucu round-robin DNS kullanıyorsa (irc.example.tld), Ağ Ayarları bölümünü açıp \'Bu sunucuya da güven (round-robin DNS)\' düğmesine dokunarak diğerlerini kaybetmeden yeni parmak izini ekleyin. Sertifika değiştirildiyse veya yenilendiyse bunun yerine \'Sıfırla ve yeniden sabitle (tümünü temizler)\' düğmesine dokunun - bu, daha önce güvenilen tüm parmak izlerini atar ve baştan öğrenir.</string>
+    <string name="vm_cert_changed">Sunucu sertifikasının parmak izi DEĞİŞTİ! Beklenen: %1$s. Alınan: %2$s  - Bağlantı reddedildi. Otomatik yeniden bağlanma durduruldu. Bu sunucu round-robin DNS kullanıyorsa (irc.example.tld), Ağ Ayarları bölümünü açıp \'Bu sunucuya da güven (round-robin DNS)\' düğmesine dokunarak diğerlerini kaybetmeden yeni parmak izini ekleyin. Sertifika değiştirildiyse veya yenilendiyse bunun yerine \'Sıfırla ve yeniden sabitle (tümünü temizler)\' düğmesine dokunun - bu, daha önce güvenilen tüm parmak izlerini atar ve baştan öğrenir.</string>
     <string name="vm_no_local_profile">\"%1$s\" için yerel profil yok - bu üst akışa bağlanmak için bir tane ekleyin.</string>
-    <string name="vm_scrollback_divider">Günlüklerden geri kaydırma • Son mesaj: %1$s</string>
+    <string name="vm_scrollback_divider">Günlüklerden geri kaydırma, Son mesaj: %1$s</string>
 
     <!-- Screen tails: About/NetworkEdit/Settings -->
     <string name="ok">Tamam</string>
@@ -1745,7 +1745,7 @@
     <string name="vm_ev_list_ratelimited">Sunucu LIST komutunu hız sınırlıyor (birazdan yeniden deneyin).</string>
     <string name="vm_ev_message_deleted">(mesaj %1$s tarafından silindi)</string>
     <string name="vm_ev_message_deleted_reason">(mesaj %1$s tarafından silindi: %2$s)</string>
-    <string name="vm_history_divider">── Sohbet geçmişi • Son mesaj: %1$s ──</string>
+    <string name="vm_history_divider">── Sohbet geçmişi, Son mesaj: %1$s ──</string>
     <string name="vm_history_gap">── Bazı eski mesajlar hâlâ eksik. Yüklemeye devam etmek için bu sohbeti yeniden açın ──</string>
 
     <!-- IrcViewModel: notifications -->

@@ -1464,9 +1464,9 @@
     <string name="vm_ref">(hiv.: %1$s)</string>
 
     <!-- IrcViewModel misc -->
-    <string name="vm_cert_changed">A kiszolgáló tanúsítványának ujjlenyomata MEGVÁLTOZOTT! Várt: %1$s  •  Kapott: %2$s  - A kapcsolat elutasítva. Az automatikus újracsatlakozás leállt. Ha ez a kiszolgáló round-robin DNS-t használ (irc.example.tld), nyisd meg a Hálózati beállításokat, és koppints a \'Bízz meg ebben a kiszolgálóban is\' lehetőségre az új ujjlenyomat hozzáadásához a többi elvesztése nélkül. Ha a tanúsítványt cserélték vagy megújították, inkább a \'Visszaállítás és újrarögzítés\' lehetőséget válaszd - ez eldob minden korábban megbízhatónak jelölt ujjlenyomatot, és elölről kezdi a tanulást.</string>
+    <string name="vm_cert_changed">A kiszolgáló tanúsítványának ujjlenyomata MEGVÁLTOZOTT! Várt: %1$s. Kapott: %2$s  - A kapcsolat elutasítva. Az automatikus újracsatlakozás leállt. Ha ez a kiszolgáló round-robin DNS-t használ (irc.example.tld), nyisd meg a Hálózati beállításokat, és koppints a \'Bízz meg ebben a kiszolgálóban is\' lehetőségre az új ujjlenyomat hozzáadásához a többi elvesztése nélkül. Ha a tanúsítványt cserélték vagy megújították, inkább a \'Visszaállítás és újrarögzítés\' lehetőséget válaszd - ez eldob minden korábban megbízhatónak jelölt ujjlenyomatot, és elölről kezdi a tanulást.</string>
     <string name="vm_no_local_profile">nincs helyi profil ehhez: \"%1$s\" - hozz létre egyet a felsőbb hálózathoz való kapcsolódáshoz.</string>
-    <string name="vm_scrollback_divider">Visszagörgetés a naplókból • Utolsó üzenet: %1$s</string>
+    <string name="vm_scrollback_divider">Visszagörgetés a naplókból, Utolsó üzenet: %1$s</string>
 
     <!-- Screen tails: About/NetworkEdit/Settings -->
     <string name="ok">OK</string>
@@ -1745,7 +1745,7 @@
     <string name="vm_ev_list_ratelimited">A kiszolgáló korlátozza a LIST parancs gyakoriságát (próbáld újra hamarosan).</string>
     <string name="vm_ev_message_deleted">(az üzenetet törölte: %1$s)</string>
     <string name="vm_ev_message_deleted_reason">(az üzenetet törölte: %1$s: %2$s)</string>
-    <string name="vm_history_divider">── Csevegési előzmények • Utolsó üzenet: %1$s ──</string>
+    <string name="vm_history_divider">── Csevegési előzmények, Utolsó üzenet: %1$s ──</string>
     <string name="vm_history_gap">── Néhány régebbi üzenet még hiányzik. Nyisd meg újra ezt a beszélgetést a betöltésük folytatásához ──</string>
 
     <!-- IrcViewModel: notifications -->

@@ -120,7 +120,7 @@ With a Bluetooth or USB keyboard:
 | Ctrl+X | First conversation of the next network. With text selected, cuts it instead |
 | Alt+Shift+Down, Alt+Shift+Up | Next or previous conversation with unread messages; going forward, mentions first |
 | Ctrl+G | Go to a conversation by name |
-| Ctrl+A, Ctrl+E | Move to the start or end of the message |
+| Ctrl+A, Ctrl+E | Move to the start or end of the message. Ctrl+A twice quickly selects all of it |
 | Ctrl+U | Delete from the cursor back to the start |
 | Ctrl+W | Delete the word before the cursor |
 | Ctrl+B, Ctrl+K, Ctrl+-, Ctrl+O | Put in bold, a colour code, underline, or reset formatting |

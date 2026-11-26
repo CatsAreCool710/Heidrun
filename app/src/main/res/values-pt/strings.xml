@@ -1464,9 +1464,9 @@
     <string name="vm_ref">(ref.: %1$s)</string>
 
     <!-- IrcViewModel misc -->
-    <string name="vm_cert_changed">A impressão digital do certificado do servidor MUDOU! Esperada: %1$s  •  Obtida: %2$s  - Ligação recusada. Religação automática interrompida. Se este servidor usar DNS round-robin (irc.example.tld), abra as definições de rede e toque em \'Confiar também neste servidor\' para adicionar a nova impressão digital sem perder as restantes. Se o certificado foi trocado ou renovado, toque antes em \'Restaurar e refixar\' - isso descarta todas as impressões digitais anteriormente fidedignas e volta a aprender do zero.</string>
+    <string name="vm_cert_changed">A impressão digital do certificado do servidor MUDOU! Esperada: %1$s. Obtida: %2$s  - Ligação recusada. Religação automática interrompida. Se este servidor usar DNS round-robin (irc.example.tld), abra as definições de rede e toque em \'Confiar também neste servidor\' para adicionar a nova impressão digital sem perder as restantes. Se o certificado foi trocado ou renovado, toque antes em \'Restaurar e refixar\' - isso descarta todas as impressões digitais anteriormente fidedignas e volta a aprender do zero.</string>
     <string name="vm_no_local_profile">não há perfil local para \"%1$s\" - crie um para se ligar a esta rede superior.</string>
-    <string name="vm_scrollback_divider">Histórico dos registos • Última mensagem: %1$s</string>
+    <string name="vm_scrollback_divider">Histórico dos registos, Última mensagem: %1$s</string>
 
     <!-- Screen tails: About/NetworkEdit/Settings -->
     <string name="ok">OK</string>
@@ -1745,7 +1745,7 @@
     <string name="vm_ev_list_ratelimited">O servidor está a limitar a frequência do LIST (tente novamente dentro de momentos).</string>
     <string name="vm_ev_message_deleted">(mensagem eliminada por %1$s)</string>
     <string name="vm_ev_message_deleted_reason">(mensagem eliminada por %1$s: %2$s)</string>
-    <string name="vm_history_divider">── Histórico da conversa • Última mensagem: %1$s ──</string>
+    <string name="vm_history_divider">── Histórico da conversa, Última mensagem: %1$s ──</string>
     <string name="vm_history_gap">── Ainda faltam algumas mensagens mais antigas. Reabra esta conversa para continuar a carregá-las ──</string>
 
     <!-- IrcViewModel: notifications -->

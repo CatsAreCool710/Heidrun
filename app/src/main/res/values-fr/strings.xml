@@ -1464,9 +1464,9 @@
     <string name="vm_ref">(réf. : %1$s)</string>
 
     <!-- IrcViewModel misc -->
-    <string name="vm_cert_changed">L\'empreinte du certificat du serveur a CHANGÉ ! Attendue : %1$s  •  Obtenue : %2$s  - Connexion refusée. Reconnexion automatique interrompue. Si ce serveur utilise un DNS à répartition tournante (irc.exemple.tld), ouvrez les paramètres du réseau et appuyez sur « Faire confiance aussi à ce serveur » pour ajouter la nouvelle empreinte sans perdre les autres. Si le certificat a été renouvelé, appuyez plutôt sur « Réinitialiser et ré-épingler » : cela supprime toutes les empreintes déjà approuvées et recommence l\'apprentissage de zéro.</string>
+    <string name="vm_cert_changed">L\'empreinte du certificat du serveur a CHANGÉ ! Attendue : %1$s. Obtenue : %2$s  - Connexion refusée. Reconnexion automatique interrompue. Si ce serveur utilise un DNS à répartition tournante (irc.exemple.tld), ouvrez les paramètres du réseau et appuyez sur « Faire confiance aussi à ce serveur » pour ajouter la nouvelle empreinte sans perdre les autres. Si le certificat a été renouvelé, appuyez plutôt sur « Réinitialiser et ré-épingler » : cela supprime toutes les empreintes déjà approuvées et recommence l\'apprentissage de zéro.</string>
     <string name="vm_no_local_profile">aucun profil local pour « %1$s » - ajoutez-en un pour vous connecter à cet upstream.</string>
-    <string name="vm_scrollback_divider">Historique issu des journaux • Dernier message : %1$s</string>
+    <string name="vm_scrollback_divider">Historique issu des journaux, Dernier message : %1$s</string>
 
     <!-- Screen tails: About/NetworkEdit/Settings -->
     <string name="ok">OK</string>
@@ -1745,7 +1745,7 @@
     <string name="vm_ev_list_ratelimited">Le serveur limite le débit de LIST (réessayez dans un instant).</string>
     <string name="vm_ev_message_deleted">(message supprimé par %1$s)</string>
     <string name="vm_ev_message_deleted_reason">(message supprimé par %1$s : %2$s)</string>
-    <string name="vm_history_divider">── Historique de discussion • Dernier message : %1$s ──</string>
+    <string name="vm_history_divider">── Historique de discussion, Dernier message : %1$s ──</string>
     <string name="vm_history_gap">── Certains messages plus anciens manquent encore. Rouvrez cette conversation pour continuer à les charger ──</string>
 
     <!-- IrcViewModel: notifications -->

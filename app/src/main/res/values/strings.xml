@@ -1468,9 +1468,9 @@
     <string name="vm_ref">(ref: %1$s)</string>
 
     <!-- IrcViewModel misc -->
-    <string name="vm_cert_changed">Server certificate fingerprint has CHANGED! Expected: %1$s  •  Got: %2$s  - Connection refused. Auto-reconnect halted. If this server uses round-robin DNS (irc.example.tld), open Network Settings and tap \'Trust this server too\' to add the new fingerprint without losing the others. If the cert was rotated/renewed, tap \'Reset &amp; re-pin\' instead - that discards every previously-trusted fingerprint and re-learns from scratch.</string>
+    <string name="vm_cert_changed">Server certificate fingerprint has CHANGED! Expected: %1$s. Got: %2$s  - Connection refused. Auto-reconnect halted. If this server uses round-robin DNS (irc.example.tld), open Network Settings and tap \'Trust this server too\' to add the new fingerprint without losing the others. If the cert was rotated/renewed, tap \'Reset &amp; re-pin\' instead - that discards every previously-trusted fingerprint and re-learns from scratch.</string>
     <string name="vm_no_local_profile">no local profile for \"%1$s\" - add one to connect to this upstream.</string>
-    <string name="vm_scrollback_divider">Scrollback from logs • Last message: %1$s</string>
+    <string name="vm_scrollback_divider">Scrollback from logs, Last message: %1$s</string>
 
     <!-- Screen tails: About/NetworkEdit/Settings -->
     <string name="ok">OK</string>
@@ -1749,7 +1749,7 @@
     <string name="vm_ev_list_ratelimited">The server is rate-limiting LIST (try again shortly).</string>
     <string name="vm_ev_message_deleted">(message deleted by %1$s)</string>
     <string name="vm_ev_message_deleted_reason">(message deleted by %1$s: %2$s)</string>
-    <string name="vm_history_divider">── Chat history • Last message: %1$s ──</string>
+    <string name="vm_history_divider">── Chat history, Last message: %1$s ──</string>
     <string name="vm_history_gap">── Some older messages are still missing. Reopen this conversation to keep loading them ──</string>
 
     <!-- IrcViewModel: notifications -->

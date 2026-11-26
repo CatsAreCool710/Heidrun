@@ -21,7 +21,7 @@ package com.boxlabs.hexdroid
 import com.boxlabs.hexdroid.connection.ConnectionConstants
 import com.boxlabs.hexdroid.data.AutoJoinChannel
 
-enum class SaslMechanism { PLAIN, EXTERNAL, SCRAM_SHA_256 }
+enum class SaslMechanism { PLAIN, EXTERNAL, SCRAM_SHA_256, SCRAM_SHA_512 }
 
 sealed class SaslConfig {
     data object Disabled : SaslConfig()

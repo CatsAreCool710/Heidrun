@@ -602,15 +602,19 @@ class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
         SaslMechanism.PLAIN -> "PLAIN"
         SaslMechanism.EXTERNAL -> "EXTERNAL"
         SaslMechanism.SCRAM_SHA_256 -> "SCRAM-SHA-256"
+        SaslMechanism.SCRAM_SHA_512 -> "SCRAM-SHA-512"
     }
+
+    private fun isScram(m: SaslMechanism) = m == SaslMechanism.SCRAM_SHA_256 || m == SaslMechanism.SCRAM_SHA_512
 
     /**
      * Choose the SASL mechanism from the server's advertised list; null (after an error naming what
      * the server offers) when nothing usable remains, so SASL is aborted rather than stalling.
      *   - No list advertised: use the configured mechanism.
      *   - Configured mechanism advertised: use it.
-     *   - PLAIN configured, SCRAM-SHA-256 offered: upgrade to SCRAM-SHA-256.
-     *   - SCRAM-SHA-256 configured, PLAIN offered: fall back to PLAIN over TLS with an error line;
+     *   - PLAIN configured, SCRAM offered: upgrade to SCRAM-SHA-512, else SCRAM-SHA-256.
+     *   - One SCRAM configured, only the other offered: use the other.
+     *   - SCRAM configured, only PLAIN offered: fall back to PLAIN over TLS with an error line;
      *     refused on a plaintext connection.
      *   - EXTERNAL is never substituted in either direction.
      */
@@ -627,12 +631,17 @@ class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
 
         val offered = advertised.joinToString(", ")
 
-        if (configured == SaslMechanism.PLAIN && advertised.contains("SCRAM-SHA-256")) {
+        val bestScram = when {
+            advertised.contains("SCRAM-SHA-512") -> SaslMechanism.SCRAM_SHA_512
+            advertised.contains("SCRAM-SHA-256") -> SaslMechanism.SCRAM_SHA_256
+            else -> null
+        }
+        if ((configured == SaslMechanism.PLAIN || isScram(configured)) && bestScram != null) {
             out += IrcAction.EmitStatus(tr(R.string.session_sasl_mech_upgraded, offered))
-            return SaslMechanism.SCRAM_SHA_256
+            return bestScram
         }
 
-        if (configured == SaslMechanism.SCRAM_SHA_256 && advertised.contains("PLAIN")) {
+        if (isScram(configured) && advertised.contains("PLAIN")) {
             if (!config.useTls) {
                 out += IrcAction.EmitError(tr(R.string.session_sasl_mech_no_downgrade_cleartext, offered))
                 return null
@@ -757,7 +766,7 @@ class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
                     saslAbort(out)
                 }
             }
-            SaslMechanism.SCRAM_SHA_256 -> {
+            SaslMechanism.SCRAM_SHA_256, SaslMechanism.SCRAM_SHA_512 -> {
                 // Server sends "+" to prompt the client for the first message.
                 if (serverPayload == "+" && scram == null && (saslIncomingB64?.isNotEmpty() != true)) {
                     // No password (typically a profile restored from backup, since secrets don't
@@ -780,7 +789,8 @@ class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
                     // codepoints; abort cleanly rather than letting the exception escape
                     // into the read loop and kill the connection.
                     scram = try {
-                        ScramSha256Client(authcid, pass, clientNonce)
+                        ScramSha256Client(authcid, pass, clientNonce,
+                            hash = if ((activeMechanism ?: s.mechanism) == SaslMechanism.SCRAM_SHA_512) "SHA-512" else "SHA-256")
                     } catch (e: SaslPrepException) {
                         out += IrcAction.EmitError(tr(R.string.session_sasl_prep_failed, e.message ?: ""))
                         out += IrcAction.Send("AUTHENTICATE *")

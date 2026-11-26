@@ -24,7 +24,7 @@ import javax.crypto.Mac
 import javax.crypto.spec.SecretKeySpec
 import kotlin.experimental.xor
 
-/** Minimum PBKDF2 iteration count mandated by RFC 7677 for SCRAM-SHA-256. */
+/** Minimum PBKDF2 iteration count mandated by RFC 7677 for SCRAM-SHA-256, and used for SHA-512 too. */
 private const val SCRAM_MIN_ITERATIONS = 4096
 
 /** Maximum server nonce length we accept (defensive bound against malformed/malicious servers). */
@@ -35,11 +35,18 @@ sealed class ScramNext {
     data class Done(val verified: Boolean) : ScramNext()
 }
 
+/**
+ * A SCRAM client (RFC 5802) over [hash]: "SHA-256" for SCRAM-SHA-256 (RFC 7677), or "SHA-512" for
+ * SCRAM-SHA-512, which works the same with the larger hash.
+ */
 class ScramSha256Client(
     username: String,
     password: String,
-    private val clientNonce: String
+    private val clientNonce: String,
+    private val hash: String = "SHA-256",
 ) {
+    private val macName = "Hmac" + hash.replace("-", "")
+
     // RFC 5802 s5.1: both the authcid and the password are SASLprep'd before use.
     // The server derived its stored verifier from the prepared password, so skipping
     // this makes every non-ASCII password fail with an unexplainable 904.
@@ -136,14 +143,14 @@ class ScramSha256Client(
         name.replace("=", "=3D").replace(",", "=2C")
 
     /**
-     * PBKDF2-HMAC-SHA256 over the UTF-8 bytes of the password, as RFC 5802 defines Hi(). Not
+     * PBKDF2-HMAC over [hash], over the UTF-8 bytes of the password, as RFC 5802 defines Hi(). Not
      * PBEKeySpec, whose char-to-byte conversion differs between providers. dkLen is one block, so
      * the outer loop runs once.
      */
     private fun hi(password: String, salt: ByteArray, iterations: Int): ByteArray {
         val pw = password.toByteArray(StandardCharsets.UTF_8)
-        val mac = Mac.getInstance("HmacSHA256")
-        mac.init(SecretKeySpec(pw, "HmacSHA256"))
+        val mac = Mac.getInstance(macName)
+        mac.init(SecretKeySpec(pw, macName))
 
         // U1 = HMAC(pw, salt || INT(1))
         mac.update(salt)
@@ -160,13 +167,13 @@ class ScramSha256Client(
     }
 
     private fun hmac(key: ByteArray, data: ByteArray): ByteArray {
-        val mac = Mac.getInstance("HmacSHA256")
-        mac.init(SecretKeySpec(key, "HmacSHA256"))
+        val mac = Mac.getInstance(macName)
+        mac.init(SecretKeySpec(key, macName))
         return mac.doFinal(data)
     }
 
     private fun sha256(input: ByteArray): ByteArray =
-        MessageDigest.getInstance("SHA-256").digest(input)
+        MessageDigest.getInstance(hash).digest(input)
 
     private fun xorBytes(a: ByteArray, b: ByteArray): ByteArray {
         val out = ByteArray(a.size)

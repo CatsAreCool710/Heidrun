@@ -290,7 +290,8 @@ fun NetworkEditScreen(
     val mechLabels = mapOf(
         SaslMechanism.PLAIN to "PLAIN",
         SaslMechanism.EXTERNAL to stringResource(R.string.netedit_sasl_external),
-        SaslMechanism.SCRAM_SHA_256 to "SCRAM-SHA-256"
+        SaslMechanism.SCRAM_SHA_256 to "SCRAM-SHA-256",
+        SaslMechanism.SCRAM_SHA_512 to "SCRAM-SHA-512",
     )
 
     // Two level navigation: a rail beside the form on TV and tablets, a hub page that

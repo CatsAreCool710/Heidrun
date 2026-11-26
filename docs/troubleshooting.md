@@ -38,7 +38,7 @@ If the nick is yours and registered, someone, or an old connection of yours, may
 ## Logging in fails
 
 - Check the SASL Username and Password. The username is your account name, which may differ from your nick.
-- SCRAM-SHA-256 and EXTERNAL need the network to support them. If unsure, use PLAIN.
+- SCRAM-SHA-256, SCRAM-SHA-512 and EXTERNAL need the network to support them. If unsure, use PLAIN: Heydrun switches to SCRAM by itself when the network offers it.
 - With EXTERNAL and a certificate Heydrun made, the certificate is new after you reinstall Heydrun or restore a backup. Log in with your password once, then add the new certificate to your account again from the network's certificate settings.
 
 ## File transfers fail

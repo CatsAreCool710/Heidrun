@@ -171,6 +171,8 @@
     <string name="setting_sound_messages">새 메시지</string>
     <string name="setting_sound_mentions">멘션</string>
     <string name="setting_sound_private">개인 메시지</string>
+    <string name="setting_sound_connected">연결됨</string>
+    <string name="setting_sound_disconnected">연결 끊김</string>
     <string name="setting_sound_actions">액션</string>
     <string name="setting_sound_own_actions">내 액션</string>
     <string name="setting_sound_notices">공지</string>
@@ -179,7 +181,6 @@
     <string name="setting_sound_joins">참여</string>
     <string name="setting_sound_parts">나가기 및 추방</string>
     <string name="setting_sound_quits">종료</string>
-    <string name="setting_sound_connection">연결 및 연결 끊김</string>
     <string name="setting_sound_sent">보낸 메시지</string>
     <string name="setting_sound_volume">소리 볼륨</string>
     <string name="setting_sound_stream">소리 재생 볼륨</string>

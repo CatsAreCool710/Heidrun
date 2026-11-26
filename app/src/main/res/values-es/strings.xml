@@ -171,6 +171,8 @@
     <string name="setting_sound_messages">Mensajes nuevos</string>
     <string name="setting_sound_mentions">Menciones</string>
     <string name="setting_sound_private">Mensajes privados</string>
+    <string name="setting_sound_connected">Conectado</string>
+    <string name="setting_sound_disconnected">Desconectado</string>
     <string name="setting_sound_actions">Acciones</string>
     <string name="setting_sound_own_actions">Tus acciones</string>
     <string name="setting_sound_notices">Avisos</string>
@@ -179,7 +181,6 @@
     <string name="setting_sound_joins">Entradas</string>
     <string name="setting_sound_parts">Salidas y expulsiones</string>
     <string name="setting_sound_quits">Desconexiones</string>
-    <string name="setting_sound_connection">Conexión y desconexión</string>
     <string name="setting_sound_sent">Mensajes que envías</string>
     <string name="setting_sound_volume">Volumen de los sonidos</string>
     <string name="setting_sound_stream">Reproducir sonidos con</string>

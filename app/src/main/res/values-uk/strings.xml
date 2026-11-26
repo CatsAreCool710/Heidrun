@@ -171,6 +171,8 @@
     <string name="setting_sound_messages">Нові повідомлення</string>
     <string name="setting_sound_mentions">Згадки</string>
     <string name="setting_sound_private">Особисті повідомлення</string>
+    <string name="setting_sound_connected">Підключено</string>
+    <string name="setting_sound_disconnected">Відключено</string>
     <string name="setting_sound_actions">Дії</string>
     <string name="setting_sound_own_actions">Ваші дії</string>
     <string name="setting_sound_notices">Сповіщення (notice)</string>
@@ -179,7 +181,6 @@
     <string name="setting_sound_joins">Входи</string>
     <string name="setting_sound_parts">Виходи та вигнання</string>
     <string name="setting_sound_quits">Виходи з мережі</string>
-    <string name="setting_sound_connection">Підключення та відключення</string>
     <string name="setting_sound_sent">Надіслані повідомлення</string>
     <string name="setting_sound_volume">Гучність звуків</string>
     <string name="setting_sound_stream">Гучність звуків</string>

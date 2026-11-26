@@ -171,6 +171,8 @@
     <string name="setting_sound_messages">新しいメッセージ</string>
     <string name="setting_sound_mentions">メンション</string>
     <string name="setting_sound_private">プライベートメッセージ</string>
+    <string name="setting_sound_connected">接続</string>
+    <string name="setting_sound_disconnected">切断</string>
     <string name="setting_sound_actions">アクション</string>
     <string name="setting_sound_own_actions">自分のアクション</string>
     <string name="setting_sound_notices">通知メッセージ</string>
@@ -179,7 +181,6 @@
     <string name="setting_sound_joins">参加</string>
     <string name="setting_sound_parts">退出とキック</string>
     <string name="setting_sound_quits">終了</string>
-    <string name="setting_sound_connection">接続と切断</string>
     <string name="setting_sound_sent">送信したメッセージ</string>
     <string name="setting_sound_volume">サウンドの音量</string>
     <string name="setting_sound_stream">サウンドの音量</string>

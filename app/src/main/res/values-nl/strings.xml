@@ -171,6 +171,8 @@
     <string name="setting_sound_messages">Nieuwe berichten</string>
     <string name="setting_sound_mentions">Vermeldingen</string>
     <string name="setting_sound_private">Privéberichten</string>
+    <string name="setting_sound_connected">Verbonden</string>
+    <string name="setting_sound_disconnected">Verbroken</string>
     <string name="setting_sound_actions">Acties</string>
     <string name="setting_sound_own_actions">Jouw acties</string>
     <string name="setting_sound_notices">Notices</string>
@@ -179,7 +181,6 @@
     <string name="setting_sound_joins">Binnenkomsten</string>
     <string name="setting_sound_parts">Vertrekken en kicks</string>
     <string name="setting_sound_quits">Afsluitingen</string>
-    <string name="setting_sound_connection">Verbinden en verbreken</string>
     <string name="setting_sound_sent">Berichten die je verstuurt</string>
     <string name="setting_sound_volume">Geluidsvolume</string>
     <string name="setting_sound_stream">Geluiden afspelen op</string>

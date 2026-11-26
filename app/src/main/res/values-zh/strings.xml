@@ -171,6 +171,8 @@
     <string name="setting_sound_messages">新消息</string>
     <string name="setting_sound_mentions">提及</string>
     <string name="setting_sound_private">私信</string>
+    <string name="setting_sound_connected">已连接</string>
+    <string name="setting_sound_disconnected">已断开</string>
     <string name="setting_sound_actions">动作</string>
     <string name="setting_sound_own_actions">你的动作</string>
     <string name="setting_sound_notices">通知消息</string>
@@ -179,7 +181,6 @@
     <string name="setting_sound_joins">加入</string>
     <string name="setting_sound_parts">离开与踢出</string>
     <string name="setting_sound_quits">退出</string>
-    <string name="setting_sound_connection">连接与断开</string>
     <string name="setting_sound_sent">你发送的消息</string>
     <string name="setting_sound_volume">声音音量</string>
     <string name="setting_sound_stream">声音使用的音量</string>

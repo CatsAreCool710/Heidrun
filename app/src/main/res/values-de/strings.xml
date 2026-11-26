@@ -171,6 +171,8 @@
     <string name="setting_sound_messages">Neue Nachrichten</string>
     <string name="setting_sound_mentions">Erwähnungen</string>
     <string name="setting_sound_private">Private Nachrichten</string>
+    <string name="setting_sound_connected">Verbunden</string>
+    <string name="setting_sound_disconnected">Getrennt</string>
     <string name="setting_sound_actions">Aktionen</string>
     <string name="setting_sound_own_actions">Deine Aktionen</string>
     <string name="setting_sound_notices">Notices</string>
@@ -179,7 +181,6 @@
     <string name="setting_sound_joins">Betreten</string>
     <string name="setting_sound_parts">Verlassen und Kicks</string>
     <string name="setting_sound_quits">Beenden</string>
-    <string name="setting_sound_connection">Verbinden und Trennen</string>
     <string name="setting_sound_sent">Gesendete Nachrichten</string>
     <string name="setting_sound_volume">Lautstärke der Töne</string>
     <string name="setting_sound_stream">Töne abspielen mit</string>

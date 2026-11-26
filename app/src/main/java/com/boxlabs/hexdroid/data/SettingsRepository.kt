@@ -414,11 +414,16 @@ class SettingsRepository(private val ctx: Context) {
                     )
                 }.getOrDefault(com.boxlabs.hexdroid.VibrateIntensity.MEDIUM),
                 appSoundsEnabled = o.optBoolean("appSoundsEnabled", false),
+                // "CONNECTION" was one switch for both the connected and disconnected sounds.
                 appSoundsOff = o.optJSONArray("appSoundsOff")?.let { a ->
-                    (0 until a.length()).mapNotNull { a.optString(it).takeIf { s -> s.isNotBlank() } }.toSet()
+                    (0 until a.length()).mapNotNull { a.optString(it).takeIf { s -> s.isNotBlank() } }
+                        .flatMap { if (it == "CONNECTION") listOf("CONNECTED", "DISCONNECTED") else listOf(it) }
+                        .toSet()
                 } ?: emptySet(),
                 appSoundCustom = o.optJSONObject("appSoundCustom")?.let { m ->
-                    m.keys().asSequence().mapNotNull { k -> m.optString(k).takeIf { it.isNotBlank() }?.let { k to it } }.toMap()
+                    m.keys().asSequence().mapNotNull { k -> m.optString(k).takeIf { it.isNotBlank() }?.let { k to it } }
+                        .flatMap { (k, v) -> if (k == "CONNECTION") sequenceOf("CONNECTED" to v, "DISCONNECTED" to v) else sequenceOf(k to v) }
+                        .toMap()
                 } ?: emptyMap(),
                 appSoundVolume = o.optDouble("appSoundVolume", 1.0).toFloat().coerceIn(0f, 1f),
                 appSoundStream = runCatching {

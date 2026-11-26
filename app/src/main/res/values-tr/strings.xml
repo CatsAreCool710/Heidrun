@@ -171,6 +171,8 @@
     <string name="setting_sound_messages">Yeni mesajlar</string>
     <string name="setting_sound_mentions">Bahsedilmeler</string>
     <string name="setting_sound_private">Özel mesajlar</string>
+    <string name="setting_sound_connected">Bağlandı</string>
+    <string name="setting_sound_disconnected">Bağlantı kesildi</string>
     <string name="setting_sound_actions">Eylemler</string>
     <string name="setting_sound_own_actions">Eylemleriniz</string>
     <string name="setting_sound_notices">Bildirimler (notice)</string>
@@ -179,7 +181,6 @@
     <string name="setting_sound_joins">Katılmalar</string>
     <string name="setting_sound_parts">Ayrılmalar ve atılmalar</string>
     <string name="setting_sound_quits">Ağdan çıkışlar</string>
-    <string name="setting_sound_connection">Bağlanma ve bağlantı kesilmesi</string>
     <string name="setting_sound_sent">Gönderdiğiniz mesajlar</string>
     <string name="setting_sound_volume">Ses düzeyi</string>
     <string name="setting_sound_stream">Sesleri çalma düzeyi</string>

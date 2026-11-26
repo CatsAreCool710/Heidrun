@@ -171,6 +171,8 @@
     <string name="setting_sound_messages">الرسائل الجديدة</string>
     <string name="setting_sound_mentions">الإشارات</string>
     <string name="setting_sound_private">الرسائل الخاصة</string>
+    <string name="setting_sound_connected">عند الاتصال</string>
+    <string name="setting_sound_disconnected">عند قطع الاتصال</string>
     <string name="setting_sound_actions">الإجراءات</string>
     <string name="setting_sound_own_actions">إجراءاتك</string>
     <string name="setting_sound_notices">التنبيهات</string>
@@ -179,7 +181,6 @@
     <string name="setting_sound_joins">الانضمامات</string>
     <string name="setting_sound_parts">المغادرات والطرد</string>
     <string name="setting_sound_quits">الخروج من الشبكة</string>
-    <string name="setting_sound_connection">الاتصال وقطع الاتصال</string>
     <string name="setting_sound_sent">الرسائل التي ترسلها</string>
     <string name="setting_sound_volume">مستوى الصوت</string>
     <string name="setting_sound_stream">تشغيل الأصوات بمستوى صوت</string>

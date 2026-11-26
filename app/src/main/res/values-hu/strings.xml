@@ -171,6 +171,8 @@
     <string name="setting_sound_messages">Új üzenetek</string>
     <string name="setting_sound_mentions">Említések</string>
     <string name="setting_sound_private">Privát üzenetek</string>
+    <string name="setting_sound_connected">Csatlakozva</string>
+    <string name="setting_sound_disconnected">Bontva</string>
     <string name="setting_sound_actions">Műveletek</string>
     <string name="setting_sound_own_actions">Saját műveleteid</string>
     <string name="setting_sound_notices">Értesítők</string>
@@ -179,7 +181,6 @@
     <string name="setting_sound_joins">Belépések</string>
     <string name="setting_sound_parts">Kilépések és kirúgások</string>
     <string name="setting_sound_quits">Kilépések a hálózatról</string>
-    <string name="setting_sound_connection">Csatlakozás és bontás</string>
     <string name="setting_sound_sent">Elküldött üzeneteid</string>
     <string name="setting_sound_volume">Hangerő</string>
     <string name="setting_sound_stream">Hangok lejátszása ezen a hangerőn</string>

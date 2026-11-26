@@ -171,6 +171,8 @@
     <string name="setting_sound_messages">Новые сообщения</string>
     <string name="setting_sound_mentions">Упоминания</string>
     <string name="setting_sound_private">Личные сообщения</string>
+    <string name="setting_sound_connected">Подключено</string>
+    <string name="setting_sound_disconnected">Отключено</string>
     <string name="setting_sound_actions">Действия</string>
     <string name="setting_sound_own_actions">Ваши действия</string>
     <string name="setting_sound_notices">Уведомления (notice)</string>
@@ -179,7 +181,6 @@
     <string name="setting_sound_joins">Входы</string>
     <string name="setting_sound_parts">Выходы и кики</string>
     <string name="setting_sound_quits">Выходы из сети</string>
-    <string name="setting_sound_connection">Подключение и отключение</string>
     <string name="setting_sound_sent">Отправленные сообщения</string>
     <string name="setting_sound_volume">Громкость звуков</string>
     <string name="setting_sound_stream">Громкость звуков</string>

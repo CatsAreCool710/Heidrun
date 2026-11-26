@@ -147,6 +147,19 @@ internal suspend fun IrcClient.handleMessageCommand(
                     return
                 }
 
+                // ZNC's buffextras keeps joins, parts and the like in a channel's buffer, and
+                // replays them as messages from *buffextras. Show them as the events they were.
+                // A ZNC set to another language words them differently; those stay as they are.
+                if (config.isBouncer && isChannelName(target) && from.equals("*buffextras", ignoreCase = true)) {
+                    val ev = zncBuffextrasEvent(target, textRaw, serverTimeMs) { setter, modes ->
+                        "*** " + tr(R.string.core_sets_mode, setter, modes, "")
+                    }
+                    if (ev != null) {
+                        send(ev)
+                        return
+                    }
+                }
+
                 // Bouncer pseudo-users (ZNC modules, whose nicks start with '*', and soju's
                 // BouncerServ) go to the server buffer rather than opening a query.
                 if (config.isBouncer && !isChannelName(target) && isBouncerPseudoUser(from)) {
@@ -1188,3 +1201,53 @@ internal suspend fun IrcClient.handleMessageCommand(
  */
 internal fun zncTime(secs: Double): String =
     if (secs <= 0.0) "0" else String.format(java.util.Locale.ROOT, "%.3f", secs + 0.001)
+
+private val BUFFEXTRAS_JOIN = Regex("""^(\S+) joined$""")
+private val BUFFEXTRAS_PART = Regex("""^(\S+) parted: (.*)$""")
+private val BUFFEXTRAS_QUIT = Regex("""^(\S+) quit: (.*)$""")
+private val BUFFEXTRAS_KICK = Regex("""^(\S+) kicked (\S+) with reason: (.*)$""")
+private val BUFFEXTRAS_NICK = Regex("""^(\S+) is now known as (\S+)$""")
+private val BUFFEXTRAS_TOPIC = Regex("""^(\S+) changed the topic to: (.*)$""")
+private val BUFFEXTRAS_MODE = Regex("""^(\S+) set mode: (.*)$""")
+
+/**
+ * The event a line from ZNC's buffextras module stands for, in [channel], or null when it isn't
+ * one of buffextras' English wordings. They're only ever played back, so all are history.
+ * [modeLine] words a mode change from its setter and modes.
+ */
+internal fun zncBuffextrasEvent(
+    channel: String,
+    text: String,
+    timeMs: Long?,
+    modeLine: (String, String) -> String,
+): IrcEvent? {
+    fun nick(mask: String) = mask.substringBefore('!')
+    fun host(mask: String) = mask.substringAfter('!', "").takeIf { it.isNotEmpty() }
+    fun reason(r: String) = r.takeIf { it.isNotEmpty() }
+    BUFFEXTRAS_JOIN.find(text)?.let { m ->
+        val mask = m.groupValues[1]
+        return IrcEvent.Joined(channel, nick(mask), host(mask), timeMs = timeMs, isHistory = true)
+    }
+    BUFFEXTRAS_PART.find(text)?.let { m ->
+        val mask = m.groupValues[1]
+        return IrcEvent.Parted(channel, nick(mask), host(mask), reason(m.groupValues[2]), timeMs = timeMs, isHistory = true)
+    }
+    BUFFEXTRAS_QUIT.find(text)?.let { m ->
+        val mask = m.groupValues[1]
+        return IrcEvent.Quit(nick(mask), host(mask), reason(m.groupValues[2]), timeMs = timeMs, isHistory = true, historyChannel = channel)
+    }
+    BUFFEXTRAS_KICK.find(text)?.let { m ->
+        val mask = m.groupValues[1]
+        return IrcEvent.Kicked(channel, m.groupValues[2], nick(mask), host(mask), reason(m.groupValues[3]), timeMs = timeMs, isHistory = true)
+    }
+    BUFFEXTRAS_NICK.find(text)?.let { m ->
+        return IrcEvent.NickChanged(nick(m.groupValues[1]), m.groupValues[2], timeMs = timeMs, isHistory = true, historyChannel = channel)
+    }
+    BUFFEXTRAS_TOPIC.find(text)?.let { m ->
+        return IrcEvent.Topic(channel, m.groupValues[2], setter = nick(m.groupValues[1]), timeMs = timeMs, isHistory = true)
+    }
+    BUFFEXTRAS_MODE.find(text)?.let { m ->
+        return IrcEvent.ChannelModeLine(channel, modeLine(nick(m.groupValues[1]), m.groupValues[2].trimEnd()), timeMs = timeMs, isHistory = true)
+    }
+    return null
+}

@@ -92,6 +92,32 @@ class IrcClientZncTest {
         assertTrue(msg.isPrivate)
     }
 
+    @Test
+    fun buffextrasLinesBecomeTheEventsTheyWere() {
+        val h = znc()
+        fun extra(text: String) = h.server.send("@time=2026-01-02T03:04:05.000Z :*buffextras!buffextras@znc.in PRIVMSG #chan :$text")
+        extra("alice!a@host joined")
+        extra("bob!b@host parted: bye")
+        extra("carol!c@host quit: Ping timeout")
+        extra("op!o@host kicked dave with reason: spam")
+        extra("erin!e@host is now known as erin_")
+        extra("op!o@host changed the topic to: Rust and things")
+        extra("op!o@host set mode: +o alice ")
+        extra("zoe!z@host est entré")
+        h.sync("replayed")
+        val t = 1767323045000L
+        h.await<IrcEvent.Joined> { it.channel == "#chan" && it.nick == "alice" && it.userHost == "a@host" && it.isHistory && it.timeMs == t }
+        h.await<IrcEvent.Parted> { it.nick == "bob" && it.reason == "bye" && it.isHistory }
+        h.await<IrcEvent.Quit> { it.nick == "carol" && it.reason == "Ping timeout" && it.historyChannel == "#chan" && it.isHistory }
+        h.await<IrcEvent.Kicked> { it.victim == "dave" && it.byNick == "op" && it.reason == "spam" && it.isHistory }
+        h.await<IrcEvent.NickChanged> { it.oldNick == "erin" && it.newNick == "erin_" && it.isHistory }
+        h.await<IrcEvent.Topic> { it.topic == "Rust and things" && it.setter == "op" && it.isHistory }
+        h.await<IrcEvent.ChannelModeLine> { it.channel == "#chan" && it.isHistory }
+        // Another language's wording is shown as it came.
+        h.await<IrcEvent.ChatMessage> { it.from == "*buffextras" && it.text == "zoe!z@host est entré" }
+        assertFalse(h.events.any { it is IrcEvent.ChatMessage && it.text.endsWith("joined") })
+    }
+
     companion object {
         const val ZNC_CAPS = "echo-message batch message-tags server-time znc.in/playback znc.in/self-message"
     }

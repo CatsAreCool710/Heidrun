@@ -99,6 +99,8 @@
     <string name="setting_ansi_colours">ANSI-Farben aktivieren</string>
     <string name="setting_art_detection">ASCII-/ANSI-Art verkleinern</string>
     <string name="setting_show_topic_bar">Themenleiste anzeigen</string>
+    <string name="setting_open_first_unread">Unterhaltungen bei der ersten ungelesenen Nachricht öffnen</string>
+    <string name="setting_open_first_unread_desc">Hat eine Unterhaltung ungelesene Nachrichten, beginne bei der ersten statt bei der neuesten. „Zu Ungelesenem springen“ tut das jederzeit.</string>
     <string name="setting_show_timestamps">Zeitstempel anzeigen</string>
     <string name="setting_timestamp_format">Zeitstempelformat (Java)</string>
     <string name="setting_hide_motd">MOTD beim Verbinden ausblenden</string>

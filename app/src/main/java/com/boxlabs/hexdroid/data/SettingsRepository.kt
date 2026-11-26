@@ -320,6 +320,7 @@ class SettingsRepository(private val ctx: Context) {
                 customChatFontPath = o.optString("customChatFontPath", "").takeIf { it.isNotBlank() },
 
                 showTopicBar = o.optBoolean("showTopicBar", true),
+                openAtFirstUnread = o.optBoolean("openAtFirstUnread", false),
                 hideTopicOnEntry = o.optBoolean("hideTopicOnEntry", false),
                 hideMotdOnConnect = o.optBoolean("hideMotdOnConnect", false),
                 readMessagesAloud = o.optBoolean("readMessagesAloud", false),
@@ -502,6 +503,7 @@ class SettingsRepository(private val ctx: Context) {
         o.put("customChatFontPath", s.customChatFontPath ?: "")
 
         o.put("showTopicBar", s.showTopicBar)
+        o.put("openAtFirstUnread", s.openAtFirstUnread)
         o.put("hideTopicOnEntry", s.hideTopicOnEntry)
         o.put("hideMotdOnConnect", s.hideMotdOnConnect)
         o.put("readMessagesAloud", s.readMessagesAloud)

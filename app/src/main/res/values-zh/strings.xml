@@ -99,6 +99,8 @@
     <string name="setting_ansi_colours">启用 ANSI 颜色</string>
     <string name="setting_art_detection">缩小 ASCII/ANSI 图案</string>
     <string name="setting_show_topic_bar">显示主题栏</string>
+    <string name="setting_open_first_unread">在第一条未读消息处打开对话</string>
+    <string name="setting_open_first_unread_desc">对话有未读消息时，从第一条未读开始，而不是从最新一条。“跳到未读”可随时执行同样操作。</string>
     <string name="setting_show_timestamps">显示时间戳</string>
     <string name="setting_timestamp_format">时间格式 (Java)</string>
     <string name="setting_hide_motd">连接时隐藏 MOTD</string>

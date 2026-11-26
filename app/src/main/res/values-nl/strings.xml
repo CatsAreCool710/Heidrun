@@ -99,6 +99,8 @@
     <string name="setting_ansi_colours">ANSI-kleuren inschakelen</string>
     <string name="setting_art_detection">ASCII/ANSI-art verkleinen</string>
     <string name="setting_show_topic_bar">Onderwerpbalk tonen</string>
+    <string name="setting_open_first_unread">Gesprekken openen bij het eerste ongelezen bericht</string>
+    <string name="setting_open_first_unread_desc">Heeft een gesprek ongelezen berichten, begin dan bij het eerste in plaats van het nieuwste. Naar ongelezen springen doet dit altijd.</string>
     <string name="setting_show_timestamps">Tijdstempels tonen</string>
     <string name="setting_timestamp_format">Tijdstempelopmaak (Java)</string>
     <string name="setting_hide_motd">MOTD verbergen bij verbinding</string>

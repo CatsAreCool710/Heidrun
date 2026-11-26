@@ -99,6 +99,8 @@
     <string name="setting_ansi_colours">Enable ANSI colours</string>
     <string name="setting_art_detection">Shrink ASCII/ANSI art</string>
     <string name="setting_show_topic_bar">Show topic bar</string>
+    <string name="setting_open_first_unread">Open conversations at the first unread message</string>
+    <string name="setting_open_first_unread_desc">When a conversation has unread messages, start at the first of them instead of the newest. Jump to unread does the same at any time.</string>
     <string name="setting_show_timestamps">Show timestamps</string>
     <string name="setting_timestamp_format">Timestamp format (Java)</string>
     <string name="setting_hide_motd">Hide MOTD on connect</string>

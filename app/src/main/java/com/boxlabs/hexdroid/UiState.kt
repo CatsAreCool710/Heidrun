@@ -275,6 +275,8 @@ data class UiSettings(
      */
     val nicklistFontOffset: Int = 0,
     val showTopicBar: Boolean = true,
+    /** Switching to a conversation with unread messages lands on the first of them. */
+    val openAtFirstUnread: Boolean = false,
     val hideMotdOnConnect: Boolean = false,
     /** The screen reader reads new messages in the open buffer aloud, as announcements. */
     val readMessagesAloud: Boolean = false,

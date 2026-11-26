@@ -99,6 +99,8 @@
     <string name="setting_ansi_colours">Activar colores ANSI</string>
     <string name="setting_art_detection">Reducir el arte ASCII/ANSI</string>
     <string name="setting_show_topic_bar">Mostrar barra de tema</string>
+    <string name="setting_open_first_unread">Abrir las conversaciones en el primer mensaje sin leer</string>
+    <string name="setting_open_first_unread_desc">Si una conversación tiene mensajes sin leer, empieza en el primero en lugar del más reciente. Ir a no leídos hace lo mismo en cualquier momento.</string>
     <string name="setting_show_timestamps">Mostrar marcas de tiempo</string>
     <string name="setting_timestamp_format">Formato de hora (Java)</string>
     <string name="setting_hide_motd">Ocultar MOTD al conectar</string>

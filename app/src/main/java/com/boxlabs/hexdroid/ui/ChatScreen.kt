@@ -165,6 +165,7 @@ import androidx.compose.material3.rememberDrawerState
 import androidx.compose.material3.ripple
 import androidx.compose.material3.surfaceColorAtElevation
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.derivedStateOf
@@ -221,10 +222,12 @@ import androidx.compose.ui.platform.toClipEntry
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.CollectionInfo
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.collapse
+import androidx.compose.ui.semantics.collectionInfo
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.semantics.expand
@@ -278,6 +281,7 @@ import com.boxlabs.hexdroid.ui.theme.fontFamilyForChoice
 import com.boxlabs.hexdroid.ui.tour.TourTarget
 import com.boxlabs.hexdroid.ui.tour.tourTarget
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -1843,6 +1847,35 @@ fun ChatScreen(
 
     val reversedMessages = remember(messages) { messages.reversed() }
 
+    /**
+     * Scrolls to the first unread message and moves the screen reader there, as the Jump to
+     * unread button, the setting to open there, and the keys and actions for it do. False when
+     * there's nothing unread to jump to.
+     */
+    fun jumpToFirstUnread(): Boolean {
+        val target = unreadScrollTarget
+        if (target < 0) return false
+        val landOn = reversedMessages.getOrNull(target)?.id
+        scope.launch {
+            runCatching { listState.animateScrollToItem(target) }
+            userScrolledUp = true
+            hasReachedUnread = true
+            a11yFocusKey = landOn
+        }
+        return true
+    }
+
+    // With Open conversations at the first unread message on, switching to a conversation with
+    // unread messages lands on the first of them, as Slack and others can, instead of the newest.
+    LaunchedEffect(selected) {
+        if (!state.settings.openAtFirstUnread) return@LaunchedEffect
+        if (state.pendingHighlightAnchor != null && state.pendingHighlightBufferKey == selected) return@LaunchedEffect
+        val found = kotlinx.coroutines.withTimeoutOrNull(1_500) {
+            snapshotFlow { unreadScrollTarget }.first { it >= 0 }
+        }
+        if (found != null) jumpToFirstUnread()
+    }
+
     // ── Highlight scroll & flicker ────────────────────────────────────────────
     // When the user taps a notification, state.pendingHighlightAnchor is set to a
     // stable cross-session anchor.  Format: "msgid:<ircId>", "ts:<sec>|<nick>|<text>",
@@ -2702,11 +2735,14 @@ fun ChatScreen(
                 state = listState,
                 reverseLayout = true,
                 modifier = Modifier
+                    // How many items, so the screen reader can say where in the backlog it is.
+                    .semantics { collectionInfo = CollectionInfo(rowCount = displayItems.size, columnCount = 1) }
                     .padding(8.dp)
                     .fillMaxSize(),
                 contentPadding = PaddingValues(top = 4.dp, bottom = 8.dp)
             ) {
                     itemsIndexed(items = displayItems, key = { _, item -> item.key }) { displayIdx, item ->
+                    CompositionLocalProvider(LocalListPosition provides ListPosition(displayItems.size - 1 - displayIdx, displayItems.size)) {
                         if (displayIdx == unreadDisplayIdx) {
                             UnreadSeparator()
                         }
@@ -2928,6 +2964,7 @@ fun ChatScreen(
                         } // end DisplayItem.Single
 
                         } // end when
+                                        }
                     }
 
                     // Older-history control.
@@ -3011,7 +3048,7 @@ fun ChatScreen(
 
             // Jump-to-unread button: shown when there are unread messages and the user
             // hasn't already scrolled up to them. Stacked above the scroll-to-bottom FAB.
-            if (unreadScrollTarget >= 0 && !hasReachedUnread && !isAtBottom) {
+            if (unreadScrollTarget >= 0 && !hasReachedUnread) {
                 val unreadCount = buf?.unread ?: 0
                 // Find the timestamp of the oldest unread message for the "since HH:mm" label.
                 val firstUnreadMsg = reversedMessages.getOrNull(unreadScrollTarget)
@@ -3037,19 +3074,7 @@ fun ChatScreen(
                             role = Role.Button,
                             interactionSource = remember { MutableInteractionSource() },
                             indication = ripple(bounded = true)
-                        ) {
-                            // Read once
-                            val target = unreadScrollTarget
-                            if (target >= 0) {
-                                val landOn = firstUnreadMsg?.id
-                                scope.launch {
-                                    runCatching { listState.animateScrollToItem(target) }
-                                    userScrolledUp = true
-                                    hasReachedUnread = true
-                                    a11yFocusKey = landOn
-                                }
-                            }
-                        }
+                        ) { jumpToFirstUnread() }
                 ) {
                     Row(
                         modifier = Modifier.heightIn(min = 48.dp).padding(horizontal = 12.dp, vertical = 6.dp),

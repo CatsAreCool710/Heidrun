@@ -99,6 +99,8 @@
     <string name="setting_ansi_colours">Włącz kolory ANSI</string>
     <string name="setting_art_detection">Zmniejszaj grafikę ASCII/ANSI</string>
     <string name="setting_show_topic_bar">Pokaż pasek tematu</string>
+    <string name="setting_open_first_unread">Otwieraj rozmowy na pierwszej nieprzeczytanej wiadomości</string>
+    <string name="setting_open_first_unread_desc">Gdy rozmowa ma nieprzeczytane wiadomości, zacznij od pierwszej zamiast najnowszej. Przejdź do nieprzeczytanych robi to w każdej chwili.</string>
     <string name="setting_show_timestamps">Pokaż znaczniki czasu</string>
     <string name="setting_timestamp_format">Format czasu (Java)</string>
     <string name="setting_hide_motd">Ukryj MOTD przy połączeniu</string>

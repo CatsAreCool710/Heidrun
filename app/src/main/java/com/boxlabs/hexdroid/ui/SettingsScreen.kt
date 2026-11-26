@@ -1312,6 +1312,14 @@ fun SettingsScreen(
             }
             item(key = "set_23") { SettingToggle(stringResource(R.string.setting_color_channel_events), s.colorChannelEvents) { onUpdate { copy(colorChannelEvents = !colorChannelEvents) } } }
             item(key = "set_24") { SettingToggle(stringResource(R.string.setting_show_topic_bar), s.showTopicBar) { onUpdate { copy(showTopicBar = !showTopicBar) } } }
+            item(key = "open_first_unread") {
+                Column(Modifier.fillMaxWidth()) {
+                    SettingToggle(stringResource(R.string.setting_open_first_unread), s.openAtFirstUnread) {
+                        onUpdate { copy(openAtFirstUnread = !openAtFirstUnread) }
+                    }
+                    Text(stringResource(R.string.setting_open_first_unread_desc), style = MaterialTheme.typography.bodySmall)
+                }
+            }
             item(key = "set_25") { SettingToggle(stringResource(R.string.setting_show_timestamps), s.showTimestamps) { onUpdate { copy(showTimestamps = !showTimestamps) } } }
             item(key = "set_26") {
                 OutlinedTextField(

@@ -99,6 +99,8 @@
     <string name="setting_ansi_colours">تفعيل ألوان ANSI</string>
     <string name="setting_art_detection">تصغير فنون ASCII/ANSI</string>
     <string name="setting_show_topic_bar">إظهار شريط الموضوع</string>
+    <string name="setting_open_first_unread">فتح المحادثات عند أول رسالة غير مقروءة</string>
+    <string name="setting_open_first_unread_desc">عندما تحتوي المحادثة على رسائل غير مقروءة، ابدأ من أولها بدلاً من أحدثها. يفعل «الانتقال إلى غير المقروء» الشيء نفسه في أي وقت.</string>
     <string name="setting_show_timestamps">إظهار الطوابع الزمنية</string>
     <string name="setting_timestamp_format">تنسيق الوقت (Java)</string>
     <string name="setting_hide_motd">إخفاء MOTD عند الاتصال</string>

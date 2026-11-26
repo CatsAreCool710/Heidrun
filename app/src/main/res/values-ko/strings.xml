@@ -99,6 +99,8 @@
     <string name="setting_ansi_colours">ANSI 색상 사용</string>
     <string name="setting_art_detection">ASCII/ANSI 아트 축소</string>
     <string name="setting_show_topic_bar">주제 표시줄 표시</string>
+    <string name="setting_open_first_unread">대화를 첫 번째 읽지 않은 메시지에서 열기</string>
+    <string name="setting_open_first_unread_desc">읽지 않은 메시지가 있으면 최신 메시지 대신 첫 번째부터 시작합니다. 읽지 않은 메시지로 이동으로 언제든 같은 동작을 합니다.</string>
     <string name="setting_show_timestamps">타임스탬프 표시</string>
     <string name="setting_timestamp_format">타임스탬프 형식 (Java)</string>
     <string name="setting_hide_motd">연결 시 MOTD 숨기기</string>

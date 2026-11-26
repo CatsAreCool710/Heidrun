@@ -99,6 +99,8 @@
     <string name="setting_ansi_colours">ANSI színek bekapcsolása</string>
     <string name="setting_art_detection">ASCII/ANSI grafika kicsinyítése</string>
     <string name="setting_show_topic_bar">Topiksáv megjelenítése</string>
+    <string name="setting_open_first_unread">Beszélgetések megnyitása az első olvasatlan üzenetnél</string>
+    <string name="setting_open_first_unread_desc">Ha a beszélgetésben olvasatlan üzenetek vannak, az elsőnél kezd a legújabb helyett. Az Ugrás az olvasatlanra bármikor ugyanezt teszi.</string>
     <string name="setting_show_timestamps">Időbélyegek megjelenítése</string>
     <string name="setting_timestamp_format">Időbélyeg formátum (Java)</string>
     <string name="setting_hide_motd">MOTD elrejtése kapcsolódáskor</string>

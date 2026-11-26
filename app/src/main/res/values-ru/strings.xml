@@ -99,6 +99,8 @@
     <string name="setting_ansi_colours">Включить цвета ANSI</string>
     <string name="setting_art_detection">Уменьшать ASCII/ANSI-арт</string>
     <string name="setting_show_topic_bar">Показать строку темы</string>
+    <string name="setting_open_first_unread">Открывать разговоры с первого непрочитанного сообщения</string>
+    <string name="setting_open_first_unread_desc">Если в разговоре есть непрочитанные, начинать с первого из них, а не с самого нового. «К непрочитанным» делает то же в любой момент.</string>
     <string name="setting_show_timestamps">Показывать метки времени</string>
     <string name="setting_timestamp_format">Формат времени (Java)</string>
     <string name="setting_hide_motd">Скрывать MOTD при подключении</string>

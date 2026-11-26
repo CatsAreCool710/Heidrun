@@ -359,6 +359,11 @@ class SettingsRepository(private val ctx: Context) {
                         o.optString("speechTime", com.boxlabs.hexdroid.SpeechTime.BEFORE.name)
                     )
                 }.getOrNull()?.takeIf { it != com.boxlabs.hexdroid.SpeechTime.OFF } ?: com.boxlabs.hexdroid.SpeechTime.BEFORE,
+                speechEngine = runCatching {
+                    com.boxlabs.hexdroid.SpeechEngine.valueOf(
+                        o.optString("speechEngine", com.boxlabs.hexdroid.SpeechEngine.SCREEN_READER.name)
+                    )
+                }.getOrDefault(com.boxlabs.hexdroid.SpeechEngine.SCREEN_READER),
                 speechTemplate = o.optString("speechTemplate", ""),
                 speechStripBrackets = o.optBoolean("speechStripBrackets", true),
                 defaultShowNickList = o.optBoolean("defaultShowNickList", true),
@@ -507,6 +512,7 @@ class SettingsRepository(private val ctx: Context) {
         o.put("readOwnMessagesAloud", s.readOwnMessagesAloud)
         o.put("speechOrder", s.speechOrder.name)
         o.put("speechTime", s.speechTime.name)
+        o.put("speechEngine", s.speechEngine.name)
         o.put("speechTemplate", s.speechTemplate)
         o.put("speechStripBrackets", s.speechStripBrackets)
         o.put("defaultShowNickList", s.defaultShowNickList)

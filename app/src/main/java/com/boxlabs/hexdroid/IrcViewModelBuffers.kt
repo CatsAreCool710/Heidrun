@@ -1427,6 +1427,10 @@ private fun IrcViewModel.firstConnAlert(key: String): Boolean {
 @Suppress("DEPRECATION") // TYPE_ANNOUNCEMENT and obtain(): deprecated, still read by TalkBack.
 private fun IrcViewModel.announceForScreenReader(text: String) {
     if (text.isBlank()) return
+    if (_state.value.settings.speechEngine == SpeechEngine.TEXT_TO_SPEECH) {
+        ttsSpeaker.speak(text)
+        return
+    }
     val manager = appContext.getSystemService(Context.ACCESSIBILITY_SERVICE) as? AccessibilityManager ?: return
     if (!manager.isEnabled) return
     val event = AccessibilityEvent.obtain(AccessibilityEvent.TYPE_ANNOUNCEMENT)

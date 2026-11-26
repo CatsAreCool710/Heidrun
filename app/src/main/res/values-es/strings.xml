@@ -97,6 +97,10 @@
     <string name="section_accessibility">Accesibilidad</string>
     <string name="settings_cat_accessibility_desc">Voz del lector de pantalla para mensajes nuevos</string>
     <string name="setting_read_own_messages_aloud">Leer también tus propios mensajes y acciones</string>
+    <string name="setting_speech_engine">Hablar con</string>
+    <string name="speech_engine_screen_reader">Lector de pantalla</string>
+    <string name="speech_engine_tts">Texto a voz</string>
+    <string name="setting_speech_engine_desc">Lector de pantalla habla con la voz de tu lector de pantalla. Texto a voz usa el motor de voz de Android con el volumen de accesibilidad y funciona aunque un lector de pantalla deje de leer los anuncios.</string>
     <string name="setting_speech_order">Orden de lectura</string>
     <string name="speech_order_nick_first">Nick, luego mensaje</string>
     <string name="speech_order_message_first">Mensaje, luego nick</string>

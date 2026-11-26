@@ -97,6 +97,10 @@
     <string name="section_accessibility">Toegankelijkheid</string>
     <string name="settings_cat_accessibility_desc">Spraak van de schermlezer voor nieuwe berichten</string>
     <string name="setting_read_own_messages_aloud">Ook je eigen berichten en acties voorlezen</string>
+    <string name="setting_speech_engine">Uitspreken met</string>
+    <string name="speech_engine_screen_reader">Schermlezer</string>
+    <string name="speech_engine_tts">Tekst-naar-spraak</string>
+    <string name="setting_speech_engine_desc">Schermlezer spreekt met de stem van je schermlezer. Tekst-naar-spraak gebruikt de spraakengine van Android op het toegankelijkheidsvolume en werkt ook als een schermlezer geen meldingen meer voorleest.</string>
     <string name="setting_speech_order">Voorleesvolgorde</string>
     <string name="speech_order_nick_first">Nick, dan bericht</string>
     <string name="speech_order_message_first">Bericht, dan nick</string>

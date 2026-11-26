@@ -559,6 +559,8 @@ class IrcViewModel(
      * a command such as /find found nothing.
      */
     @Volatile internal var lastUserCommandAtMs = 0L
+    /** Reads lines aloud when the user chose text-to-speech over the screen reader. */
+    internal val ttsSpeaker by lazy { TtsSpeaker(appContext) }
     /** The connection alert last read aloud, keyed "netId|text", and when: see firstConnAlert. */
     internal val lastSpokenConnAlert = java.util.concurrent.atomic.AtomicReference<Pair<String, Long>?>(null)
     /**
@@ -3739,6 +3741,7 @@ fun startAddNetwork() {
 
     override fun onCleared() {
         super.onCleared()
+        ttsSpeaker.shutdown()
         flushHeldOwnLines()
         val cm = appContext.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager
         networkCallback?.let { cb -> runCatching { cm?.unregisterNetworkCallback(cb) } }

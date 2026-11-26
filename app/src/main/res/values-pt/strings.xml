@@ -97,6 +97,10 @@
     <string name="section_accessibility">Acessibilidade</string>
     <string name="settings_cat_accessibility_desc">Voz do leitor de tela para novas mensagens</string>
     <string name="setting_read_own_messages_aloud">Ler também as suas mensagens e ações</string>
+    <string name="setting_speech_engine">Falar com</string>
+    <string name="speech_engine_screen_reader">Leitor de tela</string>
+    <string name="speech_engine_tts">Conversão de texto em voz</string>
+    <string name="setting_speech_engine_desc">Leitor de tela fala com a voz do seu leitor de tela. Conversão de texto em voz usa o mecanismo de voz do Android no volume de acessibilidade e funciona mesmo que um leitor de tela pare de ler os anúncios.</string>
     <string name="setting_speech_order">Ordem de leitura</string>
     <string name="speech_order_nick_first">Nick, depois mensagem</string>
     <string name="speech_order_message_first">Mensagem, depois nick</string>

@@ -97,6 +97,10 @@
     <string name="section_accessibility">Accessibility</string>
     <string name="settings_cat_accessibility_desc">Screen reader speech for new messages</string>
     <string name="setting_read_own_messages_aloud">Also read your own messages and actions</string>
+    <string name="setting_speech_engine">Speak with</string>
+    <string name="speech_engine_screen_reader">Screen reader</string>
+    <string name="speech_engine_tts">Text-to-speech</string>
+    <string name="setting_speech_engine_desc">Screen reader speaks in your screen reader\'s voice. Text-to-speech uses Android\'s speech engine at the accessibility volume, and works even if a screen reader stops reading announcements.</string>
     <string name="setting_speech_order">Read order</string>
     <string name="speech_order_nick_first">Nick, then message</string>
     <string name="speech_order_message_first">Message, then nick</string>

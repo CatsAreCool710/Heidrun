@@ -97,6 +97,10 @@
     <string name="section_accessibility">无障碍</string>
     <string name="settings_cat_accessibility_desc">使用屏幕阅读器朗读新消息</string>
     <string name="setting_read_own_messages_aloud">同时朗读你自己的消息和动作</string>
+    <string name="setting_speech_engine">朗读方式</string>
+    <string name="speech_engine_screen_reader">屏幕阅读器</string>
+    <string name="speech_engine_tts">文字转语音</string>
+    <string name="setting_speech_engine_desc">屏幕阅读器使用你的屏幕阅读器的声音朗读。文字转语音以无障碍音量使用 Android 的语音引擎，即使屏幕阅读器不再朗读通知也能工作。</string>
     <string name="setting_speech_order">朗读顺序</string>
     <string name="speech_order_nick_first">先昵称，后消息</string>
     <string name="speech_order_message_first">先消息，后昵称</string>

@@ -90,6 +90,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.paneTitle
+import com.boxlabs.hexdroid.SpeechEngine
 import kotlinx.coroutines.CancellationException
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.rememberUpdatedState
@@ -1719,6 +1720,19 @@ fun SettingsScreen(
                     }
                 }
                 item { SettingToggle(stringResource(R.string.setting_read_own_messages_aloud), s.readOwnMessagesAloud) { onUpdate { copy(readOwnMessagesAloud = !readOwnMessagesAloud) } } }
+                item {
+                    Column(Modifier.fillMaxWidth()) {
+                        ChoicePicker(
+                            label = stringResource(R.string.setting_speech_engine),
+                            choices = listOf(
+                                SpeechEngine.SCREEN_READER to stringResource(R.string.speech_engine_screen_reader),
+                                SpeechEngine.TEXT_TO_SPEECH to stringResource(R.string.speech_engine_tts),
+                            ),
+                            current = s.speechEngine,
+                        ) { v -> onUpdate { copy(speechEngine = v) } }
+                        Text(stringResource(R.string.setting_speech_engine_desc), style = MaterialTheme.typography.bodySmall)
+                    }
+                }
                 item {
                     ChoicePicker(
                         label = stringResource(R.string.setting_speech_order),

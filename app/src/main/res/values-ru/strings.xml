@@ -97,6 +97,10 @@
     <string name="section_accessibility">Специальные возможности</string>
     <string name="settings_cat_accessibility_desc">Озвучивание новых сообщений программой чтения с экрана</string>
     <string name="setting_read_own_messages_aloud">Также читать свои сообщения и действия</string>
+    <string name="setting_speech_engine">Озвучивать через</string>
+    <string name="speech_engine_screen_reader">Программа чтения с экрана</string>
+    <string name="speech_engine_tts">Синтез речи</string>
+    <string name="setting_speech_engine_desc">Программа чтения с экрана говорит её голосом. Синтез речи использует речевой движок Android с громкостью специальных возможностей и работает, даже если программа чтения перестанет читать объявления.</string>
     <string name="setting_speech_order">Порядок чтения</string>
     <string name="speech_order_nick_first">Ник, затем сообщение</string>
     <string name="speech_order_message_first">Сообщение, затем ник</string>

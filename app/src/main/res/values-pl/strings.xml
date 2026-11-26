@@ -97,6 +97,10 @@
     <string name="section_accessibility">Ułatwienia dostępu</string>
     <string name="settings_cat_accessibility_desc">Mowa czytnika ekranu dla nowych wiadomości</string>
     <string name="setting_read_own_messages_aloud">Odczytuj też własne wiadomości i akcje</string>
+    <string name="setting_speech_engine">Czytaj za pomocą</string>
+    <string name="speech_engine_screen_reader">Czytnik ekranu</string>
+    <string name="speech_engine_tts">Zamiana tekstu na mowę</string>
+    <string name="setting_speech_engine_desc">Czytnik ekranu mówi głosem Twojego czytnika ekranu. Zamiana tekstu na mowę używa silnika mowy Androida z głośnością ułatwień dostępu i działa, nawet jeśli czytnik ekranu przestanie odczytywać komunikaty.</string>
     <string name="setting_speech_order">Kolejność odczytu</string>
     <string name="speech_order_nick_first">Nick, potem wiadomość</string>
     <string name="speech_order_message_first">Wiadomość, potem nick</string>

@@ -97,6 +97,10 @@
     <string name="section_accessibility">Спеціальні можливості</string>
     <string name="settings_cat_accessibility_desc">Озвучення нових повідомлень програмою зчитування з екрана</string>
     <string name="setting_read_own_messages_aloud">Також читати власні повідомлення та дії</string>
+    <string name="setting_speech_engine">Озвучувати через</string>
+    <string name="speech_engine_screen_reader">Програма зчитування з екрана</string>
+    <string name="speech_engine_tts">Синтез мовлення</string>
+    <string name="setting_speech_engine_desc">Програма зчитування говорить своїм голосом. Синтез мовлення використовує мовний рушій Android з гучністю спеціальних можливостей і працює, навіть якщо програма зчитування перестане читати оголошення.</string>
     <string name="setting_speech_order">Порядок читання</string>
     <string name="speech_order_nick_first">Нік, потім повідомлення</string>
     <string name="speech_order_message_first">Повідомлення, потім нік</string>

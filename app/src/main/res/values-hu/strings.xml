@@ -97,6 +97,10 @@
     <string name="section_accessibility">Akadálymentesítés</string>
     <string name="settings_cat_accessibility_desc">Képernyőolvasó beszéd az új üzenetekhez</string>
     <string name="setting_read_own_messages_aloud">Saját üzenetek és műveletek felolvasása is</string>
+    <string name="setting_speech_engine">Felolvasás ezzel</string>
+    <string name="speech_engine_screen_reader">Képernyőolvasó</string>
+    <string name="speech_engine_tts">Szövegfelolvasó</string>
+    <string name="setting_speech_engine_desc">A Képernyőolvasó a képernyőolvasód hangján szól. A Szövegfelolvasó az Android beszédmotorját használja a kisegítő hangerőn, és akkor is működik, ha egy képernyőolvasó nem olvassa fel a bejelentéseket.</string>
     <string name="setting_speech_order">Felolvasási sorrend</string>
     <string name="speech_order_nick_first">Név, majd üzenet</string>
     <string name="speech_order_message_first">Üzenet, majd név</string>

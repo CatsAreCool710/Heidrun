@@ -41,6 +41,7 @@ Heydrun can have your screen reader speak new messages as they arrive, so you do
 - **Read order**: "Nick, then message" or "Message, then nick".
 - **Read the time**: before or after the message. The time is only read when Settings shows timestamps, under Chat & Messages.
 - **Strip brackets**: leaves out the brackets around the time and nick, in case your screen reader speaks punctuation.
+- **Speak with**: Screen reader uses your screen reader's voice. Text-to-speech uses Android's speech engine at the accessibility volume. Android 16 deprecated the way apps ask a screen reader to speak, so if your screen reader ever stops reading new messages, choose Text-to-speech.
 - **Custom format (advanced)**: your own wording, using `{time}`, `{nick}` and `{message}`. For example, `{nick} says {message}`. Leave it empty to use the choices above.
 
 Connection alerts, such as a lost or restored connection, are spoken once, not repeated. They're spoken even with these settings off, and so are the results of a command you type, such as `/find` finding nothing.

@@ -183,6 +183,13 @@ enum class SpeechOrder { NICK_FIRST, MESSAGE_FIRST }
 enum class SpeechTime { OFF, BEFORE, AFTER }
 
 /**
+ * What reads lines aloud: the screen reader, through accessibility announcements, or Android's
+ * text-to-speech engine. Announcements are deprecated from Android 16 and a screen reader may
+ * one day ignore them; text-to-speech doesn't depend on them.
+ */
+enum class SpeechEngine { SCREEN_READER, TEXT_TO_SPEECH }
+
+/**
  * Accent colour for the Light, Dark and System themes. [DYNAMIC] follows the wallpaper on
  * Android 12 and later; [CUSTOM] uses [UiSettings.themeColorCustomInt]. Matrix and Terminal keep
  * their own palettes.
@@ -264,6 +271,7 @@ data class UiSettings(
     val speechOrder: SpeechOrder = SpeechOrder.NICK_FIRST,
     /** Read only while [showTimestamps] is on, in [timestampFormat], the format the chat shows. */
     val speechTime: SpeechTime = SpeechTime.BEFORE,
+    val speechEngine: SpeechEngine = SpeechEngine.SCREEN_READER,
     /** When not blank, lays out messages read aloud with {time}, {nick} and {message}. */
     val speechTemplate: String = "",
     /** Leave the chat's brackets out of lines read aloud; when off, the screen reader's punctuation level decides. */

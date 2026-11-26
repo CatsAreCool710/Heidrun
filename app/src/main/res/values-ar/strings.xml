@@ -97,6 +97,10 @@
     <string name="section_accessibility">إمكانية الوصول</string>
     <string name="settings_cat_accessibility_desc">نطق قارئ الشاشة للرسائل الجديدة</string>
     <string name="setting_read_own_messages_aloud">قراءة رسائلك وأفعالك أيضًا</string>
+    <string name="setting_speech_engine">النطق باستخدام</string>
+    <string name="speech_engine_screen_reader">قارئ الشاشة</string>
+    <string name="speech_engine_tts">تحويل النص إلى كلام</string>
+    <string name="setting_speech_engine_desc">يتحدث قارئ الشاشة بصوت قارئ الشاشة لديك. يستخدم تحويل النص إلى كلام محرك الكلام في Android بمستوى صوت إمكانية الوصول، ويعمل حتى إذا توقف قارئ الشاشة عن قراءة الإعلانات.</string>
     <string name="setting_speech_order">ترتيب القراءة</string>
     <string name="speech_order_nick_first">الاسم ثم الرسالة</string>
     <string name="speech_order_message_first">الرسالة ثم الاسم</string>

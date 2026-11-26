@@ -97,6 +97,10 @@
     <string name="section_accessibility">Barrierefreiheit</string>
     <string name="settings_cat_accessibility_desc">Screenreader-Sprachausgabe für neue Nachrichten</string>
     <string name="setting_read_own_messages_aloud">Auch eigene Nachrichten und Aktionen vorlesen</string>
+    <string name="setting_speech_engine">Sprechen mit</string>
+    <string name="speech_engine_screen_reader">Screenreader</string>
+    <string name="speech_engine_tts">Text-in-Sprache</string>
+    <string name="setting_speech_engine_desc">Screenreader spricht mit der Stimme deines Screenreaders. Text-in-Sprache nutzt die Sprachausgabe von Android mit der Bedienungshilfen-Lautstärke und funktioniert auch, wenn ein Screenreader keine Ansagen mehr liest.</string>
     <string name="setting_speech_order">Lesereihenfolge</string>
     <string name="speech_order_nick_first">Nick, dann Nachricht</string>
     <string name="speech_order_message_first">Nachricht, dann Nick</string>

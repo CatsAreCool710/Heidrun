@@ -97,6 +97,10 @@
     <string name="section_accessibility">접근성</string>
     <string name="settings_cat_accessibility_desc">새 메시지를 스크린 리더로 읽기</string>
     <string name="setting_read_own_messages_aloud">내 메시지와 동작도 읽어 주기</string>
+    <string name="setting_speech_engine">읽기 방식</string>
+    <string name="speech_engine_screen_reader">스크린 리더</string>
+    <string name="speech_engine_tts">텍스트 음성 변환</string>
+    <string name="setting_speech_engine_desc">스크린 리더는 스크린 리더의 음성으로 읽습니다. 텍스트 음성 변환은 접근성 볼륨으로 Android 음성 엔진을 사용하며, 스크린 리더가 안내를 읽지 않게 되어도 작동합니다.</string>
     <string name="setting_speech_order">읽는 순서</string>
     <string name="speech_order_nick_first">닉네임, 그다음 메시지</string>
     <string name="speech_order_message_first">메시지, 그다음 닉네임</string>

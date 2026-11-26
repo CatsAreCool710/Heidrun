@@ -97,6 +97,10 @@
     <string name="section_accessibility">Accessibilità</string>
     <string name="settings_cat_accessibility_desc">Sintesi vocale dello screen reader per i nuovi messaggi</string>
     <string name="setting_read_own_messages_aloud">Leggi anche i tuoi messaggi e azioni</string>
+    <string name="setting_speech_engine">Leggi con</string>
+    <string name="speech_engine_screen_reader">Screen reader</string>
+    <string name="speech_engine_tts">Sintesi vocale</string>
+    <string name="setting_speech_engine_desc">Screen reader parla con la voce del tuo screen reader. Sintesi vocale usa il motore vocale di Android al volume di accessibilità e funziona anche se uno screen reader smette di leggere gli annunci.</string>
     <string name="setting_speech_order">Ordine di lettura</string>
     <string name="speech_order_nick_first">Nick, poi messaggio</string>
     <string name="speech_order_message_first">Messaggio, poi nick</string>

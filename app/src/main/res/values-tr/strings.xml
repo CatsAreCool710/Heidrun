@@ -97,6 +97,10 @@
     <string name="section_accessibility">Erişilebilirlik</string>
     <string name="settings_cat_accessibility_desc">Yeni mesajlar için ekran okuyucu konuşması</string>
     <string name="setting_read_own_messages_aloud">Kendi mesajlarını ve eylemlerini de oku</string>
+    <string name="setting_speech_engine">Seslendirme</string>
+    <string name="speech_engine_screen_reader">Ekran okuyucu</string>
+    <string name="speech_engine_tts">Metin okuma</string>
+    <string name="setting_speech_engine_desc">Ekran okuyucu, ekran okuyucunuzun sesiyle konuşur. Metin okuma, Android\'in konuşma motorunu erişilebilirlik ses düzeyinde kullanır ve bir ekran okuyucu duyuruları okumayı bıraksa bile çalışır.</string>
     <string name="setting_speech_order">Okuma sırası</string>
     <string name="speech_order_nick_first">Takma ad, sonra mesaj</string>
     <string name="speech_order_message_first">Mesaj, sonra takma ad</string>

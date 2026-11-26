@@ -754,6 +754,8 @@
     <string name="about_title">Про програму</string>
     <string name="about_made_by">Автор: %1$s</string>
     <string name="about_based_on">Створено на основі %1$s від %2$s</string>
+    <string name="about_tested_by">Тестувала %1$s</string>
+    <string name="about_bloom_said">Розквітає блакитна троянда, повз пурхає фіолетовий метелик</string>
     <string name="about_credits_development">Розробка</string>
     <string name="about_credits_translations">Переклади</string>
     <string name="about_credits_thanks">Особлива подяка</string>

@@ -754,6 +754,8 @@
     <string name="about_title">Névjegy</string>
     <string name="about_made_by">Készítette: %1$s</string>
     <string name="about_based_on">Alapja: %1$s, készítette: %2$s</string>
+    <string name="about_tested_by">Tesztelte: %1$s</string>
+    <string name="about_bloom_said">Kék rózsa nyílik, miközben lila pillangó libben el</string>
     <string name="about_credits_development">Fejlesztés</string>
     <string name="about_credits_translations">Fordítások</string>
     <string name="about_credits_thanks">Külön köszönet</string>

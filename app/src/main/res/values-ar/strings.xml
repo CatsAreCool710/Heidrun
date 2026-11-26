@@ -754,6 +754,8 @@
     <string name="about_title">حول</string>
     <string name="about_made_by">من إعداد %1$s</string>
     <string name="about_based_on">مبني على %1$s من %2$s</string>
+    <string name="about_tested_by">اختبرته %1$s</string>
+    <string name="about_bloom_said">تتفتح وردة زرقاء بينما ترفرف فراشة بنفسجية</string>
     <string name="about_credits_development">التطوير</string>
     <string name="about_credits_translations">الترجمات</string>
     <string name="about_credits_thanks">شكر خاص</string>

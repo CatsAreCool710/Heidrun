@@ -55,6 +55,7 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -130,7 +131,10 @@ fun AboutScreen(
     val website = "https://dev.terrible.fail/heydrun"
     val sourceUrl = "https://github.com/CatsAreCool710/Heydrun"
     val scroll = rememberScrollState()
+    // The Cait Cait's easter egg: each tap of her name starts the bloom again.
+    var bloom by remember { mutableStateOf(0) }
 
+    Box(Modifier.fillMaxSize()) {
     Scaffold(
         topBar = {
             TopAppBar(
@@ -155,8 +159,12 @@ fun AboutScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            AboutContent(ctx, website, sourceUrl, onDebugInfo = onBuildDebugInfo?.let { { showDebugInfo = true } })
+            AboutContent(ctx, website, sourceUrl, onDebugInfo = onBuildDebugInfo?.let { { showDebugInfo = true } }, onBloom = { bloom++ })
         }
+    }
+    if (bloom > 0) {
+        key(bloom) { BloomEasterEgg(trigger = bloom, onDone = { bloom = 0 }) }
+    }
     }
     if (showDebugInfo && onBuildDebugInfo != null) {
         DebugInfoDialog(build = onBuildDebugInfo, onDismiss = { showDebugInfo = false })
@@ -201,7 +209,10 @@ private fun AboutHeader(accent: Color) {
 
 /** Who makes Heydrun, and the app it's based on, each a link. */
 @Composable
-private fun MadeBy(ctx: Context, accent: Color) {
+private fun MadeBy(ctx: Context, accent: Color, onBloom: () -> Unit = {}) {
+    // Five quick taps on The Cait Cait's name, each within a second and a half of the last.
+    var taps by remember { mutableStateOf(0) }
+    var lastTapMs by remember { mutableStateOf(0L) }
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(6.dp),
@@ -220,11 +231,27 @@ private fun MadeBy(ctx: Context, accent: Color) {
             color = accent.copy(alpha = 0.85f),
             modifier = Modifier.minimumInteractiveComponentSize().focusHighlight().clickable(role = Role.Button) { openUrl(ctx, HEXDROID_URL) }
         )
+        // For The Cait Cait, in her purple. Tapping her name five times makes a blue rose bloom.
+        Text(
+            stringResource(R.string.about_tested_by, "The Cait Cait"),
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.Medium,
+            color = Color(0xFFC4B5FD),
+            modifier = Modifier
+                .minimumInteractiveComponentSize()
+                .focusHighlight()
+                .clickable {
+                    val now = System.currentTimeMillis()
+                    taps = if (now - lastTapMs < 1_500) taps + 1 else 1
+                    lastTapMs = now
+                    if (taps >= 5) { taps = 0; onBloom() }
+                }
+        )
     }
 }
 
 @Composable
-private fun AboutContent(ctx: Context, website: String, sourceUrl: String, onDebugInfo: (() -> Unit)? = null) {
+private fun AboutContent(ctx: Context, website: String, sourceUrl: String, onDebugInfo: (() -> Unit)? = null, onBloom: () -> Unit = {}) {
     // Heydrun's amber, used only for links and the version line
     val accent = Color(0xFFFFC93C)
 
@@ -334,7 +361,7 @@ private fun AboutContent(ctx: Context, website: String, sourceUrl: String, onDeb
     }
     Spacer(Modifier.height(4.dp))
 
-    MadeBy(ctx, accent)
+    MadeBy(ctx, accent, onBloom)
 }
 
 /** ACTION_VIEW in a new task, swallowing the "no activity found" case. */

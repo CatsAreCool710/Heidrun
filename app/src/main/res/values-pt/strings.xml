@@ -754,6 +754,8 @@
     <string name="about_title">Sobre</string>
     <string name="about_made_by">Feito por %1$s</string>
     <string name="about_based_on">Baseado no %1$s, de %2$s</string>
+    <string name="about_tested_by">Testado por %1$s</string>
+    <string name="about_bloom_said">Uma rosa azul floresce enquanto uma borboleta roxa passa voando</string>
     <string name="about_credits_development">Desenvolvimento</string>
     <string name="about_credits_translations">Traduções</string>
     <string name="about_credits_thanks">Agradecimentos especiais</string>

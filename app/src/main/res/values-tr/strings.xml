@@ -754,6 +754,8 @@
     <string name="about_title">Hakkında</string>
     <string name="about_made_by">Geliştiren: %1$s</string>
     <string name="about_based_on">%2$s tarafından geliştirilen %1$s tabanlıdır</string>
+    <string name="about_tested_by">Test eden: %1$s</string>
+    <string name="about_bloom_said">Mor bir kelebek uçarken mavi bir gül açıyor</string>
     <string name="about_credits_development">Geliştirme</string>
     <string name="about_credits_translations">Çeviriler</string>
     <string name="about_credits_thanks">Özel teşekkürler</string>

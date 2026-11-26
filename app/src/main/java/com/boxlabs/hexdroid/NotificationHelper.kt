@@ -258,6 +258,20 @@ class NotificationHelper(private val ctx: Context) {
     }
 
     /**
+     * Removes [networkName]'s channels, after the network is renamed: they're named after it, and
+     * its next notification makes them again under the new name.
+     */
+    fun deleteNetworkChannels(networkName: String) {
+        if (Build.VERSION.SDK_INT < 26) return
+        val nm = ctx.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager ?: return
+        runCatching {
+            nm.deleteNotificationChannel(networkHighlightChannelId(networkName, sound = true))
+            nm.deleteNotificationChannel(networkHighlightChannelId(networkName, sound = false))
+            nm.deleteNotificationChannel(networkPmChannelId(networkName))
+        }
+    }
+
+    /**
      * Create the app's channels, once per process. Every notification path calls this, and each
      * creation is a call into the system; on some ROMs (HyperOS) those are slow enough that
      * repeating them on every status update starves the main thread.

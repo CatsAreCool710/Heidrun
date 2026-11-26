@@ -1665,6 +1665,13 @@ fun startAddNetwork() {
 
             repo.upsertNetwork(updated)
             repo.setLastNetworkId(updated.id)
+            // Logs and notification channels are kept by network name; follow a rename.
+            val renamedFrom = stored?.name?.takeIf { it != updated.name }
+            if (renamedFrom != null) {
+                val folder = _state.value.settings.logFolderUri
+                withContext(Dispatchers.IO) { runCatching { logs.renameNetwork(renamedFrom, updated.name, folder) } }
+                runCatching { notifier.deleteNetworkChannels(renamedFrom) }
+            }
             // Editing the profile gives the user a chance to fix bad credentials, so
             // clear the auth-failure block. Even if they didn't actually touch the
             // password fields, the next manual reconnect deserves the same one-shot

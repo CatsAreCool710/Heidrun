@@ -254,6 +254,40 @@ class LogWriter(private val ctx: Context) {
         }
     }
 
+    /**
+     * Moves [oldName]'s logs to where [newName]'s are kept, in app storage and in the chosen
+     * folder, so renaming a network keeps its history and its log search. Logs are kept by
+     * network name, so without this a rename would start an empty folder. Where both already
+     * exist, files [newName] lacks are moved and the rest are left as they are.
+     */
+    fun renameNetwork(oldName: String, newName: String, logFolderUri: String?) {
+        val from = safeNetworkDirName(oldName)
+        val to = safeNetworkDirName(newName)
+        if (from.equals(to, ignoreCase = true)) return
+        closeAll()
+        runCatching {
+            val src = File(internalRoot(), from)
+            val dst = File(internalRoot(), to)
+            if (src.isDirectory) {
+                if (!dst.exists()) src.renameTo(dst)
+                else {
+                    src.listFiles()?.forEach { f -> val t = File(dst, f.name); if (!t.exists()) f.renameTo(t) }
+                    if (src.listFiles().isNullOrEmpty()) src.delete()
+                }
+            }
+        }
+        if (!logFolderUri.isNullOrBlank()) runCatching {
+            val treeUri = Uri.parse(logFolderUri)
+            if (isTreeUriUnreadable(treeUri)) return@runCatching
+            val resolver = ctx.contentResolver
+            val rootDocId = DocumentsContract.getTreeDocumentId(treeUri)
+            val old = findChild(resolver, treeUri, rootDocId, from) ?: return@runCatching
+            if (findChild(resolver, treeUri, rootDocId, to) == null) {
+                DocumentsContract.renameDocument(resolver, DocumentsContract.buildDocumentUriUsingTree(treeUri, old.first), to)
+            }
+        }
+    }
+
     /** The folder name a network's logs are kept under. */
     fun networkDirName(networkName: String): String = safeNetworkDirName(networkName)
 

@@ -18,7 +18,8 @@
     <string name="perm_notif_desc">Damit du von Erwähnungen, privaten Nachrichten und Verbindungsabbrüchen erfährst, während Heydrun im Hintergrund läuft.</string>
     <string name="perm_battery_title">Verbunden bleiben</string>
     <string name="perm_battery_desc">Android kann Heydrun im Hintergrund schließen, um Akku zu sparen. Damit du bei ausgeschaltetem Bildschirm verbunden bleibst, stelle die Akkunutzung von Heydrun auf Nicht eingeschränkt.</string>
-    <string name="battery_phone_tips">Tipps für dein Telefon (dontkillmyapp.com)</string>
+    <string name="battery_phone_tips">Tipps für dein Telefon</string>
+    <string name="battery_maker_note">Auch bei nicht eingeschränkter Akkunutzung fügen manche Hersteller eigene Energiesparfunktionen hinzu, die Heydrun trotzdem beenden oder seine Verbindung trennen können. dontkillmyapp.com erklärt, was du auf deinem Telefon ändern musst.</string>
     <string name="perm_allow">Erlauben</string>
     <string name="perm_open_settings">Einstellungen öffnen</string>
     <string name="perm_allowed">Erlaubt</string>

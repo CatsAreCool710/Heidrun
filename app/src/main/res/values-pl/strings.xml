@@ -18,7 +18,8 @@
     <string name="perm_notif_desc">Aby informować o wzmiankach, prywatnych wiadomościach i utraconych połączeniach, gdy Heydrun działa w tle.</string>
     <string name="perm_battery_title">Pozostań połączony</string>
     <string name="perm_battery_desc">Android może zamykać Heydrun w tle, aby oszczędzać baterię. Aby pozostać połączonym przy wyłączonym ekranie, ustaw zużycie baterii przez Heydrun na Bez ograniczeń.</string>
-    <string name="battery_phone_tips">Wskazówki dla Twojego telefonu (dontkillmyapp.com)</string>
+    <string name="battery_phone_tips">Wskazówki dla Twojego telefonu</string>
+    <string name="battery_maker_note">Nawet przy nieograniczonym zużyciu baterii niektórzy producenci dodają własne oszczędzanie energii, które może zamknąć Heydrun lub przerwać połączenie. dontkillmyapp.com wyjaśnia, co zmienić w Twoim telefonie.</string>
     <string name="perm_allow">Zezwól</string>
     <string name="perm_open_settings">Otwórz ustawienia</string>
     <string name="perm_allowed">Dozwolone</string>

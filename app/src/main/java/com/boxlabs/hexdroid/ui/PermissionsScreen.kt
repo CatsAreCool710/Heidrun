@@ -156,7 +156,14 @@ fun PermissionsScreen(onContinue: () -> Unit) {
                 allowed = batteryAllowed,
                 buttonLabel = stringResource(R.string.perm_allow),
             ) { requestUnrestrictedBattery(ctx) }
-            // Some makers add their own battery limits on top of Android's.
+            // Some makers add their own battery limits on top of Android's, so say so before
+            // offering the tips, as Tasker does.
+            Spacer(Modifier.height(8.dp))
+            Text(
+                stringResource(R.string.battery_maker_note),
+                style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier.fillMaxWidth(),
+            )
             TextButton(
                 onClick = {
                     ctx.startActivityOrToast(

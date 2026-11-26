@@ -18,7 +18,8 @@
     <string name="perm_notif_desc">Pour vous prévenir des mentions, des messages privés et des connexions perdues quand Heydrun est en arrière-plan.</string>
     <string name="perm_battery_title">Rester connecté</string>
     <string name="perm_battery_desc">Android peut fermer Heydrun en arrière-plan pour économiser la batterie. Pour rester connecté écran éteint, réglez l\'utilisation de la batterie de Heydrun sur Non restreinte.</string>
-    <string name="battery_phone_tips">Conseils pour votre téléphone (dontkillmyapp.com)</string>
+    <string name="battery_phone_tips">Conseils pour votre téléphone</string>
+    <string name="battery_maker_note">Même avec une utilisation de la batterie non restreinte, certains fabricants ajoutent leurs propres économies d\'énergie qui peuvent encore fermer Heydrun ou couper sa connexion. dontkillmyapp.com explique quoi changer sur votre téléphone.</string>
     <string name="perm_allow">Autoriser</string>
     <string name="perm_open_settings">Ouvrir les paramètres</string>
     <string name="perm_allowed">Autorisé</string>

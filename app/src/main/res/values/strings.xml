@@ -18,7 +18,8 @@
     <string name="perm_notif_desc">To tell you about mentions, private messages and lost connections while Heydrun is in the background.</string>
     <string name="perm_battery_title">Stay connected</string>
     <string name="perm_battery_desc">Android may close Heydrun in the background to save battery. To stay connected with the screen off, set Heydrun\'s battery use to Unrestricted.</string>
-    <string name="battery_phone_tips">Tips for your phone (dontkillmyapp.com)</string>
+    <string name="battery_phone_tips">Tips for your phone</string>
+    <string name="battery_maker_note">Even with unrestricted battery use, some phone makers add their own power saving that can still close Heydrun or cut its connection. dontkillmyapp.com explains what to change on your phone.</string>
     <string name="perm_allow">Allow</string>
     <string name="perm_open_settings">Open settings</string>
     <string name="perm_allowed">Allowed</string>

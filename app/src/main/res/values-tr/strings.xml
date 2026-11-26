@@ -18,7 +18,8 @@
     <string name="perm_notif_desc">Heydrun arka plandayken bahsedilmeler, özel mesajlar ve kopan bağlantılar hakkında sizi bilgilendirmek için.</string>
     <string name="perm_battery_title">Bağlı kalın</string>
     <string name="perm_battery_desc">Android pil tasarrufu için Heydrun\'ı arka planda kapatabilir. Ekran kapalıyken bağlı kalmak için Heydrun\'ın pil kullanımını Kısıtlanmamış olarak ayarlayın.</string>
-    <string name="battery_phone_tips">Telefonunuz için ipuçları (dontkillmyapp.com)</string>
+    <string name="battery_phone_tips">Telefonunuz için ipuçları</string>
+    <string name="battery_maker_note">Pil kullanımı kısıtlanmamış olsa bile bazı telefon üreticileri, Heydrun\'ı yine de kapatabilen veya bağlantısını kesebilen kendi güç tasarrufu özelliklerini ekler. dontkillmyapp.com telefonunuzda neyi değiştirmeniz gerektiğini açıklar.</string>
     <string name="perm_allow">İzin ver</string>
     <string name="perm_open_settings">Ayarları aç</string>
     <string name="perm_allowed">İzin verildi</string>

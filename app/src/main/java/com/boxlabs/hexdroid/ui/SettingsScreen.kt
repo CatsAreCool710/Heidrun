@@ -546,7 +546,6 @@ fun SettingsScreen(
     val ctx = LocalContext.current
 
     var showBatteryHelpDialog by remember { mutableStateOf(false) }
-    val isOnePlus = remember { Build.MANUFACTURER.equals("OnePlus", ignoreCase = true) }
 
     // Backup / restore state
     var showExportDialog by remember { mutableStateOf(false) }
@@ -2285,12 +2284,9 @@ fun SettingsScreen(
                     Text(
                         stringResource(R.string.setting_battery_tip)
                     )
-                    if (isOnePlus) {
-                        Spacer(Modifier.height(8.dp))
-                        Text(
-                            stringResource(R.string.setting_battery_oneplus)
-                        )
-                    }
+                    // Before the buttons: unrestricted battery use isn't always enough.
+                    Spacer(Modifier.height(8.dp))
+                    Text(stringResource(R.string.battery_maker_note))
                 }
             },
             confirmButton = {

@@ -18,7 +18,8 @@
     <string name="perm_notif_desc">Per avvisarti di menzioni, messaggi privati e connessioni perse mentre Heydrun è in background.</string>
     <string name="perm_battery_title">Restare connessi</string>
     <string name="perm_battery_desc">Android può chiudere Heydrun in background per risparmiare batteria. Per restare connessi a schermo spento, imposta l\'uso della batteria di Heydrun su Senza restrizioni.</string>
-    <string name="battery_phone_tips">Consigli per il tuo telefono (dontkillmyapp.com)</string>
+    <string name="battery_phone_tips">Consigli per il tuo telefono</string>
+    <string name="battery_maker_note">Anche con l\'uso della batteria senza restrizioni, alcuni produttori aggiungono un proprio risparmio energetico che può comunque chiudere Heydrun o interromperne la connessione. dontkillmyapp.com spiega cosa cambiare sul tuo telefono.</string>
     <string name="perm_allow">Consenti</string>
     <string name="perm_open_settings">Apri impostazioni</string>
     <string name="perm_allowed">Consentito</string>

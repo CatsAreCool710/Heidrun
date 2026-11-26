@@ -18,7 +18,8 @@
     <string name="perm_notif_desc">لإعلامك بالإشارات والرسائل الخاصة وانقطاع الاتصال أثناء عمل Heydrun في الخلفية.</string>
     <string name="perm_battery_title">البقاء متصلاً</string>
     <string name="perm_battery_desc">قد يغلق Android تطبيق Heydrun في الخلفية لتوفير البطارية. للبقاء متصلاً والشاشة مطفأة، اضبط استخدام البطارية لـ Heydrun على غير مقيد.</string>
-    <string name="battery_phone_tips">نصائح لهاتفك (dontkillmyapp.com)</string>
+    <string name="battery_phone_tips">نصائح لهاتفك</string>
+    <string name="battery_maker_note">حتى مع استخدام البطارية غير المقيد، تضيف بعض الشركات المصنعة للهواتف ميزات توفير طاقة خاصة بها قد تُغلق Heydrun أو تقطع اتصاله. يشرح موقع dontkillmyapp.com ما يجب تغييره في هاتفك.</string>
     <string name="perm_allow">سماح</string>
     <string name="perm_open_settings">فتح الإعدادات</string>
     <string name="perm_allowed">مسموح</string>

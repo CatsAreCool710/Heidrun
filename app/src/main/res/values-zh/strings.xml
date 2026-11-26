@@ -18,7 +18,8 @@
     <string name="perm_notif_desc">在 Heydrun 处于后台时通知你提及、私信和连接中断。</string>
     <string name="perm_battery_title">保持连接</string>
     <string name="perm_battery_desc">Android 可能会为节省电量而关闭后台的 Heydrun。若要在屏幕关闭时保持连接，请将 Heydrun 的电池使用设为“不受限制”。</string>
-    <string name="battery_phone_tips">适用于你手机的提示 (dontkillmyapp.com)</string>
+    <string name="battery_phone_tips">适用于你手机的提示</string>
+    <string name="battery_maker_note">即使电池使用设为不受限制，部分手机厂商也会加入自己的省电机制，仍可能关闭 Heydrun 或断开其连接。dontkillmyapp.com 会说明你的手机需要更改哪些设置。</string>
     <string name="perm_allow">允许</string>
     <string name="perm_open_settings">打开设置</string>
     <string name="perm_allowed">已允许</string>

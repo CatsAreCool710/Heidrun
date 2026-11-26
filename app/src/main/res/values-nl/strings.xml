@@ -18,7 +18,8 @@
     <string name="perm_notif_desc">Om je te laten weten over vermeldingen, privéberichten en verbroken verbindingen terwijl Heydrun op de achtergrond draait.</string>
     <string name="perm_battery_title">Verbonden blijven</string>
     <string name="perm_battery_desc">Android kan Heydrun op de achtergrond sluiten om batterij te sparen. Zet het batterijgebruik van Heydrun op Onbeperkt om verbonden te blijven met het scherm uit.</string>
-    <string name="battery_phone_tips">Tips voor je telefoon (dontkillmyapp.com)</string>
+    <string name="battery_phone_tips">Tips voor je telefoon</string>
+    <string name="battery_maker_note">Ook met onbeperkt batterijgebruik voegen sommige fabrikanten hun eigen energiebesparing toe die Heydrun alsnog kan sluiten of de verbinding kan verbreken. dontkillmyapp.com legt uit wat je op je telefoon moet wijzigen.</string>
     <string name="perm_allow">Toestaan</string>
     <string name="perm_open_settings">Instellingen openen</string>
     <string name="perm_allowed">Toegestaan</string>

@@ -18,7 +18,8 @@
     <string name="perm_notif_desc">Hogy értesítsen az említésekről, privát üzenetekről és megszakadt kapcsolatokról, amíg a Heydrun a háttérben fut.</string>
     <string name="perm_battery_title">Kapcsolatban maradni</string>
     <string name="perm_battery_desc">Az Android az akkumulátor kímélése érdekében bezárhatja a háttérben a Heydrunt. Hogy kikapcsolt képernyővel is kapcsolatban maradj, állítsd a Heydrun akkuhasználatát Korlátlanra.</string>
-    <string name="battery_phone_tips">Tippek a telefonodhoz (dontkillmyapp.com)</string>
+    <string name="battery_phone_tips">Tippek a telefonodhoz</string>
+    <string name="battery_maker_note">Korlátlan akkuhasználat mellett is egyes gyártók saját energiatakarékos funkciókat adnak hozzá, amelyek így is bezárhatják a Heydrunt vagy megszakíthatják a kapcsolatát. A dontkillmyapp.com elmagyarázza, mit kell módosítani a telefonodon.</string>
     <string name="perm_allow">Engedélyezés</string>
     <string name="perm_open_settings">Beállítások megnyitása</string>
     <string name="perm_allowed">Engedélyezve</string>

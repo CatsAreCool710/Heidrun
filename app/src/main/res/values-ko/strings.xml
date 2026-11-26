@@ -755,7 +755,7 @@
     <string name="about_made_by">제작: %1$s</string>
     <string name="about_based_on">기반: %2$s의 %1$s</string>
     <string name="about_tested_by">테스트: %1$s</string>
-    <string name="about_bloom_said">보라색 나비가 날아가는 사이 파란 장미가 피어납니다</string>
+    <string name="about_bloom_said">보라색과 분홍색 꽃 사이에서 빨간 장미가 피고 파란 모르포나비가 날아갑니다</string>
     <string name="about_credits_development">개발</string>
     <string name="about_credits_translations">번역</string>
     <string name="about_credits_thanks">특별히 감사한 분들</string>

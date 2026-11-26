@@ -30,7 +30,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -49,17 +51,27 @@ import kotlin.math.min
 import kotlin.math.sin
 
 /*
- * For The Cait Cait, who tested Heydrun: tap her name on the About screen and a blue rose blooms
- * while a purple butterfly flutters across, petals drift down, and a flowery chime plays. With
- * Remove animations on, the rose and butterfly simply appear, still.
+ * For The Cait Cait, who tested Heydrun: tap her name five times on the About screen and a red
+ * rose blooms among purple and pink flowers while a blue morpho butterfly flutters across, petals
+ * drift down, and a flowery chime plays. With Remove animations on, they simply appear, still.
  */
 
-private val RoseBlues = listOf(Color(0xFF93C5FD), Color(0xFF60A5FA), Color(0xFF3B82F6), Color(0xFF1D4ED8))
-private val PetalEdge = Color(0xFFC4B5FD)
-private val WingPurple = Color(0xFF8B5CF6)
-private val WingLilac = Color(0xFFC084FC)
-private val WingBlue = Color(0xFF60A5FA)
-private val Leaf = Color(0xFF34D399)
+// A red rose: deep red outside, brighter towards the heart, edged darker.
+private val RoseReds = listOf(Color(0xFF9F1239), Color(0xFFBE123C), Color(0xFFDC2626), Color(0xFFEF4444))
+private val RoseEdge = Color(0xFF5B0A1A)
+private val Leaf = Color(0xFF16A34A)
+private val LeafVein = Color(0xFF14532D)
+// The purple and pink flowers: petal, lighter middle, and a golden centre.
+private val Purple = Color(0xFFA855F7)
+private val PurpleLight = Color(0xFFE9D5FF)
+private val Pink = Color(0xFFF472B6)
+private val PinkLight = Color(0xFFFBCFE8)
+private val Gold = Color(0xFFFACC15)
+// A blue morpho: metallic blue from the body out, darkening to a black border with white spots.
+private val MorphoBright = Color(0xFF7DD3FC)
+private val MorphoBlue = Color(0xFF2563EB)
+private val MorphoDeep = Color(0xFF1E3A8A)
+private val MorphoBlack = Color(0xFF070B18)
 
 @Composable
 internal fun BloomEasterEgg(trigger: Int, onDone: () -> Unit) {
@@ -78,10 +90,10 @@ internal fun BloomEasterEgg(trigger: Int, onDone: () -> Unit) {
             }
         }
         if (reduceMotion) {
-            progress.snapTo(0.55f)
+            progress.snapTo(0.6f)
             delay(3_000)
         } else {
-            progress.animateTo(1f, tween(4_500, easing = LinearEasing))
+            progress.animateTo(1f, tween(5_000, easing = LinearEasing))
         }
         onDone()
     }
@@ -90,83 +102,153 @@ internal fun BloomEasterEgg(trigger: Int, onDone: () -> Unit) {
         // Fades in, holds, fades out.
         val fade = when {
             reduceMotion -> 1f
-            t < 0.08f -> t / 0.08f
-            t > 0.85f -> (1f - t) / 0.15f
+            t < 0.06f -> t / 0.06f
+            t > 0.86f -> (1f - t) / 0.14f
             else -> 1f
         }.coerceIn(0f, 1f)
+        val open = if (reduceMotion) 1f else t
         drawPetalsFalling(t, fade)
-        drawRose(if (reduceMotion) 1f else min(1f, t / 0.45f), t, fade)
-        drawButterfly(if (reduceMotion) 0.62f else t, if (reduceMotion) 0f else t, fade)
+        drawFlowers(open, fade)
+        drawRose(min(1f, open / 0.4f), t, fade)
+        drawMorpho(if (reduceMotion) 0.62f else t, if (reduceMotion) 0f else t, fade)
     }
 }
 
-/** A blue rose: a stem and leaves, then layers of petals opening from the outside in. */
+private fun ease(x: Float): Float { val c = x.coerceIn(0f, 1f); return 1f - (1f - c) * (1f - c) }
+
+/** A red rose on a stem with two leaves: outer petals open first, then the spiral heart. */
 private fun DrawScope.drawRose(open: Float, t: Float, fade: Float) {
-    val eased = 1f - (1f - open) * (1f - open)
-    val center = Offset(size.width / 2f, size.height * 0.42f)
-    val r = min(size.width, size.height) * 0.20f
-    // Stem and two leaves.
-    drawLine(Leaf.copy(alpha = fade), center, Offset(center.x, center.y + r * 2.6f), strokeWidth = r * 0.09f, cap = StrokeCap.Round)
+    val e = ease(open)
+    val center = Offset(size.width / 2f, size.height * 0.40f)
+    val r = min(size.width, size.height) * 0.17f
+    // Stem and leaves.
+    drawLine(Leaf.copy(alpha = fade), center, Offset(center.x, center.y + r * 3f), strokeWidth = r * 0.1f, cap = StrokeCap.Round)
     for (side in listOf(-1f, 1f)) {
-        withTransform({ rotate(side * 40f, Offset(center.x, center.y + r * 1.7f)) }) {
-            drawOval(Leaf.copy(alpha = fade * 0.9f), topLeft = Offset(center.x - r * 0.16f + side * r * 0.35f, center.y + r * 1.3f), size = Size(r * 0.32f, r * 0.75f) * eased)
+        val base = Offset(center.x, center.y + r * (1.7f + (side + 1f) * 0.35f))
+        withTransform({ rotate(side * 50f, base) }) {
+            val leaf = Size(r * 0.45f, r * 0.95f) * e
+            val tl = Offset(base.x - leaf.width / 2f, base.y - leaf.height)
+            drawOval(Leaf.copy(alpha = fade), topLeft = tl, size = leaf)
+            drawLine(LeafVein.copy(alpha = fade), Offset(base.x, base.y), Offset(base.x, base.y - leaf.height), strokeWidth = r * 0.03f)
         }
     }
-    // Petals, outer layer first; each layer smaller, deeper blue, turned a little.
-    val layers = listOf(6, 5, 5, 4)
+    // Petals, outer layer first; each layer smaller, brighter red, turned a little.
+    val layers = listOf(7, 6, 5)
     for ((k, n) in layers.withIndex()) {
-        val lr = r * (1f - k * 0.21f) * eased
-        val color = RoseBlues[k].copy(alpha = fade)
+        val lr = r * (1f - k * 0.24f) * ease(open * 1.3f - k * 0.15f)
+        if (lr <= 0f) continue
         for (i in 0 until n) {
-            val angle = i * 360f / n + k * 23f + t * 25f
+            val angle = i * 360f / n + k * 26f + t * 12f
             rotate(angle, center) {
-                val topLeft = Offset(center.x - lr * 0.38f, center.y - lr)
-                drawOval(color, topLeft = topLeft, size = Size(lr * 0.76f, lr))
-                drawOval(PetalEdge.copy(alpha = fade * 0.7f), topLeft = topLeft, size = Size(lr * 0.76f, lr), style = Stroke(width = lr * 0.035f))
+                val tl = Offset(center.x - lr * 0.42f, center.y - lr)
+                val petal = Size(lr * 0.84f, lr * 1.02f)
+                drawOval(RoseReds[k].copy(alpha = fade), topLeft = tl, size = petal)
+                drawOval(RoseEdge.copy(alpha = fade * 0.8f), topLeft = tl, size = petal, style = Stroke(width = lr * 0.035f))
             }
         }
     }
-    // The heart of the rose.
-    drawCircle(RoseBlues[3].copy(alpha = fade), radius = r * 0.16f * eased, center = center)
-    drawCircle(PetalEdge.copy(alpha = fade), radius = r * 0.16f * eased, center = center, style = Stroke(width = r * 0.03f))
-}
-
-/** A purple and blue butterfly, flapping as it loops across the screen. */
-private fun DrawScope.drawButterfly(p: Float, flapT: Float, fade: Float) {
-    val x = size.width * (-0.1f + 1.2f * p)
-    val y = size.height * (0.78f - 0.55f * p) + sin(p * 4f * PI.toFloat()) * size.height * 0.06f
-    val s = min(size.width, size.height) * 0.07f
-    val flap = 0.25f + 0.75f * abs(cos(flapT * 26f * PI.toFloat()))
-    withTransform({
-        translate(x, y)
-        rotate(-25f + sin(p * 6f) * 10f, Offset.Zero)
-        scale(flap, 1f, Offset.Zero)
-    }) {
-        for (side in listOf(-1f, 1f)) {
-            // Upper wings purple, edged lilac; lower wings blue.
-            val upper = Offset(if (side < 0) -s * 1.15f else s * 0.05f, -s * 0.95f)
-            drawOval(WingPurple.copy(alpha = fade), topLeft = upper, size = Size(s * 1.1f, s))
-            drawOval(WingLilac.copy(alpha = fade), topLeft = upper, size = Size(s * 1.1f, s), style = Stroke(width = s * 0.08f))
-            drawCircle(WingLilac.copy(alpha = fade), radius = s * 0.14f, center = Offset(side * s * 0.55f, -s * 0.5f))
-            val lower = Offset(if (side < 0) -s * 0.85f else s * 0.05f, s * 0.05f)
-            drawOval(WingBlue.copy(alpha = fade), topLeft = lower, size = Size(s * 0.8f, s * 0.75f))
+    // The heart: a tight spiral of curled petals.
+    val heart = r * 0.32f * ease(open * 1.5f - 0.4f)
+    if (heart > 0f) {
+        drawCircle(RoseReds[3].copy(alpha = fade), radius = heart, center = center)
+        for (i in 0 until 3) {
+            val rr = heart * (1f - i * 0.28f)
+            drawArc(
+                RoseEdge.copy(alpha = fade), startAngle = 200f + i * 110f + t * 40f, sweepAngle = 230f, useCenter = false,
+                topLeft = Offset(center.x - rr, center.y - rr), size = Size(rr * 2f, rr * 2f), style = Stroke(width = r * 0.04f, cap = StrokeCap.Round),
+            )
         }
-        drawLine(Color(0xFF312E81).copy(alpha = fade), Offset(0f, -s * 0.8f), Offset(0f, s * 0.75f), strokeWidth = s * 0.14f, cap = StrokeCap.Round)
-        // Antennae.
-        drawLine(Color(0xFF312E81).copy(alpha = fade), Offset(0f, -s * 0.8f), Offset(-s * 0.3f, -s * 1.25f), strokeWidth = s * 0.05f)
-        drawLine(Color(0xFF312E81).copy(alpha = fade), Offset(0f, -s * 0.8f), Offset(s * 0.3f, -s * 1.25f), strokeWidth = s * 0.05f)
     }
 }
 
-/** Petals and sparkles drifting down, blue and purple. */
+/** Purple and pink five-petal flowers around the rose, opening one after another. */
+private fun DrawScope.drawFlowers(open: Float, fade: Float) {
+    val spots = listOf(
+        Triple(0.16f, 0.30f, true), Triple(0.84f, 0.27f, false), Triple(0.12f, 0.62f, false),
+        Triple(0.88f, 0.60f, true), Triple(0.30f, 0.82f, true), Triple(0.72f, 0.84f, false),
+        Triple(0.50f, 0.12f, false),
+    )
+    val unit = min(size.width, size.height)
+    for ((i, spot) in spots.withIndex()) {
+        val (fx, fy, purple) = spot
+        val grow = ease((open - 0.15f - i * 0.06f) / 0.3f)
+        if (grow <= 0f) continue
+        val c = Offset(size.width * fx, size.height * fy)
+        val pr = unit * (0.055f + (i % 3) * 0.01f) * grow
+        val petalColor = if (purple) Purple else Pink
+        val light = if (purple) PurpleLight else PinkLight
+        for (p in 0 until 5) {
+            rotate(p * 72f + i * 15f, c) {
+                drawOval(petalColor.copy(alpha = fade), topLeft = Offset(c.x - pr * 0.45f, c.y - pr * 1.05f), size = Size(pr * 0.9f, pr * 1.05f))
+                drawOval(light.copy(alpha = fade * 0.8f), topLeft = Offset(c.x - pr * 0.18f, c.y - pr * 0.8f), size = Size(pr * 0.36f, pr * 0.6f))
+            }
+        }
+        drawCircle(Gold.copy(alpha = fade), radius = pr * 0.28f, center = c)
+    }
+}
+
+/** One wing pair of a blue morpho, drawn on the right; the left is its mirror image. */
+private fun morphoWings(s: Float): Pair<Path, Path> {
+    val fore = Path().apply {
+        moveTo(0f, -0.1f * s)
+        cubicTo(0.35f * s, -1.15f * s, 1.3f * s, -1.15f * s, 1.28f * s, -0.6f * s)
+        cubicTo(1.25f * s, -0.2f * s, 0.65f * s, 0.05f * s, 0f, 0.05f * s)
+        close()
+    }
+    val hind = Path().apply {
+        moveTo(0f, 0.05f * s)
+        cubicTo(0.95f * s, 0f, 1.15f * s, 0.6f * s, 0.85f * s, 0.95f * s)
+        cubicTo(0.6f * s, 1.2f * s, 0.15f * s, 0.95f * s, 0f, 0.6f * s)
+        close()
+    }
+    return fore to hind
+}
+
+/** A blue morpho butterfly, flapping as it loops across the screen. */
+private fun DrawScope.drawMorpho(p: Float, flapT: Float, fade: Float) {
+    val x = size.width * (-0.12f + 1.24f * p)
+    val y = size.height * (0.80f - 0.58f * p) + sin(p * 4f * PI.toFloat()) * size.height * 0.06f
+    val s = min(size.width, size.height) * 0.085f
+    val flap = 0.2f + 0.8f * abs(cos(flapT * 24f * PI.toFloat()))
+    val (fore, hind) = morphoWings(s)
+    // Iridescent blue from the body out, to a black border.
+    val sheen = Brush.radialGradient(
+        colors = listOf(MorphoBright, MorphoBlue, MorphoDeep, MorphoBlack),
+        center = Offset(0.25f * s, -0.15f * s),
+        radius = 1.35f * s,
+    )
+    withTransform({
+        translate(x, y)
+        rotate(-20f + sin(p * 6f) * 10f, Offset.Zero)
+    }) {
+        for (side in listOf(1f, -1f)) {
+            withTransform({ scale(side * flap, 1f, Offset.Zero) }) {
+                drawPath(hind, sheen, alpha = fade)
+                drawPath(hind, MorphoBlack.copy(alpha = fade), style = Stroke(width = s * 0.09f))
+                drawPath(fore, sheen, alpha = fade)
+                drawPath(fore, MorphoBlack.copy(alpha = fade), style = Stroke(width = s * 0.11f))
+                // White spots along the black edge near the wing tip.
+                for ((sx, sy) in listOf(1.02f to -0.82f, 1.15f to -0.68f, 1.2f to -0.5f)) {
+                    drawCircle(Color.White.copy(alpha = fade), radius = s * 0.045f, center = Offset(sx * s, sy * s))
+                }
+            }
+        }
+        val body = MorphoBlack.copy(alpha = fade)
+        drawLine(body, Offset(0f, -0.55f * s), Offset(0f, 0.75f * s), strokeWidth = s * 0.16f, cap = StrokeCap.Round)
+        drawLine(body, Offset(0f, -0.55f * s), Offset(-0.3f * s, -1.05f * s), strokeWidth = s * 0.05f)
+        drawLine(body, Offset(0f, -0.55f * s), Offset(0.3f * s, -1.05f * s), strokeWidth = s * 0.05f)
+    }
+}
+
+/** Petals drifting down: red, pink and purple. */
 private fun DrawScope.drawPetalsFalling(t: Float, fade: Float) {
-    val colors = listOf(RoseBlues[1], WingPurple, RoseBlues[0], WingLilac)
-    for (i in 0 until 16) {
+    val colors = listOf(RoseReds[2], Pink, Purple, RoseReds[0], PinkLight)
+    for (i in 0 until 18) {
         val seedA = ((i * 73) % 100) / 100f
         val seedB = ((i * 37 + 11) % 100) / 100f
         val y = ((seedA + t * 0.9f) % 1f) * size.height
         val x = seedB * size.width + sin(t * 7f + i) * size.width * 0.04f
-        val petal = min(size.width, size.height) * (0.018f + seedA * 0.014f)
+        val petal = min(size.width, size.height) * (0.016f + seedA * 0.014f)
         rotate(t * 360f * (if (i % 2 == 0) 1f else -1f) + i * 30f, Offset(x, y)) {
             drawOval(colors[i % colors.size].copy(alpha = fade * 0.85f), topLeft = Offset(x - petal / 2f, y - petal), size = Size(petal, petal * 2f))
         }

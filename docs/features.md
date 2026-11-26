@@ -51,7 +51,7 @@ Heydrun supports a wide range of IRCv3 features, including chat history, read ma
 
 ## Scripting
 
-`.hex` scripts can add commands, react to messages and other events, show their own screens, and call web services. Scripts run sandboxed. See [Scripting](hex-scripting.md).
+`.hex` scripts can add commands, react to messages and other events, show their own screens, and call web services. Scripts run sandboxed. See [Scripting](scripting.md).
 
 ## And more
 

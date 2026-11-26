@@ -377,4 +377,4 @@ After `/ns`, `/cs` and the other services commands, Heydrun suggests the common 
 
 ## Commands from scripts
 
-Scripts can add their own commands. Once a script is loaded, its commands are suggested along with the built-in ones. See [Scripting](hex-scripting.md).
+Scripts can add their own commands. Once a script is loaded, its commands are suggested along with the built-in ones. See [Scripting](scripting.md).

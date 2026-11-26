@@ -1,6 +1,6 @@
 # Troubleshooting
 
-If none of this helps, ask in #heydrun on irc.stormux.org, or report the problem at https://github.com/CatsAreCool710/Heydrun/issues. See [Reporting a problem](#reporting-a-problem) for what to include.
+If none of this helps, ask in #heydrun on irc.stormux.org, or [report the problem on GitHub](https://github.com/CatsAreCool710/Heydrun/issues). See [Reporting a problem](#reporting-a-problem) for what to include.
 
 ## Heydrun won't connect
 
@@ -60,4 +60,4 @@ When you send a file or start a DCC chat, the other person's client connects to 
 1. Open About, then choose Copy debug info. It copies your Heydrun version, connection details, the server's features and recent errors. Check it before sharing.
 2. Describe what you did, what you expected, and what happened instead.
 3. If it's about accessibility, say which screen reader and Android version you use.
-4. Post it in #heydrun on irc.stormux.org, or at https://github.com/CatsAreCool710/Heydrun/issues.
+4. Post it in #heydrun on irc.stormux.org, or [on GitHub](https://github.com/CatsAreCool710/Heydrun/issues).

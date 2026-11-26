@@ -2,7 +2,7 @@
 
 Heydrun is an IRC client for Android, built to work well with TalkBack and other screen readers. It is based on HexDroid by boxlabs.
 
-These pages are published at https://dev.terrible.fail/heydrun. Each page's address is its file name without `.md`, for example `getting-started.md` is https://dev.terrible.fail/heydrun/getting-started.
+These pages are published on [Heydrun's website](https://dev.terrible.fail/heydrun). Each page's address is the site's address followed by the file name without `.md`, so `getting-started.md` is the page called getting-started.
 
 ## Using Heydrun
 
@@ -17,14 +17,14 @@ These pages are published at https://dev.terrible.fail/heydrun. Each page's addr
 
 ## For developers
 
-- [Scripting](hex-scripting.md): the `.hex` scripting language. Published at https://dev.terrible.fail/heydrun/scripting.
+- [Scripting](scripting.md): the `.hex` scripting language.
 - [+AGE handshake](age-handshake-spec.md), [+AGE wire format](age-wire-format.md) and [+AGM wire format](agm-wire-format.md): the encryption protocols Heydrun shares with HexDroid.
 
 ## Getting help
 
 Join #heydrun on irc.stormux.org (port 6697, TLS). Heydrun has it in its network list as Stormux.
 
-Report problems at https://github.com/CatsAreCool710/Heydrun/issues. If something doesn't work with your screen reader, say which screen reader and Android version you use.
+[Report problems on GitHub](https://github.com/CatsAreCool710/Heydrun/issues). If something doesn't work with your screen reader, say which screen reader and Android version you use.
 
 ## License
 

@@ -49,7 +49,7 @@ Your own slash commands. Give each one a name, without the `/`, and the command 
 ## IRC
 
 - **Ignore list**: hides messages and DCC offers from the nicks you choose, per network.
-- **Scripts**: loads and manages `.hex` scripts. See [Scripting](hex-scripting.md).
+- **Scripts**: loads and manages `.hex` scripts. See [Scripting](scripting.md).
 - **Let scripts load images**: lets scripts show pictures from the internet, such as playing cards. On by default.
 - **Raw protocol log**: shows every line sent and received in a Raw buffer for each network. Passwords are hidden. Useful for reporting problems.
 - **Quit message** and **Part message**.

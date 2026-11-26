@@ -76,7 +76,7 @@ The guides are in [`docs`](docs/index.md), and will be published at [dev.terribl
 - [Encryption](docs/encryption.md)
 - [Troubleshooting](docs/troubleshooting.md)
 - [Privacy](docs/privacy.md)
-- [Scripting](docs/hex-scripting.md)
+- [Scripting](docs/scripting.md)
 
 ## Quick Start
 

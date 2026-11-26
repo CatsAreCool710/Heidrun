@@ -409,7 +409,7 @@ fun SettingsSearchResults(
                 none,
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(top = 8.dp).announcedError(none),
+                modifier = Modifier.padding(top = 8.dp).announcedWhenSettled(none),
             )
         }
         return
@@ -427,7 +427,7 @@ fun SettingsSearchResults(
                 count,
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(horizontal = 8.dp).announcedError(count),
+                modifier = Modifier.padding(horizontal = 8.dp).announcedWhenSettled(count),
             )
         }
         items(results.size) { index ->

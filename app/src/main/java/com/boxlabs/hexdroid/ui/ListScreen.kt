@@ -227,7 +227,7 @@ fun ListScreen(
                         countText,
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.announcedError(countText),
+                        modifier = Modifier.announcedWhenSettled(countText),
                     )
                 }
             }

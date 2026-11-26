@@ -41,6 +41,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -86,6 +87,8 @@ fun SectionRow(
     selected: Boolean = false,
     /** Move focus here, keyboard and screen reader, as when returning to this list. */
     takeFocus: Boolean = false,
+    /** Called once focus has been moved here, so it isn't moved again. */
+    onFocusTaken: () -> Unit = {},
 ) {
     val shape = RoundedCornerShape(12.dp)
     val focusRequester = remember { FocusRequester() }
@@ -97,6 +100,7 @@ fun SectionRow(
         // Set briefly: accessibility events are batched, and a flag set and cleared at once
         // would never be sent.
         a11yFocus = true
+        onFocusTaken()
         delay(1000)
         a11yFocus = false
     }
@@ -164,6 +168,9 @@ fun <T> SectionRail(
 ) {
     val listState = rememberLazyListState()
     val headerCount = if (header != null) 1 else 0
+    // Focus goes back once per return. The row's effect restarts whenever it scrolls back into
+    // view, and would otherwise pull focus there again while the user scrolls the list.
+    var returned by rememberSaveable(returnTo) { mutableStateOf(false) }
     LaunchedEffect(returnTo) {
         val i = entries.indexOf(returnTo)
         if (i >= 0) runCatching { listState.scrollToItem(i + headerCount) }
@@ -185,7 +192,8 @@ fun <T> SectionRail(
                 summary = summary?.invoke(entry),
                 icon = icon?.invoke(entry),
                 selected = isSelected,
-                takeFocus = returnTo != null && entry == returnTo,
+                takeFocus = returnTo != null && entry == returnTo && !returned,
+                onFocusTaken = { returned = true },
                 onClick = { onSelect(entry) },
                 modifier = (entryModifier?.invoke(entry) ?: Modifier)
                     .then(if (isSelected) Modifier.tvInitialFocus() else Modifier),

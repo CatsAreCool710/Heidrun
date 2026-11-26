@@ -175,7 +175,9 @@ private fun FloatingHeader(
             .fillMaxWidth()
             .heightIn(min = 28.dp)
             .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.7f))
-            .semantics {
+            // One item with the title, so the screen reader lands on it and offers the moves;
+            // the buttons in the bar stay separate.
+            .semantics(mergeDescendants = true) {
                 customActions = listOf(
                     CustomAccessibilityAction(moveUp) { onDrag(0f, -stepPx); true },
                     CustomAccessibilityAction(moveDown) { onDrag(0f, stepPx); true },

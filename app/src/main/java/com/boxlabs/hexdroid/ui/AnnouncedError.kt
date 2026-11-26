@@ -18,11 +18,18 @@
 
 package com.boxlabs.hexdroid.ui
 
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import kotlinx.coroutines.delay
 
 /**
  * For error or status text that appears in response to an action: a polite live region, so a
@@ -32,4 +39,22 @@ import androidx.compose.ui.semantics.semantics
 fun Modifier.announcedError(text: String): Modifier = semantics {
     contentDescription = text
     liveRegion = LiveRegionMode.Polite
+}
+
+/**
+ * Like [announcedError], for text that changes as the user types, such as a count of search
+ * results: read out only once it has stayed the same for [settleMs], so it doesn't talk over
+ * every keystroke. Android asks live regions not to be used for content that updates often.
+ */
+@Composable
+fun Modifier.announcedWhenSettled(text: String, settleMs: Long = 700): Modifier {
+    var settled by remember { mutableStateOf(text) }
+    LaunchedEffect(text) {
+        delay(settleMs)
+        settled = text
+    }
+    return semantics {
+        contentDescription = settled
+        liveRegion = LiveRegionMode.Polite
+    }
 }

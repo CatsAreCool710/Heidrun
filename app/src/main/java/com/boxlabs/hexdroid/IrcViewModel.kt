@@ -553,6 +553,12 @@ class IrcViewModel(
         java.util.concurrent.ConcurrentHashMap()
     internal val connStatusLock = Any()
     internal val CONN_STATUS_DEDUP_WINDOW_MS = 60_000L
+    /**
+     * When the user last typed a command. Local lines arriving just after it are that command's
+     * result, read out whatever the read-aloud settings, as nothing else tells a blind user that
+     * a command such as /find found nothing.
+     */
+    @Volatile internal var lastUserCommandAtMs = 0L
     /** The connection alert last read aloud, keyed "netId|text", and when: see firstConnAlert. */
     internal val lastSpokenConnAlert = java.util.concurrent.atomic.AtomicReference<Pair<String, Long>?>(null)
     /**

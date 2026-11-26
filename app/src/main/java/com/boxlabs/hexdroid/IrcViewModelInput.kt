@@ -257,6 +257,7 @@ private suspend fun IrcViewModel.runSingleInput(
     val strippedForCommandCheck = SlashInput.stripLeadingFormatting(trimmed)
 
     if (SlashInput.isCommand(strippedForCommandCheck)) {
+        if (fromUser) lastUserCommandAtMs = System.currentTimeMillis()
         val (firstLine, restLines) = SlashInput.splitFirstLine(trimmed)
         if (restLines != null) {
             runInput(firstLine, aliasDepth, currentKey, fromUser, pasteConfirmed)

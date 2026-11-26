@@ -43,7 +43,7 @@ Heydrun can have your screen reader speak new messages as they arrive, so you do
 - **Strip brackets**: leaves out the brackets around the time and nick, in case your screen reader speaks punctuation.
 - **Custom format (advanced)**: your own wording, using `{time}`, `{nick}` and `{message}`. For example, `{nick} says {message}`. Leave it empty to use the choices above.
 
-Connection alerts, such as a lost or restored connection, are spoken once, not repeated.
+Connection alerts, such as a lost or restored connection, are spoken once, not repeated. They're spoken even with these settings off, and so are the results of a command you type, such as `/find` finding nothing.
 
 ## Lists and buttons
 

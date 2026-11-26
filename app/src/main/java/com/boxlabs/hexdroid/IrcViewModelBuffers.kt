@@ -1314,7 +1314,10 @@ internal fun IrcViewModel.append(
     // A connection alert is read once even when it lands in two buffers in view (a bubble and
     // the app), and once whether or not event lines are read too.
     val readSettings = st.settings
-    if (isActivelyVisible && !isHistory && !staleLive && readsAloud(readSettings, from, isFromMe, isConnAlert) &&
+    val isCommandResult = isLocal && from == null && !isHistory &&
+        nowMs - lastUserCommandAtMs < COMMAND_RESULT_WINDOW_MS
+    if (isActivelyVisible && !isHistory && !staleLive &&
+        readsAloud(readSettings, from, isFromMe, isConnAlert || isCommandResult) &&
         (!isConnAlert || firstConnAlert("${splitKey(bufferKey).first}|$text"))) {
         // The time is read only while the chat shows it.
         val timePlace = if (readSettings.showTimestamps) readSettings.speechTime else SpeechTime.OFF
@@ -1405,6 +1408,9 @@ internal fun IrcViewModel.append(
  * True the first time [key] is offered in a few seconds. A connection alert is copied into
  * every buffer of its network at once, so this keeps it to one reading.
  */
+/** How long after a typed command its local result lines are read out: see lastUserCommandAtMs. */
+private const val COMMAND_RESULT_WINDOW_MS = 3_000L
+
 private fun IrcViewModel.firstConnAlert(key: String): Boolean {
     val now = System.currentTimeMillis()
     val prev = lastSpokenConnAlert.getAndSet(key to now)

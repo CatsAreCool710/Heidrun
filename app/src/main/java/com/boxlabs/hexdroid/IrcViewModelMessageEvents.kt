@@ -65,6 +65,7 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
 
             val st = _state.value
             _state.value = st.copy(dccOffers = st.dccOffers + offer0)
+            playAppSound(AppSound.DCC_OFFER)
 
             // Auto-accept: the user has explicitly trusted this nick on this network for
             // unattended receiving.
@@ -166,6 +167,7 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
             }
             if (!exists) {
                 _state.value = st.copy(dccChatOffers = st.dccChatOffers + offer0)
+                playAppSound(AppSound.DCC_OFFER)
                 // Create the DCC chat buffer immediately so the user can see and act on the
                 // offer without having to navigate to the Transfers screen.
                 val chatKey = findDccChatKey(netId, offer0.from)

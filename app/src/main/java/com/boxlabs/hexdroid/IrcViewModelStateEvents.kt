@@ -111,6 +111,7 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
             val serverKey = bufKey(netId, "*server*")
             val line = "* " + appContext.getString(R.string.vm_ev_invited_you, ev.from, ev.channel)
             append(serverKey, from = null, text = line, timeMs = ev.timeMs, doNotify = false, isLocal = false, isHighlight = true)
+            playAppSound(AppSound.INVITE)
             // Also surface in the channel buffer if it already exists (e.g. we were kicked)
             val chanKey = resolveBufferKey(netId, ev.channel)
             if (_state.value.buffers.containsKey(chanKey)) {
@@ -208,6 +209,7 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
             // Show a brief status line in the server buffer (and PM buffer if open).
             val statusLine = if (ev.online) "*** " + appContext.getString(R.string.vm_ev_monitor_online, ev.nick) else "*** " + appContext.getString(R.string.vm_ev_monitor_offline, ev.nick)
             val serverKey = bufKey(netId, "*server*")
+            playAppSound(if (ev.online) AppSound.NOTIFY_ONLINE else AppSound.NOTIFY_OFFLINE)
             append(serverKey, from = null, text = statusLine, doNotify = false, isLocal = true, timeMs = ev.timeMs)
             // Also show in the PM buffer for that nick, if it exists.
             val pmKey = resolveBufferKey(netId, ev.nick)

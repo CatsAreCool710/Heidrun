@@ -82,6 +82,18 @@ internal class AppHaptics(context: Context) {
             AppSound.JOIN -> listOf(Pulse(100, 1f, 0, thud), Pulse(50, 1f, primitive = fall))
             AppSound.PART -> listOf(Pulse(50, 1f, 0, rise), Pulse(100, 1f, primitive = thud))
             AppSound.QUIT -> listOf(Pulse(100, 1f, 0, thud), Pulse(50, 1f, 60, fall), Pulse(100, 1f, primitive = thud))
+            // Someone on your notify list: two rises coming online, two falls going offline.
+            AppSound.NOTIFY_ONLINE -> listOf(Pulse(50, 1f, 80, rise), Pulse(50, 1f, primitive = rise))
+            AppSound.NOTIFY_OFFLINE -> listOf(Pulse(50, 1f, 80, fall), Pulse(50, 1f, primitive = fall))
+            // An invite beckons: two swirls and a knock.
+            AppSound.INVITE -> listOf(Pulse(60, 1f, 60, spin), Pulse(60, 1f, 60, spin), Pulse(40, 1f, primitive = click))
+            // Kicked yourself: three heavy thuds, the most insistent.
+            AppSound.KICKED -> listOf(Pulse(100, 1f, 80, thud), Pulse(100, 1f, 80, thud), Pulse(100, 1f, primitive = thud))
+            // A file or chat offer: a knock, a swirl, a knock.
+            AppSound.DCC_OFFER -> listOf(Pulse(40, 1f, 80, click), Pulse(60, 0.7f, 80, spin), Pulse(40, 1f, primitive = click))
+            // Frequent, so light: a nick change swirls, a topic change swells.
+            AppSound.NICK -> listOf(Pulse(60, 0.5f, primitive = spin))
+            AppSound.TOPIC -> listOf(Pulse(120, 0.5f, primitive = slowRise))
             // Someone typing: a light patter.
             AppSound.TYPING -> listOf(Pulse(15, 1f, 70, lowTick), Pulse(15, 1f, primitive = lowTick))
             // Connecting swells up and lands; disconnecting drops away.

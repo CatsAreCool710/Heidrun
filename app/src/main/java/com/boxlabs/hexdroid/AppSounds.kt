@@ -42,6 +42,13 @@ enum class AppSound(val res: Int, val toggle: String, val labelRes: Int) {
     PART(R.raw.snd_part, "PART", R.string.setting_sound_parts),
     QUIT(R.raw.snd_quit, "QUIT", R.string.setting_sound_quits),
     TYPING(R.raw.snd_typing, "TYPING", R.string.setting_sound_typing),
+    NOTIFY_ONLINE(R.raw.snd_notify_online, "NOTIFY_ONLINE", R.string.setting_sound_notify_online),
+    NOTIFY_OFFLINE(R.raw.snd_notify_offline, "NOTIFY_OFFLINE", R.string.setting_sound_notify_offline),
+    INVITE(R.raw.snd_invite, "INVITE", R.string.setting_sound_invite),
+    KICKED(R.raw.snd_kicked, "KICKED", R.string.setting_sound_kicked),
+    DCC_OFFER(R.raw.snd_dcc_offer, "DCC_OFFER", R.string.setting_sound_dcc_offer),
+    NICK(R.raw.snd_nick, "NICK", R.string.setting_sound_nick),
+    TOPIC(R.raw.snd_topic, "TOPIC", R.string.setting_sound_topic),
     CONNECTED(R.raw.snd_connected, "CONNECTED", R.string.setting_sound_connected),
     DISCONNECTED(R.raw.snd_disconnected, "DISCONNECTED", R.string.setting_sound_disconnected);
 

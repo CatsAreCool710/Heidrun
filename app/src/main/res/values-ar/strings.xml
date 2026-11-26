@@ -147,6 +147,13 @@
     <string name="typing_now">%1$s يكتب</string>
     <string name="typing_in">%1$s يكتب في %2$s</string>
     <string name="setting_sound_typing">شخص يكتب</string>
+    <string name="setting_sound_notify_online">قائمة التنبيه: متصل</string>
+    <string name="setting_sound_notify_offline">قائمة التنبيه: غير متصل</string>
+    <string name="setting_sound_invite">الدعوات</string>
+    <string name="setting_sound_kicked">طردك</string>
+    <string name="setting_sound_dcc_offer">عروض الملفات والدردشة</string>
+    <string name="setting_sound_nick">تغييرات الاسم المستعار</string>
+    <string name="setting_sound_topic">تغييرات الموضوع</string>
     <string name="announce_mention">%1$s في %2$s: %3$s</string>
     <string name="announce_private">%1$s بشكل خاص: %2$s</string>
     <string name="unread_summary">غير المقروء: %1$d محادثة، %2$d فيها إشارات</string>

@@ -147,6 +147,13 @@
     <string name="typing_now">%1$s печатает</string>
     <string name="typing_in">%1$s печатает в %2$s</string>
     <string name="setting_sound_typing">Кто-то печатает</string>
+    <string name="setting_sound_notify_online">Список отслеживания: в сети</string>
+    <string name="setting_sound_notify_offline">Список отслеживания: не в сети</string>
+    <string name="setting_sound_invite">Приглашения</string>
+    <string name="setting_sound_kicked">Вас выгнали</string>
+    <string name="setting_sound_dcc_offer">Предложения файлов и чатов</string>
+    <string name="setting_sound_nick">Смена ников</string>
+    <string name="setting_sound_topic">Смена темы</string>
     <string name="announce_mention">%1$s в %2$s: %3$s</string>
     <string name="announce_private">%1$s лично: %2$s</string>
     <string name="unread_summary">Непрочитано: разговоров %1$d, с упоминаниями %2$d</string>

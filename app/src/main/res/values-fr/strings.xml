@@ -147,6 +147,13 @@
     <string name="typing_now">%1$s écrit</string>
     <string name="typing_in">%1$s écrit dans %2$s</string>
     <string name="setting_sound_typing">Quelqu\'un écrit</string>
+    <string name="setting_sound_notify_online">Liste de suivi : en ligne</string>
+    <string name="setting_sound_notify_offline">Liste de suivi : hors ligne</string>
+    <string name="setting_sound_invite">Invitations</string>
+    <string name="setting_sound_kicked">Vous êtes expulsé</string>
+    <string name="setting_sound_dcc_offer">Offres de fichiers et de discussion</string>
+    <string name="setting_sound_nick">Changements de pseudo</string>
+    <string name="setting_sound_topic">Changements de sujet</string>
     <string name="announce_mention">%1$s dans %2$s : %3$s</string>
     <string name="announce_private">%1$s en privé : %2$s</string>
     <string name="unread_summary">Non lus : %1$d conversations, %2$d avec mentions</string>

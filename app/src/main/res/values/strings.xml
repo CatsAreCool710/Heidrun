@@ -147,6 +147,13 @@
     <string name="typing_now">%1$s is typing</string>
     <string name="typing_in">%1$s is typing in %2$s</string>
     <string name="setting_sound_typing">Someone typing</string>
+    <string name="setting_sound_notify_online">Notify list: online</string>
+    <string name="setting_sound_notify_offline">Notify list: offline</string>
+    <string name="setting_sound_invite">Invites</string>
+    <string name="setting_sound_kicked">You\'re kicked</string>
+    <string name="setting_sound_dcc_offer">File and chat offers</string>
+    <string name="setting_sound_nick">Nick changes</string>
+    <string name="setting_sound_topic">Topic changes</string>
     <string name="announce_mention">%1$s in %2$s: %3$s</string>
     <string name="announce_private">%1$s privately: %2$s</string>
     <string name="unread_summary">Unread: %1$d conversations, %2$d with mentions</string>

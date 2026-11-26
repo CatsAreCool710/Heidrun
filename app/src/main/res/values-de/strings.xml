@@ -147,6 +147,13 @@
     <string name="typing_now">%1$s tippt</string>
     <string name="typing_in">%1$s tippt in %2$s</string>
     <string name="setting_sound_typing">Jemand tippt</string>
+    <string name="setting_sound_notify_online">Benachrichtigungsliste: online</string>
+    <string name="setting_sound_notify_offline">Benachrichtigungsliste: offline</string>
+    <string name="setting_sound_invite">Einladungen</string>
+    <string name="setting_sound_kicked">Du wirst gekickt</string>
+    <string name="setting_sound_dcc_offer">Datei- und Chatangebote</string>
+    <string name="setting_sound_nick">Nickänderungen</string>
+    <string name="setting_sound_topic">Themenänderungen</string>
     <string name="announce_mention">%1$s in %2$s: %3$s</string>
     <string name="announce_private">%1$s privat: %2$s</string>
     <string name="unread_summary">Ungelesen: %1$d Unterhaltungen, %2$d mit Erwähnungen</string>

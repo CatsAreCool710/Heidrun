@@ -5290,7 +5290,7 @@ fun ChatScreen(
                                 Toast.makeText(
                                     context,  // ← use the captured context here
                                     noQuietSupportStr,
-                                    Toast.LENGTH_SHORT
+                                    Toast.LENGTH_LONG
                                 ).show()
                                 chanListTab = 0
                             }
@@ -5306,7 +5306,7 @@ fun ChatScreen(
                                 Toast.makeText(
                                     context,
                                     noExceptSupportStr,
-                                    Toast.LENGTH_SHORT
+                                    Toast.LENGTH_LONG
                                 ).show()
                                 chanListTab = 0
                             }
@@ -5322,7 +5322,7 @@ fun ChatScreen(
                                 Toast.makeText(
                                     context,
                                     noInvexSupportStr,
-                                    Toast.LENGTH_SHORT
+                                    Toast.LENGTH_LONG
                                 ).show()
                                 chanListTab = 0
                             }
@@ -5693,7 +5693,7 @@ fun ChatScreen(
                                             scope.launch {
                                                 snackbarHostState.showSnackbar(
                                                     reactionsUnsupported,
-                                                    duration = androidx.compose.material3.SnackbarDuration.Short,
+                                                    duration = androidx.compose.material3.SnackbarDuration.Long,
                                                 )
                                             }
                                         }
@@ -5720,7 +5720,7 @@ fun ChatScreen(
                                         scope.launch {
                                             snackbarHostState.showSnackbar(
                                                 reactionsUnsupported,
-                                                duration = androidx.compose.material3.SnackbarDuration.Short,
+                                                duration = androidx.compose.material3.SnackbarDuration.Long,
                                             )
                                         }
                                     }

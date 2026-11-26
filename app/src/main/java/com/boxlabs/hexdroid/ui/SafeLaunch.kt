@@ -29,7 +29,7 @@ fun <I> ActivityResultLauncher<I>.launchPicker(ctx: Context, input: I) {
     try {
         launch(input)
     } catch (_: ActivityNotFoundException) {
-        Toast.makeText(ctx, R.string.no_file_picker, Toast.LENGTH_SHORT).show()
+        Toast.makeText(ctx, R.string.no_file_picker, Toast.LENGTH_LONG).show()
     }
 }
 
@@ -38,6 +38,6 @@ fun Context.startActivityOrToast(intent: Intent) {
     try {
         startActivity(intent)
     } catch (_: ActivityNotFoundException) {
-        Toast.makeText(this, R.string.no_app_for_action, Toast.LENGTH_SHORT).show()
+        Toast.makeText(this, R.string.no_app_for_action, Toast.LENGTH_LONG).show()
     }
 }

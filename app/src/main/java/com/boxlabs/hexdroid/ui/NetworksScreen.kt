@@ -643,7 +643,7 @@ fun NetworksScreen(
         try {
             snackbarHostState.showSnackbar(
                 message = msg,
-                duration = SnackbarDuration.Short
+                duration = SnackbarDuration.Long
             )
         } finally {
             onDismissBouncerCloneMessage()

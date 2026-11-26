@@ -67,14 +67,14 @@ fun IrcViewModel.updateAllDefaultNetworkNicks(nick: String) {
 }
 
 internal suspend fun IrcViewModel.logsToast(res: Int) = withContext(Dispatchers.Main) {
-    android.widget.Toast.makeText(appContext, appContext.getString(res), android.widget.Toast.LENGTH_SHORT).show()
+    android.widget.Toast.makeText(appContext, appContext.getString(res), android.widget.Toast.LENGTH_LONG).show()
 }
 
 internal fun IrcViewModel.toastShareError() {
     android.os.Handler(android.os.Looper.getMainLooper()).post {
         runCatching {
             android.widget.Toast.makeText(
-                appContext, appContext.getString(R.string.vm_file_cannot_open), android.widget.Toast.LENGTH_SHORT
+                appContext, appContext.getString(R.string.vm_file_cannot_open), android.widget.Toast.LENGTH_LONG
             ).show()
         }
     }

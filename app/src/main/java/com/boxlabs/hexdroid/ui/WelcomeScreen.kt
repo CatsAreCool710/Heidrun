@@ -262,7 +262,8 @@ fun WelcomeScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 24.dp, vertical = 16.dp)
-                        .height(52.dp)
+                        // A minimum, so large text grows the button instead of being cut off.
+                        .heightIn(min = 52.dp)
                         .focusHighlight(),
                     shape = RoundedCornerShape(14.dp)
                 ) {

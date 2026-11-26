@@ -242,7 +242,9 @@ fun AppRoot(
 
     val baseDensity = LocalDensity.current
     val fontScale = state.settings.fontScale.coerceIn(0.60f, 1.50f)
-    val scaledDensity = Density(density = baseDensity.density, fontScale = baseDensity.fontScale * fontScale)
+    // Replacing the density drops Android 14's non-linear font scaling, so only when needed.
+    val scaledDensity = if (fontScale == 1f) baseDensity
+        else Density(density = baseDensity.density, fontScale = baseDensity.fontScale * fontScale)
 
     key(themeMode, state.settings.fontChoice, state.settings.customFontPath) {
         HexDroidIRCTheme(

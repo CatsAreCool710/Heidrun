@@ -343,10 +343,12 @@ internal fun rememberMotdFontSizeSp(
     motdLines: List<String>,
     style: androidx.compose.ui.text.TextStyle,
     availableWidthPx: Float,
-    minFontSp: Float = 6f,
+    minFontSp: Float? = null,
 ): Float {
     val textMeasurer = rememberTextMeasurer()
     val naturalSizeSp = style.fontSize.value.takeIf { !it.isNaN() && it > 0f } ?: 14f
+    // Shrinking further would undo the user's text size; long lines wrap instead.
+    val minFontSp = minFontSp ?: (naturalSizeSp * 0.75f)
 
     // Strip IRC formatting from every line for measurement (formatting chars have no width).
     val plainLines = remember(motdLines) { motdLines.map { stripIrcFormatting(it) } }
@@ -408,8 +410,6 @@ internal fun MotdLine(
         linkStyle = linkStyle,
         onAnnotationClick = onAnnotationClick,
         style = style.copy(fontSize = fontSizeSp.sp),
-        maxLines = 1,
-        overflow = TextOverflow.Clip,
     )
 }
 

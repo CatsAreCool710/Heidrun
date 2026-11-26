@@ -167,7 +167,7 @@
     <string name="setting_sound_highlight">Звук при выделении</string>
     <string name="setting_vibrate_highlight">Вибрация при выделении</string>
     <string name="setting_app_sounds">Звуки в приложении</string>
-    <string name="setting_app_sounds_desc">Короткие звуки для того, о чём молчат уведомления, пока Heydrun открыт: сообщения в открытом разговоре, ваши сообщения, подключение и отключение. С громкостью уведомлений.</string>
+    <string name="setting_app_sounds_desc">Короткие звуки для того, о чём молчат уведомления, пока Heydrun открыт: сообщения в открытом разговоре, ваши сообщения, подключение и отключение.</string>
     <string name="setting_sound_messages">Новые сообщения</string>
     <string name="setting_sound_mentions">Упоминания</string>
     <string name="setting_sound_private">Личные сообщения</string>
@@ -182,6 +182,11 @@
     <string name="setting_sound_connection">Подключение и отключение</string>
     <string name="setting_sound_sent">Отправленные сообщения</string>
     <string name="setting_sound_volume">Громкость звуков</string>
+    <string name="setting_sound_stream">Громкость звуков</string>
+    <string name="sound_stream_notification">Громкость уведомлений</string>
+    <string name="sound_stream_media">Громкость мультимедиа</string>
+    <string name="sound_stream_accessibility">Громкость спец. возможностей</string>
+    <string name="setting_sound_stream_desc">Какой регулятор громкости Android используют эти звуки. Громкость спец. возможностей — это громкость программы чтения с экрана, так что один регулятор управляет обоими.</string>
     <string name="setting_notif_categories">Категории уведомлений</string>
     <string name="setting_notif_categories_desc">Задайте звук, вибрацию и важность каждого типа уведомлений или отключите некоторые в настройках Android.</string>
     <string name="sound_play">Прослушать</string>

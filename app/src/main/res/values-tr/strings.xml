@@ -167,7 +167,7 @@
     <string name="setting_sound_highlight">Vurgu sesi</string>
     <string name="setting_vibrate_highlight">Vurgu titreşimi</string>
     <string name="setting_app_sounds">Uygulama içinde ses çal</string>
-    <string name="setting_app_sounds_desc">Heydrun açıkken bildirimlerin ses çıkarmadığı şeyler için kısa sesler: ekrandaki sohbetteki mesajlar, kendi mesajlarınız ve bağlanma ile bağlantı kesilmesi. Bildirim ses düzeyinde çalınır.</string>
+    <string name="setting_app_sounds_desc">Heydrun açıkken bildirimlerin ses çıkarmadığı şeyler için kısa sesler: ekrandaki sohbetteki mesajlar, kendi mesajlarınız ve bağlanma ile bağlantı kesilmesi.</string>
     <string name="setting_sound_messages">Yeni mesajlar</string>
     <string name="setting_sound_mentions">Bahsedilmeler</string>
     <string name="setting_sound_private">Özel mesajlar</string>
@@ -182,6 +182,11 @@
     <string name="setting_sound_connection">Bağlanma ve bağlantı kesilmesi</string>
     <string name="setting_sound_sent">Gönderdiğiniz mesajlar</string>
     <string name="setting_sound_volume">Ses düzeyi</string>
+    <string name="setting_sound_stream">Sesleri çalma düzeyi</string>
+    <string name="sound_stream_notification">Bildirim ses düzeyi</string>
+    <string name="sound_stream_media">Medya ses düzeyi</string>
+    <string name="sound_stream_accessibility">Erişilebilirlik ses düzeyi</string>
+    <string name="setting_sound_stream_desc">Bu seslerin hangi Android ses düzeyi denetimini izlediği. Erişilebilirlik ses düzeyi ekran okuyucunuzunkidir, böylece tek denetim ikisini de ayarlar.</string>
     <string name="setting_notif_categories">Bildirim kategorileri</string>
     <string name="setting_notif_categories_desc">Android ayarlarında her bildirim türünün sesini, titreşimini ve önemini ayarlayın ya da bazılarını kapatın.</string>
     <string name="sound_play">Çal</string>

@@ -167,7 +167,7 @@
     <string name="setting_sound_highlight">Hang kiemeléskor</string>
     <string name="setting_vibrate_highlight">Rezgés kiemeléskor</string>
     <string name="setting_app_sounds">Hangok lejátszása az alkalmazásban</string>
-    <string name="setting_app_sounds_desc">Rövid hangok arra, amiről az értesítések hallgatnak, amíg a Heydrun nyitva van: a megjelenített beszélgetés üzenetei, a saját üzeneteid, valamint a csatlakozás és bontás. Az értesítések hangerején.</string>
+    <string name="setting_app_sounds_desc">Rövid hangok arra, amiről az értesítések hallgatnak, amíg a Heydrun nyitva van: a megjelenített beszélgetés üzenetei, a saját üzeneteid, valamint a csatlakozás és bontás.</string>
     <string name="setting_sound_messages">Új üzenetek</string>
     <string name="setting_sound_mentions">Említések</string>
     <string name="setting_sound_private">Privát üzenetek</string>
@@ -182,6 +182,11 @@
     <string name="setting_sound_connection">Csatlakozás és bontás</string>
     <string name="setting_sound_sent">Elküldött üzeneteid</string>
     <string name="setting_sound_volume">Hangerő</string>
+    <string name="setting_sound_stream">Hangok lejátszása ezen a hangerőn</string>
+    <string name="sound_stream_notification">Értesítések hangereje</string>
+    <string name="sound_stream_media">Média hangereje</string>
+    <string name="sound_stream_accessibility">Kisegítő lehetőségek hangereje</string>
+    <string name="setting_sound_stream_desc">Az Android melyik hangerő-szabályozóját követik ezek a hangok. A kisegítő hangerő a képernyőolvasódé, így egy szabályozó állítja mindkettőt.</string>
     <string name="setting_notif_categories">Értesítési kategóriák</string>
     <string name="setting_notif_categories_desc">Az Android beállításaiban megadhatod az egyes értesítéstípusok hangját, rezgését és fontosságát, vagy kikapcsolhatod őket.</string>
     <string name="sound_play">Lejátszás</string>

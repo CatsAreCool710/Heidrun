@@ -167,7 +167,7 @@
     <string name="setting_sound_highlight">Dźwięk przy podświetleniu</string>
     <string name="setting_vibrate_highlight">Wibracja przy podświetleniu</string>
     <string name="setting_app_sounds">Odtwarzaj dźwięki w aplikacji</string>
-    <string name="setting_app_sounds_desc">Krótkie dźwięki dla tego, o czym powiadomienia milczą, gdy Heydrun jest otwarty: wiadomości w rozmowie na ekranie, Twoje wiadomości oraz łączenie i rozłączanie. Z głośnością powiadomień.</string>
+    <string name="setting_app_sounds_desc">Krótkie dźwięki dla tego, o czym powiadomienia milczą, gdy Heydrun jest otwarty: wiadomości w rozmowie na ekranie, Twoje wiadomości oraz łączenie i rozłączanie.</string>
     <string name="setting_sound_messages">Nowe wiadomości</string>
     <string name="setting_sound_mentions">Wzmianki</string>
     <string name="setting_sound_private">Prywatne wiadomości</string>
@@ -182,6 +182,11 @@
     <string name="setting_sound_connection">Łączenie i rozłączanie</string>
     <string name="setting_sound_sent">Wysyłane wiadomości</string>
     <string name="setting_sound_volume">Głośność dźwięków</string>
+    <string name="setting_sound_stream">Odtwarzaj dźwięki z głośnością</string>
+    <string name="sound_stream_notification">Głośność powiadomień</string>
+    <string name="sound_stream_media">Głośność multimediów</string>
+    <string name="sound_stream_accessibility">Głośność ułatwień dostępu</string>
+    <string name="setting_sound_stream_desc">Którą regulację głośności Androida stosują te dźwięki. Głośność ułatwień dostępu to głośność czytnika ekranu, więc jedna regulacja ustawia obie.</string>
     <string name="setting_notif_categories">Kategorie powiadomień</string>
     <string name="setting_notif_categories_desc">W ustawieniach Androida ustaw dźwięk, wibracje i ważność każdego rodzaju powiadomień albo wyłącz niektóre.</string>
     <string name="sound_play">Odtwórz</string>

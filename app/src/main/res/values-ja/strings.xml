@@ -167,7 +167,7 @@
     <string name="setting_sound_highlight">ハイライト時に音</string>
     <string name="setting_vibrate_highlight">ハイライト時に振動</string>
     <string name="setting_app_sounds">アプリ内でサウンドを再生</string>
-    <string name="setting_app_sounds_desc">Heydrun を開いている間、通知では鳴らないものに短いサウンドを鳴らします: 表示中の会話のメッセージ、自分のメッセージ、接続と切断。通知の音量で再生します。</string>
+    <string name="setting_app_sounds_desc">Heydrun を開いている間、通知では鳴らないものに短いサウンドを鳴らします: 表示中の会話のメッセージ、自分のメッセージ、接続と切断。</string>
     <string name="setting_sound_messages">新しいメッセージ</string>
     <string name="setting_sound_mentions">メンション</string>
     <string name="setting_sound_private">プライベートメッセージ</string>
@@ -182,6 +182,11 @@
     <string name="setting_sound_connection">接続と切断</string>
     <string name="setting_sound_sent">送信したメッセージ</string>
     <string name="setting_sound_volume">サウンドの音量</string>
+    <string name="setting_sound_stream">サウンドの音量</string>
+    <string name="sound_stream_notification">通知の音量</string>
+    <string name="sound_stream_media">メディアの音量</string>
+    <string name="sound_stream_accessibility">ユーザー補助の音量</string>
+    <string name="setting_sound_stream_desc">これらのサウンドが従う Android の音量。ユーザー補助の音量はスクリーンリーダーの音量なので、1 つの操作で両方を調整できます。</string>
     <string name="setting_notif_categories">通知カテゴリ</string>
     <string name="setting_notif_categories_desc">通知の種類ごとの音、バイブレーション、重要度を Android の設定で変更したり、オフにしたりできます。</string>
     <string name="sound_play">再生</string>

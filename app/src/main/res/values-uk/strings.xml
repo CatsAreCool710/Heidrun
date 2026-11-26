@@ -167,7 +167,7 @@
     <string name="setting_sound_highlight">Звук при виділенні</string>
     <string name="setting_vibrate_highlight">Вібрація при виділенні</string>
     <string name="setting_app_sounds">Звуки в застосунку</string>
-    <string name="setting_app_sounds_desc">Короткі звуки для того, про що мовчать сповіщення, поки Heydrun відкритий: повідомлення у відкритій розмові, ваші повідомлення, підключення та відключення. З гучністю сповіщень.</string>
+    <string name="setting_app_sounds_desc">Короткі звуки для того, про що мовчать сповіщення, поки Heydrun відкритий: повідомлення у відкритій розмові, ваші повідомлення, підключення та відключення.</string>
     <string name="setting_sound_messages">Нові повідомлення</string>
     <string name="setting_sound_mentions">Згадки</string>
     <string name="setting_sound_private">Особисті повідомлення</string>
@@ -182,6 +182,11 @@
     <string name="setting_sound_connection">Підключення та відключення</string>
     <string name="setting_sound_sent">Надіслані повідомлення</string>
     <string name="setting_sound_volume">Гучність звуків</string>
+    <string name="setting_sound_stream">Гучність звуків</string>
+    <string name="sound_stream_notification">Гучність сповіщень</string>
+    <string name="sound_stream_media">Гучність медіа</string>
+    <string name="sound_stream_accessibility">Гучність спеціальних можливостей</string>
+    <string name="setting_sound_stream_desc">Який регулятор гучності Android використовують ці звуки. Гучність спеціальних можливостей — це гучність програми зчитування, тож один регулятор керує обома.</string>
     <string name="setting_notif_categories">Категорії сповіщень</string>
     <string name="setting_notif_categories_desc">Налаштуйте звук, вібрацію та важливість кожного типу сповіщень або вимкніть деякі в налаштуваннях Android.</string>
     <string name="sound_play">Прослухати</string>

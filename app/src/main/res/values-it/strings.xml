@@ -167,7 +167,7 @@
     <string name="setting_sound_highlight">Suono su evidenziazione</string>
     <string name="setting_vibrate_highlight">Vibra su evidenziazione</string>
     <string name="setting_app_sounds">Riproduci suoni nell\'app</string>
-    <string name="setting_app_sounds_desc">Brevi suoni per ciò che le notifiche tacciono con Heydrun aperto: messaggi nella conversazione sullo schermo, i tuoi messaggi, connessioni e disconnessioni. Al volume delle notifiche.</string>
+    <string name="setting_app_sounds_desc">Brevi suoni per ciò che le notifiche tacciono con Heydrun aperto: messaggi nella conversazione sullo schermo, i tuoi messaggi, connessioni e disconnessioni.</string>
     <string name="setting_sound_messages">Nuovi messaggi</string>
     <string name="setting_sound_mentions">Menzioni</string>
     <string name="setting_sound_private">Messaggi privati</string>
@@ -182,6 +182,11 @@
     <string name="setting_sound_connection">Connessione e disconnessione</string>
     <string name="setting_sound_sent">Messaggi che invii</string>
     <string name="setting_sound_volume">Volume dei suoni</string>
+    <string name="setting_sound_stream">Riproduci i suoni con</string>
+    <string name="sound_stream_notification">Volume notifiche</string>
+    <string name="sound_stream_media">Volume multimediale</string>
+    <string name="sound_stream_accessibility">Volume accessibilità</string>
+    <string name="setting_sound_stream_desc">Quale controllo del volume di Android seguono questi suoni. Il volume accessibilità è quello del tuo screen reader, così un solo controllo li regola entrambi.</string>
     <string name="setting_notif_categories">Categorie di notifiche</string>
     <string name="setting_notif_categories_desc">Imposta suono, vibrazione e importanza di ogni tipo di notifica, o disattivane alcune, nelle impostazioni di Android.</string>
     <string name="sound_play">Riproduci</string>

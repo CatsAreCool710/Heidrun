@@ -99,6 +99,7 @@ import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.stateDescription
 import com.boxlabs.hexdroid.AppSound
+import com.boxlabs.hexdroid.AppSoundStream
 import com.boxlabs.hexdroid.SpeechEngine
 import kotlinx.coroutines.CancellationException
 import androidx.compose.runtime.LaunchedEffect
@@ -1916,6 +1917,20 @@ fun SettingsScreen(
                                 stateDescription = volumeValue
                             },
                         )
+                    }
+                }
+                item(key = "app_sound_stream") {
+                    Column(Modifier.fillMaxWidth()) {
+                        ChoicePicker(
+                            label = stringResource(R.string.setting_sound_stream),
+                            choices = listOf(
+                                AppSoundStream.NOTIFICATION to stringResource(R.string.sound_stream_notification),
+                                AppSoundStream.MEDIA to stringResource(R.string.sound_stream_media),
+                                AppSoundStream.ACCESSIBILITY to stringResource(R.string.sound_stream_accessibility),
+                            ),
+                            current = s.appSoundStream,
+                        ) { v -> onUpdate { copy(appSoundStream = v) } }
+                        Text(stringResource(R.string.setting_sound_stream_desc), style = MaterialTheme.typography.bodySmall)
                     }
                 }
             }

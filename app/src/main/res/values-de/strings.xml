@@ -167,7 +167,7 @@
     <string name="setting_sound_highlight">Ton bei Highlight</string>
     <string name="setting_vibrate_highlight">Vibration bei Highlight</string>
     <string name="setting_app_sounds">Töne in der App abspielen</string>
-    <string name="setting_app_sounds_desc">Kurze Töne für das, worüber Benachrichtigungen schweigen, während Heydrun offen ist: Nachrichten in der angezeigten Unterhaltung, deine eigenen Nachrichten sowie Verbinden und Trennen. Mit der Benachrichtigungslautstärke.</string>
+    <string name="setting_app_sounds_desc">Kurze Töne für das, worüber Benachrichtigungen schweigen, während Heydrun offen ist: Nachrichten in der angezeigten Unterhaltung, deine eigenen Nachrichten sowie Verbinden und Trennen.</string>
     <string name="setting_sound_messages">Neue Nachrichten</string>
     <string name="setting_sound_mentions">Erwähnungen</string>
     <string name="setting_sound_private">Private Nachrichten</string>
@@ -182,6 +182,11 @@
     <string name="setting_sound_connection">Verbinden und Trennen</string>
     <string name="setting_sound_sent">Gesendete Nachrichten</string>
     <string name="setting_sound_volume">Lautstärke der Töne</string>
+    <string name="setting_sound_stream">Töne abspielen mit</string>
+    <string name="sound_stream_notification">Benachrichtigungslautstärke</string>
+    <string name="sound_stream_media">Medienlautstärke</string>
+    <string name="sound_stream_accessibility">Bedienungshilfen-Lautstärke</string>
+    <string name="setting_sound_stream_desc">Welcher Android-Lautstärkeregler für diese Töne gilt. Die Bedienungshilfen-Lautstärke ist die deines Screenreaders, so regelt ein Regler beides.</string>
     <string name="setting_notif_categories">Benachrichtigungskategorien</string>
     <string name="setting_notif_categories_desc">Lege in den Android-Einstellungen Ton, Vibration und Wichtigkeit jeder Benachrichtigungsart fest oder schalte einige aus.</string>
     <string name="sound_play">Abspielen</string>

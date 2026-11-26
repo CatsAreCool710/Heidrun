@@ -420,7 +420,10 @@ class SettingsRepository(private val ctx: Context) {
                 appSoundCustom = o.optJSONObject("appSoundCustom")?.let { m ->
                     m.keys().asSequence().mapNotNull { k -> m.optString(k).takeIf { it.isNotBlank() }?.let { k to it } }.toMap()
                 } ?: emptyMap(),
-                appSoundVolume = o.optDouble("appSoundVolume", 0.7).toFloat().coerceIn(0f, 1f),
+                appSoundVolume = o.optDouble("appSoundVolume", 1.0).toFloat().coerceIn(0f, 1f),
+                appSoundStream = runCatching {
+                    com.boxlabs.hexdroid.AppSoundStream.valueOf(o.optString("appSoundStream", "NOTIFICATION"))
+                }.getOrDefault(com.boxlabs.hexdroid.AppSoundStream.NOTIFICATION),
 
                 loggingEnabled = o.optBoolean("loggingEnabled", false),
                 logServerBuffer = o.optBoolean("logServerBuffer", false),
@@ -570,6 +573,7 @@ class SettingsRepository(private val ctx: Context) {
         o.put("appSoundsOff", JSONArray(s.appSoundsOff.sorted()))
         o.put("appSoundCustom", JSONObject(s.appSoundCustom))
         o.put("appSoundVolume", s.appSoundVolume.toDouble())
+        o.put("appSoundStream", s.appSoundStream.name)
 
         o.put("loggingEnabled", s.loggingEnabled)
         o.put("logServerBuffer", s.logServerBuffer)

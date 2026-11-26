@@ -167,7 +167,7 @@
     <string name="setting_sound_highlight">صوت عند التمييز</string>
     <string name="setting_vibrate_highlight">اهتزاز عند التمييز</string>
     <string name="setting_app_sounds">تشغيل الأصوات داخل التطبيق</string>
-    <string name="setting_app_sounds_desc">أصوات قصيرة لما لا تُنبّه عنه الإشعارات أثناء فتح Heydrun: الرسائل في المحادثة الظاهرة، ورسائلك، والاتصال وقطعه. تُشغَّل بمستوى صوت الإشعارات.</string>
+    <string name="setting_app_sounds_desc">أصوات قصيرة لما لا تُنبّه عنه الإشعارات أثناء فتح Heydrun: الرسائل في المحادثة الظاهرة، ورسائلك، والاتصال وقطعه.</string>
     <string name="setting_sound_messages">الرسائل الجديدة</string>
     <string name="setting_sound_mentions">الإشارات</string>
     <string name="setting_sound_private">الرسائل الخاصة</string>
@@ -182,6 +182,11 @@
     <string name="setting_sound_connection">الاتصال وقطع الاتصال</string>
     <string name="setting_sound_sent">الرسائل التي ترسلها</string>
     <string name="setting_sound_volume">مستوى الصوت</string>
+    <string name="setting_sound_stream">تشغيل الأصوات بمستوى صوت</string>
+    <string name="sound_stream_notification">مستوى صوت الإشعارات</string>
+    <string name="sound_stream_media">مستوى صوت الوسائط</string>
+    <string name="sound_stream_accessibility">مستوى صوت تسهيل الاستخدام</string>
+    <string name="setting_sound_stream_desc">أي من أدوات التحكم في مستوى الصوت في Android تتبعها هذه الأصوات. مستوى صوت تسهيل الاستخدام هو مستوى قارئ الشاشة، فيضبط عنصر تحكم واحد الاثنين.</string>
     <string name="setting_notif_categories">فئات الإشعارات</string>
     <string name="setting_notif_categories_desc">اضبط صوت كل نوع من الإشعارات واهتزازه وأهميته، أو أوقف بعضها، من إعدادات Android.</string>
     <string name="sound_play">تشغيل</string>

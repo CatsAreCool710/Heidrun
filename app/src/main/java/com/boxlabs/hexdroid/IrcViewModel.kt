@@ -561,8 +561,15 @@ class IrcViewModel(
     @Volatile internal var lastUserCommandAtMs = 0L
     /** Reads lines aloud when the user chose text-to-speech over the screen reader. */
     internal val ttsSpeaker by lazy { TtsSpeaker(appContext) }
-    /** The app's own sounds; loaded the first time one is wanted. */
-    internal val appSounds by lazy { AppSounds(appContext) }
+    /** The app's own sounds, for the volume they follow; made the first time one is wanted. */
+    private var soundPlayer: Pair<AppSoundStream, AppSounds>? = null
+
+    /** The sound player for [stream], replacing one made for another: its audio type is fixed. */
+    @Synchronized
+    internal fun appSoundsFor(stream: AppSoundStream): AppSounds {
+        soundPlayer?.let { (s, p) -> if (s == stream) return p; p.release() }
+        return AppSounds(appContext, stream).also { soundPlayer = stream to it }
+    }
     /** A /notice just sent sounds as a notice, not again as the message line it echoes as. */
     @Volatile internal var ownSoundQuietUntilMs = 0L
     /** The connection alert last read aloud, keyed "netId|text", and when: see firstConnAlert. */
@@ -3755,7 +3762,7 @@ fun startAddNetwork() {
     override fun onCleared() {
         super.onCleared()
         ttsSpeaker.shutdown()
-        appSounds.release()
+        soundPlayer?.second?.release()
         flushHeldOwnLines()
         val cm = appContext.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager
         networkCallback?.let { cb -> runCatching { cm?.unregisterNetworkCallback(cb) } }

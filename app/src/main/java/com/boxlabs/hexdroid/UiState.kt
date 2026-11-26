@@ -179,6 +179,12 @@ enum class VibrateIntensity { LOW, MEDIUM, HIGH }
 /** Whether a message read aloud starts with the nick or with the message. */
 enum class SpeechOrder { NICK_FIRST, MESSAGE_FIRST }
 
+/**
+ * Which of Android's volume controls the app's sounds follow. Accessibility is the screen
+ * reader's own volume, so one control can set both.
+ */
+enum class AppSoundStream { NOTIFICATION, MEDIA, ACCESSIBILITY }
+
 /** Where the time goes in a line read aloud. OFF is used while the chat hides timestamps. */
 enum class SpeechTime { OFF, BEFORE, AFTER }
 
@@ -352,7 +358,9 @@ data class UiSettings(
     val appSoundsOff: Set<String> = emptySet(),
     /** Sounds the user picked in place of Heydrun's, by [AppSound.toggle], as content URIs. */
     val appSoundCustom: Map<String, String> = emptyMap(),
-    val appSoundVolume: Float = 0.7f,
+    val appSoundVolume: Float = 1.0f,
+    /** Which of Android's volumes the app's sounds follow. */
+    val appSoundStream: AppSoundStream = AppSoundStream.NOTIFICATION,
 
     val loggingEnabled: Boolean = false,
     val logServerBuffer: Boolean = false,

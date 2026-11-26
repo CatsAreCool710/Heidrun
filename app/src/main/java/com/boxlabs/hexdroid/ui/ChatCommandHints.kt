@@ -82,6 +82,7 @@ internal val IRC_COMMANDS = listOf(
 
     // Channels
     IrcCommand("join", "/join <channel> [key]", R.string.cmd_join),
+    IrcCommand("j", "/j <channel> [key]", R.string.cmd_join),
     IrcCommand("part", "/part [channel] [reason]", R.string.cmd_part),
     IrcCommand("cycle", "/cycle [channel]", R.string.cmd_cycle),
     IrcCommand("topic", "/topic [new topic]", R.string.cmd_topic),
@@ -93,6 +94,8 @@ internal val IRC_COMMANDS = listOf(
     // Buffer management
     IrcCommand("clear", "/clear", R.string.cmd_clear),
     IrcCommand("close", "/close", R.string.cmd_close),
+    IrcCommand("wc", "/wc", R.string.cmd_close),
+    IrcCommand("window", "/window <number> | goto <name> | next | prev | list | close", R.string.cmd_window),
     IrcCommand("closekey", "/closekey <net::buffer>", R.string.cmd_closekey),
     IrcCommand("find", "/find <text>", R.string.cmd_find),
     IrcCommand("grep", "/grep <text>", R.string.cmd_grep),
@@ -177,6 +180,7 @@ internal val IRC_COMMANDS = listOf(
 
     // Query / services shorthands
     IrcCommand("query", "/query <nick> [message]", R.string.cmd_query),
+    IrcCommand("q", "/q <nick> [message]", R.string.cmd_query),
     IrcCommand("ns", "/ns <command>", R.string.cmd_ns),
     IrcCommand("cs", "/cs <command>", R.string.cmd_cs),
     IrcCommand("as", "/as <command>", R.string.cmd_as),

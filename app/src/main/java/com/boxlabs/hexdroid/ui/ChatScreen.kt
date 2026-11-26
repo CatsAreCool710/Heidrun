@@ -1881,6 +1881,7 @@ fun ChatScreen(
     val orderedKeys = state.networks.flatMap { n ->
         buffersByNet[n.id]?.let { g -> listOfNotNull(g.serverKey) + g.others } ?: emptyList()
     }
+    SideEffect { viewModel?.conversationOrder = orderedKeys }
     var showSwitcher by remember { mutableStateOf(false) }
     fun goToRelative(step: Int) {
         if (orderedKeys.isEmpty()) return

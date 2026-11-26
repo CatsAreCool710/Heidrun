@@ -1819,6 +1819,9 @@
     <string name="cmd_names">Toont de gebruikers in een kanaal</string>
     <string name="cmd_clear">Wist de huidige buffer</string>
     <string name="cmd_close">Sluit de huidige buffer</string>
+    <string name="cmd_window">Naar een gesprek gaan op nummer of naam, zoals in irssi</string>
+    <string name="window_no_such">Geen gesprek %1$s</string>
+    <string name="window_usage">Gebruik: /window &lt;nummer&gt;, /window goto &lt;naam&gt;, /window next, /window prev, /window list, /window close</string>
     <string name="cmd_closekey">Sluit een specifieke buffer op basis van de sleutel</string>
     <string name="cmd_find">Zoekt in de berichten van de huidige buffer</string>
     <string name="cmd_grep">Alias voor /find</string>

@@ -1819,6 +1819,9 @@
     <string name="cmd_names">列出频道中的用户</string>
     <string name="cmd_clear">清空当前缓冲区</string>
     <string name="cmd_close">关闭当前缓冲区</string>
+    <string name="cmd_window">像 irssi 一样按编号或名称转到对话</string>
+    <string name="window_no_such">没有对话 %1$s</string>
+    <string name="window_usage">用法：/window &lt;编号&gt;、/window goto &lt;名称&gt;、/window next、/window prev、/window list、/window close</string>
     <string name="cmd_closekey">按键名关闭指定的缓冲区</string>
     <string name="cmd_find">在当前缓冲区中搜索消息</string>
     <string name="cmd_grep">/find 的别名</string>

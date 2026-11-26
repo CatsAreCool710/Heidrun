@@ -1819,6 +1819,9 @@
     <string name="cmd_names">Egy csatorna felhasználóinak listázása</string>
     <string name="cmd_clear">A jelenlegi puffer törlése</string>
     <string name="cmd_close">A jelenlegi puffer bezárása</string>
+    <string name="cmd_window">Ugrás beszélgetésre szám vagy név szerint, mint az irssiben</string>
+    <string name="window_no_such">Nincs %1$s beszélgetés</string>
+    <string name="window_usage">Használat: /window &lt;szám&gt;, /window goto &lt;név&gt;, /window next, /window prev, /window list, /window close</string>
     <string name="cmd_closekey">Adott puffer bezárása kulcs alapján</string>
     <string name="cmd_find">Keresés a jelenlegi puffer üzeneteiben</string>
     <string name="cmd_grep">A /find másik neve</string>

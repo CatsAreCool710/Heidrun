@@ -1819,6 +1819,9 @@
     <string name="cmd_names">Показує користувачів каналу</string>
     <string name="cmd_clear">Очищає поточний буфер</string>
     <string name="cmd_close">Закриває поточний буфер</string>
+    <string name="cmd_window">Перейти до розмови за номером або назвою, як в irssi</string>
+    <string name="window_no_such">Немає розмови %1$s</string>
+    <string name="window_usage">Використання: /window &lt;номер&gt;, /window goto &lt;назва&gt;, /window next, /window prev, /window list, /window close</string>
     <string name="cmd_closekey">Закриває конкретний буфер за його ключем</string>
     <string name="cmd_find">Шукає повідомлення в поточному буфері</string>
     <string name="cmd_grep">Те саме, що /find</string>

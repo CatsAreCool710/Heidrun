@@ -1819,6 +1819,9 @@
     <string name="cmd_names">チャンネルのユーザーを一覧表示します</string>
     <string name="cmd_clear">現在のバッファを消去します</string>
     <string name="cmd_close">現在のバッファを閉じます</string>
+    <string name="cmd_window">irssi のように番号か名前で会話へ移動</string>
+    <string name="window_no_such">会話 %1$s はありません</string>
+    <string name="window_usage">使い方: /window &lt;番号&gt;、/window goto &lt;名前&gt;、/window next、/window prev、/window list、/window close</string>
     <string name="cmd_closekey">キーで指定したバッファを閉じます</string>
     <string name="cmd_find">現在のバッファ内のメッセージを検索します</string>
     <string name="cmd_grep">/find の別名</string>

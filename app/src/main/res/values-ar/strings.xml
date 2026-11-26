@@ -1819,6 +1819,9 @@
     <string name="cmd_names">يسرد مستخدمي قناة</string>
     <string name="cmd_clear">يمسح المخزن المؤقت الحالي</string>
     <string name="cmd_close">يغلق المخزن المؤقت الحالي</string>
+    <string name="cmd_window">الانتقال إلى محادثة برقمها أو اسمها، كما في irssi</string>
+    <string name="window_no_such">لا توجد محادثة %1$s</string>
+    <string name="window_usage">الاستخدام: /window &lt;رقم&gt;، /window goto &lt;اسم&gt;، /window next، /window prev، /window list، /window close</string>
     <string name="cmd_closekey">يغلق مخزناً مؤقتاً محدداً حسب مفتاحه</string>
     <string name="cmd_find">يبحث في رسائل المخزن المؤقت الحالي</string>
     <string name="cmd_grep">اختصار لـ ‎/find</string>

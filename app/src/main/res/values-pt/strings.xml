@@ -1819,6 +1819,9 @@
     <string name="cmd_names">Lista os utilizadores de um canal</string>
     <string name="cmd_clear">Limpa o buffer atual</string>
     <string name="cmd_close">Fecha o buffer atual</string>
+    <string name="cmd_window">Ir para uma conversa por número ou nome, como no irssi</string>
+    <string name="window_no_such">Nenhuma conversa %1$s</string>
+    <string name="window_usage">Uso: /window &lt;número&gt;, /window goto &lt;nome&gt;, /window next, /window prev, /window list, /window close</string>
     <string name="cmd_closekey">Fecha um buffer específico pela sua chave</string>
     <string name="cmd_find">Procura mensagens no buffer atual</string>
     <string name="cmd_grep">Alias de /find</string>

@@ -1819,6 +1819,9 @@
     <string name="cmd_names">Liste les utilisateurs d\'un canal</string>
     <string name="cmd_clear">Vide le tampon actuel</string>
     <string name="cmd_close">Ferme le tampon actuel</string>
+    <string name="cmd_window">Aller à une conversation par numéro ou nom, comme dans irssi</string>
+    <string name="window_no_such">Aucune conversation %1$s</string>
+    <string name="window_usage">Utilisation : /window &lt;numéro&gt;, /window goto &lt;nom&gt;, /window next, /window prev, /window list, /window close</string>
     <string name="cmd_closekey">Ferme un tampon précis à partir de sa clé</string>
     <string name="cmd_find">Recherche des messages dans le tampon actuel</string>
     <string name="cmd_grep">Alias de /find</string>

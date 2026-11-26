@@ -115,7 +115,7 @@ With a Bluetooth or USB keyboard:
 | Ctrl+J | Jump to the first unread message |
 | Ctrl+End | Jump to the newest message |
 
-The keys that change conversation and edit the line are irssi's, so they work as they do there.
+The keys that change conversation and edit the line are irssi's, so they work as they do there. So do the commands `/window 3`, `/window goto rust`, `/window next`, `/window prev`, `/window list` and `/window close`, and the short forms `/w`, `/wc`, `/j` and `/q`.
 
 Up and Down only recall messages when the cursor is on the first line, so they still move the cursor in a message with several lines.
 

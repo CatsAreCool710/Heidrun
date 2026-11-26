@@ -273,6 +273,14 @@ private suspend fun IrcViewModel.runSingleInput(
         val cmdLine = strippedForCommandCheck.drop(1).trim()
         val cmd = cmdLine.substringBefore(' ').lowercase()
 
+        // irssi's short forms.
+        val shortFor = when (cmd) { "j" -> "join"; "q" -> "query"; "wc" -> "close"; "win", "w" -> "window"; else -> null }
+        if (shortFor != null) {
+            val rest = cmdLine.substringAfter(' ', "")
+            runInput("/" + shortFor + (if (rest.isNotBlank()) " $rest" else ""), aliasDepth, currentKey, fromUser, pasteConfirmed)
+            return
+        }
+
         // Records a typed /join so the JOIN handler switches to the channel even during
         // post-reconnect suppression. Only the channel list of /join #a,#b [key] is used.
         if (cmd == "join") {
@@ -314,6 +322,43 @@ private suspend fun IrcViewModel.runSingleInput(
                     )
                     else -> say("*** " + appContext.getString(R.string.vm_age_usage))
                 }
+            }
+            "window" -> {
+                // /window <n>, /window goto <name>, /window next | prev, /window list,
+                // /window close, as in irssi. Numbers follow the conversation list.
+                val order = conversationOrder
+                val args = cmdLine.substringAfter(' ', "").trim()
+                val sub = args.substringBefore(' ').lowercase()
+                val arg = args.substringAfter(' ', "").trim()
+                val say = { t: String -> append(currentKey, from = null, text = "*** $t", isLocal = true, doNotify = false) }
+                fun step(by: Int) {
+                    if (order.isEmpty()) return
+                    val i = order.indexOf(currentKey).coerceAtLeast(0)
+                    openBuffer(order[(i + by).mod(order.size)])
+                }
+                fun nameOf(k: String): String {
+                    val (n, b) = splitKey(k)
+                    return if (b == "*server*") (_state.value.networks.firstOrNull { it.id == n }?.name ?: n) else b
+                }
+                when {
+                    sub.toIntOrNull() != null -> order.getOrNull(sub.toInt() - 1)?.let { openBuffer(it) }
+                        ?: say(appContext.getString(R.string.window_no_such, sub))
+                    sub == "next" || sub == "n" -> step(1)
+                    sub == "prev" || sub == "previous" || sub == "p" -> step(-1)
+                    sub == "close" || sub == "kill" -> runInput("/close", aliasDepth, currentKey, fromUser, pasteConfirmed)
+                    sub == "list" || sub.isEmpty() -> say(order.withIndex().joinToString(", ") { (i, k) -> "${i + 1} ${nameOf(k)}" })
+                    sub == "goto" || sub == "g" -> {
+                        val want = arg.lowercase()
+                        if (want.isEmpty()) { say(appContext.getString(R.string.window_usage)); return }
+                        // The exact name first, then one that starts with it, then one containing it.
+                        val hit = order.firstOrNull { nameOf(it).lowercase() == want }
+                            ?: order.firstOrNull { nameOf(it).lowercase().trimStart('#', '&').startsWith(want.trimStart('#', '&')) }
+                            ?: order.firstOrNull { nameOf(it).lowercase().contains(want.trimStart('#', '&')) }
+                        if (hit != null) openBuffer(hit) else say(appContext.getString(R.string.window_no_such, arg))
+                    }
+                    else -> say(appContext.getString(R.string.window_usage))
+                }
+                return
             }
             "quit", "disconnect" -> {
                 // User-initiated disconnect: send QUIT and mark the network as manually

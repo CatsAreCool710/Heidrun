@@ -1819,6 +1819,9 @@
     <string name="cmd_names">Listet die Benutzer eines Kanals auf</string>
     <string name="cmd_clear">Leert den aktuellen Puffer</string>
     <string name="cmd_close">Schließt den aktuellen Puffer</string>
+    <string name="cmd_window">Zu einer Unterhaltung nach Nummer oder Name wechseln, wie in irssi</string>
+    <string name="window_no_such">Keine Unterhaltung %1$s</string>
+    <string name="window_usage">Verwendung: /window &lt;Nummer&gt;, /window goto &lt;Name&gt;, /window next, /window prev, /window list, /window close</string>
     <string name="cmd_closekey">Schließt einen bestimmten Puffer anhand des Schlüssels</string>
     <string name="cmd_find">Durchsucht die Nachrichten im aktuellen Puffer</string>
     <string name="cmd_grep">Alias für /find</string>

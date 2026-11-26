@@ -623,7 +623,12 @@
     <string name="network_bouncer_network_label">Nombre de la red (opcional)</string>
     <string name="network_bouncer_network_help">Qué red de origen del bouncer usa este perfil (p. ej. \"afternet\", \"libera\"). Se combina con el campo de usuario del bouncer de arriba y, según el método de autenticación que elijas, va en SASL o en la línea PASS.</string>
     <string name="network_bouncer_clientid_label">ID de cliente (opcional)</string>
-    <string name="network_bouncer_clientid_help">Un identificador corto para este dispositivo, p. ej. \"phone\" o \"heydrun\". Habilita búferes e historial por cliente cuando el bouncer lo admite (ZNC clientbuffer, historial por cliente de soju). Déjalo vacío para compartir un único búfer entre todos los clientes.</string>
+    <string name="network_bouncer_clientid_help">Un nombre corto para este dispositivo, como \"phone\". ZNC lo conecta como user@phone/network, y módulos como clientbuffer lo usan para guardar la posición de este dispositivo aparte de tus otros clientes; soju guarda el historial por dispositivo. Déjalo vacío para compartir un búfer con tus otros clientes.</string>
+    <string name="network_znc_playback_label">Reproducción</string>
+    <string name="network_znc_playback_missed">Mensajes perdidos</string>
+    <string name="network_znc_playback_all">Todo lo que guardó ZNC</string>
+    <string name="network_znc_playback_off">Desactivado</string>
+    <string name="network_znc_playback_help">Usa el módulo playback de ZNC, si está cargado. Mensajes perdidos reproduce lo que llegó desde que Heydrun vio por última vez cada canal y conversación privada. Todo reproduce todo lo que ZNC guardó cada vez que te conectas. Desactivado deja que ZNC reproduzca sus búferes a su manera.</string>
     <string name="network_server_password_label">Contraseña del servidor (PASS)</string>
     <string name="network_enable_sasl">Activar SASL</string>
     <string name="network_sasl_mechanism_label">Mecanismo</string>

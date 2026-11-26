@@ -210,6 +210,8 @@ fun NetworkEditScreen(
     var bouncerKindExpanded by remember { mutableStateOf(false) }
     var bouncerNetworkName by remember(n0.id) { mutableStateOf(n0.bouncerNetworkName ?: "") }
     var bouncerClientId by remember(n0.id) { mutableStateOf(n0.bouncerClientId ?: "") }
+    var zncPlayback by remember(n0.id) { mutableStateOf(n0.zncPlayback) }
+    var zncPlaybackExpanded by remember { mutableStateOf(false) }
     var encoding by remember(n0.id) { mutableStateOf(n0.encoding) }
     var encodingExpanded by remember { mutableStateOf(false) }
 
@@ -493,6 +495,7 @@ fun NetworkEditScreen(
                                 bouncerKind = if (isBouncer) bouncerKind else com.boxlabs.hexdroid.BouncerKind.NONE,
                                 bouncerNetworkName = bouncerNetworkName.trim().takeIf { it.isNotBlank() },
                                 bouncerClientId = bouncerClientId.trim().takeIf { it.isNotBlank() },
+                                zncPlayback = zncPlayback,
                                 autoCommandDelaySeconds = postDelayText.toIntOrNull() ?: 0,
                                 serviceAuthCommand = serviceAuthCommand.trim().takeIf { it.isNotBlank() },
                                 autoCommandsText = autoCommandsText,
@@ -1018,10 +1021,62 @@ fun NetworkEditScreen(
                                         value = bouncerClientId,
                                         onValueChange = { bouncerClientId = it },
                                         label = { Text(stringResource(R.string.network_bouncer_clientid_label)) },
+                                        supportingText = { Text(stringResource(R.string.network_bouncer_clientid_help)) },
                                         singleLine = true,
                                         modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                                         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next, autoCorrectEnabled = false)
                                     )
+                                }
+                                // How ZNC's playback module is used.
+                                AnimatedVisibility(visible = bouncerKind == com.boxlabs.hexdroid.BouncerKind.ZNC) {
+                                    Column(Modifier.fillMaxWidth().padding(top = 8.dp)) {
+                                        val playbackText = stringResource(when (zncPlayback) {
+                                            com.boxlabs.hexdroid.ZncPlayback.OFF -> R.string.network_znc_playback_off
+                                            com.boxlabs.hexdroid.ZncPlayback.MISSED -> R.string.network_znc_playback_missed
+                                            com.boxlabs.hexdroid.ZncPlayback.ALL -> R.string.network_znc_playback_all
+                                        })
+                                        ExposedDropdownMenuBox(
+                                            expanded = zncPlaybackExpanded,
+                                            onExpandedChange = { zncPlaybackExpanded = it }
+                                        ) {
+                                            Box(Modifier.dropdownSemantics(stringResource(R.string.network_znc_playback_label), playbackText) { zncPlaybackExpanded = !zncPlaybackExpanded }) {
+                                                OutlinedTextField(
+                                                    value = playbackText,
+                                                    onValueChange = {},
+                                                    readOnly = true,
+                                                    modifier = Modifier
+                                                        .fillMaxWidth()
+                                                        .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
+                                                        .dpadActivate { zncPlaybackExpanded = !zncPlaybackExpanded },
+                                                    label = { Text(stringResource(R.string.network_znc_playback_label)) },
+                                                    trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = zncPlaybackExpanded) }
+                                                )
+                                            }
+                                            ExposedDropdownMenu(
+                                                expanded = zncPlaybackExpanded,
+                                                onDismissRequest = { zncPlaybackExpanded = false }
+                                            ) {
+                                                listOf(
+                                                    com.boxlabs.hexdroid.ZncPlayback.MISSED to R.string.network_znc_playback_missed,
+                                                    com.boxlabs.hexdroid.ZncPlayback.ALL to R.string.network_znc_playback_all,
+                                                    com.boxlabs.hexdroid.ZncPlayback.OFF to R.string.network_znc_playback_off,
+                                                ).forEach { (mode, labelRes) ->
+                                                    DropdownMenuItem(
+                                                        text = { Text(stringResource(labelRes)) },
+                                                        onClick = {
+                                                            zncPlayback = mode
+                                                            zncPlaybackExpanded = false
+                                                        }
+                                                    )
+                                                }
+                                            }
+                                        }
+                                        Text(
+                                            stringResource(R.string.network_znc_playback_help),
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
+                                    }
                                 }
                             }
                         }

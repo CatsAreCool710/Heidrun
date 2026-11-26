@@ -148,6 +148,13 @@ internal fun IrcClient.buildNumericHandlers(
             if (nickRegainEnabled && !nickEquals(me, config.nick)) {
                 launch { runNickReclaim() }
             }
+            // znc.in/playback holds back private buffers as well as channels. Channels are
+            // played as each JOIN arrives; ask which private buffers ZNC holds, and play those
+            // as the LIST answers.
+            if (config.isBouncer && sessionRef?.hasCap("znc.in/playback") == true) {
+                zncListUntilMs = System.currentTimeMillis() + 15_000L
+                sendBackground("PRIVMSG *playback :LIST")
+            }
         },
 
         "005" to handler@{ msg, _, _, _ ->

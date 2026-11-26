@@ -1046,7 +1046,21 @@ class IrcClient(val config: IrcConfig) {
     internal val selfJoinServerMs = mutableMapOf<String, Long>()
 
     /** znc.in/playback last-seen timestamps. Key = [casefold]ed buffer name. Value = epoch seconds. */
-    internal val zncLastSeen = mutableMapOf<String, Long>()
+    internal val zncLastSeen = mutableMapOf<String, Double>()
+
+    /**
+     * Until when `*playback` lines of the form "name from to" answer the LIST sent after
+     * connecting, and so are used to play private buffers rather than shown. Epoch ms.
+     */
+    internal var zncListUntilMs = 0L
+
+    /** Where playback of [buffer] starts, in epoch seconds, under [IrcConfig.zncPlayback]. */
+    internal fun zncPlayFrom(buffer: String): Double {
+        if (config.zncPlayback == ZncPlayback.ALL) return 0.0
+        zncLastSeen[casefold(buffer)]?.let { return it }
+        val key = casefold(buffer)
+        return config.zncLastSeen.entries.firstOrNull { casefold(it.key) == key }?.value ?: 0.0
+    }
 
     /** Open IRCv3 znc.in/playback batch IDs — messages tagged with these are historical. */
     private val openPlaybackBatches = mutableSetOf<String>()
@@ -2243,6 +2257,7 @@ class IrcClient(val config: IrcConfig) {
         historyExpectUntil.clear()
         selfJoinServerMs.clear()
         zncLastSeen.clear()
+        zncListUntilMs = 0L
         openPlaybackBatches.clear()
         playbackBatchTargets.clear()
         openNetsplitBatches.clear()

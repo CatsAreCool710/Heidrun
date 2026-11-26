@@ -623,7 +623,12 @@
     <string name="network_bouncer_network_label">Имя сети (необязательно)</string>
     <string name="network_bouncer_network_help">К какой вышестоящей сети на bouncer\'е относится этот профиль (например, \"afternet\", \"libera\"). Объединяется с полем имени пользователя bouncer\'а выше и, в зависимости от выбранного способа аутентификации, отправляется в SASL или в строке PASS.</string>
     <string name="network_bouncer_clientid_label">ID клиента (необязательно)</string>
-    <string name="network_bouncer_clientid_help">Короткий идентификатор этого устройства, напр. \"phone\" или \"heydrun\". Включает буферы и историю для каждого клиента, если bouncer это поддерживает (ZNC clientbuffer, история для каждого клиента в soju). Оставьте пустым, чтобы все клиенты использовали один общий буфер.</string>
+    <string name="network_bouncer_clientid_help">Короткое имя этого устройства, например \"phone\". ZNC входит с ним как user@phone/network, и модули вроде clientbuffer по нему помнят место этого устройства отдельно от других клиентов; soju хранит историю для каждого устройства. Оставьте пустым, чтобы делить один буфер с другими клиентами.</string>
+    <string name="network_znc_playback_label">Воспроизведение</string>
+    <string name="network_znc_playback_missed">Пропущенные сообщения</string>
+    <string name="network_znc_playback_all">Всё, что сохранил ZNC</string>
+    <string name="network_znc_playback_off">Выключено</string>
+    <string name="network_znc_playback_help">Использует модуль playback в ZNC, если он загружен. «Пропущенные сообщения» воспроизводит то, что пришло с тех пор, как Heydrun последний раз видел каждый канал и личный разговор. «Всё» при каждом подключении воспроизводит всё, что сохранил ZNC. «Выключено» оставляет ZNC воспроизводить буферы по-своему.</string>
     <string name="network_server_password_label">Пароль сервера (PASS)</string>
     <string name="network_enable_sasl">Включить SASL</string>
     <string name="network_sasl_mechanism_label">Механизм</string>

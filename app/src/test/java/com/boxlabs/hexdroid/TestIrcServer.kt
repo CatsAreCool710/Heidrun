@@ -93,7 +93,12 @@ internal class FakeIrcServer(private val caps: String, private val welcome: List
 }
 
 /** An [IrcClient] connected to a [FakeIrcServer], with every event it emits collected. */
-internal class IrcTestHarness(caps: String, welcome: List<String> = DEFAULT_WELCOME) {
+internal class IrcTestHarness(
+    caps: String,
+    welcome: List<String> = DEFAULT_WELCOME,
+    /** Changes to the client's config, such as a bouncer's settings. */
+    configure: (IrcConfig) -> IrcConfig = { it },
+) {
     val server = FakeIrcServer(caps, welcome)
     val client = IrcClient(
         IrcConfig(
@@ -101,7 +106,7 @@ internal class IrcTestHarness(caps: String, welcome: List<String> = DEFAULT_WELC
             nick = "me", altNick = null, username = "u", realname = "r",
             // Skips flood pacing, so the test doesn't wait on it.
             isBouncer = true,
-        )
+        ).let(configure)
     )
     val events = CopyOnWriteArrayList<IrcEvent>()
     private val scope = CoroutineScope(Dispatchers.IO)

@@ -623,7 +623,12 @@
     <string name="network_bouncer_network_label">ネットワーク名 (任意)</string>
     <string name="network_bouncer_network_help">このプロファイルが対象とするバウンサー上のアップストリームネットワーク (例: \"afternet\"、\"libera\")。上のバウンサーユーザー名フィールドと組み合わされ、選んだ認証方式に応じて SASL または PASS 行で送信されます。</string>
     <string name="network_bouncer_clientid_label">クライアント ID (任意)</string>
-    <string name="network_bouncer_clientid_help">このデバイスの短い識別子 (例: \"phone\" や \"heydrun\")。バウンサーが対応している場合 (ZNC clientbuffer、soju のクライアント別履歴)、クライアントごとのバッファと履歴を有効にします。すべてのクライアントで単一のバッファを共有する場合は空欄にしてください。</string>
+    <string name="network_bouncer_clientid_help">このデバイスの短い名前（\"phone\" など）。ZNC には user@phone/network としてログインし、clientbuffer などのモジュールはこれを使ってこのデバイスの位置をほかのクライアントと分けて保ちます。soju はデバイスごとに履歴を保ちます。空欄にすると、ほかのクライアントと 1 つのバッファを共有します。</string>
+    <string name="network_znc_playback_label">再生</string>
+    <string name="network_znc_playback_missed">見逃したメッセージ</string>
+    <string name="network_znc_playback_all">ZNC が保存したすべて</string>
+    <string name="network_znc_playback_off">オフ</string>
+    <string name="network_znc_playback_help">ZNC の playback モジュールが読み込まれていれば使います。「見逃したメッセージ」は、Heydrun が各チャンネルと個人の会話を最後に見て以降に届いたものを再生します。「すべて」は接続するたびに ZNC が保存したすべてを再生します。「オフ」は ZNC 自身の方法でバッファを再生させます。</string>
     <string name="network_server_password_label">サーバーパスワード (PASS)</string>
     <string name="network_enable_sasl">SASLを有効にする</string>
     <string name="network_sasl_mechanism_label">メカニズム</string>

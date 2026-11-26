@@ -623,7 +623,12 @@
     <string name="network_bouncer_network_label">Hálózatnév (elhagyható)</string>
     <string name="network_bouncer_network_help">Mely upstream hálózatot célozza ez a profil a bounceren (pl. \"afternet\", \"libera\"). A fenti bouncer felhasználónév mezővel együttesen és attól függően, milyen hitelesítési módot választasz az SASL, vagy PASS sorban.</string>
     <string name="network_bouncer_clientid_label">Kliens ID (elhagyható)</string>
-    <string name="network_bouncer_clientid_help">Az eszköz egy rövid azonosítója, pl. \"telefon\" vagy \"heydrun\". Lehetővé teszi a kliensenkénti puffert és előzményeket, ha a bouncer támogatja (ZNC klienspuffer, soju kliensenkénti előzmények). Minden kliens számára közös pufferhez, hagyd üresen.</string>
+    <string name="network_bouncer_clientid_help">Rövid név ehhez az eszközhöz, például \"phone\". A ZNC user@phone/network formában jelentkezteti be, amit a clientbufferhez hasonló modulok arra használnak, hogy ennek az eszköznek a helyét a többi kliensedtől külön tartsák; a soju eszközönként tárolja az előzményeket. Hagyd üresen, ha egy puffert akarsz megosztani a többi klienseddel.</string>
+    <string name="network_znc_playback_label">Visszajátszás</string>
+    <string name="network_znc_playback_missed">Lemaradt üzenetek</string>
+    <string name="network_znc_playback_all">Minden, amit a ZNC megőrzött</string>
+    <string name="network_znc_playback_off">Ki</string>
+    <string name="network_znc_playback_help">A ZNC playback modulját használja, ha be van töltve. A Lemaradt üzenetek azt játssza vissza, ami azóta jött, hogy a Heydrun utoljára látta az egyes csatornákat és privát beszélgetéseket. A Minden minden csatlakozáskor mindent visszajátszik, amit a ZNC megőrzött. A Ki esetén a ZNC a saját módján játssza vissza a puffereit.</string>
     <string name="network_server_password_label">Szerver jelszó (PASS)</string>
     <string name="network_enable_sasl">SASL bekapcsolása</string>
     <string name="network_sasl_mechanism_label">Eljárás</string>

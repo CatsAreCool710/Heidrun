@@ -496,8 +496,9 @@ class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
                 req += "znc.in/server-time-iso"
             }
             // ZNC native playback: lets us request only messages since we were last seen,
-            // rather than receiving a fixed replay window every connect.
-            req += "znc.in/playback"
+            // rather than receiving a fixed replay window every connect. Not asked for when
+            // it's off, so ZNC replays its buffers its own way.
+            if (config.zncPlayback != ZncPlayback.OFF) req += "znc.in/playback"
             // soju/pounce: multi-upstream network context (lets us show per-upstream trees).
             req += "soju.im/bouncer-networks"
             req += "soju.im/bouncer-networks-notify"

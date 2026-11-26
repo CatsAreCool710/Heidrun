@@ -623,7 +623,12 @@
     <string name="network_bouncer_network_label">Netwerknaam (optioneel)</string>
     <string name="network_bouncer_network_help">Welk upstream-netwerk op de bouncer dit profiel gebruikt (bijv. \"afternet\", \"libera\"). Wordt gecombineerd met het bouncergebruikersnaamveld hierboven en, afhankelijk van de gekozen authenticatiemethode, verstuurd in SASL of de PASS-regel.</string>
     <string name="network_bouncer_clientid_label">Client-ID (optioneel)</string>
-    <string name="network_bouncer_clientid_help">Een korte identificatie voor dit apparaat, bv. \"phone\" of \"heydrun\". Schakelt buffers en geschiedenis per client in wanneer de bouncer dit ondersteunt (ZNC clientbuffer, soju per-client history). Laat leeg om één buffer met alle clients te delen.</string>
+    <string name="network_bouncer_clientid_help">Een korte naam voor dit apparaat, zoals \"phone\". ZNC logt het in als user@phone/network, waarmee modules als clientbuffer de plek van dit apparaat apart van je andere clients bijhouden; soju houdt de geschiedenis per apparaat bij. Laat leeg om één buffer met je andere clients te delen.</string>
+    <string name="network_znc_playback_label">Afspelen</string>
+    <string name="network_znc_playback_missed">Gemiste berichten</string>
+    <string name="network_znc_playback_all">Alles wat ZNC bewaarde</string>
+    <string name="network_znc_playback_off">Uit</string>
+    <string name="network_znc_playback_help">Gebruikt de playback-module van ZNC, als die geladen is. Gemiste berichten speelt af wat binnenkwam sinds Heydrun elk kanaal en privégesprek het laatst zag. Alles speelt bij elke verbinding alles af wat ZNC bewaarde. Uit laat ZNC zijn buffers op zijn eigen manier afspelen.</string>
     <string name="network_server_password_label">Serverwachtwoord (PASS)</string>
     <string name="network_enable_sasl">SASL inschakelen</string>
     <string name="network_sasl_mechanism_label">Mechanisme</string>

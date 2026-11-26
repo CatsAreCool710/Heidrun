@@ -226,6 +226,13 @@ data class IrcConfig(
      * per-client buffers, or for bouncers that don't support the concept.
      */
     val bouncerClientId: String? = null,
+    /** How ZNC's playback module is used; see [ZncPlayback]. */
+    val zncPlayback: ZncPlayback = ZncPlayback.MISSED,
+    /**
+     * When each buffer was last seen, in epoch seconds, keyed by lower-cased buffer name.
+     * Saved by the ViewModel between connections, so playback can start where it left off.
+     */
+    val zncLastSeen: Map<String, Double> = emptyMap(),
     /**
      * SOCKS proxy to tunnel this connection through. Default [ProxyConfig] has
      * type NONE (direct connection)
@@ -312,6 +319,13 @@ data class IrcConfig(
  * username/network/clientId fields into the SASL authcid and USER command.
  */
 enum class BouncerKind { NONE, SOJU, ZNC, GENERIC }
+
+/**
+ * How a ZNC bouncer's playback module (znc.in/playback) is used. OFF doesn't request the
+ * capability, so ZNC replays its buffers its own way. MISSED plays each channel and private
+ * buffer from when it was last seen; ALL plays everything ZNC kept.
+ */
+enum class ZncPlayback { OFF, MISSED, ALL }
 
 /**
  * Machine-readable cause of a disconnect, so reasons can be translated.

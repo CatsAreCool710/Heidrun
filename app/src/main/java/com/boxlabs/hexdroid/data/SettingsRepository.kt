@@ -812,6 +812,9 @@ class SettingsRepository(private val ctx: Context) {
                         bouncerNetworkName = o.optString("bouncerNetworkName", "").takeIf { it.isNotBlank() },
                         bouncerNetworkId = o.optString("bouncerNetworkId", "").takeIf { it.isNotBlank() },
                         bouncerClientId = o.optString("bouncerClientId", "").takeIf { it.isNotBlank() },
+                        zncPlayback = runCatching {
+                            com.boxlabs.hexdroid.ZncPlayback.valueOf(o.optString("zncPlayback", "MISSED"))
+                        }.getOrDefault(com.boxlabs.hexdroid.ZncPlayback.MISSED),
                         tlsTofuFingerprint = o.optString("tlsTofuFingerprint", "").takeIf { it.isNotBlank() },
                         tlsAcceptedIdentities = run {
                             val arr = o.optJSONArray("tlsAcceptedIdentities") ?: return@run emptySet()
@@ -938,6 +941,7 @@ class SettingsRepository(private val ctx: Context) {
             if (!n.bouncerNetworkName.isNullOrBlank()) o.put("bouncerNetworkName", n.bouncerNetworkName)
             if (!n.bouncerNetworkId.isNullOrBlank()) o.put("bouncerNetworkId", n.bouncerNetworkId)
             if (!n.bouncerClientId.isNullOrBlank()) o.put("bouncerClientId", n.bouncerClientId)
+            o.put("zncPlayback", n.zncPlayback.name)
             if (n.tlsTofuFingerprint != null) o.put("tlsTofuFingerprint", n.tlsTofuFingerprint)
             o.put("tlsHostnameGrace", n.tlsHostnameGrace)
             if (n.tlsAcceptedIdentities.isNotEmpty()) {
@@ -1635,6 +1639,8 @@ data class NetworkProfile(
      * or "desktop". Leave null to share a single buffer across all clients.
      */
     val bouncerClientId: String? = null,
+    /** How ZNC's playback module is used for this network. */
+    val zncPlayback: com.boxlabs.hexdroid.ZncPlayback = com.boxlabs.hexdroid.ZncPlayback.MISSED,
     /**
      * Primary TOFU fingerprint (SHA-256, colon-separated hex). Null until learned on the first
      * connect with [allowInvalidCerts]; once set, a different certificate aborts the connection.
@@ -1704,6 +1710,7 @@ data class NetworkProfile(
             bouncerKind = bouncerKind,
             bouncerNetworkName = bouncerNetworkName?.takeIf { it.isNotBlank() },
             bouncerClientId = bouncerClientId?.takeIf { it.isNotBlank() },
+            zncPlayback = zncPlayback,
             tlsTofuFingerprint = tlsTofuFingerprint,
             tlsTofuFingerprints = tlsTofuFingerprints,
             tlsAcceptedIdentities = tlsAcceptedIdentities,

@@ -623,7 +623,12 @@
     <string name="network_bouncer_network_label">Ağ adı (isteğe bağlı)</string>
     <string name="network_bouncer_network_help">Bu profilin bouncer üzerinde hedeflediği üst ağ (ör. \"afternet\", \"libera\"). Yukarıdaki bouncer kullanıcı adı alanıyla birleştirilir ve seçtiğiniz kimlik doğrulama yöntemine göre SASL\'da veya PASS satırında gönderilir.</string>
     <string name="network_bouncer_clientid_label">İstemci kimliği (isteğe bağlı)</string>
-    <string name="network_bouncer_clientid_help">Bu cihaz için kısa bir tanımlayıcı, ör. \"phone\" veya \"heydrun\". Bouncer destekliyorsa (ZNC clientbuffer, soju istemci başına geçmiş) istemci başına tampon ve geçmişi etkinleştirir. Tüm istemciler arasında tek bir tamponu paylaşmak için boş bırakın.</string>
+    <string name="network_bouncer_clientid_help">Bu cihaz için kısa bir ad, örneğin \"phone\". ZNC onunla user@phone/network olarak giriş yapar; clientbuffer gibi modüller bunu bu cihazın yerini diğer istemcilerinizden ayrı tutmak için kullanır. soju geçmişi cihaz başına tutar. Diğer istemcilerinizle tek arabellek paylaşmak için boş bırakın.</string>
+    <string name="network_znc_playback_label">Oynatma</string>
+    <string name="network_znc_playback_missed">Kaçırılan mesajlar</string>
+    <string name="network_znc_playback_all">ZNC\'nin tuttuğu her şey</string>
+    <string name="network_znc_playback_off">Kapalı</string>
+    <string name="network_znc_playback_help">Yüklüyse ZNC\'nin playback modülünü kullanır. Kaçırılan mesajlar, Heydrun\'un her kanalı ve özel konuşmayı son gördüğünden beri geleni oynatır. Her şey, her bağlandığınızda ZNC\'nin tuttuğu her şeyi oynatır. Kapalı, ZNC\'nin arabelleklerini kendi yöntemiyle oynatmasına bırakır.</string>
     <string name="network_server_password_label">Sunucu şifresi (PASS)</string>
     <string name="network_enable_sasl">SASL etkinleştir</string>
     <string name="network_sasl_mechanism_label">Mekanizma</string>

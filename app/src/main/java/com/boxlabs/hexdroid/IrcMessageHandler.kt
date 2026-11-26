@@ -93,11 +93,27 @@ internal suspend fun IrcClient.handleMessageCommand(
                     val parts = textRaw.trim().split(" ")
                     if (parts.size >= 2 && parts[0].equals("TIMESTAMP", ignoreCase = true)) {
                         val bufName = parts[1]
-                        val epochSecs = parts.getOrNull(2)?.toLongOrNull()
+                        val epochSecs = parts.getOrNull(2)?.toDoubleOrNull()
                         if (epochSecs != null) zncLastSeen[casefold(bufName)] = epochSecs
                         return  // Internal plumbing only — never shown.
                     }
-                    // Non-TIMESTAMP: fall through.
+                    // A row of the LIST sent after connecting: "<buffer> <from> <to>". Channels
+                    // are played on JOIN; play private buffers that have anything newer.
+                    if (parts.size == 3 && nowMs < zncListUntilMs) {
+                        val newest = parts[2].toDoubleOrNull()
+                        if (newest != null && parts[1].toDoubleOrNull() != null) {
+                            val name = parts[0]
+                            if (!isChannelName(name)) {
+                                val from = zncPlayFrom(name)
+                                if (newest > from) {
+                                    sendBackground("PRIVMSG *playback :PLAY $name ${zncTime(from)}")
+                                    historyExpectUntil[casefold(name)] = nowMs + 15_000L
+                                }
+                            }
+                            return
+                        }
+                    }
+                    // Anything else: fall through.
                 }
 
                 // Our own message coming back: match it to its send.
@@ -604,9 +620,7 @@ internal suspend fun IrcClient.handleMessageCommand(
                         && irc.hasCap("znc.in/playback")
                         && !chanHist
                     ) {
-                        val lastSeen = zncLastSeen[casefold(chan)] ?: 0L
-                        val nowSecs = nowMs / 1000L
-                        sendBackground("PRIVMSG *playback :PLAY $chan $lastSeen $nowSecs")
+                        sendBackground("PRIVMSG *playback :PLAY $chan ${zncTime(zncPlayFrom(chan))}")
                         historyExpectUntil[casefold(chan)] = nowMs + 15_000L
                     }
 
@@ -1166,3 +1180,11 @@ internal suspend fun IrcClient.handleMessageCommand(
         }
     }
 }
+
+/**
+ * A playback time as ZNC's playback module reads it: epoch seconds with milliseconds. A
+ * millisecond is added, since ZNC keeps microseconds and plays lines after `from`, so the
+ * line the time came from isn't played again.
+ */
+internal fun zncTime(secs: Double): String =
+    if (secs <= 0.0) "0" else String.format(java.util.Locale.ROOT, "%.3f", secs + 0.001)

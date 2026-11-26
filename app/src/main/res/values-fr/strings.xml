@@ -623,7 +623,12 @@
     <string name="network_bouncer_network_label">Nom du réseau (optionnel)</string>
     <string name="network_bouncer_network_help">Quel réseau upstream sur le bouncer ce profil cible (par ex. \"afternet\", \"libera\"). Combiné avec le champ nom d\'utilisateur du bouncer ci-dessus et, selon la méthode d\'authentification choisie, envoyé dans SASL ou la ligne PASS.</string>
     <string name="network_bouncer_clientid_label">ID client (optionnel)</string>
-    <string name="network_bouncer_clientid_help">Un court identifiant pour cet appareil, par ex. \"phone\" ou \"heydrun\". Active les tampons et l\'historique par client lorsque le bouncer le prend en charge (ZNC clientbuffer, historique par client de soju). Laissez vide pour partager un seul tampon entre tous les clients.</string>
+    <string name="network_bouncer_clientid_help">Un nom court pour cet appareil, comme \"phone\". ZNC le connecte en user@phone/network, ce que des modules comme clientbuffer utilisent pour garder la position de cet appareil à part de vos autres clients ; soju garde l\'historique par appareil. Laissez vide pour partager un tampon avec vos autres clients.</string>
+    <string name="network_znc_playback_label">Relecture</string>
+    <string name="network_znc_playback_missed">Messages manqués</string>
+    <string name="network_znc_playback_all">Tout ce que ZNC a gardé</string>
+    <string name="network_znc_playback_off">Désactivé</string>
+    <string name="network_znc_playback_help">Utilise le module playback de ZNC, s\'il est chargé. Messages manqués rejoue ce qui est arrivé depuis que Heydrun a vu chaque salon et conversation privée. Tout rejoue tout ce que ZNC a gardé, à chaque connexion. Désactivé laisse ZNC rejouer ses tampons à sa façon.</string>
     <string name="network_server_password_label">Mot de passe serveur (PASS)</string>
     <string name="network_enable_sasl">Activer SASL</string>
     <string name="network_sasl_mechanism_label">Mécanisme</string>

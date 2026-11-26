@@ -2068,6 +2068,8 @@ fun startAddNetwork() {
             )
         }.getOrNull()
     }
+    /** When each buffer on a ZNC network last had a line, for playback. */
+    internal val zncLastSeen by lazy { com.boxlabs.hexdroid.data.ZncLastSeenStore(appContext, viewModelScope) }
     internal val ageEnabledPrefs by lazy {
         appContext.getSharedPreferences("hexdroid_age_enabled", Context.MODE_PRIVATE)
     }

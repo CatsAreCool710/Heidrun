@@ -623,7 +623,12 @@
     <string name="network_bouncer_network_label">اسم الشبكة (اختياري)</string>
     <string name="network_bouncer_network_help">الشبكة الأصلية على الـ bouncer التي يستهدفها هذا الملف الشخصي (مثل \"afternet\" أو \"libera\"). تُدمج مع حقل اسم مستخدم الـ bouncer أعلاه، وتُرسل في SASL أو في سطر PASS حسب طريقة المصادقة التي تختارها.</string>
     <string name="network_bouncer_clientid_label">معرّف العميل (اختياري)</string>
-    <string name="network_bouncer_clientid_help">معرّف قصير لهذا الجهاز، مثل \"phone\" أو \"heydrun\". يُمكّن المخازن وسجل المحادثات لكل عميل عندما يدعم الـ bouncer ذلك (ZNC clientbuffer، سجل المحادثات لكل عميل في soju). اتركه فارغاً لمشاركة مخزن واحد بين جميع العملاء.</string>
+    <string name="network_bouncer_clientid_help">اسم قصير لهذا الجهاز، مثل \"phone\". يسجّل ZNC الدخول به بصيغة user@phone/network، وتستخدمه وحدات مثل clientbuffer لتحفظ موضع هذا الجهاز منفصلًا عن عملائك الآخرين؛ ويحفظ soju السجل لكل جهاز. اتركه فارغًا لمشاركة مخزن واحد مع عملائك الآخرين.</string>
+    <string name="network_znc_playback_label">إعادة التشغيل</string>
+    <string name="network_znc_playback_missed">الرسائل الفائتة</string>
+    <string name="network_znc_playback_all">كل ما احتفظ به ZNC</string>
+    <string name="network_znc_playback_off">معطّل</string>
+    <string name="network_znc_playback_help">يستخدم وحدة playback في ZNC عند تحميلها. «الرسائل الفائتة» تعيد ما وصل منذ آخر مرة رأى فيها Heydrun كل قناة ومحادثة خاصة. «كل ما احتفظ به» يعيد كل ما حفظه ZNC في كل اتصال. «معطّل» يترك ZNC يعيد مخازنه بطريقته.</string>
     <string name="network_server_password_label">كلمة مرور الخادم (PASS)</string>
     <string name="network_enable_sasl">تمكين SASL</string>
     <string name="network_sasl_mechanism_label">الآلية</string>

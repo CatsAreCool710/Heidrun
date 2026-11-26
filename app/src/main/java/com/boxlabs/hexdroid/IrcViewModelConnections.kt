@@ -824,6 +824,7 @@ internal suspend fun IrcViewModel.connectNetworkInternal(netId: String, force: B
                     historyLimit = st.settings.ircHistoryLimit,
                     initialAwayMessage = awayMessages[netId],
                     ctcpRepliesEnabled = st.settings.ctcpRepliesEnabled,
+                    zncLastSeen = if (profile.isBouncer) zncLastSeen.forNetwork(netId) else emptyMap(),
                 )
 
     // IRCv3 STS enforcement. A one-shot upgrade port (from an insecure CAP LS

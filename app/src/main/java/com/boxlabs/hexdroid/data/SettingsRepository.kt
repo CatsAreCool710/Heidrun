@@ -379,7 +379,7 @@ class SettingsRepository(private val ctx: Context) {
                 autoReconnectDelaySec = o.optInt("autoReconnectDelaySec", 10),
                 autoConnectOnStartup = o.optBoolean("autoConnectOnStartup", false),
                 rejoinOnKick = o.optBoolean("rejoinOnKick", false),
-                playSoundOnHighlight = o.optBoolean("playSoundOnHighlight", false),
+                playSoundOnHighlight = o.optBoolean("playSoundOnHighlight", true),
                 vibrateOnHighlight = o.optBoolean("vibrateOnHighlight", false),
                 vibrateIntensity = runCatching {
                     com.boxlabs.hexdroid.VibrateIntensity.valueOf(

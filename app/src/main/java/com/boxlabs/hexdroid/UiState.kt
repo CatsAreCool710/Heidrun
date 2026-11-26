@@ -348,7 +348,8 @@ data class UiSettings(
      * the loop case: a second kick within [AUTO_REJOIN_SUPPRESS_MS] is NOT rejoined.
      */
     val rejoinOnKick: Boolean = false,
-    val playSoundOnHighlight: Boolean = false,
+    /** Mentions notify with Heydrun's mention sound; off uses the silent highlight channel. */
+    val playSoundOnHighlight: Boolean = true,
     val vibrateOnHighlight: Boolean = false,
     val vibrateIntensity: VibrateIntensity = VibrateIntensity.MEDIUM,
     /**

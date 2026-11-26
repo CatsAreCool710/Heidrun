@@ -17,8 +17,8 @@ To see exactly what's going on, turn on Raw protocol log in Settings, under IRC.
 Android stops apps in the background to save battery. To stay connected:
 
 1. Turn on Keep the connection alive in Settings, under IRC. Heydrun then shows a notification while it's connected.
-2. Turn off battery optimisation for Heydrun. In Settings, choose Open app settings, then set battery use to Unrestricted. The wording differs between phone makers.
-3. On some phones, including OnePlus, Samsung and Xiaomi, also allow background activity and auto-launch, and lock Heydrun in the recent apps list.
+2. When you turn on Keep the connection alive, Heydrun offers to let it run unrestricted in the background. Choose Allow, then allow it in Android's prompt. If your phone has no prompt, Heydrun opens the battery optimisation list instead: find Heydrun there and choose not to optimise it.
+3. Some makers, including OnePlus, Samsung and Xiaomi, add their own limits on top of Android's. Choose Tips for your phone to open [dontkillmyapp.com](https://dontkillmyapp.com/)'s page for your phone, which explains them step by step.
 
 If your server supports it, Push notifications can tell you about messages without Heydrun staying connected.
 

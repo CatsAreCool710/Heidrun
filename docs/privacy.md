@@ -49,6 +49,8 @@ Each of these happens only when you turn it on or ask for it.
 - **Display over other apps**: only if you use the floating chat window.
 - **Run in the background**: to stay connected when Heydrun isn't on screen, if you turn on Keep the connection alive. Android shows a notification while it runs.
 - **Run at startup**: only if you turn on Reconnect after device restart.
+- **Ignore battery optimisations**: lets Heydrun ask Android, when you choose Allow, to leave it running in the background. Android asks you first.
+- **Tips for your phone** opens dontkillmyapp.com in your browser; Heydrun sends that site nothing else.
 
 ## Contact
 

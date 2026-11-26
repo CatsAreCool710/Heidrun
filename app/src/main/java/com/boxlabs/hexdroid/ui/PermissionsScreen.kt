@@ -154,16 +154,17 @@ fun PermissionsScreen(onContinue: () -> Unit) {
                 title = stringResource(R.string.perm_battery_title),
                 description = stringResource(R.string.perm_battery_desc),
                 allowed = batteryAllowed,
-                buttonLabel = stringResource(R.string.perm_open_settings),
-            ) {
-                // The list of apps rather than a direct request: Play only allows a direct
-                // request for a few kinds of app.
-                ctx.startActivityOrToast(
-                    Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS).apply {
-                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                    }
-                )
-            }
+                buttonLabel = stringResource(R.string.perm_allow),
+            ) { requestUnrestrictedBattery(ctx) }
+            // Some makers add their own battery limits on top of Android's.
+            TextButton(
+                onClick = {
+                    ctx.startActivityOrToast(
+                        Intent(Intent.ACTION_VIEW, Uri.parse(dontKillMyAppUrl())).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    )
+                },
+                modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
+            ) { Text(stringResource(R.string.battery_phone_tips)) }
             Spacer(Modifier.height(16.dp))
             Text(
                 text = stringResource(R.string.perm_later),

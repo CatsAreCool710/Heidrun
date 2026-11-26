@@ -2296,14 +2296,9 @@ fun SettingsScreen(
             confirmButton = {
                 TextButton(onClick = {
                     showBatteryHelpDialog = false
-                    ctx.startActivityOrToast(
-                        Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
-                            data = Uri.parse("package:${ctx.packageName}")
-                            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                        }
-                    )
+                    requestUnrestrictedBattery(ctx)
                 }, modifier = Modifier.tvInitialFocus().focusHighlight(RoundedCornerShape(50))) {
-                    Text(stringResource(R.string.setting_open_app_settings))
+                    Text(stringResource(R.string.perm_allow))
                 }
             },
             dismissButton = {
@@ -2311,12 +2306,10 @@ fun SettingsScreen(
                     TextButton(onClick = {
                         showBatteryHelpDialog = false
                         ctx.startActivityOrToast(
-                            Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS).apply {
-                                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                            }
+                            Intent(Intent.ACTION_VIEW, Uri.parse(dontKillMyAppUrl())).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                         )
                     }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
-                        Text(stringResource(R.string.setting_battery_optimization))
+                        Text(stringResource(R.string.battery_phone_tips))
                     }
                     TextButton(onClick = { showBatteryHelpDialog = false }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
                         Text(stringResource(R.string.not_now))

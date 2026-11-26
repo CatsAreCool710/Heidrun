@@ -7,7 +7,7 @@ The first time you open Heydrun, it asks for your language and a nickname. Your 
 Next, the Permissions screen offers two things. Nothing is asked until you choose it:
 
 - **Notifications**: choose Allow, and Android asks whether Heydrun may show notifications. Allow it if you want to hear about mentions and private messages while Heydrun is in the background.
-- **Stay connected**: choose Open settings to set Heydrun's battery use to Unrestricted, so Android doesn't close it in the background.
+- **Stay connected**: choose Allow, and Android asks whether Heydrun may always run in the background. Allow it, so Android doesn't close Heydrun with the screen off. **Tips for your phone** opens [dontkillmyapp.com](https://dontkillmyapp.com/)'s page for your phone's maker, which covers the extra settings some makers add.
 
 Choose Continue when you're done. You can change both later in Android's settings.
 

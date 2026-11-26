@@ -53,6 +53,9 @@
     for users who leave it off.
     -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Asks to be left out of battery optimisation, so the IRC connection survives the screen
+         going off. Play allows this for chat apps that keep a connection open. -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
 
     <!-- Text-to-speech engines, for reading lines aloud without the screen reader. -->
     <queries>

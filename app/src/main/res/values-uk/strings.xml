@@ -18,6 +18,7 @@
     <string name="perm_notif_desc">Щоб повідомляти про згадки, особисті повідомлення та втрату з\'єднання, поки Heydrun працює у фоні.</string>
     <string name="perm_battery_title">Залишатися на зв\'язку</string>
     <string name="perm_battery_desc">Android може закривати Heydrun у фоні, щоб заощадити заряд. Щоб залишатися на зв\'язку з вимкненим екраном, установіть для Heydrun використання батареї «Без обмежень».</string>
+    <string name="battery_phone_tips">Поради для вашого телефона (dontkillmyapp.com)</string>
     <string name="perm_allow">Дозволити</string>
     <string name="perm_open_settings">Відкрити налаштування</string>
     <string name="perm_allowed">Дозволено</string>

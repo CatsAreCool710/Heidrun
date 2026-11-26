@@ -18,6 +18,7 @@
     <string name="perm_notif_desc">Heydrun がバックグラウンドにあるときに、メンション、プライベートメッセージ、接続の切断を知らせるため。</string>
     <string name="perm_battery_title">接続を維持</string>
     <string name="perm_battery_desc">Android はバッテリー節約のためにバックグラウンドの Heydrun を終了することがあります。画面オフでも接続を保つには、Heydrun のバッテリー使用量を「制限なし」にしてください。</string>
+    <string name="battery_phone_tips">お使いの端末向けのヒント (dontkillmyapp.com)</string>
     <string name="perm_allow">許可</string>
     <string name="perm_open_settings">設定を開く</string>
     <string name="perm_allowed">許可済み</string>

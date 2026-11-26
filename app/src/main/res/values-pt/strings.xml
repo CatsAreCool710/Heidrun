@@ -18,6 +18,7 @@
     <string name="perm_notif_desc">Para avisar sobre menções, mensagens privadas e conexões perdidas enquanto o Heydrun está em segundo plano.</string>
     <string name="perm_battery_title">Manter conectado</string>
     <string name="perm_battery_desc">O Android pode fechar o Heydrun em segundo plano para poupar bateria. Para continuar conectado com a tela desligada, defina o uso de bateria do Heydrun como Sem restrições.</string>
+    <string name="battery_phone_tips">Dicas para o seu telefone (dontkillmyapp.com)</string>
     <string name="perm_allow">Permitir</string>
     <string name="perm_open_settings">Abrir configurações</string>
     <string name="perm_allowed">Permitido</string>

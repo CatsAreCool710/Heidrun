@@ -157,7 +157,7 @@
     <string name="setting_larger_targets">Áreas de toque maiores</string>
     <string name="setting_larger_targets_desc">Botões, interruptores e outros controles aceitam toques em pelo menos 56 dp em vez de 48, e citações de resposta e entradas agrupadas ficam mais altas, para toques menos precisos.</string>
     <string name="setting_swipe_to_reply">Deslizar para responder</string>
-    <string name="setting_swipe_to_reply_desc">Deslizar uma mensagem para o lado começa uma resposta. Desligue se respostas começarem sem querer ao rolar; Responder continua nas ações da mensagem.</string>
+    <string name="setting_swipe_to_reply_desc">Deslizar uma mensagem para o lado começa uma resposta. Desligado por padrão, para que rolar não comece uma sem querer; Responder está sempre nas ações da mensagem.</string>
     <string name="key_group">Atalhos de teclado</string>
     <string name="key_buffer_numbers">As teclas numéricas vão aos buffers 1 a 20 com</string>
     <string name="key_review_numbers">As teclas numéricas leem as últimas 1 a 10 mensagens com</string>

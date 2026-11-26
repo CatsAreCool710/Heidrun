@@ -157,7 +157,7 @@
     <string name="setting_larger_targets">Większe obszary dotyku</string>
     <string name="setting_larger_targets_desc">Przyciski, przełączniki i inne kontrolki przyjmują dotyk na co najmniej 56 dp zamiast 48, a cytaty odpowiedzi i zgrupowane wejścia są wyższe, dla mniej precyzyjnych dotknięć.</string>
     <string name="setting_swipe_to_reply">Przesuń, by odpowiedzieć</string>
-    <string name="setting_swipe_to_reply_desc">Przesunięcie wiadomości w bok zaczyna odpowiedź. Wyłącz, jeśli odpowiedzi zaczynają się przypadkiem podczas przewijania; Odpowiedz zostaje w działaniach wiadomości.</string>
+    <string name="setting_swipe_to_reply_desc">Przesunięcie wiadomości w bok zaczyna odpowiedź. Domyślnie wyłączone, by przewijanie nie zaczynało jej przypadkiem; Odpowiedz jest zawsze w działaniach wiadomości.</string>
     <string name="key_group">Skróty klawiszowe</string>
     <string name="key_buffer_numbers">Klawisze cyfr przechodzą do buforów 1–20 z</string>
     <string name="key_review_numbers">Klawisze cyfr czytają ostatnie 1–10 wiadomości z</string>

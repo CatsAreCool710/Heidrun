@@ -905,7 +905,7 @@ private const val COLLAPSE_LINES = 8
 internal data class ListPosition(val row: Int, val count: Int)
 
 /** Swipe to reply is on; when off, Reply is only in the message's actions. */
-internal val LocalSwipeToReply = androidx.compose.runtime.staticCompositionLocalOf { true }
+internal val LocalSwipeToReply = androidx.compose.runtime.staticCompositionLocalOf { false }
 
 /** Nick markers is on: a shape before each nick, for telling people apart without colour. */
 internal val LocalNickMarkers = androidx.compose.runtime.staticCompositionLocalOf { false }

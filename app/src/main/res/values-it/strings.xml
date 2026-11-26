@@ -157,7 +157,7 @@
     <string name="setting_larger_targets">Aree di tocco più grandi</string>
     <string name="setting_larger_targets_desc">Pulsanti, interruttori e altri controlli accettano tocchi su almeno 56 dp invece di 48, e citazioni di risposta e ingressi raggruppati sono più alti, per tocchi meno precisi.</string>
     <string name="setting_swipe_to_reply">Scorri per rispondere</string>
-    <string name="setting_swipe_to_reply_desc">Scorrere un messaggio di lato avvia una risposta. Disattivalo se le risposte partono per sbaglio scorrendo; Rispondi resta tra le azioni del messaggio.</string>
+    <string name="setting_swipe_to_reply_desc">Scorrere un messaggio di lato avvia una risposta. Disattivato per impostazione predefinita, così lo scorrimento non ne avvia una per sbaglio; Rispondi è sempre tra le azioni del messaggio.</string>
     <string name="key_group">Scorciatoie da tastiera</string>
     <string name="key_buffer_numbers">I tasti numerici vanno ai buffer da 1 a 20 con</string>
     <string name="key_review_numbers">I tasti numerici leggono gli ultimi 1–10 messaggi con</string>

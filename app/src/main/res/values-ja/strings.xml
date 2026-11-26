@@ -157,7 +157,7 @@
     <string name="setting_larger_targets">タップ領域を大きくする</string>
     <string name="setting_larger_targets_desc">ボタンやスイッチなどの操作部が 48 ではなく 56 dp 以上の範囲でタップを受け付け、返信の引用やまとめた参加行も高くなります。正確にタップしにくいときに。</string>
     <string name="setting_swipe_to_reply">スワイプで返信</string>
-    <string name="setting_swipe_to_reply_desc">メッセージを横にスワイプすると返信を始めます。スクロール中に誤って返信が始まる場合はオフにしてください。返信はメッセージの操作に残ります。</string>
+    <string name="setting_swipe_to_reply_desc">メッセージを横にスワイプすると返信を始めます。スクロールで誤って返信が始まらないよう既定ではオフです。返信はいつでもメッセージの操作にあります。</string>
     <string name="key_group">キーボードショートカット</string>
     <string name="key_buffer_numbers">数字キーでバッファ 1〜20 へ移動する修飾キー</string>
     <string name="key_review_numbers">数字キーで最近のメッセージ 1〜10 を読む修飾キー</string>

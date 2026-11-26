@@ -311,8 +311,8 @@ data class UiSettings(
     val bufferNumberModifier: NumberModifier = NumberModifier.CTRL,
     /** The modifier held with the number keys to read the last 1 to 10 messages. */
     val reviewNumberModifier: NumberModifier = NumberModifier.CTRL_SHIFT,
-    /** Swipe a message sideways to reply; off stops accidental replies while scrolling. Reply stays in its actions. */
-    val swipeToReply: Boolean = true,
+    /** Swipe a message sideways to reply. Off by default, so scrolling can't start one; Reply is always in its actions. */
+    val swipeToReply: Boolean = false,
     /** A shape before each nick, the same for a nick every time, so people can be told apart without colour. */
     val nickMarkers: Boolean = false,
     /** A thicker focus outline, with a contrasting inner ring, for keyboard and switch users. */

@@ -157,7 +157,7 @@
     <string name="setting_larger_targets">Larger touch targets</string>
     <string name="setting_larger_targets_desc">Buttons, switches and other controls take touches over at least 56 dp instead of 48, and reply quotes and grouped joins are taller, for less precise taps.</string>
     <string name="setting_swipe_to_reply">Swipe to reply</string>
-    <string name="setting_swipe_to_reply_desc">Swiping a message sideways starts a reply. Turn this off if replies start by accident while scrolling; Reply is still in the message\'s actions.</string>
+    <string name="setting_swipe_to_reply_desc">Swiping a message sideways starts a reply. Off by default, so scrolling can\'t start one by accident; Reply is always in the message\'s actions.</string>
     <string name="key_group">Keyboard shortcuts</string>
     <string name="key_buffer_numbers">Number keys go to buffers 1 to 20 with</string>
     <string name="key_review_numbers">Number keys read the last 1 to 10 messages with</string>

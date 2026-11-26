@@ -32,7 +32,7 @@ Heydrun's first release under its own name: HexDroid, taken rather too far for s
 ### Vision, hearing and interaction
 - High contrast dark and light themes (every pairing at least 7:1), text up to 200%, Atkinson Hyperlegible, bold chat text, Don't dim text, a thicker focus outline, and shapes before nicks for telling people apart without colour.
 - Captions for sounds, a flash round the screen and the camera light for mentions, for those who can't hear them.
-- Larger touch targets, swipe to reply can be turned off, short notices stay longer, and the phone's Remove animations is followed. ASCII art can be pinch-zoomed.
+- Larger touch targets, swipe to reply is off by default (Reply is in every message's actions), short notices stay longer, and the phone's Remove animations is followed. ASCII art can be pinch-zoomed.
 - Joins, parts and quits can be grouped into one line, such as "3 joined, 1 left".
 
 ### Compatibility

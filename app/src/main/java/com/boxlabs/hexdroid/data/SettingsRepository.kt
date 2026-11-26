@@ -345,7 +345,8 @@ class SettingsRepository(private val ctx: Context) {
                 cameraFlashOnMention = o.optBoolean("cameraFlashOnMention", false),
                 thickFocus = o.optBoolean("thickFocus", false),
                 nickMarkers = o.optBoolean("nickMarkers", false),
-                swipeToReply = o.optBoolean("swipeToReply", true),
+                // Saved under a new name since it became off by default.
+                swipeToReply = o.optBoolean("swipeToReplyOn", false),
                 keyBindings = o.optJSONObject("keyBindings")?.let { m ->
                     m.keys().asSequence().associateWith { k -> m.optString(k, "") }
                 } ?: emptyMap(),
@@ -550,7 +551,7 @@ class SettingsRepository(private val ctx: Context) {
         o.put("cameraFlashOnMention", s.cameraFlashOnMention)
         o.put("thickFocus", s.thickFocus)
         o.put("nickMarkers", s.nickMarkers)
-        o.put("swipeToReply", s.swipeToReply)
+        o.put("swipeToReplyOn", s.swipeToReply)
         o.put("keyBindings", JSONObject(s.keyBindings))
         o.put("bufferNumberKeys", s.bufferNumberModifier.name)
         o.put("reviewNumberKeys", s.reviewNumberModifier.name)

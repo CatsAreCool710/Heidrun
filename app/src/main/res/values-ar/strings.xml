@@ -157,7 +157,7 @@
     <string name="setting_larger_targets">أهداف لمس أكبر</string>
     <string name="setting_larger_targets_desc">تستقبل الأزرار والمفاتيح وعناصر التحكم الأخرى اللمس على 56 dp على الأقل بدل 48، وتصبح اقتباسات الرد والانضمامات المجمعة أطول، للنقر الأقل دقة.</string>
     <string name="setting_swipe_to_reply">السحب للرد</string>
-    <string name="setting_swipe_to_reply_desc">سحب رسالة جانبيًا يبدأ ردًا. أوقفه إن بدأت الردود عن غير قصد أثناء التمرير؛ يبقى «رد» في إجراءات الرسالة.</string>
+    <string name="setting_swipe_to_reply_desc">سحب رسالة جانبيًا يبدأ ردًا. معطّل افتراضيًا حتى لا يبدأ التمرير ردًا عن غير قصد؛ «رد» موجود دائمًا في إجراءات الرسالة.</string>
     <string name="key_group">اختصارات لوحة المفاتيح</string>
     <string name="key_buffer_numbers">تنتقل مفاتيح الأرقام إلى المخازن 1 إلى 20 مع</string>
     <string name="key_review_numbers">تقرأ مفاتيح الأرقام آخر 1 إلى 10 رسائل مع</string>

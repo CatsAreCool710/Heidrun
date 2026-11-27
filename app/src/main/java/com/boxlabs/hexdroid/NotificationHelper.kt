@@ -10,6 +10,7 @@
 
 package com.boxlabs.hexdroid
 
+import android.annotation.SuppressLint
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -28,6 +29,19 @@ import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.core.graphics.drawable.IconCompat
 
 class NotificationHelper(private val ctx: Context) {
+
+    /**
+     * Posts a notification when notifications are allowed. Without the permission (Android 13+)
+     * or with them turned off, the system drops it silently, so there's nothing to do.
+     */
+    @SuppressLint("MissingPermission")
+    private fun post(tag: String?, id: Int, notification: Notification) {
+        val mgr = NotificationManagerCompat.from(ctx)
+        if (!mgr.areNotificationsEnabled()) return
+        runCatching { mgr.notify(tag, id, notification) }
+    }
+
+    private fun post(id: Int, notification: Notification) = post(null, id, notification)
 
     companion object {
         /** Set once the channels exist; they persist, so later calls can skip creating them. */
@@ -202,11 +216,11 @@ class NotificationHelper(private val ctx: Context) {
     fun previewChannelSound(pm: Boolean) {
         ensureChannels()
         val fallback = rawSoundUri(if (pm) R.raw.snd_private else R.raw.snd_mention)
-        val (uri, attrs) = if (Build.VERSION.SDK_INT >= 26) {
+        val (uri, attrs) = run {
             val nm = ctx.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
             val ch = nm?.getNotificationChannel(if (pm) CH_PM else CH_HIGHLIGHT_SOUND)
             (ch?.sound ?: fallback) to (ch?.audioAttributes ?: messageSoundAttributes())
-        } else fallback to messageSoundAttributes()
+        }
         runCatching {
             android.media.RingtoneManager.getRingtone(ctx, uri)?.apply { audioAttributes = attrs }?.play()
         }
@@ -228,7 +242,6 @@ class NotificationHelper(private val ctx: Context) {
      *  Called lazily when the first notification for that network fires.
      *  Android deduplicates channel creation so repeated calls are cheap. */
     fun ensureNetworkChannels(networkName: String) {
-        if (Build.VERSION.SDK_INT < 26) return
         val nm = ctx.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager ?: return
         val silentId = networkHighlightChannelId(networkName, sound = false)
         val soundId  = networkHighlightChannelId(networkName, sound = true)
@@ -262,7 +275,6 @@ class NotificationHelper(private val ctx: Context) {
      * its next notification makes them again under the new name.
      */
     fun deleteNetworkChannels(networkName: String) {
-        if (Build.VERSION.SDK_INT < 26) return
         val nm = ctx.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager ?: return
         runCatching {
             nm.deleteNotificationChannel(networkHighlightChannelId(networkName, sound = true))
@@ -277,7 +289,6 @@ class NotificationHelper(private val ctx: Context) {
      * repeating them on every status update starves the main thread.
      */
     fun ensureChannels() {
-        if (Build.VERSION.SDK_INT < 26) return
         if (channelsReady) return
         val nm = try {
             ctx.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
@@ -346,7 +357,7 @@ class NotificationHelper(private val ctx: Context) {
             .putExtra(EXTRA_ACTION, action)
             .putExtra(EXTRA_ACTION_TOKEN, actionToken)
         val flags = PendingIntent.FLAG_UPDATE_CURRENT or
-            (if (Build.VERSION.SDK_INT >= 23) PendingIntent.FLAG_IMMUTABLE else 0)
+            PendingIntent.FLAG_IMMUTABLE
         val rc = if (stableRequestCode >= 0) stableRequestCode else nextPiRequestCode()
         return safePi { PendingIntent.getActivity(ctx, rc, i, flags) }
     }
@@ -360,7 +371,7 @@ class NotificationHelper(private val ctx: Context) {
             if (msgAnchor != null) putExtra(EXTRA_MSG_ANCHOR, msgAnchor)
         }
         val flags = PendingIntent.FLAG_UPDATE_CURRENT or
-            (if (Build.VERSION.SDK_INT >= 23) PendingIntent.FLAG_IMMUTABLE else 0)
+            PendingIntent.FLAG_IMMUTABLE
         val rc = if (stableRequestCode >= 0) stableRequestCode else nextPiRequestCode()
         return safePi { PendingIntent.getActivity(ctx, rc, i, flags) }
     }
@@ -372,7 +383,7 @@ class NotificationHelper(private val ctx: Context) {
             putExtra(EXTRA_ACTION, ACTION_OPEN_TRANSFERS)
         }
         val flags = PendingIntent.FLAG_UPDATE_CURRENT or
-            (if (Build.VERSION.SDK_INT >= 23) PendingIntent.FLAG_IMMUTABLE else 0)
+            PendingIntent.FLAG_IMMUTABLE
         val rc = if (stableRequestCode >= 0) stableRequestCode else nextPiRequestCode()
         return safePi { PendingIntent.getActivity(ctx, rc, i, flags) }
     }
@@ -391,12 +402,10 @@ class NotificationHelper(private val ctx: Context) {
             if (originalText.isNotBlank()) putExtra(EXTRA_ORIGINAL_TEXT, originalText)
             if (!replyMsgId.isNullOrBlank()) putExtra(EXTRA_REPLY_MSGID, replyMsgId)
         }
-        // FLAG_MUTABLE is required  - Android needs to attach the RemoteInput results bundle
-        // to the intent before delivery. On API < 31 the constant doesn't exist yet but
-        // the value (0x02000000) is still accepted; use the raw constant defensively.
-        // Do NOT add FLAG_IMMUTABLE here; that would prevent the system from mutating it.
-        val flags = PendingIntent.FLAG_UPDATE_CURRENT or
-            if (Build.VERSION.SDK_INT >= 31) PendingIntent.FLAG_MUTABLE else 0x02000000
+        // FLAG_MUTABLE is required: Android needs to attach the RemoteInput results bundle
+        // to the intent before delivery. Do NOT add FLAG_IMMUTABLE here; that would prevent
+        // the system from mutating it.
+        val flags = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE
         // Use a unique request code so different buffers get independent pending intents.
         return safePi { PendingIntent.getBroadcast(ctx, nextPiRequestCode(), i, flags) }
     }
@@ -443,7 +452,7 @@ class NotificationHelper(private val ctx: Context) {
     }
 
     fun showConnection(networkId: String, serverLabel: String, status: String) {
-        NotificationManagerCompat.from(ctx).notify(NOTIF_ID_CONNECTION, buildConnectionNotification(networkId, serverLabel, status))
+        post(NOTIF_ID_CONNECTION, buildConnectionNotification(networkId, serverLabel, status))
     }
 
     fun cancelConnection() { NotificationManagerCompat.from(ctx).cancel(NOTIF_ID_CONNECTION) }
@@ -475,7 +484,7 @@ class NotificationHelper(private val ctx: Context) {
             putExtra(EXTRA_BUFFER, buffer)
         }
         val flags = PendingIntent.FLAG_UPDATE_CURRENT or
-            (if (Build.VERSION.SDK_INT >= 23) PendingIntent.FLAG_IMMUTABLE else 0)
+            PendingIntent.FLAG_IMMUTABLE
         return safePi { PendingIntent.getBroadcast(ctx, nextPiRequestCode(), i, flags) }
     }
 
@@ -489,7 +498,7 @@ class NotificationHelper(private val ctx: Context) {
             .setAutoCancel(true)
             .setCategory(NotificationCompat.CATEGORY_SOCIAL)
         openBufferPendingIntent(networkId, nick)?.let { builder.setContentIntent(it) }
-        runCatching { NotificationManagerCompat.from(ctx).notify(notifTagFor(networkId, nick), NOTIF_ID_WATCHED, builder.build()) }
+        post(notifTagFor(networkId, nick), NOTIF_ID_WATCHED, builder.build())
     }
 
     /**
@@ -532,7 +541,7 @@ class NotificationHelper(private val ctx: Context) {
             .setAutoCancel(true)
             .setCategory(NotificationCompat.CATEGORY_ERROR)
         openBufferPendingIntent(networkId, buffer, msgAnchor = msgAnchor)?.let { builder.setContentIntent(it) }
-        NotificationManagerCompat.from(ctx).notify(nextNotifId(), builder.build())
+        post(nextNotifId(), builder.build())
     }
 
     /** Post a private-message notification. Returns false when this message has already been notified. */
@@ -568,7 +577,7 @@ class NotificationHelper(private val ctx: Context) {
             .setAutoCancel(true)
             .setCategory(NotificationCompat.CATEGORY_SOCIAL)
         openBufferPendingIntent(networkId, buffer)?.let { builder.setContentIntent(it) }
-        NotificationManagerCompat.from(ctx).notify(notifTagFor(networkId, buffer), nextNotifId(), builder.build())
+        post(notifTagFor(networkId, buffer), nextNotifId(), builder.build())
     }
 
     /** A conversation notification as last posted. */
@@ -691,7 +700,7 @@ class NotificationHelper(private val ctx: Context) {
             .setContentText(ctx.getString(R.string.notif_reply_not_sent_text, buffer))
             .setAutoCancel(true)
         openBufferPendingIntent(networkId, buffer)?.let { builder.setContentIntent(it) }
-        runCatching { mgr.notify(tag, nextNotifId(), builder.build()) }
+        post(tag, nextNotifId(), builder.build())
     }
 
     private fun show(post: ConversationPost, alertOnce: Boolean, missing: MutableSet<String>) {
@@ -754,7 +763,7 @@ class NotificationHelper(private val ctx: Context) {
                 }
             }
         }
-        NotificationManagerCompat.from(ctx).notify(tag, NOTIF_ID_CONVERSATION, builder.build())
+        post(tag, NOTIF_ID_CONVERSATION, builder.build())
         lastPosts[tag] = post
     }
 
@@ -887,7 +896,7 @@ class NotificationHelper(private val ctx: Context) {
             .setCategory(NotificationCompat.CATEGORY_STATUS)
             .setAutoCancel(true)
         openTransfersPendingIntent(networkId)?.let { builder.setContentIntent(it) }
-        NotificationManagerCompat.from(ctx).notify(nextNotifId(), builder.build())
+        post(nextNotifId(), builder.build())
     }
 
     fun notifyDccIncomingFile(networkId: String, from: String, filename: String) {
@@ -903,7 +912,7 @@ class NotificationHelper(private val ctx: Context) {
             putExtra(EXTRA_NOTIF_ID, notifId)
         }
         val piFlags = PendingIntent.FLAG_UPDATE_CURRENT or
-            (if (Build.VERSION.SDK_INT >= 23) PendingIntent.FLAG_IMMUTABLE else 0)
+            PendingIntent.FLAG_IMMUTABLE
         val acceptPi = safePi { PendingIntent.getActivity(ctx, nextPiRequestCode(), acceptIntent, piFlags) }
         val builder = NotificationCompat.Builder(ctx, CH_DCC)
             .setSmallIcon(android.R.drawable.stat_sys_download)
@@ -928,7 +937,7 @@ class NotificationHelper(private val ctx: Context) {
                     .build()
             )
         }
-        NotificationManagerCompat.from(ctx).notify(notifId, builder.build())
+        post(notifId, builder.build())
     }
 
     /** Incoming DCC chat offer; tapping opens [dccBuffer] (a buffer name such as DCCCHAT:nick). */
@@ -947,6 +956,6 @@ class NotificationHelper(private val ctx: Context) {
             .setAutoCancel(true)
         contentIntent?.let { builder.setContentIntent(it) }
         openTransfersPendingIntent(networkId)?.let { builder.addAction(0, ctx.getString(R.string.notif_open_transfers), it) }
-        NotificationManagerCompat.from(ctx).notify(nextNotifId(), builder.build())
+        post(nextNotifId(), builder.build())
     }
 }

@@ -18,6 +18,7 @@
 
 package com.boxlabs.hexdroid
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.media.AudioManager
 import android.os.Build
@@ -103,9 +104,10 @@ internal class AppHaptics(context: Context) {
     }
 
     /** Vibrates for [sound], as [type] and at [strength]; [whenSilent] lets it through silent mode. */
+    @SuppressLint("WrongConstant") // Pulse.primitive holds VibrationEffect.Composition constants
     fun play(sound: AppSound, type: HapticType, strength: VibrateIntensity, whenSilent: Boolean) {
         val v = vibrator ?: return
-        if (!v.hasVibrator() || Build.VERSION.SDK_INT < 26) return
+        if (!v.hasVibrator()) return
         val am = appContext.getSystemService(AudioManager::class.java)
         val silent = am?.ringerMode == AudioManager.RINGER_MODE_SILENT
         if (silent && !whenSilent) return
@@ -118,7 +120,7 @@ internal class AppHaptics(context: Context) {
         val pulses = patternFor(sound)
         val effect = runCatching {
             when {
-                type == HapticType.EFFECTS && Build.VERSION.SDK_INT >= 30 &&
+                type == HapticType.EFFECTS &&
                     pulses.all { it.primitive >= 0 } &&
                     v.areAllPrimitivesSupported(*pulses.map { it.primitive }.distinct().toIntArray()) -> {
                     val c = VibrationEffect.startComposition()

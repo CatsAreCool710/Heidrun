@@ -1234,6 +1234,7 @@
     <string name="session_sasl_mech_upgraded">SASL: de server biedt geen PLAIN aan, SCRAM-SHA-256 wordt gebruikt (aangeboden: %1$s).</string>
     <string name="session_sasl_mech_downgraded">SASL: de server biedt geen SCRAM-SHA-256 aan, er wordt teruggevallen op PLAIN (aangeboden: %1$s). Je wachtwoord wordt binnen de TLS-verbinding naar de server gestuurd.</string>
     <string name="session_sasl_mech_no_downgrade_cleartext">SASL afgebroken: de server biedt alleen %1$s aan, en terugvallen op PLAIN zou je wachtwoord over een onversleutelde verbinding sturen. Schakel TLS in voor dit netwerk.</string>
+    <string name="session_sasl_mech_no_downgrade_unverified">SASL afgebroken: de server biedt alleen %1$s aan en het certificaat is niet geverifieerd, dus terugvallen op PLAIN kan je wachtwoord naar een bedrieger sturen. Zet Ongeldige certificaten toestaan uit of kies PLAIN voor dit netwerk.</string>
     <string name="session_sasl_mech_unavailable">SASL afgebroken: de server ondersteunt %1$s niet. Aangeboden: %2$s. Wijzig het SASL-mechanisme in de netwerkinstellingen.</string>
     <string name="session_sasl_prep_failed">SASL afgebroken: de gebruikersnaam of het wachtwoord bevat een teken dat niet is toegestaan in inloggegevens (%1$s). Wijzig dit in de netwerkinstellingen.</string>
     <string name="session_sasl_plain_no_pw">SASL PLAIN afgebroken: er is geen wachtwoord ingesteld voor dit profiel. Open de netwerkinstellingen en voer het SASL-wachtwoord opnieuw in (wachtwoorden staan om veiligheidsredenen niet in back-ups).</string>

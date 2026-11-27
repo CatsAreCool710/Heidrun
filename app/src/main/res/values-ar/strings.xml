@@ -1234,6 +1234,7 @@
     <string name="session_sasl_mech_upgraded">SASL: الخادم لا يوفّر PLAIN، سيُستخدم SCRAM-SHA-256 بدلاً منه (المتوفّر: %1$s).</string>
     <string name="session_sasl_mech_downgraded">SASL: الخادم لا يوفّر SCRAM-SHA-256، وسيُرجَع إلى PLAIN (المتوفّر: %1$s). تُرسل كلمة المرور إلى الخادم داخل اتصال TLS.</string>
     <string name="session_sasl_mech_no_downgrade_cleartext">تم إيقاف SASL: الخادم يوفّر %1$s فقط، والرجوع إلى PLAIN سيرسل كلمة مرورك عبر اتصال غير مشفّر. فعّل TLS لهذه الشبكة.</string>
+    <string name="session_sasl_mech_no_downgrade_unverified">أُلغي SASL: يعرض الخادم %1$s فقط، وشهادته غير موثّقة، لذا قد يؤدي الرجوع إلى PLAIN إلى إرسال كلمة مرورك إلى منتحل. أوقف السماح بالشهادات غير الصالحة، أو اختر PLAIN لهذه الشبكة.</string>
     <string name="session_sasl_mech_unavailable">تم إيقاف SASL: الخادم لا يدعم %1$s. وهو يوفّر: %2$s. غيّر آلية SASL في إعدادات الشبكة.</string>
     <string name="session_sasl_prep_failed">تم إيقاف SASL: اسم المستخدم أو كلمة المرور يحتوي على حرف غير مسموح به في بيانات الاعتماد (%1$s). غيّره في إعدادات الشبكة.</string>
     <string name="session_sasl_plain_no_pw">أُلغي SASL PLAIN: لا توجد كلمة مرور محددة لهذا الملف الشخصي. افتح إعدادات الشبكة وأعد إدخال كلمة مرور SASL (كلمات المرور غير مضمّنة في النسخ الاحتياطية لأسباب أمنية).</string>

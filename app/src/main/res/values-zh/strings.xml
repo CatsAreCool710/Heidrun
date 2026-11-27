@@ -1234,6 +1234,7 @@
     <string name="session_sasl_mech_upgraded">SASL：服务器不提供 PLAIN，改用 SCRAM-SHA-256（提供：%1$s）。</string>
     <string name="session_sasl_mech_downgraded">SASL：服务器不提供 SCRAM-SHA-256，回退到 PLAIN（提供：%1$s）。你的密码会在 TLS 连接内部发送给服务器。</string>
     <string name="session_sasl_mech_no_downgrade_cleartext">SASL 已中止：服务器仅提供 %1$s，回退到 PLAIN 会通过未加密的连接发送你的密码。请为该网络启用 TLS。</string>
+    <string name="session_sasl_mech_no_downgrade_unverified">SASL 已中止：服务器只提供 %1$s，且其证书未经验证，回退到 PLAIN 可能会把密码发给冒充者。请关闭“允许无效证书”，或为此网络选择 PLAIN。</string>
     <string name="session_sasl_mech_unavailable">SASL 已中止：服务器不支持 %1$s。它提供：%2$s。请在网络设置中更改 SASL 机制。</string>
     <string name="session_sasl_prep_failed">SASL 已中止：用户名或密码含有凭据中不允许的字符（%1$s）。请在网络设置中修改。</string>
     <string name="session_sasl_plain_no_pw">SASL PLAIN 已中止：此配置未设置密码。请打开网络设置并重新输入 SASL 密码（出于安全考虑，备份中不包含密码）。</string>

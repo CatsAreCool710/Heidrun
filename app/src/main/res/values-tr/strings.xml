@@ -1234,6 +1234,7 @@
     <string name="session_sasl_mech_upgraded">SASL: sunucu PLAIN sunmuyor, bunun yerine SCRAM-SHA-256 kullanılıyor (sunulan: %1$s).</string>
     <string name="session_sasl_mech_downgraded">SASL: sunucu SCRAM-SHA-256 sunmuyor, PLAIN\'e geri dönülüyor (sunulan: %1$s). Parolanız sunucuya TLS bağlantısı içinde gönderilir.</string>
     <string name="session_sasl_mech_no_downgrade_cleartext">SASL durduruldu: sunucu yalnızca %1$s sunuyor ve PLAIN\'e dönmek parolanızı şifrelenmemiş bir bağlantı üzerinden gönderirdi. Bu ağ için TLS\'i etkinleştirin.</string>
+    <string name="session_sasl_mech_no_downgrade_unverified">SASL iptal edildi: sunucu yalnızca %1$s sunuyor ve sertifikası doğrulanmadı; PLAIN\'e geçmek parolanızı bir sahtekâra gönderebilir. Geçersiz sertifikalara izin ver\'i kapatın veya bu ağ için PLAIN\'i seçin.</string>
     <string name="session_sasl_mech_unavailable">SASL durduruldu: sunucu %1$s desteklemiyor. Sunduğu: %2$s. SASL mekanizmasını ağ ayarlarından değiştirin.</string>
     <string name="session_sasl_prep_failed">SASL durduruldu: kullanıcı adı veya parola, kimlik bilgisinde izin verilmeyen bir karakter içeriyor (%1$s). Ağ ayarlarından değiştirin.</string>
     <string name="session_sasl_plain_no_pw">SASL PLAIN iptal edildi: bu profil için parola ayarlanmamış. Ağ Ayarları bölümünü açıp SASL parolasını yeniden girin (güvenlik nedeniyle parolalar yedeklere dahil edilmez).</string>

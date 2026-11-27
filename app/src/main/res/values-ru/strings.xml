@@ -1234,6 +1234,7 @@
     <string name="session_sasl_mech_upgraded">SASL: сервер не предлагает PLAIN, вместо него используется SCRAM-SHA-256 (предложено: %1$s).</string>
     <string name="session_sasl_mech_downgraded">SASL: сервер не предлагает SCRAM-SHA-256, выполняется откат к PLAIN (предложено: %1$s). Ваш пароль отправляется на сервер внутри TLS-соединения.</string>
     <string name="session_sasl_mech_no_downgrade_cleartext">SASL прерван: сервер предлагает только %1$s, а откат к PLAIN отправил бы ваш пароль по незашифрованному соединению. Включите TLS для этой сети.</string>
+    <string name="session_sasl_mech_no_downgrade_unverified">SASL прерван: сервер предлагает только %1$s, а его сертификат не проверен, поэтому переход на PLAIN может отправить пароль самозванцу. Отключите «Разрешить недействительные сертификаты» или выберите PLAIN для этой сети.</string>
     <string name="session_sasl_mech_unavailable">SASL прерван: сервер не поддерживает %1$s. Он предлагает: %2$s. Измените механизм SASL в настройках сети.</string>
     <string name="session_sasl_prep_failed">SASL прерван: имя пользователя или пароль содержит символ, недопустимый в учётных данных (%1$s). Измените его в настройках сети.</string>
     <string name="session_sasl_plain_no_pw">SASL PLAIN прерван: для этого профиля не задан пароль. Откройте настройки сети и введите пароль SASL заново (пароли не включаются в резервные копии из соображений безопасности).</string>

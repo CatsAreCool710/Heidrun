@@ -1234,6 +1234,7 @@
     <string name="session_sasl_mech_upgraded">SASL: o servidor não oferece PLAIN, usando SCRAM-SHA-256 em vez disso (oferecidos: %1$s).</string>
     <string name="session_sasl_mech_downgraded">SASL: o servidor não oferece SCRAM-SHA-256, voltando para PLAIN (oferecidos: %1$s). Sua senha é enviada ao servidor dentro da conexão TLS.</string>
     <string name="session_sasl_mech_no_downgrade_cleartext">SASL cancelado: o servidor oferece apenas %1$s, e voltar para PLAIN enviaria sua senha por uma conexão não cifrada. Ative o TLS para esta rede.</string>
+    <string name="session_sasl_mech_no_downgrade_unverified">SASL cancelado: o servidor só oferece %1$s e o certificado não está verificado, por isso recorrer a PLAIN pode enviar a palavra-passe a um impostor. Desative Permitir certificados inválidos ou escolha PLAIN para esta rede.</string>
     <string name="session_sasl_mech_unavailable">SASL cancelado: o servidor não oferece suporte a %1$s. Ele oferece: %2$s. Mude o mecanismo SASL nas configurações da rede.</string>
     <string name="session_sasl_prep_failed">SASL cancelado: o nome de usuário ou a senha contém um caractere não permitido em uma credencial (%1$s). Altere-o nas configurações da rede.</string>
     <string name="session_sasl_plain_no_pw">SASL PLAIN cancelado: não há palavra-passe definida para este perfil. Abra as definições de rede e introduza novamente a palavra-passe SASL (por razões de segurança, as palavras-passe não são incluídas nas cópias de segurança).</string>

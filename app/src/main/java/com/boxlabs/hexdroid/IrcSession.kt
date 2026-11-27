@@ -675,6 +675,12 @@ class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
                 out += IrcAction.EmitError(tr(R.string.session_sasl_mech_no_downgrade_cleartext, offered))
                 return null
             }
+            // With invalid certificates allowed, the server isn't proven to be the real one, so
+            // PLAIN could hand the password to whoever is in the middle; SCRAM never sends it.
+            if (config.allowInvalidCerts) {
+                out += IrcAction.EmitError(tr(R.string.session_sasl_mech_no_downgrade_unverified, offered))
+                return null
+            }
             out += IrcAction.EmitError(tr(R.string.session_sasl_mech_downgraded, offered))
             return SaslMechanism.PLAIN
         }

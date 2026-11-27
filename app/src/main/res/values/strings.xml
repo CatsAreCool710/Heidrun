@@ -1220,6 +1220,7 @@
     <string name="session_sasl_mech_upgraded">SASL: the server does not offer PLAIN, using SCRAM-SHA-256 instead (offered: %1$s).</string>
     <string name="session_sasl_mech_downgraded">SASL: the server does not offer SCRAM-SHA-256, falling back to PLAIN (offered: %1$s). Your password is sent to the server inside the TLS connection.</string>
     <string name="session_sasl_mech_no_downgrade_cleartext">SASL aborted: the server offers only %1$s, and falling back to PLAIN would send your password over an unencrypted connection. Enable TLS for this network.</string>
+    <string name="session_sasl_mech_no_downgrade_unverified">SASL aborted: the server offers only %1$s, and its certificate isn\'t verified, so falling back to PLAIN could send your password to an impostor. Turn off Allow invalid certificates, or choose PLAIN for this network.</string>
     <string name="session_sasl_mech_unavailable">SASL aborted: the server does not support %1$s. It offers: %2$s. Change the SASL mechanism in Network Settings.</string>
     <string name="session_sasl_prep_failed">SASL aborted: the username or password contains a character that is not allowed in a credential (%1$s). Change it in Network Settings.</string>
     <string name="session_sasl_plain_no_pw">SASL PLAIN aborted: no password set for this profile. Open Network Settings and re-enter the SASL password (passwords are not included in backups for security reasons).</string>

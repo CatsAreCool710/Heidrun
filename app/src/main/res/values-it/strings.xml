@@ -1234,6 +1234,7 @@
     <string name="session_sasl_mech_upgraded">SASL: il server non offre PLAIN, viene usato SCRAM-SHA-256 (offerti: %1$s).</string>
     <string name="session_sasl_mech_downgraded">SASL: il server non offre SCRAM-SHA-256, si ripiega su PLAIN (offerti: %1$s). La tua password viene inviata al server dentro la connessione TLS.</string>
     <string name="session_sasl_mech_no_downgrade_cleartext">SASL interrotto: il server offre solo %1$s e ripiegare su PLAIN invierebbe la tua password su una connessione non cifrata. Abilita TLS per questa rete.</string>
+    <string name="session_sasl_mech_no_downgrade_unverified">SASL annullato: il server offre solo %1$s e il suo certificato non è verificato, quindi ripiegare su PLAIN potrebbe inviare la password a un impostore. Disattiva Consenti certificati non validi o scegli PLAIN per questa rete.</string>
     <string name="session_sasl_mech_unavailable">SASL interrotto: il server non supporta %1$s. Offre: %2$s. Cambia il meccanismo SASL nelle impostazioni di rete.</string>
     <string name="session_sasl_prep_failed">SASL interrotto: il nome utente o la password contiene un carattere non consentito in una credenziale (%1$s). Modificalo nelle impostazioni di rete.</string>
     <string name="session_sasl_plain_no_pw">SASL PLAIN interrotto: nessuna password impostata per questo profilo. Apri le impostazioni di rete e reinserisci la password SASL (per motivi di sicurezza le password non sono incluse nei backup).</string>

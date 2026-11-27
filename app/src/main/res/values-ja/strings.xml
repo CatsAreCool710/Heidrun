@@ -1234,6 +1234,7 @@
     <string name="session_sasl_mech_upgraded">SASL: サーバーが PLAIN を提供していないため、代わりに SCRAM-SHA-256 を使用します (提供: %1$s)。</string>
     <string name="session_sasl_mech_downgraded">SASL: サーバーが SCRAM-SHA-256 を提供していないため、PLAIN にフォールバックします (提供: %1$s)。パスワードは TLS 接続の内側でサーバーに送信されます。</string>
     <string name="session_sasl_mech_no_downgrade_cleartext">SASL を中止しました: サーバーは %1$s のみを提供しており、PLAIN にフォールバックすると暗号化されていない接続でパスワードが送信されます。このネットワークで TLS を有効にしてください。</string>
+    <string name="session_sasl_mech_no_downgrade_unverified">SASL を中止しました: サーバーは %1$s のみ提供しており、証明書が検証されていないため、PLAIN に切り替えるとなりすましにパスワードを送る恐れがあります。「無効な証明書を許可」をオフにするか、このネットワークで PLAIN を選んでください。</string>
     <string name="session_sasl_mech_unavailable">SASL を中止しました: サーバーは %1$s に対応していません。提供しているのは %2$s です。ネットワーク設定で SASL メカニズムを変更してください。</string>
     <string name="session_sasl_prep_failed">SASL を中止しました: ユーザー名またはパスワードに、資格情報として使用できない文字が含まれています (%1$s)。ネットワーク設定で変更してください。</string>
     <string name="session_sasl_plain_no_pw">SASL PLAIN を中止しました。このプロファイルにパスワードが設定されていません。ネットワーク設定を開いて SASL パスワードを入力し直してください (セキュリティ上、パスワードはバックアップに含まれません)。</string>

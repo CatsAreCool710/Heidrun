@@ -1234,6 +1234,7 @@
     <string name="session_sasl_mech_upgraded">SASL: serwer nie oferuje PLAIN, użycie SCRAM-SHA-256 (oferowane: %1$s).</string>
     <string name="session_sasl_mech_downgraded">SASL: serwer nie oferuje SCRAM-SHA-256, powrót do PLAIN (oferowane: %1$s). Twoje hasło jest wysyłane do serwera wewnątrz połączenia TLS.</string>
     <string name="session_sasl_mech_no_downgrade_cleartext">SASL przerwane: serwer oferuje tylko %1$s, a powrót do PLAIN wysłałby Twoje hasło przez nieszyfrowane połączenie. Włącz TLS dla tej sieci.</string>
+    <string name="session_sasl_mech_no_downgrade_unverified">SASL przerwany: serwer oferuje tylko %1$s, a jego certyfikat nie jest zweryfikowany, więc przejście na PLAIN mogłoby wysłać hasło oszustowi. Wyłącz Zezwalaj na nieprawidłowe certyfikaty lub wybierz PLAIN dla tej sieci.</string>
     <string name="session_sasl_mech_unavailable">SASL przerwane: serwer nie obsługuje %1$s. Oferuje: %2$s. Zmień mechanizm SASL w ustawieniach sieci.</string>
     <string name="session_sasl_prep_failed">SASL przerwane: nazwa użytkownika lub hasło zawiera znak niedozwolony w danych logowania (%1$s). Zmień to w ustawieniach sieci.</string>
     <string name="session_sasl_plain_no_pw">SASL PLAIN przerwane: dla tego profilu nie ustawiono hasła. Otwórz ustawienia sieci i wpisz hasło SASL ponownie (ze względów bezpieczeństwa hasła nie są zapisywane w kopiach zapasowych).</string>

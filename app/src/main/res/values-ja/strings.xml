@@ -439,7 +439,7 @@
     <string name="tour_send_body">メッセージ欄は下にあります。ここに入力してチャットします。/join #channel、/msg nick text、/part、/whois nick、/me action text などのコマンドも使えます。</string>
     <string name="tour_more_title">その他の操作</string>
     <string name="tour_step_of">%2$d 中 %1$d 番目のステップ</string>
-    <string name="tour_more_body">右上の「その他の操作」で、チャンネル一覧、ファイル転送、無視リスト、ネットワーク設定などを開きます。オペレーターならチャンネルモードとトピックも。</string>
+    <string name="tour_more_body">右上の「その他の操作」には、チャンネル一覧、ファイル転送、ログ検索、あなたへのメンション、この会話の設定、セキュアチャット、設定、ネットワークなどがあります。チャンネルでは、メッセージ欄の横の「チャンネルツール」にトピック、モード、オペレーター用ツールがあります。</string>
     <string name="tour_settings_title">外観と設定</string>
     <string name="tour_settings_body">テーマの選択、フォントサイズ、通知音、プライバシーオプションなど多数を調整できます。変更は即座に反映されます。</string>
     <string name="tour_dcc_title">ファイル転送 (DCC)</string>
@@ -453,7 +453,7 @@
     <string name="tour_replay_title">ツアーを再生</string>
     <string name="tour_replay_body">ウォークスルーは設定の「イントロツアー」からいつでも再実行できます。「完了」を選んで終了します。</string>
     <string name="tour_a11y_title">スクリーンリーダーとキーボード</string>
-    <string name="tour_a11y_body">設定のユーザー補助で、新着メッセージの読み上げ、サウンドや振動、入力中の人の読み上げを設定できます。キーボードでは Ctrl+Shift+1〜Ctrl+Shift+0 で最近のメッセージを読み、Ctrl+Shift+A で次の動きのある会話へ移動し、/set で任意の設定を変更できます。詳しくはユーザーガイドへ。</string>
+    <string name="tour_a11y_body">設定の「ユーザー補助」では、新しいメッセージの読み上げ、入力中の人の通知、字幕、メンション時のフラッシュ、大きなタッチ領域を設定できます。音とバイブレーションは「通知」にあります。キーボードでは Ctrl+Shift+1〜Ctrl+Shift+0 で最近のメッセージを読み上げ、Ctrl+Shift+A で次の動きのある会話へ移動し、Meta+/ でショートカット一覧を表示し、/set で任意の設定を変更できます。すべてはユーザーガイドにあります。</string>
 
     <!-- Language names -->
     <!-- <string name="lang_en" translatable="false">English</string> -->

@@ -439,7 +439,7 @@
     <string name="tour_send_body">Le champ de message est en bas. Tapez-y pour discuter ; les commandes marchent aussi : /join #salon, /msg pseudo texte, /part, /whois pseudo, /me action, etc.</string>
     <string name="tour_more_title">Plus d\'actions</string>
     <string name="tour_step_of">étape %1$d sur %2$d</string>
-    <string name="tour_more_body">Plus d\'actions, en haut à droite, ouvre la liste des salons, les transferts, la liste d\'ignorés, les réglages réseau et plus, ainsi que modes et sujet si vous êtes op.</string>
+    <string name="tour_more_body">Plus d\'actions, en haut à droite, contient la liste des salons, les transferts de fichiers, la recherche dans les journaux, vos mentions, les réglages de cette conversation, Discussion sécurisée, Paramètres, Réseaux et plus. Dans un salon, Outils du salon, à côté du champ de message, contient le sujet, les modes et les outils d\'opérateur.</string>
     <string name="tour_settings_title">Apparence et paramètres</string>
     <string name="tour_settings_body">Choisissez un thème, ajustez la taille de police, les sons de notification, les options de confidentialité et bien plus. Les changements s\'appliquent immédiatement.</string>
     <string name="tour_dcc_title">Transferts de fichiers (DCC)</string>
@@ -453,7 +453,7 @@
     <string name="tour_replay_title">Rejouer cette visite</string>
     <string name="tour_replay_body">Vous pouvez relancer la visite guidée à tout moment dans Paramètres, sous Visite guidée. Choisissez Terminé pour finir.</string>
     <string name="tour_a11y_title">Lecteurs d\'écran et claviers</string>
-    <string name="tour_a11y_body">Dans Réglages, Accessibilité, les nouveaux messages peuvent être lus à voix haute, avec sons ou vibrations, et qui écrit annoncé. Au clavier, Ctrl+Shift+1 à Ctrl+Shift+0 lisent les messages récents, Ctrl+Shift+A va à la prochaine conversation active et /set modifie n\'importe quel réglage. Le guide détaille tout.</string>
+    <string name="tour_a11y_body">Paramètres, Accessibilité peut lire les nouveaux messages à voix haute, dire qui écrit, et ajouter des sous-titres, un flash pour les mentions et des zones tactiles plus grandes. Les sons et la vibration sont dans Notifications. Avec un clavier, Ctrl+Maj+1 à Ctrl+Maj+0 lisent les messages récents, Ctrl+Maj+A va à la conversation suivante avec de l\'activité, Meta+/ liste les raccourcis et /set change n\'importe quel réglage. Le guide d\'utilisation détaille tout.</string>
 
     <!-- Language names -->
     <!-- <string name="lang_en" translatable="false">English</string> -->

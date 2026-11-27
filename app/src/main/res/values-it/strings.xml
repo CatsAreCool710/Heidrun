@@ -439,7 +439,7 @@
     <string name="tour_send_body">Il campo del messaggio è in basso. Scrivi lì per chattare; funzionano anche i comandi: /join #canale, /msg nick testo, /part, /whois nick, /me azione e altri.</string>
     <string name="tour_more_title">Altre azioni</string>
     <string name="tour_step_of">passaggio %1$d di %2$d</string>
-    <string name="tour_more_body">Altre azioni, in alto a destra, apre elenco canali, trasferimenti, lista ignorati, impostazioni di rete e altro, e modalità e argomento del canale se sei op.</string>
+    <string name="tour_more_body">Altre azioni, in alto a destra, contiene l\'elenco dei canali, i trasferimenti di file, la ricerca nei log, le tue menzioni, le impostazioni di questa conversazione, Chat sicura, Impostazioni, Reti e altro. In un canale, Strumenti del canale, accanto al campo del messaggio, contiene l\'argomento, le modalità e gli strumenti da operatore.</string>
     <string name="tour_settings_title">Aspetto e impostazioni</string>
     <string name="tour_settings_body">Scegli un tema, regola dimensione carattere, suoni di notifica, opzioni di privacy e molto altro. Le modifiche si applicano immediatamente.</string>
     <string name="tour_dcc_title">Trasferimenti file (DCC)</string>
@@ -453,7 +453,7 @@
     <string name="tour_replay_title">Ripeti questo tour</string>
     <string name="tour_replay_body">Puoi riavviare la guida quando vuoi da Impostazioni, alla voce Tour introduttivo. Scegli Fatto per terminare.</string>
     <string name="tour_a11y_title">Screen reader e tastiere</string>
-    <string name="tour_a11y_body">In Impostazioni, Accessibilità puoi far leggere ad alta voce i nuovi messaggi, avere suoni o vibrazioni e sentire chi scrive. Da tastiera, Ctrl+Shift+1–Ctrl+Shift+0 leggono i messaggi recenti, Ctrl+Shift+A va alla prossima conversazione attiva e /set cambia qualsiasi impostazione. La guida spiega tutto.</string>
+    <string name="tour_a11y_body">Impostazioni, Accessibilità può leggere ad alta voce i nuovi messaggi, dire chi sta scrivendo e aggiungere didascalie, un lampo per le menzioni e aree di tocco più grandi. Suoni e vibrazione sono in Notifiche. Con una tastiera, Ctrl+Maiusc+1 a Ctrl+Maiusc+0 leggono i messaggi recenti, Ctrl+Maiusc+A va alla conversazione successiva con attività, Meta+/ elenca le scorciatoie e /set cambia qualsiasi impostazione. La guida utente elenca tutto.</string>
 
     <!-- Language names -->
     <!-- <string name="lang_en" translatable="false">English</string> -->

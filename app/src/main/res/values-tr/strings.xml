@@ -439,7 +439,7 @@
     <string name="tour_send_body">Mesaj alanı en alttadır. Sohbet için oraya yazın; eğik çizgi komutları da çalışır: /join #kanal, /msg nick metin, /part, /whois nick, /me eylem ve daha fazlası.</string>
     <string name="tour_more_title">Daha fazla eylem</string>
     <string name="tour_step_of">%2$d adımdan %1$d.</string>
-    <string name="tour_more_body">Sağ üstteki Daha fazla eylem kanal listesi, dosya aktarımları, yok sayma listesi, ağ ayarları ve daha fazlasını açar; op iseniz kanal modları ve konusunu da.</string>
+    <string name="tour_more_body">Sağ üstteki Diğer işlemler; kanal listesi, dosya aktarımları, günlük araması, bahsedilmeleriniz, bu sohbetin ayarları, Güvenli sohbet, Ayarlar, Ağlar ve daha fazlasını içerir. Bir kanalda, mesaj alanının yanındaki Kanal araçları konu, modlar ve operatör araçlarını içerir.</string>
     <string name="tour_settings_title">Görünüm ve ayarlar</string>
     <string name="tour_settings_body">Bir tema seçin, yazı tipi boyutunu, bildirim seslerini, gizlilik seçeneklerini ve çok daha fazlasını ayarlayın. Değişiklikler anında uygulanır.</string>
     <string name="tour_dcc_title">Dosya transferleri (DCC)</string>
@@ -453,7 +453,7 @@
     <string name="tour_replay_title">Bu turu tekrar oynat</string>
     <string name="tour_replay_body">Tanıtımı istediğiniz zaman Ayarlar\'daki Tanıtım turu bölümünden tekrar başlatabilirsiniz. Bitirmek için Bitti\'yi seçin.</string>
     <string name="tour_a11y_title">Ekran okuyucular ve klavyeler</string>
-    <string name="tour_a11y_body">Ayarlar, Erişilebilirlik altında yeni mesajlar sesli okunabilir, ses veya titreşim verilebilir ve kimin yazdığı söylenebilir. Klavyede Ctrl+Shift+1–Ctrl+Shift+0 son mesajları okur, Ctrl+Shift+A etkinliği olan sonraki sohbete gider, /set her ayarı değiştirir. Kullanım kılavuzu hepsini anlatır.</string>
+    <string name="tour_a11y_body">Ayarlar, Erişilebilirlik yeni mesajları sesli okuyabilir, kimin yazdığını söyleyebilir ve altyazı, bahsedilince flaş ve daha büyük dokunma alanları ekleyebilir. Sesler ve titreşim Bildirimler\'dedir. Klavyeyle Ctrl+Shift+1 ile Ctrl+Shift+0 son mesajları okur, Ctrl+Shift+A etkinliği olan sonraki sohbete gider, Meta+/ kısayolları listeler ve /set her ayarı değiştirir. Kullanıcı kılavuzu her şeyi listeler.</string>
 
     <!-- Language names -->
     <!-- <string name="lang_en" translatable="false">English</string> -->

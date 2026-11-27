@@ -439,7 +439,7 @@
     <string name="tour_send_body">Het berichtveld staat onderaan. Typ daar om te chatten; slash-opdrachten werken ook: /join #kanaal, /msg nick tekst, /part, /whois nick, /me actie en meer.</string>
     <string name="tour_more_title">Meer acties</string>
     <string name="tour_step_of">stap %1$d van %2$d</string>
-    <string name="tour_more_body">Meer acties, rechtsboven, opent de kanaallijst, bestandsoverdrachten, negeerlijst, netwerkinstellingen en meer, en kanaalmodi en onderwerp als je op bent.</string>
+    <string name="tour_more_body">Meer acties, rechtsboven, heeft de kanaallijst, bestandsoverdrachten, zoeken in logs, je vermeldingen, de instellingen van dit gesprek, Beveiligde chat, Instellingen, Netwerken en meer. In een kanaal heeft Kanaalhulpmiddelen, naast het berichtveld, het onderwerp, de modi en de operatorhulpmiddelen.</string>
     <string name="tour_settings_title">Uiterlijk &amp; instellingen</string>
     <string name="tour_settings_body">Kies een thema, pas lettergrootte, meldingsgeluiden, privacy-opties en meer aan. Wijzigingen worden direct toegepast.</string>
     <string name="tour_dcc_title">Bestandsoverdrachten (DCC)</string>
@@ -453,7 +453,7 @@
     <string name="tour_replay_title">Tour opnieuw afspelen</string>
     <string name="tour_replay_body">Je kunt de rondleiding altijd opnieuw starten via Instellingen, bij Introductierondleiding. Kies Klaar om te eindigen.</string>
     <string name="tour_a11y_title">Schermlezers en toetsenborden</string>
-    <string name="tour_a11y_body">Onder Instellingen, Toegankelijkheid kun je nieuwe berichten laten voorlezen, geluiden of trillingen krijgen en horen wie typt. Met een toetsenbord lezen Ctrl+Shift+1 tot Ctrl+Shift+0 recente berichten, gaat Ctrl+Shift+A naar het volgende actieve gesprek en wijzigt /set elke instelling. De handleiding noemt alles.</string>
+    <string name="tour_a11y_body">Instellingen, Toegankelijkheid kan nieuwe berichten voorlezen, zeggen wie er typt, en ondertiteling, een flits bij vermeldingen en grotere aanraakgebieden toevoegen. Geluiden en trillen staan onder Meldingen. Met een toetsenbord lezen Ctrl+Shift+1 tot Ctrl+Shift+0 recente berichten voor, gaat Ctrl+Shift+A naar het volgende gesprek met activiteit, toont Meta+/ de sneltoetsen en wijzigt /set elke instelling. De gebruikershandleiding beschrijft alles.</string>
 
     <!-- Language names -->
     <!-- <string name="lang_en" translatable="false">English</string> -->

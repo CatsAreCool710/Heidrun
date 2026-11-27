@@ -439,7 +439,7 @@
     <string name="tour_send_body">O campo de mensagem fica embaixo. Digite ali para conversar; comandos também funcionam: /join #canal, /msg nick texto, /part, /whois nick, /me ação e mais.</string>
     <string name="tour_more_title">Mais ações</string>
     <string name="tour_step_of">passo %1$d de %2$d</string>
-    <string name="tour_more_body">Mais ações, no canto superior direito, abre a lista de canais, transferências, lista de ignorados, configurações da rede e mais, e modos e tópico do canal se você for op.</string>
+    <string name="tour_more_body">Mais ações, no canto superior direito, tem a lista de canais, as transferências de arquivos, a busca nos registros, suas menções, as configurações desta conversa, Chat seguro, Configurações, Redes e mais. Num canal, Ferramentas do canal, ao lado do campo de mensagem, tem o tópico, os modos e as ferramentas de operador.</string>
     <string name="tour_settings_title">Aparência e configurações</string>
     <string name="tour_settings_body">Escolha um tema, ajuste tamanho da fonte, sons de notificação, opções de privacidade e muito mais. As alterações são aplicadas instantaneamente.</string>
     <string name="tour_dcc_title">Transferências de arquivos (DCC)</string>
@@ -453,7 +453,7 @@
     <string name="tour_replay_title">Refazer este tour</string>
     <string name="tour_replay_body">Você pode executar o tutorial novamente a qualquer momento em Configurações, em Tour de introdução. Escolha Concluído para finalizar.</string>
     <string name="tour_a11y_title">Leitores de tela e teclados</string>
-    <string name="tour_a11y_body" tools:ignore="Typos">Em Configurações, Acessibilidade, você pode ouvir as novas mensagens em voz alta, ter sons ou vibração e saber quem está digitando. No teclado, Ctrl+Shift+1 a Ctrl+Shift+0 leem mensagens recentes, Ctrl+Shift+A vai à próxima conversa com atividade e /set muda qualquer configuração. O guia explica tudo.</string>
+    <string name="tour_a11y_body" tools:ignore="Typos">Configurações, Acessibilidade pode ler mensagens novas em voz alta, dizer quem está digitando e adicionar legendas, um flash para menções e áreas de toque maiores. Sons e vibração ficam em Notificações. Com um teclado, Ctrl+Shift+1 a Ctrl+Shift+0 leem as mensagens recentes, Ctrl+Shift+A vai para a próxima conversa com atividade, Meta+/ lista os atalhos e /set muda qualquer configuração. O guia do usuário lista tudo.</string>
 
     <!-- Language names -->
     <!-- <string name="lang_en" translatable="false">English</string> -->

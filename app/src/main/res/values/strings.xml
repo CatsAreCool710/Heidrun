@@ -443,7 +443,7 @@
     <string name="tour_send_body">The message field is at the bottom. Type there to chat; slash commands work too: /join #channel, /msg nick text, /part, /whois nick, /me action text, and more.</string>
     <string name="tour_more_title">More actions</string>
     <string name="tour_step_of">step %1$d of %2$d</string>
-    <string name="tour_more_body">More actions, at the top right, opens the channel list, file transfers, ignore list, network settings and more, and channel modes and topic when you\'re an op.</string>
+    <string name="tour_more_body">More actions, at the top right, has the channel list, file transfers, log search, your mentions, this conversation\'s settings, Secure Chat, Settings, Networks and more. In a channel, Channel tools, beside the message field, has the topic, modes and operator tools.</string>
     <string name="tour_settings_title">Appearance &amp; settings</string>
     <string name="tour_settings_body">Choose a theme, adjust font size, tweak notification sounds, privacy options, and much more. Changes apply instantly.</string>
     <string name="tour_dcc_title">File transfers (DCC)</string>
@@ -457,7 +457,7 @@
     <string name="tour_replay_title">Replay this tour</string>
     <string name="tour_replay_body">You can run the walkthrough again any time from Settings, under Intro tour. Choose Done to finish.</string>
     <string name="tour_a11y_title">Screen readers and keyboards</string>
-    <string name="tour_a11y_body">Settings, Accessibility can read new messages aloud, play sounds or vibrate, and say who\'s typing. With a keyboard, Ctrl+Shift+1 to Ctrl+Shift+0 read recent messages, Ctrl+Shift+A goes to the next conversation with activity, and /set changes any setting. The user guide lists everything.</string>
+    <string name="tour_a11y_body">Settings, Accessibility can read new messages aloud, say who\'s typing, and add captions, a flash for mentions and larger touch targets. Sounds and vibration are in Notifications. With a keyboard, Ctrl+Shift+1 to Ctrl+Shift+0 read recent messages, Ctrl+Shift+A goes to the next conversation with activity, Meta+/ lists the shortcuts, and /set changes any setting. The user guide lists everything.</string>
 
     <!-- Language names -->
 

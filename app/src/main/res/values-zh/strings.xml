@@ -439,7 +439,7 @@
     <string name="tour_send_body">消息输入框在底部。在这里输入即可聊天；也可以使用斜杠命令：/join #频道、/msg 昵称 文本、/part、/whois 昵称、/me 动作等。</string>
     <string name="tour_more_title">更多操作</string>
     <string name="tour_step_of">第 %1$d 步，共 %2$d 步</string>
-    <string name="tour_more_body">右上角的“更多操作”可打开频道列表、文件传输、忽略列表、网络设置等；你是管理员时还有频道模式和主题。</string>
+    <string name="tour_more_body">右上角的“更多操作”包含频道列表、文件传输、日志搜索、提及你的消息、此对话的设置、安全聊天、设置、网络等。在频道中，消息框旁的“频道工具”包含主题、模式和管理员工具。</string>
     <string name="tour_settings_title">外观与设置</string>
     <string name="tour_settings_body">选择主题、调整字体大小、通知声音、隐私选项等等。更改即时生效。</string>
     <string name="tour_dcc_title">文件传输 (DCC)</string>
@@ -453,7 +453,7 @@
     <string name="tour_replay_title">重新播放本导览</string>
     <string name="tour_replay_body">你随时可以在“设置”的“入门导览”中再次运行此向导。选择“完成”结束。</string>
     <string name="tour_a11y_title">屏幕阅读器与键盘</string>
-    <string name="tour_a11y_body">在“设置”的“无障碍”中，可以朗读新消息、播放声音或振动，以及说出谁在输入。使用键盘时，Ctrl+Shift+1 到 Ctrl+Shift+0 朗读最近的消息，Ctrl+Shift+A 转到下一个有动态的对话，/set 可更改任何设置。用户指南列出了全部内容。</string>
+    <string name="tour_a11y_body">设置中的“无障碍”可以朗读新消息、提示谁在输入，并添加字幕、提及时闪烁和更大的触控区域。声音和振动在“通知”中。使用键盘时，Ctrl+Shift+1 至 Ctrl+Shift+0 朗读最近的消息，Ctrl+Shift+A 转到下一个有活动的对话，Meta+/ 列出快捷键，/set 可更改任何设置。用户指南列出了全部内容。</string>
 
     <!-- Language names -->
     <!-- <string name="lang_en" translatable="false">English</string> -->

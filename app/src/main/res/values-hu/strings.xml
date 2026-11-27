@@ -439,7 +439,7 @@
     <string name="tour_send_body">Az üzenetmező alul van. Írj oda a csevegéshez; a perjeles parancsok is működnek: /join #csatorna, /msg nick szöveg, /part, /whois nick, /me cselekvés és mások.</string>
     <string name="tour_more_title">További műveletek</string>
     <string name="tour_step_of">%1$d. lépés a(z) %2$d közül</string>
-    <string name="tour_more_body">A jobb felső További műveletek megnyitja a csatornalistát, fájlátvitelt, tiltólistát, hálózati beállításokat és mást, operátorként a csatornamódokat és a témát is.</string>
+    <string name="tour_more_body">A További műveletek, jobb felül, tartalmazza a csatornalistát, a fájlátviteleket, a naplókeresést, az említéseidet, a beszélgetés beállításait, a Biztonságos csevegést, a Beállításokat, a Hálózatokat és még többet. Csatornában a Csatornaeszközök, az üzenetmező mellett, tartalmazza a témát, a módokat és az operátori eszközöket.</string>
     <string name="tour_settings_title">Megjelenés &amp; beállítások</string>
     <string name="tour_settings_body">Válassz témát, állítsd be a betűméretet, értesítési hangokat, adatvédelmi lehetőségeket és még sok egyebet. A módosítások azonnaliak.</string>
     <string name="tour_dcc_title">Fájlátvitelek (DCC)</string>
@@ -453,7 +453,7 @@
     <string name="tour_replay_title">Bemutató újrakezdése</string>
     <string name="tour_replay_body">Az áttekintést bármikor újrakezdheted a Beállításokban, a Bemutató résznél. Befejezéshez válaszd a Kész gombot.</string>
     <string name="tour_a11y_title">Képernyőolvasók és billentyűzetek</string>
-    <string name="tour_a11y_body">A Beállítások, Akadálymentesség alatt felolvashatók az új üzenetek, hang vagy rezgés jelezhet, és bemondja, ki gépel. Billentyűzettel a Ctrl+Shift+1–Ctrl+Shift+0 a legutóbbi üzeneteket olvassa, az Ctrl+Shift+A a következő aktív beszélgetésre ugrik, a /set bármely beállítást módosít. A kézikönyv mindent leír.</string>
+    <string name="tour_a11y_body">A Beállítások, Kisegítő lehetőségek felolvashatja az új üzeneteket, megmondhatja, ki gépel, és feliratokat, említéskor villanást és nagyobb érintési területeket adhat. A hangok és a rezgés az Értesítésekben vannak. Billentyűzettel a Ctrl+Shift+1–Ctrl+Shift+0 felolvassa a legutóbbi üzeneteket, a Ctrl+Shift+A a következő aktív beszélgetésre ugrik, a Meta+/ felsorolja a billentyűparancsokat, a /set pedig bármely beállítást megváltoztat. A felhasználói útmutató mindent felsorol.</string>
 
     <!-- Language names -->
     <!-- <string name="lang_en" translatable="false">English</string> -->

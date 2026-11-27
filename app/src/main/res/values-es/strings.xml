@@ -439,7 +439,7 @@
     <string name="tour_send_body">El campo de mensaje está abajo. Escribe ahí para chatear; también funcionan los comandos: /join #canal, /msg nick texto, /part, /whois nick, /me acción y más.</string>
     <string name="tour_more_title">Más acciones</string>
     <string name="tour_step_of">paso %1$d de %2$d</string>
-    <string name="tour_more_body">Más acciones, arriba a la derecha, abre la lista de canales, transferencias, lista de ignorados, ajustes de red y más, y modos y tema del canal si eres op.</string>
+    <string name="tour_more_body">Más acciones, arriba a la derecha, tiene la lista de canales, las transferencias de archivos, la búsqueda en registros, tus menciones, los ajustes de esta conversación, Chat seguro, Ajustes, Redes y más. En un canal, Herramientas del canal, junto al campo de mensaje, tiene el tema, los modos y las herramientas de operador.</string>
     <string name="tour_settings_title">Apariencia y ajustes</string>
     <string name="tour_settings_body">Elige un tema, ajusta el tamaño de fuente, los sonidos de notificación, opciones de privacidad y mucho más. Los cambios se aplican al instante.</string>
     <string name="tour_dcc_title">Transferencias de archivos (DCC)</string>
@@ -453,7 +453,7 @@
     <string name="tour_replay_title">Repetir esta visita guiada</string>
     <string name="tour_replay_body">Puedes repetir el recorrido cuando quieras desde Ajustes, en Recorrido de introducción. Elige Listo para terminar.</string>
     <string name="tour_a11y_title">Lectores de pantalla y teclados</string>
-    <string name="tour_a11y_body">En Ajustes, Accesibilidad, puedes leer en voz alta los mensajes nuevos, reproducir sonidos o vibrar y oír quién escribe. Con teclado, Ctrl+Shift+1 a Ctrl+Shift+0 leen los mensajes recientes, Ctrl+Shift+A va a la siguiente conversación con actividad y /set cambia cualquier ajuste. La guía de usuario lo explica todo.</string>
+    <string name="tour_a11y_body">Ajustes, Accesibilidad puede leer en voz alta los mensajes nuevos, decir quién escribe y añadir subtítulos, un destello para las menciones y áreas táctiles más grandes. Los sonidos y la vibración están en Notificaciones. Con un teclado, Ctrl+Mayús+1 a Ctrl+Mayús+0 leen los mensajes recientes, Ctrl+Mayús+A va a la siguiente conversación con actividad, Meta+/ muestra los atajos y /set cambia cualquier ajuste. La guía de usuario lo recoge todo.</string>
 
     <!-- Language names -->
     <!-- <string name="lang_en" translatable="false">English</string> -->

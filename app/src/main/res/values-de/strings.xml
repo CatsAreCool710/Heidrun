@@ -439,7 +439,7 @@
     <string name="tour_send_body">Das Nachrichtenfeld ist unten. Tippe dort, um zu chatten; Slash-Befehle gehen auch: /join #kanal, /msg nick text, /part, /whois nick, /me aktion und mehr.</string>
     <string name="tour_more_title">Weitere Aktionen</string>
     <string name="tour_step_of">Schritt %1$d von %2$d</string>
-    <string name="tour_more_body">„Weitere Aktionen“ oben rechts öffnet Kanalliste, Dateiübertragungen, Ignorierliste, Netzwerkeinstellungen und mehr, als Op auch Kanalmodi und Thema.</string>
+    <string name="tour_more_body">Weitere Aktionen, oben rechts, enthält die Kanalliste, Dateiübertragungen, die Protokollsuche, deine Erwähnungen, die Einstellungen dieser Unterhaltung, Sicherer Chat, Einstellungen, Netzwerke und mehr. In einem Kanal hat Kanalwerkzeuge neben dem Nachrichtenfeld das Thema, die Modi und die Operator-Werkzeuge.</string>
     <string name="tour_settings_title">Darstellung &amp; Einstellungen</string>
     <string name="tour_settings_body">Wähle ein Design, passe die Schriftgröße an, ändere Benachrichtigungstöne, Datenschutzoptionen und vieles mehr. Änderungen greifen sofort.</string>
     <string name="tour_dcc_title">Dateiübertragungen (DCC)</string>
@@ -453,7 +453,7 @@
     <string name="tour_replay_title">Diese Tour wiederholen</string>
     <string name="tour_replay_body">Du kannst den Rundgang jederzeit in den Einstellungen unter Einführungstour erneut starten. Wähle Fertig zum Beenden.</string>
     <string name="tour_a11y_title">Screenreader und Tastaturen</string>
-    <string name="tour_a11y_body">Unter Einstellungen, Bedienungshilfen lassen sich neue Nachrichten vorlesen, Töne oder Vibration abspielen und ansagen, wer tippt. Mit Tastatur lesen Strg+1 bis Strg+0 die letzten Nachrichten, Ctrl+Shift+A geht zur nächsten Unterhaltung mit Aktivität und /set ändert jede Einstellung. Das Handbuch listet alles.</string>
+    <string name="tour_a11y_body">Einstellungen, Barrierefreiheit kann neue Nachrichten vorlesen, sagen, wer tippt, und Untertitel, einen Blitz bei Erwähnungen und größere Tippflächen hinzufügen. Töne und Vibration findest du unter Benachrichtigungen. Mit einer Tastatur lesen Strg+Umschalt+1 bis Strg+Umschalt+0 die letzten Nachrichten, Strg+Umschalt+A wechselt zur nächsten Unterhaltung mit Aktivität, Meta+/ listet die Kürzel auf und /set ändert jede Einstellung. Das Benutzerhandbuch listet alles auf.</string>
 
     <!-- Language names -->
     <!-- <string name="lang_en" translatable="false">English</string> -->

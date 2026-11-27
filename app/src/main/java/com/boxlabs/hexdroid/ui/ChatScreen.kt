@@ -1828,6 +1828,18 @@ fun ChatScreen(
             a11yFocusKey = null
         }
     }
+    // When the message actions close, put the screen reader back on that message; after Reply
+    // the input has it instead.
+    var actionsMsgId by remember { mutableStateOf<Any?>(null) }
+    LaunchedEffect(longPressedMessage) {
+        val open = longPressedMessage
+        if (open != null) {
+            actionsMsgId = open.id
+        } else if (actionsMsgId != null) {
+            if (pendingReply == null) a11yFocusKey = actionsMsgId
+            actionsMsgId = null
+        }
+    }
 
     // Watch for user-driven scrolls away from the bottom.
     LaunchedEffect(selected) {

@@ -44,6 +44,8 @@ import java.io.IOException
 import java.io.OutputStreamWriter
 import java.net.Socket
 import kotlin.random.Random
+import androidx.core.content.FileProvider
+import kotlinx.coroutines.flow.first
 
 internal fun IrcViewModel.doAcceptDccCommon(offer: DccOffer, resumeFrom: PartialTransfer?) {
     val st = _state.value
@@ -807,4 +809,55 @@ internal suspend fun IrcViewModel.prepareDccSendFile(uri: android.net.Uri): Prep
     }
 
     PreparedDccSend(file = out, offerName = out.name)
+}
+
+fun IrcViewModel.acceptDccChat(offer: DccChatOffer) {
+    val st = _state.value
+    val netId = offer.netId.takeIf { it.isNotBlank() } ?: st.activeNetworkId ?: return
+    val peer = offer.from
+    val key = findDccChatKey(netId, peer)
+
+    if (!st.settings.dccEnabled) {
+        append(key, from = null, text = "*** " + appContext.getString(R.string.vm_dcc_disabled), isHighlight = true)
+        return
+    }
+
+    _state.value = st.copy(dccChatOffers = st.dccChatOffers.filterNot { it == offer })
+    openBuffer(key)
+
+    // See acceptDcc: a private/LAN target can't be the real peer through a proxy tunnel,
+    // and dialling it would make the proxy probe its own local network. Refuse.
+    if (isProxiedNetwork(netId) && isLocalHost(offer.ip)) {
+        append(key, from = null,
+            text = "*** " + appContext.getString(R.string.vm_dcc_chat_refuse_private, peer, offer.ip),
+            isHighlight = true)
+        return
+    }
+
+    // Android 17+: connecting to a LAN peer requires ACCESS_LOCAL_NETWORK.
+    if (isLanHost(offer.ip) && !hasLocalNetworkPermission()) {
+        // Ask now, as connecting to a server on the network does; accepting goes on if
+        // allowed, and only a refusal is explained.
+        askDccLanPermission(then = { acceptDccChat(offer) }, denied = {
+            append(key, from = null,
+                text = "*** " + appContext.getString(R.string.vm_dcc_chat_lan_perm, peer),
+                isHighlight = true)
+        })
+        return
+    }
+
+    launchDccChatConnect(key) {
+        try {
+            append(key, from = null, text = "*** " + appContext.getString(R.string.vm_dcc_chat_connecting, offer.from, offer.ip, dccChatPortLabel(offer.port, offer.secure)), doNotify = false)
+            val chatProxy = withContext(Dispatchers.IO) { proxyForNetwork(netId) }
+            val socket = dcc.connectChat(offer, proxy = chatProxy)
+            startDccChatSession(netId, peer, key, socket)
+            appendDccTlsInfo(key, socket, server = false)
+        } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) throw t
+            if (isActive) {
+                append(key, from = null, text = "*** " + appContext.getString(R.string.vm_dcc_chat_connect_failed, t.message ?: t::class.java.simpleName), isHighlight = true)
+            }
+        }
+    }
 }

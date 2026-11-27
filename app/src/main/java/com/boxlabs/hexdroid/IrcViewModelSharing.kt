@@ -28,6 +28,10 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import java.util.Locale
+import androidx.core.content.FileProvider
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import java.io.File
 
 /**
  * Takes text or files shared from another app. A share made to a conversation shortcut goes
@@ -209,4 +213,147 @@ fun IrcViewModel.muteBufferUntil(bufferKey: String, untilMs: Long) {
     syncPushNotifyPolicy()
     val (netId, name) = splitKey(bufferKey)
     notifier.cancelBuffer(netId, name)
+}
+
+/**
+ * The FILEHOST upload behind [uploadFileToFilehost] and [uploadBytesToFilehost]. [describe]
+ * gives the name, MIME type and size (or -1), and [open] the content; both run off the main thread.
+ */
+internal fun IrcViewModel.uploadToFilehost(
+    netId: String,
+    describe: () -> Triple<String?, String?, Long>,
+    open: () -> java.io.InputStream?,
+    onDone: (url: String?, error: String?) -> Unit,
+) {
+    val cfg = runtimes[netId]?.client?.config
+    val uploadUrl = _state.value.connections[netId]?.filehostUrl
+    if (cfg == null || uploadUrl.isNullOrBlank()) {
+        onDone(null, appContext.getString(R.string.vm_upload_unsupported))
+        return
+    }
+    if (!cfg.capPrefs.filehostUploads) {
+        onDone(null, appContext.getString(R.string.vm_upload_disabled))
+        return
+    }
+    if (cfg.proxy.enabled) {
+        onDone(null, appContext.getString(R.string.vm_upload_no_proxy))
+        return
+    }
+    val saslCfg = cfg.sasl as? SaslConfig.Enabled
+    val baseUser = saslCfg?.authcid?.takeIf { it.isNotBlank() } ?: cfg.nick
+    val username = cfg.effectiveAuthIdentity(baseUser)
+    val secret = when {
+        saslCfg == null -> cfg.serverPassword
+        saslCfg.mechanism == SaslMechanism.PLAIN -> saslCfg.password ?: cfg.serverPassword
+        else -> cfg.serverPassword
+    }
+    val uploadHost = runCatching { java.net.URI(uploadUrl.trim()).host }.getOrNull().orEmpty()
+    val sameSite = FilehostUpload.sameSite(uploadHost, cfg.host)
+    val password = secret?.takeIf { sameSite }
+    val withheldReason = when {
+        secret != null && !sameSite -> "the upload host $uploadHost is not part of ${cfg.host}"
+        secret == null && saslCfg != null && saslCfg.mechanism != SaslMechanism.PLAIN ->
+            "logins using ${saslCfg.mechanism.name.replace('_', '-')} do not share their password"
+        else -> null
+    }
+    viewModelScope.launch(Dispatchers.IO) {
+        val result = try {
+            val (name, mime, size) = describe()
+
+            fun send(declaredLength: Long): FilehostUpload.Result {
+                val stream = open()
+                    ?: return FilehostUpload.Result(null, appContext.getString(R.string.vm_file_open_failed))
+                return stream.use { inp ->
+                    FilehostUpload.upload(
+                        uploadUrl = uploadUrl,
+                        username = username,
+                        password = password,
+                        fileName = name,
+                        mimeType = mime,
+                        contentLength = declaredLength,
+                        input = inp,
+                        connectionUsesTls = cfg.useTls,
+                        withheldReason = withheldReason,
+                    )
+                }
+            }
+
+            val first = send(size)
+            // A provider's reported SIZE can disagree with what the stream actually
+            // yields: cloud-backed documents report a stale or approximate size, and a
+            // file edited between the query and the read is a different length. The
+            // fixed-length request then refuses the body mid-write. Resend without a
+            // declared length rather than making the user pick the file again.
+            if (first.ok || !FilehostUpload.isLengthMismatch(first.error)) first
+            else send(-1L)
+        } catch (t: Throwable) {
+            FilehostUpload.Result(null, appContext.getString(R.string.vm_upload_failed, t.message ?: t.javaClass.simpleName))
+        }
+        withContext(Dispatchers.Main) { onDone(result.url, result.error) }
+    }
+}
+
+fun IrcViewModel.shareFile(path: String) {
+    val uri: android.net.Uri = if (path.startsWith("content://")) {
+        // MediaStore or SAF path - already a content URI, use directly.
+        android.net.Uri.parse(path)
+    } else {
+        // Filesystem path, wrap with FileProvider so other apps can read it.
+        val f = File(path)
+        if (!f.exists()) return
+        // getUriForFile throws IllegalArgumentException when the path isn't under one of the
+        // FileProvider's configured roots. Treat that as "can't share" instead of crashing.
+        runCatching {
+            FileProvider.getUriForFile(appContext, appContext.packageName + ".fileprovider", f)
+       }.getOrElse {
+            toastShareError()
+            return
+        }
+    }
+    val mime = appContext.contentResolver.getType(uri) ?: "*/*"
+    // Try, in order: open directly (ACTION_VIEW), then a share chooser (ACTION_SEND) each
+    // first WITH a read-permission grant, then WITHOUT it.
+    //
+    // The grant is needed for our own FileProvider URIs. But for SAF / MediaStore content://
+    // URIs we don't own (DCC downloads on Android 10+ are saved via MediaStore and stored as
+    // content:// URIs), asking the system to grant access on our behalf makes
+    // UriGrantsManagerService.checkGrantUriPermission throw SecurityException at startActivity.
+    val clip = android.content.ClipData.newRawUri("", uri)
+
+    fun tryStart(action: String, withGrant: Boolean, asChooser: Boolean): Boolean {
+        val base = Intent(action).apply {
+            if (action == Intent.ACTION_VIEW) {
+                setDataAndType(uri, mime)
+            } else {
+                type = mime
+                putExtra(Intent.EXTRA_STREAM, uri)
+            }
+            if (withGrant) {
+                // Setting ClipData makes the grant reliably cover the data/stream URI across
+                // OEM implementations, not just the bare data field.
+                clipData = clip
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
+        }
+        val toLaunch = (if (asChooser) Intent.createChooser(base, appContext.getString(R.string.vm_open_with)) else base)
+        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        return try {
+            appContext.startActivity(toLaunch)
+            true
+        } catch (_: android.content.ActivityNotFoundException) {
+            false
+        } catch (_: SecurityException) {
+            // Can't grant this URI (SAF/MediaStore URI we don't own) fall through to retry.
+            false
+        } catch (_: RuntimeException) {
+            false
+        }
+    }
+
+    if (tryStart(Intent.ACTION_VIEW, withGrant = true, asChooser = false)) return
+    if (tryStart(Intent.ACTION_SEND, withGrant = true, asChooser = true)) return
+        // Grant-less retries: for content:// URIs the target can resolve on its own.
+        if (tryStart(Intent.ACTION_VIEW, withGrant = false, asChooser = false)) return
+            if (tryStart(Intent.ACTION_SEND, withGrant = false, asChooser = true)) return
+                toastShareError()
 }

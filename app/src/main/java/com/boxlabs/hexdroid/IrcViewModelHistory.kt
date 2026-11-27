@@ -29,6 +29,8 @@ import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Date
+import android.os.Build
+import kotlinx.coroutines.job
 
 /** Set [key]'s history flags in one update. */
 internal fun IrcViewModel.setHistoryFlags(key: String, loading: Boolean, exhausted: Boolean) {
@@ -432,4 +434,119 @@ internal fun IrcViewModel.clearHistoryStateFor(netId: String) {
         }
         if (changed) st.copy(buffers = bufs) else st
     }
+}
+
+/**
+ * Fetch the page of messages immediately older than the top of [key]'s scrollback.
+ *
+ * Called when the user reaches the top of the chat view. With no message to anchor on,
+ * the server is asked for its most recent page instead, so a channel that is quiet and
+ * has no local logs can still be filled.
+ */
+fun IrcViewModel.loadOlderHistory(key: String) {
+    val st = _state.value
+    val buf = st.buffers[key] ?: return
+    if (buf.historyLoading || buf.historyExhausted) return
+    if (chatHistory.isBackfilling(key)) return
+
+    val (netId, bufferName) = splitKey(key)
+    if (isPseudoBuffer(bufferName) || isDccChatBufferName(bufferName)) return
+    val rt = runtimes[netId] ?: return
+    if (!rt.client.supportsChatHistory()) return
+
+    // Anchor on the oldest message of the previous page where there was one, otherwise
+    // on the oldest the buffer holds. System lines are generated locally, so their
+    // timestamps and absent msgids mean nothing to the server.
+    //
+    // A server that takes no timestamp selector can only be anchored on a message it
+    // sent, so lines read back from the log files are no use. With none to anchor on the
+    // request below falls through to LATEST, whose reply carries msgids to page from.
+    val needsMsgId = !rt.client.acceptsHistoryTimestamps()
+    val usable = { m: UiMessage -> m.from != null && (!needsMsgId || m.msgId != null) }
+    val oldest = historyAnchors[key]?.takeIf(usable) ?: buf.messages.firstOrNull(usable)
+    val anchorTs = oldest?.let {
+        runCatching { ChatHistoryController.anchorTimestamp(it.timeMs) }.getOrNull()
+    }
+
+    // Before sending: the send suspends and a reply can arrive before it resumes.
+    if (!chatHistory.begin(key, BackfillKind.OLDER)) return
+    setHistoryFlags(key, loading = true, exhausted = false)
+
+    viewModelScope.launch {
+        val request = runCatching {
+            if (oldest == null) {
+                rt.client.requestChatHistoryLatest(bufferName, ChatHistoryController.PAGE_SIZE)
+            } else {
+                rt.client.requestChatHistoryBefore(
+                    target = bufferName,
+                    beforeTimestamp = anchorTs,
+                    beforeMsgId = oldest.msgId,
+                    limit = ChatHistoryController.PAGE_SIZE,
+                )
+            }
+        }.getOrNull()
+
+        if (request == null) {
+            // Nothing went out, so nothing comes back. Abandoned, not exhausted.
+            chatHistory.finish(key, BackfillOutcome.ABANDONED)
+            return@launch
+        }
+        chatHistory.attach(key, request.label, request.limit)
+    }
+}
+
+/**
+ * Fetch the messages either side of [msgId], or of the moment [timeMs], in [key]. The server
+ * gets whichever of the two its selectors take.
+ *
+ * For a reply whose parent is older than the loaded window: the quote has nothing to
+ * point at, so the surrounding stretch is fetched and merged into place. Registered as a
+ * request in its own right so it does not disturb where paging had reached.
+ */
+fun IrcViewModel.loadMessageContext(
+    key: String,
+    msgId: String?,
+    limit: Int = ChatHistoryController.PAGE_SIZE,
+    timeMs: Long? = null,
+): Boolean {
+    if (msgId == null && timeMs == null) return false
+    val st = _state.value
+    val buf = st.buffers[key] ?: return false
+    if (buf.historyLoading || chatHistory.isBackfilling(key)) return false
+
+    val (netId, bufferName) = splitKey(key)
+    if (isPseudoBuffer(bufferName) || isDccChatBufferName(bufferName)) return false
+    val rt = runtimes[netId] ?: return false
+    if (!rt.client.supportsChatHistory()) return false
+
+    if (!chatHistory.begin(key, BackfillKind.CONTEXT)) return false
+    setHistoryFlags(key, loading = true, exhausted = buf.historyExhausted)
+
+    viewModelScope.launch {
+        val request = runCatching {
+            rt.client.requestChatHistoryAround(
+                bufferName,
+                timestamp = timeMs?.let { ChatHistoryController.anchorTimestamp(it) },
+                msgId = msgId,
+                limit = limit,
+            )
+        }.getOrNull()
+        if (request == null) {
+            chatHistory.finish(key, BackfillOutcome.ABANDONED)
+            return@launch
+        }
+        chatHistory.attach(key, request.label, request.limit)
+    }
+    return true
+}
+
+/**
+ * True when [key]'s network negotiated chathistory, so a backfill request would actually
+ * be answered. Read by the chat view to decide whether to offer the control at all.
+ */
+fun IrcViewModel.supportsChatHistory(key: String?): Boolean {
+    if (key == null) return false
+    val (netId, bufferName) = splitKey(key)
+    if (isPseudoBuffer(bufferName) || isDccChatBufferName(bufferName)) return false
+    return runtimes[netId]?.client?.supportsChatHistory() == true
 }

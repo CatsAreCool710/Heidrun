@@ -285,6 +285,7 @@ import com.boxlabs.hexdroid.SlashInput
 import com.boxlabs.hexdroid.actionFor
 import com.boxlabs.hexdroid.addToNotifyList
 import com.boxlabs.hexdroid.bufferKeyFor
+import com.boxlabs.hexdroid.loadMessageContext
 import com.boxlabs.hexdroid.openMentions
 import com.boxlabs.hexdroid.otrStateWords
 import com.boxlabs.hexdroid.otrUiInfo
@@ -299,6 +300,7 @@ import com.boxlabs.hexdroid.speakNow
 import com.boxlabs.hexdroid.speakUnreadSummary
 import com.boxlabs.hexdroid.spokenMessage
 import com.boxlabs.hexdroid.stripIrcFormatting
+import com.boxlabs.hexdroid.supportsChatHistory
 import com.boxlabs.hexdroid.ui.components.LagBar
 import com.boxlabs.hexdroid.ui.theme.LocalAccentColors
 import com.boxlabs.hexdroid.ui.theme.fontFamilyForChoice

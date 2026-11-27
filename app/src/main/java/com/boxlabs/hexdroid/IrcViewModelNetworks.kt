@@ -35,6 +35,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.util.Locale
+import com.boxlabs.hexdroid.data.NetworkProfile
+import kotlinx.coroutines.flow.update
 
 internal fun IrcViewModel.syncActiveNetworkSummary(st: UiState): UiState {
     val id = st.activeNetworkId ?: return st.copy(connected = false, connecting = false, status = appContext.getString(R.string.vm_status_disconnected), myNick = "me")
@@ -211,4 +213,208 @@ internal fun IrcViewModel.fmtUptime(ms: Long): String {
     val m = (s % 3600) / 60
     val sec = s % 60
     return if (days > 0) "${days}d ${h}h ${m}m ${sec}s" else "${h}h ${m}m ${sec}s"
+}
+
+fun IrcViewModel.setNetworkAutoConnect(netId: String, enabled: Boolean) {
+    val n = _state.value.networks.firstOrNull { it.id == netId } ?: return
+    viewModelScope.launch { repo.upsertNetwork(n.copy(autoConnect = enabled)) }
+
+    // Turning autoConnect off also clears pending auto-reconnect state, so the network is
+    // neither restored on the next process start nor retried by a running backoff. A current
+    // connection is left up: the user is asking not to bring it back automatically, not to drop
+    // it now.
+    if (!enabled) {
+        val removed = desiredConnected.remove(netId)
+        if (removed) persistDesiredNetworkIds()
+        // Cancel any backoff coroutine waiting to retry. If it's currently sleeping,
+        // its next wake-up will see desiredConnected no longer contains netId and exit.
+        autoReconnectJobs.remove(netId)?.cancel()
+        reconnectAttempts.remove(netId)
+    }
+}
+
+fun IrcViewModel.saveEditingNetwork(profile: NetworkProfile, clientCertDraft: ClientCertDraft?, removeClientCert: Boolean) {
+    viewModelScope.launch {
+        _state.value = _state.value.copy(networkEditError = null)
+        // SecretStore writes go through Android Keystore, which throws when the keystore has
+        // been invalidated (lock-screen or fingerprint change, OEM corruption) and its one
+        // internal retry also fails. Report that on the edit screen and leave the stored
+        // credentials untouched.
+        val secretsResult = withContext(Dispatchers.IO) { runCatching {
+            if (profile.saslEnabled) {
+                val p = profile.saslPassword?.trim()
+                if (!p.isNullOrBlank()) {
+                    repo.secretStore.setSaslPassword(profile.id, p)
+                } else {
+                    // SASL is enabled but the password field was cleared - remove the
+                    // stored secret so the old password does not persist in SecretStore.
+                    repo.secretStore.clearSaslPassword(profile.id)
+                }
+            } else {
+                repo.secretStore.clearSaslPassword(profile.id)
+            }
+
+            val sp = profile.serverPassword?.trim()
+            if (!sp.isNullOrBlank()) {
+                repo.secretStore.setServerPassword(profile.id, sp)
+            } else {
+                repo.secretStore.clearServerPassword(profile.id)
+            }
+
+            // Proxy password (SOCKS5 auth). Only meaningful when a proxy is configured;
+            // clear it otherwise so a stale secret can't linger after the user turns the
+            // proxy off.
+            val pp = profile.proxyPassword?.trim()
+            if (profile.proxyType != com.boxlabs.hexdroid.connection.ProxyType.NONE && !pp.isNullOrBlank()) {
+                repo.secretStore.setProxyPassword(profile.id, pp)
+            } else {
+                repo.secretStore.clearProxyPassword(profile.id)
+            }
+        } }
+        if (secretsResult.isFailure) {
+            val t = secretsResult.exceptionOrNull()
+            _state.value = _state.value.copy(
+                screen = AppScreen.NETWORK_EDIT,
+                editingNetwork = profile,
+                networkEditError = appContext.getString(R.string.vm_creds_save_failed, t?.message ?: t?.javaClass?.simpleName ?: appContext.getString(R.string.vm_keystore_error))
+            )
+            return@launch
+        }
+
+        var updated = profile.copy(
+            saslPassword = null,
+            serverPassword = null,
+            proxyPassword = null,
+            tlsClientCertLabel = profile.tlsClientCertLabel
+        )
+
+        // A soju netid belongs to the account and network it was learned for; pointing the
+        // profile elsewhere drops it, or a rename seen on the old network would undo the edit.
+        val stored = _state.value.networks.firstOrNull { it.id == profile.id }
+        if (stored != null && updated.bouncerNetworkId != null && (
+                stored.bouncerKind != updated.bouncerKind ||
+                !stored.host.equals(updated.host, ignoreCase = true) || stored.port != updated.port ||
+                stored.bouncerAccount() != updated.bouncerAccount() ||
+                !stored.bouncerNetworkName.equals(updated.bouncerNetworkName, ignoreCase = true))
+        ) {
+            updated = updated.copy(bouncerNetworkId = null)
+        }
+
+        if (removeClientCert) {
+            withContext(Dispatchers.IO) { repo.secretStore.removeClientCert(profile.id, profile.tlsClientCertId) }
+            updated = updated.copy(tlsClientCertId = null, tlsClientCertLabel = null)
+        }
+
+        if (clientCertDraft != null) {
+            val oldCertId = updated.tlsClientCertId
+            val stored = try {
+                withContext(Dispatchers.IO) {
+                    repo.secretStore.removeClientCert(profile.id, oldCertId)
+                    repo.secretStore.importClientCert(profile.id, clientCertDraft)
+                }
+            } catch (t: Throwable) {
+                _state.value = _state.value.copy(
+                    screen = AppScreen.NETWORK_EDIT,
+                    editingNetwork = profile,
+                    networkEditError = t.message ?: appContext.getString(R.string.vm_cert_import_failed)
+                )
+                return@launch
+            }
+            updated = updated.copy(
+                tlsClientCertId = stored.certId,
+                tlsClientCertLabel = stored.label
+            )
+        }
+
+        repo.upsertNetwork(updated)
+        repo.setLastNetworkId(updated.id)
+        // Logs and notification channels are kept by network name; follow a rename.
+        val renamedFrom = stored?.name?.takeIf { it != updated.name }
+        if (renamedFrom != null) {
+            val folder = _state.value.settings.logFolderUri
+            withContext(Dispatchers.IO) { runCatching { logs.renameNetwork(renamedFrom, updated.name, folder) } }
+            runCatching { notifier.deleteNetworkChannels(renamedFrom) }
+        }
+        // Editing the profile gives the user a chance to fix bad credentials, so
+        // clear the auth-failure block. Even if they didn't actually touch the
+        // password fields, the next manual reconnect deserves the same one-shot
+        // policy as connectNetwork().
+        authBlockedReconnect.remove(updated.id)
+
+        _state.value = _state.value.copy(
+            screen = AppScreen.NETWORKS,
+            editingNetwork = null,
+            activeNetworkId = updated.id,
+            networkEditError = null
+        )
+    }
+}
+
+fun IrcViewModel.deleteNetwork(id: String) {
+    viewModelScope.launch {
+        // A connected server is told to forget our push endpoint before the network goes,
+        // or it keeps pushing to it.
+        runtimes[id]?.client?.takeIf { it.hasWebPushCap() }?.let { c ->
+            com.boxlabs.hexdroid.push.WebPushManager.subscription(appContext, c.webPushVapidKey())
+                ?.let { sub -> runCatching { c.webPushUnregister(sub.endpoint) } }
+        }
+        repo.deleteNetwork(id)
+        repo.secretStore.clearSaslPassword(id)
+        repo.secretStore.clearServerPassword(id)
+        repo.secretStore.clearProxyPassword(id)
+        // Drop every E2E key configured for this network's targets - the profile
+        // is gone, the keys would dangle and leak storage (and confusing UI if
+        // the same network slug is later re-created).
+        runCatching { repo.secretStore.clearAllE2eKeysForNetwork(id) }
+        e2eKeyStore.forgetNetwork(id)
+        runCatching { repo.removeChannelPrefsForNetwork(id) }
+        withContext(Dispatchers.IO) {
+            NetworkCertificates.delete(NetworkCertificates.aliasFor(id))
+            SaslEcdsaKeys.delete(id)
+        }
+        // Drop self-send replay-dedup signatures for this network's buffers.
+        val pfx = "$id::"
+        recentSelfSends.keys.filter { it.startsWith(pfx) }.forEach { recentSelfSends.remove(it) }
+    }
+    disconnectNetwork(id)
+    cleanupNetworkMaps(id, resetReconnectState = true)
+    // Profile is gone; drop any auth-failure block that pinned it. (cleanupNetworkMaps
+    // doesn't touch authBlockedReconnect, see the note there.)
+    authBlockedReconnect.remove(id)
+    smartFilter.forgetPrefix("$id::")
+    // Profile is gone for good; drop its session-registration marker too. (Unlike a
+    // disconnect, a delete means there's no reconnect that should still count as one.)
+    everRegisteredThisSession.remove(id)
+    // Profile is gone, so its unsent composer text is too. removeBuffer() handles the
+    // per-buffer case, but a delete drops every buffer at once without going through it.
+    draftStore.clearNetwork(id)
+    // Its DCC chats too, for the same reason.
+    dccChatPending.keys.filter { it.startsWith("$id::") }.forEach { dccChatPending.remove(it)?.cancel() }
+    dccChatSessions.keys.filter { it.startsWith("$id::") }.forEach { closeDccChatSession(it) }
+    // Purge the deleted network's buffers, connection record and chathistory marker tracker.
+    // cleanupNetworkMaps doesn't touch _state, since most of its callers keep buffer history
+    // across reconnects.
+    val prefix = "$id::"
+    chatHistory.forgetNetwork(id)
+    // Its conversations' notifications and shortcuts go with it.
+    for (key in _state.value.buffers.keys.filter { it.startsWith(prefix) }) {
+        runCatching { notifier.removeConversation(id, splitKey(key).second) }
+    }
+    // The profile is gone, so its away message has nothing left to be restored onto.
+    awayMessages.remove(id)
+    _state.update { st ->
+        val orphanKeys = st.buffers.keys.filter { it.startsWith(prefix) }
+        val newBuffers = if (orphanKeys.isEmpty()) st.buffers else st.buffers - orphanKeys.toSet()
+        val newConns = if (st.connections.containsKey(id)) st.connections - id else st.connections
+        val newSelected = if (st.selectedBuffer.startsWith(prefix)) "" else st.selectedBuffer
+        val newActive = if (st.activeNetworkId == id) {
+            st.networks.firstOrNull { it.id != id }?.id
+        } else st.activeNetworkId
+        syncActiveNetworkSummary(st.copy(
+            buffers = newBuffers,
+            connections = newConns,
+            selectedBuffer = newSelected,
+            activeNetworkId = newActive,
+        ))
+    }
 }

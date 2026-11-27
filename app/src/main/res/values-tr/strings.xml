@@ -1237,7 +1237,7 @@
     <string name="show_secret">Yazılanı göster</string>
     <string name="enc_passphrase">Parola cümlesi</string>
     <string name="enc_passphrase_desc">FiSH kişinizin kullanacağı parola cümlesinin aynısını yazın.</string>
-    <string name="enc_passphrase_placeholder">Parola cümlesi (4-56 karakter)…</string>
+    <string name="enc_passphrase_placeholder">Parola cümlesi (4–56 karakter)…</string>
     <string name="enc_passphrase_weak">Kısa parola cümleleri (&lt;8 karakter) kaba kuvvetle kolayca kırılır. En az 12 karakter kullanın.</string>
 
     <!-- Image/link preview -->
@@ -1319,7 +1319,7 @@
     <string name="core_usage_setname">Kullanım: /setname &lt;new realname&gt;</string>
     <string name="core_no_setname">Sunucu SETNAME desteklemiyor (setname CAP anlaşılmadı)</string>
     <string name="core_ctcp_ping_sent">CTCP PING gönderildi: %1$s</string>
-    <string name="core_looking_up">%1$s aranıyor...</string>
+    <string name="core_looking_up">%1$s aranıyor…</string>
     <string name="core_resolved_to">Şuna çözümlendi:</string>
     <string name="core_no_resolution">%1$s için çözümleme bulunamadı</string>
     <string name="core_dns_failed">DNS sorgusu başarısız: %1$s</string>
@@ -1601,7 +1601,7 @@
     <string name="core_usage_notice">Kullanım: /notice &lt;nick|#channel&gt; &lt;message&gt;</string>
     <string name="core_usage_mode_target">Kullanım: /%1$s &lt;nick&gt; [#channel]</string>
     <string name="core_usage_redact">Kullanım: /redact [target] &lt;msgid&gt; [reason]</string>
-    <string name="core_usage_metadata_sub">Kullanım: /metadata %1$s &lt;key&gt; [key...]</string>
+    <string name="core_usage_metadata_sub">Kullanım: /metadata %1$s &lt;key&gt; [key…]</string>
     <string name="core_usage_verify">Kullanım: /verify [account] &lt;code&gt;</string>
     <string name="core_usage_monitor">Kullanım: /monitor +nick[,nick] | -nick[,nick] | C | L | S%1$s</string>
     <string name="core_needs_channel_first_arg">/%1$s bir kanal gerektirir. Bir kanala geçin ya da ilk bağımsız değişken olarak #channel verin.</string>
@@ -1612,7 +1612,7 @@
     <string name="core_no_redact">Bu sunucu mesaj silmeyi desteklemiyor (draft/message-redaction).</string>
     <string name="core_no_metadata">Bu sunucu IRCv3 üst verilerini desteklemiyor (draft/metadata-2).</string>
     <string name="core_no_registration">Bu sunucu IRCv3 hesap kaydını desteklemiyor. Bunun yerine services deneyin: /ns REGISTER &lt;password&gt; &lt;email&gt;</string>
-    <string name="core_no_verify">Bu sunucu IRCv3 hesap doğrulamasını desteklemiyor. Bunun yerine services deneyin: /ns VERIFY ...</string>
+    <string name="core_no_verify">Bu sunucu IRCv3 hesap doğrulamasını desteklemiyor. Bunun yerine services deneyin: /ns VERIFY …</string>
     <string name="core_register_nick_is_account">Bu sunucu geçerli nickinizi hesap adı olarak kaydeder, bu yüzden hesap bağımsız değişkenini yazmayın. %1$s</string>
     <!-- Leading spaces are significant: this is appended to the usage line. Keep the
          surrounding double quotes, which is what preserves them. -->

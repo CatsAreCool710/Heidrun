@@ -1319,7 +1319,7 @@
     <string name="core_usage_setname">Utilisation : /setname &lt;nouveau nom réel&gt;</string>
     <string name="core_no_setname">Le serveur ne prend pas en charge SETNAME (capacité setname non négociée)</string>
     <string name="core_ctcp_ping_sent">CTCP PING envoyé à %1$s</string>
-    <string name="core_looking_up">Recherche de %1$s...</string>
+    <string name="core_looking_up">Recherche de %1$s…</string>
     <string name="core_resolved_to">Résolu en :</string>
     <string name="core_no_resolution">Aucune résolution trouvée pour %1$s</string>
     <string name="core_dns_failed">Échec de la résolution DNS : %1$s</string>
@@ -1601,7 +1601,7 @@
     <string name="core_usage_notice">Utilisation : /notice &lt;pseudo|#canal&gt; &lt;message&gt;</string>
     <string name="core_usage_mode_target">Utilisation : /%1$s &lt;pseudo&gt; [#canal]</string>
     <string name="core_usage_redact">Utilisation : /redact [cible] &lt;msgid&gt; [raison]</string>
-    <string name="core_usage_metadata_sub">Utilisation : /metadata %1$s &lt;clé&gt; [clé...]</string>
+    <string name="core_usage_metadata_sub">Utilisation : /metadata %1$s &lt;clé&gt; [clé…]</string>
     <string name="core_usage_verify">Utilisation : /verify [compte] &lt;code&gt;</string>
     <string name="core_usage_monitor">Utilisation : /monitor +pseudo[,pseudo] | -pseudo[,pseudo] | C | L | S%1$s</string>
     <string name="core_needs_channel_first_arg">/%1$s nécessite un canal. Placez-vous dans un canal, ou passez #canal en premier argument.</string>
@@ -1612,7 +1612,7 @@
     <string name="core_no_redact">Ce serveur ne prend pas en charge la suppression de messages (draft/message-redaction).</string>
     <string name="core_no_metadata">Ce serveur ne prend pas en charge les métadonnées IRCv3 (draft/metadata-2).</string>
     <string name="core_no_registration">Ce serveur ne prend pas en charge la création de compte IRCv3. Essayez plutôt les services : /ns REGISTER &lt;motdepasse&gt; &lt;email&gt;</string>
-    <string name="core_no_verify">Ce serveur ne prend pas en charge la vérification de compte IRCv3. Essayez plutôt les services : /ns VERIFY ...</string>
+    <string name="core_no_verify">Ce serveur ne prend pas en charge la vérification de compte IRCv3. Essayez plutôt les services : /ns VERIFY …</string>
     <string name="core_register_nick_is_account">Ce serveur enregistre votre pseudo actuel comme nom de compte : omettez donc l\'argument de compte. %1$s</string>
     <!-- Leading spaces are significant: this is appended to the usage line. Keep the
          surrounding double quotes, which is what preserves them. -->

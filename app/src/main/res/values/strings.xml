@@ -1238,7 +1238,7 @@
     <string name="show_secret">Show what\'s typed</string>
     <string name="enc_passphrase">Passphrase</string>
     <string name="enc_passphrase_desc">Type the same passphrase your FiSH contact will use.</string>
-    <string name="enc_passphrase_placeholder">Passphrase (4-56 chars)…</string>
+    <string name="enc_passphrase_placeholder">Passphrase (4–56 chars)…</string>
     <string name="enc_passphrase_weak">Short passphrases (&lt;8 chars) are easy to brute-force. Use at least 12.</string>
 
     <!-- Image/link preview -->
@@ -1320,7 +1320,7 @@
     <string name="core_usage_setname">Usage: /setname &lt;new realname&gt;</string>
     <string name="core_no_setname">Server does not support SETNAME (setname CAP not negotiated)</string>
     <string name="core_ctcp_ping_sent">CTCP PING sent to %1$s</string>
-    <string name="core_looking_up">Looking up %1$s...</string>
+    <string name="core_looking_up">Looking up %1$s…</string>
     <string name="core_resolved_to">Resolved to:</string>
     <string name="core_no_resolution">No resolution found for %1$s</string>
     <string name="core_dns_failed">DNS lookup failed: %1$s</string>
@@ -1605,7 +1605,7 @@
     <string name="core_usage_notice">Usage: /notice &lt;nick|#channel&gt; &lt;message&gt;</string>
     <string name="core_usage_mode_target">Usage: /%1$s &lt;nick&gt; [#channel]</string>
     <string name="core_usage_redact">Usage: /redact [target] &lt;msgid&gt; [reason]</string>
-    <string name="core_usage_metadata_sub">Usage: /metadata %1$s &lt;key&gt; [key...]</string>
+    <string name="core_usage_metadata_sub">Usage: /metadata %1$s &lt;key&gt; [key…]</string>
     <string name="core_usage_verify">Usage: /verify [account] &lt;code&gt;</string>
     <string name="core_usage_monitor">Usage: /monitor +nick[,nick] | -nick[,nick] | C | L | S%1$s</string>
     <string name="core_needs_channel_first_arg">/%1$s needs a channel. Switch to one, or pass #channel as the first argument.</string>
@@ -1616,7 +1616,7 @@
     <string name="core_no_redact">This server does not support message deletion (draft/message-redaction).</string>
     <string name="core_no_metadata">This server does not support IRCv3 metadata (draft/metadata-2).</string>
     <string name="core_no_registration">This server does not support IRCv3 account registration. Try services instead: /ns REGISTER &lt;password&gt; &lt;email&gt;</string>
-    <string name="core_no_verify">This server does not support IRCv3 account verification. Try services instead: /ns VERIFY ...</string>
+    <string name="core_no_verify">This server does not support IRCv3 account verification. Try services instead: /ns VERIFY …</string>
     <string name="core_register_nick_is_account">This server registers your current nick as the account name, so omit the account argument. %1$s</string>
     <!-- Leading spaces are significant: this is appended to the usage line. Keep the
          surrounding double quotes, which is what preserves them. -->

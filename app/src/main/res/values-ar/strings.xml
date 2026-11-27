@@ -1237,7 +1237,7 @@
     <string name="show_secret">إظهار ما كُتب</string>
     <string name="enc_passphrase">عبارة المرور</string>
     <string name="enc_passphrase_desc">اكتب عبارة المرور نفسها التي سيستخدمها مُراسلك على FiSH.</string>
-    <string name="enc_passphrase_placeholder">عبارة المرور (4-56 حرفاً)…</string>
+    <string name="enc_passphrase_placeholder">عبارة المرور (4–56 حرفاً)…</string>
     <string name="enc_passphrase_weak">عبارات المرور القصيرة (&lt;8 أحرف) يسهل كسرها بالقوة الغاشمة. استخدم 12 على الأقل.</string>
 
     <!-- Image/link preview -->
@@ -1319,7 +1319,7 @@
     <string name="core_usage_setname">الاستخدام: ‎/setname &lt;new realname&gt;</string>
     <string name="core_no_setname">الخادم لا يدعم SETNAME (لم يُتفاوض على قدرة setname)</string>
     <string name="core_ctcp_ping_sent">أُرسل CTCP PING إلى %1$s</string>
-    <string name="core_looking_up">البحث عن %1$s...</string>
+    <string name="core_looking_up">البحث عن %1$s…</string>
     <string name="core_resolved_to">تم الحل إلى:</string>
     <string name="core_no_resolution">لم يُعثر على حل لـ %1$s</string>
     <string name="core_dns_failed">فشل استعلام DNS: %1$s</string>
@@ -1601,7 +1601,7 @@
     <string name="core_usage_notice">الاستخدام: ‎/notice &lt;nick|#channel&gt; &lt;message&gt;</string>
     <string name="core_usage_mode_target">الاستخدام: ‎/%1$s &lt;nick&gt; [#channel]</string>
     <string name="core_usage_redact">الاستخدام: ‎/redact [target] &lt;msgid&gt; [reason]</string>
-    <string name="core_usage_metadata_sub">الاستخدام: ‎/metadata %1$s &lt;key&gt; [key...]</string>
+    <string name="core_usage_metadata_sub">الاستخدام: ‎/metadata %1$s &lt;key&gt; [key…]</string>
     <string name="core_usage_verify">الاستخدام: ‎/verify [account] &lt;code&gt;</string>
     <string name="core_usage_monitor">الاستخدام: ‎/monitor +nick[,nick] | -nick[,nick] | C | L | S%1$s</string>
     <string name="core_needs_channel_first_arg">يحتاج ‎/%1$s إلى قناة. انتقل إلى واحدة، أو مرّر ‎#channel كأول مُعامل.</string>
@@ -1612,7 +1612,7 @@
     <string name="core_no_redact">هذا الخادم لا يدعم حذف الرسائل (draft/message-redaction).</string>
     <string name="core_no_metadata">هذا الخادم لا يدعم البيانات الوصفية لـ IRCv3 (draft/metadata-2).</string>
     <string name="core_no_registration">هذا الخادم لا يدعم تسجيل حسابات IRCv3. جرّب الـ services بدلاً من ذلك: ‎/ns REGISTER &lt;password&gt; &lt;email&gt;</string>
-    <string name="core_no_verify">هذا الخادم لا يدعم التحقق من حسابات IRCv3. جرّب الـ services بدلاً من ذلك: ‎/ns VERIFY ...</string>
+    <string name="core_no_verify">هذا الخادم لا يدعم التحقق من حسابات IRCv3. جرّب الـ services بدلاً من ذلك: ‎/ns VERIFY …</string>
     <string name="core_register_nick_is_account">يسجّل هذا الخادم نيكك الحالي كاسم للحساب، لذا احذف مُعامل الحساب. %1$s</string>
     <!-- Leading spaces are significant: this is appended to the usage line. Keep the
          surrounding double quotes, which is what preserves them. -->

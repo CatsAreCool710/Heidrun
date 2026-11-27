@@ -1237,7 +1237,7 @@
     <string name="show_secret">Getypte tekst tonen</string>
     <string name="enc_passphrase">Wachtwoordzin</string>
     <string name="enc_passphrase_desc">Typ dezelfde wachtwoordzin die je FiSH-contact gebruikt.</string>
-    <string name="enc_passphrase_placeholder">Wachtwoordzin (4-56 tekens)…</string>
+    <string name="enc_passphrase_placeholder">Wachtwoordzin (4–56 tekens)…</string>
     <string name="enc_passphrase_weak">Korte wachtwoordzinnen (&lt;8 tekens) zijn eenvoudig te kraken. Gebruik er minstens 12.</string>
 
     <!-- Image/link preview -->
@@ -1319,7 +1319,7 @@
     <string name="core_usage_setname">Gebruik: /setname &lt;new realname&gt;</string>
     <string name="core_no_setname">De server ondersteunt SETNAME niet (setname-CAP niet onderhandeld)</string>
     <string name="core_ctcp_ping_sent">CTCP PING verstuurd naar %1$s</string>
-    <string name="core_looking_up">%1$s opzoeken...</string>
+    <string name="core_looking_up">%1$s opzoeken…</string>
     <string name="core_resolved_to">Omgezet naar:</string>
     <string name="core_no_resolution">Geen omzetting gevonden voor %1$s</string>
     <string name="core_dns_failed">DNS-opzoeking mislukt: %1$s</string>
@@ -1601,7 +1601,7 @@
     <string name="core_usage_notice">Gebruik: /notice &lt;nick|#channel&gt; &lt;message&gt;</string>
     <string name="core_usage_mode_target">Gebruik: /%1$s &lt;nick&gt; [#channel]</string>
     <string name="core_usage_redact">Gebruik: /redact [target] &lt;msgid&gt; [reason]</string>
-    <string name="core_usage_metadata_sub">Gebruik: /metadata %1$s &lt;key&gt; [key...]</string>
+    <string name="core_usage_metadata_sub">Gebruik: /metadata %1$s &lt;key&gt; [key…]</string>
     <string name="core_usage_verify">Gebruik: /verify [account] &lt;code&gt;</string>
     <string name="core_usage_monitor">Gebruik: /monitor +nick[,nick] | -nick[,nick] | C | L | S%1$s</string>
     <string name="core_needs_channel_first_arg">/%1$s heeft een kanaal nodig. Ga naar een kanaal of geef #channel op als eerste argument.</string>
@@ -1612,7 +1612,7 @@
     <string name="core_no_redact">Deze server ondersteunt het verwijderen van berichten niet (draft/message-redaction).</string>
     <string name="core_no_metadata">Deze server ondersteunt IRCv3-metadata niet (draft/metadata-2).</string>
     <string name="core_no_registration">Deze server ondersteunt IRCv3-accountregistratie niet. Probeer het via services: /ns REGISTER &lt;password&gt; &lt;email&gt;</string>
-    <string name="core_no_verify">Deze server ondersteunt IRCv3-accountverificatie niet. Probeer het via services: /ns VERIFY ...</string>
+    <string name="core_no_verify">Deze server ondersteunt IRCv3-accountverificatie niet. Probeer het via services: /ns VERIFY …</string>
     <string name="core_register_nick_is_account">Deze server registreert je huidige nick als accountnaam, laat het accountargument dus weg. %1$s</string>
     <!-- Leading spaces are significant: this is appended to the usage line. Keep the
          surrounding double quotes, which is what preserves them. -->

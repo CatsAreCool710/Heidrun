@@ -1237,7 +1237,7 @@
     <string name="show_secret">显示输入内容</string>
     <string name="enc_passphrase">口令</string>
     <string name="enc_passphrase_desc">请输入与你的 FiSH 联系人相同的口令。</string>
-    <string name="enc_passphrase_placeholder">口令（4-56 个字符）…</string>
+    <string name="enc_passphrase_placeholder">口令（4–56 个字符）…</string>
     <string name="enc_passphrase_weak">过短的口令（少于 8 个字符）很容易被暴力破解。请至少使用 12 个字符。</string>
 
     <!-- Image/link preview -->
@@ -1319,7 +1319,7 @@
     <string name="core_usage_setname">用法：/setname &lt;new realname&gt;</string>
     <string name="core_no_setname">服务器不支持 SETNAME（未协商 setname 能力）</string>
     <string name="core_ctcp_ping_sent">已向 %1$s 发送 CTCP PING</string>
-    <string name="core_looking_up">正在查询 %1$s...</string>
+    <string name="core_looking_up">正在查询 %1$s…</string>
     <string name="core_resolved_to">解析结果：</string>
     <string name="core_no_resolution">未找到 %1$s 的解析结果</string>
     <string name="core_dns_failed">DNS 查询失败：%1$s</string>
@@ -1601,7 +1601,7 @@
     <string name="core_usage_notice">用法：/notice &lt;nick|#channel&gt; &lt;message&gt;</string>
     <string name="core_usage_mode_target">用法：/%1$s &lt;nick&gt; [#channel]</string>
     <string name="core_usage_redact">用法：/redact [target] &lt;msgid&gt; [reason]</string>
-    <string name="core_usage_metadata_sub">用法：/metadata %1$s &lt;key&gt; [key...]</string>
+    <string name="core_usage_metadata_sub">用法：/metadata %1$s &lt;key&gt; [key…]</string>
     <string name="core_usage_verify">用法：/verify [account] &lt;code&gt;</string>
     <string name="core_usage_monitor">用法：/monitor +nick[,nick] | -nick[,nick] | C | L | S%1$s</string>
     <string name="core_needs_channel_first_arg">/%1$s 需要指定频道。请切换到某个频道，或将 #channel 作为第一个参数传入。</string>
@@ -1612,7 +1612,7 @@
     <string name="core_no_redact">此服务器不支持删除消息（draft/message-redaction）。</string>
     <string name="core_no_metadata">此服务器不支持 IRCv3 元数据（draft/metadata-2）。</string>
     <string name="core_no_registration">此服务器不支持 IRCv3 账号注册。请改用 services：/ns REGISTER &lt;password&gt; &lt;email&gt;</string>
-    <string name="core_no_verify">此服务器不支持 IRCv3 账号验证。请改用 services：/ns VERIFY ...</string>
+    <string name="core_no_verify">此服务器不支持 IRCv3 账号验证。请改用 services：/ns VERIFY …</string>
     <string name="core_register_nick_is_account">此服务器会将你当前的昵称注册为账号名，因此请省略账号参数。%1$s</string>
     <!-- Leading spaces are significant: this is appended to the usage line. Keep the
          surrounding double quotes, which is what preserves them. -->

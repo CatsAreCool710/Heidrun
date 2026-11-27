@@ -1237,7 +1237,7 @@
     <string name="show_secret">Показати введене</string>
     <string name="enc_passphrase">Парольна фраза</string>
     <string name="enc_passphrase_desc">Введіть ту саму парольну фразу, яку використає ваш контакт FiSH.</string>
-    <string name="enc_passphrase_placeholder">Парольна фраза (4-56 символів)…</string>
+    <string name="enc_passphrase_placeholder">Парольна фраза (4–56 символів)…</string>
     <string name="enc_passphrase_weak">Короткі парольні фрази (&lt;8 символів) легко зламати перебором. Використовуйте щонайменше 12.</string>
 
     <!-- Image/link preview -->
@@ -1319,7 +1319,7 @@
     <string name="core_usage_setname">Використання: /setname &lt;new realname&gt;</string>
     <string name="core_no_setname">Сервер не підтримує SETNAME (CAP setname не узгоджено)</string>
     <string name="core_ctcp_ping_sent">CTCP PING надіслано %1$s</string>
-    <string name="core_looking_up">Пошук %1$s...</string>
+    <string name="core_looking_up">Пошук %1$s…</string>
     <string name="core_resolved_to">Розпізнано як:</string>
     <string name="core_no_resolution">Не вдалося розпізнати %1$s</string>
     <string name="core_dns_failed">Помилка запиту DNS: %1$s</string>
@@ -1601,7 +1601,7 @@
     <string name="core_usage_notice">Використання: /notice &lt;nick|#channel&gt; &lt;message&gt;</string>
     <string name="core_usage_mode_target">Використання: /%1$s &lt;nick&gt; [#channel]</string>
     <string name="core_usage_redact">Використання: /redact [target] &lt;msgid&gt; [reason]</string>
-    <string name="core_usage_metadata_sub">Використання: /metadata %1$s &lt;key&gt; [key...]</string>
+    <string name="core_usage_metadata_sub">Використання: /metadata %1$s &lt;key&gt; [key…]</string>
     <string name="core_usage_verify">Використання: /verify [account] &lt;code&gt;</string>
     <string name="core_usage_monitor">Використання: /monitor +nick[,nick] | -nick[,nick] | C | L | S%1$s</string>
     <string name="core_needs_channel_first_arg">для /%1$s потрібен канал. Перейдіть до каналу або вкажіть #channel першим аргументом.</string>
@@ -1612,7 +1612,7 @@
     <string name="core_no_redact">Цей сервер не підтримує видалення повідомлень (draft/message-redaction).</string>
     <string name="core_no_metadata">Цей сервер не підтримує метадані IRCv3 (draft/metadata-2).</string>
     <string name="core_no_registration">Цей сервер не підтримує реєстрацію акаунта IRCv3. Спробуйте через сервіси: /ns REGISTER &lt;password&gt; &lt;email&gt;</string>
-    <string name="core_no_verify">Цей сервер не підтримує підтвердження акаунта IRCv3. Спробуйте через сервіси: /ns VERIFY ...</string>
+    <string name="core_no_verify">Цей сервер не підтримує підтвердження акаунта IRCv3. Спробуйте через сервіси: /ns VERIFY …</string>
     <string name="core_register_nick_is_account">Цей сервер реєструє ваш поточний нік як назву акаунта, тому пропустіть аргумент акаунта. %1$s</string>
     <!-- Leading spaces are significant: this is appended to the usage line. Keep the
          surrounding double quotes, which is what preserves them. -->

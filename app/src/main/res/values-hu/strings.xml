@@ -1237,7 +1237,7 @@
     <string name="show_secret">Beírt szöveg mutatása</string>
     <string name="enc_passphrase">Jelmondat</string>
     <string name="enc_passphrase_desc">Írd be ugyanazt a jelmondatot, amelyet a FiSH-ismerősöd használ.</string>
-    <string name="enc_passphrase_placeholder">Jelmondat (4-56 karakter)…</string>
+    <string name="enc_passphrase_placeholder">Jelmondat (4–56 karakter)…</string>
     <string name="enc_passphrase_weak">A rövid jelmondatok (&lt;8 karakter) könnyen törhetők. Használj legalább 12 karaktert.</string>
 
     <!-- Image/link preview -->
@@ -1319,7 +1319,7 @@
     <string name="core_usage_setname">Használat: /setname &lt;new realname&gt;</string>
     <string name="core_no_setname">A kiszolgáló nem támogatja a SETNAME parancsot (a setname CAP nem lett egyeztetve)</string>
     <string name="core_ctcp_ping_sent">CTCP PING elküldve neki: %1$s</string>
-    <string name="core_looking_up">%1$s keresése...</string>
+    <string name="core_looking_up">%1$s keresése…</string>
     <string name="core_resolved_to">Feloldva erre:</string>
     <string name="core_no_resolution">Nem található feloldás ehhez: %1$s</string>
     <string name="core_dns_failed">A DNS-lekérdezés nem sikerült: %1$s</string>
@@ -1601,7 +1601,7 @@
     <string name="core_usage_notice">Használat: /notice &lt;nick|#channel&gt; &lt;message&gt;</string>
     <string name="core_usage_mode_target">Használat: /%1$s &lt;nick&gt; [#channel]</string>
     <string name="core_usage_redact">Használat: /redact [target] &lt;msgid&gt; [reason]</string>
-    <string name="core_usage_metadata_sub">Használat: /metadata %1$s &lt;key&gt; [key...]</string>
+    <string name="core_usage_metadata_sub">Használat: /metadata %1$s &lt;key&gt; [key…]</string>
     <string name="core_usage_verify">Használat: /verify [account] &lt;code&gt;</string>
     <string name="core_usage_monitor">Használat: /monitor +nick[,nick] | -nick[,nick] | C | L | S%1$s</string>
     <string name="core_needs_channel_first_arg">A /%1$s csatornát igényel. Válts egy csatornára, vagy add meg a #channel értéket első argumentumként.</string>
@@ -1612,7 +1612,7 @@
     <string name="core_no_redact">Ez a kiszolgáló nem támogatja az üzenettörlést (draft/message-redaction).</string>
     <string name="core_no_metadata">Ez a kiszolgáló nem támogatja az IRCv3 metaadatokat (draft/metadata-2).</string>
     <string name="core_no_registration">Ez a kiszolgáló nem támogatja az IRCv3 fiókregisztrációt. Próbáld inkább a services szolgáltatással: /ns REGISTER &lt;password&gt; &lt;email&gt;</string>
-    <string name="core_no_verify">Ez a kiszolgáló nem támogatja az IRCv3 fiókellenőrzést. Próbáld inkább a services szolgáltatással: /ns VERIFY ...</string>
+    <string name="core_no_verify">Ez a kiszolgáló nem támogatja az IRCv3 fiókellenőrzést. Próbáld inkább a services szolgáltatással: /ns VERIFY …</string>
     <string name="core_register_nick_is_account">Ez a kiszolgáló a jelenlegi becenevedet regisztrálja fióknévként, ezért hagyd el a fiók argumentumot. %1$s</string>
     <!-- Leading spaces are significant: this is appended to the usage line. Keep the
          surrounding double quotes, which is what preserves them. -->

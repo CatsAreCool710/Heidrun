@@ -1237,7 +1237,7 @@
     <string name="show_secret">Eingabe zeigen</string>
     <string name="enc_passphrase">Passphrase</string>
     <string name="enc_passphrase_desc">Gib dieselbe Passphrase ein, die dein FiSH-Kontakt verwendet.</string>
-    <string name="enc_passphrase_placeholder">Passphrase (4-56 Zeichen)…</string>
+    <string name="enc_passphrase_placeholder">Passphrase (4–56 Zeichen)…</string>
     <string name="enc_passphrase_weak">Kurze Passphrasen (&lt;8 Zeichen) lassen sich leicht per Brute Force knacken. Verwende mindestens 12.</string>
 
     <!-- Image/link preview -->
@@ -1319,7 +1319,7 @@
     <string name="core_usage_setname">Verwendung: /setname &lt;new realname&gt;</string>
     <string name="core_no_setname">Der Server unterstützt SETNAME nicht (setname-CAP nicht ausgehandelt)</string>
     <string name="core_ctcp_ping_sent">CTCP PING an %1$s gesendet</string>
-    <string name="core_looking_up">%1$s wird nachgeschlagen...</string>
+    <string name="core_looking_up">%1$s wird nachgeschlagen…</string>
     <string name="core_resolved_to">Aufgelöst zu:</string>
     <string name="core_no_resolution">Keine Auflösung für %1$s gefunden</string>
     <string name="core_dns_failed">DNS-Abfrage fehlgeschlagen: %1$s</string>
@@ -1601,7 +1601,7 @@
     <string name="core_usage_notice">Verwendung: /notice &lt;nick|#channel&gt; &lt;message&gt;</string>
     <string name="core_usage_mode_target">Verwendung: /%1$s &lt;nick&gt; [#channel]</string>
     <string name="core_usage_redact">Verwendung: /redact [target] &lt;msgid&gt; [reason]</string>
-    <string name="core_usage_metadata_sub">Verwendung: /metadata %1$s &lt;key&gt; [key...]</string>
+    <string name="core_usage_metadata_sub">Verwendung: /metadata %1$s &lt;key&gt; [key…]</string>
     <string name="core_usage_verify">Verwendung: /verify [account] &lt;code&gt;</string>
     <string name="core_usage_monitor">Verwendung: /monitor +nick[,nick] | -nick[,nick] | C | L | S%1$s</string>
     <string name="core_needs_channel_first_arg">/%1$s benötigt einen Kanal. Wechsle in einen, oder gib #channel als erstes Argument an.</string>
@@ -1612,7 +1612,7 @@
     <string name="core_no_redact">Dieser Server unterstützt das Löschen von Nachrichten nicht (draft/message-redaction).</string>
     <string name="core_no_metadata">Dieser Server unterstützt IRCv3-Metadaten nicht (draft/metadata-2).</string>
     <string name="core_no_registration">Dieser Server unterstützt die IRCv3-Kontoregistrierung nicht. Versuche es stattdessen über Services: /ns REGISTER &lt;password&gt; &lt;email&gt;</string>
-    <string name="core_no_verify">Dieser Server unterstützt die IRCv3-Kontobestätigung nicht. Versuche es stattdessen über Services: /ns VERIFY ...</string>
+    <string name="core_no_verify">Dieser Server unterstützt die IRCv3-Kontobestätigung nicht. Versuche es stattdessen über Services: /ns VERIFY …</string>
     <string name="core_register_nick_is_account">Dieser Server registriert deinen aktuellen Nick als Kontonamen, lasse das Konto-Argument also weg. %1$s</string>
     <!-- Leading spaces are significant: this is appended to the usage line. Keep the
          surrounding double quotes, which is what preserves them. -->

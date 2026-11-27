@@ -316,7 +316,8 @@
     <string name="sound_stream_accessibility_desc">화면 낭독기 볼륨이라 하나로 둘 다 조절됩니다. 무음, 진동, 방해 금지에서도 울립니다.</string>
     <string name="sound_stream_alarm_desc">무음에서도, 대개 방해 금지에서도 울립니다. 소리가 클 수 있습니다.</string>
     <string name="setting_notif_categories">알림 카테고리</string>
-    <string name="setting_notif_categories_desc">Android 설정을 엽니다. 알림 종류마다 소리, 진동, 중요도를 따로 정하거나 끌 수 있습니다.</string>
+    <string name="setting_notif_categories_desc">Heydrun의 Android 설정을 엽니다. 네트워크마다 멘션, 강조 단어, 개인 메시지가 따로 있으며, 각각 소리, 진동, 중요도를 정하거나 끌 수 있습니다.</string>
+    <string name="notif_sounds_explain">Heydrun에는 소리가 두 가지 있습니다. 알림 소리는 Heydrun이 화면에 없을 때 나며 Android가 관리합니다. 아래 알림 카테고리에서 휴대전화의 어떤 소리로든 바꿀 수 있습니다. 앱 내 소리는 Heydrun이 열려 있을 때 나며 \'Heydrun이 열려 있을 때\'에서 바꿉니다. 한쪽을 바꿔도 다른 쪽은 바뀌지 않습니다.</string>
     <string name="sound_play">재생</string>
     <string name="sound_play_cd">%1$s 소리 재생</string>
     <string name="sound_change">변경</string>

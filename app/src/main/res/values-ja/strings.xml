@@ -316,7 +316,8 @@
     <string name="sound_stream_accessibility_desc">スクリーンリーダーの音量なので、1つの操作で両方を調整できます。サイレントやバイブ、おやすみモードでも鳴ります。</string>
     <string name="sound_stream_alarm_desc">サイレントでも、たいていはおやすみモードでも鳴ります。大きな音になることがあります。</string>
     <string name="setting_notif_categories">通知カテゴリ</string>
-    <string name="setting_notif_categories_desc">Android の設定を開きます。通知の種類ごとに音、バイブ、重要度を設定でき、オフにもできます。</string>
+    <string name="setting_notif_categories_desc">Heydrun の Android 設定を開きます。ネットワークごとにメンション、ハイライト語、プライベートメッセージがあり、それぞれ音、バイブ、重要度を設定でき、オフにもできます。</string>
+    <string name="notif_sounds_explain">Heydrun には2種類の音があります。通知音は Heydrun が画面に表示されていないときに鳴り、Android が管理します。下の通知カテゴリで、電話にある好きな音に変えられます。アプリ内サウンドは Heydrun を開いている間に鳴り、「Heydrun を開いている間」で変えます。一方を変えても、もう一方は変わりません。</string>
     <string name="sound_play">再生</string>
     <string name="sound_play_cd">「%1$s」のサウンドを再生</string>
     <string name="sound_change">変更</string>

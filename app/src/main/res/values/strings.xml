@@ -316,7 +316,8 @@
     <string name="sound_stream_accessibility_desc">Your screen reader\'s volume, so one control sets both. Plays even on silent or vibrate, and in Do Not Disturb.</string>
     <string name="sound_stream_alarm_desc">Plays even on silent and, usually, in Do Not Disturb. It can be loud.</string>
     <string name="setting_notif_categories">Notification categories</string>
-    <string name="setting_notif_categories_desc">Opens Android\'s settings, where each kind of notification has its own sound, vibration and importance, and can be turned off.</string>
+    <string name="setting_notif_categories_desc">Opens Android\'s settings for Heydrun. Each network has its own Mentions, Highlight words and Private messages there, each with its own sound, vibration and importance, and any of them can be turned off.</string>
+    <string name="notif_sounds_explain">Heydrun has two sets of sounds. Notification sounds play while Heydrun isn\'t on screen, and Android keeps them: change them in Notification categories, below, where you can pick any sound on your phone. In-app sounds play while Heydrun is open, and you change them under While Heydrun is open. Changing one doesn\'t change the other.</string>
     <string name="sound_play">Play</string>
     <string name="sound_play_cd">Play the %1$s sound</string>
     <string name="sound_change">Change</string>

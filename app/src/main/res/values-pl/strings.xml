@@ -316,7 +316,8 @@
     <string name="sound_stream_accessibility_desc">Głośność czytnika ekranu, więc jedna regulacja ustawia obie. Gra nawet w trybie cichym, na wibracjach i w Nie przeszkadzać.</string>
     <string name="sound_stream_alarm_desc">Gra nawet w trybie cichym i zwykle w Nie przeszkadzać. Może być głośno.</string>
     <string name="setting_notif_categories">Kategorie powiadomień</string>
-    <string name="setting_notif_categories_desc">Otwiera ustawienia Androida, gdzie każdy rodzaj powiadomienia ma własny dźwięk, wibrację i ważność oraz można go wyłączyć.</string>
+    <string name="setting_notif_categories_desc">Otwiera ustawienia Androida dla Heydrun. Każda sieć ma tam własne Wzmianki, Słowa wyróżniające i Prywatne wiadomości, każde z własnym dźwiękiem, wibracją i ważnością, a każde można wyłączyć.</string>
+    <string name="notif_sounds_explain">Heydrun ma dwa zestawy dźwięków. Dźwięki powiadomień grają, gdy Heydrun nie jest na ekranie, i zarządza nimi Android: zmienisz je niżej w Kategoriach powiadomień, gdzie możesz wybrać dowolny dźwięk z telefonu. Dźwięki w aplikacji grają przy otwartym Heydrun i zmienisz je w „Gdy Heydrun jest otwarty”. Zmiana jednych nie zmienia drugich.</string>
     <string name="sound_play">Odtwórz</string>
     <string name="sound_play_cd">Odtwórz dźwięk: %1$s</string>
     <string name="sound_change">Zmień</string>

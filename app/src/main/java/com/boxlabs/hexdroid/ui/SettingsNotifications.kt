@@ -29,6 +29,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -106,9 +107,12 @@ item(key = "notify_while_open") {
         }
     }
 }
+item(key = "notif_group_sound") { SettingsSubheading(stringResource(R.string.notif_group_sound)) }
 // Android's own settings for each notification category: sound, vibration, importance.
 item(key = "notif_categories") {
     Column(Modifier.fillMaxWidth()) {
+        // Two sets of sounds, changed in two places, which isn't obvious.
+        Text(stringResource(R.string.notif_sounds_explain), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(bottom = 8.dp))
         OutlinedButton(
             onClick = {
                 com.boxlabs.hexdroid.NotificationHelper(ctx).ensureChannels()
@@ -123,7 +127,6 @@ item(key = "notif_categories") {
         Text(stringResource(R.string.setting_notif_categories_desc), style = MaterialTheme.typography.bodySmall)
     }
 }
-item(key = "notif_group_sound") { SettingsSubheading(stringResource(R.string.notif_group_sound)) }
 item(key = "set_64") { SettingToggle(stringResource(R.string.setting_sound_highlight), s.playSoundOnHighlight) { onUpdate { copy(playSoundOnHighlight = !playSoundOnHighlight) } } }
 // The notification sounds as Android has them now, which may be the user's own choice.
 item(key = "notif_sound_preview") {
@@ -132,9 +135,11 @@ item(key = "notif_sound_preview") {
     val wordLabel = stringResource(R.string.notif_play_word_cd)
     val quietText = stringResource(R.string.notif_preview_quiet)
     // Says why nothing plays, when silent mode or Do Not Disturb would keep the notification quiet.
+    // The network in view, whose own categories its notifications sound from.
+    val soundNetwork = (state.networks.firstOrNull { it.id == state.activeNetworkId } ?: state.networks.firstOrNull())?.name.orEmpty()
     fun preview(pm: Boolean, word: Boolean = false) {
         // On the Sound channel, as these sound while Heydrun is open.
-        if (!com.boxlabs.hexdroid.NotificationHelper(ctx).previewChannelSound(pm = pm, word = word, stream = s.appSoundStream)) {
+        if (!com.boxlabs.hexdroid.NotificationHelper(ctx).previewChannelSound(pm = pm, word = word, stream = s.appSoundStream, networkName = soundNetwork)) {
             android.widget.Toast.makeText(ctx, quietText, android.widget.Toast.LENGTH_LONG).show()
         }
     }

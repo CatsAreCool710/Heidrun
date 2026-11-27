@@ -316,7 +316,8 @@
     <string name="sound_stream_accessibility_desc">Het volume van je schermlezer, dus één knop regelt beide. Speelt ook op stil of trillen en bij Niet storen.</string>
     <string name="sound_stream_alarm_desc">Speelt ook op stil en meestal bij Niet storen. Het kan luid zijn.</string>
     <string name="setting_notif_categories">Meldingscategorieën</string>
-    <string name="setting_notif_categories_desc">Opent de Android-instellingen, waar elk soort melding een eigen geluid, trilling en belang heeft en uitgezet kan worden.</string>
+    <string name="setting_notif_categories_desc">Opent de Android-instellingen voor Heydrun. Elk netwerk heeft daar eigen Vermeldingen, Markeerwoorden en Privéberichten, elk met een eigen geluid, trilling en belang, en elk kan uit.</string>
+    <string name="notif_sounds_explain">Heydrun heeft twee soorten geluiden. Meldingsgeluiden klinken als Heydrun niet op het scherm staat, en Android beheert ze: wijzig ze hieronder bij Meldingscategorieën, waar je elk geluid op je telefoon kunt kiezen. Geluiden in de app klinken terwijl Heydrun open is, en die wijzig je onder ‘Terwijl Heydrun open is’. Het ene wijzigen verandert het andere niet.</string>
     <string name="sound_play">Afspelen</string>
     <string name="sound_play_cd">Geluid voor %1$s afspelen</string>
     <string name="sound_change">Wijzigen</string>

@@ -316,7 +316,8 @@
     <string name="sound_stream_accessibility_desc">A képernyőolvasód hangereje, így egy szabályzó állítja mindkettőt. Néma és rezgő módban, valamint Ne zavarjanak alatt is szól.</string>
     <string name="sound_stream_alarm_desc">Néma módban és többnyire Ne zavarjanak alatt is szól. Hangos lehet.</string>
     <string name="setting_notif_categories">Értesítési kategóriák</string>
-    <string name="setting_notif_categories_desc">Megnyitja az Android beállításait, ahol minden értesítéstípusnak saját hangja, rezgése és fontossága van, és ki is kapcsolható.</string>
+    <string name="setting_notif_categories_desc">Megnyitja a Heydrun Android-beállításait. Ott minden hálózatnak saját Említések, Kiemelő szavak és Privát üzenetek kategóriája van, mindegyiknek saját hangja, rezgése és fontossága, és bármelyik kikapcsolható.</string>
+    <string name="notif_sounds_explain">A Heydrunnak két hangkészlete van. Az értesítési hangok akkor szólnak, amikor a Heydrun nincs a képernyőn, és az Android tárolja őket: lent, az Értesítési kategóriákban módosíthatod, ahol bármelyik hangot választhatod a telefonról. Az alkalmazáson belüli hangok akkor szólnak, amíg a Heydrun nyitva van, és az „Amíg a Heydrun nyitva van” alatt módosíthatod őket. Az egyik módosítása nem változtatja meg a másikat.</string>
     <string name="sound_play">Lejátszás</string>
     <string name="sound_play_cd">%1$s hang lejátszása</string>
     <string name="sound_change">Módosítás</string>

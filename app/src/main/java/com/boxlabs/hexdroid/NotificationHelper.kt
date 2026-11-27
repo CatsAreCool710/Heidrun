@@ -235,14 +235,16 @@ class NotificationHelper(private val ctx: Context) {
      * playing nothing, when silent mode or Do Not Disturb would keep it quiet, so the caller can
      * say why rather than seem broken.
      */
-    fun previewChannelSound(pm: Boolean, word: Boolean = false, stream: AppSoundStream = AppSoundStream.NOTIFICATION): Boolean {
+    fun previewChannelSound(pm: Boolean, word: Boolean = false, stream: AppSoundStream = AppSoundStream.NOTIFICATION, networkName: String = ""): Boolean {
         ensureChannels()
         // On the notification channel it's Android's to silence, as the real one would be.
         if (stream == AppSoundStream.NOTIFICATION && quietNow()) return false
         val fallback = rawSoundUri(when { pm -> R.raw.snd_private; word -> R.raw.snd_highlight; else -> R.raw.snd_mention })
         val (uri, attrs) = run {
             val nm = ctx.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
-            val ch = nm?.getNotificationChannel(when { pm -> CH_PM; word -> CH_HIGHLIGHT_WORD; else -> CH_HIGHLIGHT_SOUND })
+            // [networkName]'s own category, as its notifications use, or the shared one without a network.
+            val id = if (pm) pmChannelFor(networkName) else highlightChannelFor(networkName, sound = true, word = word)
+            val ch = nm?.getNotificationChannel(id)
             (ch?.sound ?: fallback) to (ch?.audioAttributes ?: messageSoundAttributes())
         }
         runCatching {

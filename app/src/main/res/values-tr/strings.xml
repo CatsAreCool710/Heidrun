@@ -316,7 +316,8 @@
     <string name="sound_stream_accessibility_desc">Ekran okuyucunuzun ses düzeyi, yani tek kontrol ikisini de ayarlar. Sessizde, titreşimde ve Rahatsız Etmeyin\'de bile çalar.</string>
     <string name="sound_stream_alarm_desc">Sessizde ve genellikle Rahatsız Etmeyin\'de bile çalar. Yüksek olabilir.</string>
     <string name="setting_notif_categories">Bildirim kategorileri</string>
-    <string name="setting_notif_categories_desc">Android ayarlarını açar; orada her bildirim türünün kendi sesi, titreşimi ve önemi vardır ve kapatılabilir.</string>
+    <string name="setting_notif_categories_desc">Heydrun için Android ayarlarını açar. Orada her ağın kendi Bahsedilmeler, Vurgu sözcükleri ve Özel mesajlar kategorisi vardır; her birinin kendi sesi, titreşimi ve önemi olur ve hepsi kapatılabilir.</string>
+    <string name="notif_sounds_explain">Heydrun\'ın iki ses grubu vardır. Bildirim sesleri Heydrun ekranda değilken çalar ve bunları Android tutar: aşağıdaki Bildirim kategorilerinden telefonunuzdaki herhangi bir sesle değiştirin. Uygulama içi sesler Heydrun açıkken çalar ve bunları «Heydrun açıkken» altında değiştirirsiniz. Birini değiştirmek diğerini değiştirmez.</string>
     <string name="sound_play">Çal</string>
     <string name="sound_play_cd">%1$s sesini çal</string>
     <string name="sound_change">Değiştir</string>

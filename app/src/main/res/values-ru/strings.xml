@@ -316,7 +316,8 @@
     <string name="sound_stream_accessibility_desc">Громкость программы чтения с экрана, так что один регулятор меняет обе. Звучит даже в беззвучном режиме, на вибрации и в «Не беспокоить».</string>
     <string name="sound_stream_alarm_desc">Звучит даже в беззвучном режиме и обычно в «Не беспокоить». Может быть громко.</string>
     <string name="setting_notif_categories">Категории уведомлений</string>
-    <string name="setting_notif_categories_desc">Открывает настройки Android, где у каждого вида уведомлений свой звук, вибрация и важность и где их можно отключить.</string>
+    <string name="setting_notif_categories_desc">Открывает настройки Android для Heydrun. Там у каждой сети свои Упоминания, Слова подсветки и Личные сообщения, у каждой свой звук, вибрация и важность, и любую можно отключить.</string>
+    <string name="notif_sounds_explain">У Heydrun два набора звуков. Звуки уведомлений играют, когда Heydrun не на экране, и ими управляет Android: меняйте их ниже, в категориях уведомлений, где можно выбрать любой звук телефона. Звуки в приложении играют, пока Heydrun открыт, и меняются в разделе «Пока Heydrun открыт». Изменение одних не меняет другие.</string>
     <string name="sound_play">Прослушать</string>
     <string name="sound_play_cd">Прослушать звук «%1$s»</string>
     <string name="sound_change">Изменить</string>

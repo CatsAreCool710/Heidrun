@@ -316,7 +316,8 @@
     <string name="sound_stream_accessibility_desc">即读屏软件的音量，一个控制同时调节两者。静音、振动和勿扰模式下也会响。</string>
     <string name="sound_stream_alarm_desc">静音时也会响，勿扰模式下通常也会响。可能较响。</string>
     <string name="setting_notif_categories">通知类别</string>
-    <string name="setting_notif_categories_desc">打开 Android 设置，每种通知都有自己的声音、振动和重要程度，也可以关闭。</string>
+    <string name="setting_notif_categories_desc">打开 Heydrun 的 Android 设置。每个网络都有自己的提及、高亮词和私信类别，各自有声音、振动和重要程度，也都可以关闭。</string>
+    <string name="notif_sounds_explain">Heydrun 有两组声音。通知声音在 Heydrun 不在屏幕上时播放，由 Android 管理：在下方的通知类别中可换成手机上的任何声音。应用内声音在 Heydrun 打开时播放，在「Heydrun 打开时」中更改。改动其中一组不会影响另一组。</string>
     <string name="sound_play">播放</string>
     <string name="sound_play_cd">播放“%1$s”声音</string>
     <string name="sound_change">更改</string>

@@ -316,7 +316,8 @@
     <string name="sound_stream_accessibility_desc">El volumen de tu lector de pantalla, así un solo control ajusta ambos. Suena incluso en silencio o vibración y en No molestar.</string>
     <string name="sound_stream_alarm_desc">Suena incluso en silencio y, normalmente, en No molestar. Puede ser fuerte.</string>
     <string name="setting_notif_categories">Categorías de notificaciones</string>
-    <string name="setting_notif_categories_desc">Abre los ajustes de Android, donde cada tipo de notificación tiene su propio sonido, vibración e importancia, y se puede desactivar.</string>
+    <string name="setting_notif_categories_desc">Abre los ajustes de Android para Heydrun. Allí cada red tiene sus propias Menciones, Palabras destacadas y Mensajes privados, cada una con su sonido, vibración e importancia, y cualquiera se puede desactivar.</string>
+    <string name="notif_sounds_explain">Heydrun tiene dos grupos de sonidos. Los sonidos de notificación suenan cuando Heydrun no está en pantalla y los guarda Android: cámbialos abajo en Categorías de notificaciones, donde puedes elegir cualquier sonido del teléfono. Los sonidos en la app suenan con Heydrun abierto y se cambian en «Con Heydrun abierto». Cambiar unos no cambia los otros.</string>
     <string name="sound_play">Reproducir</string>
     <string name="sound_play_cd">Reproducir el sonido de %1$s</string>
     <string name="sound_change">Cambiar</string>

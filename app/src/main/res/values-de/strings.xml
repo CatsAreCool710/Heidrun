@@ -316,7 +316,8 @@
     <string name="sound_stream_accessibility_desc">Die Lautstärke deines Screenreaders, sodass ein Regler beides steuert. Spielt auch lautlos, bei Vibration und bei Bitte nicht stören.</string>
     <string name="sound_stream_alarm_desc">Spielt auch lautlos und meist auch bei Bitte nicht stören. Er kann laut sein.</string>
     <string name="setting_notif_categories">Benachrichtigungskategorien</string>
-    <string name="setting_notif_categories_desc">Öffnet die Android-Einstellungen, in denen jede Art von Benachrichtigung eigenen Ton, eigene Vibration und Wichtigkeit hat und ausgeschaltet werden kann.</string>
+    <string name="setting_notif_categories_desc">Öffnet die Android-Einstellungen für Heydrun. Dort hat jedes Netzwerk eigene Erwähnungen, Hervorhebungswörter und private Nachrichten, jeweils mit eigenem Ton, eigener Vibration und Wichtigkeit, und jede lässt sich ausschalten.</string>
+    <string name="notif_sounds_explain">Heydrun hat zwei Gruppen von Tönen. Benachrichtigungstöne spielen, wenn Heydrun nicht angezeigt wird, und Android verwaltet sie: Ändere sie unten in den Benachrichtigungskategorien, wo du jeden Ton auf deinem Telefon wählen kannst. Töne in der App spielen, während Heydrun offen ist, und du änderst sie unter „Während Heydrun offen ist“. Das eine zu ändern ändert das andere nicht.</string>
     <string name="sound_play">Abspielen</string>
     <string name="sound_play_cd">Ton für %1$s abspielen</string>
     <string name="sound_change">Ändern</string>

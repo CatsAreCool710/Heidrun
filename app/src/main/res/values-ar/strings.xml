@@ -316,7 +316,8 @@
     <string name="sound_stream_accessibility_desc">مستوى صوت قارئ الشاشة، فيضبطهما زر واحد. يعمل حتى في الوضع الصامت أو الاهتزاز وفي «عدم الإزعاج».</string>
     <string name="sound_stream_alarm_desc">يعمل حتى في الوضع الصامت، وعادةً في «عدم الإزعاج». قد يكون مرتفعًا.</string>
     <string name="setting_notif_categories">فئات الإشعارات</string>
-    <string name="setting_notif_categories_desc">يفتح إعدادات Android، حيث لكل نوع من الإشعارات صوته واهتزازه وأهميته، ويمكن إيقافه.</string>
+    <string name="setting_notif_categories_desc">يفتح إعدادات Android لـ Heydrun. لكل شبكة هناك فئات الإشارات وكلمات التمييز والرسائل الخاصة، ولكل منها صوتها واهتزازها وأهميتها، ويمكن إيقاف أيٍّ منها.</string>
+    <string name="notif_sounds_explain">لدى Heydrun مجموعتان من الأصوات. تُشغَّل أصوات الإشعارات عندما لا يكون Heydrun على الشاشة، ويحتفظ بها Android: غيّرها في فئات الإشعارات أدناه، حيث يمكنك اختيار أي صوت على هاتفك. تُشغَّل الأصوات داخل التطبيق أثناء فتح Heydrun، وتغيّرها تحت «أثناء فتح Heydrun». تغيير إحداهما لا يغيّر الأخرى.</string>
     <string name="sound_play">تشغيل</string>
     <string name="sound_play_cd">تشغيل صوت %1$s</string>
     <string name="sound_change">تغيير</string>

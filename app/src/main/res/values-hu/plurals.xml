@@ -64,4 +64,28 @@
         <item quantity="one">%1$d említés</item>
         <item quantity="other">%1$d említés</item>
     </plurals>
+    <plurals name="presence_joined">
+        <item quantity="one">%1$d belépett</item>
+        <item quantity="other">%1$d belépett</item>
+    </plurals>
+    <plurals name="presence_left">
+        <item quantity="one">%1$d kilépett</item>
+        <item quantity="other">%1$d kilépett</item>
+    </plurals>
+    <plurals name="presence_quit">
+        <item quantity="one">%1$d lecsatlakozott</item>
+        <item quantity="other">%1$d lecsatlakozott</item>
+    </plurals>
+    <plurals name="unread_summary">
+        <item quantity="one">Olvasatlan: %1$d beszélgetés, %2$d említéssel</item>
+        <item quantity="other">Olvasatlan: %1$d beszélgetés, %2$d említéssel</item>
+    </plurals>
+    <plurals name="busy_summary">
+        <item quantity="one">Még %1$d üzenet itt: %2$s</item>
+        <item quantity="other">Még %1$d üzenet itt: %2$s</item>
+    </plurals>
+    <plurals name="chat_cd_scroll_bottom_count">
+        <item quantity="one">Görgetés az aljára, %1$d újabb</item>
+        <item quantity="other">Görgetés az aljára, %1$d újabb</item>
+    </plurals>
 </resources>

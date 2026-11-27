@@ -49,4 +49,22 @@
     <plurals name="chat_mention_count">
         <item quantity="other">%1$d 条提及</item>
     </plurals>
+    <plurals name="presence_joined">
+        <item quantity="other">%1$d 人加入</item>
+    </plurals>
+    <plurals name="presence_left">
+        <item quantity="other">%1$d 人离开</item>
+    </plurals>
+    <plurals name="presence_quit">
+        <item quantity="other">%1$d 人退出</item>
+    </plurals>
+    <plurals name="unread_summary">
+        <item quantity="other">未读：%1$d 个对话，其中 %2$d 个有提及</item>
+    </plurals>
+    <plurals name="busy_summary">
+        <item quantity="other">%2$s 中又有 %1$d 条消息</item>
+    </plurals>
+    <plurals name="chat_cd_scroll_bottom_count">
+        <item quantity="other">滚动到底部，还有 %1$d 条更新</item>
+    </plurals>
 </resources>

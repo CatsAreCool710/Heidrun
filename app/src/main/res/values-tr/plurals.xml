@@ -64,4 +64,28 @@
         <item quantity="one">%1$d bahsetme</item>
         <item quantity="other">%1$d bahsetme</item>
     </plurals>
+    <plurals name="presence_joined">
+        <item quantity="one">%1$d katıldı</item>
+        <item quantity="other">%1$d katıldı</item>
+    </plurals>
+    <plurals name="presence_left">
+        <item quantity="one">%1$d ayrıldı</item>
+        <item quantity="other">%1$d ayrıldı</item>
+    </plurals>
+    <plurals name="presence_quit">
+        <item quantity="one">%1$d çıktı</item>
+        <item quantity="other">%1$d çıktı</item>
+    </plurals>
+    <plurals name="unread_summary">
+        <item quantity="one">Okunmamış: %1$d sohbet, %2$d bahsedilme içeriyor</item>
+        <item quantity="other">Okunmamış: %1$d sohbet, %2$d bahsedilme içeriyor</item>
+    </plurals>
+    <plurals name="busy_summary">
+        <item quantity="one">%2$s içinde %1$d mesaj daha</item>
+        <item quantity="other">%2$s içinde %1$d mesaj daha</item>
+    </plurals>
+    <plurals name="chat_cd_scroll_bottom_count">
+        <item quantity="one">En alta kaydır, %1$d daha yeni</item>
+        <item quantity="other">En alta kaydır, %1$d daha yeni</item>
+    </plurals>
 </resources>

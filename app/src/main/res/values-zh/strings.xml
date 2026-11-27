@@ -103,9 +103,6 @@
     <string name="setting_open_first_unread_desc">对话有未读消息时，从第一条未读开始，而不是从最新一条。“跳到未读”可随时执行同样操作。</string>
     <string name="setting_group_presence">合并加入、离开和退出</string>
     <string name="setting_group_presence_desc">连续三条及以上显示为一行，例如“3 人加入，1 人离开”。激活它可显示每一条。</string>
-    <string name="presence_joined">%1$d 人加入</string>
-    <string name="presence_left">%1$d 人离开</string>
-    <string name="presence_quit">%1$d 人退出</string>
     <string name="presence_show">逐条显示</string>
     <string name="setting_show_timestamps">显示时间戳</string>
     <string name="setting_timestamp_format">时间格式 (Java)</string>
@@ -201,9 +198,7 @@
     <string name="setting_sound_topic">主题变更</string>
     <string name="announce_mention">%1$s 在 %2$s：%3$s</string>
     <string name="announce_private">%1$s 私信：%2$s</string>
-    <string name="unread_summary">未读：%1$d 个对话，其中 %2$d 个有提及</string>
     <string name="unread_summary_none">没有未读</string>
-    <string name="busy_summary">%2$s 中又有 %1$d 条消息</string>
     <string name="setting_speech_order">朗读顺序</string>
     <string name="speech_order_nick_first">先昵称，后消息</string>
     <string name="speech_order_message_first">先消息，后昵称</string>
@@ -740,7 +735,6 @@
     <string name="chat_send_again">重新发送</string>
     <string name="chat_delete_confirm_title">删除这条消息？</string>
     <string name="chat_delete_confirm_body">如果服务器允许，它会对对话中的所有人删除。此操作无法撤销。</string>
-    <string name="chat_cd_scroll_bottom_count">滚动到底部，还有 %1$d 条更新</string>
     <string name="chat_copy_messages">复制消息…</string>
     <string name="chat_copy_messages_desc">选择多条消息以复制</string>
     <string name="chat_message_actions">消息操作</string>

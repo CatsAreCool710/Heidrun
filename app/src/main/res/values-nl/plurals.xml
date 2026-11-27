@@ -64,4 +64,28 @@
         <item quantity="one">%1$d vermelding</item>
         <item quantity="other">%1$d vermeldingen</item>
     </plurals>
+    <plurals name="presence_joined">
+        <item quantity="one">%1$d binnen</item>
+        <item quantity="other">%1$d binnen</item>
+    </plurals>
+    <plurals name="presence_left">
+        <item quantity="one">%1$d weg</item>
+        <item quantity="other">%1$d weg</item>
+    </plurals>
+    <plurals name="presence_quit">
+        <item quantity="one">%1$d gestopt</item>
+        <item quantity="other">%1$d gestopt</item>
+    </plurals>
+    <plurals name="unread_summary">
+        <item quantity="one">Ongelezen: %1$d gesprek, %2$d met vermeldingen</item>
+        <item quantity="other">Ongelezen: %1$d gesprekken, %2$d met vermeldingen</item>
+    </plurals>
+    <plurals name="busy_summary">
+        <item quantity="one">%1$d bericht meer in %2$s</item>
+        <item quantity="other">%1$d berichten meer in %2$s</item>
+    </plurals>
+    <plurals name="chat_cd_scroll_bottom_count">
+        <item quantity="one">Naar beneden scrollen, %1$d nieuwer</item>
+        <item quantity="other">Naar beneden scrollen, %1$d nieuwer</item>
+    </plurals>
 </resources>

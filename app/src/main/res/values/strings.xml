@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">Heydrun</string>
 
     <!-- Welcome / Setup Screen -->
@@ -103,9 +103,6 @@
     <string name="setting_open_first_unread_desc">When a conversation has unread messages, start at the first of them instead of the newest. Jump to unread does the same at any time.</string>
     <string name="setting_group_presence">Group joins, parts and quits</string>
     <string name="setting_group_presence_desc">Three or more in a row show as one line, such as \"3 joined, 1 left\". Activate it to show each one.</string>
-    <string name="presence_joined">%1$d joined</string>
-    <string name="presence_left">%1$d left</string>
-    <string name="presence_quit">%1$d quit</string>
     <string name="presence_show">show each</string>
     <string name="setting_show_timestamps">Show timestamps</string>
     <string name="setting_timestamp_format">Timestamp format (Java)</string>
@@ -201,9 +198,7 @@
     <string name="setting_sound_topic">Topic changes</string>
     <string name="announce_mention">%1$s in %2$s: %3$s</string>
     <string name="announce_private">%1$s privately: %2$s</string>
-    <string name="unread_summary">Unread: %1$d conversations, %2$d with mentions</string>
     <string name="unread_summary_none">Nothing unread</string>
-    <string name="busy_summary">%1$d more messages in %2$s</string>
     <string name="setting_speech_order">Read order</string>
     <string name="speech_order_nick_first">Nick, then message</string>
     <string name="speech_order_message_first">Message, then nick</string>
@@ -217,7 +212,7 @@
     <string name="setting_channel_events">Channel events</string>
     <string name="setting_events_all_shown">All shown</string>
     <string name="setting_events_all_hidden">All hidden</string>
-    <string name="setting_events_some_shown">%1$d of %2$d shown</string>
+    <string name="setting_events_some_shown" tools:ignore="PluralsCandidate">%1$d of %2$d shown</string>
     <string name="setting_events_hide_all">Hide all</string>
     <string name="setting_events_show_all">Show all</string>
     <string name="setting_channel_events_own">Your own nick changes and kicks against you are always shown.</string>
@@ -742,7 +737,6 @@
     <string name="chat_send_again">Send again</string>
     <string name="chat_delete_confirm_title">Delete this message?</string>
     <string name="chat_delete_confirm_body">It\'s removed for everyone in the conversation, if the server allows it. This can\'t be undone.</string>
-    <string name="chat_cd_scroll_bottom_count">Scroll to bottom, %1$d newer</string>
     <string name="chat_copy_messages">Copy messages…</string>
     <string name="chat_copy_messages_desc">Select multiple messages to copy</string>
     <string name="chat_message_actions">Message actions</string>
@@ -1593,7 +1587,7 @@
 
     <!-- Disconnect rendering and flap detection in IrcViewModel. -->
     <string name="vm_disconnected_reason">Disconnected: %1$s</string>
-    <string name="vm_flap_paused">⚠ Connection is unstable: %1$d ping timeouts in the last %2$d minutes. Auto-reconnect paused for %2$d minutes to avoid flooding the server. Tap Reconnect to retry sooner.</string>
+    <string name="vm_flap_paused" tools:ignore="PluralsCandidate">⚠ Connection is unstable: %1$d ping timeouts in the last %2$d minutes. Auto-reconnect paused for %2$d minutes to avoid flooding the server. Tap Reconnect to retry sooner.</string>
     <!-- IrcCore: command usage and unsupported-capability notices.
          Command SYNTAX (the part the user types) stays in English on purpose; only the
          surrounding prose is translated. -->
@@ -1623,7 +1617,7 @@
     <string name="core_register_email_required">"  - this server requires an email address"</string>
     <string name="core_no_monitor">MONITOR is not supported by this server.</string>
     <string name="core_monitor_no_limit">"  (server advertises no limit)"</string>
-    <string name="core_monitor_limit">"  (server limit: %1$d entries)"</string>
+    <string name="core_monitor_limit" tools:ignore="PluralsCandidate">"  (server limit: %1$d entries)"</string>
     <string name="core_no_read_markers">Server does not support read markers</string>
     <string name="core_dns_proxy_disabled">/dns is disabled while a proxy is active (a local lookup would bypass the proxy and leak the query).</string>
     <string name="core_dns_ipv6_note">(IPv6 records may exist but this device has no IPv6 connectivity)</string>
@@ -1811,7 +1805,7 @@
     <string name="vm_alias_no_such">No such alias: /%1$s</string>
     <string name="vm_alias_removed">Alias removed: /%1$s</string>
     <string name="vm_react_latest">the latest message</string>
-    <string name="vm_react_nback">message #%1$d back</string>
+    <string name="vm_react_nback" tools:ignore="PluralsCandidate">message #%1$d back</string>
 
     <!-- IrcViewModel: in-buffer event lines.  -->
     <string name="vm_ev_you_now_known_as">You are now known as %1$s</string>
@@ -1853,7 +1847,7 @@
     <string name="vm_history_gap">── Some older messages are still missing. Reopen this conversation to keep loading them ──</string>
 
     <!-- IrcViewModel: notifications -->
-    <string name="vm_notif_networks">%1$d networks: %2$s</string>
+    <string name="vm_notif_networks" tools:ignore="PluralsCandidate">%1$d networks: %2$s</string>
     <string name="vm_notif_connected_connecting">Connected (%1$d), connecting (%2$d)</string>
 
     <!-- IrcViewModel: DCC, uploads and file handling -->
@@ -1951,8 +1945,8 @@
     <!-- ScriptsScreen: header, status and errors -->
     <string name="scripts_backend_hint">Features live in .%1$s scripts (toggle them on or off)</string>
     <string name="scripts_header_desc">Add or remove features as .%1$s scripts. Disabled scripts stay installed but are unloaded.</string>
-    <string name="scripts_enabled_of">%1$d of %2$d enabled</string>
-    <string name="scripts_with_errors">" · %1$d with errors"</string>
+    <string name="scripts_enabled_of" tools:ignore="PluralsCandidate">%1$d of %2$d enabled</string>
+    <string name="scripts_with_errors" tools:ignore="PluralsCandidate">" · %1$d with errors"</string>
     <string name="scripts_load_error">load error</string>
     <string name="scripts_status_disabled">Disabled</string>
     <string name="scripts_status_loaded">Loaded</string>
@@ -2362,7 +2356,7 @@
     <string name="backup_include_passwords_desc">Server, SASL and proxy passwords, encrypted with a passphrase. They can only be restored with it.</string>
     <string name="backup_passphrase">Passphrase</string>
     <string name="backup_passphrase_confirm">Repeat passphrase</string>
-    <string name="backup_passphrase_short">At least %1$d characters.</string>
+    <string name="backup_passphrase_short" tools:ignore="PluralsCandidate">At least %1$d characters.</string>
     <string name="backup_passphrase_mismatch">The passphrases don\'t match.</string>
     <string name="backup_export_action">Export</string>
     <string name="restore_passphrase_title">Backup passwords</string>
@@ -2374,7 +2368,7 @@
     <string name="debug_info_title">Copy debug info</string>
     <string name="debug_info_desc">Version, connection details, capabilities and recent errors, for a bug report</string>
     <string name="debug_info_raw">Include recent raw lines</string>
-    <string name="debug_info_raw_desc">The last %1$d lines sent and received on each network, with passwords hidden. They can include messages.</string>
+    <string name="debug_info_raw_desc" tools:ignore="PluralsCandidate">The last %1$d lines sent and received on each network, with passwords hidden. They can include messages.</string>
     <string name="debug_info_check">Read it through before sharing it publicly.</string>
     <string name="debug_info_copy">Copy</string>
     <string name="debug_info_copied">Debug info copied</string>

@@ -49,4 +49,22 @@
     <plurals name="chat_mention_count">
         <item quantity="other">メンション %1$d 件</item>
     </plurals>
+    <plurals name="presence_joined">
+        <item quantity="other">%1$d 人参加</item>
+    </plurals>
+    <plurals name="presence_left">
+        <item quantity="other">%1$d 人退出</item>
+    </plurals>
+    <plurals name="presence_quit">
+        <item quantity="other">%1$d 人切断</item>
+    </plurals>
+    <plurals name="unread_summary">
+        <item quantity="other">未読: %1$d 件の会話、うちメンションあり %2$d 件</item>
+    </plurals>
+    <plurals name="busy_summary">
+        <item quantity="other">%2$s に新着 %1$d 件</item>
+    </plurals>
+    <plurals name="chat_cd_scroll_bottom_count">
+        <item quantity="other">最下部へスクロール、新しいもの %1$d 件</item>
+    </plurals>
 </resources>

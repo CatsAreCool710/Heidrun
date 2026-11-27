@@ -103,9 +103,6 @@
     <string name="setting_open_first_unread_desc">Ha a beszélgetésben olvasatlan üzenetek vannak, az elsőnél kezd a legújabb helyett. Az Ugrás az olvasatlanra bármikor ugyanezt teszi.</string>
     <string name="setting_group_presence">Belépések, kilépések és lecsatlakozások csoportosítása</string>
     <string name="setting_group_presence_desc">Három vagy több egymás után egy sorként jelenik meg, például „3 belépett, 1 kilépett”. Aktiválva mindet mutatja.</string>
-    <string name="presence_joined">%1$d belépett</string>
-    <string name="presence_left">%1$d kilépett</string>
-    <string name="presence_quit">%1$d lecsatlakozott</string>
     <string name="presence_show">mind mutatása</string>
     <string name="setting_show_timestamps">Időbélyegek megjelenítése</string>
     <string name="setting_timestamp_format">Időbélyeg formátum (Java)</string>
@@ -201,9 +198,7 @@
     <string name="setting_sound_topic">Témaváltások</string>
     <string name="announce_mention">%1$s itt: %2$s: %3$s</string>
     <string name="announce_private">%1$s privátban: %2$s</string>
-    <string name="unread_summary">Olvasatlan: %1$d beszélgetés, %2$d említéssel</string>
     <string name="unread_summary_none">Nincs olvasatlan</string>
-    <string name="busy_summary">Még %1$d üzenet itt: %2$s</string>
     <string name="setting_speech_order">Felolvasási sorrend</string>
     <string name="speech_order_nick_first">Név, majd üzenet</string>
     <string name="speech_order_message_first">Üzenet, majd név</string>
@@ -740,7 +735,6 @@
     <string name="chat_send_again">Küldés újra</string>
     <string name="chat_delete_confirm_title">Törlöd ezt az üzenetet?</string>
     <string name="chat_delete_confirm_body">Mindenkinél eltűnik a beszélgetésből, ha a szerver engedi. Nem vonható vissza.</string>
-    <string name="chat_cd_scroll_bottom_count">Görgetés az aljára, %1$d újabb</string>
     <string name="chat_copy_messages">Üzenetek másolása…</string>
     <string name="chat_copy_messages_desc">Válassz ki több üzenetet a másoláshoz</string>
     <string name="chat_message_actions">Üzenetműveletek</string>

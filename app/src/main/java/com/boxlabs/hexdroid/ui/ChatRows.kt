@@ -346,9 +346,9 @@ internal fun PresenceSummary(msgs: List<com.boxlabs.hexdroid.UiMessage>, onShow:
     val left = msgs.count { it.presence == com.boxlabs.hexdroid.Presence.PART }
     val quit = msgs.count { it.presence == com.boxlabs.hexdroid.Presence.QUIT }
     val summary = listOfNotNull(
-        joined.takeIf { it > 0 }?.let { stringResource(R.string.presence_joined, it) },
-        left.takeIf { it > 0 }?.let { stringResource(R.string.presence_left, it) },
-        quit.takeIf { it > 0 }?.let { stringResource(R.string.presence_quit, it) },
+        joined.takeIf { it > 0 }?.let { pluralStringResource(R.plurals.presence_joined, it, it) },
+        left.takeIf { it > 0 }?.let { pluralStringResource(R.plurals.presence_left, it, it) },
+        quit.takeIf { it > 0 }?.let { pluralStringResource(R.plurals.presence_quit, it, it) },
     ).joinToString(", ")
     Text(
         text = summary,

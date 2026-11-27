@@ -103,9 +103,6 @@
     <string name="setting_open_first_unread_desc">Se una conversazione ha messaggi non letti, inizia dal primo invece che dal più recente. Vai ai non letti fa lo stesso in qualsiasi momento.</string>
     <string name="setting_group_presence">Raggruppa ingressi, uscite e disconnessioni</string>
     <string name="setting_group_presence_desc">Tre o più di fila appaiono come una riga, come «3 entrati, 1 uscito». Attivala per vederli tutti.</string>
-    <string name="presence_joined">%1$d entrati</string>
-    <string name="presence_left">%1$d usciti</string>
-    <string name="presence_quit">%1$d disconnessi</string>
     <string name="presence_show">mostra ciascuno</string>
     <string name="setting_show_timestamps">Mostra orari</string>
     <string name="setting_timestamp_format">Formato ora (Java)</string>
@@ -201,9 +198,7 @@
     <string name="setting_sound_topic">Cambi di argomento</string>
     <string name="announce_mention">%1$s in %2$s: %3$s</string>
     <string name="announce_private">%1$s in privato: %2$s</string>
-    <string name="unread_summary">Non letti: %1$d conversazioni, %2$d con menzioni</string>
     <string name="unread_summary_none">Niente da leggere</string>
-    <string name="busy_summary">%1$d messaggi in più in %2$s</string>
     <string name="setting_speech_order">Ordine di lettura</string>
     <string name="speech_order_nick_first">Nick, poi messaggio</string>
     <string name="speech_order_message_first">Messaggio, poi nick</string>
@@ -740,7 +735,6 @@
     <string name="chat_send_again">Invia di nuovo</string>
     <string name="chat_delete_confirm_title">Eliminare questo messaggio?</string>
     <string name="chat_delete_confirm_body">Viene rimosso per tutti nella conversazione, se il server lo consente. Non si può annullare.</string>
-    <string name="chat_cd_scroll_bottom_count">Vai in fondo, %1$d più recenti</string>
     <string name="chat_copy_messages">Copia messaggi…</string>
     <string name="chat_copy_messages_desc">Seleziona più messaggi da copiare</string>
     <string name="chat_message_actions">Azioni del messaggio</string>

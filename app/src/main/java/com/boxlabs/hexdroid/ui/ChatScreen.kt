@@ -3329,7 +3329,7 @@ fun ChatScreen(
                             // How far there is to go: the list is newest-first, so the items
                             // above the first one on screen are the newer ones.
                             contentDescription = listState.firstVisibleItemIndex.let { newer ->
-                                if (newer > 0) stringResource(R.string.chat_cd_scroll_bottom_count, newer)
+                                if (newer > 0) pluralStringResource(R.plurals.chat_cd_scroll_bottom_count, newer, newer)
                                 else stringResource(R.string.chat_cd_scroll_bottom)
                             },
                             tint = MaterialTheme.colorScheme.onPrimaryContainer,

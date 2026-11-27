@@ -103,9 +103,6 @@
     <string name="setting_open_first_unread_desc">Si una conversación tiene mensajes sin leer, empieza en el primero en lugar del más reciente. Ir a no leídos hace lo mismo en cualquier momento.</string>
     <string name="setting_group_presence">Agrupar entradas, salidas y desconexiones</string>
     <string name="setting_group_presence_desc">Tres o más seguidas se muestran como una línea, como «3 entraron, 1 salió». Actívala para ver cada una.</string>
-    <string name="presence_joined">%1$d entraron</string>
-    <string name="presence_left">%1$d salieron</string>
-    <string name="presence_quit">%1$d se desconectaron</string>
     <string name="presence_show">mostrar cada uno</string>
     <string name="setting_show_timestamps">Mostrar marcas de tiempo</string>
     <string name="setting_timestamp_format">Formato de hora (Java)</string>
@@ -201,9 +198,7 @@
     <string name="setting_sound_topic">Cambios de tema</string>
     <string name="announce_mention">%1$s en %2$s: %3$s</string>
     <string name="announce_private">%1$s en privado: %2$s</string>
-    <string name="unread_summary">Sin leer: %1$d conversaciones, %2$d con menciones</string>
     <string name="unread_summary_none">Nada sin leer</string>
-    <string name="busy_summary">%1$d mensajes más en %2$s</string>
     <string name="setting_speech_order">Orden de lectura</string>
     <string name="speech_order_nick_first">Nick, luego mensaje</string>
     <string name="speech_order_message_first">Mensaje, luego nick</string>
@@ -740,7 +735,6 @@
     <string name="chat_send_again">Enviar de nuevo</string>
     <string name="chat_delete_confirm_title">¿Eliminar este mensaje?</string>
     <string name="chat_delete_confirm_body">Se elimina para todos en la conversación, si el servidor lo permite. No se puede deshacer.</string>
-    <string name="chat_cd_scroll_bottom_count">Ir al final, %1$d más recientes</string>
     <string name="chat_copy_messages">Copiar mensajes…</string>
     <string name="chat_copy_messages_desc">Selecciona varios mensajes para copiarlos</string>
     <string name="chat_message_actions">Acciones del mensaje</string>

@@ -103,9 +103,6 @@
     <string name="setting_open_first_unread_desc">Se uma conversa tiver mensagens não lidas, comece pela primeira em vez da mais recente. Ir para não lidas faz o mesmo a qualquer momento.</string>
     <string name="setting_group_presence">Agrupar entradas, saídas e desconexões</string>
     <string name="setting_group_presence_desc">Três ou mais seguidas aparecem como uma linha, como \"3 entraram, 1 saiu\". Ative para ver cada uma.</string>
-    <string name="presence_joined">%1$d entraram</string>
-    <string name="presence_left">%1$d saíram</string>
-    <string name="presence_quit">%1$d desconectaram</string>
     <string name="presence_show">mostrar cada um</string>
     <string name="setting_show_timestamps">Mostrar carimbos de hora</string>
     <string name="setting_timestamp_format">Formato de hora (Java)</string>
@@ -201,9 +198,7 @@
     <string name="setting_sound_topic">Mudanças de tópico</string>
     <string name="announce_mention">%1$s em %2$s: %3$s</string>
     <string name="announce_private">%1$s no privado: %2$s</string>
-    <string name="unread_summary">Não lidas: %1$d conversas, %2$d com menções</string>
     <string name="unread_summary_none">Nada não lido</string>
-    <string name="busy_summary">Mais %1$d mensagens em %2$s</string>
     <string name="setting_speech_order">Ordem de leitura</string>
     <string name="speech_order_nick_first">Nick, depois mensagem</string>
     <string name="speech_order_message_first">Mensagem, depois nick</string>
@@ -740,7 +735,6 @@
     <string name="chat_send_again">Enviar novamente</string>
     <string name="chat_delete_confirm_title">Excluir esta mensagem?</string>
     <string name="chat_delete_confirm_body">Ela é removida para todos na conversa, se o servidor permitir. Não é possível desfazer.</string>
-    <string name="chat_cd_scroll_bottom_count">Rolar até o fim, %1$d mais recentes</string>
     <string name="chat_copy_messages">Copiar mensagens…</string>
     <string name="chat_copy_messages_desc">Selecione várias mensagens para copiar</string>
     <string name="chat_message_actions">Ações da mensagem</string>

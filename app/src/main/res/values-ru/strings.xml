@@ -103,9 +103,6 @@
     <string name="setting_open_first_unread_desc">Если в разговоре есть непрочитанные, начинать с первого из них, а не с самого нового. «К непрочитанным» делает то же в любой момент.</string>
     <string name="setting_group_presence">Группировать входы, выходы и отключения</string>
     <string name="setting_group_presence_desc">Три и более подряд показываются одной строкой, например «вошли: 3, вышли: 1». Активируйте, чтобы увидеть каждую.</string>
-    <string name="presence_joined">вошли: %1$d</string>
-    <string name="presence_left">вышли: %1$d</string>
-    <string name="presence_quit">отключились: %1$d</string>
     <string name="presence_show">показать каждое</string>
     <string name="setting_show_timestamps">Показывать метки времени</string>
     <string name="setting_timestamp_format">Формат времени (Java)</string>
@@ -201,9 +198,7 @@
     <string name="setting_sound_topic">Смена темы</string>
     <string name="announce_mention">%1$s в %2$s: %3$s</string>
     <string name="announce_private">%1$s лично: %2$s</string>
-    <string name="unread_summary">Непрочитано: разговоров %1$d, с упоминаниями %2$d</string>
     <string name="unread_summary_none">Непрочитанного нет</string>
-    <string name="busy_summary">Ещё %1$d сообщ. в %2$s</string>
     <string name="setting_speech_order">Порядок чтения</string>
     <string name="speech_order_nick_first">Ник, затем сообщение</string>
     <string name="speech_order_message_first">Сообщение, затем ник</string>
@@ -740,7 +735,6 @@
     <string name="chat_send_again">Отправить снова</string>
     <string name="chat_delete_confirm_title">Удалить это сообщение?</string>
     <string name="chat_delete_confirm_body">Оно удаляется у всех в разговоре, если сервер позволяет. Отменить нельзя.</string>
-    <string name="chat_cd_scroll_bottom_count">Прокрутить вниз, новее: %1$d</string>
     <string name="chat_copy_messages">Копировать сообщения…</string>
     <string name="chat_copy_messages_desc">Выберите несколько сообщений для копирования</string>
     <string name="chat_message_actions">Действия с сообщением</string>

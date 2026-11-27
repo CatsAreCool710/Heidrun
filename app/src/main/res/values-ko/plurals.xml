@@ -49,4 +49,22 @@
     <plurals name="chat_mention_count">
         <item quantity="other">멘션 %1$d개</item>
     </plurals>
+    <plurals name="presence_joined">
+        <item quantity="other">%1$d명 입장</item>
+    </plurals>
+    <plurals name="presence_left">
+        <item quantity="other">%1$d명 퇴장</item>
+    </plurals>
+    <plurals name="presence_quit">
+        <item quantity="other">%1$d명 종료</item>
+    </plurals>
+    <plurals name="unread_summary">
+        <item quantity="other">읽지 않음: 대화 %1$d개, 멘션 있음 %2$d개</item>
+    </plurals>
+    <plurals name="busy_summary">
+        <item quantity="other">%2$s에 메시지 %1$d개 더</item>
+    </plurals>
+    <plurals name="chat_cd_scroll_bottom_count">
+        <item quantity="other">맨 아래로 스크롤, 최신 %1$d개</item>
+    </plurals>
 </resources>

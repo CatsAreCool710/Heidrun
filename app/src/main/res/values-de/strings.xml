@@ -103,9 +103,6 @@
     <string name="setting_open_first_unread_desc">Hat eine Unterhaltung ungelesene Nachrichten, beginne bei der ersten statt bei der neuesten. „Zu Ungelesenem springen“ tut das jederzeit.</string>
     <string name="setting_group_presence">Beitritte, Austritte und Quits zusammenfassen</string>
     <string name="setting_group_presence_desc">Drei oder mehr hintereinander erscheinen als eine Zeile, etwa „3 beigetreten, 1 gegangen“. Aktivieren zeigt jede einzeln.</string>
-    <string name="presence_joined">%1$d beigetreten</string>
-    <string name="presence_left">%1$d gegangen</string>
-    <string name="presence_quit">%1$d getrennt</string>
     <string name="presence_show">einzeln zeigen</string>
     <string name="setting_show_timestamps">Zeitstempel anzeigen</string>
     <string name="setting_timestamp_format">Zeitstempelformat (Java)</string>
@@ -201,9 +198,7 @@
     <string name="setting_sound_topic">Themenänderungen</string>
     <string name="announce_mention">%1$s in %2$s: %3$s</string>
     <string name="announce_private">%1$s privat: %2$s</string>
-    <string name="unread_summary">Ungelesen: %1$d Unterhaltungen, %2$d mit Erwähnungen</string>
     <string name="unread_summary_none">Nichts ungelesen</string>
-    <string name="busy_summary">%1$d weitere Nachrichten in %2$s</string>
     <string name="setting_speech_order">Lesereihenfolge</string>
     <string name="speech_order_nick_first">Nick, dann Nachricht</string>
     <string name="speech_order_message_first">Nachricht, dann Nick</string>
@@ -740,7 +735,6 @@
     <string name="chat_send_again">Erneut senden</string>
     <string name="chat_delete_confirm_title">Diese Nachricht löschen?</string>
     <string name="chat_delete_confirm_body">Sie wird für alle in der Unterhaltung entfernt, sofern der Server es erlaubt. Das lässt sich nicht rückgängig machen.</string>
-    <string name="chat_cd_scroll_bottom_count">Nach unten scrollen, %1$d neuere</string>
     <string name="chat_copy_messages">Nachrichten kopieren…</string>
     <string name="chat_copy_messages_desc">Mehrere Nachrichten zum Kopieren auswählen</string>
     <string name="chat_message_actions">Nachrichtenaktionen</string>

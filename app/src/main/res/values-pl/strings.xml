@@ -103,9 +103,6 @@
     <string name="setting_open_first_unread_desc">Gdy rozmowa ma nieprzeczytane wiadomości, zacznij od pierwszej zamiast najnowszej. Przejdź do nieprzeczytanych robi to w każdej chwili.</string>
     <string name="setting_group_presence">Grupuj wejścia, wyjścia i rozłączenia</string>
     <string name="setting_group_presence_desc">Trzy lub więcej z rzędu pokazują się jako jedna linia, np. „weszło: 3, wyszło: 1”. Aktywuj, by zobaczyć każdą.</string>
-    <string name="presence_joined">weszło: %1$d</string>
-    <string name="presence_left">wyszło: %1$d</string>
-    <string name="presence_quit">rozłączyło się: %1$d</string>
     <string name="presence_show">pokaż każde</string>
     <string name="setting_show_timestamps">Pokaż znaczniki czasu</string>
     <string name="setting_timestamp_format">Format czasu (Java)</string>
@@ -201,9 +198,7 @@
     <string name="setting_sound_topic">Zmiany tematu</string>
     <string name="announce_mention">%1$s w %2$s: %3$s</string>
     <string name="announce_private">%1$s prywatnie: %2$s</string>
-    <string name="unread_summary">Nieprzeczytane: rozmowy %1$d, z wzmiankami %2$d</string>
     <string name="unread_summary_none">Brak nieprzeczytanych</string>
-    <string name="busy_summary">%1$d więcej wiadomości w %2$s</string>
     <string name="setting_speech_order">Kolejność odczytu</string>
     <string name="speech_order_nick_first">Nick, potem wiadomość</string>
     <string name="speech_order_message_first">Wiadomość, potem nick</string>
@@ -740,7 +735,6 @@
     <string name="chat_send_again">Wyślij ponownie</string>
     <string name="chat_delete_confirm_title">Usunąć tę wiadomość?</string>
     <string name="chat_delete_confirm_body">Zostanie usunięta dla wszystkich w rozmowie, jeśli serwer na to pozwala. Tego nie można cofnąć.</string>
-    <string name="chat_cd_scroll_bottom_count">Przewiń na dół, nowszych: %1$d</string>
     <string name="chat_copy_messages">Kopiuj wiadomości…</string>
     <string name="chat_copy_messages_desc">Zaznacz kilka wiadomości do skopiowania</string>
     <string name="chat_message_actions">Działania wiadomości</string>

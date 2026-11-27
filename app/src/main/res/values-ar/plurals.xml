@@ -132,4 +132,52 @@
         <item quantity="many">%1$d إشارة</item>
         <item quantity="other">%1$d إشارة</item>
     </plurals>
+    <plurals name="presence_joined">
+        <item quantity="zero">انضم: %1$d</item>
+        <item quantity="one">انضم: %1$d</item>
+        <item quantity="two">انضم: %1$d</item>
+        <item quantity="few">انضم: %1$d</item>
+        <item quantity="many">انضم: %1$d</item>
+        <item quantity="other">انضم: %1$d</item>
+    </plurals>
+    <plurals name="presence_left">
+        <item quantity="zero">غادر: %1$d</item>
+        <item quantity="one">غادر: %1$d</item>
+        <item quantity="two">غادر: %1$d</item>
+        <item quantity="few">غادر: %1$d</item>
+        <item quantity="many">غادر: %1$d</item>
+        <item quantity="other">غادر: %1$d</item>
+    </plurals>
+    <plurals name="presence_quit">
+        <item quantity="zero">خرج: %1$d</item>
+        <item quantity="one">خرج: %1$d</item>
+        <item quantity="two">خرج: %1$d</item>
+        <item quantity="few">خرج: %1$d</item>
+        <item quantity="many">خرج: %1$d</item>
+        <item quantity="other">خرج: %1$d</item>
+    </plurals>
+    <plurals name="unread_summary">
+        <item quantity="zero">غير المقروء: %1$d محادثة، %2$d فيها إشارات</item>
+        <item quantity="one">غير المقروء: %1$d محادثة، %2$d فيها إشارات</item>
+        <item quantity="two">غير المقروء: %1$d محادثة، %2$d فيها إشارات</item>
+        <item quantity="few">غير المقروء: %1$d محادثة، %2$d فيها إشارات</item>
+        <item quantity="many">غير المقروء: %1$d محادثة، %2$d فيها إشارات</item>
+        <item quantity="other">غير المقروء: %1$d محادثة، %2$d فيها إشارات</item>
+    </plurals>
+    <plurals name="busy_summary">
+        <item quantity="zero">%1$d رسالة أخرى في %2$s</item>
+        <item quantity="one">%1$d رسالة أخرى في %2$s</item>
+        <item quantity="two">%1$d رسالة أخرى في %2$s</item>
+        <item quantity="few">%1$d رسالة أخرى في %2$s</item>
+        <item quantity="many">%1$d رسالة أخرى في %2$s</item>
+        <item quantity="other">%1$d رسالة أخرى في %2$s</item>
+    </plurals>
+    <plurals name="chat_cd_scroll_bottom_count">
+        <item quantity="zero">التمرير إلى الأسفل، %1$d أحدث</item>
+        <item quantity="one">التمرير إلى الأسفل، %1$d أحدث</item>
+        <item quantity="two">التمرير إلى الأسفل، %1$d أحدث</item>
+        <item quantity="few">التمرير إلى الأسفل، %1$d أحدث</item>
+        <item quantity="many">التمرير إلى الأسفل، %1$d أحدث</item>
+        <item quantity="other">التمرير إلى الأسفل، %1$d أحدث</item>
+    </plurals>
 </resources>

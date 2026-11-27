@@ -62,7 +62,7 @@ internal fun IrcViewModel.speechBusy(bufferKey: String): Boolean {
             val n = synchronized(b) { b.counted.also { b.counted = 0; b.spokenAt.clear() } }
             if (n > 0) {
                 val name = splitKey(bufferKey).second
-                speakNow(appContext.getString(R.string.busy_summary, n, name))
+                speakNow(appContext.resources.getQuantityString(R.plurals.busy_summary, n, n, name))
             }
         }
         return true

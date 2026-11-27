@@ -94,7 +94,7 @@ fun IrcViewModel.speakUnreadSummary() {
     val mentions = bufs.count { it.value.highlights > 0 }
     speakNow(
         if (unread == 0) appContext.getString(R.string.unread_summary_none)
-        else appContext.getString(R.string.unread_summary, unread, mentions)
+        else appContext.resources.getQuantityString(R.plurals.unread_summary, unread, unread, mentions)
     )
 }
 

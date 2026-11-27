@@ -83,4 +83,28 @@
         <item quantity="one">%1$d mention</item>
         <item quantity="other">%1$d mentions</item>
     </plurals>
+    <plurals name="presence_joined">
+        <item quantity="one">%1$d joined</item>
+        <item quantity="other">%1$d joined</item>
+    </plurals>
+    <plurals name="presence_left">
+        <item quantity="one">%1$d left</item>
+        <item quantity="other">%1$d left</item>
+    </plurals>
+    <plurals name="presence_quit">
+        <item quantity="one">%1$d quit</item>
+        <item quantity="other">%1$d quit</item>
+    </plurals>
+    <plurals name="unread_summary">
+        <item quantity="one">Unread: %1$d conversation, %2$d with mentions</item>
+        <item quantity="other">Unread: %1$d conversations, %2$d with mentions</item>
+    </plurals>
+    <plurals name="busy_summary">
+        <item quantity="one">%1$d more message in %2$s</item>
+        <item quantity="other">%1$d more messages in %2$s</item>
+    </plurals>
+    <plurals name="chat_cd_scroll_bottom_count">
+        <item quantity="one">Scroll to bottom, %1$d newer</item>
+        <item quantity="other">Scroll to bottom, %1$d newer</item>
+    </plurals>
 </resources>

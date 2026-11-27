@@ -103,9 +103,6 @@
     <string name="setting_open_first_unread_desc">Heeft een gesprek ongelezen berichten, begin dan bij het eerste in plaats van het nieuwste. Naar ongelezen springen doet dit altijd.</string>
     <string name="setting_group_presence">Joins, parts en quits groeperen</string>
     <string name="setting_group_presence_desc">Drie of meer achter elkaar tonen als één regel, zoals \"3 binnen, 1 weg\". Activeer om ze allemaal te tonen.</string>
-    <string name="presence_joined">%1$d binnen</string>
-    <string name="presence_left">%1$d weg</string>
-    <string name="presence_quit">%1$d gestopt</string>
     <string name="presence_show">elk tonen</string>
     <string name="setting_show_timestamps">Tijdstempels tonen</string>
     <string name="setting_timestamp_format">Tijdstempelopmaak (Java)</string>
@@ -201,9 +198,7 @@
     <string name="setting_sound_topic">Onderwerpwijzigingen</string>
     <string name="announce_mention">%1$s in %2$s: %3$s</string>
     <string name="announce_private">%1$s privé: %2$s</string>
-    <string name="unread_summary">Ongelezen: %1$d gesprekken, %2$d met vermeldingen</string>
     <string name="unread_summary_none">Niets ongelezen</string>
-    <string name="busy_summary">%1$d berichten meer in %2$s</string>
     <string name="setting_speech_order">Voorleesvolgorde</string>
     <string name="speech_order_nick_first">Nick, dan bericht</string>
     <string name="speech_order_message_first">Bericht, dan nick</string>
@@ -740,7 +735,6 @@
     <string name="chat_send_again">Opnieuw verzenden</string>
     <string name="chat_delete_confirm_title">Dit bericht verwijderen?</string>
     <string name="chat_delete_confirm_body">Het wordt voor iedereen in het gesprek verwijderd, als de server dat toestaat. Dit kan niet ongedaan worden gemaakt.</string>
-    <string name="chat_cd_scroll_bottom_count">Naar beneden scrollen, %1$d nieuwer</string>
     <string name="chat_copy_messages">Berichten kopiëren…</string>
     <string name="chat_copy_messages_desc">Selecteer meerdere berichten om te kopiëren</string>
     <string name="chat_message_actions">Berichtacties</string>

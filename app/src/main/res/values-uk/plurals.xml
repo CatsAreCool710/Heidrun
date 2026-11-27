@@ -96,4 +96,40 @@
         <item quantity="many">%1$d згадок</item>
         <item quantity="other">%1$d згадки</item>
     </plurals>
+    <plurals name="presence_joined">
+        <item quantity="one">увійшли: %1$d</item>
+        <item quantity="few">увійшли: %1$d</item>
+        <item quantity="many">увійшли: %1$d</item>
+        <item quantity="other">увійшли: %1$d</item>
+    </plurals>
+    <plurals name="presence_left">
+        <item quantity="one">вийшли: %1$d</item>
+        <item quantity="few">вийшли: %1$d</item>
+        <item quantity="many">вийшли: %1$d</item>
+        <item quantity="other">вийшли: %1$d</item>
+    </plurals>
+    <plurals name="presence_quit">
+        <item quantity="one">відключились: %1$d</item>
+        <item quantity="few">відключились: %1$d</item>
+        <item quantity="many">відключились: %1$d</item>
+        <item quantity="other">відключились: %1$d</item>
+    </plurals>
+    <plurals name="unread_summary">
+        <item quantity="one">Непрочитано: розмов %1$d, зі згадками %2$d</item>
+        <item quantity="few">Непрочитано: розмов %1$d, зі згадками %2$d</item>
+        <item quantity="many">Непрочитано: розмов %1$d, зі згадками %2$d</item>
+        <item quantity="other">Непрочитано: розмов %1$d, зі згадками %2$d</item>
+    </plurals>
+    <plurals name="busy_summary">
+        <item quantity="one">Ще %1$d повідомл. у %2$s</item>
+        <item quantity="few">Ще %1$d повідомл. у %2$s</item>
+        <item quantity="many">Ще %1$d повідомл. у %2$s</item>
+        <item quantity="other">Ще %1$d повідомл. у %2$s</item>
+    </plurals>
+    <plurals name="chat_cd_scroll_bottom_count">
+        <item quantity="one">Прокрутити донизу, новіших: %1$d</item>
+        <item quantity="few">Прокрутити донизу, новіших: %1$d</item>
+        <item quantity="many">Прокрутити донизу, новіших: %1$d</item>
+        <item quantity="other">Прокрутити донизу, новіших: %1$d</item>
+    </plurals>
 </resources>

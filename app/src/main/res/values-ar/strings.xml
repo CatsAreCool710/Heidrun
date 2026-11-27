@@ -103,9 +103,6 @@
     <string name="setting_open_first_unread_desc">عندما تحتوي المحادثة على رسائل غير مقروءة، ابدأ من أولها بدلاً من أحدثها. يفعل «الانتقال إلى غير المقروء» الشيء نفسه في أي وقت.</string>
     <string name="setting_group_presence">تجميع الانضمام والمغادرة والخروج</string>
     <string name="setting_group_presence_desc">تظهر ثلاثة أو أكثر متتالية كسطر واحد، مثل «انضم 3، غادر 1». فعّله لإظهار كل واحد.</string>
-    <string name="presence_joined">انضم: %1$d</string>
-    <string name="presence_left">غادر: %1$d</string>
-    <string name="presence_quit">خرج: %1$d</string>
     <string name="presence_show">إظهار كل واحد</string>
     <string name="setting_show_timestamps">إظهار الطوابع الزمنية</string>
     <string name="setting_timestamp_format">تنسيق الوقت (Java)</string>
@@ -201,9 +198,7 @@
     <string name="setting_sound_topic">تغييرات الموضوع</string>
     <string name="announce_mention">%1$s في %2$s: %3$s</string>
     <string name="announce_private">%1$s بشكل خاص: %2$s</string>
-    <string name="unread_summary">غير المقروء: %1$d محادثة، %2$d فيها إشارات</string>
     <string name="unread_summary_none">لا يوجد شيء غير مقروء</string>
-    <string name="busy_summary">%1$d رسالة أخرى في %2$s</string>
     <string name="setting_speech_order">ترتيب القراءة</string>
     <string name="speech_order_nick_first">الاسم ثم الرسالة</string>
     <string name="speech_order_message_first">الرسالة ثم الاسم</string>
@@ -740,7 +735,6 @@
     <string name="chat_send_again">إرسال مرة أخرى</string>
     <string name="chat_delete_confirm_title">حذف هذه الرسالة؟</string>
     <string name="chat_delete_confirm_body">تُزال لدى الجميع في المحادثة إن سمح الخادم بذلك. لا يمكن التراجع عن هذا.</string>
-    <string name="chat_cd_scroll_bottom_count">التمرير إلى الأسفل، %1$d أحدث</string>
     <string name="chat_copy_messages">نسخ الرسائل…</string>
     <string name="chat_copy_messages_desc">حدّد عدة رسائل لنسخها</string>
     <string name="chat_message_actions">إجراءات الرسالة</string>

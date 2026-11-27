@@ -80,4 +80,34 @@
         <item quantity="many">%1$d mentions</item>
         <item quantity="other">%1$d mentions</item>
     </plurals>
+    <plurals name="presence_joined">
+        <item quantity="one">%1$d arrivé</item>
+        <item quantity="many">%1$d arrivés</item>
+        <item quantity="other">%1$d arrivés</item>
+    </plurals>
+    <plurals name="presence_left">
+        <item quantity="one">%1$d parti</item>
+        <item quantity="many">%1$d partis</item>
+        <item quantity="other">%1$d partis</item>
+    </plurals>
+    <plurals name="presence_quit">
+        <item quantity="one">%1$d déconnecté</item>
+        <item quantity="many">%1$d déconnectés</item>
+        <item quantity="other">%1$d déconnectés</item>
+    </plurals>
+    <plurals name="unread_summary">
+        <item quantity="one">Non lus : %1$d conversation, %2$d avec mentions</item>
+        <item quantity="many">Non lus : %1$d conversations, %2$d avec mentions</item>
+        <item quantity="other">Non lus : %1$d conversations, %2$d avec mentions</item>
+    </plurals>
+    <plurals name="busy_summary">
+        <item quantity="one">%1$d message de plus dans %2$s</item>
+        <item quantity="many">%1$d messages de plus dans %2$s</item>
+        <item quantity="other">%1$d messages de plus dans %2$s</item>
+    </plurals>
+    <plurals name="chat_cd_scroll_bottom_count">
+        <item quantity="one">Aller en bas, %1$d plus récent</item>
+        <item quantity="many">Aller en bas, %1$d plus récents</item>
+        <item quantity="other">Aller en bas, %1$d plus récents</item>
+    </plurals>
 </resources>

@@ -103,9 +103,6 @@
     <string name="setting_open_first_unread_desc">Sohbette okunmamış mesaj varsa en yeniden değil ilkinden başla. Okunmamışa git bunu her zaman yapar.</string>
     <string name="setting_group_presence">Katılma, ayrılma ve çıkışları grupla</string>
     <string name="setting_group_presence_desc">Art arda üç veya daha fazlası \"3 katıldı, 1 ayrıldı\" gibi tek satır görünür. Her birini görmek için etkinleştirin.</string>
-    <string name="presence_joined">%1$d katıldı</string>
-    <string name="presence_left">%1$d ayrıldı</string>
-    <string name="presence_quit">%1$d çıktı</string>
     <string name="presence_show">her birini göster</string>
     <string name="setting_show_timestamps">Zaman damgalarını göster</string>
     <string name="setting_timestamp_format">Zaman biçimi (Java)</string>
@@ -201,9 +198,7 @@
     <string name="setting_sound_topic">Konu değişiklikleri</string>
     <string name="announce_mention">%2$s içinde %1$s: %3$s</string>
     <string name="announce_private">%1$s özel: %2$s</string>
-    <string name="unread_summary">Okunmamış: %1$d sohbet, %2$d bahsedilme içeriyor</string>
     <string name="unread_summary_none">Okunmamış bir şey yok</string>
-    <string name="busy_summary">%2$s içinde %1$d mesaj daha</string>
     <string name="setting_speech_order">Okuma sırası</string>
     <string name="speech_order_nick_first">Takma ad, sonra mesaj</string>
     <string name="speech_order_message_first">Mesaj, sonra takma ad</string>
@@ -740,7 +735,6 @@
     <string name="chat_send_again">Yeniden gönder</string>
     <string name="chat_delete_confirm_title">Bu mesaj silinsin mi?</string>
     <string name="chat_delete_confirm_body">Sunucu izin verirse sohbetteki herkes için kaldırılır. Geri alınamaz.</string>
-    <string name="chat_cd_scroll_bottom_count">En alta kaydır, %1$d daha yeni</string>
     <string name="chat_copy_messages">Mesajları kopyala…</string>
     <string name="chat_copy_messages_desc">Kopyalamak için birden fazla mesaj seçin</string>
     <string name="chat_message_actions">Mesaj işlemleri</string>

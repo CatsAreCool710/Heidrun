@@ -80,4 +80,34 @@
         <item quantity="many">%1$d menciones</item>
         <item quantity="other">%1$d menciones</item>
     </plurals>
+    <plurals name="presence_joined">
+        <item quantity="one">%1$d entró</item>
+        <item quantity="many">%1$d entraron</item>
+        <item quantity="other">%1$d entraron</item>
+    </plurals>
+    <plurals name="presence_left">
+        <item quantity="one">%1$d salió</item>
+        <item quantity="many">%1$d salieron</item>
+        <item quantity="other">%1$d salieron</item>
+    </plurals>
+    <plurals name="presence_quit">
+        <item quantity="one">%1$d se desconectó</item>
+        <item quantity="many">%1$d se desconectaron</item>
+        <item quantity="other">%1$d se desconectaron</item>
+    </plurals>
+    <plurals name="unread_summary">
+        <item quantity="one">Sin leer: %1$d conversación, %2$d con menciones</item>
+        <item quantity="many">Sin leer: %1$d conversaciones, %2$d con menciones</item>
+        <item quantity="other">Sin leer: %1$d conversaciones, %2$d con menciones</item>
+    </plurals>
+    <plurals name="busy_summary">
+        <item quantity="one">%1$d mensaje más en %2$s</item>
+        <item quantity="many">%1$d mensajes más en %2$s</item>
+        <item quantity="other">%1$d mensajes más en %2$s</item>
+    </plurals>
+    <plurals name="chat_cd_scroll_bottom_count">
+        <item quantity="one">Ir al final, %1$d más reciente</item>
+        <item quantity="many">Ir al final, %1$d más recientes</item>
+        <item quantity="other">Ir al final, %1$d más recientes</item>
+    </plurals>
 </resources>

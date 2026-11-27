@@ -97,4 +97,40 @@
         <item quantity="many">%1$d wzmianek</item>
         <item quantity="other">%1$d wzmianki</item>
     </plurals>
+    <plurals name="presence_joined">
+        <item quantity="one">weszło: %1$d</item>
+        <item quantity="few">weszło: %1$d</item>
+        <item quantity="many">weszło: %1$d</item>
+        <item quantity="other">weszło: %1$d</item>
+    </plurals>
+    <plurals name="presence_left">
+        <item quantity="one">wyszło: %1$d</item>
+        <item quantity="few">wyszło: %1$d</item>
+        <item quantity="many">wyszło: %1$d</item>
+        <item quantity="other">wyszło: %1$d</item>
+    </plurals>
+    <plurals name="presence_quit">
+        <item quantity="one">rozłączyło się: %1$d</item>
+        <item quantity="few">rozłączyło się: %1$d</item>
+        <item quantity="many">rozłączyło się: %1$d</item>
+        <item quantity="other">rozłączyło się: %1$d</item>
+    </plurals>
+    <plurals name="unread_summary">
+        <item quantity="one">Nieprzeczytane: rozmowy %1$d, z wzmiankami %2$d</item>
+        <item quantity="few">Nieprzeczytane: rozmowy %1$d, z wzmiankami %2$d</item>
+        <item quantity="many">Nieprzeczytane: rozmowy %1$d, z wzmiankami %2$d</item>
+        <item quantity="other">Nieprzeczytane: rozmowy %1$d, z wzmiankami %2$d</item>
+    </plurals>
+    <plurals name="busy_summary">
+        <item quantity="one">Jeszcze %1$d wiadomość w %2$s</item>
+        <item quantity="few">Jeszcze %1$d wiadomości w %2$s</item>
+        <item quantity="many">%1$d więcej wiadomości w %2$s</item>
+        <item quantity="other">%1$d więcej wiadomości w %2$s</item>
+    </plurals>
+    <plurals name="chat_cd_scroll_bottom_count">
+        <item quantity="one">Przewiń na dół, nowszych: %1$d</item>
+        <item quantity="few">Przewiń na dół, nowszych: %1$d</item>
+        <item quantity="many">Przewiń na dół, nowszych: %1$d</item>
+        <item quantity="other">Przewiń na dół, nowszych: %1$d</item>
+    </plurals>
 </resources>

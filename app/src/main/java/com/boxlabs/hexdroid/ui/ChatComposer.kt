@@ -624,9 +624,16 @@ internal fun ChatComposer(
             if (viewModel != null && selNetId.isNotBlank() &&
                 selBufName.isNotBlank() && selBufName != "*server*" && selBufName != "*status*"
             ) {
-                val keyInfo = remember(selNetId, selBufName, state.e2eKeyVersion) {
-                    viewModel.getE2eKeyInfo(selNetId, selBufName)
+                // Read off the main thread: the key may come from secure storage, and its
+                // fingerprint is a hash.
+                val keyInfoState = androidx.compose.runtime.produceState<com.boxlabs.hexdroid.IrcViewModel.E2eKeyInfo?>(
+                    null, selNetId, selBufName, state.e2eKeyVersion,
+                ) {
+                    value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                        runCatching { viewModel.getE2eKeyInfo(selNetId, selBufName) }.getOrNull()
+                    }
                 }
+                val keyInfo = keyInfoState.value
                 // An Off-the-Record conversation shows the padlock too, saying how it stands.
                 val otrWords = remember(selNetId, selBufName, state.e2eKeyVersion) {
                     viewModel.otrUiInfo(selNetId, selBufName)

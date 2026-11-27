@@ -512,16 +512,19 @@ private fun RemoteSafeSlider(
     }
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        // Both stay enabled, doing nothing at the end of the range: a disabled button can't keep
+        // focus, so the remote would lose its place. Each says the value, which the screen
+        // reader reads out as it changes on the button in focus.
         OutlinedButton(
             onClick = { onValueChange((value - step).coerceIn(range.start, range.endInclusive)) },
-            enabled = value > range.start,
-            modifier = Modifier.widthIn(min = 40.dp).focusHighlight(RoundedCornerShape(50)),
+            modifier = Modifier.widthIn(min = 40.dp).focusHighlight(RoundedCornerShape(50))
+                .semantics { stateDescription = spoken },
         ) { SymbolIcon("−", stringResource(R.string.a11y_decrease, name)) }
-        Text(spoken, modifier = Modifier.weight(1f), textAlign = TextAlign.Center)
+        Text(spoken, modifier = Modifier.weight(1f).clearAndSetSemantics {}, textAlign = TextAlign.Center)
         OutlinedButton(
             onClick = { onValueChange((value + step).coerceIn(range.start, range.endInclusive)) },
-            enabled = value < range.endInclusive,
-            modifier = Modifier.widthIn(min = 40.dp).focusHighlight(RoundedCornerShape(50)),
+            modifier = Modifier.widthIn(min = 40.dp).focusHighlight(RoundedCornerShape(50))
+                .semantics { stateDescription = spoken },
         ) { SymbolIcon("+", stringResource(R.string.a11y_increase, name)) }
     }
 }

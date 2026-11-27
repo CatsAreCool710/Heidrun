@@ -409,6 +409,16 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
             sendRaw("AWAY")
             commandEvents.trySend(IrcEvent.SelfAwayChanged(null))
         }
+        "persistence" -> {
+            // draft/persistence: /persistence shows the setting, /persistence on|off|default sets it.
+            val arg = parts.getOrNull(1)?.lowercase(Locale.ROOT)
+            when {
+                !hasCap("draft/persistence") -> commandEvents.trySend(IrcEvent.ServerText(tr(R.string.core_no_persistence)))
+                arg == null -> sendRaw("PERSISTENCE GET")
+                arg in setOf("on", "off", "default") -> sendRaw("PERSISTENCE SET " + arg.uppercase(Locale.ROOT))
+                else -> commandEvents.trySend(IrcEvent.ServerText(tr(R.string.core_usage_persistence)))
+            }
+        }
         "setname" -> {
             // IRCv3 SETNAME: change your own realname (requires setname CAP).
             val newRealname = parts.drop(1).joinToString(" ").trim()

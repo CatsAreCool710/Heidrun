@@ -1199,6 +1199,12 @@
     <string name="img_failed_load">预览加载失败</string>
     <string name="img_loading">正在加载预览</string>
     <string name="a11y_loading">正在加载</string>
+    <string name="core_persistence_status">无客户端时保持连接：你的选择 %1$s，实际 %2$s</string>
+    <string name="core_persistence_on">开</string>
+    <string name="core_persistence_off">关</string>
+    <string name="core_persistence_default">服务器默认</string>
+    <string name="core_no_persistence">此服务器不支持无客户端时保持连接 (draft/persistence)。</string>
+    <string name="core_usage_persistence">用法：/persistence [on|off|default]</string>
     <string name="irc_link_title">打开 IRC 链接？</string>
     <string name="irc_link_join">加入 %2$s 上的 %1$s？</string>
     <string name="irc_link_connect">连接到 %1$s？</string>

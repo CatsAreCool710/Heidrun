@@ -1199,6 +1199,12 @@
     <string name="img_failed_load">فشل تحميل المعاينة</string>
     <string name="img_loading">جارٍ تحميل المعاينة</string>
     <string name="a11y_loading">جارٍ التحميل</string>
+    <string name="core_persistence_status">البقاء متصلاً دون عميل: طلبت %1$s، والمعمول به %2$s</string>
+    <string name="core_persistence_on">مفعّل</string>
+    <string name="core_persistence_off">معطّل</string>
+    <string name="core_persistence_default">الافتراضي للخادم</string>
+    <string name="core_no_persistence">هذا الخادم لا يتيح البقاء متصلاً دون عميل (draft/persistence).</string>
+    <string name="core_usage_persistence">الاستخدام: ‎/persistence [on|off|default]</string>
     <string name="irc_link_title">فتح رابط IRC؟</string>
     <string name="irc_link_join">الانضمام إلى %1$s على %2$s؟</string>
     <string name="irc_link_connect">الاتصال بـ %1$s؟</string>

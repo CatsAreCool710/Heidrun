@@ -1199,6 +1199,12 @@
     <string name="img_failed_load">Não foi possível carregar a pré-visualização</string>
     <string name="img_loading">Carregando prévia</string>
     <string name="a11y_loading">Carregando</string>
+    <string name="core_persistence_status">Manter ligação sem cliente: pediu %1$s, em vigor %2$s</string>
+    <string name="core_persistence_on">ligado</string>
+    <string name="core_persistence_off">desligado</string>
+    <string name="core_persistence_default">o padrão do servidor</string>
+    <string name="core_no_persistence">Este servidor não oferece manter a ligação sem cliente (draft/persistence).</string>
+    <string name="core_usage_persistence">Utilização: /persistence [on|off|default]</string>
     <string name="irc_link_title">Abrir ligação IRC?</string>
     <string name="irc_link_join">Entrar em %1$s em %2$s?</string>
     <string name="irc_link_connect">Ligar a %1$s?</string>

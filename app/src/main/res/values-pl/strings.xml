@@ -1199,6 +1199,12 @@
     <string name="img_failed_load">Nie udało się wczytać podglądu</string>
     <string name="img_loading">Wczytywanie podglądu</string>
     <string name="a11y_loading">Wczytywanie</string>
+    <string name="core_persistence_status">Pozostawanie połączonym bez klienta: wybrano %1$s, obowiązuje %2$s</string>
+    <string name="core_persistence_on">włączone</string>
+    <string name="core_persistence_off">wyłączone</string>
+    <string name="core_persistence_default">domyślne serwera</string>
+    <string name="core_no_persistence">Ten serwer nie oferuje pozostawania połączonym bez klienta (draft/persistence).</string>
+    <string name="core_usage_persistence">Użycie: /persistence [on|off|default]</string>
     <string name="irc_link_title">Otworzyć link IRC?</string>
     <string name="irc_link_join">Dołączyć do %1$s w %2$s?</string>
     <string name="irc_link_connect">Połączyć z %1$s?</string>

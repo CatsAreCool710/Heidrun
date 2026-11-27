@@ -876,6 +876,19 @@ internal suspend fun IrcClient.handleMessageCommand(
             }
 
             // IRCv3 SETNAME: realname changed (requires setname CAP)
+            "PERSISTENCE" -> {
+                // PERSISTENCE STATUS <what you asked> <what's in effect>: whether the server keeps
+                // you connected while no client is (Ergo's always-on).
+                if (msg.params.getOrNull(0).equals("STATUS", ignoreCase = true)) {
+                    fun word(v: String?) = when (v?.uppercase(Locale.ROOT)) {
+                        "ON" -> tr(R.string.core_persistence_on)
+                        "OFF" -> tr(R.string.core_persistence_off)
+                        else -> tr(R.string.core_persistence_default)
+                    }
+                    send(IrcEvent.ServerText("*** " + tr(R.string.core_persistence_status,
+                        word(msg.params.getOrNull(1)), word(msg.params.getOrNull(2)))))
+                }
+            }
             "SETNAME" -> {
                 val nick = msg.prefixNick() ?: return
                 val newRealname = msg.trailing ?: msg.params.getOrNull(0) ?: return

@@ -1199,6 +1199,12 @@
     <string name="img_failed_load">Impossibile caricare l\'anteprima</string>
     <string name="img_loading">Caricamento anteprima</string>
     <string name="a11y_loading">Caricamento</string>
+    <string name="core_persistence_status">Restare connesso senza client: richiesto %1$s, in vigore %2$s</string>
+    <string name="core_persistence_on">attivo</string>
+    <string name="core_persistence_off">disattivo</string>
+    <string name="core_persistence_default">il predefinito del server</string>
+    <string name="core_no_persistence">Questo server non offre di restare connessi senza client (draft/persistence).</string>
+    <string name="core_usage_persistence">Uso: /persistence [on|off|default]</string>
     <string name="irc_link_title">Aprire il link IRC?</string>
     <string name="irc_link_join">Entrare in %1$s su %2$s?</string>
     <string name="irc_link_connect">Connettersi a %1$s?</string>

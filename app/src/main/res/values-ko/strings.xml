@@ -1199,6 +1199,12 @@
     <string name="img_failed_load">미리보기를 불러오지 못했습니다</string>
     <string name="img_loading">미리보기 불러오는 중</string>
     <string name="a11y_loading">불러오는 중</string>
+    <string name="core_persistence_status">클라이언트 없이 연결 유지: 요청 %1$s, 적용 %2$s</string>
+    <string name="core_persistence_on">켜짐</string>
+    <string name="core_persistence_off">꺼짐</string>
+    <string name="core_persistence_default">서버 기본값</string>
+    <string name="core_no_persistence">이 서버는 클라이언트 없이 연결 유지를 지원하지 않습니다 (draft/persistence).</string>
+    <string name="core_usage_persistence">사용법: /persistence [on|off|default]</string>
     <string name="irc_link_title">IRC 링크를 열까요?</string>
     <string name="irc_link_join">%2$s의 %1$s에 참여할까요?</string>
     <string name="irc_link_connect">%1$s에 연결할까요?</string>

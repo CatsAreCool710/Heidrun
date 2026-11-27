@@ -1199,6 +1199,12 @@
     <string name="img_failed_load">Kon het voorbeeld niet laden</string>
     <string name="img_loading">Voorbeeld laden</string>
     <string name="a11y_loading">Laden</string>
+    <string name="core_persistence_status">Verbonden blijven zonder client: gevraagd %1$s, geldend %2$s</string>
+    <string name="core_persistence_on">aan</string>
+    <string name="core_persistence_off">uit</string>
+    <string name="core_persistence_default">standaard van de server</string>
+    <string name="core_no_persistence">Deze server biedt geen verbonden blijven zonder client (draft/persistence).</string>
+    <string name="core_usage_persistence">Gebruik: /persistence [on|off|default]</string>
     <string name="irc_link_title">IRC-link openen?</string>
     <string name="irc_link_join">%1$s op %2$s betreden?</string>
     <string name="irc_link_connect">Verbinden met %1$s?</string>

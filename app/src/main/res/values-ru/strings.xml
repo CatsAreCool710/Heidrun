@@ -1199,6 +1199,12 @@
     <string name="img_failed_load">Не удалось загрузить превью</string>
     <string name="img_loading">Загрузка превью</string>
     <string name="a11y_loading">Загрузка</string>
+    <string name="core_persistence_status">Оставаться на связи без клиента: запрошено %1$s, действует %2$s</string>
+    <string name="core_persistence_on">вкл.</string>
+    <string name="core_persistence_off">выкл.</string>
+    <string name="core_persistence_default">по умолчанию сервера</string>
+    <string name="core_no_persistence">Этот сервер не поддерживает связь без клиента (draft/persistence).</string>
+    <string name="core_usage_persistence">Использование: /persistence [on|off|default]</string>
     <string name="irc_link_title">Открыть ссылку IRC?</string>
     <string name="irc_link_join">Войти в %1$s в сети %2$s?</string>
     <string name="irc_link_connect">Подключиться к %1$s?</string>

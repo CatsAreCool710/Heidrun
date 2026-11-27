@@ -1199,6 +1199,12 @@
     <string name="img_failed_load">Не вдалося завантажити перегляд</string>
     <string name="img_loading">Завантаження попереднього перегляду</string>
     <string name="a11y_loading">Завантаження</string>
+    <string name="core_persistence_status">Лишатися на зв’язку без клієнта: запитано %1$s, діє %2$s</string>
+    <string name="core_persistence_on">увімк.</string>
+    <string name="core_persistence_off">вимк.</string>
+    <string name="core_persistence_default">типове сервера</string>
+    <string name="core_no_persistence">Цей сервер не підтримує зв’язок без клієнта (draft/persistence).</string>
+    <string name="core_usage_persistence">Використання: /persistence [on|off|default]</string>
     <string name="irc_link_title">Відкрити посилання IRC?</string>
     <string name="irc_link_join">Увійти в %1$s у мережі %2$s?</string>
     <string name="irc_link_connect">Підключитися до %1$s?</string>

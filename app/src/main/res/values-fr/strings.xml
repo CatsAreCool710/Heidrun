@@ -1199,6 +1199,12 @@
     <string name="img_failed_load">Échec du chargement de l\'aperçu</string>
     <string name="img_loading">Chargement de l\'aperçu</string>
     <string name="a11y_loading">Chargement</string>
+    <string name="core_persistence_status">Rester connecté sans client : demandé %1$s, en vigueur %2$s</string>
+    <string name="core_persistence_on">activé</string>
+    <string name="core_persistence_off">désactivé</string>
+    <string name="core_persistence_default">la valeur par défaut du serveur</string>
+    <string name="core_no_persistence">Ce serveur ne propose pas de rester connecté sans client (draft/persistence).</string>
+    <string name="core_usage_persistence">Utilisation : /persistence [on|off|default]</string>
     <string name="irc_link_title">Ouvrir le lien IRC ?</string>
     <string name="irc_link_join">Rejoindre %1$s sur %2$s ?</string>
     <string name="irc_link_connect">Se connecter à %1$s ?</string>

@@ -483,6 +483,8 @@ class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
         // Optional / draft
         if (config.capPrefs.draftRelaymsg) req += "draft/relaymsg"
         if (config.capPrefs.draftReadMarker) req += "draft/read-marker"
+        // Lets /persistence ask the server to keep us connected while no client is.
+        req += "draft/persistence"
 
         // MONITOR: online/offline status tracking for target nicks
         if (config.capPrefs.monitor) req += "monitor"

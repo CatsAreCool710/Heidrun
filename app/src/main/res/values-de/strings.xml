@@ -1199,6 +1199,12 @@
     <string name="img_failed_load">Vorschau konnte nicht geladen werden</string>
     <string name="img_loading">Vorschau wird geladen</string>
     <string name="a11y_loading">Wird geladen</string>
+    <string name="core_persistence_status">Ohne Client verbunden bleiben: gewünscht %1$s, gilt %2$s</string>
+    <string name="core_persistence_on">an</string>
+    <string name="core_persistence_off">aus</string>
+    <string name="core_persistence_default">Standard des Servers</string>
+    <string name="core_no_persistence">Dieser Server bietet kein Verbundenbleiben ohne Client an (draft/persistence).</string>
+    <string name="core_usage_persistence">Verwendung: /persistence [on|off|default]</string>
     <string name="irc_link_title">IRC-Link öffnen?</string>
     <string name="irc_link_join">%1$s auf %2$s betreten?</string>
     <string name="irc_link_connect">Mit %1$s verbinden?</string>

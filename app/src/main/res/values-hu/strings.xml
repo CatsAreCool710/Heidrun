@@ -1199,6 +1199,12 @@
     <string name="img_failed_load">Nem sikerült betölteni az előnézetet</string>
     <string name="img_loading">Előnézet betöltése</string>
     <string name="a11y_loading">Betöltés</string>
+    <string name="core_persistence_status">Kapcsolódva maradás kliens nélkül: kérted: %1$s, érvényben: %2$s</string>
+    <string name="core_persistence_on">be</string>
+    <string name="core_persistence_off">ki</string>
+    <string name="core_persistence_default">a kiszolgáló alapértéke</string>
+    <string name="core_no_persistence">Ez a kiszolgáló nem kínál kliens nélküli kapcsolódva maradást (draft/persistence).</string>
+    <string name="core_usage_persistence">Használat: /persistence [on|off|default]</string>
     <string name="irc_link_title">Megnyitod az IRC-hivatkozást?</string>
     <string name="irc_link_join">Belépsz ide: %1$s (%2$s)?</string>
     <string name="irc_link_connect">Csatlakozol ide: %1$s?</string>

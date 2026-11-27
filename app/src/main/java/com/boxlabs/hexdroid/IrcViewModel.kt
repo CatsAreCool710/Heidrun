@@ -636,14 +636,14 @@ class IrcViewModel(
             append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_no_matches, q), isLocal = true, doNotify = false)
             return
         }
-        _state.value = st.copy(
+        _state.update { st -> st.copy(
             findOverlay = FindOverlay(
                 query = q,
                 matchIds = matches.map { it.id },
                 currentIndex = matches.lastIndex,
                 bufferKey = if (global) "GLOBAL:$netId" else currentKey,
             )
-        )
+        ) }
     }
 
     fun toggleNetworkExpanded(netId: String) {
@@ -938,7 +938,7 @@ class IrcViewModel(
                 val currentUnreadable = logs.unreadableTreeUrisFlow.value
                 val newUnreadable = !s.logFolderUri.isNullOrBlank() &&
                     currentUnreadable.contains(s.logFolderUri)
-                _state.value = st.copy(
+                _state.update { st -> st.copy(
                     settings = s,
                     settingsLoaded = true,
                     logFolderUnreadable = newUnreadable,
@@ -955,7 +955,7 @@ class IrcViewModel(
                             st.showBufferList == st.settings.defaultShowBufferList -> s.defaultShowBufferList
                         else -> st.showBufferList
                     }
-                )
+                ) }
                 // Retention sweep, off the collector's thread since on SAF it is several IPC calls
                 // per file. Only runs when the policy or folder changes, because settings emit on
                 // every preference change.
@@ -995,7 +995,7 @@ class IrcViewModel(
                 _state.value = next
                 active?.let { ensureServerBuffer(it) }
                 if (st.selectedBuffer.isBlank() && active != null) {
-                    _state.value = _state.value.copy(selectedBuffer = bufKey(active, "*server*"), screen = AppScreen.NETWORKS)
+                    _state.update { st -> st.copy(selectedBuffer = bufKey(active, "*server*"), screen = AppScreen.NETWORKS) }
                 }
                 syncPushNotifyPolicy()
                 maybeAutoConnect()
@@ -1006,7 +1006,7 @@ class IrcViewModel(
             repo.lastNetworkIdFlow.collect { last ->
                 val st = _state.value
                 if (!last.isNullOrBlank() && st.activeNetworkId == null) {
-                    _state.value = st.copy(activeNetworkId = last)
+                    _state.update { st -> st.copy(activeNetworkId = last) }
                     ensureServerBuffer(last)
                 }
             }
@@ -1118,11 +1118,11 @@ class IrcViewModel(
         val from = LogSearch.senderOf(hit.body)
         if (atMs != null && from != null) {
             val text = LogSearch.textOf(hit.body).take(80)
-            _state.value = _state.value.copy(
+            _state.update { st -> st.copy(
                 pendingHighlightAnchor = "ts:${atMs / 1000}|$from|$text",
                 pendingHighlightSetAtMs = System.currentTimeMillis(),
                 pendingHighlightBufferKey = key,
-            )
+            ) }
             val loaded = hit.fromServer && _state.value.buffers[key]?.messages?.any { m ->
                 kotlin.math.abs(m.timeMs - atMs) <= 3_000L && m.from.equals(from, ignoreCase = true) &&
                     stripIrcFormatting(m.text).startsWith(text, ignoreCase = true)
@@ -1134,18 +1134,18 @@ class IrcViewModel(
 
     /** Called by ChatScreen once the scroll-and-flash animation has run. */
     fun clearHighlightScroll() {
-        _state.value = _state.value.copy(
+        _state.update { st -> st.copy(
             pendingHighlightAnchor = null,
             pendingHighlightBufferKey = null,
-        )
+        ) }
     }
 
     fun consumeShareText() {
-        _state.value = _state.value.copy(pendingShareText = null, pendingShareTarget = null)
+        _state.update { st -> st.copy(pendingShareText = null, pendingShareTarget = null) }
     }
 
     fun goTo(screen: AppScreen) {
-        _state.value = _state.value.copy(screen = screen)
+        _state.update { st -> st.copy(screen = screen) }
         if (screen == AppScreen.LIST) requestList()
     }
     fun backToChat() {
@@ -1189,13 +1189,13 @@ class IrcViewModel(
 
     fun toggleBufferList() {
         val st = _state.value
-        _state.value = st.copy(showBufferList = !st.showBufferList)
+        _state.update { st -> st.copy(showBufferList = !st.showBufferList) }
         viewModelScope.launch { runCatching { repo.updateSettings { it.copy(defaultShowBufferList = _state.value.showBufferList) } } }
     }
 
     fun toggleNickList() {
         val st = _state.value
-        _state.value = st.copy(showNickList = !st.showNickList)
+        _state.update { st -> st.copy(showNickList = !st.showNickList) }
         viewModelScope.launch { runCatching { repo.updateSettings { it.copy(defaultShowNickList = _state.value.showNickList) } } }
     }
 
@@ -1276,15 +1276,15 @@ class IrcViewModel(
 		}
 	}
 
-    fun toggleChannelsOnly() { _state.value = _state.value.copy(channelsOnly = !_state.value.channelsOnly) }
-    fun setListFilter(v: String) { _state.value = _state.value.copy(listFilter = v) }
-    fun setListSort(v: String)   { _state.value = _state.value.copy(listSort = v) }
+    fun toggleChannelsOnly() { _state.update { st -> st.copy(channelsOnly = !st.channelsOnly) } }
+    fun setListFilter(v: String) { _state.update { st -> st.copy(listFilter = v) } }
+    fun setListSort(v: String)   { _state.update { st -> st.copy(listSort = v) } }
 
-    fun closeFindOverlay() { _state.value = _state.value.copy(findOverlay = null) }
+    fun closeFindOverlay() { _state.update { st -> st.copy(findOverlay = null) } }
     fun findNavigate(delta: Int) {
         val ov = _state.value.findOverlay ?: return
         val newIdx = (ov.currentIndex + delta).coerceIn(0, ov.matchIds.lastIndex)
-        _state.value = _state.value.copy(findOverlay = ov.copy(currentIndex = newIdx))
+        _state.update { st -> st.copy(findOverlay = ov.copy(currentIndex = newIdx)) }
     }
 
     /**
@@ -1415,7 +1415,7 @@ class IrcViewModel(
         // Apply immediately; DataStore confirms shortly after.
         val st = _state.value
         val next = st.settings.update()
-        _state.value = st.copy(settings = next)
+        _state.update { st -> st.copy(settings = next) }
 
         viewModelScope.launch {
             runCatching { repo.updateSettings { it.update() } }
@@ -1488,7 +1488,7 @@ fun startAddNetwork() {
 		caps = CapPrefs(),
 		autoJoin = emptyList()
 	)
-        _state.value = _state.value.copy(screen = AppScreen.NETWORK_EDIT, editingNetwork = n, networkEditError = null)
+        _state.update { st -> st.copy(screen = AppScreen.NETWORK_EDIT, editingNetwork = n, networkEditError = null) }
     }
 
     fun startEditNetwork(id: String) {
@@ -1521,10 +1521,10 @@ fun startAddNetwork() {
         }
     }
 
-    fun cancelEditNetwork() { _state.value = _state.value.copy(screen = AppScreen.NETWORKS, editingNetwork = null, networkEditError = null) }
+    fun cancelEditNetwork() { _state.update { st -> st.copy(screen = AppScreen.NETWORKS, editingNetwork = null, networkEditError = null) } }
 
     fun dismissLocalNetworkWarning() {
-        _state.value = _state.value.copy(localNetworkWarningNetworkId = null)
+        _state.update { st -> st.copy(localNetworkWarningNetworkId = null) }
     }
 
     /** When each caller-ID notification was last shown, by network and nick, to show one a minute. */
@@ -1543,27 +1543,27 @@ fun startAddNetwork() {
      */
     internal fun askDccLanPermission(then: () -> Unit, denied: () -> Unit) {
         pendingDccLanAccept = then to denied
-        _state.value = _state.value.copy(dccLanPermissionAsk = true)
+        _state.update { st -> st.copy(dccLanPermissionAsk = true) }
     }
 
     /** The answer to [askDccLanPermission]. */
     fun onDccLanPermissionResult(granted: Boolean) {
         val pending = pendingDccLanAccept
         pendingDccLanAccept = null
-        _state.value = _state.value.copy(dccLanPermissionAsk = false)
+        _state.update { st -> st.copy(dccLanPermissionAsk = false) }
         if (granted) pending?.first?.invoke() else pending?.second?.invoke()
     }
 
     /** Called after the user has granted ACCESS_LOCAL_NETWORK - retry the connection. */
     fun retryAfterLocalNetworkPermission(netId: String) {
-        _state.value = _state.value.copy(localNetworkWarningNetworkId = null)
+        _state.update { st -> st.copy(localNetworkWarningNetworkId = null) }
         // User-initiated retry (they just acted on the permission prompt) - clear the
         // auth block so a previously-halted reconnect can run again.
         connectNetwork(netId, clearAuthBlock = true)
     }
 
     fun dismissPlaintextWarning() {
-        _state.value = _state.value.copy(plaintextWarningNetworkId = null)
+        _state.update { st -> st.copy(plaintextWarningNetworkId = null) }
     }
 
     fun allowPlaintextAndConnect(netId: String) {
@@ -1572,10 +1572,10 @@ fun startAddNetwork() {
             val n = st.networks.firstOrNull { it.id == netId } ?: return@launch
             val updated = n.copy(allowInsecurePlaintext = true)
             repo.upsertNetwork(updated)
-            _state.value = _state.value.copy(
+            _state.update { st -> st.copy(
                 networks = st.networks.map { if (it.id == netId) updated else it },
                 plaintextWarningNetworkId = null
-            )
+            ) }
             // User explicitly opted to connect insecurely; treat as manual retry and
             // clear the auth block. This path is only reachable from the Connect button,
             // so it opens the server buffer for the same reason that does.
@@ -2339,7 +2339,7 @@ fun startAddNetwork() {
             val st = _state.value
             val buf = st.buffers[bufferKey]
             if (buf != null) {
-                _state.value = st.copy(buffers = st.buffers + (bufferKey to buf.copy(lastReadTimestamp = timestamp)))
+                _state.update { st -> st.copy(buffers = st.buffers + (bufferKey to buf.copy(lastReadTimestamp = timestamp))) }
             }
             // A value the server gave us needs no echoing back: it already holds it, and the
             // spec has it ignore anything not newer than what it has.
@@ -2881,7 +2881,7 @@ fun startAddNetwork() {
     }
 
     fun rejectDcc(offer: DccOffer) {
-        _state.value = _state.value.copy(dccOffers = _state.value.dccOffers.filterNot { it == offer })
+        _state.update { st -> st.copy(dccOffers = st.dccOffers.filterNot { it == offer }) }
         val netId = offer.netId.takeIf { it.isNotBlank() } ?: _state.value.activeNetworkId ?: return
         // Discard any partial we had for this offer: the user explicitly rejected, so we
         // shouldn't keep the bytes (or the resume option) around. The store does both:
@@ -2892,7 +2892,7 @@ fun startAddNetwork() {
     }
 
     fun rejectDccChat(offer: DccChatOffer) {
-        _state.value = _state.value.copy(dccChatOffers = _state.value.dccChatOffers.filterNot { it == offer })
+        _state.update { st -> st.copy(dccChatOffers = st.dccChatOffers.filterNot { it == offer }) }
         val netId = offer.netId.takeIf { it.isNotBlank() } ?: _state.value.activeNetworkId ?: return
         append(bufKey(netId, "*server*"), from = null, text = "*** " + appContext.getString(R.string.vm_dcc_chat_rejected, offer.from), doNotify = false)
     }

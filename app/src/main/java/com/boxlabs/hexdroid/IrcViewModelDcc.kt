@@ -62,7 +62,7 @@ internal fun IrcViewModel.doAcceptDccCommon(offer: DccOffer, resumeFrom: Partial
         return
     }
 
-    _state.value = st.copy(dccOffers = st.dccOffers.filterNot { it == offer })
+    _state.update { st -> st.copy(dccOffers = st.dccOffers.filterNot { it == offer }) }
 
     val resumeOffset = resumeFrom?.receivedBytes ?: 0L
     val incoming = DccTransferState.Incoming(
@@ -71,7 +71,7 @@ internal fun IrcViewModel.doAcceptDccCommon(offer: DccOffer, resumeFrom: Partial
         resumeOffset = resumeOffset,
         savedPath = resumeFrom?.savedPath,
     )
-    _state.value = _state.value.copy(dccTransfers = _state.value.dccTransfers + incoming)
+    _state.update { st -> st.copy(dccTransfers = st.dccTransfers + incoming) }
 
     // route the transfer through the network where the offer was received.
     val netId = offer.netId.takeIf { it.isNotBlank() } ?: _state.value.activeNetworkId ?: return
@@ -84,9 +84,9 @@ internal fun IrcViewModel.doAcceptDccCommon(offer: DccOffer, resumeFrom: Partial
     // get tunnelled below.) Use the cheap flag check here; the full proxy config (with the
     // encrypted password) is loaded off the main thread inside the launch below.
     if (isProxiedNetwork(netId) && offer.isPassive) {
-        _state.value = _state.value.copy(dccTransfers = _state.value.dccTransfers.filterNot {
+        _state.update { st -> st.copy(dccTransfers = st.dccTransfers.filterNot {
             it is DccTransferState.Incoming && it.offer == offer
-        })
+        }) }
         append(bufKey(netId, "*server*"), from = null,
             text = "*** " + appContext.getString(R.string.vm_dcc_passive_proxy, offer.from),
             isHighlight = true)
@@ -97,9 +97,9 @@ internal fun IrcViewModel.doAcceptDccCommon(offer: DccOffer, resumeFrom: Partial
     // address once we're tunnelling. connecting to it would make the proxy probe its OWN
     // local network on our behalf. Refuse rather than turn the proxy into a scanner.
     if (isProxiedNetwork(netId) && !offer.isPassive && isLocalHost(offer.ip)) {
-        _state.value = _state.value.copy(dccTransfers = _state.value.dccTransfers.filterNot {
+        _state.update { st -> st.copy(dccTransfers = st.dccTransfers.filterNot {
             it is DccTransferState.Incoming && it.offer == offer
-        })
+        }) }
         append(bufKey(netId, "*server*"), from = null,
             text = "*** " + appContext.getString(R.string.vm_dcc_refuse_private, offer.from, offer.ip),
             isHighlight = true)
@@ -822,7 +822,7 @@ fun IrcViewModel.acceptDccChat(offer: DccChatOffer) {
         return
     }
 
-    _state.value = st.copy(dccChatOffers = st.dccChatOffers.filterNot { it == offer })
+    _state.update { st -> st.copy(dccChatOffers = st.dccChatOffers.filterNot { it == offer }) }
     openBuffer(key)
 
     // See acceptDcc: a private/LAN target can't be the real peer through a proxy tunnel,

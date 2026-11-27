@@ -667,7 +667,7 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
         is IrcEvent.ChannelListStart -> {
             _channelListBuffer.clear()
             _channelListLastFlushMs = 0L
-            _state.value = _state.value.copy(listInProgress = true, channelDirectory = emptyList(), listTryAgainMessage = null)
+            _state.update { st -> st.copy(listInProgress = true, channelDirectory = emptyList(), listTryAgainMessage = null) }
         }
         is IrcEvent.ChannelListItem -> {
             _channelListBuffer.add(ChannelListEntry(ev.channel, ev.users, ev.topic))

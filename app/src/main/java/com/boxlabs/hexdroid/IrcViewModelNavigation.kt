@@ -182,11 +182,11 @@ internal fun IrcViewModel.handleIrcUri(ircUri: IrcUri) {
                 caps = CapPrefs(),
                 autoJoin = newAutoJoin,
             )
-            _state.value = _state.value.copy(
+            _state.update { st -> st.copy(
                 screen = AppScreen.NETWORK_EDIT,
                 editingNetwork = n,
                 networkEditError = null,
-            )
+            ) }
         }
     }
 }
@@ -218,7 +218,7 @@ fun IrcViewModel.handleIntent(intent: Intent?) {
 
     if (action == NotificationHelper.ACTION_OPEN_TRANSFERS) {
         if (!netId.isNullOrBlank()) setActiveNetwork(netId)
-        _state.value = _state.value.copy(screen = AppScreen.TRANSFERS)
+        _state.update { st -> st.copy(screen = AppScreen.TRANSFERS) }
         return
     }
 
@@ -227,7 +227,7 @@ fun IrcViewModel.handleIntent(intent: Intent?) {
         val filename = intent.getStringExtra(NotificationHelper.EXTRA_DCC_FILENAME) ?: ""
         val notifId  = intent.getIntExtra(NotificationHelper.EXTRA_NOTIF_ID, -1)
         if (!netId.isNullOrBlank()) setActiveNetwork(netId)
-        _state.value = _state.value.copy(screen = AppScreen.TRANSFERS)
+        _state.update { st -> st.copy(screen = AppScreen.TRANSFERS) }
         // Dismiss the incoming-file notification immediately so the user
         // doesn't see a stale "incoming file" banner after accepting.
         if (notifId >= 0) NotificationManagerCompat.from(appContext).cancel(notifId)
@@ -246,20 +246,20 @@ fun IrcViewModel.handleIntent(intent: Intent?) {
     if (!netId.isNullOrBlank()) setActiveNetwork(netId)
 
     val key = if (!netId.isNullOrBlank() && !buf.isNullOrBlank()) resolveBufferKey(netId, buf) else null
-    if (key != null) openBuffer(key) else _state.value = _state.value.copy(screen = AppScreen.CHAT)
+    if (key != null) openBuffer(key) else _state.update { st -> st.copy(screen = AppScreen.CHAT) }
     if (highlightAnchor != null) {
-        _state.value = _state.value.copy(
+        _state.update { st -> st.copy(
             pendingHighlightAnchor = highlightAnchor,
             pendingHighlightSetAtMs = System.currentTimeMillis(),
             pendingHighlightBufferKey = key,
-        )
+        ) }
     } else if (highlightMsgId != null) {
         // old notifications stored a Long id, keep compat for stale notifs
-        _state.value = _state.value.copy(
+        _state.update { st -> st.copy(
             pendingHighlightAnchor = "uiid:$highlightMsgId",
             pendingHighlightSetAtMs = System.currentTimeMillis(),
             pendingHighlightBufferKey = key,
-        )
+        ) }
     }
 }
 
@@ -392,7 +392,7 @@ internal fun IrcViewModel.stampReadMarker(key: String) {
     val known = buf.lastReadTimestamp?.let { parseMarkReadMs(it) }
     if (known != null && lastMsg.timeMs <= known) return
 
-    _state.value = st.copy(buffers = st.buffers + (key to buf.copy(lastReadTimestamp = ts)))
+    _state.update { st -> st.copy(buffers = st.buffers + (key to buf.copy(lastReadTimestamp = ts))) }
     val (netId, bufferName) = splitKey(key)
     val rt = runtimes[netId] ?: return
     if (rt.client.hasCap("draft/read-marker") && !isPseudoBuffer(bufferName) && !isDccChatBufferName(bufferName)) {

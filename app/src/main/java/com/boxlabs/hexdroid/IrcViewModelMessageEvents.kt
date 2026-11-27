@@ -64,7 +64,7 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
             }
 
             val st = _state.value
-            _state.value = st.copy(dccOffers = st.dccOffers + offer0)
+            _state.update { st -> st.copy(dccOffers = st.dccOffers + offer0) }
             playAppSound(AppSound.DCC_OFFER, offer0.from)
 
             // Auto-accept: the user has explicitly trusted this nick on this network for
@@ -166,7 +166,7 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
                 it.netId == netId && it.from.equals(offer0.from, ignoreCase = true) && it.ip == offer0.ip && it.port == offer0.port
             }
             if (!exists) {
-                _state.value = st.copy(dccChatOffers = st.dccChatOffers + offer0)
+                _state.update { st -> st.copy(dccChatOffers = st.dccChatOffers + offer0) }
                 playAppSound(AppSound.DCC_OFFER, offer0.from)
                 // Create the DCC chat buffer immediately so the user can see and act on the
                 // offer without having to navigate to the Transfers screen.

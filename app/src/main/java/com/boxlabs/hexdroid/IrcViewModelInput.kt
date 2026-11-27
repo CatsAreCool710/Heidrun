@@ -656,14 +656,14 @@ private suspend fun IrcViewModel.runSingleInput(
                     append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_no_matches, query), isLocal = true, doNotify = false)
                     return
                 }
-                _state.value = _state.value.copy(
+                _state.update { st -> st.copy(
                     findOverlay = FindOverlay(
                         query = query,
                         matchIds = matches.map { it.id },
                         currentIndex = matches.lastIndex,
                         bufferKey = currentKey,
                     )
-                )
+                ) }
                 return
             }
 
@@ -687,14 +687,14 @@ private suspend fun IrcViewModel.runSingleInput(
                     append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_no_matches_buffers, query, _state.value.buffers.count { splitKey(it.key).first == netId }.toString()), isLocal = true, doNotify = false)
                     return
                 }
-                _state.value = _state.value.copy(
+                _state.update { st -> st.copy(
                     findOverlay = FindOverlay(
                         query = query,
                         matchIds = allMatches.map { it.id },
                         currentIndex = allMatches.lastIndex,
                         bufferKey = "GLOBAL:$netId",
                     )
-                )
+                ) }
                 append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_found_matches, allMatches.size.toString(), query), isLocal = true, doNotify = false)
                 return
             }

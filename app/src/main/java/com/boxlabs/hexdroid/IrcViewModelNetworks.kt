@@ -235,7 +235,7 @@ fun IrcViewModel.setNetworkAutoConnect(netId: String, enabled: Boolean) {
 
 fun IrcViewModel.saveEditingNetwork(profile: NetworkProfile, clientCertDraft: ClientCertDraft?, removeClientCert: Boolean) {
     viewModelScope.launch {
-        _state.value = _state.value.copy(networkEditError = null)
+        _state.update { st -> st.copy(networkEditError = null) }
         // SecretStore writes go through Android Keystore, which throws when the keystore has
         // been invalidated (lock-screen or fingerprint change, OEM corruption) and its one
         // internal retry also fails. Report that on the edit screen and leave the stored
@@ -273,11 +273,11 @@ fun IrcViewModel.saveEditingNetwork(profile: NetworkProfile, clientCertDraft: Cl
         } }
         if (secretsResult.isFailure) {
             val t = secretsResult.exceptionOrNull()
-            _state.value = _state.value.copy(
+            _state.update { st -> st.copy(
                 screen = AppScreen.NETWORK_EDIT,
                 editingNetwork = profile,
                 networkEditError = appContext.getString(R.string.vm_creds_save_failed, t?.message ?: t?.javaClass?.simpleName ?: appContext.getString(R.string.vm_keystore_error))
-            )
+            ) }
             return@launch
         }
 
@@ -313,11 +313,11 @@ fun IrcViewModel.saveEditingNetwork(profile: NetworkProfile, clientCertDraft: Cl
                     repo.secretStore.importClientCert(profile.id, clientCertDraft)
                 }
             } catch (t: Throwable) {
-                _state.value = _state.value.copy(
+                _state.update { st -> st.copy(
                     screen = AppScreen.NETWORK_EDIT,
                     editingNetwork = profile,
                     networkEditError = t.message ?: appContext.getString(R.string.vm_cert_import_failed)
-                )
+                ) }
                 return@launch
             }
             updated = updated.copy(
@@ -341,12 +341,12 @@ fun IrcViewModel.saveEditingNetwork(profile: NetworkProfile, clientCertDraft: Cl
         // policy as connectNetwork().
         authBlockedReconnect.remove(updated.id)
 
-        _state.value = _state.value.copy(
+        _state.update { st -> st.copy(
             screen = AppScreen.NETWORKS,
             editingNetwork = null,
             activeNetworkId = updated.id,
             networkEditError = null
-        )
+        ) }
     }
 }
 

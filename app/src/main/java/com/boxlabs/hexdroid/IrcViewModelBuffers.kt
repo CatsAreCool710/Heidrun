@@ -1042,7 +1042,7 @@ internal fun IrcViewModel.parseLogLineToUiMessage(line: String, fallbackTimeMs: 
 internal fun IrcViewModel.setTopic(key: String, topic: String?) {
     val st = _state.value
     val buf = st.buffers[key] ?: UiBuffer(key)
-    _state.value = st.copy(buffers = st.buffers + (key to buf.copy(topic = topic)))
+    _state.update { st -> st.copy(buffers = st.buffers + (key to buf.copy(topic = topic))) }
 }
 
 internal fun IrcViewModel.appendNamesList(bufferKey: String, channel: String, names: List<String>) {

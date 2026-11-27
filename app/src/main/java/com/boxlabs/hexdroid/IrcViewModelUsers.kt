@@ -18,6 +18,7 @@
 
 package com.boxlabs.hexdroid
 
+import kotlinx.coroutines.flow.update
 import com.boxlabs.hexdroid.IrcViewModel.NetRuntime
 import com.boxlabs.hexdroid.data.IgnoreRules
 import com.boxlabs.hexdroid.data.IgnoreType
@@ -178,7 +179,7 @@ internal fun IrcViewModel.isNotifyIgnoredSender(netId: String, nick: String?): B
 internal fun IrcViewModel.updateNetworkInState(updated: com.boxlabs.hexdroid.data.NetworkProfile) {
     val st = _state.value
     val next = st.networks.map { if (it.id == updated.id) updated else it }
-    _state.value = st.copy(networks = next)
+    _state.update { st -> st.copy(networks = next) }
 }
 
 /**

@@ -3423,13 +3423,15 @@ fun ChatScreen(
                             liveRegion = LiveRegionMode.Polite
                         },
                     )
-                    // Standard IconButton size: a 48dp touch target around the small arrow.
-                    IconButton(onClick = { onFindNavigate(-1) }, enabled = cur > 0,
+                    // Standard IconButton size: a 48dp touch target around the small arrow. Both
+                    // stay enabled while there are matches, doing nothing past the first or last,
+                    // so focus isn't lost from under the keyboard or screen reader.
+                    IconButton(onClick = { if (cur > 0) onFindNavigate(-1) }, enabled = matchCount > 0,
                         modifier = Modifier.focusHighlight(CircleShape)) {
                         Icon(Icons.Default.KeyboardArrowUp, stringResource(R.string.find_previous_match),
                             modifier = Modifier.size(18.dp))
                     }
-                    IconButton(onClick = { onFindNavigate(1) }, enabled = cur < matchCount - 1,
+                    IconButton(onClick = { if (cur < matchCount - 1) onFindNavigate(1) }, enabled = matchCount > 0,
                         modifier = Modifier.focusHighlight(CircleShape)) {
                         Icon(Icons.Default.KeyboardArrowDown, stringResource(R.string.find_next_match),
                             modifier = Modifier.size(18.dp))

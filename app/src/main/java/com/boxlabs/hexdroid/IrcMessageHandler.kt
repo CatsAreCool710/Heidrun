@@ -476,6 +476,8 @@ internal suspend fun IrcClient.handleMessageCommand(
                 // Check for CTCP reply (wrapped in \x01)
                 // Only process if it's from someone else, not our own echoed reply
                 if (text.startsWith("\u0001") && text.endsWith("\u0001") && !nickEquals(from, currentNick)) {
+                    // A reply replayed by a bouncer or from history is old: don't show it as new.
+                    if (playbackHistory || isHeuristicHistory(from, serverTimeMs, nowMs)) return
                     val ctcpContent = text.trim('\u0001')
                     val spaceIdx = ctcpContent.indexOf(' ')
                     val ctcpCmd = if (spaceIdx > 0) ctcpContent.substring(0, spaceIdx) else ctcpContent

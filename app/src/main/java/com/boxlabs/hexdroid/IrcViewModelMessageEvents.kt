@@ -316,6 +316,11 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
                 isHistory = ev.isHistory,
                 isChathistoryContext = ev.isChathistoryContext,
                 encryption = ev.encryption,
+                // Someone else's live line that arrived readable, in a conversation with a key,
+                // +AGE or OTR on. A line that failed to decrypt keeps its ciphertext, so isn't one.
+                unencrypted = !fromMe && !ev.isHistory && ev.encryption == null &&
+                    com.boxlabs.hexdroid.crypto.E2eScheme.detect(ev.text) == null &&
+                    isEncryptedConversation(netId, splitKey(targetKey).second),
                 fromOper = ev.fromOper,
                 fromBot = ev.fromBot,
                 relayedBy = ev.relayedBy,

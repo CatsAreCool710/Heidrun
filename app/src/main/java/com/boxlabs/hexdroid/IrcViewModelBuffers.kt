@@ -1120,6 +1120,8 @@ internal fun IrcViewModel.append(
     encryption: com.boxlabs.hexdroid.crypto.E2eScheme? = null,
     /** True for a locally-echoed +AGE message still being held pending key agreement (see UiMessage.pending). */
     pending: Boolean = false,
+    /** Sent unencrypted into a conversation that has encryption on (see UiMessage.unencrypted). */
+    unencrypted: Boolean = false,
     /** draft/oper-tag: sender is an IRC operator (see UiMessage.fromOper). */
     fromOper: Boolean = false,
     /** Bot Mode: sender is a bot (see UiMessage.fromBot). */
@@ -1172,6 +1174,7 @@ internal fun IrcViewModel.append(
                 isChathistoryContext = isChathistoryContext,
                 encryption = encryption,
                 pending = pending,
+                unencrypted = unencrypted,
                 fromOper = fromOper,
                 fromBot = fromBot,
                 relayedBy = relayedBy,
@@ -1205,6 +1208,7 @@ internal fun IrcViewModel.append(
         fromBot = fromBot,
         relayedBy = relayedBy,
         presence = presence,
+        unencrypted = unencrypted,
         isMention = effectiveHighlight && from != null,
     )
 
@@ -1359,7 +1363,7 @@ internal fun IrcViewModel.append(
         // are always read.
         val always = isConnAlert || isCommandResult || effectiveHighlight
         if (always || !speechBusy(bufferKey)) {
-            announceForScreenReader(speechFor(from, text, isAction, ts, encryption), bufferKey)
+            announceForScreenReader(speechFor(from, text, isAction, ts, encryption, unencrypted), bufferKey)
         }
     }
     // Whether a notification with a sound will be posted for this line, so nothing else sounds too.
@@ -1511,6 +1515,7 @@ internal fun IrcViewModel.speechFor(
     isAction: Boolean,
     ts: Long,
     encryption: com.boxlabs.hexdroid.crypto.E2eScheme?,
+    unencrypted: Boolean = false,
 ): String {
     val s = _state.value.settings
     // The time is read only while the chat shows it, and not in brief wording.
@@ -1522,7 +1527,8 @@ internal fun IrcViewModel.speechFor(
     } else {
         ""
     }
-    val encPrefix = encryption?.let { appContext.getString(encryptionPrefixRes(it)) + " " } ?: ""
+    val encPrefix = encryption?.let { appContext.getString(encryptionPrefixRes(it)) + " " }
+        ?: if (unencrypted) appContext.getString(R.string.chat_not_encrypted_prefix) + " " else ""
     // Brief wording leaves the user@host out of joins, parts and quits: "alice has joined #rust".
     val plain = stripIrcFormatting(text).let { t ->
         if (s.speechBrief && from == null) t.replace(BRIEF_USERHOST, "") else t
@@ -1544,7 +1550,7 @@ internal fun IrcViewModel.speechFor(
 private val BRIEF_USERHOST = Regex("\\s*\\([^()\\s]*@[^()\\s]*\\)")
 
 /** The words read for [m], as [speechFor]. */
-fun IrcViewModel.spokenMessage(m: UiMessage): String = speechFor(m.from, m.text, m.isAction, m.timeMs, m.encryption)
+fun IrcViewModel.spokenMessage(m: UiMessage): String = speechFor(m.from, m.text, m.isAction, m.timeMs, m.encryption, m.unencrypted)
 
 /** Says [text] now through the chosen speech engine, as for reviewing messages. */
 fun IrcViewModel.speakNow(text: String) = announceForScreenReader(text)

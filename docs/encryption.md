@@ -56,6 +56,10 @@ Heydrun uses [otr4j](https://github.com/jitsi/otr4j) for OTR, under the Apache L
 
 For FiSH, you and the other person type the same Passphrase. Use at least 12 characters, since short passphrases are easy to guess.
 
+## Messages that weren't encrypted
+
+In a conversation with encryption on, a message someone sent without it is marked with an open padlock and [not encrypted], which screen readers say first. It may be from someone without the key, or a client that isn't set up for it. Anyone on the network could read it, and could have written it.
+
 ## Turning encryption off
 
 In Secure Chat, choose Clear to remove the key, Turn off +AGE, or End Off-the-Record. Messages in that conversation are then sent unencrypted, unless another kind is still set up.

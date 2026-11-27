@@ -2012,6 +2012,7 @@
     <string name="chat_enc_age_prefix">[şifreli, ileri gizlilik]</string>
     <string name="chat_enc_fish_prefix">[zayıf şifreleme]</string>
     <string name="chat_enc_otr_prefix">[Off-the-Record]</string>
+    <string name="chat_not_encrypted_prefix">[şifresiz]</string>
     <string name="chat_in_reply_to_from">%1$s yanıtı: %2$s</string>
     <string name="chat_in_reply_to">Yanıtlanan: %1$s</string>
     <string name="chat_go_to_original">Orijinale git</string>

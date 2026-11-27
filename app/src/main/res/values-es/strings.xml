@@ -2012,6 +2012,7 @@
     <string name="chat_enc_age_prefix">[cifrado, secreto hacia adelante]</string>
     <string name="chat_enc_fish_prefix">[cifrado débil]</string>
     <string name="chat_enc_otr_prefix">[Off-the-Record]</string>
+    <string name="chat_not_encrypted_prefix">[sin cifrar]</string>
     <string name="chat_in_reply_to_from">En respuesta a %1$s: %2$s</string>
     <string name="chat_in_reply_to">En respuesta a: %1$s</string>
     <string name="chat_go_to_original">Ir al original</string>

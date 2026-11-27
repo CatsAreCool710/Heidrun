@@ -2012,6 +2012,7 @@
     <string name="chat_enc_age_prefix">[مشفّرة، سرية أمامية]</string>
     <string name="chat_enc_fish_prefix">[تشفير ضعيف]</string>
     <string name="chat_enc_otr_prefix">[Off-the-Record]</string>
+    <string name="chat_not_encrypted_prefix">[غير مشفّرة]</string>
     <string name="chat_in_reply_to_from">ردًا على %1$s: %2$s</string>
     <string name="chat_in_reply_to">ردًا على: %1$s</string>
     <string name="chat_go_to_original">الانتقال إلى الأصل</string>

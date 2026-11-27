@@ -2002,6 +2002,7 @@
     <string name="chat_enc_age_prefix">[encrypted, forward secret]</string>
     <string name="chat_enc_fish_prefix">[weak encryption]</string>
     <string name="chat_enc_otr_prefix">[Off-the-Record]</string>
+    <string name="chat_not_encrypted_prefix">[not encrypted]</string>
     <string name="chat_in_reply_to_from">In reply to %1$s: %2$s</string>
     <string name="chat_in_reply_to">In reply to: %1$s</string>
     <string name="chat_go_to_original">Go to original</string>

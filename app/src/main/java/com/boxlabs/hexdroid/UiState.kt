@@ -69,6 +69,8 @@ data class UiMessage(
      * never mistaken for a delivered message, the exact "looks sent but wasn't" trap this guards against.
      */
     val pending: Boolean = false,
+    /** Sent unencrypted by someone else into a conversation that has encryption on. */
+    val unencrypted: Boolean = false,
     /**
      * True when the server rejected the send after we had already echoed it locally (currently
      * only a FAIL BATCH MULTILINE_*). The UI dims the line and captions it so a message that

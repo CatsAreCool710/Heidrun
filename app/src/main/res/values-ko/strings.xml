@@ -2012,6 +2012,7 @@
     <string name="chat_enc_age_prefix">[암호화됨, 전방 보안]</string>
     <string name="chat_enc_fish_prefix">[약한 암호화]</string>
     <string name="chat_enc_otr_prefix">[Off-the-Record]</string>
+    <string name="chat_not_encrypted_prefix">[암호화 안 됨]</string>
     <string name="chat_in_reply_to_from">%1$s에게 답장: %2$s</string>
     <string name="chat_in_reply_to">답장 대상: %1$s</string>
     <string name="chat_go_to_original">원본으로 이동</string>

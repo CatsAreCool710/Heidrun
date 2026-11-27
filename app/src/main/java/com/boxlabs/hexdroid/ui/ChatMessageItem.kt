@@ -57,6 +57,7 @@ import androidx.compose.material.icons.filled.DoneAll
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.outlined.Lock
+import androidx.compose.material.icons.outlined.LockOpen
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
@@ -262,6 +263,8 @@ internal fun SingleMessageItem(
         null -> ""
         else -> stringResource(encryptionPrefixRes(encScheme))
     }
+    // An open padlock marks a line someone sent unencrypted into an encrypted conversation.
+    val plainAlt = if (m.unencrypted) stringResource(R.string.chat_not_encrypted_prefix) else ""
     val botInline: Map<String, InlineTextContent> = if (!m.fromBot) emptyMap() else mapOf(
         BOT_INLINE_ID to InlineTextContent(
             Placeholder(
@@ -339,7 +342,23 @@ internal fun SingleMessageItem(
         }
     )
 
-    val inlineBadges = encInline + operInline + botInline + statusInline
+    val plainInline: Map<String, InlineTextContent> = if (!m.unencrypted) emptyMap() else mapOf(
+        PLAIN_INLINE_ID to InlineTextContent(
+            Placeholder(
+                width = 1.3.em,
+                height = 1.0.em,
+                placeholderVerticalAlign = PlaceholderVerticalAlign.Center,
+            )
+        ) {
+            Icon(
+                imageVector = Icons.Outlined.LockOpen,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.error,
+                modifier = Modifier.fillMaxHeight().aspectRatio(1f),
+            )
+        }
+    )
+    val inlineBadges = encInline + plainInline + operInline + botInline + statusInline
 
     // Collapse multiline messages to the first COLLAPSE_LINES and offer to expand.
     val bodyLineCount = remember(m.text) { m.text.count { it == '\n' } + 1 }
@@ -589,10 +608,11 @@ internal fun SingleMessageItem(
                 val operPrefix = stringResource(R.string.chat_oper_prefix)
                 val viaText = m.relayedBy?.let { stringResource(R.string.chat_relayed_via, it) }
                 val annotated = remember(ts, fromDisplay, fromBase, bodyText, colorizeNicks,
-                    mircColorsEnabled, ansiColorsEnabled, linkStyle, encScheme, m.fromOper, m.fromBot, displayName, botPrefix, operPrefix,
+                    mircColorsEnabled, ansiColorsEnabled, linkStyle, encScheme, m.unencrypted, m.fromOper, m.fromBot, displayName, botPrefix, operPrefix,
                     timestampColor, readByPeer, readLabel, m.isMention, markers, viaText) {
                     buildAnnotatedString {
                         if (encScheme != null) { appendInlineContent(ENC_INLINE_ID, encAlt); append(" ") }
+                        else if (m.unencrypted) { appendInlineContent(PLAIN_INLINE_ID, plainAlt); append(" ") }
                         appendTimestamp(ts, timestampColor); append("* ")
                         // draft/oper-tag: an amber star marks messages from IRC operators, read as its prefix.
                         if (m.fromOper) appendInlineContent(OPER_INLINE_ID, operPrefix)
@@ -625,10 +645,11 @@ internal fun SingleMessageItem(
                 val operPrefix = stringResource(R.string.chat_oper_prefix)
                 val viaText = m.relayedBy?.let { stringResource(R.string.chat_relayed_via, it) }
                 val annotated = remember(ts, fromDisplay, fromBase, bodyText, colorizeNicks,
-                    mircColorsEnabled, ansiColorsEnabled, linkStyle, encScheme, m.fromOper, m.fromBot, displayName, botPrefix, operPrefix,
+                    mircColorsEnabled, ansiColorsEnabled, linkStyle, encScheme, m.unencrypted, m.fromOper, m.fromBot, displayName, botPrefix, operPrefix,
                     timestampColor, nickStyle, readByPeer, readLabel, m.isMention, markers, viaText) {
                     buildAnnotatedString {
                         if (encScheme != null) { appendInlineContent(ENC_INLINE_ID, encAlt); append(" ") }
+                        else if (m.unencrypted) { appendInlineContent(PLAIN_INLINE_ID, plainAlt); append(" ") }
                         appendTimestamp(ts, timestampColor); append(nickStyle.open)
                         // draft/oper-tag: an amber star marks messages from IRC operators, read as its prefix.
                         if (m.fromOper) appendInlineContent(OPER_INLINE_ID, operPrefix)
@@ -986,4 +1007,5 @@ internal const val ANN_CHAN = "CHAN"
 internal const val ANN_NICK = "NICK"
 
 private const val ENC_INLINE_ID = "encbadge"
+private const val PLAIN_INLINE_ID = "plainbadge"
 private const val OPER_INLINE_ID = "operbadge"

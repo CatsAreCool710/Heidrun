@@ -100,9 +100,11 @@ fun RegistrationDialog(
                     RegPhase.SUCCESS -> {
                         val yourAccount = stringResource(R.string.register_your_account)
                         val acctLabel = reg?.account ?: account.ifBlank { yourAccount }
+                        val successText = stringResource(R.string.register_success, acctLabel)
                         Text(
-                            stringResource(R.string.register_success, acctLabel),
+                            successText,
                             style = MaterialTheme.typography.bodyMedium,
+                            modifier = Modifier.announcedError(successText),
                         )
                         reg?.message?.let {
                             Text(it, style = MaterialTheme.typography.bodySmall,
@@ -128,9 +130,11 @@ fun RegistrationDialog(
                     }
 
                     RegPhase.VERIFY_REQUIRED -> {
+                        val verifyText = reg?.message ?: stringResource(R.string.register_verify_prompt)
                         Text(
-                            reg?.message ?: stringResource(R.string.register_verify_prompt),
+                            verifyText,
                             style = MaterialTheme.typography.bodyMedium,
+                            modifier = Modifier.announcedError(verifyText),
                         )
                         OutlinedTextField(
                             value = code,
@@ -144,10 +148,12 @@ fun RegistrationDialog(
 
                     else -> {
                         if (phase == RegPhase.FAILED) {
+                            val failedText = reg?.message ?: stringResource(R.string.register_failed)
                             Text(
-                                reg?.message ?: stringResource(R.string.register_failed),
+                                failedText,
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.error,
+                                modifier = Modifier.announcedError(failedText),
                             )
                         }
                         Text(

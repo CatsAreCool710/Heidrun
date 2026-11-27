@@ -5,7 +5,7 @@ All notable changes to Heydrun are documented here, including HexDroid's history
 Heydrun's first release under its own name: HexDroid, taken rather too far for screen reader and braille users.
 
 ### Heydrun
-- Heydrun is a fork of HexDroid by boxlabs, with its own name, icon, package (`fail.terrible.dev.heydrun`), guides, support channel (#heydrun on irc.stormux.org) and website (dev.terrible.fail/heydrun). It installs beside HexDroid and still talks to it: encrypted chats, read receipts and HexDroid backups all work.
+- Heydrun is a fork of HexDroid by boxlabs, with its own name, icon, package (`fail.terrible.dev.heydrun`), guides, support channel (#heydrun on irc.stormux.org) and website (dev.terrible.fail/heydrun). HexDroid's own extras still work between the two: encrypted chats, read receipts, and restoring HexDroid backups.
 - Releases come in two channels on GitHub: stable, and dev pre-releases built from the `dev` branch on every change. Obtainium can follow either.
 - The setup asks for notifications and unrestricted battery on a permissions step, explaining each, with phone makers' own battery limits and a link to dontkillmyapp.com, instead of at launch.
 

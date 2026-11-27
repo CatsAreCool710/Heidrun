@@ -662,6 +662,10 @@
     <string name="menu_float">플로팅 창</string>
     <string name="float_needs_permission">플로팅 창을 사용하려면 Heydrun가 다른 앱 위에 표시되도록 허용하세요</string>
     <string name="float_resize">창 크기 조절</string>
+    <string name="resize_conversation_list">대화 목록 크기 조정</string>
+    <string name="resize_user_list">사용자 목록 크기 조정</string>
+    <string name="resize_wider">넓게</string>
+    <string name="resize_narrower">좁게</string>
     <string name="float_move_up">위로 이동</string>
     <string name="float_move_down">아래로 이동</string>
     <string name="float_move_left">왼쪽으로 이동</string>

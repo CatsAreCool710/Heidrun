@@ -662,6 +662,10 @@
     <string name="menu_float">نافذة عائمة</string>
     <string name="float_needs_permission">اسمح لـ Heydrun بالظهور فوق التطبيقات الأخرى لاستخدام النافذة العائمة</string>
     <string name="float_resize">تغيير حجم النافذة</string>
+    <string name="resize_conversation_list">تغيير حجم قائمة المحادثات</string>
+    <string name="resize_user_list">تغيير حجم قائمة المستخدمين</string>
+    <string name="resize_wider">أعرض</string>
+    <string name="resize_narrower">أضيق</string>
     <string name="float_move_up">تحريك لأعلى</string>
     <string name="float_move_down">تحريك لأسفل</string>
     <string name="float_move_left">تحريك لليسار</string>

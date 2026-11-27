@@ -662,6 +662,10 @@
     <string name="menu_float">フローティングウィンドウ</string>
     <string name="float_needs_permission">フローティングウィンドウを使うには、Heydrun に他のアプリの上に重ねて表示する権限を許可してください</string>
     <string name="float_resize">ウィンドウのサイズを変更</string>
+    <string name="resize_conversation_list">会話リストのサイズを変更</string>
+    <string name="resize_user_list">ユーザーリストのサイズを変更</string>
+    <string name="resize_wider">広くする</string>
+    <string name="resize_narrower">狭くする</string>
     <string name="float_move_up">上へ移動</string>
     <string name="float_move_down">下へ移動</string>
     <string name="float_move_left">左へ移動</string>

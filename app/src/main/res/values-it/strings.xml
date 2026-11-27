@@ -662,6 +662,10 @@
     <string name="menu_float">Finestra mobile</string>
     <string name="float_needs_permission">Consenti a Heydrun di apparire sopra le altre app per usare la finestra mobile</string>
     <string name="float_resize">Ridimensiona finestra</string>
+    <string name="resize_conversation_list">Ridimensiona elenco conversazioni</string>
+    <string name="resize_user_list">Ridimensiona elenco utenti</string>
+    <string name="resize_wider">Più largo</string>
+    <string name="resize_narrower">Più stretto</string>
     <string name="float_move_up">Sposta su</string>
     <string name="float_move_down">Sposta giù</string>
     <string name="float_move_left">Sposta a sinistra</string>

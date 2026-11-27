@@ -662,6 +662,10 @@
     <string name="menu_float">Zwevend venster</string>
     <string name="float_needs_permission">Sta Heydrun toe om over andere apps heen te tonen om het zwevende venster te gebruiken</string>
     <string name="float_resize">Venstergrootte wijzigen</string>
+    <string name="resize_conversation_list">Grootte van gesprekkenlijst wijzigen</string>
+    <string name="resize_user_list">Grootte van gebruikerslijst wijzigen</string>
+    <string name="resize_wider">Breder</string>
+    <string name="resize_narrower">Smaller</string>
     <string name="float_move_up">Omhoog verplaatsen</string>
     <string name="float_move_down">Omlaag verplaatsen</string>
     <string name="float_move_left">Naar links verplaatsen</string>

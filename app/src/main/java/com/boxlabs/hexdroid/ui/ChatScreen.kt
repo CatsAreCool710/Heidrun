@@ -1765,6 +1765,16 @@ fun ChatScreen(
                                 },
                                 onEnd = { savePortraitFrac() },
                             )
+                            .resizeHandleSemantics(
+                                name = stringResource(R.string.resize_user_list),
+                                fraction = portraitNickFrac,
+                                range = minPortraitNickFrac..maxPortraitNickFrac,
+                                step = portraitStepPx / portraitScreenWpx,
+                                onSet = { f ->
+                                    portraitNickFrac = f
+                                    savePortraitFrac()
+                                },
+                            )
                             .draggable(
                                 orientation = Orientation.Horizontal,
                                 state = portraitDragSt,
@@ -1851,6 +1861,10 @@ fun ChatScreen(
 
             @Composable
             fun SplitHandle(
+                name: String,
+                fraction: Float,
+                range: ClosedFloatingPointRange<Float>,
+                onSet: (Float) -> Unit,
                 onDragDeltaPx: (Float) -> Unit,
                 onDragEnd: () -> Unit,
             ) {
@@ -1872,6 +1886,13 @@ fun ChatScreen(
                             onLeft = { onDragDeltaPx(-stepPx) },
                             onRight = { onDragDeltaPx(stepPx) },
                             onEnd = onDragEnd,
+                        )
+                        .resizeHandleSemantics(
+                            name = name,
+                            fraction = fraction,
+                            range = range,
+                            step = stepPx / screenWpx,
+                            onSet = onSet,
                         )
                         .draggable(
                             orientation = Orientation.Horizontal,
@@ -1910,6 +1931,13 @@ fun ChatScreen(
                             .fillMaxHeight())
                     }
                     SplitHandle(
+                        name = stringResource(R.string.resize_conversation_list),
+                        fraction = bufferFrac,
+                        range = minBufferFrac..maxBufferFrac,
+                        onSet = { f ->
+                            bufferFrac = f
+                            onUpdateSettings { copy(bufferPaneFracLandscape = f) }
+                        },
                         onDragDeltaPx = { dxPx ->
                             val dxFrac = dxPx / screenWpx
                             bufferFrac =
@@ -1929,6 +1957,13 @@ fun ChatScreen(
 
                 if (state.showNickList && isChannel) {
                     SplitHandle(
+                        name = stringResource(R.string.resize_user_list),
+                        fraction = nickFrac,
+                        range = minNickFrac..maxNickFrac,
+                        onSet = { f ->
+                            nickFrac = f
+                            onUpdateSettings { copy(nickPaneFracLandscape = f) }
+                        },
                         onDragDeltaPx = { dxPx ->
                             // Dragging the boundary right should shrink the nick pane.
                             val dxFrac = dxPx / screenWpx

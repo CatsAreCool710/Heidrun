@@ -662,6 +662,10 @@
     <string name="menu_float">Pływające okno</string>
     <string name="float_needs_permission">Zezwól Heydrun na wyświetlanie nad innymi aplikacjami, aby używać pływającego okna</string>
     <string name="float_resize">Zmień rozmiar okna</string>
+    <string name="resize_conversation_list">Zmień rozmiar listy rozmów</string>
+    <string name="resize_user_list">Zmień rozmiar listy użytkowników</string>
+    <string name="resize_wider">Szerzej</string>
+    <string name="resize_narrower">Węziej</string>
     <string name="float_move_up">Przesuń w górę</string>
     <string name="float_move_down">Przesuń w dół</string>
     <string name="float_move_left">Przesuń w lewo</string>

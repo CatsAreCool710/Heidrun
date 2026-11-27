@@ -662,6 +662,10 @@
     <string name="menu_float">Janela flutuante</string>
     <string name="float_needs_permission">Permita que o Heydrun seja apresentado sobre outras apps para usar a janela flutuante</string>
     <string name="float_resize">Redimensionar janela</string>
+    <string name="resize_conversation_list">Redimensionar lista de conversas</string>
+    <string name="resize_user_list">Redimensionar lista de usuários</string>
+    <string name="resize_wider">Mais largo</string>
+    <string name="resize_narrower">Mais estreito</string>
     <string name="float_move_up">Mover para cima</string>
     <string name="float_move_down">Mover para baixo</string>
     <string name="float_move_left">Mover para a esquerda</string>

@@ -662,6 +662,10 @@
     <string name="menu_float">Плаваюче вікно</string>
     <string name="float_needs_permission">Дозвольте Heydrun показуватися поверх інших застосунків, щоб використовувати плаваюче вікно</string>
     <string name="float_resize">Змінити розмір вікна</string>
+    <string name="resize_conversation_list">Змінити розмір списку розмов</string>
+    <string name="resize_user_list">Змінити розмір списку користувачів</string>
+    <string name="resize_wider">Ширше</string>
+    <string name="resize_narrower">Вужче</string>
     <string name="float_move_up">Перемістити вгору</string>
     <string name="float_move_down">Перемістити вниз</string>
     <string name="float_move_left">Перемістити вліво</string>

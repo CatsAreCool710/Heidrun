@@ -55,7 +55,16 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.progressBarRangeInfo
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.setProgress
 import androidx.compose.ui.unit.dp
+import com.boxlabs.hexdroid.R
 import kotlinx.coroutines.launch
 
 /**
@@ -239,6 +248,33 @@ fun Modifier.dpadColourWheel(
                 else -> Modifier
             }
         )
+}
+
+/**
+ * Names a pane resize handle and lets a screen reader adjust it as it would a slider (swipe up or
+ * down, or the volume keys, in TalkBack), with Wider and Narrower actions too, so the drag isn't
+ * the only way. [fraction] is the pane's share of the screen width within [range]; [onSet] gets
+ * the new share, clamped, and should keep it.
+ */
+@Composable
+fun Modifier.resizeHandleSemantics(
+    name: String,
+    fraction: Float,
+    range: ClosedFloatingPointRange<Float>,
+    step: Float,
+    onSet: (Float) -> Unit,
+): Modifier {
+    val wider = stringResource(R.string.resize_wider)
+    val narrower = stringResource(R.string.resize_narrower)
+    return semantics {
+        contentDescription = name
+        progressBarRangeInfo = ProgressBarRangeInfo(fraction.coerceIn(range), range)
+        setProgress { v -> onSet(v.coerceIn(range)); true }
+        customActions = listOf(
+            CustomAccessibilityAction(wider) { onSet((fraction + step).coerceIn(range)); true },
+            CustomAccessibilityAction(narrower) { onSet((fraction - step).coerceIn(range)); true },
+        )
+    }
 }
 
 /**

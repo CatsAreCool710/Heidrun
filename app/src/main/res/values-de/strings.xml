@@ -662,6 +662,10 @@
     <string name="menu_float">Schwebendes Fenster</string>
     <string name="float_needs_permission">Erlaube Heydrun, über anderen Apps angezeigt zu werden, um das schwebende Fenster zu nutzen</string>
     <string name="float_resize">Fenstergröße ändern</string>
+    <string name="resize_conversation_list">Größe der Unterhaltungsliste ändern</string>
+    <string name="resize_user_list">Größe der Benutzerliste ändern</string>
+    <string name="resize_wider">Breiter</string>
+    <string name="resize_narrower">Schmaler</string>
     <string name="float_move_up">Nach oben verschieben</string>
     <string name="float_move_down">Nach unten verschieben</string>
     <string name="float_move_left">Nach links verschieben</string>

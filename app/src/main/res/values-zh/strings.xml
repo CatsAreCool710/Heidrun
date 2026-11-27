@@ -662,6 +662,10 @@
     <string name="menu_float">悬浮窗</string>
     <string name="float_needs_permission">允许 Heydrun 显示在其他应用上层，以使用悬浮窗</string>
     <string name="float_resize">调整窗口大小</string>
+    <string name="resize_conversation_list">调整对话列表大小</string>
+    <string name="resize_user_list">调整用户列表大小</string>
+    <string name="resize_wider">加宽</string>
+    <string name="resize_narrower">变窄</string>
     <string name="float_move_up">上移</string>
     <string name="float_move_down">下移</string>
     <string name="float_move_left">左移</string>

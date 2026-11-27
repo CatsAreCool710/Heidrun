@@ -662,6 +662,10 @@
     <string name="menu_float">Yüzen pencere</string>
     <string name="float_needs_permission">Yüzen pencereyi kullanmak için Heydrun\'in diğer uygulamaların üzerinde görüntülenmesine izin verin</string>
     <string name="float_resize">Pencereyi yeniden boyutlandır</string>
+    <string name="resize_conversation_list">Sohbet listesini yeniden boyutlandır</string>
+    <string name="resize_user_list">Kullanıcı listesini yeniden boyutlandır</string>
+    <string name="resize_wider">Daha geniş</string>
+    <string name="resize_narrower">Daha dar</string>
     <string name="float_move_up">Yukarı taşı</string>
     <string name="float_move_down">Aşağı taşı</string>
     <string name="float_move_left">Sola taşı</string>

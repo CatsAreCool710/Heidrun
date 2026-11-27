@@ -126,7 +126,7 @@
     <string name="art_zoom_out">缩小</string>
     <string name="art_zoom_reset">重置缩放</string>
     <string name="section_accessibility">无障碍</string>
-    <string name="settings_cat_accessibility_desc">使用屏幕阅读器朗读新消息</string>
+    <string name="settings_cat_accessibility_desc">朗读、对比度、字幕、闪烁和触控</string>
     <string name="setting_read_own_messages_aloud">同时朗读你自己的消息和动作</string>
     <string name="setting_speech_engine">朗读方式</string>
     <string name="speech_engine_screen_reader">屏幕阅读器</string>
@@ -334,15 +334,15 @@
 
     <!-- Settings categories -->
     <string name="settings_cat_chat">聊天与消息</string>
-    <string name="settings_cat_appearance_desc">语言、主题、字体、文字大小</string>
-    <string name="settings_cat_chat_desc">颜色、时间戳、隐藏事件、侧边栏</string>
-    <string name="settings_cat_media_desc">图片预览及其加载时机</string>
+    <string name="settings_cat_appearance_desc">语言、主题、字体、文字大小、布局</string>
+    <string name="settings_cat_chat_desc">颜色、时间戳、事件、侧边栏、长粘贴</string>
+    <string name="settings_cat_media_desc">图片、链接和头像预览</string>
     <string name="settings_cat_aliases_desc">你自己的斜杠命令</string>
     <string name="settings_cat_highlights_desc">会提醒你的关键词</string>
-    <string name="settings_cat_irc_desc">连接行为、忽略列表、脚本</string>
+    <string name="settings_cat_irc_desc">连接、离开、退出消息、忽略列表、脚本</string>
     <string name="settings_cat_notifications_desc">提醒、声音和振动</string>
     <string name="settings_cat_logging_desc">聊天日志、文件夹和保留时长</string>
-    <string name="settings_cat_privacy_desc">输入状态指示</string>
+    <string name="settings_cat_privacy_desc">链接确认、输入状态、已读回执、CTCP 回复</string>
     <string name="settings_cat_history_desc">服务器端历史回放</string>
     <string name="settings_cat_transfers_desc">DCC 发送、接收和端口</string>
     <string name="settings_cat_backup_desc">导出或恢复你的设置</string>

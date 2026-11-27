@@ -126,7 +126,7 @@
     <string name="art_zoom_out">تصغير</string>
     <string name="art_zoom_reset">إعادة ضبط التكبير</string>
     <string name="section_accessibility">إمكانية الوصول</string>
-    <string name="settings_cat_accessibility_desc">نطق قارئ الشاشة للرسائل الجديدة</string>
+    <string name="settings_cat_accessibility_desc">النطق والتباين والتسميات التوضيحية والوميض واللمس</string>
     <string name="setting_read_own_messages_aloud">قراءة رسائلك وأفعالك أيضًا</string>
     <string name="setting_speech_engine">النطق باستخدام</string>
     <string name="speech_engine_screen_reader">قارئ الشاشة</string>
@@ -334,15 +334,15 @@
 
     <!-- Settings categories -->
     <string name="settings_cat_chat">الدردشة والرسائل</string>
-    <string name="settings_cat_appearance_desc">اللغة والسمة والخطوط وحجم النص</string>
-    <string name="settings_cat_chat_desc">الألوان والأوقات والأحداث المخفية واللوحات الجانبية</string>
-    <string name="settings_cat_media_desc">معاينات الصور ووقت تحميلها</string>
+    <string name="settings_cat_appearance_desc">اللغة والسمة والخطوط وحجم النص والتخطيط</string>
+    <string name="settings_cat_chat_desc">الألوان والطوابع الزمنية والأحداث والأشرطة الجانبية واللصق الطويل</string>
+    <string name="settings_cat_media_desc">معاينات الصور والروابط والصور الرمزية</string>
     <string name="settings_cat_aliases_desc">أوامرك الخاصة بالشرطة المائلة</string>
     <string name="settings_cat_highlights_desc">الكلمات التي تنبّهك</string>
-    <string name="settings_cat_irc_desc">سلوك الاتصال وقائمة التجاهل والبرامج النصية</string>
+    <string name="settings_cat_irc_desc">الاتصال والغياب ورسائل الخروج وقائمة التجاهل والنصوص البرمجية</string>
     <string name="settings_cat_notifications_desc">التنبيهات والصوت والاهتزاز</string>
     <string name="settings_cat_logging_desc">سجلات الدردشة والمجلد ومدة الاحتفاظ</string>
-    <string name="settings_cat_privacy_desc">مؤشرات الكتابة</string>
+    <string name="settings_cat_privacy_desc">التحقق من الروابط والكتابة وإيصالات القراءة وردود CTCP</string>
     <string name="settings_cat_history_desc">تشغيل السجل من الخادم</string>
     <string name="settings_cat_transfers_desc">إرسال واستقبال DCC والمنافذ</string>
     <string name="settings_cat_backup_desc">تصدير الإعدادات أو استعادتها</string>

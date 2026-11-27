@@ -126,7 +126,7 @@
     <string name="art_zoom_out">Уменьшить</string>
     <string name="art_zoom_reset">Сбросить масштаб</string>
     <string name="section_accessibility">Специальные возможности</string>
-    <string name="settings_cat_accessibility_desc">Озвучивание новых сообщений программой чтения с экрана</string>
+    <string name="settings_cat_accessibility_desc">Речь, контраст, субтитры, вспышки и касание</string>
     <string name="setting_read_own_messages_aloud">Также читать свои сообщения и действия</string>
     <string name="setting_speech_engine">Озвучивать через</string>
     <string name="speech_engine_screen_reader">Программа чтения с экрана</string>
@@ -334,15 +334,15 @@
 
     <!-- Settings categories -->
     <string name="settings_cat_chat">Чат и сообщения</string>
-    <string name="settings_cat_appearance_desc">Язык, тема, шрифты, размер текста</string>
-    <string name="settings_cat_chat_desc">Цвета, отметки времени, скрытые события, боковые панели</string>
-    <string name="settings_cat_media_desc">Предпросмотр изображений и когда его загружать</string>
+    <string name="settings_cat_appearance_desc">Язык, тема, шрифты, размер текста, раскладка</string>
+    <string name="settings_cat_chat_desc">Цвета, время, события, боковые панели, длинные вставки</string>
+    <string name="settings_cat_media_desc">Превью изображений, ссылок и аватаров</string>
     <string name="settings_cat_aliases_desc">Ваши собственные слэш-команды</string>
     <string name="settings_cat_highlights_desc">Слова, по которым вас уведомляют</string>
-    <string name="settings_cat_irc_desc">Поведение подключения, список игнорируемых, скрипты</string>
+    <string name="settings_cat_irc_desc">Подключение, отсутствие, сообщения выхода, игнор-лист, скрипты</string>
     <string name="settings_cat_notifications_desc">Оповещения, звук и вибрация</string>
     <string name="settings_cat_logging_desc">Журналы чата, папка и хранение</string>
-    <string name="settings_cat_privacy_desc">Индикаторы набора текста</string>
+    <string name="settings_cat_privacy_desc">Проверка ссылок, набор текста, отчёты о прочтении, ответы CTCP</string>
     <string name="settings_cat_history_desc">Воспроизведение истории с сервера</string>
     <string name="settings_cat_transfers_desc">Отправка и приём DCC, порты</string>
     <string name="settings_cat_backup_desc">Экспорт или восстановление настроек</string>

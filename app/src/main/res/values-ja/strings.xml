@@ -126,7 +126,7 @@
     <string name="art_zoom_out">縮小</string>
     <string name="art_zoom_reset">拡大をリセット</string>
     <string name="section_accessibility">ユーザー補助</string>
-    <string name="settings_cat_accessibility_desc">新しいメッセージのスクリーンリーダー読み上げ</string>
+    <string name="settings_cat_accessibility_desc">読み上げ、コントラスト、字幕、フラッシュ、タッチ</string>
     <string name="setting_read_own_messages_aloud">自分のメッセージとアクションも読み上げる</string>
     <string name="setting_speech_engine">読み上げ方法</string>
     <string name="speech_engine_screen_reader">スクリーンリーダー</string>
@@ -334,15 +334,15 @@
 
     <!-- Settings categories -->
     <string name="settings_cat_chat">チャットとメッセージ</string>
-    <string name="settings_cat_appearance_desc">言語、テーマ、フォント、文字サイズ</string>
-    <string name="settings_cat_chat_desc">色、タイムスタンプ、非表示イベント、サイドバー</string>
-    <string name="settings_cat_media_desc">画像プレビューと読み込むタイミング</string>
+    <string name="settings_cat_appearance_desc">言語、テーマ、フォント、文字サイズ、レイアウト</string>
+    <string name="settings_cat_chat_desc">色、タイムスタンプ、イベント、サイドバー、長い貼り付け</string>
+    <string name="settings_cat_media_desc">画像、リンク、アバターのプレビュー</string>
     <string name="settings_cat_aliases_desc">自分のスラッシュコマンド</string>
     <string name="settings_cat_highlights_desc">通知されるキーワード</string>
-    <string name="settings_cat_irc_desc">接続の動作、無視リスト、スクリプト</string>
+    <string name="settings_cat_irc_desc">接続、離席、終了メッセージ、無視リスト、スクリプト</string>
     <string name="settings_cat_notifications_desc">アラート、音、バイブレーション</string>
     <string name="settings_cat_logging_desc">チャットログ、フォルダ、保存期間</string>
-    <string name="settings_cat_privacy_desc">入力中インジケーター</string>
+    <string name="settings_cat_privacy_desc">リンクの確認、入力中表示、既読通知、CTCP 応答</string>
     <string name="settings_cat_history_desc">サーバー側履歴の再生</string>
     <string name="settings_cat_transfers_desc">DCCの送受信とポート</string>
     <string name="settings_cat_backup_desc">設定のエクスポートと復元</string>

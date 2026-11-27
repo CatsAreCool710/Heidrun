@@ -126,7 +126,7 @@
     <string name="art_zoom_out">Pomniejsz</string>
     <string name="art_zoom_reset">Resetuj powiększenie</string>
     <string name="section_accessibility">Ułatwienia dostępu</string>
-    <string name="settings_cat_accessibility_desc">Mowa czytnika ekranu dla nowych wiadomości</string>
+    <string name="settings_cat_accessibility_desc">Mowa, kontrast, napisy, błyski i dotyk</string>
     <string name="setting_read_own_messages_aloud">Odczytuj też własne wiadomości i akcje</string>
     <string name="setting_speech_engine">Czytaj za pomocą</string>
     <string name="speech_engine_screen_reader">Czytnik ekranu</string>
@@ -334,15 +334,15 @@
 
     <!-- Settings categories -->
     <string name="settings_cat_chat">Czat i wiadomości</string>
-    <string name="settings_cat_appearance_desc">Język, motyw, czcionki, rozmiar tekstu</string>
-    <string name="settings_cat_chat_desc">Kolory, znaczniki czasu, ukryte zdarzenia, panele boczne</string>
-    <string name="settings_cat_media_desc">Podglądy obrazów i moment ich ładowania</string>
+    <string name="settings_cat_appearance_desc">Język, motyw, czcionki, rozmiar tekstu, układ</string>
+    <string name="settings_cat_chat_desc">Kolory, znaczniki czasu, zdarzenia, panele boczne, długie wklejenia</string>
+    <string name="settings_cat_media_desc">Podglądy obrazów, linków i awatarów</string>
     <string name="settings_cat_aliases_desc">Twoje własne komendy ze slashem</string>
     <string name="settings_cat_highlights_desc">Słowa, które Cię powiadamiają</string>
-    <string name="settings_cat_irc_desc">Zachowanie połączenia, lista ignorowanych, skrypty</string>
+    <string name="settings_cat_irc_desc">Połączenie, nieobecność, wiadomości wyjścia, lista ignorowanych, skrypty</string>
     <string name="settings_cat_notifications_desc">Alerty, dźwięk i wibracje</string>
     <string name="settings_cat_logging_desc">Logi czatu, folder i przechowywanie</string>
-    <string name="settings_cat_privacy_desc">Wskaźniki pisania</string>
+    <string name="settings_cat_privacy_desc">Sprawdzanie linków, pisanie, potwierdzenia odczytu, odpowiedzi CTCP</string>
     <string name="settings_cat_history_desc">Odtwarzanie historii po stronie serwera</string>
     <string name="settings_cat_transfers_desc">Wysyłanie i odbieranie DCC oraz porty</string>
     <string name="settings_cat_backup_desc">Eksportuj lub przywróć ustawienia</string>

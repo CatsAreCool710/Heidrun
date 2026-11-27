@@ -126,7 +126,7 @@
     <string name="art_zoom_out">Verkleinern</string>
     <string name="art_zoom_reset">Zoom zurücksetzen</string>
     <string name="section_accessibility">Barrierefreiheit</string>
-    <string name="settings_cat_accessibility_desc">Screenreader-Sprachausgabe für neue Nachrichten</string>
+    <string name="settings_cat_accessibility_desc">Sprache, Kontrast, Untertitel, Blitze und Berührung</string>
     <string name="setting_read_own_messages_aloud">Auch eigene Nachrichten und Aktionen vorlesen</string>
     <string name="setting_speech_engine">Sprechen mit</string>
     <string name="speech_engine_screen_reader">Screenreader</string>
@@ -334,15 +334,15 @@
 
     <!-- Settings categories -->
     <string name="settings_cat_chat">Chat &amp; Nachrichten</string>
-    <string name="settings_cat_appearance_desc">Sprache, Design, Schriften, Textgröße</string>
-    <string name="settings_cat_chat_desc">Farben, Zeitstempel, ausgeblendete Ereignisse, Seitenleisten</string>
-    <string name="settings_cat_media_desc">Bildvorschauen und wann sie geladen werden</string>
+    <string name="settings_cat_appearance_desc">Sprache, Design, Schriften, Textgröße, Layout</string>
+    <string name="settings_cat_chat_desc">Farben, Zeitstempel, Ereignisse, Seitenleisten, lange Einfügungen</string>
+    <string name="settings_cat_media_desc">Bild-, Link- und Avatar-Vorschauen</string>
     <string name="settings_cat_aliases_desc">Deine eigenen Slash-Befehle</string>
     <string name="settings_cat_highlights_desc">Wörter, die dich benachrichtigen</string>
-    <string name="settings_cat_irc_desc">Verbindungsverhalten, Ignorierliste, Skripte</string>
+    <string name="settings_cat_irc_desc">Verbindung, Abwesenheit, Quit-Nachrichten, Ignorierliste, Skripte</string>
     <string name="settings_cat_notifications_desc">Hinweise, Ton und Vibration</string>
     <string name="settings_cat_logging_desc">Chat-Protokolle, Ordner und Aufbewahrung</string>
-    <string name="settings_cat_privacy_desc">Schreibhinweise</string>
+    <string name="settings_cat_privacy_desc">Linkabfragen, Tippen, Lesebestätigungen, CTCP-Antworten</string>
     <string name="settings_cat_history_desc">Serverseitige Verlaufswiedergabe</string>
     <string name="settings_cat_transfers_desc">DCC senden, empfangen und Ports</string>
     <string name="settings_cat_backup_desc">Einstellungen exportieren oder wiederherstellen</string>

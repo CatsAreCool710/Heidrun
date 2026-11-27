@@ -126,7 +126,7 @@
     <string name="art_zoom_out">Uitzoomen</string>
     <string name="art_zoom_reset">Zoom herstellen</string>
     <string name="section_accessibility">Toegankelijkheid</string>
-    <string name="settings_cat_accessibility_desc">Spraak van de schermlezer voor nieuwe berichten</string>
+    <string name="settings_cat_accessibility_desc">Spraak, contrast, ondertiteling, flitsen en aanraking</string>
     <string name="setting_read_own_messages_aloud">Ook je eigen berichten en acties voorlezen</string>
     <string name="setting_speech_engine">Uitspreken met</string>
     <string name="speech_engine_screen_reader">Schermlezer</string>
@@ -334,15 +334,15 @@
 
     <!-- Settings categories -->
     <string name="settings_cat_chat">Chat &amp; berichten</string>
-    <string name="settings_cat_appearance_desc">Taal, thema, lettertypen, tekstgrootte</string>
-    <string name="settings_cat_chat_desc">Kleuren, tijdstempels, verborgen gebeurtenissen, zijpanelen</string>
-    <string name="settings_cat_media_desc">Afbeeldingsvoorbeelden en wanneer ze laden</string>
+    <string name="settings_cat_appearance_desc">Taal, thema, lettertypen, tekstgrootte, indeling</string>
+    <string name="settings_cat_chat_desc">Kleuren, tijdstempels, gebeurtenissen, zijbalken, lange plaksels</string>
+    <string name="settings_cat_media_desc">Voorbeelden van afbeeldingen, links en avatars</string>
     <string name="settings_cat_aliases_desc">Je eigen slash-commando\'s</string>
     <string name="settings_cat_highlights_desc">Woorden die je attenderen</string>
-    <string name="settings_cat_irc_desc">Verbindingsgedrag, negeerlijst, scripts</string>
+    <string name="settings_cat_irc_desc">Verbinding, afwezig, quitberichten, negeerlijst, scripts</string>
     <string name="settings_cat_notifications_desc">Meldingen, geluid en trillen</string>
     <string name="settings_cat_logging_desc">Chatlogboeken, map en bewaartermijn</string>
-    <string name="settings_cat_privacy_desc">Typindicatoren</string>
+    <string name="settings_cat_privacy_desc">Linkcontrole, typen, leesbevestigingen, CTCP-antwoorden</string>
     <string name="settings_cat_history_desc">Geschiedenisweergave vanaf de server</string>
     <string name="settings_cat_transfers_desc">DCC verzenden, ontvangen en poorten</string>
     <string name="settings_cat_backup_desc">Instellingen exporteren of herstellen</string>

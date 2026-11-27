@@ -126,7 +126,7 @@
     <string name="art_zoom_out">Kicsinyítés</string>
     <string name="art_zoom_reset">Nagyítás visszaállítása</string>
     <string name="section_accessibility">Akadálymentesítés</string>
-    <string name="settings_cat_accessibility_desc">Képernyőolvasó beszéd az új üzenetekhez</string>
+    <string name="settings_cat_accessibility_desc">Beszéd, kontraszt, feliratok, villanások és érintés</string>
     <string name="setting_read_own_messages_aloud">Saját üzenetek és műveletek felolvasása is</string>
     <string name="setting_speech_engine">Felolvasás ezzel</string>
     <string name="speech_engine_screen_reader">Képernyőolvasó</string>
@@ -334,15 +334,15 @@
 
     <!-- Settings categories -->
     <string name="settings_cat_chat">Csevegés és üzenetek</string>
-    <string name="settings_cat_appearance_desc">Nyelv, téma, betűtípusok, szövegméret</string>
-    <string name="settings_cat_chat_desc">Színek, időbélyegek, rejtett események, oldalsávok</string>
-    <string name="settings_cat_media_desc">Képelőnézetek és betöltésük ideje</string>
+    <string name="settings_cat_appearance_desc">Nyelv, téma, betűtípusok, szövegméret, elrendezés</string>
+    <string name="settings_cat_chat_desc">Színek, időbélyegek, események, oldalsávok, hosszú beillesztések</string>
+    <string name="settings_cat_media_desc">Kép-, link- és profilkép-előnézetek</string>
     <string name="settings_cat_aliases_desc">Saját perjeles parancsok</string>
     <string name="settings_cat_highlights_desc">Szavak, amelyek értesítenek</string>
-    <string name="settings_cat_irc_desc">Kapcsolódási viselkedés, mellőzés lista, szkriptek</string>
+    <string name="settings_cat_irc_desc">Kapcsolat, távollét, kilépési üzenetek, tiltólista, szkriptek</string>
     <string name="settings_cat_notifications_desc">Riasztások, hang és rezgés</string>
     <string name="settings_cat_logging_desc">Csevegésnaplók, mappa és megőrzés</string>
-    <string name="settings_cat_privacy_desc">Gépelési jelzések</string>
+    <string name="settings_cat_privacy_desc">Linkellenőrzés, gépelés, olvasási visszaigazolás, CTCP-válaszok</string>
     <string name="settings_cat_history_desc">Kiszolgálóoldali előzmények lejátszása</string>
     <string name="settings_cat_transfers_desc">DCC küldés, fogadás és portok</string>
     <string name="settings_cat_backup_desc">Beállítások exportálása vagy visszaállítása</string>

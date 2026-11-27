@@ -126,7 +126,7 @@
     <string name="art_zoom_out">Zoom out</string>
     <string name="art_zoom_reset">Reset zoom</string>
     <string name="section_accessibility">Accessibility</string>
-    <string name="settings_cat_accessibility_desc">Screen reader speech for new messages</string>
+    <string name="settings_cat_accessibility_desc">Speech, contrast, captions, flashes and touch</string>
     <string name="setting_read_own_messages_aloud">Also read your own messages and actions</string>
     <string name="setting_speech_engine">Speak with</string>
     <string name="speech_engine_screen_reader">Screen reader</string>
@@ -338,15 +338,15 @@
 
     <!-- Settings categories -->
     <string name="settings_cat_chat">Chat &amp; Messages</string>
-    <string name="settings_cat_appearance_desc">Language, theme, fonts, text size</string>
-    <string name="settings_cat_chat_desc">Colours, timestamps, hidden events, sidebars</string>
-    <string name="settings_cat_media_desc">Image previews and when to load them</string>
+    <string name="settings_cat_appearance_desc">Language, theme, fonts, text size, layout</string>
+    <string name="settings_cat_chat_desc">Colours, timestamps, events, sidebars, long pastes</string>
+    <string name="settings_cat_media_desc">Image, link and avatar previews</string>
     <string name="settings_cat_aliases_desc">Your own slash commands</string>
     <string name="settings_cat_highlights_desc">Words that ping you</string>
-    <string name="settings_cat_irc_desc">Connection behaviour, ignore list, scripts</string>
+    <string name="settings_cat_irc_desc">Connection, away, quit messages, ignore list, scripts</string>
     <string name="settings_cat_notifications_desc">Alerts, sound and vibration</string>
     <string name="settings_cat_logging_desc">Chat logs, folder and retention</string>
-    <string name="settings_cat_privacy_desc">Typing indicators</string>
+    <string name="settings_cat_privacy_desc">Link checks, typing, read receipts, CTCP replies</string>
     <string name="settings_cat_history_desc">Server-side history playback</string>
     <string name="settings_cat_transfers_desc">DCC sending, receiving and ports</string>
     <string name="settings_cat_backup_desc">Export or restore your settings</string>

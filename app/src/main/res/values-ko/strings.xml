@@ -126,7 +126,7 @@
     <string name="art_zoom_out">축소</string>
     <string name="art_zoom_reset">확대 초기화</string>
     <string name="section_accessibility">접근성</string>
-    <string name="settings_cat_accessibility_desc">새 메시지를 스크린 리더로 읽기</string>
+    <string name="settings_cat_accessibility_desc">음성, 대비, 자막, 깜박임, 터치</string>
     <string name="setting_read_own_messages_aloud">내 메시지와 동작도 읽어 주기</string>
     <string name="setting_speech_engine">읽기 방식</string>
     <string name="speech_engine_screen_reader">스크린 리더</string>
@@ -334,15 +334,15 @@
 
     <!-- Settings categories -->
     <string name="settings_cat_chat">채팅 및 메시지</string>
-    <string name="settings_cat_appearance_desc">언어, 테마, 글꼴, 글자 크기</string>
-    <string name="settings_cat_chat_desc">색상, 타임스탬프, 숨긴 이벤트, 사이드바</string>
-    <string name="settings_cat_media_desc">이미지 미리보기와 불러올 시점</string>
+    <string name="settings_cat_appearance_desc">언어, 테마, 글꼴, 글자 크기, 레이아웃</string>
+    <string name="settings_cat_chat_desc">색상, 타임스탬프, 이벤트, 사이드바, 긴 붙여넣기</string>
+    <string name="settings_cat_media_desc">이미지, 링크, 아바타 미리보기</string>
     <string name="settings_cat_aliases_desc">나만의 슬래시 명령어</string>
     <string name="settings_cat_highlights_desc">나를 부르는 단어</string>
-    <string name="settings_cat_irc_desc">연결 동작, 무시 목록, 스크립트</string>
+    <string name="settings_cat_irc_desc">연결, 자리 비움, 종료 메시지, 무시 목록, 스크립트</string>
     <string name="settings_cat_notifications_desc">알림, 소리, 진동</string>
     <string name="settings_cat_logging_desc">채팅 로그, 폴더, 보관 기간</string>
-    <string name="settings_cat_privacy_desc">입력 중 표시</string>
+    <string name="settings_cat_privacy_desc">링크 확인, 입력 중 표시, 읽음 확인, CTCP 응답</string>
     <string name="settings_cat_history_desc">서버 측 기록 재생</string>
     <string name="settings_cat_transfers_desc">DCC 보내기, 받기, 포트</string>
     <string name="settings_cat_backup_desc">설정 내보내기 또는 복원</string>

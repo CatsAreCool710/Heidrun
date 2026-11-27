@@ -126,7 +126,7 @@
     <string name="art_zoom_out">Зменшити</string>
     <string name="art_zoom_reset">Скинути масштаб</string>
     <string name="section_accessibility">Спеціальні можливості</string>
-    <string name="settings_cat_accessibility_desc">Озвучення нових повідомлень програмою зчитування з екрана</string>
+    <string name="settings_cat_accessibility_desc">Мовлення, контраст, субтитри, спалахи й дотик</string>
     <string name="setting_read_own_messages_aloud">Також читати власні повідомлення та дії</string>
     <string name="setting_speech_engine">Озвучувати через</string>
     <string name="speech_engine_screen_reader">Програма зчитування з екрана</string>
@@ -334,15 +334,15 @@
 
     <!-- Settings categories -->
     <string name="settings_cat_chat">Чат і повідомлення</string>
-    <string name="settings_cat_appearance_desc">Мова, тема, шрифти, розмір тексту</string>
-    <string name="settings_cat_chat_desc">Кольори, позначки часу, приховані події, бічні панелі</string>
-    <string name="settings_cat_media_desc">Попередній перегляд зображень і коли його завантажувати</string>
+    <string name="settings_cat_appearance_desc">Мова, тема, шрифти, розмір тексту, розташування</string>
+    <string name="settings_cat_chat_desc">Кольори, час, події, бічні панелі, довгі вставлення</string>
+    <string name="settings_cat_media_desc">Попередній перегляд зображень, посилань і аватарів</string>
     <string name="settings_cat_aliases_desc">Ваші власні слеш-команди</string>
     <string name="settings_cat_highlights_desc">Слова, які вас сповіщають</string>
-    <string name="settings_cat_irc_desc">Поведінка з\'єднання, список ігнорування, скрипти</string>
+    <string name="settings_cat_irc_desc">З’єднання, відсутність, повідомлення виходу, список ігнорування, скрипти</string>
     <string name="settings_cat_notifications_desc">Сповіщення, звук і вібрація</string>
     <string name="settings_cat_logging_desc">Журнали чату, тека та зберігання</string>
-    <string name="settings_cat_privacy_desc">Індикатори набору</string>
+    <string name="settings_cat_privacy_desc">Перевірка посилань, набір тексту, звіти про прочитання, відповіді CTCP</string>
     <string name="settings_cat_history_desc">Відтворення історії з сервера</string>
     <string name="settings_cat_transfers_desc">Надсилання й отримання DCC, порти</string>
     <string name="settings_cat_backup_desc">Експорт або відновлення налаштувань</string>

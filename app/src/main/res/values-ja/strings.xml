@@ -740,6 +740,7 @@
 
     <!-- About screen -->
     <string name="about_title">このアプリについて</string>
+    <string name="about_give_rose">バラを贈る</string>
     <string name="about_made_by">作成：%1$s</string>
     <string name="about_based_on">ベース：%2$s の %1$s</string>
     <string name="about_tested_by">テスト: %1$s</string>

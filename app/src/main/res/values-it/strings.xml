@@ -740,6 +740,7 @@
 
     <!-- About screen -->
     <string name="about_title">Informazioni</string>
+    <string name="about_give_rose">Regala una rosa</string>
     <string name="about_made_by">Creata da %1$s</string>
     <string name="about_based_on">Basata su %1$s di %2$s</string>
     <string name="about_tested_by">Testato da %1$s</string>

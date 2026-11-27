@@ -740,6 +740,7 @@
 
     <!-- About screen -->
     <string name="about_title">О программе</string>
+    <string name="about_give_rose">Подарить розу</string>
     <string name="about_made_by">Автор: %1$s</string>
     <string name="about_based_on">Основано на %1$s от %2$s</string>
     <string name="about_tested_by">Тестировала %1$s</string>

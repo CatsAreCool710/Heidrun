@@ -69,8 +69,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -233,7 +235,10 @@ private fun MadeBy(ctx: Context, accent: Color, onBloom: () -> Unit = {}) {
             color = accent,
             modifier = Modifier.minimumInteractiveComponentSize().focusHighlight().clickable(role = Role.Button) { openUrl(ctx, AUTHOR_URL) }
         )
-        // For The Cait Cait, in her purple. Tapping her name five times makes a red rose bloom.
+        // For The Cait Cait, in her purple. Tapping her name five times makes a red rose bloom; a
+        // screen reader offers the rose as an action, rather than five quick double-taps on an
+        // item that says nothing of it.
+        val giveRose = stringResource(R.string.about_give_rose)
         Text(
             stringResource(R.string.about_tested_by, "The Cait Cait"),
             style = MaterialTheme.typography.labelLarge,
@@ -242,6 +247,7 @@ private fun MadeBy(ctx: Context, accent: Color, onBloom: () -> Unit = {}) {
             modifier = Modifier
                 .minimumInteractiveComponentSize()
                 .focusHighlight()
+                .semantics { customActions = listOf(CustomAccessibilityAction(giveRose) { onBloom(); true }) }
                 .clickable {
                     val now = System.currentTimeMillis()
                     taps = if (now - lastTapMs < 1_500) taps + 1 else 1

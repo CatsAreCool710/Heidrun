@@ -740,6 +740,7 @@
 
     <!-- About screen -->
     <string name="about_title">정보</string>
+    <string name="about_give_rose">장미 선물하기</string>
     <string name="about_made_by">제작: %1$s</string>
     <string name="about_based_on">기반: %2$s의 %1$s</string>
     <string name="about_tested_by">테스트: %1$s</string>

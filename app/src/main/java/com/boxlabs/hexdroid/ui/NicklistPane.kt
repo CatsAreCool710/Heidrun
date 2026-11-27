@@ -51,6 +51,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.FilterQuality
@@ -217,9 +218,10 @@ internal fun NicklistPane(
                         lineHeight = (nickFontSp * 1.15f).sp,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
-                        // Fade an away nick a touch further, on top of the row tint.
-                        modifier = Modifier.alpha(if (isAway) 0.6f else 1f)
-                            .clearAndSetSemantics { contentDescription = cleaned },
+                        // An away nick is in italics, on top of the row tint. Fading it instead
+                        // took the nick colour below the contrast text needs.
+                        fontStyle = if (isAway) FontStyle.Italic else null,
+                        modifier = Modifier.clearAndSetSemantics { contentDescription = cleaned },
                     )
 // Bot mode: a robot icon marks bot users.
                     if (isBot) {

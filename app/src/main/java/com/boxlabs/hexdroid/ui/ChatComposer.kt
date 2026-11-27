@@ -436,8 +436,7 @@ internal fun ChatComposer(
                                         Icon(
                                             imageVector = Icons.Default.Close,
                                             contentDescription = closeTabLabel,
-                                            tint = MaterialTheme.colorScheme.onSurfaceVariant
-                                                .copy(alpha = 0.6f),
+                                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                             modifier = Modifier
                                                 .semantics { hideFromAccessibility() }
                                                 .minimumInteractiveComponentSize()

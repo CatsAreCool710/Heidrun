@@ -413,9 +413,7 @@ internal fun ChatTopBar(
                             Icon(
                                 imageVector = Icons.Filled.IntegrationInstructions,
                                  contentDescription = stringResource(R.string.chat_cd_launch_scripts),
-                                 tint = MaterialTheme.colorScheme.onSurfaceVariant
-                                 .copy(alpha = 0.6f),
-
+                                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                  modifier = Modifier.size(accentGlyphSize)
                             )
                         }

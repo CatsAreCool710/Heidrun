@@ -1199,6 +1199,10 @@
     <string name="img_failed_load">Nem sikerült betölteni az előnézetet</string>
     <string name="img_loading">Előnézet betöltése</string>
     <string name="a11y_loading">Betöltés</string>
+    <string name="setting_ctcp_version_reply">VERSION-válasz</string>
+    <string name="setting_ctcp_userinfo_reply">USERINFO- és FINGER-válasz</string>
+    <string name="setting_ctcp_reply_blank">Üresen a Heydrun verziója</string>
+    <string name="setting_ctcp_reply_blank_name">Üresen a valódi neved</string>
     <string name="irc_link_query">Privát beszélgetés %1$s felhasználóval (%2$s)?</string>
     <string name="core_persistence_status">Kapcsolódva maradás kliens nélkül: kérted: %1$s, érvényben: %2$s</string>
     <string name="core_persistence_on">be</string>

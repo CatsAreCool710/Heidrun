@@ -190,6 +190,10 @@ data class IrcConfig(
     val initialAwayMessage: String? = null,
     /** Answer CTCP queries. ACTION and DCC are unaffected: neither sends a reply. */
     val ctcpRepliesEnabled: Boolean = true,
+    /** Own CTCP VERSION reply; blank for Heydrun's. */
+    val ctcpVersionReply: String = "",
+    /** Own CTCP USERINFO and FINGER reply; blank for the real name. */
+    val ctcpUserinfoReply: String = "",
     /**
      * TOFU certificate fingerprint (SHA-256, lowercase hex, colon-separated). Only used with
      * [allowInvalidCerts]: the first connect reports it via [IrcEvent.TlsFingerprintLearned]; later

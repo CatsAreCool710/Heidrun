@@ -470,6 +470,10 @@ data class UiSettings(
      * replied to, so a stranger cannot learn the client, the platform or the clock.
      */
     val ctcpRepliesEnabled: Boolean = true,
+    /** Own CTCP VERSION reply, as irssi's ctcp_version_reply; blank for Heydrun's. */
+    val ctcpVersionReply: String = "",
+    /** Own CTCP USERINFO and FINGER reply, as irssi's ctcp_userinfo_reply; blank for the real name. */
+    val ctcpUserinfoReply: String = "",
     /** Switch back to the configured nick after connecting on a fallback. */
     val nickRegainEnabled: Boolean = true,
     /**

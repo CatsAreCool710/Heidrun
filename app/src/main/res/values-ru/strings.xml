@@ -1199,6 +1199,10 @@
     <string name="img_failed_load">Не удалось загрузить превью</string>
     <string name="img_loading">Загрузка превью</string>
     <string name="a11y_loading">Загрузка</string>
+    <string name="setting_ctcp_version_reply">Ответ на VERSION</string>
+    <string name="setting_ctcp_userinfo_reply">Ответ на USERINFO и FINGER</string>
+    <string name="setting_ctcp_reply_blank">Пусто: версия Heydrun</string>
+    <string name="setting_ctcp_reply_blank_name">Пусто: ваше настоящее имя</string>
     <string name="irc_link_query">Написать в личку %1$s в сети %2$s?</string>
     <string name="core_persistence_status">Оставаться на связи без клиента: запрошено %1$s, действует %2$s</string>
     <string name="core_persistence_on">вкл.</string>

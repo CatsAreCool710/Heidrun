@@ -277,7 +277,10 @@ internal suspend fun IrcClient.handleMessageCommand(
                                 // Build the reply at call time so it always reflects the
                                 // installed app version - never stale from a saved config.
                                 ctcpLastReplyMs[senderKey] = now
-                                val reply = "VERSION Heydrun v${BuildConfig.VERSION_NAME}, based on HexDroid - https://dev.terrible.fail/heydrun"
+                                // A reply of the user's own, as irssi's ctcp_version_reply, one line and short.
+                                val own = config.ctcpVersionReply.replace(Regex("[\r\n\u0000\u0001]"), " ").trim().take(200)
+                                val reply = if (own.isNotEmpty()) "VERSION $own"
+                                    else "VERSION Heydrun v${BuildConfig.VERSION_NAME}, based on HexDroid - https://dev.terrible.fail/heydrun"
                                 sendCtcpReply(safeSender, reply)
                                 send(IrcEvent.CtcpExchange(fromNick = safeSender, request = ctcpContent, reply = reply))
                                 return
@@ -304,7 +307,9 @@ internal suspend fun IrcClient.handleMessageCommand(
                                 return
                             }
                             "FINGER", "USERINFO" -> {
-                                val safeRealname = config.realname.take(100)
+                                // The user's own reply, as irssi's ctcp_userinfo_reply, else the real name.
+                                val own = config.ctcpUserinfoReply.replace(Regex("[\r\n\u0000\u0001]"), " ").trim()
+                                val safeRealname = own.ifEmpty { config.realname }.take(100)
                                 ctcpLastReplyMs[senderKey] = now
                                 val reply = "$ctcpCmd $safeRealname"
                                 sendCtcpReply(safeSender, reply)

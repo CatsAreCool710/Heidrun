@@ -466,6 +466,8 @@ class SettingsRepository(private val ctx: Context) {
                 colorizeNicks = o.optBoolean("colorizeNicks", true),
                 showNickIcons = o.optBoolean("showNickIcons", true),
                 ctcpRepliesEnabled = o.optBoolean("ctcpRepliesEnabled", true),
+                ctcpVersionReply = o.optString("ctcpVersionReply", ""),
+                ctcpUserinfoReply = o.optString("ctcpUserinfoReply", ""),
                 nickRegainEnabled = o.optBoolean("nickRegainEnabled", true),
                 ownNickColorInt = o.opt("ownNickColorInt")?.let { (it as? Int) ?: (it as? Long)?.toInt() },
                 mircColorsEnabled = o.optBoolean("mircColorsEnabled", true),
@@ -637,6 +639,8 @@ class SettingsRepository(private val ctx: Context) {
         o.put("colorizeNicks", s.colorizeNicks)
         o.put("showNickIcons", s.showNickIcons)
         o.put("ctcpRepliesEnabled", s.ctcpRepliesEnabled)
+        o.put("ctcpVersionReply", s.ctcpVersionReply)
+        o.put("ctcpUserinfoReply", s.ctcpUserinfoReply)
         o.put("nickRegainEnabled", s.nickRegainEnabled)
         if (s.ownNickColorInt != null) o.put("ownNickColorInt", s.ownNickColorInt) else o.remove("ownNickColorInt")
         o.put("mircColorsEnabled", s.mircColorsEnabled)

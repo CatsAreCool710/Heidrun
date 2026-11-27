@@ -1199,6 +1199,10 @@
     <string name="img_failed_load">فشل تحميل المعاينة</string>
     <string name="img_loading">جارٍ تحميل المعاينة</string>
     <string name="a11y_loading">جارٍ التحميل</string>
+    <string name="setting_ctcp_version_reply">رد VERSION</string>
+    <string name="setting_ctcp_userinfo_reply">رد USERINFO وFINGER</string>
+    <string name="setting_ctcp_reply_blank">اتركه فارغًا لإصدار Heydrun</string>
+    <string name="setting_ctcp_reply_blank_name">اتركه فارغًا لاسمك الحقيقي</string>
     <string name="irc_link_query">التحدث على انفراد مع %1$s على %2$s؟</string>
     <string name="core_persistence_status">البقاء متصلاً دون عميل: طلبت %1$s، والمعمول به %2$s</string>
     <string name="core_persistence_on">مفعّل</string>

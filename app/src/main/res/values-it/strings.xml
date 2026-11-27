@@ -1199,6 +1199,10 @@
     <string name="img_failed_load">Impossibile caricare l\'anteprima</string>
     <string name="img_loading">Caricamento anteprima</string>
     <string name="a11y_loading">Caricamento</string>
+    <string name="setting_ctcp_version_reply">Risposta a VERSION</string>
+    <string name="setting_ctcp_userinfo_reply">Risposta a USERINFO e FINGER</string>
+    <string name="setting_ctcp_reply_blank">Vuoto per la versione di Heydrun</string>
+    <string name="setting_ctcp_reply_blank_name">Vuoto per il tuo nome reale</string>
     <string name="irc_link_query">Parlare in privato con %1$s su %2$s?</string>
     <string name="core_persistence_status">Restare connesso senza client: richiesto %1$s, in vigore %2$s</string>
     <string name="core_persistence_on">attivo</string>

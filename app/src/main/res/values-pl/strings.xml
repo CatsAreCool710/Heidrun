@@ -1199,6 +1199,10 @@
     <string name="img_failed_load">Nie udało się wczytać podglądu</string>
     <string name="img_loading">Wczytywanie podglądu</string>
     <string name="a11y_loading">Wczytywanie</string>
+    <string name="setting_ctcp_version_reply">Odpowiedź na VERSION</string>
+    <string name="setting_ctcp_userinfo_reply">Odpowiedź na USERINFO i FINGER</string>
+    <string name="setting_ctcp_reply_blank">Puste: wersja Heydrun</string>
+    <string name="setting_ctcp_reply_blank_name">Puste: Twoje prawdziwe imię</string>
     <string name="irc_link_query">Rozmawiać prywatnie z %1$s w %2$s?</string>
     <string name="core_persistence_status">Pozostawanie połączonym bez klienta: wybrano %1$s, obowiązuje %2$s</string>
     <string name="core_persistence_on">włączone</string>

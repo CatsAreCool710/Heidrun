@@ -1199,6 +1199,10 @@
     <string name="img_failed_load">Vorschau konnte nicht geladen werden</string>
     <string name="img_loading">Vorschau wird geladen</string>
     <string name="a11y_loading">Wird geladen</string>
+    <string name="setting_ctcp_version_reply">Antwort auf VERSION</string>
+    <string name="setting_ctcp_userinfo_reply">Antwort auf USERINFO und FINGER</string>
+    <string name="setting_ctcp_reply_blank">Leer für die Version von Heydrun</string>
+    <string name="setting_ctcp_reply_blank_name">Leer für deinen echten Namen</string>
     <string name="irc_link_query">Privat mit %1$s auf %2$s schreiben?</string>
     <string name="core_persistence_status">Ohne Client verbunden bleiben: gewünscht %1$s, gilt %2$s</string>
     <string name="core_persistence_on">an</string>

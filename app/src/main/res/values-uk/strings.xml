@@ -1199,6 +1199,10 @@
     <string name="img_failed_load">Не вдалося завантажити перегляд</string>
     <string name="img_loading">Завантаження попереднього перегляду</string>
     <string name="a11y_loading">Завантаження</string>
+    <string name="setting_ctcp_version_reply">Відповідь на VERSION</string>
+    <string name="setting_ctcp_userinfo_reply">Відповідь на USERINFO і FINGER</string>
+    <string name="setting_ctcp_reply_blank">Порожньо: версія Heydrun</string>
+    <string name="setting_ctcp_reply_blank_name">Порожньо: ваше справжнє ім’я</string>
     <string name="irc_link_query">Написати приватно %1$s у мережі %2$s?</string>
     <string name="core_persistence_status">Лишатися на зв’язку без клієнта: запитано %1$s, діє %2$s</string>
     <string name="core_persistence_on">увімк.</string>

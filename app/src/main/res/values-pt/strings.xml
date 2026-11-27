@@ -1199,6 +1199,10 @@
     <string name="img_failed_load">Não foi possível carregar a pré-visualização</string>
     <string name="img_loading">Carregando prévia</string>
     <string name="a11y_loading">Carregando</string>
+    <string name="setting_ctcp_version_reply">Resposta a VERSION</string>
+    <string name="setting_ctcp_userinfo_reply">Resposta a USERINFO e FINGER</string>
+    <string name="setting_ctcp_reply_blank">Em branco para a versão do Heydrun</string>
+    <string name="setting_ctcp_reply_blank_name">Em branco para o seu nome real</string>
     <string name="irc_link_query">Falar em privado com %1$s em %2$s?</string>
     <string name="core_persistence_status">Manter ligação sem cliente: pediu %1$s, em vigor %2$s</string>
     <string name="core_persistence_on">ligado</string>

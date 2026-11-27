@@ -824,6 +824,8 @@ internal suspend fun IrcViewModel.connectNetworkInternal(netId: String, force: B
                     historyLimit = st.settings.ircHistoryLimit,
                     initialAwayMessage = awayMessages[netId],
                     ctcpRepliesEnabled = st.settings.ctcpRepliesEnabled,
+                    ctcpVersionReply = st.settings.ctcpVersionReply,
+                    ctcpUserinfoReply = st.settings.ctcpUserinfoReply,
                     zncLastSeen = if (profile.isBouncer) zncLastSeen.forNetwork(netId) else emptyMap(),
                 ).let { c ->
                     // ECDSA login signs with this network's key in Android Keystore.

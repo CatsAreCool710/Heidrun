@@ -2557,6 +2557,28 @@ fun SettingsScreen(
                     Text(stringResource(R.string.setting_ctcp_replies_desc), style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(bottom = 8.dp))
                 }
             }
+            if (s.ctcpRepliesEnabled) {
+                item(key = "ctcp_version_reply") {
+                    OutlinedTextField(
+                        value = s.ctcpVersionReply,
+                        onValueChange = { v -> onUpdate { copy(ctcpVersionReply = v) } },
+                        label = { Text(stringResource(R.string.setting_ctcp_version_reply)) },
+                        supportingText = { Text(stringResource(R.string.setting_ctcp_reply_blank)) },
+                        modifier = Modifier.fillMaxWidth(),
+                        singleLine = true
+                    )
+                }
+                item(key = "ctcp_userinfo_reply") {
+                    OutlinedTextField(
+                        value = s.ctcpUserinfoReply,
+                        onValueChange = { v -> onUpdate { copy(ctcpUserinfoReply = v) } },
+                        label = { Text(stringResource(R.string.setting_ctcp_userinfo_reply)) },
+                        supportingText = { Text(stringResource(R.string.setting_ctcp_reply_blank_name)) },
+                        modifier = Modifier.fillMaxWidth(),
+                        singleLine = true
+                    )
+                }
+            }
 
             }
 

@@ -22,7 +22,7 @@ Heydrun connects only to the IRC servers you set up, or through the proxy you ch
 - Your IP address, unless you connect through a proxy, Tor or a bouncer.
 - Your account name and password, if you log in. They're sent only to the server, over TLS when TLS is on.
 - Your quit message when you leave. By default, it links to Heydrun's website. You can change it in Settings, under IRC.
-- Heydrun's name and version, to anyone who sends a CTCP VERSION request. Turn off Answer CTCP requests, in Settings under Privacy, to stop this.
+- Heydrun's name and version, or your own VERSION reply if you set one, to anyone who sends a CTCP VERSION request, and your real name, or your own USERINFO reply, to a USERINFO or FINGER request. Turn off Answer CTCP requests, in Settings under Privacy, to stop this.
 - That you're typing, if you turn on Send typing indicators. Off by default.
 - That you've read a private message, if you turn on Read receipts. Off by default.
 
@@ -35,6 +35,7 @@ Each of these happens only when you turn it on or ask for it.
 - **Link previews**, off by default: Heydrun fetches linked web pages to show their titles, so those sites see your IP address. Only https links on the public internet are fetched, and never on a network that uses a proxy.
 - **Image and video previews**, off by default: when you open a preview, Heydrun fetches the image or video from the site it's on. YouTube thumbnails come from img.youtube.com, and YouTube videos play in YouTube's own player. Twitter and X links are looked up through api.fxtwitter.com.
 - **Pastes**: when you choose Upload as a paste, the text is sent to your paste service. The default is pastebin.cloud.
+- **File uploads**: when you choose Upload file in the message field, the file goes to the file host the IRC server names, such as soju's or Ergo's, and anyone with the link can fetch it.
 - **Push notifications**, off by default: the IRC server sends your messages through the push app you installed, such as ntfy, and that app's server.
 - **Avatars**, off by default: with Show avatars on, Heydrun fetches the pictures people set for themselves from the addresses they chose, so those sites see your IP address. Never on a network that uses a proxy.
 - **Scripts** you load can make web requests. Of the scripts that come with Heydrun, imgpaste uploads the images you choose to pastebin.cloud, and translate sends lines to a LibreTranslate server only once you set one; it has none by default.
@@ -45,7 +46,7 @@ Each of these happens only when you turn it on or ask for it.
 
 - **Notifications**: to tell you about mentions and private messages.
 - **Network access**: to connect to IRC servers.
-- **Local network**, on Android 17 and later: only to connect to servers on your home network, such as a bouncer.
+- **Local network**, on Android 17 and later: only to connect to a server or bouncer on your home network, and to send files and chats directly to people on the same network.
 - **Display over other apps**: only if you use the floating chat window.
 - **Run in the background**: to stay connected when Heydrun isn't on screen, if you turn on Keep the connection alive. Android shows a notification while it runs.
 - **Run at startup**: only if you turn on Reconnect after device restart.

@@ -244,40 +244,44 @@
     <string name="setting_rejoin_on_kick_desc">يعيد الانضمام تلقائياً إلى قناة بعد الطرد. الطرد الثاني من نفس القناة خلال 60 ثانية لا يُتبع بإعادة انضمام، لتجنب الحلقات مع أوضاع +i/+k/+b.</string>
     <string name="setting_nick_regain">استعادة النيك الأساسي</string>
     <string name="setting_nick_regain_desc">عند الاتصال بنيك بديل لأن نيكك مستخدم، يواصل المحاولة للعودة إليه لبضع دقائق.</string>
-    <string name="setting_enable_notifications">تفعيل الإشعارات</string>
-    <string name="setting_notify_highlights">إشعارات التمييز</string>
-    <string name="setting_notify_pm">إشعارات الرسائل الخاصة</string>
+    <string name="setting_enable_notifications">إظهار الإشعارات</string>
+    <string name="notif_group_alerts">التنبيهات</string>
+    <string name="notif_group_sound">الصوت</string>
+    <string name="notif_group_vibration">الاهتزاز</string>
+    <string name="notif_group_in_app">أثناء فتح Heydrun</string>
+    <string name="setting_notify_highlights">الإشارات وكلمات التمييز</string>
+    <string name="setting_notify_pm">الرسائل الخاصة</string>
     <string name="setting_connection_status">إظهار إشعار حالة الاتصال</string>
-    <string name="setting_sound_highlight">صوت عند التمييز</string>
-    <string name="setting_vibrate_highlight">اهتزاز عند التمييز</string>
+    <string name="setting_sound_highlight">صوت للإشارات وكلمات التمييز</string>
+    <string name="setting_vibrate_highlight">الاهتزاز للإشارات والرسائل الخاصة</string>
     <string name="notif_play_mention">تشغيل صوت الإشارة</string>
     <string name="notif_play_pm">تشغيل صوت الرسالة الخاصة</string>
     <string name="notif_play_word">تشغيل صوت كلمة التمييز</string>
     <string name="notif_play_mention_cd">تشغيل صوت إشعار الإشارة</string>
     <string name="notif_play_pm_cd">تشغيل صوت إشعار الرسالة الخاصة</string>
     <string name="notif_play_word_cd">تشغيل صوت إشعار كلمة التمييز</string>
-    <string name="notif_preview_quiet">يعمل هذا بمستوى صوت الإشعارات، الذي يبقى صامتًا في الوضع الصامت أو «عدم الإزعاج». لسماعه رغم ذلك، شغّل أصوات Heydrun على مستوى صوت إمكانية الوصول أو المنبّه.</string>
+    <string name="notif_preview_quiet">لن تسمع هذا: الوضع الصامت أو عدم الإزعاج يُسكت مستوى صوت الإشعارات. لتسمع Heydrun رغم ذلك، اختر مستوى صوت إمكانية الوصول أو المنبّه.</string>
     <string name="vibrate_preview_mention">معاينة الإشارة</string>
     <string name="vibrate_preview_pm">معاينة الرسالة الخاصة</string>
     <string name="vibrate_preview_mention_cd">معاينة اهتزاز الإشارة</string>
     <string name="vibrate_preview_pm_cd">معاينة اهتزاز الرسالة الخاصة</string>
-    <string name="setting_mention_in_view">صوت للإشارات في المحادثة المفتوحة</string>
-    <string name="setting_mention_in_view_desc">لا يظهر إشعار للإشارة أو الرسالة الخاصة في المحادثة التي تنظر إليها. يشغّل هذا صوتها بدلًا من ذلك، ويهتز مع «الاهتزاز عند الإشارة»، حتى مع إيقاف أصوات التطبيق.</string>
-    <string name="setting_notify_while_open">الإشعار أثناء فتح Heydrun</string>
-    <string name="setting_notify_while_open_desc">تُظهر الإشارات والرسائل الخاصة في المحادثات الأخرى إشعارًا أثناء فتح Heydrun أيضًا، ويُشغَّل صوتها بمستوى الصوت المختار لأصوات Heydrun. عند الإيقاف، تشغّل صوتها فقط حتى تغادر التطبيق.</string>
+    <string name="setting_mention_in_view">صوت في المحادثة المفتوحة</string>
+    <string name="setting_mention_in_view_desc">لا تصلك إشعارات للإشارات والرسائل الخاصة في المحادثة المعروضة. شغّل صوتها رغم ذلك، واهتز إن كان الاهتزاز مفعّلًا، حتى مع إيقاف الأصوات داخل التطبيق.</string>
+    <string name="setting_notify_while_open">أثناء استخدام Heydrun</string>
+    <string name="setting_notify_while_open_desc">تُشعرك الإشارات والرسائل الخاصة في المحادثات الأخرى أثناء فتح Heydrun أيضًا، بصوتها على مستوى صوت Heydrun. عند الإيقاف: تسمع صوتها فقط حتى تغادر التطبيق.</string>
     <string name="setting_bg_sound">أصوات الإشعارات في الخلفية</string>
-    <string name="setting_bg_sound_same">استخدام مستوى صوت Heydrun أعلاه</string>
-    <string name="setting_bg_sound_android">اتباع إعدادات Android</string>
-    <string name="setting_bg_sound_desc">للإشارات وكلمات التمييز والرسائل الخاصة عندما يكون Heydrun في الخلفية. «اتباع إعدادات Android» يعمل كبقية التطبيقات: يقرر رنين الهاتف و«عدم الإزعاج»، ويُضبط صوت كل نوع في «فئات الإشعارات». «استخدام مستوى صوت Heydrun أعلاه» يشغّلها بمستوى الصوت المختار أعلاه، فتعمل مع مستوى صوت إمكانية الوصول أو المنبّه حتى في الوضع الصامت.</string>
-    <string name="setting_app_sounds">تشغيل الأصوات داخل التطبيق</string>
-    <string name="setting_app_sounds_desc">أصوات قصيرة لما لا تُنبّه عنه الإشعارات أثناء فتح Heydrun: الرسائل في المحادثة الظاهرة، ورسائلك، والاتصال وقطعه.</string>
+    <string name="setting_bg_sound_same">بمستوى صوت Heydrun</string>
+    <string name="setting_bg_sound_android">مثل التطبيقات الأخرى</string>
+    <string name="setting_bg_sound_desc">للإشارات وكلمات التمييز والرسائل الخاصة عندما لا يكون Heydrun على الشاشة. مثل التطبيقات الأخرى: يقرر ذلك وضع الرنين وعدم الإزعاج، ويُضبط كل صوت في فئات الإشعارات. بمستوى صوت Heydrun: تُشغَّل بمستوى الصوت المختار أعلاه، فتسمعها مع مستوى صوت إمكانية الوصول أو المنبّه حتى في الوضع الصامت.</string>
+    <string name="setting_app_sounds">الأصوات داخل التطبيق</string>
+    <string name="setting_app_sounds_desc">أصوات قصيرة أثناء فتح Heydrun لما لا تغطيه الإشعارات: الرسائل في المحادثة المعروضة، ورسائلك، والاتصال وقطعه.</string>
     <string name="setting_app_haptics">الاهتزاز داخل التطبيق</string>
-    <string name="setting_app_haptics_desc">اهتزاز مختلف لكل نوع من الأحداث، للأحداث نفسها التي لها أصوات، مع الأصوات أو بدونها. شغّل كل نوع أو أوقفه أدناه.</string>
+    <string name="setting_app_haptics_desc">اهتزاز مختلف لكل نوع من الأحداث، مع صوته أو من دونه. شغّل كل نوع أو أوقفه أدناه.</string>
     <string name="setting_haptic_type">نوع الاهتزاز</string>
     <string name="haptic_type_effects">تأثيرات لمسية</string>
     <string name="haptic_type_pulses">نبضات</string>
     <string name="haptic_type_on_off">تشغيل وإيقاف</string>
-    <string name="setting_haptic_silent">الاهتزاز عندما يكون الهاتف صامتًا</string>
+    <string name="setting_haptic_silent">الاهتزاز حتى في الوضع الصامت</string>
     <string name="setting_sound_messages">الرسائل الجديدة</string>
     <string name="setting_sound_mentions">الإشارات</string>
     <string name="setting_sound_highlight_words">كلمات التمييز</string>
@@ -293,8 +297,8 @@
     <string name="setting_sound_parts">المغادرات والطرد</string>
     <string name="setting_sound_quits">الخروج من الشبكة</string>
     <string name="setting_sound_sent">الرسائل التي ترسلها</string>
-    <string name="setting_sound_volume">مستوى الصوت</string>
-    <string name="setting_sound_stream">تشغيل أصوات Heydrun على</string>
+    <string name="setting_sound_volume">شدة الأصوات</string>
+    <string name="setting_sound_stream">مستوى الصوت المستخدم</string>
     <string name="sound_stream_notification">مستوى صوت الإشعارات</string>
     <string name="sound_stream_media">مستوى صوت الوسائط</string>
     <string name="sound_stream_accessibility">مستوى صوت إمكانية الوصول</string>
@@ -304,7 +308,7 @@
     <string name="sound_stream_accessibility_desc">مستوى صوت قارئ الشاشة، فيضبطهما زر واحد. يعمل حتى في الوضع الصامت أو الاهتزاز وفي «عدم الإزعاج».</string>
     <string name="sound_stream_alarm_desc">يعمل حتى في الوضع الصامت، وعادةً في «عدم الإزعاج». قد يكون مرتفعًا.</string>
     <string name="setting_notif_categories">فئات الإشعارات</string>
-    <string name="setting_notif_categories_desc">اضبط صوت كل نوع من الإشعارات واهتزازه وأهميته، أو أوقف بعضها، من إعدادات Android.</string>
+    <string name="setting_notif_categories_desc">يفتح إعدادات Android، حيث لكل نوع من الإشعارات صوته واهتزازه وأهميته، ويمكن إيقافه.</string>
     <string name="sound_play">تشغيل</string>
     <string name="sound_play_cd">تشغيل صوت %1$s</string>
     <string name="sound_change">تغيير</string>
@@ -378,7 +382,7 @@
     <string name="style_bold_italic">غامق + مائل</string>
 
     <!-- Vibration -->
-    <string name="vibration_intensity">شدة الاهتزاز</string>
+    <string name="vibration_intensity">قوة الاهتزاز</string>
     <string name="vibration_low">منخفض</string>
     <string name="vibration_medium">متوسط</string>
     <string name="vibration_high">مرتفع</string>
@@ -548,11 +552,11 @@
     <string name="nick_hint_tap_to_mention">اضغط للإشارة</string>
 
     <!-- Notification channel names (displayed in Android Settings) -->
-    <string name="notif_channel_connection">اتصال IRC</string>
-    <string name="notif_channel_highlight_silent">إشارات IRC (صامت)</string>
-    <string name="notif_channel_highlight_sound">إشارات IRC</string>
-    <string name="notif_channel_pm">الرسائل الخاصة IRC</string>
-    <string name="notif_channel_highlight_word">كلمات التمييز في IRC</string>
+    <string name="notif_channel_connection">الاتصال</string>
+    <string name="notif_channel_highlight_silent">الإشارات (صامتة)</string>
+    <string name="notif_channel_highlight_sound">الإشارات</string>
+    <string name="notif_channel_pm">الرسائل الخاصة</string>
+    <string name="notif_channel_highlight_word">كلمات التمييز</string>
     <string name="notif_channel_group_alerts">الأحداث</string>
     <string name="notif_channel_connection_lost">انقطع الاتصال</string>
     <string name="notif_channel_connection_back">أُعيد الاتصال</string>
@@ -573,13 +577,13 @@
     <string name="alert_on_network">على %1$s</string>
     <string name="alert_notify_offline_title">أصبح %1$s غير متصل</string>
     <string name="alert_transfer_failed_title">فشل النقل: %1$s</string>
-    <string name="notif_channel_dcc">طلبات DCC</string>
+    <string name="notif_channel_dcc">عروض الملفات والدردشة</string>
 
     <!-- DCC notification strings -->
     <string name="notif_dcc_incoming_chat_title">محادثة DCC واردة من %1$s</string>
-    <string name="notif_dcc_incoming_chat_text">اضغط للفتح أو استخدم النقلات للقبول أو الرفض</string>
+    <string name="notif_dcc_incoming_chat_text">افتح النقلات للقبول أو الرفض.</string>
     <string name="notif_dcc_incoming_file_title">ملف وارد من %1$s</string>
-    <string name="notif_dcc_file_done_title">اكتمل DCC</string>
+    <string name="notif_dcc_file_done_title">تم استلام الملف</string>
     <string name="notif_dcc_file_done_text">تم حفظ %1$s في %2$s</string>
     <string name="notif_open_transfers">فتح النقلات</string>
 
@@ -2355,14 +2359,14 @@
     <string name="notif_quit">قطع الاتصال</string>
     <string name="notif_reply_not_sent_title">لم يُرسل الرد: غير متصل</string>
     <string name="notif_reply_not_sent_text">افتح Heydrun وأعد الاتصال لإرسال ردك إلى %1$s</string>
-    <string name="notif_channel_connection_desc">حالة الاتصال أثناء اتصال Heydrun</string>
-    <string name="notif_channel_errors">أخطاء IRC</string>
-    <string name="notif_channel_errors_desc">أخطاء الخادم والاتصال (فقط عند تفعيلها لكل شبكة)</string>
-    <string name="notif_channel_group_networks">شبكات IRC</string>
-    <string name="notif_channel_net_highlight_silent">%1$s: إشارات (صامت)</string>
-    <string name="notif_channel_net_highlight_sound">%1$s: إشارات</string>
+    <string name="notif_channel_connection_desc">تظهر أثناء اتصال Heydrun، ما يبقيه يعمل في الخلفية.</string>
+    <string name="notif_channel_errors">الأخطاء</string>
+    <string name="notif_channel_errors_desc">أخطاء الخادم والاتصال، للشبكات التي فعّلتها فيها.</string>
+    <string name="notif_channel_group_networks">الشبكات</string>
+    <string name="notif_channel_net_highlight_silent">%1$s: الإشارات (صامتة)</string>
+    <string name="notif_channel_net_highlight_sound">%1$s: الإشارات</string>
     <string name="notif_channel_net_pm">%1$s: الرسائل الخاصة</string>
-    <string name="notif_channel_net_highlight_word">كلمات التمييز في %1$s</string>
+    <string name="notif_channel_net_highlight_word">%1$s: كلمات التمييز</string>
     <string name="setting_hide_hostnames">إخفاء أسماء المضيفين في رسائل الدخول والخروج</string>
     <string name="vm_ev_has_joined_nohost">انضم %1$s إلى %2$s</string>
     <string name="vm_ev_has_left_nohost">غادر %1$s القناة %2$s</string>
@@ -2524,8 +2528,8 @@
     <string name="setting_paste_service_https">يجب أن يكون عنوان https://</string>
     <string name="setting_link_previews">معاينة الروابط</string>
     <string name="setting_link_previews_desc">يعرض عنوان صفحة الويب المرتبطة أسفل الرسالة. يجلب Heydrun الصفحة بنفسه، لذا يرى الموقع عنوان IP الخاص بك. روابط https على الإنترنت العام فقط، وأبدًا على شبكة تستخدم وكيلًا.</string>
-    <string name="setting_notify_list_alerts">تنبيهات قائمة التنبيه</string>
-    <string name="setting_notify_list_alerts_desc">عرض إشعار عندما يتصل شخص من قائمة التنبيه لشبكة ما.</string>
+    <string name="setting_notify_list_alerts">قائمة التنبيه</string>
+    <string name="setting_notify_list_alerts_desc">إشعار عندما يتصل شخص في قائمة التنبيه لإحدى الشبكات أو يغادر.</string>
     <string name="setting_auto_away">الغياب التلقائي</string>
     <string name="setting_auto_away_desc">يضعك في حالة غياب عندما يبقى Heydrun في الخلفية لفترة، ويعيدك عند عودتك. لا يغيّر حالة الغياب التي تضبطها بنفسك.</string>
     <string name="setting_auto_away_minutes">الدقائق في الخلفية</string>

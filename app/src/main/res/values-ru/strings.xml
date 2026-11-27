@@ -244,40 +244,44 @@
     <string name="setting_rejoin_on_kick_desc">Автоматически возвращаться в канал после кика. Повторный кик с того же канала в течение 60 секунд не вызывает повторного входа, чтобы избежать циклов с режимами +i/+k/+b.</string>
     <string name="setting_nick_regain">Возвращать основной ник</string>
     <string name="setting_nick_regain_desc">Если вы подключились под запасным ником, потому что ваш занят, несколько минут продолжать попытки вернуть его.</string>
-    <string name="setting_enable_notifications">Включить уведомления</string>
-    <string name="setting_notify_highlights">Уведомления о выделениях</string>
-    <string name="setting_notify_pm">Уведомления о личных сообщениях</string>
+    <string name="setting_enable_notifications">Показывать уведомления</string>
+    <string name="notif_group_alerts">Оповещения</string>
+    <string name="notif_group_sound">Звук</string>
+    <string name="notif_group_vibration">Вибрация</string>
+    <string name="notif_group_in_app">Пока Heydrun открыт</string>
+    <string name="setting_notify_highlights">Упоминания и слова подсветки</string>
+    <string name="setting_notify_pm">Личные сообщения</string>
     <string name="setting_connection_status">Показать уведомление о состоянии подключения</string>
-    <string name="setting_sound_highlight">Звук при выделении</string>
-    <string name="setting_vibrate_highlight">Вибрация при выделении</string>
+    <string name="setting_sound_highlight">Звук упоминаний и слов подсветки</string>
+    <string name="setting_vibrate_highlight">Вибрация для упоминаний и личных сообщений</string>
     <string name="notif_play_mention">Звук упоминания</string>
     <string name="notif_play_pm">Звук личного сообщения</string>
     <string name="notif_play_word">Воспроизвести звук слова подсветки</string>
     <string name="notif_play_mention_cd">Воспроизвести звук уведомления об упоминании</string>
     <string name="notif_play_pm_cd">Воспроизвести звук уведомления о личном сообщении</string>
     <string name="notif_play_word_cd">Воспроизвести звук уведомления о слове подсветки</string>
-    <string name="notif_preview_quiet">Это звучит с громкостью уведомлений, которая молчит в беззвучном режиме и в «Не беспокоить». Чтобы всё равно слышать, воспроизводите звуки Heydrun с громкостью спецвозможностей или будильника.</string>
+    <string name="notif_preview_quiet">Вы этого не услышите: беззвучный режим или «Не беспокоить» глушит громкость уведомлений. Чтобы всё же слышать Heydrun, выберите громкость спецвозможностей или будильника.</string>
     <string name="vibrate_preview_mention">Просмотр: упоминание</string>
     <string name="vibrate_preview_pm">Просмотр: личное сообщение</string>
     <string name="vibrate_preview_mention_cd">Просмотр вибрации упоминания</string>
     <string name="vibrate_preview_pm_cd">Просмотр вибрации личного сообщения</string>
-    <string name="setting_mention_in_view">Звук упоминаний в открытом разговоре</string>
-    <string name="setting_mention_in_view_desc">Упоминание или личное сообщение в открытом разговоре не показывает уведомление. Вместо этого играет его звук, с вибрацией при включённой «Вибрации при упоминании», даже если звуки приложения выключены.</string>
-    <string name="setting_notify_while_open">Уведомлять, пока Heydrun открыт</string>
-    <string name="setting_notify_while_open_desc">Упоминания и личные сообщения из других разговоров показывают уведомление и при открытом Heydrun, а их звук играет с громкостью, выбранной для звуков Heydrun. Если выключено, они только звучат, пока вы не выйдете из приложения.</string>
+    <string name="setting_mention_in_view">Звук в открытом разговоре</string>
+    <string name="setting_mention_in_view_desc">Упоминания и личные сообщения в разговоре на экране не дают уведомлений. Всё равно проигрывать их звук и вибрировать, если это включено, даже при выключенных звуках в приложении.</string>
+    <string name="setting_notify_while_open">Во время работы с Heydrun</string>
+    <string name="setting_notify_while_open_desc">Упоминания и личные сообщения в других разговорах приходят уведомлениями и при открытом Heydrun, со звуком на громкости Heydrun. Выкл.: пока вы не выйдете из приложения, слышен только их звук.</string>
     <string name="setting_bg_sound">Звуки уведомлений в фоне</string>
-    <string name="setting_bg_sound_same">Громкость Heydrun выше</string>
-    <string name="setting_bg_sound_android">Как в настройках Android</string>
-    <string name="setting_bg_sound_desc">Для упоминаний, слов подсветки и личных сообщений, пока Heydrun в фоне. «Как в настройках Android» работает как в других приложениях: решают режим звонка и «Не беспокоить», а звук каждого вида задаётся в «Категориях уведомлений». «Громкость Heydrun выше» воспроизводит их с громкостью, выбранной выше, поэтому с громкостью спецвозможностей или будильника они звучат и в беззвучном режиме.</string>
+    <string name="setting_bg_sound_same">На громкости Heydrun</string>
+    <string name="setting_bg_sound_android">Как другие приложения</string>
+    <string name="setting_bg_sound_desc">Для упоминаний, слов подсветки и личных сообщений, пока Heydrun не на экране. Как другие приложения: решают режим звонка и «Не беспокоить», а каждый звук задаётся в категориях уведомлений. На громкости Heydrun: звучат на громкости, выбранной выше, поэтому с громкостью спецвозможностей или будильника слышны и в беззвучном режиме.</string>
     <string name="setting_app_sounds">Звуки в приложении</string>
-    <string name="setting_app_sounds_desc">Короткие звуки для того, о чём молчат уведомления, пока Heydrun открыт: сообщения в открытом разговоре, ваши сообщения, подключение и отключение.</string>
+    <string name="setting_app_sounds_desc">Короткие звуки при открытом Heydrun для того, о чём не сообщают уведомления: сообщения в разговоре на экране, ваши собственные сообщения, подключение и отключение.</string>
     <string name="setting_app_haptics">Вибрация в приложении</string>
-    <string name="setting_app_haptics_desc">Своя вибрация для каждого типа событий — тех же, что и у звуков, со звуком или без. Каждый тип включается ниже.</string>
+    <string name="setting_app_haptics_desc">Своя вибрация для каждого вида событий, со звуком или без него. Каждый вид включается и выключается ниже.</string>
     <string name="setting_haptic_type">Тип вибрации</string>
     <string name="haptic_type_effects">Тактильные эффекты</string>
     <string name="haptic_type_pulses">Импульсы</string>
     <string name="haptic_type_on_off">Вкл. и выкл.</string>
-    <string name="setting_haptic_silent">Вибрировать в беззвучном режиме</string>
+    <string name="setting_haptic_silent">Вибрировать даже в беззвучном режиме</string>
     <string name="setting_sound_messages">Новые сообщения</string>
     <string name="setting_sound_mentions">Упоминания</string>
     <string name="setting_sound_highlight_words">Слова подсветки</string>
@@ -293,8 +297,8 @@
     <string name="setting_sound_parts">Выходы и кики</string>
     <string name="setting_sound_quits">Выходы из сети</string>
     <string name="setting_sound_sent">Отправленные сообщения</string>
-    <string name="setting_sound_volume">Громкость звуков</string>
-    <string name="setting_sound_stream">Воспроизводить звуки Heydrun с громкостью</string>
+    <string name="setting_sound_volume">Уровень звуков</string>
+    <string name="setting_sound_stream">Громкость звуков</string>
     <string name="sound_stream_notification">Громкость уведомлений</string>
     <string name="sound_stream_media">Громкость медиа</string>
     <string name="sound_stream_accessibility">Громкость спецвозможностей</string>
@@ -304,7 +308,7 @@
     <string name="sound_stream_accessibility_desc">Громкость программы чтения с экрана, так что один регулятор меняет обе. Звучит даже в беззвучном режиме, на вибрации и в «Не беспокоить».</string>
     <string name="sound_stream_alarm_desc">Звучит даже в беззвучном режиме и обычно в «Не беспокоить». Может быть громко.</string>
     <string name="setting_notif_categories">Категории уведомлений</string>
-    <string name="setting_notif_categories_desc">Задайте звук, вибрацию и важность каждого типа уведомлений или отключите некоторые в настройках Android.</string>
+    <string name="setting_notif_categories_desc">Открывает настройки Android, где у каждого вида уведомлений свой звук, вибрация и важность и где их можно отключить.</string>
     <string name="sound_play">Прослушать</string>
     <string name="sound_play_cd">Прослушать звук «%1$s»</string>
     <string name="sound_change">Изменить</string>
@@ -378,7 +382,7 @@
     <string name="style_bold_italic">Жирный + Курсив</string>
 
     <!-- Vibration -->
-    <string name="vibration_intensity">Интенсивность вибрации</string>
+    <string name="vibration_intensity">Сила вибрации</string>
     <string name="vibration_low">Слабая</string>
     <string name="vibration_medium">Средняя</string>
     <string name="vibration_high">Сильная</string>
@@ -548,11 +552,11 @@
     <string name="nick_hint_tap_to_mention">Нажмите для упоминания</string>
 
     <!-- Notification channel names (displayed in Android Settings) -->
-    <string name="notif_channel_connection">IRC-соединение</string>
-    <string name="notif_channel_highlight_silent">IRC-упоминания (тихий)</string>
-    <string name="notif_channel_highlight_sound">IRC-упоминания</string>
-    <string name="notif_channel_pm">Личные сообщения IRC</string>
-    <string name="notif_channel_highlight_word">Слова подсветки IRC</string>
+    <string name="notif_channel_connection">Соединение</string>
+    <string name="notif_channel_highlight_silent">Упоминания (без звука)</string>
+    <string name="notif_channel_highlight_sound">Упоминания</string>
+    <string name="notif_channel_pm">Личные сообщения</string>
+    <string name="notif_channel_highlight_word">Слова подсветки</string>
     <string name="notif_channel_group_alerts">События</string>
     <string name="notif_channel_connection_lost">Соединение потеряно</string>
     <string name="notif_channel_connection_back">Переподключено</string>
@@ -573,13 +577,13 @@
     <string name="alert_on_network">В сети %1$s</string>
     <string name="alert_notify_offline_title">%1$s вышел из сети</string>
     <string name="alert_transfer_failed_title">Ошибка передачи: %1$s</string>
-    <string name="notif_channel_dcc">Запросы DCC</string>
+    <string name="notif_channel_dcc">Предложения файлов и чатов</string>
 
     <!-- DCC notification strings -->
     <string name="notif_dcc_incoming_chat_title">Входящий DCC-чат от %1$s</string>
-    <string name="notif_dcc_incoming_chat_text">Нажмите, чтобы открыть, или используйте «Передачи», чтобы принять/отклонить</string>
+    <string name="notif_dcc_incoming_chat_text">Откройте «Передачи», чтобы принять или отклонить.</string>
     <string name="notif_dcc_incoming_file_title">Входящий файл от %1$s</string>
-    <string name="notif_dcc_file_done_title">DCC завершено</string>
+    <string name="notif_dcc_file_done_title">Файл получен</string>
     <string name="notif_dcc_file_done_text">%1$s сохранено в %2$s</string>
     <string name="notif_open_transfers">Открыть Передачи</string>
 
@@ -2355,11 +2359,11 @@
     <string name="notif_quit">Отключиться</string>
     <string name="notif_reply_not_sent_title">Ответ не отправлен: нет подключения</string>
     <string name="notif_reply_not_sent_text">Откройте Heydrun и переподключитесь, чтобы отправить ответ %1$s</string>
-    <string name="notif_channel_connection_desc">Состояние соединения, пока Heydrun подключён</string>
-    <string name="notif_channel_errors">Ошибки IRC</string>
-    <string name="notif_channel_errors_desc">Ошибки сервера и соединения (только если включены для сети)</string>
-    <string name="notif_channel_group_networks">Сети IRC</string>
-    <string name="notif_channel_net_highlight_silent">%1$s: упоминания (тихий)</string>
+    <string name="notif_channel_connection_desc">Показывается, пока Heydrun подключён, чтобы он продолжал работать в фоне.</string>
+    <string name="notif_channel_errors">Ошибки</string>
+    <string name="notif_channel_errors_desc">Ошибки сервера и соединения, для сетей, где вы их включили.</string>
+    <string name="notif_channel_group_networks">Сети</string>
+    <string name="notif_channel_net_highlight_silent">%1$s: упоминания (без звука)</string>
     <string name="notif_channel_net_highlight_sound">%1$s: упоминания</string>
     <string name="notif_channel_net_pm">%1$s: личные сообщения</string>
     <string name="notif_channel_net_highlight_word">%1$s: слова подсветки</string>
@@ -2524,8 +2528,8 @@
     <string name="setting_paste_service_https">Нужен адрес https://</string>
     <string name="setting_link_previews">Предпросмотр ссылок</string>
     <string name="setting_link_previews_desc">Показывает заголовок страницы по ссылке под сообщением. Heydrun сам загружает страницу, поэтому сайт видит ваш IP-адрес. Только ссылки https в публичном интернете и никогда в сети через прокси.</string>
-    <string name="setting_notify_list_alerts">Оповещения списка отслеживания</string>
-    <string name="setting_notify_list_alerts_desc">Показывать уведомление, когда кто-то из списка отслеживания сети появляется в сети.</string>
+    <string name="setting_notify_list_alerts">Список отслеживания</string>
+    <string name="setting_notify_list_alerts_desc">Уведомление, когда кто-то из списка отслеживания сети появляется в сети или выходит.</string>
     <string name="setting_auto_away">Автоматический статус «отошёл»</string>
     <string name="setting_auto_away_desc">Отмечает вас отошедшим, когда Heydrun какое-то время в фоне, и снимает отметку, когда вы возвращаетесь. Статус, установленный вами вручную, не меняется.</string>
     <string name="setting_auto_away_minutes">Минут в фоне</string>

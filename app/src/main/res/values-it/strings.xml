@@ -244,40 +244,44 @@
     <string name="setting_rejoin_on_kick_desc">Rientra automaticamente in un canale dopo essere stato espulso. Un secondo kick sullo stesso canale entro 60 secondi non viene seguito da un rientro, per evitare loop contro le modalità +i/+k/+b.</string>
     <string name="setting_nick_regain">Recupera il nick principale</string>
     <string name="setting_nick_regain_desc">Se ti connetti con un nick alternativo perché il tuo è occupato, continua a provare a tornare al tuo per qualche minuto.</string>
-    <string name="setting_enable_notifications">Abilita notifiche</string>
-    <string name="setting_notify_highlights">Notifiche evidenziazioni</string>
-    <string name="setting_notify_pm">Notifiche messaggi privati</string>
+    <string name="setting_enable_notifications">Mostra notifiche</string>
+    <string name="notif_group_alerts">Avvisi</string>
+    <string name="notif_group_sound">Suono</string>
+    <string name="notif_group_vibration">Vibrazione</string>
+    <string name="notif_group_in_app">Con Heydrun aperto</string>
+    <string name="setting_notify_highlights">Menzioni e parole evidenziate</string>
+    <string name="setting_notify_pm">Messaggi privati</string>
     <string name="setting_connection_status">Mostra notifica stato connessione</string>
-    <string name="setting_sound_highlight">Suono su evidenziazione</string>
-    <string name="setting_vibrate_highlight">Vibra su evidenziazione</string>
+    <string name="setting_sound_highlight">Suono per menzioni e parole evidenziate</string>
+    <string name="setting_vibrate_highlight">Vibra per menzioni e messaggi privati</string>
     <string name="notif_play_mention">Riproduci suono menzione</string>
     <string name="notif_play_pm">Riproduci suono messaggio privato</string>
     <string name="notif_play_word">Riproduci il suono delle parole evidenziate</string>
     <string name="notif_play_mention_cd">Riproduci il suono di notifica delle menzioni</string>
     <string name="notif_play_pm_cd">Riproduci il suono di notifica dei messaggi privati</string>
     <string name="notif_play_word_cd">Riproduci il suono di notifica delle parole evidenziate</string>
-    <string name="notif_preview_quiet">Questo suona al volume notifiche, che tace in silenzioso o con Non disturbare. Per sentirlo comunque, riproduci i suoni di Heydrun al volume accessibilità o sveglia.</string>
+    <string name="notif_preview_quiet">Non lo sentirai: la modalità silenziosa o Non disturbare azzerano il volume notifiche. Per sentire Heydrun comunque, scegli il volume accessibilità o sveglia.</string>
     <string name="vibrate_preview_mention">Anteprima menzione</string>
     <string name="vibrate_preview_pm">Anteprima messaggio privato</string>
     <string name="vibrate_preview_mention_cd">Anteprima della vibrazione per una menzione</string>
     <string name="vibrate_preview_pm_cd">Anteprima della vibrazione per un messaggio privato</string>
-    <string name="setting_mention_in_view">Suono per le menzioni nella conversazione aperta</string>
-    <string name="setting_mention_in_view_desc">Una menzione o un messaggio privato nella conversazione che stai guardando non mostra notifiche. Questo ne riproduce il suono, e vibra con Vibra per le menzioni, anche con i suoni dell\'app disattivati.</string>
-    <string name="setting_notify_while_open">Notifica con Heydrun aperto</string>
-    <string name="setting_notify_while_open_desc">Menzioni e messaggi privati in altre conversazioni mostrano una notifica anche con Heydrun aperto, e il loro suono va al volume scelto per i suoni di Heydrun. Se disattivato, riproducono solo il suono finché non esci dall\'app.</string>
+    <string name="setting_mention_in_view">Suono nella conversazione aperta</string>
+    <string name="setting_mention_in_view_desc">Le menzioni e i messaggi privati nella conversazione sullo schermo non ti avvisano. Riproduci comunque il loro suono, e vibra se attivo, anche con i suoni nell\'app disattivati.</string>
+    <string name="setting_notify_while_open">Mentre usi Heydrun</string>
+    <string name="setting_notify_while_open_desc">Le menzioni e i messaggi privati delle altre conversazioni ti avvisano anche con Heydrun aperto, con il loro suono al volume di Heydrun. Disattivo: senti solo il loro suono finché non esci dall\'app.</string>
     <string name="setting_bg_sound">Suoni delle notifiche in background</string>
-    <string name="setting_bg_sound_same">Usa il volume di Heydrun qui sopra</string>
-    <string name="setting_bg_sound_android">Segui le impostazioni di Android</string>
-    <string name="setting_bg_sound_desc">Per menzioni, parole evidenziate e messaggi privati con Heydrun in background. «Segui le impostazioni di Android» funziona come le altre app: decidono la suoneria e Non disturbare, e il suono di ogni tipo si sceglie in Categorie di notifica. «Usa il volume di Heydrun qui sopra» li riproduce invece al volume scelto sopra, così con il volume accessibilità o sveglia suonano anche in silenzioso.</string>
-    <string name="setting_app_sounds">Riproduci suoni nell\'app</string>
-    <string name="setting_app_sounds_desc">Brevi suoni per ciò che le notifiche tacciono con Heydrun aperto: messaggi nella conversazione sullo schermo, i tuoi messaggi, connessioni e disconnessioni.</string>
-    <string name="setting_app_haptics">Vibra nell\'app</string>
-    <string name="setting_app_haptics_desc">Una vibrazione diversa per ogni tipo di evento, gli stessi dei suoni, con o senza di essi. Attiva o disattiva ogni tipo qui sotto.</string>
+    <string name="setting_bg_sound_same">Al volume di Heydrun</string>
+    <string name="setting_bg_sound_android">Come le altre app</string>
+    <string name="setting_bg_sound_desc">Per menzioni, parole evidenziate e messaggi privati mentre Heydrun non è sullo schermo. Come le altre app: decidono la suoneria e Non disturbare, e ogni suono si imposta in Categorie di notifiche. Al volume di Heydrun: suonano al volume scelto sopra, quindi con il volume accessibilità o sveglia li senti anche in silenzioso.</string>
+    <string name="setting_app_sounds">Suoni nell\'app</string>
+    <string name="setting_app_sounds_desc">Suoni brevi con Heydrun aperto, per ciò che le notifiche non coprono: messaggi nella conversazione sullo schermo, i tuoi messaggi, connessione e disconnessione.</string>
+    <string name="setting_app_haptics">Vibrazione nell\'app</string>
+    <string name="setting_app_haptics_desc">Una vibrazione diversa per ogni tipo di evento, con o senza il suo suono. Attiva o disattiva ogni tipo qui sotto.</string>
     <string name="setting_haptic_type">Tipo di vibrazione</string>
     <string name="haptic_type_effects">Effetti aptici</string>
     <string name="haptic_type_pulses">Impulsi</string>
     <string name="haptic_type_on_off">Acceso e spento</string>
-    <string name="setting_haptic_silent">Vibra con il telefono silenzioso</string>
+    <string name="setting_haptic_silent">Vibra anche in silenzioso</string>
     <string name="setting_sound_messages">Nuovi messaggi</string>
     <string name="setting_sound_mentions">Menzioni</string>
     <string name="setting_sound_highlight_words">Parole evidenziate</string>
@@ -293,8 +297,8 @@
     <string name="setting_sound_parts">Uscite ed espulsioni</string>
     <string name="setting_sound_quits">Disconnessioni</string>
     <string name="setting_sound_sent">Messaggi che invii</string>
-    <string name="setting_sound_volume">Volume dei suoni</string>
-    <string name="setting_sound_stream">Riproduci i suoni di Heydrun con</string>
+    <string name="setting_sound_volume">Livello dei suoni</string>
+    <string name="setting_sound_stream">Volume dei suoni</string>
     <string name="sound_stream_notification">Volume notifiche</string>
     <string name="sound_stream_media">Volume multimediale</string>
     <string name="sound_stream_accessibility">Volume accessibilità</string>
@@ -304,7 +308,7 @@
     <string name="sound_stream_accessibility_desc">Il volume dello screen reader, così un solo controllo regola entrambi. Suona anche in silenzioso o vibrazione e con Non disturbare.</string>
     <string name="sound_stream_alarm_desc">Suona anche in silenzioso e, di solito, con Non disturbare. Può essere forte.</string>
     <string name="setting_notif_categories">Categorie di notifiche</string>
-    <string name="setting_notif_categories_desc">Imposta suono, vibrazione e importanza di ogni tipo di notifica, o disattivane alcune, nelle impostazioni di Android.</string>
+    <string name="setting_notif_categories_desc">Apre le impostazioni di Android, dove ogni tipo di notifica ha suono, vibrazione e importanza propri, e si può disattivare.</string>
     <string name="sound_play">Riproduci</string>
     <string name="sound_play_cd">Riproduci il suono di %1$s</string>
     <string name="sound_change">Cambia</string>
@@ -378,7 +382,7 @@
     <string name="style_bold_italic">Grassetto + Corsivo</string>
 
     <!-- Vibration -->
-    <string name="vibration_intensity">Intensità vibrazione</string>
+    <string name="vibration_intensity">Forza vibrazione</string>
     <string name="vibration_low">Bassa</string>
     <string name="vibration_medium">Media</string>
     <string name="vibration_high">Alta</string>
@@ -548,11 +552,11 @@
     <string name="nick_hint_tap_to_mention">Tocca per menzionare</string>
 
     <!-- Notification channel names (displayed in Android Settings) -->
-    <string name="notif_channel_connection">Connessione IRC</string>
-    <string name="notif_channel_highlight_silent">Menzioni IRC (silenzioso)</string>
-    <string name="notif_channel_highlight_sound">Menzioni IRC</string>
-    <string name="notif_channel_pm">Messaggi privati IRC</string>
-    <string name="notif_channel_highlight_word">Parole evidenziate IRC</string>
+    <string name="notif_channel_connection">Connessione</string>
+    <string name="notif_channel_highlight_silent">Menzioni (silenziose)</string>
+    <string name="notif_channel_highlight_sound">Menzioni</string>
+    <string name="notif_channel_pm">Messaggi privati</string>
+    <string name="notif_channel_highlight_word">Parole evidenziate</string>
     <string name="notif_channel_group_alerts">Eventi</string>
     <string name="notif_channel_connection_lost">Connessione persa</string>
     <string name="notif_channel_connection_back">Riconnesso</string>
@@ -573,13 +577,13 @@
     <string name="alert_on_network">Su %1$s</string>
     <string name="alert_notify_offline_title">%1$s è andato offline</string>
     <string name="alert_transfer_failed_title">Trasferimento non riuscito: %1$s</string>
-    <string name="notif_channel_dcc">Richieste DCC</string>
+    <string name="notif_channel_dcc">Offerte di file e chat</string>
 
     <!-- DCC notification strings -->
     <string name="notif_dcc_incoming_chat_title">Chat DCC in arrivo da %1$s</string>
-    <string name="notif_dcc_incoming_chat_text">Tocca per aprire o usa Trasferimenti per accettare o rifiutare</string>
+    <string name="notif_dcc_incoming_chat_text">Apri Trasferimenti per accettare o rifiutare.</string>
     <string name="notif_dcc_incoming_file_title">File in arrivo da %1$s</string>
-    <string name="notif_dcc_file_done_title">DCC completato</string>
+    <string name="notif_dcc_file_done_title">File ricevuto</string>
     <string name="notif_dcc_file_done_text">%1$s salvato in %2$s</string>
     <string name="notif_open_transfers">Apri Trasferimenti</string>
 
@@ -2355,11 +2359,11 @@
     <string name="notif_quit">Disconnetti</string>
     <string name="notif_reply_not_sent_title">Risposta non inviata: non connesso</string>
     <string name="notif_reply_not_sent_text">Apri Heydrun e riconnettiti per inviare la tua risposta a %1$s</string>
-    <string name="notif_channel_connection_desc">Stato della connessione mentre Heydrun è connesso</string>
-    <string name="notif_channel_errors">Errori IRC</string>
-    <string name="notif_channel_errors_desc">Errori del server e di connessione (solo se attivati per rete)</string>
-    <string name="notif_channel_group_networks">Reti IRC</string>
-    <string name="notif_channel_net_highlight_silent">%1$s: menzioni (silenzioso)</string>
+    <string name="notif_channel_connection_desc">Mostrata mentre Heydrun è connesso, il che lo mantiene attivo in background.</string>
+    <string name="notif_channel_errors">Errori</string>
+    <string name="notif_channel_errors_desc">Errori del server e di connessione, per le reti in cui li hai attivati.</string>
+    <string name="notif_channel_group_networks">Reti</string>
+    <string name="notif_channel_net_highlight_silent">%1$s: menzioni (silenziose)</string>
     <string name="notif_channel_net_highlight_sound">%1$s: menzioni</string>
     <string name="notif_channel_net_pm">%1$s: messaggi privati</string>
     <string name="notif_channel_net_highlight_word">%1$s: parole evidenziate</string>
@@ -2524,8 +2528,8 @@
     <string name="setting_paste_service_https">Deve essere un indirizzo https://</string>
     <string name="setting_link_previews">Anteprime dei link</string>
     <string name="setting_link_previews_desc">Mostra il titolo della pagina web collegata sotto il messaggio. Heydrun scarica la pagina da sé, quindi il sito vede il tuo indirizzo IP. Solo link https su internet pubblico e mai su una rete che usa un proxy.</string>
-    <string name="setting_notify_list_alerts">Avvisi della lista di notifica</string>
-    <string name="setting_notify_list_alerts_desc">Mostra una notifica quando qualcuno della lista di notifica di una rete si connette.</string>
+    <string name="setting_notify_list_alerts">Lista di notifica</string>
+    <string name="setting_notify_list_alerts_desc">Una notifica quando qualcuno nella lista di notifica di una rete si connette o si disconnette.</string>
     <string name="setting_auto_away">Assenza automatica</string>
     <string name="setting_auto_away_desc">Ti segna come assente quando Heydrun è in background da un po’ e di nuovo presente quando torni. Uno stato di assenza impostato da te non viene toccato.</string>
     <string name="setting_auto_away_minutes">Minuti in background</string>

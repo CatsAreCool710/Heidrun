@@ -61,10 +61,17 @@ internal fun LazyListScope.notificationSettings(
     onPreviewHighlightVibration: (Boolean) -> Unit,
 ) {
 if (onePage) item(key = "hdr_NOTIFICATIONS") { OnePageHeader(SettingsCategory.NOTIFICATIONS) }
-
+item(key = "notif_group_alerts") { SettingsSubheading(stringResource(R.string.notif_group_alerts)) }
 item(key = "set_59") { SettingToggle(stringResource(R.string.setting_enable_notifications), s.notificationsEnabled) { onUpdate { copy(notificationsEnabled = !notificationsEnabled) } } }
 item(key = "set_60") { SettingToggle(stringResource(R.string.setting_notify_highlights), s.notifyOnHighlights) { onUpdate { copy(notifyOnHighlights = !notifyOnHighlights) } } }
 item(key = "set_61") { SettingToggle(stringResource(R.string.setting_notify_pm), s.notifyOnPrivateMessages) { onUpdate { copy(notifyOnPrivateMessages = !notifyOnPrivateMessages) } } }
+item(key = "set_63") {
+    Column(Modifier.fillMaxWidth()) {
+        SettingToggle(stringResource(R.string.setting_notify_list_alerts), s.notifyListAlerts, description = stringResource(R.string.setting_notify_list_alerts_desc)) {
+            onUpdate { copy(notifyListAlerts = !notifyListAlerts) }
+        }
+    }
+}
 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
     item(key = "set_62") {
         Column(Modifier.fillMaxWidth()) {
@@ -74,13 +81,31 @@ if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
         }
     }
 }
-item(key = "set_63") {
+item(key = "notify_while_open") {
     Column(Modifier.fillMaxWidth()) {
-        SettingToggle(stringResource(R.string.setting_notify_list_alerts), s.notifyListAlerts, description = stringResource(R.string.setting_notify_list_alerts_desc)) {
-            onUpdate { copy(notifyListAlerts = !notifyListAlerts) }
+        SettingToggle(stringResource(R.string.setting_notify_while_open), s.notifyWhileOpen, description = stringResource(R.string.setting_notify_while_open_desc)) {
+            onUpdate { copy(notifyWhileOpen = !notifyWhileOpen) }
         }
     }
 }
+// Android's own settings for each notification category: sound, vibration, importance.
+item(key = "notif_categories") {
+    Column(Modifier.fillMaxWidth()) {
+        OutlinedButton(
+            onClick = {
+                com.boxlabs.hexdroid.NotificationHelper(ctx).ensureChannels()
+                ctx.startActivityOrToast(
+                    Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                        .putExtra(Settings.EXTRA_APP_PACKAGE, ctx.packageName)
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                )
+            },
+            modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
+        ) { Text(stringResource(R.string.setting_notif_categories)) }
+        Text(stringResource(R.string.setting_notif_categories_desc), style = MaterialTheme.typography.bodySmall)
+    }
+}
+item(key = "notif_group_sound") { SettingsSubheading(stringResource(R.string.notif_group_sound)) }
 item(key = "set_64") { SettingToggle(stringResource(R.string.setting_sound_highlight), s.playSoundOnHighlight) { onUpdate { copy(playSoundOnHighlight = !playSoundOnHighlight) } } }
 // The notification sounds as Android has them now, which may be the user's own choice.
 item(key = "notif_sound_preview") {
@@ -117,24 +142,6 @@ item(key = "mention_in_view") {
         }
     }
 }
-item(key = "notify_while_open") {
-    Column(Modifier.fillMaxWidth()) {
-        SettingToggle(stringResource(R.string.setting_notify_while_open), s.notifyWhileOpen, description = stringResource(R.string.setting_notify_while_open_desc)) {
-            onUpdate { copy(notifyWhileOpen = !notifyWhileOpen) }
-        }
-    }
-}
-// How mention, highlight word and private message alerts sound, whether or not the other
-// in-app sounds are on: the volume and channel, then the same while Heydrun isn't open.
-item(key = "app_sound_volume") {
-    val volumeLabel = stringResource(R.string.setting_sound_volume)
-    val volumeValue = "${(s.appSoundVolume * 100).toInt()}%"
-    Column(Modifier.fillMaxWidth()) {
-        Text(volumeLabel, style = MaterialTheme.typography.titleSmall, modifier = Modifier.clearAndSetSemantics {})
-        RemoteSafeSlider(s.appSoundVolume, { v -> onUpdate { copy(appSoundVolume = v) } }, 0f..1f, 0.1f,
-            volumeLabel, volumeValue, steps = 9)
-    }
-}
 item(key = "app_sound_stream") {
     Column(Modifier.fillMaxWidth()) {
         ChoicePicker(
@@ -161,6 +168,17 @@ item(key = "app_sound_stream") {
         )
     }
 }
+// How mention, highlight word and private message alerts sound, whether or not the other
+// in-app sounds are on: the volume and channel, then the same while Heydrun isn't open.
+item(key = "app_sound_volume") {
+    val volumeLabel = stringResource(R.string.setting_sound_volume)
+    val volumeValue = "${(s.appSoundVolume * 100).toInt()}%"
+    Column(Modifier.fillMaxWidth()) {
+        Text(volumeLabel, style = MaterialTheme.typography.titleSmall, modifier = Modifier.clearAndSetSemantics {})
+        RemoteSafeSlider(s.appSoundVolume, { v -> onUpdate { copy(appSoundVolume = v) } }, 0f..1f, 0.1f,
+            volumeLabel, volumeValue, steps = 9)
+    }
+}
 item(key = "background_sound_route") {
     Column(Modifier.fillMaxWidth()) {
         ChoicePicker(
@@ -174,6 +192,7 @@ item(key = "background_sound_route") {
         Text(stringResource(R.string.setting_bg_sound_desc), style = MaterialTheme.typography.bodySmall)
     }
 }
+item(key = "notif_group_vibration") { SettingsSubheading(stringResource(R.string.notif_group_vibration)) }
 item(key = "set_65") { SettingToggle(stringResource(R.string.setting_vibrate_highlight), s.vibrateOnHighlight) { onUpdate { copy(vibrateOnHighlight = !vibrateOnHighlight) } } }
 if (s.vibrateOnHighlight) {
     item(key = "set_66") {
@@ -196,24 +215,7 @@ if (s.vibrateOnHighlight) {
         }
     }
 }
-
-// Android's own settings for each notification category: sound, vibration, importance.
-item(key = "notif_categories") {
-    Column(Modifier.fillMaxWidth()) {
-        OutlinedButton(
-            onClick = {
-                com.boxlabs.hexdroid.NotificationHelper(ctx).ensureChannels()
-                ctx.startActivityOrToast(
-                    Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
-                        .putExtra(Settings.EXTRA_APP_PACKAGE, ctx.packageName)
-                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                )
-            },
-            modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-        ) { Text(stringResource(R.string.setting_notif_categories)) }
-        Text(stringResource(R.string.setting_notif_categories_desc), style = MaterialTheme.typography.bodySmall)
-    }
-}
+item(key = "notif_group_in_app") { SettingsSubheading(stringResource(R.string.notif_group_in_app)) }
 item(key = "app_sounds") {
     Column(Modifier.fillMaxWidth()) {
         SettingToggle(stringResource(R.string.setting_app_sounds), s.appSoundsEnabled, description = stringResource(R.string.setting_app_sounds_desc)) {

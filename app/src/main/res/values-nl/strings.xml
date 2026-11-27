@@ -244,40 +244,44 @@
     <string name="setting_rejoin_on_kick_desc">Automatisch opnieuw deelnemen aan een kanaal na een kick. Een tweede kick in hetzelfde kanaal binnen 60 seconden wordt niet opgevolgd, om lussen tegen de modi +i/+k/+b te voorkomen.</string>
     <string name="setting_nick_regain">Primaire nick heroveren</string>
     <string name="setting_nick_regain_desc">Als je verbindt met een alternatieve nick omdat de jouwe bezet is, wordt een paar minuten lang geprobeerd terug te wisselen.</string>
-    <string name="setting_enable_notifications">Meldingen inschakelen</string>
-    <string name="setting_notify_highlights">Markeringsmeldingen</string>
-    <string name="setting_notify_pm">Privéberichtmeldingen</string>
+    <string name="setting_enable_notifications">Meldingen tonen</string>
+    <string name="notif_group_alerts">Meldingen</string>
+    <string name="notif_group_sound">Geluid</string>
+    <string name="notif_group_vibration">Trilling</string>
+    <string name="notif_group_in_app">Terwijl Heydrun open is</string>
+    <string name="setting_notify_highlights">Vermeldingen en markeerwoorden</string>
+    <string name="setting_notify_pm">Privéberichten</string>
     <string name="setting_connection_status">Verbindingsstatus tonen</string>
-    <string name="setting_sound_highlight">Geluid bij markering</string>
-    <string name="setting_vibrate_highlight">Trillen bij markering</string>
+    <string name="setting_sound_highlight">Geluid bij vermeldingen en markeerwoorden</string>
+    <string name="setting_vibrate_highlight">Trillen bij vermeldingen en privéberichten</string>
     <string name="notif_play_mention">Vermeldingsgeluid afspelen</string>
     <string name="notif_play_pm">Geluid privébericht afspelen</string>
     <string name="notif_play_word">Geluid voor markeerwoorden afspelen</string>
     <string name="notif_play_mention_cd">Meldingsgeluid voor vermeldingen afspelen</string>
     <string name="notif_play_pm_cd">Meldingsgeluid voor privéberichten afspelen</string>
     <string name="notif_play_word_cd">Het meldingsgeluid voor markeerwoorden afspelen</string>
-    <string name="notif_preview_quiet">Dit speelt op het meldingsvolume, dat stil blijft op stil of bij Niet storen. Speel de geluiden van Heydrun op het toegankelijkheids- of wekkervolume om het toch te horen.</string>
+    <string name="notif_preview_quiet">Je hoort dit niet: stille modus of Niet storen zet het meldingsvolume uit. Kies het toegankelijkheids- of wekkervolume om Heydrun toch te horen.</string>
     <string name="vibrate_preview_mention">Voorbeeld vermelding</string>
     <string name="vibrate_preview_pm">Voorbeeld privébericht</string>
     <string name="vibrate_preview_mention_cd">Voorbeeld van de trilling bij een vermelding</string>
     <string name="vibrate_preview_pm_cd">Voorbeeld van de trilling bij een privébericht</string>
-    <string name="setting_mention_in_view">Geluid voor vermeldingen in het open gesprek</string>
-    <string name="setting_mention_in_view_desc">Een vermelding of privébericht in het gesprek dat je bekijkt geeft geen melding. Dit speelt in plaats daarvan het geluid, en trilt met Trillen bij vermelding, ook als app-geluiden uit staan.</string>
-    <string name="setting_notify_while_open">Meldingen terwijl Heydrun open is</string>
-    <string name="setting_notify_while_open_desc">Vermeldingen en privéberichten in andere gesprekken tonen ook een melding als Heydrun open is, en hun geluid speelt op het volume dat voor de geluiden van Heydrun is gekozen. Uit: ze spelen alleen hun geluid tot je de app verlaat.</string>
+    <string name="setting_mention_in_view">Geluid in het open gesprek</string>
+    <string name="setting_mention_in_view_desc">Vermeldingen en privéberichten in het gesprek op het scherm geven geen melding. Speel hun geluid toch af, en tril als dat aan staat, ook als geluiden in de app uit staan.</string>
+    <string name="setting_notify_while_open">Terwijl je Heydrun gebruikt</string>
+    <string name="setting_notify_while_open_desc">Vermeldingen en privéberichten in andere gesprekken geven ook een melding terwijl Heydrun open is, met hun geluid op het volume van Heydrun. Uit: je hoort alleen hun geluid tot je de app verlaat.</string>
     <string name="setting_bg_sound">Meldingsgeluiden op de achtergrond</string>
-    <string name="setting_bg_sound_same">Heydrun-volume hierboven gebruiken</string>
-    <string name="setting_bg_sound_android">Android-instellingen volgen</string>
-    <string name="setting_bg_sound_desc">Voor vermeldingen, markeerwoorden en privéberichten terwijl Heydrun op de achtergrond is. \'Android-instellingen volgen\' werkt zoals andere apps: de beltoonmodus en Niet storen beslissen, en het geluid per soort stel je in bij Meldingscategorieën. \'Heydrun-volume hierboven gebruiken\' speelt ze af op het volume hierboven, dus met toegankelijkheids- of wekkervolume klinken ze ook op stil.</string>
-    <string name="setting_app_sounds">Geluiden afspelen in de app</string>
-    <string name="setting_app_sounds_desc">Korte geluiden voor wat meldingen stil laten terwijl Heydrun open is: berichten in het gesprek op het scherm, je eigen berichten en verbinden en verbreken.</string>
-    <string name="setting_app_haptics">Trillen in de app</string>
-    <string name="setting_app_haptics_desc">Een eigen trilling voor elk soort gebeurtenis, dezelfde als bij de geluiden, met of zonder geluid. Zet elk soort hieronder aan of uit.</string>
+    <string name="setting_bg_sound_same">Op het volume van Heydrun</string>
+    <string name="setting_bg_sound_android">Zoals andere apps</string>
+    <string name="setting_bg_sound_desc">Voor vermeldingen, markeerwoorden en privéberichten terwijl Heydrun niet op het scherm staat. Zoals andere apps: je belmodus en Niet storen beslissen, en elk geluid stel je in bij Meldingscategorieën. Op het volume van Heydrun: ze klinken op het volume hierboven, dus met het toegankelijkheids- of wekkervolume hoor je ze ook in stille modus.</string>
+    <string name="setting_app_sounds">Geluiden in de app</string>
+    <string name="setting_app_sounds_desc">Korte geluiden terwijl Heydrun open is, voor wat meldingen niet laten weten: berichten in het gesprek op het scherm, je eigen berichten, en verbinden en verbreken.</string>
+    <string name="setting_app_haptics">Trilling in de app</string>
+    <string name="setting_app_haptics_desc">Een andere trilling voor elk soort gebeurtenis, met of zonder het geluid ervan. Zet elk soort hieronder aan of uit.</string>
     <string name="setting_haptic_type">Soort trilling</string>
     <string name="haptic_type_effects">Haptische effecten</string>
     <string name="haptic_type_pulses">Pulsen</string>
     <string name="haptic_type_on_off">Aan en uit</string>
-    <string name="setting_haptic_silent">Trillen als de telefoon stil staat</string>
+    <string name="setting_haptic_silent">Ook in stille modus trillen</string>
     <string name="setting_sound_messages">Nieuwe berichten</string>
     <string name="setting_sound_mentions">Vermeldingen</string>
     <string name="setting_sound_highlight_words">Markeerwoorden</string>
@@ -293,8 +297,8 @@
     <string name="setting_sound_parts">Vertrekken en kicks</string>
     <string name="setting_sound_quits">Afsluitingen</string>
     <string name="setting_sound_sent">Berichten die je verstuurt</string>
-    <string name="setting_sound_volume">Geluidsvolume</string>
-    <string name="setting_sound_stream">Geluiden van Heydrun afspelen op</string>
+    <string name="setting_sound_volume">Geluidsniveau</string>
+    <string name="setting_sound_stream">Geluidsvolume</string>
     <string name="sound_stream_notification">Meldingsvolume</string>
     <string name="sound_stream_media">Mediavolume</string>
     <string name="sound_stream_accessibility">Toegankelijkheidsvolume</string>
@@ -304,7 +308,7 @@
     <string name="sound_stream_accessibility_desc">Het volume van je schermlezer, dus één knop regelt beide. Speelt ook op stil of trillen en bij Niet storen.</string>
     <string name="sound_stream_alarm_desc">Speelt ook op stil en meestal bij Niet storen. Het kan luid zijn.</string>
     <string name="setting_notif_categories">Meldingscategorieën</string>
-    <string name="setting_notif_categories_desc">Stel in de Android-instellingen per soort melding het geluid, de trilling en het belang in, of zet er enkele uit.</string>
+    <string name="setting_notif_categories_desc">Opent de Android-instellingen, waar elk soort melding een eigen geluid, trilling en belang heeft en uitgezet kan worden.</string>
     <string name="sound_play">Afspelen</string>
     <string name="sound_play_cd">Geluid voor %1$s afspelen</string>
     <string name="sound_change">Wijzigen</string>
@@ -378,7 +382,7 @@
     <string name="style_bold_italic">Vet + Cursief</string>
 
     <!-- Vibration -->
-    <string name="vibration_intensity">Trillingsintensiteit</string>
+    <string name="vibration_intensity">Trillingssterkte</string>
     <string name="vibration_low">Laag</string>
     <string name="vibration_medium">Gemiddeld</string>
     <string name="vibration_high">Hoog</string>
@@ -548,11 +552,11 @@
     <string name="nick_hint_tap_to_mention">Tik om te vermelden</string>
 
     <!-- Notification channel names (displayed in Android Settings) -->
-    <string name="notif_channel_connection">IRC-verbinding</string>
-    <string name="notif_channel_highlight_silent">IRC-vermeldingen (stil)</string>
-    <string name="notif_channel_highlight_sound">IRC-vermeldingen</string>
-    <string name="notif_channel_pm">IRC-privéberichten</string>
-    <string name="notif_channel_highlight_word">IRC-markeerwoorden</string>
+    <string name="notif_channel_connection">Verbinding</string>
+    <string name="notif_channel_highlight_silent">Vermeldingen (stil)</string>
+    <string name="notif_channel_highlight_sound">Vermeldingen</string>
+    <string name="notif_channel_pm">Privéberichten</string>
+    <string name="notif_channel_highlight_word">Markeerwoorden</string>
     <string name="notif_channel_group_alerts">Gebeurtenissen</string>
     <string name="notif_channel_connection_lost">Verbinding verbroken</string>
     <string name="notif_channel_connection_back">Opnieuw verbonden</string>
@@ -573,13 +577,13 @@
     <string name="alert_on_network">Op %1$s</string>
     <string name="alert_notify_offline_title">%1$s is offline gegaan</string>
     <string name="alert_transfer_failed_title">Overdracht mislukt: %1$s</string>
-    <string name="notif_channel_dcc">DCC-verzoeken</string>
+    <string name="notif_channel_dcc">Bestands- en chataanbiedingen</string>
 
     <!-- DCC notification strings -->
     <string name="notif_dcc_incoming_chat_title">Inkomende DCC-chat van %1$s</string>
-    <string name="notif_dcc_incoming_chat_text">Tik om te openen of gebruik Overdrachten om te accepteren/weigeren</string>
+    <string name="notif_dcc_incoming_chat_text">Open Overdrachten om te accepteren of te weigeren.</string>
     <string name="notif_dcc_incoming_file_title">Inkomend bestand van %1$s</string>
-    <string name="notif_dcc_file_done_title">DCC voltooid</string>
+    <string name="notif_dcc_file_done_title">Bestand ontvangen</string>
     <string name="notif_dcc_file_done_text">%1$s opgeslagen in %2$s</string>
     <string name="notif_open_transfers">Overdrachten openen</string>
 
@@ -2355,14 +2359,14 @@
     <string name="notif_quit">Verbreken</string>
     <string name="notif_reply_not_sent_title">Antwoord niet verstuurd: geen verbinding</string>
     <string name="notif_reply_not_sent_text">Open Heydrun en maak opnieuw verbinding om je antwoord aan %1$s te versturen</string>
-    <string name="notif_channel_connection_desc">Verbindingsstatus terwijl Heydrun verbonden is</string>
-    <string name="notif_channel_errors">IRC-fouten</string>
-    <string name="notif_channel_errors_desc">Server- en verbindingsfouten (alleen als per netwerk ingeschakeld)</string>
-    <string name="notif_channel_group_networks">IRC-netwerken</string>
+    <string name="notif_channel_connection_desc">Zichtbaar terwijl Heydrun verbonden is, zodat het op de achtergrond blijft draaien.</string>
+    <string name="notif_channel_errors">Fouten</string>
+    <string name="notif_channel_errors_desc">Server- en verbindingsfouten, voor netwerken waar je ze hebt aangezet.</string>
+    <string name="notif_channel_group_networks">Netwerken</string>
     <string name="notif_channel_net_highlight_silent">%1$s: vermeldingen (stil)</string>
     <string name="notif_channel_net_highlight_sound">%1$s: vermeldingen</string>
     <string name="notif_channel_net_pm">%1$s: privéberichten</string>
-    <string name="notif_channel_net_highlight_word">%1$s markeerwoorden</string>
+    <string name="notif_channel_net_highlight_word">%1$s: markeerwoorden</string>
     <string name="setting_hide_hostnames">Hostnamen verbergen bij betreden/verlaten/afsluiten</string>
     <string name="vm_ev_has_joined_nohost">%1$s is %2$s binnengekomen</string>
     <string name="vm_ev_has_left_nohost">%1$s heeft %2$s verlaten</string>
@@ -2524,8 +2528,8 @@
     <string name="setting_paste_service_https">Moet een https://-adres zijn</string>
     <string name="setting_link_previews">Linkvoorbeelden</string>
     <string name="setting_link_previews_desc">Toont de titel van een gelinkte webpagina onder het bericht. Heydrun haalt de pagina zelf op, dus de site ziet je IP-adres. Alleen https-links op het openbare internet en nooit op een netwerk met een proxy.</string>
-    <string name="setting_notify_list_alerts">Meldingen van de meldlijst</string>
-    <string name="setting_notify_list_alerts_desc">Een melding tonen als iemand van de meldlijst van een netwerk online komt.</string>
+    <string name="setting_notify_list_alerts">Meldlijst</string>
+    <string name="setting_notify_list_alerts_desc">Een melding wanneer iemand op de meldlijst van een netwerk online of offline gaat.</string>
     <string name="setting_auto_away">Automatisch afwezig</string>
     <string name="setting_auto_away_desc">Markeert je als afwezig als Heydrun een tijd op de achtergrond staat, en weer terug als je terugkomt. Een afwezigheid die je zelf instelt, blijft ongemoeid.</string>
     <string name="setting_auto_away_minutes">Minuten op de achtergrond</string>

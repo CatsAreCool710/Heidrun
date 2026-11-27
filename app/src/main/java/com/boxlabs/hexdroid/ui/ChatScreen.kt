@@ -1547,412 +1547,66 @@ fun ChatScreen(
     } else null
 
     val topBar: @Composable () -> Unit = {
-        val topInset = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
-        val imeInsets = WindowInsets.ime
-        // A menu opened over the keyboard is placed in the space above it and stays there once the
-        // keyboard closes, covering the top bar. Close the keyboard first, then open the menu.
-        fun openMenu(open: () -> Unit) {
-            if (imeInsets.getBottom(density) == 0) {
-                open()
-                return
-            }
-            keyboardController?.hide()
-            focusManager.clearFocus()
-            scope.launch {
-                var waitedMs = 0
-                while (imeInsets.getBottom(density) > 0 && waitedMs < 600) {
-                    delay(16)
-                    waitedMs += 16
-                }
-                open()
-            }
-        }
-        val compact = state.settings.compactMode
-        val barHeight = when {
-            cfg.orientation == Configuration.ORIENTATION_LANDSCAPE -> if (compact) 40.dp else 44.dp
-            compact -> 40.dp
-            else -> 50.dp
-        }
-        // Compact mode slims the bar: smaller icon-button touch targets, smaller
-        // accent buttons + glyphs, tighter spacing and a smaller title.
-        val iconBtnSize  = if (compact) 36.dp else 40.dp   // ☰ and ⋮ buttons
-        val accentBtnSize = if (compact) 22.dp else 25.dp  // colour + nicklist buttons
-        val accentGlyphSize = if (compact) 16.dp else 20.dp
-        val barHPadding  = if (compact) 2.dp else 4.dp
-        val barSpacing   = if (compact) 2.dp else 4.dp
-        val titleStyle   = if (compact) MaterialTheme.typography.titleSmall
-                           else MaterialTheme.typography.titleMedium
-
-        val cs = MaterialTheme.colorScheme
-        val topBarBrush = remember(cs) {
-            Brush.verticalGradient(
-                listOf(
-                    cs.surfaceColorAtElevation(6.dp),
-                    cs.surface
-                )
-            )
-        }
-
-        Surface(
-            tonalElevation = 2.dp,
-            color = Color.Transparent,
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(topBarBrush)
-        ) {
-            Column(Modifier.fillMaxWidth()) {
-                // Keep content below the system status bar without making the app bar itself overly tall.
-                Spacer(Modifier.height(topInset))
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = barHeight)
-                        .padding(horizontal = barHPadding),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(barSpacing)
-                ) {
-                    // A Box rather than an IconButton: IconButton enforces a 48dp minimum
-                    // touch target, which overflows a bar shorter than that and is clipped
-                    // by it, taking the top and bottom of the focus ring with it.
-                    if (isWide) {
-                        BarIconButton(
-                            size = iconBtnSize,
-                            onClick = onToggleBufferList,
-                            modifier = Modifier.tourTarget(TourTarget.CHAT_DRAWER_BUTTON),
-                        ) { MentionsDot(state.unseenMentions > 0) { SymbolIcon("☰", stringResource(R.string.tour_switcher_title)) } }
-                    } else if (!state.settings.networkTabsAtBottom) {
-                        // The bottom bar replaces the drawer in this mode, so drop the opener.
-                        BarIconButton(
-                            size = iconBtnSize,
-                            onClick = { scope.launch { drawerState.open() } },
-                            modifier = Modifier.tourTarget(TourTarget.CHAT_DRAWER_BUTTON),
-                        ) { MentionsDot(state.unseenMentions > 0) { SymbolIcon("☰", stringResource(R.string.tour_switcher_title)) } }
-                    }
-
-                    Column(Modifier.weight(1f)) {
-                        Text(
-                            text = topBarTitle,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.semantics { heading() },
-                            // Line height tightened to its own font size: the default leading
-                            // would push the two-line stack past the fixed bar height at
-                            // larger system font scales.
-                            style = titleStyle.copy(lineHeight = titleStyle.fontSize * 1.1f),
-                        )
-                        if (topBarSubtitle != null) {
-                            Text(
-                                text = stringResource(R.string.chat_modes_label, topBarSubtitle),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                                style = MaterialTheme.typography.labelSmall.copy(lineHeight = 12.sp),
-                                color = LocalContentColor.current.copy(alpha = 0.7f),
-                            )
-                        }
-                    }
-
-                    // Colour/formatting picker button. No background: the sweep gradient
-                    // is painted onto the FormatColorText glyph itself (SrcAtop over an
-                    // offscreen layer masks it to the icon shape). When formatting is
-                    // active, the B/I/U/A indicator is tinted with the selected foreground
-                    // colour if one is set, else the same sweep brush.
-                    run {
-                        val colorInteraction = remember { MutableInteractionSource() }
-                        val colorPressed by colorInteraction.collectIsPressedAsState()
-                        val hasActiveFormatting =
-                            selectedFgColor != null || selectedBgColor != null ||
-                                    boldActive || italicActive || underlineActive || reverseActive
-                        val formattingLabel = stringResource(R.string.chat_text_formatting)
-                        val activeStyles = listOfNotNull(
-                            if (boldActive) stringResource(R.string.format_bold) else null,
-                            if (italicActive) stringResource(R.string.format_italic) else null,
-                            if (underlineActive) stringResource(R.string.format_underline) else null,
-                            if (selectedFgColor != null) stringResource(R.string.chat_text_colour) else null,
-                            if (selectedBgColor != null) stringResource(R.string.chat_bg_colour) else null,
-                        ).joinToString(", ")
-                        val fontSweep = remember {
-                            Brush.sweepGradient(
-                                colors = listOf(
-                                    Color(0xFFFF6B6B),
-                                    Color(0xFFFFE66D),
-                                    Color(0xFF4ECDC4),
-                                    Color(0xFF45B7D1),
-                                    Color(0xFFDDA0DD),
-                                    Color(0xFFFF6B6B)
-                                )
-                            )
-                        }
-
-                        Box(
-                            modifier = Modifier
-                                .minimumInteractiveComponentSize()
-                                .size(accentBtnSize)
-                                .scale(if (colorPressed) 0.92f else 1f)
-                                .focusHighlight(CircleShape)
-                                .clickable(
-                                    role = Role.Button,
-                                    interactionSource = colorInteraction,
-                                    indication = ripple(bounded = false),
-                                    onClick = { showColorPicker = true }
-                                )
-                                // One name whatever it shows: the B/I/U indicator would read as letters.
-                                .clearAndSetSemantics {
-                                    contentDescription = formattingLabel
-                                    role = Role.Button
-                                    if (activeStyles.isNotEmpty()) stateDescription = activeStyles
-                                    onClick { showColorPicker = true; true }
-                                }
-                                .padding(4.dp),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            if (hasActiveFormatting) {
-                                val activeFg = selectedFgColor?.let { mircColor(it) }
-                                Text(
-                                    text = buildString {
-                                        if (boldActive) append("B")
-                                        if (italicActive) append("I")
-                                        if (underlineActive) append("U")
-                                    }.ifEmpty { "A" },
-                                    color = activeFg ?: MaterialTheme.colorScheme.primary,
-                                    fontWeight = if (boldActive) FontWeight.Bold else FontWeight.Medium,
-                                    style = MaterialTheme.typography.labelMedium.copy(
-                                        fontStyle = if (italicActive) FontStyle.Italic else FontStyle.Normal,
-                                        textDecoration = if (underlineActive) TextDecoration.Underline else TextDecoration.None
-                                    )
-                                )
-                            } else {
-                                Icon(
-                                    imageVector = Icons.Filled.FormatColorText,
-                                    contentDescription = stringResource(R.string.chat_text_formatting),
-                                    tint = Color.Black,   // opaque base; replaced by the gradient below
-                                    modifier = Modifier
-                                        .size(accentGlyphSize)
-                                        .graphicsLayer {
-                                            compositingStrategy = CompositingStrategy.Offscreen
-                                            alpha = if (colorPressed) 0.7f else 1f
-                                        }
-                                        .drawWithContent {
-                                            drawContent()
-                                            drawRect(brush = fontSweep, blendMode = BlendMode.SrcAtop)
-                                        }
-                                )
-                            }
-                        }
-                    }
-
-                    // Nicklist button. No background: flat theme-tinted icon (dimmed to
-                    // 40% when the current buffer isn't a channel, so it still reads as
-                    // unavailable now that the coloured pill is gone).
-                    run {
-                        val nicklistInteraction = remember { MutableInteractionSource() }
-                        val nicklistPressed by nicklistInteraction.collectIsPressedAsState()
-                        // Whether the list is showing, as a pane or as the sheet: read as expanded or
-                        // collapsed, the usual state for a button that shows and hides a panel.
-                        val nicklistShown = if (isWide || state.settings.portraitNicklistOverlay) state.showNickList else showNickSheet
-                        val toggleNickList = {
-                            if (isWide || state.settings.portraitNicklistOverlay) {
-                                onToggleNickList()
-                            } else {
-                                val next = !showNickSheet
-                                showNickSheet = next
-                                if (next) onRefreshNicklist()
-                            }
-                        }
-                        Box(
-                            modifier = Modifier
-                                .minimumInteractiveComponentSize()
-                                .size(accentBtnSize)
-                                .scale(if (nicklistPressed) 0.92f else 1f)
-                                .alpha(if (isChannel) 1f else 0.4f)
-                                .then(
-                                    if (isChannel) {
-                                        Modifier.focusHighlight(CircleShape).semantics {
-                                            if (nicklistShown) collapse { toggleNickList(); true }
-                                            else expand { toggleNickList(); true }
-                                        }.clickable(
-                                            role = Role.Button,
-                                            interactionSource = nicklistInteraction,
-                                            indication = ripple(bounded = false),
-                                            onClick = toggleNickList,
-                                        )
-                                    } else Modifier.semantics(mergeDescendants = true) {
-                                        // Read as a disabled button, not only shown faded.
-                                        role = Role.Button
-                                        disabled()
-                                    }
-                                )
-                                .padding(4.dp),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Icon(
-                                imageVector = Icons.Filled.RecentActors,
-                                contentDescription = stringResource(R.string.chat_user_list),
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant
-                                    .copy(alpha = if (nicklistPressed) 0.6f else 1f),
-                                modifier = Modifier.size(accentGlyphSize)
-                            )
-                        }
-                    }
-
-                    if (scriptLaunchers.isNotEmpty()) {
-                        Box {
-                            BarIconButton(
-                                size = iconBtnSize,
-                                onClick = { openMenu { launcherExpanded = true } },
-                                initialFocus = false,
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Filled.IntegrationInstructions,
-                                     contentDescription = stringResource(R.string.chat_cd_launch_scripts),
-                                     tint = MaterialTheme.colorScheme.onSurfaceVariant
-                                     .copy(alpha = 0.6f),
-
-                                     modifier = Modifier.size(accentGlyphSize)
-                                )
-                            }
-                            DropdownMenu(
-                                expanded = launcherExpanded,
-                                onDismissRequest = { launcherExpanded = false }
-                            ) {
-                                scriptLaunchers.forEach { (label, command) ->
-                                    DropdownMenuItem(
-                                        text = { Text(label) },
-                                                     onClick = { launcherExpanded = false; onRunLauncher(command) }
-                                    )
-                                }
-                            }
-                        }
-                    }
-
-                    Box {
-                        BarIconButton(
-                            size = iconBtnSize,
-                            onClick = { openMenu { overflowExpanded = true } },
-                            modifier = Modifier.tourTarget(TourTarget.CHAT_OVERFLOW_BUTTON),
-                            initialFocus = false,
-                        ) { SymbolIcon("⋮", stringResource(R.string.tour_more_title)) }
-                        DropdownMenu(
-                            expanded = overflowExpanded,
-                            onDismissRequest = { overflowExpanded = false }
-                        ) {
-                            // The menu
-                            data class MenuEntry(
-                                val label: String,
-                                val enabled: Boolean = true,
-                                val onClick: () -> Unit,
-                            )
-
-                            val entries = buildList {
-                                add(MenuEntry(stringResource(R.string.menu_channel_list)) { overflowExpanded = false; onOpenList() })
-                                add(MenuEntry(stringResource(R.string.menu_file_transfers)) { overflowExpanded = false; onOpenTransfers() })
-                                if (viewModel != null) {
-                                    add(MenuEntry(stringResource(R.string.menu_search_logs)) { overflowExpanded = false; showLogSearch = true })
-                                    // Mentions and the notify list live in the conversation list's toolbar,
-                                    // which tabs at the bottom replace.
-                                    if (!isWide && state.settings.networkTabsAtBottom) {
-                                        val unseen = state.unseenMentions
-                                        add(MenuEntry(
-                                            if (unseen > 0) stringResource(R.string.menu_mentions_count, unseen)
-                                            else stringResource(R.string.menu_mentions)
-                                        ) { overflowExpanded = false; viewModel.openMentions() })
-                                        if (selNetId.isNotBlank() && state.networks.any { it.id == selNetId }) {
-                                            add(MenuEntry(stringResource(R.string.menu_notify_list)) { overflowExpanded = false; showNotifyList = true })
-                                        }
-                                    }
-                                }
-                                // Encryption is only meaningful for channel/query buffers, not the
-                                // *server*/*status* tab. selNetId can be blank if no networks exist
-                                // yet; viewModel can be null in preview/test.
-                                if (viewModel != null &&
-                                    selNetId.isNotBlank() &&
-                                    selBufName.isNotBlank() &&
-                                    selBufName != "*server*" &&
-                                    selBufName != "*status*"
-                                ) {
-                                    add(MenuEntry(stringResource(R.string.menu_secure_chat)) { overflowExpanded = false; showEncryptionDialog = true })
-                                    add(MenuEntry(stringResource(
-                                        if (isChannel) R.string.menu_channel_settings else R.string.menu_conversation_settings
-                                    )) { overflowExpanded = false; showChannelSettings = true })
-                                }
-                                // draft/metadata-2 editor and draft/account-registration dialog,
-                                // shown only when the connected server negotiated the cap.
-                                if (viewModel != null && selNetId.isNotBlank() &&
-                                    viewModel.serverSupportsMetadata(selNetId)) {
-                                    add(MenuEntry(stringResource(R.string.menu_edit_metadata)) {
-                                        overflowExpanded = false; showMetadataEditor = true
-                                    })
-                                }
-                                if (viewModel != null && selNetId.isNotBlank() &&
-                                    viewModel.serverSupportsAccountReg(selNetId) &&
-                                    state.connections[selNetId]?.myAccount == null) {
-                                    add(MenuEntry(stringResource(R.string.menu_register_account)) {
-                                        overflowExpanded = false; showRegistration = true
-                                    })
-                                }
-                                add(MenuEntry(stringResource(R.string.menu_settings)) { overflowExpanded = false; onOpenSettings() })
-                                add(MenuEntry("Scripts") { overflowExpanded = false; onOpenScripts() })
-                                add(MenuEntry(stringResource(R.string.menu_networks)) { overflowExpanded = false; onOpenNetworks() })
-                                if (isIrcOper) {
-                                    add(MenuEntry(stringResource(R.string.menu_ircop_tools)) { overflowExpanded = false; showIrcOpTools = true })
-                                }
-                                add(MenuEntry(stringResource(R.string.menu_about)) { overflowExpanded = false; onAbout() })
-                                if (onEnterFloating != null) {
-                                    add(MenuEntry(stringResource(R.string.menu_float)) { overflowExpanded = false; onEnterFloating() })
-                                }
-                                add(MenuEntry(
-                                    stringResource(R.string.menu_reconnect),
-                                    enabled = state.networks.isNotEmpty() && !state.connecting
-                                ) { overflowExpanded = false; onReconnect() })
-                                add(MenuEntry(stringResource(R.string.menu_disconnect)) { overflowExpanded = false; onDisconnect() })
-                                add(MenuEntry(stringResource(R.string.menu_exit)) { overflowExpanded = false; onExit() })
-                            }
-                            // Dividers sit before Reconnect and before Exit, i.e. after
-                            // About (size-4) and after Disconnect (size-2).
-                            val dividerAfter = setOf(entries.size - 4, entries.size - 2)
-
-                            // Budget: screen height less the top bar the menu hangs from,
-                            // the system bars, the menu's own 8dp top/bottom padding, and
-                            // the two dividers.
-                            // The configuration's height leaves out the system bars; the window's doesn't.
-                            @SuppressLint("ConfigurationScreenWidthHeight")
-                            val menuBudgetDp = (cfg.screenHeightDp - 96 - 16 - 2).toFloat()
-                            val rowHeightDp = (menuBudgetDp / entries.size.coerceAtLeast(1))
-                                .coerceAtMost(34f)
-                                .coerceAtLeast(28f)
-                                .dp
-                            // Padding tracks the row height so the label stays centred and
-                            // the text never touches the divider above it.
-                            val rowPadV = ((rowHeightDp.value - 20f) / 2f).coerceIn(2f, 7f).dp
-
-                            @Composable
-                            fun MenuRow(label: String, enabled: Boolean = true, onClick: () -> Unit) {
-                                Box(
-                                    Modifier
-                                        .fillMaxWidth()
-                                        .heightIn(min = rowHeightDp)
-                                        .focusHighlight()
-                                        .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
-                                        .padding(horizontal = 16.dp, vertical = rowPadV),
-                                    contentAlignment = Alignment.CenterStart
-                                ) {
-                                    Text(
-                                        label,
-                                        style = MaterialTheme.typography.bodyMedium,
-                                        color = if (enabled) MaterialTheme.colorScheme.onSurface
-                                                else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
-                                    )
-                                }
-                            }
-
-                            entries.forEachIndexed { idx, e ->
-                                MenuRow(e.label, enabled = e.enabled, onClick = e.onClick)
-                                if (idx in dividerAfter) HorizontalDivider()
-                            }
-                        }
-                    }
-                }
-            }
-        }
+        ChatTopBar(
+            boldActive = boldActive,
+            cfg = cfg,
+            density = density,
+            drawerState = drawerState,
+            focusManager = focusManager,
+            isChannel = isChannel,
+            isIrcOper = isIrcOper,
+            isWide = isWide,
+            italicActive = italicActive,
+            keyboardController = keyboardController,
+            launcherExpanded = launcherExpanded,
+            onLauncherExpandedChange = { launcherExpanded = it },
+            onAbout = onAbout,
+            onDisconnect = onDisconnect,
+            onEnterFloating = onEnterFloating,
+            onExit = onExit,
+            onOpenList = onOpenList,
+            onOpenNetworks = onOpenNetworks,
+            onOpenScripts = onOpenScripts,
+            onOpenSettings = onOpenSettings,
+            onOpenTransfers = onOpenTransfers,
+            onReconnect = onReconnect,
+            onRefreshNicklist = onRefreshNicklist,
+            onRunLauncher = onRunLauncher,
+            onToggleBufferList = onToggleBufferList,
+            onToggleNickList = onToggleNickList,
+            overflowExpanded = overflowExpanded,
+            onOverflowExpandedChange = { overflowExpanded = it },
+            reverseActive = reverseActive,
+            scope = scope,
+            scriptLaunchers = scriptLaunchers,
+            selBufName = selBufName,
+            selNetId = selNetId,
+            selectedBgColor = selectedBgColor,
+            selectedFgColor = selectedFgColor,
+            showChannelSettings = showChannelSettings,
+            onShowChannelSettingsChange = { showChannelSettings = it },
+            showColorPicker = showColorPicker,
+            onShowColorPickerChange = { showColorPicker = it },
+            showEncryptionDialog = showEncryptionDialog,
+            onShowEncryptionDialogChange = { showEncryptionDialog = it },
+            showIrcOpTools = showIrcOpTools,
+            onShowIrcOpToolsChange = { showIrcOpTools = it },
+            showLogSearch = showLogSearch,
+            onShowLogSearchChange = { showLogSearch = it },
+            showMetadataEditor = showMetadataEditor,
+            onShowMetadataEditorChange = { showMetadataEditor = it },
+            showNickSheet = showNickSheet,
+            onShowNickSheetChange = { showNickSheet = it },
+            showNotifyList = showNotifyList,
+            onShowNotifyListChange = { showNotifyList = it },
+            showRegistration = showRegistration,
+            onShowRegistrationChange = { showRegistration = it },
+            state = state,
+            topBarSubtitle = topBarSubtitle,
+            topBarTitle = topBarTitle,
+            underlineActive = underlineActive,
+            viewModel = viewModel,
+        )
     }
 
     @OptIn(ExperimentalMaterial3Api::class)

@@ -532,16 +532,21 @@ class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
             // What you send from your other clients, private messages included, so a
             // conversation reads the same on every device.
             req += "znc.in/self-message"
-            // soju/pounce: multi-upstream network context (lets us show per-upstream trees).
-            req += "soju.im/bouncer-networks"
-            req += "soju.im/bouncer-networks-notify"
-            // soju.im/no-implicit-names: suppress automatic NAMES list on JOIN.
-            // With this cap, soju does NOT send 353/366 on join unless we explicitly ask.
-            // This avoids a full names re-download on every bouncer reconnect.
-            if (config.capPrefs.sojuNoImplicitNames) req += "soju.im/no-implicit-names"
-            // soju.im/read: proprietary read markers (parallel to draft/read-marker)
-            if (config.capPrefs.sojuRead) req += "soju.im/read"
         }
+
+        // soju's own capabilities, asked for whenever offered: only soju offers them, so a soju
+        // network gets network management and read sync without being marked as a bouncer by
+        // hand. (Flood pacing is unchanged: soju says when it's safe to send faster, with
+        // soju.im/SAFERATE.)
+        // soju/pounce: multi-upstream network context (lets us show per-upstream trees).
+        req += "soju.im/bouncer-networks"
+        req += "soju.im/bouncer-networks-notify"
+        // soju.im/no-implicit-names: suppress automatic NAMES list on JOIN.
+        // With this cap, soju does NOT send 353/366 on join unless we explicitly ask.
+        // This avoids a full names re-download on every bouncer reconnect.
+        if (config.capPrefs.sojuNoImplicitNames) req += "soju.im/no-implicit-names"
+        // soju.im/read: proprietary read markers (parallel to draft/read-marker)
+        if (config.capPrefs.sojuRead) req += "soju.im/read"
 
         // soju.im/search: SEARCH over the bouncer's stored history, used by the log search.
         if (config.capPrefs.batch) req += "soju.im/search"

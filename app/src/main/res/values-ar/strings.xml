@@ -453,6 +453,7 @@
     <string name="tour_close_more_body">يضم «إجراءات أخرى»، أعلى اليمين، قائمة القنوات ونقل الملفات والبحث في السجلات والإشارات إليك وإعدادات هذه المحادثة والدردشة الآمنة والإعدادات والشبكات والمزيد. وفي القناة، تضم «أدوات القناة» بجانب حقل الرسالة الموضوع والأوضاع وأدوات المشرفين. أغلق القائمة بزر الرجوع.</string>
     <string name="tour_skip_step">تخطي الخطوة</string>
     <string name="tour_end">إنهاء الجولة</string>
+    <string name="tour_back_hint">زر الرجوع لا يُنهي الجولة. لإنهائها استخدم «إنهاء الجولة».</string>
     <string name="tour_step_done">تم.</string>
     <string name="tour_step_announce">الخطوة %1$d من %2$d: %3$s. %4$s</string>
     <string name="tour_settings_title">المظهر والإعدادات</string>

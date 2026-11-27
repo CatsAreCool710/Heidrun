@@ -457,6 +457,7 @@
     <string name="tour_close_more_body">More actions, at the top right, has the channel list, file transfers, log search, your mentions, this conversation\'s settings, Secure Chat, Settings, Networks and more. In a channel, Channel tools, beside the message field, has the topic, modes and operator tools. Close the menu with Back.</string>
     <string name="tour_skip_step">Skip step</string>
     <string name="tour_end">End tour</string>
+    <string name="tour_back_hint">Back doesn\'t leave the tour. To leave it, use End tour.</string>
     <string name="tour_step_done">Done.</string>
     <string name="tour_step_announce">Step %1$d of %2$d: %3$s. %4$s</string>
     <string name="tour_settings_title">Appearance &amp; settings</string>

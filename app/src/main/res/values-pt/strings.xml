@@ -453,6 +453,7 @@
     <string name="tour_close_more_body">Mais ações, no canto superior direito, tem a lista de canais, as transferências de arquivos, a busca nos registros, suas menções, as configurações desta conversa, Chat seguro, Configurações, Redes e mais. Num canal, Ferramentas do canal, ao lado do campo de mensagem, tem o tópico, os modos e as ferramentas de operador. Feche o menu com Voltar.</string>
     <string name="tour_skip_step">Pular etapa</string>
     <string name="tour_end">Encerrar o tour</string>
+    <string name="tour_back_hint">Voltar não sai do tour. Para sair, use Encerrar o tour.</string>
     <string name="tour_step_done">Feito.</string>
     <string name="tour_step_announce">Etapa %1$d de %2$d: %3$s. %4$s</string>
     <string name="tour_settings_title">Aparência e configurações</string>

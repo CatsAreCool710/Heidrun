@@ -453,6 +453,7 @@
     <string name="tour_close_more_body">Más acciones, arriba a la derecha, tiene la lista de canales, las transferencias de archivos, la búsqueda en registros, tus menciones, los ajustes de esta conversación, Chat seguro, Ajustes, Redes y más. En un canal, Herramientas del canal, junto al campo de mensaje, tiene el tema, los modos y las herramientas de operador. Cierra el menú con Atrás.</string>
     <string name="tour_skip_step">Omitir paso</string>
     <string name="tour_end">Terminar el recorrido</string>
+    <string name="tour_back_hint">Atrás no sale del recorrido. Para salir, usa Terminar el recorrido.</string>
     <string name="tour_step_done">Hecho.</string>
     <string name="tour_step_announce">Paso %1$d de %2$d: %3$s. %4$s</string>
     <string name="tour_settings_title">Apariencia y ajustes</string>

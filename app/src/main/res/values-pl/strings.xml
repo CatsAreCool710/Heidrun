@@ -453,6 +453,7 @@
     <string name="tour_close_more_body">Więcej działań, w prawym górnym rogu, zawiera listę kanałów, przesyłanie plików, wyszukiwanie w logach, twoje wzmianki, ustawienia tej rozmowy, Bezpieczny czat, Ustawienia, Sieci i więcej. Na kanale Narzędzia kanału, obok pola wiadomości, zawierają temat, tryby i narzędzia operatora. Zamknij menu przyciskiem Wstecz.</string>
     <string name="tour_skip_step">Pomiń krok</string>
     <string name="tour_end">Zakończ przewodnik</string>
+    <string name="tour_back_hint">Wstecz nie kończy przewodnika. Aby wyjść, użyj Zakończ przewodnik.</string>
     <string name="tour_step_done">Gotowe.</string>
     <string name="tour_step_announce">Krok %1$d z %2$d: %3$s. %4$s</string>
     <string name="tour_settings_title">Wygląd i ustawienia</string>

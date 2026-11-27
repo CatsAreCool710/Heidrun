@@ -453,6 +453,7 @@
     <string name="tour_close_more_body">A További műveletek, jobb felül, tartalmazza a csatornalistát, a fájlátviteleket, a naplókeresést, az említéseidet, a beszélgetés beállításait, a Biztonságos csevegést, a Beállításokat, a Hálózatokat és még többet. Csatornában a Csatornaeszközök, az üzenetmező mellett, tartalmazza a témát, a módokat és az operátori eszközöket. Zárd be a menüt a Vissza gombbal.</string>
     <string name="tour_skip_step">Lépés kihagyása</string>
     <string name="tour_end">Bemutató vége</string>
+    <string name="tour_back_hint">A Vissza nem lép ki a bemutatóból. Kilépéshez használd a Bemutató vége gombot.</string>
     <string name="tour_step_done">Kész.</string>
     <string name="tour_step_announce">%1$d. lépés / %2$d: %3$s. %4$s</string>
     <string name="tour_settings_title">Megjelenés &amp; beállítások</string>

@@ -453,6 +453,7 @@
     <string name="tour_close_more_body">右上角的“更多操作”包含频道列表、文件传输、日志搜索、提及你的消息、此对话的设置、安全聊天、设置、网络等。在频道中，消息框旁的“频道工具”包含主题、模式和管理员工具。 按“返回”关闭菜单。</string>
     <string name="tour_skip_step">跳过此步</string>
     <string name="tour_end">结束导览</string>
+    <string name="tour_back_hint">“返回”不会退出导览。要退出，请使用“结束导览”。</string>
     <string name="tour_step_done">完成。</string>
     <string name="tour_step_announce">第 %1$d 步，共 %2$d 步：%3$s。%4$s</string>
     <string name="tour_settings_title">外观与设置</string>

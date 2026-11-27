@@ -453,6 +453,7 @@
     <string name="tour_close_more_body">Plus d\'actions, en haut à droite, contient la liste des salons, les transferts de fichiers, la recherche dans les journaux, vos mentions, les réglages de cette conversation, Discussion sécurisée, Paramètres, Réseaux et plus. Dans un salon, Outils du salon, à côté du champ de message, contient le sujet, les modes et les outils d\'opérateur. Fermez le menu avec Retour.</string>
     <string name="tour_skip_step">Passer l\'étape</string>
     <string name="tour_end">Terminer la visite</string>
+    <string name="tour_back_hint">Retour ne quitte pas la visite. Pour la quitter, utilisez Terminer la visite.</string>
     <string name="tour_step_done">Fait.</string>
     <string name="tour_step_announce">Étape %1$d sur %2$d : %3$s. %4$s</string>
     <string name="tour_settings_title">Apparence et paramètres</string>

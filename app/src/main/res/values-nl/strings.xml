@@ -453,6 +453,7 @@
     <string name="tour_close_more_body">Meer acties, rechtsboven, heeft de kanaallijst, bestandsoverdrachten, zoeken in logs, je vermeldingen, de instellingen van dit gesprek, Beveiligde chat, Instellingen, Netwerken en meer. In een kanaal heeft Kanaalhulpmiddelen, naast het berichtveld, het onderwerp, de modi en de operatorhulpmiddelen. Sluit het menu met Terug.</string>
     <string name="tour_skip_step">Stap overslaan</string>
     <string name="tour_end">Rondleiding beëindigen</string>
+    <string name="tour_back_hint">Terug verlaat de rondleiding niet. Gebruik Rondleiding beëindigen om te stoppen.</string>
     <string name="tour_step_done">Gelukt.</string>
     <string name="tour_step_announce">Stap %1$d van %2$d: %3$s. %4$s</string>
     <string name="tour_settings_title">Uiterlijk &amp; instellingen</string>

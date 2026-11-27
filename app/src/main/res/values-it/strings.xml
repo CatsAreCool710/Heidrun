@@ -453,6 +453,7 @@
     <string name="tour_close_more_body">Altre azioni, in alto a destra, contiene l\'elenco dei canali, i trasferimenti di file, la ricerca nei log, le tue menzioni, le impostazioni di questa conversazione, Chat sicura, Impostazioni, Reti e altro. In un canale, Strumenti del canale, accanto al campo del messaggio, contiene l\'argomento, le modalità e gli strumenti da operatore. Chiudi il menu con Indietro.</string>
     <string name="tour_skip_step">Salta passaggio</string>
     <string name="tour_end">Termina il tour</string>
+    <string name="tour_back_hint">Indietro non esce dal tour. Per uscire, usa Termina il tour.</string>
     <string name="tour_step_done">Fatto.</string>
     <string name="tour_step_announce">Passaggio %1$d di %2$d: %3$s. %4$s</string>
     <string name="tour_settings_title">Aspetto e impostazioni</string>

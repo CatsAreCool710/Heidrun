@@ -453,6 +453,7 @@
     <string name="tour_close_more_body">«Другие действия» справа вверху: список каналов, передача файлов, поиск по журналам, ваши упоминания, настройки этого разговора, защищённый чат, настройки, сети и другое. В канале «Инструменты канала» рядом с полем сообщения содержат тему, режимы и инструменты оператора. Закройте меню кнопкой «Назад».</string>
     <string name="tour_skip_step">Пропустить шаг</string>
     <string name="tour_end">Завершить тур</string>
+    <string name="tour_back_hint">«Назад» не выходит из тура. Чтобы выйти, используйте «Завершить тур».</string>
     <string name="tour_step_done">Готово.</string>
     <string name="tour_step_announce">Шаг %1$d из %2$d: %3$s. %4$s</string>
     <string name="tour_settings_title">Внешний вид и настройки</string>

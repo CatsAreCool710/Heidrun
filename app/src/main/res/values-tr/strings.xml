@@ -453,6 +453,7 @@
     <string name="tour_close_more_body">Sağ üstteki Diğer işlemler; kanal listesi, dosya aktarımları, günlük araması, bahsedilmeleriniz, bu sohbetin ayarları, Güvenli sohbet, Ayarlar, Ağlar ve daha fazlasını içerir. Bir kanalda, mesaj alanının yanındaki Kanal araçları konu, modlar ve operatör araçlarını içerir. Menüyü Geri ile kapatın.</string>
     <string name="tour_skip_step">Adımı atla</string>
     <string name="tour_end">Turu bitir</string>
+    <string name="tour_back_hint">Geri, turdan çıkmaz. Çıkmak için Turu bitir\'i kullanın.</string>
     <string name="tour_step_done">Tamam.</string>
     <string name="tour_step_announce">Adım %1$d/%2$d: %3$s. %4$s</string>
     <string name="tour_settings_title">Görünüm ve ayarlar</string>

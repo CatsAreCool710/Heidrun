@@ -362,9 +362,15 @@ fun AppRoot(
         ) {
 
             // Tour back handling: step back, or exit the tour on the first step.
-            // Back belongs to the app while a step asks for something (closing the list or the
-            // menu with Back is what the step wants); otherwise it steps back through the tour.
-            BackHandler(enabled = tourActive && currentTourStep?.waitFor == null) {
+            // Back steps back through the tour. While a step asks for something, the app's own Back
+            // (closing the list or the menu, which is what the step wants) comes first; Back that
+            // would leave the app says how to leave the tour instead, as SandFly's tutorial does.
+            val tourBackHint = stringResource(R.string.tour_back_hint)
+            BackHandler(enabled = tourActive) {
+                if (currentTourStep?.waitFor != null) {
+                    vm.speakNow(tourBackHint)
+                    return@BackHandler
+                }
                 if (tourStepIndex > 0) tourStepIndex -= 1 else finishTour()
             }
 

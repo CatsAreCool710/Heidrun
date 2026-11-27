@@ -453,6 +453,7 @@
     <string name="tour_close_more_body">右上の「その他の操作」には、チャンネル一覧、ファイル転送、ログ検索、あなたへのメンション、この会話の設定、セキュアチャット、設定、ネットワークなどがあります。チャンネルでは、メッセージ欄の横の「チャンネルツール」にトピック、モード、オペレーター用ツールがあります。 「戻る」でメニューを閉じてください。</string>
     <string name="tour_skip_step">ステップをスキップ</string>
     <string name="tour_end">ツアーを終了</string>
+    <string name="tour_back_hint">「戻る」ではツアーを終了しません。終了するには「ツアーを終了」を使ってください。</string>
     <string name="tour_step_done">できました。</string>
     <string name="tour_step_announce">ステップ %1$d/%2$d: %3$s。%4$s</string>
     <string name="tour_settings_title">外観と設定</string>

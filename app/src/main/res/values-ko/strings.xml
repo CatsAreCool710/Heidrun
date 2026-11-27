@@ -453,6 +453,7 @@
     <string name="tour_close_more_body">오른쪽 위의 기타 작업에는 채널 목록, 파일 전송, 로그 검색, 나를 언급한 메시지, 이 대화의 설정, 보안 채팅, 설정, 네트워크 등이 있습니다. 채널에서는 메시지 입력란 옆의 채널 도구에 주제, 모드, 운영자 도구가 있습니다. 뒤로로 메뉴를 닫으세요.</string>
     <string name="tour_skip_step">단계 건너뛰기</string>
     <string name="tour_end">둘러보기 끝내기</string>
+    <string name="tour_back_hint">뒤로로는 둘러보기를 나가지 않습니다. 나가려면 둘러보기 끝내기를 쓰세요.</string>
     <string name="tour_step_done">완료했습니다.</string>
     <string name="tour_step_announce">%2$d단계 중 %1$d단계: %3$s. %4$s</string>
     <string name="tour_settings_title">모양 및 설정</string>

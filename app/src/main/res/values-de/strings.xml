@@ -453,6 +453,7 @@
     <string name="tour_close_more_body">Weitere Aktionen, oben rechts, enthält die Kanalliste, Dateiübertragungen, die Protokollsuche, deine Erwähnungen, die Einstellungen dieser Unterhaltung, Sicherer Chat, Einstellungen, Netzwerke und mehr. In einem Kanal hat Kanalwerkzeuge neben dem Nachrichtenfeld das Thema, die Modi und die Operator-Werkzeuge. Schließe das Menü mit Zurück.</string>
     <string name="tour_skip_step">Schritt überspringen</string>
     <string name="tour_end">Tour beenden</string>
+    <string name="tour_back_hint">Zurück verlässt die Tour nicht. Zum Verlassen nimm „Tour beenden“.</string>
     <string name="tour_step_done">Erledigt.</string>
     <string name="tour_step_announce">Schritt %1$d von %2$d: %3$s. %4$s</string>
     <string name="tour_settings_title">Darstellung &amp; Einstellungen</string>

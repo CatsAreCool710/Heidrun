@@ -453,6 +453,7 @@
     <string name="tour_close_more_body">«Інші дії» вгорі праворуч: список каналів, передавання файлів, пошук у журналах, ваші згадки, налаштування цієї розмови, захищений чат, налаштування, мережі тощо. У каналі «Інструменти каналу» поруч із полем повідомлення містять тему, режими й інструменти оператора. Закрийте меню кнопкою «Назад».</string>
     <string name="tour_skip_step">Пропустити крок</string>
     <string name="tour_end">Завершити тур</string>
+    <string name="tour_back_hint">«Назад» не виходить із туру. Щоб вийти, скористайтеся «Завершити тур».</string>
     <string name="tour_step_done">Готово.</string>
     <string name="tour_step_announce">Крок %1$d з %2$d: %3$s. %4$s</string>
     <string name="tour_settings_title">Вигляд &amp; налаштування</string>

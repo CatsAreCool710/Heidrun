@@ -118,6 +118,14 @@ android {
         getByName("debug") {
             applicationIdSuffix = ".debug"
         }
+        // For testing screens on a phone: a debug build that installs beside the debug app,
+        // with data of its own. Block its network before running it, so it can't reach a server:
+        //   adb shell cmd connectivity set-package-networking-enabled false fail.terrible.dev.heydrun.uitest
+        create("uitest") {
+            initWith(getByName("debug"))
+            applicationIdSuffix = ".uitest"
+            matchingFallbacks += "debug"
+        }
         getByName("release") {
             isMinifyEnabled = true
             isShrinkResources = true

@@ -334,7 +334,7 @@ internal fun ChatMessagesPane(
                 availableWidthPx = motdAvailableWidthPx,
                 style = motdStyle,
                 artDetectionEnabled = state.settings.artDetectionEnabled,
-                shownAsText = artShownAsText.toSet(),
+                shownAsText = remember(artShownAsText) { artShownAsText.toSet() },
             )
             // Final guard: drop any item whose key duplicates an earlier one. This
             // should already be impossible (UiMessage ids are AtomicLong-generated and
@@ -344,7 +344,7 @@ internal fun ChatMessagesPane(
             // cheaper than a crash. List traversal here is O(n) and runs only when
             // displayItems changes (i.e. once per buffer mutation), not per frame.
             val groupPresence = state.settings.groupPresence
-            val presenceShownSet = presenceShown.toSet()
+            val presenceShownSet = remember(presenceShown) { presenceShown.toSet() }
             val displayItems = remember(rawDisplayItems, groupPresence, presenceShownSet) {
                 (if (groupPresence) foldPresence(rawDisplayItems, presenceShownSet) else rawDisplayItems)
                     .distinctBy { it.key }
@@ -393,11 +393,14 @@ internal fun ChatMessagesPane(
             // always knows the current display-item index of the first unread message.
             // firstUnreadIndex >= 0 means there are unread messages; show button even
             // when the user hasn't scrolled up yet (that's exactly when they need it).
-            onUnreadScrollTargetChange(if (firstUnreadIndex >= 0)
+            // Written after composition, not during it: a state written while composing is a
+            // backwards write that recomposes again.
+            val unreadTarget = if (firstUnreadIndex >= 0)
                 if (unreadDisplayIdx >= 0) unreadDisplayIdx
                 else if (reversedUnreadIndex in reversedMessages.indices) reversedUnreadIndex
                 else -1
-            else -1)
+            else -1
+            LaunchedEffect(unreadTarget) { onUnreadScrollTargetChange(unreadTarget) }
 
         // SelectionContainer is deliberately not used: around a LazyColumn it throws when items
         // are recycled mid-drag. Copying goes through the long-press sheet (one message) and
@@ -614,7 +617,7 @@ internal fun ChatMessagesPane(
                         nickStyle = state.settings.nickStyle,
                         timestampColor = state.settings.timestampColorInt?.let { Color(it) },
                         isFlickering = flickerMsgId == m.id,
-                        flickerAlphaValue = flickerAlpha.value,
+                        flickerAlpha = { flickerAlpha.value },
                         isFindMatch = isFindMatch,
                         isFindCurrent = isFindMatch &&
                             findOverlay.run { matchIds.getOrNull(currentIndex) } == m.id,

@@ -145,7 +145,8 @@ internal fun SingleMessageItem(
     timestampColor: Color?,
     // Pre-computed booleans so the item doesn't capture find/flicker state objects.
     isFlickering: Boolean,
-    flickerAlphaValue: Float,       // Float, not Animatable, so Compose sees a stable param
+    /** The flash's strength, read while drawing, so only this row redraws as it fades. */
+    flickerAlpha: () -> Float,
     isFindMatch: Boolean,
     isFindCurrent: Boolean,
     findHighlight: String?,
@@ -400,9 +401,9 @@ internal fun SingleMessageItem(
                 .focusHighlight()
                 .then(
                     when {
-                        isFlickering  -> Modifier.background(
-                            MaterialTheme.colorScheme.primary.copy(alpha = flickerAlphaValue)
-                        )
+                        isFlickering  -> MaterialTheme.colorScheme.primary.let { flash ->
+                            Modifier.drawBehind { drawRect(flash.copy(alpha = flickerAlpha())) }
+                        }
                         isFindCurrent -> Modifier.background(
                             MaterialTheme.colorScheme.tertiary.copy(alpha = 0.25f)
                         )

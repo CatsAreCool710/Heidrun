@@ -76,6 +76,9 @@
     <string name="chat_group_format">Ora e nick</string>
     <string name="section_highlights">Evidenziazioni</string>
     <string name="section_irc">IRC</string>
+    <string name="irc_group_sent">Messaggi che invii</string>
+    <string name="irc_group_connection">Connessione</string>
+    <string name="irc_group_tools">Strumenti</string>
     <string name="section_notifications">Notifiche</string>
     <string name="section_logging">Registrazione</string>
     <string name="section_privacy">Privacy</string>

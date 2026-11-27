@@ -76,6 +76,9 @@
     <string name="chat_group_format">Saat ve rumuzlar</string>
     <string name="section_highlights">Vurgulamalar</string>
     <string name="section_irc">IRC</string>
+    <string name="irc_group_sent">Gönderdiğiniz mesajlar</string>
+    <string name="irc_group_connection">Bağlantı</string>
+    <string name="irc_group_tools">Araçlar</string>
     <string name="section_notifications">Bildirimler</string>
     <string name="section_logging">Günlük</string>
     <string name="section_privacy">Gizlilik</string>

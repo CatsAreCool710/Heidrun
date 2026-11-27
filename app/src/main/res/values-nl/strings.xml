@@ -76,6 +76,9 @@
     <string name="chat_group_format">Tijd en nicks</string>
     <string name="section_highlights">Markeringen</string>
     <string name="section_irc">IRC</string>
+    <string name="irc_group_sent">Berichten die je stuurt</string>
+    <string name="irc_group_connection">Verbinding</string>
+    <string name="irc_group_tools">Hulpmiddelen</string>
     <string name="section_notifications">Meldingen</string>
     <string name="section_logging">Logboek</string>
     <string name="section_privacy">Privacy</string>

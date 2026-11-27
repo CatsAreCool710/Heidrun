@@ -76,6 +76,9 @@
     <string name="chat_group_format">Час і ніки</string>
     <string name="section_highlights">Виділення</string>
     <string name="section_irc">IRC</string>
+    <string name="irc_group_sent">Ваші повідомлення</string>
+    <string name="irc_group_connection">З\'єднання</string>
+    <string name="irc_group_tools">Інструменти</string>
     <string name="section_notifications">Сповіщення</string>
     <string name="section_logging">Журналювання</string>
     <string name="section_privacy">Приватність</string>

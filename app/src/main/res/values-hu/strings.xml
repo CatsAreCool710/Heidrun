@@ -76,6 +76,9 @@
     <string name="chat_group_format">Idő és becenevek</string>
     <string name="section_highlights">Kiemelések</string>
     <string name="section_irc">IRC</string>
+    <string name="irc_group_sent">Elküldött üzenetek</string>
+    <string name="irc_group_connection">Kapcsolat</string>
+    <string name="irc_group_tools">Eszközök</string>
     <string name="section_notifications">Értesítések</string>
     <string name="section_logging">Naplózás</string>
     <string name="section_privacy">Adatvédelem</string>

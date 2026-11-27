@@ -70,64 +70,7 @@ internal fun LazyListScope.ircSettings(
 ) {
     var showBatteryHelpDialog by showBatteryHelpDialogState
 if (onePage) item(key = "hdr_IRC") { OnePageHeader(SettingsCategory.IRC) }
-
-item(key = "set_44") {
-    Card(Modifier.fillMaxWidth()) {
-        Row(
-            Modifier.fillMaxWidth().padding(12.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column(Modifier.weight(1f)) {
-                Text(stringResource(R.string.setting_ignore_list), style = MaterialTheme.typography.titleSmall)
-                Text(stringResource(R.string.setting_ignore_list_desc), style = MaterialTheme.typography.bodySmall)
-            }
-            OutlinedButton(onClick = onOpenIgnoreList, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) { Text(stringResource(R.string.manage)) }
-        }
-    }
-}
-
-item(key = "set_45") {
-    Card(Modifier.fillMaxWidth()) {
-        Row(
-            Modifier.fillMaxWidth().padding(12.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column(Modifier.weight(1f)) {
-                Text(stringResource(R.string.settings_scripts), style = MaterialTheme.typography.titleSmall)
-                Text(stringResource(R.string.settings_scripts_desc), style = MaterialTheme.typography.bodySmall)
-            }
-            OutlinedButton(onClick = onOpenScripts, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) { Text(stringResource(R.string.manage)) }
-        }
-    }
-}
-
-item(key = "set_46") {
-    Column(Modifier.fillMaxWidth()) {
-        SettingToggle(stringResource(R.string.setting_script_images), s.scriptImagesEnabled, description = stringResource(R.string.setting_script_images_desc)) {
-            onUpdate { copy(scriptImagesEnabled = !scriptImagesEnabled) }
-        }
-    }
-}
-
-item(key = "set_47") {
-    Card(Modifier.fillMaxWidth()) {
-        Row(
-            Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(16.dp)).toggleable(value = s.rawLog, role = Role.Switch, onValueChange = { want -> onUpdate { copy(rawLog = want) } }).padding(12.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column(Modifier.weight(1f)) {
-                Text(stringResource(R.string.settings_raw_log), style = MaterialTheme.typography.titleSmall)
-                Text(stringResource(R.string.settings_raw_log_desc), style = MaterialTheme.typography.bodySmall)
-            }
-            Switch(
-                checked = s.rawLog,
-                onCheckedChange = null,
-                modifier = Modifier.minimumInteractiveComponentSize(),
-            )
-        }
-    }
-}
-
+item(key = "irc_hdr_sent") { SettingsSubheading(stringResource(R.string.irc_group_sent)) }
 item(key = "set_48") {
     OutlinedTextField(
         value = s.quitMessage,
@@ -137,7 +80,6 @@ item(key = "set_48") {
         singleLine = true
     )
 }
-
 item(key = "set_49") {
     OutlinedTextField(
         value = s.partMessage,
@@ -168,36 +110,7 @@ item(key = "np_format") {
         singleLine = true
     )
 }
-item(key = "set_50") {
-    Column(Modifier.fillMaxWidth()) {
-        SettingToggle(stringResource(R.string.setting_auto_away), s.autoAwayEnabled, description = stringResource(R.string.setting_auto_away_desc)) {
-            onUpdate { copy(autoAwayEnabled = !autoAwayEnabled) }
-        }
-        if (s.autoAwayEnabled) {
-            Spacer(Modifier.height(8.dp))
-            NumberSettingField(
-                value = s.autoAwayMinutes,
-                range = 1..240,
-                onCommit = { n -> onUpdate { copy(autoAwayMinutes = n) } },
-                label = { Text(stringResource(R.string.setting_auto_away_minutes)) },
-                modifier = Modifier.widthIn(max = 220.dp),
-            )
-            Spacer(Modifier.height(8.dp))
-            OutlinedTextField(
-                value = s.autoAwayMessage,
-                onValueChange = { v -> onUpdate { copy(autoAwayMessage = v) } },
-                label = { Text(stringResource(R.string.setting_auto_away_message)) },
-                placeholder = { Text(stringResource(R.string.auto_away_default)) },
-                singleLine = true,
-                modifier = Modifier.fillMaxWidth(),
-            )
-            SettingToggle(stringResource(R.string.setting_auto_away_bouncers), s.autoAwayOnBouncers, description = stringResource(R.string.setting_auto_away_bouncers_desc)) {
-                onUpdate { copy(autoAwayOnBouncers = !autoAwayOnBouncers) }
-            }
-        }
-    }
-}
-item(key = "set_51") { SettingToggle(stringResource(R.string.setting_connection_status), s.showConnectionStatusNotification) { onUpdate { copy(showConnectionStatusNotification = !showConnectionStatusNotification) } } }
+item(key = "irc_hdr_connection") { SettingsSubheading(stringResource(R.string.irc_group_connection)) }
 item(key = "set_52") {
     SettingToggle(
         stringResource(R.string.setting_keep_alive),
@@ -222,7 +135,7 @@ item(key = "set_52") {
         }
     }
 }
-
+item(key = "set_51") { SettingToggle(stringResource(R.string.setting_connection_status), s.showConnectionStatusNotification) { onUpdate { copy(showConnectionStatusNotification = !showConnectionStatusNotification) } } }
 item(key = "set_53") {
     // Only meaningful with keep-alive on: without the foreground service a
     // boot-time connection is killed almost immediately, so the toggle is
@@ -272,9 +185,75 @@ item(key = "set_53") {
         }
     }
 }
-
 item(key = "set_54") { SettingToggle(stringResource(R.string.setting_auto_reconnect), s.autoReconnectEnabled) { onUpdate { copy(autoReconnectEnabled = !autoReconnectEnabled) } } }
-
+item(key = "set_56") {
+    Column(Modifier.fillMaxWidth()) {
+        Text(stringResource(R.string.setting_reconnect_interval), style = MaterialTheme.typography.titleSmall)
+        Text(stringResource(R.string.setting_reconnect_interval_desc), style = MaterialTheme.typography.bodySmall)
+        Spacer(Modifier.height(8.dp))
+        NumberSettingField(
+            value = s.autoReconnectDelaySec,
+            range = 5..600,
+            onCommit = { n -> onUpdate { copy(autoReconnectDelaySec = n) } },
+            label = { Text(stringResource(R.string.setting_seconds)) },
+            enabled = s.autoReconnectEnabled,
+            modifier = Modifier.widthIn(max = 180.dp)
+        )
+    }
+}
+item(key = "set_57") {
+    Column(Modifier.fillMaxWidth()) {
+        SettingToggle(stringResource(R.string.setting_rejoin_on_kick), s.rejoinOnKick) {
+            onUpdate { copy(rejoinOnKick = !rejoinOnKick) }
+        }
+        Text(
+            stringResource(R.string.setting_rejoin_on_kick_desc),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+    }
+}
+item(key = "set_58") {
+    Column(Modifier.fillMaxWidth()) {
+        SettingToggle(stringResource(R.string.setting_nick_regain), s.nickRegainEnabled) {
+            onUpdate { copy(nickRegainEnabled = !nickRegainEnabled) }
+        }
+        Text(
+            stringResource(R.string.setting_nick_regain_desc),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+    }
+}
+item(key = "set_50") {
+    Column(Modifier.fillMaxWidth()) {
+        SettingToggle(stringResource(R.string.setting_auto_away), s.autoAwayEnabled, description = stringResource(R.string.setting_auto_away_desc)) {
+            onUpdate { copy(autoAwayEnabled = !autoAwayEnabled) }
+        }
+        if (s.autoAwayEnabled) {
+            Spacer(Modifier.height(8.dp))
+            NumberSettingField(
+                value = s.autoAwayMinutes,
+                range = 1..240,
+                onCommit = { n -> onUpdate { copy(autoAwayMinutes = n) } },
+                label = { Text(stringResource(R.string.setting_auto_away_minutes)) },
+                modifier = Modifier.widthIn(max = 220.dp),
+            )
+            Spacer(Modifier.height(8.dp))
+            OutlinedTextField(
+                value = s.autoAwayMessage,
+                onValueChange = { v -> onUpdate { copy(autoAwayMessage = v) } },
+                label = { Text(stringResource(R.string.setting_auto_away_message)) },
+                placeholder = { Text(stringResource(R.string.auto_away_default)) },
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth(),
+            )
+            SettingToggle(stringResource(R.string.setting_auto_away_bouncers), s.autoAwayOnBouncers, description = stringResource(R.string.setting_auto_away_bouncers_desc)) {
+                onUpdate { copy(autoAwayOnBouncers = !autoAwayOnBouncers) }
+            }
+        }
+    }
+}
 item(key = "set_55") {
     // Web Push. Needs both a distributor app on the device and a server that supports the extension
     val distributors = remember { com.boxlabs.hexdroid.push.WebPushManager.availableDistributors(ctx) }
@@ -328,46 +307,59 @@ item(key = "set_55") {
         }
     }
 }
-
-item(key = "set_56") {
-    Column(Modifier.fillMaxWidth()) {
-        Text(stringResource(R.string.setting_reconnect_interval), style = MaterialTheme.typography.titleSmall)
-        Text(stringResource(R.string.setting_reconnect_interval_desc), style = MaterialTheme.typography.bodySmall)
-        Spacer(Modifier.height(8.dp))
-        NumberSettingField(
-            value = s.autoReconnectDelaySec,
-            range = 5..600,
-            onCommit = { n -> onUpdate { copy(autoReconnectDelaySec = n) } },
-            label = { Text(stringResource(R.string.setting_seconds)) },
-            enabled = s.autoReconnectEnabled,
-            modifier = Modifier.widthIn(max = 180.dp)
-        )
-    }
-}
-
-item(key = "set_57") {
-    Column(Modifier.fillMaxWidth()) {
-        SettingToggle(stringResource(R.string.setting_rejoin_on_kick), s.rejoinOnKick) {
-            onUpdate { copy(rejoinOnKick = !rejoinOnKick) }
+item(key = "irc_hdr_tools") { SettingsSubheading(stringResource(R.string.irc_group_tools)) }
+item(key = "set_44") {
+    Card(Modifier.fillMaxWidth()) {
+        Row(
+            Modifier.fillMaxWidth().padding(12.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(R.string.setting_ignore_list), style = MaterialTheme.typography.titleSmall)
+                Text(stringResource(R.string.setting_ignore_list_desc), style = MaterialTheme.typography.bodySmall)
+            }
+            OutlinedButton(onClick = onOpenIgnoreList, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) { Text(stringResource(R.string.manage)) }
         }
-        Text(
-            stringResource(R.string.setting_rejoin_on_kick_desc),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
+    }
+}
+item(key = "set_45") {
+    Card(Modifier.fillMaxWidth()) {
+        Row(
+            Modifier.fillMaxWidth().padding(12.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(R.string.settings_scripts), style = MaterialTheme.typography.titleSmall)
+                Text(stringResource(R.string.settings_scripts_desc), style = MaterialTheme.typography.bodySmall)
+            }
+            OutlinedButton(onClick = onOpenScripts, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) { Text(stringResource(R.string.manage)) }
+        }
+    }
+}
+item(key = "set_46") {
+    Column(Modifier.fillMaxWidth()) {
+        SettingToggle(stringResource(R.string.setting_script_images), s.scriptImagesEnabled, description = stringResource(R.string.setting_script_images_desc)) {
+            onUpdate { copy(scriptImagesEnabled = !scriptImagesEnabled) }
+        }
+    }
+}
+item(key = "set_47") {
+    Card(Modifier.fillMaxWidth()) {
+        Row(
+            Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(16.dp)).toggleable(value = s.rawLog, role = Role.Switch, onValueChange = { want -> onUpdate { copy(rawLog = want) } }).padding(12.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(R.string.settings_raw_log), style = MaterialTheme.typography.titleSmall)
+                Text(stringResource(R.string.settings_raw_log_desc), style = MaterialTheme.typography.bodySmall)
+            }
+            Switch(
+                checked = s.rawLog,
+                onCheckedChange = null,
+                modifier = Modifier.minimumInteractiveComponentSize(),
+            )
+        }
     }
 }
 
-item(key = "set_58") {
-    Column(Modifier.fillMaxWidth()) {
-        SettingToggle(stringResource(R.string.setting_nick_regain), s.nickRegainEnabled) {
-            onUpdate { copy(nickRegainEnabled = !nickRegainEnabled) }
-        }
-        Text(
-            stringResource(R.string.setting_nick_regain_desc),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-    }
-}
 }

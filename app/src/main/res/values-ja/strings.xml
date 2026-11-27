@@ -76,6 +76,9 @@
     <string name="chat_group_format">時刻とニックネーム</string>
     <string name="section_highlights">ハイライト</string>
     <string name="section_irc">IRC</string>
+    <string name="irc_group_sent">送信するメッセージ</string>
+    <string name="irc_group_connection">接続</string>
+    <string name="irc_group_tools">ツール</string>
     <string name="section_notifications">通知</string>
     <string name="section_logging">ログ</string>
     <string name="section_privacy">プライバシー</string>

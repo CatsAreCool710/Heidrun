@@ -76,6 +76,9 @@
     <string name="chat_group_format">时间和昵称</string>
     <string name="section_highlights">高亮</string>
     <string name="section_irc">IRC</string>
+    <string name="irc_group_sent">你发送的消息</string>
+    <string name="irc_group_connection">连接</string>
+    <string name="irc_group_tools">工具</string>
     <string name="section_notifications">通知</string>
     <string name="section_logging">日志</string>
     <string name="section_privacy">隐私</string>

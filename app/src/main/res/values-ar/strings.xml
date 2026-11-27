@@ -76,6 +76,9 @@
     <string name="chat_group_format">الوقت والأسماء</string>
     <string name="section_highlights">التمييز</string>
     <string name="section_irc">IRC</string>
+    <string name="irc_group_sent">الرسائل التي ترسلها</string>
+    <string name="irc_group_connection">الاتصال</string>
+    <string name="irc_group_tools">الأدوات</string>
     <string name="section_notifications">الإشعارات</string>
     <string name="section_logging">السجلات</string>
     <string name="section_privacy">الخصوصية</string>

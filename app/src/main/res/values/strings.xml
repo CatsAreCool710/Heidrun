@@ -76,6 +76,9 @@
     <string name="chat_group_format">Time and nicks</string>
     <string name="section_highlights">Highlights</string>
     <string name="section_irc">IRC</string>
+    <string name="irc_group_sent">Messages you send</string>
+    <string name="irc_group_connection">Connection</string>
+    <string name="irc_group_tools">Tools</string>
     <string name="section_notifications">Notifications</string>
     <string name="section_logging">Logging</string>
     <string name="section_privacy">Privacy</string>

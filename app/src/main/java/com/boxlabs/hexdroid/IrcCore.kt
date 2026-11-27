@@ -350,6 +350,12 @@ class IrcClient(val config: IrcConfig) {
      * the post-loop Disconnected can report why we closed rather than guessing from text.
      */
     @Volatile private var lastQuitCode: DisconnectCode = DisconnectCode.USER_QUIT
+    /**
+     * Why we closed the socket ourselves without the user asking (ping timeout, registration
+     * timeout, a failed write). The read loop then ends with EOF or "Socket closed", which says
+     * nothing; this is reported instead.
+     */
+    @Volatile private var localCloseCause: Pair<String, DisconnectCode>? = null
     private var triedAltNick = false
     /** The last nick sent from the nick-in-use fallback below, before registration. */
     private var lastNickTried: String? = null
@@ -2263,6 +2269,7 @@ class IrcClient(val config: IrcConfig) {
                 if (!userClosing) {
                     lastQuitReason = friendlyErrorMessage(t)
                     lastQuitCode = errorCode(t)
+                    localCloseCause = (tr(R.string.core_disconnect_connection_error, lastQuitReason!!) to lastQuitCode)
                     runCatching { s.close() }
                 }
                 // If userClosing, this is expected (socket was closed while a write was pending)
@@ -2276,6 +2283,7 @@ class IrcClient(val config: IrcConfig) {
             if (!registered && !userClosing) {
                 lastQuitReason = tr(R.string.core_disconnect_registration_timeout)
                 lastQuitCode = DisconnectCode.REGISTRATION_TIMEOUT
+                localCloseCause = (lastQuitReason!! to lastQuitCode)
                 send(IrcEvent.Error(
                     tr(
                         R.string.core_error_registration_timeout,
@@ -2310,6 +2318,7 @@ class IrcClient(val config: IrcConfig) {
                 if (!userClosing && now - lastInboundAtMs > ConnectionConstants.PING_TIMEOUT_MS) {
                     lastQuitReason = tr(R.string.core_disconnect_ping_timeout)
                     lastQuitCode = DisconnectCode.PING_TIMEOUT
+                    localCloseCause = (lastQuitReason!! to lastQuitCode)
                     runCatching { s.close() }
                     continue
                 }
@@ -2919,12 +2928,18 @@ class IrcClient(val config: IrcConfig) {
 					lastQuitCode,
 				)
 			} else {
-				sendDisconnectedOnce(tr(R.string.core_disconnected), DisconnectCode.EOF)
+				val cause = localCloseCause
+				if (cause != null) sendDisconnectedOnce(cause.first, cause.second)
+				else sendDisconnectedOnce(tr(R.string.core_disconnected), DisconnectCode.EOF)
 			}
 		} catch (t: Throwable) {
 			val msg = friendlyErrorMessage(t)
+			val cause = localCloseCause
 			if (userClosing) {
 				sendDisconnectedOnce(lastQuitReason ?: tr(R.string.core_disconnected), lastQuitCode)
+			} else if (cause != null) {
+				// We closed the socket (watchdog or failed write): say why, not "Socket closed".
+				sendDisconnectedOnce(cause.first, cause.second)
 			} else if (t is java.net.SocketTimeoutException) {
 				// Read timeout: socket silent for 150 s (Doze/NAT killed it).
 				// Reconnect quietly without showing a red error banner.

@@ -59,9 +59,11 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
@@ -92,7 +94,14 @@ internal fun NicklistPane(
     sortedBaseNicks: List<String>,
     state: UiState,
     openNickActions: (String) -> Unit,
+    /** The most used nick actions, offered on each row to screen readers: private chat, whois, mention. */
+    onOpenQuery: (String) -> Unit = {},
+    onWhois: (String) -> Unit = {},
+    onMention: (String) -> Unit = {},
 ) {
+    val queryLabel = stringResource(R.string.nick_open_query)
+    val whoisLabel = stringResource(R.string.nick_whois)
+    val mentionLabel = stringResource(R.string.nick_mention)
     // Linear ramp from 10 sp at the narrowest pane (70 dp) to 20 sp at the widest (280 dp)
     //   70 dp  → 10.0 sp (portrait narrowest)
     //  110 dp  → 11.9 sp (landscape min)
@@ -157,7 +166,16 @@ internal fun NicklistPane(
                         )
                         // Read as "alice, op, away": the mode symbol in words, and the away
                         // state that is otherwise only a tint and a red or green dot.
-                        .semantics { if (rowState.isNotEmpty()) stateDescription = rowState }
+                        .semantics {
+                            if (rowState.isNotEmpty()) stateDescription = rowState
+                            // As messaging apps' member lists do: the usual actions in the actions
+                            // menu, and the full list a double-tap away.
+                            customActions = listOf(
+                                CustomAccessibilityAction(queryLabel) { onOpenQuery(cleaned); true },
+                                CustomAccessibilityAction(whoisLabel) { onWhois(cleaned); true },
+                                CustomAccessibilityAction(mentionLabel) { onMention(cleaned); true },
+                            )
+                        }
                         // Scales with the nick font so the gap stays proportional down to the
                         // 10sp minimum.
                         .padding(vertical = (nickFontSp * 0.08f).dp)

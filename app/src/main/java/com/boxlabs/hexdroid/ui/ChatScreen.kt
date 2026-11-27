@@ -971,6 +971,9 @@ fun ChatScreen(
             nickPrefix = ::nickPrefix,
             nicklist = nicklist,
             sortedBaseNicks = sortedBaseNicks,
+            onOpenQuery = { nick -> onSelectBuffer("$selNetId::$nick") },
+            onWhois = onWhois,
+            onMention = { nick -> mention(nick) },
             state = state,
             openNickActions = ::openNickActions,
         )

@@ -900,15 +900,17 @@ internal fun ChatComposer(
 											.padding(vertical = 9.dp),
 										contentAlignment = Alignment.CenterStart,
 									) {
-										if (input.text.isEmpty()) {
-											Text(
-												text = stringResource(R.string.chat_message_label),
-												color = MaterialTheme.colorScheme.onSurfaceVariant,
-												style = inputTextStyle,
-												maxLines = 1,
-												overflow = TextOverflow.Ellipsis,
-											)
-										}
+										// The field's name, kept once there's a draft (drawn in a transparent
+										// colour then), so a screen reader still says "Message" with what's
+										// typed, as text fields' labels do. Transparent text, unlike a zero
+										// alpha, stays in the accessibility tree.
+										Text(
+											text = stringResource(R.string.chat_message_label),
+											color = if (input.text.isEmpty()) MaterialTheme.colorScheme.onSurfaceVariant else Color.Transparent,
+											style = inputTextStyle,
+											maxLines = 1,
+											overflow = TextOverflow.Ellipsis,
+										)
 										innerTextField()
 									}
 									if (canAttach) {

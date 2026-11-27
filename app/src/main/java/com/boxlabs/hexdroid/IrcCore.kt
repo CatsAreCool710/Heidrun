@@ -2734,6 +2734,21 @@ class IrcClient(val config: IrcConfig) {
 								// replayed via chathistory is still classified correctly.
 								val isHistMl = isPlaybackHistory(mlState.openTags) ||
 									isHeuristicHistory(mlState.target, tagsTime, nowMs2)
+								// Each line of the batch is encrypted on its own, as single lines are:
+								// decrypt each, and mark the message encrypted only when all were.
+								val mlDecoded = mlState.parts.map { (part, _) ->
+									e2eCodec?.decryptIncoming(convo, part, currentNick, replay = isHistMl)
+								}
+								val mlText = if (mlDecoded.none { it?.outcome == com.boxlabs.hexdroid.crypto.E2eCodec.Outcome.DECRYPTED }) joined
+								else buildString {
+									for ((idx, part) in mlState.parts.withIndex()) {
+										if (idx > 0 && !part.second) append('\n')
+										append(mlDecoded[idx]?.text ?: part.first)
+									}
+								}
+								val mlEncryption = mlDecoded.firstOrNull()?.scheme?.takeIf {
+									mlDecoded.all { d -> d?.outcome == com.boxlabs.hexdroid.crypto.E2eCodec.Outcome.DECRYPTED }
+								}
 								val ownMl = if (nickEquals(from, currentNick) && !isPlaybackHistory(mlState.openTags)) {
 									confirmEcho(
 										notice = mlState.command.equals("NOTICE", ignoreCase = true),
@@ -2746,9 +2761,10 @@ class IrcClient(val config: IrcConfig) {
 									send(IrcEvent.Notice(
 										from = from,
 										target = convo,
-										text = joined,
+										text = mlText,
 										isPrivate = !isChan,
 										isServer = false,
+										encryption = mlEncryption,
 										timeMs = tagsTime,
 										isHistory = isHistMl,
 										msgId = msgid,
@@ -2758,8 +2774,9 @@ class IrcClient(val config: IrcConfig) {
 									send(IrcEvent.ChatMessage(
 										from = from,
 										target = convo,
-										text = joined,
+										text = mlText,
 										isPrivate = !isChan,
+										encryption = mlEncryption,
 										isAction = false,  // multiline never carries CTCP wrapping
 										multiline = true,
 										timeMs = tagsTime,

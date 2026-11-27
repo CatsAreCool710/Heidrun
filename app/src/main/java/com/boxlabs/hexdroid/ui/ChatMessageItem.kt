@@ -191,6 +191,10 @@ internal fun SingleMessageItem(
     onToggleSelected: () -> Unit,
     onLongPress: () -> Unit,
     onSwipeReply: () -> Unit,
+    /** Copy this message, offered to screen readers as an action. */
+    onCopy: (() -> Unit)? = null,
+    /** Ask to delete this message (message-redaction), or null where the server can't. */
+    onDelete: (() -> Unit)? = null,
     /** True briefly after a jump lands here, to move the screen reader's focus to this message. */
     a11yFocus: Boolean = false,
     /** A reply quote's jump finished at the message with this msgid. */
@@ -210,6 +214,12 @@ internal fun SingleMessageItem(
     val canSwipeReply = fromNick != null && !m.isMotd
     val actionsLabel = stringResource(R.string.chat_message_actions)
     val replyLabel = fromNick?.let { stringResource(R.string.chat_reply_to, baseNick(it)) }
+    val copyLabel = stringResource(R.string.copy)
+    val reactLabel = stringResource(R.string.chat_react_custom)
+    val deleteLabel = stringResource(R.string.chat_delete_message)
+    // React and delete name the message by its server msgid, so only messages with one offer them.
+    val reactId = m.msgId?.takeIf { fromNick != null && !m.isMotd && onAddReaction != null }
+    val canDelete = onDelete != null && m.msgId != null && fromNick != null && !m.isMotd
     val sendingLabel = stringResource(R.string.chat_sending)
     val notDeliveredLabel = stringResource(R.string.chat_not_delivered)
     val mentionLabel = stringResource(R.string.chat_mentions_you)
@@ -465,12 +475,15 @@ internal fun SingleMessageItem(
                         onClick(label = actionsLabel) { onLongPress(); true }
                     }
                     if (!copyRangeMode) {
-                        // Reply, and each link in the message, as actions alongside the
-                        // screen reader's own Links menu.
+                        // Reply, copy, react and delete, the sheet's usual actions, then each link
+                        // in the message, as actions alongside the screen reader's own Links menu.
                         customActions = listOfNotNull(
                             if (canSwipeReply && replyLabel != null)
                                 CustomAccessibilityAction(replyLabel) { onSwipeReply(); true }
                             else null,
+                            onCopy?.let { copy -> CustomAccessibilityAction(copyLabel) { copy(); true } },
+                            reactId?.let { id -> CustomAccessibilityAction(reactLabel) { onAddReaction?.invoke(id); true } },
+                            if (canDelete) CustomAccessibilityAction(deleteLabel) { onDelete?.invoke(); true } else null,
                         ) + linkUrls.zip(linkLabels) { url, label ->
                             CustomAccessibilityAction(label) { onAnnotationClick(ANN_URL, url); true }
                         } + channels.zip(channelLabels) { chan, label ->

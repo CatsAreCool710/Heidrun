@@ -1598,6 +1598,9 @@ fun ChatScreen(
             focusManager = focusManager,
             hasReachedUnread = hasReachedUnread,
             hasReactionSupport = hasReactionSupport,
+            onDeleteMessage = if (state.connections[selNetId]?.hasRedactionSupport == true && selBufName != "*server*") {
+                { id: String -> confirmRedact = Triple(selNetId, selBufName, id) }
+            } else null,
             historyBackfillAvailable = historyBackfillAvailable,
             isAtBottom = isAtBottom,
             isChannel = isChannel,

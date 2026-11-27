@@ -165,6 +165,8 @@ internal fun ChatMessagesPane(
     focusManager: androidx.compose.ui.focus.FocusManager,
     hasReachedUnread: Boolean,
     hasReactionSupport: Boolean,
+    /** Ask to delete the message with this msgid, or null where the server can't. */
+    onDeleteMessage: ((String) -> Unit)?,
     historyBackfillAvailable: Boolean,
     isAtBottom: Boolean,
     isChannel: Boolean,
@@ -668,6 +670,20 @@ internal fun ChatMessagesPane(
                         },
                         onLongPress = { onLongPressedMessageChange(m) },
                         onSwipeReply = { onPendingReplyChange(m) },
+                        onCopy = {
+                            // As the message actions' Copy: "<nick> text", without formatting codes.
+                            val plain = buildString {
+                                if (m.from != null) append("<${m.from}> ")
+                                append(stripIrcFormatting(m.text))
+                            }
+                            scope.launch {
+                                clipboard.setClipEntry(
+                                    android.content.ClipData.newPlainText("", plain).toClipEntry()
+                                )
+                            }
+                            announceCopied()
+                        },
+                        onDelete = m.msgId?.let { id -> onDeleteMessage?.let { delete -> { delete(id) } } },
                         // draft/metadata-2: shown after the nick, never instead of it.
                         // Suppressed when it merely repeats the nick.
                         displayName = m.from

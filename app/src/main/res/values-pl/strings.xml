@@ -264,6 +264,8 @@
     <string name="setting_mention_in_view_desc">Wzmianka lub wiadomość prywatna w oglądanej rozmowie nie pokazuje powiadomienia. To odtwarza jej dźwięk, a z wibracją przy wzmiance wibruje, nawet przy wyłączonych dźwiękach aplikacji.</string>
     <string name="setting_notify_while_open">Powiadamiaj, gdy Heydrun jest otwarty</string>
     <string name="setting_notify_while_open_desc">Wzmianki i prywatne wiadomości z innych rozmów pokazują powiadomienie nawet przy otwartym Heydrun. Gdy jest otwarty, ich dźwięk jest dźwiękiem aplikacji na wybranym kanale dźwięku; po wyjściu gra dźwięk powiadomienia. Wyłączone: grają tylko swój dźwięk, dopóki nie wyjdziesz z aplikacji.</string>
+    <string name="setting_notify_a11y_volume">Używaj głośności ułatwień dostępu, gdy Heydrun nie jest otwarty</string>
+    <string name="setting_notify_a11y_volume_desc">Domyślnie wyłączone. Powiadomienia o wzmiankach, słowach wyróżniających i prywatnych wiadomościach grają dźwięk z głośnością czytnika ekranu, nawet gdy telefon jest wyciszony, na wibracjach lub w trybie Nie przeszkadzać. Kategoria powiadomień bez dźwięku w Kategoriach powiadomień pozostaje cicha. Gdy Heydrun jest otwarty, jego dźwięki podążają za kanałem dźwięku.</string>
     <string name="setting_app_sounds">Odtwarzaj dźwięki w aplikacji</string>
     <string name="setting_app_sounds_desc">Krótkie dźwięki dla tego, o czym powiadomienia milczą, gdy Heydrun jest otwarty: wiadomości w rozmowie na ekranie, Twoje wiadomości oraz łączenie i rozłączanie.</string>
     <string name="setting_app_haptics">Wibruj w aplikacji</string>

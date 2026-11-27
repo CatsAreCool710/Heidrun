@@ -264,6 +264,8 @@
     <string name="setting_mention_in_view_desc">A mention or private message in the conversation you\'re looking at shows no notification. This plays its sound instead, and vibrates with Vibrate on highlight, even with in-app sounds off.</string>
     <string name="setting_notify_while_open">Notify while Heydrun is open</string>
     <string name="setting_notify_while_open_desc">Mentions and private messages in other conversations show a notification even while Heydrun is open. While it\'s open their sound is the app\'s own, on the Sound channel you chose; once you leave, the notification\'s sound plays. When off, they only play their sound until you leave the app.</string>
+    <string name="setting_notify_a11y_volume">Use the accessibility volume while Heydrun isn\'t open</string>
+    <string name="setting_notify_a11y_volume_desc">Off by default. Mention, highlight word and private message notifications play their sound at your screen reader\'s volume, even when the phone is on silent or vibrate or Do Not Disturb is on. A notification category set to no sound in Notification categories stays quiet. While Heydrun is open, its sounds follow the Sound channel instead.</string>
     <string name="setting_app_sounds">Play sounds in the app</string>
     <string name="setting_app_sounds_desc">Short sounds for what notifications stay quiet about while Heydrun is open: messages in the conversation on screen, your own messages, and connecting and disconnecting.</string>
     <string name="setting_app_haptics">Vibrate in the app</string>

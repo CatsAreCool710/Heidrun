@@ -264,6 +264,8 @@
     <string name="setting_mention_in_view_desc">보고 있는 대화의 멘션이나 개인 메시지는 알림이 뜨지 않습니다. 대신 그 소리를 재생하고, 멘션 시 진동이 켜져 있으면 진동합니다. 앱 소리가 꺼져 있어도 재생됩니다.</string>
     <string name="setting_notify_while_open">Heydrun이 열려 있을 때도 알림</string>
     <string name="setting_notify_while_open_desc">다른 대화의 멘션과 개인 메시지는 Heydrun이 열려 있어도 알림을 표시합니다. 열려 있는 동안에는 선택한 소리 채널로 앱 자체 소리가 나고, 나가면 알림 소리가 납니다. 끄면 앱을 나갈 때까지 소리만 납니다.</string>
+    <string name="setting_notify_a11y_volume">Heydrun이 열려 있지 않을 때 접근성 볼륨 사용</string>
+    <string name="setting_notify_a11y_volume_desc">기본값은 끔입니다. 휴대전화가 무음, 진동 또는 방해 금지 상태여도 멘션, 강조 단어, 개인 메시지 알림이 화면 낭독기 볼륨으로 소리를 냅니다. 알림 카테고리에서 소리 없음으로 설정한 카테고리는 조용합니다. Heydrun이 열려 있는 동안에는 대신 소리 채널을 따릅니다.</string>
     <string name="setting_app_sounds">앱에서 소리 재생</string>
     <string name="setting_app_sounds_desc">Heydrun이 열려 있을 때 알림이 울리지 않는 일에 짧은 소리를 냅니다: 화면의 대화 메시지, 내 메시지, 연결과 연결 끊김.</string>
     <string name="setting_app_haptics">앱에서 진동</string>

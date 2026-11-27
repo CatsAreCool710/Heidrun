@@ -264,6 +264,8 @@
     <string name="setting_mention_in_view_desc">表示中の会話でのメンションやプライベートメッセージは通知されません。代わりにその音を鳴らし、「メンションで振動」がオンなら振動します。アプリ内サウンドがオフでも鳴ります。</string>
     <string name="setting_notify_while_open">Heydrun を開いている間も通知</string>
     <string name="setting_notify_while_open_desc">他の会話のメンションと個人メッセージは、Heydrun を開いている間も通知を表示します。開いている間の音はアプリ独自の音で、選んだ音声チャンネルで鳴ります。離れると通知の音が鳴ります。オフにすると、アプリを離れるまで音だけが鳴ります。</string>
+    <string name="setting_notify_a11y_volume">Heydrun を開いていないときはユーザー補助の音量を使う</string>
+    <string name="setting_notify_a11y_volume_desc">既定ではオフ。メンション、ハイライト語、個人メッセージの通知を、スマホがサイレントやバイブ、おやすみモードでもスクリーンリーダーの音量で鳴らします。「通知カテゴリ」で音なしにしたカテゴリは鳴りません。Heydrun を開いている間は、代わりに音声チャンネルに従います。</string>
     <string name="setting_app_sounds">アプリ内でサウンドを再生</string>
     <string name="setting_app_sounds_desc">Heydrun を開いている間、通知では鳴らないものに短いサウンドを鳴らします: 表示中の会話のメッセージ、自分のメッセージ、接続と切断。</string>
     <string name="setting_app_haptics">アプリ内でバイブレーション</string>

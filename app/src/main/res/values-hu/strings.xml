@@ -264,6 +264,8 @@
     <string name="setting_mention_in_view_desc">A nézett beszélgetésben az említés vagy privát üzenet nem ad értesítést. Ez helyette lejátssza a hangját, és rezeg az Említéskor rezgés beállítással, kikapcsolt alkalmazáshangok mellett is.</string>
     <string name="setting_notify_while_open">Értesítés, amíg a Heydrun nyitva van</string>
     <string name="setting_notify_while_open_desc">A más beszélgetésekben érkező említések és privát üzenetek a Heydrun megnyitása közben is értesítést jelenítenek meg. Amíg nyitva van, a hangjuk az alkalmazásé, a választott hangcsatornán; kilépés után az értesítés hangja szól. Kikapcsolva csak a hangjukat játsszák, amíg ki nem lépsz.</string>
+    <string name="setting_notify_a11y_volume">Kisegítő hangerő használata, amikor a Heydrun nincs megnyitva</string>
+    <string name="setting_notify_a11y_volume_desc">Alapból ki. Az említések, kiemelő szavak és privát üzenetek értesítései a képernyőolvasó hangerején szólnak akkor is, ha a telefon néma vagy rezgő módban van, vagy be van kapcsolva a Ne zavarjanak. Az Értesítési kategóriákban hang nélkülire állított kategória néma marad. Amíg a Heydrun nyitva van, a hangjai a hangcsatornát követik.</string>
     <string name="setting_app_sounds">Hangok lejátszása az alkalmazásban</string>
     <string name="setting_app_sounds_desc">Rövid hangok arra, amiről az értesítések hallgatnak, amíg a Heydrun nyitva van: a megjelenített beszélgetés üzenetei, a saját üzeneteid, valamint a csatlakozás és bontás.</string>
     <string name="setting_app_haptics">Rezgés az alkalmazásban</string>

@@ -203,6 +203,9 @@ class NotificationHelper(private val ctx: Context) {
         const val CONNECTION_QUIT_PI_REQUEST_CODE = 102
         const val CONNECTION_EXIT_PI_REQUEST_CODE = 103
 
+        /** The alert last played at the accessibility volume, kept until the next. */
+        @Volatile private var a11yRingtone: android.media.Ringtone? = null
+
         /** Lowest request code [nextPiRequestCode] hands out. */
         private const val PI_COUNTER_BASE = 1000
 
@@ -228,6 +231,32 @@ class NotificationHelper(private val ctx: Context) {
         }
         runCatching {
             android.media.RingtoneManager.getRingtone(ctx, uri)?.apply { audioAttributes = attrs }?.play()
+        }
+    }
+
+    /** True while Heydrun isn't open and its alerts are to sound at the accessibility volume. */
+    private fun atAccessibilityVolume(): Boolean =
+        !AppVisibility.isForeground && com.boxlabs.hexdroid.push.PushNotifyPolicy.accessibilityVolume(ctx)
+
+    /**
+     * Plays [channelId]'s sound, as Android has it set for the category, at the accessibility
+     * volume, which silent mode and Do Not Disturb leave alone. The notification itself is
+     * posted silently. A category turned off or set to no sound stays quiet.
+     */
+    private fun playAtAccessibilityVolume(channelId: String) {
+        val nm = ctx.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager ?: return
+        if (!nm.areNotificationsEnabled()) return
+        val ch = nm.getNotificationChannel(channelId) ?: return
+        if (ch.importance == NotificationManager.IMPORTANCE_NONE) return
+        val uri = ch.sound ?: return
+        val attrs = AudioAttributes.Builder()
+            .setUsage(AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY)
+            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+            .build()
+        runCatching {
+            android.media.RingtoneManager.getRingtone(ctx, uri)?.apply { audioAttributes = attrs }
+                // Held, so it isn't collected while it plays.
+                ?.also { a11yRingtone = it }?.play()
         }
     }
 
@@ -553,8 +582,10 @@ class NotificationHelper(private val ctx: Context) {
         // same message, and which of them fires depends on the bouncer's configuration.
         if (!com.boxlabs.hexdroid.data.NotifiedMessages.claim(ctx, msgAnchor)) return false
         ensureChannels()
+        val channelId = highlightChannelFor(networkName, playSound, word)
+        val loud = !silent && playSound && atAccessibilityVolume()
         postConversation(
-            channelId = highlightChannelFor(networkName, playSound, word),
+            channelId = channelId,
             networkId = networkId,
             buffer = buffer,
             title = displayTitle,
@@ -567,8 +598,9 @@ class NotificationHelper(private val ctx: Context) {
             originalText = originalText,
             msgAnchor = msgAnchor,
             selfName = selfName,
-            silent = silent,
+            silent = silent || loud,
         )
+        if (loud) playAtAccessibilityVolume(channelId)
         return true
     }
 
@@ -592,8 +624,10 @@ class NotificationHelper(private val ctx: Context) {
         // See notifyHighlight: the same message can arrive by push and by connection.
         if (!com.boxlabs.hexdroid.data.NotifiedMessages.claim(ctx, msgAnchor)) return false
         ensureChannels()
+        val channelId = pmChannelFor(networkName)
+        val loud = !silent && atAccessibilityVolume()
         postConversation(
-            channelId = pmChannelFor(networkName),
+            channelId = channelId,
             networkId = networkId,
             buffer = buffer,
             title = displayTitle,
@@ -606,8 +640,9 @@ class NotificationHelper(private val ctx: Context) {
             originalText = originalText,
             msgAnchor = msgAnchor,
             selfName = selfName,
-            silent = silent,
+            silent = silent || loud,
         )
+        if (loud) playAtAccessibilityVolume(channelId)
         return true
     }
 

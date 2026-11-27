@@ -264,6 +264,8 @@
     <string name="setting_mention_in_view_desc">Una menzione o un messaggio privato nella conversazione che stai guardando non mostra notifiche. Questo ne riproduce il suono, e vibra con Vibra per le menzioni, anche con i suoni dell\'app disattivati.</string>
     <string name="setting_notify_while_open">Notifica con Heydrun aperto</string>
     <string name="setting_notify_while_open_desc">Menzioni e messaggi privati in altre conversazioni mostrano una notifica anche con Heydrun aperto. Mentre è aperto il loro suono è quello dell\'app, sul canale audio scelto; quando esci suona quello della notifica. Se disattivato, riproducono solo il suono finché non esci dall\'app.</string>
+    <string name="setting_notify_a11y_volume">Usa il volume di accessibilità quando Heydrun non è aperto</string>
+    <string name="setting_notify_a11y_volume_desc">Disattivato per impostazione predefinita. Le notifiche di menzioni, parole evidenziate e messaggi privati suonano al volume dello screen reader, anche con il telefono in silenzioso, in vibrazione o con Non disturbare. Una categoria di notifica senza suono in Categorie di notifica resta in silenzio. Con Heydrun aperto, i suoi suoni seguono invece il canale audio.</string>
     <string name="setting_app_sounds">Riproduci suoni nell\'app</string>
     <string name="setting_app_sounds_desc">Brevi suoni per ciò che le notifiche tacciono con Heydrun aperto: messaggi nella conversazione sullo schermo, i tuoi messaggi, connessioni e disconnessioni.</string>
     <string name="setting_app_haptics">Vibra nell\'app</string>

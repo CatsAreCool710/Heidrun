@@ -116,6 +116,13 @@ item(key = "notify_while_open") {
         }
     }
 }
+item(key = "notify_a11y_volume") {
+    Column(Modifier.fillMaxWidth()) {
+        SettingToggle(stringResource(R.string.setting_notify_a11y_volume), s.notifyAtAccessibilityVolume, description = stringResource(R.string.setting_notify_a11y_volume_desc)) {
+            onUpdate { copy(notifyAtAccessibilityVolume = !notifyAtAccessibilityVolume) }
+        }
+    }
+}
 item(key = "set_65") { SettingToggle(stringResource(R.string.setting_vibrate_highlight), s.vibrateOnHighlight) { onUpdate { copy(vibrateOnHighlight = !vibrateOnHighlight) } } }
 if (s.vibrateOnHighlight) {
     item(key = "set_66") {

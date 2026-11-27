@@ -425,6 +425,11 @@ data class UiSettings(
     val mentionSoundInView: Boolean = true,
     /** Post notifications for other conversations while Heydrun is open; when off, only their sound plays. */
     val notifyWhileOpen: Boolean = true,
+    /**
+     * While Heydrun isn't open, mention, highlight word and private message notifications play
+     * their category's sound at the accessibility volume, through silent and Do Not Disturb.
+     */
+    val notifyAtAccessibilityVolume: Boolean = false,
     /** Events whose vibration is off, by the same names as [appSoundsOff]; separate, so one can vibrate without a sound. */
     val appHapticsOff: Set<String> = emptySet(),
     /** Sounds the user picked in place of Heydrun's, by [AppSound.toggle], as content URIs. */

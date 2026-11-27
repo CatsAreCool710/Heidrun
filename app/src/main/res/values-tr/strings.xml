@@ -1058,7 +1058,7 @@
     <string name="list_sort_label">Sırala:</string>
     <string name="list_count">Kanallar: %2$d kanaldan %1$d</string>
     <!-- AboutScreen -->
-    <string name="about_tagline">Android için erişilebilir, görkemli biçimde aşırı mühendislik ürünü bir IRC istemcisi</string>
+    <string name="about_tagline">Android için erişilebilir, aşırı mühendislik ürünü bir IRC istemcisi</string>
     <string name="about_support_title">Belgeler &amp; Destek</string>
     <string name="about_support_desc">Heydrun kılavuzları ve yardımı web sitesinde.</string>
     <string name="about_credits_title">Katkıda bulunanlar</string>

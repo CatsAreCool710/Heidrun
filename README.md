@@ -5,7 +5,7 @@
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 [![Android](https://img.shields.io/badge/Android-8.0%2B-green.svg)](https://developer.android.com)
 
-**An accessible, gloriously overengineered IRC client for Android.**
+**An accessible, overengineered IRC client for Android.**
 
 </div>
 

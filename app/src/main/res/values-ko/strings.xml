@@ -1058,7 +1058,7 @@
     <string name="list_sort_label">정렬:</string>
     <string name="list_count">채널: %2$d개 중 %1$d개</string>
     <!-- AboutScreen -->
-    <string name="about_tagline">접근성 좋고 영광스럽게 과하게 설계된 Android용 IRC 클라이언트</string>
+    <string name="about_tagline">접근성 좋고 과하게 설계된 Android용 IRC 클라이언트</string>
     <string name="about_support_title">문서 &amp; 지원</string>
     <string name="about_support_desc">Heydrun 가이드와 도움말은 웹사이트에 있습니다.</string>
     <string name="about_credits_title">기여자</string>

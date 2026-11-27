@@ -1058,7 +1058,7 @@
     <string name="list_sort_label">Rendezés:</string>
     <string name="list_count">Csatornák: %1$d / %2$d</string>
     <!-- AboutScreen -->
-    <string name="about_tagline">Akadálymentes, dicsőségesen túltervezett IRC-kliens Androidra</string>
+    <string name="about_tagline">Akadálymentes, túltervezett IRC-kliens Androidra</string>
     <string name="about_support_title">Dokumentáció &amp; Támogatás</string>
     <string name="about_support_desc">A Heydrun útmutatói és súgója a honlapján találhatók.</string>
     <string name="about_credits_title">Közreműködők</string>

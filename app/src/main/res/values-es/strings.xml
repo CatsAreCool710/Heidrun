@@ -1058,7 +1058,7 @@
     <string name="list_sort_label">Ordenar:</string>
     <string name="list_count">Canales: %1$d de %2$d</string>
     <!-- AboutScreen -->
-    <string name="about_tagline">Un cliente IRC para Android accesible y gloriosamente sobrediseñado</string>
+    <string name="about_tagline">Un cliente IRC para Android accesible y sobrediseñado</string>
     <string name="about_support_title">Documentación &amp; Soporte</string>
     <string name="about_support_desc">Las guías y la ayuda de Heydrun están en su web.</string>
     <string name="about_credits_title">Colaboraciones</string>

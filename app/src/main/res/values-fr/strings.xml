@@ -1058,7 +1058,7 @@
     <string name="list_sort_label">Trier :</string>
     <string name="list_count">Salons : %1$d sur %2$d</string>
     <!-- AboutScreen -->
-    <string name="about_tagline">Un client IRC pour Android accessible et glorieusement surconçu</string>
+    <string name="about_tagline">Un client IRC pour Android accessible et surconçu</string>
     <string name="about_support_title">Documentation &amp; Support</string>
     <string name="about_support_desc">Les guides et l\'aide de Heydrun sont sur son site.</string>
     <string name="about_credits_title">Contributions</string>

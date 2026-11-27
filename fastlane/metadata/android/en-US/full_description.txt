@@ -1,4 +1,4 @@
-Heydrun is an accessible, gloriously overengineered open-source IRC client for Android. It's built first for screen reader and braille users, and then taken rather too far: it talks, plays sounds, vibrates in distinct patterns, takes irssi-style keys and commands, and has a setting for nearly everything.
+Heydrun is an accessible, overengineered open-source IRC client for Android. It's built first for screen reader and braille users, and then taken rather too far: it talks, plays sounds, vibrates in distinct patterns, takes irssi-style keys and commands, and has a setting for nearly everything.
 
 <b>Made for screen readers and braille</b>
 - Messages read the same swiped, read aloud or on a braille display, in the order and wording you choose

@@ -95,7 +95,7 @@ class InputSafetyTest {
     @Test
     fun ctcpRepliesAreCappedAcrossEveryone() {
         val h = IrcTestHarness("echo-message").also { harnesses += it }
-        for (i in 1..6) h.server.send(":n$i!u@h PRIVMSG me :VERSION")
+        for (i in 1..6) h.server.send(":n$i!u@h PRIVMSG me :\u0001VERSION\u0001")
         for (i in 1..4) h.server.expect { it.startsWith("NOTICE n$i ") }
         h.sync("after the flood")
         Thread.sleep(300)
@@ -105,8 +105,8 @@ class InputSafetyTest {
     @Test
     fun errmsgEchoKeepsCtcpFraming() {
         val h = IrcTestHarness("echo-message").also { harnesses += it }
-        h.server.send(":a!u@h PRIVMSG me :ERRMSG xy")
+        h.server.send(":a!u@h PRIVMSG me :\u0001ERRMSG x\u0001y\u0001")
         val reply = h.server.expect { it.startsWith("NOTICE a ") }
-        assertEquals(2, reply.count { it == '' })
+        assertEquals(2, reply.count { it == '\u0001' })
     }
 }

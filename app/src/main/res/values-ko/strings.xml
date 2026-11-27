@@ -1005,7 +1005,7 @@
     <string name="chat_unquiet">조용 해제</string>
     <string name="chat_remove">제거</string>
     <!-- ChatScreen: nick action sheet -->
-    <string name="nick_open_query">쿼리 열기</string>
+    <string name="nick_open_query">개인 대화 열기</string>
     <string name="nick_open_query_desc">개인 메시지 대화 시작</string>
     <string name="nick_whois">Whois</string>
     <string name="nick_whois_desc">사용자 정보, 채널, 유휴 시간 표시</string>

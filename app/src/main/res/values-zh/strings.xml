@@ -1005,7 +1005,7 @@
     <string name="chat_unquiet">取消静音</string>
     <string name="chat_remove">移除</string>
     <!-- ChatScreen: nick action sheet -->
-    <string name="nick_open_query">打开私信</string>
+    <string name="nick_open_query">打开私聊</string>
     <string name="nick_open_query_desc">开始私聊对话</string>
     <string name="nick_whois">Whois</string>
     <string name="nick_whois_desc">显示用户信息、频道、空闲时间</string>

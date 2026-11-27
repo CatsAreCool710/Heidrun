@@ -1005,7 +1005,7 @@
     <string name="chat_unquiet">Unquieten</string>
     <string name="chat_remove">Verwijderen</string>
     <!-- ChatScreen: nick action sheet -->
-    <string name="nick_open_query">Query openen</string>
+    <string name="nick_open_query">Privégesprek openen</string>
     <string name="nick_open_query_desc">Een privégesprek starten</string>
     <string name="nick_whois">Whois</string>
     <string name="nick_whois_desc">Gebruikersinfo, kanalen, inactieve tijd tonen</string>

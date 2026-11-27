@@ -1005,7 +1005,7 @@
     <string name="chat_unquiet">Némítás törlés</string>
     <string name="chat_remove">Eltávolítás</string>
     <!-- ChatScreen: nick action sheet -->
-    <string name="nick_open_query">Privát üzenet írás</string>
+    <string name="nick_open_query">Privát csevegés megnyitása</string>
     <string name="nick_open_query_desc">Privát beszélgetés kezdeményezése</string>
     <string name="nick_whois">Whois</string>
     <string name="nick_whois_desc">Felhasználói adatok, csatornák, tétlenségi idő megjelenítése</string>

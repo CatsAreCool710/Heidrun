@@ -1005,7 +1005,7 @@
     <string name="chat_unquiet">Sessizliği kaldır</string>
     <string name="chat_remove">Kaldır</string>
     <!-- ChatScreen: nick action sheet -->
-    <string name="nick_open_query">Sorgu aç</string>
+    <string name="nick_open_query">Özel sohbet aç</string>
     <string name="nick_open_query_desc">Özel mesaj konuşması başlat</string>
     <string name="nick_whois">Whois</string>
     <string name="nick_whois_desc">Kullanıcı bilgisi, kanallar, bekleme süresini göster</string>

@@ -1005,7 +1005,7 @@
     <string name="chat_unquiet">إلغاء الصمت</string>
     <string name="chat_remove">إزالة</string>
     <!-- ChatScreen: nick action sheet -->
-    <string name="nick_open_query">فتح استعلام</string>
+    <string name="nick_open_query">فتح محادثة خاصة</string>
     <string name="nick_open_query_desc">بدء محادثة خاصة</string>
     <string name="nick_whois">Whois</string>
     <string name="nick_whois_desc">عرض معلومات المستخدم والقنوات ووقت الخمول</string>

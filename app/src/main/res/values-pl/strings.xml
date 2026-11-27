@@ -1005,7 +1005,7 @@
     <string name="chat_unquiet">Usuń wyciszenie</string>
     <string name="chat_remove">Usuń</string>
     <!-- ChatScreen: nick action sheet -->
-    <string name="nick_open_query">Otwórz query</string>
+    <string name="nick_open_query">Otwórz rozmowę prywatną</string>
     <string name="nick_open_query_desc">Rozpocznij prywatną rozmowę</string>
     <string name="nick_whois">Whois</string>
     <string name="nick_whois_desc">Pokaż informacje o użytkowniku, kanały, czas bezczynności</string>

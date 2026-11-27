@@ -1005,7 +1005,7 @@
     <string name="chat_unquiet">Quiet解除</string>
     <string name="chat_remove">削除</string>
     <!-- ChatScreen: nick action sheet -->
-    <string name="nick_open_query">クエリを開く</string>
+    <string name="nick_open_query">プライベートチャットを開く</string>
     <string name="nick_open_query_desc">プライベートメッセージの会話を開始</string>
     <string name="nick_whois">Whois</string>
     <string name="nick_whois_desc">ユーザー情報、チャンネル、アイドル時間を表示</string>

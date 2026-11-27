@@ -992,7 +992,7 @@
     <string name="chat_unquiet">Unquiet</string>
     <string name="chat_remove">Remove</string>
     <!-- ChatScreen: nick action sheet -->
-    <string name="nick_open_query">Open query</string>
+    <string name="nick_open_query">Open private chat</string>
     <string name="nick_open_query_desc">Start a private message conversation</string>
     <string name="nick_whois">Whois</string>
     <string name="nick_whois_desc">Show user info, channels, idle time</string>

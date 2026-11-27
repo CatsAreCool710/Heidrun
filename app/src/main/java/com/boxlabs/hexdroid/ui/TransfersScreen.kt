@@ -1032,7 +1032,8 @@ fun TransfersScreen(
                                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                                         )
                                     }
-                                    Text("›", style = MaterialTheme.typography.titleLarge)
+                                    // Decoration: a screen reader would read the character's name.
+                                    Text("›", style = MaterialTheme.typography.titleLarge, modifier = Modifier.clearAndSetSemantics {})
                                 }
                             }
                         }

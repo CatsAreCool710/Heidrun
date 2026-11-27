@@ -502,7 +502,8 @@ private fun LinkRow(
             "›",
             style = MaterialTheme.typography.titleMedium,
             color = accent.copy(alpha = 0.7f),
-            modifier = Modifier.padding(start = 8.dp)
+            // Decoration: a screen reader would read the character's name.
+            modifier = Modifier.padding(start = 8.dp).clearAndSetSemantics {}
         )
     }
 }

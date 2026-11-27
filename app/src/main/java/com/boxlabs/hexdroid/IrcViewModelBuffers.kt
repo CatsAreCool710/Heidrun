@@ -1480,7 +1480,7 @@ internal fun IrcViewModel.append(
                 }
             }
             effectiveHighlight && st.settings.notifyOnHighlights -> {
-                val posted = runCatching { notifier.notifyHighlight(netId, bufferForNotif, preview, st.settings.playSoundOnHighlight, msg.id, notifTitle, from = senderNick, originalText = originalSnippet, msgAnchor = msgAnchor, networkName = netDisplayName, body = notifBody, timeMs = ts, selfName = selfNick, silent = inApp) }
+                val posted = runCatching { notifier.notifyHighlight(netId, bufferForNotif, preview, st.settings.playSoundOnHighlight, msg.id, notifTitle, from = senderNick, originalText = originalSnippet, msgAnchor = msgAnchor, networkName = netDisplayName, body = notifBody, timeMs = ts, selfName = selfNick, silent = inApp, word = mentionSound == AppSound.HIGHLIGHT) }
                     .getOrDefault(false)
                 if (posted && inApp && st.settings.playSoundOnHighlight) {
                     playAlertSound(mentionSound, from)

@@ -26,6 +26,7 @@ import android.os.Build
 import android.provider.Settings
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -85,11 +86,16 @@ item(key = "set_64") { SettingToggle(stringResource(R.string.setting_sound_highl
 item(key = "notif_sound_preview") {
     val mentionLabel = stringResource(R.string.notif_play_mention_cd)
     val pmLabel = stringResource(R.string.notif_play_pm_cd)
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+    val wordLabel = stringResource(R.string.notif_play_word_cd)
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         OutlinedButton(
             onClick = { com.boxlabs.hexdroid.NotificationHelper(ctx).previewChannelSound(pm = false) },
             modifier = Modifier.focusHighlight(RoundedCornerShape(50)).semantics { contentDescription = mentionLabel },
         ) { Text(stringResource(R.string.notif_play_mention)) }
+        OutlinedButton(
+            onClick = { com.boxlabs.hexdroid.NotificationHelper(ctx).previewChannelSound(pm = false, word = true) },
+            modifier = Modifier.focusHighlight(RoundedCornerShape(50)).semantics { contentDescription = wordLabel },
+        ) { Text(stringResource(R.string.notif_play_word)) }
         OutlinedButton(
             onClick = { com.boxlabs.hexdroid.NotificationHelper(ctx).previewChannelSound(pm = true) },
             modifier = Modifier.focusHighlight(RoundedCornerShape(50)).semantics { contentDescription = pmLabel },

@@ -252,8 +252,10 @@
     <string name="setting_vibrate_highlight">Rezgés kiemeléskor</string>
     <string name="notif_play_mention">Említés hangjának lejátszása</string>
     <string name="notif_play_pm">Privát üzenet hangjának lejátszása</string>
+    <string name="notif_play_word">Kiemelő szó hangjának lejátszása</string>
     <string name="notif_play_mention_cd">Az említés értesítési hangjának lejátszása</string>
     <string name="notif_play_pm_cd">A privát üzenet értesítési hangjának lejátszása</string>
+    <string name="notif_play_word_cd">A kiemelő szó értesítési hangjának lejátszása</string>
     <string name="vibrate_preview_mention">Említés előnézete</string>
     <string name="vibrate_preview_pm">Privát üzenet előnézete</string>
     <string name="vibrate_preview_mention_cd">Az említés rezgésének előnézete</string>
@@ -533,6 +535,7 @@
     <string name="notif_channel_highlight_silent">IRC Kiemelések (Néma)</string>
     <string name="notif_channel_highlight_sound">IRC Kiemelések</string>
     <string name="notif_channel_pm">IRC Privát Üzenetek</string>
+    <string name="notif_channel_highlight_word">IRC kiemelő szavak</string>
     <string name="notif_channel_dcc">DCC Kérelmek</string>
 
     <!-- DCC notification strings -->
@@ -2292,6 +2295,7 @@
     <string name="notif_channel_net_highlight_silent">%1$s: Kiemelések (Néma)</string>
     <string name="notif_channel_net_highlight_sound">%1$s: Kiemelések</string>
     <string name="notif_channel_net_pm">%1$s: Privát Üzenetek</string>
+    <string name="notif_channel_net_highlight_word">%1$s kiemelő szavak</string>
     <string name="setting_hide_hostnames">Hosztnevek elrejtése a join/part/quit üzenetekben</string>
     <string name="vm_ev_has_joined_nohost">%1$s belépett ide: %2$s</string>
     <string name="vm_ev_has_left_nohost">%1$s elhagyta ezt: %2$s</string>

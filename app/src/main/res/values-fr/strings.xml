@@ -252,8 +252,10 @@
     <string name="setting_vibrate_highlight">Vibrer lors du surlignage</string>
     <string name="notif_play_mention">Jouer le son de mention</string>
     <string name="notif_play_pm">Jouer le son de message privé</string>
+    <string name="notif_play_word">Jouer le son des mots de surlignage</string>
     <string name="notif_play_mention_cd">Jouer le son de notification des mentions</string>
     <string name="notif_play_pm_cd">Jouer le son de notification des messages privés</string>
+    <string name="notif_play_word_cd">Jouer le son de notification des mots de surlignage</string>
     <string name="vibrate_preview_mention">Aperçu mention</string>
     <string name="vibrate_preview_pm">Aperçu message privé</string>
     <string name="vibrate_preview_mention_cd">Aperçu de la vibration pour une mention</string>
@@ -533,6 +535,7 @@
     <string name="notif_channel_highlight_silent">Mentions IRC (silencieux)</string>
     <string name="notif_channel_highlight_sound">Mentions IRC</string>
     <string name="notif_channel_pm">Messages privés IRC</string>
+    <string name="notif_channel_highlight_word">Mots de surlignage IRC</string>
     <string name="notif_channel_dcc">Demandes DCC</string>
 
     <!-- DCC notification strings -->
@@ -2292,6 +2295,7 @@
     <string name="notif_channel_net_highlight_silent">%1$s : mentions (silencieux)</string>
     <string name="notif_channel_net_highlight_sound">%1$s : mentions</string>
     <string name="notif_channel_net_pm">%1$s : messages privés</string>
+    <string name="notif_channel_net_highlight_word">%1$s : mots de surlignage</string>
     <string name="setting_hide_hostnames">Masquer les noms d\'hôte dans les messages d\'entrée/sortie</string>
     <string name="vm_ev_has_joined_nohost">%1$s a rejoint %2$s</string>
     <string name="vm_ev_has_left_nohost">%1$s a quitté %2$s</string>

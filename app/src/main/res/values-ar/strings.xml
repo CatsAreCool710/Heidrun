@@ -252,8 +252,10 @@
     <string name="setting_vibrate_highlight">اهتزاز عند التمييز</string>
     <string name="notif_play_mention">تشغيل صوت الإشارة</string>
     <string name="notif_play_pm">تشغيل صوت الرسالة الخاصة</string>
+    <string name="notif_play_word">تشغيل صوت كلمة التمييز</string>
     <string name="notif_play_mention_cd">تشغيل صوت إشعار الإشارة</string>
     <string name="notif_play_pm_cd">تشغيل صوت إشعار الرسالة الخاصة</string>
+    <string name="notif_play_word_cd">تشغيل صوت إشعار كلمة التمييز</string>
     <string name="vibrate_preview_mention">معاينة الإشارة</string>
     <string name="vibrate_preview_pm">معاينة الرسالة الخاصة</string>
     <string name="vibrate_preview_mention_cd">معاينة اهتزاز الإشارة</string>
@@ -533,6 +535,7 @@
     <string name="notif_channel_highlight_silent">إشارات IRC (صامت)</string>
     <string name="notif_channel_highlight_sound">إشارات IRC</string>
     <string name="notif_channel_pm">الرسائل الخاصة IRC</string>
+    <string name="notif_channel_highlight_word">كلمات التمييز في IRC</string>
     <string name="notif_channel_dcc">طلبات DCC</string>
 
     <!-- DCC notification strings -->
@@ -2292,6 +2295,7 @@
     <string name="notif_channel_net_highlight_silent">%1$s: إشارات (صامت)</string>
     <string name="notif_channel_net_highlight_sound">%1$s: إشارات</string>
     <string name="notif_channel_net_pm">%1$s: الرسائل الخاصة</string>
+    <string name="notif_channel_net_highlight_word">كلمات التمييز في %1$s</string>
     <string name="setting_hide_hostnames">إخفاء أسماء المضيفين في رسائل الدخول والخروج</string>
     <string name="vm_ev_has_joined_nohost">انضم %1$s إلى %2$s</string>
     <string name="vm_ev_has_left_nohost">غادر %1$s القناة %2$s</string>

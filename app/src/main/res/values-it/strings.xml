@@ -252,8 +252,10 @@
     <string name="setting_vibrate_highlight">Vibra su evidenziazione</string>
     <string name="notif_play_mention">Riproduci suono menzione</string>
     <string name="notif_play_pm">Riproduci suono messaggio privato</string>
+    <string name="notif_play_word">Riproduci il suono delle parole evidenziate</string>
     <string name="notif_play_mention_cd">Riproduci il suono di notifica delle menzioni</string>
     <string name="notif_play_pm_cd">Riproduci il suono di notifica dei messaggi privati</string>
+    <string name="notif_play_word_cd">Riproduci il suono di notifica delle parole evidenziate</string>
     <string name="vibrate_preview_mention">Anteprima menzione</string>
     <string name="vibrate_preview_pm">Anteprima messaggio privato</string>
     <string name="vibrate_preview_mention_cd">Anteprima della vibrazione per una menzione</string>
@@ -533,6 +535,7 @@
     <string name="notif_channel_highlight_silent">Menzioni IRC (silenzioso)</string>
     <string name="notif_channel_highlight_sound">Menzioni IRC</string>
     <string name="notif_channel_pm">Messaggi privati IRC</string>
+    <string name="notif_channel_highlight_word">Parole evidenziate IRC</string>
     <string name="notif_channel_dcc">Richieste DCC</string>
 
     <!-- DCC notification strings -->
@@ -2292,6 +2295,7 @@
     <string name="notif_channel_net_highlight_silent">%1$s: menzioni (silenzioso)</string>
     <string name="notif_channel_net_highlight_sound">%1$s: menzioni</string>
     <string name="notif_channel_net_pm">%1$s: messaggi privati</string>
+    <string name="notif_channel_net_highlight_word">%1$s: parole evidenziate</string>
     <string name="setting_hide_hostnames">Nascondi gli hostname nei messaggi entra/esci/quit</string>
     <string name="vm_ev_has_joined_nohost">%1$s è entrato in %2$s</string>
     <string name="vm_ev_has_left_nohost">%1$s ha lasciato %2$s</string>

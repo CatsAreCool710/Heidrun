@@ -53,6 +53,8 @@ class NotificationHelper(private val ctx: Context) {
         // when a sound is added, and a channel's sound can't be changed once made.
         const val CH_HIGHLIGHT_SOUND  = "hexdroid_highlight_sound_v2"
         const val CH_PM  = "hexdroid_pm_v2"
+        /** Highlight words, apart from mentions of your nick, with Heydrun's own sound. */
+        const val CH_HIGHLIGHT_WORD = "hexdroid_highlight_word_v1"
         const val CH_DCC = "hexdroid_dcc"
         const val CH_ERROR = "hexdroid_error"
 
@@ -65,6 +67,8 @@ class NotificationHelper(private val ctx: Context) {
         }
         fun networkPmChannelId(networkName: String): String =
             "hexdroid_net_${channelSafeName(networkName)}_pm_v2"
+        fun networkHighlightWordChannelId(networkName: String): String =
+            "hexdroid_net_${channelSafeName(networkName)}_word_v1"
 
         /** Channels with sounds from before "_v2", whose sound now points at the wrong file. */
         private fun isOldSoundChannel(id: String): Boolean =
@@ -214,12 +218,12 @@ class NotificationHelper(private val ctx: Context) {
      * Plays the sound the mention ([pm] false) or private message notifications make now, as
      * the user may have changed it in Android's settings for the category, for Settings' Play.
      */
-    fun previewChannelSound(pm: Boolean) {
+    fun previewChannelSound(pm: Boolean, word: Boolean = false) {
         ensureChannels()
-        val fallback = rawSoundUri(if (pm) R.raw.snd_private else R.raw.snd_mention)
+        val fallback = rawSoundUri(when { pm -> R.raw.snd_private; word -> R.raw.snd_highlight; else -> R.raw.snd_mention })
         val (uri, attrs) = run {
             val nm = ctx.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
-            val ch = nm?.getNotificationChannel(if (pm) CH_PM else CH_HIGHLIGHT_SOUND)
+            val ch = nm?.getNotificationChannel(when { pm -> CH_PM; word -> CH_HIGHLIGHT_WORD; else -> CH_HIGHLIGHT_SOUND })
             (ch?.sound ?: fallback) to (ch?.audioAttributes ?: messageSoundAttributes())
         }
         runCatching {
@@ -247,7 +251,9 @@ class NotificationHelper(private val ctx: Context) {
         val silentId = networkHighlightChannelId(networkName, sound = false)
         val soundId  = networkHighlightChannelId(networkName, sound = true)
         val pmId     = networkPmChannelId(networkName)
-        if (nm.getNotificationChannel(soundId) != null) return  // already created
+        val wordId   = networkHighlightWordChannelId(networkName)
+        // The newest channel, so a network made before it was added gets it too.
+        if (nm.getNotificationChannel(wordId) != null) return  // already created
         val silent = NotificationChannel(silentId, ctx.getString(R.string.notif_channel_net_highlight_silent, networkName), NotificationManager.IMPORTANCE_DEFAULT).apply {
             setSound(null, android.media.AudioAttributes.Builder()
                 .setUsage(android.media.AudioAttributes.USAGE_NOTIFICATION)
@@ -263,11 +269,16 @@ class NotificationHelper(private val ctx: Context) {
             group = "hexdroid_networks"
             setSound(rawSoundUri(R.raw.snd_private), messageSoundAttributes())
         }
+        val word = NotificationChannel(wordId, ctx.getString(R.string.notif_channel_net_highlight_word, networkName), NotificationManager.IMPORTANCE_DEFAULT).apply {
+            group = "hexdroid_networks"
+            setSound(rawSoundUri(R.raw.snd_highlight), messageSoundAttributes())
+        }
         runCatching {
             nm.createNotificationChannelGroup(android.app.NotificationChannelGroup("hexdroid_networks", ctx.getString(R.string.notif_channel_group_networks)))
             nm.createNotificationChannel(silent)
             nm.createNotificationChannel(sound)
             nm.createNotificationChannel(pm)
+            nm.createNotificationChannel(word)
         }
     }
 
@@ -281,6 +292,7 @@ class NotificationHelper(private val ctx: Context) {
             nm.deleteNotificationChannel(networkHighlightChannelId(networkName, sound = true))
             nm.deleteNotificationChannel(networkHighlightChannelId(networkName, sound = false))
             nm.deleteNotificationChannel(networkPmChannelId(networkName))
+            nm.deleteNotificationChannel(networkHighlightWordChannelId(networkName))
         }
     }
 
@@ -312,6 +324,9 @@ class NotificationHelper(private val ctx: Context) {
         val pm  = NotificationChannel(CH_PM, ctx.getString(R.string.notif_channel_pm), NotificationManager.IMPORTANCE_DEFAULT).apply {
             setSound(rawSoundUri(R.raw.snd_private), messageSoundAttributes())
         }
+        val highlightWord = NotificationChannel(CH_HIGHLIGHT_WORD, ctx.getString(R.string.notif_channel_highlight_word), NotificationManager.IMPORTANCE_DEFAULT).apply {
+            setSound(rawSoundUri(R.raw.snd_highlight), messageSoundAttributes())
+        }
         val dcc = NotificationChannel(CH_DCC, ctx.getString(R.string.notif_channel_dcc), NotificationManager.IMPORTANCE_HIGH)
         val error = NotificationChannel(CH_ERROR, ctx.getString(R.string.notif_channel_errors), NotificationManager.IMPORTANCE_DEFAULT).apply {
             description = ctx.getString(R.string.notif_channel_errors_desc)
@@ -326,6 +341,7 @@ class NotificationHelper(private val ctx: Context) {
             nm.createNotificationChannel(highlightSilent)
             nm.createNotificationChannel(highlightSound)
             nm.createNotificationChannel(pm)
+            nm.createNotificationChannel(highlightWord)
             nm.createNotificationChannel(dcc)
             nm.createNotificationChannel(error)
             channelsReady = true
@@ -339,10 +355,10 @@ class NotificationHelper(private val ctx: Context) {
      * notification: the push carries no network and the process may hold no state at all.
      * Those fall back to the shared channel rather than the per-network one.
      */
-    private fun highlightChannelFor(networkName: String, sound: Boolean): String {
-        if (networkName.isBlank()) return if (sound) CH_HIGHLIGHT_SOUND else CH_HIGHLIGHT_SILENT
+    private fun highlightChannelFor(networkName: String, sound: Boolean, word: Boolean = false): String {
+        if (networkName.isBlank()) return when { !sound -> CH_HIGHLIGHT_SILENT; word -> CH_HIGHLIGHT_WORD; else -> CH_HIGHLIGHT_SOUND }
         ensureNetworkChannels(networkName)
-        return networkHighlightChannelId(networkName, sound)
+        return if (sound && word) networkHighlightWordChannelId(networkName) else networkHighlightChannelId(networkName, sound)
     }
 
     /** The private-message channel for [networkName]. See [highlightChannelFor]. */
@@ -532,13 +548,13 @@ class NotificationHelper(private val ctx: Context) {
      * [body] is the message without the sender, for the conversation view; [text] is the one-line
      * fallback. A channel highlight is shown as a group conversation.
      */
-    fun notifyHighlight(networkId: String, buffer: String, text: String, playSound: Boolean, msgId: Long = -1L, displayTitle: String = buffer, from: String = "", originalText: String = "", msgAnchor: String? = null, networkName: String = "", body: String? = null, timeMs: Long = System.currentTimeMillis(), selfName: String? = null, silent: Boolean = false): Boolean {
+    fun notifyHighlight(networkId: String, buffer: String, text: String, playSound: Boolean, msgId: Long = -1L, displayTitle: String = buffer, from: String = "", originalText: String = "", msgAnchor: String? = null, networkName: String = "", body: String? = null, timeMs: Long = System.currentTimeMillis(), selfName: String? = null, silent: Boolean = false, word: Boolean = false): Boolean {
         // One message, one ping: a Web Push and the live connection can both surface the
         // same message, and which of them fires depends on the bouncer's configuration.
         if (!com.boxlabs.hexdroid.data.NotifiedMessages.claim(ctx, msgAnchor)) return false
         ensureChannels()
         postConversation(
-            channelId = highlightChannelFor(networkName, playSound),
+            channelId = highlightChannelFor(networkName, playSound, word),
             networkId = networkId,
             buffer = buffer,
             title = displayTitle,

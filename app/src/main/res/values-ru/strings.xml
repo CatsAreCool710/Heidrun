@@ -252,8 +252,10 @@
     <string name="setting_vibrate_highlight">Вибрация при выделении</string>
     <string name="notif_play_mention">Звук упоминания</string>
     <string name="notif_play_pm">Звук личного сообщения</string>
+    <string name="notif_play_word">Воспроизвести звук слова подсветки</string>
     <string name="notif_play_mention_cd">Воспроизвести звук уведомления об упоминании</string>
     <string name="notif_play_pm_cd">Воспроизвести звук уведомления о личном сообщении</string>
+    <string name="notif_play_word_cd">Воспроизвести звук уведомления о слове подсветки</string>
     <string name="vibrate_preview_mention">Просмотр: упоминание</string>
     <string name="vibrate_preview_pm">Просмотр: личное сообщение</string>
     <string name="vibrate_preview_mention_cd">Просмотр вибрации упоминания</string>
@@ -533,6 +535,7 @@
     <string name="notif_channel_highlight_silent">IRC-упоминания (тихий)</string>
     <string name="notif_channel_highlight_sound">IRC-упоминания</string>
     <string name="notif_channel_pm">Личные сообщения IRC</string>
+    <string name="notif_channel_highlight_word">Слова подсветки IRC</string>
     <string name="notif_channel_dcc">Запросы DCC</string>
 
     <!-- DCC notification strings -->
@@ -2292,6 +2295,7 @@
     <string name="notif_channel_net_highlight_silent">%1$s: упоминания (тихий)</string>
     <string name="notif_channel_net_highlight_sound">%1$s: упоминания</string>
     <string name="notif_channel_net_pm">%1$s: личные сообщения</string>
+    <string name="notif_channel_net_highlight_word">%1$s: слова подсветки</string>
     <string name="setting_hide_hostnames">Скрывать имена хостов в сообщениях о входе/выходе</string>
     <string name="vm_ev_has_joined_nohost">%1$s вошёл в %2$s</string>
     <string name="vm_ev_has_left_nohost">%1$s покинул %2$s</string>

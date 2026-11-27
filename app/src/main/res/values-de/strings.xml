@@ -252,8 +252,10 @@
     <string name="setting_vibrate_highlight">Vibration bei Highlight</string>
     <string name="notif_play_mention">Erwähnungston abspielen</string>
     <string name="notif_play_pm">Ton für private Nachrichten abspielen</string>
+    <string name="notif_play_word">Ton für Hervorhebungswörter abspielen</string>
     <string name="notif_play_mention_cd">Benachrichtigungston für Erwähnungen abspielen</string>
     <string name="notif_play_pm_cd">Benachrichtigungston für private Nachrichten abspielen</string>
+    <string name="notif_play_word_cd">Benachrichtigungston für Hervorhebungswörter abspielen</string>
     <string name="vibrate_preview_mention">Vorschau Erwähnung</string>
     <string name="vibrate_preview_pm">Vorschau private Nachricht</string>
     <string name="vibrate_preview_mention_cd">Vibration für eine Erwähnung in der Vorschau</string>
@@ -533,6 +535,7 @@
     <string name="notif_channel_highlight_silent">IRC-Highlights (lautlos)</string>
     <string name="notif_channel_highlight_sound">IRC-Highlights</string>
     <string name="notif_channel_pm">Private IRC-Nachrichten</string>
+    <string name="notif_channel_highlight_word">IRC-Hervorhebungswörter</string>
     <string name="notif_channel_dcc">DCC-Anfragen</string>
 
     <!-- DCC notification strings -->
@@ -2292,6 +2295,7 @@
     <string name="notif_channel_net_highlight_silent">%1$s: Highlights (lautlos)</string>
     <string name="notif_channel_net_highlight_sound">%1$s: Highlights</string>
     <string name="notif_channel_net_pm">%1$s: Private Nachrichten</string>
+    <string name="notif_channel_net_highlight_word">%1$s Hervorhebungswörter</string>
     <string name="setting_hide_hostnames">Hostnamen in Join-/Part-/Quit-Meldungen ausblenden</string>
     <string name="vm_ev_has_joined_nohost">%1$s hat %2$s betreten</string>
     <string name="vm_ev_has_left_nohost">%1$s hat %2$s verlassen</string>

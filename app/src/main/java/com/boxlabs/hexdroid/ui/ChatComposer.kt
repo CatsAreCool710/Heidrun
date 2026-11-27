@@ -916,7 +916,8 @@ internal fun ChatComposer(
 									}
 									if (canAttach) {
 										// One button throughout, busy while uploading, so focus stays on it rather than being
-										// lost when it's swapped for a spinner. It's live, so the screen reader hears the change.
+										// lost when it's swapped for a spinner. Live only while uploading, so the screen
+										// reader hears it start, and "Uploaded" (spoken when it ends) isn't talked over.
 										val uploadName = stringResource(R.string.chat_cd_upload_file)
 										val uploadingText = stringResource(R.string.paste_uploading)
 										IconButton(
@@ -927,8 +928,10 @@ internal fun ChatComposer(
 												.focusHighlight(CircleShape)
 												.semantics {
 													contentDescription = uploadName
-													liveRegion = LiveRegionMode.Polite
-													if (uploading) stateDescription = uploadingText
+													if (uploading) {
+														liveRegion = LiveRegionMode.Polite
+														stateDescription = uploadingText
+													}
 												},
 										) {
 											if (uploading) {

@@ -37,7 +37,7 @@ Each of these happens only when you turn it on or ask for it.
 - **Image and video previews**, off by default: when you open a preview, Heydrun fetches the image or video from the site it's on. YouTube thumbnails come from img.youtube.com, and YouTube videos play in YouTube's own player. Twitter and X links are looked up through api.fxtwitter.com.
 - **Pastes**: when you choose Upload as a paste, the text is sent to your paste service. The default is pastebin.cloud.
 - **File uploads**: when you choose Upload file in the message field, the file goes to the file host the IRC server names, such as soju's or Ergo's, and anyone with the link can fetch it.
-- **Push notifications**, off by default: the IRC server sends your messages through the push app you installed, such as ntfy, and that app's server.
+- **Push notifications**, off by default: the IRC server sends your messages through the push app you installed, such as ntfy, and that app's server. soju and Ergo encrypt them so that server can't read them. ZNC's push module can't, so when Heydrun sets it up it asks only for who mentioned you and where, never the message.
 - **Avatars**, off by default: with Show avatars on, Heydrun fetches the pictures people set for themselves from the addresses they chose, so those sites see your IP address. Never on a network that uses a proxy.
 - **Scripts** you load can make web requests. Of the scripts that come with Heydrun, imgpaste uploads the images you choose to pastebin.cloud, and translate sends lines to a LibreTranslate server only once you set one; it has none by default.
 - **Backups and logs** go only where you save or share them. Passwords in a backup are included only if you choose to, encrypted with a passphrase you set.

@@ -2353,6 +2353,13 @@
     <string name="vm_ev_has_left_nohost">%1$s离开了 %2$s</string>
     <string name="vm_ev_has_quit_nohost">%1$s已退出</string>
     <string name="push_encrypted">加密消息</string>
+    <string name="network_znc_push">设置推送通知</string>
+    <string name="network_znc_push_desc">将设置发送给 ZNC 的 push 模块，这样有人提到你或给你发私信时，即使 Heydrun 已关闭，ZNC 也能通过你的推送应用通知 Heydrun。请先在 ZNC 上用 /msg *status loadmod push 加载模块。这些推送不像 soju 那样加密，所以 Heydrun 只发送是谁、在哪里，从不发送消息内容。</string>
+    <string name="push_znc_need_setting">请先在 设置 › IRC 中打开推送通知。</string>
+    <string name="push_znc_asking">正在向推送应用请求地址；一收到回应就会设置 ZNC。</string>
+    <string name="push_znc_sent">已将推送设置发送给 ZNC 的 push 模块。它的回复在 *push 对话中；如果 ZNC 说没有这个模块，请用 /msg *status loadmod push 加载后再试。</string>
+    <string name="push_znc_mention">提到了你</string>
+    <string name="push_znc_private">给你发了私信</string>
     <string name="setting_smart_filter">智能过滤</string>
     <string name="setting_smart_filter_desc">加入、离开、退出和昵称变更只为最近发过言的人显示。如果有人加入后不久就发言,届时会显示其加入。</string>
     <string name="setting_smart_filter_window">发言时间在最近</string>

@@ -2353,6 +2353,13 @@
     <string name="vm_ev_has_left_nohost">%1$s이(가) %2$s에서 나갔습니다</string>
     <string name="vm_ev_has_quit_nohost">%1$s이(가) 종료했습니다</string>
     <string name="push_encrypted">암호화된 메시지</string>
+    <string name="network_znc_push">푸시 알림 설정</string>
+    <string name="network_znc_push_desc">ZNC의 push 모듈에 설정을 보내, 멘션되거나 개인 메시지를 받으면 Heydrun이 닫혀 있어도 푸시 앱을 통해 알릴 수 있게 합니다. 먼저 ZNC에서 /msg *status loadmod push로 모듈을 불러오세요. soju와 달리 암호화되지 않으므로 Heydrun은 누가 어디서인지만 보내고 메시지는 보내지 않습니다.</string>
+    <string name="push_znc_need_setting">먼저 설정, IRC에서 푸시 알림을 켜세요.</string>
+    <string name="push_znc_asking">푸시 앱에 주소를 요청하는 중입니다. 응답하면 바로 ZNC를 설정합니다.</string>
+    <string name="push_znc_sent">ZNC의 push 모듈에 설정을 보냈습니다. 응답은 *push 대화에 있습니다. 모듈이 없다고 하면 /msg *status loadmod push로 불러온 뒤 다시 시도하세요.</string>
+    <string name="push_znc_mention">나를 언급함</string>
+    <string name="push_znc_private">개인 메시지를 보냄</string>
     <string name="setting_smart_filter">스마트 필터</string>
     <string name="setting_smart_filter_desc">입장, 퇴장, 종료, 닉네임 변경은 최근에 말한 사람에 대해서만 표시합니다. 입장 직후에 말하면 그때 입장도 표시합니다.</string>
     <string name="setting_smart_filter_window">다음 시간 안에 말함</string>

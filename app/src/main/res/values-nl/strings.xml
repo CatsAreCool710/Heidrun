@@ -2353,6 +2353,13 @@
     <string name="vm_ev_has_left_nohost">%1$s heeft %2$s verlaten</string>
     <string name="vm_ev_has_quit_nohost">%1$s is vertrokken</string>
     <string name="push_encrypted">Versleuteld bericht</string>
+    <string name="network_znc_push">Pushmeldingen instellen</string>
+    <string name="network_znc_push_desc">Stuurt de instellingen naar de push-module van ZNC, zodat ZNC Heydrun via je push-app kan bereiken als je genoemd wordt of een privébericht krijgt, ook als Heydrun dicht is. Laad de module eerst in ZNC met /msg *status loadmod push. Deze pushes zijn niet versleuteld zoals die van soju, dus Heydrun stuurt alleen wie en waar, nooit het bericht.</string>
+    <string name="push_znc_need_setting">Zet eerst Pushmeldingen aan onder Instellingen, IRC.</string>
+    <string name="push_znc_asking">Je push-app om een adres vragen; ZNC wordt ingesteld zodra die antwoordt.</string>
+    <string name="push_znc_sent">Pushinstellingen naar de push-module van ZNC gestuurd. De antwoorden staan in het gesprek *push; zegt ZNC dat de module niet bestaat, laad hem dan met /msg *status loadmod push en probeer opnieuw.</string>
+    <string name="push_znc_mention">Heeft je genoemd</string>
+    <string name="push_znc_private">Heeft je een privébericht gestuurd</string>
     <string name="setting_smart_filter">Slim filter</string>
     <string name="setting_smart_filter_desc">Binnenkomst, vertrek, afsluiten en nickwijzigingen worden alleen getoond voor mensen die onlangs iets zeiden. Zegt iemand kort na binnenkomst iets, dan wordt de binnenkomst alsnog getoond.</string>
     <string name="setting_smart_filter_window">Sprak in de afgelopen</string>

@@ -44,11 +44,24 @@ or for this network only:
 
 Load it one way, not both.
 
-## 3. Choose an ntfy topic
+## 3. The quick way: let Heydrun set it up
+
+If you have a push app that works with UnifiedPush, such as ntfy, Heydrun can do steps 4 to 6 for you:
+
+1. Turn on **Push notifications** in Settings, IRC.
+2. While connected to ZNC, open the network's settings. Under Connection, with Server type at ZNC or Detect automatically, choose **Set up push notifications**.
+
+Heydrun asks your push app for an address and sends znc-push the settings: the url service, that address with a random key only this phone knows, and pushing only while no client is connected. ZNC's answers appear in the `*push` conversation.
+
+These pushes pass through your push app's server unencrypted, unlike soju's and Ergo's, so Heydrun asks only for who and where: the notification says "alice mentioned you in #rust" without the message. Anyone else who learns the address can't fake one, because pushes without the key are ignored.
+
+To do it by hand instead, with an ntfy topic of your own and the message included, follow the steps below.
+
+## 4. Choose an ntfy topic
 
 In the ntfy app, add a subscription and give it a topic name that's hard to guess, such as a long random word. Anyone who knows the name can read what's sent to it, so don't use your nick. If you run your own ntfy server, use its address in the next step and protect the topic with a login.
 
-## 4. Point znc-push at the topic
+## 5. Point znc-push at the topic
 
 Back in Heydrun, send these, with your topic name in place of `your-topic`:
 
@@ -65,7 +78,7 @@ For a protected topic on your own server, add its login:
 /msg *push set secret your-password
 ```
 
-## 5. Only when Heydrun isn't connected
+## 6. Only when Heydrun isn't connected
 
 Otherwise you'd be told twice, once by Heydrun and once by ntfy. This sends a push only while no client is connected to ZNC:
 
@@ -79,13 +92,13 @@ Other conditions you may want:
 - `/msg *push set away_only yes` pushes only while you're marked away.
 - `/msg *push set last_notification 300` waits at least this many seconds between pushes for the same conversation. 300 is the default.
 
-## 6. Test it
+## 7. Test it
 
 ```
 /msg *push send test
 ```
 
-A notification saying "test" should arrive from ntfy. If it doesn't, `/msg *push set debug on` makes the module report what it tried, in the `*push` conversation.
+A notification saying "test" should arrive from ntfy, or, set up the quick way, one from Heydrun. If it doesn't, `/msg *push set debug on` makes the module report what it tried, in the `*push` conversation.
 
 ## Turning it off
 

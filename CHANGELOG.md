@@ -52,6 +52,7 @@ Heydrun's first release under its own name: HexDroid, taken rather too far for s
 - Playback is chosen per network: missed messages (the default), everything ZNC kept, or left to ZNC. Missed messages start from the last line seen in each buffer, remembered across restarts, and private conversations are played too, which ZNC otherwise holds back. ZNC's copy can be cleared after playback.
 - Your messages from other clients arrive through znc.in/self-message, and buffextras' joins, parts and other lines show as the events they were.
 - `/playback` and `/controlpanel` (`/cp`), with hints. The Client ID's use for clientbuffer is explained, and the guide shows how to get push notifications through znc-push and ntfy.
+- Set up push notifications, in a ZNC network's settings, points a loaded znc-push module at your UnifiedPush app in one step, with a key only the phone knows. As those pushes aren't encrypted, they say who and where, not the message.
 
 ### soju and Ergo
 - soju: manage its networks from the Networks screen, load older messages on demand, search its history, and keep your read position in step with other devices.

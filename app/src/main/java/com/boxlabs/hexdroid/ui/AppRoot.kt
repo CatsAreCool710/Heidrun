@@ -56,6 +56,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.ui.res.stringResource
 import com.boxlabs.hexdroid.setAlwaysOn
+import com.boxlabs.hexdroid.setUpZncPush
 import com.boxlabs.hexdroid.R
 import androidx.compose.ui.unit.Density
 import androidx.lifecycle.Lifecycle
@@ -514,6 +515,7 @@ fun AppRoot(
                     onAddCertToServices = vm::addCertToServices,
                     accountServiceFor = vm::accountService,
                     onSetAlwaysOn = vm::setAlwaysOn,
+                    onSetUpZncPush = vm::setUpZncPush,
                 )
 
                 AppScreen.LIST -> ListScreen(

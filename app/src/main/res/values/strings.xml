@@ -2335,6 +2335,13 @@
     <string name="vm_ev_has_left_nohost">%1$s has left %2$s</string>
     <string name="vm_ev_has_quit_nohost">%1$s has quit</string>
     <string name="push_encrypted">Encrypted message</string>
+    <string name="network_znc_push">Set up push notifications</string>
+    <string name="network_znc_push_desc">Sends the settings to ZNC\'s push module, so ZNC can reach Heydrun through your push app when you\'re mentioned or sent a private message, even while Heydrun is closed. Load the module on ZNC first with /msg *status loadmod push. These pushes aren\'t encrypted as soju\'s are, so Heydrun sends only who and where, never the message.</string>
+    <string name="push_znc_need_setting">Turn on Push notifications in Settings, IRC first.</string>
+    <string name="push_znc_asking">Asking your push app for an address; ZNC is set up as soon as it answers.</string>
+    <string name="push_znc_sent">Sent the push settings to ZNC\'s push module. Its replies are in the *push conversation; if ZNC says there\'s no such module, load it with /msg *status loadmod push and try again.</string>
+    <string name="push_znc_mention">Mentioned you</string>
+    <string name="push_znc_private">Sent you a private message</string>
     <string name="setting_smart_filter">Smart filter</string>
     <string name="setting_smart_filter_desc">Joins, parts, quits and nick changes show only for people who spoke recently. If someone speaks soon after joining, their join is shown then.</string>
     <string name="setting_smart_filter_window">Spoke within the last</string>

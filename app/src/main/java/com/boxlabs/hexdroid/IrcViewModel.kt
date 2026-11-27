@@ -782,6 +782,9 @@ class IrcViewModel(
     internal val pendingPassiveDccSends: MutableMap<Long, PendingPassiveDccSend> =
         java.util.concurrent.ConcurrentHashMap()
 
+    /** Networks waiting for ZNC's push endpoint before their push module can be set up. */
+    internal val pendingZncPushSetup: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
+
     /** Our passive DCC chat offers waiting for the peer's port, by token. */
     internal data class PendingPassiveDccChat(val target: String, val reply: CompletableDeferred<DccChatOffer>)
 

@@ -2353,6 +2353,13 @@
     <string name="vm_ev_has_left_nohost">غادر %1$s القناة %2$s</string>
     <string name="vm_ev_has_quit_nohost">خرج %1$s</string>
     <string name="push_encrypted">رسالة مشفّرة</string>
+    <string name="network_znc_push">إعداد الإشعارات الفورية</string>
+    <string name="network_znc_push_desc">يرسل الإعدادات إلى وحدة push في ZNC، ليصل ZNC إلى Heydrun عبر تطبيق الإشعارات الفورية حين تُذكر أو تصلك رسالة خاصة، حتى وHeydrun مغلق. حمّل الوحدة في ZNC أولًا بالأمر ‎/msg *status loadmod push. هذه الإشعارات غير مشفرة كإشعارات soju، لذا يرسل Heydrun من وأين فقط، لا الرسالة.</string>
+    <string name="push_znc_need_setting">فعّل الإشعارات الفورية من الإعدادات، IRC أولًا.</string>
+    <string name="push_znc_asking">جارٍ طلب عنوان من تطبيق الإشعارات الفورية؛ يُعدّ ZNC فور الرد.</string>
+    <string name="push_znc_sent">أُرسلت إعدادات الإشعارات إلى وحدة push في ZNC. ردودها في محادثة ‎*push؛ إن قال ZNC إن الوحدة غير موجودة، فحمّلها بالأمر ‎/msg *status loadmod push وأعد المحاولة.</string>
+    <string name="push_znc_mention">ذكرك</string>
+    <string name="push_znc_private">أرسل إليك رسالة خاصة</string>
     <string name="setting_smart_filter">المرشح الذكي</string>
     <string name="setting_smart_filter_desc">تظهر رسائل الدخول والمغادرة والخروج وتغيير الأسماء فقط لمن تحدّث مؤخراً. إذا تحدّث أحدهم بعد دخوله بقليل، يظهر دخوله حينها.</string>
     <string name="setting_smart_filter_window">تحدّث خلال آخر</string>

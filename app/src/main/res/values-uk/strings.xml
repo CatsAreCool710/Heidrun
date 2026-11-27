@@ -2353,6 +2353,13 @@
     <string name="vm_ev_has_left_nohost">%1$s покинув %2$s</string>
     <string name="vm_ev_has_quit_nohost">%1$s вийшов</string>
     <string name="push_encrypted">Зашифроване повідомлення</string>
+    <string name="network_znc_push">Налаштувати push-сповіщення</string>
+    <string name="network_znc_push_desc">Надсилає налаштування модулю push у ZNC, щоб ZNC міг дістатися Heydrun через push-застосунок, коли вас згадали чи написали особисто, навіть коли Heydrun закрито. Спершу завантажте модуль: /msg *status loadmod push. Ці сповіщення не шифруються, як у soju, тож Heydrun передає лише хто і де, але не повідомлення.</string>
+    <string name="push_znc_need_setting">Спершу ввімкніть push-сповіщення в Налаштування, IRC.</string>
+    <string name="push_znc_asking">Запитую адресу в push-застосунку; ZNC налаштується, щойно він відповість.</string>
+    <string name="push_znc_sent">Налаштування надіслано модулю push у ZNC. Його відповіді — у розмові *push; якщо ZNC каже, що такого модуля немає, завантажте його: /msg *status loadmod push і повторіть.</string>
+    <string name="push_znc_mention">Згадав(ла) вас</string>
+    <string name="push_znc_private">Написав(ла) вам особисто</string>
     <string name="setting_smart_filter">Розумний фільтр</string>
     <string name="setting_smart_filter_desc">Входи, виходи, відключення та зміни ніка показуються лише для тих, хто нещодавно писав. Якщо хтось напише невдовзі після входу, його вхід буде показано тоді.</string>
     <string name="setting_smart_filter_window">Писав за останні</string>

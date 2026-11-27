@@ -2353,6 +2353,13 @@
     <string name="vm_ev_has_left_nohost">%1$s şuradan ayrıldı: %2$s</string>
     <string name="vm_ev_has_quit_nohost">%1$s çıkış yaptı</string>
     <string name="push_encrypted">Şifreli mesaj</string>
+    <string name="network_znc_push">Anlık bildirimleri ayarla</string>
+    <string name="network_znc_push_desc">Ayarları ZNC\'nin push modülüne gönderir; böylece biri sizden bahsettiğinde veya özel mesaj attığında, Heydrun kapalıyken bile ZNC push uygulamanız üzerinden Heydrun\'a ulaşabilir. Önce modülü ZNC\'de /msg *status loadmod push ile yükleyin. Bu bildirimler soju\'nunkiler gibi şifreli değildir, bu yüzden Heydrun yalnızca kim ve nerede bilgisini gönderir, mesajı asla.</string>
+    <string name="push_znc_need_setting">Önce Ayarlar, IRC\'de Anlık bildirimleri açın.</string>
+    <string name="push_znc_asking">Push uygulamanızdan adres isteniyor; yanıt gelir gelmez ZNC ayarlanacak.</string>
+    <string name="push_znc_sent">Push ayarları ZNC\'nin push modülüne gönderildi. Yanıtları *push sohbetinde; ZNC böyle bir modül olmadığını söylerse /msg *status loadmod push ile yükleyip yeniden deneyin.</string>
+    <string name="push_znc_mention">Sizden bahsetti</string>
+    <string name="push_znc_private">Size özel mesaj gönderdi</string>
     <string name="setting_smart_filter">Akıllı filtre</string>
     <string name="setting_smart_filter_desc">Girişler, ayrılmalar, çıkışlar ve takma ad değişiklikleri yalnızca yakın zamanda konuşmuş kişiler için gösterilir. Biri girdikten kısa süre sonra konuşursa girişi o zaman gösterilir.</string>
     <string name="setting_smart_filter_window">Şu süre içinde konuşan:</string>

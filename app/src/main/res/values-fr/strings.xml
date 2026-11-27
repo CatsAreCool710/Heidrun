@@ -2353,6 +2353,13 @@
     <string name="vm_ev_has_left_nohost">%1$s a quitté %2$s</string>
     <string name="vm_ev_has_quit_nohost">%1$s s\'est déconnecté</string>
     <string name="push_encrypted">Message chiffré</string>
+    <string name="network_znc_push">Configurer les notifications push</string>
+    <string name="network_znc_push_desc">Envoie les réglages au module push de ZNC, pour que ZNC puisse joindre Heydrun via votre appli push quand on vous mentionne ou vous écrit en privé, même Heydrun fermé. Chargez d\'abord le module sur ZNC avec /msg *status loadmod push. Ces notifications ne sont pas chiffrées comme celles de soju : Heydrun n\'envoie que qui et où, jamais le message.</string>
+    <string name="push_znc_need_setting">Activez d\'abord les notifications push dans Paramètres, IRC.</string>
+    <string name="push_znc_asking">Demande d\'une adresse à votre appli push ; ZNC sera configuré dès sa réponse.</string>
+    <string name="push_znc_sent">Réglages push envoyés au module push de ZNC. Ses réponses sont dans la conversation *push ; si ZNC indique que le module n\'existe pas, chargez-le avec /msg *status loadmod push et réessayez.</string>
+    <string name="push_znc_mention">Vous a mentionné</string>
+    <string name="push_znc_private">Vous a envoyé un message privé</string>
     <string name="setting_smart_filter">Filtre intelligent</string>
     <string name="setting_smart_filter_desc">Les arrivées, départs, déconnexions et changements de pseudo ne s\'affichent que pour les personnes qui ont parlé récemment. Si quelqu\'un parle peu après son arrivée, son arrivée s\'affiche alors.</string>
     <string name="setting_smart_filter_window">A parlé dans les dernières</string>

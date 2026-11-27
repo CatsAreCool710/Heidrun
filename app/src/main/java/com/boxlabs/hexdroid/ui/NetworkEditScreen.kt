@@ -116,6 +116,8 @@ fun NetworkEditScreen(
     accountServiceFor: (networkId: String) -> String = { "NickServ" },
     /** Turn Ergo's always-on on or off for a connected network. */
     onSetAlwaysOn: (networkId: String, on: Boolean) -> Unit = { _, _ -> },
+    /** Set up ZNC's push module for a connected network. */
+    onSetUpZncPush: (networkId: String) -> Unit = {},
 ) {
     val n0 = state.editingNetwork ?: run {
         Text(stringResource(R.string.network_no_network_selected))
@@ -908,6 +910,20 @@ fun NetworkEditScreen(
                         }
                         Switch(checked = on, onCheckedChange = null, modifier = Modifier.minimumInteractiveComponentSize())
                     }
+                }
+                // ZNC has no Web Push, but its push module can post to this phone's push app.
+                val isZnc = serverType == com.boxlabs.hexdroid.ServerType.ZNC ||
+                    (serverType == com.boxlabs.hexdroid.ServerType.DETECT && liveConn?.detectedBouncer == "ZNC")
+                if (isZnc && liveConn?.connected == true) {
+                    OutlinedButton(
+                        onClick = { onSetUpZncPush(n0.id) },
+                        modifier = Modifier.padding(top = 8.dp).focusHighlight(RoundedCornerShape(50)),
+                    ) { Text(stringResource(R.string.network_znc_push)) }
+                    Text(
+                        stringResource(R.string.network_znc_push_desc),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                 }
                 // The bouncer's login fields, for ZNC, soju or another bouncer.
                 AnimatedVisibility(visible = isBouncer) {

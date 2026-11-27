@@ -2353,6 +2353,13 @@
     <string name="vm_ev_has_left_nohost">%1$s が %2$s から退出しました</string>
     <string name="vm_ev_has_quit_nohost">%1$s が終了しました</string>
     <string name="push_encrypted">暗号化されたメッセージ</string>
+    <string name="network_znc_push">プッシュ通知を設定</string>
+    <string name="network_znc_push_desc">ZNC の push モジュールに設定を送り、メンションや個人メッセージがあったときに Heydrun を閉じていてもプッシュアプリ経由で知らせられるようにします。先に ZNC で /msg *status loadmod push を実行してモジュールを読み込んでください。soju と違い暗号化されないため、Heydrun が送るのは誰がどこでかだけで、メッセージは送りません。</string>
+    <string name="push_znc_need_setting">先に 設定 › IRC で プッシュ通知 をオンにしてください。</string>
+    <string name="push_znc_asking">プッシュアプリにアドレスを要求しています。応答があり次第 ZNC を設定します。</string>
+    <string name="push_znc_sent">ZNC の push モジュールに設定を送りました。応答は *push の会話にあります。そのモジュールがないと言われたら /msg *status loadmod push で読み込んでから、もう一度試してください。</string>
+    <string name="push_znc_mention">あなたに言及しました</string>
+    <string name="push_znc_private">個人メッセージを送りました</string>
     <string name="setting_smart_filter">スマートフィルター</string>
     <string name="setting_smart_filter_desc">入室・退室・終了・ニック変更は、最近発言した人の分だけ表示します。入室後すぐに発言した人は、その時点で入室も表示します。</string>
     <string name="setting_smart_filter_window">発言した期間</string>

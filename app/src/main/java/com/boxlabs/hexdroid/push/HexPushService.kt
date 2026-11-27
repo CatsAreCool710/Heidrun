@@ -21,6 +21,7 @@ package com.boxlabs.hexdroid.push
 import com.boxlabs.hexdroid.IrcParser
 import com.boxlabs.hexdroid.NotificationHelper
 import com.boxlabs.hexdroid.isBufferActivelyVisible
+import com.boxlabs.hexdroid.networkDisplayName
 import com.boxlabs.hexdroid.networkForPushTarget
 import com.boxlabs.hexdroid.onPushEndpointChanged
 import com.boxlabs.hexdroid.stripIrcFormatting
@@ -57,6 +58,11 @@ class HexPushService : PushService() {
     }
 
     override fun onMessage(message: PushMessage, instance: String) {
+        // ZNC's push module posts plain form data to its own endpoint; nothing else may.
+        if (instance == WebPushManager.ZNC_INSTANCE) {
+            if (!message.decrypted) onZncPush(message.content)
+            return
+        }
         // A payload that failed to decrypt is either from a sender without our keys or a
         // corrupted delivery. Either way the bytes are meaningless, and notifying on them
         // would surface ciphertext to the user.
@@ -101,6 +107,38 @@ class HexPushService : PushService() {
     }
 
     /**
+     * A push from ZNC's push module: form data with our key, the network, the conversation and
+     * the sender. Without the right key it's ignored. The message itself isn't sent, as these
+     * pushes pass the push server unencrypted, so the notification says who and where.
+     */
+    private fun onZncPush(content: ByteArray) {
+        val form = runCatching { String(content, Charsets.UTF_8) }.getOrNull() ?: return
+        val fields = form.trim().split('&').mapNotNull { pair ->
+            val k = pair.substringBefore('=', "")
+            if (k.isEmpty()) null
+            else k to runCatching { java.net.URLDecoder.decode(pair.substringAfter('='), "UTF-8") }.getOrDefault("")
+        }.toMap()
+        val key = fields["hxk"] ?: return
+        val expected = WebPushManager.zncSecret(applicationContext)
+        if (!java.security.MessageDigest.isEqual(key.toByteArray(), expected.toByteArray())) return
+        val from = fields["n"]?.takeIf { it.isNotBlank() } ?: return
+        val context = fields["c"]?.takeIf { it.isNotBlank() } ?: from
+        val policy = PushNotifyPolicy.read(applicationContext)
+        if (!policy.notificationsEnabled) return
+        val isChannel = context.first() in "#&!+"
+        val body = fields["m"]?.takeIf { it.isNotBlank() }?.let { stripIrcFormatting(it) }
+            ?: getString(if (isChannel) com.boxlabs.hexdroid.R.string.push_znc_mention else com.boxlabs.hexdroid.R.string.push_znc_private)
+        val netId = fields["hxn"].orEmpty()
+        val net = if (netId.isNotEmpty()) netId to zncNetworkName(netId) else null
+        notifyMessage(from, if (isChannel) context else from, body, null, policy, net)
+    }
+
+    private fun zncNetworkName(netId: String): String {
+        val vm = (applicationContext as? com.boxlabs.hexdroid.HexDroidApp)?.ircViewModelOrNull ?: return ""
+        return runCatching { vm.networkDisplayName(netId) }.getOrDefault("")
+    }
+
+    /**
      * What a pushed message body should show, or null when it isn't something to notify about.
      * A `/me` reads `* nick text`; other CTCP requests and +AGE protocol lines are skipped; an
      * encrypted message, which can't be decrypted here, shows as one.
@@ -129,6 +167,8 @@ class HexPushService : PushService() {
         text: String,
         msgAnchor: String?,
         policy: PushNotifyPolicy.Policy,
+        /** The network id and name when the push said which, as ZNC's do. */
+        knownNet: Pair<String, String>? = null,
     ) {
         val helper = NotificationHelper(applicationContext)
 
@@ -140,7 +180,7 @@ class HexPushService : PushService() {
 
         // A push carries no indication of which of the user's networks it came from, so
         // it is resolved against the live connections when this process still has them.
-        val (netId, netName) = resolvePushNetwork(buffer)
+        val (netId, netName) = knownNet ?: resolvePushNetwork(buffer)
 
         // The user is looking at this conversation, so the message is already on screen.
         if (isBufferOnScreen(buffer)) return

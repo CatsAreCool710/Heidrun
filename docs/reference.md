@@ -193,7 +193,7 @@ Ergo is an IRC server, not a bouncer, but it can keep you connected while no app
 
 #### Push notifications through ZNC
 
-While Heydrun isn't connected, ZNC can still tell your phone about mentions and private messages, with the znc-push module and a push app such as ntfy. It needs setting up on the computer that runs ZNC: see [Push notifications through ZNC](znc-push.md) for every step.
+While Heydrun isn't connected, ZNC can still tell your phone about mentions and private messages, with the znc-push module and a push app such as ntfy. The module needs installing on the computer that runs ZNC; once it's loaded, **Set up push notifications**, in the network's Connection settings, points it at your push app. See [Push notifications through ZNC](znc-push.md) for every step.
 
 ## Settings by command
 

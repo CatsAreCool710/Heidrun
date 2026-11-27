@@ -284,6 +284,40 @@ fun IrcViewModel.networkForPushTarget(buffer: String): Pair<String, String>? {
 }
 
 /**
+ * Point [netId]'s ZNC push module (znc-push) at this phone: its url service posts form data to
+ * ZNC's own UnifiedPush endpoint, with our key, the network and who and where, but not the
+ * message, since nothing encrypts it on the way. Loading the module is left to the user.
+ */
+fun IrcViewModel.setUpZncPush(netId: String) {
+    val status = bufKey(netId, "*server*")
+    val say = { res: Int -> append(status, from = null, text = "*** " + appContext.getString(res), isLocal = true, doNotify = false) }
+    val c = runtimes[netId]?.client ?: run { say(R.string.vm_not_connected); return }
+    if (!_state.value.settings.webPushEnabled) { say(R.string.push_znc_need_setting); return }
+    val pm = com.boxlabs.hexdroid.push.WebPushManager
+    val endpoint = pm.zncEndpoint(appContext)
+    if (endpoint == null) {
+        if (!pm.registerZnc(appContext)) { say(R.string.setting_webpush_no_distributor); return }
+        pendingZncPushSetup.add(netId)
+        say(R.string.push_znc_asking)
+        return
+    }
+    val sep = if ('?' in endpoint) "&" else "?"
+    val net = java.net.URLEncoder.encode(netId, "UTF-8")
+    val uri = endpoint + sep + "hxk=" + pm.zncSecret(appContext) + "&hxn=" + net + "&c={context}&n={nick}"
+    viewModelScope.launch {
+        runCatching {
+            c.privmsg("*push", "set service url")
+            c.privmsg("*push", "set message_uri $uri")
+            c.privmsg("*push", "set message_uri_post yes")
+            // Only while no client is connected: Heydrun tells you itself while it is, and a
+            // ZNC push has no message id to tell the two apart.
+            c.privmsg("*push", "set client_count_less_than 1")
+        }
+        say(R.string.push_znc_sent)
+    }
+}
+
+/**
  * Hand the newly issued push endpoint to every connected server that wants one.
  *
  * The distributor answers [WebPushManager.register] asynchronously, so the endpoint does
@@ -291,6 +325,12 @@ fun IrcViewModel.networkForPushTarget(buffer: String): Pair<String, String>? {
  */
 fun IrcViewModel.onPushEndpointChanged() {
     if (!_state.value.settings.webPushEnabled) return
+    if (com.boxlabs.hexdroid.push.WebPushManager.zncEndpoint(appContext) != null) {
+        for (netId in pendingZncPushSetup.toList()) {
+            pendingZncPushSetup.remove(netId)
+            setUpZncPush(netId)
+        }
+    }
     for (netId in runtimes.keys.toList()) maybeRegisterWebPush(netId)
 }
 

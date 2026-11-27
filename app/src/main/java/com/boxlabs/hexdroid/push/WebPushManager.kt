@@ -128,16 +128,53 @@ object WebPushManager {
      * [HexPushService.onNewEndpoint].
      */
     fun register(ctx: Context, vapid: String?) {
-        if (UnifiedPush.getAckDistributor(ctx) == null) {
-            // Nothing acked yet. The settings screen only offers a choice when more than one
-            // distributor is installed, so with exactly one there is nothing to have chosen
-            // and returning here left the subscription never requested at all.
-            val only = UnifiedPush.getDistributors(ctx).singleOrNull() ?: return
-            runCatching { UnifiedPush.saveDistributor(ctx, only) }
-        }
+        if (!ensureDistributor(ctx)) return
         val instance = instanceFor(ctx, vapid)
         remember(ctx, instance, vapid)
         runCatching { UnifiedPush.register(ctx, instance = instance, vapid = vapid) }
+    }
+
+    /**
+     * Nothing acked yet: the settings screen only offers a choice when more than one distributor
+     * is installed, so with exactly one there is nothing to have chosen; save it. False when none
+     * can be used.
+     */
+    private fun ensureDistributor(ctx: Context): Boolean {
+        if (UnifiedPush.getAckDistributor(ctx) != null) return true
+        val only = UnifiedPush.getDistributors(ctx).singleOrNull() ?: return false
+        runCatching { UnifiedPush.saveDistributor(ctx, only) }
+        return true
+    }
+
+    /**
+     * ZNC's own instance. ZNC's push module posts plain, unsigned form data, which a distributor
+     * would refuse on an instance bound to a server's key, so it gets an endpoint of its own.
+     */
+    const val ZNC_INSTANCE = "znc"
+    private const val KEY_ZNC_SECRET = "znc_secret"
+
+    /** The endpoint ZNC posts to, or null until the distributor has given one. */
+    fun zncEndpoint(ctx: Context): String? = subscriptionFor(ctx, ZNC_INSTANCE)?.endpoint
+
+    /** Ask for ZNC's endpoint; it arrives at [HexPushService.onNewEndpoint]. False with no distributor. */
+    fun registerZnc(ctx: Context): Boolean {
+        if (!ensureDistributor(ctx)) return false
+        remember(ctx, ZNC_INSTANCE, null)
+        runCatching { UnifiedPush.register(ctx, instance = ZNC_INSTANCE, vapid = null) }
+        return true
+    }
+
+    /**
+     * The random key ZNC includes in each push, so a post from anyone else who learns the
+     * endpoint is ignored. Made once per install.
+     */
+    fun zncSecret(ctx: Context): String {
+        val p = prefs(ctx)
+        p.getString(KEY_ZNC_SECRET, null)?.let { return it }
+        val bytes = ByteArray(16).also { java.security.SecureRandom().nextBytes(it) }
+        val s = bytes.joinToString("") { "%02x".format(it) }
+        p.edit().putString(KEY_ZNC_SECRET, s).apply()
+        return s
     }
 
     private fun remember(ctx: Context, instance: String, vapid: String?) {

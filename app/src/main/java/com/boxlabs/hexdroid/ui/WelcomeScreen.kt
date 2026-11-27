@@ -215,7 +215,7 @@ fun WelcomeScreen(
                         label = { Text(stringResource(R.string.welcome_nick_label)) },
                         value = nick,
                         onValueChange = { v ->
-                            nick = v.trim().take(16)
+                            nick = v.trim()
                             nickError = null
                         },
                         modifier = Modifier

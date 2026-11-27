@@ -70,6 +70,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -78,6 +79,8 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
@@ -237,6 +240,11 @@ internal fun SingleMessageItem(
     val reduceMotion = LocalReduceMotion.current
     // The same words read-aloud uses, so swiping and listening agree (order, time, brackets).
     val spokenText = LocalMessageSpeech.current?.invoke(m)
+    // After a jump lands here, focus comes here too: a FocusRequester for keyboards and remotes,
+    // with the focused property below for screen readers on a touch screen, where a row can't
+    // take input focus.
+    val jumpFocus = remember { FocusRequester() }
+    LaunchedEffect(a11yFocus) { if (a11yFocus) runCatching { jumpFocus.requestFocus() } }
     // For readable mIRC colours. A theme change rebuilds the whole tree, so it needn't be a key.
     val chatBackground = MaterialTheme.colorScheme.background
 
@@ -455,6 +463,7 @@ internal fun SingleMessageItem(
                 // A hardware keyboard (phone, tablet, Chromebook) opens the actions with
                 // Enter, the Menu key or Shift+F10 while the message itself has focus; on
                 // a link inside it, Enter is left to open the link.
+                .focusRequester(jumpFocus)
                 .onFocusChanged { messageFocused = it.isFocused }
                 .onPreviewKeyEvent { e ->
                     val opens = messageFocused && !copyRangeMode && (e.key == Key.Enter || e.key == Key.NumPadEnter ||

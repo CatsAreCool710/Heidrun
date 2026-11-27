@@ -55,6 +55,8 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -228,6 +230,12 @@ fun IgnoreListScreen(
                     // fling. distinctBy on the same lowercased form keeps the keys unique.
                     items(rows, key = { it.lowercase() }) { nick ->
                         val removeName = stringResource(R.string.remove_named, nick)
+                        // Focus moves here after the entry above or below is removed: a
+                        // FocusRequester for keyboards, and the focused property for screen readers.
+                        val removeFocus = remember { FocusRequester() }
+                        LaunchedEffect(focusNick) {
+                            if (focusNick == nick.lowercase()) runCatching { removeFocus.requestFocus() }
+                        }
                         Surface(
                             tonalElevation = 1.dp,
                             shape = MaterialTheme.shapes.medium,
@@ -248,6 +256,7 @@ fun IgnoreListScreen(
                                             onUnignoreNick(selectedNetId, nick)
                                         },
                                         modifier = Modifier.focusHighlight(RoundedCornerShape(50))
+                                            .focusRequester(removeFocus)
                                             .semantics {
                                                 contentDescription = removeName
                                                 if (focusNick == nick.lowercase()) focused = true

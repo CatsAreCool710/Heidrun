@@ -52,6 +52,8 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -172,10 +174,14 @@ fun MentionsScreen(
                 val time = if (m.timeMs >= startOfToday) timeFmt.format(Date(m.timeMs))
                     else dateFmt.format(Date(m.timeMs)) + " " + timeFmt.format(Date(m.timeMs))
                 val wantsFocus = focusKey == entryKey(m)
+                // A FocusRequester for keyboards, with the focused property for screen readers.
+                val rowFocus = remember { FocusRequester() }
+                LaunchedEffect(wantsFocus) { if (wantsFocus) runCatching { rowFocus.requestFocus() } }
                 Row(
                     Modifier
                         .fillMaxWidth()
                         .focusHighlight()
+                        .focusRequester(rowFocus)
                         .semantics { if (wantsFocus) focused = true }
                         .clickable(role = Role.Button) { onOpen(m) }
                         .padding(start = 16.dp, end = 4.dp, top = 8.dp, bottom = 8.dp),

@@ -256,6 +256,7 @@
     <string name="notif_play_mention_cd">Відтворити звук сповіщення про згадку</string>
     <string name="notif_play_pm_cd">Відтворити звук сповіщення про особисте повідомлення</string>
     <string name="notif_play_word_cd">Відтворити звук сповіщення про слово підсвічування</string>
+    <string name="notif_preview_quiet">Беззвучний режим або «Не турбувати» глушить це сповіщення, коли Heydrun не відкритий. Увімкніть «Використовувати гучність спецможливостей, коли Heydrun не відкритий», щоб усе одно його чути.</string>
     <string name="vibrate_preview_mention">Перегляд: згадка</string>
     <string name="vibrate_preview_pm">Перегляд: особисте повідомлення</string>
     <string name="vibrate_preview_mention_cd">Перегляд вібрації згадки</string>

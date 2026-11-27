@@ -256,6 +256,7 @@
     <string name="notif_play_mention_cd">Meldingsgeluid voor vermeldingen afspelen</string>
     <string name="notif_play_pm_cd">Meldingsgeluid voor privéberichten afspelen</string>
     <string name="notif_play_word_cd">Het meldingsgeluid voor markeerwoorden afspelen</string>
+    <string name="notif_preview_quiet">Stil of Niet storen houdt deze melding stil als Heydrun niet open is. Zet \'Toegankelijkheidsvolume gebruiken als Heydrun niet open is\' aan om hem toch te horen.</string>
     <string name="vibrate_preview_mention">Voorbeeld vermelding</string>
     <string name="vibrate_preview_pm">Voorbeeld privébericht</string>
     <string name="vibrate_preview_mention_cd">Voorbeeld van de trilling bij een vermelding</string>

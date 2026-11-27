@@ -256,6 +256,7 @@
     <string name="notif_play_mention_cd">Benachrichtigungston für Erwähnungen abspielen</string>
     <string name="notif_play_pm_cd">Benachrichtigungston für private Nachrichten abspielen</string>
     <string name="notif_play_word_cd">Benachrichtigungston für Hervorhebungswörter abspielen</string>
+    <string name="notif_preview_quiet">Lautlos oder Bitte nicht stören hält diese Benachrichtigung still, wenn Heydrun nicht geöffnet ist. Schalte „Bedienungshilfen-Lautstärke verwenden, wenn Heydrun nicht geöffnet ist“ ein, um sie trotzdem zu hören.</string>
     <string name="vibrate_preview_mention">Vorschau Erwähnung</string>
     <string name="vibrate_preview_pm">Vorschau private Nachricht</string>
     <string name="vibrate_preview_mention_cd">Vibration für eine Erwähnung in der Vorschau</string>

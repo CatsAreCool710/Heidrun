@@ -229,8 +229,16 @@ class NotificationHelper(private val ctx: Context) {
      * Plays the sound the mention ([pm] false) or private message notifications make now, as
      * the user may have changed it in Android's settings for the category, for Settings' Play.
      */
-    fun previewChannelSound(pm: Boolean, word: Boolean = false) {
+    /**
+     * Plays the notification's sound as it will sound while Heydrun isn't open: at the
+     * accessibility volume with that switch on, otherwise as the category plays. Returns false,
+     * playing nothing, when silent mode or Do Not Disturb would keep it quiet, so the caller can
+     * say why rather than seem broken.
+     */
+    fun previewChannelSound(pm: Boolean, word: Boolean = false): Boolean {
         ensureChannels()
+        val loud = com.boxlabs.hexdroid.push.PushNotifyPolicy.accessibilityVolume(ctx)
+        if (!loud && quietNow()) return false
         val fallback = rawSoundUri(when { pm -> R.raw.snd_private; word -> R.raw.snd_highlight; else -> R.raw.snd_mention })
         val (uri, attrs) = run {
             val nm = ctx.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
@@ -238,9 +246,28 @@ class NotificationHelper(private val ctx: Context) {
             (ch?.sound ?: fallback) to (ch?.audioAttributes ?: messageSoundAttributes())
         }
         runCatching {
-            android.media.RingtoneManager.getRingtone(ctx, uri)?.apply { audioAttributes = attrs }?.play()
+            android.media.RingtoneManager.getRingtone(ctx, uri)
+                ?.apply { audioAttributes = if (loud) accessibilityAttributes() else attrs }
+                ?.also { a11yRingtone = it }?.play()
         }
+        return true
     }
+
+    /** True when the phone is on silent or vibrate, or Do Not Disturb holds back notifications. */
+    private fun quietNow(): Boolean {
+        val am = ctx.getSystemService(Context.AUDIO_SERVICE) as? android.media.AudioManager
+        val nm = ctx.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
+        val silent = am != null && am.ringerMode != android.media.AudioManager.RINGER_MODE_NORMAL
+        val dnd = nm != null && nm.currentInterruptionFilter != NotificationManager.INTERRUPTION_FILTER_ALL &&
+            nm.currentInterruptionFilter != NotificationManager.INTERRUPTION_FILTER_UNKNOWN
+        return silent || dnd
+    }
+
+    /** Sounds at the accessibility volume, which silent mode and Do Not Disturb leave alone. */
+    private fun accessibilityAttributes(): AudioAttributes = AudioAttributes.Builder()
+        .setUsage(AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY)
+        .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+        .build()
 
     /** True while Heydrun isn't open and its alerts are to sound at the accessibility volume. */
     private fun atAccessibilityVolume(): Boolean =
@@ -257,12 +284,8 @@ class NotificationHelper(private val ctx: Context) {
         val ch = nm.getNotificationChannel(channelId) ?: return
         if (ch.importance == NotificationManager.IMPORTANCE_NONE) return
         val uri = ch.sound ?: return
-        val attrs = AudioAttributes.Builder()
-            .setUsage(AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY)
-            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-            .build()
         runCatching {
-            android.media.RingtoneManager.getRingtone(ctx, uri)?.apply { audioAttributes = attrs }
+            android.media.RingtoneManager.getRingtone(ctx, uri)?.apply { audioAttributes = accessibilityAttributes() }
                 // Held, so it isn't collected while it plays.
                 ?.also { a11yRingtone = it }?.play()
         }

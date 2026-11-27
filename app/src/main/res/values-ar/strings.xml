@@ -256,6 +256,7 @@
     <string name="notif_play_mention_cd">تشغيل صوت إشعار الإشارة</string>
     <string name="notif_play_pm_cd">تشغيل صوت إشعار الرسالة الخاصة</string>
     <string name="notif_play_word_cd">تشغيل صوت إشعار كلمة التمييز</string>
+    <string name="notif_preview_quiet">الوضع الصامت أو «عدم الإزعاج» يبقي هذا الإشعار صامتًا عندما لا يكون Heydrun مفتوحًا. شغّل «استخدام مستوى صوت إمكانية الوصول عندما لا يكون Heydrun مفتوحًا» لسماعه رغم ذلك.</string>
     <string name="vibrate_preview_mention">معاينة الإشارة</string>
     <string name="vibrate_preview_pm">معاينة الرسالة الخاصة</string>
     <string name="vibrate_preview_mention_cd">معاينة اهتزاز الإشارة</string>

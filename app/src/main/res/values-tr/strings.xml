@@ -256,6 +256,7 @@
     <string name="notif_play_mention_cd">Bahsetme bildirim sesini çal</string>
     <string name="notif_play_pm_cd">Özel mesaj bildirim sesini çal</string>
     <string name="notif_play_word_cd">Vurgu sözcüğü bildirim sesini çal</string>
+    <string name="notif_preview_quiet">Sessiz mod veya Rahatsız Etmeyin, Heydrun açık değilken bu bildirimi sessiz tutar. Yine de duymak için \"Heydrun açık değilken erişilebilirlik ses düzeyini kullan\" seçeneğini açın.</string>
     <string name="vibrate_preview_mention">Bahsetmeyi önizle</string>
     <string name="vibrate_preview_pm">Özel mesajı önizle</string>
     <string name="vibrate_preview_mention_cd">Bahsetme titreşimini önizle</string>

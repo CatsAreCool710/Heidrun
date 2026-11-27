@@ -256,6 +256,7 @@
     <string name="notif_play_mention_cd">Play the mention notification sound</string>
     <string name="notif_play_pm_cd">Play the private message notification sound</string>
     <string name="notif_play_word_cd">Play the highlight word notification sound</string>
+    <string name="notif_preview_quiet">Silent mode or Do Not Disturb keeps this notification quiet while Heydrun isn\'t open. Turn on Use the accessibility volume while Heydrun isn\'t open to hear it anyway.</string>
     <string name="vibrate_preview_mention">Preview mention</string>
     <string name="vibrate_preview_pm">Preview private message</string>
     <string name="vibrate_preview_mention_cd">Preview the vibration for a mention</string>

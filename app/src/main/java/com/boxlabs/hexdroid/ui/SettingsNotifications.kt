@@ -87,17 +87,24 @@ item(key = "notif_sound_preview") {
     val mentionLabel = stringResource(R.string.notif_play_mention_cd)
     val pmLabel = stringResource(R.string.notif_play_pm_cd)
     val wordLabel = stringResource(R.string.notif_play_word_cd)
+    val quietText = stringResource(R.string.notif_preview_quiet)
+    // Says why nothing plays, when silent mode or Do Not Disturb would keep the notification quiet.
+    fun preview(pm: Boolean, word: Boolean = false) {
+        if (!com.boxlabs.hexdroid.NotificationHelper(ctx).previewChannelSound(pm = pm, word = word)) {
+            android.widget.Toast.makeText(ctx, quietText, android.widget.Toast.LENGTH_LONG).show()
+        }
+    }
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         OutlinedButton(
-            onClick = { com.boxlabs.hexdroid.NotificationHelper(ctx).previewChannelSound(pm = false) },
+            onClick = { preview(pm = false) },
             modifier = Modifier.focusHighlight(RoundedCornerShape(50)).semantics { contentDescription = mentionLabel },
         ) { Text(stringResource(R.string.notif_play_mention)) }
         OutlinedButton(
-            onClick = { com.boxlabs.hexdroid.NotificationHelper(ctx).previewChannelSound(pm = false, word = true) },
+            onClick = { preview(pm = false, word = true) },
             modifier = Modifier.focusHighlight(RoundedCornerShape(50)).semantics { contentDescription = wordLabel },
         ) { Text(stringResource(R.string.notif_play_word)) }
         OutlinedButton(
-            onClick = { com.boxlabs.hexdroid.NotificationHelper(ctx).previewChannelSound(pm = true) },
+            onClick = { preview(pm = true) },
             modifier = Modifier.focusHighlight(RoundedCornerShape(50)).semantics { contentDescription = pmLabel },
         ) { Text(stringResource(R.string.notif_play_pm)) }
     }

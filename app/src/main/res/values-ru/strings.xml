@@ -256,6 +256,7 @@
     <string name="notif_play_mention_cd">Воспроизвести звук уведомления об упоминании</string>
     <string name="notif_play_pm_cd">Воспроизвести звук уведомления о личном сообщении</string>
     <string name="notif_play_word_cd">Воспроизвести звук уведомления о слове подсветки</string>
+    <string name="notif_preview_quiet">Беззвучный режим или «Не беспокоить» глушит это уведомление, когда Heydrun не открыт. Включите «Использовать громкость спецвозможностей, когда Heydrun не открыт», чтобы всё равно его слышать.</string>
     <string name="vibrate_preview_mention">Просмотр: упоминание</string>
     <string name="vibrate_preview_pm">Просмотр: личное сообщение</string>
     <string name="vibrate_preview_mention_cd">Просмотр вибрации упоминания</string>

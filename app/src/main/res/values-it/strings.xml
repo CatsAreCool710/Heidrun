@@ -256,6 +256,7 @@
     <string name="notif_play_mention_cd">Riproduci il suono di notifica delle menzioni</string>
     <string name="notif_play_pm_cd">Riproduci il suono di notifica dei messaggi privati</string>
     <string name="notif_play_word_cd">Riproduci il suono di notifica delle parole evidenziate</string>
+    <string name="notif_preview_quiet">La modalità silenziosa o Non disturbare tiene muta questa notifica quando Heydrun non è aperto. Attiva «Usa il volume di accessibilità quando Heydrun non è aperto» per sentirla comunque.</string>
     <string name="vibrate_preview_mention">Anteprima menzione</string>
     <string name="vibrate_preview_pm">Anteprima messaggio privato</string>
     <string name="vibrate_preview_mention_cd">Anteprima della vibrazione per una menzione</string>

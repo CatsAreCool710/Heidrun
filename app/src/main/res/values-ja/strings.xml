@@ -256,6 +256,7 @@
     <string name="notif_play_mention_cd">メンション通知の音を再生</string>
     <string name="notif_play_pm_cd">プライベートメッセージ通知の音を再生</string>
     <string name="notif_play_word_cd">ハイライト語の通知音を再生</string>
+    <string name="notif_preview_quiet">サイレントモードやおやすみモードでは、Heydrun を開いていないときこの通知は鳴りません。それでも聞くには「Heydrun を開いていないときはユーザー補助の音量を使う」をオンにしてください。</string>
     <string name="vibrate_preview_mention">メンションをプレビュー</string>
     <string name="vibrate_preview_pm">プライベートメッセージをプレビュー</string>
     <string name="vibrate_preview_mention_cd">メンションの振動をプレビュー</string>

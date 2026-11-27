@@ -256,6 +256,7 @@
     <string name="notif_play_mention_cd">播放提及通知的提示音</string>
     <string name="notif_play_pm_cd">播放私信通知的提示音</string>
     <string name="notif_play_word_cd">播放高亮词通知声音</string>
+    <string name="notif_preview_quiet">静音或勿扰模式会让 Heydrun 未打开时的此通知保持无声。开启“Heydrun 未打开时使用无障碍音量”即可仍然听到。</string>
     <string name="vibrate_preview_mention">预览提及</string>
     <string name="vibrate_preview_pm">预览私信</string>
     <string name="vibrate_preview_mention_cd">预览提及的振动</string>

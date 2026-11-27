@@ -2076,6 +2076,10 @@
     <string name="cmd_bouncerserv">Отправляет команду в BouncerServ soju</string>
     <string name="cmd_bnc">То же, что /bouncerserv</string>
     <string name="cmd_setname">Меняет ваше настоящее имя без переподключения (кэп SETNAME)</string>
+    <string name="cmd_persistence">Показать или задать, держит ли сервер вас в сети без клиента (Ergo)</string>
+    <string name="cmd_age">Проверить изменившиеся личности +AGE: pending, trust или reject</string>
+    <string name="cmd_agm_key">Создать, задать, удалить или показать ключ шифрования +AGM</string>
+    <string name="cmd_flip">Перевернуть стол</string>
     <string name="cmd_markread">Отмечает буфер прочитанным (IRCv3 read-marker)</string>
     <string name="cmd_monitor">Следит за появлением ников в сети (IRCv3 MONITOR)</string>
     <string name="cmd_register">Создаёт аккаунт в сервисах (IRCv3 account-registration)</string>

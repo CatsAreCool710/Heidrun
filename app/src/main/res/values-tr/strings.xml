@@ -2076,6 +2076,10 @@
     <string name="cmd_bouncerserv">soju BouncerServ birimine komut gönderir</string>
     <string name="cmd_bnc">/bouncerserv için takma ad</string>
     <string name="cmd_setname">Yeniden bağlanmadan gerçek adınızı değiştirir (SETNAME cap)</string>
+    <string name="cmd_persistence">Sunucunun istemci yokken sizi bağlı tutup tutmayacağını göster veya ayarla (Ergo)</string>
+    <string name="cmd_age">Değişen +AGE kimliklerini incele: pending, trust veya reject</string>
+    <string name="cmd_agm_key">+AGM şifreleme anahtarı oluştur, ayarla, temizle veya göster</string>
+    <string name="cmd_flip">Masayı devir</string>
     <string name="cmd_markread">Bir arabelleği okundu olarak işaretler (IRCv3 read-marker)</string>
     <string name="cmd_monitor">Nicklerin çevrimiçi olmasını izler (IRCv3 MONITOR)</string>
     <string name="cmd_register">Services hesabı oluşturur (IRCv3 account-registration)</string>

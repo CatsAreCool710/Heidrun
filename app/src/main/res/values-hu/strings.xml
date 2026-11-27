@@ -2076,6 +2076,10 @@
     <string name="cmd_bouncerserv">Parancs küldése a soju BouncerServ moduljának</string>
     <string name="cmd_bnc">A /bouncerserv másik neve</string>
     <string name="cmd_setname">A valódi neved megváltoztatása újracsatlakozás nélkül (SETNAME cap)</string>
+    <string name="cmd_persistence">Megmutatja vagy beállítja, hogy a szerver kliens nélkül is kapcsolatban tartson-e (Ergo)</string>
+    <string name="cmd_age">Megváltozott +AGE-azonosítók áttekintése: pending, trust vagy reject</string>
+    <string name="cmd_agm_key">+AGM titkosítási kulcs létrehozása, beállítása, törlése vagy megjelenítése</string>
+    <string name="cmd_flip">Felborít egy asztalt</string>
     <string name="cmd_markread">Puffer megjelölése olvasottként (IRCv3 read-marker)</string>
     <string name="cmd_monitor">Becenevek online állapotának figyelése (IRCv3 MONITOR)</string>
     <string name="cmd_register">Services fiók létrehozása (IRCv3 account-registration)</string>

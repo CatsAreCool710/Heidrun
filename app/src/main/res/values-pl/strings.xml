@@ -2076,6 +2076,10 @@
     <string name="cmd_bouncerserv">Wysyła polecenie do BouncerServ w soju</string>
     <string name="cmd_bnc">To samo co /bouncerserv</string>
     <string name="cmd_setname">Zmienia twoją prawdziwą nazwę bez ponownego łączenia (CAP SETNAME)</string>
+    <string name="cmd_persistence">Pokaż lub ustaw, czy serwer utrzymuje połączenie bez klienta (Ergo)</string>
+    <string name="cmd_age">Przejrzyj zmienione tożsamości +AGE: pending, trust lub reject</string>
+    <string name="cmd_agm_key">Utwórz, ustaw, usuń lub pokaż klucz szyfrowania +AGM</string>
+    <string name="cmd_flip">Przewróć stół</string>
     <string name="cmd_markread">Oznacza bufor jako przeczytany (IRCv3 read-marker)</string>
     <string name="cmd_monitor">Śledzi, kiedy nicki pojawiają się online (IRCv3 MONITOR)</string>
     <string name="cmd_register">Tworzy konto w services (IRCv3 account-registration)</string>

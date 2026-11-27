@@ -2076,6 +2076,10 @@
     <string name="cmd_bouncerserv">向 soju 的 BouncerServ 发送命令</string>
     <string name="cmd_bnc">/bouncerserv 的别名</string>
     <string name="cmd_setname">无需重连即可更改真实姓名（SETNAME 能力）</string>
+    <string name="cmd_persistence">查看或设置没有客户端时服务器是否保持你在线 (Ergo)</string>
+    <string name="cmd_age">查看已更改的 +AGE 身份：pending、trust 或 reject</string>
+    <string name="cmd_agm_key">生成、设置、清除或查看 +AGM 加密密钥</string>
+    <string name="cmd_flip">掀桌子</string>
     <string name="cmd_markread">将缓冲区标记为已读（IRCv3 read-marker）</string>
     <string name="cmd_monitor">监视昵称何时上线（IRCv3 MONITOR）</string>
     <string name="cmd_register">创建 services 账号（IRCv3 account-registration）</string>

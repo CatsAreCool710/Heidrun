@@ -188,6 +188,7 @@ For `/ban`, `/kb` and `/mute`, the letter chooses what the ban matches: `h` the 
 | Command | What it does |
 | --- | --- |
 | `/setname <realname>` | Change your realname without reconnecting (SETNAME cap) |
+| `/persistence [on\|off\|default]` | On Ergo, show whether the server keeps you connected while no app is (always-on), or set it. `default` follows the server's own setting |
 | `/markread [target] [timestamp]` | Mark a buffer as read (IRCv3 read-marker) |
 | `/monitor +nick \| -nick \| C \| L \| S` | Watch for nicks coming online (IRCv3 MONITOR) |
 | `/notify [nick]` | Show the notify list, or add a nick to it |

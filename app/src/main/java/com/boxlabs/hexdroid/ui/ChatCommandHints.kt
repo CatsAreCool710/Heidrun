@@ -115,6 +115,7 @@ internal val IRC_COMMANDS = listOf(
     IrcCommand("ignore", "/ignore [nick]", R.string.cmd_ignore),
     IrcCommand("unignore", "/unignore <nick>", R.string.cmd_unignore),
     IrcCommand("quit", "/quit [reason]", R.string.cmd_quit),
+    IrcCommand("disconnect", "/disconnect [reason]", R.string.cmd_quit),
 
     // Moderation
     IrcCommand("kick", "/kick <nick> [reason]", R.string.cmd_kick),
@@ -177,6 +178,7 @@ internal val IRC_COMMANDS = listOf(
     // Misc
     IrcCommand("alias", "/alias [list | add <name> <expansion> | remove <name>]", R.string.cmd_alias),
     IrcCommand("slap", "/slap <nick>", R.string.cmd_slap),
+    IrcCommand("flip", "/flip", R.string.cmd_flip),
     IrcCommand("raw", "/raw <command>", R.string.cmd_raw),
     IrcCommand("quote", "/quote <command>", R.string.cmd_quote),
     IrcCommand("sysinfo", "/sysinfo", R.string.cmd_sysinfo),
@@ -194,6 +196,8 @@ internal val IRC_COMMANDS = listOf(
     // Bouncer shortcuts
     IrcCommand("znc", "/znc <command>", R.string.cmd_znc),
     IrcCommand("otr", "/otr <command>", R.string.cmd_otr),
+    IrcCommand("age", "/age pending | trust <nick> | reject <nick>", R.string.cmd_age),
+    IrcCommand("agm-key", "/agm-key gen | set | clear | info [target]", R.string.cmd_agm_key),
     IrcCommand("accept", "/accept <nick> | -<nick> | *", R.string.cmd_accept),
     IrcCommand("silence", "/silence [+mask | -mask]", R.string.cmd_silence),
     IrcCommand("sasl", "/sasl", R.string.cmd_sasl),
@@ -204,6 +208,7 @@ internal val IRC_COMMANDS = listOf(
 
     // IRCv3
     IrcCommand("setname", "/setname <realname>", R.string.cmd_setname),
+    IrcCommand("persistence", "/persistence [on | off | default]", R.string.cmd_persistence),
     IrcCommand("markread", "/markread [target] [timestamp]", R.string.cmd_markread),
     IrcCommand("monitor", "/monitor +nick | -nick | C | L | S", R.string.cmd_monitor),
     IrcCommand("notify", "/notify [nick]", R.string.cmd_notify),

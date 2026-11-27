@@ -2076,6 +2076,10 @@
     <string name="cmd_bouncerserv">soju の BouncerServ にコマンドを送ります</string>
     <string name="cmd_bnc">/bouncerserv の別名</string>
     <string name="cmd_setname">再接続せずに本名を変更します (SETNAME cap)</string>
+    <string name="cmd_persistence">クライアントがなくてもサーバーが接続を保つかを表示・設定 (Ergo)</string>
+    <string name="cmd_age">変更された +AGE の身元を確認: pending、trust、reject</string>
+    <string name="cmd_agm_key">+AGM 暗号鍵の作成・設定・削除・表示</string>
+    <string name="cmd_flip">ちゃぶ台返し</string>
     <string name="cmd_markread">バッファを既読にします (IRCv3 read-marker)</string>
     <string name="cmd_monitor">ニックがオンラインになるのを監視します (IRCv3 MONITOR)</string>
     <string name="cmd_register">services のアカウントを作成します (IRCv3 account-registration)</string>

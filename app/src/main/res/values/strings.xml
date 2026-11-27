@@ -2066,6 +2066,10 @@
     <string name="cmd_bouncerserv">Send a command to soju\'s BouncerServ</string>
     <string name="cmd_bnc">Alias for /bouncerserv</string>
     <string name="cmd_setname">Change your realname without reconnecting (SETNAME cap)</string>
+    <string name="cmd_persistence">Show or set whether the server keeps you connected while no client is (Ergo)</string>
+    <string name="cmd_age">Review +AGE identities that changed: pending, trust or reject</string>
+    <string name="cmd_agm_key">Make, set, clear or show a +AGM encryption key</string>
+    <string name="cmd_flip">Flip a table</string>
     <string name="cmd_markread">Mark a buffer as read (IRCv3 read-marker)</string>
     <string name="cmd_monitor">Watch for nicks coming online (IRCv3 MONITOR)</string>
     <string name="cmd_register">Create a services account (IRCv3 account-registration)</string>

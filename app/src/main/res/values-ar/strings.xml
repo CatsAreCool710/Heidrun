@@ -2076,6 +2076,10 @@
     <string name="cmd_bouncerserv">يرسل أمراً إلى BouncerServ في soju</string>
     <string name="cmd_bnc">اختصار لـ ‎/bouncerserv</string>
     <string name="cmd_setname">يغيّر اسمك الحقيقي دون إعادة اتصال (قدرة SETNAME)</string>
+    <string name="cmd_persistence">عرض أو ضبط ما إذا كان الخادم يبقيك متصلاً دون أي عميل (Ergo)</string>
+    <string name="cmd_age">مراجعة هويات +AGE التي تغيّرت: معلّقة أو ثقة أو رفض</string>
+    <string name="cmd_agm_key">إنشاء مفتاح تشفير +AGM أو ضبطه أو مسحه أو عرضه</string>
+    <string name="cmd_flip">اقلب الطاولة</string>
     <string name="cmd_markread">يعلّم مخزناً مؤقتاً كمقروء (IRCv3 read-marker)</string>
     <string name="cmd_monitor">يراقب اتصال النيكات بالشبكة (IRCv3 MONITOR)</string>
     <string name="cmd_register">ينشئ حساباً على الـ services (IRCv3 account-registration)</string>

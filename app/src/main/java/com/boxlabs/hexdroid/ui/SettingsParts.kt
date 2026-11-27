@@ -78,6 +78,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.focused
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.stateDescription
@@ -585,7 +586,6 @@ internal fun IntroTourCard(onRunTour: () -> Unit) {
     }
 }
 
-/** A category heading in the one-page layout. */
 /** A heading within a settings section, so heading navigation can move between groups. */
 @Composable
 internal fun SettingsSubheading(text: String) {
@@ -599,6 +599,8 @@ internal fun SettingsSubheading(text: String) {
 
 @Composable
 internal fun OnePageHeader(category: SettingsCategory) {
+    // After a jump here, the screen reader moves to this heading, not the menu it came from.
+    val jumped = LocalJumpedCategory.current == category
     Row(
         Modifier.fillMaxWidth().padding(top = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -609,8 +611,34 @@ internal fun OnePageHeader(category: SettingsCategory) {
             stringResource(category.titleRes),
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.semantics { heading() },
+            modifier = Modifier.semantics {
+                heading()
+                if (jumped) focused = true
+            },
         )
+    }
+}
+
+/** The one-page category just jumped to, whose heading takes the screen reader's focus. */
+internal val LocalJumpedCategory = androidx.compose.runtime.compositionLocalOf<SettingsCategory?> { null }
+
+/** A menu of every category, for moving around the one-page layout. */
+@Composable
+internal fun OnePageJumpMenu(onJump: (SettingsCategory) -> Unit) {
+    var open by remember { mutableStateOf(false) }
+    Box {
+        OutlinedButton(
+            onClick = { open = true },
+            modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
+        ) { Text(stringResource(R.string.settings_go_to_section)) }
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            for (c in SettingsCategory.entries) {
+                DropdownMenuItem(
+                    text = { Text(stringResource(c.titleRes)) },
+                    onClick = { open = false; onJump(c) },
+                )
+            }
+        }
     }
 }
 

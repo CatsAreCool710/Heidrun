@@ -381,6 +381,7 @@
     <string name="settings_cat_history_desc">Server-side history playback</string>
     <string name="settings_cat_transfers_desc">DCC sending, receiving and ports</string>
     <string name="settings_cat_backup_desc">Export or restore your settings</string>
+    <string name="settings_go_to_section">Go to section</string>
 
     <!-- Theme picker -->
     <string name="theme_label">Theme</string>

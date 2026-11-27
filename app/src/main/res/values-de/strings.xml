@@ -377,6 +377,7 @@
     <string name="settings_cat_history_desc">Serverseitige Verlaufswiedergabe</string>
     <string name="settings_cat_transfers_desc">DCC senden, empfangen und Ports</string>
     <string name="settings_cat_backup_desc">Einstellungen exportieren oder wiederherstellen</string>
+    <string name="settings_go_to_section">Zu Abschnitt springen</string>
 
     <!-- Theme picker -->
     <string name="theme_label">Design</string>

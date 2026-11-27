@@ -58,6 +58,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.paneTitle
@@ -243,6 +244,10 @@ fun SettingsScreen(
     // panel, so it runs in the categorised layout.
     val onePage = s.settingsOnePage && !tourActive
     var jumpTo by remember { mutableStateOf<SettingsCategory?>(null) }
+    // Where each one-page heading sits in the list, noted as the list is built, so a jump goes
+    // straight there instead of paging down until the heading appears.
+    val headingIndex = remember { HashMap<String, Int>() }
+    var jumpedTo by remember { mutableStateOf<SettingsCategory?>(null) }
 
     // Search spans every category, so while it is open the field and its results
     // replace both panes. Picking a result opens the category holding that setting.
@@ -331,8 +336,9 @@ fun SettingsScreen(
             val target = jumpTo ?: return@LaunchedEffect
             val key = "hdr_${target.name}"
             try {
-                listState.scrollToItem(0)
-                for (step in 0 until 100) {
+                val known = headingIndex[key]
+                if (known != null) listState.scrollToItem(known) else listState.scrollToItem(0)
+                for (step in 0 until (if (known != null) 0 else 100)) {
                     val hit = listState.layoutInfo.visibleItemsInfo.firstOrNull { it.key == key }
                     if (hit != null) {
                         listState.scrollToItem(hit.index)
@@ -349,6 +355,14 @@ fun SettingsScreen(
                 // A list that was just replaced can refuse to scroll; the jump is best effort.
             }
             if (jumpTo == target) jumpTo = null
+            jumpedTo = target
+        }
+        // The heading holds the screen reader's focus for a moment after a jump, then lets go.
+        LaunchedEffect(jumpedTo) {
+            if (jumpedTo != null) {
+                kotlinx.coroutines.delay(1000)
+                jumpedTo = null
+            }
         }
 
         Column(
@@ -431,6 +445,7 @@ fun SettingsScreen(
             }
 
             if (onePage || current != null) {
+            CompositionLocalProvider(LocalJumpedCategory provides jumpedTo) {
             LazyColumn(
                 state = listState,
                 modifier = Modifier
@@ -441,6 +456,9 @@ fun SettingsScreen(
                 verticalArrangement = Arrangement.spacedBy(12.dp)
 
 ) {
+            headingIndex.clear()
+            with(IndexingListScope(this, headingIndex)) {
+            if (onePage) item(key = "one_page_jump") { OnePageJumpMenu { jumpTo = it } }
             if (onePage) item(key = "set_1") { IntroTourCard(onRunTour) }
             if (onePage || current == SettingsCategory.APPEARANCE) {
                 appearanceSettings(state, s, ctx, onUpdate, onePage, uiFontPicker, chatFontPicker)
@@ -521,6 +539,8 @@ fun SettingsScreen(
 
             item(key = "set_93") { Spacer(Modifier.height(16.dp)) }
                 }
+                        }
+}
             }
             }
         }
@@ -661,4 +681,32 @@ fun SettingsScreen(
         )
     }
 
+}
+
+/** [base], noting the index at which each one-page heading ("hdr_" key) lands, for jumps. */
+private class IndexingListScope(
+    private val base: androidx.compose.foundation.lazy.LazyListScope,
+    private val headings: MutableMap<String, Int>,
+) : androidx.compose.foundation.lazy.LazyListScope by base {
+    private var count = 0
+
+    override fun item(
+        key: Any?,
+        contentType: Any?,
+        content: @Composable androidx.compose.foundation.lazy.LazyItemScope.() -> Unit,
+    ) {
+        if (key is String && key.startsWith("hdr_")) headings[key] = count
+        count++
+        base.item(key, contentType, content)
+    }
+
+    override fun items(
+        count: Int,
+        key: ((index: Int) -> Any)?,
+        contentType: (index: Int) -> Any?,
+        itemContent: @Composable androidx.compose.foundation.lazy.LazyItemScope.(index: Int) -> Unit,
+    ) {
+        this.count += count
+        base.items(count, key, contentType, itemContent)
+    }
 }

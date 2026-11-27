@@ -377,6 +377,7 @@
     <string name="settings_cat_history_desc">サーバー側履歴の再生</string>
     <string name="settings_cat_transfers_desc">DCCの送受信とポート</string>
     <string name="settings_cat_backup_desc">設定のエクスポートと復元</string>
+    <string name="settings_go_to_section">セクションへ移動</string>
 
     <!-- Theme picker -->
     <string name="theme_label">テーマ</string>

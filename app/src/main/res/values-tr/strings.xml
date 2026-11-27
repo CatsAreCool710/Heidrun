@@ -377,6 +377,7 @@
     <string name="settings_cat_history_desc">Sunucu tarafı geçmiş oynatma</string>
     <string name="settings_cat_transfers_desc">DCC gönderme, alma ve bağlantı noktaları</string>
     <string name="settings_cat_backup_desc">Ayarlarınızı dışa aktarın veya geri yükleyin</string>
+    <string name="settings_go_to_section">Bölüme git</string>
 
     <!-- Theme picker -->
     <string name="theme_label">Tema</string>

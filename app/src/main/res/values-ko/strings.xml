@@ -377,6 +377,7 @@
     <string name="settings_cat_history_desc">서버 측 기록 재생</string>
     <string name="settings_cat_transfers_desc">DCC 보내기, 받기, 포트</string>
     <string name="settings_cat_backup_desc">설정 내보내기 또는 복원</string>
+    <string name="settings_go_to_section">섹션으로 이동</string>
 
     <!-- Theme picker -->
     <string name="theme_label">테마</string>

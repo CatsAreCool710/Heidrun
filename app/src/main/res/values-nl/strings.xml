@@ -377,6 +377,7 @@
     <string name="settings_cat_history_desc">Geschiedenisweergave vanaf de server</string>
     <string name="settings_cat_transfers_desc">DCC verzenden, ontvangen en poorten</string>
     <string name="settings_cat_backup_desc">Instellingen exporteren of herstellen</string>
+    <string name="settings_go_to_section">Naar onderdeel</string>
 
     <!-- Theme picker -->
     <string name="theme_label">Thema</string>

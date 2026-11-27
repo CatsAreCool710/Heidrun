@@ -377,6 +377,7 @@
     <string name="settings_cat_history_desc">Воспроизведение истории с сервера</string>
     <string name="settings_cat_transfers_desc">Отправка и приём DCC, порты</string>
     <string name="settings_cat_backup_desc">Экспорт или восстановление настроек</string>
+    <string name="settings_go_to_section">Перейти к разделу</string>
 
     <!-- Theme picker -->
     <string name="theme_label">Тема</string>

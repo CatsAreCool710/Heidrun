@@ -1629,7 +1629,7 @@ class IrcClient(val config: IrcConfig) {
         // Sanitize: Remove any embedded CR/LF to prevent protocol injection.
         // IRC uses CRLF as line delimiter; embedded newlines would be interpreted
         // as separate commands, causing "Unknown command" errors.
-        val sanitized = line.replace("\r", "").replace("\n", " ").trim()
+        val sanitized = line.replace("\r", "").replace("\n", " ").replace("\u0000", "").trim()
         rememberJoinKeys(sanitized)
         if (sanitized.isNotEmpty()) {
             // Dropped if the outbound channel is closed or full; see [enqueue].
@@ -1644,7 +1644,7 @@ class IrcClient(val config: IrcConfig) {
     suspend fun sendBackground(line: String) = sendBackground(line, who = null)
 
     private suspend fun sendBackground(line: String, who: WhoRequest?) {
-        val sanitized = line.replace("\r", "").replace("\n", " ").trim()
+        val sanitized = line.replace("\r", "").replace("\n", " ").replace("\u0000", "").trim()
         if (sanitized.isNotEmpty()) enqueue(OutboundUnit(listOf(sanitized), background = true, who = who))
     }
 
@@ -1657,7 +1657,7 @@ class IrcClient(val config: IrcConfig) {
     suspend fun sendRawAtomic(lines: List<String>) = sendAtomic(sanitizeAtomic(lines))
 
     private fun sanitizeAtomic(lines: List<String>): List<String> = lines
-        .map { it.replace("\r", "").replace("\n", " ").trim() }
+        .map { it.replace("\r", "").replace("\n", " ").replace("\u0000", "").trim() }
         .filter { it.isNotEmpty() }
 
     private suspend fun sendAtomic(sanitized: List<String>, sends: List<SendTrack> = emptyList()) {

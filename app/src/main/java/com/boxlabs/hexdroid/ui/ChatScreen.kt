@@ -3861,6 +3861,8 @@ fun ChatScreen(
                 val canAttach = viewModel != null && filehostUrl != null
                 var uploading by remember { mutableStateOf(false) }
                 val ctxUpload = LocalContext.current
+                val uploadedText = stringResource(R.string.upload_done)
+                val uploadFailedText = stringResource(R.string.upload_failed)
                 val filePicker = rememberLauncherForActivityResult(
                     ActivityResultContracts.OpenDocument()
                 ) { uri ->
@@ -3886,8 +3888,10 @@ fun ChatScreen(
                                     val newText = draft.text + sep + url
                                     onDraftChanged(startKey, newText, newText.length)
                                 }
+                                // The "Uploading" status just goes; say it worked and where the link went.
+                                viewModel.speakNow(uploadedText)
                             } else {
-                                Toast.makeText(ctxUpload, err ?: "Upload failed", Toast.LENGTH_LONG).show()
+                                Toast.makeText(ctxUpload, err ?: uploadFailedText, Toast.LENGTH_LONG).show()
                             }
                         }
                     }

@@ -1199,6 +1199,8 @@
     <string name="img_failed_load">Échec du chargement de l\'aperçu</string>
     <string name="img_loading">Chargement de l\'aperçu</string>
     <string name="a11y_loading">Chargement</string>
+    <string name="upload_done">Envoyé, lien ajouté au message</string>
+    <string name="upload_failed">Échec de l’envoi</string>
     <string name="img_animated">Image animée</string>
     <string name="img_too_large">Aperçu trop volumineux (5 Mo maximum)</string>
     <string name="img_no_media">Aucun média dans ce tweet</string>

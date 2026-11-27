@@ -1199,6 +1199,8 @@
     <string name="img_failed_load">Не удалось загрузить превью</string>
     <string name="img_loading">Загрузка превью</string>
     <string name="a11y_loading">Загрузка</string>
+    <string name="upload_done">Загружено, ссылка добавлена в сообщение</string>
+    <string name="upload_failed">Не удалось загрузить</string>
     <string name="img_animated">Анимированное изображение</string>
     <string name="img_too_large">Превью слишком большое (макс. 5 МБ)</string>
     <string name="img_no_media">В этом твите нет медиа</string>

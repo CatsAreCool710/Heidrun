@@ -1199,6 +1199,8 @@
     <string name="img_failed_load">Nie udało się wczytać podglądu</string>
     <string name="img_loading">Wczytywanie podglądu</string>
     <string name="a11y_loading">Wczytywanie</string>
+    <string name="upload_done">Przesłano, link dodano do wiadomości</string>
+    <string name="upload_failed">Przesyłanie nie powiodło się</string>
     <string name="img_animated">Animowany obraz</string>
     <string name="img_too_large">Podgląd za duży (maks. 5 MB)</string>
     <string name="img_no_media">Ten tweet nie zawiera multimediów</string>

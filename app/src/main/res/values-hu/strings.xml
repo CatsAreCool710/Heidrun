@@ -1199,6 +1199,8 @@
     <string name="img_failed_load">Nem sikerült betölteni az előnézetet</string>
     <string name="img_loading">Előnézet betöltése</string>
     <string name="a11y_loading">Betöltés</string>
+    <string name="upload_done">Feltöltve, a hivatkozás az üzenetbe került</string>
+    <string name="upload_failed">A feltöltés nem sikerült</string>
     <string name="img_animated">Animált kép</string>
     <string name="img_too_large">Az előnézet túl nagy (legfeljebb 5 MB)</string>
     <string name="img_no_media">Ebben a tweetben nincs médiatartalom</string>

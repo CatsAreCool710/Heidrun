@@ -42,7 +42,8 @@ internal suspend fun IrcClient.handleMessageCommand(
                 if (old != null && newNick != null) {
                     send(IrcEvent.NickChanged(old, newNick, timeMs = serverTimeMs, isHistory = playbackHistory, historyChannel = playbackChannelFor(msg.tags)))
                 }
-                if (old != null && newNick != null && nickEquals(old, currentNick)) {
+                // A nick change replayed from history is an old one; our nick now is unchanged.
+                if (!playbackHistory && old != null && newNick != null && nickEquals(old, currentNick)) {
                     currentNick = newNick
                 }
             }

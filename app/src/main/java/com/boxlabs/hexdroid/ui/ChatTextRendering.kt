@@ -61,7 +61,8 @@ internal const val STATUS_INLINE_ID = "readreceipt"
 
 private val urlRegex = Regex("https?://\\S+")
 
-private val chanRegex = Regex("#\\S+")
+// A channel name holds no comma or BEL, so "#a,0" links #a only; JOIN 0 would leave every channel.
+private val chanRegex = Regex("#[^\\s,\u0007]+")
 
 private val trailingPunct = setOf('.', ',', ';', ':', '!', '?', ')', ']', '}', '"', '\'')
 

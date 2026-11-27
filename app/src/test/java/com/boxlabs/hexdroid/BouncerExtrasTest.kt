@@ -1,0 +1,100 @@
+/*
+* HexDroidIRC - An IRC Client for Android
+* Copyright (C) 2026 boxlabs
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*
+* You should have received a copy of the GNU General Public License
+* along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+package com.boxlabs.hexdroid
+
+import com.boxlabs.hexdroid.data.NetworkProfile
+import com.boxlabs.hexdroid.push.parseZncPushForm
+import com.boxlabs.hexdroid.ui.canDetach
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/** ZNC push's address and form, and when detaching is offered. */
+class BouncerExtrasTest {
+
+    @Test
+    fun zncPushUriCarriesKeyNetworkAndKeywords() {
+        assertEquals(
+            "https://push.example/up/abc?hxk=k1&hxn=net+1&c={context}&n={nick}",
+            zncPushUri("https://push.example/up/abc", "k1", "net 1"),
+        )
+    }
+
+    @Test
+    fun zncPushUriJoinsAnEndpointWithAQuery() {
+        assertEquals(
+            "https://push.example/up?token=t&hxk=k&hxn=n&c={context}&n={nick}",
+            zncPushUri("https://push.example/up?token=t", "k", "n"),
+        )
+    }
+
+    @Test
+    fun zncPushUriAsksForNoMessage() {
+        assertFalse("{message}" in zncPushUri("https://push.example/up", "k", "n"))
+    }
+
+    @Test
+    fun zncPushFormIsDecoded() {
+        assertEquals(
+            mapOf("hxk" to "k1", "hxn" to "net 1", "c" to "#chan", "n" to "alice"),
+            parseZncPushForm("hxk=k1&hxn=net+1&c=%23chan&n=alice\n"),
+        )
+    }
+
+    @Test
+    fun zncPushFormSkipsBrokenFields() {
+        assertEquals(mapOf("n" to "bob"), parseZncPushForm("=x&n=bob&c&m=%zz"))
+    }
+
+    private fun split(key: String) = key.substringBefore('|') to key.substringAfter('|')
+
+    private fun state(
+        connected: Boolean = true,
+        detected: String? = null,
+        kind: BouncerKind = BouncerKind.NONE,
+        isBouncer: Boolean = false,
+    ) = UiState(
+        connections = mapOf("n" to NetConnState(connected = connected, detectedBouncer = detected)),
+        networks = listOf(
+            NetworkProfile(
+                id = "n", name = "n", host = "h", port = 6697, useTls = true, allowInvalidCerts = false,
+                nick = "me", altNick = null, username = "u", realname = "r",
+                saslEnabled = false, saslMechanism = SaslMechanism.PLAIN, caps = CapPrefs(), autoJoin = emptyList(),
+                isBouncer = isBouncer, bouncerKind = kind,
+            ),
+        ),
+    )
+
+    @Test
+    fun detachIsOfferedForChannelsThroughZncOrSoju() {
+        assertTrue(canDetach(state(detected = "ZNC"), "n|#a", ::split))
+        assertTrue(canDetach(state(isBouncer = true, kind = BouncerKind.SOJU), "n|#a", ::split))
+        assertTrue(canDetach(state(isBouncer = true, kind = BouncerKind.ZNC), "n|&local", ::split))
+    }
+
+    @Test
+    fun detachIsNotOfferedOtherwise() {
+        assertFalse("plain server", canDetach(state(), "n|#a", ::split))
+        assertFalse("a query", canDetach(state(detected = "soju"), "n|alice", ::split))
+        assertFalse("the server buffer", canDetach(state(detected = "soju"), "n|*server*", ::split))
+        assertFalse("disconnected", canDetach(state(connected = false, detected = "soju"), "n|#a", ::split))
+        assertFalse("unknown network", canDetach(state(detected = "soju"), "x|#a", ::split))
+    }
+}

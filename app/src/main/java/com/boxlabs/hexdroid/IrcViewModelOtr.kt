@@ -72,6 +72,27 @@ internal fun IrcViewModel.localEncryption(netId: String, target: String): E2eSch
 internal fun IrcViewModel.isEncryptedConversation(netId: String, target: String): Boolean =
     localEncryption(netId, target) != null || ageEnabledPrefs.getBoolean(ageKey(netId, target), false)
 
+/** Whether a line may go to scripts or the log: a plain one always, a decrypted one when [allowed]. */
+internal fun mayShareDecrypted(encryption: E2eScheme?, allowed: Boolean): Boolean = encryption == null || allowed
+
+/** Whether [raw], typed in the input box, is a message rather than a command. /me and /say are messages. */
+internal fun isTypedMessage(raw: String): Boolean {
+    val t = raw.trimStart()
+    return !t.startsWith("/") || t.startsWith("/me ", ignoreCase = true) || t.startsWith("/say ", ignoreCase = true)
+}
+
+/**
+ * Whether someone else's live line arrived readable in a conversation with encryption on. A line
+ * that failed to decrypt keeps its ciphertext as [text], so isn't one; history may predate the key.
+ */
+internal fun arrivedUnencrypted(
+    fromMe: Boolean,
+    isHistory: Boolean,
+    encryption: E2eScheme?,
+    text: String,
+    encryptedConversation: () -> Boolean,
+): Boolean = !fromMe && !isHistory && encryption == null && E2eScheme.detect(text) == null && encryptedConversation()
+
 internal fun IrcViewModel.otrUiInfo(netId: String, nick: String): OtrUiInfo {
     val br = otrBridges[netId]
         ?: return OtrUiInfo(State.PLAINTEXT, false, null, otrOurFingerprint, false, null)

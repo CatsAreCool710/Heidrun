@@ -243,6 +243,27 @@ class IrcClientSojuTest {
         assertEquals("Alice", q.fromTyped)
     }
 
+    @Test
+    fun readMarkersUseMarkreadWhenOffered() {
+        val h = soju(caps = "$SOJU_CAPS draft/read-marker soju.im/read")
+        h.sync("registered")
+        assertEquals("MARKREAD", h.client.readMarkerVerb())
+    }
+
+    @Test
+    fun olderSojuGetsRead() {
+        val h = soju(caps = "$SOJU_CAPS soju.im/read")
+        h.sync("registered")
+        assertEquals("READ", h.client.readMarkerVerb())
+    }
+
+    @Test
+    fun noReadMarkerWithoutEitherCap() {
+        val h = soju()
+        h.sync("registered")
+        assertNull(h.client.readMarkerVerb())
+    }
+
     private fun profile(id: String, networkName: String?, networkId: String? = null) = NetworkProfile(
         id = id, name = id, host = "bnc.example", port = 6697, useTls = true, allowInvalidCerts = false,
         nick = "me", altNick = null, username = "u", realname = "r",

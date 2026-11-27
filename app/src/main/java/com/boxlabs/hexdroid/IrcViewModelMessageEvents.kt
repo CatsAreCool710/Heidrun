@@ -282,7 +282,7 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
             val dupByMsgId = !ev.msgId.isNullOrBlank() &&
                 (_state.value.buffers[targetKey]?.log?.seenIds?.contains(ev.msgId) == true)
             val shownText: String = if (!ev.isHistory && !dupByMsgId &&
-                (ev.encryption == null || st.settings.scriptsReadEncrypted)) {
+                mayShareDecrypted(ev.encryption, st.settings.scriptsReadEncrypted)) {
                 val r = runCatching {
                     scriptEngine.onText(
                         com.boxlabs.hexdroid.script.TextEvent(
@@ -318,9 +318,9 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
                 encryption = ev.encryption,
                 // Someone else's live line that arrived readable, in a conversation with a key,
                 // +AGE or OTR on. A line that failed to decrypt keeps its ciphertext, so isn't one.
-                unencrypted = !fromMe && !ev.isHistory && ev.encryption == null &&
-                    com.boxlabs.hexdroid.crypto.E2eScheme.detect(ev.text) == null &&
-                    isEncryptedConversation(netId, splitKey(targetKey).second),
+                unencrypted = arrivedUnencrypted(fromMe, ev.isHistory, ev.encryption, ev.text) {
+                    isEncryptedConversation(netId, splitKey(targetKey).second)
+                },
                 fromOper = ev.fromOper,
                 fromBot = ev.fromBot,
                 relayedBy = ev.relayedBy,
@@ -335,7 +335,7 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
             val suppressUnread = ev.isHistory && !st.settings.ircHistoryCountsAsUnread
             if (!ev.isServer && isIgnoredSender(netId, ev.from, IgnoreType.NOTICES)) return
             if (!ev.isHistory && ev.from.equals("AuthServ", ignoreCase = true)) authServNetworks += netId
-            if (!ev.isHistory && (ev.encryption == null || st.settings.scriptsReadEncrypted)) {
+            if (!ev.isHistory && mayShareDecrypted(ev.encryption, st.settings.scriptsReadEncrypted)) {
                 scriptEvent(
                     "NOTICE", netId, if (ev.isPrivate) "" else ev.target, ev.from, ev.text,
                     isMyNick(netId, ev.from), isPrivate = ev.isPrivate,

@@ -113,11 +113,7 @@ class HexPushService : PushService() {
      */
     private fun onZncPush(content: ByteArray) {
         val form = runCatching { String(content, Charsets.UTF_8) }.getOrNull() ?: return
-        val fields = form.trim().split('&').mapNotNull { pair ->
-            val k = pair.substringBefore('=', "")
-            if (k.isEmpty()) null
-            else k to runCatching { java.net.URLDecoder.decode(pair.substringAfter('='), "UTF-8") }.getOrDefault("")
-        }.toMap()
+        val fields = parseZncPushForm(form)
         val key = fields["hxk"] ?: return
         val expected = WebPushManager.zncSecret(applicationContext)
         if (!java.security.MessageDigest.isEqual(key.toByteArray(), expected.toByteArray())) return
@@ -273,3 +269,11 @@ class HexPushService : PushService() {
         WebPushManager.clearSubscription(applicationContext, instance)
     }
 }
+
+/** A znc-push url form body (field=value&...), decoded. A field with no name or a bad escape is left out. */
+internal fun parseZncPushForm(form: String): Map<String, String> =
+    form.trim().split('&').mapNotNull { pair ->
+        val k = pair.substringBefore('=', "")
+        if (k.isEmpty()) null
+        else runCatching { k to java.net.URLDecoder.decode(pair.substringAfter('='), "UTF-8") }.getOrNull()
+    }.toMap()

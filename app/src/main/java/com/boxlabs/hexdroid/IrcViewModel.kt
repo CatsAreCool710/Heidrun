@@ -2457,10 +2457,7 @@ fun startAddNetwork() {
         val (netId, bufferName) = splitKey(key)
         // Kept out of encrypted conversations, INPUT handlers don't see a message typed there;
         // commands still reach them.
-        val typed = raw.trimStart()
-        val isMessage = !typed.startsWith("/") || typed.startsWith("/me ", ignoreCase = true) ||
-            typed.startsWith("/say ", ignoreCase = true)
-        val result = if (isMessage && !st.settings.scriptsReadEncrypted && isEncryptedConversation(netId, bufferName)) {
+        val result = if (isTypedMessage(raw) && !st.settings.scriptsReadEncrypted && isEncryptedConversation(netId, bufferName)) {
             com.boxlabs.hexdroid.script.TextResult(raw, false)
         } else {
             scriptEngine.onInput(com.boxlabs.hexdroid.script.InputEvent(netId, bufferName, raw))

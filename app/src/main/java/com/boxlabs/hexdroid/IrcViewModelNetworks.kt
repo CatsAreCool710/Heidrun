@@ -146,14 +146,18 @@ internal val SYSINFO_PARTS = listOf("app", "device", "cpu", "memory", "storage",
  * The line /sysinfo sends: [format] with {part} placeholders filled in, or the usual line when
  * it's blank. The device is named by maker and model, never by the name the user gave the phone.
  */
-internal fun IrcViewModel.buildSysInfoLine(format: String = ""): String {
-    val p = sysInfoParts()
+internal fun IrcViewModel.buildSysInfoLine(format: String = ""): String = sysInfoLine(format, sysInfoParts())
+
+private val SYSINFO_PLACEHOLDER = Regex("\\{(" + SYSINFO_PARTS.joinToString("|") + ")\\}")
+
+/** [format] filled from [parts] in one pass, or the usual line when it's blank. */
+internal fun sysInfoLine(format: String, parts: Map<String, String>): String {
     if (format.isBlank()) {
+        val p = parts
         return "${p["app"]} | ${p["device"]}, ${p["cpu"]}, ${p["memory"]}, ${p["storage"]}, ${p["graphics"]}, ${p["uptime"]}"
     }
-    var s = format
-    for (name in SYSINFO_PARTS) s = s.replace("{$name}", p[name].orEmpty())
-    return s.trim()
+    return SYSINFO_PLACEHOLDER.replace(format) { parts[it.groupValues[1]].orEmpty() }
+        .replace('\r', ' ').replace('\n', ' ').trim()
 }
 
 /** Each /sysinfo part, worded as it's sent. */

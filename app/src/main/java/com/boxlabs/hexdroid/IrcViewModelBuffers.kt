@@ -1326,7 +1326,7 @@ internal fun IrcViewModel.append(
     val alreadyOnDisk =
         (isHistory || staleLive) && (loggedBeforeConnectMs[bufferKey]?.let { ts <= it } == true)
     // A decrypted line, ours or theirs, is kept out unless encrypted conversations are logged.
-    if (!alreadyOnDisk && (encryption == null || _state.value.settings.logEncrypted)) {
+    if (!alreadyOnDisk && mayShareDecrypted(encryption, _state.value.settings.logEncrypted)) {
         val held = isFromMe && isLocal && !isHistory &&
             holdOwnLogLine(bufferKey, from, text, isAction, ts, encryption)
         if (!held) {

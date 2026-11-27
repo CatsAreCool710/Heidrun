@@ -246,9 +246,10 @@ internal fun LoadOlderHistoryRow(
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically,
     ) {
+        // Stays enabled while loading, so keyboard and screen reader focus isn't dropped; a press
+        // then does nothing, and the state says it's loading.
         TextButton(
-            onClick = onLoad,
-            enabled = !loading,
+            onClick = { if (!loading) onLoad() },
             modifier = Modifier
                 .focusHighlight(RoundedCornerShape(16.dp))
                 .semantics {

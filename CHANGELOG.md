@@ -17,6 +17,10 @@ Heydrun's first release under its own name: HexDroid, taken rather too far for s
 - Every message has screen reader actions: reply, react, copy, open each link, nick and channel. Failed sends say "Not delivered" and offer Send again; deleting asks first. Jumps move screen reader focus too.
 - Every button, symbol and status has a spoken name; unread counts, mentions, nick modes, away, encryption and reply quotes are read in words; screens, sheets and dialogs announce themselves; headings, list positions, expand and collapse, and disabled states are all reported. Bullets, which screen readers read as "bullet", are gone from what's shown.
 - The script editor, intro tour, setup steps, colour picker, channel list, log search and transfers were reworked for screen readers.
+- Messages also have Copy, Custom reaction and Delete in their actions menu; conversations and tabs have Close; people in the user list have Open private chat, Whois and Mention. A refused message shows a notice with Send again.
+- Drop-downs say whether they're open and which choice is current, settings switches are read with their description, fields with a limit count their characters, and every IRC colour has a name. Focus returns to what opened a sheet when it closes.
+- The dividers beside the side panes are named and adjust like a slider, with Wider and Narrower actions.
+- Password fields have a Show button and follow Android's Show passwords; the overflow menu's rows are full size; away nicks and two icons keep full contrast.
 
 ### Encryption
 - Off-the-Record (OTR 2 and 3) for private conversations, working with irssi-otr, Pidgin and other OTR clients. It sits in Secure Chat beside +AGE, +AGM and FiSH, with the same padlock and [Off-the-Record] before each message; start, end, compare fingerprints and verify by a question there or with irssi-otr's `/otr` commands. Heydrun answers when someone else starts it, keeps it across reconnects, and sends nothing unencrypted after the other side ends it.
@@ -26,6 +30,7 @@ Heydrun's first release under its own name: HexDroid, taken rather too far for s
 - Ctrl+Shift+1 to Ctrl+Shift+0 read the last ten messages without leaving the message field; Ctrl+Shift+Up and Down step through them; Ctrl+Space stops speech. Ctrl+G goes to a buffer by name, Ctrl+Shift+S says what's unread, Ctrl+J jumps to the first unread, Page Up and Down scroll.
 - Every chat shortcut can be changed in Settings, Keyboard shortcuts, including the modifier held with the number keys; choosing Alt gives irssi's own layout.
 - irssi-style commands: `/window`, `/w`, `/wc`, `/j` and `/q`, and `/set`, `/toggle` and `/chanset`, which read and change every setting by typing.
+- The chat's shortcuts are listed in Android's keyboard shortcuts list (Meta+/), with the keys you've chosen.
 
 ### Sound and vibration
 - Sounds for what happens in the buffer on screen, mostly from irssi-sound by Jeremiah Ticket and Storm Dragon, plus Heydrun's own for the notify list, invites, being kicked, file offers, nick and topic changes and someone typing. They're levelled to be heard through a phone speaker, on the audio channel you choose (notification, media, accessibility or alarm), and can each be played, changed or turned off.
@@ -43,12 +48,18 @@ Heydrun's first release under its own name: HexDroid, taken rather too far for s
 - Your messages from other clients arrive through znc.in/self-message, and buffextras' joins, parts and other lines show as the events they were.
 - `/playback` and `/controlpanel` (`/cp`), with hints. The Client ID's use for clientbuffer is explained, and the guide shows how to get push notifications through znc-push and ntfy.
 
+### soju and Ergo
+- soju: manage its networks from the Networks screen, load older messages on demand, search its history, and keep your read position in step with other devices.
+- Upload a file from the message field on servers that offer it, such as soju and Ergo.
+- Ergo: `/persistence` shows or sets always-on, and after push is set up Heydrun says how to turn it on if Ergo wouldn't push otherwise.
+
 ### Compatibility
 - Older UnrealIRCd servers are asked for every rank in member lists by PROTOCTL NAMESX (and UHNAMES, when that's chosen), as the multi-prefix and userhost-in-names capabilities do elsewhere.
 - `/sasl` logs in again with the network's current SASL settings without reconnecting.
 - SASL adds SCRAM-SHA-512, preferred when the network offers it, and ECDSA-NIST256P-CHALLENGE: a login key kept in the phone's Keystore, registered once with NickServ.
 - The notify list works on servers without MONITOR, using WATCH or, failing that, asking once a minute with ISON.
 - On servers with SILENCE, people you ignore in private are blocked on the server too, so their messages never reach the phone.
+- Your own CTCP VERSION and USERINFO replies, as irssi's `ctcp_version_reply` and `ctcp_userinfo_reply`, in Settings, Privacy.
 - User mode +g (CALLERID) is explained in words: who was blocked and how to let them through with `/accept`, and why a message to someone with +g wasn't delivered.
 - The side-by-side layout goes by width, so cover screens get the phone layout and tablets get the panes upright too. The chat keeps clear of camera cutouts, and folding, switching dark mode or connecting a keyboard no longer restarts the screen.
 

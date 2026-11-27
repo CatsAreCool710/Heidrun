@@ -33,3 +33,12 @@ class TourRegistry {
  * Provide this at the top of the UI tree so any screen can register highlight rects.
  */
 val LocalTourRegistry = staticCompositionLocalOf<TourRegistry?> { null }
+
+/**
+ * Something the user did in the app that a tour step can wait for, as in SandFly's tutorial:
+ * the step asks for it, and goes on once it's done.
+ */
+enum class TourEvent { DRAWER_OPENED, DRAWER_CLOSED, OVERFLOW_OPENED, OVERFLOW_CLOSED, INPUT_TYPED }
+
+/** Where screens tell the tour what the user did. Nothing listens while no tour runs. */
+val LocalTourEvents = staticCompositionLocalOf<(TourEvent) -> Unit> { {} }

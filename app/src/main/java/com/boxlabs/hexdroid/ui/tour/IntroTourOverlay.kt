@@ -54,6 +54,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -112,7 +113,11 @@ fun IntroTourOverlay(
     onNext: () -> Unit,
     onSkip: () -> Unit,
     onAction: ((IntroTourActionId) -> Unit)? = null,
+    /** Moves on without doing a step's task. */
+    onSkipStep: () -> Unit = onNext,
 ) {
+    // A step that asks for something waits for it, with Skip step in place of Next.
+    val waiting = step.waitFor != null
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
         val density = LocalDensity.current
         val layoutDir = LocalLayoutDirection.current
@@ -162,8 +167,10 @@ fun IntroTourOverlay(
         // Each new step moves the screen reader to its title, so it reads on from there: the
         // text, then the buttons. Cleared a moment later so the next step can move it again.
         var focusTitle by remember(stepIndex) { mutableStateOf(false) }
+        // A task's step leaves the screen reader where it is, as the user goes to do it; its
+        // instruction is spoken instead (see AppRoot).
         LaunchedEffect(stepIndex, showFallbackCard, primaryRect != null) {
-            if (primaryRect != null || showFallbackCard) {
+            if (!waiting && (primaryRect != null || showFallbackCard)) {
                 delay(150)
                 focusTitle = true
                 delay(600)
@@ -174,7 +181,9 @@ fun IntroTourOverlay(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                // From a keyboard: Escape skips, Page Down goes on, Page Up goes back.
+                // The card is read before the screen under it.
+                .semantics { isTraversalGroup = true; traversalIndex = -1f }
+                // From a keyboard: Escape ends the tour, Page Down goes on, Page Up goes back.
                 .onPreviewKeyEvent { ev ->
                     if (ev.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
                     when (ev.key) {
@@ -185,23 +194,9 @@ fun IntroTourOverlay(
                     }
                 }
         ) {
-            // Scrim + cutout
+            // Shading with the target cut out, drawn only: touches go through to the app, which
+            // stays usable, so the user can do what the step asks.
             CanvasScrim(rect = targetRect, screenWpx = screenWpx, screenHpx = screenHpx)
-
-            // Tap gesture layer: tap inside spotlight = next, outside = skip.
-            val tapRect = targetRect?.let {
-                Rect(it.left - padPx, it.top - padPx, it.right + padPx, it.bottom + padPx)
-            }
-            Box(
-                modifier = Modifier
-                    .matchParentSize()
-                    .pointerInput(stepIndex, tapRect) {
-                        detectTapGestures { pos ->
-                            val r = tapRect
-                            if (r != null && r.contains(pos)) onNext() else onSkip()
-                        }
-                    }
-            )
 
             // Tooltip card
             val usingFallback = step.target != null && primaryRect == null && showFallbackCard && fallbackRect != null
@@ -271,13 +266,10 @@ fun IntroTourOverlay(
                 val maxCardWidth  = (maxW - 32.dp).coerceAtLeast(0.dp).coerceAtMost(420.dp)
                 val maxCardHeight = (maxH - 32.dp).coerceAtLeast(0.dp)
 
-                // Each step is a pane, so the screen reader says its title and place as it opens.
-                val stepPane = step.title + ", " + stringResource(R.string.tour_step_of, stepIndex + 1, stepCount)
                 Surface(
                     tonalElevation = 6.dp,
                     shape = MaterialTheme.shapes.extraLarge,
                     modifier = Modifier
-                        .semantics { paneTitle = stepPane }
                         .widthIn(max = maxCardWidth)
                         .heightIn(max = maxCardHeight)
                         .offset { IntOffset(xPx.roundToInt(), yPx.roundToInt()) }
@@ -315,7 +307,7 @@ fun IntroTourOverlay(
                             ) {
                                 Icon(
                                     Icons.Default.Close,
-                                    contentDescription = stringResource(R.string.skip),
+                                    contentDescription = stringResource(R.string.tour_end),
                                     modifier = Modifier.size(18.dp),
                                 )
                             }
@@ -372,8 +364,14 @@ fun IntroTourOverlay(
                                 }
                             }
 
-                            // Next/Done. Keyed on the step so focus follows the tour forward.
-                            key(stepIndex) {
+                            // Next/Done, or Skip step while a task waits. Keyed on the step so
+                            // focus follows the tour forward.
+                            if (waiting) {
+                                TextButton(
+                                    onClick = onSkipStep,
+                                    modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
+                                ) { Text(stringResource(R.string.tour_skip_step)) }
+                            } else key(stepIndex) {
                                 IconButton(
                                     onClick = onNext,
                                     modifier = Modifier

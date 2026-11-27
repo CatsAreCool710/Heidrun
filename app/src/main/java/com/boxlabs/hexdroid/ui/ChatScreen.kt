@@ -306,6 +306,8 @@ import com.boxlabs.hexdroid.ui.theme.LocalAccentColors
 import com.boxlabs.hexdroid.ui.theme.fontFamilyForChoice
 import com.boxlabs.hexdroid.ui.tour.TourTarget
 import com.boxlabs.hexdroid.ui.tour.tourTarget
+import com.boxlabs.hexdroid.ui.tour.LocalTourEvents
+import com.boxlabs.hexdroid.ui.tour.TourEvent
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -424,12 +426,6 @@ fun ChatScreen(
     val tourWantsBuffers =
         tourActive && (tourTarget == TourTarget.CHAT_BUFFER_DRAWER || tourTarget == TourTarget.CHAT_DRAWER_BUTTON)
 
-    LaunchedEffect(tourWantsBuffers, tourActive, isWide) {
-        if (!tourActive) return@LaunchedEffect
-        if (!isWide) {
-            if (tourWantsBuffers) drawerState.open() else drawerState.close()
-        }
-    }
 
     // A buffer opened from outside the drawer (a notification, a link, a shortcut) is shown,
     // not left underneath a drawer that was open when the app was left.
@@ -837,11 +833,23 @@ fun ChatScreen(
     var showNotifyList by networkUi::showNotifyList
     var showEmojiPicker by ui::showEmojiPicker
 
-    // Tour: the menu stays closed. Opened on the "More actions" step, it covered the tour card's
-    // text, Next and Skip, and as a window of its own kept a screen reader from reaching them;
-    // the step says what the menu holds instead.
-    LaunchedEffect(tourActive, tourTarget) {
-        if (tourActive) overflowExpanded = false
+    // The tour asks the user to open and close the conversation list and the menu, and to type;
+    // these tell it when they have. Nothing is opened for them.
+    val reportTour by rememberUpdatedState(LocalTourEvents.current)
+    LaunchedEffect(drawerState) {
+        snapshotFlow { drawerState.isOpen }.collect { open ->
+            reportTour(if (open) TourEvent.DRAWER_OPENED else TourEvent.DRAWER_CLOSED)
+        }
+    }
+    LaunchedEffect(Unit) {
+        snapshotFlow { overflowExpanded }.collect { open ->
+            reportTour(if (open) TourEvent.OVERFLOW_OPENED else TourEvent.OVERFLOW_CLOSED)
+        }
+    }
+    LaunchedEffect(inputState) {
+        snapshotFlow { inputState.value.text.isNotBlank() }.collect { typed ->
+            if (typed) reportTour(TourEvent.INPUT_TYPED)
+        }
     }
 
     // Nick list default settings should only apply in landscape (split pane).

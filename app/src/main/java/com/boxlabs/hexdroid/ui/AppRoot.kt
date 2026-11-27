@@ -95,7 +95,12 @@ import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import com.boxlabs.hexdroid.INTRO_TOUR_VERSION
 import com.boxlabs.hexdroid.ui.tour.IntroTourOverlay
 import com.boxlabs.hexdroid.ui.tour.IntroTourActionId
+import androidx.compose.ui.platform.LocalWindowInfo
+import kotlinx.coroutines.delay
 import com.boxlabs.hexdroid.ui.tour.LocalTourRegistry
+import com.boxlabs.hexdroid.ui.tour.LocalTourEvents
+import com.boxlabs.hexdroid.ui.tour.TourEvent
+import com.boxlabs.hexdroid.speakNow
 import com.boxlabs.hexdroid.ui.tour.TourRegistry
 import com.boxlabs.hexdroid.ui.tour.buildIntroTour
 
@@ -223,6 +228,40 @@ fun AppRoot(
     // re-register, leaving the registry permanently empty for those steps.
     LaunchedEffect(tourStepIndex) { tourRegistry.targets.clear() }
 
+    // The interactive steps: a step asking for something goes on once the app reports it done.
+    var tourJustDone by remember { mutableStateOf(false) }
+    val advanceTour: () -> Unit = {
+        val next = tourStepIndex + 1
+        if (next >= tourSteps.size) finishTour() else tourStepIndex = next
+    }
+    val reportTourEvent: (TourEvent) -> Unit = { ev ->
+        if (tourActive && tourSteps.getOrNull(tourStepIndex)?.waitFor == ev) {
+            tourJustDone = true
+            advanceTour()
+        }
+    }
+    // Each step is spoken as it comes, "Step 3 of 13: title. What to do.", after "Done." when
+    // the last one was done, as SandFly's tutorial does; a task's step again after 25 seconds,
+    // three times at most. On a wide screen, where the list is always shown, its steps are left out.
+    val tourWide = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.width.toDp() } >= 600.dp
+    val tourDone = stringResource(R.string.tour_step_done)
+    LaunchedEffect(tourActive, tourStepIndex) {
+        if (!tourActive) return@LaunchedEffect
+        val s = tourSteps.getOrNull(tourStepIndex) ?: return@LaunchedEffect
+        if (s.skipWhenWide && tourWide) {
+            advanceTour()
+            return@LaunchedEffect
+        }
+        delay(350)
+        val text = tourContext.getString(R.string.tour_step_announce, tourStepIndex + 1, tourSteps.size, s.title, s.body)
+        vm.speakNow(if (tourJustDone) "$tourDone $text" else text)
+        tourJustDone = false
+        if (s.waitFor != null) repeat(3) {
+            delay(25_000)
+            vm.speakNow(text)
+        }
+    }
+
 
     // Keep connection state in sync when returning to foreground.
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -311,6 +350,7 @@ fun AppRoot(
         CompositionLocalProvider(
             LocalDensity provides scaledDensity,
             LocalTourRegistry provides tourRegistry,
+            LocalTourEvents provides reportTourEvent,
             LocalReduceMotion provides reduceMotion,
             LocalThickFocus provides state.settings.thickFocus,
             LocalNickMarkers provides state.settings.nickMarkers,
@@ -367,9 +407,8 @@ fun AppRoot(
 
             // Preserve each screen's rememberSaveable state across navigation.
             val screenStateHolder = rememberSaveableStateHolder()
-            // The tour's scrim blocks touch to the screen under it; hide the screen from the
-            // screen reader too, so the tour card is all it can reach.
-            Box(Modifier.fillMaxSize().then(if (tourActive) Modifier.clearAndSetSemantics {} else Modifier)) {
+            // The screen stays usable and readable during the tour, which asks the user to use it.
+            Box(Modifier.fillMaxSize()) {
             screenStateHolder.SaveableStateProvider(state.screen) {
 
             when (state.screen) {
@@ -608,6 +647,7 @@ fun AppRoot(
             onSkip = {
 	                finishTour()
             },
+            onSkipStep = advanceTour,
             onAction = { actionId ->
                 when (actionId) {
                     IntroTourActionId.ADD_SUPPORT_NETWORK -> vm.addSupportNetwork()

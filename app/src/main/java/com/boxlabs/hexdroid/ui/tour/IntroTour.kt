@@ -40,6 +40,10 @@ data class IntroTourStep(
     // copy to show when we fall back away from [target].
     val fallbackBody: String? = null,
     val action: IntroTourAction? = null,
+    /** What the user is asked to do; the step goes on once it's done. Null: read, then Next. */
+    val waitFor: TourEvent? = null,
+    /** Left out on a wide screen, where the conversation list is always shown. */
+    val skipWhenWide: Boolean = false,
 )
 
 /**
@@ -66,29 +70,44 @@ fun buildIntroTour(context: Context? = null): List<IntroTourStep> {
             body   = s(R.string.tour_connect_body,
                 "Choose Connect beside a network to connect to it. You can be connected to several networks at once."),
         ),
-        // 3. Chat — buffer/channel switcher sidebar
+        // 3-7. Chat, done for real: each step waits until the user has done what it asks.
+        IntroTourStep(
+            screen = AppScreen.CHAT,
+            target = TourTarget.CHAT_DRAWER_BUTTON,
+            title  = s(R.string.tour_switcher_title, "Conversation list"),
+            body   = s(R.string.tour_switcher_body,
+                "Open the list of your conversations with Buffer list, the button at the top left."),
+            waitFor = TourEvent.DRAWER_OPENED,
+            skipWhenWide = true,
+        ),
         IntroTourStep(
             screen = AppScreen.CHAT,
             target = TourTarget.CHAT_BUFFER_DRAWER,
-            title  = s(R.string.tour_switcher_title, "Buffer list"),
-            body   = s(R.string.tour_switcher_body,
-                "The Buffer list button, at the top left, opens the list of every server, channel and private message you have open, with unread counts; choose one to go to it. On a wide screen the list stays on the left. With a keyboard, Ctrl+G goes to one by name, and Ctrl+1 to Ctrl+0 by number."),
+            title  = s(R.string.tour_close_list_title, "Close the list"),
+            body   = s(R.string.tour_close_list_body, "Close the list again: press Back, or swipe it to the left."),
+            waitFor = TourEvent.DRAWER_CLOSED,
+            skipWhenWide = true,
         ),
-        // 4. Chat — input box
         IntroTourStep(
             screen = AppScreen.CHAT,
             target = TourTarget.CHAT_INPUT,
-            title  = s(R.string.tour_send_title, "Send messages"),
+            title  = s(R.string.tour_send_title, "Type a message"),
             body   = s(R.string.tour_send_body,
-                "The message field is at the bottom. Type there to chat; slash commands work too: /join #channel, /msg nick text, /part, /whois nick, /me action text, and more."),
+                "Type something in the message field at the bottom. Nothing is sent until you choose Send."),
+            waitFor = TourEvent.INPUT_TYPED,
         ),
-        // 5. Chat — overflow menu
         IntroTourStep(
             screen = AppScreen.CHAT,
             target = TourTarget.CHAT_OVERFLOW_BUTTON,
             title  = s(R.string.tour_more_title, "More actions"),
-            body   = s(R.string.tour_more_body,
-                "More actions, at the top right, opens the channel list, file transfers, ignore list, network settings and more, and channel modes and topic when you're an op."),
+            body   = s(R.string.tour_more_body, "Open More actions, the button at the top right."),
+            waitFor = TourEvent.OVERFLOW_OPENED,
+        ),
+        IntroTourStep(
+            screen = AppScreen.CHAT,
+            title  = s(R.string.tour_more_title, "More actions"),
+            body   = s(R.string.tour_close_more_body, "Close the menu with Back."),
+            waitFor = TourEvent.OVERFLOW_CLOSED,
         ),
         // 6. Settings — appearance section
         IntroTourStep(

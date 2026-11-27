@@ -40,9 +40,14 @@ val (filename, afterName) = if (rest.startsWith('"')) {
     if (endQuote <= 0) return null
     rest.substring(1, endQuote) to rest.substring(endQuote + 1).trim()
 } else {
-    val firstSpace = rest.indexOf(' ')
-    if (firstSpace <= 0) return null
-    rest.substring(0, firstSpace) to rest.substring(firstSpace + 1).trim()
+    // Unquoted: the address, port, size and an optional token are the last fields, so a name
+    // with spaces in it (sent by a client that doesn't quote) is everything before them.
+    val words = rest.split(Regex("\\s+")).filter { it.isNotBlank() }
+    val fields = listOf(4, 3).firstOrNull { n ->
+        words.size > n && parseDccAddress(words[words.size - n]) != null &&
+            words[words.size - n + 1].toIntOrNull() != null && words[words.size - n + 2].toLongOrNull() != null
+    } ?: return null
+    words.dropLast(fields).joinToString(" ") to words.takeLast(fields).joinToString(" ")
 }
 
 val parts = afterName.split(Regex("\\s+")).filter { it.isNotBlank() }

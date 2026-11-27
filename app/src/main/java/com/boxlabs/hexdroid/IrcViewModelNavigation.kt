@@ -74,12 +74,13 @@ internal fun IrcViewModel.parseIrcUri(raw: String): IrcUri? {
     val urlFlags = setOf("isnick", "ischannel", "needkey", "needpass", "isserver")
     val pieces = rawChannel?.split(",")?.map { it.trim() }?.filter { it.isNotEmpty() }.orEmpty()
     val flags = pieces.filter { it.lowercase() in urlFlags }.map { it.lowercase() }.toSet()
-    val targets = pieces.filterNot { it.lowercase() in urlFlags }
+    // A link is decoded, so %20 or %0A could put a space or line break in a name: drop those.
+    val targets = pieces.filterNot { it.lowercase() in urlFlags }.filter { isIrcName(it) }
     val nick = targets.firstOrNull()?.takeIf { "isnick" in flags }
     val channels = if (nick != null) emptyList()
         else targets.map { ch -> if (ch[0] in "#&+!") ch else "#$ch" }
 
-    val channelKey = uri.getQueryParameter("key") ?: uri.getQueryParameter("pass")
+    val channelKey = (uri.getQueryParameter("key") ?: uri.getQueryParameter("pass"))?.takeIf { isLinkKey(it) }
     val serverPassword = uri.userInfo?.split(":", limit = 2)?.getOrNull(1)
         ?.takeIf { it.isNotEmpty() }
 
@@ -209,8 +210,9 @@ fun IrcViewModel.handleIntent(intent: Intent?) {
         }
     }
 
-    val netId = intent.getStringExtra(NotificationHelper.EXTRA_NETWORK_ID)
-    val buf = intent.getStringExtra(NotificationHelper.EXTRA_BUFFER)
+    // Any app can start Heydrun with these, so only an IRC name opens a conversation.
+    val netId = intent.getStringExtra(NotificationHelper.EXTRA_NETWORK_ID)?.takeIf { isIrcName(it) }
+    val buf = intent.getStringExtra(NotificationHelper.EXTRA_BUFFER)?.takeIf { isIrcName(it) }
     val action = intent.getStringExtra(NotificationHelper.EXTRA_ACTION)
     val highlightMsgId = intent.getLongExtra(NotificationHelper.EXTRA_MSG_ID, -1L)
         .takeIf { it >= 0L }

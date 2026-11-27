@@ -656,7 +656,11 @@ internal fun ChatMessagesPane(
                         motdStyle = motdStyle,
                         motdFontSizeSp = motdFontSizeSp,
                         linkStyle = linkStyle,
-                        onAnnotationClick = onAnnotationClick,
+                        // A nick's actions opened from this message give focus back to it.
+                        onAnnotationClick = { tag, value ->
+                            if (tag == ANN_NICK) ui.nickActionsFromMsg = m.id
+                            onAnnotationClick(tag, value)
+                        },
                         colorizeNicks = state.settings.colorizeNicks,
                         mircColorsEnabled = state.settings.mircColorsEnabled,
                         ansiColorsEnabled = state.settings.ansiColorsEnabled,

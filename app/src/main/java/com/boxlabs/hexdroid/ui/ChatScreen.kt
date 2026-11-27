@@ -975,7 +975,11 @@ fun ChatScreen(
             onWhois = onWhois,
             onMention = { nick -> mention(nick) },
             state = state,
-            openNickActions = ::openNickActions,
+            openNickActions = { n ->
+                ui.nickActionsFromList = baseNick(n).lowercase()
+                openNickActions(n)
+            },
+            focusNick = ui.nicklistFocusNick,
         )
     }
 
@@ -1059,6 +1063,24 @@ fun ChatScreen(
         } else if (actionsMsgId != null && !actionsChildOpen) {
             if (pendingReply == null) a11yFocusKey = actionsMsgId
             actionsMsgId = null
+        }
+    }
+    // The nick actions give focus back to the message or user list row they were opened from,
+    // unless one of them opened channel tools, which then has it.
+    LaunchedEffect(showNickActions) {
+        if (!showNickActions) {
+            if (!showChanOps) {
+                ui.nickActionsFromMsg?.let { a11yFocusKey = it }
+                ui.nickActionsFromList?.let { ui.nicklistFocusNick = it }
+            }
+            ui.nickActionsFromMsg = null
+            ui.nickActionsFromList = null
+        }
+    }
+    LaunchedEffect(ui.nicklistFocusNick) {
+        if (ui.nicklistFocusNick != null) {
+            kotlinx.coroutines.delay(1000)
+            ui.nicklistFocusNick = null
         }
     }
     // Other sheets give focus back to where it's wanted next: the message field after choosing a

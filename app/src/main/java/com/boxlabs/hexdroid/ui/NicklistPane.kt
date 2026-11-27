@@ -43,6 +43,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -64,6 +66,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.focused
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
@@ -98,6 +101,8 @@ internal fun NicklistPane(
     onOpenQuery: (String) -> Unit = {},
     onWhois: (String) -> Unit = {},
     onMention: (String) -> Unit = {},
+    /** The nick whose row gets focus back after its actions close, briefly; null otherwise. */
+    focusNick: String? = null,
 ) {
     val queryLabel = stringResource(R.string.nick_open_query)
     val whoisLabel = stringResource(R.string.nick_whois)
@@ -146,10 +151,21 @@ internal fun NicklistPane(
                     nickModeName(nickPrefix(n)),
                     if (isAway) stringResource(R.string.nick_away) else null,
                 ).joinToString(", ")
+                // Focus back here after this nick's actions close: a FocusRequester for keyboards,
+                // with the focused property for screen readers on a touch screen.
+                val wantsFocus = focusNick == cleaned.lowercase()
+                val rowFocus = remember { FocusRequester() }
+                LaunchedEffect(wantsFocus) {
+                    if (wantsFocus) {
+                        kotlinx.coroutines.delay(100)
+                        runCatching { rowFocus.requestFocus() }
+                    }
+                }
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier
                         .fillMaxWidth()
+                        .focusRequester(rowFocus)
                         .focusHighlight()
                         // Away users get a dimmed background tint so they read as
                         // "present but not at the keyboard" without hiding them.
@@ -167,6 +183,7 @@ internal fun NicklistPane(
                         // Read as "alice, op, away": the mode symbol in words, and the away
                         // state that is otherwise only a tint and a red or green dot.
                         .semantics {
+                            if (wantsFocus) focused = true
                             if (rowState.isNotEmpty()) stateDescription = rowState
                             // As messaging apps' member lists do: the usual actions in the actions
                             // menu, and the full list a double-tap away.

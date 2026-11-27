@@ -65,6 +65,11 @@ internal class ChatScreenState {
     var showEmojiPicker by mutableStateOf(false)
     /** The channel tools button, which gets focus back when its sheet closes. */
     val channelToolsButton = FocusRequester()
+    /** Where the nick actions were opened from, to give focus back: a message's id, or a user list nick. */
+    var nickActionsFromMsg by mutableStateOf<Long?>(null)
+    var nickActionsFromList by mutableStateOf<String?>(null)
+    /** A user list nick to move focus to, briefly, after the nick actions close. */
+    var nicklistFocusNick by mutableStateOf<String?>(null)
     var actionsMsgId by mutableStateOf<Any?>(null)
     var showSwitcher by mutableStateOf(false)
     var flickerMsgId by mutableStateOf<Long?>(null)

@@ -134,7 +134,7 @@ Runs the welcome tour again.
 
 Each network has its own settings. Choose Edit on a network to change them.
 
-- **Connection**: Network Name, Host, Port and Use TLS.
+- **Connection**: Network Name, Host, Port, Use TLS and Server type (see [Bouncers](#bouncers)).
 - **Identity**: Nickname, Alternate Nick, Username (ident) and Real Name.
 - **Auto-connect & Password**: Connect on app start, Auto-reconnect on disconnect, and Server password (PASS).
 - **SASL Authentication**: logs in to your account as you connect. Turn on Enable SASL, choose the Mechanism, and fill in the Username (authcid) and Password. EXTERNAL logs in with a TLS client certificate instead of a password. ECDSA key logs in with a key Heydrun makes for this network and keeps on the phone: register its public key once with `/msg NickServ SET PUBKEY` and the key (the Copy button gives you the whole command), on networks with Atheme services such as Libera.Chat. SCRAM-SHA-256 and SCRAM-SHA-512 never send your password; with PLAIN chosen, Heydrun switches to SCRAM by itself when the network offers it.
@@ -154,9 +154,16 @@ Each network has its own settings. Choose Edit on a network to change them.
 
 ### Bouncers
 
-Turn on **Bouncer Mode** for a ZNC, soju or similar bouncer. Heydrun then skips auto-join, because the bouncer keeps you in your channels, and asks for the messages you missed.
+**Server type**, in the network's Connection settings, says what kind of server this is:
 
-- **Bouncer type**: tells Heydrun how to combine your username with the network and client ID. soju uses `user/network@clientid`, ZNC uses `user@clientid/network`, and Generic uses `user/network`.
+- **Detect automatically**, the default: once connected, a server offering ZNC's or soju's own features is treated as that bouncer, and the editor says what it found, such as "Detected: soju". Ergo's always-on is offered too (see [Ergo](#ergo)).
+- **IRC server**: never treated as a bouncer.
+- **ZNC bouncer** or **soju bouncer**: for choosing one of the bouncer's networks or naming this device, which go into the login and so must be set before connecting.
+- **Other bouncer (user/network)**: for other bouncers that take `user/network`.
+
+As a bouncer, Heydrun skips auto-join, because the bouncer keeps you in your channels, and asks for the messages you missed.
+
+- **The login**: with ZNC, soju or Other chosen, Heydrun combines your username with the network and client ID as each expects: soju `user/network@clientid`, ZNC `user@clientid/network`, Other `user/network`.
 - **Network name (optional)**: which of the bouncer's networks this profile connects to.
 - **Client ID (optional)**: a short name for this device, such as `phone`. Bouncers that support it keep separate history for each device.
 
@@ -182,7 +189,7 @@ SASL is recommended for bouncers. Leave the SASL username blank to use the bounc
 
 #### Ergo
 
-Ergo is an IRC server, not a bouncer, but it can keep you connected while no app is (always-on), with history kept on the server. Bouncer Mode isn't needed for it. `/persistence` shows whether it's on, and `/persistence on`, `off` or `default` changes it. Ergo sends push notifications only while it keeps you connected, so after push is set up, Heydrun says how to turn always-on on if it's off.
+Ergo is an IRC server, not a bouncer, but it can keep you connected while no app is (always-on), with history kept on the server. With Server type at Detect automatically, the network editor shows **Stay connected on the server (always-on)** once connected, to turn it on or off. `/persistence` shows whether it's on, and `/persistence on`, `off` or `default` changes it. Ergo sends push notifications only while it keeps you connected, so after push is set up, Heydrun says how to turn always-on on if it's off.
 
 #### Push notifications through ZNC
 

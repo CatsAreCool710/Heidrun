@@ -91,6 +91,8 @@ class NotificationHelper(private val ctx: Context) {
         const val NOTIF_ID_CONVERSATION = 1002
         /** Id of a notify list alert. The buffer tag tells people apart, so a newer alert replaces an older one. */
         const val NOTIF_ID_WATCHED = 1003
+        /** Event alerts (see AlertEvent), each kept apart by its tag. */
+        const val NOTIF_ID_ALERT = 1004
         private const val MAX_CONVERSATION_MESSAGES = 12
         private const val SHORTCUT_CATEGORY_CONVERSATION = "android.shortcut.conversation"
         /** Category of the share target declared in res/xml/shortcuts.xml. */
@@ -135,6 +137,9 @@ class NotificationHelper(private val ctx: Context) {
         const val ACTION_QUIT             = "action_quit"
         const val ACTION_EXIT             = "action_exit"
         const val ACTION_OPEN_TRANSFERS   = "action_open_transfers"
+        /** An invite's Join button: joins [EXTRA_JOIN_CHANNEL] on [EXTRA_NETWORK_ID]. */
+        const val ACTION_JOIN             = "action_join"
+        const val EXTRA_JOIN_CHANNEL      = "extra_join_channel"
         const val ACTION_OPEN_DCC_CHAT    = "action_open_dcc_chat"
         const val ACTION_INLINE_REPLY     = "action_inline_reply"
         /** Mark a conversation read from its notification. */
@@ -203,6 +208,9 @@ class NotificationHelper(private val ctx: Context) {
         const val CONNECTION_QUIT_PI_REQUEST_CODE = 102
         const val CONNECTION_EXIT_PI_REQUEST_CODE = 103
 
+        private const val ALERT_GROUP = "hexdroid_alerts"
+        @Volatile private var alertChannelsReady = false
+
         /** The alert last played at the accessibility volume, kept until the next. */
         @Volatile private var a11yRingtone: android.media.Ringtone? = null
 
@@ -258,6 +266,61 @@ class NotificationHelper(private val ctx: Context) {
                 // Held, so it isn't collected while it plays.
                 ?.also { a11yRingtone = it }?.play()
         }
+    }
+
+    /** Makes the event alerts' categories (see AlertEvent), each with its own sound. */
+    private fun ensureAlertChannels() {
+        if (alertChannelsReady) return
+        val nm = ctx.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager ?: return
+        runCatching {
+            nm.createNotificationChannelGroup(android.app.NotificationChannelGroup(ALERT_GROUP, ctx.getString(R.string.notif_channel_group_alerts)))
+            for (e in AlertEvent.entries) {
+                nm.createNotificationChannel(
+                    NotificationChannel(e.channelId, ctx.getString(e.channelName), NotificationManager.IMPORTANCE_DEFAULT).apply {
+                        group = ALERT_GROUP
+                        setSound(rawSoundUri(e.raw), AudioAttributes.Builder()
+                            .setUsage(AudioAttributes.USAGE_NOTIFICATION_EVENT)
+                            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                            .build())
+                    }
+                )
+            }
+            alertChannelsReady = true
+        }
+    }
+
+    /** One tag per network for its connection, so Reconnected or Login failed replaces Connection lost. */
+    private fun alertTag(event: AlertEvent, networkId: String, key: String): String = when (event) {
+        AlertEvent.CONNECTION_LOST, AlertEvent.CONNECTION_BACK, AlertEvent.LOGIN_FAILED -> "alert:conn:$networkId"
+        else -> "alert:${event.name}:$networkId:${key.lowercase(java.util.Locale.ROOT)}"
+    }
+
+    /** Posts an event alert; see IrcViewModel.alert. */
+    internal fun notifyAlert(event: AlertEvent, networkId: String, buffer: String?, title: String, text: String, key: String, join: String?) {
+        ensureChannels()
+        ensureAlertChannels()
+        val builder = NotificationCompat.Builder(ctx, event.channelId)
+            .setSmallIcon(if (event.category == NotificationCompat.CATEGORY_ERROR) android.R.drawable.stat_notify_error else android.R.drawable.stat_notify_chat)
+            .setContentTitle(title)
+            .setAutoCancel(true)
+            .setCategory(event.category)
+        if (text.isNotBlank()) builder.setContentText(text).setStyle(NotificationCompat.BigTextStyle().bigText(text))
+        openBufferPendingIntent(networkId, buffer ?: "*server*")?.let { builder.setContentIntent(it) }
+        if (join != null) {
+            val i = Intent(ctx, MainActivity::class.java)
+                .putExtra(EXTRA_NETWORK_ID, networkId)
+                .putExtra(EXTRA_ACTION, ACTION_JOIN)
+                .putExtra(EXTRA_ACTION_TOKEN, actionToken)
+                .putExtra(EXTRA_JOIN_CHANNEL, join)
+            safePi { PendingIntent.getActivity(ctx, nextPiRequestCode(), i, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE) }
+                ?.let { builder.addAction(0, ctx.getString(R.string.list_join_button), it) }
+        }
+        post(alertTag(event, networkId, key), NOTIF_ID_ALERT, builder.build())
+    }
+
+    /** Removes an event alert, such as an invite once joined. */
+    internal fun cancelAlert(event: AlertEvent, networkId: String, key: String = "") {
+        runCatching { NotificationManagerCompat.from(ctx).cancel(alertTag(event, networkId, key), NOTIF_ID_ALERT) }
     }
 
     /** One of Heydrun's sounds in res/raw, as a channel sound. */
@@ -558,18 +621,6 @@ class NotificationHelper(private val ctx: Context) {
             )
         }
         post(notifTagFor(networkId, "callerid:" + nick.lowercase(java.util.Locale.ROOT)), NOTIF_ID_WATCHED, builder.build())
-    }
-
-    fun notifyWatchedOnline(networkId: String, nick: String, networkName: String) {
-        ensureChannels()
-        val builder = NotificationCompat.Builder(ctx, CH_HIGHLIGHT_SILENT)
-            .setSmallIcon(android.R.drawable.stat_notify_chat)
-            .setContentTitle(ctx.getString(R.string.notif_watched_online_title, nick))
-            .setContentText(ctx.getString(R.string.notif_watched_online_text, networkName))
-            .setAutoCancel(true)
-            .setCategory(NotificationCompat.CATEGORY_SOCIAL)
-        openBufferPendingIntent(networkId, nick)?.let { builder.setContentIntent(it) }
-        post(notifTagFor(networkId, nick), NOTIF_ID_WATCHED, builder.build())
     }
 
     /**

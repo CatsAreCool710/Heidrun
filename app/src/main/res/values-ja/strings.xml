@@ -538,6 +538,26 @@
     <string name="notif_channel_highlight_sound">IRCメンション</string>
     <string name="notif_channel_pm">IRCプライベートメッセージ</string>
     <string name="notif_channel_highlight_word">IRC ハイライト語</string>
+    <string name="notif_channel_group_alerts">イベント</string>
+    <string name="notif_channel_connection_lost">接続が切れました</string>
+    <string name="notif_channel_connection_back">再接続しました</string>
+    <string name="notif_channel_login_failed">ログインに失敗しました</string>
+    <string name="notif_channel_kicked">チャンネルからキック</string>
+    <string name="notif_channel_invites">招待</string>
+    <string name="notif_channel_notify_online">通知リスト: オンライン</string>
+    <string name="notif_channel_notify_offline">通知リスト: オフライン</string>
+    <string name="notif_channel_transfer_failed">転送に失敗しました</string>
+    <string name="alert_connection_lost_title">%1$s との接続が切れました</string>
+    <string name="alert_connection_lost_text">Heydrun が再接続を試みます。</string>
+    <string name="alert_connection_back_title">%1$s に再接続しました</string>
+    <string name="alert_login_failed_title">%1$s でログインに失敗しました</string>
+    <string name="alert_kicked_title">%1$s からキックされました</string>
+    <string name="alert_kicked_by">%1$s による</string>
+    <string name="alert_kicked_by_reason">%1$s による: %2$s</string>
+    <string name="alert_invited_title">%1$s が %2$s に招待しました</string>
+    <string name="alert_on_network">%1$s 上</string>
+    <string name="alert_notify_offline_title">%1$s がオフラインになりました</string>
+    <string name="alert_transfer_failed_title">転送に失敗しました: %1$s</string>
     <string name="notif_channel_dcc">DCCリクエスト</string>
 
     <!-- DCC notification strings -->
@@ -2414,7 +2434,6 @@
     <string name="nick_notify_remove">通知リストから削除</string>
     <string name="nick_notify_remove_desc">オンライン状態の監視をやめる</string>
     <string name="notif_watched_online_title">%1$s がオンラインです</string>
-    <string name="notif_watched_online_text">%1$s で現在オンライン</string>
     <string name="notif_mark_read">既読にする</string>
     <string name="notif_mute_hour">1 時間ミュート</string>
     <string name="channel_settings_muted_until">%1$s まで通知を一時停止中</string>

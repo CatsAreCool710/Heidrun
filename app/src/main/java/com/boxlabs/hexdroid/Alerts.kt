@@ -1,0 +1,94 @@
+/*
+ * HexDroidIRC - An IRC Client for Android
+ * Copyright (C) 2026 boxlabs
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ */
+
+package com.boxlabs.hexdroid
+
+import androidx.core.app.NotificationCompat
+
+/**
+ * Events that alert apart from a conversation's own messages, each described once: the sound it
+ * plays while Heydrun is open, and the notification category it posts to while it isn't.
+ *
+ * While Heydrun is open, an event plays its sound, with its vibration and caption, on the Sound
+ * channel and as set under Play sounds in the app; nothing is posted, as the event is already in
+ * its conversation or the server buffer. While Heydrun isn't open, it posts a notification in its
+ * own category, which starts with the same sound and can be changed or turned off in Android's
+ * settings for that category.
+ *
+ * Mentions, highlight words and private messages are conversation notifications, posted where
+ * messages are added (see append), and aren't listed here.
+ */
+internal enum class AlertEvent(
+    /** Played while Heydrun is open; null where something else already sounds for it. */
+    val sound: AppSound?,
+    val channelId: String,
+    val channelName: Int,
+    /** The category's sound, one of Heydrun's in res/raw. */
+    val raw: Int,
+    val category: String,
+) {
+    // Connecting and disconnecting already sound in the app, as the connection state changes.
+    CONNECTION_LOST(null, "hexdroid_alert_conn_lost", R.string.notif_channel_connection_lost, R.raw.snd_disconnected, NotificationCompat.CATEGORY_ERROR),
+    CONNECTION_BACK(null, "hexdroid_alert_conn_back", R.string.notif_channel_connection_back, R.raw.snd_connected, NotificationCompat.CATEGORY_STATUS),
+    LOGIN_FAILED(null, "hexdroid_alert_login_failed", R.string.notif_channel_login_failed, R.raw.snd_disconnected, NotificationCompat.CATEGORY_ERROR),
+    KICKED(AppSound.KICKED, "hexdroid_alert_kicked", R.string.notif_channel_kicked, R.raw.snd_kicked, NotificationCompat.CATEGORY_SOCIAL),
+    INVITED(AppSound.INVITE, "hexdroid_alert_invited", R.string.notif_channel_invites, R.raw.snd_invite, NotificationCompat.CATEGORY_SOCIAL),
+    NOTIFY_ONLINE(AppSound.NOTIFY_ONLINE, "hexdroid_alert_notify_online", R.string.notif_channel_notify_online, R.raw.snd_notify_online, NotificationCompat.CATEGORY_SOCIAL),
+    NOTIFY_OFFLINE(AppSound.NOTIFY_OFFLINE, "hexdroid_alert_notify_offline", R.string.notif_channel_notify_offline, R.raw.snd_notify_offline, NotificationCompat.CATEGORY_SOCIAL),
+    // The Transfers screen shows a failure in the app; in the background it notifies.
+    TRANSFER_FAILED(null, "hexdroid_alert_transfer_failed", R.string.notif_channel_transfer_failed, R.raw.snd_disconnected, NotificationCompat.CATEGORY_ERROR),
+}
+
+/**
+ * Alerts for [event] on [netId]: its sound while Heydrun is open, otherwise a notification titled
+ * [title]. [key] tells one notification of a kind from another (a channel, a nick, a file); a
+ * later alert with the same key replaces it. [buffer] is opened by a tap and, when muted, keeps
+ * the notification back; [join] adds a Join button for that channel. [inAppSound] false leaves
+ * the sound to the caller, where it sounds for more than this alert.
+ */
+internal fun IrcViewModel.alert(
+    event: AlertEvent,
+    netId: String,
+    title: String,
+    text: String = "",
+    key: String = "",
+    detail: String? = null,
+    buffer: String? = null,
+    join: String? = null,
+    inAppSound: Boolean = true,
+) {
+    if (AppVisibility.isForeground) {
+        if (inAppSound) event.sound?.let { playAppSound(it, detail) }
+        return
+    }
+    if (!_state.value.settings.notificationsEnabled) return
+    if (buffer != null && isBufferMuted(bufKey(netId, buffer))) return
+    runCatching { notifier.notifyAlert(event, netId, buffer, title, text, key, join) }
+}
+
+/** The name a network is shown by, for alert titles. */
+internal fun IrcViewModel.networkDisplayName(netId: String): String =
+    _state.value.networks.firstOrNull { it.id == netId }?.name?.takeIf { it.isNotBlank() } ?: netId
+
+/** Join from an invite notification's Join button. */
+fun IrcViewModel.joinFromNotification(netId: String, channel: String) {
+    // A channel name only: one word, starting with a channel prefix.
+    if (channel.isBlank() || channel.any { it.isWhitespace() || it == ',' } || channel.first() !in "#&!+") return
+    runCatching { notifier.cancelAlert(AlertEvent.INVITED, netId, channel) }
+    sendInput("/join $channel", bufKey(netId, "*server*"))
+}

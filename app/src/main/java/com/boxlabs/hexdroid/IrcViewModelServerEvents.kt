@@ -171,6 +171,17 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                         val wasManual = manualDisconnecting.remove(netId)
                         if (wasManual && !desiredConnected.contains(netId)) return
 
+                        // A connection you wanted dropped: said once, while Heydrun isn't open, until
+                        // it's back (Reconnected) or can't be (Login failed).
+                        if (wasUp && !wasManual && desiredConnected.contains(netId) && connectionLostAlerted.add(netId)) {
+                            alert(
+                                AlertEvent.CONNECTION_LOST, netId,
+                                title = appContext.getString(R.string.alert_connection_lost_title, networkDisplayName(netId)),
+                                text = (if (pretty != disconnectedLabel) "$pretty. " else "") +
+                                    appContext.getString(R.string.alert_connection_lost_text),
+                            )
+                        }
+
                         // Don't auto-reconnect if flap detection has paused this network.
                         if (flapPaused.contains(netId)) {
                             setNetConn(netId) { it.copy(status = appContext.getString(R.string.vm_status_unstable_reconnect)) }
@@ -363,6 +374,9 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                         val haltSuffix = if (shouldHalt)
                             " " + appContext.getString(R.string.vm_auth_halt_suffix)
                         else ""
+                        alert(AlertEvent.LOGIN_FAILED, netId,
+                            title = appContext.getString(R.string.alert_login_failed_title, networkDisplayName(netId)),
+                            text = hint + haltSuffix)
                         // EXTERNAL with the network's own certificate: a reinstall, restore or data clear
                         // makes a new one, which the account doesn't know yet.
                         val netCertHint = if (isSaslFailure && profile != null && profile.saslMechanism == SaslMechanism.EXTERNAL &&
@@ -777,6 +791,10 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
 
                     is IrcEvent.Registered -> {
                         scriptEvent("CONNECT", netId, "*server*", ev.nick, isMe = true)
+                        if (connectionLostAlerted.remove(netId)) {
+                            alert(AlertEvent.CONNECTION_BACK, netId,
+                                title = appContext.getString(R.string.alert_connection_back_title, networkDisplayName(netId)))
+                        }
                         runtimes[netId]?.myNick = ev.nick
                         recordOwnNick(netId, ev.nick)
                         val rt0 = runtimes[netId]

@@ -161,6 +161,11 @@ class MainActivity : ComponentActivity() {
             ?.takeIf { NotificationHelper.hasActionToken(intent) }
         when (action) {
             NotificationHelper.ACTION_QUIT -> vm.disconnectAll()
+            NotificationHelper.ACTION_JOIN -> {
+                val net = intent.getStringExtra(NotificationHelper.EXTRA_NETWORK_ID)
+                val chan = intent.getStringExtra(NotificationHelper.EXTRA_JOIN_CHANNEL)
+                if (net != null && chan != null) vm.joinFromNotification(net, chan)
+            }
             NotificationHelper.ACTION_EXIT -> {
                 vm.exitApp()
                 Handler(Looper.getMainLooper()).postDelayed({

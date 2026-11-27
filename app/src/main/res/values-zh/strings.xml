@@ -538,6 +538,26 @@
     <string name="notif_channel_highlight_sound">IRC 提及</string>
     <string name="notif_channel_pm">IRC 私信</string>
     <string name="notif_channel_highlight_word">IRC 高亮词</string>
+    <string name="notif_channel_group_alerts">事件</string>
+    <string name="notif_channel_connection_lost">连接已断开</string>
+    <string name="notif_channel_connection_back">已重新连接</string>
+    <string name="notif_channel_login_failed">登录失败</string>
+    <string name="notif_channel_kicked">被踢出频道</string>
+    <string name="notif_channel_invites">邀请</string>
+    <string name="notif_channel_notify_online">通知列表：上线</string>
+    <string name="notif_channel_notify_offline">通知列表：下线</string>
+    <string name="notif_channel_transfer_failed">传输失败</string>
+    <string name="alert_connection_lost_title">与 %1$s 的连接已断开</string>
+    <string name="alert_connection_lost_text">Heydrun 会尝试重新连接。</string>
+    <string name="alert_connection_back_title">已重新连接到 %1$s</string>
+    <string name="alert_login_failed_title">%1$s 登录失败</string>
+    <string name="alert_kicked_title">被踢出 %1$s</string>
+    <string name="alert_kicked_by">操作者：%1$s</string>
+    <string name="alert_kicked_by_reason">操作者：%1$s：%2$s</string>
+    <string name="alert_invited_title">%1$s 邀请你加入 %2$s</string>
+    <string name="alert_on_network">在 %1$s</string>
+    <string name="alert_notify_offline_title">%1$s 已下线</string>
+    <string name="alert_transfer_failed_title">传输失败：%1$s</string>
     <string name="notif_channel_dcc">DCC 请求</string>
 
     <!-- DCC notification strings -->
@@ -2414,7 +2434,6 @@
     <string name="nick_notify_remove">从关注列表移除</string>
     <string name="nick_notify_remove_desc">不再关注对方何时上线</string>
     <string name="notif_watched_online_title">%1$s 已上线</string>
-    <string name="notif_watched_online_text">现在在 %1$s 上在线</string>
     <string name="notif_mark_read">标记为已读</string>
     <string name="notif_mute_hour">静音 1 小时</string>
     <string name="channel_settings_muted_until">通知已暂停至 %1$s</string>

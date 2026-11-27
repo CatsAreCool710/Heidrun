@@ -1536,6 +1536,9 @@ fun startAddNetwork() {
     /** When each caller-ID notification was last shown, by network and nick, to show one a minute. */
     internal val callerIdNotifiedAt = java.util.concurrent.ConcurrentHashMap<String, Long>()
 
+    /** Networks whose lost connection has been alerted, so it's said once and Reconnected follows. */
+    internal val connectionLostAlerted: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
+
     /** An IRC link waiting for the user's answer. */
     @Volatile internal var pendingIrcLink: IrcUri? = null
 
@@ -2247,6 +2250,8 @@ fun startAddNetwork() {
             val removedDesired = desiredConnected.remove(netId)
             if (removedDesired) persistDesiredNetworkIds()
             manualDisconnecting.add(netId)
+            // Disconnected on purpose: a Connection lost alert still showing no longer applies.
+            if (connectionLostAlerted.remove(netId)) runCatching { notifier.cancelAlert(AlertEvent.CONNECTION_LOST, netId) }
             deferredConnects.remove(netId)
             pendingUriJoins.remove(netId)
             reconnectAttempts.remove(netId)  // Clear reconnect backoff

@@ -538,6 +538,26 @@
     <string name="notif_channel_highlight_sound">إشارات IRC</string>
     <string name="notif_channel_pm">الرسائل الخاصة IRC</string>
     <string name="notif_channel_highlight_word">كلمات التمييز في IRC</string>
+    <string name="notif_channel_group_alerts">الأحداث</string>
+    <string name="notif_channel_connection_lost">انقطع الاتصال</string>
+    <string name="notif_channel_connection_back">أُعيد الاتصال</string>
+    <string name="notif_channel_login_failed">فشل تسجيل الدخول</string>
+    <string name="notif_channel_kicked">طُردت من قناة</string>
+    <string name="notif_channel_invites">الدعوات</string>
+    <string name="notif_channel_notify_online">قائمة التنبيه: متصل</string>
+    <string name="notif_channel_notify_offline">قائمة التنبيه: غير متصل</string>
+    <string name="notif_channel_transfer_failed">فشل النقل</string>
+    <string name="alert_connection_lost_title">انقطع الاتصال بـ %1$s</string>
+    <string name="alert_connection_lost_text">سيحاول Heydrun إعادة الاتصال.</string>
+    <string name="alert_connection_back_title">أُعيد الاتصال بـ %1$s</string>
+    <string name="alert_login_failed_title">فشل تسجيل الدخول على %1$s</string>
+    <string name="alert_kicked_title">طُردت من %1$s</string>
+    <string name="alert_kicked_by">بواسطة %1$s</string>
+    <string name="alert_kicked_by_reason">بواسطة %1$s: %2$s</string>
+    <string name="alert_invited_title">دعاك %1$s إلى %2$s</string>
+    <string name="alert_on_network">على %1$s</string>
+    <string name="alert_notify_offline_title">أصبح %1$s غير متصل</string>
+    <string name="alert_transfer_failed_title">فشل النقل: %1$s</string>
     <string name="notif_channel_dcc">طلبات DCC</string>
 
     <!-- DCC notification strings -->
@@ -2414,7 +2434,6 @@
     <string name="nick_notify_remove">إزالة من قائمة التنبيه</string>
     <string name="nick_notify_remove_desc">التوقف عن متابعة اتصاله</string>
     <string name="notif_watched_online_title">%1$s متصل</string>
-    <string name="notif_watched_online_text">متصل الآن على %1$s</string>
     <string name="notif_mark_read">وضع علامة مقروء</string>
     <string name="notif_mute_hour">كتم لمدة ساعة</string>
     <string name="channel_settings_muted_until">الإشعارات متوقفة مؤقتًا حتى %1$s</string>

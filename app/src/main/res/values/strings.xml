@@ -525,6 +525,26 @@
     <string name="notif_channel_highlight_sound">IRC Highlights</string>
     <string name="notif_channel_pm">IRC Private Messages</string>
     <string name="notif_channel_highlight_word">IRC Highlight Words</string>
+    <string name="notif_channel_group_alerts">Events</string>
+    <string name="notif_channel_connection_lost">Connection lost</string>
+    <string name="notif_channel_connection_back">Reconnected</string>
+    <string name="notif_channel_login_failed">Login failed</string>
+    <string name="notif_channel_kicked">Kicked from a channel</string>
+    <string name="notif_channel_invites">Invites</string>
+    <string name="notif_channel_notify_online">Notify list: online</string>
+    <string name="notif_channel_notify_offline">Notify list: offline</string>
+    <string name="notif_channel_transfer_failed">Transfer failed</string>
+    <string name="alert_connection_lost_title">Lost connection to %1$s</string>
+    <string name="alert_connection_lost_text">Heydrun will try to reconnect.</string>
+    <string name="alert_connection_back_title">Reconnected to %1$s</string>
+    <string name="alert_login_failed_title">Login failed on %1$s</string>
+    <string name="alert_kicked_title">Kicked from %1$s</string>
+    <string name="alert_kicked_by">By %1$s</string>
+    <string name="alert_kicked_by_reason">By %1$s: %2$s</string>
+    <string name="alert_invited_title">%1$s invited you to %2$s</string>
+    <string name="alert_on_network">On %1$s</string>
+    <string name="alert_notify_offline_title">%1$s went offline</string>
+    <string name="alert_transfer_failed_title">Transfer failed: %1$s</string>
     <string name="notif_channel_dcc">DCC Requests</string>
 
     <!-- DCC notification strings -->
@@ -2401,7 +2421,6 @@
     <string name="nick_notify_remove">Remove from notify list</string>
     <string name="nick_notify_remove_desc">Stop watching for them coming online</string>
     <string name="notif_watched_online_title">%1$s is online</string>
-    <string name="notif_watched_online_text">Online now on %1$s</string>
     <string name="notif_mark_read">Mark as read</string>
     <string name="notif_mute_hour">Mute for 1 hour</string>
     <string name="channel_settings_muted_until">Notifications paused until %1$s</string>

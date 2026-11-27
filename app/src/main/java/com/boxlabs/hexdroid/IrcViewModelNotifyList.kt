@@ -156,13 +156,21 @@ internal fun IrcViewModel.onWatchedStatus(netId: String, nick: String, online: B
         else it.copy(watchOnline = it.watchOnline - fold, watchOffline = it.watchOffline + fold)
     }
     val listed = isOnNotifyList(netId, nick)
-    if (!online || !wasOffline) return listed && !known
+    val wasOnline = before?.watchOnline?.contains(fold) == true
+    val changed = if (online) wasOffline else wasOnline
+    if (!changed) return listed && !known
     val st = _state.value
-    if (!st.settings.notificationsEnabled || !st.settings.notifyListAlerts) return false
-    if (!listed) return false
-    if (isBufferMuted(bufKey(netId, nick))) return false
-    val netName = st.networks.firstOrNull { it.id == netId }?.name.orEmpty()
-    runCatching { notifier.notifyWatchedOnline(netId, nick, netName) }
+    if (!st.settings.notifyListAlerts || !listed) return false
+    // The status line sounds in the app; this is the notification while Heydrun isn't open.
+    alert(
+        if (online) AlertEvent.NOTIFY_ONLINE else AlertEvent.NOTIFY_OFFLINE, netId,
+        title = if (online) appContext.getString(R.string.notif_watched_online_title, nick)
+            else appContext.getString(R.string.alert_notify_offline_title, nick),
+        text = appContext.getString(R.string.alert_on_network, networkDisplayName(netId)),
+        key = nick,
+        buffer = nick,
+        inAppSound = false,
+    )
     return false
 }
 

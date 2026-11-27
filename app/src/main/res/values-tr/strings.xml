@@ -538,6 +538,26 @@
     <string name="notif_channel_highlight_sound">IRC bahisleri</string>
     <string name="notif_channel_pm">IRC özel mesajları</string>
     <string name="notif_channel_highlight_word">IRC vurgu sözcükleri</string>
+    <string name="notif_channel_group_alerts">Olaylar</string>
+    <string name="notif_channel_connection_lost">Bağlantı koptu</string>
+    <string name="notif_channel_connection_back">Yeniden bağlandı</string>
+    <string name="notif_channel_login_failed">Giriş başarısız</string>
+    <string name="notif_channel_kicked">Kanaldan atıldınız</string>
+    <string name="notif_channel_invites">Davetler</string>
+    <string name="notif_channel_notify_online">Bildirim listesi: çevrimiçi</string>
+    <string name="notif_channel_notify_offline">Bildirim listesi: çevrimdışı</string>
+    <string name="notif_channel_transfer_failed">Aktarım başarısız</string>
+    <string name="alert_connection_lost_title">%1$s bağlantısı koptu</string>
+    <string name="alert_connection_lost_text">Heydrun yeniden bağlanmayı deneyecek.</string>
+    <string name="alert_connection_back_title">%1$s ağına yeniden bağlanıldı</string>
+    <string name="alert_login_failed_title">%1$s girişi başarısız</string>
+    <string name="alert_kicked_title">%1$s kanalından atıldınız</string>
+    <string name="alert_kicked_by">Atan: %1$s</string>
+    <string name="alert_kicked_by_reason">Atan: %1$s: %2$s</string>
+    <string name="alert_invited_title">%1$s sizi %2$s kanalına davet etti</string>
+    <string name="alert_on_network">%1$s üzerinde</string>
+    <string name="alert_notify_offline_title">%1$s çevrimdışı oldu</string>
+    <string name="alert_transfer_failed_title">Aktarım başarısız: %1$s</string>
     <string name="notif_channel_dcc">DCC talepleri</string>
 
     <!-- DCC notification strings -->
@@ -2414,7 +2434,6 @@
     <string name="nick_notify_remove">Bildirim listesinden kaldır</string>
     <string name="nick_notify_remove_desc">Çevrimiçi olmasını izlemeyi bırak</string>
     <string name="notif_watched_online_title">%1$s çevrimiçi</string>
-    <string name="notif_watched_online_text">Şu anda %1$s üzerinde çevrimiçi</string>
     <string name="notif_mark_read">Okundu olarak işaretle</string>
     <string name="notif_mute_hour">1 saat sessize al</string>
     <string name="channel_settings_muted_until">Bildirimler %1$s saatine kadar duraklatıldı</string>

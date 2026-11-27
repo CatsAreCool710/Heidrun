@@ -538,6 +538,26 @@
     <string name="notif_channel_highlight_sound">Mentions IRC</string>
     <string name="notif_channel_pm">Messages privés IRC</string>
     <string name="notif_channel_highlight_word">Mots de surlignage IRC</string>
+    <string name="notif_channel_group_alerts">Événements</string>
+    <string name="notif_channel_connection_lost">Connexion perdue</string>
+    <string name="notif_channel_connection_back">Reconnecté</string>
+    <string name="notif_channel_login_failed">Échec de connexion au compte</string>
+    <string name="notif_channel_kicked">Expulsé d\'un salon</string>
+    <string name="notif_channel_invites">Invitations</string>
+    <string name="notif_channel_notify_online">Liste de surveillance : en ligne</string>
+    <string name="notif_channel_notify_offline">Liste de surveillance : hors ligne</string>
+    <string name="notif_channel_transfer_failed">Échec du transfert</string>
+    <string name="alert_connection_lost_title">Connexion à %1$s perdue</string>
+    <string name="alert_connection_lost_text">Heydrun va tenter de se reconnecter.</string>
+    <string name="alert_connection_back_title">Reconnecté à %1$s</string>
+    <string name="alert_login_failed_title">Échec de connexion au compte sur %1$s</string>
+    <string name="alert_kicked_title">Expulsé de %1$s</string>
+    <string name="alert_kicked_by">Par %1$s</string>
+    <string name="alert_kicked_by_reason">Par %1$s : %2$s</string>
+    <string name="alert_invited_title">%1$s vous invite sur %2$s</string>
+    <string name="alert_on_network">Sur %1$s</string>
+    <string name="alert_notify_offline_title">%1$s s\'est déconnecté</string>
+    <string name="alert_transfer_failed_title">Échec du transfert : %1$s</string>
     <string name="notif_channel_dcc">Demandes DCC</string>
 
     <!-- DCC notification strings -->
@@ -2414,7 +2434,6 @@
     <string name="nick_notify_remove">Retirer de la liste de suivi</string>
     <string name="nick_notify_remove_desc">Ne plus surveiller sa connexion</string>
     <string name="notif_watched_online_title">%1$s est en ligne</string>
-    <string name="notif_watched_online_text">En ligne maintenant sur %1$s</string>
     <string name="notif_mark_read">Marquer comme lu</string>
     <string name="notif_mute_hour">Couper pendant 1 heure</string>
     <string name="channel_settings_muted_until">Notifications en pause jusqu’à %1$s</string>

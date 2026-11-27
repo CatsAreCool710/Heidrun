@@ -538,6 +538,26 @@
     <string name="notif_channel_highlight_sound">IRC-Highlights</string>
     <string name="notif_channel_pm">Private IRC-Nachrichten</string>
     <string name="notif_channel_highlight_word">IRC-Hervorhebungswörter</string>
+    <string name="notif_channel_group_alerts">Ereignisse</string>
+    <string name="notif_channel_connection_lost">Verbindung verloren</string>
+    <string name="notif_channel_connection_back">Wieder verbunden</string>
+    <string name="notif_channel_login_failed">Anmeldung fehlgeschlagen</string>
+    <string name="notif_channel_kicked">Aus einem Kanal geworfen</string>
+    <string name="notif_channel_invites">Einladungen</string>
+    <string name="notif_channel_notify_online">Benachrichtigungsliste: online</string>
+    <string name="notif_channel_notify_offline">Benachrichtigungsliste: offline</string>
+    <string name="notif_channel_transfer_failed">Übertragung fehlgeschlagen</string>
+    <string name="alert_connection_lost_title">Verbindung zu %1$s verloren</string>
+    <string name="alert_connection_lost_text">Heydrun versucht, sich neu zu verbinden.</string>
+    <string name="alert_connection_back_title">Wieder mit %1$s verbunden</string>
+    <string name="alert_login_failed_title">Anmeldung bei %1$s fehlgeschlagen</string>
+    <string name="alert_kicked_title">Aus %1$s geworfen</string>
+    <string name="alert_kicked_by">Von %1$s</string>
+    <string name="alert_kicked_by_reason">Von %1$s: %2$s</string>
+    <string name="alert_invited_title">%1$s hat dich in %2$s eingeladen</string>
+    <string name="alert_on_network">Auf %1$s</string>
+    <string name="alert_notify_offline_title">%1$s ist offline gegangen</string>
+    <string name="alert_transfer_failed_title">Übertragung fehlgeschlagen: %1$s</string>
     <string name="notif_channel_dcc">DCC-Anfragen</string>
 
     <!-- DCC notification strings -->
@@ -2414,7 +2434,6 @@
     <string name="nick_notify_remove">Von der Benachrichtigungsliste entfernen</string>
     <string name="nick_notify_remove_desc">Nicht mehr melden, wenn die Person online geht</string>
     <string name="notif_watched_online_title">%1$s ist online</string>
-    <string name="notif_watched_online_text">Jetzt online auf %1$s</string>
     <string name="notif_mark_read">Als gelesen markieren</string>
     <string name="notif_mute_hour">1 Stunde stummschalten</string>
     <string name="channel_settings_muted_until">Benachrichtigungen pausiert bis %1$s</string>

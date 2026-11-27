@@ -538,6 +538,26 @@
     <string name="notif_channel_highlight_sound">IRC-vermeldingen</string>
     <string name="notif_channel_pm">IRC-privéberichten</string>
     <string name="notif_channel_highlight_word">IRC-markeerwoorden</string>
+    <string name="notif_channel_group_alerts">Gebeurtenissen</string>
+    <string name="notif_channel_connection_lost">Verbinding verbroken</string>
+    <string name="notif_channel_connection_back">Opnieuw verbonden</string>
+    <string name="notif_channel_login_failed">Inloggen mislukt</string>
+    <string name="notif_channel_kicked">Uit een kanaal gegooid</string>
+    <string name="notif_channel_invites">Uitnodigingen</string>
+    <string name="notif_channel_notify_online">Meldlijst: online</string>
+    <string name="notif_channel_notify_offline">Meldlijst: offline</string>
+    <string name="notif_channel_transfer_failed">Overdracht mislukt</string>
+    <string name="alert_connection_lost_title">Verbinding met %1$s verbroken</string>
+    <string name="alert_connection_lost_text">Heydrun probeert opnieuw te verbinden.</string>
+    <string name="alert_connection_back_title">Opnieuw verbonden met %1$s</string>
+    <string name="alert_login_failed_title">Inloggen op %1$s mislukt</string>
+    <string name="alert_kicked_title">Uit %1$s gegooid</string>
+    <string name="alert_kicked_by">Door %1$s</string>
+    <string name="alert_kicked_by_reason">Door %1$s: %2$s</string>
+    <string name="alert_invited_title">%1$s heeft je uitgenodigd voor %2$s</string>
+    <string name="alert_on_network">Op %1$s</string>
+    <string name="alert_notify_offline_title">%1$s is offline gegaan</string>
+    <string name="alert_transfer_failed_title">Overdracht mislukt: %1$s</string>
     <string name="notif_channel_dcc">DCC-verzoeken</string>
 
     <!-- DCC notification strings -->
@@ -2414,7 +2434,6 @@
     <string name="nick_notify_remove">Van meldlijst verwijderen</string>
     <string name="nick_notify_remove_desc">Niet meer melden als die persoon online komt</string>
     <string name="notif_watched_online_title">%1$s is online</string>
-    <string name="notif_watched_online_text">Nu online op %1$s</string>
     <string name="notif_mark_read">Markeren als gelezen</string>
     <string name="notif_mute_hour">1 uur dempen</string>
     <string name="channel_settings_muted_until">Meldingen gepauzeerd tot %1$s</string>

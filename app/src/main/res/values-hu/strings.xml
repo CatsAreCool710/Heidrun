@@ -538,6 +538,26 @@
     <string name="notif_channel_highlight_sound">IRC Kiemelések</string>
     <string name="notif_channel_pm">IRC Privát Üzenetek</string>
     <string name="notif_channel_highlight_word">IRC kiemelő szavak</string>
+    <string name="notif_channel_group_alerts">Események</string>
+    <string name="notif_channel_connection_lost">Megszakadt a kapcsolat</string>
+    <string name="notif_channel_connection_back">Újra kapcsolódva</string>
+    <string name="notif_channel_login_failed">Sikertelen bejelentkezés</string>
+    <string name="notif_channel_kicked">Kirúgtak egy csatornáról</string>
+    <string name="notif_channel_invites">Meghívások</string>
+    <string name="notif_channel_notify_online">Figyelőlista: online</string>
+    <string name="notif_channel_notify_offline">Figyelőlista: offline</string>
+    <string name="notif_channel_transfer_failed">Sikertelen átvitel</string>
+    <string name="alert_connection_lost_title">Megszakadt a kapcsolat: %1$s</string>
+    <string name="alert_connection_lost_text">A Heydrun megpróbál újracsatlakozni.</string>
+    <string name="alert_connection_back_title">Újra kapcsolódva: %1$s</string>
+    <string name="alert_login_failed_title">Sikertelen bejelentkezés: %1$s</string>
+    <string name="alert_kicked_title">Kirúgtak innen: %1$s</string>
+    <string name="alert_kicked_by">Kirúgta: %1$s</string>
+    <string name="alert_kicked_by_reason">Kirúgta: %1$s: %2$s</string>
+    <string name="alert_invited_title">%1$s meghívott ide: %2$s</string>
+    <string name="alert_on_network">Itt: %1$s</string>
+    <string name="alert_notify_offline_title">%1$s offline lett</string>
+    <string name="alert_transfer_failed_title">Sikertelen átvitel: %1$s</string>
     <string name="notif_channel_dcc">DCC Kérelmek</string>
 
     <!-- DCC notification strings -->
@@ -2414,7 +2434,6 @@
     <string name="nick_notify_remove">Eltávolítás a figyelőlistáról</string>
     <string name="nick_notify_remove_desc">Ne figyelje tovább, mikor lesz online</string>
     <string name="notif_watched_online_title">%1$s online</string>
-    <string name="notif_watched_online_text">Most online itt: %1$s</string>
     <string name="notif_mark_read">Megjelölés olvasottként</string>
     <string name="notif_mute_hour">Némítás 1 órára</string>
     <string name="channel_settings_muted_until">Értesítések szüneteltetve eddig: %1$s</string>

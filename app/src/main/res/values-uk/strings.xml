@@ -538,6 +538,26 @@
     <string name="notif_channel_highlight_sound">Виділення IRC</string>
     <string name="notif_channel_pm">Приватні повідомлення IRC</string>
     <string name="notif_channel_highlight_word">Слова підсвічування IRC</string>
+    <string name="notif_channel_group_alerts">Події</string>
+    <string name="notif_channel_connection_lost">З’єднання втрачено</string>
+    <string name="notif_channel_connection_back">Перепідключено</string>
+    <string name="notif_channel_login_failed">Не вдалося увійти</string>
+    <string name="notif_channel_kicked">Вигнано з каналу</string>
+    <string name="notif_channel_invites">Запрошення</string>
+    <string name="notif_channel_notify_online">Список сповіщень: у мережі</string>
+    <string name="notif_channel_notify_offline">Список сповіщень: не в мережі</string>
+    <string name="notif_channel_transfer_failed">Передавання не вдалося</string>
+    <string name="alert_connection_lost_title">Втрачено з’єднання з %1$s</string>
+    <string name="alert_connection_lost_text">Heydrun спробує перепідключитися.</string>
+    <string name="alert_connection_back_title">Перепідключено до %1$s</string>
+    <string name="alert_login_failed_title">Не вдалося увійти в %1$s</string>
+    <string name="alert_kicked_title">Вигнано з %1$s</string>
+    <string name="alert_kicked_by">Хто: %1$s</string>
+    <string name="alert_kicked_by_reason">Хто: %1$s: %2$s</string>
+    <string name="alert_invited_title">%1$s запрошує вас до %2$s</string>
+    <string name="alert_on_network">У мережі %1$s</string>
+    <string name="alert_notify_offline_title">%1$s вийшов з мережі</string>
+    <string name="alert_transfer_failed_title">Передавання не вдалося: %1$s</string>
     <string name="notif_channel_dcc">Запити DCC</string>
 
     <!-- DCC notification strings -->
@@ -2414,7 +2434,6 @@
     <string name="nick_notify_remove">Видалити зі списку стеження</string>
     <string name="nick_notify_remove_desc">Більше не стежити за появою в мережі</string>
     <string name="notif_watched_online_title">%1$s у мережі</string>
-    <string name="notif_watched_online_text">Зараз у мережі на %1$s</string>
     <string name="notif_mark_read">Позначити як прочитане</string>
     <string name="notif_mute_hour">Без звуку на 1 годину</string>
     <string name="channel_settings_muted_until">Сповіщення призупинено до %1$s</string>

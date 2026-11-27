@@ -4,12 +4,13 @@
 
 The first time you open Heydrun, it asks for your language and a nickname. Your nickname is used on all the built-in networks. It can be up to 16 characters.
 
-Next, the Permissions screen offers two things. Nothing is asked until you choose it:
+Next, the Permissions screen offers these. Nothing is asked until you choose it:
 
 - **Notifications**: choose Allow, and Android asks whether Heydrun may show notifications. Allow it if you want to hear about mentions and private messages while Heydrun is in the background.
 - **Stay connected**: choose Allow, and Android asks whether Heydrun may always run in the background. Allow it, so Android doesn't close Heydrun with the screen off. **Tips for your phone** opens [dontkillmyapp.com](https://dontkillmyapp.com/)'s page for your phone's maker, which covers the extra settings some makers add.
+- **Devices on your network**, on Android 17 and later: choose Allow if you connect to a server or bouncer on your home network, or send files and chats directly to people on the same network. Servers on the internet don't need it.
 
-Choose Continue when you're done. You can change both later in Android's settings.
+Choose Continue when you're done. You can change them later in Android's settings.
 
 A short tour follows. It walks through the main screens. You can run it again at any time from Settings, under Intro tour.
 

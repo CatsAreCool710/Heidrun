@@ -120,6 +120,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.disabled
+import androidx.compose.ui.semantics.hideFromAccessibility
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
@@ -382,10 +383,21 @@ internal fun ChatComposer(
                         val b = state.buffers[key]
                         val unread = b?.unread ?: 0
                         val hi = b?.highlights ?: 0
+                        // Close is one of the tab's actions for a screen reader, rather than a
+                        // stop of its own; touch, keyboard and D-pad still use the button.
+                        val closeTabLabel = stringResource(R.string.chat_cd_close_label, label)
                         Tab(
                             selected = i == barSelIdx,
                             onClick = { onSelectBuffer(key) },
-                            modifier = Modifier.focusHighlight(),
+                            modifier = Modifier
+                                .focusHighlight()
+                                .then(
+                                    if (isServerTab) Modifier else Modifier.semantics {
+                                        customActions = listOf(
+                                            CustomAccessibilityAction(closeTabLabel) { onSend("/closekey $key"); true }
+                                        )
+                                    }
+                                ),
                             text = {
                                 Row(
                                     verticalAlignment = Alignment.CenterVertically,
@@ -423,10 +435,11 @@ internal fun ChatComposer(
                                     if (!isServerTab) {
                                         Icon(
                                             imageVector = Icons.Default.Close,
-                                            contentDescription = stringResource(R.string.chat_cd_close_label, label),
+                                            contentDescription = closeTabLabel,
                                             tint = MaterialTheme.colorScheme.onSurfaceVariant
                                                 .copy(alpha = 0.6f),
                                             modifier = Modifier
+                                                .semantics { hideFromAccessibility() }
                                                 .minimumInteractiveComponentSize()
                                                 .clip(CircleShape)
                                                 .focusHighlight(CircleShape)

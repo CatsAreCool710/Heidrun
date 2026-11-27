@@ -51,9 +51,12 @@ import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.hideFromAccessibility
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
@@ -100,6 +103,9 @@ internal fun BufferRowItem(
         else -> null
     }
 
+    // Close is one of the row's actions for a screen reader, rather than a stop of its own
+    // after every row; touch, keyboard and D-pad still use the button.
+    val closeLabel = stringResource(R.string.chat_cd_close_label, label)
     Column(
         Modifier
             .fillMaxWidth()
@@ -108,6 +114,11 @@ internal fun BufferRowItem(
                 scope.launch { if (!isWide) drawerState.close() }
                 onSelectBuffer(key)
             }
+            .then(
+                if (closable) Modifier.semantics {
+                    customActions = listOf(CustomAccessibilityAction(closeLabel) { onClose(); true })
+                } else Modifier
+            )
             // The open buffer is announced as selected, not only shown bold. Only it is
             // marked: marking every row has TalkBack say "not selected" before each one.
             .then(if (key == selected) Modifier.semantics { this.selected = true } else Modifier)
@@ -172,13 +183,15 @@ internal fun BufferRowItem(
 
             if (closable) {
                 Spacer(Modifier.width(8.dp))
-                val closeLabel = stringResource(R.string.chat_cd_close_label, label)
                 Text(
                     text = "✕",
                     modifier = Modifier
                         .minimumInteractiveComponentSize()
                         .focusHighlight(RoundedCornerShape(50))
-                        .semantics { contentDescription = closeLabel }
+                        .semantics {
+                            contentDescription = closeLabel
+                            hideFromAccessibility()
+                        }
                         .clickable(role = Role.Button) { onClose() }
                         .padding(horizontal = 6.dp, vertical = 2.dp),
                     style = MaterialTheme.typography.bodySmall

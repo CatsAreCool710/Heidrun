@@ -256,7 +256,7 @@
     <string name="notif_play_mention_cd">Tocar o som de notificação de menções</string>
     <string name="notif_play_pm_cd">Tocar o som de notificação de mensagens privadas</string>
     <string name="notif_play_word_cd">Tocar o som de notificação de palavras de destaque</string>
-    <string name="notif_preview_quiet">Seu canal de som é Notificação, então o modo silencioso ou Não perturbe o deixa em silêncio. Escolha Acessibilidade ou Alarme como canal de som, em Tocar sons no app, para ouvi-lo mesmo assim.</string>
+    <string name="notif_preview_quiet">Seu canal de som é Notificação, então o modo silencioso ou Não perturbe o deixa em silêncio. Escolha Acessibilidade ou Alarme como canal de som para ouvi-lo mesmo assim.</string>
     <string name="vibrate_preview_mention">Pré-visualizar menção</string>
     <string name="vibrate_preview_pm">Pré-visualizar mensagem privada</string>
     <string name="vibrate_preview_mention_cd">Pré-visualizar a vibração de uma menção</string>
@@ -268,7 +268,7 @@
     <string name="setting_bg_sound">Sons de notificação quando o Heydrun não está aberto</string>
     <string name="setting_bg_sound_same">Igual ao app</string>
     <string name="setting_bg_sound_android">Como o Android define</string>
-    <string name="setting_bg_sound_desc">Menções, palavras de destaque e mensagens privadas. “Igual ao app” toca o som de cada categoria no canal de som, em Tocar sons no app, então Acessibilidade, Mídia ou Alarme tocam no silencioso, e Acessibilidade e Alarme também em Não perturbe. “Como o Android define” segue o toque do telefone e o Não perturbe, como a maioria dos apps. De qualquer forma, uma categoria sem som em Categorias de notificação fica em silêncio.</string>
+    <string name="setting_bg_sound_desc">Menções, palavras de destaque e mensagens privadas. “Igual ao app” toca o som de cada categoria no canal de som acima, então Acessibilidade, Mídia ou Alarme tocam no silencioso, e Acessibilidade e Alarme também em Não perturbe. “Como o Android define” segue o toque do telefone e o Não perturbe, como a maioria dos apps. De qualquer forma, uma categoria sem som em Categorias de notificação fica em silêncio.</string>
     <string name="setting_app_sounds">Tocar sons no app</string>
     <string name="setting_app_sounds_desc">Sons curtos para o que as notificações não avisam com o Heydrun aberto: mensagens na conversa na tela, suas próprias mensagens e conexões e desconexões.</string>
     <string name="setting_app_haptics">Vibrar no app</string>

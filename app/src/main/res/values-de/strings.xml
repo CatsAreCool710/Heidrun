@@ -256,7 +256,7 @@
     <string name="notif_play_mention_cd">Benachrichtigungston für Erwähnungen abspielen</string>
     <string name="notif_play_pm_cd">Benachrichtigungston für private Nachrichten abspielen</string>
     <string name="notif_play_word_cd">Benachrichtigungston für Hervorhebungswörter abspielen</string>
-    <string name="notif_preview_quiet">Dein Tonkanal ist Benachrichtigung, daher bleibt dies bei Lautlos oder Bitte nicht stören still. Wähle unter „Töne in der App abspielen“ Bedienungshilfen oder Wecker als Tonkanal, um es trotzdem zu hören.</string>
+    <string name="notif_preview_quiet">Dein Tonkanal ist Benachrichtigung, daher bleibt dies bei Lautlos oder Bitte nicht stören still. Wähle Bedienungshilfen oder Wecker als Tonkanal, um es trotzdem zu hören.</string>
     <string name="vibrate_preview_mention">Vorschau Erwähnung</string>
     <string name="vibrate_preview_pm">Vorschau private Nachricht</string>
     <string name="vibrate_preview_mention_cd">Vibration für eine Erwähnung in der Vorschau</string>
@@ -268,7 +268,7 @@
     <string name="setting_bg_sound">Benachrichtigungstöne, wenn Heydrun nicht geöffnet ist</string>
     <string name="setting_bg_sound_same">Wie in der App</string>
     <string name="setting_bg_sound_android">Wie in Android eingestellt</string>
-    <string name="setting_bg_sound_desc">Erwähnungen, Hervorhebungswörter und private Nachrichten. „Wie in der App“ spielt den Ton jeder Kategorie auf dem Tonkanal unter „Töne in der App abspielen“, sodass Bedienungshilfen, Medien oder Wecker auch lautlos klingen, Bedienungshilfen und Wecker auch bei Bitte nicht stören. „Wie in Android eingestellt“ folgt dem Klingelmodus und Bitte nicht stören, wie die meisten Apps. In beiden Fällen bleibt eine Kategorie ohne Ton in Benachrichtigungskategorien still.</string>
+    <string name="setting_bg_sound_desc">Erwähnungen, Hervorhebungswörter und private Nachrichten. „Wie in der App“ spielt den Ton jeder Kategorie auf dem Tonkanal oben, sodass Bedienungshilfen, Medien oder Wecker auch lautlos klingen, Bedienungshilfen und Wecker auch bei Bitte nicht stören. „Wie in Android eingestellt“ folgt dem Klingelmodus und Bitte nicht stören, wie die meisten Apps. In beiden Fällen bleibt eine Kategorie ohne Ton in Benachrichtigungskategorien still.</string>
     <string name="setting_app_sounds">Töne in der App abspielen</string>
     <string name="setting_app_sounds_desc">Kurze Töne für das, worüber Benachrichtigungen schweigen, während Heydrun offen ist: Nachrichten in der angezeigten Unterhaltung, deine eigenen Nachrichten sowie Verbinden und Trennen.</string>
     <string name="setting_app_haptics">In der App vibrieren</string>

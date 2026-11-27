@@ -256,7 +256,7 @@
     <string name="notif_play_mention_cd">Az említés értesítési hangjának lejátszása</string>
     <string name="notif_play_pm_cd">A privát üzenet értesítési hangjának lejátszása</string>
     <string name="notif_play_word_cd">A kiemelő szó értesítési hangjának lejátszása</string>
-    <string name="notif_preview_quiet">A hangcsatornád Értesítés, ezért a néma mód vagy a Ne zavarjanak elnémítja. Válaszd a Kisegítő vagy az Ébresztő hangcsatornát (Hangok lejátszása az alkalmazásban), hogy így is halld.</string>
+    <string name="notif_preview_quiet">A hangcsatornád Értesítés, ezért a néma mód vagy a Ne zavarjanak elnémítja. Válaszd a Kisegítő vagy az Ébresztő hangcsatornát, hogy így is halld.</string>
     <string name="vibrate_preview_mention">Említés előnézete</string>
     <string name="vibrate_preview_pm">Privát üzenet előnézete</string>
     <string name="vibrate_preview_mention_cd">Az említés rezgésének előnézete</string>
@@ -268,7 +268,7 @@
     <string name="setting_bg_sound">Értesítési hangok, amikor a Heydrun nincs megnyitva</string>
     <string name="setting_bg_sound_same">Ugyanúgy, mint az alkalmazásban</string>
     <string name="setting_bg_sound_android">Ahogy az Android beállítja</string>
-    <string name="setting_bg_sound_desc">Említések, kiemelő szavak és privát üzenetek. Az „Ugyanúgy, mint az alkalmazásban” minden kategória hangját a hangcsatornán játssza le (Hangok lejátszása az alkalmazásban), így a Kisegítő, a Média és az Ébresztő néma módban is szól, a Kisegítő és az Ébresztő a Ne zavarjanak alatt is. Az „Ahogy az Android beállítja” a csengőt és a Ne zavarjanakot követi, mint a legtöbb alkalmazás. Az Értesítési kategóriákban hang nélkülire állított kategória mindkét esetben néma marad.</string>
+    <string name="setting_bg_sound_desc">Említések, kiemelő szavak és privát üzenetek. Az „Ugyanúgy, mint az alkalmazásban” minden kategória hangját a fenti hangcsatornán játssza le, így a Kisegítő, a Média és az Ébresztő néma módban is szól, a Kisegítő és az Ébresztő a Ne zavarjanak alatt is. Az „Ahogy az Android beállítja” a csengőt és a Ne zavarjanakot követi, mint a legtöbb alkalmazás. Az Értesítési kategóriákban hang nélkülire állított kategória mindkét esetben néma marad.</string>
     <string name="setting_app_sounds">Hangok lejátszása az alkalmazásban</string>
     <string name="setting_app_sounds_desc">Rövid hangok arra, amiről az értesítések hallgatnak, amíg a Heydrun nyitva van: a megjelenített beszélgetés üzenetei, a saját üzeneteid, valamint a csatlakozás és bontás.</string>
     <string name="setting_app_haptics">Rezgés az alkalmazásban</string>

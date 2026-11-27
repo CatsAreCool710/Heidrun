@@ -256,7 +256,7 @@
     <string name="notif_play_mention_cd">Play the mention notification sound</string>
     <string name="notif_play_pm_cd">Play the private message notification sound</string>
     <string name="notif_play_word_cd">Play the highlight word notification sound</string>
-    <string name="notif_preview_quiet">Your Sound channel is Notification, so silent mode or Do Not Disturb keeps this quiet. Choose Accessibility or Alarm as the Sound channel, under Play sounds in the app, to hear it anyway.</string>
+    <string name="notif_preview_quiet">Your Sound channel is Notification, so silent mode or Do Not Disturb keeps this quiet. Choose Accessibility or Alarm as the Sound channel to hear it anyway.</string>
     <string name="vibrate_preview_mention">Preview mention</string>
     <string name="vibrate_preview_pm">Preview private message</string>
     <string name="vibrate_preview_mention_cd">Preview the vibration for a mention</string>
@@ -268,7 +268,7 @@
     <string name="setting_bg_sound">Notification sounds while Heydrun isn\'t open</string>
     <string name="setting_bg_sound_same">Same as in the app</string>
     <string name="setting_bg_sound_android">As Android has them</string>
-    <string name="setting_bg_sound_desc">Mentions, highlight words and private messages. Same as in the app plays each category\'s sound on the Sound channel, under Play sounds in the app, so Accessibility, Media or Alarm sound through silent mode, and Accessibility and Alarm through Do Not Disturb. As Android has them follows the phone\'s ringer and Do Not Disturb, as most apps do. Either way, a category set to no sound in Notification categories stays quiet.</string>
+    <string name="setting_bg_sound_desc">Mentions, highlight words and private messages. Same as in the app plays each category\'s sound on the Sound channel above, so Accessibility, Media or Alarm sound through silent mode, and Accessibility and Alarm through Do Not Disturb. As Android has them follows the phone\'s ringer and Do Not Disturb, as most apps do. Either way, a category set to no sound in Notification categories stays quiet.</string>
     <string name="setting_app_sounds">Play sounds in the app</string>
     <string name="setting_app_sounds_desc">Short sounds for what notifications stay quiet about while Heydrun is open: messages in the conversation on screen, your own messages, and connecting and disconnecting.</string>
     <string name="setting_app_haptics">Vibrate in the app</string>

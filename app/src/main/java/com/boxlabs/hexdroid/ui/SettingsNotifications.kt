@@ -124,6 +124,43 @@ item(key = "notify_while_open") {
         }
     }
 }
+// How mention, highlight word and private message alerts sound, whether or not the other
+// in-app sounds are on: the volume and channel, then the same while Heydrun isn't open.
+item(key = "app_sound_volume") {
+    val volumeLabel = stringResource(R.string.setting_sound_volume)
+    val volumeValue = "${(s.appSoundVolume * 100).toInt()}%"
+    Column(Modifier.fillMaxWidth()) {
+        Text(volumeLabel, style = MaterialTheme.typography.titleSmall, modifier = Modifier.clearAndSetSemantics {})
+        RemoteSafeSlider(s.appSoundVolume, { v -> onUpdate { copy(appSoundVolume = v) } }, 0f..1f, 0.1f,
+            volumeLabel, volumeValue, steps = 9)
+    }
+}
+item(key = "app_sound_stream") {
+    Column(Modifier.fillMaxWidth()) {
+        ChoicePicker(
+            label = stringResource(R.string.setting_sound_stream),
+            choices = listOf(
+                AppSoundStream.NOTIFICATION to stringResource(R.string.sound_stream_notification),
+                AppSoundStream.MEDIA to stringResource(R.string.sound_stream_media),
+                AppSoundStream.ACCESSIBILITY to stringResource(R.string.sound_stream_accessibility),
+                AppSoundStream.ALARM to stringResource(R.string.sound_stream_alarm),
+            ),
+            current = s.appSoundStream,
+        ) { v -> onUpdate { copy(appSoundStream = v) } }
+        // What the chosen channel means: its volume, and when it stays quiet.
+        Text(
+            stringResource(
+                when (s.appSoundStream) {
+                    AppSoundStream.NOTIFICATION -> R.string.sound_stream_notification_desc
+                    AppSoundStream.MEDIA -> R.string.sound_stream_media_desc
+                    AppSoundStream.ACCESSIBILITY -> R.string.sound_stream_accessibility_desc
+                    AppSoundStream.ALARM -> R.string.sound_stream_alarm_desc
+                }
+            ),
+            style = MaterialTheme.typography.bodySmall,
+        )
+    }
+}
 item(key = "background_sound_route") {
     Column(Modifier.fillMaxWidth()) {
         ChoicePicker(
@@ -217,41 +254,6 @@ if (s.appSoundsEnabled || s.appHapticsEnabled) {
     // names, which are unique.
     for (snd in AppSound.toggles) {
         item(key = "app_sound_" + snd.toggle) { SoundRow(snd, s, onUpdate, onPreviewSound, onPreviewHaptic) }
-    }
-    item(key = "app_sound_volume") {
-        val volumeLabel = stringResource(R.string.setting_sound_volume)
-        val volumeValue = "${(s.appSoundVolume * 100).toInt()}%"
-        Column(Modifier.fillMaxWidth()) {
-            Text(volumeLabel, style = MaterialTheme.typography.titleSmall, modifier = Modifier.clearAndSetSemantics {})
-            RemoteSafeSlider(s.appSoundVolume, { v -> onUpdate { copy(appSoundVolume = v) } }, 0f..1f, 0.1f,
-                volumeLabel, volumeValue, steps = 9)
-        }
-    }
-    item(key = "app_sound_stream") {
-        Column(Modifier.fillMaxWidth()) {
-            ChoicePicker(
-                label = stringResource(R.string.setting_sound_stream),
-                choices = listOf(
-                    AppSoundStream.NOTIFICATION to stringResource(R.string.sound_stream_notification),
-                    AppSoundStream.MEDIA to stringResource(R.string.sound_stream_media),
-                    AppSoundStream.ACCESSIBILITY to stringResource(R.string.sound_stream_accessibility),
-                    AppSoundStream.ALARM to stringResource(R.string.sound_stream_alarm),
-                ),
-                current = s.appSoundStream,
-            ) { v -> onUpdate { copy(appSoundStream = v) } }
-            // What the chosen channel means: its volume, and when it stays quiet.
-            Text(
-                stringResource(
-                    when (s.appSoundStream) {
-                        AppSoundStream.NOTIFICATION -> R.string.sound_stream_notification_desc
-                        AppSoundStream.MEDIA -> R.string.sound_stream_media_desc
-                        AppSoundStream.ACCESSIBILITY -> R.string.sound_stream_accessibility_desc
-                        AppSoundStream.ALARM -> R.string.sound_stream_alarm_desc
-                    }
-                ),
-                style = MaterialTheme.typography.bodySmall,
-            )
-        }
     }
 }
 

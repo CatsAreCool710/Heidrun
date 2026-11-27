@@ -256,7 +256,7 @@
     <string name="notif_play_mention_cd">Jouer le son de notification des mentions</string>
     <string name="notif_play_pm_cd">Jouer le son de notification des messages privés</string>
     <string name="notif_play_word_cd">Jouer le son de notification des mots de surlignage</string>
-    <string name="notif_preview_quiet">Votre canal sonore est Notification, donc le mode silencieux ou Ne pas déranger le rend muet. Choisissez Accessibilité ou Alarme comme canal sonore, sous Jouer des sons dans l\'appli, pour l\'entendre quand même.</string>
+    <string name="notif_preview_quiet">Votre canal sonore est Notification, donc le mode silencieux ou Ne pas déranger le rend muet. Choisissez Accessibilité ou Alarme comme canal sonore pour l\'entendre quand même.</string>
     <string name="vibrate_preview_mention">Aperçu mention</string>
     <string name="vibrate_preview_pm">Aperçu message privé</string>
     <string name="vibrate_preview_mention_cd">Aperçu de la vibration pour une mention</string>
@@ -268,7 +268,7 @@
     <string name="setting_bg_sound">Sons des notifications quand Heydrun n\'est pas ouvert</string>
     <string name="setting_bg_sound_same">Comme dans l\'appli</string>
     <string name="setting_bg_sound_android">Comme Android les règle</string>
-    <string name="setting_bg_sound_desc">Mentions, mots de surlignage et messages privés. « Comme dans l\'appli » joue le son de chaque catégorie sur le canal sonore, sous Jouer des sons dans l\'appli : Accessibilité, Multimédia ou Alarme sonnent en mode silencieux, Accessibilité et Alarme aussi en Ne pas déranger. « Comme Android les règle » suit la sonnerie et Ne pas déranger, comme la plupart des applis. Dans les deux cas, une catégorie réglée sans son dans Catégories de notifications reste muette.</string>
+    <string name="setting_bg_sound_desc">Mentions, mots de surlignage et messages privés. « Comme dans l\'appli » joue le son de chaque catégorie sur le canal sonore ci-dessus : Accessibilité, Multimédia ou Alarme sonnent en mode silencieux, Accessibilité et Alarme aussi en Ne pas déranger. « Comme Android les règle » suit la sonnerie et Ne pas déranger, comme la plupart des applis. Dans les deux cas, une catégorie réglée sans son dans Catégories de notifications reste muette.</string>
     <string name="setting_app_sounds">Jouer des sons dans l\'appli</string>
     <string name="setting_app_sounds_desc">De brefs sons pour ce que les notifications taisent quand Heydrun est ouvert : messages de la conversation affichée, vos propres messages, connexions et déconnexions.</string>
     <string name="setting_app_haptics">Vibrer dans l\'appli</string>

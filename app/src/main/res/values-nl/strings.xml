@@ -905,6 +905,8 @@
     <!-- ChatScreen: channel mode panel -->
     <string name="chat_topic_panel">Onderwerp</string>
     <string name="chat_modes_panel">Kanaalmodi</string>
+    <string name="mode_pending_on">Aan, wacht op de server</string>
+    <string name="mode_pending_off">Uit, wacht op de server</string>
     <string name="chat_mode_no_external">Geen externe berichten</string>
     <string name="chat_mode_no_external_desc">Berichten blokkeren van gebruikers die niet in het kanaal zijn</string>
     <string name="chat_mode_ops_topic">Alleen ops kunnen het onderwerp wijzigen</string>

@@ -905,6 +905,8 @@
     <!-- ChatScreen: channel mode panel -->
     <string name="chat_topic_panel">الموضوع</string>
     <string name="chat_modes_panel">أوضاع القناة</string>
+    <string name="mode_pending_on">مفعّل، بانتظار الخادم</string>
+    <string name="mode_pending_off">معطّل، بانتظار الخادم</string>
     <string name="chat_mode_no_external">لا رسائل خارجية</string>
     <string name="chat_mode_no_external_desc">حظر الرسائل من المستخدمين غير الموجودين في القناة</string>
     <string name="chat_mode_ops_topic">فقط المشرفون يمكنهم تغيير الموضوع</string>

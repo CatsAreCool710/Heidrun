@@ -905,6 +905,8 @@
     <!-- ChatScreen: channel mode panel -->
     <string name="chat_topic_panel">Sujet</string>
     <string name="chat_modes_panel">Modes du salon</string>
+    <string name="mode_pending_on">Activé, en attente du serveur</string>
+    <string name="mode_pending_off">Désactivé, en attente du serveur</string>
     <string name="chat_mode_no_external">Pas de messages externes</string>
     <string name="chat_mode_no_external_desc">Bloquer les messages des utilisateurs non présents dans le salon</string>
     <string name="chat_mode_ops_topic">Seuls les ops peuvent changer le sujet</string>

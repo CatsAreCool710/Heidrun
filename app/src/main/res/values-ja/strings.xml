@@ -905,6 +905,8 @@
     <!-- ChatScreen: channel mode panel -->
     <string name="chat_topic_panel">トピック</string>
     <string name="chat_modes_panel">チャンネルモード</string>
+    <string name="mode_pending_on">オン、サーバーの応答待ち</string>
+    <string name="mode_pending_off">オフ、サーバーの応答待ち</string>
     <string name="chat_mode_no_external">外部メッセージなし</string>
     <string name="chat_mode_no_external_desc">チャンネルにいないユーザーからのメッセージをブロック</string>
     <string name="chat_mode_ops_topic">オペレーターのみトピック変更可</string>

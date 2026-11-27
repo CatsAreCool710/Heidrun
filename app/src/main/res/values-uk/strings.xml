@@ -905,6 +905,8 @@
     <!-- ChatScreen: channel mode panel -->
     <string name="chat_topic_panel">Тема</string>
     <string name="chat_modes_panel">Режими каналу</string>
+    <string name="mode_pending_on">Увімк., очікування сервера</string>
+    <string name="mode_pending_off">Вимк., очікування сервера</string>
     <string name="chat_mode_no_external">Без зовнішніх повідомлень</string>
     <string name="chat_mode_no_external_desc">Блокувати повідомлення від користувачів, яких немає в каналі</string>
     <string name="chat_mode_ops_topic">Тема лише для операторів</string>

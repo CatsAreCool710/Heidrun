@@ -68,6 +68,7 @@ import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -194,10 +195,22 @@ internal fun ChannelToolsSheet(
                 if (canMode) {
                     Text(stringResource(R.string.chat_modes_panel), fontWeight = FontWeight.Bold, modifier = Modifier.semantics { heading() })
 
-                    // Optimistic local copy of the active simple modes.
-                    var activeModes by remember(currentModeString) {
-                        mutableStateOf(currentModeString?.removePrefix("+") ?: "")
+                    // Optimistic local copy of the active simple modes. A switch moves at once and
+                    // says it's waiting for the server; the server's answer resets both, and with
+                    // no answer in 5 seconds (a refused change) the switches go back to what the
+                    // server last said.
+                    val serverModes = currentModeString?.removePrefix("+") ?: ""
+                    var activeModes by remember(currentModeString) { mutableStateOf(serverModes) }
+                    var pendingModes by remember(currentModeString) { mutableStateOf(emptySet<Char>()) }
+                    LaunchedEffect(pendingModes) {
+                        if (pendingModes.isNotEmpty()) {
+                            kotlinx.coroutines.delay(5_000)
+                            activeModes = serverModes
+                            pendingModes = emptySet()
+                        }
                     }
+                    val pendingOn = stringResource(R.string.mode_pending_on)
+                    val pendingOff = stringResource(R.string.mode_pending_off)
 
                     @Composable
                     fun ModeToggle(flag: Char, label: String, description: String) {
@@ -210,6 +223,7 @@ internal fun ChannelToolsSheet(
                             } else {
                                 activeModes.filter { it != flag }
                             }
+                            pendingModes = pendingModes + flag
                             onSend("/mode $selBufName ${if (enable) "+" else "-"}$flag")
                         }
                         Row(
@@ -217,6 +231,11 @@ internal fun ChannelToolsSheet(
                                 .fillMaxWidth()
                                 .focusHighlight(RoundedCornerShape(8.dp))
                                 .toggleable(value = active, role = Role.Switch, onValueChange = { toggle() })
+                                .then(
+                                    if (flag in pendingModes) Modifier.semantics {
+                                        stateDescription = if (active) pendingOn else pendingOff
+                                    } else Modifier
+                                )
                                 .padding(vertical = 6.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(12.dp)

@@ -905,6 +905,8 @@
     <!-- ChatScreen: channel mode panel -->
     <string name="chat_topic_panel">주제</string>
     <string name="chat_modes_panel">채널 모드</string>
+    <string name="mode_pending_on">켜짐, 서버 응답 대기 중</string>
+    <string name="mode_pending_off">꺼짐, 서버 응답 대기 중</string>
     <string name="chat_mode_no_external">외부 메시지 없음</string>
     <string name="chat_mode_no_external_desc">채널에 없는 사용자의 메시지 차단</string>
     <string name="chat_mode_ops_topic">운영자만 주제 변경 가능</string>

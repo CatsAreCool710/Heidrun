@@ -905,6 +905,8 @@
     <!-- ChatScreen: channel mode panel -->
     <string name="chat_topic_panel">Topik</string>
     <string name="chat_modes_panel">Csatornamódok</string>
+    <string name="mode_pending_on">Be, várakozás a szerverre</string>
+    <string name="mode_pending_off">Ki, várakozás a szerverre</string>
     <string name="chat_mode_no_external">Nincs külső üzenet</string>
     <string name="chat_mode_no_external_desc">Csatornán kívüli felhasználók üzeneteinek blokkolása</string>
     <string name="chat_mode_ops_topic">Topik csak Op-oknak</string>

@@ -905,6 +905,8 @@
     <!-- ChatScreen: channel mode panel -->
     <string name="chat_topic_panel">Topic</string>
     <string name="chat_modes_panel">Modi del canale</string>
+    <string name="mode_pending_on">Attivo, in attesa del server</string>
+    <string name="mode_pending_off">Disattivo, in attesa del server</string>
     <string name="chat_mode_no_external">Nessun messaggio esterno</string>
     <string name="chat_mode_no_external_desc">Blocca i messaggi dagli utenti non nel canale</string>
     <string name="chat_mode_ops_topic">Solo gli op possono cambiare il topic</string>

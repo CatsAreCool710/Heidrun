@@ -905,6 +905,8 @@
     <!-- ChatScreen: channel mode panel -->
     <string name="chat_topic_panel">主题</string>
     <string name="chat_modes_panel">频道模式</string>
+    <string name="mode_pending_on">开启，等待服务器</string>
+    <string name="mode_pending_off">关闭，等待服务器</string>
     <string name="chat_mode_no_external">禁止外部消息</string>
     <string name="chat_mode_no_external_desc">屏蔽不在频道中的用户的消息</string>
     <string name="chat_mode_ops_topic">仅运营者可更改主题</string>

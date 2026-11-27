@@ -892,6 +892,8 @@
     <!-- ChatScreen: channel mode panel -->
     <string name="chat_topic_panel">Topic</string>
     <string name="chat_modes_panel">Channel modes</string>
+    <string name="mode_pending_on">On, waiting for the server</string>
+    <string name="mode_pending_off">Off, waiting for the server</string>
     <string name="chat_mode_no_external">No external messages</string>
     <string name="chat_mode_no_external_desc">Block messages from users not in the channel</string>
     <string name="chat_mode_ops_topic">Ops-only topic</string>

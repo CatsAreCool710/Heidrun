@@ -82,28 +82,28 @@ internal fun ChannelToolsSheet(
     canKick: Boolean,
     canMode: Boolean,
     canTopic: Boolean,
-    chanListTabState: androidx.compose.runtime.MutableState<Int>,
+    chanListTab: Int,
+    onChanListTabChange: (Int) -> Unit,
     currentModeString: String?,
     isChannel: Boolean,
     onRefreshChannelModes: () -> Unit,
     onSend: (String) -> Unit,
-    opsBanTypeState: androidx.compose.runtime.MutableState<String>,
-    opsNickState: androidx.compose.runtime.MutableState<String>,
-    opsReasonState: androidx.compose.runtime.MutableState<String>,
-    opsTopicState: androidx.compose.runtime.MutableState<String>,
+    opsBanType: String,
+    onOpsBanTypeChange: (String) -> Unit,
+    opsNick: String,
+    onOpsNickChange: (String) -> Unit,
+    opsReason: String,
+    onOpsReasonChange: (String) -> Unit,
+    opsTopic: String,
+    onOpsTopicChange: (String) -> Unit,
     selBufName: String,
     selNetName: String,
-    showChanListSheetState: androidx.compose.runtime.MutableState<Boolean>,
-    showChanOpsState: androidx.compose.runtime.MutableState<Boolean>,
+    showChanListSheet: Boolean,
+    onShowChanListSheetChange: (Boolean) -> Unit,
+    showChanOps: Boolean,
+    onShowChanOpsChange: (Boolean) -> Unit,
     topic: String?,
 ) {
-    var chanListTab by chanListTabState
-    var opsBanType by opsBanTypeState
-    var opsNick by opsNickState
-    var opsReason by opsReasonState
-    var opsTopic by opsTopicState
-    var showChanListSheet by showChanListSheetState
-    var showChanOps by showChanOpsState
     if (showChanOps && isChannel) {
         // Refresh the channel's modes on open so the toggles reflect the live server state.
         LaunchedEffect(showChanOps, selBufName) {
@@ -115,7 +115,7 @@ internal fun ChannelToolsSheet(
         val sheetTitle = stringResource(R.string.chat_channel_tools)
         ModalBottomSheet(
             modifier = Modifier.semantics { paneTitle = sheetTitle },
-            onDismissRequest = { showChanOps = false },
+            onDismissRequest = { onShowChanOpsChange(false) },
             contentWindowInsets = { WindowInsets(0) },
         ) {
             val scrollState = rememberScrollState()
@@ -174,7 +174,7 @@ internal fun ChannelToolsSheet(
                     Text(stringResource(R.string.chat_topic_panel), fontWeight = FontWeight.Bold, modifier = Modifier.semantics { heading() })
                     OutlinedTextField(
                         value = opsTopic,
-                        onValueChange = { opsTopic = it },
+                        onValueChange = { onOpsTopicChange(it) },
                         modifier = Modifier.fillMaxWidth(),
                         maxLines = 4,
                         label = { Text(stringResource(R.string.chat_new_topic)) }
@@ -183,9 +183,9 @@ internal fun ChannelToolsSheet(
                         Button(onClick = {
                             val t = opsTopic.trim()
                             onSend(if (t.isBlank()) "/topic $selBufName" else "/topic $selBufName $t")
-                            showChanOps = false
+                            onShowChanOpsChange(false)
                         }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) { Text(stringResource(R.string.set)) }
-                        OutlinedButton(onClick = { opsTopic = topic ?: "" }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) { Text(stringResource(R.string.reset)) }
+                        OutlinedButton(onClick = { onOpsTopicChange(topic ?: "") }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) { Text(stringResource(R.string.reset)) }
                     }
                     HorizontalDivider()
                 }
@@ -311,7 +311,7 @@ internal fun ChannelToolsSheet(
                     Text(stringResource(R.string.chat_mode_kick_ban), fontWeight = FontWeight.Bold, modifier = Modifier.semantics { heading() })
                     OutlinedTextField(
                         value = opsNick,
-                        onValueChange = { opsNick = it },
+                        onValueChange = { onOpsNickChange(it) },
                         modifier = Modifier.fillMaxWidth(),
                         singleLine = true,
                         label = { Text(stringResource(R.string.chat_nick)) },
@@ -319,7 +319,7 @@ internal fun ChannelToolsSheet(
                     )
                     OutlinedTextField(
                         value = opsReason,
-                        onValueChange = { opsReason = it },
+                        onValueChange = { onOpsReasonChange(it) },
                         modifier = Modifier.fillMaxWidth(),
                         singleLine = true,
                         label = { Text(stringResource(R.string.chat_reason)) }
@@ -339,7 +339,7 @@ internal fun ChannelToolsSheet(
                             ).forEach { (kw, label) ->
                                 FilterChip(
                                     selected = opsBanType == kw,
-                                    onClick = { opsBanType = kw },
+                                    onClick = { onOpsBanTypeChange(kw) },
                                     label = { Text(stringResource(label)) },
                                     modifier = Modifier.focusHighlight(RoundedCornerShape(8.dp)),
                                 )
@@ -357,7 +357,7 @@ internal fun ChannelToolsSheet(
                                     if (n.isNotBlank()) {
                                         val r = opsReason.trim()
                                         onSend(if (r.isBlank()) "/kick $selBufName $n" else "/kick $selBufName $n $r")
-                                        showChanOps = false
+                                        onShowChanOpsChange(false)
                                     }
                                 }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))
                             ) { Text(stringResource(R.string.chat_kick)) }
@@ -368,7 +368,7 @@ internal fun ChannelToolsSheet(
                                     val n = opsNick.trim()
                                     if (n.isNotBlank()) {
                                         onSend("/ban $selBufName $n $opsBanType")
-                                        showChanOps = false
+                                        onShowChanOpsChange(false)
                                     }
                                 }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))
                             ) { Text(stringResource(R.string.chat_ban)) }
@@ -378,7 +378,7 @@ internal fun ChannelToolsSheet(
                                     if (n.isNotBlank()) {
                                         val r = opsReason.trim()
                                         onSend(if (r.isBlank()) "/kb $selBufName $n $opsBanType" else "/kb $selBufName $n $opsBanType $r")
-                                        showChanOps = false
+                                        onShowChanOpsChange(false)
                                     }
                                 }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))
                             ) { Text(stringResource(R.string.chat_kick_ban_btn)) }
@@ -388,9 +388,9 @@ internal fun ChannelToolsSheet(
                         Spacer(Modifier.height(8.dp))
                         OutlinedButton(
                             onClick = {
-                                showChanOps = false
-                                chanListTab = 0
-                                showChanListSheet = true
+                                onShowChanOpsChange(false)
+                                onChanListTabChange(0)
+                                onShowChanListSheetChange(true)
                             }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))
                         ) { Text(stringResource(R.string.chat_channel_lists)) }
                     }

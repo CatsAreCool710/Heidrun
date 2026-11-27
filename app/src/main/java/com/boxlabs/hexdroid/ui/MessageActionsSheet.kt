@@ -88,21 +88,21 @@ internal fun MessageActionsSheet(
     onSendReaction: (String, String, Boolean) -> Unit,
     onSend: (String) -> Unit,
     announceCopied: () -> Unit,
-    longPressedMessageState: androidx.compose.runtime.MutableState<UiMessage?>,
-    selectedMsgIdsState: androidx.compose.runtime.MutableState<Set<Long>>,
-    reactionDetailsState: androidx.compose.runtime.MutableState<ReactionDetailsTarget?>,
-    pendingReplyState: androidx.compose.runtime.MutableState<UiMessage?>,
-    customReactionForState: androidx.compose.runtime.MutableState<String?>,
-    copyRangeModeState: androidx.compose.runtime.MutableState<Boolean>,
-    confirmRedactState: androidx.compose.runtime.MutableState<Triple<String, String, String>?>,
+    longPressedMessage: UiMessage?,
+    onLongPressedMessageChange: (UiMessage?) -> Unit,
+    selectedMsgIds: Set<Long>,
+    onSelectedMsgIdsChange: (Set<Long>) -> Unit,
+    reactionDetails: ReactionDetailsTarget?,
+    onReactionDetailsChange: (ReactionDetailsTarget?) -> Unit,
+    pendingReply: UiMessage?,
+    onPendingReplyChange: (UiMessage?) -> Unit,
+    customReactionFor: String?,
+    onCustomReactionForChange: (String?) -> Unit,
+    copyRangeMode: Boolean,
+    onCopyRangeModeChange: (Boolean) -> Unit,
+    confirmRedact: Triple<String, String, String>?,
+    onConfirmRedactChange: (Triple<String, String, String>?) -> Unit,
 ) {
-    var longPressedMessage by longPressedMessageState
-    var selectedMsgIds by selectedMsgIdsState
-    var reactionDetails by reactionDetailsState
-    var pendingReply by pendingReplyState
-    var customReactionFor by customReactionForState
-    var copyRangeMode by copyRangeModeState
-    var confirmRedact by confirmRedactState
     if (ctxMsg != null) {
         val plainCtx = buildString {
             if (ctxMsg.from != null) append("<${ctxMsg.from}> ")
@@ -110,7 +110,7 @@ internal fun MessageActionsSheet(
         }
         // Named as a pane, so the screen reader says which sheet opened.
         val sheetTitle = stringResource(R.string.chat_message_actions)
-        ModalBottomSheet(onDismissRequest = { longPressedMessage = null }, modifier = Modifier.semantics { paneTitle = sheetTitle }) {
+        ModalBottomSheet(onDismissRequest = { onLongPressedMessageChange(null) }, modifier = Modifier.semantics { paneTitle = sheetTitle }) {
             Column(
                 Modifier
                     .fillMaxWidth()
@@ -149,7 +149,7 @@ internal fun MessageActionsSheet(
                                     ) {
                                         if (hasReactionSupport) {
                                             onSendReaction(ctxMsg.msgId, emoji, false)
-                                            longPressedMessage = null
+                                            onLongPressedMessageChange(null)
                                         } else {
                                             scope.launch {
                                                 snackbarHostState.showSnackbar(
@@ -175,8 +175,8 @@ internal fun MessageActionsSheet(
                                     indication = ripple(bounded = false, radius = 24.dp),
                                 ) {
                                     if (hasReactionSupport) {
-                                        customReactionFor = ctxMsg.msgId
-                                        longPressedMessage = null
+                                        onCustomReactionForChange(ctxMsg.msgId)
+                                        onLongPressedMessageChange(null)
                                     } else {
                                         scope.launch {
                                             snackbarHostState.showSnackbar(
@@ -204,8 +204,8 @@ internal fun MessageActionsSheet(
                             Icon(Icons.Filled.EmojiEmotions, contentDescription = null)
                         },
                         modifier = Modifier.focusHighlight().clickable {
-                            reactionDetails = ReactionDetailsTarget(ctxMsg.id, null)
-                            longPressedMessage = null
+                            onReactionDetailsChange(ReactionDetailsTarget(ctxMsg.id, null))
+                            onLongPressedMessageChange(null)
                         }
                     )
                 }
@@ -225,7 +225,7 @@ internal fun MessageActionsSheet(
                                     else -> ctxMsg.text
                                 }
                             )
-                            longPressedMessage = null
+                            onLongPressedMessageChange(null)
                         }
                     )
                 }
@@ -237,8 +237,8 @@ internal fun MessageActionsSheet(
                             Icon(Icons.AutoMirrored.Filled.Reply, contentDescription = null)
                         },
                         modifier = Modifier.focusHighlight().clickable {
-                            pendingReply = ctxMsg
-                            longPressedMessage = null
+                            onPendingReplyChange(ctxMsg)
+                            onLongPressedMessageChange(null)
                         }
                     )
                 }
@@ -270,8 +270,8 @@ internal fun MessageActionsSheet(
                         },
                         modifier = if (redactId != null) {
                             Modifier.focusHighlight().clickable {
-                                confirmRedact = Triple(selNetId, selBufName, redactId)
-                                longPressedMessage = null
+                                onConfirmRedactChange(Triple(selNetId, selBufName, redactId))
+                                onLongPressedMessageChange(null)
                             }
                         } else {
                             Modifier.alpha(0.5f).semantics { disabled() }
@@ -291,7 +291,7 @@ internal fun MessageActionsSheet(
                             )
                         }
                         announceCopied()
-                        longPressedMessage = null
+                        onLongPressedMessageChange(null)
                     }
                 )
                 // Copy messages range picker
@@ -303,9 +303,9 @@ internal fun MessageActionsSheet(
                     },
                     modifier = Modifier.focusHighlight().clickable {
                         val m = longPressedMessage
-                        longPressedMessage = null
-                        copyRangeMode = true
-                        selectedMsgIds = if (m != null) setOf(m.id) else emptySet()
+                        onLongPressedMessageChange(null)
+                        onCopyRangeModeChange(true)
+                        onSelectedMsgIdsChange(if (m != null) setOf(m.id) else emptySet())
                     }
                 )
                 // Links contained in the message, listed here too: a quick path from
@@ -321,7 +321,7 @@ internal fun MessageActionsSheet(
                             Icon(Icons.Default.Link, contentDescription = null)
                         },
                         modifier = Modifier.focusHighlight().clickable {
-                            longPressedMessage = null
+                            onLongPressedMessageChange(null)
                             runCatching { uriHandler.openUri(url) }
                         }
                     )

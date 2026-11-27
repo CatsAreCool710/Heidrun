@@ -84,25 +84,25 @@ import kotlinx.coroutines.flow.first
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun ColourPickerSheet(
-    boldActiveState: androidx.compose.runtime.MutableState<Boolean>,
+    boldActive: Boolean,
+    onBoldActiveChange: (Boolean) -> Unit,
     chatTextStyle: androidx.compose.ui.text.TextStyle,
     colourForSelection: TextRange?,
-    inputState: androidx.compose.runtime.MutableState<TextFieldValue>,
-    italicActiveState: androidx.compose.runtime.MutableState<Boolean>,
-    reverseActiveState: androidx.compose.runtime.MutableState<Boolean>,
-    selectedBgColorState: androidx.compose.runtime.MutableState<Int?>,
-    selectedFgColorState: androidx.compose.runtime.MutableState<Int?>,
-    showColorPickerState: androidx.compose.runtime.MutableState<Boolean>,
-    underlineActiveState: androidx.compose.runtime.MutableState<Boolean>,
+    input: TextFieldValue,
+    onInputChange: (TextFieldValue) -> Unit,
+    italicActive: Boolean,
+    onItalicActiveChange: (Boolean) -> Unit,
+    reverseActive: Boolean,
+    onReverseActiveChange: (Boolean) -> Unit,
+    selectedBgColor: Int?,
+    onSelectedBgColorChange: (Int?) -> Unit,
+    selectedFgColor: Int?,
+    onSelectedFgColorChange: (Int?) -> Unit,
+    showColorPicker: Boolean,
+    onShowColorPickerChange: (Boolean) -> Unit,
+    underlineActive: Boolean,
+    onUnderlineActiveChange: (Boolean) -> Unit,
 ) {
-    var boldActive by boldActiveState
-    var input by inputState
-    var italicActive by italicActiveState
-    var reverseActive by reverseActiveState
-    var selectedBgColor by selectedBgColorState
-    var selectedFgColor by selectedFgColorState
-    var showColorPicker by showColorPickerState
-    var underlineActive by underlineActiveState
     if (showColorPicker) {
         // ── IRC text formatting: 99-colour mIRC picker ──
         // Live preview, style chips, FG/BG tab, colour grid and hex label. A swatch sets the text
@@ -116,7 +116,7 @@ internal fun ColourPickerSheet(
         val sheetTitle = stringResource(R.string.chat_text_formatting)
         ModalBottomSheet(
             modifier = Modifier.semantics { paneTitle = sheetTitle },
-            onDismissRequest = { showColorPicker = false },
+            onDismissRequest = { onShowColorPickerChange(false) },
             sheetMaxWidth = 600.dp,
             contentWindowInsets = { WindowInsets(0) },
         ) {
@@ -171,22 +171,22 @@ internal fun ColourPickerSheet(
                 ) {
                     FilterChip(
                         selected = boldActive,
-                        onClick = { boldActive = !boldActive },
+                        onClick = { onBoldActiveChange(!boldActive) },
                         label = { Text(stringResource(R.string.chat_fmt_bold), fontWeight = FontWeight.Bold) }
                     )
                     FilterChip(
                         selected = italicActive,
-                        onClick = { italicActive = !italicActive },
+                        onClick = { onItalicActiveChange(!italicActive) },
                         label = { Text(stringResource(R.string.chat_fmt_italic), fontStyle = FontStyle.Italic) }
                     )
                     FilterChip(
                         selected = underlineActive,
-                        onClick = { underlineActive = !underlineActive },
+                        onClick = { onUnderlineActiveChange(!underlineActive) },
                         label = { Text(stringResource(R.string.chat_fmt_underline), textDecoration = TextDecoration.Underline) }
                     )
                     FilterChip(
                         selected = reverseActive,
-                        onClick = { reverseActive = !reverseActive },
+                        onClick = { onReverseActiveChange(!reverseActive) },
                         label = { Text(stringResource(R.string.chat_fmt_reverse)) }
                     )
                     Spacer(Modifier.weight(1f))
@@ -200,7 +200,7 @@ internal fun ColourPickerSheet(
                             modifier = Modifier
                                 .size(28.dp)
                                 .focusHighlight(CircleShape)
-                                .clickable(role = Role.Button) { selectedFgColor = null }
+                                .clickable(role = Role.Button) { onSelectedFgColorChange(null) }
                         ) {
                             Box(contentAlignment = Alignment.Center) {
                                 Text(stringResource(R.string.chat_fmt_colour), style = MaterialTheme.typography.labelSmall,
@@ -217,7 +217,7 @@ internal fun ColourPickerSheet(
                             modifier = Modifier
                                 .size(28.dp)
                                 .focusHighlight(CircleShape)
-                                .clickable(role = Role.Button) { selectedBgColor = null }
+                                .clickable(role = Role.Button) { onSelectedBgColorChange(null) }
                         ) {}
                     }
                 }
@@ -332,16 +332,16 @@ internal fun ColourPickerSheet(
                             .clickable(role = Role.Button) {
                                 val range = colourForSelection
                                 if (range != null) {
-                                    input = colourFormat(
+                                    onInputChange(colourFormat(
                                         input.copy(selection = range),
                                         fg = if (colorMode == 0) code else null,
                                         bg = if (colorMode == 1) code else null,
-                                    )
-                                    showColorPicker = false
+                                    ))
+                                    onShowColorPickerChange(false)
                                 } else if (colorMode == 0)
-                                    selectedFgColor = if (selectedFgColor == code) null else code
+                                    onSelectedFgColorChange(if (selectedFgColor == code) null else code)
                                 else
-                                    selectedBgColor = if (selectedBgColor == code) null else code
+                                    onSelectedBgColorChange(if (selectedBgColor == code) null else code)
                             },
                         contentAlignment = Alignment.Center
                     ) {
@@ -439,18 +439,18 @@ internal fun ColourPickerSheet(
                 ) {
                     OutlinedButton(
                         onClick = {
-                            selectedFgColor = null
-                            selectedBgColor = null
-                            boldActive = false
-                            italicActive = false
-                            underlineActive = false
-                            reverseActive = false
+                            onSelectedFgColorChange(null)
+                            onSelectedBgColorChange(null)
+                            onBoldActiveChange(false)
+                            onItalicActiveChange(false)
+                            onUnderlineActiveChange(false)
+                            onReverseActiveChange(false)
                         },
                         modifier = Modifier.weight(1f).focusHighlight(RoundedCornerShape(50))
                     ) { Text(stringResource(R.string.chat_clear_all)) }
 
                     Button(
-                        onClick = { showColorPicker = false },
+                        onClick = { onShowColorPickerChange(false) },
                         modifier = Modifier.weight(1f).focusHighlight(RoundedCornerShape(50))
                     ) { Text(stringResource(R.string.done)) }
                 }

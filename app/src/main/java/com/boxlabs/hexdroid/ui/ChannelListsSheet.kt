@@ -78,7 +78,8 @@ import java.util.Locale
 @Composable
 internal fun ChannelListsSheet(
     canBan: Boolean,
-    chanListTabState: androidx.compose.runtime.MutableState<Int>,
+    chanListTab: Int,
+    onChanListTabChange: (Int) -> Unit,
     chatTextStyle: androidx.compose.ui.text.TextStyle,
     isChannel: Boolean,
     onSend: (String) -> Unit,
@@ -87,11 +88,10 @@ internal fun ChannelListsSheet(
     selNetId: String,
     selNetName: String,
     selected: String,
-    showChanListSheetState: androidx.compose.runtime.MutableState<Boolean>,
+    showChanListSheet: Boolean,
+    onShowChanListSheetChange: (Boolean) -> Unit,
     state: UiState,
 ) {
-    var chanListTab by chanListTabState
-    var showChanListSheet by showChanListSheetState
     if (showChanListSheet && isChannel) {
         val banTimeFmt =
             remember { SimpleDateFormat("EEE MMM dd HH:mm:ss yyyy", Locale.getDefault()) }
@@ -108,9 +108,9 @@ internal fun ChannelListsSheet(
         LaunchedEffect(showChanListSheet, listModes) {
             if (!showChanListSheet) return@LaunchedEffect
             // If the currently selected tab isn't supported by this ircd, fall back to bans.
-            if (chanListTab == 1 && !supportsQuiet) chanListTab = 0
-            if (chanListTab == 2 && !supportsExcept) chanListTab = 0
-            if (chanListTab == 3 && !supportsInvex) chanListTab = 0
+            if (chanListTab == 1 && !supportsQuiet) onChanListTabChange(0)
+            if (chanListTab == 2 && !supportsExcept) onChanListTabChange(0)
+            if (chanListTab == 3 && !supportsInvex) onChanListTabChange(0)
         }
 
         fun refreshCurrentList() {
@@ -179,7 +179,7 @@ internal fun ChannelListsSheet(
         val sheetTitle = ui.title
         ModalBottomSheet(
             modifier = Modifier.semantics { paneTitle = sheetTitle },
-            onDismissRequest = { showChanListSheet = false },
+            onDismissRequest = { onShowChanListSheetChange(false) },
             contentWindowInsets = { WindowInsets(0) },
         ) {
             Column(
@@ -217,21 +217,21 @@ internal fun ChannelListsSheet(
                 PrimaryTabRow(selectedTabIndex = chanListTab) {
                     Tab(
                         selected = chanListTab == 0,
-                        onClick = { chanListTab = 0 }
+                        onClick = { onChanListTabChange(0) }
                     ) { Text(stringResource(R.string.chat_bans_title)) }
 
                     Tab(
                         selected = chanListTab == 1,
                         onClick = {
                             if (supportsQuiet) {
-                                chanListTab = 1
+                                onChanListTabChange(1)
                             } else {
                                 Toast.makeText(
                                     context,  // ← use the captured context here
                                     noQuietSupportStr,
                                     Toast.LENGTH_LONG
                                 ).show()
-                                chanListTab = 0
+                                onChanListTabChange(0)
                             }
                         }
                     ) { Text(stringResource(R.string.chat_quiets_title)) }
@@ -240,14 +240,14 @@ internal fun ChannelListsSheet(
                         selected = chanListTab == 2,
                         onClick = {
                             if (supportsExcept) {
-                                chanListTab = 2
+                                onChanListTabChange(2)
                             } else {
                                 Toast.makeText(
                                     context,
                                     noExceptSupportStr,
                                     Toast.LENGTH_LONG
                                 ).show()
-                                chanListTab = 0
+                                onChanListTabChange(0)
                             }
                         }
                     ) { Text(stringResource(R.string.chat_except_title)) }
@@ -256,14 +256,14 @@ internal fun ChannelListsSheet(
                         selected = chanListTab == 3,
                         onClick = {
                             if (supportsInvex) {
-                                chanListTab = 3
+                                onChanListTabChange(3)
                             } else {
                                 Toast.makeText(
                                     context,
                                     noInvexSupportStr,
                                     Toast.LENGTH_LONG
                                 ).show()
-                                chanListTab = 0
+                                onChanListTabChange(0)
                             }
                         }
                     ) { Text(stringResource(R.string.chat_invex_title)) }
@@ -279,7 +279,7 @@ internal fun ChannelListsSheet(
                     OutlinedButton(enabled = canRefresh, onClick = { refreshCurrentList() }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
                         Text(stringResource(R.string.chat_refresh))
                     }
-                    OutlinedButton(onClick = { showChanListSheet = false }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) { Text(stringResource(R.string.close)) }
+                    OutlinedButton(onClick = { onShowChanListSheetChange(false) }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) { Text(stringResource(R.string.close)) }
                 }
 
                 HorizontalDivider()

@@ -92,7 +92,8 @@ internal fun NickActionsSheet(
     canBan: Boolean,
     canKick: Boolean,
     canMode: Boolean,
-    confirmAutoAcceptForState: androidx.compose.runtime.MutableState<String?>,
+    confirmAutoAcceptFor: String?,
+    onConfirmAutoAcceptForChange: (String?) -> Unit,
     isChannel: Boolean,
     mention: (String) -> Unit,
     metadataAvatars: Map<String, String>,
@@ -111,27 +112,26 @@ internal fun NickActionsSheet(
     onUnignoreNick: (String, String) -> Unit,
     onUnignoreNotifications: (String, String) -> Unit,
     onWhois: (String) -> Unit,
-    opsNickState: androidx.compose.runtime.MutableState<String>,
-    opsReasonState: androidx.compose.runtime.MutableState<String>,
+    opsNick: String,
+    onOpsNickChange: (String) -> Unit,
+    opsReason: String,
+    onOpsReasonChange: (String) -> Unit,
     selBufName: String,
     selNetId: String,
     selectedNick: String,
-    showChanOpsState: androidx.compose.runtime.MutableState<Boolean>,
-    showNickActionsState: androidx.compose.runtime.MutableState<Boolean>,
+    showChanOps: Boolean,
+    onShowChanOpsChange: (Boolean) -> Unit,
+    showNickActions: Boolean,
+    onShowNickActionsChange: (Boolean) -> Unit,
     state: UiState,
     viewModel: com.boxlabs.hexdroid.IrcViewModel?,
 ) {
-    var confirmAutoAcceptFor by confirmAutoAcceptForState
-    var opsNick by opsNickState
-    var opsReason by opsReasonState
-    var showChanOps by showChanOpsState
-    var showNickActions by showNickActionsState
     if (showNickActions && selectedNick.isNotBlank()) {
         val dccEnabled = state.settings.dccEnabled
         val dccSecure  = state.settings.dccSecure
         // Named as a pane, so the screen reader says which sheet opened.
         val sheetTitle = selectedNick
-        ModalBottomSheet(onDismissRequest = { showNickActions = false }, modifier = Modifier.semantics { paneTitle = sheetTitle }) {
+        ModalBottomSheet(onDismissRequest = { onShowNickActionsChange(false) }, modifier = Modifier.semantics { paneTitle = sheetTitle }) {
             Column(
                 Modifier
                     .fillMaxWidth()
@@ -296,19 +296,19 @@ internal fun NickActionsSheet(
                     icon = Icons.AutoMirrored.Filled.Chat,
                     label = stringResource(R.string.nick_open_query),
                     subtitle = stringResource(R.string.nick_open_query_desc),
-                    onClick = { onSelectBuffer("$selNetId::$selectedNick"); showNickActions = false }
+                    onClick = { onSelectBuffer("$selNetId::$selectedNick"); onShowNickActionsChange(false) }
                 )
                 ActionRow(
                     icon = Icons.Default.PersonSearch,
                     label = stringResource(R.string.nick_whois),
                     subtitle = stringResource(R.string.nick_whois_desc),
-                    onClick = { onWhois(selectedNick); showNickActions = false }
+                    onClick = { onWhois(selectedNick); onShowNickActionsChange(false) }
                 )
                 ActionRow(
                     icon = Icons.Default.AlternateEmail,
                     label = stringResource(R.string.nick_mention),
                     subtitle = stringResource(R.string.nick_mention_desc, selectedNick),
-                    onClick = { mention(selectedNick); showNickActions = false }
+                    onClick = { mention(selectedNick); onShowNickActionsChange(false) }
                 )
                 if (viewModel != null && !selectedNick.equals(myNick, ignoreCase = true)) {
                     val watchedNick = state.networks.firstOrNull { it.id == selNetId }?.notifyList.orEmpty()
@@ -320,7 +320,7 @@ internal fun NickActionsSheet(
                         onClick = {
                             if (watchedNick) viewModel.removeFromNotifyList(selNetId, selectedNick)
                             else viewModel.addToNotifyList(selNetId, selectedNick)
-                            showNickActions = false
+                            onShowNickActionsChange(false)
                         }
                     )
                 }
@@ -345,7 +345,7 @@ internal fun NickActionsSheet(
                     enabled = dccEnabled && onDccSendFile != null,
                     tint = if (dccEnabled) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
                     onClick = {
-                        showNickActions = false
+                        onShowNickActionsChange(false)
                         onDccSendFile?.invoke(selectedNick)
                     }
                 )
@@ -369,11 +369,11 @@ internal fun NickActionsSheet(
                         if (isAutoAccept) {
                             // Turning trust off never needs a confirmation.
                             onSetDccAutoAccept(selNetId, selectedNick, false)
-                            showNickActions = false
+                            onShowNickActionsChange(false)
                         } else {
                             // Turning it on does: files will land on the device with nobody
                             // watching, so the risk is spelled out before it takes effect.
-                            confirmAutoAcceptFor = selectedNick
+                            onConfirmAutoAcceptForChange(selectedNick)
                         }
                     }
                 )
@@ -389,7 +389,7 @@ internal fun NickActionsSheet(
                     enabled = dccEnabled && onDccChat != null,
                     tint = if (dccEnabled) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
                     onClick = {
-                        showNickActions = false
+                        onShowNickActionsChange(false)
                         onDccChat?.invoke(selectedNick)
                     }
                 )
@@ -410,7 +410,7 @@ internal fun NickActionsSheet(
                     onClick = {
                         if (isIgnored) onUnignoreNick(selNetId, selectedNick)
                         else onIgnoreNick(selNetId, selectedNick)
-                        showNickActions = false
+                        onShowNickActionsChange(false)
                     }
                 )
 
@@ -431,7 +431,7 @@ internal fun NickActionsSheet(
                     onClick = {
                         if (isNotifyIgnored) onUnignoreNotifications(selNetId, selectedNick)
                         else onIgnoreNotifications(selNetId, selectedNick)
-                        showNickActions = false
+                        onShowNickActionsChange(false)
                     }
                 )
 
@@ -459,7 +459,7 @@ internal fun NickActionsSheet(
                             onClick = {
                                 val sign = if (hasOp) "-o" else "+o"
                                 onSend("/mode $selBufName $sign $selectedNick")
-                                showNickActions = false
+                                onShowNickActionsChange(false)
                             }
                         )
                     }
@@ -472,7 +472,7 @@ internal fun NickActionsSheet(
                         onClick = {
                             val sign = if (hasVoice) "-v" else "+v"
                             onSend("/mode $selBufName $sign $selectedNick")
-                            showNickActions = false
+                            onShowNickActionsChange(false)
                         }
                     )
                 }
@@ -492,10 +492,10 @@ internal fun NickActionsSheet(
                         subtitle = stringResource(R.string.nick_kick_ban_desc, selectedNick),
                         tint = MaterialTheme.colorScheme.error,
                         onClick = {
-                            opsNick = selectedNick
-                            opsReason = ""
-                            showNickActions = false
-                            showChanOps = true
+                            onOpsNickChange(selectedNick)
+                            onOpsReasonChange("")
+                            onShowNickActionsChange(false)
+                            onShowChanOpsChange(true)
                         }
                     )
                 }

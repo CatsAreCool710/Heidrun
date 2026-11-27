@@ -653,8 +653,7 @@ fun ChatScreen(
             .collect { onDraftChanged(key, it.text, it.selection.start) }
     }
     /** Non-null when the user has tapped Reply on a message: cleared after send or cancel. */
-    val pendingReplyState = remember(selected) { mutableStateOf<UiMessage?>(null) }
-    var pendingReply by pendingReplyState
+    var pendingReply by remember(selected) { mutableStateOf<UiMessage?>(null) }
     var inputHasFocus by remember { mutableStateOf(false) }
     val inputFocus = remember { FocusRequester() }
 
@@ -674,9 +673,8 @@ fun ChatScreen(
     var historyIndex by remember(selected) { mutableIntStateOf(-1) }
     var inputSnapshot by remember(selected) { mutableStateOf("") }
 
-    val showColorPickerState = rememberSaveable { mutableStateOf(false) }
+    var showColorPicker by rememberSaveable { mutableStateOf(false) }
     // Set when the colour sheet was opened from the selection toolbar: a swatch then colours
-    var showColorPicker by showColorPickerState
     // this range of the input instead of the whole message.
     var colourForSelection by remember { mutableStateOf<TextRange?>(null) }
     LaunchedEffect(showColorPicker) { if (!showColorPicker) colourForSelection = null }
@@ -688,19 +686,13 @@ fun ChatScreen(
         stringResource(R.string.format_colour),
         stringResource(R.string.format_clear),
     )
-    val selectedFgColorState = rememberSaveable { mutableStateOf<Int?>(null) }   // 0-15 or null
-    var selectedFgColor by selectedFgColorState
-    val selectedBgColorState = rememberSaveable { mutableStateOf<Int?>(null) }   // 0-15 or null
-    var selectedBgColor by selectedBgColorState
-    val boldActiveState = rememberSaveable { mutableStateOf(false) }
-    var boldActive by boldActiveState
-    val italicActiveState = rememberSaveable { mutableStateOf(false) }
-    var italicActive by italicActiveState
-    val underlineActiveState = rememberSaveable { mutableStateOf(false) }
-    var underlineActive by underlineActiveState
-    val reverseActiveState = rememberSaveable { mutableStateOf(false) }
+    var selectedFgColor by rememberSaveable { mutableStateOf<Int?>(null) }   // 0-15 or null
+    var selectedBgColor by rememberSaveable { mutableStateOf<Int?>(null) }   // 0-15 or null
+    var boldActive by rememberSaveable { mutableStateOf(false) }
+    var italicActive by rememberSaveable { mutableStateOf(false) }
+    var underlineActive by rememberSaveable { mutableStateOf(false) }
+    var reverseActive by rememberSaveable { mutableStateOf(false) }
     // Formatting items appended to the input's text menu, after Cut/Copy/Paste. They act on the
-    var reverseActive by reverseActiveState
     // selection, or on what's typed next when nothing is selected.
     val formatMenu: TextContextMenuBuilderScope.() -> Unit = {
         separator()
@@ -891,55 +883,40 @@ fun ChatScreen(
 
     var showNickSheet by remember { mutableStateOf(false) }
 
-    val showNickActionsState = remember { mutableStateOf(false) }
-    var showNickActions by showNickActionsState
+    var showNickActions by remember { mutableStateOf(false) }
     /** Nick awaiting confirmation before DCC auto-accept is switched on; null when idle. */
-    val confirmAutoAcceptForState = remember { mutableStateOf<String?>(null) }
-    var confirmAutoAcceptFor by confirmAutoAcceptForState
+    var confirmAutoAcceptFor by remember { mutableStateOf<String?>(null) }
     var selectedNick by remember { mutableStateOf("") }
     /** Message long-pressed: shown in a small context sheet with Copy / Reply options. */
-    val longPressedMessageState = remember { mutableStateOf<UiMessage?>(null) }
-    var longPressedMessage by longPressedMessageState
+    var longPressedMessage by remember { mutableStateOf<UiMessage?>(null) }
     // Network, conversation and msgid of a message waiting on "Delete this message?".
-    val confirmRedactState = remember { mutableStateOf<Triple<String, String, String>?>(null) }
-    var confirmRedact by confirmRedactState
+    var confirmRedact by remember { mutableStateOf<Triple<String, String, String>?>(null) }
     /** msgid awaiting a typed reaction, or null when the prompt is closed. */
-    val customReactionForState = remember { mutableStateOf<String?>(null) }
-    var customReactionFor by customReactionForState
+    var customReactionFor by remember { mutableStateOf<String?>(null) }
     // The message whose reactions are being shown, and the reaction picked (null for all).
-    val reactionDetailsState = remember { mutableStateOf<ReactionDetailsTarget?>(null) }
-    var reactionDetails by reactionDetailsState
+    var reactionDetails by remember { mutableStateOf<ReactionDetailsTarget?>(null) }
 
     /** When true, message rows show checkboxes for multi-message copy selection. */
-    val copyRangeModeState = remember { mutableStateOf(false) }
-    var copyRangeMode by copyRangeModeState
+    var copyRangeMode by remember { mutableStateOf(false) }
     val copiedText = stringResource(R.string.copied)
     val announceCopied = {
         if (android.os.Build.VERSION.SDK_INT < 33) viewModel?.speakNow(copiedText)
     }
     /** IDs of messages checked in copy-range mode. */
-    val selectedMsgIdsState = remember { mutableStateOf(emptySet<Long>()) }
-    var selectedMsgIds by selectedMsgIdsState
+    var selectedMsgIds by remember { mutableStateOf(emptySet<Long>()) }
     // Ids of long messages the user has expanded. Hoisted rather than held inside the row
     // so the choice survives the row being recycled out of the LazyColumn and back.
     var expandedMsgIds by remember { mutableStateOf(emptySet<Long>()) }
 
-    val showChanOpsState = remember { mutableStateOf(false) }
-    var showChanOps by showChanOpsState
+    var showChanOps by remember { mutableStateOf(false) }
     var showIrcOpTools by remember { mutableStateOf(false) }
-    val showChanListSheetState = remember { mutableStateOf(false) }
-    var showChanListSheet by showChanListSheetState
-    val chanListTabState = remember { mutableIntStateOf(0) } // 0=bans,1=quiets,2=excepts,3=invex
-    var chanListTab by chanListTabState
-    val opsNickState = remember { mutableStateOf("") }
-    var opsNick by opsNickState
-    val opsReasonState = remember { mutableStateOf("") }
-    var opsReason by opsReasonState
+    var showChanListSheet by remember { mutableStateOf(false) }
+    var chanListTab by remember { mutableIntStateOf(0) } // 0=bans,1=quiets,2=excepts,3=invex
+    var opsNick by remember { mutableStateOf("") }
+    var opsReason by remember { mutableStateOf("") }
     // Ban mask keyword passed to /ban and /kb: h host (default), n nick, a account, d domain.
-    val opsBanTypeState = remember { mutableStateOf("h") }
-    var opsBanType by opsBanTypeState
-    val opsTopicState = remember(selected, topic) { mutableStateOf(topic ?: "") }
-    var opsTopic by opsTopicState
+    var opsBanType by remember { mutableStateOf("h") }
+    var opsTopic by remember(selected, topic) { mutableStateOf(topic ?: "") }
     var showTopicQuickEdit by remember { mutableStateOf(false) }
     /**
      * Whether the EncryptionDialog is currently open. Owned at this scope so the
@@ -4511,19 +4488,26 @@ fun ChatScreen(
         canKick = canKick,
         canMode = canMode,
         canTopic = canTopic,
-        chanListTabState = chanListTabState,
+        chanListTab = chanListTab,
+        onChanListTabChange = { chanListTab = it },
         currentModeString = currentModeString,
         isChannel = isChannel,
         onRefreshChannelModes = onRefreshChannelModes,
         onSend = onSend,
-        opsBanTypeState = opsBanTypeState,
-        opsNickState = opsNickState,
-        opsReasonState = opsReasonState,
-        opsTopicState = opsTopicState,
+        opsBanType = opsBanType,
+        onOpsBanTypeChange = { opsBanType = it },
+        opsNick = opsNick,
+        onOpsNickChange = { opsNick = it },
+        opsReason = opsReason,
+        onOpsReasonChange = { opsReason = it },
+        opsTopic = opsTopic,
+        onOpsTopicChange = { opsTopic = it },
         selBufName = selBufName,
         selNetName = selNetName,
-        showChanListSheetState = showChanListSheetState,
-        showChanOpsState = showChanOpsState,
+        showChanListSheet = showChanListSheet,
+        onShowChanListSheetChange = { showChanListSheet = it },
+        showChanOps = showChanOps,
+        onShowChanOpsChange = { showChanOps = it },
         topic = topic,
     )
 
@@ -4534,21 +4518,30 @@ fun ChatScreen(
 
     // mIRC colour/style picker sheet
     ColourPickerSheet(
-        boldActiveState = boldActiveState,
+        boldActive = boldActive,
+        onBoldActiveChange = { boldActive = it },
         chatTextStyle = chatTextStyle,
         colourForSelection = colourForSelection,
-        inputState = inputState,
-        italicActiveState = italicActiveState,
-        reverseActiveState = reverseActiveState,
-        selectedBgColorState = selectedBgColorState,
-        selectedFgColorState = selectedFgColorState,
-        showColorPickerState = showColorPickerState,
-        underlineActiveState = underlineActiveState,
+        input = input,
+        onInputChange = { input = it },
+        italicActive = italicActive,
+        onItalicActiveChange = { italicActive = it },
+        reverseActive = reverseActive,
+        onReverseActiveChange = { reverseActive = it },
+        selectedBgColor = selectedBgColor,
+        onSelectedBgColorChange = { selectedBgColor = it },
+        selectedFgColor = selectedFgColor,
+        onSelectedFgColorChange = { selectedFgColor = it },
+        showColorPicker = showColorPicker,
+        onShowColorPickerChange = { showColorPicker = it },
+        underlineActive = underlineActive,
+        onUnderlineActiveChange = { underlineActive = it },
     )
 
     ChannelListsSheet(
         canBan = canBan,
-        chanListTabState = chanListTabState,
+        chanListTab = chanListTab,
+        onChanListTabChange = { chanListTab = it },
         chatTextStyle = chatTextStyle,
         isChannel = isChannel,
         onSend = onSend,
@@ -4557,7 +4550,8 @@ fun ChatScreen(
         selNetId = selNetId,
         selNetName = selNetName,
         selected = selected,
-        showChanListSheetState = showChanListSheetState,
+        showChanListSheet = showChanListSheet,
+        onShowChanListSheetChange = { showChanListSheet = it },
         state = state,
     )
 
@@ -4754,13 +4748,20 @@ fun ChatScreen(
         onSendReaction = onSendReaction,
         onSend = onSend,
         announceCopied = announceCopied,
-        longPressedMessageState = longPressedMessageState,
-        selectedMsgIdsState = selectedMsgIdsState,
-        reactionDetailsState = reactionDetailsState,
-        pendingReplyState = pendingReplyState,
-        customReactionForState = customReactionForState,
-        copyRangeModeState = copyRangeModeState,
-        confirmRedactState = confirmRedactState,
+        longPressedMessage = longPressedMessage,
+        onLongPressedMessageChange = { longPressedMessage = it },
+        selectedMsgIds = selectedMsgIds,
+        onSelectedMsgIdsChange = { selectedMsgIds = it },
+        reactionDetails = reactionDetails,
+        onReactionDetailsChange = { reactionDetails = it },
+        pendingReply = pendingReply,
+        onPendingReplyChange = { pendingReply = it },
+        customReactionFor = customReactionFor,
+        onCustomReactionForChange = { customReactionFor = it },
+        copyRangeMode = copyRangeMode,
+        onCopyRangeModeChange = { copyRangeMode = it },
+        confirmRedact = confirmRedact,
+        onConfirmRedactChange = { confirmRedact = it },
     )
 
     if (showNotifyList && viewModel != null && selNetId.isNotBlank()) {
@@ -4818,7 +4819,8 @@ fun ChatScreen(
         canBan = canBan,
         canKick = canKick,
         canMode = canMode,
-        confirmAutoAcceptForState = confirmAutoAcceptForState,
+        confirmAutoAcceptFor = confirmAutoAcceptFor,
+        onConfirmAutoAcceptForChange = { confirmAutoAcceptFor = it },
         isChannel = isChannel,
         mention = ::mention,
         metadataAvatars = metadataAvatars,
@@ -4837,13 +4839,17 @@ fun ChatScreen(
         onUnignoreNick = onUnignoreNick,
         onUnignoreNotifications = onUnignoreNotifications,
         onWhois = onWhois,
-        opsNickState = opsNickState,
-        opsReasonState = opsReasonState,
+        opsNick = opsNick,
+        onOpsNickChange = { opsNick = it },
+        opsReason = opsReason,
+        onOpsReasonChange = { opsReason = it },
         selBufName = selBufName,
         selNetId = selNetId,
         selectedNick = selectedNick,
-        showChanOpsState = showChanOpsState,
-        showNickActionsState = showNickActionsState,
+        showChanOps = showChanOps,
+        onShowChanOpsChange = { showChanOps = it },
+        showNickActions = showNickActions,
+        onShowNickActionsChange = { showNickActions = it },
         state = state,
         viewModel = viewModel,
     )

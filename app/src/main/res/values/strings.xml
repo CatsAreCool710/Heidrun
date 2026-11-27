@@ -1185,6 +1185,7 @@
     <string name="img_failed_load">Failed to load preview</string>
     <string name="img_loading">Loading preview</string>
     <string name="a11y_loading">Loading</string>
+    <string name="copied">Copied</string>
     <string name="a11y_decrease">Decrease %1$s</string>
     <string name="a11y_increase">Increase %1$s</string>
     <string name="upload_done">Uploaded, link added to the message</string>

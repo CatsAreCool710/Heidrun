@@ -1199,6 +1199,7 @@
     <string name="img_failed_load">Nem sikerült betölteni az előnézetet</string>
     <string name="img_loading">Előnézet betöltése</string>
     <string name="a11y_loading">Betöltés</string>
+    <string name="copied">Másolva</string>
     <string name="a11y_decrease">%1$s csökkentése</string>
     <string name="a11y_increase">%1$s növelése</string>
     <string name="upload_done">Feltöltve, a hivatkozás az üzenetbe került</string>

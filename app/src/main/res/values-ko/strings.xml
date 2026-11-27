@@ -1199,6 +1199,7 @@
     <string name="img_failed_load">미리보기를 불러오지 못했습니다</string>
     <string name="img_loading">미리보기 불러오는 중</string>
     <string name="a11y_loading">불러오는 중</string>
+    <string name="copied">복사됨</string>
     <string name="a11y_decrease">%1$s 낮추기</string>
     <string name="a11y_increase">%1$s 높이기</string>
     <string name="upload_done">업로드됨, 링크를 메시지에 추가함</string>

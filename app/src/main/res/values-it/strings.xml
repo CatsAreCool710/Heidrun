@@ -1199,6 +1199,7 @@
     <string name="img_failed_load">Impossibile caricare l\'anteprima</string>
     <string name="img_loading">Caricamento anteprima</string>
     <string name="a11y_loading">Caricamento</string>
+    <string name="copied">Copiato</string>
     <string name="a11y_decrease">Diminuisci %1$s</string>
     <string name="a11y_increase">Aumenta %1$s</string>
     <string name="upload_done">Caricato, link aggiunto al messaggio</string>

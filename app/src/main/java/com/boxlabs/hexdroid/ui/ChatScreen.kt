@@ -246,6 +246,7 @@ import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.semantics.expand
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.paneTitle
@@ -253,6 +254,7 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextRange
@@ -894,6 +896,10 @@ fun ChatScreen(
 
     /** When true, message rows show checkboxes for multi-message copy selection. */
     var copyRangeMode by remember { mutableStateOf(false) }
+    val copiedText = stringResource(R.string.copied)
+    val announceCopied = {
+        if (android.os.Build.VERSION.SDK_INT < 33) viewModel?.speakNow(copiedText)
+    }
     /** IDs of messages checked in copy-range mode. */
     var selectedMsgIds by remember { mutableStateOf(emptySet<Long>()) }
     // Ids of long messages the user has expanded. Hoisted rather than held inside the row
@@ -2959,6 +2965,7 @@ fun ChatScreen(
                                         android.content.ClipData.newPlainText("", blockText).toClipEntry()
                                     )
                                 }
+                                announceCopied()
                             }
                             androidx.compose.foundation.layout.Column(
                                 modifier = Modifier
@@ -3209,7 +3216,10 @@ fun ChatScreen(
                     modifier = Modifier
                         .align(Alignment.TopStart)
                         .fillMaxWidth()
-                        .zIndex(2f),
+                        .zIndex(2f)
+                        // Drawn over the top of the list but placed after it: read it first, so
+                        // choosing messages starts here rather than after the whole backlog.
+                        .semantics { isTraversalGroup = true; traversalIndex = -1f },
                 ) {
                     Row(
                         modifier = Modifier
@@ -3223,7 +3233,7 @@ fun ChatScreen(
                             text = selectionText,
                             style = MaterialTheme.typography.labelLarge,
                             color = MaterialTheme.colorScheme.onPrimaryContainer,
-                            modifier = Modifier.weight(1f),
+                            modifier = Modifier.weight(1f).announcedWhenSettled(selectionText),
                         )
                         TextButton(
                             onClick = {
@@ -3245,6 +3255,7 @@ fun ChatScreen(
                                             android.content.ClipData.newPlainText("", toCopy).toClipEntry()
                                         )
                                     }
+                                    announceCopied()
                                 }
                                 copyRangeMode = false
                                 selectedMsgIds = emptySet()
@@ -5927,6 +5938,7 @@ fun ChatScreen(
                                 android.content.ClipData.newPlainText("", plainCtx).toClipEntry()
                             )
                         }
+                        announceCopied()
                         longPressedMessage = null
                     }
                 )

@@ -1199,6 +1199,7 @@
     <string name="img_failed_load">Не удалось загрузить превью</string>
     <string name="img_loading">Загрузка превью</string>
     <string name="a11y_loading">Загрузка</string>
+    <string name="copied">Скопировано</string>
     <string name="a11y_decrease">Уменьшить: %1$s</string>
     <string name="a11y_increase">Увеличить: %1$s</string>
     <string name="upload_done">Загружено, ссылка добавлена в сообщение</string>

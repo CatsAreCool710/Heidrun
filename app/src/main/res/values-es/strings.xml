@@ -1199,6 +1199,7 @@
     <string name="img_failed_load">No se pudo cargar la vista previa</string>
     <string name="img_loading">Cargando vista previa</string>
     <string name="a11y_loading">Cargando</string>
+    <string name="copied">Copiado</string>
     <string name="a11y_decrease">Reducir %1$s</string>
     <string name="a11y_increase">Aumentar %1$s</string>
     <string name="upload_done">Subido, enlace añadido al mensaje</string>

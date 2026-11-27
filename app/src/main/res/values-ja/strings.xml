@@ -1199,6 +1199,7 @@
     <string name="img_failed_load">プレビューを読み込めませんでした</string>
     <string name="img_loading">プレビューを読み込み中</string>
     <string name="a11y_loading">読み込み中</string>
+    <string name="copied">コピーしました</string>
     <string name="a11y_decrease">%1$sを下げる</string>
     <string name="a11y_increase">%1$sを上げる</string>
     <string name="upload_done">アップロードしました。リンクをメッセージに追加しました</string>

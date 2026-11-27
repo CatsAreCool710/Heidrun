@@ -168,20 +168,12 @@ internal fun ChatComposer(
     draftFor: (String) -> Draft,
     focusManager: androidx.compose.ui.focus.FocusManager,
     formatMenu: (TextContextMenuBuilderScope) -> Unit,
-    historyIndex: Int,
-    onHistoryIndexChange: (Int) -> Unit,
-    input: androidx.compose.ui.text.input.TextFieldValue,
-    onInputChange: (androidx.compose.ui.text.input.TextFieldValue) -> Unit,
     inputFocus: androidx.compose.ui.focus.FocusRequester,
     inputFormatting: MircInputTransformation,
     onInputHasFocusChange: (Boolean) -> Unit,
     inputHistory: MutableList<String>,
-    inputSnapshot: String,
-    onInputSnapshotChange: (String) -> Unit,
     isChannel: Boolean,
     italicActive: Boolean,
-    lastCtrlAMs: Long,
-    onLastCtrlAMsChange: (Long) -> Unit,
     /** The current conversation and its field, read when an upload finishes (it may have changed). */
     liveInputState: () -> MutableState<TextFieldValue>,
     liveSelected: () -> String,
@@ -193,8 +185,6 @@ internal fun ChatComposer(
     onSelectBuffer: (String) -> Unit,
     onSend: (String) -> Unit,
     onTypingChanged: (String) -> Unit,
-    pendingReply: UiMessage?,
-    onPendingReplyChange: (UiMessage?) -> Unit,
     selBufName: String,
     selNetId: String,
     selected: String,
@@ -212,7 +202,15 @@ internal fun ChatComposer(
     reviewNext: () -> Unit,
     reviewPrevious: () -> Unit,
     sendNow: () -> Unit,
+    inputState: androidx.compose.runtime.MutableState<androidx.compose.ui.text.input.TextFieldValue>,
+    conversationUi: ConversationUiState,
+    ui: ChatScreenState,
 ) {
+    var input by inputState
+    var historyIndex by conversationUi::historyIndex
+    var inputSnapshot by conversationUi::inputSnapshot
+    var pendingReply by conversationUi::pendingReply
+    var lastCtrlAMs by ui::lastCtrlAMs
     val cs = MaterialTheme.colorScheme
     val bottomBarBrush = remember(cs) {
         Brush.verticalGradient(
@@ -314,7 +312,7 @@ internal fun ChatComposer(
         val end = input.selection.start
         val newText = input.text.substring(0, start) + replacement + input.text.substring(end)
         val newCursor = start + replacement.length
-        onInputChange(TextFieldValue(newText, TextRange(newCursor)))
+        input = TextFieldValue(newText, TextRange(newCursor))
         nickCycle = NickCycle(start, hadAt, matches, index, newText, newCursor)
         return true
     }
@@ -456,7 +454,7 @@ internal fun ChatComposer(
                     val t = input.text
                     val atIdx = t.lastIndexOf('@')
                     val newText = if (atIdx >= 0) t.substring(0, atIdx) + completion else completion
-                    onInputChange(TextFieldValue(newText, TextRange(newText.length)))
+                    input = TextFieldValue(newText, TextRange(newText.length))
                 }
             )
         }
@@ -468,7 +466,7 @@ internal fun ChatComposer(
                 parentCmd = parent,
                 query = verbPrefix,
                 onPick = { completion ->
-                    onInputChange(TextFieldValue(completion, TextRange(completion.length)))
+                    input = TextFieldValue(completion, TextRange(completion.length))
                 }
             )
         }
@@ -488,7 +486,7 @@ internal fun ChatComposer(
                 query = cmdQuery,
                 scriptCommands = scriptCmdHints,
                 onPick = { completion ->
-                    onInputChange(TextFieldValue(completion, TextRange(completion.length)))
+                    input = TextFieldValue(completion, TextRange(completion.length))
                 }
             )
         }
@@ -589,7 +587,7 @@ internal fun ChatComposer(
                         .announcedError(stringResource(R.string.chat_replying_to, replyText)),
                 )
                 IconButton(
-                    onClick = { onPendingReplyChange(null) },
+                    onClick = { pendingReply = null },
                     modifier = Modifier.focusHighlight(CircleShape),
                 ) {
                     Icon(
@@ -712,7 +710,7 @@ internal fun ChatComposer(
             BasicTextField(
                 value = input,
                 onValueChange = { new ->
-                    onInputChange(new)
+                    input = new
                     onTypingChanged(new.text)
                 },
 					cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
@@ -761,7 +759,7 @@ internal fun ChatComposer(
                             val t = input.text
                             val cur = input.selection.min
                             fun put(v: String, at: Int) {
-                                onInputChange(TextFieldValue(v, androidx.compose.ui.text.TextRange(at)))
+                                input = TextFieldValue(v, androidx.compose.ui.text.TextRange(at))
                             }
                             fun insert(code: Char) {
                                 val v = t.substring(0, cur) + code + t.substring(input.selection.max)
@@ -772,11 +770,11 @@ internal fun ChatComposer(
                                     // Once to the start, as in irssi; twice quickly to select all.
                                     val now = System.currentTimeMillis()
                                     if (now - lastCtrlAMs < 500) {
-                                        onInputChange(TextFieldValue(t, androidx.compose.ui.text.TextRange(0, t.length)))
-                                        onLastCtrlAMsChange(0L)
+                                        input = TextFieldValue(t, androidx.compose.ui.text.TextRange(0, t.length))
+                                        lastCtrlAMs = 0L
                                     } else {
                                         put(t, 0)
-                                        onLastCtrlAMsChange(now)
+                                        lastCtrlAMs = now
                                     }
                                     return@onPreviewKeyEvent true
                                 }
@@ -822,7 +820,7 @@ internal fun ChatComposer(
                             }
                             Key.Escape -> {
                                 // Cancels a reply first, then leaves the field.
-                                if (pendingReply != null) onPendingReplyChange(null)
+                                if (pendingReply != null) pendingReply = null
                                 else focusManager.clearFocus()
                                 true
                             }
@@ -835,12 +833,12 @@ internal fun ChatComposer(
                                     input.selection.start > input.text.indexOf('\n')) {
                                     return@onPreviewKeyEvent false
                                 }
-                                if (historyIndex == -1) onInputSnapshotChange(input.text)
+                                if (historyIndex == -1) inputSnapshot = input.text
                                 val next = (if (historyIndex == -1) inputHistory.lastIndex
                                             else (historyIndex - 1).coerceAtLeast(0))
-                                onHistoryIndexChange(next)
+                                historyIndex = next
                                 val recalled = inputHistory[next]
-                                onInputChange(TextFieldValue(recalled, androidx.compose.ui.text.TextRange(recalled.length)))
+                                input = TextFieldValue(recalled, androidx.compose.ui.text.TextRange(recalled.length))
                                 true
                             }
                             Key.DirectionDown -> {
@@ -853,13 +851,13 @@ internal fun ChatComposer(
                                 }
                                 val next = historyIndex + 1
                                 if (next > inputHistory.lastIndex) {
-                                    onHistoryIndexChange(-1)
+                                    historyIndex = -1
                                     val snap = inputSnapshot
-                                    onInputChange(TextFieldValue(snap, androidx.compose.ui.text.TextRange(snap.length)))
+                                    input = TextFieldValue(snap, androidx.compose.ui.text.TextRange(snap.length))
                                 } else {
-                                    onHistoryIndexChange(next)
+                                    historyIndex = next
                                     val recalled = inputHistory[next]
-                                    onInputChange(TextFieldValue(recalled, androidx.compose.ui.text.TextRange(recalled.length)))
+                                    input = TextFieldValue(recalled, androidx.compose.ui.text.TextRange(recalled.length))
                                 }
                                 true
                             }

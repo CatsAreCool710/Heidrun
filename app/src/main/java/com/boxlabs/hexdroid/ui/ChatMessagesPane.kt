@@ -158,8 +158,6 @@ internal fun ChatMessagesPane(
     onCustomReactionForChange: (String?) -> Unit,
     onDisplayIdxToMsgIdHoistedChange: (Map<Int, Long>) -> Unit,
     displayNick: (String) -> String,
-    expandedMsgIds: Set<Long>,
-    onExpandedMsgIdsChange: (Set<Long>) -> Unit,
     findOverlay: com.boxlabs.hexdroid.FindOverlay?,
     firstUnreadIndex: Int,
     flickerAlpha: Animatable<Float, AnimationVector1D>,
@@ -202,8 +200,6 @@ internal fun ChatMessagesPane(
     selNetUnproxied: Boolean,
     selected: String,
     selectedBufferHistoryLoading: Boolean,
-    selectedMsgIds: Set<Long>,
-    onSelectedMsgIdsChange: (Set<Long>) -> Unit,
     onShowTopicQuickEditChange: (Boolean) -> Unit,
     state: UiState,
     timeFmt: SimpleDateFormat,
@@ -216,7 +212,10 @@ internal fun ChatMessagesPane(
     onUnreadScrollTargetChange: (Int) -> Unit,
     onUserScrolledUpChange: (Boolean) -> Unit,
     viewModel: com.boxlabs.hexdroid.IrcViewModel?,
+    ui: ChatScreenState,
 ) {
+    var expandedMsgIds by ui::expandedMsgIds
+    var selectedMsgIds by ui::selectedMsgIds
     Box(mod.clipToBounds()) {
     Column(Modifier.fillMaxSize()) {
         if (state.settings.showTopicBar && isChannel && !topic.isNullOrBlank()) {
@@ -621,11 +620,11 @@ internal fun ChatMessagesPane(
                         isSelectedForCopy = m.id in selectedMsgIds,
                         isExpanded = m.id in expandedMsgIds,
                         onToggleExpanded = {
-                            onExpandedMsgIdsChange(if (m.id in expandedMsgIds) {
+                            expandedMsgIds = if (m.id in expandedMsgIds) {
                                 expandedMsgIds - m.id
                             } else {
                                 expandedMsgIds + m.id
-                            })
+                            }
                         },
                         copyRangeMode = copyRangeMode,
                         selBufName = selBufName,
@@ -664,8 +663,8 @@ internal fun ChatMessagesPane(
                         nickColor = nickColor,
                         displayNick = displayNick,
                         onToggleSelected = {
-                            onSelectedMsgIdsChange(if (m.id in selectedMsgIds)
-                                selectedMsgIds - m.id else selectedMsgIds + m.id)
+                            selectedMsgIds = if (m.id in selectedMsgIds)
+                                selectedMsgIds - m.id else selectedMsgIds + m.id
                         },
                         onLongPress = { onLongPressedMessageChange(m) },
                         onSwipeReply = { onPendingReplyChange(m) },
@@ -743,7 +742,7 @@ internal fun ChatMessagesPane(
                                 announceCopied()
                             }
                             onCopyRangeModeChange(false)
-                            onSelectedMsgIdsChange(emptySet())
+                            selectedMsgIds = emptySet()
                         },
                         enabled = selectedMsgIds.isNotEmpty(),
                         colors = ButtonDefaults.textButtonColors(
@@ -754,7 +753,7 @@ internal fun ChatMessagesPane(
                     TextButton(
                         onClick = {
                             onCopyRangeModeChange(false)
-                            onSelectedMsgIdsChange(emptySet())
+                            selectedMsgIds = emptySet()
                         },
                         colors = ButtonDefaults.textButtonColors(
                             contentColor = MaterialTheme.colorScheme.onPrimaryContainer,

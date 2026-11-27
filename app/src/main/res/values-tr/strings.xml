@@ -387,7 +387,6 @@
     <string name="chat_ban_type_account">Hesap</string>
     <string name="chat_ban_type_domain">Alan adı</string>
     <string name="chat_react_custom">Özel tepki</string>
-    <string name="chat_reactions_unsupported">Bu sunucu tepkileri desteklemiyor</string>
     <string name="chat_react_custom_hint">Emoji veya kelime</string>
     <string name="chat_react_send">Tepki ver</string>
     <string name="chat_reactions_title">Tepkiler</string>

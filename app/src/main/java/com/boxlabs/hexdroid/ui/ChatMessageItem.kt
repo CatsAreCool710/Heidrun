@@ -689,7 +689,7 @@ internal fun SingleMessageItem(
             ReactionRow(
                 reactions = m.reactions,
                 myNick = myNick,
-                onToggle = m.msgId?.let { id -> { text: String, mine: Boolean -> onToggleReaction?.invoke(id, text, mine) } },
+                onToggle = m.msgId?.let { id -> onToggleReaction?.let { toggle -> { text: String, mine: Boolean -> toggle(id, text, mine) } } },
                 onAdd = m.msgId?.let { id -> onAddReaction?.let { add -> { add(id) } } },
                 onShowWho = onShowReactions,
             )

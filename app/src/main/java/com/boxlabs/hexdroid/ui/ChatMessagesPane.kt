@@ -639,7 +639,8 @@ internal fun ChatMessagesPane(
                             { parentId: String -> vm.loadMessageContext(selected, parentId) }
                         },
                         myNick = myNick,
-                        onToggleReaction = viewModel?.let { vm ->
+                        // Without server support a chip only shows who reacted.
+                        onToggleReaction = if (!hasReactionSupport) null else viewModel?.let { vm ->
                             { id: String, text: String, mine: Boolean ->
                                 vm.sendReaction(id, text, remove = mine)
                             }

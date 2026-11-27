@@ -387,7 +387,6 @@
     <string name="chat_ban_type_account">Аккаунт</string>
     <string name="chat_ban_type_domain">Домен</string>
     <string name="chat_react_custom">Своя реакция</string>
-    <string name="chat_reactions_unsupported">Этот сервер не поддерживает реакции</string>
     <string name="chat_react_custom_hint">Эмодзи или слово</string>
     <string name="chat_react_send">Отреагировать</string>
     <string name="chat_reactions_title">Реакции</string>

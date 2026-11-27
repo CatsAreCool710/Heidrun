@@ -387,7 +387,6 @@
     <string name="chat_ban_type_account">계정</string>
     <string name="chat_ban_type_domain">도메인</string>
     <string name="chat_react_custom">사용자 지정 반응</string>
-    <string name="chat_reactions_unsupported">이 서버는 반응을 지원하지 않습니다</string>
     <string name="chat_react_custom_hint">이모지 또는 단어</string>
     <string name="chat_react_send">반응하기</string>
     <string name="chat_reactions_title">반응</string>

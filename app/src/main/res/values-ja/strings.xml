@@ -387,7 +387,6 @@
     <string name="chat_ban_type_account">アカウント</string>
     <string name="chat_ban_type_domain">ドメイン</string>
     <string name="chat_react_custom">カスタムリアクション</string>
-    <string name="chat_reactions_unsupported">このサーバーはリアクションに対応していません</string>
     <string name="chat_react_custom_hint">絵文字または単語</string>
     <string name="chat_react_send">リアクション</string>
     <string name="chat_reactions_title">リアクション</string>

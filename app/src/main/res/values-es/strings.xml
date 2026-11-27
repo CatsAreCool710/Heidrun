@@ -387,7 +387,6 @@
     <string name="chat_ban_type_account">Cuenta</string>
     <string name="chat_ban_type_domain">Dominio</string>
     <string name="chat_react_custom">Reacción personalizada</string>
-    <string name="chat_reactions_unsupported">Este servidor no admite reacciones</string>
     <string name="chat_react_custom_hint">Emoji o palabra</string>
     <string name="chat_react_send">Reaccionar</string>
     <string name="chat_reactions_title">Reacciones</string>

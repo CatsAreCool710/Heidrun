@@ -126,9 +126,9 @@ internal fun MessageActionsSheet(
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
                 )
-                // Quick reactions; only for messages with a server msgId (requires message-tags)
-                if (ctxMsg.msgId != null) {
-                    val reactionsUnsupported = stringResource(R.string.chat_reactions_unsupported)
+                // Quick reactions: only where the server takes them, and for messages with a
+                // server msgid to name. Elsewhere they're left out rather than failing on a tap.
+                if (ctxMsg.msgId != null && hasReactionSupport) {
                     HorizontalDivider()
                     Row(
                         modifier = Modifier
@@ -147,17 +147,8 @@ internal fun MessageActionsSheet(
                                         interactionSource = remember { MutableInteractionSource() },
                                         indication = ripple(bounded = false, radius = 24.dp),
                                     ) {
-                                        if (hasReactionSupport) {
-                                            onSendReaction(ctxMsg.msgId, emoji, false)
-                                            onLongPressedMessageChange(null)
-                                        } else {
-                                            scope.launch {
-                                                snackbarHostState.showSnackbar(
-                                                    reactionsUnsupported,
-                                                    duration = androidx.compose.material3.SnackbarDuration.Long,
-                                                )
-                                            }
-                                        }
+                                        onSendReaction(ctxMsg.msgId, emoji, false)
+                                        onLongPressedMessageChange(null)
                                     }
                                     .padding(8.dp),
                             )
@@ -174,17 +165,8 @@ internal fun MessageActionsSheet(
                                     interactionSource = remember { MutableInteractionSource() },
                                     indication = ripple(bounded = false, radius = 24.dp),
                                 ) {
-                                    if (hasReactionSupport) {
-                                        onCustomReactionForChange(ctxMsg.msgId)
-                                        onLongPressedMessageChange(null)
-                                    } else {
-                                        scope.launch {
-                                            snackbarHostState.showSnackbar(
-                                                reactionsUnsupported,
-                                                duration = androidx.compose.material3.SnackbarDuration.Long,
-                                            )
-                                        }
-                                    }
+                                    onCustomReactionForChange(ctxMsg.msgId)
+                                    onLongPressedMessageChange(null)
                                 }
                                 .padding(12.dp),
                         )

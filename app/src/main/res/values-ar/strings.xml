@@ -232,10 +232,14 @@
     <string name="setting_highlight_on_nick">تمييز عند ذكر الاسم</string>
     <string name="setting_extra_highlights">كلمات إضافية (واحدة لكل سطر)</string>
     <string name="setting_compact_mode">الوضع المضغوط</string>
+    <string name="setting_compact_mode_desc">شريط علوي أنحف بأزرار وعنوان أصغر، ليترك مساحة أكبر للرسائل. تبقى منطقة لمس الأزرار بحجمها المعتاد.</string>
+    <string name="appearance_group_theme">اللغة والمظهر</string>
+    <string name="appearance_group_text">النص</string>
+    <string name="appearance_group_layout">التخطيط</string>
     <string name="setting_network_tabs">علامات تبويب الشبكات</string>
-    <string name="setting_network_tabs_desc">إظهار الشبكات كعلامات تبويب بدلاً من شجرة.</string>
-    <string name="setting_network_tabs_bottom">شريط الشبكات فوق حقل الإدخال</string>
-    <string name="setting_network_tabs_bottom_desc">إظهار مبدّل القنوات في أسفل الدردشة.</string>
+    <string name="setting_network_tabs_desc">في قائمة المحادثات، اعرض شبكة واحدة في كل مرة تختارها من علامات تبويب في الأعلى، بدلًا من كل الشبكات في قائمة طويلة واحدة.</string>
+    <string name="setting_network_tabs_bottom">شريط المحادثات فوق مربع الرسالة</string>
+    <string name="setting_network_tabs_bottom_desc">بدّل الشبكات والمحادثات من شريط فوق مكان الكتابة مباشرة، بدلًا من زر القائمة وقائمة المحادثات.</string>
     <string name="setting_portrait_nicklist_overlay">لوحة جانبية للمستخدمين</string>
     <string name="setting_portrait_nicklist_overlay_desc">عرض قائمة المستخدمين كلوحة جانبية قابلة لتغيير الحجم بدلاً من نافذة منبثقة. عند التفعيل، يعمل زر قائمة المستخدمين كإظهار/إخفاء دائم.</string>
     <string name="setting_ignore_list">قائمة التجاهل</string>
@@ -914,7 +918,7 @@
     <!-- SettingsScreen -->
     <string name="setting_intro_tour">جولة تعريفية</string>
     <string name="setting_intro_tour_desc">جولة سريعة في الشاشات الرئيسية والاختصارات.</string>
-    <string name="setting_ui_font">خط الواجهة</string>
+    <string name="setting_ui_font">خط التطبيق</string>
     <string name="setting_chat_font">خط المحادثة</string>
     <string name="setting_font_size_label">حجم الخط</string>
     <string name="settings_search_none">لا توجد إعدادات مطابقة</string>
@@ -929,7 +933,7 @@
     <string name="setting_nicklist_font_label">حجم نص قائمة المستخدمين</string>
     <string name="setting_size_smaller">أصغر</string>
     <string name="setting_size_larger">أكبر</string>
-    <string name="setting_nicklist_font_desc">يضبط قائمة المستخدمين إضافةً إلى عرضها. توسيع اللوحة يظل يكبّر النص.</string>
+    <string name="setting_nicklist_font_desc">يكبّر نص قائمة المستخدمين أو يصغّره. توسيع القائمة يكبّره أيضًا.</string>
     <string name="setting_log_internal">التخزين الداخلي</string>
     <string name="setting_logs_none">لا توجد سجلات محفوظة بعد</string>
     <string name="setting_logs_size">تستخدم السجلات %1$s</string>

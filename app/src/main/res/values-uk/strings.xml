@@ -232,10 +232,14 @@
     <string name="setting_highlight_on_nick">Виділяти за власним ніком</string>
     <string name="setting_extra_highlights">Додаткові слова для виділення (по одному в рядку)</string>
     <string name="setting_compact_mode">Компактний режим</string>
+    <string name="setting_compact_mode_desc">Вужча верхня панель із меншими кнопками та заголовком, щоб лишилося більше місця для повідомлень. Кнопки й далі реагують на звичайній площі.</string>
+    <string name="appearance_group_theme">Мова й тема</string>
+    <string name="appearance_group_text">Текст</string>
+    <string name="appearance_group_layout">Компонування</string>
     <string name="setting_network_tabs">Вкладки мереж</string>
-    <string name="setting_network_tabs_desc">Показувати мережі вкладками замість дерева.</string>
-    <string name="setting_network_tabs_bottom">Панель мереж над полем введення</string>
-    <string name="setting_network_tabs_bottom_desc">Показувати перемикач каналів унизу чату.</string>
+    <string name="setting_network_tabs_desc">У списку розмов показувати по одній мережі, вибраній вкладками вгорі, а не всі мережі одним довгим списком.</string>
+    <string name="setting_network_tabs_bottom">Панель розмов над полем повідомлення</string>
+    <string name="setting_network_tabs_bottom_desc">Перемикати мережі та розмови з панелі просто над полем введення, замість кнопки меню та списку розмов.</string>
     <string name="setting_portrait_nicklist_overlay">Список ніків як бічна панель</string>
     <string name="setting_portrait_nicklist_overlay_desc">Показувати список ніків як бічну панель зі змінним розміром замість спливаючого вікна. Якщо увімкнено, кнопка списку ніків працює як постійне показати або приховати.</string>
     <string name="setting_ignore_list">Список ігнорування</string>
@@ -914,7 +918,7 @@
     <!-- SettingsScreen -->
     <string name="setting_intro_tour">Ознайомчий тур</string>
     <string name="setting_intro_tour_desc">Швидкий огляд основних екранів і скорочень.</string>
-    <string name="setting_ui_font">Шрифт інтерфейсу</string>
+    <string name="setting_ui_font">Шрифт застосунку</string>
     <string name="setting_chat_font">Шрифт чату</string>
     <string name="setting_font_size_label">Розмір шрифту</string>
     <string name="settings_search_none">Немає відповідних налаштувань</string>
@@ -926,10 +930,10 @@
     <string name="setting_line_spacing_tight">Щільний</string>
     <string name="setting_line_spacing_normal">Звичайний</string>
     <string name="setting_line_spacing_relaxed">Просторий</string>
-    <string name="setting_nicklist_font_label">Розмір тексту списку ніків</string>
+    <string name="setting_nicklist_font_label">Розмір тексту списку користувачів</string>
     <string name="setting_size_smaller">Менше</string>
     <string name="setting_size_larger">Більше</string>
-    <string name="setting_nicklist_font_desc">Налаштовує список ніків додатково до його ширини. Розширення панелі й далі збільшує текст.</string>
+    <string name="setting_nicklist_font_desc">Робить текст списку користувачів більшим або меншим. Розширення списку теж його збільшує.</string>
     <string name="setting_log_internal">Внутрішнє сховище</string>
     <string name="setting_logs_none">Збережених журналів ще немає</string>
     <string name="setting_logs_size">Журнали займають %1$s</string>

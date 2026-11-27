@@ -232,10 +232,14 @@
     <string name="setting_highlight_on_nick">Takma adda vurgula</string>
     <string name="setting_extra_highlights">Ek kelimeler (satır başına bir)</string>
     <string name="setting_compact_mode">Kompakt mod</string>
+    <string name="setting_compact_mode_desc">Mesajlara daha çok yer kalsın diye daha küçük düğmeler ve başlıkla daha ince bir üst çubuk. Düğmelerin dokunma alanı her zamanki gibi kalır.</string>
+    <string name="appearance_group_theme">Dil ve tema</string>
+    <string name="appearance_group_text">Metin</string>
+    <string name="appearance_group_layout">Düzen</string>
     <string name="setting_network_tabs">Ağ sekmeleri</string>
-    <string name="setting_network_tabs_desc">Ağları ağaç yerine sekme olarak gösterir.</string>
-    <string name="setting_network_tabs_bottom">Giriş alanının üstünde ağ çubuğu</string>
-    <string name="setting_network_tabs_bottom_desc">Kanal değiştiriciyi sohbetin altında gösterir.</string>
+    <string name="setting_network_tabs_desc">Konuşma listesinde tüm ağları uzun bir listede göstermek yerine, üstteki sekmelerden seçilen bir ağı gösterir.</string>
+    <string name="setting_network_tabs_bottom">Mesaj kutusunun üstünde konuşma çubuğu</string>
+    <string name="setting_network_tabs_bottom_desc">Menü düğmesi ve konuşma listesi yerine, yazdığınız yerin hemen üstündeki çubuktan ağ ve konuşma değiştirin.</string>
     <string name="setting_portrait_nicklist_overlay">Yan panel kullanıcı listesi</string>
     <string name="setting_portrait_nicklist_overlay_desc">Kullanıcı listesini açılır pencere yerine yeniden boyutlandırılabilir yan panel olarak göster. Etkinleştirildiğinde liste düğmesi kalıcı göster/gizle olarak çalışır.</string>
     <string name="setting_ignore_list">Yoksayma listesi</string>
@@ -914,7 +918,7 @@
     <!-- SettingsScreen -->
     <string name="setting_intro_tour">Tanıtım turu</string>
     <string name="setting_intro_tour_desc">Ana ekranlar ve kısayolların hızlı bir tanıtımı.</string>
-    <string name="setting_ui_font">Arayüz yazı tipi</string>
+    <string name="setting_ui_font">Uygulama yazı tipi</string>
     <string name="setting_chat_font">Sohbet yazı tipi</string>
     <string name="setting_font_size_label">Yazı tipi boyutu</string>
     <string name="settings_search_none">Eşleşen ayar yok</string>
@@ -929,7 +933,7 @@
     <string name="setting_nicklist_font_label">Kullanıcı listesi metin boyutu</string>
     <string name="setting_size_smaller">Daha küçük</string>
     <string name="setting_size_larger">Daha büyük</string>
-    <string name="setting_nicklist_font_desc">Kullanıcı listesini genişliğinin yanı sıra ayarlar. Paneli genişletmek metni yine de büyütür.</string>
+    <string name="setting_nicklist_font_desc">Kullanıcı listesinin metnini büyütür ya da küçültür. Listeyi genişletmek de büyütür.</string>
     <string name="setting_log_internal">Dahili depolama</string>
     <string name="setting_logs_none">Henüz kayıtlı günlük yok</string>
     <string name="setting_logs_size">Günlükler %1$s yer kaplıyor</string>

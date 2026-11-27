@@ -232,10 +232,14 @@
     <string name="setting_highlight_on_nick">닉 언급 시 강조</string>
     <string name="setting_extra_highlights">추가 강조 단어 (줄당 하나)</string>
     <string name="setting_compact_mode">컴팩트 모드</string>
+    <string name="setting_compact_mode_desc">위쪽 막대를 얇게 하고 버튼과 제목을 작게 해서 메시지 공간을 넓힙니다. 버튼의 터치 영역은 그대로입니다.</string>
+    <string name="appearance_group_theme">언어 및 테마</string>
+    <string name="appearance_group_text">글자</string>
+    <string name="appearance_group_layout">배치</string>
     <string name="setting_network_tabs">네트워크 탭</string>
-    <string name="setting_network_tabs_desc">네트워크를 트리 대신 탭으로 표시합니다.</string>
-    <string name="setting_network_tabs_bottom">입력창 위에 네트워크 바 표시</string>
-    <string name="setting_network_tabs_bottom_desc">채널 전환기를 대화 아래쪽에 표시합니다.</string>
+    <string name="setting_network_tabs_desc">대화 목록에서 모든 네트워크를 긴 목록 하나에 보여 주는 대신, 위쪽 탭에서 고른 네트워크를 하나씩 보여 줍니다.</string>
+    <string name="setting_network_tabs_bottom">메시지 입력란 위 대화 막대</string>
+    <string name="setting_network_tabs_bottom_desc">메뉴 버튼과 대화 목록 대신, 입력하는 곳 바로 위 막대에서 네트워크와 대화를 바꿉니다.</string>
     <string name="setting_portrait_nicklist_overlay">사이드 패널 닉 목록</string>
     <string name="setting_portrait_nicklist_overlay_desc">닉 목록을 팝업 대신 크기를 조절할 수 있는 사이드 패널로 표시합니다. 켜면 닉 목록 버튼이 표시/숨기기 상태를 계속 유지합니다.</string>
     <string name="setting_ignore_list">무시 목록</string>
@@ -914,7 +918,7 @@
     <!-- SettingsScreen -->
     <string name="setting_intro_tour">소개 투어</string>
     <string name="setting_intro_tour_desc">주요 화면과 단축키에 대한 빠른 안내.</string>
-    <string name="setting_ui_font">UI 글꼴</string>
+    <string name="setting_ui_font">앱 글꼴</string>
     <string name="setting_chat_font">채팅 글꼴</string>
     <string name="setting_font_size_label">글꼴 크기</string>
     <string name="settings_search_none">일치하는 설정이 없습니다</string>
@@ -926,10 +930,10 @@
     <string name="setting_line_spacing_tight">좁게</string>
     <string name="setting_line_spacing_normal">보통</string>
     <string name="setting_line_spacing_relaxed">넓게</string>
-    <string name="setting_nicklist_font_label">닉 목록 글자 크기</string>
+    <string name="setting_nicklist_font_label">사용자 목록 글자 크기</string>
     <string name="setting_size_smaller">작게</string>
     <string name="setting_size_larger">크게</string>
-    <string name="setting_nicklist_font_desc">너비와 별도로 닉 목록을 조정합니다. 패널을 넓히면 글자도 계속 커집니다.</string>
+    <string name="setting_nicklist_font_desc">사용자 목록의 글자를 크게 또는 작게 합니다. 목록을 넓혀도 커집니다.</string>
     <string name="setting_log_internal">내부 저장소</string>
     <string name="setting_logs_none">아직 저장된 로그가 없습니다</string>
     <string name="setting_logs_size">로그 사용량: %1$s</string>

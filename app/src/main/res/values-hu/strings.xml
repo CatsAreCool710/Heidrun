@@ -232,10 +232,14 @@
     <string name="setting_highlight_on_nick">Becenév kiemelése</string>
     <string name="setting_extra_highlights">Extra kiemelő szavak (soronként egy)</string>
     <string name="setting_compact_mode">Kompakt mód</string>
+    <string name="setting_compact_mode_desc">Keskenyebb felső sáv kisebb gombokkal és címmel, hogy több hely jusson az üzeneteknek. A gombok továbbra is a szokásos területen érzékelik az érintést.</string>
+    <string name="appearance_group_theme">Nyelv és téma</string>
+    <string name="appearance_group_text">Szöveg</string>
+    <string name="appearance_group_layout">Elrendezés</string>
     <string name="setting_network_tabs">Hálózati fülek</string>
-    <string name="setting_network_tabs_desc">A hálózatok fa nézet helyett fülekként jelennek meg.</string>
-    <string name="setting_network_tabs_bottom">Hálózatsáv a beviteli mező fölött</string>
-    <string name="setting_network_tabs_bottom_desc">A csatornaváltó a csevegés alján jelenik meg.</string>
+    <string name="setting_network_tabs_desc">A beszélgetéslistában egyszerre egy hálózatot mutat, amelyet a felül lévő lapokon választasz, nem az összes hálózatot egy hosszú listában.</string>
+    <string name="setting_network_tabs_bottom">Beszélgetéssáv az üzenetmező fölött</string>
+    <string name="setting_network_tabs_bottom_desc">Hálózatok és beszélgetések váltása egy sávból közvetlenül a gépelés helye fölött, a menügomb és a beszélgetéslista helyett.</string>
     <string name="setting_portrait_nicklist_overlay">Oldalpanel becenévlista</string>
     <string name="setting_portrait_nicklist_overlay_desc">Becenévlista megjelenítése méretezhető oldalpanelként, felugró ablak helyett. Bekapcsolva, a becenévlista gomb állandó mutat/elrejt kapcsoló.</string>
     <string name="setting_ignore_list">Mellőzés lista</string>
@@ -914,7 +918,7 @@
     <!-- SettingsScreen -->
     <string name="setting_intro_tour">Bevezető</string>
     <string name="setting_intro_tour_desc">Főbb ablakok és vezérlők áttekintése.</string>
-    <string name="setting_ui_font">Felület betűtípus</string>
+    <string name="setting_ui_font">Alkalmazás betűtípusa</string>
     <string name="setting_chat_font">Csevegés betűtípus</string>
     <string name="setting_font_size_label">Betűméret</string>
     <string name="settings_search_none">Nincs egyező beállítás</string>
@@ -926,10 +930,10 @@
     <string name="setting_line_spacing_tight">Szűk</string>
     <string name="setting_line_spacing_normal">Normál</string>
     <string name="setting_line_spacing_relaxed">Laza</string>
-    <string name="setting_nicklist_font_label">Becenévlista szövegmérete</string>
+    <string name="setting_nicklist_font_label">Felhasználólista szövegmérete</string>
     <string name="setting_size_smaller">Kisebb</string>
     <string name="setting_size_larger">Nagyobb</string>
-    <string name="setting_nicklist_font_desc">A becenévlistát a szélességén felül állítja. A panel szélesítése továbbra is nagyítja a szöveget.</string>
+    <string name="setting_nicklist_font_desc">Nagyobbra vagy kisebbre állítja a felhasználólista szövegét. A lista szélesítése továbbra is nagyítja.</string>
     <string name="setting_log_internal">Belső tárhely</string>
     <string name="setting_logs_none">Még nincsenek mentett naplók</string>
     <string name="setting_logs_size">A naplók %1$s helyet foglalnak</string>

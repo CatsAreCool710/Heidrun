@@ -232,10 +232,14 @@
     <string name="setting_highlight_on_nick">Highlight on nick</string>
     <string name="setting_extra_highlights">Extra highlight words (one per line)</string>
     <string name="setting_compact_mode">Compact mode</string>
+    <string name="setting_compact_mode_desc">A slimmer top bar, with smaller buttons and title, to leave more room for messages. Buttons still take touches over the usual area.</string>
+    <string name="appearance_group_theme">Language and theme</string>
+    <string name="appearance_group_text">Text</string>
+    <string name="appearance_group_layout">Layout</string>
     <string name="setting_network_tabs">Network tabs</string>
-    <string name="setting_network_tabs_desc">Show networks as tabs instead of a tree.</string>
-    <string name="setting_network_tabs_bottom">Network bar above input</string>
-    <string name="setting_network_tabs_bottom_desc">Show channel switcher at the bottom of the chat.</string>
+    <string name="setting_network_tabs_desc">In the conversation list, show one network at a time, picked from tabs along the top, instead of every network in one long list.</string>
+    <string name="setting_network_tabs_bottom">Conversation bar above the message box</string>
+    <string name="setting_network_tabs_bottom_desc">Switch networks and conversations from a bar just above where you type, in place of the menu button and the conversation list.</string>
     <string name="setting_portrait_nicklist_overlay">Side pane nicklist</string>
     <string name="setting_portrait_nicklist_overlay_desc">Show the nicklist as a resizable side pane instead of a popup. When enabled, the nicklist toggle acts as a persistent show/hide.</string>
     <string name="setting_ignore_list">Ignore list</string>
@@ -902,7 +906,7 @@
     <!-- SettingsScreen -->
     <string name="setting_intro_tour">Intro tour</string>
     <string name="setting_intro_tour_desc">A quick walkthrough of the main screens and shortcuts.</string>
-    <string name="setting_ui_font">UI font</string>
+    <string name="setting_ui_font">App font</string>
     <string name="setting_chat_font">Chat font</string>
     <string name="setting_font_size_label">Font size</string>
     <string name="settings_search_none">No settings match</string>
@@ -914,10 +918,10 @@
     <string name="setting_line_spacing_tight">Tight</string>
     <string name="setting_line_spacing_normal">Normal</string>
     <string name="setting_line_spacing_relaxed">Relaxed</string>
-    <string name="setting_nicklist_font_label">Nicklist text size</string>
+    <string name="setting_nicklist_font_label">User list text size</string>
     <string name="setting_size_smaller">Smaller</string>
     <string name="setting_size_larger">Larger</string>
-    <string name="setting_nicklist_font_desc">Adjusts the nicklist on top of its width. Widening the pane still enlarges the text.</string>
+    <string name="setting_nicklist_font_desc">Makes the user list\'s text larger or smaller. Widening the list still enlarges it too.</string>
     <string name="setting_log_internal">Internal storage</string>
     <string name="setting_logs_none">No logs saved yet</string>
     <string name="setting_logs_size">Logs use %1$s</string>

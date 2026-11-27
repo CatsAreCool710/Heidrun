@@ -232,10 +232,14 @@
     <string name="setting_highlight_on_nick">ニック言及時にハイライト</string>
     <string name="setting_extra_highlights">追加ハイライトワード (1行1つ)</string>
     <string name="setting_compact_mode">コンパクトモード</string>
+    <string name="setting_compact_mode_desc">上部のバーを細くし、ボタンとタイトルを小さくして、メッセージの場所を広げます。ボタンのタッチ範囲は通常のままです。</string>
+    <string name="appearance_group_theme">言語とテーマ</string>
+    <string name="appearance_group_text">文字</string>
+    <string name="appearance_group_layout">レイアウト</string>
     <string name="setting_network_tabs">ネットワークタブ</string>
-    <string name="setting_network_tabs_desc">ネットワークをツリーではなくタブで表示します。</string>
-    <string name="setting_network_tabs_bottom">入力欄の上にネットワークバーを表示</string>
-    <string name="setting_network_tabs_bottom_desc">チャンネル切り替えをチャットの下部に表示します。</string>
+    <string name="setting_network_tabs_desc">会話リストで、すべてのネットワークを1つの長いリストに並べる代わりに、上部のタブで選んだネットワークを1つずつ表示します。</string>
+    <string name="setting_network_tabs_bottom">メッセージ欄の上に会話バー</string>
+    <string name="setting_network_tabs_bottom_desc">メニューボタンと会話リストの代わりに、入力欄のすぐ上のバーでネットワークと会話を切り替えます。</string>
     <string name="setting_portrait_nicklist_overlay">サイドパネルニックリスト</string>
     <string name="setting_portrait_nicklist_overlay_desc">ニックリストをポップアップではなく、サイズ変更できるサイドパネルとして表示します。有効にすると、ニックリストのボタンで表示/非表示が保持されます。</string>
     <string name="setting_ignore_list">無視リスト</string>
@@ -914,7 +918,7 @@
     <!-- SettingsScreen -->
     <string name="setting_intro_tour">イントロツアー</string>
     <string name="setting_intro_tour_desc">主要画面とショートカットの簡単なガイド。</string>
-    <string name="setting_ui_font">UIフォント</string>
+    <string name="setting_ui_font">アプリのフォント</string>
     <string name="setting_chat_font">チャットフォント</string>
     <string name="setting_font_size_label">フォントサイズ</string>
     <string name="settings_search_none">一致する設定はありません</string>
@@ -926,10 +930,10 @@
     <string name="setting_line_spacing_tight">狭い</string>
     <string name="setting_line_spacing_normal">標準</string>
     <string name="setting_line_spacing_relaxed">広い</string>
-    <string name="setting_nicklist_font_label">ニックリストの文字サイズ</string>
+    <string name="setting_nicklist_font_label">ユーザーリストの文字サイズ</string>
     <string name="setting_size_smaller">小さく</string>
     <string name="setting_size_larger">大きく</string>
-    <string name="setting_nicklist_font_desc">幅の調整に加えてニックリストを調整します。パネルを広げると文字も大きくなります。</string>
+    <string name="setting_nicklist_font_desc">ユーザーリストの文字を大きく、または小さくします。リストを広げても大きくなります。</string>
     <string name="setting_log_internal">内部ストレージ</string>
     <string name="setting_logs_none">保存されたログはまだありません</string>
     <string name="setting_logs_size">ログの使用量: %1$s</string>

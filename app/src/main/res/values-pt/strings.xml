@@ -232,10 +232,14 @@
     <string name="setting_highlight_on_nick">Destacar ao mencionar nick</string>
     <string name="setting_extra_highlights">Palavras extras para destaque (uma por linha)</string>
     <string name="setting_compact_mode">Modo compacto</string>
+    <string name="setting_compact_mode_desc">Uma barra superior mais fina, com botões e título menores, para deixar mais espaço às mensagens. Os botões continuam respondendo na área habitual.</string>
+    <string name="appearance_group_theme">Idioma e tema</string>
+    <string name="appearance_group_text">Texto</string>
+    <string name="appearance_group_layout">Layout</string>
     <string name="setting_network_tabs">Separadores de redes</string>
-    <string name="setting_network_tabs_desc">Mostrar as redes como separadores em vez de uma árvore.</string>
-    <string name="setting_network_tabs_bottom">Barra de redes acima da caixa de texto</string>
-    <string name="setting_network_tabs_bottom_desc">Mostrar o seletor de canais no fundo da conversa.</string>
+    <string name="setting_network_tabs_desc">Na lista de conversas, mostra uma rede por vez, escolhida em abas no topo, em vez de todas as redes numa lista longa.</string>
+    <string name="setting_network_tabs_bottom">Barra de conversas acima da caixa de mensagem</string>
+    <string name="setting_network_tabs_bottom_desc">Troque de rede e conversa numa barra logo acima de onde você digita, em vez do botão de menu e da lista de conversas.</string>
     <string name="setting_portrait_nicklist_overlay">Painel lateral de nicks</string>
     <string name="setting_portrait_nicklist_overlay_desc">Mostra a lista de nicks como um painel lateral redimensionável em vez de um popup. Quando ativado, o botão da lista mostra ou oculta de forma persistente.</string>
     <string name="setting_ignore_list">Lista de ignorados</string>
@@ -914,7 +918,7 @@
     <!-- SettingsScreen -->
     <string name="setting_intro_tour">Tour introdutório</string>
     <string name="setting_intro_tour_desc">Um guia rápido pelas telas principais e atalhos.</string>
-    <string name="setting_ui_font">Fonte da interface</string>
+    <string name="setting_ui_font">Fonte do app</string>
     <string name="setting_chat_font">Fonte do chat</string>
     <string name="setting_font_size_label">Tamanho da fonte</string>
     <string name="settings_search_none">Nenhuma configuração encontrada</string>
@@ -926,10 +930,10 @@
     <string name="setting_line_spacing_tight">Compacto</string>
     <string name="setting_line_spacing_normal">Normal</string>
     <string name="setting_line_spacing_relaxed">Amplo</string>
-    <string name="setting_nicklist_font_label">Tamanho do texto da lista de nicks</string>
+    <string name="setting_nicklist_font_label">Tamanho do texto da lista de usuários</string>
     <string name="setting_size_smaller">Mais pequeno</string>
     <string name="setting_size_larger">Maior</string>
-    <string name="setting_nicklist_font_desc">Ajusta a lista de nicks além da largura dela. Alargar o painel continua aumentando o texto.</string>
+    <string name="setting_nicklist_font_desc">Aumenta ou diminui o texto da lista de usuários. Alargar a lista também o aumenta.</string>
     <string name="setting_log_internal">Armazenamento interno</string>
     <string name="setting_logs_none">Ainda não há registros salvos</string>
     <string name="setting_logs_size">Os registros ocupam %1$s</string>

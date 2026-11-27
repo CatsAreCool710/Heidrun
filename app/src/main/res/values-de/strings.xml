@@ -232,10 +232,14 @@
     <string name="setting_highlight_on_nick">Bei eigenem Nick hervorheben</string>
     <string name="setting_extra_highlights">Zusätzliche Highlight-Wörter (eines pro Zeile)</string>
     <string name="setting_compact_mode">Kompaktmodus</string>
+    <string name="setting_compact_mode_desc">Eine schmalere obere Leiste mit kleineren Tasten und Titel, damit mehr Platz für Nachrichten bleibt. Die Tasten reagieren weiterhin auf der üblichen Fläche.</string>
+    <string name="appearance_group_theme">Sprache und Design</string>
+    <string name="appearance_group_text">Text</string>
+    <string name="appearance_group_layout">Layout</string>
     <string name="setting_network_tabs">Netzwerk-Tabs</string>
-    <string name="setting_network_tabs_desc">Netzwerke als Tabs statt als Baum anzeigen.</string>
-    <string name="setting_network_tabs_bottom">Netzwerkleiste über der Eingabe</string>
-    <string name="setting_network_tabs_bottom_desc">Kanalauswahl am unteren Rand des Chats anzeigen.</string>
+    <string name="setting_network_tabs_desc">In der Unterhaltungsliste jeweils ein Netzwerk zeigen, gewählt über Tabs oben, statt aller Netzwerke in einer langen Liste.</string>
+    <string name="setting_network_tabs_bottom">Unterhaltungsleiste über dem Eingabefeld</string>
+    <string name="setting_network_tabs_bottom_desc">Netzwerke und Unterhaltungen über eine Leiste direkt über dem Eingabefeld wechseln, statt über die Menütaste und die Unterhaltungsliste.</string>
     <string name="setting_portrait_nicklist_overlay">Nickliste als Seitenbereich</string>
     <string name="setting_portrait_nicklist_overlay_desc">Die Nickliste als größenveränderbaren Seitenbereich statt als Popup anzeigen. Wenn aktiviert, wirkt die Nicklisten-Schaltfläche als dauerhaftes Anzeigen/Ausblenden.</string>
     <string name="setting_ignore_list">Ignorierliste</string>
@@ -914,7 +918,7 @@
     <!-- SettingsScreen -->
     <string name="setting_intro_tour">Einführungstour</string>
     <string name="setting_intro_tour_desc">Ein kurzer Rundgang durch die wichtigsten Bildschirme und Kurzbefehle.</string>
-    <string name="setting_ui_font">Schriftart der Oberfläche</string>
+    <string name="setting_ui_font">App-Schrift</string>
     <string name="setting_chat_font">Chat-Schriftart</string>
     <string name="setting_font_size_label">Schriftgröße</string>
     <string name="settings_search_none">Keine passenden Einstellungen</string>
@@ -926,10 +930,10 @@
     <string name="setting_line_spacing_tight">Eng</string>
     <string name="setting_line_spacing_normal">Normal</string>
     <string name="setting_line_spacing_relaxed">Locker</string>
-    <string name="setting_nicklist_font_label">Textgröße der Nickliste</string>
+    <string name="setting_nicklist_font_label">Textgröße der Benutzerliste</string>
     <string name="setting_size_smaller">Kleiner</string>
     <string name="setting_size_larger">Größer</string>
-    <string name="setting_nicklist_font_desc">Passt die Nickliste zusätzlich zu ihrer Breite an. Ein Verbreitern des Bereichs vergrößert den Text weiterhin.</string>
+    <string name="setting_nicklist_font_desc">Macht den Text der Benutzerliste größer oder kleiner. Eine breitere Liste vergrößert ihn weiterhin.</string>
     <string name="setting_log_internal">Interner Speicher</string>
     <string name="setting_logs_none">Noch keine Protokolle gespeichert</string>
     <string name="setting_logs_size">Protokolle belegen %1$s</string>

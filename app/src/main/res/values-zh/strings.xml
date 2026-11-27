@@ -232,10 +232,14 @@
     <string name="setting_highlight_on_nick">被提及时高亮</string>
     <string name="setting_extra_highlights">额外高亮词（每行一个）</string>
     <string name="setting_compact_mode">紧凑模式</string>
+    <string name="setting_compact_mode_desc">更窄的顶栏，按钮和标题更小，为消息留出更多空间。按钮的触控范围保持不变。</string>
+    <string name="appearance_group_theme">语言和主题</string>
+    <string name="appearance_group_text">文字</string>
+    <string name="appearance_group_layout">布局</string>
     <string name="setting_network_tabs">网络标签页</string>
-    <string name="setting_network_tabs_desc">以标签页而非树形结构显示网络。</string>
-    <string name="setting_network_tabs_bottom">输入框上方显示网络栏</string>
-    <string name="setting_network_tabs_bottom_desc">在聊天底部显示频道切换器。</string>
+    <string name="setting_network_tabs_desc">在对话列表中，通过顶部的标签一次显示一个网络，而不是把所有网络放在一个长列表里。</string>
+    <string name="setting_network_tabs_bottom">消息框上方的对话栏</string>
+    <string name="setting_network_tabs_bottom_desc">在输入处正上方的栏中切换网络和对话，取代菜单按钮和对话列表。</string>
     <string name="setting_portrait_nicklist_overlay">侧边面板昵称列表</string>
     <string name="setting_portrait_nicklist_overlay_desc">将昵称列表显示为可调整大小的侧边面板，而不是弹出窗口。启用后，昵称列表按钮会持续保持显示/隐藏状态。</string>
     <string name="setting_ignore_list">忽略列表</string>
@@ -914,7 +918,7 @@
     <!-- SettingsScreen -->
     <string name="setting_intro_tour">入门导览</string>
     <string name="setting_intro_tour_desc">主要界面和快捷键的快速指引。</string>
-    <string name="setting_ui_font">界面字体</string>
+    <string name="setting_ui_font">应用字体</string>
     <string name="setting_chat_font">聊天字体</string>
     <string name="setting_font_size_label">字体大小</string>
     <string name="settings_search_none">没有匹配的设置</string>
@@ -926,10 +930,10 @@
     <string name="setting_line_spacing_tight">紧凑</string>
     <string name="setting_line_spacing_normal">正常</string>
     <string name="setting_line_spacing_relaxed">宽松</string>
-    <string name="setting_nicklist_font_label">昵称列表文字大小</string>
+    <string name="setting_nicklist_font_label">用户列表文字大小</string>
     <string name="setting_size_smaller">更小</string>
     <string name="setting_size_larger">更大</string>
-    <string name="setting_nicklist_font_desc">在宽度之外单独调整昵称列表。加宽面板仍会放大文字。</string>
+    <string name="setting_nicklist_font_desc">放大或缩小用户列表的文字。加宽列表同样会放大文字。</string>
     <string name="setting_log_internal">内部存储</string>
     <string name="setting_logs_none">尚未保存日志</string>
     <string name="setting_logs_size">日志占用 %1$s</string>

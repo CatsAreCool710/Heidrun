@@ -232,10 +232,14 @@
     <string name="setting_highlight_on_nick">Evidenzia al proprio nick</string>
     <string name="setting_extra_highlights">Parole extra da evidenziare (una per riga)</string>
     <string name="setting_compact_mode">Modalità compatta</string>
+    <string name="setting_compact_mode_desc">Una barra superiore più sottile, con pulsanti e titolo più piccoli, per lasciare più spazio ai messaggi. I pulsanti rispondono ancora sull\'area consueta.</string>
+    <string name="appearance_group_theme">Lingua e tema</string>
+    <string name="appearance_group_text">Testo</string>
+    <string name="appearance_group_layout">Layout</string>
     <string name="setting_network_tabs">Schede delle reti</string>
-    <string name="setting_network_tabs_desc">Mostra le reti come schede invece dell\'albero.</string>
-    <string name="setting_network_tabs_bottom">Barra delle reti sopra il campo di input</string>
-    <string name="setting_network_tabs_bottom_desc">Mostra il selettore dei canali in fondo alla chat.</string>
+    <string name="setting_network_tabs_desc">Nell\'elenco delle conversazioni, mostra una rete alla volta, scelta dalle schede in alto, invece di tutte le reti in un unico lungo elenco.</string>
+    <string name="setting_network_tabs_bottom">Barra delle conversazioni sopra la casella del messaggio</string>
+    <string name="setting_network_tabs_bottom_desc">Cambia reti e conversazioni da una barra appena sopra dove scrivi, al posto del pulsante menu e dell\'elenco delle conversazioni.</string>
     <string name="setting_portrait_nicklist_overlay">Pannello nick laterale</string>
     <string name="setting_portrait_nicklist_overlay_desc">Mostra l\'elenco nick come pannello laterale ridimensionabile invece di un popup. Se attivo, il pulsante dell\'elenco nick mostra o nasconde in modo persistente.</string>
     <string name="setting_ignore_list">Lista ignorati</string>
@@ -914,7 +918,7 @@
     <!-- SettingsScreen -->
     <string name="setting_intro_tour">Tour introduttivo</string>
     <string name="setting_intro_tour_desc">Una rapida panoramica delle schermate principali e delle scorciatoie.</string>
-    <string name="setting_ui_font">Font dell\'interfaccia</string>
+    <string name="setting_ui_font">Carattere dell\'app</string>
     <string name="setting_chat_font">Font della chat</string>
     <string name="setting_font_size_label">Dimensione del carattere</string>
     <string name="settings_search_none">Nessuna impostazione corrisponde</string>
@@ -926,10 +930,10 @@
     <string name="setting_line_spacing_tight">Compatta</string>
     <string name="setting_line_spacing_normal">Normale</string>
     <string name="setting_line_spacing_relaxed">Ampia</string>
-    <string name="setting_nicklist_font_label">Dimensione del testo dell\'elenco nick</string>
+    <string name="setting_nicklist_font_label">Dimensione del testo dell\'elenco utenti</string>
     <string name="setting_size_smaller">Più piccolo</string>
     <string name="setting_size_larger">Più grande</string>
-    <string name="setting_nicklist_font_desc">Regola l\'elenco nick oltre alla sua larghezza. Allargare il pannello ingrandisce comunque il testo.</string>
+    <string name="setting_nicklist_font_desc">Ingrandisce o rimpicciolisce il testo dell\'elenco utenti. Allargare l\'elenco lo ingrandisce comunque.</string>
     <string name="setting_log_internal">Archiviazione interna</string>
     <string name="setting_logs_none">Nessun log salvato</string>
     <string name="setting_logs_size">I log occupano %1$s</string>

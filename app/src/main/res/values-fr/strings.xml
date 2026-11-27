@@ -232,10 +232,14 @@
     <string name="setting_highlight_on_nick">Surligner sur pseudo</string>
     <string name="setting_extra_highlights">Mots supplémentaires (un par ligne)</string>
     <string name="setting_compact_mode">Mode compact</string>
+    <string name="setting_compact_mode_desc">Une barre du haut plus fine, avec des boutons et un titre plus petits, pour laisser plus de place aux messages. Les boutons réagissent toujours sur la zone habituelle.</string>
+    <string name="appearance_group_theme">Langue et thème</string>
+    <string name="appearance_group_text">Texte</string>
+    <string name="appearance_group_layout">Disposition</string>
     <string name="setting_network_tabs">Onglets de réseaux</string>
-    <string name="setting_network_tabs_desc">Afficher les réseaux sous forme d\'onglets plutôt qu\'en arborescence.</string>
-    <string name="setting_network_tabs_bottom">Barre de réseaux au-dessus de la saisie</string>
-    <string name="setting_network_tabs_bottom_desc">Afficher le sélecteur de canaux en bas de la discussion.</string>
+    <string name="setting_network_tabs_desc">Dans la liste des conversations, afficher un réseau à la fois, choisi par des onglets en haut, au lieu de tous les réseaux dans une longue liste.</string>
+    <string name="setting_network_tabs_bottom">Barre des conversations au-dessus de la zone de message</string>
+    <string name="setting_network_tabs_bottom_desc">Changer de réseau et de conversation depuis une barre juste au-dessus de la saisie, à la place du bouton de menu et de la liste des conversations.</string>
     <string name="setting_portrait_nicklist_overlay">Panneau latéral de pseudos</string>
     <string name="setting_portrait_nicklist_overlay_desc">Afficher la liste des pseudos comme un panneau latéral redimensionnable au lieu d\'une fenêtre contextuelle. Lorsque c\'est activé, le bouton de la liste affiche ou masque de façon persistante.</string>
     <string name="setting_ignore_list">Liste d\'ignorés</string>
@@ -914,7 +918,7 @@
     <!-- SettingsScreen -->
     <string name="setting_intro_tour">Visite guidée</string>
     <string name="setting_intro_tour_desc">Un aperçu rapide des écrans principaux et des raccourcis.</string>
-    <string name="setting_ui_font">Police de l\'interface</string>
+    <string name="setting_ui_font">Police de l\'appli</string>
     <string name="setting_chat_font">Police du chat</string>
     <string name="setting_font_size_label">Taille de police</string>
     <string name="settings_search_none">Aucun paramètre ne correspond</string>
@@ -926,10 +930,10 @@
     <string name="setting_line_spacing_tight">Serré</string>
     <string name="setting_line_spacing_normal">Normal</string>
     <string name="setting_line_spacing_relaxed">Aéré</string>
-    <string name="setting_nicklist_font_label">Taille du texte de la liste de pseudos</string>
+    <string name="setting_nicklist_font_label">Taille du texte de la liste des utilisateurs</string>
     <string name="setting_size_smaller">Plus petit</string>
     <string name="setting_size_larger">Plus grand</string>
-    <string name="setting_nicklist_font_desc">Ajuste la liste de pseudos en plus de sa largeur. Élargir le panneau agrandit toujours le texte.</string>
+    <string name="setting_nicklist_font_desc">Agrandit ou réduit le texte de la liste des utilisateurs. Élargir la liste l\'agrandit toujours aussi.</string>
     <string name="setting_log_internal">Stockage interne</string>
     <string name="setting_logs_none">Aucun journal enregistré</string>
     <string name="setting_logs_size">Les journaux occupent %1$s</string>

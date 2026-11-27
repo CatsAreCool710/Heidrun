@@ -46,6 +46,7 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.boxlabs.hexdroid.R
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import com.boxlabs.hexdroid.ThemeColor
@@ -65,6 +66,7 @@ internal fun LazyListScope.appearanceSettings(
     chatFontPicker: androidx.activity.result.ActivityResultLauncher<Array<String>>,
 ) {
 if (onePage) item(key = "hdr_APPEARANCE") { OnePageHeader(SettingsCategory.APPEARANCE) }
+item(key = "app_hdr_theme") { SettingsSubheading(stringResource(R.string.appearance_group_theme)) }
 item(key = "set_2") {
     LanguagePicker(
         currentCode = s.appLanguage,
@@ -74,11 +76,9 @@ item(key = "set_2") {
         }
     )
 }
-
 item(key = "set_3") {
     ThemePicker(s.themeMode) { mode -> onUpdate { copy(themeMode = mode) } }
 }
-
 if (s.themeMode != ThemeMode.MATRIX && s.themeMode != ThemeMode.TERMINAL &&
     s.themeMode != ThemeMode.HIGH_CONTRAST_DARK && s.themeMode != ThemeMode.HIGH_CONTRAST_LIGHT) {
     item(key = "set_4") {
@@ -102,7 +102,7 @@ if (s.themeMode != ThemeMode.MATRIX && s.themeMode != ThemeMode.TERMINAL &&
         )
     }
 }
-
+item(key = "app_hdr_text") { SettingsSubheading(stringResource(R.string.appearance_group_text)) }
 item(key = "set_5") {
     FontPicker(
         fieldLabel = stringResource(R.string.setting_ui_font),
@@ -116,7 +116,6 @@ item(key = "set_5") {
         }
     )
 }
-
 item(key = "set_6") {
     FontPicker(
         fieldLabel = stringResource(R.string.setting_chat_font),
@@ -130,38 +129,11 @@ item(key = "set_6") {
         }
     )
 }
-
 item(key = "set_7") {
     ChatFontStylePicker(current = s.chatFontStyle) { style ->
         onUpdate { copy(chatFontStyle = style) }
     }
 }
-
-item(key = "set_8") {
-    SettingToggle(stringResource(R.string.setting_compact_mode), s.compactMode) { onUpdate { copy(compactMode = !compactMode) } }
-}
-
-item(key = "set_9") {
-    Column {
-        SettingToggle(stringResource(R.string.setting_network_tabs), s.networkTabs) {
-            onUpdate { copy(networkTabs = !networkTabs) }
-        }
-        Text(
-            stringResource(R.string.setting_network_tabs_desc),
-            style = MaterialTheme.typography.bodySmall,
-            modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 4.dp)
-        )
-        SettingToggle(stringResource(R.string.setting_network_tabs_bottom), s.networkTabsAtBottom) {
-            onUpdate { copy(networkTabsAtBottom = !networkTabsAtBottom) }
-        }
-        Text(
-            stringResource(R.string.setting_network_tabs_bottom_desc),
-            style = MaterialTheme.typography.bodySmall,
-            modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 4.dp)
-        )
-    }
-}
-
 item(key = "set_10") {
     val fontSteps = listOf(0.60f, 0.70f, 0.75f, 0.80f, 0.85f, 0.90f, 0.95f, 1.00f,
                            1.05f, 1.10f, 1.15f, 1.20f, 1.30f, 1.40f, 1.50f, 1.75f, 2.00f)
@@ -218,19 +190,18 @@ item(key = "set_10") {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically) {
             Text("60%", style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant)
+                color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.clearAndSetSemantics {})
             OutlinedButton(
                 onClick = { onUpdate { copy(fontScale = 1.0f) } },
                 enabled = s.fontScale != 1.0f, modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
             ) {
                 Text(stringResource(R.string.settings_reset_100), style = MaterialTheme.typography.labelSmall)
             }
-            Text("150%", style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text("200%", style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.clearAndSetSemantics {})
         }
     }
 }
-
 item(key = "set_11") {
     // Gap between messages. Glyph size is the font-size slider above and the
     // leading within a message is the control below, so all three are
@@ -248,7 +219,6 @@ item(key = "set_11") {
         onSelect = { value -> onUpdate { copy(chatLineSpacing = value) } },
     )
 }
-
 item(key = "set_12") {
     // Leading within one message. Applied with Trim.None in ChatScreen so the
     // row pitch is identical across JetBrains Mono, Inter, Open Sans and any
@@ -266,7 +236,6 @@ item(key = "set_12") {
         onSelect = { value -> onUpdate { copy(chatFontLineHeight = value) } },
     )
 }
-
 item(key = "set_13") {
     // Offset, not an absolute size: the nicklist font is derived from the
     // pane width so dragging it wider still enlarges the text. This shifts
@@ -300,6 +269,20 @@ item(key = "set_13") {
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(bottom = 4.dp)
         )
+    }
+}
+item(key = "app_hdr_layout") { SettingsSubheading(stringResource(R.string.appearance_group_layout)) }
+item(key = "set_8") {
+    SettingToggle(stringResource(R.string.setting_compact_mode), s.compactMode, description = stringResource(R.string.setting_compact_mode_desc)) { onUpdate { copy(compactMode = !compactMode) } }
+}
+item(key = "set_9") {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        SettingToggle(stringResource(R.string.setting_network_tabs), s.networkTabs, description = stringResource(R.string.setting_network_tabs_desc)) {
+            onUpdate { copy(networkTabs = !networkTabs) }
+        }
+        SettingToggle(stringResource(R.string.setting_network_tabs_bottom), s.networkTabsAtBottom, description = stringResource(R.string.setting_network_tabs_bottom_desc)) {
+            onUpdate { copy(networkTabsAtBottom = !networkTabsAtBottom) }
+        }
     }
 }
 

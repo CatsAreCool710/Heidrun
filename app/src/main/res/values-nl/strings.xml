@@ -232,10 +232,14 @@
     <string name="setting_highlight_on_nick">Markeer bij vermelding</string>
     <string name="setting_extra_highlights">Extra markeringswoorden (één per regel)</string>
     <string name="setting_compact_mode">Compacte modus</string>
+    <string name="setting_compact_mode_desc">Een smallere bovenbalk, met kleinere knoppen en titel, zodat er meer ruimte voor berichten is. Knoppen reageren nog op het gewone gebied.</string>
+    <string name="appearance_group_theme">Taal en thema</string>
+    <string name="appearance_group_text">Tekst</string>
+    <string name="appearance_group_layout">Indeling</string>
     <string name="setting_network_tabs">Netwerktabbladen</string>
-    <string name="setting_network_tabs_desc">Toont netwerken als tabbladen in plaats van een boomstructuur.</string>
-    <string name="setting_network_tabs_bottom">Netwerkbalk boven het invoerveld</string>
-    <string name="setting_network_tabs_bottom_desc">Toont de kanaalwisselaar onderaan de chat.</string>
+    <string name="setting_network_tabs_desc">Toon in de gesprekkenlijst één netwerk tegelijk, gekozen met tabbladen bovenaan, in plaats van alle netwerken in één lange lijst.</string>
+    <string name="setting_network_tabs_bottom">Gespreksbalk boven het berichtvak</string>
+    <string name="setting_network_tabs_bottom_desc">Wissel van netwerk en gesprek via een balk vlak boven waar je typt, in plaats van de menuknop en de gesprekkenlijst.</string>
     <string name="setting_portrait_nicklist_overlay">Zijpaneel nicklijst</string>
     <string name="setting_portrait_nicklist_overlay_desc">Toon de nicklijst als een schaalbaar zijpaneel in plaats van een pop-up. Als dit aan staat, werkt de nicklijstknop als blijvend tonen/verbergen.</string>
     <string name="setting_ignore_list">Negeerlijst</string>
@@ -914,7 +918,7 @@
     <!-- SettingsScreen -->
     <string name="setting_intro_tour">Introductierondleiding</string>
     <string name="setting_intro_tour_desc">Een snelle rondleiding door de hoofdschermen en snelkoppelingen.</string>
-    <string name="setting_ui_font">UI-lettertype</string>
+    <string name="setting_ui_font">App-lettertype</string>
     <string name="setting_chat_font">Chatlettertype</string>
     <string name="setting_font_size_label">Lettergrootte</string>
     <string name="settings_search_none">Geen instellingen gevonden</string>
@@ -926,10 +930,10 @@
     <string name="setting_line_spacing_tight">Krap</string>
     <string name="setting_line_spacing_normal">Normaal</string>
     <string name="setting_line_spacing_relaxed">Ruim</string>
-    <string name="setting_nicklist_font_label">Tekstgrootte van de nicklijst</string>
+    <string name="setting_nicklist_font_label">Tekstgrootte van de gebruikerslijst</string>
     <string name="setting_size_smaller">Kleiner</string>
     <string name="setting_size_larger">Groter</string>
-    <string name="setting_nicklist_font_desc">Past de nicklijst aan naast de breedte ervan. Het paneel breder maken vergroot de tekst nog steeds.</string>
+    <string name="setting_nicklist_font_desc">Maakt de tekst van de gebruikerslijst groter of kleiner. Een bredere lijst maakt hem ook nog groter.</string>
     <string name="setting_log_internal">Interne opslag</string>
     <string name="setting_logs_none">Nog geen logs opgeslagen</string>
     <string name="setting_logs_size">Logs gebruiken %1$s</string>

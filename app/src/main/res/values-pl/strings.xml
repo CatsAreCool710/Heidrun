@@ -232,10 +232,14 @@
     <string name="setting_highlight_on_nick">Podświetl przy wzmiance o nicku</string>
     <string name="setting_extra_highlights">Dodatkowe słowa do podświetlenia (jedno na linię)</string>
     <string name="setting_compact_mode">Tryb kompaktowy</string>
+    <string name="setting_compact_mode_desc">Węższy górny pasek z mniejszymi przyciskami i tytułem, by zostawić więcej miejsca na wiadomości. Przyciski nadal reagują na zwykłym obszarze.</string>
+    <string name="appearance_group_theme">Język i motyw</string>
+    <string name="appearance_group_text">Tekst</string>
+    <string name="appearance_group_layout">Układ</string>
     <string name="setting_network_tabs">Karty sieci</string>
-    <string name="setting_network_tabs_desc">Pokazuje sieci jako karty zamiast drzewa.</string>
-    <string name="setting_network_tabs_bottom">Pasek sieci nad polem wpisywania</string>
-    <string name="setting_network_tabs_bottom_desc">Pokazuje przełącznik kanałów na dole rozmowy.</string>
+    <string name="setting_network_tabs_desc">Na liście rozmów pokazuj jedną sieć naraz, wybieraną kartami u góry, zamiast wszystkich sieci na jednej długiej liście.</string>
+    <string name="setting_network_tabs_bottom">Pasek rozmów nad polem wiadomości</string>
+    <string name="setting_network_tabs_bottom_desc">Przełączaj sieci i rozmowy z paska tuż nad miejscem pisania, zamiast przycisku menu i listy rozmów.</string>
     <string name="setting_portrait_nicklist_overlay">Panel boczny listy nicków</string>
     <string name="setting_portrait_nicklist_overlay_desc">Wyświetl listę nicków jako panel boczny o zmiennym rozmiarze zamiast wyskakującego okna. Po włączeniu przycisk listy nicków trwale ją pokazuje lub ukrywa.</string>
     <string name="setting_ignore_list">Lista ignorowanych</string>
@@ -914,7 +918,7 @@
     <!-- SettingsScreen -->
     <string name="setting_intro_tour">Przewodnik wprowadzający</string>
     <string name="setting_intro_tour_desc">Szybki przewodnik po głównych ekranach i skrótach.</string>
-    <string name="setting_ui_font">Czcionka interfejsu</string>
+    <string name="setting_ui_font">Czcionka aplikacji</string>
     <string name="setting_chat_font">Czcionka czatu</string>
     <string name="setting_font_size_label">Rozmiar czcionki</string>
     <string name="settings_search_none">Brak pasujących ustawień</string>
@@ -926,10 +930,10 @@
     <string name="setting_line_spacing_tight">Ciasny</string>
     <string name="setting_line_spacing_normal">Normalny</string>
     <string name="setting_line_spacing_relaxed">Luźny</string>
-    <string name="setting_nicklist_font_label">Rozmiar tekstu listy nicków</string>
+    <string name="setting_nicklist_font_label">Rozmiar tekstu listy użytkowników</string>
     <string name="setting_size_smaller">Mniejszy</string>
     <string name="setting_size_larger">Większy</string>
-    <string name="setting_nicklist_font_desc">Dostosowuje listę nicków niezależnie od jej szerokości. Poszerzenie panelu nadal powiększa tekst.</string>
+    <string name="setting_nicklist_font_desc">Powiększa lub pomniejsza tekst listy użytkowników. Poszerzenie listy nadal też go powiększa.</string>
     <string name="setting_log_internal">Pamięć wewnętrzna</string>
     <string name="setting_logs_none">Brak zapisanych logów</string>
     <string name="setting_logs_size">Logi zajmują %1$s</string>

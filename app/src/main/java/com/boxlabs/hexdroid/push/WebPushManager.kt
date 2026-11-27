@@ -44,24 +44,59 @@ object WebPushManager {
     private fun prefs(ctx: Context) =
         ctx.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
-    /** The current subscription, or null when no distributor has given us an endpoint yet. */
-    fun subscription(ctx: Context): Subscription? {
+    /*
+     * One UnifiedPush instance per server key (VAPID). A distributor checking the key rejects
+     * pushes signed with another, so a second server with its own key needs its own endpoint;
+     * separate endpoints also stop one address linking the user across servers. The first
+     * subscription is the "default" instance, as before; another key gets an instance named
+     * after a hash of it.
+     */
+    private const val DEFAULT_INSTANCE = "default"
+    private const val KEY_INSTANCES = "instances"
+
+    private fun suffix(instance: String) = if (instance == DEFAULT_INSTANCE) "" else "_$instance"
+
+    /** The instance for a server signing with [vapid]. */
+    fun instanceFor(ctx: Context, vapid: String?): String {
+        val defaultVapid = prefs(ctx).getString(KEY_VAPID, null)
+        // A keyless default is taken over by the first key, as before.
+        if (vapid == null || defaultVapid == null || vapid == defaultVapid) return DEFAULT_INSTANCE
+        val hash = java.security.MessageDigest.getInstance("SHA-256").digest(vapid.toByteArray())
+        return "v" + hash.take(8).joinToString("") { "%02x".format(it) }
+    }
+
+    /** Every instance registered, with the key each was asked with. */
+    private fun instances(ctx: Context): Map<String, String?> {
         val p = prefs(ctx)
-        val endpoint = p.getString(KEY_ENDPOINT, null) ?: return null
-        val auth = p.getString(KEY_AUTH, null) ?: return null
-        val p256dh = p.getString(KEY_P256DH, null) ?: return null
+        val extra = p.getStringSet(KEY_INSTANCES, emptySet()).orEmpty()
+        return (extra + DEFAULT_INSTANCE).associateWith { p.getString(KEY_VAPID + suffix(it), null) }
+    }
+
+    /** The default instance's subscription, or null when no distributor has given one yet. */
+    fun subscription(ctx: Context): Subscription? = subscriptionFor(ctx, DEFAULT_INSTANCE)
+
+    /** The subscription for a server signing with [vapid], or null if none yet. */
+    fun subscription(ctx: Context, vapid: String?): Subscription? = subscriptionFor(ctx, instanceFor(ctx, vapid))
+
+    private fun subscriptionFor(ctx: Context, instance: String): Subscription? {
+        val p = prefs(ctx)
+        val s = suffix(instance)
+        val endpoint = p.getString(KEY_ENDPOINT + s, null) ?: return null
+        val auth = p.getString(KEY_AUTH + s, null) ?: return null
+        val p256dh = p.getString(KEY_P256DH + s, null) ?: return null
         if (endpoint.isBlank() || auth.isBlank() || p256dh.isBlank()) return null
         return Subscription(endpoint, auth, p256dh)
     }
 
     /**
-     * Record the subscription a distributor just issued.
+     * Record the subscription a distributor just issued for [instance].
      */
-    fun storeSubscription(ctx: Context, endpoint: String, auth: String, p256dh: String) {
+    fun storeSubscription(ctx: Context, endpoint: String, auth: String, p256dh: String, instance: String = DEFAULT_INSTANCE) {
+        val s = suffix(instance)
         prefs(ctx).edit()
-            .putString(KEY_ENDPOINT, endpoint)
-            .putString(KEY_AUTH, auth)
-            .putString(KEY_P256DH, p256dh)
+            .putString(KEY_ENDPOINT + s, endpoint)
+            .putString(KEY_AUTH + s, auth)
+            .putString(KEY_P256DH + s, p256dh)
             .apply()
     }
 
@@ -71,13 +106,16 @@ object WebPushManager {
      */
     fun subscribedVapid(ctx: Context): String? = prefs(ctx).getString(KEY_VAPID, null)
 
-    /** Forget the subscription. */
-    fun clearSubscription(ctx: Context) {
-        prefs(ctx).edit()
-            .remove(KEY_ENDPOINT)
-            .remove(KEY_AUTH)
-            .remove(KEY_P256DH)
-            .remove(KEY_VAPID)
+    /** Forget [instance]'s subscription (the default one when not given). */
+    fun clearSubscription(ctx: Context, instance: String = DEFAULT_INSTANCE) {
+        val s = suffix(instance)
+        val p = prefs(ctx)
+        p.edit()
+            .remove(KEY_ENDPOINT + s)
+            .remove(KEY_AUTH + s)
+            .remove(KEY_P256DH + s)
+            .remove(KEY_VAPID + s)
+            .putStringSet(KEY_INSTANCES, p.getStringSet(KEY_INSTANCES, emptySet()).orEmpty() - instance)
             .apply()
     }
 
@@ -97,17 +135,28 @@ object WebPushManager {
             val only = UnifiedPush.getDistributors(ctx).singleOrNull() ?: return
             runCatching { UnifiedPush.saveDistributor(ctx, only) }
         }
-        prefs(ctx).edit().putString(KEY_VAPID, vapid).apply()
-        runCatching { UnifiedPush.register(ctx, vapid = vapid) }
+        val instance = instanceFor(ctx, vapid)
+        remember(ctx, instance, vapid)
+        runCatching { UnifiedPush.register(ctx, instance = instance, vapid = vapid) }
     }
 
-    /** Choose [distributor] and immediately ask it for an endpoint. */
+    private fun remember(ctx: Context, instance: String, vapid: String?) {
+        val p = prefs(ctx)
+        val e = p.edit().putString(KEY_VAPID + suffix(instance), vapid)
+        if (instance != DEFAULT_INSTANCE) e.putStringSet(KEY_INSTANCES, p.getStringSet(KEY_INSTANCES, emptySet()).orEmpty() + instance)
+        e.apply()
+    }
+
+    /** Choose [distributor] and immediately ask it for an endpoint for every instance. */
     fun selectDistributor(ctx: Context, distributor: String, vapid: String?) {
-        prefs(ctx).edit().putString(KEY_VAPID, vapid).apply()
-        runCatching {
-            UnifiedPush.saveDistributor(ctx, distributor)
-            UnifiedPush.register(ctx, vapid = vapid)
+        runCatching { UnifiedPush.saveDistributor(ctx, distributor) }
+        val known = instances(ctx)
+        if (known.size <= 1) {
+            remember(ctx, DEFAULT_INSTANCE, vapid ?: known[DEFAULT_INSTANCE])
+            runCatching { UnifiedPush.register(ctx, vapid = vapid ?: known[DEFAULT_INSTANCE]) }
+            return
         }
+        for ((instance, key) in known) runCatching { UnifiedPush.register(ctx, instance = instance, vapid = key) }
     }
 
     /** The distributor currently in use, or null when none has been chosen or acked. */
@@ -121,7 +170,9 @@ object WebPushManager {
      * has none.
      */
     fun unregister(ctx: Context) {
-        runCatching { UnifiedPush.unregister(ctx) }
-        clearSubscription(ctx)
+        for (instance in instances(ctx).keys) {
+            runCatching { UnifiedPush.unregister(ctx, instance) }
+            clearSubscription(ctx, instance)
+        }
     }
 }

@@ -48,6 +48,7 @@ class HexPushService : PushService() {
             endpoint = endpoint.url,
             auth = keys.auth,
             p256dh = keys.pubKey,
+            instance = instance,
         )
         // Tell the connected servers now. Waiting for the next registration meant enabling
         // push, or switching distributor, did nothing until the user reconnected.
@@ -224,11 +225,11 @@ class HexPushService : PushService() {
         // The distributor has dropped us. Clearing the stored subscription stops networks
         // re-sending a dead endpoint; the servers still holding it will find their pushes
         // rejected and expire it themselves.
-        WebPushManager.clearSubscription(applicationContext)
+        WebPushManager.clearSubscription(applicationContext, instance)
     }
 
     override fun onRegistrationFailed(reason: FailedReason, instance: String) {
         // Nothing to retry here. Resolves on the next register()  attempt
-        WebPushManager.clearSubscription(applicationContext)
+        WebPushManager.clearSubscription(applicationContext, instance)
     }
 }

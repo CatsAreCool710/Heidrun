@@ -1750,6 +1750,12 @@ fun startAddNetwork() {
 
     fun deleteNetwork(id: String) {
         viewModelScope.launch {
+            // A connected server is told to forget our push endpoint before the network goes,
+            // or it keeps pushing to it.
+            runtimes[id]?.client?.takeIf { it.hasWebPushCap() }?.let { c ->
+                com.boxlabs.hexdroid.push.WebPushManager.subscription(appContext, c.webPushVapidKey())
+                    ?.let { sub -> runCatching { c.webPushUnregister(sub.endpoint) } }
+            }
             repo.deleteNetwork(id)
             repo.secretStore.clearSaslPassword(id)
             repo.secretStore.clearServerPassword(id)
@@ -3168,17 +3174,16 @@ fun startAddNetwork() {
             return
         }
 
-        val sub = com.boxlabs.hexdroid.push.WebPushManager.subscription(appContext)
         val targets = runtimes.entries.toList().filter { (_, rt) -> rt.client.hasWebPushCap() }
         for ((netId, _) in targets) webPushFailureNotice.remove(netId)
 
         // One coroutine rather than one per network plus a synchronous end, so the
-        // UNREGISTER lines exist before the distributor drops the endpoint.
+        // UNREGISTER lines exist before the distributor drops the endpoint. Each server is
+        // told its own endpoint, as each key has its own.
         viewModelScope.launch {
-            if (sub != null) {
-                for ((_, rt) in targets) {
-                    runCatching { rt.client.webPushUnregister(sub.endpoint) }
-                }
+            for ((_, rt) in targets) {
+                val sub = com.boxlabs.hexdroid.push.WebPushManager.subscription(appContext, rt.client.webPushVapidKey())
+                if (sub != null) runCatching { rt.client.webPushUnregister(sub.endpoint) }
             }
             com.boxlabs.hexdroid.push.WebPushManager.unregister(appContext)
         }

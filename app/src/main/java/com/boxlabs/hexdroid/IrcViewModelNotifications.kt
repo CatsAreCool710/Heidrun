@@ -97,7 +97,8 @@ internal fun IrcViewModel.maybeRegisterWebPush(netId: String) {
     if (!client.hasWebPushCap()) return
 
     val serverVapid = client.webPushVapidKey()
-    val sub = com.boxlabs.hexdroid.push.WebPushManager.subscription(appContext)
+    // This server's own subscription: one per server key (see WebPushManager).
+    val sub = com.boxlabs.hexdroid.push.WebPushManager.subscription(appContext, serverVapid)
     if (sub == null) {
         com.boxlabs.hexdroid.push.WebPushManager.register(appContext, serverVapid)
         return

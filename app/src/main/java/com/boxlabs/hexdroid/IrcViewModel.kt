@@ -1551,21 +1551,25 @@ fun startAddNetwork() {
     /** An IRC link waiting for the user's answer. */
     @Volatile internal var pendingIrcLink: IrcUri? = null
 
-    /** What to do once ACCESS_LOCAL_NETWORK is granted for a DCC accept: that accept again. */
-    @Volatile internal var pendingDccLanAccept: (() -> Unit)? = null
+    /** What to do once ACCESS_LOCAL_NETWORK is granted for a DCC accept, and if it's refused. */
+    @Volatile internal var pendingDccLanAccept: Pair<() -> Unit, () -> Unit>? = null
 
-    /** Asks for ACCESS_LOCAL_NETWORK on behalf of a DCC accept, which [then] finishes if granted. */
-    internal fun askDccLanPermission(then: () -> Unit) {
-        pendingDccLanAccept = then
+    /**
+     * Asks for ACCESS_LOCAL_NETWORK on behalf of a DCC accept, which [then] finishes if granted;
+     * [denied] says why it can't go ahead, only once the answer is no (not while the system is
+     * still asking).
+     */
+    internal fun askDccLanPermission(then: () -> Unit, denied: () -> Unit) {
+        pendingDccLanAccept = then to denied
         _state.value = _state.value.copy(dccLanPermissionAsk = true)
     }
 
     /** The answer to [askDccLanPermission]. */
     fun onDccLanPermissionResult(granted: Boolean) {
-        val then = pendingDccLanAccept
+        val pending = pendingDccLanAccept
         pendingDccLanAccept = null
         _state.value = _state.value.copy(dccLanPermissionAsk = false)
-        if (granted) then?.invoke()
+        if (granted) pending?.first?.invoke() else pending?.second?.invoke()
     }
 
     /** Called after the user has granted ACCESS_LOCAL_NETWORK - retry the connection. */
@@ -3317,11 +3321,13 @@ fun startAddNetwork() {
 
         // Android 17+: connecting to a LAN peer requires ACCESS_LOCAL_NETWORK.
         if (isLanHost(offer.ip) && !hasLocalNetworkPermission()) {
-            append(key, from = null,
-                text = "*** " + appContext.getString(R.string.vm_dcc_chat_lan_perm, peer),
-                isHighlight = true)
-            // Ask now, as connecting to a server on the network does; accepting goes on if allowed.
-            askDccLanPermission { acceptDccChat(offer) }
+            // Ask now, as connecting to a server on the network does; accepting goes on if
+            // allowed, and only a refusal is explained.
+            askDccLanPermission(then = { acceptDccChat(offer) }, denied = {
+                append(key, from = null,
+                    text = "*** " + appContext.getString(R.string.vm_dcc_chat_lan_perm, peer),
+                    isHighlight = true)
+            })
             return
         }
 

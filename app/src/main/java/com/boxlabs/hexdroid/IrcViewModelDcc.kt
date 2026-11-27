@@ -49,12 +49,14 @@ internal fun IrcViewModel.doAcceptDccCommon(offer: DccOffer, resumeFrom: Partial
     val st = _state.value
 
     if (dccBlockedByLanPermission(offer)) {
-        append(bufKey(offer.netId.ifBlank { st.activeNetworkId ?: "" }, "*server*"),
-            from = null,
-            text = "*** " + appContext.getString(R.string.vm_dcc_lan_perm, offer.from),
-            isHighlight = true)
-        // Ask now, as connecting to a server on the network does; accepting goes on if allowed.
-        askDccLanPermission { doAcceptDccCommon(offer, resumeFrom) }
+        // Ask now, as connecting to a server on the network does; accepting goes on if allowed,
+        // and only a refusal is explained.
+        askDccLanPermission(then = { doAcceptDccCommon(offer, resumeFrom) }, denied = {
+            append(bufKey(offer.netId.ifBlank { st.activeNetworkId ?: "" }, "*server*"),
+                from = null,
+                text = "*** " + appContext.getString(R.string.vm_dcc_lan_perm, offer.from),
+                isHighlight = true)
+        })
         return
     }
 

@@ -453,6 +453,8 @@ class IrcClient(val config: IrcConfig) {
     internal var isonPending = 0
     /** A poll was asked for while one was in flight. */
     internal var isonAgain = false
+    /** Who each ISON reply still due is for, in order: true for the poll, false for /ison typed. */
+    internal val isonOwners = ArrayDeque<Boolean>()
     internal val isonSeen = HashSet<String>()
     /** Each watched nick's state at the last poll, by casefold: true online, false offline. */
     internal val isonOnline = HashMap<String, Boolean>()
@@ -1602,7 +1604,10 @@ class IrcClient(val config: IrcConfig) {
 		runCatching { outboundBackground.close() }
 	}
 
-    suspend fun sendRaw(line: String) = sendLine(line)
+    suspend fun sendRaw(line: String) {
+        if (line.startsWith("ISON ", ignoreCase = true)) synchronized(notifyLock) { isonOwners.addLast(false) }
+        sendLine(line)
+    }
 
     /** [sendRaw] for a message the server will echo, recorded as [track] when written. */
     private suspend fun sendTracked(line: String, track: SendTrack?) =
@@ -2362,6 +2367,7 @@ class IrcClient(val config: IrcConfig) {
             notifyWatched.clear()
             isonPending = 0
             isonAgain = false
+            isonOwners.clear()
             isonSeen.clear()
             isonOnline.clear()
         }

@@ -136,6 +136,7 @@ internal suspend fun IrcClient.isonLoop() {
             }
             if (cur.isNotEmpty()) out += "ISON $cur"
             isonPending = out.size
+            repeat(out.size) { isonOwners.addLast(true) }
             isonSeen.clear()
             out
         }
@@ -152,7 +153,7 @@ internal suspend fun ProducerScope<IrcEvent>.onIsonReply(core: IrcClient, text: 
     with(core) {
         val online = text.split(' ').map { it.trim() }.filter { it.isNotEmpty() }
         val changes = synchronized(notifyLock) {
-            if (isonPending == 0) return@synchronized null
+            if (isonOwners.removeFirstOrNull() != true || isonPending == 0) return@synchronized null
             online.forEach { isonSeen += casefold(it) }
             isonPending--
             if (isonPending > 0) return@synchronized emptyList()

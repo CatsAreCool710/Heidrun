@@ -1172,7 +1172,7 @@ fun ChatScreen(
                         ) {
                             BadgedBox(badge = {
                                 if (state.unseenMentions > 0) {
-                                    Badge(containerColor = MaterialTheme.colorScheme.error) {
+                                    Badge(containerColor = MaterialTheme.colorScheme.error, modifier = Modifier.clearAndSetSemantics {}) {
                                         Text(if (state.unseenMentions > 99) "99+" else "${state.unseenMentions}")
                                     }
                                 }

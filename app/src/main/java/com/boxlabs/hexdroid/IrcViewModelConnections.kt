@@ -858,7 +858,7 @@ internal suspend fun IrcViewModel.connectNetworkInternal(netId: String, force: B
 
     if (cfg.useTls && !cfgBase.useTls) {
         append(serverKey, from = null,
-            text = "*** " + appContext.getString(R.string.vm_sts_secure, profile.host, cfg.port),
+            text = "*** " + appContext.getString(R.string.vm_sts_secure, profile.host, cfg.port.toString()),
             doNotify = false)
     }
 
@@ -1237,7 +1237,7 @@ internal fun IrcViewModel.scheduleAutoReconnect(netId: String) {
                 val planned = (baseDelaySec.toLong() * (1L shl exp)).coerceAtMost(ConnectionConstants.RECONNECT_MAX_DELAY_SEC)
                 val jitter = (planned * ConnectionConstants.RECONNECT_JITTER_FACTOR).toLong()
                 val actual = if (jitter > 0) planned - jitter + Random.nextLong(jitter * 2 + 1) else planned
-                setNetConn(netId) { it.copy(status = appContext.getString(R.string.vm_status_reconnecting_in, actual)) }
+                setNetConn(netId) { it.copy(status = appContext.getString(R.string.vm_status_reconnecting_in, actual.toString())) }
                 // Route through appendConnStatus for consistency with the rest of the
                 // connection-status pipeline. Each attempt has a different N and Xs so
                 // dedup never collapses these in practice, but a malicious server that
@@ -1245,7 +1245,7 @@ internal fun IrcViewModel.scheduleAutoReconnect(netId: String) {
                 // print two identical lines.
                 appendConnStatus(
                     netId = netId,
-                    text = "*** " + appContext.getString(R.string.status_reconnect_in, "${actual}s", attempt + 1),
+                    text = "*** " + appContext.getString(R.string.status_reconnect_in, "${actual}s", (attempt + 1).toString()),
                     from = null,
                     doNotify = false,
                     isHighlight = false,
@@ -1280,7 +1280,7 @@ internal fun IrcViewModel.scheduleAutoReconnect(netId: String) {
                                 remaining = 0
                             } else {
                                 if (_state.value.connections[netId]?.connected == true) break
-                                setNetConn(netId) { it.copy(status = appContext.getString(R.string.vm_status_reconnecting_in, remaining)) }
+                                setNetConn(netId) { it.copy(status = appContext.getString(R.string.vm_status_reconnecting_in, remaining.toString())) }
                             }
                         }
                     }
@@ -1348,7 +1348,7 @@ internal fun IrcViewModel.scheduleAutoReconnect(netId: String) {
             if (attempt > 0) {
                 appendConnStatus(
                     netId = netId,
-                    text = "*** " + appContext.getString(R.string.status_retry_connect, attempt + 1),
+                    text = "*** " + appContext.getString(R.string.status_retry_connect, (attempt + 1).toString()),
                     from = null,
                     doNotify = false,
                     isHighlight = false,

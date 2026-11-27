@@ -458,7 +458,7 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
                         }
                     } else {
                         append(chanKey, from = null,
-                            text = "*** " + appContext.getString(R.string.vm_autorejoin_suppressed, AUTO_REJOIN_SUPPRESS_MS / 1000),
+                            text = "*** " + appContext.getString(R.string.vm_autorejoin_suppressed, (AUTO_REJOIN_SUPPRESS_MS / 1000).toString()),
                             doNotify = false)
                     }
                 }

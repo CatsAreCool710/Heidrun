@@ -167,7 +167,7 @@ internal fun IrcViewModel.doAcceptDccCommon(offer: DccOffer, resumeFrom: Partial
                         val payload = "DCC $verb $name $addrField $port $size $tokenStr"
                         c.ctcp(offer.from, payload)
                         val resumeNote = if (effectiveOffset > 0L) " (resuming from ${effectiveOffset} bytes)" else ""
-                        append(bufKey(netId, "*server*"), from = null, text = "*** " + appContext.getString(R.string.vm_dcc_accepted_passive, offer.filename, port, resumeNote), doNotify = false)
+                        append(bufKey(netId, "*server*"), from = null, text = "*** " + appContext.getString(R.string.vm_dcc_accepted_passive, offer.filename, port.toString(), resumeNote), doNotify = false)
                     }
                 ) { got, _ ->
                     updateIncoming(offer) { it.copy(received = got) }
@@ -258,7 +258,7 @@ internal suspend fun IrcViewModel.negotiateResumeOrZero(
     val resumePayload = "DCC RESUME $name $portField ${partial.receivedBytes}$tokenField"
     c.ctcp(offer.from, resumePayload)
     append(bufKey(netId, "*server*"), from = null,
-        text = "*** " + appContext.getString(R.string.vm_dcc_resume_requested, offer.filename, partial.receivedBytes),
+        text = "*** " + appContext.getString(R.string.vm_dcc_resume_requested, offer.filename, partial.receivedBytes.toString()),
         doNotify = false)
 
     return try {
@@ -269,7 +269,7 @@ internal suspend fun IrcViewModel.negotiateResumeOrZero(
         val agreed = accept.position.coerceIn(0L, partial.receivedBytes)
         if (agreed != partial.receivedBytes) {
             append(bufKey(netId, "*server*"), from = null,
-                text = "*** " + appContext.getString(R.string.vm_dcc_resume_agreed, agreed, partial.receivedBytes),
+                text = "*** " + appContext.getString(R.string.vm_dcc_resume_agreed, agreed.toString(), partial.receivedBytes.toString()),
                 doNotify = false)
         }
         agreed
@@ -461,7 +461,7 @@ fun IrcViewModel.startDccChatFlow(targetNick: String, secure: Boolean? = null, n
                 onClient = { addrField, port ->
                     val payload = "DCC $chatVerb chat $addrField $port"
                     c.ctcp(peer, payload)
-                    append(bufKey(netId, "*server*"), from = null, text = "*** " + appContext.getString(R.string.vm_dcc_chat_sent, secureLabel, peer, port), doNotify = false)
+                    append(bufKey(netId, "*server*"), from = null, text = "*** " + appContext.getString(R.string.vm_dcc_chat_sent, secureLabel, peer, port.toString()), doNotify = false)
                 }
             )
             startDccChatSession(netId, peer, key, socket)
@@ -577,7 +577,7 @@ internal fun IrcViewModel.sendDccFile(uri: android.net.Uri, targetNick: String, 
                         )
                         c.ctcp(target, payload)
                         val secureLabel = if (secure) " (SDCC/TLS)" else ""
-                        append(statusKey, from = null, text = "*** " + appContext.getString(R.string.vm_dcc_offering_active, offerName, target, secureLabel, port), doNotify = false)
+                        append(statusKey, from = null, text = "*** " + appContext.getString(R.string.vm_dcc_offering_active, offerName, target, secureLabel, port.toString()), doNotify = false)
                     },
                     awaitStartOffset = {
                         // Short window for a late RESUME; if the peer didn't ask for resume,
@@ -649,7 +649,7 @@ internal fun IrcViewModel.sendDccFile(uri: android.net.Uri, targetNick: String, 
                                 else it
                             })
                         }
-                        append(statusKey, from = null, text = "*** " + appContext.getString(R.string.vm_dcc_accepted_resume, target, startOffset), doNotify = false)
+                        append(statusKey, from = null, text = "*** " + appContext.getString(R.string.vm_dcc_accepted_resume, target, startOffset.toString()), doNotify = false)
                     } else {
                         append(statusKey, from = null, text = "*** " + appContext.getString(R.string.vm_dcc_accepted_connecting, target), doNotify = false)
                     }

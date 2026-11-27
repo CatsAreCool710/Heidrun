@@ -1045,7 +1045,7 @@ internal fun IrcViewModel.appendNamesList(bufferKey: String, channel: String, na
         return
     }
 
-    append(bufferKey, from = null, text = "*** " + appContext.getString(R.string.vm_names_header, channel, names.size), doNotify = false)
+    append(bufferKey, from = null, text = "*** " + appContext.getString(R.string.vm_names_header, channel, names.size.toString()), doNotify = false)
 
     val maxLen = 380
     var sb = StringBuilder()

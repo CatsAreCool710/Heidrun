@@ -115,7 +115,7 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
             }
             if (r.position < 0L || r.position >= match.size) {
                 append(bufKey(netId, "*server*"), from = null,
-                    text = "*** " + appContext.getString(R.string.vm_dcc_resume_oor, from, r.position, match.size),
+                    text = "*** " + appContext.getString(R.string.vm_dcc_resume_oor, from, r.position.toString(), match.size.toString()),
                     doNotify = false)
                 return
             }
@@ -132,7 +132,7 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
             val payload = "DCC ACCEPT $name ${r.port} ${r.position}$tokenField"
             viewModelScope.launch { runCatching { c.ctcp(from, payload) } }
             append(bufKey(netId, "*server*"), from = null,
-                text = "*** " + appContext.getString(R.string.vm_dcc_resume_honour, from, r.position),
+                text = "*** " + appContext.getString(R.string.vm_dcc_resume_honour, from, r.position.toString()),
                 doNotify = false)
             // Don't blow up if multiple RESUMEs arrive (unusual but not illegal).
             if (!match.resumeRequest.isCompleted) match.resumeRequest.complete(r.position)

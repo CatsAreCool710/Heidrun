@@ -164,7 +164,7 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                                     q.size,
                                     ConnectionConstants.FLAP_WINDOW_MS / 60000,
                                 ), doNotify = false)
-                                setNetConn(netId) { it.copy(status = appContext.getString(R.string.vm_status_unstable_paused, ConnectionConstants.FLAP_WINDOW_MS / 60000)) }
+                                setNetConn(netId) { it.copy(status = appContext.getString(R.string.vm_status_unstable_paused, (ConnectionConstants.FLAP_WINDOW_MS / 60000).toString())) }
                             }
                         }
 
@@ -752,7 +752,7 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                                     persistStsPolicies()
                                     if (prev == null) {
                                         append(bufKey(netId, "*server*"), from = null,
-                                            text = "*** " + appContext.getString(R.string.vm_sts_stored, hostKey, dur),
+                                            text = "*** " + appContext.getString(R.string.vm_sts_stored, hostKey, dur.toString()),
                                             doNotify = false)
                                     }
                                 }
@@ -764,7 +764,7 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                             // confirms it with a duration.
                             val upgradePort: Int = ev.port
                             append(bufKey(netId, "*server*"), from = null,
-                                text = "*** " + appContext.getString(R.string.vm_sts_upgrade, upgradePort),
+                                text = "*** " + appContext.getString(R.string.vm_sts_upgrade, upgradePort.toString()),
                                 doNotify = false)
                             stsUpgradePorts[netId] = upgradePort
                             withNetLock(netId) {
@@ -882,7 +882,7 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                             val delaySec = profile?.autoCommandDelaySeconds ?: 0
                             if (delaySec > 0) {
                                 append(bufKey(netId, "*server*"), from = null,
-                                    text = "*** " + appContext.getString(R.string.vm_waiting_autojoin, delaySec), doNotify = false)
+                                    text = "*** " + appContext.getString(R.string.vm_waiting_autojoin, delaySec.toString()), doNotify = false)
                                 delay(delaySec * 1000L)
                             }
 
@@ -935,7 +935,7 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
 
                                     if (waitMs > 0) {
                                         append(bufKey(netId, "*server*"), from = null,
-                                            text = "*** " + appContext.getString(R.string.vm_waiting, waitMs / 1000), doNotify = false)
+                                            text = "*** " + appContext.getString(R.string.vm_waiting, (waitMs / 1000).toString()), doNotify = false)
                                         delay(waitMs)
                                     }
                                 }

@@ -445,7 +445,7 @@ private suspend fun IrcViewModel.runSingleInput(
                         }
                         if (keyBytes.size != 32) {
                             append(currentKey, from = null, isLocal = true, doNotify = false,
-                                text = "*** " + appContext.getString(R.string.vm_agmkey_bad_len, keyBytes.size))
+                                text = "*** " + appContext.getString(R.string.vm_agmkey_bad_len, keyBytes.size.toString()))
                             return
                         }
                         try {
@@ -684,7 +684,7 @@ private suspend fun IrcViewModel.runSingleInput(
                     }
                     .sortedBy { it.timeMs }
                 if (allMatches.isEmpty()) {
-                    append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_no_matches_buffers, query, _state.value.buffers.count { splitKey(it.key).first == netId }), isLocal = true, doNotify = false)
+                    append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_no_matches_buffers, query, _state.value.buffers.count { splitKey(it.key).first == netId }.toString()), isLocal = true, doNotify = false)
                     return
                 }
                 _state.value = _state.value.copy(
@@ -695,7 +695,7 @@ private suspend fun IrcViewModel.runSingleInput(
                         bufferKey = "GLOBAL:$netId",
                     )
                 )
-                append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_found_matches, allMatches.size, query), isLocal = true, doNotify = false)
+                append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_found_matches, allMatches.size.toString(), query), isLocal = true, doNotify = false)
                 return
             }
 
@@ -742,7 +742,7 @@ private suspend fun IrcViewModel.runSingleInput(
                             val types = IgnoreRules.typesFor(net?.ignoreLevels.orEmpty(), m)
                             if (types == IgnoreRules.DEFAULT_TYPES) m else "$m [${IgnoreRules.describe(types)}]"
                         }
-                        append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_ignored_list, items.size, shown.joinToString(", ")), isLocal = true, doNotify = false)
+                        append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_ignored_list, items.size.toString(), shown.joinToString(", ")), isLocal = true, doNotify = false)
                     }
                     return
                 }

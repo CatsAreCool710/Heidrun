@@ -1199,6 +1199,7 @@
     <string name="img_failed_load">Vorschau konnte nicht geladen werden</string>
     <string name="img_loading">Vorschau wird geladen</string>
     <string name="a11y_loading">Wird geladen</string>
+    <string name="core_persistence_push_hint">Dieser Server sendet Push-Benachrichtigungen nur, solange er dich verbunden hält. Tippe /persistence on, um das einzuschalten.</string>
     <string name="chat_relayed_via">(über %1$s)</string>
     <string name="perm_lan_title">Geräte in deinem Netzwerk</string>
     <string name="perm_lan_desc">Damit erreicht Heydrun einen IRC-Server oder Bouncer in deinem Heimnetz und kann Dateien und Chats direkt mit Leuten im selben Netz austauschen. Server im Internet brauchen das nicht.</string>

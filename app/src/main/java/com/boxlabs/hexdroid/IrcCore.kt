@@ -426,6 +426,12 @@ class IrcClient(val config: IrcConfig) {
      */
     @Volatile internal var monitorLimit: Int = -1
 
+    /**
+     * Set when push was just registered on a server with draft/persistence: the next PERSISTENCE
+     * STATUS says whether pushes can come at all (Ergo only pushes while always-on).
+     */
+    @Volatile internal var persistenceHintPending = false
+
     /** Most targets one PRIVMSG may name, from TARGMAX (or the older MAXTARGETS); no limit if unsaid. */
     @Volatile internal var privmsgTargetMax: Int = Int.MAX_VALUE
 

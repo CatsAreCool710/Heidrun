@@ -1199,6 +1199,7 @@
     <string name="img_failed_load">预览加载失败</string>
     <string name="img_loading">正在加载预览</string>
     <string name="a11y_loading">正在加载</string>
+    <string name="core_persistence_push_hint">此服务器只在保持你连接时发送推送通知。输入 /persistence on 开启。</string>
     <string name="chat_relayed_via">（经由 %1$s）</string>
     <string name="perm_lan_title">你网络中的设备</string>
     <string name="perm_lan_desc">让 Heydrun 能连接家庭网络中的 IRC 服务器或 bouncer，并与同一网络中的人直接收发文件和聊天。互联网上的服务器不需要它。</string>

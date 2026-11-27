@@ -896,6 +896,14 @@ internal suspend fun IrcClient.handleMessageCommand(
                     }
                     send(IrcEvent.ServerText("*** " + tr(R.string.core_persistence_status,
                         word(msg.params.getOrNull(1)), word(msg.params.getOrNull(2)))))
+                    // Asked after registering for push: the server pushes only while it keeps us
+                    // connected, so say how to turn that on.
+                    if (persistenceHintPending) {
+                        persistenceHintPending = false
+                        if (msg.params.getOrNull(2).equals("OFF", ignoreCase = true)) {
+                            send(IrcEvent.ServerText("*** " + tr(R.string.core_persistence_push_hint)))
+                        }
+                    }
                 }
             }
             "SETNAME" -> {

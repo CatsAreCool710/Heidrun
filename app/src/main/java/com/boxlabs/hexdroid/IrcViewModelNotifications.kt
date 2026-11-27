@@ -120,6 +120,11 @@ internal fun IrcViewModel.maybeRegisterWebPush(netId: String) {
     // Sent on every registration rather than once per endpoint: a server may expire a subscription at any time
     viewModelScope.launch {
         runCatching { client.webPushRegister(sub.endpoint, sub.auth, sub.p256dh) }
+        // Ergo pushes only while it keeps you connected (always-on): check, and say if it's off.
+        if (client.hasCap("draft/persistence")) {
+            client.persistenceHintPending = true
+            runCatching { client.sendRaw("PERSISTENCE GET") }
+        }
     }
 }
 

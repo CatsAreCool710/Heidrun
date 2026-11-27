@@ -1199,6 +1199,7 @@
     <string name="img_failed_load">Не удалось загрузить превью</string>
     <string name="img_loading">Загрузка превью</string>
     <string name="a11y_loading">Загрузка</string>
+    <string name="core_persistence_push_hint">Этот сервер присылает push-уведомления, только пока держит вас на связи. Введите /persistence on, чтобы включить.</string>
     <string name="chat_relayed_via">(через %1$s)</string>
     <string name="perm_lan_title">Устройства в вашей сети</string>
     <string name="perm_lan_desc">Позволяет Heydrun подключаться к IRC-серверу или баунсеру в домашней сети и напрямую обмениваться файлами и чатами с людьми в той же сети. Серверам в интернете это не нужно.</string>

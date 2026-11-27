@@ -1199,6 +1199,7 @@
     <string name="img_failed_load">Não foi possível carregar a pré-visualização</string>
     <string name="img_loading">Carregando prévia</string>
     <string name="a11y_loading">Carregando</string>
+    <string name="core_persistence_push_hint">Este servidor só envia notificações push enquanto o mantém ligado. Escreva /persistence on para o ativar.</string>
     <string name="chat_relayed_via">(via %1$s)</string>
     <string name="perm_lan_title">Dispositivos na sua rede</string>
     <string name="perm_lan_desc">Permite ao Heydrun chegar a um servidor IRC ou bouncer na sua rede doméstica e trocar ficheiros e conversas diretamente com pessoas da mesma rede. Os servidores na internet não precisam disto.</string>

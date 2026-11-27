@@ -69,8 +69,11 @@
     <string name="settings_view_one_page">Pagina unica</string>
     <string name="settings_view_categories">Categorie</string>
     <string name="section_appearance">Aspetto</string>
-    <string name="section_landscape">Impostazioni barra laterale orizzontale</string>
-    <string name="section_portrait">Elenco nick in verticale</string>
+    <string name="section_landscape">Layout orizzontale</string>
+    <string name="section_portrait">Layout verticale</string>
+    <string name="chat_group_colours">Colori</string>
+    <string name="chat_group_messages">Messaggi</string>
+    <string name="chat_group_format">Ora e nick</string>
     <string name="section_highlights">Evidenziazioni</string>
     <string name="section_irc">IRC</string>
     <string name="section_notifications">Notifiche</string>

@@ -69,8 +69,11 @@
     <string name="settings_view_one_page">One page</string>
     <string name="settings_view_categories">Categories</string>
     <string name="section_appearance">Appearance</string>
-    <string name="section_landscape">Landscape Sidebar Settings</string>
-    <string name="section_portrait">Portrait Nicklist</string>
+    <string name="section_landscape">Landscape layout</string>
+    <string name="section_portrait">Portrait layout</string>
+    <string name="chat_group_colours">Colours</string>
+    <string name="chat_group_messages">Messages</string>
+    <string name="chat_group_format">Time and nicks</string>
     <string name="section_highlights">Highlights</string>
     <string name="section_irc">IRC</string>
     <string name="section_notifications">Notifications</string>

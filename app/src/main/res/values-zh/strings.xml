@@ -69,8 +69,11 @@
     <string name="settings_view_one_page">单页显示</string>
     <string name="settings_view_categories">分类显示</string>
     <string name="section_appearance">外观</string>
-    <string name="section_landscape">横向侧边栏设置</string>
-    <string name="section_portrait">竖向昵称列表</string>
+    <string name="section_landscape">横屏布局</string>
+    <string name="section_portrait">竖屏布局</string>
+    <string name="chat_group_colours">颜色</string>
+    <string name="chat_group_messages">消息</string>
+    <string name="chat_group_format">时间和昵称</string>
     <string name="section_highlights">高亮</string>
     <string name="section_irc">IRC</string>
     <string name="section_notifications">通知</string>

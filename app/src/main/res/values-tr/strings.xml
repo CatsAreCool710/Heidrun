@@ -69,8 +69,11 @@
     <string name="settings_view_one_page">Tek sayfa</string>
     <string name="settings_view_categories">Kategoriler</string>
     <string name="section_appearance">Görünüm</string>
-    <string name="section_landscape">Yatay Kenar Çubukları</string>
-    <string name="section_portrait">Dikey Kullanıcı Listesi</string>
+    <string name="section_landscape">Yatay düzen</string>
+    <string name="section_portrait">Dikey düzen</string>
+    <string name="chat_group_colours">Renkler</string>
+    <string name="chat_group_messages">Mesajlar</string>
+    <string name="chat_group_format">Saat ve rumuzlar</string>
     <string name="section_highlights">Vurgulamalar</string>
     <string name="section_irc">IRC</string>
     <string name="section_notifications">Bildirimler</string>

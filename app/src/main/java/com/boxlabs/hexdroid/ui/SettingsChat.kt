@@ -77,11 +77,11 @@ internal fun LazyListScope.chatSettings(
     onePage: Boolean,
 ) {
 if (onePage) item(key = "hdr_CHAT") { OnePageHeader(SettingsCategory.CHAT) }
+item(key = "chat_hdr_colours") { SettingsSubheading(stringResource(R.string.chat_group_colours)) }
 item(key = "set_18") {
     SettingToggle(stringResource(R.string.setting_colorise_nicks), s.colorizeNicks) { onUpdate { copy(colorizeNicks = !colorizeNicks) } }
     SettingToggle(stringResource(R.string.setting_show_nick_icons), s.showNickIcons) { onUpdate { copy(showNickIcons = !showNickIcons) } }
 }
-
 // Own nick colour: Auto (hash-based) or Custom (colour wheel)
 item(key = "set_19") {
     var showPicker by remember { mutableStateOf(false) }
@@ -147,11 +147,9 @@ item(key = "set_19") {
         }
     }
 }
-
 item(key = "set_20") {
     SettingToggle(stringResource(R.string.setting_mirc_colours), s.mircColorsEnabled) { onUpdate { copy(mircColorsEnabled = !mircColorsEnabled) } }
 }
-
 item(key = "set_21") {
     SettingToggle(stringResource(R.string.setting_ansi_colours), s.ansiColorsEnabled) { onUpdate { copy(ansiColorsEnabled = !ansiColorsEnabled) } }
 }
@@ -159,6 +157,15 @@ item(key = "set_22") {
     SettingToggle(stringResource(R.string.setting_art_detection), s.artDetectionEnabled) { onUpdate { copy(artDetectionEnabled = !artDetectionEnabled) } }
 }
 item(key = "set_23") { SettingToggle(stringResource(R.string.setting_color_channel_events), s.colorChannelEvents) { onUpdate { copy(colorChannelEvents = !colorChannelEvents) } } }
+item(key = "chat_hdr_messages") { SettingsSubheading(stringResource(R.string.chat_group_messages)) }
+item(key = "set_32") {
+    ChannelEventsCard(
+        s = s,
+        // The window applies wherever the filter is on, including a channel's own setting.
+        showWindow = s.smartFilter || state.channelPrefs.values.any { it.events?.smartFilter == true },
+        onUpdate = onUpdate,
+    )
+}
 item(key = "group_presence") {
     Column(Modifier.fillMaxWidth()) {
         SettingToggle(stringResource(R.string.setting_group_presence), s.groupPresence, description = stringResource(R.string.setting_group_presence_desc)) {
@@ -166,7 +173,6 @@ item(key = "group_presence") {
         }
     }
 }
-item(key = "set_24") { SettingToggle(stringResource(R.string.setting_show_topic_bar), s.showTopicBar) { onUpdate { copy(showTopicBar = !showTopicBar) } } }
 item(key = "open_first_unread") {
     Column(Modifier.fillMaxWidth()) {
         SettingToggle(stringResource(R.string.setting_open_first_unread), s.openAtFirstUnread, description = stringResource(R.string.setting_open_first_unread_desc)) {
@@ -181,6 +187,9 @@ item(key = "swipe_to_reply") {
         }
     }
 }
+item(key = "set_24") { SettingToggle(stringResource(R.string.setting_show_topic_bar), s.showTopicBar) { onUpdate { copy(showTopicBar = !showTopicBar) } } }
+item(key = "set_31") { SettingToggle(stringResource(R.string.setting_hide_motd), s.hideMotdOnConnect) { onUpdate { copy(hideMotdOnConnect = !hideMotdOnConnect) } } }
+item(key = "chat_hdr_format") { SettingsSubheading(stringResource(R.string.chat_group_format)) }
 item(key = "set_25") { SettingToggle(stringResource(R.string.setting_show_timestamps), s.showTimestamps) { onUpdate { copy(showTimestamps = !showTimestamps) } } }
 item(key = "set_26") {
     OutlinedTextField(
@@ -260,20 +269,10 @@ item(key = "set_30") {
         nickStyle = s.nickStyle,
     )
 }
-item(key = "set_31") { SettingToggle(stringResource(R.string.setting_hide_motd), s.hideMotdOnConnect) { onUpdate { copy(hideMotdOnConnect = !hideMotdOnConnect) } } }
-item(key = "set_32") {
-    ChannelEventsCard(
-        s = s,
-        // The window applies wherever the filter is on, including a channel's own setting.
-        showWindow = s.smartFilter || state.channelPrefs.values.any { it.events?.smartFilter == true },
-        onUpdate = onUpdate,
-    )
-}
-item(key = "set_33") { SectionTitle(stringResource(R.string.section_landscape)) }
+item(key = "set_33") { SettingsSubheading(stringResource(R.string.section_landscape)) }
 item(key = "set_34") { SettingToggle(stringResource(R.string.setting_show_buffers_default), s.defaultShowBufferList) { onUpdate { copy(defaultShowBufferList = !defaultShowBufferList) } } }
 item(key = "set_35") { SettingToggle(stringResource(R.string.setting_show_nicklist_default), s.defaultShowNickList) { onUpdate { copy(defaultShowNickList = !defaultShowNickList) } } }
-
-item(key = "set_36") { SectionTitle(stringResource(R.string.section_portrait)) }
+item(key = "set_36") { SettingsSubheading(stringResource(R.string.section_portrait)) }
 item(key = "set_37") {
     Column {
         SettingToggle(stringResource(R.string.setting_portrait_nicklist_overlay), s.portraitNicklistOverlay) {
@@ -286,8 +285,7 @@ item(key = "set_37") {
         )
     }
 }
-
-item(key = "set_38") { SectionTitle(stringResource(R.string.section_paste_guard)) }
+item(key = "set_38") { SettingsSubheading(stringResource(R.string.section_paste_guard)) }
 item(key = "set_39") {
     Column(Modifier.fillMaxWidth()) {
         SettingToggle(stringResource(R.string.setting_paste_guard), s.pasteGuardEnabled, description = stringResource(R.string.setting_paste_guard_desc)) {
@@ -323,4 +321,5 @@ item(key = "set_40") {
         )
     }
 }
+
 }

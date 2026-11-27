@@ -69,8 +69,11 @@
     <string name="settings_view_one_page">Eén pagina</string>
     <string name="settings_view_categories">Categorieën</string>
     <string name="section_appearance">Uiterlijk</string>
-    <string name="section_landscape">Liggende zijbalk instellingen</string>
-    <string name="section_portrait">Staande nicklijst</string>
+    <string name="section_landscape">Liggende indeling</string>
+    <string name="section_portrait">Staande indeling</string>
+    <string name="chat_group_colours">Kleuren</string>
+    <string name="chat_group_messages">Berichten</string>
+    <string name="chat_group_format">Tijd en nicks</string>
     <string name="section_highlights">Markeringen</string>
     <string name="section_irc">IRC</string>
     <string name="section_notifications">Meldingen</string>

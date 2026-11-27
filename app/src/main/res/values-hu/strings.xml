@@ -69,8 +69,11 @@
     <string name="settings_view_one_page">Egy oldal</string>
     <string name="settings_view_categories">Kategóriák</string>
     <string name="section_appearance">Megjelenés</string>
-    <string name="section_landscape">Vízszintes Oldalsáv Beállítások</string>
-    <string name="section_portrait">Függőleges Becenévlista</string>
+    <string name="section_landscape">Fekvő elrendezés</string>
+    <string name="section_portrait">Álló elrendezés</string>
+    <string name="chat_group_colours">Színek</string>
+    <string name="chat_group_messages">Üzenetek</string>
+    <string name="chat_group_format">Idő és becenevek</string>
     <string name="section_highlights">Kiemelések</string>
     <string name="section_irc">IRC</string>
     <string name="section_notifications">Értesítések</string>

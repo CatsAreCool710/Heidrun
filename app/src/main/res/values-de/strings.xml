@@ -69,8 +69,11 @@
     <string name="settings_view_one_page">Eine Seite</string>
     <string name="settings_view_categories">Kategorien</string>
     <string name="section_appearance">Darstellung</string>
-    <string name="section_landscape">Seitenleiste im Querformat</string>
-    <string name="section_portrait">Nickliste im Hochformat</string>
+    <string name="section_landscape">Querformat</string>
+    <string name="section_portrait">Hochformat</string>
+    <string name="chat_group_colours">Farben</string>
+    <string name="chat_group_messages">Nachrichten</string>
+    <string name="chat_group_format">Zeit und Nicks</string>
     <string name="section_highlights">Highlights</string>
     <string name="section_irc">IRC</string>
     <string name="section_notifications">Benachrichtigungen</string>

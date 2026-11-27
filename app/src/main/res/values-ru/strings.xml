@@ -69,8 +69,11 @@
     <string name="settings_view_one_page">Одна страница</string>
     <string name="settings_view_categories">Категории</string>
     <string name="section_appearance">Внешний вид</string>
-    <string name="section_landscape">Настройки горизонтальной боковой панели</string>
-    <string name="section_portrait">Список псевдонимов (вертикальный)</string>
+    <string name="section_landscape">Альбомная раскладка</string>
+    <string name="section_portrait">Книжная раскладка</string>
+    <string name="chat_group_colours">Цвета</string>
+    <string name="chat_group_messages">Сообщения</string>
+    <string name="chat_group_format">Время и ники</string>
     <string name="section_highlights">Выделения</string>
     <string name="section_irc">IRC</string>
     <string name="section_notifications">Уведомления</string>

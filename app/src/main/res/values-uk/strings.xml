@@ -69,8 +69,11 @@
     <string name="settings_view_one_page">Одна сторінка</string>
     <string name="settings_view_categories">Категорії</string>
     <string name="section_appearance">Вигляд</string>
-    <string name="section_landscape">Бічна панель у горизонтальному режимі</string>
-    <string name="section_portrait">Список ніків у вертикальному режимі</string>
+    <string name="section_landscape">Альбомне компонування</string>
+    <string name="section_portrait">Книжкове компонування</string>
+    <string name="chat_group_colours">Кольори</string>
+    <string name="chat_group_messages">Повідомлення</string>
+    <string name="chat_group_format">Час і ніки</string>
     <string name="section_highlights">Виділення</string>
     <string name="section_irc">IRC</string>
     <string name="section_notifications">Сповіщення</string>

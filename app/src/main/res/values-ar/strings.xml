@@ -69,8 +69,11 @@
     <string name="settings_view_one_page">صفحة واحدة</string>
     <string name="settings_view_categories">الفئات</string>
     <string name="section_appearance">المظهر</string>
-    <string name="section_landscape">الأشرطة الجانبية (أفقي)</string>
-    <string name="section_portrait">قائمة المستخدمين (عمودي)</string>
+    <string name="section_landscape">التخطيط الأفقي</string>
+    <string name="section_portrait">التخطيط العمودي</string>
+    <string name="chat_group_colours">الألوان</string>
+    <string name="chat_group_messages">الرسائل</string>
+    <string name="chat_group_format">الوقت والأسماء</string>
     <string name="section_highlights">التمييز</string>
     <string name="section_irc">IRC</string>
     <string name="section_notifications">الإشعارات</string>

@@ -69,8 +69,11 @@
     <string name="settings_view_one_page">Une seule page</string>
     <string name="settings_view_categories">Catégories</string>
     <string name="section_appearance">Apparence</string>
-    <string name="section_landscape">Barres latérales (Paysage)</string>
-    <string name="section_portrait">Liste de pseudos (Portrait)</string>
+    <string name="section_landscape">Disposition en paysage</string>
+    <string name="section_portrait">Disposition en portrait</string>
+    <string name="chat_group_colours">Couleurs</string>
+    <string name="chat_group_messages">Messages</string>
+    <string name="chat_group_format">Heure et pseudos</string>
     <string name="section_highlights">Surlignages</string>
     <string name="section_irc">IRC</string>
     <string name="section_notifications">Notifications</string>

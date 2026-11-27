@@ -69,8 +69,11 @@
     <string name="settings_view_one_page">한 페이지</string>
     <string name="settings_view_categories">카테고리</string>
     <string name="section_appearance">외관</string>
-    <string name="section_landscape">가로 사이드바 설정</string>
-    <string name="section_portrait">세로 닉 목록</string>
+    <string name="section_landscape">가로 모드 배치</string>
+    <string name="section_portrait">세로 모드 배치</string>
+    <string name="chat_group_colours">색상</string>
+    <string name="chat_group_messages">메시지</string>
+    <string name="chat_group_format">시간과 닉네임</string>
     <string name="section_highlights">강조 표시</string>
     <string name="section_irc">IRC</string>
     <string name="section_notifications">알림</string>

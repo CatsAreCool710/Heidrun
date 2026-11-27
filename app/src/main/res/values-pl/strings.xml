@@ -69,8 +69,11 @@
     <string name="settings_view_one_page">Jedna strona</string>
     <string name="settings_view_categories">Kategorie</string>
     <string name="section_appearance">Wygląd</string>
-    <string name="section_landscape">Ustawienia paska bocznego poziomo</string>
-    <string name="section_portrait">Lista nicków pionowo</string>
+    <string name="section_landscape">Układ poziomy</string>
+    <string name="section_portrait">Układ pionowy</string>
+    <string name="chat_group_colours">Kolory</string>
+    <string name="chat_group_messages">Wiadomości</string>
+    <string name="chat_group_format">Czas i nicki</string>
     <string name="section_highlights">Podświetlenia</string>
     <string name="section_irc">IRC</string>
     <string name="section_notifications">Powiadomienia</string>

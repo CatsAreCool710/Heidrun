@@ -420,8 +420,8 @@ class SettingsRepository(private val ctx: Context) {
                 mentionSoundInView = o.optBoolean("mentionSoundInView", true),
                 notifyWhileOpen = o.optBoolean("notifyWhileOpen", true),
                 backgroundSoundRoute = runCatching {
-                    com.boxlabs.hexdroid.BackgroundSoundRoute.valueOf(o.optString("backgroundSoundRoute", "SAME_AS_APP"))
-                }.getOrDefault(com.boxlabs.hexdroid.BackgroundSoundRoute.SAME_AS_APP),
+                    com.boxlabs.hexdroid.BackgroundSoundRoute.valueOf(o.optString("notificationSoundRoute", "ANDROID"))
+                }.getOrDefault(com.boxlabs.hexdroid.BackgroundSoundRoute.ANDROID),
                 appHapticsOff = o.optJSONArray("appHapticsOff")?.let { a ->
                     (0 until a.length()).mapNotNull { a.optString(it).takeIf { s -> s.isNotBlank() } }.toSet()
                 } ?: emptySet(),
@@ -610,7 +610,7 @@ class SettingsRepository(private val ctx: Context) {
         o.put("appHapticsOff", JSONArray(s.appHapticsOff.sorted()))
         o.put("mentionSoundInView", s.mentionSoundInView)
         o.put("notifyWhileOpen", s.notifyWhileOpen)
-        o.put("backgroundSoundRoute", s.backgroundSoundRoute.name)
+        o.put("notificationSoundRoute", s.backgroundSoundRoute.name)
         o.put("appSoundCustom", JSONObject(s.appSoundCustom))
         o.put("appSoundVolume", s.appSoundVolume.toDouble())
         o.put("appSoundStream", s.appSoundStream.name)

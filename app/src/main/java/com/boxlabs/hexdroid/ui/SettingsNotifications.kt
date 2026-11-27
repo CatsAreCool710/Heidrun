@@ -166,8 +166,8 @@ item(key = "background_sound_route") {
         ChoicePicker(
             label = stringResource(R.string.setting_bg_sound),
             choices = listOf(
-                com.boxlabs.hexdroid.BackgroundSoundRoute.SAME_AS_APP to stringResource(R.string.setting_bg_sound_same),
                 com.boxlabs.hexdroid.BackgroundSoundRoute.ANDROID to stringResource(R.string.setting_bg_sound_android),
+                com.boxlabs.hexdroid.BackgroundSoundRoute.SAME_AS_APP to stringResource(R.string.setting_bg_sound_same),
             ),
             current = s.backgroundSoundRoute,
         ) { v -> onUpdate { copy(backgroundSoundRoute = v) } }

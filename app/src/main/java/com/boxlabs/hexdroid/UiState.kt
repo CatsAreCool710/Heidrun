@@ -432,7 +432,7 @@ data class UiSettings(
     /** Post notifications for other conversations while Heydrun is open; when off, only their sound plays. */
     val notifyWhileOpen: Boolean = true,
     /** How mention, highlight word and private message notifications sound while Heydrun isn't open. */
-    val backgroundSoundRoute: BackgroundSoundRoute = BackgroundSoundRoute.SAME_AS_APP,
+    val backgroundSoundRoute: BackgroundSoundRoute = BackgroundSoundRoute.ANDROID,
     /** Events whose vibration is off, by the same names as [appSoundsOff]; separate, so one can vibrate without a sound. */
     val appHapticsOff: Set<String> = emptySet(),
     /** Sounds the user picked in place of Heydrun's, by [AppSound.toggle], as content URIs. */

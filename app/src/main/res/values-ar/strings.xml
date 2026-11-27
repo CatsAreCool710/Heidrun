@@ -1027,8 +1027,8 @@
 
     <!-- Channel list user count filter -->
     <string name="list_users_filter_label">المستخدمون:</string>
-    <string name="list_users_min">الحد الأدنى</string>
-    <string name="list_users_max">الحد الأقصى</string>
+    <string name="list_users_min">الحد الأدنى للمستخدمين</string>
+    <string name="list_users_max">الحد الأقصى للمستخدمين</string>
     <string name="list_users_server_hint">اضغط «تطبيق» لإعادة الجلب بهذه الحدود</string>
     <string name="list_users_local_hint">يُرشّح القائمة المحمّلة (لا يستطيع هذا الخادم الترشيح حسب الحجم من جانبه)</string>
     <string name="list_users_apply">تطبيق</string>

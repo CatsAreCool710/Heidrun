@@ -1027,8 +1027,8 @@
 
     <!-- Channel list user count filter -->
     <string name="list_users_filter_label">사용자:</string>
-    <string name="list_users_min">최소</string>
-    <string name="list_users_max">최대</string>
+    <string name="list_users_min">최소 사용자 수</string>
+    <string name="list_users_max">최대 사용자 수</string>
     <string name="list_users_server_hint">이 범위로 다시 가져오려면 적용을 누르세요</string>
     <string name="list_users_local_hint">불러온 목록을 거릅니다 (이 서버는 서버 쪽에서 크기로 거를 수 없습니다)</string>
     <string name="list_users_apply">적용</string>

@@ -1027,8 +1027,8 @@
 
     <!-- Channel list user count filter -->
     <string name="list_users_filter_label">Utenti:</string>
-    <string name="list_users_min">Min</string>
-    <string name="list_users_max">Max</string>
+    <string name="list_users_min">Minimo di utenti</string>
+    <string name="list_users_max">Massimo di utenti</string>
     <string name="list_users_server_hint">tocca Applica per riscaricare con questi limiti</string>
     <string name="list_users_local_hint">Filtra la lista caricata (questo server non può filtrare per dimensione lato server)</string>
     <string name="list_users_apply">Applica</string>

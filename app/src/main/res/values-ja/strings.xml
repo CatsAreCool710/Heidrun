@@ -1027,8 +1027,8 @@
 
     <!-- Channel list user count filter -->
     <string name="list_users_filter_label">ユーザー:</string>
-    <string name="list_users_min">最小</string>
-    <string name="list_users_max">最大</string>
+    <string name="list_users_min">最小ユーザー数</string>
+    <string name="list_users_max">最大ユーザー数</string>
     <string name="list_users_server_hint">この範囲で取得し直すには「適用」をタップしてください</string>
     <string name="list_users_local_hint">読み込み済みの一覧を絞り込みます (このサーバーはサーバー側でサイズによる絞り込みができません)</string>
     <string name="list_users_apply">適用</string>

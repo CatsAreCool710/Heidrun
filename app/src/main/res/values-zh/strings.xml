@@ -1027,8 +1027,8 @@
 
     <!-- Channel list user count filter -->
     <string name="list_users_filter_label">用户：</string>
-    <string name="list_users_min">最小</string>
-    <string name="list_users_max">最大</string>
+    <string name="list_users_min">最少用户数</string>
+    <string name="list_users_max">最多用户数</string>
     <string name="list_users_server_hint">点按「应用」以按此范围重新获取</string>
     <string name="list_users_local_hint">筛选已加载的列表（此服务器无法在服务端按人数筛选）</string>
     <string name="list_users_apply">应用</string>

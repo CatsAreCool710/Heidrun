@@ -1013,8 +1013,8 @@
 
     <!-- Channel list user count filter -->
     <string name="list_users_filter_label">Users:</string>
-    <string name="list_users_min">Min</string>
-    <string name="list_users_max">Max</string>
+    <string name="list_users_min">Minimum users</string>
+    <string name="list_users_max">Maximum users</string>
     <string name="list_users_server_hint">tap Apply to refetch with these limits</string>
     <string name="list_users_local_hint">Filters the loaded list (this server can\'t filter by size remotely)</string>
     <string name="list_users_apply">Apply</string>

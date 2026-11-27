@@ -116,147 +116,6 @@ fun ListScreen(
                 .padding(horizontal = 12.dp, vertical = 10.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            // Search field
-            OutlinedTextField(
-                value = state.listFilter,
-                onValueChange = onFilterChange,
-                label = { Text(stringResource(R.string.list_search_hint)) },
-                singleLine = true,
-                modifier = Modifier.fillMaxWidth(),
-            )
-
-            // User count range filter
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    stringResource(R.string.list_users_filter_label),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                OutlinedTextField(
-                    value = minUsersText,
-                    onValueChange = { if (it.all(Char::isDigit) && it.length <= 6) minUsersText = it },
-                    label = { Text(stringResource(R.string.list_users_min)) },
-                    singleLine = true,
-                    modifier = Modifier.weight(1f),
-                    keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(
-                        keyboardType = androidx.compose.ui.text.input.KeyboardType.Number
-                    ),
-                )
-                Text("–", style = MaterialTheme.typography.bodyMedium)
-                OutlinedTextField(
-                    value = maxUsersText,
-                    onValueChange = { if (it.all(Char::isDigit) && it.length <= 6) maxUsersText = it },
-                    label = { Text(stringResource(R.string.list_users_max)) },
-                    singleLine = true,
-                    modifier = Modifier.weight(1f),
-                    keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(
-                        keyboardType = androidx.compose.ui.text.input.KeyboardType.Number
-                    ),
-                )
-            }
-
-            // Explain where the user-count bounds take effect, and (when server-side) give an
-            // explicit Apply control so it's clear a refetch happens. With ELIST the bounds go
-            // into the LIST query itself ("LIST >min,<max"); without it they filter the
-            // already-downloaded list locally.
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    if (state.listElistUserFilter)
-                        stringResource(R.string.list_users_server_hint)
-                    else
-                        stringResource(R.string.list_users_local_hint),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.weight(1f),
-                )
-                if (state.listElistUserFilter) {
-                    TextButton(onClick = { onRefresh(minUsers, maxUsers) }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
-                        Text(stringResource(R.string.list_users_apply))
-                    }
-                }
-            }
-
-            // Sort chips row
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    stringResource(R.string.list_sort_label),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                SortChip(
-                    label = stringResource(R.string.list_sort_size),
-                    activeAsc  = sort == "size_asc",
-                    activeDesc = sort == "size_desc",
-                    onClickDesc = { onSortChange("size_desc") },
-                    onClickAsc  = { onSortChange("size_asc")  },
-                )
-                SortChip(
-                    label = stringResource(R.string.list_sort_name),
-                    activeAsc  = sort == "name_asc",
-                    activeDesc = sort == "name_desc",
-                    onClickDesc = { onSortChange("name_desc") },
-                    onClickAsc  = { onSortChange("name_asc")  },
-                )
-            }
-
-            // Status row
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                if (state.listInProgress) {
-                    CircularProgressIndicator(modifier = Modifier.size(14.dp).clearAndSetSemantics {}, strokeWidth = 2.dp)
-                    val loadingText = stringResource(R.string.list_loading, state.channelDirectory.size)
-                    Text(
-                        loadingText,
-                        style = MaterialTheme.typography.bodySmall,
-                    )
-                } else {
-                    // Read out when the list finishes loading or the filter changes it.
-                    val countText = stringResource(R.string.list_count, items.size, state.channelDirectory.size)
-                    Text(
-                        countText,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.announcedWhenSettled(countText),
-                    )
-                }
-            }
-
-            // RPL_TRYAGAIN (263): the server rate-limited LIST, commonly SECURELIST
-            // refusing LIST for the first N seconds after connect. Show the reason and a
-            // retry so the user isn't left staring at a short or empty directory.
-            state.listTryAgainMessage?.let { msg ->
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .background(MaterialTheme.colorScheme.surfaceVariant)
-                        .padding(horizontal = 12.dp, vertical = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Text(
-                        msg,
-                        style = MaterialTheme.typography.bodySmall,
-                        modifier = Modifier.weight(1f).announcedError(msg),
-                    )
-                    TextButton(onClick = { onRefresh(minUsers, maxUsers) }, modifier = Modifier.focusHighlight()) {
-                        Text(stringResource(R.string.list_retry))
-                    }
-                }
-            }
-
-            HorizontalDivider()
-
             // Keep the list pinned to the top when the user changes sort/filter/bounds.
             val listState = rememberLazyListState()
             LaunchedEffect(sort, filter, minUsers, maxUsers) {
@@ -268,7 +127,153 @@ fun ListScreen(
                 listState.scrollToItem(0)
             }
 
+            // The filters scroll with the list, as its first item, so at large text sizes or with
+            // the keyboard up they don't fill the screen and leave the channels no room.
             LazyColumn(state = listState, modifier = Modifier.fillMaxSize()) {
+                item(key = "filters") {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    // Search field
+                    OutlinedTextField(
+                        value = state.listFilter,
+                        onValueChange = onFilterChange,
+                        label = { Text(stringResource(R.string.list_search_hint)) },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+
+                    // User count range filter
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            stringResource(R.string.list_users_filter_label),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        OutlinedTextField(
+                            value = minUsersText,
+                            onValueChange = { if (it.all(Char::isDigit) && it.length <= 6) minUsersText = it },
+                            label = { Text(stringResource(R.string.list_users_min)) },
+                            singleLine = true,
+                            modifier = Modifier.weight(1f),
+                            keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(
+                                keyboardType = androidx.compose.ui.text.input.KeyboardType.Number
+                            ),
+                        )
+                        Text("–", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.clearAndSetSemantics {})
+                        OutlinedTextField(
+                            value = maxUsersText,
+                            onValueChange = { if (it.all(Char::isDigit) && it.length <= 6) maxUsersText = it },
+                            label = { Text(stringResource(R.string.list_users_max)) },
+                            singleLine = true,
+                            modifier = Modifier.weight(1f),
+                            keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(
+                                keyboardType = androidx.compose.ui.text.input.KeyboardType.Number
+                            ),
+                        )
+                    }
+
+                    // Explain where the user-count bounds take effect, and (when server-side) give an
+                    // explicit Apply control so it's clear a refetch happens. With ELIST the bounds go
+                    // into the LIST query itself ("LIST >min,<max"); without it they filter the
+                    // already-downloaded list locally.
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            if (state.listElistUserFilter)
+                                stringResource(R.string.list_users_server_hint)
+                            else
+                                stringResource(R.string.list_users_local_hint),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.weight(1f),
+                        )
+                        if (state.listElistUserFilter) {
+                            TextButton(onClick = { onRefresh(minUsers, maxUsers) }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
+                                Text(stringResource(R.string.list_users_apply))
+                            }
+                        }
+                    }
+
+                    // Sort chips row
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            stringResource(R.string.list_sort_label),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        SortChip(
+                            label = stringResource(R.string.list_sort_size),
+                            activeAsc  = sort == "size_asc",
+                            activeDesc = sort == "size_desc",
+                            onClickDesc = { onSortChange("size_desc") },
+                            onClickAsc  = { onSortChange("size_asc")  },
+                        )
+                        SortChip(
+                            label = stringResource(R.string.list_sort_name),
+                            activeAsc  = sort == "name_asc",
+                            activeDesc = sort == "name_desc",
+                            onClickDesc = { onSortChange("name_desc") },
+                            onClickAsc  = { onSortChange("name_asc")  },
+                        )
+                    }
+
+                    // Status row
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        if (state.listInProgress) {
+                            CircularProgressIndicator(modifier = Modifier.size(14.dp).clearAndSetSemantics {}, strokeWidth = 2.dp)
+                            val loadingText = stringResource(R.string.list_loading, state.channelDirectory.size)
+                            Text(
+                                loadingText,
+                                style = MaterialTheme.typography.bodySmall,
+                            )
+                        } else {
+                            // Read out when the list finishes loading or the filter changes it.
+                            val countText = stringResource(R.string.list_count, items.size, state.channelDirectory.size)
+                            Text(
+                                countText,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.announcedWhenSettled(countText),
+                            )
+                        }
+                    }
+
+                    // RPL_TRYAGAIN (263): the server rate-limited LIST, commonly SECURELIST
+                    // refusing LIST for the first N seconds after connect. Show the reason and a
+                    // retry so the user isn't left staring at a short or empty directory.
+                    state.listTryAgainMessage?.let { msg ->
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .background(MaterialTheme.colorScheme.surfaceVariant)
+                                .padding(horizontal = 12.dp, vertical = 8.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            Text(
+                                msg,
+                                style = MaterialTheme.typography.bodySmall,
+                                modifier = Modifier.weight(1f).announcedError(msg),
+                            )
+                            TextButton(onClick = { onRefresh(minUsers, maxUsers) }, modifier = Modifier.focusHighlight()) {
+                                Text(stringResource(R.string.list_retry))
+                            }
+                        }
+                    }
+
+                    HorizontalDivider()
+                    }
+                }
                 // `items` is already deduped by channel in the memoized block above, so the
                 // key lambda is safe (duplicate keys make Compose throw from its measure pass
                 // and crash on fling).

@@ -313,7 +313,15 @@ internal suspend fun IrcClient.handleMessageCommand(
                             }
                             "CLIENTINFO" -> {
                                 ctcpLastReplyMs[senderKey] = now
-                                val reply = "CLIENTINFO ACTION PING VERSION TIME FINGER USERINFO CLIENTINFO SOURCE DCC"
+                                val reply = "CLIENTINFO ACTION PING VERSION TIME FINGER USERINFO CLIENTINFO SOURCE ERRMSG DCC"
+                                sendCtcpReply(safeSender, reply)
+                                send(IrcEvent.CtcpExchange(fromNick = safeSender, request = ctcpContent, reply = reply))
+                                return
+                            }
+                            "ERRMSG" -> {
+                                ctcpLastReplyMs[senderKey] = now
+                                val asked = ctcpContent.substringAfter(' ', "").take(200)
+                                val reply = "ERRMSG $asked :No error"
                                 sendCtcpReply(safeSender, reply)
                                 send(IrcEvent.CtcpExchange(fromNick = safeSender, request = ctcpContent, reply = reply))
                                 return

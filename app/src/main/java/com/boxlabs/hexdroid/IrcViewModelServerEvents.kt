@@ -222,11 +222,9 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                                     "bad password", "password incorrect",
                                     "password mismatch", "invalid password",
                                 ) ||
-                                // connection-limit
-                                anyMatches(
-                                    "too many connections", "too many clients", "too many users",
-                                    "connection limit", "max clients",
-                                ) ||
+                                // Connection limits ("too many connections" and the like) aren't
+                                // here: they're per address and pass, often when our own old
+                                // session times out, so the usual reconnect backoff handles them.
                                 // access-denied
                                 anyMatches("access denied", "not authorized", "not authorised")
                             if (tlsUnrecoverable) {

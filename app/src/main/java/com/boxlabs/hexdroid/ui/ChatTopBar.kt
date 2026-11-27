@@ -18,7 +18,6 @@
 
 package com.boxlabs.hexdroid.ui
 
-import android.annotation.SuppressLint
 import android.content.res.Configuration
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -520,42 +519,15 @@ internal fun ChatTopBar(
                         // About (size-4) and after Disconnect (size-2).
                         val dividerAfter = setOf(entries.size - 4, entries.size - 2)
 
-                        // Budget: screen height less the top bar the menu hangs from,
-                        // the system bars, the menu's own 8dp top/bottom padding, and
-                        // the two dividers.
-                        // The configuration's height leaves out the system bars; the window's doesn't.
-                        @SuppressLint("ConfigurationScreenWidthHeight")
-                        val menuBudgetDp = (cfg.screenHeightDp - 96 - 16 - 2).toFloat()
-                        val rowHeightDp = (menuBudgetDp / entries.size.coerceAtLeast(1))
-                            .coerceAtMost(34f)
-                            .coerceAtLeast(28f)
-                            .dp
-                        // Padding tracks the row height so the label stays centred and
-                        // the text never touches the divider above it.
-                        val rowPadV = ((rowHeightDp.value - 20f) / 2f).coerceIn(2f, 7f).dp
-
-                        @Composable
-                        fun MenuRow(label: String, enabled: Boolean = true, onClick: () -> Unit) {
-                            Box(
-                                Modifier
-                                    .fillMaxWidth()
-                                    .heightIn(min = rowHeightDp)
-                                    .focusHighlight()
-                                    .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
-                                    .padding(horizontal = 16.dp, vertical = rowPadV),
-                                contentAlignment = Alignment.CenterStart
-                            ) {
-                                Text(
-                                    label,
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = if (enabled) MaterialTheme.colorScheme.onSurface
-                                            else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
-                                )
-                            }
-                        }
-
+                        // Material's own menu rows: 48dp each, and the menu scrolls when they
+                        // don't all fit, rather than squeezing rows below a usable size.
                         entries.forEachIndexed { idx, e ->
-                            MenuRow(e.label, enabled = e.enabled, onClick = e.onClick)
+                            DropdownMenuItem(
+                                text = { Text(e.label) },
+                                onClick = e.onClick,
+                                enabled = e.enabled,
+                                modifier = Modifier.focusHighlight(),
+                            )
                             if (idx in dividerAfter) HorizontalDivider()
                         }
                     }

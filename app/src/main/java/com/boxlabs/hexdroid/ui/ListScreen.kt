@@ -21,6 +21,7 @@
 
 package com.boxlabs.hexdroid.ui
 
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -37,6 +38,8 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -48,6 +51,7 @@ import androidx.compose.ui.unit.dp
 import com.boxlabs.hexdroid.UiState
 import androidx.compose.ui.res.stringResource
 import com.boxlabs.hexdroid.R
+import kotlinx.coroutines.launch
 
 @Composable
 fun ListScreen(
@@ -94,12 +98,27 @@ fun ListScreen(
         }
     }
 
+    // Up here so the top bar's Search can reach the list and its search field.
+    val listState = rememberLazyListState()
+    val searchFocus = remember { FocusRequester() }
+    val listScope = rememberCoroutineScope()
+
     Scaffold(
         topBar = {
             TopAppBar(
                 title = { Text(stringResource(R.string.list_channels_title), modifier = Modifier.semantics { heading() }) },
                 navigationIcon = { IconButton(onClick = onBack, modifier = Modifier.tvInitialFocus().focusHighlight()) { SymbolIcon("←", stringResource(R.string.back)) } },
                 actions = {
+                    // The filters scroll with the list; this brings them back from anywhere in it,
+                    // as a top bar's search does in Gmail or Messages.
+                    IconButton(onClick = {
+                        listScope.launch {
+                            listState.scrollToItem(0)
+                            runCatching { searchFocus.requestFocus() }
+                        }
+                    }, modifier = Modifier.focusHighlight(CircleShape)) {
+                        Icon(Icons.Default.Search, contentDescription = stringResource(R.string.list_search_hint))
+                    }
                     IconButton(onClick = { onRefresh(minUsers, maxUsers) }, modifier = Modifier.focusHighlight()) { SymbolIcon("⟳", stringResource(R.string.chat_refresh)) }
                     IconButton(onClick = onOpenSettings, modifier = Modifier.focusHighlight(CircleShape)) { SymbolIcon("⚙", stringResource(R.string.menu_settings)) }
                 }
@@ -117,14 +136,14 @@ fun ListScreen(
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             // Keep the list pinned to the top when the user changes sort/filter/bounds.
-            val listState = rememberLazyListState()
             LaunchedEffect(sort, filter, minUsers, maxUsers) {
                 listState.scrollToItem(0)
             }
 
-            // Snap to the top both when a load begins AND when it finishes.
+            // To the top when a load begins, and when it finishes only if the reader is still near
+            // the top: moving them away from where they're reading loses their place.
             LaunchedEffect(state.listInProgress) {
-                listState.scrollToItem(0)
+                if (state.listInProgress || listState.firstVisibleItemIndex <= 1) listState.scrollToItem(0)
             }
 
             // The filters scroll with the list, as its first item, so at large text sizes or with
@@ -138,7 +157,7 @@ fun ListScreen(
                         onValueChange = onFilterChange,
                         label = { Text(stringResource(R.string.list_search_hint)) },
                         singleLine = true,
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().focusRequester(searchFocus),
                     )
 
                     // User count range filter

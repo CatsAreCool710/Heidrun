@@ -256,7 +256,7 @@
     <string name="notif_play_mention_cd">メンション通知の音を再生</string>
     <string name="notif_play_pm_cd">プライベートメッセージ通知の音を再生</string>
     <string name="notif_play_word_cd">ハイライト語の通知音を再生</string>
-    <string name="notif_preview_quiet">サイレントモードやおやすみモードでは、Heydrun を開いていないときこの通知は鳴りません。それでも聞くには「Heydrun を開いていないときはユーザー補助の音量を使う」をオンにしてください。</string>
+    <string name="notif_preview_quiet">音声チャンネルが「通知」のため、サイレントやおやすみモードでは鳴りません。それでも聞くには「アプリで音を鳴らす」で音声チャンネルを「ユーザー補助」か「アラーム」にしてください。</string>
     <string name="vibrate_preview_mention">メンションをプレビュー</string>
     <string name="vibrate_preview_pm">プライベートメッセージをプレビュー</string>
     <string name="vibrate_preview_mention_cd">メンションの振動をプレビュー</string>
@@ -265,8 +265,10 @@
     <string name="setting_mention_in_view_desc">表示中の会話でのメンションやプライベートメッセージは通知されません。代わりにその音を鳴らし、「メンションで振動」がオンなら振動します。アプリ内サウンドがオフでも鳴ります。</string>
     <string name="setting_notify_while_open">Heydrun を開いている間も通知</string>
     <string name="setting_notify_while_open_desc">他の会話のメンションと個人メッセージは、Heydrun を開いている間も通知を表示します。開いている間の音はアプリ独自の音で、選んだ音声チャンネルで鳴ります。離れると通知の音が鳴ります。オフにすると、アプリを離れるまで音だけが鳴ります。</string>
-    <string name="setting_notify_a11y_volume">Heydrun を開いていないときはユーザー補助の音量を使う</string>
-    <string name="setting_notify_a11y_volume_desc">既定ではオフ。メンション、ハイライト語、個人メッセージの通知を、スマホがサイレントやバイブ、おやすみモードでもスクリーンリーダーの音量で鳴らします。「通知カテゴリ」で音なしにしたカテゴリは鳴りません。Heydrun を開いている間は、代わりに音声チャンネルに従います。</string>
+    <string name="setting_bg_sound">Heydrun を開いていないときの通知音</string>
+    <string name="setting_bg_sound_same">アプリ内と同じ</string>
+    <string name="setting_bg_sound_android">Android の設定どおり</string>
+    <string name="setting_bg_sound_desc">メンション、ハイライト語、個人メッセージ。「アプリ内と同じ」は各カテゴリの音を「アプリで音を鳴らす」の音声チャンネルで鳴らすため、ユーザー補助・メディア・アラームはサイレントでも、ユーザー補助とアラームはおやすみモードでも鳴ります。「Android の設定どおり」は多くのアプリと同様、着信音の設定とおやすみモードに従います。どちらでも「通知カテゴリ」で音なしにしたカテゴリは鳴りません。</string>
     <string name="setting_app_sounds">アプリ内でサウンドを再生</string>
     <string name="setting_app_sounds_desc">Heydrun を開いている間、通知では鳴らないものに短いサウンドを鳴らします: 表示中の会話のメッセージ、自分のメッセージ、接続と切断。</string>
     <string name="setting_app_haptics">アプリ内でバイブレーション</string>

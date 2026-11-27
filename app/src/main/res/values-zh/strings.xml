@@ -256,7 +256,7 @@
     <string name="notif_play_mention_cd">播放提及通知的提示音</string>
     <string name="notif_play_pm_cd">播放私信通知的提示音</string>
     <string name="notif_play_word_cd">播放高亮词通知声音</string>
-    <string name="notif_preview_quiet">静音或勿扰模式会让 Heydrun 未打开时的此通知保持无声。开启“Heydrun 未打开时使用无障碍音量”即可仍然听到。</string>
+    <string name="notif_preview_quiet">你的声音通道是“通知”，所以静音或勿扰模式会让它无声。在“在应用中播放声音”中将声音通道设为“无障碍”或“闹钟”即可仍然听到。</string>
     <string name="vibrate_preview_mention">预览提及</string>
     <string name="vibrate_preview_pm">预览私信</string>
     <string name="vibrate_preview_mention_cd">预览提及的振动</string>
@@ -265,8 +265,10 @@
     <string name="setting_mention_in_view_desc">你正在查看的对话中的提及或私信不会显示通知。此选项改为播放其提示音，开启“提及时振动”时还会振动，即使应用内声音已关闭。</string>
     <string name="setting_notify_while_open">Heydrun 打开时也通知</string>
     <string name="setting_notify_while_open_desc">即使 Heydrun 处于打开状态，其他对话中的提及和私信也会显示通知。打开时使用应用自己的声音，并在你选择的声音通道播放；离开后播放通知的声音。关闭时，在离开应用前只播放声音。</string>
-    <string name="setting_notify_a11y_volume">Heydrun 未打开时使用无障碍音量</string>
-    <string name="setting_notify_a11y_volume_desc">默认关闭。即使手机处于静音、振动或勿扰模式，提及、高亮词和私信通知也会以读屏软件的音量播放声音。在“通知类别”中设为无声的类别保持安静。Heydrun 打开时，其声音改为使用声音通道。</string>
+    <string name="setting_bg_sound">Heydrun 未打开时的通知声音</string>
+    <string name="setting_bg_sound_same">与应用内相同</string>
+    <string name="setting_bg_sound_android">按 Android 的设置</string>
+    <string name="setting_bg_sound_desc">提及、高亮词和私信。“与应用内相同”会在“在应用中播放声音”的声音通道上播放各类别的声音，因此无障碍、媒体或闹钟在静音模式下也会响，无障碍和闹钟在勿扰模式下也会响。“按 Android 的设置”像大多数应用一样遵循响铃模式和勿扰模式。无论哪种，在“通知类别”中设为无声的类别都保持安静。</string>
     <string name="setting_app_sounds">在应用内播放声音</string>
     <string name="setting_app_sounds_desc">Heydrun 打开时，为通知不会提醒的事情播放简短的声音：屏幕上对话中的消息、你自己的消息，以及连接和断开。</string>
     <string name="setting_app_haptics">在应用内振动</string>

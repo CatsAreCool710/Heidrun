@@ -90,7 +90,8 @@ item(key = "notif_sound_preview") {
     val quietText = stringResource(R.string.notif_preview_quiet)
     // Says why nothing plays, when silent mode or Do Not Disturb would keep the notification quiet.
     fun preview(pm: Boolean, word: Boolean = false) {
-        if (!com.boxlabs.hexdroid.NotificationHelper(ctx).previewChannelSound(pm = pm, word = word)) {
+        // On the Sound channel, as these sound while Heydrun is open.
+        if (!com.boxlabs.hexdroid.NotificationHelper(ctx).previewChannelSound(pm = pm, word = word, stream = s.appSoundStream)) {
             android.widget.Toast.makeText(ctx, quietText, android.widget.Toast.LENGTH_LONG).show()
         }
     }
@@ -123,11 +124,17 @@ item(key = "notify_while_open") {
         }
     }
 }
-item(key = "notify_a11y_volume") {
+item(key = "background_sound_route") {
     Column(Modifier.fillMaxWidth()) {
-        SettingToggle(stringResource(R.string.setting_notify_a11y_volume), s.notifyAtAccessibilityVolume, description = stringResource(R.string.setting_notify_a11y_volume_desc)) {
-            onUpdate { copy(notifyAtAccessibilityVolume = !notifyAtAccessibilityVolume) }
-        }
+        ChoicePicker(
+            label = stringResource(R.string.setting_bg_sound),
+            choices = listOf(
+                com.boxlabs.hexdroid.BackgroundSoundRoute.SAME_AS_APP to stringResource(R.string.setting_bg_sound_same),
+                com.boxlabs.hexdroid.BackgroundSoundRoute.ANDROID to stringResource(R.string.setting_bg_sound_android),
+            ),
+            current = s.backgroundSoundRoute,
+        ) { v -> onUpdate { copy(backgroundSoundRoute = v) } }
+        Text(stringResource(R.string.setting_bg_sound_desc), style = MaterialTheme.typography.bodySmall)
     }
 }
 item(key = "set_65") { SettingToggle(stringResource(R.string.setting_vibrate_highlight), s.vibrateOnHighlight) { onUpdate { copy(vibrateOnHighlight = !vibrateOnHighlight) } } }

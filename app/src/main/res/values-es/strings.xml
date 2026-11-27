@@ -256,7 +256,7 @@
     <string name="notif_play_mention_cd">Reproducir el sonido de notificación de menciones</string>
     <string name="notif_play_pm_cd">Reproducir el sonido de notificación de mensajes privados</string>
     <string name="notif_play_word_cd">Reproducir el sonido de notificación de palabras destacadas</string>
-    <string name="notif_preview_quiet">El modo silencio o No molestar mantiene esta notificación en silencio cuando Heydrun no está abierto. Activa «Usar el volumen de accesibilidad cuando Heydrun no está abierto» para oírla igualmente.</string>
+    <string name="notif_preview_quiet">Tu canal de sonido es Notificación, así que el modo silencio o No molestar lo silencia. Elige Accesibilidad o Alarma como canal de sonido, en Reproducir sonidos en la app, para oírlo igualmente.</string>
     <string name="vibrate_preview_mention">Vista previa de mención</string>
     <string name="vibrate_preview_pm">Vista previa de mensaje privado</string>
     <string name="vibrate_preview_mention_cd">Vista previa de la vibración de una mención</string>
@@ -265,8 +265,10 @@
     <string name="setting_mention_in_view_desc">Una mención o mensaje privado en la conversación que estás viendo no muestra notificación. Esto reproduce su sonido en su lugar, y vibra con Vibrar al mencionar, aunque los sonidos de la app estén desactivados.</string>
     <string name="setting_notify_while_open">Notificar con Heydrun abierto</string>
     <string name="setting_notify_while_open_desc">Las menciones y los mensajes privados de otras conversaciones muestran una notificación aunque Heydrun esté abierto. Mientras está abierto, su sonido es el de la app, en el canal de sonido elegido; al salir, suena el de la notificación. Desactivado, solo suenan hasta que sales de la app.</string>
-    <string name="setting_notify_a11y_volume">Usar el volumen de accesibilidad cuando Heydrun no está abierto</string>
-    <string name="setting_notify_a11y_volume_desc">Desactivado de forma predeterminada. Las notificaciones de menciones, palabras destacadas y mensajes privados suenan al volumen de tu lector de pantalla, aunque el teléfono esté en silencio o vibración o con No molestar. Una categoría de notificación sin sonido en Categorías de notificaciones se queda en silencio. Con Heydrun abierto, sus sonidos siguen el canal de sonido.</string>
+    <string name="setting_bg_sound">Sonidos de notificación cuando Heydrun no está abierto</string>
+    <string name="setting_bg_sound_same">Igual que en la app</string>
+    <string name="setting_bg_sound_android">Como los tenga Android</string>
+    <string name="setting_bg_sound_desc">Menciones, palabras destacadas y mensajes privados. «Igual que en la app» reproduce el sonido de cada categoría en el canal de sonido, en Reproducir sonidos en la app, así que Accesibilidad, Multimedia o Alarma suenan en silencio, y Accesibilidad y Alarma con No molestar. «Como los tenga Android» sigue el timbre del teléfono y No molestar, como la mayoría de apps. En ambos casos, una categoría sin sonido en Categorías de notificaciones se queda en silencio.</string>
     <string name="setting_app_sounds">Reproducir sonidos en la app</string>
     <string name="setting_app_sounds_desc">Sonidos breves para lo que las notificaciones no avisan con Heydrun abierto: mensajes en la conversación en pantalla, tus propios mensajes y las conexiones y desconexiones.</string>
     <string name="setting_app_haptics">Vibrar en la app</string>

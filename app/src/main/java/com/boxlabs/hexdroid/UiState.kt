@@ -203,6 +203,12 @@ enum class SpeechSymbols { SCREEN_READER, COUNT, DROP }
 enum class AppSoundStream { NOTIFICATION, MEDIA, ACCESSIBILITY, ALARM }
 
 /**
+ * How mention, highlight word and private message notifications sound while Heydrun isn't open:
+ * on the app's Sound channel, or as Android has the category set (the ringer, Do Not Disturb).
+ */
+enum class BackgroundSoundRoute { SAME_AS_APP, ANDROID }
+
+/**
  * How the app's vibrations are made. Haptic effects use the phone's own crisp effects where it
  * has them; pulses vary strength; on and off is plain buzzing, for phones without fine control.
  */
@@ -425,11 +431,8 @@ data class UiSettings(
     val mentionSoundInView: Boolean = true,
     /** Post notifications for other conversations while Heydrun is open; when off, only their sound plays. */
     val notifyWhileOpen: Boolean = true,
-    /**
-     * While Heydrun isn't open, mention, highlight word and private message notifications play
-     * their category's sound at the accessibility volume, through silent and Do Not Disturb.
-     */
-    val notifyAtAccessibilityVolume: Boolean = false,
+    /** How mention, highlight word and private message notifications sound while Heydrun isn't open. */
+    val backgroundSoundRoute: BackgroundSoundRoute = BackgroundSoundRoute.SAME_AS_APP,
     /** Events whose vibration is off, by the same names as [appSoundsOff]; separate, so one can vibrate without a sound. */
     val appHapticsOff: Set<String> = emptySet(),
     /** Sounds the user picked in place of Heydrun's, by [AppSound.toggle], as content URIs. */

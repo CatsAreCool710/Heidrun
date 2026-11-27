@@ -256,7 +256,7 @@
     <string name="notif_play_mention_cd">Bahsetme bildirim sesini çal</string>
     <string name="notif_play_pm_cd">Özel mesaj bildirim sesini çal</string>
     <string name="notif_play_word_cd">Vurgu sözcüğü bildirim sesini çal</string>
-    <string name="notif_preview_quiet">Sessiz mod veya Rahatsız Etmeyin, Heydrun açık değilken bu bildirimi sessiz tutar. Yine de duymak için \"Heydrun açık değilken erişilebilirlik ses düzeyini kullan\" seçeneğini açın.</string>
+    <string name="notif_preview_quiet">Ses kanalınız Bildirim olduğundan sessiz mod veya Rahatsız Etmeyin bunu sessiz tutar. Yine de duymak için Uygulamada ses çal altında ses kanalı olarak Erişilebilirlik veya Alarm\'ı seçin.</string>
     <string name="vibrate_preview_mention">Bahsetmeyi önizle</string>
     <string name="vibrate_preview_pm">Özel mesajı önizle</string>
     <string name="vibrate_preview_mention_cd">Bahsetme titreşimini önizle</string>
@@ -265,8 +265,10 @@
     <string name="setting_mention_in_view_desc">Baktığınız sohbetteki bahsetme veya özel mesaj bildirim göstermez. Bunun yerine sesini çalar, Bahsedilince titret açıksa titrer; uygulama sesleri kapalı olsa bile.</string>
     <string name="setting_notify_while_open">Heydrun açıkken bildir</string>
     <string name="setting_notify_while_open_desc">Diğer sohbetlerdeki bahsedilmeler ve özel mesajlar, Heydrun açıkken de bildirim gösterir. Açıkken sesleri uygulamanın kendi sesidir ve seçtiğiniz ses kanalında çalar; çıktıktan sonra bildirimin sesi çalar. Kapalıyken, uygulamadan çıkana kadar yalnızca seslerini çalarlar.</string>
-    <string name="setting_notify_a11y_volume">Heydrun açık değilken erişilebilirlik ses düzeyini kullan</string>
-    <string name="setting_notify_a11y_volume_desc">Varsayılan olarak kapalı. Bahsedilme, vurgu sözcüğü ve özel mesaj bildirimleri, telefon sessizde, titreşimde veya Rahatsız Etmeyin açıkken bile ekran okuyucunuzun ses düzeyinde çalar. Bildirim kategorilerinde sessize alınmış bir kategori sessiz kalır. Heydrun açıkken sesleri bunun yerine ses kanalını izler.</string>
+    <string name="setting_bg_sound">Heydrun açık değilken bildirim sesleri</string>
+    <string name="setting_bg_sound_same">Uygulamadakiyle aynı</string>
+    <string name="setting_bg_sound_android">Android\'deki gibi</string>
+    <string name="setting_bg_sound_desc">Bahsedilmeler, vurgu sözcükleri ve özel mesajlar. \"Uygulamadakiyle aynı\", her kategorinin sesini Uygulamada ses çal altındaki ses kanalında çalar; bu yüzden Erişilebilirlik, Medya veya Alarm sessiz modda, Erişilebilirlik ve Alarm Rahatsız Etmeyin\'de de çalar. \"Android\'deki gibi\", çoğu uygulama gibi zil modunu ve Rahatsız Etmeyin\'i izler. Her iki durumda da Bildirim kategorilerinde sessize alınmış bir kategori sessiz kalır.</string>
     <string name="setting_app_sounds">Uygulama içinde ses çal</string>
     <string name="setting_app_sounds_desc">Heydrun açıkken bildirimlerin ses çıkarmadığı şeyler için kısa sesler: ekrandaki sohbetteki mesajlar, kendi mesajlarınız ve bağlanma ile bağlantı kesilmesi.</string>
     <string name="setting_app_haptics">Uygulama içinde titreşim</string>

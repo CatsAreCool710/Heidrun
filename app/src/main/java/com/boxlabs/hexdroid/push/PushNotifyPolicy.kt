@@ -44,7 +44,7 @@ object PushNotifyPolicy {
     private const val KEY_MUTED_BUFFERS = "muted_buffers"
     private const val KEY_MUTED_UNTIL = "muted_until"
     private const val KEY_BUBBLES = "bubbles"
-    private const val KEY_A11Y_VOLUME = "a11y_volume"
+    private const val KEY_BG_STREAM = "background_stream"
 
     /**
      * The gate a pushed message passes through, with the highlight-ignore masks of every
@@ -106,7 +106,13 @@ object PushNotifyPolicy {
             .putBoolean(KEY_HIGHLIGHTS, settings.notifyOnHighlights)
             .putBoolean(KEY_PMS, settings.notifyOnPrivateMessages)
             .putBoolean(KEY_BUBBLES, settings.bubblesEnabled)
-            .putBoolean(KEY_A11Y_VOLUME, settings.notifyAtAccessibilityVolume)
+            .putString(
+                KEY_BG_STREAM,
+                // The app's own channel, unless that's the notification one, which is Android's anyway.
+                if (settings.backgroundSoundRoute == com.boxlabs.hexdroid.BackgroundSoundRoute.SAME_AS_APP &&
+                    settings.appSoundStream != com.boxlabs.hexdroid.AppSoundStream.NOTIFICATION
+                ) settings.appSoundStream.name else "",
+            )
             .putBoolean(KEY_SOUND, settings.playSoundOnHighlight)
             .putBoolean(KEY_VIBRATE, settings.vibrateOnHighlight)
             .putString(KEY_INTENSITY, settings.vibrateIntensity.name)
@@ -121,8 +127,13 @@ object PushNotifyPolicy {
     /** Whether conversation notifications may offer a bubble. */
     fun bubblesEnabled(ctx: Context): Boolean = prefs(ctx).getBoolean(KEY_BUBBLES, true)
 
-    /** Whether alerts play at the accessibility volume while Heydrun isn't open; see UiSettings. */
-    fun accessibilityVolume(ctx: Context): Boolean = prefs(ctx).getBoolean(KEY_A11Y_VOLUME, false)
+    /**
+     * The channel mention, highlight word and private message notifications sound on while
+     * Heydrun isn't open, or null to leave them to Android; see UiSettings.backgroundSoundRoute.
+     */
+    fun backgroundStream(ctx: Context): com.boxlabs.hexdroid.AppSoundStream? =
+        prefs(ctx).getString(KEY_BG_STREAM, null)?.takeIf { it.isNotBlank() }
+            ?.let { runCatching { com.boxlabs.hexdroid.AppSoundStream.valueOf(it) }.getOrNull() }
 
     /** Record that [bufferKey] is muted until [untilMs], without the rest of the policy. */
     fun setMutedUntil(ctx: Context, bufferKey: String, untilMs: Long) {

@@ -256,7 +256,7 @@
     <string name="notif_play_mention_cd">Meldingsgeluid voor vermeldingen afspelen</string>
     <string name="notif_play_pm_cd">Meldingsgeluid voor privéberichten afspelen</string>
     <string name="notif_play_word_cd">Het meldingsgeluid voor markeerwoorden afspelen</string>
-    <string name="notif_preview_quiet">Stil of Niet storen houdt deze melding stil als Heydrun niet open is. Zet \'Toegankelijkheidsvolume gebruiken als Heydrun niet open is\' aan om hem toch te horen.</string>
+    <string name="notif_preview_quiet">Je geluidskanaal is Meldingen, dus Stil of Niet storen houdt dit stil. Kies Toegankelijkheid of Wekker als geluidskanaal onder Geluiden in de app afspelen om het toch te horen.</string>
     <string name="vibrate_preview_mention">Voorbeeld vermelding</string>
     <string name="vibrate_preview_pm">Voorbeeld privébericht</string>
     <string name="vibrate_preview_mention_cd">Voorbeeld van de trilling bij een vermelding</string>
@@ -265,8 +265,10 @@
     <string name="setting_mention_in_view_desc">Een vermelding of privébericht in het gesprek dat je bekijkt geeft geen melding. Dit speelt in plaats daarvan het geluid, en trilt met Trillen bij vermelding, ook als app-geluiden uit staan.</string>
     <string name="setting_notify_while_open">Meldingen terwijl Heydrun open is</string>
     <string name="setting_notify_while_open_desc">Vermeldingen en privéberichten in andere gesprekken tonen een melding, ook als Heydrun open is. Zolang het open is, is hun geluid dat van de app, op het gekozen geluidskanaal; daarna speelt het geluid van de melding. Uit: ze spelen alleen hun geluid tot je de app verlaat.</string>
-    <string name="setting_notify_a11y_volume">Toegankelijkheidsvolume gebruiken als Heydrun niet open is</string>
-    <string name="setting_notify_a11y_volume_desc">Standaard uit. Meldingen van vermeldingen, markeerwoorden en privéberichten spelen hun geluid op het volume van je schermlezer, ook als de telefoon op stil of trillen staat of Niet storen aan is. Een meldingscategorie zonder geluid in Meldingscategorieën blijft stil. Als Heydrun open is, volgen de geluiden het geluidskanaal.</string>
+    <string name="setting_bg_sound">Meldingsgeluiden als Heydrun niet open is</string>
+    <string name="setting_bg_sound_same">Zoals in de app</string>
+    <string name="setting_bg_sound_android">Zoals Android ze heeft</string>
+    <string name="setting_bg_sound_desc">Vermeldingen, markeerwoorden en privéberichten. \'Zoals in de app\' speelt het geluid van elke categorie op het geluidskanaal onder Geluiden in de app afspelen, dus Toegankelijkheid, Media of Wekker klinken ook op stil, en Toegankelijkheid en Wekker ook bij Niet storen. \'Zoals Android ze heeft\' volgt de beltoonmodus en Niet storen, zoals de meeste apps. Hoe dan ook blijft een categorie zonder geluid in Meldingscategorieën stil.</string>
     <string name="setting_app_sounds">Geluiden afspelen in de app</string>
     <string name="setting_app_sounds_desc">Korte geluiden voor wat meldingen stil laten terwijl Heydrun open is: berichten in het gesprek op het scherm, je eigen berichten en verbinden en verbreken.</string>
     <string name="setting_app_haptics">Trillen in de app</string>

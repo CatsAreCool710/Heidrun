@@ -235,10 +235,10 @@ class NotificationHelper(private val ctx: Context) {
      * playing nothing, when silent mode or Do Not Disturb would keep it quiet, so the caller can
      * say why rather than seem broken.
      */
-    fun previewChannelSound(pm: Boolean, word: Boolean = false): Boolean {
+    fun previewChannelSound(pm: Boolean, word: Boolean = false, stream: AppSoundStream = AppSoundStream.NOTIFICATION): Boolean {
         ensureChannels()
-        val loud = com.boxlabs.hexdroid.push.PushNotifyPolicy.accessibilityVolume(ctx)
-        if (!loud && quietNow()) return false
+        // On the notification channel it's Android's to silence, as the real one would be.
+        if (stream == AppSoundStream.NOTIFICATION && quietNow()) return false
         val fallback = rawSoundUri(when { pm -> R.raw.snd_private; word -> R.raw.snd_highlight; else -> R.raw.snd_mention })
         val (uri, attrs) = run {
             val nm = ctx.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
@@ -247,7 +247,7 @@ class NotificationHelper(private val ctx: Context) {
         }
         runCatching {
             android.media.RingtoneManager.getRingtone(ctx, uri)
-                ?.apply { audioAttributes = if (loud) accessibilityAttributes() else attrs }
+                ?.apply { audioAttributes = if (stream == AppSoundStream.NOTIFICATION) attrs else streamAttributes(stream) }
                 ?.also { a11yRingtone = it }?.play()
         }
         return true
@@ -263,29 +263,36 @@ class NotificationHelper(private val ctx: Context) {
         return silent || dnd
     }
 
-    /** Sounds at the accessibility volume, which silent mode and Do Not Disturb leave alone. */
-    private fun accessibilityAttributes(): AudioAttributes = AudioAttributes.Builder()
-        .setUsage(AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY)
+    /** Plays on [stream], as the app's own sounds do (see AppSounds). */
+    private fun streamAttributes(stream: AppSoundStream): AudioAttributes = AudioAttributes.Builder()
+        .setUsage(
+            when (stream) {
+                AppSoundStream.NOTIFICATION -> AudioAttributes.USAGE_NOTIFICATION_EVENT
+                AppSoundStream.MEDIA -> AudioAttributes.USAGE_MEDIA
+                AppSoundStream.ACCESSIBILITY -> AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY
+                AppSoundStream.ALARM -> AudioAttributes.USAGE_ALARM
+            }
+        )
         .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
         .build()
 
-    /** True while Heydrun isn't open and its alerts are to sound at the accessibility volume. */
-    private fun atAccessibilityVolume(): Boolean =
-        !AppVisibility.isForeground && com.boxlabs.hexdroid.push.PushNotifyPolicy.accessibilityVolume(ctx)
+    /** The channel alerts sound on while Heydrun isn't open, or null to leave them to Android. */
+    private fun backgroundStream(): AppSoundStream? =
+        if (AppVisibility.isForeground) null else com.boxlabs.hexdroid.push.PushNotifyPolicy.backgroundStream(ctx)
 
     /**
-     * Plays [channelId]'s sound, as Android has it set for the category, at the accessibility
-     * volume, which silent mode and Do Not Disturb leave alone. The notification itself is
-     * posted silently. A category turned off or set to no sound stays quiet.
+     * Plays [channelId]'s sound, as Android has it set for the category, on [stream], as the
+     * app's own sounds play. The notification itself is posted silently. A category turned off
+     * or set to no sound stays quiet.
      */
-    private fun playAtAccessibilityVolume(channelId: String) {
+    private fun playOnStream(channelId: String, stream: AppSoundStream) {
         val nm = ctx.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager ?: return
         if (!nm.areNotificationsEnabled()) return
         val ch = nm.getNotificationChannel(channelId) ?: return
         if (ch.importance == NotificationManager.IMPORTANCE_NONE) return
         val uri = ch.sound ?: return
         runCatching {
-            android.media.RingtoneManager.getRingtone(ctx, uri)?.apply { audioAttributes = accessibilityAttributes() }
+            android.media.RingtoneManager.getRingtone(ctx, uri)?.apply { audioAttributes = streamAttributes(stream) }
                 // Held, so it isn't collected while it plays.
                 ?.also { a11yRingtone = it }?.play()
         }
@@ -657,7 +664,7 @@ class NotificationHelper(private val ctx: Context) {
         if (!com.boxlabs.hexdroid.data.NotifiedMessages.claim(ctx, msgAnchor)) return false
         ensureChannels()
         val channelId = highlightChannelFor(networkName, playSound, word)
-        val loud = !silent && playSound && atAccessibilityVolume()
+        val loud = if (!silent && playSound) backgroundStream() else null
         postConversation(
             channelId = channelId,
             networkId = networkId,
@@ -672,9 +679,9 @@ class NotificationHelper(private val ctx: Context) {
             originalText = originalText,
             msgAnchor = msgAnchor,
             selfName = selfName,
-            silent = silent || loud,
+            silent = silent || loud != null,
         )
-        if (loud) playAtAccessibilityVolume(channelId)
+        if (loud != null) playOnStream(channelId, loud)
         return true
     }
 
@@ -699,7 +706,7 @@ class NotificationHelper(private val ctx: Context) {
         if (!com.boxlabs.hexdroid.data.NotifiedMessages.claim(ctx, msgAnchor)) return false
         ensureChannels()
         val channelId = pmChannelFor(networkName)
-        val loud = !silent && atAccessibilityVolume()
+        val loud = if (!silent) backgroundStream() else null
         postConversation(
             channelId = channelId,
             networkId = networkId,
@@ -714,9 +721,9 @@ class NotificationHelper(private val ctx: Context) {
             originalText = originalText,
             msgAnchor = msgAnchor,
             selfName = selfName,
-            silent = silent || loud,
+            silent = silent || loud != null,
         )
-        if (loud) playAtAccessibilityVolume(channelId)
+        if (loud != null) playOnStream(channelId, loud)
         return true
     }
 

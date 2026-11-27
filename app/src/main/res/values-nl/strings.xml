@@ -1130,6 +1130,8 @@
     <string name="bouncer_networks_state_connected">verbonden</string>
     <string name="bouncer_networks_state_connecting">verbinden</string>
     <string name="bouncer_networks_state_disconnected">verbroken</string>
+    <string name="lag_spoken">Vertraging %1$s seconden</string>
+    <string name="lag_not_measured">Vertraging nog niet gemeten</string>
     <string name="bouncer_networks_state_unknown">onbekend</string>
     <string name="bouncer_networks_import">Importeren</string>
     <string name="bouncer_networks_already_imported">Al geïmporteerd</string>

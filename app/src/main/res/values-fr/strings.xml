@@ -1130,6 +1130,8 @@
     <string name="bouncer_networks_state_connected">connecté</string>
     <string name="bouncer_networks_state_connecting">connexion</string>
     <string name="bouncer_networks_state_disconnected">déconnecté</string>
+    <string name="lag_spoken">Latence de %1$s secondes</string>
+    <string name="lag_not_measured">Latence pas encore mesurée</string>
     <string name="bouncer_networks_state_unknown">inconnu</string>
     <string name="bouncer_networks_import">Importer</string>
     <string name="bouncer_networks_already_imported">Déjà importé</string>

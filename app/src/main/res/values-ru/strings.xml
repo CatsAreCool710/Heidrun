@@ -1130,6 +1130,8 @@
     <string name="bouncer_networks_state_connected">подключено</string>
     <string name="bouncer_networks_state_connecting">подключение</string>
     <string name="bouncer_networks_state_disconnected">отключено</string>
+    <string name="lag_spoken">Задержка %1$s с</string>
+    <string name="lag_not_measured">Задержка ещё не измерена</string>
     <string name="bouncer_networks_state_unknown">неизвестно</string>
     <string name="bouncer_networks_import">Импортировать</string>
     <string name="bouncer_networks_already_imported">Уже импортировано</string>

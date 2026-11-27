@@ -1130,6 +1130,8 @@
     <string name="bouncer_networks_state_connected">kapcsolódva</string>
     <string name="bouncer_networks_state_connecting">kapcsolódás</string>
     <string name="bouncer_networks_state_disconnected">lecsatlakozva</string>
+    <string name="lag_spoken">Késés: %1$s másodperc</string>
+    <string name="lag_not_measured">A késés még nincs mérve</string>
     <string name="bouncer_networks_state_unknown">ismeretlen</string>
     <string name="bouncer_networks_import">Importálás</string>
     <string name="bouncer_networks_already_imported">Importálva</string>

@@ -1130,6 +1130,8 @@
     <string name="bouncer_networks_state_connected">bağlı</string>
     <string name="bouncer_networks_state_connecting">bağlanıyor</string>
     <string name="bouncer_networks_state_disconnected">bağlantı kesildi</string>
+    <string name="lag_spoken">Gecikme %1$s saniye</string>
+    <string name="lag_not_measured">Gecikme henüz ölçülmedi</string>
     <string name="bouncer_networks_state_unknown">bilinmiyor</string>
     <string name="bouncer_networks_import">İçe aktar</string>
     <string name="bouncer_networks_already_imported">Zaten içe aktarıldı</string>

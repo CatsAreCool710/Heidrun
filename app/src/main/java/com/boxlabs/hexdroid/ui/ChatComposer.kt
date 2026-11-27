@@ -399,9 +399,15 @@ internal fun ChatComposer(
                                     }
                                 ),
                             text = {
+                                // Read as one phrase, name first: "Libera, connected, 3 unread", or
+                                // "#rust, 2 unread" for a conversation.
+                                val tabConText = if (isServerTab) connectionDescription(con?.connected == true, con?.connecting == true) else null
+                                val tabBadge = unreadDescription(unread, hi).takeIf { unread > 0 }
+                                val tabSpoken = listOfNotNull(label, tabConText, tabBadge).joinToString(", ")
                                 Row(
                                     verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                    modifier = Modifier.clearAndSetSemantics { contentDescription = tabSpoken },
                                 ) {
                                     // The connection dot rides each network's server tab; the
                                     // conversation tabs under it are named alone.

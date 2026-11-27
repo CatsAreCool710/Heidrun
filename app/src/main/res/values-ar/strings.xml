@@ -1130,6 +1130,8 @@
     <string name="bouncer_networks_state_connected">متصل</string>
     <string name="bouncer_networks_state_connecting">جاري الاتصال</string>
     <string name="bouncer_networks_state_disconnected">غير متصل</string>
+    <string name="lag_spoken">التأخير %1$s ثانية</string>
+    <string name="lag_not_measured">لم يُقَس التأخير بعد</string>
     <string name="bouncer_networks_state_unknown">غير معروف</string>
     <string name="bouncer_networks_import">استيراد</string>
     <string name="bouncer_networks_already_imported">مستورد بالفعل</string>

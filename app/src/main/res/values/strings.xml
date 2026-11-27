@@ -1114,6 +1114,8 @@
     <string name="bouncer_networks_state_connected">connected</string>
     <string name="bouncer_networks_state_connecting">connecting</string>
     <string name="bouncer_networks_state_disconnected">disconnected</string>
+    <string name="lag_spoken">Lag %1$s seconds</string>
+    <string name="lag_not_measured">Lag not measured yet</string>
     <string name="bouncer_networks_state_unknown">unknown</string>
     <string name="bouncer_networks_import">Import</string>
     <string name="bouncer_networks_already_imported">Imported</string>

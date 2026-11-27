@@ -143,6 +143,7 @@ fun BufferRow(
     lagLabel: String? = null,
     lagProgress: Float? = null,
     networkIconUrl: String? = null,
+    lagSpoken: String? = null,
 ) {
     BufferRowItem(
         key = key,
@@ -156,6 +157,7 @@ fun BufferRow(
         lagLabel = lagLabel,
         lagProgress = lagProgress,
         networkIconUrl = networkIconUrl,
+        lagSpoken = lagSpoken,
         drawerState = drawerState,
         isWide = isWide,
         onSelectBuffer = onSelectBuffer,
@@ -232,6 +234,16 @@ fun BufferRow(
 
     val connectingLabel = stringResource(R.string.bouncer_networks_state_connecting)
     val disconnectedLabel = stringResource(R.string.bouncer_networks_state_disconnected)
+    // What a screen reader says for a network's lag: "0.3s" or "…" alone mean little read aloud.
+    val lagSpokenFormat = stringResource(R.string.lag_spoken)
+    val lagUnmeasured = stringResource(R.string.lag_not_measured)
+    val lagSpokenByNet = remember(state.networks, state.connections, lagSpokenFormat, lagUnmeasured) {
+        state.networks.associate { net ->
+            val ms = state.connections[net.id]?.lagMs
+            net.id to (if (ms == null) lagUnmeasured
+                else String.format(lagSpokenFormat, String.format(Locale.getDefault(), "%.1f", ms / 1000f)))
+        }
+    }
     val lagInfoByNet = remember(state.networks, state.connections, connectingLabel, disconnectedLabel) {
         state.networks.associate { net ->
             val con = state.connections[net.id]
@@ -508,11 +520,15 @@ fun BufferRow(
                             onClick = { pickedNet = net.id },
                             modifier = Modifier.focusHighlight(),
                             text = {
+                                val conText = connectionDescription(con?.connected == true, con?.connecting == true)
+                                val tabBadge = unreadDescription(unread, hi)
+                                // Read as one phrase, name first: "Libera, connected, 3 unread".
+                                val tabSpoken = listOfNotNull(net.name, conText, tabBadge.takeIf { unread > 0 }).joinToString(", ")
                                 Row(
                                     verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                    modifier = Modifier.clearAndSetSemantics { contentDescription = tabSpoken },
                                 ) {
-                                    val conText = connectionDescription(con?.connected == true, con?.connecting == true)
                                     Box(Modifier.size(8.dp).clip(CircleShape).background(dot).semantics { contentDescription = conText })
                                     networkIconOf(net.id)?.let { iconUrl ->
                                         var tbmp by remember(iconUrl) { mutableStateOf(RemoteImage.cached(iconUrl)) }
@@ -561,7 +577,7 @@ fun BufferRow(
                             key = serverKey, label = netName, selected = selected,
                             meta = state.buffers[serverKey], indent = 0.dp,
                             closable = false, onClose = {},
-                            lagLabel = tabLag?.first, lagProgress = tabLag?.second,
+                            lagLabel = tabLag?.first, lagProgress = tabLag?.second, lagSpoken = lagSpokenByNet[activeNet],
                         )
                     }
                     items(otherKeys, key = { "tabbuf:$it" }) { k ->
@@ -652,8 +668,9 @@ fun BufferRow(
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                                         // Lag means nothing until connected; say the connection state instead.
-                                        modifier = if (headerCon?.connected == true) Modifier
-                                            else Modifier.semantics { contentDescription = headerConText },
+                                        modifier = if (headerCon?.connected == true) {
+                                            lagSpokenByNet[item.netId]?.let { Modifier.semantics { contentDescription = it } } ?: Modifier
+                                        } else Modifier.semantics { contentDescription = headerConText },
                                     )
                                     if (rootNetId != null) {
                                         SidebarDragHandle(
@@ -722,6 +739,7 @@ fun BufferRow(
                                         onDetach = if (closable && canDetach(state, item.key, splitKey)) ({ onSend("/detach ${item.key}") }) else null,
                                         lagLabel = lag?.first,
                                         lagProgress = lag?.second,
+                                        lagSpoken = if (lag != null) lagSpokenByNet[netId] else null,
                                         networkIconUrl = if (item.isNetworkHeader && item.netId != null)
                                             networkIconOf(item.netId) else null,
                                     )

@@ -90,7 +90,7 @@ internal fun BufferRowItem(
     meta: com.boxlabs.hexdroid.UiBuffer?,
     indent: Dp,
     closable: Boolean,
-    onClose: () -> Unit, onDetach: (() -> Unit)? = null, lagLabel: String? = null, lagProgress: Float? = null, networkIconUrl: String? = null,
+    onClose: () -> Unit, onDetach: (() -> Unit)? = null, lagLabel: String? = null, lagProgress: Float? = null, networkIconUrl: String? = null, lagSpoken: String? = null,
     drawerState: androidx.compose.material3.DrawerState,
     isWide: Boolean,
     onSelectBuffer: (String) -> Unit,
@@ -178,8 +178,9 @@ internal fun BufferRowItem(
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     // Lag means nothing until connected; say the connection state instead.
-                    modifier = if (rowConn?.connected == true) Modifier
-                        else Modifier.semantics { contentDescription = conText },
+                    modifier = if (rowConn?.connected == true) {
+                        lagSpoken?.let { Modifier.semantics { contentDescription = it } } ?: Modifier
+                    } else Modifier.semantics { contentDescription = conText },
                 )
             }
 

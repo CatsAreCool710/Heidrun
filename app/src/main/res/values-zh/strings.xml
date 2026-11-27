@@ -1130,6 +1130,8 @@
     <string name="bouncer_networks_state_connected">已连接</string>
     <string name="bouncer_networks_state_connecting">连接中</string>
     <string name="bouncer_networks_state_disconnected">已断开</string>
+    <string name="lag_spoken">延迟 %1$s 秒</string>
+    <string name="lag_not_measured">尚未测量延迟</string>
     <string name="bouncer_networks_state_unknown">未知</string>
     <string name="bouncer_networks_import">导入</string>
     <string name="bouncer_networks_already_imported">已导入</string>

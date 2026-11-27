@@ -601,7 +601,8 @@ fun IrcViewModel.scriptNetworkAllowed(url: String): Boolean = scriptNetworkAllow
 fun IrcViewModel.scriptNetworkAllowedResolved(url: String): Boolean = scriptNetworkAllowed(url, resolve = true)
 
 fun IrcViewModel.scriptAppCommand(network: String?, buffer: String?, line: String) {
-    val cmd = line.trim()
+    // One line: a value such as a multiline message's text can't start a second command.
+    val cmd = scriptCommandLine(line)
     if (cmd.isEmpty()) return
     // The .hex backend forwards permitted bare verbs here (e.g. "join #chan", "mode #chan +m").
     // sendInput treats a leading '/' as a command and anything else as literal chat, so restore

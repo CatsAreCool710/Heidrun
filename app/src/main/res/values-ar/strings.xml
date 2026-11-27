@@ -338,6 +338,8 @@
     <string name="setting_enable_dcc">تمكين DCC</string>
     <string name="setting_ctcp_replies">الرد على طلبات CTCP</string>
     <string name="setting_ctcp_replies_desc">يرد على طلبات VERSION وTIME وPING وما شابهها. أوقفه لتجاهلها.</string>
+    <string name="setting_scripts_read_encrypted">السماح للبرامج النصية بقراءة الرسائل المشفّرة</string>
+    <string name="setting_scripts_read_encrypted_desc">عند التشغيل: ترى البرامج النصية المحادثات المشفّرة كما تراها أنت، فيعمل فيها برنامج مثل الترجمة أيضًا. عند الإيقاف: لا ترى البرامج النصية أي رسالة ترسلها أو تستقبلها في محادثة مشفّرة، فلا يستطيع أيّها نسخها إلى مكان آخر. تبقى الأوامر تصل إلى البرامج النصية.</string>
     <string name="setting_show_nick_icons">إظهار أيقونات النيك</string>
 
     <!-- Settings categories -->

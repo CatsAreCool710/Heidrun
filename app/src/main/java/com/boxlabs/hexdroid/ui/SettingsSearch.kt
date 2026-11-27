@@ -306,6 +306,8 @@ val SETTINGS_SEARCH_INDEX: List<SettingsSearchEntry> = listOf(
         descRes = R.string.setting_read_receipts_desc, keywords = "read receipts seen ticks private message"),
     SettingsSearchEntry(R.string.setting_ctcp_replies, SettingsCategory.PRIVACY,
         descRes = R.string.setting_ctcp_replies_desc, keywords = "ctcp version time ping finger clientinfo source"),
+    SettingsSearchEntry(R.string.setting_scripts_read_encrypted, SettingsCategory.PRIVACY,
+        descRes = R.string.setting_scripts_read_encrypted_desc, keywords = "scripts encryption encrypted agm age otr fish"),
 
     // Server-side history
     SettingsSearchEntry(R.string.setting_history_limit, SettingsCategory.HISTORY,

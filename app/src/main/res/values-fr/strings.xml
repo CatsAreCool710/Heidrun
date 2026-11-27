@@ -338,6 +338,8 @@
     <string name="setting_enable_dcc">Activer DCC</string>
     <string name="setting_ctcp_replies">Répondre aux requêtes CTCP</string>
     <string name="setting_ctcp_replies_desc">Répond à VERSION, TIME, PING et aux requêtes similaires. Désactivez pour les ignorer.</string>
+    <string name="setting_scripts_read_encrypted">Les scripts peuvent lire les messages chiffrés</string>
+    <string name="setting_scripts_read_encrypted_desc">Activé : les scripts voient les conversations chiffrées comme vous, donc un script de traduction, par exemple, y fonctionne aussi. Désactivé : les scripts ne voient aucun message envoyé ou reçu dans une conversation chiffrée, donc aucun ne peut le copier ailleurs. Les commandes parviennent toujours aux scripts.</string>
     <string name="setting_show_nick_icons">Afficher les icônes de pseudo</string>
 
     <!-- Settings categories -->

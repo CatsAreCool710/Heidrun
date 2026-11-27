@@ -651,6 +651,9 @@ callbacks.
 - Networking goes through the host HTTP with a policy check; there is no raw socket.
 - A script only affects buffers/networks via `echo`/`msg`/`raw`, and UI via
   `view`/`sidebar`.
+- With **Scripts can read encrypted messages** off (Settings, Privacy), `on TEXT`,
+  `on NOTICE` and `on INPUT` don't fire for messages in an encrypted conversation.
+  Commands typed there still reach `on INPUT`.
 - Bundled scripts ship **disabled**; the user opts in from the Scripts screen.
   Editing a bundled script in-app preserves your edits across app updates; unedited
   bundled scripts are refreshed to the shipped version on update.

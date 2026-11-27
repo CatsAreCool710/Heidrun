@@ -60,6 +60,10 @@ For FiSH, you and the other person type the same Passphrase. Use at least 12 cha
 
 In Secure Chat, choose Clear to remove the key, Turn off +AGE, or End Off-the-Record. Messages in that conversation are then sent unencrypted, unless another kind is still set up.
 
+## Scripts and encrypted conversations
+
+Scripts see encrypted conversations as you do, so a script such as translate works there too. To keep them out, turn off **Scripts can read encrypted messages** in Settings, Privacy. Scripts then see none of the messages you send or receive in a conversation with a key, +AGE or Off-the-Record, so none can copy them anywhere. Commands you type there still reach scripts.
+
 ## How it works
 
 The protocols are documented for anyone who wants to check them or support them in another client:

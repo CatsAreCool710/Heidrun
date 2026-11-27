@@ -2455,7 +2455,16 @@ fun startAddNetwork() {
         val key = targetKey?.takeIf { it.isNotBlank() && st.buffers.containsKey(it) } ?: st.selectedBuffer
         if (key.isBlank() || raw.isBlank()) return
         val (netId, bufferName) = splitKey(key)
-        val result = scriptEngine.onInput(com.boxlabs.hexdroid.script.InputEvent(netId, bufferName, raw))
+        // Kept out of encrypted conversations, INPUT handlers don't see a message typed there;
+        // commands still reach them.
+        val typed = raw.trimStart()
+        val isMessage = !typed.startsWith("/") || typed.startsWith("/me ", ignoreCase = true) ||
+            typed.startsWith("/say ", ignoreCase = true)
+        val result = if (isMessage && !st.settings.scriptsReadEncrypted && isEncryptedConversation(netId, bufferName)) {
+            com.boxlabs.hexdroid.script.TextResult(raw, false)
+        } else {
+            scriptEngine.onInput(com.boxlabs.hexdroid.script.InputEvent(netId, bufferName, raw))
+        }
         if (result.halted) return
         sendInputInternal(result.text, 0, targetKey, fromUser = true, pasteConfirmed = !pasteGuard)
     }

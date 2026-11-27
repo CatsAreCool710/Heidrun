@@ -472,6 +472,8 @@ data class UiSettings(
     val sysinfoFormat: String = "",
     /** What /np sends, with {track} and the other placeholders; blank for the default. */
     val nowPlayingFormat: String = "",
+    /** Scripts see messages in encrypted conversations: incoming lines, notices and what's typed. */
+    val scriptsReadEncrypted: Boolean = true,
 
     val colorizeNicks: Boolean = true,
     /**

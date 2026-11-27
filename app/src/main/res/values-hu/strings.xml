@@ -338,6 +338,8 @@
     <string name="setting_enable_dcc">DCC bekapcsolása</string>
     <string name="setting_ctcp_replies">Válasz a CTCP-kérésekre</string>
     <string name="setting_ctcp_replies_desc">Válaszol a VERSION, TIME, PING és hasonló kérésekre. Kapcsold ki, hogy figyelmen kívül hagyja őket.</string>
+    <string name="setting_scripts_read_encrypted">A szkriptek olvashatják a titkosított üzeneteket</string>
+    <string name="setting_scripts_read_encrypted_desc">Be: a szkriptek úgy látják a titkosított beszélgetéseket, mint te, így például egy fordító szkript ott is működik. Ki: a szkriptek egyetlen üzenetet sem látnak, amelyet titkosított beszélgetésben küldesz vagy kapsz, így egyik sem másolhatja máshová. A parancsok továbbra is eljutnak a szkriptekhez.</string>
     <string name="setting_show_nick_icons">Becenév-ikonok megjelenítése</string>
 
     <!-- Settings categories -->

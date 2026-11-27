@@ -102,6 +102,14 @@ item(key = "set_82") {
         }
     }
 }
+item(key = "scripts_read_encrypted") {
+    Column(Modifier.fillMaxWidth()) {
+        SettingToggle(stringResource(R.string.setting_scripts_read_encrypted), s.scriptsReadEncrypted, description = stringResource(R.string.setting_scripts_read_encrypted_desc), modifier = Modifier.padding(bottom = 8.dp)) {
+            onUpdate { copy(scriptsReadEncrypted = !scriptsReadEncrypted) }
+        }
+    }
+}
+
 if (s.ctcpRepliesEnabled) {
     item(key = "ctcp_version_reply") {
         OutlinedTextField(

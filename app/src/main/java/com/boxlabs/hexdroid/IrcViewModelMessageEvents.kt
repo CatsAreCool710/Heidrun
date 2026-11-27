@@ -277,10 +277,12 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
             // Script TEXT hook: lets scripts react to incoming lines (e.g. translate.hex echoes
             // a translation underneath) and optionally transform or suppress them. Runs only for
             // live messages, since history replays on reconnect must not re-fire it. No-op until the
-            // script engine is started and only if a TEXT handler is registered.
+            // script engine is started and only if a TEXT handler is registered. A decrypted line
+            // reaches scripts only while they're allowed to read encrypted conversations.
             val dupByMsgId = !ev.msgId.isNullOrBlank() &&
                 (_state.value.buffers[targetKey]?.log?.seenIds?.contains(ev.msgId) == true)
-            val shownText: String = if (!ev.isHistory && !dupByMsgId) {
+            val shownText: String = if (!ev.isHistory && !dupByMsgId &&
+                (ev.encryption == null || st.settings.scriptsReadEncrypted)) {
                 val r = runCatching {
                     scriptEngine.onText(
                         com.boxlabs.hexdroid.script.TextEvent(
@@ -328,7 +330,7 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
             val suppressUnread = ev.isHistory && !st.settings.ircHistoryCountsAsUnread
             if (!ev.isServer && isIgnoredSender(netId, ev.from, IgnoreType.NOTICES)) return
             if (!ev.isHistory && ev.from.equals("AuthServ", ignoreCase = true)) authServNetworks += netId
-            if (!ev.isHistory) {
+            if (!ev.isHistory && (ev.encryption == null || st.settings.scriptsReadEncrypted)) {
                 scriptEvent(
                     "NOTICE", netId, if (ev.isPrivate) "" else ev.target, ev.from, ev.text,
                     isMyNick(netId, ev.from), isPrivate = ev.isPrivate,

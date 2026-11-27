@@ -18,11 +18,11 @@
 
 package com.boxlabs.hexdroid.ui
 
-import android.app.Activity
 import android.os.Build
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
@@ -91,7 +91,8 @@ fun AppRoot(
     vm: IrcViewModel,
     onExit: () -> Unit = {},
 ) {
-    val mainActivity = LocalContext.current as? com.boxlabs.hexdroid.MainActivity
+    // LocalActivity rather than casting the context, which a wrapped context would break.
+    val mainActivity = LocalActivity.current as? com.boxlabs.hexdroid.MainActivity
     val state by vm.state.collectAsStateWithLifecycle()
     val scriptLaunchers by vm.scriptLaunchers.collectAsState()
     val mountedScriptView by vm.scriptView.collectAsState()
@@ -226,7 +227,7 @@ fun AppRoot(
 
     // Ensure status/nav bar icon colors follow the in-app theme selection (not just system night mode).
     val view = LocalView.current
-    val activity = LocalContext.current as? Activity
+    val activity = LocalActivity.current
     DisposableEffect(darkTheme, view) {
         activity?.let { act ->
             val controller = WindowCompat.getInsetsController(act.window, view)

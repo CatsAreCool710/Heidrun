@@ -161,17 +161,9 @@ SASL is recommended for bouncers. Leave the SASL username blank to use the bounc
 
 `/playback` and `/controlpanel` (or `/cp`) send commands to those modules, with hints as you type; see [Commands](commands.md#bouncers).
 
-#### Push notifications through ZNC with ntfy
+#### Push notifications through ZNC
 
-While Heydrun isn't connected, ZNC can still tell your phone about mentions and private messages with the [znc-push](https://github.com/jreese/znc-push) module and [ntfy](https://ntfy.sh). Install the ntfy app, subscribe to a topic name that's hard to guess (anyone who knows it can read it), then, with znc-push loaded:
-
-```
-/msg *push set service url
-/msg *push set message_uri https://ntfy.sh/your-topic/publish?title={context}&message={nick}:%20{message}
-/msg *push set message_uri_post no
-```
-
-Use your own ntfy server's address instead of ntfy.sh if you have one; a protected topic takes `/msg *push set username` and `/msg *push set secret` for its login. `/msg *push test hello` sends a test.
+While Heydrun isn't connected, ZNC can still tell your phone about mentions and private messages, with the znc-push module and a push app such as ntfy. It needs setting up on the computer that runs ZNC: see [Push notifications through ZNC](znc-push.md) for every step.
 
 ## Settings by command
 

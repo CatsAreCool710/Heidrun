@@ -38,3 +38,11 @@ internal fun connectingDotColour(): Color = if (isLightBackground) Color(0xFFB45
 /** A network that is connected, or a person who is here. */
 @Composable
 internal fun onlineDotColour(): Color = if (isLightBackground) Color(0xFF2E7D32) else Color(0xFF5AB77B)
+
+/** The "Bot" label and icon: text, so 4.5:1 or more on the background. */
+@Composable
+internal fun botLabelColour(): Color = if (isLightBackground) Color(0xFF3B5BA9) else Color(0xFF7E9CD8)
+
+/** The oper star and the encryption lock beside a message: 3:1 or more on the background. */
+@Composable
+internal fun markerColour(): Color = if (isLightBackground) Color(0xFFB45309) else Color(0xFFE0A030)

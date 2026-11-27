@@ -250,7 +250,7 @@ internal fun SingleMessageItem(
             Icon(
                 painter = painterResource(R.drawable.ic_robot_2),
                 contentDescription = null,
-                tint = Color(0xFF7E9CD8),
+                tint = botLabelColour(),
                 modifier = Modifier.fillMaxHeight().aspectRatio(1f),
             )
         }
@@ -264,7 +264,7 @@ internal fun SingleMessageItem(
                 placeholderVerticalAlign = PlaceholderVerticalAlign.Center,
             )
         ) {
-            Text("\u2605", color = Color(0xFFE0A030))
+            Text("\u2605", color = markerColour())
         }
     )
 
@@ -283,7 +283,7 @@ internal fun SingleMessageItem(
                     com.boxlabs.hexdroid.crypto.E2eScheme.AGE      ->
                         Icons.Filled.Shield to MaterialTheme.colorScheme.primary
                     com.boxlabs.hexdroid.crypto.E2eScheme.BLOWFISH ->
-                        Icons.Outlined.Lock to Color(0xFFE0A030)
+                        Icons.Outlined.Lock to markerColour()
                     com.boxlabs.hexdroid.crypto.E2eScheme.OTR      ->
                         Icons.Filled.Lock to MaterialTheme.colorScheme.primary
                 }

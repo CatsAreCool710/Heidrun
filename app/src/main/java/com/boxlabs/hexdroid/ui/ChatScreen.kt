@@ -1748,7 +1748,7 @@ fun ChatScreen(
                             Icon(
                                 painter = painterResource(R.drawable.ic_robot_2),
                                 contentDescription = stringResource(R.string.chat_bot_prefix),
-                                tint = Color(0xFF7E9CD8),
+                                tint = botLabelColour(),
                                 modifier = Modifier
                                     .padding(start = (nickFontSp * 0.2f).dp)
                                     .size((nickFontSp - 1f).coerceAtLeast(9f).dp)
@@ -6069,7 +6069,7 @@ fun ChatScreen(
                                 Text(
                                     stringResource(R.string.nick_bot),
                                     style = MaterialTheme.typography.labelMedium,
-                                    color = Color(0xFF7E9CD8),
+                                    color = botLabelColour(),
                                 )
                             }
                             if (sheetDisplayName != null) {

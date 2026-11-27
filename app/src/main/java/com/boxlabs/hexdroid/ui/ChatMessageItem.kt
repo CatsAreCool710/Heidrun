@@ -67,13 +67,17 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
@@ -370,6 +374,8 @@ internal fun SingleMessageItem(
             )
         }
 
+        // Whether the message itself, not a link inside it, has keyboard focus.
+        var messageFocused by remember { mutableStateOf(false) }
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -434,13 +440,14 @@ internal fun SingleMessageItem(
                 )
                 // A remote has no dependable long press, so select opens the message
                 // actions there. Touch keeps long press, where a select-to-open row
-                // would fight with tapping links inside the message. A focus ring shows
-                // wherever focus comes from a remote or keyboard.
-                .focusHighlight(RoundedCornerShape(4.dp))
+                // would fight with tapping links inside the message. (The focus ring is
+                // the one set above.)
                 // A hardware keyboard (phone, tablet, Chromebook) opens the actions with
-                // Enter, the Menu key or Shift+F10; a touch tap still does nothing.
+                // Enter, the Menu key or Shift+F10 while the message itself has focus; on
+                // a link inside it, Enter is left to open the link.
+                .onFocusChanged { messageFocused = it.isFocused }
                 .onPreviewKeyEvent { e ->
-                    val opens = !copyRangeMode && (e.key == Key.Enter || e.key == Key.NumPadEnter ||
+                    val opens = messageFocused && !copyRangeMode && (e.key == Key.Enter || e.key == Key.NumPadEnter ||
                         e.key == Key.Menu || (e.key == Key.F10 && e.isShiftPressed))
                     if (opens && e.type == KeyEventType.KeyUp) onLongPress()
                     opens

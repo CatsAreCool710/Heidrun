@@ -427,6 +427,12 @@ fun ChatScreen(
         tourActive && (tourTarget == TourTarget.CHAT_BUFFER_DRAWER || tourTarget == TourTarget.CHAT_DRAWER_BUTTON)
 
 
+    // Back closes the conversation list when it's open, as Android's drawers do, rather than
+    // leaving the app with it open.
+    androidx.activity.compose.BackHandler(enabled = !isWide && drawerState.isOpen) {
+        scope.launch { drawerState.close() }
+    }
+
     // A buffer opened from outside the drawer (a notification, a link, a shortcut) is shown,
     // not left underneath a drawer that was open when the app was left.
     LaunchedEffect(state.selectedBuffer) {

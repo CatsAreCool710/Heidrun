@@ -150,20 +150,19 @@ See [CHANGELOG.md](CHANGELOG.md). It includes HexDroid's history, which Heydrun 
 
 ---
 
+## How Heydrun is made
+
+Much of Heydrun's code, guides and translations are written with AI coding tools, mainly Claude, directed by its maintainer, who uses a screen reader every day. Changes are built and unit-tested before they're committed, and many are tried on a real phone with a screen reader.
+
+Even so, AI can get things wrong in ways that aren't obvious, and most translations haven't been checked by a native speaker yet. If something looks wrong, reads oddly or doesn't work with your screen reader, please report it.
+
+---
+
 ## Contributing
 
+Bug reports, translations and pull requests are welcome, especially from screen reader and braille users. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to report a bug, build Heydrun and make a change, and everyone taking part follows the [code of conduct](CODE_OF_CONDUCT.md). AI coding agents also have [AGENTS.md](AGENTS.md).
+
 Work goes to the `dev` branch, which publishes a dev pre-release on every push; `main` holds stable releases. See [docs/releasing.md](docs/releasing.md).
-
-Bug reports and pull requests are welcome, especially from screen reader users. Bug reports should include:
-
-- Device model and Android version
-- Screen reader and its version, if you use one
-- Heydrun version (Settings → About)
-- Steps to reproduce
-
-Translations are in the string resources under `app/src/main/res/values-*/`.
-
-Fixes that aren't specific to Heydrun are offered back to HexDroid where they fit.
 
 ---
 

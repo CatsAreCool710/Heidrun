@@ -251,6 +251,14 @@
     <string name="notif_group_in_app">Quand Heydrun est ouvert</string>
     <string name="setting_notify_highlights">Mentions et mots de surlignage</string>
     <string name="setting_notify_pm">Messages privés</string>
+    <string name="setting_repeat_alerts">Répéter les alertes</string>
+    <string name="setting_repeat_alerts_desc">Si une mention ou un message privé reste non lu, alerter à nouveau toutes les 2 minutes tant que Heydrun n\'est pas à l\'écran. Le lire, l\'écarter ou le mettre en sourdine arrête les répétitions.</string>
+    <string name="repeat_never">Jamais</string>
+    <string name="repeat_1">Une fois</string>
+    <string name="repeat_2">Deux fois</string>
+    <string name="repeat_3">3 fois</string>
+    <string name="repeat_5">5 fois</string>
+    <string name="repeat_10">10 fois</string>
     <string name="setting_connection_status">Afficher la notification d\'état de connexion</string>
     <string name="setting_sound_highlight">Son pour les mentions et mots de surlignage</string>
     <string name="setting_vibrate_highlight">Vibrer pour les mentions et messages privés</string>

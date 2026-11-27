@@ -251,6 +251,14 @@
     <string name="notif_group_in_app">Terwijl Heydrun open is</string>
     <string name="setting_notify_highlights">Vermeldingen en markeerwoorden</string>
     <string name="setting_notify_pm">Privéberichten</string>
+    <string name="setting_repeat_alerts">Meldingen herhalen</string>
+    <string name="setting_repeat_alerts_desc">Blijft een vermelding of privébericht ongelezen, dan elke 2 minuten opnieuw melden zolang Heydrun niet op het scherm staat. Lezen, wegvegen of dempen stopt het herhalen.</string>
+    <string name="repeat_never">Nooit</string>
+    <string name="repeat_1">Eén keer</string>
+    <string name="repeat_2">Twee keer</string>
+    <string name="repeat_3">3 keer</string>
+    <string name="repeat_5">5 keer</string>
+    <string name="repeat_10">10 keer</string>
     <string name="setting_connection_status">Verbindingsstatus tonen</string>
     <string name="setting_sound_highlight">Geluid bij vermeldingen en markeerwoorden</string>
     <string name="setting_vibrate_highlight">Trillen bij vermeldingen en privéberichten</string>

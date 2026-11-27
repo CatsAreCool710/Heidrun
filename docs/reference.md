@@ -74,6 +74,8 @@ Your own slash commands. Give each one a name, without the `/`, and the command 
 ### Alerts
 
 - **Show notifications**, **Mentions and highlight words** and **Private messages** choose what notifies you.
+- **Repeat alerts**: Never by default. If a mention or private message stays unread, Heydrun alerts again every 2 minutes, up to the number of times you choose, while it isn't on screen. Reading, dismissing or muting the conversation stops the repeats, and a newer message starts the count again.
+- **Mute a conversation** from its settings, in More actions: Off, for 1 hour, 8 hours, 1 day or 1 week, or until you turn it back on. A notification's Mute for 1 hour does the first. A timed mute shows when it ends.
 - **Notify list**: a notification when someone on a network's notify list comes online or goes offline. Add people with `/notify nick`. It works on every server: by MONITOR where the server offers it, otherwise WATCH, otherwise by asking once a minute (ISON), so there someone may show as online up to a minute late.
 - **Conversation bubbles**: message notifications can open the conversation as a floating bubble.
 - **While you're using Heydrun**: on by default. Mentions and private messages in other conversations notify you while Heydrun is open too, posted silently while the app plays the sound. Off, you only hear the sound until you leave the app.
@@ -218,4 +220,4 @@ Every setting can also be read and changed by typing a command, as in irssi. Nam
 - `/set group_presence on` changes one. Choices are typed as words, such as `/set speech_engine text_to_speech`.
 - `/set -default group_presence` puts it back to how it started.
 - `/toggle group_presence` turns an on/off setting the other way.
-- `/chanset` shows this conversation's own settings: `/chanset speech mentions` (all, mentions, off or default), `/chanset mute on`, and `/chanset highlight word another`.
+- `/chanset` shows this conversation's own settings: `/chanset speech mentions` (all, mentions, off or default), `/chanset mute on` or a length such as `/chanset mute 8h` (`30m`, `1d`, `1w`), and `/chanset highlight word another`.

@@ -67,6 +67,32 @@ internal fun IrcViewModel.stopKeepAliveService() {
     }
 }
 
+/** How long between repeated alerts, as Signal waits. */
+internal const val REPEAT_ALERT_INTERVAL_MS = 2 * 60_000L
+
+/**
+ * Alert again for [bufferKey]'s notification, up to Repeat alerts times, while it's still in the
+ * shade and Heydrun isn't on screen. A newer message starts the count again; reading or
+ * dismissing the conversation, or muting it, ends it.
+ */
+internal fun IrcViewModel.scheduleRepeatAlerts(bufferKey: String, privateMessage: Boolean) {
+    repeatAlertJobs.remove(bufferKey)?.cancel()
+    val times = _state.value.settings.repeatAlerts
+    if (times <= 0) return
+    val (netId, bufferName) = splitKey(bufferKey)
+    val job = appScope.launch(kotlinx.coroutines.Dispatchers.Main) {
+        repeat(times) {
+            delay(REPEAT_ALERT_INTERVAL_MS)
+            if (AppVisibility.isForeground || isBufferMuted(bufferKey)) return@launch
+            if (!runCatching { notifier.realert(netId, bufferName) }.getOrDefault(false)) return@launch
+            val s = _state.value.settings
+            if (s.vibrateOnHighlight) runCatching { vibrateForHighlight(s.vibrateIntensity, private = privateMessage) }
+        }
+    }
+    repeatAlertJobs[bufferKey] = job
+    job.invokeOnCompletion { repeatAlertJobs.remove(bufferKey, job) }
+}
+
 /** Vibrate once at [intensity] */
 internal fun IrcViewModel.vibrateForHighlight(intensity: VibrateIntensity, private: Boolean = false) =
     com.boxlabs.hexdroid.vibrateForHighlight(appContext, intensity, private)

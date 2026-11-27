@@ -251,6 +251,14 @@
     <string name="notif_group_in_app">Heydrun이 열려 있을 때</string>
     <string name="setting_notify_highlights">멘션과 강조 단어</string>
     <string name="setting_notify_pm">개인 메시지</string>
+    <string name="setting_repeat_alerts">알림 반복</string>
+    <string name="setting_repeat_alerts_desc">멘션이나 개인 메시지를 읽지 않으면 Heydrun이 화면에 없는 동안 2분마다 다시 알립니다. 읽거나 닫거나 음소거하면 반복이 멈춥니다.</string>
+    <string name="repeat_never">안 함</string>
+    <string name="repeat_1">1번</string>
+    <string name="repeat_2">2번</string>
+    <string name="repeat_3">3번</string>
+    <string name="repeat_5">5번</string>
+    <string name="repeat_10">10번</string>
     <string name="setting_connection_status">연결 상태 알림 표시</string>
     <string name="setting_sound_highlight">멘션과 강조 단어 소리</string>
     <string name="setting_vibrate_highlight">멘션과 개인 메시지에 진동</string>

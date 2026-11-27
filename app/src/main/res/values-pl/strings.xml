@@ -251,6 +251,14 @@
     <string name="notif_group_in_app">Gdy Heydrun jest otwarty</string>
     <string name="setting_notify_highlights">Wzmianki i słowa wyróżniające</string>
     <string name="setting_notify_pm">Prywatne wiadomości</string>
+    <string name="setting_repeat_alerts">Powtarzaj alerty</string>
+    <string name="setting_repeat_alerts_desc">Jeśli wzmianka lub prywatna wiadomość pozostaje nieprzeczytana, powiadamiaj ponownie co 2 minuty, gdy Heydrun nie jest na ekranie. Przeczytanie, odrzucenie lub wyciszenie kończy powtórzenia.</string>
+    <string name="repeat_never">Nigdy</string>
+    <string name="repeat_1">Raz</string>
+    <string name="repeat_2">Dwa razy</string>
+    <string name="repeat_3">3 razy</string>
+    <string name="repeat_5">5 razy</string>
+    <string name="repeat_10">10 razy</string>
     <string name="setting_connection_status">Pokaż powiadomienie o stanie połączenia</string>
     <string name="setting_sound_highlight">Dźwięk wzmianek i słów wyróżniających</string>
     <string name="setting_vibrate_highlight">Wibruj przy wzmiankach i prywatnych wiadomościach</string>

@@ -788,6 +788,10 @@ class IrcViewModel(
     /** Our passive DCC chat offers waiting for the peer's port, by token. */
     internal data class PendingPassiveDccChat(val target: String, val reply: CompletableDeferred<DccChatOffer>)
 
+    /** Each conversation's repeated alerts in progress, by buffer key. */
+    internal val repeatAlertJobs: MutableMap<String, kotlinx.coroutines.Job> =
+        java.util.concurrent.ConcurrentHashMap()
+
     internal val pendingPassiveDccChats: MutableMap<Long, PendingPassiveDccChat> =
         java.util.concurrent.ConcurrentHashMap()
 

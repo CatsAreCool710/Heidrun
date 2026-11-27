@@ -251,6 +251,14 @@
     <string name="notif_group_in_app">Amíg a Heydrun nyitva van</string>
     <string name="setting_notify_highlights">Említések és kiemelő szavak</string>
     <string name="setting_notify_pm">Privát üzenetek</string>
+    <string name="setting_repeat_alerts">Riasztások ismétlése</string>
+    <string name="setting_repeat_alerts_desc">Ha egy említés vagy privát üzenet olvasatlan marad, 2 percenként újra riaszt, amíg a Heydrun nincs a képernyőn. Elolvasása, elvetése vagy némítása leállítja az ismétlést.</string>
+    <string name="repeat_never">Soha</string>
+    <string name="repeat_1">Egyszer</string>
+    <string name="repeat_2">Kétszer</string>
+    <string name="repeat_3">3-szor</string>
+    <string name="repeat_5">5-ször</string>
+    <string name="repeat_10">10-szer</string>
     <string name="setting_connection_status">Kapcsolati állapotértesítések megjelenítése</string>
     <string name="setting_sound_highlight">Hang az említésekhez és kiemelő szavakhoz</string>
     <string name="setting_vibrate_highlight">Rezgés említéseknél és privát üzeneteknél</string>

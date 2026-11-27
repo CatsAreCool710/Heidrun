@@ -251,6 +251,14 @@
     <string name="notif_group_in_app">Während Heydrun offen ist</string>
     <string name="setting_notify_highlights">Erwähnungen und Hervorhebungswörter</string>
     <string name="setting_notify_pm">Private Nachrichten</string>
+    <string name="setting_repeat_alerts">Hinweise wiederholen</string>
+    <string name="setting_repeat_alerts_desc">Bleibt eine Erwähnung oder private Nachricht ungelesen, alle 2 Minuten erneut hinweisen, solange Heydrun nicht angezeigt wird. Lesen, Wegwischen oder Stummschalten beendet die Wiederholungen.</string>
+    <string name="repeat_never">Nie</string>
+    <string name="repeat_1">Einmal</string>
+    <string name="repeat_2">Zweimal</string>
+    <string name="repeat_3">3-mal</string>
+    <string name="repeat_5">5-mal</string>
+    <string name="repeat_10">10-mal</string>
     <string name="setting_connection_status">Benachrichtigung zum Verbindungsstatus anzeigen</string>
     <string name="setting_sound_highlight">Ton für Erwähnungen und Hervorhebungswörter</string>
     <string name="setting_vibrate_highlight">Bei Erwähnungen und privaten Nachrichten vibrieren</string>

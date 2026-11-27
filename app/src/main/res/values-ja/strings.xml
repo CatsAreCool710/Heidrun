@@ -251,6 +251,14 @@
     <string name="notif_group_in_app">Heydrun を開いている間</string>
     <string name="setting_notify_highlights">メンションとハイライト語</string>
     <string name="setting_notify_pm">プライベートメッセージ</string>
+    <string name="setting_repeat_alerts">アラートを繰り返す</string>
+    <string name="setting_repeat_alerts_desc">メンションやプライベートメッセージが未読のままなら、Heydrun が画面に表示されていない間、2分ごとにもう一度知らせます。読む、閉じる、ミュートすると止まります。</string>
+    <string name="repeat_never">しない</string>
+    <string name="repeat_1">1回</string>
+    <string name="repeat_2">2回</string>
+    <string name="repeat_3">3回</string>
+    <string name="repeat_5">5回</string>
+    <string name="repeat_10">10回</string>
     <string name="setting_connection_status">接続状態通知を表示</string>
     <string name="setting_sound_highlight">メンションとハイライト語の音</string>
     <string name="setting_vibrate_highlight">メンションとプライベートメッセージでバイブ</string>

@@ -551,6 +551,8 @@ data class UiSettings(
 
     /** Alert when someone on a network's notify list comes online. */
     val notifyListAlerts: Boolean = true,
+    /** How many times to alert again for an unread mention or private message; 0 for never. */
+    val repeatAlerts: Int = 0,
 
     /** Offer conversations as bubbles (Android 11 and later). */
     val bubblesEnabled: Boolean = true,

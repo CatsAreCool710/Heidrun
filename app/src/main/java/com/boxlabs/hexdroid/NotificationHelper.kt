@@ -821,6 +821,29 @@ class NotificationHelper(private val ctx: Context) {
         fetchAvatars(tag, missing)
     }
 
+    /**
+     * Alert again for [buffer]'s conversation on [networkId], with its category's sound and
+     * vibration, if it's still in the shade. Returns false when it isn't, which ends the repeats.
+     */
+    fun realert(networkId: String, buffer: String): Boolean {
+        val tag = notifTagFor(networkId, buffer)
+        val missing = HashSet<String>()
+        synchronized(postLock) {
+            val post = lastPosts[tag] ?: return false
+            val showing = runCatching {
+                NotificationManagerCompat.from(ctx).activeNotifications
+                    .any { it.tag == tag && it.id == NOTIF_ID_CONVERSATION }
+            }.getOrDefault(false)
+            if (!showing) {
+                lastPosts.remove(tag)
+                return false
+            }
+            show(post, alertOnce = false, missing)
+        }
+        fetchAvatars(tag, missing)
+        return true
+    }
+
     /** Silently reposts every conversation still in the shade, so a changed bubble setting applies to it. */
     fun refreshConversations() {
         for (tag in lastPosts.keys.toList()) refreshConversation(tag)

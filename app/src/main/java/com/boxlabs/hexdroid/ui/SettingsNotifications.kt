@@ -65,6 +65,24 @@ item(key = "notif_group_alerts") { SettingsSubheading(stringResource(R.string.no
 item(key = "set_59") { SettingToggle(stringResource(R.string.setting_enable_notifications), s.notificationsEnabled) { onUpdate { copy(notificationsEnabled = !notificationsEnabled) } } }
 item(key = "set_60") { SettingToggle(stringResource(R.string.setting_notify_highlights), s.notifyOnHighlights) { onUpdate { copy(notifyOnHighlights = !notifyOnHighlights) } } }
 item(key = "set_61") { SettingToggle(stringResource(R.string.setting_notify_pm), s.notifyOnPrivateMessages) { onUpdate { copy(notifyOnPrivateMessages = !notifyOnPrivateMessages) } } }
+// Alert again for what's still unread, as Signal's Repeat alerts does.
+item(key = "repeat_alerts") {
+    Column(Modifier.fillMaxWidth()) {
+        ChoicePicker(
+            label = stringResource(R.string.setting_repeat_alerts),
+            choices = listOf(
+                0 to stringResource(R.string.repeat_never),
+                1 to stringResource(R.string.repeat_1),
+                2 to stringResource(R.string.repeat_2),
+                3 to stringResource(R.string.repeat_3),
+                5 to stringResource(R.string.repeat_5),
+                10 to stringResource(R.string.repeat_10),
+            ),
+            current = s.repeatAlerts,
+        ) { v -> onUpdate { copy(repeatAlerts = v) } }
+        Text(stringResource(R.string.setting_repeat_alerts_desc), style = MaterialTheme.typography.bodySmall)
+    }
+}
 item(key = "set_63") {
     Column(Modifier.fillMaxWidth()) {
         SettingToggle(stringResource(R.string.setting_notify_list_alerts), s.notifyListAlerts, description = stringResource(R.string.setting_notify_list_alerts_desc)) {

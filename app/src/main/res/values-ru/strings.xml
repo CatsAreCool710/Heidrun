@@ -251,6 +251,14 @@
     <string name="notif_group_in_app">Пока Heydrun открыт</string>
     <string name="setting_notify_highlights">Упоминания и слова подсветки</string>
     <string name="setting_notify_pm">Личные сообщения</string>
+    <string name="setting_repeat_alerts">Повторять оповещения</string>
+    <string name="setting_repeat_alerts_desc">Если упоминание или личное сообщение остаётся непрочитанным, оповещать снова каждые 2 минуты, пока Heydrun не на экране. Прочтение, смахивание или отключение звука прекращает повторы.</string>
+    <string name="repeat_never">Никогда</string>
+    <string name="repeat_1">Один раз</string>
+    <string name="repeat_2">Два раза</string>
+    <string name="repeat_3">3 раза</string>
+    <string name="repeat_5">5 раз</string>
+    <string name="repeat_10">10 раз</string>
     <string name="setting_connection_status">Показать уведомление о состоянии подключения</string>
     <string name="setting_sound_highlight">Звук упоминаний и слов подсветки</string>
     <string name="setting_vibrate_highlight">Вибрация для упоминаний и личных сообщений</string>

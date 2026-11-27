@@ -251,6 +251,14 @@
     <string name="notif_group_in_app">أثناء فتح Heydrun</string>
     <string name="setting_notify_highlights">الإشارات وكلمات التمييز</string>
     <string name="setting_notify_pm">الرسائل الخاصة</string>
+    <string name="setting_repeat_alerts">تكرار التنبيهات</string>
+    <string name="setting_repeat_alerts_desc">إذا بقيت إشارة أو رسالة خاصة غير مقروءة، نبّه مرة أخرى كل دقيقتين ما دام Heydrun ليس على الشاشة. قراءتها أو إغلاقها أو كتمها يوقف التكرار.</string>
+    <string name="repeat_never">أبدًا</string>
+    <string name="repeat_1">مرة واحدة</string>
+    <string name="repeat_2">مرتان</string>
+    <string name="repeat_3">3 مرات</string>
+    <string name="repeat_5">5 مرات</string>
+    <string name="repeat_10">10 مرات</string>
     <string name="setting_connection_status">إظهار إشعار حالة الاتصال</string>
     <string name="setting_sound_highlight">صوت للإشارات وكلمات التمييز</string>
     <string name="setting_vibrate_highlight">الاهتزاز للإشارات والرسائل الخاصة</string>

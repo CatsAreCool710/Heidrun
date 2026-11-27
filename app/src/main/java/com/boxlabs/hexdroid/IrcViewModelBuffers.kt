@@ -1483,6 +1483,7 @@ internal fun IrcViewModel.append(
                 } else if (posted && st.settings.vibrateOnHighlight) {
                     runCatching { vibrateForHighlight(st.settings.vibrateIntensity, private = true) }
                 }
+                if (posted && !inApp) scheduleRepeatAlerts(bufferKey, privateMessage = true)
             }
             effectiveHighlight && st.settings.notifyOnHighlights -> {
                 val posted = runCatching { notifier.notifyHighlight(netId, bufferForNotif, preview, st.settings.playSoundOnHighlight, msg.id, notifTitle, from = senderNick, originalText = originalSnippet, msgAnchor = msgAnchor, networkName = netDisplayName, body = notifBody, timeMs = ts, selfName = selfNick, silent = inApp, word = mentionSound == AppSound.HIGHLIGHT) }
@@ -1492,6 +1493,7 @@ internal fun IrcViewModel.append(
                 } else if (posted && st.settings.vibrateOnHighlight) {
                     runCatching { vibrateForHighlight(st.settings.vibrateIntensity) }
                 }
+                if (posted && !inApp) scheduleRepeatAlerts(bufferKey, privateMessage = false)
             }
         }
     }

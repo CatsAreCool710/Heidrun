@@ -1199,6 +1199,11 @@
     <string name="img_failed_load">فشل تحميل المعاينة</string>
     <string name="img_loading">جارٍ تحميل المعاينة</string>
     <string name="a11y_loading">جارٍ التحميل</string>
+    <string name="perm_lan_title">الأجهزة على شبكتك</string>
+    <string name="perm_lan_desc">يسمح لـ Heydrun بالوصول إلى خادم IRC أو وسيط على شبكتك المنزلية، وبإرسال الملفات والمحادثات واستقبالها مباشرة مع أشخاص على الشبكة نفسها. لا تحتاجه الخوادم على الإنترنت.</string>
+    <string name="perm_allow_lan">السماح بالأجهزة على شبكتك</string>
+    <string name="setting_review_permissions">مراجعة الأذونات</string>
+    <string name="setting_review_permissions_desc">الإشعارات والبطارية والأجهزة على شبكتك، مع الغرض من كل منها.</string>
     <string name="notif_callerid_title">حاول %1$s مراسلتك</string>
     <string name="notif_callerid_text">حُظر بمعرّف المتصل على %1$s</string>
     <string name="notif_callerid_accept">قبول</string>

@@ -1199,6 +1199,11 @@
     <string name="img_failed_load">プレビューを読み込めませんでした</string>
     <string name="img_loading">プレビューを読み込み中</string>
     <string name="a11y_loading">読み込み中</string>
+    <string name="perm_lan_title">ネットワーク上のデバイス</string>
+    <string name="perm_lan_desc">自宅ネットワーク上の IRC サーバーやバウンサーに接続し、同じネットワークの人とファイルやチャットを直接やり取りできるようにします。インターネット上のサーバーには不要です。</string>
+    <string name="perm_allow_lan">ネットワーク上のデバイスを許可</string>
+    <string name="setting_review_permissions">権限を確認</string>
+    <string name="setting_review_permissions_desc">通知、バッテリー、ネットワーク上のデバイスと、それぞれの用途。</string>
     <string name="notif_callerid_title">%1$s がメッセージを送ろうとしました</string>
     <string name="notif_callerid_text">%1$s の caller ID でブロックされました</string>
     <string name="notif_callerid_accept">許可</string>

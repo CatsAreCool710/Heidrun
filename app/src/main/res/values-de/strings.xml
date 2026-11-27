@@ -1199,6 +1199,11 @@
     <string name="img_failed_load">Vorschau konnte nicht geladen werden</string>
     <string name="img_loading">Vorschau wird geladen</string>
     <string name="a11y_loading">Wird geladen</string>
+    <string name="perm_lan_title">Geräte in deinem Netzwerk</string>
+    <string name="perm_lan_desc">Damit erreicht Heydrun einen IRC-Server oder Bouncer in deinem Heimnetz und kann Dateien und Chats direkt mit Leuten im selben Netz austauschen. Server im Internet brauchen das nicht.</string>
+    <string name="perm_allow_lan">Geräte im Netzwerk erlauben</string>
+    <string name="setting_review_permissions">Berechtigungen prüfen</string>
+    <string name="setting_review_permissions_desc">Benachrichtigungen, Akku und Geräte im Netzwerk, jeweils mit dem Zweck.</string>
     <string name="notif_callerid_title">%1$s wollte dir schreiben</string>
     <string name="notif_callerid_text">Durch Caller-ID auf %1$s blockiert</string>
     <string name="notif_callerid_accept">Annehmen</string>

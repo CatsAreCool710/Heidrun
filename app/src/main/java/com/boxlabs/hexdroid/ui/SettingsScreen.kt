@@ -2009,6 +2009,17 @@ fun SettingsScreen(
                 }
             }
 
+            // The permissions screen again, with what each permission is for.
+            item(key = "review_permissions") {
+                Column(Modifier.fillMaxWidth()) {
+                    OutlinedButton(
+                        onClick = { onUpdate { copy(permissionsStepDone = false) } },
+                        modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
+                    ) { Text(stringResource(R.string.setting_review_permissions)) }
+                    Text(stringResource(R.string.setting_review_permissions_desc), style = MaterialTheme.typography.bodySmall)
+                }
+            }
+
             // Android's own settings for each notification category: sound, vibration, importance.
             item(key = "notif_categories") {
                 Column(Modifier.fillMaxWidth()) {

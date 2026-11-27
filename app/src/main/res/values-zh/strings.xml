@@ -1199,6 +1199,11 @@
     <string name="img_failed_load">预览加载失败</string>
     <string name="img_loading">正在加载预览</string>
     <string name="a11y_loading">正在加载</string>
+    <string name="perm_lan_title">你网络中的设备</string>
+    <string name="perm_lan_desc">让 Heydrun 能连接家庭网络中的 IRC 服务器或 bouncer，并与同一网络中的人直接收发文件和聊天。互联网上的服务器不需要它。</string>
+    <string name="perm_allow_lan">允许网络中的设备</string>
+    <string name="setting_review_permissions">查看权限</string>
+    <string name="setting_review_permissions_desc">通知、电池和网络中的设备，以及各自的用途。</string>
     <string name="notif_callerid_title">%1$s 尝试给你发消息</string>
     <string name="notif_callerid_text">已被 %1$s 上的 caller ID 拦截</string>
     <string name="notif_callerid_accept">接受</string>

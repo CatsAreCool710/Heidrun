@@ -1199,6 +1199,11 @@
     <string name="img_failed_load">No se pudo cargar la vista previa</string>
     <string name="img_loading">Cargando vista previa</string>
     <string name="a11y_loading">Cargando</string>
+    <string name="perm_lan_title">Dispositivos de tu red</string>
+    <string name="perm_lan_desc">Permite a Heydrun llegar a un servidor IRC o bouncer de tu red doméstica, y enviar y recibir archivos y chats directamente con personas de la misma red. Los servidores de internet no lo necesitan.</string>
+    <string name="perm_allow_lan">Permitir dispositivos de tu red</string>
+    <string name="setting_review_permissions">Revisar permisos</string>
+    <string name="setting_review_permissions_desc">Notificaciones, batería y dispositivos de tu red, con para qué sirve cada uno.</string>
     <string name="notif_callerid_title">%1$s intentó escribirte</string>
     <string name="notif_callerid_text">Bloqueado por caller ID en %1$s</string>
     <string name="notif_callerid_accept">Aceptar</string>

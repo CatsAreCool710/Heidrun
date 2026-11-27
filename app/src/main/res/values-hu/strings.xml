@@ -1199,6 +1199,11 @@
     <string name="img_failed_load">Nem sikerült betölteni az előnézetet</string>
     <string name="img_loading">Előnézet betöltése</string>
     <string name="a11y_loading">Betöltés</string>
+    <string name="perm_lan_title">Eszközök a hálózatodon</string>
+    <string name="perm_lan_desc">Ezzel a Heydrun eléri az otthoni hálózatodon lévő IRC-kiszolgálót vagy bouncert, és közvetlenül küldhet és fogadhat fájlokat és csevegéseket az ugyanazon a hálózaton lévőkkel. Az interneten lévő kiszolgálóknak nem kell.</string>
+    <string name="perm_allow_lan">Hálózati eszközök engedélyezése</string>
+    <string name="setting_review_permissions">Engedélyek áttekintése</string>
+    <string name="setting_review_permissions_desc">Értesítések, akkumulátor és hálózati eszközök, mindegyiknél a céljával.</string>
     <string name="notif_callerid_title">%1$s üzenni próbált neked</string>
     <string name="notif_callerid_text">Caller ID letiltotta itt: %1$s</string>
     <string name="notif_callerid_accept">Elfogadás</string>

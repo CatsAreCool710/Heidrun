@@ -64,6 +64,13 @@ private fun notificationsAllowed(ctx: Context): Boolean =
         NotificationManagerCompat.from(ctx).areNotificationsEnabled()
     }
 
+/** Android 17's local network permission, which earlier versions don't have (always allowed). */
+private const val LOCAL_NETWORK = "android.permission.ACCESS_LOCAL_NETWORK"
+
+private fun localNetworkAllowed(ctx: Context): Boolean =
+    Build.VERSION.SDK_INT < 37 ||
+        ContextCompat.checkSelfPermission(ctx, LOCAL_NETWORK) == PackageManager.PERMISSION_GRANTED
+
 private fun batteryUnrestricted(ctx: Context): Boolean =
     ctx.getSystemService(PowerManager::class.java)?.isIgnoringBatteryOptimizations(ctx.packageName) == true
 
@@ -78,6 +85,8 @@ fun PermissionsScreen(onContinue: () -> Unit) {
     var notifAllowed by remember { mutableStateOf(notificationsAllowed(ctx)) }
     var notifDenied by remember { mutableStateOf(false) }
     var batteryAllowed by remember { mutableStateOf(batteryUnrestricted(ctx)) }
+    var lanAllowed by remember { mutableStateOf(localNetworkAllowed(ctx)) }
+    var lanDenied by remember { mutableStateOf(false) }
 
     // The user may change either one in Android's settings and come back.
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -86,6 +95,7 @@ fun PermissionsScreen(onContinue: () -> Unit) {
             if (event == Lifecycle.Event.ON_RESUME) {
                 notifAllowed = notificationsAllowed(ctx)
                 batteryAllowed = batteryUnrestricted(ctx)
+                lanAllowed = localNetworkAllowed(ctx)
             }
         }
         lifecycleOwner.lifecycle.addObserver(obs)
@@ -98,6 +108,13 @@ fun PermissionsScreen(onContinue: () -> Unit) {
         notifAllowed = granted
         // Once refused, Android may not show its prompt again, so offer its settings instead.
         notifDenied = !granted
+    }
+
+    val requestLan = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        lanAllowed = granted
+        lanDenied = !granted
     }
 
     val title = stringResource(R.string.perm_title)
@@ -159,6 +176,28 @@ fun PermissionsScreen(onContinue: () -> Unit) {
                 buttonLabel = stringResource(R.string.perm_allow),
                 buttonDescription = stringResource(R.string.perm_allow_battery),
             ) { requestUnrestrictedBattery(ctx) }
+            // Android 17 and later ask separately for reaching devices on the home network. It's
+            // also asked for when first needed; here it can be allowed ahead, knowing why.
+            if (Build.VERSION.SDK_INT >= 37) {
+                Spacer(Modifier.height(16.dp))
+                PermissionCard(
+                    title = stringResource(R.string.perm_lan_title),
+                    description = stringResource(R.string.perm_lan_desc),
+                    allowed = lanAllowed,
+                    buttonLabel = stringResource(if (lanDenied) R.string.perm_open_settings else R.string.perm_allow),
+                    buttonDescription = stringResource(if (lanDenied) R.string.perm_open_settings else R.string.perm_allow_lan),
+                ) {
+                    if (!lanDenied) {
+                        requestLan.launch(LOCAL_NETWORK)
+                    } else {
+                        // Once refused, Android may not ask again: its app page is where to allow it.
+                        ctx.startActivityOrToast(
+                            Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", ctx.packageName, null))
+                                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                        )
+                    }
+                }
+            }
             // Some makers add their own battery limits on top of Android's, so say so before
             // offering the tips, as Tasker does.
             val tipsDescription = stringResource(R.string.battery_phone_tips_cd)

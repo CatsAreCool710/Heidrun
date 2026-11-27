@@ -1199,6 +1199,11 @@
     <string name="img_failed_load">Не удалось загрузить превью</string>
     <string name="img_loading">Загрузка превью</string>
     <string name="a11y_loading">Загрузка</string>
+    <string name="perm_lan_title">Устройства в вашей сети</string>
+    <string name="perm_lan_desc">Позволяет Heydrun подключаться к IRC-серверу или баунсеру в домашней сети и напрямую обмениваться файлами и чатами с людьми в той же сети. Серверам в интернете это не нужно.</string>
+    <string name="perm_allow_lan">Разрешить устройства в сети</string>
+    <string name="setting_review_permissions">Просмотреть разрешения</string>
+    <string name="setting_review_permissions_desc">Уведомления, батарея и устройства в сети, с назначением каждого.</string>
     <string name="notif_callerid_title">%1$s пытается вам написать</string>
     <string name="notif_callerid_text">Заблокировано caller ID в %1$s</string>
     <string name="notif_callerid_accept">Принять</string>

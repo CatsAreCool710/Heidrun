@@ -80,7 +80,9 @@ val ip = parseDccAddress(ipField) ?: return null
 // silently. the sender's client is misbehaving and the user can't do anything useful
 // with a port=0/no-token offer anyway.
 if (port == 0 && token == null) return null
-return DccOffer(from = "?", filename = filename, ip = ip, port = port, size = size, token = token, turbo = turbo, secure = secure)
+// No control or direction characters, which could disguise the name shown and saved.
+val shownName = cleanOfferedFileName(filename).ifEmpty { return null }
+return DccOffer(from = "?", filename = shownName, ip = ip, port = port, size = size, token = token, turbo = turbo, secure = secure)
 }
 
 internal fun parseDccResume(textRaw: String): DccResume? {

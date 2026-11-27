@@ -34,11 +34,14 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.ImeAction
@@ -65,6 +68,8 @@ internal fun QuickSwitcher(entries: List<SwitcherEntry>, onPick: (String) -> Uni
         title = { Text(stringResource(R.string.switcher_title)) },
         text = {
             Column {
+                val searchFocus = remember { FocusRequester() }
+                LaunchedEffect(Unit) { searchFocus.requestFocus() }
                 OutlinedTextField(
                     value = query,
                     onValueChange = { query = it },
@@ -72,7 +77,7 @@ internal fun QuickSwitcher(entries: List<SwitcherEntry>, onPick: (String) -> Uni
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(autoCorrectEnabled = false, imeAction = ImeAction.Go),
                     keyboardActions = KeyboardActions(onGo = { matches.firstOrNull()?.let { onPick(it.key) } }),
-                    modifier = Modifier.fillMaxWidth().tvInitialFocus(),
+                    modifier = Modifier.fillMaxWidth().focusRequester(searchFocus),
                 )
                 Text(
                     count,

@@ -500,7 +500,7 @@ internal fun ChatTopBar(
                                 })
                             }
                             add(MenuEntry(stringResource(R.string.menu_settings)) { onOverflowExpandedChange(false); onOpenSettings() })
-                            add(MenuEntry("Scripts") { onOverflowExpandedChange(false); onOpenScripts() })
+                            add(MenuEntry(stringResource(R.string.scripts_title)) { onOverflowExpandedChange(false); onOpenScripts() })
                             add(MenuEntry(stringResource(R.string.menu_networks)) { onOverflowExpandedChange(false); onOpenNetworks() })
                             if (isIrcOper) {
                                 add(MenuEntry(stringResource(R.string.menu_ircop_tools)) { onOverflowExpandedChange(false); onShowIrcOpToolsChange(true) })

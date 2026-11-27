@@ -438,7 +438,7 @@ internal fun ColourPickerSheet(
                         Box(Modifier.size(18.dp).background(labelColor, RoundedCornerShape(4.dp))
                             .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(4.dp)))
                         Text(
-                            "Code $labelCode  $hexStr",
+                            stringResource(R.string.chat_fmt_colour_code, labelCode) + ", " + colourName(labelCode) + "  " + hexStr,
                             style = MaterialTheme.typography.bodySmall,
                             fontFamily = FontFamily.Monospace,
                             color = MaterialTheme.colorScheme.onSurfaceVariant

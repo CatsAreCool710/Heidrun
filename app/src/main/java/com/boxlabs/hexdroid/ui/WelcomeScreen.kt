@@ -38,6 +38,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
@@ -96,6 +97,7 @@ fun WelcomeScreen(
     onContinue: (languageCode: String, nick: String) -> Unit,
 ) {
     val context = LocalContext.current
+    val res = LocalResources.current
 
     // Detect the device's current locale to pre-select.
     val deviceLang = remember {
@@ -247,13 +249,13 @@ fun WelcomeScreen(
                         val trimmed = nick.trim()
                         when {
                             trimmed.isEmpty() -> {
-                                nickError = context.getString(R.string.welcome_nick_error_empty)
+                                nickError = res.getString(R.string.welcome_nick_error_empty)
                             }
                             trimmed.length > 16 -> {
-                                nickError = context.getString(R.string.welcome_nick_error_long)
+                                nickError = res.getString(R.string.welcome_nick_error_long)
                             }
                             !NICK_REGEX.matches(trimmed) -> {
-                                nickError = context.getString(R.string.welcome_nick_error_invalid)
+                                nickError = res.getString(R.string.welcome_nick_error_invalid)
                             }
                             else -> {
                                 applyLocale(context, selectedLang)

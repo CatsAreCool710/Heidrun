@@ -47,6 +47,7 @@ import androidx.compose.material.icons.filled.Translate
 import androidx.compose.material.icons.filled.VpnKey
 import androidx.compose.material3.*
 import android.widget.Toast
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.paneTitle
@@ -129,6 +130,7 @@ fun NetworkEditScreen(
     var allowInsecurePlaintext by remember(n0.id) { mutableStateOf(n0.allowInsecurePlaintext) }
 
     val ctx = LocalContext.current
+    val res = LocalResources.current
 
     // TLS client certificate selection
     var tlsClientCertId by remember(n0.id) { mutableStateOf(n0.tlsClientCertId) }
@@ -447,7 +449,7 @@ fun NetworkEditScreen(
                                     keyDisplayName = pendingKeyLabel
                                 )
                                 pendingCertUri != null || pendingKeyUri != null -> {
-                                    clientCertUiError = ctx.getString(R.string.network_cert_error)
+                                    clientCertUiError = res.getString(R.string.network_cert_error)
                                     showError(NetEditSection.TLS_CERT, null)
                                     return@Button
                                 }
@@ -465,7 +467,7 @@ fun NetworkEditScreen(
 
                         onSave(
                             n0.copy(
-                                name = name.trim().ifBlank { ctx.getString(R.string.network_default_name) },
+                                name = name.trim().ifBlank { res.getString(R.string.network_default_name) },
                                 host = host.trim(),
                                 port = p,
                                 useTls = tls,
@@ -1271,8 +1273,8 @@ fun NetworkEditScreen(
                                         val sent = onAddCertToServices(n0.id, fp, service)
                                         Toast.makeText(
                                             ctx,
-                                            if (sent) ctx.getString(R.string.netcert_add_sent, service)
-                                            else ctx.getString(R.string.netcert_not_connected),
+                                            if (sent) res.getString(R.string.netcert_add_sent, service)
+                                            else res.getString(R.string.netcert_not_connected),
                                             Toast.LENGTH_LONG,
                                         ).show()
                                     },

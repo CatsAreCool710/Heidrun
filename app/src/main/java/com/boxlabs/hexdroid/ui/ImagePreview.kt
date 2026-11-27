@@ -59,6 +59,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -561,6 +562,7 @@ fun InlinePreview(
     if (!previewsEnabled) return
 
     val context = LocalContext.current
+    val res = LocalResources.current
     val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
 
     val youtubeId   = remember(url) { extractYouTubeId(url) }
@@ -585,7 +587,7 @@ fun InlinePreview(
         if (!loadRequested) return@LaunchedEffect
         if (state is PreviewState.Ready) return@LaunchedEffect
         if (wifiOnly && !isOnWifi(context)) {
-            state = PreviewState.Failed(context.getString(R.string.img_wifi_only))
+            state = PreviewState.Failed(res.getString(R.string.img_wifi_only))
             return@LaunchedEffect
         }
 
@@ -597,15 +599,15 @@ fun InlinePreview(
                     is FetchResult.Success -> state = PreviewState.Ready(
                         bitmap = result.bitmap, isYouTube = true, videoId = youtubeId
                     )
-                    FetchResult.TooLarge -> state = PreviewState.Failed(context.getString(R.string.img_too_large))
-                    FetchResult.Error    -> state = PreviewState.Failed(context.getString(R.string.img_failed_load))
+                    FetchResult.TooLarge -> state = PreviewState.Failed(res.getString(R.string.img_too_large))
+                    FetchResult.Error    -> state = PreviewState.Failed(res.getString(R.string.img_failed_load))
                 }
             }
             twitterData != null -> {
                 val meta = fetchTwitterMeta(twitterData, context)
                 if (meta == null) {
                     // Text-only tweet or API failure — nothing to show.
-                    state = PreviewState.Failed(context.getString(R.string.img_no_media))
+                    state = PreviewState.Failed(res.getString(R.string.img_no_media))
                 } else {
                     when (val result = fetchBitmap(meta.thumbnailUrl, context)) {
                         is FetchResult.Success -> state = PreviewState.Ready(
@@ -614,8 +616,8 @@ fun InlinePreview(
                             twitterUrl = meta.tweetUrl,
                             twitterVideoUrl = meta.videoUrl,
                         )
-                        FetchResult.TooLarge -> state = PreviewState.Failed(context.getString(R.string.img_too_large))
-                        FetchResult.Error    -> state = PreviewState.Failed(context.getString(R.string.img_failed_load))
+                        FetchResult.TooLarge -> state = PreviewState.Failed(res.getString(R.string.img_too_large))
+                        FetchResult.Error    -> state = PreviewState.Failed(res.getString(R.string.img_failed_load))
                     }
                 }
             }
@@ -626,8 +628,8 @@ fun InlinePreview(
                         rawBytes = result.rawBytes,
                         isGif = result.isGif,
                     )
-                    FetchResult.TooLarge   -> state = PreviewState.Failed(context.getString(R.string.img_too_large))
-                    FetchResult.Error      -> state = PreviewState.Failed(context.getString(R.string.img_failed_load))
+                    FetchResult.TooLarge   -> state = PreviewState.Failed(res.getString(R.string.img_too_large))
+                    FetchResult.Error      -> state = PreviewState.Failed(res.getString(R.string.img_failed_load))
                 }
             }
         }

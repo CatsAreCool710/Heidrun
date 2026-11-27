@@ -42,6 +42,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.boxlabs.hexdroid.R
@@ -391,13 +392,14 @@ private var allLanguagesHaystack: List<SearchRow>? = null
 @Composable
 fun rememberSettingsSearchResults(query: String): List<SettingsSearchEntry> {
     val context = LocalContext.current
+    val res = LocalResources.current
     // Rebuilt on a configuration change so the labels follow the app language.
     val config = LocalConfiguration.current
 
     // The displayed language is matched straight away, so the first keystroke
     // never waits. The other translations load off the main thread and replace
     // this once ready.
-    val displayed = remember(config) { buildHaystack(listOf(context.resources)) }
+    val displayed = remember(config) { buildHaystack(listOf(res)) }
 
     val allLanguages by produceState(allLanguagesHaystack, context) {
         if (value == null) {

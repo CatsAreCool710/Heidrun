@@ -1380,8 +1380,8 @@ internal fun IrcViewModel.append(
             if (isPrivate) appContext.getString(R.string.announce_private, from, line)
             else appContext.getString(R.string.announce_mention, from, where, line)
         )
+        // With a notification on its way, its sound is played below, through the Sound channel.
         if (!notificationWillSound) appSoundForOther(if (isPrivate) AppSound.PRIVATE else mentionSound, from)
-        else captionSound(if (isPrivate) AppSound.PRIVATE else mentionSound, from)
     }
     // A frame round the screen for a mention or private message, in any conversation.
     if (readSettings.flashOnMention && AppVisibility.isForeground && !isHistory && !staleLive &&
@@ -1455,6 +1455,10 @@ internal fun IrcViewModel.append(
             else -> "ts:${ts / 1000}|${(from ?: "")}|${stripIrcFormatting(text).take(80)}"
         }
         val net = st.networks.firstOrNull { it.id == netId }
+        // While Heydrun is open, every sound is the app's own, on the Sound channel chosen in
+        // Settings: the notification is posted silently and the alert sound is played here.
+        // In the background, the notification's channel sounds, as Android has it set.
+        val inApp = AppVisibility.isForeground
         when {
             // Errors: opt-in per network, dedicated error notification, never a chat ping.
             isError -> {
@@ -1467,16 +1471,20 @@ internal fun IrcViewModel.append(
             senderNotifyIgnored || isBufferMuted(bufferKey) -> { /* intentionally silent */ }
             isPrivate && st.settings.notifyOnPrivateMessages -> {
                 // A false return means a Web Push already alerted for this message
-                val posted = runCatching { notifier.notifyPm(netId, bufferForNotif, preview, msg.id, notifTitle, from = senderNick, originalText = originalSnippet, msgAnchor = msgAnchor, networkName = netDisplayName, body = notifBody, timeMs = ts, selfName = selfNick) }
+                val posted = runCatching { notifier.notifyPm(netId, bufferForNotif, preview, msg.id, notifTitle, from = senderNick, originalText = originalSnippet, msgAnchor = msgAnchor, networkName = netDisplayName, body = notifBody, timeMs = ts, selfName = selfNick, silent = inApp) }
                     .getOrDefault(false)
-                if (posted && st.settings.vibrateOnHighlight) {
+                if (posted && inApp) {
+                    playAlertSound(AppSound.PRIVATE, from)
+                } else if (posted && st.settings.vibrateOnHighlight) {
                     runCatching { vibrateForHighlight(st.settings.vibrateIntensity, private = true) }
                 }
             }
             effectiveHighlight && st.settings.notifyOnHighlights -> {
-                val posted = runCatching { notifier.notifyHighlight(netId, bufferForNotif, preview, st.settings.playSoundOnHighlight, msg.id, notifTitle, from = senderNick, originalText = originalSnippet, msgAnchor = msgAnchor, networkName = netDisplayName, body = notifBody, timeMs = ts, selfName = selfNick) }
+                val posted = runCatching { notifier.notifyHighlight(netId, bufferForNotif, preview, st.settings.playSoundOnHighlight, msg.id, notifTitle, from = senderNick, originalText = originalSnippet, msgAnchor = msgAnchor, networkName = netDisplayName, body = notifBody, timeMs = ts, selfName = selfNick, silent = inApp) }
                     .getOrDefault(false)
-                if (posted && st.settings.vibrateOnHighlight) {
+                if (posted && inApp && st.settings.playSoundOnHighlight) {
+                    playAlertSound(mentionSound, from)
+                } else if (posted && st.settings.vibrateOnHighlight) {
                     runCatching { vibrateForHighlight(st.settings.vibrateIntensity) }
                 }
             }

@@ -261,7 +261,7 @@
     <string name="setting_mention_in_view">Ton für Erwähnungen in der offenen Unterhaltung</string>
     <string name="setting_mention_in_view_desc">Eine Erwähnung oder private Nachricht in der Unterhaltung, die du ansiehst, zeigt keine Benachrichtigung. Stattdessen spielt hier ihr Ton, mit Vibration bei „Bei Erwähnung vibrieren“, auch wenn App-Töne aus sind.</string>
     <string name="setting_notify_while_open">Benachrichtigen, während Heydrun offen ist</string>
-    <string name="setting_notify_while_open_desc">Erwähnungen und private Nachrichten in anderen Unterhaltungen zeigen eine Benachrichtigung, auch wenn Heydrun offen ist. Wenn aus, spielen sie nur ihren Ton, bis du die App verlässt.</string>
+    <string name="setting_notify_while_open_desc">Erwähnungen und private Nachrichten in anderen Unterhaltungen zeigen auch bei geöffnetem Heydrun eine Benachrichtigung. Solange es geöffnet ist, ist ihr Ton der der App, auf dem gewählten Tonkanal; danach spielt der Ton der Benachrichtigung. Aus: Sie spielen nur ihren Ton, bis du die App verlässt.</string>
     <string name="setting_app_sounds">Töne in der App abspielen</string>
     <string name="setting_app_sounds_desc">Kurze Töne für das, worüber Benachrichtigungen schweigen, während Heydrun offen ist: Nachrichten in der angezeigten Unterhaltung, deine eigenen Nachrichten sowie Verbinden und Trennen.</string>
     <string name="setting_app_haptics">In der App vibrieren</string>

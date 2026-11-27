@@ -261,7 +261,7 @@
     <string name="setting_mention_in_view">Açık sohbetteki bahsetmeler için ses</string>
     <string name="setting_mention_in_view_desc">Baktığınız sohbetteki bahsetme veya özel mesaj bildirim göstermez. Bunun yerine sesini çalar, Bahsedilince titret açıksa titrer; uygulama sesleri kapalı olsa bile.</string>
     <string name="setting_notify_while_open">Heydrun açıkken bildir</string>
-    <string name="setting_notify_while_open_desc">Diğer sohbetlerdeki bahsetmeler ve özel mesajlar Heydrun açıkken de bildirim gösterir. Kapalıyken, uygulamadan çıkana kadar yalnızca sesleri çalar.</string>
+    <string name="setting_notify_while_open_desc">Diğer sohbetlerdeki bahsedilmeler ve özel mesajlar, Heydrun açıkken de bildirim gösterir. Açıkken sesleri uygulamanın kendi sesidir ve seçtiğiniz ses kanalında çalar; çıktıktan sonra bildirimin sesi çalar. Kapalıyken, uygulamadan çıkana kadar yalnızca seslerini çalarlar.</string>
     <string name="setting_app_sounds">Uygulama içinde ses çal</string>
     <string name="setting_app_sounds_desc">Heydrun açıkken bildirimlerin ses çıkarmadığı şeyler için kısa sesler: ekrandaki sohbetteki mesajlar, kendi mesajlarınız ve bağlanma ile bağlantı kesilmesi.</string>
     <string name="setting_app_haptics">Uygulama içinde titreşim</string>

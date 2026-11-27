@@ -532,7 +532,7 @@ class NotificationHelper(private val ctx: Context) {
      * [body] is the message without the sender, for the conversation view; [text] is the one-line
      * fallback. A channel highlight is shown as a group conversation.
      */
-    fun notifyHighlight(networkId: String, buffer: String, text: String, playSound: Boolean, msgId: Long = -1L, displayTitle: String = buffer, from: String = "", originalText: String = "", msgAnchor: String? = null, networkName: String = "", body: String? = null, timeMs: Long = System.currentTimeMillis(), selfName: String? = null): Boolean {
+    fun notifyHighlight(networkId: String, buffer: String, text: String, playSound: Boolean, msgId: Long = -1L, displayTitle: String = buffer, from: String = "", originalText: String = "", msgAnchor: String? = null, networkName: String = "", body: String? = null, timeMs: Long = System.currentTimeMillis(), selfName: String? = null, silent: Boolean = false): Boolean {
         // One message, one ping: a Web Push and the live connection can both surface the
         // same message, and which of them fires depends on the bouncer's configuration.
         if (!com.boxlabs.hexdroid.data.NotifiedMessages.claim(ctx, msgAnchor)) return false
@@ -551,6 +551,7 @@ class NotificationHelper(private val ctx: Context) {
             originalText = originalText,
             msgAnchor = msgAnchor,
             selfName = selfName,
+            silent = silent,
         )
         return true
     }
@@ -571,7 +572,7 @@ class NotificationHelper(private val ctx: Context) {
     }
 
     /** Post a private-message notification. Returns false when this message has already been notified. */
-    fun notifyPm(networkId: String, buffer: String, text: String, msgId: Long = -1L, displayTitle: String = buffer, from: String = "", originalText: String = "", msgAnchor: String? = null, networkName: String = "", body: String? = null, timeMs: Long = System.currentTimeMillis(), selfName: String? = null): Boolean {
+    fun notifyPm(networkId: String, buffer: String, text: String, msgId: Long = -1L, displayTitle: String = buffer, from: String = "", originalText: String = "", msgAnchor: String? = null, networkName: String = "", body: String? = null, timeMs: Long = System.currentTimeMillis(), selfName: String? = null, silent: Boolean = false): Boolean {
         // See notifyHighlight: the same message can arrive by push and by connection.
         if (!com.boxlabs.hexdroid.data.NotifiedMessages.claim(ctx, msgAnchor)) return false
         ensureChannels()
@@ -589,6 +590,7 @@ class NotificationHelper(private val ctx: Context) {
             originalText = originalText,
             msgAnchor = msgAnchor,
             selfName = selfName,
+            silent = silent,
         )
         return true
     }
@@ -655,6 +657,8 @@ class NotificationHelper(private val ctx: Context) {
         originalText: String,
         msgAnchor: String?,
         selfName: String?,
+        /** Post without the channel's sound or vibration, for when the app plays its own. */
+        silent: Boolean = false,
     ) {
         val tag = notifTagFor(networkId, buffer)
         val missing = HashSet<String>()
@@ -679,6 +683,7 @@ class NotificationHelper(private val ctx: Context) {
                 ),
                 alertOnce = false,
                 missing = missing,
+                silent = silent,
             )
         }
         fetchAvatars(tag, missing)
@@ -729,7 +734,7 @@ class NotificationHelper(private val ctx: Context) {
         post(tag, nextNotifId(), builder.build())
     }
 
-    private fun show(post: ConversationPost, alertOnce: Boolean, missing: MutableSet<String>) {
+    private fun show(post: ConversationPost, alertOnce: Boolean, missing: MutableSet<String>, silent: Boolean = false) {
         val tag = notifTagFor(post.networkId, post.buffer)
         val self = Person.Builder()
             .setName(post.selfName?.takeIf { it.isNotBlank() } ?: ctx.getString(R.string.notif_self_name))
@@ -753,6 +758,7 @@ class NotificationHelper(private val ctx: Context) {
             .setWhen(post.timeMs)
             .setAutoCancel(true)
             .setOnlyAlertOnce(alertOnce)
+            .setSilent(silent)
             .setCategory(NotificationCompat.CATEGORY_MESSAGE)
         openBufferPendingIntent(post.networkId, post.buffer, post.msgId, post.msgAnchor)?.let { builder.setContentIntent(it) }
         // Without a network the reply has nowhere to go: the receiver looks the connection

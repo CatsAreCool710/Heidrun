@@ -1199,6 +1199,12 @@
     <string name="img_failed_load">Nie udało się wczytać podglądu</string>
     <string name="img_loading">Wczytywanie podglądu</string>
     <string name="a11y_loading">Wczytywanie</string>
+    <string name="irc_link_title">Otworzyć link IRC?</string>
+    <string name="irc_link_join">Dołączyć do %1$s w %2$s?</string>
+    <string name="irc_link_connect">Połączyć z %1$s?</string>
+    <string name="irc_link_open">Otwórz</string>
+    <string name="setting_confirm_irc_links">Pytaj przed otwarciem linków IRC</string>
+    <string name="setting_confirm_irc_links_desc">Link irc:// lub ircs:// ze strony lub innej aplikacji pyta, zanim połączy z zapisaną siecią lub dołączy do kanału.</string>
     <string name="share_confirm_text">Trafią na serwer plików tej sieci, a ich linki do Twojej wiadomości, którą wyślesz sam.</string>
     <string name="share_confirm_upload">Prześlij</string>
     <string name="copied">Skopiowano</string>

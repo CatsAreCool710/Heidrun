@@ -1543,6 +1543,9 @@ fun startAddNetwork() {
         _state.value = _state.value.copy(localNetworkWarningNetworkId = null)
     }
 
+    /** An IRC link waiting for the user's answer. */
+    @Volatile internal var pendingIrcLink: IrcUri? = null
+
     /** What to do once ACCESS_LOCAL_NETWORK is granted for a DCC accept: that accept again. */
     @Volatile internal var pendingDccLanAccept: (() -> Unit)? = null
 

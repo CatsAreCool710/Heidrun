@@ -1199,6 +1199,12 @@
     <string name="img_failed_load">미리보기를 불러오지 못했습니다</string>
     <string name="img_loading">미리보기 불러오는 중</string>
     <string name="a11y_loading">불러오는 중</string>
+    <string name="irc_link_title">IRC 링크를 열까요?</string>
+    <string name="irc_link_join">%2$s의 %1$s에 참여할까요?</string>
+    <string name="irc_link_connect">%1$s에 연결할까요?</string>
+    <string name="irc_link_open">열기</string>
+    <string name="setting_confirm_irc_links">IRC 링크를 열기 전에 묻기</string>
+    <string name="setting_confirm_irc_links_desc">웹페이지나 다른 앱의 irc:// 또는 ircs:// 링크는 저장된 네트워크에 연결하거나 채널에 참여하기 전에 묻습니다.</string>
     <string name="share_confirm_text">이 네트워크의 파일 호스트에 올라가고, 링크가 메시지에 추가됩니다. 메시지는 직접 보냅니다.</string>
     <string name="share_confirm_upload">업로드</string>
     <string name="copied">복사됨</string>

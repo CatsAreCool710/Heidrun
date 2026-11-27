@@ -60,6 +60,7 @@ import androidx.compose.ui.unit.Density
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import com.boxlabs.hexdroid.AppScreen
+import com.boxlabs.hexdroid.answerIrcLink
 import com.boxlabs.hexdroid.confirmShare
 import com.boxlabs.hexdroid.previewAppHaptic
 import com.boxlabs.hexdroid.previewAppSound
@@ -676,6 +677,25 @@ fun AppRoot(
     // Text held by the paste guard until the user chooses how to send it.
     state.pasteGuard?.let { req ->
         PasteGuardDialog(req = req, onChoice = { choice -> vm.resolvePasteGuard(choice) })
+    }
+
+    // An IRC link from elsewhere, for a saved network: joins or connects only once agreed.
+    state.ircLinkPrompt?.let { prompt ->
+        AlertDialog(
+            onDismissRequest = { vm.answerIrcLink(false) },
+            title = { Text(stringResource(R.string.irc_link_title)) },
+            text = { Text(prompt) },
+            confirmButton = {
+                TextButton(onClick = { vm.answerIrcLink(true) }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
+                    Text(stringResource(R.string.irc_link_open))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { vm.answerIrcLink(false) }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
+                    Text(stringResource(R.string.cancel))
+                }
+            },
+        )
     }
 
     // Files shared to a conversation shortcut: uploaded only once agreed.

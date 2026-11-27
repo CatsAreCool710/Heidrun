@@ -1199,6 +1199,12 @@
     <string name="img_failed_load">Kon het voorbeeld niet laden</string>
     <string name="img_loading">Voorbeeld laden</string>
     <string name="a11y_loading">Laden</string>
+    <string name="irc_link_title">IRC-link openen?</string>
+    <string name="irc_link_join">%1$s op %2$s betreden?</string>
+    <string name="irc_link_connect">Verbinden met %1$s?</string>
+    <string name="irc_link_open">Openen</string>
+    <string name="setting_confirm_irc_links">Vragen voor het openen van IRC-links</string>
+    <string name="setting_confirm_irc_links_desc">Een irc://- of ircs://-link van een webpagina of andere app vraagt het eerst voordat hij met een opgeslagen netwerk verbindt of een kanaal betreedt.</string>
     <string name="share_confirm_text">Ze gaan naar de bestandshost van dit netwerk en hun links komen in je bericht, dat je zelf verstuurt.</string>
     <string name="share_confirm_upload">Uploaden</string>
     <string name="copied">Gekopieerd</string>

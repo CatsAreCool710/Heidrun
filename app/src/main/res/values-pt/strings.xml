@@ -1199,6 +1199,12 @@
     <string name="img_failed_load">Não foi possível carregar a pré-visualização</string>
     <string name="img_loading">Carregando prévia</string>
     <string name="a11y_loading">Carregando</string>
+    <string name="irc_link_title">Abrir ligação IRC?</string>
+    <string name="irc_link_join">Entrar em %1$s em %2$s?</string>
+    <string name="irc_link_connect">Ligar a %1$s?</string>
+    <string name="irc_link_open">Abrir</string>
+    <string name="setting_confirm_irc_links">Perguntar antes de abrir ligações IRC</string>
+    <string name="setting_confirm_irc_links_desc">Uma ligação irc:// ou ircs:// de uma página web ou outra app pergunta antes de ligar a uma rede guardada ou entrar num canal.</string>
     <string name="share_confirm_text">São enviados para o alojamento de ficheiros desta rede e as ligações acrescentadas à sua mensagem, que envia você.</string>
     <string name="share_confirm_upload">Enviar</string>
     <string name="copied">Copiado</string>

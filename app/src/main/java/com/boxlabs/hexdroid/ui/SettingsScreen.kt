@@ -2513,6 +2513,15 @@ fun SettingsScreen(
             if (onePage || current == SettingsCategory.PRIVACY) {
             if (onePage) item(key = "hdr_PRIVACY") { OnePageHeader(SettingsCategory.PRIVACY) }
 
+            item(key = "confirm_irc_links") {
+                Column(Modifier.fillMaxWidth()) {
+                    SettingToggle(stringResource(R.string.setting_confirm_irc_links), s.confirmIrcLinks) {
+                        onUpdate { copy(confirmIrcLinks = !confirmIrcLinks) }
+                    }
+                    Text(stringResource(R.string.setting_confirm_irc_links_desc), style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(bottom = 8.dp))
+                }
+            }
+
             item(key = "set_79") {
                 Column(Modifier.fillMaxWidth()) {
                     SettingToggle(stringResource(R.string.setting_send_typing), s.sendTypingIndicator) {

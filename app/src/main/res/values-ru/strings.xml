@@ -1199,6 +1199,12 @@
     <string name="img_failed_load">Не удалось загрузить превью</string>
     <string name="img_loading">Загрузка превью</string>
     <string name="a11y_loading">Загрузка</string>
+    <string name="irc_link_title">Открыть ссылку IRC?</string>
+    <string name="irc_link_join">Войти в %1$s в сети %2$s?</string>
+    <string name="irc_link_connect">Подключиться к %1$s?</string>
+    <string name="irc_link_open">Открыть</string>
+    <string name="setting_confirm_irc_links">Спрашивать перед открытием ссылок IRC</string>
+    <string name="setting_confirm_irc_links_desc">Ссылка irc:// или ircs:// с веб-страницы или из другого приложения спрашивает, прежде чем подключиться к сохранённой сети или войти в канал.</string>
     <string name="share_confirm_text">Они загрузятся на файловый хостинг этой сети, а ссылки добавятся в ваше сообщение, которое вы отправите сами.</string>
     <string name="share_confirm_upload">Загрузить</string>
     <string name="copied">Скопировано</string>

@@ -1199,6 +1199,12 @@
     <string name="img_failed_load">预览加载失败</string>
     <string name="img_loading">正在加载预览</string>
     <string name="a11y_loading">正在加载</string>
+    <string name="irc_link_title">打开 IRC 链接？</string>
+    <string name="irc_link_join">加入 %2$s 上的 %1$s？</string>
+    <string name="irc_link_connect">连接到 %1$s？</string>
+    <string name="irc_link_open">打开</string>
+    <string name="setting_confirm_irc_links">打开 IRC 链接前询问</string>
+    <string name="setting_confirm_irc_links_desc">来自网页或其他应用的 irc:// 或 ircs:// 链接，在连接到已保存的网络或加入频道前会先询问。</string>
     <string name="share_confirm_text">文件会上传到此网络的文件托管服务，链接会添加到你的消息中，由你自己发送。</string>
     <string name="share_confirm_upload">上传</string>
     <string name="copied">已复制</string>

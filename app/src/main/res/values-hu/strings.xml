@@ -1199,6 +1199,12 @@
     <string name="img_failed_load">Nem sikerült betölteni az előnézetet</string>
     <string name="img_loading">Előnézet betöltése</string>
     <string name="a11y_loading">Betöltés</string>
+    <string name="irc_link_title">Megnyitod az IRC-hivatkozást?</string>
+    <string name="irc_link_join">Belépsz ide: %1$s (%2$s)?</string>
+    <string name="irc_link_connect">Csatlakozol ide: %1$s?</string>
+    <string name="irc_link_open">Megnyitás</string>
+    <string name="setting_confirm_irc_links">Kérdezzen IRC-hivatkozások megnyitása előtt</string>
+    <string name="setting_confirm_irc_links_desc">Egy weboldalról vagy más appból érkező irc:// vagy ircs:// hivatkozás rákérdez, mielőtt mentett hálózathoz csatlakozna vagy csatornába lépne.</string>
     <string name="share_confirm_text">A hálózat fájltárhelyére kerülnek, a hivatkozásuk pedig az üzenetedbe, amelyet te küldesz el.</string>
     <string name="share_confirm_upload">Feltöltés</string>
     <string name="copied">Másolva</string>

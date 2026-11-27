@@ -342,6 +342,7 @@ class SettingsRepository(private val ctx: Context) {
                 flashOnMention = o.optBoolean("flashOnMention", false),
                 largerTargets = o.optBoolean("largerTargets", false),
                 soundCaptions = o.optBoolean("soundCaptions", false),
+                confirmIrcLinks = o.optBoolean("confirmIrcLinks", true),
                 cameraFlashOnMention = o.optBoolean("cameraFlashOnMention", false),
                 thickFocus = o.optBoolean("thickFocus", false),
                 nickMarkers = o.optBoolean("nickMarkers", false),
@@ -548,6 +549,7 @@ class SettingsRepository(private val ctx: Context) {
         o.put("flashOnMention", s.flashOnMention)
         o.put("largerTargets", s.largerTargets)
         o.put("soundCaptions", s.soundCaptions)
+        o.put("confirmIrcLinks", s.confirmIrcLinks)
         o.put("cameraFlashOnMention", s.cameraFlashOnMention)
         o.put("thickFocus", s.thickFocus)
         o.put("nickMarkers", s.nickMarkers)

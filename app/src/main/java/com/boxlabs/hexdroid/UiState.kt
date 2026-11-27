@@ -323,6 +323,8 @@ data class UiSettings(
     val cameraFlashOnMention: Boolean = false,
     /** Show a short caption for each in-app sound's event, for when sounds can't be heard. */
     val soundCaptions: Boolean = false,
+    /** Ask before an irc:// or ircs:// link from another app connects or joins. */
+    val confirmIrcLinks: Boolean = true,
     /** Touch targets of at least 56 dp instead of Material's 48, and taller small rows. */
     val largerTargets: Boolean = false,
     /** Flash a frame round the screen for mentions and private messages while the app is open. */
@@ -871,6 +873,8 @@ data class UiState(
     val localNetworkWarningNetworkId: String? = null,
     /** A DCC offer from a peer on the local network was accepted without ACCESS_LOCAL_NETWORK: ask for it. */
     val dccLanPermissionAsk: Boolean = false,
+    /** The question about an IRC link from another app, shown while it waits for an answer. */
+    val ircLinkPrompt: String? = null,
 
     val dccOffers: List<DccOffer> = emptyList(),
     val dccChatOffers: List<DccChatOffer> = emptyList(),

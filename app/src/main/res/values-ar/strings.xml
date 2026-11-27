@@ -1199,6 +1199,12 @@
     <string name="img_failed_load">فشل تحميل المعاينة</string>
     <string name="img_loading">جارٍ تحميل المعاينة</string>
     <string name="a11y_loading">جارٍ التحميل</string>
+    <string name="irc_link_title">فتح رابط IRC؟</string>
+    <string name="irc_link_join">الانضمام إلى %1$s على %2$s؟</string>
+    <string name="irc_link_connect">الاتصال بـ %1$s؟</string>
+    <string name="irc_link_open">فتح</string>
+    <string name="setting_confirm_irc_links">السؤال قبل فتح روابط IRC</string>
+    <string name="setting_confirm_irc_links_desc">يسأل رابط irc:// أو ircs:// من صفحة ويب أو تطبيق آخر قبل الاتصال بشبكة محفوظة أو الانضمام إلى قناة.</string>
     <string name="share_confirm_text">تُرفع إلى مضيف الملفات في هذه الشبكة، وتُضاف روابطها إلى رسالتك التي ترسلها بنفسك.</string>
     <string name="share_confirm_upload">رفع</string>
     <string name="copied">تم النسخ</string>

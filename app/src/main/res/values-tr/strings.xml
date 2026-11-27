@@ -1199,6 +1199,12 @@
     <string name="img_failed_load">Önizleme yüklenemedi</string>
     <string name="img_loading">Önizleme yükleniyor</string>
     <string name="a11y_loading">Yükleniyor</string>
+    <string name="irc_link_title">IRC bağlantısı açılsın mı?</string>
+    <string name="irc_link_join">%2$s üzerinde %1$s kanalına katılınsın mı?</string>
+    <string name="irc_link_connect">%1$s ağına bağlanılsın mı?</string>
+    <string name="irc_link_open">Aç</string>
+    <string name="setting_confirm_irc_links">IRC bağlantılarını açmadan önce sor</string>
+    <string name="setting_confirm_irc_links_desc">Bir web sayfasından veya başka bir uygulamadan gelen irc:// ya da ircs:// bağlantısı, kayıtlı bir ağa bağlanmadan veya kanala katılmadan önce sorar.</string>
     <string name="share_confirm_text">Bu ağın dosya barındırıcısına yüklenir ve bağlantıları, kendiniz göndereceğiniz mesaja eklenir.</string>
     <string name="share_confirm_upload">Yükle</string>
     <string name="copied">Kopyalandı</string>

@@ -1199,6 +1199,12 @@
     <string name="img_failed_load">Échec du chargement de l\'aperçu</string>
     <string name="img_loading">Chargement de l\'aperçu</string>
     <string name="a11y_loading">Chargement</string>
+    <string name="irc_link_title">Ouvrir le lien IRC ?</string>
+    <string name="irc_link_join">Rejoindre %1$s sur %2$s ?</string>
+    <string name="irc_link_connect">Se connecter à %1$s ?</string>
+    <string name="irc_link_open">Ouvrir</string>
+    <string name="setting_confirm_irc_links">Demander avant d’ouvrir les liens IRC</string>
+    <string name="setting_confirm_irc_links_desc">Un lien irc:// ou ircs:// venant d’une page web ou d’une autre app demande avant de se connecter à un réseau enregistré ou de rejoindre un salon.</string>
     <string name="share_confirm_text">Ils sont envoyés à l’hébergeur de fichiers de ce réseau, et leurs liens ajoutés à votre message, que vous envoyez vous-même.</string>
     <string name="share_confirm_upload">Envoyer</string>
     <string name="copied">Copié</string>

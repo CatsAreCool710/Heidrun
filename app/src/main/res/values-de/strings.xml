@@ -1199,6 +1199,12 @@
     <string name="img_failed_load">Vorschau konnte nicht geladen werden</string>
     <string name="img_loading">Vorschau wird geladen</string>
     <string name="a11y_loading">Wird geladen</string>
+    <string name="irc_link_title">IRC-Link öffnen?</string>
+    <string name="irc_link_join">%1$s auf %2$s betreten?</string>
+    <string name="irc_link_connect">Mit %1$s verbinden?</string>
+    <string name="irc_link_open">Öffnen</string>
+    <string name="setting_confirm_irc_links">Vor dem Öffnen von IRC-Links fragen</string>
+    <string name="setting_confirm_irc_links_desc">Ein irc://- oder ircs://-Link von einer Webseite oder App fragt, bevor er mit einem gespeicherten Netzwerk verbindet oder einen Kanal betritt.</string>
     <string name="share_confirm_text">Sie werden zum Dateihost dieses Netzwerks hochgeladen, und ihre Links kommen in deine Nachricht, die du selbst sendest.</string>
     <string name="share_confirm_upload">Hochladen</string>
     <string name="copied">Kopiert</string>

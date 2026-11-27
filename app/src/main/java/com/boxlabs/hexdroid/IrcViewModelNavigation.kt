@@ -83,6 +83,32 @@ internal fun IrcViewModel.parseIrcUri(raw: String): IrcUri? {
 }
 
 /**
+ * An IRC link from another app or a web page: asks first, when the setting is on, before it
+ * connects to or joins on a network already saved (a web page could otherwise put you in a
+ * channel unasked). A new server opens the network editor to review either way.
+ */
+internal fun IrcViewModel.askIrcUri(ircUri: IrcViewModel.IrcUri) {
+    val st = _state.value
+    val existing = st.networks.firstOrNull { it.host.equals(ircUri.host, ignoreCase = true) }
+    if (!st.settings.confirmIrcLinks || existing == null) {
+        handleIrcUri(ircUri)
+        return
+    }
+    pendingIrcLink = ircUri
+    val prompt = if (ircUri.channels.isEmpty()) appContext.getString(R.string.irc_link_connect, existing.name)
+        else appContext.getString(R.string.irc_link_join, ircUri.channels.joinToString(", "), existing.name)
+    _state.update { it.copy(ircLinkPrompt = prompt) }
+}
+
+/** The answer to [askIrcUri]. */
+fun IrcViewModel.answerIrcLink(open: Boolean) {
+    val link = pendingIrcLink
+    pendingIrcLink = null
+    _state.update { it.copy(ircLinkPrompt = null) }
+    if (open && link != null) handleIrcUri(link)
+}
+
+/**
  * Open the network matching an IRC URI: an exact host, port and TLS match, else a host match,
  * else a new pre-filled profile opened in the editor with the URI's channels in its auto-join.
  * A matched network connects if needed, joins the URI's channels and opens the first.
@@ -170,7 +196,7 @@ fun IrcViewModel.handleIntent(intent: Intent?) {
         if (!uriString.isNullOrBlank()) {
             val scheme = Uri.parse(uriString)?.scheme?.lowercase()
             if (scheme == "irc" || scheme == "ircs" || scheme == "irc+ssl") {
-                parseIrcUri(uriString)?.let { handleIrcUri(it) }
+                parseIrcUri(uriString)?.let { askIrcUri(it) }
                 return
             }
         }

@@ -1199,6 +1199,12 @@
     <string name="img_failed_load">Impossibile caricare l\'anteprima</string>
     <string name="img_loading">Caricamento anteprima</string>
     <string name="a11y_loading">Caricamento</string>
+    <string name="irc_link_title">Aprire il link IRC?</string>
+    <string name="irc_link_join">Entrare in %1$s su %2$s?</string>
+    <string name="irc_link_connect">Connettersi a %1$s?</string>
+    <string name="irc_link_open">Apri</string>
+    <string name="setting_confirm_irc_links">Chiedi prima di aprire i link IRC</string>
+    <string name="setting_confirm_irc_links_desc">Un link irc:// o ircs:// da una pagina web o un\'altra app chiede prima di connettersi a una rete salvata o entrare in un canale.</string>
     <string name="share_confirm_text">Vengono caricati sull\'host di file di questa rete e i loro link aggiunti al messaggio, che invii tu.</string>
     <string name="share_confirm_upload">Carica</string>
     <string name="copied">Copiato</string>

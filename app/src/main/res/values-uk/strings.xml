@@ -1199,6 +1199,12 @@
     <string name="img_failed_load">Не вдалося завантажити перегляд</string>
     <string name="img_loading">Завантаження попереднього перегляду</string>
     <string name="a11y_loading">Завантаження</string>
+    <string name="irc_link_title">Відкрити посилання IRC?</string>
+    <string name="irc_link_join">Увійти в %1$s у мережі %2$s?</string>
+    <string name="irc_link_connect">Підключитися до %1$s?</string>
+    <string name="irc_link_open">Відкрити</string>
+    <string name="setting_confirm_irc_links">Питати перед відкриттям посилань IRC</string>
+    <string name="setting_confirm_irc_links_desc">Посилання irc:// або ircs:// з вебсторінки чи іншого застосунку питає, перш ніж підключитися до збереженої мережі або увійти в канал.</string>
     <string name="share_confirm_text">Їх буде завантажено на файловий хостинг цієї мережі, а посилання додано до вашого повідомлення, яке ви надішлете самі.</string>
     <string name="share_confirm_upload">Завантажити</string>
     <string name="copied">Скопійовано</string>

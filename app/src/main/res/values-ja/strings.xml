@@ -1199,6 +1199,12 @@
     <string name="img_failed_load">プレビューを読み込めませんでした</string>
     <string name="img_loading">プレビューを読み込み中</string>
     <string name="a11y_loading">読み込み中</string>
+    <string name="irc_link_title">IRC リンクを開きますか?</string>
+    <string name="irc_link_join">%2$s の %1$s に参加しますか?</string>
+    <string name="irc_link_connect">%1$s に接続しますか?</string>
+    <string name="irc_link_open">開く</string>
+    <string name="setting_confirm_irc_links">IRC リンクを開く前に確認</string>
+    <string name="setting_confirm_irc_links_desc">ウェブページや他のアプリからの irc:// / ircs:// リンクは、保存済みネットワークへの接続やチャンネル参加の前に確認します。</string>
     <string name="share_confirm_text">このネットワークのファイルホストにアップロードされ、リンクがメッセージに追加されます。送信はご自身で行います。</string>
     <string name="share_confirm_upload">アップロード</string>
     <string name="copied">コピーしました</string>

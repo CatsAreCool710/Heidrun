@@ -131,6 +131,19 @@ fun WelcomeScreen(
     }
     var langMenu by remember { mutableStateOf(false) }
     val welcomeTitle = stringResource(R.string.welcome_title)
+    // Continue, from its button or the keyboard's Done: check the nick, then go on.
+    val submit = {
+        val trimmed = nick.trim()
+        when {
+            trimmed.isEmpty() -> nickError = res.getString(R.string.welcome_nick_error_empty)
+            trimmed.length > 16 -> nickError = res.getString(R.string.welcome_nick_error_long)
+            !NICK_REGEX.matches(trimmed) -> nickError = res.getString(R.string.welcome_nick_error_invalid)
+            else -> {
+                applyLocale(context, selectedLang)
+                onContinue(selectedLang, trimmed)
+            }
+        }
+    }
 
     Box(
         modifier = Modifier
@@ -244,6 +257,14 @@ fun WelcomeScreen(
                             }
                         },
                         isError = nickError != null,
+                        // A nick isn't a word: no corrections or capitals, and Done continues.
+                        keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(
+                            capitalization = androidx.compose.ui.text.input.KeyboardCapitalization.None,
+                            autoCorrectEnabled = false,
+                            keyboardType = androidx.compose.ui.text.input.KeyboardType.Ascii,
+                            imeAction = androidx.compose.ui.text.input.ImeAction.Done,
+                        ),
+                        keyboardActions = androidx.compose.foundation.text.KeyboardActions(onDone = { submit() }),
                     )
 
                     Spacer(Modifier.height(24.dp))
@@ -252,25 +273,7 @@ fun WelcomeScreen(
                 // Outside the scroll, so it is on screen from the moment the page opens
                 // whatever the window height.
                 Button(
-                    onClick = {
-                        // Validate nick
-                        val trimmed = nick.trim()
-                        when {
-                            trimmed.isEmpty() -> {
-                                nickError = res.getString(R.string.welcome_nick_error_empty)
-                            }
-                            trimmed.length > 16 -> {
-                                nickError = res.getString(R.string.welcome_nick_error_long)
-                            }
-                            !NICK_REGEX.matches(trimmed) -> {
-                                nickError = res.getString(R.string.welcome_nick_error_invalid)
-                            }
-                            else -> {
-                                applyLocale(context, selectedLang)
-                                onContinue(selectedLang, trimmed)
-                            }
-                        }
-                    },
+                    onClick = { submit() },
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 24.dp, vertical = 16.dp)

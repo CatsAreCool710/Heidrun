@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lint>
+    <!-- The TV banner is one 320x180 xhdpi image, where Android TV's guidelines put it; it needs
+         no other densities. -->
+    <issue id="IconMissingDensityFolder" severity="ignore" />
+</lint>

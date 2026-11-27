@@ -214,6 +214,10 @@ internal fun IrcViewModel.doAcceptDccCommon(offer: DccOffer, resumeFrom: Partial
                 if (it.done || it.error != null) it
                 else it.copy(error = msg, endTimeMs = System.currentTimeMillis())
             }
+            if (!cancelled) {
+                alert(AlertEvent.TRANSFER_FAILED, offer.netId,
+                    title = appContext.getString(R.string.alert_transfer_failed_title, offer.filename), text = msg, key = offer.filename)
+            }
             // Record the partial so a future offer can be RESUMEd, sized by what is on disk.
             val partialPath = cur?.savedPath
             val onDisk = if (partialPath.isNullOrBlank()) null
@@ -731,11 +735,17 @@ internal fun IrcViewModel.sendDccFile(uri: android.net.Uri, targetNick: String, 
                         it.copy(done = true, error = msg, endTimeMs = System.currentTimeMillis())
                     else it
                 })
-                if (!cancelled) append(statusKey, from = "DCC", text = "*** " + appContext.getString(R.string.vm_dcc_send_failed, msg), isHighlight = true)
+                if (!cancelled) {
+                    append(statusKey, from = "DCC", text = "*** " + appContext.getString(R.string.vm_dcc_send_failed, msg), isHighlight = true, doNotify = false)
+                    alert(AlertEvent.TRANSFER_FAILED, netId, title = appContext.getString(R.string.alert_transfer_failed_title, fn), text = msg, key = fn)
+                }
                 else append(statusKey, from = null, text = "*** " + appContext.getString(R.string.vm_dcc_send_cancelled, fn), doNotify = false)
             } ?: run {
                 _state.value = stErr.copy(dccTransfers = stErr.dccTransfers + DccTransferState.Outgoing(target = target, filename = "(unknown)", done = true, error = msg, endTimeMs = System.currentTimeMillis()))
-                if (!cancelled) append(statusKey, from = "DCC", text = "*** " + appContext.getString(R.string.vm_dcc_send_failed, msg), isHighlight = true)
+                if (!cancelled) {
+                    append(statusKey, from = "DCC", text = "*** " + appContext.getString(R.string.vm_dcc_send_failed, msg), isHighlight = true, doNotify = false)
+                    alert(AlertEvent.TRANSFER_FAILED, netId, title = appContext.getString(R.string.alert_transfer_failed_title, targetNick), text = msg, key = targetNick)
+                }
             }
             if (t is kotlinx.coroutines.CancellationException) throw t   // re-throw so coroutine completes correctly
         } finally {

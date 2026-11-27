@@ -239,7 +239,7 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
             val my = _state.value.connections[netId]?.myNick ?: runtimes[netId]?.myNick ?: _state.value.myNick
             val fromMe = ev.from.equals(my, ignoreCase = true)
             // ZNC playback starts each buffer from its newest line seen, live or played back.
-            if (_state.value.networks.firstOrNull { it.id == netId }?.isBouncer == true) {
+            if (runtimes[netId]?.client?.isBouncer == true) {
                 zncLastSeen.note(netId, if (!ev.isPrivate || fromMe) ev.target else ev.from, ev.timeMs ?: System.currentTimeMillis())
             }
             if (!fromMe && isIgnoredSender(netId, ev.from, if (ev.isPrivate) IgnoreType.PRIVATE else IgnoreType.CHANNEL)) return

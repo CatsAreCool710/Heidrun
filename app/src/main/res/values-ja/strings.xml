@@ -599,18 +599,22 @@
     <string name="network_alt_nick_label">代替ニック</string>
     <string name="network_username_label">ユーザー名 (ident)</string>
     <string name="network_bouncer_username_label">ユーザー名</string>
+    <string name="network_server_type_label">サーバーの種類</string>
+    <string name="network_server_type_detect">自動で判別</string>
+    <string name="network_server_type_plain">IRC サーバー</string>
+    <string name="network_server_type_znc">ZNC バウンサー</string>
+    <string name="network_server_type_soju">soju バウンサー</string>
+    <string name="network_server_type_other">その他のバウンサー (user/network)</string>
+    <string name="network_server_type_desc">「自動で判別」は接続後に ZNC と soju を認識し、Ergo の常時接続を提示します。バウンサーのネットワークを選ぶか、この端末に名前を付けるには ZNC か soju を選んでください。これらはログインに使われます。</string>
+    <string name="network_detected">判別結果: %1$s</string>
+    <string name="network_always_on">サーバー上で接続を保つ (常時接続)</string>
+    <string name="network_always_on_desc">アプリが接続していない間も Ergo がチャンネルに残り、履歴を保ちます。Ergo からのプッシュ通知に必要です。</string>
     <string name="network_realname_label">本名</string>
     <string name="network_use_tls_label">TLSを使用</string>
     <string name="network_allow_plaintext">平文を許可</string>
     <string name="network_auto_connect_label">起動時に接続</string>
     <string name="network_show_in_switcher_label">チャンネル切り替えに表示</string>
     <string name="network_auto_reconnect_label">切断時に自動再接続</string>
-    <string name="network_bouncer_label">バウンサーモード</string>
-    <string name="network_bouncer_kind_label">バウンサー種別</string>
-    <string name="network_bouncer_kind_none">なし / 未指定</string>
-    <string name="network_bouncer_kind_soju">soju  (user/network@clientid)</string>
-    <string name="network_bouncer_kind_znc">ZNC  (user@clientid/network)</string>
-    <string name="network_bouncer_kind_generic">汎用  (user/network)</string>
     <string name="network_bouncer_network_label">ネットワーク名 (任意)</string>
     <string name="network_bouncer_clientid_label">クライアント ID (任意)</string>
     <string name="network_bouncer_clientid_help">このデバイスの短い名前（\"phone\" など）。ZNC には user@phone/network としてログインし、clientbuffer などのモジュールはこれを使ってこのデバイスの位置をほかのクライアントと分けて保ちます。soju はデバイスごとに履歴を保ちます。空欄にすると、ほかのクライアントと 1 つのバッファを共有します。</string>
@@ -837,7 +841,6 @@
     <string name="network_highlight_ignore_desc">ハイライトも通知もさせない送信者を1行に1つ記述します。通常のニック、IRCのワイルドカード (* と ?)、/スラッシュ/ で囲んだ正規表現が使えます。メッセージ自体はチャンネルに表示されます。</string>
     <!-- NetworkEditScreen: misc -->
     <string name="network_default_name">ネットワーク</string>
-    <string name="network_bouncer_desc">自動参加をスキップし、未読メッセージの再生をリクエスト</string>
     <string name="network_sasl_external_desc">TLSクライアント証明書を認証に使用</string>
     <string name="network_cert_selected">選択済み: %1$s</string>
     <string name="network_cert_none">証明書が選択されていません。</string>

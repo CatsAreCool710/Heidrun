@@ -19,6 +19,8 @@
 package com.boxlabs.hexdroid
 
 import androidx.core.app.NotificationCompat
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.launch
 
 /**
  * Events that alert apart from a conversation's own messages, each described once: the sound it
@@ -84,6 +86,12 @@ internal fun IrcViewModel.alert(
 /** The name a network is shown by, for alert titles. */
 internal fun IrcViewModel.networkDisplayName(netId: String): String =
     _state.value.networks.firstOrNull { it.id == netId }?.name?.takeIf { it.isNotBlank() } ?: netId
+
+/** Ergo's always-on, from the network editor: the server answers with its new status. */
+fun IrcViewModel.setAlwaysOn(netId: String, on: Boolean) {
+    val c = runtimes[netId]?.client ?: return
+    viewModelScope.launch { runCatching { c.sendRaw("PERSISTENCE SET " + if (on) "ON" else "OFF") } }
+}
 
 /** Join from an invite notification's Join button. */
 fun IrcViewModel.joinFromNotification(netId: String, channel: String) {

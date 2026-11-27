@@ -694,6 +694,9 @@ data class Notice(
      */
     data class AuthFailed(val reason: String, val source: String) : IrcEvent()
 
+    /** Ergo's always-on as the server has it in effect (PERSISTENCE STATUS), or null when unknown. */
+    data class PersistenceStatus(val alwaysOn: Boolean?) : IrcEvent()
+
     /**
      * A CHATHISTORY reply batch opened for [target]. Its messages arrive as ordinary events with
      * isHistory set; the open/close pair tells the ViewModel whether they fill a backfill request

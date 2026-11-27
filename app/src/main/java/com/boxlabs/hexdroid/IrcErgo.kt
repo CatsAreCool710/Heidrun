@@ -35,7 +35,11 @@ internal suspend fun ProducerScope<IrcEvent>.onPersistence(core: IrcClient, msg:
                 "OFF" -> tr(R.string.core_persistence_off)
                 else -> tr(R.string.core_persistence_default)
             }
-            send(IrcEvent.ServerText("*** " + tr(R.string.core_persistence_status,
+            val effective = msg.params.getOrNull(2)?.uppercase(Locale.ROOT)
+            send(IrcEvent.PersistenceStatus(when (effective) { "ON" -> true; "OFF" -> false; else -> null }))
+            // Heydrun's own GET, made to fill in the network editor, says nothing.
+            if (persistenceQuiet) persistenceQuiet = false
+            else send(IrcEvent.ServerText("*** " + tr(R.string.core_persistence_status,
                 word(msg.params.getOrNull(1)), word(msg.params.getOrNull(2)))))
             // Asked after registering for push: the server pushes only while it keeps us
             // connected, so say how to turn that on.

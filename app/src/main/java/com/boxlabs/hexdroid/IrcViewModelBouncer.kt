@@ -274,10 +274,11 @@ internal fun IrcViewModel.noteBouncerNetId(netId: String, bouncerNetId: String?)
 internal fun IrcViewModel.refreshBouncerNetworksImpl(parentNetId: String) {
     val rt = runtimes[parentNetId] ?: return
     val profile = _state.value.networks.firstOrNull { it.id == parentNetId } ?: return
-    val cmd = when (profile.bouncerKind) {
+    // As set for the network, or as Server type Detect automatically found it.
+    val cmd = when (rt.client.detectedBouncer ?: profile.bouncerKind) {
         BouncerKind.SOJU -> "BOUNCER LISTNETWORKS"
         BouncerKind.ZNC -> "PRIVMSG *status :ListNetworks"
-        BouncerKind.GENERIC, BouncerKind.NONE -> return
+        BouncerKind.GENERIC, BouncerKind.NONE, BouncerKind.PLAIN -> return
     }
     // Neither bouncer reports a network removed while this client was away, so the reply
     // replaces the list rather than updating it.

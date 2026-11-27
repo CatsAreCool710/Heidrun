@@ -558,6 +558,10 @@ data class UiSettings(
 
 data class NetConnState(
     val connected: Boolean = false,
+    /** With Server type Detect automatically, the bouncer found ("ZNC", "soju"), or null. */
+    val detectedBouncer: String? = null,
+    /** Ergo's always-on as in effect, or null when the server doesn't offer it. */
+    val alwaysOn: Boolean? = null,
     val connecting: Boolean = false,
     val status: String = "Disconnected",
     val myNick: String = "me",

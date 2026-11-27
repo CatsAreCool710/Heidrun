@@ -80,7 +80,7 @@ internal suspend fun IrcClient.onPrivmsg(
         // Only consume TIMESTAMP messages here; other messages from *playback
         // (e.g. "Module not loaded") fall through to the generic pseudo-user
         // routing below and surface in the server buffer.
-        if (config.isBouncer && from.equals("*playback", ignoreCase = true)) {
+        if (isBouncer && from.equals("*playback", ignoreCase = true)) {
             val parts = textRaw.trim().split(" ")
             if (parts.size >= 2 && parts[0].equals("TIMESTAMP", ignoreCase = true)) {
                 val bufName = parts[1]
@@ -116,7 +116,7 @@ internal suspend fun IrcClient.onPrivmsg(
         // echoes (PLAY commands) are dropped; any other pseudo-user (`*status`,
         // `*controlpanel`, BouncerServ) is shown in *server* as `<self> ...`, next
         // to its reply, instead of opening a query buffer.
-        if (config.isBouncer
+        if (isBouncer
             && !isChannelName(target)
             && nickEquals(from, currentNick)
             && isBouncerPseudoUser(target)
@@ -141,7 +141,7 @@ internal suspend fun IrcClient.onPrivmsg(
         // ZNC's buffextras keeps joins, parts and the like in a channel's buffer, and
         // replays them as messages from *buffextras. Show them as the events they were.
         // A ZNC set to another language words them differently; those stay as they are.
-        if (config.isBouncer && isChannelName(target) && from.equals("*buffextras", ignoreCase = true)) {
+        if (isBouncer && isChannelName(target) && from.equals("*buffextras", ignoreCase = true)) {
             val ev = zncBuffextrasEvent(target, textRaw, serverTimeMs) { setter, modes ->
                 "*** " + tr(R.string.core_sets_mode, setter, modes, "")
             }
@@ -153,7 +153,7 @@ internal suspend fun IrcClient.onPrivmsg(
 
         // Bouncer pseudo-users (ZNC modules, whose nicks start with '*', and soju's
         // BouncerServ) go to the server buffer rather than opening a query.
-        if (config.isBouncer && !isChannelName(target) && isBouncerPseudoUser(from)) {
+        if (isBouncer && !isChannelName(target) && isBouncerPseudoUser(from)) {
             // ZNC discover-and-clone: opportunistically scrape any `*status` reply
             // for ListNetworks rows.
             if (config.bouncerKind == BouncerKind.ZNC && from.equals("*status", ignoreCase = true)) {
@@ -519,7 +519,7 @@ internal suspend fun IrcClient.onNotice(
         // Bouncer pseudo-user NOTICEs (ZNC replies to /msg *status and /znc by
         // NOTICE) render in the server log rather than a query buffer; see
         // [isBouncerPseudoUser].
-        if (config.isBouncer && !isChannel && isBouncerPseudoUser(from)) {
+        if (isBouncer && !isChannel && isBouncerPseudoUser(from)) {
             // ZNC discover-and-clone: also scrape NOTICE bodies. *status itself
             // almost always sends PRIVMSG (the primary hook is in that handler),
             // but a handful of modules and configurations route their replies

@@ -125,7 +125,7 @@ internal suspend fun IrcClient.onJoin(
             // Firing PLAY against it re-requests history we're already in the middle
             // of receiving and produces duplicate lines.
             if (nickEquals(nick, currentNick)
-                && config.isBouncer
+                && isBouncer
                 && irc.hasCap("znc.in/playback")
                 && !chanHist
             ) {

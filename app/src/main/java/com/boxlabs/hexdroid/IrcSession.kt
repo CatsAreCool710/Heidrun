@@ -143,6 +143,20 @@ class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
     val sojuMetadata: Boolean get() = serverCaps.contains("soju.im/bouncer-networks")
 
     /**
+     * With Server type Detect automatically, the bouncer the server's capabilities show: ZNC by
+     * its znc.in/ capabilities, soju by bouncer-networks. Null otherwise, or before CAP LS.
+     */
+    val detectedBouncer: BouncerKind? get() = when {
+        !config.detectBouncer -> null
+        serverCaps.any { it.startsWith("znc.in/") } -> BouncerKind.ZNC
+        serverCaps.contains("soju.im/bouncer-networks") -> BouncerKind.SOJU
+        else -> null
+    }
+
+    /** A bouncer, as set for the network or as detected. */
+    val bouncer: Boolean get() = config.isBouncer || detectedBouncer != null
+
+    /**
      * The initial draft/metadata-2 subscription line, once; null if the capability isn't enabled or
      * it was already sent. Keys are in preference order, since the server stops at its subscription
      * limit.
@@ -514,7 +528,7 @@ class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
         if (config.capPrefs.messageIds) req += "message-ids"
 
         // Bouncer-specific CAPs
-        if (config.isBouncer) {
+        if (bouncer) {
             // Legacy ZNC (< 1.7) uses znc.in/server-time-iso instead of server-time.
             // Modern ZNC (>= 1.7) advertises BOTH, but enabling both causes the bouncer to
             // play back every buffered message twice (once per time-tag scheme). Per ZNC

@@ -599,18 +599,22 @@
     <string name="network_alt_nick_label">Alternatieve nick</string>
     <string name="network_username_label">Gebruikersnaam (ident)</string>
     <string name="network_bouncer_username_label">Gebruikersnaam</string>
+    <string name="network_server_type_label">Servertype</string>
+    <string name="network_server_type_detect">Automatisch herkennen</string>
+    <string name="network_server_type_plain">IRC-server</string>
+    <string name="network_server_type_znc">ZNC-bouncer</string>
+    <string name="network_server_type_soju">soju-bouncer</string>
+    <string name="network_server_type_other">Andere bouncer (user/network)</string>
+    <string name="network_server_type_desc">Automatisch herkennen herkent ZNC en soju na het verbinden en biedt Ergo\'s altijd-aan. Kies ZNC of soju om een van de netwerken van de bouncer te kiezen of dit apparaat een naam te geven; die gaan in de login.</string>
+    <string name="network_detected">Herkend: %1$s</string>
+    <string name="network_always_on">Verbonden blijven op de server (altijd aan)</string>
+    <string name="network_always_on_desc">Ergo houdt je in je kanalen en bewaart hun geschiedenis terwijl er geen app verbonden is. Pushmeldingen van Ergo hebben het nodig.</string>
     <string name="network_realname_label">Echte naam</string>
     <string name="network_use_tls_label">TLS gebruiken</string>
     <string name="network_allow_plaintext">Onversleuteld toestaan</string>
     <string name="network_auto_connect_label">Verbinden bij opstarten</string>
     <string name="network_show_in_switcher_label">Tonen in kanaalwisselaar</string>
     <string name="network_auto_reconnect_label">Automatisch opnieuw verbinden na verbreken</string>
-    <string name="network_bouncer_label">Bouncermodus</string>
-    <string name="network_bouncer_kind_label">Bouncer-type</string>
-    <string name="network_bouncer_kind_none">Geen / niet gespecificeerd</string>
-    <string name="network_bouncer_kind_soju">soju  (user/network@clientid)</string>
-    <string name="network_bouncer_kind_znc">ZNC  (user@clientid/network)</string>
-    <string name="network_bouncer_kind_generic">Algemeen  (user/network)</string>
     <string name="network_bouncer_network_label">Netwerknaam (optioneel)</string>
     <string name="network_bouncer_clientid_label">Client-ID (optioneel)</string>
     <string name="network_bouncer_clientid_help">Een korte naam voor dit apparaat, zoals \"phone\". ZNC logt het in als user@phone/network, waarmee modules als clientbuffer de plek van dit apparaat apart van je andere clients bijhouden; soju houdt de geschiedenis per apparaat bij. Laat leeg om één buffer met je andere clients te delen.</string>
@@ -837,7 +841,6 @@
     <string name="network_highlight_ignore_desc">Eén afzender per regel wiens berichten nooit mogen highlighten of melden. Gebruik een gewone nick, een IRC-jokerteken (* en ?) of een reguliere expressie tussen /slashes/. De berichten blijven gewoon in hun kanaal staan.</string>
     <!-- NetworkEditScreen: misc -->
     <string name="network_default_name">Netwerk</string>
-    <string name="network_bouncer_desc">Slaat auto-join over, vraagt om afspelen van gemiste berichten</string>
     <string name="network_sasl_external_desc">Gebruikt TLS-clientcertificaat voor authenticatie</string>
     <string name="network_cert_selected">Geselecteerd: %1$s</string>
     <string name="network_cert_none">Geen certificaat geselecteerd.</string>

@@ -235,7 +235,7 @@ class IrcClient(val config: IrcConfig) {
         if (unit.background) return
         val now = System.currentTimeMillis()
         synchronized(queuedPaceLock) {
-            if (!registered || config.isBouncer || safeRate) {
+            if (!registered || isBouncer || safeRate) {
                 queuedDueAtMs = maxOf(queuedDueAtMs, now)
                 return
             }
@@ -261,7 +261,7 @@ class IrcClient(val config: IrcConfig) {
      * pacing, after anything already queued. Zero where pacing is off.
      */
     fun pacedSendEstimateMs(lineLengths: List<Int>): Long {
-        if (!registered || config.isBouncer || safeRate) return 0L
+        if (!registered || isBouncer || safeRate) return 0L
         val now = System.currentTimeMillis()
         synchronized(queuedPaceLock) {
             var clock = maxOf(queuedFloodClock, now)
@@ -753,6 +753,15 @@ class IrcClient(val config: IrcConfig) {
 
     /** Returns true if the given IRCv3 capability was successfully negotiated with the server. */
     fun hasCap(cap: String): Boolean = sessionRef?.hasCap(cap) == true
+
+    /** A bouncer, as set for this network or, with Server type Detect automatically, as detected. */
+    val isBouncer: Boolean get() = config.isBouncer || sessionRef?.detectedBouncer != null
+
+    /** The bouncer detected (see IrcSession.detectedBouncer), or null. */
+    val detectedBouncer: BouncerKind? get() = sessionRef?.detectedBouncer
+
+    /** True for a PERSISTENCE GET Heydrun sends itself, whose reply only updates the network's state. */
+    @Volatile internal var persistenceQuiet = false
 
     /** The capabilities enabled on this connection, sorted. */
     fun enabledCaps(): List<String> = sessionRef?.enabledCapsList().orEmpty()
@@ -2226,7 +2235,7 @@ class IrcClient(val config: IrcConfig) {
                             outboundBackground.onReceiveCatching { it.getOrNull() }
                         }
                         ?: break
-                    if (registered && !config.isBouncer && !safeRate) {
+                    if (registered && !isBouncer && !safeRate) {
                         val now = System.currentTimeMillis()
                         if (floodClock < now) floodClock = now
                         // Charge the whole unit, then write its lines back-to-back. Pacing
@@ -2302,7 +2311,7 @@ class IrcClient(val config: IrcConfig) {
                 // cycle, so foreground changes apply on the next ping.
                 val pingIntervalMs = when {
                     !AppVisibility.isForeground -> ConnectionConstants.BACKGROUND_PING_INTERVAL_MS
-                    config.isBouncer            -> 90_000L
+                    isBouncer            -> 90_000L
                     else                        -> 60_000L
                 }
                 delay(pingIntervalMs)

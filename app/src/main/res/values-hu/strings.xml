@@ -599,18 +599,22 @@
     <string name="network_alt_nick_label">Második Becenév</string>
     <string name="network_username_label">Felhasználónév (ident)</string>
     <string name="network_bouncer_username_label">Felhasználónév</string>
+    <string name="network_server_type_label">Szerver típusa</string>
+    <string name="network_server_type_detect">Automatikus felismerés</string>
+    <string name="network_server_type_plain">IRC-szerver</string>
+    <string name="network_server_type_znc">ZNC bouncer</string>
+    <string name="network_server_type_soju">soju bouncer</string>
+    <string name="network_server_type_other">Más bouncer (user/network)</string>
+    <string name="network_server_type_desc">Az Automatikus felismerés csatlakozás után felismeri a ZNC-t és a soju-t, és felkínálja az Ergo mindig kapcsolódva funkcióját. Válaszd a ZNC-t vagy a soju-t, ha a bouncer egyik hálózatát választanád vagy elneveznéd ezt az eszközt; ezek a bejelentkezésbe kerülnek.</string>
+    <string name="network_detected">Felismerve: %1$s</string>
+    <string name="network_always_on">Kapcsolódva maradás a szerveren (mindig)</string>
+    <string name="network_always_on_desc">Az Ergo a csatornáidban tart, és megőrzi az előzményeiket, amíg egy alkalmazás sem csatlakozik. Az Ergo push-értesítéseihez szükséges.</string>
     <string name="network_realname_label">Valódi Név</string>
     <string name="network_use_tls_label">TLS alkalmazása</string>
     <string name="network_allow_plaintext">Nem biztonságos egyszerű szöveg engedélyezés</string>
     <string name="network_auto_connect_label">Kapcsolódás az alkalmazás indításakor</string>
     <string name="network_show_in_switcher_label">Megjelenítés a csatornaváltóban</string>
     <string name="network_auto_reconnect_label">Auto-újrakapcsolódás lecsatlakozáskor</string>
-    <string name="network_bouncer_label">Bouncer Mód</string>
-    <string name="network_bouncer_kind_label">Bouncer fajta</string>
-    <string name="network_bouncer_kind_none">Nincs / meghatározatlan</string>
-    <string name="network_bouncer_kind_soju">soju  (felhasználó/hálózat@kliensid)</string>
-    <string name="network_bouncer_kind_znc">ZNC  (felhasználó@kliensidid/hálózat)</string>
-    <string name="network_bouncer_kind_generic">Általános  (felhasználó/hálózat)</string>
     <string name="network_bouncer_network_label">Hálózatnév (elhagyható)</string>
     <string name="network_bouncer_clientid_label">Kliens ID (elhagyható)</string>
     <string name="network_bouncer_clientid_help">Rövid név ehhez az eszközhöz, például \"phone\". A ZNC user@phone/network formában jelentkezteti be, amit a clientbufferhez hasonló modulok arra használnak, hogy ennek az eszköznek a helyét a többi kliensedtől külön tartsák; a soju eszközönként tárolja az előzményeket. Hagyd üresen, ha egy puffert akarsz megosztani a többi klienseddel.</string>
@@ -837,7 +841,6 @@
     <string name="network_highlight_ignore_desc">Soronként egy küldő, melynek üzeneteiről nem lesz értesítés, sem kiemelés. Lehet sima becenév, IRC helyettesítő karakter (* és ?), vagy /perjelek/ közé csomagolt reguláris kifejezés. Az üzenetek továbbra is megjelennek az adott csatornán.</string>
     <!-- NetworkEditScreen: misc -->
     <string name="network_default_name">Hálózat</string>
-    <string name="network_bouncer_desc">Auto-belépés kihagyása, hiányzó üzenetek lekérése</string>
     <string name="network_sasl_external_desc">TLS kliens tanúsítvány használata hitelesítéshez</string>
     <string name="network_cert_selected">Választott: %1$s</string>
     <string name="network_cert_none">Nincs kiválasztott tanúsítvány.</string>

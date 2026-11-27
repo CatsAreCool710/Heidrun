@@ -1,0 +1,96 @@
+/*
+* HexDroidIRC - An IRC Client for Android
+* Copyright (C) 2026 boxlabs
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*
+* You should have received a copy of the GNU General Public License
+* along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+
+package com.boxlabs.hexdroid
+
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/** The network editor's Server type: how existing settings map to it, and detecting a bouncer. */
+class ServerTypeTest {
+
+    private val harnesses = mutableListOf<IrcTestHarness>()
+
+    @After
+    fun tearDown() = harnesses.forEach { it.close() }
+
+    private fun harness(caps: String, kind: BouncerKind) =
+        IrcTestHarness(caps, configure = { it.copy(isBouncer = false, bouncerKind = kind) }).also { harnesses += it }
+
+    @Test
+    fun existingSettingsMapToAServerType() {
+        assertEquals(ServerType.DETECT, ServerType.of(false, BouncerKind.NONE))
+        // Bouncer Mode off with a type left chosen is Detect automatically too.
+        assertEquals(ServerType.DETECT, ServerType.of(false, BouncerKind.SOJU))
+        assertEquals(ServerType.PLAIN, ServerType.of(false, BouncerKind.PLAIN))
+        assertEquals(ServerType.ZNC, ServerType.of(true, BouncerKind.ZNC))
+        assertEquals(ServerType.SOJU, ServerType.of(true, BouncerKind.SOJU))
+        assertEquals(ServerType.OTHER, ServerType.of(true, BouncerKind.GENERIC))
+        assertEquals(ServerType.OTHER, ServerType.of(true, BouncerKind.NONE))
+        // And back: each type stores as itself.
+        for (t in ServerType.entries) assertEquals(t, ServerType.of(t.isBouncer, t.kind))
+    }
+
+    @Test
+    fun aPlainServerLogsInWithTheUsernameAlone() {
+        val config = IrcConfig(
+            host = "h", port = 6667, useTls = false, allowInvalidCerts = false,
+            nick = "me", altNick = null, username = "u", realname = "r",
+            bouncerKind = BouncerKind.PLAIN, bouncerNetworkName = "libera",
+        )
+        assertEquals("u", config.effectiveAuthIdentity("u"))
+        assertFalse(config.detectBouncer)
+    }
+
+    @Test
+    fun zncIsDetectedAndPlaysBackMissedMessages() {
+        val h = harness(IrcClientZncTest.ZNC_CAPS, BouncerKind.NONE)
+        assertEquals(BouncerKind.ZNC, h.client.detectedBouncer)
+        assertTrue(h.client.isBouncer)
+        // The playback module is used, as it is for a network set to ZNC.
+        h.server.expect { it == "PRIVMSG *playback :LIST" }
+    }
+
+    @Test
+    fun sojuIsDetectedByItsNetworksFeature() {
+        val h = harness("echo-message batch message-tags server-time soju.im/bouncer-networks", BouncerKind.NONE)
+        assertEquals(BouncerKind.SOJU, h.client.detectedBouncer)
+        assertTrue(h.client.isBouncer)
+    }
+
+    @Test
+    fun anIrcServerIsNeverTreatedAsABouncer() {
+        val h = harness(IrcClientZncTest.ZNC_CAPS, BouncerKind.PLAIN)
+        assertNull(h.client.detectedBouncer)
+        assertFalse(h.client.isBouncer)
+        h.sync("done")
+        assertFalse(h.server.pending().any { it.startsWith("PRIVMSG *playback") })
+    }
+
+    @Test
+    fun anOrdinaryServerIsNotABouncer() {
+        val h = harness("echo-message batch message-tags server-time", BouncerKind.NONE)
+        assertNull(h.client.detectedBouncer)
+        assertFalse(h.client.isBouncer)
+    }
+}

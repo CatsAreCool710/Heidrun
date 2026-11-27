@@ -599,18 +599,22 @@
     <string name="network_alt_nick_label">Alternatywny nick</string>
     <string name="network_username_label">Nazwa użytkownika (ident)</string>
     <string name="network_bouncer_username_label">Nazwa użytkownika</string>
+    <string name="network_server_type_label">Typ serwera</string>
+    <string name="network_server_type_detect">Wykryj automatycznie</string>
+    <string name="network_server_type_plain">Serwer IRC</string>
+    <string name="network_server_type_znc">Bouncer ZNC</string>
+    <string name="network_server_type_soju">Bouncer soju</string>
+    <string name="network_server_type_other">Inny bouncer (user/network)</string>
+    <string name="network_server_type_desc">Wykryj automatycznie rozpoznaje ZNC i soju po połączeniu i oferuje stałe połączenie Ergo. Wybierz ZNC lub soju, aby wybrać jedną z sieci bouncera albo nazwać to urządzenie; trafiają one do loginu.</string>
+    <string name="network_detected">Wykryto: %1$s</string>
+    <string name="network_always_on">Pozostań połączony na serwerze (zawsze)</string>
+    <string name="network_always_on_desc">Ergo utrzymuje cię na kanałach i zachowuje ich historię, gdy żadna aplikacja nie jest połączona. Potrzebują tego powiadomienia push z Ergo.</string>
     <string name="network_realname_label">Prawdziwe imię</string>
     <string name="network_use_tls_label">Użyj TLS</string>
     <string name="network_allow_plaintext">Zezwól na zwykły tekst</string>
     <string name="network_auto_connect_label">Połącz przy uruchomieniu</string>
     <string name="network_show_in_switcher_label">Pokazuj w przełączniku kanałów</string>
     <string name="network_auto_reconnect_label">Automatyczne ponowne łączenie po rozłączeniu</string>
-    <string name="network_bouncer_label">Tryb bouncera</string>
-    <string name="network_bouncer_kind_label">Typ bouncera</string>
-    <string name="network_bouncer_kind_none">Brak / nieokreślony</string>
-    <string name="network_bouncer_kind_soju">soju  (user/network@clientid)</string>
-    <string name="network_bouncer_kind_znc">ZNC  (user@clientid/network)</string>
-    <string name="network_bouncer_kind_generic">Ogólny  (user/network)</string>
     <string name="network_bouncer_network_label">Nazwa sieci (opcjonalna)</string>
     <string name="network_bouncer_clientid_label">ID klienta (opcjonalne)</string>
     <string name="network_bouncer_clientid_help">Krótka nazwa tego urządzenia, np. \"phone\". ZNC loguje je jako user@phone/network, a moduły takie jak clientbuffer używają tego, by pamiętać miejsce tego urządzenia osobno od innych klientów; soju przechowuje historię dla każdego urządzenia. Zostaw puste, by dzielić jeden bufor z innymi klientami.</string>
@@ -837,7 +841,6 @@
     <string name="network_highlight_ignore_desc">Jeden nadawca na wiersz, którego wiadomości nigdy nie mają podświetlać ani powiadamiać. Użyj zwykłego nicka, symbolu wieloznacznego IRC (* i ?) albo wyrażenia regularnego w /ukośnikach/. Wiadomości nadal pojawiają się na swoim kanale.</string>
     <!-- NetworkEditScreen: misc -->
     <string name="network_default_name">Sieć</string>
-    <string name="network_bouncer_desc">Pomija auto-join, żąda odtworzenia pominiętych wiadomości</string>
     <string name="network_sasl_external_desc">Używa certyfikatu klienta TLS do uwierzytelniania</string>
     <string name="network_cert_selected">Wybrano: %1$s</string>
     <string name="network_cert_none">Nie wybrano certyfikatu.</string>

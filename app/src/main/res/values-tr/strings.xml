@@ -599,18 +599,22 @@
     <string name="network_alt_nick_label">Alternatif nick</string>
     <string name="network_username_label">Kullanıcı adı (ident)</string>
     <string name="network_bouncer_username_label">Kullanıcı adı</string>
+    <string name="network_server_type_label">Sunucu türü</string>
+    <string name="network_server_type_detect">Otomatik algıla</string>
+    <string name="network_server_type_plain">IRC sunucusu</string>
+    <string name="network_server_type_znc">ZNC bouncer</string>
+    <string name="network_server_type_soju">soju bouncer</string>
+    <string name="network_server_type_other">Diğer bouncer (user/network)</string>
+    <string name="network_server_type_desc">Otomatik algıla, bağlandıktan sonra ZNC ve soju\'yu tanır ve Ergo\'nun sürekli bağlı özelliğini sunar. Bouncer\'ın ağlarından birini seçmek veya bu cihaza ad vermek için ZNC ya da soju\'yu seçin; bunlar girişe eklenir.</string>
+    <string name="network_detected">Algılandı: %1$s</string>
+    <string name="network_always_on">Sunucuda bağlı kal (sürekli bağlı)</string>
+    <string name="network_always_on_desc">Ergo, hiçbir uygulama bağlı değilken sizi kanallarınızda tutar ve geçmişlerini saklar. Ergo\'dan anlık bildirimler için gereklidir.</string>
     <string name="network_realname_label">Gerçek ad</string>
     <string name="network_use_tls_label">TLS kullan</string>
     <string name="network_allow_plaintext">Düz metne izin ver</string>
     <string name="network_auto_connect_label">Başlangıçta bağlan</string>
     <string name="network_show_in_switcher_label">Kanal değiştiricide göster</string>
     <string name="network_auto_reconnect_label">Bağlantı kesilince otomatik yeniden bağlan</string>
-    <string name="network_bouncer_label">Bouncer modu</string>
-    <string name="network_bouncer_kind_label">Bouncer türü</string>
-    <string name="network_bouncer_kind_none">Yok / belirtilmemiş</string>
-    <string name="network_bouncer_kind_soju">soju  (user/network@clientid)</string>
-    <string name="network_bouncer_kind_znc">ZNC  (user@clientid/network)</string>
-    <string name="network_bouncer_kind_generic">Genel  (user/network)</string>
     <string name="network_bouncer_network_label">Ağ adı (isteğe bağlı)</string>
     <string name="network_bouncer_clientid_label">İstemci kimliği (isteğe bağlı)</string>
     <string name="network_bouncer_clientid_help">Bu cihaz için kısa bir ad, örneğin \"phone\". ZNC onunla user@phone/network olarak giriş yapar; clientbuffer gibi modüller bunu bu cihazın yerini diğer istemcilerinizden ayrı tutmak için kullanır. soju geçmişi cihaz başına tutar. Diğer istemcilerinizle tek arabellek paylaşmak için boş bırakın.</string>
@@ -837,7 +841,6 @@
     <string name="network_highlight_ignore_desc">Mesajları hiçbir zaman vurgulanmaması veya bildirim üretmemesi gereken göndericiler, her satıra bir tane. Düz bir nick, IRC joker karakteri (* ve ?) ya da /eğik çizgiler/ arasına alınmış düzenli ifade kullanın. Mesajlar kendi kanalında görünmeye devam eder.</string>
     <!-- NetworkEditScreen: misc -->
     <string name="network_default_name">Ağ</string>
-    <string name="network_bouncer_desc">Otomatik katılmayı atlar, kaçırılan mesajların oynatılmasını ister</string>
     <string name="network_sasl_external_desc">Kimlik doğrulama için TLS istemci sertifikası kullanır</string>
     <string name="network_cert_selected">Seçildi: %1$s</string>
     <string name="network_cert_none">Sertifika seçilmedi.</string>

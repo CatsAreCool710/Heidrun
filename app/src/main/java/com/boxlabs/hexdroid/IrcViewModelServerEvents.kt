@@ -344,6 +344,7 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                             isError = true,
                         )
                     }
+                    is IrcEvent.PersistenceStatus -> setNetConn(netId) { it.copy(alwaysOn = ev.alwaysOn) }
                     is IrcEvent.AuthFailed -> {
                         noteDebugError(netId, "Auth failed (${ev.source}): ${ev.reason}")
                         /**
@@ -488,7 +489,8 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                         val now = System.currentTimeMillis()
                         val manualMotdActive = rt?.manualMotdAtMs?.let { it != 0L && now - it < 60_000L } == true
                         // Never suppress bouncer MOTD - it contains useful status (e.g. which upstream networks are connected).
-                        val isBouncer = _state.value.networks.firstOrNull { it.id == netId }?.isBouncer == true
+                        val isBouncer = runtimes[netId]?.client?.isBouncer
+                            ?: (_state.value.networks.firstOrNull { it.id == netId }?.isBouncer == true)
                         if (!manualMotdActive && hideMotd && !isBouncer && code != null && code in motdCodes) {
                             // Some connect paths can build the runtime before settings are loaded; re-arm suppression here too.
                             if (rt != null && !rt.suppressMotd) rt.suppressMotd = true
@@ -791,6 +793,15 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
 
                     is IrcEvent.Registered -> {
                         scriptEvent("CONNECT", netId, "*server*", ev.nick, isMe = true)
+                        // What Server type Detect automatically found, and Ergo's always-on, for the editor.
+                        runtimes[netId]?.client?.let { c ->
+                            val found = when (c.detectedBouncer) { BouncerKind.ZNC -> "ZNC"; BouncerKind.SOJU -> "soju"; else -> null }
+                            setNetConn(netId) { it.copy(detectedBouncer = found, alwaysOn = null) }
+                            if (c.hasCap("draft/persistence")) {
+                                c.persistenceQuiet = true
+                                viewModelScope.launch { runCatching { c.sendRaw("PERSISTENCE GET") } }
+                            }
+                        }
                         if (connectionLostAlerted.remove(netId)) {
                             alert(AlertEvent.CONNECTION_BACK, netId,
                                 title = appContext.getString(R.string.alert_connection_back_title, networkDisplayName(netId)))
@@ -903,7 +914,7 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                             }
 
                             // 4. Autojoin channels (skipped for bouncers - they keep you joined server-side)
-                            if (!rt.client.config.isBouncer) {
+                            if (!rt.client.isBouncer) {
                                 val aj = rt.client.config.autoJoin
                                 for (c in aj) {
                                     val join = if (c.key.isNullOrBlank()) "JOIN ${c.channel}" else "JOIN ${c.channel} ${c.key}"

@@ -114,6 +114,8 @@ fun NetworkEditScreen(
     onAddCertToServices: (networkId: String, fingerprint: String, service: String) -> Boolean = { _, _, _ -> false },
     /** The account service to preselect for a network. */
     accountServiceFor: (networkId: String) -> String = { "NickServ" },
+    /** Turn Ergo's always-on on or off for a connected network. */
+    onSetAlwaysOn: (networkId: String, on: Boolean) -> Unit = { _, _ -> },
 ) {
     val n0 = state.editingNetwork ?: run {
         Text(stringResource(R.string.network_no_network_selected))
@@ -207,9 +209,10 @@ fun NetworkEditScreen(
     var highlightIgnoreText by remember(n0.id) {
         mutableStateOf(n0.highlightIgnoreMasks.joinToString("\n"))
     }
-    var isBouncer by remember(n0.id) { mutableStateOf(n0.isBouncer) }
-    var bouncerKind by remember(n0.id) { mutableStateOf(n0.bouncerKind) }
-    var bouncerKindExpanded by remember { mutableStateOf(false) }
+    // Server type: how Heydrun treats the server, stored as isBouncer and bouncerKind.
+    var serverType by remember(n0.id) { mutableStateOf(com.boxlabs.hexdroid.ServerType.of(n0.isBouncer, n0.bouncerKind)) }
+    val isBouncer = serverType.isBouncer
+    val bouncerKind = serverType.kind
     var bouncerNetworkName by remember(n0.id) { mutableStateOf(n0.bouncerNetworkName ?: "") }
     var bouncerClientId by remember(n0.id) { mutableStateOf(n0.bouncerClientId ?: "") }
     var zncPlayback by remember(n0.id) { mutableStateOf(n0.zncPlayback) }
@@ -497,7 +500,7 @@ fun NetworkEditScreen(
                                     .filter { it.isNotBlank() }
                                     .distinct(),
                                 isBouncer = isBouncer,
-                                bouncerKind = if (isBouncer) bouncerKind else com.boxlabs.hexdroid.BouncerKind.NONE,
+                                bouncerKind = bouncerKind,
                                 bouncerNetworkName = bouncerNetworkName.trim().takeIf { it.isNotBlank() },
                                 bouncerClientId = bouncerClientId.trim().takeIf { it.isNotBlank() },
                                 zncPlayback = zncPlayback,
@@ -863,147 +866,52 @@ fun NetworkEditScreen(
                         }
                     }
                 }
-            }
-
-            CardSection(stringResource(R.string.network_section_identity), visible = shown(NetEditSection.IDENTITY)) {
-                OutlinedTextField(
-                    value = nick,
-                    onValueChange = { nick = it },
-                    label = { Text(stringResource(R.string.network_nickname_label)) },
-                    modifier = Modifier.fillMaxWidth(),
-                    singleLine = true,
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next, autoCorrectEnabled = false),
+                // Server type: what kind of server this is, which decides how the login is written,
+                // whether channels are auto-joined, and the bouncer's own features.
+                ChoicePicker(
+                    label = stringResource(R.string.network_server_type_label),
+                    choices = listOf(
+                        com.boxlabs.hexdroid.ServerType.DETECT to stringResource(R.string.network_server_type_detect),
+                        com.boxlabs.hexdroid.ServerType.PLAIN to stringResource(R.string.network_server_type_plain),
+                        com.boxlabs.hexdroid.ServerType.ZNC to stringResource(R.string.network_server_type_znc),
+                        com.boxlabs.hexdroid.ServerType.SOJU to stringResource(R.string.network_server_type_soju),
+                        com.boxlabs.hexdroid.ServerType.OTHER to stringResource(R.string.network_server_type_other),
+                    ),
+                    current = serverType,
+                ) { serverType = it }
+                Text(
+                    stringResource(R.string.network_server_type_desc),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                OutlinedTextField(
-                    value = altNick,
-                    onValueChange = { altNick = it },
-                    label = { Text(stringResource(R.string.network_alt_nick_label)) },
-                    modifier = Modifier.fillMaxWidth(),
-                    singleLine = true,
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next, autoCorrectEnabled = false),
-                )
-                // Username (ident) is the IRC USER command's third field. for direct IRCd
-                // connections this is the local "ident" name. For bouncer profiles the
-                // bouncer-account login serves a completely different role (auth identity,
-                // not local-user-name) so we move that input into the Bouncer section
-                // below to avoid two fields fighting for the same conceptual slot. When
-                // [isBouncer] is on the field is hidden here and the Bouncer section
-                // exposes the same underlying state via a clearly-labeled "Username" field.
-                AnimatedVisibility(visible = !isBouncer) {
-                    OutlinedTextField(
-                        value = username,
-                        onValueChange = { username = it },
-                        label = { Text(stringResource(R.string.network_username_label)) },
-                        modifier = Modifier.fillMaxWidth(),
-                        singleLine = true,
-                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next, autoCorrectEnabled = false),
-                    )
-                }
-                OutlinedTextField(
-                    value = realname,
-                    onValueChange = { realname = it },
-                    label = { Text(stringResource(R.string.network_realname_label)) },
-                    modifier = Modifier.fillMaxWidth(),
-                    singleLine = true,
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
-                )
-            }
-
-            CardSection(stringResource(R.string.network_section_autoconnect), visible = shown(NetEditSection.AUTOCONNECT)) {
-                Row(
-                    Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(16.dp)).toggleable(value = autoConnect, role = Role.Switch, onValueChange = { autoConnect = it }),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(stringResource(R.string.network_auto_connect_label))
-                    Switch(checked = autoConnect, onCheckedChange = null, modifier = Modifier.minimumInteractiveComponentSize())
-                }
-                Row(
-                    Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(16.dp)).toggleable(value = showInSidebar, role = Role.Switch, onValueChange = { showInSidebar = it }),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(stringResource(R.string.network_show_in_switcher_label))
-                    Switch(checked = showInSidebar, onCheckedChange = null, modifier = Modifier.minimumInteractiveComponentSize())
-                }
-                Row(
-                    Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(16.dp)).toggleable(value = autoReconnect, role = Role.Switch, onValueChange = { autoReconnect = it }),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(stringResource(R.string.network_auto_reconnect_label))
-                    Switch(checked = autoReconnect, onCheckedChange = null, modifier = Modifier.minimumInteractiveComponentSize())
-                }
-                Row(
-                    Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(16.dp)).toggleable(value = isBouncer, role = Role.Switch, onValueChange = { isBouncer = it }),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Column(Modifier.weight(1f)) {
-                        Text(stringResource(R.string.network_bouncer_label))
-                        Text(
-                            stringResource(R.string.network_bouncer_desc),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
+                val liveConn = state.connections[n0.id]
+                if (serverType == com.boxlabs.hexdroid.ServerType.DETECT) {
+                    liveConn?.detectedBouncer?.let { found ->
+                        Text(stringResource(R.string.network_detected, found), style = MaterialTheme.typography.bodyMedium)
                     }
-                    Switch(checked = isBouncer, onCheckedChange = null, modifier = Modifier.minimumInteractiveComponentSize())
                 }
-
-                // Bouncer kind selector. Determines how IrcConfig.effectiveAuthIdentity
-                // composes the upstream network name and per-client identifier into the SASL
-                // authcid and USER command. soju and ZNC use *different* orderings of `/` and
-                // `@` and producing the wrong order silently misroutes the connection.
-                AnimatedVisibility(visible = isBouncer) {
-                    Column(Modifier.fillMaxWidth().padding(top = 8.dp)) {
-                        val bouncerKindText = stringResource(when (bouncerKind) {
-                            com.boxlabs.hexdroid.BouncerKind.NONE -> R.string.network_bouncer_kind_none
-                            com.boxlabs.hexdroid.BouncerKind.SOJU -> R.string.network_bouncer_kind_soju
-                            com.boxlabs.hexdroid.BouncerKind.ZNC -> R.string.network_bouncer_kind_znc
-                            com.boxlabs.hexdroid.BouncerKind.GENERIC -> R.string.network_bouncer_kind_generic
-                        })
-                        ExposedDropdownMenuBox(
-                            expanded = bouncerKindExpanded,
-                            onExpandedChange = { bouncerKindExpanded = it }
-                        ) {
-                            Box(Modifier.dropdownSemantics(stringResource(R.string.network_bouncer_kind_label), bouncerKindText, bouncerKindExpanded) { bouncerKindExpanded = !bouncerKindExpanded }) {
-                                OutlinedTextField(
-                                    value = bouncerKindText,
-                                    onValueChange = {},
-                                    readOnly = true,
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
-                                        .dpadActivate { bouncerKindExpanded = !bouncerKindExpanded },
-                                    label = { Text(stringResource(R.string.network_bouncer_kind_label)) },
-                                    trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = bouncerKindExpanded) }
-                                )
-                            }
-                            ExposedDropdownMenu(
-                                expanded = bouncerKindExpanded,
-                                onDismissRequest = { bouncerKindExpanded = false }
-                            ) {
-                                listOf(
-                                    com.boxlabs.hexdroid.BouncerKind.SOJU to R.string.network_bouncer_kind_soju,
-                                    com.boxlabs.hexdroid.BouncerKind.ZNC to R.string.network_bouncer_kind_znc,
-                                    com.boxlabs.hexdroid.BouncerKind.GENERIC to R.string.network_bouncer_kind_generic,
-                                    com.boxlabs.hexdroid.BouncerKind.NONE to R.string.network_bouncer_kind_none,
-                                ).forEach { (kind, labelRes) ->
-                                    ChoiceMenuItem(
-                                        text = { Text(stringResource(labelRes)) },
-                                        selected = bouncerKind == kind,
-                                        onClick = {
-                                            bouncerKind = kind
-                                            bouncerKindExpanded = false
-                                        }
-                                    )
-                                }
-                            }
+                // Ergo's always-on, offered once the server has said whether it's on.
+                liveConn?.alwaysOn?.let { on ->
+                    Row(
+                        Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(16.dp))
+                            .toggleable(value = on, role = Role.Switch, onValueChange = { onSetAlwaysOn(n0.id, it) }),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Column(Modifier.weight(1f).padding(end = 12.dp)) {
+                            Text(stringResource(R.string.network_always_on))
+                            Text(
+                                stringResource(R.string.network_always_on_desc),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
                         }
-                        // Bouncer fields: Username (the shared `username` state, used as the
-                        // bouncer login), Network (bouncerNetworkName) and Client ID
-                        // (bouncerClientId). `username` appears here or as the ident field, never
-                        // both.
+                        Switch(checked = on, onCheckedChange = null, modifier = Modifier.minimumInteractiveComponentSize())
+                    }
+                }
+                // The bouncer's login fields, for ZNC, soju or another bouncer.
+                AnimatedVisibility(visible = isBouncer) {
+                    Column(Modifier.fillMaxWidth()) {
                         AnimatedVisibility(visible = bouncerKind != com.boxlabs.hexdroid.BouncerKind.NONE) {
                             Column {
                                 OutlinedTextField(
@@ -1106,14 +1014,79 @@ fun NetworkEditScreen(
                                 }
                             }
                         }
-						Text(
-							stringResource(R.string.network_server_password_bouncer_hint),
-							style = MaterialTheme.typography.bodySmall,
-							color = MaterialTheme.colorScheme.onSurfaceVariant
-						)
                     }
                 }
+            }
 
+            CardSection(stringResource(R.string.network_section_identity), visible = shown(NetEditSection.IDENTITY)) {
+                OutlinedTextField(
+                    value = nick,
+                    onValueChange = { nick = it },
+                    label = { Text(stringResource(R.string.network_nickname_label)) },
+                    modifier = Modifier.fillMaxWidth(),
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next, autoCorrectEnabled = false),
+                )
+                OutlinedTextField(
+                    value = altNick,
+                    onValueChange = { altNick = it },
+                    label = { Text(stringResource(R.string.network_alt_nick_label)) },
+                    modifier = Modifier.fillMaxWidth(),
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next, autoCorrectEnabled = false),
+                )
+                // Username (ident) is the IRC USER command's third field. for direct IRCd
+                // connections this is the local "ident" name. For bouncer profiles the
+                // bouncer-account login serves a completely different role (auth identity,
+                // not local-user-name) so we move that input into the Bouncer section
+                // below to avoid two fields fighting for the same conceptual slot. When
+                // [isBouncer] is on the field is hidden here and the Bouncer section
+                // exposes the same underlying state via a clearly-labeled "Username" field.
+                AnimatedVisibility(visible = !isBouncer) {
+                    OutlinedTextField(
+                        value = username,
+                        onValueChange = { username = it },
+                        label = { Text(stringResource(R.string.network_username_label)) },
+                        modifier = Modifier.fillMaxWidth(),
+                        singleLine = true,
+                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next, autoCorrectEnabled = false),
+                    )
+                }
+                OutlinedTextField(
+                    value = realname,
+                    onValueChange = { realname = it },
+                    label = { Text(stringResource(R.string.network_realname_label)) },
+                    modifier = Modifier.fillMaxWidth(),
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
+                )
+            }
+
+            CardSection(stringResource(R.string.network_section_autoconnect), visible = shown(NetEditSection.AUTOCONNECT)) {
+                Row(
+                    Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(16.dp)).toggleable(value = autoConnect, role = Role.Switch, onValueChange = { autoConnect = it }),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(stringResource(R.string.network_auto_connect_label))
+                    Switch(checked = autoConnect, onCheckedChange = null, modifier = Modifier.minimumInteractiveComponentSize())
+                }
+                Row(
+                    Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(16.dp)).toggleable(value = showInSidebar, role = Role.Switch, onValueChange = { showInSidebar = it }),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(stringResource(R.string.network_show_in_switcher_label))
+                    Switch(checked = showInSidebar, onCheckedChange = null, modifier = Modifier.minimumInteractiveComponentSize())
+                }
+                Row(
+                    Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(16.dp)).toggleable(value = autoReconnect, role = Role.Switch, onValueChange = { autoReconnect = it }),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(stringResource(R.string.network_auto_reconnect_label))
+                    Switch(checked = autoReconnect, onCheckedChange = null, modifier = Modifier.minimumInteractiveComponentSize())
+                }
                 var showServerPassword by remember { mutableStateOf(false) }
                 OutlinedTextField(
                     value = serverPassword,

@@ -599,18 +599,22 @@
     <string name="network_alt_nick_label">الاسم المستعار البديل</string>
     <string name="network_username_label">اسم المستخدم (ident)</string>
     <string name="network_bouncer_username_label">اسم المستخدم</string>
+    <string name="network_server_type_label">نوع الخادم</string>
+    <string name="network_server_type_detect">اكتشاف تلقائي</string>
+    <string name="network_server_type_plain">خادم IRC</string>
+    <string name="network_server_type_znc">وسيط ZNC</string>
+    <string name="network_server_type_soju">وسيط soju</string>
+    <string name="network_server_type_other">وسيط آخر (user/network)</string>
+    <string name="network_server_type_desc">يتعرّف «اكتشاف تلقائي» على ZNC وsoju بعد الاتصال، ويعرض ميزة Ergo للبقاء متصلًا. اختر ZNC أو soju لاختيار إحدى شبكات الوسيط أو تسمية هذا الجهاز، وهما يدخلان في تسجيل الدخول.</string>
+    <string name="network_detected">تم الاكتشاف: %1$s</string>
+    <string name="network_always_on">البقاء متصلًا على الخادم (دائمًا)</string>
+    <string name="network_always_on_desc">يبقيك Ergo في قنواتك ويحفظ سجلها دون أي تطبيق متصل. تحتاجه إشعارات الدفع من Ergo.</string>
     <string name="network_realname_label">الاسم الحقيقي</string>
     <string name="network_use_tls_label">استخدام TLS</string>
     <string name="network_allow_plaintext">السماح بالنص العادي</string>
     <string name="network_auto_connect_label">الاتصال عند التشغيل</string>
     <string name="network_show_in_switcher_label">إظهار في مبدّل القنوات</string>
     <string name="network_auto_reconnect_label">إعادة الاتصال تلقائيًا عند الانقطاع</string>
-    <string name="network_bouncer_label">وضع Bouncer</string>
-    <string name="network_bouncer_kind_label">نوع الـ bouncer</string>
-    <string name="network_bouncer_kind_none">لا شيء / غير محدد</string>
-    <string name="network_bouncer_kind_soju">soju  (user/network@clientid)</string>
-    <string name="network_bouncer_kind_znc">ZNC  (user@clientid/network)</string>
-    <string name="network_bouncer_kind_generic">عام  (user/network)</string>
     <string name="network_bouncer_network_label">اسم الشبكة (اختياري)</string>
     <string name="network_bouncer_clientid_label">معرّف العميل (اختياري)</string>
     <string name="network_bouncer_clientid_help">اسم قصير لهذا الجهاز، مثل \"phone\". يسجّل ZNC الدخول به بصيغة user@phone/network، وتستخدمه وحدات مثل clientbuffer لتحفظ موضع هذا الجهاز منفصلًا عن عملائك الآخرين؛ ويحفظ soju السجل لكل جهاز. اتركه فارغًا لمشاركة مخزن واحد مع عملائك الآخرين.</string>
@@ -837,7 +841,6 @@
     <string name="network_highlight_ignore_desc">مُرسل واحد في كل سطر يجب ألا تُبرز رسائله أو تُشعر أبداً. استخدم نيك عادياً أو حرف بدل IRC (* و ?) أو تعبيراً نمطياً بين شرطتين مائلتين. تظل الرسائل ظاهرة في قناتها.</string>
     <!-- NetworkEditScreen: misc -->
     <string name="network_default_name">الشبكة</string>
-    <string name="network_bouncer_desc">يتخطى الانضمام التلقائي، يطلب تشغيل الرسائل الفائتة</string>
     <string name="network_sasl_external_desc">يستخدم شهادة عميل TLS للمصادقة</string>
     <string name="network_cert_selected">المحدد: %1$s</string>
     <string name="network_cert_none">لم يتم اختيار شهادة.</string>

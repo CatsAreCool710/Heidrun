@@ -256,6 +256,9 @@ data class IrcConfig(
      */
     val pinnedNetwork: android.net.Network? = null
 ) {
+    /** Server type Detect automatically: treated as a bouncer once its capabilities show one. */
+    val detectBouncer: Boolean get() = !isBouncer && bouncerKind != BouncerKind.PLAIN
+
     /**
      * The authentication identity for this connection, with the bouncer network name and client id
      * added in [bouncerKind]'s syntax. Returned unchanged for NONE, when both fields are blank, or
@@ -277,7 +280,7 @@ data class IrcConfig(
         if (base.contains('/')) return base
 
         return when (bouncerKind) {
-            BouncerKind.NONE -> base
+            BouncerKind.NONE, BouncerKind.PLAIN -> base
             BouncerKind.SOJU -> when {
                 net != null && cid != null -> "$base/$net@$cid"
                 net != null -> "$base/$net"
@@ -329,7 +332,31 @@ data class IrcConfig(
  * Bouncer protocol family. Determines how [IrcConfig.effectiveAuthIdentity] composes the
  * username/network/clientId fields into the SASL authcid and USER command.
  */
-enum class BouncerKind { NONE, SOJU, ZNC, GENERIC }
+/** How the login is composed for a bouncer. PLAIN: an IRC server, never treated as a bouncer, even when it looks like one. */
+enum class BouncerKind { NONE, SOJU, ZNC, GENERIC, PLAIN }
+
+/**
+ * The network editor's Server type, stored as [NetworkProfile.isBouncer] and [BouncerKind]. DETECT
+ * treats the server as a bouncer once its capabilities show ZNC or soju; the others are as named.
+ * A network with Bouncer Mode off is DETECT; with it on, its bouncer type (GENERIC or NONE as OTHER).
+ */
+enum class ServerType(val isBouncer: Boolean, val kind: BouncerKind) {
+    DETECT(false, BouncerKind.NONE),
+    PLAIN(false, BouncerKind.PLAIN),
+    ZNC(true, BouncerKind.ZNC),
+    SOJU(true, BouncerKind.SOJU),
+    OTHER(true, BouncerKind.GENERIC);
+
+    companion object {
+        fun of(isBouncer: Boolean, kind: BouncerKind): ServerType = when {
+            isBouncer && kind == BouncerKind.ZNC -> ZNC
+            isBouncer && kind == BouncerKind.SOJU -> SOJU
+            isBouncer -> OTHER
+            kind == BouncerKind.PLAIN -> PLAIN
+            else -> DETECT
+        }
+    }
+}
 
 /**
  * How a ZNC bouncer's playback module (znc.in/playback) is used. OFF doesn't request the

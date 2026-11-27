@@ -599,18 +599,22 @@
     <string name="network_alt_nick_label">备用昵称</string>
     <string name="network_username_label">用户名 (ident)</string>
     <string name="network_bouncer_username_label">用户名</string>
+    <string name="network_server_type_label">服务器类型</string>
+    <string name="network_server_type_detect">自动检测</string>
+    <string name="network_server_type_plain">IRC 服务器</string>
+    <string name="network_server_type_znc">ZNC 中转</string>
+    <string name="network_server_type_soju">soju 中转</string>
+    <string name="network_server_type_other">其他中转 (user/network)</string>
+    <string name="network_server_type_desc">“自动检测”会在连接后识别 ZNC 和 soju，并提供 Ergo 的常驻在线。要选择中转的某个网络或为此设备命名，请选择 ZNC 或 soju，这些会用于登录。</string>
+    <string name="network_detected">已检测：%1$s</string>
+    <string name="network_always_on">在服务器上保持在线（常驻）</string>
+    <string name="network_always_on_desc">没有应用连接时，Ergo 仍让你留在频道中并保留历史。Ergo 的推送通知需要此项。</string>
     <string name="network_realname_label">真实姓名</string>
     <string name="network_use_tls_label">使用 TLS</string>
     <string name="network_allow_plaintext">允许明文</string>
     <string name="network_auto_connect_label">启动时连接</string>
     <string name="network_show_in_switcher_label">在频道切换器中显示</string>
     <string name="network_auto_reconnect_label">断开后自动重新连接</string>
-    <string name="network_bouncer_label">Bouncer 模式</string>
-    <string name="network_bouncer_kind_label">Bouncer 类型</string>
-    <string name="network_bouncer_kind_none">无 / 未指定</string>
-    <string name="network_bouncer_kind_soju">soju  (user/network@clientid)</string>
-    <string name="network_bouncer_kind_znc">ZNC  (user@clientid/network)</string>
-    <string name="network_bouncer_kind_generic">通用  (user/network)</string>
     <string name="network_bouncer_network_label">网络名称 (可选)</string>
     <string name="network_bouncer_clientid_label">客户端 ID (可选)</string>
     <string name="network_bouncer_clientid_help">此设备的简短名称，例如 \"phone\"。ZNC 以 user@phone/network 登录，clientbuffer 等模块用它把此设备的位置与其他客户端分开保存；soju 按设备保存历史。留空则与其他客户端共享一个缓冲区。</string>
@@ -837,7 +841,6 @@
     <string name="network_highlight_ignore_desc">每行填写一个发送者，其消息不会触发高亮或通知。可使用普通昵称、IRC 通配符（* 和 ?），或用 /斜杠/ 包裹的正则表达式。消息本身仍会显示在所在频道中。</string>
     <!-- NetworkEditScreen: misc -->
     <string name="network_default_name">网络</string>
-    <string name="network_bouncer_desc">跳过自动加入，请求回放遗漏消息</string>
     <string name="network_sasl_external_desc">使用 TLS 客户端证书进行身份验证</string>
     <string name="network_cert_selected">已选择: %1$s</string>
     <string name="network_cert_none">未选择证书。</string>

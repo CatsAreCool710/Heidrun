@@ -55,6 +55,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.ui.res.stringResource
+import com.boxlabs.hexdroid.setAlwaysOn
 import com.boxlabs.hexdroid.R
 import androidx.compose.ui.unit.Density
 import androidx.lifecycle.Lifecycle
@@ -465,6 +466,7 @@ fun AppRoot(
                     onCertFingerprint = vm::networkCertFingerprint,
                     onAddCertToServices = vm::addCertToServices,
                     accountServiceFor = vm::accountService,
+                    onSetAlwaysOn = vm::setAlwaysOn,
                 )
 
                 AppScreen.LIST -> ListScreen(

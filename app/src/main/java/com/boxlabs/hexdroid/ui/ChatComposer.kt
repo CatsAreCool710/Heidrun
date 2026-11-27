@@ -125,6 +125,7 @@ import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
@@ -914,29 +915,31 @@ internal fun ChatComposer(
 										innerTextField()
 									}
 									if (canAttach) {
-										if (uploading) {
-											// Named and live, so the screen reader says the upload began where the attach button was.
-											val uploadingText = stringResource(R.string.paste_uploading)
-											Box(
-												Modifier.size(40.dp).semantics {
-													contentDescription = uploadingText
+										// One button throughout, busy while uploading, so focus stays on it rather than being
+										// lost when it's swapped for a spinner. It's live, so the screen reader hears the change.
+										val uploadName = stringResource(R.string.chat_cd_upload_file)
+										val uploadingText = stringResource(R.string.paste_uploading)
+										IconButton(
+											onClick = { if (!uploading) filePicker.launchPicker(ctxUpload, arrayOf("*/*")) },
+											modifier = Modifier
+												.minimumInteractiveComponentSize()
+												.size(40.dp)
+												.focusHighlight(CircleShape)
+												.semantics {
+													contentDescription = uploadName
 													liveRegion = LiveRegionMode.Polite
+													if (uploading) stateDescription = uploadingText
 												},
-												contentAlignment = Alignment.Center,
-											) {
+										) {
+											if (uploading) {
 												CircularProgressIndicator(
 													modifier = Modifier.size(18.dp).clearAndSetSemantics {},
 													strokeWidth = 2.dp
 												)
-											}
-										} else {
-											IconButton(
-												onClick = { filePicker.launchPicker(ctxUpload, arrayOf("*/*")) },
-												modifier = Modifier.minimumInteractiveComponentSize().size(40.dp).focusHighlight(CircleShape),
-											) {
+											} else {
 												Icon(
 													imageVector = Icons.Default.AttachFile,
-													contentDescription = stringResource(R.string.chat_cd_upload_file),
+													contentDescription = null,
 													tint = MaterialTheme.colorScheme.onSurfaceVariant,
 													modifier = Modifier.size(20.dp),
 												)

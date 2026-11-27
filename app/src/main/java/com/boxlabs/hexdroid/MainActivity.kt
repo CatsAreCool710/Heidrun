@@ -111,6 +111,31 @@ class MainActivity : ComponentActivity() {
         moveTaskToBack(true)
     }
 
+    /**
+     * The chat's keys in Android's keyboard shortcuts list (Meta+/), as Google's own apps list
+     * theirs, so they can be found without opening settings. Built from the keys chosen in
+     * settings, so a changed key shows as it is and one turned off isn't listed.
+     */
+    override fun onProvideKeyboardShortcuts(
+        data: MutableList<android.view.KeyboardShortcutGroup>,
+        menu: android.view.Menu?,
+        deviceId: Int,
+    ) {
+        super.onProvideKeyboardShortcuts(data, menu, deviceId)
+        if (!::vm.isInitialized) return
+        val settings = vm.state.value.settings
+        val items = ChatAction.entries.mapNotNull { action ->
+            val combo = settings.keyFor(action) ?: return@mapNotNull null
+            var mods = 0
+            if (combo.ctrl) mods = mods or android.view.KeyEvent.META_CTRL_ON
+            if (combo.alt) mods = mods or android.view.KeyEvent.META_ALT_ON
+            if (combo.shift) mods = mods or android.view.KeyEvent.META_SHIFT_ON
+            if (combo.meta) mods = mods or android.view.KeyEvent.META_META_ON
+            android.view.KeyboardShortcutInfo(getString(action.labelRes), combo.keyCode, mods)
+        }
+        if (items.isNotEmpty()) data.add(android.view.KeyboardShortcutGroup(getString(R.string.app_name), items))
+    }
+
     @Suppress("DEPRECATION")
     private fun configureEdgeToEdgeCompat() {
         // Prefer the platform API (API 30+). Avoid WindowCompat.enableEdgeToEdge()/setDecorFitsSystemWindows()

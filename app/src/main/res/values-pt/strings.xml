@@ -2100,6 +2100,14 @@
     <string name="cmd_quote">Alias de /raw — envia uma linha IRC em bruto para o servidor</string>
     <string name="cmd_sysinfo">Envia os dados do seu telefone, ou uma parte, como /sysinfo memory; -show mostra só para você</string>
     <string name="sysinfo_unknown_part">/sysinfo não tem uma parte chamada %1$s. Partes: app, device, cpu, memory, storage, graphics, uptime, battery.</string>
+    <string name="cmd_np">Envia a música ou o podcast que está tocando; -show mostra só para você</string>
+    <string name="np_no_access">/np precisa do acesso a notificações do Android para ver o que está tocando. Permita em Configurações, Privacidade, Revisar permissões, Tocando agora.</string>
+    <string name="np_nothing">Nada está tocando.</string>
+    <string name="setting_np_format">Formato de Tocando agora (/np)</string>
+    <string name="setting_np_format_desc">O que o /np envia. As partes são {track} (artista - título), {title}, {artist}, {album} e {player}, o app que está tocando. Comece com /me para enviar como ação. Vazio usa /me is listening to {track}.</string>
+    <string name="perm_np_title">Tocando agora (opcional)</string>
+    <string name="perm_np_desc">Permite que o /np envie a música ou o podcast que está tocando. O Android chama isso de acesso a notificações; o Heydrun só o usa para ver o que está tocando quando você digita /np e não guarda nada das notificações de outros apps. Se o Android disser que a configuração é restrita, abra as informações do app Heydrun, escolha Mais opções e depois Permitir configurações restritas.</string>
+    <string name="perm_allow_np">Permitir Tocando agora</string>
     <string name="setting_sysinfo_format">Formato das informações do sistema (/sysinfo)</string>
     <string name="setting_sysinfo_format_desc">Quais partes o /sysinfo envia, e em que ordem, como {device}, {memory}. As partes são {app}, {device}, {cpu}, {memory}, {storage}, {graphics}, {uptime} e {battery}. Vazio envia todas menos a bateria.</string>
     <string name="cmd_query">Abre um buffer de mensagens privadas com um utilizador</string>

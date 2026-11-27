@@ -2100,6 +2100,14 @@
     <string name="cmd_quote">Те саме, що /raw — надсилає серверу необроблений рядок IRC</string>
     <string name="cmd_sysinfo">Надіслати дані телефона або їхню частину, наприклад /sysinfo memory; -show показує їх лише вам</string>
     <string name="sysinfo_unknown_part">У /sysinfo немає частини %1$s. Частини: app, device, cpu, memory, storage, graphics, uptime, battery.</string>
+    <string name="cmd_np">Надіслати, яка музика чи подкаст грає; -show показує лише вам</string>
+    <string name="np_no_access">Щоб бачити, що грає, /np потрібен доступ до сповіщень Android. Дозвольте його в Налаштування, Конфіденційність, Переглянути дозволи, Зараз грає.</string>
+    <string name="np_nothing">Нічого не грає.</string>
+    <string name="setting_np_format">Формат «Зараз грає» (/np)</string>
+    <string name="setting_np_format_desc">Що надсилає /np. Частини: {track} (виконавець - назва), {title}, {artist}, {album} і {player} — застосунок, що грає. Почніть з /me, щоб надіслати як дію. Порожньо — /me is listening to {track}.</string>
+    <string name="perm_np_title">Зараз грає (необов’язково)</string>
+    <string name="perm_np_desc">Дозволяє /np надсилати музику чи подкаст, що грає. Android називає це доступом до сповіщень; Heydrun використовує його лише щоб побачити, що грає, коли ви вводите /np, і нічого не зберігає зі сповіщень інших застосунків. Якщо Android каже, що налаштування обмежене, відкрийте інформацію про застосунок Heydrun, виберіть Інші параметри, потім Дозволити обмежені налаштування.</string>
+    <string name="perm_allow_np">Дозволити «Зараз грає»</string>
     <string name="setting_sysinfo_format">Формат відомостей про систему (/sysinfo)</string>
     <string name="setting_sysinfo_format_desc">Які частини надсилає /sysinfo і в якому порядку, наприклад {device}, {memory}. Частини: {app}, {device}, {cpu}, {memory}, {storage}, {graphics}, {uptime} і {battery}. Порожньо — усі, крім батареї.</string>
     <string name="cmd_query">Відкриває буфер приватних повідомлень з користувачем</string>

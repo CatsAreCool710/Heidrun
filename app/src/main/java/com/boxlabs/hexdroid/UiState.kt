@@ -470,6 +470,8 @@ data class UiSettings(
     val partMessage: String = "Leaving",
     /** Which parts /sysinfo sends and in what order, with {part} placeholders; blank for the usual line. */
     val sysinfoFormat: String = "",
+    /** What /np sends, with {track} and the other placeholders; blank for the default. */
+    val nowPlayingFormat: String = "",
 
     val colorizeNicks: Boolean = true,
     /**

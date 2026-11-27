@@ -715,6 +715,30 @@ private suspend fun IrcViewModel.runSingleInput(
                 return
             }
 
+            "np", "nowplaying" -> {
+                // What's playing, through the template; -show shows it here only. A template
+                // that isn't a command goes through /say, so a title can't become one.
+                val show = cmdLine.substringAfter(' ', "").trim().equals("-show", ignoreCase = true)
+                val info = { t: String -> append(currentKey, from = null, text = "*** $t", isLocal = true, doNotify = false) }
+                if (!NowPlayingReader.hasAccess(appContext)) {
+                    info(appContext.getString(R.string.np_no_access))
+                    return
+                }
+                val np = withContext(Dispatchers.Default) { NowPlayingReader.current(appContext) }
+                if (np == null) {
+                    info(appContext.getString(R.string.np_nothing))
+                    return
+                }
+                val line = NowPlayingReader.line(st.settings.nowPlayingFormat, np)
+                if (line.isBlank()) return
+                if (show) {
+                    info(line)
+                    return
+                }
+                runInput(if (line.startsWith("/")) line else "/say $line", aliasDepth + 1, currentKey, fromUser = false, pasteConfirmed = true)
+                return
+            }
+
             "flip" -> {
                 // secret table-flip easter egg
                 if (isPseudoBuffer(bufferName)) return

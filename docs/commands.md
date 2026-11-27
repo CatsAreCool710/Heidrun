@@ -16,6 +16,7 @@ To send a message that starts with `/`, use `/say`. You can also make your own c
 | `/notice <target> <text>` | Send a NOTICE to a user or channel |
 | `/react <emoji> [n]` | Add an emoji reaction to a recent message (n = how many back; default 1) |
 | `/unreact <emoji> [n]` | Remove your emoji reaction from a recent message |
+| `/np [-show]` | Send the music or podcast that's playing, by default as `/me is listening to Artist - Title`; `-show` shows it to you without sending it. **Now playing format**, in Settings, IRC, changes the wording, with `{track}`, `{title}`, `{artist}`, `{album}` and `{player}`. It needs Android's notification access, which you can allow under Settings, Privacy, Review permissions. Also `/nowplaying`. |
 | `/amsg <message>` | Send a message to all open channels |
 | `/ame <action>` | Send an action to all open channels |
 

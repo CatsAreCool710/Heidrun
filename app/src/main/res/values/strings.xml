@@ -2090,6 +2090,14 @@
     <string name="cmd_quote">Alias for /raw — send a raw IRC line to the server</string>
     <string name="cmd_sysinfo">Send your phone\'s details, or one part of them, such as /sysinfo memory; -show shows them only to you</string>
     <string name="sysinfo_unknown_part">/sysinfo has no part called %1$s. Parts: app, device, cpu, memory, storage, graphics, uptime, battery.</string>
+    <string name="cmd_np">Send what music or podcast is playing; -show shows it only to you</string>
+    <string name="np_no_access">/np needs Android\'s notification access to see what\'s playing. Allow it under Settings, Privacy, Review permissions, Now playing.</string>
+    <string name="np_nothing">Nothing is playing.</string>
+    <string name="setting_np_format">Now playing format (/np)</string>
+    <string name="setting_np_format_desc">What /np sends. The parts are {track} (artist - title), {title}, {artist}, {album} and {player}, the app playing it. Start with /me to send it as an action. Blank uses /me is listening to {track}.</string>
+    <string name="perm_np_title">Now playing (optional)</string>
+    <string name="perm_np_desc">Lets /np send the music or podcast that\'s playing. Android calls this notification access; Heydrun uses it only to see what\'s playing when you type /np, and keeps nothing from other apps\' notifications. If Android says the setting is restricted, open Heydrun\'s app info, choose More options, then Allow restricted settings.</string>
+    <string name="perm_allow_np">Allow now playing</string>
     <string name="setting_sysinfo_format">System info format (/sysinfo)</string>
     <string name="setting_sysinfo_format_desc">Which parts /sysinfo sends, and in what order, such as {device}, {memory}. The parts are {app}, {device}, {cpu}, {memory}, {storage}, {graphics}, {uptime} and {battery}. Blank sends all but the battery.</string>
     <string name="cmd_query">Open a PM buffer with a user</string>

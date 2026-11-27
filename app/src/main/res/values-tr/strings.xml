@@ -2100,6 +2100,14 @@
     <string name="cmd_quote">/raw için takma ad — sunucuya ham IRC satırı gönderir</string>
     <string name="cmd_sysinfo">Telefonunuzun bilgilerini veya bir bölümünü gönderin, örneğin /sysinfo memory; -show yalnızca size gösterir</string>
     <string name="sysinfo_unknown_part">/sysinfo içinde %1$s adlı bölüm yok. Bölümler: app, device, cpu, memory, storage, graphics, uptime, battery.</string>
+    <string name="cmd_np">Çalan müziği veya podcast\'i gönderin; -show yalnızca size gösterir</string>
+    <string name="np_no_access">/np\'nin neyin çaldığını görmesi için Android bildirim erişimi gerekir. Ayarlar, Gizlilik, İzinleri gözden geçir, Şimdi çalıyor bölümünden izin verin.</string>
+    <string name="np_nothing">Hiçbir şey çalmıyor.</string>
+    <string name="setting_np_format">Şimdi çalıyor biçimi (/np)</string>
+    <string name="setting_np_format_desc">/np\'nin gönderdiği. Bölümler: {track} (sanatçı - başlık), {title}, {artist}, {album} ve çalan uygulama {player}. Eylem olarak göndermek için /me ile başlayın. Boş: /me is listening to {track}.</string>
+    <string name="perm_np_title">Şimdi çalıyor (isteğe bağlı)</string>
+    <string name="perm_np_desc">/np\'nin çalan müziği veya podcast\'i göndermesini sağlar. Android buna bildirim erişimi der; Heydrun bunu yalnızca /np yazdığınızda neyin çaldığını görmek için kullanır ve diğer uygulamaların bildirimlerinden hiçbir şey saklamaz. Android ayarın kısıtlı olduğunu söylerse Heydrun\'un uygulama bilgisini açın, Diğer seçenekler\'i, ardından Kısıtlanmış ayarlara izin ver\'i seçin.</string>
+    <string name="perm_allow_np">Şimdi çalıyor\'a izin ver</string>
     <string name="setting_sysinfo_format">Sistem bilgisi biçimi (/sysinfo)</string>
     <string name="setting_sysinfo_format_desc">/sysinfo\'nun hangi bölümleri hangi sırayla gönderdiği, örneğin {device}, {memory}. Bölümler: {app}, {device}, {cpu}, {memory}, {storage}, {graphics}, {uptime} ve {battery}. Boş bırakılırsa pil dışındakilerin hepsi gönderilir.</string>
     <string name="cmd_query">Bir kullanıcıyla ÖM arabelleği açar</string>

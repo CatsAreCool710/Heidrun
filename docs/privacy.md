@@ -25,6 +25,7 @@ Heydrun connects only to the IRC servers you set up, or through the proxy you ch
 - Heydrun's name and version, or your own VERSION reply if you set one, to anyone who sends a CTCP VERSION request, and your real name, or your own USERINFO reply, to a USERINFO or FINGER request. Turn off Answer CTCP requests, in Settings under Privacy, to stop this.
 - That you're typing, if you turn on Send typing indicators. Off by default.
 - That you've read a private message, if you turn on Read receipts. Off by default.
+- Your phone's details, when you type `/sysinfo`, and what's playing, when you type `/np`. Nothing is sent on its own.
 
 What happens to your messages after that depends on the network. Many networks keep history, and other people may log channels.
 
@@ -47,6 +48,7 @@ Each of these happens only when you turn it on or ask for it.
 - **Notifications**: to tell you about mentions and private messages.
 - **Network access**: to connect to IRC servers.
 - **Local network**, on Android 17 and later: only to connect to a server or bouncer on your home network, and to send files and chats directly to people on the same network.
+- **Notification access**, optional: only so `/np` can see which music or podcast is playing when you type it. Android lists this as notification access because that's the only way it lets an app see what's playing; Heydrun keeps nothing from other apps' notifications.
 - **Display over other apps**: only if you use the floating chat window.
 - **Run in the background**: to stay connected when Heydrun isn't on screen, if you turn on Keep the connection alive. Android shows a notification while it runs.
 - **Run at startup**: only if you turn on Reconnect after device restart.

@@ -2100,6 +2100,14 @@
     <string name="cmd_quote">اختصار لـ ‎/raw — يرسل سطر IRC خاماً إلى الخادم</string>
     <string name="cmd_sysinfo">أرسل تفاصيل هاتفك أو جزءًا منها، مثل ‎/sysinfo memory؛ ‎-show يعرضها لك فقط</string>
     <string name="sysinfo_unknown_part">لا يوجد في /sysinfo جزء باسم %1$s. الأجزاء: app, device, cpu, memory, storage, graphics, uptime, battery.</string>
+    <string name="cmd_np">أرسل ما يُشغَّل من موسيقى أو بودكاست؛ ‎-show يعرضه لك فقط</string>
+    <string name="np_no_access">يحتاج ‎/np إلى إذن الوصول إلى الإشعارات في Android ليعرف ما يُشغَّل. اسمح به من الإعدادات، الخصوصية، مراجعة الأذونات، قيد التشغيل الآن.</string>
+    <string name="np_nothing">لا شيء قيد التشغيل.</string>
+    <string name="setting_np_format">تنسيق قيد التشغيل الآن (/np)</string>
+    <string name="setting_np_format_desc">ما يرسله ‎/np. الأجزاء: {track} (الفنان - العنوان) و{title} و{artist} و{album} و{player}، أي التطبيق المشغِّل. ابدأ بـ ‎/me لإرساله كفعل. الفارغ يستخدم ‎/me is listening to {track}.</string>
+    <string name="perm_np_title">قيد التشغيل الآن (اختياري)</string>
+    <string name="perm_np_desc">يتيح لـ ‎/np إرسال الموسيقى أو البودكاست قيد التشغيل. يسمي Android هذا الوصول إلى الإشعارات؛ يستخدمه Heydrun فقط لمعرفة ما يُشغَّل حين تكتب ‎/np، ولا يحتفظ بشيء من إشعارات التطبيقات الأخرى. إن قال Android إن الإعداد مقيّد، افتح معلومات تطبيق Heydrun، واختر المزيد من الخيارات، ثم السماح بالإعدادات المقيدة.</string>
+    <string name="perm_allow_np">السماح بقيد التشغيل الآن</string>
     <string name="setting_sysinfo_format">تنسيق معلومات النظام (/sysinfo)</string>
     <string name="setting_sysinfo_format_desc">الأجزاء التي يرسلها /sysinfo وترتيبها، مثل {device}, {memory}. الأجزاء: {app} و{device} و{cpu} و{memory} و{storage} و{graphics} و{uptime} و{battery}. اتركه فارغًا لإرسالها كلها عدا البطارية.</string>
     <string name="cmd_query">يفتح مخزناً مؤقتاً للرسائل الخاصة مع مستخدم</string>

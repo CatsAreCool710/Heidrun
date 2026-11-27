@@ -181,6 +181,7 @@ internal val IRC_COMMANDS = listOf(
     IrcCommand("flip", "/flip", R.string.cmd_flip),
     IrcCommand("raw", "/raw <command>", R.string.cmd_raw),
     IrcCommand("quote", "/quote <command>", R.string.cmd_quote),
+    IrcCommand("np", "/np [-show]", R.string.cmd_np),
     IrcCommand("sysinfo", "/sysinfo [app | device | cpu | memory | storage | graphics | uptime | battery] [-show]", R.string.cmd_sysinfo),
 
     // Query / services shorthands

@@ -2100,6 +2100,14 @@
     <string name="cmd_quote">Alias di /raw — invia una riga IRC grezza al server</string>
     <string name="cmd_sysinfo">Invia i dati del telefono, o una parte, come /sysinfo memory; -show li mostra solo a te</string>
     <string name="sysinfo_unknown_part">/sysinfo non ha una parte chiamata %1$s. Parti: app, device, cpu, memory, storage, graphics, uptime, battery.</string>
+    <string name="cmd_np">Invia la musica o il podcast in riproduzione; -show lo mostra solo a te</string>
+    <string name="np_no_access">/np ha bisogno dell\'accesso alle notifiche di Android per vedere cosa è in riproduzione. Consentilo in Impostazioni, Privacy, Rivedi autorizzazioni, In riproduzione.</string>
+    <string name="np_nothing">Non è in riproduzione nulla.</string>
+    <string name="setting_np_format">Formato In riproduzione (/np)</string>
+    <string name="setting_np_format_desc">Cosa invia /np. Le parti sono {track} (artista - titolo), {title}, {artist}, {album} e {player}, l\'app che lo riproduce. Inizia con /me per inviarlo come azione. Vuoto usa /me is listening to {track}.</string>
+    <string name="perm_np_title">In riproduzione (facoltativo)</string>
+    <string name="perm_np_desc">Permette a /np di inviare la musica o il podcast in riproduzione. Android lo chiama accesso alle notifiche; Heydrun lo usa solo per vedere cosa è in riproduzione quando scrivi /np e non conserva nulla delle notifiche di altre app. Se Android dice che l\'impostazione è limitata, apri le informazioni dell\'app Heydrun, scegli Altre opzioni, poi Consenti impostazioni limitate.</string>
+    <string name="perm_allow_np">Consenti In riproduzione</string>
     <string name="setting_sysinfo_format">Formato info di sistema (/sysinfo)</string>
     <string name="setting_sysinfo_format_desc">Quali parti invia /sysinfo e in che ordine, come {device}, {memory}. Le parti sono {app}, {device}, {cpu}, {memory}, {storage}, {graphics}, {uptime} e {battery}. Vuoto le invia tutte tranne la batteria.</string>
     <string name="cmd_query">Apre un buffer di messaggi privati con un utente</string>

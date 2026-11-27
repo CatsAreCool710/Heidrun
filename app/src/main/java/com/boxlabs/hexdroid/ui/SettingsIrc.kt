@@ -49,6 +49,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.boxlabs.hexdroid.NowPlayingReader
 import com.boxlabs.hexdroid.R
 import androidx.compose.ui.semantics.Role
 import com.boxlabs.hexdroid.UiSettings
@@ -152,6 +153,17 @@ item(key = "sysinfo_format") {
         onValueChange = { v -> onUpdate { copy(sysinfoFormat = v) } },
         label = { Text(stringResource(R.string.setting_sysinfo_format)) },
         supportingText = { Text(stringResource(R.string.setting_sysinfo_format_desc)) },
+        modifier = Modifier.fillMaxWidth(),
+        singleLine = true
+    )
+}
+item(key = "np_format") {
+    OutlinedTextField(
+        value = s.nowPlayingFormat,
+        onValueChange = { v -> onUpdate { copy(nowPlayingFormat = v) } },
+        label = { Text(stringResource(R.string.setting_np_format)) },
+        placeholder = { Text(NowPlayingReader.DEFAULT_FORMAT) },
+        supportingText = { Text(stringResource(R.string.setting_np_format_desc)) },
         modifier = Modifier.fillMaxWidth(),
         singleLine = true
     )

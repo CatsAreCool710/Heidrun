@@ -2100,6 +2100,14 @@
     <string name="cmd_quote">/raw의 다른 이름 — 서버에 원시 IRC 줄을 보냅니다</string>
     <string name="cmd_sysinfo">휴대전화 정보 또는 일부를 보냅니다(예: /sysinfo memory). -show는 나에게만 표시</string>
     <string name="sysinfo_unknown_part">/sysinfo에는 %1$s 항목이 없습니다. 항목: app, device, cpu, memory, storage, graphics, uptime, battery.</string>
+    <string name="cmd_np">재생 중인 음악이나 팟캐스트를 보냅니다. -show는 나에게만 표시</string>
+    <string name="np_no_access">/np가 재생 중인 항목을 보려면 Android 알림 접근 권한이 필요합니다. 설정, 개인정보, 권한 검토, 지금 재생 중에서 허용하세요.</string>
+    <string name="np_nothing">재생 중인 항목이 없습니다.</string>
+    <string name="setting_np_format">지금 재생 중 형식 (/np)</string>
+    <string name="setting_np_format_desc">/np가 보낼 내용입니다. 항목은 {track}(아티스트 - 제목), {title}, {artist}, {album}, {player}(재생 중인 앱)입니다. /me로 시작하면 동작으로 보냅니다. 비워 두면 /me is listening to {track}.</string>
+    <string name="perm_np_title">지금 재생 중(선택)</string>
+    <string name="perm_np_desc">/np가 재생 중인 음악이나 팟캐스트를 보낼 수 있게 합니다. Android에서는 알림 접근이라고 합니다. Heydrun은 /np를 입력할 때 재생 중인 항목을 보는 데만 쓰며 다른 앱의 알림은 아무것도 보관하지 않습니다. 설정이 제한되었다고 나오면 Heydrun 앱 정보를 열고 더보기, 제한된 설정 허용을 차례로 선택하세요.</string>
+    <string name="perm_allow_np">지금 재생 중 허용</string>
     <string name="setting_sysinfo_format">시스템 정보 형식 (/sysinfo)</string>
     <string name="setting_sysinfo_format_desc">/sysinfo가 보낼 항목과 순서입니다. 예: {device}, {memory}. 항목은 {app}, {device}, {cpu}, {memory}, {storage}, {graphics}, {uptime}, {battery}입니다. 비워 두면 배터리를 뺀 모두를 보냅니다.</string>
     <string name="cmd_query">사용자와의 개인 메시지 버퍼를 엽니다</string>

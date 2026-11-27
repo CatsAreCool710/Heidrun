@@ -98,6 +98,20 @@
                     android:value="Keeps an IRC connection active for real-time messages when the user enables Keep connection alive; shows an ongoing notification" />
                 </service>
 
+                <!--
+                Only so /np can see which media is playing, which Android allows to an app with a
+                notification listener the user has turned on. It keeps nothing it's given.
+                -->
+                <service
+                    android:name=".NowPlayingListener"
+                    android:exported="true"
+                    android:label="@string/perm_np_title"
+                    android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+                    <intent-filter>
+                        <action android:name="android.service.notification.NotificationListenerService" />
+                    </intent-filter>
+                </service>
+
                 <receiver
                     android:name=".NotificationReplyReceiver"
                     android:exported="false" />

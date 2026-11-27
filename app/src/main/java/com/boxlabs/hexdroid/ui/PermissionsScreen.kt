@@ -71,6 +71,8 @@ private fun localNetworkAllowed(ctx: Context): Boolean =
     Build.VERSION.SDK_INT < 37 ||
         ContextCompat.checkSelfPermission(ctx, LOCAL_NETWORK) == PackageManager.PERMISSION_GRANTED
 
+private fun nowPlayingAllowed(ctx: Context): Boolean = com.boxlabs.hexdroid.NowPlayingReader.hasAccess(ctx)
+
 private fun batteryUnrestricted(ctx: Context): Boolean =
     ctx.getSystemService(PowerManager::class.java)?.isIgnoringBatteryOptimizations(ctx.packageName) == true
 
@@ -87,6 +89,7 @@ fun PermissionsScreen(onContinue: () -> Unit) {
     var batteryAllowed by remember { mutableStateOf(batteryUnrestricted(ctx)) }
     var lanAllowed by remember { mutableStateOf(localNetworkAllowed(ctx)) }
     var lanDenied by remember { mutableStateOf(false) }
+    var npAllowed by remember { mutableStateOf(nowPlayingAllowed(ctx)) }
 
     // The user may change either one in Android's settings and come back.
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -96,6 +99,7 @@ fun PermissionsScreen(onContinue: () -> Unit) {
                 notifAllowed = notificationsAllowed(ctx)
                 batteryAllowed = batteryUnrestricted(ctx)
                 lanAllowed = localNetworkAllowed(ctx)
+                npAllowed = nowPlayingAllowed(ctx)
             }
         }
         lifecycleOwner.lifecycle.addObserver(obs)
@@ -197,6 +201,25 @@ fun PermissionsScreen(onContinue: () -> Unit) {
                         )
                     }
                 }
+            }
+            // Optional: only /np needs it. Android's page for this one listener, or its list.
+            Spacer(Modifier.height(16.dp))
+            PermissionCard(
+                title = stringResource(R.string.perm_np_title),
+                description = stringResource(R.string.perm_np_desc),
+                allowed = npAllowed,
+                buttonLabel = stringResource(R.string.perm_allow),
+                buttonDescription = stringResource(R.string.perm_allow_np),
+            ) {
+                val component = android.content.ComponentName(ctx, com.boxlabs.hexdroid.NowPlayingListener::class.java)
+                val detail = if (Build.VERSION.SDK_INT >= 30) {
+                    Intent(Settings.ACTION_NOTIFICATION_LISTENER_DETAIL_SETTINGS)
+                        .putExtra(Settings.EXTRA_NOTIFICATION_LISTENER_COMPONENT_NAME, component.flattenToString())
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                } else null
+                val list = Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                if (detail == null || detail.resolveActivity(ctx.packageManager) == null) ctx.startActivityOrToast(list)
+                else ctx.startActivityOrToast(detail)
             }
             // Some makers add their own battery limits on top of Android's, so say so before
             // offering the tips, as Tasker does.

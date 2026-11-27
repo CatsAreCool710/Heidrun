@@ -131,8 +131,10 @@ fun IrcViewModel.resolvePasteGuard(choice: PasteChoice) {
             // No title: the conversation's name is not shared with the paste site.
             uploadPaste(netId, req.text, title = "") { url, error ->
                 _state.update { it.copy(pasteGuard = null) }
-                if (url != null) {
-                    send(url, asTyped = false)
+                // The service's answer is sent as text, and only when it is one link.
+                val link = url?.let { pastedLink(it) }
+                if (link != null) {
+                    send(link, asTyped = true)
                 } else {
                     append(req.bufferKey, from = null, isLocal = true, doNotify = false,
                         text = "*** " + (error ?: appContext.getString(R.string.paste_upload_failed, "?")))

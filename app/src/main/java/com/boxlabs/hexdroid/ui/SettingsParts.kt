@@ -30,6 +30,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.filled.ViewAgenda
@@ -843,7 +844,9 @@ internal fun ThemeColorPicker(
     val wallpaper = Brush.linearGradient(listOf(MaterialTheme.colorScheme.primary, MaterialTheme.colorScheme.tertiary))
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(stringResource(R.string.setting_theme_colour), style = MaterialTheme.typography.titleSmall)
+        // One set of choices, read as radio buttons in a group, as Compose's radio groups are.
         FlowRow(
+            modifier = Modifier.selectableGroup(),
             horizontalArrangement = Arrangement.spacedBy(10.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
@@ -868,11 +871,10 @@ internal fun ThemeColorPicker(
                             color = if (selected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.outlineVariant,
                             shape = CircleShape,
                         )
-                        .clickable(role = Role.RadioButton) { if (c == ThemeColor.CUSTOM) onCustom() else onPick(c) }
-                        .semantics {
-                            contentDescription = label
-                            this.selected = selected
-                        },
+                        .selectable(selected = selected, role = Role.RadioButton) {
+                            if (c == ThemeColor.CUSTOM) onCustom() else onPick(c)
+                        }
+                        .semantics { contentDescription = label },
                     contentAlignment = Alignment.Center,
                 ) {
                     if (selected) {

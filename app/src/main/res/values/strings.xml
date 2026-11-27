@@ -2088,7 +2088,10 @@
     <string name="cmd_slap">Slap a user with a fish</string>
     <string name="cmd_raw">Send a raw IRC line to the server</string>
     <string name="cmd_quote">Alias for /raw — send a raw IRC line to the server</string>
-    <string name="cmd_sysinfo">Post device system info to chat</string>
+    <string name="cmd_sysinfo">Send your phone\'s details, or one part of them, such as /sysinfo memory; -show shows them only to you</string>
+    <string name="sysinfo_unknown_part">/sysinfo has no part called %1$s. Parts: app, device, cpu, memory, storage, graphics, uptime, battery.</string>
+    <string name="setting_sysinfo_format">System info format (/sysinfo)</string>
+    <string name="setting_sysinfo_format_desc">Which parts /sysinfo sends, and in what order, such as {device}, {memory}. The parts are {app}, {device}, {cpu}, {memory}, {storage}, {graphics}, {uptime} and {battery}. Blank sends all but the battery.</string>
     <string name="cmd_query">Open a PM buffer with a user</string>
     <string name="cmd_ns">Alias for /msg NickServ</string>
     <string name="cmd_cs">Alias for /msg ChanServ</string>

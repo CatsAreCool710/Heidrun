@@ -23,6 +23,7 @@ import android.content.Context
 import android.opengl.EGL14
 import android.opengl.EGLConfig
 import android.opengl.GLES20
+import android.os.BatteryManager
 import android.os.Build
 import android.os.StatFs
 import android.os.SystemClock
@@ -138,7 +139,25 @@ internal fun IrcViewModel.readGpuRendererBestEffort(): String {
     }
 }
 
-internal fun IrcViewModel.buildSysInfoLine(): String {
+/** The parts /sysinfo can send, by name; battery isn't in the usual line. */
+internal val SYSINFO_PARTS = listOf("app", "device", "cpu", "memory", "storage", "graphics", "uptime", "battery")
+
+/**
+ * The line /sysinfo sends: [format] with {part} placeholders filled in, or the usual line when
+ * it's blank. The device is named by maker and model, never by the name the user gave the phone.
+ */
+internal fun IrcViewModel.buildSysInfoLine(format: String = ""): String {
+    val p = sysInfoParts()
+    if (format.isBlank()) {
+        return "${p["app"]} | ${p["device"]}, ${p["cpu"]}, ${p["memory"]}, ${p["storage"]}, ${p["graphics"]}, ${p["uptime"]}"
+    }
+    var s = format
+    for (name in SYSINFO_PARTS) s = s.replace("{$name}", p[name].orEmpty())
+    return s.trim()
+}
+
+/** Each /sysinfo part, worded as it's sent. */
+internal fun IrcViewModel.sysInfoParts(): Map<String, String> {
     val device = "${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}".trim()
     val api = android.os.Build.VERSION.SDK_INT
     val release = android.os.Build.VERSION.RELEASE ?: "?"
@@ -166,11 +185,24 @@ internal fun IrcViewModel.buildSysInfoLine(): String {
 
     val gpu = cachedGpu ?: readGpuRendererBestEffort().also { cachedGpu = it }
 
-    return "Heydrun v${BuildConfig.VERSION_NAME} | " +
-        "Device: $device running Android $release $codename (API $api), CPU: ${cpuCores}-core $cpuModel, " +
-        "Memory: ${fmtBytes(totalMem)} total, ${fmtBytes(usedMem)} (${fmtPct(usedMemPct)}) used, ${fmtBytes(availMem)} (${fmtPct(1.0 - usedMemPct)}) free, " +
-        "Storage: ${fmtBytes(totalStorage)} total, ${fmtBytes(usedStorage)} (${fmtPct(usedStoPct)}) used, ${fmtBytes(freeStorage)} (${fmtPct(1.0 - usedStoPct)}) free, " +
-        "Graphics: $gpu, Uptime: $uptime"
+    val bm = appContext.getSystemService(Context.BATTERY_SERVICE) as? BatteryManager
+    val level = bm?.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY) ?: -1
+    val battery = when {
+        level !in 0..100 -> "Battery: unknown"
+        bm?.isCharging == true -> "Battery: $level%, charging"
+        else -> "Battery: $level%"
+    }
+
+    return mapOf(
+        "app" to "Heydrun v${BuildConfig.VERSION_NAME}",
+        "device" to "Device: $device running Android $release $codename (API $api)",
+        "cpu" to "CPU: ${cpuCores}-core $cpuModel",
+        "memory" to "Memory: ${fmtBytes(totalMem)} total, ${fmtBytes(usedMem)} (${fmtPct(usedMemPct)}) used, ${fmtBytes(availMem)} (${fmtPct(1.0 - usedMemPct)}) free",
+        "storage" to "Storage: ${fmtBytes(totalStorage)} total, ${fmtBytes(usedStorage)} (${fmtPct(usedStoPct)}) used, ${fmtBytes(freeStorage)} (${fmtPct(1.0 - usedStoPct)}) free",
+        "graphics" to "Graphics: $gpu",
+        "uptime" to "Uptime: $uptime",
+        "battery" to battery,
+    )
 }
 
 internal fun IrcViewModel.noteDebugError(netId: String, text: String) {

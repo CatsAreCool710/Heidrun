@@ -2098,7 +2098,10 @@
     <string name="cmd_slap">Gifle un utilisateur avec un poisson</string>
     <string name="cmd_raw">Envoie une ligne IRC brute au serveur</string>
     <string name="cmd_quote">Alias de /raw — envoie une ligne IRC brute au serveur</string>
-    <string name="cmd_sysinfo">Publie les informations système de l\'appareil dans la discussion</string>
+    <string name="cmd_sysinfo">Envoyer les détails de votre téléphone, ou une partie, comme /sysinfo memory ; -show les montre à vous seul</string>
+    <string name="sysinfo_unknown_part">/sysinfo n\'a pas de partie nommée %1$s. Parties : app, device, cpu, memory, storage, graphics, uptime, battery.</string>
+    <string name="setting_sysinfo_format">Format des infos système (/sysinfo)</string>
+    <string name="setting_sysinfo_format_desc">Les parties que /sysinfo envoie, et dans quel ordre, comme {device}, {memory}. Les parties sont {app}, {device}, {cpu}, {memory}, {storage}, {graphics}, {uptime} et {battery}. Vide les envoie toutes sauf la batterie.</string>
     <string name="cmd_query">Ouvre un tampon de message privé avec un utilisateur</string>
     <string name="cmd_ns">Alias de /msg NickServ</string>
     <string name="cmd_cs">Alias de /msg ChanServ</string>

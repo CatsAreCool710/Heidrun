@@ -468,6 +468,8 @@ data class UiSettings(
 
     val quitMessage: String = "Heydrun, an accessible IRC client for Android - https://dev.terrible.fail/heydrun",
     val partMessage: String = "Leaving",
+    /** Which parts /sysinfo sends and in what order, with {part} placeholders; blank for the usual line. */
+    val sysinfoFormat: String = "",
 
     val colorizeNicks: Boolean = true,
     /**

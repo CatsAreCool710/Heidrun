@@ -2098,7 +2098,10 @@
     <string name="cmd_slap">Felhasználó megcsapása egy hallal</string>
     <string name="cmd_raw">Nyers IRC sor küldése a kiszolgálónak</string>
     <string name="cmd_quote">A /raw másik neve — nyers IRC sor küldése a kiszolgálónak</string>
-    <string name="cmd_sysinfo">Az eszköz rendszeradatainak közzététele a csevegésben</string>
+    <string name="cmd_sysinfo">Elküldi a telefonod adatait vagy egy részüket, például /sysinfo memory; a -show csak neked mutatja</string>
+    <string name="sysinfo_unknown_part">A /sysinfo-nak nincs %1$s nevű része. Részek: app, device, cpu, memory, storage, graphics, uptime, battery.</string>
+    <string name="setting_sysinfo_format">Rendszerinfó formátuma (/sysinfo)</string>
+    <string name="setting_sysinfo_format_desc">Mely részeket küldje a /sysinfo, és milyen sorrendben, például {device}, {memory}. A részek: {app}, {device}, {cpu}, {memory}, {storage}, {graphics}, {uptime} és {battery}. Üresen az akkumulátor kivételével mindet küldi.</string>
     <string name="cmd_query">Privát üzenetpuffer megnyitása egy felhasználóval</string>
     <string name="cmd_ns">A /msg NickServ másik neve</string>
     <string name="cmd_cs">A /msg ChanServ másik neve</string>

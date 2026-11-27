@@ -577,7 +577,23 @@ private suspend fun IrcViewModel.runSingleInput(
                 return
             }
             "sysinfo" -> {
-                val line = withContext(Dispatchers.Default) { buildSysInfoLine() }
+                // /sysinfo [part] [-show]: one part, or the line the format setting makes;
+                // -show shows it here without sending it.
+                val words = cmdLine.substringAfter(' ', "").trim().split(Regex("\\s+")).filter { it.isNotBlank() }
+                val show = words.any { it.equals("-show", ignoreCase = true) }
+                val part = words.firstOrNull { !it.startsWith("-") }?.lowercase()
+                if (part != null && part !in SYSINFO_PARTS) {
+                    append(currentKey, from = null, text = "*** " + appContext.getString(R.string.sysinfo_unknown_part, part), isLocal = true, doNotify = false)
+                    return
+                }
+                val line = withContext(Dispatchers.Default) {
+                    if (part != null) sysInfoParts()[part].orEmpty() else buildSysInfoLine(st.settings.sysinfoFormat)
+                }
+                if (line.isBlank()) return
+                if (show) {
+                    append(currentKey, from = null, text = "*** $line", isLocal = true, doNotify = false)
+                    return
+                }
                 val fromNick = st.connections[netId]?.myNick ?: st.myNick
                 // If we're in a channel/query and connected, send it as a normal message.
                 if (isDccChatBufferName(bufferName)) {

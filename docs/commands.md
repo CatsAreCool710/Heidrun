@@ -154,7 +154,7 @@ For `/ban`, `/kb` and `/mute`, the letter chooses what the ban matches: `h` the 
 | `/slap <nick>` | Slap a user with a fish |
 | `/raw <command>` | Send a raw IRC line to the server |
 | `/quote <command>` | Alias for /raw — send a raw IRC line to the server |
-| `/sysinfo` | Post device system info to chat |
+| `/sysinfo [part] [-show]` | Post your phone's details to the conversation: the app version, device and Android version, CPU, memory, storage, graphics and uptime. A part (`app`, `device`, `cpu`, `memory`, `storage`, `graphics`, `uptime` or `battery`) sends just that one; `-show` shows it to you without sending it. **System info format**, in Settings, IRC, picks the parts and their order, such as `{device}, {battery}`. The device is named by maker and model, never by the name you gave the phone. |
 | `/flip` | Flip a table |
 | `/set [name] [value]` | List settings, or one setting, or change it, as in irssi: `/set group_presence on`. `/set -default <name>` resets one |
 | `/toggle <name> [on\|off]` | Turn an on/off setting the other way |

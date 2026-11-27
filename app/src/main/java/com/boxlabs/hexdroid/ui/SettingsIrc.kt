@@ -146,6 +146,16 @@ item(key = "set_49") {
         singleLine = true
     )
 }
+item(key = "sysinfo_format") {
+    OutlinedTextField(
+        value = s.sysinfoFormat,
+        onValueChange = { v -> onUpdate { copy(sysinfoFormat = v) } },
+        label = { Text(stringResource(R.string.setting_sysinfo_format)) },
+        supportingText = { Text(stringResource(R.string.setting_sysinfo_format_desc)) },
+        modifier = Modifier.fillMaxWidth(),
+        singleLine = true
+    )
+}
 item(key = "set_50") {
     Column(Modifier.fillMaxWidth()) {
         SettingToggle(stringResource(R.string.setting_auto_away), s.autoAwayEnabled, description = stringResource(R.string.setting_auto_away_desc)) {

@@ -2098,7 +2098,10 @@
     <string name="cmd_slap">用鱼拍打用户</string>
     <string name="cmd_raw">向服务器发送原始 IRC 行</string>
     <string name="cmd_quote">/raw 的别名 — 向服务器发送原始 IRC 行</string>
-    <string name="cmd_sysinfo">将设备的系统信息发到聊天中</string>
+    <string name="cmd_sysinfo">发送手机信息或其中一部分，例如 /sysinfo memory；-show 只显示给你</string>
+    <string name="sysinfo_unknown_part">/sysinfo 没有名为 %1$s 的部分。部分：app, device, cpu, memory, storage, graphics, uptime, battery。</string>
+    <string name="setting_sysinfo_format">系统信息格式 (/sysinfo)</string>
+    <string name="setting_sysinfo_format_desc">/sysinfo 发送哪些部分以及顺序，例如 {device}, {memory}。部分有 {app}、{device}、{cpu}、{memory}、{storage}、{graphics}、{uptime} 和 {battery}。留空则发送除电量外的全部。</string>
     <string name="cmd_query">打开与某位用户的私聊缓冲区</string>
     <string name="cmd_ns">/msg NickServ 的别名</string>
     <string name="cmd_cs">/msg ChanServ 的别名</string>

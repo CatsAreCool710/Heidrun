@@ -65,6 +65,7 @@ Heydrun's first release under its own name: HexDroid, taken rather too far for s
 - The notify list works on servers without MONITOR, using WATCH or, failing that, asking once a minute with ISON.
 - On servers with SILENCE, people you ignore in private are blocked on the server too, so their messages never reach the phone.
 - Your own CTCP VERSION and USERINFO replies, as irssi's `ctcp_version_reply` and `ctcp_userinfo_reply`, in Settings, Privacy.
+- `/sysinfo` can send one part, such as `/sysinfo memory`, show the details only to you with `-show`, and include the battery; System info format, in Settings, IRC, picks the parts and their order.
 - User mode +g (CALLERID) is explained in words: who was blocked and how to let them through with `/accept`, and why a message to someone with +g wasn't delivered.
 - The side-by-side layout goes by width, so cover screens get the phone layout and tablets get the panes upright too. The chat keeps clear of camera cutouts, and folding, switching dark mode or connecting a keyboard no longer restarts the screen.
 

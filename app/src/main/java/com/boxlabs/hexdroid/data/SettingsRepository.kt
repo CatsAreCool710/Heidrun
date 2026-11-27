@@ -466,6 +466,7 @@ class SettingsRepository(private val ctx: Context) {
                 quitMessage = o.optString("quitMessage", UiSettings().quitMessage)
                     .let { if (it in LEGACY_DEFAULT_QUIT_MESSAGES) UiSettings().quitMessage else it },
                 partMessage = o.optString("partMessage", UiSettings().partMessage),
+                sysinfoFormat = o.optString("sysinfoFormat", ""),
                 colorizeNicks = o.optBoolean("colorizeNicks", true),
                 showNickIcons = o.optBoolean("showNickIcons", true),
                 ctcpRepliesEnabled = o.optBoolean("ctcpRepliesEnabled", true),
@@ -640,6 +641,7 @@ class SettingsRepository(private val ctx: Context) {
         // ctcpVersionReply intentionally not saved - always derived from BuildConfig at runtime.
         o.put("quitMessage", s.quitMessage)
         o.put("partMessage", s.partMessage)
+        o.put("sysinfoFormat", s.sysinfoFormat)
         o.put("colorizeNicks", s.colorizeNicks)
         o.put("showNickIcons", s.showNickIcons)
         o.put("ctcpRepliesEnabled", s.ctcpRepliesEnabled)

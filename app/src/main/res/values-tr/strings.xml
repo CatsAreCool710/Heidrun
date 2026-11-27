@@ -2098,7 +2098,10 @@
     <string name="cmd_slap">Bir kullanıcıya balıkla tokat atar</string>
     <string name="cmd_raw">Sunucuya ham IRC satırı gönderir</string>
     <string name="cmd_quote">/raw için takma ad — sunucuya ham IRC satırı gönderir</string>
-    <string name="cmd_sysinfo">Cihazın sistem bilgilerini sohbete gönderir</string>
+    <string name="cmd_sysinfo">Telefonunuzun bilgilerini veya bir bölümünü gönderin, örneğin /sysinfo memory; -show yalnızca size gösterir</string>
+    <string name="sysinfo_unknown_part">/sysinfo içinde %1$s adlı bölüm yok. Bölümler: app, device, cpu, memory, storage, graphics, uptime, battery.</string>
+    <string name="setting_sysinfo_format">Sistem bilgisi biçimi (/sysinfo)</string>
+    <string name="setting_sysinfo_format_desc">/sysinfo\'nun hangi bölümleri hangi sırayla gönderdiği, örneğin {device}, {memory}. Bölümler: {app}, {device}, {cpu}, {memory}, {storage}, {graphics}, {uptime} ve {battery}. Boş bırakılırsa pil dışındakilerin hepsi gönderilir.</string>
     <string name="cmd_query">Bir kullanıcıyla ÖM arabelleği açar</string>
     <string name="cmd_ns">/msg NickServ için takma ad</string>
     <string name="cmd_cs">/msg ChanServ için takma ad</string>

@@ -450,6 +450,7 @@ internal fun IrcViewModel.resolveOwnSends(netId: String, ids: List<Long>, failed
 
 /** Marks the newest delivered-looking copy of [sent] in its buffer as undelivered. */
 internal fun IrcViewModel.markOwnLineFailed(netId: String, sent: PendingOwnEcho) {
+    var marked = false
     _state.update { st ->
         val buf = st.buffers[sent.bufferKey] ?: return@update st
         // The nick it was shown under, which a nick change since doesn't alter.
@@ -459,8 +460,13 @@ internal fun IrcViewModel.markOwnLineFailed(netId: String, sent: PendingOwnEcho)
                 it.from?.equals(shownAs, ignoreCase = true) == true
         }
         if (idx < 0) return@update st
+        marked = true
         val updated = buf.messages[idx].copy(failed = true)
         st.copy(buffers = st.buffers + (sent.bufferKey to buf.copy(log = buf.log.replaceAt(idx, updated))))
+    }
+    // Say so in the conversation on screen: the mark alone goes unnoticed by a screen reader.
+    if (marked && _state.value.selectedBuffer == sent.bufferKey) {
+        speakNow(appContext.getString(R.string.chat_not_delivered) + ": " + sent.text)
     }
 }
 

@@ -1129,22 +1129,6 @@ class IrcClient(val config: IrcConfig) {
      */
     internal var zncListUntilMs = 0L
 
-    /** Asks ZNC to play [buffer] from [from], then to clear it if the network says so. */
-    internal suspend fun zncPlay(buffer: String, from: Double) {
-        sendBackground("PRIVMSG *playback :PLAY $buffer ${zncTime(from)}")
-        // ZNC sends the whole playback before it reads the next command, so this clears
-        // only what was just played.
-        if (config.zncClearAfterPlayback) sendBackground("PRIVMSG *playback :CLEAR $buffer")
-    }
-
-    /** Where playback of [buffer] starts, in epoch seconds, under [IrcConfig.zncPlayback]. */
-    internal fun zncPlayFrom(buffer: String): Double {
-        if (config.zncPlayback == ZncPlayback.ALL) return 0.0
-        zncLastSeen[casefold(buffer)]?.let { return it }
-        val key = casefold(buffer)
-        return config.zncLastSeen.entries.firstOrNull { casefold(it.key) == key }?.value ?: 0.0
-    }
-
     /** Open IRCv3 znc.in/playback batch IDs — messages tagged with these are historical. */
     private val openPlaybackBatches = mutableSetOf<String>()
 

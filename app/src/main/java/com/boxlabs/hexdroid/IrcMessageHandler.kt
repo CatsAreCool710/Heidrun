@@ -885,27 +885,7 @@ internal suspend fun IrcClient.handleMessageCommand(
             }
 
             // IRCv3 SETNAME: realname changed (requires setname CAP)
-            "PERSISTENCE" -> {
-                // PERSISTENCE STATUS <what you asked> <what's in effect>: whether the server keeps
-                // you connected while no client is (Ergo's always-on).
-                if (msg.params.getOrNull(0).equals("STATUS", ignoreCase = true)) {
-                    fun word(v: String?) = when (v?.uppercase(Locale.ROOT)) {
-                        "ON" -> tr(R.string.core_persistence_on)
-                        "OFF" -> tr(R.string.core_persistence_off)
-                        else -> tr(R.string.core_persistence_default)
-                    }
-                    send(IrcEvent.ServerText("*** " + tr(R.string.core_persistence_status,
-                        word(msg.params.getOrNull(1)), word(msg.params.getOrNull(2)))))
-                    // Asked after registering for push: the server pushes only while it keeps us
-                    // connected, so say how to turn that on.
-                    if (persistenceHintPending) {
-                        persistenceHintPending = false
-                        if (msg.params.getOrNull(2).equals("OFF", ignoreCase = true)) {
-                            send(IrcEvent.ServerText("*** " + tr(R.string.core_persistence_push_hint)))
-                        }
-                    }
-                }
-            }
+            "PERSISTENCE" -> onPersistence(this@handleMessageCommand, msg)
             "SETNAME" -> {
                 val nick = msg.prefixNick() ?: return
                 val newRealname = msg.trailing ?: msg.params.getOrNull(0) ?: return
@@ -1242,62 +1222,4 @@ internal suspend fun IrcClient.handleMessageCommand(
 
         }
     }
-}
-
-/**
- * A playback time as ZNC's playback module reads it: epoch seconds with milliseconds. A
- * millisecond is added, since ZNC keeps microseconds and plays lines after `from`, so the
- * line the time came from isn't played again.
- */
-internal fun zncTime(secs: Double): String =
-    if (secs <= 0.0) "0" else String.format(java.util.Locale.ROOT, "%.3f", secs + 0.001)
-
-private val BUFFEXTRAS_JOIN = Regex("""^(\S+) joined$""")
-private val BUFFEXTRAS_PART = Regex("""^(\S+) parted: (.*)$""")
-private val BUFFEXTRAS_QUIT = Regex("""^(\S+) quit: (.*)$""")
-private val BUFFEXTRAS_KICK = Regex("""^(\S+) kicked (\S+) with reason: (.*)$""")
-private val BUFFEXTRAS_NICK = Regex("""^(\S+) is now known as (\S+)$""")
-private val BUFFEXTRAS_TOPIC = Regex("""^(\S+) changed the topic to: (.*)$""")
-private val BUFFEXTRAS_MODE = Regex("""^(\S+) set mode: (.*)$""")
-
-/**
- * The event a line from ZNC's buffextras module stands for, in [channel], or null when it isn't
- * one of buffextras' English wordings. They're only ever played back, so all are history.
- * [modeLine] words a mode change from its setter and modes.
- */
-internal fun zncBuffextrasEvent(
-    channel: String,
-    text: String,
-    timeMs: Long?,
-    modeLine: (String, String) -> String,
-): IrcEvent? {
-    fun nick(mask: String) = mask.substringBefore('!')
-    fun host(mask: String) = mask.substringAfter('!', "").takeIf { it.isNotEmpty() }
-    fun reason(r: String) = r.takeIf { it.isNotEmpty() }
-    BUFFEXTRAS_JOIN.find(text)?.let { m ->
-        val mask = m.groupValues[1]
-        return IrcEvent.Joined(channel, nick(mask), host(mask), timeMs = timeMs, isHistory = true)
-    }
-    BUFFEXTRAS_PART.find(text)?.let { m ->
-        val mask = m.groupValues[1]
-        return IrcEvent.Parted(channel, nick(mask), host(mask), reason(m.groupValues[2]), timeMs = timeMs, isHistory = true)
-    }
-    BUFFEXTRAS_QUIT.find(text)?.let { m ->
-        val mask = m.groupValues[1]
-        return IrcEvent.Quit(nick(mask), host(mask), reason(m.groupValues[2]), timeMs = timeMs, isHistory = true, historyChannel = channel)
-    }
-    BUFFEXTRAS_KICK.find(text)?.let { m ->
-        val mask = m.groupValues[1]
-        return IrcEvent.Kicked(channel, m.groupValues[2], nick(mask), host(mask), reason(m.groupValues[3]), timeMs = timeMs, isHistory = true)
-    }
-    BUFFEXTRAS_NICK.find(text)?.let { m ->
-        return IrcEvent.NickChanged(nick(m.groupValues[1]), m.groupValues[2], timeMs = timeMs, isHistory = true, historyChannel = channel)
-    }
-    BUFFEXTRAS_TOPIC.find(text)?.let { m ->
-        return IrcEvent.Topic(channel, m.groupValues[2], setter = nick(m.groupValues[1]), timeMs = timeMs, isHistory = true)
-    }
-    BUFFEXTRAS_MODE.find(text)?.let { m ->
-        return IrcEvent.ChannelModeLine(channel, modeLine(nick(m.groupValues[1]), m.groupValues[2].trimEnd()), timeMs = timeMs, isHistory = true)
-    }
-    return null
 }

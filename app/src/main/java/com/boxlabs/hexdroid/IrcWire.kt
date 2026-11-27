@@ -356,54 +356,6 @@ internal fun encodeBouncerNetworkAttrs(attrs: Map<String, String>): String =
     attrs.entries.joinToString(";") { (k, v) -> "$k=${escapeIrcTagValue(v)}" }
 
 /**
- * Parse one row of ZNC's `*status ListNetworks` table into a [IrcEvent.BouncerNetwork], or null if
- * it isn't a network row. A row starts and ends with `|`, has at least four cells and "Yes" or "No"
- * in the second. The network name serves as id and name; the server cell becomes the host, and
- * Yes/No become connected/disconnected.
- */
-internal fun parseZncListNetworksLine(line: String): IrcEvent.BouncerNetwork? {
-    val trimmed = line.trim()
-    if (!trimmed.startsWith("|") || !trimmed.endsWith("|")) return null
-
-    // Strip the outer `|` chars so split doesn't produce empty leading/trailing cells.
-    val inner = trimmed.substring(1, trimmed.length - 1)
-    val cells = inner.split('|').map { it.trim() }
-    if (cells.size < 4) return null
-
-    val name = cells[0]
-    val onirc = cells[1]
-    val server = cells[2]
-    // cells[3] = "IRC User" (nick!ident@host) currently unused, see kdoc.
-
-    if (name.isEmpty() || name.equals("Network", ignoreCase = true)) return null
-    if (!onirc.equals("Yes", ignoreCase = true) && !onirc.equals("No", ignoreCase = true)) return null
-
-    // ZNC's IRC Server cell looks like `server:+6697`, where `+` marks TLS. An unfamiliar
-    // shape is kept whole as the host rather than dropping the row.
-    val attrs = LinkedHashMap<String, String>()
-    attrs["name"] = name
-    if (server.isNotEmpty()) {
-        val colon = server.lastIndexOf(':')
-        val hostPart = if (colon > 0) server.substring(0, colon) else ""
-        val portPart = if (colon > 0) server.substring(colon + 1) else ""
-        val port = portPart.removePrefix("+").toIntOrNull()
-        // A bare IPv6 address has colons of its own; only a bracketed one is followed by a port.
-        val splits = !hostPart.contains(':') || (hostPart.startsWith('[') && hostPart.endsWith(']'))
-        if (port != null && hostPart.isNotEmpty() && splits) {
-            attrs["host"] = hostPart.removeSurrounding("[", "]")
-            attrs["port"] = port.toString()
-            attrs["tls"] = if (portPart.startsWith("+")) "1" else "0"
-        } else {
-            attrs["host"] = server
-        }
-    }
-    attrs["state"] = if (onirc.equals("Yes", ignoreCase = true)) "connected" else "disconnected"
-
-    // ZNC has no opaque netid; the name doubles as the stable id.
-    return IrcEvent.BouncerNetwork(networkId = name, attrs = attrs)
-}
-
-/**
  * Resolve [host] to all its addresses with a hard time limit, since the platform resolvers have
  * none. On timeout the resolver thread is abandoned and an UnknownHostException follows the normal
  * connect-failure path. IP literals return immediately.

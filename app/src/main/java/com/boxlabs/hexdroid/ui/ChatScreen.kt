@@ -2233,7 +2233,8 @@ fun ChatScreen(
         LogSearchDialog(
             viewModel = viewModel,
             bufferKey = selected.takeIf { it.isNotBlank() && selBufName.isNotBlank() },
-            bufferName = selBufName.takeIf { it.isNotBlank() },
+            // As the conversation is named in its title bar: a server conversation by its network.
+            bufferName = selBufName.takeIf { it.isNotBlank() }?.let { bufferLabel(selected, state.networks) },
             loggingEnabled = state.settings.loggingEnabled,
             onDismiss = { showLogSearch = false },
         )

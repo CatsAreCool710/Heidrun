@@ -1543,6 +1543,23 @@ fun startAddNetwork() {
         _state.value = _state.value.copy(localNetworkWarningNetworkId = null)
     }
 
+    /** What to do once ACCESS_LOCAL_NETWORK is granted for a DCC accept: that accept again. */
+    @Volatile internal var pendingDccLanAccept: (() -> Unit)? = null
+
+    /** Asks for ACCESS_LOCAL_NETWORK on behalf of a DCC accept, which [then] finishes if granted. */
+    internal fun askDccLanPermission(then: () -> Unit) {
+        pendingDccLanAccept = then
+        _state.value = _state.value.copy(dccLanPermissionAsk = true)
+    }
+
+    /** The answer to [askDccLanPermission]. */
+    fun onDccLanPermissionResult(granted: Boolean) {
+        val then = pendingDccLanAccept
+        pendingDccLanAccept = null
+        _state.value = _state.value.copy(dccLanPermissionAsk = false)
+        if (granted) then?.invoke()
+    }
+
     /** Called after the user has granted ACCESS_LOCAL_NETWORK - retry the connection. */
     fun retryAfterLocalNetworkPermission(netId: String) {
         _state.value = _state.value.copy(localNetworkWarningNetworkId = null)
@@ -3295,6 +3312,8 @@ fun startAddNetwork() {
             append(key, from = null,
                 text = "*** " + appContext.getString(R.string.vm_dcc_chat_lan_perm, peer),
                 isHighlight = true)
+            // Ask now, as connecting to a server on the network does; accepting goes on if allowed.
+            askDccLanPermission { acceptDccChat(offer) }
             return
         }
 

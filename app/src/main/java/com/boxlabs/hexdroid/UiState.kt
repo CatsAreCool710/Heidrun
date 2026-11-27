@@ -864,6 +864,8 @@ data class UiState(
     val plaintextWarningNetworkId: String? = null,
     /** Non-null when a connect attempt was blocked because ACCESS_LOCAL_NETWORK is not granted (API 37+). */
     val localNetworkWarningNetworkId: String? = null,
+    /** A DCC offer from a peer on the local network was accepted without ACCESS_LOCAL_NETWORK: ask for it. */
+    val dccLanPermissionAsk: Boolean = false,
 
     val dccOffers: List<DccOffer> = emptyList(),
     val dccChatOffers: List<DccChatOffer> = emptyList(),

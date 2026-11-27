@@ -53,6 +53,8 @@ internal fun IrcViewModel.doAcceptDccCommon(offer: DccOffer, resumeFrom: Partial
             from = null,
             text = "*** " + appContext.getString(R.string.vm_dcc_lan_perm, offer.from),
             isHighlight = true)
+        // Ask now, as connecting to a server on the network does; accepting goes on if allowed.
+        askDccLanPermission { doAcceptDccCommon(offer, resumeFrom) }
         return
     }
 

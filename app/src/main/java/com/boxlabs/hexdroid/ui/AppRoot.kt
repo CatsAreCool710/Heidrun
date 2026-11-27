@@ -143,6 +143,15 @@ fun AppRoot(
         else vm.dismissLocalNetworkWarning()
     }
 
+    // Android 17+: the same permission for a DCC offer from a peer on the local network, asked when
+    // it's accepted.
+    val requestDccLan = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { granted -> vm.onDccLanPermissionResult(granted) }
+    LaunchedEffect(state.dccLanPermissionAsk) {
+        if (state.dccLanPermissionAsk) requestDccLan.launch("android.permission.ACCESS_LOCAL_NETWORK")
+    }
+
     // Track whether the welcome screen was shown and completed this session.
     var welcomeCompletedThisSession by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(Unit) { vm.initScripts() }

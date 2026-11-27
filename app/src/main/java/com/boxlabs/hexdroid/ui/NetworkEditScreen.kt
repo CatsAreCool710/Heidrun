@@ -1232,18 +1232,20 @@ fun NetworkEditScreen(
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            Text(stringResource(R.string.netcert_title), modifier = Modifier.weight(1f))
+                            Column(Modifier.weight(1f).padding(end = 12.dp)) {
+                                Text(stringResource(R.string.netcert_title))
+                                Text(
+                                    stringResource(R.string.netcert_desc),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
                             Switch(
                                 checked = autoClientCert,
                                 onCheckedChange = null,
                                 modifier = Modifier.minimumInteractiveComponentSize(),
                             )
                         }
-                        Text(
-                            stringResource(R.string.netcert_desc),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
                         if (autoClientCert) {
                             // Only a saved network gets a key now; a new one gets it on first connect.
                             val saved = state.networks.any { it.id == n0.id }

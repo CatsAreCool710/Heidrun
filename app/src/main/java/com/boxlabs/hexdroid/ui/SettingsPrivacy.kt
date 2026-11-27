@@ -48,46 +48,41 @@ if (onePage) item(key = "hdr_PRIVACY") { OnePageHeader(SettingsCategory.PRIVACY)
 
 item(key = "confirm_irc_links") {
     Column(Modifier.fillMaxWidth()) {
-        SettingToggle(stringResource(R.string.setting_confirm_irc_links), s.confirmIrcLinks) {
+        SettingToggle(stringResource(R.string.setting_confirm_irc_links), s.confirmIrcLinks, description = stringResource(R.string.setting_confirm_irc_links_desc), modifier = Modifier.padding(bottom = 8.dp)) {
             onUpdate { copy(confirmIrcLinks = !confirmIrcLinks) }
         }
-        Text(stringResource(R.string.setting_confirm_irc_links_desc), style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(bottom = 8.dp))
     }
 }
 
 item(key = "set_79") {
     Column(Modifier.fillMaxWidth()) {
-        SettingToggle(stringResource(R.string.setting_send_typing), s.sendTypingIndicator) {
+        SettingToggle(stringResource(R.string.setting_send_typing), s.sendTypingIndicator, description = stringResource(R.string.setting_send_typing_desc), modifier = Modifier.padding(bottom = 8.dp)) {
             onUpdate { copy(sendTypingIndicator = !sendTypingIndicator) }
         }
-        Text(stringResource(R.string.setting_send_typing_desc), style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(bottom = 8.dp))
     }
 }
 
 item(key = "set_80") {
     Column(Modifier.fillMaxWidth()) {
-        SettingToggle(stringResource(R.string.setting_receive_typing), s.receiveTypingIndicator) {
+        SettingToggle(stringResource(R.string.setting_receive_typing), s.receiveTypingIndicator, description = stringResource(R.string.setting_receive_typing_desc), modifier = Modifier.padding(bottom = 8.dp)) {
             onUpdate { copy(receiveTypingIndicator = !receiveTypingIndicator) }
         }
-        Text(stringResource(R.string.setting_receive_typing_desc), style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(bottom = 8.dp))
     }
 }
 
 item(key = "set_81") {
     Column(Modifier.fillMaxWidth()) {
-        SettingToggle(stringResource(R.string.setting_read_receipts), s.readReceiptsEnabled) {
+        SettingToggle(stringResource(R.string.setting_read_receipts), s.readReceiptsEnabled, description = stringResource(R.string.setting_read_receipts_desc), modifier = Modifier.padding(bottom = 8.dp)) {
             onUpdate { copy(readReceiptsEnabled = !readReceiptsEnabled) }
         }
-        Text(stringResource(R.string.setting_read_receipts_desc), style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(bottom = 8.dp))
     }
 }
 
 item(key = "set_82") {
     Column(Modifier.fillMaxWidth()) {
-        SettingToggle(stringResource(R.string.setting_ctcp_replies), s.ctcpRepliesEnabled) {
+        SettingToggle(stringResource(R.string.setting_ctcp_replies), s.ctcpRepliesEnabled, description = stringResource(R.string.setting_ctcp_replies_desc), modifier = Modifier.padding(bottom = 8.dp)) {
             onUpdate { copy(ctcpRepliesEnabled = !ctcpRepliesEnabled) }
         }
-        Text(stringResource(R.string.setting_ctcp_replies_desc), style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(bottom = 8.dp))
     }
 }
 if (s.ctcpRepliesEnabled) {

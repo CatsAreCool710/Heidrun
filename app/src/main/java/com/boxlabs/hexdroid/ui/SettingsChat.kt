@@ -161,19 +161,17 @@ item(key = "set_22") {
 item(key = "set_23") { SettingToggle(stringResource(R.string.setting_color_channel_events), s.colorChannelEvents) { onUpdate { copy(colorChannelEvents = !colorChannelEvents) } } }
 item(key = "group_presence") {
     Column(Modifier.fillMaxWidth()) {
-        SettingToggle(stringResource(R.string.setting_group_presence), s.groupPresence) {
+        SettingToggle(stringResource(R.string.setting_group_presence), s.groupPresence, description = stringResource(R.string.setting_group_presence_desc)) {
             onUpdate { copy(groupPresence = !groupPresence) }
         }
-        Text(stringResource(R.string.setting_group_presence_desc), style = MaterialTheme.typography.bodySmall)
     }
 }
 item(key = "set_24") { SettingToggle(stringResource(R.string.setting_show_topic_bar), s.showTopicBar) { onUpdate { copy(showTopicBar = !showTopicBar) } } }
 item(key = "open_first_unread") {
     Column(Modifier.fillMaxWidth()) {
-        SettingToggle(stringResource(R.string.setting_open_first_unread), s.openAtFirstUnread) {
+        SettingToggle(stringResource(R.string.setting_open_first_unread), s.openAtFirstUnread, description = stringResource(R.string.setting_open_first_unread_desc)) {
             onUpdate { copy(openAtFirstUnread = !openAtFirstUnread) }
         }
-        Text(stringResource(R.string.setting_open_first_unread_desc), style = MaterialTheme.typography.bodySmall)
     }
 }
 item(key = "set_25") { SettingToggle(stringResource(R.string.setting_show_timestamps), s.showTimestamps) { onUpdate { copy(showTimestamps = !showTimestamps) } } }
@@ -285,10 +283,9 @@ item(key = "set_37") {
 item(key = "set_38") { SectionTitle(stringResource(R.string.section_paste_guard)) }
 item(key = "set_39") {
     Column(Modifier.fillMaxWidth()) {
-        SettingToggle(stringResource(R.string.setting_paste_guard), s.pasteGuardEnabled) {
+        SettingToggle(stringResource(R.string.setting_paste_guard), s.pasteGuardEnabled, description = stringResource(R.string.setting_paste_guard_desc)) {
             onUpdate { copy(pasteGuardEnabled = !pasteGuardEnabled) }
         }
-        Text(stringResource(R.string.setting_paste_guard_desc), style = MaterialTheme.typography.bodySmall)
         Spacer(Modifier.height(8.dp))
         NumberSettingField(
             value = s.pasteGuardLines,

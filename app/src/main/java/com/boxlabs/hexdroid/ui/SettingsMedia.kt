@@ -47,38 +47,34 @@ if (onePage) item(key = "hdr_MEDIA") { OnePageHeader(SettingsCategory.MEDIA) }
 
 item(key = "set_14") {
     Column(Modifier.fillMaxWidth()) {
-        SettingToggle(stringResource(R.string.setting_image_previews), s.imagePreviewsEnabled) {
+        SettingToggle(stringResource(R.string.setting_image_previews), s.imagePreviewsEnabled, description = stringResource(R.string.setting_image_previews_desc), modifier = Modifier.padding(bottom = 8.dp)) {
             onUpdate { copy(imagePreviewsEnabled = !imagePreviewsEnabled) }
         }
-        Text(stringResource(R.string.setting_image_previews_desc), style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(bottom = 8.dp))
     }
 }
 
 item(key = "set_15") {
     Column(Modifier.fillMaxWidth()) {
-        SettingToggle(stringResource(R.string.setting_avatars), s.avatarsEnabled) {
+        SettingToggle(stringResource(R.string.setting_avatars), s.avatarsEnabled, description = stringResource(R.string.setting_avatars_desc), modifier = Modifier.padding(bottom = 8.dp)) {
             onUpdate { copy(avatarsEnabled = !avatarsEnabled) }
         }
-        Text(stringResource(R.string.setting_avatars_desc), style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(bottom = 8.dp))
     }
 }
 
 item(key = "set_16") {
     Column(Modifier.fillMaxWidth()) {
-        SettingToggle(stringResource(R.string.setting_link_previews), s.linkPreviewsEnabled) {
+        SettingToggle(stringResource(R.string.setting_link_previews), s.linkPreviewsEnabled, description = stringResource(R.string.setting_link_previews_desc), modifier = Modifier.padding(bottom = 8.dp)) {
             onUpdate { copy(linkPreviewsEnabled = !linkPreviewsEnabled) }
         }
-        Text(stringResource(R.string.setting_link_previews_desc), style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(bottom = 8.dp))
     }
 }
 
 if (s.imagePreviewsEnabled || s.linkPreviewsEnabled) {
     item(key = "set_17") {
         Column(Modifier.fillMaxWidth()) {
-            SettingToggle(stringResource(R.string.setting_previews_wifi_only), s.imagePreviewsWifiOnly) {
+            SettingToggle(stringResource(R.string.setting_previews_wifi_only), s.imagePreviewsWifiOnly, description = stringResource(R.string.setting_previews_wifi_only_desc), modifier = Modifier.padding(bottom = 8.dp)) {
                 onUpdate { copy(imagePreviewsWifiOnly = !imagePreviewsWifiOnly) }
             }
-            Text(stringResource(R.string.setting_previews_wifi_only_desc), style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(bottom = 8.dp))
         }
     }
 }

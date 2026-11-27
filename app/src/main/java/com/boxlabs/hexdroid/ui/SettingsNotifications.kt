@@ -67,19 +67,17 @@ item(key = "set_61") { SettingToggle(stringResource(R.string.setting_notify_pm),
 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
     item(key = "set_62") {
         Column(Modifier.fillMaxWidth()) {
-            SettingToggle(stringResource(R.string.setting_bubbles), s.bubblesEnabled) {
+            SettingToggle(stringResource(R.string.setting_bubbles), s.bubblesEnabled, description = stringResource(R.string.setting_bubbles_desc)) {
                 onUpdate { copy(bubblesEnabled = !bubblesEnabled) }
             }
-            Text(stringResource(R.string.setting_bubbles_desc), style = MaterialTheme.typography.bodySmall)
         }
     }
 }
 item(key = "set_63") {
     Column(Modifier.fillMaxWidth()) {
-        SettingToggle(stringResource(R.string.setting_notify_list_alerts), s.notifyListAlerts) {
+        SettingToggle(stringResource(R.string.setting_notify_list_alerts), s.notifyListAlerts, description = stringResource(R.string.setting_notify_list_alerts_desc)) {
             onUpdate { copy(notifyListAlerts = !notifyListAlerts) }
         }
-        Text(stringResource(R.string.setting_notify_list_alerts_desc), style = MaterialTheme.typography.bodySmall)
     }
 }
 item(key = "set_64") { SettingToggle(stringResource(R.string.setting_sound_highlight), s.playSoundOnHighlight) { onUpdate { copy(playSoundOnHighlight = !playSoundOnHighlight) } } }
@@ -100,18 +98,16 @@ item(key = "notif_sound_preview") {
 }
 item(key = "mention_in_view") {
     Column(Modifier.fillMaxWidth()) {
-        SettingToggle(stringResource(R.string.setting_mention_in_view), s.mentionSoundInView) {
+        SettingToggle(stringResource(R.string.setting_mention_in_view), s.mentionSoundInView, description = stringResource(R.string.setting_mention_in_view_desc)) {
             onUpdate { copy(mentionSoundInView = !mentionSoundInView) }
         }
-        Text(stringResource(R.string.setting_mention_in_view_desc), style = MaterialTheme.typography.bodySmall)
     }
 }
 item(key = "notify_while_open") {
     Column(Modifier.fillMaxWidth()) {
-        SettingToggle(stringResource(R.string.setting_notify_while_open), s.notifyWhileOpen) {
+        SettingToggle(stringResource(R.string.setting_notify_while_open), s.notifyWhileOpen, description = stringResource(R.string.setting_notify_while_open_desc)) {
             onUpdate { copy(notifyWhileOpen = !notifyWhileOpen) }
         }
-        Text(stringResource(R.string.setting_notify_while_open_desc), style = MaterialTheme.typography.bodySmall)
     }
 }
 item(key = "set_65") { SettingToggle(stringResource(R.string.setting_vibrate_highlight), s.vibrateOnHighlight) { onUpdate { copy(vibrateOnHighlight = !vibrateOnHighlight) } } }
@@ -167,18 +163,16 @@ item(key = "notif_categories") {
 }
 item(key = "app_sounds") {
     Column(Modifier.fillMaxWidth()) {
-        SettingToggle(stringResource(R.string.setting_app_sounds), s.appSoundsEnabled) {
+        SettingToggle(stringResource(R.string.setting_app_sounds), s.appSoundsEnabled, description = stringResource(R.string.setting_app_sounds_desc)) {
             onUpdate { copy(appSoundsEnabled = !appSoundsEnabled) }
         }
-        Text(stringResource(R.string.setting_app_sounds_desc), style = MaterialTheme.typography.bodySmall)
     }
 }
 item(key = "app_haptics") {
     Column(Modifier.fillMaxWidth()) {
-        SettingToggle(stringResource(R.string.setting_app_haptics), s.appHapticsEnabled) {
+        SettingToggle(stringResource(R.string.setting_app_haptics), s.appHapticsEnabled, description = stringResource(R.string.setting_app_haptics_desc)) {
             onUpdate { copy(appHapticsEnabled = !appHapticsEnabled) }
         }
-        Text(stringResource(R.string.setting_app_haptics_desc), style = MaterialTheme.typography.bodySmall)
     }
 }
 if (s.appHapticsEnabled) {

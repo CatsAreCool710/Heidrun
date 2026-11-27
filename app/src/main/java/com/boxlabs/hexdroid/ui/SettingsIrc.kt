@@ -102,10 +102,9 @@ item(key = "set_45") {
 
 item(key = "set_46") {
     Column(Modifier.fillMaxWidth()) {
-        SettingToggle(stringResource(R.string.setting_script_images), s.scriptImagesEnabled) {
+        SettingToggle(stringResource(R.string.setting_script_images), s.scriptImagesEnabled, description = stringResource(R.string.setting_script_images_desc)) {
             onUpdate { copy(scriptImagesEnabled = !scriptImagesEnabled) }
         }
-        Text(stringResource(R.string.setting_script_images_desc), style = MaterialTheme.typography.bodySmall)
     }
 }
 
@@ -149,10 +148,9 @@ item(key = "set_49") {
 }
 item(key = "set_50") {
     Column(Modifier.fillMaxWidth()) {
-        SettingToggle(stringResource(R.string.setting_auto_away), s.autoAwayEnabled) {
+        SettingToggle(stringResource(R.string.setting_auto_away), s.autoAwayEnabled, description = stringResource(R.string.setting_auto_away_desc)) {
             onUpdate { copy(autoAwayEnabled = !autoAwayEnabled) }
         }
-        Text(stringResource(R.string.setting_auto_away_desc), style = MaterialTheme.typography.bodySmall)
         if (s.autoAwayEnabled) {
             Spacer(Modifier.height(8.dp))
             NumberSettingField(
@@ -171,10 +169,9 @@ item(key = "set_50") {
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
-            SettingToggle(stringResource(R.string.setting_auto_away_bouncers), s.autoAwayOnBouncers) {
+            SettingToggle(stringResource(R.string.setting_auto_away_bouncers), s.autoAwayOnBouncers, description = stringResource(R.string.setting_auto_away_bouncers_desc)) {
                 onUpdate { copy(autoAwayOnBouncers = !autoAwayOnBouncers) }
             }
-            Text(stringResource(R.string.setting_auto_away_bouncers_desc), style = MaterialTheme.typography.bodySmall)
         }
     }
 }

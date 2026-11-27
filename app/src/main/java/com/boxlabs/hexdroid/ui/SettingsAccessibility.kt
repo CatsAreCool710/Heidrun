@@ -98,10 +98,9 @@ item(key = "set_73") {
 }
 item(key = "speech_brief") {
     Column(Modifier.fillMaxWidth()) {
-        SettingToggle(stringResource(R.string.setting_speech_brief), s.speechBrief) {
+        SettingToggle(stringResource(R.string.setting_speech_brief), s.speechBrief, description = stringResource(R.string.setting_speech_brief_desc)) {
             onUpdate { copy(speechBrief = !speechBrief) }
         }
-        Text(stringResource(R.string.setting_speech_brief_desc), style = MaterialTheme.typography.bodySmall)
     }
 }
 item(key = "speech_symbols") {
@@ -130,10 +129,9 @@ if (s.readMessagesAloud) {
     item(key = "set_69") { SettingToggle(stringResource(R.string.setting_read_own_messages_aloud), s.readOwnMessagesAloud) { onUpdate { copy(readOwnMessagesAloud = !readOwnMessagesAloud) } } }
     item(key = "speech_busy") {
         Column(Modifier.fillMaxWidth()) {
-            SettingToggle(stringResource(R.string.setting_busy_summary), s.speechBusySummary) {
+            SettingToggle(stringResource(R.string.setting_busy_summary), s.speechBusySummary, description = stringResource(R.string.setting_busy_summary_desc)) {
                 onUpdate { copy(speechBusySummary = !speechBusySummary) }
             }
-            Text(stringResource(R.string.setting_busy_summary_desc), style = MaterialTheme.typography.bodySmall)
         }
     }
 }
@@ -153,10 +151,9 @@ item(key = "set_70") {
 }
 item(key = "announce_other") {
     Column(Modifier.fillMaxWidth()) {
-        SettingToggle(stringResource(R.string.setting_announce_other), s.announceOtherConversations) {
+        SettingToggle(stringResource(R.string.setting_announce_other), s.announceOtherConversations, description = stringResource(R.string.setting_announce_other_desc)) {
             onUpdate { copy(announceOtherConversations = !announceOtherConversations) }
         }
-        Text(stringResource(R.string.setting_announce_other_desc), style = MaterialTheme.typography.bodySmall)
     }
 }
 item(key = "typing_alert") {
@@ -180,7 +177,7 @@ item(key = "a11y_high_contrast") {
     val systemDark = androidx.compose.foundation.isSystemInDarkTheme()
     val on = s.themeMode == ThemeMode.HIGH_CONTRAST_DARK || s.themeMode == ThemeMode.HIGH_CONTRAST_LIGHT
     Column(Modifier.fillMaxWidth()) {
-        SettingToggle(stringResource(R.string.setting_a11y_high_contrast), on) {
+        SettingToggle(stringResource(R.string.setting_a11y_high_contrast), on, description = stringResource(R.string.setting_a11y_high_contrast_desc)) {
             val dark = when (s.themeMode) {
                 ThemeMode.LIGHT, ThemeMode.HIGH_CONTRAST_LIGHT -> false
                 ThemeMode.SYSTEM -> systemDark
@@ -195,19 +192,17 @@ item(key = "a11y_high_contrast") {
                 })
             }
         }
-        Text(stringResource(R.string.setting_a11y_high_contrast_desc), style = MaterialTheme.typography.bodySmall)
     }
 }
 item(key = "a11y_readable_font") {
     val on = s.fontChoice == FontChoice.ATKINSON_HYPERLEGIBLE && s.chatFontChoice == FontChoice.ATKINSON_HYPERLEGIBLE
     Column(Modifier.fillMaxWidth()) {
-        SettingToggle(stringResource(R.string.setting_a11y_readable_font), on) {
+        SettingToggle(stringResource(R.string.setting_a11y_readable_font), on, description = stringResource(R.string.setting_a11y_readable_font_desc)) {
             onUpdate {
                 if (on) copy(fontChoice = FontChoice.OPEN_SANS, chatFontChoice = FontChoice.MONOSPACE)
                 else copy(fontChoice = FontChoice.ATKINSON_HYPERLEGIBLE, chatFontChoice = FontChoice.ATKINSON_HYPERLEGIBLE)
             }
         }
-        Text(stringResource(R.string.setting_a11y_readable_font_desc), style = MaterialTheme.typography.bodySmall)
     }
 }
 item(key = "a11y_bold_text") {
@@ -225,51 +220,45 @@ item(key = "a11y_bold_text") {
 }
 item(key = "a11y_full_strength") {
     Column(Modifier.fillMaxWidth()) {
-        SettingToggle(stringResource(R.string.setting_full_strength_text), s.fullStrengthText) {
+        SettingToggle(stringResource(R.string.setting_full_strength_text), s.fullStrengthText, description = stringResource(R.string.setting_full_strength_text_desc)) {
             onUpdate { copy(fullStrengthText = !fullStrengthText) }
         }
-        Text(stringResource(R.string.setting_full_strength_text_desc), style = MaterialTheme.typography.bodySmall)
     }
 }
 item(key = "a11y_nick_markers") {
     Column(Modifier.fillMaxWidth()) {
-        SettingToggle(stringResource(R.string.setting_nick_markers), s.nickMarkers) {
+        SettingToggle(stringResource(R.string.setting_nick_markers), s.nickMarkers, description = stringResource(R.string.setting_nick_markers_desc)) {
             onUpdate { copy(nickMarkers = !nickMarkers) }
         }
-        Text(stringResource(R.string.setting_nick_markers_desc), style = MaterialTheme.typography.bodySmall)
     }
 }
 item(key = "a11y_thick_focus") {
     Column(Modifier.fillMaxWidth()) {
-        SettingToggle(stringResource(R.string.setting_thick_focus), s.thickFocus) {
+        SettingToggle(stringResource(R.string.setting_thick_focus), s.thickFocus, description = stringResource(R.string.setting_thick_focus_desc)) {
             onUpdate { copy(thickFocus = !thickFocus) }
         }
-        Text(stringResource(R.string.setting_thick_focus_desc), style = MaterialTheme.typography.bodySmall)
     }
 }
 item(key = "a11y_hdr_hearing") { SettingsSubheading(stringResource(R.string.a11y_group_hearing)) }
 item(key = "sound_captions") {
     Column(Modifier.fillMaxWidth()) {
-        SettingToggle(stringResource(R.string.setting_sound_captions), s.soundCaptions) {
+        SettingToggle(stringResource(R.string.setting_sound_captions), s.soundCaptions, description = stringResource(R.string.setting_sound_captions_desc)) {
             onUpdate { copy(soundCaptions = !soundCaptions) }
         }
-        Text(stringResource(R.string.setting_sound_captions_desc), style = MaterialTheme.typography.bodySmall)
     }
 }
 item(key = "camera_flash_mention") {
     Column(Modifier.fillMaxWidth()) {
-        SettingToggle(stringResource(R.string.setting_camera_flash), s.cameraFlashOnMention) {
+        SettingToggle(stringResource(R.string.setting_camera_flash), s.cameraFlashOnMention, description = stringResource(R.string.setting_camera_flash_desc)) {
             onUpdate { copy(cameraFlashOnMention = !cameraFlashOnMention) }
         }
-        Text(stringResource(R.string.setting_camera_flash_desc), style = MaterialTheme.typography.bodySmall)
     }
 }
 item(key = "flash_mention") {
     Column(Modifier.fillMaxWidth()) {
-        SettingToggle(stringResource(R.string.setting_flash_mention), s.flashOnMention) {
+        SettingToggle(stringResource(R.string.setting_flash_mention), s.flashOnMention, description = stringResource(R.string.setting_flash_mention_desc)) {
             onUpdate { copy(flashOnMention = !flashOnMention) }
         }
-        Text(stringResource(R.string.setting_flash_mention_desc), style = MaterialTheme.typography.bodySmall)
     }
 }
 item(key = "a11y_hdr_interaction") { SettingsSubheading(stringResource(R.string.a11y_group_interaction)) }
@@ -326,18 +315,16 @@ item(key = "keys_reset_all") {
 }
 item(key = "swipe_to_reply") {
     Column(Modifier.fillMaxWidth()) {
-        SettingToggle(stringResource(R.string.setting_swipe_to_reply), s.swipeToReply) {
+        SettingToggle(stringResource(R.string.setting_swipe_to_reply), s.swipeToReply, description = stringResource(R.string.setting_swipe_to_reply_desc)) {
             onUpdate { copy(swipeToReply = !swipeToReply) }
         }
-        Text(stringResource(R.string.setting_swipe_to_reply_desc), style = MaterialTheme.typography.bodySmall)
     }
 }
 item(key = "larger_targets") {
     Column(Modifier.fillMaxWidth()) {
-        SettingToggle(stringResource(R.string.setting_larger_targets), s.largerTargets) {
+        SettingToggle(stringResource(R.string.setting_larger_targets), s.largerTargets, description = stringResource(R.string.setting_larger_targets_desc)) {
             onUpdate { copy(largerTargets = !largerTargets) }
         }
-        Text(stringResource(R.string.setting_larger_targets_desc), style = MaterialTheme.typography.bodySmall)
     }
 }
 }

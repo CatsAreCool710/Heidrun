@@ -719,18 +719,32 @@ internal fun NumberSettingField(
 }
 
 @Composable
-internal fun SettingToggle(label: String, checked: Boolean, onClick: () -> Unit) {
-    // The whole row is the switch, so screen readers read the label with its state as one item
-    // and a tap anywhere on the row toggles it.
+internal fun SettingToggle(
+    label: String,
+    checked: Boolean,
+    description: String? = null,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit,
+) {
+    // The whole row is the switch, with its description under the label as in Android's own
+    // settings, so screen readers read the label, description and state as one item and a tap
+    // anywhere on the row toggles it.
     Row(
-        Modifier
+        modifier
             .fillMaxWidth()
             .focusHighlight(RoundedCornerShape(16.dp))
             .toggleable(value = checked, role = Role.Switch, onValueChange = { onClick() }),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
-        Text(label, modifier = Modifier.weight(1f))
+        if (description == null) {
+            Text(label, modifier = Modifier.weight(1f))
+        } else {
+            Column(Modifier.weight(1f)) {
+                Text(label)
+                Text(description, style = MaterialTheme.typography.bodySmall)
+            }
+        }
         Switch(checked = checked, onCheckedChange = null, modifier = Modifier.minimumInteractiveComponentSize())
     }
 }

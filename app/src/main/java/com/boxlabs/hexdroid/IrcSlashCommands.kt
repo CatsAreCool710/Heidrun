@@ -74,8 +74,14 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
             }
             val origin = currentBuffer
             // Printed where the user typed, so the server's echo-message copy is dropped
-            // rather than opening a query buffer.
-            privmsg(target, msg, suppressEcho = true)
+            // rather than opening a query buffer. Several targets go in groups the server's
+            // TARGMAX allows, rather than being refused.
+            val targets = target.split(',').filter { it.isNotBlank() }
+            if (targets.size > privmsgTargetMax) {
+                for (group in targets.chunked(privmsgTargetMax)) privmsg(group.joinToString(","), msg, suppressEcho = true)
+            } else {
+                privmsg(target, msg, suppressEcho = true)
+            }
             commandEvents.send(IrcEvent.OutgoingEcho(originBuffer = origin, target = target, text = msg))
         }
         // /query <nick> [message] - open a PM buffer with a user (buffer switching handled in ViewModel)

@@ -426,6 +426,9 @@ class IrcClient(val config: IrcConfig) {
      */
     @Volatile internal var monitorLimit: Int = -1
 
+    /** Most targets one PRIVMSG may name, from TARGMAX (or the older MAXTARGETS); no limit if unsaid. */
+    @Volatile internal var privmsgTargetMax: Int = Int.MAX_VALUE
+
     /** PROTOCTL NAMESX/UHNAMES has been sent on this connection. */
     internal val protoctlAsked: MutableSet<String> = java.util.Collections.synchronizedSet(mutableSetOf())
 
@@ -2362,6 +2365,7 @@ class IrcClient(val config: IrcConfig) {
         netsplitBuffer.clear()
         monitorListBuffer.clear()
         monitorLimit = -1
+        privmsgTargetMax = Int.MAX_VALUE
         watchLimit = -1
         synchronized(notifyLock) {
             notifyWatched.clear()

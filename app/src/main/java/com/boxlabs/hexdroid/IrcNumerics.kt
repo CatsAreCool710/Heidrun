@@ -293,6 +293,14 @@ internal fun IrcClient.buildNumericHandlers(
                         monitorLimit = if (v.isNullOrBlank()) Int.MAX_VALUE
                                        else v.toIntOrNull()?.takeIf { it >= 0 } ?: Int.MAX_VALUE
                     }
+                    // TARGMAX=PRIVMSG:4,NOTICE:4,...: most targets per command (an empty number is
+                    // no limit); MAXTARGETS=<n> is the older form for messages.
+                    "TARGMAX" -> v?.split(',')?.forEach { pair ->
+                        if (pair.substringBefore(':').equals("PRIVMSG", ignoreCase = true)) {
+                            privmsgTargetMax = pair.substringAfter(':', "").toIntOrNull()?.takeIf { it > 0 } ?: Int.MAX_VALUE
+                        }
+                    }
+                    "MAXTARGETS" -> v?.toIntOrNull()?.takeIf { it > 0 }?.let { privmsgTargetMax = it }
                     // SILENCE=<n>: server-side ignore, kept in step with the ignore list.
                     "SILENCE" -> {
                         silenceLimit = if (v.isNullOrBlank()) Int.MAX_VALUE

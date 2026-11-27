@@ -536,7 +536,8 @@ fun NetworkEditScreen(
                     it,
                     color = MaterialTheme.colorScheme.error,
                     style = MaterialTheme.typography.bodyMedium,
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+                    // Read out when saving fails, so Save doesn't seem to do nothing.
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp).announcedError(it)
                 )
             }
 

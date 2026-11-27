@@ -891,10 +891,13 @@ class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
                     }
                     is ScramNext.Done -> if (next.verified) {
                         // Server signature verified@ emit a status so it's visible in logs.
-                        // The server will follow up with numeric 903, which is what sets
-                        // saslDone = true and sends CAP END. If 903 never arrives (broken
-                        // server), the SASL timeout watchdog will abort the connection.
+                        // The server-final came as a challenge, so it needs an empty response
+                        // ("+") before the server sends 903, which is what sets saslDone = true
+                        // and sends CAP END. If 903 never arrives (broken server), the SASL
+                        // timeout watchdog will abort the connection.
                         out += IrcAction.EmitStatus(tr(R.string.session_scram_sig_verified))
+                        out += IrcAction.Send("AUTHENTICATE +")
+                        scram = null
                     } else {
                         // Server signature verification failed (or server sent an "e=" error).
                         // Abort so the server doesn't hang waiting for our client-final, and

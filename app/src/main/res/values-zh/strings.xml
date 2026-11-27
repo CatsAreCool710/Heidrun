@@ -273,6 +273,7 @@
     <string name="setting_haptic_silent">手机静音时也振动</string>
     <string name="setting_sound_messages">新消息</string>
     <string name="setting_sound_mentions">提及</string>
+    <string name="setting_sound_highlight_words">高亮词</string>
     <string name="setting_sound_private">私信</string>
     <string name="setting_sound_connected">已连接</string>
     <string name="setting_sound_disconnected">已断开</string>

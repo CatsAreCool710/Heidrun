@@ -273,6 +273,7 @@
     <string name="setting_haptic_silent">Telefon sessizdeyken titreş</string>
     <string name="setting_sound_messages">Yeni mesajlar</string>
     <string name="setting_sound_mentions">Bahsedilmeler</string>
+    <string name="setting_sound_highlight_words">Vurgu sözcükleri</string>
     <string name="setting_sound_private">Özel mesajlar</string>
     <string name="setting_sound_connected">Bağlandı</string>
     <string name="setting_sound_disconnected">Bağlantı kesildi</string>

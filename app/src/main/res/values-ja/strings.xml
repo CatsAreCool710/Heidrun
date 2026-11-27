@@ -273,6 +273,7 @@
     <string name="setting_haptic_silent">サイレント時もバイブレーション</string>
     <string name="setting_sound_messages">新しいメッセージ</string>
     <string name="setting_sound_mentions">メンション</string>
+    <string name="setting_sound_highlight_words">ハイライト語</string>
     <string name="setting_sound_private">プライベートメッセージ</string>
     <string name="setting_sound_connected">接続</string>
     <string name="setting_sound_disconnected">切断</string>

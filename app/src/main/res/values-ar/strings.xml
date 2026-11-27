@@ -273,6 +273,7 @@
     <string name="setting_haptic_silent">الاهتزاز عندما يكون الهاتف صامتًا</string>
     <string name="setting_sound_messages">الرسائل الجديدة</string>
     <string name="setting_sound_mentions">الإشارات</string>
+    <string name="setting_sound_highlight_words">كلمات التمييز</string>
     <string name="setting_sound_private">الرسائل الخاصة</string>
     <string name="setting_sound_connected">عند الاتصال</string>
     <string name="setting_sound_disconnected">عند قطع الاتصال</string>

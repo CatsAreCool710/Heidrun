@@ -273,6 +273,7 @@
     <string name="setting_haptic_silent">Trillen als de telefoon stil staat</string>
     <string name="setting_sound_messages">Nieuwe berichten</string>
     <string name="setting_sound_mentions">Vermeldingen</string>
+    <string name="setting_sound_highlight_words">Markeerwoorden</string>
     <string name="setting_sound_private">Privéberichten</string>
     <string name="setting_sound_connected">Verbonden</string>
     <string name="setting_sound_disconnected">Verbroken</string>

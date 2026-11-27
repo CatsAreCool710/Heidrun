@@ -273,6 +273,7 @@
     <string name="setting_haptic_silent">Vibrar con el teléfono en silencio</string>
     <string name="setting_sound_messages">Mensajes nuevos</string>
     <string name="setting_sound_mentions">Menciones</string>
+    <string name="setting_sound_highlight_words">Palabras destacadas</string>
     <string name="setting_sound_private">Mensajes privados</string>
     <string name="setting_sound_connected">Conectado</string>
     <string name="setting_sound_disconnected">Desconectado</string>

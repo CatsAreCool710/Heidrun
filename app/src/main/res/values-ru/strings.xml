@@ -273,6 +273,7 @@
     <string name="setting_haptic_silent">Вибрировать в беззвучном режиме</string>
     <string name="setting_sound_messages">Новые сообщения</string>
     <string name="setting_sound_mentions">Упоминания</string>
+    <string name="setting_sound_highlight_words">Слова подсветки</string>
     <string name="setting_sound_private">Личные сообщения</string>
     <string name="setting_sound_connected">Подключено</string>
     <string name="setting_sound_disconnected">Отключено</string>

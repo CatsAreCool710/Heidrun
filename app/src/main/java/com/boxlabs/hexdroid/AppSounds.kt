@@ -38,6 +38,8 @@ enum class AppSound(val res: Int, val toggle: String, val labelRes: Int) {
     PRIVATE(R.raw.snd_private, "PRIVATE", R.string.setting_sound_private),
     OWN_PRIVATE(R.raw.snd_own_private, "OWN_PRIVATE", R.string.setting_sound_own_private),
     MENTION(R.raw.snd_mention, "MENTION", R.string.setting_sound_mentions),
+    // A highlight word: Heydrun's own relative of irssi-sound's hilight, which is kept for your nick.
+    HIGHLIGHT(R.raw.snd_highlight, "HIGHLIGHT", R.string.setting_sound_highlight_words),
     JOIN(R.raw.snd_join, "JOIN", R.string.setting_sound_joins),
     PART(R.raw.snd_part, "PART", R.string.setting_sound_parts),
     QUIT(R.raw.snd_quit, "QUIT", R.string.setting_sound_quits),

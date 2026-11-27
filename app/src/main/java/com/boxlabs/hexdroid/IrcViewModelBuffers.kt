@@ -1184,6 +1184,10 @@ internal fun IrcViewModel.append(
     // of the raw isHighlight so the badge, colour intent, and tray alert all agree.
     val senderNotifyIgnored = from != null && isNotifyIgnoredSender(splitKey(bufferKey).first, from)
     val effectiveHighlight = isHighlight && !senderNotifyIgnored
+    // A highlight word has its own sound; irssi-sound's hilight is kept for your nick.
+    val mentionSound = if (effectiveHighlight && !isPrivate &&
+        highlightKind(splitKey(bufferKey).first, text, isPrivate = false, bufferKey = bufferKey) == HighlightKind.WORD
+    ) AppSound.HIGHLIGHT else AppSound.MENTION
     val msg = UiMessage(
         id = nextUiMsgId.getAndIncrement(),
         timeMs = ts,
@@ -1376,8 +1380,8 @@ internal fun IrcViewModel.append(
             if (isPrivate) appContext.getString(R.string.announce_private, from, line)
             else appContext.getString(R.string.announce_mention, from, where, line)
         )
-        if (!notificationWillSound) appSoundForOther(if (isPrivate) AppSound.PRIVATE else AppSound.MENTION, from)
-        else captionSound(if (isPrivate) AppSound.PRIVATE else AppSound.MENTION, from)
+        if (!notificationWillSound) appSoundForOther(if (isPrivate) AppSound.PRIVATE else mentionSound, from)
+        else captionSound(if (isPrivate) AppSound.PRIVATE else mentionSound, from)
     }
     // A frame round the screen for a mention or private message, in any conversation.
     if (readSettings.flashOnMention && AppVisibility.isForeground && !isHistory && !staleLive &&
@@ -1401,7 +1405,7 @@ internal fun IrcViewModel.append(
                 else -> AppSound.OWN_MESSAGE
             })
             // No notification here, so a mention or private message still sounds, as set.
-            effectiveHighlight -> if (st.settings.mentionSoundInView && !isBufferMuted(bufferKey)) playAlertSound(AppSound.MENTION, from) else playAppSound(AppSound.MENTION, from)
+            effectiveHighlight -> if (st.settings.mentionSoundInView && !isBufferMuted(bufferKey)) playAlertSound(mentionSound, from) else playAppSound(mentionSound, from)
             isAction -> playAppSound(AppSound.ACTION)
             isPrivate -> if (st.settings.mentionSoundInView && !isBufferMuted(bufferKey)) playAlertSound(AppSound.PRIVATE, from) else playAppSound(AppSound.PRIVATE, from)
             else -> playAppSound(AppSound.MESSAGE)
@@ -1417,7 +1421,7 @@ internal fun IrcViewModel.append(
         !isBufferMuted(bufferKey) && !isHistory && from != null && !isFromMe &&
         ((isPrivate && st.settings.notifyOnPrivateMessages) || (effectiveHighlight && st.settings.notifyOnHighlights))
     ) {
-        playAlertSound(if (isPrivate) AppSound.PRIVATE else AppSound.MENTION, from)
+        playAlertSound(if (isPrivate) AppSound.PRIVATE else mentionSound, from)
     }
     if (mayNotify && !isActivelyVisible && !quiet && st.settings.notificationsEnabled &&
         (st.settings.notifyWhileOpen || !AppVisibility.isForeground)) {

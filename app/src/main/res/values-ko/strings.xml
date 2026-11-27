@@ -273,6 +273,7 @@
     <string name="setting_haptic_silent">휴대폰이 무음일 때도 진동</string>
     <string name="setting_sound_messages">새 메시지</string>
     <string name="setting_sound_mentions">멘션</string>
+    <string name="setting_sound_highlight_words">강조 단어</string>
     <string name="setting_sound_private">개인 메시지</string>
     <string name="setting_sound_connected">연결됨</string>
     <string name="setting_sound_disconnected">연결 끊김</string>

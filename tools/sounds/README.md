@@ -13,6 +13,13 @@ the rest, nick and topic changes 4 dB quieter as they come often:
 Typing is in the same script; it's levelled
 with nick and topic changes, 4 dB below the rest.
 
+irssi-sound has one sound for irssi's hilight, which Heydrun keeps for your nick being mentioned.
+A highlight word has Heydrun's own relative of it, two quick rising chirps, made in plain Python
+so it builds without SoX:
+
+    python tools/sounds/render_highlight.py <folder>
+    python tools/sounds/levels.py <folder> apply -14 -1 phone
+
 To rebuild them, with SoX installed:
 
     sh tools/sounds/render_irssi_sounds.sh app/src/main/res/raw

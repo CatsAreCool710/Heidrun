@@ -84,16 +84,23 @@ internal fun IrcViewModel.noteChannelSpeaker(netId: String, chanKey: String, nic
     }
 }
 
+/** What made a line highlight: your nick (or a private message), or one of the highlight words. */
+internal enum class HighlightKind { NICK, WORD }
+
 /**
  * Whether [text] highlights on [netId], using that network's own nick and CASEMAPPING. Private
  * messages always highlight; the nick, the extra words and [bufferKey]'s own words match as
  * whole words.
  */
-internal fun IrcViewModel.isHighlight(netId: String, text: String, isPrivate: Boolean, bufferKey: String? = null): Boolean {
-    if (isPrivate) return true
+internal fun IrcViewModel.isHighlight(netId: String, text: String, isPrivate: Boolean, bufferKey: String? = null): Boolean =
+    highlightKind(netId, text, isPrivate, bufferKey) != null
+
+/** What [text] highlights for on [netId], as [isHighlight] decides it, or null when it doesn't. */
+internal fun IrcViewModel.highlightKind(netId: String, text: String, isPrivate: Boolean, bufferKey: String? = null): HighlightKind? {
+    if (isPrivate) return HighlightKind.NICK
     val s = _state.value.settings
     val bufferWords = bufferKey?.let { channelPrefsFor(it).highlightWords }.orEmpty()
-    if (!s.highlightOnNick && s.extraHighlightWords.isEmpty() && bufferWords.isEmpty()) return false
+    if (!s.highlightOnNick && s.extraHighlightWords.isEmpty() && bufferWords.isEmpty()) return null
 
     val plain = stripIrcFormatting(text)
     val foldedText = casefoldText(netId, plain)
@@ -118,14 +125,14 @@ internal fun IrcViewModel.isHighlight(netId: String, text: String, isPrivate: Bo
 
     if (s.highlightOnNick) {
         val nick = _state.value.connections[netId]?.myNick ?: _state.value.myNick
-        if (nick.isNotBlank() && containsWholeWord(casefoldText(netId, nick))) return true
+        if (nick.isNotBlank() && containsWholeWord(casefoldText(netId, nick))) return HighlightKind.NICK
     }
 
     for (w in s.extraHighlightWords + bufferWords) {
         val ww = w.trim()
         if (ww.isBlank()) continue
-        if (containsWholeWord(casefoldText(netId, ww))) return true
+        if (containsWholeWord(casefoldText(netId, ww))) return HighlightKind.WORD
     }
 
-    return false
+    return null
 }

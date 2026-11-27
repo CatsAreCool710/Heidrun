@@ -77,6 +77,8 @@ internal class AppHaptics(context: Context) {
             AppSound.OWN_PRIVATE -> listOf(Pulse(40, 0.7f, 60, fall), Pulse(30, 0.7f, primitive = click))
             // A mention: two full knocks and a thud, the strongest.
             AppSound.MENTION -> listOf(Pulse(50, 1f, 100, click), Pulse(50, 1f, 100, click), Pulse(90, 1f, primitive = thud))
+            // A highlight word: the same two knocks, ending in a rise rather than a thud.
+            AppSound.HIGHLIGHT -> listOf(Pulse(50, 1f, 100, click), Pulse(50, 1f, 100, click), Pulse(60, 1f, primitive = rise))
             // Built on the thud, the heaviest effect, as clicks are too brief to feel here.
             // A join lands with a thud and settles; a part (or kick) builds up and thuds out
             // the door; a quit, which leaves the whole network, falls between two thuds.

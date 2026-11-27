@@ -38,6 +38,7 @@ Heydrun's first release under its own name: HexDroid, taken rather too far for s
 - The chat's shortcuts are listed in Android's keyboard shortcuts list (Meta+/), with the keys you've chosen.
 
 ### Sound and vibration
+- Settings, Notifications, Sound explains that notification sounds are Android's, changed in each network's categories, and in-app sounds Heydrun's; Play now plays the sound your network's notifications really use.
 - Repeat alerts, under Notifications, alerts again every 2 minutes for a mention or private message still unread, once up to ten times, as Signal's does.
 - Mute a conversation for 1 hour, 8 hours, 1 day, 1 week, or until you turn it back on, in its settings, or with `/chanset mute 8h`. A pause that ends another day shows its date.
 - Notifications in Settings is grouped under Alerts, Sound, Vibration and While Heydrun is open, with plainer names: Show notifications, In-app sounds, Sound volume and Sound level, and background sounds Like other apps or At Heydrun's sound volume. Notification categories are named plainly too, such as Mentions and File and chat offers.

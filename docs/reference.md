@@ -71,6 +71,19 @@ Your own slash commands. Give each one a name, without the `/`, and the command 
 - **The sounds** are irssi-sound's wherever it has one: messages, your own messages, actions, notices, private messages, joins, parts, quits, and the hilight sound, which Heydrun keeps for your nick. A **highlight word** has its own sound in the same style, two quick rising chirps, so you can tell them apart. Connecting, disconnecting, typing, invites, being kicked, file and chat offers, the notify list, and nick and topic changes have Heydrun's own sounds in irssi-sound's style. Most sounds are by Jeremiah Ticket and Storm Dragon.
 - **Notification categories**: Mentions, Highlight words and Private messages for each network, and under Events: Connection lost, Reconnected, Login failed, Kicked from a channel, Invites (with a Join button), Notify list online and offline, and Transfer failed. Connection lost is said once when a connection you wanted drops, and Reconnected or Login failed replaces it; a disconnect you ask for doesn't notify. Events notify only while Heydrun isn't open, since the app shows them while it is.
 
+### Changing sounds
+
+Heydrun has two sets of sounds, changed in two places. Changing one doesn't change the other.
+
+- **Notification sounds** play while Heydrun isn't on screen. Android keeps them, as it does for every app, so you can use any sound on your phone, including your own ringtones.
+  1. In Settings, Notifications, under Sound, choose **Notification categories**. Android's notification settings for Heydrun open.
+  2. Each network has its own **Mentions**, **Highlight words** and **Private messages**, listed under the network's name. Choose one.
+  3. Choose **Sound** and pick a sound. Do the same for each network you want to change.
+  Here you can also change vibration and importance, or turn a category off. Heydrun's **Play mention sound** and the other Play buttons play the sounds of the network you're in.
+- **In-app sounds** play while Heydrun is open: the conversation on screen, joins, connecting, and mentions and private messages in other conversations. Change them in Settings, Notifications, under While Heydrun is open: each sound has **Change**, to use one of Android's sounds or an audio file instead, or to go back to Heydrun's.
+
+Most messengers work the same way. Signal and WhatsApp also have their own sound setting, which replaces Android's category behind the scenes, since an app can't change a category's sound once Android has it.
+
 ### Alerts
 
 - **Show notifications**, **Mentions and highlight words** and **Private messages** choose what notifies you.
@@ -79,10 +92,10 @@ Your own slash commands. Give each one a name, without the `/`, and the command 
 - **Notify list**: a notification when someone on a network's notify list comes online or goes offline. Add people with `/notify nick`. It works on every server: by MONITOR where the server offers it, otherwise WATCH, otherwise by asking once a minute (ISON), so there someone may show as online up to a minute late.
 - **Conversation bubbles**: message notifications can open the conversation as a floating bubble.
 - **While you're using Heydrun**: on by default. Mentions and private messages in other conversations notify you while Heydrun is open too, posted silently while the app plays the sound. Off, you only hear the sound until you leave the app.
-- **Notification categories** opens Android's settings for each kind of notification. Mentions and private messages start with the same sounds as the app.
 
 ### Sound
 
+- **Notification categories** opens Android's settings for Heydrun, where each network's Mentions, Highlight words and Private messages have their own sound, vibration and importance; see [Changing sounds](#changing-sounds). They start with the same sounds as the app.
 - **Sound for mentions and highlight words**, with **Play mention sound**, **Play highlight word sound** and **Play private message sound** to hear them as Android has them now, including a sound you chose for a category.
 - **Sound in the open conversation**: on by default. A mention or private message in the conversation on screen doesn't notify you, as in most chat apps; this plays its sound anyway, and vibrates if that's on, even with in-app sounds off.
 - **Sound volume** chooses which of Android's volumes Heydrun's sounds use. That decides both the volume control and when they stay quiet:

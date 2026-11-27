@@ -75,7 +75,12 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.isShiftPressed
 import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChange
 import androidx.compose.ui.res.painterResource
@@ -429,8 +434,17 @@ internal fun SingleMessageItem(
                 )
                 // A remote has no dependable long press, so select opens the message
                 // actions there. Touch keeps long press, where a select-to-open row
-                // would fight with tapping links inside the message.
-                .then(if (isTv) Modifier.focusHighlight(RoundedCornerShape(4.dp)) else Modifier)
+                // would fight with tapping links inside the message. A focus ring shows
+                // wherever focus comes from a remote or keyboard.
+                .focusHighlight(RoundedCornerShape(4.dp))
+                // A hardware keyboard (phone, tablet, Chromebook) opens the actions with
+                // Enter, the Menu key or Shift+F10; a touch tap still does nothing.
+                .onPreviewKeyEvent { e ->
+                    val opens = !copyRangeMode && (e.key == Key.Enter || e.key == Key.NumPadEnter ||
+                        e.key == Key.Menu || (e.key == Key.F10 && e.isShiftPressed))
+                    if (opens && e.type == KeyEventType.KeyUp) onLongPress()
+                    opens
+                }
                 // Screen readers: double-tap opens the message actions (a sighted tap on a
                 // phone does nothing, so links inside stay easy to hit), and swipe-to-reply
                 // is offered as a named action. Being outer, this onClick wins over the

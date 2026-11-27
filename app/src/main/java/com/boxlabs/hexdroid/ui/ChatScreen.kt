@@ -1646,151 +1646,22 @@ fun ChatScreen(
     @OptIn(ExperimentalMaterial3Api::class)
     @Composable
     fun NicklistContent(mod: Modifier = Modifier, nickPaneDp: Dp = Dp.Unspecified) {
-        // Linear ramp from 10 sp at the narrowest pane (70 dp) to 20 sp at the widest (280 dp)
-        //   70 dp  → 10.0 sp (portrait narrowest)
-        //  110 dp  → 11.9 sp (landscape min)
-        //  180 dp  → 15.2 sp
-        //  280 dp  → 20.0 sp (landscape max)
-        // The user offset shifts the whole ramp rather than replacing it, so widening
-        // the pane still enlarges the text at any offset.
-        val nickFontOffset = state.settings.nicklistFontOffset.coerceIn(-3, 4).toFloat()
-        val nickFontSp = (
-            if (nickPaneDp == Dp.Unspecified) 14f
-            else (10f + (nickPaneDp.value - 70f) * (10f / 210f)).coerceIn(10f, 20f)
-        ).plus(nickFontOffset).coerceAtLeast(8f)
-        Column(mod.padding(horizontal = 6.dp, vertical = 6.dp), verticalArrangement = Arrangement.spacedBy(0.dp)) {
-            Text(
-                text = pluralStringResource(R.plurals.chat_nicklist_users, nicklist.size, nicklist.size),
-                style = MaterialTheme.typography.labelSmall.copy(fontSize = (nickFontSp - 2f).coerceAtLeast(8f).sp),
-                modifier = Modifier
-                    .semantics { heading() }
-                    .fillMaxWidth()
-                    .padding(bottom = 4.dp),
-                textAlign = androidx.compose.ui.text.style.TextAlign.Center
-            )
-            HorizontalDivider()
-            // Pre-computed sidebar colours with adjacency-conflict nudge.
-            // Declared here (inside NicklistContent) so it captures sortedBaseNicks
-            // and bgLum from the outer composable scope without needing to be passed
-            // as a parameter. Rebuilds only when the nicklist or theme changes.
-            val nicklistColorMap = remember(sortedBaseNicks, bgLum) {
-                val colors = NickColors.nicklistColors(sortedBaseNicks, bgLum)
-                sortedBaseNicks.zip(colors).toMap<String, Color>()
-            }
-
-            LazyColumn(Modifier.fillMaxSize()) {
-                items(nicklist) { n ->
-                    val cleaned = baseNick(n)
-                    val nickDisplayName = metadataDisplayNames[cleaned.lowercase()]
-                        ?.takeIf { !it.equals(cleaned, ignoreCase = true) }
-                    val isAway = awayNicks.contains(cleaned.lowercase())
-                    val isBot = botNicks.contains(cleaned.lowercase())
-                    val nickAvatar = metadataAvatars[cleaned.lowercase()]
-                    val rowState = listOfNotNull(
-                        nickModeName(nickPrefix(n)),
-                        if (isAway) stringResource(R.string.nick_away) else null,
-                    ).joinToString(", ")
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .focusHighlight()
-                            // Away users get a dimmed background tint so they read as
-                            // "present but not at the keyboard" without hiding them.
-                            .background(
-                                if (isAway) MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f)
-                                else Color.Transparent
-                            )
-                            // At least a full touch target tall, even at small nick sizes.
-                            .heightIn(min = 48.dp)
-                            .combinedClickable(
-                                role = Role.Button,
-                                onClick = { openNickActions(n) },
-                                onLongClick = { openNickActions(n) },
-                            )
-                            // Read as "alice, op, away": the mode symbol in words, and the away
-                            // state that is otherwise only a tint and a red or green dot.
-                            .semantics { if (rowState.isNotEmpty()) stateDescription = rowState }
-                            // Scales with the nick font so the gap stays proportional down to the
-                            // 10sp minimum.
-                            .padding(vertical = (nickFontSp * 0.08f).dp)
-                    ) {
-                        // draft/metadata-2 avatar: a small circle before the nick that scales
-                        // with the nick font, so it grows when the member pane is widened.
-                        // Gated by the metadataAvatars map (previews on, https, unproxied).
-                        // A row without an avatar reserves the same width when ANY nick in
-                        // the channel has one, so the nicks stay left-aligned with each other
-                        // instead of stepping in and out as avatars load.
-                        val avatarSize = (nickFontSp + 4f).dp
-                        val avatarGap = (nickFontSp * 0.3f).dp
-                        if (nickAvatar != null) {
-                            var avatarBmp by remember(nickAvatar) { mutableStateOf(RemoteImage.cached(nickAvatar)) }
-                            LaunchedEffect(nickAvatar) { if (avatarBmp == null) avatarBmp = RemoteImage.fetch(nickAvatar) }
-                            avatarBmp?.let { bmp ->
-                                Image(
-                                    bitmap = bmp,
-                                    contentDescription = null,
-                                    filterQuality = FilterQuality.High,
-                                    contentScale = ContentScale.Crop,
-                                    modifier = Modifier
-                                        .padding(end = avatarGap)
-                                        .size(avatarSize)
-                                        .clip(CircleShape)
-                                        .alpha(if (isAway) 0.6f else 1f),
-                                )
-                            } ?: Spacer(Modifier.width(avatarSize + avatarGap))
-                        } else if (state.settings.showNickIcons) {
-                            // No avatar, so the slot carries presence instead of standing
-                            // empty: red for away, green for here.
-                            Box(
-                                modifier = Modifier
-                                    .padding(end = avatarGap)
-                                    .size(avatarSize),
-                                contentAlignment = Alignment.Center,
-                            ) {
-                                Box(
-                                    Modifier
-                                        .size(avatarSize * 0.5f)
-                                        .clip(CircleShape)
-                                        .background(
-                                            if (isAway) Color(0xFFD05A5A) else onlineDotColour()
-                                        )
-                                )
-                            }
-                        } else if (metadataAvatars.isNotEmpty()) {
-                            Spacer(Modifier.width(avatarSize + avatarGap))
-                        }
-                        Text(
-                            n,
-                            color = if (state.settings.colorizeNicks)
-                                metadataNickColor(cleaned.lowercase())
-                                    ?: nicklistColorMap[cleaned.lowercase()]
-                                    ?: NickColors.colorForNick(cleaned.lowercase(), bgLum)
-                            else Color.Unspecified,
-                            fontSize = nickFontSp.sp,
-                            lineHeight = (nickFontSp * 1.15f).sp,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            // Fade an away nick a touch further, on top of the row tint.
-                            modifier = Modifier.alpha(if (isAway) 0.6f else 1f)
-                                .clearAndSetSemantics { contentDescription = cleaned },
-                        )
-// Bot mode: a robot icon marks bot users.
-                        if (isBot) {
-                            Icon(
-                                painter = painterResource(R.drawable.ic_robot_2),
-                                contentDescription = stringResource(R.string.chat_bot_prefix),
-                                tint = botLabelColour(),
-                                modifier = Modifier
-                                    .padding(start = (nickFontSp * 0.2f).dp)
-                                    .size((nickFontSp - 1f).coerceAtLeast(9f).dp)
-                                    .alpha(if (isAway) 0.6f else 1f),
-                            )
-                        }
-                    }
-                }
-            }
-        }
+        NicklistPane(
+            mod = mod,
+            nickPaneDp = nickPaneDp,
+            awayNicks = awayNicks,
+            baseNick = ::baseNick,
+            bgLum = bgLum,
+            botNicks = botNicks,
+            metadataAvatars = metadataAvatars,
+            metadataDisplayNames = metadataDisplayNames,
+            metadataNickColor = ::metadataNickColor,
+            nickPrefix = ::nickPrefix,
+            nicklist = nicklist,
+            sortedBaseNicks = sortedBaseNicks,
+            state = state,
+            openNickActions = ::openNickActions,
+        )
     }
 
     // Fresh listState per buffer — each buffer independently remembers its scroll position.

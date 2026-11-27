@@ -1199,8 +1199,6 @@
     <string name="img_failed_load">Échec du chargement de l\'aperçu</string>
     <string name="img_loading">Chargement de l\'aperçu</string>
     <string name="a11y_loading">Chargement</string>
-    <string name="a11y_shown">Affichée</string>
-    <string name="a11y_hidden">Masquée</string>
     <string name="img_animated">Image animée</string>
     <string name="img_too_large">Aperçu trop volumineux (5 Mo maximum)</string>
     <string name="img_no_media">Aucun média dans ce tweet</string>

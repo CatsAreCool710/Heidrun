@@ -1199,8 +1199,6 @@
     <string name="img_failed_load">プレビューを読み込めませんでした</string>
     <string name="img_loading">プレビューを読み込み中</string>
     <string name="a11y_loading">読み込み中</string>
-    <string name="a11y_shown">表示中</string>
-    <string name="a11y_hidden">非表示</string>
     <string name="img_animated">アニメーション画像</string>
     <string name="img_too_large">プレビューが大きすぎます (最大5MB)</string>
     <string name="img_no_media">このツイートにメディアはありません</string>

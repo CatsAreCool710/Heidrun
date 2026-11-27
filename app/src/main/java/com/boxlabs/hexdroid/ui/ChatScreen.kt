@@ -2513,9 +2513,18 @@ fun ChatScreen(
                     run {
                         val nicklistInteraction = remember { MutableInteractionSource() }
                         val nicklistPressed by nicklistInteraction.collectIsPressedAsState()
-                        // Whether the list is showing, as a pane or as the sheet, said with the button.
+                        // Whether the list is showing, as a pane or as the sheet: read as expanded or
+                        // collapsed, the usual state for a button that shows and hides a panel.
                         val nicklistShown = if (isWide || state.settings.portraitNicklistOverlay) state.showNickList else showNickSheet
-                        val nicklistState = stringResource(if (nicklistShown) R.string.a11y_shown else R.string.a11y_hidden)
+                        val toggleNickList = {
+                            if (isWide || state.settings.portraitNicklistOverlay) {
+                                onToggleNickList()
+                            } else {
+                                val next = !showNickSheet
+                                showNickSheet = next
+                                if (next) onRefreshNicklist()
+                            }
+                        }
                         Box(
                             modifier = Modifier
                                 .minimumInteractiveComponentSize()
@@ -2524,19 +2533,14 @@ fun ChatScreen(
                                 .alpha(if (isChannel) 1f else 0.4f)
                                 .then(
                                     if (isChannel) {
-                                        Modifier.focusHighlight(CircleShape).semantics { stateDescription = nicklistState }.clickable(
+                                        Modifier.focusHighlight(CircleShape).semantics {
+                                            if (nicklistShown) collapse { toggleNickList(); true }
+                                            else expand { toggleNickList(); true }
+                                        }.clickable(
                                             role = Role.Button,
                                             interactionSource = nicklistInteraction,
                                             indication = ripple(bounded = false),
-                                            onClick = {
-                                                if (isWide || state.settings.portraitNicklistOverlay) {
-                                                    onToggleNickList()
-                                                } else {
-                                                    val next = !showNickSheet
-                                                    showNickSheet = next
-                                                    if (next) onRefreshNicklist()
-                                                }
-                                            }
+                                            onClick = toggleNickList,
                                         )
                                     } else Modifier.semantics(mergeDescendants = true) {
                                         // Read as a disabled button, not only shown faded.

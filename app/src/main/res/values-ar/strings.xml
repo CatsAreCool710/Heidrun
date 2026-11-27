@@ -1199,8 +1199,6 @@
     <string name="img_failed_load">فشل تحميل المعاينة</string>
     <string name="img_loading">جارٍ تحميل المعاينة</string>
     <string name="a11y_loading">جارٍ التحميل</string>
-    <string name="a11y_shown">ظاهرة</string>
-    <string name="a11y_hidden">مخفية</string>
     <string name="img_animated">صورة متحركة</string>
     <string name="img_too_large">المعاينة كبيرة جداً (الحد الأقصى 5 ميجابايت)</string>
     <string name="img_no_media">لا توجد وسائط في هذه التغريدة</string>

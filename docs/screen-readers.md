@@ -12,22 +12,25 @@ The chat has headings: one for each day (Today, Yesterday, or the date) and one 
 
 **Double-tap a message** to open Message actions. Depending on the message and the server, it offers:
 
-- Reactions: common emoji, Custom reaction, and See who reacted.
+- Reactions, on servers that support them: common emoji, Custom reaction, and See who reacted.
 - Reply to, followed by the sender's nick.
 - Copy, which copies this message.
 - Copy messages…, which lets you select several messages to copy at once. While selecting, each message says whether it's selected, and double-tapping it selects or unselects it.
-- Delete message, which removes your message for everyone, if the server supports it.
+- Delete message, on servers that support it, which removes the message for everyone. It asks first, and the server decides whose messages you may delete.
 
 Some actions are also on the message itself, in your screen reader's actions menu (in TalkBack, swipe up then right, or tap with three fingers):
 
 - **Reply to**, followed by the sender's nick.
+- **Copy**.
+- **Custom reaction**, on servers that support reactions.
+- **Delete message**, on servers that support it. It asks first.
 - **Open**, followed by the address, once for each link in the message.
 - **Join**, followed by the channel, once for each #channel the message mentions.
 - **Options for**, followed by the sender's nick: whois, private message, ignore and the rest.
 
 Links are real links, so they also appear in TalkBack's Links menu.
 
-A message you've sent that is still on its way says "Sending".
+A message you've sent that is still on its way says "Sending". One the server refused says "Not delivered", and a notice at the bottom of the screen says so too, with **Send again**.
 
 ## Reviewing messages from the message field
 
@@ -115,12 +118,21 @@ The vibrations use textures TalkBack doesn't, so they stand out from its taps: a
 - Screens and sheets announce their names when they open, and screen titles are headings, so you can move by heading.
 - Lists say which item is selected. Sections say whether they're expanded or collapsed. Buttons that can't be used right now say they're disabled.
 - Connection status is announced as it changes.
+- Drop-down fields say whether they're expanded or collapsed, and the current choice in their list is read as selected.
+- Settings switches are read with their description, as one item.
+- Each conversation in the conversation list, and each conversation tab, has **Close** in its actions menu, rather than a separate button after it.
+- Each person in the user list has **Open private chat**, **Whois** and **Mention** in its actions menu; double-tap for everything else.
+- When a sheet or menu closes, focus goes back to what opened it: the message, the person in the user list, the channel tools button, or the message field after choosing a colour or emoji.
+- Fields with a length limit say how much is used, such as "37 of 200 characters". Password fields have a **Show** button, and follow Android's Show passwords setting.
+- Each file transfer, and each file or chat offer, is one item, saying whether it's incoming or outgoing.
 
 ## Reordering
 
 Networks can be dragged into a different order. With a screen reader, use the **Move up** and **Move down** actions instead. They're on each network on the Networks screen, and on the drag handles in the buffer list.
 
 The floating chat window has **Smaller** and **Larger** actions to resize it.
+
+The dividers beside the side panes, in landscape and with the side nicklist in portrait, are named **Resize conversation list** and **Resize user list**. They adjust like a slider (in TalkBack, swipe up or down, or use the volume keys), and have **Wider** and **Narrower** actions.
 
 ## Typing
 
@@ -161,6 +173,8 @@ With a Bluetooth or USB keyboard, Heydrun's keys are irssi-style: the same ideas
 
 Every key that isn't line editing can be changed in Settings, Accessibility, under Keyboard shortcuts, and Previous buffer with activity can be given a key there too. For irssi's own layout, set the number keys for buffers to Alt: Alt+1 to Alt+0, and Alt+Q to Alt+O for 11 to 19. That works best with your screen reader's key set to something other than Alt, such as Meta or Insert. irssi-style commands work too: `/window 3`, `/window goto rust`, `/window next`, `/window prev`, `/window list` and `/window close`, and the short forms `/w`, `/wc`, `/j` and `/q`.
 
+The keys that can be changed are also in Android's keyboard shortcuts list: press Meta+/ (Search+/ on a Chromebook) to hear them, under Heydrun.
+
 Up and Down only recall messages when the cursor is on the first line, so they still move the cursor in a message with several lines.
 
 Links can be reached with the keyboard.
@@ -187,5 +201,3 @@ Almost everything in Heydrun's menus is also a slash command, which can be quick
 ## The intro tour
 
 The intro tour shows the main screens one step at a time. Each step moves your screen reader to its title, so swiping reads the step's text and then its buttons: Back, Next (Done on the last), and Skip. The screen behind is hidden while the tour runs. With a keyboard, Page Down goes on, Page Up goes back, and Escape skips. Run it again from Settings, under Intro tour.
-
-Messages that mention you have a coloured bar down their left edge and the sender in bold, and are read with "Mentions you".

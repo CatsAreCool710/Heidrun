@@ -347,7 +347,7 @@
     <string name="settings_cat_irc_desc">Bağlantı, uzakta, çıkış mesajları, yok sayma listesi, betikler</string>
     <string name="settings_cat_notifications_desc">Uyarılar, ses ve titreşim</string>
     <string name="settings_cat_logging_desc">Sohbet günlükleri, klasör ve saklama</string>
-    <string name="settings_cat_privacy_desc">Bağlantı onayı, yazma, okundu bilgisi, CTCP yanıtları</string>
+    <string name="settings_cat_privacy_desc">İzinler, bağlantı onayı, yazma, okundu bilgisi, CTCP yanıtları</string>
     <string name="settings_cat_history_desc">Sunucu tarafı geçmiş oynatma</string>
     <string name="settings_cat_transfers_desc">DCC gönderme, alma ve bağlantı noktaları</string>
     <string name="settings_cat_backup_desc">Ayarlarınızı dışa aktarın veya geri yükleyin</string>

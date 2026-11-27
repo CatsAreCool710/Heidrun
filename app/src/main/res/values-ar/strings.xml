@@ -347,7 +347,7 @@
     <string name="settings_cat_irc_desc">الاتصال والغياب ورسائل الخروج وقائمة التجاهل والنصوص البرمجية</string>
     <string name="settings_cat_notifications_desc">التنبيهات والصوت والاهتزاز</string>
     <string name="settings_cat_logging_desc">سجلات الدردشة والمجلد ومدة الاحتفاظ</string>
-    <string name="settings_cat_privacy_desc">التحقق من الروابط والكتابة وإيصالات القراءة وردود CTCP</string>
+    <string name="settings_cat_privacy_desc">الأذونات والتحقق من الروابط والكتابة وإيصالات القراءة وردود CTCP</string>
     <string name="settings_cat_history_desc">تشغيل السجل من الخادم</string>
     <string name="settings_cat_transfers_desc">إرسال واستقبال DCC والمنافذ</string>
     <string name="settings_cat_backup_desc">تصدير الإعدادات أو استعادتها</string>

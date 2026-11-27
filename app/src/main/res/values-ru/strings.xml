@@ -347,7 +347,7 @@
     <string name="settings_cat_irc_desc">Подключение, отсутствие, сообщения выхода, игнор-лист, скрипты</string>
     <string name="settings_cat_notifications_desc">Оповещения, звук и вибрация</string>
     <string name="settings_cat_logging_desc">Журналы чата, папка и хранение</string>
-    <string name="settings_cat_privacy_desc">Проверка ссылок, набор текста, отчёты о прочтении, ответы CTCP</string>
+    <string name="settings_cat_privacy_desc">Разрешения, проверка ссылок, набор текста, отчёты о прочтении, ответы CTCP</string>
     <string name="settings_cat_history_desc">Воспроизведение истории с сервера</string>
     <string name="settings_cat_transfers_desc">Отправка и приём DCC, порты</string>
     <string name="settings_cat_backup_desc">Экспорт или восстановление настроек</string>

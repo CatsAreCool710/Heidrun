@@ -351,7 +351,7 @@
     <string name="settings_cat_irc_desc">Connection, away, quit messages, ignore list, scripts</string>
     <string name="settings_cat_notifications_desc">Alerts, sound and vibration</string>
     <string name="settings_cat_logging_desc">Chat logs, folder and retention</string>
-    <string name="settings_cat_privacy_desc">Link checks, typing, read receipts, CTCP replies</string>
+    <string name="settings_cat_privacy_desc">Permissions, link checks, typing, read receipts, CTCP replies</string>
     <string name="settings_cat_history_desc">Server-side history playback</string>
     <string name="settings_cat_transfers_desc">DCC sending, receiving and ports</string>
     <string name="settings_cat_backup_desc">Export or restore your settings</string>

@@ -347,7 +347,7 @@
     <string name="settings_cat_irc_desc">Kapcsolat, távollét, kilépési üzenetek, tiltólista, szkriptek</string>
     <string name="settings_cat_notifications_desc">Riasztások, hang és rezgés</string>
     <string name="settings_cat_logging_desc">Csevegésnaplók, mappa és megőrzés</string>
-    <string name="settings_cat_privacy_desc">Linkellenőrzés, gépelés, olvasási visszaigazolás, CTCP-válaszok</string>
+    <string name="settings_cat_privacy_desc">Engedélyek, linkellenőrzés, gépelés, olvasási visszaigazolás, CTCP-válaszok</string>
     <string name="settings_cat_history_desc">Kiszolgálóoldali előzmények lejátszása</string>
     <string name="settings_cat_transfers_desc">DCC küldés, fogadás és portok</string>
     <string name="settings_cat_backup_desc">Beállítások exportálása vagy visszaállítása</string>

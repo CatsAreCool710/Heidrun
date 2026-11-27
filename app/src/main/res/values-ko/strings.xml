@@ -347,7 +347,7 @@
     <string name="settings_cat_irc_desc">연결, 자리 비움, 종료 메시지, 무시 목록, 스크립트</string>
     <string name="settings_cat_notifications_desc">알림, 소리, 진동</string>
     <string name="settings_cat_logging_desc">채팅 로그, 폴더, 보관 기간</string>
-    <string name="settings_cat_privacy_desc">링크 확인, 입력 중 표시, 읽음 확인, CTCP 응답</string>
+    <string name="settings_cat_privacy_desc">권한, 링크 확인, 입력 중 표시, 읽음 확인, CTCP 응답</string>
     <string name="settings_cat_history_desc">서버 측 기록 재생</string>
     <string name="settings_cat_transfers_desc">DCC 보내기, 받기, 포트</string>
     <string name="settings_cat_backup_desc">설정 내보내기 또는 복원</string>

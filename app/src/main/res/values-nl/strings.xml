@@ -347,7 +347,7 @@
     <string name="settings_cat_irc_desc">Verbinding, afwezig, quitberichten, negeerlijst, scripts</string>
     <string name="settings_cat_notifications_desc">Meldingen, geluid en trillen</string>
     <string name="settings_cat_logging_desc">Chatlogboeken, map en bewaartermijn</string>
-    <string name="settings_cat_privacy_desc">Linkcontrole, typen, leesbevestigingen, CTCP-antwoorden</string>
+    <string name="settings_cat_privacy_desc">Machtigingen, linkcontrole, typen, leesbevestigingen, CTCP-antwoorden</string>
     <string name="settings_cat_history_desc">Geschiedenisweergave vanaf de server</string>
     <string name="settings_cat_transfers_desc">DCC verzenden, ontvangen en poorten</string>
     <string name="settings_cat_backup_desc">Instellingen exporteren of herstellen</string>

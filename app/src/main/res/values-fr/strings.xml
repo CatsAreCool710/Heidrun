@@ -347,7 +347,7 @@
     <string name="settings_cat_irc_desc">Connexion, absence, messages de départ, liste d\'ignorés, scripts</string>
     <string name="settings_cat_notifications_desc">Alertes, son et vibration</string>
     <string name="settings_cat_logging_desc">Journaux de chat, dossier et conservation</string>
-    <string name="settings_cat_privacy_desc">Vérification des liens, saisie, accusés de lecture, réponses CTCP</string>
+    <string name="settings_cat_privacy_desc">Autorisations, vérification des liens, saisie, accusés de lecture, réponses CTCP</string>
     <string name="settings_cat_history_desc">Lecture de l\'historique côté serveur</string>
     <string name="settings_cat_transfers_desc">Envoi et réception DCC, ports</string>
     <string name="settings_cat_backup_desc">Exporter ou restaurer vos paramètres</string>

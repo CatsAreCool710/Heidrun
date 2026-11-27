@@ -347,7 +347,7 @@
     <string name="settings_cat_irc_desc">Conexión, ausencia, mensajes de salida, lista de ignorados, scripts</string>
     <string name="settings_cat_notifications_desc">Avisos, sonido y vibración</string>
     <string name="settings_cat_logging_desc">Registros de chat, carpeta y retención</string>
-    <string name="settings_cat_privacy_desc">Avisos de enlaces, escritura, confirmaciones de lectura, respuestas CTCP</string>
+    <string name="settings_cat_privacy_desc">Permisos, avisos de enlaces, escritura, confirmaciones de lectura, respuestas CTCP</string>
     <string name="settings_cat_history_desc">Reproducción del historial del servidor</string>
     <string name="settings_cat_transfers_desc">Envío y recepción DCC, y puertos</string>
     <string name="settings_cat_backup_desc">Exporta o restaura tus ajustes</string>

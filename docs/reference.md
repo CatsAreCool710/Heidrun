@@ -100,6 +100,7 @@ Seven groups: How messages read, Read aloud, Spoken alerts, Vision, Hearing, Int
 
 ## Privacy
 
+- **Review permissions**: opens the permissions screen again, with what each permission is for: notifications, staying connected, and devices on your network.
 - **Ask before opening IRC links**: an `irc://` or `ircs://` link from a web page or another app asks before it connects to a saved network or joins a channel.
 - **Send typing indicators**: lets others see when you're typing. Off by default.
 - **Show others' typing indicators**.

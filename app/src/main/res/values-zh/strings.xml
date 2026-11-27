@@ -347,7 +347,7 @@
     <string name="settings_cat_irc_desc">连接、离开、退出消息、忽略列表、脚本</string>
     <string name="settings_cat_notifications_desc">提醒、声音和振动</string>
     <string name="settings_cat_logging_desc">聊天日志、文件夹和保留时长</string>
-    <string name="settings_cat_privacy_desc">链接确认、输入状态、已读回执、CTCP 回复</string>
+    <string name="settings_cat_privacy_desc">权限、链接确认、输入状态、已读回执、CTCP 回复</string>
     <string name="settings_cat_history_desc">服务器端历史回放</string>
     <string name="settings_cat_transfers_desc">DCC 发送、接收和端口</string>
     <string name="settings_cat_backup_desc">导出或恢复你的设置</string>

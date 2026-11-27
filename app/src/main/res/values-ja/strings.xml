@@ -347,7 +347,7 @@
     <string name="settings_cat_irc_desc">接続、離席、終了メッセージ、無視リスト、スクリプト</string>
     <string name="settings_cat_notifications_desc">アラート、音、バイブレーション</string>
     <string name="settings_cat_logging_desc">チャットログ、フォルダ、保存期間</string>
-    <string name="settings_cat_privacy_desc">リンクの確認、入力中表示、既読通知、CTCP 応答</string>
+    <string name="settings_cat_privacy_desc">権限、リンクの確認、入力中表示、既読通知、CTCP 応答</string>
     <string name="settings_cat_history_desc">サーバー側履歴の再生</string>
     <string name="settings_cat_transfers_desc">DCCの送受信とポート</string>
     <string name="settings_cat_backup_desc">設定のエクスポートと復元</string>

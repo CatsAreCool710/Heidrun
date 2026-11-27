@@ -22,6 +22,8 @@ package com.boxlabs.hexdroid.ui
 
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
@@ -47,6 +49,19 @@ internal fun LazyListScope.privacySettings(
     onePage: Boolean,
 ) {
 if (onePage) item(key = "hdr_PRIVACY") { OnePageHeader(SettingsCategory.PRIVACY) }
+
+// First, as Android's own privacy settings put their permission manager: the permissions
+// screen again, with what each permission is for.
+item(key = "review_permissions") {
+    Column(Modifier.fillMaxWidth()) {
+        OutlinedButton(
+            onClick = { onUpdate { copy(permissionsStepDone = false) } },
+            modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
+        ) { Text(stringResource(R.string.setting_review_permissions)) }
+        Text(stringResource(R.string.setting_review_permissions_desc), style = MaterialTheme.typography.bodySmall)
+    }
+}
+
 
 item(key = "confirm_irc_links") {
     Column(Modifier.fillMaxWidth()) {

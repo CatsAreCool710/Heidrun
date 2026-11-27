@@ -91,7 +91,7 @@ fun PermissionsScreen(onContinue: () -> Unit) {
     var lanDenied by remember { mutableStateOf(false) }
     var npAllowed by remember { mutableStateOf(nowPlayingAllowed(ctx)) }
 
-    // The user may change either one in Android's settings and come back.
+    // The user may change any of them in Android's settings and come back.
     val lifecycleOwner = LocalLifecycleOwner.current
     DisposableEffect(lifecycleOwner) {
         val obs = LifecycleEventObserver { _, event ->
@@ -180,6 +180,25 @@ fun PermissionsScreen(onContinue: () -> Unit) {
                 buttonLabel = stringResource(R.string.perm_allow),
                 buttonDescription = stringResource(R.string.perm_allow_battery),
             ) { requestUnrestrictedBattery(ctx) }
+            // Some makers add their own battery limits on top of Android's, so say so before
+            // offering the tips, as Tasker does.
+            val tipsDescription = stringResource(R.string.battery_phone_tips_cd)
+            Spacer(Modifier.height(8.dp))
+            Text(
+                stringResource(R.string.battery_maker_note),
+                style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier.fillMaxWidth(),
+            )
+            TextButton(
+                onClick = {
+                    ctx.startActivityOrToast(
+                        Intent(Intent.ACTION_VIEW, Uri.parse(dontKillMyAppUrl())).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    )
+                },
+                modifier = Modifier.focusHighlight(RoundedCornerShape(50)).semantics {
+                    contentDescription = tipsDescription
+                },
+            ) { Text(stringResource(R.string.battery_phone_tips)) }
             // Android 17 and later ask separately for reaching devices on the home network. It's
             // also asked for when first needed; here it can be allowed ahead, knowing why.
             if (Build.VERSION.SDK_INT >= 37) {
@@ -221,25 +240,6 @@ fun PermissionsScreen(onContinue: () -> Unit) {
                 if (detail == null || detail.resolveActivity(ctx.packageManager) == null) ctx.startActivityOrToast(list)
                 else ctx.startActivityOrToast(detail)
             }
-            // Some makers add their own battery limits on top of Android's, so say so before
-            // offering the tips, as Tasker does.
-            val tipsDescription = stringResource(R.string.battery_phone_tips_cd)
-            Spacer(Modifier.height(8.dp))
-            Text(
-                stringResource(R.string.battery_maker_note),
-                style = MaterialTheme.typography.bodyMedium,
-                modifier = Modifier.fillMaxWidth(),
-            )
-            TextButton(
-                onClick = {
-                    ctx.startActivityOrToast(
-                        Intent(Intent.ACTION_VIEW, Uri.parse(dontKillMyAppUrl())).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                    )
-                },
-                modifier = Modifier.focusHighlight(RoundedCornerShape(50)).semantics {
-                    contentDescription = tipsDescription
-                },
-            ) { Text(stringResource(R.string.battery_phone_tips)) }
             Spacer(Modifier.height(16.dp))
             Text(
                 text = stringResource(R.string.perm_later),

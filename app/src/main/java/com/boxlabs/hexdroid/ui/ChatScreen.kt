@@ -1669,8 +1669,8 @@ fun ChatScreen(
                                 if (isAway) MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f)
                                 else Color.Transparent
                             )
-                            // At least 32dp tall, so a row is a fair target even at small nick sizes.
-                            .heightIn(min = 32.dp)
+                            // At least a full touch target tall, even at small nick sizes.
+                            .heightIn(min = 48.dp)
                             .combinedClickable(
                                 role = Role.Button,
                                 onClick = { openNickActions(n) },

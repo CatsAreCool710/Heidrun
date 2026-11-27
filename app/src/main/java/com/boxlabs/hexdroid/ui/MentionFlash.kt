@@ -63,10 +63,13 @@ internal suspend fun androidx.compose.foundation.lazy.LazyListState.scrollByMoti
     if (reduce) scrollBy(px) else animateScrollBy(px)
 }
 
-/** The height of a small tappable row (a reply quote, folded joins): taller with Larger touch targets. */
+/**
+ * The height of a small tappable row (a reply quote, folded joins): Android's 48dp touch target,
+ * or more with Larger touch targets.
+ */
 @Composable
 internal fun smallRowHeight(): androidx.compose.ui.unit.Dp =
-    if (androidx.compose.material3.LocalMinimumInteractiveComponentSize.current > 48.dp) 48.dp else 32.dp
+    androidx.compose.material3.LocalMinimumInteractiveComponentSize.current.coerceAtLeast(48.dp)
 
 /**
  * Draws a thick frame of [color] round everything, for a moment, each time [events] fires: a

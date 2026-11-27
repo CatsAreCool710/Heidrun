@@ -66,7 +66,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.boxlabs.hexdroid.BouncerKind
@@ -465,6 +464,7 @@ private fun BouncerNetworkDialog(
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
+                var showPass by remember { mutableStateOf(false) }
                 OutlinedTextField(
                     value = pass,
                     onValueChange = { pass = it },
@@ -473,9 +473,10 @@ private fun BouncerNetworkDialog(
                         { Text(stringResource(R.string.bouncer_net_field_pass_keep)) }
                     } else null,
                     singleLine = true,
-                    visualTransformation = PasswordVisualTransformation(),
+                    visualTransformation = secretTransformation(showPass, pass),
+                    trailingIcon = { SecretToggle(showPass) { showPass = it } },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().secretField(showPass),
                 )
                 if (adding) {
                     Row(

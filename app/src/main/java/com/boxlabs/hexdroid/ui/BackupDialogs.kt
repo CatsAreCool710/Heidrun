@@ -44,7 +44,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import com.boxlabs.hexdroid.R
 import com.boxlabs.hexdroid.data.BackupCrypto
@@ -81,31 +80,35 @@ fun ExportBackupDialog(onExport: (passphrase: String?) -> Unit, onDismiss: () ->
                 }
                 if (include) {
                     val shortText = stringResource(R.string.backup_passphrase_short, BackupCrypto.MIN_PASSPHRASE_LENGTH)
+                    var showPass by remember { mutableStateOf(false) }
                     OutlinedTextField(
                         value = pass,
                         onValueChange = { pass = it },
                         label = { Text(stringResource(R.string.backup_passphrase)) },
                         singleLine = true,
-                        visualTransformation = PasswordVisualTransformation(),
+                        visualTransformation = secretTransformation(showPass, pass),
+                        trailingIcon = { SecretToggle(showPass) { showPass = it } },
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                         isError = pass.isNotEmpty() && tooShort,
                         supportingText = { Text(stringResource(R.string.backup_passphrase_short, BackupCrypto.MIN_PASSPHRASE_LENGTH)) },
-                        modifier = Modifier.fillMaxWidth().semantics {
+                        modifier = Modifier.fillMaxWidth().secretField(showPass).semantics {
                             if (pass.isNotEmpty() && tooShort) error(shortText)
                         },
                     )
+                    var showRepeat by remember { mutableStateOf(false) }
                     OutlinedTextField(
                         value = repeat,
                         onValueChange = { repeat = it },
                         label = { Text(stringResource(R.string.backup_passphrase_confirm)) },
                         singleLine = true,
-                        visualTransformation = PasswordVisualTransformation(),
+                        visualTransformation = secretTransformation(showRepeat, repeat),
+                        trailingIcon = { SecretToggle(showRepeat) { showRepeat = it } },
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                         isError = repeat.isNotEmpty() && mismatch,
                         supportingText = if (repeat.isNotEmpty() && mismatch) {
                             { Text(stringResource(R.string.backup_passphrase_mismatch)) }
                         } else null,
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().secretField(showRepeat),
                     )
                 }
             }
@@ -140,18 +143,20 @@ fun RestorePassphraseDialog(
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text(stringResource(R.string.restore_passphrase_body))
+                var showPass by remember { mutableStateOf(false) }
                 OutlinedTextField(
                     value = pass,
                     onValueChange = { pass = it },
                     label = { Text(stringResource(R.string.backup_passphrase)) },
                     singleLine = true,
-                    visualTransformation = PasswordVisualTransformation(),
+                    visualTransformation = secretTransformation(showPass, pass),
+                    trailingIcon = { SecretToggle(showPass) { showPass = it } },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                     isError = wrong,
                     supportingText = if (wrong) {
                         { Text(stringResource(R.string.restore_passphrase_wrong)) }
                     } else null,
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().secretField(showPass),
                 )
                 TextButton(onClick = onRestoreWithout, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
                     Text(stringResource(R.string.restore_without_passwords))

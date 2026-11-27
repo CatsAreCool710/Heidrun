@@ -46,7 +46,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.boxlabs.hexdroid.IrcViewModel
@@ -189,26 +188,30 @@ fun RegistrationDialog(
                             modifier = Modifier.fillMaxWidth(),
                             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next, keyboardType = KeyboardType.Email),
                         )
+                        var showPassword by remember { mutableStateOf(false) }
                         OutlinedTextField(
                             value = password,
                             onValueChange = { password = it },
                             label = { Text(stringResource(R.string.register_password)) },
                             singleLine = true,
-                            visualTransformation = PasswordVisualTransformation(),
-                            modifier = Modifier.fillMaxWidth(),
+                            visualTransformation = secretTransformation(showPassword, password),
+                            trailingIcon = { SecretToggle(showPassword) { showPassword = it } },
+                            modifier = Modifier.fillMaxWidth().secretField(showPassword),
                             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next, keyboardType = KeyboardType.Password),
                         )
+                        var showConfirm by remember { mutableStateOf(false) }
                         OutlinedTextField(
                             value = confirm,
                             onValueChange = { confirm = it },
                             label = { Text(stringResource(R.string.register_password_confirm)) },
                             singleLine = true,
-                            visualTransformation = PasswordVisualTransformation(),
+                            visualTransformation = secretTransformation(showConfirm, confirm),
+                            trailingIcon = { SecretToggle(showConfirm) { showConfirm = it } },
                             isError = confirm.isNotEmpty() && confirm != password,
                             supportingText = if (confirm.isNotEmpty() && confirm != password) {
                                 { Text(stringResource(R.string.register_password_mismatch)) }
                             } else null,
-                            modifier = Modifier.fillMaxWidth(),
+                            modifier = Modifier.fillMaxWidth().secretField(showConfirm),
                             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done, keyboardType = KeyboardType.Password),
                         )
                     }

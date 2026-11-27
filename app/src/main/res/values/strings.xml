@@ -2012,6 +2012,10 @@
     <string name="cmd_ame">Send an action to all open channels</string>
     <string name="cmd_join">Join a channel</string>
     <string name="cmd_part">Leave a channel</string>
+    <string name="cmd_detach">Leave a channel here only: ZNC or soju stays in it and keeps its history; /join brings it back</string>
+    <string name="detach_not_bouncer">/detach works through ZNC or soju, which stay in the channel for you. To leave it, use /part.</string>
+    <string name="menu_detach">Detach from channel</string>
+    <string name="chat_cd_detach_label">Detach from %1$s</string>
     <string name="cmd_cycle">Rejoin a channel (part then join)</string>
     <string name="cmd_topic">Show or set the channel topic</string>
     <string name="cmd_invite">Invite a user to a channel</string>

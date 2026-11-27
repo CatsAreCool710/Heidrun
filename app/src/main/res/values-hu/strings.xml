@@ -2022,6 +2022,10 @@
     <string name="cmd_ame">Akció küldése minden nyitott csatornára</string>
     <string name="cmd_join">Belépés egy csatornára</string>
     <string name="cmd_part">Kilépés egy csatornáról</string>
+    <string name="cmd_detach">Csatorna elhagyása csak itt: a ZNC vagy a soju bent marad és megőrzi az előzményeket; a /join visszahozza</string>
+    <string name="detach_not_bouncer">A /detach ZNC-n vagy sojun keresztül működik, amelyek bent maradnak helyetted. Kilépéshez használd a /part parancsot.</string>
+    <string name="menu_detach">Leválás a csatornáról</string>
+    <string name="chat_cd_detach_label">Leválás innen: %1$s</string>
     <string name="cmd_cycle">Újbóli belépés egy csatornára (kilépés, majd belépés)</string>
     <string name="cmd_topic">A csatorna topikjának megjelenítése vagy beállítása</string>
     <string name="cmd_invite">Felhasználó meghívása egy csatornára</string>

@@ -2022,6 +2022,10 @@
     <string name="cmd_ame">Wysyła akcję na wszystkie otwarte kanały</string>
     <string name="cmd_join">Wchodzi na kanał</string>
     <string name="cmd_part">Opuszcza kanał</string>
+    <string name="cmd_detach">Opuść kanał tylko tutaj: ZNC lub soju zostaje na nim i zachowuje historię; /join go przywraca</string>
+    <string name="detach_not_bouncer">/detach działa przez ZNC lub soju, które zostają na kanale za ciebie. Aby wyjść, użyj /part.</string>
+    <string name="menu_detach">Odłącz od kanału</string>
+    <string name="chat_cd_detach_label">Odłącz od %1$s</string>
     <string name="cmd_cycle">Wchodzi ponownie na kanał (wyjście i wejście)</string>
     <string name="cmd_topic">Pokazuje lub ustawia temat kanału</string>
     <string name="cmd_invite">Zaprasza użytkownika na kanał</string>

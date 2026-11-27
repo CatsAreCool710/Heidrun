@@ -84,6 +84,7 @@ internal val IRC_COMMANDS = listOf(
     IrcCommand("join", "/join <channel> [key]", R.string.cmd_join),
     IrcCommand("j", "/j <channel> [key]", R.string.cmd_join),
     IrcCommand("part", "/part [channel] [reason]", R.string.cmd_part),
+    IrcCommand("detach", "/detach [channel]", R.string.cmd_detach),
     IrcCommand("cycle", "/cycle [channel]", R.string.cmd_cycle),
     IrcCommand("topic", "/topic [new topic]", R.string.cmd_topic),
     IrcCommand("invite", "/invite <nick> [channel]", R.string.cmd_invite),

@@ -139,6 +139,7 @@ fun BufferRow(
     indent: Dp,
     closable: Boolean,
     onClose: () -> Unit,
+    onDetach: (() -> Unit)? = null,
     lagLabel: String? = null,
     lagProgress: Float? = null,
     networkIconUrl: String? = null,
@@ -151,6 +152,7 @@ fun BufferRow(
         indent = indent,
         closable = closable,
         onClose = onClose,
+        onDetach = onDetach,
         lagLabel = lagLabel,
         lagProgress = lagProgress,
         networkIconUrl = networkIconUrl,
@@ -568,6 +570,7 @@ fun BufferRow(
                             key = k, label = nm, selected = selected,
                             meta = state.buffers[k], indent = 14.dp,
                             closable = true, onClose = { onSend("/closekey $k") },
+                            onDetach = if (canDetach(state, k, splitKey)) ({ onSend("/detach $k") }) else null,
                         )
                     }
                 }
@@ -716,6 +719,7 @@ fun BufferRow(
                                         indent = item.indent,
                                         closable = closable,
                                         onClose = { onSend("/closekey ${item.key}") },
+                                        onDetach = if (closable && canDetach(state, item.key, splitKey)) ({ onSend("/detach ${item.key}") }) else null,
                                         lagLabel = lag?.first,
                                         lagProgress = lag?.second,
                                         networkIconUrl = if (item.isNetworkHeader && item.netId != null)

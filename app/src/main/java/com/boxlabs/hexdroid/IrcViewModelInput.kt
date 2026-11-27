@@ -1042,6 +1042,28 @@ private suspend fun IrcViewModel.runSingleInput(
                 return
             }
 
+            "detach" -> {
+                // /detach [#chan | net::#chan]: leave the channel here while the bouncer stays in
+                // it. soju takes "PART #chan detach", ZNC its own DETACH; /join reattaches.
+                val arg = cmdLine.substringAfter(' ', "").trim().substringBefore(' ')
+                val (targetNet, chan) = when {
+                    arg.contains("::") -> splitKey(arg)
+                    arg.isNotBlank() -> netId to arg
+                    else -> netId to bufferName
+                }
+                if (!isChannelOnNet(targetNet, chan)) {
+                    append(currentKey, from = null, text = "*** " + appContext.getString(R.string.cmd_detach), isLocal = true, doNotify = false)
+                    return
+                }
+                val cli = runtimes[targetNet]?.client
+                when (detachBouncer(targetNet)) {
+                    BouncerKind.SOJU -> cli?.let { viewModelScope.launch { runCatching { it.sendRaw("PART $chan detach") } } }
+                    BouncerKind.ZNC -> cli?.let { viewModelScope.launch { runCatching { it.sendRaw("DETACH $chan") } } }
+                    else -> append(currentKey, from = null, text = "*** " + appContext.getString(R.string.detach_not_bouncer), isLocal = true, doNotify = false)
+                }
+                return
+            }
+
             "closekey" -> {
                 // Internal helper used by the sidebar X button: /closekey <netId>::<buffer>
                 val arg = cmdLine.substringAfter(' ', "").trim()

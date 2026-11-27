@@ -2022,6 +2022,10 @@
     <string name="cmd_ame">向所有打开的频道发送动作</string>
     <string name="cmd_join">加入频道</string>
     <string name="cmd_part">离开频道</string>
+    <string name="cmd_detach">仅在此处离开频道：ZNC 或 soju 会留在频道中并保留历史；/join 可恢复</string>
+    <string name="detach_not_bouncer">/detach 需通过替你留在频道中的 ZNC 或 soju 使用。要离开频道，请用 /part。</string>
+    <string name="menu_detach">从频道分离</string>
+    <string name="chat_cd_detach_label">从 %1$s 分离</string>
     <string name="cmd_cycle">重新加入频道（先退出再加入）</string>
     <string name="cmd_topic">查看或设置频道主题</string>
     <string name="cmd_invite">邀请用户加入频道</string>

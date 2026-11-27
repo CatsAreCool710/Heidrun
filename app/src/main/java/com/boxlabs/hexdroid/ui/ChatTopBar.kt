@@ -480,6 +480,9 @@ internal fun ChatTopBar(
                                 add(MenuEntry(stringResource(
                                     if (isChannel) R.string.menu_channel_settings else R.string.menu_conversation_settings
                                 )) { onOverflowExpandedChange(false); onShowChannelSettingsChange(true) })
+                                if (isChannel && canDetach(state, "$selNetId::$selBufName") { k: String -> k.substringBefore("::") to k.substringAfter("::") }) {
+                                    add(MenuEntry(stringResource(R.string.menu_detach)) { onOverflowExpandedChange(false); viewModel.sendInput("/detach") })
+                                }
                             }
                             // draft/metadata-2 editor and draft/account-registration dialog,
                             // shown only when the connected server negotiated the cap.

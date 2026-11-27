@@ -70,6 +70,16 @@ import com.boxlabs.hexdroid.ui.components.LagBar
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
+/** Whether [key] is a channel on a connected ZNC or soju network, which can detach from it. */
+internal fun canDetach(state: UiState, key: String, splitKey: (String) -> Pair<String, String>): Boolean {
+    val (netId, name) = splitKey(key)
+    val conn = state.connections[netId] ?: return false
+    if (!conn.connected || name.isBlank() || name.first() !in conn.chanTypes) return false
+    if (conn.detectedBouncer != null) return true
+    val net = state.networks.firstOrNull { it.id == netId } ?: return false
+    return net.isBouncer && (net.bouncerKind == com.boxlabs.hexdroid.BouncerKind.ZNC || net.bouncerKind == com.boxlabs.hexdroid.BouncerKind.SOJU)
+}
+
 /** One row of the conversation list: a network or conversation, with its unread count and close button. Moved from ChatScreen. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -80,7 +90,7 @@ internal fun BufferRowItem(
     meta: com.boxlabs.hexdroid.UiBuffer?,
     indent: Dp,
     closable: Boolean,
-    onClose: () -> Unit, lagLabel: String? = null, lagProgress: Float? = null, networkIconUrl: String? = null,
+    onClose: () -> Unit, onDetach: (() -> Unit)? = null, lagLabel: String? = null, lagProgress: Float? = null, networkIconUrl: String? = null,
     drawerState: androidx.compose.material3.DrawerState,
     isWide: Boolean,
     onSelectBuffer: (String) -> Unit,
@@ -106,6 +116,7 @@ internal fun BufferRowItem(
     // Close is one of the row's actions for a screen reader, rather than a stop of its own
     // after every row; touch, keyboard and D-pad still use the button.
     val closeLabel = stringResource(R.string.chat_cd_close_label, label)
+    val detachLabel = stringResource(R.string.chat_cd_detach_label, label)
     Column(
         Modifier
             .fillMaxWidth()
@@ -116,7 +127,10 @@ internal fun BufferRowItem(
             }
             .then(
                 if (closable) Modifier.semantics {
-                    customActions = listOf(CustomAccessibilityAction(closeLabel) { onClose(); true })
+                    customActions = listOfNotNull(
+                        CustomAccessibilityAction(closeLabel) { onClose(); true },
+                        onDetach?.let { d -> CustomAccessibilityAction(detachLabel) { d(); true } },
+                    )
                 } else Modifier
             )
             // The open buffer is announced as selected, not only shown bold. Only it is

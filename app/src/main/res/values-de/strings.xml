@@ -2022,6 +2022,10 @@
     <string name="cmd_ame">Sendet eine Aktion an alle offenen Kanäle</string>
     <string name="cmd_join">Betritt einen Kanal</string>
     <string name="cmd_part">Verlässt einen Kanal</string>
+    <string name="cmd_detach">Einen Kanal nur hier verlassen: ZNC oder soju bleibt drin und behält den Verlauf; /join holt ihn zurück</string>
+    <string name="detach_not_bouncer">/detach funktioniert über ZNC oder soju, die für dich im Kanal bleiben. Zum Verlassen nutze /part.</string>
+    <string name="menu_detach">Vom Kanal lösen</string>
+    <string name="chat_cd_detach_label">Von %1$s lösen</string>
     <string name="cmd_cycle">Betritt einen Kanal neu (verlassen, dann betreten)</string>
     <string name="cmd_topic">Zeigt oder setzt das Kanalthema</string>
     <string name="cmd_invite">Lädt einen Benutzer in einen Kanal ein</string>

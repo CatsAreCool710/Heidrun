@@ -2022,6 +2022,10 @@
     <string name="cmd_ame">開いているすべてのチャンネルにアクションを送ります</string>
     <string name="cmd_join">チャンネルに参加します</string>
     <string name="cmd_part">チャンネルから退出します</string>
+    <string name="cmd_detach">ここでだけチャンネルを離れます。ZNC や soju は残って履歴を保ちます。/join で戻ります</string>
+    <string name="detach_not_bouncer">/detach は、あなたの代わりにチャンネルに残る ZNC や soju 経由でのみ使えます。退出するには /part を使ってください。</string>
+    <string name="menu_detach">チャンネルから切り離す</string>
+    <string name="chat_cd_detach_label">%1$s から切り離す</string>
     <string name="cmd_cycle">チャンネルに入り直します (退出してから参加)</string>
     <string name="cmd_topic">チャンネルのトピックを表示または設定します</string>
     <string name="cmd_invite">ユーザーをチャンネルに招待します</string>

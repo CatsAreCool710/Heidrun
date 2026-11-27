@@ -7,8 +7,7 @@ Settings are grouped into categories. To see them all on one page, choose One pa
 - **Language**: Heydrun's language, or System to follow your phone.
 - **Theme**: Dark, Light, Matrix, Terminal, High contrast dark, High contrast light, or System default. The high-contrast themes put full-strength text on pure black or white, with one strong colour and an outline round every control; every pairing is at least 7:1.
 - **Accent colour**: one of several colours, Wallpaper colours, or Custom.
-- **UI font** and **Chat font**: Open Sans, Inter, Monospace, or a font file of your own. **Chat font style** sets regular, bold or italic.
-- **Font**: Open Sans, Inter, Monospace, Atkinson Hyperlegible, or a font file of your own. Atkinson Hyperlegible, from the Braille Institute, draws easily confused letters (I, l and 1; O and 0; b, d, p and q) so they're told apart at a glance.
+- **UI font** and **Chat font**: Open Sans, Inter, Monospace, Atkinson Hyperlegible, or a font file of your own. Atkinson Hyperlegible, from the Braille Institute, draws easily confused letters (I, l and 1; O and 0; b, d, p and q) so they're told apart at a glance. **Chat font style** sets regular, bold, italic or bold italic.
 - **Font size**: the size of chat text, from 60% to 200%. Reset to 100% puts it back.
 - **Chat line spacing**: the space between one message and the next.
 - **Font line height**: the space between the lines of one long message.
@@ -93,10 +92,13 @@ Seven groups: How messages read, Read aloud, Spoken alerts, Vision, Hearing, Int
 
 ## Privacy
 
+- **Ask before opening IRC links**: an `irc://` or `ircs://` link from a web page or another app asks before it connects to a saved network or joins a channel.
 - **Send typing indicators**: lets others see when you're typing. Off by default.
 - **Show others' typing indicators**.
 - **Read receipts**: in private messages, lets people know when you've read their messages, and shows when they've read yours. Only works with other Heydrun or HexDroid users.
-- **Answer CTCP requests**: turn off to stop answering VERSION, TIME, PING and similar requests.
+- **Answer CTCP requests**: replies to VERSION, TIME, PING and similar requests from other people's clients. Turn it off to ignore them. With it on:
+  - **VERSION reply**: your own answer to VERSION, as irssi's `ctcp_version_reply`, up to 200 characters. Blank sends Heydrun's version.
+  - **USERINFO and FINGER reply**: up to 100 characters. Blank sends your real name.
 
 ## IRCv3 History
 
@@ -160,6 +162,18 @@ SASL is recommended for bouncers. Leave the SASL username blank to use the bounc
 - **buffextras**: with ZNC's buffextras module, joins, parts, quits, kicks, nick changes, topics and modes kept in a channel's buffer are shown as those events, grouped, sounded and hidden like any other, rather than as messages from *buffextras. A ZNC set to another language words them differently; those are shown as they come.
 
 `/playback` and `/controlpanel` (or `/cp`) send commands to those modules, with hints as you type; see [Commands](commands.md#bouncers).
+
+#### soju
+
+- **Bouncer networks**: on the Networks screen, a soju profile lists the networks soju is connected to, with each one's state. **Refresh** asks soju again, **Import** or **Import all** adds them as profiles here, and **Add network** and each network's actions add, change or remove them on soju itself.
+- **Load older**, at the top of a conversation, fetches earlier messages from soju's history, and Search logs searches it too.
+- Where you've read up to is kept in step with your other devices.
+- **Upload file**: on servers that offer file uploads, such as soju and Ergo, the message field has an Upload file button. The file's link goes into your message, so you can add to it before sending.
+- `/bouncerserv`, or `/bnc`, sends commands to soju's BouncerServ, with hints as you type; see [Commands](commands.md#soju-bouncerserv-bouncerserv-or-bnc).
+
+#### Ergo
+
+Ergo is an IRC server, not a bouncer, but it can keep you connected while no app is (always-on), with history kept on the server. Bouncer Mode isn't needed for it. `/persistence` shows whether it's on, and `/persistence on`, `off` or `default` changes it. Ergo sends push notifications only while it keeps you connected, so after push is set up, Heydrun says how to turn always-on on if it's off.
 
 #### Push notifications through ZNC
 

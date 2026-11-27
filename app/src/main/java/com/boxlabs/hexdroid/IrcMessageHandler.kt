@@ -374,7 +374,9 @@ internal suspend fun IrcClient.handleMessageCommand(
                     return
                 }
 
-                val isAction = textRaw.startsWith("\u0001ACTION ") && textRaw.endsWith("\u0001")
+                // The closing \x01 may be missing (a long /me cut off by the server, or a sloppy
+                // client); it's still an action.
+                val isAction = textRaw.startsWith("\u0001ACTION ")
                 val rawText = if (isAction) {
                     textRaw.removePrefix("\u0001ACTION ").removeSuffix("\u0001")
                 } else {

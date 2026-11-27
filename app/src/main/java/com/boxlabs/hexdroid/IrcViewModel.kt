@@ -1052,6 +1052,8 @@ class IrcViewModel(
         val channels: List<String>,
         val channelKey: String? = null,
         val serverPassword: String? = null,
+        /** A person to talk to (irc://host/nick,isnick) rather than channels to join. */
+        val nick: String? = null,
     )
 
     private val _logSearch = MutableStateFlow(LogSearchState())

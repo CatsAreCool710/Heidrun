@@ -1199,6 +1199,7 @@
     <string name="img_failed_load">Échec du chargement de l\'aperçu</string>
     <string name="img_loading">Chargement de l\'aperçu</string>
     <string name="a11y_loading">Chargement</string>
+    <string name="irc_link_query">Discuter en privé avec %1$s sur %2$s ?</string>
     <string name="core_persistence_status">Rester connecté sans client : demandé %1$s, en vigueur %2$s</string>
     <string name="core_persistence_on">activé</string>
     <string name="core_persistence_off">désactivé</string>

@@ -1199,6 +1199,7 @@
     <string name="img_failed_load">Nie udało się wczytać podglądu</string>
     <string name="img_loading">Wczytywanie podglądu</string>
     <string name="a11y_loading">Wczytywanie</string>
+    <string name="irc_link_query">Rozmawiać prywatnie z %1$s w %2$s?</string>
     <string name="core_persistence_status">Pozostawanie połączonym bez klienta: wybrano %1$s, obowiązuje %2$s</string>
     <string name="core_persistence_on">włączone</string>
     <string name="core_persistence_off">wyłączone</string>

@@ -48,6 +48,9 @@ internal fun IrcViewModel.launchExpandedNetworkIdsSync() {
  *   irc://host/#channel           # recovered from the fragment
  *   irc://host/%23channel         percent-encoded
  *   irc://host/chan?key=secret    channel key
+ *   irc://host/nick,isnick        a private conversation with nick
+ * Flags after the target (isnick, ischannel, needkey, needpass, isserver) are read as flags, never
+ * as channel names.
  */
 internal fun IrcViewModel.parseIrcUri(raw: String): IrcUri? {
     // Detect the +port TLS flag before Uri.parse() silently drops the '+'.
@@ -68,18 +71,19 @@ internal fun IrcViewModel.parseIrcUri(raw: String): IrcUri? {
     val rawChannel = uri.pathSegments.firstOrNull()?.takeIf { it.isNotBlank() }
         ?: uri.fragment?.takeIf { it.isNotBlank() }
 
-    val channels = rawChannel
-        ?.split(",")
-        ?.map { it.trim() }
-        ?.filter { it.isNotEmpty() }
-        ?.map { ch -> if (ch[0] in "#&+!") ch else "#$ch" }
-        ?: emptyList()
+    val urlFlags = setOf("isnick", "ischannel", "needkey", "needpass", "isserver")
+    val pieces = rawChannel?.split(",")?.map { it.trim() }?.filter { it.isNotEmpty() }.orEmpty()
+    val flags = pieces.filter { it.lowercase() in urlFlags }.map { it.lowercase() }.toSet()
+    val targets = pieces.filterNot { it.lowercase() in urlFlags }
+    val nick = targets.firstOrNull()?.takeIf { "isnick" in flags }
+    val channels = if (nick != null) emptyList()
+        else targets.map { ch -> if (ch[0] in "#&+!") ch else "#$ch" }
 
     val channelKey = uri.getQueryParameter("key") ?: uri.getQueryParameter("pass")
     val serverPassword = uri.userInfo?.split(":", limit = 2)?.getOrNull(1)
         ?.takeIf { it.isNotEmpty() }
 
-    return IrcUri(host, port, useTls, channels, channelKey, serverPassword)
+    return IrcUri(host, port, useTls, channels, channelKey, serverPassword, nick)
 }
 
 /**
@@ -95,7 +99,8 @@ internal fun IrcViewModel.askIrcUri(ircUri: IrcViewModel.IrcUri) {
         return
     }
     pendingIrcLink = ircUri
-    val prompt = if (ircUri.channels.isEmpty()) appContext.getString(R.string.irc_link_connect, existing.name)
+    val prompt = if (ircUri.nick != null) appContext.getString(R.string.irc_link_query, ircUri.nick, existing.name)
+        else if (ircUri.channels.isEmpty()) appContext.getString(R.string.irc_link_connect, existing.name)
         else appContext.getString(R.string.irc_link_join, ircUri.channels.joinToString(", "), existing.name)
     _state.update { it.copy(ircLinkPrompt = prompt) }
 }
@@ -151,7 +156,9 @@ internal fun IrcViewModel.handleIrcUri(ircUri: IrcUri) {
                 }
                 connectNetwork(netId)
             }
-            if (ircUri.channels.isNotEmpty()) {
+            if (ircUri.nick != null) {
+                openBuffer(resolveBufferKey(netId, ircUri.nick))
+            } else if (ircUri.channels.isNotEmpty()) {
                 openBuffer(resolveBufferKey(netId, ircUri.channels.first()))
             } else {
                 backToChat()

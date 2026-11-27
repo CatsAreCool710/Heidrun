@@ -1185,6 +1185,7 @@
     <string name="img_failed_load">Failed to load preview</string>
     <string name="img_loading">Loading preview</string>
     <string name="a11y_loading">Loading</string>
+    <string name="irc_link_query">Talk privately with %1$s on %2$s?</string>
     <string name="core_persistence_status">Staying connected without a client: you asked for %1$s, in effect %2$s</string>
     <string name="core_persistence_on">on</string>
     <string name="core_persistence_off">off</string>

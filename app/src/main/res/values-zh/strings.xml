@@ -1199,6 +1199,7 @@
     <string name="img_failed_load">预览加载失败</string>
     <string name="img_loading">正在加载预览</string>
     <string name="a11y_loading">正在加载</string>
+    <string name="irc_link_query">在 %2$s 上与 %1$s 私聊？</string>
     <string name="core_persistence_status">无客户端时保持连接：你的选择 %1$s，实际 %2$s</string>
     <string name="core_persistence_on">开</string>
     <string name="core_persistence_off">关</string>

@@ -1199,6 +1199,7 @@
     <string name="img_failed_load">No se pudo cargar la vista previa</string>
     <string name="img_loading">Cargando vista previa</string>
     <string name="a11y_loading">Cargando</string>
+    <string name="irc_link_query">¿Hablar en privado con %1$s en %2$s?</string>
     <string name="core_persistence_status">Seguir conectado sin cliente: pediste %1$s, en vigor %2$s</string>
     <string name="core_persistence_on">activado</string>
     <string name="core_persistence_off">desactivado</string>

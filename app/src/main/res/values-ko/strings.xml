@@ -1199,6 +1199,7 @@
     <string name="img_failed_load">미리보기를 불러오지 못했습니다</string>
     <string name="img_loading">미리보기 불러오는 중</string>
     <string name="a11y_loading">불러오는 중</string>
+    <string name="irc_link_query">%2$s에서 %1$s와 개인 대화를 할까요?</string>
     <string name="core_persistence_status">클라이언트 없이 연결 유지: 요청 %1$s, 적용 %2$s</string>
     <string name="core_persistence_on">켜짐</string>
     <string name="core_persistence_off">꺼짐</string>

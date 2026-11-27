@@ -1199,6 +1199,7 @@
     <string name="img_failed_load">プレビューを読み込めませんでした</string>
     <string name="img_loading">プレビューを読み込み中</string>
     <string name="a11y_loading">読み込み中</string>
+    <string name="irc_link_query">%2$s で %1$s と個別に話しますか?</string>
     <string name="core_persistence_status">クライアントなしで接続を維持: 希望 %1$s、適用 %2$s</string>
     <string name="core_persistence_on">オン</string>
     <string name="core_persistence_off">オフ</string>

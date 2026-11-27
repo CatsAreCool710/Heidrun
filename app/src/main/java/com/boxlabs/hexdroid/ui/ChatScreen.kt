@@ -437,7 +437,6 @@ fun ChatScreen(
     fun netName(netId: String): String =
         state.networks.firstOrNull { it.id == netId }?.name ?: netId
 
-    data class NetBuffers(val serverKey: String, val others: List<String>)
 
     // Keyed on the *set of buffer keys* (not the full buffers map) so this only recomputes
     // when buffers are added or removed — not on every incoming message. Unread/highlight

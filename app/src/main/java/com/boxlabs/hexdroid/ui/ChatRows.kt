@@ -73,6 +73,9 @@ import androidx.compose.ui.unit.sp
 import com.boxlabs.hexdroid.R
 import com.boxlabs.hexdroid.stripIrcFormatting
 
+/** A network's server buffer and its other conversations, for the conversation list. */
+internal data class NetBuffers(val serverKey: String, val others: List<String>)
+
 internal sealed class SidebarItem(val stableKey: String) {
     data class Header(val netId: String, val title: String, val expanded: Boolean = true) : SidebarItem("h:$netId")
     data class Buffer(

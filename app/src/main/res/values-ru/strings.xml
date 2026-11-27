@@ -2388,6 +2388,12 @@
     <string name="channel_settings_title">Настройки: %1$s</string>
     <string name="channel_settings_mute">Отключить уведомления</string>
     <string name="channel_settings_mute_desc">Отсюда не приходят уведомления. Счётчики непрочитанного остаются.</string>
+    <string name="mute_off">Выкл.</string>
+    <string name="mute_1h">На 1 час</string>
+    <string name="mute_8h">На 8 часов</string>
+    <string name="mute_1d">На 1 день</string>
+    <string name="mute_1w">На 1 неделю</string>
+    <string name="mute_always">Пока я не включу снова</string>
     <string name="channel_settings_speech">Чтение вслух</string>
     <string name="speech_follow">Как в настройках приложения</string>
     <string name="speech_all">Все сообщения</string>

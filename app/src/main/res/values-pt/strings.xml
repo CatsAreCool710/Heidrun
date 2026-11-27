@@ -2388,6 +2388,12 @@
     <string name="channel_settings_title">Configurações de %1$s</string>
     <string name="channel_settings_mute">Silenciar notificações</string>
     <string name="channel_settings_mute_desc">Nada daqui gera notificação. Os contadores de não lidas continuam visíveis.</string>
+    <string name="mute_off">Desativado</string>
+    <string name="mute_1h">Por 1 hora</string>
+    <string name="mute_8h">Por 8 horas</string>
+    <string name="mute_1d">Por 1 dia</string>
+    <string name="mute_1w">Por 1 semana</string>
+    <string name="mute_always">Até eu reativar</string>
     <string name="channel_settings_speech">Ler em voz alta</string>
     <string name="speech_follow">Seguir a configuração do app</string>
     <string name="speech_all">Todas as mensagens</string>

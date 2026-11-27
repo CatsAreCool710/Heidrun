@@ -2388,6 +2388,12 @@
     <string name="channel_settings_title">%1$s 的设置</string>
     <string name="channel_settings_mute">静音通知</string>
     <string name="channel_settings_mute_desc">这里的消息不会发出通知。未读计数仍会显示。</string>
+    <string name="mute_off">关闭</string>
+    <string name="mute_1h">1 小时</string>
+    <string name="mute_8h">8 小时</string>
+    <string name="mute_1d">1 天</string>
+    <string name="mute_1w">1 周</string>
+    <string name="mute_always">直到我重新开启</string>
     <string name="channel_settings_speech">朗读</string>
     <string name="speech_follow">跟随应用设置</string>
     <string name="speech_all">所有消息</string>

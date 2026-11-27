@@ -2388,6 +2388,12 @@
     <string name="channel_settings_title">%1$s 설정</string>
     <string name="channel_settings_mute">알림 끄기</string>
     <string name="channel_settings_mute_desc">여기서는 알림이 오지 않습니다. 읽지 않은 수는 계속 표시됩니다.</string>
+    <string name="mute_off">끄기</string>
+    <string name="mute_1h">1시간 동안</string>
+    <string name="mute_8h">8시간 동안</string>
+    <string name="mute_1d">1일 동안</string>
+    <string name="mute_1w">1주일 동안</string>
+    <string name="mute_always">다시 켤 때까지</string>
     <string name="channel_settings_speech">소리 내어 읽기</string>
     <string name="speech_follow">앱 설정 따르기</string>
     <string name="speech_all">모든 메시지</string>

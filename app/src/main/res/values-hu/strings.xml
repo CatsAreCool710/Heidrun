@@ -2388,6 +2388,12 @@
     <string name="channel_settings_title">%1$s beállításai</string>
     <string name="channel_settings_mute">Értesítések némítása</string>
     <string name="channel_settings_mute_desc">Innen semmi sem küld értesítést. Az olvasatlan számlálók látszanak.</string>
+    <string name="mute_off">Ki</string>
+    <string name="mute_1h">1 órára</string>
+    <string name="mute_8h">8 órára</string>
+    <string name="mute_1d">1 napra</string>
+    <string name="mute_1w">1 hétre</string>
+    <string name="mute_always">Amíg vissza nem kapcsolom</string>
     <string name="channel_settings_speech">Felolvasás</string>
     <string name="speech_follow">Az alkalmazás beállítását követi</string>
     <string name="speech_all">Minden üzenet</string>

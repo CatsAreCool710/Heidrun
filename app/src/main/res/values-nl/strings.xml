@@ -2388,6 +2388,12 @@
     <string name="channel_settings_title">Instellingen voor %1$s</string>
     <string name="channel_settings_mute">Meldingen dempen</string>
     <string name="channel_settings_mute_desc">Niets hier geeft een melding. Ongelezen-tellers blijven zichtbaar.</string>
+    <string name="mute_off">Uit</string>
+    <string name="mute_1h">1 uur</string>
+    <string name="mute_8h">8 uur</string>
+    <string name="mute_1d">1 dag</string>
+    <string name="mute_1w">1 week</string>
+    <string name="mute_always">Tot ik ze weer aanzet</string>
     <string name="channel_settings_speech">Voorlezen</string>
     <string name="speech_follow">App-instelling volgen</string>
     <string name="speech_all">Alle berichten</string>

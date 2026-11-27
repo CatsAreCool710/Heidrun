@@ -2388,6 +2388,12 @@
     <string name="channel_settings_title">Ustawienia: %1$s</string>
     <string name="channel_settings_mute">Wycisz powiadomienia</string>
     <string name="channel_settings_mute_desc">Nic stąd nie wywoła powiadomienia. Liczniki nieprzeczytanych nadal są widoczne.</string>
+    <string name="mute_off">Wyłączone</string>
+    <string name="mute_1h">Na 1 godzinę</string>
+    <string name="mute_8h">Na 8 godzin</string>
+    <string name="mute_1d">Na 1 dzień</string>
+    <string name="mute_1w">Na 1 tydzień</string>
+    <string name="mute_always">Dopóki ich nie włączę</string>
     <string name="channel_settings_speech">Czytanie na głos</string>
     <string name="speech_follow">Według ustawienia aplikacji</string>
     <string name="speech_all">Wszystkie wiadomości</string>

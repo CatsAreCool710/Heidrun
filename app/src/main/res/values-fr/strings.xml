@@ -2388,6 +2388,12 @@
     <string name="channel_settings_title">Paramètres de %1$s</string>
     <string name="channel_settings_mute">Couper les notifications</string>
     <string name="channel_settings_mute_desc">Rien ici ne déclenche de notification. Les compteurs de non-lus restent visibles.</string>
+    <string name="mute_off">Désactivé</string>
+    <string name="mute_1h">Pendant 1 heure</string>
+    <string name="mute_8h">Pendant 8 heures</string>
+    <string name="mute_1d">Pendant 1 jour</string>
+    <string name="mute_1w">Pendant 1 semaine</string>
+    <string name="mute_always">Jusqu\'à ce que je les réactive</string>
     <string name="channel_settings_speech">Lecture à voix haute</string>
     <string name="speech_follow">Suivre le réglage de l\'appli</string>
     <string name="speech_all">Tous les messages</string>

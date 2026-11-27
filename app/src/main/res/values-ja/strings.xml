@@ -2388,6 +2388,12 @@
     <string name="channel_settings_title">%1$s の設定</string>
     <string name="channel_settings_mute">通知をミュート</string>
     <string name="channel_settings_mute_desc">ここからは通知しません。未読数は引き続き表示されます。</string>
+    <string name="mute_off">オフ</string>
+    <string name="mute_1h">1時間</string>
+    <string name="mute_8h">8時間</string>
+    <string name="mute_1d">1日</string>
+    <string name="mute_1w">1週間</string>
+    <string name="mute_always">自分でオンに戻すまで</string>
     <string name="channel_settings_speech">読み上げ</string>
     <string name="speech_follow">アプリの設定に従う</string>
     <string name="speech_all">すべてのメッセージ</string>

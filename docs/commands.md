@@ -160,7 +160,7 @@ For `/ban`, `/kb` and `/mute`, the letter chooses what the ban matches: `h` the 
 | `/flip` | Flip a table |
 | `/set [name] [value]` | List settings, or one setting, or change it, as in irssi: `/set group_presence on`. `/set -default <name>` resets one |
 | `/toggle <name> [on\|off]` | Turn an on/off setting the other way |
-| `/chanset [speech\|mute\|highlight\|typing] [value]` | Show or change this buffer's own settings |
+| `/chanset [speech\|mute\|highlight\|typing] [value]` | Show or change this buffer's own settings. `mute` takes on, off, or a length such as `30m`, `8h`, `1d` or `1w`. |
 
 ## Private messages and services
 

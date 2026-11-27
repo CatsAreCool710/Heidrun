@@ -2388,6 +2388,12 @@
     <string name="channel_settings_title">إعدادات %1$s</string>
     <string name="channel_settings_mute">كتم الإشعارات</string>
     <string name="channel_settings_mute_desc">لا شيء هنا يرسل إشعاراً. تبقى أعداد غير المقروء ظاهرة.</string>
+    <string name="mute_off">إيقاف</string>
+    <string name="mute_1h">لمدة ساعة</string>
+    <string name="mute_8h">لمدة 8 ساعات</string>
+    <string name="mute_1d">لمدة يوم</string>
+    <string name="mute_1w">لمدة أسبوع</string>
+    <string name="mute_always">حتى أعيد تشغيلها</string>
     <string name="channel_settings_speech">القراءة بصوت عالٍ</string>
     <string name="speech_follow">اتباع إعداد التطبيق</string>
     <string name="speech_all">كل الرسائل</string>

@@ -143,6 +143,13 @@ internal fun IrcViewModel.chansetCommand(bufferKey: String, args: String, say: (
         }
         "mute" -> {
             if (value.isEmpty()) { say("mute = ${shown(p.muted)}"); return }
+            // A length, such as 8h or 1w, mutes for that long.
+            parseMuteLength(value)?.let { ms ->
+                val until = System.currentTimeMillis() + ms
+                setChannelPrefs(bufferKey, p.copy(muted = false, mutedUntilMs = until))
+                say("mute = " + appContext.getString(R.string.channel_settings_muted_until, com.boxlabs.hexdroid.ui.muteEndText(until)))
+                return
+            }
             val on = parseBool(value) ?: run { say(appContext.getString(R.string.set_bad_value, value, "mute")); return }
             setChannelPrefs(bufferKey, p.copy(muted = on, mutedUntilMs = 0L))
             say("mute = ${shown(on)}")
@@ -162,4 +169,12 @@ internal fun IrcViewModel.chansetCommand(bufferKey: String, args: String, say: (
         }
         else -> say(appContext.getString(R.string.set_unknown, name))
     }
+}
+
+/** A mute length such as 30m, 8h, 1d or 2w, in milliseconds, or null when [value] isn't one. At most a year. */
+internal fun parseMuteLength(value: String): Long? {
+    val m = Regex("^(\\d{1,3})([mhdw])$").find(value.trim().lowercase()) ?: return null
+    val n = m.groupValues[1].toLong().takeIf { it > 0 } ?: return null
+    val unit = when (m.groupValues[2]) { "m" -> 60_000L; "h" -> 3_600_000L; "d" -> 86_400_000L; else -> 604_800_000L }
+    return (n * unit).takeIf { it <= 366 * 86_400_000L }
 }

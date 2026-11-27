@@ -2388,6 +2388,12 @@
     <string name="channel_settings_title">%1$s ayarları</string>
     <string name="channel_settings_mute">Bildirimleri sessize al</string>
     <string name="channel_settings_mute_desc">Buradan hiçbir şey bildirim oluşturmaz. Okunmamış sayıları görünmeye devam eder.</string>
+    <string name="mute_off">Kapalı</string>
+    <string name="mute_1h">1 saatliğine</string>
+    <string name="mute_8h">8 saatliğine</string>
+    <string name="mute_1d">1 günlüğüne</string>
+    <string name="mute_1w">1 haftalığına</string>
+    <string name="mute_always">Ben tekrar açana kadar</string>
     <string name="channel_settings_speech">Sesli okuma</string>
     <string name="speech_follow">Uygulama ayarını izle</string>
     <string name="speech_all">Tüm mesajlar</string>

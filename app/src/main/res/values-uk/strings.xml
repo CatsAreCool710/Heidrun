@@ -2388,6 +2388,12 @@
     <string name="channel_settings_title">Налаштування: %1$s</string>
     <string name="channel_settings_mute">Вимкнути сповіщення</string>
     <string name="channel_settings_mute_desc">Звідси не надходять сповіщення. Лічильники непрочитаного залишаються.</string>
+    <string name="mute_off">Вимк.</string>
+    <string name="mute_1h">На 1 годину</string>
+    <string name="mute_8h">На 8 годин</string>
+    <string name="mute_1d">На 1 день</string>
+    <string name="mute_1w">На 1 тиждень</string>
+    <string name="mute_always">Доки я не ввімкну знову</string>
     <string name="channel_settings_speech">Читання вголос</string>
     <string name="speech_follow">Як у налаштуваннях застосунку</string>
     <string name="speech_all">Усі повідомлення</string>

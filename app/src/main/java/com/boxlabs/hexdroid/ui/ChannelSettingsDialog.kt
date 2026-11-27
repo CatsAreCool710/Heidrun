@@ -95,37 +95,29 @@ fun ChannelSettingsDialog(
                 Modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                Row(Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(16.dp)).toggleable(value = muted, role = Role.Switch, onValueChange = { muted = it }), verticalAlignment = Alignment.CenterVertically) {
-                    Column(Modifier.weight(1f)) {
-                        Text(stringResource(R.string.channel_settings_mute))
-                        Text(
-                            stringResource(R.string.channel_settings_mute_desc),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
+                // How long to mute, as messengers offer: off, for a while, or until turned back on.
+                Text(
+                    stringResource(R.string.channel_settings_mute),
+                    style = MaterialTheme.typography.titleSmall,
+                    modifier = Modifier.semantics { heading() },
+                )
+                Text(
+                    stringResource(R.string.channel_settings_mute_desc),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Column(Modifier.selectableGroup()) {
+                    val timed = !muted && mutedUntil > System.currentTimeMillis()
+                    ChoiceRow(stringResource(R.string.mute_off), selected = !muted && !timed) { muted = false; mutedUntil = 0L }
+                    if (timed) {
+                        // The pause in effect, with its date when it doesn't end today.
+                        val untilText = remember(mutedUntil) { muteEndText(mutedUntil) }
+                        ChoiceRow(stringResource(R.string.channel_settings_muted_until, untilText), selected = true) {}
                     }
-                    Switch(
-                        checked = muted,
-                        onCheckedChange = null,
-                        modifier = Modifier.minimumInteractiveComponentSize(),
-                    )
-                }
-                if (mutedUntil > 0L && !muted) {
-                    val untilText = remember(mutedUntil) {
-                        java.text.DateFormat.getTimeInstance(java.text.DateFormat.SHORT).format(java.util.Date(mutedUntil))
+                    for ((res, ms) in MUTE_LENGTHS) {
+                        ChoiceRow(stringResource(res), selected = false) { muted = false; mutedUntil = System.currentTimeMillis() + ms }
                     }
-                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                        Text(
-                            stringResource(R.string.channel_settings_muted_until, untilText),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.weight(1f),
-                        )
-                        TextButton(
-                            onClick = { mutedUntil = 0L },
-                            modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-                        ) { Text(stringResource(R.string.channel_settings_unmute_now)) }
-                    }
+                    ChoiceRow(stringResource(R.string.mute_always), selected = muted) { muted = true; mutedUntil = 0L }
                 }
                 // What this conversation reads aloud, whatever the app-wide setting.
                 HorizontalDivider()
@@ -202,6 +194,25 @@ fun ChannelSettingsDialog(
             }
         },
     )
+}
+
+/** The mute lengths offered, as Signal and other messengers have them. */
+private val MUTE_LENGTHS = listOf(
+    R.string.mute_1h to 60 * 60_000L,
+    R.string.mute_8h to 8 * 60 * 60_000L,
+    R.string.mute_1d to 24 * 60 * 60_000L,
+    R.string.mute_1w to 7 * 24 * 60 * 60_000L,
+)
+
+/** When a timed mute ends: the time today, else the date and time. */
+internal fun muteEndText(untilMs: Long): String {
+    val end = java.util.Calendar.getInstance().apply { timeInMillis = untilMs }
+    val now = java.util.Calendar.getInstance()
+    val today = end.get(java.util.Calendar.YEAR) == now.get(java.util.Calendar.YEAR) &&
+        end.get(java.util.Calendar.DAY_OF_YEAR) == now.get(java.util.Calendar.DAY_OF_YEAR)
+    val format = if (today) java.text.DateFormat.getTimeInstance(java.text.DateFormat.SHORT)
+        else java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.MEDIUM, java.text.DateFormat.SHORT)
+    return format.format(java.util.Date(untilMs))
 }
 
 @Composable

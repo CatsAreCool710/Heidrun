@@ -38,6 +38,7 @@ Heydrun's first release under its own name: HexDroid, taken rather too far for s
 - The chat's shortcuts are listed in Android's keyboard shortcuts list (Meta+/), with the keys you've chosen.
 
 ### Sound and vibration
+- Mute a conversation for 1 hour, 8 hours, 1 day, 1 week, or until you turn it back on, in its settings, or with `/chanset mute 8h`. A pause that ends another day shows its date.
 - Notifications in Settings is grouped under Alerts, Sound, Vibration and While Heydrun is open, with plainer names: Show notifications, In-app sounds, Sound volume and Sound level, and background sounds Like other apps or At Heydrun's sound volume. Notification categories are named plainly too, such as Mentions and File and chat offers.
 - Sounds for what happens in the buffer on screen, mostly from irssi-sound by Jeremiah Ticket and Storm Dragon, plus Heydrun's own for the notify list, invites, being kicked, file offers, nick and topic changes and someone typing. They're levelled to be heard through a phone speaker, on the audio channel you choose (notification, media, accessibility or alarm), and can each be played, changed or turned off.
 - A distinct vibration for each event, built from the phone's rich haptics in textures TalkBack doesn't use, with its own switch and a Preview for each. Vibrate for mentions and private messages uses the same patterns and can be previewed.

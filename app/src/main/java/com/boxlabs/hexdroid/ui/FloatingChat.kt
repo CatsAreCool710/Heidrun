@@ -309,11 +309,8 @@ private fun FloatingComposer(
             .onFocusChanged { onKeyboard(it.isFocused) },
         singleLine = true,
         textStyle = TextStyle(fontSize = 13.sp),
-        placeholder = {
-            // Shown as "…" to save room; read as the field's name.
-            val hint = stringResource(R.string.bubble_message_hint)
-            Text("…", style = MaterialTheme.typography.labelSmall, modifier = Modifier.clearAndSetSemantics { contentDescription = hint })
-        },
+        // A label rather than a placeholder, so the field keeps its name once text is typed.
+        label = { Text(stringResource(R.string.bubble_message_hint), style = MaterialTheme.typography.labelSmall) },
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
         keyboardActions = KeyboardActions(onSend = {
             val t = text.trim()

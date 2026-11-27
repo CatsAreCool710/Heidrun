@@ -336,19 +336,15 @@ private fun NetworkRow(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    if (connected || connecting) {
-                        FilledTonalButton(
-                            onClick = onDisconnect,
-                            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
-                            modifier = connectModifier.focusHighlight(RoundedCornerShape(50)),
-                        ) { Text(stringResource(R.string.networks_disconnect), maxLines = 2) }
-                    } else {
-                        Button(
-                            onClick = onConnect,
-                            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
-                            modifier = connectModifier.focusHighlight(RoundedCornerShape(50)),
-                        ) { Text(stringResource(R.string.networks_connect), maxLines = 2) }
-                    }
+                    val disconnects = connected || connecting
+                    val connectWord = stringResource(if (disconnects) R.string.networks_disconnect else R.string.networks_connect)
+                    Button(
+                        onClick = if (disconnects) onDisconnect else onConnect,
+                        colors = if (disconnects) ButtonDefaults.filledTonalButtonColors() else ButtonDefaults.buttonColors(),
+                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+                        modifier = connectModifier.focusHighlight(RoundedCornerShape(50))
+                            .semantics { contentDescription = connectWord + ", " + profile.name },
+                    ) { Text(connectWord, maxLines = 2) }
 
                     Column(Modifier.weight(1f)) {
                         CompactSwitch(
@@ -441,17 +437,16 @@ private fun NetworkDetailPane(
             .fillMaxWidth()
             .focusHighlight(RoundedCornerShape(50))
 
-        if (isConn || isConnecting) {
-            FilledTonalButton(
-                onClick = { onSelect(profile.id); onDisconnect(profile.id); onActionTaken() },
-                modifier = connectMod,
-            ) { Text(stringResource(R.string.networks_disconnect)) }
-        } else {
-            Button(
-                onClick = { onSelect(profile.id); onConnect(profile.id); onActionTaken() },
-                modifier = connectMod,
-            ) { Text(stringResource(R.string.networks_connect)) }
-        }
+        val disconnects = isConn || isConnecting
+        Button(
+            onClick = {
+                onSelect(profile.id)
+                if (disconnects) onDisconnect(profile.id) else onConnect(profile.id)
+                onActionTaken()
+            },
+            colors = if (disconnects) ButtonDefaults.filledTonalButtonColors() else ButtonDefaults.buttonColors(),
+            modifier = connectMod,
+        ) { Text(stringResource(if (disconnects) R.string.networks_disconnect else R.string.networks_connect)) }
 
         OutlinedButton(
             onClick = { onEdit(profile.id); onActionTaken() },

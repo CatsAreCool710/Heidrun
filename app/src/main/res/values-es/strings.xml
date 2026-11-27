@@ -1008,7 +1008,7 @@
     <string name="nick_mention_desc">Insertar @%1$s en tu mensaje</string>
     <string name="nick_dcc_section">Conexión directa (DCC)</string>
     <string name="nick_send_file">Enviar archivo</string>
-    <string name="nick_send_file_desc">Enviar un archivo via DCC SEND</string>
+    <string name="nick_send_file_desc">Enviar un archivo vía DCC SEND</string>
     <string name="nick_dcc_disabled">DCC está desactivado en los ajustes</string>
     <string name="nick_dcc_chat">DCC Chat</string>
     <string name="nick_dcc_chat_desc">Abrir una sesión de chat directo entre pares</string>

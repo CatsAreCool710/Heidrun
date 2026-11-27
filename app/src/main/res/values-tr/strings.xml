@@ -1542,7 +1542,7 @@
     <string name="netedit_ecdsa_copy">NickServ komutunu kopyala</string>
     <string name="netedit_cert_pem">PEM (.pem)</string>
     <string name="netedit_cert_crtkey">CRT + KEY (.crt/.key)</string>
-    <string name="settings_reset_100">100% olarak sıfırla</string>
+    <string name="settings_reset_100" formatted="false">100% olarak sıfırla</string>
     <string name="settings_custom_aliases">Özel takma komutlar</string>
     <string name="settings_no_aliases">Henüz takma komut yok.</string>
     <string name="settings_alias_name">Takma komut adı (“/” olmadan)</string>

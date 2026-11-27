@@ -1,67 +1,83 @@
 <resources>
     <plurals name="core_lusers_operators">
         <item quantity="one">%1$d operador conectado</item>
+        <item quantity="many">%1$d operadores conectados</item>
         <item quantity="other">%1$d operadores conectados</item>
     </plurals>
     <plurals name="core_lusers_channels">
         <item quantity="one">%1$d canal formado</item>
+        <item quantity="many">%1$d canales formados</item>
         <item quantity="other">%1$d canales formados</item>
     </plurals>
     <plurals name="core_lusers_unknown_conns">
         <item quantity="one">%1$d conexión desconocida</item>
+        <item quantity="many">%1$d conexiones desconocidas</item>
         <item quantity="other">%1$d conexiones desconocidas</item>
     </plurals>
     <plurals name="chat_nicklist_users">
         <item quantity="one">%1$d usuario</item>
+        <item quantity="many">%1$d usuarios</item>
         <item quantity="other">%1$d usuarios</item>
     </plurals>
     <plurals name="chat_show_more">
         <item quantity="one">Mostrar %1$d línea más</item>
+        <item quantity="many">Mostrar %1$d líneas más</item>
         <item quantity="other">Mostrar %1$d líneas más</item>
     </plurals>
     <plurals name="chat_unread_count">
         <item quantity="one">%1$d sin leer</item>
+        <item quantity="many">%1$d sin leer</item>
         <item quantity="other">%1$d sin leer</item>
     </plurals>
     <plurals name="transfers_active_count">
         <item quantity="one">%1$d activa</item>
+        <item quantity="many">%1$d activas</item>
         <item quantity="other">%1$d activas</item>
     </plurals>
     <plurals name="dcc_trusted_entry_count">
         <item quantity="one">%1$d de confianza</item>
+        <item quantity="many">%1$d de confianza</item>
         <item quantity="other">%1$d de confianza</item>
     </plurals>
     <plurals name="vm_replay_messages">
         <item quantity="one">%1$d mensaje</item>
+        <item quantity="many">%1$d mensajes</item>
         <item quantity="other">%1$d mensajes</item>
     </plurals>
     <plurals name="vm_replay_conversations">
         <item quantity="one">%1$d conversación</item>
+        <item quantity="many">%1$d conversaciones</item>
         <item quantity="other">%1$d conversaciones</item>
     </plurals>
 
     <plurals name="paste_guard_title">
         <item quantity="one">¿Enviar %1$d línea?</item>
+        <item quantity="many">¿Enviar %1$d líneas?</item>
         <item quantity="other">¿Enviar %1$d líneas?</item>
     </plurals>
     <plurals name="paste_guard_slow">
         <item quantity="one">Cada línea se envía como un mensaje aparte. Para evitar una desconexión por flood, el envío tarda unos %1$d segundo.</item>
+        <item quantity="many">Cada línea se envía como un mensaje aparte. Para evitar una desconexión por flood, el envío tarda unos %1$d segundos.</item>
         <item quantity="other">Cada línea se envía como un mensaje aparte. Para evitar una desconexión por flood, el envío tarda unos %1$d segundos.</item>
     </plurals>
     <plurals name="paste_send_lines">
         <item quantity="one">Enviar como %1$d línea</item>
+        <item quantity="many">Enviar como %1$d líneas</item>
         <item quantity="other">Enviar como %1$d líneas</item>
     </plurals>
     <plurals name="share_files">
         <item quantity="one">%1$d archivo</item>
+        <item quantity="many">%1$d archivos</item>
         <item quantity="other">%1$d archivos</item>
     </plurals>
     <plurals name="share_uploading">
         <item quantity="one">Subiendo %1$d archivo…</item>
+        <item quantity="many">Subiendo %1$d archivos…</item>
         <item quantity="other">Subiendo %1$d archivos…</item>
     </plurals>
     <plurals name="chat_mention_count">
         <item quantity="one">%1$d mención</item>
+        <item quantity="many">%1$d menciones</item>
         <item quantity="other">%1$d menciones</item>
     </plurals>
 </resources>

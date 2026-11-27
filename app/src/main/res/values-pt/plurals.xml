@@ -21,6 +21,7 @@
     </plurals>
     <plurals name="chat_show_more">
         <item quantity="one">Mostrar mais %1$d linha</item>
+        <item quantity="many">Mostrar mais %1$d linhas</item>
         <item quantity="other">Mostrar mais %1$d linhas</item>
     </plurals>
     <plurals name="chat_unread_count">
@@ -76,6 +77,7 @@
     </plurals>
     <plurals name="chat_mention_count">
         <item quantity="one">%1$d menção</item>
+        <item quantity="many">%1$d menções</item>
         <item quantity="other">%1$d menções</item>
     </plurals>
 </resources>

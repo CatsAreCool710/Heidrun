@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">Heydrun</string>
 
     <!-- Welcome / Setup Screen -->
@@ -628,7 +628,7 @@
     <string name="network_znc_playback_missed">Verpasste Nachrichten</string>
     <string name="network_znc_playback_all">Alles, was ZNC gespeichert hat</string>
     <string name="network_znc_playback_off">Aus</string>
-    <string name="network_znc_playback_help">Nutzt das Playback-Modul von ZNC, wenn es geladen ist. Verpasste Nachrichten spielt ab, was seit dem letzten Blick von Heydrun auf jeden Kanal und jedes private Gespräch kam. Alles spielt bei jeder Verbindung alles ab, was ZNC gespeichert hat. Aus lässt ZNC seine Puffer auf seine Weise abspielen.</string>
+    <string name="network_znc_playback_help" tools:ignore="Typos">Nutzt das Playback-Modul von ZNC, wenn es geladen ist. Verpasste Nachrichten spielt ab, was seit dem letzten Blick von Heydrun auf jeden Kanal und jedes private Gespräch kam. Alles spielt bei jeder Verbindung alles ab, was ZNC gespeichert hat. Aus lässt ZNC seine Puffer auf seine Weise abspielen.</string>
     <string name="network_znc_clear_label">ZNCs Kopie nach der Wiedergabe leeren</string>
     <string name="network_znc_clear_desc">Sobald ein Puffer hier abgespielt wurde, vergisst ZNC diese Nachrichten für alle deine Clients. Aus lassen, wenn du ZNC auch von einem anderen Gerät nutzt.</string>
     <string name="network_server_password_label">Serverpasswort (PASS)</string>

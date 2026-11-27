@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">Heydrun</string>
 
     <!-- Welcome / Setup Screen -->
@@ -129,7 +129,7 @@
     <string name="setting_thick_focus">Contorno de foco mais grosso</string>
     <string name="setting_thick_focus_desc">Com teclado ou acionador, o controle atual tem um contorno mais grosso com um anel interno contrastante, mais fácil de acompanhar.</string>
     <string name="setting_nick_markers">Formas antes dos apelidos</string>
-    <string name="setting_nick_markers_desc">Uma forma antes de cada apelido, como ● ou ▲, sempre a mesma para cada apelido, para distinguir pessoas sem depender da cor. Leitores de tela não a leem.</string>
+    <string name="setting_nick_markers_desc" tools:ignore="Typos">Uma forma antes de cada apelido, como ● ou ▲, sempre a mesma para cada apelido, para distinguir pessoas sem depender da cor. Leitores de tela não a leem.</string>
     <string name="art_zoom_in">Aumentar zoom</string>
     <string name="art_zoom_out">Diminuir zoom</string>
     <string name="art_zoom_reset">Redefinir zoom</string>
@@ -160,7 +160,7 @@
     <string name="setting_swipe_to_reply_desc">Deslizar uma mensagem para o lado começa uma resposta. Desligado por padrão, para que rolar não comece uma sem querer; Responder está sempre nas ações da mensagem.</string>
     <string name="key_group">Atalhos de teclado</string>
     <string name="key_buffer_numbers">As teclas numéricas vão aos buffers 1 a 20 com</string>
-    <string name="key_review_numbers">As teclas numéricas leem as últimas 1 a 10 mensagens com</string>
+    <string name="key_review_numbers" tools:ignore="Typos">As teclas numéricas leem as últimas 1 a 10 mensagens com</string>
     <string name="key_row">%1$s: %2$s</string>
     <string name="key_next_buffer">Próximo buffer</string>
     <string name="key_prev_buffer">Buffer anterior</string>
@@ -478,7 +478,7 @@
     <string name="tour_replay_title">Refazer este tour</string>
     <string name="tour_replay_body">Você pode executar o tutorial novamente a qualquer momento em Configurações, em Tour de introdução. Escolha Concluído para finalizar.</string>
     <string name="tour_a11y_title">Leitores de tela e teclados</string>
-    <string name="tour_a11y_body">Em Configurações, Acessibilidade, você pode ouvir as novas mensagens em voz alta, ter sons ou vibração e saber quem está digitando. No teclado, Ctrl+Shift+1 a Ctrl+Shift+0 leem mensagens recentes, Ctrl+Shift+A vai à próxima conversa com atividade e /set muda qualquer configuração. O guia explica tudo.</string>
+    <string name="tour_a11y_body" tools:ignore="Typos">Em Configurações, Acessibilidade, você pode ouvir as novas mensagens em voz alta, ter sons ou vibração e saber quem está digitando. No teclado, Ctrl+Shift+1 a Ctrl+Shift+0 leem mensagens recentes, Ctrl+Shift+A vai à próxima conversa com atividade e /set muda qualquer configuração. O guia explica tudo.</string>
 
     <!-- Language names -->
     <!-- <string name="lang_en" translatable="false">English</string> -->
@@ -2051,7 +2051,7 @@
     <string name="cmd_info">Mostra informação sobre o software do servidor</string>
     <string name="cmd_dns">Resolve um nome de anfitrião ou endereço IP</string>
     <string name="cmd_dcc">Abre uma conversa DCC direta com um utilizador</string>
-    <string name="cmd_oper">Autentica-o como operador de IRC</string>
+    <string name="cmd_oper" tools:ignore="Typos">Autentica-o como operador de IRC</string>
     <string name="cmd_sajoin">Força a entrada de um utilizador (apenas IRCop)</string>
     <string name="cmd_sapart">Força a saída de um utilizador (apenas IRCop)</string>
     <string name="cmd_kill">Desliga um utilizador do servidor (apenas IRCop)</string>
@@ -2155,7 +2155,7 @@
     <string name="cmd_bs_say">Faz o bot dizer algo</string>
     <string name="cmd_bs_act">Faz o bot executar uma ação</string>
     <string name="cmd_bs_help">Mostra a ajuda</string>
-    <string name="cmd_as_auth">Autentica-o no AuthServ</string>
+    <string name="cmd_as_auth" tools:ignore="Typos">Autentica-o no AuthServ</string>
     <string name="cmd_as_register">Regista uma conta</string>
     <string name="cmd_as_help">Mostra a ajuda</string>
     <string name="cmd_as_register_2">Regista um canal</string>

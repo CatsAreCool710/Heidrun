@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">Heydrun</string>
 
     <!-- Welcome / Setup Screen -->
@@ -1131,7 +1131,7 @@
     <string name="menu_edit_metadata">Metaadatok szerkesztése</string>
     <string name="metadata_editor_title">A metaadataid</string>
     <string name="metadata_editor_subtitle">Profiladatok, amelyeket a hálózat többi kliense láthat. Hagyd üresen a mezőt a törléshez.</string>
-    <string name="metadata_editor_clear_hint">Ha kiürítesz egy mezőt és mented, az az érték törlődik a kiszolgálóról.</string>
+    <string name="metadata_editor_clear_hint" tools:ignore="Typos">Ha kiürítesz egy mezőt és mented, az az érték törlődik a kiszolgálóról.</string>
     <string name="metadata_display_name">Megjelenítendő név</string>
     <string name="metadata_status">Állapot</string>
     <string name="metadata_color">Becenév színe (6 hexadecimális számjegy)</string>

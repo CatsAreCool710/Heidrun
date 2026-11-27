@@ -1199,6 +1199,8 @@
     <string name="img_failed_load">预览加载失败</string>
     <string name="img_loading">正在加载预览</string>
     <string name="a11y_loading">正在加载</string>
+    <string name="share_confirm_text">文件会上传到此网络的文件托管服务，链接会添加到你的消息中，由你自己发送。</string>
+    <string name="share_confirm_upload">上传</string>
     <string name="copied">已复制</string>
     <string name="a11y_decrease">降低%1$s</string>
     <string name="a11y_increase">提高%1$s</string>

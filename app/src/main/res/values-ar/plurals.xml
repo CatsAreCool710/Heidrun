@@ -172,4 +172,12 @@
         <item quantity="many">التمرير إلى الأسفل، %1$d أحدث</item>
         <item quantity="other">التمرير إلى الأسفل، %1$d أحدث</item>
     </plurals>
+    <plurals name="share_confirm_title">
+        <item quantity="zero">رفع الملفات المشاركة (%1$d) إلى %2$s؟</item>
+        <item quantity="one">رفع الملفات المشاركة (%1$d) إلى %2$s؟</item>
+        <item quantity="two">رفع الملفات المشاركة (%1$d) إلى %2$s؟</item>
+        <item quantity="few">رفع الملفات المشاركة (%1$d) إلى %2$s؟</item>
+        <item quantity="many">رفع الملفات المشاركة (%1$d) إلى %2$s؟</item>
+        <item quantity="other">رفع الملفات المشاركة (%1$d) إلى %2$s؟</item>
+    </plurals>
 </resources>

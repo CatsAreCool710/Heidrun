@@ -126,4 +126,10 @@
         <item quantity="many">Прокрутити донизу, новіших: %1$d</item>
         <item quantity="other">Прокрутити донизу, новіших: %1$d</item>
     </plurals>
+    <plurals name="share_confirm_title">
+        <item quantity="one">Завантажити спільні файли (%1$d) у %2$s?</item>
+        <item quantity="few">Завантажити спільні файли (%1$d) у %2$s?</item>
+        <item quantity="many">Завантажити спільні файли (%1$d) у %2$s?</item>
+        <item quantity="other">Завантажити спільні файли (%1$d) у %2$s?</item>
+    </plurals>
 </resources>

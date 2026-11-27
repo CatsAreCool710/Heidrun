@@ -1199,6 +1199,8 @@
     <string name="img_failed_load">Échec du chargement de l\'aperçu</string>
     <string name="img_loading">Chargement de l\'aperçu</string>
     <string name="a11y_loading">Chargement</string>
+    <string name="share_confirm_text">Ils sont envoyés à l’hébergeur de fichiers de ce réseau, et leurs liens ajoutés à votre message, que vous envoyez vous-même.</string>
+    <string name="share_confirm_upload">Envoyer</string>
     <string name="copied">Copié</string>
     <string name="a11y_decrease">Diminuer %1$s</string>
     <string name="a11y_increase">Augmenter %1$s</string>

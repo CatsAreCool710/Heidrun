@@ -1185,6 +1185,8 @@
     <string name="img_failed_load">Failed to load preview</string>
     <string name="img_loading">Loading preview</string>
     <string name="a11y_loading">Loading</string>
+    <string name="share_confirm_text">They go to this network\'s file host, and their links are added to your message, which you send yourself.</string>
+    <string name="share_confirm_upload">Upload</string>
     <string name="copied">Copied</string>
     <string name="a11y_decrease">Decrease %1$s</string>
     <string name="a11y_increase">Increase %1$s</string>

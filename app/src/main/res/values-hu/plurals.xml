@@ -84,4 +84,8 @@
         <item quantity="one">Görgetés az aljára, %1$d újabb</item>
         <item quantity="other">Görgetés az aljára, %1$d újabb</item>
     </plurals>
+    <plurals name="share_confirm_title">
+        <item quantity="one">Feltöltöd a megosztott fájlokat (%1$d) ide: %2$s?</item>
+        <item quantity="other">Feltöltöd a megosztott fájlokat (%1$d) ide: %2$s?</item>
+    </plurals>
 </resources>

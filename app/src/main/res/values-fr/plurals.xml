@@ -105,4 +105,9 @@
         <item quantity="many">Aller en bas, %1$d plus récents</item>
         <item quantity="other">Aller en bas, %1$d plus récents</item>
     </plurals>
+    <plurals name="share_confirm_title">
+        <item quantity="one">Envoyer %1$d fichier partagé vers %2$s ?</item>
+        <item quantity="many">Envoyer %1$d fichiers partagés vers %2$s ?</item>
+        <item quantity="other">Envoyer %1$d fichiers partagés vers %2$s ?</item>
+    </plurals>
 </resources>

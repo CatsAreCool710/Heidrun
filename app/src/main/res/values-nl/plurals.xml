@@ -84,4 +84,8 @@
         <item quantity="one">Naar beneden scrollen, %1$d nieuwer</item>
         <item quantity="other">Naar beneden scrollen, %1$d nieuwer</item>
     </plurals>
+    <plurals name="share_confirm_title">
+        <item quantity="one">%1$d gedeeld bestand naar %2$s uploaden?</item>
+        <item quantity="other">%1$d gedeelde bestanden naar %2$s uploaden?</item>
+    </plurals>
 </resources>

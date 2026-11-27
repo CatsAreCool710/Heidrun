@@ -64,4 +64,7 @@
     <plurals name="chat_cd_scroll_bottom_count">
         <item quantity="other">滚动到底部，还有 %1$d 条更新</item>
     </plurals>
+    <plurals name="share_confirm_title">
+        <item quantity="other">将 %1$d 个共享文件上传到 %2$s？</item>
+    </plurals>
 </resources>

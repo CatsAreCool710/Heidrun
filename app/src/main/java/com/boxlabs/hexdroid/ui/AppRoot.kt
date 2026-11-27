@@ -25,6 +25,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -34,6 +35,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
@@ -58,6 +60,7 @@ import androidx.compose.ui.unit.Density
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import com.boxlabs.hexdroid.AppScreen
+import com.boxlabs.hexdroid.confirmShare
 import com.boxlabs.hexdroid.previewAppHaptic
 import com.boxlabs.hexdroid.previewAppSound
 import com.boxlabs.hexdroid.previewHighlightVibration
@@ -673,6 +676,26 @@ fun AppRoot(
     // Text held by the paste guard until the user chooses how to send it.
     state.pasteGuard?.let { req ->
         PasteGuardDialog(req = req, onChoice = { choice -> vm.resolvePasteGuard(choice) })
+    }
+
+    // Files shared to a conversation shortcut: uploaded only once agreed.
+    state.pendingShareConfirm?.let { (target, share) ->
+        val where = target.substringAfter("::")
+        AlertDialog(
+            onDismissRequest = { vm.cancelShare() },
+            title = { Text(pluralStringResource(R.plurals.share_confirm_title, share.uris.size, share.uris.size, where)) },
+            text = { Text(stringResource(R.string.share_confirm_text)) },
+            confirmButton = {
+                TextButton(onClick = { vm.confirmShare() }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
+                    Text(stringResource(R.string.share_confirm_upload))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { vm.cancelShare() }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
+                    Text(stringResource(R.string.cancel))
+                }
+            },
+        )
     }
 
     // Something shared from another app without a conversation picked yet.

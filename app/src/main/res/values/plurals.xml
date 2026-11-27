@@ -103,4 +103,8 @@
         <item quantity="one">Scroll to bottom, %1$d newer</item>
         <item quantity="other">Scroll to bottom, %1$d newer</item>
     </plurals>
+    <plurals name="share_confirm_title">
+        <item quantity="one">Upload %1$d shared file to %2$s?</item>
+        <item quantity="other">Upload %1$d shared files to %2$s?</item>
+    </plurals>
 </resources>

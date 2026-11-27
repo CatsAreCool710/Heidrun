@@ -792,6 +792,11 @@ data class UiState(
     val pendingShareTarget: String? = null,
     /** A share from another app with no target yet; the chooser is shown while set. */
     val pendingShare: PendingShare? = null,
+    /**
+     * Files shared straight to a conversation shortcut, waiting for the user to agree to upload
+     * them: the conversation's buffer key and the share.
+     */
+    val pendingShareConfirm: Pair<String, PendingShare>? = null,
     /** Highlights for the Mentions view, newest last. */
     val mentions: List<MentionEntry> = emptyList(),
     /** Highlights since the Mentions view was last opened. */

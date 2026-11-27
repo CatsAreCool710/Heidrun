@@ -47,6 +47,9 @@ internal fun IrcViewModel.handleShareIntent(intent: Intent): Boolean {
         }
     }.getOrDefault(emptyList())
         .filter { it.scheme.equals("content", ignoreCase = true) }
+        // Never this app's own files: another app could otherwise point a share at our chat logs
+        // and have them uploaded, as Android's guidance on URIs from other apps' intents warns.
+        .filterNot { it.authority.equals(appContext.packageName + ".fileprovider", ignoreCase = true) }
         .take(MAX_SHARED_FILES)
     if (text == null && uris.isEmpty()) return true
 
@@ -70,7 +73,14 @@ private const val SHARE_NETWORKS_WAIT_MS = 5_000L
 /** Sends [share] to the conversation [shortcutId] stands for, or opens the chooser. */
 private fun IrcViewModel.routeShare(share: PendingShare, shortcutId: String?) {
     val target = shortcutId?.let { bufferForShortcutId(it) }
-    if (target != null) {
+    if (target != null && share.uris.isNotEmpty()) {
+        // Files go to a file host as soon as they're delivered, so they wait for the user, as a
+        // messenger's attachment waits for Send. The conversation opens first, as Android asks of
+        // a direct share, with the question over it. Text only fills the message box.
+        if (_state.value.screen != AppScreen.CHAT) backToChat()
+        openBuffer(target)
+        _state.update { it.copy(pendingShareConfirm = target to share) }
+    } else if (target != null) {
         deliverShare(target, share)
     } else {
         if (_state.value.screen != AppScreen.CHAT) backToChat()
@@ -99,7 +109,14 @@ internal fun IrcViewModel.bufferForShortcutId(id: String): String? {
 
 /** Drops a share the user dismissed from the chooser. */
 fun IrcViewModel.cancelShare() {
-    _state.update { it.copy(pendingShare = null) }
+    _state.update { it.copy(pendingShare = null, pendingShareConfirm = null) }
+}
+
+/** Uploads the files shared to a conversation shortcut, once the user agrees. */
+fun IrcViewModel.confirmShare() {
+    val (target, share) = _state.value.pendingShareConfirm ?: return
+    _state.update { it.copy(pendingShareConfirm = null) }
+    deliverShare(target, share)
 }
 
 /**

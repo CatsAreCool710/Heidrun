@@ -64,4 +64,7 @@
     <plurals name="chat_cd_scroll_bottom_count">
         <item quantity="other">맨 아래로 스크롤, 최신 %1$d개</item>
     </plurals>
+    <plurals name="share_confirm_title">
+        <item quantity="other">공유된 파일 %1$d개를 %2$s에 업로드할까요?</item>
+    </plurals>
 </resources>

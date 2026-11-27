@@ -1199,6 +1199,8 @@
     <string name="img_failed_load">미리보기를 불러오지 못했습니다</string>
     <string name="img_loading">미리보기 불러오는 중</string>
     <string name="a11y_loading">불러오는 중</string>
+    <string name="share_confirm_text">이 네트워크의 파일 호스트에 올라가고, 링크가 메시지에 추가됩니다. 메시지는 직접 보냅니다.</string>
+    <string name="share_confirm_upload">업로드</string>
     <string name="copied">복사됨</string>
     <string name="a11y_decrease">%1$s 낮추기</string>
     <string name="a11y_increase">%1$s 높이기</string>

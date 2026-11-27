@@ -1199,6 +1199,8 @@
     <string name="img_failed_load">Не вдалося завантажити перегляд</string>
     <string name="img_loading">Завантаження попереднього перегляду</string>
     <string name="a11y_loading">Завантаження</string>
+    <string name="share_confirm_text">Їх буде завантажено на файловий хостинг цієї мережі, а посилання додано до вашого повідомлення, яке ви надішлете самі.</string>
+    <string name="share_confirm_upload">Завантажити</string>
     <string name="copied">Скопійовано</string>
     <string name="a11y_decrease">Зменшити: %1$s</string>
     <string name="a11y_increase">Збільшити: %1$s</string>

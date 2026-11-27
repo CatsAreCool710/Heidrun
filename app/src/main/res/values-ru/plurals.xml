@@ -126,4 +126,10 @@
         <item quantity="many">Прокрутить вниз, новее: %1$d</item>
         <item quantity="other">Прокрутить вниз, новее: %1$d</item>
     </plurals>
+    <plurals name="share_confirm_title">
+        <item quantity="one">Загрузить общие файлы (%1$d) в %2$s?</item>
+        <item quantity="few">Загрузить общие файлы (%1$d) в %2$s?</item>
+        <item quantity="many">Загрузить общие файлы (%1$d) в %2$s?</item>
+        <item quantity="other">Загрузить общие файлы (%1$d) в %2$s?</item>
+    </plurals>
 </resources>

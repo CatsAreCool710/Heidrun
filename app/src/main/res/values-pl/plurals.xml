@@ -127,4 +127,10 @@
         <item quantity="many">Przewiń na dół, nowszych: %1$d</item>
         <item quantity="other">Przewiń na dół, nowszych: %1$d</item>
     </plurals>
+    <plurals name="share_confirm_title">
+        <item quantity="one">Przesłać udostępnione pliki (%1$d) do %2$s?</item>
+        <item quantity="few">Przesłać udostępnione pliki (%1$d) do %2$s?</item>
+        <item quantity="many">Przesłać udostępnione pliki (%1$d) do %2$s?</item>
+        <item quantity="other">Przesłać udostępnione pliki (%1$d) do %2$s?</item>
+    </plurals>
 </resources>

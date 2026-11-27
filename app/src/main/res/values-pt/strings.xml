@@ -1199,6 +1199,8 @@
     <string name="img_failed_load">Não foi possível carregar a pré-visualização</string>
     <string name="img_loading">Carregando prévia</string>
     <string name="a11y_loading">Carregando</string>
+    <string name="share_confirm_text">São enviados para o alojamento de ficheiros desta rede e as ligações acrescentadas à sua mensagem, que envia você.</string>
+    <string name="share_confirm_upload">Enviar</string>
     <string name="copied">Copiado</string>
     <string name="a11y_decrease">Diminuir %1$s</string>
     <string name="a11y_increase">Aumentar %1$s</string>

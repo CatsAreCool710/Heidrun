@@ -1199,6 +1199,8 @@
     <string name="img_failed_load">Nie udało się wczytać podglądu</string>
     <string name="img_loading">Wczytywanie podglądu</string>
     <string name="a11y_loading">Wczytywanie</string>
+    <string name="share_confirm_text">Trafią na serwer plików tej sieci, a ich linki do Twojej wiadomości, którą wyślesz sam.</string>
+    <string name="share_confirm_upload">Prześlij</string>
     <string name="copied">Skopiowano</string>
     <string name="a11y_decrease">Zmniejsz: %1$s</string>
     <string name="a11y_increase">Zwiększ: %1$s</string>

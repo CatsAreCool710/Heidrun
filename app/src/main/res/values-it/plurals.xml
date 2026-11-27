@@ -105,4 +105,9 @@
         <item quantity="many">Vai in fondo, %1$d più recenti</item>
         <item quantity="other">Vai in fondo, %1$d più recenti</item>
     </plurals>
+    <plurals name="share_confirm_title">
+        <item quantity="one">Caricare %1$d file condiviso in %2$s?</item>
+        <item quantity="many">Caricare %1$d file condivisi in %2$s?</item>
+        <item quantity="other">Caricare %1$d file condivisi in %2$s?</item>
+    </plurals>
 </resources>

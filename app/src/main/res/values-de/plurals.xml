@@ -84,4 +84,8 @@
         <item quantity="one">Nach unten scrollen, %1$d neuere</item>
         <item quantity="other">Nach unten scrollen, %1$d neuere</item>
     </plurals>
+    <plurals name="share_confirm_title">
+        <item quantity="one">%1$d geteilte Datei nach %2$s hochladen?</item>
+        <item quantity="other">%1$d geteilte Dateien nach %2$s hochladen?</item>
+    </plurals>
 </resources>

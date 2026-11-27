@@ -84,4 +84,8 @@
         <item quantity="one">En alta kaydır, %1$d daha yeni</item>
         <item quantity="other">En alta kaydır, %1$d daha yeni</item>
     </plurals>
+    <plurals name="share_confirm_title">
+        <item quantity="one">Paylaşılan %1$d dosya %2$s için yüklensin mi?</item>
+        <item quantity="other">Paylaşılan %1$d dosya %2$s için yüklensin mi?</item>
+    </plurals>
 </resources>

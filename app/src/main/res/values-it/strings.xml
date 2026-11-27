@@ -1199,6 +1199,8 @@
     <string name="img_failed_load">Impossibile caricare l\'anteprima</string>
     <string name="img_loading">Caricamento anteprima</string>
     <string name="a11y_loading">Caricamento</string>
+    <string name="share_confirm_text">Vengono caricati sull\'host di file di questa rete e i loro link aggiunti al messaggio, che invii tu.</string>
+    <string name="share_confirm_upload">Carica</string>
     <string name="copied">Copiato</string>
     <string name="a11y_decrease">Diminuisci %1$s</string>
     <string name="a11y_increase">Aumenta %1$s</string>

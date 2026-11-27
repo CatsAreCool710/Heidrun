@@ -105,4 +105,9 @@
         <item quantity="many">Ir al final, %1$d más recientes</item>
         <item quantity="other">Ir al final, %1$d más recientes</item>
     </plurals>
+    <plurals name="share_confirm_title">
+        <item quantity="one">¿Subir %1$d archivo compartido a %2$s?</item>
+        <item quantity="many">¿Subir %1$d archivos compartidos a %2$s?</item>
+        <item quantity="other">¿Subir %1$d archivos compartidos a %2$s?</item>
+    </plurals>
 </resources>

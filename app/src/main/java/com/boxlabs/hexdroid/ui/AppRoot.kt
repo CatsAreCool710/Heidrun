@@ -700,7 +700,9 @@ fun AppRoot(
 
     // Files shared to a conversation shortcut: uploaded only once agreed.
     state.pendingShareConfirm?.let { (target, share) ->
-        val where = target.substringAfter("::")
+        // "#channel on Network", so it's plain where the files will go.
+        val netName = state.networks.firstOrNull { it.id == target.substringBefore("::") }?.name ?: target.substringBefore("::")
+        val where = target.substringAfter("::") + " (" + netName + ")"
         AlertDialog(
             onDismissRequest = { vm.cancelShare() },
             title = { Text(pluralStringResource(R.plurals.share_confirm_title, share.uris.size, share.uris.size, where)) },

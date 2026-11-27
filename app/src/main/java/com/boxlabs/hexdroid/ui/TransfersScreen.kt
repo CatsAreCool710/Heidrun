@@ -942,7 +942,7 @@ fun TransfersScreen(
                                                 onClick = { modeMenu = true },
                                                 // Read as a drop-down list named by its label, showing the mode.
                                                 modifier = Modifier.focusHighlight(RoundedCornerShape(50))
-                                                    .dropdownSemantics(modeLabel, modeText) { modeMenu = !modeMenu },
+                                                    .dropdownSemantics(modeLabel, modeText, modeMenu) { modeMenu = !modeMenu },
                                             ) {
                                                 Text(modeText)
                                             }
@@ -950,16 +950,19 @@ fun TransfersScreen(
                                                 expanded = modeMenu,
                                                 onDismissRequest = { modeMenu = false },
                                             ) {
-                                                DropdownMenuItem(
+                                                ChoiceMenuItem(
                                                     text = { Text(stringResource(R.string.transfers_dcc_auto)) },
+                                                    selected = state.settings.dccSendMode == DccSendMode.AUTO,
                                                     onClick = { modeMenu = false; onSetDccSendMode(DccSendMode.AUTO) },
                                                 )
-                                                DropdownMenuItem(
+                                                ChoiceMenuItem(
                                                     text = { Text(stringResource(R.string.transfers_dcc_active)) },
+                                                    selected = state.settings.dccSendMode == DccSendMode.ACTIVE,
                                                     onClick = { modeMenu = false; onSetDccSendMode(DccSendMode.ACTIVE) },
                                                 )
-                                                DropdownMenuItem(
+                                                ChoiceMenuItem(
                                                     text = { Text(stringResource(R.string.transfers_dcc_passive)) },
+                                                    selected = state.settings.dccSendMode == DccSendMode.PASSIVE,
                                                     onClick = { modeMenu = false; onSetDccSendMode(DccSendMode.PASSIVE) },
                                                 )
                                             }

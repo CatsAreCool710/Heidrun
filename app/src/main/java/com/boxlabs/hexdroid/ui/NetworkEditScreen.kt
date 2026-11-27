@@ -966,7 +966,7 @@ fun NetworkEditScreen(
                             expanded = bouncerKindExpanded,
                             onExpandedChange = { bouncerKindExpanded = it }
                         ) {
-                            Box(Modifier.dropdownSemantics(stringResource(R.string.network_bouncer_kind_label), bouncerKindText) { bouncerKindExpanded = !bouncerKindExpanded }) {
+                            Box(Modifier.dropdownSemantics(stringResource(R.string.network_bouncer_kind_label), bouncerKindText, bouncerKindExpanded) { bouncerKindExpanded = !bouncerKindExpanded }) {
                                 OutlinedTextField(
                                     value = bouncerKindText,
                                     onValueChange = {},
@@ -989,8 +989,9 @@ fun NetworkEditScreen(
                                     com.boxlabs.hexdroid.BouncerKind.GENERIC to R.string.network_bouncer_kind_generic,
                                     com.boxlabs.hexdroid.BouncerKind.NONE to R.string.network_bouncer_kind_none,
                                 ).forEach { (kind, labelRes) ->
-                                    DropdownMenuItem(
+                                    ChoiceMenuItem(
                                         text = { Text(stringResource(labelRes)) },
+                                        selected = bouncerKind == kind,
                                         onClick = {
                                             bouncerKind = kind
                                             bouncerKindExpanded = false
@@ -1046,7 +1047,7 @@ fun NetworkEditScreen(
                                             expanded = zncPlaybackExpanded,
                                             onExpandedChange = { zncPlaybackExpanded = it }
                                         ) {
-                                            Box(Modifier.dropdownSemantics(stringResource(R.string.network_znc_playback_label), playbackText) { zncPlaybackExpanded = !zncPlaybackExpanded }) {
+                                            Box(Modifier.dropdownSemantics(stringResource(R.string.network_znc_playback_label), playbackText, zncPlaybackExpanded) { zncPlaybackExpanded = !zncPlaybackExpanded }) {
                                                 OutlinedTextField(
                                                     value = playbackText,
                                                     onValueChange = {},
@@ -1068,8 +1069,9 @@ fun NetworkEditScreen(
                                                     com.boxlabs.hexdroid.ZncPlayback.ALL to R.string.network_znc_playback_all,
                                                     com.boxlabs.hexdroid.ZncPlayback.OFF to R.string.network_znc_playback_off,
                                                 ).forEach { (mode, labelRes) ->
-                                                    DropdownMenuItem(
+                                                    ChoiceMenuItem(
                                                         text = { Text(stringResource(labelRes)) },
+                                                        selected = zncPlayback == mode,
                                                         onClick = {
                                                             zncPlayback = mode
                                                             zncPlaybackExpanded = false
@@ -1152,7 +1154,7 @@ fun NetworkEditScreen(
                         var mechExpanded by remember { mutableStateOf(false) }
                         val mechText = mechLabels[saslMechanism] ?: saslMechanism.name
                         ExposedDropdownMenuBox(mechExpanded, { mechExpanded = it }) {
-                            Box(Modifier.dropdownSemantics(stringResource(R.string.network_sasl_mechanism_label), mechText) { mechExpanded = !mechExpanded }) {
+                            Box(Modifier.dropdownSemantics(stringResource(R.string.network_sasl_mechanism_label), mechText, mechExpanded) { mechExpanded = !mechExpanded }) {
                                 OutlinedTextField(
                                     value = mechText,
                                     onValueChange = {},
@@ -1164,8 +1166,9 @@ fun NetworkEditScreen(
                             }
                             ExposedDropdownMenu(mechExpanded, { mechExpanded = false }) {
                                 SaslMechanism.entries.forEach { mech ->
-                                    DropdownMenuItem(
+                                    ChoiceMenuItem(
                                         text = { Text(mechLabels[mech] ?: mech.name) },
+                                        selected = saslMechanism == mech,
                                         onClick = { saslMechanism = mech; mechExpanded = false }
                                     )
                                 }
@@ -1306,7 +1309,7 @@ fun NetworkEditScreen(
                             ClientCertFormat.CERT_AND_KEY -> stringResource(R.string.netedit_cert_crtkey)
                             ClientCertFormat.PKCS12 -> "PKCS#12 (.p12/.pfx)"
                         }
-                        Box(Modifier.dropdownSemantics(stringResource(R.string.network_cert_format_label), label) { certFormatExpanded = !certFormatExpanded }) {
+                        Box(Modifier.dropdownSemantics(stringResource(R.string.network_cert_format_label), label, certFormatExpanded) { certFormatExpanded = !certFormatExpanded }) {
                             OutlinedTextField(
                                 value = label,
                                 onValueChange = {},
@@ -1320,24 +1323,27 @@ fun NetworkEditScreen(
                             expanded = certFormatExpanded,
                             onDismissRequest = { certFormatExpanded = false }
                         ) {
-                            DropdownMenuItem(
+                            ChoiceMenuItem(
                                 text = { Text(stringResource(R.string.network_cert_format_pem)) },
+                                selected = certFormat == ClientCertFormat.PEM_BUNDLE,
                                 onClick = {
                                     certFormat = ClientCertFormat.PEM_BUNDLE
                                     clearPendingCertSelection()
                                     certFormatExpanded = false
                                 }
                             )
-                            DropdownMenuItem(
+                            ChoiceMenuItem(
                                 text = { Text(stringResource(R.string.network_cert_format_crt_key)) },
+                                selected = certFormat == ClientCertFormat.CERT_AND_KEY,
                                 onClick = {
                                     certFormat = ClientCertFormat.CERT_AND_KEY
                                     clearPendingCertSelection()
                                     certFormatExpanded = false
                                 }
                             )
-                            DropdownMenuItem(
+                            ChoiceMenuItem(
                                 text = { Text(stringResource(R.string.network_cert_format_p12)) },
+                                selected = certFormat == ClientCertFormat.PKCS12,
                                 onClick = {
                                     certFormat = ClientCertFormat.PKCS12
                                     clearPendingCertSelection()
@@ -1504,7 +1510,7 @@ fun NetworkEditScreen(
                     expanded = proxyTypeExpanded,
                     onExpandedChange = { proxyTypeExpanded = it }
                 ) {
-                    Box(Modifier.dropdownSemantics(stringResource(R.string.network_proxy_type_label), proxyTypeText) { proxyTypeExpanded = !proxyTypeExpanded }) {
+                    Box(Modifier.dropdownSemantics(stringResource(R.string.network_proxy_type_label), proxyTypeText, proxyTypeExpanded) { proxyTypeExpanded = !proxyTypeExpanded }) {
                         OutlinedTextField(
                             value = proxyTypeText,
                             onValueChange = {},
@@ -1526,8 +1532,9 @@ fun NetworkEditScreen(
                             ProxyType.SOCKS5 to R.string.network_proxy_type_socks5,
                             ProxyType.SOCKS4A to R.string.network_proxy_type_socks4a,
                         ).forEach { (type, labelRes) ->
-                            DropdownMenuItem(
+                            ChoiceMenuItem(
                                 text = { Text(stringResource(labelRes)) },
+                                selected = proxyType == type,
                                 onClick = {
                                     val wasNone = proxyType == ProxyType.NONE
                                     proxyType = type
@@ -1642,7 +1649,7 @@ fun NetworkEditScreen(
                     expanded = encodingExpanded,
                     onExpandedChange = { encodingExpanded = it }
                 ) {
-                    Box(Modifier.dropdownSemantics(stringResource(R.string.network_encoding_label), encodingText) { encodingExpanded = !encodingExpanded }) {
+                    Box(Modifier.dropdownSemantics(stringResource(R.string.network_encoding_label), encodingText, encodingExpanded) { encodingExpanded = !encodingExpanded }) {
                         OutlinedTextField(
                             value = encodingText,
                             onValueChange = {},
@@ -1660,8 +1667,9 @@ fun NetworkEditScreen(
                         onDismissRequest = { encodingExpanded = false }
                     ) {
                         EncodingHelper.ENCODING_DISPLAY_NAMES.forEach { (key, label) ->
-                            DropdownMenuItem(
+                            ChoiceMenuItem(
                                 text = { Text(label) },
+                                selected = encoding == key,
                                 onClick = {
                                     encoding = key
                                     encodingExpanded = false

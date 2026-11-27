@@ -144,14 +144,15 @@ fun IgnoreListScreen(
                 OutlinedButton(
                     onClick = { netMenuExpanded = true },
                     modifier = Modifier.focusHighlight(RoundedCornerShape(50))
-                        .dropdownSemantics(netLabel, selNet?.name ?: selectedNetId) { netMenuExpanded = !netMenuExpanded },
+                        .dropdownSemantics(netLabel, selNet?.name ?: selectedNetId, netMenuExpanded) { netMenuExpanded = !netMenuExpanded },
                 ) {
                     Text(selNet?.name ?: selectedNetId)
                 }
                 DropdownMenu(expanded = netMenuExpanded, onDismissRequest = { netMenuExpanded = false }) {
                     for (n in nets) {
-                        DropdownMenuItem(
+                        ChoiceMenuItem(
                             text = { Text(n.name) },
+                            selected = n.id == selectedNetId,
                             onClick = {
                                 selectedNetId = n.id
                                 netMenuExpanded = false

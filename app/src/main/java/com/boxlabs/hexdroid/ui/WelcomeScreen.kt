@@ -31,8 +31,6 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -126,6 +124,10 @@ fun WelcomeScreen(
     val selectedName = remember(selectedLang) {
         SUPPORTED_LANGUAGES.firstOrNull { it.code == selectedLang }?.nativeName ?: "English"
     }
+    val selectedSpoken = remember(selectedLang) {
+        SUPPORTED_LANGUAGES.firstOrNull { it.code == selectedLang }?.spokenName
+            ?: androidx.compose.ui.text.AnnotatedString("English")
+    }
     var langMenu by remember { mutableStateOf(false) }
 
     Box(
@@ -179,7 +181,7 @@ fun WelcomeScreen(
                         expanded = langMenu,
                         onExpandedChange = { langMenu = !langMenu },
                     ) {
-                        Box(Modifier.dropdownSemantics(stringResource(R.string.welcome_language_label), selectedName) { langMenu = !langMenu }) {
+                        Box(Modifier.dropdownSemantics(stringResource(R.string.welcome_language_label), selectedSpoken, langMenu) { langMenu = !langMenu }) {
                             OutlinedTextField(
                                 value = selectedName,
                                 onValueChange = {},
@@ -199,18 +201,9 @@ fun WelcomeScreen(
                             onDismissRequest = { langMenu = false },
                         ) {
                             SUPPORTED_LANGUAGES.forEach { lang ->
-                                DropdownMenuItem(
+                                ChoiceMenuItem(
                                     text = { Text(lang.spokenName) },
-                                    trailingIcon = {
-                                        if (lang.code == selectedLang) {
-                                            Icon(
-                                                Icons.Default.Check,
-                                                contentDescription = null,
-                                                tint = MaterialTheme.colorScheme.primary,
-                                                modifier = Modifier.size(20.dp),
-                                            )
-                                        }
-                                    },
+                                    selected = lang.code == selectedLang,
                                     onClick = {
                                         selectedLang = lang.code
                                         langMenu = false

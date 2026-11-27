@@ -641,9 +641,11 @@ internal fun LanguagePicker(currentCode: String?, onPick: (String) -> Unit) {
     val languages = com.boxlabs.hexdroid.ui.SUPPORTED_LANGUAGES
     val systemLabel = stringResource(R.string.setting_lang_system)
     val currentLabel = languages.firstOrNull { it.code == currentCode }?.nativeName ?: systemLabel
+    val currentSpoken = languages.firstOrNull { it.code == currentCode }?.spokenName
+        ?: androidx.compose.ui.text.AnnotatedString(systemLabel)
 
     ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = !expanded }) {
-        Box(Modifier.dropdownSemantics(stringResource(R.string.welcome_language_label), currentLabel) { expanded = !expanded }) {
+        Box(Modifier.dropdownSemantics(stringResource(R.string.welcome_language_label), currentSpoken, expanded) { expanded = !expanded }) {
             OutlinedTextField(
                 value = currentLabel,
                 onValueChange = {},
@@ -660,8 +662,9 @@ internal fun LanguagePicker(currentCode: String?, onPick: (String) -> Unit) {
         }
         ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             for (lang in languages) {
-                DropdownMenuItem(
+                ChoiceMenuItem(
                     text = { Text(lang.spokenName) },
+                    selected = lang.code == currentCode,
                     onClick = { onPick(lang.code); expanded = false }
                 )
             }
@@ -877,7 +880,7 @@ internal fun ThemePicker(current: ThemeMode, onPick: (ThemeMode) -> Unit) {
     }
 
     ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = !expanded }) {
-        Box(Modifier.dropdownSemantics(stringResource(R.string.theme_label), label) { expanded = !expanded }) {
+        Box(Modifier.dropdownSemantics(stringResource(R.string.theme_label), label, expanded) { expanded = !expanded }) {
             OutlinedTextField(
                 value = label,
                 onValueChange = {},
@@ -893,13 +896,13 @@ internal fun ThemePicker(current: ThemeMode, onPick: (ThemeMode) -> Unit) {
             )
         }
         ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-            DropdownMenuItem(text = { Text(stringResource(R.string.theme_dark)) }, onClick = { onPick(ThemeMode.DARK); expanded = false })
-            DropdownMenuItem(text = { Text(stringResource(R.string.theme_light)) }, onClick = { onPick(ThemeMode.LIGHT); expanded = false })
-            DropdownMenuItem(text = { Text(stringResource(R.string.settings_matrix_theme)) }, onClick = { onPick(ThemeMode.MATRIX); expanded = false })
-            DropdownMenuItem(text = { Text(stringResource(R.string.theme_terminal)) }, onClick = { onPick(ThemeMode.TERMINAL); expanded = false })
-            DropdownMenuItem(text = { Text(stringResource(R.string.theme_high_contrast_dark)) }, onClick = { onPick(ThemeMode.HIGH_CONTRAST_DARK); expanded = false })
-            DropdownMenuItem(text = { Text(stringResource(R.string.theme_high_contrast_light)) }, onClick = { onPick(ThemeMode.HIGH_CONTRAST_LIGHT); expanded = false })
-            DropdownMenuItem(text = { Text(stringResource(R.string.settings_system_default)) }, onClick = { onPick(ThemeMode.SYSTEM); expanded = false })
+            ChoiceMenuItem(text = { Text(stringResource(R.string.theme_dark)) }, selected = current == ThemeMode.DARK, onClick = { onPick(ThemeMode.DARK); expanded = false })
+            ChoiceMenuItem(text = { Text(stringResource(R.string.theme_light)) }, selected = current == ThemeMode.LIGHT, onClick = { onPick(ThemeMode.LIGHT); expanded = false })
+            ChoiceMenuItem(text = { Text(stringResource(R.string.settings_matrix_theme)) }, selected = current == ThemeMode.MATRIX, onClick = { onPick(ThemeMode.MATRIX); expanded = false })
+            ChoiceMenuItem(text = { Text(stringResource(R.string.theme_terminal)) }, selected = current == ThemeMode.TERMINAL, onClick = { onPick(ThemeMode.TERMINAL); expanded = false })
+            ChoiceMenuItem(text = { Text(stringResource(R.string.theme_high_contrast_dark)) }, selected = current == ThemeMode.HIGH_CONTRAST_DARK, onClick = { onPick(ThemeMode.HIGH_CONTRAST_DARK); expanded = false })
+            ChoiceMenuItem(text = { Text(stringResource(R.string.theme_high_contrast_light)) }, selected = current == ThemeMode.HIGH_CONTRAST_LIGHT, onClick = { onPick(ThemeMode.HIGH_CONTRAST_LIGHT); expanded = false })
+            ChoiceMenuItem(text = { Text(stringResource(R.string.settings_system_default)) }, selected = current == ThemeMode.SYSTEM, onClick = { onPick(ThemeMode.SYSTEM); expanded = false })
         }
     }
 }
@@ -923,7 +926,7 @@ internal fun FontPicker(
     }
 
     ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = !expanded }) {
-        Box(Modifier.dropdownSemantics(fieldLabel, currentLabel) { expanded = !expanded }) {
+        Box(Modifier.dropdownSemantics(fieldLabel, currentLabel, expanded) { expanded = !expanded }) {
             OutlinedTextField(
                 value = currentLabel,
                 onValueChange = {},
@@ -940,13 +943,14 @@ internal fun FontPicker(
         }
         ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             // Open Sans is the default UI font.
-            DropdownMenuItem(text = { Text(stringResource(R.string.font_open_sans)) }, onClick = { onPick(FontChoice.OPEN_SANS); expanded = false })
-            DropdownMenuItem(text = { Text(stringResource(R.string.font_inter)) }, onClick = { onPick(FontChoice.INTER); expanded = false })
-            DropdownMenuItem(text = { Text(stringResource(R.string.font_monospace)) }, onClick = { onPick(FontChoice.MONOSPACE); expanded = false })
-            DropdownMenuItem(text = { Text(stringResource(R.string.font_atkinson)) }, onClick = { onPick(FontChoice.ATKINSON_HYPERLEGIBLE); expanded = false })
+            ChoiceMenuItem(text = { Text(stringResource(R.string.font_open_sans)) }, selected = current == FontChoice.OPEN_SANS, onClick = { onPick(FontChoice.OPEN_SANS); expanded = false })
+            ChoiceMenuItem(text = { Text(stringResource(R.string.font_inter)) }, selected = current == FontChoice.INTER, onClick = { onPick(FontChoice.INTER); expanded = false })
+            ChoiceMenuItem(text = { Text(stringResource(R.string.font_monospace)) }, selected = current == FontChoice.MONOSPACE, onClick = { onPick(FontChoice.MONOSPACE); expanded = false })
+            ChoiceMenuItem(text = { Text(stringResource(R.string.font_atkinson)) }, selected = current == FontChoice.ATKINSON_HYPERLEGIBLE, onClick = { onPick(FontChoice.ATKINSON_HYPERLEGIBLE); expanded = false })
             if (onPickCustom != null) {
-                DropdownMenuItem(
+                ChoiceMenuItem(
                     text = { Text(stringResource(R.string.settings_custom_font)) },
+                    selected = current == FontChoice.CUSTOM,
                     onClick = {
                         expanded = false
                         onPickCustom()
@@ -969,7 +973,7 @@ internal fun ChatFontStylePicker(current: ChatFontStyle, onPick: (ChatFontStyle)
     }
 
     ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = !expanded }) {
-        Box(Modifier.dropdownSemantics(stringResource(R.string.chat_font_style), currentLabel) { expanded = !expanded }) {
+        Box(Modifier.dropdownSemantics(stringResource(R.string.chat_font_style), currentLabel, expanded) { expanded = !expanded }) {
             OutlinedTextField(
                 value = currentLabel,
                 onValueChange = {},
@@ -985,10 +989,10 @@ internal fun ChatFontStylePicker(current: ChatFontStyle, onPick: (ChatFontStyle)
             )
         }
         ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-            DropdownMenuItem(text = { Text(stringResource(R.string.style_regular)) }, onClick = { onPick(ChatFontStyle.REGULAR); expanded = false })
-            DropdownMenuItem(text = { Text(stringResource(R.string.style_bold)) }, onClick = { onPick(ChatFontStyle.BOLD); expanded = false })
-            DropdownMenuItem(text = { Text(stringResource(R.string.style_italic)) }, onClick = { onPick(ChatFontStyle.ITALIC); expanded = false })
-            DropdownMenuItem(text = { Text(stringResource(R.string.style_bold_italic)) }, onClick = { onPick(ChatFontStyle.BOLD_ITALIC); expanded = false })
+            ChoiceMenuItem(text = { Text(stringResource(R.string.style_regular)) }, selected = current == ChatFontStyle.REGULAR, onClick = { onPick(ChatFontStyle.REGULAR); expanded = false })
+            ChoiceMenuItem(text = { Text(stringResource(R.string.style_bold)) }, selected = current == ChatFontStyle.BOLD, onClick = { onPick(ChatFontStyle.BOLD); expanded = false })
+            ChoiceMenuItem(text = { Text(stringResource(R.string.style_italic)) }, selected = current == ChatFontStyle.ITALIC, onClick = { onPick(ChatFontStyle.ITALIC); expanded = false })
+            ChoiceMenuItem(text = { Text(stringResource(R.string.style_bold_italic)) }, selected = current == ChatFontStyle.BOLD_ITALIC, onClick = { onPick(ChatFontStyle.BOLD_ITALIC); expanded = false })
         }
     }
 }
@@ -1033,7 +1037,7 @@ internal fun TimestampStylePicker(current: TimestampStyle, onPick: (TimestampSty
         if (style == TimestampStyle.NONE) "12:34:56" else "${style.open}12:34:56${style.close}"
 
     ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = !expanded }) {
-        Box(Modifier.dropdownSemantics(stringResource(R.string.setting_timestamp_style), label(current)) { expanded = !expanded }) {
+        Box(Modifier.dropdownSemantics(stringResource(R.string.setting_timestamp_style), label(current), expanded) { expanded = !expanded }) {
             OutlinedTextField(
                 value = label(current),
                 onValueChange = {},
@@ -1048,8 +1052,9 @@ internal fun TimestampStylePicker(current: TimestampStyle, onPick: (TimestampSty
         }
         ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             TimestampStyle.values().forEach { style ->
-                DropdownMenuItem(
+                ChoiceMenuItem(
                     text = { Text(label(style)) },
+                    selected = current == style,
                     onClick = { onPick(style); expanded = false },
                 )
             }
@@ -1064,7 +1069,7 @@ internal fun NickStylePicker(current: NickStyle, onPick: (NickStyle) -> Unit) {
     fun label(style: NickStyle): String = "${style.open}nick${style.close}"
 
     ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = !expanded }) {
-        Box(Modifier.dropdownSemantics(stringResource(R.string.setting_nick_style), label(current)) { expanded = !expanded }) {
+        Box(Modifier.dropdownSemantics(stringResource(R.string.setting_nick_style), label(current), expanded) { expanded = !expanded }) {
             OutlinedTextField(
                 value = label(current),
                 onValueChange = {},
@@ -1079,8 +1084,9 @@ internal fun NickStylePicker(current: NickStyle, onPick: (NickStyle) -> Unit) {
         }
         ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             NickStyle.values().forEach { style ->
-                DropdownMenuItem(
+                ChoiceMenuItem(
                     text = { Text(label(style)) },
+                    selected = current == style,
                     onClick = { onPick(style); expanded = false },
                 )
             }
@@ -1099,7 +1105,7 @@ internal fun VibrateIntensityPicker(current: VibrateIntensity, onPick: (VibrateI
     }
 
     ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = !expanded }) {
-        Box(Modifier.dropdownSemantics(stringResource(R.string.vibration_intensity), label) { expanded = !expanded }) {
+        Box(Modifier.dropdownSemantics(stringResource(R.string.vibration_intensity), label, expanded) { expanded = !expanded }) {
             OutlinedTextField(
                 value = label,
                 onValueChange = {},
@@ -1115,9 +1121,9 @@ internal fun VibrateIntensityPicker(current: VibrateIntensity, onPick: (VibrateI
             )
         }
         ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-            DropdownMenuItem(text = { Text(stringResource(R.string.vibration_low)) }, onClick = { onPick(VibrateIntensity.LOW); expanded = false })
-            DropdownMenuItem(text = { Text(stringResource(R.string.vibration_medium)) }, onClick = { onPick(VibrateIntensity.MEDIUM); expanded = false })
-            DropdownMenuItem(text = { Text(stringResource(R.string.vibration_high)) }, onClick = { onPick(VibrateIntensity.HIGH); expanded = false })
+            ChoiceMenuItem(text = { Text(stringResource(R.string.vibration_low)) }, selected = current == VibrateIntensity.LOW, onClick = { onPick(VibrateIntensity.LOW); expanded = false })
+            ChoiceMenuItem(text = { Text(stringResource(R.string.vibration_medium)) }, selected = current == VibrateIntensity.MEDIUM, onClick = { onPick(VibrateIntensity.MEDIUM); expanded = false })
+            ChoiceMenuItem(text = { Text(stringResource(R.string.vibration_high)) }, selected = current == VibrateIntensity.HIGH, onClick = { onPick(VibrateIntensity.HIGH); expanded = false })
         }
     }
 }
@@ -1130,7 +1136,7 @@ internal fun <T> ChoicePicker(label: String, choices: List<Pair<T, String>>, cur
 
     val currentText = choices.firstOrNull { it.first == current }?.second.orEmpty()
     ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = !expanded }) {
-        Box(Modifier.dropdownSemantics(label, currentText) { expanded = !expanded }) {
+        Box(Modifier.dropdownSemantics(label, currentText, expanded) { expanded = !expanded }) {
             OutlinedTextField(
                 value = currentText,
                 onValueChange = {},
@@ -1146,7 +1152,7 @@ internal fun <T> ChoicePicker(label: String, choices: List<Pair<T, String>>, cur
         }
         ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             for ((value, text) in choices) {
-                DropdownMenuItem(text = { Text(text) }, onClick = { onPick(value); expanded = false })
+                ChoiceMenuItem(text = { Text(text) }, selected = current == value, onClick = { onPick(value); expanded = false })
             }
         }
     }

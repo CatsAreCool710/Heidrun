@@ -18,23 +18,76 @@
 
 package com.boxlabs.hexdroid.ui
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.collapse
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.expand
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.semantics.text
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.buildAnnotatedString
 
 /**
  * For a box around a read-only dropdown field. Screen readers read it as a drop-down list
- * named [label] showing [value], instead of an edit box, and double-tapping runs [onToggle].
- * Touch and D-pad still reach the field inside.
+ * named [label] showing [value], instead of an edit box, say whether it's [expanded], and
+ * double-tapping runs [onToggle]. Touch and D-pad still reach the field inside.
  */
-fun Modifier.dropdownSemantics(label: String, value: String, onToggle: () -> Unit): Modifier =
+fun Modifier.dropdownSemantics(label: String, value: String, expanded: Boolean, onToggle: () -> Unit): Modifier =
     clearAndSetSemantics {
         contentDescription = label
         stateDescription = value
         role = Role.DropdownList
         onClick { onToggle(); true }
+        if (expanded) collapse { onToggle(); true } else expand { onToggle(); true }
     }
+
+/**
+ * As above, for a [value] that carries its own language, such as a language's own name, so a
+ * screen reader reads it in a voice that can say it. The name and value go in as text, which
+ * keeps that language; a description would lose it.
+ */
+fun Modifier.dropdownSemantics(label: String, value: AnnotatedString, expanded: Boolean, onToggle: () -> Unit): Modifier =
+    clearAndSetSemantics {
+        text = buildAnnotatedString {
+            append(label)
+            append(", ")
+            append(value)
+        }
+        role = Role.DropdownList
+        onClick { onToggle(); true }
+        if (expanded) collapse { onToggle(); true } else expand { onToggle(); true }
+    }
+
+/**
+ * An entry in a drop-down list of choices. The current choice is read as selected and shows a
+ * check, as the entries of Android's own single-choice lists do.
+ */
+@Composable
+fun ChoiceMenuItem(
+    text: @Composable () -> Unit,
+    selected: Boolean,
+    onClick: () -> Unit,
+) {
+    DropdownMenuItem(
+        text = text,
+        onClick = onClick,
+        trailingIcon = {
+            if (selected) {
+                Icon(Icons.Default.Check, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+            }
+        },
+        modifier = Modifier.semantics { this.selected = selected },
+    )
+}

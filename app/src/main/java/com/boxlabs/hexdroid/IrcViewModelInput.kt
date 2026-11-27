@@ -735,7 +735,7 @@ private suspend fun IrcViewModel.runSingleInput(
                     info(line)
                     return
                 }
-                runInput(if (line.startsWith("/")) line else "/say $line", aliasDepth + 1, currentKey, fromUser = false, pasteConfirmed = true)
+                runInput(if (NowPlayingReader.isCommand(st.settings.nowPlayingFormat)) line else "/say $line", aliasDepth + 1, currentKey, fromUser = false, pasteConfirmed = true)
                 return
             }
 

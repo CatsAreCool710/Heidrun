@@ -43,6 +43,8 @@ internal object NowPlayingReader {
     /** The template's placeholders. */
     val PLACEHOLDERS = listOf("track", "title", "artist", "album", "player")
 
+    private val PLACEHOLDER = Regex("""\{(track|title|artist|album|player)\}""")
+
     fun hasAccess(ctx: Context): Boolean =
         NotificationManagerCompat.getEnabledListenerPackages(ctx).contains(ctx.packageName)
 
@@ -74,13 +76,21 @@ internal object NowPlayingReader {
         )
     }
 
-    /** [format] (or the default when blank) with the placeholders filled in. */
+    /**
+     * [format] (or the default when blank) with the placeholders filled in, in one pass, so a
+     * title that contains one is sent as written.
+     */
     fun line(format: String, np: NowPlaying): String {
         val track = if (np.artist.isNotBlank()) "${np.artist} - ${np.title}" else np.title
         val values = mapOf("track" to track, "title" to np.title, "artist" to np.artist, "album" to np.album, "player" to np.player)
-        var s = format.ifBlank { DEFAULT_FORMAT }
-        for ((k, v) in values) s = s.replace("{$k}", v)
+        val s = PLACEHOLDER.replace(format.ifBlank { DEFAULT_FORMAT }) { values.getValue(it.groupValues[1]) }
         // One line only: a title can't carry a newline into another command.
         return s.replace('\r', ' ').replace('\n', ' ').trim()
     }
+
+    /**
+     * Whether [format] is a command, which /np runs. It's the template that decides, never what
+     * fills it, so a title starting with / is sent as text.
+     */
+    fun isCommand(format: String): Boolean = format.ifBlank { DEFAULT_FORMAT }.trimStart().startsWith("/")
 }

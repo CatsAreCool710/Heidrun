@@ -141,7 +141,7 @@ import com.boxlabs.hexdroid.FindOverlay
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun ChatMessagesPane(
-    mod: Modifier = Modifier,
+    modifier: Modifier = Modifier,
     a11yFocusKey: Any?,
     onA11yFocusKeyChange: (Any?) -> Unit,
     announceCopied: () -> Unit,
@@ -218,7 +218,7 @@ internal fun ChatMessagesPane(
 ) {
     var expandedMsgIds by ui::expandedMsgIds
     var selectedMsgIds by ui::selectedMsgIds
-    Box(mod.clipToBounds()) {
+    Box(modifier.clipToBounds()) {
     Column(Modifier.fillMaxSize()) {
         if (state.settings.showTopicBar && isChannel && !topic.isNullOrBlank()) {
             Surface(

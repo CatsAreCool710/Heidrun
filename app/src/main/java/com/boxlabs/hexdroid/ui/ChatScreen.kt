@@ -948,9 +948,9 @@ fun ChatScreen(
     }
 
     @Composable
-    fun BufferDrawer(mod: Modifier = Modifier) {
+    fun BufferDrawer(modifier: Modifier = Modifier) {
         BufferDrawerPane(
-            mod = mod,
+            modifier = modifier,
             buffersByNet = buffersByNet,
             drawerState = drawerState,
             isWide = isWide,
@@ -974,9 +974,9 @@ fun ChatScreen(
 
     @OptIn(ExperimentalMaterial3Api::class)
     @Composable
-    fun NicklistContent(mod: Modifier = Modifier, nickPaneDp: Dp = Dp.Unspecified) {
+    fun NicklistContent(modifier: Modifier = Modifier, nickPaneDp: Dp = Dp.Unspecified) {
         NicklistPane(
-            mod = mod,
+            modifier = modifier,
             nickPaneDp = nickPaneDp,
             awayNicks = awayNicks,
             baseNick = ::baseNick,
@@ -1635,9 +1635,9 @@ fun ChatScreen(
 
     @OptIn(ExperimentalMaterial3Api::class)
     @Composable
-    fun MessagesPane(mod: Modifier = Modifier) {
+    fun MessagesPane(modifier: Modifier = Modifier) {
         ChatMessagesPane(
-            mod = mod,
+            modifier = modifier,
             a11yFocusKey = a11yFocusKey,
             onA11yFocusKeyChange = { a11yFocusKey = it },
             announceCopied = announceCopied,
@@ -1863,7 +1863,7 @@ fun ChatScreen(
                     }
 
                     NicklistContent(
-                        mod = Modifier.width(nickPaneW).fillMaxHeight(),
+                        modifier = Modifier.width(nickPaneW).fillMaxHeight(),
                         nickPaneDp = nickPaneW
                     )
                 }
@@ -2043,7 +2043,7 @@ fun ChatScreen(
                     )
                     Surface(tonalElevation = 1.dp) {
                         NicklistContent(
-                            mod = Modifier.width(nickPaneW).fillMaxHeight(),
+                            modifier = Modifier.width(nickPaneW).fillMaxHeight(),
                             nickPaneDp = nickPaneW
                         )
                     }

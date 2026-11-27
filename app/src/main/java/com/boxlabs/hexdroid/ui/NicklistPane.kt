@@ -83,7 +83,7 @@ import com.boxlabs.hexdroid.UiState
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun NicklistPane(
-    mod: Modifier = Modifier,
+    modifier: Modifier = Modifier,
     nickPaneDp: Dp = Dp.Unspecified,
     awayNicks: Set<String>,
     baseNick: (String) -> String,
@@ -119,7 +119,7 @@ internal fun NicklistPane(
         if (nickPaneDp == Dp.Unspecified) 14f
         else (10f + (nickPaneDp.value - 70f) * (10f / 210f)).coerceIn(10f, 20f)
     ).plus(nickFontOffset).coerceAtLeast(8f)
-    Column(mod.padding(horizontal = 6.dp, vertical = 6.dp), verticalArrangement = Arrangement.spacedBy(0.dp)) {
+    Column(modifier.padding(horizontal = 6.dp, vertical = 6.dp), verticalArrangement = Arrangement.spacedBy(0.dp)) {
         Text(
             text = pluralStringResource(R.plurals.chat_nicklist_users, nicklist.size, nicklist.size),
             style = MaterialTheme.typography.labelSmall.copy(fontSize = (nickFontSp - 2f).coerceAtLeast(8f).sp),

@@ -110,7 +110,7 @@ import java.util.Locale
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun BufferDrawerPane(
-    mod: Modifier = Modifier,
+    modifier: Modifier = Modifier,
     buffersByNet: Map<String, NetBuffers>,
     drawerState: androidx.compose.material3.DrawerState,
     isWide: Boolean,
@@ -255,7 +255,7 @@ fun BufferRow(
     // margin around the whole app, which showed as a border on every side.
     val edgeInset = if (isTvDevice()) 20.dp else 0.dp
     Column(
-        mod.padding(start = 16.dp + edgeInset, end = 16.dp, top = 8.dp, bottom = 8.dp),
+        modifier.padding(start = 16.dp + edgeInset, end = 16.dp, top = 8.dp, bottom = 8.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp)
     ) {
         // Side panel toolbar (collapse all, mark all read, search) with the logo at the left.

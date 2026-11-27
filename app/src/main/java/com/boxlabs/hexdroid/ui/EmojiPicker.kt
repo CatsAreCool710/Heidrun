@@ -48,6 +48,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -201,14 +202,17 @@ fun EmojiPickerSheet(onPick: (String) -> Unit, onDismiss: () -> Unit) {
                     )
                 }
             } else {
+                // Cells grow with the font size, so large text doesn't clip the emoji, and are
+                // never smaller than a 48dp touch target.
+                val cell = (46.dp * LocalDensity.current.fontScale).coerceAtLeast(48.dp)
                 LazyVerticalGrid(
-                    columns = GridCells.Adaptive(46.dp),
+                    columns = GridCells.Adaptive(cell),
                     modifier = Modifier.fillMaxWidth().height(280.dp).padding(horizontal = 8.dp),
                 ) {
                     items(shown, key = { it }) { e ->
                         Box(
                             Modifier
-                                .size(46.dp)
+                                .size(cell)
                                 .focusHighlight(RoundedCornerShape(8.dp))
                                 .clickable(role = Role.Button) {
                                     recents = EmojiRecents.add(ctx, e)

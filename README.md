@@ -26,7 +26,7 @@ Heydrun is a free and open source IRC client for Android, built first for screen
 - **Brief wording** leaves out the time, the "37 of 400" position and the user@host on joins, so a line fits a braille display sooner; repeated emoji can be counted ("3 face with tears of joy") or left out
 - Mentions and private messages from other conversations can be read as they arrive, such as "alice in #rust: hi", and someone starting to type can be said or sounded
 - Days and the first unread message are headings, so heading navigation moves through the backlog a day at a time; conversations can open at the first unread
-- Messages have screen reader actions: reply, react, copy, open each link, and more; failed sends say so and offer Send again; deleting asks first
+- Messages have screen reader actions: reply, react, copy, delete, open each link, and more; so do conversations (close) and people in the user list (private chat, whois, mention); failed sends say so and offer Send again; deleting asks first
 - Every button, icon and symbol has a spoken name; unread counts, mentions, nick modes and away status are read in words; screens, sheets and dialogs announce themselves, and focus follows you after a jump
 - The intro tour, the setup steps and the script editor all work with a screen reader
 
@@ -40,7 +40,7 @@ Heydrun is a free and open source IRC client for Android, built first for screen
 
 - irssi-style keys, held with Ctrl because screen readers keep Alt: Ctrl+1 to Ctrl+0 and Ctrl+Alt+1 to Ctrl+Alt+0 for buffers 1 to 20, Ctrl+N and Ctrl+P, Ctrl+Shift+A for the next with activity, Ctrl+X for the next network, and Ctrl+A, Ctrl+E, Ctrl+U and Ctrl+W in the message field
 - Ctrl+Shift+1 to Ctrl+Shift+0 read the last ten messages without leaving the field; Ctrl+G goes to a buffer by name; Ctrl+Shift+S says what's unread
-- Every shortcut can be changed, including irssi's own Alt layout for those whose screen reader uses another key
+- Every shortcut can be changed, including irssi's own Alt layout for those whose screen reader uses another key, and they're listed in Android's keyboard shortcuts list (Meta+/)
 - irssi-style commands: `/window`, `/set`, `/toggle`, `/w`, `/wc`, `/j` and `/q`, and `/chanset` for one buffer
 
 ### Low vision
@@ -63,7 +63,8 @@ Found something that doesn't work with your screen reader? Please report it, alo
 - Multiple network profiles, each with its own nick, SASL, TLS, autojoin, and encoding settings
 - Tor and SOCKS proxy support
 - Comprehensive IRCv3 support
-- Bouncer support (ZNC, soju) with profile discovery; ZNC playback of missed messages, private ones included, chosen per network, plus self-message, buffextras events and `/playback` and `/controlpanel`
+- Bouncer support (ZNC, soju) with profile discovery; ZNC playback of missed messages, private ones included, chosen per network, plus self-message, buffextras events and `/playback` and `/controlpanel`; soju network management, on-demand history and read sync; Ergo always-on with `/persistence`
+- File uploads from the message field on servers that offer them (soju, Ergo)
 - End-to-end encrypted chat per channel/PM: automatic `+AGE`, AES-256-GCM (`+AGM`), Blowfish/FiSH (`+OK`), and Off-the-Record (OTR) for private conversations with irssi-otr, Pidgin and other OTR clients
 - Scripting engine: sandboxed `.hex` scripts add commands, react to events, draw native UI, and call HTTP APIs
 - TOFU certificate pinning, SASL (PLAIN / SCRAM-SHA-256 / SCRAM-SHA-512 / EXTERNAL / ECDSA-NIST256P-CHALLENGE), client certificates

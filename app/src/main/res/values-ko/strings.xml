@@ -1199,6 +1199,10 @@
     <string name="img_failed_load">미리보기를 불러오지 못했습니다</string>
     <string name="img_loading">미리보기 불러오는 중</string>
     <string name="a11y_loading">불러오는 중</string>
+    <string name="notif_callerid_title">%1$s님이 메시지를 보내려 했습니다</string>
+    <string name="notif_callerid_text">%1$s에서 caller ID로 차단됨</string>
+    <string name="notif_callerid_accept">수락</string>
+    <string name="vm_callerid_accepted">이제 %1$s님이 메시지를 보낼 수 있습니다</string>
     <string name="setting_ctcp_version_reply">VERSION 응답</string>
     <string name="setting_ctcp_userinfo_reply">USERINFO 및 FINGER 응답</string>
     <string name="setting_ctcp_reply_blank">비워 두면 Heydrun 버전</string>

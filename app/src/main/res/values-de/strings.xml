@@ -1199,6 +1199,10 @@
     <string name="img_failed_load">Vorschau konnte nicht geladen werden</string>
     <string name="img_loading">Vorschau wird geladen</string>
     <string name="a11y_loading">Wird geladen</string>
+    <string name="notif_callerid_title">%1$s wollte dir schreiben</string>
+    <string name="notif_callerid_text">Durch Caller-ID auf %1$s blockiert</string>
+    <string name="notif_callerid_accept">Annehmen</string>
+    <string name="vm_callerid_accepted">%1$s kann dir jetzt schreiben</string>
     <string name="setting_ctcp_version_reply">Antwort auf VERSION</string>
     <string name="setting_ctcp_userinfo_reply">Antwort auf USERINFO und FINGER</string>
     <string name="setting_ctcp_reply_blank">Leer für die Version von Heydrun</string>

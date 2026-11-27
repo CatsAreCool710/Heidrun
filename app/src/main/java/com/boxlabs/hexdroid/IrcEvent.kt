@@ -586,6 +586,9 @@ data class Notice(
      * With draft/extended-monitor, MONONLINE entries are nick!user@host [account],
      * so ident, host, and account are populated when available.
      */
+    /** 718: [nick] tried to message us and caller ID (+g) blocked it. */
+    data class CallerIdBlocked(val nick: String, val host: String?) : IrcEvent()
+
     data class MonitorStatus(
         val nick: String,
         val online: Boolean,

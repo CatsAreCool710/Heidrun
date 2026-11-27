@@ -1199,6 +1199,10 @@
     <string name="img_failed_load">预览加载失败</string>
     <string name="img_loading">正在加载预览</string>
     <string name="a11y_loading">正在加载</string>
+    <string name="notif_callerid_title">%1$s 尝试给你发消息</string>
+    <string name="notif_callerid_text">已被 %1$s 上的 caller ID 拦截</string>
+    <string name="notif_callerid_accept">接受</string>
+    <string name="vm_callerid_accepted">%1$s 现在可以给你发消息了</string>
     <string name="setting_ctcp_version_reply">VERSION 回复</string>
     <string name="setting_ctcp_userinfo_reply">USERINFO 和 FINGER 回复</string>
     <string name="setting_ctcp_reply_blank">留空则为 Heydrun 版本</string>

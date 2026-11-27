@@ -2821,6 +2821,14 @@ class IrcClient(val config: IrcConfig) {
 				// server numerics (MOTD/WHOIS/errors/etc)
 				var numericText = formatNumeric(msg)
 
+				// 718: someone was blocked by caller ID (+g). The line still shows below; this lets
+				// the app offer to accept them. Not for replays, which are old news.
+				if (msg.command == "718" && !playbackHistory) {
+					msg.params.getOrNull(1)?.takeIf { it.isNotBlank() }?.let { who ->
+						send(IrcEvent.CallerIdBlocked(who, msg.params.getOrNull(2)?.takeIf { it.isNotBlank() }))
+					}
+				}
+
 				// 464 ERR_PASSWDMISMATCH: the server PASS was rejected. Emit AuthFailed so the
 				// ViewModel halts auto-reconnect instead of retrying the same password; the numeric
 				// still renders below.

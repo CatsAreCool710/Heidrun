@@ -166,6 +166,33 @@ internal fun IrcViewModel.onWatchedStatus(netId: String, nick: String, online: B
     return false
 }
 
+/**
+ * Someone caller ID (+g) blocked: a notification with Accept, as private messages notify, at most
+ * once a minute for each person. The server also limits 718 to once a minute.
+ */
+internal fun IrcViewModel.notifyCallerIdBlocked(netId: String, nick: String) {
+    val st = _state.value
+    if (!st.settings.notificationsEnabled || !st.settings.notifyOnPrivateMessages) return
+    if (isBufferMuted(bufKey(netId, nick))) return
+    val key = netId + "\u0000" + nick.lowercase(Locale.ROOT)
+    val now = System.currentTimeMillis()
+    val last = callerIdNotifiedAt[key]
+    if (last != null && now - last < 60_000L) return
+    callerIdNotifiedAt[key] = now
+    // Old entries go, so the map can't grow without end.
+    if (callerIdNotifiedAt.size > 200) callerIdNotifiedAt.entries.removeIf { now - it.value > 60_000L }
+    val netName = st.networks.firstOrNull { it.id == netId }?.name.orEmpty()
+    runCatching { notifier.notifyCallerIdBlocked(netId, nick, netName) }
+}
+
+/** Accept from the caller-ID notification: lets [nick] message us (ACCEPT), and says so. */
+fun IrcViewModel.acceptCallerFromNotification(netId: String, nick: String) {
+    val client = runtimes[netId]?.client ?: return
+    viewModelScope.launch { client.sendRaw("ACCEPT $nick") }
+    append(bufKey(netId, "*server*"), from = null, doNotify = false,
+        text = "*** " + appContext.getString(R.string.vm_callerid_accepted, nick))
+}
+
 /** /notify [nick] lists or adds; /unnotify nick, or /notify -nick, removes. */
 internal fun IrcViewModel.handleNotifyCommand(netId: String, currentKey: String, cmd: String, arg: String) {
     fun say(text: String) = append(currentKey, from = null, text = "*** $text", isLocal = true, doNotify = false)

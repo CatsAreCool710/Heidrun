@@ -1199,6 +1199,10 @@
     <string name="img_failed_load">Não foi possível carregar a pré-visualização</string>
     <string name="img_loading">Carregando prévia</string>
     <string name="a11y_loading">Carregando</string>
+    <string name="notif_callerid_title">%1$s tentou enviar-lhe uma mensagem</string>
+    <string name="notif_callerid_text">Bloqueado pelo caller ID em %1$s</string>
+    <string name="notif_callerid_accept">Aceitar</string>
+    <string name="vm_callerid_accepted">%1$s já lhe pode enviar mensagens</string>
     <string name="setting_ctcp_version_reply">Resposta a VERSION</string>
     <string name="setting_ctcp_userinfo_reply">Resposta a USERINFO e FINGER</string>
     <string name="setting_ctcp_reply_blank">Em branco para a versão do Heydrun</string>

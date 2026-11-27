@@ -40,6 +40,7 @@ class NotificationReplyReceiver : BroadcastReceiver() {
                 NotificationHelper.ACTION_MARK_READ -> handleMarkRead(ctx, intent)
                 NotificationHelper.ACTION_MUTE_FOR -> handleMute(ctx, intent)
                 NotificationHelper.ACTION_DECLINE_DCC -> handleDeclineDcc(ctx, intent)
+                NotificationHelper.ACTION_ACCEPT_CALLER -> handleAcceptCaller(ctx, intent)
                 else -> handleReply(ctx, intent)
             }
         } catch (t: Throwable) {
@@ -54,6 +55,14 @@ class NotificationReplyReceiver : BroadcastReceiver() {
         val vm = (ctx.applicationContext as? HexDroidApp)?.ircViewModelOrNull
         if (vm != null) vm.markReadFromNotification(netId, buffer)
         else NotificationHelper(ctx).cancelBuffer(netId, buffer)
+    }
+
+    /** Accepts someone caller ID blocked, and clears the notification. */
+    private fun handleAcceptCaller(ctx: Context, intent: Intent) {
+        val netId = intent.getStringExtra(NotificationHelper.EXTRA_NETWORK_ID) ?: return
+        val nick = intent.getStringExtra(NotificationHelper.EXTRA_FROM)?.takeIf { it.isNotBlank() && ' ' !in it } ?: return
+        androidx.core.app.NotificationManagerCompat.from(ctx).cancel(NotificationHelper.notifTagFor(netId, "callerid:" + nick.lowercase(java.util.Locale.ROOT)), NotificationHelper.NOTIF_ID_WATCHED)
+        (ctx.applicationContext as? HexDroidApp)?.ircViewModelOrNull?.acceptCallerFromNotification(netId, nick)
     }
 
     /** Rejects an incoming file offer from its notification, and clears the notification. */

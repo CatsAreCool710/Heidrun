@@ -201,6 +201,8 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
         is IrcEvent.SearchResults -> handleSearchResults(ev)
         is IrcEvent.MetadataSubscribed -> if (ev.key == SOJU_MUTED_KEY) finishMuteSync(netId)
 
+        is IrcEvent.CallerIdBlocked -> notifyCallerIdBlocked(netId, ev.nick)
+
         is IrcEvent.MonitorStatus -> {
             scriptEvent(if (ev.online) "NOTIFY" else "UNOTIFY", netId, "", ev.nick)
             // The first status of a notify list nick on a connection only fills in its presence.

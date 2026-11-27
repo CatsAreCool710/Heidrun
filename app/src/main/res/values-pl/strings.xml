@@ -1199,6 +1199,10 @@
     <string name="img_failed_load">Nie udało się wczytać podglądu</string>
     <string name="img_loading">Wczytywanie podglądu</string>
     <string name="a11y_loading">Wczytywanie</string>
+    <string name="notif_callerid_title">%1$s próbował(a) do Ciebie napisać</string>
+    <string name="notif_callerid_text">Zablokowane przez caller ID w %1$s</string>
+    <string name="notif_callerid_accept">Akceptuj</string>
+    <string name="vm_callerid_accepted">%1$s może teraz do Ciebie pisać</string>
     <string name="setting_ctcp_version_reply">Odpowiedź na VERSION</string>
     <string name="setting_ctcp_userinfo_reply">Odpowiedź na USERINFO i FINGER</string>
     <string name="setting_ctcp_reply_blank">Puste: wersja Heydrun</string>

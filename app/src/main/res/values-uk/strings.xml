@@ -1199,6 +1199,10 @@
     <string name="img_failed_load">Не вдалося завантажити перегляд</string>
     <string name="img_loading">Завантаження попереднього перегляду</string>
     <string name="a11y_loading">Завантаження</string>
+    <string name="notif_callerid_title">%1$s намагається вам написати</string>
+    <string name="notif_callerid_text">Заблоковано caller ID у %1$s</string>
+    <string name="notif_callerid_accept">Прийняти</string>
+    <string name="vm_callerid_accepted">%1$s тепер може вам писати</string>
     <string name="setting_ctcp_version_reply">Відповідь на VERSION</string>
     <string name="setting_ctcp_userinfo_reply">Відповідь на USERINFO і FINGER</string>
     <string name="setting_ctcp_reply_blank">Порожньо: версія Heydrun</string>

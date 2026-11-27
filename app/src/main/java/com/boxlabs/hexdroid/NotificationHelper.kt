@@ -143,6 +143,7 @@ class NotificationHelper(private val ctx: Context) {
         /** Accept the DCC file offer identified by [EXTRA_DCC_FROM] + [EXTRA_DCC_FILENAME]. */
         const val ACTION_ACCEPT_DCC       = "action_accept_dcc"
         const val ACTION_DECLINE_DCC      = "com.boxlabs.hexdroid.DECLINE_DCC"
+        const val ACTION_ACCEPT_CALLER    = "com.boxlabs.hexdroid.ACCEPT_CALLER"
         const val EXTRA_DCC_FROM          = "extra_dcc_from"
         const val EXTRA_DCC_FILENAME      = "extra_dcc_filename"
 
@@ -489,6 +490,31 @@ class NotificationHelper(private val ctx: Context) {
     }
 
     /** "Notify list" alert: [nick] on [networkId] came online. Tapping opens a query with them. */
+    /** [nick] was blocked by caller ID: an Accept action sends ACCEPT without opening the app. */
+    fun notifyCallerIdBlocked(networkId: String, nick: String, networkName: String) {
+        ensureChannels()
+        val builder = NotificationCompat.Builder(ctx, CH_PM)
+            .setSmallIcon(android.R.drawable.stat_notify_chat)
+            .setContentTitle(ctx.getString(R.string.notif_callerid_title, nick))
+            .setContentText(ctx.getString(R.string.notif_callerid_text, networkName))
+            .setAutoCancel(true)
+            .setCategory(NotificationCompat.CATEGORY_SOCIAL)
+        openBufferPendingIntent(networkId, "*server*")?.let { builder.setContentIntent(it) }
+        val accept = Intent(ctx, NotificationReplyReceiver::class.java).apply {
+            action = ACTION_ACCEPT_CALLER
+            putExtra(EXTRA_NETWORK_ID, networkId)
+            putExtra(EXTRA_FROM, nick)
+        }
+        safePi { PendingIntent.getBroadcast(ctx, nextPiRequestCode(), accept, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE) }?.let {
+            builder.addAction(
+                NotificationCompat.Action.Builder(0, ctx.getString(R.string.notif_callerid_accept), it)
+                    .setShowsUserInterface(false)
+                    .build()
+            )
+        }
+        post(notifTagFor(networkId, "callerid:" + nick.lowercase(java.util.Locale.ROOT)), NOTIF_ID_WATCHED, builder.build())
+    }
+
     fun notifyWatchedOnline(networkId: String, nick: String, networkName: String) {
         ensureChannels()
         val builder = NotificationCompat.Builder(ctx, CH_HIGHLIGHT_SILENT)

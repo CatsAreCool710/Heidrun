@@ -1545,6 +1545,9 @@ fun startAddNetwork() {
         _state.value = _state.value.copy(localNetworkWarningNetworkId = null)
     }
 
+    /** When each caller-ID notification was last shown, by network and nick, to show one a minute. */
+    internal val callerIdNotifiedAt = java.util.concurrent.ConcurrentHashMap<String, Long>()
+
     /** An IRC link waiting for the user's answer. */
     @Volatile internal var pendingIrcLink: IrcUri? = null
 
@@ -2911,7 +2914,7 @@ fun startAddNetwork() {
             is IrcEvent.Chghost, is IrcEvent.AccountChanged, is IrcEvent.Setname,
             is IrcEvent.InviteReceived, is IrcEvent.ServerError, is IrcEvent.AwayChanged,
             is IrcEvent.CapNew, is IrcEvent.CapDel, is IrcEvent.BouncerNetwork,
-            is IrcEvent.MonitorStatus, is IrcEvent.ReadMarker, is IrcEvent.HistoryRequestFailed,
+            is IrcEvent.MonitorStatus, is IrcEvent.CallerIdBlocked, is IrcEvent.ReadMarker, is IrcEvent.HistoryRequestFailed,
             is IrcEvent.SelfAwayChanged, is IrcEvent.HistoryBatchStart, is IrcEvent.HistoryBatchEnd,
             is IrcEvent.JoinHistoryWanted, is IrcEvent.HistoryTarget, is IrcEvent.OutgoingEcho,
             is IrcEvent.CtcpExchange, is IrcEvent.WebPushVapidReady, is IrcEvent.WebPushRegistered,

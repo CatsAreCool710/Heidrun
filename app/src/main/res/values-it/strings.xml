@@ -1199,6 +1199,10 @@
     <string name="img_failed_load">Impossibile caricare l\'anteprima</string>
     <string name="img_loading">Caricamento anteprima</string>
     <string name="a11y_loading">Caricamento</string>
+    <string name="notif_callerid_title">%1$s ha provato a scriverti</string>
+    <string name="notif_callerid_text">Bloccato dal caller ID su %1$s</string>
+    <string name="notif_callerid_accept">Accetta</string>
+    <string name="vm_callerid_accepted">%1$s ora può scriverti</string>
     <string name="setting_ctcp_version_reply">Risposta a VERSION</string>
     <string name="setting_ctcp_userinfo_reply">Risposta a USERINFO e FINGER</string>
     <string name="setting_ctcp_reply_blank">Vuoto per la versione di Heydrun</string>

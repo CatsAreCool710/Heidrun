@@ -1199,6 +1199,10 @@
     <string name="img_failed_load">プレビューを読み込めませんでした</string>
     <string name="img_loading">プレビューを読み込み中</string>
     <string name="a11y_loading">読み込み中</string>
+    <string name="notif_callerid_title">%1$s がメッセージを送ろうとしました</string>
+    <string name="notif_callerid_text">%1$s の caller ID でブロックされました</string>
+    <string name="notif_callerid_accept">許可</string>
+    <string name="vm_callerid_accepted">%1$s はメッセージを送れるようになりました</string>
     <string name="setting_ctcp_version_reply">VERSION の応答</string>
     <string name="setting_ctcp_userinfo_reply">USERINFO と FINGER の応答</string>
     <string name="setting_ctcp_reply_blank">空欄で Heydrun のバージョン</string>

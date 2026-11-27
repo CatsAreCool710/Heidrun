@@ -1199,6 +1199,10 @@
     <string name="img_failed_load">فشل تحميل المعاينة</string>
     <string name="img_loading">جارٍ تحميل المعاينة</string>
     <string name="a11y_loading">جارٍ التحميل</string>
+    <string name="notif_callerid_title">حاول %1$s مراسلتك</string>
+    <string name="notif_callerid_text">حُظر بمعرّف المتصل على %1$s</string>
+    <string name="notif_callerid_accept">قبول</string>
+    <string name="vm_callerid_accepted">يمكن لـ %1$s مراسلتك الآن</string>
     <string name="setting_ctcp_version_reply">رد VERSION</string>
     <string name="setting_ctcp_userinfo_reply">رد USERINFO وFINGER</string>
     <string name="setting_ctcp_reply_blank">اتركه فارغًا لإصدار Heydrun</string>

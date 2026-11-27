@@ -1199,6 +1199,10 @@
     <string name="img_failed_load">Önizleme yüklenemedi</string>
     <string name="img_loading">Önizleme yükleniyor</string>
     <string name="a11y_loading">Yükleniyor</string>
+    <string name="notif_callerid_title">%1$s size mesaj göndermeye çalıştı</string>
+    <string name="notif_callerid_text">%1$s üzerinde caller ID ile engellendi</string>
+    <string name="notif_callerid_accept">Kabul et</string>
+    <string name="vm_callerid_accepted">%1$s artık size mesaj gönderebilir</string>
     <string name="setting_ctcp_version_reply">VERSION yanıtı</string>
     <string name="setting_ctcp_userinfo_reply">USERINFO ve FINGER yanıtı</string>
     <string name="setting_ctcp_reply_blank">Boş bırakılırsa Heydrun sürümü</string>

@@ -1199,6 +1199,10 @@
     <string name="img_failed_load">Kon het voorbeeld niet laden</string>
     <string name="img_loading">Voorbeeld laden</string>
     <string name="a11y_loading">Laden</string>
+    <string name="notif_callerid_title">%1$s probeerde je te berichten</string>
+    <string name="notif_callerid_text">Geblokkeerd door caller ID op %1$s</string>
+    <string name="notif_callerid_accept">Accepteren</string>
+    <string name="vm_callerid_accepted">%1$s kan je nu berichten</string>
     <string name="setting_ctcp_version_reply">Antwoord op VERSION</string>
     <string name="setting_ctcp_userinfo_reply">Antwoord op USERINFO en FINGER</string>
     <string name="setting_ctcp_reply_blank">Leeg voor de versie van Heydrun</string>

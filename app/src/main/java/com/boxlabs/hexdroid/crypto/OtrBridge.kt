@@ -161,7 +161,8 @@ class OtrBridge(
         val parts = rest.split(',')
         val k = parts.getOrNull(0)?.toIntOrNull()
         val n = parts.getOrNull(1)?.toIntOrNull()
-        if (parts.size != 4 || parts[3].isNotEmpty() || k == null || n == null || k < 1 || k > n) {
+        // A cap on pieces and size, so a peer can't make us hold an endless message.
+        if (parts.size != 4 || parts[3].isNotEmpty() || k == null || n == null || k < 1 || k > n || n > MAX_FRAGMENTS) {
             fragments.remove(key)
             return null
         }
@@ -169,7 +170,7 @@ class OtrBridge(
         val pending = fragments[key]
         when {
             k == 1 -> fragments[key] = Fragments(n, 1, StringBuilder(piece))
-            pending != null && pending.total == n && pending.got + 1 == k -> {
+            pending != null && pending.total == n && pending.got + 1 == k && pending.text.length + piece.length <= MAX_ASSEMBLED_CHARS -> {
                 pending.got = k
                 pending.text.append(piece)
             }
@@ -346,6 +347,9 @@ class OtrBridge(
 
     companion object {
         /** The start of OTR's whitespace tag, which offers OTR inside an ordinary message. */
+        /** Most pieces, and most characters, an incoming OTR message may be split into. */
+        private const val MAX_FRAGMENTS = 64
+        private const val MAX_ASSEMBLED_CHARS = 64 * 1024
         private const val WHITESPACE_TAG = " \t  \t\t\t\t \t \t \t  "
 
         /** A fingerprint in five groups of eight, as other OTR clients show it. */

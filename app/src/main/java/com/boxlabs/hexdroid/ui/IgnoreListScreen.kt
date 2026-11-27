@@ -137,9 +137,15 @@ fun IgnoreListScreen(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Text(stringResource(R.string.ignore_network_label), style = MaterialTheme.typography.titleSmall)
+                val netLabel = stringResource(R.string.ignore_network_label)
+                Text(netLabel, style = MaterialTheme.typography.titleSmall)
                 Spacer(Modifier.weight(1f))
-                OutlinedButton(onClick = { netMenuExpanded = true }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
+                // Read as a drop-down list named by its label, showing the network.
+                OutlinedButton(
+                    onClick = { netMenuExpanded = true },
+                    modifier = Modifier.focusHighlight(RoundedCornerShape(50))
+                        .dropdownSemantics(netLabel, selNet?.name ?: selectedNetId) { netMenuExpanded = !netMenuExpanded },
+                ) {
                     Text(selNet?.name ?: selectedNetId)
                 }
                 DropdownMenu(expanded = netMenuExpanded, onDismissRequest = { netMenuExpanded = false }) {

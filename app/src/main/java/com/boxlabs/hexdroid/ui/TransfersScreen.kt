@@ -929,16 +929,22 @@ fun TransfersScreen(
                                         horizontalArrangement = Arrangement.SpaceBetween,
                                         verticalAlignment = Alignment.CenterVertically,
                                     ) {
-                                        Text(stringResource(R.string.transfers_dcc_send_mode))
+                                        val modeLabel = stringResource(R.string.transfers_dcc_send_mode)
+                                        // The mode's translated name, as in the menu.
+                                        val modeText = stringResource(when (state.settings.dccSendMode) {
+                                            DccSendMode.AUTO -> R.string.transfers_dcc_auto
+                                            DccSendMode.ACTIVE -> R.string.transfers_dcc_active
+                                            DccSendMode.PASSIVE -> R.string.transfers_dcc_passive
+                                        })
+                                        Text(modeLabel)
                                         Box {
                                             OutlinedButton(
                                                 onClick = { modeMenu = true },
-                                                modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
+                                                // Read as a drop-down list named by its label, showing the mode.
+                                                modifier = Modifier.focusHighlight(RoundedCornerShape(50))
+                                                    .dropdownSemantics(modeLabel, modeText) { modeMenu = !modeMenu },
                                             ) {
-                                                Text(
-                                                    state.settings.dccSendMode.name.lowercase()
-                                                        .replaceFirstChar { it.titlecase() }
-                                                )
+                                                Text(modeText)
                                             }
                                             DropdownMenu(
                                                 expanded = modeMenu,

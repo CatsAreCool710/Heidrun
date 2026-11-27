@@ -521,6 +521,8 @@
     <string name="transfers_unknown_size">大小未知</string>
     <string name="transfers_passive_port">被动（等待端口）</string>
     <string name="transfers_error">错误: %1$s</string>
+    <string name="transfers_direction_in">传入</string>
+    <string name="transfers_direction_out">传出</string>
 
     <!-- Nick completion hints -->
     <string name="nick_hint_tap_to_mention">点击提及</string>

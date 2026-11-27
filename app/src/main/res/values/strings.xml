@@ -508,6 +508,8 @@
     <string name="transfers_unknown_size">unknown size</string>
     <string name="transfers_passive_port">passive (waiting for port)</string>
     <string name="transfers_error">Error: %1$s</string>
+    <string name="transfers_direction_in">Incoming</string>
+    <string name="transfers_direction_out">Outgoing</string>
 
     <!-- Nick completion hints -->
     <string name="nick_hint_tap_to_mention">Tap to mention</string>

@@ -521,6 +521,8 @@
     <string name="transfers_unknown_size">알 수 없는 크기</string>
     <string name="transfers_passive_port">패시브 (포트 대기 중)</string>
     <string name="transfers_error">오류: %1$s</string>
+    <string name="transfers_direction_in">수신</string>
+    <string name="transfers_direction_out">발신</string>
 
     <!-- Nick completion hints -->
     <string name="nick_hint_tap_to_mention">탭하여 언급</string>

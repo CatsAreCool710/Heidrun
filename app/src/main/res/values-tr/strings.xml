@@ -521,6 +521,8 @@
     <string name="transfers_unknown_size">bilinmeyen boyut</string>
     <string name="transfers_passive_port">pasif (port bekleniyor)</string>
     <string name="transfers_error">Hata: %1$s</string>
+    <string name="transfers_direction_in">Gelen</string>
+    <string name="transfers_direction_out">Giden</string>
 
     <!-- Nick completion hints -->
     <string name="nick_hint_tap_to_mention">Bahsetmek için dokun</string>

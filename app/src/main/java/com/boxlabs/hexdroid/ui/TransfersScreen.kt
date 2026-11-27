@@ -95,6 +95,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -226,7 +227,12 @@ private fun TransferCard(
         ),
         elevation = CardDefaults.cardElevation(defaultElevation = if (running) 2.dp else 0.dp),
     ) {
-        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        // One item for a screen reader, as a list item reads: what, who, size and progress
+        // together. Its buttons stay stops of their own.
+        Column(
+            Modifier.padding(12.dp).semantics(mergeDescendants = true) {},
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
             Row(
                 Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
@@ -239,7 +245,9 @@ private fun TransferCard(
                         incoming -> Icons.Default.Download
                         else -> Icons.Default.Upload
                     },
-                    contentDescription = null,
+                    contentDescription = stringResource(
+                        if (incoming) R.string.transfers_direction_in else R.string.transfers_direction_out
+                    ),
                     tint = when {
                         error != null -> MaterialTheme.colorScheme.error
                         done -> DONE_GREEN
@@ -267,14 +275,16 @@ private fun TransferCard(
             }
 
             if (running) {
+                // The text under the bar says how far it's got, so the bar itself is left out of
+                // the card's reading (merged in, it would make the card read as a progress bar).
                 if (total > 0) {
                     LinearProgressIndicator(
                         progress = { (pct / 100.0).toFloat() },
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().clearAndSetSemantics {},
                         strokeCap = StrokeCap.Round,
                     )
                 } else {
-                    LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+                    LinearProgressIndicator(modifier = Modifier.fillMaxWidth().clearAndSetSemantics {})
                 }
 
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
@@ -466,7 +476,12 @@ private fun FileOfferCard(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
     ) {
-        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        // One item for a screen reader, as a list item reads: what, who, size and progress
+        // together. Its buttons stay stops of their own.
+        Column(
+            Modifier.padding(12.dp).semantics(mergeDescendants = true) {},
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
             Row(
                 Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
@@ -578,7 +593,12 @@ private fun ChatOfferCard(
         Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
     ) {
-        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        // One item for a screen reader, as a list item reads: what, who, size and progress
+        // together. Its buttons stay stops of their own.
+        Column(
+            Modifier.padding(12.dp).semantics(mergeDescendants = true) {},
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
             Row(
                 Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,

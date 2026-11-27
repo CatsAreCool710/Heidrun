@@ -57,8 +57,13 @@ internal class TtsSpeaker(private val context: Context) {
         val flush = key != null && lastKey != null && key != lastKey
         lastKey = key ?: lastKey
         if (ready) {
-            say(text, flush || pending.get() >= MAX_BACKLOG)
-            return true
+            if (say(text, flush || pending.get() >= MAX_BACKLOG)) return true
+            // The engine refused the line (its service died or restarted): drop it so the next
+            // line starts a new one, and let the caller use the screen reader for this one.
+            runCatching { tts?.shutdown() }
+            tts = null
+            ready = false
+            return false
         }
         if (flush) waiting.clear()
         if (waiting.size >= MAX_BACKLOG) waiting.removeAt(0)
@@ -107,13 +112,14 @@ internal class TtsSpeaker(private val context: Context) {
         waiting.clear()
     }
 
-    private fun say(text: String, flush: Boolean) {
-        val engine = tts ?: return
+    /** Hands [text] to the engine; false when it refused it. */
+    private fun say(text: String, flush: Boolean): Boolean {
+        val engine = tts ?: return false
         if (flush) pending.set(0)
         val mode = if (flush) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD
-        if (engine.speak(text, mode, null, "line" + ids.incrementAndGet()) == TextToSpeech.SUCCESS) {
-            pending.incrementAndGet()
-        }
+        if (engine.speak(text, mode, null, "line" + ids.incrementAndGet()) != TextToSpeech.SUCCESS) return false
+        pending.incrementAndGet()
+        return true
     }
 
     @Synchronized

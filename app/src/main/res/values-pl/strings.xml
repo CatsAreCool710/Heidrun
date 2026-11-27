@@ -318,6 +318,8 @@
     <string name="sound_custom">Używany własny dźwięk</string>
     <string name="setting_enable_logging">Włącz logowanie</string>
     <string name="setting_log_server">Loguj bufor serwera</string>
+    <string name="setting_log_encrypted">Zapisuj zaszyfrowane wiadomości w logach</string>
+    <string name="setting_log_encrypted_desc">Włączone: wiadomości z zaszyfrowanych rozmów trafiają do logów czatu jako czytelny tekst, jak każde inne. Wyłączone: nie trafiają do logów, więc nikt, kto zdobędzie twoje logi, nie może ich przeczytać, ale nie będzie ich w historii po ponownym otwarciu Heydrun.</string>
     <string name="setting_log_folder">Folder logów</string>
     <string name="setting_choose_folder">Wybierz folder</string>
     <string name="setting_retention_days">Dni przechowywania</string>

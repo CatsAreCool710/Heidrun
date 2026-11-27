@@ -318,6 +318,8 @@
     <string name="sound_custom">Eigen geluid</string>
     <string name="setting_enable_logging">Logboek inschakelen</string>
     <string name="setting_log_server">Serverbuffer loggen</string>
+    <string name="setting_log_encrypted">Versleutelde berichten loggen</string>
+    <string name="setting_log_encrypted_desc">Aan: berichten uit versleutelde gesprekken komen als leesbare tekst in de chatlogs, net als alle andere. Uit: ze blijven buiten de logs, zodat wie je logs in handen krijgt ze niet kan lezen, maar ze staan niet in de geschiedenis als je Heydrun opnieuw opent.</string>
     <string name="setting_log_folder">Logmap</string>
     <string name="setting_choose_folder">Map kiezen</string>
     <string name="setting_retention_days">Bewaartermijn in dagen</string>

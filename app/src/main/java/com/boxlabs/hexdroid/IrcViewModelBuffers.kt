@@ -1321,7 +1321,8 @@ internal fun IrcViewModel.append(
     // our join, don't count: a bouncer plays back what it held after sending the JOIN.
     val alreadyOnDisk =
         (isHistory || staleLive) && (loggedBeforeConnectMs[bufferKey]?.let { ts <= it } == true)
-    if (!alreadyOnDisk) {
+    // A decrypted line, ours or theirs, is kept out unless encrypted conversations are logged.
+    if (!alreadyOnDisk && (encryption == null || _state.value.settings.logEncrypted)) {
         val held = isFromMe && isLocal && !isHistory &&
             holdOwnLogLine(bufferKey, from, text, isAction, ts, encryption)
         if (!held) {

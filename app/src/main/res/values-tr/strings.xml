@@ -318,6 +318,8 @@
     <string name="sound_custom">Kendi sesiniz kullanılıyor</string>
     <string name="setting_enable_logging">Günlüğü etkinleştir</string>
     <string name="setting_log_server">Sunucu tamponunu kaydet</string>
+    <string name="setting_log_encrypted">Şifreli mesajları günlüğe kaydet</string>
+    <string name="setting_log_encrypted_desc">Açık: şifreli konuşmalardaki mesajlar, diğerleri gibi okunabilir metin olarak sohbet günlüklerine yazılır. Kapalı: günlüklerin dışında tutulur, böylece günlüklerinizi ele geçiren biri onları okuyamaz, ancak Heydrun\'u yeniden açtığınızda geçmişte görünmezler.</string>
     <string name="setting_log_folder">Günlük klasörü</string>
     <string name="setting_choose_folder">Klasör seç</string>
     <string name="setting_retention_days">Saklama günleri</string>

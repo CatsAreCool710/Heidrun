@@ -318,6 +318,8 @@
     <string name="sound_custom">Using your own sound</string>
     <string name="setting_enable_logging">Enable logging</string>
     <string name="setting_log_server">Log server buffer</string>
+    <string name="setting_log_encrypted">Log encrypted messages</string>
+    <string name="setting_log_encrypted_desc">On: messages in encrypted conversations go into chat logs as readable text, like any other. Off: they\'re kept out of the logs, so anyone who gets hold of your logs can\'t read them, but they won\'t be in the scrollback when you reopen Heydrun.</string>
     <string name="setting_log_folder">Log folder</string>
     <string name="setting_choose_folder">Choose folder</string>
     <string name="setting_retention_days">Retention days</string>

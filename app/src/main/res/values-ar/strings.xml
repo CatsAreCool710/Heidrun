@@ -318,6 +318,8 @@
     <string name="sound_custom">يستخدم صوتك الخاص</string>
     <string name="setting_enable_logging">تفعيل التسجيل</string>
     <string name="setting_log_server">تسجيل نافذة الخادم</string>
+    <string name="setting_log_encrypted">تسجيل الرسائل المشفّرة</string>
+    <string name="setting_log_encrypted_desc">عند التشغيل: تُحفظ رسائل المحادثات المشفّرة في سجلات الدردشة كنص مقروء مثل أي رسالة أخرى. عند الإيقاف: تبقى خارج السجلات، فلا يستطيع من يحصل على سجلاتك قراءتها، لكنها لن تظهر في السجل السابق عند إعادة فتح Heydrun.</string>
     <string name="setting_log_folder">مجلد السجلات</string>
     <string name="setting_choose_folder">اختيار مجلد</string>
     <string name="setting_retention_days">أيام الاحتفاظ</string>

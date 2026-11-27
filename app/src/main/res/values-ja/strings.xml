@@ -318,6 +318,8 @@
     <string name="sound_custom">独自のサウンドを使用中</string>
     <string name="setting_enable_logging">ログを有効化</string>
     <string name="setting_log_server">サーバーバッファをログ</string>
+    <string name="setting_log_encrypted">暗号化メッセージを記録</string>
+    <string name="setting_log_encrypted_desc">オン: 暗号化された会話のメッセージも、他と同じく読める形でチャットログに保存されます。オフ: ログには残らないため、ログを入手した人にも読めませんが、Heydrun を開き直したときの過去ログにも表示されません。</string>
     <string name="setting_log_folder">ログフォルダ</string>
     <string name="setting_choose_folder">フォルダを選択</string>
     <string name="setting_retention_days">保持日数</string>

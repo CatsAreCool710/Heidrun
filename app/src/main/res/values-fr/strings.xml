@@ -318,6 +318,8 @@
     <string name="sound_custom">Votre propre son</string>
     <string name="setting_enable_logging">Activer la journalisation</string>
     <string name="setting_log_server">Journaliser le tampon serveur</string>
+    <string name="setting_log_encrypted">Journaliser les messages chiffrés</string>
+    <string name="setting_log_encrypted_desc">Activé : les messages des conversations chiffrées vont dans les journaux de discussion en texte lisible, comme les autres. Désactivé : ils restent hors des journaux, donc quiconque obtient vos journaux ne peut pas les lire, mais ils ne seront pas dans l\'historique à la réouverture de Heydrun.</string>
     <string name="setting_log_folder">Dossier de journaux</string>
     <string name="setting_choose_folder">Choisir un dossier</string>
     <string name="setting_retention_days">Jours de rétention</string>

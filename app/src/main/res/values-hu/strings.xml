@@ -318,6 +318,8 @@
     <string name="sound_custom">Saját hang használatban</string>
     <string name="setting_enable_logging">Naplózás bekapcsolása</string>
     <string name="setting_log_server">Szerverpuffer napló</string>
+    <string name="setting_log_encrypted">Titkosított üzenetek naplózása</string>
+    <string name="setting_log_encrypted_desc">Be: a titkosított beszélgetések üzenetei olvasható szövegként kerülnek a csevegőnaplókba, mint bármely más. Ki: kimaradnak a naplókból, így aki hozzájut a naplóidhoz, nem olvashatja el őket, de nem lesznek ott az előzményekben, amikor újra megnyitod a Heydrunt.</string>
     <string name="setting_log_folder">Naplózási mappa</string>
     <string name="setting_choose_folder">Válassz mappát</string>
     <string name="setting_retention_days">Megőrzési idő</string>

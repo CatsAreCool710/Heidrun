@@ -294,6 +294,8 @@ val SETTINGS_SEARCH_INDEX: List<SettingsSearchEntry> = listOf(
         descRes = R.string.setting_logs_delete_body, keywords = "log delete clear erase remove wipe"),
     SettingsSearchEntry(R.string.setting_retention_days, SettingsCategory.LOGGING,
         descRes = R.string.setting_retention_days_hint, keywords = "retention purge delete days"),
+    SettingsSearchEntry(R.string.setting_log_encrypted, SettingsCategory.LOGGING,
+        descRes = R.string.setting_log_encrypted_desc, keywords = "logs encryption encrypted agm age otr fish"),
     SettingsSearchEntry(R.string.setting_max_scrollback, SettingsCategory.LOGGING,
         keywords = "scrollback lines memory"),
 

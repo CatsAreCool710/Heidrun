@@ -70,6 +70,7 @@ if (onePage) item(key = "hdr_LOGGING") { OnePageHeader(SettingsCategory.LOGGING)
 
 item(key = "set_74") { SettingToggle(stringResource(R.string.setting_enable_logging), s.loggingEnabled) { onUpdate { copy(loggingEnabled = !loggingEnabled) } } }
 item(key = "set_75") { SettingToggle(stringResource(R.string.setting_log_server), s.logServerBuffer) { onUpdate { copy(logServerBuffer = !logServerBuffer) } } }
+item(key = "log_encrypted") { SettingToggle(stringResource(R.string.setting_log_encrypted), s.logEncrypted, description = stringResource(R.string.setting_log_encrypted_desc)) { onUpdate { copy(logEncrypted = !logEncrypted) } } }
 
 item(key = "set_76") {
     val label = if (s.logFolderUri.isNullOrBlank()) stringResource(R.string.setting_log_internal) else stringResource(R.string.setting_log_custom)

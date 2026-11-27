@@ -318,6 +318,8 @@
     <string name="sound_custom">正在使用你自己的声音</string>
     <string name="setting_enable_logging">启用日志</string>
     <string name="setting_log_server">记录服务器缓冲区</string>
+    <string name="setting_log_encrypted">记录加密消息</string>
+    <string name="setting_log_encrypted_desc">开启：加密对话中的消息会像其他消息一样以可读文本写入聊天记录。关闭：它们不会写入记录，因此拿到你记录的人也无法读取，但重新打开 Heydrun 时它们不会出现在之前的聊天中。</string>
     <string name="setting_log_folder">日志文件夹</string>
     <string name="setting_choose_folder">选择文件夹</string>
     <string name="setting_retention_days">保留天数</string>

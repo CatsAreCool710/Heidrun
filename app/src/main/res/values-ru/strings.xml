@@ -318,6 +318,8 @@
     <string name="sound_custom">Используется свой звук</string>
     <string name="setting_enable_logging">Включить журналирование</string>
     <string name="setting_log_server">Журналировать буфер сервера</string>
+    <string name="setting_log_encrypted">Записывать зашифрованные сообщения в журнал</string>
+    <string name="setting_log_encrypted_desc">Вкл.: сообщения из зашифрованных разговоров попадают в журналы чата в читаемом виде, как и все остальные. Выкл.: они не попадают в журналы, поэтому тот, кто получит ваши журналы, не сможет их прочитать, но их не будет в истории, когда вы снова откроете Heydrun.</string>
     <string name="setting_log_folder">Папка журналов</string>
     <string name="setting_choose_folder">Выбрать папку</string>
     <string name="setting_retention_days">Дней хранения</string>

@@ -469,6 +469,7 @@ class SettingsRepository(private val ctx: Context) {
                 sysinfoFormat = o.optString("sysinfoFormat", ""),
                 nowPlayingFormat = o.optString("nowPlayingFormat", ""),
                 scriptsReadEncrypted = o.optBoolean("scriptsReadEncrypted", true),
+                logEncrypted = o.optBoolean("logEncrypted", true),
                 colorizeNicks = o.optBoolean("colorizeNicks", true),
                 showNickIcons = o.optBoolean("showNickIcons", true),
                 ctcpRepliesEnabled = o.optBoolean("ctcpRepliesEnabled", true),
@@ -646,6 +647,7 @@ class SettingsRepository(private val ctx: Context) {
         o.put("sysinfoFormat", s.sysinfoFormat)
         o.put("nowPlayingFormat", s.nowPlayingFormat)
         o.put("scriptsReadEncrypted", s.scriptsReadEncrypted)
+        o.put("logEncrypted", s.logEncrypted)
         o.put("colorizeNicks", s.colorizeNicks)
         o.put("showNickIcons", s.showNickIcons)
         o.put("ctcpRepliesEnabled", s.ctcpRepliesEnabled)

@@ -64,6 +64,10 @@ In Secure Chat, choose Clear to remove the key, Turn off +AGE, or End Off-the-Re
 
 Scripts see encrypted conversations as you do, so a script such as translate works there too. To keep them out, turn off **Scripts can read encrypted messages** in Settings, Privacy. Scripts then see none of the messages you send or receive in a conversation with a key, +AGE or Off-the-Record, so none can copy them anywhere. Commands you type there still reach scripts.
 
+## Chat logs and encrypted conversations
+
+When logging is on, messages in encrypted conversations are written to the chat logs as readable text, like any other. Anyone who gets hold of your logs can read them. To keep them out, turn off **Log encrypted messages** in Settings, Logging. They then won't be in the scrollback when you reopen Heydrun, though a server or bouncer that keeps history can still send them again.
+
 ## How it works
 
 The protocols are documented for anyone who wants to check them or support them in another client:

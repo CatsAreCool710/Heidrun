@@ -318,6 +318,8 @@
     <string name="sound_custom">Usando seu próprio som</string>
     <string name="setting_enable_logging">Habilitar registro</string>
     <string name="setting_log_server">Registrar buffer do servidor</string>
+    <string name="setting_log_encrypted">Registrar mensagens criptografadas</string>
+    <string name="setting_log_encrypted_desc">Ativado: as mensagens de conversas criptografadas vão para os registros de chat como texto legível, como qualquer outra. Desativado: ficam fora dos registros, então quem obtiver seus registros não consegue lê-las, mas elas não aparecerão no histórico quando você reabrir o Heydrun.</string>
     <string name="setting_log_folder">Pasta de registros</string>
     <string name="setting_choose_folder">Escolher pasta</string>
     <string name="setting_retention_days">Dias de retenção</string>

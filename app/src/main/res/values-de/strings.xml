@@ -318,6 +318,8 @@
     <string name="sound_custom">Eigener Ton</string>
     <string name="setting_enable_logging">Protokollierung aktivieren</string>
     <string name="setting_log_server">Serverpuffer protokollieren</string>
+    <string name="setting_log_encrypted">Verschlüsselte Nachrichten protokollieren</string>
+    <string name="setting_log_encrypted_desc">An: Nachrichten aus verschlüsselten Unterhaltungen landen wie alle anderen lesbar in den Chatprotokollen. Aus: Sie bleiben aus den Protokollen heraus, sodass niemand, der an deine Protokolle kommt, sie lesen kann. Dafür fehlen sie im Verlauf, wenn du Heydrun neu öffnest.</string>
     <string name="setting_log_folder">Protokollordner</string>
     <string name="setting_choose_folder">Ordner wählen</string>
     <string name="setting_retention_days">Aufbewahrung (Tage)</string>

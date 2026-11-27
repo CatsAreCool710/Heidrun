@@ -318,6 +318,8 @@
     <string name="sound_custom">직접 고른 소리 사용 중</string>
     <string name="setting_enable_logging">로그 활성화</string>
     <string name="setting_log_server">서버 버퍼 로그</string>
+    <string name="setting_log_encrypted">암호화된 메시지 기록</string>
+    <string name="setting_log_encrypted_desc">켜짐: 암호화된 대화의 메시지도 다른 메시지처럼 읽을 수 있는 텍스트로 채팅 기록에 저장됩니다. 꺼짐: 기록에서 제외되므로 기록을 손에 넣은 사람도 읽을 수 없지만, Heydrun을 다시 열 때 이전 대화에도 나타나지 않습니다.</string>
     <string name="setting_log_folder">로그 폴더</string>
     <string name="setting_choose_folder">폴더 선택</string>
     <string name="setting_retention_days">보존 기간 (일)</string>

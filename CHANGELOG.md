@@ -25,6 +25,7 @@ Heydrun's first release under its own name: HexDroid, taken rather too far for s
 - Password fields have a Show button and follow Android's Show passwords; the overflow menu's rows are full size; away nicks and two icons keep full contrast.
 
 ### Encryption
+- Log encrypted messages, in Settings, Logging, is on by default; turned off, messages in encrypted conversations stay out of chat logs.
 - Scripts can read encrypted messages, in Settings, Privacy, is on by default; turned off, scripts see none of the messages in an encrypted conversation.
 - Off-the-Record (OTR 2 and 3) for private conversations, working with irssi-otr, Pidgin and other OTR clients. It sits in Secure Chat beside +AGE, +AGM and FiSH, with the same padlock and [Off-the-Record] before each message; start, end, compare fingerprints and verify by a question there or with irssi-otr's `/otr` commands. Heydrun answers when someone else starts it, keeps it across reconnects, and sends nothing unencrypted after the other side ends it.
 

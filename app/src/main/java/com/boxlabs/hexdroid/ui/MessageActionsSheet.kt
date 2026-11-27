@@ -130,6 +130,12 @@ internal fun MessageActionsSheet(
                 // server msgid to name. Elsewhere they're left out rather than failing on a tap.
                 if (ctxMsg.msgId != null && hasReactionSupport) {
                     HorizontalDivider()
+                    // A label for the row, so the emoji are read as reactions to choose from.
+                    Text(
+                        stringResource(R.string.chat_react_send),
+                        style = MaterialTheme.typography.labelMedium,
+                        modifier = Modifier.padding(start = 16.dp, top = 8.dp),
+                    )
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()

@@ -837,10 +837,11 @@ fun ChatScreen(
     var showNotifyList by networkUi::showNotifyList
     var showEmojiPicker by ui::showEmojiPicker
 
-    // Tour: on the "More actions" step, open the overflow menu so users can see what's inside.
+    // Tour: the menu stays closed. Opened on the "More actions" step, it covered the tour card's
+    // text, Next and Skip, and as a window of its own kept a screen reader from reaching them;
+    // the step says what the menu holds instead.
     LaunchedEffect(tourActive, tourTarget) {
-        if (!tourActive) return@LaunchedEffect
-        overflowExpanded = (tourTarget == TourTarget.CHAT_OVERFLOW_BUTTON)
+        if (tourActive) overflowExpanded = false
     }
 
     // Nick list default settings should only apply in landscape (split pane).

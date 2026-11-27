@@ -262,6 +262,13 @@ item(key = "flash_mention") {
     }
 }
 item(key = "a11y_hdr_interaction") { SettingsSubheading(stringResource(R.string.a11y_group_interaction)) }
+item(key = "larger_targets") {
+    Column(Modifier.fillMaxWidth()) {
+        SettingToggle(stringResource(R.string.setting_larger_targets), s.largerTargets, description = stringResource(R.string.setting_larger_targets_desc)) {
+            onUpdate { copy(largerTargets = !largerTargets) }
+        }
+    }
+}
 item(key = "a11y_hdr_keys") { SettingsSubheading(stringResource(R.string.key_group)) }
 item(key = "keys_buffer_numbers") {
     ChoicePicker(
@@ -312,19 +319,5 @@ item(key = "keys_reset_all") {
         onClick = { onUpdate { copy(keyBindings = emptyMap(), bufferNumberModifier = com.boxlabs.hexdroid.NumberModifier.CTRL, reviewNumberModifier = com.boxlabs.hexdroid.NumberModifier.CTRL_SHIFT) } },
         modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
     ) { Text(stringResource(R.string.key_reset_all)) }
-}
-item(key = "swipe_to_reply") {
-    Column(Modifier.fillMaxWidth()) {
-        SettingToggle(stringResource(R.string.setting_swipe_to_reply), s.swipeToReply, description = stringResource(R.string.setting_swipe_to_reply_desc)) {
-            onUpdate { copy(swipeToReply = !swipeToReply) }
-        }
-    }
-}
-item(key = "larger_targets") {
-    Column(Modifier.fillMaxWidth()) {
-        SettingToggle(stringResource(R.string.setting_larger_targets), s.largerTargets, description = stringResource(R.string.setting_larger_targets_desc)) {
-            onUpdate { copy(largerTargets = !largerTargets) }
-        }
-    }
 }
 }

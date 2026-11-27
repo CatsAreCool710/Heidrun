@@ -248,7 +248,7 @@ val SETTINGS_SEARCH_INDEX: List<SettingsSearchEntry> = listOf(
     SettingsSearchEntry(R.string.setting_thick_focus, SettingsCategory.ACCESSIBILITY,
         descRes = R.string.setting_thick_focus_desc, keywords = "focus outline keyboard switch access indicator"),
     SettingsSearchEntry(R.string.key_group, SettingsCategory.ACCESSIBILITY, keywords = "keyboard shortcuts keys hotkeys bindings irssi alt ctrl"),
-    SettingsSearchEntry(R.string.setting_swipe_to_reply, SettingsCategory.ACCESSIBILITY,
+    SettingsSearchEntry(R.string.setting_swipe_to_reply, SettingsCategory.CHAT,
         descRes = R.string.setting_swipe_to_reply_desc, keywords = "swipe reply gesture accidental tremor"),
     SettingsSearchEntry(R.string.setting_larger_targets, SettingsCategory.ACCESSIBILITY,
         descRes = R.string.setting_larger_targets_desc, keywords = "larger touch targets buttons motor tremor size"),

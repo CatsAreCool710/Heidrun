@@ -174,6 +174,13 @@ item(key = "open_first_unread") {
         }
     }
 }
+item(key = "swipe_to_reply") {
+    Column(Modifier.fillMaxWidth()) {
+        SettingToggle(stringResource(R.string.setting_swipe_to_reply), s.swipeToReply, description = stringResource(R.string.setting_swipe_to_reply_desc)) {
+            onUpdate { copy(swipeToReply = !swipeToReply) }
+        }
+    }
+}
 item(key = "set_25") { SettingToggle(stringResource(R.string.setting_show_timestamps), s.showTimestamps) { onUpdate { copy(showTimestamps = !showTimestamps) } } }
 item(key = "set_26") {
     OutlinedTextField(

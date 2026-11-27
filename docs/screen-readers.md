@@ -97,7 +97,7 @@ Text size, themes and fonts are also in Settings, Appearance; text goes up to 20
 
 ### Interaction
 
-- **Swipe to reply**: off by default, so scrolling can't start a reply by accident. Turn it on to reply by swiping a message sideways; Reply is always in each message's actions.
+- **Swipe to reply**, in Settings, Chat: off by default, so scrolling can't start a reply by accident. Turn it on to reply by swiping a message sideways; Reply is always in each message's actions.
 - **Larger touch targets**: off by default. Buttons, switches and other controls take touches over at least 56 dp instead of 48, and reply quotes and grouped joins are taller.
 
 With the phone's **Remove animations** on (Settings, Accessibility), Heydrun's scrolls jump instead of gliding, the message you jump to is highlighted steadily instead of flashing, and the mention flash appears and goes without fading. Short notices such as "Copied" stay on screen for about four seconds.

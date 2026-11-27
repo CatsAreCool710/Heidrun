@@ -634,6 +634,7 @@
     <string name="network_device_name_help">Ein kurzer Name für dieses Gerät, etwa phone. Solange Ergo dich verbunden hält, merkt es sich darunter, was jedes Gerät verpasst hat. Heydrun hängt ihn nur bei Ergo und nur mit SASL PLAIN an deinen Login an (account@phone).</string>
     <string name="network_soju_cert">Zertifikat dieses Telefons für soju nutzen</string>
     <string name="network_soju_cert_desc">Bittet soju, sich das Zertifikat zu merken, mit dem Heydrun verbindet, damit es dich damit anmeldet (SASL EXTERNAL) statt mit deinem Passwort. Wenn soju bestätigt, stelle den SASL-Mechanismus dieses Netzwerks auf EXTERNAL. Der soju-Admin muss Zertifikat-Logins erlauben.</string>
+    <string name="soju_cert_asked">soju wurde gebeten, sich das Zertifikat dieses Telefons zu merken. Die Antwort steht in den Servermeldungen des Netzwerks.</string>
     <string name="core_clientcert_created">soju hat das Zertifikat dieses Telefons gespeichert. Stelle den SASL-Mechanismus dieses Netzwerks auf EXTERNAL, um dich damit anzumelden.</string>
     <string name="network_znc_playback_label">Wiedergabe</string>
     <string name="network_znc_playback_missed">Verpasste Nachrichten</string>

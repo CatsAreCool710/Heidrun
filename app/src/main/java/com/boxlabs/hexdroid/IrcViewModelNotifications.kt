@@ -300,7 +300,12 @@ internal fun zncPushUri(endpoint: String, secret: String, netId: String): String
 
 fun IrcViewModel.setUpZncPush(netId: String) {
     val status = bufKey(netId, "*server*")
-    val say = { res: Int -> append(status, from = null, text = "*** " + appContext.getString(res), isLocal = true, doNotify = false) }
+    // Said in the server buffer, and as a toast for the network settings the button is on.
+    val say = { res: Int ->
+        val text = appContext.getString(res)
+        append(status, from = null, text = "*** $text", isLocal = true, doNotify = false)
+        toastText(text)
+    }
     val c = runtimes[netId]?.client ?: run { say(R.string.vm_not_connected); return }
     if (!_state.value.settings.webPushEnabled) { say(R.string.push_znc_need_setting); return }
     val pm = com.boxlabs.hexdroid.push.WebPushManager

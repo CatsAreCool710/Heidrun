@@ -634,6 +634,7 @@
     <string name="network_device_name_help">Rövid név ennek az eszköznek, például phone. Amíg az Ergo kapcsolatban tart, e név alapján követi, mit mulasztott el az egyes eszköz. A Heydrun csak Ergón és csak SASL PLAIN esetén fűzi a bejelentkezéshez (account@phone).</string>
     <string name="network_soju_cert">A telefon tanúsítványának használata a sojuhoz</string>
     <string name="network_soju_cert_desc">Megkéri a sojut, hogy jegyezze meg a tanúsítványt, amellyel a Heydrun csatlakozik, így azzal léptet be (SASL EXTERNAL) a jelszó helyett. Ha a soju megerősíti, állítsd e hálózat SASL-mechanizmusát EXTERNAL-ra. A soju rendszergazdájának engedélyeznie kell a tanúsítványos belépést.</string>
+    <string name="soju_cert_asked">A soju megkapta a kérést, hogy jegyezze meg a telefon tanúsítványát. A válasza a hálózat szerverüzeneteiben lesz.</string>
     <string name="core_clientcert_created">A soju elmentette a telefon tanúsítványát. Állítsd e hálózat SASL-mechanizmusát EXTERNAL-ra, hogy azzal lépj be.</string>
     <string name="network_znc_playback_label">Visszajátszás</string>
     <string name="network_znc_playback_missed">Lemaradt üzenetek</string>

@@ -102,6 +102,7 @@ fun IrcViewModel.pinSojuClientCert(netId: String) {
     if (!c.hasCap("soju.im/client-cert")) return
     val name = "Heydrun on ${android.os.Build.MODEL}".take(64)
     viewModelScope.launch { runCatching { c.sendRaw("CLIENTCERT CREATE :$name") } }
+    toastText(appContext.getString(R.string.soju_cert_asked))
 }
 
 /** Join from an invite notification's Join button. */

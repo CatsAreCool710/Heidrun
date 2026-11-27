@@ -634,6 +634,7 @@
     <string name="network_device_name_help">Krótka nazwa tego urządzenia, np. phone. Gdy Ergo utrzymuje połączenie, śledzi pod nią, co ominęło każde urządzenie. Heydrun dodaje ją do loginu (account@phone) tylko na Ergo i tylko przy SASL PLAIN.</string>
     <string name="network_soju_cert">Użyj certyfikatu tego telefonu dla soju</string>
     <string name="network_soju_cert_desc">Prosi soju o zapamiętanie certyfikatu, którym łączy się Heydrun, by logował cię nim (SASL EXTERNAL) zamiast hasłem. Gdy soju potwierdzi, ustaw mechanizm SASL tej sieci na EXTERNAL. Administrator soju musi zezwolić na logowanie certyfikatem.</string>
+    <string name="soju_cert_asked">Poproszono soju o zapamiętanie certyfikatu tego telefonu. Odpowiedź jest w wiadomościach serwera tej sieci.</string>
     <string name="core_clientcert_created">soju zapisał certyfikat tego telefonu. Ustaw mechanizm SASL tej sieci na EXTERNAL, by się nim logować.</string>
     <string name="network_znc_playback_label">Odtwarzanie</string>
     <string name="network_znc_playback_missed">Pominięte wiadomości</string>

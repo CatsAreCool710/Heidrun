@@ -51,14 +51,6 @@
         <item quantity="many">%1$d رسالة غير مقروءة</item>
         <item quantity="other">%1$d رسالة غير مقروءة</item>
     </plurals>
-    <plurals name="transfers_active_count">
-        <item quantity="zero">%1$d نشط</item>
-        <item quantity="one">%1$d نشط</item>
-        <item quantity="two">%1$d نشطان</item>
-        <item quantity="few">%1$d نشطة</item>
-        <item quantity="many">%1$d نشطاً</item>
-        <item quantity="other">%1$d نشط</item>
-    </plurals>
     <plurals name="dcc_trusted_entry_count">
         <item quantity="zero">%1$d موثوق</item>
         <item quantity="one">%1$d موثوق</item>

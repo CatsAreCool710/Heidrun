@@ -54,7 +54,6 @@
     <string name="reset">Скинути</string>
     <string name="manage">Керувати</string>
     <string name="not_now">Не зараз</string>
-    <string name="copy_text">Копіювати</string>
 
     <!-- Buffer-list sidepanel toolbar -->
     <string name="buffer_toolbar_collapse_all">Згорнути всі мережі</string>
@@ -69,10 +68,7 @@
     <string name="settings_title">Налаштування</string>
     <string name="settings_view_one_page">Одна сторінка</string>
     <string name="settings_view_categories">Категорії</string>
-    <string name="settings_intro_tour">Ознайомчий тур</string>
-    <string name="settings_intro_tour_desc">Швидкий огляд основних екранів і скорочень.</string>
     <string name="section_appearance">Вигляд</string>
-    <string name="section_ui">Інтерфейс</string>
     <string name="section_landscape">Бічна панель у горизонтальному режимі</string>
     <string name="section_portrait">Список ніків у вертикальному режимі</string>
     <string name="section_highlights">Виділення</string>
@@ -82,7 +78,6 @@
     <string name="section_privacy">Приватність</string>
     <string name="section_ircv3_history">Історія IRCv3</string>
     <string name="section_file_transfers">Передавання файлів</string>
-    <string name="setting_font_size">Розмір шрифту</string>
     <string name="setting_colorise_nicks">Розфарбовувати ніки</string>
     <string name="setting_own_nick_colour_title">Колір власного ніка</string>
     <string name="setting_own_nick_colour_auto">Авто</string>
@@ -245,7 +240,6 @@
     <string name="setting_reconnect_interval">Інтервал перепідключення (секунди)</string>
     <string name="setting_reconnect_interval_desc">Як часто повторювати спробу після втрати з\'єднання.</string>
     <string name="setting_seconds">Секунди</string>
-    <string name="setting_auto_connect_startup">Підключатися під час запуску</string>
     <string name="setting_rejoin_on_kick">Повторно входити після кіку</string>
     <string name="setting_rejoin_on_kick_desc">Автоматично повертатися до каналу після кіку. Другий кік у тому самому каналі протягом 60 секунд не призводить до повторного входу, щоб уникнути циклів через режими +i/+k/+b.</string>
     <string name="setting_nick_regain">Повертати основний нік</string>
@@ -334,8 +328,6 @@
     <string name="setting_connect_on_boot">Перепідключатися після перезавантаження</string>
     <string name="setting_connect_on_boot_desc">Після перезавантаження пристрою повторно підключає мережі з автопідключенням, не відкриваючи додаток. Потрібно \"Підтримувати з\'єднання активним\".</string>
     <string name="setting_enable_dcc">Увімкнути DCC</string>
-    <string name="setting_open_app_settings">Відкрити налаштування застосунку</string>
-    <string name="setting_battery_optimization">Список оптимізації батареї</string>
     <string name="setting_ctcp_replies">Відповідати на запити CTCP</string>
     <string name="setting_ctcp_replies_desc">Вимкнути відповіді на VERSION, TIME, PING тощо.</string>
     <string name="setting_show_nick_icons">Показувати значки ніків</string>
@@ -359,14 +351,12 @@
     <string name="theme_label">Тема оформлення</string>
     <string name="theme_dark">Темна</string>
     <string name="theme_light">Світла</string>
-    <string name="theme_system">Системна</string>
 
     <!-- Font picker -->
     <string name="font_open_sans">Open Sans</string>
     <string name="font_inter">Inter</string>
     <string name="font_atkinson">Atkinson Hyperlegible (легше читати)</string>
     <string name="font_monospace">Monospace</string>
-    <string name="font_custom">Власний файл шрифту…</string>
 
     <!-- Chat font style -->
     <string name="chat_font_style">Стиль шрифту чату</string>
@@ -382,14 +372,8 @@
     <string name="vibration_high">Сильна</string>
 
     <!-- Chat Screen -->
-    <string name="chat_nicklist">Список ніків</string>
-    <string name="chat_no_channel">Не в каналі</string>
-    <string name="chat_disconnected">Відключено</string>
-    <string name="chat_type_message">Введіть повідомлення…</string>
     <string name="chat_channel_tools">Інструменти каналу</string>
-    <string name="chat_topic">Тема</string>
     <string name="chat_new_topic">Нова тема</string>
-    <string name="chat_kick_ban">Кік / бан</string>
     <string name="chat_nick">Нік</string>
     <string name="chat_reason">Причина</string>
     <string name="chat_duration_label">Тривалість</string>
@@ -426,11 +410,9 @@
     <string name="networks_empty_body">Додайте мережу, щоб почати. Stormux — гарний вибір для початку: там є #heydrun, канал підтримки Heydrun.</string>
     <string name="networks_auto_connect">Автопідключення</string>
     <string name="network_edit_title">Змінити мережу</string>
-    <string name="network_add_title">Додати мережу</string>
     <string name="network_name">Назва</string>
     <string name="network_host">Хост</string>
     <string name="network_port">Порт</string>
-    <string name="network_use_tls">Використовувати TLS (SSL)</string>
     <string name="network_allow_invalid_certs">Дозволити недійсні сертифікати</string>
     <string name="network_pinned_cert_label">Закріплені відпечатки сертифікатів (TOFU)</string>
     <string name="network_pinned_cert_dormant">Закріплення TOFU діє лише тоді, коли увімкнено \"Дозволити недійсні сертифікати\". Відпечатки нижче зберігаються для довідки; поточне з\'єднання перевіряється системним ланцюжком ЦС.</string>
@@ -444,7 +426,6 @@
     <string name="network_cert_names_accepted">Прийняті імена сертифіката</string>
     <string name="network_clear_cert_names">Більше не довіряти цим іменам</string>
     <string name="network_nick">Нік</string>
-    <string name="network_alt_nick">Альтернативний нік</string>
     <string name="network_username">Ім\'я користувача</string>
     <string name="network_realname">Справжнє ім\'я</string>
 
@@ -511,24 +492,15 @@
     <string name="transfers_title">Передавання файлів</string>
     <string name="transfers_enable_dcc">Увімкнути DCC</string>
     <string name="transfers_dcc_send_mode">Режим надсилання DCC</string>
-    <string name="transfers_send_file">Надіслати файл</string>
     <string name="transfers_target_nick">Нік отримувача</string>
     <string name="transfers_pick_file">Виберіть файл для надсилання</string>
-    <string name="transfers_dcc_chat">Чат DCC</string>
     <string name="transfers_start_dcc_chat">Почати DCC CHAT</string>
-    <string name="transfers_incoming_chat_offers">Вхідні пропозиції чату</string>
-    <string name="transfers_incoming_offers">Вхідні пропозиції файлів</string>
-    <string name="transfers_no_chat_offers">Пропозицій чату ще немає.</string>
     <string name="transfers_no_offers">Пропозицій файлів ще немає.</string>
     <string name="transfers_accept">Прийняти</string>
     <string name="transfers_reject">Відхилити</string>
     <string name="transfers_resume">Продовжити</string>
     <string name="transfers_resuming_from">Продовження з %1$s</string>
     <string name="transfers_partial_available">%1$s завантажено частково. Продовжити?</string>
-    <string name="transfers_accept_open">Прийняти &amp; відкрити</string>
-    <string name="transfers_active">Активні передавання</string>
-    <string name="transfers_no_transfers">Немає активних передавань.</string>
-    <string name="transfers_share_file">Поділитися файлом</string>
     <string name="transfers_share_open">Поділитися файлом або відкрити</string>
     <string name="transfers_tab_active">Активні</string>
     <string name="transfers_tab_offers">Пропозиції</string>
@@ -547,8 +519,6 @@
     <string name="transfers_dcc_active_desc">Активний: класичний DCC SEND (отримувач підключається до вас).</string>
     <string name="transfers_dcc_passive_desc">Пасивний: попросити отримувача відкрити порт, після чого ви підключаєтеся до нього.</string>
     <string name="transfers_chat_offers_section">Вхідні пропозиції чату</string>
-    <string name="transfers_offers_section">Вхідні пропозиції</string>
-    <string name="transfers_in_progress_section">Передавання</string>
     <string name="transfers_unknown_size">невідомий розмір</string>
     <string name="transfers_passive_port">пасивний (очікування порту)</string>
     <string name="transfers_error">Помилка: %1$s</string>
@@ -585,14 +555,11 @@
     <string name="setting_read_receipts_desc">В особистих повідомленнях повідомляє співрозмовнику, що ви прочитали його повідомлення, і показує, коли він прочитав ваші. Працює лише з іншими користувачами Heydrun або HexDroid.</string>
 
     <!-- draft/channel-rename -->
-    <string name="channel_renamed">Канал перейменовано з %1$s на %2$s</string>
 
     <!-- draft/message-reactions -->
     <string name="reaction_added">%1$s поставив(ла) реакцію %2$s</string>
-    <string name="reaction_removed">%1$s прибрав(ла) реакцію %2$s</string>
 
     <!-- CHATHISTORY TARGETS section title -->
-    <string name="chathistory_targets_title">Історія доступна для</string>
 
     <!-- Network edit screen -->
     <string name="network_name_label">Назва мережі</string>
@@ -602,7 +569,6 @@
     <string name="network_alt_nick_label">Альтернативний нік</string>
     <string name="network_username_label">Ім\'я користувача (ident)</string>
     <string name="network_bouncer_username_label">Ім\'я користувача</string>
-    <string name="network_username_bouncer_hint">Для профілів bouncer\'а це ваше <b>ім\'я для входу на bouncer</b></string>
     <string name="network_realname_label">Справжнє ім\'я</string>
     <string name="network_use_tls_label">Використовувати TLS</string>
     <string name="network_allow_plaintext">Дозволити незахищений відкритий текст</string>
@@ -616,7 +582,6 @@
     <string name="network_bouncer_kind_znc">ZNC  (user@clientid/network)</string>
     <string name="network_bouncer_kind_generic">Загальний  (user/network)</string>
     <string name="network_bouncer_network_label">Назва мережі (необов\'язково)</string>
-    <string name="network_bouncer_network_help">Яку висхідну мережу на bouncer\'і використовує цей профіль (напр. \"afternet\", \"libera\"). Поєднується з полем імені користувача bouncer\'а вище і, залежно від вибраного способу автентифікації, використовується в SASL або в рядку PASS.</string>
     <string name="network_bouncer_clientid_label">Ідентифікатор клієнта (необов\'язково)</string>
     <string name="network_bouncer_clientid_help">Коротка назва цього пристрою, наприклад \"phone\". ZNC входить з нею як user@phone/network, і модулі на кшталт clientbuffer за нею пам\'ятають місце цього пристрою окремо від інших клієнтів; soju зберігає історію для кожного пристрою. Залиште порожнім, щоб ділити один буфер з іншими клієнтами.</string>
     <string name="network_znc_playback_label">Відтворення</string>
@@ -647,10 +612,7 @@
     <string name="network_undo_remove">Скасувати видалення</string>
 
     <!-- Networks screen -->
-    <string name="networks_selected">Вибрано</string>
     <string name="networks_favourite">Улюблена</string>
-    <string name="networks_add_favourite">Додати до улюблених</string>
-    <string name="networks_remove_favourite">Вилучити з улюблених</string>
     <string name="networks_drag_reorder">Перетягніть, щоб змінити порядок</string>
     <string name="networks_insecure_title">Незахищене з\'єднання заблоковано</string>
     <string name="networks_local_title">Потрібен доступ до локальної мережі</string>
@@ -659,9 +621,7 @@
     <string name="networks_insecure_body">З\'єднання IRC у відкритому вигляді не шифруються і можуть розкрити ваші повідомлення та пароль.</string>
     <string name="networks_insecure_body2">Щоб підключитися до %1$s без TLS, потрібно явно дозволити незахищені з\'єднання у відкритому вигляді для цієї мережі.</string>
     <string name="networks_allow_connect">Дозволити &amp; підключитися</string>
-    <string name="networks_reconnect">Перепідключитися</string>
     <string name="networks_open_details">Відкрити відомості про мережу</string>
-    <string name="networks_tag_auto_connect">Автопідключення</string>
     <string name="networks_tag_no_tls">Без TLS</string>
     <string name="networks_order">Порядок</string>
     <string name="networks_move_up">Перемістити вгору</string>
@@ -671,7 +631,6 @@
     <!-- Channel / List screen -->
     <string name="list_channels_title">Канали</string>
     <string name="list_search_hint">Пошук за каналом або темою</string>
-    <string name="list_title">Список каналів</string>
 
     <!-- Chat screen — channel tools -->
     <string name="chat_fetch_modes">Отримати поточні режими</string>
@@ -695,7 +654,6 @@
     <string name="menu_file_transfers">Передавання файлів</string>
     <string name="menu_settings">Налаштування</string>
     <string name="menu_networks">Мережі</string>
-    <string name="menu_system_info">Інформація про систему</string>
     <string name="menu_ircop_tools">Інструменти IRCop</string>
     <string name="menu_about">Про програму</string>
     <string name="menu_reconnect">Перепідключитися</string>
@@ -782,7 +740,6 @@
     <string name="about_tested_by">Тестувала %1$s</string>
     <string name="about_bloom_said">Серед фіолетових і рожевих квітів розквітає червона троянда, повз пурхає блакитна морфо</string>
     <string name="about_credits_development">Розробка</string>
-    <string name="about_credits_translations">Переклади</string>
     <string name="about_credits_thanks">Особлива подяка</string>
     <string name="about_open_website">Відкрити вебсайт</string>
 
@@ -919,7 +876,6 @@
     <string name="setting_backup_error">Помилка</string>
     <string name="setting_backup_done">Готово</string>
     <string name="setting_battery_tip">Щоб залишатися на зв\'язку з вимкненим екраном, дозвольте Heydrun працювати у фоні без обмежень.</string>
-    <string name="setting_battery_oneplus">Порада для OnePlus: додатково закріпіть застосунок у списку останніх (замочок) і переконайтеся, що в налаштуваннях батареї дозволено роботу у фоні та автозапуск.</string>
     <string name="setting_lang_system">Системна</string>
     <string name="theme_matrix">Matrix</string>
     <string name="theme_terminal">Terminal</string>
@@ -965,7 +921,6 @@
     <string name="chat_mode_key_label">Ключ каналу (+k)</string>
     <string name="chat_mode_limit_label">Обмеження користувачів (+l)</string>
     <string name="chat_mode_kick_ban">Кік / бан</string>
-    <string name="chat_current_modes">Поточні режими: %1$s</string>
     <string name="chat_ircop_tools">Інструменти IRCop</string>
     <string name="chat_target_label">Ціль</string>
     <string name="chat_punishments">Покарання</string>
@@ -975,7 +930,6 @@
     <string name="chat_server_queries">Запити до сервера</string>
     <string name="chat_text_colour">Колір тексту</string>
     <string name="chat_bg_colour">Тло</string>
-    <string name="chat_colour_code">Код %1$s  %2$s</string>
     <string name="chat_no_entries">Записів немає.</string>
     <string name="chat_set_by">встановив %1$s</string>
     <string name="chat_refresh">Оновити</string>
@@ -992,7 +946,6 @@
     <string name="chat_unban">Розбанити</string>
     <string name="chat_unquiet">Прибрати заглушення</string>
     <string name="chat_remove">Вилучити</string>
-    <string name="chat_irc_colour_title">Колір IRC</string>
     <!-- ChatScreen: nick action sheet -->
     <string name="nick_open_query">Відкрити приватний чат</string>
     <string name="nick_open_query_desc">Почати приватну розмову</string>
@@ -1097,7 +1050,6 @@
     <string name="bouncer_networks_import">Імпортувати</string>
     <string name="bouncer_networks_already_imported">Імпортовано</string>
     <string name="bouncer_networks_unnamed">(безіменна висхідна мережа)</string>
-    <string name="bouncer_networks_clone_dismiss">Приховати</string>
     <string name="bouncer_networks_add">Додати мережу</string>
     <string name="bouncer_networks_import_all">Імпортувати всі</string>
     <string name="bouncer_networks_tls">TLS</string>
@@ -1296,13 +1248,6 @@
     <!-- IrcCore status/server text -->
     <string name="core_looking_up_ban">Пошук %1$s для бану за %2$s…</string>
     <string name="core_ctcp_ratelimited">CTCP %1$s від %2$s проігноровано (обмеження частоти)</string>
-    <string name="core_ctcp_version_sent">Відповідь CTCP VERSION надіслано %1$s</string>
-    <string name="core_ctcp_ping_reply_sent">Відповідь CTCP PING надіслано %1$s</string>
-    <string name="core_ctcp_time_sent">Відповідь CTCP TIME надіслано %1$s</string>
-    <string name="core_ctcp_reply_sent">Відповідь CTCP %1$s надіслано %2$s</string>
-    <string name="core_ctcp_clientinfo_reply_sent">Відповідь CTCP CLIENTINFO надіслано %1$s</string>
-    <string name="core_ctcp_source_sent">Відповідь CTCP SOURCE надіслано %1$s</string>
-    <string name="core_ctcp_unknown">Невідомий CTCP %1$s від %2$s</string>
     <string name="core_ctcp_generic_from">* %1$s від %2$s: %3$s</string>
     <string name="core_usage_knock">Використання: /knock &lt;channel&gt; [reason]</string>
     <string name="core_no_knock">Сервер не підтримує KNOCK</string>
@@ -1512,7 +1457,6 @@
     <string name="vm_auth_rejected">Автентифікацію відхилено.</string>
     <string name="vm_auth_account_required">Цей сервер потребує облікового запису. Увімкніть SASL для цієї мережі або задайте її пароль сервера.</string>
     <string name="vm_auth_halt_suffix">Автоперепідключення припинено; натисніть «Перепідключитися» після виправлення облікових даних.</string>
-    <string name="vm_ref">(посилання: %1$s)</string>
 
     <!-- IrcViewModel misc -->
     <string name="vm_cert_changed">Відпечаток сертифіката сервера ЗМІНИВСЯ! Очікувався: %1$s. Отримано: %2$s  - У підключенні відмовлено. Автоперепідключення припинено. Якщо цей сервер використовує round-robin DNS (irc.example.tld), відкрийте налаштування мережі й натисніть \'Довіряти і цьому серверу\', щоб додати новий відпечаток, не втративши інші. Якщо сертифікат було замінено або продовжено, натисніть замість цього \'Скинути &amp; закріпити заново\' - це відкине всі раніше довірені відпечатки й почне навчання з нуля.</string>
@@ -1927,7 +1871,6 @@
     <string name="list_sort_name">Назва</string>
 
     <!-- NetworksScreen: fallback label when the active network has no name yet -->
-    <string name="networks_active_fallback">Активна</string>
 
     <!-- SettingsScreen: SAF folder grant lost after reinstall -->
     <string name="setting_log_permission_lost">Дозвіл втрачено — натисніть \"Вибрати теку\", щоб указати її заново. Дозволи SAF не зберігаються після видалення та перевстановлення, тому тека з вашої резервної копії недоступна цій установці. Журналювання та прокручування тихо пропускаються, доки ви не виберете теку заново.</string>

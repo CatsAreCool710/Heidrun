@@ -35,12 +35,6 @@
         <item quantity="many">%1$d непрочитанных</item>
         <item quantity="other">%1$d непрочитанных</item>
     </plurals>
-    <plurals name="transfers_active_count">
-        <item quantity="one">%1$d активная</item>
-        <item quantity="few">%1$d активных</item>
-        <item quantity="many">%1$d активных</item>
-        <item quantity="other">%1$d активных</item>
-    </plurals>
     <plurals name="dcc_trusted_entry_count">
         <item quantity="one">%1$d доверенный</item>
         <item quantity="few">%1$d доверенных</item>

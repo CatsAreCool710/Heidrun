@@ -54,7 +54,6 @@
     <string name="reset">Resetten</string>
     <string name="manage">Beheren</string>
     <string name="not_now">Niet nu</string>
-    <string name="copy_text">Kopiëren</string>
 
     <!-- Buffer-list sidepanel toolbar -->
     <string name="buffer_toolbar_collapse_all">Alle netwerken inklappen</string>
@@ -69,10 +68,7 @@
     <string name="settings_title">Instellingen</string>
     <string name="settings_view_one_page">Eén pagina</string>
     <string name="settings_view_categories">Categorieën</string>
-    <string name="settings_intro_tour">Introductietour</string>
-    <string name="settings_intro_tour_desc">Een korte rondleiding door de hoofdschermen en snelkoppelingen.</string>
     <string name="section_appearance">Uiterlijk</string>
-    <string name="section_ui">UI</string>
     <string name="section_landscape">Liggende zijbalk instellingen</string>
     <string name="section_portrait">Staande nicklijst</string>
     <string name="section_highlights">Markeringen</string>
@@ -82,7 +78,6 @@
     <string name="section_privacy">Privacy</string>
     <string name="section_ircv3_history">IRCv3 geschiedenis</string>
     <string name="section_file_transfers">Bestandsoverdrachten</string>
-    <string name="setting_font_size">Lettergrootte</string>
     <string name="setting_colorise_nicks">Nicks inkleuren</string>
     <string name="setting_own_nick_colour_title">Eigen nicknaam-kleur</string>
     <string name="setting_own_nick_colour_auto">Automatisch</string>
@@ -245,7 +240,6 @@
     <string name="setting_reconnect_interval">Herverbindingsinterval (seconden)</string>
     <string name="setting_reconnect_interval_desc">Hoe vaak opnieuw proberen als de verbinding wegvalt.</string>
     <string name="setting_seconds">Seconden</string>
-    <string name="setting_auto_connect_startup">Automatisch verbinden bij opstarten</string>
     <string name="setting_rejoin_on_kick">Opnieuw deelnemen na kick</string>
     <string name="setting_rejoin_on_kick_desc">Automatisch opnieuw deelnemen aan een kanaal na een kick. Een tweede kick in hetzelfde kanaal binnen 60 seconden wordt niet opgevolgd, om lussen tegen de modi +i/+k/+b te voorkomen.</string>
     <string name="setting_nick_regain">Primaire nick heroveren</string>
@@ -334,8 +328,6 @@
     <string name="setting_connect_on_boot">Opnieuw verbinden na herstart</string>
     <string name="setting_connect_on_boot_desc">Nadat het apparaat opnieuw is opgestart, worden de netwerken met automatisch verbinden hersteld zonder de app te openen. Vereist \"Verbinding actief houden\".</string>
     <string name="setting_enable_dcc">DCC inschakelen</string>
-    <string name="setting_open_app_settings">App-instellingen openen</string>
-    <string name="setting_battery_optimization">Batterijoptimalisatielijst</string>
     <string name="setting_ctcp_replies">Reageren op CTCP-verzoeken</string>
     <string name="setting_ctcp_replies_desc">Antwoorden op VERSION, TIME, PING en dergelijke uitschakelen.</string>
     <string name="setting_show_nick_icons">Nick-pictogrammen tonen</string>
@@ -359,14 +351,12 @@
     <string name="theme_label">Thema</string>
     <string name="theme_dark">Donker</string>
     <string name="theme_light">Licht</string>
-    <string name="theme_system">Systeem</string>
 
     <!-- Font picker -->
     <string name="font_open_sans">Open Sans</string>
     <string name="font_inter">Inter</string>
     <string name="font_atkinson">Atkinson Hyperlegible (beter leesbaar)</string>
     <string name="font_monospace">Monospace</string>
-    <string name="font_custom">Aangepast lettertypebestand…</string>
 
     <!-- Chat font style -->
     <string name="chat_font_style">Chat lettertype stijl</string>
@@ -382,14 +372,8 @@
     <string name="vibration_high">Hoog</string>
 
     <!-- Chat Screen -->
-    <string name="chat_nicklist">Nicklijst</string>
-    <string name="chat_no_channel">Geen kanaal</string>
-    <string name="chat_disconnected">Verbinding verbroken</string>
-    <string name="chat_type_message">Typ een bericht…</string>
     <string name="chat_channel_tools">Kanaalhulpmiddelen</string>
-    <string name="chat_topic">Onderwerp</string>
     <string name="chat_new_topic">Nieuw onderwerp</string>
-    <string name="chat_kick_ban">Verwijderen / Verbannen</string>
     <string name="chat_nick">Nick</string>
     <string name="chat_reason">Reden</string>
     <string name="chat_duration_label">Duur</string>
@@ -426,11 +410,9 @@
     <string name="networks_empty_body">Voeg een netwerk toe om te beginnen. Stormux is een goed begin: daar is #heydrun, het supportkanaal van Heydrun.</string>
     <string name="networks_auto_connect">Automatisch verbinden</string>
     <string name="network_edit_title">Netwerk bewerken</string>
-    <string name="network_add_title">Netwerk toevoegen</string>
     <string name="network_name">Naam</string>
     <string name="network_host">Host</string>
     <string name="network_port">Poort</string>
-    <string name="network_use_tls">TLS (SSL) gebruiken</string>
     <string name="network_allow_invalid_certs">Ongeldige certificaten toestaan</string>
     <string name="network_pinned_cert_label">Vastgezette certificaatvingerafdrukken (TOFU)</string>
     <string name="network_pinned_cert_dormant">Slapend — TOFU-vastpinnen wordt alleen actief wanneer \"Ongeldige certificaten toestaan\" is ingeschakeld. De vingerafdrukken hieronder worden bewaard ter referentie; de huidige verbinding wordt geverifieerd via de systeem-CA-keten.</string>
@@ -444,7 +426,6 @@
     <string name="network_cert_names_accepted">Geaccepteerde certificaatnamen</string>
     <string name="network_clear_cert_names">Deze namen niet meer vertrouwen</string>
     <string name="network_nick">Bijnaam</string>
-    <string name="network_alt_nick">Alternatieve bijnaam</string>
     <string name="network_username">Gebruikersnaam</string>
     <string name="network_realname">Echte naam</string>
 
@@ -511,24 +492,15 @@
     <string name="transfers_title">Bestandsoverdrachten</string>
     <string name="transfers_enable_dcc">DCC inschakelen</string>
     <string name="transfers_dcc_send_mode">DCC-verzendmodus</string>
-    <string name="transfers_send_file">Bestand verzenden</string>
     <string name="transfers_target_nick">Doel-nick</string>
     <string name="transfers_pick_file">Bestand kiezen</string>
-    <string name="transfers_dcc_chat">DCC Chat</string>
     <string name="transfers_start_dcc_chat">DCC CHAT starten</string>
-    <string name="transfers_incoming_chat_offers">Inkomende chatverzoeken</string>
-    <string name="transfers_incoming_offers">Inkomende bestandsaanbiedingen</string>
-    <string name="transfers_no_chat_offers">Geen chatverzoeken.</string>
     <string name="transfers_no_offers">Geen aanbiedingen.</string>
     <string name="transfers_accept">Accepteren</string>
     <string name="transfers_reject">Weigeren</string>
     <string name="transfers_resume">Hervatten</string>
     <string name="transfers_resuming_from">Hervatten vanaf %1$s</string>
     <string name="transfers_partial_available">%1$s is gedeeltelijk gedownload. Hervatten?</string>
-    <string name="transfers_accept_open">Accepteren &amp; Openen</string>
-    <string name="transfers_active">Actieve overdrachten</string>
-    <string name="transfers_no_transfers">Geen actieve overdrachten.</string>
-    <string name="transfers_share_file">Bestand delen</string>
     <string name="transfers_share_open">Delen / Bestand openen</string>
     <string name="transfers_tab_active">Actief</string>
     <string name="transfers_tab_offers">Aanbiedingen</string>
@@ -547,8 +519,6 @@
     <string name="transfers_dcc_active_desc">Actief: klassieke DCC SEND (de ontvanger maakt verbinding met jou).</string>
     <string name="transfers_dcc_passive_desc">Passief: vraag de ontvanger een poort te openen, dan verbindt u.</string>
     <string name="transfers_chat_offers_section">Inkomende chatverzoeken</string>
-    <string name="transfers_offers_section">Inkomende aanbiedingen</string>
-    <string name="transfers_in_progress_section">Overdrachten</string>
     <string name="transfers_unknown_size">onbekende grootte</string>
     <string name="transfers_passive_port">passief (wachten op poort)</string>
     <string name="transfers_error">Fout: %1$s</string>
@@ -585,14 +555,11 @@
     <string name="setting_read_receipts_desc">Laat in privéberichten weten wanneer je berichten hebt gelezen, en zie wanneer de ander de jouwe heeft gelezen. Werkt alleen met andere Heydrun- en HexDroid-gebruikers.</string>
 
     <!-- draft/channel-rename -->
-    <string name="channel_renamed">Kanaal hernoemd van %1$s naar %2$s</string>
 
     <!-- draft/message-reactions -->
     <string name="reaction_added">%1$s reageerde met %2$s</string>
-    <string name="reaction_removed">%1$s verwijderde reactie %2$s</string>
 
     <!-- CHATHISTORY TARGETS section title -->
-    <string name="chathistory_targets_title">Geschiedenis beschikbaar voor</string>
 
     <!-- Network edit screen -->
     <string name="network_name_label">Netwerknaam</string>
@@ -602,7 +569,6 @@
     <string name="network_alt_nick_label">Alternatieve nick</string>
     <string name="network_username_label">Gebruikersnaam (ident)</string>
     <string name="network_bouncer_username_label">Gebruikersnaam</string>
-    <string name="network_username_bouncer_hint">Voor bouncerprofielen is dit je <b>inlognaam op de bouncer</b></string>
     <string name="network_realname_label">Echte naam</string>
     <string name="network_use_tls_label">TLS gebruiken</string>
     <string name="network_allow_plaintext">Onversleuteld toestaan</string>
@@ -616,7 +582,6 @@
     <string name="network_bouncer_kind_znc">ZNC  (user@clientid/network)</string>
     <string name="network_bouncer_kind_generic">Algemeen  (user/network)</string>
     <string name="network_bouncer_network_label">Netwerknaam (optioneel)</string>
-    <string name="network_bouncer_network_help">Welk upstream-netwerk op de bouncer dit profiel gebruikt (bijv. \"afternet\", \"libera\"). Wordt gecombineerd met het bouncergebruikersnaamveld hierboven en, afhankelijk van de gekozen authenticatiemethode, verstuurd in SASL of de PASS-regel.</string>
     <string name="network_bouncer_clientid_label">Client-ID (optioneel)</string>
     <string name="network_bouncer_clientid_help">Een korte naam voor dit apparaat, zoals \"phone\". ZNC logt het in als user@phone/network, waarmee modules als clientbuffer de plek van dit apparaat apart van je andere clients bijhouden; soju houdt de geschiedenis per apparaat bij. Laat leeg om één buffer met je andere clients te delen.</string>
     <string name="network_znc_playback_label">Afspelen</string>
@@ -647,10 +612,7 @@
     <string name="network_undo_remove">Verwijdering ongedaan maken</string>
 
     <!-- Networks screen -->
-    <string name="networks_selected">Geselecteerd</string>
     <string name="networks_favourite">Favoriet</string>
-    <string name="networks_add_favourite">Aan favorieten toevoegen</string>
-    <string name="networks_remove_favourite">Uit favorieten verwijderen</string>
     <string name="networks_drag_reorder">Slepen om te herordenen</string>
     <string name="networks_insecure_title">Onveilige verbinding geblokkeerd</string>
     <string name="networks_local_title">Lokale netwerktoegang vereist</string>
@@ -659,9 +621,7 @@
     <string name="networks_insecure_body">Onversleutelde IRC-verbindingen zijn niet beveiligd en kunnen uw berichten en wachtwoord blootstellen.</string>
     <string name="networks_insecure_body2">Om verbinding te maken met %1$s zonder TLS, moet u onversleutelde verbindingen expliciet toestaan voor dit netwerk.</string>
     <string name="networks_allow_connect">Toestaan en verbinden</string>
-    <string name="networks_reconnect">Opnieuw verbinden</string>
     <string name="networks_open_details">Netwerkdetails openen</string>
-    <string name="networks_tag_auto_connect">Automatisch verbinden</string>
     <string name="networks_tag_no_tls">Geen TLS</string>
     <string name="networks_order">Volgorde</string>
     <string name="networks_move_up">Omhoog</string>
@@ -671,7 +631,6 @@
     <!-- Channel / List screen -->
     <string name="list_channels_title">Kanalen</string>
     <string name="list_search_hint">Kanalen / onderwerp zoeken</string>
-    <string name="list_title">Kanalenlijst</string>
 
     <!-- Chat screen — channel tools -->
     <string name="chat_fetch_modes">Huidige modi ophalen</string>
@@ -695,7 +654,6 @@
     <string name="menu_file_transfers">Bestandsoverdrachten</string>
     <string name="menu_settings">Instellingen</string>
     <string name="menu_networks">Netwerken</string>
-    <string name="menu_system_info">Systeeminfo</string>
     <string name="menu_ircop_tools">IRCop-tools</string>
     <string name="menu_about">Over</string>
     <string name="menu_reconnect">Opnieuw verbinden</string>
@@ -782,7 +740,6 @@
     <string name="about_tested_by">Getest door %1$s</string>
     <string name="about_bloom_said">Een rode roos bloeit tussen paarse en roze bloemen terwijl een blauwe morphovlinder voorbij fladdert</string>
     <string name="about_credits_development">Ontwikkeling</string>
-    <string name="about_credits_translations">Vertalingen</string>
     <string name="about_credits_thanks">Speciale dank</string>
     <string name="about_open_website">Website openen</string>
 
@@ -919,7 +876,6 @@
     <string name="setting_backup_error">Fout</string>
     <string name="setting_backup_done">Klaar</string>
     <string name="setting_battery_tip">Laat Heydrun onbeperkt op de achtergrond draaien om verbonden te blijven met het scherm uit.</string>
-    <string name="setting_battery_oneplus">OnePlus-tip: vergrendel de app ook in Recents (hangslot) en zorg ervoor dat achtergrondactiviteit/automatisch starten is toegestaan in de batterijinstellingen.</string>
     <string name="setting_lang_system">Systeem</string>
     <string name="theme_matrix">Matrix</string>
     <string name="theme_terminal">Terminal</string>
@@ -965,7 +921,6 @@
     <string name="chat_mode_key_label">Kanaalsleutel (+k)</string>
     <string name="chat_mode_limit_label">Gebruikerslimiet (+l)</string>
     <string name="chat_mode_kick_ban">Kick / Ban</string>
-    <string name="chat_current_modes">Huidige modi: %1$s</string>
     <string name="chat_ircop_tools">IRCop-tools</string>
     <string name="chat_target_label">Doel</string>
     <string name="chat_punishments">Straffen</string>
@@ -975,7 +930,6 @@
     <string name="chat_server_queries">Serverquery\'s</string>
     <string name="chat_text_colour">Tekstkleur</string>
     <string name="chat_bg_colour">Achtergrond</string>
-    <string name="chat_colour_code">Code %1$s  %2$s</string>
     <string name="chat_no_entries">Geen vermeldingen.</string>
     <string name="chat_set_by">ingesteld door %1$s</string>
     <string name="chat_refresh">Vernieuwen</string>
@@ -992,7 +946,6 @@
     <string name="chat_unban">Unbannen</string>
     <string name="chat_unquiet">Unquieten</string>
     <string name="chat_remove">Verwijderen</string>
-    <string name="chat_irc_colour_title">IRC-kleur</string>
     <!-- ChatScreen: nick action sheet -->
     <string name="nick_open_query">Query openen</string>
     <string name="nick_open_query_desc">Een privégesprek starten</string>
@@ -1097,7 +1050,6 @@
     <string name="bouncer_networks_import">Importeren</string>
     <string name="bouncer_networks_already_imported">Al geïmporteerd</string>
     <string name="bouncer_networks_unnamed">(naamloze upstream)</string>
-    <string name="bouncer_networks_clone_dismiss">Sluiten</string>
     <string name="bouncer_networks_add">Netwerk toevoegen</string>
     <string name="bouncer_networks_import_all">Alles importeren</string>
     <string name="bouncer_networks_tls">TLS</string>
@@ -1296,13 +1248,6 @@
     <!-- IrcCore status/server text -->
     <string name="core_looking_up_ban">%1$s opzoeken voor een ban op basis van %2$s…</string>
     <string name="core_ctcp_ratelimited">CTCP %1$s van %2$s genegeerd (snelheidslimiet)</string>
-    <string name="core_ctcp_version_sent">CTCP VERSION-antwoord verstuurd naar %1$s</string>
-    <string name="core_ctcp_ping_reply_sent">CTCP PING-antwoord verstuurd naar %1$s</string>
-    <string name="core_ctcp_time_sent">CTCP TIME-antwoord verstuurd naar %1$s</string>
-    <string name="core_ctcp_reply_sent">CTCP %1$s-antwoord verstuurd naar %2$s</string>
-    <string name="core_ctcp_clientinfo_reply_sent">CTCP CLIENTINFO-antwoord verstuurd naar %1$s</string>
-    <string name="core_ctcp_source_sent">CTCP SOURCE-antwoord verstuurd naar %1$s</string>
-    <string name="core_ctcp_unknown">Onbekende CTCP %1$s van %2$s</string>
     <string name="core_ctcp_generic_from">* %1$s van %2$s: %3$s</string>
     <string name="core_usage_knock">Gebruik: /knock &lt;channel&gt; [reason]</string>
     <string name="core_no_knock">De server ondersteunt KNOCK niet</string>
@@ -1512,7 +1457,6 @@
     <string name="vm_auth_rejected">Authenticatie geweigerd.</string>
     <string name="vm_auth_account_required">Deze server vereist een account. Zet SASL aan voor dit netwerk of stel het serverwachtwoord in.</string>
     <string name="vm_auth_halt_suffix">Automatisch opnieuw verbinden gestopt; tik op «Opnieuw verbinden» nadat je de inloggegevens hebt gecorrigeerd.</string>
-    <string name="vm_ref">(ref: %1$s)</string>
 
     <!-- IrcViewModel misc -->
     <string name="vm_cert_changed">De certificaatvingerafdruk van de server is GEWIJZIGD! Verwacht: %1$s. Ontvangen: %2$s  - Verbinding geweigerd. Automatisch opnieuw verbinden gestopt. Als deze server round-robin DNS gebruikt (irc.example.tld), open dan de netwerkinstellingen en tik op \'Vertrouw ook deze server\' om de nieuwe vingerafdruk toe te voegen zonder de andere te verliezen. Is het certificaat vervangen of vernieuwd, tik dan op \'Resetten en opnieuw vastzetten\' - dat verwerpt elke eerder vertrouwde vingerafdruk en begint opnieuw met leren.</string>
@@ -1927,7 +1871,6 @@
     <string name="list_sort_name">Naam</string>
 
     <!-- NetworksScreen: fallback label when the active network has no name yet -->
-    <string name="networks_active_fallback">Actief</string>
 
     <!-- SettingsScreen: SAF folder grant lost after reinstall -->
     <string name="setting_log_permission_lost">Toestemming verloren — tik op \"Map kiezen\" om opnieuw te kiezen. SAF-toestemmingen overleven het verwijderen en opnieuw installeren niet, dus de opgeslagen map uit je back-up is voor deze installatie niet toegankelijk. Loggen en terugbladeren worden stilzwijgend overgeslagen totdat je opnieuw kiest.</string>

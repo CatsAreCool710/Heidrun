@@ -54,7 +54,6 @@
     <string name="reset">Ripristina</string>
     <string name="manage">Gestisci</string>
     <string name="not_now">Non ora</string>
-    <string name="copy_text">Copia</string>
 
     <!-- Buffer-list sidepanel toolbar -->
     <string name="buffer_toolbar_collapse_all">Comprimi tutte le reti</string>
@@ -69,10 +68,7 @@
     <string name="settings_title">Impostazioni</string>
     <string name="settings_view_one_page">Pagina unica</string>
     <string name="settings_view_categories">Categorie</string>
-    <string name="settings_intro_tour">Tour introduttivo</string>
-    <string name="settings_intro_tour_desc">Una breve guida alle schermate principali e alle scorciatoie.</string>
     <string name="section_appearance">Aspetto</string>
-    <string name="section_ui">Interfaccia</string>
     <string name="section_landscape">Impostazioni barra laterale orizzontale</string>
     <string name="section_portrait">Elenco nick in verticale</string>
     <string name="section_highlights">Evidenziazioni</string>
@@ -82,7 +78,6 @@
     <string name="section_privacy">Privacy</string>
     <string name="section_ircv3_history">Cronologia IRCv3</string>
     <string name="section_file_transfers">Trasferimenti file</string>
-    <string name="setting_font_size">Dimensione carattere</string>
     <string name="setting_colorise_nicks">Colora i nickname</string>
     <string name="setting_own_nick_colour_title">Colore del tuo nick</string>
     <string name="setting_own_nick_colour_auto">Automatico</string>
@@ -245,7 +240,6 @@
     <string name="setting_reconnect_interval">Intervallo di riconnessione (secondi)</string>
     <string name="setting_reconnect_interval_desc">Ogni quanto riprovare quando la connessione cade.</string>
     <string name="setting_seconds">Secondi</string>
-    <string name="setting_auto_connect_startup">Connetti automaticamente all\'avvio</string>
     <string name="setting_rejoin_on_kick">Rientra dopo un kick</string>
     <string name="setting_rejoin_on_kick_desc">Rientra automaticamente in un canale dopo essere stato espulso. Un secondo kick sullo stesso canale entro 60 secondi non viene seguito da un rientro, per evitare loop contro le modalità +i/+k/+b.</string>
     <string name="setting_nick_regain">Recupera il nick principale</string>
@@ -334,8 +328,6 @@
     <string name="setting_connect_on_boot">Riconnetti dopo il riavvio del dispositivo</string>
     <string name="setting_connect_on_boot_desc">Dopo il riavvio del dispositivo, riconnette le reti impostate su connessione automatica senza aprire l\'app. Richiede \"Mantieni attiva la connessione\".</string>
     <string name="setting_enable_dcc">Abilita DCC</string>
-    <string name="setting_open_app_settings">Apri impostazioni app</string>
-    <string name="setting_battery_optimization">Lista ottimizzazione batteria</string>
     <string name="setting_ctcp_replies">Rispondi alle richieste CTCP</string>
     <string name="setting_ctcp_replies_desc">Disattiva le risposte a VERSION, TIME, PING e simili.</string>
     <string name="setting_show_nick_icons">Mostra icone dei nick</string>
@@ -359,14 +351,12 @@
     <string name="theme_label">Tema</string>
     <string name="theme_dark">Scuro</string>
     <string name="theme_light">Chiaro</string>
-    <string name="theme_system">Sistema</string>
 
     <!-- Font picker -->
     <string name="font_open_sans">Open Sans</string>
     <string name="font_inter">Inter</string>
     <string name="font_atkinson">Atkinson Hyperlegible (più leggibile)</string>
     <string name="font_monospace">Monospace</string>
-    <string name="font_custom">File font personalizzato…</string>
 
     <!-- Chat font style -->
     <string name="chat_font_style">Stile carattere chat</string>
@@ -382,14 +372,8 @@
     <string name="vibration_high">Alta</string>
 
     <!-- Chat Screen -->
-    <string name="chat_nicklist">Elenco nick</string>
-    <string name="chat_no_channel">Non in un canale</string>
-    <string name="chat_disconnected">Disconnesso</string>
-    <string name="chat_type_message">Scrivi un messaggio…</string>
     <string name="chat_channel_tools">Strumenti canale</string>
-    <string name="chat_topic">Argomento</string>
     <string name="chat_new_topic">Nuovo argomento</string>
-    <string name="chat_kick_ban">Espelli / Banna</string>
     <string name="chat_nick">Nick</string>
     <string name="chat_reason">Motivo</string>
     <string name="chat_duration_label">Durata</string>
@@ -426,11 +410,9 @@
     <string name="networks_empty_body">Aggiungi una rete per iniziare. Stormux è un buon punto di partenza: lì c\'è #heydrun, il canale di supporto di Heydrun.</string>
     <string name="networks_auto_connect">Connessione automatica</string>
     <string name="network_edit_title">Modifica rete</string>
-    <string name="network_add_title">Aggiungi rete</string>
     <string name="network_name">Nome</string>
     <string name="network_host">Host</string>
     <string name="network_port">Porta</string>
-    <string name="network_use_tls">Usa TLS (SSL)</string>
     <string name="network_allow_invalid_certs">Consenti certificati non validi</string>
     <string name="network_pinned_cert_label">Impronte certificati fissati (TOFU)</string>
     <string name="network_pinned_cert_dormant">Inattivo — il pinning TOFU si attiva solo quando \"Consenti certificati non validi\" è abilitato. Le impronte qui sotto sono conservate come riferimento; la connessione corrente è verificata invece dalla catena CA di sistema.</string>
@@ -444,7 +426,6 @@
     <string name="network_cert_names_accepted">Nomi del certificato accettati</string>
     <string name="network_clear_cert_names">Non considerare più attendibili questi nomi</string>
     <string name="network_nick">Nickname</string>
-    <string name="network_alt_nick">Nickname alternativo</string>
     <string name="network_username">Nome utente</string>
     <string name="network_realname">Nome reale</string>
 
@@ -511,24 +492,15 @@
     <string name="transfers_title">Trasferimenti file</string>
     <string name="transfers_enable_dcc">Abilita DCC</string>
     <string name="transfers_dcc_send_mode">Modalità invio DCC</string>
-    <string name="transfers_send_file">Invia file</string>
     <string name="transfers_target_nick">Nick destinatario</string>
     <string name="transfers_pick_file">Scegli file</string>
-    <string name="transfers_dcc_chat">Chat DCC</string>
     <string name="transfers_start_dcc_chat">Avvia DCC CHAT</string>
-    <string name="transfers_incoming_chat_offers">Richieste chat in arrivo</string>
-    <string name="transfers_incoming_offers">Offerte file in arrivo</string>
-    <string name="transfers_no_chat_offers">Nessuna richiesta chat.</string>
     <string name="transfers_no_offers">Nessuna offerta.</string>
     <string name="transfers_accept">Accetta</string>
     <string name="transfers_reject">Rifiuta</string>
     <string name="transfers_resume">Riprendi</string>
     <string name="transfers_resuming_from">Ripresa da %1$s</string>
     <string name="transfers_partial_available">%1$s scaricato parzialmente. Riprendere?</string>
-    <string name="transfers_accept_open">Accetta e Apri</string>
-    <string name="transfers_active">Trasferimenti attivi</string>
-    <string name="transfers_no_transfers">Nessun trasferimento in corso.</string>
-    <string name="transfers_share_file">Condividi file</string>
     <string name="transfers_share_open">Condividi / Apri file</string>
     <string name="transfers_tab_active">Attivi</string>
     <string name="transfers_tab_offers">Offerte</string>
@@ -547,8 +519,6 @@
     <string name="transfers_dcc_active_desc">Attivo: DCC SEND classico (il ricevitore si connette a te).</string>
     <string name="transfers_dcc_passive_desc">Passivo: chiedere al ricevitore di aprire una porta, poi connettersi.</string>
     <string name="transfers_chat_offers_section">Offerte di chat in arrivo</string>
-    <string name="transfers_offers_section">Offerte in arrivo</string>
-    <string name="transfers_in_progress_section">Trasferimenti</string>
     <string name="transfers_unknown_size">dimensione sconosciuta</string>
     <string name="transfers_passive_port">passivo (in attesa di porta)</string>
     <string name="transfers_error">Errore: %1$s</string>
@@ -585,14 +555,11 @@
     <string name="setting_read_receipts_desc">Nei messaggi privati fa sapere agli altri quando hai letto i loro messaggi e mostra quando hanno letto i tuoi. Funziona solo con altri utenti Heydrun o HexDroid.</string>
 
     <!-- draft/channel-rename -->
-    <string name="channel_renamed">Canale rinominato da %1$s in %2$s</string>
 
     <!-- draft/message-reactions -->
     <string name="reaction_added">%1$s ha reagito con %2$s</string>
-    <string name="reaction_removed">%1$s ha rimosso la reazione %2$s</string>
 
     <!-- CHATHISTORY TARGETS section title -->
-    <string name="chathistory_targets_title">Cronologia disponibile per</string>
 
     <!-- Network edit screen -->
     <string name="network_name_label">Nome rete</string>
@@ -602,7 +569,6 @@
     <string name="network_alt_nick_label">Nick alternativo</string>
     <string name="network_username_label">Nome utente (ident)</string>
     <string name="network_bouncer_username_label">Nome utente</string>
-    <string name="network_username_bouncer_hint">Per i profili bouncer, questo è il tuo <b>nome di accesso sul bouncer</b></string>
     <string name="network_realname_label">Nome reale</string>
     <string name="network_use_tls_label">Usa TLS</string>
     <string name="network_allow_plaintext">Consenti testo in chiaro</string>
@@ -616,7 +582,6 @@
     <string name="network_bouncer_kind_znc">ZNC  (user@clientid/network)</string>
     <string name="network_bouncer_kind_generic">Generico  (user/network)</string>
     <string name="network_bouncer_network_label">Nome rete (opzionale)</string>
-    <string name="network_bouncer_network_help">Quale rete upstream sul bouncer usa questo profilo (es. \"afternet\", \"libera\"). Viene combinata con il campo nome utente del bouncer sopra e, a seconda del metodo di autenticazione scelto, inviata in SASL o nella riga PASS.</string>
     <string name="network_bouncer_clientid_label">ID client (opzionale)</string>
     <string name="network_bouncer_clientid_help">Un nome breve per questo dispositivo, come \"phone\". ZNC lo collega come user@phone/network, che moduli come clientbuffer usano per tenere la posizione di questo dispositivo separata dagli altri client; soju tiene la cronologia per dispositivo. Lascia vuoto per condividere un buffer con gli altri client.</string>
     <string name="network_znc_playback_label">Riproduzione</string>
@@ -647,10 +612,7 @@
     <string name="network_undo_remove">Annulla rimozione</string>
 
     <!-- Networks screen -->
-    <string name="networks_selected">Selezionato</string>
     <string name="networks_favourite">Preferita</string>
-    <string name="networks_add_favourite">Aggiungi ai preferiti</string>
-    <string name="networks_remove_favourite">Rimuovi dai preferiti</string>
     <string name="networks_drag_reorder">Trascina per riordinare</string>
     <string name="networks_insecure_title">Connessione non sicura bloccata</string>
     <string name="networks_local_title">Accesso rete locale richiesto</string>
@@ -659,9 +621,7 @@
     <string name="networks_insecure_body">Le connessioni IRC non cifrate non sono protette e possono esporre i tuoi messaggi e la tua password.</string>
     <string name="networks_insecure_body2">Per connetterti a %1$s senza TLS, devi consentire esplicitamente le connessioni non cifrate per questa rete.</string>
     <string name="networks_allow_connect">Consenti e connetti</string>
-    <string name="networks_reconnect">Riconnetti</string>
     <string name="networks_open_details">Apri i dettagli della rete</string>
-    <string name="networks_tag_auto_connect">Connessione automatica</string>
     <string name="networks_tag_no_tls">Senza TLS</string>
     <string name="networks_order">Ordine</string>
     <string name="networks_move_up">Sposta su</string>
@@ -671,7 +631,6 @@
     <!-- Channel / List screen -->
     <string name="list_channels_title">Canali</string>
     <string name="list_search_hint">Cerca canali / argomento</string>
-    <string name="list_title">Lista canali</string>
 
     <!-- Chat screen — channel tools -->
     <string name="chat_fetch_modes">Ottieni modalità correnti</string>
@@ -695,7 +654,6 @@
     <string name="menu_file_transfers">Trasferimenti file</string>
     <string name="menu_settings">Impostazioni</string>
     <string name="menu_networks">Reti</string>
-    <string name="menu_system_info">Info sistema</string>
     <string name="menu_ircop_tools">Strumenti IRCop</string>
     <string name="menu_about">Informazioni</string>
     <string name="menu_reconnect">Riconnetti</string>
@@ -782,7 +740,6 @@
     <string name="about_tested_by">Testato da %1$s</string>
     <string name="about_bloom_said">Sboccia una rosa rossa tra fiori viola e rosa mentre passa svolazzando una farfalla morpho blu</string>
     <string name="about_credits_development">Sviluppo</string>
-    <string name="about_credits_translations">Traduzioni</string>
     <string name="about_credits_thanks">Ringraziamenti speciali</string>
     <string name="about_open_website">Apri sito web</string>
 
@@ -919,7 +876,6 @@
     <string name="setting_backup_error">Errore</string>
     <string name="setting_backup_done">Fatto</string>
     <string name="setting_battery_tip">Per restare connessi a schermo spento, lascia che Heydrun funzioni senza restrizioni in background.</string>
-    <string name="setting_battery_oneplus">Suggerimento OnePlus: blocca anche l\'app in Recenti (lucchetto) e assicurati che l\'attività in background / l\'avvio automatico sia consentito nelle impostazioni della batteria.</string>
     <string name="setting_lang_system">Sistema</string>
     <string name="theme_matrix">Matrix</string>
     <string name="theme_terminal">Terminale</string>
@@ -965,7 +921,6 @@
     <string name="chat_mode_key_label">Chiave del canale (+k)</string>
     <string name="chat_mode_limit_label">Limite utenti (+l)</string>
     <string name="chat_mode_kick_ban">Kick / Ban</string>
-    <string name="chat_current_modes">Modi attuali: %1$s</string>
     <string name="chat_ircop_tools">Strumenti IRCop</string>
     <string name="chat_target_label">Destinatario</string>
     <string name="chat_punishments">Punizioni</string>
@@ -975,7 +930,6 @@
     <string name="chat_server_queries">Query server</string>
     <string name="chat_text_colour">Colore del testo</string>
     <string name="chat_bg_colour">Sfondo</string>
-    <string name="chat_colour_code">Codice %1$s  %2$s</string>
     <string name="chat_no_entries">Nessuna voce.</string>
     <string name="chat_set_by">impostato da %1$s</string>
     <string name="chat_refresh">Aggiorna</string>
@@ -992,7 +946,6 @@
     <string name="chat_unban">Rimuovi ban</string>
     <string name="chat_unquiet">Rimuovi quiet</string>
     <string name="chat_remove">Rimuovi</string>
-    <string name="chat_irc_colour_title">Colore IRC</string>
     <!-- ChatScreen: nick action sheet -->
     <string name="nick_open_query">Apri query</string>
     <string name="nick_open_query_desc">Avvia una conversazione privata</string>
@@ -1097,7 +1050,6 @@
     <string name="bouncer_networks_import">Importa</string>
     <string name="bouncer_networks_already_imported">Già importato</string>
     <string name="bouncer_networks_unnamed">(upstream senza nome)</string>
-    <string name="bouncer_networks_clone_dismiss">Ignora</string>
     <string name="bouncer_networks_add">Aggiungi rete</string>
     <string name="bouncer_networks_import_all">Importa tutte</string>
     <string name="bouncer_networks_tls">TLS</string>
@@ -1296,13 +1248,6 @@
     <!-- IrcCore status/server text -->
     <string name="core_looking_up_ban">Ricerca di %1$s per un ban basato su %2$s…</string>
     <string name="core_ctcp_ratelimited">CTCP %1$s da %2$s ignorato (limite di frequenza)</string>
-    <string name="core_ctcp_version_sent">Risposta CTCP VERSION inviata a %1$s</string>
-    <string name="core_ctcp_ping_reply_sent">Risposta CTCP PING inviata a %1$s</string>
-    <string name="core_ctcp_time_sent">Risposta CTCP TIME inviata a %1$s</string>
-    <string name="core_ctcp_reply_sent">Risposta CTCP %1$s inviata a %2$s</string>
-    <string name="core_ctcp_clientinfo_reply_sent">Risposta CTCP CLIENTINFO inviata a %1$s</string>
-    <string name="core_ctcp_source_sent">Risposta CTCP SOURCE inviata a %1$s</string>
-    <string name="core_ctcp_unknown">CTCP %1$s sconosciuto da %2$s</string>
     <string name="core_ctcp_generic_from">* %1$s da %2$s: %3$s</string>
     <string name="core_usage_knock">Uso: /knock &lt;channel&gt; [reason]</string>
     <string name="core_no_knock">Il server non supporta KNOCK</string>
@@ -1512,7 +1457,6 @@
     <string name="vm_auth_rejected">Autenticazione rifiutata.</string>
     <string name="vm_auth_account_required">Questo server richiede un account. Attiva SASL per questa rete o imposta la sua password del server.</string>
     <string name="vm_auth_halt_suffix">Riconnessione automatica interrotta; tocca «Riconnetti» dopo aver corretto le credenziali.</string>
-    <string name="vm_ref">(rif: %1$s)</string>
 
     <!-- IrcViewModel misc -->
     <string name="vm_cert_changed">L\'impronta del certificato del server è CAMBIATA! Attesa: %1$s. Ricevuta: %2$s  - Connessione rifiutata. Riconnessione automatica interrotta. Se questo server usa un DNS round-robin (irc.example.tld), apri le impostazioni di rete e tocca \'Fidati anche di questo server\' per aggiungere la nuova impronta senza perdere le altre. Se il certificato è stato sostituito o rinnovato, tocca invece \'Reimposta e rifissa\' - questo scarta ogni impronta considerata affidabile in precedenza e riparte da zero.</string>
@@ -1927,7 +1871,6 @@
     <string name="list_sort_name">Nome</string>
 
     <!-- NetworksScreen: fallback label when the active network has no name yet -->
-    <string name="networks_active_fallback">Attiva</string>
 
     <!-- SettingsScreen: SAF folder grant lost after reinstall -->
     <string name="setting_log_permission_lost">Autorizzazione perduta — tocca \"Scegli cartella\" per selezionarla di nuovo. Le concessioni SAF non sopravvivono a disinstallazione e reinstallazione, quindi la cartella salvata nel tuo backup non è accessibile a questa installazione. Il logging e la cronologia vengono saltati silenziosamente finché non la riselezioni.</string>

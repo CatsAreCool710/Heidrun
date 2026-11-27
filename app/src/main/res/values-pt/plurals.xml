@@ -29,11 +29,6 @@
         <item quantity="many">%1$d de não lidas</item>
         <item quantity="other">%1$d não lidas</item>
     </plurals>
-    <plurals name="transfers_active_count">
-        <item quantity="one">%1$d ativa</item>
-        <item quantity="many">%1$d de ativas</item>
-        <item quantity="other">%1$d ativas</item>
-    </plurals>
     <plurals name="dcc_trusted_entry_count">
         <item quantity="one">%1$d fidedigno</item>
         <item quantity="many">%1$d de fidedignos</item>

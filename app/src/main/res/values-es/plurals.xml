@@ -29,11 +29,6 @@
         <item quantity="many">%1$d sin leer</item>
         <item quantity="other">%1$d sin leer</item>
     </plurals>
-    <plurals name="transfers_active_count">
-        <item quantity="one">%1$d activa</item>
-        <item quantity="many">%1$d activas</item>
-        <item quantity="other">%1$d activas</item>
-    </plurals>
     <plurals name="dcc_trusted_entry_count">
         <item quantity="one">%1$d de confianza</item>
         <item quantity="many">%1$d de confianza</item>

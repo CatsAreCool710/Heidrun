@@ -29,11 +29,6 @@
         <item quantity="many">%1$d non letti</item>
         <item quantity="other">%1$d non letti</item>
     </plurals>
-    <plurals name="transfers_active_count">
-        <item quantity="one">%1$d attivo</item>
-        <item quantity="many">%1$d attivi</item>
-        <item quantity="other">%1$d attivi</item>
-    </plurals>
     <plurals name="dcc_trusted_entry_count">
         <item quantity="one">%1$d fidato</item>
         <item quantity="many">%1$d fidati</item>

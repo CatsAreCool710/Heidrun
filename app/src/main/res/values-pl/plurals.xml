@@ -36,12 +36,6 @@
         <item quantity="many">%1$d nieprzeczytanych</item>
         <item quantity="other">%1$d nieprzeczytanej</item>
     </plurals>
-    <plurals name="transfers_active_count">
-        <item quantity="one">%1$d aktywny</item>
-        <item quantity="few">%1$d aktywne</item>
-        <item quantity="many">%1$d aktywnych</item>
-        <item quantity="other">%1$d aktywnego</item>
-    </plurals>
     <plurals name="dcc_trusted_entry_count">
         <item quantity="one">%1$d zaufany</item>
         <item quantity="few">%1$d zaufanych</item>

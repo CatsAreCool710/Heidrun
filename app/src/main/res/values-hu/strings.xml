@@ -54,7 +54,6 @@
     <string name="reset">Újrakezd</string>
     <string name="manage">Kezelés</string>
     <string name="not_now">Később</string>
-    <string name="copy_text">Másol</string>
 
     <!-- Buffer-list sidepanel toolbar -->
     <string name="buffer_toolbar_collapse_all">Hálózatok összecsukása</string>
@@ -69,10 +68,7 @@
     <string name="settings_title">Beállítások</string>
     <string name="settings_view_one_page">Egy oldal</string>
     <string name="settings_view_categories">Kategóriák</string>
-    <string name="settings_intro_tour">Bevezető</string>
-    <string name="settings_intro_tour_desc">Főbb ablakok és vezérlők áttekintése.</string>
     <string name="section_appearance">Megjelenés</string>
-    <string name="section_ui">Felület</string>
     <string name="section_landscape">Vízszintes Oldalsáv Beállítások</string>
     <string name="section_portrait">Függőleges Becenévlista</string>
     <string name="section_highlights">Kiemelések</string>
@@ -82,7 +78,6 @@
     <string name="section_privacy">Adatvédelem</string>
     <string name="section_ircv3_history">IRCv3 Előzmény</string>
     <string name="section_file_transfers">Fájlátvitelek</string>
-    <string name="setting_font_size">Betűméret</string>
     <string name="setting_colorise_nicks">Becenév színezés</string>
     <string name="setting_own_nick_colour_title">Becenevem színe</string>
     <string name="setting_own_nick_colour_auto">Auto</string>
@@ -245,7 +240,6 @@
     <string name="setting_reconnect_interval">Újrakapcsolódási időköz (másodperc)</string>
     <string name="setting_reconnect_interval_desc">Próbálkozások gyakorisága a kapcsolat megszakadásakor.</string>
     <string name="setting_seconds">Másodperc</string>
-    <string name="setting_auto_connect_startup">Auto-kapcsolódás indításkor</string>
     <string name="setting_rejoin_on_kick">Visszalépés kirúgáskor</string>
     <string name="setting_rejoin_on_kick_desc">Kirúgást követő automatikus visszalépés csatornára. Ugyanazon csatornáról 60 mp-en belüli második kirúgáskor nincs visszalépés, elkerülendő a +i/+k/+b módok miatti végtelen ismétlődést.</string>
     <string name="setting_nick_regain">Elsődleges becenév visszaszerzése</string>
@@ -334,8 +328,6 @@
     <string name="setting_connect_on_boot">Újracsatlakozás újraindítás után</string>
     <string name="setting_connect_on_boot_desc">Az eszköz újraindítása után újracsatlakoztatja az automatikus kapcsolódásra jelölt hálózatokat az alkalmazás megnyitása nélkül. Szükséges: \"Kapcsolat fenntartása\".</string>
     <string name="setting_enable_dcc">DCC bekapcsolása</string>
-    <string name="setting_open_app_settings">Alkalmazásbeállítások megnyitása</string>
-    <string name="setting_battery_optimization">Akku optimalizálási lista</string>
     <string name="setting_ctcp_replies">Válasz a CTCP-kérésekre</string>
     <string name="setting_ctcp_replies_desc">A VERSION, TIME, PING és hasonló kérésekre adott válaszok kikapcsolása.</string>
     <string name="setting_show_nick_icons">Becenév-ikonok megjelenítése</string>
@@ -359,14 +351,12 @@
     <string name="theme_label">Téma</string>
     <string name="theme_dark">Sötét</string>
     <string name="theme_light">Világos</string>
-    <string name="theme_system">Rendszer</string>
 
     <!-- Font picker -->
     <string name="font_open_sans">Open Sans</string>
     <string name="font_inter">Inter</string>
     <string name="font_atkinson">Atkinson Hyperlegible (könnyebben olvasható)</string>
     <string name="font_monospace">Monospace</string>
-    <string name="font_custom">Egyedi betűtípus…</string>
 
     <!-- Chat font style -->
     <string name="chat_font_style">Csevegés betűstílus</string>
@@ -382,14 +372,8 @@
     <string name="vibration_high">Nagy</string>
 
     <!-- Chat Screen -->
-    <string name="chat_nicklist">Becenévlista</string>
-    <string name="chat_no_channel">Nincs csatornán</string>
-    <string name="chat_disconnected">Lecsatlakozva</string>
-    <string name="chat_type_message">Írj üzenetet…</string>
     <string name="chat_channel_tools">Csatorna eszközök</string>
-    <string name="chat_topic">Topik</string>
     <string name="chat_new_topic">Új topik</string>
-    <string name="chat_kick_ban">Kirúg / Kitilt</string>
     <string name="chat_nick">Becenév</string>
     <string name="chat_reason">Indok</string>
     <string name="chat_duration_label">Időtartam</string>
@@ -426,11 +410,9 @@
     <string name="networks_empty_body">Kezdésként adj hozzá egy hálózatot. A Stormux jó kiindulópont: ott van a #heydrun, a Heydrun támogatási csatornája.</string>
     <string name="networks_auto_connect">Auto-kapcsolódás</string>
     <string name="network_edit_title">Hálózat szerkesztés</string>
-    <string name="network_add_title">Hálózat hozzáadás</string>
     <string name="network_name">Név</string>
     <string name="network_host">Kiszolgáló</string>
     <string name="network_port">Port</string>
-    <string name="network_use_tls">TLS (SSL) alkalmazása</string>
     <string name="network_allow_invalid_certs">Érvénytelen tanúsítványok jóváhagyása</string>
     <string name="network_pinned_cert_label">Rögzített tanúsítvány ujjlenyomatai (TOFU)</string>
     <string name="network_pinned_cert_dormant">A TOFU rögzítés csak akkor lép életbe, ha az \"Érvénytelen tanúsítványok jóváhagyása\" be van kapcsolva. Az alábbi ujjlenyomatok referenciaként szolgálnak; a jelenlegi kapcsolatot a rendszer hitelesítésszolgáltatói lánca ellenőrzi.</string>
@@ -444,7 +426,6 @@
     <string name="network_cert_names_accepted">Elfogadott tanúsítványnevek</string>
     <string name="network_clear_cert_names">Nevek elfogadásának visszavonása</string>
     <string name="network_nick">Becenév</string>
-    <string name="network_alt_nick">Másod becenév</string>
     <string name="network_username">Felhasználónév</string>
     <string name="network_realname">Valódi név</string>
 
@@ -511,24 +492,15 @@
     <string name="transfers_title">Fájlátvitelek</string>
     <string name="transfers_enable_dcc">DCC bekapcsolása</string>
     <string name="transfers_dcc_send_mode">DCC küldési mód</string>
-    <string name="transfers_send_file">Fájlküldés</string>
     <string name="transfers_target_nick">Címzett becenév</string>
     <string name="transfers_pick_file">Válassz küldendő fájlt</string>
-    <string name="transfers_dcc_chat">DCC Csevegés</string>
     <string name="transfers_start_dcc_chat">DCC CHAT indítás</string>
-    <string name="transfers_incoming_chat_offers">Bejövő csevegési kérések</string>
-    <string name="transfers_incoming_offers">Bejövő fájlkérések</string>
-    <string name="transfers_no_chat_offers">Még nincs csevegési kérelem.</string>
     <string name="transfers_no_offers">Még nincs fájlfogadási kérelem.</string>
     <string name="transfers_accept">Elfogad</string>
     <string name="transfers_reject">Elutasít</string>
     <string name="transfers_resume">Folytat</string>
     <string name="transfers_resuming_from">Folytatás innen: %1$s</string>
     <string name="transfers_partial_available">%1$s részben van letöltve. Folytatod?</string>
-    <string name="transfers_accept_open">Elfogadás &amp; Megnyitás</string>
-    <string name="transfers_active">Aktív átvitelek</string>
-    <string name="transfers_no_transfers">Nincs átvitel folyamatban.</string>
-    <string name="transfers_share_file">Fájlmegosztás</string>
     <string name="transfers_share_open">Fájl Megosztás / Megnyitás</string>
     <string name="transfers_tab_active">Aktív</string>
     <string name="transfers_tab_offers">Ajánlatok</string>
@@ -547,8 +519,6 @@
     <string name="transfers_dcc_active_desc">Aktív: klasszikus DCC SEND (a fogadó csatlakozik hozzád).</string>
     <string name="transfers_dcc_passive_desc">Passzív: portnyitási kérés küldése a fogadónak, majd csatlakozás hozzá.</string>
     <string name="transfers_chat_offers_section">Bejövő csevegési kérelmek</string>
-    <string name="transfers_offers_section">Bejövő kérelmek</string>
-    <string name="transfers_in_progress_section">Átvitelek</string>
     <string name="transfers_unknown_size">ismeretlen méret</string>
     <string name="transfers_passive_port">passzív (várakozás portra)</string>
     <string name="transfers_error">Hiba: %1$s</string>
@@ -585,14 +555,11 @@
     <string name="setting_read_receipts_desc">Privát üzenetekben jelzi a többieknek, ha elolvastad az üzeneteiket, és mutatja, ha ők elolvasták a tieidet. Csak más Heydrun- és HexDroid-felhasználókkal működik.</string>
 
     <!-- draft/channel-rename -->
-    <string name="channel_renamed">A %1$s csatorna átnevezve erre: %2$s</string>
 
     <!-- draft/message-reactions -->
     <string name="reaction_added">%1$s reagált: %2$s</string>
-    <string name="reaction_removed">%1$s törölte a reakciót: %2$s</string>
 
     <!-- CHATHISTORY TARGETS section title -->
-    <string name="chathistory_targets_title">Elérhető előzmények</string>
 
     <!-- Network edit screen -->
     <string name="network_name_label">Hálózatnév</string>
@@ -602,7 +569,6 @@
     <string name="network_alt_nick_label">Második Becenév</string>
     <string name="network_username_label">Felhasználónév (ident)</string>
     <string name="network_bouncer_username_label">Felhasználónév</string>
-    <string name="network_username_bouncer_hint">Bouncer profiloknál, ez a <b>bejelentkezési neved a bounceren</b></string>
     <string name="network_realname_label">Valódi Név</string>
     <string name="network_use_tls_label">TLS alkalmazása</string>
     <string name="network_allow_plaintext">Nem biztonságos egyszerű szöveg engedélyezés</string>
@@ -616,7 +582,6 @@
     <string name="network_bouncer_kind_znc">ZNC  (felhasználó@kliensidid/hálózat)</string>
     <string name="network_bouncer_kind_generic">Általános  (felhasználó/hálózat)</string>
     <string name="network_bouncer_network_label">Hálózatnév (elhagyható)</string>
-    <string name="network_bouncer_network_help">Mely upstream hálózatot célozza ez a profil a bounceren (pl. \"afternet\", \"libera\"). A fenti bouncer felhasználónév mezővel együttesen és attól függően, milyen hitelesítési módot választasz az SASL, vagy PASS sorban.</string>
     <string name="network_bouncer_clientid_label">Kliens ID (elhagyható)</string>
     <string name="network_bouncer_clientid_help">Rövid név ehhez az eszközhöz, például \"phone\". A ZNC user@phone/network formában jelentkezteti be, amit a clientbufferhez hasonló modulok arra használnak, hogy ennek az eszköznek a helyét a többi kliensedtől külön tartsák; a soju eszközönként tárolja az előzményeket. Hagyd üresen, ha egy puffert akarsz megosztani a többi klienseddel.</string>
     <string name="network_znc_playback_label">Visszajátszás</string>
@@ -647,10 +612,7 @@
     <string name="network_undo_remove">Törlés visszavonása</string>
 
     <!-- Networks screen -->
-    <string name="networks_selected">Választott</string>
     <string name="networks_favourite">Kedvenc</string>
-    <string name="networks_add_favourite">Kedvencekhez adás</string>
-    <string name="networks_remove_favourite">Törlés a kedvencekből</string>
     <string name="networks_drag_reorder">Húzd az átrendezéshez</string>
     <string name="networks_insecure_title">Nem biztonságos kapcsolat blokkolva</string>
     <string name="networks_local_title">Helyi hálózati hozzáférés szükséges</string>
@@ -659,9 +621,7 @@
     <string name="networks_insecure_body">Az egyszerű szöveges IRC kapcsolatok nem titkosítottak, így az üzeneteid és jelszavaid könnyen kideríthetők.</string>
     <string name="networks_insecure_body2">Egyértelműen engedélyezned kell a nem biztonságos egyszerű szöveges kapcsolatot a hálózathoz, ha TLS nélkül szeretnél kapcsolódni ide: %1$s .</string>
     <string name="networks_allow_connect">Engedélyezés &amp; Kapcsolódás</string>
-    <string name="networks_reconnect">Újrakapcsolódás</string>
     <string name="networks_open_details">Hálózat részleteinek megnyitása</string>
-    <string name="networks_tag_auto_connect">Auto-kapcsolódás</string>
     <string name="networks_tag_no_tls">Nincs TLS</string>
     <string name="networks_order">Sorrend</string>
     <string name="networks_move_up">Mozgatás fel</string>
@@ -671,7 +631,6 @@
     <!-- Channel / List screen -->
     <string name="list_channels_title">Csatornák</string>
     <string name="list_search_hint">Csatornák / topik keresése</string>
-    <string name="list_title">Csatornalista</string>
 
     <!-- Chat screen — channel tools -->
     <string name="chat_fetch_modes">Jelenlegi módok lekérdezése</string>
@@ -695,7 +654,6 @@
     <string name="menu_file_transfers">Fájlátvitelek</string>
     <string name="menu_settings">Beállítások</string>
     <string name="menu_networks">Hálózatok</string>
-    <string name="menu_system_info">Rendszer info</string>
     <string name="menu_ircop_tools">IRCop eszközök</string>
     <string name="menu_about">Névjegy</string>
     <string name="menu_reconnect">Újrakapcsolódás</string>
@@ -782,7 +740,6 @@
     <string name="about_tested_by">Tesztelte: %1$s</string>
     <string name="about_bloom_said">Vörös rózsa nyílik lila és rózsaszín virágok között, miközben kék morpholepke libben el</string>
     <string name="about_credits_development">Fejlesztés</string>
-    <string name="about_credits_translations">Fordítások</string>
     <string name="about_credits_thanks">Külön köszönet</string>
     <string name="about_open_website">Weblap Megnyitás</string>
 
@@ -919,7 +876,6 @@
     <string name="setting_backup_error">Hiba</string>
     <string name="setting_backup_done">Kész</string>
     <string name="setting_battery_tip">Hogy kikapcsolt képernyővel is kapcsolatban maradj, engedd a Heydrunt korlátozás nélkül futni a háttérben.</string>
-    <string name="setting_battery_oneplus">OnePlus tipp: zárold az alkalmazást a Legutóbbiak-ban (lakat) és ellenőrizd, hogy a háttérfolyamatok / auto-indítás engedélyezett az akkumulátorbeállításokban.</string>
     <string name="setting_lang_system">Rendszer</string>
     <string name="theme_matrix">Mátrix</string>
     <string name="theme_terminal">Terminal</string>
@@ -965,7 +921,6 @@
     <string name="chat_mode_key_label">Csatorna kulcs (+k)</string>
     <string name="chat_mode_limit_label">Létszám korlát (+l)</string>
     <string name="chat_mode_kick_ban">Kirúgás / Kitiltás</string>
-    <string name="chat_current_modes">Jelenlegi módok: %1$s</string>
     <string name="chat_ircop_tools">IRCop eszközök</string>
     <string name="chat_target_label">Cél</string>
     <string name="chat_punishments">Büntetések</string>
@@ -975,7 +930,6 @@
     <string name="chat_server_queries">Szerver lekérdezések</string>
     <string name="chat_text_colour">Szövegszín</string>
     <string name="chat_bg_colour">Háttér</string>
-    <string name="chat_colour_code">Kód %1$s  %2$s</string>
     <string name="chat_no_entries">Nincs bejegyzés.</string>
     <string name="chat_set_by">beállította: %1$s</string>
     <string name="chat_refresh">Frissítés</string>
@@ -992,7 +946,6 @@
     <string name="chat_unban">Kitiltás törlés</string>
     <string name="chat_unquiet">Némítás törlés</string>
     <string name="chat_remove">Eltávolítás</string>
-    <string name="chat_irc_colour_title">IRC Szín</string>
     <!-- ChatScreen: nick action sheet -->
     <string name="nick_open_query">Privát üzenet írás</string>
     <string name="nick_open_query_desc">Privát beszélgetés kezdeményezése</string>
@@ -1097,7 +1050,6 @@
     <string name="bouncer_networks_import">Importálás</string>
     <string name="bouncer_networks_already_imported">Importálva</string>
     <string name="bouncer_networks_unnamed">(névtelen upstream)</string>
-    <string name="bouncer_networks_clone_dismiss">Elutasít</string>
     <string name="bouncer_networks_add">Hálózat hozzáadása</string>
     <string name="bouncer_networks_import_all">Összes importálása</string>
     <string name="bouncer_networks_tls">TLS</string>
@@ -1296,13 +1248,6 @@
     <!-- IrcCore status/server text -->
     <string name="core_looking_up_ban">%1$s keresése %2$s alapú kitiltáshoz…</string>
     <string name="core_ctcp_ratelimited">CTCP %1$s figyelmen kívül hagyva innen: %2$s (sebességkorlát)</string>
-    <string name="core_ctcp_version_sent">CTCP VERSION válasz elküldve neki: %1$s</string>
-    <string name="core_ctcp_ping_reply_sent">CTCP PING válasz elküldve neki: %1$s</string>
-    <string name="core_ctcp_time_sent">CTCP TIME válasz elküldve neki: %1$s</string>
-    <string name="core_ctcp_reply_sent">CTCP %1$s válasz elküldve neki: %2$s</string>
-    <string name="core_ctcp_clientinfo_reply_sent">CTCP CLIENTINFO válasz elküldve neki: %1$s</string>
-    <string name="core_ctcp_source_sent">CTCP SOURCE válasz elküldve neki: %1$s</string>
-    <string name="core_ctcp_unknown">Ismeretlen CTCP %1$s innen: %2$s</string>
     <string name="core_ctcp_generic_from">* %1$s innen: %2$s: %3$s</string>
     <string name="core_usage_knock">Használat: /knock &lt;channel&gt; [reason]</string>
     <string name="core_no_knock">A kiszolgáló nem támogatja a KNOCK parancsot</string>
@@ -1512,7 +1457,6 @@
     <string name="vm_auth_rejected">A hitelesítés elutasítva.</string>
     <string name="vm_auth_account_required">Ez a szerver fiókot igényel. Kapcsold be a SASL-t ehhez a hálózathoz, vagy állítsd be a szerver jelszót.</string>
     <string name="vm_auth_halt_suffix">Az automatikus újracsatlakozás leállt; a hitelesítő adatok javítása után koppints az újracsatlakozásra.</string>
-    <string name="vm_ref">(hiv.: %1$s)</string>
 
     <!-- IrcViewModel misc -->
     <string name="vm_cert_changed">A kiszolgáló tanúsítványának ujjlenyomata MEGVÁLTOZOTT! Várt: %1$s. Kapott: %2$s  - A kapcsolat elutasítva. Az automatikus újracsatlakozás leállt. Ha ez a kiszolgáló round-robin DNS-t használ (irc.example.tld), nyisd meg a Hálózati beállításokat, és koppints a \'Bízz meg ebben a kiszolgálóban is\' lehetőségre az új ujjlenyomat hozzáadásához a többi elvesztése nélkül. Ha a tanúsítványt cserélték vagy megújították, inkább a \'Visszaállítás és újrarögzítés\' lehetőséget válaszd - ez eldob minden korábban megbízhatónak jelölt ujjlenyomatot, és elölről kezdi a tanulást.</string>
@@ -1927,7 +1871,6 @@
     <string name="list_sort_name">Név</string>
 
     <!-- NetworksScreen: fallback label when the active network has no name yet -->
-    <string name="networks_active_fallback">Aktív</string>
 
     <!-- SettingsScreen: SAF folder grant lost after reinstall -->
     <string name="setting_log_permission_lost">Az engedély elveszett — koppints a \"Mappa kiválasztása\" lehetőségre az újbóli megadáshoz. A SAF engedélyek nem élik túl az eltávolítást és újratelepítést, ezért a mentésedben szereplő mappa nem érhető el ennek a telepítésnek. A naplózás és a visszagörgetés csendben kimarad, amíg újra ki nem választod.</string>

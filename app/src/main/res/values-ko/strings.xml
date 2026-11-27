@@ -54,7 +54,6 @@
     <string name="reset">초기화</string>
     <string name="manage">관리</string>
     <string name="not_now">나중에</string>
-    <string name="copy_text">복사</string>
 
     <!-- Buffer-list sidepanel toolbar -->
     <string name="buffer_toolbar_collapse_all">모든 네트워크 접기</string>
@@ -69,10 +68,7 @@
     <string name="settings_title">설정</string>
     <string name="settings_view_one_page">한 페이지</string>
     <string name="settings_view_categories">카테고리</string>
-    <string name="settings_intro_tour">인트로 투어</string>
-    <string name="settings_intro_tour_desc">주요 화면과 단축키에 대한 간단한 안내입니다.</string>
     <string name="section_appearance">외관</string>
-    <string name="section_ui">UI</string>
     <string name="section_landscape">가로 사이드바 설정</string>
     <string name="section_portrait">세로 닉 목록</string>
     <string name="section_highlights">강조 표시</string>
@@ -82,7 +78,6 @@
     <string name="section_privacy">개인정보</string>
     <string name="section_ircv3_history">IRCv3 기록</string>
     <string name="section_file_transfers">파일 전송</string>
-    <string name="setting_font_size">글꼴 크기</string>
     <string name="setting_colorise_nicks">닉 색상 표시</string>
     <string name="setting_own_nick_colour_title">내 닉 색상</string>
     <string name="setting_own_nick_colour_auto">자동</string>
@@ -245,7 +240,6 @@
     <string name="setting_reconnect_interval">재연결 간격 (초)</string>
     <string name="setting_reconnect_interval_desc">연결이 끊길 때 재시도 빈도.</string>
     <string name="setting_seconds">초</string>
-    <string name="setting_auto_connect_startup">시작 시 자동 연결</string>
     <string name="setting_rejoin_on_kick">추방 시 재참가</string>
     <string name="setting_rejoin_on_kick_desc">추방된 후 자동으로 채널에 다시 참가합니다. +i/+k/+b 모드와의 반복 루프를 피하기 위해, 같은 채널에서 60초 이내의 두 번째 추방은 재참가하지 않습니다.</string>
     <string name="setting_nick_regain">기본 닉 되찾기</string>
@@ -334,8 +328,6 @@
     <string name="setting_connect_on_boot">기기 재시작 후 다시 연결</string>
     <string name="setting_connect_on_boot_desc">기기가 재부팅된 뒤 앱을 열지 않고도 자동 연결로 표시된 네트워크에 다시 연결합니다. \"연결 유지\"가 필요합니다.</string>
     <string name="setting_enable_dcc">DCC 활성화</string>
-    <string name="setting_open_app_settings">앱 설정 열기</string>
-    <string name="setting_battery_optimization">배터리 최적화 목록</string>
     <string name="setting_ctcp_replies">CTCP 요청에 응답</string>
     <string name="setting_ctcp_replies_desc">VERSION, TIME, PING 등에 대한 응답을 끕니다.</string>
     <string name="setting_show_nick_icons">닉 아이콘 표시</string>
@@ -359,14 +351,12 @@
     <string name="theme_label">테마</string>
     <string name="theme_dark">어둡게</string>
     <string name="theme_light">밝게</string>
-    <string name="theme_system">시스템</string>
 
     <!-- Font picker -->
     <string name="font_open_sans">Open Sans</string>
     <string name="font_inter">Inter</string>
     <string name="font_atkinson">Atkinson Hyperlegible (읽기 쉬움)</string>
     <string name="font_monospace">고정폭</string>
-    <string name="font_custom">사용자 지정 글꼴 파일…</string>
 
     <!-- Chat font style -->
     <string name="chat_font_style">채팅 글꼴 스타일</string>
@@ -382,14 +372,8 @@
     <string name="vibration_high">높음</string>
 
     <!-- Chat Screen -->
-    <string name="chat_nicklist">닉 목록</string>
-    <string name="chat_no_channel">채널 없음</string>
-    <string name="chat_disconnected">연결 끊김</string>
-    <string name="chat_type_message">메시지 입력…</string>
     <string name="chat_channel_tools">채널 도구</string>
-    <string name="chat_topic">주제</string>
     <string name="chat_new_topic">새 주제</string>
-    <string name="chat_kick_ban">강퇴 / 차단</string>
     <string name="chat_nick">닉</string>
     <string name="chat_reason">이유</string>
     <string name="chat_duration_label">기간</string>
@@ -426,11 +410,9 @@
     <string name="networks_empty_body">시작하려면 네트워크를 추가하세요. 처음에는 Stormux가 좋습니다. Heydrun 지원 채널 #heydrun이 있습니다.</string>
     <string name="networks_auto_connect">자동 연결</string>
     <string name="network_edit_title">네트워크 편집</string>
-    <string name="network_add_title">네트워크 추가</string>
     <string name="network_name">이름</string>
     <string name="network_host">호스트</string>
     <string name="network_port">포트</string>
-    <string name="network_use_tls">TLS(SSL) 사용</string>
     <string name="network_allow_invalid_certs">잘못된 인증서 허용</string>
     <string name="network_pinned_cert_label">고정된 인증서 지문 (TOFU)</string>
     <string name="network_pinned_cert_dormant">휴면 — TOFU 고정은 \"잘못된 인증서 허용\"이 켜져 있을 때만 작동합니다. 아래 지문은 참조용으로 보관되며, 현재 연결은 시스템 CA 체인으로 검증됩니다.</string>
@@ -444,7 +426,6 @@
     <string name="network_cert_names_accepted">허용된 인증서 이름</string>
     <string name="network_clear_cert_names">이 이름 신뢰 중지</string>
     <string name="network_nick">닉네임</string>
-    <string name="network_alt_nick">대체 닉</string>
     <string name="network_username">사용자 이름</string>
     <string name="network_realname">실명</string>
 
@@ -511,24 +492,15 @@
     <string name="transfers_title">파일 전송</string>
     <string name="transfers_enable_dcc">DCC 활성화</string>
     <string name="transfers_dcc_send_mode">DCC 전송 모드</string>
-    <string name="transfers_send_file">파일 보내기</string>
     <string name="transfers_target_nick">대상 닉</string>
     <string name="transfers_pick_file">파일 선택</string>
-    <string name="transfers_dcc_chat">DCC 채팅</string>
     <string name="transfers_start_dcc_chat">DCC CHAT 시작</string>
-    <string name="transfers_incoming_chat_offers">수신 채팅 요청</string>
-    <string name="transfers_incoming_offers">수신 파일 제안</string>
-    <string name="transfers_no_chat_offers">채팅 요청 없음.</string>
     <string name="transfers_no_offers">제안 없음.</string>
     <string name="transfers_accept">수락</string>
     <string name="transfers_reject">거부</string>
     <string name="transfers_resume">이어받기</string>
     <string name="transfers_resuming_from">%1$s 지점부터 이어받는 중</string>
     <string name="transfers_partial_available">%1$s 일부만 내려받았습니다. 이어받을까요?</string>
-    <string name="transfers_accept_open">수락 및 열기</string>
-    <string name="transfers_active">활성 전송</string>
-    <string name="transfers_no_transfers">진행 중인 전송 없음.</string>
-    <string name="transfers_share_file">파일 공유</string>
     <string name="transfers_share_open">공유 / 파일 열기</string>
     <string name="transfers_tab_active">진행 중</string>
     <string name="transfers_tab_offers">제안</string>
@@ -547,8 +519,6 @@
     <string name="transfers_dcc_active_desc">액티브: 클래식 DCC SEND (수신자가 당신에게 연결).</string>
     <string name="transfers_dcc_passive_desc">패시브: 수신자에게 포트 열기 요청 후 연결.</string>
     <string name="transfers_chat_offers_section">수신 채팅 제안</string>
-    <string name="transfers_offers_section">수신 제안</string>
-    <string name="transfers_in_progress_section">진행 중인 전송</string>
     <string name="transfers_unknown_size">알 수 없는 크기</string>
     <string name="transfers_passive_port">패시브 (포트 대기 중)</string>
     <string name="transfers_error">오류: %1$s</string>
@@ -585,14 +555,11 @@
     <string name="setting_read_receipts_desc">개인 메시지에서 상대방의 메시지를 읽었음을 알리고, 상대방이 내 메시지를 읽었는지 표시합니다. 다른 Heydrun 또는 HexDroid 사용자와만 작동합니다.</string>
 
     <!-- draft/channel-rename -->
-    <string name="channel_renamed">채널이 %1$s에서 %2$s로 이름 변경됨</string>
 
     <!-- draft/message-reactions -->
     <string name="reaction_added">%1$s님이 %2$s로 반응했습니다</string>
-    <string name="reaction_removed">%1$s님이 %2$s 반응을 제거했습니다</string>
 
     <!-- CHATHISTORY TARGETS section title -->
-    <string name="chathistory_targets_title">기록 사용 가능</string>
 
     <!-- Network edit screen -->
     <string name="network_name_label">네트워크 이름</string>
@@ -602,7 +569,6 @@
     <string name="network_alt_nick_label">대체 닉</string>
     <string name="network_username_label">사용자 이름 (ident)</string>
     <string name="network_bouncer_username_label">사용자 이름</string>
-    <string name="network_username_bouncer_hint">바운서 프로파일의 경우, 이는 <b>바운서 로그인 이름</b>입니다</string>
     <string name="network_realname_label">실명</string>
     <string name="network_use_tls_label">TLS 사용</string>
     <string name="network_allow_plaintext">일반 텍스트 허용</string>
@@ -616,7 +582,6 @@
     <string name="network_bouncer_kind_znc">ZNC  (user@clientid/network)</string>
     <string name="network_bouncer_kind_generic">일반  (user/network)</string>
     <string name="network_bouncer_network_label">네트워크 이름 (선택사항)</string>
-    <string name="network_bouncer_network_help">이 프로필이 대상으로 하는 바운서의 업스트림 네트워크 (예: \"afternet\", \"libera\"). 위의 바운서 사용자 이름 필드와 결합되어, 선택한 인증 방식에 따라 SASL 또는 PASS 줄로 전송됩니다.</string>
     <string name="network_bouncer_clientid_label">클라이언트 ID (선택사항)</string>
     <string name="network_bouncer_clientid_help">이 기기의 짧은 이름(예: \"phone\"). ZNC에는 user@phone/network로 로그인하며, clientbuffer 같은 모듈이 이를 사용해 이 기기의 위치를 다른 클라이언트와 따로 기억합니다. soju는 기기별로 기록을 보관합니다. 비워 두면 다른 클라이언트와 버퍼 하나를 공유합니다.</string>
     <string name="network_znc_playback_label">재생</string>
@@ -647,10 +612,7 @@
     <string name="network_undo_remove">제거 취소</string>
 
     <!-- Networks screen -->
-    <string name="networks_selected">선택됨</string>
     <string name="networks_favourite">즐겨찾기</string>
-    <string name="networks_add_favourite">즐겨찾기에 추가</string>
-    <string name="networks_remove_favourite">즐겨찾기에서 제거</string>
     <string name="networks_drag_reorder">드래그하여 순서 변경</string>
     <string name="networks_insecure_title">안전하지 않은 연결이 차단됨</string>
     <string name="networks_local_title">로컬 네트워크 접근 권한 필요</string>
@@ -659,9 +621,7 @@
     <string name="networks_insecure_body">암호화되지 않은 IRC 연결은 보호되지 않으며 메시지와 비밀번호가 노출될 수 있습니다.</string>
     <string name="networks_insecure_body2">TLS 없이 %1$s에 연결하려면 이 네트워크에 대해 암호화되지 않은 연결을 명시적으로 허용해야 합니다.</string>
     <string name="networks_allow_connect">허용 및 연결</string>
-    <string name="networks_reconnect">재연결</string>
     <string name="networks_open_details">네트워크 세부 정보 열기</string>
-    <string name="networks_tag_auto_connect">자동 연결</string>
     <string name="networks_tag_no_tls">TLS 없음</string>
     <string name="networks_order">순서</string>
     <string name="networks_move_up">위로 이동</string>
@@ -671,7 +631,6 @@
     <!-- Channel / List screen -->
     <string name="list_channels_title">채널</string>
     <string name="list_search_hint">채널 / 주제 검색</string>
-    <string name="list_title">채널 목록</string>
 
     <!-- Chat screen — channel tools -->
     <string name="chat_fetch_modes">현재 모드 가져오기</string>
@@ -695,7 +654,6 @@
     <string name="menu_file_transfers">파일 전송</string>
     <string name="menu_settings">설정</string>
     <string name="menu_networks">네트워크</string>
-    <string name="menu_system_info">시스템 정보</string>
     <string name="menu_ircop_tools">IRCop 도구</string>
     <string name="menu_about">정보</string>
     <string name="menu_reconnect">재연결</string>
@@ -782,7 +740,6 @@
     <string name="about_tested_by">테스트: %1$s</string>
     <string name="about_bloom_said">보라색과 분홍색 꽃 사이에서 빨간 장미가 피고 파란 모르포나비가 날아갑니다</string>
     <string name="about_credits_development">개발</string>
-    <string name="about_credits_translations">번역</string>
     <string name="about_credits_thanks">특별히 감사한 분들</string>
     <string name="about_open_website">웹사이트 열기</string>
 
@@ -919,7 +876,6 @@
     <string name="setting_backup_error">오류</string>
     <string name="setting_backup_done">완료</string>
     <string name="setting_battery_tip">화면이 꺼져도 연결을 유지하려면 Heydrun이 백그라운드에서 제한 없이 실행되도록 허용하세요.</string>
-    <string name="setting_battery_oneplus">OnePlus 팁: 최근 항목에서 앱을 잠그고(자물쇠) 배터리 설정에서 백그라운드 활동/자동 시작이 허용되는지 확인하세요.</string>
     <string name="setting_lang_system">시스템</string>
     <string name="theme_matrix">Matrix</string>
     <string name="theme_terminal">터미널</string>
@@ -965,7 +921,6 @@
     <string name="chat_mode_key_label">채널 키 (+k)</string>
     <string name="chat_mode_limit_label">사용자 제한 (+l)</string>
     <string name="chat_mode_kick_ban">추방 / 밴</string>
-    <string name="chat_current_modes">현재 모드: %1$s</string>
     <string name="chat_ircop_tools">IRCop 도구</string>
     <string name="chat_target_label">대상</string>
     <string name="chat_punishments">처벌</string>
@@ -975,7 +930,6 @@
     <string name="chat_server_queries">서버 쿼리</string>
     <string name="chat_text_colour">텍스트 색상</string>
     <string name="chat_bg_colour">배경</string>
-    <string name="chat_colour_code">코드 %1$s  %2$s</string>
     <string name="chat_no_entries">항목 없음.</string>
     <string name="chat_set_by">%1$s이(가) 설정</string>
     <string name="chat_refresh">새로 고침</string>
@@ -992,7 +946,6 @@
     <string name="chat_unban">밴 해제</string>
     <string name="chat_unquiet">조용 해제</string>
     <string name="chat_remove">제거</string>
-    <string name="chat_irc_colour_title">IRC 색상</string>
     <!-- ChatScreen: nick action sheet -->
     <string name="nick_open_query">쿼리 열기</string>
     <string name="nick_open_query_desc">개인 메시지 대화 시작</string>
@@ -1097,7 +1050,6 @@
     <string name="bouncer_networks_import">가져오기</string>
     <string name="bouncer_networks_already_imported">이미 가져옴</string>
     <string name="bouncer_networks_unnamed">(이름 없는 업스트림)</string>
-    <string name="bouncer_networks_clone_dismiss">닫기</string>
     <string name="bouncer_networks_add">네트워크 추가</string>
     <string name="bouncer_networks_import_all">모두 가져오기</string>
     <string name="bouncer_networks_tls">TLS</string>
@@ -1296,13 +1248,6 @@
     <!-- IrcCore status/server text -->
     <string name="core_looking_up_ban">%2$s 기반 밴을 위해 %1$s을(를) 조회하는 중…</string>
     <string name="core_ctcp_ratelimited">%2$s의 CTCP %1$s을(를) 무시했습니다 (요청 속도 제한)</string>
-    <string name="core_ctcp_version_sent">%1$s에게 CTCP VERSION 응답을 보냈습니다</string>
-    <string name="core_ctcp_ping_reply_sent">%1$s에게 CTCP PING 응답을 보냈습니다</string>
-    <string name="core_ctcp_time_sent">%1$s에게 CTCP TIME 응답을 보냈습니다</string>
-    <string name="core_ctcp_reply_sent">%2$s에게 CTCP %1$s 응답을 보냈습니다</string>
-    <string name="core_ctcp_clientinfo_reply_sent">%1$s에게 CTCP CLIENTINFO 응답을 보냈습니다</string>
-    <string name="core_ctcp_source_sent">%1$s에게 CTCP SOURCE 응답을 보냈습니다</string>
-    <string name="core_ctcp_unknown">%2$s이(가) 보낸 알 수 없는 CTCP %1$s</string>
     <string name="core_ctcp_generic_from">* %2$s의 %1$s: %3$s</string>
     <string name="core_usage_knock">사용법: /knock &lt;channel&gt; [reason]</string>
     <string name="core_no_knock">서버가 KNOCK을 지원하지 않습니다</string>
@@ -1512,7 +1457,6 @@
     <string name="vm_auth_rejected">인증이 거부되었습니다.</string>
     <string name="vm_auth_account_required">이 서버는 계정이 필요합니다. 이 네트워크에서 SASL을 켜거나 서버 비밀번호를 설정하세요.</string>
     <string name="vm_auth_halt_suffix">자동 재연결이 중단되었습니다. 인증 정보를 수정한 뒤 「재연결」을 누르세요.</string>
-    <string name="vm_ref">(참조: %1$s)</string>
 
     <!-- IrcViewModel misc -->
     <string name="vm_cert_changed">서버 인증서 지문이 변경되었습니다! 예상: %1$s. 수신: %2$s  - 연결을 거부했습니다. 자동 재연결이 중단되었습니다. 이 서버가 라운드 로빈 DNS(irc.example.tld)를 쓴다면 네트워크 설정을 열고 \'이 서버도 신뢰하기\'를 눌러 기존 지문을 잃지 않고 새 지문을 추가하세요. 인증서가 교체되거나 갱신된 경우에는 대신 \'초기화 후 재고정\'을 누르세요. 이전에 신뢰한 지문을 모두 버리고 처음부터 다시 학습합니다.</string>
@@ -1927,7 +1871,6 @@
     <string name="list_sort_name">이름</string>
 
     <!-- NetworksScreen: fallback label when the active network has no name yet -->
-    <string name="networks_active_fallback">활성</string>
 
     <!-- SettingsScreen: SAF folder grant lost after reinstall -->
     <string name="setting_log_permission_lost">권한을 잃었습니다 — \"폴더 선택\"을 눌러 다시 지정하세요. SAF 권한은 앱을 지우고 다시 설치하면 유지되지 않으므로, 백업에 저장된 폴더에는 이 설치본이 접근할 수 없습니다. 다시 지정할 때까지 로그 기록과 이전 대화 불러오기는 조용히 건너뜁니다.</string>

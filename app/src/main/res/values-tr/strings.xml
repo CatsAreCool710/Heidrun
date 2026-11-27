@@ -54,7 +54,6 @@
     <string name="reset">Sıfırla</string>
     <string name="manage">Yönet</string>
     <string name="not_now">Şimdi değil</string>
-    <string name="copy_text">Kopyala</string>
 
     <!-- Buffer-list sidepanel toolbar -->
     <string name="buffer_toolbar_collapse_all">Tüm ağları daralt</string>
@@ -69,10 +68,7 @@
     <string name="settings_title">Ayarlar</string>
     <string name="settings_view_one_page">Tek sayfa</string>
     <string name="settings_view_categories">Kategoriler</string>
-    <string name="settings_intro_tour">Tanıtım turu</string>
-    <string name="settings_intro_tour_desc">Ana ekranlar ve kısayolların hızlı bir turu.</string>
     <string name="section_appearance">Görünüm</string>
-    <string name="section_ui">Arayüz</string>
     <string name="section_landscape">Yatay Kenar Çubukları</string>
     <string name="section_portrait">Dikey Kullanıcı Listesi</string>
     <string name="section_highlights">Vurgulamalar</string>
@@ -82,7 +78,6 @@
     <string name="section_privacy">Gizlilik</string>
     <string name="section_ircv3_history">IRCv3 Geçmişi</string>
     <string name="section_file_transfers">Dosya aktarımları</string>
-    <string name="setting_font_size">Yazı tipi boyutu</string>
     <string name="setting_colorise_nicks">Takma adları renklendir</string>
     <string name="setting_own_nick_colour_title">Kendi nick rengin</string>
     <string name="setting_own_nick_colour_auto">Otomatik</string>
@@ -245,7 +240,6 @@
     <string name="setting_reconnect_interval">Yeniden bağlanma aralığı (saniye)</string>
     <string name="setting_reconnect_interval_desc">Bağlantı kesildiğinde ne sıklıkla tekrar denenecek.</string>
     <string name="setting_seconds">Saniye</string>
-    <string name="setting_auto_connect_startup">Başlangıçta otomatik bağlan</string>
     <string name="setting_rejoin_on_kick">Atılınca yeniden katıl</string>
     <string name="setting_rejoin_on_kick_desc">Bir kanaldan atıldıktan sonra otomatik olarak yeniden katılır. +i/+k/+b modlarına karşı döngüleri önlemek için aynı kanaldan 60 saniye içinde alınan ikinci atılma yeniden katılma denemesi yapmaz.</string>
     <string name="setting_nick_regain">Birincil nick\'i geri al</string>
@@ -334,8 +328,6 @@
     <string name="setting_connect_on_boot">Cihaz yeniden başladıktan sonra bağlan</string>
     <string name="setting_connect_on_boot_desc">Cihaz yeniden başladıktan sonra, otomatik bağlan olarak işaretlenen ağlara uygulamayı açmadan yeniden bağlanır. \"Bağlantıyı canlı tut\" gerekir.</string>
     <string name="setting_enable_dcc">DCC\'yi etkinleştir</string>
-    <string name="setting_open_app_settings">Uygulama ayarlarını aç</string>
-    <string name="setting_battery_optimization">Pil optimizasyon listesi</string>
     <string name="setting_ctcp_replies">CTCP isteklerini yanıtla</string>
     <string name="setting_ctcp_replies_desc">VERSION, TIME, PING ve benzerlerine verilen yanıtları kapatır.</string>
     <string name="setting_show_nick_icons">Takma ad simgelerini göster</string>
@@ -359,14 +351,12 @@
     <string name="theme_label">Tema</string>
     <string name="theme_dark">Koyu</string>
     <string name="theme_light">Açık</string>
-    <string name="theme_system">Sistem</string>
 
     <!-- Font picker -->
     <string name="font_open_sans">Open Sans</string>
     <string name="font_inter">Inter</string>
     <string name="font_atkinson">Atkinson Hyperlegible (daha kolay okunur)</string>
     <string name="font_monospace">Sabit genişlikli</string>
-    <string name="font_custom">Özel yazı tipi dosyası…</string>
 
     <!-- Chat font style -->
     <string name="chat_font_style">Sohbet yazı tipi stili</string>
@@ -382,14 +372,8 @@
     <string name="vibration_high">Yüksek</string>
 
     <!-- Chat Screen -->
-    <string name="chat_nicklist">Kullanıcı listesi</string>
-    <string name="chat_no_channel">Bir kanalda değilsin</string>
-    <string name="chat_disconnected">Bağlantı kesildi</string>
-    <string name="chat_type_message">Bir mesaj yazın…</string>
     <string name="chat_channel_tools">Kanal araçları</string>
-    <string name="chat_topic">Konu</string>
     <string name="chat_new_topic">Yeni konu</string>
-    <string name="chat_kick_ban">Uzaklaştır / Yasakla</string>
     <string name="chat_nick">Nick</string>
     <string name="chat_reason">Neden</string>
     <string name="chat_duration_label">Süre</string>
@@ -426,11 +410,9 @@
     <string name="networks_empty_body">Başlamak için bir ağ ekleyin. Stormux iyi bir başlangıçtır: Heydrun\'ın destek kanalı #heydrun oradadır.</string>
     <string name="networks_auto_connect">Otomatik bağlan</string>
     <string name="network_edit_title">Ağı düzenle</string>
-    <string name="network_add_title">Ağ ekle</string>
     <string name="network_name">Ad</string>
     <string name="network_host">Sunucu</string>
     <string name="network_port">Port</string>
-    <string name="network_use_tls">TLS (SSL) kullan</string>
     <string name="network_allow_invalid_certs">Geçersiz sertifikalara izin ver</string>
     <string name="network_pinned_cert_label">Sabitlenmiş sertifika parmak izleri (TOFU)</string>
     <string name="network_pinned_cert_dormant">Uyku modunda — TOFU sabitlemesi yalnızca \"Geçersiz sertifikalara izin ver\" açıkken etkindir. Aşağıdaki parmak izleri referans olarak saklanır; mevcut bağlantı sistem CA zinciri ile doğrulanır.</string>
@@ -444,7 +426,6 @@
     <string name="network_cert_names_accepted">Kabul edilen sertifika adları</string>
     <string name="network_clear_cert_names">Bu adlara güvenmeyi bırak</string>
     <string name="network_nick">Takma ad</string>
-    <string name="network_alt_nick">Alternatif takma ad</string>
     <string name="network_username">Kullanıcı adı</string>
     <string name="network_realname">Gerçek ad</string>
 
@@ -511,24 +492,15 @@
     <string name="transfers_title">Aktarımlar</string>
     <string name="transfers_enable_dcc">DCC etkinleştir</string>
     <string name="transfers_dcc_send_mode">DCC gönderme modu</string>
-    <string name="transfers_send_file">Dosya gönder</string>
     <string name="transfers_target_nick">Hedef nick</string>
     <string name="transfers_pick_file">Dosya seç</string>
-    <string name="transfers_dcc_chat">DCC Sohbet</string>
     <string name="transfers_start_dcc_chat">DCC CHAT başlat</string>
-    <string name="transfers_incoming_chat_offers">Gelen sohbet teklifleri</string>
-    <string name="transfers_incoming_offers">Gelen dosya teklifleri</string>
-    <string name="transfers_no_chat_offers">Sohbet teklifi yok.</string>
     <string name="transfers_no_offers">Teklif yok.</string>
     <string name="transfers_accept">Kabul et</string>
     <string name="transfers_reject">Reddet</string>
     <string name="transfers_resume">Sürdür</string>
     <string name="transfers_resuming_from">%1$s konumundan sürdürülüyor</string>
     <string name="transfers_partial_available">%1$s kısmen indirildi. Sürdürülsün mü?</string>
-    <string name="transfers_accept_open">Kabul et ve Aç</string>
-    <string name="transfers_active">Aktif transferler</string>
-    <string name="transfers_no_transfers">Aktif transfer yok.</string>
-    <string name="transfers_share_file">Dosyayı paylaş</string>
     <string name="transfers_share_open">Paylaş / Dosyayı aç</string>
     <string name="transfers_tab_active">Etkin</string>
     <string name="transfers_tab_offers">Teklifler</string>
@@ -547,8 +519,6 @@
     <string name="transfers_dcc_active_desc">Aktif: klasik DCC SEND (alıcı size bağlanır).</string>
     <string name="transfers_dcc_passive_desc">Pasif: alıcıdan bir port açmasını iste, ardından sen bağlan.</string>
     <string name="transfers_chat_offers_section">Gelen sohbet teklifleri</string>
-    <string name="transfers_offers_section">Gelen teklifler</string>
-    <string name="transfers_in_progress_section">Transferler</string>
     <string name="transfers_unknown_size">bilinmeyen boyut</string>
     <string name="transfers_passive_port">pasif (port bekleniyor)</string>
     <string name="transfers_error">Hata: %1$s</string>
@@ -585,14 +555,11 @@
     <string name="setting_read_receipts_desc">Özel mesajlarda, karşı tarafa mesajlarını okuduğunuzu bildirir ve sizinkileri ne zaman okuduklarını gösterir. Yalnızca diğer Heydrun veya HexDroid kullanıcılarıyla çalışır.</string>
 
     <!-- draft/channel-rename -->
-    <string name="channel_renamed">Kanal %1$s\'dan %2$s\'ye yeniden adlandırıldı</string>
 
     <!-- draft/message-reactions -->
     <string name="reaction_added">%1$s, %2$s ile tepki gösterdi</string>
-    <string name="reaction_removed">%1$s, %2$s tepkisini kaldırdı</string>
 
     <!-- CHATHISTORY TARGETS section title -->
-    <string name="chathistory_targets_title">Şunlar için geçmiş mevcut</string>
 
     <!-- Network edit screen -->
     <string name="network_name_label">Ağ adı</string>
@@ -602,7 +569,6 @@
     <string name="network_alt_nick_label">Alternatif nick</string>
     <string name="network_username_label">Kullanıcı adı (ident)</string>
     <string name="network_bouncer_username_label">Kullanıcı adı</string>
-    <string name="network_username_bouncer_hint">Bouncer profilleri için bu, <b>bouncer\'daki giriş adınızdır</b></string>
     <string name="network_realname_label">Gerçek ad</string>
     <string name="network_use_tls_label">TLS kullan</string>
     <string name="network_allow_plaintext">Düz metne izin ver</string>
@@ -616,7 +582,6 @@
     <string name="network_bouncer_kind_znc">ZNC  (user@clientid/network)</string>
     <string name="network_bouncer_kind_generic">Genel  (user/network)</string>
     <string name="network_bouncer_network_label">Ağ adı (isteğe bağlı)</string>
-    <string name="network_bouncer_network_help">Bu profilin bouncer üzerinde hedeflediği üst ağ (ör. \"afternet\", \"libera\"). Yukarıdaki bouncer kullanıcı adı alanıyla birleştirilir ve seçtiğiniz kimlik doğrulama yöntemine göre SASL\'da veya PASS satırında gönderilir.</string>
     <string name="network_bouncer_clientid_label">İstemci kimliği (isteğe bağlı)</string>
     <string name="network_bouncer_clientid_help">Bu cihaz için kısa bir ad, örneğin \"phone\". ZNC onunla user@phone/network olarak giriş yapar; clientbuffer gibi modüller bunu bu cihazın yerini diğer istemcilerinizden ayrı tutmak için kullanır. soju geçmişi cihaz başına tutar. Diğer istemcilerinizle tek arabellek paylaşmak için boş bırakın.</string>
     <string name="network_znc_playback_label">Oynatma</string>
@@ -647,10 +612,7 @@
     <string name="network_undo_remove">Kaldırmayı geri al</string>
 
     <!-- Networks screen -->
-    <string name="networks_selected">Seçildi</string>
     <string name="networks_favourite">Favori</string>
-    <string name="networks_add_favourite">Favorilere ekle</string>
-    <string name="networks_remove_favourite">Favorilerden kaldır</string>
     <string name="networks_drag_reorder">Yeniden sıralamak için sürükle</string>
     <string name="networks_insecure_title">Güvensiz bağlantı engellendi</string>
     <string name="networks_local_title">Yerel ağ erişimi gerekli</string>
@@ -659,9 +621,7 @@
     <string name="networks_insecure_body">Şifrelenmemiş IRC bağlantıları korumasızdır ve mesajlarınızı ile şifrenizi ifşa edebilir.</string>
     <string name="networks_insecure_body2">%1$s adresine TLS olmadan bağlanmak için bu ağ için şifrelenmemiş bağlantılara açıkça izin vermelisiniz.</string>
     <string name="networks_allow_connect">İzin ver ve bağlan</string>
-    <string name="networks_reconnect">Yeniden bağlan</string>
     <string name="networks_open_details">Ağ ayrıntılarını aç</string>
-    <string name="networks_tag_auto_connect">Otomatik bağlan</string>
     <string name="networks_tag_no_tls">TLS yok</string>
     <string name="networks_order">Sıra</string>
     <string name="networks_move_up">Yukarı taşı</string>
@@ -671,7 +631,6 @@
     <!-- Channel / List screen -->
     <string name="list_channels_title">Kanallar</string>
     <string name="list_search_hint">Kanal / konu ara</string>
-    <string name="list_title">Kanal listesi</string>
 
     <!-- Chat screen — channel tools -->
     <string name="chat_fetch_modes">Mevcut modları al</string>
@@ -695,7 +654,6 @@
     <string name="menu_file_transfers">Dosya aktarımları</string>
     <string name="menu_settings">Ayarlar</string>
     <string name="menu_networks">Ağlar</string>
-    <string name="menu_system_info">Sistem bilgisi</string>
     <string name="menu_ircop_tools">IRCop araçları</string>
     <string name="menu_about">Hakkında</string>
     <string name="menu_reconnect">Yeniden bağlan</string>
@@ -782,7 +740,6 @@
     <string name="about_tested_by">Test eden: %1$s</string>
     <string name="about_bloom_said">Mor ve pembe çiçekler arasında kırmızı bir gül açarken mavi bir morfo kelebeği uçup geçiyor</string>
     <string name="about_credits_development">Geliştirme</string>
-    <string name="about_credits_translations">Çeviriler</string>
     <string name="about_credits_thanks">Özel teşekkürler</string>
     <string name="about_open_website">Web sitesini aç</string>
 
@@ -919,7 +876,6 @@
     <string name="setting_backup_error">Hata</string>
     <string name="setting_backup_done">Tamam</string>
     <string name="setting_battery_tip">Ekran kapalıyken bağlı kalmak için Heydrun\'ın arka planda kısıtlamasız çalışmasına izin verin.</string>
-    <string name="setting_battery_oneplus">OnePlus ipucu: uygulamayı Recents\'te de kilitleyin (asma kilit) ve pil ayarlarında arka plan etkinliği / otomatik başlatmaya izin verildiğinden emin olun.</string>
     <string name="setting_lang_system">Sistem</string>
     <string name="theme_matrix">Matrix</string>
     <string name="theme_terminal">Terminal</string>
@@ -965,7 +921,6 @@
     <string name="chat_mode_key_label">Kanal anahtarı (+k)</string>
     <string name="chat_mode_limit_label">Kullanıcı sınırı (+l)</string>
     <string name="chat_mode_kick_ban">Kick / Ban</string>
-    <string name="chat_current_modes">Mevcut modlar: %1$s</string>
     <string name="chat_ircop_tools">IRCop araçları</string>
     <string name="chat_target_label">Hedef</string>
     <string name="chat_punishments">Cezalar</string>
@@ -975,7 +930,6 @@
     <string name="chat_server_queries">Sunucu sorguları</string>
     <string name="chat_text_colour">Metin rengi</string>
     <string name="chat_bg_colour">Arka plan</string>
-    <string name="chat_colour_code">Kod %1$s  %2$s</string>
     <string name="chat_no_entries">Giriş yok.</string>
     <string name="chat_set_by">%1$s tarafından ayarlandı</string>
     <string name="chat_refresh">Yenile</string>
@@ -992,7 +946,6 @@
     <string name="chat_unban">Banı kaldır</string>
     <string name="chat_unquiet">Sessizliği kaldır</string>
     <string name="chat_remove">Kaldır</string>
-    <string name="chat_irc_colour_title">IRC rengi</string>
     <!-- ChatScreen: nick action sheet -->
     <string name="nick_open_query">Sorgu aç</string>
     <string name="nick_open_query_desc">Özel mesaj konuşması başlat</string>
@@ -1097,7 +1050,6 @@
     <string name="bouncer_networks_import">İçe aktar</string>
     <string name="bouncer_networks_already_imported">Zaten içe aktarıldı</string>
     <string name="bouncer_networks_unnamed">(adsız yukarı akış)</string>
-    <string name="bouncer_networks_clone_dismiss">Kapat</string>
     <string name="bouncer_networks_add">Ağ ekle</string>
     <string name="bouncer_networks_import_all">Tümünü içe aktar</string>
     <string name="bouncer_networks_tls">TLS</string>
@@ -1296,13 +1248,6 @@
     <!-- IrcCore status/server text -->
     <string name="core_looking_up_ban">%2$s tabanlı yasak için %1$s aranıyor…</string>
     <string name="core_ctcp_ratelimited">%2$s kaynaklı CTCP %1$s yok sayıldı (hız sınırı)</string>
-    <string name="core_ctcp_version_sent">CTCP VERSION yanıtı gönderildi: %1$s</string>
-    <string name="core_ctcp_ping_reply_sent">CTCP PING yanıtı gönderildi: %1$s</string>
-    <string name="core_ctcp_time_sent">CTCP TIME yanıtı gönderildi: %1$s</string>
-    <string name="core_ctcp_reply_sent">CTCP %1$s yanıtı gönderildi: %2$s</string>
-    <string name="core_ctcp_clientinfo_reply_sent">CTCP CLIENTINFO yanıtı gönderildi: %1$s</string>
-    <string name="core_ctcp_source_sent">CTCP SOURCE yanıtı gönderildi: %1$s</string>
-    <string name="core_ctcp_unknown">%2$s kaynaklı bilinmeyen CTCP %1$s</string>
     <string name="core_ctcp_generic_from">* %2$s kaynaklı %1$s: %3$s</string>
     <string name="core_usage_knock">Kullanım: /knock &lt;channel&gt; [reason]</string>
     <string name="core_no_knock">Sunucu KNOCK desteklemiyor</string>
@@ -1512,7 +1457,6 @@
     <string name="vm_auth_rejected">Kimlik doğrulama reddedildi.</string>
     <string name="vm_auth_account_required">Bu sunucu bir hesap gerektiriyor. Bu ağ için SASL\'ı açın veya sunucu şifresini ayarlayın.</string>
     <string name="vm_auth_halt_suffix">Otomatik yeniden bağlanma durduruldu; kimlik bilgilerini düzelttikten sonra «Yeniden bağlan» düğmesine dokunun.</string>
-    <string name="vm_ref">(referans: %1$s)</string>
 
     <!-- IrcViewModel misc -->
     <string name="vm_cert_changed">Sunucu sertifikasının parmak izi DEĞİŞTİ! Beklenen: %1$s. Alınan: %2$s  - Bağlantı reddedildi. Otomatik yeniden bağlanma durduruldu. Bu sunucu round-robin DNS kullanıyorsa (irc.example.tld), Ağ Ayarları bölümünü açıp \'Bu sunucuya da güven (round-robin DNS)\' düğmesine dokunarak diğerlerini kaybetmeden yeni parmak izini ekleyin. Sertifika değiştirildiyse veya yenilendiyse bunun yerine \'Sıfırla ve yeniden sabitle (tümünü temizler)\' düğmesine dokunun - bu, daha önce güvenilen tüm parmak izlerini atar ve baştan öğrenir.</string>
@@ -1927,7 +1871,6 @@
     <string name="list_sort_name">Ad</string>
 
     <!-- NetworksScreen: fallback label when the active network has no name yet -->
-    <string name="networks_active_fallback">Etkin</string>
 
     <!-- SettingsScreen: SAF folder grant lost after reinstall -->
     <string name="setting_log_permission_lost">İzin kayboldu — yeniden seçmek için \"Klasör seç\" düğmesine dokunun. SAF izinleri kaldırma veya yeniden kurma işleminden sonra korunmaz, bu yüzden yedeğinizdeki kayıtlı klasöre bu kurulum erişemez. Yeniden seçene kadar günlükleme ve geri kaydırma sessizce atlanır.</string>

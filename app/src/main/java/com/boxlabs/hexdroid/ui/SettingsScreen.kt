@@ -90,6 +90,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -241,9 +242,9 @@ private fun NickColourPickerDialog(
     val initHsv = FloatArray(3)
     android.graphics.Color.colorToHSV(initial.toArgb(), initHsv)
 
-    var hue   by remember { mutableStateOf(initHsv[0]) }
-    var sat   by remember { mutableStateOf(initHsv[1]) }
-    var value by remember { mutableStateOf(initHsv[2]) }
+    var hue   by remember { mutableFloatStateOf(initHsv[0]) }
+    var sat   by remember { mutableFloatStateOf(initHsv[1]) }
+    var value by remember { mutableFloatStateOf(initHsv[2]) }
 
     val picked = Color.hsv(hue, sat, value)
 
@@ -1731,7 +1732,7 @@ fun SettingsScreen(
                     }
 
                     // When enabling, guide user to disable battery optimizations (user-driven, Play-safe)
-                    if (newValue && Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                    if (newValue) {
                         val pm = ctx.getSystemService(PowerManager::class.java)
                         if (!pm.isIgnoringBatteryOptimizations(ctx.packageName)) {
                             showBatteryHelpDialog = true

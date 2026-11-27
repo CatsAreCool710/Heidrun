@@ -54,6 +54,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -154,7 +155,7 @@ internal fun ScriptEditorScreen(
     // Undo history: snapshots, with quick typing grouped into one step.
     val undo = remember(name) { ArrayList<TextFieldValue>() }
     val redo = remember(name) { ArrayList<TextFieldValue>() }
-    var lastEditAt by remember { mutableStateOf(0L) }
+    var lastEditAt by remember { mutableLongStateOf(0L) }
 
     // The status line, read out each time it's set, even to the same words.
     var status by remember { mutableStateOf("") }

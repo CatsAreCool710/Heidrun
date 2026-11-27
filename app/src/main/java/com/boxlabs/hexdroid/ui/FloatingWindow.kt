@@ -20,7 +20,6 @@ package com.boxlabs.hexdroid.ui
 
 import android.content.Context
 import android.graphics.PixelFormat
-import android.os.Build
 import android.provider.Settings
 import android.view.Gravity
 import android.view.WindowManager
@@ -61,7 +60,7 @@ object FloatingWindow {
 
     /** Whether the user has granted "display over other apps". */
     fun hasPermission(ctx: Context): Boolean =
-        Build.VERSION.SDK_INT < 23 || Settings.canDrawOverlays(ctx)
+        Settings.canDrawOverlays(ctx)
 
     /** Take the user to the system page where the permission is granted. */
     fun requestPermission(ctx: Context) {
@@ -91,8 +90,7 @@ object FloatingWindow {
         val lp = WindowManager.LayoutParams(
             (300 * density).roundToInt(),
             (380 * density).roundToInt(),
-            if (Build.VERSION.SDK_INT >= 26) WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY
-            else @Suppress("DEPRECATION") WindowManager.LayoutParams.TYPE_PHONE,
+            WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
             // NOT_TOUCH_MODAL is what lets everything outside the window still be tapped;
             // without it the window is modal over the whole screen even though it only
             // covers a corner of it. NOT_FOCUSABLE keeps the keyboard away until the

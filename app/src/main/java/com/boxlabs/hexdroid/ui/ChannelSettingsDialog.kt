@@ -40,6 +40,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -70,7 +71,7 @@ fun ChannelSettingsDialog(
     onDismiss: () -> Unit,
 ) {
     var muted by remember { mutableStateOf(prefs.muted) }
-    var mutedUntil by remember { mutableStateOf(prefs.mutedUntilMs.takeIf { it > System.currentTimeMillis() } ?: 0L) }
+    var mutedUntil by remember { mutableLongStateOf(prefs.mutedUntilMs.takeIf { it > System.currentTimeMillis() } ?: 0L) }
     var words by remember { mutableStateOf(prefs.highlightWords.joinToString(", ")) }
     var custom by remember { mutableStateOf(prefs.events != null) }
     var events by remember { mutableStateOf(prefs.events ?: globalEvents) }

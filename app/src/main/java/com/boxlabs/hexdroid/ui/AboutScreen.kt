@@ -56,6 +56,8 @@ import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -133,7 +135,7 @@ fun AboutScreen(
     val sourceUrl = "https://github.com/CatsAreCool710/Heydrun"
     val scroll = rememberScrollState()
     // The Cait Cait's easter egg: each tap of her name starts the bloom again.
-    var bloom by remember { mutableStateOf(0) }
+    var bloom by remember { mutableIntStateOf(0) }
     var showLicenses by rememberSaveable { mutableStateOf(false) }
     if (showLicenses) {
         LicensesScreen(onBack = { showLicenses = false })
@@ -217,8 +219,8 @@ private fun AboutHeader(accent: Color) {
 @Composable
 private fun MadeBy(ctx: Context, accent: Color, onBloom: () -> Unit = {}) {
     // Five quick taps on The Cait Cait's name, each within a second and a half of the last.
-    var taps by remember { mutableStateOf(0) }
-    var lastTapMs by remember { mutableStateOf(0L) }
+    var taps by remember { mutableIntStateOf(0) }
+    var lastTapMs by remember { mutableLongStateOf(0L) }
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(6.dp),

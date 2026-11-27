@@ -29,6 +29,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -126,7 +127,7 @@ fun AppRoot(
 
 	val tourRegistry = remember { TourRegistry() }
 	var tourActive by rememberSaveable { mutableStateOf(false) }
-	var tourStepIndex by rememberSaveable { mutableStateOf(0) }
+	var tourStepIndex by rememberSaveable { mutableIntStateOf(0) }
 	var tourReturnScreen by rememberSaveable { mutableStateOf<AppScreen?>(null) }
 	var tourSuppressedThisSession by rememberSaveable { mutableStateOf(false) }
 

@@ -177,6 +177,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -630,7 +631,7 @@ fun ChatScreen(
     }
     var input by inputState
     // When Ctrl+A was last pressed, so a second press can select all.
-    var lastCtrlAMs by remember { mutableStateOf(0L) }
+    var lastCtrlAMs by remember { mutableLongStateOf(0L) }
     // Remove animations: scrolls jump, and highlights hold still instead of flashing.
     val reduceMotion = LocalReduceMotion.current
     /** The buffer and composer on screen now, for async results that outlive the ones they started from. */
@@ -661,7 +662,7 @@ fun ChatScreen(
     }
 
     val inputHistory = remember(selected) { mutableListOf<String>() }
-    var historyIndex by remember(selected) { mutableStateOf(-1) }
+    var historyIndex by remember(selected) { mutableIntStateOf(-1) }
     var inputSnapshot by remember(selected) { mutableStateOf("") }
 
     var showColorPicker by rememberSaveable { mutableStateOf(false) }
@@ -1770,7 +1771,7 @@ fun ChatScreen(
     var userScrolledUp by remember(selected) { mutableStateOf(false) }
     // Hoisted out of BoxWithConstraints so the "jump to unread" buttiobn can reference it.
     // -1 means no unread messages to scroll to.
-    var unreadScrollTarget by remember(selected) { mutableStateOf(-1) }
+    var unreadScrollTarget by remember(selected) { mutableIntStateOf(-1) }
 
     // isAtBottom is still needed to drive the scroll-to-bottom button visibility.
     val isAtBottom by remember(selected) {
@@ -1999,7 +2000,7 @@ fun ChatScreen(
 
     // The review cursor: read recent messages without leaving the message field, as the keys
     // and actions below do. It's a place in [messages], oldest first; -1 before the first use.
-    var reviewPos by remember(selected) { mutableStateOf(-1) }
+    var reviewPos by remember(selected) { mutableIntStateOf(-1) }
     val noMessagesText = stringResource(R.string.review_none)
     val noOlderText = stringResource(R.string.review_no_older)
     val newestText = stringResource(R.string.review_newest)
@@ -4865,7 +4866,7 @@ fun ChatScreen(
         // Live preview, style chips, FG/BG tab, colour grid and hex label. A swatch sets the text
         // colour in FG mode and the highlight in BG mode; tapping the active swatch clears it.
 
-        var colorMode by remember { mutableStateOf(0) } // 0 = FG, 1 = BG
+        var colorMode by remember { mutableIntStateOf(0) } // 0 = FG, 1 = BG
 
         // Insets are handled by the content, not the sheet: see the note on the channel
         // tools sheet above.

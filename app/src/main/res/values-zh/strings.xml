@@ -1199,6 +1199,8 @@
     <string name="img_failed_load">预览加载失败</string>
     <string name="img_loading">正在加载预览</string>
     <string name="a11y_loading">正在加载</string>
+    <string name="a11y_decrease">降低%1$s</string>
+    <string name="a11y_increase">提高%1$s</string>
     <string name="upload_done">已上传，链接已添加到消息</string>
     <string name="upload_failed">上传失败</string>
     <string name="img_animated">动态图片</string>

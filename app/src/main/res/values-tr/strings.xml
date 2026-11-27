@@ -1199,6 +1199,8 @@
     <string name="img_failed_load">Önizleme yüklenemedi</string>
     <string name="img_loading">Önizleme yükleniyor</string>
     <string name="a11y_loading">Yükleniyor</string>
+    <string name="a11y_decrease">%1$s azalt</string>
+    <string name="a11y_increase">%1$s artır</string>
     <string name="upload_done">Yüklendi, bağlantı mesaja eklendi</string>
     <string name="upload_failed">Yükleme başarısız</string>
     <string name="img_animated">Hareketli resim</string>

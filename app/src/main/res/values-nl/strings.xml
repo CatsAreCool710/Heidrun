@@ -1199,6 +1199,8 @@
     <string name="img_failed_load">Kon het voorbeeld niet laden</string>
     <string name="img_loading">Voorbeeld laden</string>
     <string name="a11y_loading">Laden</string>
+    <string name="a11y_decrease">%1$s verlagen</string>
+    <string name="a11y_increase">%1$s verhogen</string>
     <string name="upload_done">Geüpload, link aan het bericht toegevoegd</string>
     <string name="upload_failed">Uploaden mislukt</string>
     <string name="img_animated">Geanimeerde afbeelding</string>

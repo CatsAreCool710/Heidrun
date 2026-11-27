@@ -99,6 +99,7 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.style.TextAlign
 import com.boxlabs.hexdroid.AppSound
 import com.boxlabs.hexdroid.AppSoundStream
 import com.boxlabs.hexdroid.HapticType
@@ -484,18 +485,54 @@ internal fun parseHexColour(t: String): Color? {
     return h.toIntOrNull(16)?.let { Color(0xFF000000.toInt() or it) }
 }
 
+/**
+ * A slider named [name] whose value is read as [spoken]. On TV it's minus and plus buttons that move
+ * by [step] instead: a Slider takes D-pad left and right for its value, so remote focus can't leave
+ * it (as with the font size, above).
+ */
+@Composable
+private fun RemoteSafeSlider(
+    value: Float,
+    onValueChange: (Float) -> Unit,
+    range: ClosedFloatingPointRange<Float>,
+    step: Float,
+    name: String,
+    spoken: String,
+    steps: Int = 0,
+) {
+    if (!isTvDevice()) {
+        Slider(
+            value = value,
+            onValueChange = onValueChange,
+            valueRange = range,
+            steps = steps,
+            modifier = Modifier.fillMaxWidth().semantics { contentDescription = name; stateDescription = spoken },
+        )
+        return
+    }
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        OutlinedButton(
+            onClick = { onValueChange((value - step).coerceIn(range.start, range.endInclusive)) },
+            enabled = value > range.start,
+            modifier = Modifier.widthIn(min = 40.dp).focusHighlight(RoundedCornerShape(50)),
+        ) { SymbolIcon("−", stringResource(R.string.a11y_decrease, name)) }
+        Text(spoken, modifier = Modifier.weight(1f), textAlign = TextAlign.Center)
+        OutlinedButton(
+            onClick = { onValueChange((value + step).coerceIn(range.start, range.endInclusive)) },
+            enabled = value < range.endInclusive,
+            modifier = Modifier.widthIn(min = 40.dp).focusHighlight(RoundedCornerShape(50)),
+        ) { SymbolIcon("+", stringResource(R.string.a11y_increase, name)) }
+    }
+}
+
 /** A labelled slider for the colour picker, whose value is read as [spoken]. */
 @Composable
 private fun ColourSlider(label: String, v: Float, range: ClosedFloatingPointRange<Float>, spoken: String, onChange: (Float) -> Unit) {
     Column {
         Text(label, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.clearAndSetSemantics {})
-        Slider(
-            value = v,
-            onValueChange = onChange,
-            valueRange = range,
-            modifier = Modifier.fillMaxWidth().semantics { contentDescription = label; stateDescription = spoken },
-        )
+        RemoteSafeSlider(v, onChange, range, (range.endInclusive - range.start) / 20f, label, spoken)
     }
 }
 
@@ -2034,16 +2071,8 @@ fun SettingsScreen(
                     val volumeValue = "${(s.appSoundVolume * 100).toInt()}%"
                     Column(Modifier.fillMaxWidth()) {
                         Text(volumeLabel, style = MaterialTheme.typography.titleSmall, modifier = Modifier.clearAndSetSemantics {})
-                        Slider(
-                            value = s.appSoundVolume,
-                            onValueChange = { v -> onUpdate { copy(appSoundVolume = v) } },
-                            valueRange = 0f..1f,
-                            steps = 9,
-                            modifier = Modifier.fillMaxWidth().semantics {
-                                contentDescription = volumeLabel
-                                stateDescription = volumeValue
-                            },
-                        )
+                        RemoteSafeSlider(s.appSoundVolume, { v -> onUpdate { copy(appSoundVolume = v) } }, 0f..1f, 0.1f,
+                            volumeLabel, volumeValue, steps = 9)
                     }
                 }
                 item(key = "app_sound_stream") {

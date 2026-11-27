@@ -442,7 +442,7 @@
     <string name="tour_connect_title">Połącz</string>
     <string name="tour_connect_body">Wybierz Połącz obok sieci, by się połączyć. Możesz być połączony z kilkoma sieciami naraz.</string>
     <string name="tour_switcher_title">Lista rozmów</string>
-    <string name="tour_switcher_body">Otwórz listę rozmów przyciskiem Lista buforów w lewym górnym rogu. Są na niej wszystkie otwarte serwery, kanały i rozmowy prywatne, z liczbą nieprzeczytanych. Na klawiaturze Ctrl+G przechodzi do rozmowy po nazwie.</string>
+    <string name="tour_switcher_body">Otwórz listę rozmów przyciskiem Lista rozmów w lewym górnym rogu. Są na niej wszystkie otwarte serwery, kanały i rozmowy prywatne, z liczbą nieprzeczytanych. Na klawiaturze Ctrl+G przechodzi do rozmowy po nazwie.</string>
     <string name="tour_send_title">Napisz wiadomość</string>
     <string name="tour_send_body">Wpisz coś w polu wiadomości na dole. Nic nie zostanie wysłane, dopóki nie wybierzesz Wyślij, więc próbuj śmiało. Działają tam też polecenia z ukośnikiem, np. /join #channel i /msg nick text.</string>
     <string name="tour_more_title">Więcej akcji</string>

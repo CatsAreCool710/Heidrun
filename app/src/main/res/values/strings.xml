@@ -446,7 +446,7 @@
     <string name="tour_connect_title">Connect</string>
     <string name="tour_connect_body">Choose Connect beside a network to connect to it. You can be connected to several networks at once.</string>
     <string name="tour_switcher_title">Conversation list</string>
-    <string name="tour_switcher_body">Open the list of your conversations with Buffer list, the button at the top left. It has every server, channel and private conversation you have open, with unread counts. With a keyboard, Ctrl+G goes to one by name.</string>
+    <string name="tour_switcher_body">Open the list of your conversations with Conversation list, the button at the top left. It has every server, channel and private conversation you have open, with unread counts. With a keyboard, Ctrl+G goes to one by name.</string>
     <string name="tour_send_title">Type a message</string>
     <string name="tour_send_body">Type something in the message field at the bottom. Nothing is sent until you choose Send, so try anything. Slash commands work there too, such as /join #channel and /msg nick text.</string>
     <string name="tour_more_title">More actions</string>

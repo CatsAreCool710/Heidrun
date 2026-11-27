@@ -442,7 +442,7 @@
     <string name="tour_connect_title">اتصال</string>
     <string name="tour_connect_body">اختر «اتصال» بجانب شبكة للاتصال بها. يمكنك الاتصال بعدة شبكات في الوقت نفسه.</string>
     <string name="tour_switcher_title">قائمة المحادثات</string>
-    <string name="tour_switcher_body">افتح قائمة محادثاتك بزر «قائمة المخازن» أعلى اليسار. تضم كل خادم وقناة ومحادثة خاصة مفتوحة، مع أعداد غير المقروء. باستخدام لوحة المفاتيح، ينتقل Ctrl+G إلى إحداها بالاسم.</string>
+    <string name="tour_switcher_body">افتح قائمة محادثاتك بزر «قائمة المحادثات» أعلى اليسار. تضم كل خادم وقناة ومحادثة خاصة مفتوحة، مع أعداد غير المقروء. باستخدام لوحة المفاتيح، ينتقل Ctrl+G إلى إحداها بالاسم.</string>
     <string name="tour_send_title">اكتب رسالة</string>
     <string name="tour_send_body">اكتب شيئًا في حقل الرسالة بالأسفل. لا يُرسل شيء حتى تختار «إرسال»، فجرّب ما تشاء. تعمل الأوامر بالشرطة المائلة هناك أيضًا، مثل /join #channel و/msg nick text.</string>
     <string name="tour_more_title">إجراءات إضافية</string>

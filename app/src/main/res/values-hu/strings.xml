@@ -442,7 +442,7 @@
     <string name="tour_connect_title">Kapcsolódás</string>
     <string name="tour_connect_body">Válaszd a Csatlakozás gombot egy hálózat mellett. Egyszerre több hálózathoz is kapcsolódhatsz.</string>
     <string name="tour_switcher_title">Beszélgetéslista</string>
-    <string name="tour_switcher_body">Nyisd meg a beszélgetéseid listáját a bal felső Pufferlista gombbal. Benne van minden megnyitott szerver, csatorna és privát beszélgetés, az olvasatlanok számával. Billentyűzettel a Ctrl+G név szerint ugrik egyhez.</string>
+    <string name="tour_switcher_body">Nyisd meg a beszélgetéseid listáját a bal felső Beszélgetéslista gombbal. Benne van minden megnyitott szerver, csatorna és privát beszélgetés, az olvasatlanok számával. Billentyűzettel a Ctrl+G név szerint ugrik egyhez.</string>
     <string name="tour_send_title">Írj egy üzenetet</string>
     <string name="tour_send_body">Írj valamit a lenti üzenetmezőbe. Semmi sem megy el, amíg nem választod a Küldést, úgyhogy nyugodtan próbálkozz. A perjeles parancsok is működnek, például /join #channel és /msg nick text.</string>
     <string name="tour_more_title">További műveletek</string>

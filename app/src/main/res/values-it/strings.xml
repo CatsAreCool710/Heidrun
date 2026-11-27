@@ -442,7 +442,7 @@
     <string name="tour_connect_title">Connetti</string>
     <string name="tour_connect_body">Scegli Connetti accanto a una rete per connetterti. Puoi essere connesso a più reti insieme.</string>
     <string name="tour_switcher_title">Elenco conversazioni</string>
-    <string name="tour_switcher_body">Apri l\'elenco delle conversazioni con Elenco buffer, il pulsante in alto a sinistra. Contiene ogni server, canale e conversazione privata aperti, con i non letti. Con una tastiera, Ctrl+G va a una per nome.</string>
+    <string name="tour_switcher_body">Apri l\'elenco delle conversazioni con Elenco conversazioni, il pulsante in alto a sinistra. Contiene ogni server, canale e conversazione privata aperti, con i non letti. Con una tastiera, Ctrl+G va a una per nome.</string>
     <string name="tour_send_title">Scrivi un messaggio</string>
     <string name="tour_send_body">Scrivi qualcosa nel campo del messaggio in basso. Nulla viene inviato finché non scegli Invia, quindi prova pure. Funzionano anche i comandi con la barra, come /join #channel e /msg nick text.</string>
     <string name="tour_more_title">Altre azioni</string>

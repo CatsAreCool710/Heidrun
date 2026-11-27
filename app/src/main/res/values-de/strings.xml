@@ -442,7 +442,7 @@
     <string name="tour_connect_title">Verbinden</string>
     <string name="tour_connect_body">Wähle „Verbinden“ neben einem Netzwerk, um dich zu verbinden. Du kannst mit mehreren Netzwerken gleichzeitig verbunden sein.</string>
     <string name="tour_switcher_title">Unterhaltungsliste</string>
-    <string name="tour_switcher_body">Öffne die Liste deiner Unterhaltungen mit Pufferliste, der Schaltfläche oben links. Sie enthält jeden offenen Server, Kanal und jede private Unterhaltung mit der Zahl ungelesener Nachrichten. Mit einer Tastatur geht Strg+G per Name zu einer.</string>
+    <string name="tour_switcher_body">Öffne die Liste deiner Unterhaltungen mit Unterhaltungsliste, der Schaltfläche oben links. Sie enthält jeden offenen Server, Kanal und jede private Unterhaltung mit der Zahl ungelesener Nachrichten. Mit einer Tastatur geht Strg+G per Name zu einer.</string>
     <string name="tour_send_title">Nachricht schreiben</string>
     <string name="tour_send_body">Schreibe etwas in das Nachrichtenfeld unten. Nichts wird gesendet, bis du Senden wählst, also probiere ruhig. Auch Befehle mit Schrägstrich gehen dort, etwa /join #channel und /msg nick text.</string>
     <string name="tour_more_title">Weitere Aktionen</string>

@@ -442,7 +442,7 @@
     <string name="tour_connect_title">Bağlan</string>
     <string name="tour_connect_body">Bağlanmak için ağın yanındaki Bağlan\'ı seçin. Aynı anda birden fazla ağa bağlı olabilirsiniz.</string>
     <string name="tour_switcher_title">Sohbet listesi</string>
-    <string name="tour_switcher_body">Sohbetlerinizin listesini sol üstteki Arabellek listesi düğmesiyle açın. Açık her sunucu, kanal ve özel sohbet, okunmamış sayılarıyla oradadır. Klavyeyle Ctrl+G ada göre birine gider.</string>
+    <string name="tour_switcher_body">Sohbetlerinizin listesini sol üstteki Sohbet listesi düğmesiyle açın. Açık her sunucu, kanal ve özel sohbet, okunmamış sayılarıyla oradadır. Klavyeyle Ctrl+G ada göre birine gider.</string>
     <string name="tour_send_title">Bir mesaj yazın</string>
     <string name="tour_send_body">Alttaki mesaj alanına bir şey yazın. Gönder\'i seçene kadar hiçbir şey gönderilmez, rahatça deneyin. /join #channel ve /msg nick text gibi eğik çizgili komutlar da orada çalışır.</string>
     <string name="tour_more_title">Daha fazla eylem</string>

@@ -76,7 +76,7 @@ fun buildIntroTour(context: Context? = null): List<IntroTourStep> {
             target = TourTarget.CHAT_DRAWER_BUTTON,
             title  = s(R.string.tour_switcher_title, "Conversation list"),
             body   = s(R.string.tour_switcher_body,
-                "Open the list of your conversations with Buffer list, the button at the top left."),
+                "Open the list of your conversations with Conversation list, the button at the top left."),
             waitFor = TourEvent.DRAWER_OPENED,
             skipWhenWide = true,
         ),

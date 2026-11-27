@@ -442,7 +442,7 @@
     <string name="tour_connect_title">连接</string>
     <string name="tour_connect_body">选择网络旁的“连接”即可连接。你可以同时连接多个网络。</string>
     <string name="tour_switcher_title">对话列表</string>
-    <string name="tour_switcher_body">用左上角的“缓冲区列表”按钮打开对话列表。其中有你打开的每个服务器、频道和私聊，并显示未读数。使用键盘时，Ctrl+G 可按名称前往。</string>
+    <string name="tour_switcher_body">用左上角的“对话列表”按钮打开对话列表。其中有你打开的每个服务器、频道和私聊，并显示未读数。使用键盘时，Ctrl+G 可按名称前往。</string>
     <string name="tour_send_title">输入消息</string>
     <string name="tour_send_body">在底部的消息框中输入一些内容。在你选择“发送”之前不会发出任何内容，尽管尝试。斜杠命令也可以用，例如 /join #channel 和 /msg nick text。</string>
     <string name="tour_more_title">更多操作</string>

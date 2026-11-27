@@ -442,7 +442,7 @@
     <string name="tour_connect_title">Se connecter</string>
     <string name="tour_connect_body">Choisissez Se connecter à côté d\'un réseau pour vous y connecter. Vous pouvez être connecté à plusieurs réseaux à la fois.</string>
     <string name="tour_switcher_title">Liste des conversations</string>
-    <string name="tour_switcher_body">Ouvrez la liste de vos conversations avec Liste des tampons, le bouton en haut à gauche. Elle contient chaque serveur, salon et conversation privée ouverts, avec les non-lus. Au clavier, Ctrl+G va à l\'une par son nom.</string>
+    <string name="tour_switcher_body">Ouvrez la liste de vos conversations avec Liste des conversations, le bouton en haut à gauche. Elle contient chaque serveur, salon et conversation privée ouverts, avec les non-lus. Au clavier, Ctrl+G va à l\'une par son nom.</string>
     <string name="tour_send_title">Écrire un message</string>
     <string name="tour_send_body">Tapez quelque chose dans le champ de message en bas. Rien n\'est envoyé tant que vous ne choisissez pas Envoyer, alors essayez. Les commandes avec barre oblique marchent aussi, comme /join #channel et /msg nick text.</string>
     <string name="tour_more_title">Plus d\'actions</string>

@@ -442,7 +442,7 @@
     <string name="tour_connect_title">연결</string>
     <string name="tour_connect_body">네트워크 옆의 연결을 선택하면 연결됩니다. 여러 네트워크에 동시에 연결할 수 있습니다.</string>
     <string name="tour_switcher_title">대화 목록</string>
-    <string name="tour_switcher_body">왼쪽 위의 버퍼 목록 버튼으로 대화 목록을 여세요. 열려 있는 모든 서버, 채널, 개인 대화가 읽지 않은 수와 함께 있습니다. 키보드에서는 Ctrl+G로 이름으로 이동합니다.</string>
+    <string name="tour_switcher_body">왼쪽 위의 대화 목록 버튼으로 대화 목록을 여세요. 열려 있는 모든 서버, 채널, 개인 대화가 읽지 않은 수와 함께 있습니다. 키보드에서는 Ctrl+G로 이름으로 이동합니다.</string>
     <string name="tour_send_title">메시지 입력</string>
     <string name="tour_send_body">아래 메시지 입력란에 아무것이나 입력하세요. 보내기를 고르기 전에는 아무것도 보내지지 않으니 마음껏 해 보세요. /join #channel, /msg nick text 같은 슬래시 명령도 됩니다.</string>
     <string name="tour_more_title">추가 작업</string>

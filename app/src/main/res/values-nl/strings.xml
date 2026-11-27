@@ -442,7 +442,7 @@
     <string name="tour_connect_title">Verbinden</string>
     <string name="tour_connect_body">Kies Verbinden naast een netwerk om ermee te verbinden. Je kunt met meerdere netwerken tegelijk verbonden zijn.</string>
     <string name="tour_switcher_title">Gesprekkenlijst</string>
-    <string name="tour_switcher_body">Open de lijst met je gesprekken met Bufferlijst, de knop linksboven. Daarin staat elke open server, elk kanaal en elk privégesprek, met het aantal ongelezen. Met een toetsenbord gaat Ctrl+G er op naam naartoe.</string>
+    <string name="tour_switcher_body">Open de lijst met je gesprekken met Gesprekkenlijst, de knop linksboven. Daarin staat elke open server, elk kanaal en elk privégesprek, met het aantal ongelezen. Met een toetsenbord gaat Ctrl+G er op naam naartoe.</string>
     <string name="tour_send_title">Typ een bericht</string>
     <string name="tour_send_body">Typ iets in het berichtveld onderaan. Er wordt niets verzonden tot je Verzenden kiest, dus probeer maar. Commando\'s met een schuine streep werken er ook, zoals /join #channel en /msg nick text.</string>
     <string name="tour_more_title">Meer acties</string>

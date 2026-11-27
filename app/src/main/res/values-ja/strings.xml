@@ -442,7 +442,7 @@
     <string name="tour_connect_title">接続</string>
     <string name="tour_connect_body">ネットワーク横の「接続」を選ぶと接続します。複数のネットワークに同時に接続できます。</string>
     <string name="tour_switcher_title">会話リスト</string>
-    <string name="tour_switcher_body">左上のボタン「バッファリスト」で会話の一覧を開いてください。開いているサーバー、チャンネル、個人の会話がすべて、未読数とともに並びます。キーボードでは Ctrl+G で名前から移動できます。</string>
+    <string name="tour_switcher_body">左上のボタン「会話リスト」で会話の一覧を開いてください。開いているサーバー、チャンネル、個人の会話がすべて、未読数とともに並びます。キーボードでは Ctrl+G で名前から移動できます。</string>
     <string name="tour_send_title">メッセージを入力</string>
     <string name="tour_send_body">下のメッセージ欄に何か入力してください。「送信」を選ぶまで何も送られないので、自由に試せます。/join #channel や /msg nick text などのスラッシュコマンドも使えます。</string>
     <string name="tour_more_title">その他の操作</string>

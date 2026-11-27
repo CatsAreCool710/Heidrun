@@ -484,111 +484,21 @@ fun ChatScreen(
         lagProgress: Float? = null,
         networkIconUrl: String? = null,
     ) {
-        val unread = meta?.unread ?: 0
-        val hi = meta?.highlights ?: 0
-        // A private chat with someone on the notify list shows whether they are online.
-        val (rowNet, rowName) = splitKey(key)
-        val rowConn = state.connections[rowNet]
-        val watched = rowName.isNotBlank() && !rowName.startsWith("*") && !rowName.startsWith("DCCCHAT:") &&
-            rowName.first() !in (rowConn?.chanTypes ?: "#&!+") &&
-            state.networks.firstOrNull { it.id == rowNet }?.notifyList.orEmpty().any { it.equals(rowName, ignoreCase = true) }
-        val presence: Boolean? = when {
-            !watched || rowConn?.connected != true -> null
-            rowName.lowercase() in rowConn.watchOnline -> true
-            rowName.lowercase() in rowConn.watchOffline -> false
-            else -> null
-        }
-
-        Column(
-            Modifier
-                .fillMaxWidth()
-                .focusHighlight()
-                .clickable {
-                    scope.launch { if (!isWide) drawerState.close() }
-                    onSelectBuffer(key)
-                }
-                // The open buffer is announced as selected, not only shown bold. Only it is
-                // marked: marking every row has TalkBack say "not selected" before each one.
-                .then(if (key == selected) Modifier.semantics { this.selected = true } else Modifier)
-                .padding(start = indent, end = 12.dp, top = 8.dp, bottom = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp)
-        ) {
-            Row(
-                Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                if (networkIconUrl != null) {
-                    var iconBmp by remember(networkIconUrl) { mutableStateOf(RemoteImage.cached(networkIconUrl)) }
-                    LaunchedEffect(networkIconUrl) { if (iconBmp == null) iconBmp = RemoteImage.fetch(networkIconUrl) }
-                    iconBmp?.let {
-                        Image(
-                            bitmap = it,
-                            contentDescription = null,
-                            filterQuality = FilterQuality.High,
-                            contentScale = ContentScale.Crop,
-                            modifier = Modifier
-                                .padding(end = 6.dp)
-                                .size(18.dp)
-                                .clip(RoundedCornerShape(4.dp))
-                        )
-                    }
-                }
-                if (watched) {
-                    PresenceDot(presence, Modifier.padding(end = 6.dp), describe = true)
-                }
-                Text(
-                    text = label,
-                    fontWeight = if (key == selected) FontWeight.Bold else FontWeight.Normal,
-                    modifier = Modifier.weight(1f),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-
-                if (!lagLabel.isNullOrBlank()) {
-                    Spacer(Modifier.width(8.dp))
-                    val conText = connectionDescription(rowConn?.connected == true, rowConn?.connecting == true)
-                    Text(
-                        lagLabel,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        // Lag means nothing until connected; say the connection state instead.
-                        modifier = if (rowConn?.connected == true) Modifier
-                            else Modifier.semantics { contentDescription = conText },
-                    )
-                }
-
-                val badgeDescription = unreadDescription(unread, hi)
-                if (hi > 0) {
-                    Spacer(Modifier.width(8.dp))
-                    Badge(
-                        containerColor = MaterialTheme.colorScheme.error,
-                        modifier = Modifier.clearAndSetSemantics { contentDescription = badgeDescription },
-                    ) { Text("$hi") }
-                } else if (unread > 0) {
-                    Spacer(Modifier.width(8.dp))
-                    Badge(Modifier.clearAndSetSemantics { contentDescription = badgeDescription }) { Text("$unread") }
-                }
-
-                if (closable) {
-                    Spacer(Modifier.width(8.dp))
-                    val closeLabel = stringResource(R.string.chat_cd_close_label, label)
-                    Text(
-                        text = "✕",
-                        modifier = Modifier
-                            .minimumInteractiveComponentSize()
-                            .focusHighlight(RoundedCornerShape(50))
-                            .semantics { contentDescription = closeLabel }
-                            .clickable(role = Role.Button) { onClose() }
-                            .padding(horizontal = 6.dp, vertical = 2.dp),
-                        style = MaterialTheme.typography.bodySmall
-                    )
-                }
-            }
-
-            if (lagProgress != null) {
-                LagBar(progress = lagProgress, modifier = Modifier.fillMaxWidth(), height = 4.dp)
-            }
-        }
+        BufferRowItem(
+            key = key,
+            label = label,
+            selected = selected,
+            meta = meta,
+            indent = indent,
+            closable = closable,
+            onClose = onClose,
+            drawerState = drawerState,
+            isWide = isWide,
+            onSelectBuffer = onSelectBuffer,
+            scope = scope,
+            splitKey = ::splitKey,
+            state = state,
+        )
     }
 
     val selected = state.selectedBuffer

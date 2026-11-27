@@ -1,0 +1,193 @@
+/*
+* HexDroidIRC - An IRC Client for Android
+* Copyright (C) 2026 boxlabs
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*
+* You should have received a copy of the GNU General Public License
+* along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+package com.boxlabs.hexdroid.ui
+
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Badge
+import androidx.compose.material3.Button
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.FilterQuality
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import com.boxlabs.hexdroid.R
+import com.boxlabs.hexdroid.UiState
+import com.boxlabs.hexdroid.ui.components.LagBar
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+
+/** One row of the conversation list: a network or conversation, with its unread count and close button. Moved from ChatScreen. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun BufferRowItem(
+    key: String,
+    label: String,
+    selected: String,
+    meta: com.boxlabs.hexdroid.UiBuffer?,
+    indent: Dp,
+    closable: Boolean,
+    onClose: () -> Unit, lagLabel: String? = null, lagProgress: Float? = null, networkIconUrl: String? = null,
+    drawerState: androidx.compose.material3.DrawerState,
+    isWide: Boolean,
+    onSelectBuffer: (String) -> Unit,
+    scope: kotlinx.coroutines.CoroutineScope,
+    splitKey: (String) -> Pair<String, String>,
+    state: UiState,
+) {
+    val unread = meta?.unread ?: 0
+    val hi = meta?.highlights ?: 0
+    // A private chat with someone on the notify list shows whether they are online.
+    val (rowNet, rowName) = splitKey(key)
+    val rowConn = state.connections[rowNet]
+    val watched = rowName.isNotBlank() && !rowName.startsWith("*") && !rowName.startsWith("DCCCHAT:") &&
+        rowName.first() !in (rowConn?.chanTypes ?: "#&!+") &&
+        state.networks.firstOrNull { it.id == rowNet }?.notifyList.orEmpty().any { it.equals(rowName, ignoreCase = true) }
+    val presence: Boolean? = when {
+        !watched || rowConn?.connected != true -> null
+        rowName.lowercase() in rowConn.watchOnline -> true
+        rowName.lowercase() in rowConn.watchOffline -> false
+        else -> null
+    }
+
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .focusHighlight()
+            .clickable {
+                scope.launch { if (!isWide) drawerState.close() }
+                onSelectBuffer(key)
+            }
+            // The open buffer is announced as selected, not only shown bold. Only it is
+            // marked: marking every row has TalkBack say "not selected" before each one.
+            .then(if (key == selected) Modifier.semantics { this.selected = true } else Modifier)
+            .padding(start = indent, end = 12.dp, top = 8.dp, bottom = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp)
+    ) {
+        Row(
+            Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            if (networkIconUrl != null) {
+                var iconBmp by remember(networkIconUrl) { mutableStateOf(RemoteImage.cached(networkIconUrl)) }
+                LaunchedEffect(networkIconUrl) { if (iconBmp == null) iconBmp = RemoteImage.fetch(networkIconUrl) }
+                iconBmp?.let {
+                    Image(
+                        bitmap = it,
+                        contentDescription = null,
+                        filterQuality = FilterQuality.High,
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier
+                            .padding(end = 6.dp)
+                            .size(18.dp)
+                            .clip(RoundedCornerShape(4.dp))
+                    )
+                }
+            }
+            if (watched) {
+                PresenceDot(presence, Modifier.padding(end = 6.dp), describe = true)
+            }
+            Text(
+                text = label,
+                fontWeight = if (key == selected) FontWeight.Bold else FontWeight.Normal,
+                modifier = Modifier.weight(1f),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+
+            if (!lagLabel.isNullOrBlank()) {
+                Spacer(Modifier.width(8.dp))
+                val conText = connectionDescription(rowConn?.connected == true, rowConn?.connecting == true)
+                Text(
+                    lagLabel,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    // Lag means nothing until connected; say the connection state instead.
+                    modifier = if (rowConn?.connected == true) Modifier
+                        else Modifier.semantics { contentDescription = conText },
+                )
+            }
+
+            val badgeDescription = unreadDescription(unread, hi)
+            if (hi > 0) {
+                Spacer(Modifier.width(8.dp))
+                Badge(
+                    containerColor = MaterialTheme.colorScheme.error,
+                    modifier = Modifier.clearAndSetSemantics { contentDescription = badgeDescription },
+                ) { Text("$hi") }
+            } else if (unread > 0) {
+                Spacer(Modifier.width(8.dp))
+                Badge(Modifier.clearAndSetSemantics { contentDescription = badgeDescription }) { Text("$unread") }
+            }
+
+            if (closable) {
+                Spacer(Modifier.width(8.dp))
+                val closeLabel = stringResource(R.string.chat_cd_close_label, label)
+                Text(
+                    text = "✕",
+                    modifier = Modifier
+                        .minimumInteractiveComponentSize()
+                        .focusHighlight(RoundedCornerShape(50))
+                        .semantics { contentDescription = closeLabel }
+                        .clickable(role = Role.Button) { onClose() }
+                        .padding(horizontal = 6.dp, vertical = 2.dp),
+                    style = MaterialTheme.typography.bodySmall
+                )
+            }
+        }
+
+        if (lagProgress != null) {
+            LagBar(progress = lagProgress, modifier = Modifier.fillMaxWidth(), height = 4.dp)
+        }
+    }
+}

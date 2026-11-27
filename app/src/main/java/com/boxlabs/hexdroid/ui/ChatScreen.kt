@@ -395,6 +395,22 @@ fun ChatScreen(
     val scope = rememberCoroutineScope()
     val viewConfiguration = LocalViewConfiguration.current
     val snackbarHostState = remember { androidx.compose.material3.SnackbarHostState() }
+    // A line the server refused: say so with Send again, as messaging apps do.
+    viewModel?.let { vm ->
+        val notDeliveredText = stringResource(R.string.chat_not_delivered)
+        val sendAgainText = stringResource(R.string.chat_send_again)
+        LaunchedEffect(vm) {
+            vm.undelivered.collect { (key, text, again) ->
+                val result = snackbarHostState.showSnackbar(
+                    message = "$notDeliveredText: $text",
+                    actionLabel = sendAgainText,
+                    withDismissAction = true,
+                    duration = androidx.compose.material3.SnackbarDuration.Long,
+                )
+                if (result == androidx.compose.material3.SnackbarResult.ActionPerformed) vm.sendInput(again, key)
+            }
+        }
+    }
     val clipboard = LocalClipboard.current
     val cfg = LocalConfiguration.current
     val windowDp = LocalWindowInfo.current.containerDpSize

@@ -563,6 +563,12 @@ class IrcViewModel(
     val soundCaption = kotlinx.coroutines.flow.MutableSharedFlow<String>(extraBufferCapacity = 4)
     /** A mention or private message arrived, for Flash for mentions. */
     val mentionFlash = kotlinx.coroutines.flow.MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+
+    /**
+     * A line of ours the server refused, in the conversation on screen: its buffer key, its text,
+     * and the input that sends it again. The chat screen says so with a Send again button.
+     */
+    val undelivered = kotlinx.coroutines.flow.MutableSharedFlow<Triple<String, String, String>>(extraBufferCapacity = 4)
     /** Conversations in the order the chat lists them, for /window and the Alt number keys. */
     @Volatile internal var conversationOrder: List<String> = emptyList()
     /** Reads lines aloud when the user chose text-to-speech over the screen reader. */

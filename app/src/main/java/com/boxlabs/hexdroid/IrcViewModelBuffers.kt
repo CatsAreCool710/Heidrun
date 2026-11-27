@@ -464,9 +464,20 @@ internal fun IrcViewModel.markOwnLineFailed(netId: String, sent: PendingOwnEcho)
         val updated = buf.messages[idx].copy(failed = true)
         st.copy(buffers = st.buffers + (sent.bufferKey to buf.copy(log = buf.log.replaceAt(idx, updated))))
     }
-    // Say so in the conversation on screen: the mark alone goes unnoticed by a screen reader.
+    // Say so in the conversation on screen: the mark alone goes unnoticed by a screen reader. The
+    // chat screen shows it with Send again, which the screen reader reads; it's spoken here when
+    // no screen is showing, or when speech goes through text-to-speech rather than the reader.
     if (marked && _state.value.selectedBuffer == sent.bufferKey) {
-        speakNow(appContext.getString(R.string.chat_not_delivered) + ": " + sent.text)
+        // "//" keeps a line that starts with "/" from running as a command, as Send again does.
+        val again = when {
+            sent.isAction -> "/me ${sent.text}"
+            sent.text.startsWith("/") -> "/${sent.text}"
+            else -> sent.text
+        }
+        val shown = undelivered.subscriptionCount.value > 0 && undelivered.tryEmit(Triple(sent.bufferKey, sent.text, again))
+        if (!shown || _state.value.settings.speechEngine == SpeechEngine.TEXT_TO_SPEECH) {
+            speakNow(appContext.getString(R.string.chat_not_delivered) + ": " + sent.text)
+        }
     }
 }
 

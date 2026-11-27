@@ -1535,7 +1535,12 @@
     <string name="vm_status_rejected_halted">Serwer odrzucił połączenie: łączenie zatrzymane</string>
     <string name="vm_server_error">Błąd serwera: %1$s</string>
     <string name="vm_dcc_disabled">DCC jest wyłączone w ustawieniach.</string>
-    <string name="vm_dcc_chat_proxy">Nie można zaoferować DCC CHAT przy aktywnym proxy (wymaga nasłuchiwania poza tunelem). Wyłącz proxy dla tej sieci, aby korzystać z DCC CHAT.</string>
+    <string name="vm_dcc_chat_proxy">Proxy jest włączony, więc czat jest proponowany w trybie pasywnym: druga osoba nasłuchuje, a Heydrun łączy się z nią przez proxy.</string>
+    <string name="vm_dcc_chat_offer_passive">Pasywna propozycja DCC CHAT od %1$s: po akceptacji Heydrun czeka, aż ta osoba się połączy. Użyj /dcc accept %1$s lub otwórz Transfery.</string>
+    <string name="vm_dcc_chat_passive_listening">Czekam, aż %1$s połączy się z portem %2$s…</string>
+    <string name="vm_dcc_chat_passive_proxy">Nie można przyjąć pasywnego czatu DCC od %1$s przy włączonym proxy: Heydrun musiałby nasłuchiwać poza tunelem. Poproś o propozycję w zwykły sposób.</string>
+    <string name="vm_dcc_chat_offering_passive">Proponuję pasywny DCC%1$s CHAT dla %2$s; czekam na odpowiedź…</string>
+    <string name="vm_dcc_chat_no_reply">%1$s nie odpowiedział(a) na propozycję czatu DCC.</string>
 
     <!-- IrcViewModel auth hints / reactions -->
     <string name="vm_auth_pass_rejected">Odrzucono hasło serwera (PASS). Jeśli to profil bouncera, format hasła to zwykle user:password albo user/network:password.</string>

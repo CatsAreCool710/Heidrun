@@ -1535,7 +1535,12 @@
     <string name="vm_status_rejected_halted">رفض الخادم الاتصال: أُوقفت إعادة الاتصال</string>
     <string name="vm_server_error">خطأ الخادم: %1$s</string>
     <string name="vm_dcc_disabled">‏DCC معطّل في الإعدادات.</string>
-    <string name="vm_dcc_chat_proxy">لا يمكن عرض DCC CHAT أثناء تفعيل الوكيل (يتطلب الإنصات خارج النفق). عطّل الوكيل لهذه الشبكة لاستخدام DCC CHAT.</string>
+    <string name="vm_dcc_chat_proxy">الوكيل مفعّل، لذا يُعرض الحوار بالطريقة السلبية: يستمع الطرف الآخر، ويتصل به Heydrun عبر الوكيل.</string>
+    <string name="vm_dcc_chat_offer_passive">عرض حوار DCC CHAT سلبي من %1$s: القبول يجعل Heydrun ينتظر اتصالهم. استخدم ‎/dcc accept %1$s أو افتح النقل للقبول.</string>
+    <string name="vm_dcc_chat_passive_listening">بانتظار اتصال %1$s على المنفذ %2$s…</string>
+    <string name="vm_dcc_chat_passive_proxy">لا يمكن قبول حوار DCC السلبي من %1$s والوكيل مفعّل: فهو يتطلب أن يستمع Heydrun خارج النفق. اطلب منهم عرضه بالطريقة المعتادة.</string>
+    <string name="vm_dcc_chat_offering_passive">جارٍ عرض حوار DCC%1$s CHAT سلبي على %2$s؛ بانتظار الرد…</string>
+    <string name="vm_dcc_chat_no_reply">لم يرد %1$s على عرض حوار DCC.</string>
 
     <!-- IrcViewModel auth hints / reactions -->
     <string name="vm_auth_pass_rejected">رُفضت كلمة مرور الخادم (PASS). إذا كان هذا ملف bouncer، فصيغة كلمة المرور عادةً user:password أو user/network:password.</string>

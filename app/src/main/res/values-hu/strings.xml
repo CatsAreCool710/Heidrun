@@ -1535,7 +1535,12 @@
     <string name="vm_status_rejected_halted">A kiszolgáló elutasította a kapcsolatot: az újracsatlakozás leállt</string>
     <string name="vm_server_error">Kiszolgálóhiba: %1$s</string>
     <string name="vm_dcc_disabled">A DCC ki van kapcsolva a beállításokban.</string>
-    <string name="vm_dcc_chat_proxy">Aktív proxy mellett nem ajánlható fel DCC CHAT (az alagúton kívüli figyelést igényel). A DCC CHAT használatához kapcsold ki a proxyt ehhez a hálózathoz.</string>
+    <string name="vm_dcc_chat_proxy">Proxy van bekapcsolva, ezért a csevegés passzív módon lesz felajánlva: a másik fél figyel, és a Heydrun a proxyn át csatlakozik hozzá.</string>
+    <string name="vm_dcc_chat_offer_passive">Passzív DCC CHAT ajánlat tőle: %1$s. Elfogadáskor a Heydrun megvárja, hogy csatlakozzon. Fogadd el: /dcc accept %1$s, vagy az Átvitelek között.</string>
+    <string name="vm_dcc_chat_passive_listening">Várakozás, hogy %1$s csatlakozzon a(z) %2$s porton…</string>
+    <string name="vm_dcc_chat_passive_proxy">%1$s passzív DCC csevegése nem fogadható el bekapcsolt proxyval: a Heydrunnak az alagúton kívül kellene figyelnie. Kérd meg, hogy a szokásos módon ajánlja fel.</string>
+    <string name="vm_dcc_chat_offering_passive">Passzív DCC%1$s CHAT felajánlása neki: %2$s; várakozás a válaszra…</string>
+    <string name="vm_dcc_chat_no_reply">%1$s nem válaszolt a DCC csevegési ajánlatra.</string>
 
     <!-- IrcViewModel auth hints / reactions -->
     <string name="vm_auth_pass_rejected">A kiszolgáló jelszava (PASS) elutasítva. Ha ez egy bouncer profil, a jelszó formátuma általában user:password vagy user/network:password.</string>

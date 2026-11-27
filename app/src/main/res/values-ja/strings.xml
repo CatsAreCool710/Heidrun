@@ -1535,7 +1535,12 @@
     <string name="vm_status_rejected_halted">サーバーが接続を拒否: 再接続を停止</string>
     <string name="vm_server_error">サーバーエラー: %1$s</string>
     <string name="vm_dcc_disabled">設定で DCC が無効になっています。</string>
-    <string name="vm_dcc_chat_proxy">プロキシが有効な間は DCC CHAT を申し出られません (トンネルの外で待ち受ける必要があります)。DCC CHAT を使うには、このネットワークのプロキシを無効にしてください。</string>
+    <string name="vm_dcc_chat_proxy">プロキシが有効なので、チャットはパッシブ方式で申し出ます。相手が待ち受け、Heydrun がプロキシ経由で接続します。</string>
+    <string name="vm_dcc_chat_offer_passive">%1$s からのパッシブ DCC CHAT の申し出: 承諾すると Heydrun は相手の接続を待ちます。/dcc accept %1$s か転送画面で承諾してください。</string>
+    <string name="vm_dcc_chat_passive_listening">%1$s がポート %2$s に接続するのを待っています…</string>
+    <string name="vm_dcc_chat_passive_proxy">プロキシが有効な間は %1$s のパッシブ DCC チャットを承諾できません。Heydrun がトンネルの外で待ち受ける必要があるためです。通常の方法で申し出てもらってください。</string>
+    <string name="vm_dcc_chat_offering_passive">%2$s にパッシブ DCC%1$s CHAT を申し出ています。応答を待っています…</string>
+    <string name="vm_dcc_chat_no_reply">%1$s は DCC チャットの申し出に応答しませんでした。</string>
 
     <!-- IrcViewModel auth hints / reactions -->
     <string name="vm_auth_pass_rejected">サーバーパスワード (PASS) が拒否されました。バウンサーのプロファイルであれば、パスワードの形式は通常 user:password または user/network:password です。</string>

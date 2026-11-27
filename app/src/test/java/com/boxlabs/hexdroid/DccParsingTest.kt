@@ -60,4 +60,32 @@ class DccParsingTest {
     fun missingFieldsAreRejected() {
         assertNull(send("notes.txt 3232235777"))
     }
+
+    private fun chat(body: String) = parseDccChat("\u0001DCC $body\u0001")
+
+    @Test
+    fun activeChatOffer() {
+        val o = chat("CHAT chat 3232235777 5000")!!
+        assertEquals("192.168.1.1", o.ip)
+        assertEquals(5000, o.port)
+        assertNull(o.token)
+        assertEquals(false, o.isPassive)
+    }
+
+    @Test
+    fun passiveChatOfferNeedsAToken() {
+        val o = chat("CHAT chat 0 0 1234")!!
+        assertEquals(true, o.isPassive)
+        assertEquals(1234L, o.token)
+        assertNull(chat("CHAT chat 3232235777 0"))
+    }
+
+    @Test
+    fun passiveChatReplyKeepsItsToken() {
+        val o = chat("SCHAT chat 3232235777 5001 1234")!!
+        assertEquals(5001, o.port)
+        assertEquals(1234L, o.token)
+        assertEquals(true, o.secure)
+        assertEquals(false, o.isPassive)
+    }
 }

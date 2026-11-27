@@ -162,11 +162,18 @@ if (parts.size < 3) return null
 val proto = parts[0]
 val ipField = parts[1]
 val port = parts[2].toIntOrNull() ?: return null
-// Passive (port 0) chat is not supported.
+// Passive offers and their replies carry a token after the port.
+val token = parts.getOrNull(3)?.toLongOrNull()?.takeIf { it > 0 }
+if (port == 0) {
+    // Passive: the sender can't listen, so the receiver listens and answers with its port and
+    // the same token. Its address is only informational; some clients send 0.
+    if (token == null) return null
+    return DccChatOffer(from = "?", protocol = proto, ip = parseDccAddress(ipField) ?: "0.0.0.0", port = 0, token = token, secure = secure)
+}
 if (port !in 1..65535) return null
 val ip = parseDccAddress(ipField) ?: return null
 
-return DccChatOffer(from = "?", protocol = proto, ip = ip, port = port, secure = secure)
+return DccChatOffer(from = "?", protocol = proto, ip = ip, port = port, token = token, secure = secure)
 }
 
 private fun ipFromLong(v: Long): String {

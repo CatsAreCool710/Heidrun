@@ -1535,7 +1535,12 @@
     <string name="vm_status_rejected_halted">Sunucu bağlantıyı reddetti: yeniden bağlanma durduruldu</string>
     <string name="vm_server_error">Sunucu hatası: %1$s</string>
     <string name="vm_dcc_disabled">DCC ayarlarda devre dışı.</string>
-    <string name="vm_dcc_chat_proxy">Vekil sunucu etkinken DCC CHAT teklif edilemez (tünel dışında dinleme gerektirir). DCC CHAT kullanmak için bu ağda vekil sunucuyu devre dışı bırakın.</string>
+    <string name="vm_dcc_chat_proxy">Bir proxy açık, bu yüzden sohbet pasif yolla önerilir: karşı taraf dinler, Heydrun proxy üzerinden ona bağlanır.</string>
+    <string name="vm_dcc_chat_offer_passive">%1$s kişisinden pasif DCC CHAT teklifi: kabul edince Heydrun onun bağlanmasını bekler. Kabul için /dcc accept %1$s kullanın veya Aktarımlar\'ı açın.</string>
+    <string name="vm_dcc_chat_passive_listening">%1$s kişisinin %2$s numaralı porta bağlanması bekleniyor…</string>
+    <string name="vm_dcc_chat_passive_proxy">Proxy açıkken %1$s kişisinin pasif DCC sohbeti kabul edilemez: Heydrun\'un tünel dışında dinlemesi gerekir. Olağan yolla önermesini isteyin.</string>
+    <string name="vm_dcc_chat_offering_passive">%2$s kişisine pasif DCC%1$s CHAT öneriliyor; yanıt bekleniyor…</string>
+    <string name="vm_dcc_chat_no_reply">%1$s DCC sohbet teklifine yanıt vermedi.</string>
 
     <!-- IrcViewModel auth hints / reactions -->
     <string name="vm_auth_pass_rejected">Sunucu parolası (PASS) reddedildi. Bu bir bouncer profiliyse parola biçimi genellikle user:password ya da user/network:password olur.</string>

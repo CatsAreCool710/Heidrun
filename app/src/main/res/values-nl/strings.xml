@@ -1535,7 +1535,12 @@
     <string name="vm_status_rejected_halted">Server weigerde de verbinding: opnieuw verbinden gestopt</string>
     <string name="vm_server_error">Serverfout: %1$s</string>
     <string name="vm_dcc_disabled">DCC is uitgeschakeld in de instellingen.</string>
-    <string name="vm_dcc_chat_proxy">Kan geen DCC CHAT aanbieden zolang een proxy actief is (daarvoor moet er buiten de tunnel geluisterd worden). Schakel de proxy uit voor dit netwerk om DCC CHAT te gebruiken.</string>
+    <string name="vm_dcc_chat_proxy">Er staat een proxy aan, dus de chat wordt passief aangeboden: de ander luistert en Heydrun maakt via de proxy verbinding.</string>
+    <string name="vm_dcc_chat_offer_passive">Passief DCC CHAT-aanbod van %1$s: bij accepteren wacht Heydrun tot die verbinding maakt. Gebruik /dcc accept %1$s of open Overdrachten om te accepteren.</string>
+    <string name="vm_dcc_chat_passive_listening">Wachten tot %1$s verbinding maakt op poort %2$s…</string>
+    <string name="vm_dcc_chat_passive_proxy">Kan de passieve DCC-chat van %1$s niet accepteren terwijl er een proxy aanstaat: Heydrun zou buiten de tunnel moeten luisteren. Vraag om hem op de gewone manier aan te bieden.</string>
+    <string name="vm_dcc_chat_offering_passive">Passieve DCC%1$s CHAT aanbieden aan %2$s; wachten op antwoord…</string>
+    <string name="vm_dcc_chat_no_reply">%1$s heeft niet op het DCC-chataanbod gereageerd.</string>
 
     <!-- IrcViewModel auth hints / reactions -->
     <string name="vm_auth_pass_rejected">Serverwachtwoord (PASS) geweigerd. Als dit een bouncerprofiel is, is de wachtwoordindeling meestal user:password of user/network:password.</string>

@@ -160,10 +160,20 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
             if (isIgnoredSender(netId, ev.offer.from, IgnoreType.DCC)) return
 
             val offer0 = ev.offer.copy(netId = netId)
+            // The answer to one of our passive offers: its port, with our token.
+            val tok = offer0.token
+            if (tok != null && offer0.port > 0) {
+                val pending = pendingPassiveDccChats[tok]
+                if (pending != null && pending.target.equals(offer0.from, ignoreCase = true)) {
+                    pendingPassiveDccChats.remove(tok)
+                    pending.reply.complete(offer0)
+                    return
+                }
+            }
             val st = _state.value
             // De-dupe by peer + endpoint.
             val exists = st.dccChatOffers.any {
-                it.netId == netId && it.from.equals(offer0.from, ignoreCase = true) && it.ip == offer0.ip && it.port == offer0.port
+                it.netId == netId && it.from.equals(offer0.from, ignoreCase = true) && it.ip == offer0.ip && it.port == offer0.port && it.token == offer0.token
             }
             if (!exists) {
                 _state.update { st -> st.copy(dccChatOffers = st.dccChatOffers + offer0) }
@@ -182,7 +192,8 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
                 append(
                     chatKey,
                     from = null,
-                    text = "*** " + appContext.getString(R.string.vm_dcc_chat_offer, offer0.from, offer0.ip, dccChatPortLabel(offer0.port, offer0.secure)),
+                    text = "*** " + if (offer0.isPassive) appContext.getString(R.string.vm_dcc_chat_offer_passive, offer0.from)
+                        else appContext.getString(R.string.vm_dcc_chat_offer, offer0.from, offer0.ip, dccChatPortLabel(offer0.port, offer0.secure)),
                     doNotify = false
                 )
                 if (st.settings.notificationsEnabled) {

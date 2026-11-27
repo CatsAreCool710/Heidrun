@@ -1535,7 +1535,12 @@
     <string name="vm_status_rejected_halted">서버가 연결을 거부함: 재연결 중단</string>
     <string name="vm_server_error">서버 오류: %1$s</string>
     <string name="vm_dcc_disabled">설정에서 DCC가 꺼져 있습니다.</string>
-    <string name="vm_dcc_chat_proxy">프록시가 켜져 있는 동안에는 DCC CHAT을 제안할 수 없습니다 (터널 밖에서 대기해야 합니다). DCC CHAT을 쓰려면 이 네트워크의 프록시를 끄세요.</string>
+    <string name="vm_dcc_chat_proxy">프록시가 켜져 있어 채팅을 패시브 방식으로 제안합니다. 상대방이 대기하고 Heydrun이 프록시를 통해 접속합니다.</string>
+    <string name="vm_dcc_chat_offer_passive">%1$s의 패시브 DCC CHAT 제안: 수락하면 Heydrun이 상대의 접속을 기다립니다. /dcc accept %1$s 또는 전송 화면에서 수락하세요.</string>
+    <string name="vm_dcc_chat_passive_listening">%1$s이(가) 포트 %2$s에 접속하기를 기다리는 중…</string>
+    <string name="vm_dcc_chat_passive_proxy">프록시가 켜져 있는 동안에는 %1$s의 패시브 DCC 채팅을 수락할 수 없습니다. Heydrun이 터널 밖에서 대기해야 하기 때문입니다. 일반 방식으로 제안해 달라고 하세요.</string>
+    <string name="vm_dcc_chat_offering_passive">%2$s에게 패시브 DCC%1$s CHAT을 제안하는 중, 응답을 기다리는 중…</string>
+    <string name="vm_dcc_chat_no_reply">%1$s이(가) DCC 채팅 제안에 응답하지 않았습니다.</string>
 
     <!-- IrcViewModel auth hints / reactions -->
     <string name="vm_auth_pass_rejected">서버 비밀번호(PASS)가 거부되었습니다. 바운서 프로필이라면 비밀번호 형식은 보통 user:password 또는 user/network:password입니다.</string>

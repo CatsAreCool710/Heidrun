@@ -1535,7 +1535,12 @@
     <string name="vm_status_rejected_halted">Server hat die Verbindung abgelehnt: Wiederverbindung gestoppt</string>
     <string name="vm_server_error">Serverfehler: %1$s</string>
     <string name="vm_dcc_disabled">DCC ist in den Einstellungen deaktiviert.</string>
-    <string name="vm_dcc_chat_proxy">DCC CHAT kann bei aktivem Proxy nicht angeboten werden (dafür müsste außerhalb des Tunnels gelauscht werden). Deaktiviere den Proxy für dieses Netzwerk, um DCC CHAT zu nutzen.</string>
+    <string name="vm_dcc_chat_proxy">Ein Proxy ist an, daher wird der Chat passiv angeboten: Die andere Person wartet auf die Verbindung, und Heydrun verbindet sich über den Proxy mit ihr.</string>
+    <string name="vm_dcc_chat_offer_passive">Passives DCC-CHAT-Angebot von %1$s: Beim Annehmen wartet Heydrun, bis die Person sich verbindet. Nimm mit /dcc accept %1$s oder unter Übertragungen an.</string>
+    <string name="vm_dcc_chat_passive_listening">Warte, bis %1$s sich mit Port %2$s verbindet…</string>
+    <string name="vm_dcc_chat_passive_proxy">Der passive DCC-Chat von %1$s kann bei aktivem Proxy nicht angenommen werden: Heydrun müsste außerhalb des Tunnels lauschen. Bitte die Person, ihn auf die übliche Art anzubieten.</string>
+    <string name="vm_dcc_chat_offering_passive">Biete %2$s passiven DCC%1$s-CHAT an; warte auf Antwort…</string>
+    <string name="vm_dcc_chat_no_reply">%1$s hat auf das DCC-Chat-Angebot nicht geantwortet.</string>
 
     <!-- IrcViewModel auth hints / reactions -->
     <string name="vm_auth_pass_rejected">Serverpasswort (PASS) abgelehnt. Bei einem Bouncer-Profil lautet das Passwortformat meist user:password oder user/network:password.</string>

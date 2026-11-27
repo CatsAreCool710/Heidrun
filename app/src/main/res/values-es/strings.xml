@@ -1535,7 +1535,12 @@
     <string name="vm_status_rejected_halted">El servidor rechazó la conexión: reconexión detenida</string>
     <string name="vm_server_error">Error del servidor: %1$s</string>
     <string name="vm_dcc_disabled">DCC está desactivado en los ajustes.</string>
-    <string name="vm_dcc_chat_proxy">No se puede ofrecer DCC CHAT con un proxy activo (requiere escuchar fuera del túnel). Desactiva el proxy de esta red para usar DCC CHAT.</string>
+    <string name="vm_dcc_chat_proxy">Hay un proxy activo, así que el chat se ofrece en modo pasivo: la otra persona escucha y Heydrun se conecta a ella a través del proxy.</string>
+    <string name="vm_dcc_chat_offer_passive">Oferta de DCC CHAT pasivo de %1$s: al aceptar, Heydrun espera a que se conecte. Usa /dcc accept %1$s o abre Transferencias para aceptar.</string>
+    <string name="vm_dcc_chat_passive_listening">Esperando a que %1$s se conecte al puerto %2$s…</string>
+    <string name="vm_dcc_chat_passive_proxy">No se puede aceptar el chat DCC pasivo de %1$s con un proxy activo: Heydrun tendría que escuchar fuera del túnel. Pídele que lo ofrezca de la forma habitual.</string>
+    <string name="vm_dcc_chat_offering_passive">Ofreciendo DCC%1$s CHAT pasivo a %2$s; esperando respuesta…</string>
+    <string name="vm_dcc_chat_no_reply">%1$s no respondió a la oferta de chat DCC.</string>
 
     <!-- IrcViewModel auth hints / reactions -->
     <string name="vm_auth_pass_rejected">Contraseña del servidor (PASS) rechazada. Si es un perfil de bouncer, el formato suele ser usuario:contraseña o usuario/red:contraseña.</string>

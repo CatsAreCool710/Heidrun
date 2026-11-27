@@ -1535,7 +1535,12 @@
     <string name="vm_status_rejected_halted">服务器拒绝连接：重连已停止</string>
     <string name="vm_server_error">服务器错误：%1$s</string>
     <string name="vm_dcc_disabled">设置中已禁用 DCC。</string>
-    <string name="vm_dcc_chat_proxy">代理启用期间无法发出 DCC CHAT 请求（这需要在隧道之外监听）。要使用 DCC CHAT，请为此网络关闭代理。</string>
+    <string name="vm_dcc_chat_proxy">代理已开启，因此以被动方式发起聊天：对方监听，Heydrun 通过代理连接对方。</string>
+    <string name="vm_dcc_chat_offer_passive">来自 %1$s 的被动 DCC CHAT 邀请：接受后 Heydrun 会等待对方连接。使用 /dcc accept %1$s 或打开传输来接受。</string>
+    <string name="vm_dcc_chat_passive_listening">正在等待 %1$s 连接到端口 %2$s…</string>
+    <string name="vm_dcc_chat_passive_proxy">代理开启时无法接受 %1$s 的被动 DCC 聊天：这需要 Heydrun 在隧道之外监听。请对方用常规方式发起。</string>
+    <string name="vm_dcc_chat_offering_passive">正在向 %2$s 发起被动 DCC%1$s CHAT；等待回应…</string>
+    <string name="vm_dcc_chat_no_reply">%1$s 没有回应 DCC 聊天邀请。</string>
 
     <!-- IrcViewModel auth hints / reactions -->
     <string name="vm_auth_pass_rejected">服务器密码（PASS）被拒绝。如果这是 bouncer 配置，密码格式通常为 user:password 或 user/network:password。</string>

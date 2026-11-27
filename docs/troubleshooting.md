@@ -46,6 +46,7 @@ If the nick is yours and registered, someone, or an old connection of yours, may
 When you send a file or start a DCC chat, the other person's client connects to your phone. On mobile data, and on most Wi-Fi networks, your phone can't accept incoming connections, so sending fails even though receiving works.
 
 - On your own Wi-Fi, forward the ports set in Incoming port min and Incoming port max to your phone.
+- Set DCC send mode to Passive, so the other person's client listens and your phone connects to it. This works for files and chats, if their client supports passive DCC, as HexChat, irssi and KVIrc do. Through a proxy, Heydrun always offers passive.
 - Receiving needs your phone to reach the sender. If their network blocks incoming connections, their client may offer passive (reverse) DCC instead, which Heydrun accepts.
 - Encrypted transfers (SDCC) only work if both clients support them.
 

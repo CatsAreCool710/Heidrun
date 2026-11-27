@@ -441,23 +441,22 @@ fun IrcViewModel.startDccChatFlow(targetNick: String, secure: Boolean? = null, n
         return
     }
 
-    // Active DCC CHAT requires us to listen for the peer to connect in. A CONNECT-only
-    // proxy can't do that, and listening locally while proxied would expose our real
-    // address. There's no passive/reverse CHAT equivalent that's widely supported, so
-    // refuse outright while a proxy is active.
-    if (isProxiedNetwork(netId)) {
-        append(bufKey(netId, "*server*"), from = "DCC",
-            text = appContext.getString(R.string.vm_dcc_chat_proxy),
-            isHighlight = true)
-        return
-    }
-
     val key = findDccChatKey(netId, peer)
     openBuffer(key)
 
     val minP = st.settings.dccIncomingPortMin
     val maxP = st.settings.dccIncomingPortMax
     val useTls = secure ?: st.settings.dccSecure
+
+    // Active DCC CHAT needs us to listen for the peer. A CONNECT-only proxy can't, and listening
+    // outside it would expose our real address, so through a proxy, or when sends are set to
+    // passive, offer passive: the peer listens, and we connect out (through the proxy).
+    val proxied = isProxiedNetwork(netId)
+    if (proxied || st.settings.dccSendMode == DccSendMode.PASSIVE) {
+        if (proxied) append(key, from = null, text = "*** " + appContext.getString(R.string.vm_dcc_chat_proxy), doNotify = false)
+        startPassiveDccChat(netId, peer, key, useTls, proxied)
+        return
+    }
 
     launchDccChatConnect(key) {
         try {
@@ -821,6 +820,76 @@ internal suspend fun IrcViewModel.prepareDccSendFile(uri: android.net.Uri): Prep
     PreparedDccSend(file = out, offerName = out.name)
 }
 
+/** Offer [peer] a passive DCC chat: wait for their port, then connect to it. */
+private fun IrcViewModel.startPassiveDccChat(netId: String, peer: String, key: String, useTls: Boolean, proxied: Boolean) {
+    val c = runtimes[netId]?.client ?: return
+    launchDccChatConnect(key) {
+        val token = Random.nextLong(1L, 0x7FFFFFFFL)
+        val def = CompletableDeferred<DccChatOffer>()
+        pendingPassiveDccChats[token] = IrcViewModel.PendingPassiveDccChat(peer, def)
+        try {
+            val chatVerb = if (useTls) "SCHAT" else "CHAT"
+            val secureLabel = if (useTls) " (SDCC/TLS)" else ""
+            // The address is unused in passive; through a proxy, 0 keeps ours private.
+            val ipField = if (proxied) "0" else dcc.dccAddressField()
+            c.ctcp(peer, "DCC $chatVerb chat $ipField 0 $token")
+            append(key, from = null, text = "*** " + appContext.getString(R.string.vm_dcc_chat_offering_passive, secureLabel, peer), doNotify = false)
+            val reply = withTimeoutOrNull(120_000L) { def.await() }
+                ?: throw IOException(appContext.getString(R.string.vm_dcc_chat_no_reply, peer))
+            if (proxied && isLocalHost(reply.ip)) {
+                append(key, from = null,
+                    text = "*** " + appContext.getString(R.string.vm_dcc_chat_refuse_private, peer, reply.ip),
+                    isHighlight = true)
+                return@launchDccChatConnect
+            }
+            append(key, from = null, text = "*** " + appContext.getString(R.string.vm_dcc_chat_connecting, peer, reply.ip, dccChatPortLabel(reply.port, useTls)), doNotify = false)
+            val chatProxy = withContext(Dispatchers.IO) { proxyForNetwork(netId) }
+            val socket = dcc.connectChat(reply.copy(secure = useTls), proxy = chatProxy)
+            startDccChatSession(netId, peer, key, socket)
+            appendDccTlsInfo(key, socket, server = false)
+        } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) throw t
+            if (isActive) {
+                append(key, from = null, text = "*** " + appContext.getString(R.string.vm_dcc_chat_offer_failed, t.message ?: t::class.java.simpleName), isHighlight = true)
+            }
+        } finally {
+            pendingPassiveDccChats.remove(token)
+        }
+    }
+}
+
+/** Accept a passive chat offer: listen, and answer with our port and their token. */
+private fun IrcViewModel.acceptPassiveDccChat(netId: String, offer: DccChatOffer, key: String) {
+    val st = _state.value
+    val c = runtimes[netId]?.client ?: return
+    val token = offer.token ?: return
+    if (isProxiedNetwork(netId)) {
+        append(key, from = null, text = "*** " + appContext.getString(R.string.vm_dcc_chat_passive_proxy, offer.from), isHighlight = true)
+        return
+    }
+    launchDccChatConnect(key) {
+        try {
+            val chatVerb = if (offer.secure) "SCHAT" else "CHAT"
+            val socket = dcc.startChat(
+                portMin = st.settings.dccIncomingPortMin,
+                portMax = st.settings.dccIncomingPortMax,
+                secure = offer.secure,
+                onClient = { addrField, port ->
+                    c.ctcp(offer.from, "DCC $chatVerb chat $addrField $port $token")
+                    append(key, from = null, text = "*** " + appContext.getString(R.string.vm_dcc_chat_passive_listening, offer.from, dccChatPortLabel(port, offer.secure)), doNotify = false)
+                }
+            )
+            startDccChatSession(netId, offer.from, key, socket)
+            appendDccTlsInfo(key, socket, server = true)
+        } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) throw t
+            if (isActive) {
+                append(key, from = null, text = "*** " + appContext.getString(R.string.vm_dcc_chat_connect_failed, t.message ?: t::class.java.simpleName), isHighlight = true)
+            }
+        }
+    }
+}
+
 fun IrcViewModel.acceptDccChat(offer: DccChatOffer) {
     val st = _state.value
     val netId = offer.netId.takeIf { it.isNotBlank() } ?: st.activeNetworkId ?: return
@@ -834,6 +903,11 @@ fun IrcViewModel.acceptDccChat(offer: DccChatOffer) {
 
     _state.update { st -> st.copy(dccChatOffers = st.dccChatOffers.filterNot { it == offer }) }
     openBuffer(key)
+
+    if (offer.isPassive) {
+        acceptPassiveDccChat(netId, offer, key)
+        return
+    }
 
     // See acceptDcc: a private/LAN target can't be the real peer through a proxy tunnel,
     // and dialling it would make the proxy probe its own local network. Refuse.

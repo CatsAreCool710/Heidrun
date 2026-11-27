@@ -1522,7 +1522,12 @@
     <string name="vm_status_rejected_halted">Server rejected connection: reconnect halted</string>
     <string name="vm_server_error">Server error: %1$s</string>
     <string name="vm_dcc_disabled">DCC is disabled in settings.</string>
-    <string name="vm_dcc_chat_proxy">Can\'t offer DCC CHAT while a proxy is active (it requires listening outside the tunnel). Disable the proxy for this network to use DCC CHAT.</string>
+    <string name="vm_dcc_chat_proxy">A proxy is on, so the chat is offered the passive way: the other person listens, and Heydrun connects to them through the proxy.</string>
+    <string name="vm_dcc_chat_offer_passive">Passive DCC CHAT offer from %1$s: accepting makes Heydrun wait for them to connect. Use /dcc accept %1$s or open Transfers to accept.</string>
+    <string name="vm_dcc_chat_passive_listening">Waiting for %1$s to connect on port %2$s…</string>
+    <string name="vm_dcc_chat_passive_proxy">Can\'t accept %1$s\'s passive DCC chat while a proxy is on: it needs Heydrun to listen outside the tunnel. Ask them to offer it the usual way.</string>
+    <string name="vm_dcc_chat_offering_passive">Offering passive DCC%1$s CHAT to %2$s; waiting for them to answer…</string>
+    <string name="vm_dcc_chat_no_reply">%1$s didn\'t answer the DCC chat offer.</string>
 
     <!-- IrcViewModel auth hints / reactions -->
     <string name="vm_auth_pass_rejected">Server password (PASS) rejected. If this is a bouncer profile, the password format is usually user:password or user/network:password.</string>

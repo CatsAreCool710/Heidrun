@@ -617,7 +617,8 @@ private fun ChatOfferCard(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Text(
-                    "${offer.ip}:${offer.port}",
+                    if (offer.port > 0) "${offer.ip}:${offer.port}"
+                    else stringResource(R.string.transfers_passive_port),
                     style = MaterialTheme.typography.bodySmall,
                     fontFamily = FontFamily.Monospace,
                     color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.7f),

@@ -782,6 +782,12 @@ class IrcViewModel(
     internal val pendingPassiveDccSends: MutableMap<Long, PendingPassiveDccSend> =
         java.util.concurrent.ConcurrentHashMap()
 
+    /** Our passive DCC chat offers waiting for the peer's port, by token. */
+    internal data class PendingPassiveDccChat(val target: String, val reply: CompletableDeferred<DccChatOffer>)
+
+    internal val pendingPassiveDccChats: MutableMap<Long, PendingPassiveDccChat> =
+        java.util.concurrent.ConcurrentHashMap()
+
     /**
      * Jobs for in-progress outgoing DCC sends, keyed by "$target/$filename".
      * Stored so the user can cancel a send from the Transfers screen.

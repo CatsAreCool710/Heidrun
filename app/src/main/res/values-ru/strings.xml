@@ -1535,7 +1535,12 @@
     <string name="vm_status_rejected_halted">Сервер отклонил подключение: переподключение остановлено</string>
     <string name="vm_server_error">Ошибка сервера: %1$s</string>
     <string name="vm_dcc_disabled">DCC отключён в настройках.</string>
-    <string name="vm_dcc_chat_proxy">Невозможно предложить DCC CHAT, пока активен прокси (для этого нужно слушать порт вне туннеля). Отключите прокси для этой сети, чтобы использовать DCC CHAT.</string>
+    <string name="vm_dcc_chat_proxy">Включён прокси, поэтому чат предлагается пассивно: собеседник ждёт подключения, а Heydrun подключается к нему через прокси.</string>
+    <string name="vm_dcc_chat_offer_passive">Пассивное предложение DCC CHAT от %1$s: после принятия Heydrun ждёт подключения. Примите через /dcc accept %1$s или в разделе Передачи.</string>
+    <string name="vm_dcc_chat_passive_listening">Ожидание подключения %1$s к порту %2$s…</string>
+    <string name="vm_dcc_chat_passive_proxy">Нельзя принять пассивный DCC-чат от %1$s при включённом прокси: Heydrun пришлось бы слушать вне туннеля. Попросите предложить его обычным способом.</string>
+    <string name="vm_dcc_chat_offering_passive">Предлагаю пассивный DCC%1$s CHAT для %2$s; жду ответа…</string>
+    <string name="vm_dcc_chat_no_reply">%1$s не ответил(а) на предложение DCC-чата.</string>
 
     <!-- IrcViewModel auth hints / reactions -->
     <string name="vm_auth_pass_rejected">Пароль сервера (PASS) отклонён. Если это профиль bouncer\'а, формат пароля обычно user:password или user/network:password.</string>

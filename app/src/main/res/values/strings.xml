@@ -1185,6 +1185,8 @@
     <string name="img_failed_load">Failed to load preview</string>
     <string name="img_loading">Loading preview</string>
     <string name="a11y_loading">Loading</string>
+    <string name="a11y_shown">Shown</string>
+    <string name="a11y_hidden">Hidden</string>
     <string name="img_animated">Animated image</string>
     <string name="img_too_large">Preview too large (max 5 MB)</string>
     <string name="img_no_media">No media in this tweet</string>

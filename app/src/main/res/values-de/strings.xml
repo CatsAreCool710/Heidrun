@@ -1199,6 +1199,8 @@
     <string name="img_failed_load">Vorschau konnte nicht geladen werden</string>
     <string name="img_loading">Vorschau wird geladen</string>
     <string name="a11y_loading">Wird geladen</string>
+    <string name="a11y_shown">Eingeblendet</string>
+    <string name="a11y_hidden">Ausgeblendet</string>
     <string name="img_animated">Animiertes Bild</string>
     <string name="img_too_large">Vorschau zu groß (max. 5 MB)</string>
     <string name="img_no_media">Keine Medien in diesem Tweet</string>

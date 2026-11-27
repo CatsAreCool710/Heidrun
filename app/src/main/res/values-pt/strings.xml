@@ -1199,6 +1199,8 @@
     <string name="img_failed_load">Não foi possível carregar a pré-visualização</string>
     <string name="img_loading">Carregando prévia</string>
     <string name="a11y_loading">Carregando</string>
+    <string name="a11y_shown">Visível</string>
+    <string name="a11y_hidden">Oculta</string>
     <string name="img_animated">Imagem animada</string>
     <string name="img_too_large">Pré-visualização demasiado grande (máx. 5 MB)</string>
     <string name="img_no_media">Este tweet não tem multimédia</string>

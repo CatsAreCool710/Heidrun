@@ -2513,6 +2513,9 @@ fun ChatScreen(
                     run {
                         val nicklistInteraction = remember { MutableInteractionSource() }
                         val nicklistPressed by nicklistInteraction.collectIsPressedAsState()
+                        // Whether the list is showing, as a pane or as the sheet, said with the button.
+                        val nicklistShown = if (isWide || state.settings.portraitNicklistOverlay) state.showNickList else showNickSheet
+                        val nicklistState = stringResource(if (nicklistShown) R.string.a11y_shown else R.string.a11y_hidden)
                         Box(
                             modifier = Modifier
                                 .minimumInteractiveComponentSize()
@@ -2521,7 +2524,7 @@ fun ChatScreen(
                                 .alpha(if (isChannel) 1f else 0.4f)
                                 .then(
                                     if (isChannel) {
-                                        Modifier.focusHighlight(CircleShape).clickable(
+                                        Modifier.focusHighlight(CircleShape).semantics { stateDescription = nicklistState }.clickable(
                                             role = Role.Button,
                                             interactionSource = nicklistInteraction,
                                             indication = ripple(bounded = false),

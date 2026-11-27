@@ -26,7 +26,7 @@ To send a message that starts with `/`, use `/say`. You can also make your own c
 | --- | --- |
 | `/join <channel> [key]` | Join a channel |
 | `/part [channel] [reason]` | Leave a channel |
-| `/detach [channel]` | Through ZNC or soju: leave a channel here while the bouncer stays in it and keeps its history. `/join` brings it back. Also **Detach from channel** in More actions, and a Detach action on the channel in the conversation list. |
+| `/detach [channel]` | Through ZNC or soju: leave a channel here while the bouncer stays in it and keeps its history. `/join` brings it back. Also **Detach from channel** in More actions, and, with a screen reader, a Detach action on the channel in the conversation list. |
 | `/cycle [channel]` | Rejoin a channel (part then join) |
 | `/topic [new topic]` | Show or set the channel topic |
 | `/invite <nick> [channel]` | Invite a user to a channel |

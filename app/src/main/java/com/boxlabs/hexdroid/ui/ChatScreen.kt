@@ -18,6 +18,7 @@
 
 package com.boxlabs.hexdroid.ui
 
+import android.annotation.SuppressLint
 import android.content.res.Configuration
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -227,6 +228,7 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.LocalViewConfiguration
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.toClipEntry
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
@@ -389,10 +391,11 @@ fun ChatScreen(
     val snackbarHostState = remember { androidx.compose.material3.SnackbarHostState() }
     val clipboard = LocalClipboard.current
     val cfg = LocalConfiguration.current
+    val windowDp = LocalWindowInfo.current.containerDpSize
     // Side-by-side panes by width, Material's 600 dp "medium" breakpoint, not by orientation: a
     // cover screen (the Razr's is wider than tall) is too small for them, and a tablet held
     // upright has room.
-    val isWide = cfg.screenWidthDp >= 600
+    val isWide = windowDp.width >= 600.dp
 
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
 
@@ -2658,6 +2661,8 @@ fun ChatScreen(
                             // Budget: screen height less the top bar the menu hangs from,
                             // the system bars, the menu's own 8dp top/bottom padding, and
                             // the two dividers.
+                            // The configuration's height leaves out the system bars; the window's doesn't.
+                            @SuppressLint("ConfigurationScreenWidthHeight")
                             val menuBudgetDp = (cfg.screenHeightDp - 96 - 16 - 2).toFloat()
                             val rowHeightDp = (menuBudgetDp / entries.size.coerceAtLeast(1))
                                 .coerceAtMost(34f)
@@ -3329,7 +3334,7 @@ fun ChatScreen(
                             imageVector = Icons.Default.KeyboardArrowDown,
                             // How far there is to go: the list is newest-first, so the items
                             // above the first one on screen are the newer ones.
-                            contentDescription = listState.firstVisibleItemIndex.let { newer ->
+                            contentDescription = remember(listState) { derivedStateOf { listState.firstVisibleItemIndex } }.value.let { newer ->
                                 if (newer > 0) pluralStringResource(R.plurals.chat_cd_scroll_bottom_count, newer, newer)
                                 else stringResource(R.string.chat_cd_scroll_bottom)
                             },
@@ -4228,7 +4233,7 @@ fun ChatScreen(
             // When overlay mode is on, use the persisted showNickList (same as landscape)
             if (state.settings.portraitNicklistOverlay && state.showNickList && isChannel) {
                 val density = LocalDensity.current
-                val portraitScreenW = cfg.screenWidthDp.dp
+                val portraitScreenW = windowDp.width
                 val portraitScreenWpx = with(density) { portraitScreenW.toPx().coerceAtLeast(1f) }
 
                 val minPortraitNickFrac = 0.20f
@@ -4321,8 +4326,8 @@ fun ChatScreen(
         } else {
 
             val density = LocalDensity.current
-            val screenWdp = cfg.screenWidthDp.toFloat().coerceAtLeast(1f)
-            val screenW = cfg.screenWidthDp.dp
+            val screenWdp = windowDp.width.value.coerceAtLeast(1f)
+            val screenW = windowDp.width
             val screenWpx = with(density) { screenW.toPx().coerceAtLeast(1f) }
 
             val minBufferDp = 130.dp

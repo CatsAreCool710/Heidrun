@@ -612,10 +612,10 @@ internal fun AnnotatedString.Builder.appendTimestamp(ts: String, color: Color?) 
 internal fun IrcLinkifiedText(
     text: String,
     mircColorsEnabled: Boolean,
-    ansiColorsEnabled: Boolean = false,
     linkStyle: SpanStyle,
     onAnnotationClick: (String, String) -> Unit,
     modifier: Modifier = Modifier,
+    ansiColorsEnabled: Boolean = false,
     style: androidx.compose.ui.text.TextStyle = LocalTextStyle.current,
     maxLines: Int = Int.MAX_VALUE,
     overflow: TextOverflow = TextOverflow.Clip,

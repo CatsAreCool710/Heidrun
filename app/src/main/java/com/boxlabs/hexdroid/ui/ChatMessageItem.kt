@@ -106,6 +106,7 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import com.boxlabs.hexdroid.NickStyle
@@ -499,7 +500,7 @@ internal fun SingleMessageItem(
                         .align(Alignment.CenterStart)
                         .padding(start = 4.dp)
                         .size(20.dp)
-                        .offset(x = (swipeOffsetX.value * 0.3f).dp)
+                        .offset { IntOffset((swipeOffsetX.value * 0.3f).dp.roundToPx(), 0) }
                 )
             }
 

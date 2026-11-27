@@ -50,6 +50,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.focused
 import androidx.compose.ui.semantics.selected
@@ -69,8 +70,8 @@ val RAIL_WIDTH = 260.dp
  */
 @Composable
 fun useSideRailNav(): Boolean {
-    val widthDp = LocalConfiguration.current.screenWidthDp
-    return isTvDevice() || widthDp >= 720
+    val widthDp = LocalWindowInfo.current.containerDpSize.width
+    return isTvDevice() || widthDp >= 720.dp
 }
 
 /**

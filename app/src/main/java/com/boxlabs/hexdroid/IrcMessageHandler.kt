@@ -642,7 +642,7 @@ internal suspend fun IrcClient.handleMessageCommand(
                     // the server won't send an automatic 353/366 NAMES list on JOIN when this cap is negotiated
                     if (nickEquals(nick, currentNick)
                         && !chanHist
-                        && (hasCap("soju.im/no-implicit-names") || hasCap("draft/no-implicit-names"))
+                        && (hasCap("soju.im/no-implicit-names") || hasCap("draft/no-implicit-names") || hasCap("no-implicit-names"))
                         && namesRequested.add(casefold(chan))
                     ) {
                         sendBackground("NAMES $chan")

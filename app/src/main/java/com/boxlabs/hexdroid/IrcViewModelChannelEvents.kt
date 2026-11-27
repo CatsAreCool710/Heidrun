@@ -230,7 +230,7 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
                     // once per session, so ask here. Not printed to the buffer.
                     val keyFold = namesKeyFold(ev.channel)
                     val noImplicitNames = rt?.client?.let {
-                        it.hasCap("soju.im/no-implicit-names") || it.hasCap("draft/no-implicit-names")
+                        it.hasCap("soju.im/no-implicit-names") || it.hasCap("draft/no-implicit-names") || it.hasCap("no-implicit-names")
                     } == true
                     if (rt != null && noImplicitNames && !rt.namesRequests.containsKey(keyFold)) {
                         rt.namesRequests[keyFold] = NamesRequest(replyBufferKey = chanKey, printToBuffer = false)

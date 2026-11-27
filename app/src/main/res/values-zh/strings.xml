@@ -626,6 +626,8 @@
     <string name="network_bouncer_network_label">网络名称 (可选)</string>
     <string name="network_bouncer_clientid_label">客户端 ID (可选)</string>
     <string name="network_bouncer_clientid_help">此设备的简短名称，例如 \"phone\"。ZNC 以 user@phone/network 登录，clientbuffer 等模块用它把此设备的位置与其他客户端分开保存；soju 按设备保存历史。留空则与其他客户端共享一个缓冲区。</string>
+    <string name="network_device_name">设备名称</string>
+    <string name="network_device_name_help">此设备的简短名称，例如 phone。Ergo 为你保持连接时，会按此名称记录每台设备错过的内容。Heydrun 只在 Ergo 上且使用 SASL PLAIN 时将其加到登录名中（account@phone）。</string>
     <string name="network_znc_playback_label">回放</string>
     <string name="network_znc_playback_missed">错过的消息</string>
     <string name="network_znc_playback_all">ZNC 保存的全部内容</string>

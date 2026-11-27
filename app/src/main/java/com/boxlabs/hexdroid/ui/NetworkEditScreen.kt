@@ -892,6 +892,20 @@ fun NetworkEditScreen(
                         Text(stringResource(R.string.network_detected, found), style = MaterialTheme.typography.bodyMedium)
                     }
                 }
+                // Ergo's device name, once the server has shown it's Ergo (or one is already set).
+                if (serverType == com.boxlabs.hexdroid.ServerType.DETECT && liveConn?.detectedBouncer == null &&
+                    (liveConn?.alwaysOn != null || bouncerClientId.isNotBlank())
+                ) {
+                    OutlinedTextField(
+                        value = bouncerClientId,
+                        onValueChange = { bouncerClientId = it },
+                        label = { Text(stringResource(R.string.network_device_name)) },
+                        supportingText = { Text(stringResource(R.string.network_device_name_help)) },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next, autoCorrectEnabled = false)
+                    )
+                }
                 // Ergo's always-on, offered once the server has said whether it's on.
                 liveConn?.alwaysOn?.let { on ->
                     Row(

@@ -626,6 +626,8 @@
     <string name="network_bouncer_network_label">اسم الشبكة (اختياري)</string>
     <string name="network_bouncer_clientid_label">معرّف العميل (اختياري)</string>
     <string name="network_bouncer_clientid_help">اسم قصير لهذا الجهاز، مثل \"phone\". يسجّل ZNC الدخول به بصيغة user@phone/network، وتستخدمه وحدات مثل clientbuffer لتحفظ موضع هذا الجهاز منفصلًا عن عملائك الآخرين؛ ويحفظ soju السجل لكل جهاز. اتركه فارغًا لمشاركة مخزن واحد مع عملائك الآخرين.</string>
+    <string name="network_device_name">اسم الجهاز</string>
+    <string name="network_device_name_help">اسم قصير لهذا الجهاز، مثل phone. حين يبقيك Ergo متصلًا، يتتبع ما فات كل جهاز بهذا الاسم. يضيفه Heydrun إلى تسجيل دخولك (account@phone) على Ergo فقط، ومع SASL PLAIN فقط.</string>
     <string name="network_znc_playback_label">إعادة التشغيل</string>
     <string name="network_znc_playback_missed">الرسائل الفائتة</string>
     <string name="network_znc_playback_all">كل ما احتفظ به ZNC</string>

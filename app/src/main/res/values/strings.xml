@@ -613,6 +613,8 @@
     <string name="network_bouncer_network_label">Network name (optional)</string>
     <string name="network_bouncer_clientid_label">Client ID (optional)</string>
     <string name="network_bouncer_clientid_help">A short name for this device, such as \"phone\". ZNC logs it in as user@phone/network, which modules such as clientbuffer use to keep this device\'s place apart from your other clients; soju keeps history per device. Leave blank to share one buffer with your other clients.</string>
+    <string name="network_device_name">Device name</string>
+    <string name="network_device_name_help">A short name for this device, such as phone. While Ergo keeps you connected, it tracks what each device has missed by this name. Heydrun adds it to your login (account@phone) only on Ergo, and only with SASL PLAIN.</string>
     <string name="network_znc_playback_label">Playback</string>
     <string name="network_znc_playback_missed">Missed messages</string>
     <string name="network_znc_playback_all">Everything ZNC kept</string>

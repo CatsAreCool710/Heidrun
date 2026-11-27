@@ -626,6 +626,8 @@
     <string name="network_bouncer_network_label">ネットワーク名 (任意)</string>
     <string name="network_bouncer_clientid_label">クライアント ID (任意)</string>
     <string name="network_bouncer_clientid_help">このデバイスの短い名前（\"phone\" など）。ZNC には user@phone/network としてログインし、clientbuffer などのモジュールはこれを使ってこのデバイスの位置をほかのクライアントと分けて保ちます。soju はデバイスごとに履歴を保ちます。空欄にすると、ほかのクライアントと 1 つのバッファを共有します。</string>
+    <string name="network_device_name">デバイス名</string>
+    <string name="network_device_name_help">このデバイスの短い名前（例: phone）。Ergo が接続を維持している間、この名前でデバイスごとに見逃した内容を記録します。Heydrun がログイン名に付けるのは（account@phone）、Ergo で SASL PLAIN を使う場合だけです。</string>
     <string name="network_znc_playback_label">再生</string>
     <string name="network_znc_playback_missed">見逃したメッセージ</string>
     <string name="network_znc_playback_all">ZNC が保存したすべて</string>

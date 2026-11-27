@@ -626,6 +626,8 @@
     <string name="network_bouncer_network_label">Nome da rede (opcional)</string>
     <string name="network_bouncer_clientid_label">ID do cliente (opcional)</string>
     <string name="network_bouncer_clientid_help">Um nome curto para este aparelho, como \"phone\". O ZNC o conecta como user@phone/network, que módulos como clientbuffer usam para guardar a posição deste aparelho separada dos seus outros clientes; o soju guarda o histórico por aparelho. Deixe em branco para compartilhar um buffer com seus outros clientes.</string>
+    <string name="network_device_name">Nome do dispositivo</string>
+    <string name="network_device_name_help">Um nome curto para este dispositivo, como phone. Enquanto o Ergo mantém você conectado, ele registra por esse nome o que cada dispositivo perdeu. O Heydrun o adiciona ao seu login (account@phone) só no Ergo e só com SASL PLAIN.</string>
     <string name="network_znc_playback_label">Reprodução</string>
     <string name="network_znc_playback_missed">Mensagens perdidas</string>
     <string name="network_znc_playback_all">Tudo o que o ZNC guardou</string>

@@ -189,7 +189,7 @@ SASL is recommended for bouncers. Leave the SASL username blank to use the bounc
 
 #### Ergo
 
-Ergo is an IRC server, not a bouncer, but it can keep you connected while no app is (always-on), with history kept on the server. With Server type at Detect automatically, the network editor shows **Stay connected on the server (always-on)** once connected, to turn it on or off. `/persistence` shows whether it's on, and `/persistence on`, `off` or `default` changes it. Ergo sends push notifications only while it keeps you connected, so after push is set up, Heydrun says how to turn always-on on if it's off.
+Ergo is an IRC server, not a bouncer, but it can keep you connected while no app is (always-on), with history kept on the server. With Server type at Detect automatically, the network editor shows **Stay connected on the server (always-on)** once connected, to turn it on or off. `/persistence` shows whether it's on, and `/persistence on`, `off` or `default` changes it. **Device name**, shown there too, names this phone, such as `phone`, so Ergo tracks what it missed apart from your other devices; Heydrun adds it to the login as `account@phone`, only on Ergo and only with SASL PLAIN. Ergo sends push notifications only while it keeps you connected, so after push is set up, Heydrun says how to turn always-on on if it's off.
 
 #### Push notifications through ZNC
 

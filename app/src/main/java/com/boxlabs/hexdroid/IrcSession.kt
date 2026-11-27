@@ -61,6 +61,18 @@ sealed class IrcAction {
     data class EmitSts(val port: Int?, val durationSec: Long?, val preload: Boolean) : IrcAction()
 }
 
+/**
+ * Ergo names a device by "account@device" in the SASL PLAIN login, to track what each one missed
+ * while always-on. Added only for a server that isn't a bouncer and offers draft/persistence
+ * ([caps], from CAP LS), which in practice means Ergo: another server would refuse the login.
+ */
+internal fun ergoDeviceAuthcid(authcid: String, config: IrcConfig, caps: Set<String>): String {
+    val device = config.bouncerClientId?.trim()?.takeIf { it.isNotEmpty() } ?: return authcid
+    if (config.bouncerKind != BouncerKind.NONE || config.isBouncer) return authcid
+    if (!caps.contains("draft/persistence") || '@' in authcid) return authcid
+    return "$authcid@$device"
+}
+
 class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
     /** Localized string lookup, set by IrcClient after construction. */
     var strings: StringLookup? = null
@@ -95,6 +107,13 @@ class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
     private var saslAuthFailedEmitted = false
 
     private val serverCaps = mutableSetOf<String>()
+
+    /**
+     * Ergo names a device by "account@device" in the SASL PLAIN login, to track what each one
+     * missed while always-on. Added only for a server that isn't a bouncer and offers
+     * draft/persistence, which in practice means Ergo: another server would refuse the login.
+     */
+    private fun withErgoDevice(authcid: String): String = ergoDeviceAuthcid(authcid, config, serverCaps)
     private val enabledCaps = mutableSetOf<String>()
 
     /**
@@ -780,7 +799,7 @@ class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
                     val baseAuthcid = s.authcid?.takeIf { it.isNotBlank() }
                         ?: config.username.takeIf { it.isNotBlank() && it != DEFAULT_USERNAME }
                         ?: config.nick
-                    val authcid = config.effectiveAuthIdentity(baseAuthcid)
+                    val authcid = withErgoDevice(config.effectiveAuthIdentity(baseAuthcid))
                     // RFC 4616: PLAIN carries SASLprep'd values, same as SCRAM. Without
                     // this a non-ASCII password whose keyboard emitted NFD authenticates
                     // against an NFKC-normalised server verifier and fails with a bare 904.

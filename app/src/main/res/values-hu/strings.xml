@@ -626,6 +626,8 @@
     <string name="network_bouncer_network_label">Hálózatnév (elhagyható)</string>
     <string name="network_bouncer_clientid_label">Kliens ID (elhagyható)</string>
     <string name="network_bouncer_clientid_help">Rövid név ehhez az eszközhöz, például \"phone\". A ZNC user@phone/network formában jelentkezteti be, amit a clientbufferhez hasonló modulok arra használnak, hogy ennek az eszköznek a helyét a többi kliensedtől külön tartsák; a soju eszközönként tárolja az előzményeket. Hagyd üresen, ha egy puffert akarsz megosztani a többi klienseddel.</string>
+    <string name="network_device_name">Eszköz neve</string>
+    <string name="network_device_name_help">Rövid név ennek az eszköznek, például phone. Amíg az Ergo kapcsolatban tart, e név alapján követi, mit mulasztott el az egyes eszköz. A Heydrun csak Ergón és csak SASL PLAIN esetén fűzi a bejelentkezéshez (account@phone).</string>
     <string name="network_znc_playback_label">Visszajátszás</string>
     <string name="network_znc_playback_missed">Lemaradt üzenetek</string>
     <string name="network_znc_playback_all">Minden, amit a ZNC megőrzött</string>

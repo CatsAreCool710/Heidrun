@@ -2724,6 +2724,8 @@ fun ChatScreen(
                 Surface(
                     tonalElevation = 1.dp,
                     modifier = if (canTopic) Modifier.focusHighlight().combinedClickable(
+                        // Named like the More/Less button it repeats, so the two read alike.
+                        onClickLabel = stringResource(if (topicExpanded) R.string.chat_topic_less else R.string.chat_topic_more),
                         onClick = { topicExpanded = !topicExpanded },
                         onLongClickLabel = stringResource(R.string.chat_cd_edit_topic),
                         onLongClick = { showTopicQuickEdit = true },

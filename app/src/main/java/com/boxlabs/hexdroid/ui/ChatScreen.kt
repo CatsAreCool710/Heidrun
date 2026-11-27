@@ -1836,13 +1836,16 @@ fun ChatScreen(
         }
     }
     // When the message actions close, put the screen reader back on that message; after Reply
-    // the input has it instead.
+    // the input has it instead. A dialog or sheet opened from the actions (Delete's question,
+    // who reacted, another reaction) keeps focus while it's up; the message gets it back once
+    // the last of them closes.
     var actionsMsgId by remember { mutableStateOf<Any?>(null) }
-    LaunchedEffect(longPressedMessage) {
+    val actionsChildOpen = confirmRedact != null || customReactionFor != null || reactionDetails != null
+    LaunchedEffect(longPressedMessage, actionsChildOpen) {
         val open = longPressedMessage
         if (open != null) {
             actionsMsgId = open.id
-        } else if (actionsMsgId != null) {
+        } else if (actionsMsgId != null && !actionsChildOpen) {
             if (pendingReply == null) a11yFocusKey = actionsMsgId
             actionsMsgId = null
         }

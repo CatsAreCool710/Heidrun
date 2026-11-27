@@ -1236,3 +1236,14 @@ internal fun SpacingStepRow(
         }
     }
 }
+
+/** Give up the folder grant for [old] unless [stillUsed] (the other folder setting) is the same tree. */
+internal fun releaseFolderGrant(ctx: android.content.Context, old: String?, stillUsed: String?) {
+    if (old.isNullOrBlank() || old == stillUsed) return
+    runCatching {
+        ctx.contentResolver.releasePersistableUriPermission(
+            Uri.parse(old),
+            Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+        )
+    }
+}

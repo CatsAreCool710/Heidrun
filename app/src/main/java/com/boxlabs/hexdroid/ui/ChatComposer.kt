@@ -183,8 +183,9 @@ internal fun ChatComposer(
     italicActive: Boolean,
     lastCtrlAMs: Long,
     onLastCtrlAMsChange: (Long) -> Unit,
-    liveInputState: MutableState<TextFieldValue>,
-    liveSelected: String,
+    /** The current conversation and its field, read when an upload finishes (it may have changed). */
+    liveInputState: () -> MutableState<TextFieldValue>,
+    liveSelected: () -> String,
     messages: List<UiMessage>,
     netName: (String) -> String,
     networkIconOf: (String) -> String?,
@@ -659,8 +660,8 @@ internal fun ChatComposer(
                     viewModel.uploadFileToFilehost(selNetId, uri) { url, err ->
                         uploading = false
                         if (url != null) {
-                            if (liveSelected == startKey) {
-                                val target = liveInputState
+                            if (liveSelected() == startKey) {
+                                val target = liveInputState()
                                 val cur = target.value
                                 val sep = if (cur.text.isEmpty() || cur.text.endsWith(" ")) "" else " "
                                 val newText = cur.text + sep + url
@@ -678,7 +679,7 @@ internal fun ChatComposer(
                             // The "Uploading" status just goes; say it worked and where the link went.
                             viewModel.speakNow(uploadedText)
                         } else {
-                            Toast.makeText(ctxUpload, err ?: uploadFailedText, Toast.LENGTH_LONG).show()
+                            Toast.makeText(ctxUpload.applicationContext, err ?: uploadFailedText, Toast.LENGTH_LONG).show()
                         }
                     }
                 }

@@ -329,7 +329,7 @@
     <string name="setting_connect_on_boot_desc">Az eszköz újraindítása után újracsatlakoztatja az automatikus kapcsolódásra jelölt hálózatokat az alkalmazás megnyitása nélkül. Szükséges: \"Kapcsolat fenntartása\".</string>
     <string name="setting_enable_dcc">DCC bekapcsolása</string>
     <string name="setting_ctcp_replies">Válasz a CTCP-kérésekre</string>
-    <string name="setting_ctcp_replies_desc">A VERSION, TIME, PING és hasonló kérésekre adott válaszok kikapcsolása.</string>
+    <string name="setting_ctcp_replies_desc">Válaszol a VERSION, TIME, PING és hasonló kérésekre. Kapcsold ki, hogy figyelmen kívül hagyja őket.</string>
     <string name="setting_show_nick_icons">Becenév-ikonok megjelenítése</string>
 
     <!-- Settings categories -->

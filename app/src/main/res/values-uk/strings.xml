@@ -329,7 +329,7 @@
     <string name="setting_connect_on_boot_desc">Після перезавантаження пристрою повторно підключає мережі з автопідключенням, не відкриваючи додаток. Потрібно \"Підтримувати з\'єднання активним\".</string>
     <string name="setting_enable_dcc">Увімкнути DCC</string>
     <string name="setting_ctcp_replies">Відповідати на запити CTCP</string>
-    <string name="setting_ctcp_replies_desc">Вимкнути відповіді на VERSION, TIME, PING тощо.</string>
+    <string name="setting_ctcp_replies_desc">Відповідає на запити VERSION, TIME, PING тощо. Вимкніть, щоб їх ігнорувати.</string>
     <string name="setting_show_nick_icons">Показувати значки ніків</string>
 
     <!-- Settings categories -->

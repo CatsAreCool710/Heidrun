@@ -329,7 +329,7 @@
     <string name="setting_connect_on_boot_desc">After the device reboots, reconnect the networks marked auto-connect without opening the app. Requires \"Keep the connection alive\".</string>
     <string name="setting_enable_dcc">Enable DCC</string>
     <string name="setting_ctcp_replies">Answer CTCP requests</string>
-    <string name="setting_ctcp_replies_desc">Disable replies to VERSION, TIME, PING and similar.</string>
+    <string name="setting_ctcp_replies_desc">Replies to VERSION, TIME, PING and similar requests. Turn off to ignore them.</string>
     <string name="setting_show_nick_icons">Show nick icons</string>
     <string name="setting_webpush">Push notifications</string>
     <string name="setting_webpush_desc">Let servers that support it deliver messages through a push distributor, so you can be notified without keeping a connection open.</string>

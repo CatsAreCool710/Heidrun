@@ -329,7 +329,7 @@
     <string name="setting_connect_on_boot_desc">Nach einem Neustart des Geräts die als automatisch verbinden markierten Netzwerke wieder verbinden, ohne die App zu öffnen. Erfordert \"Verbindung aufrechterhalten\".</string>
     <string name="setting_enable_dcc">DCC aktivieren</string>
     <string name="setting_ctcp_replies">Auf CTCP-Anfragen antworten</string>
-    <string name="setting_ctcp_replies_desc">Antworten auf VERSION, TIME, PING und Ähnliches deaktivieren.</string>
+    <string name="setting_ctcp_replies_desc">Beantwortet VERSION, TIME, PING und ähnliche Anfragen. Ausschalten, um sie zu ignorieren.</string>
     <string name="setting_show_nick_icons">Nick-Symbole anzeigen</string>
 
     <!-- Settings categories -->

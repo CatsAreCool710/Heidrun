@@ -329,7 +329,7 @@
     <string name="setting_connect_on_boot_desc">기기가 재부팅된 뒤 앱을 열지 않고도 자동 연결로 표시된 네트워크에 다시 연결합니다. \"연결 유지\"가 필요합니다.</string>
     <string name="setting_enable_dcc">DCC 활성화</string>
     <string name="setting_ctcp_replies">CTCP 요청에 응답</string>
-    <string name="setting_ctcp_replies_desc">VERSION, TIME, PING 등에 대한 응답을 끕니다.</string>
+    <string name="setting_ctcp_replies_desc">VERSION, TIME, PING 등의 요청에 응답합니다. 끄면 무시합니다.</string>
     <string name="setting_show_nick_icons">닉 아이콘 표시</string>
 
     <!-- Settings categories -->

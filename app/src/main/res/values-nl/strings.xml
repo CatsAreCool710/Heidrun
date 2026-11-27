@@ -329,7 +329,7 @@
     <string name="setting_connect_on_boot_desc">Nadat het apparaat opnieuw is opgestart, worden de netwerken met automatisch verbinden hersteld zonder de app te openen. Vereist \"Verbinding actief houden\".</string>
     <string name="setting_enable_dcc">DCC inschakelen</string>
     <string name="setting_ctcp_replies">Reageren op CTCP-verzoeken</string>
-    <string name="setting_ctcp_replies_desc">Antwoorden op VERSION, TIME, PING en dergelijke uitschakelen.</string>
+    <string name="setting_ctcp_replies_desc">Beantwoordt VERSION, TIME, PING en vergelijkbare verzoeken. Zet uit om ze te negeren.</string>
     <string name="setting_show_nick_icons">Nick-pictogrammen tonen</string>
 
     <!-- Settings categories -->

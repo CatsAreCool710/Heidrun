@@ -329,7 +329,7 @@
     <string name="setting_connect_on_boot_desc">Après le redémarrage de l\'appareil, les réseaux marqués en auto-connexion sont reconnectés sans ouvrir l\'application. Nécessite \"Maintenir la connexion active\".</string>
     <string name="setting_enable_dcc">Activer DCC</string>
     <string name="setting_ctcp_replies">Répondre aux requêtes CTCP</string>
-    <string name="setting_ctcp_replies_desc">Désactive les réponses à VERSION, TIME, PING et similaires.</string>
+    <string name="setting_ctcp_replies_desc">Répond à VERSION, TIME, PING et aux requêtes similaires. Désactivez pour les ignorer.</string>
     <string name="setting_show_nick_icons">Afficher les icônes de pseudo</string>
 
     <!-- Settings categories -->

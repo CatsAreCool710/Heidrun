@@ -329,7 +329,7 @@
     <string name="setting_connect_on_boot_desc">Cihaz yeniden başladıktan sonra, otomatik bağlan olarak işaretlenen ağlara uygulamayı açmadan yeniden bağlanır. \"Bağlantıyı canlı tut\" gerekir.</string>
     <string name="setting_enable_dcc">DCC\'yi etkinleştir</string>
     <string name="setting_ctcp_replies">CTCP isteklerini yanıtla</string>
-    <string name="setting_ctcp_replies_desc">VERSION, TIME, PING ve benzerlerine verilen yanıtları kapatır.</string>
+    <string name="setting_ctcp_replies_desc">VERSION, TIME, PING ve benzeri isteklere yanıt verir. Yok saymak için kapatın.</string>
     <string name="setting_show_nick_icons">Takma ad simgelerini göster</string>
 
     <!-- Settings categories -->

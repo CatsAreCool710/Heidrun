@@ -1,0 +1,505 @@
+/*
+* HexDroidIRC - An IRC Client for Android
+* Copyright (C) 2026 boxlabs
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*
+* You should have received a copy of the GNU General Public License
+* along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+package com.boxlabs.hexdroid.ui
+
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Chat
+import androidx.compose.material.icons.automirrored.filled.SendToMobile
+import androidx.compose.material.icons.filled.AlternateEmail
+import androidx.compose.material.icons.filled.Block
+import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.DownloadDone
+import androidx.compose.material.icons.filled.Gavel
+import androidx.compose.material.icons.filled.NotificationsActive
+import androidx.compose.material.icons.filled.NotificationsOff
+import androidx.compose.material.icons.filled.PersonSearch
+import androidx.compose.material.icons.filled.RecordVoiceOver
+import androidx.compose.material.icons.filled.Shield
+import androidx.compose.material.icons.filled.Terminal
+import androidx.compose.material.icons.filled.VisibilityOff
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.FilterQuality
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.paneTitle
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.material.icons.filled.PersonAdd
+import androidx.compose.material.icons.filled.PersonRemove
+import com.boxlabs.hexdroid.addToNotifyList
+import com.boxlabs.hexdroid.removeFromNotifyList
+import com.boxlabs.hexdroid.R
+import com.boxlabs.hexdroid.UiState
+
+/** A person's actions (open a conversation, whois, mention, DCC, ignore, op tools) as a bottom sheet. Moved from ChatScreen. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun NickActionsSheet(
+    awayNicks: Set<String>,
+    botNicks: Set<String>,
+    canBan: Boolean,
+    canKick: Boolean,
+    canMode: Boolean,
+    confirmAutoAcceptForState: androidx.compose.runtime.MutableState<String?>,
+    isChannel: Boolean,
+    mention: (String) -> Unit,
+    metadataAvatars: Map<String, String>,
+    metadataDisplayNames: Map<String, String>,
+    metadataStatuses: Map<String, String>,
+    myNick: String,
+    nickDisplayByBase: Map<String, String>,
+    nickPrefix: (String) -> Char?,
+    onDccChat: Function1<String, Unit>?,
+    onDccSendFile: Function1<String, Unit>?,
+    onIgnoreNick: (String, String) -> Unit,
+    onIgnoreNotifications: (String, String) -> Unit,
+    onSelectBuffer: (String) -> Unit,
+    onSend: (String) -> Unit,
+    onSetDccAutoAccept: (String, String, Boolean) -> Unit,
+    onUnignoreNick: (String, String) -> Unit,
+    onUnignoreNotifications: (String, String) -> Unit,
+    onWhois: (String) -> Unit,
+    opsNickState: androidx.compose.runtime.MutableState<String>,
+    opsReasonState: androidx.compose.runtime.MutableState<String>,
+    selBufName: String,
+    selNetId: String,
+    selectedNick: String,
+    showChanOpsState: androidx.compose.runtime.MutableState<Boolean>,
+    showNickActionsState: androidx.compose.runtime.MutableState<Boolean>,
+    state: UiState,
+    viewModel: com.boxlabs.hexdroid.IrcViewModel?,
+) {
+    var confirmAutoAcceptFor by confirmAutoAcceptForState
+    var opsNick by opsNickState
+    var opsReason by opsReasonState
+    var showChanOps by showChanOpsState
+    var showNickActions by showNickActionsState
+    if (showNickActions && selectedNick.isNotBlank()) {
+        val dccEnabled = state.settings.dccEnabled
+        val dccSecure  = state.settings.dccSecure
+        // Named as a pane, so the screen reader says which sheet opened.
+        val sheetTitle = selectedNick
+        ModalBottomSheet(onDismissRequest = { showNickActions = false }, modifier = Modifier.semantics { paneTitle = sheetTitle }) {
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    .navigationBarsPadding()
+                    .verticalScroll(rememberScrollState())
+                    .padding(bottom = 16.dp),
+                verticalArrangement = Arrangement.spacedBy(0.dp)
+            ) {
+                // Header
+                Row(
+                    Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp, vertical = 12.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    val sheetBase = selectedNick.lowercase()
+                    val sheetAvatar = metadataAvatars[sheetBase]
+                    val sheetDisplayName = metadataDisplayNames[sheetBase]
+                        ?.takeIf { !it.equals(selectedNick, ignoreCase = true) }
+                    val sheetStatus = metadataStatuses[sheetBase]
+                    val sheetAway = awayNicks.contains(sheetBase)
+                    val sheetBot = botNicks.contains(sheetBase)
+                    val sheetExtra = state.connections[selNetId]?.extraMetadata?.get(sheetBase) ?: emptyMap()
+                    val sheetUri = androidx.compose.ui.platform.LocalUriHandler.current
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        modifier = Modifier.weight(1f),
+                    ) {
+                        // Avatar (draft/metadata-2), gated identically to the message rows:
+                        // only when image previews are on and this profile is unproxied.
+                        if (sheetAvatar != null) {
+                            var bmp by remember(sheetAvatar) { mutableStateOf(RemoteImage.cached(sheetAvatar)) }
+                            LaunchedEffect(sheetAvatar) { if (bmp == null) bmp = RemoteImage.fetch(sheetAvatar) }
+                            bmp?.let {
+                                Image(
+                                    bitmap = it,
+                                    contentDescription = null,
+                                    filterQuality = FilterQuality.High,
+                                    contentScale = ContentScale.Crop,
+                                    modifier = Modifier.size(44.dp).clip(CircleShape),
+                                )
+                            }
+                        }
+                        Column {
+                            Text(
+                                selectedNick,
+                                style = MaterialTheme.typography.titleLarge,
+                                modifier = Modifier.semantics { heading() },
+                            )
+                            if (sheetBot) {
+                                Text(
+                                    stringResource(R.string.nick_bot),
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = botLabelColour(),
+                                )
+                            }
+                            if (sheetDisplayName != null) {
+                                Text(
+                                    sheetDisplayName,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                            sheetExtra["pronouns"]?.let { pr ->
+                                Text(
+                                    pr,
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                            if (sheetAway) {
+                                Text(
+                                    stringResource(R.string.nick_away),
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            } else if (sheetStatus != null) {
+                                Text(
+                                    sheetStatus,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                            sheetExtra["bio"]?.let { bio ->
+                                Text(
+                                    bio,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.padding(top = 2.dp),
+                                )
+                            }
+                            sheetExtra["homepage"]?.takeIf { it.startsWith("http://") || it.startsWith("https://") }?.let { hp ->
+                                Text(
+                                    hp,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.primary,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier
+                                        .padding(top = 2.dp)
+                                        .focusHighlight(RoundedCornerShape(4.dp))
+                                        .clickable { runCatching { sheetUri.openUri(hp) } },
+                                )
+                            }
+                        }
+                    }
+                    // Show mode badge if nick has a prefix (e.g. @, +)
+                    val dispNick = nickDisplayByBase[selectedNick.lowercase()]
+                    val prefix = dispNick?.let { nickPrefix(it) }
+                    if (prefix != null) {
+                        // Translated, as it is read aloud too.
+                        val badgeLabel = nickModeName(prefix) ?: prefix.toString()
+                        val badgeColor = when (prefix) {
+                            // Dark enough for the white rank text (4.5:1 or more).
+                            '~' -> Color(0xFFB3401A)
+                            '&' -> Color(0xFFC62828)
+                            '@' -> Color(0xFF1565C0)
+                            '%' -> Color(0xFF2E7D32)
+                            '+' -> Color(0xFF616161)
+                            else -> MaterialTheme.colorScheme.surfaceVariant
+                        }
+                        Surface(
+                            shape = RoundedCornerShape(4.dp),
+                            color = badgeColor
+                        ) {
+                            Text(
+                                badgeLabel,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = Color.White,
+                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                            )
+                        }
+                    }
+                }
+                HorizontalDivider()
+
+                // ── Communication ───────────────────────────────────────────
+                @Composable
+                fun ActionRow(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, subtitle: String? = null, enabled: Boolean = true, tint: Color = MaterialTheme.colorScheme.onSurface, onClick: () -> Unit) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .focusHighlight(RoundedCornerShape(8.dp))
+                            // Disabled rows say so, rather than only looking faded.
+                            .clickable(enabled = enabled, onClick = onClick)
+                            .padding(horizontal = 16.dp, vertical = 12.dp)
+                            .alpha(if (enabled) 1f else 0.38f),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(16.dp)
+                    ) {
+                        Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(22.dp))
+                        Column(Modifier.weight(1f)) {
+                            Text(label, style = MaterialTheme.typography.bodyLarge)
+                            if (subtitle != null) Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
+                }
+
+                ActionRow(
+                    icon = Icons.AutoMirrored.Filled.Chat,
+                    label = stringResource(R.string.nick_open_query),
+                    subtitle = stringResource(R.string.nick_open_query_desc),
+                    onClick = { onSelectBuffer("$selNetId::$selectedNick"); showNickActions = false }
+                )
+                ActionRow(
+                    icon = Icons.Default.PersonSearch,
+                    label = stringResource(R.string.nick_whois),
+                    subtitle = stringResource(R.string.nick_whois_desc),
+                    onClick = { onWhois(selectedNick); showNickActions = false }
+                )
+                ActionRow(
+                    icon = Icons.Default.AlternateEmail,
+                    label = stringResource(R.string.nick_mention),
+                    subtitle = stringResource(R.string.nick_mention_desc, selectedNick),
+                    onClick = { mention(selectedNick); showNickActions = false }
+                )
+                if (viewModel != null && !selectedNick.equals(myNick, ignoreCase = true)) {
+                    val watchedNick = state.networks.firstOrNull { it.id == selNetId }?.notifyList.orEmpty()
+                        .any { it.equals(selectedNick, ignoreCase = true) }
+                    ActionRow(
+                        icon = if (watchedNick) Icons.Default.PersonRemove else Icons.Default.PersonAdd,
+                        label = stringResource(if (watchedNick) R.string.nick_notify_remove else R.string.nick_notify_add),
+                        subtitle = stringResource(if (watchedNick) R.string.nick_notify_remove_desc else R.string.nick_notify_add_desc),
+                        onClick = {
+                            if (watchedNick) viewModel.removeFromNotifyList(selNetId, selectedNick)
+                            else viewModel.addToNotifyList(selNetId, selectedNick)
+                            showNickActions = false
+                        }
+                    )
+                }
+
+                // ── DCC ─────────────────────────────────────────────────────
+                HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
+                Text(
+                    stringResource(R.string.nick_dcc_section),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
+                )
+
+                ActionRow(
+                    icon = Icons.AutoMirrored.Filled.SendToMobile,
+                    label = stringResource(R.string.nick_send_file),
+                    subtitle = when {
+                        !dccEnabled -> stringResource(R.string.nick_dcc_disabled)
+                        dccSecure   -> stringResource(R.string.nick_send_file_desc) + " (SDCC/TLS)"
+                        else        -> stringResource(R.string.nick_send_file_desc)
+                    },
+                    enabled = dccEnabled && onDccSendFile != null,
+                    tint = if (dccEnabled) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+                    onClick = {
+                        showNickActions = false
+                        onDccSendFile?.invoke(selectedNick)
+                    }
+                )
+                val autoAcceptList = state.networks.firstOrNull { it.id == selNetId }
+                    ?.dccAutoAcceptNicks.orEmpty()
+                val isAutoAccept = autoAcceptList.any { it.equals(selectedNick, ignoreCase = true) }
+
+                ActionRow(
+                    icon = if (isAutoAccept) Icons.Default.DownloadDone else Icons.Default.Download,
+                    label = if (isAutoAccept) stringResource(R.string.nick_dcc_auto_off)
+                            else stringResource(R.string.nick_dcc_auto_on),
+                    subtitle = when {
+                        !dccEnabled  -> stringResource(R.string.nick_dcc_disabled)
+                        isAutoAccept -> stringResource(R.string.nick_dcc_auto_off_desc)
+                        else         -> stringResource(R.string.nick_dcc_auto_on_desc)
+                    },
+                    enabled = dccEnabled,
+                    tint = if (isAutoAccept) MaterialTheme.colorScheme.primary
+                           else MaterialTheme.colorScheme.onSurface,
+                    onClick = {
+                        if (isAutoAccept) {
+                            // Turning trust off never needs a confirmation.
+                            onSetDccAutoAccept(selNetId, selectedNick, false)
+                            showNickActions = false
+                        } else {
+                            // Turning it on does: files will land on the device with nobody
+                            // watching, so the risk is spelled out before it takes effect.
+                            confirmAutoAcceptFor = selectedNick
+                        }
+                    }
+                )
+
+                ActionRow(
+                    icon = Icons.Default.Terminal,
+                    label = stringResource(R.string.nick_dcc_chat),
+                    subtitle = when {
+                        !dccEnabled -> stringResource(R.string.nick_dcc_disabled)
+                        dccSecure   -> stringResource(R.string.nick_dcc_chat_desc) + " (SDCC/TLS)"
+                        else        -> stringResource(R.string.nick_dcc_chat_desc)
+                    },
+                    enabled = dccEnabled && onDccChat != null,
+                    tint = if (dccEnabled) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+                    onClick = {
+                        showNickActions = false
+                        onDccChat?.invoke(selectedNick)
+                    }
+                )
+
+                // ── User management ─────────────────────────────────────────
+                HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
+
+                val ignored = state.networks.firstOrNull { it.id == selNetId }?.ignoredNicks.orEmpty()
+                val isIgnored = ignored.any { it.equals(selectedNick, ignoreCase = true) }
+                val canIgnore = !selectedNick.equals(myNick, ignoreCase = true)
+
+                ActionRow(
+                    icon = if (isIgnored) Icons.Default.VisibilityOff else Icons.Default.Block,
+                    label = if (isIgnored) stringResource(R.string.nick_unignore) else stringResource(R.string.nick_ignore),
+                    subtitle = if (isIgnored) stringResource(R.string.nick_unignore_desc) else stringResource(R.string.nick_ignore_desc),
+                    enabled = canIgnore,
+                    tint = if (isIgnored) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.onSurface,
+                    onClick = {
+                        if (isIgnored) onUnignoreNick(selNetId, selectedNick)
+                        else onIgnoreNick(selNetId, selectedNick)
+                        showNickActions = false
+                    }
+                )
+
+                // Notification mute is independent of a full ignore: the user's messages still
+                // appear in the buffer, only the highlight/PM alert is suppressed. State is the
+                // presence of an exact bare-nick entry in highlightIgnoreMasks (the same thing
+                // onIgnoreNotifications adds); hand-written glob/regex masks aren't reflected
+                // here and are left untouched by the unignore path.
+                val notifyMasks = state.networks.firstOrNull { it.id == selNetId }?.highlightIgnoreMasks.orEmpty()
+                val isNotifyIgnored = notifyMasks.any { it.trim().equals(selectedNick, ignoreCase = true) }
+
+                ActionRow(
+                    icon = if (isNotifyIgnored) Icons.Default.NotificationsActive else Icons.Default.NotificationsOff,
+                    label = if (isNotifyIgnored) stringResource(R.string.nick_unignore_notifs) else stringResource(R.string.nick_ignore_notifs),
+                    subtitle = if (isNotifyIgnored) stringResource(R.string.nick_unignore_notifs_desc) else stringResource(R.string.nick_ignore_notifs_desc),
+                    enabled = canIgnore,
+                    tint = if (isNotifyIgnored) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.onSurface,
+                    onClick = {
+                        if (isNotifyIgnored) onUnignoreNotifications(selNetId, selectedNick)
+                        else onIgnoreNotifications(selNetId, selectedNick)
+                        showNickActions = false
+                    }
+                )
+
+                // ── Channel privileges (ops only) ────────────────────────────
+                // Surfaces the +o/-o and +v/-v actions.
+                if (isChannel && (canMode || canKick) && !selectedNick.equals(myNick, ignoreCase = true)) {
+                    val targetPrefix = nickDisplayByBase[selectedNick.lowercase()]?.let { nickPrefix(it) }
+                    val hasOp    = targetPrefix in listOf('~', '&', '@')
+                    val hasVoice = targetPrefix == '+'
+
+                    HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
+                    Text(
+                        stringResource(R.string.nick_privileges),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
+                    )
+
+                    // Op / deop
+                    if (canMode) {
+                        ActionRow(
+                            icon = Icons.Default.Shield,
+                            label = if (hasOp) stringResource(R.string.nick_deop) else stringResource(R.string.nick_op),
+                            tint = if (hasOp) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.primary,
+                            onClick = {
+                                val sign = if (hasOp) "-o" else "+o"
+                                onSend("/mode $selBufName $sign $selectedNick")
+                                showNickActions = false
+                            }
+                        )
+                    }
+
+                    // Voice / devoice
+                    ActionRow(
+                        icon = Icons.Default.RecordVoiceOver,
+                        label = if (hasVoice) stringResource(R.string.nick_devoice) else stringResource(R.string.nick_voice),
+                        tint = if (hasVoice) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.primary,
+                        onClick = {
+                            val sign = if (hasVoice) "-v" else "+v"
+                            onSend("/mode $selBufName $sign $selectedNick")
+                            showNickActions = false
+                        }
+                    )
+                }
+
+                // ── Moderation (ops only) ────────────────────────────────────
+                if (isChannel && (canKick || canBan) && !selectedNick.equals(myNick, ignoreCase = true)) {
+                    HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
+                    Text(
+                        stringResource(R.string.nick_moderation),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
+                    )
+                    ActionRow(
+                        icon = Icons.Default.Gavel,
+                        label = stringResource(R.string.nick_kick_ban),
+                        subtitle = stringResource(R.string.nick_kick_ban_desc, selectedNick),
+                        tint = MaterialTheme.colorScheme.error,
+                        onClick = {
+                            opsNick = selectedNick
+                            opsReason = ""
+                            showNickActions = false
+                            showChanOps = true
+                        }
+                    )
+                }
+            }
+        }
+    }
+}

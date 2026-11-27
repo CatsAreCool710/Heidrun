@@ -396,8 +396,9 @@ internal fun IrcViewModel.stampReadMarker(key: String) {
     _state.update { st -> st.copy(buffers = st.buffers + (key to buf.copy(lastReadTimestamp = ts))) }
     val (netId, bufferName) = splitKey(key)
     val rt = runtimes[netId] ?: return
-    if (rt.client.hasCap("draft/read-marker") && !isPseudoBuffer(bufferName) && !isDccChatBufferName(bufferName)) {
-        viewModelScope.launch { rt.client.sendBackground("MARKREAD $bufferName timestamp=$ts") }
+    val verb = rt.client.readMarkerVerb()
+    if (verb != null && !isPseudoBuffer(bufferName) && !isDccChatBufferName(bufferName)) {
+        viewModelScope.launch { rt.client.sendBackground("$verb $bufferName timestamp=$ts") }
     }
 }
 
@@ -469,11 +470,11 @@ internal fun IrcViewModel.sendReadReceiptNow(key: String) {
  */
 internal fun IrcViewModel.requestQueryReadMarker(netId: String, name: String) {
     val rt = runtimes[netId] ?: return
-    if (!rt.client.hasCap("draft/read-marker")) return
+    val verb = rt.client.readMarkerVerb() ?: return
     if (name == "*server*" || isPseudoBuffer(name) || isDccChatBufferName(name)) return
     if (isChannelOnNet(netId, name)) return
     if (!rt.queryReadMarkersRequested.add(casefoldText(netId, name))) return
-    viewModelScope.launch { runCatching { rt.client.sendBackground("MARKREAD $name") } }
+    viewModelScope.launch { runCatching { rt.client.sendBackground("$verb $name") } }
 }
 
 /**

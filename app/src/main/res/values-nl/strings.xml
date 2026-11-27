@@ -983,6 +983,8 @@
     <!-- IgnoreListScreen -->
     <string name="ignore_network_label">Netwerk</string>
     <string name="ignore_list_desc">Elk item is een nick of een masker zoals *!*@example.com, zonder onderscheid tussen hoofd- en kleine letters. Kies wat elk item op dit netwerk weglaat.</string>
+    <string name="ignore_types_for">Wat te negeren van %1$s</string>
+    <string name="ignore_type_last">Geselecteerd, de enige die over is. Verwijder het item om niet meer te negeren.</string>
     <string name="ignore_list_tip">Tip: u kunt ook iemand negeren vanuit de nicklijst of door op hun naam in de chat te tikken.</string>
     <!-- ListScreen -->
     <string name="list_loading">Laden… (%1$d)</string>

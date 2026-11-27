@@ -983,6 +983,8 @@
     <!-- IgnoreListScreen -->
     <string name="ignore_network_label">Netzwerk</string>
     <string name="ignore_list_desc">Jeder Eintrag ist ein Nick oder eine Maske wie *!*@example.com, ohne Beachtung der Groß-/Kleinschreibung. Wähle, was jeder Eintrag in diesem Netzwerk ausblendet.</string>
+    <string name="ignore_types_for">Was von %1$s ignoriert wird</string>
+    <string name="ignore_type_last">Ausgewählt, als einziges übrig. Entferne den Eintrag, um nicht mehr zu ignorieren.</string>
     <string name="ignore_list_tip">Tipp: Du kannst jemanden auch über die Nickliste ignorieren oder indem du im Chat auf den Namen tippst.</string>
     <!-- ListScreen -->
     <string name="list_loading">Lädt… (%1$d)</string>

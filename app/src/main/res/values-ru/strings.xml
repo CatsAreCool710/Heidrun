@@ -983,6 +983,8 @@
     <!-- IgnoreListScreen -->
     <string name="ignore_network_label">Сеть</string>
     <string name="ignore_list_desc">Каждая запись содержит ник или маску вида *!*@example.com, без учёта регистра. Выберите, что каждая из них скрывает в этой сети.</string>
+    <string name="ignore_types_for">Что игнорировать от %1$s</string>
+    <string name="ignore_type_last">Выбрано, остался только этот. Удалите запись, чтобы перестать игнорировать.</string>
     <string name="ignore_list_tip">Подсказка: вы также можете игнорировать кого-либо из списка ников или нажав на их имя в чате.</string>
     <!-- ListScreen -->
     <string name="list_loading">Загрузка… (%1$d)</string>

@@ -983,6 +983,8 @@
     <!-- IgnoreListScreen -->
     <string name="ignore_network_label">Ağ</string>
     <string name="ignore_list_desc">Her girdi bir takma ad ya da *!*@example.com gibi bir maskedir; büyük/küçük harf ayrımı yapılmaz. Her birinin bu ağda neyi engelleyeceğini seçin.</string>
+    <string name="ignore_types_for">%1$s kaynağından yok sayılacaklar</string>
+    <string name="ignore_type_last">Seçili, kalan tek seçenek. Yok saymayı bırakmak için girişi kaldırın.</string>
     <string name="ignore_list_tip">İpucu: birini nick listesinden veya sohbetteki adına dokunarak da yoksayabilirsiniz.</string>
     <!-- ListScreen -->
     <string name="list_loading">Yükleniyor… (%1$d)</string>

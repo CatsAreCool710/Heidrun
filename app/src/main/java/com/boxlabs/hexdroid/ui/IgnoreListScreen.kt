@@ -62,6 +62,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.focused
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import com.boxlabs.hexdroid.UiState
 import androidx.compose.ui.res.stringResource
@@ -253,12 +254,21 @@ fun IgnoreListScreen(
                                             }
                                     ) { Text(stringResource(R.string.ignore_remove)) }
                                 }
+                                // The chips' label, so they're read as choices for this nick.
+                                Text(
+                                    stringResource(R.string.ignore_types_for, nick),
+                                    style = MaterialTheme.typography.bodySmall,
+                                )
+                                val lastOne = stringResource(R.string.ignore_type_last)
                                 FlowRow(
                                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                                     verticalArrangement = Arrangement.spacedBy(2.dp),
                                 ) {
                                     for ((type, label) in IGNORE_TYPE_LABELS) {
                                         val on = type in types
+                                        // The last type chosen can't be turned off: say so, where a
+                                        // tap would otherwise do nothing without a word.
+                                        val isLast = on && types.size == 1
                                         FilterChip(
                                             selected = on,
                                             // At least one type stays chosen; removing the entry is the way to drop them all.
@@ -267,7 +277,9 @@ fun IgnoreListScreen(
                                                 if (next.isNotEmpty()) onSetIgnoreTypes(selectedNetId, nick, next)
                                             },
                                             label = { Text(stringResource(label)) },
-                                            modifier = Modifier.focusHighlight(RoundedCornerShape(8.dp)),
+                                            modifier = Modifier
+                                                .focusHighlight(RoundedCornerShape(8.dp))
+                                                .then(if (isLast) Modifier.semantics { stateDescription = lastOne } else Modifier),
                                         )
                                     }
                                 }

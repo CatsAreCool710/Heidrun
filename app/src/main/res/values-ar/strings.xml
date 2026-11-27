@@ -983,6 +983,8 @@
     <!-- IgnoreListScreen -->
     <string name="ignore_network_label">الشبكة</string>
     <string name="ignore_list_desc">كل إدخال اسم مستعار أو قناع مثل *!*@example.com، دون تمييز حالة الأحرف. اختر ما يحجبه كل إدخال على هذه الشبكة.</string>
+    <string name="ignore_types_for">ما يُتجاهل من %1$s</string>
+    <string name="ignore_type_last">محدد، وهو الوحيد المتبقي. أزل الإدخال لإيقاف التجاهل.</string>
     <string name="ignore_list_tip">نصيحة: يمكنك أيضًا تجاهل شخص ما من قائمة الأسماء أو بالنقر على اسمه في الدردشة.</string>
     <!-- ListScreen -->
     <string name="list_loading">جارٍ التحميل… (%1$d)</string>

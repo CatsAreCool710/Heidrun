@@ -983,6 +983,8 @@
     <!-- IgnoreListScreen -->
     <string name="ignore_network_label">네트워크</string>
     <string name="ignore_list_desc">각 항목은 닉네임이나 *!*@example.com 같은 마스크이며 대소문자를 구분하지 않습니다. 이 네트워크에서 각 항목이 무엇을 무시할지 고르세요.</string>
+    <string name="ignore_types_for">%1$s에게서 무시할 항목</string>
+    <string name="ignore_type_last">선택됨, 남은 항목은 이것뿐입니다. 무시를 그만두려면 항목을 삭제하세요.</string>
     <string name="ignore_list_tip">팁: 닉 목록에서 또는 채팅에서 이름을 눌러 누군가를 무시할 수도 있습니다.</string>
     <!-- ListScreen -->
     <string name="list_loading">로딩 중… (%1$d)</string>

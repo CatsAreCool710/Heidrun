@@ -983,6 +983,8 @@
     <!-- IgnoreListScreen -->
     <string name="ignore_network_label">Hálózat</string>
     <string name="ignore_list_desc">Minden bejegyzés egy nick vagy egy maszk, például *!*@example.com, kis- és nagybetűtől függetlenül. Válaszd ki, mit hagy ki mindegyik ezen a hálózaton.</string>
+    <string name="ignore_types_for">Mit hagyjon figyelmen kívül tőle: %1$s</string>
+    <string name="ignore_type_last">Kiválasztva, csak ez maradt. A figyelmen kívül hagyás megszüntetéséhez töröld a bejegyzést.</string>
     <string name="ignore_list_tip">Tipp: mellőzhetsz valakit a becenévlistáról is, vagy a nevére koppintva a csevegésben.</string>
     <!-- ListScreen -->
     <string name="list_loading">Betöltés… (%1$d)</string>

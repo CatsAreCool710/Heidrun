@@ -2323,6 +2323,8 @@
     <string name="ignore_type_events">Joins, parts, quits</string>
     <string name="ignore_nick_label">Nick or nick!user@host mask</string>
     <string name="ignore_list_desc">Each entry is a nick, or a mask such as *!*@example.com, matched without regard to case. Choose what each one drops on this network.</string>
+    <string name="ignore_types_for">What to ignore from %1$s</string>
+    <string name="ignore_type_last">Selected, the only one left. Remove the entry to stop ignoring.</string>
     <string name="vm_ignore_types_usage">Add types to drop only some things: PUBLIC, MSGS, NOTICES, CTCPS, INVITES, DCC, EVENTS or ALL.</string>
     <string name="vm_backup_saved_with_passwords">Backup saved, with the passwords encrypted by your passphrase.\nCertificates are not included.</string>
     <string name="backup_export_title">Export backup</string>

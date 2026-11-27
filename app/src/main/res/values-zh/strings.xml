@@ -983,6 +983,8 @@
     <!-- IgnoreListScreen -->
     <string name="ignore_network_label">网络</string>
     <string name="ignore_list_desc">每一项是一个昵称或类似 *!*@example.com 的掩码,不区分大小写。请选择每一项在此网络上屏蔽的内容。</string>
+    <string name="ignore_types_for">要忽略 %1$s 的哪些内容</string>
+    <string name="ignore_type_last">已选择，仅剩这一项。删除该条目即可停止忽略。</string>
     <string name="ignore_list_tip">提示：您也可以从昵称列表或点击聊天中的名字来屏蔽某人。</string>
     <!-- ListScreen -->
     <string name="list_loading">加载中… (%1$d)</string>

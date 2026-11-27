@@ -983,6 +983,8 @@
     <!-- IgnoreListScreen -->
     <string name="ignore_network_label">Rede</string>
     <string name="ignore_list_desc">Cada entrada é um apelido ou uma máscara como *!*@example.com, sem diferenciar maiúsculas. Escolha o que cada uma descarta nesta rede.</string>
+    <string name="ignore_types_for">O que ignorar de %1$s</string>
+    <string name="ignore_type_last">Selecionado, o único restante. Remova a entrada para deixar de ignorar.</string>
     <string name="ignore_list_tip">Dica: também pode ignorar alguém a partir da lista de nicks ou tocando no seu nome no chat.</string>
     <!-- ListScreen -->
     <string name="list_loading">Carregando… (%1$d)</string>

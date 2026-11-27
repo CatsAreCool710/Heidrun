@@ -983,6 +983,8 @@
     <!-- IgnoreListScreen -->
     <string name="ignore_network_label">Réseau</string>
     <string name="ignore_list_desc">Chaque entrée est un pseudo ou un masque comme *!*@example.com, sans tenir compte de la casse. Choisissez ce que chacune masque sur ce réseau.</string>
+    <string name="ignore_types_for">Ce qui est ignoré de %1$s</string>
+    <string name="ignore_type_last">Sélectionné, le seul restant. Retirez l\'entrée pour ne plus ignorer.</string>
     <string name="ignore_list_tip">Conseil : vous pouvez aussi ignorer quelqu\'un depuis la liste des pseudos ou en appuyant sur son nom dans le chat.</string>
     <!-- ListScreen -->
     <string name="list_loading">Chargement… (%1$d)</string>

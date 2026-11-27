@@ -983,6 +983,8 @@
     <!-- IgnoreListScreen -->
     <string name="ignore_network_label">ネットワーク</string>
     <string name="ignore_list_desc">各項目はニック、または *!*@example.com のようなマスクで、大文字と小文字は区別しません。このネットワークで各項目が何を無視するか選んでください。</string>
+    <string name="ignore_types_for">%1$s から無視する内容</string>
+    <string name="ignore_type_last">選択中、残りはこれだけです。無視をやめるには項目を削除します。</string>
     <string name="ignore_list_tip">ヒント: ニックリストまたはチャットで名前をタップして誰かを無視することもできます。</string>
     <!-- ListScreen -->
     <string name="list_loading">読み込み中… (%1$d)</string>

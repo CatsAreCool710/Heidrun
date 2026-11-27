@@ -653,7 +653,8 @@ fun ChatScreen(
             .collect { onDraftChanged(key, it.text, it.selection.start) }
     }
     /** Non-null when the user has tapped Reply on a message: cleared after send or cancel. */
-    var pendingReply by remember(selected) { mutableStateOf<UiMessage?>(null) }
+    val pendingReplyState = remember(selected) { mutableStateOf<UiMessage?>(null) }
+    var pendingReply by pendingReplyState
     var inputHasFocus by remember { mutableStateOf(false) }
     val inputFocus = remember { FocusRequester() }
 
@@ -888,22 +889,28 @@ fun ChatScreen(
     var confirmAutoAcceptFor by remember { mutableStateOf<String?>(null) }
     var selectedNick by remember { mutableStateOf("") }
     /** Message long-pressed: shown in a small context sheet with Copy / Reply options. */
-    var longPressedMessage by remember { mutableStateOf<UiMessage?>(null) }
+    val longPressedMessageState = remember { mutableStateOf<UiMessage?>(null) }
+    var longPressedMessage by longPressedMessageState
     // Network, conversation and msgid of a message waiting on "Delete this message?".
-    var confirmRedact by remember { mutableStateOf<Triple<String, String, String>?>(null) }
+    val confirmRedactState = remember { mutableStateOf<Triple<String, String, String>?>(null) }
+    var confirmRedact by confirmRedactState
     /** msgid awaiting a typed reaction, or null when the prompt is closed. */
-    var customReactionFor by remember { mutableStateOf<String?>(null) }
+    val customReactionForState = remember { mutableStateOf<String?>(null) }
+    var customReactionFor by customReactionForState
     // The message whose reactions are being shown, and the reaction picked (null for all).
-    var reactionDetails by remember { mutableStateOf<ReactionDetailsTarget?>(null) }
+    val reactionDetailsState = remember { mutableStateOf<ReactionDetailsTarget?>(null) }
+    var reactionDetails by reactionDetailsState
 
     /** When true, message rows show checkboxes for multi-message copy selection. */
-    var copyRangeMode by remember { mutableStateOf(false) }
+    val copyRangeModeState = remember { mutableStateOf(false) }
+    var copyRangeMode by copyRangeModeState
     val copiedText = stringResource(R.string.copied)
     val announceCopied = {
         if (android.os.Build.VERSION.SDK_INT < 33) viewModel?.speakNow(copiedText)
     }
     /** IDs of messages checked in copy-range mode. */
-    var selectedMsgIds by remember { mutableStateOf(emptySet<Long>()) }
+    val selectedMsgIdsState = remember { mutableStateOf(emptySet<Long>()) }
+    var selectedMsgIds by selectedMsgIdsState
     // Ids of long messages the user has expanded. Hoisted rather than held inside the row
     // so the choice survives the row being recycled out of the LazyColumn and back.
     var expandedMsgIds by remember { mutableStateOf(emptySet<Long>()) }
@@ -5758,232 +5765,29 @@ fun ChatScreen(
 
     // Message long-press context sheet; Copy and Reply actions.
     val ctxMsg = longPressedMessage
-    if (ctxMsg != null) {
-        val plainCtx = buildString {
-            if (ctxMsg.from != null) append("<${ctxMsg.from}> ")
-            append(stripIrcFormatting(ctxMsg.text))
-        }
-        // Named as a pane, so the screen reader says which sheet opened.
-        val sheetTitle = stringResource(R.string.chat_message_actions)
-        ModalBottomSheet(onDismissRequest = { longPressedMessage = null }, modifier = Modifier.semantics { paneTitle = sheetTitle }) {
-            Column(
-                Modifier
-                    .fillMaxWidth()
-                    .navigationBarsPadding()
-                    .padding(bottom = 16.dp),
-            ) {
-                // Preview of the message being acted on
-                Text(
-                    text = plainCtx,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-                )
-                // Quick reactions; only for messages with a server msgId (requires message-tags)
-                if (ctxMsg.msgId != null) {
-                    val reactionsUnsupported = stringResource(R.string.chat_reactions_unsupported)
-                    HorizontalDivider()
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 8.dp, vertical = 4.dp),
-                        horizontalArrangement = Arrangement.SpaceEvenly,
-                    ) {
-                        for (emoji in listOf("👍", "👎", "❤️", "😂", "😮", "🎉")) {
-                            Text(
-                                text = emoji,
-                                style = MaterialTheme.typography.headlineSmall,
-                                modifier = Modifier
-                                    .focusHighlight(RoundedCornerShape(24.dp))
-                                    .clickable(
-                                        role = Role.Button,
-                                        interactionSource = remember { MutableInteractionSource() },
-                                        indication = ripple(bounded = false, radius = 24.dp),
-                                    ) {
-                                        if (hasReactionSupport) {
-                                            onSendReaction(ctxMsg.msgId, emoji, false)
-                                            longPressedMessage = null
-                                        } else {
-                                            scope.launch {
-                                                snackbarHostState.showSnackbar(
-                                                    reactionsUnsupported,
-                                                    duration = androidx.compose.material3.SnackbarDuration.Long,
-                                                )
-                                            }
-                                        }
-                                    }
-                                    .padding(8.dp),
-                            )
-                        }
-
-                        // Opens the keyboard: draft/react takes arbitrary text.
-                        Icon(
-                            imageVector = Icons.Filled.Add,
-                            contentDescription = stringResource(R.string.chat_react_custom),
-                            modifier = Modifier
-                                .focusHighlight(RoundedCornerShape(24.dp))
-                                .clickable(
-                                    role = Role.Button,
-                                    interactionSource = remember { MutableInteractionSource() },
-                                    indication = ripple(bounded = false, radius = 24.dp),
-                                ) {
-                                    if (hasReactionSupport) {
-                                        customReactionFor = ctxMsg.msgId
-                                        longPressedMessage = null
-                                    } else {
-                                        scope.launch {
-                                            snackbarHostState.showSnackbar(
-                                                reactionsUnsupported,
-                                                duration = androidx.compose.material3.SnackbarDuration.Long,
-                                            )
-                                        }
-                                    }
-                                }
-                                .padding(12.dp),
-                        )
-                    }
-                }
-                HorizontalDivider()
-                if (ctxMsg.reactions.isNotEmpty()) {
-                    val summary = remember(ctxMsg.reactions) {
-                        ctxMsg.reactions.entries
-                            .sortedWith(compareByDescending<Map.Entry<String, Set<String>>> { it.value.size }.thenBy { it.key })
-                            .joinToString("  ") { (text, nicks) -> "$text ${nicks.size}" }
-                    }
-                    ListItem(
-                        headlineContent = { Text(stringResource(R.string.chat_reactions_who)) },
-                        supportingContent = { Text(summary, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                        leadingContent = {
-                            Icon(Icons.Filled.EmojiEmotions, contentDescription = null)
-                        },
-                        modifier = Modifier.focusHighlight().clickable {
-                            reactionDetails = ReactionDetailsTarget(ctxMsg.id, null)
-                            longPressedMessage = null
-                        }
-                    )
-                }
-                // Send again, for one of ours the server refused.
-                if (ctxMsg.failed) {
-                    ListItem(
-                        headlineContent = { Text(stringResource(R.string.chat_send_again)) },
-                        leadingContent = {
-                            Icon(Icons.AutoMirrored.Filled.Send, contentDescription = null)
-                        },
-                        modifier = Modifier.focusHighlight().clickable {
-                            // "//" keeps a line that starts with "/" from running as a command.
-                            onSend(
-                                when {
-                                    ctxMsg.isAction -> "/me ${ctxMsg.text}"
-                                    ctxMsg.text.startsWith("/") -> "/${ctxMsg.text}"
-                                    else -> ctxMsg.text
-                                }
-                            )
-                            longPressedMessage = null
-                        }
-                    )
-                }
-                // Reply; only for channel/PM messages that have a real sender
-                if (ctxMsg.from != null && !ctxMsg.isMotd) {
-                    ListItem(
-                        headlineContent = { Text(stringResource(R.string.chat_reply_to, ctxMsg.from)) },
-                        leadingContent = {
-                            Icon(Icons.AutoMirrored.Filled.Reply, contentDescription = null)
-                        },
-                        modifier = Modifier.focusHighlight().clickable {
-                            pendingReply = ctxMsg
-                            longPressedMessage = null
-                        }
-                    )
-                }
-                // Delete (message-redaction) on any message in a channel or query: the server
-                // decides who may delete what, and answers FAIL REDACT when we may not. The
-                // buffer updates when the server relays the REDACT back, so a refused delete
-                // leaves the message in place. A message without a server msgid can't be named
-                // in a REDACT, so it shows the option disabled with the reason.
-                if (viewModel != null && ctxMsg.from != null && selBufName != "*server*" &&
-                    state.connections[selNetId]?.hasRedactionSupport == true
-                ) {
-                    val redactId = ctxMsg.msgId
-                    val isOwnMsg = ctxMsg.from.equals(myNick, ignoreCase = true)
-                    ListItem(
-                        headlineContent = { Text(stringResource(R.string.chat_delete_message)) },
-                        supportingContent = {
-                            Text(
-                                stringResource(
-                                    when {
-                                        redactId == null -> R.string.chat_delete_message_no_id
-                                        isOwnMsg -> R.string.chat_delete_message_desc
-                                        else -> R.string.chat_delete_message_others_desc
-                                    }
-                                )
-                            )
-                        },
-                        leadingContent = {
-                            Icon(Icons.Default.Delete, contentDescription = null)
-                        },
-                        modifier = if (redactId != null) {
-                            Modifier.focusHighlight().clickable {
-                                confirmRedact = Triple(selNetId, selBufName, redactId)
-                                longPressedMessage = null
-                            }
-                        } else {
-                            Modifier.alpha(0.5f).semantics { disabled() }
-                        }
-                    )
-                }
-                // Copy
-                ListItem(
-                    headlineContent = { Text(stringResource(R.string.copy)) },
-                    leadingContent = {
-                        Icon(Icons.Default.ContentCopy, contentDescription = null)
-                    },
-                    modifier = Modifier.focusHighlight().clickable {
-                        scope.launch {
-                            clipboard.setClipEntry(
-                                android.content.ClipData.newPlainText("", plainCtx).toClipEntry()
-                            )
-                        }
-                        announceCopied()
-                        longPressedMessage = null
-                    }
-                )
-                // Copy messages range picker
-                ListItem(
-                    headlineContent = { Text(stringResource(R.string.chat_copy_messages)) },
-                    supportingContent = { Text(stringResource(R.string.chat_copy_messages_desc)) },
-                    leadingContent = {
-                        Icon(Icons.Default.ContentCopy, contentDescription = null)
-                    },
-                    modifier = Modifier.focusHighlight().clickable {
-                        val m = longPressedMessage
-                        longPressedMessage = null
-                        copyRangeMode = true
-                        selectedMsgIds = if (m != null) setOf(m.id) else emptySet()
-                    }
-                )
-                // Links contained in the message, listed here too: a quick path from
-                // the actions sheet, alongside the inline links themselves.
-                val ctxUrls = remember(ctxMsg.id, ctxMsg.text) {
-                    messageUrls(ctxMsg.text).distinct().take(5).toList()
-                }
-                if (ctxUrls.isNotEmpty()) HorizontalDivider()
-                for (url in ctxUrls) {
-                    ListItem(
-                        headlineContent = { Text(url, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                        leadingContent = {
-                            Icon(Icons.Default.Link, contentDescription = null)
-                        },
-                        modifier = Modifier.focusHighlight().clickable {
-                            longPressedMessage = null
-                            runCatching { uriHandler.openUri(url) }
-                        }
-                    )
-                }
-            }
-        }
-    }
+    MessageActionsSheet(
+        ctxMsg = ctxMsg,
+        state = state,
+        viewModel = viewModel,
+        scope = scope,
+        snackbarHostState = snackbarHostState,
+        selNetId = selNetId,
+        selBufName = selBufName,
+        myNick = myNick,
+        hasReactionSupport = hasReactionSupport,
+        uriHandler = uriHandler,
+        clipboard = clipboard,
+        onSendReaction = onSendReaction,
+        onSend = onSend,
+        announceCopied = announceCopied,
+        longPressedMessageState = longPressedMessageState,
+        selectedMsgIdsState = selectedMsgIdsState,
+        reactionDetailsState = reactionDetailsState,
+        pendingReplyState = pendingReplyState,
+        customReactionForState = customReactionForState,
+        copyRangeModeState = copyRangeModeState,
+        confirmRedactState = confirmRedactState,
+    )
 
     if (showNotifyList && viewModel != null && selNetId.isNotBlank()) {
         val conn = state.connections[selNetId]

@@ -49,7 +49,7 @@
     <string name="done">Concluído</string>
     <string name="next">Próximo</string>
     <string name="skip">Pular</string>
-    <string name="run">Executar</string>
+    <string name="intro_tour_start">Iniciar o tour</string>
     <string name="set">Definir</string>
     <string name="reset">Redefinir</string>
     <string name="manage">Gerenciar</string>
@@ -800,7 +800,7 @@
 
     <!-- NetworkEditScreen: section headers -->
     <string name="network_section_connection">Conexão</string>
-    <string name="network_section_connection_desc">Endereço do servidor, porta, TLS</string>
+    <string name="network_section_connection_desc">Endereço do servidor, porta, TLS, tipo de servidor</string>
     <string name="network_section_identity_desc">Nick, nick alternativo, nome de utilizador, nome real</string>
     <string name="network_section_autoconnect_desc">Ligar ao iniciar, religar, palavra-passe do servidor</string>
     <string name="network_section_sasl_desc">Iniciar sessão nos serviços ao ligar</string>

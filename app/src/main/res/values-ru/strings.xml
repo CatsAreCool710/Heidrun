@@ -49,7 +49,7 @@
     <string name="done">Готово</string>
     <string name="next">Далее</string>
     <string name="skip">Пропустить</string>
-    <string name="run">Выполнить</string>
+    <string name="intro_tour_start">Начать тур</string>
     <string name="set">Установить</string>
     <string name="reset">Сбросить</string>
     <string name="manage">Управление</string>
@@ -800,7 +800,7 @@
 
     <!-- NetworkEditScreen: section headers -->
     <string name="network_section_connection">Подключение</string>
-    <string name="network_section_connection_desc">Адрес сервера, порт, TLS</string>
+    <string name="network_section_connection_desc">Адрес сервера, порт, TLS, тип сервера</string>
     <string name="network_section_identity_desc">Ник, запасной ник, имя пользователя, настоящее имя</string>
     <string name="network_section_autoconnect_desc">Подключение при запуске, переподключение, пароль сервера</string>
     <string name="network_section_sasl_desc">Вход в службы при подключении</string>

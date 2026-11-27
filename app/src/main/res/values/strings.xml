@@ -49,7 +49,7 @@
     <string name="done">Done</string>
     <string name="next">Next</string>
     <string name="skip">Skip</string>
-    <string name="run">Run</string>
+    <string name="intro_tour_start">Start tour</string>
     <string name="set">Set</string>
     <string name="reset">Reset</string>
     <string name="manage">Manage</string>
@@ -788,7 +788,7 @@
     <string name="script_pick_file_choose">Choose file</string>
     <string name="network_section_connection">Connection</string>
     <!-- Network editor section summaries -->
-    <string name="network_section_connection_desc">Server address, port, TLS</string>
+    <string name="network_section_connection_desc">Server address, port, TLS, server type</string>
     <string name="network_section_identity_desc">Nick, alt nick, username, real name</string>
     <string name="network_section_autoconnect_desc">Connect on start, reconnect, server password</string>
     <string name="network_section_sasl_desc">Log in to services on connect</string>

@@ -49,7 +49,7 @@
     <string name="done">Fertig</string>
     <string name="next">Weiter</string>
     <string name="skip">Überspringen</string>
-    <string name="run">Ausführen</string>
+    <string name="intro_tour_start">Tour starten</string>
     <string name="set">Setzen</string>
     <string name="reset">Zurücksetzen</string>
     <string name="manage">Verwalten</string>
@@ -800,7 +800,7 @@
 
     <!-- NetworkEditScreen: section headers -->
     <string name="network_section_connection">Verbindung</string>
-    <string name="network_section_connection_desc">Serveradresse, Port, TLS</string>
+    <string name="network_section_connection_desc">Serveradresse, Port, TLS, Servertyp</string>
     <string name="network_section_identity_desc">Nick, Ausweich-Nick, Benutzername, echter Name</string>
     <string name="network_section_autoconnect_desc">Beim Start verbinden, neu verbinden, Serverpasswort</string>
     <string name="network_section_sasl_desc">Beim Verbinden bei den Services anmelden</string>

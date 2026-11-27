@@ -49,7 +49,7 @@
     <string name="done">Kész</string>
     <string name="next">Következő</string>
     <string name="skip">Kihagy</string>
-    <string name="run">Futtatás</string>
+    <string name="intro_tour_start">Bemutató indítása</string>
     <string name="set">Beállít</string>
     <string name="reset">Újrakezd</string>
     <string name="manage">Kezelés</string>
@@ -800,7 +800,7 @@
 
     <!-- NetworkEditScreen: section headers -->
     <string name="network_section_connection">Kapcsolat</string>
-    <string name="network_section_connection_desc">Szervercím, port, TLS</string>
+    <string name="network_section_connection_desc">Szervercím, port, TLS, szerver típusa</string>
     <string name="network_section_identity_desc">Becenév, tartalék becenév, felhasználónév, valódi név</string>
     <string name="network_section_autoconnect_desc">Kapcsolódás indításkor, újrakapcsolódás, szerverjelszó</string>
     <string name="network_section_sasl_desc">Bejelentkezés a szolgáltatásokba kapcsolódáskor</string>

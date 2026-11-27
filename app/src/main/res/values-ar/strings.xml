@@ -49,7 +49,7 @@
     <string name="done">تم</string>
     <string name="next">التالي</string>
     <string name="skip">تخطي</string>
-    <string name="run">تشغيل</string>
+    <string name="intro_tour_start">بدء الجولة</string>
     <string name="set">تطبيق</string>
     <string name="reset">إعادة تعيين</string>
     <string name="manage">إدارة</string>
@@ -800,7 +800,7 @@
 
     <!-- NetworkEditScreen: section headers -->
     <string name="network_section_connection">الاتصال</string>
-    <string name="network_section_connection_desc">عنوان الخادم، المنفذ، TLS</string>
+    <string name="network_section_connection_desc">عنوان الخادم، المنفذ، TLS، نوع الخادم</string>
     <string name="network_section_identity_desc">النيك، النيك البديل، اسم المستخدم، الاسم الحقيقي</string>
     <string name="network_section_autoconnect_desc">الاتصال عند البدء، إعادة الاتصال، كلمة مرور الخادم</string>
     <string name="network_section_sasl_desc">تسجيل الدخول إلى الخدمات عند الاتصال</string>

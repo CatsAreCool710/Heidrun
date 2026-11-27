@@ -49,7 +49,7 @@
     <string name="done">Klaar</string>
     <string name="next">Volgende</string>
     <string name="skip">Overslaan</string>
-    <string name="run">Uitvoeren</string>
+    <string name="intro_tour_start">Rondleiding starten</string>
     <string name="set">Instellen</string>
     <string name="reset">Resetten</string>
     <string name="manage">Beheren</string>
@@ -800,7 +800,7 @@
 
     <!-- NetworkEditScreen: section headers -->
     <string name="network_section_connection">Verbinding</string>
-    <string name="network_section_connection_desc">Serveradres, poort, TLS</string>
+    <string name="network_section_connection_desc">Serveradres, poort, TLS, servertype</string>
     <string name="network_section_identity_desc">Nick, alternatieve nick, gebruikersnaam, echte naam</string>
     <string name="network_section_autoconnect_desc">Verbinden bij start, opnieuw verbinden, serverwachtwoord</string>
     <string name="network_section_sasl_desc">Bij verbinden inloggen bij services</string>

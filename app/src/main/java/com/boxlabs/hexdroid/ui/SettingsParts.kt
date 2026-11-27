@@ -580,7 +580,7 @@ internal fun IntroTourCard(onRunTour: () -> Unit) {
                 modifier = Modifier
                     .tourTarget(TourTarget.SETTINGS_RUN_TOUR)
                     .focusHighlight(RoundedCornerShape(50))
-            ) { Text(stringResource(R.string.run)) }
+            ) { Text(stringResource(R.string.intro_tour_start)) }
         }
     }
 }

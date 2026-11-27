@@ -49,7 +49,7 @@
     <string name="done">Fine</string>
     <string name="next">Avanti</string>
     <string name="skip">Salta</string>
-    <string name="run">Esegui</string>
+    <string name="intro_tour_start">Avvia il tour</string>
     <string name="set">Imposta</string>
     <string name="reset">Ripristina</string>
     <string name="manage">Gestisci</string>
@@ -800,7 +800,7 @@
 
     <!-- NetworkEditScreen: section headers -->
     <string name="network_section_connection">Connessione</string>
-    <string name="network_section_connection_desc">Indirizzo del server, porta, TLS</string>
+    <string name="network_section_connection_desc">Indirizzo del server, porta, TLS, tipo di server</string>
     <string name="network_section_identity_desc">Nick, nick alternativo, nome utente, nome reale</string>
     <string name="network_section_autoconnect_desc">Connessione all\'avvio, riconnessione, password del server</string>
     <string name="network_section_sasl_desc">Accedi ai servizi alla connessione</string>

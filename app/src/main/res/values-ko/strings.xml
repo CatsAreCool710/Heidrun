@@ -49,7 +49,7 @@
     <string name="done">완료</string>
     <string name="next">다음</string>
     <string name="skip">건너뛰기</string>
-    <string name="run">실행</string>
+    <string name="intro_tour_start">둘러보기 시작</string>
     <string name="set">설정</string>
     <string name="reset">초기화</string>
     <string name="manage">관리</string>
@@ -800,7 +800,7 @@
 
     <!-- NetworkEditScreen: section headers -->
     <string name="network_section_connection">연결</string>
-    <string name="network_section_connection_desc">서버 주소, 포트, TLS</string>
+    <string name="network_section_connection_desc">서버 주소, 포트, TLS, 서버 종류</string>
     <string name="network_section_identity_desc">닉, 대체 닉, 사용자 이름, 실명</string>
     <string name="network_section_autoconnect_desc">시작 시 연결, 재연결, 서버 비밀번호</string>
     <string name="network_section_sasl_desc">연결 시 서비스에 로그인</string>

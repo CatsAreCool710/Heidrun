@@ -49,7 +49,7 @@
     <string name="done">Tamam</string>
     <string name="next">İleri</string>
     <string name="skip">Atla</string>
-    <string name="run">Başlat</string>
+    <string name="intro_tour_start">Turu başlat</string>
     <string name="set">Uygula</string>
     <string name="reset">Sıfırla</string>
     <string name="manage">Yönet</string>
@@ -800,7 +800,7 @@
 
     <!-- NetworkEditScreen: section headers -->
     <string name="network_section_connection">Bağlantı</string>
-    <string name="network_section_connection_desc">Sunucu adresi, bağlantı noktası, TLS</string>
+    <string name="network_section_connection_desc">Sunucu adresi, bağlantı noktası, TLS, sunucu türü</string>
     <string name="network_section_identity_desc">Takma ad, yedek takma ad, kullanıcı adı, gerçek ad</string>
     <string name="network_section_autoconnect_desc">Başlangıçta bağlan, yeniden bağlan, sunucu şifresi</string>
     <string name="network_section_sasl_desc">Bağlanırken servislere giriş yap</string>

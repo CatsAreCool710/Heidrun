@@ -49,7 +49,7 @@
     <string name="done">完成</string>
     <string name="next">下一步</string>
     <string name="skip">跳过</string>
-    <string name="run">运行</string>
+    <string name="intro_tour_start">开始导览</string>
     <string name="set">设置</string>
     <string name="reset">重置</string>
     <string name="manage">管理</string>
@@ -800,7 +800,7 @@
 
     <!-- NetworkEditScreen: section headers -->
     <string name="network_section_connection">连接</string>
-    <string name="network_section_connection_desc">服务器地址、端口、TLS</string>
+    <string name="network_section_connection_desc">服务器地址、端口、TLS、服务器类型</string>
     <string name="network_section_identity_desc">昵称、备用昵称、用户名、真实姓名</string>
     <string name="network_section_autoconnect_desc">启动时连接、重新连接、服务器密码</string>
     <string name="network_section_sasl_desc">连接时登录服务</string>

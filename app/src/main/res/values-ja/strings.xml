@@ -49,7 +49,7 @@
     <string name="done">完了</string>
     <string name="next">次へ</string>
     <string name="skip">スキップ</string>
-    <string name="run">実行</string>
+    <string name="intro_tour_start">ツアーを開始</string>
     <string name="set">設定</string>
     <string name="reset">リセット</string>
     <string name="manage">管理</string>
@@ -800,7 +800,7 @@
 
     <!-- NetworkEditScreen: section headers -->
     <string name="network_section_connection">接続</string>
-    <string name="network_section_connection_desc">サーバーアドレス、ポート、TLS</string>
+    <string name="network_section_connection_desc">サーバーアドレス、ポート、TLS、サーバーの種類</string>
     <string name="network_section_identity_desc">ニック、代替ニック、ユーザー名、本名</string>
     <string name="network_section_autoconnect_desc">起動時に接続、再接続、サーバーパスワード</string>
     <string name="network_section_sasl_desc">接続時にサービスへログイン</string>

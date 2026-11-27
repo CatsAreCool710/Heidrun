@@ -539,7 +539,7 @@
     <string name="transfers_dcc_passive_desc">سلبي: اطلب من المستقبل فتح منفذ، ثم أنت تتصل به.</string>
     <string name="transfers_chat_offers_section">عروض الدردشة الواردة</string>
     <string name="transfers_unknown_size">حجم غير معروف</string>
-    <string name="transfers_passive_port">سلبي (انتظار المنفذ)</string>
+    <string name="transfers_passive_port">سلبي: يستمع Heydrun عند القبول</string>
     <string name="transfers_error">خطأ: %1$s</string>
     <string name="transfers_direction_in">وارد</string>
     <string name="transfers_direction_out">صادر</string>

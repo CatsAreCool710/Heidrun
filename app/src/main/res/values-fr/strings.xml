@@ -539,7 +539,7 @@
     <string name="transfers_dcc_passive_desc">Passif : demander au destinataire d\'ouvrir un port, puis se connecter.</string>
     <string name="transfers_chat_offers_section">Offres de chat entrantes</string>
     <string name="transfers_unknown_size">taille inconnue</string>
-    <string name="transfers_passive_port">passif (attente du port)</string>
+    <string name="transfers_passive_port">passif : Heydrun écoute quand vous acceptez</string>
     <string name="transfers_error">Erreur : %1$s</string>
     <string name="transfers_direction_in">Entrant</string>
     <string name="transfers_direction_out">Sortant</string>

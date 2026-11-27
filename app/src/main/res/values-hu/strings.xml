@@ -539,7 +539,7 @@
     <string name="transfers_dcc_passive_desc">Passzív: portnyitási kérés küldése a fogadónak, majd csatlakozás hozzá.</string>
     <string name="transfers_chat_offers_section">Bejövő csevegési kérelmek</string>
     <string name="transfers_unknown_size">ismeretlen méret</string>
-    <string name="transfers_passive_port">passzív (várakozás portra)</string>
+    <string name="transfers_passive_port">passzív: a Heydrun figyel, ha elfogadod</string>
     <string name="transfers_error">Hiba: %1$s</string>
     <string name="transfers_direction_in">Bejövő</string>
     <string name="transfers_direction_out">Kimenő</string>

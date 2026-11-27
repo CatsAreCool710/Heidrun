@@ -539,7 +539,7 @@
     <string name="transfers_dcc_passive_desc">パッシブ: 受信者にポートを開くよう求め、その後接続します。</string>
     <string name="transfers_chat_offers_section">受信チャットオファー</string>
     <string name="transfers_unknown_size">サイズ不明</string>
-    <string name="transfers_passive_port">パッシブ（ポート待機中）</string>
+    <string name="transfers_passive_port">パッシブ: 承諾すると Heydrun が接続を待ちます</string>
     <string name="transfers_error">エラー: %1$s</string>
     <string name="transfers_direction_in">受信</string>
     <string name="transfers_direction_out">送信</string>

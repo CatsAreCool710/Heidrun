@@ -539,7 +539,7 @@
     <string name="transfers_dcc_passive_desc">Pasif: alıcıdan bir port açmasını iste, ardından sen bağlan.</string>
     <string name="transfers_chat_offers_section">Gelen sohbet teklifleri</string>
     <string name="transfers_unknown_size">bilinmeyen boyut</string>
-    <string name="transfers_passive_port">pasif (port bekleniyor)</string>
+    <string name="transfers_passive_port">pasif: kabul ettiğinizde Heydrun dinler</string>
     <string name="transfers_error">Hata: %1$s</string>
     <string name="transfers_direction_in">Gelen</string>
     <string name="transfers_direction_out">Giden</string>

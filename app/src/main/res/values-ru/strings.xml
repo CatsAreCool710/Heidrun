@@ -539,7 +539,7 @@
     <string name="transfers_dcc_passive_desc">Пассивный: запросить у получателя открытие порта, затем подключиться.</string>
     <string name="transfers_chat_offers_section">Входящие предложения чата</string>
     <string name="transfers_unknown_size">неизвестный размер</string>
-    <string name="transfers_passive_port">пассивный (ожидание порта)</string>
+    <string name="transfers_passive_port">пассивный: Heydrun ждёт подключения, когда вы примете</string>
     <string name="transfers_error">Ошибка: %1$s</string>
     <string name="transfers_direction_in">Входящий</string>
     <string name="transfers_direction_out">Исходящий</string>

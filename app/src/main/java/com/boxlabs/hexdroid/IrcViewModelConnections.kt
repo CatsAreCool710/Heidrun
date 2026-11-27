@@ -635,10 +635,10 @@ internal fun IrcViewModel.appendConnStatus(
                     val tail = buf.messages.subList(tailStart, buf.messages.size)
                     val idxInTail = tail.indexOfLast { it.from == from && it.text == expectedText }
                     if (idxInTail < 0) return@update st
-                        val realIdx = tailStart + idxInTail
-                        val updated = buf.messages[realIdx].copy(text = newText)
-                        collapsed = true
-                        st.copy(buffers = st.buffers + (bufferKey to buf.copy(log = buf.log.replaceAt(realIdx, updated))))
+                    val realIdx = tailStart + idxInTail
+                    val updated = buf.messages[realIdx].copy(text = newText)
+                    collapsed = true
+                    st.copy(buffers = st.buffers + (bufferKey to buf.copy(log = buf.log.replaceAt(realIdx, updated))))
                 }
                 if (collapsed) {
                     lastConnStatusLine[netId] = prev.copy(count = newCount, lastSeenMs = now)

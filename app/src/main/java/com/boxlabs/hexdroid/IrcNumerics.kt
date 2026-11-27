@@ -77,47 +77,47 @@ internal fun IrcClient.buildNumericHandlers(
         // Let SASL/services nick-reclaim and a fast ghost ping-timeout settle first.
         delay(ConnectionConstants.NICK_RECLAIM_INITIAL_DELAY_MS)
         if (userClosing || !nickRegainEnabled || !nickEquals(currentNick, fallback)) return
-            if (nickEquals(currentNick, target)) {
-                send(IrcEvent.ServerText("*** " + tr(R.string.core_regained_nick, target), code = "NICK"))
-                return
-            }
+        if (nickEquals(currentNick, target)) {
+            send(IrcEvent.ServerText("*** " + tr(R.string.core_regained_nick, target), code = "NICK"))
+            return
+        }
 
-            // First attempt
-            send(IrcEvent.ServerText("*** " + tr(R.string.core_regaining_nick, target), code = "NICK"))
-            runCatching { writeLine("NICK $target") }
-            delay(ConnectionConstants.NICK_RECLAIM_RESPONSE_GRACE_MS)
-            if (nickChangeRefused) return
-            if (nickEquals(currentNick, target)) {
-                send(IrcEvent.ServerText("*** " + tr(R.string.core_regained_nick, target), code = "NICK"))
-                return
-            }
-            if (userClosing || !nickEquals(currentNick, fallback)) return
+        // First attempt
+        send(IrcEvent.ServerText("*** " + tr(R.string.core_regaining_nick, target), code = "NICK"))
+        runCatching { writeLine("NICK $target") }
+        delay(ConnectionConstants.NICK_RECLAIM_RESPONSE_GRACE_MS)
+        if (nickChangeRefused) return
+        if (nickEquals(currentNick, target)) {
+            send(IrcEvent.ServerText("*** " + tr(R.string.core_regained_nick, target), code = "NICK"))
+            return
+        }
+        if (userClosing || !nickEquals(currentNick, fallback)) return
 
-                // Didn't free up immediately, almost always our own lingering session, which won't
-                // release the nick until the server times it out (~180s).
-                send(IrcEvent.ServerText(
-                    "*** " + tr(R.string.core_nick_still_in_use, target), code = "NICK"))
+            // Didn't free up immediately, almost always our own lingering session, which won't
+            // release the nick until the server times it out (~180s).
+            send(IrcEvent.ServerText(
+                "*** " + tr(R.string.core_nick_still_in_use, target), code = "NICK"))
 
-                val deadline = System.currentTimeMillis() + ConnectionConstants.NICK_RECLAIM_TOTAL_WINDOW_MS
-                while (System.currentTimeMillis() < deadline) {
-                    delay(ConnectionConstants.NICK_RECLAIM_RETRY_INTERVAL_MS)
-                    if (userClosing || nickChangeRefused || !nickRegainEnabled) return
-                        if (nickEquals(currentNick, target)) {
-                            send(IrcEvent.ServerText("*** " + tr(R.string.core_regained_nick, target), code = "NICK"))
-                            return
-                        }
-                        // Don't fight a deliberate /nick or a server-forced rename.
-                        if (!nickEquals(currentNick, fallback)) return
-                            runCatching { writeLine("NICK $target") }
-                            delay(ConnectionConstants.NICK_RECLAIM_RESPONSE_GRACE_MS)
-                            if (nickEquals(currentNick, target)) {
-                                send(IrcEvent.ServerText("*** " + tr(R.string.core_regained_nick, target), code = "NICK"))
-                                return
-                            }
+            val deadline = System.currentTimeMillis() + ConnectionConstants.NICK_RECLAIM_TOTAL_WINDOW_MS
+            while (System.currentTimeMillis() < deadline) {
+                delay(ConnectionConstants.NICK_RECLAIM_RETRY_INTERVAL_MS)
+                if (userClosing || nickChangeRefused || !nickRegainEnabled) return
+                if (nickEquals(currentNick, target)) {
+                    send(IrcEvent.ServerText("*** " + tr(R.string.core_regained_nick, target), code = "NICK"))
+                    return
                 }
-                send(IrcEvent.ServerText(
-                    "*** " + tr(R.string.core_nick_gave_up, target),
-                    code = "NICK"))
+                // Don't fight a deliberate /nick or a server-forced rename.
+                if (!nickEquals(currentNick, fallback)) return
+                runCatching { writeLine("NICK $target") }
+                delay(ConnectionConstants.NICK_RECLAIM_RESPONSE_GRACE_MS)
+                if (nickEquals(currentNick, target)) {
+                    send(IrcEvent.ServerText("*** " + tr(R.string.core_regained_nick, target), code = "NICK"))
+                    return
+                }
+            }
+            send(IrcEvent.ServerText(
+                "*** " + tr(R.string.core_nick_gave_up, target),
+                code = "NICK"))
     }
 
     val numericHandlers: Map<String, NumericHandler> = mapOf(

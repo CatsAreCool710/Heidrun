@@ -114,91 +114,91 @@ fun AppRoot(
         }
     }
 
-	val bouncerActions = remember(vm) {
-		BouncerNetworkActions(
-			refresh = vm::refreshBouncerNetworks,
-			import = vm::cloneBouncerNetwork,
-			importAll = vm::importAllBouncerNetworks,
-			add = vm::addBouncerNetwork,
-			edit = vm::editBouncerNetwork,
-			delete = vm::deleteBouncerNetwork,
-		)
-	}
+    val bouncerActions = remember(vm) {
+        BouncerNetworkActions(
+            refresh = vm::refreshBouncerNetworks,
+            import = vm::cloneBouncerNetwork,
+            importAll = vm::importAllBouncerNetworks,
+            add = vm::addBouncerNetwork,
+            edit = vm::editBouncerNetwork,
+            delete = vm::deleteBouncerNetwork,
+        )
+    }
 
-	val tourRegistry = remember { TourRegistry() }
-	var tourActive by rememberSaveable { mutableStateOf(false) }
-	var tourStepIndex by rememberSaveable { mutableIntStateOf(0) }
-	var tourReturnScreen by rememberSaveable { mutableStateOf<AppScreen?>(null) }
-	var tourSuppressedThisSession by rememberSaveable { mutableStateOf(false) }
+    val tourRegistry = remember { TourRegistry() }
+    var tourActive by rememberSaveable { mutableStateOf(false) }
+    var tourStepIndex by rememberSaveable { mutableIntStateOf(0) }
+    var tourReturnScreen by rememberSaveable { mutableStateOf<AppScreen?>(null) }
+    var tourSuppressedThisSession by rememberSaveable { mutableStateOf(false) }
 
-	// Android 17+: request ACCESS_LOCAL_NETWORK when user tries to connect to a LAN server.
-	var localNetworkPermissionNetId by remember { mutableStateOf<String?>(null) }
-	val requestLocalNetwork = rememberLauncherForActivityResult(
-		ActivityResultContracts.RequestPermission()
-	) { granted ->
-		val netId = localNetworkPermissionNetId
-		localNetworkPermissionNetId = null
-		if (granted && netId != null) vm.retryAfterLocalNetworkPermission(netId)
-		else vm.dismissLocalNetworkWarning()
-	}
+    // Android 17+: request ACCESS_LOCAL_NETWORK when user tries to connect to a LAN server.
+    var localNetworkPermissionNetId by remember { mutableStateOf<String?>(null) }
+    val requestLocalNetwork = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        val netId = localNetworkPermissionNetId
+        localNetworkPermissionNetId = null
+        if (granted && netId != null) vm.retryAfterLocalNetworkPermission(netId)
+        else vm.dismissLocalNetworkWarning()
+    }
 
-	// Track whether the welcome screen was shown and completed this session.
-	var welcomeCompletedThisSession by rememberSaveable { mutableStateOf(false) }
-	LaunchedEffect(Unit) { vm.initScripts() }
+    // Track whether the welcome screen was shown and completed this session.
+    var welcomeCompletedThisSession by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(Unit) { vm.initScripts() }
 
-	// Show the welcome screen on first launch (before the tour).
-	// It's gated on settingsLoaded so we don't flash it before prefs are read.
-	val showWelcome = state.settingsLoaded &&
-		!state.settings.welcomeCompleted &&
-		!welcomeCompletedThisSession
-	// Then the permissions step. It is saved, since choosing a language on the welcome screen
-	// can recreate the activity.
-	val showPermissions = state.settingsLoaded && !showWelcome && !state.settings.permissionsStepDone
+    // Show the welcome screen on first launch (before the tour).
+    // It's gated on settingsLoaded so we don't flash it before prefs are read.
+    val showWelcome = state.settingsLoaded &&
+        !state.settings.welcomeCompleted &&
+        !welcomeCompletedThisSession
+    // Then the permissions step. It is saved, since choosing a language on the welcome screen
+    // can recreate the activity.
+    val showPermissions = state.settingsLoaded && !showWelcome && !state.settings.permissionsStepDone
 
-	// Keep the step list stable while the tour is running.
-	// (Dynamic insertion/removal can cause the tour to "jump" screens unexpectedly.)
-	val tourContext = LocalContext.current
-	val tourSteps = remember { buildIntroTour(tourContext) }
-	val currentTourStep = tourSteps.getOrNull(tourStepIndex).takeIf { tourActive }
+    // Keep the step list stable while the tour is running.
+    // (Dynamic insertion/removal can cause the tour to "jump" screens unexpectedly.)
+    val tourContext = LocalContext.current
+    val tourSteps = remember { buildIntroTour(tourContext) }
+    val currentTourStep = tourSteps.getOrNull(tourStepIndex).takeIf { tourActive }
 
-	val startTour: (auto: Boolean) -> Unit = { auto ->
-		// Remember where the user was so we can return them when the tour ends.
-		tourReturnScreen = state.screen
-		tourActive = true
-		tourStepIndex = 0
-		// Mark as seen immediately so it doesn't replay forever if the app is closed mid-tour,
-		// and so a user who skips it won't see it again on next startup.
-		if (state.settings.introTourSeenVersion < INTRO_TOUR_VERSION) {
-			vm.updateSettings { copy(introTourSeenVersion = INTRO_TOUR_VERSION) }
-		}
-	}
+    val startTour: (auto: Boolean) -> Unit = { auto ->
+        // Remember where the user was so we can return them when the tour ends.
+        tourReturnScreen = state.screen
+        tourActive = true
+        tourStepIndex = 0
+        // Mark as seen immediately so it doesn't replay forever if the app is closed mid-tour,
+        // and so a user who skips it won't see it again on next startup.
+        if (state.settings.introTourSeenVersion < INTRO_TOUR_VERSION) {
+            vm.updateSettings { copy(introTourSeenVersion = INTRO_TOUR_VERSION) }
+        }
+    }
 
-	val finishTour: () -> Unit = {
-		tourSuppressedThisSession = true
-		tourActive = false
-		vm.updateSettings { copy(introTourSeenVersion = INTRO_TOUR_VERSION) }
-		tourReturnScreen?.let { vm.goTo(it) }
-		tourReturnScreen = null
-	}
+    val finishTour: () -> Unit = {
+        tourSuppressedThisSession = true
+        tourActive = false
+        vm.updateSettings { copy(introTourSeenVersion = INTRO_TOUR_VERSION) }
+        tourReturnScreen?.let { vm.goTo(it) }
+        tourReturnScreen = null
+    }
 
-	// Auto-run on first launch (or after a tour bump).
-	LaunchedEffect(state.settingsLoaded, state.settings.introTourSeenVersion) {
-		if (state.settingsLoaded && !tourActive && !tourSuppressedThisSession && state.settings.introTourSeenVersion < INTRO_TOUR_VERSION && tourSteps.isNotEmpty()) {
-			startTour(true)
-		}
-	}
+    // Auto-run on first launch (or after a tour bump).
+    LaunchedEffect(state.settingsLoaded, state.settings.introTourSeenVersion) {
+        if (state.settingsLoaded && !tourActive && !tourSuppressedThisSession && state.settings.introTourSeenVersion < INTRO_TOUR_VERSION && tourSteps.isNotEmpty()) {
+            startTour(true)
+        }
+    }
 
-	// Keep navigation in sync with the active tour step.
-	LaunchedEffect(tourActive, tourStepIndex, state.screen) {
-		if (!tourActive) return@LaunchedEffect
-		val desired = currentTourStep?.screen ?: return@LaunchedEffect
-		if (state.screen != desired) vm.goTo(desired)
-	}
+    // Keep navigation in sync with the active tour step.
+    LaunchedEffect(tourActive, tourStepIndex, state.screen) {
+        if (!tourActive) return@LaunchedEffect
+        val desired = currentTourStep?.screen ?: return@LaunchedEffect
+        if (state.screen != desired) vm.goTo(desired)
+    }
 
-	// Clear stale target rects when the tour step changes, not on every screen change.
-	// Clearing on screen change was too aggressive: lazy-column items off-screen never
-	// re-register, leaving the registry permanently empty for those steps.
-	LaunchedEffect(tourStepIndex) { tourRegistry.targets.clear() }
+    // Clear stale target rects when the tour step changes, not on every screen change.
+    // Clearing on screen change was too aggressive: lazy-column items off-screen never
+    // re-register, leaving the registry permanently empty for those steps.
+    LaunchedEffect(tourStepIndex) { tourRegistry.targets.clear() }
 
 
     // Keep connection state in sync when returning to foreground.
@@ -298,13 +298,13 @@ fun AppRoot(
             com.boxlabs.hexdroid.ui.script.LocalScriptImagesAllowed provides state.settings.scriptImagesEnabled,
         ) {
 
-	            // Tour back handling: step back, or exit the tour on the first step.
-	            BackHandler(enabled = tourActive) {
-	                if (tourStepIndex > 0) tourStepIndex -= 1 else finishTour()
-	            }
+            // Tour back handling: step back, or exit the tour on the first step.
+            BackHandler(enabled = tourActive) {
+                if (tourStepIndex > 0) tourStepIndex -= 1 else finishTour()
+            }
 
-	            // Only intercept back when we have an in-app screen to pop.
-	            BackHandler(enabled = !tourActive && state.screen != AppScreen.CHAT) {
+            // Only intercept back when we have an in-app screen to pop.
+            BackHandler(enabled = !tourActive && state.screen != AppScreen.CHAT) {
                 when (state.screen) {
                     AppScreen.NETWORK_EDIT -> vm.cancelEditNetwork()
                     AppScreen.LIST,

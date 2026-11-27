@@ -389,12 +389,12 @@ class LogWriter(private val ctx: Context) {
                      safeBufferFileName(buffer)
         )
         if (!f.exists() || !f.isFile) return emptyList()
-            // Flush this file's writer first, under the write lock, so the tail is current.
-            val absPath = f.absolutePath
-            openWriters.peek(absPath)?.let { w ->
-                synchronized(writeLockFor(absPath)) { runCatching { w.flush() } }
-            }
-            return java.io.RandomAccessFile(f, "r").use { raf -> readTailFromChannel(raf.channel, maxLines) }
+        // Flush this file's writer first, under the write lock, so the tail is current.
+        val absPath = f.absolutePath
+        openWriters.peek(absPath)?.let { w ->
+            synchronized(writeLockFor(absPath)) { runCatching { w.flush() } }
+        }
+        return java.io.RandomAccessFile(f, "r").use { raf -> readTailFromChannel(raf.channel, maxLines) }
     }
 
     private fun readTailSaf(treeUri: Uri, networkName: String, buffer: String, maxLines: Int): List<String> {
@@ -410,19 +410,19 @@ class LogWriter(private val ctx: Context) {
         val rootDocId = DocumentsContract.getTreeDocumentId(treeUri)
         val net = findChild(resolver, treeUri, rootDocId, safeNetworkDirName(networkName)) ?: return emptyList()
         if (net.second != Document.MIME_TYPE_DIR) return emptyList()
-            val file = findChild(resolver, treeUri, net.first, safBufferFileName(buffer)) ?: return emptyList()
-            val fileUri = DocumentsContract.buildDocumentUriUsingTree(treeUri, file.first)
-            // Seek from the end where the provider allows it; a provider that only streams
-            // is read from the start.
-            val seeked = runCatching {
-                resolver.openFileDescriptor(fileUri, "r")?.use { pfd ->
-                    java.io.FileInputStream(pfd.fileDescriptor).use { readTailFromChannel(it.channel, maxLines) }
-                }
-            }.getOrNull()
-            if (seeked != null) return seeked
-            return runCatching {
-                resolver.openInputStream(fileUri)?.use { readTailFromStream(it, maxLines) } ?: emptyList()
-            }.getOrDefault(emptyList())
+        val file = findChild(resolver, treeUri, net.first, safBufferFileName(buffer)) ?: return emptyList()
+        val fileUri = DocumentsContract.buildDocumentUriUsingTree(treeUri, file.first)
+        // Seek from the end where the provider allows it; a provider that only streams
+        // is read from the start.
+        val seeked = runCatching {
+            resolver.openFileDescriptor(fileUri, "r")?.use { pfd ->
+                java.io.FileInputStream(pfd.fileDescriptor).use { readTailFromChannel(it.channel, maxLines) }
+            }
+        }.getOrNull()
+        if (seeked != null) return seeked
+        return runCatching {
+            resolver.openInputStream(fileUri)?.use { readTailFromStream(it, maxLines) } ?: emptyList()
+        }.getOrDefault(emptyList())
     }
 
     private companion object {
@@ -606,23 +606,23 @@ class LogWriter(private val ctx: Context) {
         cacheKey: String,
     ): Uri? {
         if (isTreeUriUnreadable(treeUri)) return null
-            val rootDocId  = DocumentsContract.getTreeDocumentId(treeUri)
-            val rootDocUri = DocumentsContract.buildDocumentUriUsingTree(treeUri, rootDocId)
+        val rootDocId  = DocumentsContract.getTreeDocumentId(treeUri)
+        val rootDocUri = DocumentsContract.buildDocumentUriUsingTree(treeUri, rootDocId)
 
-            val netDirUri  = findOrCreateChildDir(resolver, treeUri, rootDocUri, rootDocId, netDirName)
-            ?: return null
-            val netDirDocId = DocumentsContract.getDocumentId(netDirUri)
+        val netDirUri  = findOrCreateChildDir(resolver, treeUri, rootDocUri, rootDocId, netDirName)
+        ?: return null
+        val netDirDocId = DocumentsContract.getDocumentId(netDirUri)
 
-            val fileUri = findChild(resolver, treeUri, netDirDocId, fileName)
-            ?.let { (docId, _) -> DocumentsContract.buildDocumentUriUsingTree(treeUri, docId) }
-            ?: findOrCreateChildFile(resolver, treeUri, netDirUri, netDirDocId, fileName)
-            ?: return null
+        val fileUri = findChild(resolver, treeUri, netDirDocId, fileName)
+        ?.let { (docId, _) -> DocumentsContract.buildDocumentUriUsingTree(treeUri, docId) }
+        ?: findOrCreateChildFile(resolver, treeUri, netDirUri, netDirDocId, fileName)
+        ?: return null
 
-            // netDirUri == fileUri only when createDocument returned null (provider error).
-            if (fileUri == netDirUri) return null
+        // netDirUri == fileUri only when createDocument returned null (provider error).
+        if (fileUri == netDirUri) return null
 
-                safFileCache[cacheKey] = fileUri
-                return fileUri
+            safFileCache[cacheKey] = fileUri
+            return fileUri
     }
 
     private fun findOrCreateChildDir(
@@ -633,22 +633,22 @@ class LogWriter(private val ctx: Context) {
         displayName: String,
     ): Uri? {
         if (isTreeUriUnreadable(treeUri)) return null
-            findChild(resolver, treeUri, parentDocId, displayName)?.let { (docId, _) ->
-                return DocumentsContract.buildDocumentUriUsingTree(treeUri, docId)
-            }
-            // createDocument throws SecurityException for the same reason findChild does
-            // (the persisted SAF grant isn't valid for this process). Treat the URI as
-            // unreadable from now on so we don't keep hammering the provider.
-            return try {
-                DocumentsContract.createDocument(resolver, parentDocUri, Document.MIME_TYPE_DIR, displayName)
-                ?: parentDocUri
-            } catch (_: SecurityException) {
-                markTreeUriUnreadable(treeUri)
-                null
-            } catch (_: IllegalArgumentException) {
-                markTreeUriUnreadable(treeUri)
-                null
-            }
+        findChild(resolver, treeUri, parentDocId, displayName)?.let { (docId, _) ->
+            return DocumentsContract.buildDocumentUriUsingTree(treeUri, docId)
+        }
+        // createDocument throws SecurityException for the same reason findChild does
+        // (the persisted SAF grant isn't valid for this process). Treat the URI as
+        // unreadable from now on so we don't keep hammering the provider.
+        return try {
+            DocumentsContract.createDocument(resolver, parentDocUri, Document.MIME_TYPE_DIR, displayName)
+            ?: parentDocUri
+        } catch (_: SecurityException) {
+            markTreeUriUnreadable(treeUri)
+            null
+        } catch (_: IllegalArgumentException) {
+            markTreeUriUnreadable(treeUri)
+            null
+        }
     }
 
     private fun findOrCreateChildFile(
@@ -659,19 +659,19 @@ class LogWriter(private val ctx: Context) {
         displayName: String,
     ): Uri? {
         if (isTreeUriUnreadable(treeUri)) return null
-            findChild(resolver, treeUri, parentDocId, displayName)?.let { (docId, _) ->
-                return DocumentsContract.buildDocumentUriUsingTree(treeUri, docId)
-            }
-            return try {
-                DocumentsContract.createDocument(resolver, parentDocUri, "text/plain", displayName)
-                ?: parentDocUri
-            } catch (_: SecurityException) {
-                markTreeUriUnreadable(treeUri)
-                null
-            } catch (_: IllegalArgumentException) {
-                markTreeUriUnreadable(treeUri)
-                null
-            }
+        findChild(resolver, treeUri, parentDocId, displayName)?.let { (docId, _) ->
+            return DocumentsContract.buildDocumentUriUsingTree(treeUri, docId)
+        }
+        return try {
+            DocumentsContract.createDocument(resolver, parentDocUri, "text/plain", displayName)
+            ?: parentDocUri
+        } catch (_: SecurityException) {
+            markTreeUriUnreadable(treeUri)
+            null
+        } catch (_: IllegalArgumentException) {
+            markTreeUriUnreadable(treeUri)
+            null
+        }
     }
 
     /**
@@ -721,63 +721,63 @@ class LogWriter(private val ctx: Context) {
             displayName: String,
         ): Pair<String, String>? {
             if (isTreeUriUnreadable(treeUri)) return null
-                val childrenUri = DocumentsContract.buildChildDocumentsUriUsingTree(treeUri, parentDocId)
-                val projection = arrayOf(Document.COLUMN_DOCUMENT_ID, Document.COLUMN_DISPLAY_NAME, Document.COLUMN_MIME_TYPE)
-                // ContentResolver.query throws SecurityException when the tree URI's persisted
-                // grant isn't valid for this process, typically after a backup restore on a fresh
-                // install, since SAF grants don't travel with the data.
-                try {
-                    resolver.query(childrenUri, projection, null, null, null)?.use { c ->
-                        val idCol   = c.getColumnIndex(Document.COLUMN_DOCUMENT_ID)
-                        val nameCol = c.getColumnIndex(Document.COLUMN_DISPLAY_NAME)
-                        val mimeCol = c.getColumnIndex(Document.COLUMN_MIME_TYPE)
-                        while (c.moveToNext()) {
-                            val name = c.getString(nameCol) ?: continue
-                            if (name.trim().equals(displayName, ignoreCase = true))
-                                return c.getString(idCol) to c.getString(mimeCol)
-                        }
+            val childrenUri = DocumentsContract.buildChildDocumentsUriUsingTree(treeUri, parentDocId)
+            val projection = arrayOf(Document.COLUMN_DOCUMENT_ID, Document.COLUMN_DISPLAY_NAME, Document.COLUMN_MIME_TYPE)
+            // ContentResolver.query throws SecurityException when the tree URI's persisted
+            // grant isn't valid for this process, typically after a backup restore on a fresh
+            // install, since SAF grants don't travel with the data.
+            try {
+                resolver.query(childrenUri, projection, null, null, null)?.use { c ->
+                    val idCol   = c.getColumnIndex(Document.COLUMN_DOCUMENT_ID)
+                    val nameCol = c.getColumnIndex(Document.COLUMN_DISPLAY_NAME)
+                    val mimeCol = c.getColumnIndex(Document.COLUMN_MIME_TYPE)
+                    while (c.moveToNext()) {
+                        val name = c.getString(nameCol) ?: continue
+                        if (name.trim().equals(displayName, ignoreCase = true))
+                            return c.getString(idCol) to c.getString(mimeCol)
                     }
-                } catch (_: SecurityException) {
-                    markTreeUriUnreadable(treeUri)
-                    return null
-                } catch (_: IllegalArgumentException) {
-                    // Provider rejected the URI shape (very rarely seen with malformed tree URIs
-                    // after a corrupt restore). Treat the same as a missing folder.
-                    markTreeUriUnreadable(treeUri)
-                    return null
                 }
+            } catch (_: SecurityException) {
+                markTreeUriUnreadable(treeUri)
                 return null
+            } catch (_: IllegalArgumentException) {
+                // Provider rejected the URI shape (very rarely seen with malformed tree URIs
+                // after a corrupt restore). Treat the same as a missing folder.
+                markTreeUriUnreadable(treeUri)
+                return null
+            }
+            return null
         }
 
         /** Returns list of (docId, displayName, mimeType) triples for the direct children of [parentDocId]. */
         private data class DocEntry(val docId: String, val name: String, val mime: String)
             private fun queryChildren(resolver: ContentResolver, treeUri: Uri, parentDocId: String): List<DocEntry> {
                 if (isTreeUriUnreadable(treeUri)) return emptyList()
-                    val childrenUri = DocumentsContract.buildChildDocumentsUriUsingTree(treeUri, parentDocId)
-                    val projection = arrayOf(Document.COLUMN_DOCUMENT_ID, Document.COLUMN_DISPLAY_NAME, Document.COLUMN_MIME_TYPE)
-                    val result = mutableListOf<DocEntry>()
-                    // Same SecurityException-catch rationale as findChild above.
-                    try {
-                        resolver.query(childrenUri, projection, null, null, null)?.use { c ->
-                            val idCol   = c.getColumnIndex(Document.COLUMN_DOCUMENT_ID)
-                            val nameCol = c.getColumnIndex(Document.COLUMN_DISPLAY_NAME)
-                            val mimeCol = c.getColumnIndex(Document.COLUMN_MIME_TYPE)
-                            while (c.moveToNext()) {
-                                result += DocEntry(
-                                    c.getString(idCol) ?: continue,
-                                                   c.getString(nameCol) ?: "",
-                                                   c.getString(mimeCol) ?: ""
-                                )
-                            }
+                val childrenUri = DocumentsContract.buildChildDocumentsUriUsingTree(treeUri, parentDocId)
+                val projection = arrayOf(Document.COLUMN_DOCUMENT_ID, Document.COLUMN_DISPLAY_NAME, Document.COLUMN_MIME_TYPE)
+                val result = mutableListOf<DocEntry>()
+                // Same SecurityException-catch rationale as findChild above.
+                try {
+                    resolver.query(childrenUri, projection, null, null, null)?.use { c ->
+                        val idCol   = c.getColumnIndex(Document.COLUMN_DOCUMENT_ID)
+                        val nameCol = c.getColumnIndex(Document.COLUMN_DISPLAY_NAME)
+                        val mimeCol = c.getColumnIndex(Document.COLUMN_MIME_TYPE)
+                        while (c.moveToNext()) {
+                            result += DocEntry(
+                                c.getString(idCol) ?: continue,
+                                               c.getString(nameCol) ?: "",
+                                               c.getString(mimeCol) ?: ""
+                            )
                         }
-                    } catch (_: SecurityException) {
-                        markTreeUriUnreadable(treeUri)
-                        return emptyList()
-                    } catch (_: IllegalArgumentException) {
-                        markTreeUriUnreadable(treeUri)
-                        return emptyList()
                     }
-                    return result
+                } catch (_: SecurityException) {
+                    markTreeUriUnreadable(treeUri)
+                    return emptyList()
+                } catch (_: IllegalArgumentException) {
+                    markTreeUriUnreadable(treeUri)
+                    return emptyList()
+                }
+                return result
             }
 
             // Filename helpers

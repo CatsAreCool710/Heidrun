@@ -1019,594 +1019,594 @@ fun ChatScreen(
         onTypingChanged(newText)
     }
 
-	@Composable
-	fun BufferDrawer(mod: Modifier = Modifier) {
-		// Sidebar list plus its drag-to-reorder engine.
-		val listState = rememberLazyListState()
-		val reorder = rememberGroupReorderState(listState) { key ->
-			val k = key as? String
-			when {
-				k == null -> null
-				k.startsWith("h:") -> k.removePrefix("h:")
-				k.startsWith("d:") -> k.removePrefix("d:")
-				k.startsWith("b:") -> splitKey(k.removePrefix("b:")).first
-				else -> null
-			}
-		}
+    @Composable
+    fun BufferDrawer(mod: Modifier = Modifier) {
+        // Sidebar list plus its drag-to-reorder engine.
+        val listState = rememberLazyListState()
+        val reorder = rememberGroupReorderState(listState) { key ->
+            val k = key as? String
+            when {
+                k == null -> null
+                k.startsWith("h:") -> k.removePrefix("h:")
+                k.startsWith("d:") -> k.removePrefix("d:")
+                k.startsWith("b:") -> splitKey(k.removePrefix("b:")).first
+                else -> null
+            }
+        }
 
-		// While a drag is in progress the drawer follows this order instead of the stored
-		// one, so channels travel with their network. null means use the sort order.
-		val dragNetworkOrder = reorder.previewOrder
+        // While a drag is in progress the drawer follows this order instead of the stored
+        // one, so channels travel with their network. null means use the sort order.
+        val dragNetworkOrder = reorder.previewOrder
 
-		// Network of the buffer currently open, so it's never hidden and the tab strip can
-		// follow what the user is viewing.
-		val openNetId = remember(selected) { splitKey(selected).first }
+        // Network of the buffer currently open, so it's never hidden and the tab strip can
+        // follow what the user is viewing.
+        val openNetId = remember(selected) { splitKey(selected).first }
 
-		// The networks shown in the drawer, after applying the sort order, any live drag
-		// reorder, and the per-network "Show in channel switcher" flag. Shared by tree and tabs.
-		val visibleNets = remember(state.networks, openNetId, dragNetworkOrder) {
-			val naturalOrder = state.networks
-				.sortedWith(compareBy({ !it.isFavourite }, { it.sortOrder }, { it.name }))
-			val sortedNets = if (dragNetworkOrder != null) {
-				val map = naturalOrder.associateBy { it.id }
-				dragNetworkOrder.mapNotNull { map[it] } +
-					naturalOrder.filter { it.id !in dragNetworkOrder }
-			} else naturalOrder
-			// Show networks the user keeps in the switcher, plus whichever network holds the
-			// buffer you're currently viewing (so opening a hidden network never loses your place).
-			sortedNets.filter { it.showInSidebar || it.id == openNetId }
-		}
+        // The networks shown in the drawer, after applying the sort order, any live drag
+        // reorder, and the per-network "Show in channel switcher" flag. Shared by tree and tabs.
+        val visibleNets = remember(state.networks, openNetId, dragNetworkOrder) {
+            val naturalOrder = state.networks
+                .sortedWith(compareBy({ !it.isFavourite }, { it.sortOrder }, { it.name }))
+            val sortedNets = if (dragNetworkOrder != null) {
+                val map = naturalOrder.associateBy { it.id }
+                dragNetworkOrder.mapNotNull { map[it] } +
+                    naturalOrder.filter { it.id !in dragNetworkOrder }
+            } else naturalOrder
+            // Show networks the user keeps in the switcher, plus whichever network holds the
+            // buffer you're currently viewing (so opening a hidden network never loses your place).
+            sortedNets.filter { it.showInSidebar || it.id == openNetId }
+        }
 
-		val sidebarItems = remember(visibleNets, buffersByNet, state.channelsOnly, selected, state.collapsedNetworkIds) {
-			val out = mutableListOf<SidebarItem>()
-			for (net in visibleNets) {
-				val nId = net.id
-				val header = net.name
-				val grouped = buffersByNet[nId]
-				val serverKey = grouped?.serverKey ?: "$nId::*server*"
-				val otherKeys = grouped?.others ?: emptyList()
+        val sidebarItems = remember(visibleNets, buffersByNet, state.channelsOnly, selected, state.collapsedNetworkIds) {
+            val out = mutableListOf<SidebarItem>()
+            for (net in visibleNets) {
+                val nId = net.id
+                val header = net.name
+                val grouped = buffersByNet[nId]
+                val serverKey = grouped?.serverKey ?: "$nId::*server*"
+                val otherKeys = grouped?.others ?: emptyList()
 
-				// A network is expanded unless its id is in the collapsed set.
-				// Empty set (default) = all expanded, matching HexChat behaviour.
-				val expanded = nId !in state.collapsedNetworkIds
+                // A network is expanded unless its id is in the collapsed set.
+                // Empty set (default) = all expanded, matching HexChat behaviour.
+                val expanded = nId !in state.collapsedNetworkIds
 
-				if (state.channelsOnly) {
-					out.add(SidebarItem.Header(nId, header, expanded))
-				} else {
-					// Use the server buffer row as the network "header" to avoid showing the network name twice.
-					out.add(SidebarItem.Buffer(serverKey, header, 0.dp, isNetworkHeader = true, netId = nId, expanded = expanded))
-				}
-				if (expanded) {
-					for (k in otherKeys) {
-						val (_, name) = splitKey(k)
-						out.add(SidebarItem.Buffer(k, name, 14.dp))
-					}
-				}
-				out.add(SidebarItem.DividerItem(nId))
-			}
-			out
-		}
+                if (state.channelsOnly) {
+                    out.add(SidebarItem.Header(nId, header, expanded))
+                } else {
+                    // Use the server buffer row as the network "header" to avoid showing the network name twice.
+                    out.add(SidebarItem.Buffer(serverKey, header, 0.dp, isNetworkHeader = true, netId = nId, expanded = expanded))
+                }
+                if (expanded) {
+                    for (k in otherKeys) {
+                        val (_, name) = splitKey(k)
+                        out.add(SidebarItem.Buffer(k, name, 14.dp))
+                    }
+                }
+                out.add(SidebarItem.DividerItem(nId))
+            }
+            out
+        }
 
-		val connectingLabel = stringResource(R.string.bouncer_networks_state_connecting)
-		val disconnectedLabel = stringResource(R.string.bouncer_networks_state_disconnected)
-		val lagInfoByNet = remember(state.networks, state.connections, connectingLabel, disconnectedLabel) {
-			state.networks.associate { net ->
-				val con = state.connections[net.id]
-				val lagMs = con?.lagMs
-				val lagS = if (lagMs == null) null else (lagMs / 1000f)
-				val label = when {
-					con == null -> "—"
-					con.connecting -> connectingLabel
-					!con.connected -> disconnectedLabel
-					lagS == null -> "…"
-					else -> String.format(Locale.getDefault(), "%.1fs", lagS)
-				}
-				val progress = when {
-					lagMs == null -> 0f
-					else -> (lagMs / 10_000f).coerceIn(0f, 1f)
-				}
-				net.id to (label to progress)
-			}
-		}
+        val connectingLabel = stringResource(R.string.bouncer_networks_state_connecting)
+        val disconnectedLabel = stringResource(R.string.bouncer_networks_state_disconnected)
+        val lagInfoByNet = remember(state.networks, state.connections, connectingLabel, disconnectedLabel) {
+            state.networks.associate { net ->
+                val con = state.connections[net.id]
+                val lagMs = con?.lagMs
+                val lagS = if (lagMs == null) null else (lagMs / 1000f)
+                val label = when {
+                    con == null -> "—"
+                    con.connecting -> connectingLabel
+                    !con.connected -> disconnectedLabel
+                    lagS == null -> "…"
+                    else -> String.format(Locale.getDefault(), "%.1fs", lagS)
+                }
+                val progress = when {
+                    lagMs == null -> 0f
+                    else -> (lagMs / 10_000f).coerceIn(0f, 1f)
+                }
+                net.id to (label to progress)
+            }
+        }
 
-		// The pane starts at the left edge of the screen, and a television crops a little of
-		// the picture there, so on one it is held further in. Applied here rather than as a
-		// margin around the whole app, which showed as a border on every side.
-		val edgeInset = if (isTvDevice()) 20.dp else 0.dp
-		Column(
-			mod.padding(start = 16.dp + edgeInset, end = 16.dp, top = 8.dp, bottom = 8.dp),
-			verticalArrangement = Arrangement.spacedBy(4.dp)
-		) {
-			// Side panel toolbar (collapse all, mark all read, search) with the logo at the left.
-			// The controls are anchored to the end rather than centred, so on a narrow pane they
-			// can't overlap the logo.
-			var showSearchDialog by remember { mutableStateOf(false) }
-			Box(
-				modifier = Modifier.fillMaxWidth(),
-				contentAlignment = Alignment.Center
-			) {
-				Image(
-					painter = painterResource(R.drawable.heydrun_logo),
-					contentDescription = null,
-					modifier = Modifier
-						.size(24.dp)
-						.align(Alignment.CenterStart)
-				)
-				Row(
-					modifier = Modifier.align(Alignment.CenterEnd),
-					horizontalArrangement = Arrangement.spacedBy(2.dp),
-					verticalAlignment = Alignment.CenterVertically
-				) {
-					IconButton(
-						onClick = onCollapseAllNetworks,
-						modifier = Modifier.focusHighlight(CircleShape)
-					) {
-						Icon(
-							imageVector = Icons.Default.UnfoldLess,
-							contentDescription = stringResource(R.string.buffer_toolbar_collapse_all),
-							modifier = Modifier.size(16.dp),
-							tint = MaterialTheme.colorScheme.onSurfaceVariant
-						)
-					}
-					IconButton(
-						onClick = onMarkAllBuffersRead,
-						modifier = Modifier.focusHighlight(CircleShape)
-					) {
-						Icon(
-							imageVector = Icons.Default.MarkChatRead,
-							contentDescription = stringResource(R.string.buffer_toolbar_mark_all_read),
-							modifier = Modifier.size(16.dp),
-							tint = MaterialTheme.colorScheme.onSurfaceVariant
-						)
-					}
-					if (viewModel != null) {
-						IconButton(
-							onClick = {
-								scope.launch { if (!isWide) drawerState.close() }
-								viewModel.openMentions()
-							},
-							modifier = Modifier.focusHighlight(CircleShape)
-						) {
-							BadgedBox(badge = {
-								if (state.unseenMentions > 0) {
-									Badge(containerColor = MaterialTheme.colorScheme.error) {
-										Text(if (state.unseenMentions > 99) "99+" else "${state.unseenMentions}")
-									}
-								}
-							}) {
-								Icon(
-									imageVector = Icons.Default.AlternateEmail,
-									contentDescription = if (state.unseenMentions > 0) stringResource(R.string.menu_mentions_count, state.unseenMentions)
-										else stringResource(R.string.menu_mentions),
-									modifier = Modifier.size(16.dp),
-									tint = MaterialTheme.colorScheme.onSurfaceVariant
-								)
-							}
-						}
-						if (selNetId.isNotBlank() && state.networks.any { it.id == selNetId }) {
-							IconButton(
-								onClick = {
-									scope.launch { if (!isWide) drawerState.close() }
-									showNotifyList = true
-								},
-								modifier = Modifier.focusHighlight(CircleShape)
-							) {
-								Icon(
-									imageVector = Icons.Default.People,
-									contentDescription = stringResource(R.string.menu_notify_list),
-									modifier = Modifier.size(16.dp),
-									tint = MaterialTheme.colorScheme.onSurfaceVariant
-								)
-							}
-						}
-					}
-					IconButton(
-						onClick = { showSearchDialog = true },
-						modifier = Modifier.focusHighlight(CircleShape)
-					) {
-						Icon(
-							imageVector = Icons.Default.Search,
-							contentDescription = stringResource(R.string.buffer_toolbar_search),
-							modifier = Modifier.size(16.dp),
-							tint = MaterialTheme.colorScheme.onSurfaceVariant
-						)
-					}
-				}
-			}
-			HorizontalDivider(modifier = Modifier.padding(top = 2.dp), thickness = 0.5.dp)
+        // The pane starts at the left edge of the screen, and a television crops a little of
+        // the picture there, so on one it is held further in. Applied here rather than as a
+        // margin around the whole app, which showed as a border on every side.
+        val edgeInset = if (isTvDevice()) 20.dp else 0.dp
+        Column(
+            mod.padding(start = 16.dp + edgeInset, end = 16.dp, top = 8.dp, bottom = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            // Side panel toolbar (collapse all, mark all read, search) with the logo at the left.
+            // The controls are anchored to the end rather than centred, so on a narrow pane they
+            // can't overlap the logo.
+            var showSearchDialog by remember { mutableStateOf(false) }
+            Box(
+                modifier = Modifier.fillMaxWidth(),
+                contentAlignment = Alignment.Center
+            ) {
+                Image(
+                    painter = painterResource(R.drawable.heydrun_logo),
+                    contentDescription = null,
+                    modifier = Modifier
+                        .size(24.dp)
+                        .align(Alignment.CenterStart)
+                )
+                Row(
+                    modifier = Modifier.align(Alignment.CenterEnd),
+                    horizontalArrangement = Arrangement.spacedBy(2.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    IconButton(
+                        onClick = onCollapseAllNetworks,
+                        modifier = Modifier.focusHighlight(CircleShape)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.UnfoldLess,
+                            contentDescription = stringResource(R.string.buffer_toolbar_collapse_all),
+                            modifier = Modifier.size(16.dp),
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    IconButton(
+                        onClick = onMarkAllBuffersRead,
+                        modifier = Modifier.focusHighlight(CircleShape)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.MarkChatRead,
+                            contentDescription = stringResource(R.string.buffer_toolbar_mark_all_read),
+                            modifier = Modifier.size(16.dp),
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    if (viewModel != null) {
+                        IconButton(
+                            onClick = {
+                                scope.launch { if (!isWide) drawerState.close() }
+                                viewModel.openMentions()
+                            },
+                            modifier = Modifier.focusHighlight(CircleShape)
+                        ) {
+                            BadgedBox(badge = {
+                                if (state.unseenMentions > 0) {
+                                    Badge(containerColor = MaterialTheme.colorScheme.error) {
+                                        Text(if (state.unseenMentions > 99) "99+" else "${state.unseenMentions}")
+                                    }
+                                }
+                            }) {
+                                Icon(
+                                    imageVector = Icons.Default.AlternateEmail,
+                                    contentDescription = if (state.unseenMentions > 0) stringResource(R.string.menu_mentions_count, state.unseenMentions)
+                                        else stringResource(R.string.menu_mentions),
+                                    modifier = Modifier.size(16.dp),
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                        }
+                        if (selNetId.isNotBlank() && state.networks.any { it.id == selNetId }) {
+                            IconButton(
+                                onClick = {
+                                    scope.launch { if (!isWide) drawerState.close() }
+                                    showNotifyList = true
+                                },
+                                modifier = Modifier.focusHighlight(CircleShape)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.People,
+                                    contentDescription = stringResource(R.string.menu_notify_list),
+                                    modifier = Modifier.size(16.dp),
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                        }
+                    }
+                    IconButton(
+                        onClick = { showSearchDialog = true },
+                        modifier = Modifier.focusHighlight(CircleShape)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Search,
+                            contentDescription = stringResource(R.string.buffer_toolbar_search),
+                            modifier = Modifier.size(16.dp),
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+            }
+            HorizontalDivider(modifier = Modifier.padding(top = 2.dp), thickness = 0.5.dp)
 
-			if (showSearchDialog) {
-				var query by remember { mutableStateOf("") }
-				// Default to global search
-				var globalSearch by remember { mutableStateOf(true) }
-				androidx.compose.material3.AlertDialog(
-					onDismissRequest = { showSearchDialog = false },
-					title = { Text(stringResource(R.string.buffer_toolbar_search_dialog_title)) },
-					text = {
-						Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-							OutlinedTextField(
-								value = query,
-								onValueChange = { query = it },
-								label = { Text(stringResource(R.string.buffer_toolbar_search_placeholder)) },
-								singleLine = true,
-								modifier = Modifier.fillMaxWidth()
-							)
-							Row(Modifier.toggleable(value = globalSearch, role = Role.Checkbox, onValueChange = { globalSearch = it }), verticalAlignment = Alignment.CenterVertically) {
-								androidx.compose.material3.Checkbox(
-									checked = globalSearch,
-									onCheckedChange = null,
-									modifier = Modifier.minimumInteractiveComponentSize(),
-								)
-								Text(
-									stringResource(R.string.buffer_toolbar_search_global),
-									style = MaterialTheme.typography.bodySmall
-								)
-							}
-						}
-					},
-					confirmButton = {
-						TextButton(
-							enabled = query.isNotBlank(),
-							onClick = {
-								onSearchFromToolbar(query, globalSearch)
-								showSearchDialog = false
-								// Close the drawer so the search-result navigation lands the
-								// user directly on the matched message in the chat view rather
-								// than leaving the sidebar open obscuring it. Mirrors what
-								// happens when the user picks a buffer from the sidebar.
-								scope.launch { if (!isWide) drawerState.close() }
-							}, modifier = Modifier.tvInitialFocus().focusHighlight(RoundedCornerShape(50))
-						) { Text(stringResource(R.string.buffer_toolbar_search_action)) }
-					},
-					dismissButton = {
-						TextButton(onClick = { showSearchDialog = false }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) { Text(stringResource(R.string.cancel)) }
-					}
-				)
-			}
+            if (showSearchDialog) {
+                var query by remember { mutableStateOf("") }
+                // Default to global search
+                var globalSearch by remember { mutableStateOf(true) }
+                androidx.compose.material3.AlertDialog(
+                    onDismissRequest = { showSearchDialog = false },
+                    title = { Text(stringResource(R.string.buffer_toolbar_search_dialog_title)) },
+                    text = {
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            OutlinedTextField(
+                                value = query,
+                                onValueChange = { query = it },
+                                label = { Text(stringResource(R.string.buffer_toolbar_search_placeholder)) },
+                                singleLine = true,
+                                modifier = Modifier.fillMaxWidth()
+                            )
+                            Row(Modifier.toggleable(value = globalSearch, role = Role.Checkbox, onValueChange = { globalSearch = it }), verticalAlignment = Alignment.CenterVertically) {
+                                androidx.compose.material3.Checkbox(
+                                    checked = globalSearch,
+                                    onCheckedChange = null,
+                                    modifier = Modifier.minimumInteractiveComponentSize(),
+                                )
+                                Text(
+                                    stringResource(R.string.buffer_toolbar_search_global),
+                                    style = MaterialTheme.typography.bodySmall
+                                )
+                            }
+                        }
+                    },
+                    confirmButton = {
+                        TextButton(
+                            enabled = query.isNotBlank(),
+                            onClick = {
+                                onSearchFromToolbar(query, globalSearch)
+                                showSearchDialog = false
+                                // Close the drawer so the search-result navigation lands the
+                                // user directly on the matched message in the chat view rather
+                                // than leaving the sidebar open obscuring it. Mirrors what
+                                // happens when the user picks a buffer from the sidebar.
+                                scope.launch { if (!isWide) drawerState.close() }
+                            }, modifier = Modifier.tvInitialFocus().focusHighlight(RoundedCornerShape(50))
+                        ) { Text(stringResource(R.string.buffer_toolbar_search_action)) }
+                    },
+                    dismissButton = {
+                        TextButton(onClick = { showSearchDialog = false }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) { Text(stringResource(R.string.cancel)) }
+                    }
+                )
+            }
 
-			// Current display order of root netIds - kept in sync with sidebarItems
-			val netOrder = remember(sidebarItems) {
-				sidebarItems.mapNotNull { item ->
-					when {
-						item is SidebarItem.Header -> item.netId
-						item is SidebarItem.Buffer && item.isNetworkHeader -> item.netId
-						else -> null
-					}
-				}
-			}
-			// Stored order of every network, including the ones hidden from the drawer.
-			val fullNetIds = remember(state.networks) {
-				state.networks
-					.sortedWith(compareBy({ !it.isFavourite }, { it.sortOrder }, { it.name }))
-					.map { it.id }
-			}
-			val favouriteById = remember(state.networks) {
-				state.networks.associate { it.id to it.isFavourite }
-			}
-			// The gesture handler outlives a recomposition, so it reads these rather than
-			// capturing the lists and acting on a stale order.
-			val currentNetOrder by rememberUpdatedState(netOrder)
-			val currentFullNetIds by rememberUpdatedState(fullNetIds)
-			val currentFavourites by rememberUpdatedState(favouriteById)
+            // Current display order of root netIds - kept in sync with sidebarItems
+            val netOrder = remember(sidebarItems) {
+                sidebarItems.mapNotNull { item ->
+                    when {
+                        item is SidebarItem.Header -> item.netId
+                        item is SidebarItem.Buffer && item.isNetworkHeader -> item.netId
+                        else -> null
+                    }
+                }
+            }
+            // Stored order of every network, including the ones hidden from the drawer.
+            val fullNetIds = remember(state.networks) {
+                state.networks
+                    .sortedWith(compareBy({ !it.isFavourite }, { it.sortOrder }, { it.name }))
+                    .map { it.id }
+            }
+            val favouriteById = remember(state.networks) {
+                state.networks.associate { it.id to it.isFavourite }
+            }
+            // The gesture handler outlives a recomposition, so it reads these rather than
+            // capturing the lists and acting on a stale order.
+            val currentNetOrder by rememberUpdatedState(netOrder)
+            val currentFullNetIds by rememberUpdatedState(fullNetIds)
+            val currentFavourites by rememberUpdatedState(favouriteById)
 
-			// Saves the order the network was dropped into.
-			val commitNetDrag: (String) -> Unit = { movedId ->
-				val dropped = reorder.end()
-				if (dropped != null) {
-					reorderIndices(currentFullNetIds, dropped, movedId)?.let { (from, to) ->
-						onReorderNetworks(from, to)
-					}
-				}
-			}
+            // Saves the order the network was dropped into.
+            val commitNetDrag: (String) -> Unit = { movedId ->
+                val dropped = reorder.end()
+                if (dropped != null) {
+                    reorderIndices(currentFullNetIds, dropped, movedId)?.let { (from, to) ->
+                        onReorderNetworks(from, to)
+                    }
+                }
+            }
 
-			// One position up or down, for the D-pad
-			val stepNet: (String, Int) -> Unit = { movedId, delta ->
-				val order = currentNetOrder
-				val idx = order.indexOf(movedId)
-				val target = idx + delta
-				if (idx >= 0 && target in order.indices &&
-					currentFavourites[movedId] == currentFavourites[order[target]]
-				) {
-					val moved = order.toMutableList().also { it.add(target, it.removeAt(idx)) }
-					reorderIndices(currentFullNetIds, moved, movedId)?.let { (from, to) ->
-						onReorderNetworks(from, to)
-					}
-				}
-			}
+            // One position up or down, for the D-pad
+            val stepNet: (String, Int) -> Unit = { movedId, delta ->
+                val order = currentNetOrder
+                val idx = order.indexOf(movedId)
+                val target = idx + delta
+                if (idx >= 0 && target in order.indices &&
+                    currentFavourites[movedId] == currentFavourites[order[target]]
+                ) {
+                    val moved = order.toMutableList().also { it.add(target, it.removeAt(idx)) }
+                    reorderIndices(currentFullNetIds, moved, movedId)?.let { (from, to) ->
+                        onReorderNetworks(from, to)
+                    }
+                }
+            }
 
-			// Keep the dropped order on screen until the saved order matches it, so the
-			// drawer does not flick back to the old positions while the save is in flight.
-			LaunchedEffect(fullNetIds, reorder.previewOrder, reorder.draggedId) {
-				if (reorder.draggedId != null) return@LaunchedEffect
-				val preview = reorder.previewOrder ?: return@LaunchedEffect
-				val settled = fullNetIds.filter { it in preview } == preview.filter { it in fullNetIds }
-				if (settled) {
-					reorder.clearPreview()
-				} else {
-					delay(1000)
-					reorder.clearPreview()
-				}
-			}
+            // Keep the dropped order on screen until the saved order matches it, so the
+            // drawer does not flick back to the old positions while the save is in flight.
+            LaunchedEffect(fullNetIds, reorder.previewOrder, reorder.draggedId) {
+                if (reorder.draggedId != null) return@LaunchedEffect
+                val preview = reorder.previewOrder ?: return@LaunchedEffect
+                val settled = fullNetIds.filter { it in preview } == preview.filter { it in fullNetIds }
+                if (settled) {
+                    reorder.clearPreview()
+                } else {
+                    delay(1000)
+                    reorder.clearPreview()
+                }
+            }
 
-			if (state.settings.networkTabs) {
-				// Tabs mode: a horizontal channel switcher.
-				// Avoids a long vertical tree that scrolls poorly, and pairs naturally with the
-				// hide-disconnected filter above.
-				if (visibleNets.isNotEmpty()) {
-					// The active tab follows the open buffer's network (remember re-seeds when
-					// openNetId changes); tapping another tab browses it without forcing a switch.
-					var pickedNet by remember(openNetId) { mutableStateOf(openNetId) }
-					val activeNet = if (visibleNets.any { it.id == pickedNet }) pickedNet
-						else visibleNets.first().id
-					val selIdx = visibleNets.indexOfFirst { it.id == activeNet }.coerceIn(0, visibleNets.lastIndex)
+            if (state.settings.networkTabs) {
+                // Tabs mode: a horizontal channel switcher.
+                // Avoids a long vertical tree that scrolls poorly, and pairs naturally with the
+                // hide-disconnected filter above.
+                if (visibleNets.isNotEmpty()) {
+                    // The active tab follows the open buffer's network (remember re-seeds when
+                    // openNetId changes); tapping another tab browses it without forcing a switch.
+                    var pickedNet by remember(openNetId) { mutableStateOf(openNetId) }
+                    val activeNet = if (visibleNets.any { it.id == pickedNet }) pickedNet
+                        else visibleNets.first().id
+                    val selIdx = visibleNets.indexOfFirst { it.id == activeNet }.coerceIn(0, visibleNets.lastIndex)
 
-					// key() on the visible-network set: same ScrollableTabRow count-change guard as the bottom
-					// bar, a shrinking tab list can leave the cached selected index one past the new list during
-					// layout and crash. A fresh identity per set discards that stale state.
-					key(visibleNets.map { it.id }) {
-					SecondaryScrollableTabRow(
-						selectedTabIndex = selIdx,
-						edgePadding = 0.dp,
-						containerColor = Color.Transparent,
-					) {
-						visibleNets.forEachIndexed { i, net ->
-							val con = state.connections[net.id]
-							val dot = when {
-								con?.connected == true  -> MaterialTheme.colorScheme.primary
-								con?.connecting == true -> connectingDotColour()
-								else -> MaterialTheme.colorScheme.onSurfaceVariant
-							}
-							val grouped = buffersByNet[net.id]
-							val keys = listOfNotNull(grouped?.serverKey) + (grouped?.others ?: emptyList())
-							var unread = 0; var hi = 0
-							for (k in keys) { val b = state.buffers[k] ?: continue; unread += b.unread; hi += b.highlights }
-							Tab(
-								selected = i == selIdx,
-								onClick = { pickedNet = net.id },
-								modifier = Modifier.focusHighlight(),
-								text = {
-									Row(
-										verticalAlignment = Alignment.CenterVertically,
-										horizontalArrangement = Arrangement.spacedBy(6.dp)
-									) {
-										val conText = connectionDescription(con?.connected == true, con?.connecting == true)
-										Box(Modifier.size(8.dp).clip(CircleShape).background(dot).semantics { contentDescription = conText })
-										networkIconOf(net.id)?.let { iconUrl ->
-											var tbmp by remember(iconUrl) { mutableStateOf(RemoteImage.cached(iconUrl)) }
-											LaunchedEffect(iconUrl) { if (tbmp == null) tbmp = RemoteImage.fetch(iconUrl) }
-											tbmp?.let {
-												Image(
-													bitmap = it,
-													contentDescription = null,
-													filterQuality = FilterQuality.High,
-													contentScale = ContentScale.Crop,
-													modifier = Modifier.size(16.dp).clip(RoundedCornerShape(4.dp)),
-												)
-											}
-										}
-										Text(net.name, maxLines = 1, overflow = TextOverflow.Ellipsis)
-										val badgeText = unreadDescription(unread, hi)
-										if (unread > 0) {
-											Badge(
-												containerColor = if (hi > 0) MaterialTheme.colorScheme.error
-												                 else MaterialTheme.colorScheme.secondary,
-												modifier = Modifier.clearAndSetSemantics { contentDescription = badgeText },
-											) { Text(if (unread > 99) "99+" else "$unread") }
-										}
-									}
-								},
-							)
-						}
-					}
-					}
+                    // key() on the visible-network set: same ScrollableTabRow count-change guard as the bottom
+                    // bar, a shrinking tab list can leave the cached selected index one past the new list during
+                    // layout and crash. A fresh identity per set discards that stale state.
+                    key(visibleNets.map { it.id }) {
+                    SecondaryScrollableTabRow(
+                        selectedTabIndex = selIdx,
+                        edgePadding = 0.dp,
+                        containerColor = Color.Transparent,
+                    ) {
+                        visibleNets.forEachIndexed { i, net ->
+                            val con = state.connections[net.id]
+                            val dot = when {
+                                con?.connected == true  -> MaterialTheme.colorScheme.primary
+                                con?.connecting == true -> connectingDotColour()
+                                else -> MaterialTheme.colorScheme.onSurfaceVariant
+                            }
+                            val grouped = buffersByNet[net.id]
+                            val keys = listOfNotNull(grouped?.serverKey) + (grouped?.others ?: emptyList())
+                            var unread = 0; var hi = 0
+                            for (k in keys) { val b = state.buffers[k] ?: continue; unread += b.unread; hi += b.highlights }
+                            Tab(
+                                selected = i == selIdx,
+                                onClick = { pickedNet = net.id },
+                                modifier = Modifier.focusHighlight(),
+                                text = {
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                    ) {
+                                        val conText = connectionDescription(con?.connected == true, con?.connecting == true)
+                                        Box(Modifier.size(8.dp).clip(CircleShape).background(dot).semantics { contentDescription = conText })
+                                        networkIconOf(net.id)?.let { iconUrl ->
+                                            var tbmp by remember(iconUrl) { mutableStateOf(RemoteImage.cached(iconUrl)) }
+                                            LaunchedEffect(iconUrl) { if (tbmp == null) tbmp = RemoteImage.fetch(iconUrl) }
+                                            tbmp?.let {
+                                                Image(
+                                                    bitmap = it,
+                                                    contentDescription = null,
+                                                    filterQuality = FilterQuality.High,
+                                                    contentScale = ContentScale.Crop,
+                                                    modifier = Modifier.size(16.dp).clip(RoundedCornerShape(4.dp)),
+                                                )
+                                            }
+                                        }
+                                        Text(net.name, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                        val badgeText = unreadDescription(unread, hi)
+                                        if (unread > 0) {
+                                            Badge(
+                                                containerColor = if (hi > 0) MaterialTheme.colorScheme.error
+                                                                 else MaterialTheme.colorScheme.secondary,
+                                                modifier = Modifier.clearAndSetSemantics { contentDescription = badgeText },
+                                            ) { Text(if (unread > 99) "99+" else "$unread") }
+                                        }
+                                    }
+                                },
+                            )
+                        }
+                    }
+                    }
 
-					val grouped = buffersByNet[activeNet]
-					val serverKey = grouped?.serverKey ?: "$activeNet::*server*"
-					val otherKeys = grouped?.others ?: emptyList()
-					val netName = visibleNets.first { it.id == activeNet }.name
-					val tabLag = lagInfoByNet[activeNet]
+                    val grouped = buffersByNet[activeNet]
+                    val serverKey = grouped?.serverKey ?: "$activeNet::*server*"
+                    val otherKeys = grouped?.others ?: emptyList()
+                    val netName = visibleNets.first { it.id == activeNet }.name
+                    val tabLag = lagInfoByNet[activeNet]
 
-					LazyColumn(
-						state = listState,
-						modifier = Modifier
-							.fillMaxSize()
-							.tourTarget(TourTarget.CHAT_BUFFER_DRAWER),
-						contentPadding = PaddingValues(vertical = 6.dp)
-					) {
-						item(key = "tabsrv:$serverKey") {
-							BufferRow(
-								key = serverKey, label = netName, selected = selected,
-								meta = state.buffers[serverKey], indent = 0.dp,
-								closable = false, onClose = {},
-								lagLabel = tabLag?.first, lagProgress = tabLag?.second,
-							)
-						}
-						items(otherKeys, key = { "tabbuf:$it" }) { k ->
-							val (_, nm) = splitKey(k)
-							BufferRow(
-								key = k, label = nm, selected = selected,
-								meta = state.buffers[k], indent = 14.dp,
-								closable = true, onClose = { onSend("/closekey $k") },
-							)
-						}
-					}
-				}
-			} else {
-			LazyColumn(
-				state = listState,
-				modifier = Modifier
-					.fillMaxSize()
-					.tourTarget(TourTarget.CHAT_BUFFER_DRAWER),
-				contentPadding = PaddingValues(vertical = 6.dp)
-			) {
-				items(sidebarItems.distinctBy { it.stableKey }, key = { it.stableKey }) { item ->
-					// Derive root netId directly from item properties - no index lookup needed
-					val rootNetId: String? = when {
-						item is SidebarItem.Header -> item.netId
-						item is SidebarItem.Buffer && item.isNetworkHeader -> item.netId
-						else -> null
-					}
-					val isRoot    = rootNetId != null
-					// The whole group travels with the finger, not just its header row.
-					val itemNetId: String? = when (item) {
-						is SidebarItem.Header -> item.netId
-						is SidebarItem.Buffer -> item.netId ?: splitKey(item.key).first
-						is SidebarItem.DividerItem -> item.netId
-					}
-					val isDragging = reorder.isDragging(itemNetId)
+                    LazyColumn(
+                        state = listState,
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .tourTarget(TourTarget.CHAT_BUFFER_DRAWER),
+                        contentPadding = PaddingValues(vertical = 6.dp)
+                    ) {
+                        item(key = "tabsrv:$serverKey") {
+                            BufferRow(
+                                key = serverKey, label = netName, selected = selected,
+                                meta = state.buffers[serverKey], indent = 0.dp,
+                                closable = false, onClose = {},
+                                lagLabel = tabLag?.first, lagProgress = tabLag?.second,
+                            )
+                        }
+                        items(otherKeys, key = { "tabbuf:$it" }) { k ->
+                            val (_, nm) = splitKey(k)
+                            BufferRow(
+                                key = k, label = nm, selected = selected,
+                                meta = state.buffers[k], indent = 14.dp,
+                                closable = true, onClose = { onSend("/closekey $k") },
+                            )
+                        }
+                    }
+                }
+            } else {
+            LazyColumn(
+                state = listState,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .tourTarget(TourTarget.CHAT_BUFFER_DRAWER),
+                contentPadding = PaddingValues(vertical = 6.dp)
+            ) {
+                items(sidebarItems.distinctBy { it.stableKey }, key = { it.stableKey }) { item ->
+                    // Derive root netId directly from item properties - no index lookup needed
+                    val rootNetId: String? = when {
+                        item is SidebarItem.Header -> item.netId
+                        item is SidebarItem.Buffer && item.isNetworkHeader -> item.netId
+                        else -> null
+                    }
+                    val isRoot    = rootNetId != null
+                    // The whole group travels with the finger, not just its header row.
+                    val itemNetId: String? = when (item) {
+                        is SidebarItem.Header -> item.netId
+                        is SidebarItem.Buffer -> item.netId ?: splitKey(item.key).first
+                        is SidebarItem.DividerItem -> item.netId
+                    }
+                    val isDragging = reorder.isDragging(itemNetId)
 
-					Box(modifier = Modifier
-						// The dragged group is placed by the finger, so it opts out of the
-						// item animation the rows it passes use to slide aside.
-						.then(if (isDragging) Modifier else Modifier.animateItem())
-						.graphicsLayer { translationY = if (isDragging) reorder.translation else 0f }
-						.then(
-							if (isDragging)
-								Modifier
-									.background(MaterialTheme.colorScheme.surfaceContainerHigh, RoundedCornerShape(8.dp))
-									.zIndex(1f)
-							else Modifier
-						)) {
-						when (item) {
-							is SidebarItem.Header -> {
-								val (lagLabel, lagProgress) = lagInfoByNet[item.netId] ?: ("—" to 0f)
-								Column(
-									Modifier.padding(start = 6.dp, top = 12.dp, bottom = 8.dp)
-								) {
-									Row(
-										Modifier
-											.fillMaxWidth()
-											.focusHighlight()
-											.clickable(
-												onClickLabel = stringResource(if (item.expanded) R.string.collapse else R.string.expand),
-											) { onToggleNetworkExpanded(item.netId) }
-											// Expanded or collapsed is told by the expand and collapse actions, which the screen
-											// reader announces as the state; a state description would duplicate it.
-											.semantics {
-												heading()
-												if (item.expanded) collapse { onToggleNetworkExpanded(item.netId); true }
-												else expand { onToggleNetworkExpanded(item.netId); true }
-											},
-										verticalAlignment = Alignment.CenterVertically
-									) {
-										Icon(
-											imageVector = if (item.expanded) Icons.Default.KeyboardArrowDown
-														  else Icons.AutoMirrored.Filled.KeyboardArrowRight,
-											contentDescription = null,
-											modifier = Modifier.size(16.dp),
-											tint = MaterialTheme.colorScheme.onSurfaceVariant
-										)
-										Text(
-											item.title,
-											fontWeight = FontWeight.Bold,
-											modifier = Modifier.weight(1f)
-										)
-										val headerCon = state.connections[item.netId]
-										val headerConText = connectionDescription(headerCon?.connected == true, headerCon?.connecting == true)
-										Text(
-											lagLabel,
-											style = MaterialTheme.typography.bodySmall,
-											color = MaterialTheme.colorScheme.onSurfaceVariant,
-											// Lag means nothing until connected; say the connection state instead.
-											modifier = if (headerCon?.connected == true) Modifier
-												else Modifier.semantics { contentDescription = headerConText },
-										)
-										if (rootNetId != null) {
-											SidebarDragHandle(
-												onStart = { reorder.start(rootNetId, currentNetOrder) },
-												onDrag = { dy ->
-													reorder.drag(dy) { movedId, otherId ->
-														currentFavourites[movedId] == currentFavourites[otherId]
-													}
-												},
-												onEnd = { commitNetDrag(rootNetId) },
-												onCancel = { reorder.cancel() },
-												onMoveUp = { stepNet(rootNetId, -1) },
-												onMoveDown = { stepNet(rootNetId, 1) },
-											)
-										}
-									}
-									LagBar(
-										progress = lagProgress,
-										modifier = Modifier.fillMaxWidth(),
-										height = 5.dp
-									)
-								}
-							}
-							is SidebarItem.Buffer -> {
-								val (netId, name) = splitKey(item.key)
-								val closable = name != "*server*"
-								val lag = if (name == "*server*") lagInfoByNet[netId] else null
-								Row(verticalAlignment = Alignment.CenterVertically) {
-									// Chevron for network header rows (server buffer acting as header)
-									if (item.isNetworkHeader && item.netId != null) {
-										Icon(
-											imageVector = if (item.expanded) Icons.Default.KeyboardArrowDown
-														  else Icons.AutoMirrored.Filled.KeyboardArrowRight,
-											contentDescription = if (item.expanded) stringResource(R.string.collapse) else stringResource(R.string.expand),
-											modifier = Modifier
-												.minimumInteractiveComponentSize()
-												.focusHighlight()
-												.clickable(role = Role.Button) { onToggleNetworkExpanded(item.netId) }
-												.padding(16.dp),
-											tint = MaterialTheme.colorScheme.onSurfaceVariant
-										)
-									}
-									Box(modifier = Modifier.weight(1f)) {
-										// Roll the whole network's unread + highlights up into the header while collapsed. When expanded,
-										// each child shows its own badge, so the header stays the server buffer's own count.
-										val rowMeta = if (item.isNetworkHeader && item.netId != null && !item.expanded) {
-											val serverBuf = state.buffers[item.key]
-											val childKeys = buffersByNet[item.netId]?.others ?: emptyList()
-											var uSum = serverBuf?.unread ?: 0
-											var hSum = serverBuf?.highlights ?: 0
-											for (ck in childKeys) {
-												val cb = state.buffers[ck] ?: continue
-												uSum += cb.unread
-												hSum += cb.highlights
-											}
-											(serverBuf ?: state.buffers[item.key])?.copy(unread = uSum, highlights = hSum)
-										} else state.buffers[item.key]
-										BufferRow(
-											key = item.key,
-											label = item.label,
-											selected = selected,
-											meta = rowMeta,
-											indent = item.indent,
-											closable = closable,
-											onClose = { onSend("/closekey ${item.key}") },
-											lagLabel = lag?.first,
-											lagProgress = lag?.second,
-											networkIconUrl = if (item.isNetworkHeader && item.netId != null)
-												networkIconOf(item.netId) else null,
-										)
-									}
-									if (isRoot) {
-										SidebarDragHandle(
-											onStart = { reorder.start(rootNetId, currentNetOrder) },
-											onDrag = { dy ->
-												reorder.drag(dy) { movedId, otherId ->
-													currentFavourites[movedId] == currentFavourites[otherId]
-												}
-											},
-											onEnd = { commitNetDrag(rootNetId) },
-											onCancel = { reorder.cancel() },
-											onMoveUp = { stepNet(rootNetId, -1) },
-											onMoveDown = { stepNet(rootNetId, 1) },
-										)
-									}
-								}
-							}
-							is SidebarItem.DividerItem -> {
-								HorizontalDivider(Modifier.padding(top = 12.dp))
-							}
-						}
-					}
-				}
-			}
-			}
-		}
-	}
+                    Box(modifier = Modifier
+                        // The dragged group is placed by the finger, so it opts out of the
+                        // item animation the rows it passes use to slide aside.
+                        .then(if (isDragging) Modifier else Modifier.animateItem())
+                        .graphicsLayer { translationY = if (isDragging) reorder.translation else 0f }
+                        .then(
+                            if (isDragging)
+                                Modifier
+                                    .background(MaterialTheme.colorScheme.surfaceContainerHigh, RoundedCornerShape(8.dp))
+                                    .zIndex(1f)
+                            else Modifier
+                        )) {
+                        when (item) {
+                            is SidebarItem.Header -> {
+                                val (lagLabel, lagProgress) = lagInfoByNet[item.netId] ?: ("—" to 0f)
+                                Column(
+                                    Modifier.padding(start = 6.dp, top = 12.dp, bottom = 8.dp)
+                                ) {
+                                    Row(
+                                        Modifier
+                                            .fillMaxWidth()
+                                            .focusHighlight()
+                                            .clickable(
+                                                onClickLabel = stringResource(if (item.expanded) R.string.collapse else R.string.expand),
+                                            ) { onToggleNetworkExpanded(item.netId) }
+                                            // Expanded or collapsed is told by the expand and collapse actions, which the screen
+                                            // reader announces as the state; a state description would duplicate it.
+                                            .semantics {
+                                                heading()
+                                                if (item.expanded) collapse { onToggleNetworkExpanded(item.netId); true }
+                                                else expand { onToggleNetworkExpanded(item.netId); true }
+                                            },
+                                        verticalAlignment = Alignment.CenterVertically
+                                    ) {
+                                        Icon(
+                                            imageVector = if (item.expanded) Icons.Default.KeyboardArrowDown
+                                                          else Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                                            contentDescription = null,
+                                            modifier = Modifier.size(16.dp),
+                                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
+                                        Text(
+                                            item.title,
+                                            fontWeight = FontWeight.Bold,
+                                            modifier = Modifier.weight(1f)
+                                        )
+                                        val headerCon = state.connections[item.netId]
+                                        val headerConText = connectionDescription(headerCon?.connected == true, headerCon?.connecting == true)
+                                        Text(
+                                            lagLabel,
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            // Lag means nothing until connected; say the connection state instead.
+                                            modifier = if (headerCon?.connected == true) Modifier
+                                                else Modifier.semantics { contentDescription = headerConText },
+                                        )
+                                        if (rootNetId != null) {
+                                            SidebarDragHandle(
+                                                onStart = { reorder.start(rootNetId, currentNetOrder) },
+                                                onDrag = { dy ->
+                                                    reorder.drag(dy) { movedId, otherId ->
+                                                        currentFavourites[movedId] == currentFavourites[otherId]
+                                                    }
+                                                },
+                                                onEnd = { commitNetDrag(rootNetId) },
+                                                onCancel = { reorder.cancel() },
+                                                onMoveUp = { stepNet(rootNetId, -1) },
+                                                onMoveDown = { stepNet(rootNetId, 1) },
+                                            )
+                                        }
+                                    }
+                                    LagBar(
+                                        progress = lagProgress,
+                                        modifier = Modifier.fillMaxWidth(),
+                                        height = 5.dp
+                                    )
+                                }
+                            }
+                            is SidebarItem.Buffer -> {
+                                val (netId, name) = splitKey(item.key)
+                                val closable = name != "*server*"
+                                val lag = if (name == "*server*") lagInfoByNet[netId] else null
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    // Chevron for network header rows (server buffer acting as header)
+                                    if (item.isNetworkHeader && item.netId != null) {
+                                        Icon(
+                                            imageVector = if (item.expanded) Icons.Default.KeyboardArrowDown
+                                                          else Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                                            contentDescription = if (item.expanded) stringResource(R.string.collapse) else stringResource(R.string.expand),
+                                            modifier = Modifier
+                                                .minimumInteractiveComponentSize()
+                                                .focusHighlight()
+                                                .clickable(role = Role.Button) { onToggleNetworkExpanded(item.netId) }
+                                                .padding(16.dp),
+                                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
+                                    }
+                                    Box(modifier = Modifier.weight(1f)) {
+                                        // Roll the whole network's unread + highlights up into the header while collapsed. When expanded,
+                                        // each child shows its own badge, so the header stays the server buffer's own count.
+                                        val rowMeta = if (item.isNetworkHeader && item.netId != null && !item.expanded) {
+                                            val serverBuf = state.buffers[item.key]
+                                            val childKeys = buffersByNet[item.netId]?.others ?: emptyList()
+                                            var uSum = serverBuf?.unread ?: 0
+                                            var hSum = serverBuf?.highlights ?: 0
+                                            for (ck in childKeys) {
+                                                val cb = state.buffers[ck] ?: continue
+                                                uSum += cb.unread
+                                                hSum += cb.highlights
+                                            }
+                                            (serverBuf ?: state.buffers[item.key])?.copy(unread = uSum, highlights = hSum)
+                                        } else state.buffers[item.key]
+                                        BufferRow(
+                                            key = item.key,
+                                            label = item.label,
+                                            selected = selected,
+                                            meta = rowMeta,
+                                            indent = item.indent,
+                                            closable = closable,
+                                            onClose = { onSend("/closekey ${item.key}") },
+                                            lagLabel = lag?.first,
+                                            lagProgress = lag?.second,
+                                            networkIconUrl = if (item.isNetworkHeader && item.netId != null)
+                                                networkIconOf(item.netId) else null,
+                                        )
+                                    }
+                                    if (isRoot) {
+                                        SidebarDragHandle(
+                                            onStart = { reorder.start(rootNetId, currentNetOrder) },
+                                            onDrag = { dy ->
+                                                reorder.drag(dy) { movedId, otherId ->
+                                                    currentFavourites[movedId] == currentFavourites[otherId]
+                                                }
+                                            },
+                                            onEnd = { commitNetDrag(rootNetId) },
+                                            onCancel = { reorder.cancel() },
+                                            onMoveUp = { stepNet(rootNetId, -1) },
+                                            onMoveDown = { stepNet(rootNetId, 1) },
+                                        )
+                                    }
+                                }
+                            }
+                            is SidebarItem.DividerItem -> {
+                                HorizontalDivider(Modifier.padding(top = 12.dp))
+                            }
+                        }
+                    }
+                }
+            }
+            }
+        }
+    }
 
     @OptIn(ExperimentalMaterial3Api::class)
     @Composable
@@ -3884,20 +3884,20 @@ fun ChatScreen(
                     ),
                 )
 
-				val interactionSource = remember { MutableInteractionSource() }
-				val tfColors = OutlinedTextFieldDefaults.colors(
-					focusedBorderColor = MaterialTheme.colorScheme.primary,
-					unfocusedBorderColor = MaterialTheme.colorScheme.outline,
-					focusedTextColor = MaterialTheme.colorScheme.onSurface,
-					unfocusedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
-					cursorColor = MaterialTheme.colorScheme.primary
-				)
-				// The input shows formatting as it will look; selecting text adds formatting items to
-				// the text menu (see formatMenu).
-				val stopSpeakingLabel = stringResource(R.string.review_stop)
-				BasicTextField(
-					value = input,
-					onValueChange = { new ->
+                val interactionSource = remember { MutableInteractionSource() }
+                val tfColors = OutlinedTextFieldDefaults.colors(
+                    focusedBorderColor = MaterialTheme.colorScheme.primary,
+                    unfocusedBorderColor = MaterialTheme.colorScheme.outline,
+                    focusedTextColor = MaterialTheme.colorScheme.onSurface,
+                    unfocusedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                    cursorColor = MaterialTheme.colorScheme.primary
+                )
+                // The input shows formatting as it will look; selecting text adds formatting items to
+                // the text menu (see formatMenu).
+                val stopSpeakingLabel = stringResource(R.string.review_stop)
+                BasicTextField(
+                    value = input,
+                    onValueChange = { new ->
                         input = new
                         onTypingChanged(new.text)
                     },

@@ -3713,11 +3713,11 @@ fun startAddNetwork() {
         }
 
         if (tryStart(Intent.ACTION_VIEW, withGrant = true, asChooser = false)) return
-            if (tryStart(Intent.ACTION_SEND, withGrant = true, asChooser = true)) return
-                // Grant-less retries: for content:// URIs the target can resolve on its own.
-                if (tryStart(Intent.ACTION_VIEW, withGrant = false, asChooser = false)) return
-                    if (tryStart(Intent.ACTION_SEND, withGrant = false, asChooser = true)) return
-                        toastShareError()
+        if (tryStart(Intent.ACTION_SEND, withGrant = true, asChooser = true)) return
+            // Grant-less retries: for content:// URIs the target can resolve on its own.
+            if (tryStart(Intent.ACTION_VIEW, withGrant = false, asChooser = false)) return
+                if (tryStart(Intent.ACTION_SEND, withGrant = false, asChooser = true)) return
+                    toastShareError()
     }
 
 	internal var cachedGpu: String? = null

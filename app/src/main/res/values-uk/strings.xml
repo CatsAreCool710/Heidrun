@@ -1905,6 +1905,10 @@
     <string name="chat_fmt_reverse">Інв</string>
     <string name="chat_fmt_colour">A</string>
     <string name="chat_fmt_colour_code">Колір %1$d</string>
+    <string name="mirc_hue_shade">%1$s, %2$s</string>
+    <string name="mirc_grey_level">Сірий, яскравість %1$d%%</string>
+    <string name="chat_fmt_clear_text_colour">Прибрати колір тексту, %1$s</string>
+    <string name="chat_fmt_clear_bg_colour">Прибрати колір тла, %1$s</string>
 
     <!-- ListScreen sort chips -->
     <string name="list_sort_size">Розмір</string>
@@ -2470,5 +2474,27 @@
         <item>Рожевий</item>
         <item>Сірий</item>
         <item>Світло-сірий</item>
+    </string-array>
+    <string-array name="mirc_hue_names">
+        <item>Червоний</item>
+        <item>Помаранчевий</item>
+        <item>Жовтий</item>
+        <item>Жовто-зелений</item>
+        <item>Зелений</item>
+        <item>Весняно-зелений</item>
+        <item>Бірюзовий</item>
+        <item>Небесно-блакитний</item>
+        <item>Синій</item>
+        <item>Фіолетовий</item>
+        <item>Пурпуровий</item>
+        <item>Рожевий</item>
+    </string-array>
+    <string-array name="mirc_shade_names">
+        <item>дуже темний</item>
+        <item>темний</item>
+        <item>середній</item>
+        <item>яскравий</item>
+        <item>світлий</item>
+        <item>дуже світлий</item>
     </string-array>
 </resources>

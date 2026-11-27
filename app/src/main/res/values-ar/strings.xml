@@ -1905,6 +1905,10 @@
     <string name="chat_fmt_reverse">‏Rev</string>
     <string name="chat_fmt_colour">‏A</string>
     <string name="chat_fmt_colour_code">اللون %1$d</string>
+    <string name="mirc_hue_shade">%1$s، %2$s</string>
+    <string name="mirc_grey_level">رمادي، فاتح بنسبة %1$d%%</string>
+    <string name="chat_fmt_clear_text_colour">مسح لون النص، %1$s</string>
+    <string name="chat_fmt_clear_bg_colour">مسح لون الخلفية، %1$s</string>
 
     <!-- ListScreen sort chips -->
     <string name="list_sort_size">الحجم</string>
@@ -2470,5 +2474,27 @@
         <item>وردي</item>
         <item>رمادي</item>
         <item>رمادي فاتح</item>
+    </string-array>
+    <string-array name="mirc_hue_names">
+        <item>أحمر</item>
+        <item>برتقالي</item>
+        <item>أصفر</item>
+        <item>أخضر مصفر</item>
+        <item>أخضر</item>
+        <item>أخضر ربيعي</item>
+        <item>سماوي</item>
+        <item>أزرق سماوي</item>
+        <item>أزرق</item>
+        <item>بنفسجي</item>
+        <item>أرجواني</item>
+        <item>وردي</item>
+    </string-array>
+    <string-array name="mirc_shade_names">
+        <item>داكن جدًا</item>
+        <item>داكن</item>
+        <item>متوسط</item>
+        <item>ساطع</item>
+        <item>فاتح</item>
+        <item>فاتح جدًا</item>
     </string-array>
 </resources>

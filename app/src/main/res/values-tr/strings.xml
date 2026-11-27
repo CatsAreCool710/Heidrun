@@ -1905,6 +1905,10 @@
     <string name="chat_fmt_reverse">Ters</string>
     <string name="chat_fmt_colour">R</string>
     <string name="chat_fmt_colour_code">Renk %1$d</string>
+    <string name="mirc_hue_shade">%1$s, %2$s</string>
+    <string name="mirc_grey_level">Gri, parlaklık %%%1$d</string>
+    <string name="chat_fmt_clear_text_colour">Metin rengini kaldır, %1$s</string>
+    <string name="chat_fmt_clear_bg_colour">Arka plan rengini kaldır, %1$s</string>
 
     <!-- ListScreen sort chips -->
     <string name="list_sort_size">Boyut</string>
@@ -2470,5 +2474,27 @@
         <item>Pembe</item>
         <item>Gri</item>
         <item>Açık gri</item>
+    </string-array>
+    <string-array name="mirc_hue_names">
+        <item>Kırmızı</item>
+        <item>Turuncu</item>
+        <item>Sarı</item>
+        <item>Sarımsı yeşil</item>
+        <item>Yeşil</item>
+        <item>Bahar yeşili</item>
+        <item>Camgöbeği</item>
+        <item>Gök mavisi</item>
+        <item>Mavi</item>
+        <item>Mor</item>
+        <item>Eflatun</item>
+        <item>Pembe</item>
+    </string-array>
+    <string-array name="mirc_shade_names">
+        <item>çok koyu</item>
+        <item>koyu</item>
+        <item>orta</item>
+        <item>canlı</item>
+        <item>açık</item>
+        <item>çok açık</item>
     </string-array>
 </resources>

@@ -49,6 +49,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -129,6 +130,18 @@ internal fun ColourPickerSheet(
                     .padding(horizontal = 14.dp, vertical = 12.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
+                // Every colour has a name: the 16 standard ones their own, the 6x12 spectrum its
+                // hue and shade, and the grey ramp how light it is.
+                val colourNames = stringArrayResource(R.array.mirc_colour_names)
+                val hueNames = stringArrayResource(R.array.mirc_hue_names)
+                val shadeNames = stringArrayResource(R.array.mirc_shade_names)
+                val hueShade = stringResource(R.string.mirc_hue_shade)
+                val greyLevel = stringResource(R.string.mirc_grey_level)
+                fun colourName(code: Int): String = when {
+                    code < 16 -> colourNames.getOrNull(code).orEmpty()
+                    code < 88 -> hueShade.format(hueNames[(code - 16) % 12], shadeNames[(code - 16) / 12])
+                    else -> greyLevel.format(((MIRC_PALETTE.getOrNull(code) ?: 0) and 0xFF) * 100 / 255)
+                }
 
                 // ── Header ────────────────────────────────────────────────────
                 Text(
@@ -193,13 +206,16 @@ internal fun ColourPickerSheet(
                     // Active colour chips showing current selection
                     if (selectedFgColor != null) {
                         val fgCol = mircColor(selectedFgColor!!) ?: Color.Gray
+                        val clearFg = stringResource(R.string.chat_fmt_clear_text_colour, colourName(selectedFgColor!!))
                         Surface(
                             shape = RoundedCornerShape(6.dp),
                             color = fgCol,
                             border = androidx.compose.foundation.BorderStroke(1.5.dp, MaterialTheme.colorScheme.outline),
                             modifier = Modifier
+                                .minimumInteractiveComponentSize()
                                 .size(28.dp)
                                 .focusHighlight(CircleShape)
+                                .semantics { contentDescription = clearFg }
                                 .clickable(role = Role.Button) { onSelectedFgColorChange(null) }
                         ) {
                             Box(contentAlignment = Alignment.Center) {
@@ -210,13 +226,16 @@ internal fun ColourPickerSheet(
                     }
                     if (selectedBgColor != null) {
                         val bgCol = mircColor(selectedBgColor!!) ?: Color.Gray
+                        val clearBg = stringResource(R.string.chat_fmt_clear_bg_colour, colourName(selectedBgColor!!))
                         Surface(
                             shape = RoundedCornerShape(6.dp),
                             color = bgCol,
                             border = androidx.compose.foundation.BorderStroke(1.5.dp, MaterialTheme.colorScheme.outline),
                             modifier = Modifier
+                                .minimumInteractiveComponentSize()
                                 .size(28.dp)
                                 .focusHighlight(CircleShape)
+                                .semantics { contentDescription = clearBg }
                                 .clickable(role = Role.Button) { onSelectedBgColorChange(null) }
                         ) {}
                     }
@@ -307,16 +326,13 @@ internal fun ColourPickerSheet(
                 // (dark to light, red through pink), 88-98 as the greyscale ramp.
 
                 val activeSel = if (colorMode == 0) selectedFgColor else selectedBgColor
-                val colourNames = stringArrayResource(R.array.mirc_colour_names)
 
                 @Composable
                 fun ColorSwatch(code: Int, modifier: Modifier = Modifier) {
                     val col = mircColor(code) ?: return
                     val isSelected = activeSel == code
-                    // Named by its mIRC number, as IRC users know the colours, and the 16 standard
-                    // ones by their colour name too.
-                    val colourLabel = stringResource(R.string.chat_fmt_colour_code, code) +
-                        (colourNames.getOrNull(code)?.let { ", $it" } ?: "")
+                    // Named by its mIRC number, as IRC users know the colours, and its colour name.
+                    val colourLabel = stringResource(R.string.chat_fmt_colour_code, code) + ", " + colourName(code)
                     Box(
                         modifier = modifier
                             .semantics {
@@ -397,7 +413,8 @@ internal fun ColourPickerSheet(
 
                 Spacer(Modifier.height(2.dp))
 
-                // Greyscale ramp: codes 88–98 (11 swatches - black to silver)
+                // Greyscale ramp: codes 88–98 (11 swatches - black to silver), sharing the row so
+                // each is about as big as a spectrum swatch.
                 Row(Modifier.fillMaxWidth()) {
                     for (code in 88 until MIRC_COLOR_COUNT) {
                         ColorSwatch(
@@ -407,9 +424,6 @@ internal fun ColourPickerSheet(
                                 .aspectRatio(1f)
                         )
                     }
-                    // Pad to full width (16 cols) with transparent spacer so swatches aren't oversized
-                    val greyPad = 16 - (MIRC_COLOR_COUNT - 88)
-                    if (greyPad > 0) Spacer(Modifier.weight(greyPad.toFloat()))
                 }
 
                 // ── Hex label for hovered/selected colour ─────────────────────

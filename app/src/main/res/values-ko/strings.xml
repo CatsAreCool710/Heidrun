@@ -1905,6 +1905,10 @@
     <string name="chat_fmt_reverse">반전</string>
     <string name="chat_fmt_colour">색</string>
     <string name="chat_fmt_colour_code">색 %1$d</string>
+    <string name="mirc_hue_shade">%1$s, %2$s</string>
+    <string name="mirc_grey_level">회색, 밝기 %1$d%%</string>
+    <string name="chat_fmt_clear_text_colour">글자 색 지우기, %1$s</string>
+    <string name="chat_fmt_clear_bg_colour">배경색 지우기, %1$s</string>
 
     <!-- ListScreen sort chips -->
     <string name="list_sort_size">크기</string>
@@ -2470,5 +2474,27 @@
         <item>분홍색</item>
         <item>회색</item>
         <item>연회색</item>
+    </string-array>
+    <string-array name="mirc_hue_names">
+        <item>빨강</item>
+        <item>주황</item>
+        <item>노랑</item>
+        <item>연두</item>
+        <item>초록</item>
+        <item>봄초록</item>
+        <item>청록</item>
+        <item>하늘색</item>
+        <item>파랑</item>
+        <item>보라</item>
+        <item>자홍</item>
+        <item>분홍</item>
+    </string-array>
+    <string-array name="mirc_shade_names">
+        <item>아주 어두움</item>
+        <item>어두움</item>
+        <item>중간</item>
+        <item>선명함</item>
+        <item>밝음</item>
+        <item>아주 밝음</item>
     </string-array>
 </resources>

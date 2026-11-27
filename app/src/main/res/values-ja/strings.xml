@@ -1905,6 +1905,10 @@
     <string name="chat_fmt_reverse">反転</string>
     <string name="chat_fmt_colour">色</string>
     <string name="chat_fmt_colour_code">色 %1$d</string>
+    <string name="mirc_hue_shade">%1$s（%2$s）</string>
+    <string name="mirc_grey_level">グレー、明るさ %1$d%%</string>
+    <string name="chat_fmt_clear_text_colour">文字色を解除、%1$s</string>
+    <string name="chat_fmt_clear_bg_colour">背景色を解除、%1$s</string>
 
     <!-- ListScreen sort chips -->
     <string name="list_sort_size">サイズ</string>
@@ -2470,5 +2474,27 @@
         <item>ピンク</item>
         <item>灰色</item>
         <item>薄い灰色</item>
+    </string-array>
+    <string-array name="mirc_hue_names">
+        <item>赤</item>
+        <item>オレンジ</item>
+        <item>黄</item>
+        <item>黄緑</item>
+        <item>緑</item>
+        <item>春緑</item>
+        <item>シアン</item>
+        <item>空色</item>
+        <item>青</item>
+        <item>紫</item>
+        <item>マゼンタ</item>
+        <item>ピンク</item>
+    </string-array>
+    <string-array name="mirc_shade_names">
+        <item>とても暗い</item>
+        <item>暗い</item>
+        <item>中間</item>
+        <item>鮮やか</item>
+        <item>明るい</item>
+        <item>とても明るい</item>
     </string-array>
 </resources>

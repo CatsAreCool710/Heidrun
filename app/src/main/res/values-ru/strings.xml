@@ -1905,6 +1905,10 @@
     <string name="chat_fmt_reverse">Инв</string>
     <string name="chat_fmt_colour">Ц</string>
     <string name="chat_fmt_colour_code">Цвет %1$d</string>
+    <string name="mirc_hue_shade">%1$s, %2$s</string>
+    <string name="mirc_grey_level">Серый, яркость %1$d%%</string>
+    <string name="chat_fmt_clear_text_colour">Убрать цвет текста, %1$s</string>
+    <string name="chat_fmt_clear_bg_colour">Убрать цвет фона, %1$s</string>
 
     <!-- ListScreen sort chips -->
     <string name="list_sort_size">Размер</string>
@@ -2470,5 +2474,27 @@
         <item>Розовый</item>
         <item>Серый</item>
         <item>Светло-серый</item>
+    </string-array>
+    <string-array name="mirc_hue_names">
+        <item>Красный</item>
+        <item>Оранжевый</item>
+        <item>Жёлтый</item>
+        <item>Жёлто-зелёный</item>
+        <item>Зелёный</item>
+        <item>Весенне-зелёный</item>
+        <item>Бирюзовый</item>
+        <item>Небесно-голубой</item>
+        <item>Синий</item>
+        <item>Фиолетовый</item>
+        <item>Пурпурный</item>
+        <item>Розовый</item>
+    </string-array>
+    <string-array name="mirc_shade_names">
+        <item>очень тёмный</item>
+        <item>тёмный</item>
+        <item>средний</item>
+        <item>яркий</item>
+        <item>светлый</item>
+        <item>очень светлый</item>
     </string-array>
 </resources>

@@ -1905,6 +1905,10 @@
     <string name="chat_fmt_reverse">Inv</string>
     <string name="chat_fmt_colour">Sz</string>
     <string name="chat_fmt_colour_code">%1$d. szín</string>
+    <string name="mirc_hue_shade">%1$s, %2$s</string>
+    <string name="mirc_grey_level">Szürke, %1$d%% világos</string>
+    <string name="chat_fmt_clear_text_colour">Szövegszín törlése, %1$s</string>
+    <string name="chat_fmt_clear_bg_colour">Háttérszín törlése, %1$s</string>
 
     <!-- ListScreen sort chips -->
     <string name="list_sort_size">Méret</string>
@@ -2470,5 +2474,27 @@
         <item>Rózsaszín</item>
         <item>Szürke</item>
         <item>Világosszürke</item>
+    </string-array>
+    <string-array name="mirc_hue_names">
+        <item>Piros</item>
+        <item>Narancs</item>
+        <item>Sárga</item>
+        <item>Sárgászöld</item>
+        <item>Zöld</item>
+        <item>Tavaszi zöld</item>
+        <item>Cián</item>
+        <item>Égkék</item>
+        <item>Kék</item>
+        <item>Lila</item>
+        <item>Bíbor</item>
+        <item>Rózsaszín</item>
+    </string-array>
+    <string-array name="mirc_shade_names">
+        <item>nagyon sötét</item>
+        <item>sötét</item>
+        <item>közepes</item>
+        <item>élénk</item>
+        <item>világos</item>
+        <item>nagyon világos</item>
     </string-array>
 </resources>

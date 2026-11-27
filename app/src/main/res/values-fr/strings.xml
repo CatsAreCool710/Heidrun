@@ -1905,6 +1905,10 @@
     <string name="chat_fmt_reverse">Inv</string>
     <string name="chat_fmt_colour">A</string>
     <string name="chat_fmt_colour_code">Couleur %1$d</string>
+    <string name="mirc_hue_shade">%1$s, %2$s</string>
+    <string name="mirc_grey_level">Gris, clarté %1$d%%</string>
+    <string name="chat_fmt_clear_text_colour">Retirer la couleur du texte, %1$s</string>
+    <string name="chat_fmt_clear_bg_colour">Retirer la couleur de fond, %1$s</string>
 
     <!-- ListScreen sort chips -->
     <string name="list_sort_size">Taille</string>
@@ -2470,5 +2474,27 @@
         <item>Rose</item>
         <item>Gris</item>
         <item>Gris clair</item>
+    </string-array>
+    <string-array name="mirc_hue_names">
+        <item>Rouge</item>
+        <item>Orange</item>
+        <item>Jaune</item>
+        <item>Jaune-vert</item>
+        <item>Vert</item>
+        <item>Vert printemps</item>
+        <item>Cyan</item>
+        <item>Bleu ciel</item>
+        <item>Bleu</item>
+        <item>Violet</item>
+        <item>Magenta</item>
+        <item>Rose</item>
+    </string-array>
+    <string-array name="mirc_shade_names">
+        <item>très foncé</item>
+        <item>foncé</item>
+        <item>moyen</item>
+        <item>vif</item>
+        <item>clair</item>
+        <item>très clair</item>
     </string-array>
 </resources>

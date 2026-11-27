@@ -1905,6 +1905,10 @@
     <string name="chat_fmt_reverse">Inw</string>
     <string name="chat_fmt_colour">A</string>
     <string name="chat_fmt_colour_code">Kolor %1$d</string>
+    <string name="mirc_hue_shade">%1$s, %2$s</string>
+    <string name="mirc_grey_level">Szary, jasność %1$d%%</string>
+    <string name="chat_fmt_clear_text_colour">Usuń kolor tekstu, %1$s</string>
+    <string name="chat_fmt_clear_bg_colour">Usuń kolor tła, %1$s</string>
 
     <!-- ListScreen sort chips -->
     <string name="list_sort_size">Rozmiar</string>
@@ -2470,5 +2474,27 @@
         <item>Różowy</item>
         <item>Szary</item>
         <item>Jasnoszary</item>
+    </string-array>
+    <string-array name="mirc_hue_names">
+        <item>Czerwony</item>
+        <item>Pomarańczowy</item>
+        <item>Żółty</item>
+        <item>Żółtozielony</item>
+        <item>Zielony</item>
+        <item>Wiosenna zieleń</item>
+        <item>Cyjan</item>
+        <item>Błękitny</item>
+        <item>Niebieski</item>
+        <item>Fioletowy</item>
+        <item>Magenta</item>
+        <item>Różowy</item>
+    </string-array>
+    <string-array name="mirc_shade_names">
+        <item>bardzo ciemny</item>
+        <item>ciemny</item>
+        <item>średni</item>
+        <item>jaskrawy</item>
+        <item>jasny</item>
+        <item>bardzo jasny</item>
     </string-array>
 </resources>

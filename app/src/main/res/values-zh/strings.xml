@@ -1905,6 +1905,10 @@
     <string name="chat_fmt_reverse">反色</string>
     <string name="chat_fmt_colour">颜色</string>
     <string name="chat_fmt_colour_code">颜色 %1$d</string>
+    <string name="mirc_hue_shade">%1$s（%2$s）</string>
+    <string name="mirc_grey_level">灰色，亮度 %1$d%%</string>
+    <string name="chat_fmt_clear_text_colour">清除文字颜色，%1$s</string>
+    <string name="chat_fmt_clear_bg_colour">清除背景颜色，%1$s</string>
 
     <!-- ListScreen sort chips -->
     <string name="list_sort_size">人数</string>
@@ -2470,5 +2474,27 @@
         <item>粉色</item>
         <item>灰色</item>
         <item>浅灰色</item>
+    </string-array>
+    <string-array name="mirc_hue_names">
+        <item>红</item>
+        <item>橙</item>
+        <item>黄</item>
+        <item>黄绿</item>
+        <item>绿</item>
+        <item>春绿</item>
+        <item>青</item>
+        <item>天蓝</item>
+        <item>蓝</item>
+        <item>紫</item>
+        <item>品红</item>
+        <item>粉红</item>
+    </string-array>
+    <string-array name="mirc_shade_names">
+        <item>很深</item>
+        <item>深</item>
+        <item>中等</item>
+        <item>鲜艳</item>
+        <item>浅</item>
+        <item>很浅</item>
     </string-array>
 </resources>

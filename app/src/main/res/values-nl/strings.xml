@@ -1905,6 +1905,10 @@
     <string name="chat_fmt_reverse">Inv</string>
     <string name="chat_fmt_colour">K</string>
     <string name="chat_fmt_colour_code">Kleur %1$d</string>
+    <string name="mirc_hue_shade">%1$s, %2$s</string>
+    <string name="mirc_grey_level">Grijs, %1$d%% licht</string>
+    <string name="chat_fmt_clear_text_colour">Tekstkleur wissen, %1$s</string>
+    <string name="chat_fmt_clear_bg_colour">Achtergrondkleur wissen, %1$s</string>
 
     <!-- ListScreen sort chips -->
     <string name="list_sort_size">Grootte</string>
@@ -2470,5 +2474,27 @@
         <item>Roze</item>
         <item>Grijs</item>
         <item>Lichtgrijs</item>
+    </string-array>
+    <string-array name="mirc_hue_names">
+        <item>Rood</item>
+        <item>Oranje</item>
+        <item>Geel</item>
+        <item>Geelgroen</item>
+        <item>Groen</item>
+        <item>Lentegroen</item>
+        <item>Cyaan</item>
+        <item>Hemelsblauw</item>
+        <item>Blauw</item>
+        <item>Paars</item>
+        <item>Magenta</item>
+        <item>Roze</item>
+    </string-array>
+    <string-array name="mirc_shade_names">
+        <item>zeer donker</item>
+        <item>donker</item>
+        <item>middel</item>
+        <item>fel</item>
+        <item>licht</item>
+        <item>zeer licht</item>
     </string-array>
 </resources>

@@ -58,6 +58,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.focused
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -200,6 +202,15 @@ fun IgnoreListScreen(
                     }
                 }
             } else {
+                // After a Remove, the screen reader moves to the next row's Remove (as on Mentions).
+                val rows = ignored.distinctBy { it.lowercase() }
+                var focusNick by remember { mutableStateOf<String?>(null) }
+                LaunchedEffect(focusNick) {
+                    if (focusNick != null) {
+                        kotlinx.coroutines.delay(1000)
+                        focusNick = null
+                    }
+                }
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
                     verticalArrangement = Arrangement.spacedBy(8.dp)
@@ -207,7 +218,8 @@ fun IgnoreListScreen(
                     // key is the lowercased nick, so two entries differing only in case
                     // ("Bob" and "bob") would collide and crash Compose's measure pass on a
                     // fling. distinctBy on the same lowercased form keeps the keys unique.
-                    items(ignored.distinctBy { it.lowercase() }, key = { it.lowercase() }) { nick ->
+                    items(rows, key = { it.lowercase() }) { nick ->
+                        val removeName = stringResource(R.string.remove_named, nick)
                         Surface(
                             tonalElevation = 1.dp,
                             shape = MaterialTheme.shapes.medium,
@@ -222,8 +234,16 @@ fun IgnoreListScreen(
                                     Text(nick, modifier = Modifier.weight(1f))
                                     Spacer(Modifier.width(8.dp))
                                     OutlinedButton(
-                                        onClick = { onUnignoreNick(selectedNetId, nick) },
+                                        onClick = {
+                                            val i = rows.indexOf(nick)
+                                            focusNick = (rows.getOrNull(i + 1) ?: rows.getOrNull(i - 1))?.lowercase()
+                                            onUnignoreNick(selectedNetId, nick)
+                                        },
                                         modifier = Modifier.focusHighlight(RoundedCornerShape(50))
+                                            .semantics {
+                                                contentDescription = removeName
+                                                if (focusNick == nick.lowercase()) focused = true
+                                            }
                                     ) { Text(stringResource(R.string.ignore_remove)) }
                                 }
                                 FlowRow(

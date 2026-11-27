@@ -78,15 +78,13 @@ Found something that doesn't work with your screen reader? Please report it, alo
 
 ---
 
-## Works with HexDroid
+## Shared with HexDroid
 
-Heydrun speaks the same protocols as HexDroid, so you can chat with HexDroid users as normal:
+Heydrun keeps HexDroid's own extras working between the two apps:
 
 - **Encrypted chats** (`+AGE`, `+AGM`, `+OK`) work between Heydrun and HexDroid. `+AGM` also works with HexDroid's plugins for HexChat, irssi and WeeChat, in [`aes-client-plugins`](aes-client-plugins). The protocols are documented in [`docs`](docs).
 - **Read receipts** work between Heydrun and HexDroid users.
 - **Backups** made by HexDroid can be restored in Heydrun.
-
-Heydrun and HexDroid install as separate apps, so you can have both.
 
 ---
 

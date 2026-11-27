@@ -1218,6 +1218,7 @@
     <string name="setting_ctcp_userinfo_reply">رد USERINFO وFINGER</string>
     <string name="setting_ctcp_reply_blank">اتركه فارغًا لإصدار Heydrun</string>
     <string name="setting_ctcp_reply_blank_name">اتركه فارغًا لاسمك الحقيقي</string>
+    <string name="char_count">%1$d من %2$d حرف</string>
     <string name="irc_link_query">التحدث على انفراد مع %1$s على %2$s؟</string>
     <string name="core_persistence_status">البقاء متصلاً دون عميل: طلبت %1$s، والمعمول به %2$s</string>
     <string name="core_persistence_on">مفعّل</string>

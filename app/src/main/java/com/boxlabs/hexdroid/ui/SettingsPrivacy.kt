@@ -32,6 +32,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.boxlabs.hexdroid.CTCP_USERINFO_REPLY_MAX
+import com.boxlabs.hexdroid.CTCP_VERSION_REPLY_MAX
 import com.boxlabs.hexdroid.R
 import com.boxlabs.hexdroid.UiSettings
 import com.boxlabs.hexdroid.UiState
@@ -89,9 +91,15 @@ if (s.ctcpRepliesEnabled) {
     item(key = "ctcp_version_reply") {
         OutlinedTextField(
             value = s.ctcpVersionReply,
-            onValueChange = { v -> onUpdate { copy(ctcpVersionReply = v) } },
+            onValueChange = { v -> onUpdate { copy(ctcpVersionReply = v.take(CTCP_VERSION_REPLY_MAX)) } },
             label = { Text(stringResource(R.string.setting_ctcp_version_reply)) },
-            supportingText = { Text(stringResource(R.string.setting_ctcp_reply_blank)) },
+            supportingText = {
+                SupportingTextWithCount(
+                    stringResource(R.string.setting_ctcp_reply_blank),
+                    s.ctcpVersionReply.length,
+                    CTCP_VERSION_REPLY_MAX,
+                )
+            },
             modifier = Modifier.fillMaxWidth(),
             singleLine = true
         )
@@ -99,9 +107,15 @@ if (s.ctcpRepliesEnabled) {
     item(key = "ctcp_userinfo_reply") {
         OutlinedTextField(
             value = s.ctcpUserinfoReply,
-            onValueChange = { v -> onUpdate { copy(ctcpUserinfoReply = v) } },
+            onValueChange = { v -> onUpdate { copy(ctcpUserinfoReply = v.take(CTCP_USERINFO_REPLY_MAX)) } },
             label = { Text(stringResource(R.string.setting_ctcp_userinfo_reply)) },
-            supportingText = { Text(stringResource(R.string.setting_ctcp_reply_blank_name)) },
+            supportingText = {
+                SupportingTextWithCount(
+                    stringResource(R.string.setting_ctcp_reply_blank_name),
+                    s.ctcpUserinfoReply.length,
+                    CTCP_USERINFO_REPLY_MAX,
+                )
+            },
             modifier = Modifier.fillMaxWidth(),
             singleLine = true
         )

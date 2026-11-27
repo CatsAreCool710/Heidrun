@@ -1204,6 +1204,7 @@
     <string name="setting_ctcp_userinfo_reply">USERINFO and FINGER reply</string>
     <string name="setting_ctcp_reply_blank">Blank for Heydrun\'s version</string>
     <string name="setting_ctcp_reply_blank_name">Blank for your real name</string>
+    <string name="char_count">%1$d of %2$d characters</string>
     <string name="irc_link_query">Talk privately with %1$s on %2$s?</string>
     <string name="core_persistence_status">Staying connected without a client: you asked for %1$s, in effect %2$s</string>
     <string name="core_persistence_on">on</string>

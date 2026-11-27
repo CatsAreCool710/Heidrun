@@ -1218,6 +1218,7 @@
     <string name="setting_ctcp_userinfo_reply">USERINFO ve FINGER yanıtı</string>
     <string name="setting_ctcp_reply_blank">Boş bırakılırsa Heydrun sürümü</string>
     <string name="setting_ctcp_reply_blank_name">Boş bırakılırsa gerçek adınız</string>
+    <string name="char_count">%2$d karakterden %1$d</string>
     <string name="irc_link_query">%2$s üzerinde %1$s ile özel konuşulsun mu?</string>
     <string name="core_persistence_status">İstemci olmadan bağlı kalma: istenen %1$s, geçerli %2$s</string>
     <string name="core_persistence_on">açık</string>

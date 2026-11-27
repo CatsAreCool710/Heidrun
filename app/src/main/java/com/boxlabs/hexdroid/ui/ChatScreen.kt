@@ -2240,6 +2240,7 @@ fun ChatScreen(
                         reactionText = it.replace("\n", "").take(32)
                     },
                     label = { Text(stringResource(R.string.chat_react_custom_hint)) },
+                    supportingText = { SupportingTextWithCount(null, reactionText.length, 32) },
                     modifier = Modifier
                         .fillMaxWidth()
                         .focusRequester(focusRequester),

@@ -1218,6 +1218,7 @@
     <string name="setting_ctcp_userinfo_reply">Risposta a USERINFO e FINGER</string>
     <string name="setting_ctcp_reply_blank">Vuoto per la versione di Heydrun</string>
     <string name="setting_ctcp_reply_blank_name">Vuoto per il tuo nome reale</string>
+    <string name="char_count">%1$d di %2$d caratteri</string>
     <string name="irc_link_query">Parlare in privato con %1$s su %2$s?</string>
     <string name="core_persistence_status">Restare connesso senza client: richiesto %1$s, in vigore %2$s</string>
     <string name="core_persistence_on">attivo</string>

@@ -629,6 +629,24 @@ internal fun OnePageToggle(onePage: Boolean, onToggle: () -> Unit) {
     }
 }
 
+/**
+ * A text field's supporting line with a character count at its end, as Material's counter, so
+ * the limit is stated before it's reached. The count is read as "37 of 200 characters".
+ */
+@Composable
+internal fun SupportingTextWithCount(help: String?, count: Int, max: Int) {
+    val spoken = stringResource(R.string.char_count, count, max)
+    Row(Modifier.fillMaxWidth()) {
+        Text(help.orEmpty(), modifier = Modifier.weight(1f))
+        Text(
+            "$count/$max",
+            modifier = Modifier
+                .padding(start = 8.dp)
+                .semantics { contentDescription = spoken },
+        )
+    }
+}
+
 @Composable
 internal fun SectionTitle(t: String, modifier: Modifier = Modifier) {
     Text(t, style = MaterialTheme.typography.titleMedium, modifier = modifier.semantics { heading() })

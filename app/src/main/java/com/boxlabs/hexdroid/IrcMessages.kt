@@ -24,6 +24,12 @@ import java.util.Locale
 
 // PRIVMSG, NOTICE and TAGMSG: messages, notices and tag-only messages. Called from handleMessageCommand.
 
+/** The longest CTCP VERSION reply of the user's own we send; the settings field stops there too. */
+internal const val CTCP_VERSION_REPLY_MAX = 200
+
+/** The longest FINGER/USERINFO reply we send; the settings field stops there too. */
+internal const val CTCP_USERINFO_REPLY_MAX = 100
+
 internal suspend fun IrcClient.onPrivmsg(
     out: ProducerScope<IrcEvent>,
     msg: IrcMessage,
@@ -262,7 +268,7 @@ internal suspend fun IrcClient.onPrivmsg(
                         // installed app version - never stale from a saved config.
                         ctcpLastReplyMs[senderKey] = now
                         // A reply of the user's own, as irssi's ctcp_version_reply, one line and short.
-                        val own = config.ctcpVersionReply.replace(Regex("[\r\n\u0000\u0001]"), " ").trim().take(200)
+                        val own = config.ctcpVersionReply.replace(Regex("[\r\n\u0000\u0001]"), " ").trim().take(CTCP_VERSION_REPLY_MAX)
                         val reply = if (own.isNotEmpty()) "VERSION $own"
                             else "VERSION Heydrun v${BuildConfig.VERSION_NAME}, based on HexDroid - https://dev.terrible.fail/heydrun"
                         sendCtcpReply(safeSender, reply)
@@ -293,7 +299,7 @@ internal suspend fun IrcClient.onPrivmsg(
                     "FINGER", "USERINFO" -> {
                         // The user's own reply, as irssi's ctcp_userinfo_reply, else the real name.
                         val own = config.ctcpUserinfoReply.replace(Regex("[\r\n\u0000\u0001]"), " ").trim()
-                        val safeRealname = own.ifEmpty { config.realname }.take(100)
+                        val safeRealname = own.ifEmpty { config.realname }.take(CTCP_USERINFO_REPLY_MAX)
                         ctcpLastReplyMs[senderKey] = now
                         val reply = "$ctcpCmd $safeRealname"
                         sendCtcpReply(safeSender, reply)

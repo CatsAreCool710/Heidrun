@@ -1218,6 +1218,7 @@
     <string name="setting_ctcp_userinfo_reply">USERINFO- és FINGER-válasz</string>
     <string name="setting_ctcp_reply_blank">Üresen a Heydrun verziója</string>
     <string name="setting_ctcp_reply_blank_name">Üresen a valódi neved</string>
+    <string name="char_count">%1$d / %2$d karakter</string>
     <string name="irc_link_query">Privát beszélgetés %1$s felhasználóval (%2$s)?</string>
     <string name="core_persistence_status">Kapcsolódva maradás kliens nélkül: kérted: %1$s, érvényben: %2$s</string>
     <string name="core_persistence_on">be</string>

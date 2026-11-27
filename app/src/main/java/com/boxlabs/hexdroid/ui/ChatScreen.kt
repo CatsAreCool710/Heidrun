@@ -6114,11 +6114,12 @@ fun ChatScreen(
                         // Translated, as it is read aloud too.
                         val badgeLabel = nickModeName(prefix) ?: prefix.toString()
                         val badgeColor = when (prefix) {
-                            '~' -> Color(0xFFFF6B35)
-                            '&' -> Color(0xFFE63946)
-                            '@' -> Color(0xFF2196F3)
-                            '%' -> Color(0xFF4CAF50)
-                            '+' -> Color(0xFF9E9E9E)
+                            // Dark enough for the white rank text (4.5:1 or more).
+                            '~' -> Color(0xFFB3401A)
+                            '&' -> Color(0xFFC62828)
+                            '@' -> Color(0xFF1565C0)
+                            '%' -> Color(0xFF2E7D32)
+                            '+' -> Color(0xFF616161)
                             else -> MaterialTheme.colorScheme.surfaceVariant
                         }
                         Surface(

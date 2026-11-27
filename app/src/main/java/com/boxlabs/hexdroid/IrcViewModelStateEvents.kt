@@ -111,7 +111,14 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
             val serverKey = bufKey(netId, "*server*")
             val line = "* " + appContext.getString(R.string.vm_ev_invited_you, ev.from, ev.channel)
             append(serverKey, from = null, text = line, timeMs = ev.timeMs, doNotify = false, isLocal = false, isHighlight = true)
-            playAppSound(AppSound.INVITE, "${ev.from}, ${ev.channel}")
+            alert(
+                AlertEvent.INVITED, netId,
+                title = appContext.getString(R.string.alert_invited_title, ev.from, ev.channel),
+                text = appContext.getString(R.string.alert_on_network, networkDisplayName(netId)),
+                key = ev.channel,
+                detail = "${ev.from}, ${ev.channel}",
+                join = ev.channel,
+            )
             // Also surface in the channel buffer if it already exists (e.g. we were kicked)
             val chanKey = resolveBufferKey(netId, ev.channel)
             if (_state.value.buffers.containsKey(chanKey)) {

@@ -293,7 +293,10 @@ internal suspend fun IrcClient.handleMessageCommand(
                                 return
                             }
                             "TIME" -> {
-                                val timeStr = java.text.SimpleDateFormat("EEE MMM dd HH:mm:ss yyyy", java.util.Locale.US).format(java.util.Date())
+                                // Through a proxy, UTC: local time would give away the time zone the proxy hides.
+                                val timeStr = java.text.SimpleDateFormat("EEE MMM dd HH:mm:ss yyyy", java.util.Locale.US).apply {
+                                    if (config.proxy.enabled) timeZone = java.util.TimeZone.getTimeZone("UTC")
+                                }.format(java.util.Date())
                                 ctcpLastReplyMs[senderKey] = now
                                 val reply = "TIME $timeStr"
                                 sendCtcpReply(safeSender, reply)

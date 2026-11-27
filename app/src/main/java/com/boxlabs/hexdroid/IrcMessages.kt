@@ -261,6 +261,11 @@ internal suspend fun IrcClient.onPrivmsg(
                     send(IrcEvent.Status(tr(R.string.core_ctcp_reply_disabled, ctcpCmd, safeSender)))
                     return
                 }
+                // A cap across everyone too; said once per window, so a flood doesn't fill the buffer.
+                if (answerable && !takeCtcpReplySlot(now)) {
+                    if (noteCtcpFlood(now)) send(IrcEvent.Status(tr(R.string.core_ctcp_ratelimited, ctcpCmd, safeSender)))
+                    return
+                }
 
                 when (ctcpCmd) {
                     "VERSION" -> {
@@ -315,7 +320,7 @@ internal suspend fun IrcClient.onPrivmsg(
                     }
                     "ERRMSG" -> {
                         ctcpLastReplyMs[senderKey] = now
-                        val asked = ctcpContent.substringAfter(' ', "").take(200)
+                        val asked = ctcpContent.substringAfter(' ', "").replace(Regex("[\r\n\u0000\u0001]"), "").take(200)
                         val reply = "ERRMSG $asked :No error"
                         sendCtcpReply(safeSender, reply)
                         send(IrcEvent.CtcpExchange(fromNick = safeSender, request = ctcpContent, reply = reply))

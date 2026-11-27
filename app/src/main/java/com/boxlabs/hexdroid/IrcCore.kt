@@ -831,6 +831,32 @@ class IrcClient(val config: IrcConfig) {
         ctcpLastReplyMs.entries.removeAll { now - it.value >= CTCP_RATE_LIMIT_MS }
     }
 
+    /** When the latest CTCP replies to anyone went out, for a cap across every nick. */
+    private val ctcpRecentReplies = ArrayDeque<Long>()
+    private var ctcpFloodNotedAt = 0L
+    internal val CTCP_GLOBAL_MAX = 4
+    internal val CTCP_GLOBAL_WINDOW_MS = 10_000L
+
+    /**
+     * Whether another CTCP reply may go out now, whoever asked, recording it if so. Many nicks
+     * asking at once, or a CTCP sent to a channel, could otherwise flood the server for us.
+     */
+    internal fun takeCtcpReplySlot(now: Long): Boolean {
+        while (ctcpRecentReplies.isNotEmpty() && now - ctcpRecentReplies.first() >= CTCP_GLOBAL_WINDOW_MS) {
+            ctcpRecentReplies.removeFirst()
+        }
+        if (ctcpRecentReplies.size >= CTCP_GLOBAL_MAX) return false
+        ctcpRecentReplies.addLast(now)
+        return true
+    }
+
+    /** Whether to say that CTCP replies are being held back: once per window, not per request. */
+    internal fun noteCtcpFlood(now: Long): Boolean {
+        if (now - ctcpFloodNotedAt < CTCP_GLOBAL_WINDOW_MS) return false
+        ctcpFloodNotedAt = now
+        return true
+    }
+
     /**
      * MONITOR list entries (732) collected until 733 ends the list, then printed as one line. Reset
      * on each 733.

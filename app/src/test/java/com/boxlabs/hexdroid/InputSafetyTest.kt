@@ -91,4 +91,22 @@ class InputSafetyTest {
         h.run { h.client.sendRaw("PRIVMSG #a :x\u0000y\r\nQUIT :bye") }
         assertEquals("PRIVMSG #a :xy QUIT :bye", h.server.expect { it.startsWith("PRIVMSG #a") })
     }
+
+    @Test
+    fun ctcpRepliesAreCappedAcrossEveryone() {
+        val h = IrcTestHarness("echo-message").also { harnesses += it }
+        for (i in 1..6) h.server.send(":n$i!u@h PRIVMSG me :VERSION")
+        for (i in 1..4) h.server.expect { it.startsWith("NOTICE n$i ") }
+        h.sync("after the flood")
+        Thread.sleep(300)
+        assertFalse(h.server.pending().any { it.startsWith("NOTICE n5 ") || it.startsWith("NOTICE n6 ") })
+    }
+
+    @Test
+    fun errmsgEchoKeepsCtcpFraming() {
+        val h = IrcTestHarness("echo-message").also { harnesses += it }
+        h.server.send(":a!u@h PRIVMSG me :ERRMSG xy")
+        val reply = h.server.expect { it.startsWith("NOTICE a ") }
+        assertEquals(2, reply.count { it == '' })
+    }
 }

@@ -82,6 +82,17 @@ val SUPPORTED_LANGUAGES = listOf(
     SupportedLanguage("zh", "中文"),
 )
 
+/**
+ * [SupportedLanguage.nativeName] marked as being in that language, so a screen reader reads
+ * "日本語" or "العربية" with a voice that can say it rather than the current language's.
+ */
+val SupportedLanguage.spokenName: androidx.compose.ui.text.AnnotatedString
+    get() = androidx.compose.ui.text.buildAnnotatedString {
+        pushStyle(androidx.compose.ui.text.SpanStyle(localeList = androidx.compose.ui.text.intl.LocaleList(code)))
+        append(nativeName)
+        pop()
+    }
+
 /** Regex that matches valid IRC nicknames (RFC 2812 plus common extensions). */
 private val NICK_REGEX = Regex("^[A-Za-z_\\\\\\[\\]{}^`|][A-Za-z0-9_\\\\\\[\\]{}^`|\\-]{0,15}$")
 
@@ -189,7 +200,7 @@ fun WelcomeScreen(
                         ) {
                             SUPPORTED_LANGUAGES.forEach { lang ->
                                 DropdownMenuItem(
-                                    text = { Text(lang.nativeName) },
+                                    text = { Text(lang.spokenName) },
                                     trailingIcon = {
                                         if (lang.code == selectedLang) {
                                             Icon(

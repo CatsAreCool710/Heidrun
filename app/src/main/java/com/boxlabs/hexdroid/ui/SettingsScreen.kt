@@ -2816,7 +2816,7 @@ private fun LanguagePicker(currentCode: String?, onPick: (String) -> Unit) {
         ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             for (lang in languages) {
                 DropdownMenuItem(
-                    text = { Text(lang.nativeName) },
+                    text = { Text(lang.spokenName) },
                     onClick = { onPick(lang.code); expanded = false }
                 )
             }

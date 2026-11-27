@@ -251,6 +251,25 @@ fun Modifier.dpadColourWheel(
 }
 
 /**
+ * Moves focus to [target] when [open] turns false, as Android does for the control that opened a
+ * dialog, so keyboard and screen reader users carry on from there rather than from the top.
+ */
+@Composable
+fun ReturnFocusOnClose(open: Boolean, target: FocusRequester) {
+    var wasOpen by remember { mutableStateOf(false) }
+    LaunchedEffect(open) {
+        if (open) {
+            wasOpen = true
+        } else if (wasOpen) {
+            wasOpen = false
+            // Once the sheet's window has gone and ours has focus again.
+            kotlinx.coroutines.delay(100)
+            runCatching { target.requestFocus() }
+        }
+    }
+}
+
+/**
  * Names a pane resize handle and lets a screen reader adjust it as it would a slider (swipe up or
  * down, or the volume keys, in TalkBack), with Wider and Narrower actions too, so the drag isn't
  * the only way. [fraction] is the pane's share of the screen width within [range]; [onSet] gets

@@ -986,6 +986,7 @@ internal fun ChatComposer(
                             shape = RoundedCornerShape(4.dp)
                         )
                         .focusHighlight(RoundedCornerShape(4.dp))
+                        .focusRequester(ui.channelToolsButton)
                         .clickable(
                             role = Role.Button,
                             interactionSource = opsInteraction,

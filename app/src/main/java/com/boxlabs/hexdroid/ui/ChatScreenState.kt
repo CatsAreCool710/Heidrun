@@ -26,6 +26,7 @@ import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.text.TextRange
 import com.boxlabs.hexdroid.UiMessage
@@ -62,6 +63,8 @@ internal class ChatScreenState {
     var overflowExpanded by mutableStateOf(false)
     var launcherExpanded by mutableStateOf(false)
     var showEmojiPicker by mutableStateOf(false)
+    /** The channel tools button, which gets focus back when its sheet closes. */
+    val channelToolsButton = FocusRequester()
     var actionsMsgId by mutableStateOf<Any?>(null)
     var showSwitcher by mutableStateOf(false)
     var flickerMsgId by mutableStateOf<Long?>(null)

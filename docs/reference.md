@@ -1,20 +1,28 @@
 # Settings reference
 
-Settings are grouped into categories. To see them all on one page, choose One page at the top of Settings instead of Categories. Settings also has a search.
+Settings are grouped into categories, and the longer ones into sections with headings, so a screen reader's heading navigation moves between them. To see every category on one page, choose One page at the top of Settings instead of Categories; **Go to section**, at the top, jumps to any category, and the screen reader lands on its heading. Settings also has a search.
 
 ## Appearance
+
+### Language and theme
 
 - **Language**: Heydrun's language, or System to follow your phone.
 - **Theme**: Dark, Light, Matrix, Terminal, High contrast dark, High contrast light, or System default. The high-contrast themes put full-strength text on pure black or white, with one strong colour and an outline round every control; every pairing is at least 7:1.
 - **Accent colour**: one of several colours, Wallpaper colours, or Custom.
-- **UI font** and **Chat font**: Open Sans, Inter, Monospace, Atkinson Hyperlegible, or a font file of your own. Atkinson Hyperlegible, from the Braille Institute, draws easily confused letters (I, l and 1; O and 0; b, d, p and q) so they're told apart at a glance. **Chat font style** sets regular, bold, italic or bold italic.
+
+### Text
+
+- **App font** and **Chat font**: Open Sans, Inter, Monospace, Atkinson Hyperlegible, or a font file of your own. Atkinson Hyperlegible, from the Braille Institute, draws easily confused letters (I, l and 1; O and 0; b, d, p and q) so they're told apart at a glance. **Chat font style** sets regular, bold, italic or bold italic.
 - **Font size**: the size of chat text, from 60% to 200%. Reset to 100% puts it back.
 - **Chat line spacing**: the space between one message and the next.
 - **Font line height**: the space between the lines of one long message.
-- **Nicklist text size**.
-- **Compact mode**.
-- **Network tabs**: shows networks as tabs instead of a tree.
-- **Network bar above input**: shows the channel switcher at the bottom of the chat.
+- **User list text size**: makes the user list's text larger or smaller; widening the list still enlarges it too.
+
+### Layout
+
+- **Compact mode**: a slimmer top bar, with smaller buttons and title, for more room for messages. Buttons still take touches over the usual area.
+- **Network tabs**: the conversation list shows one network at a time, picked from tabs along the top, instead of every network in one long list. A screen reader reads each tab as its name, its connection and any unread messages.
+- **Conversation bar above the message box**: switch networks and conversations from a bar just above where you type, in place of the menu button and the conversation list.
 
 ## Chat & Messages
 
@@ -27,8 +35,8 @@ Settings are grouped into categories. To see them all on one page, choose One pa
 - **Hide MOTD on connect**: hides the server's message of the day.
 - **Swipe to reply**: off by default, so scrolling can't start a reply by accident. Reply is always in each message's actions.
 - Hiding events: **Hide hostnames in join/part/quit messages**, **Hide topic on entry**, and **Hide away/back messages**. **Smart filter** shows joins, parts, quits and nick changes only for people who spoke recently, within the number of minutes you choose. If someone speaks soon after joining, their join is shown then. **Group joins, parts and quits**, off by default, shows three or more in a row as one line, such as "3 joined, 1 left"; activate it to show each one.
-- **Landscape Sidebar Settings**: whether the network list and the nicklist show by default in landscape.
-- **Portrait Nicklist**: **Side pane nicklist** shows the nicklist as a side pane instead of a popup.
+- **Landscape layout**: whether the conversation list and the user list show by default in landscape.
+- **Portrait layout**: **Side pane nicklist** shows the user list as a side pane instead of a popup.
 - **Long pastes**: **Ask before sending long pastes** asks what to do when a message would go out as many lines: send them, join them into one line, or upload them as a paste. **Ask above this many lines** sets when it asks. **Paste service** is where pastes are uploaded. The default is pastebin.cloud.
 
 ## Media Previews

@@ -1,0 +1,92 @@
+# Contributing to Heydrun
+
+Thank you for helping. Heydrun is built first for people who use a screen reader or a braille display, so reports and changes from them are especially welcome.
+
+By taking part, you agree to follow the [code of conduct](CODE_OF_CONDUCT.md).
+
+## Reporting a bug
+
+Open an issue, or ask on #heydrun at irc.stormux.org. Please include:
+
+- Your phone's model and Android version
+- Your screen reader and its version, if you use one, and whether you use a braille display
+- Heydrun's version, from Settings, About
+- What you did, what you expected, and what happened instead
+
+Copy debug info, in Settings, About, puts most of this on the clipboard for you.
+
+Found a security problem? Please don't post the details publicly. Ask on #heydrun at irc.stormux.org to reach the maintainer, and send the details in a private message.
+
+## Suggesting a feature
+
+Open an issue and say what you want to do, not only how. If another app does it well, name it: Heydrun often follows what good apps and Android itself already do.
+
+## Making a change
+
+### Branches
+
+Work goes to `dev`, which publishes a dev pre-release on every push. `main` holds stable releases. Open pull requests against `dev`. [docs/releasing.md](docs/releasing.md) explains the release process.
+
+### Building
+
+You need JDK 17 and the Android SDK; Android Studio includes both.
+
+```bash
+./gradlew assembleDebug          # build a debug APK
+./gradlew testDebugUnitTest      # run the unit tests
+```
+
+The debug build is a separate app, `fail.terrible.dev.heydrun.debug`, so it installs beside a release one and you can try a change without touching your everyday settings.
+
+### Code
+
+- Follow the style of the file you're changing. The code is Kotlin with Jetpack Compose.
+- The package is still `com.boxlabs.hexdroid`, from HexDroid. Keep it: renaming it would make every change from HexDroid conflict.
+- Prefer small changes. One fix or feature per commit, with a message saying what changed and why.
+- Keep shared state safe across threads. UI state changes through `_state.update`; maps used from several threads are concurrent ones.
+- Text from outside, such as servers, links, other apps, files and scripts, must never become a command or a second line sent to the server. Use the checks in `InputSafety.kt`.
+- Don't change the protocol labels, such as `hexdroid/+AGE/...`, or the wire formats in [docs](docs). HexDroid users rely on them to read Heydrun's messages.
+- Add unit tests under `app/src/test` for logic you add. Tests run against a fake IRC server on the phone or computer itself and never connect to a real one.
+
+### Accessibility
+
+Every change has to work with a screen reader, with a keyboard, and at large text sizes:
+
+- Every button, icon and symbol has a spoken name, and nothing is shown by colour alone.
+- Group settings under headings, and give each control its explanation in the same item, so it's read with it.
+- Say the result of an action where the person is, such as with a toast, not only somewhere they can't see.
+- Keep touch targets at least 48 dp, and high contrast themes at 7:1 or more.
+- Try your change with TalkBack, or say in the pull request that you couldn't.
+
+### Wording
+
+- Write plainly, in sentence case, the way Android's own settings do. Start a label with its most important word, and avoid "Enable", "Set" and "Manage".
+- Say what happens, not how it's built. Avoid IRC jargon where a plain word works: "private message", not "query".
+- Use Android's names for its own things: "Notification volume", "Do Not Disturb".
+- When you rename something, change the guides in [docs](docs) and [CHANGELOG.md](CHANGELOG.md) to match.
+
+### Translations
+
+Heydrun is in 16 languages. A new string needs an entry in `app/src/main/res/values/strings.xml` and in every `values-*` folder. If you can't translate it, say so in the pull request, and a translator will fill it in. Improvements to existing translations are very welcome.
+
+In string resources, escape apostrophes as `\'`, and keep placeholders such as `%1$s` exactly as they are.
+
+### Documentation
+
+A change people will notice gets a line in the Unreleased section of [CHANGELOG.md](CHANGELOG.md), and an update to the guides in [docs](docs) when it changes how something works.
+
+## Using AI tools
+
+Heydrun itself is written with a lot of help from AI coding tools; see the [README](README.md#how-heydrun-is-made). Contributions made with them are welcome too, on the same terms as any other:
+
+- Say in the pull request that you used one, and which.
+- You're responsible for the change: read all of it, build it, test it, and be ready to explain it.
+- Don't submit code, text or sounds you aren't allowed to share under the GPL.
+
+[AGENTS.md](AGENTS.md) has the project's rules written for AI coding agents.
+
+## Licence
+
+Heydrun is licensed under the GNU General Public License, version 3 or later. By contributing, you agree that your contribution is released under the same licence.
+
+Fixes that aren't specific to Heydrun may be offered back to [HexDroid](https://github.com/boxlabss/HexDroid).

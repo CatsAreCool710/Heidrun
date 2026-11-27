@@ -628,6 +628,9 @@
     <string name="network_bouncer_clientid_help">이 기기의 짧은 이름(예: \"phone\"). ZNC에는 user@phone/network로 로그인하며, clientbuffer 같은 모듈이 이를 사용해 이 기기의 위치를 다른 클라이언트와 따로 기억합니다. soju는 기기별로 기록을 보관합니다. 비워 두면 다른 클라이언트와 버퍼 하나를 공유합니다.</string>
     <string name="network_device_name">기기 이름</string>
     <string name="network_device_name_help">이 기기의 짧은 이름입니다(예: phone). Ergo가 연결을 유지하는 동안 이 이름으로 기기별로 놓친 내용을 추적합니다. Heydrun은 Ergo에서 SASL PLAIN을 쓸 때만 로그인에 붙입니다(account@phone).</string>
+    <string name="network_soju_cert">이 휴대전화의 인증서를 soju에 사용</string>
+    <string name="network_soju_cert_desc">Heydrun이 접속에 쓰는 인증서를 soju가 기억하게 해서, 비밀번호 대신 그것으로 로그인합니다(SASL EXTERNAL). soju가 확인하면 이 네트워크의 SASL 방식을 EXTERNAL로 바꾸세요. soju 관리자가 인증서 로그인을 허용해야 합니다.</string>
+    <string name="core_clientcert_created">soju가 이 휴대전화의 인증서를 저장했습니다. 이것으로 로그인하려면 이 네트워크의 SASL 방식을 EXTERNAL로 바꾸세요.</string>
     <string name="network_znc_playback_label">재생</string>
     <string name="network_znc_playback_missed">놓친 메시지</string>
     <string name="network_znc_playback_all">ZNC가 보관한 모든 것</string>

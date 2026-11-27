@@ -59,6 +59,7 @@ Heydrun's first release under its own name: HexDroid, taken rather too far for s
 - soju: manage its networks from the Networks screen, load older messages on demand, search its history, and keep your read position in step with other devices.
 - Upload a file from the message field on servers that offer it, such as soju and Ergo.
 - Detach from a channel through ZNC or soju, with `/detach`, More actions or the conversation list: the bouncer stays in it and keeps its history, and `/join` brings it back. soju also gets older read markers through soju.im/read, and file uploads check what types the server takes before sending.
+- On a soju that offers soju.im/client-cert, Use this phone's certificate for soju, in the network's settings, asks soju to remember the certificate Heydrun connects with, so SASL EXTERNAL can replace the password.
 - Ergo: `/persistence` shows or sets always-on, and after push is set up Heydrun says how to turn it on if Ergo wouldn't push otherwise.
 
 ### Compatibility

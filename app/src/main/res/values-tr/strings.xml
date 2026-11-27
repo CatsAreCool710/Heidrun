@@ -628,6 +628,9 @@
     <string name="network_bouncer_clientid_help">Bu cihaz için kısa bir ad, örneğin \"phone\". ZNC onunla user@phone/network olarak giriş yapar; clientbuffer gibi modüller bunu bu cihazın yerini diğer istemcilerinizden ayrı tutmak için kullanır. soju geçmişi cihaz başına tutar. Diğer istemcilerinizle tek arabellek paylaşmak için boş bırakın.</string>
     <string name="network_device_name">Cihaz adı</string>
     <string name="network_device_name_help">Bu cihaz için kısa bir ad, örneğin phone. Ergo sizi bağlı tuttuğu sürece her cihazın kaçırdıklarını bu adla izler. Heydrun bunu girişinize (account@phone) yalnızca Ergo\'da ve yalnızca SASL PLAIN ile ekler.</string>
+    <string name="network_soju_cert">Bu telefonun sertifikasını soju için kullan</string>
+    <string name="network_soju_cert_desc">soju\'dan Heydrun\'un bağlandığı sertifikayı hatırlamasını ister; böylece parola yerine onunla (SASL EXTERNAL) giriş yapar. soju onaylayınca bu ağın SASL yöntemini EXTERNAL yapın. soju yöneticisinin sertifikayla girişe izin vermesi gerekir.</string>
+    <string name="core_clientcert_created">soju bu telefonun sertifikasını kaydetti. Onunla giriş yapmak için bu ağın SASL yöntemini EXTERNAL yapın.</string>
     <string name="network_znc_playback_label">Oynatma</string>
     <string name="network_znc_playback_missed">Kaçırılan mesajlar</string>
     <string name="network_znc_playback_all">ZNC\'nin tuttuğu her şey</string>

@@ -93,6 +93,17 @@ fun IrcViewModel.setAlwaysOn(netId: String, on: Boolean) {
     viewModelScope.launch { runCatching { c.sendRaw("PERSISTENCE SET " + if (on) "ON" else "OFF") } }
 }
 
+/**
+ * Ask soju to pin the certificate this connection presents, so it can log in with SASL EXTERNAL
+ * (soju.im/client-cert). Named by app and phone model, never the user's own name for the phone.
+ */
+fun IrcViewModel.pinSojuClientCert(netId: String) {
+    val c = runtimes[netId]?.client ?: return
+    if (!c.hasCap("soju.im/client-cert")) return
+    val name = "Heydrun on ${android.os.Build.MODEL}".take(64)
+    viewModelScope.launch { runCatching { c.sendRaw("CLIENTCERT CREATE :$name") } }
+}
+
 /** Join from an invite notification's Join button. */
 fun IrcViewModel.joinFromNotification(netId: String, channel: String) {
     // A channel name only: one word, starting with a channel prefix.

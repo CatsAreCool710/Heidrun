@@ -628,6 +628,9 @@
     <string name="network_bouncer_clientid_help">Коротка назва цього пристрою, наприклад \"phone\". ZNC входить з нею як user@phone/network, і модулі на кшталт clientbuffer за нею пам\'ятають місце цього пристрою окремо від інших клієнтів; soju зберігає історію для кожного пристрою. Залиште порожнім, щоб ділити один буфер з іншими клієнтами.</string>
     <string name="network_device_name">Назва пристрою</string>
     <string name="network_device_name_help">Коротка назва цього пристрою, наприклад phone. Поки Ergo тримає вас під’єднаним, він за цією назвою відстежує, що пропустив кожен пристрій. Heydrun додає її до логіна (account@phone) лише на Ergo і лише з SASL PLAIN.</string>
+    <string name="network_soju_cert">Використовувати сертифікат цього телефона для soju</string>
+    <string name="network_soju_cert_desc">Просить soju запам’ятати сертифікат, з яким під’єднується Heydrun, щоб входити за ним (SASL EXTERNAL) замість пароля. Коли soju підтвердить, виберіть для цієї мережі механізм SASL EXTERNAL. Адміністратор soju має дозволити вхід за сертифікатом.</string>
+    <string name="core_clientcert_created">soju зберіг сертифікат цього телефона. Щоб входити за ним, виберіть для цієї мережі механізм SASL EXTERNAL.</string>
     <string name="network_znc_playback_label">Відтворення</string>
     <string name="network_znc_playback_missed">Пропущені повідомлення</string>
     <string name="network_znc_playback_all">Усе, що зберіг ZNC</string>

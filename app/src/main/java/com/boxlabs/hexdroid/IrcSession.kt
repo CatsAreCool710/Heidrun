@@ -580,6 +580,8 @@ class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
         if (config.capPrefs.sojuNoImplicitNames) req += "soju.im/no-implicit-names"
         // soju.im/read: proprietary read markers (parallel to draft/read-marker)
         if (config.capPrefs.sojuRead) req += "soju.im/read"
+        // soju.im/client-cert: pin this connection's certificate for SASL EXTERNAL, on request.
+        req += "soju.im/client-cert"
 
         // soju.im/search: SEARCH over the bouncer's stored history, used by the log search.
         if (config.capPrefs.batch) req += "soju.im/search"

@@ -118,6 +118,8 @@ fun NetworkEditScreen(
     onSetAlwaysOn: (networkId: String, on: Boolean) -> Unit = { _, _ -> },
     /** Set up ZNC's push module for a connected network. */
     onSetUpZncPush: (networkId: String) -> Unit = {},
+    /** Pin this phone's certificate on soju for SASL EXTERNAL. */
+    onPinSojuCert: (networkId: String) -> Unit = {},
 ) {
     val n0 = state.editingNetwork ?: run {
         Text(stringResource(R.string.network_no_network_selected))
@@ -935,6 +937,18 @@ fun NetworkEditScreen(
                     ) { Text(stringResource(R.string.network_znc_push)) }
                     Text(
                         stringResource(R.string.network_znc_push_desc),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                // soju can remember this phone's certificate for logging in, once logged in by SASL.
+                if (liveConn?.connected == true && liveConn.sojuClientCert && liveConn.myAccount != null) {
+                    OutlinedButton(
+                        onClick = { onPinSojuCert(n0.id) },
+                        modifier = Modifier.padding(top = 8.dp).focusHighlight(RoundedCornerShape(50)),
+                    ) { Text(stringResource(R.string.network_soju_cert)) }
+                    Text(
+                        stringResource(R.string.network_soju_cert_desc),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )

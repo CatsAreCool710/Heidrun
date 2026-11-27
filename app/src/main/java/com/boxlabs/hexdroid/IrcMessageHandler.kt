@@ -210,6 +210,13 @@ internal suspend fun IrcClient.handleMessageCommand(
 
             // Server confirmation of a subscription change.
             // Format: WEBPUSH REGISTER <endpoint> | WEBPUSH UNREGISTER <endpoint>
+            // soju.im/client-cert: the echo of a CREATE we sent; failures arrive as FAIL CLIENTCERT.
+            "CLIENTCERT" -> {
+                if (msg.allParams.getOrNull(0)?.uppercase(Locale.ROOT) == "CREATE") {
+                    send(IrcEvent.ServerText(tr(R.string.core_clientcert_created), code = "CLIENTCERT"))
+                }
+            }
+
             "WEBPUSH" -> {
                 val ap = msg.allParams
                 val sub = ap.getOrNull(0)?.uppercase(Locale.ROOT) ?: return

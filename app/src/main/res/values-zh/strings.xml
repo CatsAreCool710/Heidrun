@@ -628,6 +628,9 @@
     <string name="network_bouncer_clientid_help">此设备的简短名称，例如 \"phone\"。ZNC 以 user@phone/network 登录，clientbuffer 等模块用它把此设备的位置与其他客户端分开保存；soju 按设备保存历史。留空则与其他客户端共享一个缓冲区。</string>
     <string name="network_device_name">设备名称</string>
     <string name="network_device_name_help">此设备的简短名称，例如 phone。Ergo 为你保持连接时，会按此名称记录每台设备错过的内容。Heydrun 只在 Ergo 上且使用 SASL PLAIN 时将其加到登录名中（account@phone）。</string>
+    <string name="network_soju_cert">在 soju 上使用此手机的证书</string>
+    <string name="network_soju_cert_desc">请 soju 记住 Heydrun 连接时使用的证书，以便用它（SASL EXTERNAL）代替密码登录。soju 确认后，请将此网络的 SASL 方式设为 EXTERNAL。soju 管理员需允许证书登录。</string>
+    <string name="core_clientcert_created">soju 已保存此手机的证书。要用它登录，请将此网络的 SASL 方式设为 EXTERNAL。</string>
     <string name="network_znc_playback_label">回放</string>
     <string name="network_znc_playback_missed">错过的消息</string>
     <string name="network_znc_playback_all">ZNC 保存的全部内容</string>

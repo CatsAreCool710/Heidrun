@@ -796,7 +796,7 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                         // What Server type Detect automatically found, and Ergo's always-on, for the editor.
                         runtimes[netId]?.client?.let { c ->
                             val found = when (c.detectedBouncer) { BouncerKind.ZNC -> "ZNC"; BouncerKind.SOJU -> "soju"; else -> null }
-                            setNetConn(netId) { it.copy(detectedBouncer = found, alwaysOn = null) }
+                            setNetConn(netId) { it.copy(detectedBouncer = found, alwaysOn = null, sojuClientCert = c.hasCap("soju.im/client-cert")) }
                             if (c.hasCap("draft/persistence")) {
                                 c.persistenceQuiet = true
                                 viewModelScope.launch { runCatching { c.sendRaw("PERSISTENCE GET") } }

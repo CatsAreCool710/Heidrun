@@ -628,6 +628,9 @@
     <string name="network_bouncer_clientid_help">اسم قصير لهذا الجهاز، مثل \"phone\". يسجّل ZNC الدخول به بصيغة user@phone/network، وتستخدمه وحدات مثل clientbuffer لتحفظ موضع هذا الجهاز منفصلًا عن عملائك الآخرين؛ ويحفظ soju السجل لكل جهاز. اتركه فارغًا لمشاركة مخزن واحد مع عملائك الآخرين.</string>
     <string name="network_device_name">اسم الجهاز</string>
     <string name="network_device_name_help">اسم قصير لهذا الجهاز، مثل phone. حين يبقيك Ergo متصلًا، يتتبع ما فات كل جهاز بهذا الاسم. يضيفه Heydrun إلى تسجيل دخولك (account@phone) على Ergo فقط، ومع SASL PLAIN فقط.</string>
+    <string name="network_soju_cert">استخدم شهادة هذا الهاتف مع soju</string>
+    <string name="network_soju_cert_desc">يطلب من soju تذكّر الشهادة التي يتصل بها Heydrun، ليسجّل دخولك بها (SASL EXTERNAL) بدل كلمة المرور. حين يؤكد soju، اضبط آلية SASL لهذه الشبكة على EXTERNAL. يجب أن يسمح مسؤول soju بتسجيل الدخول بالشهادات.</string>
+    <string name="core_clientcert_created">حفظ soju شهادة هذا الهاتف. اضبط آلية SASL لهذه الشبكة على EXTERNAL لتسجيل الدخول بها.</string>
     <string name="network_znc_playback_label">إعادة التشغيل</string>
     <string name="network_znc_playback_missed">الرسائل الفائتة</string>
     <string name="network_znc_playback_all">كل ما احتفظ به ZNC</string>

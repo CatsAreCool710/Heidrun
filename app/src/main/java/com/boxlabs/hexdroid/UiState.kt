@@ -566,6 +566,8 @@ data class NetConnState(
     val detectedBouncer: String? = null,
     /** Ergo's always-on as in effect, or null when the server doesn't offer it. */
     val alwaysOn: Boolean? = null,
+    /** soju offered soju.im/client-cert, so this phone's certificate can be pinned for login. */
+    val sojuClientCert: Boolean = false,
     val connecting: Boolean = false,
     val status: String = "Disconnected",
     val myNick: String = "me",

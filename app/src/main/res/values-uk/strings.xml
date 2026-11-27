@@ -2416,4 +2416,23 @@
     <string name="theme_colour_custom">Власний</string>
     <string name="setting_bubbles">Спливаючі чати</string>
     <string name="setting_bubbles_desc">Сповіщення про повідомлення пропонують відкрити розмову у спливаючому чаті. Вимкніть, щоб прибрати кнопку спливаючого чату й закрити відкриті. Android також вирішує у своїх налаштуваннях сповіщень, які розмови можуть відкриватися у спливаючих чатах.</string>
+    <!-- The 16 standard mIRC colours, 0 to 15, as their swatches are read. -->
+    <string-array name="mirc_colour_names">
+        <item>Білий</item>
+        <item>Чорний</item>
+        <item>Темно-синій</item>
+        <item>Зелений</item>
+        <item>Червоний</item>
+        <item>Бордовий</item>
+        <item>Фіолетовий</item>
+        <item>Помаранчевий</item>
+        <item>Жовтий</item>
+        <item>Світло-зелений</item>
+        <item>Синьо-зелений</item>
+        <item>Блакитний</item>
+        <item>Синій</item>
+        <item>Рожевий</item>
+        <item>Сірий</item>
+        <item>Світло-сірий</item>
+    </string-array>
 </resources>

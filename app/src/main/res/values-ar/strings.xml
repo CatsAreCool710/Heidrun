@@ -2416,4 +2416,23 @@
     <string name="theme_colour_custom">مخصص</string>
     <string name="setting_bubbles">فقاعات المحادثات</string>
     <string name="setting_bubbles_desc">تعرض إشعارات الرسائل فتح المحادثة في فقاعة عائمة. أوقف الخيار لإزالة زر الفقاعة وإغلاق الفقاعات المفتوحة. يحدد Android أيضًا في إعدادات الإشعارات المحادثات التي يمكن عرضها كفقاعات.</string>
+    <!-- The 16 standard mIRC colours, 0 to 15, as their swatches are read. -->
+    <string-array name="mirc_colour_names">
+        <item>أبيض</item>
+        <item>أسود</item>
+        <item>كحلي</item>
+        <item>أخضر</item>
+        <item>أحمر</item>
+        <item>كستنائي</item>
+        <item>بنفسجي</item>
+        <item>برتقالي</item>
+        <item>أصفر</item>
+        <item>أخضر فاتح</item>
+        <item>أزرق مخضر</item>
+        <item>سماوي</item>
+        <item>أزرق</item>
+        <item>وردي</item>
+        <item>رمادي</item>
+        <item>رمادي فاتح</item>
+    </string-array>
 </resources>

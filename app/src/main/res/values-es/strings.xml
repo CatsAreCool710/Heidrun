@@ -2416,4 +2416,23 @@
     <string name="theme_colour_custom">Personalizado</string>
     <string name="setting_bubbles">Burbujas de conversación</string>
     <string name="setting_bubbles_desc">Las notificaciones de mensajes ofrecen abrir la conversación en una burbuja flotante. Desactívalo para quitar el botón de burbuja y cerrar las burbujas abiertas. Android también decide, en sus ajustes de notificaciones, qué conversaciones pueden mostrarse como burbuja.</string>
+    <!-- The 16 standard mIRC colours, 0 to 15, as their swatches are read. -->
+    <string-array name="mirc_colour_names">
+        <item>Blanco</item>
+        <item>Negro</item>
+        <item>Azul marino</item>
+        <item>Verde</item>
+        <item>Rojo</item>
+        <item>Granate</item>
+        <item>Morado</item>
+        <item>Naranja</item>
+        <item>Amarillo</item>
+        <item>Verde claro</item>
+        <item>Verde azulado</item>
+        <item>Cian</item>
+        <item>Azul</item>
+        <item>Rosa</item>
+        <item>Gris</item>
+        <item>Gris claro</item>
+    </string-array>
 </resources>

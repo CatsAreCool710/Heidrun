@@ -2416,4 +2416,23 @@
     <string name="theme_colour_custom">Свой</string>
     <string name="setting_bubbles">Всплывающие чаты</string>
     <string name="setting_bubbles_desc">Уведомления о сообщениях предлагают открыть беседу во всплывающем чате. Выключите, чтобы убрать кнопку всплывающего чата и закрыть открытые. Android также решает в своих настройках уведомлений, какие беседы могут открываться во всплывающих чатах.</string>
+    <!-- The 16 standard mIRC colours, 0 to 15, as their swatches are read. -->
+    <string-array name="mirc_colour_names">
+        <item>Белый</item>
+        <item>Чёрный</item>
+        <item>Тёмно-синий</item>
+        <item>Зелёный</item>
+        <item>Красный</item>
+        <item>Бордовый</item>
+        <item>Фиолетовый</item>
+        <item>Оранжевый</item>
+        <item>Жёлтый</item>
+        <item>Светло-зелёный</item>
+        <item>Сине-зелёный</item>
+        <item>Голубой</item>
+        <item>Синий</item>
+        <item>Розовый</item>
+        <item>Серый</item>
+        <item>Светло-серый</item>
+    </string-array>
 </resources>

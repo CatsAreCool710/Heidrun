@@ -2416,4 +2416,23 @@
     <string name="theme_colour_custom">Personalizada</string>
     <string name="setting_bubbles">Balões de conversa</string>
     <string name="setting_bubbles_desc">As notificações de mensagens oferecem abrir a conversa num balão flutuante. Desative para remover o botão do balão e fechar os balões abertos. O Android também decide, nas suas definições de notificações, que conversas podem aparecer em balão.</string>
+    <!-- The 16 standard mIRC colours, 0 to 15, as their swatches are read. -->
+    <string-array name="mirc_colour_names">
+        <item>Branco</item>
+        <item>Preto</item>
+        <item>Azul-marinho</item>
+        <item>Verde</item>
+        <item>Vermelho</item>
+        <item>Castanho</item>
+        <item>Roxo</item>
+        <item>Laranja</item>
+        <item>Amarelo</item>
+        <item>Verde-claro</item>
+        <item>Verde-azulado</item>
+        <item>Ciano</item>
+        <item>Azul</item>
+        <item>Rosa</item>
+        <item>Cinzento</item>
+        <item>Cinzento-claro</item>
+    </string-array>
 </resources>

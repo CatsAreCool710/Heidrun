@@ -2416,4 +2416,23 @@
     <string name="theme_colour_custom">自定义</string>
     <string name="setting_bubbles">对话气泡</string>
     <string name="setting_bubbles_desc">消息通知会提供以浮动气泡打开对话的选项。关闭后会移除气泡按钮并关闭已打开的气泡。哪些对话可以显示为气泡，也由 Android 的通知设置决定。</string>
+    <!-- The 16 standard mIRC colours, 0 to 15, as their swatches are read. -->
+    <string-array name="mirc_colour_names">
+        <item>白色</item>
+        <item>黑色</item>
+        <item>藏青色</item>
+        <item>绿色</item>
+        <item>红色</item>
+        <item>栗色</item>
+        <item>紫色</item>
+        <item>橙色</item>
+        <item>黄色</item>
+        <item>浅绿色</item>
+        <item>蓝绿色</item>
+        <item>青色</item>
+        <item>蓝色</item>
+        <item>粉色</item>
+        <item>灰色</item>
+        <item>浅灰色</item>
+    </string-array>
 </resources>

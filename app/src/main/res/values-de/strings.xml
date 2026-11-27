@@ -2416,4 +2416,23 @@
     <string name="theme_colour_custom">Eigene</string>
     <string name="setting_bubbles">Unterhaltungsblasen</string>
     <string name="setting_bubbles_desc">Nachrichtenbenachrichtigungen bieten an, die Unterhaltung als schwebende Blase zu öffnen. Ausschalten, um die Blasen-Schaltfläche zu entfernen und offene Blasen zu schließen. Welche Unterhaltungen als Blase erscheinen dürfen, legt Android zusätzlich in seinen Benachrichtigungseinstellungen fest.</string>
+    <!-- The 16 standard mIRC colours, 0 to 15, as their swatches are read. -->
+    <string-array name="mirc_colour_names">
+        <item>Weiß</item>
+        <item>Schwarz</item>
+        <item>Marineblau</item>
+        <item>Grün</item>
+        <item>Rot</item>
+        <item>Kastanienbraun</item>
+        <item>Lila</item>
+        <item>Orange</item>
+        <item>Gelb</item>
+        <item>Hellgrün</item>
+        <item>Blaugrün</item>
+        <item>Cyan</item>
+        <item>Blau</item>
+        <item>Rosa</item>
+        <item>Grau</item>
+        <item>Hellgrau</item>
+    </string-array>
 </resources>

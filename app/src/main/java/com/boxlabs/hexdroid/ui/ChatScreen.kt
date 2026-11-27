@@ -232,6 +232,7 @@ import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.toClipEntry
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CollectionInfo
 import androidx.compose.ui.semantics.CustomAccessibilityAction
@@ -5099,15 +5100,18 @@ fun ChatScreen(
                 // (dark to light, red through pink), 88-98 as the greyscale ramp.
 
                 val activeSel = if (colorMode == 0) selectedFgColor else selectedBgColor
+                val colourNames = stringArrayResource(R.array.mirc_colour_names)
 
                 @Composable
                 fun ColorSwatch(code: Int, modifier: Modifier = Modifier) {
                     val col = mircColor(code) ?: return
                     val isSelected = activeSel == code
-                    val colourLabel = stringResource(R.string.chat_fmt_colour_code, code)
+                    // Named by its mIRC number, as IRC users know the colours, and the 16 standard
+                    // ones by their colour name too.
+                    val colourLabel = stringResource(R.string.chat_fmt_colour_code, code) +
+                        (colourNames.getOrNull(code)?.let { ", $it" } ?: "")
                     Box(
                         modifier = modifier
-                            // Named by its mIRC number, as IRC users know the colours.
                             .semantics {
                                 contentDescription = colourLabel
                                 this.selected = isSelected
@@ -5149,15 +5153,18 @@ fun ChatScreen(
                     }
                 }
 
-                // Row 0: legacy 16 colours - square swatches, full width
-                Row(Modifier.fillMaxWidth()) {
-                    for (code in 0 until 16) {
-                        ColorSwatch(
-                            code = code,
-                            modifier = Modifier
-                                .weight(1f)
-                                .aspectRatio(1f)
-                        )
+                // Rows 0 and 1: the 16 standard colours, eight to a row so each is a fair
+                // target (one row of 16 made them about 21dp on a phone).
+                for (half in 0 until 2) {
+                    Row(Modifier.fillMaxWidth()) {
+                        for (code in half * 8 until half * 8 + 8) {
+                            ColorSwatch(
+                                code = code,
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .aspectRatio(1f)
+                            )
+                        }
                     }
                 }
 

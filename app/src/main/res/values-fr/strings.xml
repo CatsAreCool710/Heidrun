@@ -2416,4 +2416,23 @@
     <string name="theme_colour_custom">Personnalisée</string>
     <string name="setting_bubbles">Bulles de conversation</string>
     <string name="setting_bubbles_desc">Les notifications de message proposent d’ouvrir la conversation dans une bulle flottante. Désactivez pour retirer le bouton de bulle et fermer les bulles ouvertes. Android décide aussi, dans ses paramètres de notification, quelles conversations peuvent s’afficher en bulle.</string>
+    <!-- The 16 standard mIRC colours, 0 to 15, as their swatches are read. -->
+    <string-array name="mirc_colour_names">
+        <item>Blanc</item>
+        <item>Noir</item>
+        <item>Bleu marine</item>
+        <item>Vert</item>
+        <item>Rouge</item>
+        <item>Bordeaux</item>
+        <item>Violet</item>
+        <item>Orange</item>
+        <item>Jaune</item>
+        <item>Vert clair</item>
+        <item>Sarcelle</item>
+        <item>Cyan</item>
+        <item>Bleu</item>
+        <item>Rose</item>
+        <item>Gris</item>
+        <item>Gris clair</item>
+    </string-array>
 </resources>

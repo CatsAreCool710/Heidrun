@@ -2403,4 +2403,23 @@
     <string name="theme_colour_custom">Custom</string>
     <string name="setting_bubbles">Conversation bubbles</string>
     <string name="setting_bubbles_desc">Message notifications offer to open the conversation as a floating bubble. Turn off to remove the bubble button and close any open bubbles. Android also decides which conversations can bubble, in its notification settings.</string>
+    <!-- The 16 standard mIRC colours, 0 to 15, as their swatches are read. -->
+    <string-array name="mirc_colour_names">
+        <item>White</item>
+        <item>Black</item>
+        <item>Navy</item>
+        <item>Green</item>
+        <item>Red</item>
+        <item>Maroon</item>
+        <item>Purple</item>
+        <item>Orange</item>
+        <item>Yellow</item>
+        <item>Light green</item>
+        <item>Teal</item>
+        <item>Cyan</item>
+        <item>Blue</item>
+        <item>Pink</item>
+        <item>Grey</item>
+        <item>Light grey</item>
+    </string-array>
 </resources>

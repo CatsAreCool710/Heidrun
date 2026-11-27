@@ -2416,4 +2416,23 @@
     <string name="theme_colour_custom">Aangepast</string>
     <string name="setting_bubbles">Gespreksbubbels</string>
     <string name="setting_bubbles_desc">Berichtmeldingen bieden aan het gesprek als zwevende bubbel te openen. Zet dit uit om de bubbelknop te verwijderen en open bubbels te sluiten. Android bepaalt in zijn meldingsinstellingen ook welke gesprekken als bubbel mogen verschijnen.</string>
+    <!-- The 16 standard mIRC colours, 0 to 15, as their swatches are read. -->
+    <string-array name="mirc_colour_names">
+        <item>Wit</item>
+        <item>Zwart</item>
+        <item>Marineblauw</item>
+        <item>Groen</item>
+        <item>Rood</item>
+        <item>Kastanjebruin</item>
+        <item>Paars</item>
+        <item>Oranje</item>
+        <item>Geel</item>
+        <item>Lichtgroen</item>
+        <item>Blauwgroen</item>
+        <item>Cyaan</item>
+        <item>Blauw</item>
+        <item>Roze</item>
+        <item>Grijs</item>
+        <item>Lichtgrijs</item>
+    </string-array>
 </resources>

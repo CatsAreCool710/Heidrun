@@ -2416,4 +2416,23 @@
     <string name="theme_colour_custom">Własny</string>
     <string name="setting_bubbles">Dymki rozmów</string>
     <string name="setting_bubbles_desc">Powiadomienia o wiadomościach proponują otwarcie rozmowy w pływającym dymku. Wyłącz, aby usunąć przycisk dymku i zamknąć otwarte dymki. Android w ustawieniach powiadomień również decyduje, które rozmowy mogą pojawiać się jako dymki.</string>
+    <!-- The 16 standard mIRC colours, 0 to 15, as their swatches are read. -->
+    <string-array name="mirc_colour_names">
+        <item>Biały</item>
+        <item>Czarny</item>
+        <item>Granatowy</item>
+        <item>Zielony</item>
+        <item>Czerwony</item>
+        <item>Bordowy</item>
+        <item>Fioletowy</item>
+        <item>Pomarańczowy</item>
+        <item>Żółty</item>
+        <item>Jasnozielony</item>
+        <item>Morski</item>
+        <item>Cyjan</item>
+        <item>Niebieski</item>
+        <item>Różowy</item>
+        <item>Szary</item>
+        <item>Jasnoszary</item>
+    </string-array>
 </resources>

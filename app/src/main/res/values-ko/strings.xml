@@ -2416,4 +2416,23 @@
     <string name="theme_colour_custom">사용자 지정</string>
     <string name="setting_bubbles">대화 풍선</string>
     <string name="setting_bubbles_desc">메시지 알림에서 대화를 떠 있는 풍선으로 열 수 있게 합니다. 끄면 풍선 버튼이 사라지고 열려 있는 풍선도 닫힙니다. 어떤 대화를 풍선으로 표시할지는 Android 알림 설정에서도 정해집니다.</string>
+    <!-- The 16 standard mIRC colours, 0 to 15, as their swatches are read. -->
+    <string-array name="mirc_colour_names">
+        <item>흰색</item>
+        <item>검은색</item>
+        <item>남색</item>
+        <item>초록색</item>
+        <item>빨간색</item>
+        <item>밤색</item>
+        <item>보라색</item>
+        <item>주황색</item>
+        <item>노란색</item>
+        <item>연두색</item>
+        <item>청록색</item>
+        <item>하늘색</item>
+        <item>파란색</item>
+        <item>분홍색</item>
+        <item>회색</item>
+        <item>연회색</item>
+    </string-array>
 </resources>

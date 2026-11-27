@@ -2416,4 +2416,23 @@
     <string name="theme_colour_custom">Özel</string>
     <string name="setting_bubbles">Sohbet baloncukları</string>
     <string name="setting_bubbles_desc">Mesaj bildirimleri sohbeti yüzen bir baloncukta açmayı önerir. Baloncuk düğmesini kaldırmak ve açık baloncukları kapatmak için kapat. Hangi sohbetlerin baloncuk olabileceğine Android de kendi bildirim ayarlarında karar verir.</string>
+    <!-- The 16 standard mIRC colours, 0 to 15, as their swatches are read. -->
+    <string-array name="mirc_colour_names">
+        <item>Beyaz</item>
+        <item>Siyah</item>
+        <item>Lacivert</item>
+        <item>Yeşil</item>
+        <item>Kırmızı</item>
+        <item>Bordo</item>
+        <item>Mor</item>
+        <item>Turuncu</item>
+        <item>Sarı</item>
+        <item>Açık yeşil</item>
+        <item>Koyu camgöbeği</item>
+        <item>Camgöbeği</item>
+        <item>Mavi</item>
+        <item>Pembe</item>
+        <item>Gri</item>
+        <item>Açık gri</item>
+    </string-array>
 </resources>

@@ -2416,4 +2416,23 @@
     <string name="theme_colour_custom">カスタム</string>
     <string name="setting_bubbles">会話のバブル</string>
     <string name="setting_bubbles_desc">メッセージ通知で、会話をフローティングバブルで開けるようにします。オフにするとバブルボタンが消え、開いているバブルも閉じます。どの会話をバブル表示できるかは、Android の通知設定でも決まります。</string>
+    <!-- The 16 standard mIRC colours, 0 to 15, as their swatches are read. -->
+    <string-array name="mirc_colour_names">
+        <item>白</item>
+        <item>黒</item>
+        <item>紺</item>
+        <item>緑</item>
+        <item>赤</item>
+        <item>えび茶</item>
+        <item>紫</item>
+        <item>オレンジ</item>
+        <item>黄</item>
+        <item>黄緑</item>
+        <item>青緑</item>
+        <item>シアン</item>
+        <item>青</item>
+        <item>ピンク</item>
+        <item>灰色</item>
+        <item>薄い灰色</item>
+    </string-array>
 </resources>

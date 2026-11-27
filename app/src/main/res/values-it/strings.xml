@@ -2416,4 +2416,23 @@
     <string name="theme_colour_custom">Personalizzato</string>
     <string name="setting_bubbles">Bolle delle conversazioni</string>
     <string name="setting_bubbles_desc">Le notifiche dei messaggi propongono di aprire la conversazione in una bolla mobile. Disattiva per togliere il pulsante della bolla e chiudere le bolle aperte. Android decide anche, nelle sue impostazioni delle notifiche, quali conversazioni possono apparire come bolla.</string>
+    <!-- The 16 standard mIRC colours, 0 to 15, as their swatches are read. -->
+    <string-array name="mirc_colour_names">
+        <item>Bianco</item>
+        <item>Nero</item>
+        <item>Blu marino</item>
+        <item>Verde</item>
+        <item>Rosso</item>
+        <item>Marrone</item>
+        <item>Viola</item>
+        <item>Arancione</item>
+        <item>Giallo</item>
+        <item>Verde chiaro</item>
+        <item>Verde acqua</item>
+        <item>Ciano</item>
+        <item>Blu</item>
+        <item>Rosa</item>
+        <item>Grigio</item>
+        <item>Grigio chiaro</item>
+    </string-array>
 </resources>

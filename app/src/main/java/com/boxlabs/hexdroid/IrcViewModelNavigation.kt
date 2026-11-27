@@ -327,7 +327,7 @@ internal fun IrcViewModel.openBuffer(key: String, switchToChat: Boolean) {
 
                     val (leavingNet, leavingName) = splitKey(leaving)
                     val rt = runtimes[leavingNet]
-                    if (rt != null && rt.client.hasCap("draft/read-marker")) {
+                    if (rt != null && rt.client.hasReadMarkerCap()) {
                         markReadNet = leavingNet
                         markReadName = leavingName
                         markReadTs = ts
@@ -364,8 +364,9 @@ internal fun IrcViewModel.openBuffer(key: String, switchToChat: Boolean) {
     // is not a valid target and draws FAIL MARKREAD INVALID_PARAMS.
     if (mrNet != null && mrName != null && !isPseudoBuffer(mrName) && !isDccChatBufferName(mrName) && mrTs != null) {
         val rt = runtimes[mrNet]
-        if (rt != null) {
-            viewModelScope.launch { runCatching { rt.client.sendBackground("MARKREAD $mrName timestamp=$mrTs") } }
+        val verb = rt?.client?.readMarkerVerb()
+        if (verb != null) {
+            viewModelScope.launch { runCatching { rt.client.sendBackground("$verb $mrName timestamp=$mrTs") } }
         }
     }
     // The read marker for the opening buffer is stamped when the user reaches the bottom, not here.

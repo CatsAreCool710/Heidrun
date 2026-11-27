@@ -794,6 +794,16 @@ class IrcClient(val config: IrcConfig) {
     /** True if either the soju.im/read or draft/read-marker cap is enabled. */
     internal fun hasReadMarkerCap(): Boolean = hasCap("draft/read-marker") || hasCap("soju.im/read")
 
+    /**
+     * The command that sets a read marker: MARKREAD, or soju's older READ on a server offering
+     * only soju.im/read. Both take "<target> timestamp=<ISO8601>". Null without either cap.
+     */
+    internal fun readMarkerVerb(): String? = when {
+        hasCap("draft/read-marker") -> "MARKREAD"
+        hasCap("soju.im/read") -> "READ"
+        else -> null
+    }
+
     /** True if either the graduated or draft pre-away cap is enabled. */
     private fun hasPreAwayCap(): Boolean = hasCap("pre-away") || hasCap("draft/pre-away")
 

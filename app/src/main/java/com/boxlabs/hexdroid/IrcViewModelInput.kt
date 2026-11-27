@@ -822,7 +822,7 @@ private suspend fun IrcViewModel.runSingleInput(
                 // Without a timestamp, mark read up to the newest message: the spec requires
                 // a real message time, which only the buffer knows.
                 val args = cmdLine.substringAfter(' ', "").trim().split(' ').filter { it.isNotBlank() }
-                if (args.size <= 1 && c.hasCap("draft/read-marker")) {
+                if (args.size <= 1 && c.hasReadMarkerCap()) {
                     stampReadMarker(args.firstOrNull()?.let { resolveBufferKey(netId, it) } ?: currentKey)
                     return
                 }

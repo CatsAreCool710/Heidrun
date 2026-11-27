@@ -702,10 +702,8 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
                 ?: return
             val ts = parts.getOrNull(2)
                 ?: historyTimestamp(java.time.Instant.now())
-            if (hasReadMarkerCap()) {
-                // soju.im/read uses the "READ" command; draft/read-marker uses "MARKREAD".
-                // Both carry the same "timestamp=<ISO8601>" argument.
-                val readCmd = if (hasCap("soju.im/read") && !hasCap("draft/read-marker")) "READ" else "MARKREAD"
+            val readCmd = readMarkerVerb()
+            if (readCmd != null) {
                 sendRaw("$readCmd $target timestamp=$ts")
             } else {
                 commandEvents.send(IrcEvent.Notice(from = "*", target = currentBuffer,

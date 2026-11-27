@@ -2364,8 +2364,9 @@ fun startAddNetwork() {
             // A value the server gave us needs no echoing back: it already holds it, and the
             // spec has it ignore anything not newer than what it has.
             if (fromServer) return
-            if (rt.client.hasCap("draft/read-marker") && !isPseudoBuffer(bufferName)) {
-                viewModelScope.launch { rt.client.sendBackground("MARKREAD $bufferName timestamp=$timestamp") }
+            val verb = rt.client.readMarkerVerb()
+            if (verb != null && !isPseudoBuffer(bufferName)) {
+                viewModelScope.launch { rt.client.sendBackground("$verb $bufferName timestamp=$timestamp") }
             }
         } else {
             // No explicit timestamp: anchor to the last message's own time.

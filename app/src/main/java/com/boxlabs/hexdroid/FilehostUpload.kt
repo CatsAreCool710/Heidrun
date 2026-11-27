@@ -93,6 +93,37 @@ internal object FilehostUpload {
         host.contains(':') || host.all { it.isDigit() || it == '.' }
 
     /**
+     * Whether an Accept-Post header ([acceptPost], a list of media ranges: exact types, a type
+     * with any subtype, or anything) allows [mimeType]. Parameters such as ";q=" are ignored,
+     * and an empty header allows anything.
+     */
+    fun acceptsType(acceptPost: String, mimeType: String): Boolean {
+        val ranges = acceptPost.split(',').map { it.substringBefore(';').trim().lowercase() }.filter { it.isNotEmpty() }
+        if (ranges.isEmpty()) return true
+        val type = mimeType.substringBefore(';').trim().lowercase()
+        val major = type.substringBefore('/')
+        return ranges.any { it == "*/*" || it == type || (it.endsWith("/*") && it.substringBefore('/') == major) }
+    }
+
+    /**
+     * The server's Accept-Post, asked with OPTIONS before sending a whole file, or null when it
+     * doesn't say or the request fails: the check is only a courtesy, and the POST decides.
+     */
+    private fun acceptPost(base: URL, authorization: String?, timeoutMs: Int): String? = runCatching {
+        val conn = base.openConnection() as HttpURLConnection
+        try {
+            conn.requestMethod = "OPTIONS"
+            conn.connectTimeout = timeoutMs
+            conn.readTimeout = timeoutMs
+            conn.instanceFollowRedirects = false
+            authorization?.let { conn.setRequestProperty("Authorization", it) }
+            if (conn.responseCode in 200..299) conn.getHeaderField("Accept-Post") else null
+        } finally {
+            conn.disconnect()
+        }
+    }.getOrNull()
+
+    /**
      * Upload [input] to [uploadUrl] and return the public URL. Blocking; the caller closes [input].
      *
      * @param username Credentials sent as HTTP Basic when both are present.
@@ -129,6 +160,17 @@ internal object FilehostUpload {
             else -> return Result(null, "Unsupported filehost URL scheme: ${base.protocol}")
         }
 
+        val authorization = if (!username.isNullOrBlank() && password != null) {
+            "Basic " + Base64.getEncoder().encodeToString("$username:$password".toByteArray(StandardCharsets.UTF_8))
+        } else null
+        val type = mimeType?.takeIf { it.isNotBlank() } ?: "application/octet-stream"
+        // Refuse a type the server says it won't take before sending the whole file.
+        acceptPost(base, authorization, minOf(connectTimeoutMs, 10_000))?.let { accepted ->
+            if (!acceptsType(accepted, type)) {
+                return Result(null, "Upload rejected: this server doesn't accept $type files (it accepts ${accepted.trim().take(200)})")
+            }
+        }
+
         var conn: HttpURLConnection? = null
         var sent = 0L
         try {
@@ -138,16 +180,12 @@ internal object FilehostUpload {
             conn.connectTimeout = connectTimeoutMs
             conn.readTimeout = readTimeoutMs
             conn.instanceFollowRedirects = false
-            conn.setRequestProperty("Content-Type", mimeType?.takeIf { it.isNotBlank() } ?: "application/octet-stream")
+            conn.setRequestProperty("Content-Type", type)
             conn.setRequestProperty(
                 "Content-Disposition",
                 "attachment; filename=\"${sanitizeFileName(fileName)}\""
             )
-            if (!username.isNullOrBlank() && password != null) {
-                val cred = Base64.getEncoder()
-                    .encodeToString("$username:$password".toByteArray(StandardCharsets.UTF_8))
-                conn.setRequestProperty("Authorization", "Basic $cred")
-            }
+            authorization?.let { conn.setRequestProperty("Authorization", it) }
             if (contentLength > 0) {
                 conn.setFixedLengthStreamingMode(contentLength)
             } else {

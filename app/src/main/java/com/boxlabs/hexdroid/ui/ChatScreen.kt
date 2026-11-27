@@ -391,6 +391,7 @@ fun ChatScreen(
     tourActive: Boolean = false,
     tourTarget: TourTarget? = null,
 ) {
+    val ui = rememberChatScreenState()
     val scope = rememberCoroutineScope()
     val viewConfiguration = LocalViewConfiguration.current
     val snackbarHostState = remember { androidx.compose.material3.SnackbarHostState() }
@@ -639,7 +640,7 @@ fun ChatScreen(
     }
     var input by inputState
     // When Ctrl+A was last pressed, so a second press can select all.
-    var lastCtrlAMs by remember { mutableLongStateOf(0L) }
+    var lastCtrlAMs by ui::lastCtrlAMs
     // Remove animations: scrolls jump, and highlights hold still instead of flashing.
     val reduceMotion = LocalReduceMotion.current
     /** The buffer and composer on screen now, for async results that outlive the ones they started from. */
@@ -653,8 +654,9 @@ fun ChatScreen(
             .collect { onDraftChanged(key, it.text, it.selection.start) }
     }
     /** Non-null when the user has tapped Reply on a message: cleared after send or cancel. */
-    var pendingReply by remember(selected) { mutableStateOf<UiMessage?>(null) }
-    var inputHasFocus by remember { mutableStateOf(false) }
+    val conversationUi = remember(selected) { ConversationUiState() }
+    var pendingReply by conversationUi::pendingReply
+    var inputHasFocus by ui::inputHasFocus
     val inputFocus = remember { FocusRequester() }
 
     // A physical keyboard is attached (Chromebooks, tablets with a keyboard).
@@ -670,13 +672,13 @@ fun ChatScreen(
     }
 
     val inputHistory = remember(selected) { mutableListOf<String>() }
-    var historyIndex by remember(selected) { mutableIntStateOf(-1) }
-    var inputSnapshot by remember(selected) { mutableStateOf("") }
+    var historyIndex by conversationUi::historyIndex
+    var inputSnapshot by conversationUi::inputSnapshot
 
     var showColorPicker by rememberSaveable { mutableStateOf(false) }
     // Set when the colour sheet was opened from the selection toolbar: a swatch then colours
     // this range of the input instead of the whole message.
-    var colourForSelection by remember { mutableStateOf<TextRange?>(null) }
+    var colourForSelection by ui::colourForSelection
     LaunchedEffect(showColorPicker) { if (!showColorPicker) colourForSelection = null }
     val inputFormatting = remember { MircInputTransformation() }
     val formatLabels = listOf(
@@ -881,62 +883,64 @@ fun ChatScreen(
         return NickColors.colorForNick(base, bgLum)
     }
 
-    var showNickSheet by remember { mutableStateOf(false) }
+    var showNickSheet by ui::showNickSheet
 
-    var showNickActions by remember { mutableStateOf(false) }
+    var showNickActions by ui::showNickActions
     /** Nick awaiting confirmation before DCC auto-accept is switched on; null when idle. */
-    var confirmAutoAcceptFor by remember { mutableStateOf<String?>(null) }
-    var selectedNick by remember { mutableStateOf("") }
+    var confirmAutoAcceptFor by ui::confirmAutoAcceptFor
+    var selectedNick by ui::selectedNick
     /** Message long-pressed: shown in a small context sheet with Copy / Reply options. */
-    var longPressedMessage by remember { mutableStateOf<UiMessage?>(null) }
+    var longPressedMessage by ui::longPressedMessage
     // Network, conversation and msgid of a message waiting on "Delete this message?".
-    var confirmRedact by remember { mutableStateOf<Triple<String, String, String>?>(null) }
+    var confirmRedact by ui::confirmRedact
     /** msgid awaiting a typed reaction, or null when the prompt is closed. */
-    var customReactionFor by remember { mutableStateOf<String?>(null) }
+    var customReactionFor by ui::customReactionFor
     // The message whose reactions are being shown, and the reaction picked (null for all).
-    var reactionDetails by remember { mutableStateOf<ReactionDetailsTarget?>(null) }
+    var reactionDetails by ui::reactionDetails
 
     /** When true, message rows show checkboxes for multi-message copy selection. */
-    var copyRangeMode by remember { mutableStateOf(false) }
+    var copyRangeMode by ui::copyRangeMode
     val copiedText = stringResource(R.string.copied)
     val announceCopied = {
         if (android.os.Build.VERSION.SDK_INT < 33) viewModel?.speakNow(copiedText)
     }
     /** IDs of messages checked in copy-range mode. */
-    var selectedMsgIds by remember { mutableStateOf(emptySet<Long>()) }
+    var selectedMsgIds by ui::selectedMsgIds
     // Ids of long messages the user has expanded. Hoisted rather than held inside the row
     // so the choice survives the row being recycled out of the LazyColumn and back.
-    var expandedMsgIds by remember { mutableStateOf(emptySet<Long>()) }
+    var expandedMsgIds by ui::expandedMsgIds
 
-    var showChanOps by remember { mutableStateOf(false) }
-    var showIrcOpTools by remember { mutableStateOf(false) }
-    var showChanListSheet by remember { mutableStateOf(false) }
-    var chanListTab by remember { mutableIntStateOf(0) } // 0=bans,1=quiets,2=excepts,3=invex
-    var opsNick by remember { mutableStateOf("") }
-    var opsReason by remember { mutableStateOf("") }
+    var showChanOps by ui::showChanOps
+    var showIrcOpTools by ui::showIrcOpTools
+    var showChanListSheet by ui::showChanListSheet
+    var chanListTab by ui::chanListTab
+    var opsNick by ui::opsNick
+    var opsReason by ui::opsReason
     // Ban mask keyword passed to /ban and /kb: h host (default), n nick, a account, d domain.
-    var opsBanType by remember { mutableStateOf("h") }
-    var opsTopic by remember(selected, topic) { mutableStateOf(topic ?: "") }
-    var showTopicQuickEdit by remember { mutableStateOf(false) }
+    var opsBanType by ui::opsBanType
+    val topicUi = remember(selected, topic) { TopicUiState(topic) }
+    var opsTopic by topicUi::opsTopic
+    var showTopicQuickEdit by ui::showTopicQuickEdit
     /**
      * Whether the EncryptionDialog is currently open. Owned at this scope so the
      * dropdown menu item can flip it, and so the dialog auto-closes when the user
      * switches buffer (the `remember(selected)` resets it to false).
      */
-    var showEncryptionDialog by remember(selected) { mutableStateOf(false) }
-    var showChannelSettings by remember(selected) { mutableStateOf(false) }
-    var showLogSearch by remember { mutableStateOf(false) }
+    var showEncryptionDialog by conversationUi::showEncryptionDialog
+    var showChannelSettings by conversationUi::showChannelSettings
+    var showLogSearch by ui::showLogSearch
     // Metadata editor and guided account-registration dialogs. Keyed to the selected
     // network so switching networks dismisses a stale dialog.
-    var showMetadataEditor by remember(selNetId) { mutableStateOf(false) }
-    var showRegistration by remember(selNetId) { mutableStateOf(false) }
-    var topicExpanded by remember(selected, topic) { mutableStateOf(false) }
-    var topicHasOverflow by remember(selected, topic) { mutableStateOf(false) }
+    val networkUi = remember(selNetId) { NetworkUiState() }
+    var showMetadataEditor by networkUi::showMetadataEditor
+    var showRegistration by networkUi::showRegistration
+    var topicExpanded by topicUi::topicExpanded
+    var topicHasOverflow by topicUi::topicHasOverflow
 
-    var overflowExpanded by remember { mutableStateOf(false) }
-    var launcherExpanded by remember { mutableStateOf(false) }
-    var showNotifyList by remember(selNetId) { mutableStateOf(false) }
-    var showEmojiPicker by remember { mutableStateOf(false) }
+    var overflowExpanded by ui::overflowExpanded
+    var launcherExpanded by ui::launcherExpanded
+    var showNotifyList by networkUi::showNotifyList
+    var showEmojiPicker by ui::showEmojiPicker
 
     // Tour: on the "More actions" step, open the overflow menu so users can see what's inside.
     LaunchedEffect(tourActive, tourTarget) {
@@ -1651,10 +1655,10 @@ fun ChatScreen(
     // We detect "scrolled away from bottom" by watching firstVisibleItemIndex: once it
     // goes above 0 during a user-initiated scroll, we latch userScrolledUp = true.
     // Pressing the scroll-to-bottom button resets it.
-    var userScrolledUp by remember(selected) { mutableStateOf(false) }
+    var userScrolledUp by conversationUi::userScrolledUp
     // Hoisted out of BoxWithConstraints so the "jump to unread" buttiobn can reference it.
     // -1 means no unread messages to scroll to.
-    var unreadScrollTarget by remember(selected) { mutableIntStateOf(-1) }
+    var unreadScrollTarget by conversationUi::unreadScrollTarget
 
     // isAtBottom is still needed to drive the scroll-to-bottom button visibility.
     val isAtBottom by remember(selected) {
@@ -1697,11 +1701,11 @@ fun ChatScreen(
     // Distinct from userScrolledUp, the jump-to-unread button should stay visible
     // while the user is scrolling up toward unread messages, not disappear the moment
     // scrolling starts.
-    var hasReachedUnread by remember(selected) { mutableStateOf(false) }
+    var hasReachedUnread by conversationUi::hasReachedUnread
     // The message the screen reader's focus moves to after a jump, by id or msgid. Cleared a
     // moment later, so the same jump can move it again; not at once, as accessibility events
     // are batched and a flag set and cleared within one batch would never be sent.
-    var a11yFocusKey by remember(selected) { mutableStateOf<Any?>(null) }
+    var a11yFocusKey by conversationUi::a11yFocusKey
     LaunchedEffect(a11yFocusKey) {
         if (a11yFocusKey != null) {
             kotlinx.coroutines.delay(1000)
@@ -1712,7 +1716,7 @@ fun ChatScreen(
     // the input has it instead. A dialog or sheet opened from the actions (Delete's question,
     // who reacted, another reaction) keeps focus while it's up; the message gets it back once
     // the last of them closes.
-    var actionsMsgId by remember { mutableStateOf<Any?>(null) }
+    var actionsMsgId by ui::actionsMsgId
     val actionsChildOpen = confirmRedact != null || customReactionFor != null || reactionDetails != null
     LaunchedEffect(longPressedMessage, actionsChildOpen) {
         val open = longPressedMessage
@@ -1798,7 +1802,7 @@ fun ChatScreen(
         buffersByNet[n.id]?.let { g -> listOfNotNull(g.serverKey) + g.others } ?: emptyList()
     }
     SideEffect { viewModel?.conversationOrder = orderedKeys }
-    var showSwitcher by remember { mutableStateOf(false) }
+    var showSwitcher by ui::showSwitcher
     fun goToRelative(step: Int) {
         if (orderedKeys.isEmpty()) return
         val i = orderedKeys.indexOf(selected)
@@ -1898,7 +1902,7 @@ fun ChatScreen(
 
     // The review cursor: read recent messages without leaving the message field, as the keys
     // and actions below do. It's a place in [messages], oldest first; -1 before the first use.
-    var reviewPos by remember(selected) { mutableIntStateOf(-1) }
+    var reviewPos by conversationUi::reviewPos
     val noMessagesText = stringResource(R.string.review_none)
     val noOlderText = stringResource(R.string.review_no_older)
     val newestText = stringResource(R.string.review_newest)
@@ -1936,17 +1940,17 @@ fun ChatScreen(
     // stable cross-session anchor.  Format: "msgid:<ircId>", "ts:<sec>|<nick>|<text>",
     // or legacy "uiid:<Long>".  We resolve it against the current buffer, scroll to
     // the message and pulse its background 3× so the eye is drawn to it.
-    var flickerMsgId by remember { mutableStateOf<Long?>(null) }
+    var flickerMsgId by ui::flickerMsgId
     val flickerAlpha = remember { Animatable(0f) }
 
     // Maps between UiMessage ids and LazyColumn indices, which differ where art blocks merge
     // messages. Filled once displayItems is built; effects keyed on it retry when it arrives.
-    var msgIdToDisplayIdxHoisted by remember { mutableStateOf(emptyMap<Long, Int>()) }
+    var msgIdToDisplayIdxHoisted by ui::msgIdToDisplayIdxHoisted
     var displayIdxToMsgIdHoisted  by remember { mutableStateOf(emptyMap<Int, Long>()) }
     /** IRCv3 msgid String → displayItems index; populated together with [msgIdToDisplayIdxHoisted]. */
-    var msgStrToDisplayIdxHoisted by remember { mutableStateOf(emptyMap<String, Int>()) }
+    var msgStrToDisplayIdxHoisted by ui::msgStrToDisplayIdxHoisted
     /** IRCv3 msgid String → (from, text) for O(1) reply-quote label rendering. */
-    var msgIdToTextHoisted by remember { mutableStateOf(emptyMap<String, Pair<String?, String>>()) }
+    var msgIdToTextHoisted by ui::msgIdToTextHoisted
 
     // Resolve an anchor to (display index, exact). Uses the display map when populated; before
     // that, falls back to the reversedMessages index, reported as not exact so the caller keeps the

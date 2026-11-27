@@ -4652,7 +4652,7 @@ fun ChatScreen(
 
                 // Topic
                 if (canTopic) {
-                    Text(stringResource(R.string.chat_topic_panel), fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.chat_topic_panel), fontWeight = FontWeight.Bold, modifier = Modifier.semantics { heading() })
                     OutlinedTextField(
                         value = opsTopic,
                         onValueChange = { opsTopic = it },
@@ -4673,7 +4673,7 @@ fun ChatScreen(
 
                 // Channel mode toggles
                 if (canMode) {
-                    Text(stringResource(R.string.chat_modes_panel), fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.chat_modes_panel), fontWeight = FontWeight.Bold, modifier = Modifier.semantics { heading() })
 
                     // Optimistic local copy of the active simple modes.
                     var activeModes by remember(currentModeString) {
@@ -4731,9 +4731,12 @@ fun ChatScreen(
                     ModeToggle('C', stringResource(R.string.chat_mode_no_ctcp), stringResource(R.string.chat_mode_no_ctcp_desc))
 
                     // Key (password)
+                    val setWord = stringResource(R.string.set)
+                    val removeWord = stringResource(R.string.ignore_remove)
                     Spacer(Modifier.height(4.dp))
-                    Text(stringResource(R.string.chat_mode_key_label), fontWeight = FontWeight.SemiBold,
-                        style = MaterialTheme.typography.bodyMedium)
+                    val keyLabel = stringResource(R.string.chat_mode_key_label)
+                    Text(keyLabel, fontWeight = FontWeight.SemiBold,
+                        style = MaterialTheme.typography.bodyMedium, modifier = Modifier.semantics { heading() })
                     var keyInput by remember { mutableStateOf("") }
                     Row(
                         Modifier.fillMaxWidth(),
@@ -4751,14 +4754,15 @@ fun ChatScreen(
                         Button(onClick = {
                             val k = keyInput.trim()
                             if (k.isNotBlank()) onSend("/mode $selBufName +k $k")
-                        }, enabled = keyInput.isNotBlank(), modifier = Modifier.focusHighlight(RoundedCornerShape(50))) { Text(stringResource(R.string.set)) }
-                        OutlinedButton(onClick = { onSend("/mode $selBufName -k *") }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) { Text(stringResource(R.string.ignore_remove)) }
+                        }, enabled = keyInput.isNotBlank(), modifier = Modifier.focusHighlight(RoundedCornerShape(50)).semantics { contentDescription = "$setWord, $keyLabel" }) { Text(setWord) }
+                        OutlinedButton(onClick = { onSend("/mode $selBufName -k *") }, modifier = Modifier.focusHighlight(RoundedCornerShape(50)).semantics { contentDescription = "$removeWord, $keyLabel" }) { Text(removeWord) }
                     }
 
                     // Limit
                     Spacer(Modifier.height(4.dp))
-                    Text(stringResource(R.string.chat_mode_limit_label), fontWeight = FontWeight.SemiBold,
-                        style = MaterialTheme.typography.bodyMedium)
+                    val limitLabel = stringResource(R.string.chat_mode_limit_label)
+                    Text(limitLabel, fontWeight = FontWeight.SemiBold,
+                        style = MaterialTheme.typography.bodyMedium, modifier = Modifier.semantics { heading() })
                     var limitInput by remember { mutableStateOf("") }
                     Row(
                         Modifier.fillMaxWidth(),
@@ -4776,8 +4780,8 @@ fun ChatScreen(
                         Button(onClick = {
                             val l = limitInput.trim()
                             if (l.isNotBlank()) onSend("/mode $selBufName +l $l")
-                        }, enabled = limitInput.isNotBlank(), modifier = Modifier.focusHighlight(RoundedCornerShape(50))) { Text(stringResource(R.string.set)) }
-                        OutlinedButton(onClick = { onSend("/mode $selBufName -l"); limitInput = "" }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) { Text(stringResource(R.string.ignore_remove)) }
+                        }, enabled = limitInput.isNotBlank(), modifier = Modifier.focusHighlight(RoundedCornerShape(50)).semantics { contentDescription = "$setWord, $limitLabel" }) { Text(setWord) }
+                        OutlinedButton(onClick = { onSend("/mode $selBufName -l"); limitInput = "" }, modifier = Modifier.focusHighlight(RoundedCornerShape(50)).semantics { contentDescription = "$removeWord, $limitLabel" }) { Text(removeWord) }
                     }
 
                     HorizontalDivider()
@@ -4785,7 +4789,7 @@ fun ChatScreen(
 
                 // Kick / Ban
                 if (canKick || canBan) {
-                    Text(stringResource(R.string.chat_mode_kick_ban), fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.chat_mode_kick_ban), fontWeight = FontWeight.Bold, modifier = Modifier.semantics { heading() })
                     OutlinedTextField(
                         value = opsNick,
                         onValueChange = { opsNick = it },

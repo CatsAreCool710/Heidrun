@@ -163,7 +163,7 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
                 commandEvents.send(IrcEvent.Notice(from = "*", target = currentBuffer, text = tr(R.string.core_no_text_to_send), isPrivate = true))
                 return
             }
-            for (chan in joinedChannelCases.values) {
+            for (chan in joinedChannelCases.values.toList()) {
                 privmsg(chan, msg)
                 // Echo locally only if the server won't reflect it back via echo-message.
                 if (!hasCap("echo-message")) {
@@ -185,7 +185,7 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
                 commandEvents.send(IrcEvent.Notice(from = "*", target = currentBuffer, text = tr(R.string.core_no_text_to_send), isPrivate = true))
                 return
             }
-            for (chan in joinedChannelCases.values) {
+            for (chan in joinedChannelCases.values.toList()) {
                 ctcp(chan, "ACTION $msg")
                 // Echo locally only if the server won't reflect it back via echo-message.
                 if (!hasCap("echo-message")) {

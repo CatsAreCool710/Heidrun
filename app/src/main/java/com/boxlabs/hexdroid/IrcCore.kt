@@ -721,7 +721,8 @@ class IrcClient(val config: IrcConfig) {
         internal set
 
     // Track joined channels (original case preserved, keyed by casefold)
-    internal val joinedChannelCases = mutableMapOf<String, String>()
+    // Written by the read loop, read by slash commands on another thread.
+    internal val joinedChannelCases = java.util.concurrent.ConcurrentHashMap<String, String>()
 
     // Channel for emitting events from commands (merged into events() flow)
     internal val commandEvents = Channel<IrcEvent>(capacity = Channel.UNLIMITED)  // Or adjust capacity

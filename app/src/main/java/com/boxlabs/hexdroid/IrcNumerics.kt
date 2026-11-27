@@ -312,16 +312,13 @@ internal fun IrcClient.buildNumericHandlers(
             // Older UnrealIRCd servers give every rank and user@host in NAMES by PROTOCTL rather
             // than the multi-prefix and userhost-in-names capabilities. Ask once, for what the
             // capabilities didn't already give; the NAMES parser reads both forms.
-            if (!protoctlSent) {
-                val asks = buildList {
-                    if (config.capPrefs.multiPrefix && tokens.any { it.equals("NAMESX", ignoreCase = true) } && !hasCap("multi-prefix")) add("NAMESX")
-                    if (config.capPrefs.userhostInNames && tokens.any { it.equals("UHNAMES", ignoreCase = true) } && !hasCap("userhost-in-names")) add("UHNAMES")
-                }
-                if (asks.isNotEmpty()) {
-                    protoctlSent = true
-                    sendBackground("PROTOCTL " + asks.joinToString(" "))
-                }
-            }
+            // Each token is asked for on its own the first time it's seen: UnrealIRCd may put the
+            // two on different 005 lines.
+            val asks = buildList {
+                if (config.capPrefs.multiPrefix && tokens.any { it.equals("NAMESX", ignoreCase = true) } && !hasCap("multi-prefix")) add("NAMESX")
+                if (config.capPrefs.userhostInNames && tokens.any { it.equals("UHNAMES", ignoreCase = true) } && !hasCap("userhost-in-names")) add("UHNAMES")
+            }.filter { protoctlAsked.add(it) }
+            if (asks.isNotEmpty()) sendBackground("PROTOCTL " + asks.joinToString(" "))
             statusMsg = sm
             chanModes = chm
             prefixModes = pm

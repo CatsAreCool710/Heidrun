@@ -421,7 +421,7 @@ class IrcClient(val config: IrcConfig) {
     @Volatile internal var monitorLimit: Int = -1
 
     /** PROTOCTL NAMESX/UHNAMES has been sent on this connection. */
-    @Volatile internal var protoctlSent = false
+    internal val protoctlAsked: MutableSet<String> = java.util.Collections.synchronizedSet(mutableSetOf())
 
     /** SILENCE=<n> from ISUPPORT, server-side ignore; -1 when not offered. */
     @Volatile internal var silenceLimit: Int = -1
@@ -2360,7 +2360,7 @@ class IrcClient(val config: IrcConfig) {
         notifyMotdDone = false
         silenceLimit = -1
         silenceGiven = false
-        protoctlSent = false
+        protoctlAsked.clear()
         synchronized(notifyLock) {
             silenceWanted.clear()
             silenceSent.clear()

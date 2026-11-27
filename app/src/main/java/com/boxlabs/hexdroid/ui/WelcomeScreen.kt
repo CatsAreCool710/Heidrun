@@ -42,6 +42,7 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -129,6 +130,7 @@ fun WelcomeScreen(
             ?: androidx.compose.ui.text.AnnotatedString("English")
     }
     var langMenu by remember { mutableStateOf(false) }
+    val welcomeTitle = stringResource(R.string.welcome_title)
 
     Box(
         modifier = Modifier
@@ -136,6 +138,8 @@ fun WelcomeScreen(
             .background(MaterialTheme.colorScheme.background)
             .systemBarsPadding()
             .imePadding()
+            // Named as a pane, as the other screens are, so the screen reader says where it is.
+            .semantics { paneTitle = welcomeTitle }
     ) {
         AnimatedVisibility(
             visible = showContent,

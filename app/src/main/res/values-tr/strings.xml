@@ -1199,6 +1199,7 @@
     <string name="img_failed_load">Önizleme yüklenemedi</string>
     <string name="img_loading">Önizleme yükleniyor</string>
     <string name="a11y_loading">Yükleniyor</string>
+    <string name="chat_relayed_via">(%1$s üzerinden)</string>
     <string name="perm_lan_title">Ağınızdaki cihazlar</string>
     <string name="perm_lan_desc">Heydrun\'ın ev ağınızdaki bir IRC sunucusuna veya bouncer\'a ulaşmasını ve aynı ağdaki kişilerle doğrudan dosya ve sohbet alışverişi yapmasını sağlar. İnternetteki sunucular için gerekmez.</string>
     <string name="perm_allow_lan">Ağdaki cihazlara izin ver</string>

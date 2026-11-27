@@ -447,6 +447,10 @@ internal suspend fun IrcClient.handleMessageCommand(
                         // Accept the draft name and the eventual ratified bare name.
                         fromOper = msg.tags.containsKey("draft/oper") || msg.tags.containsKey("oper"),
                         fromBot = msg.tags.containsKey("bot"),
+                        // draft/relaymsg: Ergo delivers a bridged line as a PRIVMSG from the
+                        // relayed nick, tagged with who relayed it; shown so no one can be passed
+                        // off as someone else.
+                        relayedBy = (msg.tags["draft/relaymsg"] ?: msg.tags["relaymsg"])?.takeIf { it.isNotBlank() },
                         // +draft/channel-context: for PMs, which channel the message relates to.
                         channelContext = (msg.tags["+draft/channel-context"] ?: msg.tags["+channel-context"])
                             ?.takeIf { isPrivate && isChannelName(it) },
@@ -943,29 +947,6 @@ internal suspend fun IrcClient.handleMessageCommand(
             // draft/relaymsg: relay bot forwarded a message on behalf of another user.
             // Format: ":relaybot!u@h RELAYMSG #channel relayednick :message"
             // params[0] = channel/target, params[1] = relayed nick, trailing = message text.
-            // Surface as a regular chat message attributed to the relayed nick so the UI
-            // renders it identically to a direct PRIVMSG from that nick.
-            "RELAYMSG" -> {
-                if (!config.capPrefs.draftRelaymsg) return
-                val target    = msg.params.getOrNull(0) ?: return
-                val relayNick = msg.params.getOrNull(1) ?: return
-                val text      = msg.trailing ?: msg.params.getOrNull(2) ?: return
-                val isAction  = text.startsWith("\u0001ACTION ") && text.endsWith("\u0001")
-                val body      = if (isAction) text.removePrefix("\u0001ACTION ").removeSuffix("\u0001") else text
-                send(IrcEvent.ChatMessage(
-                    from          = relayNick,
-                    target        = target,
-                    text          = body,
-                    isPrivate     = !isChannelName(target),
-                    isAction      = isAction,
-                    timeMs        = serverTimeMs,
-                    isHistory     = false,
-                    msgId         = msg.tags["msgid"],
-                    replyToMsgId  = msg.tags["+draft/reply"] ?: msg.tags["+reply"],
-                    senderAccount = null   // relay bots don't expose the relayed user's account
-                ))
-            }
-
             // TAGMSG: message-tags-only (no body text).
             // Used for typing indicators (draft/typing), reactions, and other tag-only events.
             "TAGMSG" -> {

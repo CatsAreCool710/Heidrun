@@ -564,9 +564,10 @@ internal fun SingleMessageItem(
                 val fromBase = baseNick(fromDisplay)
                 val botPrefix = stringResource(R.string.chat_bot_prefix)
                 val operPrefix = stringResource(R.string.chat_oper_prefix)
+                val viaText = m.relayedBy?.let { stringResource(R.string.chat_relayed_via, it) }
                 val annotated = remember(ts, fromDisplay, fromBase, bodyText, colorizeNicks,
                     mircColorsEnabled, ansiColorsEnabled, linkStyle, encScheme, m.fromOper, m.fromBot, displayName, botPrefix, operPrefix,
-                    timestampColor, readByPeer, readLabel, m.isMention, markers) {
+                    timestampColor, readByPeer, readLabel, m.isMention, markers, viaText) {
                     buildAnnotatedString {
                         if (encScheme != null) { appendInlineContent(ENC_INLINE_ID, encAlt); append(" ") }
                         appendTimestamp(ts, timestampColor); append("* ")
@@ -586,6 +587,8 @@ internal fun SingleMessageItem(
                         if (displayName != null) {
                             withStyle(SpanStyle(color = Color.Gray)) { append(" ($displayName)") }
                         }
+                        // draft/relaymsg: who relayed it, so a bridged nick can't pass as a person here.
+                        if (viaText != null) withStyle(SpanStyle(color = Color.Gray)) { append(" "); append(viaText) }
                         append(" ")
                         appendIrcStyledLinkified(bodyText, linkStyle, mircColorsEnabled, ansiColorsEnabled, chatBackground)
                         if (readByPeer) { append(" "); appendInlineContent(STATUS_INLINE_ID, readLabel) }
@@ -597,9 +600,10 @@ internal fun SingleMessageItem(
                 val fromBase = baseNick(fromDisplay)
                 val botPrefix = stringResource(R.string.chat_bot_prefix)
                 val operPrefix = stringResource(R.string.chat_oper_prefix)
+                val viaText = m.relayedBy?.let { stringResource(R.string.chat_relayed_via, it) }
                 val annotated = remember(ts, fromDisplay, fromBase, bodyText, colorizeNicks,
                     mircColorsEnabled, ansiColorsEnabled, linkStyle, encScheme, m.fromOper, m.fromBot, displayName, botPrefix, operPrefix,
-                    timestampColor, nickStyle, readByPeer, readLabel, m.isMention, markers) {
+                    timestampColor, nickStyle, readByPeer, readLabel, m.isMention, markers, viaText) {
                     buildAnnotatedString {
                         if (encScheme != null) { appendInlineContent(ENC_INLINE_ID, encAlt); append(" ") }
                         appendTimestamp(ts, timestampColor); append(nickStyle.open)
@@ -619,6 +623,8 @@ internal fun SingleMessageItem(
                         if (displayName != null) {
                             withStyle(SpanStyle(color = Color.Gray)) { append(" ($displayName)") }
                         }
+                        // draft/relaymsg: who relayed it, so a bridged nick can't pass as a person here.
+                        if (viaText != null) withStyle(SpanStyle(color = Color.Gray)) { append(" "); append(viaText) }
                         append(nickStyle.close); append(" ")
                         appendIrcStyledLinkified(bodyText, linkStyle, mircColorsEnabled, ansiColorsEnabled, chatBackground)
                         if (readByPeer) { append(" "); appendInlineContent(STATUS_INLINE_ID, readLabel) }

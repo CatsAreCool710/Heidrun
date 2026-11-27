@@ -1199,6 +1199,7 @@
     <string name="img_failed_load">Impossibile caricare l\'anteprima</string>
     <string name="img_loading">Caricamento anteprima</string>
     <string name="a11y_loading">Caricamento</string>
+    <string name="chat_relayed_via">(tramite %1$s)</string>
     <string name="perm_lan_title">Dispositivi della tua rete</string>
     <string name="perm_lan_desc">Permette a Heydrun di raggiungere un server IRC o un bouncer della rete di casa, e di scambiare file e chat direttamente con persone della stessa rete. I server su internet non ne hanno bisogno.</string>
     <string name="perm_allow_lan">Consenti dispositivi della rete</string>

@@ -1199,6 +1199,7 @@
     <string name="img_failed_load">Nie udało się wczytać podglądu</string>
     <string name="img_loading">Wczytywanie podglądu</string>
     <string name="a11y_loading">Wczytywanie</string>
+    <string name="chat_relayed_via">(przez %1$s)</string>
     <string name="perm_lan_title">Urządzenia w Twojej sieci</string>
     <string name="perm_lan_desc">Pozwala Heydrun łączyć się z serwerem IRC lub bouncerem w sieci domowej oraz wymieniać pliki i rozmowy bezpośrednio z osobami w tej samej sieci. Serwery w internecie tego nie wymagają.</string>
     <string name="perm_allow_lan">Zezwól na urządzenia w sieci</string>

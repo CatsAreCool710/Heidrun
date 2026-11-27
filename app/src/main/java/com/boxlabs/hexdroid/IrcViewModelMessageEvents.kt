@@ -305,6 +305,7 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
                 encryption = ev.encryption,
                 fromOper = ev.fromOper,
                 fromBot = ev.fromBot,
+                relayedBy = ev.relayedBy,
                 multiline = ev.multiline,
             )
         }

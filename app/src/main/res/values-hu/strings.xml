@@ -1199,6 +1199,7 @@
     <string name="img_failed_load">Nem sikerült betölteni az előnézetet</string>
     <string name="img_loading">Előnézet betöltése</string>
     <string name="a11y_loading">Betöltés</string>
+    <string name="chat_relayed_via">(%1$s által)</string>
     <string name="perm_lan_title">Eszközök a hálózatodon</string>
     <string name="perm_lan_desc">Ezzel a Heydrun eléri az otthoni hálózatodon lévő IRC-kiszolgálót vagy bouncert, és közvetlenül küldhet és fogadhat fájlokat és csevegéseket az ugyanazon a hálózaton lévőkkel. Az interneten lévő kiszolgálóknak nem kell.</string>
     <string name="perm_allow_lan">Hálózati eszközök engedélyezése</string>

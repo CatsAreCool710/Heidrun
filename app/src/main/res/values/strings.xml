@@ -1185,6 +1185,7 @@
     <string name="img_failed_load">Failed to load preview</string>
     <string name="img_loading">Loading preview</string>
     <string name="a11y_loading">Loading</string>
+    <string name="chat_relayed_via">(via %1$s)</string>
     <string name="perm_lan_title">Devices on your network</string>
     <string name="perm_lan_desc">Lets Heydrun reach an IRC server or bouncer on your home network, and send and receive files and chats directly with people on the same network. Servers on the internet don\'t need it.</string>
     <string name="perm_allow_lan">Allow devices on your network</string>

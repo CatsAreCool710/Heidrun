@@ -1199,6 +1199,7 @@
     <string name="img_failed_load">プレビューを読み込めませんでした</string>
     <string name="img_loading">プレビューを読み込み中</string>
     <string name="a11y_loading">読み込み中</string>
+    <string name="chat_relayed_via">(%1$s 経由)</string>
     <string name="perm_lan_title">ネットワーク上のデバイス</string>
     <string name="perm_lan_desc">自宅ネットワーク上の IRC サーバーやバウンサーに接続し、同じネットワークの人とファイルやチャットを直接やり取りできるようにします。インターネット上のサーバーには不要です。</string>
     <string name="perm_allow_lan">ネットワーク上のデバイスを許可</string>

@@ -1199,6 +1199,7 @@
     <string name="img_failed_load">Échec du chargement de l\'aperçu</string>
     <string name="img_loading">Chargement de l\'aperçu</string>
     <string name="a11y_loading">Chargement</string>
+    <string name="chat_relayed_via">(via %1$s)</string>
     <string name="perm_lan_title">Appareils de votre réseau</string>
     <string name="perm_lan_desc">Permet à Heydrun d’atteindre un serveur IRC ou un bouncer de votre réseau domestique, et d’échanger fichiers et discussions directement avec des personnes du même réseau. Les serveurs sur internet n’en ont pas besoin.</string>
     <string name="perm_allow_lan">Autoriser les appareils du réseau</string>

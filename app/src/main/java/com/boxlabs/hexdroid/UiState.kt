@@ -102,6 +102,8 @@ data class UiMessage(
     val fromOper: Boolean = false,
     /** Bot Mode `bot` tag: the sender is a bot; rendered as a badge before the nick. */
     val fromBot: Boolean = false,
+    /** draft/relaymsg: who relayed the message (a bridge); shown after the nick as "(via …)". */
+    val relayedBy: String? = null,
     /** Set on join, part and quit lines, for Group joins, parts and quits. */
     val presence: Presence? = null,
     /** Someone's message that mentions you, marked in the chat and read as a mention. */

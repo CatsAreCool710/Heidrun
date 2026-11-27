@@ -1199,6 +1199,7 @@
     <string name="img_failed_load">Kon het voorbeeld niet laden</string>
     <string name="img_loading">Voorbeeld laden</string>
     <string name="a11y_loading">Laden</string>
+    <string name="chat_relayed_via">(via %1$s)</string>
     <string name="perm_lan_title">Apparaten op je netwerk</string>
     <string name="perm_lan_desc">Hiermee bereikt Heydrun een IRC-server of bouncer op je thuisnetwerk, en kun je bestanden en chats direct uitwisselen met mensen op hetzelfde netwerk. Servers op internet hebben dit niet nodig.</string>
     <string name="perm_allow_lan">Apparaten op je netwerk toestaan</string>

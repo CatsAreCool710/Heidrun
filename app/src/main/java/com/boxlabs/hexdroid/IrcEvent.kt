@@ -253,6 +253,8 @@ sealed class IrcEvent {
         val fromOper: Boolean = false,
         /** bot message tag (Bot Mode spec): true when the sender is flagged as a bot. */
         val fromBot: Boolean = false,
+        /** draft/relaymsg tag: who relayed this message for [from] (a bridge), or null. */
+        val relayedBy: String? = null,
         /**
          * +draft/channel-context client tag: for a PM, the channel this message was sent
          * in the context of (e.g. a reply to something said in that channel). Null for
@@ -291,6 +293,8 @@ data class Notice(
         val fromOper: Boolean = false,
         /** bot message tag (Bot Mode spec): true when the sender is flagged as a bot. */
         val fromBot: Boolean = false,
+        /** draft/relaymsg tag: who relayed this message for [from] (a bridge), or null. */
+        val relayedBy: String? = null,
         val from: String,
         // IRC target param (channel, our nick, etc.)
         val target: String,

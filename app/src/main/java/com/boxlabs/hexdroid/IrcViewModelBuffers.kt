@@ -1113,6 +1113,8 @@ internal fun IrcViewModel.append(
     fromOper: Boolean = false,
     /** Bot Mode: sender is a bot (see UiMessage.fromBot). */
     fromBot: Boolean = false,
+    /** draft/relaymsg: who relayed it (see UiMessage.relayedBy). */
+    relayedBy: String? = null,
     /** A join, part or quit line (see UiMessage.presence). */
     presence: Presence? = null,
     /**
@@ -1161,6 +1163,7 @@ internal fun IrcViewModel.append(
                 pending = pending,
                 fromOper = fromOper,
                 fromBot = fromBot,
+                relayedBy = relayedBy,
             )
         }
     ) return
@@ -1185,6 +1188,7 @@ internal fun IrcViewModel.append(
         pending = pending,
         fromOper = fromOper,
         fromBot = fromBot,
+        relayedBy = relayedBy,
         presence = presence,
         isMention = effectiveHighlight && from != null,
     )

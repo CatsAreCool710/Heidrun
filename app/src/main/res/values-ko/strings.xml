@@ -1199,6 +1199,7 @@
     <string name="img_failed_load">미리보기를 불러오지 못했습니다</string>
     <string name="img_loading">미리보기 불러오는 중</string>
     <string name="a11y_loading">불러오는 중</string>
+    <string name="chat_relayed_via">(%1$s 경유)</string>
     <string name="perm_lan_title">내 네트워크의 기기</string>
     <string name="perm_lan_desc">Heydrun이 집 네트워크의 IRC 서버나 바운서에 연결하고, 같은 네트워크의 사람과 파일과 채팅을 직접 주고받을 수 있게 합니다. 인터넷의 서버에는 필요 없습니다.</string>
     <string name="perm_allow_lan">내 네트워크의 기기 허용</string>

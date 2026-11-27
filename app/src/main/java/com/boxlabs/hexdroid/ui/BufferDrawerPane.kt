@@ -125,7 +125,6 @@ internal fun BufferDrawerPane(
     scope: kotlinx.coroutines.CoroutineScope,
     selNetId: String,
     selected: String,
-    showNotifyList: Boolean,
     onShowNotifyListChange: (Boolean) -> Unit,
     splitKey: (String) -> Pair<String, String>,
     state: UiState,

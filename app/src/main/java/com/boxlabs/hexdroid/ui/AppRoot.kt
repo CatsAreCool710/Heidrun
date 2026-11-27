@@ -362,7 +362,9 @@ fun AppRoot(
         ) {
 
             // Tour back handling: step back, or exit the tour on the first step.
-            BackHandler(enabled = tourActive) {
+            // Back belongs to the app while a step asks for something (closing the list or the
+            // menu with Back is what the step wants); otherwise it steps back through the tour.
+            BackHandler(enabled = tourActive && currentTourStep?.waitFor == null) {
                 if (tourStepIndex > 0) tourStepIndex -= 1 else finishTour()
             }
 

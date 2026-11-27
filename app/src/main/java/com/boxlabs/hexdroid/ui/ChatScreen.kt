@@ -836,17 +836,19 @@ fun ChatScreen(
     // The tour asks the user to open and close the conversation list and the menu, and to type;
     // these tell it when they have. Nothing is opened for them.
     val reportTour by rememberUpdatedState(LocalTourEvents.current)
-    LaunchedEffect(drawerState) {
+    // Each starts again with the step, so it says how things already are: a step asking to
+    // open something already open is done.
+    LaunchedEffect(drawerState, tourTarget) {
         snapshotFlow { drawerState.isOpen }.collect { open ->
             reportTour(if (open) TourEvent.DRAWER_OPENED else TourEvent.DRAWER_CLOSED)
         }
     }
-    LaunchedEffect(Unit) {
+    LaunchedEffect(tourTarget) {
         snapshotFlow { overflowExpanded }.collect { open ->
             reportTour(if (open) TourEvent.OVERFLOW_OPENED else TourEvent.OVERFLOW_CLOSED)
         }
     }
-    LaunchedEffect(inputState) {
+    LaunchedEffect(inputState, tourTarget) {
         snapshotFlow { inputState.value.text.isNotBlank() }.collect { typed ->
             if (typed) reportTour(TourEvent.INPUT_TYPED)
         }

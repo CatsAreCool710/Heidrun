@@ -1085,6 +1085,8 @@
     <string name="about_credits_contribute">Szeretnél közreműködni?</string>
     <string name="about_doc_getting_started">Első lépések</string>
     <string name="about_doc_getting_started_desc">Csatlakozz három lépésben, majd állítsd be a fiókokat és a bouncereket.</string>
+    <string name="about_doc_screen_readers">Képernyőolvasók és billentyűzetek</string>
+    <string name="about_doc_screen_readers_desc">TalkBack, Braille, felolvasás és billentyűparancsok.</string>
     <string name="about_doc_features">Funkciók</string>
     <string name="about_doc_features_desc">Mit tud a Heydrun, és milyen használni.</string>
     <string name="about_doc_reference">Referencia</string>

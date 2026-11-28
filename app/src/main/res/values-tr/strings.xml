@@ -1085,6 +1085,8 @@
     <string name="about_credits_contribute">Katkıda bulunmak ister misiniz?</string>
     <string name="about_doc_getting_started">Başlarken</string>
     <string name="about_doc_getting_started_desc">Üç adımda bağlanın, ardından hesapları ve bouncer\'ları ayarlayın.</string>
+    <string name="about_doc_screen_readers">Ekran okuyucular ve klavyeler</string>
+    <string name="about_doc_screen_readers_desc">TalkBack, Braille, sesli okuma ve klavye kısayolları.</string>
     <string name="about_doc_features">Özellikler</string>
     <string name="about_doc_features_desc">Heydrun ne yapar ve kullanımı nasıldır.</string>
     <string name="about_doc_reference">Başvuru</string>

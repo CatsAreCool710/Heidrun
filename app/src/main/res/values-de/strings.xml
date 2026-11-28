@@ -1085,6 +1085,8 @@
     <string name="about_credits_contribute">Möchtest du mitwirken?</string>
     <string name="about_doc_getting_started">Erste Schritte</string>
     <string name="about_doc_getting_started_desc">In drei Schritten verbinden, dann Konten und Bouncer einrichten.</string>
+    <string name="about_doc_screen_readers">Screenreader und Tastaturen</string>
+    <string name="about_doc_screen_readers_desc">TalkBack, Braille, Vorlesen und Tastenkürzel.</string>
     <string name="about_doc_features">Funktionen</string>
     <string name="about_doc_features_desc">Was Heydrun kann und wie es sich bedienen lässt.</string>
     <string name="about_doc_reference">Referenz</string>

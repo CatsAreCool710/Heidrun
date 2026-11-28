@@ -1085,6 +1085,8 @@
     <string name="about_credits_contribute">기여하고 싶으신가요?</string>
     <string name="about_doc_getting_started">시작하기</string>
     <string name="about_doc_getting_started_desc">세 단계로 연결한 뒤 계정과 바운서를 설정하세요.</string>
+    <string name="about_doc_screen_readers">스크린 리더와 키보드</string>
+    <string name="about_doc_screen_readers_desc">TalkBack, 점자, 소리 내어 읽기, 키보드 단축키.</string>
     <string name="about_doc_features">기능</string>
     <string name="about_doc_features_desc">Heydrun가 하는 일과 사용해 본 느낌.</string>
     <string name="about_doc_reference">레퍼런스</string>

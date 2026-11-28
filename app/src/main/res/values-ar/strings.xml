@@ -1085,6 +1085,8 @@
     <string name="about_credits_contribute">هل تريد المساهمة؟</string>
     <string name="about_doc_getting_started">البدء</string>
     <string name="about_doc_getting_started_desc">اتصل في ثلاث خطوات، ثم اضبط الحسابات وخوادم البونسر.</string>
+    <string name="about_doc_screen_readers">قارئات الشاشة ولوحات المفاتيح</string>
+    <string name="about_doc_screen_readers_desc">TalkBack وبرايل والقراءة بصوت عالٍ واختصارات لوحة المفاتيح.</string>
     <string name="about_doc_features">الميزات</string>
     <string name="about_doc_features_desc">ما يفعله Heydrun وكيف يبدو استخدامه.</string>
     <string name="about_doc_reference">المرجع</string>

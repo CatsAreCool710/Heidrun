@@ -1085,6 +1085,8 @@
     <string name="about_credits_contribute">貢献しませんか？</string>
     <string name="about_doc_getting_started">はじめに</string>
     <string name="about_doc_getting_started_desc">3ステップで接続し、アカウントとバウンサーを設定します。</string>
+    <string name="about_doc_screen_readers">スクリーンリーダーとキーボード</string>
+    <string name="about_doc_screen_readers_desc">TalkBack、点字、読み上げ、キーボードショートカット。</string>
     <string name="about_doc_features">機能</string>
     <string name="about_doc_features_desc">Heydrun でできることと使い心地。</string>
     <string name="about_doc_reference">リファレンス</string>

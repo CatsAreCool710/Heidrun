@@ -1085,6 +1085,8 @@
     <string name="about_credits_contribute">Vuoi contribuire?</string>
     <string name="about_doc_getting_started">Per iniziare</string>
     <string name="about_doc_getting_started_desc">Connettiti in tre passaggi, poi configura account e bouncer.</string>
+    <string name="about_doc_screen_readers">Screen reader e tastiere</string>
+    <string name="about_doc_screen_readers_desc">TalkBack, braille, lettura ad alta voce e scorciatoie da tastiera.</string>
     <string name="about_doc_features">Funzionalità</string>
     <string name="about_doc_features_desc">Cosa fa Heydrun e com\'è usarlo.</string>
     <string name="about_doc_reference">Riferimento</string>

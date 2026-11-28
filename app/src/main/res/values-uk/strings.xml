@@ -1085,6 +1085,8 @@
     <string name="about_credits_contribute">Хочете допомогти проєкту?</string>
     <string name="about_doc_getting_started">Перші кроки</string>
     <string name="about_doc_getting_started_desc">Підключіться за три кроки, потім налаштуйте облікові записи та баунсери.</string>
+    <string name="about_doc_screen_readers">Програми зчитування з екрана й клавіатури</string>
+    <string name="about_doc_screen_readers_desc">TalkBack, Брайль, читання вголос і клавіатурні скорочення.</string>
     <string name="about_doc_features">Можливості</string>
     <string name="about_doc_features_desc">Що вміє Heydrun і як ним користуватися.</string>
     <string name="about_doc_reference">Довідник</string>

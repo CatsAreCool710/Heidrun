@@ -1085,6 +1085,8 @@
     <string name="about_credits_contribute">想要参与贡献吗？</string>
     <string name="about_doc_getting_started">快速上手</string>
     <string name="about_doc_getting_started_desc">三步完成连接，然后设置账户和 bouncer。</string>
+    <string name="about_doc_screen_readers">屏幕阅读器和键盘</string>
+    <string name="about_doc_screen_readers_desc">TalkBack、盲文、朗读和键盘快捷键。</string>
     <string name="about_doc_features">功能</string>
     <string name="about_doc_features_desc">Heydrun 能做什么，用起来是什么感觉。</string>
     <string name="about_doc_reference">参考</string>

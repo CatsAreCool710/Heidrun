@@ -1085,6 +1085,8 @@
     <string name="about_credits_contribute">Хотите помочь проекту?</string>
     <string name="about_doc_getting_started">Первые шаги</string>
     <string name="about_doc_getting_started_desc">Подключитесь за три шага, затем настройте учётные записи и баунсеры.</string>
+    <string name="about_doc_screen_readers">Программы чтения с экрана и клавиатуры</string>
+    <string name="about_doc_screen_readers_desc">TalkBack, Брайль, чтение вслух и сочетания клавиш.</string>
     <string name="about_doc_features">Возможности</string>
     <string name="about_doc_features_desc">Что умеет Heydrun и каково им пользоваться.</string>
     <string name="about_doc_reference">Справочник</string>

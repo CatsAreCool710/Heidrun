@@ -285,6 +285,7 @@ private fun AboutContent(ctx: Context, website: String, sourceUrl: String, onDeb
 
         val docs = listOf(
             Triple(R.string.about_doc_getting_started, R.string.about_doc_getting_started_desc, "$website/getting-started"),
+            Triple(R.string.about_doc_screen_readers, R.string.about_doc_screen_readers_desc, "$website/screen-readers"),
             Triple(R.string.about_doc_features, R.string.about_doc_features_desc, "$website/features"),
             Triple(R.string.about_doc_reference, R.string.about_doc_reference_desc, "$website/reference"),
             Triple(R.string.about_doc_commands, R.string.about_doc_commands_desc, "$website/commands"),

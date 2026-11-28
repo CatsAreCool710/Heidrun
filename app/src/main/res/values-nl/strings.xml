@@ -1085,6 +1085,8 @@
     <string name="about_credits_contribute">Wil je bijdragen?</string>
     <string name="about_doc_getting_started">Aan de slag</string>
     <string name="about_doc_getting_started_desc">Verbind in drie stappen en stel daarna accounts en bouncers in.</string>
+    <string name="about_doc_screen_readers">Schermlezers en toetsenborden</string>
+    <string name="about_doc_screen_readers_desc">TalkBack, braille, voorlezen en sneltoetsen.</string>
     <string name="about_doc_features">Functies</string>
     <string name="about_doc_features_desc">Wat Heydrun doet en hoe het werkt in gebruik.</string>
     <string name="about_doc_reference">Naslag</string>

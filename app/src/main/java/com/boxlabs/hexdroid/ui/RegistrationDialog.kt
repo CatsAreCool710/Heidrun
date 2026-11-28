@@ -51,6 +51,11 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.boxlabs.hexdroid.IrcViewModel
 import com.boxlabs.hexdroid.R
 import com.boxlabs.hexdroid.RegPhase
+import com.boxlabs.hexdroid.accountRegFlags
+import com.boxlabs.hexdroid.clearRegState
+import com.boxlabs.hexdroid.registerAccount
+import com.boxlabs.hexdroid.saveSaslCredentialsAfterRegister
+import com.boxlabs.hexdroid.verifyAccount
 
 /**
  * Guided draft/account-registration dialog, driven by NetConnState.regState. Shows an account field

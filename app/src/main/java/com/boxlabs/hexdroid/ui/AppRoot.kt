@@ -86,8 +86,11 @@ import com.boxlabs.hexdroid.dccSendPickUnavailable
 import com.boxlabs.hexdroid.deleteZncNetwork
 import com.boxlabs.hexdroid.dismissLink
 import com.boxlabs.hexdroid.getPartialFor
+import com.boxlabs.hexdroid.ignoreNick
+import com.boxlabs.hexdroid.ignoreNotifications
 import com.boxlabs.hexdroid.initScripts
 import com.boxlabs.hexdroid.installScript
+import com.boxlabs.hexdroid.openIgnoreList
 import com.boxlabs.hexdroid.openLinkSource
 import com.boxlabs.hexdroid.openUrl
 import com.boxlabs.hexdroid.readScript
@@ -107,6 +110,7 @@ import com.boxlabs.hexdroid.setAlwaysOn
 import com.boxlabs.hexdroid.setDccAutoAccept
 import com.boxlabs.hexdroid.setDccEnabled
 import com.boxlabs.hexdroid.setDccSendMode
+import com.boxlabs.hexdroid.setIgnoreTypes
 import com.boxlabs.hexdroid.setLinksFilter
 import com.boxlabs.hexdroid.setScriptEnabled
 import com.boxlabs.hexdroid.setUpZncPush
@@ -156,6 +160,8 @@ import com.boxlabs.hexdroid.INTRO_TOUR_VERSION
 import com.boxlabs.hexdroid.ui.tour.IntroTourOverlay
 import com.boxlabs.hexdroid.ui.tour.IntroTourActionId
 import androidx.compose.ui.platform.LocalWindowInfo
+import com.boxlabs.hexdroid.unignoreNick
+import com.boxlabs.hexdroid.unignoreNotifications
 import kotlinx.coroutines.delay
 import com.boxlabs.hexdroid.ui.tour.LocalTourRegistry
 import com.boxlabs.hexdroid.ui.tour.LocalTourEvents

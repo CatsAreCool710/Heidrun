@@ -96,9 +96,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import androidx.compose.material.icons.filled.People
 import androidx.compose.material3.BadgedBox
+import com.boxlabs.hexdroid.moveBufferPin
 import com.boxlabs.hexdroid.openMentions
 import com.boxlabs.hexdroid.R
 import com.boxlabs.hexdroid.UiState
+import com.boxlabs.hexdroid.setBufferPinned
 import com.boxlabs.hexdroid.ui.components.LagBar
 import com.boxlabs.hexdroid.ui.tour.TourTarget
 import com.boxlabs.hexdroid.ui.tour.tourTarget

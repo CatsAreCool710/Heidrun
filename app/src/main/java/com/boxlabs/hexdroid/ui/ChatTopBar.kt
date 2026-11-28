@@ -93,11 +93,16 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.boxlabs.hexdroid.bouncerOf
+import com.boxlabs.hexdroid.moveBufferPin
 import com.boxlabs.hexdroid.openLinks
 import com.boxlabs.hexdroid.openMentions
 import com.boxlabs.hexdroid.R
 import com.boxlabs.hexdroid.UiState
+import com.boxlabs.hexdroid.pinnedInNetwork
 import com.boxlabs.hexdroid.sendSojuChannelUpdate
+import com.boxlabs.hexdroid.serverSupportsAccountReg
+import com.boxlabs.hexdroid.serverSupportsMetadata
+import com.boxlabs.hexdroid.setBufferPinned
 import com.boxlabs.hexdroid.ui.tour.TourTarget
 import com.boxlabs.hexdroid.ui.tour.tourTarget
 import kotlinx.coroutines.delay

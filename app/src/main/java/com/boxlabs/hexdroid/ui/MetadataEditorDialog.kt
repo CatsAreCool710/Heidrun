@@ -49,6 +49,8 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.boxlabs.hexdroid.IrcViewModel
 import com.boxlabs.hexdroid.R
+import com.boxlabs.hexdroid.requestOwnMetadata
+import com.boxlabs.hexdroid.setOwnMetadata
 
 /**
  * draft/metadata-2 editor for our own keys. Opening it lists our metadata; each field seeds from

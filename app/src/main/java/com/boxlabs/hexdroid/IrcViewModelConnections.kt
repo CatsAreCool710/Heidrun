@@ -1188,10 +1188,26 @@ internal fun IrcViewModel.dropConnectionForNetworkLoss(
         withNetLock(netId) {
             val statusText = if (autoReconnectAllowed(netId)) waitingText
                 else appContext.getString(R.string.vm_status_disconnected)
+            val wasUp = _state.value.connections[netId]?.connected == true
             rescheduleStsOnClose(netId)
             val oldRt = runtimes.remove(netId)
             runCatching { oldRt?.client?.forceClose("Network lost") }
             runCatching { oldRt?.job?.cancel() }
+            // The cancelled job drops the Disconnected event, so its line, announcement and
+            // Connection lost alert are given here.
+            if (wasUp) {
+                appendConnStatus(netId, "*** " + appContext.getString(R.string.vm_disconnected_reason, statusText), broadcast = true)
+                speakConnectionChange(netId,
+                    appContext.getString(R.string.vm_status_disconnected_from, networkDisplayName(netId)),
+                    inViewSaysIt = true)
+                if (desiredConnected.contains(netId) && connectionLostAlerted.add(netId)) {
+                    alert(
+                        AlertEvent.CONNECTION_LOST, netId,
+                        title = appContext.getString(R.string.alert_connection_lost_title, networkDisplayName(netId)),
+                        text = appContext.getString(R.string.alert_connection_lost_text),
+                    )
+                }
+            }
             // Reset the backoff counter so the first attempt after the network
             // returns fires promptly instead of waiting out a stale exponential delay.
             reconnectAttempts.remove(netId)

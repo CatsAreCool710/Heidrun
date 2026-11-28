@@ -872,10 +872,7 @@ fun NetworkEditScreen(
                         // network and device name fields, which go into the login.
                         val (type, typeName) = if (found == "ZNC") com.boxlabs.hexdroid.ServerType.ZNC to stringResource(R.string.network_server_type_znc)
                             else com.boxlabs.hexdroid.ServerType.SOJU to stringResource(R.string.network_server_type_soju)
-                        OutlinedButton(
-                            onClick = { serverType = type; serverTypeFocus.request() },
-                            modifier = Modifier.padding(top = 4.dp).focusHighlight(RoundedCornerShape(50)),
-                        ) { Text(stringResource(R.string.network_detected_switch, typeName)) }
+                        KitButton(label = stringResource(R.string.network_detected_switch, typeName), onClick = { serverType = type; serverTypeFocus.request() }, modifier = Modifier.padding(top = 4.dp))
                     }
                 }
                 // Ergo's device name, once the server has shown it's Ergo (or one is already set).
@@ -1278,14 +1275,11 @@ fun NetworkEditScreen(
                                         )
                                     }
                                 }
-                                OutlinedButton(
-                                    onClick = {
+                                KitButton(label = stringResource(R.string.netcert_add_nickserv, service), onClick = {
                                         val sent = onAddCertToServices(n0.id, fp, service)
                                         feedback(if (sent) res.getString(R.string.netcert_add_sent, service)
                                             else res.getString(R.string.netcert_not_connected))
-                                    },
-                                    modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-                                ) { Text(stringResource(R.string.netcert_add_nickserv, service)) }
+                                    })
                             }
                         }
                     }

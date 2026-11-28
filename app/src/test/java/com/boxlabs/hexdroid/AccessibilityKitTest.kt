@@ -69,11 +69,11 @@ class AccessibilityKitTest {
      */
     private val rawButtons = mapOf(
         "ui/BouncerNetworks.kt" to 1, "ui/ChannelToolsSheet.kt" to 2, "ui/ChatMessagesPane.kt" to 3, "ui/ChatRows.kt" to 1,
-        "ui/ComposerDialogs.kt" to 1, "ui/DccTrustedScreen.kt" to 1, "ui/EncryptionDialog.kt" to 2, "ui/IgnoreListScreen.kt" to 1,
-        "ui/IrcOpToolsSheet.kt" to 1, "ui/KitButtons.kt" to 3, "ui/KitDialogs.kt" to 3, "ui/KitStructure.kt" to 1,
-        "ui/NetworkEditScreen.kt" to 3, "ui/NetworksScreen.kt" to 7, "ui/PermissionsScreen.kt" to 2, "ui/RegistrationDialog.kt" to 1,
-        "ui/SettingsAccessibility.kt" to 1, "ui/SettingsAliases.kt" to 1, "ui/SettingsAppearance.kt" to 5, "ui/SettingsIrc.kt" to 1,
-        "ui/SettingsParts.kt" to 4, "ui/TransfersScreen.kt" to 2, "ui/WelcomeScreen.kt" to 1, "ui/script/ScriptsScreen.kt" to 2,
+        "ui/DccTrustedScreen.kt" to 1, "ui/EncryptionDialog.kt" to 2, "ui/IgnoreListScreen.kt" to 1, "ui/IrcOpToolsSheet.kt" to 1,
+        "ui/KitButtons.kt" to 3, "ui/KitDialogs.kt" to 3, "ui/KitStructure.kt" to 1, "ui/NetworkEditScreen.kt" to 1,
+        "ui/NetworksScreen.kt" to 7, "ui/PermissionsScreen.kt" to 2, "ui/RegistrationDialog.kt" to 1, "ui/SettingsAliases.kt" to 1,
+        "ui/SettingsAppearance.kt" to 5, "ui/SettingsIrc.kt" to 1, "ui/SettingsParts.kt" to 4, "ui/TransfersScreen.kt" to 2,
+        "ui/WelcomeScreen.kt" to 1, "ui/script/ScriptsScreen.kt" to 2,
     )
     private val rawFields = mapOf(
         "ui/EncryptionDialog.kt" to 4, "ui/FloatingChat.kt" to 1, "ui/KitFields.kt" to 1, "ui/ListScreen.kt" to 2,

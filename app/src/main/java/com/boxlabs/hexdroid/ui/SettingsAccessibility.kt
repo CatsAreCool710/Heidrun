@@ -344,10 +344,7 @@ for (action in com.boxlabs.hexdroid.ChatAction.entries) {
         var capturing by remember { mutableStateOf(false) }
         val label = stringResource(action.labelRes)
         val current = s.keyFor(action)?.describe() ?: stringResource(R.string.speech_off)
-        OutlinedButton(
-            onClick = { capturing = true },
-            modifier = Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(50)),
-        ) { Text(stringResource(R.string.key_row, label, current)) }
+        KitButton(label = stringResource(R.string.key_row, label, current), onClick = { capturing = true }, modifier = Modifier.fillMaxWidth())
         if (capturing) {
             val labels = com.boxlabs.hexdroid.ChatAction.entries.associateWith { stringResource(it.labelRes) }
             KeyCaptureDialog(

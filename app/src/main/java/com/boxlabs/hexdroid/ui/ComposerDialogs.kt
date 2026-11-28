@@ -102,10 +102,7 @@ fun PasteGuardDialog(req: PasteGuardRequest, onChoice: (PasteChoice) -> Unit) {
                     if (req.canUpload) {
                         KitButton(label = stringResource(R.string.paste_upload), onClick = { onChoice(PasteChoice.UPLOAD) }, modifier = Modifier.fillMaxWidth().tvInitialFocus(), style = ButtonStyle.FILLED)
                     }
-                    OutlinedButton(
-                        onClick = { onChoice(PasteChoice.SEND_LINES) },
-                        modifier = Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(50)),
-                    ) { Text(pluralStringResource(R.plurals.paste_send_lines, req.lines, req.lines)) }
+                    KitButton(label = pluralStringResource(R.plurals.paste_send_lines, req.lines, req.lines), onClick = { onChoice(PasteChoice.SEND_LINES) }, modifier = Modifier.fillMaxWidth())
                     KitButton(label = stringResource(R.string.paste_one_line), onClick = { onChoice(PasteChoice.ONE_LINE) }, modifier = Modifier.fillMaxWidth())
                     if (req.suggestPasteService) {
                         Text(

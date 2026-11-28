@@ -25,6 +25,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -35,7 +36,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.boxlabs.hexdroid.R
 
@@ -57,7 +61,9 @@ class FormScope internal constructor(val tried: Boolean)
 /**
  * The app's dialog. Its buttons are always in one order: Cancel, then [secondary], then
  * [confirm], so the main action is last for a screen reader and on the right on screen, and
- * Cancel never sits between two choices that go together. Long content scrolls.
+ * Cancel never sits between two choices that go together. Long content scrolls, unless
+ * [scroll] is false for content that is itself a list. On a TV, focus starts on [confirm], or on
+ * Cancel when [confirm] is destructive, so a press of OK can't delete by accident.
  */
 @Composable
 fun KitDialog(
@@ -66,6 +72,8 @@ fun KitDialog(
     confirm: DialogAction,
     secondary: DialogAction? = null,
     dismissLabel: String = stringResource(R.string.cancel),
+    icon: ImageVector? = null,
+    scroll: Boolean = true,
     content: @Composable FormScope.() -> Unit,
 ) {
     var tried by remember { mutableStateOf(false) }
@@ -77,27 +85,36 @@ fun KitDialog(
     }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(title) },
+        // Only a picture: the title says what it's about.
+        icon = icon?.let { { Icon(it, contentDescription = null) } },
+        // A heading, so heading navigation finds what the dialog is about first.
+        title = { Text(title, modifier = Modifier.semantics { heading() }) },
         text = {
-            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(
+                if (scroll) Modifier.verticalScroll(rememberScrollState()) else Modifier,
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
                 FormScope(tried).content()
                 // Said as it appears, once the button was pressed with something missing.
                 blocked?.let { Text(it, color = MaterialTheme.colorScheme.error, modifier = Modifier.announcedError(it)) }
             }
         },
-        confirmButton = { DialogButton(confirm) { press(confirm) } },
+        confirmButton = { DialogButton(confirm, first = !confirm.destructive) { press(confirm) } },
         dismissButton = {
             Row {
-                TextButton(onClick = onDismiss, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) { Text(dismissLabel) }
-                secondary?.let { s -> DialogButton(s) { press(s) } }
+                TextButton(
+                    onClick = onDismiss,
+                    modifier = (if (confirm.destructive) Modifier.tvInitialFocus() else Modifier).focusHighlight(RoundedCornerShape(50)),
+                ) { Text(dismissLabel) }
+                secondary?.let { s -> DialogButton(s, first = false) { press(s) } }
             }
         },
     )
 }
 
 @Composable
-private fun DialogButton(a: DialogAction, onClick: () -> Unit) {
-    TextButton(onClick = onClick, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
+private fun DialogButton(a: DialogAction, first: Boolean, onClick: () -> Unit) {
+    TextButton(onClick = onClick, modifier = (if (first) Modifier.tvInitialFocus() else Modifier).focusHighlight(RoundedCornerShape(50))) {
         Text(a.label, color = if (a.destructive) MaterialTheme.colorScheme.error else Color.Unspecified)
     }
 }
@@ -114,8 +131,41 @@ fun ConfirmDialog(
     onConfirm: () -> Unit,
     onDismiss: () -> Unit,
     destructive: Boolean = true,
+    icon: ImageVector? = null,
 ) {
-    KitDialog(title = title, onDismiss = onDismiss, confirm = DialogAction(confirmLabel, destructive = destructive, onClick = onConfirm)) {
+    KitDialog(
+        title = title,
+        onDismiss = onDismiss,
+        confirm = DialogAction(confirmLabel, destructive = destructive, onClick = onConfirm),
+        icon = icon,
+    ) {
         Text(body)
     }
+}
+
+/**
+ * A dialog that only shows something, with one button, [closeLabel], that closes it. Long
+ * content scrolls, unless [scroll] is false for content that is itself a list.
+ */
+@Composable
+fun InfoDialog(
+    title: String,
+    onDismiss: () -> Unit,
+    closeLabel: String = stringResource(R.string.close),
+    scroll: Boolean = true,
+    content: @Composable () -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(title, modifier = Modifier.semantics { heading() }) },
+        text = {
+            Column(
+                if (scroll) Modifier.verticalScroll(rememberScrollState()) else Modifier,
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) { content() }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss, modifier = Modifier.tvInitialFocus().focusHighlight(RoundedCornerShape(50))) { Text(closeLabel) }
+        },
+    )
 }

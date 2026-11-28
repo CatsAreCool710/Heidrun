@@ -19,6 +19,7 @@
 package com.boxlabs.hexdroid.ui
 
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -68,6 +69,9 @@ fun KitField(
     singleLine: Boolean = true,
     minLines: Int = 1,
     imeAction: ImeAction = ImeAction.Default,
+    onImeAction: (() -> Unit)? = null,
+    maxLength: Int? = null,
+    maxLines: Int = Int.MAX_VALUE,
     tag: String? = null,
 ) {
     var shown by rememberSaveable { mutableStateOf(false) }
@@ -82,19 +86,23 @@ fun KitField(
     val fullLabel = if (required) stringResource(R.string.kit_required, label) else label
     OutlinedTextField(
         value = value,
-        onValueChange = onValueChange,
+        onValueChange = { onValueChange(if (maxLength != null) it.take(maxLength) else it) },
         label = { Text(fullLabel) },
         singleLine = singleLine && !secret || secret,
         minLines = if (secret) 1 else minLines,
+        maxLines = if (secret || singleLine) 1 else maxLines,
         isError = error != null,
         supportingText = when {
             error != null -> ({ Text(error) })
+            // The count, read as "12 of 32 characters".
+            maxLength != null -> ({ SupportingTextWithCount(hint, value.length, maxLength) })
             hint != null -> ({ Text(hint) })
             else -> null
         },
         visualTransformation = if (secret) secretTransformation(shown, value) else VisualTransformation.None,
         trailingIcon = if (secret) ({ SecretToggle(shown) { shown = it } }) else null,
         keyboardOptions = keyboard,
+        keyboardActions = if (onImeAction != null) KeyboardActions(onAny = { onImeAction() }) else KeyboardActions.Default,
         modifier = modifier.fillMaxWidth()
             .then(if (tag != null) Modifier.testTag(tag) else Modifier)
             .then(if (secret) Modifier.secretField(shown) else Modifier)

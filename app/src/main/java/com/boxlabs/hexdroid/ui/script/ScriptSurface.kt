@@ -263,6 +263,9 @@ private fun Render(v: ScriptView, onAction: (String, List<String>) -> Unit, modi
                 if (v.props.selected) selected = true
                 if (v.props.disabled) disabled()
             }.then(if (v.props.disabled) Modifier.alpha(0.5f) else Modifier)
+                // Drawn too, not only said: an outline in the theme's primary colour.
+                .then(if (v.props.selected) Modifier.border(3.dp, MaterialTheme.colorScheme.primary,
+                    RoundedCornerShape(((v.props.sizeDp ?: 12) * s).dp)) else Modifier)
             if (bg != null) {
                 val shape = RoundedCornerShape(((v.props.sizeDp ?: 12) * s).dp)
                 var bm = m

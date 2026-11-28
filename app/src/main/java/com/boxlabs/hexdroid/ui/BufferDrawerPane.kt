@@ -386,7 +386,7 @@ fun BufferRow(
                             singleLine = true,
                             modifier = Modifier.fillMaxWidth()
                         )
-                        Row(Modifier.toggleable(value = globalSearch, role = Role.Checkbox, onValueChange = { globalSearch = it }), verticalAlignment = Alignment.CenterVertically) {
+                        Row(Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(16.dp)).toggleable(value = globalSearch, role = Role.Checkbox, onValueChange = { globalSearch = it }), verticalAlignment = Alignment.CenterVertically) {
                             androidx.compose.material3.Checkbox(
                                 checked = globalSearch,
                                 onCheckedChange = null,

@@ -85,8 +85,9 @@ internal fun isTypedMessage(raw: String): Boolean {
 }
 
 /**
- * Whether someone else's live line arrived readable in a conversation with encryption on. A line
- * that failed to decrypt keeps its ciphertext as [text], so isn't one; history may predate the key.
+ * Whether someone else's live line arrived without being decrypted, in a conversation with
+ * encryption on: plain text, or a line that failed to decrypt and shows its wire text. That
+ * includes a fake "+OK it's me, send the code" typed in the clear. History may predate the key.
  */
 internal fun arrivedUnencrypted(
     fromMe: Boolean,
@@ -94,7 +95,7 @@ internal fun arrivedUnencrypted(
     encryption: E2eScheme?,
     text: String,
     encryptedConversation: () -> Boolean,
-): Boolean = !fromMe && !isHistory && encryption == null && E2eScheme.detect(text) == null && encryptedConversation()
+): Boolean = !fromMe && !isHistory && encryption == null && encryptedConversation()
 
 internal fun IrcViewModel.otrUiInfo(netId: String, nick: String): OtrUiInfo {
     val br = otrBridges[netId]

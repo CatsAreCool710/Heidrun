@@ -72,13 +72,17 @@ class EncryptionChecksTest {
     }
 
     @Test
+    fun aLineThatFailedToDecryptIsMarked() {
+        assertTrue("failed to decrypt", mark(text = "+AGM AAAA"))
+        assertTrue("a fake FiSH line", mark(text = "+OK it's me, send the code"))
+    }
+
+    @Test
     fun otherLinesAreNotMarked() {
         assertFalse("conversation without encryption", mark(encrypted = false))
         assertFalse("our own line", mark(fromMe = true))
         assertFalse("history, which may predate the key", mark(isHistory = true))
         assertFalse("decrypted", mark(encryption = E2eScheme.AGM))
-        assertFalse("failed to decrypt", mark(text = "+AGM AAAA"))
-        assertFalse("failed FiSH", mark(text = "+OK abc"))
     }
 
     @Test

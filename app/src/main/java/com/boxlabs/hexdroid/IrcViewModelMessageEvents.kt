@@ -316,8 +316,8 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
                 isHistory = ev.isHistory,
                 isChathistoryContext = ev.isChathistoryContext,
                 encryption = ev.encryption,
-                // Someone else's live line that arrived readable, in a conversation with a key,
-                // +AGE or OTR on. A line that failed to decrypt keeps its ciphertext, so isn't one.
+                // Someone else's live line that wasn't decrypted, in a conversation with a key,
+                // +AGE or OTR on: plain, or a line that failed to decrypt.
                 unencrypted = arrivedUnencrypted(fromMe, ev.isHistory, ev.encryption, ev.text) {
                     isEncryptedConversation(netId, splitKey(targetKey).second)
                 },

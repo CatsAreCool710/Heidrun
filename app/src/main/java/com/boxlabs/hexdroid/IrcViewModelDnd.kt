@@ -65,19 +65,29 @@ internal fun IrcViewModel.dndStatusText(): String {
  * null, setting away while it lasts when [away]. Returns what it now is, in words.
  */
 internal fun IrcViewModel.setDnd(untilMs: Long?, away: Boolean = _state.value.settings.dndSetAway): String {
-    dndEndJob?.cancel()
-    dndEndJob = null
     if (untilMs == null) {
         updateSettings { copy(dndUntilMs = 0L, dndAwayNow = false) }
-        returnFromDndAway()
         return appContext.getString(R.string.dnd_off)
     }
     updateSettings { copy(dndUntilMs = untilMs, dndAwayNow = away) }
-    // Whatever was being said stops too.
-    runCatching { ttsSpeaker.stop() }
-    if (away) for (netId in runtimes.keys.toList()) maybeApplyDndAway(netId)
-    scheduleDndEnd(untilMs)
     return dndStatusText()
+}
+
+/**
+ * What follows a change to Do not disturb, however it was made (the command, a switch, the
+ * timer): away set or cleared, speech stopped, the end timer started. Called by updateSettings.
+ */
+internal fun IrcViewModel.onDndChanged(before: UiSettings, after: UiSettings) {
+    dndEndJob?.cancel()
+    dndEndJob = null
+    if (!dndOn(after.dndUntilMs)) {
+        returnFromDndAway()
+        return
+    }
+    // Whatever was being said stops too.
+    if (!dndOn(before.dndUntilMs)) runCatching { ttsSpeaker.stop() }
+    if (after.dndAwayNow) for (netId in runtimes.keys.toList()) maybeApplyDndAway(netId)
+    scheduleDndEnd(after.dndUntilMs)
 }
 
 /** Turns Do not disturb on until turned off, or off, and says which. For a switch in the app. */
@@ -86,13 +96,12 @@ internal fun IrcViewModel.toggleDnd() {
 }
 
 /** Ends Do not disturb at [untilMs], saying so, unless it's changed meanwhile. */
-private fun IrcViewModel.scheduleDndEnd(untilMs: Long) {
+internal fun IrcViewModel.scheduleDndEnd(untilMs: Long) {
     if (untilMs == DND_UNTIL_OFF) return
     dndEndJob = viewModelScope.launch {
         delay((untilMs - System.currentTimeMillis()).coerceAtLeast(0))
         if (_state.value.settings.dndUntilMs != untilMs) return@launch
         updateSettings { copy(dndUntilMs = 0L, dndAwayNow = false) }
-        returnFromDndAway()
         speakNow(appContext.getString(R.string.dnd_off))
     }
 }

@@ -1442,6 +1442,7 @@ class IrcViewModel(
         val st = _state.value
         val next = st.settings.update()
         _state.update { st -> st.copy(settings = next) }
+        if (next.dndUntilMs != st.settings.dndUntilMs || next.dndAwayNow != st.settings.dndAwayNow) onDndChanged(st.settings, next)
 
         viewModelScope.launch {
             runCatching { repo.updateSettings { it.update() } }

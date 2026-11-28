@@ -315,9 +315,12 @@ internal fun IrcViewModel.refreshBouncerNetworksImpl(parentNetId: String) {
  */
 internal fun IrcViewModel.requestSojuNetworkStatus(parentNetId: String) {
     val client = runtimes[parentNetId]?.client ?: return
-    _state.update { it.copy(sojuNetworksOff = it.sojuNetworksOff + (parentNetId to emptySet())) }
-    client.quietSojuStatusUntilMs = System.currentTimeMillis() + 10_000L
-    viewModelScope.launch { runCatching { client.privmsg("BouncerServ", "network status") } }
+    // What was known stays until the answer replaces it; none yet means "not known".
+    viewModelScope.launch {
+        runCatching { client.privmsg("BouncerServ", "network status") }
+        // After sending, as sending to BouncerServ ends a window; the answer needs a round trip.
+        client.quietSojuStatusUntilMs = System.currentTimeMillis() + 5_000L
+    }
 }
 
 /** A soju network's status from [requestSojuNetworkStatus]. */

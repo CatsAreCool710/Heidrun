@@ -879,7 +879,10 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
 
                         // soju bouncer-networks: proactively request the upstream network list on every
                         // registration when we actually negotiated soju.im/bouncer-networks when not bound to an upstream
+                        // Only for the bouncer's own profile: one imported for a single network
+                        // has no list to show.
                         if (rt.client.effectiveBouncer == BouncerKind.SOJU &&
+                            profile?.bouncerNetworkName.isNullOrBlank() &&
                             rt.client.hasCap("soju.im/bouncer-networks")) {
                             refreshBouncerNetworks(netId)
                         }

@@ -1901,6 +1901,9 @@ class IrcClient(val config: IrcConfig) {
     ): Long? {
         // This is a safeguard in case callers don't pre-split multiline messages.
         val sanitizedText = text.replace("\r", "").replace("\n", " ")
+        // Anything else sent to BouncerServ ends a background status read, so its answer, such
+        // as a network status the user asked for, is shown (see quietSojuStatusUntilMs).
+        if (target.equals("BouncerServ", ignoreCase = true)) quietSojuStatusUntilMs = 0L
 
         // Off-the-Record, while a conversation with [target] is on: sent in fragments that fit
         // a line once the server adds our prefix. The first fragment's echo settles the send;

@@ -85,8 +85,22 @@ data class ViewProps(
      * (pot, board); it just stops guessing the size.
      */
     val felt: Boolean = false,
-    /** image: what the picture shows, read by screen readers. Without it the image is skipped. */
+    /**
+     * image: what the picture shows, read by screen readers; without it the image is skipped.
+     * button: its spoken name, for a label of symbols such as "♠". With [merge]: the group's name.
+     */
     val alt: String? = null,
+    /** button: chosen, such as a held card or a picked seat; read as selected. */
+    val selected: Boolean = false,
+    /** button: can't be used right now; it keeps focus, does nothing, and is read as unavailable. */
+    val disabled: Boolean = false,
+    /** container: read as one item (named by [alt], if given), such as a seat's name, chips and cards. */
+    val merge: Boolean = false,
+    /**
+     * root: this view is a game, which keeps its animations when the system's Remove
+     * animations is on, as Android games do. Other views follow that setting.
+     */
+    val game: Boolean = false,
     /** text: a heading, which screen readers can jump between. */
     val heading: Boolean = false,
     /** text: read out by screen readers whenever it changes, such as a score or whose turn it is. */
@@ -196,6 +210,10 @@ class HexViewParser(body: String) {
                 "felt" -> p = p.copy(felt = true)
                 "heading" -> p = p.copy(heading = true)
                 "live" -> p = p.copy(live = true)
+                "selected" -> p = p.copy(selected = true)
+                "disabled" -> p = p.copy(disabled = true)
+                "merge" -> p = p.copy(merge = true)
+                "game" -> p = p.copy(game = true)
                 "alt" -> { p = p.copy(alt = toks.getOrNull(++k)) }
                 "crop" -> p = p.copy(scale = "crop")
                 "fit" -> p = p.copy(scale = "fit")
@@ -233,7 +251,7 @@ class HexViewParser(body: String) {
      * any) become [ViewProps]; everything else stays a positional arg.
      */
     private fun splitButtonTokens(toks: List<String>): Pair<List<String>, ViewProps> {
-        val flagMods = setOf("bold", "fill", "circle", "red", "back", "ellipse", "crop", "fit", "stretch", "heading", "live")
+        val flagMods = setOf("bold", "fill", "circle", "red", "back", "ellipse", "crop", "fit", "stretch", "heading", "live", "selected", "disabled")
         val valueMods = setOf("radius", "width", "height", "offsetx", "offsety",
             "size", "textsize", "color", "bg", "bgimage", "weight", "pad", "gap", "align", "gradient", "elevation", "elev", "alt")
         val modToks = ArrayList<String>()

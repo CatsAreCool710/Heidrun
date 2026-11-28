@@ -41,6 +41,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.minimumInteractiveComponentSize
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
@@ -62,9 +63,13 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
@@ -106,7 +111,8 @@ private const val BASELINE_W = 360f
 fun ScriptSurface(view: ScriptView, onAction: (actionId: String, args: List<String>) -> Unit, modifier: Modifier = Modifier) {
     BoxWithConstraints(modifier) {
         val scale = (maxWidth.value / BASELINE_W).coerceIn(0.85f, 1.8f)
-        CompositionLocalProvider(LocalUiScale provides scale) {
+        // A game keeps its animations with Remove animations on, as Android games do.
+        CompositionLocalProvider(LocalUiScale provides scale, LocalScriptGame provides view.props.game) {
             Render(view, onAction, Modifier.fillMaxWidth())
         }
     }
@@ -116,7 +122,14 @@ fun ScriptSurface(view: ScriptView, onAction: (actionId: String, args: List<Stri
 @Composable
 private fun Render(v: ScriptView, onAction: (String, List<String>) -> Unit, modifier: Modifier = Modifier) {
     val s = LocalUiScale.current
-    val m = modifier.applyProps(v.props, s)
+    // merge: the group reads as one item, named by its alt when it has one.
+    val groupName = v.props.alt
+    val merged = when {
+        !v.props.merge -> Modifier
+        groupName != null -> Modifier.clearAndSetSemantics { contentDescription = groupName }
+        else -> Modifier.semantics(mergeDescendants = true) {}
+    }
+    val m = modifier.applyProps(v.props, s).then(merged)
     when (v) {
         is ScriptView.Column -> Column(
             m, verticalArrangement = Arrangement.spacedBy((v.props.gapDp * s).dp),
@@ -149,8 +162,14 @@ private fun Render(v: ScriptView, onAction: (String, List<String>) -> Unit, modi
             val wantRxDp = ((v.props.sizeDp ?: 150) * s)
             val feltIdx = v.children.indexOfFirst { it.props.felt }
             Layout(
-                content = { v.children.forEach { Render(it, onAction) } },
-                modifier = m,
+                // Seats are placed round the table, so a screen reader would read them by where
+                // they land on screen; this keeps them in seat order.
+                content = {
+                    v.children.forEachIndexed { i, c ->
+                        Box(Modifier.semantics { traversalIndex = i.toFloat() }) { Render(c, onAction) }
+                    }
+                },
+                modifier = m.semantics { isTraversalGroup = true },
             ) { measurables, constraints ->
                 // Measure SEAT children at their natural size. Passing our own constraints down
                 // would let a fill/weight child stretch to the ring's width and swallow the
@@ -238,13 +257,20 @@ private fun Render(v: ScriptView, onAction: (String, List<String>) -> Unit, modi
 
         is ScriptView.Button -> {
             val bg = v.props.bg.toColor()
+            val act = { if (!v.props.disabled) onAction(v.actionId, v.args) }
+            val spokenAs = Modifier.semantics {
+                v.props.alt?.let { contentDescription = it }
+                if (v.props.selected) selected = true
+                if (v.props.disabled) disabled()
+            }.then(if (v.props.disabled) Modifier.alpha(0.5f) else Modifier)
             if (bg != null) {
                 val shape = RoundedCornerShape(((v.props.sizeDp ?: 12) * s).dp)
                 var bm = m
                 if (v.props.elevationDp > 0) bm = bm.shadow((v.props.elevationDp * s).dp, shape)
                 Box(
                     bm.minimumInteractiveComponentSize().focusHighlight(shape).clip(shape).background(bg)
-                        .clickable(role = Role.Button) { onAction(v.actionId, v.args) }
+                        .clickable(role = Role.Button) { act() }
+                        .then(spokenAs)
                         .padding(horizontal = (12 * s).dp, vertical = (6 * s).dp),
                     contentAlignment = Alignment.Center,
                 ) {
@@ -256,7 +282,8 @@ private fun Render(v: ScriptView, onAction: (String, List<String>) -> Unit, modi
                     )
                 }
             } else {
-                Button({ onAction(v.actionId, v.args) }, m.focusHighlight()) { Text(v.label) }
+                // Enabled even when disabled, so focus stays; the press does nothing.
+                Button(act, m.focusHighlight().then(spokenAs)) { Text(v.label) }
             }
         }
 
@@ -269,8 +296,9 @@ private fun Render(v: ScriptView, onAction: (String, List<String>) -> Unit, modi
             // slot reveals a new card (a fresh community/hole card)
             val showFace = !v.back && !blank && v.face.isNotEmpty()
             val slam = remember(v.face) { Animatable(if (showFace) 0f else 1f) }
+            val stillCards = com.boxlabs.hexdroid.ui.LocalReduceMotion.current && !LocalScriptGame.current
             LaunchedEffect(v.face) {
-                if (showFace) {
+                if (showFace && !stillCards) {
                     slam.snapTo(0f)
                     slam.animateTo(1f, spring(dampingRatio = 0.42f, stiffness = 430f))
                 } else {
@@ -482,3 +510,6 @@ private fun cardDescription(back: Boolean, blank: Boolean, face: String): String
     }
     return stringResource(R.string.card_of, rank, suit)
 }
+
+/** Whether the view on screen is a game, which keeps its animations; see ViewProps.game. */
+private val LocalScriptGame = androidx.compose.runtime.staticCompositionLocalOf { false }

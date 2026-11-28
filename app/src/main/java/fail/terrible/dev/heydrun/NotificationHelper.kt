@@ -53,36 +53,36 @@ class NotificationHelper(private val ctx: Context) {
         /** Set once the channels exist; they persist, so later calls can skip creating them. */
         @Volatile private var channelsReady = false
 
-        const val CH_CONNECTION      = "hexdroid_connection"
-        const val CH_HIGHLIGHT_SILENT = "hexdroid_highlight_silent"
+        const val CH_CONNECTION      = "heydrun_connection"
+        const val CH_HIGHLIGHT_SILENT = "heydrun_highlight_silent"
         // "_v2": the first channels with sounds named theirs by resource number, which moves
         // when a sound is added, and a channel's sound can't be changed once made.
-        const val CH_HIGHLIGHT_SOUND  = "hexdroid_highlight_sound_v2"
-        const val CH_PM  = "hexdroid_pm_v2"
+        const val CH_HIGHLIGHT_SOUND  = "heydrun_highlight_sound_v2"
+        const val CH_PM  = "heydrun_pm_v2"
         /** Highlight words, apart from mentions of your nick, with Heydrun's own sound. */
-        const val CH_HIGHLIGHT_WORD = "hexdroid_highlight_word_v1"
-        const val CH_DCC = "hexdroid_dcc"
-        const val CH_ERROR = "hexdroid_error"
-        const val CH_SCRIPT = "hexdroid_script"
+        const val CH_HIGHLIGHT_WORD = "heydrun_highlight_word_v1"
+        const val CH_DCC = "heydrun_dcc"
+        const val CH_ERROR = "heydrun_error"
+        const val CH_SCRIPT = "heydrun_script"
         /** Every message in a channel set to notify for all of them, apart from mentions. */
-        const val CH_CHANNEL_MESSAGES = "hexdroid_channel_messages"
+        const val CH_CHANNEL_MESSAGES = "heydrun_channel_messages"
 
         /** Per-network highlight channel ID. Each network gets its own channel so the user
          *  can set a distinct sound in Android system settings. Falls back to the global
          *  channel on API < 26 where channels don't exist. */
         fun networkHighlightChannelId(networkName: String, sound: Boolean): String {
             val safe = channelSafeName(networkName)
-            return if (sound) "hexdroid_net_${safe}_sound_v2" else "hexdroid_net_${safe}_silent"
+            return if (sound) "heydrun_net_${safe}_sound_v2" else "heydrun_net_${safe}_silent"
         }
         fun networkPmChannelId(networkName: String): String =
-            "hexdroid_net_${channelSafeName(networkName)}_pm_v2"
+            "heydrun_net_${channelSafeName(networkName)}_pm_v2"
         fun networkHighlightWordChannelId(networkName: String): String =
-            "hexdroid_net_${channelSafeName(networkName)}_word_v1"
+            "heydrun_net_${channelSafeName(networkName)}_word_v1"
 
         /** Channels with sounds from before "_v2", whose sound now points at the wrong file. */
         private fun isOldSoundChannel(id: String): Boolean =
-            id == "hexdroid_highlight_sound" || id == "hexdroid_pm" ||
-                (id.startsWith("hexdroid_net_") && (id.endsWith("_sound") || id.endsWith("_pm")))
+            id == "heydrun_highlight_sound" || id == "heydrun_pm" ||
+                (id.startsWith("heydrun_net_") && (id.endsWith("_sound") || id.endsWith("_pm")))
 
         /**
          * [networkName] reduced to channel-id characters. A name with non-ASCII characters also
@@ -217,7 +217,7 @@ class NotificationHelper(private val ctx: Context) {
         const val CONNECTION_QUIT_PI_REQUEST_CODE = 102
         const val CONNECTION_EXIT_PI_REQUEST_CODE = 103
 
-        private const val ALERT_GROUP = "hexdroid_alerts"
+        private const val ALERT_GROUP = "heydrun_alerts"
         @Volatile private var alertChannelsReady = false
 
         /** The alert last played at the accessibility volume, kept until the next. */
@@ -388,22 +388,22 @@ class NotificationHelper(private val ctx: Context) {
                 .setUsage(android.media.AudioAttributes.USAGE_NOTIFICATION)
                 .setContentType(android.media.AudioAttributes.CONTENT_TYPE_SONIFICATION).build())
             enableVibration(false)
-            group = "hexdroid_networks"
+            group = "heydrun_networks"
         }
         val sound = NotificationChannel(soundId, ctx.getString(R.string.notif_channel_net_highlight_sound, networkName), NotificationManager.IMPORTANCE_DEFAULT).apply {
-            group = "hexdroid_networks"
+            group = "heydrun_networks"
             setSound(rawSoundUri(R.raw.snd_mention), messageSoundAttributes())
         }
         val pm = NotificationChannel(pmId, ctx.getString(R.string.notif_channel_net_pm, networkName), NotificationManager.IMPORTANCE_DEFAULT).apply {
-            group = "hexdroid_networks"
+            group = "heydrun_networks"
             setSound(rawSoundUri(R.raw.snd_private), messageSoundAttributes())
         }
         val word = NotificationChannel(wordId, ctx.getString(R.string.notif_channel_net_highlight_word, networkName), NotificationManager.IMPORTANCE_DEFAULT).apply {
-            group = "hexdroid_networks"
+            group = "heydrun_networks"
             setSound(rawSoundUri(R.raw.snd_highlight), messageSoundAttributes())
         }
         runCatching {
-            nm.createNotificationChannelGroup(android.app.NotificationChannelGroup("hexdroid_networks", ctx.getString(R.string.notif_channel_group_networks)))
+            nm.createNotificationChannelGroup(android.app.NotificationChannelGroup("heydrun_networks", ctx.getString(R.string.notif_channel_group_networks)))
             nm.createNotificationChannel(silent)
             nm.createNotificationChannel(sound)
             nm.createNotificationChannel(pm)
@@ -1081,7 +1081,7 @@ class NotificationHelper(private val ctx: Context) {
         return runCatching {
             val intent = Intent(ctx, BubbleActivity::class.java).apply {
                 action = Intent.ACTION_VIEW
-                data = android.net.Uri.parse("hexdroid-bubble://" + android.net.Uri.encode(shortcutId))
+                data = android.net.Uri.parse("heydrun-bubble://" + android.net.Uri.encode(shortcutId))
                 putExtra(EXTRA_NETWORK_ID, networkId)
                 putExtra(EXTRA_BUFFER, buffer)
             }

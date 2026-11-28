@@ -609,19 +609,19 @@ fun ChatScreen(
     // selection, or on what's typed next when nothing is selected.
     val formatMenu: TextContextMenuBuilderScope.() -> Unit = {
         separator()
-        item(key = "hexdroid.format.bold", label = formatLabels[0]) {
+        item(key = "heydrun.format.bold", label = formatLabels[0]) {
             input = toggleFormat(input, '\u0002'); close()
         }
-        item(key = "hexdroid.format.italic", label = formatLabels[1]) {
+        item(key = "heydrun.format.italic", label = formatLabels[1]) {
             input = toggleFormat(input, '\u001D'); close()
         }
-        item(key = "hexdroid.format.underline", label = formatLabels[2]) {
+        item(key = "heydrun.format.underline", label = formatLabels[2]) {
             input = toggleFormat(input, '\u001F'); close()
         }
-        item(key = "hexdroid.format.colour", label = formatLabels[3]) {
+        item(key = "heydrun.format.colour", label = formatLabels[3]) {
             colourForSelection = input.selection; showColorPicker = true; close()
         }
-        item(key = "hexdroid.format.clear", label = formatLabels[4]) {
+        item(key = "heydrun.format.clear", label = formatLabels[4]) {
             input = clearFormat(input); close()
         }
     }

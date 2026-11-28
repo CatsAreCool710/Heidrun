@@ -129,7 +129,7 @@ internal val EMOJI_CATEGORIES: List<EmojiCategory> = listOf(
 
 /** Recently picked emoji, newest first, kept on this device only. */
 internal object EmojiRecents {
-    private const val PREFS = "hexdroid_emoji"
+    private const val PREFS = "heydrun_emoji"
     private const val KEY = "recent"
     private const val MAX = 32
     private const val SEP = "\u001f"

@@ -37,10 +37,10 @@ import android.security.keystore.KeyPermanentlyInvalidatedException
  */
 class SecretStore(private val ctx: Context) {
 
-    private val prefs = ctx.getSharedPreferences("hexdroid_secrets", Context.MODE_PRIVATE)
+    private val prefs = ctx.getSharedPreferences("heydrun_secrets", Context.MODE_PRIVATE)
     private val rng = SecureRandom()
 
-    private val keyAlias = "hexdroid_secrets_aesgcm_v1"
+    private val keyAlias = "heydrun_secrets_aesgcm_v1"
 
     private fun deleteKey() {
         runCatching {

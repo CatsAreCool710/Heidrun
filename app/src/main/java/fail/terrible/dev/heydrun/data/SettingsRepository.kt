@@ -20,7 +20,7 @@ import java.time.Instant
 
 
 
-private val Context.dataStore by preferencesDataStore(name = "hexdroid_prefs")
+private val Context.dataStore by preferencesDataStore(name = "heydrun_prefs")
 
 
 /**

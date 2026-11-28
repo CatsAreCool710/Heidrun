@@ -26,7 +26,7 @@ import android.content.Context
  */
 object NotifiedMessages {
 
-    private const val PREFS = "hexdroid_notified_messages"
+    private const val PREFS = "heydrun_notified_messages"
     private const val KEY_RECENT = "recent"
 
     /**

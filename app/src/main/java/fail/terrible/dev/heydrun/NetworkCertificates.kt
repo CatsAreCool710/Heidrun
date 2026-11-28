@@ -40,7 +40,7 @@ import javax.security.auth.x500.X500Principal
  * key never leaves the Keystore and isn't included in backups, so a reinstall makes a new one.
  */
 object NetworkCertificates {
-    private const val ALIAS_PREFIX = "hexdroid_netcert_"
+    private const val ALIAS_PREFIX = "heydrun_netcert_"
     private const val DAY_MS = 24L * 60 * 60 * 1000
 
     fun aliasFor(networkId: String): String = ALIAS_PREFIX + networkId

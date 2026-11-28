@@ -28,7 +28,7 @@ import org.unifiedpush.android.connector.UnifiedPush
  */
 object WebPushManager {
 
-    private const val PREFS = "hexdroid_webpush"
+    private const val PREFS = "heydrun_webpush"
     private const val KEY_ENDPOINT = "endpoint"
     private const val KEY_AUTH = "auth"
     private const val KEY_P256DH = "p256dh"

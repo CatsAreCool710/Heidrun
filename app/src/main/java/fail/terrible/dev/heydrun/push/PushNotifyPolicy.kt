@@ -33,7 +33,7 @@ import org.json.JSONObject
  */
 object PushNotifyPolicy {
 
-    private const val PREFS = "hexdroid_push_policy"
+    private const val PREFS = "heydrun_push_policy"
     private const val KEY_ENABLED = "notifications_enabled"
     private const val KEY_HIGHLIGHTS = "notify_highlights"
     private const val KEY_PMS = "notify_pms"

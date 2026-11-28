@@ -57,7 +57,7 @@ import javax.net.ssl.X509TrustManager
  * the server certificate's SHA-256 fingerprint is shown for comparison.
  */
 object DccTls {
-    private const val KEY_ALIAS = "hexdroid_dcc_tls"
+    private const val KEY_ALIAS = "heydrun_dcc_tls"
     private const val HANDSHAKE_TIMEOUT_MS = 20_000
     private const val DAY_MS = 24L * 60 * 60 * 1000
 

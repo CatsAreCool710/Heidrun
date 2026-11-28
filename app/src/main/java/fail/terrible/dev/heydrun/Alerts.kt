@@ -45,17 +45,17 @@ internal enum class AlertEvent(
     val category: String,
 ) {
     // Connecting and disconnecting already sound in the app, as the connection state changes.
-    CONNECTION_LOST(null, "hexdroid_alert_conn_lost", R.string.notif_channel_connection_lost, R.raw.snd_disconnected, NotificationCompat.CATEGORY_ERROR),
-    CONNECTION_BACK(null, "hexdroid_alert_conn_back", R.string.notif_channel_connection_back, R.raw.snd_connected, NotificationCompat.CATEGORY_STATUS),
-    LOGIN_FAILED(null, "hexdroid_alert_login_failed", R.string.notif_channel_login_failed, R.raw.snd_disconnected, NotificationCompat.CATEGORY_ERROR),
-    KICKED(AppSound.KICKED, "hexdroid_alert_kicked", R.string.notif_channel_kicked, R.raw.snd_kicked, NotificationCompat.CATEGORY_SOCIAL),
-    INVITED(AppSound.INVITE, "hexdroid_alert_invited", R.string.notif_channel_invites, R.raw.snd_invite, NotificationCompat.CATEGORY_SOCIAL),
-    NOTIFY_ONLINE(AppSound.NOTIFY_ONLINE, "hexdroid_alert_notify_online", R.string.notif_channel_notify_online, R.raw.snd_notify_online, NotificationCompat.CATEGORY_SOCIAL),
-    NOTIFY_OFFLINE(AppSound.NOTIFY_OFFLINE, "hexdroid_alert_notify_offline", R.string.notif_channel_notify_offline, R.raw.snd_notify_offline, NotificationCompat.CATEGORY_SOCIAL),
+    CONNECTION_LOST(null, "heydrun_alert_conn_lost", R.string.notif_channel_connection_lost, R.raw.snd_disconnected, NotificationCompat.CATEGORY_ERROR),
+    CONNECTION_BACK(null, "heydrun_alert_conn_back", R.string.notif_channel_connection_back, R.raw.snd_connected, NotificationCompat.CATEGORY_STATUS),
+    LOGIN_FAILED(null, "heydrun_alert_login_failed", R.string.notif_channel_login_failed, R.raw.snd_disconnected, NotificationCompat.CATEGORY_ERROR),
+    KICKED(AppSound.KICKED, "heydrun_alert_kicked", R.string.notif_channel_kicked, R.raw.snd_kicked, NotificationCompat.CATEGORY_SOCIAL),
+    INVITED(AppSound.INVITE, "heydrun_alert_invited", R.string.notif_channel_invites, R.raw.snd_invite, NotificationCompat.CATEGORY_SOCIAL),
+    NOTIFY_ONLINE(AppSound.NOTIFY_ONLINE, "heydrun_alert_notify_online", R.string.notif_channel_notify_online, R.raw.snd_notify_online, NotificationCompat.CATEGORY_SOCIAL),
+    NOTIFY_OFFLINE(AppSound.NOTIFY_OFFLINE, "heydrun_alert_notify_offline", R.string.notif_channel_notify_offline, R.raw.snd_notify_offline, NotificationCompat.CATEGORY_SOCIAL),
     // Someone reacting to your message, with its own sound.
-    REACTED(AppSound.REACTED, "hexdroid_alert_reactions", R.string.notif_channel_reactions, R.raw.snd_reacted, NotificationCompat.CATEGORY_SOCIAL),
+    REACTED(AppSound.REACTED, "heydrun_alert_reactions", R.string.notif_channel_reactions, R.raw.snd_reacted, NotificationCompat.CATEGORY_SOCIAL),
     // The Transfers screen shows a failure in the app; in the background it notifies.
-    TRANSFER_FAILED(null, "hexdroid_alert_transfer_failed", R.string.notif_channel_transfer_failed, R.raw.snd_disconnected, NotificationCompat.CATEGORY_ERROR),
+    TRANSFER_FAILED(null, "heydrun_alert_transfer_failed", R.string.notif_channel_transfer_failed, R.raw.snd_disconnected, NotificationCompat.CATEGORY_ERROR),
 }
 
 /**

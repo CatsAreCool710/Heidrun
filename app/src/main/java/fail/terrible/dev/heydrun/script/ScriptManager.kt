@@ -287,7 +287,7 @@ class ScriptManager(
     }
 
     companion object {
-        const val PREFS = "hexdroid_scripts"
+        const val PREFS = "heydrun_scripts"
         private const val KEY_DISABLED = "disabled"
         private const val KEY_SUPPRESSED = "suppressed_bundled"
         private const val KEY_EDITED = "user_edited_bundled"

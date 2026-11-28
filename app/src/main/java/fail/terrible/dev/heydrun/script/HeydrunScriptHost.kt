@@ -69,7 +69,7 @@ class HeydrunScriptHost(
 
     /** Blocking HTTP and uploads. Results are posted back to the main thread. */
     private val httpWorker = Executors.newFixedThreadPool(2) { r ->
-        Thread(r, "hexdroid-script-http").apply { isDaemon = true }
+        Thread(r, "heydrun-script-http").apply { isDaemon = true }
     }
 
     // ── IRC surface (delegated to the VM bridge) ────────────────────────────────
@@ -294,7 +294,7 @@ class HeydrunScriptHost(
             var conn: HttpURLConnection? = null
             var staged: java.io.File? = null
             try {
-                val boundary = "hexdroid" + java.util.UUID.randomUUID().toString().replace("-", "")
+                val boundary = "heydrun" + java.util.UUID.randomUUID().toString().replace("-", "")
 
                 // The request body is assembled on disk first so its exact length is known.
                 // Chunked encoding is what a streaming upload would need, and a server that

@@ -1866,7 +1866,7 @@ class IrcViewModel(
     /** When each buffer on a ZNC network last had a line, for playback. */
     internal val zncLastSeen by lazy { fail.terrible.dev.heydrun.data.ZncLastSeenStore(appContext, viewModelScope) }
     internal val ageEnabledPrefs by lazy {
-        appContext.getSharedPreferences("hexdroid_age_enabled", Context.MODE_PRIVATE)
+        appContext.getSharedPreferences("heydrun_age_enabled", Context.MODE_PRIVATE)
     }
     /** Everything the Encryption dialog needs to render the +AGE panel for a target. */
     data class AgeUiInfo(
@@ -1896,7 +1896,7 @@ class IrcViewModel(
         fail.terrible.dev.heydrun.script.ScriptManager(
             appContext,
             scriptEngine,
-            appContext.getSharedPreferences("hexdroid_scripts", Context.MODE_PRIVATE),
+            appContext.getSharedPreferences("heydrun_scripts", Context.MODE_PRIVATE),
         )
     }
 

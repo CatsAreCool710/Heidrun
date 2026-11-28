@@ -107,6 +107,17 @@ class BouncerExtrasTest {
     }
 
     @Test
+    fun sojuAdminCommandsAreAsSojusCodeTakesThem() {
+        assertEquals("user create -username \"bob\" -password \"pw\" -admin", sojuUserCreateCommand("bob", "pw", admin = true))
+        assertEquals("user update \"bob\" -enabled false", sojuUserEnableCommand("bob", false))
+        // soju's token: the first three bytes of SHA-1("bob"), 48181acd22b3edaebc8a447868a7df7ce629920a.
+        assertEquals("user delete \"bob\" 48181a", sojuUserDeleteCommand("bob"))
+        assertEquals("server notice \"down at 10\"", sojuServerNoticeCommand("down at 10"))
+        // The new user's password doesn't show where it's echoed.
+        assertEquals("user create -username \"bob\" -password •••••• -admin", maskBouncerSecrets("BouncerServ", sojuUserCreateCommand("bob", "p w", true)))
+    }
+
+    @Test
     fun zncPushUriAsksForNoMessage() {
         assertFalse("{message}" in zncPushUri("https://push.example/up", "k", "n"))
     }

@@ -1299,6 +1299,25 @@
     <string name="soju_filter_highlight">Een vermelding van jou</string>
     <string name="soju_filter_none">Niets</string>
     <string name="soju_chan_apply">Toepassen</string>
+    <string name="soju_admin">soju-server (beheerders)</string>
+    <string name="soju_admin_status">Serverstatus</string>
+    <string name="soju_admin_users">Gebruikers</string>
+    <string name="soju_admin_add">Gebruiker toevoegen…</string>
+    <string name="soju_admin_toggle">Gebruiker uit- of inschakelen…</string>
+    <string name="soju_admin_delete">Gebruiker verwijderen…</string>
+    <string name="soju_admin_notice">Bericht aan iedereen…</string>
+    <string name="soju_admin_username">Gebruikersnaam</string>
+    <string name="soju_admin_add_title">soju-gebruiker toevoegen</string>
+    <string name="soju_admin_add_confirm">Toevoegen</string>
+    <string name="soju_admin_make_admin">Beheerder maken</string>
+    <string name="soju_admin_toggle_title">soju-gebruiker uit- of inschakelen</string>
+    <string name="soju_admin_toggle_body">Een uitgeschakelde gebruiker kan niet inloggen en soju verbreekt zijn netwerken; instellingen en geschiedenis blijven.</string>
+    <string name="soju_admin_delete_title">soju-gebruiker verwijderen?</string>
+    <string name="soju_admin_delete_body">soju verwijdert de gebruiker met al zijn netwerken en de bewaarde geschiedenis, en dat kan niet ongedaan. Je eigen gebruiker verwijderen meldt je voorgoed af.</string>
+    <string name="soju_admin_notice_title">Bericht aan iedereen op soju</string>
+    <string name="soju_admin_notice_body">Wordt als bericht gestuurd naar elke app die nu met soju verbonden is.</string>
+    <string name="soju_admin_notice_field">Bericht</string>
+    <string name="soju_admin_notice_send">Versturen</string>
 
     <!-- Bouncer-aware password field hint -->
     <string name="network_server_password_bouncer_hint">Voor bouncers wordt SASL aanbevolen. Gebruik je in plaats daarvan dit PASS-veld, voer dan alleen het wachtwoord in; de bouncergebruikersnaam en het netwerk uit de velden hierboven worden automatisch ervoor gezet. De volledige <b>username/network:password</b> intypen werkt ook.</string>

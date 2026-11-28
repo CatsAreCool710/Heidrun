@@ -1299,6 +1299,25 @@
     <string name="soju_filter_highlight">Sizden bahsedilmesi</string>
     <string name="soju_filter_none">Hiçbir şey</string>
     <string name="soju_chan_apply">Uygula</string>
+    <string name="soju_admin">soju sunucusu (yöneticiler)</string>
+    <string name="soju_admin_status">Sunucu durumu</string>
+    <string name="soju_admin_users">Kullanıcılar</string>
+    <string name="soju_admin_add">Kullanıcı ekle…</string>
+    <string name="soju_admin_toggle">Kullanıcıyı kapat ya da aç…</string>
+    <string name="soju_admin_delete">Kullanıcıyı sil…</string>
+    <string name="soju_admin_notice">Herkese duyuru…</string>
+    <string name="soju_admin_username">Kullanıcı adı</string>
+    <string name="soju_admin_add_title">soju kullanıcısı ekle</string>
+    <string name="soju_admin_add_confirm">Ekle</string>
+    <string name="soju_admin_make_admin">Yönetici yap</string>
+    <string name="soju_admin_toggle_title">soju kullanıcısını kapat ya da aç</string>
+    <string name="soju_admin_toggle_body">Kapatılan kullanıcı giriş yapamaz ve soju ağlarını keser; ayarları ve geçmişi kalır.</string>
+    <string name="soju_admin_delete_title">soju kullanıcısı silinsin mi?</string>
+    <string name="soju_admin_delete_body">soju kullanıcıyı tüm ağları ve sakladığı geçmişle birlikte siler; geri alınamaz. Kendi kullanıcınızı silmek sizi soju\'dan kalıcı olarak çıkarır.</string>
+    <string name="soju_admin_notice_title">soju\'daki herkese duyuru</string>
+    <string name="soju_admin_notice_body">Şu an soju\'ya bağlı her uygulamaya duyuru olarak gönderilir.</string>
+    <string name="soju_admin_notice_field">Duyuru</string>
+    <string name="soju_admin_notice_send">Gönder</string>
 
     <!-- Bouncer-aware password field hint -->
     <string name="network_server_password_bouncer_hint">Bouncer\'lar için SASL önerilir. Bunun yerine bu PASS alanını kullanırsanız yalnızca şifreyi girin; yukarıdaki alanlardaki bouncer kullanıcı adı ve ağ otomatik olarak başa eklenir. Tam <b>username/network:password</b> yazmak da çalışır.</string>

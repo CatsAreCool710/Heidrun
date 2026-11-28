@@ -161,6 +161,7 @@ internal fun BouncerNetworksSection(
                             Text(stringResource(R.string.bouncer_networks_add))
                         }
                     }
+                    if (canManage) SojuAdminButton { cmds -> actions.serv(parent.id, cmds) }
                     if (anyToImport) {
                         OutlinedButton(
                             onClick = { actions.importAll(parent.id) },

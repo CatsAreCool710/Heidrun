@@ -1299,6 +1299,25 @@
     <string name="soju_filter_highlight">Ha megemlítenek</string>
     <string name="soju_filter_none">Semmi</string>
     <string name="soju_chan_apply">Alkalmaz</string>
+    <string name="soju_admin">soju-szerver (adminoknak)</string>
+    <string name="soju_admin_status">Szerver állapota</string>
+    <string name="soju_admin_users">Felhasználók</string>
+    <string name="soju_admin_add">Felhasználó hozzáadása…</string>
+    <string name="soju_admin_toggle">Felhasználó ki- vagy bekapcsolása…</string>
+    <string name="soju_admin_delete">Felhasználó törlése…</string>
+    <string name="soju_admin_notice">Értesítés mindenkinek…</string>
+    <string name="soju_admin_username">Felhasználónév</string>
+    <string name="soju_admin_add_title">soju-felhasználó hozzáadása</string>
+    <string name="soju_admin_add_confirm">Hozzáadás</string>
+    <string name="soju_admin_make_admin">Legyen admin</string>
+    <string name="soju_admin_toggle_title">soju-felhasználó ki- vagy bekapcsolása</string>
+    <string name="soju_admin_toggle_body">A kikapcsolt felhasználó nem tud belépni, a soju bontja a hálózatait; a beállításai és az előzményei megmaradnak.</string>
+    <string name="soju_admin_delete_title">Törlöd a soju-felhasználót?</string>
+    <string name="soju_admin_delete_body">A soju törli a felhasználót az összes hálózatával és a tárolt előzményekkel, és ez nem vonható vissza. A saját felhasználód törlése végleg kiléptet.</string>
+    <string name="soju_admin_notice_title">Értesítés mindenkinek a sojun</string>
+    <string name="soju_admin_notice_body">Értesítésként megy minden most a sojuhoz csatlakozó alkalmazásnak.</string>
+    <string name="soju_admin_notice_field">Értesítés</string>
+    <string name="soju_admin_notice_send">Küldés</string>
 
     <!-- Bouncer-aware password field hint -->
     <string name="network_server_password_bouncer_hint">Bouncerekhez SASL javasolt. Ha inkább a PASS mezőt használnád, csak add meg a jelszót; a fenti mezőkből származó bouncer felhasználónév és hálózat automatikusan előtag lesz. A teljes <b>felhasználónév/hálózat:jelszó</b> szintén működik.</string>

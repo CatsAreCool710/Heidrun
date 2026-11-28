@@ -1283,6 +1283,25 @@
     <string name="soju_filter_highlight">A mention of you</string>
     <string name="soju_filter_none">Nothing</string>
     <string name="soju_chan_apply">Apply</string>
+    <string name="soju_admin">soju server (admins)</string>
+    <string name="soju_admin_status">Server status</string>
+    <string name="soju_admin_users">Users</string>
+    <string name="soju_admin_add">Add a user…</string>
+    <string name="soju_admin_toggle">Turn a user off or on…</string>
+    <string name="soju_admin_delete">Delete a user…</string>
+    <string name="soju_admin_notice">Notice to everyone…</string>
+    <string name="soju_admin_username">User name</string>
+    <string name="soju_admin_add_title">Add a soju user</string>
+    <string name="soju_admin_add_confirm">Add</string>
+    <string name="soju_admin_make_admin">Make them an admin</string>
+    <string name="soju_admin_toggle_title">Turn a soju user off or on</string>
+    <string name="soju_admin_toggle_body">A user turned off can\'t log in, and soju disconnects their networks; their settings and history are kept.</string>
+    <string name="soju_admin_delete_title">Delete a soju user?</string>
+    <string name="soju_admin_delete_body">soju deletes the user with all their networks and the history it kept, and that can\'t be undone. Deleting your own user logs you out of soju for good.</string>
+    <string name="soju_admin_notice_title">Notice to everyone on soju</string>
+    <string name="soju_admin_notice_body">Sent as a notice to every app connected to soju now.</string>
+    <string name="soju_admin_notice_field">Notice</string>
+    <string name="soju_admin_notice_send">Send</string>
 
     <!-- Bouncer-aware password field hint -->
     <string name="network_server_password_bouncer_hint">For bouncers, SASL is recommended. If you do use this PASS field instead, just enter the password; the bouncer username and network from the fields above are prepended automatically. Typing the full <b>username/network:password</b> also works.</string>

@@ -1299,6 +1299,25 @@
     <string name="soju_filter_highlight">Einer Erwähnung</string>
     <string name="soju_filter_none">Nichts</string>
     <string name="soju_chan_apply">Anwenden</string>
+    <string name="soju_admin">soju-Server (Admins)</string>
+    <string name="soju_admin_status">Serverstatus</string>
+    <string name="soju_admin_users">Benutzer</string>
+    <string name="soju_admin_add">Benutzer hinzufügen…</string>
+    <string name="soju_admin_toggle">Benutzer aus- oder einschalten…</string>
+    <string name="soju_admin_delete">Benutzer löschen…</string>
+    <string name="soju_admin_notice">Hinweis an alle…</string>
+    <string name="soju_admin_username">Benutzername</string>
+    <string name="soju_admin_add_title">soju-Benutzer hinzufügen</string>
+    <string name="soju_admin_add_confirm">Hinzufügen</string>
+    <string name="soju_admin_make_admin">Zum Admin machen</string>
+    <string name="soju_admin_toggle_title">soju-Benutzer aus- oder einschalten</string>
+    <string name="soju_admin_toggle_body">Ein ausgeschalteter Benutzer kann sich nicht anmelden, und soju trennt seine Netzwerke; Einstellungen und Verlauf bleiben.</string>
+    <string name="soju_admin_delete_title">soju-Benutzer löschen?</string>
+    <string name="soju_admin_delete_body">soju löscht den Benutzer mit allen Netzwerken und dem gespeicherten Verlauf; das lässt sich nicht rückgängig machen. Löschst du deinen eigenen, bist du dauerhaft abgemeldet.</string>
+    <string name="soju_admin_notice_title">Hinweis an alle auf soju</string>
+    <string name="soju_admin_notice_body">Wird als Hinweis an jede gerade mit soju verbundene App gesendet.</string>
+    <string name="soju_admin_notice_field">Hinweis</string>
+    <string name="soju_admin_notice_send">Senden</string>
 
     <!-- Bouncer-aware password field hint -->
     <string name="network_server_password_bouncer_hint">Für Bouncer wird SASL empfohlen. Wenn du stattdessen dieses PASS-Feld nutzt, gib einfach das Passwort ein; der Bouncer-Benutzername und das Netzwerk aus den Feldern oben werden automatisch vorangestellt. Auch die Eingabe von <b>benutzername/netzwerk:passwort</b> funktioniert.</string>

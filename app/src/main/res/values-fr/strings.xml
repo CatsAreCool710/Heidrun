@@ -1299,6 +1299,25 @@
     <string name="soju_filter_highlight">Une mention de vous</string>
     <string name="soju_filter_none">Rien</string>
     <string name="soju_chan_apply">Appliquer</string>
+    <string name="soju_admin">Serveur soju (admins)</string>
+    <string name="soju_admin_status">État du serveur</string>
+    <string name="soju_admin_users">Utilisateurs</string>
+    <string name="soju_admin_add">Ajouter un utilisateur…</string>
+    <string name="soju_admin_toggle">Désactiver ou activer un utilisateur…</string>
+    <string name="soju_admin_delete">Supprimer un utilisateur…</string>
+    <string name="soju_admin_notice">Annonce à tous…</string>
+    <string name="soju_admin_username">Nom d\'utilisateur</string>
+    <string name="soju_admin_add_title">Ajouter un utilisateur soju</string>
+    <string name="soju_admin_add_confirm">Ajouter</string>
+    <string name="soju_admin_make_admin">En faire un admin</string>
+    <string name="soju_admin_toggle_title">Désactiver ou activer un utilisateur soju</string>
+    <string name="soju_admin_toggle_body">Un utilisateur désactivé ne peut pas se connecter et soju déconnecte ses réseaux ; ses réglages et son historique sont conservés.</string>
+    <string name="soju_admin_delete_title">Supprimer un utilisateur soju ?</string>
+    <string name="soju_admin_delete_body">soju supprime l\'utilisateur avec tous ses réseaux et l\'historique conservé, sans retour possible. Supprimer votre propre utilisateur vous déconnecte de soju pour de bon.</string>
+    <string name="soju_admin_notice_title">Annonce à tous sur soju</string>
+    <string name="soju_admin_notice_body">Envoyé en annonce à chaque app connectée à soju maintenant.</string>
+    <string name="soju_admin_notice_field">Annonce</string>
+    <string name="soju_admin_notice_send">Envoyer</string>
 
     <!-- Bouncer-aware password field hint -->
     <string name="network_server_password_bouncer_hint">Pour les bouncers, SASL est recommandé. Si vous utilisez plutôt ce champ PASS, entrez juste le mot de passe ; le nom d\'utilisateur du bouncer et le réseau des champs ci-dessus sont ajoutés devant automatiquement. Saisir le <b>username/network:password</b> complet fonctionne aussi.</string>

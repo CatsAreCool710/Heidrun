@@ -1299,6 +1299,25 @@
     <string name="soju_filter_highlight">Згадці про вас</string>
     <string name="soju_filter_none">Нічого</string>
     <string name="soju_chan_apply">Застосувати</string>
+    <string name="soju_admin">Сервер soju (адміни)</string>
+    <string name="soju_admin_status">Стан сервера</string>
+    <string name="soju_admin_users">Користувачі</string>
+    <string name="soju_admin_add">Додати користувача…</string>
+    <string name="soju_admin_toggle">Вимкнути чи ввімкнути користувача…</string>
+    <string name="soju_admin_delete">Видалити користувача…</string>
+    <string name="soju_admin_notice">Сповіщення для всіх…</string>
+    <string name="soju_admin_username">Ім\'я користувача</string>
+    <string name="soju_admin_add_title">Додати користувача soju</string>
+    <string name="soju_admin_add_confirm">Додати</string>
+    <string name="soju_admin_make_admin">Зробити адміном</string>
+    <string name="soju_admin_toggle_title">Вимкнути чи ввімкнути користувача soju</string>
+    <string name="soju_admin_toggle_body">Вимкнений користувач не може ввійти, і soju відключає його мережі; налаштування та історія зберігаються.</string>
+    <string name="soju_admin_delete_title">Видалити користувача soju?</string>
+    <string name="soju_admin_delete_body">soju видаляє користувача з усіма його мережами та збереженою історією, скасувати не можна. Видалення свого користувача назавжди виводить вас із soju.</string>
+    <string name="soju_admin_notice_title">Сповіщення для всіх у soju</string>
+    <string name="soju_admin_notice_body">Надсилається сповіщенням кожному застосунку, підключеному до soju зараз.</string>
+    <string name="soju_admin_notice_field">Сповіщення</string>
+    <string name="soju_admin_notice_send">Надіслати</string>
 
     <!-- Bouncer-aware password field hint -->
     <string name="network_server_password_bouncer_hint">Для bouncer\'ів рекомендовано SASL. Якщо ви все ж використовуєте це поле PASS, просто введіть пароль; ім\'я користувача bouncer\'а та мережу з полів вище буде додано автоматично. Введення повного <b>username/network:password</b> також працює.</string>

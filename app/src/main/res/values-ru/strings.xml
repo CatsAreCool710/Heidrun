@@ -1299,6 +1299,25 @@
     <string name="soju_filter_highlight">Упоминании вас</string>
     <string name="soju_filter_none">Ничего</string>
     <string name="soju_chan_apply">Применить</string>
+    <string name="soju_admin">Сервер soju (админы)</string>
+    <string name="soju_admin_status">Состояние сервера</string>
+    <string name="soju_admin_users">Пользователи</string>
+    <string name="soju_admin_add">Добавить пользователя…</string>
+    <string name="soju_admin_toggle">Выключить или включить пользователя…</string>
+    <string name="soju_admin_delete">Удалить пользователя…</string>
+    <string name="soju_admin_notice">Уведомление для всех…</string>
+    <string name="soju_admin_username">Имя пользователя</string>
+    <string name="soju_admin_add_title">Добавить пользователя soju</string>
+    <string name="soju_admin_add_confirm">Добавить</string>
+    <string name="soju_admin_make_admin">Сделать админом</string>
+    <string name="soju_admin_toggle_title">Выключить или включить пользователя soju</string>
+    <string name="soju_admin_toggle_body">Выключенный пользователь не может войти, и soju отключает его сети; настройки и история сохраняются.</string>
+    <string name="soju_admin_delete_title">Удалить пользователя soju?</string>
+    <string name="soju_admin_delete_body">soju удаляет пользователя со всеми его сетями и сохранённой историей, отменить нельзя. Удаление своего пользователя навсегда выводит вас из soju.</string>
+    <string name="soju_admin_notice_title">Уведомление для всех в soju</string>
+    <string name="soju_admin_notice_body">Отправляется уведомлением каждому приложению, подключённому к soju сейчас.</string>
+    <string name="soju_admin_notice_field">Уведомление</string>
+    <string name="soju_admin_notice_send">Отправить</string>
 
     <!-- Bouncer-aware password field hint -->
     <string name="network_server_password_bouncer_hint">Для bouncer\'ов рекомендуется SASL. Если вы всё же используете это поле PASS, введите только пароль; имя пользователя bouncer\'а и сеть из полей выше подставляются в начало автоматически. Ввод полного <b>username/network:password</b> тоже работает.</string>

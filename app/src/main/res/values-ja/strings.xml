@@ -1299,6 +1299,25 @@
     <string name="soju_filter_highlight">自分へのメンション</string>
     <string name="soju_filter_none">なし</string>
     <string name="soju_chan_apply">適用</string>
+    <string name="soju_admin">soju サーバー (管理者)</string>
+    <string name="soju_admin_status">サーバーの状態</string>
+    <string name="soju_admin_users">ユーザー</string>
+    <string name="soju_admin_add">ユーザーを追加…</string>
+    <string name="soju_admin_toggle">ユーザーをオフ／オンにする…</string>
+    <string name="soju_admin_delete">ユーザーを削除…</string>
+    <string name="soju_admin_notice">全員に通知…</string>
+    <string name="soju_admin_username">ユーザー名</string>
+    <string name="soju_admin_add_title">soju ユーザーを追加</string>
+    <string name="soju_admin_add_confirm">追加</string>
+    <string name="soju_admin_make_admin">管理者にする</string>
+    <string name="soju_admin_toggle_title">soju ユーザーをオフ／オンにする</string>
+    <string name="soju_admin_toggle_body">オフにしたユーザーはログインできず、soju はそのネットワークを切断します。設定と履歴は残ります。</string>
+    <string name="soju_admin_delete_title">soju ユーザーを削除しますか?</string>
+    <string name="soju_admin_delete_body">soju はそのユーザーをすべてのネットワークと保存した履歴ごと削除し、元に戻せません。自分のユーザーを削除すると soju から完全に退出します。</string>
+    <string name="soju_admin_notice_title">soju の全員に通知</string>
+    <string name="soju_admin_notice_body">今 soju に接続しているすべてのアプリに通知として送ります。</string>
+    <string name="soju_admin_notice_field">通知</string>
+    <string name="soju_admin_notice_send">送信</string>
 
     <!-- Bouncer-aware password field hint -->
     <string name="network_server_password_bouncer_hint">バウンサーでは SASL を推奨します。代わりにこの PASS フィールドを使う場合は、パスワードだけを入力してください。上のフィールドのバウンサーユーザー名とネットワークが自動的に先頭に追加されます。<b>username/network:password</b> をすべて入力しても動作します。</string>

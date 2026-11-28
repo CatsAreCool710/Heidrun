@@ -856,6 +856,30 @@ fun IrcViewModel.sendSojuChannelUpdate(bufferKey: String, command: String) {
     toastText(appContext.getString(R.string.bouncer_serv_sent))
 }
 
+/**
+ * BouncerServ, for soju's admins: add a user. -admin takes no value here, as in soju's code,
+ * where its manual's "-admin true" is refused.
+ */
+internal fun sojuUserCreateCommand(username: String, password: String, admin: Boolean): String =
+    "user create -username ${bouncerServQuote(username)} -password ${bouncerServQuote(password)}" + if (admin) " -admin" else ""
+
+/** BouncerServ, for soju's admins: let [username] log in, or not. */
+internal fun sojuUserEnableCommand(username: String, on: Boolean): String =
+    "user update ${bouncerServQuote(username)} -enabled $on"
+
+/**
+ * BouncerServ, for soju's admins: delete [username], with the confirmation soju asks for, the
+ * first three bytes of the name's SHA-1 in hex, so it goes in one step once confirmed here.
+ */
+internal fun sojuUserDeleteCommand(username: String): String {
+    val sha = java.security.MessageDigest.getInstance("SHA-1").digest(username.toByteArray(Charsets.UTF_8))
+    val token = sha.take(3).joinToString("") { "%02x".format(it) }
+    return "user delete ${bouncerServQuote(username)} $token"
+}
+
+/** BouncerServ, for soju's admins: a notice to every connected client, in one argument. */
+internal fun sojuServerNoticeCommand(text: String): String = "server notice ${bouncerServQuote(text)}"
+
 /** BouncerServ: soju logs in to network [name] with SASL PLAIN as [user]. */
 internal fun sojuSaslCommand(name: String, user: String, password: String): String =
     "sasl set-plain -network ${bouncerServQuote(name)} ${bouncerServQuote(user)} ${bouncerServQuote(password)}"

@@ -1299,6 +1299,25 @@
     <string name="soju_filter_highlight">ذكرك</string>
     <string name="soju_filter_none">لا شيء</string>
     <string name="soju_chan_apply">تطبيق</string>
+    <string name="soju_admin">خادم soju (للمشرفين)</string>
+    <string name="soju_admin_status">حالة الخادم</string>
+    <string name="soju_admin_users">المستخدمون</string>
+    <string name="soju_admin_add">إضافة مستخدم…</string>
+    <string name="soju_admin_toggle">إيقاف مستخدم أو تشغيله…</string>
+    <string name="soju_admin_delete">حذف مستخدم…</string>
+    <string name="soju_admin_notice">إشعار للجميع…</string>
+    <string name="soju_admin_username">اسم المستخدم</string>
+    <string name="soju_admin_add_title">إضافة مستخدم soju</string>
+    <string name="soju_admin_add_confirm">إضافة</string>
+    <string name="soju_admin_make_admin">اجعله مشرفًا</string>
+    <string name="soju_admin_toggle_title">إيقاف مستخدم soju أو تشغيله</string>
+    <string name="soju_admin_toggle_body">لا يستطيع المستخدم المتوقف تسجيل الدخول، ويقطع soju شبكاته؛ وتبقى إعداداته وسجله.</string>
+    <string name="soju_admin_delete_title">حذف مستخدم soju؟</string>
+    <string name="soju_admin_delete_body">يحذف soju المستخدم مع كل شبكاته والسجل المحفوظ، ولا يمكن التراجع. حذف مستخدمك يخرجك من soju نهائيًا.</string>
+    <string name="soju_admin_notice_title">إشعار لكل من على soju</string>
+    <string name="soju_admin_notice_body">يُرسل إشعارًا إلى كل تطبيق متصل بـ soju الآن.</string>
+    <string name="soju_admin_notice_field">الإشعار</string>
+    <string name="soju_admin_notice_send">إرسال</string>
 
     <!-- Bouncer-aware password field hint -->
     <string name="network_server_password_bouncer_hint">للـ bouncer يُنصح باستخدام SASL. إذا استخدمت حقل PASS هذا بدلاً من ذلك، فأدخل كلمة المرور فقط؛ يُضاف اسم مستخدم الـ bouncer والشبكة من الحقول أعلاه في البداية تلقائيًا. كتابة <b>username/network:password</b> كاملة تعمل أيضًا.</string>

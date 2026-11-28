@@ -1299,6 +1299,25 @@
     <string name="soju_filter_highlight">Una mención tuya</string>
     <string name="soju_filter_none">Nada</string>
     <string name="soju_chan_apply">Aplicar</string>
+    <string name="soju_admin">Servidor soju (administradores)</string>
+    <string name="soju_admin_status">Estado del servidor</string>
+    <string name="soju_admin_users">Usuarios</string>
+    <string name="soju_admin_add">Añadir un usuario…</string>
+    <string name="soju_admin_toggle">Desactivar o activar un usuario…</string>
+    <string name="soju_admin_delete">Eliminar un usuario…</string>
+    <string name="soju_admin_notice">Aviso para todos…</string>
+    <string name="soju_admin_username">Nombre de usuario</string>
+    <string name="soju_admin_add_title">Añadir un usuario de soju</string>
+    <string name="soju_admin_add_confirm">Añadir</string>
+    <string name="soju_admin_make_admin">Hacerlo administrador</string>
+    <string name="soju_admin_toggle_title">Desactivar o activar un usuario de soju</string>
+    <string name="soju_admin_toggle_body">Un usuario desactivado no puede iniciar sesión y soju desconecta sus redes; se conservan sus ajustes e historial.</string>
+    <string name="soju_admin_delete_title">¿Eliminar un usuario de soju?</string>
+    <string name="soju_admin_delete_body">soju elimina al usuario con todas sus redes y el historial guardado, y no se puede deshacer. Eliminar tu propio usuario te saca de soju para siempre.</string>
+    <string name="soju_admin_notice_title">Aviso para todos en soju</string>
+    <string name="soju_admin_notice_body">Se envía como aviso a cada app conectada a soju ahora.</string>
+    <string name="soju_admin_notice_field">Aviso</string>
+    <string name="soju_admin_notice_send">Enviar</string>
 
     <!-- Bouncer-aware password field hint -->
     <string name="network_server_password_bouncer_hint">Para bouncers se recomienda SASL. Si usas este campo PASS en su lugar, introduce solo la contraseña; el nombre de usuario del bouncer y la red de los campos de arriba se anteponen automáticamente. También funciona escribir el <b>username/network:password</b> completo.</string>

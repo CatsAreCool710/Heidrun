@@ -1299,6 +1299,25 @@
     <string name="soju_filter_highlight">Una tua menzione</string>
     <string name="soju_filter_none">Niente</string>
     <string name="soju_chan_apply">Applica</string>
+    <string name="soju_admin">Server soju (amministratori)</string>
+    <string name="soju_admin_status">Stato del server</string>
+    <string name="soju_admin_users">Utenti</string>
+    <string name="soju_admin_add">Aggiungi un utente…</string>
+    <string name="soju_admin_toggle">Disattiva o attiva un utente…</string>
+    <string name="soju_admin_delete">Elimina un utente…</string>
+    <string name="soju_admin_notice">Avviso a tutti…</string>
+    <string name="soju_admin_username">Nome utente</string>
+    <string name="soju_admin_add_title">Aggiungi un utente soju</string>
+    <string name="soju_admin_add_confirm">Aggiungi</string>
+    <string name="soju_admin_make_admin">Rendilo amministratore</string>
+    <string name="soju_admin_toggle_title">Disattiva o attiva un utente soju</string>
+    <string name="soju_admin_toggle_body">Un utente disattivato non può accedere e soju disconnette le sue reti; impostazioni e cronologia restano.</string>
+    <string name="soju_admin_delete_title">Eliminare un utente soju?</string>
+    <string name="soju_admin_delete_body">soju elimina l\'utente con tutte le sue reti e la cronologia conservata, e non si può annullare. Eliminare il tuo utente ti esclude da soju per sempre.</string>
+    <string name="soju_admin_notice_title">Avviso a tutti su soju</string>
+    <string name="soju_admin_notice_body">Inviato come avviso a ogni app connessa ora a soju.</string>
+    <string name="soju_admin_notice_field">Avviso</string>
+    <string name="soju_admin_notice_send">Invia</string>
 
     <!-- Bouncer-aware password field hint -->
     <string name="network_server_password_bouncer_hint">Per i bouncer è consigliato SASL. Se usi invece questo campo PASS, inserisci solo la password; il nome utente del bouncer e la rete dai campi sopra vengono anteposti automaticamente. Funziona anche digitare l\'intero <b>username/network:password</b>.</string>

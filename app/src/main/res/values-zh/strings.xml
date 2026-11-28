@@ -1299,6 +1299,25 @@
     <string name="soju_filter_highlight">提到你时</string>
     <string name="soju_filter_none">无</string>
     <string name="soju_chan_apply">应用</string>
+    <string name="soju_admin">soju 服务器（管理员）</string>
+    <string name="soju_admin_status">服务器状态</string>
+    <string name="soju_admin_users">用户</string>
+    <string name="soju_admin_add">添加用户…</string>
+    <string name="soju_admin_toggle">停用或启用用户…</string>
+    <string name="soju_admin_delete">删除用户…</string>
+    <string name="soju_admin_notice">向所有人发通知…</string>
+    <string name="soju_admin_username">用户名</string>
+    <string name="soju_admin_add_title">添加 soju 用户</string>
+    <string name="soju_admin_add_confirm">添加</string>
+    <string name="soju_admin_make_admin">设为管理员</string>
+    <string name="soju_admin_toggle_title">停用或启用 soju 用户</string>
+    <string name="soju_admin_toggle_body">停用的用户无法登录，soju 会断开其网络；其设置和历史会保留。</string>
+    <string name="soju_admin_delete_title">删除 soju 用户？</string>
+    <string name="soju_admin_delete_body">soju 会删除该用户及其所有网络和保存的历史，且无法撤销。删除自己的用户会让你永久退出 soju。</string>
+    <string name="soju_admin_notice_title">向 soju 上的所有人发通知</string>
+    <string name="soju_admin_notice_body">以通知发送给当前连接到 soju 的每个应用。</string>
+    <string name="soju_admin_notice_field">通知</string>
+    <string name="soju_admin_notice_send">发送</string>
 
     <!-- Bouncer-aware password field hint -->
     <string name="network_server_password_bouncer_hint">对于 bouncer，建议使用 SASL。如果改用此 PASS 字段，只需输入密码；上方字段中的 bouncer 用户名和网络会自动加在前面。直接输入完整的 <b>username/network:password</b> 也可以。</string>

@@ -1299,6 +1299,25 @@
     <string name="soju_filter_highlight">Wzmianka o tobie</string>
     <string name="soju_filter_none">Nic</string>
     <string name="soju_chan_apply">Zastosuj</string>
+    <string name="soju_admin">Serwer soju (administratorzy)</string>
+    <string name="soju_admin_status">Stan serwera</string>
+    <string name="soju_admin_users">Użytkownicy</string>
+    <string name="soju_admin_add">Dodaj użytkownika…</string>
+    <string name="soju_admin_toggle">Wyłącz lub włącz użytkownika…</string>
+    <string name="soju_admin_delete">Usuń użytkownika…</string>
+    <string name="soju_admin_notice">Komunikat do wszystkich…</string>
+    <string name="soju_admin_username">Nazwa użytkownika</string>
+    <string name="soju_admin_add_title">Dodaj użytkownika soju</string>
+    <string name="soju_admin_add_confirm">Dodaj</string>
+    <string name="soju_admin_make_admin">Nadaj uprawnienia administratora</string>
+    <string name="soju_admin_toggle_title">Wyłącz lub włącz użytkownika soju</string>
+    <string name="soju_admin_toggle_body">Wyłączony użytkownik nie może się zalogować, a soju rozłącza jego sieci; ustawienia i historia zostają.</string>
+    <string name="soju_admin_delete_title">Usunąć użytkownika soju?</string>
+    <string name="soju_admin_delete_body">soju usuwa użytkownika ze wszystkimi sieciami i zapisaną historią, bez możliwości cofnięcia. Usunięcie własnego konta wylogowuje cię z soju na dobre.</string>
+    <string name="soju_admin_notice_title">Komunikat do wszystkich w soju</string>
+    <string name="soju_admin_notice_body">Wysyłany jako komunikat do każdej aplikacji połączonej teraz z soju.</string>
+    <string name="soju_admin_notice_field">Komunikat</string>
+    <string name="soju_admin_notice_send">Wyślij</string>
 
     <!-- Bouncer-aware password field hint -->
     <string name="network_server_password_bouncer_hint">Dla bouncerów zalecany jest SASL. Jeśli zamiast tego używasz tego pola PASS, wpisz tylko hasło; nazwa użytkownika bouncera i sieć z pól powyżej są automatycznie dodawane na początku. Wpisanie pełnego <b>username/network:password</b> również działa.</string>

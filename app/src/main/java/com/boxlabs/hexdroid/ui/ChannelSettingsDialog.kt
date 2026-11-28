@@ -225,7 +225,7 @@ private fun ChoiceRow(label: String, selected: Boolean, onSelect: () -> Unit) {
             .padding(vertical = 2.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        RadioButton(selected = selected, onClick = null)
+        RadioButton(selected = selected, onClick = null, modifier = Modifier.minimumInteractiveComponentSize())
         Text(label, modifier = Modifier.padding(start = 8.dp))
     }
 }

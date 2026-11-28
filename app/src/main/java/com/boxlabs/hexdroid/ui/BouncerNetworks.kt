@@ -53,6 +53,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -438,7 +439,7 @@ private fun BouncerNetworkDialog(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(stringResource(R.string.network_use_tls_label), modifier = Modifier.weight(1f))
-                    Switch(checked = tls, onCheckedChange = null)
+                    Switch(checked = tls, onCheckedChange = null, modifier = Modifier.minimumInteractiveComponentSize())
                 }
                 OutlinedTextField(
                     value = name,
@@ -492,7 +493,7 @@ private fun BouncerNetworkDialog(
                             .padding(vertical = 4.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Checkbox(checked = importAfter, onCheckedChange = null)
+                        Checkbox(checked = importAfter, onCheckedChange = null, modifier = Modifier.minimumInteractiveComponentSize())
                         Text(stringResource(R.string.bouncer_net_import_after), modifier = Modifier.padding(start = 8.dp))
                     }
                 }
@@ -547,7 +548,7 @@ private fun DeleteBouncerNetworkDialog(
                             .padding(vertical = 4.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Checkbox(checked = alsoProfile, onCheckedChange = null)
+                        Checkbox(checked = alsoProfile, onCheckedChange = null, modifier = Modifier.minimumInteractiveComponentSize())
                         Text(stringResource(R.string.bouncer_net_delete_profile), modifier = Modifier.padding(start = 8.dp))
                     }
                 }

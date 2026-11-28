@@ -1285,6 +1285,13 @@
     <string name="bouncer_net_auto_away_title">연결된 앱이 없으면 %1$s에서 자리 비움</string>
     <string name="bouncer_net_auto_away_body">앱이 하나도 연결되지 않은 동안 soju가 %1$s에서 자리 비움으로 표시하고, 연결되면 돌아옴으로 표시합니다. 끄지 않으면 켜져 있으며, soju는 현재 상태를 알려 주지 않습니다.</string>
     <string name="bouncer_serv_sent">soju에 보냈습니다. 응답은 서버 버퍼에 있습니다.</string>
+    <string name="bouncer_serv_sent_znc">ZNC에 보냈습니다. 응답은 서버 버퍼에 있습니다.</string>
+    <string name="znc_net_dialog_body">Heydrun이 ZNC의 *status에 네트워크 추가를 요청하고, controlpanel 모듈로 서버와 닉네임을 설정합니다. controlpanel이 없으면 ZNC 사용자에게 로드합니다. ZNC의 응답은 서버 버퍼에 표시됩니다.</string>
+    <string name="znc_net_name_rule">문자, 숫자, -, _만 가능합니다.</string>
+    <string name="znc_add_server">서버 추가…</string>
+    <string name="znc_add_server_title">%1$s에 서버 추가</string>
+    <string name="znc_net_delete_body">ZNC가 이 네트워크와 연결을 끊고 채널과 저장한 버퍼와 함께 지웁니다.</string>
+    <string name="znc_controlpanel_failed">ZNC가 controlpanel을 로드하지 못해 서버와 닉네임을 설정하지 못했습니다. ZNC 응답: %1$s</string>
     <string name="soju_chan_title">%1$s soju 옵션</string>
     <string name="soju_chan_body">분리된 동안에도 soju가 이 채널에 머물러 줍니다. 여기서 그때의 동작을 바꿉니다. soju가 현재 설정을 알려 주지 않으므로 고르지 않은 항목은 그대로 둡니다.</string>
     <string name="soju_chan_relay">분리된 동안 표시</string>

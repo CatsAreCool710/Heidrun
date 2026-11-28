@@ -118,6 +118,17 @@ class BouncerExtrasTest {
     }
 
     @Test
+    fun zncNetworksAreAddedAsZncTakesThem() {
+        assertEquals("AddServer \$me libera irc.libera.chat +6697", zncAddServerCommand("libera", "irc.libera.chat", null, tls = true, password = null))
+        assertEquals("AddServer \$me oftc irc.oftc.net 6667 pw", zncAddServerCommand("oftc", "irc.oftc.net", 6667, tls = false, password = "pw"))
+        assertTrue(isZncNetworkName("libera_2") && !isZncNetworkName("my net") && !isZncNetworkName(""))
+        // The server password doesn't show where the command is echoed.
+        assertEquals("AddServer \$me oftc irc.oftc.net 6667 ••••••", maskBouncerSecrets("*controlpanel", "AddServer \$me oftc irc.oftc.net 6667 pw"))
+        assertEquals("AddServer irc.oftc.net +6697 ••••••", maskBouncerSecrets("*status", "AddServer irc.oftc.net +6697 pw"))
+        assertEquals("AddServer irc.oftc.net +6697", maskBouncerSecrets("*status", "AddServer irc.oftc.net +6697"))
+    }
+
+    @Test
     fun zncPushUriAsksForNoMessage() {
         assertFalse("{message}" in zncPushUri("https://push.example/up", "k", "n"))
     }

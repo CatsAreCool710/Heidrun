@@ -1285,6 +1285,13 @@
     <string name="bouncer_net_auto_away_title">Afwezig op %1$s als er geen app verbonden is</string>
     <string name="bouncer_net_auto_away_body">soju markeert je op %1$s als afwezig zolang er geen app verbonden is, en terug zodra er een verbindt. Het staat aan tenzij het uitgezet is, en soju zegt niet hoe het nu staat.</string>
     <string name="bouncer_serv_sent">Naar soju gestuurd. Het antwoord staat in de serverbuffer.</string>
+    <string name="bouncer_serv_sent_znc">Naar ZNC gestuurd. De antwoorden staan in de serverbuffer.</string>
+    <string name="znc_net_dialog_body">Heydrun vraagt *status van ZNC het netwerk toe te voegen en daarna de controlpanel-module de server en nick in te stellen, en laadt controlpanel voor je ZNC-gebruiker als dat nodig is. De antwoorden staan in de serverbuffer.</string>
+    <string name="znc_net_name_rule">Alleen letters, cijfers, - en _.</string>
+    <string name="znc_add_server">Server toevoegen…</string>
+    <string name="znc_add_server_title">Server toevoegen aan %1$s</string>
+    <string name="znc_net_delete_body">ZNC verbreekt de verbinding met dit netwerk en vergeet het, met de kanalen en bewaarde buffers.</string>
+    <string name="znc_controlpanel_failed">ZNC kon controlpanel niet laden, dus server en nick zijn niet ingesteld. ZNC zei: %1$s</string>
     <string name="soju_chan_title">soju-opties voor %1$s</string>
     <string name="soju_chan_body">soju houdt je in dit kanaal terwijl het losgekoppeld is. Hiermee verander je wat het dan doet. Elke optie blijft zoals ze is tenzij je iets kiest, want soju zegt niet wat er nu is ingesteld.</string>
     <string name="soju_chan_relay">Tijdens losgekoppeld tonen</string>

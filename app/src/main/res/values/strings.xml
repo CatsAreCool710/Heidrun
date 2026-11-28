@@ -1269,6 +1269,13 @@
     <string name="bouncer_net_auto_away_title">Away on %1$s when no app is connected</string>
     <string name="bouncer_net_auto_away_body">soju marks you away on %1$s while no app is connected to it, and back when one connects. It\'s on unless turned off, and soju doesn\'t say which it is now.</string>
     <string name="bouncer_serv_sent">Sent to soju. Its answer is in the server buffer.</string>
+    <string name="bouncer_serv_sent_znc">Sent to ZNC. Its answers are in the server buffer.</string>
+    <string name="znc_net_dialog_body">Heydrun asks ZNC\'s *status to add the network, then ZNC\'s controlpanel module to add its server and nick, loading controlpanel for your ZNC user if it isn\'t already. ZNC\'s answers appear in the server buffer.</string>
+    <string name="znc_net_name_rule">Letters, digits, - and _ only.</string>
+    <string name="znc_add_server">Add a server…</string>
+    <string name="znc_add_server_title">Add a server to %1$s</string>
+    <string name="znc_net_delete_body">ZNC disconnects from this network and forgets it, with its channels and the buffers it kept.</string>
+    <string name="znc_controlpanel_failed">ZNC couldn\'t load its controlpanel module, so the server and nick weren\'t set. ZNC said: %1$s</string>
     <string name="soju_chan_title">soju options for %1$s</string>
     <string name="soju_chan_body">soju keeps you in this channel while it\'s detached. These change what it does then. Each is left as it is unless you pick something, as soju doesn\'t say what\'s set now.</string>
     <string name="soju_chan_relay">While detached, show</string>

@@ -1285,6 +1285,13 @@
     <string name="bouncer_net_auto_away_title">غائب على %1$s حين لا يتصل أي تطبيق</string>
     <string name="bouncer_net_auto_away_body">يضعك soju في حالة غياب على %1$s ما دام لا يتصل به أي تطبيق، ويعيدك حين يتصل أحدها. يكون مفعّلًا ما لم يُوقف، ولا يذكر soju حالته الآن.</string>
     <string name="bouncer_serv_sent">أُرسل إلى soju. ردّه في مخزن الخادم.</string>
+    <string name="bouncer_serv_sent_znc">أُرسل إلى ZNC. ردوده في مخزن الخادم.</string>
+    <string name="znc_net_dialog_body">يطلب Heydrun من ‎*status في ZNC إضافة الشبكة، ثم من وحدة controlpanel إضافة خادمها والاسم المستعار، ويحمّل controlpanel لمستخدمك إن لم تكن محمّلة. تظهر ردود ZNC في مخزن الخادم.</string>
+    <string name="znc_net_name_rule">حروف وأرقام و- و_ فقط.</string>
+    <string name="znc_add_server">إضافة خادم…</string>
+    <string name="znc_add_server_title">إضافة خادم إلى %1$s</string>
+    <string name="znc_net_delete_body">يقطع ZNC الاتصال بهذه الشبكة وينساها مع قنواتها والمخازن التي احتفظ بها.</string>
+    <string name="znc_controlpanel_failed">تعذّر على ZNC تحميل وحدة controlpanel، فلم يُضبط الخادم والاسم المستعار. قال ZNC: %1$s</string>
     <string name="soju_chan_title">خيارات soju لـ %1$s</string>
     <string name="soju_chan_body">يبقيك soju في هذه القناة وهي مفصولة. هذه تغيّر ما يفعله حينها. يبقى كل منها كما هو ما لم تختر شيئًا، لأن soju لا يذكر الإعداد الحالي.</string>
     <string name="soju_chan_relay">أثناء الفصل، اعرض</string>

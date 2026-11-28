@@ -85,6 +85,10 @@ class BouncerNetworkActions(
     val add: (parentNetId: String, draft: BouncerNetworkDraft, importAfter: Boolean) -> Unit = { _, _, _ -> },
     val edit: (parentNetId: String, upstreamId: String, draft: BouncerNetworkDraft) -> Unit = { _, _, _ -> },
     val delete: (parentNetId: String, upstreamId: String, deleteProfiles: Boolean) -> Unit = { _, _, _ -> },
+    /** ZNC: add a network with its server and nick, add a server to one, or delete one. */
+    val zncAdd: (parentNetId: String, name: String, host: String, port: Int?, tls: Boolean, password: String?, nick: String?) -> Unit = { _, _, _, _, _, _, _ -> },
+    val zncAddServer: (parentNetId: String, name: String, host: String, port: Int?, tls: Boolean, password: String?) -> Unit = { _, _, _, _, _, _ -> },
+    val zncDelete: (parentNetId: String, name: String, deleteProfiles: Boolean) -> Unit = { _, _, _ -> },
     /** soju's BouncerServ commands, for what the network attributes can't set. */
     val serv: (parentNetId: String, commands: List<String>) -> Unit = { _, _ -> },
 )
@@ -112,6 +116,10 @@ internal fun BouncerNetworksSection(
         )
     )
     val canManage = parent.bouncerKind == BouncerKind.SOJU
+    val canManageZnc = parent.bouncerKind == BouncerKind.ZNC
+    var zncAdding by rememberSaveable { mutableStateOf(false) }
+    var zncServerFor by rememberSaveable { mutableStateOf<String?>(null) }
+    var zncDeleting by rememberSaveable { mutableStateOf<String?>(null) }
     val imported = sortedUpstreams.associate { u -> u.id to existingProfiles.any { it.importsUpstream(parent, u) } }
     val anyToImport = sortedUpstreams.any { !it.name.isNullOrBlank() && imported[it.id] != true }
 
@@ -149,11 +157,11 @@ internal fun BouncerNetworksSection(
                 }
             }
 
-            if (canManage || anyToImport) {
+            if (canManage || canManageZnc || anyToImport) {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    if (canManage) {
+                    if (canManage || canManageZnc) {
                         OutlinedButton(
-                            onClick = { adding = true },
+                            onClick = { if (canManageZnc) zncAdding = true else adding = true },
                             modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
                         ) {
                             Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(18.dp))
@@ -185,6 +193,9 @@ internal fun BouncerNetworksSection(
                         upstream = upstream,
                         alreadyImported = imported[upstream.id] == true,
                         canManage = canManage,
+                        zncManage = canManageZnc,
+                        onZncServer = { zncServerFor = upstreamName },
+                        onZncDelete = { zncDeleting = upstreamName },
                         onImport = { if (upstreamName != null) actions.import(parent.id, upstreamName, upstream.id) },
                         onEdit = { editingId = upstream.id },
                         onDelete = { deletingId = upstream.id },
@@ -200,6 +211,29 @@ internal fun BouncerNetworksSection(
         }
     }
 
+    if (zncAdding) {
+        ZncServerDialog(
+            networkName = null,
+            onConfirm = { name, host, port, tls, pass, nick -> zncAdding = false; actions.zncAdd(parent.id, name, host, port, tls, pass, nick) },
+            onDismiss = { zncAdding = false },
+        )
+    }
+    zncServerFor?.let { name ->
+        ZncServerDialog(
+            networkName = name,
+            onConfirm = { _, host, port, tls, pass, _ -> zncServerFor = null; actions.zncAddServer(parent.id, name, host, port, tls, pass) },
+            onDismiss = { zncServerFor = null },
+        )
+    }
+    zncDeleting?.let { name ->
+        DeleteBouncerNetworkDialog(
+            name = name,
+            hasProfile = imported[name] == true,
+            body = stringResource(R.string.znc_net_delete_body),
+            onConfirm = { deleteProfiles -> zncDeleting = null; actions.zncDelete(parent.id, name, deleteProfiles) },
+            onDismiss = { zncDeleting = null },
+        )
+    }
     if (adding) {
         BouncerNetworkDialog(
             upstream = null,
@@ -305,6 +339,9 @@ private fun BouncerUpstreamRow(
     upstream: BouncerUpstreamInfo,
     alreadyImported: Boolean,
     canManage: Boolean,
+    zncManage: Boolean = false,
+    onZncServer: () -> Unit = {},
+    onZncDelete: () -> Unit = {},
     onImport: () -> Unit,
     onEdit: () -> Unit,
     onDelete: () -> Unit,
@@ -360,6 +397,21 @@ private fun BouncerUpstreamRow(
         } else {
             OutlinedButton(onClick = onImport, enabled = name != null, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
                 Text(stringResource(R.string.bouncer_networks_import))
+            }
+        }
+        if (zncManage && name != null) {
+            var zmenu by remember { mutableStateOf(false) }
+            Box {
+                IconButton(onClick = { zmenu = true }, modifier = Modifier.focusHighlight()) {
+                    Icon(Icons.Default.MoreVert, contentDescription = stringResource(R.string.bouncer_networks_actions, name))
+                }
+                DropdownMenu(expanded = zmenu, onDismissRequest = { zmenu = false }) {
+                    DropdownMenuItem(text = { Text(stringResource(R.string.znc_add_server)) }, onClick = { zmenu = false; onZncServer() })
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.delete), color = MaterialTheme.colorScheme.error) },
+                        onClick = { zmenu = false; onZncDelete() },
+                    )
+                }
             }
         }
         if (canManage) {
@@ -626,6 +678,7 @@ private fun BouncerNetworkDialog(
 private fun DeleteBouncerNetworkDialog(
     name: String,
     hasProfile: Boolean,
+    body: String? = null,
     onConfirm: (deleteProfiles: Boolean) -> Unit,
     onDismiss: () -> Unit,
 ) {
@@ -635,7 +688,7 @@ private fun DeleteBouncerNetworkDialog(
         title = { Text(stringResource(R.string.bouncer_net_delete_title, name)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(stringResource(R.string.bouncer_net_delete_body))
+                Text(body ?: stringResource(R.string.bouncer_net_delete_body))
                 if (hasProfile) {
                     Row(
                         Modifier
@@ -741,6 +794,84 @@ private fun SojuConnectCommandsDialog(
             TextButton(onClick = { onSave(text.lines()) }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
                 Text(stringResource(R.string.save))
             }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
+                Text(stringResource(R.string.cancel))
+            }
+        },
+    )
+}
+
+/**
+ * A ZNC network to add, with its server and nick, or with [networkName] a server to add to that
+ * network. ZNC wants a name of letters and digits, and adds TLS servers by a + before the port.
+ */
+@Composable
+private fun ZncServerDialog(
+    networkName: String?,
+    onConfirm: (name: String, host: String, port: Int?, tls: Boolean, password: String?, nick: String?) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    var name by rememberSaveable { mutableStateOf("") }
+    var host by rememberSaveable { mutableStateOf("") }
+    var port by rememberSaveable { mutableStateOf("") }
+    var tls by rememberSaveable { mutableStateOf(true) }
+    var pass by remember { mutableStateOf("") }
+    var nick by rememberSaveable { mutableStateOf("") }
+    val portValue = port.trim().toIntOrNull()
+    val portBad = port.isNotBlank() && (portValue == null || portValue !in 1..65535)
+    val nameBad = networkName == null && name.isNotEmpty() && !com.boxlabs.hexdroid.isZncNetworkName(name)
+    val ready = host.isNotBlank() && !portBad && (networkName != null || (name.isNotEmpty() && !nameBad))
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(if (networkName == null) stringResource(R.string.bouncer_net_dialog_add_title) else stringResource(R.string.znc_add_server_title, networkName)) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(stringResource(R.string.znc_net_dialog_body))
+                if (networkName == null) {
+                    val nameMsg = stringResource(R.string.znc_net_name_rule)
+                    OutlinedTextField(
+                        name, { name = it.trim() }, singleLine = true, isError = nameBad,
+                        label = { Text(stringResource(R.string.network_name)) },
+                        supportingText = { Text(nameMsg, modifier = if (nameBad) Modifier.announcedError(nameMsg) else Modifier) },
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+                OutlinedTextField(host, { host = it }, singleLine = true, label = { Text(stringResource(R.string.network_host)) }, modifier = Modifier.fillMaxWidth())
+                OutlinedTextField(
+                    port, { port = it.filter(Char::isDigit).take(5) }, singleLine = true, isError = portBad,
+                    label = { Text(stringResource(R.string.network_port)) },
+                    supportingText = { Text(stringResource(if (portBad) R.string.bouncer_net_port_invalid else R.string.bouncer_net_field_port_hint)) },
+                    keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = KeyboardType.Number),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                Row(
+                    Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(8.dp))
+                        .toggleable(value = tls, onValueChange = { tls = it }, role = Role.Switch),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(stringResource(R.string.network_use_tls_label), modifier = Modifier.weight(1f))
+                    Switch(checked = tls, onCheckedChange = null, modifier = Modifier.minimumInteractiveComponentSize())
+                }
+                OutlinedTextField(
+                    pass, { pass = it.filter { c -> !c.isWhitespace() } }, singleLine = true,
+                    label = { Text(stringResource(R.string.network_server_password_label)) },
+                    visualTransformation = androidx.compose.ui.text.input.PasswordVisualTransformation(),
+                    keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = KeyboardType.Password),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                if (networkName == null) {
+                    OutlinedTextField(nick, { nick = it.trim() }, singleLine = true, label = { Text(stringResource(R.string.network_nick)) }, modifier = Modifier.fillMaxWidth())
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(
+                onClick = { onConfirm(name, host.trim(), portValue, tls, pass.ifBlank { null }, nick.ifBlank { null }) },
+                enabled = ready,
+                modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
+            ) { Text(stringResource(R.string.soju_admin_add_confirm)) }
         },
         dismissButton = {
             TextButton(onClick = onDismiss, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {

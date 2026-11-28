@@ -1285,6 +1285,13 @@
     <string name="bouncer_net_auto_away_title">Ausente em %1$s quando nenhuma app está ligada</string>
     <string name="bouncer_net_auto_away_body">O soju marca você como ausente em %1$s enquanto nenhuma app estiver ligada, e de volta quando uma ligar. Está ativado salvo se for desativado, e o soju não diz como está agora.</string>
     <string name="bouncer_serv_sent">Enviado ao soju. A resposta está no buffer do servidor.</string>
+    <string name="bouncer_serv_sent_znc">Enviado ao ZNC. As respostas estão no buffer do servidor.</string>
+    <string name="znc_net_dialog_body">O Heydrun pede ao *status do ZNC para adicionar a rede e depois ao módulo controlpanel para definir o servidor e o nick, carregando o controlpanel para o seu usuário do ZNC se preciso. As respostas aparecem no buffer do servidor.</string>
+    <string name="znc_net_name_rule">Só letras, algarismos, - e _.</string>
+    <string name="znc_add_server">Adicionar um servidor…</string>
+    <string name="znc_add_server_title">Adicionar um servidor a %1$s</string>
+    <string name="znc_net_delete_body">O ZNC desliga-se desta rede e esquece-a, com os canais e os buffers guardados.</string>
+    <string name="znc_controlpanel_failed">O ZNC não conseguiu carregar o controlpanel, então o servidor e o nick não foram definidos. O ZNC disse: %1$s</string>
     <string name="soju_chan_title">Opções do soju para %1$s</string>
     <string name="soju_chan_body">O soju mantém você neste canal enquanto ele está desanexado. Isto muda o que ele faz nessa altura. Cada opção fica como está salvo se escolher algo, já que o soju não diz o que está definido.</string>
     <string name="soju_chan_relay">Enquanto desanexado, mostrar</string>

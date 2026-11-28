@@ -1285,6 +1285,13 @@
     <string name="bouncer_net_auto_away_title">Assente su %1$s quando nessuna app è connessa</string>
     <string name="bouncer_net_auto_away_body">soju ti segna assente su %1$s finché nessuna app è connessa, e di ritorno quando una si connette. È attivo salvo che venga disattivato, e soju non dice com\'è ora.</string>
     <string name="bouncer_serv_sent">Inviato a soju. La risposta è nel buffer del server.</string>
+    <string name="bouncer_serv_sent_znc">Inviato a ZNC. Le risposte sono nel buffer del server.</string>
+    <string name="znc_net_dialog_body">Heydrun chiede a *status di ZNC di aggiungere la rete, poi al modulo controlpanel di aggiungerne server e nick, caricando controlpanel per il tuo utente ZNC se serve. Le risposte di ZNC compaiono nel buffer del server.</string>
+    <string name="znc_net_name_rule">Solo lettere, cifre, - e _.</string>
+    <string name="znc_add_server">Aggiungi un server…</string>
+    <string name="znc_add_server_title">Aggiungi un server a %1$s</string>
+    <string name="znc_net_delete_body">ZNC si disconnette da questa rete e la dimentica, con i suoi canali e i buffer conservati.</string>
+    <string name="znc_controlpanel_failed">ZNC non ha potuto caricare controlpanel, quindi server e nick non sono stati impostati. ZNC ha detto: %1$s</string>
     <string name="soju_chan_title">Opzioni soju per %1$s</string>
     <string name="soju_chan_body">soju ti tiene in questo canale mentre è staccato. Queste opzioni cambiano cosa fa allora. Ognuna resta com\'è finché non scegli qualcosa, perché soju non dice cosa è impostato.</string>
     <string name="soju_chan_relay">Mentre è staccato, mostra</string>

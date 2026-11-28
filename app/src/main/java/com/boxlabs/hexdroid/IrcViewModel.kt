@@ -801,6 +801,9 @@ class IrcViewModel(
     /** Networks whose ZNC push commands wait for the push address, and for which mode. */
     internal val pendingZncPushCommands: MutableMap<String, ZncPushMode> = java.util.concurrent.ConcurrentHashMap()
 
+    /** controlpanel commands that wait for ZNC to load the module, by network. */
+    internal val zncControlpanelQueues: MutableMap<String, ZncControlpanelQueue> = java.util.concurrent.ConcurrentHashMap()
+
     /** ZNC push setups waiting on ZNC's answers, by network. */
     internal val zncPushSetups: MutableMap<String, ZncPushSetup> = java.util.concurrent.ConcurrentHashMap()
 

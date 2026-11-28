@@ -1285,6 +1285,13 @@
     <string name="bouncer_net_auto_away_title">Távol itt: %1$s, ha nincs csatlakozott alkalmazás</string>
     <string name="bouncer_net_auto_away_body">A soju távollévőnek jelöl itt: %1$s, amíg nincs csatlakozott alkalmazás, és visszatértnek, amikor egy csatlakozik. Bekapcsolva van, hacsak ki nem kapcsolták, és a soju nem mondja meg, most melyik.</string>
     <string name="bouncer_serv_sent">Elküldve a sojunak. A válasza a szerver pufferében van.</string>
+    <string name="bouncer_serv_sent_znc">Elküldve a ZNC-nek. A válaszai a szerver pufferében vannak.</string>
+    <string name="znc_net_dialog_body">A Heydrun megkéri a ZNC *status-át a hálózat felvételére, majd a controlpanel modult a szerver és a nicknév megadására, szükség esetén betöltve a controlpanelt a ZNC-felhasználódnak. A válaszok a szerver pufferében jelennek meg.</string>
+    <string name="znc_net_name_rule">Csak betűk, számjegyek, - és _.</string>
+    <string name="znc_add_server">Szerver hozzáadása…</string>
+    <string name="znc_add_server_title">Szerver hozzáadása ehhez: %1$s</string>
+    <string name="znc_net_delete_body">A ZNC bontja a kapcsolatot ezzel a hálózattal, és elfelejti a csatornáival és a tárolt puffereivel együtt.</string>
+    <string name="znc_controlpanel_failed">A ZNC nem tudta betölteni a controlpanelt, így a szerver és a nicknév nincs beállítva. A ZNC válasza: %1$s</string>
     <string name="soju_chan_title">soju-beállítások: %1$s</string>
     <string name="soju_chan_body">A soju bent tart ezen a csatornán, amíg le van választva. Ezekkel módosítod, mit tegyen ilyenkor. Mindegyik marad, ahogy van, hacsak nem választasz, mert a soju nem mondja meg, mi van most beállítva.</string>
     <string name="soju_chan_relay">Leválasztva megjelenítendő</string>

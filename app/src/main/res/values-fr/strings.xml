@@ -1285,6 +1285,13 @@
     <string name="bouncer_net_auto_away_title">Absent sur %1$s quand aucune app n\'est connectée</string>
     <string name="bouncer_net_auto_away_body">soju vous marque absent sur %1$s tant qu\'aucune app n\'y est connectée, et de retour dès qu\'une se connecte. C\'est activé sauf si on le désactive, et soju n\'indique pas l\'état actuel.</string>
     <string name="bouncer_serv_sent">Envoyé à soju. Sa réponse est dans le tampon du serveur.</string>
+    <string name="bouncer_serv_sent_znc">Envoyé à ZNC. Ses réponses sont dans le tampon du serveur.</string>
+    <string name="znc_net_dialog_body">Heydrun demande à *status de ZNC d\'ajouter le réseau, puis au module controlpanel d\'ajouter son serveur et son pseudo, en chargeant controlpanel pour votre utilisateur ZNC si besoin. Les réponses de ZNC s\'affichent dans le tampon du serveur.</string>
+    <string name="znc_net_name_rule">Lettres, chiffres, - et _ uniquement.</string>
+    <string name="znc_add_server">Ajouter un serveur…</string>
+    <string name="znc_add_server_title">Ajouter un serveur à %1$s</string>
+    <string name="znc_net_delete_body">ZNC se déconnecte de ce réseau et l\'oublie, avec ses canaux et les tampons conservés.</string>
+    <string name="znc_controlpanel_failed">ZNC n\'a pas pu charger controlpanel, le serveur et le pseudo n\'ont donc pas été définis. ZNC a répondu : %1$s</string>
     <string name="soju_chan_title">Options soju pour %1$s</string>
     <string name="soju_chan_body">soju vous garde dans ce canal tant qu\'il est détaché. Ceci change ce qu\'il fait alors. Chaque option reste telle quelle sauf si vous choisissez, car soju n\'indique pas ce qui est réglé.</string>
     <string name="soju_chan_relay">Pendant le détachement, afficher</string>

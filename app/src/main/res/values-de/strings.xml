@@ -1285,6 +1285,13 @@
     <string name="bouncer_net_auto_away_title">Abwesend auf %1$s, wenn keine App verbunden ist</string>
     <string name="bouncer_net_auto_away_body">soju markiert dich auf %1$s als abwesend, solange keine App verbunden ist, und als zurück, sobald sich eine verbindet. Es ist an, wenn es nicht ausgeschaltet wurde; soju sagt nicht, wie es gerade steht.</string>
     <string name="bouncer_serv_sent">An soju gesendet. Die Antwort steht im Server-Puffer.</string>
+    <string name="bouncer_serv_sent_znc">An ZNC gesendet. Die Antworten stehen im Server-Puffer.</string>
+    <string name="znc_net_dialog_body">Heydrun bittet *status von ZNC, das Netzwerk hinzuzufügen, dann ZNCs controlpanel-Modul, Server und Nick einzutragen, und lädt controlpanel für deinen ZNC-Benutzer, falls nötig. Die Antworten stehen im Server-Puffer.</string>
+    <string name="znc_net_name_rule">Nur Buchstaben, Ziffern, - und _.</string>
+    <string name="znc_add_server">Server hinzufügen…</string>
+    <string name="znc_add_server_title">Server zu %1$s hinzufügen</string>
+    <string name="znc_net_delete_body">ZNC trennt sich von diesem Netzwerk und vergisst es samt Kanälen und gespeicherten Puffern.</string>
+    <string name="znc_controlpanel_failed">ZNC konnte controlpanel nicht laden, daher wurden Server und Nick nicht gesetzt. ZNC meldete: %1$s</string>
     <string name="soju_chan_title">soju-Optionen für %1$s</string>
     <string name="soju_chan_body">soju hält dich in diesem Kanal, während er abgekoppelt ist. Hiermit änderst du, was soju dann tut. Jede Einstellung bleibt, wie sie ist, solange du nichts wählst, denn soju zeigt nicht, was gesetzt ist.</string>
     <string name="soju_chan_relay">Während abgekoppelt zeigen</string>

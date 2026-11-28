@@ -678,19 +678,25 @@ private val SOJU_SASL_SET = Regex("""^(\s*sasl\s+set-plain(?:\s+-network\s+$BOUN
 private val SOJU_PASS_FLAG = Regex("""(-(?:pass|password|connect-command)\s+)$BOUNCER_ARG""", RegexOption.IGNORE_CASE)
 private val ZNC_PUSH_SECRET = Regex("""^(\s*set\s+(?:secret|message_uri)\s+)(.+)$""", RegexOption.IGNORE_CASE)
 private val ZNC_SET_PASSWORD = Regex("""^(\s*set\s+password\s+\S+\s+)(.+)$""", RegexOption.IGNORE_CASE)
+/** controlpanel's AddServer <user> <network> <host> <port> <password>, and *status's AddServer <host> <port> <password>. */
+private val ZNC_CP_ADDSERVER = Regex("""^(\s*(?:AddServer|DelServer)\s+\S+\s+\S+\s+\S+\s+\S+\s+)(.+)$""", RegexOption.IGNORE_CASE)
+private val ZNC_STATUS_ADDSERVER = Regex("""^(\s*(?:AddServer|DelServer)\s+\S+\s+\S+\s+)(.+)$""", RegexOption.IGNORE_CASE)
 private const val MASK = "••••••"
 
 /**
  * [text], a command we sent to bouncer pseudo-user [target], with its passwords and keys
  * dotted out, as it's shown and logged in the server buffer: BouncerServ's sasl set-plain,
- * -pass/-password and -connect-command, which often holds an identify password, *push's secret and the message_uri holding this phone's push key, and
- * *controlpanel's Set Password.
+ * -pass/-password and -connect-command, which often holds an identify password; *push's
+ * secret and the message_uri holding this phone's push key; *controlpanel's Set Password;
+ * and the server password in AddServer, to *controlpanel or *status.
  */
 internal fun maskBouncerSecrets(target: String, text: String): String = when {
     target.equals("BouncerServ", ignoreCase = true) ->
         SOJU_PASS_FLAG.replace(SOJU_SASL_SET.replace(text) { it.groupValues[1] + MASK }) { it.groupValues[1] + MASK }
     target.equals("*push", ignoreCase = true) -> ZNC_PUSH_SECRET.replace(text) { it.groupValues[1] + MASK }
-    target.equals("*controlpanel", ignoreCase = true) -> ZNC_SET_PASSWORD.replace(text) { it.groupValues[1] + MASK }
+    target.equals("*controlpanel", ignoreCase = true) ->
+        ZNC_CP_ADDSERVER.replace(ZNC_SET_PASSWORD.replace(text) { it.groupValues[1] + MASK }) { it.groupValues[1] + MASK }
+    target.equals("*status", ignoreCase = true) -> ZNC_STATUS_ADDSERVER.replace(text) { it.groupValues[1] + MASK }
     else -> text
 }
 

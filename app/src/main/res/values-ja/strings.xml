@@ -1285,6 +1285,13 @@
     <string name="bouncer_net_auto_away_title">アプリ未接続時に %1$s で離席</string>
     <string name="bouncer_net_auto_away_body">アプリが 1 つも接続していない間、soju は %1$s であなたを離席にし、接続すると戻します。オフにしない限りオンで、soju は現在の状態を示しません。</string>
     <string name="bouncer_serv_sent">soju に送りました。応答はサーバーバッファーにあります。</string>
+    <string name="bouncer_serv_sent_znc">ZNC に送りました。応答はサーバーバッファーにあります。</string>
+    <string name="znc_net_dialog_body">Heydrun は ZNC の *status にネットワークの追加を頼み、続けて controlpanel モジュールにサーバーとニックネームを設定させます。controlpanel が未読み込みならユーザー用に読み込みます。ZNC の応答はサーバーバッファーに表示されます。</string>
+    <string name="znc_net_name_rule">英字、数字、- と _ のみ。</string>
+    <string name="znc_add_server">サーバーを追加…</string>
+    <string name="znc_add_server_title">%1$s にサーバーを追加</string>
+    <string name="znc_net_delete_body">ZNC はこのネットワークから切断し、チャンネルと保存したバッファーごと削除します。</string>
+    <string name="znc_controlpanel_failed">ZNC が controlpanel を読み込めなかったため、サーバーとニックネームは設定されていません。ZNC の応答: %1$s</string>
     <string name="soju_chan_title">%1$s の soju 設定</string>
     <string name="soju_chan_body">切り離し中も soju はこのチャンネルにとどまります。ここではその間の動作を変えます。soju は現在の設定を示さないため、選ばない項目はそのままです。</string>
     <string name="soju_chan_relay">切り離し中に表示</string>

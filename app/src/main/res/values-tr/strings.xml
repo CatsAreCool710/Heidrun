@@ -1285,6 +1285,13 @@
     <string name="bouncer_net_auto_away_title">Hiçbir uygulama bağlı değilken %1$s ağında uzakta</string>
     <string name="bouncer_net_auto_away_body">soju, %1$s ağında hiçbir uygulama bağlı değilken sizi uzakta, biri bağlanınca geri döndü olarak işaretler. Kapatılmadıkça açıktır ve soju şu anki durumunu söylemez.</string>
     <string name="bouncer_serv_sent">soju\'ya gönderildi. Yanıtı sunucu arabelleğinde.</string>
+    <string name="bouncer_serv_sent_znc">ZNC\'ye gönderildi. Yanıtları sunucu arabelleğinde.</string>
+    <string name="znc_net_dialog_body">Heydrun, ZNC\'nin *status\'undan ağı eklemesini, ardından controlpanel modülünden sunucusunu ve takma adını ayarlamasını ister; gerekirse controlpanel\'i ZNC kullanıcınız için yükler. Yanıtlar sunucu arabelleğinde görünür.</string>
+    <string name="znc_net_name_rule">Yalnızca harf, rakam, - ve _.</string>
+    <string name="znc_add_server">Sunucu ekle…</string>
+    <string name="znc_add_server_title">%1$s ağına sunucu ekle</string>
+    <string name="znc_net_delete_body">ZNC bu ağla bağlantıyı keser ve kanalları ve sakladığı arabelleklerle birlikte unutur.</string>
+    <string name="znc_controlpanel_failed">ZNC controlpanel\'i yükleyemedi, bu yüzden sunucu ve takma ad ayarlanmadı. ZNC\'nin yanıtı: %1$s</string>
     <string name="soju_chan_title">%1$s için soju seçenekleri</string>
     <string name="soju_chan_body">soju, bu kanal ayrılmışken sizi içinde tutar. Bunlar o sırada ne yapacağını değiştirir. soju şu anki ayarı söylemediği için bir seçim yapmadıkça her biri olduğu gibi kalır.</string>
     <string name="soju_chan_relay">Ayrılmışken göster</string>

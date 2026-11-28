@@ -1,0 +1,119 @@
+/*
+* HexDroidIRC - An IRC Client for Android
+* Copyright (C) 2026 boxlabs
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*
+* You should have received a copy of the GNU General Public License
+* along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+package com.boxlabs.hexdroid
+
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+
+// ── Managing ZNC's networks ──
+//
+// *status adds and deletes networks on your own ZNC account, but adds servers only to the network
+// this connection is on, so a new network's server and nick go through ZNC's controlpanel
+// module, as $me. controlpanel isn't always loaded: if ZNC says there's no such module, it's
+// loaded for your user and the commands are sent again.
+
+/** A ZNC network name as ZNC takes it: letters, digits, - and _. */
+internal fun isZncNetworkName(name: String): Boolean = name.isNotEmpty() && name.all { it.isLetterOrDigit() || it == '-' || it == '_' }
+
+/** controlpanel's AddServer for [network] on your own account; + before the port for TLS. */
+internal fun zncAddServerCommand(network: String, host: String, port: Int?, tls: Boolean, password: String?): String {
+    val p = (port ?: if (tls) 6697 else 6667).toString()
+    return "AddServer \$me $network $host ${if (tls) "+" else ""}$p" + (password?.takeIf { it.isNotBlank() }?.let { " $it" } ?: "")
+}
+
+/** The controlpanel commands waiting to be sent again on [netId] once the module is loaded. */
+internal class ZncControlpanelQueue(val commands: List<String>) {
+    @Volatile var loading = false
+}
+
+/** Send [commands] to ZNC's controlpanel on [netId], loading the module first if ZNC says to. */
+private fun IrcViewModel.sendZncControlpanel(netId: String, commands: List<String>) {
+    val c = runtimes[netId]?.client ?: return
+    zncControlpanelQueues[netId] = ZncControlpanelQueue(commands)
+    viewModelScope.launch {
+        runCatching { for (cmd in commands) c.privmsg("*controlpanel", cmd) }
+        // Nothing heard back about the module: it was loaded, so nothing waits.
+        delay(15_000L)
+        zncControlpanelQueues[netId]?.takeIf { !it.loading }?.let { zncControlpanelQueues.remove(netId) }
+    }
+}
+
+/** *status's answers while controlpanel commands wait: load it if missing, then send them again. */
+internal fun IrcViewModel.onZncControlpanelReply(netId: String, from: String, text: String) {
+    val q = zncControlpanelQueues[netId] ?: return
+    if (!from.equals("*status", ignoreCase = true)) return
+    val c = runtimes[netId]?.client ?: return
+    when {
+        text.startsWith("No such module controlpanel", ignoreCase = true) && !q.loading -> {
+            q.loading = true
+            viewModelScope.launch { runCatching { c.privmsg("*status", "LoadMod controlpanel") } }
+        }
+        q.loading && text.startsWith("Loaded module controlpanel") -> {
+            zncControlpanelQueues.remove(netId)
+            viewModelScope.launch { runCatching { for (cmd in q.commands) c.privmsg("*controlpanel", cmd) } }
+        }
+        q.loading && text.startsWith("Unable to load") -> {
+            zncControlpanelQueues.remove(netId)
+            zncPushSay(netId, appContext.getString(R.string.znc_controlpanel_failed, text))
+        }
+    }
+}
+
+/** Ask ZNC for its networks again once it has had a moment to act. */
+private fun IrcViewModel.refreshZncNetworksSoon(netId: String) {
+    viewModelScope.launch { delay(2_000L); refreshBouncerNetworks(netId) }
+}
+
+/** Add a network to the ZNC account [parentNetId] is on, with its server and, if given, nick. */
+fun IrcViewModel.addZncNetwork(parentNetId: String, name: String, host: String, port: Int?, tls: Boolean, password: String?, nick: String?) {
+    val c = runtimes[parentNetId]?.client ?: return
+    if (!isZncNetworkName(name) || host.isBlank()) return
+    viewModelScope.launch { runCatching { c.privmsg("*status", "AddNetwork $name") } }
+    val cmds = listOfNotNull(
+        zncAddServerCommand(name, host.trim(), port, tls, password),
+        nick?.trim()?.takeIf { it.isNotEmpty() && it.none(Char::isWhitespace) }?.let { "SetNetwork Nick \$me $name $it" },
+    )
+    sendZncControlpanel(parentNetId, cmds)
+    toastText(appContext.getString(R.string.bouncer_serv_sent_znc))
+    refreshZncNetworksSoon(parentNetId)
+}
+
+/** Add a server to ZNC network [name]. */
+fun IrcViewModel.addZncServer(parentNetId: String, name: String, host: String, port: Int?, tls: Boolean, password: String?) {
+    if (host.isBlank()) return
+    sendZncControlpanel(parentNetId, listOf(zncAddServerCommand(name, host.trim(), port, tls, password)))
+    toastText(appContext.getString(R.string.bouncer_serv_sent_znc))
+    refreshZncNetworksSoon(parentNetId)
+}
+
+/** Delete ZNC network [name], and with [deleteProfiles] the profiles imported from it here. */
+fun IrcViewModel.deleteZncNetwork(parentNetId: String, name: String, deleteProfiles: Boolean) {
+    val c = runtimes[parentNetId]?.client ?: return
+    viewModelScope.launch { runCatching { c.privmsg("*status", "DelNetwork $name") } }
+    if (deleteProfiles) {
+        val st = _state.value
+        val parent = st.networks.firstOrNull { it.id == parentNetId } ?: return
+        val upstream = st.bouncerNetworks[parentNetId]?.get(name)
+        st.networks.filter { it.id != parentNetId && (upstream?.let { u -> it.importsUpstream(parent.withDetectedBouncer("ZNC"), u) } ?: false) }
+            .forEach { deleteNetwork(it.id) }
+    }
+    toastText(appContext.getString(R.string.bouncer_serv_sent_znc))
+    refreshZncNetworksSoon(parentNetId)
+}

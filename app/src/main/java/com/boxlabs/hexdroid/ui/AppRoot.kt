@@ -55,8 +55,11 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.ui.res.stringResource
+import com.boxlabs.hexdroid.addZncNetwork
+import com.boxlabs.hexdroid.addZncServer
 import com.boxlabs.hexdroid.clearLinks
 import com.boxlabs.hexdroid.copyUrl
+import com.boxlabs.hexdroid.deleteZncNetwork
 import com.boxlabs.hexdroid.dismissLink
 import com.boxlabs.hexdroid.openLinkSource
 import com.boxlabs.hexdroid.openUrl
@@ -153,6 +156,9 @@ fun AppRoot(
             edit = vm::editBouncerNetwork,
             delete = vm::deleteBouncerNetwork,
             serv = vm::sendBouncerServ,
+            zncAdd = vm::addZncNetwork,
+            zncAddServer = vm::addZncServer,
+            zncDelete = vm::deleteZncNetwork,
         )
     }
 

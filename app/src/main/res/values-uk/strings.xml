@@ -1285,6 +1285,13 @@
     <string name="bouncer_net_auto_away_title">Відійшов у %1$s, коли немає підключених застосунків</string>
     <string name="bouncer_net_auto_away_body">soju позначає вас відійшовшим у %1$s, поки не підключено жодного застосунку, і таким, що повернувся, коли підключиться. Увімкнено, якщо не вимкнено, а soju не повідомляє, як зараз.</string>
     <string name="bouncer_serv_sent">Надіслано в soju. Відповідь — у буфері сервера.</string>
+    <string name="bouncer_serv_sent_znc">Надіслано в ZNC. Відповіді — у буфері сервера.</string>
+    <string name="znc_net_dialog_body">Heydrun просить *status у ZNC додати мережу, а тоді модуль controlpanel — задати її сервер і нік, за потреби завантажуючи controlpanel для вашого користувача ZNC. Відповіді ZNC з\'являться в буфері сервера.</string>
+    <string name="znc_net_name_rule">Лише літери, цифри, - і _.</string>
+    <string name="znc_add_server">Додати сервер…</string>
+    <string name="znc_add_server_title">Додати сервер до %1$s</string>
+    <string name="znc_net_delete_body">ZNC відключиться від цієї мережі й забуде її разом із каналами та збереженими буферами.</string>
+    <string name="znc_controlpanel_failed">ZNC не зміг завантажити controlpanel, тож сервер і нік не задано. Відповідь ZNC: %1$s</string>
     <string name="soju_chan_title">Налаштування soju для %1$s</string>
     <string name="soju_chan_body">soju тримає вас у цьому каналі, поки його від\'єднано. Тут змінюється те, що він робить у цей час. Кожен параметр лишається як є, якщо ви нічого не вибрали: soju не повідомляє поточні значення.</string>
     <string name="soju_chan_relay">Поки від\'єднано, показувати</string>

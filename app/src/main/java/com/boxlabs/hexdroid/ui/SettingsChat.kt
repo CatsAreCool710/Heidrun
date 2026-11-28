@@ -199,12 +199,10 @@ if (s.collectLinks) item(key = "collect_own_links") {
 item(key = "chat_hdr_format") { SettingsSubheading(stringResource(R.string.chat_group_format)) }
 item(key = "set_25") { SettingToggle(stringResource(R.string.setting_show_timestamps), s.showTimestamps) { onUpdate { copy(showTimestamps = !showTimestamps) } } }
 item(key = "set_26") {
-    OutlinedTextField(
+    KitField(
         value = s.timestampFormat,
         onValueChange = { v -> onUpdate { copy(timestampFormat = v) } },
-        label = { Text(stringResource(R.string.setting_timestamp_format)) },
-        singleLine = true,
-        modifier = Modifier.fillMaxWidth()
+        label = stringResource(R.string.setting_timestamp_format),
     )
 }
 item(key = "set_27") { TimestampStylePicker(s.timestampStyle) { v -> onUpdate { copy(timestampStyle = v) } } }

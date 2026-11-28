@@ -159,12 +159,11 @@ fun LinksScreen(
                 )
             }
             if (state.links.isNotEmpty()) {
-                OutlinedTextField(
+                KitField(
                     value = filter,
                     onValueChange = onFilter,
-                    label = { Text(stringResource(R.string.links_filter)) },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
+                    label = stringResource(R.string.links_filter),
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
                 )
             }
             if (entries.isEmpty()) {

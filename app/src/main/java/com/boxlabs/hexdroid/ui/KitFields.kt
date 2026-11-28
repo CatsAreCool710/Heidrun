@@ -48,7 +48,7 @@ import com.boxlabs.hexdroid.R
  * - [NUMBER], digits;
  * - [PASSWORD], hidden, with a button to show it, and marked as a password for screen readers.
  */
-enum class FieldKind { TEXT, IDENTIFIER, HOST, NUMBER, PASSWORD }
+enum class FieldKind { TEXT, PLAIN, IDENTIFIER, HOST, NUMBER, PASSWORD }
 
 /**
  * The app's text field. [required] adds "(required)" to the label. [error] is shown in place of
@@ -77,6 +77,8 @@ fun KitField(
     var shown by rememberSaveable { mutableStateOf(false) }
     val keyboard = when (kind) {
         FieldKind.TEXT -> KeyboardOptions(imeAction = imeAction)
+        // Typed exactly, in any language: no corrections or capitals, as for a channel or a command.
+        FieldKind.PLAIN -> KeyboardOptions(autoCorrectEnabled = false, capitalization = KeyboardCapitalization.None, imeAction = imeAction)
         FieldKind.IDENTIFIER -> KeyboardOptions(autoCorrectEnabled = false, capitalization = KeyboardCapitalization.None, keyboardType = KeyboardType.Ascii, imeAction = imeAction)
         FieldKind.HOST -> KeyboardOptions(autoCorrectEnabled = false, capitalization = KeyboardCapitalization.None, keyboardType = KeyboardType.Uri, imeAction = imeAction)
         FieldKind.NUMBER -> KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = imeAction)

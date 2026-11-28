@@ -115,14 +115,13 @@ fun BubbleChat(
                 }
             }
             Row(Modifier.fillMaxWidth().padding(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                OutlinedTextField(
+                KitField(
                     value = text,
                     onValueChange = { text = it.replace("\n", "") },
+                    label = stringResource(R.string.bubble_message_hint),
                     modifier = Modifier.weight(1f),
-                    singleLine = true,
-                    label = { Text(stringResource(R.string.bubble_message_hint)) },
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
-                    keyboardActions = KeyboardActions(onSend = { send() }),
+                    imeAction = ImeAction.Send,
+                    onImeAction = { send() },
                 )
                 IconButton(onClick = { send() }, enabled = text.isNotBlank(), modifier = Modifier.focusHighlight(CircleShape)) {
                     Icon(Icons.AutoMirrored.Filled.Send, contentDescription = stringResource(R.string.bubble_send))

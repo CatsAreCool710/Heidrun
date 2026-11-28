@@ -171,13 +171,12 @@ fun DccTrustedScreen(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                OutlinedTextField(
+                KitField(
                     value = addNick,
                     onValueChange = { addNick = it },
-                    label = { Text(stringResource(R.string.dcc_trusted_nick_label)) },
-                    singleLine = true,
+                    label = stringResource(R.string.dcc_trusted_nick_label),
                     modifier = Modifier.weight(1f),
-                    keyboardOptions = KeyboardOptions(autoCorrectEnabled = false)
+                    kind = FieldKind.PLAIN,
                 )
                 KitButton(label = stringResource(R.string.ignore_add), onClick = {
                         val nick = addNick.trim()

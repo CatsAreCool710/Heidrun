@@ -590,13 +590,11 @@ fun NetworkEditScreen(
                 ) {
 
             CardSection(stringResource(R.string.network_section_connection), visible = shown(NetEditSection.CONNECTION)) {
-                OutlinedTextField(
+                KitField(
                     value = name,
                     onValueChange = { name = it },
-                    label = { Text(stringResource(R.string.network_name_label)) },
-                    modifier = Modifier.fillMaxWidth(),
-                    singleLine = true,
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
+                    label = stringResource(R.string.network_name_label),
+                    imeAction = ImeAction.Next,
                 )
                 OutlinedTextField(
                     value = host,
@@ -883,14 +881,14 @@ fun NetworkEditScreen(
                 if (serverType == com.boxlabs.hexdroid.ServerType.DETECT && liveConn?.detectedBouncer == null &&
                     (liveConn?.alwaysOn != null || bouncerClientId.isNotBlank())
                 ) {
-                    OutlinedTextField(
+                    KitField(
                         value = bouncerClientId,
                         onValueChange = { bouncerClientId = it },
-                        label = { Text(stringResource(R.string.network_device_name)) },
-                        supportingText = { Text(stringResource(R.string.network_device_name_help)) },
-                        singleLine = true,
-                        modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
-                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next, autoCorrectEnabled = false)
+                        label = stringResource(R.string.network_device_name),
+                        modifier = Modifier.padding(top = 8.dp),
+                        kind = FieldKind.PLAIN,
+                        hint = stringResource(R.string.network_device_name_help),
+                        imeAction = ImeAction.Next,
                     )
                 }
                 // Ergo's always-on, offered once the server has said whether it's on.
@@ -987,33 +985,32 @@ fun NetworkEditScreen(
                     Column(Modifier.fillMaxWidth()) {
                         AnimatedVisibility(visible = bouncerKind != com.boxlabs.hexdroid.BouncerKind.NONE) {
                             Column {
-                                OutlinedTextField(
+                                KitField(
                                     value = username,
                                     onValueChange = { username = it },
-                                    label = { Text(stringResource(R.string.network_bouncer_username_label)) },
-                                    singleLine = true,
-                                    modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
-                                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next, autoCorrectEnabled = false)
+                                    label = stringResource(R.string.network_bouncer_username_label),
+                                    modifier = Modifier.padding(top = 8.dp),
+                                    kind = FieldKind.PLAIN,
+                                    imeAction = ImeAction.Next,
                                 )
-                                OutlinedTextField(
+                                KitField(
                                     value = bouncerNetworkName,
                                     onValueChange = { bouncerNetworkName = it },
-                                    label = { Text(stringResource(R.string.network_bouncer_network_label)) },
-                                    singleLine = true,
-                                    modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
+                                    label = stringResource(R.string.network_bouncer_network_label),
+                                    modifier = Modifier.padding(top = 8.dp),
                                 )
                                 AnimatedVisibility(
                                     visible = bouncerKind == com.boxlabs.hexdroid.BouncerKind.SOJU
                                           || bouncerKind == com.boxlabs.hexdroid.BouncerKind.ZNC
                                 ) {
-                                    OutlinedTextField(
+                                    KitField(
                                         value = bouncerClientId,
                                         onValueChange = { bouncerClientId = it },
-                                        label = { Text(stringResource(R.string.network_bouncer_clientid_label)) },
-                                        supportingText = { Text(stringResource(R.string.network_bouncer_clientid_help)) },
-                                        singleLine = true,
-                                        modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
-                                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next, autoCorrectEnabled = false)
+                                        label = stringResource(R.string.network_bouncer_clientid_label),
+                                        modifier = Modifier.padding(top = 8.dp),
+                                        kind = FieldKind.PLAIN,
+                                        hint = stringResource(R.string.network_bouncer_clientid_help),
+                                        imeAction = ImeAction.Next,
                                     )
                                 }
                                 // How ZNC's playback module is used.
@@ -1084,21 +1081,19 @@ fun NetworkEditScreen(
             }
 
             CardSection(stringResource(R.string.network_section_identity), visible = shown(NetEditSection.IDENTITY)) {
-                OutlinedTextField(
+                KitField(
                     value = nick,
                     onValueChange = { nick = it },
-                    label = { Text(stringResource(R.string.network_nickname_label)) },
-                    modifier = Modifier.fillMaxWidth(),
-                    singleLine = true,
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next, autoCorrectEnabled = false),
+                    label = stringResource(R.string.network_nickname_label),
+                    kind = FieldKind.PLAIN,
+                    imeAction = ImeAction.Next,
                 )
-                OutlinedTextField(
+                KitField(
                     value = altNick,
                     onValueChange = { altNick = it },
-                    label = { Text(stringResource(R.string.network_alt_nick_label)) },
-                    modifier = Modifier.fillMaxWidth(),
-                    singleLine = true,
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next, autoCorrectEnabled = false),
+                    label = stringResource(R.string.network_alt_nick_label),
+                    kind = FieldKind.PLAIN,
+                    imeAction = ImeAction.Next,
                 )
                 // Username (ident) is the IRC USER command's third field. for direct IRCd
                 // connections this is the local "ident" name. For bouncer profiles the
@@ -1108,22 +1103,19 @@ fun NetworkEditScreen(
                 // [isBouncer] is on the field is hidden here and the Bouncer section
                 // exposes the same underlying state via a clearly-labeled "Username" field.
                 AnimatedVisibility(visible = !isBouncer) {
-                    OutlinedTextField(
+                    KitField(
                         value = username,
                         onValueChange = { username = it },
-                        label = { Text(stringResource(R.string.network_username_label)) },
-                        modifier = Modifier.fillMaxWidth(),
-                        singleLine = true,
-                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next, autoCorrectEnabled = false),
+                        label = stringResource(R.string.network_username_label),
+                        kind = FieldKind.PLAIN,
+                        imeAction = ImeAction.Next,
                     )
                 }
-                OutlinedTextField(
+                KitField(
                     value = realname,
                     onValueChange = { realname = it },
-                    label = { Text(stringResource(R.string.network_realname_label)) },
-                    modifier = Modifier.fillMaxWidth(),
-                    singleLine = true,
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
+                    label = stringResource(R.string.network_realname_label),
+                    imeAction = ImeAction.Next,
                 )
             }
 
@@ -1202,23 +1194,21 @@ fun NetworkEditScreen(
                         }
 
                         if (saslMechanism == SaslMechanism.ECDSA_NIST256P_CHALLENGE) {
-                            OutlinedTextField(
+                            KitField(
                                 value = saslAuthcid,
                                 onValueChange = { saslAuthcid = it },
-                                label = { Text(stringResource(R.string.network_sasl_username_label)) },
-                                singleLine = true,
-                                modifier = Modifier.fillMaxWidth(),
-                                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done, autoCorrectEnabled = false)
+                                label = stringResource(R.string.network_sasl_username_label),
+                                kind = FieldKind.PLAIN,
+                                imeAction = ImeAction.Done,
                             )
                             EcdsaKeyPanel(n0.id)
                         } else if (saslMechanism != SaslMechanism.EXTERNAL) {
-                            OutlinedTextField(
+                            KitField(
                                 value = saslAuthcid,
                                 onValueChange = { saslAuthcid = it },
-                                label = { Text(stringResource(R.string.network_sasl_username_label)) },
-                                singleLine = true,
-                                modifier = Modifier.fillMaxWidth(),
-                                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next, autoCorrectEnabled = false)
+                                label = stringResource(R.string.network_sasl_username_label),
+                                kind = FieldKind.PLAIN,
+                                imeAction = ImeAction.Next,
                             )
                             var showSaslPassword by remember { mutableStateOf(false) }
                             OutlinedTextField(
@@ -1434,36 +1424,31 @@ fun NetworkEditScreen(
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
-                OutlinedTextField(
+                KitField(
                     value = autoJoinText,
                     onValueChange = { autoJoinText = it },
-                    label = { Text(stringResource(R.string.network_section_autojoin)) },
+                    label = stringResource(R.string.network_section_autojoin),
+                    singleLine = false,
                     minLines = 4,
-                    modifier = Modifier.fillMaxWidth()
                 )
             }
 
             CardSection(stringResource(R.string.network_section_postcmds), visible = shown(NetEditSection.POSTCMDS)) {
-                OutlinedTextField(
+                KitField(
                     value = postDelayText,
                     onValueChange = { postDelayText = it.filter { c -> c.isDigit() } },
-                    label = { Text(stringResource(R.string.network_command_delay_label)) },
-                    modifier = Modifier.fillMaxWidth(),
-                    supportingText = {
-                        Text(stringResource(R.string.network_command_delay_desc))
-                    },
-                    singleLine = true,
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done, keyboardType = KeyboardType.Number),
+                    label = stringResource(R.string.network_command_delay_label),
+                    kind = FieldKind.NUMBER,
+                    hint = stringResource(R.string.network_command_delay_desc),
+                    imeAction = ImeAction.Done,
                 )
 
-                OutlinedTextField(
+                KitField(
                     value = serviceAuthCommand,
                     onValueChange = { serviceAuthCommand = it },
-                    label = { Text(stringResource(R.string.network_service_auth_label)) },
-                    modifier = Modifier.fillMaxWidth(),
-                    supportingText = {
-                        Text(stringResource(R.string.network_service_auth_hint))
-                    }
+                    label = stringResource(R.string.network_service_auth_label),
+                    hint = stringResource(R.string.network_service_auth_hint),
+                    singleLine = false,
                 )
 
                 Text(
@@ -1471,15 +1456,13 @@ fun NetworkEditScreen(
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
-                OutlinedTextField(
+                KitField(
                     value = autoCommandsText,
                     onValueChange = { autoCommandsText = it },
-                    label = { Text(stringResource(R.string.network_section_postcmds)) },
+                    label = stringResource(R.string.network_section_postcmds),
+                    hint = stringResource(R.string.network_commands_hint),
+                    singleLine = false,
                     minLines = 3,
-                    modifier = Modifier.fillMaxWidth(),
-                    supportingText = {
-                        Text(stringResource(R.string.network_commands_hint))
-                    }
                 )
             }
 
@@ -1572,13 +1555,13 @@ fun NetworkEditScreen(
                             Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(12.dp)
                         ) {
-                            OutlinedTextField(
+                            KitField(
                                 value = proxyHost,
                                 onValueChange = { proxyHost = it.trim() },
-                                label = { Text(stringResource(R.string.network_proxy_host_label)) },
-                                singleLine = true,
+                                label = stringResource(R.string.network_proxy_host_label),
                                 modifier = Modifier.weight(1f),
-                                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next, keyboardType = KeyboardType.Uri)
+                                kind = FieldKind.HOST,
+                                imeAction = ImeAction.Next,
                             )
                             OutlinedTextField(
                                 value = proxyPort,
@@ -1601,13 +1584,12 @@ fun NetworkEditScreen(
 
                         // RFC 1929 user/pass auth applies to SOCKS5 only. For SOCKS4a the
                         // username is sent as the USERID field and the password is ignored.
-                        OutlinedTextField(
+                        KitField(
                             value = proxyUsername,
                             onValueChange = { proxyUsername = it },
-                            label = { Text(stringResource(R.string.network_proxy_username_label)) },
-                            singleLine = true,
-                            modifier = Modifier.fillMaxWidth(),
-                            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next, autoCorrectEnabled = false)
+                            label = stringResource(R.string.network_proxy_username_label),
+                            kind = FieldKind.PLAIN,
+                            imeAction = ImeAction.Next,
                         )
                         AnimatedVisibility(visible = proxyType == ProxyType.SOCKS5) {
                             var showProxyPassword by remember { mutableStateOf(false) }

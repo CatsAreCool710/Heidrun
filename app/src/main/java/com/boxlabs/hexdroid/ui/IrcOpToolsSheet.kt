@@ -103,24 +103,24 @@ internal fun IrcOpToolsSheet(netName: String, onSend: (String) -> Unit, onDismis
 
             // Target / Reason fields
             Heading(stringResource(R.string.chat_target_label), style = androidx.compose.material3.LocalTextStyle.current, fontWeight = FontWeight.Bold)
-            OutlinedTextField(
-                value = opTarget, onValueChange = { opTarget = it },
-                modifier = Modifier.fillMaxWidth(), singleLine = true,
-                label = { Text(stringResource(R.string.chat_nick_mask_label)) },
-                keyboardOptions = KeyboardOptions(autoCorrectEnabled = false)
+            KitField(
+                value = opTarget,
+                onValueChange = { opTarget = it },
+                label = stringResource(R.string.chat_nick_mask_label),
+                kind = FieldKind.PLAIN,
             )
-            OutlinedTextField(
-                value = opReason, onValueChange = { opReason = it },
-                modifier = Modifier.fillMaxWidth(), singleLine = true,
-                label = { Text(stringResource(R.string.chat_reason)) }
+            KitField(
+                value = opReason,
+                onValueChange = { opReason = it },
+                label = stringResource(R.string.chat_reason),
             )
             // Duration for the timed *-line / shun commands. Format is server-specific
             // (e.g. "1d", "2h", "30" minutes); "0" usually means permanent.
-            OutlinedTextField(
-                value = opDuration, onValueChange = { opDuration = it },
-                modifier = Modifier.fillMaxWidth(), singleLine = true,
-                label = { Text(stringResource(R.string.chat_duration_label)) },
-                supportingText = { Text(stringResource(R.string.chat_duration_hint)) }
+            KitField(
+                value = opDuration,
+                onValueChange = { opDuration = it },
+                label = stringResource(R.string.chat_duration_label),
+                hint = stringResource(R.string.chat_duration_hint),
             )
 
             // Kill / K-line / Z-line
@@ -189,10 +189,10 @@ internal fun IrcOpToolsSheet(netName: String, onSend: (String) -> Unit, onDismis
 
             // Force join/part
             Heading(stringResource(R.string.chat_force_joinpart), style = androidx.compose.material3.LocalTextStyle.current, fontWeight = FontWeight.Bold)
-            OutlinedTextField(
-                value = opServer, onValueChange = { opServer = it },
-                modifier = Modifier.fillMaxWidth(), singleLine = true,
-                label = { Text(stringResource(R.string.chat_channel_label)) }
+            KitField(
+                value = opServer,
+                onValueChange = { opServer = it },
+                label = stringResource(R.string.chat_channel_label),
             )
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -212,10 +212,10 @@ internal fun IrcOpToolsSheet(netName: String, onSend: (String) -> Unit, onDismis
 
             // Broadcast messages
             Heading(stringResource(R.string.chat_broadcast), style = androidx.compose.material3.LocalTextStyle.current, fontWeight = FontWeight.Bold)
-            OutlinedTextField(
-                value = opMessage, onValueChange = { opMessage = it },
-                modifier = Modifier.fillMaxWidth(), singleLine = true,
-                label = { Text(stringResource(R.string.chat_message_label)) }
+            KitField(
+                value = opMessage,
+                onValueChange = { opMessage = it },
+                label = stringResource(R.string.chat_message_label),
             )
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),

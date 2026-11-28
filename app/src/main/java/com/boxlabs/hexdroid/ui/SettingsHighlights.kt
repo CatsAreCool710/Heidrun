@@ -48,16 +48,16 @@ item(key = "set_42") { SettingToggle(stringResource(R.string.setting_highlight_o
 
 item(key = "set_43") {
     var wordsText by remember(s.extraHighlightWords) { mutableStateOf(s.extraHighlightWords.joinToString("\n")) }
-    OutlinedTextField(
+    KitField(
         value = wordsText,
         onValueChange = { v ->
             wordsText = v
             val words = v.lines().map { it.trim() }.filter { it.isNotBlank() }.distinct()
             onUpdate { copy(extraHighlightWords = words) }
         },
-        label = { Text(stringResource(R.string.setting_extra_highlights)) },
+        label = stringResource(R.string.setting_extra_highlights),
+        singleLine = false,
         minLines = 3,
-        modifier = Modifier.fillMaxWidth()
     )
 }
 

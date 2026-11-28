@@ -74,31 +74,25 @@ internal fun LazyListScope.ircSettings(
 if (onePage) item(key = "hdr_IRC") { OnePageHeader(SettingsCategory.IRC) }
 item(key = "irc_hdr_sent") { SettingsSubheading(stringResource(R.string.irc_group_sent)) }
 item(key = "set_48") {
-    OutlinedTextField(
+    KitField(
         value = s.quitMessage,
         onValueChange = { v -> onUpdate { copy(quitMessage = v) } },
-        label = { Text(stringResource(R.string.setting_quit_message)) },
-        modifier = Modifier.fillMaxWidth(),
-        singleLine = true
+        label = stringResource(R.string.setting_quit_message),
     )
 }
 item(key = "set_49") {
-    OutlinedTextField(
+    KitField(
         value = s.partMessage,
         onValueChange = { v -> onUpdate { copy(partMessage = v) } },
-        label = { Text(stringResource(R.string.setting_part_message)) },
-        modifier = Modifier.fillMaxWidth(),
-        singleLine = true
+        label = stringResource(R.string.setting_part_message),
     )
 }
 item(key = "sysinfo_format") {
-    OutlinedTextField(
+    KitField(
         value = s.sysinfoFormat,
         onValueChange = { v -> onUpdate { copy(sysinfoFormat = v) } },
-        label = { Text(stringResource(R.string.setting_sysinfo_format)) },
-        supportingText = { Text(stringResource(R.string.setting_sysinfo_format_desc)) },
-        modifier = Modifier.fillMaxWidth(),
-        singleLine = true
+        label = stringResource(R.string.setting_sysinfo_format),
+        hint = stringResource(R.string.setting_sysinfo_format_desc),
     )
 }
 item(key = "np_format") {

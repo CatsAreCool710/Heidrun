@@ -608,12 +608,10 @@ private fun OtrControls(
         KitButton(label = stringResource(R.string.enc_otr_reply), onClick = { onAnswer(answer.trim()); answer = "" }, modifier = Modifier.fillMaxWidth(), enabled = answer.isNotBlank(), style = ButtonStyle.FILLED)
     } else {
         Heading(stringResource(R.string.enc_otr_verify_heading), style = MaterialTheme.typography.labelMedium, fontWeight = null)
-        OutlinedTextField(
+        KitField(
             value = question,
             onValueChange = { question = it },
-            label = { Text(stringResource(R.string.enc_otr_question)) },
-            singleLine = true,
-            modifier = Modifier.fillMaxWidth(),
+            label = stringResource(R.string.enc_otr_question),
         )
         var showAnswer by remember { mutableStateOf(false) }
         OutlinedTextField(

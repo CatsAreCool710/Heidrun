@@ -152,12 +152,11 @@ fun ListScreen(
                 item(key = "filters") {
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     // Search field
-                    OutlinedTextField(
+                    KitField(
                         value = state.listFilter,
                         onValueChange = onFilterChange,
-                        label = { Text(stringResource(R.string.list_search_hint)) },
-                        singleLine = true,
-                        modifier = Modifier.fillMaxWidth().focusRequester(searchFocus),
+                        label = stringResource(R.string.list_search_hint),
+                        modifier = Modifier.focusRequester(searchFocus),
                     )
 
                     // User count range filter

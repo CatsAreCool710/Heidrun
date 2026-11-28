@@ -90,20 +90,16 @@ item(key = "set_41") {
         Spacer(Modifier.height(8.dp))
         var newName by remember { mutableStateOf("") }
         var newExpansion by remember { mutableStateOf("") }
-        OutlinedTextField(
+        KitField(
             value = newName,
             onValueChange = { newName = it },
-            label = { Text(stringResource(R.string.settings_alias_name)) },
-            singleLine = true,
-            modifier = Modifier.fillMaxWidth(),
+            label = stringResource(R.string.settings_alias_name),
         )
         Spacer(Modifier.height(4.dp))
-        OutlinedTextField(
+        KitField(
             value = newExpansion,
             onValueChange = { newExpansion = it },
-            label = { Text(stringResource(R.string.settings_alias_expansion)) },
-            singleLine = true,
-            modifier = Modifier.fillMaxWidth(),
+            label = stringResource(R.string.settings_alias_expansion),
         )
         Spacer(Modifier.height(4.dp))
         val cleanName = newName.trim().removePrefix("/").lowercase()

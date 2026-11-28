@@ -330,12 +330,11 @@ internal fun ChannelListsSheet(
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            OutlinedTextField(
+                            KitField(
                                 value = banInput,
                                 onValueChange = { banInput = it },
-                                label = { Text(stringResource(R.string.chat_add_mask)) },
-                                singleLine = true,
-                                modifier = Modifier.weight(1f)
+                                label = stringResource(R.string.chat_add_mask),
+                                modifier = Modifier.weight(1f),
                             )
                             KitButton(label = stringResource(R.string.chat_add), onClick = {
                                     val mask = banInput.trim()

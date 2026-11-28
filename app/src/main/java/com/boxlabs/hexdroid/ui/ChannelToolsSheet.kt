@@ -169,12 +169,12 @@ internal fun ChannelToolsSheet(
                 // Topic
                 if (canTopic) {
                     Heading(stringResource(R.string.chat_topic_panel), style = androidx.compose.material3.LocalTextStyle.current, fontWeight = FontWeight.Bold)
-                    OutlinedTextField(
+                    KitField(
                         value = opsTopic,
                         onValueChange = { onOpsTopicChange(it) },
-                        modifier = Modifier.fillMaxWidth(),
+                        label = stringResource(R.string.chat_new_topic),
+                        singleLine = false,
                         maxLines = 4,
-                        label = { Text(stringResource(R.string.chat_new_topic)) }
                     )
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         KitButton(label = stringResource(R.string.set), onClick = {
@@ -276,13 +276,12 @@ internal fun ChannelToolsSheet(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        OutlinedTextField(
+                        KitField(
                             value = keyInput,
                             onValueChange = { keyInput = it },
+                            label = stringResource(R.string.chat_key_password_label),
                             modifier = Modifier.weight(1f),
-                            singleLine = true,
-                            label = { Text(stringResource(R.string.chat_key_password_label)) },
-                            keyboardOptions = KeyboardOptions(autoCorrectEnabled = false)
+                            kind = FieldKind.PLAIN,
                         )
                         KitButton(label = setWord, onClick = {
                             val k = keyInput.trim()
@@ -301,13 +300,12 @@ internal fun ChannelToolsSheet(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        OutlinedTextField(
+                        KitField(
                             value = limitInput,
                             onValueChange = { if (it.all { c -> c.isDigit() }) limitInput = it },
+                            label = stringResource(R.string.chat_max_users_label),
                             modifier = Modifier.weight(1f),
-                            singleLine = true,
-                            label = { Text(stringResource(R.string.chat_max_users_label)) },
-                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
+                            kind = FieldKind.NUMBER,
                         )
                         KitButton(label = setWord, onClick = {
                             val l = limitInput.trim()
@@ -322,20 +320,16 @@ internal fun ChannelToolsSheet(
                 // Kick / Ban
                 if (canKick || canBan) {
                     Heading(stringResource(R.string.chat_mode_kick_ban), style = androidx.compose.material3.LocalTextStyle.current, fontWeight = FontWeight.Bold)
-                    OutlinedTextField(
+                    KitField(
                         value = opsNick,
                         onValueChange = { onOpsNickChange(it) },
-                        modifier = Modifier.fillMaxWidth(),
-                        singleLine = true,
-                        label = { Text(stringResource(R.string.chat_nick)) },
-                        keyboardOptions = KeyboardOptions(autoCorrectEnabled = false)
+                        label = stringResource(R.string.chat_nick),
+                        kind = FieldKind.PLAIN,
                     )
-                    OutlinedTextField(
+                    KitField(
                         value = opsReason,
                         onValueChange = { onOpsReasonChange(it) },
-                        modifier = Modifier.fillMaxWidth(),
-                        singleLine = true,
-                        label = { Text(stringResource(R.string.chat_reason)) }
+                        label = stringResource(R.string.chat_reason),
                     )
                     if (canBan) {
                         Text(

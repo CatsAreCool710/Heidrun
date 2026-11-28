@@ -928,12 +928,10 @@ fun TransfersScreen(
                             Heading(stringResource(R.string.transfers_send_file_section), style = MaterialTheme.typography.titleMedium, fontWeight = null)
                         }
                         item {
-                            OutlinedTextField(
+                            KitField(
                                 value = target,
                                 onValueChange = { target = it },
-                                label = { Text(stringResource(R.string.transfers_target_nick)) },
-                                singleLine = true,
-                                modifier = Modifier.fillMaxWidth(),
+                                label = stringResource(R.string.transfers_target_nick),
                             )
                         }
                         item {
@@ -946,12 +944,10 @@ fun TransfersScreen(
                             Heading(stringResource(R.string.transfers_dcc_chat_section), style = MaterialTheme.typography.titleMedium, fontWeight = null)
                         }
                         item {
-                            OutlinedTextField(
+                            KitField(
                                 value = chatTarget,
                                 onValueChange = { chatTarget = it },
-                                label = { Text(stringResource(R.string.transfers_target_nick)) },
-                                singleLine = true,
-                                modifier = Modifier.fillMaxWidth(),
+                                label = stringResource(R.string.transfers_target_nick),
                             )
                         }
                         item {

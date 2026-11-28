@@ -126,13 +126,13 @@ fun RegistrationDialog(
                             style = MaterialTheme.typography.bodyMedium,
                             modifier = Modifier.announcedError(verifyText),
                         )
-                        OutlinedTextField(
+                        KitField(
                             value = code,
                             onValueChange = { code = it },
-                            label = { Text(stringResource(R.string.register_code)) },
-                            singleLine = true,
-                            modifier = Modifier.fillMaxWidth().tvInitialFocus(),
-                            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done, autoCorrectEnabled = false),
+                            label = stringResource(R.string.register_code),
+                            modifier = Modifier.tvInitialFocus(),
+                            kind = FieldKind.PLAIN,
+                            imeAction = ImeAction.Done,
                         )
                     }
 
@@ -152,13 +152,12 @@ fun RegistrationDialog(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                         if (customName) {
-                            OutlinedTextField(
+                            KitField(
                                 value = account,
                                 onValueChange = { account = it },
-                                label = { Text(stringResource(R.string.register_account_optional)) },
-                                singleLine = true,
-                                modifier = Modifier.fillMaxWidth(),
-                                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next, autoCorrectEnabled = false),
+                                label = stringResource(R.string.register_account_optional),
+                                kind = FieldKind.PLAIN,
+                                imeAction = ImeAction.Next,
                             )
                         }
                         OutlinedTextField(

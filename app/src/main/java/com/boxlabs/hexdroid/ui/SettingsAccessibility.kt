@@ -92,12 +92,10 @@ item(key = "set_72") {
 }
 item(key = "set_73") {
     Column(Modifier.fillMaxWidth()) {
-        OutlinedTextField(
+        KitField(
             value = s.speechTemplate,
             onValueChange = { v -> onUpdate { copy(speechTemplate = v) } },
-            label = { Text(stringResource(R.string.setting_speech_template)) },
-            singleLine = true,
-            modifier = Modifier.fillMaxWidth()
+            label = stringResource(R.string.setting_speech_template),
         )
         Text(stringResource(R.string.setting_speech_template_desc), style = MaterialTheme.typography.bodySmall)
     }

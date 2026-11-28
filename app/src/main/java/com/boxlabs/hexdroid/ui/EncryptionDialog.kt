@@ -592,15 +592,7 @@ private fun OtrControls(
         SelectionContainer { Text(fp, style = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace)) }
     }
     if (info.state != OtrBridge.State.ENCRYPTED) return
-    Row(
-        Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(16.dp))
-            .toggleable(value = info.verified, role = Role.Switch, onValueChange = onTrust),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(stringResource(R.string.enc_otr_trust), modifier = Modifier.weight(1f))
-        Switch(checked = info.verified, onCheckedChange = null)
-    }
+    SwitchRow(stringResource(R.string.enc_otr_trust), info.verified, onTrust)
     HorizontalDivider()
     if (info.asked) {
         Text(

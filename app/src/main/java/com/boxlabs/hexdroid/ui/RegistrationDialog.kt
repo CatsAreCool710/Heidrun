@@ -110,21 +110,7 @@ fun RegistrationDialog(
                                 color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         if (password.isNotEmpty()) {
-                            Row(
-                                Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(16.dp)).toggleable(value = savePassword, role = Role.Checkbox, onValueChange = { savePassword = it }),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(4.dp),
-                            ) {
-                                Checkbox(
-                                    checked = savePassword,
-                                    onCheckedChange = null,
-                                    modifier = Modifier.minimumInteractiveComponentSize(),
-                                )
-                                Text(
-                                    stringResource(R.string.register_save_password),
-                                    style = MaterialTheme.typography.bodySmall,
-                                )
-                            }
+                            CheckRow(stringResource(R.string.register_save_password), savePassword, { savePassword = it })
                         }
                     }
 

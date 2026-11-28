@@ -121,20 +121,11 @@ internal fun ChannelEventChips(
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        Row(Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(16.dp)).toggleable(value = prefs.smartFilter, role = Role.Switch, onValueChange = { on -> onChange { p -> p.copy(smartFilter = on) } }), verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f)) {
-                Text(stringResource(R.string.setting_smart_filter))
-                Text(
-                    stringResource(R.string.setting_smart_filter_desc),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            Switch(
-                checked = prefs.smartFilter,
-                onCheckedChange = null,
-                modifier = Modifier.minimumInteractiveComponentSize(),
-            )
-        }
+        SwitchRow(
+            label = stringResource(R.string.setting_smart_filter),
+            checked = prefs.smartFilter,
+            onCheckedChange = { on -> onChange { p -> p.copy(smartFilter = on) } },
+            description = stringResource(R.string.setting_smart_filter_desc),
+        )
     }
 }

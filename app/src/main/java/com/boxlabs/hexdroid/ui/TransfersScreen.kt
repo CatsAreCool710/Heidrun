@@ -1008,19 +1008,12 @@ fun TransfersScreen(
 
                     if (section == TransfersSection.SETTINGS) {
                         item {
-                            Row(
-                                Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(16.dp)).toggleable(value = dccEnabled, role = Role.Switch, onValueChange = { onSetDccEnabled(it) }),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically,
-                            ) {
-                                Text(stringResource(R.string.transfers_enable_dcc))
-                                Switch(
-                                    checked = dccEnabled,
-                                    onCheckedChange = null,
-                                    modifier = Modifier
-                                        .tourTarget(TourTarget.TRANSFERS_ENABLE_DCC).minimumInteractiveComponentSize(),
-                                )
-                            }
+                            SwitchRow(
+                                label = stringResource(R.string.transfers_enable_dcc),
+                                checked = dccEnabled,
+                                onCheckedChange = { onSetDccEnabled(it) },
+                                modifier = Modifier.tourTarget(TourTarget.TRANSFERS_ENABLE_DCC),
+                            )
                         }
 
                         if (dccEnabled) {

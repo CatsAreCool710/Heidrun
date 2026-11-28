@@ -28,6 +28,7 @@ import android.os.PowerManager
 import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -311,6 +312,8 @@ private fun PermissionCard(
             if (!allowed) {
                 OutlinedButton(
                     onClick = onClick,
+                    // On the card, the default border is barely darker than the card itself.
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
                     modifier = Modifier
                         .then(if (firstFocus) Modifier.tvInitialFocus() else Modifier)
                         .focusHighlight(RoundedCornerShape(50))

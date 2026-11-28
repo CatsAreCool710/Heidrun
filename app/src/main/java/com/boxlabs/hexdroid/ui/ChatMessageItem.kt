@@ -463,11 +463,12 @@ internal fun SingleMessageItem(
                                 }
                                 if (started) {
                                     change.consume()
-                                    val newVal = (swipeOffsetX.value + pos.x).coerceIn(0f, 200f)
+                                    val newVal = (swipeOffsetX.value + pos.x).coerceIn(0f, 200.dp.toPx())
                                     scope.launch { swipeOffsetX.snapTo(newVal) }
                                 }
                             }
-                            val triggered = swipeOffsetX.value >= 72f
+                            // In dp, as the dead zone is, so it's the same distance on every screen.
+                            val triggered = swipeOffsetX.value >= 72.dp.toPx()
                             scope.launch {
                                 swipeOffsetX.animateTo(0f,
                                     animationSpec = androidx.compose.animation.core.spring())

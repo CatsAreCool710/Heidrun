@@ -1060,7 +1060,7 @@
     <string name="about_tagline">An accessible, overengineered IRC client for Android</string>
     <string name="about_support_title">Documentation &amp; Support</string>
     <string name="about_support_desc">Guides and help for Heydrun are on its website.</string>
-    <string name="about_credits_title">Contribs</string>
+    <string name="about_credits_title">Contributors</string>
     <string name="about_credits_contribute">Want to contribute?</string>
     <string name="about_doc_getting_started">Getting Started</string>
     <string name="about_doc_getting_started_desc">Connect in three steps, then set up accounts and bouncers.</string>
@@ -1214,7 +1214,7 @@
     <string name="enc_verify_match">Verify this matches what the other party sees.</string>
     <string name="enc_cipher">Cipher</string>
     <string name="enc_agm_desc">Authenticated Group Messaging, shared with HexDroid. One random 256-bit key, with each message authenticated and encrypted. You share the key.</string>
-    <string name="enc_age_desc">Authenticated Group Exchange.  Keys are negotiated automatically and rotate forward. Forward-secrecy for PMs.</string>
+    <string name="enc_age_desc">Authenticated Group Exchange. Keys are negotiated automatically and rotate forward, with forward secrecy for private conversations.</string>
     <string name="enc_fish_desc">Only use FiSH when the other side can\'t speak +AGM or +AGE.</string>
     <string name="enc_otr_desc">Off-the-Record works with irssi-otr, Pidgin and other OTR clients. Each conversation gets fresh keys, so it stays private even if your key is taken later. Nothing to set up first: start it, and their client answers.</string>
     <string name="enc_otr_dormant_key">Off-the-Record is on and encrypts messages here. Your saved %1$s key is kept but stays unused until it ends.</string>
@@ -1397,7 +1397,7 @@
     <string name="vm_no_matches">No matches for \"%1$s\"</string>
     <string name="vm_age_offer">%1$s wants to talk with +AGE end-to-end encryption. Turn it on from the lock menu to encrypt this conversation.</string>
     <string name="vm_sts_secure">STS: %1$s requires TLS - connecting securely on port %2$s</string>
-    <string name="vm_turn_on_data">Please turn on WiFi or Mobile data to auto-reconnect.</string>
+    <string name="vm_turn_on_data">Turn on Wi-Fi or mobile data to reconnect automatically.</string>
     <string name="vm_conn_error">Connection error: %1$s (stack trace in logcat)</string>
     <string name="vm_agmkey_usage">/agm-key gen [target] | set &lt;target&gt; &lt;b64&gt; | clear &lt;target&gt; | info [target]</string>
     <string name="vm_agmkey_gen_needs_target">/agm-key gen needs a target (or run it inside a channel/query)</string>
@@ -1434,7 +1434,7 @@
     <string name="vm_reconnect_halted">Auto-reconnect halted: %1$s (manual reconnect needed)</string>
     <string name="vm_reconnect_halted_auth">Auto-reconnect halted: authentication failed. Fix credentials, then reconnect manually.</string>
     <string name="vm_status_auth_halted">Auth failed — reconnect halted</string>
-    <string name="vm_sasl_keystore_invalid">SASL credentials unavailable. the Android Keystore key was invalidated (this can happen after a biometric or screen-lock change). Connecting without SASL; please re-enter your SASL password in Network Settings to restore services authentication.</string>
+    <string name="vm_sasl_keystore_invalid">SASL login details unavailable. The Android Keystore key was invalidated, which can happen after a biometric or screen lock change. Connecting without SASL; enter your SASL password again in the network\'s settings to log in to services.</string>
     <string name="vm_age_key_warning">+AGE WARNING: %1$s announced a different key (%2$s) to the one pinned for that nick (%3$s). Normal after a reinstall or on a second device, and also what a nick takeover looks like. Their +AGE messages are ignored until you decide. Verify the fingerprint out of band, then: /age trust %1$s  or  /age reject %1$s</string>
 
     <!-- IrcViewModel list/STS/DCC/feedback status -->

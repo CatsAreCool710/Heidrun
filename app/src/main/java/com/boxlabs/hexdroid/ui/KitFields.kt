@@ -21,6 +21,7 @@ package com.boxlabs.hexdroid.ui
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -29,6 +30,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.error
@@ -79,6 +81,7 @@ fun KitField(
     textStyle: androidx.compose.ui.text.TextStyle? = null,
     enabled: Boolean = true,
     announceError: Boolean = false,
+    dense: Boolean = false,
 ) {
     var shown by rememberSaveable { mutableStateOf(false) }
     val keyboard = when (kind) {
@@ -96,7 +99,8 @@ fun KitField(
     OutlinedTextField(
         value = value,
         onValueChange = { onValueChange(if (maxLength != null) it.take(maxLength) else it) },
-        label = { Text(fullLabel) },
+        // Dense: a small label, for a field in a tight space such as the floating window.
+        label = { Text(fullLabel, style = if (dense) MaterialTheme.typography.labelSmall else androidx.compose.material3.LocalTextStyle.current) },
         // An example of what to type, shown while empty; the label still names the field.
         placeholder = placeholder?.let { p -> { Text(p) } },
         // Only a picture: the label says what the field is for.
@@ -133,3 +137,45 @@ fun KitField(
  */
 fun Modifier.fieldError(message: String?): Modifier =
     if (message != null) this.semantics { error(message) } else this
+
+/**
+ * A whole number in [range], typed freely and saved when focus leaves the field or Done is
+ * pressed: out of range, it's brought into range; blank or not a number, it goes back to [value].
+ * Saving on leaving, not on each key, means a half-typed "1" on the way to "120" is never kept.
+ */
+@androidx.compose.runtime.Composable
+fun KitNumberField(
+    value: Int,
+    range: IntRange,
+    onCommit: (Int) -> Unit,
+    label: String,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    hint: String? = null,
+) {
+    var text by androidx.compose.runtime.remember(value) { mutableStateOf(value.toString()) }
+    var focused by androidx.compose.runtime.remember { mutableStateOf(false) }
+    val focusManager = androidx.compose.ui.platform.LocalFocusManager.current
+    val currentValue by androidx.compose.runtime.rememberUpdatedState(value)
+    val currentOnCommit by androidx.compose.runtime.rememberUpdatedState(onCommit)
+    fun commit() {
+        val n = text.toIntOrNull()?.coerceIn(range) ?: currentValue
+        text = n.toString()
+        if (n != currentValue) currentOnCommit(n)
+    }
+    androidx.compose.runtime.DisposableEffect(Unit) { onDispose { if (focused) commit() } }
+    KitField(
+        value = text,
+        onValueChange = { v -> text = v.filter { it.isDigit() }.take(range.last.toString().length) },
+        label = label,
+        modifier = modifier.onFocusChanged { f ->
+            if (focused && !f.isFocused) commit()
+            focused = f.isFocused
+        },
+        kind = FieldKind.NUMBER,
+        hint = hint,
+        imeAction = ImeAction.Done,
+        onImeAction = { focusManager.clearFocus() },
+        enabled = enabled,
+    )
+}

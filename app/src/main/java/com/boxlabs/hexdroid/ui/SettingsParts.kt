@@ -664,51 +664,6 @@ internal fun LanguagePicker(currentCode: String?, onPick: (String) -> Unit) {
     ) { code -> if (code != null) onPick(code) }
 }
 
-/**
- * Numeric setting field. Typing stays local; the value is clamped to [range] and saved
- * when the field loses focus, the user presses Done, or the field leaves the screen.
- */
-@Composable
-internal fun NumberSettingField(
-    value: Int,
-    range: IntRange,
-    onCommit: (Int) -> Unit,
-    label: @Composable () -> Unit,
-    modifier: Modifier = Modifier,
-    enabled: Boolean = true,
-    supportingText: (@Composable () -> Unit)? = null,
-) {
-    var text by remember(value) { mutableStateOf(value.toString()) }
-    var focused by remember { mutableStateOf(false) }
-    val focusManager = LocalFocusManager.current
-    val currentValue by rememberUpdatedState(value)
-    val currentOnCommit by rememberUpdatedState(onCommit)
-
-    fun commit() {
-        val n = text.toIntOrNull()?.coerceIn(range) ?: currentValue
-        text = n.toString()
-        if (n != currentValue) currentOnCommit(n)
-    }
-
-    DisposableEffect(Unit) {
-        onDispose { if (focused) commit() }
-    }
-
-    OutlinedTextField(
-        value = text,
-        onValueChange = { v -> text = v.filter { it.isDigit() }.take(range.last.toString().length) },
-        enabled = enabled,
-        label = label,
-        supportingText = supportingText,
-        singleLine = true,
-        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done),
-        keyboardActions = KeyboardActions(onDone = { focusManager.clearFocus() }),
-        modifier = modifier.onFocusChanged { f ->
-            if (focused && !f.isFocused) commit()
-            focused = f.isFocused
-        },
-    )
-}
 
 @Composable
 internal fun SettingToggle(

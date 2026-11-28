@@ -41,8 +41,7 @@ class AccessibilityKitTest {
         "ui/RegistrationDialog.kt" to 1,   // a flow whose buttons change at each step
     )
     private val toggles = mapOf(
-        "ui/KitRows.kt" to 2,              // the kit's own
-        "ui/script/ScriptsScreen.kt" to 1, // a script's row: its name, badges and status
+        "ui/KitRows.kt" to 2, // the kit's own
     )
 
     private fun count(pattern: Regex): Map<String, Int> =
@@ -67,12 +66,9 @@ class AccessibilityKitTest {
      */
     private val rawButtons = mapOf(
         "ui/KitButtons.kt" to 4, "ui/KitDialogs.kt" to 3, "ui/KitStructure.kt" to 1,  // the kit's own
-        "ui/ChatRows.kt" to 1,  // Load older messages, whose label gives way to a spinner while loading
     )
     private val rawFields = mapOf(
-        "ui/KitFields.kt" to 1, "ui/KitRows.kt" to 1,  // the kit's own
-        "ui/FloatingChat.kt" to 1,                   // the floating window's compact message box
-        "ui/SettingsParts.kt" to 1,                  // NumberSettingField, a shared field of its own
+        "ui/KitFields.kt" to 1, "ui/KitRows.kt" to 1, // the kit's own
     )
 
     private fun atMost(allowed: Map<String, Int>, found: Map<String, Int>): List<String> =

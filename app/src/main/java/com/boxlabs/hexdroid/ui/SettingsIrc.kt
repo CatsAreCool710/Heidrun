@@ -172,11 +172,11 @@ item(key = "set_56") {
         Text(stringResource(R.string.setting_reconnect_interval), style = MaterialTheme.typography.titleSmall)
         Text(stringResource(R.string.setting_reconnect_interval_desc), style = MaterialTheme.typography.bodySmall)
         Spacer(Modifier.height(8.dp))
-        NumberSettingField(
+        KitNumberField(
             value = s.autoReconnectDelaySec,
             range = 5..600,
             onCommit = { n -> onUpdate { copy(autoReconnectDelaySec = n) } },
-            label = { Text(stringResource(R.string.setting_seconds)) },
+            label = stringResource(R.string.setting_seconds),
             enabled = s.autoReconnectEnabled,
             modifier = Modifier.widthIn(max = 180.dp)
         )
@@ -213,11 +213,11 @@ item(key = "set_50") {
         }
         if (s.autoAwayEnabled) {
             Spacer(Modifier.height(8.dp))
-            NumberSettingField(
+            KitNumberField(
                 value = s.autoAwayMinutes,
                 range = 1..240,
                 onCommit = { n -> onUpdate { copy(autoAwayMinutes = n) } },
-                label = { Text(stringResource(R.string.setting_auto_away_minutes)) },
+                label = stringResource(R.string.setting_auto_away_minutes),
                 modifier = Modifier.widthIn(max = 220.dp),
             )
             Spacer(Modifier.height(8.dp))

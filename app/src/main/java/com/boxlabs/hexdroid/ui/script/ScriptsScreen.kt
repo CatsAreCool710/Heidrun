@@ -83,6 +83,7 @@ import com.boxlabs.hexdroid.ui.Heading
 import com.boxlabs.hexdroid.ui.KitButton
 import com.boxlabs.hexdroid.ui.KitDialog
 import com.boxlabs.hexdroid.ui.KitField
+import com.boxlabs.hexdroid.ui.SwitchRow
 import com.boxlabs.hexdroid.ui.focusHighlight
 import com.boxlabs.hexdroid.ui.tvInitialFocus
 import androidx.compose.ui.text.font.FontFamily
@@ -237,22 +238,20 @@ private fun ScriptRow(
 ) {
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(12.dp)) {
-            Row(Modifier.focusHighlight(RoundedCornerShape(16.dp)).toggleable(value = s.enabled, role = Role.Switch, onValueChange = { onToggle(s.name, it) }), verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f)) {
+            // The name, then its badges and how it's doing, all read as the one switch.
+            SwitchRow(
+                label = s.name,
+                checked = s.enabled,
+                onCheckedChange = { onToggle(s.name, it) },
+                extra = {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Text(s.name, fontWeight = FontWeight.SemiBold)
                         ExtBadge(s.ext)
                         if (s.game) GameBadge()
                     }
                     Spacer(Modifier.height(4.dp))
                     StatusPill(s)
-                }
-                Switch(
-                    checked = s.enabled,
-                    onCheckedChange = null,
-                    modifier = Modifier.minimumInteractiveComponentSize(),
-                )
-            }
+                },
+            )
             // Show the load error in full
             if (s.enabled && !s.ok) {
                 Spacer(Modifier.height(6.dp))

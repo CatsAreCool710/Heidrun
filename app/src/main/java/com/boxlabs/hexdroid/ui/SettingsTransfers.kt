@@ -93,24 +93,24 @@ item(key = "set_89") {
 }
 
 item(key = "set_90") {
-    NumberSettingField(
+    KitNumberField(
         value = s.dccIncomingPortMin,
         range = 1..65535,
         onCommit = { n ->
             onUpdate { copy(dccIncomingPortMin = n, dccIncomingPortMax = maxOf(dccIncomingPortMax, n)) }
         },
-        label = { Text(stringResource(R.string.setting_incoming_port_min)) },
+        label = stringResource(R.string.setting_incoming_port_min),
     )
 }
 
 item(key = "set_91") {
-    NumberSettingField(
+    KitNumberField(
         value = s.dccIncomingPortMax,
         range = 1..65535,
         onCommit = { n ->
             onUpdate { copy(dccIncomingPortMax = n, dccIncomingPortMin = minOf(dccIncomingPortMin, n)) }
         },
-        label = { Text(stringResource(R.string.setting_incoming_port_max)) },
+        label = stringResource(R.string.setting_incoming_port_max),
     )
 }
 

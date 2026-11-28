@@ -74,6 +74,7 @@ fun SwitchRow(
     disabledReason: String? = null,
     tag: String? = null,
     compact: Boolean = false,
+    extra: (@Composable () -> Unit)? = null,
 ) {
     // Compact: smaller text and switch, for several side by side on a list row.
     val shape = RoundedCornerShape(if (compact) 8.dp else 16.dp)
@@ -95,7 +96,11 @@ fun SwitchRow(
                 modifier = Modifier.weight(1f).padding(end = 8.dp),
             )
         } else {
-            RowText(label, description, disabledReason, enabled, Modifier.weight(1f).padding(end = 12.dp))
+            // [extra] below the label, such as badges and a status, read as part of the row.
+            Column(Modifier.weight(1f).padding(end = 12.dp)) {
+                RowText(label, description, disabledReason, enabled, Modifier)
+                extra?.invoke()
+            }
         }
         Switch(
             checked = checked, onCheckedChange = null, enabled = enabled,

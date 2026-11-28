@@ -51,11 +51,11 @@ item(key = "set_83") {
         Text(stringResource(R.string.setting_history_limit), style = MaterialTheme.typography.titleSmall)
         Text(stringResource(R.string.setting_history_limit_desc), style = MaterialTheme.typography.bodySmall)
         Spacer(Modifier.height(8.dp))
-        NumberSettingField(
+        KitNumberField(
             value = s.ircHistoryLimit,
             range = 0..500,
             onCommit = { n -> onUpdate { copy(ircHistoryLimit = n) } },
-            label = { Text(stringResource(R.string.setting_messages)) },
+            label = stringResource(R.string.setting_messages),
         )
     }
 }

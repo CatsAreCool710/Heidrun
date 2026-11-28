@@ -304,22 +304,22 @@ private fun FloatingComposer(
 ) {
   Row(verticalAlignment = Alignment.Bottom, modifier = Modifier.fillMaxWidth()) {
     var text by remember { mutableStateOf("") }
-    OutlinedTextField(
+    // A label rather than a placeholder, so the field keeps its name once text is typed.
+    KitField(
         value = text,
         onValueChange = { text = it.replace("\n", "") },
+        label = stringResource(R.string.bubble_message_hint),
         modifier = Modifier
             .weight(1f)
             .padding(horizontal = 4.dp, vertical = 2.dp)
             .onFocusChanged { onKeyboard(it.isFocused) },
-        singleLine = true,
         textStyle = TextStyle(fontSize = 13.sp),
-        // A label rather than a placeholder, so the field keeps its name once text is typed.
-        label = { Text(stringResource(R.string.bubble_message_hint), style = MaterialTheme.typography.labelSmall) },
-        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
-        keyboardActions = KeyboardActions(onSend = {
+        dense = true,
+        imeAction = ImeAction.Send,
+        onImeAction = {
             val t = text.trim()
             if (t.isNotEmpty()) { onSend(t); text = "" }
-        }),
+        },
     )
     // A Send button too, for keyboards without a send key and for screen readers.
     if (text.isNotBlank()) {

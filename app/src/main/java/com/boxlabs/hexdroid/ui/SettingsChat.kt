@@ -323,11 +323,11 @@ item(key = "set_39") {
             onUpdate { copy(pasteGuardEnabled = !pasteGuardEnabled) }
         }
         Spacer(Modifier.height(8.dp))
-        NumberSettingField(
+        KitNumberField(
             value = s.pasteGuardLines,
             range = 1..50,
             onCommit = { n -> onUpdate { copy(pasteGuardLines = n) } },
-            label = { Text(stringResource(R.string.setting_paste_guard_lines)) },
+            label = stringResource(R.string.setting_paste_guard_lines),
             enabled = s.pasteGuardEnabled,
             modifier = Modifier.widthIn(max = 220.dp),
         )

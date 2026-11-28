@@ -150,26 +150,21 @@ item(key = "set_76") {
 }
 
 item(key = "set_77") {
-    NumberSettingField(
+    KitNumberField(
         value = s.retentionDays,
         range = 0..365,
         onCommit = { n -> onUpdate { copy(retentionDays = n) } },
-        label = { Text(stringResource(R.string.setting_retention_days)) },
-        supportingText = {
-            Text(
-                if (s.retentionDays <= 0) stringResource(R.string.setting_retention_forever)
-                else stringResource(R.string.setting_retention_days_hint)
-            )
-        },
+        label = stringResource(R.string.setting_retention_days),
+        hint = if (s.retentionDays <= 0) stringResource(R.string.setting_retention_forever) else stringResource(R.string.setting_retention_days_hint),
     )
 }
 
 item(key = "set_78") {
-    NumberSettingField(
+    KitNumberField(
         value = s.maxScrollbackLines,
         range = 200..5000,
         onCommit = { n -> onUpdate { copy(maxScrollbackLines = n) } },
-        label = { Text(stringResource(R.string.setting_max_scrollback)) },
+        label = stringResource(R.string.setting_max_scrollback),
     )
 }
 

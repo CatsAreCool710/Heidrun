@@ -54,6 +54,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -69,6 +70,7 @@ import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.onClick
@@ -234,8 +236,9 @@ internal fun NickActionsSheet(
                                     overflow = TextOverflow.Ellipsis,
                                     modifier = Modifier
                                         .padding(top = 2.dp)
+                                        .minimumInteractiveComponentSize()
                                         .focusHighlight(RoundedCornerShape(4.dp))
-                                        .clickable { runCatching { sheetUri.openUri(hp) } },
+                                        .clickable(role = Role.Button) { runCatching { sheetUri.openUri(hp) } },
                                 )
                             }
                         }
@@ -278,7 +281,7 @@ internal fun NickActionsSheet(
                             .fillMaxWidth()
                             .focusHighlight(RoundedCornerShape(8.dp))
                             // Disabled rows say so, rather than only looking faded.
-                            .clickable(enabled = enabled, onClick = onClick)
+                            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
                             .padding(horizontal = 16.dp, vertical = 12.dp)
                             .alpha(if (enabled) 1f else 0.38f),
                         verticalAlignment = Alignment.CenterVertically,

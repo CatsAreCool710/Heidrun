@@ -191,7 +191,7 @@ internal fun MessageActionsSheet(
                         leadingContent = {
                             Icon(Icons.Filled.EmojiEmotions, contentDescription = null)
                         },
-                        modifier = Modifier.focusHighlight().clickable {
+                        modifier = Modifier.focusHighlight().clickable(role = Role.Button) {
                             onReactionDetailsChange(ReactionDetailsTarget(ctxMsg.id, null))
                             onLongPressedMessageChange(null)
                         }
@@ -204,7 +204,7 @@ internal fun MessageActionsSheet(
                         leadingContent = {
                             Icon(Icons.AutoMirrored.Filled.Send, contentDescription = null)
                         },
-                        modifier = Modifier.focusHighlight().clickable {
+                        modifier = Modifier.focusHighlight().clickable(role = Role.Button) {
                             // "//" keeps a line that starts with "/" from running as a command.
                             onSend(
                                 when {
@@ -224,7 +224,7 @@ internal fun MessageActionsSheet(
                         leadingContent = {
                             Icon(Icons.AutoMirrored.Filled.Reply, contentDescription = null)
                         },
-                        modifier = Modifier.focusHighlight().clickable {
+                        modifier = Modifier.focusHighlight().clickable(role = Role.Button) {
                             onPendingReplyChange(ctxMsg)
                             onLongPressedMessageChange(null)
                         }
@@ -257,7 +257,7 @@ internal fun MessageActionsSheet(
                             Icon(Icons.Default.Delete, contentDescription = null)
                         },
                         modifier = if (redactId != null) {
-                            Modifier.focusHighlight().clickable {
+                            Modifier.focusHighlight().clickable(role = Role.Button) {
                                 onConfirmRedactChange(Triple(selNetId, selBufName, redactId))
                                 onLongPressedMessageChange(null)
                             }
@@ -272,7 +272,7 @@ internal fun MessageActionsSheet(
                     leadingContent = {
                         Icon(Icons.Default.ContentCopy, contentDescription = null)
                     },
-                    modifier = Modifier.focusHighlight().clickable {
+                    modifier = Modifier.focusHighlight().clickable(role = Role.Button) {
                         scope.launch {
                             clipboard.setClipEntry(
                                 android.content.ClipData.newPlainText("", plainCtx).toClipEntry()
@@ -289,7 +289,7 @@ internal fun MessageActionsSheet(
                     leadingContent = {
                         Icon(Icons.Default.ContentCopy, contentDescription = null)
                     },
-                    modifier = Modifier.focusHighlight().clickable {
+                    modifier = Modifier.focusHighlight().clickable(role = Role.Button) {
                         val m = longPressedMessage
                         onLongPressedMessageChange(null)
                         onCopyRangeModeChange(true)
@@ -308,7 +308,7 @@ internal fun MessageActionsSheet(
                         leadingContent = {
                             Icon(Icons.Default.Link, contentDescription = null)
                         },
-                        modifier = Modifier.focusHighlight().clickable {
+                        modifier = Modifier.focusHighlight().clickable(role = Role.Button) {
                             onLongPressedMessageChange(null)
                             runCatching { uriHandler.openUri(url) }
                         }

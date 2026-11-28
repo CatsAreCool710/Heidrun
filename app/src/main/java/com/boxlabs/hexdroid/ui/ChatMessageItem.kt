@@ -861,7 +861,7 @@ internal fun ReactionDetailsSheet(
                                 )
                             }
                         },
-                        modifier = Modifier.focusHighlight().clickable { onNickClick(nick) },
+                        modifier = Modifier.focusHighlight().clickable(role = Role.Button) { onNickClick(nick) },
                     )
                 }
             }

@@ -527,7 +527,7 @@ internal fun CommandHints(
                         modifier = Modifier
                             .fillMaxWidth()
                             .focusHighlight(RoundedCornerShape(8.dp))
-                            .clickable { onPick("/${cmd.name} ") }
+                            .clickable(role = Role.Button) { onPick("/${cmd.name} ") }
                             .padding(horizontal = 12.dp, vertical = 7.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -643,7 +643,7 @@ internal fun SubCommandHints(
                         modifier = Modifier
                             .fillMaxWidth()
                             .focusHighlight()
-                            .clickable { onPick("/$parentCmd ${cmd.name} ") }
+                            .clickable(role = Role.Button) { onPick("/$parentCmd ${cmd.name} ") }
                             .padding(horizontal = 12.dp, vertical = 7.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -766,7 +766,7 @@ internal fun NickHints(
                         modifier = Modifier
                             .fillMaxWidth()
                             .focusHighlight()
-                            .clickable {
+                            .clickable(role = Role.Button) {
                                 val baseNickText = base(nick)
                                 val completion = if (inputText.trimStart().startsWith("@$prefix", ignoreCase = true) &&
                                                      inputText.trimStart().length <= prefix.length + 1)

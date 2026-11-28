@@ -105,89 +105,69 @@ fun MetadataEditorDialog(
     val colorPreview: Color? = if (colorText.length == 6 && colorValid)
         runCatching { Color("ff$colorText".toLong(16)) }.getOrNull() else null
 
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.metadata_editor_title)) },
-        text = {
-            Column(
-                Modifier.verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                Text(
-                    stringResource(R.string.metadata_editor_subtitle),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                for (f in fields) {
-                    if (f.key == "color") {
-                        Row(
-                            Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            OutlinedTextField(
-                                value = edited[f.key] ?: "",
-                                onValueChange = { edited[f.key] = it },
-                                label = { Text(stringResource(f.labelRes)) },
-                                singleLine = true,
-                                isError = !colorValid,
-                                supportingText = if (!colorValid) {
-                                    { Text(stringResource(R.string.metadata_color_hint)) }
-                                } else null,
-                                modifier = Modifier.weight(1f),
-                            )
-                            if (colorPreview != null) {
-                                Surface(
-                                    color = colorPreview,
-                                    shape = CircleShape,
-                                    modifier = Modifier.size(28.dp),
-                                ) { Box(Modifier) }
-                            }
-                        }
-                    } else {
-                        OutlinedTextField(
-                            value = edited[f.key] ?: "",
-                            onValueChange = { edited[f.key] = it },
-                            label = { Text(stringResource(f.labelRes)) },
-                            singleLine = f.singleLine,
-                            maxLines = if (f.singleLine) 1 else 3,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .then(if (f == fields.first()) Modifier.tvInitialFocus() else Modifier),
-                        )
+    val colorHint = stringResource(R.string.metadata_color_hint)
+    KitDialog(
+        title = stringResource(R.string.metadata_editor_title),
+        onDismiss = onDismiss,
+        contentTakesFocus = true,
+        confirm = DialogAction(stringResource(R.string.save), blockedBy = if (!colorValid) colorHint else null) {
+            for (f in fields) {
+                val newVal = (edited[f.key] ?: "").trim()
+                val oldVal = (serverSeen[f.key] ?: "").trim()
+                if (newVal == oldVal) continue
+                // Empty string clears the key; setOwnMetadata sends SET with no
+                // value, which the server treats as a removal.
+                viewModel.setOwnMetadata(networkId, f.key, newVal.ifBlank { null })
+            }
+            onDismiss()
+        },
+    ) {
+        Text(
+            stringResource(R.string.metadata_editor_subtitle),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        for (f in fields) {
+            val first = Modifier.then(if (f == fields.first()) Modifier.tvInitialFocus() else Modifier)
+            if (f.key == "color") {
+                Row(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    KitField(
+                        value = edited[f.key] ?: "",
+                        onValueChange = { edited[f.key] = it },
+                        label = stringResource(f.labelRes),
+                        modifier = first.weight(1f),
+                        kind = FieldKind.IDENTIFIER,
+                        error = if (!colorValid) colorHint else null,
+                    )
+                    if (colorPreview != null) {
+                        Surface(
+                            color = colorPreview,
+                            shape = CircleShape,
+                            modifier = Modifier.size(28.dp),
+                        ) { Box(Modifier) }
                     }
                 }
-                Text(
-                    stringResource(R.string.metadata_editor_clear_hint),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
+            } else {
+                KitField(
+                    value = edited[f.key] ?: "",
+                    onValueChange = { edited[f.key] = it },
+                    label = stringResource(f.labelRes),
+                    modifier = first,
+                    singleLine = f.singleLine,
+                    maxLines = if (f.singleLine) 1 else 3,
                 )
             }
-        },
-        confirmButton = {
-            TextButton(
-                enabled = colorValid,
-                modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-                onClick = {
-                    for (f in fields) {
-                        val newVal = (edited[f.key] ?: "").trim()
-                        val oldVal = (serverSeen[f.key] ?: "").trim()
-                        if (newVal == oldVal) continue
-                        // Empty string clears the key; setOwnMetadata sends SET with no
-                        // value, which the server treats as a removal.
-                        viewModel.setOwnMetadata(networkId, f.key, newVal.ifBlank { null })
-                    }
-                    onDismiss()
-                },
-            ) { Text(stringResource(R.string.save)) }
-        },
-        dismissButton = {
-            TextButton(
-                onClick = onDismiss,
-                modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-            ) { Text(stringResource(R.string.cancel)) }
-        },
-    )
+        }
+        Text(
+            stringResource(R.string.metadata_editor_clear_hint),
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
 }

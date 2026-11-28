@@ -68,66 +68,47 @@ fun DebugInfoDialog(build: (rawLines: Int) -> String, onDismiss: () -> Unit) {
     var includeRaw by remember { mutableStateOf(false) }
     val report = remember(includeRaw) { runCatching { build(if (includeRaw) DEBUG_RAW_LINES else 0) }.getOrElse { it.toString() } }
 
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.debug_info_title)) },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Row(Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(16.dp)).toggleable(value = includeRaw, role = Role.Switch, onValueChange = { includeRaw = it }), verticalAlignment = Alignment.CenterVertically) {
-                    Column(Modifier.weight(1f)) {
-                        Text(stringResource(R.string.debug_info_raw))
-                        Text(
-                            stringResource(R.string.debug_info_raw_desc, DEBUG_RAW_LINES),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                    Switch(
-                        checked = includeRaw,
-                        onCheckedChange = null,
-                        modifier = Modifier.minimumInteractiveComponentSize(),
-                    )
-                }
-                Surface(
-                    tonalElevation = 2.dp,
-                    shape = RoundedCornerShape(8.dp),
-                    modifier = Modifier.fillMaxWidth().heightIn(max = 320.dp),
-                ) {
-                    SelectionContainer {
-                        Text(
-                            report,
-                            fontFamily = FontFamily.Monospace,
-                            fontSize = 11.sp,
-                            lineHeight = 14.sp,
-                            modifier = Modifier
-                                .verticalScroll(rememberScrollState())
-                                .horizontalScroll(rememberScrollState())
-                                .padding(8.dp),
-                        )
-                    }
-                }
+    // The report scrolls in its own box, so the dialog doesn't.
+    KitDialog(
+        title = stringResource(R.string.debug_info_title),
+        onDismiss = onDismiss,
+        dismissLabel = stringResource(R.string.close),
+        scroll = false,
+        confirm = DialogAction(stringResource(R.string.debug_info_copy)) {
+            copyToClipboard(ctx, report)
+            onDismiss()
+        },
+    ) {
+        SwitchRow(
+            label = stringResource(R.string.debug_info_raw),
+            checked = includeRaw,
+            onCheckedChange = { includeRaw = it },
+            description = stringResource(R.string.debug_info_raw_desc, DEBUG_RAW_LINES),
+        )
+        Surface(
+            tonalElevation = 2.dp,
+            shape = RoundedCornerShape(8.dp),
+            modifier = Modifier.fillMaxWidth().heightIn(max = 320.dp),
+        ) {
+            SelectionContainer {
                 Text(
-                    stringResource(R.string.debug_info_check),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    report,
+                    fontFamily = FontFamily.Monospace,
+                    fontSize = 11.sp,
+                    lineHeight = 14.sp,
+                    modifier = Modifier
+                        .verticalScroll(rememberScrollState())
+                        .horizontalScroll(rememberScrollState())
+                        .padding(8.dp),
                 )
             }
-        },
-        confirmButton = {
-            TextButton(
-                onClick = {
-                    copyToClipboard(ctx, report)
-                    onDismiss()
-                },
-                modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-            ) { Text(stringResource(R.string.debug_info_copy)) }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
-                Text(stringResource(R.string.close))
-            }
-        },
-    )
+        }
+        Text(
+            stringResource(R.string.debug_info_check),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
 }
 
 private fun copyToClipboard(ctx: Context, text: String) {

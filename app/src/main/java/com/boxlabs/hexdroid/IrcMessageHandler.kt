@@ -118,6 +118,12 @@ internal suspend fun IrcClient.handleMessageCommand(
             // ERROR: fatal server message, always followed by connection close
             "ERROR" -> {
                 val message = msg.trailing ?: msg.params.joinToString(" ")
+                // After our own QUIT, ERROR is the server's goodbye ("Closing Link: ... (Client
+                // Quit)"), not an error: the disconnect is ours, said once as Disconnected.
+                if (userClosing) {
+                    sendDisconnectedOnce(message, DisconnectCode.USER_QUIT)
+                    return
+                }
                 send(IrcEvent.ServerError(message))
                 // Emit Disconnected immediately so the reconnect loop doesn't wait for EOF.
                 sendDisconnectedOnce(

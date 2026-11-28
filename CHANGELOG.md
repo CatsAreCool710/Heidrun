@@ -18,6 +18,7 @@ Heydrun's first release under its own name: HexDroid, taken rather too far for s
 - A notice a person sends you notifies as a private message does; a service's, a bouncer's, the server's and a bot's don't.
 - Notify for every message, in a channel's settings, notifies for all of its messages, in a Channel messages category of their own; muting still wins.
 - A reply to one of your messages counts as a mention, so it notifies and sounds as one, even without your nick in it.
+- Disconnecting yourself shows one line, Disconnected, instead of the server's goodbye twice as a "Server error".
 - Connecting and disconnecting are said wherever you are in Heydrun, "Connected to Libera.Chat" and "Disconnected from Libera.Chat", the Networks screen included; in a buffer on screen, its own line with the reason is read instead.
 - Read new messages aloud, on by default, through the screen reader or a text-to-speech voice of its own, with the word order, time, brackets and a template of your choosing. Each buffer can read everything, only mentions, or nothing. Busy buffers can be summarised instead of read line by line. Events and your own messages can be read too.
 - Messages are read the same way when you swipe to them or feel them on a braille display. Brief wording leaves out the time, the "37 of 400" position and user@host on joins. Repeated emoji can be counted ("3 face with tears of joy") or left out.

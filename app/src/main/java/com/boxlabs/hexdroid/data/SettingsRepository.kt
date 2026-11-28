@@ -23,6 +23,12 @@ import java.time.Instant
 private val Context.dataStore by preferencesDataStore(name = "hexdroid_prefs")
 
 
+/**
+ * The backup format this build writes and the newest it reads: bumped when the schema gains fields
+ * whose absence in a round-trip through an older build would silently change behaviour.
+ */
+private const val BACKUP_VERSION = 7
+
 class SettingsRepository(private val ctx: Context) {
 
     val secretStore: SecretStore = SecretStore(ctx.applicationContext)
@@ -304,7 +310,7 @@ class SettingsRepository(private val ctx: Context) {
         val root = JSONObject()
         // version: bumped when the schema gains fields whose absence in a round-trip through
         //   an older build would silently change behaviour.
-        root.put("version", 7)
+        root.put("version", BACKUP_VERSION)
         root.put("minCompatVersion", 1)
         root.put("app", "Heydrun")
         root.put("exportedAt", java.time.Instant.now().toString())
@@ -429,7 +435,7 @@ class SettingsRepository(private val ctx: Context) {
         // import this file.  If minCompatVersion is absent, assume it equals version (old
         // backups that predate this field are version 1 and this build supports version 1).
         val minCompat = root.optInt("minCompatVersion", version)
-        val appBackupVersion = 6  // this build's highest supported backup version
+        val appBackupVersion = BACKUP_VERSION
         if (minCompat > appBackupVersion) {
             throw IllegalArgumentException(
                 "This backup requires a newer version of Heydrun (backup minCompatVersion=$minCompat, app supports up to $appBackupVersion). Please update the app."

@@ -192,7 +192,8 @@ class HexViewParser(body: String) {
     private fun readMods(): ViewProps = modsFrom(readTokens())
     private fun readModsUntilBraceOrEnd(): ViewProps {
         val toks = ArrayList<String>()
-        while (true) { skipSpaces(); if (i >= s.length || s[i] == '{' || s[i] == '\n' || s[i] == '}') break; toks.add(readWord()) }
+        // Quoted values too, so a container's alt can name a group in several words.
+        while (true) { skipSpaces(); if (i >= s.length || s[i] == '{' || s[i] == '\n' || s[i] == '}') break; toks.add(readArg()) }
         return modsFrom(toks)
     }
 

@@ -89,4 +89,15 @@ class TemplateLinesTest {
     fun sysinfoValuesAreNotFilledAgain() {
         assertEquals("{uptime}", sysInfoLine("{device}", parts + ("device" to "{uptime}")))
     }
+
+    @Test
+    fun npTitleCannotHideACommandOrCtcp() {
+        // Formatting in front of a slash, and a CTCP marker, become spaces.
+        val bold = song.copy(title = "\u000F/msg NickServ SET PASSWORD x", artist = "")
+        assertEquals("/msg NickServ SET PASSWORD x", NowPlayingReader.line("{track}", bold))
+        val ctcp = song.copy(title = "\u0001PING 1\u0001", artist = "")
+        assertEquals("np:  PING 1", NowPlayingReader.line("np: {track}", ctcp))
+        // The template's own formatting is kept.
+        assertEquals("\u0002np\u0002 Song", NowPlayingReader.line("\u0002np\u0002 {title}", song))
+    }
 }

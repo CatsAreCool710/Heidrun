@@ -81,8 +81,13 @@ internal object NowPlayingReader {
      * title that contains one is sent as written.
      */
     fun line(format: String, np: NowPlaying): String {
-        val track = if (np.artist.isNotBlank()) "${np.artist} - ${np.title}" else np.title
-        val values = mapOf("track" to track, "title" to np.title, "artist" to np.artist, "album" to np.album, "player" to np.player)
+        // What a media app supplies is never trusted: control characters, which include IRC
+        // formatting and the CTCP marker, and direction marks become spaces, so a title can't hide
+        // a slash behind formatting, send a CTCP or reorder the line. The template keeps its own.
+        fun clean(v: String) = v.map { if (it.isISOControl() || isBidiControl(it)) ' ' else it }.joinToString("")
+        val title = clean(np.title); val artist = clean(np.artist)
+        val track = if (artist.isNotBlank()) "$artist - $title" else title
+        val values = mapOf("track" to track, "title" to title, "artist" to artist, "album" to clean(np.album), "player" to clean(np.player))
         val s = PLACEHOLDER.replace(format.ifBlank { DEFAULT_FORMAT }) { values.getValue(it.groupValues[1]) }
         // One line only: a title can't carry a newline into another command.
         return s.replace('\r', ' ').replace('\n', ' ').trim()

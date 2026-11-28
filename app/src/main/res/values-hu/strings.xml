@@ -1229,7 +1229,7 @@
     <string name="enc_safety_number">Biztonsági szám</string>
     <string name="enc_verify_match">Ellenőrizd, hogy megegyezik azzal, amit a másik fél lát.</string>
     <string name="enc_cipher">Rejtjel</string>
-    <string name="enc_agm_desc">A HexDroid Authenticated Group Messaging megoldása.  Egyetlen 256 bites véletlen kulcs, üzenetenként hitelesített titkosítás. A kulcsot te osztod meg.</string>
+    <string name="enc_agm_desc">Authenticated Group Messaging, a HexDroiddal közösen. Egy véletlen 256 bites kulcs, minden üzenet hitelesítve és titkosítva. A kulcsot te osztod meg.</string>
     <string name="enc_age_desc">Authenticated Group Exchange.  A kulcsok automatikusan egyeztetődnek és előrefelé forognak. Előretitkosítás a privát üzenetekhez.</string>
     <string name="enc_fish_desc">A FiSH-t csak akkor használd, ha a másik fél nem ismeri a +AGM vagy +AGE megoldást.</string>
     <string name="enc_otr_desc">Az Off-the-Record működik az irssi-otr, a Pidgin és más OTR-kliensekkel. Minden beszélgetés új kulcsokat kap, így privát marad akkor is, ha a kulcsodat később ellopják. Előtte nincs teendő: indítsd el, és az ő kliense válaszol.</string>

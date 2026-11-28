@@ -1229,7 +1229,7 @@
     <string name="enc_safety_number">Güvenlik numarası</string>
     <string name="enc_verify_match">Bunun karşı tarafın gördüğüyle eşleştiğini doğrulayın.</string>
     <string name="enc_cipher">Şifre algoritması</string>
-    <string name="enc_agm_desc">HexDroid Authenticated Group Messaging.  Tek bir 256 bitlik rastgele anahtar, mesaj başına kimliği doğrulanmış şifreleme. Anahtarı siz paylaşırsınız.</string>
+    <string name="enc_agm_desc">HexDroid ile ortak Authenticated Group Messaging. Rastgele tek bir 256 bit anahtar; her ileti doğrulanıp şifrelenir. Anahtarı siz paylaşırsınız.</string>
     <string name="enc_age_desc">Authenticated Group Exchange.  Anahtarlar otomatik olarak anlaşılır ve ileriye doğru döner. Özel mesajlar için ileri gizlilik.</string>
     <string name="enc_fish_desc">FiSH kullanımını yalnızca karşı taraf +AGM veya +AGE desteklemiyorsa tercih edin.</string>
     <string name="enc_otr_desc">Off-the-Record; irssi-otr, Pidgin ve diğer OTR istemcileriyle çalışır. Her konuşma yeni anahtarlar alır, bu yüzden anahtarınız sonradan ele geçirilse bile gizli kalır. Önceden ayarlanacak bir şey yok: başlatın, onun istemcisi yanıt verir.</string>

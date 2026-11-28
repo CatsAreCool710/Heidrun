@@ -1229,7 +1229,7 @@
     <string name="enc_safety_number">安全码</string>
     <string name="enc_verify_match">请确认它与对方看到的一致。</string>
     <string name="enc_cipher">加密方式</string>
-    <string name="enc_agm_desc">HexDroid 的 Authenticated Group Messaging。  一把随机的 256 位密钥，对每条消息做带认证的加密。密钥由你自行分享。</string>
+    <string name="enc_agm_desc">与 HexDroid 通用的 Authenticated Group Messaging。一个随机 256 位密钥，每条消息都经过认证加密。密钥由你分享。</string>
     <string name="enc_age_desc">Authenticated Group Exchange。  密钥自动协商并向前轮换，为私聊消息提供前向保密。</string>
     <string name="enc_fish_desc">只有当对方不支持 +AGM 或 +AGE 时才使用 FiSH。</string>
     <string name="enc_otr_desc">Off-the-Record 可与 irssi-otr、Pidgin 等 OTR 客户端配合使用。每次对话都使用新密钥，因此即使你的密钥日后被盗，对话也仍是私密的。无需事先设置：开始后，对方的客户端会响应。</string>

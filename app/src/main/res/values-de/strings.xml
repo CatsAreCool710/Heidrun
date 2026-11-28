@@ -1229,7 +1229,7 @@
     <string name="enc_safety_number">Sicherheitsnummer</string>
     <string name="enc_verify_match">Prüfe, ob dies mit dem übereinstimmt, was die Gegenseite sieht.</string>
     <string name="enc_cipher">Verfahren</string>
-    <string name="enc_agm_desc">HexDroids Authenticated Group Messaging.  Ein zufälliger 256-Bit-Schlüssel, authentifizierte Verschlüsselung pro Nachricht. Den Schlüssel teilst du selbst.</string>
+    <string name="enc_agm_desc">Authenticated Group Messaging, gemeinsam mit HexDroid. Ein zufälliger 256-Bit-Schlüssel, jede Nachricht authentifiziert verschlüsselt. Du teilst den Schlüssel.</string>
     <string name="enc_age_desc">Authenticated Group Exchange.  Schlüssel werden automatisch ausgehandelt und rotieren vorwärts. Forward Secrecy für private Nachrichten.</string>
     <string name="enc_fish_desc">Nutze FiSH nur, wenn die Gegenseite weder +AGM noch +AGE beherrscht.</string>
     <string name="enc_otr_desc">Off-the-Record funktioniert mit irssi-otr, Pidgin und anderen OTR-Clients. Jedes Gespräch bekommt neue Schlüssel und bleibt privat, auch wenn dein Schlüssel später in fremde Hände gerät. Nichts vorher einzurichten: starte es, und der andere Client antwortet.</string>

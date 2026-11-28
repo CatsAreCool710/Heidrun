@@ -1229,7 +1229,7 @@
     <string name="enc_safety_number">보안 번호</string>
     <string name="enc_verify_match">상대방에게 보이는 값과 일치하는지 확인하세요.</string>
     <string name="enc_cipher">암호 방식</string>
-    <string name="enc_agm_desc">HexDroid의 Authenticated Group Messaging.  256비트 난수 키 하나로 메시지마다 인증 암호화를 수행합니다. 키는 직접 공유합니다.</string>
+    <string name="enc_agm_desc">HexDroid와 함께 쓰는 Authenticated Group Messaging입니다. 무작위 256비트 키 하나로 메시지마다 인증 암호화합니다. 키는 직접 공유합니다.</string>
     <string name="enc_age_desc">Authenticated Group Exchange.  키가 자동으로 협상되고 앞으로 교체됩니다. 개인 메시지에 순방향 비밀성을 제공합니다.</string>
     <string name="enc_fish_desc">상대가 +AGM이나 +AGE를 지원하지 않을 때만 FiSH를 사용하세요.</string>
     <string name="enc_otr_desc">Off-the-Record는 irssi-otr, Pidgin 등 OTR 클라이언트와 함께 쓸 수 있습니다. 대화마다 새 키를 쓰므로 나중에 키를 빼앗겨도 대화는 비공개로 남습니다. 미리 설정할 것은 없습니다. 시작하면 상대 클라이언트가 응답합니다.</string>

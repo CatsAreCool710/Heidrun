@@ -1229,7 +1229,7 @@
     <string name="enc_safety_number">رقم الأمان</string>
     <string name="enc_verify_match">تحقّق من أنه يطابق ما يراه الطرف الآخر.</string>
     <string name="enc_cipher">الشيفرة</string>
-    <string name="enc_agm_desc">‏Authenticated Group Messaging من HexDroid.  مفتاح عشوائي واحد بطول 256 بت، وتشفير موثّق لكل رسالة. أنت من يشارك المفتاح.</string>
+    <string name="enc_agm_desc">المراسلة الجماعية الموثّقة، المشتركة مع HexDroid. مفتاح عشوائي واحد بطول 256 بت، وكل رسالة موثّقة ومشفّرة. أنت من يشارك المفتاح.</string>
     <string name="enc_age_desc">‏Authenticated Group Exchange.  تُتفاوض المفاتيح تلقائياً وتتجدد إلى الأمام. سرية تامة للرسائل الخاصة.</string>
     <string name="enc_fish_desc">استخدم FiSH فقط عندما لا يدعم الطرف الآخر +AGM أو +AGE.</string>
     <string name="enc_otr_desc">يعمل Off-the-Record مع irssi-otr وPidgin وعملاء OTR الآخرين. كل محادثة تحصل على مفاتيح جديدة، فتبقى خاصة حتى لو أُخذ مفتاحك لاحقًا. لا شيء تجهّزه أولًا: ابدأها ويجيب عميله.</string>

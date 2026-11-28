@@ -1229,7 +1229,7 @@
     <string name="enc_safety_number">Код безопасности</string>
     <string name="enc_verify_match">Убедитесь, что он совпадает с тем, что видит другая сторона.</string>
     <string name="enc_cipher">Шифр</string>
-    <string name="enc_agm_desc">Authenticated Group Messaging от HexDroid.  Один случайный 256-битный ключ, аутентифицированное шифрование каждого сообщения. Ключ вы передаёте сами.</string>
+    <string name="enc_agm_desc">Authenticated Group Messaging, общий с HexDroid. Один случайный 256-битный ключ, каждое сообщение аутентифицировано и зашифровано. Ключом делитесь вы.</string>
     <string name="enc_age_desc">Authenticated Group Exchange.  Ключи согласуются автоматически и обновляются вперёд. Прямая секретность для личных сообщений.</string>
     <string name="enc_fish_desc">Используйте FiSH только если другая сторона не поддерживает +AGM или +AGE.</string>
     <string name="enc_otr_desc">Off-the-Record работает с irssi-otr, Pidgin и другими клиентами OTR. Каждый разговор получает новые ключи, поэтому остаётся тайным, даже если ваш ключ позже украдут. Заранее ничего настраивать не нужно: начните, и клиент собеседника ответит.</string>

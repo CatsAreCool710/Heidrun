@@ -1213,7 +1213,7 @@
     <string name="enc_safety_number">Safety number</string>
     <string name="enc_verify_match">Verify this matches what the other party sees.</string>
     <string name="enc_cipher">Cipher</string>
-    <string name="enc_agm_desc">HexDroid\'s Authenticated Group Messaging.  One 256-bit random key, per-message authenticated encryption. You share the key.</string>
+    <string name="enc_agm_desc">Authenticated Group Messaging, shared with HexDroid. One random 256-bit key, with each message authenticated and encrypted. You share the key.</string>
     <string name="enc_age_desc">Authenticated Group Exchange.  Keys are negotiated automatically and rotate forward. Forward-secrecy for PMs.</string>
     <string name="enc_fish_desc">Only use FiSH when the other side can\'t speak +AGM or +AGE.</string>
     <string name="enc_otr_desc">Off-the-Record works with irssi-otr, Pidgin and other OTR clients. Each conversation gets fresh keys, so it stays private even if your key is taken later. Nothing to set up first: start it, and their client answers.</string>

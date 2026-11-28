@@ -474,6 +474,10 @@ internal fun ChatMessagesPane(
                             // One line, zero height impact on the art itself.
                             // Attribution row: who posted the block, and a way to read it as
                             // ordinary lines when it isn't really art.
+                            var artZoom by remember(item.key) { mutableFloatStateOf(1f) }
+                            val zoomInLabel = stringResource(R.string.art_zoom_in)
+                            val zoomOutLabel = stringResource(R.string.art_zoom_out)
+                            val zoomResetLabel = stringResource(R.string.art_zoom_reset)
                             Row(
                                 modifier = Modifier.fillMaxWidth().padding(bottom = 1.dp),
                                 verticalAlignment = Alignment.CenterVertically,
@@ -502,6 +506,24 @@ internal fun ChatMessagesPane(
                                         )
                                     }
                                 }
+                                // Zoom without a pinch, for one finger or a stylus; the same as the actions.
+                                for ((symbol, label, zoomIn) in listOf(Triple("−", zoomOutLabel, false), Triple("+", zoomInLabel, true))) {
+                                    val can = if (zoomIn) artZoom < 4f else artZoom > 1f
+                                    Text(
+                                        text = symbol,
+                                        style = MaterialTheme.typography.labelLarge,
+                                        color = if (can) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                                        modifier = Modifier
+                                            .minimumInteractiveComponentSize()
+                                            .clip(RoundedCornerShape(4.dp))
+                                            .focusHighlight(RoundedCornerShape(4.dp))
+                                            .clickable(role = Role.Button) {
+                                                artZoom = if (zoomIn) (artZoom * 1.5f).coerceAtMost(4f) else (artZoom / 1.5f).coerceAtLeast(1f)
+                                            }
+                                            .semantics { contentDescription = label }
+                                            .padding(horizontal = 6.dp),
+                                    )
+                                }
                                 Text(
                                     text = stringResource(R.string.chat_art_show_as_text),
                                     style = MaterialTheme.typography.labelSmall,
@@ -520,10 +542,6 @@ internal fun ChatMessagesPane(
                             val artScroll = rememberScrollState()
                             // Pinch with two fingers to zoom, up to 4x; one finger still scrolls
                             // the chat. Zoom in and out are also actions, for switch users.
-                            var artZoom by remember(item.key) { mutableFloatStateOf(1f) }
-                            val zoomInLabel = stringResource(R.string.art_zoom_in)
-                            val zoomOutLabel = stringResource(R.string.art_zoom_out)
-                            val zoomResetLabel = stringResource(R.string.art_zoom_reset)
                             Box(
                                 Modifier
                                     .fillMaxWidth()

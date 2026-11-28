@@ -1495,6 +1495,8 @@
     <string name="core_legacy_encoding">已自动检测到旧式字符编码：%1$s — 你可以在网络设置中明确指定</string>
     <string name="core_nick_in_use_alt">昵称已被占用；正在尝试备用昵称：%1$s</string>
     <string name="core_nick_in_use_next">昵称已被占用；正在尝试：%1$s</string>
+    <string name="core_nick_erroneous_next">服务器不接受昵称 %1$s；正在尝试：%2$s</string>
+    <string name="core_nick_erroneous_give_up">服务器也不接受昵称 %1$s。请在此网络的设置中更改昵称。</string>
     <string name="core_netsplit">%1$s%2$s — 受影响：%3$s</string>
 
     <!-- IrcViewModel command/feedback status -->

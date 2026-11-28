@@ -1495,6 +1495,8 @@
     <string name="core_legacy_encoding">Automatycznie wykryto starsze kodowanie: %1$s — możesz je wskazać wprost w ustawieniach sieci</string>
     <string name="core_nick_in_use_alt">Nick zajęty; próba nicka zapasowego: %1$s</string>
     <string name="core_nick_in_use_next">Nick zajęty; próba: %1$s</string>
+    <string name="core_nick_erroneous_next">Serwer nie przyjmuje nicka %1$s; próbuję: %2$s</string>
+    <string name="core_nick_erroneous_give_up">Serwer nie przyjmuje też nicka %1$s. Zmień nick w ustawieniach tej sieci.</string>
     <string name="core_netsplit">%1$s%2$s — dotyczy: %3$s</string>
 
     <!-- IrcViewModel command/feedback status -->

@@ -1495,6 +1495,8 @@
     <string name="core_legacy_encoding">Encodage hérité détecté automatiquement : %1$s — vous pouvez le définir explicitement dans les paramètres du réseau</string>
     <string name="core_nick_in_use_alt">Pseudo déjà utilisé ; essai du pseudo de secours : %1$s</string>
     <string name="core_nick_in_use_next">Pseudo déjà utilisé ; essai de : %1$s</string>
+    <string name="core_nick_erroneous_next">Le serveur n\'accepte pas le pseudo %1$s ; essai : %2$s</string>
+    <string name="core_nick_erroneous_give_up">Le serveur n\'accepte pas non plus le pseudo %1$s. Changez le pseudo dans les paramètres de ce réseau.</string>
     <string name="core_netsplit">%1$s%2$s — %3$s concernés</string>
 
     <!-- IrcViewModel command/feedback status -->

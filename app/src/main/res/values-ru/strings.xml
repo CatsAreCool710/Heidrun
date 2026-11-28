@@ -1495,6 +1495,8 @@
     <string name="core_legacy_encoding">Автоматически определена устаревшая кодировка: %1$s — её можно задать явно в настройках сети</string>
     <string name="core_nick_in_use_alt">Ник занят; пробуем альтернативный ник: %1$s</string>
     <string name="core_nick_in_use_next">Ник занят; пробуем: %1$s</string>
+    <string name="core_nick_erroneous_next">Сервер не принимает ник %1$s; пробую: %2$s</string>
+    <string name="core_nick_erroneous_give_up">Сервер не принимает и ник %1$s. Измените ник в настройках этой сети.</string>
     <string name="core_netsplit">%1$s%2$s — затронуто: %3$s</string>
 
     <!-- IrcViewModel command/feedback status -->

@@ -1495,6 +1495,8 @@
     <string name="core_legacy_encoding">تم رصد ترميز قديم تلقائياً: %1$s — يمكنك تحديده صراحةً في إعدادات الشبكة</string>
     <string name="core_nick_in_use_alt">النيك مستخدم؛ تجربة النيك البديل: %1$s</string>
     <string name="core_nick_in_use_next">النيك مستخدم؛ جارٍ تجربة: %1$s</string>
+    <string name="core_nick_erroneous_next">لا يقبل الخادم الاسم المستعار %1$s؛ جارٍ تجربة: %2$s</string>
+    <string name="core_nick_erroneous_give_up">لا يقبل الخادم الاسم المستعار %1$s أيضًا. غيّر الاسم المستعار في إعدادات هذه الشبكة.</string>
     <string name="core_netsplit">‏%1$s%2$s — المتأثرون: %3$s</string>
 
     <!-- IrcViewModel command/feedback status -->

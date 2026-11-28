@@ -1495,6 +1495,8 @@
     <string name="core_legacy_encoding">Eski kodlama otomatik algılandı: %1$s — bunu Ağ Ayarları bölümünde açıkça belirtebilirsiniz</string>
     <string name="core_nick_in_use_alt">Nick kullanımda; alternatif nick deneniyor: %1$s</string>
     <string name="core_nick_in_use_next">Nick kullanımda; deneniyor: %1$s</string>
+    <string name="core_nick_erroneous_next">Sunucu %1$s takma adını kabul etmiyor; deneniyor: %2$s</string>
+    <string name="core_nick_erroneous_give_up">Sunucu %1$s takma adını da kabul etmiyor. Bu ağın ayarlarından takma adı değiştirin.</string>
     <string name="core_netsplit">%1$s%2$s — etkilenen: %3$s</string>
 
     <!-- IrcViewModel command/feedback status -->

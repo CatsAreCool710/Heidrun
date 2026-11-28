@@ -1495,6 +1495,8 @@
     <string name="core_legacy_encoding">Automatisch erkannte Altkodierung: %1$s — du kannst sie in den Netzwerkeinstellungen fest vorgeben</string>
     <string name="core_nick_in_use_alt">Nick wird bereits verwendet; versuche alternativen Nick: %1$s</string>
     <string name="core_nick_in_use_next">Nick wird bereits verwendet; versuche: %1$s</string>
+    <string name="core_nick_erroneous_next">Der Server akzeptiert den Nick %1$s nicht; versuche: %2$s</string>
+    <string name="core_nick_erroneous_give_up">Der Server akzeptiert auch den Nick %1$s nicht. Ändere den Nick in den Einstellungen dieses Netzwerks.</string>
     <string name="core_netsplit">%1$s%2$s — %3$s betroffen</string>
 
     <!-- IrcViewModel command/feedback status -->

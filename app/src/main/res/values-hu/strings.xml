@@ -1495,6 +1495,8 @@
     <string name="core_legacy_encoding">Automatikusan felismert régi kódolás: %1$s — ezt kifejezetten beállíthatod a Hálózati beállításokban</string>
     <string name="core_nick_in_use_alt">A becenév foglalt; másodlagos becenév kipróbálása: %1$s</string>
     <string name="core_nick_in_use_next">A becenév foglalt; kipróbálás: %1$s</string>
+    <string name="core_nick_erroneous_next">A szerver nem fogadja el a(z) %1$s nicknevet; próbálkozás ezzel: %2$s</string>
+    <string name="core_nick_erroneous_give_up">A szerver a(z) %1$s nicknevet sem fogadja el. Módosítsd a nicknevet a hálózat beállításaiban.</string>
     <string name="core_netsplit">%1$s%2$s — érintett: %3$s</string>
 
     <!-- IrcViewModel command/feedback status -->

@@ -1495,6 +1495,8 @@
     <string name="core_legacy_encoding">구형 인코딩을 자동으로 감지했습니다: %1$s — 네트워크 설정에서 직접 지정할 수 있습니다</string>
     <string name="core_nick_in_use_alt">닉이 사용 중입니다. 대체 닉을 시도합니다: %1$s</string>
     <string name="core_nick_in_use_next">닉이 사용 중입니다. 시도합니다: %1$s</string>
+    <string name="core_nick_erroneous_next">서버가 닉네임 %1$s을(를) 받아들이지 않습니다. 시도 중: %2$s</string>
+    <string name="core_nick_erroneous_give_up">서버가 닉네임 %1$s도 받아들이지 않습니다. 이 네트워크 설정에서 닉네임을 바꾸세요.</string>
     <string name="core_netsplit">%1$s%2$s — 영향받음: %3$s</string>
 
     <!-- IrcViewModel command/feedback status -->

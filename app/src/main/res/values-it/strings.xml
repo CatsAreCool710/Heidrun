@@ -1495,6 +1495,8 @@
     <string name="core_legacy_encoding">Codifica legacy rilevata automaticamente: %1$s — puoi impostarla esplicitamente nelle impostazioni di rete</string>
     <string name="core_nick_in_use_alt">Nick già in uso; provo il nick alternativo: %1$s</string>
     <string name="core_nick_in_use_next">Nick già in uso; provo: %1$s</string>
+    <string name="core_nick_erroneous_next">Il server non accetta il nick %1$s; provo: %2$s</string>
+    <string name="core_nick_erroneous_give_up">Il server non accetta nemmeno il nick %1$s. Cambia il nick nelle impostazioni di questa rete.</string>
     <string name="core_netsplit">%1$s%2$s — %3$s coinvolti</string>
 
     <!-- IrcViewModel command/feedback status -->

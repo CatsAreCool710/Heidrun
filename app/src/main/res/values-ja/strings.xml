@@ -1495,6 +1495,8 @@
     <string name="core_legacy_encoding">古い文字コードを自動検出しました: %1$s — ネットワーク設定で明示的に指定できます</string>
     <string name="core_nick_in_use_alt">ニックが使用中です。代替ニックを試します: %1$s</string>
     <string name="core_nick_in_use_next">ニックが使用中です。試します: %1$s</string>
+    <string name="core_nick_erroneous_next">サーバーはニックネーム %1$s を受け付けません。次を試します: %2$s</string>
+    <string name="core_nick_erroneous_give_up">サーバーはニックネーム %1$s も受け付けません。このネットワークの設定でニックネームを変更してください。</string>
     <string name="core_netsplit">%1$s%2$s — 影響: %3$s</string>
 
     <!-- IrcViewModel command/feedback status -->

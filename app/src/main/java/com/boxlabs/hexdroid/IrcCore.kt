@@ -359,6 +359,8 @@ class IrcClient(val config: IrcConfig) {
     private var triedAltNick = false
     /** The last nick sent from the nick-in-use fallback below, before registration. */
     private var lastNickTried: String? = null
+    /** Set once a 432 has made us fall back to [SAFE_NICK_BASE], so retries keep to it. */
+    private var usingSafeNick = false
     /** NICKLEN learned from a server cutting a nick we sent, before 005 can say. */
     private var observedNickLen: Int? = null
     // True once 001 (RPL_WELCOME) is received. After registration, 433 during pre-reg
@@ -2598,7 +2600,31 @@ class IrcClient(val config: IrcConfig) {
 					continue
 				}
 
-				if (msg.command == "433") {
+				// 432 ERR_ERRONEUSNICKNAME before registration: the server won't take this nick at
+				// all, so a suffix can't help. Try the alt nick, then a plain one any server accepts.
+				if (msg.command == "432" && !registered) {
+					val rejected = msg.params.getOrNull(1)?.takeIf { it != "*" } ?: lastNickTried ?: config.nick
+					val alt = config.altNick
+					if (!triedAltNick && !alt.isNullOrBlank() && alt != rejected) {
+						triedAltNick = true
+						lastNickTried = alt
+						writeLine("NICK $alt")
+						send(IrcEvent.Status(tr(R.string.core_nick_erroneous_next, rejected, alt)))
+					} else if (!usingSafeNick) {
+						usingSafeNick = true
+						val next = SAFE_NICK_BASE + (1000 + rng.nextInt(9000)).toString()
+						lastNickTried = next
+						writeLine("NICK $next")
+						send(IrcEvent.Status(tr(R.string.core_nick_erroneous_next, rejected, next)))
+					} else {
+						send(IrcEvent.Error(tr(R.string.core_nick_erroneous_give_up, rejected)))
+					}
+					continue
+				}
+
+				// 437 ERR_UNAVAILRESOURCE before registration means the nick is held for now
+				// (nick delay, or reserved by services), which is handled like a nick in use.
+				if (msg.command == "433" || (msg.command == "437" && !registered)) {
 					// Ignore 433 after successful registration — Ergo (and other servers with
 					// SASL nick-reclaim) may send queued 433s for nicks tried pre-SASL after
 					// the 001 welcome is already issued with the correct nick. Acting on them
@@ -2617,7 +2643,7 @@ class IrcClient(val config: IrcConfig) {
 							send(IrcEvent.Status(tr(R.string.core_nick_in_use_alt, alt)))
 						} else {
 							val suffix = "_" + (1000 + rng.nextInt(9000)).toString()
-							val base = alt?.takeIf { it.isNotBlank() } ?: config.nick
+							val base = if (usingSafeNick) SAFE_NICK_BASE else alt?.takeIf { it.isNotBlank() } ?: config.nick
 							val room = observedNickLen?.let { (it - suffix.length).coerceAtLeast(1) } ?: base.length
 							val next = base.take(room) + suffix
 							lastNickTried = next
@@ -3059,3 +3085,6 @@ class IrcClient(val config: IrcConfig) {
 	}
 
 }
+
+/** The fallback nick, plus four digits, after a 432: letters only, and nine characters in all. */
+private const val SAFE_NICK_BASE = "Guest"

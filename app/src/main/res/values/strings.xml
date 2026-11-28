@@ -1479,6 +1479,8 @@
     <string name="core_legacy_encoding">Auto-detected legacy encoding: %1$s. You can set it in the network\'s settings.</string>
     <string name="core_nick_in_use_alt">Nick in use; trying alt nick: %1$s</string>
     <string name="core_nick_in_use_next">Nick in use; trying: %1$s</string>
+    <string name="core_nick_erroneous_next">The server doesn\'t accept the nick %1$s; trying: %2$s</string>
+    <string name="core_nick_erroneous_give_up">The server doesn\'t accept the nick %1$s either. Change the nick in this network\'s settings.</string>
     <string name="core_netsplit">%1$s%2$s — %3$s affected</string>
     <string name="core_nick_change_refused">The server will not let you change nick: %1$s</string>
     <string name="core_ctcp_reply_disabled">Ignored CTCP %1$s from %2$s (replies are off)</string>

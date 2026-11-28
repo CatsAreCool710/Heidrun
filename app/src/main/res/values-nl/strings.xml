@@ -1495,6 +1495,8 @@
     <string name="core_legacy_encoding">Automatisch herkende verouderde codering: %1$s — je kunt dit expliciet instellen in de netwerkinstellingen</string>
     <string name="core_nick_in_use_alt">Nick in gebruik; alternatieve nick proberen: %1$s</string>
     <string name="core_nick_in_use_next">Nick in gebruik; proberen: %1$s</string>
+    <string name="core_nick_erroneous_next">De server accepteert de nick %1$s niet; probeer: %2$s</string>
+    <string name="core_nick_erroneous_give_up">De server accepteert ook de nick %1$s niet. Wijzig de nick in de instellingen van dit netwerk.</string>
     <string name="core_netsplit">%1$s%2$s — %3$s getroffen</string>
 
     <!-- IrcViewModel command/feedback status -->

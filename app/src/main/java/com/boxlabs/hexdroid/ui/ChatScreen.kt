@@ -1818,7 +1818,8 @@ fun ChatScreen(
                     }
                     Box(
                         modifier = Modifier
-                            .width(10.dp)
+                            // 24 dp to touch, around a 1 dp line: a thin strip is hard to catch.
+                            .width(24.dp)
                             .fillMaxHeight()
                             .dpadResize(
                                 onLeft = {
@@ -1946,7 +1947,7 @@ fun ChatScreen(
                 Box(
                     modifier = Modifier
                         // Bigger touch target helps a lot in landscape / gesture navigation.
-                        .width(15.dp)
+                        .width(24.dp)
                         .fillMaxHeight()
                         .dpadResize(
                             onLeft = { onDragDeltaPx(-stepPx) },

@@ -1842,6 +1842,7 @@
     <string name="core_too_many_channels">Entrou em demasiados canais</string>
     <string name="core_cannot_join">Não é possível entrar no canal</string>
     <string name="core_cannot_join_full">Não é possível entrar no canal (+l)</string>
+    <string name="core_channel_forwarded">Não foi possível entrar em %1$s, então o servidor enviou você para %2$s.</string>
     <string name="core_cannot_join_invite">Não é possível entrar no canal (+i)</string>
     <string name="core_cannot_join_banned">Não é possível entrar no canal (+b)</string>
     <string name="core_cannot_join_key">Não é possível entrar no canal (+k)</string>

@@ -1842,6 +1842,7 @@
     <string name="core_too_many_channels">Túl sok csatornára léptél be</string>
     <string name="core_cannot_join">Nem lehet belépni a csatornára</string>
     <string name="core_cannot_join_full">Nem lehet belépni a csatornára (+l)</string>
+    <string name="core_channel_forwarded">Nem sikerült belépni ide: %1$s, ezért a szerver ide küldött: %2$s.</string>
     <string name="core_cannot_join_invite">Nem lehet belépni a csatornára (+i)</string>
     <string name="core_cannot_join_banned">Nem lehet belépni a csatornára (+b)</string>
     <string name="core_cannot_join_key">Nem lehet belépni a csatornára (+k)</string>

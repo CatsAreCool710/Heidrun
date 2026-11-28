@@ -1842,6 +1842,7 @@
     <string name="core_too_many_channels">Вы вошли в слишком много каналов</string>
     <string name="core_cannot_join">Не удалось войти в канал</string>
     <string name="core_cannot_join_full">Не удалось войти в канал (+l)</string>
+    <string name="core_channel_forwarded">Не удалось войти в %1$s, поэтому сервер отправил вас в %2$s.</string>
     <string name="core_cannot_join_invite">Не удалось войти в канал (+i)</string>
     <string name="core_cannot_join_banned">Не удалось войти в канал (+b)</string>
     <string name="core_cannot_join_key">Не удалось войти в канал (+k)</string>

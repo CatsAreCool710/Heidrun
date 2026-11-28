@@ -594,6 +594,19 @@ internal fun IrcClient.buildNumericHandlers(
                          else (msg.trailing ?: tr(R.string.core_too_many_channels))
             send(IrcEvent.JoinError(chan, reason, code = msg.command))
         },
+        // 470 ERR_LINKCHANNEL: couldn't join the channel asked for, so the server sent us to the
+        // one it forwards to (+f on Solanum and Charybdis, +L on UnrealIRCd). Its parameters
+        // aren't standard; Solanum's are <nick> <from> <to>. The JOIN to <to> follows as usual.
+        "470" to handler@{ msg, _, _, _ ->
+            val from = msg.params.getOrNull(1)
+            val to = msg.params.getOrNull(2)
+            val text = if (from != null && to != null && isChannelName(from) && isChannelName(to)) {
+                tr(R.string.core_channel_forwarded, from, to)
+            } else {
+                msg.trailing ?: return@handler
+            }
+            send(IrcEvent.Status(text))
+        },
         "471" to handler@{ msg, _, _, _ ->
             val chan = msg.params.getOrNull(1) ?: return@handler
             val reason = msg.trailing ?: tr(R.string.core_cannot_join_full)

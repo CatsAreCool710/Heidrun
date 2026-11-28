@@ -1842,6 +1842,7 @@
     <string name="core_too_many_channels">Je zit in te veel kanalen</string>
     <string name="core_cannot_join">Kan het kanaal niet betreden</string>
     <string name="core_cannot_join_full">Kan het kanaal niet betreden (+l)</string>
+    <string name="core_channel_forwarded">Kon %1$s niet binnengaan, dus de server stuurde je naar %2$s.</string>
     <string name="core_cannot_join_invite">Kan het kanaal niet betreden (+i)</string>
     <string name="core_cannot_join_banned">Kan het kanaal niet betreden (+b)</string>
     <string name="core_cannot_join_key">Kan het kanaal niet betreden (+k)</string>

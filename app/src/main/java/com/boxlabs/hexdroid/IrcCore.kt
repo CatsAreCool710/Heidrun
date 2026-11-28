@@ -2940,7 +2940,7 @@ class IrcClient(val config: IrcConfig) {
 					"346","347", // +I (invex) list
 					"348","349", // +e (except) list
 					"728","729", // +q (quiet) list
-					"471","472","473","474","475","476","477"
+					"470","471","472","473","474","475","476","477"
 				)
 				// 324 and 329 answer a MODE <channel> query, including the one the channel-ops
 				// drawer fires on open. Drop them for those, and otherwise route them to the
@@ -2980,7 +2980,7 @@ class IrcClient(val config: IrcConfig) {
 						"348","349",
 						"728","729",
 						"433",
-						"471","472","473","474","475","476","477",
+						"470","471","472","473","474","475","476","477",
 						// draft/metadata-2 numerics: the metadata handlers already surface
 						// these (761/766 update the nick display silently; 770/771/772 emit a
 						// friendly status line; 774 retries the sync). Suppress the raw

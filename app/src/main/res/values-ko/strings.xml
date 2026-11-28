@@ -1842,6 +1842,7 @@
     <string name="core_too_many_channels">너무 많은 채널에 참여했습니다</string>
     <string name="core_cannot_join">채널에 들어갈 수 없습니다</string>
     <string name="core_cannot_join_full">채널에 들어갈 수 없습니다 (+l)</string>
+    <string name="core_channel_forwarded">%1$s에 들어갈 수 없어 서버가 대신 %2$s(으)로 보냈습니다.</string>
     <string name="core_cannot_join_invite">채널에 들어갈 수 없습니다 (+i)</string>
     <string name="core_cannot_join_banned">채널에 들어갈 수 없습니다 (+b)</string>
     <string name="core_cannot_join_key">채널에 들어갈 수 없습니다 (+k)</string>

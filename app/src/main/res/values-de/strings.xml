@@ -1842,6 +1842,7 @@
     <string name="core_too_many_channels">Du hast zu viele Kanäle betreten</string>
     <string name="core_cannot_join">Kanal kann nicht betreten werden</string>
     <string name="core_cannot_join_full">Kanal kann nicht betreten werden (+l)</string>
+    <string name="core_channel_forwarded">%1$s konnte nicht betreten werden, daher hat dich der Server stattdessen nach %2$s geschickt.</string>
     <string name="core_cannot_join_invite">Kanal kann nicht betreten werden (+i)</string>
     <string name="core_cannot_join_banned">Kanal kann nicht betreten werden (+b)</string>
     <string name="core_cannot_join_key">Kanal kann nicht betreten werden (+k)</string>

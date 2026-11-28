@@ -1842,6 +1842,7 @@
     <string name="core_too_many_channels">参加しているチャンネルが多すぎます</string>
     <string name="core_cannot_join">チャンネルに参加できません</string>
     <string name="core_cannot_join_full">チャンネルに参加できません (+l)</string>
+    <string name="core_channel_forwarded">%1$s に参加できなかったため、サーバーが代わりに %2$s へ移しました。</string>
     <string name="core_cannot_join_invite">チャンネルに参加できません (+i)</string>
     <string name="core_cannot_join_banned">チャンネルに参加できません (+b)</string>
     <string name="core_cannot_join_key">チャンネルに参加できません (+k)</string>

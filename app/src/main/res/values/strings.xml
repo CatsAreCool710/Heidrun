@@ -1829,6 +1829,7 @@
     <string name="core_too_many_channels">You have joined too many channels</string>
     <string name="core_cannot_join">Cannot join channel</string>
     <string name="core_cannot_join_full">Cannot join channel (+l)</string>
+    <string name="core_channel_forwarded">Couldn\'t join %1$s, so the server sent you to %2$s instead.</string>
     <string name="core_cannot_join_invite">Cannot join channel (+i)</string>
     <string name="core_cannot_join_banned">Cannot join channel (+b)</string>
     <string name="core_cannot_join_key">Cannot join channel (+k)</string>

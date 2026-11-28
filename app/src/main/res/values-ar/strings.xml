@@ -1842,6 +1842,7 @@
     <string name="core_too_many_channels">انضممت إلى قنوات كثيرة جداً</string>
     <string name="core_cannot_join">تعذّر الانضمام إلى القناة</string>
     <string name="core_cannot_join_full">تعذّر الانضمام إلى القناة (‎+l)</string>
+    <string name="core_channel_forwarded">تعذّر الانضمام إلى %1$s، فأرسلك الخادم إلى %2$s بدلًا منها.</string>
     <string name="core_cannot_join_invite">تعذّر الانضمام إلى القناة (‎+i)</string>
     <string name="core_cannot_join_banned">تعذّر الانضمام إلى القناة (‎+b)</string>
     <string name="core_cannot_join_key">تعذّر الانضمام إلى القناة (‎+k)</string>

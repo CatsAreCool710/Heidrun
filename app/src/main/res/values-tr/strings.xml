@@ -1842,6 +1842,7 @@
     <string name="core_too_many_channels">Çok fazla kanala katıldınız</string>
     <string name="core_cannot_join">Kanala katılınamıyor</string>
     <string name="core_cannot_join_full">Kanala katılınamıyor (+l)</string>
+    <string name="core_channel_forwarded">%1$s kanalına girilemedi, bu yüzden sunucu sizi %2$s kanalına gönderdi.</string>
     <string name="core_cannot_join_invite">Kanala katılınamıyor (+i)</string>
     <string name="core_cannot_join_banned">Kanala katılınamıyor (+b)</string>
     <string name="core_cannot_join_key">Kanala katılınamıyor (+k)</string>

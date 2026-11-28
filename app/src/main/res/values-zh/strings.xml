@@ -1842,6 +1842,7 @@
     <string name="core_too_many_channels">你加入的频道过多</string>
     <string name="core_cannot_join">无法加入频道</string>
     <string name="core_cannot_join_full">无法加入频道（+l）</string>
+    <string name="core_channel_forwarded">无法加入 %1$s，服务器已将你转到 %2$s。</string>
     <string name="core_cannot_join_invite">无法加入频道（+i）</string>
     <string name="core_cannot_join_banned">无法加入频道（+b）</string>
     <string name="core_cannot_join_key">无法加入频道（+k）</string>

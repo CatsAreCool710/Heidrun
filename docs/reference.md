@@ -207,7 +207,7 @@ Runs the welcome tour again.
 
 ## More actions
 
-Some items in the More actions menu appear only when they apply.
+Some items in the More actions menu appear only when they apply. It ends with three groups: Networks, Reconnect and Disconnect; then Scripts, Settings and About; then Exit, last on its own.
 
 - **Edit metadata**: on servers that offer IRCv3 metadata, sets the profile details other clients on the network can see: Display name, Status, Nick colour, Avatar URL, Homepage URL, Pronouns and Bio. Emptying a field and saving removes it from the server.
 - **Register account**: on servers that offer IRCv3 account registration, while you aren't logged in, registers an account with the network directly, without services. Fill in the account name (optional), an email if the server asks for one, and a password. If the server sends a verification code, enter it to finish. **Save this password for automatic login (SASL) next time** saves the account and password as the network's SASL login.

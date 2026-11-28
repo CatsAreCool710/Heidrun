@@ -471,6 +471,8 @@ internal fun ChatTopBar(
                         data class MenuEntry(
                             val label: String,
                             val enabled: Boolean = true,
+                            /** Starts a group: a divider is drawn above it. */
+                            val groupStart: Boolean = false,
                             val onClick: () -> Unit,
                         )
 
@@ -545,37 +547,35 @@ internal fun ChatTopBar(
                             add(MenuEntry(stringResource(if (com.boxlabs.hexdroid.dndOn(state.settings.dndUntilMs)) R.string.menu_dnd_off else R.string.menu_dnd_on)) {
                                 onOverflowExpandedChange(false); viewModel?.sendInput("/dnd")
                             })
-                            add(MenuEntry(stringResource(R.string.menu_settings)) { onOverflowExpandedChange(false); onOpenSettings() })
-                            add(MenuEntry(stringResource(R.string.scripts_title)) { onOverflowExpandedChange(false); onOpenScripts() })
-                            add(MenuEntry(stringResource(R.string.menu_networks)) { onOverflowExpandedChange(false); onOpenNetworks() })
-                            if (isIrcOper) {
-                                add(MenuEntry(stringResource(R.string.menu_ircop_tools)) { onOverflowExpandedChange(false); onShowIrcOpToolsChange(true) })
-                            }
-                            add(MenuEntry(stringResource(R.string.menu_about)) { onOverflowExpandedChange(false); onAbout() })
                             if (onEnterFloating != null) {
                                 add(MenuEntry(stringResource(R.string.menu_float)) { onOverflowExpandedChange(false); onEnterFloating() })
                             }
+                            // Then the connection, then the app's own, as Android menus end, and Exit last.
+                            add(MenuEntry(stringResource(R.string.menu_networks), groupStart = true) { onOverflowExpandedChange(false); onOpenNetworks() })
                             add(MenuEntry(
                                 stringResource(R.string.menu_reconnect),
                                 enabled = state.networks.isNotEmpty() && !state.connecting
                             ) { onOverflowExpandedChange(false); onReconnect() })
                             add(MenuEntry(stringResource(R.string.menu_disconnect)) { onOverflowExpandedChange(false); onDisconnect() })
-                            add(MenuEntry(stringResource(R.string.menu_exit)) { onOverflowExpandedChange(false); onExit() })
+                            add(MenuEntry(stringResource(R.string.scripts_title), groupStart = true) { onOverflowExpandedChange(false); onOpenScripts() })
+                            if (isIrcOper) {
+                                add(MenuEntry(stringResource(R.string.menu_ircop_tools)) { onOverflowExpandedChange(false); onShowIrcOpToolsChange(true) })
+                            }
+                            add(MenuEntry(stringResource(R.string.menu_settings)) { onOverflowExpandedChange(false); onOpenSettings() })
+                            add(MenuEntry(stringResource(R.string.menu_about)) { onOverflowExpandedChange(false); onAbout() })
+                            add(MenuEntry(stringResource(R.string.menu_exit), groupStart = true) { onOverflowExpandedChange(false); onExit() })
                         }
-                        // Dividers sit before Reconnect and before Exit, i.e. after
-                        // About (size-4) and after Disconnect (size-2).
-                        val dividerAfter = setOf(entries.size - 4, entries.size - 2)
 
                         // Material's own menu rows: 48dp each, and the menu scrolls when they
                         // don't all fit, rather than squeezing rows below a usable size.
-                        entries.forEachIndexed { idx, e ->
+                        entries.forEach { e ->
+                            if (e.groupStart) HorizontalDivider()
                             DropdownMenuItem(
                                 text = { Text(e.label) },
                                 onClick = e.onClick,
                                 enabled = e.enabled,
                                 modifier = Modifier.focusHighlight(),
                             )
-                            if (idx in dividerAfter) HorizontalDivider()
                         }
                     }
                 }

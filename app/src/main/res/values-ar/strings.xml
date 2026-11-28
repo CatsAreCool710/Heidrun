@@ -1803,7 +1803,9 @@
     <string name="vm_backup_failed">فشلت النسخة الاحتياطية: %1$s</string>
     <string name="vm_restore_no_input">تعذّرت قراءة ملف النسخة الاحتياطية</string>
     <string name="vm_restore_not_backup">هذا ليس ملف نسخ احتياطي لـ Heydrun، أو أنه تالف.</string>
-    <string name="vm_restore_done">تمت استعادة النسخة الاحتياطية.\nلم تُستعد كلمات المرور، لذا أعد إدخالها في إعدادات كل شبكة.</string>
+    <string name="vm_restore_done">اكتملت استعادة النسخة الاحتياطية.</string>
+    <string name="vm_restore_done_no_passwords">اكتملت الاستعادة. لم تكن كلمات المرور وتسجيلات دخول الخدمات وأوامر الاتصال فيها، فأضفها من جديد في إعدادات كل شبكة.</string>
+    <string name="vm_restore_commands">تشغّل هذه الشبكات أوامر عند الاتصال: %1$s. راجعها في إعدادات كل شبكة.</string>
     <string name="vm_restore_failed">فشلت الاستعادة: %1$s</string>
 
     <!-- IrcViewModel: bouncer discover-and-clone -->
@@ -2469,7 +2471,7 @@
     <string name="vm_backup_saved_with_passwords">تم حفظ النسخة الاحتياطية مع كلمات المرور مشفّرة بعبارة المرور الخاصة بك.\nالشهادات غير مضمّنة.</string>
     <string name="backup_export_title">تصدير نسخة احتياطية</string>
     <string name="backup_include_passwords">تضمين كلمات المرور</string>
-    <string name="backup_include_passwords_desc">كلمات مرور الخادم وSASL والوكيل، مشفّرة بعبارة مرور. لا يمكن استعادتها إلا بها.</string>
+    <string name="backup_include_passwords_desc">كلمات مرور الخادم وSASL والوكيل، وأمر تسجيل الدخول إلى الخدمات وأوامر الاتصال، مشفّرة بعبارة مرور. لا يمكن استعادتها إلا بها. وبدون ذلك تُستبعد، فتضيفها من جديد بعد الاستعادة.</string>
     <string name="backup_passphrase">عبارة المرور</string>
     <string name="backup_passphrase_confirm">أعد إدخال عبارة المرور</string>
     <string name="backup_passphrase_short">%1$d أحرف على الأقل.</string>

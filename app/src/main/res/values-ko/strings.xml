@@ -1803,7 +1803,9 @@
     <string name="vm_backup_failed">백업에 실패했습니다: %1$s</string>
     <string name="vm_restore_no_input">백업 파일을 읽을 수 없습니다</string>
     <string name="vm_restore_not_backup">Heydrun 백업이 아니거나 손상되었습니다.</string>
-    <string name="vm_restore_done">백업을 복원했습니다.\n비밀번호는 복원되지 않으므로 각 네트워크 설정에서 다시 입력하세요.</string>
+    <string name="vm_restore_done">백업을 복원했습니다.</string>
+    <string name="vm_restore_done_no_passwords">백업을 복원했습니다. 비밀번호, 서비스 로그인, 연결 시 명령은 들어 있지 않으니 각 네트워크 설정에서 다시 추가하세요.</string>
+    <string name="vm_restore_commands">다음 네트워크는 연결할 때 명령을 실행합니다: %1$s. 각 네트워크 설정에서 확인하세요.</string>
     <string name="vm_restore_failed">복원에 실패했습니다: %1$s</string>
 
     <!-- IrcViewModel: bouncer discover-and-clone -->
@@ -2469,7 +2471,7 @@
     <string name="vm_backup_saved_with_passwords">백업을 저장했습니다. 비밀번호는 암호문구로 암호화되었습니다.\n인증서는 포함되지 않습니다.</string>
     <string name="backup_export_title">백업 내보내기</string>
     <string name="backup_include_passwords">비밀번호 포함</string>
-    <string name="backup_include_passwords_desc">서버, SASL, 프록시 비밀번호를 암호문구로 암호화합니다. 그 암호문구로만 복원할 수 있습니다.</string>
+    <string name="backup_include_passwords_desc">서버, SASL, 프록시 비밀번호와 서비스 로그인, 연결 시 명령을 암호문구로 암호화합니다. 그 암호문구로만 복원할 수 있습니다. 끄면 빠지므로 복원 후 다시 추가합니다.</string>
     <string name="backup_passphrase">암호문구</string>
     <string name="backup_passphrase_confirm">암호문구 다시 입력</string>
     <string name="backup_passphrase_short">%1$d자 이상.</string>

@@ -1803,7 +1803,9 @@
     <string name="vm_backup_failed">备份失败：%1$s</string>
     <string name="vm_restore_no_input">无法读取备份文件</string>
     <string name="vm_restore_not_backup">这不是 Heydrun 备份，或者文件已损坏。</string>
-    <string name="vm_restore_done">备份已恢复。\n密码不会被恢复，请在各网络的设置中重新输入。</string>
+    <string name="vm_restore_done">备份已恢复。</string>
+    <string name="vm_restore_done_no_passwords">备份已恢复。其中不含密码、服务登录和连接时命令，请在各网络的设置中重新添加。</string>
+    <string name="vm_restore_commands">以下网络在连接时会运行命令：%1$s。请在各网络的设置中检查。</string>
     <string name="vm_restore_failed">恢复失败：%1$s</string>
 
     <!-- IrcViewModel: bouncer discover-and-clone -->
@@ -2469,7 +2471,7 @@
     <string name="vm_backup_saved_with_passwords">备份已保存,密码已用你的口令加密。\n证书未包含在内。</string>
     <string name="backup_export_title">导出备份</string>
     <string name="backup_include_passwords">包含密码</string>
-    <string name="backup_include_passwords_desc">服务器、SASL 和代理密码,使用口令加密。只能用该口令恢复。</string>
+    <string name="backup_include_passwords_desc">服务器、SASL 和代理密码，以及服务登录和连接时命令，使用口令加密。只能用该口令恢复。不选此项则不包含它们，恢复后需重新添加。</string>
     <string name="backup_passphrase">口令</string>
     <string name="backup_passphrase_confirm">再次输入口令</string>
     <string name="backup_passphrase_short">至少 %1$d 个字符。</string>

@@ -1803,7 +1803,9 @@
     <string name="vm_backup_failed">Back-up mislukt: %1$s</string>
     <string name="vm_restore_no_input">Kan het back-upbestand niet lezen</string>
     <string name="vm_restore_not_backup">Dit is geen Heydrun-back-up, of hij is beschadigd.</string>
-    <string name="vm_restore_done">Back-up teruggezet.\nWachtwoorden zijn niet teruggezet, voer ze dus opnieuw in bij de instellingen van elk netwerk.</string>
+    <string name="vm_restore_done">Back-up teruggezet.</string>
+    <string name="vm_restore_done_no_passwords">Back-up teruggezet. Wachtwoorden, dienstaanmeldingen en opdrachten bij verbinden zaten er niet in; voeg ze opnieuw toe in de instellingen van elk netwerk.</string>
+    <string name="vm_restore_commands">Deze netwerken voeren opdrachten uit bij verbinden: %1$s. Controleer ze in de instellingen van elk netwerk.</string>
     <string name="vm_restore_failed">Terugzetten mislukt: %1$s</string>
 
     <!-- IrcViewModel: bouncer discover-and-clone -->
@@ -2469,7 +2471,7 @@
     <string name="vm_backup_saved_with_passwords">Back-up opgeslagen, met de wachtwoorden versleuteld met je wachtwoordzin.\nCertificaten zijn niet inbegrepen.</string>
     <string name="backup_export_title">Back-up exporteren</string>
     <string name="backup_include_passwords">Wachtwoorden meenemen</string>
-    <string name="backup_include_passwords_desc">Server-, SASL- en proxywachtwoorden, versleuteld met een wachtwoordzin. Ze kunnen alleen daarmee worden hersteld.</string>
+    <string name="backup_include_passwords_desc">Server-, SASL- en proxywachtwoorden, en de dienstaanmelding en opdrachten bij verbinden, versleuteld met een wachtwoordzin. Ze kunnen alleen daarmee worden hersteld. Zonder dit blijven ze weg en voeg je ze na het terugzetten opnieuw toe.</string>
     <string name="backup_passphrase">Wachtwoordzin</string>
     <string name="backup_passphrase_confirm">Wachtwoordzin herhalen</string>
     <string name="backup_passphrase_short">Minstens %1$d tekens.</string>

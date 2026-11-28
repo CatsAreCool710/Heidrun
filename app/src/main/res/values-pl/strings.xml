@@ -1803,7 +1803,9 @@
     <string name="vm_backup_failed">Tworzenie kopii zapasowej nie powiodło się: %1$s</string>
     <string name="vm_restore_no_input">Nie można odczytać pliku kopii zapasowej</string>
     <string name="vm_restore_not_backup">To nie jest kopia zapasowa Heydrun albo jest uszkodzona.</string>
-    <string name="vm_restore_done">Przywrócono kopię zapasową.\nHasła nie zostały przywrócone, więc wpisz je ponownie w ustawieniach każdej sieci.</string>
+    <string name="vm_restore_done">Kopia zapasowa przywrócona.</string>
+    <string name="vm_restore_done_no_passwords">Kopia przywrócona. Nie zawierała haseł, logowań do usług ani poleceń po połączeniu, więc dodaj je ponownie w ustawieniach każdej sieci.</string>
+    <string name="vm_restore_commands">Te sieci uruchamiają polecenia po połączeniu: %1$s. Sprawdź je w ustawieniach każdej sieci.</string>
     <string name="vm_restore_failed">Przywracanie nie powiodło się: %1$s</string>
 
     <!-- IrcViewModel: bouncer discover-and-clone -->
@@ -2469,7 +2471,7 @@
     <string name="vm_backup_saved_with_passwords">Kopia zapisana, hasła zaszyfrowane twoim hasłem dostępu.\nCertyfikaty nie są uwzględnione.</string>
     <string name="backup_export_title">Eksportuj kopię</string>
     <string name="backup_include_passwords">Dołącz hasła</string>
-    <string name="backup_include_passwords_desc">Hasła serwera, SASL i proxy, zaszyfrowane hasłem dostępu. Można je przywrócić tylko z nim.</string>
+    <string name="backup_include_passwords_desc">Hasła serwera, SASL i proxy oraz logowanie do usług i polecenia po połączeniu, zaszyfrowane hasłem dostępu. Można je przywrócić tylko z nim. Bez tego zostaną pominięte i trzeba je dodać po przywróceniu.</string>
     <string name="backup_passphrase">Hasło dostępu</string>
     <string name="backup_passphrase_confirm">Powtórz hasło dostępu</string>
     <string name="backup_passphrase_short">Co najmniej %1$d znaków.</string>

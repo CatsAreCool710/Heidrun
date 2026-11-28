@@ -1803,7 +1803,9 @@
     <string name="vm_backup_failed">Échec de la sauvegarde : %1$s</string>
     <string name="vm_restore_no_input">Impossible de lire le fichier de sauvegarde</string>
     <string name="vm_restore_not_backup">Ce n\'est pas une sauvegarde Heydrun, ou elle est endommagée.</string>
-    <string name="vm_restore_done">Sauvegarde restaurée. Les mots de passe n\'ont pas été restaurés : saisissez-les à nouveau dans les paramètres de chaque réseau.</string>
+    <string name="vm_restore_done">Sauvegarde restaurée.</string>
+    <string name="vm_restore_done_no_passwords">Sauvegarde restaurée. Elle ne contenait ni mots de passe, ni connexions aux services, ni commandes à la connexion : ajoutez-les à nouveau dans les réglages de chaque réseau.</string>
+    <string name="vm_restore_commands">Ces réseaux lancent des commandes à la connexion : %1$s. Vérifiez-les dans les réglages de chaque réseau.</string>
     <string name="vm_restore_failed">Échec de la restauration : %1$s</string>
 
     <!-- IrcViewModel: bouncer discover-and-clone -->
@@ -2469,7 +2471,7 @@
     <string name="vm_backup_saved_with_passwords">Sauvegarde enregistrée, avec les mots de passe chiffrés par votre phrase secrète.\nLes certificats ne sont pas inclus.</string>
     <string name="backup_export_title">Exporter la sauvegarde</string>
     <string name="backup_include_passwords">Inclure les mots de passe</string>
-    <string name="backup_include_passwords_desc">Mots de passe du serveur, SASL et proxy, chiffrés avec une phrase secrète. Ils ne peuvent être restaurés qu\'avec elle.</string>
+    <string name="backup_include_passwords_desc">Mots de passe du serveur, SASL et proxy, ainsi que la connexion aux services et les commandes à la connexion, chiffrés avec une phrase secrète. Ils ne peuvent être restaurés qu\'avec elle. Sans cette option, ils sont omis et à ressaisir après la restauration.</string>
     <string name="backup_passphrase">Phrase secrète</string>
     <string name="backup_passphrase_confirm">Répéter la phrase secrète</string>
     <string name="backup_passphrase_short">Au moins %1$d caractères.</string>

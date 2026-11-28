@@ -1790,7 +1790,9 @@
     <string name="vm_backup_failed">Backup failed: %1$s</string>
     <string name="vm_restore_no_input">Unable to read the backup file</string>
     <string name="vm_restore_not_backup">This isn\'t a Heydrun backup, or it\'s damaged.</string>
-    <string name="vm_restore_done">Backup restored.\nPasswords were not restored, so re-enter them in each network\'s settings.</string>
+    <string name="vm_restore_done">Backup restored.</string>
+    <string name="vm_restore_done_no_passwords">Backup restored. Passwords, services logins and on-connect commands weren\'t in it, so add them again in each network\'s settings.</string>
+    <string name="vm_restore_commands">These networks run commands when they connect: %1$s. Check them in each network\'s settings.</string>
     <string name="vm_restore_failed">Restore failed: %1$s</string>
 
     <!-- IrcViewModel: bouncer discover-and-clone -->
@@ -2455,7 +2457,7 @@
     <string name="vm_backup_saved_with_passwords">Backup saved, with the passwords encrypted by your passphrase.\nCertificates are not included.</string>
     <string name="backup_export_title">Export backup</string>
     <string name="backup_include_passwords">Include passwords</string>
-    <string name="backup_include_passwords_desc">Server, SASL and proxy passwords, encrypted with a passphrase. They can only be restored with it.</string>
+    <string name="backup_include_passwords_desc">Server, SASL and proxy passwords, and the services login and on-connect commands, encrypted with a passphrase. They can only be restored with it. Without this, they\'re left out, to be added again after restoring.</string>
     <string name="backup_passphrase">Passphrase</string>
     <string name="backup_passphrase_confirm">Repeat passphrase</string>
     <string name="backup_passphrase_short" tools:ignore="PluralsCandidate">At least %1$d characters.</string>

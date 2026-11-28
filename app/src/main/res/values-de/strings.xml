@@ -1803,7 +1803,9 @@
     <string name="vm_backup_failed">Backup fehlgeschlagen: %1$s</string>
     <string name="vm_restore_no_input">Die Backup-Datei konnte nicht gelesen werden</string>
     <string name="vm_restore_not_backup">Das ist keine Heydrun-Sicherung, oder sie ist beschädigt.</string>
-    <string name="vm_restore_done">Backup wiederhergestellt.\nPasswörter wurden nicht wiederhergestellt, gib sie in den Einstellungen jedes Netzwerks erneut ein.</string>
+    <string name="vm_restore_done">Sicherung wiederhergestellt.</string>
+    <string name="vm_restore_done_no_passwords">Sicherung wiederhergestellt. Passwörter, Dienst-Anmeldungen und Befehle beim Verbinden waren nicht enthalten; füge sie in den Einstellungen jedes Netzwerks wieder hinzu.</string>
+    <string name="vm_restore_commands">Diese Netzwerke führen beim Verbinden Befehle aus: %1$s. Prüfe sie in den Einstellungen jedes Netzwerks.</string>
     <string name="vm_restore_failed">Wiederherstellung fehlgeschlagen: %1$s</string>
 
     <!-- IrcViewModel: bouncer discover-and-clone -->
@@ -2469,7 +2471,7 @@
     <string name="vm_backup_saved_with_passwords">Backup gespeichert, Passwörter mit deiner Passphrase verschlüsselt.\nZertifikate sind nicht enthalten.</string>
     <string name="backup_export_title">Backup exportieren</string>
     <string name="backup_include_passwords">Passwörter einschließen</string>
-    <string name="backup_include_passwords_desc">Server-, SASL- und Proxy-Passwörter, mit einer Passphrase verschlüsselt. Sie lassen sich nur mit ihr wiederherstellen.</string>
+    <string name="backup_include_passwords_desc">Server-, SASL- und Proxy-Passwörter sowie Dienst-Anmeldung und Befehle beim Verbinden, mit einer Passphrase verschlüsselt. Sie lassen sich nur mit ihr wiederherstellen. Ohne dies fehlen sie und werden nach dem Wiederherstellen neu eingegeben.</string>
     <string name="backup_passphrase">Passphrase</string>
     <string name="backup_passphrase_confirm">Passphrase wiederholen</string>
     <string name="backup_passphrase_short">Mindestens %1$d Zeichen.</string>

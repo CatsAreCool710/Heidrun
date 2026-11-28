@@ -1803,7 +1803,9 @@
     <string name="vm_backup_failed">Yedekleme başarısız: %1$s</string>
     <string name="vm_restore_no_input">Yedek dosyası okunamadı</string>
     <string name="vm_restore_not_backup">Bu bir Heydrun yedeği değil ya da bozuk.</string>
-    <string name="vm_restore_done">Yedek geri yüklendi.\nParolalar geri yüklenmedi, bu yüzden her ağın ayarlarında yeniden girin.</string>
+    <string name="vm_restore_done">Yedek geri yüklendi.</string>
+    <string name="vm_restore_done_no_passwords">Yedek geri yüklendi. Parolalar, servis girişleri ve bağlanınca çalışan komutlar içinde yoktu; bunları her ağın ayarlarında yeniden ekleyin.</string>
+    <string name="vm_restore_commands">Bu ağlar bağlanınca komut çalıştırır: %1$s. Bunları her ağın ayarlarında kontrol edin.</string>
     <string name="vm_restore_failed">Geri yükleme başarısız: %1$s</string>
 
     <!-- IrcViewModel: bouncer discover-and-clone -->
@@ -2469,7 +2471,7 @@
     <string name="vm_backup_saved_with_passwords">Yedek kaydedildi, parolalar parola ifadenizle şifrelendi.\nSertifikalar dahil değildir.</string>
     <string name="backup_export_title">Yedeği dışa aktar</string>
     <string name="backup_include_passwords">Parolaları dahil et</string>
-    <string name="backup_include_passwords_desc">Sunucu, SASL ve proxy parolaları, bir parola ifadesiyle şifrelenir. Yalnızca onunla geri yüklenebilirler.</string>
+    <string name="backup_include_passwords_desc">Sunucu, SASL ve proxy parolaları ile servis girişi ve bağlanınca çalışan komutlar, bir parola ifadesiyle şifrelenir. Yalnızca onunla geri yüklenebilirler. Bu olmadan dışarıda kalırlar ve geri yüklemeden sonra yeniden eklenir.</string>
     <string name="backup_passphrase">Parola ifadesi</string>
     <string name="backup_passphrase_confirm">Parola ifadesini tekrarla</string>
     <string name="backup_passphrase_short">En az %1$d karakter.</string>

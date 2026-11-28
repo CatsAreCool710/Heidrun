@@ -1167,7 +1167,24 @@ class SettingsRepository(private val ctx: Context) {
     // -----------------------------------------------------------------------------------------
 
     /** A network's passwords, as carried in an encrypted backup. */
-    data class BackupSecrets(val server: String?, val sasl: String?, val proxy: String?)
+    /**
+     * What a backup keeps only when encrypted: the passwords, and the services login and
+     * on-connect commands, which usually hold one ("/msg NickServ IDENTIFY ...").
+     */
+    data class BackupSecrets(
+        val server: String?,
+        val sasl: String?,
+        val proxy: String?,
+        val serviceAuth: String? = null,
+        val autoCommands: String? = null,
+    )
+
+    /** What [importBackup] did: profiles it removed, and which restored networks run commands on connect. */
+    data class ImportResult(
+        val orphanedIds: Set<String>,
+        val passwordsRestored: Boolean,
+        val runCommands: List<String>,
+    )
 
     /** The passwords stored for each of [networks], leaving out networks with none. */
     fun collectSecrets(networks: List<NetworkProfile>): Map<String, BackupSecrets> =
@@ -1176,8 +1193,10 @@ class SettingsRepository(private val ctx: Context) {
                 server = runCatching { secretStore.getServerPassword(n.id) }.getOrNull()?.takeIf { it.isNotEmpty() },
                 sasl = runCatching { secretStore.getSaslPassword(n.id) }.getOrNull()?.takeIf { it.isNotEmpty() },
                 proxy = runCatching { secretStore.getProxyPassword(n.id) }.getOrNull()?.takeIf { it.isNotEmpty() },
+                serviceAuth = n.serviceAuthCommand?.takeIf { it.isNotBlank() },
+                autoCommands = n.autoCommandsText.takeIf { it.isNotBlank() },
             )
-        }.filterValues { it.server != null || it.sasl != null || it.proxy != null }
+        }.filterValues { it.server != null || it.sasl != null || it.proxy != null || it.serviceAuth != null || it.autoCommands != null }
 
     /**
      * Produce a JSON string representing the current networks, settings and per-buffer settings.
@@ -1218,7 +1237,14 @@ class SettingsRepository(private val ctx: Context) {
                 "notify list, auto-away and bubblesEnabled fields on UiSettings."
         )))
         root.put("settings", toSettingsJson(settings))
-        root.put("networks", toNetworksJson(networks))
+        // The services login and on-connect commands go only in the encrypted part, below:
+        // in the clear they'd hand anyone with the file a NickServ password.
+        root.put("networks", toNetworksJson(networks).also { arr ->
+            for (i in 0 until arr.length()) arr.optJSONObject(i)?.apply {
+                remove("serviceAuthCommand")
+                remove("autoCommandsText")
+            }
+        })
         if (channelPrefs.isNotEmpty()) root.put("channelPrefs", JSONObject(ChannelPrefsCodec.encode(channelPrefs)))
         if (passphrase != null && secrets.isNotEmpty()) {
             val plain = JSONObject()
@@ -1227,6 +1253,8 @@ class SettingsRepository(private val ctx: Context) {
                     sec.server?.let { put("server", it) }
                     sec.sasl?.let { put("sasl", it) }
                     sec.proxy?.let { put("proxy", it) }
+                    sec.serviceAuth?.let { put("serviceAuth", it) }
+                    sec.autoCommands?.let { put("autoCommands", it) }
                 })
             }
             val bytes = plain.toString().toByteArray(Charsets.UTF_8)
@@ -1276,6 +1304,8 @@ class SettingsRepository(private val ctx: Context) {
                     server = e.optString("server", "").takeIf { it.isNotEmpty() },
                     sasl = e.optString("sasl", "").takeIf { it.isNotEmpty() },
                     proxy = e.optString("proxy", "").takeIf { it.isNotEmpty() },
+                    serviceAuth = e.optString("serviceAuth", "").takeIf { it.isNotBlank() },
+                    autoCommands = e.optString("autoCommands", "").takeIf { it.isNotBlank() },
                 )
             }
             return out
@@ -1293,11 +1323,12 @@ class SettingsRepository(private val ctx: Context) {
      * @throws IllegalArgumentException If the JSON is invalid or its version unsupported.
      * @throws BackupCrypto.WrongPassphrase If [passphrase] doesn't open the passwords.
      */
-    suspend fun importBackup(json: String, passphrase: CharArray? = null): Set<String> {
+    suspend fun importBackup(json: String, passphrase: CharArray? = null): ImportResult {
+        // A parse error's message can quote the file, passwords and all, so it isn't passed on.
         val root = try {
             JSONObject(json)
         } catch (e: Throwable) {
-            throw IllegalArgumentException("Not a valid backup file: ${e.message}")
+            throw org.json.JSONException("Not a valid backup file")
         }
         // Opened before anything is written, so a wrong passphrase changes nothing.
         val restoredSecrets = if (passphrase != null) {
@@ -1333,6 +1364,7 @@ class SettingsRepository(private val ctx: Context) {
         val pendingSaslPasswords = mutableMapOf<String, String>()    // id → cleartext
 
         var restoredNetworkIds: Set<String> = emptySet()
+        var runCommands: List<String> = emptyList()
         ctx.dataStore.edit { prefs ->
             if (settingsJson != null) {
                 val restoredSettings = parseSettings(settingsJson.toString())
@@ -1343,7 +1375,18 @@ class SettingsRepository(private val ctx: Context) {
             }
             if (networksJson != null) {
                 val oldNetworks = parseNetworks(prefs[Keys.NETWORKS_JSON])
-                val restoredNetworks = parseNetworks(networksJson.toString())
+                // The encrypted commands, when the passphrase opened them; a backup made
+                // without one leaves them out, to be added again in each network's settings.
+                val restoredNetworks = parseNetworks(networksJson.toString()).map { n ->
+                    val sec = restoredSecrets[n.id] ?: return@map n
+                    n.copy(
+                        serviceAuthCommand = sec.serviceAuth ?: n.serviceAuthCommand,
+                        autoCommandsText = sec.autoCommands ?: n.autoCommandsText,
+                    )
+                }
+                runCommands = restoredNetworks
+                    .filter { !it.serviceAuthCommand.isNullOrBlank() || it.autoCommandsText.isNotBlank() }
+                    .map { it.name }
 
                 // Refuse to replace a non-empty network list with an empty one. This guards
                 // against importing a backup that was malformed or settings-only — losing
@@ -1395,7 +1438,8 @@ class SettingsRepository(private val ctx: Context) {
             sec.proxy?.let { pw -> runCatching { secretStore.setProxyPassword(id, pw) } }
         }
 
-        return orphanedIds
+        val passwordsRestored = restoredSecrets.isNotEmpty() || pendingServerPasswords.isNotEmpty() || pendingSaslPasswords.isNotEmpty()
+        return ImportResult(orphanedIds, passwordsRestored, runCommands)
     }
 
     // Flap detection state: a JSON object mapping netId to the epoch ms when it was paused.

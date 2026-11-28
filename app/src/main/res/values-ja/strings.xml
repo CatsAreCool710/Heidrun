@@ -1803,7 +1803,9 @@
     <string name="vm_backup_failed">バックアップに失敗しました: %1$s</string>
     <string name="vm_restore_no_input">バックアップファイルを読み取れません</string>
     <string name="vm_restore_not_backup">Heydrun のバックアップではないか、破損しています。</string>
-    <string name="vm_restore_done">バックアップを復元しました。\nパスワードは復元されないため、各ネットワークの設定で入力し直してください。</string>
+    <string name="vm_restore_done">バックアップを復元しました。</string>
+    <string name="vm_restore_done_no_passwords">バックアップを復元しました。パスワード、サービスへのログイン、接続時のコマンドは含まれていないため、各ネットワークの設定で入力し直してください。</string>
+    <string name="vm_restore_commands">次のネットワークは接続時にコマンドを実行します: %1$s。各ネットワークの設定で確認してください。</string>
     <string name="vm_restore_failed">復元に失敗しました: %1$s</string>
 
     <!-- IrcViewModel: bouncer discover-and-clone -->
@@ -2469,7 +2471,7 @@
     <string name="vm_backup_saved_with_passwords">バックアップを保存しました。パスワードはパスフレーズで暗号化されています。\n証明書は含まれません。</string>
     <string name="backup_export_title">バックアップをエクスポート</string>
     <string name="backup_include_passwords">パスワードを含める</string>
-    <string name="backup_include_passwords_desc">サーバー、SASL、プロキシのパスワードをパスフレーズで暗号化します。復元にはそのパスフレーズが必要です。</string>
+    <string name="backup_include_passwords_desc">サーバー、SASL、プロキシのパスワードと、サービスへのログイン、接続時のコマンドをパスフレーズで暗号化します。復元にはそのパスフレーズが必要です。オフにすると含まれないため、復元後に入力し直します。</string>
     <string name="backup_passphrase">パスフレーズ</string>
     <string name="backup_passphrase_confirm">パスフレーズを再入力</string>
     <string name="backup_passphrase_short">%1$d 文字以上。</string>

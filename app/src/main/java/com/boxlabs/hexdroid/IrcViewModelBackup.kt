@@ -55,7 +55,7 @@ fun IrcViewModel.restoreBackup(uri: android.net.Uri, passphrase: String?, withou
                 return@launch
             }
             val pass = if (withoutPasswords) null else passphrase?.toCharArray()
-            val orphanedIds = try {
+            val imported = try {
                 repo.importBackup(json, pass)
             } catch (_: com.boxlabs.hexdroid.data.BackupCrypto.WrongPassphrase) {
                 _state.update { it.copy(restorePassphraseUri = uri.toString(), restorePassphraseWrong = true) }
@@ -64,6 +64,7 @@ fun IrcViewModel.restoreBackup(uri: android.net.Uri, passphrase: String?, withou
                 pass?.fill('\u0000')
             }
             _state.update { it.copy(restorePassphraseUri = null, restorePassphraseWrong = false) }
+            val orphanedIds = imported.orphanedIds
             // Clear stored secrets for profiles that existed before the restore but aren't in
             // the backup.
             for (id in orphanedIds) {
@@ -113,7 +114,11 @@ fun IrcViewModel.restoreBackup(uri: android.net.Uri, passphrase: String?, withou
                     }
                 }
             }
-            appContext.getString(R.string.vm_restore_done)
+            val done = appContext.getString(
+                if (imported.passwordsRestored) R.string.vm_restore_done else R.string.vm_restore_done_no_passwords)
+            // Said, so a backup someone else made can't run commands on connect unseen.
+            if (imported.runCommands.isEmpty()) done
+            else done + "\n" + appContext.getString(R.string.vm_restore_commands, imported.runCommands.joinToString(", "))
         }
         // A parse error's message can quote the file, passwords and all, so it's never shown.
         val msg = result.getOrElse { e ->

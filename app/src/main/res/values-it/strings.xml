@@ -1803,7 +1803,9 @@
     <string name="vm_backup_failed">Backup non riuscito: %1$s</string>
     <string name="vm_restore_no_input">Impossibile leggere il file di backup</string>
     <string name="vm_restore_not_backup">Non è un backup di Heydrun, oppure è danneggiato.</string>
-    <string name="vm_restore_done">Backup ripristinato.\nLe password non sono state ripristinate, quindi reinseriscile nelle impostazioni di ogni rete.</string>
+    <string name="vm_restore_done">Backup ripristinato.</string>
+    <string name="vm_restore_done_no_passwords">Backup ripristinato. Non conteneva password, accessi ai servizi né comandi alla connessione: aggiungili di nuovo nelle impostazioni di ogni rete.</string>
+    <string name="vm_restore_commands">Queste reti eseguono comandi alla connessione: %1$s. Controllali nelle impostazioni di ogni rete.</string>
     <string name="vm_restore_failed">Ripristino non riuscito: %1$s</string>
 
     <!-- IrcViewModel: bouncer discover-and-clone -->
@@ -2469,7 +2471,7 @@
     <string name="vm_backup_saved_with_passwords">Backup salvato, con le password cifrate dalla tua passphrase.\nI certificati non sono inclusi.</string>
     <string name="backup_export_title">Esporta backup</string>
     <string name="backup_include_passwords">Includi le password</string>
-    <string name="backup_include_passwords_desc">Password del server, SASL e proxy, cifrate con una passphrase. Si possono ripristinare solo con essa.</string>
+    <string name="backup_include_passwords_desc">Password del server, SASL e proxy, più l\'accesso ai servizi e i comandi alla connessione, cifrati con una passphrase. Si possono ripristinare solo con essa. Senza, vengono esclusi e vanno aggiunti di nuovo dopo il ripristino.</string>
     <string name="backup_passphrase">Passphrase</string>
     <string name="backup_passphrase_confirm">Ripeti la passphrase</string>
     <string name="backup_passphrase_short">Almeno %1$d caratteri.</string>

@@ -1803,7 +1803,9 @@
     <string name="vm_backup_failed">A cópia de segurança falhou: %1$s</string>
     <string name="vm_restore_no_input">Não é possível ler o ficheiro de cópia de segurança</string>
     <string name="vm_restore_not_backup">Este não é um backup do Heydrun ou está danificado.</string>
-    <string name="vm_restore_done">Cópia de segurança restaurada.\nAs palavras-passe não foram restauradas, por isso introduza-as novamente nas definições de cada rede.</string>
+    <string name="vm_restore_done">Backup restaurado.</string>
+    <string name="vm_restore_done_no_passwords">Backup restaurado. Não incluía senhas, logins em serviços nem comandos ao conectar; adicione-os de novo nas definições de cada rede.</string>
+    <string name="vm_restore_commands">Estas redes executam comandos ao conectar: %1$s. Verifique-os nas definições de cada rede.</string>
     <string name="vm_restore_failed">O restauro falhou: %1$s</string>
 
     <!-- IrcViewModel: bouncer discover-and-clone -->
@@ -2469,7 +2471,7 @@
     <string name="vm_backup_saved_with_passwords">Backup salvo, com as senhas criptografadas pela sua frase secreta.\nOs certificados não estão incluídos.</string>
     <string name="backup_export_title">Exportar backup</string>
     <string name="backup_include_passwords">Incluir senhas</string>
-    <string name="backup_include_passwords_desc">Senhas do servidor, SASL e proxy, criptografadas com uma frase secreta. Só podem ser restauradas com ela.</string>
+    <string name="backup_include_passwords_desc">Senhas do servidor, SASL e proxy, e o login em serviços e os comandos ao conectar, criptografados com uma frase secreta. Só podem ser restaurados com ela. Sem isso, ficam de fora e são adicionados de novo após restaurar.</string>
     <string name="backup_passphrase">Frase secreta</string>
     <string name="backup_passphrase_confirm">Repetir a frase secreta</string>
     <string name="backup_passphrase_short">Pelo menos %1$d caracteres.</string>

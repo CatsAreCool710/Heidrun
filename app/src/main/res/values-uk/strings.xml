@@ -1803,7 +1803,9 @@
     <string name="vm_backup_failed">Не вдалося створити резервну копію: %1$s</string>
     <string name="vm_restore_no_input">Не вдалося прочитати файл резервної копії</string>
     <string name="vm_restore_not_backup">Це не резервна копія Heydrun, або її пошкоджено.</string>
-    <string name="vm_restore_done">Резервну копію відновлено.\nПаролі не відновлено, тому введіть їх заново в налаштуваннях кожної мережі.</string>
+    <string name="vm_restore_done">Резервну копію відновлено.</string>
+    <string name="vm_restore_done_no_passwords">Резервну копію відновлено. У ній не було паролів, входу в сервіси й команд під час підключення — додайте їх знову в налаштуваннях кожної мережі.</string>
+    <string name="vm_restore_commands">Ці мережі виконують команди під час підключення: %1$s. Перевірте їх у налаштуваннях кожної мережі.</string>
     <string name="vm_restore_failed">Не вдалося відновити: %1$s</string>
 
     <!-- IrcViewModel: bouncer discover-and-clone -->
@@ -2469,7 +2471,7 @@
     <string name="vm_backup_saved_with_passwords">Резервну копію збережено, паролі зашифровано вашою парольною фразою.\nСертифікати не включено.</string>
     <string name="backup_export_title">Експорт резервної копії</string>
     <string name="backup_include_passwords">Включити паролі</string>
-    <string name="backup_include_passwords_desc">Паролі сервера, SASL і проксі, зашифровані парольною фразою. Відновити їх можна лише з нею.</string>
+    <string name="backup_include_passwords_desc">Паролі сервера, SASL і проксі, а також вхід у сервіси й команди під час підключення, зашифровані парольною фразою. Відновити їх можна лише з нею. Без цього їх не збережено, і після відновлення їх вводять знову.</string>
     <string name="backup_passphrase">Парольна фраза</string>
     <string name="backup_passphrase_confirm">Повторіть парольну фразу</string>
     <string name="backup_passphrase_short">Щонайменше %1$d символів.</string>

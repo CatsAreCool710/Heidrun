@@ -1803,7 +1803,9 @@
     <string name="vm_backup_failed">Не удалось создать резервную копию: %1$s</string>
     <string name="vm_restore_no_input">Не удалось прочитать файл резервной копии</string>
     <string name="vm_restore_not_backup">Это не резервная копия Heydrun, или она повреждена.</string>
-    <string name="vm_restore_done">Резервная копия восстановлена.\nПароли не восстановлены, введите их заново в настройках каждой сети.</string>
+    <string name="vm_restore_done">Резервная копия восстановлена.</string>
+    <string name="vm_restore_done_no_passwords">Резервная копия восстановлена. В ней не было паролей, входа в сервисы и команд при подключении — добавьте их заново в настройках каждой сети.</string>
+    <string name="vm_restore_commands">Эти сети выполняют команды при подключении: %1$s. Проверьте их в настройках каждой сети.</string>
     <string name="vm_restore_failed">Не удалось восстановить: %1$s</string>
 
     <!-- IrcViewModel: bouncer discover-and-clone -->
@@ -2469,7 +2471,7 @@
     <string name="vm_backup_saved_with_passwords">Резервная копия сохранена, пароли зашифрованы вашей парольной фразой.\nСертификаты не включены.</string>
     <string name="backup_export_title">Экспорт резервной копии</string>
     <string name="backup_include_passwords">Включить пароли</string>
-    <string name="backup_include_passwords_desc">Пароли сервера, SASL и прокси, зашифрованные парольной фразой. Восстановить их можно только с ней.</string>
+    <string name="backup_include_passwords_desc">Пароли сервера, SASL и прокси, а также вход в сервисы и команды при подключении, зашифрованные парольной фразой. Восстановить их можно только с ней. Без этого они не сохраняются, и после восстановления их вводят заново.</string>
     <string name="backup_passphrase">Парольная фраза</string>
     <string name="backup_passphrase_confirm">Повторите парольную фразу</string>
     <string name="backup_passphrase_short">Не менее %1$d символов.</string>

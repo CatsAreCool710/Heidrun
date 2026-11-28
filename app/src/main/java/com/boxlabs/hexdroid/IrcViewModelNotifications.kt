@@ -73,7 +73,8 @@ internal const val REPEAT_ALERT_INTERVAL_MS = 2 * 60_000L
 /**
  * Alert again for [bufferKey]'s notification, up to Repeat alerts times, while it's still in the
  * shade and Heydrun isn't on screen. A newer message starts the count again; reading or
- * dismissing the conversation, or muting it, ends it.
+ * dismissing the conversation, or muting it, ends it, as does turning Repeat alerts or these
+ * notifications off meanwhile.
  */
 internal fun IrcViewModel.scheduleRepeatAlerts(bufferKey: String, privateMessage: Boolean) {
     repeatAlertJobs.remove(bufferKey)?.cancel()
@@ -81,9 +82,13 @@ internal fun IrcViewModel.scheduleRepeatAlerts(bufferKey: String, privateMessage
     if (times <= 0) return
     val (netId, bufferName) = splitKey(bufferKey)
     val job = appScope.launch(kotlinx.coroutines.Dispatchers.Main) {
-        repeat(times) {
+        repeat(times) { done ->
             delay(REPEAT_ALERT_INTERVAL_MS)
             if (AppVisibility.isForeground || isBufferMuted(bufferKey)) return@launch
+            // The settings as they are now, not as they were when the message came in.
+            val now = _state.value.settings
+            if (done >= now.repeatAlerts || !now.notificationsEnabled ||
+                !(if (privateMessage) now.notifyOnPrivateMessages else now.notifyOnHighlights)) return@launch
             if (!runCatching { notifier.realert(netId, bufferName) }.getOrDefault(false)) return@launch
             val s = _state.value.settings
             if (s.vibrateOnHighlight) runCatching { vibrateForHighlight(s.vibrateIntensity, private = privateMessage) }

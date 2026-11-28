@@ -2,7 +2,7 @@
 
 ## First run
 
-The first time you open Heydrun, it asks for your language and a nickname. Your nickname is used on all the built-in networks. It can be up to 16 characters.
+The first time you open Heydrun, it asks for your language and a nickname. Your nickname is used on all the built-in networks. Heydrun takes up to 16 characters here. IRC itself has no single limit: the original standard allowed 9, and each network now sets its own and tells Heydrun when you connect. On a network with a lower limit, the server cuts your nickname short or asks for another, and Heydrun follows.
 
 Next, the Permissions screen offers these. Nothing is asked until you choose it:
 

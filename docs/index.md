@@ -20,6 +20,7 @@ Heydrun is an IRC client for Android, built to work well with TalkBack and other
 
 ## Scripts
 
+- [Included scripts](included-scripts.md): the scripts that come with Heydrun, sharing images, translating and shorter WHOIS replies, and how to set them up.
 - [Scripting](scripting.md): the `.hex` scripting language.
 - [Accessible scripts](scripting-for-screen-readers.md): scripts and screens that work for everyone, screen reader users and deaf and hard-of-hearing people included, with examples.
 

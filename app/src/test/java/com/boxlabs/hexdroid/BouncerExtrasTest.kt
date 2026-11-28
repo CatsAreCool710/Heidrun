@@ -54,6 +54,17 @@ class BouncerExtrasTest {
     }
 
     @Test
+    fun passwordsSentToABouncerAreDottedOut() {
+        assertEquals("sasl set-plain -network libera alice ••••••", maskBouncerSecrets("BouncerServ", "sasl set-plain -network libera alice hunter2"))
+        assertEquals("sasl set-plain \"al ice\" ••••••", maskBouncerSecrets("BouncerServ", "sasl set-plain \"al ice\" \"hunt er2\""))
+        assertEquals("network update libera -pass •••••• -nick me", maskBouncerSecrets("BouncerServ", "network update libera -pass \"s p\" -nick me"))
+        assertEquals("set message_uri ••••••", maskBouncerSecrets("*push", "set message_uri https://x/?hxk=k"))
+        assertEquals("Set Password alice ••••••", maskBouncerSecrets("*controlpanel", "Set Password alice pw"))
+        assertEquals("network status", maskBouncerSecrets("BouncerServ", "network status"))
+        assertEquals("ListNetworks", maskBouncerSecrets("*status", "ListNetworks"))
+    }
+
+    @Test
     fun zncPushUriAsksForNoMessage() {
         assertFalse("{message}" in zncPushUri("https://push.example/up", "k", "n"))
     }

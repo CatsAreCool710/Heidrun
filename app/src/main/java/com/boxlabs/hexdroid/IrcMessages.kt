@@ -129,7 +129,7 @@ internal suspend fun IrcClient.onPrivmsg(
             send(IrcEvent.Notice(
                 from = from,
                 target = "*server*",
-                text = "→ $target: $textRaw",
+                text = "→ $target: ${maskBouncerSecrets(target, textRaw)}",
                 isPrivate = false,
                 isServer = true,
                 timeMs = serverTimeMs,
@@ -662,3 +662,25 @@ internal suspend fun IrcClient.onTagmsg(
 
 /** The CTCP requests that get a reply, each costing one of the shared reply slots. */
 private val ANSWERED_CTCPS = setOf("VERSION", "PING", "TIME", "FINGER", "USERINFO", "CLIENTINFO", "ERRMSG", "SOURCE")
+
+/** One BouncerServ argument: a quoted word, with its escapes, or a plain one. */
+private const val BOUNCER_ARG = """(?:"(?:\\.|[^"\\])*"|'[^']*'|\S+)"""
+private val SOJU_SASL_SET = Regex("""^(\s*sasl\s+set-plain(?:\s+-network\s+$BOUNCER_ARG)?\s+$BOUNCER_ARG\s+)(.+)$""", RegexOption.IGNORE_CASE)
+private val SOJU_PASS_FLAG = Regex("""(-(?:pass|password)\s+)$BOUNCER_ARG""", RegexOption.IGNORE_CASE)
+private val ZNC_PUSH_SECRET = Regex("""^(\s*set\s+(?:secret|message_uri)\s+)(.+)$""", RegexOption.IGNORE_CASE)
+private val ZNC_SET_PASSWORD = Regex("""^(\s*set\s+password\s+\S+\s+)(.+)$""", RegexOption.IGNORE_CASE)
+private const val MASK = "••••••"
+
+/**
+ * [text], a command we sent to bouncer pseudo-user [target], with its passwords and keys
+ * dotted out, as it's shown and logged in the server buffer: BouncerServ's sasl set-plain and
+ * -pass/-password, *push's secret and the message_uri holding this phone's push key, and
+ * *controlpanel's Set Password.
+ */
+internal fun maskBouncerSecrets(target: String, text: String): String = when {
+    target.equals("BouncerServ", ignoreCase = true) ->
+        SOJU_PASS_FLAG.replace(SOJU_SASL_SET.replace(text) { it.groupValues[1] + MASK }) { it.groupValues[1] + MASK }
+    target.equals("*push", ignoreCase = true) -> ZNC_PUSH_SECRET.replace(text) { it.groupValues[1] + MASK }
+    target.equals("*controlpanel", ignoreCase = true) -> ZNC_SET_PASSWORD.replace(text) { it.groupValues[1] + MASK }
+    else -> text
+}

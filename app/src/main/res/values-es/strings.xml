@@ -33,6 +33,7 @@
     <string name="back">Atrás</string>
     <string name="cancel">Cancelar</string>
     <string name="kit_required">%1$s (obligatorio)</string>
+    <string name="kit_needed">Falta: %1$s.</string>
     <string name="save">Guardar</string>
     <string name="delete">Eliminar</string>
     <string name="close">Cerrar</string>
@@ -1249,6 +1250,7 @@
     <string name="lag_not_measured">Retraso aún sin medir</string>
     <string name="bouncer_networks_state_unknown">desconocido</string>
     <string name="bouncer_networks_import">Importar</string>
+    <string name="bouncer_networks_import_named">Importar %1$s</string>
     <string name="bouncer_networks_already_imported">Ya importado</string>
     <string name="bouncer_networks_unnamed">(upstream sin nombre)</string>
     <string name="bouncer_networks_add">Añadir red</string>

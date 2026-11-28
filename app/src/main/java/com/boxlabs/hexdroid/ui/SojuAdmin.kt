@@ -19,38 +19,15 @@
 
 package com.boxlabs.hexdroid.ui
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.selection.toggleable
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.unit.dp
 import com.boxlabs.hexdroid.R
 import com.boxlabs.hexdroid.sojuServerNoticeCommand
 import com.boxlabs.hexdroid.sojuUserCreateCommand
@@ -60,136 +37,96 @@ import com.boxlabs.hexdroid.sojuUserEnableCommand
 /**
  * soju's server tools, for its admins: its status, its users, adding, turning off and deleting
  * a user, and a notice to everyone. Each goes to BouncerServ through [send], whose answers, or
- * its error for someone who isn't an admin, come back to the server buffer.
+ * its error for someone who isn't an admin, are shown as feedback and in the server buffer.
  */
 @Composable
 internal fun SojuAdminButton(send: (List<String>) -> Unit) {
-    var menu by remember { mutableStateOf(false) }
     // Which form is open: "add", "toggle", "delete" or "notice".
     var form by rememberSaveable { mutableStateOf<String?>(null) }
-    Box {
-        OutlinedButton(onClick = { menu = true }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
-            Text(stringResource(R.string.soju_admin))
-        }
-        DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-            DropdownMenuItem(text = { Text(stringResource(R.string.soju_admin_status)) }, onClick = { menu = false; send(listOf("server status")) })
-            DropdownMenuItem(text = { Text(stringResource(R.string.soju_admin_users)) }, onClick = { menu = false; send(listOf("user status")) })
-            DropdownMenuItem(text = { Text(stringResource(R.string.soju_admin_add)) }, onClick = { menu = false; form = "add" })
-            DropdownMenuItem(text = { Text(stringResource(R.string.soju_admin_toggle)) }, onClick = { menu = false; form = "toggle" })
-            DropdownMenuItem(text = { Text(stringResource(R.string.soju_admin_delete)) }, onClick = { menu = false; form = "delete" })
-            DropdownMenuItem(text = { Text(stringResource(R.string.soju_admin_notice)) }, onClick = { menu = false; form = "notice" })
-        }
+    MenuButton(stringResource(R.string.soju_admin), tag = "soju_admin") { close ->
+        DropdownMenuItem(text = { Text(stringResource(R.string.soju_admin_status)) }, onClick = { close(); send(listOf("server status")) })
+        DropdownMenuItem(text = { Text(stringResource(R.string.soju_admin_users)) }, onClick = { close(); send(listOf("user status")) })
+        DropdownMenuItem(text = { Text(stringResource(R.string.soju_admin_add)) }, onClick = { close(); form = "add" })
+        DropdownMenuItem(text = { Text(stringResource(R.string.soju_admin_toggle)) }, onClick = { close(); form = "toggle" })
+        DropdownMenuItem(text = { Text(stringResource(R.string.soju_admin_delete)) }, onClick = { close(); form = "delete" })
+        DropdownMenuItem(text = { Text(stringResource(R.string.soju_admin_notice)) }, onClick = { close(); form = "notice" })
     }
     val close = { form = null }
+    val userLabel = stringResource(R.string.soju_admin_username)
     when (form) {
         "add" -> {
             var user by rememberSaveable { mutableStateOf("") }
             var pass by remember { mutableStateOf("") }
             var admin by rememberSaveable { mutableStateOf(false) }
-            SojuForm(
+            val passLabel = stringResource(R.string.bouncer_net_sasl_pass)
+            val missing = when {
+                user.isBlank() -> stringResource(R.string.kit_needed, userLabel)
+                pass.isEmpty() -> stringResource(R.string.kit_needed, passLabel)
+                else -> null
+            }
+            KitDialog(
                 title = stringResource(R.string.soju_admin_add_title),
-                confirm = stringResource(R.string.soju_admin_add_confirm),
-                enabled = user.isNotBlank() && pass.isNotEmpty(),
-                onConfirm = { close(); send(listOf(sojuUserCreateCommand(user.trim(), pass, admin))) },
                 onDismiss = close,
+                confirm = DialogAction(stringResource(R.string.soju_admin_add_confirm), blockedBy = missing) {
+                    close(); send(listOf(sojuUserCreateCommand(user.trim(), pass, admin)))
+                },
             ) {
-                OutlinedTextField(user, { user = it }, label = { Text(stringResource(R.string.soju_admin_username)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
-                OutlinedTextField(
-                    pass, { pass = it }, label = { Text(stringResource(R.string.bouncer_net_sasl_pass)) }, singleLine = true,
-                    visualTransformation = PasswordVisualTransformation(),
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                    modifier = Modifier.fillMaxWidth(),
-                )
-                Row(
-                    Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(8.dp))
-                        .toggleable(value = admin, role = Role.Switch, onValueChange = { admin = it }),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(stringResource(R.string.soju_admin_make_admin), modifier = Modifier.weight(1f).padding(end = 12.dp))
-                    Switch(checked = admin, onCheckedChange = null, modifier = Modifier.minimumInteractiveComponentSize())
-                }
+                KitField(user, { user = it }, userLabel, kind = FieldKind.IDENTIFIER, required = true,
+                    error = if (tried && user.isBlank()) stringResource(R.string.kit_needed, userLabel) else null)
+                KitField(pass, { pass = it }, passLabel, kind = FieldKind.PASSWORD, required = true,
+                    error = if (tried && pass.isEmpty()) stringResource(R.string.kit_needed, passLabel) else null)
+                CheckRow(stringResource(R.string.soju_admin_make_admin), admin, { admin = it })
             }
         }
         "toggle" -> {
             var user by rememberSaveable { mutableStateOf("") }
-            SojuForm(
+            val missing = if (user.isBlank()) stringResource(R.string.kit_needed, userLabel) else null
+            KitDialog(
                 title = stringResource(R.string.soju_admin_toggle_title),
-                body = stringResource(R.string.soju_admin_toggle_body),
-                confirm = stringResource(R.string.bouncer_net_turn_on),
-                enabled = user.isNotBlank(),
-                onConfirm = { close(); send(listOf(sojuUserEnableCommand(user.trim(), true))) },
-                other = stringResource(R.string.bouncer_net_turn_off) to { close(); send(listOf(sojuUserEnableCommand(user.trim(), false))) },
                 onDismiss = close,
+                // On and off side by side, after Cancel.
+                secondary = DialogAction(stringResource(R.string.bouncer_net_turn_off), blockedBy = missing) {
+                    close(); send(listOf(sojuUserEnableCommand(user.trim(), false)))
+                },
+                confirm = DialogAction(stringResource(R.string.bouncer_net_turn_on), blockedBy = missing) {
+                    close(); send(listOf(sojuUserEnableCommand(user.trim(), true)))
+                },
             ) {
-                OutlinedTextField(user, { user = it }, label = { Text(stringResource(R.string.soju_admin_username)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                Text(stringResource(R.string.soju_admin_toggle_body))
+                KitField(user, { user = it }, userLabel, kind = FieldKind.IDENTIFIER, required = true,
+                    error = if (tried && user.isBlank()) missing else null)
             }
         }
         "delete" -> {
             var user by rememberSaveable { mutableStateOf("") }
-            SojuForm(
+            val missing = if (user.isBlank()) stringResource(R.string.kit_needed, userLabel) else null
+            KitDialog(
                 title = stringResource(R.string.soju_admin_delete_title),
-                body = stringResource(R.string.soju_admin_delete_body),
-                confirm = stringResource(R.string.delete),
-                danger = true,
-                enabled = user.isNotBlank(),
-                onConfirm = { close(); send(listOf(sojuUserDeleteCommand(user.trim()))) },
                 onDismiss = close,
+                confirm = DialogAction(stringResource(R.string.delete), destructive = true, blockedBy = missing) {
+                    close(); send(listOf(sojuUserDeleteCommand(user.trim())))
+                },
             ) {
-                OutlinedTextField(user, { user = it }, label = { Text(stringResource(R.string.soju_admin_username)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                Text(stringResource(R.string.soju_admin_delete_body))
+                KitField(user, { user = it }, userLabel, kind = FieldKind.IDENTIFIER, required = true,
+                    error = if (tried && user.isBlank()) missing else null)
             }
         }
         "notice" -> {
             var text by rememberSaveable { mutableStateOf("") }
-            SojuForm(
+            val noticeLabel = stringResource(R.string.soju_admin_notice_field)
+            val missing = if (text.isBlank()) stringResource(R.string.kit_needed, noticeLabel) else null
+            KitDialog(
                 title = stringResource(R.string.soju_admin_notice_title),
-                body = stringResource(R.string.soju_admin_notice_body),
-                confirm = stringResource(R.string.soju_admin_notice_send),
-                enabled = text.isNotBlank(),
-                onConfirm = { close(); send(listOf(sojuServerNoticeCommand(text.trim()))) },
                 onDismiss = close,
+                confirm = DialogAction(stringResource(R.string.soju_admin_notice_send), blockedBy = missing) {
+                    close(); send(listOf(sojuServerNoticeCommand(text.trim())))
+                },
             ) {
-                OutlinedTextField(text, { text = it }, label = { Text(stringResource(R.string.soju_admin_notice_field)) }, modifier = Modifier.fillMaxWidth())
+                Text(stringResource(R.string.soju_admin_notice_body))
+                KitField(text, { text = it }, noticeLabel, required = true, singleLine = false, minLines = 2,
+                    error = if (tried && text.isBlank()) missing else null)
             }
         }
     }
-}
-
-/** A small BouncerServ form: [content], a confirm button, maybe [other], and Cancel. */
-@Composable
-private fun SojuForm(
-    title: String,
-    confirm: String,
-    enabled: Boolean,
-    onConfirm: () -> Unit,
-    onDismiss: () -> Unit,
-    body: String? = null,
-    danger: Boolean = false,
-    other: Pair<String, () -> Unit>? = null,
-    content: @Composable () -> Unit,
-) {
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(title) },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                body?.let { Text(it) }
-                content()
-            }
-        },
-        confirmButton = {
-            TextButton(onClick = onConfirm, enabled = enabled, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
-                Text(confirm, color = if (danger && enabled) MaterialTheme.colorScheme.error else androidx.compose.ui.graphics.Color.Unspecified)
-            }
-        },
-        dismissButton = {
-            Row {
-                other?.let { (label, act) ->
-                    TextButton(onClick = act, enabled = enabled, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) { Text(label) }
-                }
-                TextButton(onClick = onDismiss, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
-                    Text(stringResource(R.string.cancel))
-                }
-            }
-        },
-    )
 }

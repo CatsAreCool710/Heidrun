@@ -33,6 +33,7 @@
     <string name="back">戻る</string>
     <string name="cancel">キャンセル</string>
     <string name="kit_required">%1$s (必須)</string>
+    <string name="kit_needed">%1$s が必要です。</string>
     <string name="save">保存</string>
     <string name="delete">削除</string>
     <string name="close">閉じる</string>
@@ -1249,6 +1250,7 @@
     <string name="lag_not_measured">遅延はまだ測定されていません</string>
     <string name="bouncer_networks_state_unknown">不明</string>
     <string name="bouncer_networks_import">インポート</string>
+    <string name="bouncer_networks_import_named">%1$s を取り込む</string>
     <string name="bouncer_networks_already_imported">インポート済み</string>
     <string name="bouncer_networks_unnamed">(名前のないアップストリーム)</string>
     <string name="bouncer_networks_add">ネットワークを追加</string>

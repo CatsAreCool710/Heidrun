@@ -65,6 +65,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
@@ -138,11 +140,8 @@ internal fun BouncerNetworksSection(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Column(Modifier.weight(1f)) {
-                    Text(
-                        stringResource(R.string.bouncer_networks_section_title),
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.Bold
-                    )
+                    // A heading, so a screen reader can jump to it on a long network page.
+                    Heading(stringResource(R.string.bouncer_networks_section_title))
                     Text(
                         stringResource(R.string.bouncer_networks_section_subtitle, parent.name),
                         style = MaterialTheme.typography.bodySmall,
@@ -275,45 +274,26 @@ internal fun BouncerNetworksSection(
         )
     }
     awayName?.let { name ->
-        AlertDialog(
-            onDismissRequest = { awayName = null },
-            title = { Text(stringResource(R.string.bouncer_net_auto_away_title, name)) },
-            text = { Text(stringResource(R.string.bouncer_net_auto_away_body, name)) },
-            confirmButton = {
-                TextButton(
-                    onClick = { awayName = null; actions.serv(parent.id, listOf(com.boxlabs.hexdroid.sojuAutoAwayCommand(name, true))) },
-                    modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-                ) { Text(stringResource(R.string.bouncer_net_turn_on)) }
+        // Off and on side by side after Cancel; soju doesn't say which it is now.
+        KitDialog(
+            title = stringResource(R.string.bouncer_net_auto_away_title, name),
+            onDismiss = { awayName = null },
+            secondary = DialogAction(stringResource(R.string.bouncer_net_turn_off)) {
+                awayName = null; actions.serv(parent.id, listOf(com.boxlabs.hexdroid.sojuAutoAwayCommand(name, false)))
             },
-            dismissButton = {
-                Row {
-                    TextButton(
-                        onClick = { awayName = null; actions.serv(parent.id, listOf(com.boxlabs.hexdroid.sojuAutoAwayCommand(name, false))) },
-                        modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-                    ) { Text(stringResource(R.string.bouncer_net_turn_off)) }
-                    TextButton(onClick = { awayName = null }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
-                        Text(stringResource(R.string.cancel))
-                    }
-                }
+            confirm = DialogAction(stringResource(R.string.bouncer_net_turn_on)) {
+                awayName = null; actions.serv(parent.id, listOf(com.boxlabs.hexdroid.sojuAutoAwayCommand(name, true)))
             },
-        )
+        ) { Text(stringResource(R.string.bouncer_net_auto_away_body, name)) }
     }
     certName?.let { name ->
-        AlertDialog(
-            onDismissRequest = { certName = null },
-            title = { Text(stringResource(R.string.bouncer_net_cert_title, name)) },
-            text = { Text(stringResource(R.string.bouncer_net_cert_body, name)) },
-            confirmButton = {
-                TextButton(
-                    onClick = { certName = null; actions.serv(parent.id, com.boxlabs.hexdroid.sojuCertCommands(name)) },
-                    modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-                ) { Text(stringResource(R.string.bouncer_net_cert_create)) }
-            },
-            dismissButton = {
-                TextButton(onClick = { certName = null }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
-                    Text(stringResource(R.string.cancel))
-                }
-            },
+        // It replaces any certificate soju has for the network.
+        ConfirmDialog(
+            title = stringResource(R.string.bouncer_net_cert_title, name),
+            body = stringResource(R.string.bouncer_net_cert_body, name),
+            confirmLabel = stringResource(R.string.bouncer_net_cert_create),
+            onConfirm = { certName = null; actions.serv(parent.id, com.boxlabs.hexdroid.sojuCertCommands(name)) },
+            onDismiss = { certName = null },
         )
     }
     deletingId?.let { id ->
@@ -395,57 +375,45 @@ private fun BouncerUpstreamRow(
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         } else {
-            OutlinedButton(onClick = onImport, enabled = name != null, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
+            // Named for its network, as browsing by controls reads it without the row around it.
+            val importLabel = stringResource(R.string.bouncer_networks_import_named, name ?: upstream.id)
+            OutlinedButton(
+                onClick = onImport,
+                enabled = name != null,
+                modifier = Modifier.focusHighlight(RoundedCornerShape(50)).semantics { contentDescription = importLabel },
+            ) {
                 Text(stringResource(R.string.bouncer_networks_import))
             }
         }
         if (zncManage && name != null) {
-            var zmenu by remember { mutableStateOf(false) }
-            Box {
-                IconButton(onClick = { zmenu = true }, modifier = Modifier.focusHighlight()) {
-                    Icon(Icons.Default.MoreVert, contentDescription = stringResource(R.string.bouncer_networks_actions, name))
-                }
-                DropdownMenu(expanded = zmenu, onDismissRequest = { zmenu = false }) {
-                    DropdownMenuItem(text = { Text(stringResource(R.string.znc_add_server)) }, onClick = { zmenu = false; onZncServer() })
-                    DropdownMenuItem(
-                        text = { Text(stringResource(R.string.delete), color = MaterialTheme.colorScheme.error) },
-                        onClick = { zmenu = false; onZncDelete() },
-                    )
-                }
+            ActionsMenuButton(stringResource(R.string.bouncer_networks_actions, name)) { close ->
+                DropdownMenuItem(text = { Text(stringResource(R.string.znc_add_server)) }, onClick = { close(); onZncServer() })
+                DropdownMenuItem(
+                    text = { Text(stringResource(R.string.delete), color = MaterialTheme.colorScheme.error) },
+                    onClick = { close(); onZncDelete() },
+                )
             }
         }
         if (canManage) {
-            var menu by remember { mutableStateOf(false) }
-            Box {
-                IconButton(onClick = { menu = true }, modifier = Modifier.focusHighlight()) {
-                    Icon(
-                        Icons.Default.MoreVert,
-                        contentDescription = stringResource(R.string.bouncer_networks_actions, name ?: upstream.id),
-                    )
-                }
-                DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                    // BouncerServ names the network, so these need one.
-                    if (name != null) {
-                        // Off as BouncerServ's status says; before it has, a disconnected one.
-                        val off = turnedOff ?: (upstream.state == "disconnected")
-                        DropdownMenuItem(
-                            text = { Text(stringResource(if (off) R.string.bouncer_net_turn_on else R.string.bouncer_net_turn_off)) },
-                            onClick = { menu = false; onTurn(off) },
-                        )
-                        DropdownMenuItem(text = { Text(stringResource(R.string.bouncer_net_sasl)) }, onClick = { menu = false; onSasl() })
-                        DropdownMenuItem(text = { Text(stringResource(R.string.bouncer_net_commands)) }, onClick = { menu = false; onCommands() })
-                        DropdownMenuItem(text = { Text(stringResource(R.string.bouncer_net_cert)) }, onClick = { menu = false; onCert() })
-                        DropdownMenuItem(text = { Text(stringResource(R.string.bouncer_net_auto_away)) }, onClick = { menu = false; onAway() })
-                    }
+            ActionsMenuButton(stringResource(R.string.bouncer_networks_actions, name ?: upstream.id)) { close ->
+                // BouncerServ names the network, so these need one.
+                if (name != null) {
+                    // Off as BouncerServ's status says; before it has, a disconnected one.
+                    val off = turnedOff ?: (upstream.state == "disconnected")
                     DropdownMenuItem(
-                        text = { Text(stringResource(R.string.edit)) },
-                        onClick = { menu = false; onEdit() },
+                        text = { Text(stringResource(if (off) R.string.bouncer_net_turn_on else R.string.bouncer_net_turn_off)) },
+                        onClick = { close(); onTurn(off) },
                     )
-                    DropdownMenuItem(
-                        text = { Text(stringResource(R.string.delete), color = MaterialTheme.colorScheme.error) },
-                        onClick = { menu = false; onDelete() },
-                    )
+                    DropdownMenuItem(text = { Text(stringResource(R.string.bouncer_net_sasl)) }, onClick = { close(); onSasl() })
+                    DropdownMenuItem(text = { Text(stringResource(R.string.bouncer_net_commands)) }, onClick = { close(); onCommands() })
+                    DropdownMenuItem(text = { Text(stringResource(R.string.bouncer_net_cert)) }, onClick = { close(); onCert() })
+                    DropdownMenuItem(text = { Text(stringResource(R.string.bouncer_net_auto_away)) }, onClick = { close(); onAway() })
                 }
+                DropdownMenuItem(text = { Text(stringResource(R.string.edit)) }, onClick = { close(); onEdit() })
+                DropdownMenuItem(
+                    text = { Text(stringResource(R.string.delete), color = MaterialTheme.colorScheme.error) },
+                    onClick = { close(); onDelete() },
+                )
             }
         }
     }
@@ -683,39 +651,14 @@ private fun DeleteBouncerNetworkDialog(
     onDismiss: () -> Unit,
 ) {
     var alsoProfile by rememberSaveable { mutableStateOf(false) }
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.bouncer_net_delete_title, name)) },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(body ?: stringResource(R.string.bouncer_net_delete_body))
-                if (hasProfile) {
-                    Row(
-                        Modifier
-                            .fillMaxWidth()
-                            .focusHighlight(RoundedCornerShape(8.dp))
-                            .toggleable(value = alsoProfile, onValueChange = { alsoProfile = it }, role = Role.Checkbox)
-                            .padding(vertical = 4.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Checkbox(checked = alsoProfile, onCheckedChange = null, modifier = Modifier.minimumInteractiveComponentSize())
-                        Text(stringResource(R.string.bouncer_net_delete_profile), modifier = Modifier.padding(start = 8.dp))
-                    }
-                }
-            }
-        },
-        confirmButton = {
-            TextButton(
-                onClick = { onConfirm(hasProfile && alsoProfile) },
-                modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-            ) { Text(stringResource(R.string.delete), color = MaterialTheme.colorScheme.error) }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
-                Text(stringResource(R.string.cancel))
-            }
-        },
-    )
+    KitDialog(
+        title = stringResource(R.string.bouncer_net_delete_title, name),
+        onDismiss = onDismiss,
+        confirm = DialogAction(stringResource(R.string.delete), destructive = true) { onConfirm(hasProfile && alsoProfile) },
+    ) {
+        Text(body ?: stringResource(R.string.bouncer_net_delete_body))
+        if (hasProfile) CheckRow(stringResource(R.string.bouncer_net_delete_profile), alsoProfile, { alsoProfile = it })
+    }
 }
 
 /** soju's SASL PLAIN login to the network [name]: set, or removed. */
@@ -728,44 +671,25 @@ private fun SojuSaslDialog(
 ) {
     var user by rememberSaveable { mutableStateOf("") }
     var pass by remember { mutableStateOf("") }
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.bouncer_net_sasl_title, name)) },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(stringResource(R.string.bouncer_net_sasl_body, name))
-                OutlinedTextField(
-                    value = user, onValueChange = { user = it }, singleLine = true,
-                    label = { Text(stringResource(R.string.bouncer_net_sasl_user)) },
-                    modifier = Modifier.fillMaxWidth(),
-                )
-                OutlinedTextField(
-                    value = pass, onValueChange = { pass = it }, singleLine = true,
-                    label = { Text(stringResource(R.string.bouncer_net_sasl_pass)) },
-                    visualTransformation = androidx.compose.ui.text.input.PasswordVisualTransformation(),
-                    keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = KeyboardType.Password),
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            }
-        },
-        confirmButton = {
-            TextButton(
-                onClick = { onSet(user.trim(), pass) },
-                enabled = user.isNotBlank() && pass.isNotEmpty(),
-                modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-            ) { Text(stringResource(R.string.save)) }
-        },
-        dismissButton = {
-            Row {
-                TextButton(onClick = onRemove, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
-                    Text(stringResource(R.string.bouncer_net_sasl_remove))
-                }
-                TextButton(onClick = onDismiss, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
-                    Text(stringResource(R.string.cancel))
-                }
-            }
-        },
-    )
+    val userLabel = stringResource(R.string.bouncer_net_sasl_user)
+    val passLabel = stringResource(R.string.bouncer_net_sasl_pass)
+    val missing = when {
+        user.isBlank() -> stringResource(R.string.kit_needed, userLabel)
+        pass.isEmpty() -> stringResource(R.string.kit_needed, passLabel)
+        else -> null
+    }
+    KitDialog(
+        title = stringResource(R.string.bouncer_net_sasl_title, name),
+        onDismiss = onDismiss,
+        secondary = DialogAction(stringResource(R.string.bouncer_net_sasl_remove), destructive = true, onClick = onRemove),
+        confirm = DialogAction(stringResource(R.string.save), blockedBy = missing) { onSet(user.trim(), pass) },
+    ) {
+        Text(stringResource(R.string.bouncer_net_sasl_body, name))
+        KitField(user, { user = it }, userLabel, kind = FieldKind.IDENTIFIER, required = true,
+            error = if (tried && user.isBlank()) stringResource(R.string.kit_needed, userLabel) else null)
+        KitField(pass, { pass = it }, passLabel, kind = FieldKind.PASSWORD, required = true,
+            error = if (tried && pass.isEmpty()) stringResource(R.string.kit_needed, passLabel) else null)
+    }
 }
 
 /** The raw lines soju sends on connecting to the network [name], one per line. */
@@ -776,31 +700,14 @@ private fun SojuConnectCommandsDialog(
     onDismiss: () -> Unit,
 ) {
     var text by rememberSaveable { mutableStateOf("") }
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.bouncer_net_commands_title, name)) },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(stringResource(R.string.bouncer_net_commands_body))
-                OutlinedTextField(
-                    value = text, onValueChange = { text = it },
-                    label = { Text(stringResource(R.string.bouncer_net_commands_field)) },
-                    minLines = 3,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            }
-        },
-        confirmButton = {
-            TextButton(onClick = { onSave(text.lines()) }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
-                Text(stringResource(R.string.save))
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
-                Text(stringResource(R.string.cancel))
-            }
-        },
-    )
+    KitDialog(
+        title = stringResource(R.string.bouncer_net_commands_title, name),
+        onDismiss = onDismiss,
+        confirm = DialogAction(stringResource(R.string.save)) { onSave(text.lines()) },
+    ) {
+        Text(stringResource(R.string.bouncer_net_commands_body))
+        KitField(text, { text = it }, stringResource(R.string.bouncer_net_commands_field), singleLine = false, minLines = 3)
+    }
 }
 
 /**
@@ -821,63 +728,41 @@ private fun ZncServerDialog(
     var nick by rememberSaveable { mutableStateOf("") }
     val portValue = port.trim().toIntOrNull()
     val portBad = port.isNotBlank() && (portValue == null || portValue !in 1..65535)
-    val nameBad = networkName == null && name.isNotEmpty() && !com.boxlabs.hexdroid.isZncNetworkName(name)
-    val ready = host.isNotBlank() && !portBad && (networkName != null || (name.isNotEmpty() && !nameBad))
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(if (networkName == null) stringResource(R.string.bouncer_net_dialog_add_title) else stringResource(R.string.znc_add_server_title, networkName)) },
-        text = {
-            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(stringResource(R.string.znc_net_dialog_body))
-                if (networkName == null) {
-                    val nameMsg = stringResource(R.string.znc_net_name_rule)
-                    OutlinedTextField(
-                        name, { name = it.trim() }, singleLine = true, isError = nameBad,
-                        label = { Text(stringResource(R.string.network_name)) },
-                        supportingText = { Text(nameMsg, modifier = if (nameBad) Modifier.announcedError(nameMsg) else Modifier) },
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                }
-                // One word: ZNC reads the port and password after it.
-                OutlinedTextField(host, { host = it.filter { c -> !c.isWhitespace() } }, singleLine = true, label = { Text(stringResource(R.string.network_host)) }, modifier = Modifier.fillMaxWidth())
-                OutlinedTextField(
-                    port, { port = it.filter(Char::isDigit).take(5) }, singleLine = true, isError = portBad,
-                    label = { Text(stringResource(R.string.network_port)) },
-                    supportingText = { Text(stringResource(if (portBad) R.string.bouncer_net_port_invalid else R.string.bouncer_net_field_port_hint)) },
-                    keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = KeyboardType.Number),
-                    modifier = Modifier.fillMaxWidth(),
-                )
-                Row(
-                    Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(8.dp))
-                        .toggleable(value = tls, onValueChange = { tls = it }, role = Role.Switch),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(stringResource(R.string.network_use_tls_label), modifier = Modifier.weight(1f))
-                    Switch(checked = tls, onCheckedChange = null, modifier = Modifier.minimumInteractiveComponentSize())
-                }
-                OutlinedTextField(
-                    pass, { pass = it.filter { c -> !c.isWhitespace() } }, singleLine = true,
-                    label = { Text(stringResource(R.string.network_server_password_label)) },
-                    visualTransformation = androidx.compose.ui.text.input.PasswordVisualTransformation(),
-                    keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = KeyboardType.Password),
-                    modifier = Modifier.fillMaxWidth(),
-                )
-                if (networkName == null) {
-                    OutlinedTextField(nick, { nick = it.trim() }, singleLine = true, label = { Text(stringResource(R.string.network_nick)) }, modifier = Modifier.fillMaxWidth())
-                }
-            }
+    val nameBad = networkName == null && !com.boxlabs.hexdroid.isZncNetworkName(name)
+    val nameLabel = stringResource(R.string.network_name)
+    val hostLabel = stringResource(R.string.network_host)
+    val portMsg = stringResource(R.string.bouncer_net_port_invalid)
+    val nameMsg = stringResource(R.string.znc_net_name_rule)
+    // What's missing or wrong, first found first, said when Add is pressed.
+    val blocked = when {
+        networkName == null && name.isEmpty() -> stringResource(R.string.kit_needed, nameLabel)
+        nameBad -> nameMsg
+        host.isBlank() -> stringResource(R.string.kit_needed, hostLabel)
+        portBad -> portMsg
+        else -> null
+    }
+    KitDialog(
+        title = if (networkName == null) stringResource(R.string.bouncer_net_dialog_add_title) else stringResource(R.string.znc_add_server_title, networkName),
+        onDismiss = onDismiss,
+        confirm = DialogAction(stringResource(R.string.soju_admin_add_confirm), blockedBy = blocked) {
+            onConfirm(name, host.trim(), portValue, tls, pass.ifBlank { null }, nick.ifBlank { null })
         },
-        confirmButton = {
-            TextButton(
-                onClick = { onConfirm(name, host.trim(), portValue, tls, pass.ifBlank { null }, nick.ifBlank { null }) },
-                enabled = ready,
-                modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-            ) { Text(stringResource(R.string.soju_admin_add_confirm)) }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
-                Text(stringResource(R.string.cancel))
-            }
-        },
-    )
+    ) {
+        Text(stringResource(R.string.znc_net_dialog_body))
+        if (networkName == null) {
+            KitField(name, { name = it.trim() }, nameLabel, kind = FieldKind.IDENTIFIER, required = true,
+                error = if ((tried || name.isNotEmpty()) && nameBad) (if (name.isEmpty()) stringResource(R.string.kit_needed, nameLabel) else nameMsg) else null,
+                hint = nameMsg)
+        }
+        // One word: ZNC reads the port and password after it.
+        KitField(host, { host = it.filter { c -> !c.isWhitespace() } }, hostLabel, kind = FieldKind.HOST, required = true,
+            error = if (tried && host.isBlank()) stringResource(R.string.kit_needed, hostLabel) else null)
+        KitField(port, { port = it.filter(Char::isDigit).take(5) }, stringResource(R.string.network_port), kind = FieldKind.NUMBER,
+            error = if (portBad) portMsg else null, hint = stringResource(R.string.bouncer_net_field_port_hint))
+        SwitchRow(stringResource(R.string.network_use_tls_label), tls, { tls = it })
+        KitField(pass, { pass = it.filter { c -> !c.isWhitespace() } }, stringResource(R.string.network_server_password_label), kind = FieldKind.PASSWORD)
+        if (networkName == null) {
+            KitField(nick, { nick = it.trim() }, stringResource(R.string.network_nick), kind = FieldKind.IDENTIFIER)
+        }
+    }
 }

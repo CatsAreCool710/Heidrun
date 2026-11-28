@@ -33,6 +33,7 @@
     <string name="back">返回</string>
     <string name="cancel">取消</string>
     <string name="kit_required">%1$s（必填）</string>
+    <string name="kit_needed">需要填写%1$s。</string>
     <string name="save">保存</string>
     <string name="delete">删除</string>
     <string name="close">关闭</string>
@@ -1249,6 +1250,7 @@
     <string name="lag_not_measured">尚未测量延迟</string>
     <string name="bouncer_networks_state_unknown">未知</string>
     <string name="bouncer_networks_import">导入</string>
+    <string name="bouncer_networks_import_named">导入 %1$s</string>
     <string name="bouncer_networks_already_imported">已导入</string>
     <string name="bouncer_networks_unnamed">(未命名上游)</string>
     <string name="bouncer_networks_add">添加网络</string>

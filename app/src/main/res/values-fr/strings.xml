@@ -33,6 +33,7 @@
     <string name="back">Retour</string>
     <string name="cancel">Annuler</string>
     <string name="kit_required">%1$s (obligatoire)</string>
+    <string name="kit_needed">%1$s est nécessaire.</string>
     <string name="save">Enregistrer</string>
     <string name="delete">Supprimer</string>
     <string name="close">Fermer</string>
@@ -1249,6 +1250,7 @@
     <string name="lag_not_measured">Latence pas encore mesurée</string>
     <string name="bouncer_networks_state_unknown">inconnu</string>
     <string name="bouncer_networks_import">Importer</string>
+    <string name="bouncer_networks_import_named">Importer %1$s</string>
     <string name="bouncer_networks_already_imported">Déjà importé</string>
     <string name="bouncer_networks_unnamed">(upstream sans nom)</string>
     <string name="bouncer_networks_add">Ajouter un réseau</string>

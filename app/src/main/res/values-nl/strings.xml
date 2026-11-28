@@ -33,6 +33,7 @@
     <string name="back">Terug</string>
     <string name="cancel">Annuleren</string>
     <string name="kit_required">%1$s (verplicht)</string>
+    <string name="kit_needed">%1$s is nodig.</string>
     <string name="save">Opslaan</string>
     <string name="delete">Verwijderen</string>
     <string name="close">Sluiten</string>
@@ -1249,6 +1250,7 @@
     <string name="lag_not_measured">Vertraging nog niet gemeten</string>
     <string name="bouncer_networks_state_unknown">onbekend</string>
     <string name="bouncer_networks_import">Importeren</string>
+    <string name="bouncer_networks_import_named">%1$s importeren</string>
     <string name="bouncer_networks_already_imported">Al geïmporteerd</string>
     <string name="bouncer_networks_unnamed">(naamloze upstream)</string>
     <string name="bouncer_networks_add">Netwerk toevoegen</string>

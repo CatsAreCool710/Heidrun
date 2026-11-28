@@ -33,6 +33,7 @@
     <string name="back">Wstecz</string>
     <string name="cancel">Anuluj</string>
     <string name="kit_required">%1$s (wymagane)</string>
+    <string name="kit_needed">Wymagane: %1$s.</string>
     <string name="save">Zapisz</string>
     <string name="delete">Usuń</string>
     <string name="close">Zamknij</string>
@@ -1249,6 +1250,7 @@
     <string name="lag_not_measured">Opóźnienie jeszcze niezmierzone</string>
     <string name="bouncer_networks_state_unknown">nieznany</string>
     <string name="bouncer_networks_import">Importuj</string>
+    <string name="bouncer_networks_import_named">Importuj %1$s</string>
     <string name="bouncer_networks_already_imported">Już zaimportowano</string>
     <string name="bouncer_networks_unnamed">(upstream bez nazwy)</string>
     <string name="bouncer_networks_add">Dodaj sieć</string>

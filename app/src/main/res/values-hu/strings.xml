@@ -33,6 +33,7 @@
     <string name="back">Vissza</string>
     <string name="cancel">Mégse</string>
     <string name="kit_required">%1$s (kötelező)</string>
+    <string name="kit_needed">Szükséges: %1$s.</string>
     <string name="save">Mentés</string>
     <string name="delete">Törlés</string>
     <string name="close">Bezár</string>
@@ -1249,6 +1250,7 @@
     <string name="lag_not_measured">A késés még nincs mérve</string>
     <string name="bouncer_networks_state_unknown">ismeretlen</string>
     <string name="bouncer_networks_import">Importálás</string>
+    <string name="bouncer_networks_import_named">%1$s importálása</string>
     <string name="bouncer_networks_already_imported">Importálva</string>
     <string name="bouncer_networks_unnamed">(névtelen upstream)</string>
     <string name="bouncer_networks_add">Hálózat hozzáadása</string>

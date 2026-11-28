@@ -33,6 +33,7 @@
     <string name="back">Назад</string>
     <string name="cancel">Отмена</string>
     <string name="kit_required">%1$s (обязательно)</string>
+    <string name="kit_needed">Нужно указать: %1$s.</string>
     <string name="save">Сохранить</string>
     <string name="delete">Удалить</string>
     <string name="close">Закрыть</string>
@@ -1249,6 +1250,7 @@
     <string name="lag_not_measured">Задержка ещё не измерена</string>
     <string name="bouncer_networks_state_unknown">неизвестно</string>
     <string name="bouncer_networks_import">Импортировать</string>
+    <string name="bouncer_networks_import_named">Импортировать %1$s</string>
     <string name="bouncer_networks_already_imported">Уже импортировано</string>
     <string name="bouncer_networks_unnamed">(безымянный upstream)</string>
     <string name="bouncer_networks_add">Добавить сеть</string>

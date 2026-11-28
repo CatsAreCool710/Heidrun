@@ -33,6 +33,7 @@
     <string name="back">Назад</string>
     <string name="cancel">Скасувати</string>
     <string name="kit_required">%1$s (обов\'язково)</string>
+    <string name="kit_needed">Потрібно вказати: %1$s.</string>
     <string name="save">Зберегти</string>
     <string name="delete">Видалити</string>
     <string name="close">Закрити</string>
@@ -1249,6 +1250,7 @@
     <string name="lag_not_measured">Затримку ще не виміряно</string>
     <string name="bouncer_networks_state_unknown">невідомо</string>
     <string name="bouncer_networks_import">Імпортувати</string>
+    <string name="bouncer_networks_import_named">Імпортувати %1$s</string>
     <string name="bouncer_networks_already_imported">Імпортовано</string>
     <string name="bouncer_networks_unnamed">(безіменна висхідна мережа)</string>
     <string name="bouncer_networks_add">Додати мережу</string>

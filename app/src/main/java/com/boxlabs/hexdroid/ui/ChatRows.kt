@@ -247,16 +247,14 @@ internal fun LoadOlderHistoryRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         // Stays enabled while loading, so keyboard and screen reader focus isn't dropped; a press
-        // then does nothing, and the state says it's loading.
+        // then does nothing, and its text says it's loading.
         TextButton(
             onClick = { if (!loading) onLoad() },
             modifier = Modifier
                 .focusHighlight(RoundedCornerShape(16.dp))
                 .semantics {
-                    when {
-                        loading -> stateDescription = loadingText
-                        justLoaded -> stateDescription = loadedText
-                    }
+                    // While loading, the text itself says so; a state too would read it twice.
+                    if (!loading && justLoaded) stateDescription = loadedText
                     liveRegion = LiveRegionMode.Polite
                 },
         ) {

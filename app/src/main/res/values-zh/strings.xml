@@ -1581,6 +1581,7 @@
     <string name="core_nick_in_use_next">昵称已被占用；正在尝试：%1$s</string>
     <string name="core_nick_erroneous_next">服务器不接受昵称 %1$s；正在尝试：%2$s</string>
     <string name="core_nick_erroneous_give_up">服务器也不接受昵称 %1$s。请在此网络的设置中更改昵称。</string>
+    <string name="core_nick_taken">昵称 %1$s 已被使用。</string>
     <string name="core_netsplit">%1$s%2$s — 受影响：%3$s</string>
 
     <!-- IrcViewModel command/feedback status -->
@@ -1768,6 +1769,8 @@
     <string name="vm_auth_sasl_rejected">SASL 认证被拒绝。请检查此配置中的 SASL 用户名和密码（或客户端证书）。</string>
     <string name="vm_auth_rejected">认证被拒绝。</string>
     <string name="vm_auth_account_required">该服务器需要账户。请为此网络开启 SASL，或设置其服务器密码。</string>
+    <string name="vm_auth_nick_rejected">服务器不接受此网络的任何昵称。请在网络设置中更改昵称。</string>
+    <string name="vm_auth_soju_mismatch">soju 发现登录中的网络名或客户端名与用户名不一致。请检查用户名、网络名和 SASL 用户名。</string>
     <string name="vm_auth_halt_suffix">自动重连已停止；更正凭据后请点按「重新连接」。</string>
 
     <!-- IrcViewModel misc -->

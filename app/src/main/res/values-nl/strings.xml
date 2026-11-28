@@ -1581,6 +1581,7 @@
     <string name="core_nick_in_use_next">Nick in gebruik; proberen: %1$s</string>
     <string name="core_nick_erroneous_next">De server accepteert de nick %1$s niet; probeer: %2$s</string>
     <string name="core_nick_erroneous_give_up">De server accepteert ook de nick %1$s niet. Wijzig de nick in de instellingen van dit netwerk.</string>
+    <string name="core_nick_taken">De nick %1$s is al in gebruik.</string>
     <string name="core_netsplit">%1$s%2$s — %3$s getroffen</string>
 
     <!-- IrcViewModel command/feedback status -->
@@ -1768,6 +1769,8 @@
     <string name="vm_auth_sasl_rejected">SASL-authenticatie geweigerd. Controleer de SASL-gebruikersnaam en het wachtwoord (of het clientcertificaat) van dit profiel.</string>
     <string name="vm_auth_rejected">Authenticatie geweigerd.</string>
     <string name="vm_auth_account_required">Deze server vereist een account. Zet SASL aan voor dit netwerk of stel het serverwachtwoord in.</string>
+    <string name="vm_auth_nick_rejected">De server accepteert geen van de nicks van dit netwerk. Wijzig de nick in de instellingen van het netwerk.</string>
+    <string name="vm_auth_soju_mismatch">soju meldt dat de netwerk- of clientnaam in de aanmelding niet bij de gebruikersnaam past. Controleer gebruikersnaam, netwerknaam en SASL-gebruikersnaam.</string>
     <string name="vm_auth_halt_suffix">Automatisch opnieuw verbinden gestopt; tik op «Opnieuw verbinden» nadat je de inloggegevens hebt gecorrigeerd.</string>
 
     <!-- IrcViewModel misc -->

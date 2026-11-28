@@ -43,8 +43,7 @@ data class CapPrefs(
     val echoMessage: Boolean = true,
     val labeledResponse: Boolean = true,
     val batch: Boolean = true,
-    // Both the graduated cap and its draft alias are requested so we work with
-    // older (draft/chathistory) and modern (chathistory) servers simultaneously.
+    // draft/chathistory: still a work in progress, and only ever offered by that name.
     val draftChathistory: Boolean = true,
     val draftEventPlayback: Boolean = true,
     val utf8Only: Boolean = true,

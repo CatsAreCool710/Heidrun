@@ -1581,6 +1581,7 @@
     <string name="core_nick_in_use_next">Nick zajęty; próba: %1$s</string>
     <string name="core_nick_erroneous_next">Serwer nie przyjmuje nicka %1$s; próbuję: %2$s</string>
     <string name="core_nick_erroneous_give_up">Serwer nie przyjmuje też nicka %1$s. Zmień nick w ustawieniach tej sieci.</string>
+    <string name="core_nick_taken">Nick %1$s jest już zajęty.</string>
     <string name="core_netsplit">%1$s%2$s — dotyczy: %3$s</string>
 
     <!-- IrcViewModel command/feedback status -->
@@ -1768,6 +1769,8 @@
     <string name="vm_auth_sasl_rejected">Odrzucono uwierzytelnianie SASL. Sprawdź nazwę użytkownika i hasło SASL (albo certyfikat klienta) w tym profilu.</string>
     <string name="vm_auth_rejected">Odrzucono uwierzytelnianie.</string>
     <string name="vm_auth_account_required">Ten serwer wymaga konta. Włącz SASL dla tej sieci lub ustaw jej hasło serwera.</string>
+    <string name="vm_auth_nick_rejected">Serwer nie przyjmuje żadnego nicka tej sieci. Zmień nick w ustawieniach sieci.</string>
+    <string name="vm_auth_soju_mismatch">soju stwierdził, że nazwa sieci lub klienta w logowaniu nie pasuje do użytkownika. Sprawdź nazwę użytkownika, sieci i użytkownika SASL.</string>
     <string name="vm_auth_halt_suffix">Automatyczne łączenie zatrzymane; po poprawieniu danych logowania dotknij «Połącz ponownie».</string>
 
     <!-- IrcViewModel misc -->

@@ -1565,6 +1565,7 @@
     <string name="core_nick_in_use_next">Nick in use; trying: %1$s</string>
     <string name="core_nick_erroneous_next">The server doesn\'t accept the nick %1$s; trying: %2$s</string>
     <string name="core_nick_erroneous_give_up">The server doesn\'t accept the nick %1$s either. Change the nick in this network\'s settings.</string>
+    <string name="core_nick_taken">The nick %1$s is already in use.</string>
     <string name="core_netsplit">%1$s%2$s — %3$s affected</string>
     <string name="core_nick_change_refused">The server will not let you change nick: %1$s</string>
     <string name="core_ctcp_reply_disabled">Ignored CTCP %1$s from %2$s (replies are off)</string>
@@ -1755,6 +1756,8 @@
     <string name="vm_auth_sasl_rejected">SASL authentication rejected. Check the SASL username/password (or client certificate) on this profile.</string>
     <string name="vm_auth_rejected">Authentication rejected.</string>
     <string name="vm_auth_account_required">This server needs an account. Turn on SASL for this network or set its server password.</string>
+    <string name="vm_auth_nick_rejected">The server takes none of this network\'s nicks. Change the nick in the network\'s settings.</string>
+    <string name="vm_auth_soju_mismatch">soju found that the network or client name in the login doesn\'t match the user name. Check the network\'s user name, network name and SASL user name.</string>
     <string name="vm_auth_halt_suffix">Auto-reconnect halted; tap reconnect after fixing credentials.</string>
 
     <!-- IrcViewModel misc -->

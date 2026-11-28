@@ -1581,6 +1581,7 @@
     <string name="core_nick_in_use_next">Nick wird bereits verwendet; versuche: %1$s</string>
     <string name="core_nick_erroneous_next">Der Server akzeptiert den Nick %1$s nicht; versuche: %2$s</string>
     <string name="core_nick_erroneous_give_up">Der Server akzeptiert auch den Nick %1$s nicht. Ändere den Nick in den Einstellungen dieses Netzwerks.</string>
+    <string name="core_nick_taken">Der Nick %1$s ist schon vergeben.</string>
     <string name="core_netsplit">%1$s%2$s — %3$s betroffen</string>
 
     <!-- IrcViewModel command/feedback status -->
@@ -1768,6 +1769,8 @@
     <string name="vm_auth_sasl_rejected">SASL-Authentifizierung abgelehnt. Prüfe SASL-Benutzername/-Passwort (oder das Clientzertifikat) in diesem Profil.</string>
     <string name="vm_auth_rejected">Authentifizierung abgelehnt.</string>
     <string name="vm_auth_account_required">Dieser Server verlangt ein Konto. Schalte SASL für dieses Netzwerk ein oder setze sein Serverpasswort.</string>
+    <string name="vm_auth_nick_rejected">Der Server nimmt keinen der Nicks dieses Netzwerks an. Ändere den Nick in den Einstellungen des Netzwerks.</string>
+    <string name="vm_auth_soju_mismatch">soju meldet, dass Netzwerk- oder Client-Name in der Anmeldung nicht zum Benutzernamen passen. Prüfe Benutzernamen, Netzwerknamen und SASL-Benutzernamen.</string>
     <string name="vm_auth_halt_suffix">Automatische Wiederverbindung gestoppt; tippe nach dem Korrigieren der Zugangsdaten auf Neu verbinden.</string>
 
     <!-- IrcViewModel misc -->

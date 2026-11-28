@@ -1581,6 +1581,7 @@
     <string name="core_nick_in_use_next">Nick già in uso; provo: %1$s</string>
     <string name="core_nick_erroneous_next">Il server non accetta il nick %1$s; provo: %2$s</string>
     <string name="core_nick_erroneous_give_up">Il server non accetta nemmeno il nick %1$s. Cambia il nick nelle impostazioni di questa rete.</string>
+    <string name="core_nick_taken">Il nick %1$s è già in uso.</string>
     <string name="core_netsplit">%1$s%2$s — %3$s coinvolti</string>
 
     <!-- IrcViewModel command/feedback status -->
@@ -1768,6 +1769,8 @@
     <string name="vm_auth_sasl_rejected">Autenticazione SASL rifiutata. Controlla nome utente e password SASL (o il certificato client) su questo profilo.</string>
     <string name="vm_auth_rejected">Autenticazione rifiutata.</string>
     <string name="vm_auth_account_required">Questo server richiede un account. Attiva SASL per questa rete o imposta la sua password del server.</string>
+    <string name="vm_auth_nick_rejected">Il server non accetta nessuno dei nick di questa rete. Cambia il nick nelle impostazioni della rete.</string>
+    <string name="vm_auth_soju_mismatch">soju ha rilevato che il nome di rete o di client nell\'accesso non corrisponde all\'utente. Controlla utente, nome della rete e utente SASL.</string>
     <string name="vm_auth_halt_suffix">Riconnessione automatica interrotta; tocca «Riconnetti» dopo aver corretto le credenziali.</string>
 
     <!-- IrcViewModel misc -->

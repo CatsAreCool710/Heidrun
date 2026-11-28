@@ -1581,6 +1581,7 @@
     <string name="core_nick_in_use_next">Ник занят; пробуем: %1$s</string>
     <string name="core_nick_erroneous_next">Сервер не принимает ник %1$s; пробую: %2$s</string>
     <string name="core_nick_erroneous_give_up">Сервер не принимает и ник %1$s. Измените ник в настройках этой сети.</string>
+    <string name="core_nick_taken">Ник %1$s уже занят.</string>
     <string name="core_netsplit">%1$s%2$s — затронуто: %3$s</string>
 
     <!-- IrcViewModel command/feedback status -->
@@ -1768,6 +1769,8 @@
     <string name="vm_auth_sasl_rejected">Аутентификация SASL отклонена. Проверьте имя пользователя и пароль SASL (или клиентский сертификат) в этом профиле.</string>
     <string name="vm_auth_rejected">Аутентификация отклонена.</string>
     <string name="vm_auth_account_required">Этому серверу нужна учётная запись. Включите SASL для этой сети или задайте её пароль сервера.</string>
+    <string name="vm_auth_nick_rejected">Сервер не принимает ни один ник этой сети. Измените ник в настройках сети.</string>
+    <string name="vm_auth_soju_mismatch">soju сообщает, что имя сети или клиента во входе не совпадает с пользователем. Проверьте имя пользователя, имя сети и имя пользователя SASL.</string>
     <string name="vm_auth_halt_suffix">Автоподключение остановлено; нажмите «Переподключиться» после исправления учётных данных.</string>
 
     <!-- IrcViewModel misc -->

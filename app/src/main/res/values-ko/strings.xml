@@ -1581,6 +1581,7 @@
     <string name="core_nick_in_use_next">닉이 사용 중입니다. 시도합니다: %1$s</string>
     <string name="core_nick_erroneous_next">서버가 닉네임 %1$s을(를) 받아들이지 않습니다. 시도 중: %2$s</string>
     <string name="core_nick_erroneous_give_up">서버가 닉네임 %1$s도 받아들이지 않습니다. 이 네트워크 설정에서 닉네임을 바꾸세요.</string>
+    <string name="core_nick_taken">닉네임 %1$s은(는) 이미 사용 중입니다.</string>
     <string name="core_netsplit">%1$s%2$s — 영향받음: %3$s</string>
 
     <!-- IrcViewModel command/feedback status -->
@@ -1768,6 +1769,8 @@
     <string name="vm_auth_sasl_rejected">SASL 인증이 거부되었습니다. 이 프로필의 SASL 사용자 이름과 비밀번호(또는 클라이언트 인증서)를 확인하세요.</string>
     <string name="vm_auth_rejected">인증이 거부되었습니다.</string>
     <string name="vm_auth_account_required">이 서버는 계정이 필요합니다. 이 네트워크에서 SASL을 켜거나 서버 비밀번호를 설정하세요.</string>
+    <string name="vm_auth_nick_rejected">서버가 이 네트워크의 어떤 닉네임도 받지 않습니다. 네트워크 설정에서 닉네임을 바꾸세요.</string>
+    <string name="vm_auth_soju_mismatch">soju에 따르면 로그인의 네트워크 이름 또는 클라이언트 이름이 사용자 이름과 맞지 않습니다. 사용자 이름, 네트워크 이름, SASL 사용자 이름을 확인하세요.</string>
     <string name="vm_auth_halt_suffix">자동 재연결이 중단되었습니다. 인증 정보를 수정한 뒤 「재연결」을 누르세요.</string>
 
     <!-- IrcViewModel misc -->

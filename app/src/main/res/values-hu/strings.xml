@@ -1581,6 +1581,7 @@
     <string name="core_nick_in_use_next">A becenév foglalt; kipróbálás: %1$s</string>
     <string name="core_nick_erroneous_next">A szerver nem fogadja el a(z) %1$s nicknevet; próbálkozás ezzel: %2$s</string>
     <string name="core_nick_erroneous_give_up">A szerver a(z) %1$s nicknevet sem fogadja el. Módosítsd a nicknevet a hálózat beállításaiban.</string>
+    <string name="core_nick_taken">A(z) %1$s nicknév már foglalt.</string>
     <string name="core_netsplit">%1$s%2$s — érintett: %3$s</string>
 
     <!-- IrcViewModel command/feedback status -->
@@ -1768,6 +1769,8 @@
     <string name="vm_auth_sasl_rejected">A SASL hitelesítés elutasítva. Ellenőrizd a profil SASL felhasználónevét és jelszavát (vagy a kliens tanúsítványát).</string>
     <string name="vm_auth_rejected">A hitelesítés elutasítva.</string>
     <string name="vm_auth_account_required">Ez a szerver fiókot igényel. Kapcsold be a SASL-t ehhez a hálózathoz, vagy állítsd be a szerver jelszót.</string>
+    <string name="vm_auth_nick_rejected">A szerver egyik nicknevet sem fogadja el. Módosítsd a nicknevet a hálózat beállításaiban.</string>
+    <string name="vm_auth_soju_mismatch">A soju szerint a bejelentkezés hálózat- vagy kliensneve nem egyezik a felhasználónévvel. Ellenőrizd a felhasználónevet, a hálózatnevet és a SASL-felhasználónevet.</string>
     <string name="vm_auth_halt_suffix">Az automatikus újracsatlakozás leállt; a hitelesítő adatok javítása után koppints az újracsatlakozásra.</string>
 
     <!-- IrcViewModel misc -->

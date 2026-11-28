@@ -1581,6 +1581,7 @@
     <string name="core_nick_in_use_next">Nick kullanımda; deneniyor: %1$s</string>
     <string name="core_nick_erroneous_next">Sunucu %1$s takma adını kabul etmiyor; deneniyor: %2$s</string>
     <string name="core_nick_erroneous_give_up">Sunucu %1$s takma adını da kabul etmiyor. Bu ağın ayarlarından takma adı değiştirin.</string>
+    <string name="core_nick_taken">%1$s takma adı zaten kullanılıyor.</string>
     <string name="core_netsplit">%1$s%2$s — etkilenen: %3$s</string>
 
     <!-- IrcViewModel command/feedback status -->
@@ -1768,6 +1769,8 @@
     <string name="vm_auth_sasl_rejected">SASL kimlik doğrulaması reddedildi. Bu profildeki SASL kullanıcı adı/parolasını (veya istemci sertifikasını) denetleyin.</string>
     <string name="vm_auth_rejected">Kimlik doğrulama reddedildi.</string>
     <string name="vm_auth_account_required">Bu sunucu bir hesap gerektiriyor. Bu ağ için SASL\'ı açın veya sunucu şifresini ayarlayın.</string>
+    <string name="vm_auth_nick_rejected">Sunucu bu ağın takma adlarından hiçbirini kabul etmiyor. Takma adı ağın ayarlarından değiştirin.</string>
+    <string name="vm_auth_soju_mismatch">soju, girişteki ağ veya istemci adının kullanıcı adıyla eşleşmediğini bildirdi. Kullanıcı adını, ağ adını ve SASL kullanıcı adını denetleyin.</string>
     <string name="vm_auth_halt_suffix">Otomatik yeniden bağlanma durduruldu; kimlik bilgilerini düzelttikten sonra «Yeniden bağlan» düğmesine dokunun.</string>
 
     <!-- IrcViewModel misc -->

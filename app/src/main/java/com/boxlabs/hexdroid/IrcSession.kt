@@ -90,6 +90,8 @@ class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
     /** The settings for a login started after registration, which may differ from those at connect. */
     private var saslOverride: SaslConfig.Enabled? = null
     private var saslDone = false
+    /** AUTHENTICATE was started this session; if not, a bouncer still needs its PASS. */
+    private var saslStarted = false
 
     /**
      * The mechanism this exchange is actually using. Normally the configured one, but
@@ -366,7 +368,7 @@ class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
             out += IrcAction.EmitStatus(tr(R.string.session_cap_ack, ack.joinToString(" ")))
 
             // draft/pre-away: set the stored away message before registration completes.
-            val preAway = enabledCaps.contains("draft/pre-away") || enabledCaps.contains("pre-away")
+            val preAway = enabledCaps.contains("draft/pre-away")
             if (preAway && !preAwaySent && !registered && config.capPrefs.preAway) {
                 config.initialAwayMessage?.takeIf { it.isNotBlank() }?.let {
                     preAwaySent = true
@@ -411,6 +413,7 @@ class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
                 }
                 activeMechanism = chosen
                 saslInProgress = true
+                saslStarted = true
                 out += IrcAction.EmitStatus(tr(R.string.session_starting_sasl))
                 out += IrcAction.Send(startSasl(chosen))
                 return out
@@ -544,14 +547,12 @@ class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
 
         // Bouncer-specific CAPs
         if (bouncer) {
-            // Legacy ZNC (< 1.7) uses znc.in/server-time-iso instead of server-time.
-            // Modern ZNC (>= 1.7) advertises BOTH, but enabling both causes the bouncer to
-            // play back every buffered message twice (once per time-tag scheme). Per ZNC
-            // upstream guidance, only request the legacy cap when the server does not
-            // advertise the graduated "server-time" cap OR when the user has disabled it.
+            // Old ZNC (< 1.7) offers only znc.in/server-time-iso. Newer ZNC offers both, as one
+            // setting under two names, so the old one is asked for only when the standard one
+            // isn't offered, and never with server-time turned off.
             val serverSupportsStandardTime = serverCaps.contains("server-time")
             val wantStandardTime = config.capPrefs.serverTime
-            if (!(serverSupportsStandardTime && wantStandardTime)) {
+            if (wantStandardTime && !serverSupportsStandardTime) {
                 req += "znc.in/server-time-iso"
             }
             // ZNC native playback: lets us request only messages since we were last seen,
@@ -957,11 +958,21 @@ class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
      * Send CAP END only once every CAP REQ chunk is answered and no SASL exchange is running. Every
      * path that ends negotiation goes through here.
      */
+    /** The PASS line for a bouncer that logs in by password after all: its server password, else the SASL one. */
+    private fun passForBouncer(): String? {
+        val pw = config.serverPassword?.takeIf { it.isNotBlank() } ?: (config.sasl as? SaslConfig.Enabled)?.password
+        val line = config.effectivePassLine(pw) ?: return null
+        return if (line.contains(' ') || line.startsWith(':')) "PASS :$line" else "PASS $line"
+    }
+
     private fun maybeCapEnd(out: MutableList<IrcAction>) {
         if (capEnded) return
         if (pendingCapReqs > 0) return
         if (saslInProgress) return
         if (wantSasl && !saslDone && enabledCaps.contains("sasl")) return
+        // A bouncer set to log in by SASL skips PASS, so one that turned out not to take SASL
+        // (ZNC before 1.10, or without saslplainauth) gets it now, before registration ends.
+        if (config.isBouncer && wantSasl && !saslStarted) passForBouncer()?.let { out += IrcAction.Send(it) }
         capEnded = true
         out += IrcAction.Send("CAP END")
     }

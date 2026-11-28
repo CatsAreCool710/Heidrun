@@ -1392,7 +1392,12 @@ private suspend fun IrcViewModel.runSingleInput(
  */
 internal fun IrcViewModel.outgoingByteBudget(netId: String, bufferName: String): Int {
     val serverLimit = runtimes[netId]?.support?.linelen ?: 512
-    val baseBudget = (serverLimit - 100).coerceIn(200, serverLimit - 10)
+    // What the server adds around the text when it passes it on:
+    // ":nick!user@host PRIVMSG <target> :" and CRLF. The host is unknown here, so a cloak's
+    // usual 63, and a user's 10; a long nick or channel name leaves less room.
+    val nick = runtimes[netId]?.myNick ?: ""
+    val overhead = 1 + nick.length + 1 + 10 + 1 + 63 + " PRIVMSG ".length + bufferName.toByteArray(Charsets.UTF_8).size + 2 + 2
+    val baseBudget = (serverLimit - overhead).coerceIn(200, serverLimit - 10)
     return when (e2eKeyStore.get(netId, bufferName)?.scheme) {
         com.boxlabs.hexdroid.crypto.E2eScheme.AGM ->
             ((baseBudget - 5) * 3 / 4) - 29 - 2          // "+AGM " + base64(1+12+P+16)

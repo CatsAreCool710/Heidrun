@@ -359,6 +359,8 @@ class IrcClient(val config: IrcConfig) {
     private var triedAltNick = false
     /** The last nick sent from the nick-in-use fallback below, before registration. */
     private var lastNickTried: String? = null
+    /** A NICK was sent after registration and not yet answered, so a 433 is for it. */
+    @Volatile private var nickChangeSent = false
     /** Set once a 432 has made us fall back to [SAFE_NICK_BASE], so retries keep to it. */
     private var usingSafeNick = false
     /** NICKLEN learned from a server cutting a nick we sent, before 005 can say. */
@@ -807,7 +809,6 @@ class IrcClient(val config: IrcConfig) {
     }
 
     /** True if either the graduated or draft pre-away cap is enabled. */
-    private fun hasPreAwayCap(): Boolean = hasCap("draft/pre-away")
 
     /** True if either the graduated or draft standard-replies cap is enabled. */
     @Suppress("unused")
@@ -1663,7 +1664,10 @@ class IrcClient(val config: IrcConfig) {
         // Sanitize: Remove any embedded CR/LF to prevent protocol injection.
         // IRC uses CRLF as line delimiter; embedded newlines would be interpreted
         // as separate commands, causing "Unknown command" errors.
-        val sanitized = line.replace("\r", "").replace("\n", " ").replace("\u0000", "").trim()
+        val cleaned = line.replace("\r", "").replace("\n", " ").replace("\u0000", "")
+        // Spaces at the end of a final parameter are part of it, such as a password's.
+        val sanitized = if (cleaned.contains(" :")) cleaned.trimStart() else cleaned.trim()
+        if (registered && sanitized.startsWith("NICK ", ignoreCase = true)) nickChangeSent = true
         rememberJoinKeys(sanitized)
         if (sanitized.isNotEmpty()) {
             // Dropped if the outbound channel is closed or full; see [enqueue].
@@ -2607,6 +2611,13 @@ class IrcClient(val config: IrcConfig) {
 				// 432 ERR_ERRONEUSNICKNAME before registration: the server won't take this nick at
 				// all, so a suffix can't help. Try the alt nick, then a plain one any server accepts.
 				if (msg.command == "432" && !registered) {
+					// soju sends its login's name mismatches as 432 too ("Network name mismatch in
+					// usernames"): a login problem, which another nick wouldn't fix.
+					val why = msg.trailing.orEmpty()
+					if (why.contains("mismatch in usernames", ignoreCase = true)) {
+						send(IrcEvent.AuthFailed(reason = why, source = "SOJU_MISMATCH"))
+						continue
+					}
 					val rejected = msg.params.getOrNull(1)?.takeIf { it != "*" } ?: lastNickTried ?: config.nick
 					val alt = config.altNick
 					if (!triedAltNick && !alt.isNullOrBlank() && alt != rejected) {
@@ -2621,13 +2632,27 @@ class IrcClient(val config: IrcConfig) {
 						writeLine("NICK $next")
 						send(IrcEvent.Status(tr(R.string.core_nick_erroneous_next, rejected, next)))
 					} else {
+						// No nick will do: stop here rather than wait for the server's timeout and
+						// try the same again on every reconnect.
 						send(IrcEvent.Error(tr(R.string.core_nick_erroneous_give_up, rejected)))
+						send(IrcEvent.AuthFailed(reason = why.ifBlank { rejected }, source = "NICK"))
+						writeLine("QUIT")
 					}
 					continue
 				}
 
 				// 437 ERR_UNAVAILRESOURCE before registration means the nick is held for now
 				// (nick delay, or reserved by services), which is handled like a nick in use.
+				// After registration, a 433 answering a /nick we sent is shown. Others, such as
+				// Ergo's queued ones for nicks tried before SASL finished, are not.
+				if (msg.command == "433" && registered) {
+					if (nickChangeSent) {
+						nickChangeSent = false
+						val taken = msg.params.getOrNull(1)?.takeIf { it != "*" } ?: ""
+						send(IrcEvent.Error(tr(R.string.core_nick_taken, taken)))
+					}
+					continue
+				}
 				if (msg.command == "433" || (msg.command == "437" && !registered)) {
 					// Ignore 433 after successful registration — Ergo (and other servers with
 					// SASL nick-reclaim) may send queued 433s for nicks tried pre-SASL after

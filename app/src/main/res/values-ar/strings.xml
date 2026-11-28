@@ -1581,6 +1581,7 @@
     <string name="core_nick_in_use_next">النيك مستخدم؛ جارٍ تجربة: %1$s</string>
     <string name="core_nick_erroneous_next">لا يقبل الخادم الاسم المستعار %1$s؛ جارٍ تجربة: %2$s</string>
     <string name="core_nick_erroneous_give_up">لا يقبل الخادم الاسم المستعار %1$s أيضًا. غيّر الاسم المستعار في إعدادات هذه الشبكة.</string>
+    <string name="core_nick_taken">الاسم المستعار %1$s مستخدم بالفعل.</string>
     <string name="core_netsplit">‏%1$s%2$s — المتأثرون: %3$s</string>
 
     <!-- IrcViewModel command/feedback status -->
@@ -1768,6 +1769,8 @@
     <string name="vm_auth_sasl_rejected">رُفضت مصادقة SASL. تحقّق من اسم مستخدم وكلمة مرور SASL (أو شهادة العميل) في هذا الملف.</string>
     <string name="vm_auth_rejected">رُفضت المصادقة.</string>
     <string name="vm_auth_account_required">يتطلب هذا الخادم حسابًا. فعّل SASL لهذه الشبكة أو اضبط كلمة مرور الخادم.</string>
+    <string name="vm_auth_nick_rejected">لا يقبل الخادم أي اسم مستعار لهذه الشبكة. غيّر الاسم المستعار في إعداداتها.</string>
+    <string name="vm_auth_soju_mismatch">وجد soju أن اسم الشبكة أو العميل في تسجيل الدخول لا يطابق اسم المستخدم. تحقق من اسم المستخدم واسم الشبكة واسم مستخدم SASL.</string>
     <string name="vm_auth_halt_suffix">أُوقفت إعادة الاتصال التلقائية؛ اضغط «إعادة الاتصال» بعد تصحيح بيانات الاعتماد.</string>
 
     <!-- IrcViewModel misc -->

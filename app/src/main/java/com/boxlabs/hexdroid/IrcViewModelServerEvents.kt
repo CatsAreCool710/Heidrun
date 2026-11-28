@@ -361,13 +361,19 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                         val isSaslFailure = ev.source.equals("SASL", ignoreCase = true)
                         // soju's FAIL * ACCOUNT_REQUIRED: no credentials were given at all.
                         val isAccountRequired = ev.source.equals("ACCOUNT_REQUIRED", ignoreCase = true)
-                        val shouldHalt = isPassFailure || isAccountRequired || (isSaslFailure && isBouncerProfile)
+                        // No nick the server takes, or soju's login names that don't agree: a setting
+                        // to change, which reconnecting won't.
+                        val isNickFailure = ev.source.equals("NICK", ignoreCase = true)
+                        val isSojuMismatch = ev.source.equals("SOJU_MISMATCH", ignoreCase = true)
+                        val shouldHalt = isPassFailure || isAccountRequired || isNickFailure || isSojuMismatch || (isSaslFailure && isBouncerProfile)
                         if (shouldHalt) {
                             authBlockedReconnect.add(netId)
                         }
                         val hint = when {
                             isPassFailure -> appContext.getString(R.string.vm_auth_pass_rejected)
                             isAccountRequired -> appContext.getString(R.string.vm_auth_account_required)
+                            isNickFailure -> appContext.getString(R.string.vm_auth_nick_rejected)
+                            isSojuMismatch -> appContext.getString(R.string.vm_auth_soju_mismatch)
                             isSaslFailure && isBouncerProfile -> appContext.getString(R.string.vm_auth_sasl_bouncer)
                             isSaslFailure -> appContext.getString(R.string.vm_auth_sasl_rejected)
                             else -> appContext.getString(R.string.vm_auth_rejected)

@@ -1581,6 +1581,7 @@
     <string name="core_nick_in_use_next">Нік зайнято; пробуємо: %1$s</string>
     <string name="core_nick_erroneous_next">Сервер не приймає нік %1$s; пробую: %2$s</string>
     <string name="core_nick_erroneous_give_up">Сервер не приймає і нік %1$s. Змініть нік у налаштуваннях цієї мережі.</string>
+    <string name="core_nick_taken">Нік %1$s уже зайнятий.</string>
     <string name="core_netsplit">%1$s%2$s — зачеплено: %3$s</string>
 
     <!-- IrcViewModel command/feedback status -->
@@ -1768,6 +1769,8 @@
     <string name="vm_auth_sasl_rejected">Автентифікацію SASL відхилено. Перевірте ім\'я користувача та пароль SASL (або клієнтський сертифікат) у цьому профілі.</string>
     <string name="vm_auth_rejected">Автентифікацію відхилено.</string>
     <string name="vm_auth_account_required">Цей сервер потребує облікового запису. Увімкніть SASL для цієї мережі або задайте її пароль сервера.</string>
+    <string name="vm_auth_nick_rejected">Сервер не приймає жоден нік цієї мережі. Змініть нік у налаштуваннях мережі.</string>
+    <string name="vm_auth_soju_mismatch">soju повідомляє, що ім\'я мережі чи клієнта у вході не збігається з користувачем. Перевірте ім\'я користувача, ім\'я мережі та ім\'я користувача SASL.</string>
     <string name="vm_auth_halt_suffix">Автоперепідключення припинено; натисніть «Перепідключитися» після виправлення облікових даних.</string>
 
     <!-- IrcViewModel misc -->

@@ -1581,6 +1581,7 @@
     <string name="core_nick_in_use_next">Pseudo déjà utilisé ; essai de : %1$s</string>
     <string name="core_nick_erroneous_next">Le serveur n\'accepte pas le pseudo %1$s ; essai : %2$s</string>
     <string name="core_nick_erroneous_give_up">Le serveur n\'accepte pas non plus le pseudo %1$s. Changez le pseudo dans les paramètres de ce réseau.</string>
+    <string name="core_nick_taken">Le pseudo %1$s est déjà utilisé.</string>
     <string name="core_netsplit">%1$s%2$s — %3$s concernés</string>
 
     <!-- IrcViewModel command/feedback status -->
@@ -1768,6 +1769,8 @@
     <string name="vm_auth_sasl_rejected">Authentification SASL rejetée. Vérifiez le nom d\'utilisateur et le mot de passe SASL (ou le certificat client) de ce profil.</string>
     <string name="vm_auth_rejected">Authentification rejetée.</string>
     <string name="vm_auth_account_required">Ce serveur exige un compte. Activez SASL pour ce réseau ou définissez son mot de passe serveur.</string>
+    <string name="vm_auth_nick_rejected">Le serveur n\'accepte aucun des pseudos de ce réseau. Changez le pseudo dans les paramètres du réseau.</string>
+    <string name="vm_auth_soju_mismatch">soju a constaté que le nom de réseau ou de client de la connexion ne correspond pas à l\'utilisateur. Vérifiez l\'utilisateur, le nom du réseau et l\'utilisateur SASL.</string>
     <string name="vm_auth_halt_suffix">Reconnexion automatique interrompue ; appuyez sur reconnecter après avoir corrigé les identifiants.</string>
 
     <!-- IrcViewModel misc -->

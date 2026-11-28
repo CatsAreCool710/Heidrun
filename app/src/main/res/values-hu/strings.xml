@@ -757,6 +757,7 @@
     <string name="network_soju_cert_unpin">A telefon tanúsítványának eltávolítása</string>
     <string name="soju_cert_asked">A soju megkapta a kérést, hogy jegyezze meg a telefon tanúsítványát. A válasza a hálózat szerverüzeneteiben lesz.</string>
     <string name="core_clientcert_created">A soju elmentette a telefon tanúsítványát. Állítsd e hálózat SASL-mechanizmusát EXTERNAL-ra, hogy azzal lépj be.</string>
+    <string name="core_clientcert_none">A sojunak nincs mentett tanúsítványa hozzád.</string>
     <string name="core_clientcert_deleted">A soju eltávolította a tanúsítványt.</string>
     <string name="core_clientcert_entry">Mentett tanúsítvány: %1$s, ujjlenyomat: %2$s.</string>
     <string name="core_clientcert_added">Hozzáadva: %1$s.</string>

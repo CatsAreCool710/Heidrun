@@ -757,6 +757,7 @@
     <string name="network_soju_cert_unpin">이 휴대폰 인증서 등록 해제</string>
     <string name="soju_cert_asked">soju에 이 휴대전화의 인증서를 기억하도록 요청했습니다. 응답은 네트워크의 서버 메시지에 있습니다.</string>
     <string name="core_clientcert_created">soju가 이 휴대전화의 인증서를 저장했습니다. 이것으로 로그인하려면 이 네트워크의 SASL 방식을 EXTERNAL로 바꾸세요.</string>
+    <string name="core_clientcert_none">soju에 등록된 인증서가 없습니다.</string>
     <string name="core_clientcert_deleted">soju가 인증서 등록을 해제했습니다.</string>
     <string name="core_clientcert_entry">등록된 인증서 %1$s, 지문 %2$s.</string>
     <string name="core_clientcert_added">추가 %1$s.</string>

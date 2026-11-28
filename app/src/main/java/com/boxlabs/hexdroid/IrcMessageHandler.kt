@@ -217,7 +217,8 @@ internal suspend fun IrcClient.handleMessageCommand(
                     "DELETE" -> send(IrcEvent.ServerText(tr(R.string.core_clientcert_deleted), code = "CLIENTCERT"))
                     "LIST" -> {
                         val fp = ap.getOrNull(1)?.takeIf { it.isNotBlank() } ?: return
-                        val meta = ap.drop(2).mapNotNull { kv -> kv.split('=', limit = 2).takeIf { it.size == 2 }?.let { it[0] to it[1] } }.toMap()
+                        val meta = clientCertDetails(ap.drop(2))
+                        msg.tags["batch"]?.let { b -> clientCertBatches[b]?.let { n -> clientCertBatches[b] = n + 1 } }
                         var line = tr(R.string.core_clientcert_entry, meta["name"]?.takeIf { it.isNotBlank() } ?: "?", fp)
                         meta["time"]?.takeIf { it.isNotBlank() }?.let { line += " " + tr(R.string.core_clientcert_added, it.replace('T', ' ').take(16)) }
                         meta["ip"]?.takeIf { it.isNotBlank() }?.let { line += " " + tr(R.string.core_clientcert_from, it) }
@@ -377,3 +378,13 @@ internal suspend fun IrcClient.handleMessageCommand(
         }
     }
 }
+
+/**
+ * A CLIENTCERT LIST entry's details, from the parameters after its fingerprint. soju sends them
+ * as one parameter, name=…;time=…;ip=…, each value escaped as a tag value is (a space as \s);
+ * the spec shows them as separate parameters. Either is read.
+ */
+internal fun clientCertDetails(params: List<String>): Map<String, String> =
+    params.flatMap { it.split(';') }
+        .mapNotNull { kv -> kv.split('=', limit = 2).takeIf { it.size == 2 && it[0].isNotEmpty() }?.let { it[0] to unescapeIrcTagValue(it[1]) } }
+        .toMap()

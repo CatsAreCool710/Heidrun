@@ -757,6 +757,7 @@
     <string name="network_soju_cert_unpin">この端末の証明書の登録を解除</string>
     <string name="soju_cert_asked">この電話の証明書を覚えるよう soju に依頼しました。返答はネットワークのサーバーメッセージにあります。</string>
     <string name="core_clientcert_created">soju がこの電話の証明書を保存しました。それでログインするには、このネットワークの SASL 方式を EXTERNAL にしてください。</string>
+    <string name="core_clientcert_none">soju に登録済みの証明書はありません。</string>
     <string name="core_clientcert_deleted">soju が証明書の登録を解除しました。</string>
     <string name="core_clientcert_entry">登録済みの証明書 %1$s、フィンガープリント %2$s。</string>
     <string name="core_clientcert_added">追加日時 %1$s。</string>

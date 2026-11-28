@@ -116,6 +116,34 @@ class IrcClientSojuTest {
     }
 
     @Test
+    fun pinnedCertificatesAreListedFromSojusBatch() {
+        val h = soju(caps = SOJU_CAPS + " soju.im/client-cert")
+        h.sync("bound")
+        // As soju sends it: one batch, and each certificate's details in one escaped parameter.
+        h.server.send(":srv BATCH +7 soju.im/client-cert")
+        h.server.send("@batch=7 :srv CLIENTCERT LIST ABCD name=senpai\\son\\slinux;time=2026-11-28T10:00:00.000Z;ip=192.0.2.1")
+        h.server.send(":srv BATCH -7")
+        // The entry, then not the "none pinned" line, since the batch had one.
+        h.sync("listed")
+        assertEquals(1, h.events.filterIsInstance<IrcEvent.ServerText>().count { it.code == "CLIENTCERT" })
+        // An empty batch says nothing is pinned.
+        h.server.send(":srv BATCH +8 soju.im/client-cert")
+        h.server.send(":srv BATCH -8")
+        h.sync("empty")
+        assertEquals(2, h.events.filterIsInstance<IrcEvent.ServerText>().count { it.code == "CLIENTCERT" })
+    }
+
+    @Test
+    fun aPinnedCertificatesDetailsAreUnescaped() {
+        assertEquals(
+            mapOf("name" to "senpai on linux", "time" to "2026-11-28T10:00:00.000Z", "ip" to "192.0.2.1"),
+            clientCertDetails(listOf("name=senpai\\son\\slinux;time=2026-11-28T10:00:00.000Z;ip=192.0.2.1")),
+        )
+        // The spec's form: one parameter each.
+        assertEquals(mapOf("name" to "phone", "ip" to "::1"), clientCertDetails(listOf("name=phone", "ip=::1")))
+    }
+
+    @Test
     fun aFlagNotSharedIsNotSubscribedTo() {
         val mutesOnly = soju(configure = { it.copy(sojuSharePins = false) })
         assertEquals("METADATA * SUB soju.im/muted", mutesOnly.server.expect { it.startsWith("METADATA") })

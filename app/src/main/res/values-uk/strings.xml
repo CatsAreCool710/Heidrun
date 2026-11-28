@@ -757,6 +757,7 @@
     <string name="network_soju_cert_unpin">Видалити сертифікат цього телефона</string>
     <string name="soju_cert_asked">soju попросили запам\'ятати сертифікат цього телефона. Відповідь — у повідомленнях сервера цієї мережі.</string>
     <string name="core_clientcert_created">soju зберіг сертифікат цього телефона. Щоб входити за ним, виберіть для цієї мережі механізм SASL EXTERNAL.</string>
+    <string name="core_clientcert_none">У soju немає збережених для вас сертифікатів.</string>
     <string name="core_clientcert_deleted">soju видалив сертифікат.</string>
     <string name="core_clientcert_entry">Збережений сертифікат %1$s, відбиток %2$s.</string>
     <string name="core_clientcert_added">Додано %1$s.</string>

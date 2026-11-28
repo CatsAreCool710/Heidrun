@@ -1211,6 +1211,8 @@ class IrcClient(val config: IrcConfig) {
 
     /** Open soju.im/search batches by id. Their lines are collected, not shown. */
     internal val searchBatches = mutableMapOf<String, SearchBatch>()
+    /** Open soju.im/client-cert batches, with how many certificates each has listed so far. */
+    internal val clientCertBatches = mutableMapOf<String, Int>()
 
     /** Open netsplit/netjoin batch IDs → "netsplit" / "netjoin". */
     internal val openNetsplitBatches = mutableMapOf<String, String>()
@@ -2701,6 +2703,9 @@ class IrcClient(val config: IrcConfig) {
 							batchLabels[id] = batchLabel
 						}
 						if (type.equals("soju.im/search", ignoreCase = true)) openSearchBatch(id, batchLabel)
+						if (type.equals("soju.im/client-cert", ignoreCase = true) && clientCertBatches.size < MAX_TRACKED_BATCHES) {
+							clientCertBatches[id] = 0
+						}
 						if (type.contains("chathistory", ignoreCase = true)) {
 							val histTarget = msg.allParams.getOrNull(2)?.takeIf { it.isNotBlank() }
 							if (histTarget != null) {
@@ -2765,6 +2770,10 @@ class IrcClient(val config: IrcConfig) {
 							send(IrcEvent.HistoryBatchEnd(it, closingLabel, closingLines))
 						}
 						closeSearchBatch(this, id)
+						// CLIENTCERT LIST answers with one batch, empty when nothing is pinned.
+						if (clientCertBatches.remove(id) == 0) {
+							send(IrcEvent.ServerText(tr(R.string.core_clientcert_none), code = "CLIENTCERT"))
+						}
 						// Flush a closing multiline batch as a single ChatMessage / Notice
 						// event with the joined body. Per spec: lines without
 						// +draft/multiline-concat get a "\n" separator; lines WITH it get

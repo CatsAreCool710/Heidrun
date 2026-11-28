@@ -757,6 +757,7 @@
     <string name="network_soju_cert_unpin">Rimuovi il certificato di questo telefono</string>
     <string name="soju_cert_asked">Chiesto a soju di ricordare il certificato di questo telefono. La risposta è nei messaggi del server della rete.</string>
     <string name="core_clientcert_created">soju ha salvato il certificato di questo telefono. Imposta il meccanismo SASL di questa rete su EXTERNAL per accedere con esso.</string>
+    <string name="core_clientcert_none">soju non ha certificati salvati per te.</string>
     <string name="core_clientcert_deleted">soju ha rimosso il certificato.</string>
     <string name="core_clientcert_entry">Certificato salvato %1$s, impronta %2$s.</string>
     <string name="core_clientcert_added">Aggiunto %1$s.</string>

@@ -757,6 +757,7 @@
     <string name="network_soju_cert_unpin">Bu telefonun sertifikasını kaldır</string>
     <string name="soju_cert_asked">soju\'dan bu telefonun sertifikasını hatırlaması istendi. Yanıtı ağın sunucu mesajlarında.</string>
     <string name="core_clientcert_created">soju bu telefonun sertifikasını kaydetti. Onunla giriş yapmak için bu ağın SASL yöntemini EXTERNAL yapın.</string>
+    <string name="core_clientcert_none">soju\'da sizin için kayıtlı sertifika yok.</string>
     <string name="core_clientcert_deleted">soju sertifikayı kaldırdı.</string>
     <string name="core_clientcert_entry">Kayıtlı sertifika %1$s, parmak izi %2$s.</string>
     <string name="core_clientcert_added">Eklenme %1$s.</string>

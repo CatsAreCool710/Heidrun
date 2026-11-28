@@ -757,6 +757,7 @@
     <string name="network_soju_cert_unpin">Certificaat van deze telefoon verwijderen</string>
     <string name="soju_cert_asked">soju is gevraagd het certificaat van deze telefoon te onthouden. Het antwoord staat in de serverberichten van het netwerk.</string>
     <string name="core_clientcert_created">soju heeft het certificaat van deze telefoon opgeslagen. Zet het SASL-mechanisme van dit netwerk op EXTERNAL om ermee aan te melden.</string>
+    <string name="core_clientcert_none">soju heeft geen certificaten voor je opgeslagen.</string>
     <string name="core_clientcert_deleted">soju heeft het certificaat verwijderd.</string>
     <string name="core_clientcert_entry">Opgeslagen certificaat %1$s, vingerafdruk %2$s.</string>
     <string name="core_clientcert_added">Toegevoegd %1$s.</string>

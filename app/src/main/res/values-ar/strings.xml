@@ -757,6 +757,7 @@
     <string name="network_soju_cert_unpin">إلغاء تثبيت شهادة هذا الهاتف</string>
     <string name="soju_cert_asked">طُلب من soju تذكّر شهادة هذا الهاتف. ردّه في رسائل خادم الشبكة.</string>
     <string name="core_clientcert_created">حفظ soju شهادة هذا الهاتف. اضبط آلية SASL لهذه الشبكة على EXTERNAL لتسجيل الدخول بها.</string>
+    <string name="core_clientcert_none">لا توجد لدى soju شهادات مثبّتة لك.</string>
     <string name="core_clientcert_deleted">أزال soju تثبيت الشهادة.</string>
     <string name="core_clientcert_entry">شهادة مثبّتة %1$s، البصمة %2$s.</string>
     <string name="core_clientcert_added">أُضيفت %1$s.</string>

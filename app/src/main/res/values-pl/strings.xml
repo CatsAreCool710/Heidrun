@@ -757,6 +757,7 @@
     <string name="network_soju_cert_unpin">Usuń certyfikat tego telefonu</string>
     <string name="soju_cert_asked">Poproszono soju o zapamiętanie certyfikatu tego telefonu. Odpowiedź jest w wiadomościach serwera tej sieci.</string>
     <string name="core_clientcert_created">soju zapisał certyfikat tego telefonu. Ustaw mechanizm SASL tej sieci na EXTERNAL, by się nim logować.</string>
+    <string name="core_clientcert_none">soju nie ma zapisanych twoich certyfikatów.</string>
     <string name="core_clientcert_deleted">soju usunął certyfikat.</string>
     <string name="core_clientcert_entry">Zapisany certyfikat %1$s, odcisk %2$s.</string>
     <string name="core_clientcert_added">Dodano %1$s.</string>

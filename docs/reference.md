@@ -247,7 +247,7 @@ As a bouncer, Heydrun skips auto-join, because the bouncer keeps you in your cha
 - **Network name (optional)**: which of the bouncer's networks this profile connects to.
 - **Client ID (optional)**: a short name for this device, such as `phone`. Bouncers that support it keep separate history for each device.
 
-For soju, SASL is the recommended way to log in; leave the SASL username blank to use the bouncer username. For ZNC, the Server password (PASS) is the usual way, and SASL works only on ZNC versions that accept it from clients, such as ZNC 1.10 with its saslplainauth module. In the Server password, enter just the password: Heydrun adds the username, network and client ID in front when they're set.
+For soju, SASL is the recommended way to log in; leave the SASL username blank to use the bouncer username. For ZNC, the Server password (PASS) is the usual way, and SASL works only on ZNC versions that accept it from clients, such as ZNC 1.10 with its saslplainauth module. In the Server password, enter just the password. For ZNC, Heydrun adds the username, network and client ID in front when they're set; for soju, it sends them in the login's user name instead, as soju expects.
 
 The guides [Using ZNC](znc.md), [Using soju](soju.md) and [Using Ergo](ergo.md) go through each one.
 

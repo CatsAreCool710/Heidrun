@@ -294,7 +294,9 @@ data class IrcConfig(
      */
     fun effectivePassLine(password: String?): String? {
         val pw = password?.takeIf { it.isNotBlank() } ?: return null
-        if (bouncerKind == BouncerKind.NONE) return pw
+        // user:password in PASS is ZNC's convention. soju takes PASS as the password alone and
+        // reads user/network@client from USER, and an IRC server gets what was typed.
+        if (bouncerKind != BouncerKind.ZNC && bouncerKind != BouncerKind.GENERIC) return pw
 
         val net = bouncerNetworkName?.takeIf { it.isNotBlank() }
         val cid = bouncerClientId?.takeIf { it.isNotBlank() }

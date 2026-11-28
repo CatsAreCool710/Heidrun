@@ -60,6 +60,21 @@ class ServerTypeTest {
         )
         assertEquals("u", config.effectiveAuthIdentity("u"))
         assertFalse(config.detectBouncer)
+        assertEquals("pw", config.effectivePassLine("pw"))
+    }
+
+    @Test
+    fun theServerPasswordIsComposedOnlyForZnc() {
+        val base = IrcConfig(
+            host = "h", port = 6667, useTls = false, allowInvalidCerts = false,
+            nick = "me", altNick = null, username = "u", realname = "r",
+            bouncerKind = BouncerKind.ZNC, bouncerNetworkName = "libera",
+        )
+        assertEquals("u/libera:pw", base.effectivePassLine("pw"))
+        // soju reads the network from USER, and its PASS is the password alone.
+        val soju = base.copy(bouncerKind = BouncerKind.SOJU, bouncerClientId = "phone")
+        assertEquals("pw", soju.effectivePassLine("pw"))
+        assertEquals("u/libera@phone", soju.effectiveAuthIdentity("u"))
     }
 
     @Test

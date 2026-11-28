@@ -13,7 +13,7 @@
    - **Client ID (optional)**: a short name for this device, such as `phone`. soju then keeps track of what this device has seen apart from your other devices.
 5. Under SASL authentication, turn on Enable SASL and fill in your soju password. Leave the SASL username blank, and Heydrun uses the soju username.
 
-Heydrun writes the login as soju expects it: `user/network@clientid`, such as `alice/libera@phone`. If you use the Server password (PASS) field instead of SASL, enter only the password: Heydrun adds the user name and network in front.
+Heydrun writes the login as soju expects it: `user/network@clientid`, such as `alice/libera@phone`. If you use the Server password (PASS) field instead of SASL, enter only the password: Heydrun sends the user name and network in the login's user name, where soju reads them.
 
 **Detect automatically**, the default Server type, recognises soju by itself once connected, by the capabilities soju offers, and the network editor then says "Detected: soju". Choose soju bouncer when you want a network name or a client ID, since those go into the login and must be set before connecting, and to import or manage networks from the [Bouncer networks](#bouncer-networks) section.
 

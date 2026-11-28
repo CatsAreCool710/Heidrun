@@ -131,7 +131,7 @@ The vibrations use textures TalkBack doesn't, so they stand out from its taps: a
 
 ## Reordering
 
-Networks can be dragged into a different order. With a screen reader, use the **Move up** and **Move down** actions instead. They're on each network on the Networks screen, and on the drag handles in the buffer list.
+Networks can be dragged into a different order. With a screen reader, use the **Move up** and **Move down** actions instead. They're on each network on the Networks screen, and on the drag handles in the conversation list.
 
 The floating chat window has **Smaller** and **Larger** actions to resize it.
 

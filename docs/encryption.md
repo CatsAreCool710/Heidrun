@@ -52,7 +52,7 @@ Heydrun uses [otr4j](https://github.com/jitsi/otr4j) for OTR, under the Apache L
 
 ## +OK: FiSH, for older clients
 
-+OK is the Blowfish encryption known as FiSH, which many older IRC clients support. It's much weaker than the other two. Use it only when the other side can't use +AGM or +AGE.
++OK is the Blowfish encryption known as FiSH, which many older IRC clients support. It's much weaker than +AGM and +AGE. Use it only when the other side can't use +AGM or +AGE.
 
 For FiSH, you and the other person type the same Passphrase. Use at least 12 characters, since short passphrases are easy to guess.
 

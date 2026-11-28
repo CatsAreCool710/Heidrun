@@ -804,6 +804,8 @@ data class BouncerUpstreamInfo(
 ) {
     val name: String? get() = attrs["name"]
     val host: String? get() = attrs["host"]
+    /** ZNC's: the name of the server it's connected to, which it gives instead of an address. */
+    val server: String? get() = attrs["server"]
     /** "connected", "connecting" or "disconnected", or null when unknown or cleared. */
     val state: String? get() = attrs["state"]
     val port: Int? get() = attrs["port"]?.toIntOrNull()

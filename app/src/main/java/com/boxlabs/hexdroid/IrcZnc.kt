@@ -99,8 +99,8 @@ internal fun zncBuffextrasEvent(
 /**
  * Parse one row of ZNC's `*status ListNetworks` table into a [IrcEvent.BouncerNetwork], or null if
  * it isn't a network row. A row starts and ends with `|`, has at least four cells and "Yes" or "No"
- * in the second. The network name serves as id and name; the server cell becomes the host, and
- * Yes/No become connected/disconnected.
+ * in the second. The network name serves as id and name; the server cell is the connected server's
+ * own name, and Yes/No become connected/disconnected.
  */
 internal fun parseZncListNetworksLine(line: String): IrcEvent.BouncerNetwork? {
     val trimmed = line.trim()
@@ -116,28 +116,16 @@ internal fun parseZncListNetworksLine(line: String): IrcEvent.BouncerNetwork? {
     val server = cells[2]
     // cells[3] = "IRC User" (nick!ident@host) currently unused, see kdoc.
 
-    if (name.isEmpty() || name.equals("Network", ignoreCase = true)) return null
+    // The header row is told apart by its "On IRC" cell, so a network named "network" is kept.
+    if (name.isEmpty()) return null
     if (!onirc.equals("Yes", ignoreCase = true) && !onirc.equals("No", ignoreCase = true)) return null
 
-    // ZNC's IRC Server cell looks like `server:+6697`, where `+` marks TLS. An unfamiliar
-    // shape is kept whole as the host rather than dropping the row.
+    // ZNC fills the IRC Server cell with the name the server gave itself on connecting, such as
+    // copper.libera.chat, not the address it connects to, and leaves it empty while it isn't
+    // connected; it's kept as that, not as a host.
     val attrs = LinkedHashMap<String, String>()
     attrs["name"] = name
-    if (server.isNotEmpty()) {
-        val colon = server.lastIndexOf(':')
-        val hostPart = if (colon > 0) server.substring(0, colon) else ""
-        val portPart = if (colon > 0) server.substring(colon + 1) else ""
-        val port = portPart.removePrefix("+").toIntOrNull()
-        // A bare IPv6 address has colons of its own; only a bracketed one is followed by a port.
-        val splits = !hostPart.contains(':') || (hostPart.startsWith('[') && hostPart.endsWith(']'))
-        if (port != null && hostPart.isNotEmpty() && splits) {
-            attrs["host"] = hostPart.removeSurrounding("[", "]")
-            attrs["port"] = port.toString()
-            attrs["tls"] = if (portPart.startsWith("+")) "1" else "0"
-        } else {
-            attrs["host"] = server
-        }
-    }
+    if (server.isNotEmpty()) attrs["server"] = server
     attrs["state"] = if (onirc.equals("Yes", ignoreCase = true)) "connected" else "disconnected"
 
     // ZNC has no opaque netid; the name doubles as the stable id.

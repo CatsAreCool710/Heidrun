@@ -96,7 +96,12 @@ internal fun NetworkProfile.bouncerAccount(): String {
  * compared, as a ZNC found by detection is stored as an IRC server.
  */
 internal fun NetworkProfile.sameZncAccountAs(other: NetworkProfile): Boolean =
-    host.equals(other.host, ignoreCase = true) && port == other.port && bouncerAccount() == other.bouncerAccount()
+    couldBeZnc() && other.couldBeZnc() &&
+        host.equals(other.host, ignoreCase = true) && port == other.port && bouncerAccount() == other.bouncerAccount()
+
+/** Set as ZNC, or left to detection, which may find one; not soju, other or never a bouncer. */
+private fun NetworkProfile.couldBeZnc(): Boolean =
+    bouncerKind == BouncerKind.ZNC || (!isBouncer && bouncerKind == BouncerKind.NONE)
 
 /** True when [other] is a profile for the same bouncer account: same kind, host, port and account. */
 private fun NetworkProfile.sameBouncerAs(other: NetworkProfile): Boolean =

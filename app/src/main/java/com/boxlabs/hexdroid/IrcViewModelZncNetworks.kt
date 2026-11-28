@@ -30,8 +30,12 @@ import kotlinx.coroutines.launch
 // module, as $me. controlpanel isn't always loaded: if ZNC says there's no such module, the user
 // is asked before it's loaded for them, and the commands are sent again once it is.
 
-/** A ZNC network name as ZNC takes it: letters, digits, - and _. */
-internal fun isZncNetworkName(name: String): Boolean = name.isNotEmpty() && name.all { it.isLetterOrDigit() || it == '-' || it == '_' }
+/** A ZNC network name as ZNC takes it: ASCII letters, digits, - and _ (its isalnum, not Unicode's). */
+internal fun isZncNetworkName(name: String): Boolean =
+    name.isNotEmpty() && name.all { it in 'a'..'z' || it in 'A'..'Z' || it in '0'..'9' || it == '-' || it == '_' }
+
+/** A host as ZNC's AddServer reads it: one word, as the port and password follow it. */
+internal fun isZncHost(host: String): Boolean = host.isNotBlank() && host.none { it.isWhitespace() }
 
 /** controlpanel's AddServer for [network] on your own account; + before the port for TLS. */
 internal fun zncAddServerCommand(network: String, host: String, port: Int?, tls: Boolean, password: String?): String {
@@ -117,8 +121,8 @@ private fun IrcViewModel.refreshZncNetworksSoon(netId: String) {
 
 /** Add a network to the ZNC account [parentNetId] is on, with its server and, if given, nick. */
 fun IrcViewModel.addZncNetwork(parentNetId: String, name: String, host: String, port: Int?, tls: Boolean, password: String?, nick: String?) {
-    val c = runtimes[parentNetId]?.client ?: return
-    if (!isZncNetworkName(name) || host.isBlank()) return
+    val c = runtimes[parentNetId]?.client ?: run { zncPushSay(parentNetId, appContext.getString(R.string.vm_not_connected)); return }
+    if (!isZncNetworkName(name) || !isZncHost(host.trim())) return
     viewModelScope.launch { runCatching { c.privmsg("*status", "AddNetwork $name") } }
     val cmds = listOfNotNull(
         zncAddServerCommand(name, host.trim(), port, tls, password),
@@ -131,7 +135,8 @@ fun IrcViewModel.addZncNetwork(parentNetId: String, name: String, host: String, 
 
 /** Add a server to ZNC network [name]. */
 fun IrcViewModel.addZncServer(parentNetId: String, name: String, host: String, port: Int?, tls: Boolean, password: String?) {
-    if (host.isBlank()) return
+    if (runtimes[parentNetId]?.client == null) { zncPushSay(parentNetId, appContext.getString(R.string.vm_not_connected)); return }
+    if (!isZncHost(host.trim())) return
     sendZncControlpanel(parentNetId, listOf(zncAddServerCommand(name, host.trim(), port, tls, password)))
     toastText(appContext.getString(R.string.bouncer_serv_sent_znc))
     refreshZncNetworksSoon(parentNetId)
@@ -139,15 +144,40 @@ fun IrcViewModel.addZncServer(parentNetId: String, name: String, host: String, p
 
 /** Delete ZNC network [name], and with [deleteProfiles] the profiles imported from it here. */
 fun IrcViewModel.deleteZncNetwork(parentNetId: String, name: String, deleteProfiles: Boolean) {
-    val c = runtimes[parentNetId]?.client ?: return
-    viewModelScope.launch { runCatching { c.privmsg("*status", "DelNetwork $name") } }
-    if (deleteProfiles) {
+    val c = runtimes[parentNetId]?.client ?: run { zncPushSay(parentNetId, appContext.getString(R.string.vm_not_connected)); return }
+    // The profiles imported from it go once ZNC says it deleted the network, not before: ZNC
+    // can refuse, and they'd be gone for nothing.
+    val profileIds = if (!deleteProfiles) emptyList() else {
         val st = _state.value
-        val parent = st.networks.firstOrNull { it.id == parentNetId } ?: return
+        val parent = st.networks.firstOrNull { it.id == parentNetId }
         val upstream = st.bouncerNetworks[parentNetId]?.get(name)
-        st.networks.filter { it.id != parentNetId && (upstream?.let { u -> it.importsUpstream(parent.withDetectedBouncer("ZNC"), u) } ?: false) }
-            .forEach { deleteNetwork(it.id) }
+        if (parent == null || upstream == null) emptyList()
+        else st.networks.filter { it.id != parentNetId && it.importsUpstream(parent.withDetectedBouncer("ZNC"), upstream) }.map { it.id }
+    }
+    val pending = ZncPendingDelete(name, profileIds)
+    zncPendingDeletes[parentNetId] = pending
+    viewModelScope.launch {
+        runCatching { c.privmsg("*status", "DelNetwork $name") }
+        delay(15_000L)
+        if (zncPendingDeletes[parentNetId] === pending) zncPendingDeletes.remove(parentNetId)
     }
     toastText(appContext.getString(R.string.bouncer_serv_sent_znc))
-    refreshZncNetworksSoon(parentNetId)
+}
+
+/** A DelNetwork sent, with the profiles to delete once ZNC confirms it. */
+internal class ZncPendingDelete(val name: String, val profileIds: List<String>)
+
+/** *status's answer to a DelNetwork: on "Network deleted" its imported profiles go too. */
+internal fun IrcViewModel.onZncDeleteReply(netId: String, from: String, text: String) {
+    val pending = zncPendingDeletes[netId] ?: return
+    if (!from.equals("*status", ignoreCase = true)) return
+    when {
+        text.startsWith("Network deleted") -> {
+            zncPendingDeletes.remove(netId)
+            pending.profileIds.forEach { deleteNetwork(it) }
+            refreshZncNetworksSoon(netId)
+        }
+        // "Failed to delete network, perhaps this network doesn't exist", or a refusal.
+        text.startsWith("Failed to delete network") || text.startsWith("Access denied") -> zncPendingDeletes.remove(netId)
+    }
 }

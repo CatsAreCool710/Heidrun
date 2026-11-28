@@ -454,7 +454,7 @@ private fun BouncerUpstreamRow(
 /** "host:port · TLS", or as much of it as the bouncer reported. */
 @Composable
 private fun upstreamAddress(upstream: BouncerUpstreamInfo): String? {
-    val host = upstream.host?.takeIf { it.isNotBlank() } ?: return null
+    val host = upstream.host?.takeIf { it.isNotBlank() } ?: return upstream.server?.takeIf { it.isNotBlank() }
     val hostPort = upstream.port?.let { "$host:$it" } ?: host
     return when (upstream.tls) {
         true -> "$hostPort · " + stringResource(R.string.bouncer_networks_tls)
@@ -838,7 +838,8 @@ private fun ZncServerDialog(
                         modifier = Modifier.fillMaxWidth(),
                     )
                 }
-                OutlinedTextField(host, { host = it }, singleLine = true, label = { Text(stringResource(R.string.network_host)) }, modifier = Modifier.fillMaxWidth())
+                // One word: ZNC reads the port and password after it.
+                OutlinedTextField(host, { host = it.filter { c -> !c.isWhitespace() } }, singleLine = true, label = { Text(stringResource(R.string.network_host)) }, modifier = Modifier.fillMaxWidth())
                 OutlinedTextField(
                     port, { port = it.filter(Char::isDigit).take(5) }, singleLine = true, isError = portBad,
                     label = { Text(stringResource(R.string.network_port)) },

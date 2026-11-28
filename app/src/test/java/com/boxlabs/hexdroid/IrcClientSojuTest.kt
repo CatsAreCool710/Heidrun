@@ -247,23 +247,21 @@ class IrcClientSojuTest {
     }
 
     @Test
-    fun zncRowsGiveHostPortAndTls() {
-        val row = parseZncListNetworksLine("| libera | Yes | irc.libera.chat:+6697 | me!u@h |")!!
+    fun zncRowsGiveTheServersNameAndState() {
+        // As ZNC writes them: the IRC Server cell is the connected server's own name.
+        val row = parseZncListNetworksLine("| libera | Yes | copper.libera.chat | me!u@h | 12 |")!!
         assertEquals("libera", row.networkId)
-        assertEquals("irc.libera.chat", row.host)
-        assertEquals("6697", row.attrs["port"])
-        assertEquals("1", row.attrs["tls"])
+        assertEquals("copper.libera.chat", row.attrs["server"])
+        assertNull(row.host)
+        assertNull(row.attrs["port"])
         assertEquals("connected", row.state)
-        val plain = parseZncListNetworksLine("| oftc | No | irc.oftc.net:6667 | |")!!
-        assertEquals("0", plain.attrs["tls"])
-        assertEquals("disconnected", plain.state)
-        val v6 = parseZncListNetworksLine("| v6 | Yes | 2001:db8::1 | |")!!
-        assertEquals("2001:db8::1", v6.host)
-        assertNull(v6.attrs["port"])
-        val v6port = parseZncListNetworksLine("| v6p | Yes | [2001:db8::1]:+6697 | |")!!
-        assertEquals("2001:db8::1", v6port.host)
-        assertEquals("6697", v6port.attrs["port"])
-        assertEquals("1", v6port.attrs["tls"])
+        // Not connected: no server.
+        val off = parseZncListNetworksLine("| oftc | No |  |  | 0 |")!!
+        assertNull(off.attrs["server"])
+        assertEquals("disconnected", off.state)
+        // A network may be named network; the header row is still skipped.
+        assertEquals("network", parseZncListNetworksLine("| network | No |  |  | 0 |")!!.networkId)
+        assertNull(parseZncListNetworksLine("| Network | On IRC | IRC Server | IRC User | Channels |"))
     }
 
     @Test

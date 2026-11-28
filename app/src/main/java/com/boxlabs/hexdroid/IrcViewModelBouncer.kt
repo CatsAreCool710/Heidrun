@@ -400,7 +400,9 @@ private suspend fun IrcViewModel.cloneUpstream(
         isBouncer = true,
         bouncerNetworkName = targetName,
         bouncerNetworkId = upstreamId?.takeIf { parent.bouncerKind == BouncerKind.SOJU },
-        bouncerClientId = null,
+        // The client ID names this device to the bouncer, and the copy is used from the same
+        // device, so it keeps the parent's: soju and ZNC's clientbuffer track playback by it.
+        bouncerClientId = parent.bouncerClientId,
         autoJoin = emptyList(),
         notifyList = emptyList(),
         autoConnect = false,

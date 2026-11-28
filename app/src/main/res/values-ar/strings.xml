@@ -1744,6 +1744,7 @@
     <string name="vm_status_paused_battery">متوقف مؤقتاً (موفّر الطاقة)</string>
     <string name="vm_status_retrying">جارٍ إعادة محاولة الاتصال…</string>
     <string name="vm_status_connected_to">متصل بـ %1$s</string>
+    <string name="vm_status_disconnected_from">انقطع الاتصال بـ %1$s</string>
     <string name="vm_status_unstable_paused">غير مستقر - متوقف %1$s دقيقة</string>
     <string name="vm_status_unstable_reconnect">غير مستقر - أُوقفت إعادة الاتصال</string>
     <string name="vm_status_tls_halted">خطأ TLS: أُوقفت إعادة الاتصال</string>

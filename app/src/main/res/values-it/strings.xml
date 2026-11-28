@@ -1744,6 +1744,7 @@
     <string name="vm_status_paused_battery">In pausa (risparmio energetico)</string>
     <string name="vm_status_retrying">Nuovo tentativo di connessione…</string>
     <string name="vm_status_connected_to">Connesso a %1$s</string>
+    <string name="vm_status_disconnected_from">Disconnesso da %1$s</string>
     <string name="vm_status_unstable_paused">Instabile - in pausa %1$s min</string>
     <string name="vm_status_unstable_reconnect">Instabile - riconnessione in pausa</string>
     <string name="vm_status_tls_halted">Errore TLS: riconnessione interrotta</string>

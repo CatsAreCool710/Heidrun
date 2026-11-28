@@ -1744,6 +1744,7 @@
     <string name="vm_status_paused_battery">一時停止中 (バッテリーセーバー)</string>
     <string name="vm_status_retrying">接続を再試行しています…</string>
     <string name="vm_status_connected_to">%1$s に接続済み</string>
+    <string name="vm_status_disconnected_from">%1$s から切断されました</string>
     <string name="vm_status_unstable_paused">不安定 - %1$s 分間停止</string>
     <string name="vm_status_unstable_reconnect">不安定 - 再接続を一時停止</string>
     <string name="vm_status_tls_halted">TLS エラー: 再接続を停止</string>

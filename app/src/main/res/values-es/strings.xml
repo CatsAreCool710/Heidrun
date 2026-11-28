@@ -1744,6 +1744,7 @@
     <string name="vm_status_paused_battery">En pausa (ahorro de batería)</string>
     <string name="vm_status_retrying">Reintentando conectar…</string>
     <string name="vm_status_connected_to">Conectado a %1$s</string>
+    <string name="vm_status_disconnected_from">Desconectado de %1$s</string>
     <string name="vm_status_unstable_paused">Inestable - en pausa %1$s min</string>
     <string name="vm_status_unstable_reconnect">Inestable - reconexión en pausa</string>
     <string name="vm_status_tls_halted">Error TLS: reconexión detenida</string>

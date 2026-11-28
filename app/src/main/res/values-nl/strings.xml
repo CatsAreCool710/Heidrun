@@ -1744,6 +1744,7 @@
     <string name="vm_status_paused_battery">Gepauzeerd (batterijbesparing)</string>
     <string name="vm_status_retrying">Opnieuw proberen te verbinden…</string>
     <string name="vm_status_connected_to">Verbonden met %1$s</string>
+    <string name="vm_status_disconnected_from">Verbinding met %1$s verbroken</string>
     <string name="vm_status_unstable_paused">Instabiel - %1$s min gepauzeerd</string>
     <string name="vm_status_unstable_reconnect">Instabiel - opnieuw verbinden gepauzeerd</string>
     <string name="vm_status_tls_halted">TLS-fout: opnieuw verbinden gestopt</string>

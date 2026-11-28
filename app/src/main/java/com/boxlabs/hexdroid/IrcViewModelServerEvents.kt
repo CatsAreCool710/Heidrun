@@ -134,6 +134,10 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                             appendConnStatus(netId, "*** $pretty", from = null, doNotify = false, isHighlight = false, broadcast = true)
                         }
                         if (wasUp) {
+                            // Off the chat, nothing else says it; a buffer on screen reads the line above.
+                            speakConnectionChange(netId,
+                                appContext.getString(R.string.vm_status_disconnected_from, networkDisplayName(netId)),
+                                inViewSaysIt = true)
                             if (code == DisconnectCode.USER_QUIT) previousDisconnect.remove(netId)
                             else previousDisconnect[netId] = r?.takeIf { it.isNotBlank() && code != DisconnectCode.EOF } ?: disconnectedLabel
                         }
@@ -847,6 +851,11 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                                 broadcast = true,
                             )
                         }
+                        // Said wherever the user is; after a reconnect, a buffer on screen reads
+                        // its Reconnected line instead.
+                        speakConnectionChange(netId,
+                            appContext.getString(R.string.vm_status_connected_to, networkDisplayName(netId)),
+                            inViewSaysIt = wasReconnect)
 
                         openReplayTally(netId)
 

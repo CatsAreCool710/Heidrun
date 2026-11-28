@@ -1744,6 +1744,7 @@
     <string name="vm_status_paused_battery">Szüneteltetve (akkumulátorkímélő mód)</string>
     <string name="vm_status_retrying">Újrapróbálkozás a csatlakozással…</string>
     <string name="vm_status_connected_to">Kapcsolódva ehhez: %1$s</string>
+    <string name="vm_status_disconnected_from">Kapcsolat bontva: %1$s</string>
     <string name="vm_status_unstable_paused">Instabil - szünet %1$s percig</string>
     <string name="vm_status_unstable_reconnect">Instabil - az újracsatlakozás szünetel</string>
     <string name="vm_status_tls_halted">TLS hiba: az újracsatlakozás leállt</string>

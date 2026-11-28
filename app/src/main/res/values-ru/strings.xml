@@ -1744,6 +1744,7 @@
     <string name="vm_status_paused_battery">Приостановлено (энергосбережение)</string>
     <string name="vm_status_retrying">Повторная попытка подключения…</string>
     <string name="vm_status_connected_to">Подключено к %1$s</string>
+    <string name="vm_status_disconnected_from">Отключено от %1$s</string>
     <string name="vm_status_unstable_paused">Нестабильно - пауза %1$s мин</string>
     <string name="vm_status_unstable_reconnect">Нестабильно - переподключение приостановлено</string>
     <string name="vm_status_tls_halted">Ошибка TLS: переподключение остановлено</string>

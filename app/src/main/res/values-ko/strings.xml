@@ -1744,6 +1744,7 @@
     <string name="vm_status_paused_battery">일시 중지됨 (절전 모드)</string>
     <string name="vm_status_retrying">연결을 다시 시도하는 중…</string>
     <string name="vm_status_connected_to">%1$s에 연결됨</string>
+    <string name="vm_status_disconnected_from">%1$s에서 연결 끊김</string>
     <string name="vm_status_unstable_paused">불안정 - %1$s분 동안 일시 중지</string>
     <string name="vm_status_unstable_reconnect">불안정 - 재연결 일시 중지</string>
     <string name="vm_status_tls_halted">TLS 오류: 재연결 중단</string>

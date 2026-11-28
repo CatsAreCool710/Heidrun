@@ -692,6 +692,24 @@ internal fun IrcViewModel.broadcastConnStatusToOtherBuffers(netId: String, text:
 }
 
 /**
+ * Has the screen reader say that [netId] connected or disconnected, wherever the user is in
+ * Heydrun: a buffer's own lines are only read while it's on screen, so pressing Connect from the
+ * Networks screen said nothing. With [inViewSaysIt], a connection alert one of the network's
+ * buffers on screen reads already says it, so it isn't said twice.
+ */
+internal fun IrcViewModel.speakConnectionChange(netId: String, text: String, inViewSaysIt: Boolean) {
+    if (!AppVisibility.isForeground) return
+    if (inViewSaysIt) {
+        val st = _state.value
+        val selected = st.selectedBuffer
+        val inView = (selected != null && splitKey(selected).first == netId && st.screen == AppScreen.CHAT) ||
+            bubblesShowing.any { splitKey(it).first == netId }
+        if (inView) return
+    }
+    speakNow(text)
+}
+
+/**
  * Forget the dedup tracker for [netId] so subsequent connection-status lines pass
  * unconditionally. Called after a successful registration: the user has been on a
  * working connection long enough that a fresh disconnect deserves a fresh log line,

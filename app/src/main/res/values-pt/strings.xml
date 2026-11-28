@@ -1744,6 +1744,7 @@
     <string name="vm_status_paused_battery">Em pausa (poupança de bateria)</string>
     <string name="vm_status_retrying">A tentar ligar novamente…</string>
     <string name="vm_status_connected_to">Ligado a %1$s</string>
+    <string name="vm_status_disconnected_from">Desligado de %1$s</string>
     <string name="vm_status_unstable_paused">Instável - em pausa %1$s min</string>
     <string name="vm_status_unstable_reconnect">Instável - religação em pausa</string>
     <string name="vm_status_tls_halted">Erro de TLS: religação interrompida</string>

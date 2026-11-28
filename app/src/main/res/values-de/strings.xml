@@ -1744,6 +1744,7 @@
     <string name="vm_status_paused_battery">Pausiert (Energiesparmodus)</string>
     <string name="vm_status_retrying">Neuer Verbindungsversuch…</string>
     <string name="vm_status_connected_to">Verbunden mit %1$s</string>
+    <string name="vm_status_disconnected_from">Getrennt von %1$s</string>
     <string name="vm_status_unstable_paused">Instabil - %1$s Min. pausiert</string>
     <string name="vm_status_unstable_reconnect">Instabil - Wiederverbindung pausiert</string>
     <string name="vm_status_tls_halted">TLS-Fehler: Wiederverbindung gestoppt</string>

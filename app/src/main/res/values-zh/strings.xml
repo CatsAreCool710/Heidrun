@@ -1744,6 +1744,7 @@
     <string name="vm_status_paused_battery">已暂停（省电模式）</string>
     <string name="vm_status_retrying">正在重试连接…</string>
     <string name="vm_status_connected_to">已连接到 %1$s</string>
+    <string name="vm_status_disconnected_from">已断开与 %1$s 的连接</string>
     <string name="vm_status_unstable_paused">不稳定 - 已暂停 %1$s 分钟</string>
     <string name="vm_status_unstable_reconnect">不稳定 - 重连已暂停</string>
     <string name="vm_status_tls_halted">TLS 错误：重连已停止</string>

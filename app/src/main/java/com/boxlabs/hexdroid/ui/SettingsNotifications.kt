@@ -130,9 +130,6 @@ item(key = "notif_categories") {
 item(key = "set_64") { SettingToggle(stringResource(R.string.setting_sound_highlight), s.playSoundOnHighlight) { onUpdate { copy(playSoundOnHighlight = !playSoundOnHighlight) } } }
 // The notification sounds as Android has them now, which may be the user's own choice.
 item(key = "notif_sound_preview") {
-    val mentionLabel = stringResource(R.string.notif_play_mention_cd)
-    val pmLabel = stringResource(R.string.notif_play_pm_cd)
-    val wordLabel = stringResource(R.string.notif_play_word_cd)
     val quietText = stringResource(R.string.notif_preview_quiet)
     // Says why nothing plays, when silent mode or Do Not Disturb would keep the notification quiet.
     // The network in view, whose own categories its notifications sound from.
@@ -143,18 +140,19 @@ item(key = "notif_sound_preview") {
             android.widget.Toast.makeText(ctx, quietText, android.widget.Toast.LENGTH_LONG).show()
         }
     }
+    // Named by their text, so Voice Access finds each by what it says.
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         OutlinedButton(
             onClick = { preview(pm = false) },
-            modifier = Modifier.focusHighlight(RoundedCornerShape(50)).semantics { contentDescription = mentionLabel },
+            modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
         ) { Text(stringResource(R.string.notif_play_mention)) }
         OutlinedButton(
             onClick = { preview(pm = false, word = true) },
-            modifier = Modifier.focusHighlight(RoundedCornerShape(50)).semantics { contentDescription = wordLabel },
+            modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
         ) { Text(stringResource(R.string.notif_play_word)) }
         OutlinedButton(
             onClick = { preview(pm = true) },
-            modifier = Modifier.focusHighlight(RoundedCornerShape(50)).semantics { contentDescription = pmLabel },
+            modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
         ) { Text(stringResource(R.string.notif_play_pm)) }
     }
 }
@@ -224,16 +222,14 @@ if (s.vibrateOnHighlight) {
         }
     }
     item(key = "highlight_vibration_preview") {
-        val mentionLabel = stringResource(R.string.vibrate_preview_mention_cd)
-        val pmLabel = stringResource(R.string.vibrate_preview_pm_cd)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             OutlinedButton(
                 onClick = { onPreviewHighlightVibration(false) },
-                modifier = Modifier.focusHighlight(RoundedCornerShape(50)).semantics { contentDescription = mentionLabel },
+                modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
             ) { Text(stringResource(R.string.vibrate_preview_mention)) }
             OutlinedButton(
                 onClick = { onPreviewHighlightVibration(true) },
-                modifier = Modifier.focusHighlight(RoundedCornerShape(50)).semantics { contentDescription = pmLabel },
+                modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
             ) { Text(stringResource(R.string.vibrate_preview_pm)) }
         }
     }

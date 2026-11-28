@@ -92,12 +92,7 @@ internal fun ChannelEventChips(
             }
             // Hides all while any is shown.
             val hideAll = shown > 0
-            OutlinedButton(
-                onClick = { onChange { p -> CHANNEL_EVENT_OPTIONS.fold(p) { acc, o -> o.setHidden(acc, hideAll) } } },
-                modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-            ) {
-                Text(stringResource(if (hideAll) R.string.setting_events_hide_all else R.string.setting_events_show_all))
-            }
+            KitButton(label = stringResource(if (hideAll) R.string.setting_events_hide_all else R.string.setting_events_show_all), onClick = { onChange { p -> CHANNEL_EVENT_OPTIONS.fold(p) { acc, o -> o.setHidden(acc, hideAll) } } })
         }
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(8.dp),

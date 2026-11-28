@@ -148,13 +148,7 @@ fun DccTrustedScreen(
                 Text(netLabel, style = MaterialTheme.typography.titleSmall)
                 Spacer(Modifier.weight(1f))
                 // Read as a drop-down list named by its label, showing the network.
-                OutlinedButton(
-                    onClick = { netMenuExpanded = true },
-                    modifier = Modifier.focusHighlight(RoundedCornerShape(50))
-                        .dropdownSemantics(netLabel, selNet?.name ?: selectedNetId, netMenuExpanded) { netMenuExpanded = !netMenuExpanded },
-                ) {
-                    Text(selNet?.name ?: selectedNetId)
-                }
+                KitButton(label = selNet?.name ?: selectedNetId, onClick = { netMenuExpanded = true }, modifier = Modifier .dropdownSemantics(netLabel, selNet?.name ?: selectedNetId, netMenuExpanded) { netMenuExpanded = !netMenuExpanded })
                 DropdownMenu(expanded = netMenuExpanded, onDismissRequest = { netMenuExpanded = false }) {
                     for (n in nets) {
                         ChoiceMenuItem(
@@ -185,14 +179,10 @@ fun DccTrustedScreen(
                     modifier = Modifier.weight(1f),
                     keyboardOptions = KeyboardOptions(autoCorrectEnabled = false)
                 )
-                Button(
-                    modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-                    enabled = addNick.trim().isNotBlank() && selectedNetId.isNotBlank(),
-                    onClick = {
+                KitButton(label = stringResource(R.string.ignore_add), onClick = {
                         val nick = addNick.trim()
                         if (nick.isNotBlank()) confirmFor = nick
-                    }
-                ) { Text(stringResource(R.string.ignore_add)) }
+                    }, enabled = addNick.trim().isNotBlank() && selectedNetId.isNotBlank(), style = ButtonStyle.FILLED)
             }
 
             Text(

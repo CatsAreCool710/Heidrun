@@ -460,22 +460,16 @@ internal fun ColourPickerSheet(
                     Modifier.fillMaxWidth().padding(top = 4.dp),
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    OutlinedButton(
-                        onClick = {
+                    KitButton(label = stringResource(R.string.chat_clear_all), onClick = {
                             onSelectedFgColorChange(null)
                             onSelectedBgColorChange(null)
                             onBoldActiveChange(false)
                             onItalicActiveChange(false)
                             onUnderlineActiveChange(false)
                             onReverseActiveChange(false)
-                        },
-                        modifier = Modifier.weight(1f).focusHighlight(RoundedCornerShape(50))
-                    ) { Text(stringResource(R.string.chat_clear_all)) }
+                        }, modifier = Modifier.weight(1f))
 
-                    Button(
-                        onClick = { onShowColorPickerChange(false) },
-                        modifier = Modifier.weight(1f).focusHighlight(RoundedCornerShape(50))
-                    ) { Text(stringResource(R.string.done)) }
+                    KitButton(label = stringResource(R.string.done), onClick = { onShowColorPickerChange(false) }, modifier = Modifier.weight(1f), style = ButtonStyle.FILLED)
                 }
             }
         }

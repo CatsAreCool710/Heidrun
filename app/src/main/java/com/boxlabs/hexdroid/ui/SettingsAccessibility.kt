@@ -373,9 +373,6 @@ for (action in com.boxlabs.hexdroid.ChatAction.entries) {
     }
 }
 item(key = "keys_reset_all") {
-    TextButton(
-        onClick = { onUpdate { copy(keyBindings = emptyMap(), bufferNumberModifier = com.boxlabs.hexdroid.NumberModifier.CTRL, reviewNumberModifier = com.boxlabs.hexdroid.NumberModifier.CTRL_SHIFT) } },
-        modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-    ) { Text(stringResource(R.string.key_reset_all)) }
+    KitButton(label = stringResource(R.string.key_reset_all), onClick = { onUpdate { copy(keyBindings = emptyMap(), bufferNumberModifier = com.boxlabs.hexdroid.NumberModifier.CTRL, reviewNumberModifier = com.boxlabs.hexdroid.NumberModifier.CTRL_SHIFT) } }, style = ButtonStyle.TEXT)
 }
 }

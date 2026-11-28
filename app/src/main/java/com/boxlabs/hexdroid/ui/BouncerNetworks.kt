@@ -182,10 +182,7 @@ internal fun BouncerNetworksSection(
                     }
                     if (canManage) SojuAdminButton { cmds -> actions.serv(parent.id, cmds) }
                     if (anyToImport) {
-                        OutlinedButton(
-                            onClick = { importAllPressed = true; actions.importAll(parent.id) },
-                            modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-                        ) { Text(stringResource(R.string.bouncer_networks_import_all)) }
+                        KitButton(label = stringResource(R.string.bouncer_networks_import_all), onClick = { importAllPressed = true; actions.importAll(parent.id) })
                     }
                 }
             }
@@ -399,13 +396,7 @@ private fun BouncerUpstreamRow(
         } else {
             // Named for its network, as browsing by controls reads it without the row around it.
             val importLabel = stringResource(R.string.bouncer_networks_import_named, name ?: upstream.id)
-            OutlinedButton(
-                onClick = { importPressed = true; onImport() },
-                enabled = name != null,
-                modifier = Modifier.focusHighlight(RoundedCornerShape(50)).semantics { contentDescription = importLabel },
-            ) {
-                Text(stringResource(R.string.bouncer_networks_import))
-            }
+            KitButton(label = stringResource(R.string.bouncer_networks_import), onClick = { importPressed = true; onImport() }, enabled = name != null, description = importLabel)
         }
         if (zncManage && name != null) {
             ActionsMenuButton(stringResource(R.string.bouncer_networks_actions, name)) { close ->

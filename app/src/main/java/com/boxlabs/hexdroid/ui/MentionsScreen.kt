@@ -117,10 +117,7 @@ fun MentionsScreen(
                 },
                 actions = {
                     if (entries.isNotEmpty()) {
-                        TextButton(
-                            onClick = { confirmClear = true },
-                            modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-                        ) { Text(stringResource(R.string.mentions_clear)) }
+                        KitButton(label = stringResource(R.string.mentions_clear), onClick = { confirmClear = true }, style = ButtonStyle.TEXT)
                     }
                 },
             )

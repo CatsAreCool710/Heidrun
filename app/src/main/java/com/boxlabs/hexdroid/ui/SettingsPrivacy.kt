@@ -54,10 +54,7 @@ if (onePage) item(key = "hdr_PRIVACY") { OnePageHeader(SettingsCategory.PRIVACY)
 // screen again, with what each permission is for.
 item(key = "review_permissions") {
     Column(Modifier.fillMaxWidth()) {
-        OutlinedButton(
-            onClick = { onUpdate { copy(permissionsStepDone = false) } },
-            modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-        ) { Text(stringResource(R.string.setting_review_permissions)) }
+        KitButton(label = stringResource(R.string.setting_review_permissions), onClick = { onUpdate { copy(permissionsStepDone = false) } })
         Text(stringResource(R.string.setting_review_permissions_desc), style = MaterialTheme.typography.bodySmall)
     }
 }

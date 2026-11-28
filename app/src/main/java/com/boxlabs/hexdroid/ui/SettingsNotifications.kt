@@ -162,17 +162,14 @@ item(key = "notif_categories") {
     Column(Modifier.fillMaxWidth()) {
         // Two sets of sounds, changed in two places, which isn't obvious.
         Text(stringResource(R.string.notif_sounds_explain), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(bottom = 8.dp))
-        OutlinedButton(
-            onClick = {
+        KitButton(label = stringResource(R.string.setting_notif_categories), onClick = {
                 com.boxlabs.hexdroid.NotificationHelper(ctx).ensureChannels()
                 ctx.startActivityOrToast(
                     Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
                         .putExtra(Settings.EXTRA_APP_PACKAGE, ctx.packageName)
                         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 )
-            },
-            modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-        ) { Text(stringResource(R.string.setting_notif_categories)) }
+            })
         Text(stringResource(R.string.setting_notif_categories_desc), style = MaterialTheme.typography.bodySmall)
     }
 }
@@ -192,18 +189,9 @@ item(key = "notif_sound_preview") {
     }
     // Named by their text, so Voice Access finds each by what it says.
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        OutlinedButton(
-            onClick = { preview(pm = false) },
-            modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-        ) { Text(stringResource(R.string.notif_play_mention)) }
-        OutlinedButton(
-            onClick = { preview(pm = false, word = true) },
-            modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-        ) { Text(stringResource(R.string.notif_play_word)) }
-        OutlinedButton(
-            onClick = { preview(pm = true) },
-            modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-        ) { Text(stringResource(R.string.notif_play_pm)) }
+        KitButton(label = stringResource(R.string.notif_play_mention), onClick = { preview(pm = false) })
+        KitButton(label = stringResource(R.string.notif_play_word), onClick = { preview(pm = false, word = true) })
+        KitButton(label = stringResource(R.string.notif_play_pm), onClick = { preview(pm = true) })
     }
 }
 item(key = "mention_in_view") {
@@ -273,14 +261,8 @@ if (s.vibrateOnHighlight) {
     }
     item(key = "highlight_vibration_preview") {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-            OutlinedButton(
-                onClick = { onPreviewHighlightVibration(false) },
-                modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-            ) { Text(stringResource(R.string.vibrate_preview_mention)) }
-            OutlinedButton(
-                onClick = { onPreviewHighlightVibration(true) },
-                modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-            ) { Text(stringResource(R.string.vibrate_preview_pm)) }
+            KitButton(label = stringResource(R.string.vibrate_preview_mention), onClick = { onPreviewHighlightVibration(false) })
+            KitButton(label = stringResource(R.string.vibrate_preview_pm), onClick = { onPreviewHighlightVibration(true) })
         }
     }
 }

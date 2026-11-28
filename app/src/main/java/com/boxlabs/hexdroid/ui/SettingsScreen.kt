@@ -521,14 +521,10 @@ fun SettingsScreen(
                     )
                     Spacer(Modifier.height(12.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Button(onClick = { showExportDialog = true }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
-                            Text(stringResource(R.string.settings_export_backup))
-                        }
-                        OutlinedButton(onClick = {
+                        KitButton(label = stringResource(R.string.settings_export_backup), onClick = { showExportDialog = true }, style = ButtonStyle.FILLED)
+                        KitButton(label = stringResource(R.string.settings_restore_backup), onClick = {
                             importBackupLauncher.launchPicker(ctx, arrayOf("application/json", "text/plain", "*/*"))
-                        }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
-                            Text(stringResource(R.string.settings_restore_backup))
-                        }
+                        })
                     }
                     Spacer(Modifier.height(4.dp))
                     Text(
@@ -630,16 +626,12 @@ fun SettingsScreen(
             // Before the buttons: unrestricted battery use isn't always enough.
             Text(stringResource(R.string.battery_maker_note))
             val tipsDescription = stringResource(R.string.battery_phone_tips_cd)
-            TextButton(onClick = {
+            KitButton(label = stringResource(R.string.battery_phone_tips), onClick = {
                 showBatteryHelpDialog = false
                 ctx.startActivityOrToast(
                     Intent(Intent.ACTION_VIEW, Uri.parse(dontKillMyAppUrl())).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 )
-            }, modifier = Modifier.focusHighlight(RoundedCornerShape(50)).semantics {
-                contentDescription = tipsDescription
-            }) {
-                Text(stringResource(R.string.battery_phone_tips))
-            }
+            }, description = tipsDescription, style = ButtonStyle.TEXT)
         }
     }
 

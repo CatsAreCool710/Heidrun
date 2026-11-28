@@ -371,13 +371,13 @@ fun NetworkEditScreen(
                 },
                 actions = {
                     OnePageToggle(onePage = onePage, onToggle = onToggleOnePage)
-                    Button(modifier = Modifier.focusHighlight(RoundedCornerShape(50)), onClick = {
+                    KitButton(label = stringResource(R.string.save), onClick = {
                         val p = port.filter { it.isDigit() }.toIntOrNull() ?: 0
                         // validate port is in the legal TCP range before saving.
                         if (p !in 1..65535) {
                             portError = true
                             showError(NetEditSection.CONNECTION, portFocus)
-                            return@Button
+                            return@KitButton
                         }
                         portError = false
 
@@ -388,7 +388,7 @@ fun NetworkEditScreen(
                             if (pp !in 1..65535) {
                                 proxyPortError = true
                                 showError(NetEditSection.PROXY, proxyPortFocus)
-                                return@Button
+                                return@KitButton
                             }
                         }
                         proxyPortError = false
@@ -465,7 +465,7 @@ fun NetworkEditScreen(
                                 pendingCertUri != null || pendingKeyUri != null -> {
                                     clientCertUiError = res.getString(R.string.network_cert_error)
                                     showError(NetEditSection.TLS_CERT, null)
-                                    return@Button
+                                    return@KitButton
                                 }
                                 else -> null
                             }
@@ -532,9 +532,7 @@ fun NetworkEditScreen(
                             certDraft,
                             removeClientCert
                         )
-                    }) {
-                        Text(stringResource(R.string.save))
-                    }
+                    }, style = ButtonStyle.FILLED)
                 }
             )
         }
@@ -714,15 +712,10 @@ fun NetworkEditScreen(
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
-                            OutlinedButton(
-                                onClick = {
+                            KitButton(label = stringResource(R.string.network_sts_forget), onClick = {
                                     stsCleared = true
                                     onClearStsPolicy?.invoke()
-                                },
-                                modifier = Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(50))
-                            ) {
-                                Text(stringResource(R.string.network_sts_forget))
-                            }
+                                }, modifier = Modifier.fillMaxWidth())
                         }
                     }
                     // "Reset & re-pin" button is destructive (it discards every trust anchor
@@ -749,12 +742,7 @@ fun NetworkEditScreen(
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             }
-                            OutlinedButton(
-                                onClick = { onSave(n0.copy(tlsAcceptedIdentities = hostnameIds.toSet()), null, false) },
-                                modifier = Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(50))
-                            ) {
-                                Text(stringResource(R.string.network_trust_cert_names))
-                            }
+                            KitButton(label = stringResource(R.string.network_trust_cert_names), onClick = { onSave(n0.copy(tlsAcceptedIdentities = hostnameIds.toSet()), null, false) }, modifier = Modifier.fillMaxWidth())
                         }
                     } else if (n0.tlsAcceptedIdentities.isNotEmpty()) {
                         HorizontalDivider()
@@ -772,12 +760,7 @@ fun NetworkEditScreen(
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             }
-                            OutlinedButton(
-                                onClick = { onSave(n0.copy(tlsAcceptedIdentities = emptySet()), null, false) },
-                                modifier = Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(50))
-                            ) {
-                                Text(stringResource(R.string.network_clear_cert_names))
-                            }
+                            KitButton(label = stringResource(R.string.network_clear_cert_names), onClick = { onSave(n0.copy(tlsAcceptedIdentities = emptySet()), null, false) }, modifier = Modifier.fillMaxWidth())
                         }
                     }
 
@@ -830,8 +813,7 @@ fun NetworkEditScreen(
                             val actualFp = conn?.tlsPinMismatchActualFp
                             if (mismatch) {
                                 if (actualFp != null) {
-                                    OutlinedButton(
-                                        onClick = {
+                                    KitButton(label = stringResource(R.string.network_trust_extra_pinned_cert), onClick = {
                                             // Add the actual-fp to the trust set without
                                             // touching the primary or any other extras.
                                             // Set semantics dedupe automatically.
@@ -842,14 +824,9 @@ fun NetworkEditScreen(
                                                 null,
                                                 false
                                             )
-                                        },
-                                        modifier = Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(50))
-                                    ) {
-                                        Text(stringResource(R.string.network_trust_extra_pinned_cert))
-                                    }
+                                        }, modifier = Modifier.fillMaxWidth())
                                 }
-                                OutlinedButton(
-                                    onClick = {
+                                KitButton(label = stringResource(R.string.network_reset_pinned_cert), onClick = {
                                         // Reset & re-pin: clear EVERY pinned fingerprint
                                         // (primary + extras). Next connect with allowInvalidCerts
                                         // re-learns from scratch.
@@ -861,11 +838,7 @@ fun NetworkEditScreen(
                                             null,
                                             false
                                         )
-                                    },
-                                    modifier = Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(50))
-                                ) {
-                                    Text(stringResource(R.string.network_reset_pinned_cert))
-                                }
+                                    }, modifier = Modifier.fillMaxWidth())
                             }
                         }
                     }
@@ -947,19 +920,11 @@ fun NetworkEditScreen(
                     // Focus goes back to Check after Turn off, which hides Test and itself.
                     val checkFocus = rememberRefocus()
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 4.dp)) {
-                        OutlinedButton(onClick = { zncPushChoosing = true }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
-                            Text(stringResource(R.string.network_znc_push))
-                        }
-                        OutlinedButton(onClick = { onZncPushTool(n0.id, "check") }, modifier = checkFocus.target.focusHighlight(RoundedCornerShape(50))) {
-                            Text(stringResource(R.string.network_znc_push_check))
-                        }
+                        KitButton(label = stringResource(R.string.network_znc_push), onClick = { zncPushChoosing = true })
+                        KitButton(label = stringResource(R.string.network_znc_push_check), onClick = { onZncPushTool(n0.id, "check") }, modifier = checkFocus.target)
                         if (pushMode != null && pushMode != com.boxlabs.hexdroid.ZncPushMode.NONE) {
-                            OutlinedButton(onClick = { onZncPushTool(n0.id, "test") }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
-                                Text(stringResource(R.string.network_znc_push_test))
-                            }
-                            OutlinedButton(onClick = { zncPushOffAsk = true }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
-                                Text(stringResource(R.string.network_znc_push_off))
-                            }
+                            KitButton(label = stringResource(R.string.network_znc_push_test), onClick = { onZncPushTool(n0.id, "test") })
+                            KitButton(label = stringResource(R.string.network_znc_push_off), onClick = { zncPushOffAsk = true })
                         }
                     }
                     if (zncPushOffAsk) {
@@ -1003,17 +968,9 @@ fun NetworkEditScreen(
                         modifier = Modifier.padding(top = 8.dp),
                     )
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 4.dp)) {
-                        OutlinedButton(onClick = { onPinSojuCert(n0.id) }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
-                            Text(stringResource(R.string.network_soju_cert))
-                        }
-                        OutlinedButton(
-                            onClick = { onSojuCertCommand(n0.id, "list") },
-                            modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-                        ) { Text(stringResource(R.string.network_soju_cert_list)) }
-                        OutlinedButton(
-                            onClick = { certUnpinAsk = true },
-                            modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-                        ) { Text(stringResource(R.string.network_soju_cert_unpin)) }
+                        KitButton(label = stringResource(R.string.network_soju_cert), onClick = { onPinSojuCert(n0.id) })
+                        KitButton(label = stringResource(R.string.network_soju_cert_list), onClick = { onSojuCertCommand(n0.id, "list") })
+                        KitButton(label = stringResource(R.string.network_soju_cert_unpin), onClick = { certUnpinAsk = true })
                     }
                     if (certUnpinAsk) {
                         ConfirmDialog(
@@ -1410,30 +1367,20 @@ fun NetworkEditScreen(
                     when (certFormat) {
                         ClientCertFormat.PEM_BUNDLE -> {
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Button(onClick = { pickPem.launchPicker(ctx, arrayOf("*/*")) }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
-                                    Text(if (pendingPemUri == null) stringResource(R.string.network_cert_choose_pem) else stringResource(R.string.network_cert_replace_pem))
-                                }
-                                OutlinedButton(
-                                    modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-                                    enabled = pendingPemUri != null,
-                                    onClick = {
+                                KitButton(label = if (pendingPemUri == null) stringResource(R.string.network_cert_choose_pem) else stringResource(R.string.network_cert_replace_pem), onClick = { pickPem.launchPicker(ctx, arrayOf("*/*")) }, style = ButtonStyle.FILLED)
+                                KitButton(label = stringResource(R.string.network_clear), onClick = {
                                         pendingPemUri = null
                                         pendingPemLabel = null
                                         pendingKeyPassword = ""
                                         clientCertUiError = null
-                                    }
-                                ) { Text(stringResource(R.string.network_clear)) }
+                                    }, enabled = pendingPemUri != null)
                             }
                             Text(stringResource(R.string.network_cert_pem_hint), style = MaterialTheme.typography.bodySmall)
                         }
                         ClientCertFormat.CERT_AND_KEY -> {
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Button(onClick = { pickCrt.launchPicker(ctx, arrayOf("*/*")) }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
-                                    Text(if (pendingCertUri == null) stringResource(R.string.network_cert_choose_crt) else stringResource(R.string.network_cert_replace_crt))
-                                }
-                                Button(onClick = { pickKey.launchPicker(ctx, arrayOf("*/*")) }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
-                                    Text(if (pendingKeyUri == null) stringResource(R.string.network_cert_choose_key) else stringResource(R.string.network_cert_replace_key))
-                                }
+                                KitButton(label = if (pendingCertUri == null) stringResource(R.string.network_cert_choose_crt) else stringResource(R.string.network_cert_replace_crt), onClick = { pickCrt.launchPicker(ctx, arrayOf("*/*")) }, style = ButtonStyle.FILLED)
+                                KitButton(label = if (pendingKeyUri == null) stringResource(R.string.network_cert_choose_key) else stringResource(R.string.network_cert_replace_key), onClick = { pickKey.launchPicker(ctx, arrayOf("*/*")) }, style = ButtonStyle.FILLED)
                             }
                             val certName = pendingCertLabel?.let { stringResource(R.string.network_cert_label, it) }
                             val keyName = pendingKeyLabel?.let { stringResource(R.string.network_key_label, it) }
@@ -1442,19 +1389,13 @@ fun NetworkEditScreen(
                         }
                         ClientCertFormat.PKCS12 -> {
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Button(onClick = { pickPem.launchPicker(ctx, arrayOf("*/*")) }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
-                                    Text(if (pendingPemUri == null) stringResource(R.string.network_cert_choose_p12) else stringResource(R.string.network_cert_replace_p12))
-                                }
-                                OutlinedButton(
-                                    modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-                                    enabled = pendingPemUri != null,
-                                    onClick = {
+                                KitButton(label = if (pendingPemUri == null) stringResource(R.string.network_cert_choose_p12) else stringResource(R.string.network_cert_replace_p12), onClick = { pickPem.launchPicker(ctx, arrayOf("*/*")) }, style = ButtonStyle.FILLED)
+                                KitButton(label = stringResource(R.string.network_clear), onClick = {
                                         pendingPemUri = null
                                         pendingPemLabel = null
                                         pendingKeyPassword = ""
                                         clientCertUiError = null
-                                    }
-                                ) { Text(stringResource(R.string.network_clear)) }
+                                    }, enabled = pendingPemUri != null)
                             }
                             if (pendingPemLabel != null) Text(
                                 stringResource(R.string.network_cert_label, pendingPemLabel!!),
@@ -1474,23 +1415,15 @@ fun NetworkEditScreen(
                     )
 
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        OutlinedButton(
-                            modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-                            enabled = (tlsClientCertId != null) || (activeLabel != null),
-                            onClick = {
+                        KitButton(label = stringResource(R.string.ignore_remove), onClick = {
                                 clearPendingCertSelection()
                                 tlsClientCertLabel = ""
                                 removeClientCert = true
-                            }
-                        ) { Text(stringResource(R.string.ignore_remove)) }
-                        OutlinedButton(
-                            modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-                            enabled = removeClientCert,
-                            onClick = {
+                            }, enabled = (tlsClientCertId != null) || (activeLabel != null))
+                        KitButton(label = stringResource(R.string.network_undo_remove), onClick = {
                                 removeClientCert = false
                                 clientCertUiError = null
-                            }
-                        ) { Text(stringResource(R.string.network_undo_remove)) }
+                            }, enabled = removeClientCert)
                     }
                 }
             }

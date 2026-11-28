@@ -214,27 +214,20 @@ fun RegistrationDialog(
         confirmButton = {
             when (phase) {
                 RegPhase.SUCCESS -> {
-                    TextButton(
-                        modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-                        onClick = {
+                    KitButton(label = stringResource(R.string.done), onClick = {
                             if (savePassword && password.isNotEmpty()) {
                                 val acct = (reg?.account ?: account).trim()
                                 viewModel.saveSaslCredentialsAfterRegister(networkId, acct, password.trim())
                             }
                             viewModel.clearRegState(networkId)
                             onDismiss()
-                        },
-                    ) { Text(stringResource(R.string.done)) }
+                        }, style = ButtonStyle.TEXT)
                 }
 
                 RegPhase.VERIFY_REQUIRED -> {
-                    TextButton(
-                        enabled = code.isNotBlank(),
-                        modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-                        onClick = {
+                    KitButton(label = stringResource(R.string.register_verify_action), onClick = {
                             viewModel.verifyAccount(networkId, reg?.account ?: account, code.trim())
-                        },
-                    ) { Text(stringResource(R.string.register_verify_action)) }
+                        }, enabled = code.isNotBlank(), style = ButtonStyle.TEXT)
                 }
 
                 else -> {
@@ -254,17 +247,12 @@ fun RegistrationDialog(
             }
         },
         dismissButton = {
-            TextButton(
-                modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-                onClick = {
+            KitButton(label = stringResource(
+                    if (phase == RegPhase.SUCCESS) R.string.close else R.string.cancel
+                ), onClick = {
                     viewModel.clearRegState(networkId)
                     onDismiss()
-                },
-            ) {
-                Text(stringResource(
-                    if (phase == RegPhase.SUCCESS) R.string.close else R.string.cancel
-                ))
-            }
+                }, style = ButtonStyle.TEXT)
         },
     )
 }

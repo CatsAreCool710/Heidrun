@@ -76,8 +76,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import com.boxlabs.hexdroid.ui.ButtonStyle
 import com.boxlabs.hexdroid.ui.DialogAction
 import com.boxlabs.hexdroid.ui.FieldKind
+import com.boxlabs.hexdroid.ui.KitButton
 import com.boxlabs.hexdroid.ui.KitDialog
 import com.boxlabs.hexdroid.ui.KitField
 import com.boxlabs.hexdroid.ui.focusHighlight
@@ -133,16 +135,10 @@ fun ScriptsScreen(
             TopAppBar(
                 title = { Text(stringResource(R.string.scripts_title), modifier = Modifier.semantics { heading() }) },
                 navigationIcon = {
-                    TextButton(
-                        onClick = onBack,
-                        modifier = Modifier.tvInitialFocus().focusHighlight(RoundedCornerShape(50)),
-                    ) { Text(stringResource(R.string.back)) }
+                    KitButton(label = stringResource(R.string.back), onClick = onBack, modifier = Modifier.tvInitialFocus(), style = ButtonStyle.TEXT)
                 },
                 actions = {
-                    TextButton(
-                        onClick = onReloadAll,
-                        modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-                    ) { Text(stringResource(R.string.scripts_reload)) }
+                    KitButton(label = stringResource(R.string.scripts_reload), onClick = onReloadAll, style = ButtonStyle.TEXT)
                 },
             )
         },
@@ -169,14 +165,8 @@ fun ScriptsScreen(
 
             HorizontalDivider()
             Row(Modifier.fillMaxWidth().padding(12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButton(
-                    { onImportFile() },
-                    Modifier.weight(1f).focusHighlight(RoundedCornerShape(50)),
-                ) { Text(stringResource(R.string.scripts_import_file)) }
-                OutlinedButton(
-                    { pasting = true },
-                    Modifier.weight(1f).focusHighlight(RoundedCornerShape(50)),
-                ) { Text(stringResource(R.string.scripts_paste)) }
+                KitButton(label = stringResource(R.string.scripts_import_file), onClick = { onImportFile() }, modifier = Modifier.weight(1f))
+                KitButton(label = stringResource(R.string.scripts_paste), onClick = { pasting = true }, modifier = Modifier.weight(1f))
             }
         }
     }
@@ -284,10 +274,7 @@ private fun ScriptRow(
             val editLabel = stringResource(R.string.edit_named, s.name)
             val removeLabel = stringResource(R.string.remove_named, s.name)
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                TextButton(
-                    { onEdit(s.name) },
-                    Modifier.focusHighlight(RoundedCornerShape(50)).semantics { contentDescription = editLabel },
-                ) { Text(stringResource(R.string.edit)) }
+                KitButton(label = stringResource(R.string.edit), onClick = { onEdit(s.name) }, description = editLabel, style = ButtonStyle.TEXT)
                 TextButton(
                     { onRemove(s.name) },
                     Modifier.focusHighlight(RoundedCornerShape(50)).semantics { contentDescription = removeLabel },

@@ -113,17 +113,13 @@ internal fun KeyCaptureDialog(
             }
         },
         confirmButton = {
-            TextButton(
-                onClick = { pressed?.let(onSave) },
-                enabled = pressed != null,
-                modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-            ) { Text(stringResource(R.string.save)) }
+            KitButton(label = stringResource(R.string.save), onClick = { pressed?.let(onSave) }, enabled = pressed != null, style = ButtonStyle.TEXT)
         },
         dismissButton = {
             Column {
-                TextButton(onClick = onReset, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) { Text(stringResource(R.string.key_reset)) }
-                TextButton(onClick = onTurnOff, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) { Text(stringResource(R.string.key_turn_off)) }
-                TextButton(onClick = onDismiss, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) { Text(stringResource(R.string.cancel)) }
+                KitButton(label = stringResource(R.string.key_reset), onClick = onReset, style = ButtonStyle.TEXT)
+                KitButton(label = stringResource(R.string.key_turn_off), onClick = onTurnOff, style = ButtonStyle.TEXT)
+                KitButton(label = stringResource(R.string.cancel), onClick = onDismiss, style = ButtonStyle.TEXT)
             }
         },
     )

@@ -211,9 +211,7 @@ fun ListScreen(
                             modifier = Modifier.weight(1f),
                         )
                         if (state.listElistUserFilter) {
-                            TextButton(onClick = { onRefresh(minUsers, maxUsers) }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
-                                Text(stringResource(R.string.list_users_apply))
-                            }
+                            KitButton(label = stringResource(R.string.list_users_apply), onClick = { onRefresh(minUsers, maxUsers) }, style = ButtonStyle.TEXT)
                         }
                     }
 
@@ -284,9 +282,7 @@ fun ListScreen(
                                 style = MaterialTheme.typography.bodySmall,
                                 modifier = Modifier.weight(1f).announcedError(msg),
                             )
-                            TextButton(onClick = { onRefresh(minUsers, maxUsers) }, modifier = Modifier.focusHighlight()) {
-                                Text(stringResource(R.string.list_retry))
-                            }
+                            KitButton(label = stringResource(R.string.list_retry), onClick = { onRefresh(minUsers, maxUsers) }, modifier = Modifier.focusHighlight(), style = ButtonStyle.TEXT)
                         }
                     }
 

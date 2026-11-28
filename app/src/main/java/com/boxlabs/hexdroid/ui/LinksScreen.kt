@@ -143,10 +143,7 @@ fun LinksScreen(
                 },
                 actions = {
                     if (state.links.isNotEmpty()) {
-                        TextButton(
-                            onClick = { confirmClear = true },
-                            modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-                        ) { Text(stringResource(R.string.links_clear)) }
+                        KitButton(label = stringResource(R.string.links_clear), onClick = { confirmClear = true }, style = ButtonStyle.TEXT)
                     }
                 },
             )

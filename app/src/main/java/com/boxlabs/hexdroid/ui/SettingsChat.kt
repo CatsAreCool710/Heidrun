@@ -137,13 +137,9 @@ item(key = "set_19") {
                         .semantics { contentDescription = pickLabel; stateDescription = swatchHex }
                         .clickable(role = Role.Button) { showPicker = true }
                 )
-                TextButton(onClick = { onUpdate { copy(ownNickColorInt = null) } }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
-                    Text(stringResource(R.string.setting_own_nick_colour_reset))
-                }
+                KitButton(label = stringResource(R.string.setting_own_nick_colour_reset), onClick = { onUpdate { copy(ownNickColorInt = null) } }, style = ButtonStyle.TEXT)
             } else {
-                OutlinedButton(onClick = { showPicker = true }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
-                    Text(stringResource(R.string.setting_own_nick_colour_pick))
-                }
+                KitButton(label = stringResource(R.string.setting_own_nick_colour_pick), onClick = { showPicker = true })
             }
         }
     }
@@ -261,13 +257,9 @@ item(key = "set_28") {
                         .semantics { contentDescription = pickLabel; stateDescription = swatchHex }
                         .clickable(role = Role.Button) { showPicker = true }
                 )
-                TextButton(onClick = { onUpdate { copy(timestampColorInt = null) } }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
-                    Text(stringResource(R.string.setting_own_nick_colour_reset))
-                }
+                KitButton(label = stringResource(R.string.setting_own_nick_colour_reset), onClick = { onUpdate { copy(timestampColorInt = null) } }, style = ButtonStyle.TEXT)
             } else {
-                OutlinedButton(onClick = { showPicker = true }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
-                    Text(stringResource(R.string.setting_own_nick_colour_pick))
-                }
+                KitButton(label = stringResource(R.string.setting_own_nick_colour_pick), onClick = { showPicker = true })
             }
         }
     }

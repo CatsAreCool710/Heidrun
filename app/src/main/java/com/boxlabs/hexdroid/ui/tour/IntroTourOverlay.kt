@@ -91,6 +91,8 @@ import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.traversalIndex
+import com.boxlabs.hexdroid.ui.ButtonStyle
+import com.boxlabs.hexdroid.ui.KitButton
 import com.boxlabs.hexdroid.ui.focusHighlight
 import com.boxlabs.hexdroid.ui.tvInitialFocus
 import androidx.compose.ui.layout.onSizeChanged
@@ -324,12 +326,7 @@ fun IntroTourOverlay(
                         // Action button (e.g. "Add Stormux")
                         val action = step.action
                         if (action != null && onAction != null && (!action.fallbackOnly || usingFallback)) {
-                            OutlinedButton(
-                                onClick = { onAction(action.id) },
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .focusHighlight(RoundedCornerShape(50)),
-                            ) { Text(action.label) }
+                            KitButton(label = action.label, onClick = { onAction(action.id) }, modifier = Modifier .fillMaxWidth())
                         }
 
                         // Progress dots + prev/next row
@@ -374,10 +371,7 @@ fun IntroTourOverlay(
                             // Next/Done, or Skip step while a task waits. Keyed on the step so
                             // focus follows the tour forward.
                             if (waiting) {
-                                TextButton(
-                                    onClick = onSkipStep,
-                                    modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-                                ) { Text(stringResource(R.string.tour_skip_step)) }
+                                KitButton(label = stringResource(R.string.tour_skip_step), onClick = onSkipStep, style = ButtonStyle.TEXT)
                             } else key(stepIndex) {
                                 IconButton(
                                     onClick = onNext,

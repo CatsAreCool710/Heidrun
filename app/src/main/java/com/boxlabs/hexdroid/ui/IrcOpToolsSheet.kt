@@ -138,70 +138,52 @@ internal fun IrcOpToolsSheet(netName: String, onSend: (String) -> Unit, onDismis
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Button(
-                    onClick = {
+                KitButton(label = stringResource(R.string.ircop_kill), onClick = {
                         val t = opTarget.trim()
                         if (t.isNotBlank()) {
                             val r = opReason.trim().ifBlank { noReasonStr }
                             onSend("/kill $t $r")
                             onDismiss()
                         }
-                    },
-                    enabled = opTarget.isNotBlank(), modifier = Modifier.focusHighlight(RoundedCornerShape(50))
-                ) { Text(stringResource(R.string.ircop_kill)) }
-                OutlinedButton(
-                    onClick = {
+                    }, enabled = opTarget.isNotBlank(), style = ButtonStyle.FILLED)
+                KitButton(label = stringResource(R.string.ircop_kline), onClick = {
                         val t = opTarget.trim(); val d = opDuration.trim()
                         if (t.isNotBlank() && d.isNotBlank()) {
                             val r = opReason.trim().ifBlank { noReasonStr }
                             onSend("/kline $t $d $r")
                             onDismiss()
                         }
-                    },
-                    enabled = canLine, modifier = Modifier.focusHighlight(RoundedCornerShape(50))
-                ) { Text(stringResource(R.string.ircop_kline)) }
-                OutlinedButton(
-                    onClick = {
+                    }, enabled = canLine)
+                KitButton(label = stringResource(R.string.ircop_zline), onClick = {
                         val t = opTarget.trim(); val d = opDuration.trim()
                         if (t.isNotBlank() && d.isNotBlank()) {
                             val r = opReason.trim().ifBlank { noReasonStr }
                             onSend("/zline $t $d $r")
                             onDismiss()
                         }
-                    },
-                    enabled = canLine, modifier = Modifier.focusHighlight(RoundedCornerShape(50))
-                ) { Text(stringResource(R.string.ircop_zline)) }
-                OutlinedButton(
-                    onClick = {
+                    }, enabled = canLine)
+                KitButton(label = stringResource(R.string.ircop_gline), onClick = {
                         val t = opTarget.trim(); val d = opDuration.trim()
                         if (t.isNotBlank() && d.isNotBlank()) {
                             val r = opReason.trim().ifBlank { noReasonStr }
                             onSend("/gline $t $d $r")
                             onDismiss()
                         }
-                    },
-                    enabled = canLine, modifier = Modifier.focusHighlight(RoundedCornerShape(50))
-                ) { Text(stringResource(R.string.ircop_gline)) }
-                OutlinedButton(
-                    onClick = {
+                    }, enabled = canLine)
+                KitButton(label = stringResource(R.string.ircop_shun), onClick = {
                         val t = opTarget.trim(); val d = opDuration.trim()
                         if (t.isNotBlank() && d.isNotBlank()) {
                             val r = opReason.trim().ifBlank { noReasonStr }
                             onSend("/shun $t $d $r")
                         }
-                    },
-                    enabled = canLine, modifier = Modifier.focusHighlight(RoundedCornerShape(50))
-                ) { Text(stringResource(R.string.ircop_shun)) }
-                OutlinedButton(
-                    onClick = {
+                    }, enabled = canLine)
+                KitButton(label = stringResource(R.string.ircop_dline), onClick = {
                         val t = opTarget.trim(); val d = opDuration.trim()
                         if (t.isNotBlank() && d.isNotBlank()) {
                             val r = opReason.trim().ifBlank { noReasonStr }
                             onSend("/dline $t $d $r")
                         }
-                    },
-                    enabled = canLine, modifier = Modifier.focusHighlight(RoundedCornerShape(50))
-                ) { Text(stringResource(R.string.ircop_dline)) }
+                    }, enabled = canLine)
             }
 
             HorizontalDivider()
@@ -217,20 +199,14 @@ internal fun IrcOpToolsSheet(netName: String, onSend: (String) -> Unit, onDismis
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Button(
-                    onClick = {
+                KitButton(label = stringResource(R.string.ircop_sajoin), onClick = {
                         val t = opTarget.trim(); val ch = opServer.trim()
                         if (t.isNotBlank() && ch.isNotBlank()) onSend("/sajoin $t $ch")
-                    },
-                    enabled = opTarget.isNotBlank() && opServer.isNotBlank(), modifier = Modifier.focusHighlight(RoundedCornerShape(50))
-                ) { Text(stringResource(R.string.ircop_sajoin)) }
-                OutlinedButton(
-                    onClick = {
+                    }, enabled = opTarget.isNotBlank() && opServer.isNotBlank(), style = ButtonStyle.FILLED)
+                KitButton(label = stringResource(R.string.ircop_sapart), onClick = {
                         val t = opTarget.trim(); val ch = opServer.trim()
                         if (t.isNotBlank() && ch.isNotBlank()) onSend("/sapart $t $ch")
-                    },
-                    enabled = opTarget.isNotBlank() && opServer.isNotBlank(), modifier = Modifier.focusHighlight(RoundedCornerShape(50))
-                ) { Text(stringResource(R.string.ircop_sapart)) }
+                    }, enabled = opTarget.isNotBlank() && opServer.isNotBlank())
             }
 
             HorizontalDivider()
@@ -246,18 +222,9 @@ internal fun IrcOpToolsSheet(netName: String, onSend: (String) -> Unit, onDismis
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Button(
-                    onClick = { if (opMessage.isNotBlank()) onSend("/wallops ${opMessage.trim()}") },
-                    enabled = opMessage.isNotBlank(), modifier = Modifier.focusHighlight(RoundedCornerShape(50))
-                ) { Text(stringResource(R.string.ircop_wallops)) }
-                OutlinedButton(
-                    onClick = { if (opMessage.isNotBlank()) onSend("/globops ${opMessage.trim()}") },
-                    enabled = opMessage.isNotBlank(), modifier = Modifier.focusHighlight(RoundedCornerShape(50))
-                ) { Text(stringResource(R.string.ircop_globops)) }
-                OutlinedButton(
-                    onClick = { if (opMessage.isNotBlank()) onSend("/locops ${opMessage.trim()}") },
-                    enabled = opMessage.isNotBlank(), modifier = Modifier.focusHighlight(RoundedCornerShape(50))
-                ) { Text(stringResource(R.string.ircop_locops)) }
+                KitButton(label = stringResource(R.string.ircop_wallops), onClick = { if (opMessage.isNotBlank()) onSend("/wallops ${opMessage.trim()}") }, enabled = opMessage.isNotBlank(), style = ButtonStyle.FILLED)
+                KitButton(label = stringResource(R.string.ircop_globops), onClick = { if (opMessage.isNotBlank()) onSend("/globops ${opMessage.trim()}") }, enabled = opMessage.isNotBlank())
+                KitButton(label = stringResource(R.string.ircop_locops), onClick = { if (opMessage.isNotBlank()) onSend("/locops ${opMessage.trim()}") }, enabled = opMessage.isNotBlank())
             }
 
             HorizontalDivider()
@@ -268,9 +235,9 @@ internal fun IrcOpToolsSheet(netName: String, onSend: (String) -> Unit, onDismis
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                OutlinedButton(onClick = { onSend("/motd"); onDismiss() }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) { Text(stringResource(R.string.ircop_motd)) }
-                OutlinedButton(onClick = { onSend("/admin"); onDismiss() }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) { Text(stringResource(R.string.ircop_admin)) }
-                OutlinedButton(onClick = { onSend("/stats u"); onDismiss() }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) { Text(stringResource(R.string.ircop_uptime)) }
+                KitButton(label = stringResource(R.string.ircop_motd), onClick = { onSend("/motd"); onDismiss() })
+                KitButton(label = stringResource(R.string.ircop_admin), onClick = { onSend("/admin"); onDismiss() })
+                KitButton(label = stringResource(R.string.ircop_uptime), onClick = { onSend("/stats u"); onDismiss() })
                 OutlinedButton(onClick = { onSend("/stats l"); onDismiss() }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) { Text(stringResource(R.string.ircop_links)) }
             }
 

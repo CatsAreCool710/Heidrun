@@ -85,6 +85,8 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.Layout
 import com.boxlabs.hexdroid.R
+import com.boxlabs.hexdroid.ui.ButtonStyle
+import com.boxlabs.hexdroid.ui.KitButton
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import com.boxlabs.hexdroid.script.ScriptView
@@ -286,7 +288,7 @@ private fun Render(v: ScriptView, onAction: (String, List<String>) -> Unit, modi
                 }
             } else {
                 // Enabled even when disabled, so focus stays; the press does nothing.
-                Button(act, m.focusHighlight().then(spokenAs)) { Text(v.label) }
+                KitButton(label = v.label, onClick = act, modifier = m.focusHighlight().then(spokenAs), style = ButtonStyle.FILLED)
             }
         }
 

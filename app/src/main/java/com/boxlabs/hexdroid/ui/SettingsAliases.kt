@@ -82,9 +82,7 @@ item(key = "set_41") {
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
-                    TextButton(onClick = { onUpdate { copy(commandAliases = commandAliases - name) } }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
-                        Text(stringResource(R.string.remove))
-                    }
+                    KitButton(label = stringResource(R.string.remove), onClick = { onUpdate { copy(commandAliases = commandAliases - name) } }, style = ButtonStyle.TEXT)
                 }
             }
         }

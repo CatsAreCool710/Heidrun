@@ -190,16 +190,11 @@ fun PermissionsScreen(onContinue: () -> Unit) {
                 style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier.fillMaxWidth(),
             )
-            TextButton(
-                onClick = {
+            KitButton(label = stringResource(R.string.battery_phone_tips), onClick = {
                     ctx.startActivityOrToast(
                         Intent(Intent.ACTION_VIEW, Uri.parse(dontKillMyAppUrl())).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                     )
-                },
-                modifier = Modifier.focusHighlight(RoundedCornerShape(50)).semantics {
-                    contentDescription = tipsDescription
-                },
-            ) { Text(stringResource(R.string.battery_phone_tips)) }
+                }, description = tipsDescription, style = ButtonStyle.TEXT)
             // Android 17 and later ask separately for reaching devices on the home network. It's
             // also asked for when first needed; here it can be allowed ahead, knowing why.
             if (Build.VERSION.SDK_INT >= 37) {

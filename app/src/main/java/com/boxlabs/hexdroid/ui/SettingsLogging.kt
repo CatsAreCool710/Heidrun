@@ -112,14 +112,12 @@ item(key = "set_76") {
         }
         Spacer(Modifier.height(8.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button(onClick = { folderPicker.launchPicker(ctx, null) }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) { Text(stringResource(R.string.setting_choose_folder)) }
+            KitButton(label = stringResource(R.string.setting_choose_folder), onClick = { folderPicker.launchPicker(ctx, null) }, style = ButtonStyle.FILLED)
             if (!s.logFolderUri.isNullOrBlank()) {
-                OutlinedButton(onClick = {
+                KitButton(label = stringResource(R.string.reset), onClick = {
                     releaseFolderGrant(ctx, s.logFolderUri, s.dccDownloadFolderUri)
                     onUpdate { copy(logFolderUri = null) }
-                }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
-                    Text(stringResource(R.string.reset))
-                }
+                })
             }
         }
         // Logs in app storage: what they take, and a way to export or delete them. Shown
@@ -140,17 +138,11 @@ item(key = "set_76") {
             )
             if (bytes > 0L) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedButton(
-                        onClick = {
+                    KitButton(label = stringResource(R.string.setting_logs_export), onClick = {
                             val ts = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss"))
                             exportLogsLauncher.launchPicker(ctx, "heydrun_logs_$ts.zip")
-                        },
-                        modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-                    ) { Text(stringResource(R.string.setting_logs_export)) }
-                    OutlinedButton(
-                        onClick = { confirmDeleteLogs = true },
-                        modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-                    ) { Text(stringResource(R.string.setting_logs_delete)) }
+                        })
+                    KitButton(label = stringResource(R.string.setting_logs_delete), onClick = { confirmDeleteLogs = true })
                 }
             }
         }

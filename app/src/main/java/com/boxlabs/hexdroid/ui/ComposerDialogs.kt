@@ -99,19 +99,13 @@ fun PasteGuardDialog(req: PasteGuardRequest, onChoice: (PasteChoice) -> Unit) {
                     }
                 } else {
                     if (req.canUpload) {
-                        Button(
-                            onClick = { onChoice(PasteChoice.UPLOAD) },
-                            modifier = Modifier.fillMaxWidth().tvInitialFocus().focusHighlight(RoundedCornerShape(50)),
-                        ) { Text(stringResource(R.string.paste_upload)) }
+                        KitButton(label = stringResource(R.string.paste_upload), onClick = { onChoice(PasteChoice.UPLOAD) }, modifier = Modifier.fillMaxWidth().tvInitialFocus(), style = ButtonStyle.FILLED)
                     }
                     OutlinedButton(
                         onClick = { onChoice(PasteChoice.SEND_LINES) },
                         modifier = Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(50)),
                     ) { Text(pluralStringResource(R.plurals.paste_send_lines, req.lines, req.lines)) }
-                    OutlinedButton(
-                        onClick = { onChoice(PasteChoice.ONE_LINE) },
-                        modifier = Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(50)),
-                    ) { Text(stringResource(R.string.paste_one_line)) }
+                    KitButton(label = stringResource(R.string.paste_one_line), onClick = { onChoice(PasteChoice.ONE_LINE) }, modifier = Modifier.fillMaxWidth())
                     if (req.suggestPasteService) {
                         Text(
                             stringResource(R.string.paste_no_upload_hint),
@@ -123,11 +117,7 @@ fun PasteGuardDialog(req: PasteGuardRequest, onChoice: (PasteChoice) -> Unit) {
             }
         },
         confirmButton = {
-            TextButton(
-                onClick = { onChoice(PasteChoice.CANCEL) },
-                enabled = !req.uploading,
-                modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-            ) { Text(stringResource(R.string.cancel)) }
+            KitButton(label = stringResource(R.string.cancel), onClick = { onChoice(PasteChoice.CANCEL) }, enabled = !req.uploading, style = ButtonStyle.TEXT)
         },
     )
 }

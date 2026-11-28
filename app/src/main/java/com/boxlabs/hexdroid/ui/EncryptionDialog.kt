@@ -370,9 +370,7 @@ fun EncryptionDialog(
                     HorizontalDivider()
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                         if (curManage.scheme == E2eScheme.AGM) {
-                            OutlinedButton(onClick = { pendingRegen = true }, modifier = Modifier.weight(1f).focusHighlight(RoundedCornerShape(50))) {
-                                Text(stringResource(R.string.enc_regen))
-                            }
+                            KitButton(label = stringResource(R.string.enc_regen), onClick = { pendingRegen = true }, modifier = Modifier.weight(1f))
                         }
                         OutlinedButton(
                             onClick = { pendingClear = true },
@@ -390,16 +388,13 @@ fun EncryptionDialog(
                          modifier = Modifier.announcedError(regenText),
                     )
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-                        OutlinedButton(onClick = { pendingRegen = false }, modifier = Modifier.weight(1f).focusHighlight(RoundedCornerShape(50))) { Text(stringResource(R.string.cancel)) }
-                        Button(
-                            onClick = {
+                        KitButton(label = stringResource(R.string.cancel), onClick = { pendingRegen = false }, modifier = Modifier.weight(1f))
+                        KitButton(label = stringResource(R.string.confirm), onClick = {
                                 val info = viewModel.generateE2eKey(networkId, target)
                                 current = info
                                 revealKey = true
                                 pendingRegen = false
-                            },
-                            modifier = Modifier.weight(1f).focusHighlight(RoundedCornerShape(50)),
-                        ) { Text(stringResource(R.string.confirm)) }
+                            }, modifier = Modifier.weight(1f), style = ButtonStyle.FILLED)
                     }
                 }
                 if (pendingClear) {
@@ -412,14 +407,11 @@ fun EncryptionDialog(
                          modifier = Modifier.announcedError(clearText),
                     )
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-                        OutlinedButton(onClick = { pendingClear = false }, modifier = Modifier.weight(1f).focusHighlight(RoundedCornerShape(50))) { Text(stringResource(R.string.cancel)) }
-                        Button(
-                            onClick = {
+                        KitButton(label = stringResource(R.string.cancel), onClick = { pendingClear = false }, modifier = Modifier.weight(1f))
+                        KitButton(label = stringResource(R.string.confirm), onClick = {
                                 viewModel.clearE2eKeyForTarget(networkId, target)
                                 resync()
-                            },
-                            modifier = Modifier.weight(1f).focusHighlight(RoundedCornerShape(50)),
-                        ) { Text(stringResource(R.string.confirm)) }
+                            }, modifier = Modifier.weight(1f), style = ButtonStyle.FILLED)
                     }
                 }
             }
@@ -428,19 +420,19 @@ fun EncryptionDialog(
             // Only the AGM "first key" action lives in the button row.
             val cur = current
             if (cur == null && pickedScheme == E2eScheme.AGM) {
-                Button(modifier = Modifier.tvInitialFocus().focusHighlight(RoundedCornerShape(50)), onClick = {
+                KitButton(label = stringResource(R.string.enc_generate_key), onClick = {
                     val info = viewModel.generateE2eKey(networkId, target)
                     current = info
                     revealKey = true
-                }) { Text(stringResource(R.string.enc_generate_key)) }
+                }, modifier = Modifier.tvInitialFocus(), style = ButtonStyle.FILLED)
             }
         },
         dismissButton = {
-            TextButton(modifier = Modifier.focusHighlight(RoundedCornerShape(50)), onClick = {
+            KitButton(label = stringResource(R.string.close), onClick = {
                 pendingClear = false
                 pendingRegen = false
                 onDismiss()
-            }) { Text(stringResource(R.string.close)) }
+            }, style = ButtonStyle.TEXT)
         },
     )
 }
@@ -478,10 +470,7 @@ private fun AgeControls(
             )
         }
     }
-    OutlinedButton(
-        onClick = { copyText(ctx, info.myFingerprint, "+AGE safety number") },
-           modifier = Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(50)),
-    ) { Text(stringResource(R.string.enc_copy_safety_number)) }
+    KitButton(label = stringResource(R.string.enc_copy_safety_number), onClick = { copyText(ctx, info.myFingerprint, "+AGE safety number") }, modifier = Modifier.fillMaxWidth())
     Text(
         stringResource(R.string.enc_share_safety_desc),
          style = MaterialTheme.typography.bodySmall,
@@ -536,7 +525,7 @@ private fun AgeControls(
                      style = MaterialTheme.typography.bodySmall,
                      color = MaterialTheme.colorScheme.tertiary,
                 )
-                OutlinedButton(onClick = onVerify, modifier = Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(50))) { Text(stringResource(R.string.enc_mark_verified)) }
+                KitButton(label = stringResource(R.string.enc_mark_verified), onClick = onVerify, modifier = Modifier.fillMaxWidth())
             }
         }
     }
@@ -558,7 +547,7 @@ private fun AgeControls(
              style = MaterialTheme.typography.bodySmall,
              color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        Button(onClick = onEnable, modifier = Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(50))) { Text(stringResource(R.string.enc_turn_on_age)) }
+        KitButton(label = stringResource(R.string.enc_turn_on_age), onClick = onEnable, modifier = Modifier.fillMaxWidth(), style = ButtonStyle.FILLED)
     }
 }
 
@@ -582,14 +571,10 @@ private fun OtrControls(
     Text(stringResource(R.string.enc_otr_state_label, stateWords), style = MaterialTheme.typography.bodyMedium)
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
         if (info.state != OtrBridge.State.ENCRYPTED) {
-            Button(onClick = onStart, modifier = Modifier.weight(1f).focusHighlight(RoundedCornerShape(50))) {
-                Text(stringResource(R.string.enc_otr_start))
-            }
+            KitButton(label = stringResource(R.string.enc_otr_start), onClick = onStart, modifier = Modifier.weight(1f), style = ButtonStyle.FILLED)
         }
         if (info.state != OtrBridge.State.PLAINTEXT) {
-            OutlinedButton(onClick = onEnd, modifier = Modifier.weight(1f).focusHighlight(RoundedCornerShape(50))) {
-                Text(stringResource(R.string.enc_otr_end))
-            }
+            KitButton(label = stringResource(R.string.enc_otr_end), onClick = onEnd, modifier = Modifier.weight(1f))
         }
     }
     info.theirFingerprint?.let { fp ->
@@ -620,11 +605,7 @@ private fun OtrControls(
             singleLine = true,
             modifier = Modifier.fillMaxWidth().secretField(showAnswer),
         )
-        Button(
-            onClick = { onAnswer(answer.trim()); answer = "" },
-            enabled = answer.isNotBlank(),
-            modifier = Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(50)),
-        ) { Text(stringResource(R.string.enc_otr_reply)) }
+        KitButton(label = stringResource(R.string.enc_otr_reply), onClick = { onAnswer(answer.trim()); answer = "" }, modifier = Modifier.fillMaxWidth(), enabled = answer.isNotBlank(), style = ButtonStyle.FILLED)
     } else {
         Text(
             stringResource(R.string.enc_otr_verify_heading),
@@ -649,11 +630,7 @@ private fun OtrControls(
             singleLine = true,
             modifier = Modifier.fillMaxWidth().secretField(showAnswer),
         )
-        Button(
-            onClick = { onVerify(question.trim(), answer.trim()); question = ""; answer = "" },
-            enabled = answer.isNotBlank(),
-            modifier = Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(50)),
-        ) { Text(stringResource(R.string.enc_otr_ask)) }
+        KitButton(label = stringResource(R.string.enc_otr_ask), onClick = { onVerify(question.trim(), answer.trim()); question = ""; answer = "" }, modifier = Modifier.fillMaxWidth(), enabled = answer.isNotBlank(), style = ButtonStyle.FILLED)
     }
 }
 
@@ -671,9 +648,7 @@ private fun AgmControls(
 ) {
     if (cur != null) {
         if (!revealKey) {
-            OutlinedButton(onClick = onRevealKey, modifier = Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(50))) {
-                Text(stringResource(R.string.enc_reveal_key))
-            }
+            KitButton(label = stringResource(R.string.enc_reveal_key), onClick = onRevealKey, modifier = Modifier.fillMaxWidth())
         } else {
             Text(stringResource(R.string.enc_key_bytes), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Surface(
@@ -690,14 +665,8 @@ private fun AgmControls(
                 }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-                OutlinedButton(
-                    onClick = { copyText(ctx, cur.keyB64, "Heydrun encryption key", sensitive = true) },
-                               modifier = Modifier.weight(1f).focusHighlight(RoundedCornerShape(50)),
-                ) { Text(stringResource(R.string.copy)) }
-                OutlinedButton(
-                    onClick = { shareAgmKey(ctx, cur.keyB64, cur.fingerprint) },
-                               modifier = Modifier.weight(1f).focusHighlight(RoundedCornerShape(50)),
-                ) { Text(stringResource(R.string.share)) }
+                KitButton(label = stringResource(R.string.copy), onClick = { copyText(ctx, cur.keyB64, "Heydrun encryption key", sensitive = true) }, modifier = Modifier.weight(1f))
+                KitButton(label = stringResource(R.string.share), onClick = { shareAgmKey(ctx, cur.keyB64, cur.fingerprint) }, modifier = Modifier.weight(1f))
             }
             Text(
                 stringResource(R.string.enc_key_leak_warn),
@@ -727,8 +696,8 @@ private fun AgmControls(
             })
     }
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-        OutlinedButton(onClick = onPasteFromClipboard, modifier = Modifier.weight(1f).focusHighlight(RoundedCornerShape(50))) { Text(stringResource(R.string.paste)) }
-        Button(onClick = onImport, enabled = importText.isNotBlank(), modifier = Modifier.weight(1f).focusHighlight(RoundedCornerShape(50))) { Text(stringResource(R.string.action_import)) }
+        KitButton(label = stringResource(R.string.paste), onClick = onPasteFromClipboard, modifier = Modifier.weight(1f))
+        KitButton(label = stringResource(R.string.action_import), onClick = onImport, modifier = Modifier.weight(1f), enabled = importText.isNotBlank(), style = ButtonStyle.FILLED)
     }
 }
 
@@ -746,9 +715,7 @@ private fun BlowfishControls(
 ) {
     if (cur != null) {
         if (!revealKey) {
-            OutlinedButton(onClick = onRevealKey, modifier = Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(50))) {
-                Text(stringResource(R.string.enc_reveal_passphrase))
-            }
+            KitButton(label = stringResource(R.string.enc_reveal_passphrase), onClick = onRevealKey, modifier = Modifier.fillMaxWidth())
         } else {
             val decoded = remember(cur.keyB64) {
                 try {
@@ -770,10 +737,7 @@ private fun BlowfishControls(
                 }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-                OutlinedButton(
-                    onClick = { copyText(ctx, decoded, "Blowfish passphrase", sensitive = true) },
-                               modifier = Modifier.weight(1f).focusHighlight(RoundedCornerShape(50)),
-                ) { Text(stringResource(R.string.copy)) }
+                KitButton(label = stringResource(R.string.copy), onClick = { copyText(ctx, decoded, "Blowfish passphrase", sensitive = true) }, modifier = Modifier.weight(1f))
             }
         }
         HorizontalDivider()
@@ -812,12 +776,8 @@ private fun BlowfishControls(
         )
     }
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-        OutlinedButton(onClick = onPasteFromClipboard, modifier = Modifier.weight(1f).focusHighlight(RoundedCornerShape(50))) { Text(stringResource(R.string.paste)) }
-        Button(
-            onClick = onSetPassphrase,
-            enabled = passphrase.isNotBlank(),
-               modifier = Modifier.weight(1f).focusHighlight(RoundedCornerShape(50)),
-        ) { Text(if (cur == null) stringResource(R.string.set) else stringResource(R.string.replace)) }
+        KitButton(label = stringResource(R.string.paste), onClick = onPasteFromClipboard, modifier = Modifier.weight(1f))
+        KitButton(label = if (cur == null) stringResource(R.string.set) else stringResource(R.string.replace), onClick = onSetPassphrase, modifier = Modifier.weight(1f), enabled = passphrase.isNotBlank(), style = ButtonStyle.FILLED)
     }
 }
 

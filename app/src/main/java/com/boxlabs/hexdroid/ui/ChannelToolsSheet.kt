@@ -181,12 +181,12 @@ internal fun ChannelToolsSheet(
                         label = { Text(stringResource(R.string.chat_new_topic)) }
                     )
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Button(onClick = {
+                        KitButton(label = stringResource(R.string.set), onClick = {
                             val t = opsTopic.trim()
                             onSend(if (t.isBlank()) "/topic $selBufName" else "/topic $selBufName $t")
                             onShowChanOpsChange(false)
-                        }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) { Text(stringResource(R.string.set)) }
-                        OutlinedButton(onClick = { onOpsTopicChange(topic ?: "") }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) { Text(stringResource(R.string.reset)) }
+                        }, style = ButtonStyle.FILLED)
+                        KitButton(label = stringResource(R.string.reset), onClick = { onOpsTopicChange(topic ?: "") })
                     }
                     HorizontalDivider()
                 }
@@ -289,11 +289,11 @@ internal fun ChannelToolsSheet(
                             label = { Text(stringResource(R.string.chat_key_password_label)) },
                             keyboardOptions = KeyboardOptions(autoCorrectEnabled = false)
                         )
-                        Button(onClick = {
+                        KitButton(label = setWord, onClick = {
                             val k = keyInput.trim()
                             if (k.isNotBlank()) onSend("/mode $selBufName +k $k")
-                        }, enabled = keyInput.isNotBlank(), modifier = Modifier.focusHighlight(RoundedCornerShape(50)).semantics { contentDescription = "$setWord, $keyLabel" }) { Text(setWord) }
-                        OutlinedButton(onClick = { onSend("/mode $selBufName -k *") }, modifier = Modifier.focusHighlight(RoundedCornerShape(50)).semantics { contentDescription = "$removeWord, $keyLabel" }) { Text(removeWord) }
+                        }, enabled = keyInput.isNotBlank(), description = "$setWord, $keyLabel", style = ButtonStyle.FILLED)
+                        KitButton(label = removeWord, onClick = { onSend("/mode $selBufName -k *") }, description = "$removeWord, $keyLabel")
                     }
 
                     // Limit
@@ -315,11 +315,11 @@ internal fun ChannelToolsSheet(
                             label = { Text(stringResource(R.string.chat_max_users_label)) },
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
                         )
-                        Button(onClick = {
+                        KitButton(label = setWord, onClick = {
                             val l = limitInput.trim()
                             if (l.isNotBlank()) onSend("/mode $selBufName +l $l")
-                        }, enabled = limitInput.isNotBlank(), modifier = Modifier.focusHighlight(RoundedCornerShape(50)).semantics { contentDescription = "$setWord, $limitLabel" }) { Text(setWord) }
-                        OutlinedButton(onClick = { onSend("/mode $selBufName -l"); limitInput = "" }, modifier = Modifier.focusHighlight(RoundedCornerShape(50)).semantics { contentDescription = "$removeWord, $limitLabel" }) { Text(removeWord) }
+                        }, enabled = limitInput.isNotBlank(), description = "$setWord, $limitLabel", style = ButtonStyle.FILLED)
+                        KitButton(label = removeWord, onClick = { onSend("/mode $selBufName -l"); limitInput = "" }, description = "$removeWord, $limitLabel")
                     }
 
                     HorizontalDivider()
@@ -370,27 +370,23 @@ internal fun ChannelToolsSheet(
                         verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         if (canKick) {
-                            Button(
-                                onClick = {
+                            KitButton(label = stringResource(R.string.chat_kick), onClick = {
                                     val n = opsNick.trim()
                                     if (n.isNotBlank()) {
                                         val r = opsReason.trim()
                                         onSend(if (r.isBlank()) "/kick $selBufName $n" else "/kick $selBufName $n $r")
                                         onShowChanOpsChange(false)
                                     }
-                                }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))
-                            ) { Text(stringResource(R.string.chat_kick)) }
+                                }, style = ButtonStyle.FILLED)
                         }
                         if (canBan) {
-                            OutlinedButton(
-                                onClick = {
+                            KitButton(label = stringResource(R.string.chat_ban), onClick = {
                                     val n = opsNick.trim()
                                     if (n.isNotBlank()) {
                                         onSend("/ban $selBufName $n $opsBanType")
                                         onShowChanOpsChange(false)
                                     }
-                                }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))
-                            ) { Text(stringResource(R.string.chat_ban)) }
+                                })
                             OutlinedButton(
                                 onClick = {
                                     val n = opsNick.trim()
@@ -405,13 +401,11 @@ internal fun ChannelToolsSheet(
                     }
                     if (canBan) {
                         Spacer(Modifier.height(8.dp))
-                        OutlinedButton(
-                            onClick = {
+                        KitButton(label = stringResource(R.string.chat_channel_lists), onClick = {
                                 onShowChanOpsChange(false)
                                 onChanListTabChange(0)
                                 onShowChanListSheetChange(true)
-                            }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))
-                        ) { Text(stringResource(R.string.chat_channel_lists)) }
+                            })
                     }
                 }
                 Spacer(Modifier.height(8.dp))

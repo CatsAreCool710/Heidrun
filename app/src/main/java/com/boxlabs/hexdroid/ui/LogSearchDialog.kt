@@ -295,11 +295,7 @@ private fun LogHitCard(
                 for (l in hit.after) ContextLine(l, dim)
                 Spacer(Modifier.height(4.dp))
                 Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) {
-                    TextButton(
-                        onClick = onOpen,
-                        enabled = canOpen,
-                        modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-                    ) { Text(stringResource(R.string.log_search_go)) }
+                    KitButton(label = stringResource(R.string.log_search_go), onClick = onOpen, enabled = canOpen, style = ButtonStyle.TEXT)
                 }
             }
         }

@@ -449,10 +449,7 @@ private fun TransferCard(
                     }
                 }
                 if (onShare != null) {
-                    Button(
-                        onClick = onShare,
-                        modifier = Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(50)),
-                    ) { Text(stringResource(R.string.transfers_share_open)) }
+                    KitButton(label = stringResource(R.string.transfers_share_open), onClick = onShare, modifier = Modifier.fillMaxWidth(), style = ButtonStyle.FILLED)
                 }
             }
 
@@ -639,22 +636,11 @@ private fun FileOfferCard(
             }
 
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button(
-                    onClick = onAccept,
-                    enabled = dccEnabled,
-                    modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-                ) { Text(stringResource(R.string.transfers_accept)) }
+                KitButton(label = stringResource(R.string.transfers_accept), onClick = onAccept, enabled = dccEnabled, style = ButtonStyle.FILLED)
                 if (partialBytes != null) {
-                    OutlinedButton(
-                        onClick = onAcceptResume,
-                        enabled = dccEnabled,
-                        modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-                    ) { Text(stringResource(R.string.transfers_resume)) }
+                    KitButton(label = stringResource(R.string.transfers_resume), onClick = onAcceptResume, enabled = dccEnabled)
                 }
-                OutlinedButton(
-                    onClick = onReject,
-                    modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-                ) { Text(stringResource(R.string.transfers_reject)) }
+                KitButton(label = stringResource(R.string.transfers_reject), onClick = onReject)
             }
         }
     }
@@ -712,15 +698,8 @@ private fun ChatOfferCard(
                 }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button(
-                    onClick = onAccept,
-                    enabled = dccEnabled,
-                    modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-                ) { Text(stringResource(R.string.transfers_accept)) }
-                OutlinedButton(
-                    onClick = onReject,
-                    modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-                ) { Text(stringResource(R.string.transfers_reject)) }
+                KitButton(label = stringResource(R.string.transfers_accept), onClick = onAccept, enabled = dccEnabled, style = ButtonStyle.FILLED)
+                KitButton(label = stringResource(R.string.transfers_reject), onClick = onReject)
             }
         }
     }
@@ -744,10 +723,7 @@ private fun DccOffBanner(onEnable: () -> Unit) {
                 color = MaterialTheme.colorScheme.onTertiaryContainer,
                 modifier = Modifier.weight(1f),
             )
-            Button(
-                onClick = onEnable,
-                modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-            ) { Text(stringResource(R.string.transfers_enable)) }
+            KitButton(label = stringResource(R.string.transfers_enable), onClick = onEnable, style = ButtonStyle.FILLED)
         }
     }
 }
@@ -929,12 +905,7 @@ fun TransfersScreen(
                             item { EmptyNote(stringResource(R.string.transfers_no_completed)) }
                         } else {
                             item {
-                                OutlinedButton(
-                                    onClick = { finished.forEach(onClearTransfer) },
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .focusHighlight(RoundedCornerShape(50)),
-                                ) { Text(stringResource(R.string.transfers_clear_completed)) }
+                                KitButton(label = stringResource(R.string.transfers_clear_completed), onClick = { finished.forEach(onClearTransfer) }, modifier = Modifier .fillMaxWidth())
                             }
                             items(finished, key = { it.listKey() }) { t ->
                                 TransferEntry(
@@ -970,13 +941,7 @@ fun TransfersScreen(
                             )
                         }
                         item {
-                            Button(
-                                onClick = { onSendFile(target.trim()) },
-                                enabled = dccEnabled && target.trim().isNotBlank(),
-                                modifier = Modifier
-                                    .tourTarget(TourTarget.TRANSFERS_PICK_FILE)
-                                    .focusHighlight(RoundedCornerShape(50)),
-                            ) { Text(stringResource(R.string.transfers_pick_file)) }
+                            KitButton(label = stringResource(R.string.transfers_pick_file), onClick = { onSendFile(target.trim()) }, modifier = Modifier .tourTarget(TourTarget.TRANSFERS_PICK_FILE), enabled = dccEnabled && target.trim().isNotBlank(), style = ButtonStyle.FILLED)
                         }
 
                         item { HorizontalDivider(Modifier.padding(vertical = 4.dp)) }
@@ -998,11 +963,7 @@ fun TransfersScreen(
                             )
                         }
                         item {
-                            Button(
-                                onClick = { onStartChat(chatTarget.trim()) },
-                                enabled = dccEnabled && chatTarget.trim().isNotBlank(),
-                                modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-                            ) { Text(stringResource(R.string.transfers_start_dcc_chat)) }
+                            KitButton(label = stringResource(R.string.transfers_start_dcc_chat), onClick = { onStartChat(chatTarget.trim()) }, enabled = dccEnabled && chatTarget.trim().isNotBlank(), style = ButtonStyle.FILLED)
                         }
                     }
 

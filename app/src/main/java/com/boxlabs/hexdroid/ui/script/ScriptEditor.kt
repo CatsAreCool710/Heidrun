@@ -89,9 +89,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.boxlabs.hexdroid.R
 import com.boxlabs.hexdroid.script.ScriptInfo
+import com.boxlabs.hexdroid.ui.ButtonStyle
 import com.boxlabs.hexdroid.ui.ConfirmDialog
 import com.boxlabs.hexdroid.ui.DialogAction
 import com.boxlabs.hexdroid.ui.FieldKind
+import com.boxlabs.hexdroid.ui.KitButton
 import com.boxlabs.hexdroid.ui.KitDialog
 import com.boxlabs.hexdroid.ui.KitField
 import com.boxlabs.hexdroid.ui.focusHighlight
@@ -228,16 +230,12 @@ internal fun ScriptEditorScreen(
             TopAppBar(
                 title = { Text(name, fontFamily = FontFamily.Monospace, maxLines = 1, modifier = Modifier.semantics { heading() }) },
                 navigationIcon = {
-                    TextButton(onClick = { leave() }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
-                        Text(stringResource(R.string.cancel))
-                    }
+                    KitButton(label = stringResource(R.string.cancel), onClick = { leave() }, style = ButtonStyle.TEXT)
                 },
                 actions = {
-                    TextButton({ save() }, Modifier.focusHighlight(RoundedCornerShape(50))) { Text(stringResource(R.string.save)) }
+                    KitButton(label = stringResource(R.string.save), onClick = { save() }, style = ButtonStyle.TEXT)
                     androidx.compose.foundation.layout.Box {
-                        TextButton({ menu = true }, Modifier.focusHighlight(RoundedCornerShape(50))) {
-                            Text(stringResource(R.string.editor_tools))
-                        }
+                        KitButton(label = stringResource(R.string.editor_tools), onClick = { menu = true }, style = ButtonStyle.TEXT)
                         DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                             DropdownMenuItem(text = { Text(stringResource(R.string.editor_where)) }, onClick = { menu = false; whereAmI() })
                             DropdownMenuItem(text = { Text(stringResource(R.string.editor_read_line)) }, onClick = { menu = false; readLine() })
@@ -295,9 +293,7 @@ internal fun ScriptEditorScreen(
                             style = MaterialTheme.typography.bodyMedium,
                         )
                         errorLine(error)?.let { n ->
-                            OutlinedButton(onClick = { jumpToLine(n) }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
-                                Text(stringResource(R.string.editor_go_to_error))
-                            }
+                            KitButton(label = stringResource(R.string.editor_go_to_error), onClick = { jumpToLine(n) })
                         }
                     }
                 }
@@ -318,11 +314,9 @@ internal fun ScriptEditorScreen(
                         keyboardActions = androidx.compose.foundation.text.KeyboardActions(onSearch = { find(true) }),
                         modifier = Modifier.weight(1f).tvInitialFocus(),
                     )
-                    TextButton({ find(false) }, Modifier.focusHighlight(RoundedCornerShape(50))) { Text(stringResource(R.string.editor_previous)) }
-                    TextButton({ find(true) }, Modifier.focusHighlight(RoundedCornerShape(50))) { Text(stringResource(R.string.editor_next)) }
-                    TextButton({ finding = false; runCatching { fieldFocus.requestFocus() } }, Modifier.focusHighlight(RoundedCornerShape(50))) {
-                        Text(stringResource(R.string.close))
-                    }
+                    KitButton(label = stringResource(R.string.editor_previous), onClick = { find(false) }, style = ButtonStyle.TEXT)
+                    KitButton(label = stringResource(R.string.editor_next), onClick = { find(true) }, style = ButtonStyle.TEXT)
+                    KitButton(label = stringResource(R.string.close), onClick = { finding = false; runCatching { fieldFocus.requestFocus() } }, style = ButtonStyle.TEXT)
                 }
             }
 

@@ -81,14 +81,12 @@ item(key = "set_89") {
         }
         Spacer(Modifier.height(8.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button(onClick = { dccFolderPicker.launchPicker(ctx, null) }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) { Text(stringResource(R.string.setting_choose_folder)) }
+            KitButton(label = stringResource(R.string.setting_choose_folder), onClick = { dccFolderPicker.launchPicker(ctx, null) }, style = ButtonStyle.FILLED)
             if (!s.dccDownloadFolderUri.isNullOrBlank()) {
-                OutlinedButton(onClick = {
+                KitButton(label = stringResource(R.string.reset), onClick = {
                     releaseFolderGrant(ctx, s.dccDownloadFolderUri, s.logFolderUri)
                     onUpdate { copy(dccDownloadFolderUri = null) }
-                }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
-                    Text(stringResource(R.string.reset))
-                }
+                })
             }
         }
     }

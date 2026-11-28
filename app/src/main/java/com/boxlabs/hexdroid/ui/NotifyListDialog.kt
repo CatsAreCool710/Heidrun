@@ -158,10 +158,7 @@ fun NotifyListDialog(
                 imeAction = ImeAction.Done,
                 onImeAction = { add() },
             )
-            TextButton(
-                onClick = { add() },
-                modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-            ) { Text(stringResource(R.string.notify_add)) }
+            KitButton(label = stringResource(R.string.notify_add), onClick = { add() }, style = ButtonStyle.TEXT)
         }
         if (nicks.isEmpty()) {
             Text(

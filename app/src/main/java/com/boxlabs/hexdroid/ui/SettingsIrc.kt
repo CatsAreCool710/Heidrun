@@ -330,7 +330,7 @@ item(key = "set_44") {
                 Text(stringResource(R.string.setting_ignore_list), style = MaterialTheme.typography.titleSmall)
                 Text(stringResource(R.string.setting_ignore_list_desc), style = MaterialTheme.typography.bodySmall)
             }
-            OutlinedButton(onClick = onOpenIgnoreList, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) { Text(stringResource(R.string.manage)) }
+            KitButton(label = stringResource(R.string.manage), onClick = onOpenIgnoreList)
         }
     }
 }
@@ -344,7 +344,7 @@ item(key = "set_45") {
                 Text(stringResource(R.string.settings_scripts), style = MaterialTheme.typography.titleSmall)
                 Text(stringResource(R.string.settings_scripts_desc), style = MaterialTheme.typography.bodySmall)
             }
-            OutlinedButton(onClick = onOpenScripts, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) { Text(stringResource(R.string.manage)) }
+            KitButton(label = stringResource(R.string.manage), onClick = onOpenScripts)
         }
     }
 }

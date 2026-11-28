@@ -265,10 +265,8 @@ internal fun ChannelListsSheet(
                         2 -> supportsExcept
                         else -> supportsInvex
                     }
-                    OutlinedButton(enabled = canRefresh, onClick = { refreshCurrentList() }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
-                        Text(stringResource(R.string.chat_refresh))
-                    }
-                    OutlinedButton(onClick = { onShowChanListSheetChange(false) }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) { Text(stringResource(R.string.close)) }
+                    KitButton(label = stringResource(R.string.chat_refresh), onClick = { refreshCurrentList() }, enabled = canRefresh)
+                    KitButton(label = stringResource(R.string.close), onClick = { onShowChanListSheetChange(false) })
                 }
 
                 HorizontalDivider()
@@ -313,16 +311,13 @@ internal fun ChannelListsSheet(
                                             Text(meta, style = MaterialTheme.typography.bodySmall)
                                         }
                                     }
-                                    OutlinedButton(
-                                        enabled = canBan,
-                                        onClick = {
+                                    KitButton(label = ui.removeLabel, onClick = {
                                             scope.launch {
                                                 onSend("/mode $selBufName -${ui.removeMode} ${e.mask}")
                                                 delay(250)
                                                 onSend(ui.refreshCmd)
                                             }
-                                        }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))
-                                    ) { Text(ui.removeLabel) }
+                                        }, enabled = canBan)
                                 }
                             }
                         }
@@ -346,9 +341,7 @@ internal fun ChannelListsSheet(
                                 singleLine = true,
                                 modifier = Modifier.weight(1f)
                             )
-                            OutlinedButton(
-                                enabled = banInput.isNotBlank(),
-                                onClick = {
+                            KitButton(label = stringResource(R.string.chat_add), onClick = {
                                     val mask = banInput.trim()
                                     scope.launch {
                                         onSend("/mode $selBufName +${ui.removeMode} $mask")
@@ -356,16 +349,13 @@ internal fun ChannelListsSheet(
                                         onSend(ui.refreshCmd)
                                     }
                                     banInput = ""
-                                }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))
-                            ) { Text(stringResource(R.string.chat_add)) }
+                                }, enabled = banInput.isNotBlank())
                         }
                         // Extended-ban helpers (EXTBAN / draft/account-extban). Only shown on
                         // the ban and quiet tabs, where extbans apply.
                         if (extbanTypes != null && chanListTab <= 1) {
                             if (accountExtban != null) {
-                                OutlinedButton(
-                                    enabled = banInput.isNotBlank(),
-                                    onClick = {
+                                KitButton(label = stringResource(R.string.chat_ban_account), onClick = {
                                         // Treat the field as an account name and wrap it as the
                                         // account extban, e.g. ~a:someone.
                                         val mask = "${extbanPrefix ?: ""}$accountExtban:${banInput.trim()}"
@@ -375,8 +365,7 @@ internal fun ChannelListsSheet(
                                             onSend(ui.refreshCmd)
                                         }
                                         banInput = ""
-                                    }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))
-                                ) { Text(stringResource(R.string.chat_ban_account)) }
+                                    }, enabled = banInput.isNotBlank())
                             }
                             Text(
                                 stringResource(R.string.chat_extban_hint, extbanPrefix ?: "", extbanTypes),

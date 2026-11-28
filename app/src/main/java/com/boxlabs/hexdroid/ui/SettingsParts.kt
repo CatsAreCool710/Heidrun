@@ -397,21 +397,12 @@ internal fun SoundRow(
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             if (s.appHapticsEnabled) {
-                OutlinedButton(
-                    onClick = { onPreviewVibration(snd) },
-                    modifier = Modifier.focusHighlight(RoundedCornerShape(50)).semantics { contentDescription = previewVibrationLabel },
-                ) { Text(stringResource(R.string.haptic_feel)) }
+                KitButton(label = stringResource(R.string.haptic_feel), onClick = { onPreviewVibration(snd) }, description = previewVibrationLabel)
             }
             if (s.appSoundsEnabled) {
-            OutlinedButton(
-                onClick = { onPreview(snd) },
-                modifier = Modifier.focusHighlight(RoundedCornerShape(50)).semantics { contentDescription = playLabel },
-            ) { Text(stringResource(R.string.sound_play)) }
+            KitButton(label = stringResource(R.string.sound_play), onClick = { onPreview(snd) }, description = playLabel)
             Box {
-                OutlinedButton(
-                    onClick = { menu = true },
-                    modifier = Modifier.focusHighlight(RoundedCornerShape(50)).semantics { contentDescription = changeLabel },
-                ) { Text(stringResource(R.string.sound_change)) }
+                KitButton(label = stringResource(R.string.sound_change), onClick = { menu = true }, description = changeLabel)
                 DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                     DropdownMenuItem(text = { Text(stringResource(R.string.sound_android)) }, onClick = {
                         menu = false
@@ -578,12 +569,7 @@ internal fun IntroTourCard(onRunTour: () -> Unit) {
                     style = MaterialTheme.typography.bodySmall
                 )
             }
-            OutlinedButton(
-                onClick = onRunTour,
-                modifier = Modifier
-                    .tourTarget(TourTarget.SETTINGS_RUN_TOUR)
-                    .focusHighlight(RoundedCornerShape(50))
-            ) { Text(stringResource(R.string.intro_tour_start)) }
+            KitButton(label = stringResource(R.string.intro_tour_start), onClick = onRunTour, modifier = Modifier .tourTarget(TourTarget.SETTINGS_RUN_TOUR))
         }
     }
 }
@@ -629,10 +615,7 @@ internal val LocalJumpedCategory = androidx.compose.runtime.compositionLocalOf<S
 internal fun OnePageJumpMenu(onJump: (SettingsCategory) -> Unit) {
     var open by remember { mutableStateOf(false) }
     Box {
-        OutlinedButton(
-            onClick = { open = true },
-            modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-        ) { Text(stringResource(R.string.settings_go_to_section)) }
+        KitButton(label = stringResource(R.string.settings_go_to_section), onClick = { open = true })
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
             for (c in SettingsCategory.entries) {
                 DropdownMenuItem(

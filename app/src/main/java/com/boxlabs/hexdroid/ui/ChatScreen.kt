@@ -1315,8 +1315,7 @@ fun ChatScreen(
             viewModel?.speakNow(noMessagesText); return
         }
         val text = (m.from?.let { "<$it> " } ?: "") + stripIrcFormatting(m.text)
-        val cm = reviewClipboard.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as? android.content.ClipboardManager
-        runCatching { cm?.setPrimaryClip(android.content.ClipData.newPlainText("", text)) }
+        copyText(reviewClipboard, text, confirmation = null)
         viewModel?.speakNow(copiedText)
     }
     fun reviewPrevious() {

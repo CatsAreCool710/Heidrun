@@ -479,7 +479,7 @@ private fun AgeControls(
         }
     }
     OutlinedButton(
-        onClick = { copyToClipboard(ctx, "+AGE safety number", info.myFingerprint) },
+        onClick = { copyText(ctx, info.myFingerprint, "+AGE safety number") },
            modifier = Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(50)),
     ) { Text(stringResource(R.string.enc_copy_safety_number)) }
     Text(
@@ -691,7 +691,7 @@ private fun AgmControls(
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                 OutlinedButton(
-                    onClick = { copyToClipboard(ctx, "Heydrun encryption key", cur.keyB64) },
+                    onClick = { copyText(ctx, cur.keyB64, "Heydrun encryption key", sensitive = true) },
                                modifier = Modifier.weight(1f).focusHighlight(RoundedCornerShape(50)),
                 ) { Text(stringResource(R.string.copy)) }
                 OutlinedButton(
@@ -771,7 +771,7 @@ private fun BlowfishControls(
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                 OutlinedButton(
-                    onClick = { copyToClipboard(ctx, "Blowfish passphrase", decoded) },
+                    onClick = { copyText(ctx, decoded, "Blowfish passphrase", sensitive = true) },
                                modifier = Modifier.weight(1f).focusHighlight(RoundedCornerShape(50)),
                 ) { Text(stringResource(R.string.copy)) }
             }
@@ -829,11 +829,6 @@ private fun targetKind(target: String): String =
 /** Returns "channel" or "query" based on whether [target] looks like a channel name. */
 private fun targetTypeLabel(target: String): String =
     if (target.firstOrNull() in setOf('#', '&', '+', '!')) "channel" else "query"
-
-private fun copyToClipboard(ctx: Context, label: String, text: String) {
-    val cm = ctx.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager ?: return
-    cm.setPrimaryClip(ClipData.newPlainText(label, text))
-}
 
 private fun shareAgmKey(ctx: Context, keyB64: String, fingerprint: String) {
     val body = buildString {

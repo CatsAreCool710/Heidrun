@@ -75,7 +75,7 @@ fun DebugInfoDialog(build: (rawLines: Int) -> String, onDismiss: () -> Unit) {
         dismissLabel = stringResource(R.string.close),
         scroll = false,
         confirm = DialogAction(stringResource(R.string.debug_info_copy)) {
-            copyToClipboard(ctx, report)
+            copyText(ctx, report, "Heydrun debug info", confirmation = ctx.getString(R.string.debug_info_copied))
             onDismiss()
         },
     ) {
@@ -111,11 +111,3 @@ fun DebugInfoDialog(build: (rawLines: Int) -> String, onDismiss: () -> Unit) {
     }
 }
 
-private fun copyToClipboard(ctx: Context, text: String) {
-    val cm = ctx.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager ?: return
-    runCatching { cm.setPrimaryClip(ClipData.newPlainText("Heydrun debug info", text)) }
-    // Android 13 and later show their own confirmation.
-    if (android.os.Build.VERSION.SDK_INT < 33) {
-        Toast.makeText(ctx, ctx.getString(R.string.debug_info_copied), Toast.LENGTH_LONG).show()
-    }
-}

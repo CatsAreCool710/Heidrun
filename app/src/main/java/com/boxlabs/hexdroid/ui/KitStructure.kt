@@ -118,3 +118,31 @@ fun rememberRefocus(): Refocus {
  * deprecates and readers may ignore.
  */
 val LocalFeedback = androidx.compose.runtime.staticCompositionLocalOf<(String) -> Unit> { {} }
+
+/**
+ * Copies [text], named [label] for the clipboard. [sensitive] text, such as a key or a password,
+ * is marked so Android 13 and later leave it out of the clipboard preview. Those versions confirm
+ * the copy themselves; before them, [confirmation] is shown, unless null because the caller says
+ * so itself. Returns whether it was copied.
+ */
+fun copyText(
+    ctx: android.content.Context,
+    text: String,
+    label: String = "",
+    sensitive: Boolean = false,
+    confirmation: String? = ctx.getString(com.boxlabs.hexdroid.R.string.copied),
+): Boolean {
+    val cm = ctx.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as? android.content.ClipboardManager ?: return false
+    val clip = android.content.ClipData.newPlainText(label, text)
+    if (sensitive) {
+        clip.description.extras = android.os.PersistableBundle().apply {
+            // ClipDescription.EXTRA_IS_SENSITIVE, which Android 13 named; earlier ones read the same key.
+            putBoolean("android.content.extra.IS_SENSITIVE", true)
+        }
+    }
+    if (runCatching { cm.setPrimaryClip(clip) }.isFailure) return false
+    if (confirmation != null && android.os.Build.VERSION.SDK_INT < 33) {
+        android.widget.Toast.makeText(ctx, confirmation, android.widget.Toast.LENGTH_SHORT).show()
+    }
+    return true
+}

@@ -1916,8 +1916,7 @@ private fun EcdsaKeyPanel(networkId: String) {
         }
         OutlinedButton(
             onClick = {
-                val cm = ctx.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as? android.content.ClipboardManager
-                cm?.setPrimaryClip(android.content.ClipData.newPlainText("NickServ", "/msg NickServ SET PUBKEY $key"))
+                copyText(ctx, "/msg NickServ SET PUBKEY $key", "NickServ")
             },
             modifier = Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(50)),
         ) { Text(stringResource(R.string.netedit_ecdsa_copy)) }

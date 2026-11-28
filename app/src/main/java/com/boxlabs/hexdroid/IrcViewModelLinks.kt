@@ -92,8 +92,8 @@ internal fun IrcViewModel.openUrl(url: String): Boolean = runCatching {
 
 /** Copies [url]. */
 internal fun IrcViewModel.copyUrl(url: String) {
-    val cm = appContext.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
-    runCatching { cm?.setPrimaryClip(ClipData.newPlainText("", url)) }
+    // The links screen says it was copied.
+    com.boxlabs.hexdroid.ui.copyText(appContext, url, confirmation = null)
 }
 
 /** The [n]th newest link (1 is the newest), or null. */

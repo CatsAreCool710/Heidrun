@@ -216,6 +216,7 @@ internal fun ChatMessagesPane(
     viewModel: com.boxlabs.hexdroid.IrcViewModel?,
     ui: ChatScreenState,
 ) {
+    val copyCtx = androidx.compose.ui.platform.LocalContext.current
     var expandedMsgIds by ui::expandedMsgIds
     var selectedMsgIds by ui::selectedMsgIds
     Box(modifier.clipToBounds()) {
@@ -449,11 +450,7 @@ internal fun ChatMessagesPane(
                             .distinct()
                         val copyLabel = stringResource(R.string.copy)
                         val copyBlock = {
-                            scope.launch {
-                                clipboard.setClipEntry(
-                                    android.content.ClipData.newPlainText("", blockText).toClipEntry()
-                                )
-                            }
+                            copyText(copyCtx, blockText, confirmation = null)
                             announceCopied()
                         }
                         androidx.compose.foundation.layout.Column(
@@ -704,11 +701,7 @@ internal fun ChatMessagesPane(
                                 if (m.from != null) append("<${m.from}> ")
                                 append(stripIrcFormatting(m.text))
                             }
-                            scope.launch {
-                                clipboard.setClipEntry(
-                                    android.content.ClipData.newPlainText("", plain).toClipEntry()
-                                )
-                            }
+                            copyText(copyCtx, plain, confirmation = null)
                             announceCopied()
                         },
                         onDelete = m.msgId?.let { id -> onDeleteMessage?.let { delete -> { delete(id) } } },

@@ -91,10 +91,10 @@ import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.traversalIndex
-import com.boxlabs.hexdroid.ui.ButtonStyle
-import com.boxlabs.hexdroid.ui.KitButton
-import com.boxlabs.hexdroid.ui.focusHighlight
-import com.boxlabs.hexdroid.ui.tvInitialFocus
+import com.boxlabs.hexdroid.ui.kit.ButtonStyle
+import com.boxlabs.hexdroid.ui.kit.KitButton
+import com.boxlabs.hexdroid.ui.kit.focusHighlight
+import com.boxlabs.hexdroid.ui.kit.tvInitialFocus
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection

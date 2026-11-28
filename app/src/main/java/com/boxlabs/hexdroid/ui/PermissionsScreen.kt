@@ -56,6 +56,10 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.boxlabs.hexdroid.R
+import com.boxlabs.hexdroid.ui.kit.ButtonStyle
+import com.boxlabs.hexdroid.ui.kit.Heading
+import com.boxlabs.hexdroid.ui.kit.KitButton
+import com.boxlabs.hexdroid.ui.kit.tvInitialFocus
 
 private fun notificationsAllowed(ctx: Context): Boolean =
     if (Build.VERSION.SDK_INT >= 33) {

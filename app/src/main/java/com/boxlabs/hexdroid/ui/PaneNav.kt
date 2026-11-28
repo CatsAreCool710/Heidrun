@@ -59,6 +59,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
+import com.boxlabs.hexdroid.ui.kit.focusHighlight
+import com.boxlabs.hexdroid.ui.kit.isTvDevice
+import com.boxlabs.hexdroid.ui.kit.tvInitialFocus
 
 /** Width of the section rail shown beside the content pane on TV and tablets. */
 val RAIL_WIDTH = 260.dp

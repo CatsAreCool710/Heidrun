@@ -50,6 +50,10 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import com.boxlabs.hexdroid.UiSettings
 import com.boxlabs.hexdroid.UiState
+import com.boxlabs.hexdroid.ui.kit.ChoicePicker
+import com.boxlabs.hexdroid.ui.kit.KitButton
+import com.boxlabs.hexdroid.ui.kit.KitField
+import com.boxlabs.hexdroid.ui.kit.LocalFeedback
 
 /** The notifications category of the settings screen. */
 internal fun LazyListScope.notificationSettings(

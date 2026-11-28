@@ -58,6 +58,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.boxlabs.hexdroid.R
+import com.boxlabs.hexdroid.ui.kit.focusHighlight
 
 /** Commands with a short description shown in the hint popup. */
 internal data class IrcCommand(

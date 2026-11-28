@@ -27,6 +27,9 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.res.stringResource
 import com.boxlabs.hexdroid.R
+import com.boxlabs.hexdroid.ui.kit.FieldKind
+import com.boxlabs.hexdroid.ui.kit.KitField
+import com.boxlabs.hexdroid.ui.kit.SwitchRow
 
 // The network editor's sections about connecting: when, which channels, and which commands after.
 

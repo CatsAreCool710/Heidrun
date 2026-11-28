@@ -129,6 +129,9 @@ import com.boxlabs.hexdroid.UiMessage
 import com.boxlabs.hexdroid.encryptionPrefixRes
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
+import com.boxlabs.hexdroid.ui.kit.focusHighlight
+import com.boxlabs.hexdroid.ui.kit.isTvDevice
+import com.boxlabs.hexdroid.ui.kit.tvInitialFocus
 
 /**
  * Renders one [UiMessage] in the chat list. A separate composable so Compose can skip it when its

@@ -16,7 +16,7 @@
 * along with this program.  If not, see <http://www.gnu.org/licenses/>.
 */
 
-package com.boxlabs.hexdroid.ui
+package com.boxlabs.hexdroid.ui.kit
 
 // Telling the user something, and copying for them: each done one way.
 

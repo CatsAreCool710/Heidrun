@@ -44,6 +44,8 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
 import com.boxlabs.hexdroid.isAsciiDigit
+import com.boxlabs.hexdroid.ui.kit.focusHighlight
+import com.boxlabs.hexdroid.ui.kit.tvInitialFocus
 
 /**
  * An icon button that is exactly [size], for placing in a bar shorter than 48dp.

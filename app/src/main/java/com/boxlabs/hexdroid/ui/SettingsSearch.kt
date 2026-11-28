@@ -53,6 +53,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.text.Normalizer
 import java.util.Locale
+import com.boxlabs.hexdroid.ui.kit.announcedWhenSettled
 
 /**
  * One searchable setting: the label shown on its own row, the category page that

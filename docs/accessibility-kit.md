@@ -4,19 +4,22 @@ For developers. Heydrun's screens are built from a small set of shared parts, so
 
 ## The parts
 
+The screen parts all live in `ui/kit/`, in the `com.boxlabs.hexdroid.ui.kit` package; the logic helpers at the top of the table sit with the view model.
+
 | Part | Use it for | File |
 |---|---|---|
-| `SwitchRow`, `CheckRow`, `RadioGroup`, `ChoicePicker`, `AnnotatedChoicePicker` | Any on/off, yes/no or one-of-a-few choice, shown or in a drop-down | `ui/KitRows.kt` |
-| `KitDialog`, `DialogAction`, `ConfirmDialog`, `InfoDialog` | Every dialog, asking before what's hard to undo, and showing something with only Close | `ui/KitDialogs.kt` |
-| `KitButton`, `ButtonStyle`, `StepButton`, `ActionRow` | Every button, a − or + that steps a value, and every row that does one thing | `ui/KitButtons.kt` |
-| `KitField`, `FieldKind`, `Modifier.fieldError` | Every text field, and the error of one that can't be a `KitField` | `ui/KitFields.kt` |
-| `Heading`, `MenuButton`, `ActionsMenuButton` | Titles and menus | `ui/KitStructure.kt` |
-| `feedback()`, `LocalFeedback` | Telling the user what happened, from the view model or a screen | `IrcViewModelFeedback.kt`, `ui/KitFeedback.kt` |
-| `copyText()` | Copying, with keys and passwords marked sensitive | `ui/KitFeedback.kt` |
+| `SwitchRow`, `CheckRow`, `RadioGroup`, `ChoicePicker`, `AnnotatedChoicePicker` | Any on/off, yes/no or one-of-a-few choice, shown or in a drop-down | `ui/kit/KitRows.kt` |
+| `KitDialog`, `DialogAction`, `ConfirmDialog`, `InfoDialog` | Every dialog, asking before what's hard to undo, and showing something with only Close | `ui/kit/KitDialogs.kt` |
+| `KitButton`, `ButtonStyle`, `StepButton`, `ActionRow` | Every button, a − or + that steps a value, and every row that does one thing | `ui/kit/KitButtons.kt` |
+| `KitField`, `FieldKind`, `Modifier.fieldError` | Every text field, and the error of one that can't be a `KitField` | `ui/kit/KitFields.kt` |
+| `Heading`, `MenuButton`, `ActionsMenuButton` | Titles and menus | `ui/kit/KitStructure.kt` |
+| `feedback()`, `LocalFeedback` | Telling the user what happened, from the view model or a screen | `IrcViewModelFeedback.kt`, `ui/kit/KitFeedback.kt` |
+| `copyText()` | Copying, with keys and passwords marked sensitive | `ui/kit/KitFeedback.kt` |
 | `bufferKey`, `splitBufferKey`, `NetConnState.fold`, `sameName` | Buffer keys, and comparing names by the server's CASEMAPPING | `UiState.kt`, `IrcViewModelUsers.kt` |
 | `launchLogged` | Background sends and saves, failures logged rather than lost | `IrcViewModelLaunch.kt` |
-| `focusHighlight`, `tvInitialFocus`, `Refocus`, `Modifier.announced` | Focus, where it starts and where it goes back to, and text read as it appears | `ui/KitFocus.kt`, `ui/AnnouncedError.kt` |
-| `secretTransformation`, `dropdownSemantics` | Used by the parts above | `ui/SecretField.kt`, `ui/DropdownSemantics.kt` |
+| `focusHighlight`, `tvInitialFocus`, `Refocus`, `Modifier.announced` | Focus, where it starts and where it goes back to, and text read as it appears | `ui/kit/KitFocus.kt`, `ui/kit/KitAnnounce.kt` |
+| `SymbolIcon` | A symbol drawn as an icon, with its spoken label | `ui/kit/KitSymbolIcon.kt` |
+| `secretTransformation`, `SecretToggle`, `dropdownSemantics`, `ChoiceMenuItem` | Used by the parts above, and by the few drop-downs a `ChoicePicker` can't be | `ui/kit/KitSecretField.kt`, `ui/kit/KitDropdown.kt` |
 
 ## Rules
 

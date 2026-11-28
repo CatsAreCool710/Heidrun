@@ -62,8 +62,8 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import com.boxlabs.hexdroid.R
 import com.boxlabs.hexdroid.script.ScriptView
-import com.boxlabs.hexdroid.ui.focusHighlight
-import com.boxlabs.hexdroid.ui.tvInitialFocus
+import com.boxlabs.hexdroid.ui.kit.focusHighlight
+import com.boxlabs.hexdroid.ui.kit.tvInitialFocus
 
 /** The text of the first heading in [v], depth first. */
 private fun firstHeading(v: ScriptView): String? = when (v) {

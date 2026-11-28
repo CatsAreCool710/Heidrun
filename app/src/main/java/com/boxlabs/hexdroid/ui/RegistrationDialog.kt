@@ -56,6 +56,13 @@ import com.boxlabs.hexdroid.clearRegState
 import com.boxlabs.hexdroid.registerAccount
 import com.boxlabs.hexdroid.saveSaslCredentialsAfterRegister
 import com.boxlabs.hexdroid.verifyAccount
+import com.boxlabs.hexdroid.ui.kit.CheckRow
+import com.boxlabs.hexdroid.ui.kit.DialogAction
+import com.boxlabs.hexdroid.ui.kit.FieldKind
+import com.boxlabs.hexdroid.ui.kit.KitDialog
+import com.boxlabs.hexdroid.ui.kit.KitField
+import com.boxlabs.hexdroid.ui.kit.announced
+import com.boxlabs.hexdroid.ui.kit.tvInitialFocus
 
 /**
  * Guided draft/account-registration dialog, driven by NetConnState.regState. Shows an account field

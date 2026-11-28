@@ -47,6 +47,11 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import com.boxlabs.hexdroid.R
+import com.boxlabs.hexdroid.ui.kit.FieldKind
+import com.boxlabs.hexdroid.ui.kit.InfoDialog
+import com.boxlabs.hexdroid.ui.kit.KitField
+import com.boxlabs.hexdroid.ui.kit.announcedWhenSettled
+import com.boxlabs.hexdroid.ui.kit.focusHighlight
 
 /** A conversation in the switcher: its key, its name, its network, and unread in words. */
 internal data class SwitcherEntry(val key: String, val name: String, val network: String, val unread: String?)

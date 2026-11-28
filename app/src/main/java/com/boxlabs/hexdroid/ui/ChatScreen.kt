@@ -319,6 +319,14 @@ import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import com.boxlabs.hexdroid.ui.kit.ConfirmDialog
+import com.boxlabs.hexdroid.ui.kit.DialogAction
+import com.boxlabs.hexdroid.ui.kit.KitDialog
+import com.boxlabs.hexdroid.ui.kit.KitField
+import com.boxlabs.hexdroid.ui.kit.ReturnFocusOnClose
+import com.boxlabs.hexdroid.ui.kit.copyText
+import com.boxlabs.hexdroid.ui.kit.dpadResize
+import com.boxlabs.hexdroid.ui.kit.resizeHandleSemantics
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

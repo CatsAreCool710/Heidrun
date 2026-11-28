@@ -68,6 +68,7 @@ import java.nio.charset.Charset
 import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.TimeUnit
+import com.boxlabs.hexdroid.ui.kit.focusHighlight
 
 /**
  * Fetches page titles for link previews. Only https pages on public addresses are fetched, without

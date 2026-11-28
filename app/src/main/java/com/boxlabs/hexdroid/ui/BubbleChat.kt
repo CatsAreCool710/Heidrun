@@ -62,6 +62,8 @@ import com.boxlabs.hexdroid.R
 import com.boxlabs.hexdroid.UiMessage
 import com.boxlabs.hexdroid.UiState
 import com.boxlabs.hexdroid.stripIrcFormatting
+import com.boxlabs.hexdroid.ui.kit.KitField
+import com.boxlabs.hexdroid.ui.kit.focusHighlight
 
 /** A single conversation, compact enough for a notification bubble. */
 @Composable

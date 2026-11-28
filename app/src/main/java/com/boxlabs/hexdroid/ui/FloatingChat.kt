@@ -83,6 +83,8 @@ import com.boxlabs.hexdroid.R
 import com.boxlabs.hexdroid.data.NetworkProfile
 import com.boxlabs.hexdroid.UiMessage
 import com.boxlabs.hexdroid.stripIrcFormatting
+import com.boxlabs.hexdroid.ui.kit.KitField
+import com.boxlabs.hexdroid.ui.kit.focusHighlight
 
 /**
  * The conversation in a floating window: readable, tappable and typable.

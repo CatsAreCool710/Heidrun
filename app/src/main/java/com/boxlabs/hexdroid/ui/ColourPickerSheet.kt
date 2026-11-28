@@ -80,6 +80,10 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import com.boxlabs.hexdroid.R
 import kotlinx.coroutines.flow.first
+import com.boxlabs.hexdroid.ui.kit.ButtonStyle
+import com.boxlabs.hexdroid.ui.kit.Heading
+import com.boxlabs.hexdroid.ui.kit.KitButton
+import com.boxlabs.hexdroid.ui.kit.focusHighlight
 
 /** The IRC colour picker (foreground and background colours for the message being written) as a bottom sheet. Moved from ChatScreen. */
 @OptIn(ExperimentalMaterial3Api::class)

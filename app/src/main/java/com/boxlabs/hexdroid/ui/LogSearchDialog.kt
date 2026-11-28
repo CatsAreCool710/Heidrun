@@ -96,6 +96,12 @@ import com.boxlabs.hexdroid.LogSearch
 import com.boxlabs.hexdroid.LogSearchHit
 import com.boxlabs.hexdroid.LogSearchScope
 import com.boxlabs.hexdroid.R
+import com.boxlabs.hexdroid.ui.kit.ButtonStyle
+import com.boxlabs.hexdroid.ui.kit.Heading
+import com.boxlabs.hexdroid.ui.kit.KitButton
+import com.boxlabs.hexdroid.ui.kit.KitField
+import com.boxlabs.hexdroid.ui.kit.announcedWhenSettled
+import com.boxlabs.hexdroid.ui.kit.focusHighlight
 
 /**
  * Full-screen search over the saved logs, and the history of any soju bouncer that keeps it.

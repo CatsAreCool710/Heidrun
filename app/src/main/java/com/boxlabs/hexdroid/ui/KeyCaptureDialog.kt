@@ -54,6 +54,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.boxlabs.hexdroid.KeyCombo
 import com.boxlabs.hexdroid.R
+import com.boxlabs.hexdroid.ui.kit.DialogAction
+import com.boxlabs.hexdroid.ui.kit.KitDialog
+import com.boxlabs.hexdroid.ui.kit.focusHighlight
 
 /**
  * Waits for a key to be pressed for [actionLabel], with its modifiers, and offers it: Save sets it,

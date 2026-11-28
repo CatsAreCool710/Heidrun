@@ -85,8 +85,8 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.Layout
 import com.boxlabs.hexdroid.R
-import com.boxlabs.hexdroid.ui.ButtonStyle
-import com.boxlabs.hexdroid.ui.KitButton
+import com.boxlabs.hexdroid.ui.kit.ButtonStyle
+import com.boxlabs.hexdroid.ui.kit.KitButton
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import com.boxlabs.hexdroid.script.ScriptView
@@ -94,7 +94,7 @@ import com.boxlabs.hexdroid.script.ViewProps
 import com.boxlabs.hexdroid.script.ringOffsets
 import com.boxlabs.hexdroid.script.stadiumRequiredRx
 import com.boxlabs.hexdroid.script.stadiumRequiredRy
-import com.boxlabs.hexdroid.ui.focusHighlight
+import com.boxlabs.hexdroid.ui.kit.focusHighlight
 import kotlin.math.roundToInt
 import kotlin.math.sin
 

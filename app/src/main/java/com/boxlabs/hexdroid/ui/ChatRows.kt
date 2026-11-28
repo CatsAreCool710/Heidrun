@@ -75,6 +75,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.boxlabs.hexdroid.R
 import com.boxlabs.hexdroid.stripIrcFormatting
+import com.boxlabs.hexdroid.ui.kit.ButtonStyle
+import com.boxlabs.hexdroid.ui.kit.KitButton
+import com.boxlabs.hexdroid.ui.kit.dpadReorder
+import com.boxlabs.hexdroid.ui.kit.focusHighlight
 
 /** A network's server buffer and its other conversations, for the conversation list. */
 internal data class NetBuffers(val serverKey: String, val others: List<String>)

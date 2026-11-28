@@ -40,6 +40,11 @@ import androidx.compose.ui.unit.dp
 import com.boxlabs.hexdroid.R
 import com.boxlabs.hexdroid.isSojuDuration
 import com.boxlabs.hexdroid.sojuChannelUpdateCommand
+import com.boxlabs.hexdroid.ui.kit.ChoicePicker
+import com.boxlabs.hexdroid.ui.kit.DialogAction
+import com.boxlabs.hexdroid.ui.kit.FieldKind
+import com.boxlabs.hexdroid.ui.kit.KitDialog
+import com.boxlabs.hexdroid.ui.kit.KitField
 
 /**
  * What soju does with [channel] while it's detached: which messages still show, what brings it

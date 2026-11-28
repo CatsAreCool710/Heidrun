@@ -75,6 +75,8 @@ import okhttp3.Request
 import java.io.ByteArrayOutputStream
 import java.util.concurrent.TimeUnit
 import com.boxlabs.hexdroid.R
+import com.boxlabs.hexdroid.ui.kit.focusHighlight
+import com.boxlabs.hexdroid.ui.kit.tvInitialFocus
 
 // Twitter / X
 private val twitterRegex = Regex(

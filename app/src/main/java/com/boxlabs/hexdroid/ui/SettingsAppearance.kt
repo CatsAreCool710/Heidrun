@@ -54,6 +54,9 @@ import com.boxlabs.hexdroid.UiSettings
 import com.boxlabs.hexdroid.UiState
 import com.boxlabs.hexdroid.data.ThemeMode
 import androidx.compose.foundation.layout.width
+import com.boxlabs.hexdroid.ui.kit.KitButton
+import com.boxlabs.hexdroid.ui.kit.StepButton
+import com.boxlabs.hexdroid.ui.kit.isTvDevice
 
 /** The appearance category of the settings screen. */
 internal fun LazyListScope.appearanceSettings(

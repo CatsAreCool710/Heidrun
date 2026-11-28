@@ -16,7 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-package com.boxlabs.hexdroid.ui
+package com.boxlabs.hexdroid.ui.kit
 
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons

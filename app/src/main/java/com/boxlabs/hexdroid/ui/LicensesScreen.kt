@@ -53,6 +53,10 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import com.boxlabs.hexdroid.R
+import com.boxlabs.hexdroid.ui.kit.Heading
+import com.boxlabs.hexdroid.ui.kit.SymbolIcon
+import com.boxlabs.hexdroid.ui.kit.focusHighlight
+import com.boxlabs.hexdroid.ui.kit.tvInitialFocus
 
 /** One work Heydrun includes: who made it, its licence, and the licence's text in assets/licenses. */
 private data class LicensedWork(val name: String, val by: String, val licence: String, val file: String)

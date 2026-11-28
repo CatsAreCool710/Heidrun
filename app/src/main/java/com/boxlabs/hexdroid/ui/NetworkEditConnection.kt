@@ -39,6 +39,18 @@ import com.boxlabs.hexdroid.data.NetworkProfile
 import androidx.compose.ui.res.stringResource
 import com.boxlabs.hexdroid.R
 import com.boxlabs.hexdroid.sameZncAccountAs
+import com.boxlabs.hexdroid.ui.kit.Choice
+import com.boxlabs.hexdroid.ui.kit.ChoicePicker
+import com.boxlabs.hexdroid.ui.kit.ConfirmDialog
+import com.boxlabs.hexdroid.ui.kit.DialogAction
+import com.boxlabs.hexdroid.ui.kit.FieldKind
+import com.boxlabs.hexdroid.ui.kit.Heading
+import com.boxlabs.hexdroid.ui.kit.KitButton
+import com.boxlabs.hexdroid.ui.kit.KitDialog
+import com.boxlabs.hexdroid.ui.kit.KitField
+import com.boxlabs.hexdroid.ui.kit.RadioGroup
+import com.boxlabs.hexdroid.ui.kit.SwitchRow
+import com.boxlabs.hexdroid.ui.kit.rememberRefocus
 
 // The network editor's Connection section: server, security, and bouncer.
 

@@ -156,6 +156,9 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import com.boxlabs.hexdroid.data.Draft
 import androidx.compose.runtime.MutableState
+import com.boxlabs.hexdroid.ui.kit.LocalFeedback
+import com.boxlabs.hexdroid.ui.kit.announced
+import com.boxlabs.hexdroid.ui.kit.focusHighlight
 
 /** The message composer at the bottom of the chat: the message field, its buttons, hints and formatting. Moved from ChatScreen. */
 @OptIn(ExperimentalMaterial3Api::class)

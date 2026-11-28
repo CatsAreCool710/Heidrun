@@ -60,6 +60,13 @@ import com.boxlabs.hexdroid.data.NetworkProfile
 import com.boxlabs.hexdroid.connection.ProxyType
 import androidx.compose.ui.res.stringResource
 import com.boxlabs.hexdroid.R
+import com.boxlabs.hexdroid.ui.kit.ButtonStyle
+import com.boxlabs.hexdroid.ui.kit.Heading
+import com.boxlabs.hexdroid.ui.kit.KitButton
+import com.boxlabs.hexdroid.ui.kit.announced
+import com.boxlabs.hexdroid.ui.kit.focusHighlight
+import com.boxlabs.hexdroid.ui.kit.pageKeyScroll
+import com.boxlabs.hexdroid.ui.kit.tvInitialFocus
 
 /**
  * One page of the network editor. Order here is the order shown in the rail and hub.

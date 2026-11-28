@@ -47,6 +47,9 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.boxlabs.hexdroid.R
 import com.boxlabs.hexdroid.data.EventPrefs
+import com.boxlabs.hexdroid.ui.kit.KitButton
+import com.boxlabs.hexdroid.ui.kit.SwitchRow
+import com.boxlabs.hexdroid.ui.kit.focusHighlight
 
 /** A channel event that can be left out of chat. */
 internal class ChannelEventOption(

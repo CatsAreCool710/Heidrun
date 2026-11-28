@@ -136,6 +136,11 @@ import androidx.compose.runtime.snapshots.SnapshotStateList
 import com.boxlabs.hexdroid.UiBuffer
 import androidx.compose.animation.core.AnimationVector1D
 import com.boxlabs.hexdroid.FindOverlay
+import com.boxlabs.hexdroid.ui.kit.ButtonStyle
+import com.boxlabs.hexdroid.ui.kit.KitButton
+import com.boxlabs.hexdroid.ui.kit.announcedWhenSettled
+import com.boxlabs.hexdroid.ui.kit.copyText
+import com.boxlabs.hexdroid.ui.kit.focusHighlight
 
 /** The conversation's messages: topic bar, message list, jump buttons and copy bar. Moved from ChatScreen. */
 @OptIn(ExperimentalMaterial3Api::class)

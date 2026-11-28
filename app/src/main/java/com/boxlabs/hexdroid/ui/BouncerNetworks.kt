@@ -80,6 +80,18 @@ import com.boxlabs.hexdroid.R
 import com.boxlabs.hexdroid.data.NetworkProfile
 import com.boxlabs.hexdroid.importsUpstream
 import com.boxlabs.hexdroid.toDraft
+import com.boxlabs.hexdroid.ui.kit.ActionsMenuButton
+import com.boxlabs.hexdroid.ui.kit.CheckRow
+import com.boxlabs.hexdroid.ui.kit.ConfirmDialog
+import com.boxlabs.hexdroid.ui.kit.DialogAction
+import com.boxlabs.hexdroid.ui.kit.FieldKind
+import com.boxlabs.hexdroid.ui.kit.Heading
+import com.boxlabs.hexdroid.ui.kit.KitButton
+import com.boxlabs.hexdroid.ui.kit.KitDialog
+import com.boxlabs.hexdroid.ui.kit.KitField
+import com.boxlabs.hexdroid.ui.kit.SwitchRow
+import com.boxlabs.hexdroid.ui.kit.focusHighlight
+import com.boxlabs.hexdroid.ui.kit.rememberRefocus
 
 /** What the bouncer networks section can ask for. Each takes the bouncer profile's id first. */
 class BouncerNetworkActions(

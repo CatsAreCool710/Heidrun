@@ -65,6 +65,13 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import com.boxlabs.hexdroid.R
 import java.util.Locale
+import com.boxlabs.hexdroid.ui.kit.ButtonStyle
+import com.boxlabs.hexdroid.ui.kit.FieldKind
+import com.boxlabs.hexdroid.ui.kit.InfoDialog
+import com.boxlabs.hexdroid.ui.kit.KitButton
+import com.boxlabs.hexdroid.ui.kit.KitField
+import com.boxlabs.hexdroid.ui.kit.SwitchRow
+import com.boxlabs.hexdroid.ui.kit.focusHighlight
 
 /** Colour of the presence dot for someone MONITOR reports online. */
 internal val PresenceOnline = Color(0xFF3FB950)

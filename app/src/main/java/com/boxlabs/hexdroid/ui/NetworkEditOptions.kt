@@ -35,6 +35,11 @@ import com.boxlabs.hexdroid.connection.ProxyType
 import com.boxlabs.hexdroid.connection.ProxyConfig
 import androidx.compose.ui.res.stringResource
 import com.boxlabs.hexdroid.R
+import com.boxlabs.hexdroid.ui.kit.ChoicePicker
+import com.boxlabs.hexdroid.ui.kit.FieldKind
+import com.boxlabs.hexdroid.ui.kit.KitField
+import com.boxlabs.hexdroid.ui.kit.SwitchRow
+import com.boxlabs.hexdroid.ui.kit.focusHighlight
 
 // The network editor's remaining sections: proxy, encoding, notifications and IRCv3 capabilities.
 

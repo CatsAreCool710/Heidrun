@@ -68,6 +68,12 @@ import androidx.compose.ui.semantics.semantics
 import com.boxlabs.hexdroid.PasteService
 import com.boxlabs.hexdroid.UiSettings
 import com.boxlabs.hexdroid.UiState
+import com.boxlabs.hexdroid.ui.kit.ButtonStyle
+import com.boxlabs.hexdroid.ui.kit.FieldKind
+import com.boxlabs.hexdroid.ui.kit.KitButton
+import com.boxlabs.hexdroid.ui.kit.KitField
+import com.boxlabs.hexdroid.ui.kit.KitNumberField
+import com.boxlabs.hexdroid.ui.kit.focusHighlight
 
 /** The chat category of the settings screen. */
 internal fun LazyListScope.chatSettings(

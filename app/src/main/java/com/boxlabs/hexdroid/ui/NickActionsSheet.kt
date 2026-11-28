@@ -85,6 +85,9 @@ import com.boxlabs.hexdroid.bufferKey
 import com.boxlabs.hexdroid.removeFromNotifyList
 import com.boxlabs.hexdroid.R
 import com.boxlabs.hexdroid.UiState
+import com.boxlabs.hexdroid.ui.kit.ActionRow
+import com.boxlabs.hexdroid.ui.kit.Heading
+import com.boxlabs.hexdroid.ui.kit.focusHighlight
 
 /** A person's actions (open a conversation, whois, mention, DCC, ignore, op tools) as a bottom sheet. Moved from ChatScreen. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -274,7 +277,7 @@ internal fun NickActionsSheet(
                 @Composable
                 // The kit's row, with this sheet's names for its parts.
                 fun ActionRow(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, subtitle: String? = null, enabled: Boolean = true, tint: Color? = null, onClick: () -> Unit) =
-                    com.boxlabs.hexdroid.ui.ActionRow(label = label, onClick = onClick, description = subtitle, icon = icon, enabled = enabled, iconTint = tint)
+                    com.boxlabs.hexdroid.ui.kit.ActionRow(label = label, onClick = onClick, description = subtitle, icon = icon, enabled = enabled, iconTint = tint)
 
                 ActionRow(
                     icon = Icons.AutoMirrored.Filled.Chat,

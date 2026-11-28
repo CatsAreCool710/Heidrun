@@ -98,6 +98,17 @@ import com.boxlabs.hexdroid.otrStateWords
 import com.boxlabs.hexdroid.otrUiInfo
 import com.boxlabs.hexdroid.otrVerify
 import com.boxlabs.hexdroid.setE2eBlowfishPassphrase
+import com.boxlabs.hexdroid.ui.kit.ButtonStyle
+import com.boxlabs.hexdroid.ui.kit.DialogAction
+import com.boxlabs.hexdroid.ui.kit.FieldKind
+import com.boxlabs.hexdroid.ui.kit.Heading
+import com.boxlabs.hexdroid.ui.kit.KitButton
+import com.boxlabs.hexdroid.ui.kit.KitDialog
+import com.boxlabs.hexdroid.ui.kit.KitField
+import com.boxlabs.hexdroid.ui.kit.SwitchRow
+import com.boxlabs.hexdroid.ui.kit.announced
+import com.boxlabs.hexdroid.ui.kit.copyText
+import com.boxlabs.hexdroid.ui.kit.focusHighlight
 
 /**
  * Per-target encryption settings dialog for three schemes: +AGM (AES-256-GCM, a shared key

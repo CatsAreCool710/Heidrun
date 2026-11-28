@@ -49,6 +49,7 @@ import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.min
 import kotlin.math.sin
+import com.boxlabs.hexdroid.ui.kit.LocalFeedback
 
 /*
  * For The Cait Cait, who tested Heydrun: tap her name five times on the About screen for a little

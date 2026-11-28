@@ -69,6 +69,8 @@ import com.boxlabs.hexdroid.UiMessage
 import com.boxlabs.hexdroid.UiState
 import com.boxlabs.hexdroid.stripIrcFormatting
 import kotlinx.coroutines.launch
+import com.boxlabs.hexdroid.ui.kit.copyText
+import com.boxlabs.hexdroid.ui.kit.focusHighlight
 
 /** A message's actions (reply, react, copy, delete and the rest) as a bottom sheet. Moved from ChatScreen. */
 @OptIn(ExperimentalMaterial3Api::class)

@@ -111,6 +111,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import androidx.compose.ui.unit.Density
+import com.boxlabs.hexdroid.ui.kit.SymbolIcon
+import com.boxlabs.hexdroid.ui.kit.focusHighlight
 
 /** The chat screen's top bar: the conversation's name, its status, and the actions and menus. Moved from ChatScreen. */
 @OptIn(ExperimentalMaterial3Api::class)

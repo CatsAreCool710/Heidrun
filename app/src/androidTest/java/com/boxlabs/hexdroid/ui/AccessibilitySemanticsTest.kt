@@ -36,6 +36,8 @@ import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import com.boxlabs.hexdroid.ui.kit.SymbolIcon
+import com.boxlabs.hexdroid.ui.kit.dropdownSemantics
 
 /**
  * What the screen reader is given for the app's own accessibility building blocks, so a later

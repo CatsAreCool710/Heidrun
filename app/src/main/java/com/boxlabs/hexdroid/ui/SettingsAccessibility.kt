@@ -50,8 +50,13 @@ import com.boxlabs.hexdroid.UiState
 import com.boxlabs.hexdroid.SpeechOrder
 import com.boxlabs.hexdroid.SpeechTime
 import com.boxlabs.hexdroid.data.ThemeMode
-import com.boxlabs.hexdroid.ui.focusHighlight
+import com.boxlabs.hexdroid.ui.kit.focusHighlight
 import kotlin.math.roundToInt
+import com.boxlabs.hexdroid.ui.kit.ButtonStyle
+import com.boxlabs.hexdroid.ui.kit.ChoicePicker
+import com.boxlabs.hexdroid.ui.kit.Heading
+import com.boxlabs.hexdroid.ui.kit.KitButton
+import com.boxlabs.hexdroid.ui.kit.KitField
 
 /** The accessibility category of the settings screen. */
 internal fun LazyListScope.accessibilitySettings(

@@ -51,6 +51,9 @@ import com.boxlabs.hexdroid.UiSettings
 import com.boxlabs.hexdroid.UiState
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
+import com.boxlabs.hexdroid.ui.kit.ButtonStyle
+import com.boxlabs.hexdroid.ui.kit.KitButton
+import com.boxlabs.hexdroid.ui.kit.KitNumberField
 
 /** The logging category of the settings screen. */
 internal fun LazyListScope.loggingSettings(

@@ -56,6 +56,10 @@ import com.boxlabs.hexdroid.UiState
 import com.boxlabs.hexdroid.filehostUsable
 import com.boxlabs.hexdroid.splitBufferKey
 import com.boxlabs.hexdroid.stripIrcFormatting
+import com.boxlabs.hexdroid.ui.kit.ChoiceDialog
+import com.boxlabs.hexdroid.ui.kit.DialogAction
+import com.boxlabs.hexdroid.ui.kit.InfoDialog
+import com.boxlabs.hexdroid.ui.kit.focusHighlight
 
 /**
  * Asks how to send text that would go out as many lines: as they are, joined into one, uploaded

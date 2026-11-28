@@ -24,6 +24,7 @@ import android.content.Context
 import android.content.Intent
 import androidx.core.net.toUri
 import kotlinx.coroutines.flow.update
+import com.boxlabs.hexdroid.ui.kit.copyText
 
 /*
  * The Links list: every link posted this session, across all networks, newest first, as mIRC's
@@ -93,7 +94,7 @@ internal fun IrcViewModel.openUrl(url: String): Boolean = runCatching {
 /** Copies [url]. */
 internal fun IrcViewModel.copyUrl(url: String) {
     // The links screen says it was copied.
-    com.boxlabs.hexdroid.ui.copyText(appContext, url, confirmation = null)
+    com.boxlabs.hexdroid.ui.kit.copyText(appContext, url, confirmation = null)
 }
 
 /** The [n]th newest link (1 is the newest), or null. */

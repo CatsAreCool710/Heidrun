@@ -34,10 +34,10 @@ class AccessibilityKitTest {
 
     /** Files that may build their own, how many, and why. */
     private val dialogs = mapOf(
-        "ui/KitDialogs.kt" to 3, // the kit's own: KitDialog, InfoDialog, ChoiceDialog
+        "ui/kit/KitDialogs.kt" to 3, // the kit's own: KitDialog, InfoDialog, ChoiceDialog
     )
     private val toggles = mapOf(
-        "ui/KitRows.kt" to 2, // the kit's own
+        "ui/kit/KitRows.kt" to 2, // the kit's own
     )
 
     private fun count(pattern: Regex): Map<String, Int> =
@@ -61,10 +61,10 @@ class AccessibilityKitTest {
      * to the kit, lower its count.
      */
     private val rawButtons = mapOf(
-        "ui/KitButtons.kt" to 4, "ui/KitDialogs.kt" to 4, "ui/KitStructure.kt" to 1,  // the kit's own
+        "ui/kit/KitButtons.kt" to 4, "ui/kit/KitDialogs.kt" to 4, "ui/kit/KitStructure.kt" to 1,  // the kit's own
     )
     private val rawFields = mapOf(
-        "ui/KitFields.kt" to 1, "ui/KitRows.kt" to 1, // the kit's own
+        "ui/kit/KitFields.kt" to 1, "ui/kit/KitRows.kt" to 1, // the kit's own
     )
 
     private fun atMost(allowed: Map<String, Int>, found: Map<String, Int>): List<String> =
@@ -100,7 +100,7 @@ class AccessibilityKitTest {
     /** Every drop-down is the kit's ChoicePicker, so each opens, reads and shows its choice the one way. */
     @Test
     fun dropDownsAreTheKits() {
-        assertEquals(mapOf("ui/KitRows.kt" to 1), count(Regex("""ExposedDropdownMenuBox\(""")))
+        assertEquals(mapOf("ui/kit/KitRows.kt" to 1), count(Regex("""ExposedDropdownMenuBox\(""")))
     }
 
     /** announceForAccessibility is deprecated in Android 16, and some readers ignore it: use LocalFeedback. */

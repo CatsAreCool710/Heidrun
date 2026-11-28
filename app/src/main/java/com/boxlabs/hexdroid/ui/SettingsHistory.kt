@@ -35,6 +35,7 @@ import androidx.compose.ui.unit.dp
 import com.boxlabs.hexdroid.R
 import com.boxlabs.hexdroid.UiSettings
 import com.boxlabs.hexdroid.UiState
+import com.boxlabs.hexdroid.ui.kit.KitNumberField
 
 /** The history category of the settings screen. */
 internal fun LazyListScope.historySettings(

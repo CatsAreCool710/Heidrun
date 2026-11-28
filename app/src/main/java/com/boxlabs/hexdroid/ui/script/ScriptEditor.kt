@@ -89,16 +89,16 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.boxlabs.hexdroid.R
 import com.boxlabs.hexdroid.script.ScriptInfo
-import com.boxlabs.hexdroid.ui.ButtonStyle
-import com.boxlabs.hexdroid.ui.ConfirmDialog
-import com.boxlabs.hexdroid.ui.DialogAction
-import com.boxlabs.hexdroid.ui.FieldKind
-import com.boxlabs.hexdroid.ui.KitButton
-import com.boxlabs.hexdroid.ui.KitDialog
-import com.boxlabs.hexdroid.ui.KitField
-import com.boxlabs.hexdroid.ui.MenuButton
-import com.boxlabs.hexdroid.ui.focusHighlight
-import com.boxlabs.hexdroid.ui.tvInitialFocus
+import com.boxlabs.hexdroid.ui.kit.ButtonStyle
+import com.boxlabs.hexdroid.ui.kit.ConfirmDialog
+import com.boxlabs.hexdroid.ui.kit.DialogAction
+import com.boxlabs.hexdroid.ui.kit.FieldKind
+import com.boxlabs.hexdroid.ui.kit.KitButton
+import com.boxlabs.hexdroid.ui.kit.KitDialog
+import com.boxlabs.hexdroid.ui.kit.KitField
+import com.boxlabs.hexdroid.ui.kit.MenuButton
+import com.boxlabs.hexdroid.ui.kit.focusHighlight
+import com.boxlabs.hexdroid.ui.kit.tvInitialFocus
 
 /** Where the cursor is: 1-based line and column, the line count, and the line's text. */
 private data class CursorPlace(val line: Int, val lines: Int, val column: Int, val lineText: String)

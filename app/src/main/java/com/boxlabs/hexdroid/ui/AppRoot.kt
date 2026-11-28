@@ -172,6 +172,12 @@ import com.boxlabs.hexdroid.ui.tour.TourEvent
 import com.boxlabs.hexdroid.speakNow
 import com.boxlabs.hexdroid.ui.tour.TourRegistry
 import com.boxlabs.hexdroid.ui.tour.buildIntroTour
+import com.boxlabs.hexdroid.ui.kit.CheckRow
+import com.boxlabs.hexdroid.ui.kit.ConfirmDialog
+import com.boxlabs.hexdroid.ui.kit.DialogAction
+import com.boxlabs.hexdroid.ui.kit.KitDialog
+import com.boxlabs.hexdroid.ui.kit.LocalFeedback
+import com.boxlabs.hexdroid.ui.kit.LocalThickFocus
 
 @Composable
 @OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)

@@ -51,6 +51,11 @@ import com.boxlabs.hexdroid.IrcViewModel
 import com.boxlabs.hexdroid.R
 import com.boxlabs.hexdroid.requestOwnMetadata
 import com.boxlabs.hexdroid.setOwnMetadata
+import com.boxlabs.hexdroid.ui.kit.DialogAction
+import com.boxlabs.hexdroid.ui.kit.FieldKind
+import com.boxlabs.hexdroid.ui.kit.KitDialog
+import com.boxlabs.hexdroid.ui.kit.KitField
+import com.boxlabs.hexdroid.ui.kit.tvInitialFocus
 
 /**
  * draft/metadata-2 editor for our own keys. Opening it lists our metadata; each field seeds from

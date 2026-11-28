@@ -56,6 +56,12 @@ import androidx.compose.ui.semantics.Role
 import com.boxlabs.hexdroid.UiSettings
 import com.boxlabs.hexdroid.UiState
 import kotlin.math.roundToInt
+import com.boxlabs.hexdroid.ui.kit.ButtonStyle
+import com.boxlabs.hexdroid.ui.kit.FieldKind
+import com.boxlabs.hexdroid.ui.kit.KitButton
+import com.boxlabs.hexdroid.ui.kit.KitField
+import com.boxlabs.hexdroid.ui.kit.KitNumberField
+import com.boxlabs.hexdroid.ui.kit.SwitchRow
 
 /** The irc category of the settings screen. */
 internal fun LazyListScope.ircSettings(

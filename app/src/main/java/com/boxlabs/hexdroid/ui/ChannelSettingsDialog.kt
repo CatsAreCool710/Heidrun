@@ -56,6 +56,14 @@ import com.boxlabs.hexdroid.TypingAlert
 import com.boxlabs.hexdroid.data.ChannelPrefs
 import com.boxlabs.hexdroid.data.ChannelSpeech
 import com.boxlabs.hexdroid.data.EventPrefs
+import com.boxlabs.hexdroid.ui.kit.Choice
+import com.boxlabs.hexdroid.ui.kit.DialogAction
+import com.boxlabs.hexdroid.ui.kit.Heading
+import com.boxlabs.hexdroid.ui.kit.KitDialog
+import com.boxlabs.hexdroid.ui.kit.KitField
+import com.boxlabs.hexdroid.ui.kit.RadioGroup
+import com.boxlabs.hexdroid.ui.kit.SwitchRow
+import com.boxlabs.hexdroid.ui.kit.focusHighlight
 
 /**
  * Settings for one channel or query: muting its notifications, extra highlight words, and (for a

@@ -75,6 +75,7 @@ import com.boxlabs.hexdroid.ui.components.LagBar
 import com.boxlabs.hexdroid.watchStatus
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import com.boxlabs.hexdroid.ui.kit.focusHighlight
 
 /** Whether [key] is a channel on a connected ZNC or soju network, which can detach from it. */
 internal fun canDetach(state: UiState, key: String, splitKey: (String) -> Pair<String, String>): Boolean {

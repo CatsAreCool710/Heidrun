@@ -39,6 +39,8 @@ import com.boxlabs.hexdroid.CTCP_VERSION_REPLY_MAX
 import com.boxlabs.hexdroid.R
 import com.boxlabs.hexdroid.UiSettings
 import com.boxlabs.hexdroid.UiState
+import com.boxlabs.hexdroid.ui.kit.KitButton
+import com.boxlabs.hexdroid.ui.kit.KitField
 
 /** The privacy category of the settings screen. */
 internal fun LazyListScope.privacySettings(

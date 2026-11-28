@@ -59,6 +59,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.boxlabs.hexdroid.R
+import com.boxlabs.hexdroid.ui.kit.focusHighlight
 
 /** One page of the emoji picker: the glyph on its tab, its name and its emoji. */
 internal class EmojiCategory(val tab: String, val labelRes: Int, list: String) {

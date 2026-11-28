@@ -78,6 +78,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.boxlabs.hexdroid.R
 import com.boxlabs.hexdroid.UiState
+import com.boxlabs.hexdroid.ui.kit.focusHighlight
 
 /** The member list's content, as a pane or in the sheet. Moved from ChatScreen. */
 @OptIn(ExperimentalMaterial3Api::class)

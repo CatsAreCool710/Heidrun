@@ -2523,6 +2523,7 @@
     <string name="push_znc_sent_user">تم إعداد وحدة push في ZNC لكل الشبكات على حسابك. ردود ZNC في مخزن الخادم.</string>
     <string name="push_znc_loading_user">جارٍ تحميل وحدة push في ZNC لحسابك كله…</string>
     <string name="push_znc_unload_elsewhere">هذه الشبكات غير متصلة، فقد تبقى نسختها من وحدة push محمّلة: %1$s. اتصل بكل منها وأرسل فيها ‎/msg *status unloadmod --type=network push، وإلا فقد تصلك الإشعارات مرتين.</string>
+    <string name="push_znc_not_here">إشعارات ZNC مُعدّة لـ %1$s على حساب ZNC هذا، لكن ليس لهذه الشبكة. لتشملها، اختر «إعداد الإشعارات الفورية» في إعدادات هذه الشبكة، لها وحدها أو لكل شبكات الحساب.</string>
     <string name="push_znc_mention">ذكرك</string>
     <string name="push_znc_private">أرسل إليك رسالة خاصة</string>
     <string name="setting_smart_filter">المرشح الذكي</string>

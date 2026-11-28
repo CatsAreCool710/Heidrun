@@ -797,6 +797,9 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                         runtimes[netId]?.client?.let { c ->
                             val found = when (c.detectedBouncer) { BouncerKind.ZNC -> "ZNC"; BouncerKind.SOJU -> "soju"; else -> null }
                             setNetConn(netId) { it.copy(detectedBouncer = found, alwaysOn = null, sojuClientCert = c.hasCap("soju.im/client-cert")) }
+                            if (c.detectedBouncer == BouncerKind.ZNC || (c.config.isBouncer && c.config.bouncerKind == BouncerKind.ZNC)) {
+                                checkZncPushCoverage(netId)
+                            }
                             if (c.hasCap("draft/persistence")) {
                                 c.persistenceQuiet = true
                                 viewModelScope.launch { runCatching { c.sendRaw("PERSISTENCE GET") } }

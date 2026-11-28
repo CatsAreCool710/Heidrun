@@ -2523,6 +2523,7 @@
     <string name="push_znc_sent_user">Se ha configurado el módulo push de ZNC para todas las redes de tu cuenta. Las respuestas de ZNC están en el búfer del servidor.</string>
     <string name="push_znc_loading_user">Cargando el módulo push de ZNC para toda tu cuenta…</string>
     <string name="push_znc_unload_elsewhere">Estas redes no están conectadas, así que puede que su propia copia del módulo push siga cargada: %1$s. Conecta cada una y envía allí /msg *status unloadmod --type=network push, o puede que te avise dos veces.</string>
+    <string name="push_znc_not_here">Las notificaciones push de ZNC están configuradas para %1$s en esta cuenta de ZNC, pero no para esta red. Para incluirla, elige Configurar notificaciones push en los ajustes de esta red, para esta red o para todas las de la cuenta.</string>
     <string name="push_znc_mention">Te mencionó</string>
     <string name="push_znc_private">Te envió un mensaje privado</string>
     <string name="setting_smart_filter">Filtro inteligente</string>

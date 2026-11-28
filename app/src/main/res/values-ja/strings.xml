@@ -2523,6 +2523,7 @@
     <string name="push_znc_sent_user">ZNC アカウントのすべてのネットワーク用に push モジュールを設定しました。ZNC の応答はサーバーバッファーにあります。</string>
     <string name="push_znc_loading_user">ZNC アカウント全体に push モジュールを読み込んでいます…</string>
     <string name="push_znc_unload_elsewhere">次のネットワークは接続されていないため、それぞれの push モジュールがまだ読み込まれている可能性があります: %1$s。各ネットワークに接続し、そこで /msg *status unloadmod --type=network push を送ってください。そうしないと通知が二重に届くことがあります。</string>
+    <string name="push_znc_not_here">この ZNC アカウントでは %1$s にプッシュ通知が設定されていますが、このネットワークには設定されていません。含めるには、このネットワークの設定で「プッシュ通知を設定」を選び、このネットワークだけか、アカウントのすべてのネットワークを選んでください。</string>
     <string name="push_znc_mention">あなたに言及しました</string>
     <string name="push_znc_private">個人メッセージを送りました</string>
     <string name="setting_smart_filter">スマートフィルター</string>

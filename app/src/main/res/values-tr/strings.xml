@@ -2523,6 +2523,7 @@
     <string name="push_znc_sent_user">ZNC\'nin push modülü ZNC hesabınızdaki tüm ağlar için ayarlandı. ZNC\'nin yanıtları sunucu arabelleğinde.</string>
     <string name="push_znc_loading_user">ZNC\'nin push modülü tüm hesap için yükleniyor…</string>
     <string name="push_znc_unload_elsewhere">Bu ağlar bağlı değil, bu yüzden kendi push modülü kopyaları hâlâ yüklü olabilir: %1$s. Her birine bağlanıp orada /msg *status unloadmod --type=network push gönderin, yoksa bildirimler iki kez gelebilir.</string>
+    <string name="push_znc_not_here">ZNC anlık bildirimleri bu ZNC hesabında %1$s için ayarlı, ama bu ağ için değil. Bu ağı da kapsamak için bu ağın ayarlarında Anlık bildirimleri ayarla\'yı seçin; yalnızca bu ağ için ya da hesaptaki tüm ağlar için.</string>
     <string name="push_znc_mention">Sizden bahsetti</string>
     <string name="push_znc_private">Size özel mesaj gönderdi</string>
     <string name="setting_smart_filter">Akıllı filtre</string>

@@ -2523,6 +2523,7 @@
     <string name="push_znc_sent_user">Le module push de ZNC est configuré pour tous les réseaux de votre compte ZNC. Les réponses de ZNC sont dans le tampon du serveur.</string>
     <string name="push_znc_loading_user">Chargement du module push de ZNC pour tout votre compte…</string>
     <string name="push_znc_unload_elsewhere">Ces réseaux ne sont pas connectés, leur propre copie du module push est donc peut-être encore chargée : %1$s. Connectez chacun et envoyez-y /msg *status unloadmod --type=network push, sinon vous risquez d\'être prévenu deux fois.</string>
+    <string name="push_znc_not_here">Les notifications push de ZNC sont configurées pour %1$s sur ce compte ZNC, mais pas pour ce réseau. Pour l\'inclure, choisissez Configurer les notifications push dans les paramètres de ce réseau, pour ce réseau ou pour tous ceux du compte.</string>
     <string name="push_znc_mention">Vous a mentionné</string>
     <string name="push_znc_private">Vous a envoyé un message privé</string>
     <string name="setting_smart_filter">Filtre intelligent</string>

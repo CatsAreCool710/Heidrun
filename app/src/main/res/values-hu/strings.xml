@@ -2523,6 +2523,7 @@
     <string name="push_znc_sent_user">A ZNC push modulja be van állítva a ZNC-fiókod összes hálózatához. A ZNC válaszai a szerver pufferében vannak.</string>
     <string name="push_znc_loading_user">A ZNC push moduljának betöltése a teljes fiókhoz…</string>
     <string name="push_znc_unload_elsewhere">Ezek a hálózatok nincsenek csatlakoztatva, így a saját push-modul-példányuk még betöltve lehet: %1$s. Csatlakozz mindegyikhez, és küldd el ott: /msg *status unloadmod --type=network push, különben kétszer kaphatsz értesítést.</string>
+    <string name="push_znc_not_here">A ZNC push-értesítések be vannak állítva ezen a ZNC-fiókon ehhez: %1$s, de ehhez a hálózathoz nem. Ehhez válaszd a hálózat beállításaiban a Push-értesítések beállítását, csak ehhez vagy a fiók összes hálózatához.</string>
     <string name="push_znc_mention">Megemlített</string>
     <string name="push_znc_private">Privát üzenetet küldött</string>
     <string name="setting_smart_filter">Okos szűrő</string>

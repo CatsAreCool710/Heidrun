@@ -2505,6 +2505,7 @@
     <string name="push_znc_sent_user">Set up ZNC\'s push module for all networks on your ZNC account. ZNC\'s answers are in the server buffer.</string>
     <string name="push_znc_loading_user">Loading ZNC\'s push module for your whole ZNC account…</string>
     <string name="push_znc_unload_elsewhere">These networks aren\'t connected, so their own copy of ZNC\'s push module may still be loaded: %1$s. Connect each and send /msg *status unloadmod --type=network push there, or you may be told twice.</string>
+    <string name="push_znc_not_here">ZNC push notifications are set up for %1$s on this ZNC account, but not for this network. To cover it, choose Set up push notifications in this network\'s settings, for this network or for all networks on the account.</string>
     <string name="push_znc_mention">Mentioned you</string>
     <string name="push_znc_private">Sent you a private message</string>
     <string name="setting_smart_filter">Smart filter</string>

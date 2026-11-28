@@ -229,3 +229,26 @@ private fun IrcViewModel.recordZncPushMode(netId: String, mode: ZncPushMode) {
         if (updated != nets) repo.saveNetworks(updated)
     }
 }
+
+/**
+ * On connecting to a ZNC network push wasn't set up for: if it was set up for the whole account
+ * from another of its networks, this one's covered too, so that's recorded; if only network by
+ * network, the server buffer says this one isn't, once a run.
+ */
+internal fun IrcViewModel.checkZncPushCoverage(netId: String) {
+    val nets = _state.value.networks
+    val here = nets.firstOrNull { it.id == netId } ?: return
+    if (here.zncPushMode != ZncPushMode.NONE) return
+    val group = nets.filter { it.id != netId && it.sameZncAccountAs(here) }
+    when {
+        group.any { it.zncPushMode == ZncPushMode.USER } -> viewModelScope.launch {
+            val now = _state.value.networks
+            repo.saveNetworks(now.map { if (it.id == netId) it.copy(zncPushMode = ZncPushMode.USER) else it })
+        }
+        group.any { it.zncPushMode == ZncPushMode.NETWORK } && zncPushReminded.add(netId) -> {
+            val names = group.filter { it.zncPushMode == ZncPushMode.NETWORK }.joinToString(", ") { it.name }
+            append(bufKey(netId, "*server*"), from = null, text = "*** " + appContext.getString(R.string.push_znc_not_here, names),
+                isLocal = true, doNotify = false)
+        }
+    }
+}

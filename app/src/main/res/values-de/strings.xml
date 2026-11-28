@@ -2523,6 +2523,7 @@
     <string name="push_znc_sent_user">Das Push-Modul von ZNC ist für alle Netzwerke deines ZNC-Kontos eingerichtet. Die Antworten von ZNC stehen im Server-Puffer.</string>
     <string name="push_znc_loading_user">Lade das Push-Modul von ZNC für dein ganzes ZNC-Konto…</string>
     <string name="push_znc_unload_elsewhere">Diese Netzwerke sind nicht verbunden, ihre eigene Kopie des Push-Moduls ist also vielleicht noch geladen: %1$s. Verbinde jedes und sende dort /msg *status unloadmod --type=network push, sonst wirst du vielleicht doppelt benachrichtigt.</string>
+    <string name="push_znc_not_here">ZNC-Push ist auf diesem ZNC-Konto für %1$s eingerichtet, aber nicht für dieses Netzwerk. Wähle dazu in den Einstellungen dieses Netzwerks Push-Benachrichtigungen einrichten, für dieses Netzwerk oder alle Netzwerke des Kontos.</string>
     <string name="push_znc_mention">Hat dich erwähnt</string>
     <string name="push_znc_private">Hat dir eine private Nachricht geschickt</string>
     <string name="setting_smart_filter">Intelligenter Filter</string>

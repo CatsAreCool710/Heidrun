@@ -2523,6 +2523,7 @@
     <string name="push_znc_sent_user">Модуль push у ZNC налаштовано для всіх мереж вашого облікового запису. Відповіді ZNC — у буфері сервера.</string>
     <string name="push_znc_loading_user">Завантажую модуль push у ZNC для всього облікового запису…</string>
     <string name="push_znc_unload_elsewhere">Ці мережі не підключено, тож їхня власна копія модуля push може бути ще завантажена: %1$s. Підключіться до кожної й надішліть там /msg *status unloadmod --type=network push, інакше сповіщення можуть приходити двічі.</string>
+    <string name="push_znc_not_here">Push-сповіщення ZNC на цьому обліковому записі налаштовано для %1$s, але не для цієї мережі. Щоб охопити й її, виберіть «Налаштувати push-сповіщення» в налаштуваннях цієї мережі — лише для неї або для всіх мереж облікового запису.</string>
     <string name="push_znc_mention">Згадав(ла) вас</string>
     <string name="push_znc_private">Написав(ла) вам особисто</string>
     <string name="setting_smart_filter">Розумний фільтр</string>

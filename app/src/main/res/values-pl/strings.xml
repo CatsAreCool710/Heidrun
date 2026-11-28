@@ -2523,6 +2523,7 @@
     <string name="push_znc_sent_user">Moduł push ZNC jest skonfigurowany dla wszystkich sieci konta ZNC. Odpowiedzi ZNC są w buforze serwera.</string>
     <string name="push_znc_loading_user">Ładuję moduł push ZNC dla całego konta…</string>
     <string name="push_znc_unload_elsewhere">Te sieci nie są połączone, więc ich własna kopia modułu push może być nadal załadowana: %1$s. Połącz każdą i wyślij tam /msg *status unloadmod --type=network push, inaczej powiadomienia mogą przychodzić podwójnie.</string>
+    <string name="push_znc_not_here">Powiadomienia push ZNC są skonfigurowane na tym koncie dla %1$s, ale nie dla tej sieci. Aby ją objąć, wybierz Skonfiguruj powiadomienia push w ustawieniach tej sieci, dla tej sieci lub wszystkich sieci konta.</string>
     <string name="push_znc_mention">Wspomniał(a) o tobie</string>
     <string name="push_znc_private">Wysłał(a) ci prywatną wiadomość</string>
     <string name="setting_smart_filter">Inteligentny filtr</string>

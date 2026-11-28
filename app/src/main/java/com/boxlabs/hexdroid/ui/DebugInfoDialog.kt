@@ -69,6 +69,7 @@ private const val DEBUG_RAW_LINES = 100
 @Composable
 fun DebugInfoDialog(build: (rawLines: Int) -> String, onDismiss: () -> Unit) {
     val ctx = LocalContext.current
+    val copiedText = stringResource(R.string.debug_info_copied)
     var includeRaw by remember { mutableStateOf(false) }
     val report = remember(includeRaw) { runCatching { build(if (includeRaw) DEBUG_RAW_LINES else 0) }.getOrElse { it.toString() } }
 
@@ -79,7 +80,7 @@ fun DebugInfoDialog(build: (rawLines: Int) -> String, onDismiss: () -> Unit) {
         dismissLabel = stringResource(R.string.close),
         scroll = false,
         confirm = DialogAction(stringResource(R.string.debug_info_copy)) {
-            copyText(ctx, report, "Heydrun debug info", confirmation = ctx.getString(R.string.debug_info_copied))
+            copyText(ctx, report, "Heydrun debug info", confirmation = copiedText)
             onDismiss()
         },
     ) {

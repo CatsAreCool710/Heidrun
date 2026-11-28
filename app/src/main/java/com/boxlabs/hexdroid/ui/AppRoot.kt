@@ -267,6 +267,8 @@ fun AppRoot(
     // (Dynamic insertion/removal can cause the tour to "jump" screens unexpectedly.)
     val tourContext = LocalContext.current
     val tourSteps = remember { buildIntroTour(tourContext) }
+    // Resources rather than the context, so the step announced follows a language change.
+    val tourRes = androidx.compose.ui.platform.LocalResources.current
     val currentTourStep = tourSteps.getOrNull(tourStepIndex).takeIf { tourActive }
 
     val startTour: (auto: Boolean) -> Unit = { auto ->
@@ -335,7 +337,7 @@ fun AppRoot(
         delay(350)
         // A step with a task leaves the screen reader where it is, so it's spoken. Any other
         // moves the screen reader to its title, which reads it; speaking it too read it twice.
-        val text = tourContext.getString(R.string.tour_step_announce, tourStepIndex + 1, tourSteps.size, s.title, s.body)
+        val text = tourRes.getString(R.string.tour_step_announce, tourStepIndex + 1, tourSteps.size, s.title, s.body)
         if (s.waitFor != null) {
             vm.speakNow(if (tourJustDone) "$tourDone $text" else text)
         } else if (tourJustDone) vm.speakNow(tourDone)

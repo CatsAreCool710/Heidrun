@@ -621,8 +621,8 @@ class LogWriter(private val ctx: Context) {
         // netDirUri == fileUri only when createDocument returned null (provider error).
         if (fileUri == netDirUri) return null
 
-            safFileCache[cacheKey] = fileUri
-            return fileUri
+        safFileCache[cacheKey] = fileUri
+        return fileUri
     }
 
     private fun findOrCreateChildDir(

@@ -71,33 +71,33 @@ internal class AesGcmCipher(private val key: ByteArray) : E2eCipher {
             return null
         }
         if (raw.size < 1 + NONCE_LEN + TAG_BYTES) return null
-            if (raw[0] != VERSION) return null
+        if (raw[0] != VERSION) return null
 
-                val nonce = raw.copyOfRange(1, 1 + NONCE_LEN)
-                val ctAndTag = raw.copyOfRange(1 + NONCE_LEN, raw.size)
+        val nonce = raw.copyOfRange(1, 1 + NONCE_LEN)
+        val ctAndTag = raw.copyOfRange(1 + NONCE_LEN, raw.size)
 
-                // Computed once and reused for both the AAD and the replay-cache key so the two
-                // can never disagree about how the conversation id is folded.
-                val convLower = aadContext.lowercase(java.util.Locale.ROOT)
+        // Computed once and reused for both the AAD and the replay-cache key so the two
+        // can never disagree about how the conversation id is folded.
+        val convLower = aadContext.lowercase(java.util.Locale.ROOT)
 
-                // AesGcm.open returns null on a bad tag (wrong key, tamper, or wrong AAD
-                // i.e. replayed-across-conversations); surface that as a failed decrypt.
-                val ptBytes = AesGcm.open(
-                    key, nonce, ctAndTag,
-                    convLower.toByteArray(StandardCharsets.UTF_8),
-                ) ?: return null
-                val plaintext = String(ptBytes, StandardCharsets.UTF_8)
+        // AesGcm.open returns null on a bad tag (wrong key, tamper, or wrong AAD
+        // i.e. replayed-across-conversations); surface that as a failed decrypt.
+        val ptBytes = AesGcm.open(
+            key, nonce, ctAndTag,
+            convLower.toByteArray(StandardCharsets.UTF_8),
+        ) ?: return null
+        val plaintext = String(ptBytes, StandardCharsets.UTF_8)
 
-                // Replay guard
-                val replayKey = convLower + "\u0000" +
-                Base64.encodeToString(nonce, Base64.NO_WRAP or Base64.NO_PADDING)
-                synchronized(seenNonces) {
-                    if (seenNonces.put(replayKey, PRESENT) != null && !allowRepeat) {
-                        // Already seen for this conversation -> replayed/duplicate. Drop it.
-                        return null
-                    }
-                }
-                return plaintext
+        // Replay guard
+        val replayKey = convLower + "\u0000" +
+        Base64.encodeToString(nonce, Base64.NO_WRAP or Base64.NO_PADDING)
+        synchronized(seenNonces) {
+            if (seenNonces.put(replayKey, PRESENT) != null && !allowRepeat) {
+                // Already seen for this conversation -> replayed/duplicate. Drop it.
+                return null
+            }
+        }
+        return plaintext
     }
 
     /**

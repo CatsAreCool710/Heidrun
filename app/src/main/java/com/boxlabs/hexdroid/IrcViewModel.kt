@@ -1520,25 +1520,25 @@ class IrcViewModel(
         }
     }
 
-fun startAddNetwork() {
-	val n = NetworkProfile(
-		// Use UUID instead of currentTimeMillis() to avoid ID collisions when two
-		// networks are created within the same millisecond (e.g. from a backup restore).
-		id = "net_" + java.util.UUID.randomUUID().toString().replace("-", ""),
-		name = "New network",
-		host = "irc.example.org",
-		port = 6697,
-		useTls = true,
-		allowInvalidCerts = false,
-		nick = "HeydrunUser",
-		altNick = "HeydrunUser_",
-		username = "heydrun",
-		realname = "Heydrun IRC for Android",
-		saslEnabled = false,
-		saslMechanism = SaslMechanism.PLAIN,
-		caps = CapPrefs(),
-		autoJoin = emptyList()
-	)
+    fun startAddNetwork() {
+        val n = NetworkProfile(
+            // Use UUID instead of currentTimeMillis() to avoid ID collisions when two
+            // networks are created within the same millisecond (e.g. from a backup restore).
+            id = "net_" + java.util.UUID.randomUUID().toString().replace("-", ""),
+            name = "New network",
+            host = "irc.example.org",
+            port = 6697,
+            useTls = true,
+            allowInvalidCerts = false,
+            nick = "HeydrunUser",
+            altNick = "HeydrunUser_",
+            username = "heydrun",
+            realname = "Heydrun IRC for Android",
+            saslEnabled = false,
+            saslMechanism = SaslMechanism.PLAIN,
+            caps = CapPrefs(),
+            autoJoin = emptyList()
+        )
         _state.update { st -> st.copy(screen = AppScreen.NETWORK_EDIT, editingNetwork = n, networkEditError = null) }
     }
 

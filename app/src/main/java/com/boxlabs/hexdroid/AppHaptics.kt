@@ -126,7 +126,8 @@ internal class AppHaptics(context: Context) {
         val pulses = patternFor(sound)
         val effect = runCatching {
             when {
-                type == HapticType.EFFECTS &&
+                // Android 11 brought composed effects; below it every primitive is -1 anyway.
+                type == HapticType.EFFECTS && Build.VERSION.SDK_INT >= 30 &&
                     pulses.all { it.primitive >= 0 } &&
                     v.areAllPrimitivesSupported(*pulses.map { it.primitive }.distinct().toIntArray()) -> {
                     val c = VibrationEffect.startComposition()

@@ -164,279 +164,262 @@ fun EncryptionDialog(
         else if (otrOn) E2eScheme.OTR.displayName else current?.scheme?.displayName
     val anythingActive = activeLabel != null
 
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = {
+    val generateKey = current == null && pickedScheme == E2eScheme.AGM
+    // The lock, closed while something encrypts, says the state in its shape; the content says it in words.
+    KitDialog(
+        title = stringResource(R.string.enc_title),
+        icon = if (anythingActive) Icons.Default.Lock else Icons.Default.LockOpen,
+        onDismiss = {
+            pendingClear = false
+            pendingRegen = false
+            onDismiss()
+        },
+        dismissLabel = stringResource(R.string.close),
+        // Only AGM's first key lives in the button row.
+        confirm = if (generateKey) DialogAction(stringResource(R.string.enc_generate_key)) {
+            val info = viewModel.generateE2eKey(networkId, target)
+            current = info
+            revealKey = true
+        } else null,
+    ) {
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text(stringResource(R.string.enc_for_target, target), style = MaterialTheme.typography.labelMedium)
+
+        // ── Current state ─────────────────────────────────────────────────
+        val cur = current
+        if (!anythingActive) {
+            Text(
+                stringResource(R.string.enc_cleartext_desc, targetKind(target)),
+                 style = MaterialTheme.typography.bodyMedium,
+            )
+        } else {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(
-                    imageVector = if (anythingActive) Icons.Default.Lock else Icons.Default.LockOpen,
-                     contentDescription = null,
-                     tint = if (anythingActive) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                Text(stringResource(R.string.enc_active), style = MaterialTheme.typography.bodyMedium)
+                Text(
+                    activeLabel,
+                     style = MaterialTheme.typography.bodyMedium,
+                     color = MaterialTheme.colorScheme.primary,
                 )
-                Spacer(Modifier.width(8.dp))
-                Text(stringResource(R.string.enc_title), maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
-        },
-        text = {
-            Column(
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-                   modifier = Modifier.verticalScroll(rememberScrollState()),
-            ) {
-                Text(stringResource(R.string.enc_for_target, target), style = MaterialTheme.typography.labelMedium)
-
-                // ── Current state ─────────────────────────────────────────────────
-                val cur = current
-                if (!anythingActive) {
-                    Text(
-                        stringResource(R.string.enc_cleartext_desc, targetKind(target)),
-                         style = MaterialTheme.typography.bodyMedium,
-                    )
-                } else {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(stringResource(R.string.enc_active), style = MaterialTheme.typography.bodyMedium)
+            when {
+                // Both configured: +AGE is what the send path uses, so the keyed scheme's key is
+                // dormant. Say so plainly instead of showing that key's safety number as if it were
+                // the active one (the +AGE safety number lives in the +AGE panel below).
+                ageInfo.enabled && cur != null -> Text(
+                    stringResource(R.string.enc_age_dormant_key, cur.scheme.displayName),
+                     style = MaterialTheme.typography.bodySmall,
+                     color = MaterialTheme.colorScheme.tertiary,
+                )
+                // OTR encrypts instead of the saved key until it ends; its fingerprints are in its panel.
+                otrOn && cur != null -> Text(
+                    stringResource(R.string.enc_otr_dormant_key, cur.scheme.displayName),
+                     style = MaterialTheme.typography.bodySmall,
+                     color = MaterialTheme.colorScheme.tertiary,
+                )
+                // A keyed scheme is active (no +AGE): show its safety number to compare out of band.
+                cur != null -> {
+                    Text(stringResource(R.string.enc_safety_number), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    SelectionContainer {
                         Text(
-                            activeLabel,
-                             style = MaterialTheme.typography.bodyMedium,
-                             color = MaterialTheme.colorScheme.primary,
+                            cur.fingerprint,
+                             style = MaterialTheme.typography.titleMedium.copy(fontFamily = FontFamily.Monospace),
                         )
                     }
-                    when {
-                        // Both configured: +AGE is what the send path uses, so the keyed scheme's key is
-                        // dormant. Say so plainly instead of showing that key's safety number as if it were
-                        // the active one (the +AGE safety number lives in the +AGE panel below).
-                        ageInfo.enabled && cur != null -> Text(
-                            stringResource(R.string.enc_age_dormant_key, cur.scheme.displayName),
-                             style = MaterialTheme.typography.bodySmall,
-                             color = MaterialTheme.colorScheme.tertiary,
-                        )
-                        // OTR encrypts instead of the saved key until it ends; its fingerprints are in its panel.
-                        otrOn && cur != null -> Text(
-                            stringResource(R.string.enc_otr_dormant_key, cur.scheme.displayName),
-                             style = MaterialTheme.typography.bodySmall,
-                             color = MaterialTheme.colorScheme.tertiary,
-                        )
-                        // A keyed scheme is active (no +AGE): show its safety number to compare out of band.
-                        cur != null -> {
-                            Text(stringResource(R.string.enc_safety_number), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                            SelectionContainer {
-                                Text(
-                                    cur.fingerprint,
-                                     style = MaterialTheme.typography.titleMedium.copy(fontFamily = FontFamily.Monospace),
-                                )
-                            }
-                            Text(
-                                stringResource(R.string.enc_verify_match),
-                                 style = MaterialTheme.typography.bodySmall,
-                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                    }
-                }
-
-                HorizontalDivider()
-
-                // ── Scheme picker ─────────────────────────────────────────────────
-                Text(stringResource(R.string.enc_cipher), style = MaterialTheme.typography.labelMedium)
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-                    FilterChip(
-                        modifier = Modifier.focusHighlight(),
-                        selected = pickedScheme == E2eScheme.AGM,
-                        onClick = { pickedScheme = E2eScheme.AGM; importError = null },
-                        label = { Text("AES-GCM") },
-                               leadingIcon = if (pickedScheme == E2eScheme.AGM) {
-                                   { Icon(Icons.Default.Lock, contentDescription = null, modifier = Modifier.size(FilterChipDefaults.IconSize)) }
-                               } else null,
-                    )
-                    FilterChip(
-                        modifier = Modifier.focusHighlight(),
-                        selected = pickedScheme == E2eScheme.AGE,
-                        onClick = { pickedScheme = E2eScheme.AGE; importError = null },
-                        label = { Text("+AGE") },
-                               leadingIcon = if (pickedScheme == E2eScheme.AGE) {
-                                   { Text("🛡", Modifier.clearAndSetSemantics {}) }
-                               } else null,
-                    )
-                    FilterChip(
-                        modifier = Modifier.focusHighlight(),
-                        selected = pickedScheme == E2eScheme.BLOWFISH,
-                        onClick = { pickedScheme = E2eScheme.BLOWFISH; importError = null },
-                        label = { Text("FiSH") },
-                    )
-                    if (isPrivate) {
-                        FilterChip(
-                            modifier = Modifier.focusHighlight(),
-                            selected = pickedScheme == E2eScheme.OTR,
-                            onClick = { pickedScheme = E2eScheme.OTR; importError = null },
-                            label = { Text("OTR") },
-                        )
-                    }
-                }
-                when (pickedScheme) {
-                    E2eScheme.AGM -> Text(
-                        stringResource(R.string.enc_agm_desc),
-                         style = MaterialTheme.typography.bodySmall,
-                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    E2eScheme.AGE -> Text(
-                        stringResource(R.string.enc_age_desc),
-                         style = MaterialTheme.typography.bodySmall,
-                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    E2eScheme.BLOWFISH -> Text(
-                        stringResource(R.string.enc_fish_desc),
-                         style = MaterialTheme.typography.bodySmall,
-                         color = MaterialTheme.colorScheme.tertiary,
-                    )
-                    E2eScheme.OTR -> Text(
-                        stringResource(R.string.enc_otr_desc),
-                         style = MaterialTheme.typography.bodySmall,
-                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-
-                HorizontalDivider()
-
-                // ── Per-scheme controls ───────────────────────────────────────────
-                when (pickedScheme) {
-                    E2eScheme.AGM -> AgmControls(
-                        ctx = ctx,
-                        cur = if (cur?.scheme == E2eScheme.AGM) cur else null,
-                                                 revealKey = revealKey,
-                                                 onRevealKey = { revealKey = true },
-                                                 importText = importText,
-                                                 onImportTextChange = { importText = it; importError = null },
-                                                 importError = importError,
-                                                 onPasteFromClipboard = {
-                                                     val cm = ctx.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
-                                                     val pasted = cm?.primaryClip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.text?.toString().orEmpty()
-                                                     if (pasted.isNotBlank()) {
-                                                         importText = pasted
-                                                         importError = null
-                                                     }
-                                                 },
-                                                 onImport = {
-                                                     when (val r = viewModel.importE2eKey(networkId, target, importText)) {
-                                                         is IrcViewModel.E2eImportResult.Success -> resync()
-                                                         is IrcViewModel.E2eImportResult.Failure -> { importError = r.reason }
-                                                     }
-                                                 },
-                    )
-                    E2eScheme.AGE -> AgeControls(
-                        ctx = ctx,
-                        target = target,
-                        info = ageInfo,
-                        onEnable = { viewModel.enableAge(networkId, target); resync() },
-                        onDisable = { viewModel.disableAge(networkId, target); resync() },
-                        onVerify = { viewModel.markAgeContactVerified(networkId, target); resync() },
-                    )
-                    E2eScheme.BLOWFISH -> BlowfishControls(
-                        ctx = ctx,
-                        cur = if (cur?.scheme == E2eScheme.BLOWFISH) cur else null,
-                                                           passphrase = blowfishPassphrase,
-                                                           onPassphraseChange = { blowfishPassphrase = it; importError = null },
-                                                           revealKey = revealKey,
-                                                           onRevealKey = { revealKey = true },
-                                                           importError = importError,
-                                                           onPasteFromClipboard = {
-                                                               val cm = ctx.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
-                                                               val pasted = cm?.primaryClip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.text?.toString().orEmpty()
-                                                               if (pasted.isNotBlank()) {
-                                                                   blowfishPassphrase = pasted
-                                                                   importError = null
-                                                               }
-                                                           },
-                                                           onSetPassphrase = {
-                                                               when (val r = viewModel.setE2eBlowfishPassphrase(networkId, target, blowfishPassphrase)) {
-                                                                   is IrcViewModel.E2eImportResult.Success -> resync()
-                                                                   is IrcViewModel.E2eImportResult.Failure -> { importError = r.reason }
-                                                               }
-                                                           },
-                    )
-                    E2eScheme.OTR -> OtrControls(
-                        target = target,
-                        info = otrInfo,
-                        stateWords = viewModel.otrStateWords(otrInfo),
-                        onStart = { viewModel.otrStart(networkId, target) },
-                        onEnd = { viewModel.otrEnd(networkId, target) },
-                        onTrust = { viewModel.otrSetTrusted(networkId, target, it) },
-                        onVerify = { q, a -> viewModel.otrVerify(networkId, target, q, a) },
-                        onAnswer = { viewModel.otrAnswer(networkId, target, it) },
-                    )
-                }
-
-                // ── Manage existing keyed scheme (regenerate / clear) ─────────────
-                val curManage = current
-                if (curManage != null && !pendingClear && !pendingRegen) {
-                    HorizontalDivider()
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-                        if (curManage.scheme == E2eScheme.AGM) {
-                            KitButton(label = stringResource(R.string.enc_regen), onClick = { pendingRegen = true }, modifier = Modifier.weight(1f))
-                        }
-                        KitButton(
-                            label = stringResource(R.string.clear),
-                            onClick = { pendingClear = true },
-                            modifier = Modifier.weight(1f),
-                            destructive = true,
-                        )
-                    }
-                }
-                if (pendingRegen) {
-                    HorizontalDivider()
-                    val regenText = stringResource(R.string.enc_regen_confirm)
                     Text(
-                        regenText,
+                        stringResource(R.string.enc_verify_match),
                          style = MaterialTheme.typography.bodySmall,
-                         color = MaterialTheme.colorScheme.error,
-                         modifier = Modifier.announcedError(regenText),
+                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-                        KitButton(label = stringResource(R.string.cancel), onClick = { pendingRegen = false }, modifier = Modifier.weight(1f))
-                        KitButton(label = stringResource(R.string.confirm), onClick = {
-                                val info = viewModel.generateE2eKey(networkId, target)
-                                current = info
-                                revealKey = true
-                                pendingRegen = false
-                            }, modifier = Modifier.weight(1f), style = ButtonStyle.FILLED)
-                    }
-                }
-                if (pendingClear) {
-                    HorizontalDivider()
-                    val clearText = stringResource(R.string.enc_clear_confirm, targetKind(target))
-                    Text(
-                        clearText,
-                         style = MaterialTheme.typography.bodySmall,
-                         color = MaterialTheme.colorScheme.error,
-                         modifier = Modifier.announcedError(clearText),
-                    )
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-                        KitButton(label = stringResource(R.string.cancel), onClick = { pendingClear = false }, modifier = Modifier.weight(1f))
-                        KitButton(label = stringResource(R.string.confirm), onClick = {
-                                viewModel.clearE2eKeyForTarget(networkId, target)
-                                resync()
-                            }, modifier = Modifier.weight(1f), style = ButtonStyle.FILLED)
-                    }
                 }
             }
-        },
-        confirmButton = {
-            // Only the AGM "first key" action lives in the button row.
-            val cur = current
-            if (cur == null && pickedScheme == E2eScheme.AGM) {
-                KitButton(label = stringResource(R.string.enc_generate_key), onClick = {
-                    val info = viewModel.generateE2eKey(networkId, target)
-                    current = info
-                    revealKey = true
-                }, modifier = Modifier.tvInitialFocus(), style = ButtonStyle.FILLED)
+        }
+
+        HorizontalDivider()
+
+        // ── Scheme picker ─────────────────────────────────────────────────
+        Text(stringResource(R.string.enc_cipher), style = MaterialTheme.typography.labelMedium)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+            FilterChip(
+                modifier = Modifier.focusHighlight(),
+                selected = pickedScheme == E2eScheme.AGM,
+                onClick = { pickedScheme = E2eScheme.AGM; importError = null },
+                label = { Text("AES-GCM") },
+                       leadingIcon = if (pickedScheme == E2eScheme.AGM) {
+                           { Icon(Icons.Default.Lock, contentDescription = null, modifier = Modifier.size(FilterChipDefaults.IconSize)) }
+                       } else null,
+            )
+            FilterChip(
+                modifier = Modifier.focusHighlight(),
+                selected = pickedScheme == E2eScheme.AGE,
+                onClick = { pickedScheme = E2eScheme.AGE; importError = null },
+                label = { Text("+AGE") },
+                       leadingIcon = if (pickedScheme == E2eScheme.AGE) {
+                           { Text("🛡", Modifier.clearAndSetSemantics {}) }
+                       } else null,
+            )
+            FilterChip(
+                modifier = Modifier.focusHighlight(),
+                selected = pickedScheme == E2eScheme.BLOWFISH,
+                onClick = { pickedScheme = E2eScheme.BLOWFISH; importError = null },
+                label = { Text("FiSH") },
+            )
+            if (isPrivate) {
+                FilterChip(
+                    modifier = Modifier.focusHighlight(),
+                    selected = pickedScheme == E2eScheme.OTR,
+                    onClick = { pickedScheme = E2eScheme.OTR; importError = null },
+                    label = { Text("OTR") },
+                )
             }
-        },
-        dismissButton = {
-            KitButton(label = stringResource(R.string.close), onClick = {
-                pendingClear = false
-                pendingRegen = false
-                onDismiss()
-            }, style = ButtonStyle.TEXT)
-        },
-    )
+        }
+        when (pickedScheme) {
+            E2eScheme.AGM -> Text(
+                stringResource(R.string.enc_agm_desc),
+                 style = MaterialTheme.typography.bodySmall,
+                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            E2eScheme.AGE -> Text(
+                stringResource(R.string.enc_age_desc),
+                 style = MaterialTheme.typography.bodySmall,
+                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            E2eScheme.BLOWFISH -> Text(
+                stringResource(R.string.enc_fish_desc),
+                 style = MaterialTheme.typography.bodySmall,
+                 color = MaterialTheme.colorScheme.tertiary,
+            )
+            E2eScheme.OTR -> Text(
+                stringResource(R.string.enc_otr_desc),
+                 style = MaterialTheme.typography.bodySmall,
+                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+
+        HorizontalDivider()
+
+        // ── Per-scheme controls ───────────────────────────────────────────
+        when (pickedScheme) {
+            E2eScheme.AGM -> AgmControls(
+                ctx = ctx,
+                cur = if (cur?.scheme == E2eScheme.AGM) cur else null,
+                                         revealKey = revealKey,
+                                         onRevealKey = { revealKey = true },
+                                         importText = importText,
+                                         onImportTextChange = { importText = it; importError = null },
+                                         importError = importError,
+                                         onPasteFromClipboard = {
+                                             val cm = ctx.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
+                                             val pasted = cm?.primaryClip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.text?.toString().orEmpty()
+                                             if (pasted.isNotBlank()) {
+                                                 importText = pasted
+                                                 importError = null
+                                             }
+                                         },
+                                         onImport = {
+                                             when (val r = viewModel.importE2eKey(networkId, target, importText)) {
+                                                 is IrcViewModel.E2eImportResult.Success -> resync()
+                                                 is IrcViewModel.E2eImportResult.Failure -> { importError = r.reason }
+                                             }
+                                         },
+            )
+            E2eScheme.AGE -> AgeControls(
+                ctx = ctx,
+                target = target,
+                info = ageInfo,
+                onEnable = { viewModel.enableAge(networkId, target); resync() },
+                onDisable = { viewModel.disableAge(networkId, target); resync() },
+                onVerify = { viewModel.markAgeContactVerified(networkId, target); resync() },
+            )
+            E2eScheme.BLOWFISH -> BlowfishControls(
+                ctx = ctx,
+                cur = if (cur?.scheme == E2eScheme.BLOWFISH) cur else null,
+                                                   passphrase = blowfishPassphrase,
+                                                   onPassphraseChange = { blowfishPassphrase = it; importError = null },
+                                                   revealKey = revealKey,
+                                                   onRevealKey = { revealKey = true },
+                                                   importError = importError,
+                                                   onPasteFromClipboard = {
+                                                       val cm = ctx.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
+                                                       val pasted = cm?.primaryClip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.text?.toString().orEmpty()
+                                                       if (pasted.isNotBlank()) {
+                                                           blowfishPassphrase = pasted
+                                                           importError = null
+                                                       }
+                                                   },
+                                                   onSetPassphrase = {
+                                                       when (val r = viewModel.setE2eBlowfishPassphrase(networkId, target, blowfishPassphrase)) {
+                                                           is IrcViewModel.E2eImportResult.Success -> resync()
+                                                           is IrcViewModel.E2eImportResult.Failure -> { importError = r.reason }
+                                                       }
+                                                   },
+            )
+            E2eScheme.OTR -> OtrControls(
+                target = target,
+                info = otrInfo,
+                stateWords = viewModel.otrStateWords(otrInfo),
+                onStart = { viewModel.otrStart(networkId, target) },
+                onEnd = { viewModel.otrEnd(networkId, target) },
+                onTrust = { viewModel.otrSetTrusted(networkId, target, it) },
+                onVerify = { q, a -> viewModel.otrVerify(networkId, target, q, a) },
+                onAnswer = { viewModel.otrAnswer(networkId, target, it) },
+            )
+        }
+
+        // ── Manage existing keyed scheme (regenerate / clear) ─────────────
+        val curManage = current
+        if (curManage != null && !pendingClear && !pendingRegen) {
+            HorizontalDivider()
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                if (curManage.scheme == E2eScheme.AGM) {
+                    KitButton(label = stringResource(R.string.enc_regen), onClick = { pendingRegen = true }, modifier = Modifier.weight(1f))
+                }
+                KitButton(
+                    label = stringResource(R.string.clear),
+                    onClick = { pendingClear = true },
+                    modifier = Modifier.weight(1f),
+                    destructive = true,
+                )
+            }
+        }
+        if (pendingRegen) {
+            HorizontalDivider()
+            val regenText = stringResource(R.string.enc_regen_confirm)
+            Text(
+                regenText,
+                 style = MaterialTheme.typography.bodySmall,
+                 color = MaterialTheme.colorScheme.error,
+                 modifier = Modifier.announcedError(regenText),
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                KitButton(label = stringResource(R.string.cancel), onClick = { pendingRegen = false }, modifier = Modifier.weight(1f))
+                KitButton(label = stringResource(R.string.confirm), onClick = {
+                        val info = viewModel.generateE2eKey(networkId, target)
+                        current = info
+                        revealKey = true
+                        pendingRegen = false
+                    }, modifier = Modifier.weight(1f), style = ButtonStyle.FILLED)
+            }
+        }
+        if (pendingClear) {
+            HorizontalDivider()
+            val clearText = stringResource(R.string.enc_clear_confirm, targetKind(target))
+            Text(
+                clearText,
+                 style = MaterialTheme.typography.bodySmall,
+                 color = MaterialTheme.colorScheme.error,
+                 modifier = Modifier.announcedError(clearText),
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                KitButton(label = stringResource(R.string.cancel), onClick = { pendingClear = false }, modifier = Modifier.weight(1f))
+                KitButton(label = stringResource(R.string.confirm), onClick = {
+                        viewModel.clearE2eKeyForTarget(networkId, target)
+                        resync()
+                    }, modifier = Modifier.weight(1f), style = ButtonStyle.FILLED)
+            }
+        }
+    
+        }
+    }
 }
 
 @Composable

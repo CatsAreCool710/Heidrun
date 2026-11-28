@@ -67,57 +67,45 @@ fun PasteGuardDialog(req: PasteGuardRequest, onChoice: (PasteChoice) -> Unit) {
         req.text.lines().filter { it.isNotBlank() }.take(4).joinToString("\n") { stripIrcFormatting(it).take(120) }
     }
     val seconds = ((req.waitMs + 999) / 1000).toInt()
-    AlertDialog(
-        onDismissRequest = { if (!req.uploading) onChoice(PasteChoice.CANCEL) },
-        title = { Text(pluralStringResource(R.plurals.paste_guard_title, req.lines, req.lines)) },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text(
-                    when {
-                        req.batched -> stringResource(R.string.paste_guard_batched)
-                        seconds >= 5 -> pluralStringResource(R.plurals.paste_guard_slow, seconds, seconds)
-                        else -> stringResource(R.string.paste_guard_body)
-                    },
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-                Box(
-                    Modifier
-                        .fillMaxWidth()
-                        .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(6.dp))
-                        .padding(8.dp)
-                ) {
-                    Text(
-                        preview,
-                        style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
-                        maxLines = 4,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-                if (req.uploading) {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        CircularProgressIndicator(Modifier.size(20.dp).clearAndSetSemantics {}, strokeWidth = 2.dp)
-                        Text(stringResource(R.string.paste_uploading), style = MaterialTheme.typography.bodyMedium)
-                    }
-                } else {
-                    if (req.canUpload) {
-                        KitButton(label = stringResource(R.string.paste_upload), onClick = { onChoice(PasteChoice.UPLOAD) }, modifier = Modifier.fillMaxWidth().tvInitialFocus(), style = ButtonStyle.FILLED)
-                    }
-                    KitButton(label = pluralStringResource(R.plurals.paste_send_lines, req.lines, req.lines), onClick = { onChoice(PasteChoice.SEND_LINES) }, modifier = Modifier.fillMaxWidth())
-                    KitButton(label = stringResource(R.string.paste_one_line), onClick = { onChoice(PasteChoice.ONE_LINE) }, modifier = Modifier.fillMaxWidth())
-                    if (req.suggestPasteService) {
-                        Text(
-                            stringResource(R.string.paste_no_upload_hint),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                }
-            }
-        },
-        confirmButton = {
-            KitButton(label = stringResource(R.string.cancel), onClick = { onChoice(PasteChoice.CANCEL) }, enabled = !req.uploading, style = ButtonStyle.TEXT)
-        },
-    )
+    ChoiceDialog(
+        title = pluralStringResource(R.plurals.paste_guard_title, req.lines, req.lines),
+        onDismiss = { onChoice(PasteChoice.CANCEL) },
+        choices = listOfNotNull(
+            if (req.canUpload) DialogAction(stringResource(R.string.paste_upload)) { onChoice(PasteChoice.UPLOAD) } else null,
+            DialogAction(pluralStringResource(R.plurals.paste_send_lines, req.lines, req.lines)) { onChoice(PasteChoice.SEND_LINES) },
+            DialogAction(stringResource(R.string.paste_one_line)) { onChoice(PasteChoice.ONE_LINE) },
+        ),
+        busy = if (req.uploading) stringResource(R.string.paste_uploading) else null,
+    ) {
+        Text(
+            when {
+                req.batched -> stringResource(R.string.paste_guard_batched)
+                seconds >= 5 -> pluralStringResource(R.plurals.paste_guard_slow, seconds, seconds)
+                else -> stringResource(R.string.paste_guard_body)
+            },
+            style = MaterialTheme.typography.bodyMedium,
+        )
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(6.dp))
+                .padding(8.dp)
+        ) {
+            Text(
+                preview,
+                style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
+                maxLines = 4,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        if (!req.uploading && req.suggestPasteService) {
+            Text(
+                stringResource(R.string.paste_no_upload_hint),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
 }
 
 /**

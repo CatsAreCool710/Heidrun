@@ -21,6 +21,8 @@ package com.boxlabs.hexdroid.ui
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -38,6 +40,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -64,20 +67,24 @@ class FormScope internal constructor(val tried: Boolean)
  * Cancel never sits between two choices that go together. Long content scrolls, unless
  * [scroll] is false for content that is itself a list. On a TV, focus starts on [confirm], or on
  * Cancel when [confirm] is destructive, so a press of OK can't delete by accident; with
- * [contentTakesFocus], a field in the content asks for it instead.
+ * [contentTakesFocus], a field in the content asks for it instead. [confirm] may be null for a
+ * dialog with only Cancel (or [dismissLabel]) and [actions], which go between Cancel and [confirm].
  */
 @Composable
 fun KitDialog(
     title: String,
     onDismiss: () -> Unit,
-    confirm: DialogAction,
+    confirm: DialogAction?,
     secondary: DialogAction? = null,
     dismissLabel: String = stringResource(R.string.cancel),
     icon: ImageVector? = null,
     scroll: Boolean = true,
     contentTakesFocus: Boolean = false,
+    actions: List<DialogAction> = emptyList(),
     content: @Composable FormScope.() -> Unit,
 ) {
+    // Between Cancel and the main button, in the order given.
+    val middle = listOfNotNull(secondary) + actions
     var tried by remember { mutableStateOf(false) }
     var blocked by remember { mutableStateOf<String?>(null) }
     fun press(a: DialogAction) {
@@ -101,14 +108,15 @@ fun KitDialog(
                 blocked?.let { Text(it, color = MaterialTheme.colorScheme.error, modifier = Modifier.announcedError(it)) }
             }
         },
-        confirmButton = { DialogButton(confirm, first = !contentTakesFocus && !confirm.destructive) { press(confirm) } },
+        confirmButton = { confirm?.let { c -> DialogButton(c, first = !contentTakesFocus && !c.destructive) { press(c) } } },
         dismissButton = {
             Row {
                 TextButton(
                     onClick = onDismiss,
-                    modifier = (if (!contentTakesFocus && confirm.destructive) Modifier.tvInitialFocus() else Modifier).focusHighlight(RoundedCornerShape(50)),
+                    // On a TV, focus starts here when the main button is destructive, or there's none.
+                    modifier = (if (!contentTakesFocus && (confirm == null || confirm.destructive)) Modifier.tvInitialFocus() else Modifier).focusHighlight(RoundedCornerShape(50)),
                 ) { Text(dismissLabel) }
-                secondary?.let { s -> DialogButton(s, first = false) { press(s) } }
+                middle.forEach { a -> DialogButton(a, first = false) { press(a) } }
             }
         },
     )
@@ -173,6 +181,58 @@ fun InfoDialog(
                 onClick = onDismiss,
                 modifier = (if (contentTakesFocus) Modifier else Modifier.tvInitialFocus()).focusHighlight(RoundedCornerShape(50)),
             ) { Text(closeLabel) }
+        },
+    )
+}
+
+/**
+ * Asks how to do something, offering [choices] as full-width buttons, the first the usual one:
+ * filled, and where a TV's focus starts. [content] says what's being asked about. While [busy],
+ * the choices give way to a spinner and [busy] itself, read out as it appears, and the dialog
+ * can't be closed until it's done.
+ */
+@Composable
+fun ChoiceDialog(
+    title: String,
+    onDismiss: () -> Unit,
+    choices: List<DialogAction>,
+    busy: String? = null,
+    dismissLabel: String = stringResource(R.string.cancel),
+    content: @Composable () -> Unit = {},
+) {
+    AlertDialog(
+        onDismissRequest = { if (busy == null) onDismiss() },
+        title = { Text(title, modifier = Modifier.semantics { heading() }) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                content()
+                if (busy != null) {
+                    Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        androidx.compose.material3.CircularProgressIndicator(
+                            Modifier.size(20.dp).clearAndSetSemantics {}, strokeWidth = 2.dp,
+                        )
+                        Text(busy, modifier = Modifier.announcedError(busy))
+                    }
+                } else {
+                    choices.forEachIndexed { i, c ->
+                        KitButton(
+                            label = c.label,
+                            onClick = c.onClick,
+                            modifier = Modifier.fillMaxWidth().then(if (i == 0) Modifier.tvInitialFocus() else Modifier),
+                            style = if (i == 0) ButtonStyle.FILLED else ButtonStyle.OUTLINED,
+                            destructive = c.destructive,
+                        )
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(
+                onClick = onDismiss,
+                // Waits for the work under way; the busy line above says what it is.
+                enabled = busy == null,
+                modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
+            ) { Text(dismissLabel) }
         },
     )
 }

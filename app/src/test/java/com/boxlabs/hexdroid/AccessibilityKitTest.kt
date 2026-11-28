@@ -34,11 +34,7 @@ class AccessibilityKitTest {
 
     /** Files that may build their own, how many, and why. */
     private val dialogs = mapOf(
-        "ui/KitDialogs.kt" to 2,           // the kit's own
-        "ui/ComposerDialogs.kt" to 1,      // the paste guard: its choices are its content, and Cancel waits while uploading
-        "ui/EncryptionDialog.kt" to 1,     // a control panel whose button row changes with the scheme
-        "ui/KeyCaptureDialog.kt" to 1,     // its content takes every key pressed
-        "ui/RegistrationDialog.kt" to 1,   // a flow whose buttons change at each step
+        "ui/KitDialogs.kt" to 3, // the kit's own: KitDialog, InfoDialog, ChoiceDialog
     )
     private val toggles = mapOf(
         "ui/KitRows.kt" to 2, // the kit's own
@@ -65,7 +61,7 @@ class AccessibilityKitTest {
      * to the kit, lower its count.
      */
     private val rawButtons = mapOf(
-        "ui/KitButtons.kt" to 4, "ui/KitDialogs.kt" to 3, "ui/KitStructure.kt" to 1,  // the kit's own
+        "ui/KitButtons.kt" to 4, "ui/KitDialogs.kt" to 4, "ui/KitStructure.kt" to 1,  // the kit's own
     )
     private val rawFields = mapOf(
         "ui/KitFields.kt" to 1, "ui/KitRows.kt" to 1, // the kit's own

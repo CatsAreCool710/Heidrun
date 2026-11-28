@@ -78,49 +78,48 @@ internal fun KeyCaptureDialog(
         if (other != null) stringResource(R.string.key_pressed_used, combo.describe(), other)
         else stringResource(R.string.key_pressed, combo.describe())
     }
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.key_change_title)) },
-        text = {
-            Column(
-                Modifier
-                    .fillMaxWidth()
-                    .focusRequester(focus)
-                    .focusHighlight()
-                    .focusable()
-                    .onPreviewKeyEvent { ev ->
-                        if (ev.type != KeyEventType.KeyDown) return@onPreviewKeyEvent true
-                        val plain = !ev.isCtrlPressed && !ev.isAltPressed && !ev.isShiftPressed && !ev.isMetaPressed
-                        if (plain && ev.key == Key.Escape) { onDismiss(); return@onPreviewKeyEvent true }
-                        // Plain Tab still moves on, so the buttons can be reached from the keyboard.
-                        if (plain && ev.key == Key.Tab) return@onPreviewKeyEvent false
-                        KeyCombo.of(ev.isCtrlPressed, ev.isAltPressed, ev.isShiftPressed, ev.isMetaPressed, ev.key.nativeKeyCode)
-                            ?.let { pressed = it }
-                        true
-                    }
-            ) {
-                Text(prompt)
-                val heardText = heard ?: stringResource(R.string.key_waiting)
-                Text(
-                    heardText,
-                    style = MaterialTheme.typography.titleMedium,
-                    // A live region is only read reliably with its text as contentDescription too (issue 225780131).
-                    modifier = Modifier.padding(top = 12.dp).semantics {
-                        contentDescription = heardText
-                        liveRegion = LiveRegionMode.Polite
-                    },
-                )
-            }
-        },
-        confirmButton = {
-            KitButton(label = stringResource(R.string.save), onClick = { pressed?.let(onSave) }, enabled = pressed != null, style = ButtonStyle.TEXT)
-        },
-        dismissButton = {
-            Column {
-                KitButton(label = stringResource(R.string.key_reset), onClick = onReset, style = ButtonStyle.TEXT)
-                KitButton(label = stringResource(R.string.key_turn_off), onClick = onTurnOff, style = ButtonStyle.TEXT)
-                KitButton(label = stringResource(R.string.cancel), onClick = onDismiss, style = ButtonStyle.TEXT)
-            }
-        },
-    )
+    // Focus starts in the capture area, which takes every key pressed; Tab still moves on.
+    KitDialog(
+        title = stringResource(R.string.key_change_title),
+        onDismiss = onDismiss,
+        contentTakesFocus = true,
+        actions = listOf(
+            DialogAction(stringResource(R.string.key_reset), onClick = onReset),
+            DialogAction(stringResource(R.string.key_turn_off), onClick = onTurnOff),
+        ),
+        confirm = DialogAction(
+            stringResource(R.string.save),
+            blockedBy = if (pressed == null) stringResource(R.string.key_waiting) else null,
+        ) { pressed?.let(onSave) },
+    ) {
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .focusRequester(focus)
+                .focusHighlight()
+                .focusable()
+                .onPreviewKeyEvent { ev ->
+                    if (ev.type != KeyEventType.KeyDown) return@onPreviewKeyEvent true
+                    val plain = !ev.isCtrlPressed && !ev.isAltPressed && !ev.isShiftPressed && !ev.isMetaPressed
+                    if (plain && ev.key == Key.Escape) { onDismiss(); return@onPreviewKeyEvent true }
+                    // Plain Tab still moves on, so the buttons can be reached from the keyboard.
+                    if (plain && ev.key == Key.Tab) return@onPreviewKeyEvent false
+                    KeyCombo.of(ev.isCtrlPressed, ev.isAltPressed, ev.isShiftPressed, ev.isMetaPressed, ev.key.nativeKeyCode)
+                        ?.let { pressed = it }
+                    true
+                }
+        ) {
+            Text(prompt)
+            val heardText = heard ?: stringResource(R.string.key_waiting)
+            Text(
+                heardText,
+                style = MaterialTheme.typography.titleMedium,
+                // A live region is only read reliably with its text as contentDescription too (issue 225780131).
+                modifier = Modifier.padding(top = 12.dp).semantics {
+                    contentDescription = heardText
+                    liveRegion = LiveRegionMode.Polite
+                },
+            )
+        }
+    }
 }

@@ -92,145 +92,135 @@ fun RegistrationDialog(
     val emailOk = !emailRequired || email.isNotBlank()
     val canRegister = passwordsMatch && emailOk
 
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.register_title)) },
-        text = {
-            Column(
-                Modifier.verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                when (phase) {
-                    RegPhase.SUCCESS -> {
-                        val yourAccount = stringResource(R.string.register_your_account)
-                        val acctLabel = reg?.account ?: account.ifBlank { yourAccount }
-                        val successText = stringResource(R.string.register_success, acctLabel)
-                        Text(
-                            successText,
-                            style = MaterialTheme.typography.bodyMedium,
-                            modifier = Modifier.announcedError(successText),
-                        )
-                        reg?.message?.let {
-                            Text(it, style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        }
-                        if (password.isNotEmpty()) {
-                            CheckRow(stringResource(R.string.register_save_password), savePassword, { savePassword = it })
-                        }
-                    }
-
-                    RegPhase.VERIFY_REQUIRED -> {
-                        val verifyText = reg?.message ?: stringResource(R.string.register_verify_prompt)
-                        Text(
-                            verifyText,
-                            style = MaterialTheme.typography.bodyMedium,
-                            modifier = Modifier.announcedError(verifyText),
-                        )
-                        KitField(
-                            value = code,
-                            onValueChange = { code = it },
-                            label = stringResource(R.string.register_code),
-                            modifier = Modifier.tvInitialFocus(),
-                            kind = FieldKind.PLAIN,
-                            imeAction = ImeAction.Done,
-                        )
-                    }
-
-                    else -> {
-                        if (phase == RegPhase.FAILED) {
-                            val failedText = reg?.message ?: stringResource(R.string.register_failed)
-                            Text(
-                                failedText,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.error,
-                                modifier = Modifier.announcedError(failedText),
-                            )
-                        }
-                        Text(
-                            stringResource(R.string.register_subtitle),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                        if (customName) {
-                            KitField(
-                                value = account,
-                                onValueChange = { account = it },
-                                label = stringResource(R.string.register_account_optional),
-                                kind = FieldKind.PLAIN,
-                                imeAction = ImeAction.Next,
-                            )
-                        }
-                        KitField(
-                            value = email,
-                            onValueChange = { email = it },
-                            label = stringResource(if (emailRequired) R.string.register_email_required else R.string.register_email_optional),
-                            kind = FieldKind.EMAIL,
-                            error = if (emailRequired && email.isBlank()) stringResource(R.string.register_email_missing) else null,
-                            imeAction = ImeAction.Next,
-                        )
-                        KitField(
-                            value = password,
-                            onValueChange = { password = it },
-                            label = stringResource(R.string.register_password),
-                            kind = FieldKind.PASSWORD,
-                            imeAction = ImeAction.Next,
-                        )
-                        var showConfirm by remember { mutableStateOf(false) }
-                        KitField(
-                            value = confirm,
-                            onValueChange = { confirm = it },
-                            label = stringResource(R.string.register_password_confirm),
-                            kind = FieldKind.PASSWORD,
-                            error = if (confirm.isNotEmpty() && confirm != password) stringResource(R.string.register_password_mismatch) else null,
-                            imeAction = ImeAction.Done,
-                        )
-                    }
+    val missing = when {
+        !emailOk -> stringResource(R.string.register_email_missing)
+        password.isEmpty() -> stringResource(R.string.kit_needed, stringResource(R.string.register_password))
+        !passwordsMatch -> stringResource(R.string.register_password_mismatch)
+        else -> null
+    }
+    val close = {
+        viewModel.clearRegState(networkId)
+        onDismiss()
+    }
+    // One button for each step: register, then verify if the server asks, then done.
+    KitDialog(
+        title = stringResource(R.string.register_title),
+        onDismiss = close,
+        // The verification code's field takes a TV's first focus.
+        contentTakesFocus = phase == RegPhase.VERIFY_REQUIRED,
+        dismissLabel = stringResource(if (phase == RegPhase.SUCCESS) R.string.close else R.string.cancel),
+        confirm = when (phase) {
+            RegPhase.SUCCESS -> DialogAction(stringResource(R.string.done)) {
+                if (savePassword && password.isNotEmpty()) {
+                    val acct = (reg?.account ?: account).trim()
+                    viewModel.saveSaslCredentialsAfterRegister(networkId, acct, password.trim())
                 }
+                close()
+            }
+            RegPhase.VERIFY_REQUIRED -> DialogAction(
+                stringResource(R.string.register_verify_action),
+                blockedBy = if (code.isBlank()) stringResource(R.string.kit_needed, stringResource(R.string.register_code)) else null,
+            ) { viewModel.verifyAccount(networkId, reg?.account ?: account, code.trim()) }
+            else -> DialogAction(stringResource(R.string.register_action), blockedBy = missing) {
+                viewModel.registerAccount(
+                    networkId,
+                    if (customName) account.trim() else "",
+                    email.trim(),
+                    password.trim(),
+                )
             }
         },
-        confirmButton = {
+    ) {
+        Column(
+            Modifier,
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
             when (phase) {
                 RegPhase.SUCCESS -> {
-                    KitButton(label = stringResource(R.string.done), onClick = {
-                            if (savePassword && password.isNotEmpty()) {
-                                val acct = (reg?.account ?: account).trim()
-                                viewModel.saveSaslCredentialsAfterRegister(networkId, acct, password.trim())
-                            }
-                            viewModel.clearRegState(networkId)
-                            onDismiss()
-                        }, style = ButtonStyle.TEXT)
+                    val yourAccount = stringResource(R.string.register_your_account)
+                    val acctLabel = reg?.account ?: account.ifBlank { yourAccount }
+                    val successText = stringResource(R.string.register_success, acctLabel)
+                    Text(
+                        successText,
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.announcedError(successText),
+                    )
+                    reg?.message?.let {
+                        Text(it, style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    if (password.isNotEmpty()) {
+                        CheckRow(stringResource(R.string.register_save_password), savePassword, { savePassword = it })
+                    }
                 }
 
                 RegPhase.VERIFY_REQUIRED -> {
-                    KitButton(label = stringResource(R.string.register_verify_action), onClick = {
-                            viewModel.verifyAccount(networkId, reg?.account ?: account, code.trim())
-                        }, enabled = code.isNotBlank(), style = ButtonStyle.TEXT)
+                    val verifyText = reg?.message ?: stringResource(R.string.register_verify_prompt)
+                    Text(
+                        verifyText,
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.announcedError(verifyText),
+                    )
+                    KitField(
+                        value = code,
+                        onValueChange = { code = it },
+                        label = stringResource(R.string.register_code),
+                        modifier = Modifier.tvInitialFocus(),
+                        kind = FieldKind.PLAIN,
+                        imeAction = ImeAction.Done,
+                    )
                 }
 
                 else -> {
-                    KitButton(
-                        label = stringResource(R.string.register_action),
-                        onClick = {
-                            viewModel.registerAccount(
-                                networkId,
-                                if (customName) account.trim() else "",
-                                email.trim(),
-                                password.trim(),
-                            )
-                        },
-                        enabled = canRegister,
-                        style = ButtonStyle.TEXT,
+                    if (phase == RegPhase.FAILED) {
+                        val failedText = reg?.message ?: stringResource(R.string.register_failed)
+                        Text(
+                            failedText,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.error,
+                            modifier = Modifier.announcedError(failedText),
+                        )
+                    }
+                    Text(
+                        stringResource(R.string.register_subtitle),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    if (customName) {
+                        KitField(
+                            value = account,
+                            onValueChange = { account = it },
+                            label = stringResource(R.string.register_account_optional),
+                            kind = FieldKind.PLAIN,
+                            imeAction = ImeAction.Next,
+                        )
+                    }
+                    KitField(
+                        value = email,
+                        onValueChange = { email = it },
+                        label = stringResource(if (emailRequired) R.string.register_email_required else R.string.register_email_optional),
+                        kind = FieldKind.EMAIL,
+                        error = if (emailRequired && email.isBlank()) stringResource(R.string.register_email_missing) else null,
+                        imeAction = ImeAction.Next,
+                    )
+                    KitField(
+                        value = password,
+                        onValueChange = { password = it },
+                        label = stringResource(R.string.register_password),
+                        kind = FieldKind.PASSWORD,
+                        imeAction = ImeAction.Next,
+                    )
+                    var showConfirm by remember { mutableStateOf(false) }
+                    KitField(
+                        value = confirm,
+                        onValueChange = { confirm = it },
+                        label = stringResource(R.string.register_password_confirm),
+                        kind = FieldKind.PASSWORD,
+                        error = if (confirm.isNotEmpty() && confirm != password) stringResource(R.string.register_password_mismatch) else null,
+                        imeAction = ImeAction.Done,
                     )
                 }
             }
-        },
-        dismissButton = {
-            KitButton(label = stringResource(
-                    if (phase == RegPhase.SUCCESS) R.string.close else R.string.cancel
-                ), onClick = {
-                    viewModel.clearRegState(networkId)
-                    onDismiss()
-                }, style = ButtonStyle.TEXT)
-        },
-    )
+        }
+    }
 }

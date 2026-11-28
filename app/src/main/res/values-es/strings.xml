@@ -750,9 +750,9 @@
     <string name="network_soju_cert">Usar el certificado de este teléfono con soju</string>
     <string name="network_soju_cert_desc">Pide a soju que recuerde el certificado con el que se conecta Heydrun, para iniciar tu sesión con él (SASL EXTERNAL) en lugar de tu contraseña. Cuando soju lo confirme, pon el mecanismo SASL de esta red en EXTERNAL. El administrador de soju debe permitir los inicios de sesión con certificado.</string>
     <string name="network_soju_share_mutes">Compartir silencios con soju</string>
-    <string name="network_soju_share_mutes_desc">Un búfer silenciado aquí o en otra app de soju, como goguma, queda silenciado en ambas (soju.im/muted). Desactivado, los silencios quedan en este teléfono. Se aplica desde la próxima conexión.</string>
+    <string name="network_soju_share_mutes_desc">Un búfer silenciado aquí o en otra app de soju, como goguma, queda silenciado en ambas (soju.im/muted). Desactivado, los silencios quedan en este teléfono.</string>
     <string name="network_soju_share_pins">Compartir fijados con soju</string>
-    <string name="network_soju_share_pins_desc">Un búfer fijado aquí o en otra app de soju, como goguma, queda fijado en ambas (soju.im/pinned). Desactivado, los fijados quedan en este teléfono. Se aplica desde la próxima conexión.</string>
+    <string name="network_soju_share_pins_desc">Un búfer fijado aquí o en otra app de soju, como goguma, queda fijado en ambas (soju.im/pinned). Desactivado, los fijados quedan en este teléfono.</string>
     <string name="network_soju_cert_list">Ver certificados guardados</string>
     <string name="network_soju_cert_unpin">Quitar el certificado de este teléfono</string>
     <string name="soju_cert_asked">Se pidió a soju que recuerde el certificado de este teléfono. Su respuesta está en los mensajes del servidor de la red.</string>

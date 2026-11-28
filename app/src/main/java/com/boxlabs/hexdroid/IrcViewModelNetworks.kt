@@ -373,6 +373,8 @@ fun IrcViewModel.saveEditingNetwork(profile: NetworkProfile, clientCertDraft: Cl
 
         repo.upsertNetwork(updated)
         repo.setLastNetworkId(updated.id)
+        // Sharing mutes or pins with soju switched: take effect on this connection now.
+        if (stored != null) applySojuSharing(updated.id, stored, updated)
         // Logs and notification channels are kept by network name; follow a rename.
         val renamedFrom = stored?.name?.takeIf { it != updated.name }
         if (renamedFrom != null) {

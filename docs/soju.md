@@ -58,7 +58,7 @@ Some things are kept on soju, so your other soju clients see the same:
 - **Mutes.** Muting a channel or private message until you turn it back on mutes it for your other soju clients too, and the other way round. A change made on one side while the other was away is kept when they next connect. A mute for a while, such as 8 hours, stays on this phone.
 - **Pins.** A channel or private message pinned to the top of its network here is pinned in your other soju clients, such as goguma, and the other way round, the same way.
 
-**Share mutes with soju** and **Share pins with soju**, in the network's settings, turn either off; it then stays on this phone. They're shown with Server type at soju bouncer, or at IRC server once soju is detected, and a change applies from the next connection.
+**Share mutes with soju** and **Share pins with soju**, in the network's settings, turn either off; it then stays on this phone. They're shown with Server type at soju bouncer, or at IRC server once soju is detected, and a change takes effect when you save.
 - **What you send.** Messages you send from another device appear here too.
 - **Channels.** soju keeps you in your channels, so joining or leaving one here does the same everywhere.
 

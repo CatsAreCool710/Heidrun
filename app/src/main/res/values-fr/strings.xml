@@ -750,9 +750,9 @@
     <string name="network_soju_cert">Utiliser le certificat de ce téléphone pour soju</string>
     <string name="network_soju_cert_desc">Demande à soju de retenir le certificat avec lequel Heydrun se connecte, pour vous identifier avec (SASL EXTERNAL) au lieu de votre mot de passe. Quand soju confirme, réglez le mécanisme SASL de ce réseau sur EXTERNAL. L\'administrateur de soju doit autoriser les connexions par certificat.</string>
     <string name="network_soju_share_mutes">Partager les sourdines avec soju</string>
-    <string name="network_soju_share_mutes_desc">Un tampon mis en sourdine ici ou dans une autre app soju, comme goguma, l\'est dans les deux (soju.im/muted). Désactivé, les sourdines restent sur ce téléphone. S\'applique dès la prochaine connexion.</string>
+    <string name="network_soju_share_mutes_desc">Un tampon mis en sourdine ici ou dans une autre app soju, comme goguma, l\'est dans les deux (soju.im/muted). Désactivé, les sourdines restent sur ce téléphone.</string>
     <string name="network_soju_share_pins">Partager les épinglés avec soju</string>
-    <string name="network_soju_share_pins_desc">Un tampon épinglé ici ou dans une autre app soju, comme goguma, l\'est dans les deux (soju.im/pinned). Désactivé, les épinglés restent sur ce téléphone. S\'applique dès la prochaine connexion.</string>
+    <string name="network_soju_share_pins_desc">Un tampon épinglé ici ou dans une autre app soju, comme goguma, l\'est dans les deux (soju.im/pinned). Désactivé, les épinglés restent sur ce téléphone.</string>
     <string name="network_soju_cert_list">Voir les certificats enregistrés</string>
     <string name="network_soju_cert_unpin">Retirer le certificat de ce téléphone</string>
     <string name="soju_cert_asked">soju a été invité à mémoriser le certificat de ce téléphone. Sa réponse est dans les messages du serveur du réseau.</string>

@@ -750,9 +750,9 @@
     <string name="network_soju_cert">Het certificaat van deze telefoon gebruiken voor soju</string>
     <string name="network_soju_cert_desc">Vraagt soju het certificaat te onthouden waarmee Heydrun verbindt, zodat het je daarmee aanmeldt (SASL EXTERNAL) in plaats van met je wachtwoord. Zet na bevestiging het SASL-mechanisme van dit netwerk op EXTERNAL. De beheerder van soju moet aanmelden met certificaten toestaan.</string>
     <string name="network_soju_share_mutes">Dempen delen met soju</string>
-    <string name="network_soju_share_mutes_desc">Een buffer die hier of in een andere soju-app zoals goguma gedempt is, is in beide gedempt (soju.im/muted). Uit blijven dempingen op deze telefoon. Geldt vanaf de volgende verbinding.</string>
+    <string name="network_soju_share_mutes_desc">Een buffer die hier of in een andere soju-app zoals goguma gedempt is, is in beide gedempt (soju.im/muted). Uit blijven dempingen op deze telefoon.</string>
     <string name="network_soju_share_pins">Vastgemaakte delen met soju</string>
-    <string name="network_soju_share_pins_desc">Een buffer die hier of in een andere soju-app zoals goguma vastgemaakt is, is in beide vastgemaakt (soju.im/pinned). Uit blijft vastmaken op deze telefoon. Geldt vanaf de volgende verbinding.</string>
+    <string name="network_soju_share_pins_desc">Een buffer die hier of in een andere soju-app zoals goguma vastgemaakt is, is in beide vastgemaakt (soju.im/pinned). Uit blijft vastmaken op deze telefoon.</string>
     <string name="network_soju_cert_list">Opgeslagen certificaten tonen</string>
     <string name="network_soju_cert_unpin">Certificaat van deze telefoon verwijderen</string>
     <string name="soju_cert_asked">soju is gevraagd het certificaat van deze telefoon te onthouden. Het antwoord staat in de serverberichten van het netwerk.</string>

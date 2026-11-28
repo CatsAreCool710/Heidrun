@@ -750,9 +750,9 @@
     <string name="network_soju_cert">Bu telefonun sertifikasını soju için kullan</string>
     <string name="network_soju_cert_desc">soju\'dan Heydrun\'un bağlandığı sertifikayı hatırlamasını ister; böylece parola yerine onunla (SASL EXTERNAL) giriş yapar. soju onaylayınca bu ağın SASL yöntemini EXTERNAL yapın. soju yöneticisinin sertifikayla girişe izin vermesi gerekir.</string>
     <string name="network_soju_share_mutes">Sessize almaları soju ile paylaş</string>
-    <string name="network_soju_share_mutes_desc">Burada ya da goguma gibi başka bir soju uygulamasında sessize alınan arabellek ikisinde de sessiz olur (soju.im/muted). Kapalıyken sessize almalar bu telefonda kalır. Bir sonraki bağlantıdan itibaren geçerlidir.</string>
+    <string name="network_soju_share_mutes_desc">Burada ya da goguma gibi başka bir soju uygulamasında sessize alınan arabellek ikisinde de sessiz olur (soju.im/muted). Kapalıyken sessize almalar bu telefonda kalır.</string>
     <string name="network_soju_share_pins">Sabitlemeleri soju ile paylaş</string>
-    <string name="network_soju_share_pins_desc">Burada ya da goguma gibi başka bir soju uygulamasında sabitlenen arabellek ikisinde de sabitlenir (soju.im/pinned). Kapalıyken sabitlemeler bu telefonda kalır. Bir sonraki bağlantıdan itibaren geçerlidir.</string>
+    <string name="network_soju_share_pins_desc">Burada ya da goguma gibi başka bir soju uygulamasında sabitlenen arabellek ikisinde de sabitlenir (soju.im/pinned). Kapalıyken sabitlemeler bu telefonda kalır.</string>
     <string name="network_soju_cert_list">Kayıtlı sertifikaları göster</string>
     <string name="network_soju_cert_unpin">Bu telefonun sertifikasını kaldır</string>
     <string name="soju_cert_asked">soju\'dan bu telefonun sertifikasını hatırlaması istendi. Yanıtı ağın sunucu mesajlarında.</string>

@@ -750,9 +750,9 @@
     <string name="network_soju_cert">Użyj certyfikatu tego telefonu dla soju</string>
     <string name="network_soju_cert_desc">Prosi soju o zapamiętanie certyfikatu, którym łączy się Heydrun, by logował cię nim (SASL EXTERNAL) zamiast hasłem. Gdy soju potwierdzi, ustaw mechanizm SASL tej sieci na EXTERNAL. Administrator soju musi zezwolić na logowanie certyfikatem.</string>
     <string name="network_soju_share_mutes">Udostępniaj wyciszenia soju</string>
-    <string name="network_soju_share_mutes_desc">Bufor wyciszony tu lub w innej aplikacji soju, np. goguma, jest wyciszony w obu (soju.im/muted). Wyłączone: wyciszenia zostają na tym telefonie. Obowiązuje od następnego połączenia.</string>
+    <string name="network_soju_share_mutes_desc">Bufor wyciszony tu lub w innej aplikacji soju, np. goguma, jest wyciszony w obu (soju.im/muted). Wyłączone: wyciszenia zostają na tym telefonie.</string>
     <string name="network_soju_share_pins">Udostępniaj przypięcia soju</string>
-    <string name="network_soju_share_pins_desc">Bufor przypięty tu lub w innej aplikacji soju, np. goguma, jest przypięty w obu (soju.im/pinned). Wyłączone: przypięcia zostają na tym telefonie. Obowiązuje od następnego połączenia.</string>
+    <string name="network_soju_share_pins_desc">Bufor przypięty tu lub w innej aplikacji soju, np. goguma, jest przypięty w obu (soju.im/pinned). Wyłączone: przypięcia zostają na tym telefonie.</string>
     <string name="network_soju_cert_list">Pokaż zapisane certyfikaty</string>
     <string name="network_soju_cert_unpin">Usuń certyfikat tego telefonu</string>
     <string name="soju_cert_asked">Poproszono soju o zapamiętanie certyfikatu tego telefonu. Odpowiedź jest w wiadomościach serwera tej sieci.</string>

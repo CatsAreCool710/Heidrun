@@ -637,6 +637,25 @@ internal fun IrcViewModel.finishMuteSync(netId: String) {
     sync.listed.clear()
 }
 
+/**
+ * Share mutes or pins with soju was switched in [before] → [after]: subscribe to the key now,
+ * which has soju list its values and the two reconciled, or unsubscribe and stop sending it.
+ * Only on a connection bound to a soju network, the only kind soju lists these to.
+ */
+internal fun IrcViewModel.applySojuSharing(netId: String, before: NetworkProfile, after: NetworkProfile) {
+    val rt = runtimes[netId] ?: return
+    val c = rt.client
+    if (c.bouncerNetId == null || !c.hasCap("draft/metadata-2") || !c.hasCap("soju.im/bouncer-networks")) return
+    fun switched(key: String, was: Boolean, now: Boolean, sync: MuteSync) {
+        if (was == now) return
+        sync.done = false
+        sync.listed.clear()
+        viewModelScope.launch { runCatching { c.sendRaw("METADATA * " + (if (now) "SUB " else "UNSUB ") + key) } }
+    }
+    switched(SOJU_MUTED_KEY, before.sojuShareMutes, after.sojuShareMutes, rt.muteSync)
+    switched(SOJU_PINNED_KEY, before.sojuSharePins, after.sojuSharePins, rt.pinSync)
+}
+
 // ── Shared pins (soju.im/pinned) ──
 //
 // As mutes are: ChannelPrefs.syncedPin holds what soju last said, and whichever side differs

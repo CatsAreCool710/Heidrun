@@ -6,9 +6,9 @@ For developers. Heydrun's screens are built from a small set of shared parts, so
 
 | Part | Use it for | File |
 |---|---|---|
-| `SwitchRow`, `CheckRow`, `RadioGroup` | Any on/off, yes/no or one-of-a-few choice | `ui/KitRows.kt` |
+| `SwitchRow`, `CheckRow`, `RadioGroup`, `ChoicePicker`, `AnnotatedChoicePicker` | Any on/off, yes/no or one-of-a-few choice, shown or in a drop-down | `ui/KitRows.kt` |
 | `KitDialog`, `DialogAction`, `ConfirmDialog`, `InfoDialog` | Every dialog, asking before what's hard to undo, and showing something with only Close | `ui/KitDialogs.kt` |
-| `KitButton`, `ButtonStyle`, `ActionRow` | Every button, and every row that does one thing | `ui/KitButtons.kt` |
+| `KitButton`, `ButtonStyle`, `StepButton`, `ActionRow` | Every button, a − or + that steps a value, and every row that does one thing | `ui/KitButtons.kt` |
 | `KitField`, `FieldKind`, `Modifier.fieldError` | Every text field, and the error of one that can't be a `KitField` | `ui/KitFields.kt` |
 | `Heading`, `MenuButton`, `ActionsMenuButton`, `Refocus` | Section titles, menus, keeping focus in place | `ui/KitStructure.kt` |
 | `feedback()`, `LocalFeedback` | Telling the user what happened, from the view model or a screen | `IrcViewModelFeedback.kt`, `ui/KitStructure.kt` |
@@ -55,7 +55,7 @@ For developers. Heydrun's screens are built from a small set of shared parts, so
 
 **Compare names as the server does.** Nicks and channels are equal when the server says so: under rfc1459, `[` is `{`'s capital. Use `sameName`, `casefoldText` or `NetConnState.fold`, never `lowercase()` or `ignoreCase`, for a name a user typed or saved.
 
-**Exceptions.** Five things aren't the kit's, because they don't fit it: the paste guard, the encryption panel, key capture, the account registration flow, and three rows with content of their own (channel modes, a network's compact switches, a script's row). `AccessibilityKitTest` lists them by file with the reason, and fails on any new hand-built dialog or switch row.
+**Exceptions.** A few things aren't the kit's, because they don't fit it: four dialogs (the paste guard, the encryption panel, key capture, the account registration flow), a script's row with its badges, the floating window's compact message box, NumberSettingField, and Load older messages, whose label gives way to a spinner. `AccessibilityKitTest` lists each by file with why, and fails on any new hand-built dialog, switch row, button, field or drop-down.
 
 ## Checking
 

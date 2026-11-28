@@ -407,7 +407,9 @@ private fun NetworkDetailPane(
 
     // Bouncer discovery only applies to a live root bouncer profile: an imported
     // per-upstream clone binds to one upstream and never sees the discovery list.
-    val showBouncer = (profile.bouncerKind == BouncerKind.SOJU || profile.bouncerKind == BouncerKind.ZNC) &&
+    // Set as ZNC or soju, or found to be one by Server type Detect automatically.
+    val showBouncer = (profile.bouncerKind == BouncerKind.SOJU || profile.bouncerKind == BouncerKind.ZNC ||
+        conn?.detectedBouncer != null) &&
         profile.bouncerNetworkName.isNullOrBlank() &&
         isConn
 

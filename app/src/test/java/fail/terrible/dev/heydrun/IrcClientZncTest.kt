@@ -51,9 +51,15 @@ class IrcClientZncTest {
         h.playback("carol 100 500")
         h.playback("dave 100 500")
         h.sync("listed")
-        val plays = h.server.pending().filter { it.startsWith("PRIVMSG *playback :PLAY") }
+        // Waited for, not read once: on a slow machine the client's lines can reach the server
+        // after it has handled the marker.
+        val play = { it: String -> it.startsWith("PRIVMSG *playback :PLAY") }
         // Channels wait for their JOIN; dave has nothing newer than when last seen.
-        assertEquals(listOf("PRIVMSG *playback :PLAY bob 1000.001", "PRIVMSG *playback :PLAY carol 0"), plays)
+        assertEquals("PRIVMSG *playback :PLAY bob 1000.001", h.server.expect(play))
+        assertEquals("PRIVMSG *playback :PLAY carol 0", h.server.expect(play))
+        // The answer to a later PING comes next, with no PLAY for dave before it.
+        h.server.send("PING :done")
+        assertEquals("PONG :done", h.server.expect { play(it) || it.startsWith("PONG") })
         // The LIST answers are used, not shown.
         assertFalse(h.events.any { it is IrcEvent.Notice && it.text.contains("900") })
     }

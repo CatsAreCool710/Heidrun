@@ -1624,7 +1624,9 @@ fun NetworkEditScreen(
                                 supportingText = if (proxyPortError) {
                                     { Text(stringResource(R.string.netedit_port_range), modifier = Modifier.announcedError(stringResource(R.string.netedit_port_range))) }
                                 } else null,
-                                modifier = Modifier.width(120.dp).focusRequester(proxyPortFocus),
+                                // A share of the row, not a fixed width, so large text and the range
+                                // error still fit.
+                                modifier = Modifier.weight(0.5f).focusRequester(proxyPortFocus),
                                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next, keyboardType = KeyboardType.Number)
                             )
                         }

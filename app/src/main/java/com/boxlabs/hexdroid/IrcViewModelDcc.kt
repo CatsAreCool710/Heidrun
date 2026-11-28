@@ -22,6 +22,7 @@ import android.net.Uri
 import android.provider.OpenableColumns
 import androidx.lifecycle.viewModelScope
 import com.boxlabs.hexdroid.IrcViewModel.DccChatSession
+import com.boxlabs.hexdroid.IrcViewModel.DccSendPick
 import com.boxlabs.hexdroid.IrcViewModel.LiveOutgoingSend
 import com.boxlabs.hexdroid.IrcViewModel.PendingPassiveDccSend
 import com.boxlabs.hexdroid.IrcViewModel.PreparedDccSend
@@ -944,4 +945,189 @@ fun IrcViewModel.acceptDccChat(offer: DccChatOffer) {
             }
         }
     }
+}
+
+// ── What the UI calls: accepting, declining and cancelling transfers, and picking a file to send ──
+
+fun IrcViewModel.setDccEnabled(enabled: Boolean) { updateSettings { copy(dccEnabled = enabled) } }
+
+fun IrcViewModel.setDccSendMode(mode: DccSendMode) { updateSettings { copy(dccSendMode = mode) } }
+
+fun IrcViewModel.setDccAutoAccept(netId: String, nick: String, enabled: Boolean) {
+    val base = nick.trim().takeIf { it.isNotBlank() } ?: return
+    val st = _state.value
+    val net = st.networks.firstOrNull { it.id == netId } ?: return
+    val nextList = if (enabled) {
+        (net.dccAutoAcceptNicks + base)
+            .map { it.trim() }
+            .filter { it.isNotBlank() }
+            .distinctBy { it.lowercase() }
+    } else {
+        net.dccAutoAcceptNicks.filterNot { it.equals(base, ignoreCase = true) }
+    }
+    val updated = net.copy(dccAutoAcceptNicks = nextList)
+    updateNetworkInState(updated)
+    viewModelScope.launch { repo.upsertNetwork(updated) }
+    val sel = _state.value.selectedBuffer
+    val (selNet, _) = splitKey(sel)
+    val dest = if (sel.isNotBlank() && selNet == netId) sel else bufKey(netId, "*server*")
+    val msg = if (enabled) R.string.vm_dcc_auto_accept_on else R.string.vm_dcc_auto_accept_off
+    append(dest, from = null, text = "*** " + appContext.getString(msg, base), isLocal = true, doNotify = false)
+}
+
+fun IrcViewModel.acceptDcc(offer: DccOffer) {
+    doAcceptDccCommon(offer, resumeFrom = null)
+}
+
+/**
+ * Look up a recorded partial for this offer and, if one exists, resume the transfer from
+ * that offset. Falls back to a fresh accept if no partial is found.
+ *
+ * The actual CTCP RESUME / ACCEPT exchange happens inside [doAcceptDccCommon] so the
+ * UI doesn't have to know which DCC mode (active vs passive) the offer was in.
+ */
+fun IrcViewModel.acceptDccResume(offer: DccOffer) {
+    val partial = getPartialFor(offer)
+    if (partial == null) {
+        acceptDcc(offer)
+        return
+    }
+    doAcceptDccCommon(offer, resumeFrom = partial)
+}
+
+/**
+ * The partial recorded for [offer], if any, and currently usable.
+ * Public so the UI can decide whether to render a "Resume" button.
+ */
+fun IrcViewModel.getPartialFor(offer: DccOffer): PartialTransfer? {
+    val baseName = offer.filename.substringAfterLast('/').substringAfterLast('\\')
+    return dccPartials.get(offer.from, baseName, offer.size)
+}
+
+/**
+ * Remove a completed or errored transfer entry from the list.
+ * Active in-progress transfers are silently ignored.
+ */
+fun IrcViewModel.clearDccTransfer(transfer: DccTransferState) {
+    val canClear = when (transfer) {
+        is DccTransferState.Incoming -> transfer.done || transfer.error != null
+        is DccTransferState.Outgoing -> transfer.done || transfer.error != null
+    }
+    if (!canClear) return
+    // Match by logical identity key rather than full structural equality:
+    // the transfer state is updated frequently (progress ticks, endTimeMs stamp)
+    // so a full == comparison against the rendered snapshot will fail once
+    // any field has changed since the item was composed.
+    _state.update { st ->
+        st.copy(dccTransfers = st.dccTransfers.filterNot { t ->
+            when {
+                t is DccTransferState.Incoming && transfer is DccTransferState.Incoming ->
+                    t.offer == transfer.offer
+                t is DccTransferState.Outgoing && transfer is DccTransferState.Outgoing ->
+                    t.target == transfer.target &&
+                    t.filename == transfer.filename &&
+                    t.startTimeMs == transfer.startTimeMs
+                else -> false
+            }
+        })
+    }
+}
+
+/** Decline the pending offer of [filename] from [from] on [netId], from its notification. */
+fun IrcViewModel.declineDccFromNotification(netId: String, from: String, filename: String) {
+    val offer = _state.value.dccOffers.firstOrNull { o ->
+        o.netId == netId && o.from.equals(from, ignoreCase = true) && o.filename == filename
+    } ?: return
+    rejectDcc(offer)
+}
+
+fun IrcViewModel.rejectDcc(offer: DccOffer) {
+    _state.update { st -> st.copy(dccOffers = st.dccOffers.filterNot { it == offer }) }
+    val netId = offer.netId.takeIf { it.isNotBlank() } ?: _state.value.activeNetworkId ?: return
+    // Discard any partial we had for this offer: the user explicitly rejected, so we
+    // shouldn't keep the bytes (or the resume option) around. The store does both:
+    // unlinks the partial file and drops the registry entry.
+    val baseName = offer.filename.substringAfterLast('/').substringAfterLast('\\')
+    dccPartials.removeAndDeleteFile(offer.from, baseName, offer.size)
+    append(bufKey(netId, "*server*"), from = null, text = "*** " + appContext.getString(R.string.vm_dcc_rejected, offer.filename), doNotify = false)
+}
+
+fun IrcViewModel.rejectDccChat(offer: DccChatOffer) {
+    _state.update { st -> st.copy(dccChatOffers = st.dccChatOffers.filterNot { it == offer }) }
+    val netId = offer.netId.takeIf { it.isNotBlank() } ?: _state.value.activeNetworkId ?: return
+    append(bufKey(netId, "*server*"), from = null, text = "*** " + appContext.getString(R.string.vm_dcc_chat_rejected, offer.from), doNotify = false)
+}
+
+fun IrcViewModel.startDccChat(targetNick: String) = startDccChatFlow(targetNick)
+
+/**
+ * Ask the UI for a file to offer [targetNick] on [netIdArg] (default: the active network).
+ * [confirm] shows a prompt naming the recipient before the picker; [statusKey] is where the
+ * send reports. Replaces any pending request.
+ */
+fun IrcViewModel.requestDccSendPick(
+    targetNick: String,
+    netIdArg: String? = null,
+    mimeFilter: String = "*/*",
+    confirm: Boolean = false,
+    statusKey: String? = null,
+) {
+    val st = _state.value
+    val netId = netIdArg ?: st.activeNetworkId ?: return
+    val nick = targetNick.trim().trimStart('~', '&', '@', '%', '+')
+    if (nick.isBlank()) return
+    if (!st.settings.dccEnabled) {
+        append(bufKey(netId, "*server*"), from = "DCC", text = appContext.getString(R.string.vm_dcc_disabled), isHighlight = true)
+        return
+    }
+    _dccSendPick.value = DccSendPick(
+        id = java.util.UUID.randomUUID().toString(),
+        netId = netId,
+        nick = nick,
+        networkName = st.networks.firstOrNull { it.id == netId }?.name ?: netId,
+        mimeFilter = mimeFilter,
+        confirm = confirm,
+        statusKey = statusKey,
+    )
+}
+
+/** The UI has opened the picker for request [id]. */
+fun IrcViewModel.dccSendPickLaunched(id: String) {
+    _dccSendPick.update { p -> if (p?.id == id) p.copy(launched = true) else p }
+}
+
+/** The file chosen for the pending DCC send, or null when the user declined. */
+fun IrcViewModel.dccSendPickResult(uri: android.net.Uri?) {
+    val pick = _dccSendPick.value ?: return
+    _dccSendPick.value = null
+    if (uri != null) sendDccFile(uri, pick.nick, pick.netId, pick.statusKey)
+}
+
+/** No picker could be opened for the pending DCC send. */
+fun IrcViewModel.dccSendPickUnavailable() {
+    val pick = _dccSendPick.value ?: return
+    _dccSendPick.value = null
+    append(bufKey(pick.netId, "*server*"), from = "DCC", text = appContext.getString(R.string.no_file_picker), isHighlight = true)
+}
+
+/**
+ * Cancel an in-progress outgoing DCC send.
+ * [target] and [filename] must match the values in [DccTransferState.Outgoing].
+ */
+fun IrcViewModel.cancelOutgoingDcc(target: String, filename: String) {
+    val jobKey = "$target/$filename"
+    outgoingSendJobs[jobKey]?.cancel()
+    outgoingSendJobs.remove(jobKey)
+    // We deliberately don't remove the transfer from dccTransfers here. The send
+    // coroutine's catch block transitions it to error = "Cancelled" so the UI shows
+    // the cancelled state; the user then taps the X (clearDccTransfer) to dismiss
+    // it. Two buttons, two actions.
+}
+
+/**
+ * Cancel an incoming DCC receive. Cancelling the job closes the socket, which ends the receive
+ * loop; the transfer then shows "Cancelled" until dismissed.
+ */
+fun IrcViewModel.cancelIncomingDcc(offer: DccOffer) {
+    incomingReceiveJobs[offer]?.cancel()
 }

@@ -248,17 +248,21 @@ private fun FloatingTabs(
             val unreadText = unreadDescription(unread, 0)
             Box(
                 modifier = Modifier
+                    // 32 dp tall: the window is small, but a tab still takes a fingertip.
+                    .heightIn(min = 32.dp)
                     .clip(RoundedCornerShape(6.dp))
                     .background(
                         if (isSelected) MaterialTheme.colorScheme.primary.copy(alpha = 0.22f)
                         else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f)
                     )
+                    .focusHighlight(RoundedCornerShape(6.dp))
                     // A tab that says it is selected, with its count in words not "(3)".
                     .selectable(selected = isSelected, role = Role.Tab) { onSelect(key) }
                     .clearAndSetSemantics {
                         contentDescription = if (unread > 0) "$name, $unreadText" else name
                     }
-                    .padding(horizontal = 5.dp, vertical = 1.dp),
+                    .padding(horizontal = 10.dp, vertical = 1.dp),
+                contentAlignment = Alignment.Center,
             ) {
                 Text(
                     text = if (unread > 0) "$name ($unread)" else name,

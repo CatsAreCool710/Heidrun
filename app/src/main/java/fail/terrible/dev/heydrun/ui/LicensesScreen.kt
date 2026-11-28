@@ -77,6 +77,8 @@ private val LIBRARIES = listOf(
     LicensedWork("OkHttp", "Square", APACHE, "Apache-2.0.txt"),
     LicensedWork("UnifiedPush connector", "UnifiedPush", APACHE, "Apache-2.0.txt"),
     LicensedWork("otr4j", "Jitsi and the otr4j contributors", APACHE, "Apache-2.0.txt"),
+    // The robot that marks a bot's messages.
+    LicensedWork("Material Symbols", "Google", APACHE, "Apache-2.0.txt"),
     LicensedWork("Bouncy Castle", "The Legion of the Bouncy Castle", "MIT License", "MIT-bouncycastle.txt"),
     LicensedWork("android-youtube-player", "Pierfrancesco Soffritti", "MIT License", "MIT-android-youtube-player.txt"),
 )

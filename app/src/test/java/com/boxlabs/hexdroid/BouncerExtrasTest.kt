@@ -129,6 +129,24 @@ class BouncerExtrasTest {
     }
 
     @Test
+    fun bouncerSecretsStayOutOfTheRawLogAndEchoes() {
+        // The raw log and debug reports, outgoing.
+        assertEquals("PRIVMSG BouncerServ :sasl set-plain -network \"n\" \"u\" ••••••",
+            redactRawLine("PRIVMSG BouncerServ :sasl set-plain -network \"n\" \"u\" \"pw\""))
+        assertEquals("PRIVMSG *push :set message_uri ••••••", redactRawLine("PRIVMSG *push :set message_uri https://x/?hxk=k"))
+        // A /msg typed to the bouncer, as echoed in the buffer it was typed in.
+        assertEquals("set secret ••••••", redactServiceText("*push", "set secret abc"))
+        // controlpanel repeats the password in its answer, shown and logged.
+        val reply = "Added IRC Server irc.oftc.net 6667 pw to network oftc for user me."
+        assertEquals("Added IRC Server irc.oftc.net 6667 •••••• to network oftc for user me.", maskBouncerReply("*controlpanel", reply))
+        assertEquals(":*controlpanel!znc@znc.in PRIVMSG me :Added IRC Server irc.oftc.net 6667 •••••• to network oftc for user me.",
+            redactRawLine(":*controlpanel!znc@znc.in PRIVMSG me :$reply"))
+        // Without a password, nothing to hide.
+        assertEquals("Added IRC Server irc.oftc.net +6697 to network oftc for user me.",
+            maskBouncerReply("*controlpanel", "Added IRC Server irc.oftc.net +6697 to network oftc for user me."))
+    }
+
+    @Test
     fun zncPushUriAsksForNoMessage() {
         assertFalse("{message}" in zncPushUri("https://push.example/up", "k", "n"))
     }

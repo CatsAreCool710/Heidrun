@@ -170,7 +170,12 @@ internal fun redactRawLine(line: String): String {
             val cmd = text.substringBefore(' ').uppercase(Locale.ROOT)
             val sub = text.substringAfter(' ', "").substringBefore(' ').uppercase(Locale.ROOT)
             val secretCmd = cmd in SERVICE_SECRET_CMDS || (cmd == "SET" && sub in setOf("PASSWORD", "PASS"))
+            // Bouncer commands (BouncerServ, *push, *controlpanel, *status) and the replies that
+            // repeat their passwords, from the sender in the prefix.
+            val sender = leader.removePrefix(":").substringBefore('!').substringBefore(' ').trim()
+            val bouncerMasked = maskBouncerReply(sender, maskBouncerSecrets(target, text))
             when {
+                bouncerMasked != text -> "$tagPrefix$leader$rawVerb $target :$bouncerMasked"
                 svc !in SERVICE_NICKS || !secretCmd -> line
                 aliasService != null -> "$tagPrefix$leader$rawVerb $cmd <hidden>"
                 else -> "$tagPrefix$leader$rawVerb $target :$cmd <hidden>"

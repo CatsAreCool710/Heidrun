@@ -168,11 +168,11 @@ internal suspend fun IrcClient.onPrivmsg(
             if ((config.bouncerKind == BouncerKind.ZNC || detectedBouncer == BouncerKind.ZNC) && from.equals("*status", ignoreCase = true)) {
                 parseZncListNetworksLine(textRaw)?.let { send(it) }
             }
-            // Show the message but route it to the server buffer.
+            // Show the message but route it to the server buffer, any repeated password hidden.
             send(IrcEvent.Notice(
                 from = from,
                 target = "*server*",
-                text = textRaw,
+                text = maskBouncerReply(from, textRaw),
                 isPrivate = false,
                 isServer = true,
                 timeMs = serverTimeMs,
@@ -548,7 +548,7 @@ internal suspend fun IrcClient.onNotice(
             send(IrcEvent.Notice(
                 from = from,
                 target = "*server*",
-                text = text,
+                text = maskBouncerReply(from, text),
                 isPrivate = false,
                 isServer = true,
                 timeMs = serverTimeMs,
@@ -714,4 +714,16 @@ internal fun parseSojuNetworkStatusLine(line: String): IrcEvent.SojuNetworkStatu
     if (name.endsWith(")")) name.lastIndexOf(" (").takeIf { it > 0 }?.let { name = name.substring(0, it) }
     val statuses = m.groupValues[2].split(", ")
     return IrcEvent.SojuNetworkStatus(name, disabled = "disabled" in statuses)
+}
+
+/** controlpanel's answer to AddServer or DelServer, which repeats the server's password. */
+private val ZNC_CP_SERVER_REPLY = Regex("""^((?:Added|Deleted) IRC Server \S+ \+?\d+ )(\S+)( (?:to|from) network .*)$""")
+
+/**
+ * [text] from bouncer pseudo-user [from], with any password it repeats dotted out, as shown and
+ * logged: controlpanel names the whole server, password included, when it adds or deletes one.
+ */
+internal fun maskBouncerReply(from: String, text: String): String = when {
+    from.equals("*controlpanel", ignoreCase = true) -> ZNC_CP_SERVER_REPLY.replace(text) { it.groupValues[1] + MASK + it.groupValues[3] }
+    else -> text
 }

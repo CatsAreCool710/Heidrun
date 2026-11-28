@@ -51,7 +51,6 @@
     <string name="card_clubs">clubs</string>
     <string name="done">Done</string>
     <string name="next">Next</string>
-    <string name="skip">Skip</string>
     <string name="intro_tour_start">Start tour</string>
     <string name="set">Set</string>
     <string name="reset">Reset</string>
@@ -372,14 +371,9 @@
     <string name="notif_play_mention">Play mention sound</string>
     <string name="notif_play_pm">Play private message sound</string>
     <string name="notif_play_word">Play highlight word sound</string>
-    <string name="notif_play_mention_cd">Play the mention notification sound</string>
-    <string name="notif_play_pm_cd">Play the private message notification sound</string>
-    <string name="notif_play_word_cd">Play the highlight word notification sound</string>
     <string name="notif_preview_quiet">You won\'t hear this: silent mode or Do Not Disturb quiets the notification volume. To hear Heydrun anyway, set Sound volume to the accessibility or alarm volume.</string>
     <string name="vibrate_preview_mention">Preview mention</string>
     <string name="vibrate_preview_pm">Preview private message</string>
-    <string name="vibrate_preview_mention_cd">Preview the vibration for a mention</string>
-    <string name="vibrate_preview_pm_cd">Preview the vibration for a private message</string>
     <string name="setting_mention_in_view">Sound in the open buffer</string>
     <string name="setting_mention_in_view_desc">Mentions and private messages in the buffer on screen don\'t notify you. Play their sound anyway, and vibrate if that\'s on, even with in-app sounds off.</string>
     <string name="setting_notify_while_open">While you\'re using Heydrun</string>
@@ -1322,7 +1316,6 @@
     <string name="soju_admin_notice_send">Send</string>
 
     <!-- Bouncer-aware password field hint -->
-    <string name="network_server_password_bouncer_hint">For bouncers, SASL is recommended. If you do use this PASS field instead, just enter the password; the bouncer username and network from the fields above are prepended automatically. Typing the full <b>username/network:password</b> also works.</string>
 
     <!-- IRCv3 metadata editor (draft/metadata-2) -->
     <string name="menu_edit_metadata">Edit metadata</string>

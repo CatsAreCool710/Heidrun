@@ -51,7 +51,6 @@
     <string name="card_clubs">クラブ</string>
     <string name="done">完了</string>
     <string name="next">次へ</string>
-    <string name="skip">スキップ</string>
     <string name="intro_tour_start">ツアーを開始</string>
     <string name="set">設定</string>
     <string name="reset">リセット</string>
@@ -372,14 +371,9 @@
     <string name="notif_play_mention">メンションの音を再生</string>
     <string name="notif_play_pm">プライベートメッセージの音を再生</string>
     <string name="notif_play_word">ハイライト語の音を再生</string>
-    <string name="notif_play_mention_cd">メンション通知の音を再生</string>
-    <string name="notif_play_pm_cd">プライベートメッセージ通知の音を再生</string>
-    <string name="notif_play_word_cd">ハイライト語の通知音を再生</string>
     <string name="notif_preview_quiet">これは聞こえません。マナーモードかサイレントモードで通知の音量が消えています。それでも Heydrun を聞くには、ユーザー補助かアラームの音量を選んでください。</string>
     <string name="vibrate_preview_mention">メンションをプレビュー</string>
     <string name="vibrate_preview_pm">プライベートメッセージをプレビュー</string>
-    <string name="vibrate_preview_mention_cd">メンションの振動をプレビュー</string>
-    <string name="vibrate_preview_pm_cd">プライベートメッセージの振動をプレビュー</string>
     <string name="setting_mention_in_view">開いている会話での音</string>
     <string name="setting_mention_in_view_desc">画面の会話のメンションとプライベートメッセージは通知されません。それでも音を鳴らし、オンならバイブもします。アプリ内サウンドがオフでも鳴ります。</string>
     <string name="setting_notify_while_open">Heydrun の使用中</string>
@@ -1338,7 +1332,6 @@
     <string name="soju_admin_notice_send">送信</string>
 
     <!-- Bouncer-aware password field hint -->
-    <string name="network_server_password_bouncer_hint">バウンサーでは SASL を推奨します。代わりにこの PASS フィールドを使う場合は、パスワードだけを入力してください。上のフィールドのバウンサーユーザー名とネットワークが自動的に先頭に追加されます。<b>username/network:password</b> をすべて入力しても動作します。</string>
 
     <!-- IRCv3 metadata editor (draft/metadata-2) -->
     <string name="menu_edit_metadata">メタデータを編集</string>

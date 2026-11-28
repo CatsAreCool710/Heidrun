@@ -51,7 +51,6 @@
     <string name="card_clubs">trefl</string>
     <string name="done">Gotowe</string>
     <string name="next">Dalej</string>
-    <string name="skip">Pomiń</string>
     <string name="intro_tour_start">Rozpocznij przewodnik</string>
     <string name="set">Ustaw</string>
     <string name="reset">Resetuj</string>
@@ -372,14 +371,9 @@
     <string name="notif_play_mention">Odtwórz dźwięk wzmianki</string>
     <string name="notif_play_pm">Odtwórz dźwięk wiadomości prywatnej</string>
     <string name="notif_play_word">Odtwórz dźwięk słowa wyróżniającego</string>
-    <string name="notif_play_mention_cd">Odtwórz dźwięk powiadomienia o wzmiance</string>
-    <string name="notif_play_pm_cd">Odtwórz dźwięk powiadomienia o wiadomości prywatnej</string>
-    <string name="notif_play_word_cd">Odtwórz dźwięk powiadomienia o słowie wyróżniającym</string>
     <string name="notif_preview_quiet">Nie usłyszysz tego: tryb cichy lub Nie przeszkadzać wycisza głośność powiadomień. Aby mimo to słyszeć Heydrun, wybierz głośność ułatwień dostępu lub alarmu.</string>
     <string name="vibrate_preview_mention">Podgląd wzmianki</string>
     <string name="vibrate_preview_pm">Podgląd wiadomości prywatnej</string>
-    <string name="vibrate_preview_mention_cd">Podgląd wibracji wzmianki</string>
-    <string name="vibrate_preview_pm_cd">Podgląd wibracji wiadomości prywatnej</string>
     <string name="setting_mention_in_view">Dźwięk w otwartej rozmowie</string>
     <string name="setting_mention_in_view_desc">Wzmianki i prywatne wiadomości w rozmowie na ekranie nie dają powiadomienia. Mimo to odtwarzaj ich dźwięk i wibruj, jeśli to włączone, nawet gdy dźwięki w aplikacji są wyłączone.</string>
     <string name="setting_notify_while_open">Podczas korzystania z Heydrun</string>
@@ -1338,7 +1332,6 @@
     <string name="soju_admin_notice_send">Wyślij</string>
 
     <!-- Bouncer-aware password field hint -->
-    <string name="network_server_password_bouncer_hint">Dla bouncerów zalecany jest SASL. Jeśli zamiast tego używasz tego pola PASS, wpisz tylko hasło; nazwa użytkownika bouncera i sieć z pól powyżej są automatycznie dodawane na początku. Wpisanie pełnego <b>username/network:password</b> również działa.</string>
 
     <!-- IRCv3 metadata editor (draft/metadata-2) -->
     <string name="menu_edit_metadata">Edytuj metadane</string>

@@ -51,7 +51,6 @@
     <string name="card_clubs">treff</string>
     <string name="done">Kész</string>
     <string name="next">Következő</string>
-    <string name="skip">Kihagy</string>
     <string name="intro_tour_start">Bemutató indítása</string>
     <string name="set">Beállít</string>
     <string name="reset">Újrakezd</string>
@@ -372,14 +371,9 @@
     <string name="notif_play_mention">Említés hangjának lejátszása</string>
     <string name="notif_play_pm">Privát üzenet hangjának lejátszása</string>
     <string name="notif_play_word">Kiemelő szó hangjának lejátszása</string>
-    <string name="notif_play_mention_cd">Az említés értesítési hangjának lejátszása</string>
-    <string name="notif_play_pm_cd">A privát üzenet értesítési hangjának lejátszása</string>
-    <string name="notif_play_word_cd">A kiemelő szó értesítési hangjának lejátszása</string>
     <string name="notif_preview_quiet">Ezt nem fogod hallani: a néma mód vagy a Ne zavarjanak elnémítja az értesítési hangerőt. Hogy a Heydrunt mégis halld, válaszd a kisegítő vagy az ébresztő hangerőt.</string>
     <string name="vibrate_preview_mention">Említés előnézete</string>
     <string name="vibrate_preview_pm">Privát üzenet előnézete</string>
-    <string name="vibrate_preview_mention_cd">Az említés rezgésének előnézete</string>
-    <string name="vibrate_preview_pm_cd">A privát üzenet rezgésének előnézete</string>
     <string name="setting_mention_in_view">Hang a megnyitott beszélgetésben</string>
     <string name="setting_mention_in_view_desc">A képernyőn lévő beszélgetés említései és privát üzenetei nem küldenek értesítést. A hangjuk mégis szóljon, és rezegjen, ha az be van kapcsolva, akkor is, ha az alkalmazáson belüli hangok ki vannak kapcsolva.</string>
     <string name="setting_notify_while_open">Heydrun használata közben</string>
@@ -1338,7 +1332,6 @@
     <string name="soju_admin_notice_send">Küldés</string>
 
     <!-- Bouncer-aware password field hint -->
-    <string name="network_server_password_bouncer_hint">Bouncerekhez SASL javasolt. Ha inkább a PASS mezőt használnád, csak add meg a jelszót; a fenti mezőkből származó bouncer felhasználónév és hálózat automatikusan előtag lesz. A teljes <b>felhasználónév/hálózat:jelszó</b> szintén működik.</string>
 
     <!-- IRCv3 metadata editor (draft/metadata-2) -->
     <string name="menu_edit_metadata">Metaadatok szerkesztése</string>

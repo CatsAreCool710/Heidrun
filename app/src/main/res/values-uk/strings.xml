@@ -51,7 +51,6 @@
     <string name="card_clubs">трефи</string>
     <string name="done">Готово</string>
     <string name="next">Далі</string>
-    <string name="skip">Пропустити</string>
     <string name="intro_tour_start">Почати тур</string>
     <string name="set">Встановити</string>
     <string name="reset">Скинути</string>
@@ -372,14 +371,9 @@
     <string name="notif_play_mention">Звук згадки</string>
     <string name="notif_play_pm">Звук особистого повідомлення</string>
     <string name="notif_play_word">Відтворити звук слова підсвічування</string>
-    <string name="notif_play_mention_cd">Відтворити звук сповіщення про згадку</string>
-    <string name="notif_play_pm_cd">Відтворити звук сповіщення про особисте повідомлення</string>
-    <string name="notif_play_word_cd">Відтворити звук сповіщення про слово підсвічування</string>
     <string name="notif_preview_quiet">Ви цього не почуєте: беззвучний режим або «Не турбувати» глушить гучність сповіщень. Щоб усе ж чути Heydrun, виберіть гучність спецможливостей або будильника.</string>
     <string name="vibrate_preview_mention">Перегляд: згадка</string>
     <string name="vibrate_preview_pm">Перегляд: особисте повідомлення</string>
-    <string name="vibrate_preview_mention_cd">Перегляд вібрації згадки</string>
-    <string name="vibrate_preview_pm_cd">Перегляд вібрації особистого повідомлення</string>
     <string name="setting_mention_in_view">Звук у відкритій розмові</string>
     <string name="setting_mention_in_view_desc">Згадки та особисті повідомлення в розмові на екрані не дають сповіщень. Усе одно відтворювати їхній звук і вібрувати, якщо це ввімкнено, навіть коли звуки в застосунку вимкнено.</string>
     <string name="setting_notify_while_open">Під час роботи з Heydrun</string>
@@ -1338,7 +1332,6 @@
     <string name="soju_admin_notice_send">Надіслати</string>
 
     <!-- Bouncer-aware password field hint -->
-    <string name="network_server_password_bouncer_hint">Для bouncer\'ів рекомендовано SASL. Якщо ви все ж використовуєте це поле PASS, просто введіть пароль; ім\'я користувача bouncer\'а та мережу з полів вище буде додано автоматично. Введення повного <b>username/network:password</b> також працює.</string>
 
     <!-- IRCv3 metadata editor (draft/metadata-2) -->
     <string name="menu_edit_metadata">Змінити метадані</string>

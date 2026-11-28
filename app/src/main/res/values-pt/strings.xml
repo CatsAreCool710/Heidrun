@@ -51,7 +51,6 @@
     <string name="card_clubs">paus</string>
     <string name="done">Concluído</string>
     <string name="next">Próximo</string>
-    <string name="skip">Pular</string>
     <string name="intro_tour_start">Iniciar o tour</string>
     <string name="set">Definir</string>
     <string name="reset">Redefinir</string>
@@ -372,14 +371,9 @@
     <string name="notif_play_mention">Tocar som de menção</string>
     <string name="notif_play_pm">Tocar som de mensagem privada</string>
     <string name="notif_play_word">Tocar som de palavra de destaque</string>
-    <string name="notif_play_mention_cd">Tocar o som de notificação de menções</string>
-    <string name="notif_play_pm_cd">Tocar o som de notificação de mensagens privadas</string>
-    <string name="notif_play_word_cd">Tocar o som de notificação de palavras de destaque</string>
     <string name="notif_preview_quiet">Você não vai ouvir isto: o modo silencioso ou o Não perturbe silencia o volume de notificação. Para ouvir o Heydrun mesmo assim, escolha o volume de acessibilidade ou de alarme.</string>
     <string name="vibrate_preview_mention">Pré-visualizar menção</string>
     <string name="vibrate_preview_pm">Pré-visualizar mensagem privada</string>
-    <string name="vibrate_preview_mention_cd">Pré-visualizar a vibração de uma menção</string>
-    <string name="vibrate_preview_pm_cd">Pré-visualizar a vibração de uma mensagem privada</string>
     <string name="setting_mention_in_view">Som na conversa aberta</string>
     <string name="setting_mention_in_view_desc">Menções e mensagens privadas na conversa na tela não notificam você. Toque o som mesmo assim, e vibre se estiver ativado, mesmo com os sons no app desativados.</string>
     <string name="setting_notify_while_open">Enquanto você usa o Heydrun</string>
@@ -1338,7 +1332,6 @@
     <string name="soju_admin_notice_send">Enviar</string>
 
     <!-- Bouncer-aware password field hint -->
-    <string name="network_server_password_bouncer_hint">Para bouncers, recomenda-se SASL. Se usar antes este campo PASS, introduza apenas a palavra-passe; o nome de utilizador do bouncer e a rede dos campos acima são acrescentados no início automaticamente. Escrever o <b>username/network:password</b> completo também funciona.</string>
 
     <!-- IRCv3 metadata editor (draft/metadata-2) -->
     <string name="menu_edit_metadata">Editar metadados</string>

@@ -51,7 +51,6 @@
     <string name="card_clubs">sinek</string>
     <string name="done">Tamam</string>
     <string name="next">İleri</string>
-    <string name="skip">Atla</string>
     <string name="intro_tour_start">Turu başlat</string>
     <string name="set">Uygula</string>
     <string name="reset">Sıfırla</string>
@@ -372,14 +371,9 @@
     <string name="notif_play_mention">Bahsetme sesini çal</string>
     <string name="notif_play_pm">Özel mesaj sesini çal</string>
     <string name="notif_play_word">Vurgu sözcüğü sesini çal</string>
-    <string name="notif_play_mention_cd">Bahsetme bildirim sesini çal</string>
-    <string name="notif_play_pm_cd">Özel mesaj bildirim sesini çal</string>
-    <string name="notif_play_word_cd">Vurgu sözcüğü bildirim sesini çal</string>
     <string name="notif_preview_quiet">Bunu duymayacaksınız: sessiz mod ya da Rahatsız Etmeyin bildirim ses düzeyini kısar. Heydrun\'ı yine de duymak için erişilebilirlik ya da alarm ses düzeyini seçin.</string>
     <string name="vibrate_preview_mention">Bahsetmeyi önizle</string>
     <string name="vibrate_preview_pm">Özel mesajı önizle</string>
-    <string name="vibrate_preview_mention_cd">Bahsetme titreşimini önizle</string>
-    <string name="vibrate_preview_pm_cd">Özel mesaj titreşimini önizle</string>
     <string name="setting_mention_in_view">Açık konuşmada ses</string>
     <string name="setting_mention_in_view_desc">Ekrandaki konuşmadaki bahsedilmeler ve özel mesajlar bildirim vermez. Yine de seslerini çal, açıksa titret; uygulama içi sesler kapalı olsa bile.</string>
     <string name="setting_notify_while_open">Heydrun\'ı kullanırken</string>
@@ -1338,7 +1332,6 @@
     <string name="soju_admin_notice_send">Gönder</string>
 
     <!-- Bouncer-aware password field hint -->
-    <string name="network_server_password_bouncer_hint">Bouncer\'lar için SASL önerilir. Bunun yerine bu PASS alanını kullanırsanız yalnızca şifreyi girin; yukarıdaki alanlardaki bouncer kullanıcı adı ve ağ otomatik olarak başa eklenir. Tam <b>username/network:password</b> yazmak da çalışır.</string>
 
     <!-- IRCv3 metadata editor (draft/metadata-2) -->
     <string name="menu_edit_metadata">Üst verileri düzenle</string>

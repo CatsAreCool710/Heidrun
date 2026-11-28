@@ -51,7 +51,6 @@
     <string name="card_clubs">السباتي</string>
     <string name="done">تم</string>
     <string name="next">التالي</string>
-    <string name="skip">تخطي</string>
     <string name="intro_tour_start">بدء الجولة</string>
     <string name="set">تطبيق</string>
     <string name="reset">إعادة تعيين</string>
@@ -372,14 +371,9 @@
     <string name="notif_play_mention">تشغيل صوت الإشارة</string>
     <string name="notif_play_pm">تشغيل صوت الرسالة الخاصة</string>
     <string name="notif_play_word">تشغيل صوت كلمة التمييز</string>
-    <string name="notif_play_mention_cd">تشغيل صوت إشعار الإشارة</string>
-    <string name="notif_play_pm_cd">تشغيل صوت إشعار الرسالة الخاصة</string>
-    <string name="notif_play_word_cd">تشغيل صوت إشعار كلمة التمييز</string>
     <string name="notif_preview_quiet">لن تسمع هذا: الوضع الصامت أو عدم الإزعاج يُسكت مستوى صوت الإشعارات. لتسمع Heydrun رغم ذلك، اختر مستوى صوت إمكانية الوصول أو المنبّه.</string>
     <string name="vibrate_preview_mention">معاينة الإشارة</string>
     <string name="vibrate_preview_pm">معاينة الرسالة الخاصة</string>
-    <string name="vibrate_preview_mention_cd">معاينة اهتزاز الإشارة</string>
-    <string name="vibrate_preview_pm_cd">معاينة اهتزاز الرسالة الخاصة</string>
     <string name="setting_mention_in_view">صوت في المحادثة المفتوحة</string>
     <string name="setting_mention_in_view_desc">لا تصلك إشعارات للإشارات والرسائل الخاصة في المحادثة المعروضة. شغّل صوتها رغم ذلك، واهتز إن كان الاهتزاز مفعّلًا، حتى مع إيقاف الأصوات داخل التطبيق.</string>
     <string name="setting_notify_while_open">أثناء استخدام Heydrun</string>
@@ -1338,7 +1332,6 @@
     <string name="soju_admin_notice_send">إرسال</string>
 
     <!-- Bouncer-aware password field hint -->
-    <string name="network_server_password_bouncer_hint">للـ bouncer يُنصح باستخدام SASL. إذا استخدمت حقل PASS هذا بدلاً من ذلك، فأدخل كلمة المرور فقط؛ يُضاف اسم مستخدم الـ bouncer والشبكة من الحقول أعلاه في البداية تلقائيًا. كتابة <b>username/network:password</b> كاملة تعمل أيضًا.</string>
 
     <!-- IRCv3 metadata editor (draft/metadata-2) -->
     <string name="menu_edit_metadata">تعديل البيانات الوصفية</string>

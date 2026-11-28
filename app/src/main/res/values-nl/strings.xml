@@ -51,7 +51,6 @@
     <string name="card_clubs">klaveren</string>
     <string name="done">Klaar</string>
     <string name="next">Volgende</string>
-    <string name="skip">Overslaan</string>
     <string name="intro_tour_start">Rondleiding starten</string>
     <string name="set">Instellen</string>
     <string name="reset">Resetten</string>
@@ -372,14 +371,9 @@
     <string name="notif_play_mention">Vermeldingsgeluid afspelen</string>
     <string name="notif_play_pm">Geluid privébericht afspelen</string>
     <string name="notif_play_word">Geluid voor markeerwoorden afspelen</string>
-    <string name="notif_play_mention_cd">Meldingsgeluid voor vermeldingen afspelen</string>
-    <string name="notif_play_pm_cd">Meldingsgeluid voor privéberichten afspelen</string>
-    <string name="notif_play_word_cd">Het meldingsgeluid voor markeerwoorden afspelen</string>
     <string name="notif_preview_quiet">Je hoort dit niet: stille modus of Niet storen zet het meldingsvolume uit. Kies het toegankelijkheids- of wekkervolume om Heydrun toch te horen.</string>
     <string name="vibrate_preview_mention">Voorbeeld vermelding</string>
     <string name="vibrate_preview_pm">Voorbeeld privébericht</string>
-    <string name="vibrate_preview_mention_cd">Voorbeeld van de trilling bij een vermelding</string>
-    <string name="vibrate_preview_pm_cd">Voorbeeld van de trilling bij een privébericht</string>
     <string name="setting_mention_in_view">Geluid in het open gesprek</string>
     <string name="setting_mention_in_view_desc">Vermeldingen en privéberichten in het gesprek op het scherm geven geen melding. Speel hun geluid toch af, en tril als dat aan staat, ook als geluiden in de app uit staan.</string>
     <string name="setting_notify_while_open">Terwijl je Heydrun gebruikt</string>
@@ -1338,7 +1332,6 @@
     <string name="soju_admin_notice_send">Versturen</string>
 
     <!-- Bouncer-aware password field hint -->
-    <string name="network_server_password_bouncer_hint">Voor bouncers wordt SASL aanbevolen. Gebruik je in plaats daarvan dit PASS-veld, voer dan alleen het wachtwoord in; de bouncergebruikersnaam en het netwerk uit de velden hierboven worden automatisch ervoor gezet. De volledige <b>username/network:password</b> intypen werkt ook.</string>
 
     <!-- IRCv3 metadata editor (draft/metadata-2) -->
     <string name="menu_edit_metadata">Metadata bewerken</string>

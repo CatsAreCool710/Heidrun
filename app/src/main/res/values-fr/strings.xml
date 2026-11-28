@@ -51,7 +51,6 @@
     <string name="card_clubs">trèfle</string>
     <string name="done">Terminé</string>
     <string name="next">Suivant</string>
-    <string name="skip">Passer</string>
     <string name="intro_tour_start">Lancer la visite</string>
     <string name="set">Appliquer</string>
     <string name="reset">Réinitialiser</string>
@@ -372,14 +371,9 @@
     <string name="notif_play_mention">Jouer le son de mention</string>
     <string name="notif_play_pm">Jouer le son de message privé</string>
     <string name="notif_play_word">Jouer le son des mots de surlignage</string>
-    <string name="notif_play_mention_cd">Jouer le son de notification des mentions</string>
-    <string name="notif_play_pm_cd">Jouer le son de notification des messages privés</string>
-    <string name="notif_play_word_cd">Jouer le son de notification des mots de surlignage</string>
     <string name="notif_preview_quiet">Vous ne l\'entendrez pas : le mode silencieux ou Ne pas déranger coupe le volume des notifications. Pour entendre Heydrun quand même, choisissez le volume d\'accessibilité ou d\'alarme.</string>
     <string name="vibrate_preview_mention">Aperçu mention</string>
     <string name="vibrate_preview_pm">Aperçu message privé</string>
-    <string name="vibrate_preview_mention_cd">Aperçu de la vibration pour une mention</string>
-    <string name="vibrate_preview_pm_cd">Aperçu de la vibration pour un message privé</string>
     <string name="setting_mention_in_view">Son dans la conversation ouverte</string>
     <string name="setting_mention_in_view_desc">Les mentions et messages privés de la conversation affichée ne vous notifient pas. Jouer leur son quand même, et vibrer si c\'est activé, même avec les sons dans l\'appli désactivés.</string>
     <string name="setting_notify_while_open">Pendant que vous utilisez Heydrun</string>
@@ -1338,7 +1332,6 @@
     <string name="soju_admin_notice_send">Envoyer</string>
 
     <!-- Bouncer-aware password field hint -->
-    <string name="network_server_password_bouncer_hint">Pour les bouncers, SASL est recommandé. Si vous utilisez plutôt ce champ PASS, entrez juste le mot de passe ; le nom d\'utilisateur du bouncer et le réseau des champs ci-dessus sont ajoutés devant automatiquement. Saisir le <b>username/network:password</b> complet fonctionne aussi.</string>
 
     <!-- IRCv3 metadata editor (draft/metadata-2) -->
     <string name="menu_edit_metadata">Modifier les métadonnées</string>

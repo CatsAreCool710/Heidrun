@@ -756,6 +756,7 @@
     <string name="format_bold">Vet</string>
     <string name="format_italic">Cursief</string>
     <string name="format_underline">Onderstrepen</string>
+    <string name="format_reverse">Kleuren omkeren</string>
     <string name="format_colour">Kleur…</string>
     <string name="format_clear">Opmaak wissen</string>
     <string name="chat_art_show_as_text">Als tekst tonen</string>

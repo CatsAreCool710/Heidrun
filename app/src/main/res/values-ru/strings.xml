@@ -756,6 +756,7 @@
     <string name="format_bold">Жирный</string>
     <string name="format_italic">Курсив</string>
     <string name="format_underline">Подчёркнутый</string>
+    <string name="format_reverse">Поменять цвета местами</string>
     <string name="format_colour">Цвет…</string>
     <string name="format_clear">Очистить форматирование</string>
     <string name="chat_art_show_as_text">Показать как текст</string>

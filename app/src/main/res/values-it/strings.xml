@@ -756,6 +756,7 @@
     <string name="format_bold">Grassetto</string>
     <string name="format_italic">Corsivo</string>
     <string name="format_underline">Sottolineato</string>
+    <string name="format_reverse">Inverti colori</string>
     <string name="format_colour">Colore…</string>
     <string name="format_clear">Cancella formattazione</string>
     <string name="chat_art_show_as_text">Mostra come testo</string>

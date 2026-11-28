@@ -756,6 +756,7 @@
     <string name="format_bold">Pogrubienie</string>
     <string name="format_italic">Kursywa</string>
     <string name="format_underline">Podkreślenie</string>
+    <string name="format_reverse">Odwróć kolory</string>
     <string name="format_colour">Kolor…</string>
     <string name="format_clear">Wyczyść formatowanie</string>
     <string name="chat_art_show_as_text">Pokaż jako tekst</string>

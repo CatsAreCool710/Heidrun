@@ -756,6 +756,7 @@
     <string name="format_bold">太字</string>
     <string name="format_italic">斜体</string>
     <string name="format_underline">下線</string>
+    <string name="format_reverse">色を反転</string>
     <string name="format_colour">色…</string>
     <string name="format_clear">書式をクリア</string>
     <string name="chat_art_show_as_text">テキストで表示</string>

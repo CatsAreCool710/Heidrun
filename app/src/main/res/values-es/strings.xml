@@ -756,6 +756,7 @@
     <string name="format_bold">Negrita</string>
     <string name="format_italic">Cursiva</string>
     <string name="format_underline">Subrayado</string>
+    <string name="format_reverse">Invertir colores</string>
     <string name="format_colour">Color…</string>
     <string name="format_clear">Quitar formato</string>
     <string name="chat_art_show_as_text">Mostrar como texto</string>

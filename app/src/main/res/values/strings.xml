@@ -743,6 +743,7 @@
     <string name="format_bold">Bold</string>
     <string name="format_italic">Italic</string>
     <string name="format_underline">Underline</string>
+    <string name="format_reverse">Reverse colours</string>
     <string name="format_colour">Colour…</string>
     <string name="format_clear">Clear formatting</string>
     <string name="chat_art_show_as_text">Show as text</string>

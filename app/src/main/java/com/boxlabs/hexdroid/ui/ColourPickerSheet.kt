@@ -178,6 +178,10 @@ internal fun ColourPickerSheet(
                 }
 
                 // ── Style chips (B / I / U / Rev) ─────────────────────────────
+                val boldName = stringResource(R.string.format_bold)
+                val italicName = stringResource(R.string.format_italic)
+                val underlineName = stringResource(R.string.format_underline)
+                val reverseName = stringResource(R.string.format_reverse)
                 Row(
                     Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -185,21 +189,26 @@ internal fun ColourPickerSheet(
                     FilterChip(
                         selected = boldActive,
                         onClick = { onBoldActiveChange(!boldActive) },
+                        // The letter alone reads as "B"; say what it does.
+                        modifier = Modifier.semantics { contentDescription = boldName },
                         label = { Text(stringResource(R.string.chat_fmt_bold), fontWeight = FontWeight.Bold) }
                     )
                     FilterChip(
                         selected = italicActive,
                         onClick = { onItalicActiveChange(!italicActive) },
+                        modifier = Modifier.semantics { contentDescription = italicName },
                         label = { Text(stringResource(R.string.chat_fmt_italic), fontStyle = FontStyle.Italic) }
                     )
                     FilterChip(
                         selected = underlineActive,
                         onClick = { onUnderlineActiveChange(!underlineActive) },
+                        modifier = Modifier.semantics { contentDescription = underlineName },
                         label = { Text(stringResource(R.string.chat_fmt_underline), textDecoration = TextDecoration.Underline) }
                     )
                     FilterChip(
                         selected = reverseActive,
                         onClick = { onReverseActiveChange(!reverseActive) },
+                        modifier = Modifier.semantics { contentDescription = reverseName },
                         label = { Text(stringResource(R.string.chat_fmt_reverse)) }
                     )
                     Spacer(Modifier.weight(1f))

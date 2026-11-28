@@ -184,7 +184,6 @@ fun LinksScreen(
                         else dateFmt.format(Date(e.timeMs)) + " " + timeFmt.format(Date(e.timeMs))
                     // One line for a screen reader: the link, who, where, when.
                     val spoken = stringResource(R.string.links_row, e.url, e.from, buffer, net, time)
-                    var menu by remember { mutableStateOf(false) }
                     Row(
                         Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
@@ -223,17 +222,12 @@ fun LinksScreen(
                             )
                         }
                         // The same actions for touch, behind one button.
-                        Box {
-                            IconButton(onClick = { menu = true }, modifier = Modifier.focusHighlight(CircleShape)) {
-                                Icon(Icons.Default.MoreVert, contentDescription = moreLabel)
+                        ActionsMenuButton(moreLabel) { close ->
+                                DropdownMenuItem(text = { Text(copyLabel) }, onClick = { close(); onCopy(e) })
+                                DropdownMenuItem(text = { Text(shareLabel) }, onClick = { close(); share(e) })
+                                DropdownMenuItem(text = { Text(goLabel) }, onClick = { close(); onGoToMessage(e) })
+                                DropdownMenuItem(text = { Text(removeLabel) }, onClick = { close(); onDismiss(e) })
                             }
-                            DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                                DropdownMenuItem(text = { Text(copyLabel) }, onClick = { menu = false; onCopy(e) })
-                                DropdownMenuItem(text = { Text(shareLabel) }, onClick = { menu = false; share(e) })
-                                DropdownMenuItem(text = { Text(goLabel) }, onClick = { menu = false; onGoToMessage(e) })
-                                DropdownMenuItem(text = { Text(removeLabel) }, onClick = { menu = false; onDismiss(e) })
-                            }
-                        }
                     }
                     HorizontalDivider(Modifier.padding(start = 16.dp), thickness = 0.5.dp)
                 }

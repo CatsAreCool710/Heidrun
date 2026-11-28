@@ -73,14 +73,24 @@ fun Heading(
  * [content] is the menu's items; each closes the menu through the given function.
  */
 @Composable
-fun MenuButton(label: String, modifier: Modifier = Modifier, tag: String? = null, content: @Composable (close: () -> Unit) -> Unit) {
+fun MenuButton(
+    label: String,
+    modifier: Modifier = Modifier,
+    tag: String? = null,
+    style: ButtonStyle = ButtonStyle.OUTLINED,
+    description: String? = null,
+    content: @Composable (close: () -> Unit) -> Unit,
+) {
     var open by remember { mutableStateOf(false) }
     Box {
-        OutlinedButton(
+        KitButton(
+            label = label,
             onClick = { open = true },
-            modifier = modifier.then(if (tag != null) Modifier.testTag(tag) else Modifier).focusHighlight(RoundedCornerShape(50))
+            modifier = modifier.then(if (tag != null) Modifier.testTag(tag) else Modifier)
                 .semantics { menuSemantics(open) { open = it } },
-        ) { Text(label) }
+            style = style,
+            description = description,
+        )
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) { content { open = false } }
     }
 }

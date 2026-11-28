@@ -96,6 +96,7 @@ import com.boxlabs.hexdroid.ui.FieldKind
 import com.boxlabs.hexdroid.ui.KitButton
 import com.boxlabs.hexdroid.ui.KitDialog
 import com.boxlabs.hexdroid.ui.KitField
+import com.boxlabs.hexdroid.ui.MenuButton
 import com.boxlabs.hexdroid.ui.focusHighlight
 import com.boxlabs.hexdroid.ui.tvInitialFocus
 
@@ -234,25 +235,22 @@ internal fun ScriptEditorScreen(
                 },
                 actions = {
                     KitButton(label = stringResource(R.string.save), onClick = { save() }, style = ButtonStyle.TEXT)
-                    androidx.compose.foundation.layout.Box {
-                        KitButton(label = stringResource(R.string.editor_tools), onClick = { menu = true }, style = ButtonStyle.TEXT)
-                        DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                            DropdownMenuItem(text = { Text(stringResource(R.string.editor_where)) }, onClick = { menu = false; whereAmI() })
-                            DropdownMenuItem(text = { Text(stringResource(R.string.editor_read_line)) }, onClick = { menu = false; readLine() })
-                            DropdownMenuItem(text = { Text(stringResource(R.string.editor_go_to_line)) }, onClick = { menu = false; goToLine = true })
-                            DropdownMenuItem(text = { Text(stringResource(R.string.editor_find)) }, onClick = { menu = false; finding = true })
-                            DropdownMenuItem(text = { Text(stringResource(R.string.editor_undo)) }, onClick = { menu = false; doUndo() })
-                            DropdownMenuItem(text = { Text(stringResource(R.string.editor_redo)) }, onClick = { menu = false; doRedo() })
+                    MenuButton(label = stringResource(R.string.editor_tools), style = ButtonStyle.TEXT) { close ->
+                            DropdownMenuItem(text = { Text(stringResource(R.string.editor_where)) }, onClick = { close(); whereAmI() })
+                            DropdownMenuItem(text = { Text(stringResource(R.string.editor_read_line)) }, onClick = { close(); readLine() })
+                            DropdownMenuItem(text = { Text(stringResource(R.string.editor_go_to_line)) }, onClick = { close(); goToLine = true })
+                            DropdownMenuItem(text = { Text(stringResource(R.string.editor_find)) }, onClick = { close(); finding = true })
+                            DropdownMenuItem(text = { Text(stringResource(R.string.editor_undo)) }, onClick = { close(); doUndo() })
+                            DropdownMenuItem(text = { Text(stringResource(R.string.editor_redo)) }, onClick = { close(); doRedo() })
                             DropdownMenuItem(
                                 text = { Text(stringResource(R.string.editor_wrap)) },
                                 trailingIcon = { Checkbox(checked = wrap, onCheckedChange = null) },
-                                onClick = { menu = false; wrap = !wrap },
+                                onClick = { close(); wrap = !wrap },
                             )
                             if (canRevert) {
-                                DropdownMenuItem(text = { Text(stringResource(R.string.scripts_revert)) }, onClick = { menu = false; confirmRevert = true })
+                                DropdownMenuItem(text = { Text(stringResource(R.string.scripts_revert)) }, onClick = { close(); confirmRevert = true })
                             }
                         }
-                    }
                 },
             )
         },

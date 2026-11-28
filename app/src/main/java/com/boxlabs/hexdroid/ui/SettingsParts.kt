@@ -397,11 +397,9 @@ internal fun SoundRow(
             }
             if (s.appSoundsEnabled) {
             KitButton(label = stringResource(R.string.sound_play), onClick = { onPreview(snd) }, description = playLabel)
-            Box {
-                KitButton(label = stringResource(R.string.sound_change), onClick = { menu = true }, description = changeLabel)
-                DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+            MenuButton(label = stringResource(R.string.sound_change), description = changeLabel) { close ->
                     DropdownMenuItem(text = { Text(stringResource(R.string.sound_android)) }, onClick = {
-                        menu = false
+                        close()
                         androidPicker.launch(Intent(RingtoneManager.ACTION_RINGTONE_PICKER).apply {
                             putExtra(RingtoneManager.EXTRA_RINGTONE_TYPE, RingtoneManager.TYPE_NOTIFICATION)
                             putExtra(RingtoneManager.EXTRA_RINGTONE_SHOW_SILENT, false)
@@ -411,17 +409,16 @@ internal fun SoundRow(
                         })
                     })
                     DropdownMenuItem(text = { Text(stringResource(R.string.sound_file)) }, onClick = {
-                        menu = false
+                        close()
                         filePicker.launch(arrayOf("audio/*"))
                     })
                     if (chosen != null) {
                         DropdownMenuItem(text = { Text(stringResource(R.string.sound_reset)) }, onClick = {
-                            menu = false
+                            close()
                             setChosen(null)
                         })
                     }
                 }
-            }
             }
             if (chosen != null && s.appSoundsEnabled) {
                 Text(stringResource(R.string.sound_custom), style = MaterialTheme.typography.bodySmall)
@@ -597,17 +594,14 @@ internal val LocalJumpedCategory = androidx.compose.runtime.compositionLocalOf<S
 @Composable
 internal fun OnePageJumpMenu(onJump: (SettingsCategory) -> Unit) {
     var open by remember { mutableStateOf(false) }
-    Box {
-        KitButton(label = stringResource(R.string.settings_go_to_section), onClick = { open = true })
-        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+    MenuButton(label = stringResource(R.string.settings_go_to_section)) { close ->
             for (c in SettingsCategory.entries) {
                 DropdownMenuItem(
                     text = { Text(stringResource(c.titleRes)) },
-                    onClick = { open = false; onJump(c) },
+                    onClick = { close(); onJump(c) },
                 )
             }
         }
-    }
 }
 
 /**

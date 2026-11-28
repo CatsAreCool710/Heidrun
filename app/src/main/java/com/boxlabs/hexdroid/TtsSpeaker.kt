@@ -42,6 +42,9 @@ internal class TtsSpeaker(private val context: Context) {
     private var lastKey: String? = null
     private val waiting = ArrayList<String>()
     private val ids = AtomicInteger()
+    /** Speed and pitch for the next line, 1 being the engine's normal; see UiSettings.speechRate. */
+    @Volatile var rate: Float = 1f
+    @Volatile var pitch: Float = 1f
     /** Lines handed to the engine and not yet finished. */
     private val pending = AtomicInteger()
 
@@ -115,6 +118,7 @@ internal class TtsSpeaker(private val context: Context) {
     /** Hands [text] to the engine; false when it refused it. */
     private fun say(text: String, flush: Boolean): Boolean {
         val engine = tts ?: return false
+        runCatching { engine.setSpeechRate(rate); engine.setPitch(pitch) }
         if (flush) pending.set(0)
         val mode = if (flush) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD
         if (engine.speak(text, mode, null, "line" + ids.incrementAndGet()) != TextToSpeech.SUCCESS) return false

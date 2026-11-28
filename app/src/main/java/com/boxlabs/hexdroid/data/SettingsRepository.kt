@@ -501,6 +501,11 @@ class SettingsRepository(private val ctx: Context) {
                 pasteServiceUrl = o.optString("pasteServiceUrl", com.boxlabs.hexdroid.PasteService.DEFAULT_SERVICE),
                 notifyListAlerts = o.optBoolean("notifyListAlerts", true),
                 repeatAlerts = o.optInt("repeatAlerts", 0).coerceIn(0, 10),
+                speechRate = o.optDouble("speechRate", 1.0).toFloat().coerceIn(0.5f, 3f),
+                speechPitch = o.optDouble("speechPitch", 1.0).toFloat().coerceIn(0.5f, 2f),
+                speechIgnore = o.optJSONArray("speechIgnore")?.let { arr ->
+                    (0 until arr.length()).mapNotNull { i -> arr.optString(i).takeIf { it.isNotBlank() } }
+                } ?: emptyList(),
                 dndUntilMs = o.optLong("dndUntilMs", 0L).coerceAtLeast(0L),
                 dndAwayNow = o.optBoolean("dndAwayNow", false),
                 dndSetAway = o.optBoolean("dndSetAway", false),
@@ -688,6 +693,9 @@ class SettingsRepository(private val ctx: Context) {
         o.put("pasteServiceUrl", s.pasteServiceUrl)
         o.put("notifyListAlerts", s.notifyListAlerts)
         o.put("repeatAlerts", s.repeatAlerts)
+        o.put("speechRate", s.speechRate.toDouble())
+        o.put("speechPitch", s.speechPitch.toDouble())
+        o.put("speechIgnore", JSONArray(s.speechIgnore))
         o.put("dndUntilMs", s.dndUntilMs)
         o.put("dndAwayNow", s.dndAwayNow)
         o.put("dndSetAway", s.dndSetAway)

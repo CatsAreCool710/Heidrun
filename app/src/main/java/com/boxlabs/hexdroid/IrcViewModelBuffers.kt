@@ -1360,8 +1360,10 @@ internal fun IrcViewModel.append(
     // Do not disturb holds back reading aloud, but not connection alerts, the results of what
     // you typed, or those let through.
     val dndQuiet = dndHolds(from, isPrivate)
+    // /speechignore: shown, but not read aloud or announced.
+    val speechLeftOut = speechIgnores(readSettings.speechIgnore, from, splitKey(bufferKey).second)
     if (isActivelyVisible && !isHistory && !staleLive && speaks &&
-        (!dndQuiet || isConnAlert || isCommandResult) &&
+        (!dndQuiet || isConnAlert || isCommandResult) && !speechLeftOut &&
         (!isConnAlert || firstConnAlert("${splitKey(bufferKey).first}|$text"))) {
         // In a busy conversation, ordinary lines become a count; alerts, results and mentions
         // are always read.
@@ -1379,7 +1381,7 @@ internal fun IrcViewModel.append(
             (!isPrivate && effectiveHighlight && st.settings.notifyOnHighlights && st.settings.playSoundOnHighlight))
     // Mentions and private messages from conversations not on screen, read while the app is open,
     // with their sound, when asked for; a conversation set not to read aloud stays quiet.
-    if (readSettings.announceOtherConversations && !dndQuiet && !isActivelyVisible && AppVisibility.isForeground &&
+    if (readSettings.announceOtherConversations && !dndQuiet && !speechLeftOut && !isActivelyVisible && AppVisibility.isForeground &&
         !isHistory && !staleLive && from != null && !isFromMe && (effectiveHighlight || isPrivate) &&
         channelPrefsFor(bufferKey).speech != com.boxlabs.hexdroid.data.ChannelSpeech.OFF
     ) {
@@ -1578,7 +1580,10 @@ private fun IrcViewModel.firstConnAlert(key: String): Boolean {
 private fun IrcViewModel.announceForScreenReader(text: String, key: String? = null) {
     if (text.isBlank()) return
     // Text-to-speech, unless its engine can't be used right now: then the screen reader.
-    if (_state.value.settings.speechEngine == SpeechEngine.TEXT_TO_SPEECH && ttsSpeaker.speak(text, key)) return
+    val ss = _state.value.settings
+    ttsSpeaker.rate = ss.speechRate
+    ttsSpeaker.pitch = ss.speechPitch
+    if (ss.speechEngine == SpeechEngine.TEXT_TO_SPEECH && ttsSpeaker.speak(text, key)) return
     val manager = appContext.getSystemService(Context.ACCESSIBILITY_SERVICE) as? AccessibilityManager ?: return
     if (!manager.isEnabled) return
     val event = AccessibilityEvent.obtain(AccessibilityEvent.TYPE_ANNOUNCEMENT)

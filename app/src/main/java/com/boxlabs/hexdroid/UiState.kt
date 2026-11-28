@@ -311,6 +311,11 @@ data class UiSettings(
     /** Read only while [showTimestamps] is on, in [timestampFormat], the format the chat shows. */
     val speechTime: SpeechTime = SpeechTime.BEFORE,
     val speechEngine: SpeechEngine = SpeechEngine.SCREEN_READER,
+    /** Heydrun's own voice: speed and pitch, 1 being the engine's normal. The screen reader keeps its own. */
+    val speechRate: Float = 1f,
+    val speechPitch: Float = 1f,
+    /** Nicks and channels not read aloud (/speechignore); they still show. */
+    val speechIgnore: List<String> = emptyList(),
     /** When lines come faster than they can be read, read a count instead; mentions still read. Off by default. */
     val speechBusySummary: Boolean = false,
     /** While the app is open, read mentions and private messages from conversations not on screen. */

@@ -503,6 +503,14 @@ private suspend fun IrcViewModel.runSingleInput(
                 return
             }
 
+            in SPEECH_COMMANDS -> {
+                // Speech commands; see IrcViewModelSpeech.kt.
+                speechCommand(cmd, cmdLine.substringAfter(' ', ""), currentKey)?.let {
+                    append(currentKey, from = null, text = "*** " + it, isLocal = true, doNotify = false)
+                }
+                return
+            }
+
             "dnd" -> {
                 // Heydrun's own Do not disturb; see Dnd.kt.
                 append(currentKey, from = null, text = "*** " + dndCommand(cmdLine.substringAfter(' ', "")), isLocal = true, doNotify = false)

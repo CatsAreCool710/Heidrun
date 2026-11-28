@@ -40,6 +40,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -99,7 +100,8 @@ fun KitButton(
 /**
  * A full-width row that does one thing when chosen, such as an item in an actions sheet or a
  * link on the About screen: [label], with [description] below it and an [icon] before it, both
- * read as part of the row. [destructive] marks one that deletes or can't be undone.
+ * read as part of the row; [iconTint] colours the icon to show a state, such as on. [destructive]
+ * marks one that deletes or can't be undone. A disabled row is faded and read as disabled.
  */
 @Composable
 fun ActionRow(
@@ -110,16 +112,18 @@ fun ActionRow(
     icon: ImageVector? = null,
     destructive: Boolean = false,
     enabled: Boolean = true,
+    iconTint: androidx.compose.ui.graphics.Color? = null,
 ) {
     val color = if (destructive) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface
     Row(
         modifier.fillMaxWidth().heightIn(min = 48.dp).focusHighlight(RoundedCornerShape(8.dp))
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
-            .padding(horizontal = 12.dp, vertical = 8.dp),
+            .padding(horizontal = 16.dp, vertical = 12.dp)
+            .alpha(if (enabled) 1f else 0.38f),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        if (icon != null) Icon(icon, contentDescription = null, tint = color)
+        if (icon != null) Icon(icon, contentDescription = null, tint = iconTint ?: color, modifier = Modifier.size(22.dp))
         Column(Modifier.weight(1f)) {
             Text(label, color = color, style = MaterialTheme.typography.bodyLarge)
             if (description != null) {

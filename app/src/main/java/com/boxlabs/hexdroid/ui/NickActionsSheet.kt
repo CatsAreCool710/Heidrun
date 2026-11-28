@@ -271,25 +271,9 @@ internal fun NickActionsSheet(
 
                 // ── Communication ───────────────────────────────────────────
                 @Composable
-                fun ActionRow(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, subtitle: String? = null, enabled: Boolean = true, tint: Color = MaterialTheme.colorScheme.onSurface, onClick: () -> Unit) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .focusHighlight(RoundedCornerShape(8.dp))
-                            // Disabled rows say so, rather than only looking faded.
-                            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
-                            .padding(horizontal = 16.dp, vertical = 12.dp)
-                            .alpha(if (enabled) 1f else 0.38f),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(16.dp)
-                    ) {
-                        Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(22.dp))
-                        Column(Modifier.weight(1f)) {
-                            Text(label, style = MaterialTheme.typography.bodyLarge)
-                            if (subtitle != null) Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        }
-                    }
-                }
+                // The kit's row, with this sheet's names for its parts.
+                fun ActionRow(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, subtitle: String? = null, enabled: Boolean = true, tint: Color? = null, onClick: () -> Unit) =
+                    com.boxlabs.hexdroid.ui.ActionRow(label = label, onClick = onClick, description = subtitle, icon = icon, enabled = enabled, iconTint = tint)
 
                 ActionRow(
                     icon = Icons.AutoMirrored.Filled.Chat,

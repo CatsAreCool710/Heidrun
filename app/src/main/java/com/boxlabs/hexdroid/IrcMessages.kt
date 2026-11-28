@@ -249,8 +249,11 @@ internal suspend fun IrcClient.onPrivmsg(
                 pruneCtcpReplyTimes(now)
                 val senderKey = safeSender.lowercase()
                 val lastReply = ctcpLastReplyMs[senderKey] ?: 0L
-                val answerable = ctcpCmd != "ACTION" && ctcpCmd != "DCC"
-                if (answerable && runCatching { ctcpIgnored?.invoke(from, userHostOf(from)) }.getOrNull() == true) return
+                val request = ctcpCmd != "ACTION" && ctcpCmd != "DCC"
+                if (request && runCatching { ctcpIgnored?.invoke(from, userHostOf(from)) }.getOrNull() == true) return
+                // Only the requests we answer spend a reply slot; an unknown one, never answered,
+                // mustn't use up the shared limit and block real replies to everyone else.
+                val answerable = ctcpCmd in ANSWERED_CTCPS
                 val rateLimited = answerable && (now - lastReply) < CTCP_RATE_LIMIT_MS
                 if (rateLimited) {
                     send(IrcEvent.Status(tr(R.string.core_ctcp_ratelimited, ctcpCmd, safeSender)))
@@ -656,3 +659,6 @@ internal suspend fun IrcClient.onTagmsg(
         }
     }
 }
+
+/** The CTCP requests that get a reply, each costing one of the shared reply slots. */
+private val ANSWERED_CTCPS = setOf("VERSION", "PING", "TIME", "FINGER", "USERINFO", "CLIENTINFO", "ERRMSG", "SOURCE")

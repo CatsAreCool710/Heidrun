@@ -1180,12 +1180,12 @@ internal fun VibrateIntensityPicker(current: VibrateIntensity, onPick: (VibrateI
 /** Dropdown of [choices], each value paired with its label; the field shows [current]'s label. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun <T> ChoicePicker(label: String, choices: List<Pair<T, String>>, current: T, onPick: (T) -> Unit) {
+internal fun <T> ChoicePicker(label: String, choices: List<Pair<T, String>>, current: T, modifier: Modifier = Modifier, onPick: (T) -> Unit) {
     var expanded by remember { mutableStateOf(false) }
 
     val currentText = choices.firstOrNull { it.first == current }?.second.orEmpty()
     ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = !expanded }) {
-        Box(Modifier.dropdownSemantics(label, currentText, expanded) { expanded = !expanded }) {
+        Box(modifier.dropdownSemantics(label, currentText, expanded) { expanded = !expanded }) {
             OutlinedTextField(
                 value = currentText,
                 onValueChange = {},

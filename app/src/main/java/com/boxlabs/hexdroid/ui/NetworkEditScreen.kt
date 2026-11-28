@@ -878,7 +878,11 @@ fun NetworkEditScreen(
                 }
                 // Server type: what kind of server this is, which decides how the login is written,
                 // whether channels are auto-joined, and the bouncer's own features.
+                // Focus comes back here after "Set Server type to …", which removes its own button,
+                // and the picker then reads the new type.
+                val serverTypeFocus = rememberRefocus()
                 ChoicePicker(
+                    modifier = serverTypeFocus.target,
                     label = stringResource(R.string.network_server_type_label),
                     choices = listOf(
                         com.boxlabs.hexdroid.ServerType.DETECT to stringResource(R.string.network_server_type_detect),
@@ -903,7 +907,7 @@ fun NetworkEditScreen(
                         val (type, typeName) = if (found == "ZNC") com.boxlabs.hexdroid.ServerType.ZNC to stringResource(R.string.network_server_type_znc)
                             else com.boxlabs.hexdroid.ServerType.SOJU to stringResource(R.string.network_server_type_soju)
                         OutlinedButton(
-                            onClick = { serverType = type },
+                            onClick = { serverType = type; serverTypeFocus.request() },
                             modifier = Modifier.padding(top = 4.dp).focusHighlight(RoundedCornerShape(50)),
                         ) { Text(stringResource(R.string.network_detected_switch, typeName)) }
                     }
@@ -924,55 +928,55 @@ fun NetworkEditScreen(
                 }
                 // Ergo's always-on, offered once the server has said whether it's on.
                 liveConn?.alwaysOn?.let { on ->
-                    Row(
-                        Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(16.dp))
-                            .toggleable(value = on, role = Role.Switch, onValueChange = { onSetAlwaysOn(n0.id, it) }),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Column(Modifier.weight(1f).padding(end = 12.dp)) {
-                            Text(stringResource(R.string.network_always_on))
-                            Text(
-                                stringResource(R.string.network_always_on_desc),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                        Switch(checked = on, onCheckedChange = null, modifier = Modifier.minimumInteractiveComponentSize())
-                    }
+                    SwitchRow(stringResource(R.string.network_always_on), on, { onSetAlwaysOn(n0.id, it) },
+                        description = stringResource(R.string.network_always_on_desc))
                 }
                 // ZNC has no Web Push, but its push module can post to this phone's push app.
                 val isZnc = serverType == com.boxlabs.hexdroid.ServerType.ZNC ||
                     (serverType == com.boxlabs.hexdroid.ServerType.DETECT && liveConn?.detectedBouncer == "ZNC")
                 var zncPushChoosing by rememberSaveable { mutableStateOf(false) }
+                var zncPushOffAsk by rememberSaveable { mutableStateOf(false) }
                 if (isZnc && liveConn?.connected == true) {
-                    OutlinedButton(
-                        onClick = { zncPushChoosing = true },
-                        modifier = Modifier.padding(top = 8.dp).focusHighlight(RoundedCornerShape(50)),
-                    ) { Text(stringResource(R.string.network_znc_push)) }
+                    val pushMode = state.networks.firstOrNull { it.id == n0.id }?.zncPushMode
+                    // State first, then what can be done about it.
+                    Heading(stringResource(R.string.network_znc_push_heading), Modifier.padding(top = 12.dp))
+                    when (pushMode) {
+                        com.boxlabs.hexdroid.ZncPushMode.NETWORK -> stringResource(R.string.network_znc_push_now_network)
+                        com.boxlabs.hexdroid.ZncPushMode.USER -> stringResource(R.string.network_znc_push_now_user)
+                        else -> null
+                    }?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
                     Text(
                         stringResource(R.string.network_znc_push_desc),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
-                    when (state.networks.firstOrNull { it.id == n0.id }?.zncPushMode) {
-                        com.boxlabs.hexdroid.ZncPushMode.NETWORK -> stringResource(R.string.network_znc_push_now_network)
-                        com.boxlabs.hexdroid.ZncPushMode.USER -> stringResource(R.string.network_znc_push_now_user)
-                        else -> null
-                    }?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
-                    val pushMode = state.networks.firstOrNull { it.id == n0.id }?.zncPushMode
+                    // Focus goes back to Check after Turn off, which hides Test and itself.
+                    val checkFocus = rememberRefocus()
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 4.dp)) {
-                        OutlinedButton(onClick = { onZncPushTool(n0.id, "check") }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
+                        OutlinedButton(onClick = { zncPushChoosing = true }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
+                            Text(stringResource(R.string.network_znc_push))
+                        }
+                        OutlinedButton(onClick = { onZncPushTool(n0.id, "check") }, modifier = checkFocus.target.focusHighlight(RoundedCornerShape(50))) {
                             Text(stringResource(R.string.network_znc_push_check))
                         }
                         if (pushMode != null && pushMode != com.boxlabs.hexdroid.ZncPushMode.NONE) {
                             OutlinedButton(onClick = { onZncPushTool(n0.id, "test") }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
                                 Text(stringResource(R.string.network_znc_push_test))
                             }
-                            OutlinedButton(onClick = { onZncPushTool(n0.id, "off") }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
+                            OutlinedButton(onClick = { zncPushOffAsk = true }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
                                 Text(stringResource(R.string.network_znc_push_off))
                             }
                         }
+                    }
+                    if (zncPushOffAsk) {
+                        val forAccount = pushMode == com.boxlabs.hexdroid.ZncPushMode.USER
+                        ConfirmDialog(
+                            title = stringResource(R.string.znc_push_off_title),
+                            body = stringResource(if (forAccount) R.string.znc_push_off_user_body else R.string.znc_push_off_body),
+                            confirmLabel = stringResource(R.string.network_znc_push_off),
+                            onConfirm = { zncPushOffAsk = false; onZncPushTool(n0.id, "off"); checkFocus.request() },
+                            onDismiss = { zncPushOffAsk = false },
+                        )
                     }
                     if (zncPushChoosing) {
                         // More than one network from this ZNC account here: one load covers them all.
@@ -989,49 +993,42 @@ fun NetworkEditScreen(
                 if (serverType == com.boxlabs.hexdroid.ServerType.SOJU ||
                     (serverType == com.boxlabs.hexdroid.ServerType.DETECT && liveConn?.detectedBouncer == "soju")
                 ) {
-                    for ((on, labels) in listOf(
-                        sojuShareMutes to (R.string.network_soju_share_mutes to R.string.network_soju_share_mutes_desc),
-                        sojuSharePins to (R.string.network_soju_share_pins to R.string.network_soju_share_pins_desc),
-                    )) {
-                        val flip = { v: Boolean -> if (labels.first == R.string.network_soju_share_mutes) sojuShareMutes = v else sojuSharePins = v }
-                        Row(
-                            Modifier.fillMaxWidth().padding(top = 8.dp).focusHighlight(RoundedCornerShape(16.dp))
-                                .toggleable(value = on, role = Role.Switch, onValueChange = flip),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Column(Modifier.weight(1f).padding(end = 12.dp)) {
-                                Text(stringResource(labels.first))
-                                Text(
-                                    stringResource(labels.second),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                            }
-                            Switch(checked = on, onCheckedChange = null, modifier = Modifier.minimumInteractiveComponentSize())
-                        }
-                    }
+                    Heading(stringResource(R.string.network_soju_heading), Modifier.padding(top = 12.dp))
+                    SwitchRow(stringResource(R.string.network_soju_share_mutes), sojuShareMutes, { sojuShareMutes = it },
+                        description = stringResource(R.string.network_soju_share_mutes_desc))
+                    SwitchRow(stringResource(R.string.network_soju_share_pins), sojuSharePins, { sojuSharePins = it },
+                        description = stringResource(R.string.network_soju_share_pins_desc))
                 }
                 // soju can remember this phone's certificate for logging in, once logged in by SASL.
+                var certUnpinAsk by rememberSaveable { mutableStateOf(false) }
                 if (liveConn?.connected == true && liveConn.sojuClientCert && liveConn.myAccount != null) {
-                    OutlinedButton(
-                        onClick = { onPinSojuCert(n0.id) },
-                        modifier = Modifier.padding(top = 8.dp).focusHighlight(RoundedCornerShape(50)),
-                    ) { Text(stringResource(R.string.network_soju_cert)) }
                     Text(
                         stringResource(R.string.network_soju_cert_desc),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(top = 8.dp),
                     )
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 4.dp)) {
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 4.dp)) {
+                        OutlinedButton(onClick = { onPinSojuCert(n0.id) }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
+                            Text(stringResource(R.string.network_soju_cert))
+                        }
                         OutlinedButton(
                             onClick = { onSojuCertCommand(n0.id, "list") },
                             modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
                         ) { Text(stringResource(R.string.network_soju_cert_list)) }
                         OutlinedButton(
-                            onClick = { onSojuCertCommand(n0.id, "delete") },
+                            onClick = { certUnpinAsk = true },
                             modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
                         ) { Text(stringResource(R.string.network_soju_cert_unpin)) }
+                    }
+                    if (certUnpinAsk) {
+                        ConfirmDialog(
+                            title = stringResource(R.string.soju_cert_unpin_title),
+                            body = stringResource(R.string.soju_cert_unpin_body),
+                            confirmLabel = stringResource(R.string.network_soju_cert_unpin),
+                            onConfirm = { certUnpinAsk = false; onSojuCertCommand(n0.id, "delete") },
+                            onDismiss = { certUnpinAsk = false },
+                        )
                     }
                 }
                 // The bouncer's login fields, for ZNC, soju or another bouncer.
@@ -2011,51 +2008,23 @@ private fun ZncPushModeDialog(
         mutableStateOf(if (recommendAccount) com.boxlabs.hexdroid.ZncPushMode.USER else com.boxlabs.hexdroid.ZncPushMode.NETWORK)
     }
     val accountLabel = stringResource(R.string.network_znc_push_mode_user)
-    val choices = listOf(
-        Triple(com.boxlabs.hexdroid.ZncPushMode.NETWORK, stringResource(R.string.network_znc_push_mode_network), stringResource(R.string.network_znc_push_mode_network_desc)),
-        Triple(com.boxlabs.hexdroid.ZncPushMode.USER,
-            if (recommendAccount) stringResource(R.string.network_znc_push_recommended, accountLabel) else accountLabel,
-            stringResource(R.string.network_znc_push_mode_user_desc)),
-    )
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.network_znc_push)) },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(stringResource(R.string.network_znc_push_dialog_note))
-                Column(Modifier.selectableGroup()) {
-                    choices.forEach { (value, label, desc) ->
-                        Row(
-                            Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(16.dp))
-                                .selectable(selected = mode == value, role = Role.RadioButton) { mode = value }
-                                .padding(vertical = 8.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            RadioButton(selected = mode == value, onClick = null)
-                            Column(Modifier.padding(start = 12.dp)) {
-                                Text(label)
-                                Text(desc, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                            }
-                        }
-                    }
-                }
-            }
-        },
-        confirmButton = {
-            TextButton(onClick = { onSetUp(mode) }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
-                Text(stringResource(R.string.network_znc_push_start))
-            }
-        },
-        dismissButton = {
-            Row {
-                // The same steps, to send by hand, for a ZNC that answers in another language.
-                TextButton(onClick = { onShowCommands(mode) }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
-                    Text(stringResource(R.string.network_znc_push_show_commands))
-                }
-                TextButton(onClick = onDismiss, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
-                    Text(stringResource(android.R.string.cancel))
-                }
-            }
-        },
-    )
+    KitDialog(
+        title = stringResource(R.string.network_znc_push),
+        onDismiss = onDismiss,
+        // The same steps, to send by hand, for a ZNC that answers in another language.
+        secondary = DialogAction(stringResource(R.string.network_znc_push_show_commands)) { onShowCommands(mode) },
+        confirm = DialogAction(stringResource(R.string.network_znc_push_start)) { onSetUp(mode) },
+    ) {
+        Text(stringResource(R.string.network_znc_push_dialog_note))
+        RadioGroup(
+            choices = listOf(
+                Choice(com.boxlabs.hexdroid.ZncPushMode.NETWORK, stringResource(R.string.network_znc_push_mode_network), stringResource(R.string.network_znc_push_mode_network_desc)),
+                Choice(com.boxlabs.hexdroid.ZncPushMode.USER,
+                    if (recommendAccount) stringResource(R.string.network_znc_push_recommended, accountLabel) else accountLabel,
+                    stringResource(R.string.network_znc_push_mode_user_desc)),
+            ),
+            selected = mode,
+            onSelect = { mode = it },
+        )
+    }
 }

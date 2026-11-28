@@ -20,6 +20,7 @@
 package com.boxlabs.hexdroid.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -55,6 +56,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -124,6 +126,16 @@ internal fun BouncerNetworksSection(
     var zncDeleting by rememberSaveable { mutableStateOf<String?>(null) }
     val imported = sortedUpstreams.associate { u -> u.id to existingProfiles.any { it.importsUpstream(parent, u) } }
     val anyToImport = sortedUpstreams.any { !it.name.isNullOrBlank() && imported[it.id] != true }
+    // Import all goes once there's nothing left to import; focus then moves to Refresh beside the
+    // heading, so a screen reader isn't left on a control that's gone.
+    val afterImportAll = rememberRefocus()
+    var importAllPressed by remember { mutableStateOf(false) }
+    LaunchedEffect(anyToImport) {
+        if (!anyToImport && importAllPressed) {
+            importAllPressed = false
+            afterImportAll.request()
+        }
+    }
 
     var adding by rememberSaveable { mutableStateOf(false) }
     var editingId by rememberSaveable { mutableStateOf<String?>(null) }
@@ -148,7 +160,7 @@ internal fun BouncerNetworksSection(
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
-                IconButton(onClick = { actions.refresh(parent.id) }, modifier = Modifier.focusHighlight()) {
+                IconButton(onClick = { actions.refresh(parent.id) }, modifier = afterImportAll.target.focusHighlight()) {
                     Icon(
                         Icons.Default.Refresh,
                         contentDescription = stringResource(R.string.bouncer_networks_refresh)
@@ -171,7 +183,7 @@ internal fun BouncerNetworksSection(
                     if (canManage) SojuAdminButton { cmds -> actions.serv(parent.id, cmds) }
                     if (anyToImport) {
                         OutlinedButton(
-                            onClick = { actions.importAll(parent.id) },
+                            onClick = { importAllPressed = true; actions.importAll(parent.id) },
                             modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
                         ) { Text(stringResource(R.string.bouncer_networks_import_all)) }
                     }
@@ -334,6 +346,15 @@ private fun BouncerUpstreamRow(
     turnedOff: Boolean? = null,
 ) {
     val name = upstream.name?.takeIf { it.isNotBlank() }
+    // Import is replaced by "Already imported" once its profile is made; focus moves there then.
+    val importedFocus = rememberRefocus()
+    var importPressed by remember(upstream.id) { mutableStateOf(false) }
+    LaunchedEffect(alreadyImported) {
+        if (alreadyImported && importPressed) {
+            importPressed = false
+            importedFocus.request()
+        }
+    }
     Row(
         Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
@@ -372,13 +393,14 @@ private fun BouncerUpstreamRow(
             Text(
                 stringResource(R.string.bouncer_networks_already_imported),
                 style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = importedFocus.target.focusable(),
             )
         } else {
             // Named for its network, as browsing by controls reads it without the row around it.
             val importLabel = stringResource(R.string.bouncer_networks_import_named, name ?: upstream.id)
             OutlinedButton(
-                onClick = onImport,
+                onClick = { importPressed = true; onImport() },
                 enabled = name != null,
                 modifier = Modifier.focusHighlight(RoundedCornerShape(50)).semantics { contentDescription = importLabel },
             ) {

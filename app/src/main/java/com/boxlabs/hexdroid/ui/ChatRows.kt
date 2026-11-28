@@ -155,7 +155,8 @@ internal fun SidebarDragHandle(
             Icons.Default.DragHandle,
             contentDescription = stringResource(R.string.chat_drag_reorder),
             modifier = Modifier.size(14.dp),
-            tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
+            // Full strength: at half, it's about 2.3:1 on the light theme, too faint to find.
+            tint = MaterialTheme.colorScheme.onSurfaceVariant
         )
     }
 }

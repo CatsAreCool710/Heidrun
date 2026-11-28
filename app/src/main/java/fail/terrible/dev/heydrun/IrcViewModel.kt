@@ -1499,7 +1499,8 @@ class IrcViewModel(
 
             // The same profile a fresh install starts with.
             val n = repo.defaultNetworks().firstOrNull { it.id == "Stormux" } ?: return@launch
-            repo.upsertNetwork(n)
+            // Back at the top, where a fresh install has it.
+            repo.upsertNetwork(n.copy(sortOrder = (st.networks.minOfOrNull { it.sortOrder } ?: 0) - 1))
         }
     }
 

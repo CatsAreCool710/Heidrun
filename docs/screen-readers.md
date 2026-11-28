@@ -206,7 +206,7 @@ With **Set away while on**, in the same section, Heydrun marks you away on every
 
 ## Reordering
 
-Networks can be dragged into a different order. With a screen reader, use the **Move up** and **Move down** actions instead. They're on each network on the Networks screen, and on the drag handles in the buffer list.
+Networks can be dragged into a different order. With a screen reader, use the **Move up** and **Move down** actions instead, or **Move to top** and **Move to bottom** to go all the way, among the favourites or among the rest. They're on each network on the Networks screen, and on the drag handles in the buffer list.
 
 The floating chat window has **Smaller** and **Larger** actions to resize it.
 

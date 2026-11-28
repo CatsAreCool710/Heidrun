@@ -977,7 +977,8 @@ internal object SettingsJson {
             autoJoin = emptyList(),
             showInSidebar = false
         )
-    )
+    // In the order listed, so Stormux, Heydrun's support network, comes first.
+    ).mapIndexed { i, n -> n.copy(sortOrder = i) }
 
     private fun parseAutoJoinLine(line: String): AutoJoinChannel? {
         val t = line.trim()

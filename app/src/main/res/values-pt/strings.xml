@@ -821,6 +821,8 @@
     <string name="reorder_named">Reordenar %1$s</string>
     <string name="networks_moved_to">%1$s, posição %2$d de %3$d</string>
     <string name="networks_move_down">Mover para baixo</string>
+    <string name="networks_move_top">Mover para o topo</string>
+    <string name="networks_move_bottom">Mover para o fim</string>
     <string name="networks_empty_detail">Escolha uma rede para ver os detalhes</string>
 
     <!-- Channel / List screen -->

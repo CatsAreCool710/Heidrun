@@ -821,6 +821,8 @@
     <string name="reorder_named">调整 %1$s 的顺序</string>
     <string name="networks_moved_to">%1$s，第 %2$d 位，共 %3$d 个</string>
     <string name="networks_move_down">下移</string>
+    <string name="networks_move_top">移到顶部</string>
+    <string name="networks_move_bottom">移到底部</string>
     <string name="networks_empty_detail">选择一个网络以查看详情</string>
 
     <!-- Channel / List screen -->

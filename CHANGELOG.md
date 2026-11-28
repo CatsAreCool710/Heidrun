@@ -19,6 +19,7 @@ Heydrun's first release under its own name: HexDroid, taken rather too far for s
 - Notify for every message, in a channel's settings, notifies for all of its messages, in a Channel messages category of their own; muting still wins.
 - A reply to one of your messages counts as a mention, so it notifies and sounds as one, even without your nick in it.
 - Disconnecting yourself shows the server's goodbye in its own words, as irssi and HexChat do, then Disconnected, instead of the goodbye twice as a "Server error".
+- Move to top and Move to bottom join Move up and Move down for reordering networks, as drag handle actions and on TV's network page. Stormux, Heydrun's support network, is first in the network list.
 - More actions ends in groups: Networks, Reconnect and Disconnect; Scripts, Settings and About; then Exit, last.
 - Sending while disconnected says Not connected, and no longer marks the buffer unread.
 - Announce mentions from other buffers also says invites, the notify list, failed transfers and being kicked, which otherwise only sounded.

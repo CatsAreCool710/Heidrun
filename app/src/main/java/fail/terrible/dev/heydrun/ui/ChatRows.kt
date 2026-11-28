@@ -123,6 +123,9 @@ internal fun SidebarDragHandle(
     onCancel: () -> Unit = onEnd,
     onMoveUp: () -> Unit = {},
     onMoveDown: () -> Unit = {},
+    /** To the first or last place in its group, offered when that's more than one step away. */
+    onMoveToTop: (() -> Unit)? = null,
+    onMoveToBottom: (() -> Unit)? = null,
     /** The network it moves, so each handle is named for it rather than all "Drag to reorder". */
     name: String = "",
 ) {
@@ -135,6 +138,8 @@ internal fun SidebarDragHandle(
     val cancel by rememberUpdatedState(onCancel)
     val moveUpLabel = stringResource(R.string.networks_move_up)
     val moveDownLabel = stringResource(R.string.networks_move_down)
+    val moveTopLabel = stringResource(R.string.networks_move_top)
+    val moveBottomLabel = stringResource(R.string.networks_move_bottom)
     val handleLabel = if (name.isBlank()) stringResource(R.string.chat_drag_reorder) else stringResource(R.string.reorder_named, name)
     Box(
         modifier = Modifier
@@ -143,9 +148,11 @@ internal fun SidebarDragHandle(
             // Screen readers can't drag, so the same moves are offered as actions.
             .semantics {
                 contentDescription = handleLabel
-                customActions = listOf(
+                customActions = listOfNotNull(
+                    onMoveToTop?.let { top -> CustomAccessibilityAction(moveTopLabel) { top(); true } },
                     CustomAccessibilityAction(moveUpLabel) { onMoveUp(); true },
                     CustomAccessibilityAction(moveDownLabel) { onMoveDown(); true },
+                    onMoveToBottom?.let { bottom -> CustomAccessibilityAction(moveBottomLabel) { bottom(); true } },
                 )
             }
             .pointerInput(Unit) {

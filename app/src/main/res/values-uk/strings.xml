@@ -821,6 +821,8 @@
     <string name="reorder_named">Перемістити %1$s</string>
     <string name="networks_moved_to">%1$s, позиція %2$d з %3$d</string>
     <string name="networks_move_down">Перемістити вниз</string>
+    <string name="networks_move_top">Перемістити на початок</string>
+    <string name="networks_move_bottom">Перемістити в кінець</string>
     <string name="networks_empty_detail">Виберіть мережу, щоб побачити її відомості</string>
 
     <!-- Channel / List screen -->

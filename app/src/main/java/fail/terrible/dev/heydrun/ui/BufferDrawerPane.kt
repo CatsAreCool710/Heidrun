@@ -461,6 +461,14 @@ fun BufferRow(
         val movedFormat = stringResource(R.string.networks_moved_to)
         val feedback = LocalFeedback.current
         val view = androidx.compose.ui.platform.LocalView.current
+        // How far up (negative) or down to the first or last place in the network's group, the
+        // favourites or the rest, as far as a drag could take it; null when no more than a step.
+        val stepsToEdge: (String, Boolean) -> Int? = { movedId, top ->
+            val order = currentNetOrder
+            val group = order.filter { currentFavourites[it] == currentFavourites[movedId] }
+            val by = order.indexOf(if (top) group.first() else group.last()) - order.indexOf(movedId)
+            by.takeIf { kotlin.math.abs(it) > 1 }
+        }
         val stepNet: (String, Int) -> Unit = { movedId, delta ->
             val order = currentNetOrder
             val idx = order.indexOf(movedId)
@@ -692,6 +700,8 @@ fun BufferRow(
                                             onCancel = { reorder.cancel() },
                                             onMoveUp = { stepNet(rootNetId, -1) },
                                             onMoveDown = { stepNet(rootNetId, 1) },
+                                            onMoveToTop = stepsToEdge(rootNetId, true)?.let { by -> { stepNet(rootNetId, by) } },
+                                            onMoveToBottom = stepsToEdge(rootNetId, false)?.let { by -> { stepNet(rootNetId, by) } },
                                             name = state.networks.firstOrNull { it.id == rootNetId }?.name.orEmpty(),
                                         )
                                     }
@@ -765,6 +775,8 @@ fun BufferRow(
                                         onCancel = { reorder.cancel() },
                                         onMoveUp = { stepNet(rootNetId, -1) },
                                         onMoveDown = { stepNet(rootNetId, 1) },
+                                        onMoveToTop = stepsToEdge(rootNetId, true)?.let { by -> { stepNet(rootNetId, by) } },
+                                        onMoveToBottom = stepsToEdge(rootNetId, false)?.let { by -> { stepNet(rootNetId, by) } },
                                         name = state.networks.firstOrNull { it.id == rootNetId }?.name.orEmpty(),
                                     )
                                 }

@@ -459,6 +459,20 @@ private fun NetworkDetailPane(
                 icon = Icons.Default.ArrowDownward,
             )
         }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+            KitButton(
+                label = stringResource(R.string.networks_move_top),
+                onClick = { if (index > 0) onReorder(index, 0) },
+                modifier = Modifier.weight(1f),
+                enabled = index > 0,
+            )
+            KitButton(
+                label = stringResource(R.string.networks_move_bottom),
+                onClick = { if (index >= 0 && index < orderedIds.lastIndex) onReorder(index, orderedIds.lastIndex) },
+                modifier = Modifier.weight(1f),
+                enabled = index >= 0 && index < orderedIds.lastIndex,
+            )
+        }
 
         if (showBouncer) {
             HorizontalDivider()
@@ -548,6 +562,13 @@ fun NetworksScreen(
     fun canMoveNetwork(id: String, by: Int): Boolean {
         val other = orderedIds.getOrNull(orderedIds.indexOf(id) + by) ?: return false
         return favouriteById[other] == favouriteById[id]
+    }
+    // How far up (negative) or down to the first or last place in its group, or null when
+    // that's no further than a step, which Move up and Move down already cover.
+    fun stepsToEdge(id: String, top: Boolean): Int? {
+        val group = orderedIds.filter { favouriteById[it] == favouriteById[id] }
+        val by = orderedIds.indexOf(if (top) group.first() else group.last()) - orderedIds.indexOf(id)
+        return by.takeIf { kotlin.math.abs(it) > 1 }
     }
     fun moveNetwork(id: String, by: Int) {
         if (!canMoveNetwork(id, by)) return
@@ -767,17 +788,25 @@ fun NetworksScreen(
                                 dragHandle = if (railLayout) null else ({
                                     val moveUpLabel = stringResource(R.string.networks_move_up)
                                     val moveDownLabel = stringResource(R.string.networks_move_down)
+                                    val moveTopLabel = stringResource(R.string.networks_move_top)
+                                    val moveBottomLabel = stringResource(R.string.networks_move_bottom)
                                     Box(
                                         modifier = Modifier
                                             .size(40.dp)
                                             .semantics {
                                                 customActions = listOfNotNull(
+                                                    stepsToEdge(n.id, true)?.let { by -> CustomAccessibilityAction(moveTopLabel) {
+                                                        moveNetwork(n.id, by); true
+                                                    } },
                                                     if (canMoveNetwork(n.id, -1)) CustomAccessibilityAction(moveUpLabel) {
                                                         moveNetwork(n.id, -1); true
                                                     } else null,
                                                     if (canMoveNetwork(n.id, 1)) CustomAccessibilityAction(moveDownLabel) {
                                                         moveNetwork(n.id, 1); true
                                                     } else null,
+                                                    stepsToEdge(n.id, false)?.let { by -> CustomAccessibilityAction(moveBottomLabel) {
+                                                        moveNetwork(n.id, by); true
+                                                    } },
                                                 )
                                             }
                                             .pointerInput(n.id) {

@@ -821,6 +821,8 @@
     <string name="reorder_named">%1$s を並べ替え</string>
     <string name="networks_moved_to">%1$s、%3$d 個中 %2$d 番目</string>
     <string name="networks_move_down">下へ移動</string>
+    <string name="networks_move_top">一番上へ移動</string>
+    <string name="networks_move_bottom">一番下へ移動</string>
     <string name="networks_empty_detail">ネットワークを選ぶと詳細が表示されます</string>
 
     <!-- Channel / List screen -->

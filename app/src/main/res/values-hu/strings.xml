@@ -821,6 +821,8 @@
     <string name="reorder_named">%1$s áthelyezése</string>
     <string name="networks_moved_to">%1$s, %2$d. hely a(z) %3$d közül</string>
     <string name="networks_move_down">Mozgatás le</string>
+    <string name="networks_move_top">Áthelyezés a tetejére</string>
+    <string name="networks_move_bottom">Áthelyezés az aljára</string>
     <string name="networks_empty_detail">Válassz hálózatot a részletek megtekintéséhez</string>
 
     <!-- Channel / List screen -->

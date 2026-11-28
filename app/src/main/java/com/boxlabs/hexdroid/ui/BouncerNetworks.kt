@@ -494,151 +494,89 @@ private fun BouncerNetworkDialog(
     var realname by rememberSaveable { mutableStateOf(initial.realname) }
     var pass by rememberSaveable { mutableStateOf("") }
     var importAfter by rememberSaveable { mutableStateOf(true) }
-    var tried by remember { mutableStateOf(false) }
 
     val hostError = host.isBlank()
     val portError = port.isNotBlank() && port.trim().toIntOrNull()?.let { it in 1..65535 } != true
     val adding = upstream == null
 
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = {
-            Text(
-                if (upstream == null) stringResource(R.string.bouncer_net_dialog_add_title)
-                else stringResource(R.string.bouncer_net_dialog_edit_title, upstream.name ?: upstream.id)
+    val hostMsg = stringResource(R.string.bouncer_net_host_required)
+    val portMsg = stringResource(R.string.bouncer_net_port_invalid)
+    KitDialog(
+        title = if (upstream == null) stringResource(R.string.bouncer_net_dialog_add_title)
+        else stringResource(R.string.bouncer_net_dialog_edit_title, upstream.name ?: upstream.id),
+        onDismiss = onDismiss,
+        confirm = DialogAction(
+            stringResource(if (adding) R.string.bouncer_net_add else R.string.save),
+            blockedBy = when {
+                hostError -> hostMsg
+                portError -> portMsg
+                else -> null
+            },
+        ) {
+            onConfirm(
+                BouncerNetworkDraft(
+                    name = name, host = host, port = port, tls = tls,
+                    nickname = nickname, username = username, realname = realname, pass = pass,
+                ),
+                importAfter,
             )
         },
-        text = {
-            Column(
-                Modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                Text(
-                    stringResource(R.string.bouncer_net_optional),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                OutlinedTextField(
-                    value = host,
-                    onValueChange = { host = it },
-                    label = { Text(stringResource(R.string.network_host)) },
-                    isError = tried && hostError,
-                    supportingText = if (tried && hostError) {
-                        {
-                            // Read out when Add is pressed, which otherwise just seems to do nothing.
-                            val msg = stringResource(R.string.bouncer_net_host_required)
-                            Text(msg, modifier = Modifier.announcedError(msg))
-                        }
-                    } else null,
-                    singleLine = true,
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
-                    modifier = Modifier.fillMaxWidth(),
-                )
-                OutlinedTextField(
-                    value = port,
-                    onValueChange = { port = it.filter { c -> c.isDigit() }.take(5) },
-                    label = { Text(stringResource(R.string.network_port)) },
-                    isError = portError,
-                    supportingText = {
-                        val msg = stringResource(if (portError) R.string.bouncer_net_port_invalid else R.string.bouncer_net_field_port_hint)
-                        Text(msg, modifier = if (portError) Modifier.announcedError(msg) else Modifier)
-                    },
-                    singleLine = true,
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                    modifier = Modifier.fillMaxWidth(),
-                )
-                Row(
-                    Modifier
-                        .fillMaxWidth()
-                        .focusHighlight(RoundedCornerShape(8.dp))
-                        .toggleable(value = tls, onValueChange = { tls = it }, role = Role.Switch)
-                        .padding(vertical = 4.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(stringResource(R.string.network_use_tls_label), modifier = Modifier.weight(1f))
-                    Switch(checked = tls, onCheckedChange = null, modifier = Modifier.minimumInteractiveComponentSize())
-                }
-                OutlinedTextField(
-                    value = name,
-                    onValueChange = { name = it },
-                    label = { Text(stringResource(R.string.network_name)) },
-                    supportingText = { Text(stringResource(R.string.bouncer_net_field_name_hint)) },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-                OutlinedTextField(
-                    value = nickname,
-                    onValueChange = { nickname = it },
-                    label = { Text(stringResource(R.string.network_nick)) },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-                OutlinedTextField(
-                    value = username,
-                    onValueChange = { username = it },
-                    label = { Text(stringResource(R.string.network_username)) },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-                OutlinedTextField(
-                    value = realname,
-                    onValueChange = { realname = it },
-                    label = { Text(stringResource(R.string.network_realname)) },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-                var showPass by remember { mutableStateOf(false) }
-                OutlinedTextField(
-                    value = pass,
-                    onValueChange = { pass = it },
-                    label = { Text(stringResource(R.string.network_server_password_label)) },
-                    supportingText = if (!adding) {
-                        { Text(stringResource(R.string.bouncer_net_field_pass_keep)) }
-                    } else null,
-                    singleLine = true,
-                    visualTransformation = secretTransformation(showPass, pass),
-                    trailingIcon = { SecretToggle(showPass) { showPass = it } },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                    modifier = Modifier.fillMaxWidth().secretField(showPass),
-                )
-                if (adding) {
-                    Row(
-                        Modifier
-                            .fillMaxWidth()
-                            .focusHighlight(RoundedCornerShape(8.dp))
-                            .toggleable(value = importAfter, onValueChange = { importAfter = it }, role = Role.Checkbox)
-                            .padding(vertical = 4.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Checkbox(checked = importAfter, onCheckedChange = null, modifier = Modifier.minimumInteractiveComponentSize())
-                        Text(stringResource(R.string.bouncer_net_import_after), modifier = Modifier.padding(start = 8.dp))
-                    }
-                }
-            }
-        },
-        confirmButton = {
-            TextButton(
-                onClick = {
-                    tried = true
-                    if (!hostError && !portError) {
-                        onConfirm(
-                            BouncerNetworkDraft(
-                                name = name, host = host, port = port, tls = tls,
-                                nickname = nickname, username = username, realname = realname, pass = pass,
-                            ),
-                            importAfter,
-                        )
-                    }
-                },
-                modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-            ) { Text(stringResource(if (adding) R.string.bouncer_net_add else R.string.save)) }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
-                Text(stringResource(R.string.cancel))
-            }
-        },
-    )
+    ) {
+        Text(
+            stringResource(R.string.bouncer_net_optional),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        KitField(
+            value = host,
+            onValueChange = { host = it },
+            label = stringResource(R.string.network_host),
+            kind = FieldKind.HOST,
+            required = true,
+            error = if (tried && hostError) hostMsg else null,
+        )
+        KitField(
+            value = port,
+            onValueChange = { port = it.filter { c -> c.isDigit() } },
+            label = stringResource(R.string.network_port),
+            kind = FieldKind.NUMBER,
+            error = if (portError) portMsg else null,
+            hint = stringResource(R.string.bouncer_net_field_port_hint),
+            maxLength = 5,
+        )
+        SwitchRow(stringResource(R.string.network_use_tls_label), tls, { tls = it })
+        KitField(
+            value = name,
+            onValueChange = { name = it },
+            label = stringResource(R.string.network_name),
+            hint = stringResource(R.string.bouncer_net_field_name_hint),
+        )
+        KitField(
+            value = nickname,
+            onValueChange = { nickname = it },
+            label = stringResource(R.string.network_nick),
+            kind = FieldKind.IDENTIFIER,
+        )
+        KitField(
+            value = username,
+            onValueChange = { username = it },
+            label = stringResource(R.string.network_username),
+            kind = FieldKind.IDENTIFIER,
+        )
+        KitField(
+            value = realname,
+            onValueChange = { realname = it },
+            label = stringResource(R.string.network_realname),
+        )
+        KitField(
+            value = pass,
+            onValueChange = { pass = it },
+            label = stringResource(R.string.network_server_password_label),
+            kind = FieldKind.PASSWORD,
+            hint = if (!adding) stringResource(R.string.bouncer_net_field_pass_keep) else null,
+        )
+        if (adding) CheckRow(stringResource(R.string.bouncer_net_import_after), importAfter, { importAfter = it })
+    }
 }
 
 /** Confirm removing upstream [name] from the bouncer, optionally with the profile imported for it. */

@@ -215,143 +215,139 @@ internal fun NickColourPickerDialog(
 
     val picked = Color.hsv(hue, sat, value)
 
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        confirmButton = {
-            Button(onClick = { onConfirm(picked) }, modifier = Modifier.tvInitialFocus().focusHighlight(RoundedCornerShape(50))) { Text(stringResource(R.string.ok)) }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) { Text(stringResource(android.R.string.cancel)) }
-        },
-        title = { Text(title ?: stringResource(R.string.setting_own_nick_colour_title)) },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                // Colour preview swatch, which says the colour as a hex code.
-                val pickedHex = colourHex(picked)
-                val previewLabel = stringResource(R.string.colour_preview, pickedHex)
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(40.dp)
-                        .clip(MaterialTheme.shapes.medium)
-                        .background(picked)
-                        .semantics { contentDescription = previewLabel }
-                )
+    // The wheel is dragged, so the dialog doesn't scroll and take the drag from it.
+    KitDialog(
+        title = title ?: stringResource(R.string.setting_own_nick_colour_title),
+        onDismiss = onDismiss,
+        scroll = false,
+        confirm = DialogAction(stringResource(R.string.ok)) { onConfirm(picked) },
+    ) {
+        Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            // Colour preview swatch, which says the colour as a hex code.
+            val pickedHex = colourHex(picked)
+            val previewLabel = stringResource(R.string.colour_preview, pickedHex)
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(40.dp)
+                    .clip(MaterialTheme.shapes.medium)
+                    .background(picked)
+                    .semantics { contentDescription = previewLabel }
+            )
 
-                // Typing a hex code sets the colour without the wheel.
-                var hexText by remember { mutableStateOf(pickedHex) }
-                LaunchedEffect(pickedHex) { if (parseHexColour(hexText) != picked) hexText = pickedHex }
+            // Typing a hex code sets the colour without the wheel.
+            var hexText by remember { mutableStateOf(pickedHex) }
+            LaunchedEffect(pickedHex) { if (parseHexColour(hexText) != picked) hexText = pickedHex }
+            // Only a complete code can be wrong; part-typed is fine.
+            val hexBad = hexText.removePrefix("#").length >= 6 && parseHexColour(hexText) == null
+            val hexBadText = stringResource(R.string.colour_hex_invalid)
+            OutlinedTextField(
+                value = hexText,
+                onValueChange = { t ->
+                    hexText = t.take(7)
+                    parseHexColour(hexText)?.let { c ->
+                        val hsv = FloatArray(3)
+                        android.graphics.Color.colorToHSV(c.toArgb(), hsv)
+                        hue = hsv[0]; sat = hsv[1]; value = hsv[2]
+                    }
+                },
+                label = { Text(stringResource(R.string.colour_hex)) },
+                singleLine = true,
                 // Only a complete code can be wrong; part-typed is fine.
-                val hexBad = hexText.removePrefix("#").length >= 6 && parseHexColour(hexText) == null
-                val hexBadText = stringResource(R.string.colour_hex_invalid)
-                OutlinedTextField(
-                    value = hexText,
-                    onValueChange = { t ->
-                        hexText = t.take(7)
-                        parseHexColour(hexText)?.let { c ->
-                            val hsv = FloatArray(3)
-                            android.graphics.Color.colorToHSV(c.toArgb(), hsv)
-                            hue = hsv[0]; sat = hsv[1]; value = hsv[2]
-                        }
-                    },
-                    label = { Text(stringResource(R.string.colour_hex)) },
-                    singleLine = true,
-                    // Only a complete code can be wrong; part-typed is fine.
-                    isError = hexBad,
-                    supportingText = if (hexBad) {
-                        { Text(hexBadText, modifier = Modifier.announcedError(hexBadText)) }
-                    } else null,
-                    modifier = Modifier.fillMaxWidth(),
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Ascii, imeAction = ImeAction.Done),
-                )
+                isError = hexBad,
+                supportingText = if (hexBad) {
+                    { Text(hexBadText, modifier = Modifier.announcedError(hexBadText)) }
+                } else null,
+                modifier = Modifier.fillMaxWidth(),
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Ascii, imeAction = ImeAction.Done),
+            )
 
-                // Hue wheel. For touch and D-pad; the sliders below do the same by name.
-                val wheelLabel = stringResource(R.string.colour_wheel)
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .aspectRatio(1f)
-                        .clip(CircleShape)
-                        .semantics { contentDescription = wheelLabel; stateDescription = pickedHex }
-                        // D-pad path (Android TV / hardware keyboards): select engages
-                        // adjust mode, then left/right = hue, up/down = saturation.
-                        // Touch drag below is unaffected.
-                        .dpadColourWheel(
-                            onHue = { d -> hue = (hue + d + 360f) % 360f },
-                            onSat = { d -> sat = (sat + d).coerceIn(0f, 1f) },
-                        )
-                        .pointerInput(Unit) {
-                            val piF = Math.PI.toFloat()
-                            detectDragGestures(
-                                onDragStart = { offset: androidx.compose.ui.geometry.Offset ->
-                                    val cx = size.width / 2f
-                                    val cy = size.height / 2f
-                                    val dx = offset.x - cx
-                                    val dy = offset.y - cy
-                                    val r  = size.width.coerceAtMost(size.height) / 2f
-                                    val dist = kotlin.math.sqrt(dx * dx + dy * dy)
-                                    if (dist <= r) {
-                                        hue = ((kotlin.math.atan2(dy, dx) * 180f / piF + 360f) % 360f)
-                                        sat = (dist / r).coerceIn(0f, 1f)
-                                    }
-                                },
-                                onDrag = { change: PointerInputChange, _: androidx.compose.ui.geometry.Offset ->
-                                    val cx = size.width / 2f
-                                    val cy = size.height / 2f
-                                    val dx = change.position.x - cx
-                                    val dy = change.position.y - cy
-                                    val r  = size.width.coerceAtMost(size.height) / 2f
-                                    val dist = kotlin.math.sqrt(dx * dx + dy * dy)
+            // Hue wheel. For touch and D-pad; the sliders below do the same by name.
+            val wheelLabel = stringResource(R.string.colour_wheel)
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .aspectRatio(1f)
+                    .clip(CircleShape)
+                    .semantics { contentDescription = wheelLabel; stateDescription = pickedHex }
+                    // D-pad path (Android TV / hardware keyboards): select engages
+                    // adjust mode, then left/right = hue, up/down = saturation.
+                    // Touch drag below is unaffected.
+                    .dpadColourWheel(
+                        onHue = { d -> hue = (hue + d + 360f) % 360f },
+                        onSat = { d -> sat = (sat + d).coerceIn(0f, 1f) },
+                    )
+                    .pointerInput(Unit) {
+                        val piF = Math.PI.toFloat()
+                        detectDragGestures(
+                            onDragStart = { offset: androidx.compose.ui.geometry.Offset ->
+                                val cx = size.width / 2f
+                                val cy = size.height / 2f
+                                val dx = offset.x - cx
+                                val dy = offset.y - cy
+                                val r  = size.width.coerceAtMost(size.height) / 2f
+                                val dist = kotlin.math.sqrt(dx * dx + dy * dy)
+                                if (dist <= r) {
                                     hue = ((kotlin.math.atan2(dy, dx) * 180f / piF + 360f) % 360f)
                                     sat = (dist / r).coerceIn(0f, 1f)
                                 }
-                            )
-                        }
-                ) {
-                    Canvas(modifier = Modifier.fillMaxSize()) {
-                        val cx = size.width / 2f
-                        val cy = size.height / 2f
-                        val r  = size.width.coerceAtMost(size.height) / 2f
-                        // Draw hue wheel: sweep + radial gradients stacked
-                        drawCircle(
-                            brush = Brush.sweepGradient(
-                                colors = listOf(
-                                    Color.Red, Color.Yellow, Color.Green,
-                                    Color.Cyan, Color.Blue, Color.Magenta, Color.Red
-                                ),
-                                center = Offset(cx, cy),
-                            ),
-                            radius = r,
+                            },
+                            onDrag = { change: PointerInputChange, _: androidx.compose.ui.geometry.Offset ->
+                                val cx = size.width / 2f
+                                val cy = size.height / 2f
+                                val dx = change.position.x - cx
+                                val dy = change.position.y - cy
+                                val r  = size.width.coerceAtMost(size.height) / 2f
+                                val dist = kotlin.math.sqrt(dx * dx + dy * dy)
+                                hue = ((kotlin.math.atan2(dy, dx) * 180f / piF + 360f) % 360f)
+                                sat = (dist / r).coerceIn(0f, 1f)
+                            }
                         )
-                        // White radial fade (centre = white)
-                        drawCircle(
-                            brush = Brush.radialGradient(
-                                colors = listOf(Color.White, Color.Transparent),
-                                center = Offset(cx, cy),
-                                radius = r,
-                            ),
-                            radius = r,
-                        )
-                        // Selection indicator
-                        val piF2 = Math.PI.toFloat()
-                        val angle = hue * piF2 / 180f
-                        val iX = cx + sat * r * kotlin.math.cos(angle.toDouble()).toFloat()
-                        val iY = cy + sat * r * kotlin.math.sin(angle.toDouble()).toFloat()
-                        drawCircle(Color.White, radius = 10f, center = Offset(iX, iY))
-                        drawCircle(Color.Black, radius = 10f, center = Offset(iX, iY), style = Stroke(2f))
                     }
+            ) {
+                Canvas(modifier = Modifier.fillMaxSize()) {
+                    val cx = size.width / 2f
+                    val cy = size.height / 2f
+                    val r  = size.width.coerceAtMost(size.height) / 2f
+                    // Draw hue wheel: sweep + radial gradients stacked
+                    drawCircle(
+                        brush = Brush.sweepGradient(
+                            colors = listOf(
+                                Color.Red, Color.Yellow, Color.Green,
+                                Color.Cyan, Color.Blue, Color.Magenta, Color.Red
+                            ),
+                            center = Offset(cx, cy),
+                        ),
+                        radius = r,
+                    )
+                    // White radial fade (centre = white)
+                    drawCircle(
+                        brush = Brush.radialGradient(
+                            colors = listOf(Color.White, Color.Transparent),
+                            center = Offset(cx, cy),
+                            radius = r,
+                        ),
+                        radius = r,
+                    )
+                    // Selection indicator
+                    val piF2 = Math.PI.toFloat()
+                    val angle = hue * piF2 / 180f
+                    val iX = cx + sat * r * kotlin.math.cos(angle.toDouble()).toFloat()
+                    val iY = cy + sat * r * kotlin.math.sin(angle.toDouble()).toFloat()
+                    drawCircle(Color.White, radius = 10f, center = Offset(iX, iY))
+                    drawCircle(Color.Black, radius = 10f, center = Offset(iX, iY), style = Stroke(2f))
                 }
-
-                // Hue, saturation and brightness by name, each saying its value.
-                val hueLabel = stringResource(R.string.colour_hue)
-                val satLabel = stringResource(R.string.colour_saturation)
-                val brightLabel = stringResource(R.string.colour_brightness)
-                ColourSlider(hueLabel, hue, 0f..359f, "${hue.toInt()}°") { hue = it }
-                ColourSlider(satLabel, sat, 0f..1f, "${(sat * 100).toInt()}%") { sat = it }
-                ColourSlider(brightLabel, value, 0f..1f, "${(value * 100).toInt()}%") { value = it }
             }
+
+            // Hue, saturation and brightness by name, each saying its value.
+            val hueLabel = stringResource(R.string.colour_hue)
+            val satLabel = stringResource(R.string.colour_saturation)
+            val brightLabel = stringResource(R.string.colour_brightness)
+            ColourSlider(hueLabel, hue, 0f..359f, "${hue.toInt()}°") { hue = it }
+            ColourSlider(satLabel, sat, 0f..1f, "${(sat * 100).toInt()}%") { sat = it }
+            ColourSlider(brightLabel, value, 0f..1f, "${(value * 100).toInt()}%") { value = it }
         }
-    )
+    }
 }
 
 /**

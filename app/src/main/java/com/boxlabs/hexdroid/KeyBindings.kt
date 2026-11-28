@@ -87,12 +87,15 @@ enum class ChatAction(val id: String, val labelRes: Int, val default: KeyCombo) 
     GO_TO("go_to", R.string.switcher_title, KeyCombo(ctrl = true, keyCode = KeyEvent.KEYCODE_G)),
     UNREAD_SUMMARY("unread_summary", R.string.key_unread_summary, KeyCombo(ctrl = true, shift = true, keyCode = KeyEvent.KEYCODE_S)),
     FIRST_UNREAD("first_unread", R.string.key_first_unread, KeyCombo(ctrl = true, keyCode = KeyEvent.KEYCODE_J)),
-    NEWEST("newest", R.string.key_newest, KeyCombo(ctrl = true, keyCode = KeyEvent.KEYCODE_MOVE_END)),
+    // Not Ctrl+End: SandFly's default keymap takes it outside text fields, and in the message
+    // field it moves to the end of the text. Next to Ctrl+J, the first unread.
+    NEWEST("newest", R.string.key_newest, KeyCombo(ctrl = true, shift = true, keyCode = KeyEvent.KEYCODE_J)),
     STOP_SPEAKING("stop_speaking", R.string.review_stop, KeyCombo(ctrl = true, keyCode = KeyEvent.KEYCODE_SPACE)),
     // Reviewing messages from the message field, one at a time.
     REVIEW_PREVIOUS("review_previous", R.string.key_review_previous, KeyCombo(ctrl = true, shift = true, keyCode = KeyEvent.KEYCODE_DPAD_UP)),
     REVIEW_NEXT("review_next", R.string.key_review_next, KeyCombo(ctrl = true, shift = true, keyCode = KeyEvent.KEYCODE_DPAD_DOWN)),
-    REVIEW_NEWEST("review_newest", R.string.key_review_newest, KeyCombo(ctrl = true, shift = true, keyCode = KeyEvent.KEYCODE_MOVE_END)),
+    // Not Ctrl+Shift+End, which selects to the end of the text being typed.
+    REVIEW_NEWEST("review_newest", R.string.key_review_newest, KeyCombo(ctrl = true, shift = true, keyCode = KeyEvent.KEYCODE_N)),
     // Read the reviewed message again, and copy it, as AddiSpeak has them.
     REVIEW_REPEAT("review_repeat", R.string.key_review_repeat, KeyCombo(ctrl = true, shift = true, keyCode = KeyEvent.KEYCODE_SPACE)),
     REVIEW_COPY("review_copy", R.string.key_review_copy, KeyCombo(ctrl = true, shift = true, keyCode = KeyEvent.KEYCODE_C)),

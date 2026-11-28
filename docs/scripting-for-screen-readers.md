@@ -160,7 +160,7 @@ row merge gap 6 {
 
 That's read as "Score, 3", in one swipe, instead of "Score" and then a lone "3". Use it for a label and its value, or a player's name, chips and cards.
 
-`alt` on a merged container names the whole group instead of reading what's in it. On a container, `alt` takes a single word for now, without quotes.
+`alt` on a merged container names the whole group instead of reading what's in it. Quote a name of more than one word.
 
 ### Use live text for what changes
 

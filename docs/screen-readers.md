@@ -36,7 +36,7 @@ A message you've sent that is still on its way says "Sending". One the server re
 
 You can hear recent messages without leaving the message field. They're read the way Read messages aloud reads them, with your order, time and format settings.
 
-- **With a keyboard:** Ctrl+Shift+1 reads the newest message, Ctrl+Shift+2 the one before, and so on to Ctrl+Shift+0 for the tenth. Ctrl+Shift+Up and Ctrl+Shift+Down step back and forward from there, and Ctrl+Shift+End reads the newest again. Ctrl+Space stops speech.
+- **With a keyboard:** Ctrl+Shift+1 reads the newest message, Ctrl+Shift+2 the one before, and so on to Ctrl+Shift+0 for the tenth. Ctrl+Shift+Up and Ctrl+Shift+Down step back and forward from there, Ctrl+Shift+Space reads the same message again, Ctrl+Shift+C copies it, and Ctrl+Shift+N reads the newest again. Ctrl+Space stops speech. None of these clash with TalkBack's or SandFly's keys: they work in the message field, where the screen reader's own keys don't.
 - **By touch:** explore the messages on screen, or use Jump to unread. With Speak with set to Text-to-speech, the message field has a Stop speaking action.
 - **By command:** `/last` reads the newest message, `/last 3` the third newest, and `/last #rust 2` one from another channel. `/catchup` reads this buffer's unread messages, oldest first.
 
@@ -90,8 +90,9 @@ Messages that mention you are read with "Mentions you", and marked on screen wit
 
 ### Read aloud
 
+- **Read the topic when you join**: off by default. A channel's topic, and who set it, are read as you join, even when events aren't read aloud.
 - **Read messages aloud**: speaks new messages in the buffer on screen, while Heydrun is open. Messages fetched from history aren't read. Once it's on:
-  - **Also read joins, parts, nick changes and other events**: off by default. Only events shown in the chat are read.
+  - **Also read joins, parts, nick changes and other events**: off by default. Only events shown in the chat are read. **Events read aloud** then picks which: joins, parts, quits, nick changes, topics, kicks and modes.
   - **Also read your own messages and actions**.
   - **Summarise busy buffers**: off by default. When lines come faster than they can be read, Heydrun reads a count once it quiets down, such as "12 more messages in #linux", instead of every line. Mentions are always read.
 - **Each buffer's own choice**: in a channel's or query's settings, or with `/chanset speech`, **Read aloud** can follow the app setting, read all messages, read only mentions (channels), or be off. So a busy channel can read only mentions while queries read everything.
@@ -229,11 +230,13 @@ With a Bluetooth or USB keyboard, Heydrun's keys are irssi-style: the same ideas
 | Ctrl+G | Go to a buffer by name |
 | Ctrl+Shift+1 to Ctrl+Shift+0 | Read the newest message, or the one 2 to 10 back |
 | Ctrl+Shift+Up, Ctrl+Shift+Down | Read the previous or next message |
-| Ctrl+Shift+End | Read the newest message |
+| Ctrl+Shift+Space | Read the same message again |
+| Ctrl+Shift+C | Copy it, as "<nick> text" |
+| Ctrl+Shift+N | Read the newest message |
 | Ctrl+Space | Stop speaking |
 | Ctrl+Shift+S | Say how many buffers are unread, and how many have mentions |
 | Ctrl+J | Jump to the first unread message |
-| Ctrl+End | Jump to the newest message |
+| Ctrl+Shift+J | Jump to the newest message |
 | Page Up, Page Down | Scroll long screens, and the messages a screen at a time |
 | Ctrl+A, Ctrl+E | Move to the start or end of the message. Ctrl+A twice quickly selects all of it |
 | Ctrl+U | Delete from the cursor back to the start |

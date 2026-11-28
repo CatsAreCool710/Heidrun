@@ -87,7 +87,7 @@ Heydrun's own Do not disturb holds back its sounds, reading aloud, vibration and
 | `/dnd <length>` | On for a length such as `90m`, `2h`, `1d` or `1w` |
 | `/dnd until <time>` | On until the clock next reads that time: `/dnd until 14:30` |
 | `/dnd off` | Turn it off |
-| `/dnd -a`, `/dnd 30 -a` | Add `-a` when turning it on to be marked away while it lasts |
+| `/dnd -a`, `/dnd 30 -a` | Turns it on and marks you away while it lasts, even if it was already on |
 | `/dnd allow <nick>` | Let a nick through Do not disturb |
 | `/dnd deny <nick>` | Stop letting a nick through |
 | `/dnd list` | Say who's let through |

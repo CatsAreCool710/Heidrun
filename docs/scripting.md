@@ -464,7 +464,7 @@ button "▼" hl_guess lower alt "Lower" disabled
 
 `merge` on a container reads everything in it as one item, such as a seat's name, chips
 and cards, or a label and its value. With `alt` as well, that name is read instead of the
-contents; on a container `alt` takes a single word for now, without quotes.
+contents. Quote a name of more than one word: `column merge alt "Seat 1, 500 chips"`.
 
 `game` on the root container marks the view as a game, which keeps its animations when
 the phone's Remove animations is on, as Android games do. It has to be on the one

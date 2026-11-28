@@ -48,6 +48,19 @@ class IrcClientRepliesTest {
     }
 
     @Test
+    fun beingForwardedToAnotherChannelIsExplained() {
+        val h = harness()
+        // UnrealIRCd's form; InspIRCd and Solanum put the two channels in the same order.
+        val trailing = "[Link] Cannot join channel #a (Channel is full) -- transferring you to #b"
+        h.server.send(":srv 470 me #a #b :$trailing")
+        val said = h.await<IrcEvent.Status> { true }.text
+        assertNotEquals(trailing, said)
+        // Without the two channels, the server's own words.
+        h.server.send(":srv 470 me :Forwarding elsewhere")
+        h.await<IrcEvent.Status> { it.text == "Forwarding elsewhere" }
+    }
+
+    @Test
     fun refusalFailsTheExactSend() {
         val h = harness()
         val id = h.run { h.client.privmsg("#x", "nope") }!!

@@ -48,6 +48,7 @@ import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -85,6 +86,7 @@ internal fun KeyCaptureDialog(
                 Modifier
                     .fillMaxWidth()
                     .focusRequester(focus)
+                    .focusHighlight()
                     .focusable()
                     .onPreviewKeyEvent { ev ->
                         if (ev.type != KeyEventType.KeyDown) return@onPreviewKeyEvent true
@@ -98,10 +100,15 @@ internal fun KeyCaptureDialog(
                     }
             ) {
                 Text(prompt)
+                val heardText = heard ?: stringResource(R.string.key_waiting)
                 Text(
-                    heard ?: stringResource(R.string.key_waiting),
+                    heardText,
                     style = MaterialTheme.typography.titleMedium,
-                    modifier = Modifier.padding(top = 12.dp).semantics { liveRegion = LiveRegionMode.Polite },
+                    // A live region is only read reliably with its text as contentDescription too (issue 225780131).
+                    modifier = Modifier.padding(top = 12.dp).semantics {
+                        contentDescription = heardText
+                        liveRegion = LiveRegionMode.Polite
+                    },
                 )
             }
         },

@@ -13,3 +13,14 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Kotlin's compiler state
+.kotlin/
+
+# Signing keys and their passwords: never commit them
+*.jks
+*.keystore
+keystore.properties
+
+# Claude Code's local settings
+.claude/settings.local.json

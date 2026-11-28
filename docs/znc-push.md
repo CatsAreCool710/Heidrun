@@ -68,7 +68,7 @@ Heydrun then talks to ZNC for you, and ZNC's answers appear in the server buffer
 - For this network only, if push is already loaded for the whole account, it changes nothing and says so, since those settings are shared by every network.
 - It sends push its settings: your push app's address with a random key only this phone knows, and pushing only while no client is connected. The service goes last, as until it's set znc-push reports an error for every mention.
 
-The network's settings then say how push is set up. Connect another network from the same ZNC account later, and Heydrun notices: with all networks chosen, the new one is covered already; with this network only, the server buffer says the new one isn't, so you can set it up too, or switch to all networks.
+The network's settings then say how push is set up, with three buttons: **Check** asks ZNC again and corrects what Heydrun has recorded, for push loaded, changed or removed outside Heydrun; **Send a test push** has znc-push send one, which should arrive at once; and **Turn off** unloads push the way it was loaded. Connect another network from the same ZNC account later, and Heydrun notices: with all networks chosen, the new one is covered already; with this network only, the server buffer says the new one isn't, so you can set it up too, or switch to all networks.
 
 Heydrun understands ZNC's answers in English. If ZNC uses another language, or Heydrun says ZNC didn't answer as expected, choose **Show the commands** in the same dialog. It writes the commands Heydrun would send into the server buffer, each on its own line, for you to send or copy. They include your push app's address with the key, so keep them to yourself.
 
@@ -123,4 +123,4 @@ A notification saying "test" should arrive from ntfy, or, set up the quick way, 
 
 ## Turning it off
 
-`/msg *status unloadmod push`, or `unloadmod --type=user push` if you loaded it for your account.
+**Turn off**, in the network's settings, or by hand `/msg *status unloadmod push`, or `unloadmod --type=user push` if you loaded it for your account.

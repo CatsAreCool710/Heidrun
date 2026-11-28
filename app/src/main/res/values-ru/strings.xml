@@ -2603,6 +2603,9 @@
     <string name="network_znc_push_show_commands">Показать команды</string>
     <string name="network_znc_push_now_network">Push настроен для этой сети.</string>
     <string name="network_znc_push_now_user">Push настроен для всех сетей этой учётной записи ZNC.</string>
+    <string name="network_znc_push_check">Проверить</string>
+    <string name="network_znc_push_test">Отправить тестовый push</string>
+    <string name="network_znc_push_off">Выключить</string>
     <string name="push_znc_need_setting">Сначала включите push-уведомления в Настройки, IRC.</string>
     <string name="push_znc_asking">Запрашиваю адрес у push-приложения; ZNC настроится, как только оно ответит.</string>
     <string name="push_znc_sent">Модуль push в ZNC настроен для этой сети. Ответы ZNC — в буфере сервера.</string>
@@ -2615,6 +2618,12 @@
     <string name="push_znc_loading_user">Загружаю модуль push в ZNC для всей учётной записи…</string>
     <string name="push_znc_unload_elsewhere">Эти сети не подключены, поэтому их собственная копия модуля push может быть ещё загружена: %1$s. Подключитесь к каждой и отправьте там /msg *status unloadmod --type=network push, иначе уведомления могут приходить дважды.</string>
     <string name="push_znc_not_here">Push-уведомления ZNC на этой учётной записи настроены для %1$s, но не для этой сети. Чтобы включить и её, выберите «Настроить push-уведомления» в настройках этой сети — для неё одной или для всех сетей учётной записи.</string>
+    <string name="push_znc_check_user">Модуль push в ZNC загружен для всей учётной записи.</string>
+    <string name="push_znc_check_network">Модуль push в ZNC загружен для этой сети.</string>
+    <string name="push_znc_check_none">Модуль push в ZNC не загружен ни для этой сети, ни для учётной записи.</string>
+    <string name="push_znc_test_sent">Модуль push в ZNC попросили отправить тест. Он должен прийти сразу; если нет — что проверить, сказано на странице «Push-уведомления через ZNC».</string>
+    <string name="push_znc_off">Модуль push в ZNC выгружен для этой сети.</string>
+    <string name="push_znc_off_user">Модуль push в ZNC выгружен для всей учётной записи.</string>
     <string name="push_znc_commands_intro">Чтобы настроить push от ZNC вручную для этой сети, отправьте здесь по порядку. В адресе есть push-ключ этого телефона, так что никому его не показывайте.</string>
     <string name="push_znc_commands_intro_user">Чтобы настроить push от ZNC вручную для всех сетей этой учётной записи, отправьте здесь по порядку, а первую команду — ещё и в каждой другой её сети. В адресе есть push-ключ этого телефона, так что никому его не показывайте.</string>
     <string name="push_znc_mention">Упомянул(а) вас</string>

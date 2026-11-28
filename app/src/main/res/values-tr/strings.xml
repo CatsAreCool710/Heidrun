@@ -2603,6 +2603,9 @@
     <string name="network_znc_push_show_commands">Komutları göster</string>
     <string name="network_znc_push_now_network">Bu ağ için push ayarlı.</string>
     <string name="network_znc_push_now_user">Bu ZNC hesabındaki tüm ağlar için push ayarlı.</string>
+    <string name="network_znc_push_check">Denetle</string>
+    <string name="network_znc_push_test">Deneme bildirimi gönder</string>
+    <string name="network_znc_push_off">Kapat</string>
     <string name="push_znc_need_setting">Önce Ayarlar, IRC\'de Anlık bildirimleri açın.</string>
     <string name="push_znc_asking">Push uygulamanızdan adres isteniyor; yanıt gelir gelmez ZNC ayarlanacak.</string>
     <string name="push_znc_sent">ZNC\'nin push modülü bu ağ için ayarlandı. ZNC\'nin yanıtları sunucu arabelleğinde.</string>
@@ -2615,6 +2618,12 @@
     <string name="push_znc_loading_user">ZNC\'nin push modülü tüm hesap için yükleniyor…</string>
     <string name="push_znc_unload_elsewhere">Bu ağlar bağlı değil, bu yüzden kendi push modülü kopyaları hâlâ yüklü olabilir: %1$s. Her birine bağlanıp orada /msg *status unloadmod --type=network push gönderin, yoksa bildirimler iki kez gelebilir.</string>
     <string name="push_znc_not_here">ZNC anlık bildirimleri bu ZNC hesabında %1$s için ayarlı, ama bu ağ için değil. Bu ağı da kapsamak için bu ağın ayarlarında Anlık bildirimleri ayarla\'yı seçin; yalnızca bu ağ için ya da hesaptaki tüm ağlar için.</string>
+    <string name="push_znc_check_user">ZNC\'nin push modülü tüm ZNC hesabınız için yüklü.</string>
+    <string name="push_znc_check_network">ZNC\'nin push modülü bu ağ için yüklü.</string>
+    <string name="push_znc_check_none">ZNC\'nin push modülü ne bu ağ ne de hesabınız için yüklü.</string>
+    <string name="push_znc_test_sent">ZNC\'nin push modülünden deneme göndermesi istendi. Birazdan gelmeli; gelmezse kılavuzdaki ZNC üzerinden anlık bildirimler sayfası neyi denetleyeceğinizi söyler.</string>
+    <string name="push_znc_off">ZNC\'nin push modülü bu ağ için kaldırıldı.</string>
+    <string name="push_znc_off_user">ZNC\'nin push modülü tüm hesap için kaldırıldı.</string>
     <string name="push_znc_commands_intro">Bu ağ için ZNC push\'u elle ayarlamak için bunları burada sırayla gönderin. Adres bu telefonun push anahtarını içerir, kimseyle paylaşmayın.</string>
     <string name="push_znc_commands_intro_user">Bu ZNC hesabındaki tüm ağlar için push\'u elle ayarlamak için bunları burada sırayla gönderin, ilkini hesabın diğer her ağında da. Adres bu telefonun push anahtarını içerir, kimseyle paylaşmayın.</string>
     <string name="push_znc_mention">Sizden bahsetti</string>

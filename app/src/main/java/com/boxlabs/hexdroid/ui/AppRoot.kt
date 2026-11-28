@@ -57,6 +57,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.ui.res.stringResource
 import com.boxlabs.hexdroid.addZncNetwork
 import com.boxlabs.hexdroid.addZncServer
+import com.boxlabs.hexdroid.checkZncPush
 import com.boxlabs.hexdroid.clearLinks
 import com.boxlabs.hexdroid.copyUrl
 import com.boxlabs.hexdroid.deleteZncNetwork
@@ -88,6 +89,8 @@ import com.boxlabs.hexdroid.setNetworkAutoConnect
 import com.boxlabs.hexdroid.shareFile
 import com.boxlabs.hexdroid.showZncPushCommands
 import com.boxlabs.hexdroid.sojuClientCertCommand
+import com.boxlabs.hexdroid.testZncPush
+import com.boxlabs.hexdroid.turnOffZncPush
 import com.boxlabs.hexdroid.ui.script.ScriptsScreen
 import com.boxlabs.hexdroid.ui.script.ScriptViewHost
 import com.boxlabs.hexdroid.IrcViewModel
@@ -539,6 +542,13 @@ fun AppRoot(
                     onSetAlwaysOn = vm::setAlwaysOn,
                     onSetUpZncPush = vm::setUpZncPush,
                     onShowZncPushCommands = vm::showZncPushCommands,
+                    onZncPushTool = { id, tool ->
+                        when (tool) {
+                            "check" -> vm.checkZncPush(id)
+                            "test" -> vm.testZncPush(id)
+                            "off" -> vm.turnOffZncPush(id)
+                        }
+                    },
                     onPinSojuCert = vm::pinSojuClientCert,
                     onSojuCertCommand = vm::sojuClientCertCommand,
                 )

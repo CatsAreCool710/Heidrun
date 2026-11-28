@@ -2603,6 +2603,9 @@
     <string name="network_znc_push_show_commands">显示命令</string>
     <string name="network_znc_push_now_network">已为此网络设置推送。</string>
     <string name="network_znc_push_now_user">已为此 ZNC 帐户的所有网络设置推送。</string>
+    <string name="network_znc_push_check">检查</string>
+    <string name="network_znc_push_test">发送测试推送</string>
+    <string name="network_znc_push_off">关闭</string>
     <string name="push_znc_need_setting">请先在 设置 › IRC 中打开推送通知。</string>
     <string name="push_znc_asking">正在向推送应用请求地址；一收到回应就会设置 ZNC。</string>
     <string name="push_znc_sent">已为此网络设置 ZNC 的 push 模块。ZNC 的回复在服务器缓冲区中。</string>
@@ -2615,6 +2618,12 @@
     <string name="push_znc_loading_user">正在为整个 ZNC 帐户加载 push 模块…</string>
     <string name="push_znc_unload_elsewhere">以下网络未连接，它们各自的 push 模块可能仍在加载：%1$s。请逐个连接并在其中发送 /msg *status unloadmod --type=network push，否则可能会收到两次通知。</string>
     <string name="push_znc_not_here">此 ZNC 帐户已为 %1$s 设置推送通知，但没有为此网络设置。若要包含它，请在此网络的设置中选择“设置推送通知”，仅为此网络或为帐户中的所有网络设置。</string>
+    <string name="push_znc_check_user">ZNC 的 push 模块已为整个 ZNC 帐户加载。</string>
+    <string name="push_znc_check_network">ZNC 的 push 模块已为此网络加载。</string>
+    <string name="push_znc_check_none">ZNC 的 push 模块既未为此网络加载，也未为你的帐户加载。</string>
+    <string name="push_znc_test_sent">已请 ZNC 的 push 模块发送测试。应很快到达；若未到达，请参阅指南中的“通过 ZNC 推送通知”页面检查。</string>
+    <string name="push_znc_off">已为此网络卸载 ZNC 的 push 模块。</string>
+    <string name="push_znc_off_user">已为整个 ZNC 帐户卸载 push 模块。</string>
     <string name="push_znc_commands_intro">要为此网络手动设置 ZNC 推送，请在这里按顺序发送以下命令。地址中含有此手机的推送密钥，请勿分享。</string>
     <string name="push_znc_commands_intro_user">要为此 ZNC 帐户的所有网络手动设置推送，请在这里按顺序发送以下命令，并在帐户的其他每个网络中也发送第一条。地址中含有此手机的推送密钥，请勿分享。</string>
     <string name="push_znc_mention">提到了你</string>

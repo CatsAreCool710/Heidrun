@@ -2603,6 +2603,9 @@
     <string name="network_znc_push_show_commands">コマンドを表示</string>
     <string name="network_znc_push_now_network">このネットワークにプッシュを設定済みです。</string>
     <string name="network_znc_push_now_user">この ZNC アカウントのすべてのネットワークにプッシュを設定済みです。</string>
+    <string name="network_znc_push_check">確認</string>
+    <string name="network_znc_push_test">テスト通知を送る</string>
+    <string name="network_znc_push_off">オフにする</string>
     <string name="push_znc_need_setting">先に 設定 › IRC で プッシュ通知 をオンにしてください。</string>
     <string name="push_znc_asking">プッシュアプリにアドレスを要求しています。応答があり次第 ZNC を設定します。</string>
     <string name="push_znc_sent">このネットワークの ZNC push モジュールを設定しました。ZNC の応答はサーバーバッファーにあります。</string>
@@ -2615,6 +2618,12 @@
     <string name="push_znc_loading_user">ZNC アカウント全体に push モジュールを読み込んでいます…</string>
     <string name="push_znc_unload_elsewhere">次のネットワークは接続されていないため、それぞれの push モジュールがまだ読み込まれている可能性があります: %1$s。各ネットワークに接続し、そこで /msg *status unloadmod --type=network push を送ってください。そうしないと通知が二重に届くことがあります。</string>
     <string name="push_znc_not_here">この ZNC アカウントでは %1$s にプッシュ通知が設定されていますが、このネットワークには設定されていません。含めるには、このネットワークの設定で「プッシュ通知を設定」を選び、このネットワークだけか、アカウントのすべてのネットワークを選んでください。</string>
+    <string name="push_znc_check_user">ZNC の push モジュールはアカウント全体に読み込まれています。</string>
+    <string name="push_znc_check_network">ZNC の push モジュールはこのネットワークに読み込まれています。</string>
+    <string name="push_znc_check_none">ZNC の push モジュールは、このネットワークにもアカウントにも読み込まれていません。</string>
+    <string name="push_znc_test_sent">ZNC の push モジュールにテストの送信を頼みました。すぐに届くはずです。届かない場合はガイドの「ZNC 経由のプッシュ通知」に確認点があります。</string>
+    <string name="push_znc_off">このネットワークの ZNC push モジュールを解除しました。</string>
+    <string name="push_znc_off_user">アカウント全体の ZNC push モジュールを解除しました。</string>
     <string name="push_znc_commands_intro">このネットワークの ZNC プッシュを手動で設定するには、ここで次を順に送ってください。アドレスにはこの端末のプッシュ用キーが含まれるので、他人に見せないでください。</string>
     <string name="push_znc_commands_intro_user">この ZNC アカウントのすべてのネットワークに手動で設定するには、ここで次を順に送り、最初のコマンドはほかの各ネットワークでも送ってください。アドレスにはこの端末のプッシュ用キーが含まれるので、他人に見せないでください。</string>
     <string name="push_znc_mention">あなたに言及しました</string>

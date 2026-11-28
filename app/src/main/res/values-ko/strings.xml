@@ -2603,6 +2603,9 @@
     <string name="network_znc_push_show_commands">명령 보기</string>
     <string name="network_znc_push_now_network">이 네트워크에 푸시가 설정되어 있습니다.</string>
     <string name="network_znc_push_now_user">이 ZNC 계정의 모든 네트워크에 푸시가 설정되어 있습니다.</string>
+    <string name="network_znc_push_check">확인</string>
+    <string name="network_znc_push_test">테스트 푸시 보내기</string>
+    <string name="network_znc_push_off">끄기</string>
     <string name="push_znc_need_setting">먼저 설정, IRC에서 푸시 알림을 켜세요.</string>
     <string name="push_znc_asking">푸시 앱에 주소를 요청하는 중입니다. 응답하면 바로 ZNC를 설정합니다.</string>
     <string name="push_znc_sent">이 네트워크의 ZNC push 모듈을 설정했습니다. ZNC의 응답은 서버 버퍼에 있습니다.</string>
@@ -2615,6 +2618,12 @@
     <string name="push_znc_loading_user">ZNC 계정 전체에 push 모듈을 로드하는 중…</string>
     <string name="push_znc_unload_elsewhere">다음 네트워크는 연결되어 있지 않아 각자의 push 모듈이 아직 로드되어 있을 수 있습니다: %1$s. 각각 연결해 /msg *status unloadmod --type=network push를 보내세요. 그러지 않으면 알림을 두 번 받을 수 있습니다.</string>
     <string name="push_znc_not_here">이 ZNC 계정에서 %1$s에는 푸시 알림이 설정되어 있지만 이 네트워크에는 없습니다. 포함하려면 이 네트워크 설정에서 푸시 알림 설정을 골라 이 네트워크만 또는 계정의 모든 네트워크를 선택하세요.</string>
+    <string name="push_znc_check_user">ZNC push 모듈이 ZNC 계정 전체에 로드되어 있습니다.</string>
+    <string name="push_znc_check_network">ZNC push 모듈이 이 네트워크에 로드되어 있습니다.</string>
+    <string name="push_znc_check_none">ZNC push 모듈이 이 네트워크에도 계정에도 로드되어 있지 않습니다.</string>
+    <string name="push_znc_test_sent">ZNC push 모듈에 테스트를 보내도록 요청했습니다. 곧 도착해야 하며, 오지 않으면 가이드의 ZNC를 통한 푸시 알림 페이지에서 확인할 점을 보세요.</string>
+    <string name="push_znc_off">이 네트워크의 ZNC push 모듈을 언로드했습니다.</string>
+    <string name="push_znc_off_user">ZNC 계정 전체의 push 모듈을 언로드했습니다.</string>
     <string name="push_znc_commands_intro">이 네트워크의 ZNC 푸시를 직접 설정하려면 여기서 다음을 순서대로 보내세요. 주소에 이 휴대폰의 푸시 키가 들어 있으니 공유하지 마세요.</string>
     <string name="push_znc_commands_intro_user">이 ZNC 계정의 모든 네트워크에 직접 설정하려면 여기서 다음을 순서대로 보내고, 첫 명령은 다른 각 네트워크에서도 보내세요. 주소에 이 휴대폰의 푸시 키가 들어 있으니 공유하지 마세요.</string>
     <string name="push_znc_mention">나를 언급함</string>

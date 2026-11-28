@@ -2603,6 +2603,9 @@
     <string name="network_znc_push_show_commands">Pokaż polecenia</string>
     <string name="network_znc_push_now_network">Push jest skonfigurowany dla tej sieci.</string>
     <string name="network_znc_push_now_user">Push jest skonfigurowany dla wszystkich sieci tego konta ZNC.</string>
+    <string name="network_znc_push_check">Sprawdź</string>
+    <string name="network_znc_push_test">Wyślij testowy push</string>
+    <string name="network_znc_push_off">Wyłącz</string>
     <string name="push_znc_need_setting">Najpierw włącz Powiadomienia push w Ustawienia, IRC.</string>
     <string name="push_znc_asking">Proszę aplikację push o adres; ZNC zostanie skonfigurowany, gdy odpowie.</string>
     <string name="push_znc_sent">Moduł push ZNC jest skonfigurowany dla tej sieci. Odpowiedzi ZNC są w buforze serwera.</string>
@@ -2615,6 +2618,12 @@
     <string name="push_znc_loading_user">Ładuję moduł push ZNC dla całego konta…</string>
     <string name="push_znc_unload_elsewhere">Te sieci nie są połączone, więc ich własna kopia modułu push może być nadal załadowana: %1$s. Połącz każdą i wyślij tam /msg *status unloadmod --type=network push, inaczej powiadomienia mogą przychodzić podwójnie.</string>
     <string name="push_znc_not_here">Powiadomienia push ZNC są skonfigurowane na tym koncie dla %1$s, ale nie dla tej sieci. Aby ją objąć, wybierz Skonfiguruj powiadomienia push w ustawieniach tej sieci, dla tej sieci lub wszystkich sieci konta.</string>
+    <string name="push_znc_check_user">Moduł push ZNC jest załadowany dla całego konta ZNC.</string>
+    <string name="push_znc_check_network">Moduł push ZNC jest załadowany dla tej sieci.</string>
+    <string name="push_znc_check_none">Moduł push ZNC nie jest załadowany ani dla tej sieci, ani dla konta.</string>
+    <string name="push_znc_test_sent">Poproszono moduł push ZNC o wysłanie testu. Powinien zaraz dotrzeć; jeśli nie, strona Powiadomienia push przez ZNC w przewodniku mówi, co sprawdzić.</string>
+    <string name="push_znc_off">Wyładowano moduł push ZNC dla tej sieci.</string>
+    <string name="push_znc_off_user">Wyładowano moduł push ZNC dla całego konta.</string>
     <string name="push_znc_commands_intro">Aby ręcznie skonfigurować push ZNC dla tej sieci, wyślij tu kolejno poniższe. Adres zawiera klucz push tego telefonu, więc zachowaj go dla siebie.</string>
     <string name="push_znc_commands_intro_user">Aby ręcznie skonfigurować push ZNC dla wszystkich sieci tego konta, wyślij tu kolejno poniższe, a pierwsze polecenie także w każdej innej sieci konta. Adres zawiera klucz push tego telefonu, więc zachowaj go dla siebie.</string>
     <string name="push_znc_mention">Wspomniał(a) o tobie</string>

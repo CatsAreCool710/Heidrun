@@ -2603,6 +2603,9 @@
     <string name="network_znc_push_show_commands">Afficher les commandes</string>
     <string name="network_znc_push_now_network">Le push est configuré pour ce réseau.</string>
     <string name="network_znc_push_now_user">Le push est configuré pour tous les réseaux de ce compte ZNC.</string>
+    <string name="network_znc_push_check">Vérifier</string>
+    <string name="network_znc_push_test">Envoyer un push de test</string>
+    <string name="network_znc_push_off">Désactiver</string>
     <string name="push_znc_need_setting">Activez d\'abord les notifications push dans Paramètres, IRC.</string>
     <string name="push_znc_asking">Demande d\'une adresse à votre appli push ; ZNC sera configuré dès sa réponse.</string>
     <string name="push_znc_sent">Le module push de ZNC est configuré pour ce réseau. Les réponses de ZNC sont dans le tampon du serveur.</string>
@@ -2615,6 +2618,12 @@
     <string name="push_znc_loading_user">Chargement du module push de ZNC pour tout votre compte…</string>
     <string name="push_znc_unload_elsewhere">Ces réseaux ne sont pas connectés, leur propre copie du module push est donc peut-être encore chargée : %1$s. Connectez chacun et envoyez-y /msg *status unloadmod --type=network push, sinon vous risquez d\'être prévenu deux fois.</string>
     <string name="push_znc_not_here">Les notifications push de ZNC sont configurées pour %1$s sur ce compte ZNC, mais pas pour ce réseau. Pour l\'inclure, choisissez Configurer les notifications push dans les paramètres de ce réseau, pour ce réseau ou pour tous ceux du compte.</string>
+    <string name="push_znc_check_user">Le module push de ZNC est chargé pour tout votre compte ZNC.</string>
+    <string name="push_znc_check_network">Le module push de ZNC est chargé pour ce réseau.</string>
+    <string name="push_znc_check_none">Le module push de ZNC n\'est chargé ni pour ce réseau ni pour votre compte.</string>
+    <string name="push_znc_test_sent">Le module push de ZNC doit envoyer un test. Il devrait arriver sous peu ; sinon, la page Notifications push via ZNC du guide dit quoi vérifier.</string>
+    <string name="push_znc_off">Module push de ZNC déchargé pour ce réseau.</string>
+    <string name="push_znc_off_user">Module push de ZNC déchargé pour tout votre compte.</string>
     <string name="push_znc_commands_intro">Pour configurer le push ZNC à la main pour ce réseau, envoyez ceci ici, dans l\'ordre. L\'adresse contient la clé push de ce téléphone, gardez-la pour vous.</string>
     <string name="push_znc_commands_intro_user">Pour configurer le push ZNC à la main pour tous les réseaux de ce compte, envoyez ceci ici, dans l\'ordre, et la première commande aussi sur chacun de ses autres réseaux. L\'adresse contient la clé push de ce téléphone, gardez-la pour vous.</string>
     <string name="push_znc_mention">Vous a mentionné</string>

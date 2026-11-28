@@ -2603,6 +2603,9 @@
     <string name="network_znc_push_show_commands">Commando\'s tonen</string>
     <string name="network_znc_push_now_network">Push is ingesteld voor dit netwerk.</string>
     <string name="network_znc_push_now_user">Push is ingesteld voor alle netwerken van dit ZNC-account.</string>
+    <string name="network_znc_push_check">Controleren</string>
+    <string name="network_znc_push_test">Testpush versturen</string>
+    <string name="network_znc_push_off">Uitschakelen</string>
     <string name="push_znc_need_setting">Zet eerst Pushmeldingen aan onder Instellingen, IRC.</string>
     <string name="push_znc_asking">Je push-app om een adres vragen; ZNC wordt ingesteld zodra die antwoordt.</string>
     <string name="push_znc_sent">De push-module van ZNC is ingesteld voor dit netwerk. De antwoorden van ZNC staan in de serverbuffer.</string>
@@ -2615,6 +2618,12 @@
     <string name="push_znc_loading_user">De push-module van ZNC laden voor je hele ZNC-account…</string>
     <string name="push_znc_unload_elsewhere">Deze netwerken zijn niet verbonden, dus hun eigen push-module is misschien nog geladen: %1$s. Verbind elk en stuur daar /msg *status unloadmod --type=network push, anders krijg je misschien alles dubbel.</string>
     <string name="push_znc_not_here">ZNC-pushmeldingen zijn op dit ZNC-account ingesteld voor %1$s, maar niet voor dit netwerk. Kies daarvoor Pushmeldingen instellen in de instellingen van dit netwerk, voor dit netwerk of voor alle netwerken van het account.</string>
+    <string name="push_znc_check_user">De push-module van ZNC is geladen voor je hele ZNC-account.</string>
+    <string name="push_znc_check_network">De push-module van ZNC is geladen voor dit netwerk.</string>
+    <string name="push_znc_check_none">De push-module van ZNC is niet geladen voor dit netwerk of je account.</string>
+    <string name="push_znc_test_sent">De push-module van ZNC is gevraagd een test te sturen. Die zou zo moeten komen; zo niet, dan zegt de pagina Pushmeldingen via ZNC wat je moet controleren.</string>
+    <string name="push_znc_off">Push-module van ZNC ontladen voor dit netwerk.</string>
+    <string name="push_znc_off_user">Push-module van ZNC ontladen voor je hele account.</string>
     <string name="push_znc_commands_intro">Om ZNC-push voor dit netwerk met de hand in te stellen, stuur je deze hier, op volgorde. Het adres bevat de pushsleutel van deze telefoon, dus houd het voor jezelf.</string>
     <string name="push_znc_commands_intro_user">Om ZNC-push met de hand in te stellen voor alle netwerken van dit ZNC-account, stuur je deze hier op volgorde, en de eerste ook in elk ander netwerk ervan. Het adres bevat de pushsleutel van deze telefoon, dus houd het voor jezelf.</string>
     <string name="push_znc_mention">Heeft je genoemd</string>

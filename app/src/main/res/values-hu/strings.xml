@@ -2603,6 +2603,9 @@
     <string name="network_znc_push_show_commands">Parancsok megjelenítése</string>
     <string name="network_znc_push_now_network">A push be van állítva ehhez a hálózathoz.</string>
     <string name="network_znc_push_now_user">A push be van állítva a ZNC-fiók összes hálózatához.</string>
+    <string name="network_znc_push_check">Ellenőrzés</string>
+    <string name="network_znc_push_test">Próbaértesítés küldése</string>
+    <string name="network_znc_push_off">Kikapcsolás</string>
     <string name="push_znc_need_setting">Előbb kapcsold be a Push-értesítéseket: Beállítások, IRC.</string>
     <string name="push_znc_asking">Cím kérése a push alkalmazástól; a ZNC beállítása a válasz után történik.</string>
     <string name="push_znc_sent">A ZNC push modulja be van állítva ehhez a hálózathoz. A ZNC válaszai a szerver pufferében vannak.</string>
@@ -2615,6 +2618,12 @@
     <string name="push_znc_loading_user">A ZNC push moduljának betöltése a teljes fiókhoz…</string>
     <string name="push_znc_unload_elsewhere">Ezek a hálózatok nincsenek csatlakoztatva, így a saját push-modul-példányuk még betöltve lehet: %1$s. Csatlakozz mindegyikhez, és küldd el ott: /msg *status unloadmod --type=network push, különben kétszer kaphatsz értesítést.</string>
     <string name="push_znc_not_here">A ZNC push-értesítések be vannak állítva ezen a ZNC-fiókon ehhez: %1$s, de ehhez a hálózathoz nem. Ehhez válaszd a hálózat beállításaiban a Push-értesítések beállítását, csak ehhez vagy a fiók összes hálózatához.</string>
+    <string name="push_znc_check_user">A ZNC push modulja a teljes ZNC-fiókodra van betöltve.</string>
+    <string name="push_znc_check_network">A ZNC push modulja ehhez a hálózathoz van betöltve.</string>
+    <string name="push_znc_check_none">A ZNC push modulja sem ehhez a hálózathoz, sem a fiókodhoz nincs betöltve.</string>
+    <string name="push_znc_test_sent">A ZNC push modulja próbaértesítést küld. Hamarosan meg kell érkeznie; ha nem, az útmutató Push-értesítések ZNC-n át oldala leírja, mit ellenőrizz.</string>
+    <string name="push_znc_off">A ZNC push modulja ki lett töltve ehhez a hálózathoz.</string>
+    <string name="push_znc_off_user">A ZNC push modulja ki lett töltve a teljes fiókhoz.</string>
     <string name="push_znc_commands_intro">A ZNC push kézi beállításához ehhez a hálózathoz küldd el ezeket itt, sorban. A cím a telefon push-kulcsát tartalmazza, ezért ne oszd meg.</string>
     <string name="push_znc_commands_intro_user">A ZNC push kézi beállításához a fiók összes hálózatához küldd el ezeket itt, sorban, az elsőt pedig a fiók minden más hálózatán is. A cím a telefon push-kulcsát tartalmazza, ezért ne oszd meg.</string>
     <string name="push_znc_mention">Megemlített</string>

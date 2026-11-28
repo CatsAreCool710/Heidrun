@@ -122,6 +122,8 @@ fun NetworkEditScreen(
     /** Set up ZNC's push module for a connected network. */
     onSetUpZncPush: (networkId: String, mode: com.boxlabs.hexdroid.ZncPushMode) -> Unit = { _, _ -> },
     onShowZncPushCommands: (networkId: String, mode: com.boxlabs.hexdroid.ZncPushMode) -> Unit = { _, _ -> },
+    /** ZNC push: "check", "test" or "off" for this network. */
+    onZncPushTool: (networkId: String, tool: String) -> Unit = { _, _ -> },
     /** Pin this phone's certificate on soju for SASL EXTERNAL. */
     onPinSojuCert: (networkId: String) -> Unit = {},
     /** /clientcert's argument for this network: list, or delete for this phone's. */
@@ -958,6 +960,20 @@ fun NetworkEditScreen(
                         com.boxlabs.hexdroid.ZncPushMode.USER -> stringResource(R.string.network_znc_push_now_user)
                         else -> null
                     }?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
+                    val pushMode = state.networks.firstOrNull { it.id == n0.id }?.zncPushMode
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 4.dp)) {
+                        OutlinedButton(onClick = { onZncPushTool(n0.id, "check") }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
+                            Text(stringResource(R.string.network_znc_push_check))
+                        }
+                        if (pushMode != null && pushMode != com.boxlabs.hexdroid.ZncPushMode.NONE) {
+                            OutlinedButton(onClick = { onZncPushTool(n0.id, "test") }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
+                                Text(stringResource(R.string.network_znc_push_test))
+                            }
+                            OutlinedButton(onClick = { onZncPushTool(n0.id, "off") }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
+                                Text(stringResource(R.string.network_znc_push_off))
+                            }
+                        }
+                    }
                     if (zncPushChoosing) {
                         // More than one network from this ZNC account here: one load covers them all.
                         val accountNets = state.networks.count { it.sameZncAccountAs(n0) }

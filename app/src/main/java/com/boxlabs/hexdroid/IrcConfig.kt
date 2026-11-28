@@ -58,8 +58,6 @@ data class CapPrefs(
     val userhostInNames: Boolean = false,
     val draftRelaymsg: Boolean = false,
     val draftReadMarker: Boolean = true,
-    /** IRCv3 MONITOR: track online/offline status of specific nicks. */
-    val monitor: Boolean = true,
     /** IRCv3 account-tag: include services account in PRIVMSG/NOTICE tags. */
     val accountTag: Boolean = true,
     /** draft/typing (+typing tag): show when other users are typing. */
@@ -74,11 +72,6 @@ data class CapPrefs(
      * IRCv3 pre-away: allows sending AWAY before numeric 001.
      */
     val preAway: Boolean = true,
-    /**
-     * IRCv3 message-ids (msgid tag): unique ID per message, used for deduplication
-     * when echo-message and history replay are both active.
-     */
-    val messageIds: Boolean = true,
     /**
      * soju.im/read: soju's proprietary read-marker (parallel to draft/read-marker).
      * Requesting both ensures read position syncs on soju-based bouncers.
@@ -97,18 +90,11 @@ data class CapPrefs(
     val channelRename: Boolean = true,
 
     /**
-     * draft/extended-monitor: richer MONONLINE replies that include account name and
-     * real name alongside the nick!user@host prefix. Ergo 2.13+.
+     * extended-monitor: away, account, host and name changes for monitored nicks, even with
+     * no channel in common. Ratified; soju also still offers draft/extended-monitor.
      */
     val extendedMonitor: Boolean = true,
 
-    /**
-     * draft/message-reactions: emoji reactions sent via TAGMSG +draft/react.
-     * When enabled, incoming reactions are surfaced as status lines in the buffer.
-     * Outgoing reactions: long-press a message in the chat UI to pick a preset emoji,
-     * or use the /react and /unreact slash commands for arbitrary emoji.
-     */
-    val messageReactions: Boolean = true,
 
     /**
      * draft/no-implicit-names: suppress automatic NAMES list on JOIN (generic form,

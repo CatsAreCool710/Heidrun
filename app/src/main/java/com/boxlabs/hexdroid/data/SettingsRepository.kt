@@ -785,18 +785,15 @@ class SettingsRepository(private val ctx: Context) {
                             userhostInNames = o.optBoolean("cap_userhostInNames", false),
                             draftRelaymsg = o.optBoolean("cap_draftRelaymsg", false),
                             draftReadMarker = o.optBoolean("cap_draftReadMarker", true),
-                            monitor = o.optBoolean("cap_monitor", true),
                             accountTag = o.optBoolean("cap_accountTag", true),
                             typingIndicator = o.optBoolean("cap_typingIndicator", true),
                             sojuNoImplicitNames = o.optBoolean("cap_sojuNoImplicitNames", true),
                             standardReplies = o.optBoolean("cap_standardReplies", true),
                             preAway = o.optBoolean("cap_preAway", true),
-                            messageIds = o.optBoolean("cap_messageIds", true),
                             sojuRead = o.optBoolean("cap_sojuRead", true),
                             whox = o.optBoolean("cap_whox", true),
                             channelRename = o.optBoolean("cap_channelRename", true),
                             extendedMonitor = o.optBoolean("cap_extendedMonitor", true),
-                            messageReactions = o.optBoolean("cap_messageReactions", true),
                             noImplicitNames = o.optBoolean("cap_noImplicitNames", false),
                             multiline = o.optBoolean("cap_multiline", true),
                             messageRedaction = o.optBoolean("cap_messageRedaction", true),
@@ -952,18 +949,15 @@ class SettingsRepository(private val ctx: Context) {
             o.put("cap_userhostInNames", n.caps.userhostInNames)
             o.put("cap_draftRelaymsg", n.caps.draftRelaymsg)
             o.put("cap_draftReadMarker", n.caps.draftReadMarker)
-            o.put("cap_monitor", n.caps.monitor)
             o.put("cap_accountTag", n.caps.accountTag)
             o.put("cap_typingIndicator", n.caps.typingIndicator)
             o.put("cap_sojuNoImplicitNames", n.caps.sojuNoImplicitNames)
             o.put("cap_standardReplies", n.caps.standardReplies)
             o.put("cap_preAway", n.caps.preAway)
-            o.put("cap_messageIds", n.caps.messageIds)
             o.put("cap_sojuRead", n.caps.sojuRead)
             o.put("cap_whox", n.caps.whox)
             o.put("cap_channelRename", n.caps.channelRename)
             o.put("cap_extendedMonitor", n.caps.extendedMonitor)
-            o.put("cap_messageReactions", n.caps.messageReactions)
             o.put("cap_noImplicitNames", n.caps.noImplicitNames)
             o.put("cap_multiline", n.caps.multiline)
             o.put("cap_messageRedaction", n.caps.messageRedaction)

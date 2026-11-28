@@ -266,16 +266,13 @@ fun NetworkEditScreen(
     var capUserhostInNames by remember(n0.id) { mutableStateOf(n0.caps.userhostInNames) }
     var capDraftRelaymsg by remember(n0.id) { mutableStateOf(n0.caps.draftRelaymsg) }
     var capDraftReadMarker by remember(n0.id) { mutableStateOf(n0.caps.draftReadMarker) }
-    var capMonitor by remember(n0.id) { mutableStateOf(n0.caps.monitor) }
     var capAccountTag by remember(n0.id) { mutableStateOf(n0.caps.accountTag) }
     var capTypingIndicator by remember(n0.id) { mutableStateOf(n0.caps.typingIndicator) }
     var capStandardReplies by remember(n0.id) { mutableStateOf(n0.caps.standardReplies) }
     var capPreAway by remember(n0.id) { mutableStateOf(n0.caps.preAway) }
-    var capMessageIds by remember(n0.id) { mutableStateOf(n0.caps.messageIds) }
     var capWhox by remember(n0.id) { mutableStateOf(n0.caps.whox) }
     var capChannelRename by remember(n0.id) { mutableStateOf(n0.caps.channelRename) }
     var capExtendedMonitor by remember(n0.id) { mutableStateOf(n0.caps.extendedMonitor) }
-    var capMessageReactions by remember(n0.id) { mutableStateOf(n0.caps.messageReactions) }
     var capNoImplicitNames by remember(n0.id) { mutableStateOf(n0.caps.noImplicitNames) }
     var capMultiline by remember(n0.id) { mutableStateOf(n0.caps.multiline) }
     var capMessageRedaction by remember(n0.id) { mutableStateOf(n0.caps.messageRedaction) }
@@ -413,18 +410,15 @@ fun NetworkEditScreen(
                             userhostInNames = capUserhostInNames,
                             draftRelaymsg = capDraftRelaymsg,
                             draftReadMarker = capDraftReadMarker,
-                            monitor = capMonitor,
                             accountTag = capAccountTag,
                             typingIndicator = capTypingIndicator,
                             standardReplies = capStandardReplies,
                             preAway = capPreAway,
-                            messageIds = capMessageIds,
                             whox = capWhox,
                             sojuRead = capSojuRead,
                             sojuNoImplicitNames = capSojuNoImplicitNames,
                             channelRename = capChannelRename,
                             extendedMonitor = capExtendedMonitor,
-                            messageReactions = capMessageReactions,
                             noImplicitNames = capNoImplicitNames,
                             multiline = capMultiline,
                             messageRedaction = capMessageRedaction,
@@ -1764,7 +1758,8 @@ fun NetworkEditScreen(
                         CapSwitch("echo-message", capEcho) { capEcho = it }
                         CapSwitch("labeled-response", capLabeled) { capLabeled = it }
                         CapSwitch("batch", capBatch) { capBatch = it }
-                        CapSwitch("utf8only", capUtf8Only) { capUtf8Only = it }
+                        // Not a capability: whether to honour the server's UTF8ONLY (005) token.
+                        CapSwitch("UTF8ONLY (005)", capUtf8Only) { capUtf8Only = it }
 
                         HorizontalDivider(Modifier.padding(vertical = 8.dp))
 
@@ -1786,7 +1781,6 @@ fun NetworkEditScreen(
                         CapSwitch("draft/multiline", capMultiline, alias = "multiline") { capMultiline = it }
                         CapSwitch("draft/channel-rename", capChannelRename) { capChannelRename = it }
                         CapSwitch("draft/extended-monitor", capExtendedMonitor, alias = "extended-monitor") { capExtendedMonitor = it }
-                        CapSwitch("draft/message-reactions", capMessageReactions) { capMessageReactions = it }
                         CapSwitch("draft/message-redaction", capMessageRedaction, alias = "message-redaction") { capMessageRedaction = it }
                         CapSwitch("draft/account-registration", capAccountRegistration) { capAccountRegistration = it }
                         CapSwitch("draft/extended-isupport", capExtendedIsupport) { capExtendedIsupport = it }
@@ -1796,12 +1790,10 @@ fun NetworkEditScreen(
 
                         HorizontalDivider(Modifier.padding(vertical = 8.dp))
 
-                        CapSwitch("monitor", capMonitor) { capMonitor = it }
                         CapSwitch("account-tag", capAccountTag) { capAccountTag = it }
                         CapSwitch("typing", capTypingIndicator) { capTypingIndicator = it }
                         CapSwitch("standard-replies", capStandardReplies, alias = "draft/standard-replies") { capStandardReplies = it }
                         CapSwitch("pre-away", capPreAway, alias = "draft/pre-away") { capPreAway = it }
-                        CapSwitch("message-ids", capMessageIds) { capMessageIds = it }
                         CapSwitch("WHOX (005)", capWhox) { capWhox = it }
 
                         if (isBouncer) {

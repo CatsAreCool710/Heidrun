@@ -406,7 +406,11 @@ private fun BouncerNetworkDialog(
                     label = { Text(stringResource(R.string.network_host)) },
                     isError = tried && hostError,
                     supportingText = if (tried && hostError) {
-                        { Text(stringResource(R.string.bouncer_net_host_required)) }
+                        {
+                            // Read out when Add is pressed, which otherwise just seems to do nothing.
+                            val msg = stringResource(R.string.bouncer_net_host_required)
+                            Text(msg, modifier = Modifier.announcedError(msg))
+                        }
                     } else null,
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
@@ -418,7 +422,8 @@ private fun BouncerNetworkDialog(
                     label = { Text(stringResource(R.string.network_port)) },
                     isError = portError,
                     supportingText = {
-                        Text(stringResource(if (portError) R.string.bouncer_net_port_invalid else R.string.bouncer_net_field_port_hint))
+                        val msg = stringResource(if (portError) R.string.bouncer_net_port_invalid else R.string.bouncer_net_field_port_hint)
+                        Text(msg, modifier = if (portError) Modifier.announcedError(msg) else Modifier)
                     },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),

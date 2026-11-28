@@ -99,7 +99,7 @@ Messages that mention you are read with "Mentions you", and marked on screen wit
 ### Read aloud
 
 - **Read the topic when you join**: off by default. A channel's topic, and who set it, are read as you join, even when events aren't read aloud.
-- **Read messages aloud**: speaks new messages in the buffer on screen, while Heydrun is open. Messages fetched from history aren't read. Once it's on:
+- **Read messages aloud**, on by default: speaks new messages in the buffer on screen, while Heydrun is open. Messages fetched from history aren't read. Once it's on:
   - **Also read joins, parts, nick changes and other events**: off by default. Only events shown in the chat are read. **Events read aloud** then picks which: joins, parts, quits, nick changes, topics, kicks and modes.
   - **Also read your own messages and actions**.
   - **Summarise busy buffers**: off by default. When lines come faster than they can be read, Heydrun reads a count once it quiets down, such as "12 more messages in #linux", instead of every line. Mentions are always read.

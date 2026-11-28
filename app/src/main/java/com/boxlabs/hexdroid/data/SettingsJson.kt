@@ -95,7 +95,7 @@ internal object SettingsJson {
                 openAtFirstUnread = o.optBoolean("openAtFirstUnread", false),
                 hideTopicOnEntry = o.optBoolean("hideTopicOnEntry", false),
                 hideMotdOnConnect = o.optBoolean("hideMotdOnConnect", false),
-                readMessagesAloud = o.optBoolean("readMessagesAloud", false),
+                readMessagesAloud = o.optBoolean("readMessagesAloud", true),
                 readEventsAloud = o.optBoolean("readEventsAloud", false),
                 readOwnMessagesAloud = o.optBoolean("readOwnMessagesAloud", false),
                 speechOrder = runCatching {

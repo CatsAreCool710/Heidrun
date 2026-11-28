@@ -302,7 +302,7 @@ data class UiSettings(
     val openAtFirstUnread: Boolean = false,
     val hideMotdOnConnect: Boolean = false,
     /** The screen reader reads new messages in the open buffer aloud, as announcements. */
-    val readMessagesAloud: Boolean = false,
+    val readMessagesAloud: Boolean = true,
     /** With [readMessagesAloud], joins, parts, nick changes and other event lines are read too. */
     val readEventsAloud: Boolean = false,
     /** With [readMessagesAloud], your own messages and actions are read too. */

@@ -520,7 +520,7 @@ internal fun ChatTopBar(
                                     add(MenuEntry(stringResource(R.string.menu_detach)) { onOverflowExpandedChange(false); viewModel.sendInput("/detach") })
                                     // soju's own options for this channel, as set or found by detection.
                                     if (state.bouncerOf(selNetId) == com.boxlabs.hexdroid.BouncerKind.SOJU) {
-                                        add(MenuEntry(stringResource(R.string.menu_soju_channel)) { onOverflowExpandedChange(false); sojuChannelOpen = "$selNetId::$selBufName" })
+                                        add(MenuEntry(stringResource(R.string.menu_soju_channel)) { onOverflowExpandedChange(false); sojuChannelOpen = bufferKey(selNetId, selBufName) })
                                     }
                                 }
                             }

@@ -90,7 +90,7 @@ internal fun IrcViewModel.networkDisplayName(netId: String): String =
 /** Ergo's always-on, from the network editor: the server answers with its new status. */
 fun IrcViewModel.setAlwaysOn(netId: String, on: Boolean) {
     val c = runtimes[netId]?.client ?: return
-    viewModelScope.launch { runCatching { c.sendRaw("PERSISTENCE SET " + if (on) "ON" else "OFF") } }
+    launchLogged { c.sendRaw("PERSISTENCE SET " + if (on) "ON" else "OFF") }
 }
 
 /**
@@ -101,7 +101,7 @@ fun IrcViewModel.pinSojuClientCert(netId: String) {
     val c = runtimes[netId]?.client ?: return
     if (!c.hasCap("soju.im/client-cert")) return
     val name = "Heydrun on ${android.os.Build.MODEL}".take(64)
-    viewModelScope.launch { runCatching { c.sendRaw("CLIENTCERT CREATE :$name") } }
+    launchLogged { c.sendRaw("CLIENTCERT CREATE :$name") }
     toastText(appContext.getString(R.string.soju_cert_asked))
 }
 

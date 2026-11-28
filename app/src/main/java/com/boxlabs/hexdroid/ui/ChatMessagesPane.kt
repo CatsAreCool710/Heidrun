@@ -771,11 +771,7 @@ internal fun ChatMessagesPane(
                                     }
                                 }
                             if (toCopy.isNotBlank()) {
-                                scope.launch {
-                                    clipboard.setClipEntry(
-                                        android.content.ClipData.newPlainText("", toCopy).toClipEntry()
-                                    )
-                                }
+                                copyText(copyCtx, toCopy, confirmation = null)
                                 announceCopied()
                             }
                             onCopyRangeModeChange(false)

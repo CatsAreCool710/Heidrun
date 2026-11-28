@@ -103,6 +103,7 @@ internal fun MessageActionsSheet(
     confirmRedact: Triple<String, String, String>?,
     onConfirmRedactChange: (Triple<String, String, String>?) -> Unit,
 ) {
+    val copyCtx = androidx.compose.ui.platform.LocalContext.current
     if (ctxMsg != null) {
         val plainCtx = buildString {
             if (ctxMsg.from != null) append("<${ctxMsg.from}> ")
@@ -276,11 +277,7 @@ internal fun MessageActionsSheet(
                         Icon(Icons.Default.ContentCopy, contentDescription = null)
                     },
                     modifier = Modifier.focusHighlight().clickable(role = Role.Button) {
-                        scope.launch {
-                            clipboard.setClipEntry(
-                                android.content.ClipData.newPlainText("", plainCtx).toClipEntry()
-                            )
-                        }
+                        copyText(copyCtx, plainCtx, confirmation = null)
                         announceCopied()
                         onLongPressedMessageChange(null)
                     }

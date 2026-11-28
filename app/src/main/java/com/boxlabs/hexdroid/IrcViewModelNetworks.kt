@@ -73,22 +73,12 @@ internal suspend fun IrcViewModel.logsToast(res: Int) = withContext(Dispatchers.
     feedback(appContext.getString(res), Feedback.RESULT)
 }
 
-/** Show [text] as a toast, which screen readers read too, from any thread. */
+/** Tell the user [text], from any thread, as [feedback] does. */
 internal fun IrcViewModel.toastText(text: String) {
-    android.os.Handler(android.os.Looper.getMainLooper()).post {
-        runCatching { android.widget.Toast.makeText(appContext, text, android.widget.Toast.LENGTH_LONG).show() }
-    }
+    android.os.Handler(android.os.Looper.getMainLooper()).post { feedback(text, Feedback.RESULT) }
 }
 
-internal fun IrcViewModel.toastShareError() {
-    android.os.Handler(android.os.Looper.getMainLooper()).post {
-        runCatching {
-            android.widget.Toast.makeText(
-                appContext, appContext.getString(R.string.vm_file_cannot_open), android.widget.Toast.LENGTH_LONG
-            ).show()
-        }
-    }
-}
+internal fun IrcViewModel.toastShareError() = toastText(appContext.getString(R.string.vm_file_cannot_open))
 
 // /SYSINFO
 

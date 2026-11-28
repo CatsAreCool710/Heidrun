@@ -279,7 +279,7 @@ item(key = "set_55") {
                         else Text(stringResource(R.string.setting_znc_push_text_length_desc))
                     },
                     keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Number),
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().fieldError(if (lengthBad) badText else null),
                 )
             }
         }

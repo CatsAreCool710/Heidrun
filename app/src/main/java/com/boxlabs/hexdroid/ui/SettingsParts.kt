@@ -258,7 +258,7 @@ internal fun NickColourPickerDialog(
                 supportingText = if (hexBad) {
                     { Text(hexBadText, modifier = Modifier.announcedError(hexBadText)) }
                 } else null,
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().fieldError(if (hexBad) hexBadText else null),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Ascii, imeAction = ImeAction.Done),
             )
 

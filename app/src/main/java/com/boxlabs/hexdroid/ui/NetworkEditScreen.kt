@@ -666,7 +666,8 @@ fun NetworkEditScreen(
                     supportingText = if (portError) {
                         { Text(stringResource(R.string.netedit_port_range), modifier = Modifier.announcedError(stringResource(R.string.netedit_port_range))) }
                     } else null,
-                    modifier = Modifier.fillMaxWidth().focusRequester(portFocus),
+                    modifier = Modifier.fillMaxWidth().focusRequester(portFocus)
+                        .fieldError(if (portError) stringResource(R.string.netedit_port_range) else null),
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next, keyboardType = KeyboardType.Number),
                 )
@@ -1577,7 +1578,8 @@ fun NetworkEditScreen(
                                 } else null,
                                 // A share of the row, not a fixed width, so large text and the range
                                 // error still fit.
-                                modifier = Modifier.weight(0.5f).focusRequester(proxyPortFocus),
+                                modifier = Modifier.weight(0.5f).focusRequester(proxyPortFocus)
+                                    .fieldError(if (proxyPortError) stringResource(R.string.netedit_port_range) else null),
                                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next, keyboardType = KeyboardType.Number)
                             )
                         }

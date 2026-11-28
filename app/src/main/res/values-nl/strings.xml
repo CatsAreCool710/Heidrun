@@ -2529,7 +2529,6 @@
     <string name="notif_mark_read">Markeren als gelezen</string>
     <string name="notif_mute_hour">1 uur dempen</string>
     <string name="channel_settings_muted_until">Meldingen gepauzeerd tot %1$s</string>
-    <string name="channel_settings_unmute_now">Hervatten</string>
     <string name="vm_notify_added">%1$s toegevoegd aan de meldlijst</string>
     <string name="vm_notify_already">%1$s staat al op de meldlijst</string>
     <string name="vm_notify_empty">De meldlijst is leeg. Voeg iemand toe met /notify &lt;nick&gt;.</string>

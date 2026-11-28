@@ -2529,7 +2529,6 @@
     <string name="notif_mark_read">Отметить как прочитанное</string>
     <string name="notif_mute_hour">Без звука на 1 час</string>
     <string name="channel_settings_muted_until">Уведомления приостановлены до %1$s</string>
-    <string name="channel_settings_unmute_now">Возобновить</string>
     <string name="vm_notify_added">%1$s добавлен в список отслеживания</string>
     <string name="vm_notify_already">%1$s уже в списке отслеживания</string>
     <string name="vm_notify_empty">Список отслеживания пуст. Добавьте кого-нибудь командой /notify &lt;ник&gt;.</string>

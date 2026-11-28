@@ -2529,7 +2529,6 @@
     <string name="notif_mark_read">Megjelölés olvasottként</string>
     <string name="notif_mute_hour">Némítás 1 órára</string>
     <string name="channel_settings_muted_until">Értesítések szüneteltetve eddig: %1$s</string>
-    <string name="channel_settings_unmute_now">Folytatás</string>
     <string name="vm_notify_added">%1$s felkerült a figyelőlistára</string>
     <string name="vm_notify_already">%1$s már a figyelőlistán van</string>
     <string name="vm_notify_empty">A figyelőlista üres. Adj hozzá valakit a /notify &lt;becenév&gt; paranccsal.</string>

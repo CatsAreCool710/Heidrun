@@ -2529,7 +2529,6 @@
     <string name="notif_mark_read">وضع علامة مقروء</string>
     <string name="notif_mute_hour">كتم لمدة ساعة</string>
     <string name="channel_settings_muted_until">الإشعارات متوقفة مؤقتًا حتى %1$s</string>
-    <string name="channel_settings_unmute_now">استئناف</string>
     <string name="vm_notify_added">تمت إضافة %1$s إلى قائمة التنبيه</string>
     <string name="vm_notify_already">%1$s موجود بالفعل في قائمة التنبيه</string>
     <string name="vm_notify_empty">قائمة التنبيه فارغة. أضف شخصًا باستخدام /notify &lt;nick&gt;.</string>

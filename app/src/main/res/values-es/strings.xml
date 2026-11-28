@@ -2529,7 +2529,6 @@
     <string name="notif_mark_read">Marcar como leído</string>
     <string name="notif_mute_hour">Silenciar 1 hora</string>
     <string name="channel_settings_muted_until">Notificaciones en pausa hasta las %1$s</string>
-    <string name="channel_settings_unmute_now">Reanudar</string>
     <string name="vm_notify_added">%1$s añadido a la lista de aviso</string>
     <string name="vm_notify_already">%1$s ya está en la lista de aviso</string>
     <string name="vm_notify_empty">La lista de aviso está vacía. Añade a alguien con /notify &lt;nick&gt;.</string>

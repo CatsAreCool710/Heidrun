@@ -2529,7 +2529,6 @@
     <string name="notif_mark_read">Okundu olarak işaretle</string>
     <string name="notif_mute_hour">1 saat sessize al</string>
     <string name="channel_settings_muted_until">Bildirimler %1$s saatine kadar duraklatıldı</string>
-    <string name="channel_settings_unmute_now">Sürdür</string>
     <string name="vm_notify_added">%1$s bildirim listesine eklendi</string>
     <string name="vm_notify_already">%1$s zaten bildirim listesinde</string>
     <string name="vm_notify_empty">Bildirim listesi boş. /notify &lt;nick&gt; ile birini ekle.</string>

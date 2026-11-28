@@ -2529,7 +2529,6 @@
     <string name="notif_mark_read">Позначити як прочитане</string>
     <string name="notif_mute_hour">Без звуку на 1 годину</string>
     <string name="channel_settings_muted_until">Сповіщення призупинено до %1$s</string>
-    <string name="channel_settings_unmute_now">Відновити</string>
     <string name="vm_notify_added">%1$s додано до списку стеження</string>
     <string name="vm_notify_already">%1$s уже в списку стеження</string>
     <string name="vm_notify_empty">Список стеження порожній. Додайте когось командою /notify &lt;нік&gt;.</string>

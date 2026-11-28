@@ -2529,7 +2529,6 @@
     <string name="notif_mark_read">Oznacz jako przeczytane</string>
     <string name="notif_mute_hour">Wycisz na 1 godzinę</string>
     <string name="channel_settings_muted_until">Powiadomienia wstrzymane do %1$s</string>
-    <string name="channel_settings_unmute_now">Wznów</string>
     <string name="vm_notify_added">Dodano %1$s do listy obserwowanych</string>
     <string name="vm_notify_already">%1$s jest już na liście obserwowanych</string>
     <string name="vm_notify_empty">Lista obserwowanych jest pusta. Dodaj kogoś poleceniem /notify &lt;nick&gt;.</string>

@@ -2529,7 +2529,6 @@
     <string name="notif_mark_read">Marquer comme lu</string>
     <string name="notif_mute_hour">Couper pendant 1 heure</string>
     <string name="channel_settings_muted_until">Notifications en pause jusqu’à %1$s</string>
-    <string name="channel_settings_unmute_now">Reprendre</string>
     <string name="vm_notify_added">%1$s ajouté à la liste de suivi</string>
     <string name="vm_notify_already">%1$s est déjà dans la liste de suivi</string>
     <string name="vm_notify_empty">La liste de suivi est vide. Ajoutez quelqu’un avec /notify &lt;pseudo&gt;.</string>

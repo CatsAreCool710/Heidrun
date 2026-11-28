@@ -2529,7 +2529,6 @@
     <string name="notif_mark_read">既読にする</string>
     <string name="notif_mute_hour">1 時間ミュート</string>
     <string name="channel_settings_muted_until">%1$s まで通知を一時停止中</string>
-    <string name="channel_settings_unmute_now">再開</string>
     <string name="vm_notify_added">%1$s を通知リストに追加しました</string>
     <string name="vm_notify_already">%1$s はすでに通知リストにあります</string>
     <string name="vm_notify_empty">通知リストは空です。/notify &lt;nick&gt; で追加できます。</string>

@@ -2529,7 +2529,6 @@
     <string name="notif_mark_read">标记为已读</string>
     <string name="notif_mute_hour">静音 1 小时</string>
     <string name="channel_settings_muted_until">通知已暂停至 %1$s</string>
-    <string name="channel_settings_unmute_now">恢复</string>
     <string name="vm_notify_added">已将 %1$s 添加到关注列表</string>
     <string name="vm_notify_already">%1$s 已在关注列表中</string>
     <string name="vm_notify_empty">关注列表为空。使用 /notify &lt;nick&gt; 添加。</string>

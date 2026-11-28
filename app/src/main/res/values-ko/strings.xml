@@ -2529,7 +2529,6 @@
     <string name="notif_mark_read">읽음으로 표시</string>
     <string name="notif_mute_hour">1시간 동안 무음</string>
     <string name="channel_settings_muted_until">%1$s까지 알림 일시 중지됨</string>
-    <string name="channel_settings_unmute_now">재개</string>
     <string name="vm_notify_added">%1$s 님을 알림 목록에 추가했습니다</string>
     <string name="vm_notify_already">%1$s 님은 이미 알림 목록에 있습니다</string>
     <string name="vm_notify_empty">알림 목록이 비어 있습니다. /notify &lt;nick&gt;으로 추가하세요.</string>

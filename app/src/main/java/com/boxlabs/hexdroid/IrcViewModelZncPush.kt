@@ -36,14 +36,31 @@ internal class ZncPushSetup(val mode: ZncPushMode) {
     var loadedForUser = false
     var loadedForNetwork = false
     var timer: Job? = null
+
+    /**
+     * One *status line of ListMods, formatting already stripped: a heading, an empty-table line,
+     * or a row, which ZNC writes as the module's name in bold, then ": args" when it has some.
+     * True once the network's table, which comes last, turns out empty, so the list is done.
+     */
+    fun readListModsLine(text: String): Boolean {
+        when {
+            text.startsWith("Global modules:") || text == "No global modules loaded." -> section = Section.GLOBAL
+            text.startsWith("User modules:") || text == "Your user has no modules loaded." -> section = Section.USER
+            text.startsWith("Network modules:") || text == "This network has no modules loaded." -> section = Section.NETWORK
+            text.substringBefore(':').trim() == "push" -> when (section) {
+                Section.USER -> loadedForUser = true
+                Section.NETWORK -> loadedForNetwork = true
+                else -> Unit
+            }
+        }
+        return text == "This network has no modules loaded."
+    }
 }
 
 /** How long to wait for ZNC to start answering, or for LoadMod's answer. */
 private const val ZNC_PUSH_NO_ANSWER_MS = 15_000L
 /** ListMods has no last line, so it's taken as done once *status has been quiet this long. */
 private const val ZNC_PUSH_LIST_QUIET_MS = 2_000L
-/** znc-push's own name in a ListMods row, as a whole word. */
-private val ZNC_PUSH_ROW = Regex("(^|[^A-Za-z0-9_-])push([^A-Za-z0-9_-]|$)")
 
 /** Said in [netId]'s server buffer, and as a toast for the network settings the button is on. */
 internal fun IrcViewModel.zncPushSay(netId: String, text: String) {
@@ -90,25 +107,9 @@ internal fun IrcViewModel.onZncPushSetupReply(netId: String, from: String, raw: 
     if (!from.equals("*status", ignoreCase = true)) return
     val text = stripIrcFormatting(raw).trim()
     when (setup.phase) {
-        ZncPushSetup.Phase.LISTING -> {
-            when {
-                text.startsWith("Global modules:") || text == "No global modules loaded." ->
-                    setup.section = ZncPushSetup.Section.GLOBAL
-                text.startsWith("User modules:") || text == "Your user has no modules loaded." ->
-                    setup.section = ZncPushSetup.Section.USER
-                text.startsWith("Network modules:") || text == "This network has no modules loaded." ->
-                    setup.section = ZncPushSetup.Section.NETWORK
-                ZNC_PUSH_ROW.containsMatchIn(text) -> when (setup.section) {
-                    ZncPushSetup.Section.USER -> setup.loadedForUser = true
-                    ZncPushSetup.Section.NETWORK -> setup.loadedForNetwork = true
-                    else -> Unit
-                }
-            }
-            when {
-                // The network's table comes last, so an empty one is the end.
-                text == "This network has no modules loaded." -> decideZncPush(netId, setup)
-                setup.section != null -> armZncPushTimer(netId, setup, ZNC_PUSH_LIST_QUIET_MS)
-            }
+        ZncPushSetup.Phase.LISTING -> when {
+            setup.readListModsLine(text) -> decideZncPush(netId, setup)
+            setup.section != null -> armZncPushTimer(netId, setup, ZNC_PUSH_LIST_QUIET_MS)
         }
         ZncPushSetup.Phase.LOADING -> when {
             text.startsWith("Loaded module push") -> configureZncPush(netId, setup)

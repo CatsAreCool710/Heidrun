@@ -79,6 +79,24 @@ class BouncerExtrasTest {
     }
 
     @Test
+    fun znclistModsIsReadAsZncWritesIt() {
+        // ZNC's ListStyle rows: the name in bold, then ": args" only when there are some.
+        fun read(vararg lines: String) = ZncPushSetup(ZncPushMode.NETWORK).also { s ->
+            for (l in lines) s.readListModsLine(stripIrcFormatting(l))
+        }
+        val forUser = read("", "User modules:", "\u0002chansaver\u000f", "\u0002push\u000f", "", "Network modules:", "\u0002simple_away\u000f: -notimer")
+        assertTrue(forUser.loadedForUser)
+        assertFalse(forUser.loadedForNetwork)
+        val forNetwork = read("Your user has no modules loaded.", "Network modules:", "\u0002push\u000f: x")
+        assertTrue(forNetwork.loadedForNetwork)
+        // A module whose name or arguments merely include the word isn't it.
+        val neither = read("User modules:", "\u0002pushover\u000f", "\u0002perform\u000f: push this")
+        assertFalse(neither.loadedForUser)
+        // An empty network table is the last line.
+        assertTrue(ZncPushSetup(ZncPushMode.NETWORK).readListModsLine("This network has no modules loaded."))
+    }
+
+    @Test
     fun zncPushUriAsksForNoMessage() {
         assertFalse("{message}" in zncPushUri("https://push.example/up", "k", "n"))
     }

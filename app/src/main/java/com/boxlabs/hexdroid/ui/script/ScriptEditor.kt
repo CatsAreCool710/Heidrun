@@ -89,6 +89,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.boxlabs.hexdroid.R
 import com.boxlabs.hexdroid.script.ScriptInfo
+import com.boxlabs.hexdroid.ui.ConfirmDialog
+import com.boxlabs.hexdroid.ui.DialogAction
+import com.boxlabs.hexdroid.ui.FieldKind
+import com.boxlabs.hexdroid.ui.KitDialog
+import com.boxlabs.hexdroid.ui.KitField
 import com.boxlabs.hexdroid.ui.focusHighlight
 import com.boxlabs.hexdroid.ui.tvInitialFocus
 
@@ -398,71 +403,55 @@ internal fun ScriptEditorScreen(
     if (goToLine) {
         var number by remember { mutableStateOf("") }
         val total = value.text.count { it == '\n' } + 1
-        AlertDialog(
-            onDismissRequest = { goToLine = false },
-            title = { Text(stringResource(R.string.editor_go_to_line)) },
-            text = {
-                OutlinedTextField(
-                    value = number,
-                    onValueChange = { number = it.filter { c -> c.isDigit() }.take(6) },
-                    label = { Text(stringResource(R.string.editor_line_number, total)) },
-                    singleLine = true,
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Go),
-                    keyboardActions = androidx.compose.foundation.text.KeyboardActions(onGo = {
-                        number.toIntOrNull()?.let { goToLine = false; jumpToLine(it.coerceIn(1, total)) }
-                    }),
-                    modifier = Modifier.tvInitialFocus(),
-                )
+        val lineLabel = stringResource(R.string.editor_line_number, total)
+        val missing = stringResource(R.string.kit_needed, lineLabel)
+        KitDialog(
+            title = stringResource(R.string.editor_go_to_line),
+            onDismiss = { goToLine = false },
+            confirm = DialogAction(stringResource(R.string.editor_go), blockedBy = if (number.toIntOrNull() == null) missing else null) {
+                number.toIntOrNull()?.let { goToLine = false; jumpToLine(it.coerceIn(1, total)) }
             },
-            confirmButton = {
-                TextButton(
-                    { number.toIntOrNull()?.let { goToLine = false; jumpToLine(it.coerceIn(1, total)) } },
-                    Modifier.focusHighlight(RoundedCornerShape(50)),
-                ) { Text(stringResource(R.string.editor_go)) }
-            },
-            dismissButton = {
-                TextButton({ goToLine = false }, Modifier.focusHighlight(RoundedCornerShape(50))) { Text(stringResource(R.string.cancel)) }
-            },
-        )
+        ) {
+            KitField(
+                value = number,
+                onValueChange = { number = it.filter { c -> c.isDigit() } },
+                label = lineLabel,
+                modifier = Modifier.tvInitialFocus(),
+                kind = FieldKind.NUMBER,
+                required = true,
+                error = if (tried && number.toIntOrNull() == null) missing else null,
+                maxLength = 6,
+                imeAction = ImeAction.Go,
+                onImeAction = { number.toIntOrNull()?.let { goToLine = false; jumpToLine(it.coerceIn(1, total)) } },
+            )
+        }
     }
     if (confirmDiscard) {
-        AlertDialog(
-            onDismissRequest = { confirmDiscard = false },
-            title = { Text(stringResource(R.string.editor_discard_title)) },
-            text = { Text(stringResource(R.string.editor_discard_body, name)) },
-            confirmButton = {
-                TextButton({ confirmDiscard = false; onBack() }, Modifier.focusHighlight(RoundedCornerShape(50))) {
-                    Text(stringResource(R.string.editor_discard))
-                }
-            },
-            dismissButton = {
-                TextButton({ confirmDiscard = false }, Modifier.tvInitialFocus().focusHighlight(RoundedCornerShape(50))) {
-                    Text(stringResource(R.string.editor_keep_editing))
-                }
-            },
-        )
+        KitDialog(
+            title = stringResource(R.string.editor_discard_title),
+            onDismiss = { confirmDiscard = false },
+            dismissLabel = stringResource(R.string.editor_keep_editing),
+            confirm = DialogAction(stringResource(R.string.editor_discard), destructive = true) { confirmDiscard = false; onBack() },
+        ) {
+            Text(stringResource(R.string.editor_discard_body, name))
+        }
     }
     if (confirmRevert) {
-        AlertDialog(
-            onDismissRequest = { confirmRevert = false },
-            title = { Text(stringResource(R.string.scripts_revert_title, name)) },
-            text = { Text(stringResource(R.string.scripts_revert_body)) },
-            confirmButton = {
-                TextButton(
-                    {
-                        onRevert()?.let { src ->
-                            undo.add(value)
-                            value = TextFieldValue(src)
-                            savedText = src
-                        }
-                        confirmRevert = false
-                    },
-                    Modifier.tvInitialFocus().focusHighlight(RoundedCornerShape(50)),
-                ) { Text(stringResource(R.string.scripts_revert)) }
+        // Undoable from the editor's undo, so not marked as a loss.
+        ConfirmDialog(
+            title = stringResource(R.string.scripts_revert_title, name),
+            body = stringResource(R.string.scripts_revert_body),
+            confirmLabel = stringResource(R.string.scripts_revert),
+            onConfirm = {
+                onRevert()?.let { src ->
+                    undo.add(value)
+                    value = TextFieldValue(src)
+                    savedText = src
+                }
+                confirmRevert = false
             },
-            dismissButton = {
-                TextButton({ confirmRevert = false }, Modifier.focusHighlight(RoundedCornerShape(50))) { Text(stringResource(R.string.cancel)) }
-            },
+            onDismiss = { confirmRevert = false },
+            destructive = false,
         )
     }
 }

@@ -570,115 +570,75 @@ fun SettingsScreen(
 
     // Restore confirmation dialog
     if (showRestoreConfirmDialog) {
-        AlertDialog(
-            onDismissRequest = {
+        // Restoring replaces the settings and networks there are now.
+        ConfirmDialog(
+            title = stringResource(R.string.settings_restore_confirm_title),
+            body = stringResource(R.string.setting_restore_confirm),
+            confirmLabel = stringResource(R.string.settings_restore_confirm_ok),
+            onConfirm = {
+                showRestoreConfirmDialog = false
+                pendingRestoreUri?.let { uri -> onImportBackup(uri) }
+                pendingRestoreUri = null
+            },
+            onDismiss = {
                 showRestoreConfirmDialog = false
                 pendingRestoreUri = null
             },
-            title = { Text(stringResource(R.string.settings_restore_confirm_title)) },
-            text = {
-                Text(
-                    stringResource(R.string.setting_restore_confirm)
-                )
-            },
-            confirmButton = {
-                Button(onClick = {
-                    showRestoreConfirmDialog = false
-                    pendingRestoreUri?.let { uri -> onImportBackup(uri) }
-                    pendingRestoreUri = null
-                }, modifier = Modifier.tvInitialFocus().focusHighlight(RoundedCornerShape(50))) {
-                    Text(stringResource(R.string.settings_restore_confirm_ok))
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = {
-                    showRestoreConfirmDialog = false
-                    pendingRestoreUri = null
-                }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
-                    Text(stringResource(R.string.cancel))
-                }
-            }
         )
     }
 
     // Backup / restore result dialog
     if (confirmDeleteLogs) {
-        AlertDialog(
-            onDismissRequest = { confirmDeleteLogs = false },
-            title = { Text(stringResource(R.string.setting_logs_delete_title)) },
-            text = { Text(stringResource(R.string.setting_logs_delete_body)) },
-            confirmButton = {
-                TextButton(onClick = {
-                    confirmDeleteLogs = false
-                    onDeleteLogs { logsScope.launch { logsBytes = onMeasureLogs() } }
-                }) { Text(stringResource(R.string.delete), color = MaterialTheme.colorScheme.error) }
+        ConfirmDialog(
+            title = stringResource(R.string.setting_logs_delete_title),
+            body = stringResource(R.string.setting_logs_delete_body),
+            confirmLabel = stringResource(R.string.delete),
+            onConfirm = {
+                confirmDeleteLogs = false
+                onDeleteLogs { logsScope.launch { logsBytes = onMeasureLogs() } }
             },
-            dismissButton = {
-                TextButton(onClick = { confirmDeleteLogs = false }) { Text(stringResource(R.string.cancel)) }
-            },
+            onDismiss = { confirmDeleteLogs = false },
         )
     }
 
     if (showBackupResultDialog && state.backupMessage != null) {
-        AlertDialog(
-            onDismissRequest = {
+        InfoDialog(
+            title = stringResource(if (state.backupIsError) R.string.setting_backup_error else R.string.setting_backup_done),
+            onDismiss = {
                 showBackupResultDialog = false
                 onClearBackupMessage()
             },
-            title = {
-                Text(stringResource(if (state.backupIsError) R.string.setting_backup_error else R.string.setting_backup_done))
-            },
-            text = { Text(state.backupMessage) },
-            confirmButton = {
-                TextButton(onClick = {
-                    showBackupResultDialog = false
-                    onClearBackupMessage()
-                }, modifier = Modifier.tvInitialFocus().focusHighlight(RoundedCornerShape(50))) {
-                    Text(stringResource(R.string.settings_ok))
-                }
-            }
-        )
+            closeLabel = stringResource(R.string.settings_ok),
+        ) {
+            Text(state.backupMessage)
+        }
     }
 
     if (showBatteryHelpDialog) {
-        AlertDialog(
-            onDismissRequest = { showBatteryHelpDialog = false },
-            title = { Text(stringResource(R.string.setting_keep_alive)) },
-            text = {
-                Column {
-                    Text(
-                        stringResource(R.string.setting_battery_tip)
-                    )
-                    // Before the buttons: unrestricted battery use isn't always enough.
-                    Spacer(Modifier.height(8.dp))
-                    Text(stringResource(R.string.battery_maker_note))
-                    val tipsDescription = stringResource(R.string.battery_phone_tips_cd)
-                    TextButton(onClick = {
-                        showBatteryHelpDialog = false
-                        ctx.startActivityOrToast(
-                            Intent(Intent.ACTION_VIEW, Uri.parse(dontKillMyAppUrl())).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                        )
-                    }, modifier = Modifier.focusHighlight(RoundedCornerShape(50)).semantics {
-                        contentDescription = tipsDescription
-                    }) {
-                        Text(stringResource(R.string.battery_phone_tips))
-                    }
-                }
+        KitDialog(
+            title = stringResource(R.string.setting_keep_alive),
+            onDismiss = { showBatteryHelpDialog = false },
+            dismissLabel = stringResource(R.string.not_now),
+            confirm = DialogAction(stringResource(R.string.perm_allow)) {
+                showBatteryHelpDialog = false
+                requestUnrestrictedBattery(ctx)
             },
-            confirmButton = {
-                TextButton(onClick = {
-                    showBatteryHelpDialog = false
-                    requestUnrestrictedBattery(ctx)
-                }, modifier = Modifier.tvInitialFocus().focusHighlight(RoundedCornerShape(50))) {
-                    Text(stringResource(R.string.perm_allow))
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { showBatteryHelpDialog = false }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
-                    Text(stringResource(R.string.not_now))
-                }
+        ) {
+            Text(stringResource(R.string.setting_battery_tip))
+            // Before the buttons: unrestricted battery use isn't always enough.
+            Text(stringResource(R.string.battery_maker_note))
+            val tipsDescription = stringResource(R.string.battery_phone_tips_cd)
+            TextButton(onClick = {
+                showBatteryHelpDialog = false
+                ctx.startActivityOrToast(
+                    Intent(Intent.ACTION_VIEW, Uri.parse(dontKillMyAppUrl())).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                )
+            }, modifier = Modifier.focusHighlight(RoundedCornerShape(50)).semantics {
+                contentDescription = tipsDescription
+            }) {
+                Text(stringResource(R.string.battery_phone_tips))
             }
-        )
+        }
     }
 
 }

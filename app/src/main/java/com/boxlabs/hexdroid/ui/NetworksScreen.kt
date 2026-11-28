@@ -966,28 +966,16 @@ fun NetworksScreen(
     if (warnNetId != null) {
         val prof = state.networks.firstOrNull { it.id == warnNetId }
         val hostPort = if (prof != null) "${prof.host}:${prof.port}" else stringResource(R.string.net_this_network)
-        AlertDialog(
-            onDismissRequest = onDismissPlaintextWarning,
-            title = { Text(stringResource(R.string.networks_insecure_title), modifier = Modifier.semantics { heading() }) },
-            text = {
-                Column {
-                    Text(stringResource(R.string.networks_insecure_body))
-                    Spacer(Modifier.height(8.dp))
-                    Text(stringResource(R.string.networks_insecure_body2, hostPort))
-                }
-            },
-            confirmButton = {
-                TextButton(onClick = { onAllowPlaintextConnect(warnNetId) }, modifier = Modifier.tvInitialFocus().focusHighlight(RoundedCornerShape(50))) {
-                    Text(stringResource(R.string.networks_allow_connect))
-                }
-            },
-            dismissButton = {
-                Row {
-                    TextButton(onClick = { onEdit(warnNetId); onDismissPlaintextWarning() }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) { Text(stringResource(R.string.network_edit_title)) }
-                    TextButton(onClick = onDismissPlaintextWarning, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) { Text(stringResource(R.string.cancel)) }
-                }
-            }
-        )
+        // Connecting without encryption is the risk here, so it's marked as one, with focus on Cancel.
+        KitDialog(
+            title = stringResource(R.string.networks_insecure_title),
+            onDismiss = onDismissPlaintextWarning,
+            confirm = DialogAction(stringResource(R.string.networks_allow_connect), destructive = true) { onAllowPlaintextConnect(warnNetId) },
+            secondary = DialogAction(stringResource(R.string.network_edit_title)) { onEdit(warnNetId); onDismissPlaintextWarning() },
+        ) {
+            Text(stringResource(R.string.networks_insecure_body))
+            Text(stringResource(R.string.networks_insecure_body2, hostPort))
+        }
     }
 
     // Android 17+: warn when a connection to a local IP is blocked due to missing
@@ -1002,20 +990,13 @@ fun NetworksScreen(
                 "${prof.proxyHost}:${prof.proxyPort}"
             else -> "${prof.host}:${prof.port}"
         }
-        AlertDialog(
-            onDismissRequest = onDismissLocalNetworkWarning,
-            title = { Text(stringResource(R.string.networks_local_title), modifier = Modifier.semantics { heading() }) },
-            text = { Text(stringResource(R.string.networks_local_body, hostPort)) },
-            confirmButton = {
-                TextButton(onClick = { onRequestLocalNetworkPermission(localWarnNetId) }, modifier = Modifier.tvInitialFocus().focusHighlight(RoundedCornerShape(50))) {
-                    Text(stringResource(R.string.networks_local_grant))
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = onDismissLocalNetworkWarning, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
-                    Text(stringResource(R.string.cancel))
-                }
-            }
+        ConfirmDialog(
+            title = stringResource(R.string.networks_local_title),
+            body = stringResource(R.string.networks_local_body, hostPort),
+            confirmLabel = stringResource(R.string.networks_local_grant),
+            onConfirm = { onRequestLocalNetworkPermission(localWarnNetId) },
+            onDismiss = onDismissLocalNetworkWarning,
+            destructive = false,
         )
     }
 }

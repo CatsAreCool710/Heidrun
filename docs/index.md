@@ -20,6 +20,7 @@ These pages will be published on [Heydrun's website](https://dev.terrible.fail/h
 
 - [Releasing](releasing.md): the dev and stable channels, version numbers, and how to publish a release.
 - [Scripting](scripting.md): the `.hex` scripting language.
+- [Scripting for screen readers](scripting-for-screen-readers.md): scripts that speak, screens that read well, and examples.
 - [+AGE handshake](age-handshake-spec.md), [+AGE wire format](age-wire-format.md) and [+AGM wire format](agm-wire-format.md): the encryption protocols Heydrun shares with HexDroid.
 
 ## Getting help

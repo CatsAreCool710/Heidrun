@@ -25,6 +25,8 @@ Heydrun's first release under its own name: HexDroid, taken rather too far for s
 - Network tabs show the connection by shape as well as colour, mention badges show @, your own reactions are outlined, and ASCII art has zoom buttons as well as pinch.
 - Each network's drag handle is named for it and says where a move put it; each tour step is read once; the floating window's tabs are larger; errors in the bouncer network form and the hex colour field are announced.
 - Password fields have a Show button and follow Android's Show passwords; the overflow menu's rows are full size; away nicks and two icons keep full contrast.
+- Speech commands, as in mIRC With Speech and AddiSpeak: `/ftts [on|off|here]`, `/tts voice|reader`, `/ttsrate`, `/ttspitch`, `/speak`, `/stfu`, `/last [#chan] [n]`, `/catchup [n]`, `/unread`, `/speechignore` and `/speechunignore` for a nick or channel, `/count`, `/lag`, `/typing` and `/spell [word]`.
+- Voice speed and Voice pitch, under Accessibility, Spoken alerts, for Heydrun's own voice; the screen reader keeps its own.
 
 ### Encryption
 - In a conversation with encryption on, a message someone sent unencrypted is marked with an open padlock and [not encrypted], said first when read aloud.
@@ -53,6 +55,7 @@ Heydrun's first release under its own name: HexDroid, taken rather too far for s
 - While Heydrun is open, every sound is the app's own, at the Sound volume you choose, including mentions and private messages in other conversations, whose notifications appear silently. While it isn't, notifications follow Android's settings by default; Notification sounds in the background can play mentions and private messages at Heydrun's volume instead, so with the accessibility or alarm volume they sound through silent mode and Do Not Disturb.
 - New notifications while Heydrun isn't open, each in its own category with its own sound: Connection lost, then Reconnected or Login failed; Kicked from a channel; Invites, with a Join button; Notify list offline as well as online; and Transfer failed.
 - Mentions and private messages in the buffer on screen still sound, as most chat apps do, and notifications while Heydrun is open can be turned off in favour of the sound alone. The mention and private message notification sounds can be previewed.
+- Heydrun's own Do not disturb, separate from Android's: `/dnd`, `/dnd 30`, `/dnd 2h`, `/dnd until 14:30` or `/dnd off`, with `-a` to set away; More actions and Settings, Notifications, Do not disturb turn it on too. It holds back Heydrun's sounds, reading aloud, vibration, flashes and repeat alerts, and posts notifications, push ones included, without sound, while connection alerts, errors and the results of what you type get through. Private messages and chosen nicks can be let through (`/dnd allow`, `/dnd deny`, `/dnd list`, or Let through Do not disturb on a nick), and those nicks' notifications are marked important for Android's priority conversations. The top bar says when it's on, and it's kept across a restart.
 
 ### Vision, hearing and interaction
 - High contrast dark and light themes (every pairing at least 7:1), text up to 200%, Atkinson Hyperlegible, bold chat text, Don't dim text, a thicker focus outline, and shapes before nicks for telling people apart without colour.
@@ -86,6 +89,13 @@ Heydrun's first release under its own name: HexDroid, taken rather too far for s
 - Passive DCC chat, both ways: Heydrun accepts passive chat offers by listening and answering with its port, and offers passive chats itself when DCC send mode is Passive or a proxy is on, instead of refusing to chat through a proxy.
 - User mode +g (CALLERID) is explained in words: who was blocked and how to let them through with `/accept`, and why a message to someone with +g wasn't delivered.
 - The side-by-side layout goes by width, so cover screens get the phone layout and tablets get the panes upright too. The chat keeps clear of camera cutouts, and folding, switching dark mode or connecting a keyboard no longer restarts the screen.
+
+### Scripts
+- Scripts can speak: `speak <text>`, `speak -i <text>` to interrupt, and `stfu`, through the screen reader or Heydrun's voice. Scripts can speak, under Accessibility, is on by default; speech is only said while Heydrun is open and Do not disturb is off, at most 5 lines in 5 seconds.
+- `on SPEAK` can reword (`rewrite`) or silence (`halt`) a line just before it's read aloud, leaving the chat as it was; encrypted lines reach it only while Scripts can read encrypted messages is on.
+- `dnd on|off|<minutes>` sets Do not disturb, and `$screen.reader`, `$screen.dnd` and `$screen.motion` say whether a screen reader, Do not disturb and Remove animations are on.
+- Views: `alt` names a button, `selected` and `disabled` give its state (a disabled button keeps focus and does nothing), `merge` reads a container as one item, named by `alt`, and `game` on the root keeps animations with Remove animations on. Ring seats are read in seat order. A `; @game` comment at the top of a script gives it a Game badge on the Scripts screen.
+- A new guide, Scripting for screen readers, with examples.
 
 ### Fixed
 - A song title can't run a command through /np, or send a CTCP: control and direction characters from the media app become spaces, and /say escapes text with the same check sending uses.

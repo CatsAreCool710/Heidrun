@@ -6,6 +6,10 @@ view renderer) ships inside the APK; **features ship as `.hex` scripts** that th
 engine loads. The scripts that come with Heydrun are `imgpaste.hex`, `translate.hex` and
 `whoisfilter.hex`; the poker table below is an example of a script that draws a screen.
 
+Scripts can speak, change what's read aloud, and draw screens that work with a screen
+reader. [Scripting for screen readers](scripting-for-screen-readers.md) shows how, with
+complete examples; §16 sums it up.
+
 Implementations: (`HexParser`, `HexScriptBackend`,
 `HexView`, `ScriptSurface`, `ScriptEngine`, `HexDroidScriptHost`)
 
@@ -101,6 +105,9 @@ These read the same in any handler:
 | `$time` | the local time as `HH:mm:ss` |
 | `$screen.landscape` / `$screen.tv` | `1` or `0` |
 | `$screen.width` / `$screen.height` | the display size in dp, for choosing a `view` layout |
+| `$screen.reader` | `1` while a screen reader such as TalkBack is on, otherwise `0` |
+| `$screen.dnd` | `1` while Heydrun's Do not disturb is on, otherwise `0` |
+| `$screen.motion` | `0` when the phone's Remove animations is on, otherwise `1` |
 
 ### Positional arguments `$0 $1 $2...`
 Handlers and aliases receive arguments:
@@ -152,6 +159,7 @@ Register with `on <EVENT> {... }`. Event names are case-insensitive.
 | `NOTICE` | a notice arrives (service replies included) | `$nick`, `$text`, `$isprivate`, `$isserver`; a private notice has no `$chan`; ignored nicks never reach scripts |
 | `CONNECT` | registration completes on a network | identify or join channels here |
 | `DISCONNECT` | a connection that was up closes | `$text` is the reason; a failed connect attempt doesn't count |
+| `SPEAK` | a line in the buffer on screen is about to be read aloud | `$text` is what would be said, `$nick` the sender (empty for events and alerts); can `rewrite` or `halt` it. Encrypted lines only while Scripts can read encrypted messages is on |
 | `SIGNAL:<name>` | a `signal`, `timer`, or HTTP callback fires `<name>` | your own async plumbing |
 
 Optional glob filter: `on TEXT:*help*` only runs when the text matches the glob
@@ -200,6 +208,18 @@ line hides it; the client still acts on it internally.
 - `halt` suppresses the line entirely (it is not shown/sent) and stops the handler.
 - returning normally leaves the line unchanged.
 
+`SPEAK` works the same way on what's said rather than what's shown: `rewrite` says
+something else, `halt` says nothing, and the line in the chat stays as it was. It runs for
+lines read aloud from the buffer on screen (new messages, events, the results of commands
+you type, connection alerts), not for mentions announced from other buffers, `/speak`,
+`/last`, `/catchup` or a script's own `speak`. `$text` is the whole spoken line, worded by
+the user's reading settings (nick, time, encryption note), so match it with `isin`, `iswm`
+or a filter such as `on SPEAK:*http*` rather than comparing it whole.
+
+```
+on SPEAK:*http* { rewrite $re_replace($text, "https?://\S+", "link") }
+```
+
 `LOAD` runs on the app's main path at (re)load. TEXT/ACTION/INPUT and the IRC events
 run synchronously when the line is processed. See §12 for threads.
 
@@ -217,7 +237,7 @@ One command per statement (verb first). Full set:
 | `inc %v` / `dec %v` | +1 / −1 numeric |
 | `push %v <value>` | append to a list variable |
 | `setat %map <key> <value>` | set a map/list entry |
-| `rewrite <text>` | replace the current event's text (TEXT/ACTION/INPUT/NUMERIC) |
+| `rewrite <text>` | replace the current event's text (TEXT/ACTION/INPUT/NUMERIC), or what's said (SPEAK) |
 | `echo <buffer> <text>` | print a local line into `<buffer>` (not sent to the server). `-a` is the buffer you're in, `-s` the server buffer; a variable that's empty (like `$chan` in QUIT) also means the one you're in |
 | `msg <buffer> <text>` | send a PRIVMSG to `<buffer>`; if `<buffer>` is a variable that's empty, nothing is sent |
 | `raw <line>` | send a raw IRC line |
@@ -234,6 +254,10 @@ One command per statement (verb first). Full set:
 | `return` / `halt` / `break` / `continue` | control flow (§7) |
 | `<aliasname> [args…]` | call another alias |
 | `toast <text>` | show a brief on-screen notice |
+| `speak <text>` | say `<text>` aloud through the user's Speak with choice (screen reader or Heydrun's voice). Only while Heydrun is open, Do not disturb is off and Scripts can speak is on; at most 5 lines in 5 seconds, the rest dropped |
+| `speak -i <text>` | the same, stopping whatever is being said first. Keep it for what can't wait, such as "your turn" |
+| `stfu` | stop speaking now, as `/stfu` does |
+| `dnd on\|off\|<minutes>` | turn Heydrun's Do not disturb on until turned off, off, or on for 1 to 10080 minutes; sets away when Set away while on is on. Anything else is ignored |
 
 `decorate` and `action` are accepted by the parser and dispatched as UI intents, but
 the current host ignores them (reserved). Don't rely on them yet.
@@ -402,7 +426,10 @@ on SIGNAL:view_closed { my_reset }
 `card <code> [red] [back]`, `image <url>`, `spacer`.
 
 Containers take a `{... }` body of child elements. `foreach %x %coll {... }` works
-**inside** a view body to lay out data-driven children (N seats, a list,...).
+**inside** a view body to lay out data-driven children (N seats, a list,...), and so
+does `if (...) {... } elseif (...) {... } else {... }`, to show a part only sometimes.
+The body is filled in before it's read, so a variable can also hold a prop, such as
+`%off` set to `disabled`; an empty one adds nothing.
 
 ### Props (after an element, space-separated)
 Flags: `bold`, `fill` (fill width), `wrap` (a `row` flows onto extra lines instead
@@ -424,6 +451,31 @@ reader users can jump between, and the first heading also names the script's scr
 for changes that matter, not for text that updates every second, such as a timer: each change
 interrupts the screen reader.
 A script's pictures load only while Settings > IRC > Let scripts load images is on.
+
+On a `button`, `alt "<text>"` is its spoken name, for a label of symbols such as `"♠"` or
+`"▲"`; the label still shows. `selected` marks a button as chosen (a held card, a picked
+seat), read as selected. `disabled` marks one that can't be used right now: it keeps its
+place and its focus, is read as disabled, and a tap does nothing.
+
+```
+button "▲" hl_guess higher alt "Higher" selected
+button "▼" hl_guess lower alt "Lower" disabled
+```
+
+`merge` on a container reads everything in it as one item, such as a seat's name, chips
+and cards, or a label and its value. With `alt` as well, that name is read instead of the
+contents; on a container `alt` takes a single word for now, without quotes.
+
+`game` on the root container marks the view as a game, which keeps its animations when
+the phone's Remove animations is on, as Android games do. It has to be on the one
+outermost container (several top-level elements are wrapped in a plain column). A script
+also shows as a game, with a Game badge on the Scripts screen, when a `; @game` comment is
+among the comment lines at the top of the file, before any code.
+
+A `ring` reads its children in the order they're written, child 0 first, whatever their
+place around the table, so write seats in turn order. A `card` is read as one name, such
+as "Queen of hearts" or "Face-down card". A new card face drops in with a bounce, except
+when Remove animations is on and the view isn't a `game`: then it just appears.
 
 A remote image loads from its URL with no bundled asset, so rich table art costs no
 APK size. Compose a scene by layering: an outer `surface` with a `bgimage`, an
@@ -651,8 +703,10 @@ callbacks.
 - Networking goes through the host HTTP with a policy check; there is no raw socket.
 - A script only affects buffers/networks via `echo`/`msg`/`raw`, and UI via
   `view`/`sidebar`.
+- `speak` is said only while **Scripts can speak** is on (Settings, Accessibility; on by
+  default), Heydrun is open and its Do not disturb is off, and at most 5 lines in 5 seconds.
 - With **Scripts can read encrypted messages** off (Settings, Privacy), `on TEXT`,
-  `on NOTICE` and `on INPUT` don't fire for messages in an encrypted channel or query.
+  `on NOTICE`, `on INPUT` and `on SPEAK` don't fire for messages in an encrypted channel or query.
   Commands typed there still reach `on INPUT`.
 - Bundled scripts ship **disabled**; the user opts in from the Scripts screen.
   Editing a bundled script in-app preserves your edits across app updates; unedited
@@ -699,3 +753,26 @@ on TEXT {
   if ($text iswm *!!!*) { echo $chan 📣 $upper($text) }
 }
 ```
+
+---
+
+## 16. Speech and screen readers
+
+Many people run Heydrun with a screen reader, so a script should work by ear as well as
+by eye. In short:
+
+- `speak <text>` says something now, `speak -i <text>` cuts in first, `stfu` stops. Speak
+  rarely: each line interrupts something. Speech is held while Scripts can speak is off,
+  Heydrun isn't open, or Do not disturb is on, and past 5 lines in 5 seconds.
+- `$screen.reader`, `$screen.dnd` and `$screen.motion` say whether a screen reader, Do not
+  disturb and Remove animations are on. `dnd on|off|<minutes>` sets Do not disturb.
+- `on SPEAK` can reword or silence what's read aloud, without changing the chat.
+- In a view: a `heading` names the screen, buttons have `alt` names and `selected` and
+  `disabled` states, `merge` reads a group as one item, and one `live` text says what just
+  happened. Rings read in seat order and cards by name. `game` on the root and `; @game`
+  at the top mark a game.
+
+[Scripting for screen readers](scripting-for-screen-readers.md) explains each of these,
+how to test a script with TalkBack, and has complete examples: a dice roller, a "your
+turn" alert, SPEAK filters, a reminder, a higher or lower card game, and away notes during
+Do not disturb.

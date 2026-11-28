@@ -38,6 +38,31 @@ You can hear recent messages without leaving the message field. They're read the
 
 - **With a keyboard:** Ctrl+Shift+1 reads the newest message, Ctrl+Shift+2 the one before, and so on to Ctrl+Shift+0 for the tenth. Ctrl+Shift+Up and Ctrl+Shift+Down step back and forward from there, and Ctrl+Shift+End reads the newest again. Ctrl+Space stops speech.
 - **By touch:** explore the messages on screen, or use Jump to unread. With Speak with set to Text-to-speech, the message field has a Stop speaking action.
+- **By command:** `/last` reads the newest message, `/last 3` the third newest, and `/last #rust 2` one from another channel. `/catchup` reads this buffer's unread messages, oldest first.
+
+## Speech commands
+
+These work from the message field, like any command, and say their answer aloud. Most are as in mIRC With Speech, AddiSpeak and the MUD clients made for screen readers.
+
+| Command | What it does |
+| --- | --- |
+| `/ftts` | Turn Read messages aloud on or off. `/ftts on` and `/ftts off` say which. |
+| `/ftts here` | Read every message in this buffer aloud, whatever the app setting. Again, and the buffer follows the app setting once more. |
+| `/tts voice`, `/tts reader` | Speak with Heydrun's own voice, or through your screen reader: the Speak with setting. |
+| `/ttsrate 1.5`, `/ttspitch 0.8` | Set Heydrun's own voice's speed, from 0.5 to 3, and pitch, from 0.5 to 2; 1 is normal. Your screen reader keeps its own. |
+| `/speak <text>` | Say the text aloud. |
+| `/stfu` | Stop speaking now, and drop what was waiting to be said. Ctrl+Space does the same. |
+| `/last [#channel] [n]` | Read a recent message: the newest, or the one `n` back, here or in another channel on this network. |
+| `/catchup [n]` | Read this buffer's unread messages, oldest first, up to 20, or up to `n`. |
+| `/unread` | Say which buffers have unread messages and mentions, as Ctrl+Shift+S does. |
+| `/speechignore <nick or #channel>` | Stop reading that nick, or that channel's messages, aloud. They still show, and connection alerts and command results there are still read. Alone, it lists who's left out. |
+| `/speechunignore <nick or #channel>` | Read them aloud again. |
+| `/count` | Say how many people are in this channel, and how many are ops and voiced. |
+| `/lag` | Say this network's lag, such as "Lag 0.3 seconds". |
+| `/typing` | Say who's typing here. |
+| `/spell [word]` | Spell a word one character at a time. Alone, it spells the nick of the last person who spoke here, for when a name is hard to make out. |
+
+`/speechignore` and `/ftts here` are kept when Heydrun restarts, as settings are.
 
 ## Jumping
 
@@ -75,7 +100,9 @@ Connection alerts, such as a lost or restored connection, are spoken once, not r
 
 ### Spoken alerts
 
-- **Speak with**: Screen reader uses your screen reader's voice. Text-to-speech uses Android's speech engine at the accessibility volume. Android 16 deprecated the way apps ask a screen reader to speak, so if your screen reader ever stops reading new messages, choose Text-to-speech.
+- **Speak with**: Screen reader uses your screen reader's voice. Text-to-speech uses Android's speech engine at the accessibility volume. Android 16 deprecated the way apps ask a screen reader to speak, so if your screen reader ever stops reading new messages, choose Text-to-speech. `/tts voice` and `/tts reader` change it too.
+- **Voice speed** and **Voice pitch**: shown with Speak with set to Text-to-speech. Sliders for Heydrun's own voice, from 0.5 to 3 for speed and 0.5 to 2 for pitch, where 1 is the voice's normal; `/ttsrate` and `/ttspitch` set them by typing. Your screen reader keeps its own speed and pitch.
+- **Scripts can speak**: on by default. Lets scripts say things such as "your turn" aloud, through your screen reader or Heydrun's voice, while Heydrun is open and Do not disturb is off, and only a few lines at a time. Turn it off to keep scripts quiet. See [Scripting for screen readers](scripting-for-screen-readers.md).
 - **Announce mentions from other buffers**: off by default. While Heydrun is open, mentions and private messages from buffers you aren't looking at are read, such as "alice in #rust: hi", with their sound.
 - **Someone typing**: off by default. When someone starts typing to you in a query while Heydrun is open, play a soft sound, say "alice is typing", or both. Only some servers and apps send typing notices. Each buffer, channels included, can choose its own in its settings or with `/chanset typing sound`.
 
@@ -114,6 +141,45 @@ Heydrun can play a short sound and a vibration for what happens in the buffer on
 A mention of your nick has irssi-sound's hilight sound; a highlight word has its own, two quick rising chirps, so you can tell which it was. While Heydrun is open, mentions and private messages in other buffers play the app's own sounds at the same volume too. While it isn't, their notifications follow Android's ringer and Do Not Disturb by default, as other apps' do; set **Notification sounds in the background**, under Notifications, to **At Heydrun's sound volume** to hear them at your screen reader's volume through silent mode and Do Not Disturb. Losing a connection, a failed login, being kicked or invited, your notify list and failed transfers notify while Heydrun isn't open. The sounds Android plays for notifications are separate from the in-app ones, and are changed in Notification categories, network by network; [Changing sounds](reference.md#changing-sounds) walks through it. The [settings reference](reference.md#how-sounds-and-notifications-work) explains it all.
 
 The vibrations use textures TalkBack doesn't, so they stand out from its taps: a message is a knock, a mention two strong knocks and a thud, a highlight word two knocks and a rise, a private message a swirl and two knocks, a join a thud that settles, a part or kick a swell into a thud, and a quit a fall between two thuds. With a screen reader on, Preview waits for its own tap to finish first.
+
+## Do not disturb
+
+Heydrun has a Do not disturb of its own, for when you want IRC quiet but your phone and screen reader as usual: in a meeting, at night, or while you read something else. It's separate from Android's Do not disturb, which still applies as well.
+
+While it's on, Heydrun holds back:
+
+- reading new messages aloud, and announcing mentions from other buffers,
+- its sounds and vibrations, and someone typing,
+- the flash and the camera light,
+- repeat alerts.
+
+Mention and private message notifications still appear, without sound or vibration, so you can catch up later; push notifications follow it too.
+
+These still get through:
+
+- connection alerts, such as a lost connection, and their sounds,
+- errors,
+- the results of commands you type, such as `/dnd` itself,
+- private messages, if **Let private messages through** is on,
+- anyone on your list of nicks let through.
+
+Notifications from the nicks you let through are marked important, so if you add Heydrun's conversations with them to Android's priority conversations, they can come through Android's Do not disturb as well.
+
+Turn it on and off:
+
+- **By command:** `/dnd` turns it on until you turn it off, or off if it's on. `/dnd 30` is for 30 minutes, `/dnd 2h` two hours, `/dnd 1d` a day, and `/dnd until 14:30` until the clock next reads 14:30. `/dnd off` ends it. Add `-a`, as in `/dnd 30 -a`, to be marked away while it lasts.
+- **From More actions:** **Turn on Do not disturb**, or **Turn off Do not disturb**, which works as `/dnd` alone.
+- **In Settings, Notifications, Do not disturb:** the switch, read with when it ends.
+
+Choose who gets through:
+
+- `/dnd allow alice` lets alice through, and `/dnd deny alice` stops letting her. `/dnd list` says who's let through.
+- In the nicklist, or by double-tapping a nick in the chat, **Let through Do not disturb**, or **Stop letting through Do not disturb**.
+- In Settings, Notifications, Do not disturb, **Let these nicks through**, separated by commas.
+
+Saying it's on or off is read aloud, and so is its ending at the time you chose: "Do not disturb is off." While it's on, the top bar says Do not disturb under the buffer's name. It stays on if Heydrun restarts, until it ends.
+
+With **Set away while on**, in the same section, Heydrun marks you away on every network with the message "Do not disturb", and back when it ends. A network that connects meanwhile is marked away too. If you were already away, your own away message is left alone.
 
 ## Lists and buttons
 
@@ -196,6 +262,8 @@ The script editor, in Settings under IRC, then Scripts, is a normal text field, 
 | Wrap long lines | | On by default, so nothing hides off the edge |
 
 Save, or Ctrl+S, keeps the editor open and says "Saved". If the script then fails to load, the error appears at the top with **Go to error**, which moves to the line it names. Leaving with unsaved changes asks first.
+
+On the Scripts screen, a script that's a game has a **Game** badge, read as part of its row. To write scripts that speak, or screens that read well, see [Scripting for screen readers](scripting-for-screen-readers.md).
 
 ## Commands instead of menus
 

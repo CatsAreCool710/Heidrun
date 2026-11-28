@@ -25,6 +25,8 @@ Heydrun is a free and open source IRC client for Android, built first for screen
 - **Read messages aloud** through TalkBack or a text-to-speech voice of its own, with a choice per buffer (all, only mentions, or nothing), and a short summary instead of every line when a channel gets busy
 - **Brief wording** leaves out the time, the "37 of 400" position and the user@host on joins, so a line fits a braille display sooner; repeated emoji can be counted ("3 face with tears of joy") or left out
 - Mentions and private messages from other buffers can be read as they arrive, such as "alice in #rust: hi", and someone starting to type can be said or sounded
+- Speech commands in the style of mIRC With Speech: `/ftts` to turn reading aloud on and off, `/speak`, `/stfu`, `/last` and `/catchup` to read back, `/speechignore` for a noisy nick, `/spell`, `/count`, `/lag`, and the speed and pitch of Heydrun's own voice
+- **Do not disturb** of Heydrun's own: `/dnd 30`, `/dnd until 14:30` or More actions quietens its sounds, speech, vibration and flashes, while connection alerts, private messages and chosen nicks still get through
 - Days and the first unread message are headings, so heading navigation moves through the backlog a day at a time; buffers can open at the first unread
 - Messages have screen reader actions: reply, react, copy, delete, open each link, and more; so do buffers (close) and people in the nicklist (query, whois, mention); failed sends say so and offer Send again; deleting asks first
 - Every button, icon and symbol has a spoken name; unread counts, mentions, nick modes and away status are read in words; screens, sheets and dialogs announce themselves, and focus follows you after a jump
@@ -66,7 +68,7 @@ Found something that doesn't work with your screen reader? Please report it, alo
 - Bouncer support (ZNC, soju) with profile discovery; ZNC playback of missed messages, private ones included, chosen per network, plus self-message, buffextras events and `/playback` and `/controlpanel`; soju network management, on-demand history and read sync; Ergo always-on with `/persistence`
 - File uploads from the message field on servers that offer them (soju, Ergo)
 - End-to-end encrypted chat per channel or query: automatic `+AGE`, AES-256-GCM (`+AGM`), Blowfish/FiSH (`+OK`), and Off-the-Record (OTR) for queries with irssi-otr, Pidgin and other OTR clients
-- Scripting engine: sandboxed `.hex` scripts add commands, react to events, draw native UI, and call HTTP APIs
+- Scripting engine: sandboxed `.hex` scripts add commands, react to events, draw native UI, and call HTTP APIs; they can speak, reword what's read aloud, and draw screens that read well with a screen reader
 - TOFU certificate pinning, SASL (PLAIN / SCRAM-SHA-256 / SCRAM-SHA-512 / EXTERNAL / ECDSA-NIST256P-CHALLENGE), client certificates
 - DCC SEND/CHAT, including TLS-encrypted SSEND/SCHAT. RESUME support for file transfers and IPv6 support
 - `irc://` / `ircs://` link handling, image/video previews, mIRC + ANSI colour and ASCII art rendering
@@ -101,6 +103,7 @@ The guides are in [`docs`](docs/index.md), and will be published at [dev.terribl
 - [Troubleshooting](docs/troubleshooting.md)
 - [Privacy](docs/privacy.md)
 - [Scripting](docs/scripting.md)
+- [Scripting for screen readers](docs/scripting-for-screen-readers.md)
 
 ## Install
 

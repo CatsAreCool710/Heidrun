@@ -97,6 +97,15 @@ Heydrun has two sets of sounds, changed in two places. Changing one doesn't chan
 
 Most messengers work the same way. Signal and WhatsApp also have their own sound setting, which replaces Android's category behind the scenes, since an app can't change a category's sound once Android has it.
 
+### Do not disturb
+
+Heydrun's own Do not disturb, at the top of Notifications. It's separate from Android's Do not disturb, which still applies. See [Do not disturb](screen-readers.md#do-not-disturb) for everything it does.
+
+- **Do not disturb**: holds back Heydrun's own sounds, reading aloud, vibration, flashes and repeat alerts, and posts notifications without sound; push notifications follow it too. Connection alerts, errors and the results of commands you type still come through. The switch turns it on until you turn it off, and its description says when it ends. `/dnd 30`, `/dnd 2h` or `/dnd until 14:30` turn it on for a while. It stays on if Heydrun restarts.
+- **Set away while on**: marks you away on every network with "Do not disturb" while it's on, and back when it ends. A network you were already away on keeps your own message. `/dnd -a` does it for one time.
+- **Let private messages through**: private messages sound, vibrate and are read as usual.
+- **Let these nicks through**: nicks whose messages come through as usual, separated by commas. Their notifications are marked important, so Android's priority conversations can let them through its own Do not disturb too. `/dnd allow nick` and `/dnd deny nick` change the list, and so does **Let through Do not disturb** on a person in the nicklist.
+
 ### Alerts
 
 - **Show notifications**, **Mentions and highlight words** and **Private messages** choose what notifies you.
@@ -132,6 +141,11 @@ Most messengers work the same way. Signal and WhatsApp also have their own sound
 ## Accessibility
 
 Seven groups: How messages read, Read aloud, Spoken alerts, Vision, Hearing, Interaction and Keyboard shortcuts. Each is described in [Using Heydrun with a screen reader](screen-readers.md#accessibility-settings).
+
+Spoken alerts also has:
+
+- **Voice speed** and **Voice pitch**: shown with Speak with set to Text-to-speech. Heydrun's own voice only, from 0.5 to 3 and 0.5 to 2, where 1 is normal; your screen reader keeps its own. Also `/ttsrate` and `/ttspitch`.
+- **Scripts can speak**: on by default. A script's `speak` is said through your screen reader or Heydrun's voice, a few lines at a time at most, while Heydrun is open and Do not disturb is off. See [Scripting for screen readers](scripting-for-screen-readers.md).
 
 ## Logging
 
@@ -187,6 +201,9 @@ Some items in the More actions menu appear only when they apply.
 - **Edit metadata**: on servers that offer IRCv3 metadata, sets the profile details other clients on the network can see: Display name, Status, Nick colour, Avatar URL, Homepage URL, Pronouns and Bio. Emptying a field and saving removes it from the server.
 - **Register account**: on servers that offer IRCv3 account registration, while you aren't logged in, registers an account with the network directly, without services. Fill in the account name (optional), an email if the server asks for one, and a password. If the server sends a verification code, enter it to finish. **Save this password for automatic login (SASL) next time** saves the account and password as the network's SASL login.
 - **Open in a floating window**: opens Heydrun in a floating window over other apps, which can be moved and resized. The first time, Android asks you to allow Heydrun to display over other apps.
+- **Turn on Do not disturb**, or **Turn off Do not disturb** while it's on: Heydrun's own Do not disturb, until you turn it off, as `/dnd` does. See [Do not disturb](#do-not-disturb).
+
+Each person in the nicklist, and a nick tapped in the chat, also has **Let through Do not disturb**, or **Stop letting through Do not disturb**, to add them to Let these nicks through or take them off.
 
 ## Network options
 

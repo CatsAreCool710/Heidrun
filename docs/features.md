@@ -8,6 +8,8 @@ Heydrun is built and tested with TalkBack, for screen reader and braille users f
 - Messages read the same when swiped to or on a braille display, with Brief wording and emoji counted or left out. Days and the first unread are headings; mentions are marked.
 - Every message has screen reader actions, as do buffers and the people in the nicklist. Every control has a spoken name, and focus follows you when you jump and comes back when a sheet closes.
 - irssi-style keys and commands, on Ctrl so they don't clash with screen readers, Ctrl+Shift+1 to Ctrl+Shift+0 to read recent messages, and every shortcut adjustable and listed in Android's shortcuts list (Meta+/).
+- Speech commands, as in mIRC With Speech: `/ftts`, `/speak`, `/stfu`, `/last`, `/catchup`, `/unread`, `/speechignore`, `/spell`, `/count`, `/lag` and more, and Heydrun's own voice's speed and pitch.
+- Heydrun's own Do not disturb, for a while or until turned off, with private messages and chosen nicks let through, and away set if you like. See [Do not disturb](screen-readers.md#do-not-disturb).
 - Sounds and a distinct vibration for each event, each with its own switch and preview.
 - High contrast themes, text up to 200%, Atkinson Hyperlegible, bold text, shapes before nicks, captions for sounds, a flash and the camera light for mentions, and larger touch targets.
 
@@ -62,6 +64,8 @@ Heydrun supports a wide range of IRCv3 features, including chat history, read ma
 ## Scripting
 
 `.hex` scripts can add commands, react to messages and other events, show their own screens, and call web services. Scripts run sandboxed. See [Scripting](scripting.md).
+
+Scripts can speak, change what's read aloud, and draw screens with headings, named buttons and live text that work with a screen reader. See [Scripting for screen readers](scripting-for-screen-readers.md).
 
 ## And more
 

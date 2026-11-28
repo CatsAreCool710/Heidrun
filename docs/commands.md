@@ -54,6 +54,44 @@ To send a message that starts with `/`, use `/say`. You can also make your own c
 | `/j <channel>` | Short for /join |
 | `/q <nick> [message]` | Short for /query |
 
+## Speech
+
+These say their answer aloud. See [Speech commands](screen-readers.md#speech-commands).
+
+| Command | What it does |
+| --- | --- |
+| `/ftts [on\|off\|here]` | Turn reading new messages aloud on or off; alone, the other way. `here` reads every message in this buffer aloud, and again follows the app setting |
+| `/tts voice\|reader` | Speak with Heydrun's own voice or through your screen reader |
+| `/ttsrate <0.5 to 3>` | Set how fast Heydrun's own voice speaks; 1 is normal |
+| `/ttspitch <0.5 to 2>` | Set the pitch of Heydrun's own voice; 1 is normal |
+| `/speak <text>` | Say text aloud |
+| `/stfu` | Stop speaking now, and drop what was waiting |
+| `/last [#channel] [n]` | Read a recent line, here or in another buffer; 1 is the newest |
+| `/catchup [n]` | Read this buffer's unread lines, oldest first, up to 20 or `n` |
+| `/unread` | Say which buffers have unread lines and mentions |
+| `/speechignore [nick\|#channel]` | Stop reading a nick or channel aloud, while still showing it; alone, lists them |
+| `/speechunignore <nick\|#channel>` | Read a nick or channel aloud again |
+| `/count` | Say how many people are here, and how many ops and voiced |
+| `/lag` | Say this network's lag |
+| `/typing` | Say who's typing here |
+| `/spell [word]` | Spell a word, or the last speaker's nick, one character at a time |
+
+## Do not disturb
+
+Heydrun's own Do not disturb holds back its sounds, reading aloud, vibration and flashes until a time or until you turn it off. See [Do not disturb](screen-readers.md#do-not-disturb).
+
+| Command | What it does |
+| --- | --- |
+| `/dnd` | Turn Do not disturb on until you turn it off, or off if it's on |
+| `/dnd <minutes>` | On for that many minutes, up to a week: `/dnd 30` |
+| `/dnd <length>` | On for a length such as `90m`, `2h`, `1d` or `1w` |
+| `/dnd until <time>` | On until the clock next reads that time: `/dnd until 14:30` |
+| `/dnd off` | Turn it off |
+| `/dnd -a`, `/dnd 30 -a` | Add `-a` when turning it on to be marked away while it lasts |
+| `/dnd allow <nick>` | Let a nick through Do not disturb |
+| `/dnd deny <nick>` | Stop letting a nick through |
+| `/dnd list` | Say who's let through |
+
 ## You and other users
 
 | Command | What it does |
@@ -430,4 +468,4 @@ Buffers can be several, separated by commas, and can use `*` and `?`. Times are 
 
 ## Commands from scripts
 
-Scripts can add their own commands. Once a script is loaded, its commands are suggested along with the built-in ones. See [Scripting](scripting.md).
+Scripts can add their own commands. Once a script is loaded, its commands are suggested along with the built-in ones. See [Scripting](scripting.md), and [Scripting for screen readers](scripting-for-screen-readers.md) for examples such as `/roll` and `/remind`.

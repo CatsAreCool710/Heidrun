@@ -462,7 +462,7 @@ fun ChatScreen(
     val bufferKeySet = state.buffers.keys
     val chanTypesByNet = state.connections.mapValues { it.value.chanTypes }
     // Pinned conversations come first in their network, after the server buffer.
-    val pinnedKeys = remember(state.channelPrefs) { state.channelPrefs.filterValues { it.pinned }.keys }
+    val pinnedKeys = remember(state.channelPrefs) { state.channelPrefs.filterValues { it.pinned }.mapValues { it.value.pinOrder } }
     val buffersByNet = remember(bufferKeySet, state.channelsOnly, chanTypesByNet, pinnedKeys) {
         val groups = mutableMapOf<String, MutableList<String>>()
         for (k in bufferKeySet) {
@@ -483,7 +483,11 @@ fun ChatScreen(
                         else -> true
                     }
                 }
-                .sortedWith(compareBy<String>({ com.boxlabs.hexdroid.data.ChannelPrefsCodec.keyFor(it) !in pinnedKeys }, { splitKey(it).second.lowercase() }))
+                .sortedWith(compareBy<String>(
+                    { com.boxlabs.hexdroid.data.ChannelPrefsCodec.keyFor(it) !in pinnedKeys },
+                    { pinnedKeys[com.boxlabs.hexdroid.data.ChannelPrefsCodec.keyFor(it)] ?: 0 },
+                    { splitKey(it).second.lowercase() },
+                ))
                 .toList()
 
             NetBuffers(serverKey, others)

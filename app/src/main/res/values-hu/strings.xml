@@ -1633,6 +1633,7 @@
     <string name="vm_notif_unmuted">Értesítések némítása feloldva ehhez: %1$s</string>
     <string name="vm_pinned">%1$s rögzítve</string>
     <string name="vm_unpinned">%1$s rögzítése feloldva</string>
+    <string name="vm_pin_moved">%1$s most a(z) %2$d. a %3$d rögzített közül</string>
     <string name="vm_halted_rejected">Az automatikus újracsatlakozás leállt: a kiszolgáló elutasította a kapcsolatot.</string>
     <string name="vm_tls_persist_fail">TLS: Nem sikerült megőrizni a tanúsítvány ujjlenyomatát: %1$s</string>
     <string name="vm_mode_change">Mód %1$s %2$s</string>
@@ -2246,10 +2247,14 @@
     <string name="menu_soju_channel">Csatornabeállítások a sojuban…</string>
     <string name="menu_pin">Rögzítés felülre</string>
     <string name="menu_unpin">Rögzítés feloldása</string>
+    <string name="menu_pin_up">Rögzítés feljebb</string>
+    <string name="menu_pin_down">Rögzítés lejjebb</string>
     <string name="chat_cd_detach_label">Leválás innen: %1$s</string>
     <string name="buffer_pin">%1$s rögzítése</string>
     <string name="buffer_unpin">%1$s rögzítésének feloldása</string>
     <string name="buffer_pinned">Rögzítve</string>
+    <string name="buffer_pin_up">%1$s feljebb</string>
+    <string name="buffer_pin_down">%1$s lejjebb</string>
     <string name="cmd_cycle">Újbóli belépés egy csatornára (kilépés, majd belépés)</string>
     <string name="cmd_topic">A csatorna topikjának megjelenítése vagy beállítása</string>
     <string name="cmd_invite">Felhasználó meghívása egy csatornára</string>

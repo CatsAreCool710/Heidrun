@@ -92,7 +92,7 @@ internal fun BufferRowItem(
     meta: com.boxlabs.hexdroid.UiBuffer?,
     indent: Dp,
     closable: Boolean,
-    onClose: () -> Unit, onDetach: (() -> Unit)? = null, onTogglePin: (() -> Unit)? = null, lagLabel: String? = null, lagProgress: Float? = null, networkIconUrl: String? = null, lagSpoken: String? = null,
+    onClose: () -> Unit, onDetach: (() -> Unit)? = null, onTogglePin: (() -> Unit)? = null, onMovePin: ((up: Boolean) -> Unit)? = null, lagLabel: String? = null, lagProgress: Float? = null, networkIconUrl: String? = null, lagSpoken: String? = null,
     drawerState: androidx.compose.material3.DrawerState,
     isWide: Boolean,
     onSelectBuffer: (String) -> Unit,
@@ -121,6 +121,15 @@ internal fun BufferRowItem(
     val detachLabel = stringResource(R.string.chat_cd_detach_label, label)
     val pinned = state.channelPrefs[com.boxlabs.hexdroid.data.ChannelPrefsCodec.keyFor(key)]?.pinned == true
     val pinLabel = stringResource(if (pinned) R.string.buffer_unpin else R.string.buffer_pin, label)
+    // Up and down among the network's pins, where there's somewhere to go.
+    val pins = if (pinned) {
+        val prefix = com.boxlabs.hexdroid.data.ChannelPrefsCodec.keyFor(rowNet + "::")
+        state.channelPrefs.filter { (k, p) -> p.pinned && k.startsWith(prefix) }.entries
+            .sortedWith(compareBy({ it.value.pinOrder }, { it.key })).map { it.key }
+    } else emptyList()
+    val pinAt = pins.indexOf(com.boxlabs.hexdroid.data.ChannelPrefsCodec.keyFor(key))
+    val upLabel = stringResource(R.string.buffer_pin_up, label)
+    val downLabel = stringResource(R.string.buffer_pin_down, label)
     Column(
         Modifier
             .fillMaxWidth()
@@ -135,6 +144,8 @@ internal fun BufferRowItem(
                         CustomAccessibilityAction(closeLabel) { onClose(); true },
                         onDetach?.let { d -> CustomAccessibilityAction(detachLabel) { d(); true } },
                         onTogglePin?.let { t -> CustomAccessibilityAction(pinLabel) { t(); true } },
+                        onMovePin?.takeIf { pinAt > 0 }?.let { m -> CustomAccessibilityAction(upLabel) { m(true); true } },
+                        onMovePin?.takeIf { pinAt >= 0 && pinAt < pins.lastIndex }?.let { m -> CustomAccessibilityAction(downLabel) { m(false); true } },
                     )
                 } else Modifier
             )

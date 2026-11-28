@@ -1633,6 +1633,7 @@
     <string name="vm_notif_unmuted">Meldingen weer ingeschakeld voor %1$s</string>
     <string name="vm_pinned">%1$s vastgemaakt</string>
     <string name="vm_unpinned">%1$s losgemaakt</string>
+    <string name="vm_pin_moved">%1$s is nu vastgemaakt, %2$d van %3$d</string>
     <string name="vm_halted_rejected">Automatisch opnieuw verbinden gestopt: de server heeft de verbinding geweigerd.</string>
     <string name="vm_tls_persist_fail">TLS: kon de certificaatvingerafdruk niet bewaren: %1$s</string>
     <string name="vm_mode_change">Modus %1$s %2$s</string>
@@ -2246,10 +2247,14 @@
     <string name="menu_soju_channel">soju-kanaalopties…</string>
     <string name="menu_pin">Bovenaan vastmaken</string>
     <string name="menu_unpin">Losmaken</string>
+    <string name="menu_pin_up">Vastgemaakte omhoog</string>
+    <string name="menu_pin_down">Vastgemaakte omlaag</string>
     <string name="chat_cd_detach_label">Losmaken van %1$s</string>
     <string name="buffer_pin">%1$s vastmaken</string>
     <string name="buffer_unpin">%1$s losmaken</string>
     <string name="buffer_pinned">Vastgemaakt</string>
+    <string name="buffer_pin_up">%1$s omhoog</string>
+    <string name="buffer_pin_down">%1$s omlaag</string>
     <string name="cmd_cycle">Betreedt een kanaal opnieuw (verlaten en weer binnengaan)</string>
     <string name="cmd_topic">Toont of stelt het onderwerp van het kanaal in</string>
     <string name="cmd_invite">Nodigt een gebruiker uit voor een kanaal</string>

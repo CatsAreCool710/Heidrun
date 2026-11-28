@@ -63,6 +63,8 @@ data class ChannelPrefs(
     val pinned: Boolean = false,
     /** soju had this buffer pinned (soju.im/pinned) when the two last agreed, as [syncedMute] is for mutes. */
     val syncedPin: Boolean = false,
+    /** Where it comes among its network's pins, lowest first; kept here only, as soju has no order. */
+    val pinOrder: Int = 0,
 ) {
     val isDefault: Boolean get() = !muted && highlightWords.isEmpty() && events == null && !syncedMute && mutedUntilMs <= 0L && speech == null && typing == null &&
         !pinned && !syncedPin
@@ -109,6 +111,7 @@ object ChannelPrefsCodec {
             if (p.muted) o.put("muted", true)
             if (p.syncedMute) o.put("syncedMute", true)
             if (p.pinned) o.put("pinned", true)
+            if (p.pinned && p.pinOrder != 0) o.put("pinOrder", p.pinOrder)
             if (p.syncedPin) o.put("syncedPin", true)
             if (p.mutedUntilMs > 0L) o.put("mutedUntilMs", p.mutedUntilMs)
             p.speech?.let { o.put("speech", it.name) }
@@ -160,6 +163,7 @@ object ChannelPrefsCodec {
                 events = events,
                 syncedMute = o.optBoolean("syncedMute", false),
                 pinned = o.optBoolean("pinned", false),
+                pinOrder = o.optInt("pinOrder", 0),
                 syncedPin = o.optBoolean("syncedPin", false),
                 mutedUntilMs = o.optLong("mutedUntilMs", 0L),
                 speech = o.optString("speech", "").takeIf { it.isNotBlank() }

@@ -2868,8 +2868,34 @@ fun startAddNetwork() {
         val (_, name) = splitKey(bufferKey)
         if (name.isBlank() || name == "*server*") return
         val p = channelPrefsFor(bufferKey)
-        if (p.pinned != pinned) setChannelPrefs(bufferKey, p.copy(pinned = pinned))
+        if (p.pinned != pinned) setChannelPrefs(bufferKey, p.copy(pinned = pinned, pinOrder = if (pinned) nextPinOrder(bufferKey) else 0))
         toastText(appContext.getString(if (pinned) R.string.vm_pinned else R.string.vm_unpinned, name))
+    }
+
+    /** The settings keys of [bufferKey]'s network's pinned buffers, in their order. */
+    internal fun pinnedInNetwork(bufferKey: String): List<String> {
+        val prefix = ChannelPrefsCodec.keyFor(splitKey(bufferKey).first + "::")
+        return _state.value.channelPrefs.filter { (k, p) -> p.pinned && k.startsWith(prefix) }
+            .entries.sortedWith(compareBy({ it.value.pinOrder }, { it.key })).map { it.key }
+    }
+
+    /** The order for a new pin in [bufferKey]'s network: after the others. */
+    internal fun nextPinOrder(bufferKey: String): Int =
+        (pinnedInNetwork(bufferKey).maxOfOrNull { _state.value.channelPrefs[it]?.pinOrder ?: 0 } ?: 0) + 1
+
+    /** Move pinned [bufferKey] one place up or down among its network's pins, and say where it is. */
+    fun moveBufferPin(bufferKey: String, up: Boolean) {
+        val pins = pinnedInNetwork(bufferKey).toMutableList()
+        val i = pins.indexOf(ChannelPrefsCodec.keyFor(bufferKey))
+        val j = if (up) i - 1 else i + 1
+        if (i < 0 || j !in pins.indices) return
+        pins[i] = pins[j].also { pins[j] = pins[i] }
+        // Renumbered from 1, so the order stays plain however often pins move.
+        pins.forEachIndexed { n, k ->
+            val p = _state.value.channelPrefs[k] ?: return@forEachIndexed
+            if (p.pinOrder != n + 1) storeChannelPrefs(k, p.copy(pinOrder = n + 1))
+        }
+        toastText(appContext.getString(R.string.vm_pin_moved, splitKey(bufferKey).second, j + 1, pins.size))
     }
 
     /** [setChannelPrefs] without telling the bouncer. */

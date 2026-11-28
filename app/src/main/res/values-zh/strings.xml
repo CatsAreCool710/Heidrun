@@ -1633,6 +1633,7 @@
     <string name="vm_notif_unmuted">已取消屏蔽 %1$s 的通知</string>
     <string name="vm_pinned">已置顶 %1$s</string>
     <string name="vm_unpinned">已取消置顶 %1$s</string>
+    <string name="vm_pin_moved">%1$s 现为置顶第 %2$d 个，共 %3$d 个</string>
     <string name="vm_halted_rejected">自动重连已停止：服务器拒绝了连接。</string>
     <string name="vm_tls_persist_fail">TLS：无法保存证书指纹：%1$s</string>
     <string name="vm_mode_change">模式 %1$s %2$s</string>
@@ -2246,10 +2247,14 @@
     <string name="menu_soju_channel">soju 频道选项…</string>
     <string name="menu_pin">置顶</string>
     <string name="menu_unpin">取消置顶</string>
+    <string name="menu_pin_up">置顶上移</string>
+    <string name="menu_pin_down">置顶下移</string>
     <string name="chat_cd_detach_label">从 %1$s 分离</string>
     <string name="buffer_pin">置顶 %1$s</string>
     <string name="buffer_unpin">取消置顶 %1$s</string>
     <string name="buffer_pinned">已置顶</string>
+    <string name="buffer_pin_up">上移 %1$s</string>
+    <string name="buffer_pin_down">下移 %1$s</string>
     <string name="cmd_cycle">重新加入频道（先退出再加入）</string>
     <string name="cmd_topic">查看或设置频道主题</string>
     <string name="cmd_invite">邀请用户加入频道</string>

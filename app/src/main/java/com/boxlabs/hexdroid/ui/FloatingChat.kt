@@ -131,7 +131,7 @@ fun FloatingChat(
                 onClose = onClose,
             )
             FloatingTabs(
-                buffers = orderedBuffers(state.buffers.keys, state.networks, state.channelPrefs.filterValues { it.pinned }.keys),
+                buffers = orderedBuffers(state.buffers.keys, state.networks, state.channelPrefs.filterValues { it.pinned }.mapValues { it.value.pinOrder }),
                 selected = selected,
                 labelOf = { bufferLabel(it, state.networks) },
                 unreadOf = { state.buffers[it]?.unread ?: 0 },
@@ -372,17 +372,19 @@ private fun FloatingComposer(
 
 /**
  * Buffers in the order the drawer shows them: grouped by network, each network's status
- * window first, then its pinned conversations, then the rest, each by name. [pinned] holds
- * buffer settings keys, as [com.boxlabs.hexdroid.data.ChannelPrefsCodec.keyFor] makes them.
+ * window first, then its pinned conversations in their order, then the rest by name. [pinned]
+ * maps buffer settings keys, as [com.boxlabs.hexdroid.data.ChannelPrefsCodec.keyFor] makes them,
+ * to their pin order.
  *
  * Sorting the keys as plain text put the status window last, because "*" sorts after "#".
  */
-internal fun orderedBuffers(keys: Set<String>, networks: List<NetworkProfile>, pinned: Set<String> = emptySet()): List<String> {
+internal fun orderedBuffers(keys: Set<String>, networks: List<NetworkProfile>, pinned: Map<String, Int> = emptyMap()): List<String> {
     val netOrder = networks.withIndex().associate { (i, n) -> n.id to i }
     return keys.sortedWith(
         compareBy<String> { netOrder[it.substringBefore("::", "")] ?: Int.MAX_VALUE }
             .thenBy { if (it.substringAfter("::", "") == "*server*") 0 else 1 }
             .thenBy { if (com.boxlabs.hexdroid.data.ChannelPrefsCodec.keyFor(it) in pinned) 0 else 1 }
+            .thenBy { pinned[com.boxlabs.hexdroid.data.ChannelPrefsCodec.keyFor(it)] ?: 0 }
             .thenBy { it.substringAfter("::", it).lowercase() }
     )
 }

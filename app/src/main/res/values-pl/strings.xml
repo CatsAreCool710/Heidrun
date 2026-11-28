@@ -1633,6 +1633,7 @@
     <string name="vm_notif_unmuted">Włączono powiadomienia dla %1$s</string>
     <string name="vm_pinned">Przypięto %1$s</string>
     <string name="vm_unpinned">Odpięto %1$s</string>
+    <string name="vm_pin_moved">%1$s jest teraz przypięty, %2$d z %3$d</string>
     <string name="vm_halted_rejected">Automatyczne łączenie zatrzymane: serwer odrzucił połączenie.</string>
     <string name="vm_tls_persist_fail">TLS: Nie udało się zapisać odcisku palca certyfikatu: %1$s</string>
     <string name="vm_mode_change">Tryb %1$s %2$s</string>
@@ -2246,10 +2247,14 @@
     <string name="menu_soju_channel">Opcje kanału w soju…</string>
     <string name="menu_pin">Przypnij na górze</string>
     <string name="menu_unpin">Odepnij</string>
+    <string name="menu_pin_up">Przesuń przypięcie w górę</string>
+    <string name="menu_pin_down">Przesuń przypięcie w dół</string>
     <string name="chat_cd_detach_label">Odłącz od %1$s</string>
     <string name="buffer_pin">Przypnij %1$s</string>
     <string name="buffer_unpin">Odepnij %1$s</string>
     <string name="buffer_pinned">Przypięty</string>
+    <string name="buffer_pin_up">Przesuń %1$s w górę</string>
+    <string name="buffer_pin_down">Przesuń %1$s w dół</string>
     <string name="cmd_cycle">Wchodzi ponownie na kanał (wyjście i wejście)</string>
     <string name="cmd_topic">Pokazuje lub ustawia temat kanału</string>
     <string name="cmd_invite">Zaprasza użytkownika na kanał</string>

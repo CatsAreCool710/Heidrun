@@ -1633,6 +1633,7 @@
     <string name="vm_notif_unmuted">Сповіщення для %1$s увімкнено</string>
     <string name="vm_pinned">%1$s закріплено</string>
     <string name="vm_unpinned">%1$s відкріплено</string>
+    <string name="vm_pin_moved">%1$s тепер закріплено, %2$d з %3$d</string>
     <string name="vm_halted_rejected">Автоперепідключення припинено: сервер відхилив підключення.</string>
     <string name="vm_tls_persist_fail">TLS: не вдалося зберегти відпечаток сертифіката: %1$s</string>
     <string name="vm_mode_change">Режим %1$s %2$s</string>
@@ -2246,10 +2247,14 @@
     <string name="menu_soju_channel">Налаштування каналу в soju…</string>
     <string name="menu_pin">Закріпити вгорі</string>
     <string name="menu_unpin">Відкріпити</string>
+    <string name="menu_pin_up">Перемістити вище</string>
+    <string name="menu_pin_down">Перемістити нижче</string>
     <string name="chat_cd_detach_label">Від’єднатися від %1$s</string>
     <string name="buffer_pin">Закріпити %1$s</string>
     <string name="buffer_unpin">Відкріпити %1$s</string>
     <string name="buffer_pinned">Закріплено</string>
+    <string name="buffer_pin_up">Перемістити %1$s вище</string>
+    <string name="buffer_pin_down">Перемістити %1$s нижче</string>
     <string name="cmd_cycle">Перезаходить у канал (вихід і вхід)</string>
     <string name="cmd_topic">Показує або задає тему каналу</string>
     <string name="cmd_invite">Запрошує користувача до каналу</string>

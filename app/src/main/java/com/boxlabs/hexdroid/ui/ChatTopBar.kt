@@ -502,6 +502,12 @@ internal fun ChatTopBar(
                                 add(MenuEntry(stringResource(if (selPinned) R.string.menu_unpin else R.string.menu_pin)) {
                                     onOverflowExpandedChange(false); viewModel.setBufferPinned(selKey, !selPinned)
                                 })
+                                if (selPinned) {
+                                    val pins = viewModel.pinnedInNetwork(selKey)
+                                    val at = pins.indexOf(com.boxlabs.hexdroid.data.ChannelPrefsCodec.keyFor(selKey))
+                                    if (at > 0) add(MenuEntry(stringResource(R.string.menu_pin_up)) { onOverflowExpandedChange(false); viewModel.moveBufferPin(selKey, true) })
+                                    if (at in 0 until pins.lastIndex) add(MenuEntry(stringResource(R.string.menu_pin_down)) { onOverflowExpandedChange(false); viewModel.moveBufferPin(selKey, false) })
+                                }
                                 if (isChannel && canDetach(state, "$selNetId::$selBufName") { k: String -> k.substringBefore("::") to k.substringAfter("::") }) {
                                     add(MenuEntry(stringResource(R.string.menu_detach)) { onOverflowExpandedChange(false); viewModel.sendInput("/detach") })
                                     // soju's own options for this channel, as set or found by detection.

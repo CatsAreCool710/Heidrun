@@ -1633,6 +1633,7 @@
     <string name="vm_notif_unmuted">Notifications réactivées pour %1$s</string>
     <string name="vm_pinned">%1$s épinglé</string>
     <string name="vm_unpinned">%1$s désépinglé</string>
+    <string name="vm_pin_moved">%1$s est maintenant épinglé, %2$d sur %3$d</string>
     <string name="vm_halted_rejected">Reconnexion automatique interrompue : le serveur a rejeté la connexion.</string>
     <string name="vm_tls_persist_fail">TLS : impossible d\'enregistrer l\'empreinte du certificat : %1$s</string>
     <string name="vm_mode_change">Mode %1$s %2$s</string>
@@ -2246,10 +2247,14 @@
     <string name="menu_soju_channel">Options du canal dans soju…</string>
     <string name="menu_pin">Épingler en haut</string>
     <string name="menu_unpin">Désépingler</string>
+    <string name="menu_pin_up">Monter l\'épinglé</string>
+    <string name="menu_pin_down">Descendre l\'épinglé</string>
     <string name="chat_cd_detach_label">Se détacher de %1$s</string>
     <string name="buffer_pin">Épingler %1$s</string>
     <string name="buffer_unpin">Désépingler %1$s</string>
     <string name="buffer_pinned">Épinglé</string>
+    <string name="buffer_pin_up">Monter %1$s</string>
+    <string name="buffer_pin_down">Descendre %1$s</string>
     <string name="cmd_cycle">Quitte puis rejoint un canal</string>
     <string name="cmd_topic">Affiche ou définit le sujet du canal</string>
     <string name="cmd_invite">Invite un utilisateur dans un canal</string>

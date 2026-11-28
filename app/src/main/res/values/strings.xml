@@ -1620,6 +1620,7 @@
     <string name="vm_notif_unmuted">Notifications unmuted for %1$s</string>
     <string name="vm_pinned">Pinned %1$s</string>
     <string name="vm_unpinned">Unpinned %1$s</string>
+    <string name="vm_pin_moved">%1$s is now pinned %2$d of %3$d</string>
     <string name="vm_halted_rejected">Auto-reconnect halted: server rejected the connection.</string>
     <string name="vm_tls_persist_fail">TLS: Could not persist certificate fingerprint: %1$s</string>
     <string name="vm_mode_change">Mode %1$s %2$s</string>
@@ -2236,10 +2237,14 @@
     <string name="menu_soju_channel">soju channel options…</string>
     <string name="menu_pin">Pin to top</string>
     <string name="menu_unpin">Unpin</string>
+    <string name="menu_pin_up">Move pin up</string>
+    <string name="menu_pin_down">Move pin down</string>
     <string name="chat_cd_detach_label">Detach from %1$s</string>
     <string name="buffer_pin">Pin %1$s</string>
     <string name="buffer_unpin">Unpin %1$s</string>
     <string name="buffer_pinned">Pinned</string>
+    <string name="buffer_pin_up">Move %1$s up</string>
+    <string name="buffer_pin_down">Move %1$s down</string>
     <string name="cmd_cycle">Rejoin a channel (part then join)</string>
     <string name="cmd_topic">Show or set the channel topic</string>
     <string name="cmd_invite">Invite a user to a channel</string>

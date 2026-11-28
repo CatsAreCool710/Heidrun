@@ -1633,6 +1633,7 @@
     <string name="vm_notif_unmuted">Bildirimlerin susturması kaldırıldı: %1$s</string>
     <string name="vm_pinned">%1$s sabitlendi</string>
     <string name="vm_unpinned">%1$s sabitlemesi kaldırıldı</string>
+    <string name="vm_pin_moved">%1$s artık %3$d sabitlemeden %2$d.</string>
     <string name="vm_halted_rejected">Otomatik yeniden bağlanma durduruldu: sunucu bağlantıyı reddetti.</string>
     <string name="vm_tls_persist_fail">TLS: Sertifika parmak izi kalıcı olarak kaydedilemedi: %1$s</string>
     <string name="vm_mode_change">Kip %1$s %2$s</string>
@@ -2246,10 +2247,14 @@
     <string name="menu_soju_channel">soju kanal seçenekleri…</string>
     <string name="menu_pin">En üste sabitle</string>
     <string name="menu_unpin">Sabitlemeyi kaldır</string>
+    <string name="menu_pin_up">Sabitlemeyi yukarı taşı</string>
+    <string name="menu_pin_down">Sabitlemeyi aşağı taşı</string>
     <string name="chat_cd_detach_label">%1$s kanalından ayrıl</string>
     <string name="buffer_pin">%1$s sabitle</string>
     <string name="buffer_unpin">%1$s sabitlemesini kaldır</string>
     <string name="buffer_pinned">Sabitlendi</string>
+    <string name="buffer_pin_up">%1$s yukarı taşı</string>
+    <string name="buffer_pin_down">%1$s aşağı taşı</string>
     <string name="cmd_cycle">Kanala yeniden katılır (ayrılıp girer)</string>
     <string name="cmd_topic">Kanal konusunu gösterir veya ayarlar</string>
     <string name="cmd_invite">Bir kullanıcıyı kanala davet eder</string>

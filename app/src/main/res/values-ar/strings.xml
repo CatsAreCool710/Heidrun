@@ -1633,6 +1633,7 @@
     <string name="vm_notif_unmuted">أُلغي كتم الإشعارات لـ %1$s</string>
     <string name="vm_pinned">تم تثبيت %1$s</string>
     <string name="vm_unpinned">تم إلغاء تثبيت %1$s</string>
+    <string name="vm_pin_moved">%1$s الآن مثبّت في الموضع %2$d من %3$d</string>
     <string name="vm_halted_rejected">أُوقفت إعادة الاتصال التلقائية: رفض الخادم الاتصال.</string>
     <string name="vm_tls_persist_fail">‏TLS: تعذّر حفظ بصمة الشهادة: %1$s</string>
     <string name="vm_mode_change">الوضع %1$s %2$s</string>
@@ -2246,10 +2247,14 @@
     <string name="menu_soju_channel">خيارات القناة في soju…</string>
     <string name="menu_pin">تثبيت في الأعلى</string>
     <string name="menu_unpin">إلغاء التثبيت</string>
+    <string name="menu_pin_up">تحريك التثبيت لأعلى</string>
+    <string name="menu_pin_down">تحريك التثبيت لأسفل</string>
     <string name="chat_cd_detach_label">فصل عن %1$s</string>
     <string name="buffer_pin">تثبيت %1$s</string>
     <string name="buffer_unpin">إلغاء تثبيت %1$s</string>
     <string name="buffer_pinned">مثبّت</string>
+    <string name="buffer_pin_up">تحريك %1$s لأعلى</string>
+    <string name="buffer_pin_down">تحريك %1$s لأسفل</string>
     <string name="cmd_cycle">يعيد الانضمام إلى قناة (مغادرة ثم انضمام)</string>
     <string name="cmd_topic">يعرض موضوع القناة أو يضبطه</string>
     <string name="cmd_invite">يدعو مستخدماً إلى قناة</string>

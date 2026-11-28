@@ -1633,6 +1633,7 @@
     <string name="vm_notif_unmuted">Notifiche riattivate per %1$s</string>
     <string name="vm_pinned">%1$s fissato</string>
     <string name="vm_unpinned">%1$s sbloccato</string>
+    <string name="vm_pin_moved">%1$s ora è fissato, %2$d di %3$d</string>
     <string name="vm_halted_rejected">Riconnessione automatica interrotta: il server ha rifiutato la connessione.</string>
     <string name="vm_tls_persist_fail">TLS: impossibile salvare l\'impronta del certificato: %1$s</string>
     <string name="vm_mode_change">Modo %1$s %2$s</string>
@@ -2246,10 +2247,14 @@
     <string name="menu_soju_channel">Opzioni del canale in soju…</string>
     <string name="menu_pin">Fissa in alto</string>
     <string name="menu_unpin">Sblocca</string>
+    <string name="menu_pin_up">Sposta il fissato su</string>
+    <string name="menu_pin_down">Sposta il fissato giù</string>
     <string name="chat_cd_detach_label">Stacca da %1$s</string>
     <string name="buffer_pin">Fissa %1$s</string>
     <string name="buffer_unpin">Sblocca %1$s</string>
     <string name="buffer_pinned">Fissato</string>
+    <string name="buffer_pin_up">Sposta %1$s su</string>
+    <string name="buffer_pin_down">Sposta %1$s giù</string>
     <string name="cmd_cycle">Rientra in un canale (esce e rientra)</string>
     <string name="cmd_topic">Mostra o imposta l\'argomento del canale</string>
     <string name="cmd_invite">Invita un utente in un canale</string>

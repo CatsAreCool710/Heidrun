@@ -41,6 +41,19 @@ class BufferPinTest {
     }
 
     @Test
+    fun pinsKeepTheirOrder() {
+        val nets = listOf(NetworkProfile(id = "net", name = "Net", host = "h", port = 6697, useTls = true, allowInvalidCerts = false,
+            nick = "me", altNick = null, username = "me", realname = "me",
+            saslEnabled = false, saslMechanism = SaslMechanism.PLAIN, caps = CapPrefs(), autoJoin = emptyList()))
+        val keys = setOf("net::*server*", "net::#a", "net::#b", "net::#c")
+        val pins = mapOf("net::#c" to 1, "net::#a" to 2)
+        assertEquals(listOf("net::*server*", "net::#c", "net::#a", "net::#b"), orderedBuffers(keys, nets, pins))
+        // The order is saved with the pin.
+        val back = ChannelPrefsCodec.decode(ChannelPrefsCodec.encode(mapOf("net::#c" to ChannelPrefs(pinned = true, pinOrder = 3))))
+        assertEquals(3, back["net::#c"]!!.pinOrder)
+    }
+
+    @Test
     fun pinnedConversationsComeFirstAfterTheServerBuffer() {
         val nets = listOf(NetworkProfile(id = "net", name = "Net", host = "h", port = 6697, useTls = true, allowInvalidCerts = false,
             nick = "me", altNick = null, username = "me", realname = "me",
@@ -48,7 +61,7 @@ class BufferPinTest {
         val keys = setOf("net::*server*", "net::#alpha", "net::#zeta", "net::bob")
         assertEquals(
             listOf("net::*server*", "net::#zeta", "net::#alpha", "net::bob"),
-            orderedBuffers(keys, nets, pinned = setOf(ChannelPrefsCodec.keyFor("net::#zeta"))),
+            orderedBuffers(keys, nets, pinned = mapOf(ChannelPrefsCodec.keyFor("net::#zeta") to 1)),
         )
     }
 }

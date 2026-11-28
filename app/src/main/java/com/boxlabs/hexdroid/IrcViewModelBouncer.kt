@@ -686,7 +686,9 @@ internal fun IrcViewModel.noteSojuPinned(netId: String, target: String, value: S
     if (!isMuteSyncTarget(target)) return
     val key = resolveBufferKey(netId, target)
     val p = channelPrefsFor(key)
-    if (p.pinned != pinned || p.syncedPin != pinned) storeChannelPrefs(key, p.copy(pinned = pinned, syncedPin = pinned))
+    if (p.pinned != pinned || p.syncedPin != pinned) {
+        storeChannelPrefs(key, p.copy(pinned = pinned, syncedPin = pinned, pinOrder = if (pinned && !p.pinned) nextPinOrder(key) else p.pinOrder))
+    }
 }
 
 /** soju confirmed the soju.im/pinned subscription: reconcile its pins with those kept here. */
@@ -710,7 +712,7 @@ internal fun IrcViewModel.finishPinSync(netId: String) {
         val p = channelPrefsFor(key)
         when {
             server != p.syncedPin -> if (p.pinned != server || p.syncedPin != server) {
-                storeChannelPrefs(key, p.copy(pinned = server, syncedPin = server))
+                storeChannelPrefs(key, p.copy(pinned = server, syncedPin = server, pinOrder = if (server && !p.pinned) nextPinOrder(key) else p.pinOrder))
             }
             p.pinned != p.syncedPin -> pushSojuPin(netId, name, p.pinned)
         }

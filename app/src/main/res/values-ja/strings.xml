@@ -1633,6 +1633,7 @@
     <string name="vm_notif_unmuted">%1$s の通知のミュートを解除しました</string>
     <string name="vm_pinned">%1$s をピン留めしました</string>
     <string name="vm_unpinned">%1$s のピン留めを外しました</string>
+    <string name="vm_pin_moved">%1$s は %3$d 件中 %2$d 番目のピンです</string>
     <string name="vm_halted_rejected">自動再接続を停止しました: サーバーが接続を拒否しました。</string>
     <string name="vm_tls_persist_fail">TLS: 証明書のフィンガープリントを保存できませんでした: %1$s</string>
     <string name="vm_mode_change">モード %1$s %2$s</string>
@@ -2246,10 +2247,14 @@
     <string name="menu_soju_channel">soju のチャンネル設定…</string>
     <string name="menu_pin">上にピン留め</string>
     <string name="menu_unpin">ピン留めを外す</string>
+    <string name="menu_pin_up">ピンを上へ</string>
+    <string name="menu_pin_down">ピンを下へ</string>
     <string name="chat_cd_detach_label">%1$s から切り離す</string>
     <string name="buffer_pin">%1$s をピン留め</string>
     <string name="buffer_unpin">%1$s のピン留めを外す</string>
     <string name="buffer_pinned">ピン留め</string>
+    <string name="buffer_pin_up">%1$s を上へ</string>
+    <string name="buffer_pin_down">%1$s を下へ</string>
     <string name="cmd_cycle">チャンネルに入り直します (退出してから参加)</string>
     <string name="cmd_topic">チャンネルのトピックを表示または設定します</string>
     <string name="cmd_invite">ユーザーをチャンネルに招待します</string>

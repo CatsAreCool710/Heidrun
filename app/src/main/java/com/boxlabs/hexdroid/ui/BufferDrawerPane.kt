@@ -158,6 +158,7 @@ fun BufferRow(
         onTogglePin = if (closable && viewModel != null) ({
             viewModel.setBufferPinned(key, state.channelPrefs[com.boxlabs.hexdroid.data.ChannelPrefsCodec.keyFor(key)]?.pinned != true)
         }) else null,
+        onMovePin = if (closable && viewModel != null) ({ up -> viewModel.moveBufferPin(key, up) }) else null,
         lagLabel = lagLabel,
         lagProgress = lagProgress,
         networkIconUrl = networkIconUrl,

@@ -232,6 +232,9 @@
     <string name="setting_hide_topic_on_entry">Ocultar tópico ao entrar</string>
     <string name="setting_show_buffers_default">Mostrar redes/canais por padrão</string>
     <string name="setting_show_nicklist_default">Mostrar lista de nicks por padrão</string>
+    <string name="setting_buffer_list_width">Largura da lista de buffers</string>
+    <string name="setting_nicklist_width">Largura da lista de nicks</string>
+    <string name="setting_width_spoken">%1$d%% da tela</string>
     <string name="setting_highlight_on_nick">Destacar ao mencionar nick</string>
     <string name="setting_extra_highlights">Palavras extras para destaque (uma por linha)</string>
     <string name="setting_compact_mode">Modo compacto</string>

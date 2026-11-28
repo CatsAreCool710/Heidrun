@@ -232,6 +232,9 @@
     <string name="setting_hide_topic_on_entry">Ukryj temat przy wejściu</string>
     <string name="setting_show_buffers_default">Domyślnie pokaż sieci/kanały</string>
     <string name="setting_show_nicklist_default">Domyślnie pokaż listę nicków</string>
+    <string name="setting_buffer_list_width">Szerokość listy buforów</string>
+    <string name="setting_nicklist_width">Szerokość listy nicków</string>
+    <string name="setting_width_spoken">%1$d%% ekranu</string>
     <string name="setting_highlight_on_nick">Podświetl przy wzmiance o nicku</string>
     <string name="setting_extra_highlights">Dodatkowe słowa do podświetlenia (jedno na linię)</string>
     <string name="setting_compact_mode">Tryb kompaktowy</string>

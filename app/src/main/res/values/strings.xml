@@ -232,6 +232,9 @@
     <string name="setting_hide_topic_on_entry">Hide topic on entry</string>
     <string name="setting_show_buffers_default">Show buffer list by default</string>
     <string name="setting_show_nicklist_default">Show nicklist by default</string>
+    <string name="setting_buffer_list_width">Buffer list width</string>
+    <string name="setting_nicklist_width">Nicklist width</string>
+    <string name="setting_width_spoken">%1$d%% of the screen</string>
     <string name="setting_highlight_on_nick">Highlight on nick</string>
     <string name="setting_extra_highlights">Extra highlight words (one per line)</string>
     <string name="setting_compact_mode">Compact mode</string>

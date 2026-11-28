@@ -45,6 +45,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.input.KeyboardType
@@ -272,6 +273,26 @@ item(key = "set_30") {
 item(key = "set_33") { SettingsSubheading(stringResource(R.string.section_landscape)) }
 item(key = "set_34") { SettingToggle(stringResource(R.string.setting_show_buffers_default), s.defaultShowBufferList) { onUpdate { copy(defaultShowBufferList = !defaultShowBufferList) } } }
 item(key = "set_35") { SettingToggle(stringResource(R.string.setting_show_nicklist_default), s.defaultShowNickList) { onUpdate { copy(defaultShowNickList = !defaultShowNickList) } } }
+item(key = "pane_w_buffers") {
+    // The same as dragging the divider, for anyone who can't drag a thin strip.
+    val name = stringResource(R.string.setting_buffer_list_width)
+    val frac = s.bufferPaneFracLandscape.coerceIn(0.10f, 0.60f)
+    val spoken = stringResource(R.string.setting_width_spoken, (frac * 100).toInt())
+    Column(Modifier.fillMaxWidth()) {
+        Text(name, style = MaterialTheme.typography.titleSmall, modifier = Modifier.clearAndSetSemantics {})
+        RemoteSafeSlider(frac, { v -> onUpdate { copy(bufferPaneFracLandscape = v) } }, 0.10f..0.60f, 0.02f, name, spoken)
+    }
+}
+item(key = "pane_w_nicks") {
+    // The same as dragging the divider, for anyone who can't drag a thin strip.
+    val name = stringResource(R.string.setting_nicklist_width)
+    val frac = s.nickPaneFracLandscape.coerceIn(0.05f, 0.55f)
+    val spoken = stringResource(R.string.setting_width_spoken, (frac * 100).toInt())
+    Column(Modifier.fillMaxWidth()) {
+        Text(name, style = MaterialTheme.typography.titleSmall, modifier = Modifier.clearAndSetSemantics {})
+        RemoteSafeSlider(frac, { v -> onUpdate { copy(nickPaneFracLandscape = v) } }, 0.05f..0.55f, 0.02f, name, spoken)
+    }
+}
 item(key = "set_36") { SettingsSubheading(stringResource(R.string.section_portrait)) }
 item(key = "set_37") {
     Column {
@@ -283,6 +304,16 @@ item(key = "set_37") {
             style = MaterialTheme.typography.bodySmall,
             modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 4.dp)
         )
+    }
+}
+item(key = "pane_w_nicks_portrait") {
+    // The same as dragging the divider, for anyone who can't drag a thin strip.
+    val name = stringResource(R.string.setting_nicklist_width)
+    val frac = s.portraitNickPaneFrac.coerceIn(0.20f, 0.55f)
+    val spoken = stringResource(R.string.setting_width_spoken, (frac * 100).toInt())
+    Column(Modifier.fillMaxWidth()) {
+        Text(name, style = MaterialTheme.typography.titleSmall, modifier = Modifier.clearAndSetSemantics {})
+        RemoteSafeSlider(frac, { v -> onUpdate { copy(portraitNickPaneFrac = v) } }, 0.20f..0.55f, 0.02f, name, spoken)
     }
 }
 item(key = "set_38") { SettingsSubheading(stringResource(R.string.section_paste_guard)) }

@@ -232,6 +232,9 @@
     <string name="setting_hide_topic_on_entry">Скрывать тему при входе</string>
     <string name="setting_show_buffers_default">По умолчанию показывать сети/каналы</string>
     <string name="setting_show_nicklist_default">По умолчанию показывать список псевдонимов</string>
+    <string name="setting_buffer_list_width">Ширина списка буферов</string>
+    <string name="setting_nicklist_width">Ширина списка ников</string>
+    <string name="setting_width_spoken">%1$d%% экрана</string>
     <string name="setting_highlight_on_nick">Выделять при упоминании</string>
     <string name="setting_extra_highlights">Дополнительные слова для выделения (по одному в строке)</string>
     <string name="setting_compact_mode">Компактный режим</string>

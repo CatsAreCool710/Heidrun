@@ -232,6 +232,9 @@
     <string name="setting_hide_topic_on_entry">Приховувати тему під час входу</string>
     <string name="setting_show_buffers_default">Типово показувати мережі та канали</string>
     <string name="setting_show_nicklist_default">Типово показувати список ніків</string>
+    <string name="setting_buffer_list_width">Ширина списку буферів</string>
+    <string name="setting_nicklist_width">Ширина списку ніків</string>
+    <string name="setting_width_spoken">%1$d%% екрана</string>
     <string name="setting_highlight_on_nick">Виділяти за власним ніком</string>
     <string name="setting_extra_highlights">Додаткові слова для виділення (по одному в рядку)</string>
     <string name="setting_compact_mode">Компактний режим</string>

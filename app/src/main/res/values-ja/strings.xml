@@ -232,6 +232,9 @@
     <string name="setting_hide_topic_on_entry">入室時にトピックを非表示</string>
     <string name="setting_show_buffers_default">デフォルトでネットワーク/チャンネルを表示</string>
     <string name="setting_show_nicklist_default">デフォルトでニックリストを表示</string>
+    <string name="setting_buffer_list_width">バッファー一覧の幅</string>
+    <string name="setting_nicklist_width">ニックリストの幅</string>
+    <string name="setting_width_spoken">画面の %1$d%%</string>
     <string name="setting_highlight_on_nick">ニック言及時にハイライト</string>
     <string name="setting_extra_highlights">追加ハイライトワード (1行1つ)</string>
     <string name="setting_compact_mode">コンパクトモード</string>

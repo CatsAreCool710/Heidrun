@@ -232,6 +232,9 @@
     <string name="setting_hide_topic_on_entry">Masquer le sujet à l\'entrée</string>
     <string name="setting_show_buffers_default">Afficher réseaux/canaux par défaut</string>
     <string name="setting_show_nicklist_default">Afficher la liste de pseudos par défaut</string>
+    <string name="setting_buffer_list_width">Largeur de la liste des tampons</string>
+    <string name="setting_nicklist_width">Largeur de la liste des pseudos</string>
+    <string name="setting_width_spoken">%1$d %% de l\'écran</string>
     <string name="setting_highlight_on_nick">Surligner sur pseudo</string>
     <string name="setting_extra_highlights">Mots supplémentaires (un par ligne)</string>
     <string name="setting_compact_mode">Mode compact</string>

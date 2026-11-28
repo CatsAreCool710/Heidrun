@@ -232,6 +232,9 @@
     <string name="setting_hide_topic_on_entry">Thema beim Betreten ausblenden</string>
     <string name="setting_show_buffers_default">Netzwerke/Kanäle standardmäßig anzeigen</string>
     <string name="setting_show_nicklist_default">Nickliste standardmäßig anzeigen</string>
+    <string name="setting_buffer_list_width">Breite der Pufferliste</string>
+    <string name="setting_nicklist_width">Breite der Nickliste</string>
+    <string name="setting_width_spoken">%1$d %% des Bildschirms</string>
     <string name="setting_highlight_on_nick">Bei eigenem Nick hervorheben</string>
     <string name="setting_extra_highlights">Zusätzliche Highlight-Wörter (eines pro Zeile)</string>
     <string name="setting_compact_mode">Kompaktmodus</string>

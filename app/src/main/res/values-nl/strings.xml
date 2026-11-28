@@ -232,6 +232,9 @@
     <string name="setting_hide_topic_on_entry">Onderwerp bij binnenkomst verbergen</string>
     <string name="setting_show_buffers_default">Standaard netwerken/kanalen tonen</string>
     <string name="setting_show_nicklist_default">Standaard nicklijst tonen</string>
+    <string name="setting_buffer_list_width">Breedte van de bufferlijst</string>
+    <string name="setting_nicklist_width">Breedte van de nicklijst</string>
+    <string name="setting_width_spoken">%1$d%% van het scherm</string>
     <string name="setting_highlight_on_nick">Markeer bij vermelding</string>
     <string name="setting_extra_highlights">Extra markeringswoorden (één per regel)</string>
     <string name="setting_compact_mode">Compacte modus</string>

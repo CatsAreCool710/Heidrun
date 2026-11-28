@@ -232,6 +232,9 @@
     <string name="setting_hide_topic_on_entry">입장 시 주제 숨기기</string>
     <string name="setting_show_buffers_default">기본으로 네트워크/채널 표시</string>
     <string name="setting_show_nicklist_default">기본으로 닉 목록 표시</string>
+    <string name="setting_buffer_list_width">버퍼 목록 너비</string>
+    <string name="setting_nicklist_width">닉 목록 너비</string>
+    <string name="setting_width_spoken">화면의 %1$d%%</string>
     <string name="setting_highlight_on_nick">닉 언급 시 강조</string>
     <string name="setting_extra_highlights">추가 강조 단어 (줄당 하나)</string>
     <string name="setting_compact_mode">컴팩트 모드</string>

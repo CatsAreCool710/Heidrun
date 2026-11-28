@@ -232,6 +232,9 @@
     <string name="setting_hide_topic_on_entry">Girişte konuyu gizle</string>
     <string name="setting_show_buffers_default">Ağları/kanalları varsayılan olarak göster</string>
     <string name="setting_show_nicklist_default">Kullanıcı listesini varsayılan olarak göster</string>
+    <string name="setting_buffer_list_width">Arabellek listesi genişliği</string>
+    <string name="setting_nicklist_width">Takma ad listesi genişliği</string>
+    <string name="setting_width_spoken">ekranın %%%1$d kadarı</string>
     <string name="setting_highlight_on_nick">Takma adda vurgula</string>
     <string name="setting_extra_highlights">Ek kelimeler (satır başına bir)</string>
     <string name="setting_compact_mode">Kompakt mod</string>

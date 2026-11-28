@@ -232,6 +232,9 @@
     <string name="setting_hide_topic_on_entry">进入时隐藏话题</string>
     <string name="setting_show_buffers_default">默认显示网络/频道</string>
     <string name="setting_show_nicklist_default">默认显示昵称列表</string>
+    <string name="setting_buffer_list_width">缓冲区列表宽度</string>
+    <string name="setting_nicklist_width">昵称列表宽度</string>
+    <string name="setting_width_spoken">屏幕的 %1$d%%</string>
     <string name="setting_highlight_on_nick">被提及时高亮</string>
     <string name="setting_extra_highlights">额外高亮词（每行一个）</string>
     <string name="setting_compact_mode">紧凑模式</string>

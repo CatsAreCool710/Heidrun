@@ -232,6 +232,9 @@
     <string name="setting_hide_topic_on_entry">Topik elrejtése belépéskor</string>
     <string name="setting_show_buffers_default">Hálózat/csatornák megjelenítése alapértelmezésben</string>
     <string name="setting_show_nicklist_default">Becenévlista megjelenítése alapértelmezésben</string>
+    <string name="setting_buffer_list_width">Pufferlista szélessége</string>
+    <string name="setting_nicklist_width">Nicklista szélessége</string>
+    <string name="setting_width_spoken">a képernyő %1$d%%-a</string>
     <string name="setting_highlight_on_nick">Becenév kiemelése</string>
     <string name="setting_extra_highlights">Extra kiemelő szavak (soronként egy)</string>
     <string name="setting_compact_mode">Kompakt mód</string>

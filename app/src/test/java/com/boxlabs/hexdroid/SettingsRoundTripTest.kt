@@ -115,6 +115,23 @@ class SettingsRoundTripTest {
     }
 
     @Test
+    fun everyCapChoiceIsKept() {
+        val cf = CapPrefs::class.java.declaredFields.filter { !Modifier.isStatic(it.modifiers) }
+            .onEach { it.isAccessible = true }
+        val cctor = CapPrefs::class.java.declaredConstructors.first { it.parameterCount == cf.size }
+        val net = SettingsJson.defaultNetworks().first()
+        val values = cf.map { it.get(net.caps) }
+        val lost = mutableListOf<String>()
+        for ((i, f) in cf.withIndex()) {
+            val next = changed(f.type, values[i]) ?: run { lost += "${f.name}: not varied"; null } ?: continue
+            val caps = cctor.newInstance(*values.toTypedArray().also { it[i] = next }) as CapPrefs
+            val back = SettingsJson.parseNetworks(SettingsJson.toNetworksJson(listOf(net.copy(caps = caps))).toString()).single()
+            if (f.get(back.caps) != next) lost += "${f.name}: ${next} came back as ${f.get(back.caps)}"
+        }
+        assertEquals("Capability choices not kept", emptyList<String>(), lost)
+    }
+
+    @Test
     fun defaultsReadBackAsDefaults() {
         val d = UiSettings()
         assertEquals(d, SettingsJson.parseSettings(SettingsJson.toSettingsJson(d).toString()))

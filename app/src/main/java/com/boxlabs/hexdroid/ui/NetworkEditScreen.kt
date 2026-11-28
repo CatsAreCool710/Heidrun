@@ -290,6 +290,7 @@ fun NetworkEditScreen(
     var capExtendedIsupport by remember(n0.id) { mutableStateOf(n0.caps.extendedIsupport) }
     var capMetadata2 by remember(n0.id) { mutableStateOf(n0.caps.metadata2) }
     var capFilehostUploads by remember(n0.id) { mutableStateOf(n0.caps.filehostUploads) }
+    var capWebPush by remember(n0.id) { mutableStateOf(n0.caps.webPush) }
     // Bouncer-specific caps
     var capSojuRead by remember(n0.id) { mutableStateOf(n0.caps.sojuRead) }
     var capSojuNoImplicitNames by remember(n0.id) { mutableStateOf(n0.caps.sojuNoImplicitNames) }
@@ -436,6 +437,7 @@ fun NetworkEditScreen(
                             extendedIsupport = capExtendedIsupport,
                             metadata2 = capMetadata2,
                             filehostUploads = capFilehostUploads,
+                            webPush = capWebPush,
                         )
 
                         clientCertUiError = null
@@ -1871,6 +1873,7 @@ fun NetworkEditScreen(
                         CapSwitch("draft/metadata-2", capMetadata2) { capMetadata2 = it }
                         CapSwitch("draft/no-implicit-names", capNoImplicitNames, alias = "no-implicit-names") { capNoImplicitNames = it }
                         CapSwitch("soju.im/FILEHOST uploads", capFilehostUploads) { capFilehostUploads = it }
+                        CapSwitch("draft/webpush", capWebPush, alias = "soju.im/webpush") { capWebPush = it }
 
                         HorizontalDivider(Modifier.padding(vertical = 8.dp))
 

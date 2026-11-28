@@ -577,6 +577,7 @@ internal object SettingsJson {
                             extendedIsupport = o.optBoolean("cap_extendedIsupport", true),
                             metadata2 = o.optBoolean("cap_metadata2", true),
                             filehostUploads = o.optBoolean("cap_filehostUploads", true),
+                            webPush = o.optBoolean("cap_webPush", true),
                         ),
     
                         autoJoin = o.optJSONArray("autoJoin")?.let { aj ->
@@ -746,6 +747,7 @@ internal object SettingsJson {
             o.put("cap_extendedIsupport", n.caps.extendedIsupport)
             o.put("cap_metadata2", n.caps.metadata2)
             o.put("cap_filehostUploads", n.caps.filehostUploads)
+            o.put("cap_webPush", n.caps.webPush)
 
             o.put("autoJoin", JSONArray(n.autoJoin.map { it.toLine() }))
             o.put("autoConnect", n.autoConnect)

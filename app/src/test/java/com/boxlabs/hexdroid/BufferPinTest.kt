@@ -19,14 +19,26 @@
 
 package com.boxlabs.hexdroid
 
+import com.boxlabs.hexdroid.data.ChannelPrefs
 import com.boxlabs.hexdroid.data.ChannelPrefsCodec
 import com.boxlabs.hexdroid.data.NetworkProfile
 import com.boxlabs.hexdroid.ui.orderedBuffers
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Pinned buffers are shown first in their network, after its server buffer. */
+/** Pinned buffers: kept with a buffer's settings, and shown first in their network. */
 class BufferPinTest {
+
+    @Test
+    fun aPinIsSavedAndLoaded() {
+        val saved = ChannelPrefsCodec.encode(mapOf("net::#a" to ChannelPrefs(pinned = true, syncedPin = true)))
+        val back = ChannelPrefsCodec.decode(saved)["net::#a"]!!
+        assertTrue(back.pinned)
+        assertTrue(back.syncedPin)
+        // Unpinned with nothing else set is the default, so it isn't stored.
+        assertEquals("{}", ChannelPrefsCodec.encode(mapOf("net::#b" to ChannelPrefs(pinned = false))))
+    }
 
     @Test
     fun pinnedConversationsComeFirstAfterTheServerBuffer() {

@@ -272,6 +272,7 @@
     <string name="dnd_denied">%1$s no longer gets through Do not disturb.</string>
     <string name="dnd_list">Let through Do not disturb: %1$s</string>
     <string name="dnd_list_empty">No one is let through Do not disturb.</string>
+    <string name="script_game_badge">Game</string>
     <string name="setting_scripts_speak">Scripts can speak</string>
     <string name="setting_scripts_speak_desc">A script\'s speak says things such as \"your turn\" through your screen reader or Heydrun\'s voice, a few lines at a time at most, while Heydrun is open and Do not disturb is off.</string>
     <string name="setting_voice_rate">Voice speed</string>

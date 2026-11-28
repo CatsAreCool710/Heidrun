@@ -272,6 +272,7 @@
     <string name="dnd_denied">%1$s já não passa pelo Não perturbar.</string>
     <string name="dnd_list">Passam pelo Não perturbar: %1$s</string>
     <string name="dnd_list_empty">Ninguém passa pelo Não perturbar.</string>
+    <string name="script_game_badge">Jogo</string>
     <string name="setting_scripts_speak">Os scripts podem falar</string>
     <string name="setting_scripts_speak_desc">O speak de um script diz coisas como \"sua vez\" pelo leitor de tela ou pela voz do Heydrun, poucas linhas no máximo, enquanto o Heydrun estiver aberto e o Não perturbar desativado.</string>
     <string name="setting_voice_rate">Velocidade da voz</string>

@@ -272,6 +272,7 @@
     <string name="dnd_denied">%1$s komt niet meer door Niet storen heen.</string>
     <string name="dnd_list">Komen door Niet storen: %1$s</string>
     <string name="dnd_list_empty">Niemand komt door Niet storen.</string>
+    <string name="script_game_badge">Spel</string>
     <string name="setting_scripts_speak">Scripts mogen spreken</string>
     <string name="setting_scripts_speak_desc">De speak van een script zegt dingen als \"jij bent\" via je schermlezer of de stem van Heydrun, hooguit een paar regels tegelijk, zolang Heydrun open is en Niet storen uit staat.</string>
     <string name="setting_voice_rate">Spreeksnelheid</string>

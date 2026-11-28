@@ -28,6 +28,7 @@ data class ScriptInfo(
     val enabled: Boolean,
     val error: String?,          // null = loaded OK; else the load/parse error
     val bundled: Boolean = false,// true = ships in assets (can be reverted to its default)
+    val game: Boolean = false,   // true = its header says "; @game" (see isGameScript)
 ) {
     val ok: Boolean get() = error == null
 }
@@ -175,7 +176,8 @@ class ScriptManager(
         val disabled = disabledSet()
         val bundled = bundledNames()
         return store.list().map { name ->
-            ScriptInfo(name, engine.scriptExtension, enabled = name !in disabled, error = errors[name], bundled = name in bundled)
+            ScriptInfo(name, engine.scriptExtension, enabled = name !in disabled, error = errors[name], bundled = name in bundled,
+                game = isGameScript(store.read(name).orEmpty()))
         }
     }
 
@@ -293,4 +295,18 @@ class ScriptManager(
         // seedBundled tell an unedited bundled script from an edited one.
         private const val KEY_SHIPPED_PREFIX = "shipped_hash:"
     }
+}
+
+/**
+ * Whether [source] says it's a game: a `; @game` comment among its first lines, before any code.
+ * A game is listed as one, and its view (with `game` on its root) keeps its animations.
+ */
+internal fun isGameScript(source: String): Boolean {
+    for (line in source.lineSequence().take(20)) {
+        val t = line.trim()
+        if (t.isEmpty()) continue
+        if (!t.startsWith(";")) return false
+        if (Regex("^;+\\s*@game\\b", RegexOption.IGNORE_CASE).containsMatchIn(t)) return true
+    }
+    return false
 }

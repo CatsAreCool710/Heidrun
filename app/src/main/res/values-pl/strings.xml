@@ -272,6 +272,7 @@
     <string name="dnd_denied">%1$s nie przechodzi już przez Nie przeszkadzać.</string>
     <string name="dnd_list">Przechodzą przez Nie przeszkadzać: %1$s</string>
     <string name="dnd_list_empty">Nikt nie przechodzi przez Nie przeszkadzać.</string>
+    <string name="script_game_badge">Gra</string>
     <string name="setting_scripts_speak">Skrypty mogą mówić</string>
     <string name="setting_scripts_speak_desc">Polecenie speak skryptu mówi np. „twoja kolej” przez czytnik ekranu lub głos Heydrun, najwyżej kilka wierszy naraz, gdy Heydrun jest otwarty, a Nie przeszkadzać wyłączone.</string>
     <string name="setting_voice_rate">Szybkość głosu</string>

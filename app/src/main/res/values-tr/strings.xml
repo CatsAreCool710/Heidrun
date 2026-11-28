@@ -272,6 +272,7 @@
     <string name="dnd_denied">%1$s artık rahatsız etmeyin modunu geçmiyor.</string>
     <string name="dnd_list">Rahatsız etmeyini geçenler: %1$s</string>
     <string name="dnd_list_empty">Rahatsız etmeyini kimse geçmiyor.</string>
+    <string name="script_game_badge">Oyun</string>
     <string name="setting_scripts_speak">Betikler konuşabilir</string>
     <string name="setting_scripts_speak_desc">Bir betiğin speak komutu \"sıra sende\" gibi şeyleri ekran okuyucunuzla ya da Heydrun\'un sesiyle söyler; en fazla birkaç satır, Heydrun açıkken ve rahatsız etmeyin kapalıyken.</string>
     <string name="setting_voice_rate">Ses hızı</string>

@@ -272,6 +272,7 @@
     <string name="dnd_denied">%1$s은(는) 더 이상 방해 금지를 통과하지 않습니다.</string>
     <string name="dnd_list">방해 금지 통과: %1$s</string>
     <string name="dnd_list_empty">방해 금지를 통과하는 사람이 없습니다.</string>
+    <string name="script_game_badge">게임</string>
     <string name="setting_scripts_speak">스크립트가 말할 수 있음</string>
     <string name="setting_scripts_speak_desc">스크립트의 speak가 \"당신 차례\" 같은 말을 스크린 리더나 Heydrun 음성으로 말합니다. 한 번에 몇 줄까지, Heydrun이 열려 있고 방해 금지가 꺼져 있을 때만입니다.</string>
     <string name="setting_voice_rate">음성 속도</string>

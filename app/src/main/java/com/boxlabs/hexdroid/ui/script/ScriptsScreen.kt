@@ -319,6 +319,7 @@ private fun ScriptRow(
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         Text(s.name, fontWeight = FontWeight.SemiBold)
                         ExtBadge(s.ext)
+                        if (s.game) GameBadge()
                     }
                     Spacer(Modifier.height(4.dp))
                     StatusPill(s)
@@ -424,4 +425,17 @@ private fun PasteDialog(ext: String, onDismiss: () -> Unit, onConfirm: (String, 
             ) { Text(stringResource(R.string.cancel)) }
         },
     )
+}
+
+/** "Game", beside a script that says it's one. Read as part of the row. */
+@Composable
+private fun GameBadge() {
+    Surface(shape = RoundedCornerShape(4.dp), color = MaterialTheme.colorScheme.tertiaryContainer) {
+        Text(
+            stringResource(R.string.script_game_badge),
+            Modifier.padding(horizontal = 5.dp, vertical = 1.dp),
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onTertiaryContainer,
+        )
+    }
 }

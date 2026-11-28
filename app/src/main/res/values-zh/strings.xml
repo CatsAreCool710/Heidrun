@@ -272,6 +272,7 @@
     <string name="dnd_denied">%1$s 不再穿透勿扰。</string>
     <string name="dnd_list">可穿透勿扰：%1$s</string>
     <string name="dnd_list_empty">没有人可以穿透勿扰。</string>
+    <string name="script_game_badge">游戏</string>
     <string name="setting_scripts_speak">允许脚本朗读</string>
     <string name="setting_scripts_speak_desc">脚本的 speak 会通过屏幕阅读器或 Heydrun 的语音说出“轮到你了”之类的话，一次最多几行，仅在 Heydrun 打开且勿扰关闭时。</string>
     <string name="setting_voice_rate">语速</string>

@@ -138,6 +138,11 @@ item(key = "set_52") {
     }
 }
 item(key = "set_51") { SettingToggle(stringResource(R.string.setting_connection_status), s.showConnectionStatusNotification) { onUpdate { copy(showConnectionStatusNotification = !showConnectionStatusNotification) } } }
+item(key = "set_52_start") {
+    SettingToggle(stringResource(R.string.setting_connect_on_start), s.connectOnStart, description = stringResource(R.string.setting_connect_on_start_desc)) {
+        onUpdate { copy(connectOnStart = !connectOnStart) }
+    }
+}
 item(key = "set_53") {
     // Only meaningful with keep-alive on: without the foreground service a
     // boot-time connection is killed almost immediately, so the toggle is

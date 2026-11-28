@@ -456,6 +456,8 @@
     <string name="setting_incoming_port_max">Gelen port maksimum</string>
     <string name="setting_keep_alive">Bağlantıyı canlı tut</string>
     <string name="setting_connect_on_boot">Cihaz yeniden başladıktan sonra bağlan</string>
+    <string name="setting_connect_on_start">Heydrun açıldığında bağlan</string>
+    <string name="setting_connect_on_start_desc">Otomatik bağlanacak şekilde ayarlanan ağlar Heydrun\'u açtığında bağlanır. Kapalıyken onları kendin bağlarsın.</string>
     <string name="setting_connect_on_boot_desc">Cihaz yeniden başladıktan sonra, otomatik bağlan olarak işaretlenen ağlara uygulamayı açmadan yeniden bağlanır. \"Bağlantıyı canlı tut\" gerekir.</string>
     <string name="setting_enable_dcc">DCC\'yi etkinleştir</string>
     <string name="setting_ctcp_replies">CTCP isteklerini yanıtla</string>

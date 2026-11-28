@@ -503,8 +503,10 @@ internal fun IrcViewModel.reconnectDesiredDisconnected() {
 internal fun IrcViewModel.maybeAutoConnect() {
     val st = _state.value
     if (autoConnectAttempted) return
-    if (st.networks.isEmpty()) return
+    // Both are needed to know what to do: the networks, and whether to connect them at all.
+    if (st.networks.isEmpty() || !st.settingsLoaded) return
     autoConnectAttempted = true
+    if (!st.settings.connectOnStart && !BootConnectGate.startedAtBoot) return
     val targets = st.networks.filter { it.autoConnect }
     if (targets.isEmpty()) return
     // Stagger the fan-out. Bouncers and many IRCds rate-limit new TCP from one IP,

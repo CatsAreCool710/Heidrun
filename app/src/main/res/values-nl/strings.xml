@@ -456,6 +456,8 @@
     <string name="setting_incoming_port_max">Max. inkomende poort</string>
     <string name="setting_keep_alive">Verbinding actief houden</string>
     <string name="setting_connect_on_boot">Opnieuw verbinden na herstart</string>
+    <string name="setting_connect_on_start">Verbinden wanneer Heydrun start</string>
+    <string name="setting_connect_on_start_desc">Netwerken die automatisch verbinden, verbinden wanneer je Heydrun opent. Staat het uit, dan verbind je ze zelf.</string>
     <string name="setting_connect_on_boot_desc">Nadat het apparaat opnieuw is opgestart, worden de netwerken met automatisch verbinden hersteld zonder de app te openen. Vereist \"Verbinding actief houden\".</string>
     <string name="setting_enable_dcc">DCC inschakelen</string>
     <string name="setting_ctcp_replies">Reageren op CTCP-verzoeken</string>

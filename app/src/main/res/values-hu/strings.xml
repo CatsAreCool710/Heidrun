@@ -456,6 +456,8 @@
     <string name="setting_incoming_port_max">Bejövő port max</string>
     <string name="setting_keep_alive">Kapcsolat fenntartása</string>
     <string name="setting_connect_on_boot">Újracsatlakozás újraindítás után</string>
+    <string name="setting_connect_on_start">Csatlakozás a Heydrun indulásakor</string>
+    <string name="setting_connect_on_start_desc">Az automatikus csatlakozásra beállított hálózatok a Heydrun megnyitásakor csatlakoznak. Kikapcsolva magad csatlakoztatod őket.</string>
     <string name="setting_connect_on_boot_desc">Az eszköz újraindítása után újracsatlakoztatja az automatikus kapcsolódásra jelölt hálózatokat az alkalmazás megnyitása nélkül. Szükséges: \"Kapcsolat fenntartása\".</string>
     <string name="setting_enable_dcc">DCC bekapcsolása</string>
     <string name="setting_ctcp_replies">Válasz a CTCP-kérésekre</string>

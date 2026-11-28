@@ -181,7 +181,8 @@ internal object SettingsJson {
                 connectOnBootWifiOnly = o.optBoolean("connectOnBootWifiOnly", false),
                 autoReconnectEnabled = o.optBoolean("autoReconnectEnabled", true),
                 autoReconnectDelaySec = o.optInt("autoReconnectDelaySec", 10),
-                autoConnectOnStartup = o.optBoolean("autoConnectOnStartup", false),
+                // A new key: the old autoConnectOnStartup was saved off and never shown.
+                connectOnStart = o.optBoolean("connectOnStart", true),
                 rejoinOnKick = o.optBoolean("rejoinOnKick", false),
                 playSoundOnHighlight = o.optBoolean("playSoundOnHighlight", true),
                 vibrateOnHighlight = o.optBoolean("vibrateOnHighlight", false),
@@ -406,7 +407,7 @@ internal object SettingsJson {
         o.put("connectOnBootWifiOnly", s.connectOnBootWifiOnly)
         o.put("autoReconnectEnabled", s.autoReconnectEnabled)
         o.put("autoReconnectDelaySec", s.autoReconnectDelaySec)
-        o.put("autoConnectOnStartup", s.autoConnectOnStartup)
+        o.put("connectOnStart", s.connectOnStart)
         o.put("rejoinOnKick", s.rejoinOnKick)
         o.put("playSoundOnHighlight", s.playSoundOnHighlight)
         o.put("vibrateOnHighlight", s.vibrateOnHighlight)

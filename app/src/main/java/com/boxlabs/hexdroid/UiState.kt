@@ -438,7 +438,11 @@ data class UiSettings(
     val connectOnBootWifiOnly: Boolean = false,
     val autoReconnectEnabled: Boolean = true,
     val autoReconnectDelaySec: Int = 10,
-    val autoConnectOnStartup: Boolean = false,
+    /**
+     * Connect the networks set to connect automatically when Heydrun starts. Off, they wait to
+     * be connected by hand; a start for "Reconnect after device restart" still connects them.
+     */
+    val connectOnStart: Boolean = true,
     /**
      * When true, automatically rejoin a channel if the user is kicked from it. Off by
      * default because auto-rejoin can be perceived as rude on some servers (operators

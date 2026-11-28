@@ -456,6 +456,8 @@
     <string name="setting_incoming_port_max">Maks. port przychodzący</string>
     <string name="setting_keep_alive">Utrzymuj połączenie aktywne</string>
     <string name="setting_connect_on_boot">Połącz ponownie po restarcie urządzenia</string>
+    <string name="setting_connect_on_start">Łącz po uruchomieniu Heydrun</string>
+    <string name="setting_connect_on_start_desc">Sieci ustawione na automatyczne łączenie łączą się po otwarciu Heydrun. Gdy wyłączone, łączysz je sam.</string>
     <string name="setting_connect_on_boot_desc">Po ponownym uruchomieniu urządzenia łączy sieci oznaczone jako automatyczne połączenie bez otwierania aplikacji. Wymaga \"Utrzymuj połączenie aktywne\".</string>
     <string name="setting_enable_dcc">Włącz DCC</string>
     <string name="setting_ctcp_replies">Odpowiadaj na żądania CTCP</string>

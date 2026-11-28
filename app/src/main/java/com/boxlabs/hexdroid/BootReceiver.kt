@@ -37,6 +37,10 @@ import kotlinx.coroutines.withContext
 object BootConnectGate {
     @Volatile
     var waitForWifi: Boolean = false
+
+    /** Heydrun was started to reconnect after a restart, so it connects whatever "Connect when Heydrun starts" says. */
+    @Volatile
+    var startedAtBoot: Boolean = false
 }
 
 /**
@@ -91,6 +95,7 @@ class BootReceiver : BroadcastReceiver() {
                 // broadcast granted, and holds the connections until Wi-Fi arrives. The
                 // service keeps the process alive, so the wait has no deadline.
                 BootConnectGate.waitForWifi = settings.connectOnBootWifiOnly
+                BootConnectGate.startedAtBoot = true
 
                 // Constructing the ViewModel is what starts everything. It must happen on
                 // the main thread: its init builds Android objects (Handler, notification

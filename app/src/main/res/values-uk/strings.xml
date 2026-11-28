@@ -456,6 +456,8 @@
     <string name="setting_incoming_port_max">Макс. вхідний порт</string>
     <string name="setting_keep_alive">Підтримувати з\'єднання активним</string>
     <string name="setting_connect_on_boot">Перепідключатися після перезавантаження</string>
+    <string name="setting_connect_on_start">Підключатися під час запуску Heydrun</string>
+    <string name="setting_connect_on_start_desc">Мережі з автоматичним підключенням підключаються, коли ви відкриваєте Heydrun. Якщо вимкнено, підключайте їх самі.</string>
     <string name="setting_connect_on_boot_desc">Після перезавантаження пристрою повторно підключає мережі з автопідключенням, не відкриваючи додаток. Потрібно \"Підтримувати з\'єднання активним\".</string>
     <string name="setting_enable_dcc">Увімкнути DCC</string>
     <string name="setting_ctcp_replies">Відповідати на запити CTCP</string>

@@ -456,6 +456,8 @@
     <string name="setting_incoming_port_max">受信ポート最大値</string>
     <string name="setting_keep_alive">接続を維持</string>
     <string name="setting_connect_on_boot">端末の再起動後に再接続</string>
+    <string name="setting_connect_on_start">Heydrun の起動時に接続</string>
+    <string name="setting_connect_on_start_desc">自動接続に設定したネットワークは、Heydrun を開いたときに接続します。オフのときは自分で接続します。</string>
     <string name="setting_connect_on_boot_desc">端末の再起動後、アプリを開かずに自動接続に設定したネットワークへ再接続します。\"接続を維持\"が必要です。</string>
     <string name="setting_enable_dcc">DCCを有効化</string>
     <string name="setting_ctcp_replies">CTCP 要求に応答する</string>

@@ -456,6 +456,8 @@
     <string name="setting_incoming_port_max">الحد الأقصى للمنفذ الوارد</string>
     <string name="setting_keep_alive">الحفاظ على الاتصال نشطًا</string>
     <string name="setting_connect_on_boot">إعادة الاتصال بعد إعادة تشغيل الجهاز</string>
+    <string name="setting_connect_on_start">الاتصال عند بدء Heydrun</string>
+    <string name="setting_connect_on_start_desc">تتصل الشبكات المضبوطة على الاتصال التلقائي عند فتح Heydrun. عند إيقافه، تصلها بنفسك.</string>
     <string name="setting_connect_on_boot_desc">بعد إعادة تشغيل الجهاز، تُعاد الشبكات المحددة بالاتصال التلقائي دون فتح التطبيق. يتطلب \"الحفاظ على الاتصال نشطًا\".</string>
     <string name="setting_enable_dcc">تمكين DCC</string>
     <string name="setting_ctcp_replies">الرد على طلبات CTCP</string>

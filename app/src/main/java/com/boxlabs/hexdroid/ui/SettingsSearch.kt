@@ -191,6 +191,8 @@ val SETTINGS_SEARCH_INDEX: List<SettingsSearchEntry> = listOf(
         keywords = "connection status notification"),
     SettingsSearchEntry(R.string.setting_keep_alive, SettingsCategory.IRC,
         keywords = "keep alive background service battery"),
+    SettingsSearchEntry(R.string.setting_connect_on_start, SettingsCategory.IRC,
+        descRes = R.string.setting_connect_on_start_desc, keywords = "startup autoconnect open launch"),
     SettingsSearchEntry(R.string.setting_connect_on_boot, SettingsCategory.IRC,
         descRes = R.string.setting_connect_on_boot_desc, keywords = "boot startup reconnect"),
     SettingsSearchEntry(R.string.setting_boot_wifi_only, SettingsCategory.IRC,

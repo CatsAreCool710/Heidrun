@@ -315,11 +315,6 @@ fun IrcViewModel.networkForPushTarget(buffer: String): Pair<String, String>? {
 }
 
 /**
- * Point [netId]'s ZNC push module (znc-push) at this phone: its url service posts form data to
- * ZNC's own UnifiedPush endpoint, with our key, the network and who and where, but not the
- * message, since nothing encrypts it on the way. Loading the module is left to the user.
- */
-/**
  * The message_uri znc-push sends to: [endpoint] with the phone's [secret], the network and
  * znc-push's {context} and {nick}, which it fills in. No {message}: the push isn't encrypted.
  */
@@ -329,6 +324,11 @@ internal fun zncPushUri(endpoint: String, secret: String, netId: String): String
     return endpoint + sep + "hxk=" + secret + "&hxn=" + net + "&c={context}&n={nick}"
 }
 
+/**
+ * Point [netId]'s ZNC push module (znc-push) at this phone: its url service posts form data to
+ * ZNC's own UnifiedPush endpoint, with our key, the network and who and where, but not the
+ * message, since nothing encrypts it on the way. Loading the module is left to the user.
+ */
 fun IrcViewModel.setUpZncPush(netId: String) {
     val status = bufKey(netId, "*server*")
     // Said in the server buffer, and as a toast for the network settings the button is on.

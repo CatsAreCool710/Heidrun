@@ -158,7 +158,6 @@ private fun IrcViewModel.bouncerMessage(text: String) {
 
 // ── What the bouncer reports ──
 
-/** A `BOUNCER NETWORK` line or ZNC ListNetworks row: merge it into what [netId]'s bouncer reported. */
 /** ZNC or soju when [netId] goes through one that can detach channels, from its settings or what it showed. */
 internal fun IrcViewModel.detachBouncer(netId: String): BouncerKind? {
     val c = runtimes[netId]?.client ?: return null
@@ -166,6 +165,7 @@ internal fun IrcViewModel.detachBouncer(netId: String): BouncerKind? {
     return c.config.bouncerKind.takeIf { c.config.isBouncer && (it == BouncerKind.ZNC || it == BouncerKind.SOJU) }
 }
 
+/** A `BOUNCER NETWORK` line or ZNC ListNetworks row: merge it into what [netId]'s bouncer reported. */
 internal fun IrcViewModel.handleBouncerNetwork(netId: String, ev: IrcEvent.BouncerNetwork) {
     val serverKey = bufKey(netId, "*server*")
     val prev = _state.value.bouncerNetworks[netId]?.get(ev.networkId)

@@ -1010,11 +1010,6 @@ fun NetworkEditScreen(
                                 // How ZNC's playback module is used.
                                 AnimatedVisibility(visible = bouncerKind == com.boxlabs.hexdroid.BouncerKind.ZNC) {
                                     Column(Modifier.fillMaxWidth().padding(top = 8.dp)) {
-                                        val playbackText = stringResource(when (zncPlayback) {
-                                            com.boxlabs.hexdroid.ZncPlayback.OFF -> R.string.network_znc_playback_off
-                                            com.boxlabs.hexdroid.ZncPlayback.MISSED -> R.string.network_znc_playback_missed
-                                            com.boxlabs.hexdroid.ZncPlayback.ALL -> R.string.network_znc_playback_all
-                                        })
                                         ChoicePicker(
                                             label = stringResource(R.string.network_znc_playback_label),
                                             choices = listOf(
@@ -1135,7 +1130,6 @@ fun NetworkEditScreen(
 
                 AnimatedVisibility(visible = saslEnabled) {
                     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                        val mechText = mechLabels[saslMechanism] ?: saslMechanism.name
                         ChoicePicker(
                             label = stringResource(R.string.network_sasl_mechanism_label),
                             choices = SaslMechanism.entries.map { it to (mechLabels[it] ?: it.name) },
@@ -1254,6 +1248,12 @@ fun NetworkEditScreen(
                             ClientCertFormat.PKCS12 to stringResource(R.string.network_cert_format_p12),
                         ),
                         current = certFormat,
+                        // The field names the format briefly; the menu describes each.
+                        shown = when (certFormat) {
+                            ClientCertFormat.PEM_BUNDLE -> stringResource(R.string.netedit_cert_pem)
+                            ClientCertFormat.CERT_AND_KEY -> stringResource(R.string.netedit_cert_crtkey)
+                            ClientCertFormat.PKCS12 -> "PKCS#12 (.p12/.pfx)"
+                        },
                     ) {
                         certFormat = it
                         clearPendingCertSelection()
@@ -1376,11 +1376,6 @@ fun NetworkEditScreen(
                 // modern proxy; SOCKS4a is offered for legacy proxies. Both resolve the
                 // destination host at the proxy (remote DNS), which is what lets `.onion`
                 // hosts work and stops the IRC server hostname leaking to the local resolver.
-                val proxyTypeText = stringResource(when (proxyType) {
-                    ProxyType.NONE -> R.string.network_proxy_type_none
-                    ProxyType.SOCKS5 -> R.string.network_proxy_type_socks5
-                    ProxyType.SOCKS4A -> R.string.network_proxy_type_socks4a
-                })
                 ChoicePicker(
                     label = stringResource(R.string.network_proxy_type_label),
                     choices = listOf(

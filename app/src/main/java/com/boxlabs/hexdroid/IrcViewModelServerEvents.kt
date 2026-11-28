@@ -810,9 +810,9 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                         recordOwnNick(netId, ev.nick)
                         val rt0 = runtimes[netId]
                         val hasReact = rt0 != null &&
-                            (rt0.client.hasCap("message-tags") || rt0.client.hasCap("draft/message-reactions"))
+                            rt0.client.hasCap("message-tags")
                         val hasRedact = rt0 != null &&
-                            (rt0.client.hasCap("draft/message-redaction") || rt0.client.hasCap("message-redaction"))
+                            rt0.client.hasCap("draft/message-redaction")
                         setNetConn(netId) { it.copy(myNick = ev.nick, hasReactionSupport = hasReact, hasRedactionSupport = hasRedact) }
                         _state.value.buffers.keys.filter { it.startsWith("$netId::") }
                             .forEach { requestQueryReadMarker(netId, splitKey(it).second) }

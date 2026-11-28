@@ -485,14 +485,11 @@ class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
         if (config.capPrefs.echoMessage) req += "echo-message"
         if (config.capPrefs.labeledResponse && config.capPrefs.batch) req += "labeled-response"
         if (config.capPrefs.batch) req += "batch"
-        if (config.capPrefs.utf8Only) req += "utf8only"
+        // UTF8ONLY is an ISUPPORT token, not a capability: it's read from 005 (see IrcCore).
 
-        // History / playback: request both the graduated cap and the legacy draft/ alias so we
-        // interoperate with older (draft/chathistory) and modern (chathistory) servers.
-        if (config.capPrefs.draftChathistory && config.capPrefs.batch) {
-            req += "draft/chathistory"
-            req += "chathistory"         // graduated (Ergo 2.11+, soju 0.7+)
-        }
+        // History / playback. Still a work in progress, and its spec forbids the unprefixed
+        // names; Ergo, soju and UnrealIRCd all offer draft/chathistory.
+        if (config.capPrefs.draftChathistory && config.capPrefs.batch) req += "draft/chathistory"
         if (config.capPrefs.draftEventPlayback) req += "draft/event-playback"
 
         // User state notifications
@@ -519,8 +516,7 @@ class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
         // Lets /persistence ask the server to keep us connected while no client is.
         req += "draft/persistence"
 
-        // MONITOR: online/offline status tracking for target nicks
-        if (config.capPrefs.monitor) req += "monitor"
+        // MONITOR is an ISUPPORT token, not a capability: it's read from 005.
 
         // account-tag: include services account name in PRIVMSG/NOTICE message tags
         if (config.capPrefs.accountTag) req += "account-tag"
@@ -528,23 +524,13 @@ class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
         // No typing cap is requested: typing is a client tag carried by message-tags, and whether
         // the server relays it is advertised via CLIENTTAGDENY (see IrcCore.clientTagAllowed).
 
-        // IRCv3 standard-replies (FAIL/WARN/NOTE): structured errors from Ergo, Soju, InspIRCd 4+.
-        // Request both the graduated name and its draft alias for compatibility with older servers.
-        if (config.capPrefs.standardReplies) {
-            req += "draft/standard-replies"
-            req += "standard-replies"
-        }
+        // IRCv3 standard-replies (FAIL/WARN/NOTE): ratified, and only ever offered by its own name.
+        if (config.capPrefs.standardReplies) req += "standard-replies"
 
-        // pre-away: allows AWAY before 001 welcome.
-        // Request both the graduated name and its draft alias so we negotiate the cap on
-        // older Ergo (< 2.9) and soju versions that still advertise "draft/pre-away".
-        if (config.capPrefs.preAway) {
-            req += "draft/pre-away"
-            req += "pre-away"
-        }
+        // pre-away: allows AWAY before 001 welcome. Still a work in progress: draft name only.
+        if (config.capPrefs.preAway) req += "draft/pre-away"
 
-        // message-ids (msgid tag): unique message IDs for deduplication
-        if (config.capPrefs.messageIds) req += "message-ids"
+        // Message ids (the msgid tag) aren't a capability: they come with message-tags.
 
         // Bouncer-specific CAPs
         if (bouncer) {
@@ -589,14 +575,14 @@ class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
         // draft/channel-rename: handle RENAME commands without a re-join cycle.
         if (config.capPrefs.channelRename) req += "draft/channel-rename"
 
-        // draft/extended-monitor: richer MONONLINE replies with account + realname.
+        // extended-monitor: ratified; away, account, host and name changes for monitored nicks
+        // outside your channels. soju also still offers the draft name.
         if (config.capPrefs.extendedMonitor) {
             req += "draft/extended-monitor"
             req += "extended-monitor"        // graduated: registry lists the bare name
         }
 
-        // draft/message-reactions: TAGMSG +draft/react emoji reactions.
-        if (config.capPrefs.messageReactions) req += "draft/message-reactions"
+        // Reactions aren't a capability: +draft/react is a client tag, carried by message-tags.
 
         // draft/no-implicit-names: generic graduated form (not just soju).
         if (config.capPrefs.noImplicitNames) {
@@ -620,16 +606,12 @@ class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
         // only the draft form is requested (no forward-compat bare REQ).
         if (config.capPrefs.accountRegistration) req += "draft/account-registration"
 
-        if (config.capPrefs.messageRedaction) {
-            req += "draft/message-redaction"
-            req += "message-redaction"       // forward-compat with eventual ratification
-        }
+        // Still a work in progress: draft name only, as its spec requires.
+        if (config.capPrefs.messageRedaction) req += "draft/message-redaction"
 
         // multiline: receive messages longer than 512 bytes/containing line breaks as a single grouped BATCH.
-        if (config.capPrefs.multiline && config.capPrefs.batch) {
-            req += "draft/multiline"
-            req += "multiline"
-        }
+        // Still a work in progress: draft name only.
+        if (config.capPrefs.multiline && config.capPrefs.batch) req += "draft/multiline"
 
         // Web Push: lets the server deliver messages of interest while no TCP connection
         // is open. soju shipped this as a vendored extension before the draft existed and

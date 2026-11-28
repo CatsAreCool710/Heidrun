@@ -533,7 +533,7 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
             suspend fun note(text: String) = commandEvents.send(IrcEvent.Notice(
                 from = "*", target = currentBuffer, text = text, isPrivate = true,
             ))
-            if (!hasCap("draft/message-redaction") && !hasCap("message-redaction")) {
+            if (!hasCap("draft/message-redaction")) {
                 note(tr(R.string.core_no_redact))
                 return
             }

@@ -641,7 +641,7 @@ internal suspend fun IrcClient.onTagmsg(
         val reactEmoji = msg.tags["+draft/react"]
         val reactRemoved = msg.tags["+draft/unreact"] ?: msg.tags["+draft/react-removed"]
         if ((reactEmoji != null || reactRemoved != null) &&
-            (irc.hasCap("draft/message-reactions") || irc.hasCap("message-tags"))) {
+            irc.hasCap("message-tags")) {
             val emoji = reactEmoji ?: reactRemoved!!
             val adding = reactEmoji != null
             // The target message's msgid is in "+draft/reply" (or "+reply" for the

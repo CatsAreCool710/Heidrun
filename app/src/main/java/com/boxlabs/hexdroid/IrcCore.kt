@@ -636,7 +636,7 @@ class IrcClient(val config: IrcConfig) {
     /** Max messages per CHATHISTORY request: the ISUPPORT token, else the capability's value. 0 = unknown. */
     private fun historyPageLimit(): Int {
         if (chatHistoryLimit > 0) return chatHistoryLimit
-        val fromCap = capValue("draft/chathistory") ?: capValue("chathistory")
+        val fromCap = capValue("draft/chathistory")
         return fromCap?.trim()?.toIntOrNull()?.takeIf { it > 0 } ?: 0
     }
 
@@ -789,7 +789,7 @@ class IrcClient(val config: IrcConfig) {
     fun capValue(cap: String): String? = sessionRef?.capValue(cap)
 
     /** True if either the graduated or draft chathistory cap is enabled. */
-    internal fun hasChathistoryCap(): Boolean = hasCap("chathistory") || hasCap("draft/chathistory")
+    internal fun hasChathistoryCap(): Boolean = hasCap("draft/chathistory")
 
     /** True if either the soju.im/read or draft/read-marker cap is enabled. */
     internal fun hasReadMarkerCap(): Boolean = hasCap("draft/read-marker") || hasCap("soju.im/read")
@@ -805,11 +805,11 @@ class IrcClient(val config: IrcConfig) {
     }
 
     /** True if either the graduated or draft pre-away cap is enabled. */
-    private fun hasPreAwayCap(): Boolean = hasCap("pre-away") || hasCap("draft/pre-away")
+    private fun hasPreAwayCap(): Boolean = hasCap("draft/pre-away")
 
     /** True if either the graduated or draft standard-replies cap is enabled. */
     @Suppress("unused")
-    private fun hasStandardRepliesCap(): Boolean = hasCap("standard-replies") || hasCap("draft/standard-replies")
+    private fun hasStandardRepliesCap(): Boolean = hasCap("standard-replies")
 
     /**
      * Generate a unique label for labeled-response correlation.
@@ -1974,7 +1974,7 @@ class IrcClient(val config: IrcConfig) {
      */
     fun multilineSendAvailable(target: String): Boolean {
         if (!hasCap("batch")) return false
-        if (!hasCap("draft/multiline") && !hasCap("multiline")) return false
+        if (!hasCap("draft/multiline")) return false
         if (ageEnabledForTarget?.invoke(target) == true) return false
         if (otrActive(target)) return false
         val codec = e2eCodec ?: return true
@@ -2008,7 +2008,7 @@ class IrcClient(val config: IrcConfig) {
         val wire = buildMultilineWireLines(
             target = target,
             lines = lines,
-            limits = parseMultilineLimits(capValue("draft/multiline") ?: capValue("multiline")),
+            limits = parseMultilineLimits(capValue("draft/multiline")),
             // Budget for one inner line's payload: the server's line limit less the worst
             // plausible ":nick!user@host " relay prefix and our own framing.
             perLineBytes = ((serverLinelen ?: 512) - 100 - lineOverhead).coerceAtLeast(64),
@@ -2059,7 +2059,7 @@ class IrcClient(val config: IrcConfig) {
      * Pass [remove] = true to un-react (sends +draft/unreact, plus +draft/react-removed for older receivers).
      */
     suspend fun sendReaction(target: String, msgId: String, emoji: String, remove: Boolean = false) {
-        if (!hasCap("message-tags") && !hasCap("draft/message-reactions")) return
+        if (!hasCap("message-tags")) return
         // Stripped react tag leaves an empty TAGMSG; the reply tag alone carries no reaction.
         // Removal: the react client-tag spec (Feb 2026) uses +draft/unreact; the older
         // message-reactions form is +draft/react-removed. Send every form the server's
@@ -2125,7 +2125,7 @@ class IrcClient(val config: IrcConfig) {
     }
 
     suspend fun sendRedact(target: String, msgId: String, reason: String? = null) {
-        if (!hasCap("draft/message-redaction") && !hasCap("message-redaction")) return
+        if (!hasCap("draft/message-redaction")) return
         val tail = reason?.trim()?.takeIf { it.isNotEmpty() }?.let { " :$it" } ?: ""
         sendRaw("REDACT $target $msgId$tail")
     }
@@ -2238,7 +2238,7 @@ class IrcClient(val config: IrcConfig) {
             // UTF8ONLY (ISUPPORT) overrides the connection's encoding, so a legacy profile
             // encoding never sends non-UTF-8 bytes to a server that rejects them.
             val utf8Only = config.capPrefs.utf8Only && utf8OnlyServer
-            val enc = if (utf8Only || this@IrcClient.hasCap("utf8only")) "UTF-8" else lineReader.encoding
+            val enc = if (utf8Only) "UTF-8" else lineReader.encoding
             val bytes = EncodingHelper.encode(line, enc)
             // Combine payload + CRLF into one array so we issue a single write() syscall
             // instead of two, and avoid allocating a new CRLF ByteArray each time.

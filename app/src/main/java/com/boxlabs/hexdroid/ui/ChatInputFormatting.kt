@@ -45,7 +45,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
 import com.boxlabs.hexdroid.isAsciiDigit
 
-/** Inline slot for the robot badge on a bot's messages. */
 /**
  * An icon button that is exactly [size], for placing in a bar shorter than 48dp.
  *

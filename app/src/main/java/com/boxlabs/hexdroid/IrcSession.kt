@@ -954,10 +954,6 @@ class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
         return out
     }
 
-    /**
-     * Send CAP END only once every CAP REQ chunk is answered and no SASL exchange is running. Every
-     * path that ends negotiation goes through here.
-     */
     /** The PASS line for a bouncer that logs in by password after all: its server password, else the SASL one. */
     private fun passForBouncer(): String? {
         val pw = config.serverPassword?.takeIf { it.isNotBlank() } ?: (config.sasl as? SaslConfig.Enabled)?.password
@@ -965,6 +961,10 @@ class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
         return if (line.contains(' ') || line.startsWith(':')) "PASS :$line" else "PASS $line"
     }
 
+    /**
+     * Send CAP END only once every CAP REQ chunk is answered and no SASL exchange is running. Every
+     * path that ends negotiation goes through here.
+     */
     private fun maybeCapEnd(out: MutableList<IrcAction>) {
         if (capEnded) return
         if (pendingCapReqs > 0) return

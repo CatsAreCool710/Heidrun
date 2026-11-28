@@ -18,14 +18,14 @@
 
 package com.boxlabs.hexdroid.script
 
-/** A top-level .hex block: an event handler or an alias. The opaque handler token the
- *  engine stores in its registry IS one of these. */
 /** The start of an mIRC event header: a level, then the event name. */
 private val MIRC_HEAD = Regex("^[@!+&^=$]*(\\*|\\d+)?:[A-Za-z]+(:|$)")
 
 /** An mIRC access level: `*`, a number, or either with prefixes such as `@` and `!`. */
 private val MIRC_LEVEL = Regex("^[@!+&^=$]*(\\*|\\d+)?$")
 
+/** A top-level .hex block: an event handler or an alias. The opaque handler token the
+ *  engine stores in its registry IS one of these. */
 class HexBlock(
     val kind: Kind,
     val name: String,        // event key (e.g. "TEXT", "SIGNAL:TR_DONE") or alias name

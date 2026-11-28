@@ -80,13 +80,6 @@ class IrcViewModel(
 
     // Start time of scrollback loading, used to insert an end-of-scrollback marker before any live messages that arrived during load.
     /**
-     * Timestamp of the newest line the on-disk log already holds for each buffer.
-     *
-     * The log is append-only and in order, so a replay stamped at or before this is already
-     * in the file. Seeded from the scrollback load, advanced by each write; absent means
-     * nothing is known yet and nothing is suppressed.
-     */
-    /**
      * Away message per network, restored on the next connection. Away is per-session on the
      * server, so it is otherwise lost on any disconnect.
      */
@@ -108,7 +101,13 @@ class IrcViewModel(
     /** Auto-away is in effect: the app has been in the background long enough. */
     @Volatile internal var autoAwayActive = false
 
-    /** Per buffer, the newest server-stamped line written to the log. */
+    /**
+     * Timestamp of the newest line the on-disk log already holds for each buffer.
+     *
+     * The log is append-only and in order, so a replay stamped at or before this is already
+     * in the file. Seeded from the scrollback load, advanced by each write; absent means
+     * nothing is known yet and nothing is suppressed.
+     */
     internal val lastLoggedServerMs: MutableMap<String, Long> =
         java.util.concurrent.ConcurrentHashMap()
 
@@ -236,7 +235,6 @@ class IrcViewModel(
         const val REPLAY_SUMMARY_QUIET_MS = 4_000L
         /** How long after registration a replay can begin and still be summarised. */
         const val REPLAY_SUMMARY_OPEN_MS = 60_000L
-        /** How many older messages one "load older" request asks the server for. */
         /**
          * Default upper user-count bound for ELIST range queries when the user hasn't set a max
          * (see requestList).
@@ -508,11 +506,6 @@ class IrcViewModel(
     internal var flapPausedLoaded = false
 
     /**
-     * IRCv3 STS policies keyed by lowercased hostname, hydrated lazily from DataStore
-     * (see ensureStsPoliciesLoaded). While a host's entry is unexpired, every connection
-     * to it is forced onto TLS with allowInvalidCerts overridden to false, per spec.
-     */
-    /**
      * The user's own metadata values, persisted per network id then key, and re-applied
      * on connect so they survive reconnects even on servers that don't store them.
      */
@@ -528,6 +521,11 @@ class IrcViewModel(
      */
     internal val ownMetadataLock = Mutex()
 
+    /**
+     * IRCv3 STS policies keyed by lowercased hostname, hydrated lazily from DataStore
+     * (see ensureStsPoliciesLoaded). While a host's entry is unexpired, every connection
+     * to it is forced onto TLS with allowInvalidCerts overridden to false, per spec.
+     */
     internal val stsPolicies: MutableMap<String, StsPolicyEntry> =
         java.util.concurrent.ConcurrentHashMap()
     internal var stsPoliciesLoaded = false

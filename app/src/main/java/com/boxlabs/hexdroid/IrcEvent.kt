@@ -567,14 +567,14 @@ data class Notice(
         val description: String? = null,
     ) : IrcEvent()
 
+    /** One line of soju's BouncerServ "network status", asked for quietly: [name] and whether it's turned off. */
+    data class SojuNetworkStatus(val name: String, val disabled: Boolean) : IrcEvent()
+
     /**
      * The reply to the soju.im/search request [requestId] from [IrcClient.searchMessages], oldest
      * first. [failed] is set when the server refused it, with [code] and [description] from its
      * FAIL SEARCH.
      */
-    /** One line of soju's BouncerServ "network status", asked for quietly: [name] and whether it's turned off. */
-    data class SojuNetworkStatus(val name: String, val disabled: Boolean) : IrcEvent()
-
     data class SearchResults(
         val requestId: String,
         val hits: List<SearchHit>,
@@ -586,6 +586,9 @@ data class Notice(
     /** The server confirmed a draft/metadata-2 subscription to [key] (770). */
     data class MetadataSubscribed(val key: String) : IrcEvent()
 
+    /** 718: [nick] tried to message us and caller ID (+g) blocked it. */
+    data class CallerIdBlocked(val nick: String, val host: String?) : IrcEvent()
+
     /**
      * IRCv3 MONITOR: online/offline status notification for a watched nick.
      * Emitted when MONONLINE or MONOFFLINE is received, or on MONLIST reply (731/732).
@@ -593,9 +596,6 @@ data class Notice(
      * With draft/extended-monitor, MONONLINE entries are nick!user@host [account],
      * so ident, host, and account are populated when available.
      */
-    /** 718: [nick] tried to message us and caller ID (+g) blocked it. */
-    data class CallerIdBlocked(val nick: String, val host: String?) : IrcEvent()
-
     data class MonitorStatus(
         val nick: String,
         val online: Boolean,
@@ -701,11 +701,6 @@ data class Notice(
     data class PersistenceStatus(val alwaysOn: Boolean?) : IrcEvent()
 
     /**
-     * A CHATHISTORY reply batch opened for [target]. Its messages arrive as ordinary events with
-     * isHistory set; the open/close pair tells the ViewModel whether they fill a backfill request
-     * or are catch-up.
-     */
-    /**
      * A CHATHISTORY request was rejected with FAIL. [target] is present for the codes that carry
      * one (INVALID_TARGET, MESSAGE_ERROR, INVALID_MSGREFTYPE); [label] names the request exactly
      * when present.
@@ -724,6 +719,11 @@ data class Notice(
      */
     data class SelfAwayChanged(val message: String?) : IrcEvent()
 
+    /**
+     * A CHATHISTORY reply batch opened for [target]. Its messages arrive as ordinary events with
+     * isHistory set; the open/close pair tells the ViewModel whether they fill a backfill request
+     * or are catch-up.
+     */
     data class HistoryBatchStart(
         val target: String,
         val label: String? = null,

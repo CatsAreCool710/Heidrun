@@ -36,10 +36,10 @@ data class EventPrefs(
     val smartFilter: Boolean = false,
 )
 
-/** Settings for one channel or query that apply on top of the app-wide ones. */
 /** What a conversation reads aloud, overriding the app-wide Read messages aloud. */
 enum class ChannelSpeech { ALL, MENTIONS, OFF }
 
+/** Settings for one channel or query that apply on top of the app-wide ones. */
 data class ChannelPrefs(
     /** No notifications from this buffer. Unread counts and highlight colours still show. */
     val muted: Boolean = false,

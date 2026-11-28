@@ -225,12 +225,6 @@ internal fun splitByUtf8Bytes(text: String, maxBytes: Int): List<String> {
 }
 
 /**
- * Build the lines that send [lines] to [target] as multiline BATCHes. An input line too long for
- * one PRIVMSG is split with `+draft/multiline-concat`. A message larger than one batch's
- * max-lines/max-bytes becomes consecutive batches; [openTags] (label, reply tag) go on the first
- * only.
- */
-/**
  * The (label, text) of each multiline batch in [wire], as [buildMultilineWireLines] writes them:
  * the label from the BATCH open's tags, and the text joined as the receiving side joins it, with
  * a line feed before each line not tagged as a continuation.
@@ -266,6 +260,12 @@ internal fun multilineBatchTexts(wire: List<String>): List<Pair<String?, String>
     return out
 }
 
+/**
+ * Build the lines that send [lines] to [target] as multiline BATCHes. An input line too long for
+ * one PRIVMSG is split with `+draft/multiline-concat`. A message larger than one batch's
+ * max-lines/max-bytes becomes consecutive batches; [openTags] (label, reply tag) go on the first
+ * only.
+ */
 internal fun buildMultilineWireLines(
     target: String,
     lines: List<String>,

@@ -233,10 +233,6 @@ class NotificationHelper(private val ctx: Context) {
     }
 
     /**
-     * Plays the sound the mention ([pm] false) or private message notifications make now, as
-     * the user may have changed it in Android's settings for the category, for Settings' Play.
-     */
-    /**
      * Plays the notification's sound as it will sound while Heydrun isn't open: at the
      * accessibility volume with that switch on, otherwise as the category plays. Returns false,
      * playing nothing, when silent mode or Do Not Disturb would keep it quiet, so the caller can
@@ -640,7 +636,6 @@ class NotificationHelper(private val ctx: Context) {
         return safePi { PendingIntent.getBroadcast(ctx, nextPiRequestCode(), i, flags) }
     }
 
-    /** "Notify list" alert: [nick] on [networkId] came online. Tapping opens a query with them. */
     /** [nick] was blocked by caller ID: an Accept action sends ACCEPT without opening the app. */
     fun notifyCallerIdBlocked(networkId: String, nick: String, networkName: String) {
         ensureChannels()
@@ -698,8 +693,6 @@ class NotificationHelper(private val ctx: Context) {
         return true
     }
 
-    /** Post a server/connection error notification. Opt-in per network (NetworkProfile.notifyOnErrors).
-     *  Uses a dedicated low-key channel and has no inline-reply action (you can't reply to an error). */
     /** A script's notification, in the Scripts category, opening [buffer]. */
     fun notifyScript(networkId: String, buffer: String, text: String, silent: Boolean = false) {
         ensureChannels()
@@ -715,6 +708,8 @@ class NotificationHelper(private val ctx: Context) {
         post(nextNotifId(), builder.build())
     }
 
+    /** Post a server/connection error notification. Opt-in per network (NetworkProfile.notifyOnErrors).
+     *  Uses a dedicated low-key channel and has no inline-reply action (you can't reply to an error). */
     fun notifyError(networkId: String, buffer: String, text: String, displayTitle: String = buffer, msgAnchor: String? = null) {
         ensureChannels()
         val builder = NotificationCompat.Builder(ctx, CH_ERROR)

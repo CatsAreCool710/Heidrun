@@ -1537,10 +1537,6 @@ internal fun IrcViewModel.append(
     }
 }
 
-/**
- * True the first time [key] is offered in a few seconds. A connection alert is copied into
- * every buffer of its network at once, so this keeps it to one reading.
- */
 /** How long after a typed command its local result lines are read out: see lastUserCommandAtMs. */
 private const val COMMAND_RESULT_WINDOW_MS = 3_000L
 
@@ -1595,6 +1591,10 @@ fun IrcViewModel.spokenMessage(m: UiMessage): String = speechFor(m.from, m.text,
 /** Says [text] now through the chosen speech engine, as for reviewing messages. */
 fun IrcViewModel.speakNow(text: String) = announceForScreenReader(text)
 
+/**
+ * True the first time [key] is offered in a few seconds. A connection alert is copied into
+ * every buffer of its network at once, so this keeps it to one reading.
+ */
 private fun IrcViewModel.firstConnAlert(key: String): Boolean {
     val now = System.currentTimeMillis()
     val prev = lastSpokenConnAlert.getAndSet(key to now)

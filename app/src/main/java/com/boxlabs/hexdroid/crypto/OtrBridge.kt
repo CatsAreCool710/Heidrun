@@ -346,10 +346,10 @@ class OtrBridge(
     }
 
     companion object {
-        /** The start of OTR's whitespace tag, which offers OTR inside an ordinary message. */
         /** Most pieces, and most characters, an incoming OTR message may be split into. */
         private const val MAX_FRAGMENTS = 64
         private const val MAX_ASSEMBLED_CHARS = 64 * 1024
+        /** The start of OTR's whitespace tag, which offers OTR inside an ordinary message. */
         private const val WHITESPACE_TAG = " \t  \t\t\t\t \t \t \t  "
 
         /** A fingerprint in five groups of eight, as other OTR clients show it. */

@@ -319,10 +319,6 @@ data class IrcConfig(
     }
 }
 
-/**
- * Bouncer protocol family. Determines how [IrcConfig.effectiveAuthIdentity] composes the
- * username/network/clientId fields into the SASL authcid and USER command.
- */
 /** How the login is composed for a bouncer. PLAIN: an IRC server, never treated as a bouncer, even when it looks like one. */
 enum class BouncerKind { NONE, SOJU, ZNC, GENERIC, PLAIN }
 

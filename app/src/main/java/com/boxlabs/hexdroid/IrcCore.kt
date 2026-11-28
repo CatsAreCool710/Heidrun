@@ -636,7 +636,6 @@ class IrcClient(val config: IrcConfig) {
      */
     @Volatile internal var refusedRefTypes: Set<String> = emptySet()
 
-    /** Clamp a desired CHATHISTORY count to the server's advertised limit, if any. */
     /** Max messages per CHATHISTORY request: the ISUPPORT token, else the capability's value. 0 = unknown. */
     private fun historyPageLimit(): Int {
         if (chatHistoryLimit > 0) return chatHistoryLimit
@@ -644,6 +643,7 @@ class IrcClient(val config: IrcConfig) {
         return fromCap?.trim()?.toIntOrNull()?.takeIf { it > 0 } ?: 0
     }
 
+    /** Clamp a desired CHATHISTORY count to the server's advertised limit, if any. */
     internal fun clampHistoryLimit(requested: Int): Int {
         val max = historyPageLimit()
         return if (max in 1 until requested) max else requested

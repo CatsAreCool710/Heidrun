@@ -31,7 +31,6 @@ interface ScriptBackend {
      */
     fun start(callbacks: EngineCallbacks, budget: Budget)
 
-    /** Evaluate one script's source under [name]. Errors must NOT escape, log and swallow. */
     /** Load a script. Returns null on success, or an error message for the UI. */
     fun loadScript(name: String, source: String): String?
 

@@ -261,7 +261,6 @@ class SettingsRepository(private val ctx: Context) {
     // Backup / Restore
     // -----------------------------------------------------------------------------------------
 
-    /** A network's passwords, as carried in an encrypted backup. */
     /**
      * What a backup keeps only when encrypted: the passwords, and the services login and
      * on-connect commands, which usually hold one ("/msg NickServ IDENTIFY ...").

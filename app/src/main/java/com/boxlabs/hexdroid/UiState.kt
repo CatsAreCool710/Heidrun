@@ -874,11 +874,6 @@ data class UiState(
 
     val screen: AppScreen = AppScreen.NETWORKS,
 
-    /**
-     * When the user taps a highlight/PM notification, the internal [UiMessage.id] of the
-     * triggering message is stored here so [ChatScreen] can scroll to and flash it.
-     * Cleared by [clearHighlightScroll] once the animation has been consumed.
-     */
     /** Stable anchor for scrolling to a notified message. Set by handleIntent() when the user
      *  taps a highlight/PM notification. Format: "msgid:<ircId>" or "ts:<sec>|<nick>|<text>". */
     val pendingHighlightAnchor: String? = null,

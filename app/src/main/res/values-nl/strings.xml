@@ -704,6 +704,8 @@
     <string name="networks_tag_no_tls">Geen TLS</string>
     <string name="networks_order">Volgorde</string>
     <string name="networks_move_up">Omhoog</string>
+    <string name="reorder_named">%1$s verplaatsen</string>
+    <string name="networks_moved_to">%1$s, positie %2$d van %3$d</string>
     <string name="networks_move_down">Omlaag</string>
     <string name="networks_empty_detail">Kies een netwerk om de details te zien</string>
 

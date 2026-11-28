@@ -115,6 +115,8 @@ internal fun SidebarDragHandle(
     onCancel: () -> Unit = onEnd,
     onMoveUp: () -> Unit = {},
     onMoveDown: () -> Unit = {},
+    /** The network it moves, so each handle is named for it rather than all "Drag to reorder". */
+    name: String = "",
 ) {
     // The gesture block is set up once and then outlives every recomposition, so it
     // reads the callbacks through state rather than capturing the first ones it saw,
@@ -125,12 +127,14 @@ internal fun SidebarDragHandle(
     val cancel by rememberUpdatedState(onCancel)
     val moveUpLabel = stringResource(R.string.networks_move_up)
     val moveDownLabel = stringResource(R.string.networks_move_down)
+    val handleLabel = if (name.isBlank()) stringResource(R.string.chat_drag_reorder) else stringResource(R.string.reorder_named, name)
     Box(
         modifier = Modifier
             .size(24.dp)
             .dpadReorder(onMoveUp = onMoveUp, onMoveDown = onMoveDown)
             // Screen readers can't drag, so the same moves are offered as actions.
             .semantics {
+                contentDescription = handleLabel
                 customActions = listOf(
                     CustomAccessibilityAction(moveUpLabel) { onMoveUp(); true },
                     CustomAccessibilityAction(moveDownLabel) { onMoveDown(); true },
@@ -153,7 +157,7 @@ internal fun SidebarDragHandle(
     ) {
         Icon(
             Icons.Default.DragHandle,
-            contentDescription = stringResource(R.string.chat_drag_reorder),
+            contentDescription = null,
             modifier = Modifier.size(14.dp),
             // Full strength: at half, it's about 2.3:1 on the light theme, too faint to find.
             tint = MaterialTheme.colorScheme.onSurfaceVariant

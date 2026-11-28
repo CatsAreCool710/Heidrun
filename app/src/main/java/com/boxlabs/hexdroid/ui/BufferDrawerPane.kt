@@ -454,7 +454,10 @@ fun BufferRow(
             }
         }
 
-        // One position up or down, for the D-pad
+        // One position up or down, for the D-pad and the screen reader's actions, which then
+        // hear where it went: nothing on screen says so but its place in the list.
+        val movedFormat = stringResource(R.string.networks_moved_to)
+        val view = androidx.compose.ui.platform.LocalView.current
         val stepNet: (String, Int) -> Unit = { movedId, delta ->
             val order = currentNetOrder
             val idx = order.indexOf(movedId)
@@ -465,6 +468,9 @@ fun BufferRow(
                 val moved = order.toMutableList().also { it.add(target, it.removeAt(idx)) }
                 reorderIndices(currentFullNetIds, moved, movedId)?.let { (from, to) ->
                     onReorderNetworks(from, to)
+                    val name = state.networks.firstOrNull { it.id == movedId }?.name.orEmpty()
+                    @Suppress("DEPRECATION")
+                    view.announceForAccessibility(String.format(movedFormat, name, target + 1, order.size))
                 }
             }
         }
@@ -684,6 +690,7 @@ fun BufferRow(
                                             onCancel = { reorder.cancel() },
                                             onMoveUp = { stepNet(rootNetId, -1) },
                                             onMoveDown = { stepNet(rootNetId, 1) },
+                                            name = state.networks.firstOrNull { it.id == rootNetId }?.name.orEmpty(),
                                         )
                                     }
                                 }
@@ -756,6 +763,7 @@ fun BufferRow(
                                         onCancel = { reorder.cancel() },
                                         onMoveUp = { stepNet(rootNetId, -1) },
                                         onMoveDown = { stepNet(rootNetId, 1) },
+                                        name = state.networks.firstOrNull { it.id == rootNetId }?.name.orEmpty(),
                                     )
                                 }
                             }

@@ -704,6 +704,8 @@
     <string name="networks_tag_no_tls">بدون TLS</string>
     <string name="networks_order">الترتيب</string>
     <string name="networks_move_up">تحريك لأعلى</string>
+    <string name="reorder_named">إعادة ترتيب %1$s</string>
+    <string name="networks_moved_to">%1$s، الموضع %2$d من %3$d</string>
     <string name="networks_move_down">تحريك لأسفل</string>
     <string name="networks_empty_detail">اختر شبكة لعرض تفاصيلها</string>
 

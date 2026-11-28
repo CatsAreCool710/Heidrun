@@ -704,6 +704,8 @@
     <string name="networks_tag_no_tls">Без TLS</string>
     <string name="networks_order">Порядок</string>
     <string name="networks_move_up">Перемістити вгору</string>
+    <string name="reorder_named">Перемістити %1$s</string>
+    <string name="networks_moved_to">%1$s, позиція %2$d з %3$d</string>
     <string name="networks_move_down">Перемістити вниз</string>
     <string name="networks_empty_detail">Виберіть мережу, щоб побачити її відомості</string>
 

@@ -704,6 +704,8 @@
     <string name="networks_tag_no_tls">Nincs TLS</string>
     <string name="networks_order">Sorrend</string>
     <string name="networks_move_up">Mozgatás fel</string>
+    <string name="reorder_named">%1$s áthelyezése</string>
+    <string name="networks_moved_to">%1$s, %2$d. hely a(z) %3$d közül</string>
     <string name="networks_move_down">Mozgatás le</string>
     <string name="networks_empty_detail">Válassz hálózatot a részletek megtekintéséhez</string>
 

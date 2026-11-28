@@ -691,6 +691,8 @@
     <string name="networks_tag_no_tls">No TLS</string>
     <string name="networks_order">Order</string>
     <string name="networks_move_up">Move up</string>
+    <string name="reorder_named">Reorder %1$s</string>
+    <string name="networks_moved_to">%1$s, position %2$d of %3$d</string>
     <string name="networks_move_down">Move down</string>
     <string name="networks_empty_detail">Choose a network to see its details</string>
 

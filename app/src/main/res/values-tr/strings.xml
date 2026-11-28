@@ -704,6 +704,8 @@
     <string name="networks_tag_no_tls">TLS yok</string>
     <string name="networks_order">Sıra</string>
     <string name="networks_move_up">Yukarı taşı</string>
+    <string name="reorder_named">%1$s ögesini taşı</string>
+    <string name="networks_moved_to">%1$s, %3$d içinde %2$d. sıra</string>
     <string name="networks_move_down">Aşağı taşı</string>
     <string name="networks_empty_detail">Ayrıntılarını görmek için bir ağ seçin</string>
 

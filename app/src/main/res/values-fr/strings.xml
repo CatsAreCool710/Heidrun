@@ -704,6 +704,8 @@
     <string name="networks_tag_no_tls">Sans TLS</string>
     <string name="networks_order">Ordre</string>
     <string name="networks_move_up">Monter</string>
+    <string name="reorder_named">Déplacer %1$s</string>
+    <string name="networks_moved_to">%1$s, position %2$d sur %3$d</string>
     <string name="networks_move_down">Descendre</string>
     <string name="networks_empty_detail">Choisissez un réseau pour voir ses détails</string>
 

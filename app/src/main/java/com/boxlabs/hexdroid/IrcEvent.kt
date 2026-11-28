@@ -572,6 +572,9 @@ data class Notice(
      * first. [failed] is set when the server refused it, with [code] and [description] from its
      * FAIL SEARCH.
      */
+    /** One line of soju's BouncerServ "network status", asked for quietly: [name] and whether it's turned off. */
+    data class SojuNetworkStatus(val name: String, val disabled: Boolean) : IrcEvent()
+
     data class SearchResults(
         val requestId: String,
         val hits: List<SearchHit>,

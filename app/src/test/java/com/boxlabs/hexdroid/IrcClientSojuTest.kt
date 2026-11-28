@@ -144,6 +144,26 @@ class IrcClientSojuTest {
     }
 
     @Test
+    fun sojusNetworkStatusLinesAreRead() {
+        assertEquals(IrcEvent.SojuNetworkStatus("libera", false), parseSojuNetworkStatusLine("libera [connected]: 12 channels"))
+        assertEquals(IrcEvent.SojuNetworkStatus("Libera", true), parseSojuNetworkStatusLine("Libera (irc.libera.chat) [disabled]"))
+        assertEquals(IrcEvent.SojuNetworkStatus("oftc", false), parseSojuNetworkStatusLine("oftc [disconnected, current]: dial tcp: i/o timeout"))
+        assertEquals(IrcEvent.SojuNetworkStatus("x", false), parseSojuNetworkStatusLine("x [connected as me2, current]: 3 channels"))
+        assertEquals(null, parseSojuNetworkStatusLine("updated network \"libera\""))
+    }
+
+    @Test
+    fun aStatusAskedForQuietlyIsReadNotShown() {
+        val h = soju()
+        h.sync("bound")
+        h.client.quietSojuStatusUntilMs = System.currentTimeMillis() + 10_000L
+        h.server.send(":BouncerServ!BouncerServ@BouncerServ PRIVMSG me :libera (irc.libera.chat) [disabled]")
+        h.await<IrcEvent.SojuNetworkStatus> { it.name == "libera" && it.disabled }
+        h.sync("after")
+        assertFalse(h.events.any { it is IrcEvent.Notice && "disabled" in it.text })
+    }
+
+    @Test
     fun aFlagNotSharedIsNotSubscribedTo() {
         val mutesOnly = soju(configure = { it.copy(sojuSharePins = false) })
         assertEquals("METADATA * SUB soju.im/muted", mutesOnly.server.expect { it.startsWith("METADATA") })

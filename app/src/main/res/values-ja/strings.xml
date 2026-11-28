@@ -1239,6 +1239,7 @@
     <string name="bouncer_networks_state_connected">接続済み</string>
     <string name="bouncer_networks_state_connecting">接続中</string>
     <string name="bouncer_networks_state_disconnected">切断</string>
+    <string name="bouncer_networks_state_off">オフ</string>
     <string name="lag_spoken">遅延 %1$s 秒</string>
     <string name="lag_not_measured">遅延はまだ測定されていません</string>
     <string name="bouncer_networks_state_unknown">不明</string>
@@ -1280,6 +1281,9 @@
     <string name="bouncer_net_cert_title">%1$s のログイン用証明書を作成しますか?</string>
     <string name="bouncer_net_cert_body">soju は %1$s に SASL EXTERNAL でログインするための新しい証明書を作り、既存のものを置き換えます。そのフィンガープリントはサーバーバッファーに表示されます。それをネットワーク上のアカウントに追加し (例: /msg NickServ CERT ADD とフィンガープリント)、再接続してください。</string>
     <string name="bouncer_net_cert_create">作成</string>
+    <string name="bouncer_net_auto_away">アプリ未接続時は離席…</string>
+    <string name="bouncer_net_auto_away_title">アプリ未接続時に %1$s で離席</string>
+    <string name="bouncer_net_auto_away_body">アプリが 1 つも接続していない間、soju は %1$s であなたを離席にし、接続すると戻します。オフにしない限りオンで、soju は現在の状態を示しません。</string>
     <string name="bouncer_serv_sent">soju に送りました。応答はサーバーバッファーにあります。</string>
 
     <!-- Bouncer-aware password field hint -->

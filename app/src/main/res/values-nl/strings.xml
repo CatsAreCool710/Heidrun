@@ -1239,6 +1239,7 @@
     <string name="bouncer_networks_state_connected">verbonden</string>
     <string name="bouncer_networks_state_connecting">verbinden</string>
     <string name="bouncer_networks_state_disconnected">verbroken</string>
+    <string name="bouncer_networks_state_off">Uitgeschakeld</string>
     <string name="lag_spoken">Vertraging %1$s seconden</string>
     <string name="lag_not_measured">Vertraging nog niet gemeten</string>
     <string name="bouncer_networks_state_unknown">onbekend</string>
@@ -1280,6 +1281,9 @@
     <string name="bouncer_net_cert_title">Aanmeldcertificaat maken voor %1$s?</string>
     <string name="bouncer_net_cert_body">soju maakt een nieuw certificaat om met SASL EXTERNAL aan te melden bij %1$s, in plaats van het bestaande, en de vingerafdruk verschijnt in de serverbuffer. Voeg die vingerafdruk toe aan je account op het netwerk, bijvoorbeeld met /msg NickServ CERT ADD en de vingerafdruk, en verbind opnieuw.</string>
     <string name="bouncer_net_cert_create">Maken</string>
+    <string name="bouncer_net_auto_away">Afwezig als er geen app verbonden is…</string>
+    <string name="bouncer_net_auto_away_title">Afwezig op %1$s als er geen app verbonden is</string>
+    <string name="bouncer_net_auto_away_body">soju markeert je op %1$s als afwezig zolang er geen app verbonden is, en terug zodra er een verbindt. Het staat aan tenzij het uitgezet is, en soju zegt niet hoe het nu staat.</string>
     <string name="bouncer_serv_sent">Naar soju gestuurd. Het antwoord staat in de serverbuffer.</string>
 
     <!-- Bouncer-aware password field hint -->

@@ -1239,6 +1239,7 @@
     <string name="bouncer_networks_state_connected">bağlı</string>
     <string name="bouncer_networks_state_connecting">bağlanıyor</string>
     <string name="bouncer_networks_state_disconnected">bağlantı kesildi</string>
+    <string name="bouncer_networks_state_off">Kapalı</string>
     <string name="lag_spoken">Gecikme %1$s saniye</string>
     <string name="lag_not_measured">Gecikme henüz ölçülmedi</string>
     <string name="bouncer_networks_state_unknown">bilinmiyor</string>
@@ -1280,6 +1281,9 @@
     <string name="bouncer_net_cert_title">%1$s için giriş sertifikası oluşturulsun mu?</string>
     <string name="bouncer_net_cert_body">soju, %1$s ağına SASL EXTERNAL ile girmek için var olanın yerine yeni bir sertifika oluşturur; parmak izi sunucu arabelleğinde görünür. Bu parmak izini ağdaki hesabınıza ekleyin, örneğin /msg NickServ CERT ADD ve parmak iziyle, sonra yeniden bağlanın.</string>
     <string name="bouncer_net_cert_create">Oluştur</string>
+    <string name="bouncer_net_auto_away">Hiçbir uygulama bağlı değilken uzakta…</string>
+    <string name="bouncer_net_auto_away_title">Hiçbir uygulama bağlı değilken %1$s ağında uzakta</string>
+    <string name="bouncer_net_auto_away_body">soju, %1$s ağında hiçbir uygulama bağlı değilken sizi uzakta, biri bağlanınca geri döndü olarak işaretler. Kapatılmadıkça açıktır ve soju şu anki durumunu söylemez.</string>
     <string name="bouncer_serv_sent">soju\'ya gönderildi. Yanıtı sunucu arabelleğinde.</string>
 
     <!-- Bouncer-aware password field hint -->

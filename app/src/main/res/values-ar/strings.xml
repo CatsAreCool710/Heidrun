@@ -1239,6 +1239,7 @@
     <string name="bouncer_networks_state_connected">متصل</string>
     <string name="bouncer_networks_state_connecting">جاري الاتصال</string>
     <string name="bouncer_networks_state_disconnected">غير متصل</string>
+    <string name="bouncer_networks_state_off">متوقفة</string>
     <string name="lag_spoken">التأخير %1$s ثانية</string>
     <string name="lag_not_measured">لم يُقَس التأخير بعد</string>
     <string name="bouncer_networks_state_unknown">غير معروف</string>
@@ -1280,6 +1281,9 @@
     <string name="bouncer_net_cert_title">إنشاء شهادة لتسجيل الدخول إلى %1$s؟</string>
     <string name="bouncer_net_cert_body">يصنع soju شهادة جديدة لتسجيل الدخول إلى %1$s بطريقة SASL EXTERNAL، بدلًا من أي شهادة لديه، وتظهر بصمتها في مخزن الخادم. أضف تلك البصمة إلى حسابك على الشبكة، مثلًا بالأمر ‎/msg NickServ CERT ADD متبوعًا بالبصمة، ثم أعد الاتصال.</string>
     <string name="bouncer_net_cert_create">إنشاء</string>
+    <string name="bouncer_net_auto_away">غائب حين لا يتصل أي تطبيق…</string>
+    <string name="bouncer_net_auto_away_title">غائب على %1$s حين لا يتصل أي تطبيق</string>
+    <string name="bouncer_net_auto_away_body">يضعك soju في حالة غياب على %1$s ما دام لا يتصل به أي تطبيق، ويعيدك حين يتصل أحدها. يكون مفعّلًا ما لم يُوقف، ولا يذكر soju حالته الآن.</string>
     <string name="bouncer_serv_sent">أُرسل إلى soju. ردّه في مخزن الخادم.</string>
 
     <!-- Bouncer-aware password field hint -->

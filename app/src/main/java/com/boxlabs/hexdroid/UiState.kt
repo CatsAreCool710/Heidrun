@@ -956,6 +956,8 @@ data class UiState(
      * bouncer's netid. Kept in sync with BOUNCER NETWORK and cleared when the connection drops.
      */
     val bouncerNetworks: Map<String, Map<String, BouncerUpstreamInfo>> = emptyMap(),
+    /** By bouncer profile, the names (lowercased) of the soju networks BouncerServ says are turned off. */
+    val sojuNetworksOff: Map<String, Set<String>> = emptyMap(),
 
     val plaintextWarningNetworkId: String? = null,
     /** Non-null when a connect attempt was blocked because ACCESS_LOCAL_NETWORK is not granted (API 37+). */

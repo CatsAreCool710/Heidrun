@@ -1239,6 +1239,7 @@
     <string name="bouncer_networks_state_connected">conectado</string>
     <string name="bouncer_networks_state_connecting">conectando</string>
     <string name="bouncer_networks_state_disconnected">desconectado</string>
+    <string name="bouncer_networks_state_off">Desactivada</string>
     <string name="lag_spoken">Retraso de %1$s segundos</string>
     <string name="lag_not_measured">Retraso aún sin medir</string>
     <string name="bouncer_networks_state_unknown">desconocido</string>
@@ -1280,6 +1281,9 @@
     <string name="bouncer_net_cert_title">¿Crear un certificado de inicio de sesión para %1$s?</string>
     <string name="bouncer_net_cert_body">soju crea un certificado nuevo para iniciar sesión en %1$s con SASL EXTERNAL, en lugar del que tenga, y su huella aparece en el búfer del servidor. Añade esa huella a tu cuenta en la red, por ejemplo con /msg NickServ CERT ADD y la huella, y vuelve a conectar.</string>
     <string name="bouncer_net_cert_create">Crear</string>
+    <string name="bouncer_net_auto_away">Ausente cuando no hay ninguna app conectada…</string>
+    <string name="bouncer_net_auto_away_title">Ausente en %1$s cuando no hay ninguna app conectada</string>
+    <string name="bouncer_net_auto_away_body">soju te marca como ausente en %1$s mientras no haya ninguna app conectada, y de vuelta cuando se conecte una. Está activado salvo que se desactive, y soju no dice cómo está ahora.</string>
     <string name="bouncer_serv_sent">Enviado a soju. Su respuesta está en el búfer del servidor.</string>
 
     <!-- Bouncer-aware password field hint -->

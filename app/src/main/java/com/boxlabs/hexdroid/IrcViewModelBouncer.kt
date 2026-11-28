@@ -24,6 +24,7 @@ import com.boxlabs.hexdroid.data.ChannelPrefsCodec
 import com.boxlabs.hexdroid.data.NetworkProfile
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -302,6 +303,27 @@ internal fun IrcViewModel.refreshBouncerNetworksImpl(parentNetId: String) {
         else st.copy(bouncerNetworks = st.bouncerNetworks + (parentNetId to emptyMap()))
     }
     viewModelScope.launch { runCatching { rt.client.sendRaw(cmd) } }
+    if (cmd == "BOUNCER LISTNETWORKS") requestSojuNetworkStatus(parentNetId)
+}
+
+/**
+ * Ask soju's BouncerServ for its network status in the background, for which networks are
+ * turned off, which the network list doesn't say. The answer is read, not shown.
+ */
+internal fun IrcViewModel.requestSojuNetworkStatus(parentNetId: String) {
+    val client = runtimes[parentNetId]?.client ?: return
+    _state.update { it.copy(sojuNetworksOff = it.sojuNetworksOff + (parentNetId to emptySet())) }
+    client.quietSojuStatusUntilMs = System.currentTimeMillis() + 10_000L
+    viewModelScope.launch { runCatching { client.privmsg("BouncerServ", "network status") } }
+}
+
+/** A soju network's status from [requestSojuNetworkStatus]. */
+internal fun IrcViewModel.noteSojuNetworkStatus(parentNetId: String, ev: IrcEvent.SojuNetworkStatus) {
+    val name = ev.name.lowercase(Locale.ROOT)
+    _state.update { st ->
+        val now = st.sojuNetworksOff[parentNetId].orEmpty()
+        st.copy(sojuNetworksOff = st.sojuNetworksOff + (parentNetId to if (ev.disabled) now + name else now - name))
+    }
 }
 
 /** See [IrcViewModel.cloneBouncerNetwork]. */
@@ -453,7 +475,10 @@ private suspend fun IrcViewModel.cloneUpstream(
 
 /** The client of [parentNetId]'s live soju connection, or null after saying why there is none. */
 private fun IrcViewModel.sojuControl(parentNetId: String): IrcClient? {
+    // As set, or as detection found it: a soju found by the default Server type is stored as
+    // an IRC server.
     val profile = _state.value.networks.firstOrNull { it.id == parentNetId }
+        ?.withDetectedBouncer(_state.value.connections[parentNetId]?.detectedBouncer)
     val rt = runtimes[parentNetId]
     if (profile?.bouncerKind != BouncerKind.SOJU || rt == null ||
         _state.value.connections[parentNetId]?.connected != true ||
@@ -795,6 +820,9 @@ internal fun bouncerServQuote(s: String): String = "\"" + s.replace("\\", "\\\\"
 /** BouncerServ: soju keeps connecting to network [name], or stops and stays off. */
 internal fun sojuEnableCommand(name: String, on: Boolean): String = "network update ${bouncerServQuote(name)} -enabled $on"
 
+/** BouncerServ: soju marks you away on network [name] while no client is connected, or doesn't. */
+internal fun sojuAutoAwayCommand(name: String, on: Boolean): String = "network update ${bouncerServQuote(name)} -auto-away $on"
+
 /** BouncerServ: soju logs in to network [name] with SASL PLAIN as [user]. */
 internal fun sojuSaslCommand(name: String, user: String, password: String): String =
     "sasl set-plain -network ${bouncerServQuote(name)} ${bouncerServQuote(user)} ${bouncerServQuote(password)}"
@@ -822,6 +850,10 @@ internal fun sojuCertCommands(name: String): List<String> =
  */
 fun IrcViewModel.sendBouncerServ(parentNetId: String, commands: List<String>) {
     val client = sojuControl(parentNetId) ?: return
-    viewModelScope.launch { runCatching { for (c in commands) client.privmsg("BouncerServ", c) } }
+    viewModelScope.launch {
+        runCatching { for (c in commands) client.privmsg("BouncerServ", c) }
+        // Turning a network on or off shows in its status, so ask again once soju has acted.
+        if (commands.any { " -enabled " in it }) { delay(1_500L); requestSojuNetworkStatus(parentNetId) }
+    }
     toastText(appContext.getString(R.string.bouncer_serv_sent))
 }

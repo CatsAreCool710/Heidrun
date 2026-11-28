@@ -2682,7 +2682,7 @@ fun startAddNetwork() {
             is IrcEvent.TryAgain -> handleChannelEvent(netId, ev)
             is IrcEvent.Chghost, is IrcEvent.AccountChanged, is IrcEvent.Setname,
             is IrcEvent.InviteReceived, is IrcEvent.ServerError, is IrcEvent.AwayChanged,
-            is IrcEvent.CapNew, is IrcEvent.CapDel, is IrcEvent.BouncerNetwork,
+            is IrcEvent.CapNew, is IrcEvent.CapDel, is IrcEvent.BouncerNetwork, is IrcEvent.SojuNetworkStatus,
             is IrcEvent.MonitorStatus, is IrcEvent.CallerIdBlocked, is IrcEvent.ReadMarker, is IrcEvent.HistoryRequestFailed,
             is IrcEvent.SelfAwayChanged, is IrcEvent.HistoryBatchStart, is IrcEvent.HistoryBatchEnd,
             is IrcEvent.JoinHistoryWanted, is IrcEvent.HistoryTarget, is IrcEvent.OutgoingEcho,

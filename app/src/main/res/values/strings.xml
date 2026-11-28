@@ -1223,6 +1223,7 @@
     <string name="bouncer_networks_state_connected">connected</string>
     <string name="bouncer_networks_state_connecting">connecting</string>
     <string name="bouncer_networks_state_disconnected">disconnected</string>
+    <string name="bouncer_networks_state_off">Turned off</string>
     <string name="lag_spoken">Lag %1$s seconds</string>
     <string name="lag_not_measured">Lag not measured yet</string>
     <string name="bouncer_networks_state_unknown">unknown</string>
@@ -1264,6 +1265,9 @@
     <string name="bouncer_net_cert_title">Create a login certificate for %1$s?</string>
     <string name="bouncer_net_cert_body">soju makes a new certificate for logging in to %1$s with SASL EXTERNAL, replacing any it has, and its fingerprint appears in the server buffer. Add that fingerprint to your account on the network, such as with /msg NickServ CERT ADD and the fingerprint, then reconnect.</string>
     <string name="bouncer_net_cert_create">Create</string>
+    <string name="bouncer_net_auto_away">Away when no app is connected…</string>
+    <string name="bouncer_net_auto_away_title">Away on %1$s when no app is connected</string>
+    <string name="bouncer_net_auto_away_body">soju marks you away on %1$s while no app is connected to it, and back when one connects. It\'s on unless turned off, and soju doesn\'t say which it is now.</string>
     <string name="bouncer_serv_sent">Sent to soju. Its answer is in the server buffer.</string>
 
     <!-- Bouncer-aware password field hint -->

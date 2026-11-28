@@ -1239,6 +1239,7 @@
     <string name="bouncer_networks_state_connected">połączony</string>
     <string name="bouncer_networks_state_connecting">łączenie</string>
     <string name="bouncer_networks_state_disconnected">rozłączony</string>
+    <string name="bouncer_networks_state_off">Wyłączona</string>
     <string name="lag_spoken">Opóźnienie %1$s s</string>
     <string name="lag_not_measured">Opóźnienie jeszcze niezmierzone</string>
     <string name="bouncer_networks_state_unknown">nieznany</string>
@@ -1280,6 +1281,9 @@
     <string name="bouncer_net_cert_title">Utworzyć certyfikat logowania do %1$s?</string>
     <string name="bouncer_net_cert_body">soju tworzy nowy certyfikat do logowania do %1$s przez SASL EXTERNAL, zastępując dotychczasowy, a jego odcisk pojawia się w buforze serwera. Dodaj ten odcisk do konta w sieci, np. /msg NickServ CERT ADD z odciskiem, i połącz się ponownie.</string>
     <string name="bouncer_net_cert_create">Utwórz</string>
+    <string name="bouncer_net_auto_away">Zaraz wracam, gdy żadna aplikacja nie jest połączona…</string>
+    <string name="bouncer_net_auto_away_title">Zaraz wracam w %1$s, gdy żadna aplikacja nie jest połączona</string>
+    <string name="bouncer_net_auto_away_body">soju oznacza cię w %1$s jako nieobecnego, gdy żadna aplikacja nie jest połączona, i jako obecnego, gdy któraś się połączy. Jest włączone, chyba że je wyłączysz, a soju nie mówi, jak jest teraz.</string>
     <string name="bouncer_serv_sent">Wysłano do soju. Odpowiedź jest w buforze serwera.</string>
 
     <!-- Bouncer-aware password field hint -->

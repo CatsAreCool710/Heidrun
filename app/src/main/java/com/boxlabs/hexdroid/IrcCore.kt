@@ -1213,6 +1213,8 @@ class IrcClient(val config: IrcConfig) {
     internal val searchBatches = mutableMapOf<String, SearchBatch>()
     /** Open soju.im/client-cert batches, with how many certificates each has listed so far. */
     internal val clientCertBatches = mutableMapOf<String, Int>()
+    /** Until when (epoch ms) BouncerServ's "network status" lines are read, not shown: we asked for them. */
+    @Volatile internal var quietSojuStatusUntilMs = 0L
 
     /** Open netsplit/netjoin batch IDs → "netsplit" / "netjoin". */
     internal val openNetsplitBatches = mutableMapOf<String, String>()

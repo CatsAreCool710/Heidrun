@@ -527,6 +527,7 @@ private fun NetworkDetailPane(
                 upstreams = state.bouncerNetworks[profile.id] ?: emptyMap(),
                 existingProfiles = state.networks,
                 actions = bouncerActions,
+                offNames = state.sojuNetworksOff[profile.id],
             )
         }
 

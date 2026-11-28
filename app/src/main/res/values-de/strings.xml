@@ -1239,6 +1239,7 @@
     <string name="bouncer_networks_state_connected">verbunden</string>
     <string name="bouncer_networks_state_connecting">verbindet</string>
     <string name="bouncer_networks_state_disconnected">getrennt</string>
+    <string name="bouncer_networks_state_off">Ausgeschaltet</string>
     <string name="lag_spoken">Verzögerung %1$s Sekunden</string>
     <string name="lag_not_measured">Verzögerung noch nicht gemessen</string>
     <string name="bouncer_networks_state_unknown">unbekannt</string>
@@ -1280,6 +1281,9 @@
     <string name="bouncer_net_cert_title">Anmeldezertifikat für %1$s erstellen?</string>
     <string name="bouncer_net_cert_body">soju erstellt ein neues Zertifikat für die Anmeldung bei %1$s mit SASL EXTERNAL und ersetzt ein vorhandenes; sein Fingerabdruck erscheint im Server-Puffer. Füge ihn deinem Konto im Netzwerk hinzu, etwa mit /msg NickServ CERT ADD und dem Fingerabdruck, und verbinde dich neu.</string>
     <string name="bouncer_net_cert_create">Erstellen</string>
+    <string name="bouncer_net_auto_away">Abwesend, wenn keine App verbunden ist…</string>
+    <string name="bouncer_net_auto_away_title">Abwesend auf %1$s, wenn keine App verbunden ist</string>
+    <string name="bouncer_net_auto_away_body">soju markiert dich auf %1$s als abwesend, solange keine App verbunden ist, und als zurück, sobald sich eine verbindet. Es ist an, wenn es nicht ausgeschaltet wurde; soju sagt nicht, wie es gerade steht.</string>
     <string name="bouncer_serv_sent">An soju gesendet. Die Antwort steht im Server-Puffer.</string>
 
     <!-- Bouncer-aware password field hint -->

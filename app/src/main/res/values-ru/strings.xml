@@ -1239,6 +1239,7 @@
     <string name="bouncer_networks_state_connected">подключено</string>
     <string name="bouncer_networks_state_connecting">подключение</string>
     <string name="bouncer_networks_state_disconnected">отключено</string>
+    <string name="bouncer_networks_state_off">Выключена</string>
     <string name="lag_spoken">Задержка %1$s с</string>
     <string name="lag_not_measured">Задержка ещё не измерена</string>
     <string name="bouncer_networks_state_unknown">неизвестно</string>
@@ -1280,6 +1281,9 @@
     <string name="bouncer_net_cert_title">Создать сертификат для входа в %1$s?</string>
     <string name="bouncer_net_cert_body">soju создаёт новый сертификат для входа в %1$s через SASL EXTERNAL вместо прежнего, а его отпечаток появляется в буфере сервера. Добавьте этот отпечаток в свою учётную запись в сети, например командой /msg NickServ CERT ADD с отпечатком, и переподключитесь.</string>
     <string name="bouncer_net_cert_create">Создать</string>
+    <string name="bouncer_net_auto_away">Отошёл, когда нет подключённых приложений…</string>
+    <string name="bouncer_net_auto_away_title">Отошёл в %1$s, когда нет подключённых приложений</string>
+    <string name="bouncer_net_auto_away_body">soju отмечает вас отошедшим в %1$s, пока не подключено ни одно приложение, и вернувшимся, когда подключится. Включено, если не выключено, а soju не сообщает, как сейчас.</string>
     <string name="bouncer_serv_sent">Отправлено в soju. Ответ — в буфере сервера.</string>
 
     <!-- Bouncer-aware password field hint -->

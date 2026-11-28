@@ -1239,6 +1239,7 @@
     <string name="bouncer_networks_state_connected">kapcsolódva</string>
     <string name="bouncer_networks_state_connecting">kapcsolódás</string>
     <string name="bouncer_networks_state_disconnected">lecsatlakozva</string>
+    <string name="bouncer_networks_state_off">Kikapcsolva</string>
     <string name="lag_spoken">Késés: %1$s másodperc</string>
     <string name="lag_not_measured">A késés még nincs mérve</string>
     <string name="bouncer_networks_state_unknown">ismeretlen</string>
@@ -1280,6 +1281,9 @@
     <string name="bouncer_net_cert_title">Létrehozol bejelentkezési tanúsítványt ehhez: %1$s?</string>
     <string name="bouncer_net_cert_body">A soju új tanúsítványt készít a SASL EXTERNAL bejelentkezéshez ide: %1$s, a meglévő helyett, és az ujjlenyomata megjelenik a szerver pufferében. Add hozzá ezt az ujjlenyomatot a hálózati fiókodhoz, például: /msg NickServ CERT ADD és az ujjlenyomat, majd csatlakozz újra.</string>
     <string name="bouncer_net_cert_create">Létrehozás</string>
+    <string name="bouncer_net_auto_away">Távol, ha nincs csatlakozott alkalmazás…</string>
+    <string name="bouncer_net_auto_away_title">Távol itt: %1$s, ha nincs csatlakozott alkalmazás</string>
+    <string name="bouncer_net_auto_away_body">A soju távollévőnek jelöl itt: %1$s, amíg nincs csatlakozott alkalmazás, és visszatértnek, amikor egy csatlakozik. Bekapcsolva van, hacsak ki nem kapcsolták, és a soju nem mondja meg, most melyik.</string>
     <string name="bouncer_serv_sent">Elküldve a sojunak. A válasza a szerver pufferében van.</string>
 
     <!-- Bouncer-aware password field hint -->

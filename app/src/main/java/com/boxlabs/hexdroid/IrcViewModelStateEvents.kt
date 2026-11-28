@@ -194,6 +194,7 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
         is IrcEvent.BouncerNetwork -> handleBouncerNetwork(netId, ev)
         is IrcEvent.BouncerCommandResult -> handleBouncerCommandResult(netId, ev)
         is IrcEvent.SearchResults -> handleSearchResults(ev)
+        is IrcEvent.SojuNetworkStatus -> noteSojuNetworkStatus(netId, ev)
         is IrcEvent.MetadataSubscribed -> when (ev.key) {
             SOJU_MUTED_KEY -> finishMuteSync(netId)
             SOJU_PINNED_KEY -> finishPinSync(netId)

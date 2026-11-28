@@ -1239,6 +1239,7 @@
     <string name="bouncer_networks_state_connected">connecté</string>
     <string name="bouncer_networks_state_connecting">connexion</string>
     <string name="bouncer_networks_state_disconnected">déconnecté</string>
+    <string name="bouncer_networks_state_off">Désactivé</string>
     <string name="lag_spoken">Latence de %1$s secondes</string>
     <string name="lag_not_measured">Latence pas encore mesurée</string>
     <string name="bouncer_networks_state_unknown">inconnu</string>
@@ -1280,6 +1281,9 @@
     <string name="bouncer_net_cert_title">Créer un certificat de connexion pour %1$s ?</string>
     <string name="bouncer_net_cert_body">soju crée un nouveau certificat pour se connecter à %1$s avec SASL EXTERNAL, à la place de celui qu\'il a, et son empreinte s\'affiche dans le tampon du serveur. Ajoutez cette empreinte à votre compte sur le réseau, par exemple avec /msg NickServ CERT ADD suivi de l\'empreinte, puis reconnectez-vous.</string>
     <string name="bouncer_net_cert_create">Créer</string>
+    <string name="bouncer_net_auto_away">Absent quand aucune app n\'est connectée…</string>
+    <string name="bouncer_net_auto_away_title">Absent sur %1$s quand aucune app n\'est connectée</string>
+    <string name="bouncer_net_auto_away_body">soju vous marque absent sur %1$s tant qu\'aucune app n\'y est connectée, et de retour dès qu\'une se connecte. C\'est activé sauf si on le désactive, et soju n\'indique pas l\'état actuel.</string>
     <string name="bouncer_serv_sent">Envoyé à soju. Sa réponse est dans le tampon du serveur.</string>
 
     <!-- Bouncer-aware password field hint -->

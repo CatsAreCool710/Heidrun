@@ -101,6 +101,8 @@ internal fun BouncerNetworksSection(
     upstreams: Map<String, BouncerUpstreamInfo>,
     existingProfiles: List<NetworkProfile>,
     actions: BouncerNetworkActions,
+    /** soju's networks BouncerServ says are turned off, lowercased; null before it has said. */
+    offNames: Set<String>? = null,
 ) {
     // Stable order: name (blank counts as none), case-folded, then id.
     val sortedUpstreams = upstreams.values.sortedWith(
@@ -119,6 +121,7 @@ internal fun BouncerNetworksSection(
     var saslName by rememberSaveable { mutableStateOf<String?>(null) }
     var commandsName by rememberSaveable { mutableStateOf<String?>(null) }
     var certName by rememberSaveable { mutableStateOf<String?>(null) }
+    var awayName by rememberSaveable { mutableStateOf<String?>(null) }
 
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -188,6 +191,8 @@ internal fun BouncerNetworksSection(
                         onSasl = { saslName = upstreamName },
                         onCommands = { commandsName = upstreamName },
                         onCert = { certName = upstreamName },
+                        onAway = { awayName = upstreamName },
+                        turnedOff = upstreamName?.lowercase(java.util.Locale.ROOT)?.let { n -> offNames?.contains(n) },
                     )
                 }
             }
@@ -232,6 +237,30 @@ internal fun BouncerNetworksSection(
             name = name,
             onSave = { lines -> commandsName = null; actions.serv(parent.id, listOf(com.boxlabs.hexdroid.sojuConnectCommandsCommand(name, lines))) },
             onDismiss = { commandsName = null },
+        )
+    }
+    awayName?.let { name ->
+        AlertDialog(
+            onDismissRequest = { awayName = null },
+            title = { Text(stringResource(R.string.bouncer_net_auto_away_title, name)) },
+            text = { Text(stringResource(R.string.bouncer_net_auto_away_body, name)) },
+            confirmButton = {
+                TextButton(
+                    onClick = { awayName = null; actions.serv(parent.id, listOf(com.boxlabs.hexdroid.sojuAutoAwayCommand(name, true))) },
+                    modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
+                ) { Text(stringResource(R.string.bouncer_net_turn_on)) }
+            },
+            dismissButton = {
+                Row {
+                    TextButton(
+                        onClick = { awayName = null; actions.serv(parent.id, listOf(com.boxlabs.hexdroid.sojuAutoAwayCommand(name, false))) },
+                        modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
+                    ) { Text(stringResource(R.string.bouncer_net_turn_off)) }
+                    TextButton(onClick = { awayName = null }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
+                        Text(stringResource(R.string.cancel))
+                    }
+                }
+            },
         )
     }
     certName?.let { name ->
@@ -282,6 +311,9 @@ private fun BouncerUpstreamRow(
     onSasl: () -> Unit = {},
     onCommands: () -> Unit = {},
     onCert: () -> Unit = {},
+    onAway: () -> Unit = {},
+    /** Whether BouncerServ says this network is turned off; null when it hasn't said. */
+    turnedOff: Boolean? = null,
 ) {
     val name = upstream.name?.takeIf { it.isNotBlank() }
     Row(
@@ -298,7 +330,7 @@ private fun BouncerUpstreamRow(
                 overflow = TextOverflow.Ellipsis,
             )
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                BouncerStatePill(state = upstream.state)
+                BouncerStatePill(state = if (turnedOff == true) "off" else upstream.state)
                 val address = upstreamAddress(upstream)
                 if (address != null) {
                     Text(
@@ -341,9 +373,8 @@ private fun BouncerUpstreamRow(
                 DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                     // BouncerServ names the network, so these need one.
                     if (name != null) {
-                        // soju doesn't say whether a network is turned off, only that it's
-                        // disconnected, so that's when Turn on is offered.
-                        val off = upstream.state == "disconnected"
+                        // Off as BouncerServ's status says; before it has, a disconnected one.
+                        val off = turnedOff ?: (upstream.state == "disconnected")
                         DropdownMenuItem(
                             text = { Text(stringResource(if (off) R.string.bouncer_net_turn_on else R.string.bouncer_net_turn_off)) },
                             onClick = { menu = false; onTurn(off) },
@@ -351,6 +382,7 @@ private fun BouncerUpstreamRow(
                         DropdownMenuItem(text = { Text(stringResource(R.string.bouncer_net_sasl)) }, onClick = { menu = false; onSasl() })
                         DropdownMenuItem(text = { Text(stringResource(R.string.bouncer_net_commands)) }, onClick = { menu = false; onCommands() })
                         DropdownMenuItem(text = { Text(stringResource(R.string.bouncer_net_cert)) }, onClick = { menu = false; onCert() })
+                        DropdownMenuItem(text = { Text(stringResource(R.string.bouncer_net_auto_away)) }, onClick = { menu = false; onAway() })
                     }
                     DropdownMenuItem(
                         text = { Text(stringResource(R.string.edit)) },
@@ -395,6 +427,11 @@ private fun BouncerStatePill(state: String?) {
             stringResource(R.string.bouncer_networks_state_connecting),
             Color(0xFFF9A825),
             Color.Black
+        )
+        "off" -> Triple(
+            stringResource(R.string.bouncer_networks_state_off),
+            MaterialTheme.colorScheme.surfaceVariant,
+            MaterialTheme.colorScheme.onSurfaceVariant
         )
         "disconnected" -> Triple(
             stringResource(R.string.bouncer_networks_state_disconnected),

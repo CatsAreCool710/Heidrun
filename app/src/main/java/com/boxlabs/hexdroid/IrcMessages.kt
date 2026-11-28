@@ -126,6 +126,10 @@ internal suspend fun IrcClient.onPrivmsg(
                 send(IrcEvent.SendResolved(listOf(ownSend.id), failed = false))
             }
             if (target.equals("*playback", ignoreCase = true)) return
+            // soju echoes the network status we asked for in the background.
+            if (target.equals("BouncerServ", ignoreCase = true) && textRaw == "network status" &&
+                System.currentTimeMillis() < quietSojuStatusUntilMs
+            ) return
             send(IrcEvent.Notice(
                 from = from,
                 target = "*server*",
@@ -154,6 +158,11 @@ internal suspend fun IrcClient.onPrivmsg(
         // Bouncer pseudo-users (ZNC modules, whose nicks start with '*', and soju's
         // BouncerServ) go to the server buffer rather than opening a query.
         if (isBouncer && !isChannelName(target) && isBouncerPseudoUser(from)) {
+            // The network status asked for in the background: read, not shown.
+            if (from.equals("BouncerServ", ignoreCase = true) && System.currentTimeMillis() < quietSojuStatusUntilMs) {
+                parseSojuNetworkStatusLine(textRaw)?.let { send(it); return }
+                if (textRaw.startsWith("No network configured")) return
+            }
             // ZNC discover-and-clone: opportunistically scrape any `*status` reply
             // for ListNetworks rows.
             if ((config.bouncerKind == BouncerKind.ZNC || detectedBouncer == BouncerKind.ZNC) && from.equals("*status", ignoreCase = true)) {
@@ -683,4 +692,20 @@ internal fun maskBouncerSecrets(target: String, text: String): String = when {
     target.equals("*push", ignoreCase = true) -> ZNC_PUSH_SECRET.replace(text) { it.groupValues[1] + MASK }
     target.equals("*controlpanel", ignoreCase = true) -> ZNC_SET_PASSWORD.replace(text) { it.groupValues[1] + MASK }
     else -> text
+}
+
+/** One of soju's network statuses: connected (maybe "as <nick>"), disabled, disconnected or current. */
+private const val SOJU_STATUS = """(?:connected(?: as [^,\]]+)?|disabled|disconnected|current)"""
+private val SOJU_STATUS_LINE = Regex("""^(.+?) \[($SOJU_STATUS(?:, $SOJU_STATUS)*)\](?:: .*)?$""")
+
+/**
+ * A line of BouncerServ's "network status", as soju writes it: `name [statuses]: details`, the
+ * name followed by ` (address)` when the two differ. Null for any other line.
+ */
+internal fun parseSojuNetworkStatusLine(line: String): IrcEvent.SojuNetworkStatus? {
+    val m = SOJU_STATUS_LINE.matchEntire(line.trim()) ?: return null
+    var name = m.groupValues[1]
+    if (name.endsWith(")")) name.lastIndexOf(" (").takeIf { it > 0 }?.let { name = name.substring(0, it) }
+    val statuses = m.groupValues[2].split(", ")
+    return IrcEvent.SojuNetworkStatus(name, disabled = "disabled" in statuses)
 }

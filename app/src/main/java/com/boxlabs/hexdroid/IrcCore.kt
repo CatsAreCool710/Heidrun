@@ -3111,7 +3111,9 @@ class IrcClient(val config: IrcConfig) {
 			// BoringSSL "Success" error causes a second SSLException that can confuse
 			// the reconnect state machine on some devices. Safe to skip on error paths
 			// because the server will time out the half-open session anyway.
-			if (userClosing) {
+			// Not on a socket disconnect() has already closed: setting a timeout on a closed TLS
+			// socket aborts the whole app inside Conscrypt, past runCatching's reach.
+			if (userClosing && !s.isClosed) {
 				runCatching {
 					(s as? SSLSocket)?.let { ssl ->
 						ssl.soTimeout = 2_000  // don't hang waiting for close_notify echo

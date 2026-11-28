@@ -1,0 +1,173 @@
+/*
+* HexDroidIRC - An IRC Client for Android
+* Copyright (C) 2026 boxlabs
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*
+* You should have received a copy of the GNU General Public License
+* along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+package com.boxlabs.hexdroid
+
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+
+/**
+ * A ZNC push setup waiting on ZNC: first for *status ListMods, to see whether znc-push is
+ * loaded and how, then, if it had to be loaded, for LoadMod's answer.
+ */
+internal class ZncPushSetup {
+    enum class Phase { LISTING, LOADING }
+    enum class Section { GLOBAL, USER, NETWORK }
+    var phase = Phase.LISTING
+    /** The ListMods table being read, from the heading before it. */
+    var section: Section? = null
+    var loadedForUser = false
+    var loadedForNetwork = false
+    var timer: Job? = null
+}
+
+/** How long to wait for ZNC to start answering, or for LoadMod's answer. */
+private const val ZNC_PUSH_NO_ANSWER_MS = 15_000L
+/** ListMods has no last line, so it's taken as done once *status has been quiet this long. */
+private const val ZNC_PUSH_LIST_QUIET_MS = 2_000L
+/** znc-push's own name in a ListMods row, as a whole word. */
+private val ZNC_PUSH_ROW = Regex("(^|[^A-Za-z0-9_-])push([^A-Za-z0-9_-]|$)")
+
+/** Said in [netId]'s server buffer, and as a toast for the network settings the button is on. */
+internal fun IrcViewModel.zncPushSay(netId: String, text: String) {
+    append(bufKey(netId, "*server*"), from = null, text = "*** $text", isLocal = true, doNotify = false)
+    toastText(text)
+}
+
+/**
+ * Start setting up [netId]'s ZNC push module: ask *status which modules are loaded, and carry
+ * on from its answer in [onZncPushSetupReply].
+ */
+internal fun IrcViewModel.startZncPushSetup(netId: String) {
+    val c = runtimes[netId]?.client ?: run { zncPushSay(netId, appContext.getString(R.string.vm_not_connected)); return }
+    zncPushSetups.remove(netId)?.timer?.cancel()
+    val setup = ZncPushSetup()
+    zncPushSetups[netId] = setup
+    zncPushSay(netId, appContext.getString(R.string.push_znc_checking))
+    armZncPushTimer(netId, setup, ZNC_PUSH_NO_ANSWER_MS)
+    viewModelScope.launch { runCatching { c.privmsg("*status", "ListMods") } }
+}
+
+private fun IrcViewModel.armZncPushTimer(netId: String, setup: ZncPushSetup, ms: Long) {
+    setup.timer?.cancel()
+    setup.timer = viewModelScope.launch {
+        delay(ms)
+        if (zncPushSetups[netId] !== setup) return@launch
+        // ListMods has finished once a heading was read and *status went quiet.
+        if (setup.phase == ZncPushSetup.Phase.LISTING && setup.section != null) {
+            decideZncPush(netId, setup)
+        } else {
+            zncPushSetups.remove(netId)
+            zncPushSay(netId, appContext.getString(R.string.push_znc_no_answer))
+        }
+    }
+}
+
+/**
+ * A line from [from] on [netId] while its ZNC push setup waits: ListMods' headings and rows,
+ * or LoadMod's answer. Only ZNC's English is understood; anything else ends in the no-answer
+ * message, which points to setting it up by hand.
+ */
+internal fun IrcViewModel.onZncPushSetupReply(netId: String, from: String, raw: String) {
+    val setup = zncPushSetups[netId] ?: return
+    if (!from.equals("*status", ignoreCase = true)) return
+    val text = stripIrcFormatting(raw).trim()
+    when (setup.phase) {
+        ZncPushSetup.Phase.LISTING -> {
+            when {
+                text.startsWith("Global modules:") || text == "No global modules loaded." ->
+                    setup.section = ZncPushSetup.Section.GLOBAL
+                text.startsWith("User modules:") || text == "Your user has no modules loaded." ->
+                    setup.section = ZncPushSetup.Section.USER
+                text.startsWith("Network modules:") || text == "This network has no modules loaded." ->
+                    setup.section = ZncPushSetup.Section.NETWORK
+                ZNC_PUSH_ROW.containsMatchIn(text) -> when (setup.section) {
+                    ZncPushSetup.Section.USER -> setup.loadedForUser = true
+                    ZncPushSetup.Section.NETWORK -> setup.loadedForNetwork = true
+                    else -> Unit
+                }
+            }
+            when {
+                // The network's table comes last, so an empty one is the end.
+                text == "This network has no modules loaded." -> decideZncPush(netId, setup)
+                setup.section != null -> armZncPushTimer(netId, setup, ZNC_PUSH_LIST_QUIET_MS)
+            }
+        }
+        ZncPushSetup.Phase.LOADING -> when {
+            text.startsWith("Loaded module push") -> configureZncPush(netId, setup)
+            text.startsWith("Unable to load") -> {
+                setup.timer?.cancel()
+                zncPushSetups.remove(netId)
+                zncPushSay(netId, appContext.getString(R.string.push_znc_load_failed, text))
+            }
+        }
+    }
+}
+
+/** With what's loaded known: configure push, load it for this network first, or stop. */
+private fun IrcViewModel.decideZncPush(netId: String, setup: ZncPushSetup) {
+    setup.timer?.cancel()
+    when {
+        // Its settings are shared by every network on the account; changing them from here
+        // would point all of them at this one.
+        setup.loadedForUser -> {
+            zncPushSetups.remove(netId)
+            zncPushSay(netId, appContext.getString(R.string.push_znc_user_wide))
+        }
+        setup.loadedForNetwork -> configureZncPush(netId, setup)
+        else -> {
+            val c = runtimes[netId]?.client ?: run { zncPushSetups.remove(netId); return }
+            setup.phase = ZncPushSetup.Phase.LOADING
+            zncPushSay(netId, appContext.getString(R.string.push_znc_loading))
+            armZncPushTimer(netId, setup, ZNC_PUSH_NO_ANSWER_MS)
+            // A plain LoadMod loads znc-push for this network, its default.
+            viewModelScope.launch { runCatching { c.privmsg("*status", "LoadMod push") } }
+        }
+    }
+}
+
+/**
+ * Send znc-push its settings. The service goes last: until it's set, znc-push reports an
+ * error to *push for every highlight, and with it set before the address, for each one
+ * that came in between.
+ */
+private fun IrcViewModel.configureZncPush(netId: String, setup: ZncPushSetup) {
+    setup.timer?.cancel()
+    zncPushSetups.remove(netId)
+    val c = runtimes[netId]?.client ?: return
+    val pm = com.boxlabs.hexdroid.push.WebPushManager
+    val endpoint = pm.zncEndpoint(appContext) ?: return
+    val s = _state.value.settings
+    val uri = zncPushUri(endpoint, pm.zncSecret(appContext), netId, withText = s.zncPushText)
+    viewModelScope.launch {
+        runCatching {
+            c.privmsg("*push", "set message_uri $uri")
+            c.privmsg("*push", "set message_uri_post yes")
+            // Only while no client is connected: Heydrun tells you itself while it is, and a
+            // ZNC push has no message id to tell the two apart.
+            c.privmsg("*push", "set client_count_less_than 1")
+            // With the text asked for: znc-push cuts {message} to message_length, 100 by
+            // default; the length chosen in Settings, 300 unless changed.
+            if (s.zncPushText) c.privmsg("*push", "set message_length ${s.zncPushTextLength.coerceIn(50, 1000)}")
+            c.privmsg("*push", "set service url")
+        }
+        zncPushSay(netId, appContext.getString(R.string.push_znc_sent))
+    }
+}

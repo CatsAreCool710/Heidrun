@@ -346,6 +346,8 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
             // Drop empty-bodied notices, as for PRIVMSG above; encoding-mangled but non-empty
             // text is kept.
             if (ev.text.isEmpty()) return
+            // ZNC's answers while push is being set up, which are shown as usual too.
+            if (!ev.isHistory && zncPushSetups.isNotEmpty()) onZncPushSetupReply(netId, ev.from, ev.text)
             val st = _state.value
             val suppressUnread = ev.isHistory && !st.settings.ircHistoryCountsAsUnread
             if (!ev.isServer && isIgnoredSender(netId, ev.from, IgnoreType.NOTICES)) return

@@ -2502,10 +2502,15 @@
     <string name="vm_ev_has_quit_nohost">%1$s çıkış yaptı</string>
     <string name="push_encrypted">Şifreli mesaj</string>
     <string name="network_znc_push">Anlık bildirimleri ayarla</string>
-    <string name="network_znc_push_desc">Ayarları ZNC\'nin push modülüne gönderir; böylece biri sizden bahsettiğinde veya özel mesaj attığında, Heydrun kapalıyken bile ZNC push uygulamanız üzerinden Heydrun\'a ulaşabilir. Önce modülü ZNC\'de /msg *status loadmod push ile yükleyin. Bu bildirimler soju\'nunkiler gibi şifreli değildir, bu yüzden Heydrun yalnızca kim ve nerede bilgisini gönderir, mesajı asla. \"ZNC bildiriminde mesaj metnini göster\" açıksa mesaj da gönderilir.</string>
+    <string name="network_znc_push_desc">Heydrun sizin yerinize ZNC ile konuşur: *status\'a hangi modüllerin yüklü olduğunu sorar, yüklü değilse bu ağ için push modülünü yükler ve ayarları gönderir; böylece biri sizden bahsettiğinde ya da özel mesaj attığında, Heydrun kapalıyken bile ZNC push uygulamanız üzerinden Heydrun\'a ulaşır. ZNC\'nin yanıtları sunucu arabelleğinde görünür. Bu bildirimler soju\'nunkiler gibi şifrelenmez, bu yüzden Heydrun yalnızca kim ve nerede bilgisini gönderir, mesajı asla. ZNC bildiriminde mesaj metnini göster açıkken mesaj da gönderilir.</string>
     <string name="push_znc_need_setting">Önce Ayarlar, IRC\'de Anlık bildirimleri açın.</string>
     <string name="push_znc_asking">Push uygulamanızdan adres isteniyor; yanıt gelir gelmez ZNC ayarlanacak.</string>
-    <string name="push_znc_sent">Push ayarları ZNC\'nin push modülüne gönderildi. Yanıtları *push sohbetinde; ZNC böyle bir modül olmadığını söylerse /msg *status loadmod push ile yükleyip yeniden deneyin.</string>
+    <string name="push_znc_sent">ZNC\'nin push modülü bu ağ için ayarlandı. ZNC\'nin yanıtları sunucu arabelleğinde.</string>
+    <string name="push_znc_checking">ZNC\'ye hangi modüllerin yüklü olduğu soruluyor…</string>
+    <string name="push_znc_loading">Bu ağ için ZNC\'nin push modülü yükleniyor…</string>
+    <string name="push_znc_load_failed">ZNC push modülünü yükleyemedi. ZNC\'nin yanıtı: %1$s Modül ZNC\'de kurulu olmayabilir; kılavuzdaki ZNC üzerinden anlık bildirimler sayfası nasıl kurulacağını anlatır.</string>
+    <string name="push_znc_no_answer">ZNC, Heydrun\'ın beklediği gibi yanıt vermedi, bu yüzden hiçbir şey değiştirilmedi. Elle kurulum komutları kılavuzdaki ZNC üzerinden anlık bildirimler sayfasında.</string>
+    <string name="push_znc_user_wide">ZNC\'nin push modülü tüm ZNC hesabınız için yüklü, bu yüzden ayarları hesaptaki her ağda ortak. Hiçbir şey değiştirilmedi. Yalnızca bu ağ için ayarlamak isterseniz önce şununla kaldırın: /msg *status unloadmod --type=user push.</string>
     <string name="push_znc_mention">Sizden bahsetti</string>
     <string name="push_znc_private">Size özel mesaj gönderdi</string>
     <string name="setting_smart_filter">Akıllı filtre</string>

@@ -2502,10 +2502,15 @@
     <string name="vm_ev_has_quit_nohost">%1$s вийшов</string>
     <string name="push_encrypted">Зашифроване повідомлення</string>
     <string name="network_znc_push">Налаштувати push-сповіщення</string>
-    <string name="network_znc_push_desc">Надсилає налаштування модулю push у ZNC, щоб ZNC міг дістатися Heydrun через push-застосунок, коли вас згадали чи написали особисто, навіть коли Heydrun закрито. Спершу завантажте модуль: /msg *status loadmod push. Ці сповіщення не шифруються, як у soju, тож Heydrun передає лише хто і де, але не повідомлення. Якщо ввімкнено «Показувати текст у push від ZNC», надсилається й текст.</string>
+    <string name="network_znc_push_desc">Heydrun сам спілкується з ZNC: питає в *status, які модулі завантажено, за потреби завантажує модуль push для цієї мережі й надсилає йому налаштування, щоб ZNC міг достукатися до Heydrun через push-застосунок, коли вас згадують чи пишуть в особисті, навіть якщо Heydrun закрито. Відповіді ZNC видно в буфері сервера. Ці push не шифруються, як у soju, тож Heydrun надсилає лише хто й де, без тексту. З увімкненим «Показувати текст у push від ZNC» надсилається й текст.</string>
     <string name="push_znc_need_setting">Спершу ввімкніть push-сповіщення в Налаштування, IRC.</string>
     <string name="push_znc_asking">Запитую адресу в push-застосунку; ZNC налаштується, щойно він відповість.</string>
-    <string name="push_znc_sent">Налаштування надіслано модулю push у ZNC. Його відповіді — у розмові *push; якщо ZNC каже, що такого модуля немає, завантажте його: /msg *status loadmod push і повторіть.</string>
+    <string name="push_znc_sent">Модуль push у ZNC налаштовано для цієї мережі. Відповіді ZNC — у буфері сервера.</string>
+    <string name="push_znc_checking">Питаю в ZNC, які модулі завантажено…</string>
+    <string name="push_znc_loading">Завантажую модуль push у ZNC для цієї мережі…</string>
+    <string name="push_znc_load_failed">ZNC не зміг завантажити модуль push. Відповідь ZNC: %1$s Можливо, модуль не встановлено в ZNC; як його встановити, описано на сторінці посібника «Push-сповіщення через ZNC».</string>
+    <string name="push_znc_no_answer">ZNC відповів не так, як очікував Heydrun, тож нічого не змінено. Команди для ручного налаштування — на сторінці посібника «Push-сповіщення через ZNC».</string>
+    <string name="push_znc_user_wide">Модуль push у ZNC завантажено для всього облікового запису, тож його налаштування спільні для всіх мереж. Нічого не змінено. Щоб налаштувати його лише для цієї мережі, спершу вивантажте його: /msg *status unloadmod --type=user push.</string>
     <string name="push_znc_mention">Згадав(ла) вас</string>
     <string name="push_znc_private">Написав(ла) вам особисто</string>
     <string name="setting_smart_filter">Розумний фільтр</string>

@@ -2484,10 +2484,15 @@
     <string name="vm_ev_has_quit_nohost">%1$s has quit</string>
     <string name="push_encrypted">Encrypted message</string>
     <string name="network_znc_push">Set up push notifications</string>
-    <string name="network_znc_push_desc">Sends the settings to ZNC\'s push module, so ZNC can reach Heydrun through your push app when you\'re mentioned or sent a private message, even while Heydrun is closed. Load the module on ZNC first with /msg *status loadmod push. These pushes aren\'t encrypted as soju\'s are, so Heydrun sends only who and where, never the message. With Show message text in ZNC push on, the message is sent too.</string>
+    <string name="network_znc_push_desc">Heydrun talks to ZNC for you: it asks *status which modules are loaded, loads the push module for this network if it isn\'t, and sends it the settings, so ZNC can reach Heydrun through your push app when you\'re mentioned or sent a private message, even while Heydrun is closed. ZNC\'s answers appear in the server buffer. These pushes aren\'t encrypted as soju\'s are, so Heydrun sends only who and where, never the message. With Show message text in ZNC push on, the message is sent too.</string>
     <string name="push_znc_need_setting">Turn on Push notifications in Settings, IRC first.</string>
     <string name="push_znc_asking">Asking your push app for an address; ZNC is set up as soon as it answers.</string>
-    <string name="push_znc_sent">Sent the push settings to ZNC\'s push module. Its replies are in the *push query; if ZNC says there\'s no such module, load it with /msg *status loadmod push and try again.</string>
+    <string name="push_znc_sent">Set up ZNC\'s push module for this network. ZNC\'s answers are in the server buffer.</string>
+    <string name="push_znc_checking">Asking ZNC which modules are loaded…</string>
+    <string name="push_znc_loading">Loading ZNC\'s push module for this network…</string>
+    <string name="push_znc_load_failed">ZNC couldn\'t load its push module. ZNC said: %1$s The module may not be installed on ZNC; the guide\'s Push notifications through ZNC page says how to install it.</string>
+    <string name="push_znc_no_answer">ZNC didn\'t answer as Heydrun expected, so nothing was changed. The guide\'s Push notifications through ZNC page has the commands to set it up by hand.</string>
+    <string name="push_znc_user_wide">ZNC\'s push module is loaded for your whole ZNC account, so its settings are shared by every network on it. Nothing was changed. To set it up for this network alone, unload it first with /msg *status unloadmod --type=user push.</string>
     <string name="push_znc_mention">Mentioned you</string>
     <string name="push_znc_private">Sent you a private message</string>
     <string name="setting_smart_filter">Smart filter</string>

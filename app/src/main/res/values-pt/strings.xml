@@ -2502,10 +2502,15 @@
     <string name="vm_ev_has_quit_nohost">%1$s saiu</string>
     <string name="push_encrypted">Mensagem cifrada</string>
     <string name="network_znc_push">Configurar notificações push</string>
-    <string name="network_znc_push_desc">Envia as configurações ao módulo push do ZNC, para que o ZNC alcance o Heydrun pelo seu app de push quando você for mencionado ou receber uma mensagem privada, mesmo com o Heydrun fechado. Carregue antes o módulo no ZNC com /msg *status loadmod push. Esses avisos não são criptografados como os do soju, então o Heydrun envia só quem e onde, nunca a mensagem. Com «Mostrar o texto nas notificações do ZNC» ativado, a mensagem também é enviada.</string>
+    <string name="network_znc_push_desc">O Heydrun fala com o ZNC por você: pergunta ao *status quais módulos estão carregados, carrega o módulo push para esta rede se não estiver e envia as configurações, para o ZNC alcançar o Heydrun pelo seu app de push quando você for mencionado ou receber uma mensagem privada, mesmo com o Heydrun fechado. As respostas do ZNC aparecem no buffer do servidor. Estes pushes não são criptografados como os do soju, então o Heydrun envia só quem e onde, nunca a mensagem. Com Mostrar texto no push do ZNC ativado, a mensagem também vai.</string>
     <string name="push_znc_need_setting">Primeiro ative Notificações push em Configurações, IRC.</string>
     <string name="push_znc_asking">Pedindo um endereço ao seu app de push; o ZNC é configurado assim que ele responder.</string>
-    <string name="push_znc_sent">Configurações de push enviadas ao módulo push do ZNC. As respostas estão na conversa *push; se o ZNC disser que o módulo não existe, carregue com /msg *status loadmod push e tente de novo.</string>
+    <string name="push_znc_sent">O módulo push do ZNC foi configurado para esta rede. As respostas do ZNC estão no buffer do servidor.</string>
+    <string name="push_znc_checking">Perguntando ao ZNC quais módulos estão carregados…</string>
+    <string name="push_znc_loading">Carregando o módulo push do ZNC para esta rede…</string>
+    <string name="push_znc_load_failed">O ZNC não conseguiu carregar o módulo push. O ZNC disse: %1$s O módulo pode não estar instalado no ZNC; a página Notificações push pelo ZNC do guia explica como instalar.</string>
+    <string name="push_znc_no_answer">O ZNC não respondeu como o Heydrun esperava, então nada foi mudado. A página Notificações push pelo ZNC do guia tem os comandos para configurar à mão.</string>
+    <string name="push_znc_user_wide">O módulo push do ZNC está carregado para toda a sua conta do ZNC, então as configurações valem para todas as redes dela. Nada foi mudado. Para configurá-lo só para esta rede, descarregue-o antes com /msg *status unloadmod --type=user push.</string>
     <string name="push_znc_mention">Mencionou você</string>
     <string name="push_znc_private">Enviou uma mensagem privada</string>
     <string name="setting_smart_filter">Filtro inteligente</string>

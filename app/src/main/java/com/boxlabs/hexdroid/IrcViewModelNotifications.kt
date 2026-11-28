@@ -328,17 +328,12 @@ internal fun zncPushUri(endpoint: String, secret: String, netId: String, withTex
 /**
  * Point [netId]'s ZNC push module (znc-push) at this phone: its url service posts form data to
  * ZNC's own UnifiedPush endpoint, with our key, the network and who and where, but not the
- * message, since nothing encrypts it on the way. Loading the module is left to the user.
+ * message, since nothing encrypts it on the way. Once the phone has a push address, this asks
+ * ZNC what's loaded and goes on from there (see [startZncPushSetup]).
  */
 fun IrcViewModel.setUpZncPush(netId: String) {
-    val status = bufKey(netId, "*server*")
-    // Said in the server buffer, and as a toast for the network settings the button is on.
-    val say = { res: Int ->
-        val text = appContext.getString(res)
-        append(status, from = null, text = "*** $text", isLocal = true, doNotify = false)
-        toastText(text)
-    }
-    val c = runtimes[netId]?.client ?: run { say(R.string.vm_not_connected); return }
+    val say = { res: Int -> zncPushSay(netId, appContext.getString(res)) }
+    if (runtimes[netId]?.client == null) { say(R.string.vm_not_connected); return }
     if (!_state.value.settings.webPushEnabled) { say(R.string.push_znc_need_setting); return }
     val pm = com.boxlabs.hexdroid.push.WebPushManager
     val endpoint = pm.zncEndpoint(appContext)
@@ -348,22 +343,7 @@ fun IrcViewModel.setUpZncPush(netId: String) {
         say(R.string.push_znc_asking)
         return
     }
-    val uri = zncPushUri(endpoint, pm.zncSecret(appContext), netId, withText = _state.value.settings.zncPushText)
-    viewModelScope.launch {
-        runCatching {
-            c.privmsg("*push", "set service url")
-            c.privmsg("*push", "set message_uri $uri")
-            c.privmsg("*push", "set message_uri_post yes")
-            // Only while no client is connected: Heydrun tells you itself while it is, and a
-            // ZNC push has no message id to tell the two apart.
-            c.privmsg("*push", "set client_count_less_than 1")
-            // With the text asked for: znc-push cuts {message} to message_length, 100 by
-            // default; the length chosen in Settings, 300 unless changed.
-            val s = _state.value.settings
-            if (s.zncPushText) c.privmsg("*push", "set message_length ${s.zncPushTextLength.coerceIn(50, 1000)}")
-        }
-        say(R.string.push_znc_sent)
-    }
+    startZncPushSetup(netId)
 }
 
 /**

@@ -2502,10 +2502,15 @@
     <string name="vm_ev_has_quit_nohost">%1$s kilépett</string>
     <string name="push_encrypted">Titkosított üzenet</string>
     <string name="network_znc_push">Push-értesítések beállítása</string>
-    <string name="network_znc_push_desc">Elküldi a beállításokat a ZNC push moduljának, hogy a ZNC a push alkalmazásodon át elérje a Heydrunt, ha megemlítenek vagy privát üzenetet kapsz, akkor is, ha a Heydrun be van zárva. Előbb töltsd be a modult: /msg *status loadmod push. Ezek nem titkosítottak, mint a soju értesítései, ezért a Heydrun csak azt küldi, ki és hol, az üzenetet soha. Ha be van kapcsolva az „Üzenetszöveg a ZNC-értesítésekben”, az üzenet is elmegy.</string>
+    <string name="network_znc_push_desc">A Heydrun beszél helyetted a ZNC-vel: megkérdezi a *status-t, mely modulok vannak betöltve, ha kell, betölti a push modult ehhez a hálózathoz, és elküldi neki a beállításokat, így a ZNC a push-alkalmazáson át értesíti a Heydrunt, ha megemlítenek vagy privát üzenetet kapsz, akkor is, ha a Heydrun be van zárva. A ZNC válaszai a szerver pufferében jelennek meg. Ezek az értesítések nincsenek titkosítva, mint a soju-éi, ezért a Heydrun csak azt küldi, ki és hol, az üzenetet soha. Az Üzenetszöveg a ZNC-értesítésben bekapcsolásával az üzenet is megy.</string>
     <string name="push_znc_need_setting">Előbb kapcsold be a Push-értesítéseket: Beállítások, IRC.</string>
     <string name="push_znc_asking">Cím kérése a push alkalmazástól; a ZNC beállítása a válasz után történik.</string>
-    <string name="push_znc_sent">A push-beállítások elküldve a ZNC push moduljának. Válaszai a *push beszélgetésben vannak; ha a ZNC szerint nincs ilyen modul, töltsd be: /msg *status loadmod push, és próbáld újra.</string>
+    <string name="push_znc_sent">A ZNC push modulja be van állítva ehhez a hálózathoz. A ZNC válaszai a szerver pufferében vannak.</string>
+    <string name="push_znc_checking">A ZNC megkérdezése a betöltött modulokról…</string>
+    <string name="push_znc_loading">A ZNC push moduljának betöltése ehhez a hálózathoz…</string>
+    <string name="push_znc_load_failed">A ZNC nem tudta betölteni a push modult. A ZNC válasza: %1$s Lehet, hogy a modul nincs telepítve a ZNC-re; az útmutató Push-értesítések ZNC-n át oldala leírja, hogyan kell.</string>
+    <string name="push_znc_no_answer">A ZNC nem úgy válaszolt, ahogy a Heydrun várta, ezért semmi sem változott. Az útmutató Push-értesítések ZNC-n át oldalán megvannak a kézi beállítás parancsai.</string>
+    <string name="push_znc_user_wide">A ZNC push modulja a teljes ZNC-fiókodra van betöltve, így a beállításai minden hálózatára érvényesek. Semmi sem változott. Ha csak ehhez a hálózathoz állítanád be, előbb töltsd ki ezzel: /msg *status unloadmod --type=user push.</string>
     <string name="push_znc_mention">Megemlített</string>
     <string name="push_znc_private">Privát üzenetet küldött</string>
     <string name="setting_smart_filter">Okos szűrő</string>

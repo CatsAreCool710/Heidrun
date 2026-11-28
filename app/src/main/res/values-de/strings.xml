@@ -2502,10 +2502,15 @@
     <string name="vm_ev_has_quit_nohost">%1$s hat die Verbindung beendet</string>
     <string name="push_encrypted">Verschlüsselte Nachricht</string>
     <string name="network_znc_push">Push-Benachrichtigungen einrichten</string>
-    <string name="network_znc_push_desc">Sendet die Einstellungen an ZNCs Push-Modul, damit ZNC Heydrun über deine Push-App erreicht, wenn du erwähnt wirst oder eine private Nachricht bekommst, auch wenn Heydrun geschlossen ist. Lade das Modul zuerst mit /msg *status loadmod push. Diese Pushes sind nicht wie bei soju verschlüsselt, daher sendet Heydrun nur wer und wo, nie die Nachricht. Mit „Nachrichtentext in ZNC-Push zeigen“ wird auch die Nachricht gesendet.</string>
+    <string name="network_znc_push_desc">Heydrun spricht für dich mit ZNC: Es fragt *status, welche Module geladen sind, lädt das Push-Modul für dieses Netzwerk, falls nötig, und schickt ihm die Einstellungen. So erreicht ZNC Heydrun über deine Push-App, wenn du erwähnt wirst oder eine private Nachricht bekommst, auch wenn Heydrun geschlossen ist. Die Antworten von ZNC stehen im Server-Puffer. Diese Pushes sind nicht wie bei soju verschlüsselt, daher sendet Heydrun nur wer und wo, nie die Nachricht. Mit „Nachrichtentext im ZNC-Push zeigen“ wird die Nachricht mitgeschickt.</string>
     <string name="push_znc_need_setting">Schalte zuerst Push-Benachrichtigungen unter Einstellungen, IRC ein.</string>
     <string name="push_znc_asking">Frage deine Push-App nach einer Adresse; ZNC wird eingerichtet, sobald sie antwortet.</string>
-    <string name="push_znc_sent">Push-Einstellungen an ZNCs Push-Modul gesendet. Seine Antworten stehen in der Unterhaltung *push; meldet ZNC, dass es das Modul nicht gibt, lade es mit /msg *status loadmod push und versuche es erneut.</string>
+    <string name="push_znc_sent">Das Push-Modul von ZNC ist für dieses Netzwerk eingerichtet. Die Antworten von ZNC stehen im Server-Puffer.</string>
+    <string name="push_znc_checking">Frage ZNC, welche Module geladen sind…</string>
+    <string name="push_znc_loading">Lade das Push-Modul von ZNC für dieses Netzwerk…</string>
+    <string name="push_znc_load_failed">ZNC konnte sein Push-Modul nicht laden. ZNC meldete: %1$s Das Modul ist auf ZNC vielleicht nicht installiert; die Anleitungsseite Push-Benachrichtigungen über ZNC erklärt, wie.</string>
+    <string name="push_znc_no_answer">ZNC hat nicht wie erwartet geantwortet, daher wurde nichts geändert. Die Anleitungsseite Push-Benachrichtigungen über ZNC enthält die Befehle zum Einrichten von Hand.</string>
+    <string name="push_znc_user_wide">Das Push-Modul von ZNC ist für dein ganzes ZNC-Konto geladen, seine Einstellungen gelten also für alle Netzwerke darauf. Nichts wurde geändert. Um es nur für dieses Netzwerk einzurichten, entlade es zuerst mit /msg *status unloadmod --type=user push.</string>
     <string name="push_znc_mention">Hat dich erwähnt</string>
     <string name="push_znc_private">Hat dir eine private Nachricht geschickt</string>
     <string name="setting_smart_filter">Intelligenter Filter</string>

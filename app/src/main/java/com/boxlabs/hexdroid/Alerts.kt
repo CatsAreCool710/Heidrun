@@ -108,6 +108,8 @@ fun IrcViewModel.pinSojuClientCert(netId: String) {
 /** soju's pinned certificates, from the network editor: [arg] is list, or delete for this phone's. */
 fun IrcViewModel.sojuClientCertCommand(netId: String, arg: String) {
     sendInput("/clientcert $arg", bufKey(netId, "*server*"))
+    // soju's answer is a CLIENTCERT line, shown in the server buffer; say that it was asked.
+    feedback(appContext.getString(R.string.bouncer_serv_sent), Feedback.RESULT)
 }
 
 /** Join from an invite notification's Join button. */

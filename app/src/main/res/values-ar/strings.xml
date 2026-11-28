@@ -32,6 +32,9 @@
     <!-- Common / Navigation -->
     <string name="back">رجوع</string>
     <string name="cancel">إلغاء</string>
+    <string name="kit_required">%1$s (مطلوب)</string>
+    <string name="kit_menu_closed">قائمة، مطوية</string>
+    <string name="kit_menu_open">قائمة، موسّعة</string>
     <string name="save">حفظ</string>
     <string name="delete">حذف</string>
     <string name="close">إغلاق</string>

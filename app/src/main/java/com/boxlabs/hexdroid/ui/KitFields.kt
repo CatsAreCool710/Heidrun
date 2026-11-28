@@ -1,0 +1,94 @@
+/*
+* HexDroidIRC - An IRC Client for Android
+* Copyright (C) 2026 boxlabs
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*
+* You should have received a copy of the GNU General Public License
+* along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+package com.boxlabs.hexdroid.ui
+
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.VisualTransformation
+import com.boxlabs.hexdroid.R
+
+/**
+ * What a [KitField] holds, which decides its keyboard and how what's typed is treated:
+ * - [TEXT], ordinary words, as typed;
+ * - [IDENTIFIER], a nick, user or account name: no autocorrect and no capitals added, which a
+ *   screen reader user may not notice changed "alice" to "Alice";
+ * - [HOST], a server's address: the same, with a keyboard for addresses;
+ * - [NUMBER], digits;
+ * - [PASSWORD], hidden, with a button to show it, and marked as a password for screen readers.
+ */
+enum class FieldKind { TEXT, IDENTIFIER, HOST, NUMBER, PASSWORD }
+
+/**
+ * The app's text field. [required] adds "(required)" to the label. [error] is shown in place of
+ * [hint], and read out once it has stayed put a moment, not on every keystroke.
+ */
+@Composable
+fun KitField(
+    value: String,
+    onValueChange: (String) -> Unit,
+    label: String,
+    modifier: Modifier = Modifier,
+    kind: FieldKind = FieldKind.TEXT,
+    required: Boolean = false,
+    error: String? = null,
+    hint: String? = null,
+    singleLine: Boolean = true,
+    minLines: Int = 1,
+    imeAction: ImeAction = ImeAction.Default,
+) {
+    var shown by rememberSaveable { mutableStateOf(false) }
+    val keyboard = when (kind) {
+        FieldKind.TEXT -> KeyboardOptions(imeAction = imeAction)
+        FieldKind.IDENTIFIER -> KeyboardOptions(autoCorrectEnabled = false, capitalization = KeyboardCapitalization.None, keyboardType = KeyboardType.Ascii, imeAction = imeAction)
+        FieldKind.HOST -> KeyboardOptions(autoCorrectEnabled = false, capitalization = KeyboardCapitalization.None, keyboardType = KeyboardType.Uri, imeAction = imeAction)
+        FieldKind.NUMBER -> KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = imeAction)
+        FieldKind.PASSWORD -> KeyboardOptions(autoCorrectEnabled = false, keyboardType = KeyboardType.Password, imeAction = imeAction)
+    }
+    val secret = kind == FieldKind.PASSWORD
+    val fullLabel = if (required) stringResource(R.string.kit_required, label) else label
+    OutlinedTextField(
+        value = value,
+        onValueChange = onValueChange,
+        label = { Text(fullLabel) },
+        singleLine = singleLine && !secret || secret,
+        minLines = if (secret) 1 else minLines,
+        isError = error != null,
+        supportingText = when {
+            error != null -> ({ Text(error, modifier = Modifier.announcedWhenSettled(error)) })
+            hint != null -> ({ Text(hint) })
+            else -> null
+        },
+        visualTransformation = if (secret) secretTransformation(shown, value) else VisualTransformation.None,
+        trailingIcon = if (secret) ({ SecretToggle(shown) { shown = it } }) else null,
+        keyboardOptions = keyboard,
+        modifier = modifier.fillMaxWidth().then(if (secret) Modifier.secretField(shown) else Modifier),
+    )
+}

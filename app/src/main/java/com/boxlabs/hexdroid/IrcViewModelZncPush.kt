@@ -66,19 +66,13 @@ private const val ZNC_PUSH_NO_ANSWER_MS = 15_000L
 private const val ZNC_PUSH_LIST_QUIET_MS = 2_000L
 
 /** Said in [netId]'s server buffer, and as a toast for the network settings the button is on. */
-internal fun IrcViewModel.zncPushSay(netId: String, text: String) {
-    append(bufKey(netId, "*server*"), from = null, text = "*** $text", isLocal = true, doNotify = false)
-    toastText(text)
-}
+internal fun IrcViewModel.zncPushSay(netId: String, text: String) = feedback(text, Feedback.RESULT, netId)
 
 /**
  * A step on the way, such as checking or loading: in the server buffer and spoken, without a
  * toast, as toasts queue and the result's would then come seconds late.
  */
-internal fun IrcViewModel.zncPushProgress(netId: String, text: String) {
-    append(bufKey(netId, "*server*"), from = null, text = "*** $text", isLocal = true, doNotify = false)
-    speakNow(text)
-}
+internal fun IrcViewModel.zncPushProgress(netId: String, text: String) = feedback(text, Feedback.PROGRESS, netId)
 
 /** [text], from *status, says ZNC couldn't load [module]. */
 internal fun zncLoadFailed(text: String, module: String): Boolean =
@@ -358,6 +352,7 @@ private fun IrcViewModel.setZncPushMode(netId: String, mode: ZncPushMode) {
 /** Ask znc-push to send a test, its own way of checking a push gets through. */
 fun IrcViewModel.testZncPush(netId: String) {
     val c = runtimes[netId]?.client ?: run { zncPushSay(netId, appContext.getString(R.string.vm_not_connected)); return }
+    speakRepliesFrom(netId, "*push")
     viewModelScope.launch { runCatching { c.privmsg("*push", "send test") } }
     zncPushSay(netId, appContext.getString(R.string.push_znc_test_sent))
 }

@@ -801,6 +801,9 @@ class IrcViewModel(
     /** Networks whose ZNC push commands wait for the push address, and for which mode. */
     internal val pendingZncPushCommands: MutableMap<String, ZncPushMode> = java.util.concurrent.ConcurrentHashMap()
 
+    /** A bouncer whose answers are spoken for a moment, by network: its nick, and until when. */
+    internal val spokenReplies: MutableMap<String, Pair<String, Long>> = java.util.concurrent.ConcurrentHashMap()
+
     /** ZNC networks being deleted, waiting for *status to confirm, by the bouncer profile. */
     internal val zncPendingDeletes: MutableMap<String, ZncPendingDelete> = java.util.concurrent.ConcurrentHashMap()
 

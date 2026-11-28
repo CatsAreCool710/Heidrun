@@ -32,6 +32,9 @@
     <!-- Common / Navigation -->
     <string name="back">Atrás</string>
     <string name="cancel">Cancelar</string>
+    <string name="kit_required">%1$s (obligatorio)</string>
+    <string name="kit_menu_closed">Menú, contraído</string>
+    <string name="kit_menu_open">Menú, desplegado</string>
     <string name="save">Guardar</string>
     <string name="delete">Eliminar</string>
     <string name="close">Cerrar</string>

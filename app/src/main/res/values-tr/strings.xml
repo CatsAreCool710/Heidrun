@@ -32,6 +32,9 @@
     <!-- Common / Navigation -->
     <string name="back">Geri</string>
     <string name="cancel">İptal</string>
+    <string name="kit_required">%1$s (zorunlu)</string>
+    <string name="kit_menu_closed">Menü, daraltılmış</string>
+    <string name="kit_menu_open">Menü, genişletilmiş</string>
     <string name="save">Kaydet</string>
     <string name="delete">Sil</string>
     <string name="close">Kapat</string>

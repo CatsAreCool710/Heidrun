@@ -879,7 +879,8 @@ internal fun isSojuDuration(s: String): Boolean =
 /** soju's options for [bufferKey]'s channel, sent on that network's own connection. */
 fun IrcViewModel.sendSojuChannelUpdate(bufferKey: String, command: String) {
     val (netId, _) = splitKey(bufferKey)
-    val client = runtimes[netId]?.client ?: return
+    val client = runtimes[netId]?.client ?: run { feedback(appContext.getString(R.string.vm_not_connected), Feedback.ERROR); return }
+    speakRepliesFrom(netId, "BouncerServ")
     viewModelScope.launch { runCatching { client.privmsg("BouncerServ", command) } }
     toastText(appContext.getString(R.string.bouncer_serv_sent))
 }
@@ -935,6 +936,8 @@ internal fun sojuCertCommands(name: String): List<String> =
  */
 fun IrcViewModel.sendBouncerServ(parentNetId: String, commands: List<String>) {
     val client = sojuControl(parentNetId) ?: return
+    // Its answer, such as an error, is heard without going to the server buffer.
+    speakRepliesFrom(parentNetId, "BouncerServ")
     viewModelScope.launch {
         runCatching { for (c in commands) client.privmsg("BouncerServ", c) }
         // Turning a network on or off shows in its status, so ask again once soju has acted.

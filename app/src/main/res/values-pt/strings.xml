@@ -32,6 +32,9 @@
     <!-- Common / Navigation -->
     <string name="back">Voltar</string>
     <string name="cancel">Cancelar</string>
+    <string name="kit_required">%1$s (obrigatório)</string>
+    <string name="kit_menu_closed">Menu, recolhido</string>
+    <string name="kit_menu_open">Menu, expandido</string>
     <string name="save">Salvar</string>
     <string name="delete">Excluir</string>
     <string name="close">Fechar</string>

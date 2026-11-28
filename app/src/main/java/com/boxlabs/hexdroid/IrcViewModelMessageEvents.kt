@@ -350,6 +350,7 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
             if (!ev.isHistory && zncPushSetups.isNotEmpty()) onZncPushSetupReply(netId, ev.from, ev.text)
             if (!ev.isHistory && zncControlpanelQueues.isNotEmpty()) onZncControlpanelReply(netId, ev.from, stripIrcFormatting(ev.text).trim())
             if (!ev.isHistory && zncPendingDeletes.isNotEmpty()) onZncDeleteReply(netId, ev.from, stripIrcFormatting(ev.text).trim())
+            if (!ev.isHistory && spokenReplies.isNotEmpty()) maybeSpeakReply(netId, ev.from, ev.text)
             val st = _state.value
             val suppressUnread = ev.isHistory && !st.settings.ircHistoryCountsAsUnread
             if (!ev.isServer && isIgnoredSender(netId, ev.from, IgnoreType.NOTICES)) return

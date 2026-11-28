@@ -129,7 +129,8 @@ fun IrcViewModel.addZncNetwork(parentNetId: String, name: String, host: String, 
         nick?.trim()?.takeIf { it.isNotEmpty() && it.none(Char::isWhitespace) }?.let { "SetNetwork Nick \$me $name $it" },
     )
     sendZncControlpanel(parentNetId, cmds)
-    toastText(appContext.getString(R.string.bouncer_serv_sent_znc))
+    speakRepliesFrom(parentNetId, "*status")
+    feedback(appContext.getString(R.string.bouncer_serv_sent_znc), Feedback.RESULT)
     refreshZncNetworksSoon(parentNetId)
 }
 
@@ -138,7 +139,8 @@ fun IrcViewModel.addZncServer(parentNetId: String, name: String, host: String, p
     if (runtimes[parentNetId]?.client == null) { zncPushSay(parentNetId, appContext.getString(R.string.vm_not_connected)); return }
     if (!isZncHost(host.trim())) return
     sendZncControlpanel(parentNetId, listOf(zncAddServerCommand(name, host.trim(), port, tls, password)))
-    toastText(appContext.getString(R.string.bouncer_serv_sent_znc))
+    speakRepliesFrom(parentNetId, "*status")
+    feedback(appContext.getString(R.string.bouncer_serv_sent_znc), Feedback.RESULT)
     refreshZncNetworksSoon(parentNetId)
 }
 
@@ -161,7 +163,8 @@ fun IrcViewModel.deleteZncNetwork(parentNetId: String, name: String, deleteProfi
         delay(15_000L)
         if (zncPendingDeletes[parentNetId] === pending) zncPendingDeletes.remove(parentNetId)
     }
-    toastText(appContext.getString(R.string.bouncer_serv_sent_znc))
+    speakRepliesFrom(parentNetId, "*status")
+    feedback(appContext.getString(R.string.bouncer_serv_sent_znc), Feedback.RESULT)
 }
 
 /** A DelNetwork sent, with the profiles to delete once ZNC confirms it. */

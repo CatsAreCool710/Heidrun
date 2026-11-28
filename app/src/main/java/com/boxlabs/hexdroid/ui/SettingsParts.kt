@@ -779,27 +779,8 @@ internal fun SettingToggle(
     modifier: Modifier = Modifier,
     onClick: () -> Unit,
 ) {
-    // The whole row is the switch, with its description under the label as in Android's own
-    // settings, so screen readers read the label, description and state as one item and a tap
-    // anywhere on the row toggles it.
-    Row(
-        modifier
-            .fillMaxWidth()
-            .focusHighlight(RoundedCornerShape(16.dp))
-            .toggleable(value = checked, role = Role.Switch, onValueChange = { onClick() }),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween
-    ) {
-        if (description == null) {
-            Text(label, modifier = Modifier.weight(1f))
-        } else {
-            Column(Modifier.weight(1f)) {
-                Text(label)
-                Text(description, style = MaterialTheme.typography.bodySmall)
-            }
-        }
-        Switch(checked = checked, onCheckedChange = null, modifier = Modifier.minimumInteractiveComponentSize())
-    }
+    // The kit's switch row: label, description and state read as one item, the whole row tappable.
+    SwitchRow(label, checked, { onClick() }, modifier, description = description)
 }
 
 /**

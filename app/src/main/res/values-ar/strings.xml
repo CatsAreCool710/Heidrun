@@ -2455,6 +2455,8 @@
     <string name="notif_channel_connection_desc">تظهر أثناء اتصال Heydrun، ما يبقيه يعمل في الخلفية.</string>
     <string name="notif_channel_errors">الأخطاء</string>
     <string name="notif_channel_errors_desc">أخطاء الخادم والاتصال، للشبكات التي فعّلتها فيها.</string>
+    <string name="notif_channel_scripts">النصوص البرمجية</string>
+    <string name="notif_channel_scripts_desc">الإشعارات التي تنشرها نصوصك البرمجية بأمر notify.</string>
     <string name="notif_channel_group_networks">الشبكات</string>
     <string name="notif_channel_net_highlight_silent">%1$s: الإشارات (صامتة)</string>
     <string name="notif_channel_net_highlight_sound">%1$s: الإشارات</string>

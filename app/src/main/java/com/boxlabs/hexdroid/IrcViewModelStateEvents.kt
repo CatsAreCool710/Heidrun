@@ -400,6 +400,12 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
             val targetKey = resolveBufferKey(netId, bufferName)
             // Someone starting to type (not already shown as typing): a sound, or said, as set.
             val startedTyping = ev.state == "active" && _state.value.buffers[targetKey]?.typingNicks?.contains(ev.nick) == false
+            // TYPING for scripts: someone has started typing here.
+            if (startedTyping) runCatching {
+                scriptEngine.dispatch("TYPING", com.boxlabs.hexdroid.script.EventData(
+                    network = netId, buffer = bufferName, from = ev.nick, isPrivate = !isChannelOnNet(netId, bufferName),
+                ))
+            }
             if (startedTyping && AppVisibility.isForeground) {
                 val alert = channelPrefsFor(targetKey).typing
                     ?: if (!isChannelOnNet(netId, bufferName)) _state.value.settings.typingAlert else TypingAlert.OFF

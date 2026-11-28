@@ -28,23 +28,27 @@ import com.boxlabs.hexdroid.scriptAgeCapability
 import com.boxlabs.hexdroid.scriptAppCommand
 import com.boxlabs.hexdroid.scriptDnd
 import com.boxlabs.hexdroid.scriptEcho
+import com.boxlabs.hexdroid.scriptFlash
 import com.boxlabs.hexdroid.scriptMediaPick
 import com.boxlabs.hexdroid.scriptMediaSource
 import com.boxlabs.hexdroid.scriptMountView
 import com.boxlabs.hexdroid.scriptNetworkAllowed
 import com.boxlabs.hexdroid.scriptNetworkAllowedResolved
 import com.boxlabs.hexdroid.scriptNick
+import com.boxlabs.hexdroid.scriptNotify
 import com.boxlabs.hexdroid.scriptOpenMedia
 import com.boxlabs.hexdroid.scriptRegisterLauncher
 import com.boxlabs.hexdroid.scriptScreenInfo
 import com.boxlabs.hexdroid.scriptSendMessage
 import com.boxlabs.hexdroid.scriptSendRaw
 import com.boxlabs.hexdroid.scriptSetting
+import com.boxlabs.hexdroid.scriptSound
 import com.boxlabs.hexdroid.scriptSpeak
 import com.boxlabs.hexdroid.scriptStopSpeaking
 import com.boxlabs.hexdroid.scriptToast
 import com.boxlabs.hexdroid.scriptUnregisterLauncher
 import com.boxlabs.hexdroid.scriptUploadCacheDir
+import com.boxlabs.hexdroid.scriptVibrate
 import java.net.HttpURLConnection
 import java.net.URL
 import java.util.concurrent.Executors
@@ -216,6 +220,13 @@ class HexDroidScriptHost(
                 if (text.isNotBlank()) vm.scriptSpeak(text, interrupt)
             }
             "stfu" -> vm.scriptStopSpeaking()
+            // Ways to get attention besides words, for everyone: a flash for the eye, a buzz to
+            // feel, one of Heydrun's sounds, or a notification. Each follows its settings and
+            // Do not disturb, and a few at a time at most.
+            "flash" -> vm.scriptFlash()
+            "vibrate" -> vm.scriptVibrate(args.firstOrNull().orEmpty())
+            "sound" -> vm.scriptSound(args.firstOrNull().orEmpty())
+            "notify" -> args.joinToString(" ").takeIf { it.isNotBlank() }?.let { vm.scriptNotify(it) }
             // `dnd on | off | <minutes>`: Heydrun's Do not disturb.
             "dnd" -> vm.scriptDnd(args.firstOrNull().orEmpty())
             // `sidebar add <id> <command> <label words…>` a script-contributed launcher.

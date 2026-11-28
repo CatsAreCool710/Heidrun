@@ -80,6 +80,15 @@ internal fun IrcViewModel.setDnd(untilMs: Long?, away: Boolean = _state.value.se
 internal fun IrcViewModel.onDndChanged(before: UiSettings, after: UiSettings) {
     dndEndJob?.cancel()
     dndEndJob = null
+    // DND for scripts, as it turns on or off: \$text is on or off.
+    val wasOn = dndOn(before.dndUntilMs)
+    val isOn = dndOn(after.dndUntilMs)
+    if (wasOn != isOn) runCatching {
+        scriptEngine.dispatch("DND", com.boxlabs.hexdroid.script.EventData(
+            network = _state.value.activeNetworkId.orEmpty(), buffer = splitKey(_state.value.selectedBuffer).second,
+            text = if (isOn) "on" else "off",
+        ))
+    }
     if (!dndOn(after.dndUntilMs)) {
         returnFromDndAway()
         return

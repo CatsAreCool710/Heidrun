@@ -2455,6 +2455,8 @@
     <string name="notif_channel_connection_desc">Heydrun の接続中に表示され、バックグラウンドで動作し続けるようにします。</string>
     <string name="notif_channel_errors">エラー</string>
     <string name="notif_channel_errors_desc">サーバーと接続のエラーです。オンにしたネットワークだけで通知します。</string>
+    <string name="notif_channel_scripts">スクリプト</string>
+    <string name="notif_channel_scripts_desc">スクリプトが notify で出す通知。</string>
     <string name="notif_channel_group_networks">ネットワーク</string>
     <string name="notif_channel_net_highlight_silent">%1$s: メンション（サイレント）</string>
     <string name="notif_channel_net_highlight_sound">%1$s: メンション</string>

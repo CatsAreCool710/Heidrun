@@ -58,4 +58,11 @@ class SpeechCommandsTest {
         assertNull(parseVoiceValue("4", 0.5f..3f))
         assertNull(parseVoiceValue("fast", 0.5f..3f))
     }
+
+    @Test
+    fun scriptsNameHeydrunsSounds() {
+        assertEquals(AppSound.MENTION, scriptSoundNamed("mention"))
+        assertEquals(AppSound.DCC_OFFER, scriptSoundNamed("DCC"))
+        assertNull(scriptSoundNamed("explosion"))
+    }
 }

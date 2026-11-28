@@ -1408,6 +1408,17 @@ internal fun IrcViewModel.append(
         // With a notification on its way, its sound is played below, through the Sound channel.
         if (!notificationWillSound) appSoundForOther(if (isPrivate) AppSound.PRIVATE else mentionSound, from)
     }
+    // HIGHLIGHT for scripts: a live line from someone else that mentions you, or a private
+    // message, decrypted ones only when scripts may read them.
+    if (!isHistory && !staleLive && from != null && !isFromMe && (effectiveHighlight || isPrivate) &&
+        mayShareDecrypted(encryption, readSettings.scriptsReadEncrypted)) {
+        runCatching {
+            scriptEngine.dispatch("HIGHLIGHT", com.boxlabs.hexdroid.script.EventData(
+                network = splitKey(bufferKey).first, buffer = splitKey(bufferKey).second,
+                from = from, text = stripIrcFormatting(text), isAction = isAction, isPrivate = isPrivate,
+            ))
+        }
+    }
     // A frame round the screen for a mention or private message, in any conversation.
     if (readSettings.flashOnMention && !dndQuiet && AppVisibility.isForeground && !isHistory && !staleLive &&
         from != null && !isFromMe && (effectiveHighlight || isPrivate)

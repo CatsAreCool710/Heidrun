@@ -335,10 +335,9 @@ fun AppRoot(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .then(
-                    if (state.settings.flashOnMention) Modifier.mentionFlash(vm.mentionFlash, MaterialTheme.colorScheme.tertiary)
-                    else Modifier
-                )
+                // Always listening: a mention flashes only with Flash for mentions on, which the
+                // sender checks, and a script's flash uses it too.
+                .mentionFlash(vm.mentionFlash, MaterialTheme.colorScheme.tertiary)
         ) {
 
         // Welcome screen gate: shown before everything else on first launch.

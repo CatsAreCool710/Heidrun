@@ -509,6 +509,66 @@ fun IrcViewModel.scriptDnd(arg: String) {
     android.os.Handler(android.os.Looper.getMainLooper()).post { setDnd(until) }
 }
 
+/** A script's `flash`: the screen's edge flashes once, as for a mention, while Heydrun is open. */
+fun IrcViewModel.scriptFlash() {
+    if (dndActive() || !AppVisibility.isForeground || !scriptAlertAllowed("flash")) return
+    mentionFlash.tryEmit(Unit)
+}
+
+/** A script's `vibrate [mention | private | short]`: one of Heydrun's patterns, if vibration is on. */
+fun IrcViewModel.scriptVibrate(kind: String) {
+    val s = _state.value.settings
+    if (!s.appHapticsEnabled || dndActive() || !AppVisibility.isForeground || !scriptAlertAllowed("vibrate")) return
+    val sound = when (kind.lowercase(java.util.Locale.ROOT)) {
+        "mention" -> AppSound.MENTION
+        "private" -> AppSound.PRIVATE
+        else -> AppSound.MESSAGE
+    }
+    runCatching { appHaptics.play(sound, s.appHapticType, s.appHapticStrength, s.appHapticWhenSilent) }
+}
+
+/**
+ * A script's `sound <name>`: one of Heydrun's own sounds, such as mention, join or dcc, as the
+ * app sounds settings have them, with its caption when captions are on.
+ */
+fun IrcViewModel.scriptSound(name: String) {
+    val sound = scriptSoundNamed(name) ?: return
+    if (!scriptAlertAllowed("sound")) return
+    android.os.Handler(android.os.Looper.getMainLooper()).post { playAppSound(sound) }
+}
+
+/** The app sound a script names, or null. */
+internal fun scriptSoundNamed(name: String): AppSound? = when (name.lowercase(java.util.Locale.ROOT)) {
+    "message" -> AppSound.MESSAGE; "action" -> AppSound.ACTION; "notice" -> AppSound.NOTICE
+    "private" -> AppSound.PRIVATE; "mention" -> AppSound.MENTION; "highlight" -> AppSound.HIGHLIGHT
+    "join" -> AppSound.JOIN; "part" -> AppSound.PART; "quit" -> AppSound.QUIT; "nick" -> AppSound.NICK
+    "topic" -> AppSound.TOPIC; "typing" -> AppSound.TYPING; "invite" -> AppSound.INVITE
+    "kick" -> AppSound.KICKED; "dcc" -> AppSound.DCC_OFFER; "online" -> AppSound.NOTIFY_ONLINE
+    "offline" -> AppSound.NOTIFY_OFFLINE; "connected" -> AppSound.CONNECTED; "disconnected" -> AppSound.DISCONNECTED
+    else -> null
+}
+
+/**
+ * A script's `notify <text>`: a notification in the Scripts category, opening the buffer the
+ * script ran in. Posted without sound during Do not disturb.
+ */
+fun IrcViewModel.scriptNotify(text: String) {
+    if (!_state.value.settings.notificationsEnabled || !scriptAlertAllowed("notify")) return
+    val key = _state.value.selectedBuffer
+    val (netId, buffer) = splitKey(key)
+    runCatching { notifier.notifyScript(netId, buffer, stripIrcFormatting(text).take(1000), silent = dndActive()) }
+}
+
+/** Each kind of script alert: at most [SCRIPT_SPEECH_BURST] in any [SCRIPT_SPEECH_WINDOW_MS]. */
+private fun IrcViewModel.scriptAlertAllowed(kind: String): Boolean {
+    val now = System.currentTimeMillis()
+    val times = scriptAlertTimes.getOrPut(kind) { ArrayDeque() }
+    return synchronized(times) {
+        while (times.isNotEmpty() && now - times.first() > SCRIPT_SPEECH_WINDOW_MS) times.removeFirst()
+        if (times.size >= SCRIPT_SPEECH_BURST) false else { times.addLast(now); true }
+    }
+}
+
 /** Script speech: at most [SCRIPT_SPEECH_BURST] lines in any [SCRIPT_SPEECH_WINDOW_MS]. */
 private fun IrcViewModel.scriptSpeechAllowed(nowMs: Long): Boolean = synchronized(scriptSpeechTimes) {
     while (scriptSpeechTimes.isNotEmpty() && nowMs - scriptSpeechTimes.first() > SCRIPT_SPEECH_WINDOW_MS) scriptSpeechTimes.removeFirst()

@@ -101,6 +101,8 @@ class IrcViewModel(
     internal val dndAwayNets: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
     /** When scripts last spoke, for their rate limit. */
     internal val scriptSpeechTimes = ArrayDeque<Long>()
+    /** When scripts last flashed, vibrated, sounded or notified, for their limits. */
+    internal val scriptAlertTimes = java.util.concurrent.ConcurrentHashMap<String, ArrayDeque<Long>>()
     /** Ends a timed Do not disturb. */
     internal var dndEndJob: Job? = null
     /** Auto-away is in effect: the app has been in the background long enough. */

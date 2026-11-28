@@ -2455,6 +2455,8 @@
     <string name="notif_channel_connection_desc">Показывается, пока Heydrun подключён, чтобы он продолжал работать в фоне.</string>
     <string name="notif_channel_errors">Ошибки</string>
     <string name="notif_channel_errors_desc">Ошибки сервера и соединения, для сетей, где вы их включили.</string>
+    <string name="notif_channel_scripts">Скрипты</string>
+    <string name="notif_channel_scripts_desc">Уведомления, которые ваши скрипты отправляют командой notify.</string>
     <string name="notif_channel_group_networks">Сети</string>
     <string name="notif_channel_net_highlight_silent">%1$s: упоминания (без звука)</string>
     <string name="notif_channel_net_highlight_sound">%1$s: упоминания</string>

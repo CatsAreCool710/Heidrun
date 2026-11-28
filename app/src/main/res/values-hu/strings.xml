@@ -2455,6 +2455,8 @@
     <string name="notif_channel_connection_desc">Akkor látható, amíg a Heydrun csatlakozva van; ez tartja futva a háttérben.</string>
     <string name="notif_channel_errors">Hibák</string>
     <string name="notif_channel_errors_desc">Szerver- és kapcsolati hibák azokon a hálózatokon, ahol bekapcsoltad őket.</string>
+    <string name="notif_channel_scripts">Szkriptek</string>
+    <string name="notif_channel_scripts_desc">Értesítések, amelyeket a szkriptjeid a notify paranccsal küldenek.</string>
     <string name="notif_channel_group_networks">Hálózatok</string>
     <string name="notif_channel_net_highlight_silent">%1$s: említések (néma)</string>
     <string name="notif_channel_net_highlight_sound">%1$s: említések</string>

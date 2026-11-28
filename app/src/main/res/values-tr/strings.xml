@@ -2455,6 +2455,8 @@
     <string name="notif_channel_connection_desc">Heydrun bağlıyken gösterilir; arka planda çalışmaya devam etmesini sağlar.</string>
     <string name="notif_channel_errors">Hatalar</string>
     <string name="notif_channel_errors_desc">Sunucu ve bağlantı hataları, açtığınız ağlar için.</string>
+    <string name="notif_channel_scripts">Betikler</string>
+    <string name="notif_channel_scripts_desc">Betiklerinizin notify ile gönderdiği bildirimler.</string>
     <string name="notif_channel_group_networks">Ağlar</string>
     <string name="notif_channel_net_highlight_silent">%1$s: bahsedilmeler (sessiz)</string>
     <string name="notif_channel_net_highlight_sound">%1$s: bahsedilmeler</string>

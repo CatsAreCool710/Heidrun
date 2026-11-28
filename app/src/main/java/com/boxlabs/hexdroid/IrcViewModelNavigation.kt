@@ -294,6 +294,10 @@ fun IrcViewModel.markBufferSeen(key: String) {
 internal fun IrcViewModel.openBuffer(key: String, switchToChat: Boolean) {
     ensureBuffer(key)
     val (netId, bufName) = splitKey(key)
+    // BUFFER for scripts: the user moved to another buffer.
+    if (switchToChat && key != _state.value.selectedBuffer) runCatching {
+        scriptEngine.dispatch("BUFFER", com.boxlabs.hexdroid.script.EventData(network = netId, buffer = bufName))
+    }
 
     // Opening the conversation is the user reading it, so anything pending in the
     // shade for it has served its purpose.

@@ -2455,6 +2455,8 @@
     <string name="notif_channel_connection_desc">Aparece enquanto o Heydrun está conectado, o que o mantém em segundo plano.</string>
     <string name="notif_channel_errors">Erros</string>
     <string name="notif_channel_errors_desc">Erros do servidor e de conexão, nas redes em que você os ativou.</string>
+    <string name="notif_channel_scripts">Scripts</string>
+    <string name="notif_channel_scripts_desc">Notificações que os seus scripts publicam com notify.</string>
     <string name="notif_channel_group_networks">Redes</string>
     <string name="notif_channel_net_highlight_silent">%1$s: menções (silenciosas)</string>
     <string name="notif_channel_net_highlight_sound">%1$s: menções</string>

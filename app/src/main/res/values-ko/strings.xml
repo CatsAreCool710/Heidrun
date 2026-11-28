@@ -2455,6 +2455,8 @@
     <string name="notif_channel_connection_desc">Heydrun이 연결되어 있는 동안 표시되며, 백그라운드에서 계속 실행되게 합니다.</string>
     <string name="notif_channel_errors">오류</string>
     <string name="notif_channel_errors_desc">서버 및 연결 오류로, 켜 둔 네트워크에만 해당합니다.</string>
+    <string name="notif_channel_scripts">스크립트</string>
+    <string name="notif_channel_scripts_desc">스크립트가 notify로 보내는 알림.</string>
     <string name="notif_channel_group_networks">네트워크</string>
     <string name="notif_channel_net_highlight_silent">%1$s: 멘션(무음)</string>
     <string name="notif_channel_net_highlight_sound">%1$s: 멘션</string>

@@ -63,6 +63,7 @@ class NotificationHelper(private val ctx: Context) {
         const val CH_HIGHLIGHT_WORD = "hexdroid_highlight_word_v1"
         const val CH_DCC = "hexdroid_dcc"
         const val CH_ERROR = "hexdroid_error"
+        const val CH_SCRIPT = "hexdroid_script"
 
         /** Per-network highlight channel ID. Each network gets its own channel so the user
          *  can set a distinct sound in Android system settings. Falls back to the global
@@ -461,6 +462,9 @@ class NotificationHelper(private val ctx: Context) {
         val error = NotificationChannel(CH_ERROR, ctx.getString(R.string.notif_channel_errors), NotificationManager.IMPORTANCE_DEFAULT).apply {
             description = ctx.getString(R.string.notif_channel_errors_desc)
         }
+        val script = NotificationChannel(CH_SCRIPT, ctx.getString(R.string.notif_channel_scripts), NotificationManager.IMPORTANCE_DEFAULT).apply {
+            description = ctx.getString(R.string.notif_channel_scripts_desc)
+        }
 
         // Remove the channels whose sound links went stale (see CH_HIGHLIGHT_SOUND).
         runCatching {
@@ -474,6 +478,7 @@ class NotificationHelper(private val ctx: Context) {
             nm.createNotificationChannel(highlightWord)
             nm.createNotificationChannel(dcc)
             nm.createNotificationChannel(error)
+            nm.createNotificationChannel(script)
             channelsReady = true
         } catch (_: Throwable) {}
     }
@@ -695,6 +700,21 @@ class NotificationHelper(private val ctx: Context) {
 
     /** Post a server/connection error notification. Opt-in per network (NetworkProfile.notifyOnErrors).
      *  Uses a dedicated low-key channel and has no inline-reply action (you can't reply to an error). */
+    /** A script's notification, in the Scripts category, opening [buffer]. */
+    fun notifyScript(networkId: String, buffer: String, text: String, silent: Boolean = false) {
+        ensureChannels()
+        val builder = NotificationCompat.Builder(ctx, CH_SCRIPT)
+            .setSmallIcon(android.R.drawable.stat_notify_chat)
+            .setContentTitle(buffer.ifBlank { ctx.getString(R.string.notif_channel_scripts) })
+            .setContentText(text)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(text))
+            .setAutoCancel(true)
+            .setSilent(silent)
+            .setCategory(NotificationCompat.CATEGORY_REMINDER)
+        if (buffer.isNotBlank()) openBufferPendingIntent(networkId, buffer)?.let { builder.setContentIntent(it) }
+        post(nextNotifId(), builder.build())
+    }
+
     fun notifyError(networkId: String, buffer: String, text: String, displayTitle: String = buffer, msgAnchor: String? = null) {
         ensureChannels()
         val builder = NotificationCompat.Builder(ctx, CH_ERROR)

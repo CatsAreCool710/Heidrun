@@ -2455,6 +2455,8 @@
     <string name="notif_channel_connection_desc">Heydrun 连接时显示，使其在后台保持运行。</string>
     <string name="notif_channel_errors">错误</string>
     <string name="notif_channel_errors_desc">服务器和连接错误，仅限你开启了此项的网络。</string>
+    <string name="notif_channel_scripts">脚本</string>
+    <string name="notif_channel_scripts_desc">脚本通过 notify 发出的通知。</string>
     <string name="notif_channel_group_networks">网络</string>
     <string name="notif_channel_net_highlight_silent">%1$s：提及（静音）</string>
     <string name="notif_channel_net_highlight_sound">%1$s：提及</string>

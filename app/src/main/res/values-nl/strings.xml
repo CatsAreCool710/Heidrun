@@ -2455,6 +2455,8 @@
     <string name="notif_channel_connection_desc">Zichtbaar terwijl Heydrun verbonden is, zodat het op de achtergrond blijft draaien.</string>
     <string name="notif_channel_errors">Fouten</string>
     <string name="notif_channel_errors_desc">Server- en verbindingsfouten, voor netwerken waar je ze hebt aangezet.</string>
+    <string name="notif_channel_scripts">Scripts</string>
+    <string name="notif_channel_scripts_desc">Meldingen die je scripts met notify plaatsen.</string>
     <string name="notif_channel_group_networks">Netwerken</string>
     <string name="notif_channel_net_highlight_silent">%1$s: vermeldingen (stil)</string>
     <string name="notif_channel_net_highlight_sound">%1$s: vermeldingen</string>

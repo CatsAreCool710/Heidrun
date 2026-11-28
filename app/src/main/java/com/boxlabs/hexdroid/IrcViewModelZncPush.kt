@@ -123,14 +123,8 @@ internal fun IrcViewModel.onZncPushSetupReply(netId: String, from: String, raw: 
             setup.readListModsLine(text) -> decideZncPush(netId, setup)
             setup.section != null -> armZncPushTimer(netId, setup, ZNC_PUSH_LIST_QUIET_MS)
         }
-        ZncPushSetup.Phase.LOADING -> when {
-            text.startsWith("Loaded module push") -> configureZncPush(netId, setup)
-            zncLoadFailed(text, "push") -> {
-                setup.timer?.cancel()
-                zncPushSetups.remove(netId)
-                zncPushSay(netId, appContext.getString(R.string.push_znc_load_failed, text))
-            }
-        }
+        // LoadMod's answer is awaited by the request loadZncPush made.
+        ZncPushSetup.Phase.LOADING -> Unit
     }
 }
 
@@ -388,11 +382,32 @@ internal fun IrcViewModel.loadZncPush(netId: String, setup: ZncPushSetup) {
     }
     val forAccount = setup.mode == ZncPushMode.USER
     setup.promptId = null
+    setup.timer?.cancel()
     setup.phase = ZncPushSetup.Phase.LOADING
     zncPushProgress(netId, appContext.getString(if (forAccount) R.string.push_znc_loading_user else R.string.push_znc_loading))
-    armZncPushTimer(netId, setup, ZNC_PUSH_NO_ANSWER_MS)
     // A plain LoadMod loads znc-push for this network, its default.
     viewModelScope.launch { runCatching { c.privmsg("*status", if (forAccount) "LoadMod --type=user push" else "LoadMod push") } }
+    // Only for this setup: a newer one started meanwhile isn't settled by its answer.
+    val current = { zncPushSetups[netId] === setup }
+    awaitBouncer(
+        netId,
+        listOf(
+            BouncerReply("*status", startsWith("Loaded module push")) { if (current()) configureZncPush(netId, setup) },
+            BouncerReply("*status", { zncLoadFailed(it, "push") }) { text ->
+                if (current()) {
+                    zncPushSetups.remove(netId)
+                    zncPushSay(netId, appContext.getString(R.string.push_znc_load_failed, text))
+                }
+            },
+        ),
+        timeoutMs = ZNC_PUSH_NO_ANSWER_MS,
+        onTimeout = {
+            if (current()) {
+                zncPushSetups.remove(netId)
+                zncPushSay(netId, appContext.getString(R.string.push_znc_no_answer))
+            }
+        },
+    )
 }
 
 /**
@@ -414,9 +429,10 @@ fun IrcViewModel.answerZncLoad(promptId: Long, allow: Boolean, dontAsk: Boolean)
                 zncPushSay(p.netId, appContext.getString(R.string.push_znc_not_loaded))
             }
         }
-        "controlpanel" -> if (zncControlpanelQueues[p.netId]?.promptId != p.id) Unit
-        else if (allow) loadZncControlpanel(p.netId) else {
+        "controlpanel" -> {
+            val q = zncControlpanelQueues[p.netId]?.takeIf { it.promptId == p.id } ?: return
             zncControlpanelQueues.remove(p.netId)
+            if (allow) { loadZncControlpanel(p.netId, q.commands); return }
             zncPushSay(p.netId, appContext.getString(R.string.znc_cp_not_loaded))
         }
     }

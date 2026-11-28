@@ -807,8 +807,8 @@ class IrcViewModel(
     /** A bouncer whose answers are shown for a moment, by network: its nick, and until when. */
     internal val spokenReplies: MutableMap<String, Pair<String, Long>> = java.util.concurrent.ConcurrentHashMap()
 
-    /** ZNC networks being deleted, waiting for *status to confirm, by the bouncer profile. */
-    internal val zncPendingDeletes: MutableMap<String, ZncPendingDelete> = java.util.concurrent.ConcurrentHashMap()
+    /** Commands sent to bouncers whose answers are awaited, oldest first (see [awaitBouncer]). */
+    internal val bouncerRequests = java.util.concurrent.CopyOnWriteArrayList<BouncerRequest>()
 
     /** controlpanel commands that wait for ZNC to load the module, by network. */
     internal val zncControlpanelQueues: MutableMap<String, ZncControlpanelQueue> = java.util.concurrent.ConcurrentHashMap()

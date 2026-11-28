@@ -348,8 +348,7 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
             if (ev.text.isEmpty()) return
             // ZNC's answers while push is being set up, which are shown as usual too.
             if (!ev.isHistory && zncPushSetups.isNotEmpty()) onZncPushSetupReply(netId, ev.from, ev.text)
-            if (!ev.isHistory && zncControlpanelQueues.isNotEmpty()) onZncControlpanelReply(netId, ev.from, stripIrcFormatting(ev.text).trim())
-            if (!ev.isHistory && zncPendingDeletes.isNotEmpty()) onZncDeleteReply(netId, ev.from, stripIrcFormatting(ev.text).trim())
+            if (!ev.isHistory && bouncerRequests.isNotEmpty()) onBouncerLine(netId, ev.from, stripIrcFormatting(ev.text).trim())
             if (!ev.isHistory && spokenReplies.isNotEmpty()) maybeSpeakReply(netId, ev.from, ev.text)
             val st = _state.value
             val suppressUnread = ev.isHistory && !st.settings.ircHistoryCountsAsUnread

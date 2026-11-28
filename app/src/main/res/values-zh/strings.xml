@@ -387,6 +387,10 @@
     <string name="setting_app_sounds_desc">Heydrun 打开时用短促的声音提示通知不涵盖的内容：屏幕上对话中的消息、你自己的消息，以及连接和断开。</string>
     <string name="setting_app_haptics">应用内振动</string>
     <string name="setting_app_haptics_desc">每种事件都有不同的振动，可带或不带声音。可在下方逐项开关。</string>
+    <string name="setting_all_sounds_on">打开所有声音</string>
+    <string name="setting_all_sounds_off">关闭所有声音</string>
+    <string name="setting_all_vibrations_on">打开所有振动</string>
+    <string name="setting_all_vibrations_off">关闭所有振动</string>
     <string name="setting_haptic_type">振动类型</string>
     <string name="haptic_type_effects">触感效果</string>
     <string name="haptic_type_pulses">脉冲</string>

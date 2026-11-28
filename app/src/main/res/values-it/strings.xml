@@ -387,6 +387,10 @@
     <string name="setting_app_sounds_desc">Suoni brevi con Heydrun aperto, per ciò che le notifiche non coprono: messaggi nella conversazione sullo schermo, i tuoi messaggi, connessione e disconnessione.</string>
     <string name="setting_app_haptics">Vibrazione nell\'app</string>
     <string name="setting_app_haptics_desc">Una vibrazione diversa per ogni tipo di evento, con o senza il suo suono. Attiva o disattiva ogni tipo qui sotto.</string>
+    <string name="setting_all_sounds_on">Tutti i suoni attivi</string>
+    <string name="setting_all_sounds_off">Tutti i suoni disattivati</string>
+    <string name="setting_all_vibrations_on">Tutte le vibrazioni attive</string>
+    <string name="setting_all_vibrations_off">Tutte le vibrazioni disattivate</string>
     <string name="setting_haptic_type">Tipo di vibrazione</string>
     <string name="haptic_type_effects">Effetti aptici</string>
     <string name="haptic_type_pulses">Impulsi</string>

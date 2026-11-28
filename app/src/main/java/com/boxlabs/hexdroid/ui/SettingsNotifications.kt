@@ -276,12 +276,29 @@ item(key = "app_sounds") {
         }
     }
 }
+// Every event's own switch at once, rather than thirty switches one by one.
+if (s.appSoundsEnabled) item(key = "app_sounds_all") {
+    AllOnOffButtons(
+        onLabel = stringResource(R.string.setting_all_sounds_on),
+        offLabel = stringResource(R.string.setting_all_sounds_off),
+        onAll = { onUpdate { copy(appSoundsOff = emptySet()) } },
+        offAll = { onUpdate { copy(appSoundsOff = AppSound.toggles.map { it.toggle }.toSet()) } },
+    )
+}
 item(key = "app_haptics") {
     Column(Modifier.fillMaxWidth()) {
         SettingToggle(stringResource(R.string.setting_app_haptics), s.appHapticsEnabled, description = stringResource(R.string.setting_app_haptics_desc)) {
             onUpdate { copy(appHapticsEnabled = !appHapticsEnabled) }
         }
     }
+}
+if (s.appHapticsEnabled) item(key = "app_haptics_all") {
+    AllOnOffButtons(
+        onLabel = stringResource(R.string.setting_all_vibrations_on),
+        offLabel = stringResource(R.string.setting_all_vibrations_off),
+        onAll = { onUpdate { copy(appHapticsOff = emptySet()) } },
+        offAll = { onUpdate { copy(appHapticsOff = AppSound.toggles.map { it.toggle }.toSet()) } },
+    )
 }
 if (s.appHapticsEnabled) {
     item(key = "app_haptic_type") {
@@ -312,4 +329,18 @@ if (s.appSoundsEnabled || s.appHapticsEnabled) {
     }
 }
 
+}
+
+/**
+ * Turns every event's sound, or every event's vibration, on or off at once. Each says what it
+ * did, since the switches it changes are further down, out of sight and away from focus.
+ */
+@androidx.compose.runtime.Composable
+private fun AllOnOffButtons(onLabel: String, offLabel: String, onAll: () -> Unit, offAll: () -> Unit) {
+    val feedback = LocalFeedback.current
+    // Named by their text, so Voice Access finds each by what it says.
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        KitButton(label = onLabel, onClick = { onAll(); feedback(onLabel) })
+        KitButton(label = offLabel, onClick = { offAll(); feedback(offLabel) })
+    }
 }

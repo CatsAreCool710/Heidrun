@@ -387,6 +387,10 @@
     <string name="setting_app_sounds_desc">أصوات قصيرة أثناء فتح Heydrun لما لا تغطيه الإشعارات: الرسائل في المحادثة المعروضة، ورسائلك، والاتصال وقطعه.</string>
     <string name="setting_app_haptics">الاهتزاز داخل التطبيق</string>
     <string name="setting_app_haptics_desc">اهتزاز مختلف لكل نوع من الأحداث، مع صوته أو من دونه. شغّل كل نوع أو أوقفه أدناه.</string>
+    <string name="setting_all_sounds_on">تشغيل كل الأصوات</string>
+    <string name="setting_all_sounds_off">إيقاف كل الأصوات</string>
+    <string name="setting_all_vibrations_on">تشغيل كل الاهتزازات</string>
+    <string name="setting_all_vibrations_off">إيقاف كل الاهتزازات</string>
     <string name="setting_haptic_type">نوع الاهتزاز</string>
     <string name="haptic_type_effects">تأثيرات لمسية</string>
     <string name="haptic_type_pulses">نبضات</string>

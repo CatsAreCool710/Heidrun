@@ -387,6 +387,10 @@
     <string name="setting_app_sounds_desc">Короткі звуки при відкритому Heydrun для того, про що не повідомляють сповіщення: повідомлення в розмові на екрані, ваші власні повідомлення, під\'єднання та від\'єднання.</string>
     <string name="setting_app_haptics">Вібрація в застосунку</string>
     <string name="setting_app_haptics_desc">Своя вібрація для кожного виду подій, зі звуком чи без нього. Кожен вид вмикається й вимикається нижче.</string>
+    <string name="setting_all_sounds_on">Усі звуки увімк.</string>
+    <string name="setting_all_sounds_off">Усі звуки вимк.</string>
+    <string name="setting_all_vibrations_on">Усі вібрації увімк.</string>
+    <string name="setting_all_vibrations_off">Усі вібрації вимк.</string>
     <string name="setting_haptic_type">Тип вібрації</string>
     <string name="haptic_type_effects">Тактильні ефекти</string>
     <string name="haptic_type_pulses">Імпульси</string>

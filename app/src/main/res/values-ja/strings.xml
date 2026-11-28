@@ -387,6 +387,10 @@
     <string name="setting_app_sounds_desc">Heydrun を開いている間の短い音で、通知では知らせないことを伝えます。画面の会話のメッセージ、自分のメッセージ、接続と切断です。</string>
     <string name="setting_app_haptics">アプリ内バイブ</string>
     <string name="setting_app_haptics_desc">イベントの種類ごとに違うバイブを、音の有無にかかわらず鳴らします。種類ごとのオン・オフは下にあります。</string>
+    <string name="setting_all_sounds_on">すべての音をオン</string>
+    <string name="setting_all_sounds_off">すべての音をオフ</string>
+    <string name="setting_all_vibrations_on">すべての振動をオン</string>
+    <string name="setting_all_vibrations_off">すべての振動をオフ</string>
     <string name="setting_haptic_type">バイブレーションの種類</string>
     <string name="haptic_type_effects">触覚エフェクト</string>
     <string name="haptic_type_pulses">パルス</string>

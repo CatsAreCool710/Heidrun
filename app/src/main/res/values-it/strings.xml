@@ -1313,6 +1313,7 @@
     <string name="soju_filter_highlight">Una tua menzione</string>
     <string name="soju_filter_none">Niente</string>
     <string name="soju_chan_apply">Applica</string>
+    <string name="soju_chan_nothing">Non hai ancora scelto nulla da cambiare.</string>
     <string name="soju_admin">Server soju (amministratori)</string>
     <string name="soju_admin_status">Stato del server</string>
     <string name="soju_admin_users">Utenti</string>

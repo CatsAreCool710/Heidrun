@@ -1313,6 +1313,7 @@
     <string name="soju_filter_highlight">Згадці про вас</string>
     <string name="soju_filter_none">Нічого</string>
     <string name="soju_chan_apply">Застосувати</string>
+    <string name="soju_chan_nothing">Поки нічого не вибрано для зміни.</string>
     <string name="soju_admin">Сервер soju (адміни)</string>
     <string name="soju_admin_status">Стан сервера</string>
     <string name="soju_admin_users">Користувачі</string>

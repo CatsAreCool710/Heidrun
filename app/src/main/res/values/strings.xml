@@ -1297,6 +1297,7 @@
     <string name="soju_filter_highlight">A mention of you</string>
     <string name="soju_filter_none">Nothing</string>
     <string name="soju_chan_apply">Apply</string>
+    <string name="soju_chan_nothing">Nothing is chosen to change yet.</string>
     <string name="soju_admin">soju server (admins)</string>
     <string name="soju_admin_status">Server status</string>
     <string name="soju_admin_users">Users</string>

@@ -1313,6 +1313,7 @@
     <string name="soju_filter_highlight">ذكرك</string>
     <string name="soju_filter_none">لا شيء</string>
     <string name="soju_chan_apply">تطبيق</string>
+    <string name="soju_chan_nothing">لم يُختر شيء لتغييره بعد.</string>
     <string name="soju_admin">خادم soju (للمشرفين)</string>
     <string name="soju_admin_status">حالة الخادم</string>
     <string name="soju_admin_users">المستخدمون</string>

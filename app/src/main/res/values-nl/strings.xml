@@ -1313,6 +1313,7 @@
     <string name="soju_filter_highlight">Een vermelding van jou</string>
     <string name="soju_filter_none">Niets</string>
     <string name="soju_chan_apply">Toepassen</string>
+    <string name="soju_chan_nothing">Er is nog niets gekozen om te wijzigen.</string>
     <string name="soju_admin">soju-server (beheerders)</string>
     <string name="soju_admin_status">Serverstatus</string>
     <string name="soju_admin_users">Gebruikers</string>

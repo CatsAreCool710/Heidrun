@@ -79,7 +79,8 @@ fun ChannelSettingsDialog(
     var typing by remember { mutableStateOf(prefs.typing) }
     var pinned by remember { mutableStateOf(prefs.pinned) }
 
-    fun current() = ChannelPrefs(
+    // From the stored settings, so what this dialog doesn't show, such as a pin's place, is kept.
+    fun current() = prefs.copy(
         muted = muted,
         highlightWords = words.split(',').map { it.trim() }.filter { it.isNotEmpty() }.distinct(),
         events = if (isChannel && custom) events else null,
@@ -89,128 +90,80 @@ fun ChannelSettingsDialog(
         pinned = pinned,
     )
 
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.channel_settings_title, name)) },
-        text = {
-            Column(
-                Modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                Row(
-                    Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(8.dp))
-                        .toggleable(value = pinned, role = Role.Switch, onValueChange = { pinned = it }),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Column(Modifier.weight(1f).padding(end = 12.dp)) {
-                        Text(stringResource(R.string.channel_settings_pin))
-                        Text(
-                            stringResource(R.string.channel_settings_pin_desc),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                    androidx.compose.material3.Switch(checked = pinned, onCheckedChange = null, modifier = Modifier.minimumInteractiveComponentSize())
-                }
-                // How long to mute, as messengers offer: off, for a while, or until turned back on.
-                Text(
-                    stringResource(R.string.channel_settings_mute),
-                    style = MaterialTheme.typography.titleSmall,
-                    modifier = Modifier.semantics { heading() },
-                )
-                Text(
-                    stringResource(R.string.channel_settings_mute_desc),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                Column(Modifier.selectableGroup()) {
-                    val timed = !muted && mutedUntil > System.currentTimeMillis()
-                    ChoiceRow(stringResource(R.string.mute_off), selected = !muted && !timed) { muted = false; mutedUntil = 0L }
-                    if (timed) {
-                        // The pause in effect, with its date when it doesn't end today.
-                        val untilText = remember(mutedUntil) { muteEndText(mutedUntil) }
-                        ChoiceRow(stringResource(R.string.channel_settings_muted_until, untilText), selected = true) {}
-                    }
-                    for ((res, ms) in MUTE_LENGTHS) {
-                        ChoiceRow(stringResource(res), selected = false) { muted = false; mutedUntil = System.currentTimeMillis() + ms }
-                    }
-                    ChoiceRow(stringResource(R.string.mute_always), selected = muted) { muted = true; mutedUntil = 0L }
-                }
-                // What this conversation reads aloud, whatever the app-wide setting.
-                HorizontalDivider()
-                Text(
-                    stringResource(R.string.channel_settings_speech),
-                    style = MaterialTheme.typography.titleSmall,
-                    modifier = Modifier.semantics { heading() },
-                )
-                Column(Modifier.selectableGroup()) {
-                    ChoiceRow(stringResource(R.string.speech_follow), selected = speech == null) { speech = null }
-                    ChoiceRow(stringResource(R.string.speech_all), selected = speech == ChannelSpeech.ALL) { speech = ChannelSpeech.ALL }
-                    if (isChannel) {
-                        ChoiceRow(stringResource(R.string.speech_mentions), selected = speech == ChannelSpeech.MENTIONS) { speech = ChannelSpeech.MENTIONS }
-                    }
-                    ChoiceRow(stringResource(R.string.speech_off), selected = speech == ChannelSpeech.OFF) { speech = ChannelSpeech.OFF }
-                }
-                // When someone starts typing here.
-                HorizontalDivider()
-                Text(
-                    stringResource(R.string.setting_typing_alert),
-                    style = MaterialTheme.typography.titleSmall,
-                    modifier = Modifier.semantics { heading() },
-                )
-                Column(Modifier.selectableGroup()) {
-                    ChoiceRow(stringResource(R.string.speech_follow), selected = typing == null) { typing = null }
-                    ChoiceRow(stringResource(R.string.typing_alert_sound), selected = typing == TypingAlert.SOUND) { typing = TypingAlert.SOUND }
-                    ChoiceRow(stringResource(R.string.typing_alert_speak), selected = typing == TypingAlert.SPEAK) { typing = TypingAlert.SPEAK }
-                    ChoiceRow(stringResource(R.string.typing_alert_both), selected = typing == TypingAlert.BOTH) { typing = TypingAlert.BOTH }
-                    ChoiceRow(stringResource(R.string.speech_off), selected = typing == TypingAlert.OFF) { typing = TypingAlert.OFF }
-                }
-                if (isChannel) {
-                    HorizontalDivider()
-                    OutlinedTextField(
-                        value = words,
-                        onValueChange = { words = it },
-                        label = { Text(stringResource(R.string.channel_settings_words)) },
-                        supportingText = { Text(stringResource(R.string.channel_settings_words_desc)) },
-                        singleLine = true,
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                    HorizontalDivider()
-                    Text(stringResource(R.string.setting_channel_events), style = MaterialTheme.typography.titleSmall)
-                    ChoiceRow(stringResource(R.string.channel_settings_events_follow), selected = !custom) { custom = false }
-                    ChoiceRow(stringResource(R.string.channel_settings_events_custom), selected = custom) {
-                        if (!custom) events = globalEvents
-                        custom = true
-                    }
-                    if (custom) {
-                        ChannelEventChips(
-                            prefs = events,
-                            onChange = { transform -> events = transform(events) },
-                            title = stringResource(R.string.channel_settings_events_custom),
-                        )
-                    }
+    KitDialog(
+        title = stringResource(R.string.channel_settings_title, name),
+        onDismiss = onDismiss,
+        // Reset after Cancel, so it isn't the first button reached.
+        secondary = if (!prefs.copy(syncedMute = false, syncedPin = false).isDefault) {
+            DialogAction(stringResource(R.string.channel_settings_reset), destructive = true) { onSave(ChannelPrefs()) }
+        } else null,
+        confirm = DialogAction(stringResource(R.string.save)) { onSave(current()) },
+    ) {
+        SwitchRow(stringResource(R.string.channel_settings_pin), pinned, { pinned = it },
+            description = stringResource(R.string.channel_settings_pin_desc))
+        // How long to mute, as messengers offer: off, for a while, or until turned back on.
+        Heading(stringResource(R.string.channel_settings_mute))
+        Text(
+            stringResource(R.string.channel_settings_mute_desc),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        val timed = !muted && mutedUntil > System.currentTimeMillis()
+        if (timed) {
+            // The pause in effect, with its date when it doesn't end today: what is, not a choice.
+            val untilText = remember(mutedUntil) { muteEndText(mutedUntil) }
+            Text(stringResource(R.string.channel_settings_muted_until, untilText))
+        }
+        Column(Modifier.selectableGroup()) {
+            ChoiceRow(stringResource(R.string.mute_off), selected = !muted && !timed) { muted = false; mutedUntil = 0L }
+            for ((res, ms) in MUTE_LENGTHS) {
+                ChoiceRow(stringResource(res), selected = false) { muted = false; mutedUntil = System.currentTimeMillis() + ms }
+            }
+            ChoiceRow(stringResource(R.string.mute_always), selected = muted) { muted = true; mutedUntil = 0L }
+        }
+        // What this conversation reads aloud, whatever the app-wide setting.
+        HorizontalDivider()
+        Heading(stringResource(R.string.channel_settings_speech))
+        Column(Modifier.selectableGroup()) {
+            ChoiceRow(stringResource(R.string.speech_follow), selected = speech == null) { speech = null }
+            ChoiceRow(stringResource(R.string.speech_all), selected = speech == ChannelSpeech.ALL) { speech = ChannelSpeech.ALL }
+            if (isChannel) {
+                ChoiceRow(stringResource(R.string.speech_mentions), selected = speech == ChannelSpeech.MENTIONS) { speech = ChannelSpeech.MENTIONS }
+            }
+            ChoiceRow(stringResource(R.string.speech_off), selected = speech == ChannelSpeech.OFF) { speech = ChannelSpeech.OFF }
+        }
+        // When someone starts typing here.
+        HorizontalDivider()
+        Heading(stringResource(R.string.setting_typing_alert))
+        Column(Modifier.selectableGroup()) {
+            ChoiceRow(stringResource(R.string.speech_follow), selected = typing == null) { typing = null }
+            ChoiceRow(stringResource(R.string.typing_alert_sound), selected = typing == TypingAlert.SOUND) { typing = TypingAlert.SOUND }
+            ChoiceRow(stringResource(R.string.typing_alert_speak), selected = typing == TypingAlert.SPEAK) { typing = TypingAlert.SPEAK }
+            ChoiceRow(stringResource(R.string.typing_alert_both), selected = typing == TypingAlert.BOTH) { typing = TypingAlert.BOTH }
+            ChoiceRow(stringResource(R.string.speech_off), selected = typing == TypingAlert.OFF) { typing = TypingAlert.OFF }
+        }
+        if (isChannel) {
+            HorizontalDivider()
+            KitField(words, { words = it }, stringResource(R.string.channel_settings_words),
+                hint = stringResource(R.string.channel_settings_words_desc))
+            HorizontalDivider()
+            Heading(stringResource(R.string.setting_channel_events))
+            Column(Modifier.selectableGroup()) {
+                ChoiceRow(stringResource(R.string.channel_settings_events_follow), selected = !custom) { custom = false }
+                ChoiceRow(stringResource(R.string.channel_settings_events_custom), selected = custom) {
+                    if (!custom) events = globalEvents
+                    custom = true
                 }
             }
-        },
-        confirmButton = {
-            TextButton(onClick = { onSave(current()) }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
-                Text(stringResource(R.string.save))
+            if (custom) {
+                ChannelEventChips(
+                    prefs = events,
+                    onChange = { transform -> events = transform(events) },
+                    title = stringResource(R.string.channel_settings_events_custom),
+                )
             }
-        },
-        dismissButton = {
-            Row {
-                if (!prefs.copy(syncedMute = false, syncedPin = false).isDefault) {
-                    TextButton(
-                        onClick = { onSave(ChannelPrefs()) },
-                        modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-                    ) { Text(stringResource(R.string.channel_settings_reset)) }
-                }
-                TextButton(onClick = onDismiss, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
-                    Text(stringResource(R.string.cancel))
-                }
-            }
-        },
-    )
+        }
+    }
 }
 
 /** The mute lengths offered, as Signal and other messengers have them. */

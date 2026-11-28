@@ -1313,6 +1313,7 @@
     <string name="soju_filter_highlight">나를 언급할 때</string>
     <string name="soju_filter_none">없음</string>
     <string name="soju_chan_apply">적용</string>
+    <string name="soju_chan_nothing">아직 바꿀 항목을 고르지 않았습니다.</string>
     <string name="soju_admin">soju 서버(관리자)</string>
     <string name="soju_admin_status">서버 상태</string>
     <string name="soju_admin_users">사용자</string>

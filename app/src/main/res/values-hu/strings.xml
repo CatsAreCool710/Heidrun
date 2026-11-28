@@ -1313,6 +1313,7 @@
     <string name="soju_filter_highlight">Ha megemlítenek</string>
     <string name="soju_filter_none">Semmi</string>
     <string name="soju_chan_apply">Alkalmaz</string>
+    <string name="soju_chan_nothing">Még nincs mit módosítani.</string>
     <string name="soju_admin">soju-szerver (adminoknak)</string>
     <string name="soju_admin_status">Szerver állapota</string>
     <string name="soju_admin_users">Felhasználók</string>

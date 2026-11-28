@@ -1313,6 +1313,7 @@
     <string name="soju_filter_highlight">自分へのメンション</string>
     <string name="soju_filter_none">なし</string>
     <string name="soju_chan_apply">適用</string>
+    <string name="soju_chan_nothing">変更する項目がまだ選ばれていません。</string>
     <string name="soju_admin">soju サーバー (管理者)</string>
     <string name="soju_admin_status">サーバーの状態</string>
     <string name="soju_admin_users">ユーザー</string>

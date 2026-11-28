@@ -2864,7 +2864,14 @@ fun startAddNetwork() {
      */
     fun setChannelPrefs(bufferKey: String, prefs: ChannelPrefs) {
         val before = channelPrefsFor(bufferKey)
-        storeChannelPrefs(bufferKey, prefs.copy(syncedMute = before.syncedMute, syncedPin = before.syncedPin))
+        // A pin goes after the network's others whichever way it was made (dialog, /chanset,
+        // /pin), keeps its place while pinned, and has none once unpinned.
+        val order = when {
+            !prefs.pinned -> 0
+            before.pinned -> before.pinOrder
+            else -> nextPinOrder(bufferKey)
+        }
+        storeChannelPrefs(bufferKey, prefs.copy(syncedMute = before.syncedMute, syncedPin = before.syncedPin, pinOrder = order))
         if (prefs.muted != before.muted) shareSojuMute(bufferKey, prefs.muted)
         if (prefs.pinned != before.pinned) shareSojuPin(bufferKey, prefs.pinned)
     }
@@ -2877,7 +2884,7 @@ fun startAddNetwork() {
         val (_, name) = splitKey(bufferKey)
         if (name.isBlank() || name == "*server*") return
         val p = channelPrefsFor(bufferKey)
-        if (p.pinned != pinned) setChannelPrefs(bufferKey, p.copy(pinned = pinned, pinOrder = if (pinned) nextPinOrder(bufferKey) else 0))
+        if (p.pinned != pinned) setChannelPrefs(bufferKey, p.copy(pinned = pinned))
         toastText(appContext.getString(if (pinned) R.string.vm_pinned else R.string.vm_unpinned, name))
     }
 

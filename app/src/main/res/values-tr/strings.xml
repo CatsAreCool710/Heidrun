@@ -1313,6 +1313,7 @@
     <string name="soju_filter_highlight">Sizden bahsedilmesi</string>
     <string name="soju_filter_none">Hiçbir şey</string>
     <string name="soju_chan_apply">Uygula</string>
+    <string name="soju_chan_nothing">Henüz değiştirilecek bir şey seçilmedi.</string>
     <string name="soju_admin">soju sunucusu (yöneticiler)</string>
     <string name="soju_admin_status">Sunucu durumu</string>
     <string name="soju_admin_users">Kullanıcılar</string>

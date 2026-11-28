@@ -62,41 +62,21 @@ fun SojuChannelDialog(channel: String, onApply: (command: String) -> Unit, onDis
         "none" to stringResource(R.string.soju_filter_none),
     )
     val command = sojuChannelUpdateCommand(channel, relay, reattach, detachOn, after.trim().takeIf { it.isNotEmpty() && !afterBad })
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.soju_chan_title, channel)) },
-        text = {
-            Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text(stringResource(R.string.soju_chan_body))
-                ChoicePicker(stringResource(R.string.soju_chan_relay), filters, relay) { relay = it }
-                ChoicePicker(stringResource(R.string.soju_chan_reattach), filters, reattach) { reattach = it }
-                ChoicePicker(stringResource(R.string.soju_chan_detach_on), filters, detachOn) { detachOn = it }
-                val badText = stringResource(R.string.soju_chan_detach_after_bad)
-                OutlinedTextField(
-                    value = after,
-                    onValueChange = { after = it.take(16) },
-                    label = { Text(stringResource(R.string.soju_chan_detach_after)) },
-                    singleLine = true,
-                    isError = afterBad,
-                    supportingText = {
-                        if (afterBad) Text(badText, modifier = Modifier.announcedError(badText))
-                        else Text(stringResource(R.string.soju_chan_detach_after_hint))
-                    },
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            }
-        },
-        confirmButton = {
-            TextButton(
-                onClick = { command?.let(onApply) },
-                enabled = command != null && !afterBad,
-                modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-            ) { Text(stringResource(R.string.soju_chan_apply)) }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
-                Text(stringResource(R.string.cancel))
-            }
-        },
-    )
+    val badText = stringResource(R.string.soju_chan_detach_after_bad)
+    KitDialog(
+        title = stringResource(R.string.soju_chan_title, channel),
+        onDismiss = onDismiss,
+        // With nothing changed there's nothing to send, which pressing Apply says.
+        confirm = DialogAction(
+            stringResource(R.string.soju_chan_apply),
+            blockedBy = if (afterBad) badText else if (command == null) stringResource(R.string.soju_chan_nothing) else null,
+        ) { command?.let(onApply) },
+    ) {
+        Text(stringResource(R.string.soju_chan_body))
+        ChoicePicker(stringResource(R.string.soju_chan_relay), filters, relay) { relay = it }
+        ChoicePicker(stringResource(R.string.soju_chan_reattach), filters, reattach) { reattach = it }
+        ChoicePicker(stringResource(R.string.soju_chan_detach_on), filters, detachOn) { detachOn = it }
+        KitField(after, { after = it.take(16) }, stringResource(R.string.soju_chan_detach_after), kind = FieldKind.IDENTIFIER,
+            error = if (afterBad) badText else null, hint = stringResource(R.string.soju_chan_detach_after_hint))
+    }
 }

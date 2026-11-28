@@ -813,39 +813,21 @@ fun AppRoot(
     // A ZNC module Heydrun would load: nothing is loaded on the server without the user's say.
     state.zncLoadPrompts.firstOrNull()?.let { p ->
         var dontAsk by remember(p) { mutableStateOf(false) }
-        AlertDialog(
-            onDismissRequest = { vm.answerZncLoad(p.id, false, false) },
-            title = { Text(stringResource(if (p.module == "push") R.string.znc_load_push_title else R.string.znc_load_cp_title)) },
-            text = {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(stringResource(when {
-                        p.module != "push" -> R.string.znc_load_cp_body
-                        p.forAccount -> R.string.znc_load_push_user_body
-                        else -> R.string.znc_load_push_body
-                    }))
-                    // What else happens once it's loaded, so agreeing covers it.
-                    if (p.module == "push" && p.forAccount) Text(stringResource(R.string.znc_load_push_user_copies))
-                    Row(
-                        Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(8.dp))
-                            .toggleable(value = dontAsk, role = Role.Checkbox, onValueChange = { dontAsk = it }),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Checkbox(checked = dontAsk, onCheckedChange = null, modifier = Modifier.minimumInteractiveComponentSize())
-                        Text(stringResource(R.string.znc_load_dont_ask), modifier = Modifier.padding(start = 8.dp))
-                    }
-                }
-            },
-            confirmButton = {
-                TextButton(onClick = { vm.answerZncLoad(p.id, true, dontAsk) }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
-                    Text(stringResource(R.string.znc_load_confirm))
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { vm.answerZncLoad(p.id, false, false) }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
-                    Text(stringResource(R.string.znc_load_cancel))
-                }
-            },
-        )
+        KitDialog(
+            title = stringResource(if (p.module == "push") R.string.znc_load_push_title else R.string.znc_load_cp_title),
+            onDismiss = { vm.answerZncLoad(p.id, false, false) },
+            dismissLabel = stringResource(R.string.znc_load_cancel),
+            confirm = DialogAction(stringResource(R.string.znc_load_confirm)) { vm.answerZncLoad(p.id, true, dontAsk) },
+        ) {
+            Text(stringResource(when {
+                p.module != "push" -> R.string.znc_load_cp_body
+                p.forAccount -> R.string.znc_load_push_user_body
+                else -> R.string.znc_load_push_body
+            }))
+            // What else happens once it's loaded, so agreeing covers it.
+            if (p.module == "push" && p.forAccount) Text(stringResource(R.string.znc_load_push_user_copies))
+            CheckRow(stringResource(R.string.znc_load_dont_ask), dontAsk, { dontAsk = it })
+        }
     }
 
     // An IRC link from elsewhere, for a saved network: joins or connects only once agreed.

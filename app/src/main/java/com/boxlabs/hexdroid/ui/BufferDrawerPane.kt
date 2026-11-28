@@ -556,7 +556,7 @@ fun BufferRow(
                                             containerColor = if (hi > 0) MaterialTheme.colorScheme.error
                                                              else MaterialTheme.colorScheme.secondary,
                                             modifier = Modifier.clearAndSetSemantics { contentDescription = badgeText },
-                                        ) { Text(if (unread > 99) "99+" else "$unread") }
+                                        ) { Text((if (hi > 0) "@" else "") + if (unread > 99) "99+" else "$unread") }
                                     }
                                 }
                             },

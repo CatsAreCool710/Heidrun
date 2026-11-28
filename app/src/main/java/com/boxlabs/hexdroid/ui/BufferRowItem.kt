@@ -187,13 +187,18 @@ internal fun BufferRowItem(
             val badgeDescription = unreadDescription(unread, hi)
             if (hi > 0) {
                 Spacer(Modifier.width(8.dp))
+                // Marked with @ as well as red, so mentions stand out from unread without colour.
                 Badge(
                     containerColor = MaterialTheme.colorScheme.error,
                     modifier = Modifier.clearAndSetSemantics { contentDescription = badgeDescription },
-                ) { Text("$hi") }
+                ) { Text("@$hi") }
             } else if (unread > 0) {
                 Spacer(Modifier.width(8.dp))
-                Badge(Modifier.clearAndSetSemantics { contentDescription = badgeDescription }) { Text("$unread") }
+                Badge(
+                    containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                    contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                    modifier = Modifier.clearAndSetSemantics { contentDescription = badgeDescription },
+                ) { Text("$unread") }
             }
 
             if (closable) {

@@ -50,13 +50,13 @@ internal fun IrcViewModel.syncActiveNetworkSummary(st: UiState): UiState {
 
 /**
  * Update the nick (and altNick) on all default server profiles that still have
- * the factory-default "HexDroidUser" / "HexDroid" nick. Called from the welcome screen
+ * the factory-default "HeydrunUser" / "Heydrun" nick. Called from the welcome screen
  * so the user's chosen nickname is applied everywhere before they even connect.
  */
 fun IrcViewModel.updateAllDefaultNetworkNicks(nick: String) {
     viewModelScope.launch {
         val st = _state.value
-        val defaultNicks = setOf("HeydrunUser", "Heydrun", "HeydrunUser_", "HexDroidUser", "HexDroid", "HexDroidUser_")
+        val defaultNicks = setOf("HeydrunUser", "Heydrun", "HeydrunUser_")
         for (net in st.networks) {
             if (net.nick in defaultNicks) {
                 val updated = net.copy(

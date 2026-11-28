@@ -39,15 +39,6 @@ private fun parseFontChoice(raw: String?, fallback: fail.terrible.dev.heydrun.Fo
 }
 
 /**
- * HexDroid's default quit messages, replaced by Heydrun's when read, as from a restored HexDroid backup.
- */
-private val LEGACY_DEFAULT_QUIT_MESSAGES = setOf(
-    "HexDroid IRC - https://hexdroid.boxlabs.uk",
-    "HexDroid IRC - https://hexdroid.boxlabs.uk/",
-    "An IRC client for Android - https://hexdroid.org",
-)
-
-/**
  * How settings and network profiles are kept as JSON, apart from where they're kept, so the
  * format can be read and tested without an Android Context.
  */
@@ -259,10 +250,7 @@ internal object SettingsJson {
 
                 // A legacy ctcpVersionReply key is ignored; the VERSION reply is derived from
                 // BuildConfig.
-                // HexDroid's default quit messages, as a restored HexDroid backup carries them,
-                // become Heydrun's; a quit message the user wrote is kept.
-                quitMessage = o.optString("quitMessage", UiSettings().quitMessage)
-                    .let { if (it in LEGACY_DEFAULT_QUIT_MESSAGES) UiSettings().quitMessage else it },
+                quitMessage = o.optString("quitMessage", UiSettings().quitMessage),
                 partMessage = o.optString("partMessage", UiSettings().partMessage),
                 sysinfoFormat = o.optString("sysinfoFormat", ""),
                 nowPlayingFormat = o.optString("nowPlayingFormat", ""),

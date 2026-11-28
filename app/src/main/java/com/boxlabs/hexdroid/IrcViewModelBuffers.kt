@@ -1381,7 +1381,7 @@ internal fun IrcViewModel.append(
             // A script's SPEAK handler may reword it or keep it quiet; an encrypted line only
             // reaches it when scripts may read encrypted messages.
             val said = if (mayShareDecrypted(encryption, readSettings.scriptsReadEncrypted))
-                scriptEngine.onSpeak(splitKey(bufferKey).first, splitKey(bufferKey).second, from, spoken, isPrivate)
+                scriptEngine.onSpeak(splitKey(bufferKey).first, splitKey(bufferKey).second, from, spoken, isPrivate, isMine = isFromMe)
             else com.boxlabs.hexdroid.script.TextResult(spoken, false)
             if (!said.halted && said.text.isNotBlank()) announceForScreenReader(said.text, bufferKey)
         }

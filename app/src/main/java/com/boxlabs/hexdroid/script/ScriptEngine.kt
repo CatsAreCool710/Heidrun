@@ -167,7 +167,7 @@ class ScriptEngine(
      * SPEAK, just before a line is read aloud: a handler can `rewrite` what's said, or `halt` to
      * say nothing. The line still shows as it was.
      */
-    fun onSpeak(network: String?, buffer: String?, from: String?, text: String, isPrivate: Boolean): TextResult {
+    fun onSpeak(network: String?, buffer: String?, from: String?, text: String, isPrivate: Boolean, isMine: Boolean = false): TextResult {
         if (!started) return TextResult(text, false)
         val handlers = eventHandlers["SPEAK"] ?: return TextResult(text, false)
         if (handlers.isEmpty()) return TextResult(text, false)
@@ -175,7 +175,7 @@ class ScriptEngine(
             withCtx(network, buffer) {
                 backend.dispatchTransform(
                     handlers,
-                    EventData(network = network.orEmpty(), buffer = buffer.orEmpty(), from = from, text = text, isPrivate = isPrivate),
+                    EventData(network = network.orEmpty(), buffer = buffer.orEmpty(), from = from, text = text, isPrivate = isPrivate, isMine = isMine),
                 )
             }
         }

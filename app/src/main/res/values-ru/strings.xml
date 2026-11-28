@@ -92,6 +92,7 @@
     <string name="colour_wheel">Цветовой круг</string>
     <string name="colour_preview">Цвет %1$s</string>
     <string name="colour_hex">Шестнадцатеричный код</string>
+    <string name="colour_hex_invalid">Введите 6 шестнадцатеричных цифр, например #3A7BD5</string>
     <string name="colour_hue">Оттенок</string>
     <string name="colour_saturation">Насыщенность</string>
     <string name="colour_brightness">Яркость</string>

@@ -92,6 +92,7 @@
     <string name="colour_wheel">Kleurenwiel</string>
     <string name="colour_preview">Kleur %1$s</string>
     <string name="colour_hex">Hexcode</string>
+    <string name="colour_hex_invalid">Voer 6 hexadecimale cijfers in, zoals #3A7BD5</string>
     <string name="colour_hue">Tint</string>
     <string name="colour_saturation">Verzadiging</string>
     <string name="colour_brightness">Helderheid</string>

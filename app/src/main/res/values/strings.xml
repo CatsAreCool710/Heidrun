@@ -92,6 +92,7 @@
     <string name="colour_wheel">Colour wheel</string>
     <string name="colour_preview">Colour %1$s</string>
     <string name="colour_hex">Hex code</string>
+    <string name="colour_hex_invalid">Enter 6 hex digits, such as #3A7BD5</string>
     <string name="colour_hue">Hue</string>
     <string name="colour_saturation">Saturation</string>
     <string name="colour_brightness">Brightness</string>

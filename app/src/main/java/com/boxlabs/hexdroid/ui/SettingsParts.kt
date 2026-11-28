@@ -241,6 +241,9 @@ internal fun NickColourPickerDialog(
                 // Typing a hex code sets the colour without the wheel.
                 var hexText by remember { mutableStateOf(pickedHex) }
                 LaunchedEffect(pickedHex) { if (parseHexColour(hexText) != picked) hexText = pickedHex }
+                // Only a complete code can be wrong; part-typed is fine.
+                val hexBad = hexText.removePrefix("#").length >= 6 && parseHexColour(hexText) == null
+                val hexBadText = stringResource(R.string.colour_hex_invalid)
                 OutlinedTextField(
                     value = hexText,
                     onValueChange = { t ->
@@ -254,7 +257,10 @@ internal fun NickColourPickerDialog(
                     label = { Text(stringResource(R.string.colour_hex)) },
                     singleLine = true,
                     // Only a complete code can be wrong; part-typed is fine.
-                    isError = hexText.removePrefix("#").length >= 6 && parseHexColour(hexText) == null,
+                    isError = hexBad,
+                    supportingText = if (hexBad) {
+                        { Text(hexBadText, modifier = Modifier.announcedError(hexBadText)) }
+                    } else null,
                     modifier = Modifier.fillMaxWidth(),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Ascii, imeAction = ImeAction.Done),
                 )

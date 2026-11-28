@@ -92,6 +92,7 @@
     <string name="colour_wheel">عجلة الألوان</string>
     <string name="colour_preview">اللون %1$s</string>
     <string name="colour_hex">رمز Hex</string>
+    <string name="colour_hex_invalid">أدخل 6 خانات ست عشرية، مثل #3A7BD5</string>
     <string name="colour_hue">درجة اللون</string>
     <string name="colour_saturation">التشبع</string>
     <string name="colour_brightness">السطوع</string>

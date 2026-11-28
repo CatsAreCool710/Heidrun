@@ -92,6 +92,7 @@
     <string name="colour_wheel">Renk çarkı</string>
     <string name="colour_preview">Renk %1$s</string>
     <string name="colour_hex">Onaltılık kod</string>
+    <string name="colour_hex_invalid">#3A7BD5 gibi 6 onaltılık basamak girin</string>
     <string name="colour_hue">Ton</string>
     <string name="colour_saturation">Doygunluk</string>
     <string name="colour_brightness">Parlaklık</string>

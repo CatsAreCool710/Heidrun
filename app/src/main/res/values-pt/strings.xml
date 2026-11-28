@@ -92,6 +92,7 @@
     <string name="colour_wheel">Roda de cores</string>
     <string name="colour_preview">Cor %1$s</string>
     <string name="colour_hex">Código hexadecimal</string>
+    <string name="colour_hex_invalid">Digite 6 dígitos hexadecimais, como #3A7BD5</string>
     <string name="colour_hue">Matiz</string>
     <string name="colour_saturation">Saturação</string>
     <string name="colour_brightness">Brilho</string>

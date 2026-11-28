@@ -92,6 +92,7 @@
     <string name="colour_wheel">Koło kolorów</string>
     <string name="colour_preview">Kolor %1$s</string>
     <string name="colour_hex">Kod szesnastkowy</string>
+    <string name="colour_hex_invalid">Wpisz 6 cyfr szesnastkowych, np. #3A7BD5</string>
     <string name="colour_hue">Odcień</string>
     <string name="colour_saturation">Nasycenie</string>
     <string name="colour_brightness">Jasność</string>

@@ -92,6 +92,7 @@
     <string name="colour_wheel">カラーホイール</string>
     <string name="colour_preview">色 %1$s</string>
     <string name="colour_hex">16 進コード</string>
+    <string name="colour_hex_invalid">#3A7BD5 のように 16 進数 6 桁で入力してください</string>
     <string name="colour_hue">色相</string>
     <string name="colour_saturation">彩度</string>
     <string name="colour_brightness">明るさ</string>

@@ -92,6 +92,7 @@
     <string name="colour_wheel">색상환</string>
     <string name="colour_preview">색상 %1$s</string>
     <string name="colour_hex">16진수 코드</string>
+    <string name="colour_hex_invalid">#3A7BD5처럼 16진수 6자리를 입력하세요</string>
     <string name="colour_hue">색조</string>
     <string name="colour_saturation">채도</string>
     <string name="colour_brightness">밝기</string>

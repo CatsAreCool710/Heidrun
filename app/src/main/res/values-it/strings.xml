@@ -92,6 +92,7 @@
     <string name="colour_wheel">Ruota dei colori</string>
     <string name="colour_preview">Colore %1$s</string>
     <string name="colour_hex">Codice esadecimale</string>
+    <string name="colour_hex_invalid">Inserisci 6 cifre esadecimali, come #3A7BD5</string>
     <string name="colour_hue">Tonalità</string>
     <string name="colour_saturation">Saturazione</string>
     <string name="colour_brightness">Luminosità</string>

@@ -92,6 +92,7 @@
     <string name="colour_wheel">Колірне коло</string>
     <string name="colour_preview">Колір %1$s</string>
     <string name="colour_hex">Шістнадцятковий код</string>
+    <string name="colour_hex_invalid">Введіть 6 шістнадцяткових цифр, наприклад #3A7BD5</string>
     <string name="colour_hue">Відтінок</string>
     <string name="colour_saturation">Насиченість</string>
     <string name="colour_brightness">Яскравість</string>

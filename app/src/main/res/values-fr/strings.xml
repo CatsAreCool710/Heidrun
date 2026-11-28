@@ -92,6 +92,7 @@
     <string name="colour_wheel">Roue chromatique</string>
     <string name="colour_preview">Couleur %1$s</string>
     <string name="colour_hex">Code hexadécimal</string>
+    <string name="colour_hex_invalid">Saisissez 6 chiffres hexadécimaux, comme #3A7BD5</string>
     <string name="colour_hue">Teinte</string>
     <string name="colour_saturation">Saturation</string>
     <string name="colour_brightness">Luminosité</string>

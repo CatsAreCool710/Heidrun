@@ -92,6 +92,7 @@
     <string name="colour_wheel">Farbrad</string>
     <string name="colour_preview">Farbe %1$s</string>
     <string name="colour_hex">Hex-Code</string>
+    <string name="colour_hex_invalid">6 Hex-Ziffern eingeben, etwa #3A7BD5</string>
     <string name="colour_hue">Farbton</string>
     <string name="colour_saturation">Sättigung</string>
     <string name="colour_brightness">Helligkeit</string>

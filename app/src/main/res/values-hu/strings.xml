@@ -92,6 +92,7 @@
     <string name="colour_wheel">Színkerék</string>
     <string name="colour_preview">Szín: %1$s</string>
     <string name="colour_hex">Hexakód</string>
+    <string name="colour_hex_invalid">Adj meg 6 hexadecimális jegyet, például #3A7BD5</string>
     <string name="colour_hue">Színárnyalat</string>
     <string name="colour_saturation">Telítettség</string>
     <string name="colour_brightness">Fényerő</string>

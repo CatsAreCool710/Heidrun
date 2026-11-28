@@ -65,6 +65,20 @@ class BouncerExtrasTest {
     }
 
     @Test
+    fun bouncerServCommandsQuoteTheirArguments() {
+        assertEquals("network update \"libera\" -enabled false", sojuEnableCommand("libera", false))
+        assertEquals("sasl set-plain -network \"my net\" \"alice\" \"pa\\\"ss\"", sojuSaslCommand("my net", "alice", "pa\"ss"))
+        assertEquals("network update \"libera\" -connect-command \"\"", sojuConnectCommandsCommand("libera", listOf(" ", "")))
+        assertEquals(
+            "network update \"libera\" -connect-command \"PRIVMSG NickServ :IDENTIFY pw\" -connect-command \"MODE me +i\"",
+            sojuConnectCommandsCommand("libera", listOf("PRIVMSG NickServ :IDENTIFY pw", "MODE me +i")),
+        )
+        // Their passwords don't show where they're echoed.
+        assertEquals("sasl set-plain -network \"my net\" \"alice\" ••••••", maskBouncerSecrets("BouncerServ", sojuSaslCommand("my net", "alice", "pa ss")))
+        assertEquals("network update \"libera\" -connect-command ••••••", maskBouncerSecrets("BouncerServ", sojuConnectCommandsCommand("libera", listOf("PRIVMSG NickServ :IDENTIFY pw"))))
+    }
+
+    @Test
     fun zncPushUriAsksForNoMessage() {
         assertFalse("{message}" in zncPushUri("https://push.example/up", "k", "n"))
     }

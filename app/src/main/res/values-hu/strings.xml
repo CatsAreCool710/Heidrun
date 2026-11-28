@@ -1251,6 +1251,23 @@
     <string name="bouncer_net_delete_title">Törlöd: %1$s?</string>
     <string name="bouncer_net_delete_body">A bouncer bontja a kapcsolatot ezzel a hálózattal, és elfelejti a tárolt előzményekkel együtt.</string>
     <string name="bouncer_net_delete_profile">Az importált profil törlése is</string>
+    <string name="bouncer_net_turn_on">Bekapcsolás</string>
+    <string name="bouncer_net_turn_off">Kikapcsolás</string>
+    <string name="bouncer_net_sasl">Bejelentkezés a hálózatra (SASL)…</string>
+    <string name="bouncer_net_sasl_title">SASL-bejelentkezés: %1$s</string>
+    <string name="bouncer_net_sasl_body">A soju ezzel a névvel és jelszóval (SASL PLAIN) lép be a fiókodba itt: %1$s, és újracsatlakozik a használatukhoz. A soju tárolja őket, nem a Heydrun.</string>
+    <string name="bouncer_net_sasl_user">Fióknév</string>
+    <string name="bouncer_net_sasl_pass">Jelszó</string>
+    <string name="bouncer_net_sasl_remove">Bejelentkezés törlése</string>
+    <string name="bouncer_net_commands">Csatlakozási parancsok…</string>
+    <string name="bouncer_net_commands_title">Csatlakozási parancsok: %1$s</string>
+    <string name="bouncer_net_commands_body">Nyers IRC-sorok, amelyeket a soju minden csatlakozáskor elküld erre a hálózatra, soronként egy, például PRIVMSG NickServ :IDENTIFY jelszó. Felülírják a korábbiakat, üresen hagyva mindet törlik. A soju nem mutatja, melyek vannak most beállítva.</string>
+    <string name="bouncer_net_commands_field">Parancsok</string>
+    <string name="bouncer_net_cert">Bejelentkezési tanúsítvány létrehozása…</string>
+    <string name="bouncer_net_cert_title">Létrehozol bejelentkezési tanúsítványt ehhez: %1$s?</string>
+    <string name="bouncer_net_cert_body">A soju új tanúsítványt készít a SASL EXTERNAL bejelentkezéshez ide: %1$s, a meglévő helyett, és az ujjlenyomata megjelenik a szerver pufferében. Add hozzá ezt az ujjlenyomatot a hálózati fiókodhoz, például: /msg NickServ CERT ADD és az ujjlenyomat, majd csatlakozz újra.</string>
+    <string name="bouncer_net_cert_create">Létrehozás</string>
+    <string name="bouncer_serv_sent">Elküldve a sojunak. A válasza a szerver pufferében van.</string>
 
     <!-- Bouncer-aware password field hint -->
     <string name="network_server_password_bouncer_hint">Bouncerekhez SASL javasolt. Ha inkább a PASS mezőt használnád, csak add meg a jelszót; a fenti mezőkből származó bouncer felhasználónév és hálózat automatikusan előtag lesz. A teljes <b>felhasználónév/hálózat:jelszó</b> szintén működik.</string>

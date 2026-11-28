@@ -1251,6 +1251,23 @@
     <string name="bouncer_net_delete_title">%1$s löschen?</string>
     <string name="bouncer_net_delete_body">Der Bouncer trennt sich von diesem Netzwerk und vergisst es samt dem Verlauf, den er gespeichert hat.</string>
     <string name="bouncer_net_delete_profile">Auch das importierte Profil löschen</string>
+    <string name="bouncer_net_turn_on">Einschalten</string>
+    <string name="bouncer_net_turn_off">Ausschalten</string>
+    <string name="bouncer_net_sasl">Netzwerk-Anmeldung (SASL)…</string>
+    <string name="bouncer_net_sasl_title">SASL-Anmeldung für %1$s</string>
+    <string name="bouncer_net_sasl_body">soju meldet sich mit diesem Namen und Passwort (SASL PLAIN) bei deinem Konto auf %1$s an und verbindet sich dafür neu. soju speichert sie, Heydrun nicht.</string>
+    <string name="bouncer_net_sasl_user">Kontoname</string>
+    <string name="bouncer_net_sasl_pass">Passwort</string>
+    <string name="bouncer_net_sasl_remove">Anmeldung entfernen</string>
+    <string name="bouncer_net_commands">Befehle beim Verbinden…</string>
+    <string name="bouncer_net_commands_title">Befehle beim Verbinden mit %1$s</string>
+    <string name="bouncer_net_commands_body">Rohe IRC-Zeilen, die soju bei jeder Verbindung mit diesem Netzwerk sendet, eine pro Zeile, etwa PRIVMSG NickServ :IDENTIFY passwort. Sie ersetzen vorher gesetzte, und leer gelassen werden alle entfernt. soju zeigt nicht, welche gerade gesetzt sind.</string>
+    <string name="bouncer_net_commands_field">Befehle</string>
+    <string name="bouncer_net_cert">Anmeldezertifikat erstellen…</string>
+    <string name="bouncer_net_cert_title">Anmeldezertifikat für %1$s erstellen?</string>
+    <string name="bouncer_net_cert_body">soju erstellt ein neues Zertifikat für die Anmeldung bei %1$s mit SASL EXTERNAL und ersetzt ein vorhandenes; sein Fingerabdruck erscheint im Server-Puffer. Füge ihn deinem Konto im Netzwerk hinzu, etwa mit /msg NickServ CERT ADD und dem Fingerabdruck, und verbinde dich neu.</string>
+    <string name="bouncer_net_cert_create">Erstellen</string>
+    <string name="bouncer_serv_sent">An soju gesendet. Die Antwort steht im Server-Puffer.</string>
 
     <!-- Bouncer-aware password field hint -->
     <string name="network_server_password_bouncer_hint">Für Bouncer wird SASL empfohlen. Wenn du stattdessen dieses PASS-Feld nutzt, gib einfach das Passwort ein; der Bouncer-Benutzername und das Netzwerk aus den Feldern oben werden automatisch vorangestellt. Auch die Eingabe von <b>benutzername/netzwerk:passwort</b> funktioniert.</string>

@@ -1251,6 +1251,23 @@
     <string name="bouncer_net_delete_title">%1$s を削除しますか?</string>
     <string name="bouncer_net_delete_body">バウンサーはこのネットワークから切断し、保存していた履歴とともにこのネットワークを忘れます。</string>
     <string name="bouncer_net_delete_profile">インポートしたプロファイルも削除する</string>
+    <string name="bouncer_net_turn_on">オンにする</string>
+    <string name="bouncer_net_turn_off">オフにする</string>
+    <string name="bouncer_net_sasl">ネットワークへのログイン (SASL)…</string>
+    <string name="bouncer_net_sasl_title">%1$s の SASL ログイン</string>
+    <string name="bouncer_net_sasl_body">soju はこの名前とパスワード (SASL PLAIN) で %1$s のアカウントにログインし、使うために再接続します。保存するのは soju で、Heydrun ではありません。</string>
+    <string name="bouncer_net_sasl_user">アカウント名</string>
+    <string name="bouncer_net_sasl_pass">パスワード</string>
+    <string name="bouncer_net_sasl_remove">ログインを削除</string>
+    <string name="bouncer_net_commands">接続時のコマンド…</string>
+    <string name="bouncer_net_commands_title">%1$s の接続時のコマンド</string>
+    <string name="bouncer_net_commands_body">soju がこのネットワークに接続するたびに送る IRC の生の行を 1 行に 1 つずつ書きます (例: PRIVMSG NickServ :IDENTIFY パスワード)。以前の設定は置き換えられ、空にするとすべて削除されます。現在の設定は soju から確認できません。</string>
+    <string name="bouncer_net_commands_field">コマンド</string>
+    <string name="bouncer_net_cert">ログイン用の証明書を作成…</string>
+    <string name="bouncer_net_cert_title">%1$s のログイン用証明書を作成しますか?</string>
+    <string name="bouncer_net_cert_body">soju は %1$s に SASL EXTERNAL でログインするための新しい証明書を作り、既存のものを置き換えます。そのフィンガープリントはサーバーバッファーに表示されます。それをネットワーク上のアカウントに追加し (例: /msg NickServ CERT ADD とフィンガープリント)、再接続してください。</string>
+    <string name="bouncer_net_cert_create">作成</string>
+    <string name="bouncer_serv_sent">soju に送りました。応答はサーバーバッファーにあります。</string>
 
     <!-- Bouncer-aware password field hint -->
     <string name="network_server_password_bouncer_hint">バウンサーでは SASL を推奨します。代わりにこの PASS フィールドを使う場合は、パスワードだけを入力してください。上のフィールドのバウンサーユーザー名とネットワークが自動的に先頭に追加されます。<b>username/network:password</b> をすべて入力しても動作します。</string>

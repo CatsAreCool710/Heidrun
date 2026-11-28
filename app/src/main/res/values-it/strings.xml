@@ -1251,6 +1251,23 @@
     <string name="bouncer_net_delete_title">Eliminare %1$s?</string>
     <string name="bouncer_net_delete_body">Il bouncer si disconnette da questa rete e la dimentica, insieme alla cronologia che conservava.</string>
     <string name="bouncer_net_delete_profile">Elimina anche il profilo importato</string>
+    <string name="bouncer_net_turn_on">Attiva</string>
+    <string name="bouncer_net_turn_off">Disattiva</string>
+    <string name="bouncer_net_sasl">Accesso alla rete (SASL)…</string>
+    <string name="bouncer_net_sasl_title">Accesso SASL per %1$s</string>
+    <string name="bouncer_net_sasl_body">soju accede al tuo account su %1$s con questo nome e password (SASL PLAIN) e si riconnette per usarli. Li conserva soju, non Heydrun.</string>
+    <string name="bouncer_net_sasl_user">Nome account</string>
+    <string name="bouncer_net_sasl_pass">Password</string>
+    <string name="bouncer_net_sasl_remove">Rimuovi accesso</string>
+    <string name="bouncer_net_commands">Comandi alla connessione…</string>
+    <string name="bouncer_net_commands_title">Comandi alla connessione per %1$s</string>
+    <string name="bouncer_net_commands_body">Righe IRC grezze che soju invia ogni volta che si connette a questa rete, una per riga, come PRIVMSG NickServ :IDENTIFY password. Sostituiscono quelle precedenti, e lasciarlo vuoto le rimuove tutte. soju non dice quali sono impostate ora.</string>
+    <string name="bouncer_net_commands_field">Comandi</string>
+    <string name="bouncer_net_cert">Crea un certificato di accesso…</string>
+    <string name="bouncer_net_cert_title">Creare un certificato di accesso per %1$s?</string>
+    <string name="bouncer_net_cert_body">soju crea un nuovo certificato per accedere a %1$s con SASL EXTERNAL, al posto di quello che ha, e la sua impronta compare nel buffer del server. Aggiungi quell\'impronta al tuo account sulla rete, ad esempio con /msg NickServ CERT ADD seguito dall\'impronta, poi riconnettiti.</string>
+    <string name="bouncer_net_cert_create">Crea</string>
+    <string name="bouncer_serv_sent">Inviato a soju. La risposta è nel buffer del server.</string>
 
     <!-- Bouncer-aware password field hint -->
     <string name="network_server_password_bouncer_hint">Per i bouncer è consigliato SASL. Se usi invece questo campo PASS, inserisci solo la password; il nome utente del bouncer e la rete dai campi sopra vengono anteposti automaticamente. Funziona anche digitare l\'intero <b>username/network:password</b>.</string>

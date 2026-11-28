@@ -1251,6 +1251,23 @@
     <string name="bouncer_net_delete_title">حذف %1$s؟</string>
     <string name="bouncer_net_delete_body">سيقطع الـ bouncer اتصاله بهذه الشبكة وينساها مع السجل الذي احتفظ به.</string>
     <string name="bouncer_net_delete_profile">حذف الملف المستورد أيضًا</string>
+    <string name="bouncer_net_turn_on">تشغيل</string>
+    <string name="bouncer_net_turn_off">إيقاف</string>
+    <string name="bouncer_net_sasl">تسجيل الدخول إلى الشبكة (SASL)…</string>
+    <string name="bouncer_net_sasl_title">تسجيل دخول SASL لـ %1$s</string>
+    <string name="bouncer_net_sasl_body">يسجّل soju الدخول إلى حسابك على %1$s بهذا الاسم وكلمة المرور (SASL PLAIN)، ويعيد الاتصال لاستخدامهما. يحتفظ بهما soju لا Heydrun.</string>
+    <string name="bouncer_net_sasl_user">اسم الحساب</string>
+    <string name="bouncer_net_sasl_pass">كلمة المرور</string>
+    <string name="bouncer_net_sasl_remove">إزالة تسجيل الدخول</string>
+    <string name="bouncer_net_commands">أوامر الاتصال…</string>
+    <string name="bouncer_net_commands_title">أوامر الاتصال لـ %1$s</string>
+    <string name="bouncer_net_commands_body">أسطر IRC خام يرسلها soju في كل مرة يتصل فيها بهذه الشبكة، سطر لكل أمر، مثل PRIVMSG NickServ :IDENTIFY password. تحلّ محل أي أوامر سابقة، وتركها فارغة يزيلها كلها. لا يذكر soju ما هو مضبوط الآن.</string>
+    <string name="bouncer_net_commands_field">الأوامر</string>
+    <string name="bouncer_net_cert">إنشاء شهادة لتسجيل الدخول…</string>
+    <string name="bouncer_net_cert_title">إنشاء شهادة لتسجيل الدخول إلى %1$s؟</string>
+    <string name="bouncer_net_cert_body">يصنع soju شهادة جديدة لتسجيل الدخول إلى %1$s بطريقة SASL EXTERNAL، بدلًا من أي شهادة لديه، وتظهر بصمتها في مخزن الخادم. أضف تلك البصمة إلى حسابك على الشبكة، مثلًا بالأمر ‎/msg NickServ CERT ADD متبوعًا بالبصمة، ثم أعد الاتصال.</string>
+    <string name="bouncer_net_cert_create">إنشاء</string>
+    <string name="bouncer_serv_sent">أُرسل إلى soju. ردّه في مخزن الخادم.</string>
 
     <!-- Bouncer-aware password field hint -->
     <string name="network_server_password_bouncer_hint">للـ bouncer يُنصح باستخدام SASL. إذا استخدمت حقل PASS هذا بدلاً من ذلك، فأدخل كلمة المرور فقط؛ يُضاف اسم مستخدم الـ bouncer والشبكة من الحقول أعلاه في البداية تلقائيًا. كتابة <b>username/network:password</b> كاملة تعمل أيضًا.</string>

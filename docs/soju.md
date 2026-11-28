@@ -27,6 +27,13 @@ Connect a soju profile that has no network name, and its entry on the Networks s
 - **Import** adds a network as its own profile here, with the same address and login and that network's name. **Import all** does every network not yet imported. Imported profiles start with auto-connect off, so turn it on for the ones you use. A network renamed on soju is followed by its profile, and the server buffer says so.
 - **Add network** adds a network to soju. Only the **Host** is needed; the other fields, such as Port, Use TLS, Network name, Nickname, Username, Real name and Server password, use soju's defaults when left blank. **Import it as a profile** imports it as soon as soju has added it.
 - Each network's **Actions** has **Edit**, to change it on soju, and **Delete**, which makes soju disconnect from it and forget it, along with the history it kept. **Also delete the imported profile** removes its profile here too.
+- **Actions** also sends soju's BouncerServ what the list itself can't change. soju's answer appears in the server buffer, and any password in these is shown there as dots:
+  - **Turn off** makes soju disconnect from the network and stay off, keeping its settings and history; **Turn on**, offered while it's disconnected, connects it again. soju doesn't say whether a network is turned off or just disconnected.
+  - **Network login (SASL)** sets the account name and password soju logs in to the network with, or **Remove login** stops it. soju keeps them, not Heydrun.
+  - **Connect commands** sets the raw IRC lines soju sends each time it connects, one per line, such as `PRIVMSG NickServ :IDENTIFY password`. They replace any set before; empty removes them. soju doesn't show which are set.
+  - **Create a login certificate** has soju make a certificate for SASL EXTERNAL on that network and show its fingerprint, to add to your account there, such as with `/msg NickServ CERT ADD` and the fingerprint.
+
+For the rest of what BouncerServ does, such as channel detach settings, `/bouncerserv help` lists its commands; they're described in [soju's manual](https://soju.im/doc/soju.1.html).
 
 soju's answer, such as Added "libera" to the bouncer, or why it refused, is shown on the Networks screen.
 

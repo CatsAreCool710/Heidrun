@@ -1251,6 +1251,23 @@
     <string name="bouncer_net_delete_title">%1$s silinsin mi?</string>
     <string name="bouncer_net_delete_body">Bouncer bu ağla bağlantısını keser ve sakladığı geçmişle birlikte ağı unutur.</string>
     <string name="bouncer_net_delete_profile">İçe aktarılan profili de sil</string>
+    <string name="bouncer_net_turn_on">Aç</string>
+    <string name="bouncer_net_turn_off">Kapat</string>
+    <string name="bouncer_net_sasl">Ağa giriş (SASL)…</string>
+    <string name="bouncer_net_sasl_title">%1$s için SASL girişi</string>
+    <string name="bouncer_net_sasl_body">soju, %1$s üzerindeki hesabınıza bu ad ve parolayla (SASL PLAIN) girer ve bunları kullanmak için yeniden bağlanır. Onları Heydrun değil soju saklar.</string>
+    <string name="bouncer_net_sasl_user">Hesap adı</string>
+    <string name="bouncer_net_sasl_pass">Parola</string>
+    <string name="bouncer_net_sasl_remove">Girişi kaldır</string>
+    <string name="bouncer_net_commands">Bağlanınca çalışan komutlar…</string>
+    <string name="bouncer_net_commands_title">%1$s için bağlanma komutları</string>
+    <string name="bouncer_net_commands_body">soju\'nun bu ağa her bağlandığında gönderdiği ham IRC satırları, satır başına bir tane; örneğin PRIVMSG NickServ :IDENTIFY parola. Öncekilerin yerini alır, boş bırakmak hepsini kaldırır. soju şu an hangilerinin ayarlı olduğunu göstermez.</string>
+    <string name="bouncer_net_commands_field">Komutlar</string>
+    <string name="bouncer_net_cert">Giriş sertifikası oluştur…</string>
+    <string name="bouncer_net_cert_title">%1$s için giriş sertifikası oluşturulsun mu?</string>
+    <string name="bouncer_net_cert_body">soju, %1$s ağına SASL EXTERNAL ile girmek için var olanın yerine yeni bir sertifika oluşturur; parmak izi sunucu arabelleğinde görünür. Bu parmak izini ağdaki hesabınıza ekleyin, örneğin /msg NickServ CERT ADD ve parmak iziyle, sonra yeniden bağlanın.</string>
+    <string name="bouncer_net_cert_create">Oluştur</string>
+    <string name="bouncer_serv_sent">soju\'ya gönderildi. Yanıtı sunucu arabelleğinde.</string>
 
     <!-- Bouncer-aware password field hint -->
     <string name="network_server_password_bouncer_hint">Bouncer\'lar için SASL önerilir. Bunun yerine bu PASS alanını kullanırsanız yalnızca şifreyi girin; yukarıdaki alanlardaki bouncer kullanıcı adı ve ağ otomatik olarak başa eklenir. Tam <b>username/network:password</b> yazmak da çalışır.</string>

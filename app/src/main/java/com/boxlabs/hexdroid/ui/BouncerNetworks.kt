@@ -85,6 +85,8 @@ class BouncerNetworkActions(
     val add: (parentNetId: String, draft: BouncerNetworkDraft, importAfter: Boolean) -> Unit = { _, _, _ -> },
     val edit: (parentNetId: String, upstreamId: String, draft: BouncerNetworkDraft) -> Unit = { _, _, _ -> },
     val delete: (parentNetId: String, upstreamId: String, deleteProfiles: Boolean) -> Unit = { _, _, _ -> },
+    /** soju's BouncerServ commands, for what the network attributes can't set. */
+    val serv: (parentNetId: String, commands: List<String>) -> Unit = { _, _ -> },
 )
 
 /**
@@ -114,6 +116,9 @@ internal fun BouncerNetworksSection(
     var adding by rememberSaveable { mutableStateOf(false) }
     var editingId by rememberSaveable { mutableStateOf<String?>(null) }
     var deletingId by rememberSaveable { mutableStateOf<String?>(null) }
+    var saslName by rememberSaveable { mutableStateOf<String?>(null) }
+    var commandsName by rememberSaveable { mutableStateOf<String?>(null) }
+    var certName by rememberSaveable { mutableStateOf<String?>(null) }
 
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -179,6 +184,10 @@ internal fun BouncerNetworksSection(
                         onImport = { if (upstreamName != null) actions.import(parent.id, upstreamName, upstream.id) },
                         onEdit = { editingId = upstream.id },
                         onDelete = { deletingId = upstream.id },
+                        onTurn = { on -> upstreamName?.let { actions.serv(parent.id, listOf(com.boxlabs.hexdroid.sojuEnableCommand(it, on))) } },
+                        onSasl = { saslName = upstreamName },
+                        onCommands = { commandsName = upstreamName },
+                        onCert = { certName = upstreamName },
                     )
                 }
             }
@@ -210,6 +219,39 @@ internal fun BouncerNetworksSection(
             )
         }
     }
+    saslName?.let { name ->
+        SojuSaslDialog(
+            name = name,
+            onSet = { user, pass -> saslName = null; actions.serv(parent.id, listOf(com.boxlabs.hexdroid.sojuSaslCommand(name, user, pass))) },
+            onRemove = { saslName = null; actions.serv(parent.id, listOf(com.boxlabs.hexdroid.sojuSaslResetCommand(name))) },
+            onDismiss = { saslName = null },
+        )
+    }
+    commandsName?.let { name ->
+        SojuConnectCommandsDialog(
+            name = name,
+            onSave = { lines -> commandsName = null; actions.serv(parent.id, listOf(com.boxlabs.hexdroid.sojuConnectCommandsCommand(name, lines))) },
+            onDismiss = { commandsName = null },
+        )
+    }
+    certName?.let { name ->
+        AlertDialog(
+            onDismissRequest = { certName = null },
+            title = { Text(stringResource(R.string.bouncer_net_cert_title, name)) },
+            text = { Text(stringResource(R.string.bouncer_net_cert_body, name)) },
+            confirmButton = {
+                TextButton(
+                    onClick = { certName = null; actions.serv(parent.id, com.boxlabs.hexdroid.sojuCertCommands(name)) },
+                    modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
+                ) { Text(stringResource(R.string.bouncer_net_cert_create)) }
+            },
+            dismissButton = {
+                TextButton(onClick = { certName = null }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
+                    Text(stringResource(R.string.cancel))
+                }
+            },
+        )
+    }
     deletingId?.let { id ->
         val upstream = upstreams[id]
         if (upstream == null) {
@@ -236,6 +278,10 @@ private fun BouncerUpstreamRow(
     onImport: () -> Unit,
     onEdit: () -> Unit,
     onDelete: () -> Unit,
+    onTurn: (on: Boolean) -> Unit = {},
+    onSasl: () -> Unit = {},
+    onCommands: () -> Unit = {},
+    onCert: () -> Unit = {},
 ) {
     val name = upstream.name?.takeIf { it.isNotBlank() }
     Row(
@@ -293,6 +339,19 @@ private fun BouncerUpstreamRow(
                     )
                 }
                 DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                    // BouncerServ names the network, so these need one.
+                    if (name != null) {
+                        // soju doesn't say whether a network is turned off, only that it's
+                        // disconnected, so that's when Turn on is offered.
+                        val off = upstream.state == "disconnected"
+                        DropdownMenuItem(
+                            text = { Text(stringResource(if (off) R.string.bouncer_net_turn_on else R.string.bouncer_net_turn_off)) },
+                            onClick = { menu = false; onTurn(off) },
+                        )
+                        DropdownMenuItem(text = { Text(stringResource(R.string.bouncer_net_sasl)) }, onClick = { menu = false; onSasl() })
+                        DropdownMenuItem(text = { Text(stringResource(R.string.bouncer_net_commands)) }, onClick = { menu = false; onCommands() })
+                        DropdownMenuItem(text = { Text(stringResource(R.string.bouncer_net_cert)) }, onClick = { menu = false; onCert() })
+                    }
                     DropdownMenuItem(
                         text = { Text(stringResource(R.string.edit)) },
                         onClick = { menu = false; onEdit() },
@@ -559,6 +618,91 @@ private fun DeleteBouncerNetworkDialog(
                 onClick = { onConfirm(hasProfile && alsoProfile) },
                 modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
             ) { Text(stringResource(R.string.delete), color = MaterialTheme.colorScheme.error) }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
+                Text(stringResource(R.string.cancel))
+            }
+        },
+    )
+}
+
+/** soju's SASL PLAIN login to the network [name]: set, or removed. */
+@Composable
+private fun SojuSaslDialog(
+    name: String,
+    onSet: (user: String, password: String) -> Unit,
+    onRemove: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    var user by rememberSaveable { mutableStateOf("") }
+    var pass by remember { mutableStateOf("") }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.bouncer_net_sasl_title, name)) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(stringResource(R.string.bouncer_net_sasl_body, name))
+                OutlinedTextField(
+                    value = user, onValueChange = { user = it }, singleLine = true,
+                    label = { Text(stringResource(R.string.bouncer_net_sasl_user)) },
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                OutlinedTextField(
+                    value = pass, onValueChange = { pass = it }, singleLine = true,
+                    label = { Text(stringResource(R.string.bouncer_net_sasl_pass)) },
+                    visualTransformation = androidx.compose.ui.text.input.PasswordVisualTransformation(),
+                    keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = KeyboardType.Password),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+        },
+        confirmButton = {
+            TextButton(
+                onClick = { onSet(user.trim(), pass) },
+                enabled = user.isNotBlank() && pass.isNotEmpty(),
+                modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
+            ) { Text(stringResource(R.string.save)) }
+        },
+        dismissButton = {
+            Row {
+                TextButton(onClick = onRemove, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
+                    Text(stringResource(R.string.bouncer_net_sasl_remove))
+                }
+                TextButton(onClick = onDismiss, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
+                    Text(stringResource(R.string.cancel))
+                }
+            }
+        },
+    )
+}
+
+/** The raw lines soju sends on connecting to the network [name], one per line. */
+@Composable
+private fun SojuConnectCommandsDialog(
+    name: String,
+    onSave: (lines: List<String>) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    var text by rememberSaveable { mutableStateOf("") }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.bouncer_net_commands_title, name)) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(stringResource(R.string.bouncer_net_commands_body))
+                OutlinedTextField(
+                    value = text, onValueChange = { text = it },
+                    label = { Text(stringResource(R.string.bouncer_net_commands_field)) },
+                    minLines = 3,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = { onSave(text.lines()) }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
+                Text(stringResource(R.string.save))
+            }
         },
         dismissButton = {
             TextButton(onClick = onDismiss, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {

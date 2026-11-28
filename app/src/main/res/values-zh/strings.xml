@@ -1251,6 +1251,23 @@
     <string name="bouncer_net_delete_title">删除 %1$s？</string>
     <string name="bouncer_net_delete_body">bouncer 将断开与该网络的连接，并连同它保存的历史记录一起遗忘该网络。</string>
     <string name="bouncer_net_delete_profile">同时删除已导入的配置</string>
+    <string name="bouncer_net_turn_on">开启</string>
+    <string name="bouncer_net_turn_off">关闭</string>
+    <string name="bouncer_net_sasl">网络登录 (SASL)…</string>
+    <string name="bouncer_net_sasl_title">%1$s 的 SASL 登录</string>
+    <string name="bouncer_net_sasl_body">soju 用此名称和密码（SASL PLAIN）登录你在 %1$s 上的帐户，并重新连接以使用它们。由 soju 而非 Heydrun 保存。</string>
+    <string name="bouncer_net_sasl_user">帐户名</string>
+    <string name="bouncer_net_sasl_pass">密码</string>
+    <string name="bouncer_net_sasl_remove">移除登录</string>
+    <string name="bouncer_net_commands">连接时的命令…</string>
+    <string name="bouncer_net_commands_title">%1$s 的连接命令</string>
+    <string name="bouncer_net_commands_body">soju 每次连接此网络时发送的原始 IRC 行，每行一条，例如 PRIVMSG NickServ :IDENTIFY 密码。会替换之前的设置，留空则全部删除。soju 不会显示当前设置了哪些。</string>
+    <string name="bouncer_net_commands_field">命令</string>
+    <string name="bouncer_net_cert">创建登录证书…</string>
+    <string name="bouncer_net_cert_title">为 %1$s 创建登录证书？</string>
+    <string name="bouncer_net_cert_body">soju 会为通过 SASL EXTERNAL 登录 %1$s 创建新证书，替换已有的证书，其指纹显示在服务器缓冲区中。请把该指纹添加到你在该网络上的帐户（例如用 /msg NickServ CERT ADD 加指纹），然后重新连接。</string>
+    <string name="bouncer_net_cert_create">创建</string>
+    <string name="bouncer_serv_sent">已发送给 soju。回复在服务器缓冲区中。</string>
 
     <!-- Bouncer-aware password field hint -->
     <string name="network_server_password_bouncer_hint">对于 bouncer，建议使用 SASL。如果改用此 PASS 字段，只需输入密码；上方字段中的 bouncer 用户名和网络会自动加在前面。直接输入完整的 <b>username/network:password</b> 也可以。</string>

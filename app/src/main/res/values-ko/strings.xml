@@ -1251,6 +1251,23 @@
     <string name="bouncer_net_delete_title">%1$s을(를) 삭제할까요?</string>
     <string name="bouncer_net_delete_body">바운서가 이 네트워크와의 연결을 끊고, 저장해 둔 기록과 함께 이 네트워크를 잊습니다.</string>
     <string name="bouncer_net_delete_profile">가져온 프로필도 삭제</string>
+    <string name="bouncer_net_turn_on">켜기</string>
+    <string name="bouncer_net_turn_off">끄기</string>
+    <string name="bouncer_net_sasl">네트워크 로그인(SASL)…</string>
+    <string name="bouncer_net_sasl_title">%1$s SASL 로그인</string>
+    <string name="bouncer_net_sasl_body">soju가 이 이름과 비밀번호(SASL PLAIN)로 %1$s 계정에 로그인하고, 이를 쓰기 위해 다시 연결합니다. 저장은 Heydrun이 아니라 soju가 합니다.</string>
+    <string name="bouncer_net_sasl_user">계정 이름</string>
+    <string name="bouncer_net_sasl_pass">비밀번호</string>
+    <string name="bouncer_net_sasl_remove">로그인 삭제</string>
+    <string name="bouncer_net_commands">연결 시 명령…</string>
+    <string name="bouncer_net_commands_title">%1$s 연결 시 명령</string>
+    <string name="bouncer_net_commands_body">soju가 이 네트워크에 연결할 때마다 보내는 IRC 원문 줄을 한 줄에 하나씩 씁니다. 예: PRIVMSG NickServ :IDENTIFY 비밀번호. 이전 설정을 대체하며, 비워 두면 모두 지웁니다. soju는 현재 설정을 알려 주지 않습니다.</string>
+    <string name="bouncer_net_commands_field">명령</string>
+    <string name="bouncer_net_cert">로그인 인증서 만들기…</string>
+    <string name="bouncer_net_cert_title">%1$s 로그인 인증서를 만들까요?</string>
+    <string name="bouncer_net_cert_body">soju가 SASL EXTERNAL로 %1$s에 로그인할 새 인증서를 만들어 기존 것을 대체하고, 지문은 서버 버퍼에 표시됩니다. 그 지문을 네트워크 계정에 추가한 뒤(예: /msg NickServ CERT ADD와 지문) 다시 연결하세요.</string>
+    <string name="bouncer_net_cert_create">만들기</string>
+    <string name="bouncer_serv_sent">soju에 보냈습니다. 응답은 서버 버퍼에 있습니다.</string>
 
     <!-- Bouncer-aware password field hint -->
     <string name="network_server_password_bouncer_hint">바운서에는 SASL을 권장합니다. 대신 이 PASS 필드를 사용한다면 비밀번호만 입력하세요. 위 필드의 바운서 사용자 이름과 네트워크가 자동으로 앞에 붙습니다. <b>username/network:password</b> 전체를 입력해도 됩니다.</string>

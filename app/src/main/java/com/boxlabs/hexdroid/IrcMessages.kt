@@ -666,15 +666,15 @@ private val ANSWERED_CTCPS = setOf("VERSION", "PING", "TIME", "FINGER", "USERINF
 /** One BouncerServ argument: a quoted word, with its escapes, or a plain one. */
 private const val BOUNCER_ARG = """(?:"(?:\\.|[^"\\])*"|'[^']*'|\S+)"""
 private val SOJU_SASL_SET = Regex("""^(\s*sasl\s+set-plain(?:\s+-network\s+$BOUNCER_ARG)?\s+$BOUNCER_ARG\s+)(.+)$""", RegexOption.IGNORE_CASE)
-private val SOJU_PASS_FLAG = Regex("""(-(?:pass|password)\s+)$BOUNCER_ARG""", RegexOption.IGNORE_CASE)
+private val SOJU_PASS_FLAG = Regex("""(-(?:pass|password|connect-command)\s+)$BOUNCER_ARG""", RegexOption.IGNORE_CASE)
 private val ZNC_PUSH_SECRET = Regex("""^(\s*set\s+(?:secret|message_uri)\s+)(.+)$""", RegexOption.IGNORE_CASE)
 private val ZNC_SET_PASSWORD = Regex("""^(\s*set\s+password\s+\S+\s+)(.+)$""", RegexOption.IGNORE_CASE)
 private const val MASK = "••••••"
 
 /**
  * [text], a command we sent to bouncer pseudo-user [target], with its passwords and keys
- * dotted out, as it's shown and logged in the server buffer: BouncerServ's sasl set-plain and
- * -pass/-password, *push's secret and the message_uri holding this phone's push key, and
+ * dotted out, as it's shown and logged in the server buffer: BouncerServ's sasl set-plain,
+ * -pass/-password and -connect-command, which often holds an identify password, *push's secret and the message_uri holding this phone's push key, and
  * *controlpanel's Set Password.
  */
 internal fun maskBouncerSecrets(target: String, text: String): String = when {

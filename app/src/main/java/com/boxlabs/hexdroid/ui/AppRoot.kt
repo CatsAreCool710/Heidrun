@@ -60,6 +60,7 @@ import com.boxlabs.hexdroid.copyUrl
 import com.boxlabs.hexdroid.dismissLink
 import com.boxlabs.hexdroid.openLinkSource
 import com.boxlabs.hexdroid.openUrl
+import com.boxlabs.hexdroid.sendBouncerServ
 import com.boxlabs.hexdroid.setAlwaysOn
 import com.boxlabs.hexdroid.setLinksFilter
 import com.boxlabs.hexdroid.setUpZncPush
@@ -150,6 +151,7 @@ fun AppRoot(
             add = vm::addBouncerNetwork,
             edit = vm::editBouncerNetwork,
             delete = vm::deleteBouncerNetwork,
+            serv = vm::sendBouncerServ,
         )
     }
 

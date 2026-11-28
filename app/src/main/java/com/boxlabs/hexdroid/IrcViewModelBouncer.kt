@@ -725,3 +725,40 @@ internal fun NetworkProfile.withDetectedBouncer(detected: String?): NetworkProfi
         else -> this
     }
 }
+
+/** One BouncerServ argument, quoted the way soju reads it: double quotes, with \ and " escaped. */
+internal fun bouncerServQuote(s: String): String = "\"" + s.replace("\\", "\\\\").replace("\"", "\\\"") + "\""
+
+/** BouncerServ: soju keeps connecting to network [name], or stops and stays off. */
+internal fun sojuEnableCommand(name: String, on: Boolean): String = "network update ${bouncerServQuote(name)} -enabled $on"
+
+/** BouncerServ: soju logs in to network [name] with SASL PLAIN as [user]. */
+internal fun sojuSaslCommand(name: String, user: String, password: String): String =
+    "sasl set-plain -network ${bouncerServQuote(name)} ${bouncerServQuote(user)} ${bouncerServQuote(password)}"
+
+/** BouncerServ: soju stops using SASL for network [name] and forgets the login. */
+internal fun sojuSaslResetCommand(name: String): String = "sasl reset -network ${bouncerServQuote(name)}"
+
+/**
+ * BouncerServ: the raw lines soju sends on connecting to network [name], replacing any set;
+ * none clears them, which soju takes as an empty one.
+ */
+internal fun sojuConnectCommandsCommand(name: String, lines: List<String>): String {
+    val cmds = lines.map { it.trim() }.filter { it.isNotEmpty() }
+    val flags = if (cmds.isEmpty()) "-connect-command \"\"" else cmds.joinToString(" ") { "-connect-command ${bouncerServQuote(it)}" }
+    return "network update ${bouncerServQuote(name)} $flags"
+}
+
+/** BouncerServ: soju makes a certificate for SASL EXTERNAL on network [name], then shows its fingerprint. */
+internal fun sojuCertCommands(name: String): List<String> =
+    listOf("certfp generate -network ${bouncerServQuote(name)}", "certfp fingerprint -network ${bouncerServQuote(name)}")
+
+/**
+ * Send [commands] to soju's BouncerServ on [parentNetId], the bouncer's own connection. Its
+ * answers come back to the server buffer; the commands' passwords are dotted out there.
+ */
+fun IrcViewModel.sendBouncerServ(parentNetId: String, commands: List<String>) {
+    val client = sojuControl(parentNetId) ?: return
+    viewModelScope.launch { runCatching { for (c in commands) client.privmsg("BouncerServ", c) } }
+    toastText(appContext.getString(R.string.bouncer_serv_sent))
+}

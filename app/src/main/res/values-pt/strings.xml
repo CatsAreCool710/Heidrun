@@ -1251,6 +1251,23 @@
     <string name="bouncer_net_delete_title">Eliminar %1$s?</string>
     <string name="bouncer_net_delete_body">O bouncer desliga-se desta rede e esquece-a, juntamente com o histórico que guardava.</string>
     <string name="bouncer_net_delete_profile">Eliminar também o perfil importado</string>
+    <string name="bouncer_net_turn_on">Ativar</string>
+    <string name="bouncer_net_turn_off">Desativar</string>
+    <string name="bouncer_net_sasl">Login na rede (SASL)…</string>
+    <string name="bouncer_net_sasl_title">Login SASL para %1$s</string>
+    <string name="bouncer_net_sasl_body">O soju entra na sua conta em %1$s com este nome e senha (SASL PLAIN) e reconecta para usá-los. Quem os guarda é o soju, não o Heydrun.</string>
+    <string name="bouncer_net_sasl_user">Nome da conta</string>
+    <string name="bouncer_net_sasl_pass">Senha</string>
+    <string name="bouncer_net_sasl_remove">Remover login</string>
+    <string name="bouncer_net_commands">Comandos ao conectar…</string>
+    <string name="bouncer_net_commands_title">Comandos ao conectar a %1$s</string>
+    <string name="bouncer_net_commands_body">Linhas IRC brutas que o soju envia sempre que se conecta a esta rede, uma por linha, como PRIVMSG NickServ :IDENTIFY senha. Elas substituem as anteriores, e deixar vazio remove todas. O soju não diz quais estão definidas agora.</string>
+    <string name="bouncer_net_commands_field">Comandos</string>
+    <string name="bouncer_net_cert">Criar um certificado de login…</string>
+    <string name="bouncer_net_cert_title">Criar um certificado de login para %1$s?</string>
+    <string name="bouncer_net_cert_body">O soju cria um certificado novo para entrar em %1$s com SASL EXTERNAL, no lugar do que tiver, e a impressão digital aparece no buffer do servidor. Adicione-a à sua conta na rede, por exemplo com /msg NickServ CERT ADD e a impressão digital, e reconecte.</string>
+    <string name="bouncer_net_cert_create">Criar</string>
+    <string name="bouncer_serv_sent">Enviado ao soju. A resposta está no buffer do servidor.</string>
 
     <!-- Bouncer-aware password field hint -->
     <string name="network_server_password_bouncer_hint">Para bouncers, recomenda-se SASL. Se usar antes este campo PASS, introduza apenas a palavra-passe; o nome de utilizador do bouncer e a rede dos campos acima são acrescentados no início automaticamente. Escrever o <b>username/network:password</b> completo também funciona.</string>

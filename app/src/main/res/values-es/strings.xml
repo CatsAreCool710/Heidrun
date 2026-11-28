@@ -1251,6 +1251,23 @@
     <string name="bouncer_net_delete_title">¿Eliminar %1$s?</string>
     <string name="bouncer_net_delete_body">El bouncer se desconecta de esta red y la olvida, junto con el historial que guardaba.</string>
     <string name="bouncer_net_delete_profile">Eliminar también el perfil importado</string>
+    <string name="bouncer_net_turn_on">Activar</string>
+    <string name="bouncer_net_turn_off">Desactivar</string>
+    <string name="bouncer_net_sasl">Inicio de sesión en la red (SASL)…</string>
+    <string name="bouncer_net_sasl_title">Inicio de sesión SASL para %1$s</string>
+    <string name="bouncer_net_sasl_body">soju inicia sesión en tu cuenta de %1$s con este nombre y contraseña (SASL PLAIN), y se reconecta para usarlos. Los guarda soju, no Heydrun.</string>
+    <string name="bouncer_net_sasl_user">Nombre de cuenta</string>
+    <string name="bouncer_net_sasl_pass">Contraseña</string>
+    <string name="bouncer_net_sasl_remove">Quitar el inicio de sesión</string>
+    <string name="bouncer_net_commands">Comandos al conectar…</string>
+    <string name="bouncer_net_commands_title">Comandos al conectar a %1$s</string>
+    <string name="bouncer_net_commands_body">Líneas IRC tal cual que soju envía cada vez que se conecta a esta red, una por línea, como PRIVMSG NickServ :IDENTIFY contraseña. Sustituyen a las anteriores, y dejarlo vacío las quita todas. soju no dice cuáles hay ahora.</string>
+    <string name="bouncer_net_commands_field">Comandos</string>
+    <string name="bouncer_net_cert">Crear un certificado de inicio de sesión…</string>
+    <string name="bouncer_net_cert_title">¿Crear un certificado de inicio de sesión para %1$s?</string>
+    <string name="bouncer_net_cert_body">soju crea un certificado nuevo para iniciar sesión en %1$s con SASL EXTERNAL, en lugar del que tenga, y su huella aparece en el búfer del servidor. Añade esa huella a tu cuenta en la red, por ejemplo con /msg NickServ CERT ADD y la huella, y vuelve a conectar.</string>
+    <string name="bouncer_net_cert_create">Crear</string>
+    <string name="bouncer_serv_sent">Enviado a soju. Su respuesta está en el búfer del servidor.</string>
 
     <!-- Bouncer-aware password field hint -->
     <string name="network_server_password_bouncer_hint">Para bouncers se recomienda SASL. Si usas este campo PASS en su lugar, introduce solo la contraseña; el nombre de usuario del bouncer y la red de los campos de arriba se anteponen automáticamente. También funciona escribir el <b>username/network:password</b> completo.</string>

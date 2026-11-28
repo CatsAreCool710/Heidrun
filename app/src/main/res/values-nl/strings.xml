@@ -1251,6 +1251,23 @@
     <string name="bouncer_net_delete_title">%1$s verwijderen?</string>
     <string name="bouncer_net_delete_body">De bouncer verbreekt de verbinding met dit netwerk en vergeet het, samen met de geschiedenis die hij bewaarde.</string>
     <string name="bouncer_net_delete_profile">Ook het geïmporteerde profiel verwijderen</string>
+    <string name="bouncer_net_turn_on">Inschakelen</string>
+    <string name="bouncer_net_turn_off">Uitschakelen</string>
+    <string name="bouncer_net_sasl">Aanmelden bij het netwerk (SASL)…</string>
+    <string name="bouncer_net_sasl_title">SASL-aanmelding voor %1$s</string>
+    <string name="bouncer_net_sasl_body">soju meldt zich met deze naam en dit wachtwoord (SASL PLAIN) aan bij je account op %1$s en verbindt opnieuw om ze te gebruiken. soju bewaart ze, Heydrun niet.</string>
+    <string name="bouncer_net_sasl_user">Accountnaam</string>
+    <string name="bouncer_net_sasl_pass">Wachtwoord</string>
+    <string name="bouncer_net_sasl_remove">Aanmelding verwijderen</string>
+    <string name="bouncer_net_commands">Commando\'s bij verbinden…</string>
+    <string name="bouncer_net_commands_title">Commando\'s bij verbinden met %1$s</string>
+    <string name="bouncer_net_commands_body">Ruwe IRC-regels die soju stuurt telkens als het met dit netwerk verbindt, één per regel, zoals PRIVMSG NickServ :IDENTIFY wachtwoord. Ze vervangen eerdere, en leeg laten verwijdert ze allemaal. soju laat niet zien welke nu zijn ingesteld.</string>
+    <string name="bouncer_net_commands_field">Commando\'s</string>
+    <string name="bouncer_net_cert">Aanmeldcertificaat maken…</string>
+    <string name="bouncer_net_cert_title">Aanmeldcertificaat maken voor %1$s?</string>
+    <string name="bouncer_net_cert_body">soju maakt een nieuw certificaat om met SASL EXTERNAL aan te melden bij %1$s, in plaats van het bestaande, en de vingerafdruk verschijnt in de serverbuffer. Voeg die vingerafdruk toe aan je account op het netwerk, bijvoorbeeld met /msg NickServ CERT ADD en de vingerafdruk, en verbind opnieuw.</string>
+    <string name="bouncer_net_cert_create">Maken</string>
+    <string name="bouncer_serv_sent">Naar soju gestuurd. Het antwoord staat in de serverbuffer.</string>
 
     <!-- Bouncer-aware password field hint -->
     <string name="network_server_password_bouncer_hint">Voor bouncers wordt SASL aanbevolen. Gebruik je in plaats daarvan dit PASS-veld, voer dan alleen het wachtwoord in; de bouncergebruikersnaam en het netwerk uit de velden hierboven worden automatisch ervoor gezet. De volledige <b>username/network:password</b> intypen werkt ook.</string>

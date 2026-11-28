@@ -676,35 +676,26 @@ fun NetworkEditScreen(
 
                 HorizontalDivider(Modifier.padding(vertical = 12.dp))
 
-                Row(
-                    Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(16.dp)).toggleable(value = tls, role = Role.Switch, onValueChange = { tls = it }),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(stringResource(R.string.network_use_tls_label))
-                    Switch(checked = tls, onCheckedChange = null, modifier = Modifier.minimumInteractiveComponentSize())
-                }
+                SwitchRow(
+                    label = stringResource(R.string.network_use_tls_label),
+                    checked = tls,
+                    onCheckedChange = { tls = it },
+                )
 
                 AnimatedVisibility(visible = !tls) {
-                    Row(
-                        Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(16.dp)).toggleable(value = allowInsecurePlaintext, role = Role.Switch, onValueChange = { allowInsecurePlaintext = it }),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text(stringResource(R.string.network_allow_plaintext))
-                        Switch(checked = allowInsecurePlaintext, onCheckedChange = null, modifier = Modifier.minimumInteractiveComponentSize())
-                    }
+                    SwitchRow(
+                        label = stringResource(R.string.network_allow_plaintext),
+                        checked = allowInsecurePlaintext,
+                        onCheckedChange = { allowInsecurePlaintext = it },
+                    )
                 }
 
                 if (tls) {
-                    Row(
-                        Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(16.dp)).toggleable(value = allowInvalidCerts, role = Role.Switch, onValueChange = { allowInvalidCerts = it }),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text(stringResource(R.string.network_allow_invalid_certs))
-                        Switch(checked = allowInvalidCerts, onCheckedChange = null, modifier = Modifier.minimumInteractiveComponentSize())
-                    }
+                    SwitchRow(
+                        label = stringResource(R.string.network_allow_invalid_certs),
+                        checked = allowInvalidCerts,
+                        onCheckedChange = { allowInvalidCerts = it },
+                    )
 
                     // STS: with a TLS-only policy for this host, connections use TLS with strict
                     // certificate checks regardless of the toggles above. The row can clear a stale
@@ -1118,21 +1109,13 @@ fun NetworkEditScreen(
                                             color = MaterialTheme.colorScheme.onSurfaceVariant
                                         )
                                         AnimatedVisibility(visible = zncPlayback != com.boxlabs.hexdroid.ZncPlayback.OFF) {
-                                            Row(
-                                                Modifier.fillMaxWidth().padding(top = 8.dp).focusHighlight(RoundedCornerShape(16.dp)).toggleable(value = zncClearAfterPlayback, role = Role.Switch, onValueChange = { zncClearAfterPlayback = it }),
-                                                horizontalArrangement = Arrangement.SpaceBetween,
-                                                verticalAlignment = Alignment.CenterVertically
-                                            ) {
-                                                Column(Modifier.weight(1f)) {
-                                                    Text(stringResource(R.string.network_znc_clear_label))
-                                                    Text(
-                                                        stringResource(R.string.network_znc_clear_desc),
-                                                        style = MaterialTheme.typography.bodySmall,
-                                                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                                                    )
-                                                }
-                                                Switch(checked = zncClearAfterPlayback, onCheckedChange = null, modifier = Modifier.minimumInteractiveComponentSize())
-                                            }
+                                            SwitchRow(
+                                                label = stringResource(R.string.network_znc_clear_label),
+                                                checked = zncClearAfterPlayback,
+                                                onCheckedChange = { zncClearAfterPlayback = it },
+                                                modifier = Modifier.padding(top = 8.dp),
+                                                description = stringResource(R.string.network_znc_clear_desc),
+                                            )
                                         }
                                     }
                                 }
@@ -1187,30 +1170,21 @@ fun NetworkEditScreen(
             }
 
             CardSection(stringResource(R.string.network_section_autoconnect), visible = shown(NetEditSection.AUTOCONNECT)) {
-                Row(
-                    Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(16.dp)).toggleable(value = autoConnect, role = Role.Switch, onValueChange = { autoConnect = it }),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(stringResource(R.string.network_auto_connect_label))
-                    Switch(checked = autoConnect, onCheckedChange = null, modifier = Modifier.minimumInteractiveComponentSize())
-                }
-                Row(
-                    Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(16.dp)).toggleable(value = showInSidebar, role = Role.Switch, onValueChange = { showInSidebar = it }),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(stringResource(R.string.network_show_in_switcher_label))
-                    Switch(checked = showInSidebar, onCheckedChange = null, modifier = Modifier.minimumInteractiveComponentSize())
-                }
-                Row(
-                    Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(16.dp)).toggleable(value = autoReconnect, role = Role.Switch, onValueChange = { autoReconnect = it }),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(stringResource(R.string.network_auto_reconnect_label))
-                    Switch(checked = autoReconnect, onCheckedChange = null, modifier = Modifier.minimumInteractiveComponentSize())
-                }
+                SwitchRow(
+                    label = stringResource(R.string.network_auto_connect_label),
+                    checked = autoConnect,
+                    onCheckedChange = { autoConnect = it },
+                )
+                SwitchRow(
+                    label = stringResource(R.string.network_show_in_switcher_label),
+                    checked = showInSidebar,
+                    onCheckedChange = { showInSidebar = it },
+                )
+                SwitchRow(
+                    label = stringResource(R.string.network_auto_reconnect_label),
+                    checked = autoReconnect,
+                    onCheckedChange = { autoReconnect = it },
+                )
                 var showServerPassword by remember { mutableStateOf(false) }
                 OutlinedTextField(
                     value = serverPassword,
@@ -1225,14 +1199,11 @@ fun NetworkEditScreen(
             }
 
             CardSection(stringResource(R.string.network_section_sasl), visible = shown(NetEditSection.SASL)) {
-                Row(
-                    Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(16.dp)).toggleable(value = saslEnabled, role = Role.Switch, onValueChange = { saslEnabled = it }),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(stringResource(R.string.network_enable_sasl))
-                    Switch(checked = saslEnabled, onCheckedChange = null, modifier = Modifier.minimumInteractiveComponentSize())
-                }
+                SwitchRow(
+                    label = stringResource(R.string.network_enable_sasl),
+                    checked = saslEnabled,
+                    onCheckedChange = { saslEnabled = it },
+                )
                 // Nudge bouncer users towards SASL, it's the structured auth path that
                 // works regardless of which bouncer the user has, whereas PASS requires
                 // them to know the exact `user[/network][@cid]:password` format their
@@ -1324,25 +1295,12 @@ fun NetworkEditScreen(
 
                     // The network's own certificate, used when none is imported.
                     if (activeLabel == null) {
-                        Row(
-                            Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(16.dp)).toggleable(value = autoClientCert, role = Role.Switch, onValueChange = { autoClientCert = it }),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Column(Modifier.weight(1f).padding(end = 12.dp)) {
-                                Text(stringResource(R.string.netcert_title))
-                                Text(
-                                    stringResource(R.string.netcert_desc),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                            }
-                            Switch(
-                                checked = autoClientCert,
-                                onCheckedChange = null,
-                                modifier = Modifier.minimumInteractiveComponentSize(),
-                            )
-                        }
+                        SwitchRow(
+                            label = stringResource(R.string.netcert_title),
+                            checked = autoClientCert,
+                            onCheckedChange = { autoClientCert = it },
+                            description = stringResource(R.string.netcert_desc),
+                        )
                         if (autoClientCert) {
                             // Only a saved network gets a key now; a new one gets it on first connect.
                             val saved = state.networks.any { it.id == n0.id }
@@ -1792,21 +1750,12 @@ fun NetworkEditScreen(
             }
 
             CardSection(stringResource(R.string.network_section_notifications), visible = shown(NetEditSection.NOTIFICATIONS)) {
-                Row(
-                    Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(16.dp)).toggleable(value = notifyOnErrors, role = Role.Switch, onValueChange = { notifyOnErrors = it }),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Column(Modifier.weight(1f).padding(end = 12.dp)) {
-                        Text(stringResource(R.string.network_notify_errors_label))
-                        Text(
-                            stringResource(R.string.network_notify_errors_desc),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                    Switch(checked = notifyOnErrors, onCheckedChange = null, modifier = Modifier.minimumInteractiveComponentSize())
-                }
+                SwitchRow(
+                    label = stringResource(R.string.network_notify_errors_label),
+                    checked = notifyOnErrors,
+                    onCheckedChange = { notifyOnErrors = it },
+                    description = stringResource(R.string.network_notify_errors_desc),
+                )
 
                 Text(
                     stringResource(R.string.network_highlight_ignore_desc),
@@ -1824,18 +1773,11 @@ fun NetworkEditScreen(
             }
 
             CardSection(stringResource(R.string.network_section_ircv3), visible = shown(NetEditSection.IRCV3)) {
-                Row(
-                    Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(16.dp)).toggleable(value = showAdvancedCaps, role = Role.Switch, onValueChange = { showAdvancedCaps = it }),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(stringResource(R.string.network_edit_advanced_caps))
-                    Switch(
-                        checked = showAdvancedCaps,
-                        onCheckedChange = null,
-                        modifier = Modifier.minimumInteractiveComponentSize()
-                    )
-                }
+                SwitchRow(
+                    label = stringResource(R.string.network_edit_advanced_caps),
+                    checked = showAdvancedCaps,
+                    onCheckedChange = { showAdvancedCaps = it },
+                )
 
                 AnimatedVisibility(visible = showAdvancedCaps) {
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -1920,23 +1862,12 @@ private fun CapSwitch(
     alias: String? = null,
     onCheckedChange: (Boolean) -> Unit
 ) {
-    Row(
-        Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(16.dp)).toggleable(value = checked, role = Role.Switch, onValueChange = onCheckedChange),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween
-    ) {
-        Column(Modifier.weight(1f)) {
-            Text(label)
-            if (alias != null) {
-                Text(
-                    stringResource(R.string.network_edit_cap_also, alias),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-        }
-        Switch(checked = checked, onCheckedChange = null, modifier = Modifier.minimumInteractiveComponentSize())
-    }
+    SwitchRow(
+        label = label,
+        checked = checked,
+        onCheckedChange = onCheckedChange,
+        description = alias?.let { stringResource(R.string.network_edit_cap_also, it) },
+    )
 }
 
 /**

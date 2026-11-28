@@ -272,6 +272,9 @@
     <string name="dnd_denied">%1$s já não passa pelo Não perturbar.</string>
     <string name="dnd_list">Passam pelo Não perturbar: %1$s</string>
     <string name="dnd_list_empty">Ninguém passa pelo Não perturbar.</string>
+    <string name="setting_znc_push_text_length">Tamanho da mensagem no push do ZNC</string>
+    <string name="setting_znc_push_text_length_value">%1$d caracteres</string>
+    <string name="setting_znc_push_text_length_desc">Mensagens mais longas são cortadas aí. Depois de mudar, escolha de novo Configurar notificações push.</string>
     <string name="setting_znc_push_text">Mostrar o texto nas notificações do ZNC</string>
     <string name="setting_znc_push_text_desc">Desativado por omissão. O push do ZNC não pode ser cifrado: ativado, o texto passa pelo servidor de push, como o ntfy, onde quem o gere pode lê-lo. Ative só se confiar nesse servidor ou o gerir você. Depois escolha de novo «Configurar notificações push» na rede. O push do soju é cifrado e mostra sempre o texto.</string>
     <string name="links_title">Links</string>

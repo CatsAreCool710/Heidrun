@@ -420,6 +420,8 @@ data class UiSettings(
      * ntfy) unencrypted, so it's only for a server you trust or run yourself.
      */
     val zncPushText: Boolean = false,
+    /** With [zncPushText], how many characters of a message ZNC sends (znc-push's message_length). */
+    val zncPushTextLength: Int = 300,
     /**
      * Reconnect the networks marked auto-connect after the device reboots, without the
      * user opening the app. Off by default.

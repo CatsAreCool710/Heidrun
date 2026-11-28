@@ -272,6 +272,9 @@
     <string name="dnd_denied">%1$s ne passe plus malgré Ne pas déranger.</string>
     <string name="dnd_list">Passent malgré Ne pas déranger : %1$s</string>
     <string name="dnd_list_empty">Personne ne passe malgré Ne pas déranger.</string>
+    <string name="setting_znc_push_text_length">Longueur du message dans le push ZNC</string>
+    <string name="setting_znc_push_text_length_value">%1$d caractères</string>
+    <string name="setting_znc_push_text_length_desc">Les messages plus longs sont coupés là. Choisissez de nouveau Configurer les notifications push après l\'avoir changé.</string>
     <string name="setting_znc_push_text">Afficher le texte dans les notifications ZNC</string>
     <string name="setting_znc_push_text_desc">Désactivé par défaut. Le push de ZNC ne peut pas être chiffré : activé, le texte passe par votre serveur push, comme ntfy, où son exploitant peut le lire. Ne l\'activez que si vous faites confiance à ce serveur ou l\'hébergez vous-même. Choisissez ensuite de nouveau « Configurer les notifications push » sur le réseau. Le push de soju est chiffré et affiche toujours le texte.</string>
     <string name="links_title">Liens</string>

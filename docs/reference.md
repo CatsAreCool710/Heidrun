@@ -74,6 +74,7 @@ Your own slash commands. Give each one a name, without the `/`, and the command 
 - **Auto-reconnect** and **Reconnect interval (seconds)**: whether and how often to retry when the connection drops.
 - **Push notifications**: lets servers that support it deliver messages through a push app, such as ntfy, so you can be notified without keeping a connection open.
   - **Show message text in ZNC push**: shown with Push notifications on, and off by default. ZNC's push isn't encrypted, so with this on the message text passes your push server, such as ntfy, where whoever runs it can read it. Turn it on only for a push server you trust or run yourself. After changing it, choose **Set up push notifications** in the ZNC network's settings again. soju's and Ergo's pushes are encrypted and always show the text.
+  - **Message length in ZNC push**: shown with the message text on. How much of a message ZNC sends, 300 characters by default, from 50 to 1000. Choose Set up push notifications again after changing it.
 - **Rejoin on kick**: rejoins a channel after you're kicked. A second kick within 60 seconds isn't rejoined.
 - **Regain primary nick**: if your nick was taken when you connected, keeps trying to get it back for a few minutes.
 

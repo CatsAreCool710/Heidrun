@@ -272,6 +272,9 @@
     <string name="dnd_denied">لم يعد %1$s يتجاوز عدم الإزعاج.</string>
     <string name="dnd_list">يتجاوز عدم الإزعاج: %1$s</string>
     <string name="dnd_list_empty">لا أحد يتجاوز عدم الإزعاج.</string>
+    <string name="setting_znc_push_text_length">طول الرسالة في إشعارات ZNC</string>
+    <string name="setting_znc_push_text_length_value">%1$d حرفًا</string>
+    <string name="setting_znc_push_text_length_desc">تُقطع الرسائل الأطول عند هذا الحد. اختر إعداد الإشعارات الفورية مجددًا بعد تغييره.</string>
     <string name="setting_znc_push_text">إظهار نص الرسالة في إشعارات ZNC</string>
     <string name="setting_znc_push_text_desc">متوقف افتراضيًا. لا يمكن تشفير دفع ZNC، فعند تشغيله يمر نص الرسالة عبر خادم الدفع مثل ntfy حيث يمكن لمن يديره قراءته. فعّله فقط إن كنت تثق بذلك الخادم أو تديره بنفسك، ثم اختر \"إعداد الإشعارات الفورية\" للشبكة مرة أخرى. دفع soju مشفّر ويُظهر النص دائمًا.</string>
     <string name="links_title">الروابط</string>

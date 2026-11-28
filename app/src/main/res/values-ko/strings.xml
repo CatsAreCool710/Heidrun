@@ -272,6 +272,9 @@
     <string name="dnd_denied">%1$s은(는) 더 이상 방해 금지를 통과하지 않습니다.</string>
     <string name="dnd_list">방해 금지 통과: %1$s</string>
     <string name="dnd_list_empty">방해 금지를 통과하는 사람이 없습니다.</string>
+    <string name="setting_znc_push_text_length">ZNC 푸시 메시지 길이</string>
+    <string name="setting_znc_push_text_length_value">%1$d자</string>
+    <string name="setting_znc_push_text_length_desc">더 긴 메시지는 여기서 잘립니다. 바꾼 뒤 푸시 알림 설정을 다시 선택하세요.</string>
     <string name="setting_znc_push_text">ZNC 푸시에 메시지 내용 표시</string>
     <string name="setting_znc_push_text_desc">기본값은 꺼짐. ZNC 푸시는 암호화할 수 없어, 켜면 메시지 내용이 ntfy 같은 푸시 서버를 거치며 운영자가 읽을 수 있습니다. 그 서버를 믿거나 직접 운영할 때만 켜세요. 그다음 네트워크에서 \'푸시 알림 설정\'을(를) 다시 선택하세요. soju 푸시는 암호화되며 항상 내용을 보여 줍니다.</string>
     <string name="links_title">링크</string>

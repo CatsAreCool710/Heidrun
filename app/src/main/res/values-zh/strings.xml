@@ -272,6 +272,9 @@
     <string name="dnd_denied">%1$s 不再穿透勿扰。</string>
     <string name="dnd_list">可穿透勿扰：%1$s</string>
     <string name="dnd_list_empty">没有人可以穿透勿扰。</string>
+    <string name="setting_znc_push_text_length">ZNC 推送消息长度</string>
+    <string name="setting_znc_push_text_length_value">%1$d 个字符</string>
+    <string name="setting_znc_push_text_length_desc">更长的消息会在此截断。更改后请再次选择“设置推送通知”。</string>
     <string name="setting_znc_push_text">在 ZNC 推送中显示消息内容</string>
     <string name="setting_znc_push_text_desc">默认关闭。ZNC 推送无法加密，开启后消息内容会经过你的推送服务器（如 ntfy），其运营者可以读取。只有在信任该服务器或自行运营时才开启。之后在网络中再次选择“设置推送通知”。soju 的推送是加密的，始终显示内容。</string>
     <string name="links_title">链接</string>

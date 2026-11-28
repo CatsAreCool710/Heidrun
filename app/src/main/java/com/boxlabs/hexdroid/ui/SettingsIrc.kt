@@ -41,6 +41,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.role
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -54,6 +55,7 @@ import com.boxlabs.hexdroid.R
 import androidx.compose.ui.semantics.Role
 import com.boxlabs.hexdroid.UiSettings
 import com.boxlabs.hexdroid.UiState
+import kotlin.math.roundToInt
 
 /** The irc category of the settings screen. */
 internal fun LazyListScope.ircSettings(
@@ -287,6 +289,15 @@ item(key = "set_55") {
         if (s.webPushEnabled) {
             SettingToggle(stringResource(R.string.setting_znc_push_text), s.zncPushText, description = stringResource(R.string.setting_znc_push_text_desc)) {
                 onUpdate { copy(zncPushText = !zncPushText) }
+            }
+            if (s.zncPushText) {
+                val lengthName = stringResource(R.string.setting_znc_push_text_length)
+                val lengthNow = stringResource(R.string.setting_znc_push_text_length_value, s.zncPushTextLength)
+                Text(lengthName, style = MaterialTheme.typography.titleSmall, modifier = Modifier.clearAndSetSemantics {})
+                RemoteSafeSlider(s.zncPushTextLength.toFloat(), { v -> onUpdate { copy(zncPushTextLength = ((v / 50f).roundToInt() * 50).coerceIn(50, 1000)) } },
+                    50f..1000f, 50f, lengthName, lengthNow, steps = 18)
+                Text(lengthNow + ". " + stringResource(R.string.setting_znc_push_text_length_desc), style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
         if (distributors.isEmpty()) {

@@ -272,6 +272,9 @@
     <string name="dnd_denied">%1$s no longer gets through Do not disturb.</string>
     <string name="dnd_list">Let through Do not disturb: %1$s</string>
     <string name="dnd_list_empty">No one is let through Do not disturb.</string>
+    <string name="setting_znc_push_text_length">Message length in ZNC push</string>
+    <string name="setting_znc_push_text_length_value">%1$d characters</string>
+    <string name="setting_znc_push_text_length_desc">Longer messages are cut there. Choose Set up push notifications again after changing it.</string>
     <string name="setting_znc_push_text">Show message text in ZNC push</string>
     <string name="setting_znc_push_text_desc">Off by default. ZNC\'s push can\'t be encrypted, so with this on the message text passes your push server, such as ntfy, where whoever runs it can read it. Turn it on only if you trust that server or run it yourself. Then choose Set up push notifications on the network again. soju\'s push is encrypted and always shows the text.</string>
     <string name="links_title">Links</string>

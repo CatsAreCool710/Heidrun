@@ -272,6 +272,9 @@
     <string name="dnd_denied">%1$s kommt nicht mehr durch Nicht stören.</string>
     <string name="dnd_list">Kommen durch Nicht stören: %1$s</string>
     <string name="dnd_list_empty">Niemand kommt durch Nicht stören.</string>
+    <string name="setting_znc_push_text_length">Nachrichtenlänge im ZNC-Push</string>
+    <string name="setting_znc_push_text_length_value">%1$d Zeichen</string>
+    <string name="setting_znc_push_text_length_desc">Längere Nachrichten werden dort gekürzt. Danach erneut Push-Benachrichtigungen einrichten wählen.</string>
     <string name="setting_znc_push_text">Nachrichtentext in ZNC-Push zeigen</string>
     <string name="setting_znc_push_text_desc">Standardmäßig aus. ZNC-Push lässt sich nicht verschlüsseln: Ist das an, läuft der Text über deinen Push-Server, etwa ntfy, wo der Betreiber ihn lesen kann. Nur einschalten, wenn du dem Server vertraust oder ihn selbst betreibst. Danach im Netzwerk erneut „Push-Benachrichtigungen einrichten“ wählen. soju-Push ist verschlüsselt und zeigt den Text immer.</string>
     <string name="links_title">Links</string>

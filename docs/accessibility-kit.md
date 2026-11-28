@@ -1,0 +1,59 @@
+# The accessibility kit
+
+For developers. Heydrun's screens are built from a small set of shared parts, so every control works the same way with every screen reader. Use them instead of building rows, dialogs and fields by hand. This page says what each part does and why, from how Android, Google TalkBack, Samsung TalkBack, SandFly, Jieshuo and others actually read apps.
+
+## The parts
+
+| Part | Use it for | File |
+|---|---|---|
+| `SwitchRow`, `CheckRow`, `RadioGroup` | Any on/off, yes/no or one-of-a-few choice | `ui/KitRows.kt` |
+| `KitDialog`, `DialogAction`, `ConfirmDialog` | Every dialog, and asking before what's hard to undo | `ui/KitDialogs.kt` |
+| `KitField`, `FieldKind` | Every text field | `ui/KitFields.kt` |
+| `Heading`, `MenuButton`, `ActionsMenuButton`, `Refocus` | Section titles, menus, keeping focus in place | `ui/KitStructure.kt` |
+| `feedback()` | Telling the user what happened | `IrcViewModelFeedback.kt` |
+| `focusHighlight`, `secretTransformation`, `dropdownSemantics` | Already shared, used by the parts above | `ui/TvFocus.kt`, `ui/SecretField.kt`, `ui/DropdownSemantics.kt` |
+
+## Rules
+
+**One focus stop per row.** A row's label, description and state are read as one item, and the whole row is the touch target. The switch, box or radio button inside only shows the state (`onCheckedChange = null`). Screen readers then say the state in the user's chosen order (state, name, role by default in TalkBack and SandFly; Samsung's guidance is status, name, type, hint).
+
+**State goes in state, not in text.** On, off, checked and selected come from the row's toggleable or selectable semantics: braille displays show them as "(x)" and "( )", while a `stateDescription` isn't shown in braille at all. Use `stateDescription` only for a state Android has no property for.
+
+**No contentDescription over visible text.** A contentDescription replaces a node's text and hides its children's text, and on a text field it's dropped once the field has text. Give icons a description; give text nothing extra.
+
+**A control that can't be used says why.** `disabledReason` on a row; on a dialog button, `DialogAction.blockedBy`. A dialog's main button is never only greyed out: pressing it says what's missing, as text that appears and is read (WCAG 3.3.1, 3.3.3).
+
+**Dialog buttons are always Cancel, then the secondary action, then the main one.** The main action is last for a screen reader and on the right on screen, and Cancel never sits between two choices that go together, such as Turn on and Turn off.
+
+**Ask before what's hard to undo.** `ConfirmDialog`, saying what will happen and to what: unloading a module for the whole account, forgetting a certificate, deleting a network.
+
+**Errors are the field's error.** `KitField(error = …)` sets the platform's error on the field, so readers say "Error: …" on reaching it and, in SandFly and TalkBack, "Invalid input: …" as it changes while typing. Keep the message short and say how to fix it. Don't add a live region on top; that speaks it twice.
+
+**Keyboards match the value.** `FieldKind.IDENTIFIER` and `HOST` turn off autocorrect and capitals, which can turn "alice" into "Alice" without a screen reader user noticing. `PASSWORD` hides what's typed, with a button to show it. "(required)" is part of the label, as Compose has no required property.
+
+**Section titles are headings.** `Heading`, so readers can jump between them. Don't put a heading inside a clickable row.
+
+**Menus say they're menus.** `MenuButton` and `ActionsMenuButton` are drop-downs with expand and collapse actions, read as "collapsed" or "expanded". Name the ⋮ button for its thing ("Actions for libera").
+
+**Every action can be reached without custom actions.** A row's custom actions (Pin, Close, Move up) are handy, but Jieshuo hides them unless the user turns them on, and not everyone hears "actions available". Each one must also be in a visible menu or screen.
+
+**Feedback is a snackbar, not an announcement.** `feedback(text, kind)` shows a snackbar while Heydrun is in front: text everyone sees, and a polite live region every reader reads. Android 16 deprecates `announceForAccessibility` and `TYPE_ANNOUNCEMENT`, which readers may ignore. In the background it's a toast. Only report what isn't already plain: a switch that flipped says so itself. When a bouncer answers a command started from a screen, `speakRepliesFrom` shows its answer the same way.
+
+**Keep the reader's place.** When the control just used disappears, such as Import turning into "Imported", Compose clears accessibility focus rather than moving it. Put `Refocus.target` on the neighbour that should take focus and call `request()`.
+
+**Name things for scripts.** The app exposes test tags as view ids, so SandFly's scripts and custom labels can target a control. Give the kit's parts a stable `tag` where a user might want to script or relabel them.
+
+**Avoid what some readers can't see.** Don't mark content `sensitiveData`: readers installed from outside Play may not declare themselves accessibility tools and would lose it. Don't rely on Ctrl alone or the SandFly key for shortcuts; SandFly takes them.
+
+## Checking
+
+Test with Google TalkBack, Samsung TalkBack on One UI, SandFly, and Jieshuo with actions in its menu both off and on, with a braille display, and with a keyboard.
+
+## Sources
+
+- Android 16 deprecates announcements: https://developer.android.com/about/versions/16/behavior-changes-all and https://developer.android.com/reference/android/view/View#announceForAccessibility(java.lang.CharSequence)
+- Compose semantics, merging and traversal: https://developer.android.com/develop/ui/compose/accessibility/semantics, https://developer.android.com/develop/ui/compose/accessibility/merging-clearing, https://developer.android.com/develop/ui/compose/accessibility/traversal
+- Samsung's screen reader and focus guidance: https://developer.samsung.com/one-ui/accessibility/screen-reader.html and https://developer.samsung.com/one-ui/accessibility/focus-order.html
+- Jieshuo's actions menu: https://accessibleandroid.com/functions-menu-of-the-jieshuo-screen-reader/
+- WCAG 2.2 status messages, errors and target size: https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html, https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion.html, https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html
+- How TalkBack and SandFly compose speech and braille, and recover focus: SandFly's source, `talkback/src/main/java/com/google/android/accessibility/talkback/compositor/` and `braille/brailledisplay/`.

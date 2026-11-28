@@ -33,8 +33,6 @@
     <string name="back">Vissza</string>
     <string name="cancel">Mégse</string>
     <string name="kit_required">%1$s (kötelező)</string>
-    <string name="kit_menu_closed">Menü, összecsukva</string>
-    <string name="kit_menu_open">Menü, kinyitva</string>
     <string name="save">Mentés</string>
     <string name="delete">Törlés</string>
     <string name="close">Bezár</string>

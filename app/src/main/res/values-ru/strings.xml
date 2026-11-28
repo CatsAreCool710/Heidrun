@@ -33,8 +33,6 @@
     <string name="back">Назад</string>
     <string name="cancel">Отмена</string>
     <string name="kit_required">%1$s (обязательно)</string>
-    <string name="kit_menu_closed">Меню, свёрнуто</string>
-    <string name="kit_menu_open">Меню, развёрнуто</string>
     <string name="save">Сохранить</string>
     <string name="delete">Удалить</string>
     <string name="close">Закрыть</string>

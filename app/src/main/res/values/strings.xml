@@ -33,8 +33,6 @@
     <string name="back">Back</string>
     <string name="cancel">Cancel</string>
     <string name="kit_required">%1$s (required)</string>
-    <string name="kit_menu_closed">Menu, collapsed</string>
-    <string name="kit_menu_open">Menu, expanded</string>
     <string name="save">Save</string>
     <string name="delete">Delete</string>
     <string name="close">Close</string>

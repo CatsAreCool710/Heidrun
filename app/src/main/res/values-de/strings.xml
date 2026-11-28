@@ -33,8 +33,6 @@
     <string name="back">Zurück</string>
     <string name="cancel">Abbrechen</string>
     <string name="kit_required">%1$s (erforderlich)</string>
-    <string name="kit_menu_closed">Menü, eingeklappt</string>
-    <string name="kit_menu_open">Menü, ausgeklappt</string>
     <string name="save">Speichern</string>
     <string name="delete">Löschen</string>
     <string name="close">Schließen</string>

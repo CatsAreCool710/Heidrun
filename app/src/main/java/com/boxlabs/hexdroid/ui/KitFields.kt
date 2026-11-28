@@ -28,7 +28,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.error
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
@@ -48,7 +51,9 @@ enum class FieldKind { TEXT, IDENTIFIER, HOST, NUMBER, PASSWORD }
 
 /**
  * The app's text field. [required] adds "(required)" to the label. [error] is shown in place of
- * [hint], and read out once it has stayed put a moment, not on every keystroke.
+ * [hint] and set as the field's accessibility error, which screen readers say themselves: "Error:
+ * …" on reaching the field and "Invalid input: …" as it changes while typing, so there's no live
+ * region on top. [tag] names it for SandFly's scripts.
  */
 @Composable
 fun KitField(
@@ -63,6 +68,7 @@ fun KitField(
     singleLine: Boolean = true,
     minLines: Int = 1,
     imeAction: ImeAction = ImeAction.Default,
+    tag: String? = null,
 ) {
     var shown by rememberSaveable { mutableStateOf(false) }
     val keyboard = when (kind) {
@@ -82,13 +88,17 @@ fun KitField(
         minLines = if (secret) 1 else minLines,
         isError = error != null,
         supportingText = when {
-            error != null -> ({ Text(error, modifier = Modifier.announcedWhenSettled(error)) })
+            error != null -> ({ Text(error) })
             hint != null -> ({ Text(hint) })
             else -> null
         },
         visualTransformation = if (secret) secretTransformation(shown, value) else VisualTransformation.None,
         trailingIcon = if (secret) ({ SecretToggle(shown) { shown = it } }) else null,
         keyboardOptions = keyboard,
-        modifier = modifier.fillMaxWidth().then(if (secret) Modifier.secretField(shown) else Modifier),
+        modifier = modifier.fillMaxWidth()
+            .then(if (tag != null) Modifier.testTag(tag) else Modifier)
+            .then(if (secret) Modifier.secretField(shown) else Modifier)
+            // The specific message, not Material's general "Invalid input".
+            .then(if (error != null) Modifier.semantics { error(error) } else Modifier),
     )
 }

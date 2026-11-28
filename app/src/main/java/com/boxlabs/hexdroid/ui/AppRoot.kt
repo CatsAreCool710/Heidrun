@@ -29,6 +29,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -48,7 +50,9 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.zIndex
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.key
 import androidx.compose.runtime.getValue
@@ -132,6 +136,7 @@ import com.boxlabs.hexdroid.ui.tour.TourRegistry
 import com.boxlabs.hexdroid.ui.tour.buildIntroTour
 
 @Composable
+@OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
 fun AppRoot(
     vm: IrcViewModel,
     onExit: () -> Unit = {},
@@ -367,7 +372,17 @@ fun AppRoot(
                 // Always listening: a mention flashes only with Flash for mentions on, which the
                 // sender checks, and a script's flash uses it too.
                 .mentionFlash(vm.mentionFlash, MaterialTheme.colorScheme.tertiary)
+                // Test tags as view ids, so SandFly's scripts and custom labels can name controls.
+                .semantics { testTagsAsResourceId = true }
         ) {
+        // The app's feedback, one snackbar at a time above every screen: seen, and read as a
+        // polite live region (see IrcViewModel.feedback).
+        val feedbackHost = remember { androidx.compose.material3.SnackbarHostState() }
+        LaunchedEffect(Unit) { vm.feedbackMessages.collect { feedbackHost.showSnackbar(it) } }
+        androidx.compose.material3.SnackbarHost(
+            feedbackHost,
+            Modifier.align(Alignment.BottomCenter).zIndex(10f).navigationBarsPadding().imePadding(),
+        )
 
         // Welcome screen gate: shown before everything else on first launch.
         if (showWelcome) {

@@ -42,7 +42,9 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.semantics.collapse
+import androidx.compose.ui.semantics.expand
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.res.stringResource
@@ -55,17 +57,18 @@ fun Heading(text: String, modifier: Modifier = Modifier, style: TextStyle = Mate
 }
 
 /**
- * A button that opens a menu: read as a drop-down, collapsed or expanded, so it's clear a list
- * follows. [content] is the menu's items; each closes the menu through the given function.
+ * A button that opens a menu: read as a drop-down that can be expanded, which screen readers say
+ * as "collapsed" or "expanded" from its expand and collapse actions, so it's clear a list follows.
+ * [content] is the menu's items; each closes the menu through the given function.
  */
 @Composable
-fun MenuButton(label: String, modifier: Modifier = Modifier, content: @Composable (close: () -> Unit) -> Unit) {
+fun MenuButton(label: String, modifier: Modifier = Modifier, tag: String? = null, content: @Composable (close: () -> Unit) -> Unit) {
     var open by remember { mutableStateOf(false) }
-    val state = stringResource(if (open) R.string.kit_menu_open else R.string.kit_menu_closed)
     Box {
         OutlinedButton(
             onClick = { open = true },
-            modifier = modifier.focusHighlight(RoundedCornerShape(50)).semantics { role = Role.DropdownList; stateDescription = state },
+            modifier = modifier.then(if (tag != null) Modifier.testTag(tag) else Modifier).focusHighlight(RoundedCornerShape(50))
+                .semantics { menuSemantics(open) { open = it } },
         ) { Text(label) }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) { content { open = false } }
     }
@@ -75,14 +78,19 @@ fun MenuButton(label: String, modifier: Modifier = Modifier, content: @Composabl
 @Composable
 fun ActionsMenuButton(description: String, content: @Composable (close: () -> Unit) -> Unit) {
     var open by remember { mutableStateOf(false) }
-    val state = stringResource(if (open) R.string.kit_menu_open else R.string.kit_menu_closed)
     Box {
         IconButton(
             onClick = { open = true },
-            modifier = Modifier.focusHighlight().semantics { role = Role.DropdownList; stateDescription = state },
+            modifier = Modifier.focusHighlight().semantics { menuSemantics(open) { open = it } },
         ) { Icon(Icons.Default.MoreVert, contentDescription = description) }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) { content { open = false } }
     }
+}
+
+/** A menu anchor's semantics: a drop-down, expandable or collapsible as it stands. */
+private fun androidx.compose.ui.semantics.SemanticsPropertyReceiver.menuSemantics(open: Boolean, set: (Boolean) -> Unit) {
+    role = Role.DropdownList
+    if (open) collapse { set(false); true } else expand { set(true); true }
 }
 
 /**

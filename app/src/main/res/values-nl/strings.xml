@@ -33,8 +33,6 @@
     <string name="back">Terug</string>
     <string name="cancel">Annuleren</string>
     <string name="kit_required">%1$s (verplicht)</string>
-    <string name="kit_menu_closed">Menu, ingeklapt</string>
-    <string name="kit_menu_open">Menu, uitgeklapt</string>
     <string name="save">Opslaan</string>
     <string name="delete">Verwijderen</string>
     <string name="close">Sluiten</string>

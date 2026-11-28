@@ -36,6 +36,7 @@ import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 
@@ -66,9 +67,10 @@ fun SwitchRow(
     description: String? = null,
     enabled: Boolean = true,
     disabledReason: String? = null,
+    tag: String? = null,
 ) {
     Row(
-        modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(16.dp))
+        modifier.then(if (tag != null) Modifier.testTag(tag) else Modifier).fillMaxWidth().focusHighlight(RoundedCornerShape(16.dp))
             .toggleable(value = checked, enabled = enabled, role = Role.Switch, onValueChange = onCheckedChange),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -88,9 +90,10 @@ fun CheckRow(
     description: String? = null,
     enabled: Boolean = true,
     disabledReason: String? = null,
+    tag: String? = null,
 ) {
     Row(
-        modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(8.dp))
+        modifier.then(if (tag != null) Modifier.testTag(tag) else Modifier).fillMaxWidth().focusHighlight(RoundedCornerShape(8.dp))
             .toggleable(value = checked, enabled = enabled, role = Role.Checkbox, onValueChange = onCheckedChange),
         verticalAlignment = Alignment.CenterVertically,
     ) {

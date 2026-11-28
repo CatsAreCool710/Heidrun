@@ -19,14 +19,15 @@
 package com.boxlabs.hexdroid
 
 /**
- * How the app tells the user something happened, one way for every feature:
- * - [PROGRESS], a step on the way such as "checking…": spoken, not toasted, as toasts queue and
- *   the result's would then come seconds late;
- * - [RESULT], what an action did: a toast, which screen readers read as it shows;
- * - [ERROR], what went wrong: a toast too, and kept in the network's server buffer when there is
- *   one, so it can be read again.
- * Progress and results also go to the server buffer when [netId] is given, as the record of what
- * was sent and why.
+ * How the app tells the user something happened, one way for every feature. While Heydrun is in
+ * front, a message is a snackbar: text on screen for everyone, and a polite live region, which
+ * every Android screen reader reads, where announcements are deprecated from Android 16 and may
+ * be ignored. In the background, a toast. [netId] adds it to that network's server buffer too,
+ * as the record of what was sent and why. The kinds:
+ * - [PROGRESS], a step on the way such as "checking…";
+ * - [RESULT], what an action did;
+ * - [ERROR], what went wrong.
+ * Only report what isn't plain on screen already: a switch that flipped says so itself.
  */
 enum class Feedback { PROGRESS, RESULT, ERROR }
 
@@ -34,16 +35,14 @@ enum class Feedback { PROGRESS, RESULT, ERROR }
 internal fun IrcViewModel.feedback(text: String, kind: Feedback, netId: String? = null) {
     if (text.isBlank()) return
     netId?.let { append(bufKey(it, "*server*"), from = null, text = "*** $text", isLocal = true, doNotify = false) }
-    when (kind) {
-        Feedback.PROGRESS -> speakNow(text)
-        Feedback.RESULT, Feedback.ERROR -> toastText(text)
-    }
+    if (AppVisibility.isForeground && feedbackMessages.tryEmit(text)) return
+    toastText(text)
 }
 
 /**
  * A command was just sent to bouncer pseudo-user [nick] from a screen, not the server buffer:
- * for [ms], what it answers is spoken too, so the answer, such as an error or a list, is heard
- * without going to the server buffer to read it.
+ * for [ms], what it answers is shown as feedback too, so the answer, such as an error or a list,
+ * is seen and heard without going to the server buffer to read it.
  */
 internal fun IrcViewModel.speakRepliesFrom(netId: String, nick: String, ms: Long = 8_000L) {
     spokenReplies[netId] = nick.lowercase(java.util.Locale.ROOT) to (System.currentTimeMillis() + ms)
@@ -53,5 +52,5 @@ internal fun IrcViewModel.speakRepliesFrom(netId: String, nick: String, ms: Long
 internal fun IrcViewModel.maybeSpeakReply(netId: String, from: String, text: String) {
     val (nick, until) = spokenReplies[netId] ?: return
     if (System.currentTimeMillis() > until) { spokenReplies.remove(netId); return }
-    if (from.equals(nick, ignoreCase = true)) speakNow(stripIrcFormatting(text))
+    if (from.equals(nick, ignoreCase = true)) feedback(stripIrcFormatting(text), Feedback.RESULT)
 }

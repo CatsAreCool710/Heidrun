@@ -33,8 +33,6 @@
     <string name="back">뒤로</string>
     <string name="cancel">취소</string>
     <string name="kit_required">%1$s (필수)</string>
-    <string name="kit_menu_closed">메뉴, 접힘</string>
-    <string name="kit_menu_open">메뉴, 펼침</string>
     <string name="save">저장</string>
     <string name="delete">삭제</string>
     <string name="close">닫기</string>

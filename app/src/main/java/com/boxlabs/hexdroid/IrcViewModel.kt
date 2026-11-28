@@ -801,7 +801,10 @@ class IrcViewModel(
     /** Networks whose ZNC push commands wait for the push address, and for which mode. */
     internal val pendingZncPushCommands: MutableMap<String, ZncPushMode> = java.util.concurrent.ConcurrentHashMap()
 
-    /** A bouncer whose answers are spoken for a moment, by network: its nick, and until when. */
+    /** [feedback] messages waiting to be shown as snackbars, oldest first. */
+    internal val feedbackMessages = kotlinx.coroutines.flow.MutableSharedFlow<String>(extraBufferCapacity = 16)
+
+    /** A bouncer whose answers are shown for a moment, by network: its nick, and until when. */
     internal val spokenReplies: MutableMap<String, Pair<String, Long>> = java.util.concurrent.ConcurrentHashMap()
 
     /** ZNC networks being deleted, waiting for *status to confirm, by the bouncer profile. */

@@ -708,7 +708,7 @@
     <string name="setting_receive_typing">Показувати індикатори набору інших</string>
     <string name="setting_receive_typing_desc">Показувати індикатор, коли хтось інший складає повідомлення в каналі або приватному чаті.</string>
     <string name="setting_read_receipts">Сповіщення про прочитання</string>
-    <string name="setting_read_receipts_desc">В особистих повідомленнях повідомляє співрозмовнику, що ви прочитали його повідомлення, і показує, коли він прочитав ваші. Працює лише з іншими користувачами Heydrun або HexDroid.</string>
+    <string name="setting_read_receipts_desc">У приватах повідомляє, що ви прочитали повідомлення, і показує, коли прочитали ваші. Спільна функція з HexDroid: працює, лише якщо ви обоє використовуєте Heydrun чи HexDroid з цим налаштуванням. Це не стандарт IRC, і дані йдуть через сервер, тож його власник бачить, коли ви читаєте.</string>
 
     <!-- draft/channel-rename -->
 

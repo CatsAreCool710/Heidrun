@@ -708,7 +708,7 @@
     <string name="setting_receive_typing">Schreibhinweise anderer anzeigen</string>
     <string name="setting_receive_typing_desc">Zeigt an, wenn jemand anderes in einem Kanal oder privaten Chat eine Nachricht verfasst.</string>
     <string name="setting_read_receipts">Lesebestätigungen</string>
-    <string name="setting_read_receipts_desc">Zeigt in privaten Nachrichten anderen, wann du ihre Nachrichten gelesen hast, und dir, wann sie deine gelesen haben. Funktioniert nur mit anderen Heydrun- und HexDroid-Nutzern.</string>
+    <string name="setting_read_receipts_desc">Zeigt in Queries, wann du Nachrichten gelesen hast, und wann deine gelesen wurden. Gemeinsam mit HexDroid: funktioniert nur, wenn ihr beide Heydrun oder HexDroid mit dieser Einstellung nutzt. Kein IRC-Standard; es läuft über den Server, dessen Betreiber also sieht, wann du liest.</string>
 
     <!-- draft/channel-rename -->
 

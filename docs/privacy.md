@@ -24,7 +24,7 @@ Heydrun connects only to the IRC servers you set up, or through the proxy you ch
 - Your quit message when you leave. By default, it links to Heydrun's website. You can change it in Settings, under IRC.
 - Heydrun's name and version, or your own VERSION reply if you set one, to anyone who sends a CTCP VERSION request, and your real name, or your own USERINFO reply, to a USERINFO or FINGER request. Turn off Answer CTCP requests, in Settings under Privacy, to stop this.
 - That you're typing, if you turn on Send typing indicators. Off by default.
-- That you've read a private message, if you turn on Read receipts. Off by default.
+- That you've read a private message, if you turn on Read receipts. Off by default. Only other Heydrun and HexDroid users see it, but it passes through the server, so whoever runs it can see when you read.
 - Your phone's details, when you type `/sysinfo`, and what's playing, when you type `/np`. Nothing is sent on its own.
 
 What happens to your messages after that depends on the network. Many networks keep history, and other people may log channels.

@@ -708,7 +708,7 @@
     <string name="setting_receive_typing">Pokaż wskaźniki pisania innych</string>
     <string name="setting_receive_typing_desc">Wyświetl wskaźnik, gdy ktoś inny pisze wiadomość na kanale lub prywatnie.</string>
     <string name="setting_read_receipts">Potwierdzenia odczytu</string>
-    <string name="setting_read_receipts_desc">W wiadomościach prywatnych informuje innych, że przeczytałeś ich wiadomości, i pokazuje, kiedy przeczytali Twoje. Działa tylko z innymi użytkownikami Heydrun lub HexDroid.</string>
+    <string name="setting_read_receipts_desc">W zapytaniach daje znać, kiedy przeczytałeś wiadomości, i pokazuje, kiedy przeczytano twoje. Wspólne z HexDroid: działa tylko, gdy oboje używacie Heydrun lub HexDroid z tą opcją. To nie jest standard IRC i przechodzi przez serwer, więc jego operator widzi, kiedy czytasz.</string>
 
     <!-- draft/channel-rename -->
 

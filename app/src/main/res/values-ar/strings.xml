@@ -708,7 +708,7 @@
     <string name="setting_receive_typing">عرض مؤشرات كتابة الآخرين</string>
     <string name="setting_receive_typing_desc">عرض مؤشر عندما يكتب شخص آخر رسالة في قناة أو خاصة.</string>
     <string name="setting_read_receipts">إيصالات القراءة</string>
-    <string name="setting_read_receipts_desc">في الرسائل الخاصة، أعلِم الآخرين عندما تقرأ رسائلهم، وشاهد متى قرأوا رسائلك. يعمل فقط مع مستخدمي Heydrun وHexDroid الآخرين.</string>
+    <string name="setting_read_receipts_desc">في المحادثات الخاصة، أخبر الآخرين متى قرأت رسائلهم واعرف متى قرؤوا رسائلك. ميزة مشتركة مع HexDroid: تعمل فقط إن كنتما تستخدمان Heydrun أو HexDroid مع تفعيلها. ليست معيارًا في IRC، وتمر عبر الخادم، فيمكن لمن يديره معرفة متى تقرأ.</string>
 
     <!-- draft/channel-rename -->
 

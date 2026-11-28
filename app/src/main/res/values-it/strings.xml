@@ -708,7 +708,7 @@
     <string name="setting_receive_typing">Mostra indicatori di digitazione degli altri</string>
     <string name="setting_receive_typing_desc">Mostra un indicatore quando qualcun altro sta scrivendo in un canale o in privato.</string>
     <string name="setting_read_receipts">Conferme di lettura</string>
-    <string name="setting_read_receipts_desc">Nei messaggi privati fa sapere agli altri quando hai letto i loro messaggi e mostra quando hanno letto i tuoi. Funziona solo con altri utenti Heydrun o HexDroid.</string>
+    <string name="setting_read_receipts_desc">Nelle query, fai sapere quando hai letto i messaggi e vedi quando hanno letto i tuoi. Condiviso con HexDroid: funziona solo se entrambi usate Heydrun o HexDroid con questa opzione attiva. Non è uno standard IRC e passa dal server, quindi chi lo gestisce può vedere quando leggi.</string>
 
     <!-- draft/channel-rename -->
 

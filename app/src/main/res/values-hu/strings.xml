@@ -708,7 +708,7 @@
     <string name="setting_receive_typing">Többiek gépelési jelének megjelenítése</string>
     <string name="setting_receive_typing_desc">Tájékoztatás megjelenítése, amikor valaki más csatornán, vagy privátban üzenetet ír.</string>
     <string name="setting_read_receipts">Olvasási visszaigazolás</string>
-    <string name="setting_read_receipts_desc">Privát üzenetekben jelzi a többieknek, ha elolvastad az üzeneteiket, és mutatja, ha ők elolvasták a tieidet. Csak más Heydrun- és HexDroid-felhasználókkal működik.</string>
+    <string name="setting_read_receipts_desc">Privát beszélgetésben jelzi, mikor olvastad el az üzeneteket, és mutatja, mikor olvasták el a tiédet. A HexDroiddal közös: csak akkor működik, ha mindketten Heydrunt vagy HexDroidot használtok, bekapcsolva. Nem IRC-szabvány, és a szerveren megy át, így az üzemeltető láthatja, mikor olvasol.</string>
 
     <!-- draft/channel-rename -->
 

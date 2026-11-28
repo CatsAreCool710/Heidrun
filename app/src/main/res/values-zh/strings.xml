@@ -708,7 +708,7 @@
     <string name="setting_receive_typing">显示他人的输入状态</string>
     <string name="setting_receive_typing_desc">当频道或私信中有人正在输入时显示提示。</string>
     <string name="setting_read_receipts">已读回执</string>
-    <string name="setting_read_receipts_desc">在私信中告知对方你已读其消息，并显示对方何时读了你的消息。仅适用于其他 Heydrun 或 HexDroid 用户。</string>
+    <string name="setting_read_receipts_desc">在私聊中告诉对方你已读他们的消息，并显示对方何时读了你的。这是与 HexDroid 共通的功能：只有双方都使用 Heydrun 或 HexDroid 并开启此项时才有效。它不是 IRC 标准，并且经过服务器，因此服务器运营者可以看到你何时阅读。</string>
 
     <!-- draft/channel-rename -->
 

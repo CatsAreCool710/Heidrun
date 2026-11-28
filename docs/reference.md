@@ -166,7 +166,7 @@ Spoken alerts also has:
 - **Send typing indicators**: lets others see when you're typing. Off by default.
 - **Show others' typing indicators**.
 - **Scripts can read encrypted messages**: on by default. Scripts see encrypted channels and queries as you do, so a script such as translate works there too. Off, they see none of the messages you send or receive there, so none can copy them elsewhere. Commands still reach scripts. See [Encryption](encryption.md#scripts-and-encrypted-buffers).
-- **Read receipts**: in private messages, lets people know when you've read their messages, and shows when they've read yours. Only works with other Heydrun or HexDroid users.
+- **Read receipts**: off by default. In queries, lets people know when you've read their messages, and shows when they've read yours. Shared with HexDroid, it works only when you both use Heydrun or HexDroid with this on; other clients ignore it. It isn't an IRC standard: Heydrun sends a hidden message (a TAGMSG with the `+hexdroid.org/read` tag, naming the newest message you've seen) once you're looking at the newest message with Heydrun open. It passes through the server, so whoever runs it can see when you read. Servers that refuse client tags (CLIENTTAGDENY) don't pass it on. Not to be confused with read markers, which keep your own place in step across your own devices.
 - **Answer CTCP requests**: replies to VERSION, TIME, PING and similar requests from other people's clients. Turn it off to ignore them. With it on:
   - **VERSION reply**: your own answer to VERSION, as irssi's `ctcp_version_reply`, up to 200 characters. Blank sends Heydrun's version.
   - **USERINFO and FINGER reply**: up to 100 characters. Blank sends your real name.

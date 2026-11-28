@@ -708,7 +708,7 @@
     <string name="setting_receive_typing">他のユーザーの入力中インジケーターを表示する</string>
     <string name="setting_receive_typing_desc">チャンネルやDMで他のユーザーが入力中のときにインジケーターを表示します。</string>
     <string name="setting_read_receipts">既読通知</string>
-    <string name="setting_read_receipts_desc">個人メッセージで、相手のメッセージを読んだことを伝え、相手があなたのメッセージを読んだかどうかを表示します。他の Heydrun または HexDroid ユーザーとの間でのみ機能します。</string>
+    <string name="setting_read_receipts_desc">クエリで、メッセージを読んだことを相手に知らせ、相手が読んだかどうかも表示します。HexDroid と共通の機能で、双方が Heydrun か HexDroid を使い、これをオンにしているときだけ働きます。IRC の標準ではなく、サーバーを経由するため、運営者は既読の時刻を知ることができます。</string>
 
     <!-- draft/channel-rename -->
 

@@ -708,7 +708,7 @@
     <string name="setting_receive_typing">Typtindicatoren van anderen weergeven</string>
     <string name="setting_receive_typing_desc">Toon een indicator wanneer iemand anders een bericht aan het typen is in een kanaal of privé.</string>
     <string name="setting_read_receipts">Leesbevestigingen</string>
-    <string name="setting_read_receipts_desc">Laat in privéberichten weten wanneer je berichten hebt gelezen, en zie wanneer de ander de jouwe heeft gelezen. Werkt alleen met andere Heydrun- en HexDroid-gebruikers.</string>
+    <string name="setting_read_receipts_desc">Laat in query\'s weten wanneer je berichten hebt gelezen, en zie wanneer de jouwe gelezen zijn. Gedeeld met HexDroid: werkt alleen als jullie allebei Heydrun of HexDroid gebruiken met dit aan. Het is geen IRC-standaard en gaat via de server, dus de beheerder kan zien wanneer je leest.</string>
 
     <!-- draft/channel-rename -->
 

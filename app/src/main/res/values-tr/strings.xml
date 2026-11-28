@@ -708,7 +708,7 @@
     <string name="setting_receive_typing">Diğerlerinin yazma göstergelerini göster</string>
     <string name="setting_receive_typing_desc">Bir kanal veya özel mesajda başkası mesaj yazarken gösterge göster.</string>
     <string name="setting_read_receipts">Okundu bilgisi</string>
-    <string name="setting_read_receipts_desc">Özel mesajlarda, karşı tarafa mesajlarını okuduğunuzu bildirir ve sizinkileri ne zaman okuduklarını gösterir. Yalnızca diğer Heydrun veya HexDroid kullanıcılarıyla çalışır.</string>
+    <string name="setting_read_receipts_desc">Özel konuşmalarda mesajları okuduğunuzu bildirir, sizinkilerin ne zaman okunduğunu gösterir. HexDroid ile ortak: yalnızca ikiniz de bu ayar açık Heydrun ya da HexDroid kullanıyorsanız çalışır. Bir IRC standardı değildir ve sunucudan geçer; sunucuyu işleten ne zaman okuduğunuzu görebilir.</string>
 
     <!-- draft/channel-rename -->
 

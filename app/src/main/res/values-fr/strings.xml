@@ -708,7 +708,7 @@
     <string name="setting_receive_typing">Afficher les indicateurs de frappe des autres</string>
     <string name="setting_receive_typing_desc">Afficher un indicateur quand quelqu\'un d\'autre rédige un message dans un canal ou en privé.</string>
     <string name="setting_read_receipts">Accusés de lecture</string>
-    <string name="setting_read_receipts_desc">Dans les messages privés, indique aux autres quand vous avez lu leurs messages et affiche quand ils ont lu les vôtres. Ne fonctionne qu\'avec d\'autres utilisateurs de Heydrun ou HexDroid.</string>
+    <string name="setting_read_receipts_desc">Dans les requêtes, indiquez quand vous avez lu les messages et voyez quand les vôtres ont été lus. Partagé avec HexDroid : ne marche que si vous utilisez tous deux Heydrun ou HexDroid avec ceci activé. Ce n\'est pas un standard IRC et cela passe par le serveur, dont l\'exploitant peut voir quand vous lisez.</string>
 
     <!-- draft/channel-rename -->
 

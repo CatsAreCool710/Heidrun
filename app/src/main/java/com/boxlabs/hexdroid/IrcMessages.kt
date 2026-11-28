@@ -156,7 +156,7 @@ internal suspend fun IrcClient.onPrivmsg(
         if (isBouncer && !isChannelName(target) && isBouncerPseudoUser(from)) {
             // ZNC discover-and-clone: opportunistically scrape any `*status` reply
             // for ListNetworks rows.
-            if (config.bouncerKind == BouncerKind.ZNC && from.equals("*status", ignoreCase = true)) {
+            if ((config.bouncerKind == BouncerKind.ZNC || detectedBouncer == BouncerKind.ZNC) && from.equals("*status", ignoreCase = true)) {
                 parseZncListNetworksLine(textRaw)?.let { send(it) }
             }
             // Show the message but route it to the server buffer.
@@ -533,7 +533,7 @@ internal suspend fun IrcClient.onNotice(
             // but a handful of modules and configurations route their replies
             // through NOTICE — keep the duplicate hook so neither delivery path
             // silently misses upstream rows.
-            if (config.bouncerKind == BouncerKind.ZNC && from.equals("*status", ignoreCase = true)) {
+            if ((config.bouncerKind == BouncerKind.ZNC || detectedBouncer == BouncerKind.ZNC) && from.equals("*status", ignoreCase = true)) {
                 parseZncListNetworksLine(text)?.let { send(it) }
             }
             send(IrcEvent.Notice(

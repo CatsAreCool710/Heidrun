@@ -726,13 +726,14 @@
     <string name="network_username_label">Имя пользователя (ident)</string>
     <string name="network_bouncer_username_label">Имя пользователя</string>
     <string name="network_server_type_label">Тип сервера</string>
-    <string name="network_server_type_detect">Определять автоматически</string>
-    <string name="network_server_type_plain">IRC-сервер</string>
+    <string name="network_server_type_detect">IRC-сервер</string>
+    <string name="network_server_type_plain">IRC-сервер, никогда не баунсер</string>
     <string name="network_server_type_znc">Баунсер ZNC</string>
     <string name="network_server_type_soju">Баунсер soju</string>
     <string name="network_server_type_other">Другой баунсер (user/network)</string>
-    <string name="network_server_type_desc">«Определять автоматически» распознаёт ZNC и soju после подключения и предлагает режим постоянного подключения Ergo. Выберите ZNC или soju, чтобы выбрать одну из сетей баунсера или назвать это устройство — они входят в логин.</string>
+    <string name="network_server_type_desc">«IRC-сервер» подходит большинству серверов: после подключения он также распознаёт баунсер ZNC или soju и предлагает режим always-on в Ergo. Выберите ZNC или soju, чтобы выбрать одну из сетей баунсера или назвать это устройство; это входит в логин. Выберите «никогда не баунсер», если сервер ошибочно принимается за баунсер.</string>
     <string name="network_detected">Обнаружено: %1$s</string>
+    <string name="network_detected_switch">Сделать тип сервера: %1$s</string>
     <string name="network_always_on">Оставаться в сети на сервере (всегда)</string>
     <string name="network_always_on_desc">Ergo держит вас в каналах и хранит их историю, пока ни одно приложение не подключено. Это нужно для push-уведомлений от Ergo.</string>
     <string name="network_realname_label">Настоящее имя</string>

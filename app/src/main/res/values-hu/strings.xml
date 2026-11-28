@@ -726,13 +726,14 @@
     <string name="network_username_label">Felhasználónév (ident)</string>
     <string name="network_bouncer_username_label">Felhasználónév</string>
     <string name="network_server_type_label">Szerver típusa</string>
-    <string name="network_server_type_detect">Automatikus felismerés</string>
-    <string name="network_server_type_plain">IRC-szerver</string>
+    <string name="network_server_type_detect">IRC-szerver</string>
+    <string name="network_server_type_plain">IRC-szerver, soha nem bouncer</string>
     <string name="network_server_type_znc">ZNC bouncer</string>
     <string name="network_server_type_soju">soju bouncer</string>
     <string name="network_server_type_other">Más bouncer (user/network)</string>
-    <string name="network_server_type_desc">Az Automatikus felismerés csatlakozás után felismeri a ZNC-t és a soju-t, és felkínálja az Ergo mindig kapcsolódva funkcióját. Válaszd a ZNC-t vagy a soju-t, ha a bouncer egyik hálózatát választanád vagy elneveznéd ezt az eszközt; ezek a bejelentkezésbe kerülnek.</string>
+    <string name="network_server_type_desc">Az IRC-szerver a legtöbb szerverhez jó: csatlakozás után a ZNC vagy soju bouncert is felismeri, és felajánlja az Ergo always-on módját. Válaszd a ZNC-t vagy a soju-t, ha a bouncer egyik hálózatát választanád, vagy elneveznéd ezt az eszközt; ezek a bejelentkezésbe kerülnek. Válaszd a soha nem bouncert, ha egy szervert tévesen annak vesz.</string>
     <string name="network_detected">Felismerve: %1$s</string>
+    <string name="network_detected_switch">Szervertípus beállítása: %1$s</string>
     <string name="network_always_on">Kapcsolódva maradás a szerveren (mindig)</string>
     <string name="network_always_on_desc">Az Ergo a csatornáidban tart, és megőrzi az előzményeiket, amíg egy alkalmazás sem csatlakozik. Az Ergo push-értesítéseihez szükséges.</string>
     <string name="network_realname_label">Valódi Név</string>

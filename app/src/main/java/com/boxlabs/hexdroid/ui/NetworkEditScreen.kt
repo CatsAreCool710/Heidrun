@@ -886,6 +886,14 @@ fun NetworkEditScreen(
                 if (serverType == com.boxlabs.hexdroid.ServerType.DETECT) {
                     liveConn?.detectedBouncer?.let { found ->
                         Text(stringResource(R.string.network_detected, found), style = MaterialTheme.typography.bodyMedium)
+                        // Detection already covers playback and push; the bouncer's own type adds the
+                        // network and device name fields, which go into the login.
+                        val (type, typeName) = if (found == "ZNC") com.boxlabs.hexdroid.ServerType.ZNC to stringResource(R.string.network_server_type_znc)
+                            else com.boxlabs.hexdroid.ServerType.SOJU to stringResource(R.string.network_server_type_soju)
+                        OutlinedButton(
+                            onClick = { serverType = type },
+                            modifier = Modifier.padding(top = 4.dp).focusHighlight(RoundedCornerShape(50)),
+                        ) { Text(stringResource(R.string.network_detected_switch, typeName)) }
                     }
                 }
                 // Ergo's device name, once the server has shown it's Ergo (or one is already set).

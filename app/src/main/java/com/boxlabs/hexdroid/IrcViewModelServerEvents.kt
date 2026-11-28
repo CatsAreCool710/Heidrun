@@ -793,7 +793,7 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
 
                     is IrcEvent.Registered -> {
                         scriptEvent("CONNECT", netId, "*server*", ev.nick, isMe = true)
-                        // What Server type Detect automatically found, and Ergo's always-on, for the editor.
+                        // What detection found, and Ergo's always-on, for the editor.
                         runtimes[netId]?.client?.let { c ->
                             val found = when (c.detectedBouncer) { BouncerKind.ZNC -> "ZNC"; BouncerKind.SOJU -> "soju"; else -> null }
                             setNetConn(netId) { it.copy(detectedBouncer = found, alwaysOn = null, sojuClientCert = c.hasCap("soju.im/client-cert")) }

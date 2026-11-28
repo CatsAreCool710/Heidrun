@@ -713,13 +713,14 @@
     <string name="network_username_label">Username (ident)</string>
     <string name="network_bouncer_username_label">Username</string>
     <string name="network_server_type_label">Server type</string>
-    <string name="network_server_type_detect">Detect automatically</string>
-    <string name="network_server_type_plain">IRC server</string>
+    <string name="network_server_type_detect">IRC server</string>
+    <string name="network_server_type_plain">IRC server, never a bouncer</string>
     <string name="network_server_type_znc">ZNC bouncer</string>
     <string name="network_server_type_soju">soju bouncer</string>
     <string name="network_server_type_other">Other bouncer (user/network)</string>
-    <string name="network_server_type_desc">Detect automatically recognises ZNC and soju once connected, and offers Ergo\'s always-on. Choose ZNC or soju to pick one of the bouncer\'s networks or name this device, which go into the login.</string>
+    <string name="network_server_type_desc">IRC server suits most servers: once connected, it also recognises a ZNC or soju bouncer, and offers Ergo\'s always-on. Choose ZNC or soju to pick one of the bouncer\'s networks or name this device, which go into the login. Choose never a bouncer if a server is wrongly taken for one.</string>
     <string name="network_detected">Detected: %1$s</string>
+    <string name="network_detected_switch">Set Server type to %1$s</string>
     <string name="network_always_on">Stay connected on the server (always-on)</string>
     <string name="network_always_on_desc">Ergo keeps you in your channels and keeps their history while no app is connected. Push notifications from Ergo need it.</string>
     <string name="network_realname_label">Real name</string>

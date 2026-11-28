@@ -17,13 +17,13 @@ Enter only the password. Heydrun writes the login as ZNC expects it, `user@clien
 
 SASL PLAIN works only on a ZNC that accepts SASL from clients, such as ZNC 1.10 with its saslplainauth module loaded. There, you can turn on Enable SASL instead, with your ZNC password, and leave the SASL username blank to use the ZNC username.
 
-**Detect automatically**, the default Server type, recognises ZNC by itself once connected, by the capabilities ZNC offers, and the network editor then says "Detected: ZNC". That's enough for playback and push. Choose ZNC bouncer when you want a network name or a client ID, since those go into the login and must be set before connecting.
+**IRC server**, the default Server type, recognises ZNC by itself once connected, by the capabilities ZNC offers, and the network editor then says "Detected: ZNC", with a button to set Server type to ZNC bouncer. That's enough for playback, push and importing networks. Choose ZNC bouncer when you want a network name or a client ID, since those go into the login and must be set before connecting.
 
 Either way, Heydrun doesn't auto-join channels on ZNC, because ZNC keeps you in them.
 
 ## Your ZNC networks
 
-When a ZNC profile without a network name is connected, its entry on the Networks screen has a **Bouncer networks** section. It lists the networks on your ZNC account, with each one's server and whether ZNC is connected to it. It's shown with Server type at ZNC bouncer, or at Detect automatically once ZNC is detected. Importing needs Server type set to ZNC bouncer.
+When a ZNC profile without a network name is connected, its entry on the Networks screen has a **Bouncer networks** section. It lists the networks on your ZNC account, with each one's server and whether ZNC is connected to it. It's shown with Server type at ZNC bouncer, or at IRC server once ZNC is detected.
 
 - **Refresh** asks ZNC for the list again. The list also fills in when you send `/znc ListNetworks` yourself.
 - **Import** adds a network as its own profile here, with the same address and login and that network's name. **Import all** does every network not yet imported. Imported profiles start with auto-connect off, so turn it on for the ones you use.
@@ -38,7 +38,7 @@ ZNC keeps a buffer of recent lines for each channel and private message. How Hey
 - **Everything ZNC kept**: the whole of each buffer, every time you connect.
 - **Off**: Heydrun doesn't use the module, and ZNC plays its buffers its own way.
 
-With Detect automatically, Heydrun uses Missed messages whenever the module is loaded.
+With Server type at IRC server, Heydrun uses Missed messages whenever the module is loaded.
 
 **Clear ZNC's copy after playback** makes ZNC forget a buffer's lines once they've been played here. That's for all your clients, so leave it off if you also use ZNC from another device.
 

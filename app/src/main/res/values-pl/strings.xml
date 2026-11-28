@@ -726,13 +726,14 @@
     <string name="network_username_label">Nazwa użytkownika (ident)</string>
     <string name="network_bouncer_username_label">Nazwa użytkownika</string>
     <string name="network_server_type_label">Typ serwera</string>
-    <string name="network_server_type_detect">Wykryj automatycznie</string>
-    <string name="network_server_type_plain">Serwer IRC</string>
+    <string name="network_server_type_detect">Serwer IRC</string>
+    <string name="network_server_type_plain">Serwer IRC, nigdy bouncer</string>
     <string name="network_server_type_znc">Bouncer ZNC</string>
     <string name="network_server_type_soju">Bouncer soju</string>
     <string name="network_server_type_other">Inny bouncer (user/network)</string>
-    <string name="network_server_type_desc">Wykryj automatycznie rozpoznaje ZNC i soju po połączeniu i oferuje stałe połączenie Ergo. Wybierz ZNC lub soju, aby wybrać jedną z sieci bouncera albo nazwać to urządzenie; trafiają one do loginu.</string>
+    <string name="network_server_type_desc">Serwer IRC pasuje do większości serwerów: po połączeniu rozpoznaje też bouncer ZNC lub soju i proponuje tryb always-on Ergo. Wybierz ZNC lub soju, aby wybrać jedną z sieci bouncera lub nazwać to urządzenie; trafiają one do logowania. Wybierz nigdy bouncer, jeśli serwer jest błędnie brany za bouncer.</string>
     <string name="network_detected">Wykryto: %1$s</string>
+    <string name="network_detected_switch">Ustaw typ serwera na %1$s</string>
     <string name="network_always_on">Pozostań połączony na serwerze (zawsze)</string>
     <string name="network_always_on_desc">Ergo utrzymuje cię na kanałach i zachowuje ich historię, gdy żadna aplikacja nie jest połączona. Potrzebują tego powiadomienia push z Ergo.</string>
     <string name="network_realname_label">Prawdziwe imię</string>

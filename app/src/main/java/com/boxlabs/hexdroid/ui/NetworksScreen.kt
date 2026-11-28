@@ -408,7 +408,7 @@ private fun NetworkDetailPane(
 
     // Bouncer discovery only applies to a live root bouncer profile: an imported
     // per-upstream clone binds to one upstream and never sees the discovery list.
-    // Set as ZNC or soju, or found to be one by Server type Detect automatically.
+    // Set as ZNC or soju, or detected as one with Server type IRC server.
     val showBouncer = (profile.bouncerKind == BouncerKind.SOJU || profile.bouncerKind == BouncerKind.ZNC ||
         conn?.detectedBouncer != null) &&
         profile.bouncerNetworkName.isNullOrBlank() &&
@@ -521,7 +521,7 @@ private fun NetworkDetailPane(
         if (showBouncer) {
             HorizontalDivider()
             BouncerNetworksSection(
-                // A bouncer Detect automatically found counts as that kind here, so it can be
+                // A bouncer detection found counts as that kind here, so it can be
                 // managed and imported from as one set by hand.
                 parent = profile.withDetectedBouncer(conn?.detectedBouncer),
                 upstreams = state.bouncerNetworks[profile.id] ?: emptyMap(),

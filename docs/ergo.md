@@ -4,7 +4,7 @@
 
 ## Setting up
 
-Add the network as you would any other, and log in to your account with SASL; see [Getting started](getting-started.md#log-in-to-your-account). Leave **Server type** at **Detect automatically**. Ergo isn't a bouncer, so Heydrun treats it as an IRC server and auto-joins your channels as usual.
+Add the network as you would any other, and log in to your account with SASL; see [Getting started](getting-started.md#log-in-to-your-account). Leave **Server type** at **IRC server**. Ergo isn't a bouncer, so Heydrun treats it as an IRC server and auto-joins your channels as usual.
 
 To create an account, use `/register`, or **Register account** in More actions, which can save the account and password as the network's SASL login.
 
@@ -17,7 +17,7 @@ With always-on, Ergo keeps you in your channels and keeps their history while He
 
 ## Device name
 
-With Server type at Detect automatically, once Ergo has shown it offers always-on, the network's Connection settings show **Device name**. Give a short name for this phone, such as `phone`, and Ergo tracks what this device has missed apart from your other devices. Heydrun adds it to your login as `account@phone`. It does that only on a server that offers always-on and isn't a bouncer, which in practice means Ergo, and only with SASL PLAIN.
+With Server type at IRC server, once Ergo has shown it offers always-on, the network's Connection settings show **Device name**. Give a short name for this phone, such as `phone`, and Ergo tracks what this device has missed apart from your other devices. Heydrun adds it to your login as `account@phone`. It does that only on a server that offers always-on and isn't a bouncer, which in practice means Ergo, and only with SASL PLAIN.
 
 ## History and read markers
 

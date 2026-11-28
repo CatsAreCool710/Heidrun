@@ -756,7 +756,7 @@ class IrcClient(val config: IrcConfig) {
     /** Returns true if the given IRCv3 capability was successfully negotiated with the server. */
     fun hasCap(cap: String): Boolean = sessionRef?.hasCap(cap) == true
 
-    /** A bouncer, as set for this network or, with Server type Detect automatically, as detected. */
+    /** A bouncer, as set for this network or, with the default Server type, IRC server, as detected. */
     val isBouncer: Boolean get() = config.isBouncer || sessionRef?.detectedBouncer != null
 
     /** The bouncer detected (see IrcSession.detectedBouncer), or null. */

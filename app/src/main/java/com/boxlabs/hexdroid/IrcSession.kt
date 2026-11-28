@@ -162,7 +162,7 @@ class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
     val sojuMetadata: Boolean get() = serverCaps.contains("soju.im/bouncer-networks")
 
     /**
-     * With Server type Detect automatically, the bouncer the server's capabilities show: ZNC by
+     * With the default Server type, IRC server, the bouncer the server's capabilities show: ZNC by
      * its znc.in/ capabilities, soju by bouncer-networks. Null otherwise, or before CAP LS.
      * Ergo offers znc.in/playback and znc.in/self-message too, so a server showing Ergo's own
      * ergo.chat/nope or draft/persistence isn't taken for ZNC.

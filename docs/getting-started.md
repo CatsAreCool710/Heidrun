@@ -67,7 +67,7 @@ To register a new account, use `/register` on networks that support it, or `/ns 
 
 ## Use a bouncer
 
-A bouncer, such as ZNC or soju, stays connected for you and replays what you missed. Heydrun recognises ZNC and soju by itself once connected: **Server type**, in the network's Connection settings, starts at Detect automatically. To pick one of the bouncer's networks or name this device, set Server type to ZNC or soju instead. Either way Heydrun skips auto-join and asks the bouncer for the messages you missed. With ZNC, Playback chooses whether that's only what you missed (the default), everything ZNC kept, or left to ZNC. The guides [Using ZNC](znc.md) and [Using soju](soju.md) go through setting one up, and [Using Ergo](ergo.md) covers Ergo servers, which can keep you connected without a bouncer. The [settings reference](reference.md#bouncers) lists every bouncer option.
+A bouncer, such as ZNC or soju, stays connected for you and replays what you missed. Heydrun recognises ZNC and soju by itself once connected: **Server type**, in the network's Connection settings, starts at IRC server. To pick one of the bouncer's networks or name this device, set Server type to ZNC or soju instead. Either way Heydrun skips auto-join and asks the bouncer for the messages you missed. With ZNC, Playback chooses whether that's only what you missed (the default), everything ZNC kept, or left to ZNC. The guides [Using ZNC](znc.md) and [Using soju](soju.md) go through setting one up, and [Using Ergo](ergo.md) covers Ergo servers, which can keep you connected without a bouncer. The [settings reference](reference.md#bouncers) lists every bouncer option.
 
 ## Stay connected
 

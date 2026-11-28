@@ -726,13 +726,14 @@
     <string name="network_username_label">用户名 (ident)</string>
     <string name="network_bouncer_username_label">用户名</string>
     <string name="network_server_type_label">服务器类型</string>
-    <string name="network_server_type_detect">自动检测</string>
-    <string name="network_server_type_plain">IRC 服务器</string>
+    <string name="network_server_type_detect">IRC 服务器</string>
+    <string name="network_server_type_plain">IRC 服务器（从不视为中转）</string>
     <string name="network_server_type_znc">ZNC 中转</string>
     <string name="network_server_type_soju">soju 中转</string>
     <string name="network_server_type_other">其他中转 (user/network)</string>
-    <string name="network_server_type_desc">“自动检测”会在连接后识别 ZNC 和 soju，并提供 Ergo 的常驻在线。要选择中转的某个网络或为此设备命名，请选择 ZNC 或 soju，这些会用于登录。</string>
+    <string name="network_server_type_desc">“IRC 服务器”适合大多数服务器：连接后它也会识别 ZNC 或 soju 中转，并提供 Ergo 的始终在线。若要选择中转的某个网络或为此设备命名，请选择 ZNC 或 soju，这些会用于登录。若某服务器被误认为中转，请选择“从不视为中转”。</string>
     <string name="network_detected">已检测：%1$s</string>
+    <string name="network_detected_switch">将服务器类型设为%1$s</string>
     <string name="network_always_on">在服务器上保持在线（常驻）</string>
     <string name="network_always_on_desc">没有应用连接时，Ergo 仍让你留在频道中并保留历史。Ergo 的推送通知需要此项。</string>
     <string name="network_realname_label">真实姓名</string>

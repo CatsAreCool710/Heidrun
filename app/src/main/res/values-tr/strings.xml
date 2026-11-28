@@ -726,13 +726,14 @@
     <string name="network_username_label">Kullanıcı adı (ident)</string>
     <string name="network_bouncer_username_label">Kullanıcı adı</string>
     <string name="network_server_type_label">Sunucu türü</string>
-    <string name="network_server_type_detect">Otomatik algıla</string>
-    <string name="network_server_type_plain">IRC sunucusu</string>
+    <string name="network_server_type_detect">IRC sunucusu</string>
+    <string name="network_server_type_plain">IRC sunucusu, asla bouncer değil</string>
     <string name="network_server_type_znc">ZNC bouncer</string>
     <string name="network_server_type_soju">soju bouncer</string>
     <string name="network_server_type_other">Diğer bouncer (user/network)</string>
-    <string name="network_server_type_desc">Otomatik algıla, bağlandıktan sonra ZNC ve soju\'yu tanır ve Ergo\'nun sürekli bağlı özelliğini sunar. Bouncer\'ın ağlarından birini seçmek veya bu cihaza ad vermek için ZNC ya da soju\'yu seçin; bunlar girişe eklenir.</string>
+    <string name="network_server_type_desc">IRC sunucusu çoğu sunucuya uyar: bağlandıktan sonra ZNC veya soju bouncer\'ını da tanır ve Ergo\'nun her zaman bağlı modunu sunar. Bouncer\'ın ağlarından birini seçmek veya bu cihaza ad vermek için ZNC ya da soju\'yu seçin; bunlar girişe eklenir. Bir sunucu yanlışlıkla bouncer sanılıyorsa asla bouncer değil\'i seçin.</string>
     <string name="network_detected">Algılandı: %1$s</string>
+    <string name="network_detected_switch">Sunucu türünü %1$s yap</string>
     <string name="network_always_on">Sunucuda bağlı kal (sürekli bağlı)</string>
     <string name="network_always_on_desc">Ergo, hiçbir uygulama bağlı değilken sizi kanallarınızda tutar ve geçmişlerini saklar. Ergo\'dan anlık bildirimler için gereklidir.</string>
     <string name="network_realname_label">Gerçek ad</string>

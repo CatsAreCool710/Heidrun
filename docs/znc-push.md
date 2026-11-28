@@ -49,7 +49,7 @@ Load it one way, not both.
 If you have a push app that works with UnifiedPush, such as ntfy, Heydrun can do steps 4 to 6 for you:
 
 1. Turn on **Push notifications** in Settings, IRC.
-2. While connected to ZNC, open the network's settings. Under Connection, with Server type at ZNC or Detect automatically, choose **Set up push notifications**.
+2. While connected to ZNC, open the network's settings. Under Connection, with Server type at ZNC bouncer, or at IRC server once ZNC is detected, choose **Set up push notifications**.
 
 Heydrun asks your push app for an address and sends znc-push the settings: the url service, that address with a random key only this phone knows, and pushing only while no client is connected. ZNC's answers appear in the `*push` query.
 

@@ -726,13 +726,14 @@
     <string name="network_username_label">Gebruikersnaam (ident)</string>
     <string name="network_bouncer_username_label">Gebruikersnaam</string>
     <string name="network_server_type_label">Servertype</string>
-    <string name="network_server_type_detect">Automatisch herkennen</string>
-    <string name="network_server_type_plain">IRC-server</string>
+    <string name="network_server_type_detect">IRC-server</string>
+    <string name="network_server_type_plain">IRC-server, nooit een bouncer</string>
     <string name="network_server_type_znc">ZNC-bouncer</string>
     <string name="network_server_type_soju">soju-bouncer</string>
     <string name="network_server_type_other">Andere bouncer (user/network)</string>
-    <string name="network_server_type_desc">Automatisch herkennen herkent ZNC en soju na het verbinden en biedt Ergo\'s altijd-aan. Kies ZNC of soju om een van de netwerken van de bouncer te kiezen of dit apparaat een naam te geven; die gaan in de login.</string>
+    <string name="network_server_type_desc">IRC-server past bij de meeste servers: na het verbinden herkent het ook een ZNC- of soju-bouncer en biedt het Ergo\'s always-on aan. Kies ZNC of soju om een van de netwerken van de bouncer te kiezen of dit apparaat een naam te geven; die gaan mee in de aanmelding. Kies nooit een bouncer als een server ten onrechte voor een bouncer wordt gehouden.</string>
     <string name="network_detected">Herkend: %1$s</string>
+    <string name="network_detected_switch">Servertype instellen op %1$s</string>
     <string name="network_always_on">Verbonden blijven op de server (altijd aan)</string>
     <string name="network_always_on_desc">Ergo houdt je in je kanalen en bewaart hun geschiedenis terwijl er geen app verbonden is. Pushmeldingen van Ergo hebben het nodig.</string>
     <string name="network_realname_label">Echte naam</string>

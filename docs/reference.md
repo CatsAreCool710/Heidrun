@@ -236,8 +236,8 @@ Each network has its own settings. Choose Edit on a network to change them.
 
 **Server type**, in the network's Connection settings, says what kind of server this is:
 
-- **Detect automatically**, the default: once connected, a server offering ZNC's or soju's own features is treated as that bouncer, and the editor says what it found, such as "Detected: soju". Ergo's always-on is offered too (see [Ergo](#ergo)).
-- **IRC server**: never treated as a bouncer.
+- **IRC server**, the default: right for most servers. Once connected, a server offering ZNC's or soju's own features is treated as that bouncer, and the editor says what it found, such as "Detected: soju", with a button to set Server type to that bouncer. Ergo's always-on is offered too (see [Ergo](#ergo)).
+- **IRC server, never a bouncer**: for a server wrongly taken for a bouncer.
 - **ZNC bouncer** or **soju bouncer**: for choosing one of the bouncer's networks or naming this device, which go into the login and so must be set before connecting.
 - **Other bouncer (user/network)**: for other bouncers that take `user/network`.
 
@@ -272,7 +272,7 @@ See [Using soju](soju.md) for all of it.
 
 #### Ergo
 
-Ergo is an IRC server, not a bouncer, but it can keep you connected while no app is (always-on), with history kept on the server. With Server type at Detect automatically, the network editor shows **Stay connected on the server (always-on)** once connected, to turn it on or off, and `/persistence` does the same by typing. **Device name**, shown there too, names this phone, such as `phone`, so Ergo tracks what it missed apart from your other devices; Heydrun adds it to the login as `account@phone`, only on Ergo and only with SASL PLAIN. See [Using Ergo](ergo.md).
+Ergo is an IRC server, not a bouncer, but it can keep you connected while no app is (always-on), with history kept on the server. With Server type at IRC server, the network editor shows **Stay connected on the server (always-on)** once connected, to turn it on or off, and `/persistence` does the same by typing. **Device name**, shown there too, names this phone, such as `phone`, so Ergo tracks what it missed apart from your other devices; Heydrun adds it to the login as `account@phone`, only on Ergo and only with SASL PLAIN. See [Using Ergo](ergo.md).
 
 #### Bouncer commands
 

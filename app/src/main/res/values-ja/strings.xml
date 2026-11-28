@@ -726,13 +726,14 @@
     <string name="network_username_label">ユーザー名 (ident)</string>
     <string name="network_bouncer_username_label">ユーザー名</string>
     <string name="network_server_type_label">サーバーの種類</string>
-    <string name="network_server_type_detect">自動で判別</string>
-    <string name="network_server_type_plain">IRC サーバー</string>
+    <string name="network_server_type_detect">IRC サーバー</string>
+    <string name="network_server_type_plain">IRC サーバー (バウンサーとして扱わない)</string>
     <string name="network_server_type_znc">ZNC バウンサー</string>
     <string name="network_server_type_soju">soju バウンサー</string>
     <string name="network_server_type_other">その他のバウンサー (user/network)</string>
-    <string name="network_server_type_desc">「自動で判別」は接続後に ZNC と soju を認識し、Ergo の常時接続を提示します。バウンサーのネットワークを選ぶか、この端末に名前を付けるには ZNC か soju を選んでください。これらはログインに使われます。</string>
+    <string name="network_server_type_desc">ほとんどのサーバーには「IRC サーバー」が合います。接続後に ZNC や soju のバウンサーも認識し、Ergo の常時接続を提示します。バウンサーのネットワークを選ぶか、この端末に名前を付けるには ZNC か soju を選んでください。これらはログインに使われます。サーバーが誤ってバウンサーと判別される場合は「バウンサーとして扱わない」を選んでください。</string>
     <string name="network_detected">判別結果: %1$s</string>
+    <string name="network_detected_switch">サーバーの種類を %1$s にする</string>
     <string name="network_always_on">サーバー上で接続を保つ (常時接続)</string>
     <string name="network_always_on_desc">アプリが接続していない間も Ergo がチャンネルに残り、履歴を保ちます。Ergo からのプッシュ通知に必要です。</string>
     <string name="network_realname_label">本名</string>

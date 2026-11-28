@@ -726,13 +726,14 @@
     <string name="network_username_label">اسم المستخدم (ident)</string>
     <string name="network_bouncer_username_label">اسم المستخدم</string>
     <string name="network_server_type_label">نوع الخادم</string>
-    <string name="network_server_type_detect">اكتشاف تلقائي</string>
-    <string name="network_server_type_plain">خادم IRC</string>
+    <string name="network_server_type_detect">خادم IRC</string>
+    <string name="network_server_type_plain">خادم IRC، وليس وسيطًا أبدًا</string>
     <string name="network_server_type_znc">وسيط ZNC</string>
     <string name="network_server_type_soju">وسيط soju</string>
     <string name="network_server_type_other">وسيط آخر (user/network)</string>
-    <string name="network_server_type_desc">يتعرّف «اكتشاف تلقائي» على ZNC وsoju بعد الاتصال، ويعرض ميزة Ergo للبقاء متصلًا. اختر ZNC أو soju لاختيار إحدى شبكات الوسيط أو تسمية هذا الجهاز، وهما يدخلان في تسجيل الدخول.</string>
+    <string name="network_server_type_desc">يناسب خادم IRC معظم الخوادم: بعد الاتصال يتعرّف أيضًا على وسيط ZNC أو soju، ويعرض ميزة البقاء متصلًا في Ergo. اختر ZNC أو soju لاختيار إحدى شبكات الوسيط أو تسمية هذا الجهاز، وهما يدخلان في تسجيل الدخول. اختر «وليس وسيطًا أبدًا» إن ظُنّ خادمٌ وسيطًا خطأً.</string>
     <string name="network_detected">تم الاكتشاف: %1$s</string>
+    <string name="network_detected_switch">اضبط نوع الخادم على %1$s</string>
     <string name="network_always_on">البقاء متصلًا على الخادم (دائمًا)</string>
     <string name="network_always_on_desc">يبقيك Ergo في قنواتك ويحفظ سجلها دون أي تطبيق متصل. تحتاجه إشعارات الدفع من Ergo.</string>
     <string name="network_realname_label">الاسم الحقيقي</string>

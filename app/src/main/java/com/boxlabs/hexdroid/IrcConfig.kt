@@ -242,7 +242,7 @@ data class IrcConfig(
      */
     val pinnedNetwork: android.net.Network? = null
 ) {
-    /** Server type Detect automatically: treated as a bouncer once its capabilities show one. */
+    /** Server type IRC server, the default: treated as a bouncer once its capabilities show one. */
     val detectBouncer: Boolean get() = !isBouncer && bouncerKind != BouncerKind.PLAIN
 
     /**

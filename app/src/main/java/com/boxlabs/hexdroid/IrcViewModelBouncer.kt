@@ -281,7 +281,7 @@ internal fun IrcViewModel.noteBouncerNetId(netId: String, bouncerNetId: String?)
 internal fun IrcViewModel.refreshBouncerNetworksImpl(parentNetId: String) {
     val rt = runtimes[parentNetId] ?: return
     val profile = _state.value.networks.firstOrNull { it.id == parentNetId } ?: return
-    // As set for the network, or as Server type Detect automatically found it.
+    // As set for the network, or as the default Server type, IRC server, detected it.
     val cmd = when (rt.client.detectedBouncer ?: profile.bouncerKind) {
         BouncerKind.SOJU -> "BOUNCER LISTNETWORKS"
         BouncerKind.ZNC -> "PRIVMSG *status :ListNetworks"
@@ -707,7 +707,7 @@ internal suspend fun IrcViewModel.finishServerSearches(
 }
 
 /**
- * This profile as the bouncer kind Detect automatically found ([detected] is "ZNC" or "soju"),
+ * This profile as the bouncer kind detection found ([detected] is "ZNC" or "soju"),
  * when it's left on Detect; as it is otherwise. Imported copies then log in the bouncer's way.
  */
 internal fun NetworkProfile.withDetectedBouncer(detected: String?): NetworkProfile {

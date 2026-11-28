@@ -726,13 +726,14 @@
     <string name="network_username_label">Benutzername (Ident)</string>
     <string name="network_bouncer_username_label">Benutzername</string>
     <string name="network_server_type_label">Servertyp</string>
-    <string name="network_server_type_detect">Automatisch erkennen</string>
-    <string name="network_server_type_plain">IRC-Server</string>
+    <string name="network_server_type_detect">IRC-Server</string>
+    <string name="network_server_type_plain">IRC-Server, nie ein Bouncer</string>
     <string name="network_server_type_znc">ZNC-Bouncer</string>
     <string name="network_server_type_soju">soju-Bouncer</string>
     <string name="network_server_type_other">Anderer Bouncer (user/network)</string>
-    <string name="network_server_type_desc">„Automatisch erkennen“ erkennt ZNC und soju nach dem Verbinden und bietet Ergos Always-on an. Wähle ZNC oder soju, um eines der Netzwerke des Bouncers zu wählen oder dieses Gerät zu benennen; beides gehört zur Anmeldung.</string>
+    <string name="network_server_type_desc">„IRC-Server“ passt für die meisten Server: Nach dem Verbinden erkennt es auch einen ZNC- oder soju-Bouncer und bietet Ergos Always-on an. Wähle ZNC oder soju, um eines der Netzwerke des Bouncers zu wählen oder dieses Gerät zu benennen; beides gehört zur Anmeldung. Wähle „nie ein Bouncer“, wenn ein Server fälschlich für einen gehalten wird.</string>
     <string name="network_detected">Erkannt: %1$s</string>
+    <string name="network_detected_switch">Servertyp auf %1$s setzen</string>
     <string name="network_always_on">Auf dem Server verbunden bleiben (Always-on)</string>
     <string name="network_always_on_desc">Ergo hält dich in deinen Kanälen und bewahrt ihren Verlauf, während keine App verbunden ist. Push-Benachrichtigungen von Ergo brauchen das.</string>
     <string name="network_realname_label">Echter Name</string>

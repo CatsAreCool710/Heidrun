@@ -726,13 +726,14 @@
     <string name="network_username_label">Nom d\'utilisateur (ident)</string>
     <string name="network_bouncer_username_label">Nom d\'utilisateur</string>
     <string name="network_server_type_label">Type de serveur</string>
-    <string name="network_server_type_detect">Détecter automatiquement</string>
-    <string name="network_server_type_plain">Serveur IRC</string>
+    <string name="network_server_type_detect">Serveur IRC</string>
+    <string name="network_server_type_plain">Serveur IRC, jamais un bouncer</string>
     <string name="network_server_type_znc">Bouncer ZNC</string>
     <string name="network_server_type_soju">Bouncer soju</string>
     <string name="network_server_type_other">Autre bouncer (user/network)</string>
-    <string name="network_server_type_desc">Détecter automatiquement reconnaît ZNC et soju une fois connecté et propose le mode toujours connecté d\'Ergo. Choisissez ZNC ou soju pour choisir l\'un des réseaux du bouncer ou nommer cet appareil, qui entrent dans l\'identifiant.</string>
+    <string name="network_server_type_desc">Serveur IRC convient à la plupart des serveurs : une fois connecté, il reconnaît aussi un bouncer ZNC ou soju et propose le mode toujours connecté d\'Ergo. Choisissez ZNC ou soju pour choisir un des réseaux du bouncer ou nommer cet appareil, ce qui entre dans la connexion. Choisissez jamais un bouncer si un serveur est pris à tort pour un bouncer.</string>
     <string name="network_detected">Détecté : %1$s</string>
+    <string name="network_detected_switch">Définir le type de serveur sur %1$s</string>
     <string name="network_always_on">Rester connecté sur le serveur (toujours connecté)</string>
     <string name="network_always_on_desc">Ergo vous garde dans vos salons et conserve leur historique quand aucune appli n\'est connectée. Les notifications push d\'Ergo en ont besoin.</string>
     <string name="network_realname_label">Vrai nom</string>

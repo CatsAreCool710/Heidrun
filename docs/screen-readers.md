@@ -140,7 +140,7 @@ Messages that mention you are read with "Mentions you", and marked on screen wit
 | Nick changes, Topic changes | `NICKS`, `TOPICS` |
 | Kicks, Mode changes | `KICKS`, `MODES` |
 
-Connection alerts, such as a lost or restored connection, are spoken once, not repeated. They're spoken even with reading aloud off, and so are the results of a command you type, such as `/find` finding nothing.
+Connecting, connected and disconnected, such as "Connecting to Libera.Chat", are said wherever you are in Heydrun while it's open, so you know at once without the server buffer on screen. Connection alerts, such as a lost or restored connection, are spoken once, not repeated. They're spoken even with reading aloud off, and so are the results of a command you type, such as `/find` finding nothing.
 
 ### Spoken alerts
 

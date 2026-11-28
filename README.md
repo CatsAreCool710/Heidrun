@@ -24,6 +24,7 @@ Heydrun is a free and open source IRC client for Android, built first for screen
 - Every message reads the same whether you swipe to it, hear it read aloud, or feel it on a braille display, in an order and wording you choose: nick first or message first, the time before, after or not at all, or your own template
 - **Read messages aloud** through TalkBack or a text-to-speech voice of its own, with a choice per buffer (all, only mentions, or nothing), and a short summary instead of every line when a channel gets busy
 - **Brief wording** leaves out the time, the "37 of 400" position and the user@host on joins, so a line fits a braille display sooner; repeated emoji can be counted ("3 face with tears of joy") or left out
+- What's read aloud is chosen kind by kind, as irssi's message levels: channel and private messages, notices, server replies, each event, and the rest, with `/set speech_levels +JOINS -CRAP` taking irssi's names
 - Mentions and private messages from other buffers can be read as they arrive, such as "alice in #rust: hi", and someone starting to type can be said or sounded
 - Speech commands in the style of mIRC With Speech: `/ftts` to turn reading aloud on and off, `/speak`, `/stfu`, `/last` and `/catchup` to read back, `/speechignore` for a noisy nick, `/spell`, `/count`, `/lag`, and the speed and pitch of Heydrun's own voice
 - **Do not disturb** of Heydrun's own: `/dnd 30`, `/dnd until 14:30` or More actions quietens its sounds, speech, vibration and flashes, while connection alerts, private messages and chosen nicks still get through

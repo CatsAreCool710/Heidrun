@@ -7,7 +7,7 @@ For developers. Heydrun's screens are built from a small set of shared parts, so
 | Part | Use it for | File |
 |---|---|---|
 | `SwitchRow`, `CheckRow`, `RadioGroup` | Any on/off, yes/no or one-of-a-few choice | `ui/KitRows.kt` |
-| `KitDialog`, `DialogAction`, `ConfirmDialog` | Every dialog, and asking before what's hard to undo | `ui/KitDialogs.kt` |
+| `KitDialog`, `DialogAction`, `ConfirmDialog`, `InfoDialog` | Every dialog, asking before what's hard to undo, and showing something with only Close | `ui/KitDialogs.kt` |
 | `KitField`, `FieldKind` | Every text field | `ui/KitFields.kt` |
 | `Heading`, `MenuButton`, `ActionsMenuButton`, `Refocus` | Section titles, menus, keeping focus in place | `ui/KitStructure.kt` |
 | `feedback()` | Telling the user what happened | `IrcViewModelFeedback.kt` |
@@ -45,7 +45,15 @@ For developers. Heydrun's screens are built from a small set of shared parts, so
 
 **Avoid what some readers can't see.** Don't mark content `sensitiveData`: readers installed from outside Play may not declare themselves accessibility tools and would lose it. Don't rely on Ctrl alone or the SandFly key for shortcuts; SandFly takes them.
 
+**Dialogs start focus somewhere safe.** On a TV, focus starts on the main button, or on Cancel when the main button is `destructive`, so pressing OK can't delete by accident. A dialog that's for typing passes `contentTakesFocus` and puts `tvInitialFocus()` on its field. Titles are headings. A dialog whose content is a list, or takes drags, passes `scroll = false`.
+
+**Say when a switch depends on another.** `disabledReason = stringResource(R.string.kit_turn_on_first, …)` names the switch to turn on first.
+
+**Exceptions.** Five things aren't the kit's, because they don't fit it: the paste guard, the encryption panel, key capture, the account registration flow, and three rows with content of their own (channel modes, a network's compact switches, a script's row). `AccessibilityKitTest` lists them by file with the reason, and fails on any new hand-built dialog or switch row.
+
 ## Checking
+
+Unit tests guard what the kit can't: `AccessibilityKitTest` (dialogs and rows are the kit's), `SettingsSearchTest` (every settings switch can be searched), `CommandHintsTest` (every command Heydrun handles has a hint), `TranslationsTest` (every language has every string, with the same arguments, and every string is used) and `SettingsRoundTripTest` (every setting is saved).
 
 Test with Google TalkBack, Samsung TalkBack on One UI, SandFly, and Jieshuo with actions in its menu both off and on, with a braille display, and with a keyboard.
 

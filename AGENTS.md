@@ -8,7 +8,7 @@ An accessible, overengineered IRC client for Android, built first for screen rea
 
 ## Layout
 
-- `app/src/main/java/com/boxlabs/hexdroid/`: the app. The package name is HexDroid's and stays, so changes from HexDroid still merge. The application id is `fail.terrible.dev.heydrun`.
+- `app/src/main/java/fail/terrible/dev/heydrun/`: the app. The package and the application id are both `fail.terrible.dev.heydrun`. Protocol labels named for HexDroid (`hexdroid/+AGE/...`, `hexdroid.org/read`) stay as they are, so Heydrun stays compatible with HexDroid and the plugins.
   - `IrcCore.kt`, `IrcSession.kt`, `IrcMessages.kt`, `IrcMessageHandler.kt`: the IRC protocol
   - `IrcViewModel*.kt`: app state and behaviour, split by area as extension functions
   - `ui/`: Jetpack Compose screens; `ui/Settings*.kt` are the settings categories, and `ui/NetworkEdit*.kt` the network editor, one function per section

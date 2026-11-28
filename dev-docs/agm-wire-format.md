@@ -200,5 +200,5 @@ while `+AGE` is the asymmetric, no-PSK path for group/game traffic and private m
 
 ## Reference implementations
 
-**HexDroid**: `app/src/main/java/com/boxlabs/hexdroid/crypto/AesGcmCipher.kt`
+**HexDroid**: `app/src/main/java/fail/terrible/dev/heydrun/crypto/AesGcmCipher.kt`
 **HexChat plugin**: `aes-client-plugins/hexchat/hexdroid_agm.py` in the HexDroid repo.

@@ -1,0 +1,98 @@
+/*
+* HexDroidIRC - An IRC Client for Android
+* Copyright (C) 2026 boxlabs
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*
+* You should have received a copy of the GNU General Public License
+* along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+package fail.terrible.dev.heydrun
+
+import androidx.lifecycle.viewModelScope
+import fail.terrible.dev.heydrun.data.ChannelPrefs
+import fail.terrible.dev.heydrun.data.ChannelPrefsCodec
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+
+/**
+ * A conversation's own settings, kept by buffer: mutes, speech, pins and their order.
+ */
+
+/** The settings stored for [bufferKey], or the defaults. */
+fun IrcViewModel.channelPrefsFor(bufferKey: String): ChannelPrefs =
+    _state.value.channelPrefs[ChannelPrefsCodec.keyFor(bufferKey)] ?: ChannelPrefs()
+
+/**
+ * Saves [prefs] for [bufferKey]. Default values clear what was stored. A change of mute or
+ * pin is passed on to a soju bouncer that shares them.
+ */
+fun IrcViewModel.setChannelPrefs(bufferKey: String, prefs: ChannelPrefs) {
+    val before = channelPrefsFor(bufferKey)
+    // A pin goes after the network's others whichever way it was made (dialog, /chanset,
+    // /pin), keeps its place while pinned, and has none once unpinned.
+    val order = when {
+        !prefs.pinned -> 0
+        before.pinned -> before.pinOrder
+        else -> nextPinOrder(bufferKey)
+    }
+    storeChannelPrefs(bufferKey, prefs.copy(syncedMute = before.syncedMute, syncedPin = before.syncedPin, pinOrder = order))
+    if (prefs.muted != before.muted) shareSojuFlag(bufferKey, SojuFlag.MUTED, prefs.muted)
+    if (prefs.pinned != before.pinned) shareSojuFlag(bufferKey, SojuFlag.PINNED, prefs.pinned)
+}
+
+/**
+ * Pin [bufferKey] to the top of its network's conversations, or unpin it, and say so.
+ * The server buffer is always first and isn't pinned.
+ */
+fun IrcViewModel.setBufferPinned(bufferKey: String, pinned: Boolean) {
+    val (_, name) = splitKey(bufferKey)
+    if (name.isBlank() || name == "*server*") return
+    val p = channelPrefsFor(bufferKey)
+    if (p.pinned != pinned) setChannelPrefs(bufferKey, p.copy(pinned = pinned))
+    toastText(appContext.getString(if (pinned) R.string.vm_pinned else R.string.vm_unpinned, name))
+}
+
+/** The settings keys of [bufferKey]'s network's pinned buffers, in their order. */
+internal fun IrcViewModel.pinnedInNetwork(bufferKey: String): List<String> = _state.value.openPins(splitKey(bufferKey).first)
+
+/** The order for a new pin in [bufferKey]'s network: after the others. */
+internal fun IrcViewModel.nextPinOrder(bufferKey: String): Int {
+    val prefix = ChannelPrefsCodec.keyFor(splitKey(bufferKey).first + "::")
+    return (_state.value.channelPrefs.filter { (k, p) -> p.pinned && k.startsWith(prefix) }.values.maxOfOrNull { it.pinOrder } ?: 0) + 1
+}
+
+/** Move pinned [bufferKey] one place up or down among its network's pins, and say where it is. */
+fun IrcViewModel.moveBufferPin(bufferKey: String, up: Boolean) {
+    val pins = pinnedInNetwork(bufferKey).toMutableList()
+    val i = pins.indexOf(ChannelPrefsCodec.keyFor(bufferKey))
+    val j = if (up) i - 1 else i + 1
+    if (i < 0 || j !in pins.indices) return
+    pins[i] = pins[j].also { pins[j] = pins[i] }
+    // Renumbered from 1, so the order stays plain however often pins move.
+    pins.forEachIndexed { n, k ->
+        val p = _state.value.channelPrefs[k] ?: return@forEachIndexed
+        if (p.pinOrder != n + 1) storeChannelPrefs(k, p.copy(pinOrder = n + 1))
+    }
+    toastText(appContext.getString(R.string.vm_pin_moved, splitKey(bufferKey).second, j + 1, pins.size))
+}
+
+/** [setChannelPrefs] without telling the bouncer. */
+internal fun IrcViewModel.storeChannelPrefs(bufferKey: String, prefs: ChannelPrefs) {
+    val key = ChannelPrefsCodec.keyFor(bufferKey)
+    val cleaned = prefs.copy(highlightWords = prefs.highlightWords.map { it.trim() }.filter { it.isNotEmpty() }.distinct())
+    _state.update { st ->
+        st.copy(channelPrefs = if (cleaned.isDefault) st.channelPrefs - key else st.channelPrefs + (key to cleaned))
+    }
+    launchLogged { repo.setChannelPrefs(bufferKey, cleaned) }
+}

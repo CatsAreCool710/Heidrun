@@ -1,0 +1,289 @@
+/*
+* HexDroidIRC - An IRC Client for Android
+* Copyright (C) 2026 boxlabs
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*
+* You should have received a copy of the GNU General Public License
+* along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+package fail.terrible.dev.heydrun.push
+
+import fail.terrible.dev.heydrun.IrcParser
+import fail.terrible.dev.heydrun.NotificationHelper
+import fail.terrible.dev.heydrun.isBufferActivelyVisible
+import fail.terrible.dev.heydrun.networkDisplayName
+import fail.terrible.dev.heydrun.networkForPushTarget
+import fail.terrible.dev.heydrun.onPushEndpointChanged
+import fail.terrible.dev.heydrun.stripIrcFormatting
+import fail.terrible.dev.heydrun.vibrateForHighlight
+import fail.terrible.dev.heydrun.zncPushNetwork
+import org.unifiedpush.android.connector.FailedReason
+import org.unifiedpush.android.connector.PushService
+import org.unifiedpush.android.connector.data.PushEndpoint
+import org.unifiedpush.android.connector.data.PushMessage
+
+/**
+ * Receives Web Push messages from the UnifiedPush distributor, with or without a live connection.
+ * Each payload is one IRC message, already decrypted, used only for a notification and never added
+ * to buffers; the real messages arrive over the connection and are deduplicated by msgid.
+ */
+class HexPushService : PushService() {
+
+    private val parser = IrcParser()
+
+    override fun onNewEndpoint(endpoint: PushEndpoint, instance: String) {
+        // A distributor with no key set cannot receive encrypted pushes, and the spec
+        // requires encryption, so an endpoint without keys is not usable.
+        val keys = endpoint.pubKeySet ?: return
+        WebPushManager.storeSubscription(
+            ctx = applicationContext,
+            endpoint = endpoint.url,
+            auth = keys.auth,
+            p256dh = keys.pubKey,
+            instance = instance,
+        )
+        // Tell the connected servers now. Waiting for the next registration meant enabling
+        // push, or switching distributor, did nothing until the user reconnected.
+        val vm = (applicationContext as? fail.terrible.dev.heydrun.HeydrunApp)?.ircViewModelOrNull
+        runCatching { vm?.onPushEndpointChanged() }
+    }
+
+    override fun onMessage(message: PushMessage, instance: String) {
+        // ZNC's push module posts plain form data to its own endpoint; nothing else may.
+        if (instance == WebPushManager.ZNC_INSTANCE) {
+            if (!message.decrypted) onZncPush(message.content)
+            return
+        }
+        // A payload that failed to decrypt is either from a sender without our keys or a
+        // corrupted delivery. Either way the bytes are meaningless, and notifying on them
+        // would surface ciphertext to the user.
+        if (!message.decrypted) return
+
+        val line = runCatching { String(message.content, Charsets.UTF_8) }
+            .getOrNull()
+            ?.trimEnd('\r', '\n')
+            ?.takeIf { it.isNotBlank() }
+            ?: return
+        val msg = parser.parse(line) ?: return
+
+        val from = msg.prefixNick() ?: return
+
+        // The spec allows servers to strip tags to fit the payload but never the msgid,
+        // Correlate a pushed message with the same message seen over a connection.
+        // null when a server sends one anyway, in which case the message simply is not deduped.
+        val anchor = msg.tags["msgid"]?.takeIf { it.isNotBlank() }?.let { "msgid:$it" }
+
+        // Notification settings
+        val policy = PushNotifyPolicy.read(applicationContext)
+        if (!policy.notificationsEnabled) return
+
+        when (msg.command.uppercase()) {
+            // Notices never alert over the live connection either, and nothing would
+            // deduplicate them: services and bots send them on every reconnect.
+            "PRIVMSG" -> {
+                val target = msg.params.getOrNull(0) ?: return
+                // A one-word message may arrive without the colon, as a plain last parameter.
+                val body = (msg.trailing ?: msg.params.getOrNull(1))?.takeIf { it.isNotBlank() } ?: return
+                val text = displayText(from, body) ?: return
+                notifyMessage(from, target, text, anchor, policy)
+            }
+            // Read through allParams: the channel is a trailing parameter only when the
+            // server wrote it with a colon, and RFC 2812 does not.
+            "INVITE" -> {
+                val channel = msg.allParams.getOrNull(1)?.takeIf { it.isNotBlank() } ?: return
+                notifyInvite(from, channel)
+            }
+            else -> Unit
+        }
+    }
+
+    /**
+     * A push from ZNC's push module: form data with our key, the network, the conversation and
+     * the sender. Without the right key it's ignored. The message itself is sent and shown only
+     * with Show message text in ZNC push on, as these pushes pass the push server unencrypted.
+     */
+    private fun onZncPush(content: ByteArray) {
+        val form = runCatching { String(content, Charsets.UTF_8) }.getOrNull() ?: return
+        val fields = parseZncPushForm(form)
+        val key = fields["hxk"] ?: return
+        val expected = WebPushManager.zncSecret(applicationContext)
+        if (!java.security.MessageDigest.isEqual(key.toByteArray(), expected.toByteArray())) return
+        val from = fields["n"]?.takeIf { it.isNotBlank() } ?: return
+        val context = fields["c"]?.takeIf { it.isNotBlank() } ?: from
+        val policy = PushNotifyPolicy.read(applicationContext)
+        if (!policy.notificationsEnabled) return
+        val isChannel = context.first() in "#&!+"
+        // Who and where, unless the text was asked for: it passed the push server readable,
+        // so it's shown only with Show message text in ZNC push on.
+        val text = fields["m"]?.takeIf { policy.zncPushText && it.isNotBlank() }
+            ?.let { fail.terrible.dev.heydrun.stripIrcFormatting(it).take(1000) }
+        val body = text ?: getString(if (isChannel) fail.terrible.dev.heydrun.R.string.push_znc_mention else fail.terrible.dev.heydrun.R.string.push_znc_private)
+        val netId = fields["hxn"].orEmpty()
+        val net = if (netId.isNotEmpty()) zncNetwork(netId, fields["zn"]) else null
+        notifyMessage(from, if (isChannel) context else from, body, null, policy, net)
+    }
+
+    /** The network id and name a ZNC push belongs to; [zncNetwork] is ZNC's name, for a load covering the account. */
+    private fun zncNetwork(netId: String, zncNetwork: String?): Pair<String, String> {
+        val vm = (applicationContext as? fail.terrible.dev.heydrun.HeydrunApp)?.ircViewModelOrNull ?: return netId to (zncNetwork ?: "")
+        return runCatching { vm.zncPushNetwork(netId, zncNetwork) }.getOrDefault(netId to "")
+    }
+
+    /**
+     * What a pushed message body should show, or null when it isn't something to notify about.
+     * A `/me` reads `* nick text`; other CTCP requests and +AGE protocol lines are skipped; an
+     * encrypted message, which can't be decrypted here, shows as one.
+     */
+    private fun displayText(from: String, body: String): String? {
+        if (body.startsWith("\u0001")) {
+            val ctcp = body.trim('\u0001')
+            if (!ctcp.startsWith("ACTION ")) return null
+            return "* $from " + stripIrcFormatting(ctcp.removePrefix("ACTION "))
+        }
+        if (body.startsWith("AGE ")) {
+            return when (body.substringAfter("AGE ").substringBefore(' ')) {
+                "CHAT", "PM" -> getString(fail.terrible.dev.heydrun.R.string.push_encrypted)
+                else -> null
+            }
+        }
+        if (fail.terrible.dev.heydrun.crypto.E2eScheme.detect(body) != null) {
+            return getString(fail.terrible.dev.heydrun.R.string.push_encrypted)
+        }
+        return stripIrcFormatting(body)
+    }
+
+    private fun notifyMessage(
+        from: String,
+        target: String,
+        text: String,
+        msgAnchor: String?,
+        policy: PushNotifyPolicy.Policy,
+        /** The network id and name when the push said which, as ZNC's do. */
+        knownNet: Pair<String, String>? = null,
+    ) {
+        val helper = NotificationHelper(applicationContext)
+
+        // A channel target means we were highlighted (the server only pushes messages of
+        // interest), so the buffer to open is the channel. For a PM the target is our own
+        // nick and the conversation lives under the sender's name.
+        val isChannel = target.firstOrNull()?.let { it == '#' || it == '&' || it == '!' || it == '+' } == true
+        val buffer = if (isChannel) target else from
+
+        // A push carries no indication of which of the user's networks it came from, so
+        // it is resolved against the live connections when this process still has them.
+        val (netId, netName) = knownNet ?: resolvePushNetwork(buffer)
+
+        // The user is looking at this conversation, so the message is already on screen.
+        if (isBufferOnScreen(buffer)) return
+
+        // Sender on the highlight-ignore list: the message still reaches the buffer over
+        // the connection, it just raises no alert.
+        if (policy.mutesNick(netId, from)) return
+        if (policy.mutesBuffer(netId, buffer)) return
+        // Heydrun's Do not disturb: still posted, but without sound or vibration.
+        val dndQuiet = policy.dndHolds(from, isPrivate = !isChannel)
+        fail.terrible.dev.heydrun.NotificationHelper.importantNicks = policy.dndAllowNicks
+
+        val posted = if (isChannel) {
+            if (!policy.notifyHighlights) return
+            helper.notifyHighlight(
+                networkId = netId,
+                buffer = buffer,
+                text = if (text.startsWith("* $from ")) text else "$from: $text",
+                playSound = policy.playSound,
+                displayTitle = buffer,
+                from = from,
+                originalText = text,
+                msgAnchor = msgAnchor,
+                networkName = netName,
+                body = text,
+                silent = dndQuiet,
+            )
+        } else {
+            if (!policy.notifyPrivateMessages) return
+            helper.notifyPm(
+                networkId = netId,
+                buffer = buffer,
+                text = text,
+                displayTitle = from,
+                from = from,
+                originalText = text,
+                msgAnchor = msgAnchor,
+                networkName = netName,
+                body = text,
+                silent = dndQuiet,
+            )
+        }
+
+        // Nothing was posted when the connection had already notified for this message,
+        // and buzzing for it would be the second alert the dedupe exists to prevent.
+        if (posted && policy.vibrate && !dndQuiet) {
+            vibrateForHighlight(applicationContext, policy.vibrateIntensity)
+        }
+    }
+
+    private fun notifyInvite(from: String, channel: String) {
+        // An invite names a channel we are not in, so there is no buffer to resolve
+        // against and the notification is deliberately network-less. Only the master
+        // notification switch applies; the highlight and PM toggles are about
+        // conversations the user is already in.
+        NotificationHelper(applicationContext).notifySimple(
+            networkId = "",
+            buffer = channel,
+            title = channel,
+            text = getString(fail.terrible.dev.heydrun.R.string.push_invite, from, channel),
+        )
+    }
+
+    /**
+     * The network id and display name holding [buffer], or a pair of empty strings.
+     *
+     * Reads the ViewModel only if the process already has one
+     */
+    private fun resolvePushNetwork(buffer: String): Pair<String, String> {
+        val app = applicationContext as? fail.terrible.dev.heydrun.HeydrunApp ?: return "" to ""
+        val vm = app.ircViewModelOrNull ?: return "" to ""
+        return runCatching { vm.networkForPushTarget(buffer) }.getOrNull() ?: ("" to "")
+    }
+
+    /**
+     * True when [buffer] is the conversation on screen in the foreground app.
+     *
+     * False whenever this process has no ViewModel
+     */
+    private fun isBufferOnScreen(buffer: String): Boolean {
+        val app = applicationContext as? fail.terrible.dev.heydrun.HeydrunApp ?: return false
+        val vm = app.ircViewModelOrNull ?: return false
+        return runCatching { vm.isBufferActivelyVisible(buffer) }.getOrDefault(false)
+    }
+
+    override fun onUnregistered(instance: String) {
+        // The distributor has dropped us. Clearing the stored subscription stops networks
+        // re-sending a dead endpoint; the servers still holding it will find their pushes
+        // rejected and expire it themselves.
+        WebPushManager.clearSubscription(applicationContext, instance)
+    }
+
+    override fun onRegistrationFailed(reason: FailedReason, instance: String) {
+        // Nothing to retry here. Resolves on the next register()  attempt
+        WebPushManager.clearSubscription(applicationContext, instance)
+    }
+}
+
+/** A znc-push url form body (field=value&...), decoded. A field with no name or a bad escape is left out. */
+internal fun parseZncPushForm(form: String): Map<String, String> =
+    form.trim().split('&').mapNotNull { pair ->
+        val k = pair.substringBefore('=', "")
+        if (k.isEmpty()) null
+        else runCatching { k to java.net.URLDecoder.decode(pair.substringAfter('='), "UTF-8") }.getOrNull()
+    }.toMap()

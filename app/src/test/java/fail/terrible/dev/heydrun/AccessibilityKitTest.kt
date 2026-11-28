@@ -1,0 +1,118 @@
+/*
+* HexDroidIRC - An IRC Client for Android
+* Copyright (C) 2026 boxlabs
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*
+* You should have received a copy of the GNU General Public License
+* along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+
+package fail.terrible.dev.heydrun
+
+import org.junit.Assert.assertEquals
+import org.junit.Test
+import java.io.File
+
+/**
+ * Dialogs and switch rows come from the accessibility kit (KitDialogs.kt, KitRows.kt), so each
+ * has the same button order, focus, errors and spoken state. A hand-built one fails here; the few
+ * that can't be the kit's are listed, each with why. See dev-docs/accessibility-kit.md.
+ */
+class AccessibilityKitTest {
+
+    private val ui = File("src/main/java/fail/terrible/dev/heydrun")
+
+    /** Files that may build their own, how many, and why. */
+    private val dialogs = mapOf(
+        "ui/kit/KitDialogs.kt" to 3, // the kit's own: KitDialog, InfoDialog, ChoiceDialog
+    )
+    private val toggles = mapOf(
+        "ui/kit/KitRows.kt" to 2, // the kit's own
+    )
+
+    private fun count(pattern: Regex): Map<String, Int> =
+        ui.walkTopDown().filter { it.isFile && it.extension == "kt" }
+            .associate { it.relativeTo(ui).invariantSeparatorsPath to pattern.findAll(it.readText()).count() }
+            .filterValues { it > 0 }
+
+    @Test
+    fun dialogsAreTheKits() {
+        assertEquals(dialogs, count(Regex("""\bAlertDialog\(""")))
+    }
+
+    @Test
+    fun switchRowsAreTheKits() {
+        assertEquals(toggles, count(Regex("""\.toggleable\(""")))
+    }
+
+    /**
+     * Buttons and text fields left hand-built, because they carry an icon, colours or a picker
+     * the kit's don't: no file may gain one. Use KitButton and KitField; when one of these moves
+     * to the kit, lower its count.
+     */
+    private val rawButtons = mapOf(
+        "ui/kit/KitButtons.kt" to 4, "ui/kit/KitDialogs.kt" to 4, "ui/kit/KitStructure.kt" to 1,  // the kit's own
+    )
+    private val rawFields = mapOf(
+        "ui/kit/KitFields.kt" to 1, "ui/kit/KitRows.kt" to 1, // the kit's own
+    )
+
+    private fun atMost(allowed: Map<String, Int>, found: Map<String, Int>): List<String> =
+        found.filter { (f, n) -> n > (allowed[f] ?: 0) }.map { (f, n) -> "$f has $n, at most ${allowed[f] ?: 0}" }
+
+    @Test
+    fun buttonsAndFieldsAreTheKits() {
+        val ui = count(Regex("""(?<![A-Za-z.])(OutlinedButton|TextButton|Button)\(""")).filterKeys { it.startsWith("ui/") }
+        val fields = count(Regex("""\bOutlinedTextField\(""")).filterKeys { it.startsWith("ui/") }
+        assertEquals(emptyList<String>(), atMost(rawButtons, ui) + atMost(rawFields, fields))
+    }
+
+    /** A hand-built field that shows an error gives it to screen readers as the field's own (Modifier.fieldError). */
+    @Test
+    fun fieldErrorsAreRead() {
+        val wrong = mutableListOf<String>()
+        ui.walkTopDown().filter { it.isFile && it.extension == "kt" && it.name != "KitFields.kt" }.forEach { f ->
+            val text = f.readText()
+            Regex("""\bOutlinedTextField\(""").findAll(text).forEach { m ->
+                var depth = 0; var end = m.range.last
+                for (i in m.range.last until text.length) {
+                    if (text[i] == '(') depth++ else if (text[i] == ')') { depth--; if (depth == 0) { end = i; break } }
+                }
+                val call = text.substring(m.range.first, end)
+                if ("isError" in call && "fieldError(" !in call && "error(" !in call.replace("isError", "")) {
+                    wrong += f.name + ":" + (text.substring(0, m.range.first).count { it == '\n' } + 1)
+                }
+            }
+        }
+        assertEquals(emptyList<String>(), wrong)
+    }
+
+    /** Every drop-down is the kit's ChoicePicker, so each opens, reads and shows its choice the one way. */
+    @Test
+    fun dropDownsAreTheKits() {
+        assertEquals(mapOf("ui/kit/KitRows.kt" to 1), count(Regex("""ExposedDropdownMenuBox\(""")))
+    }
+
+    /** announceForAccessibility is deprecated in Android 16, and some readers ignore it: use LocalFeedback. */
+    @Test
+    fun noAnnouncements() {
+        assertEquals(emptyMap<String, Int>(), count(Regex("""\.announceForAccessibility\(""")))
+    }
+
+    /** Screens build buffer keys with bufferKey, not "net::name" by hand. */
+    @Test
+    fun bufferKeysAreBuiltInOnePlace() {
+        val byHand = count(Regex(""""\$\{?\w+(\.\w+)*\}?::\$""")).filterKeys { it.startsWith("ui/") }
+        assertEquals(emptyMap<String, Int>(), byHand)
+    }
+}

@@ -1,0 +1,33 @@
+/*
+* HexDroidIRC - An IRC Client for Android
+* Copyright (C) 2026 boxlabs
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*
+* You should have received a copy of the GNU General Public License
+* along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+package fail.terrible.dev.heydrun
+
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
+
+/**
+ * Does [block] in the background, such as sending a line or saving a setting, where a failure
+ * has nothing to show the user: it's logged, with [what] it was, rather than thrown or lost
+ * without a trace. The log names the work, never its contents, so no message or password is kept.
+ */
+internal fun IrcViewModel.launchLogged(what: String = "background work", block: suspend () -> Unit): Job =
+    viewModelScope.launch {
+        runCatching { block() }.onFailure { android.util.Log.w("Heydrun", "Failed: $what", it) }
+    }

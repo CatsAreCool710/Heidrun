@@ -1,0 +1,1079 @@
+/*
+* HexDroidIRC - An IRC Client for Android
+* Copyright (C) 2026 boxlabs
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*
+* You should have received a copy of the GNU General Public License
+* along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+package fail.terrible.dev.heydrun.ui
+
+import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.contextmenu.builder.TextContextMenuBuilderScope
+import androidx.compose.foundation.text.contextmenu.modifier.appendTextContextMenuComponents
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Chat
+import androidx.compose.material.icons.automirrored.filled.Reply
+import androidx.compose.material.icons.automirrored.filled.Send
+import androidx.compose.material.icons.filled.AttachFile
+import androidx.compose.material.icons.filled.Build
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.EmojiEmotions
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.outlined.Lock
+import androidx.compose.material3.Badge
+import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.SecondaryScrollableTabRow
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Tab
+import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
+import androidx.compose.material3.ripple
+import androidx.compose.material3.surfaceColorAtElevation
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.FilterQuality
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.isAltPressed
+import androidx.compose.ui.input.key.isCtrlPressed
+import androidx.compose.ui.input.key.isMetaPressed
+import androidx.compose.ui.input.key.isShiftPressed
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.nativeKeyCode
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.disabled
+import androidx.compose.ui.semantics.hideFromAccessibility
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.text.style.LineHeightStyle
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import fail.terrible.dev.heydrun.ChatAction
+import fail.terrible.dev.heydrun.KeyCombo
+import fail.terrible.dev.heydrun.actionFor
+import fail.terrible.dev.heydrun.getE2eKeyInfo
+import fail.terrible.dev.heydrun.otrStateWords
+import fail.terrible.dev.heydrun.otrUiInfo
+import fail.terrible.dev.heydrun.R
+import fail.terrible.dev.heydrun.UiMessage
+import fail.terrible.dev.heydrun.UiState
+import fail.terrible.dev.heydrun.speakNow
+import fail.terrible.dev.heydrun.stripIrcFormatting
+import fail.terrible.dev.heydrun.ui.theme.LocalAccentColors
+import fail.terrible.dev.heydrun.ui.tour.TourTarget
+import fail.terrible.dev.heydrun.ui.tour.tourTarget
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
+import fail.terrible.dev.heydrun.data.Draft
+import androidx.compose.runtime.MutableState
+import fail.terrible.dev.heydrun.ui.kit.LocalFeedback
+import fail.terrible.dev.heydrun.ui.kit.announced
+import fail.terrible.dev.heydrun.ui.kit.focusHighlight
+
+/** The message composer at the bottom of the chat: the message field, its buttons, hints and formatting. Moved from ChatScreen. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun ChatComposer(
+    boldActive: Boolean,
+    buffersByNet: Map<String, NetBuffers>,
+    canBan: Boolean,
+    canKick: Boolean,
+    canTopic: Boolean,
+    chatTextStyle: androidx.compose.ui.text.TextStyle,
+    completionNicks: List<String>,
+    draftFor: (String) -> Draft,
+    focusManager: androidx.compose.ui.focus.FocusManager,
+    formatMenu: (TextContextMenuBuilderScope) -> Unit,
+    inputFocus: androidx.compose.ui.focus.FocusRequester,
+    inputFormatting: MircInputTransformation,
+    onInputHasFocusChange: (Boolean) -> Unit,
+    inputHistory: MutableList<String>,
+    isChannel: Boolean,
+    italicActive: Boolean,
+    /** The current conversation and its field, read when an upload finishes (it may have changed). */
+    liveInputState: () -> MutableState<TextFieldValue>,
+    liveSelected: () -> String,
+    messages: List<UiMessage>,
+    netName: (String) -> String,
+    networkIconOf: (String) -> String?,
+    nicklist: List<String>,
+    onDraftChanged: (String, String, Int) -> Unit,
+    onSelectBuffer: (String) -> Unit,
+    onSend: (String) -> Unit,
+    onTypingChanged: (String) -> Unit,
+    selBufName: String,
+    selNetId: String,
+    selected: String,
+    selectedBgColor: Int?,
+    selectedFgColor: Int?,
+    onShowChanOpsChange: (Boolean) -> Unit,
+    onShowEmojiPickerChange: (Boolean) -> Unit,
+    onShowEncryptionDialogChange: (Boolean) -> Unit,
+    splitKey: (String) -> Pair<String, String>,
+    state: UiState,
+    typingNicks: Set<String>,
+    underlineActive: Boolean,
+    viewModel: fail.terrible.dev.heydrun.IrcViewModel?,
+    reviewLast: (Int) -> Unit,
+    reviewNext: () -> Unit,
+    reviewPrevious: () -> Unit,
+    reviewRepeat: () -> Unit = {},
+    reviewCopy: () -> Unit = {},
+    sendNow: () -> Unit,
+    inputState: androidx.compose.runtime.MutableState<androidx.compose.ui.text.input.TextFieldValue>,
+    conversationUi: ConversationUiState,
+    ui: ChatScreenState,
+) {
+    var input by inputState
+    var historyIndex by conversationUi::historyIndex
+    var inputSnapshot by conversationUi::inputSnapshot
+    var pendingReply by conversationUi::pendingReply
+    var lastCtrlAMs by ui::lastCtrlAMs
+    val cs = MaterialTheme.colorScheme
+    val bottomBarBrush = remember(cs) {
+        Brush.verticalGradient(
+            listOf(
+                cs.surfaceColorAtElevation(6.dp),
+                cs.surface
+            )
+        )
+    }
+
+    // Command-hint query: non-null only when user has typed at least one letter after /
+    // (bare "/" alone doesn't trigger - it would show all 68 commands at once)
+    val cmdQuery = remember(input.text) {
+        val t = input.text
+        if (t.length >= 2 && t.startsWith("/") && !t.contains(" ")) t.drop(1) else null
+    }
+
+    // Subcommand-hint query: non-null when the user has typed a known parent
+    // command followed by a space and is (optionally) partway through a sub-verb.
+    // E.g. "/ns " → Pair("ns", ""); "/ns ID" → Pair("ns", "ID"); "/znc list" →
+    // Pair("znc", "list"). Unknown parent commands (no SUB_COMMANDS entry)
+    // and any input with a *second* space — meaning the user has moved past
+    // the sub-verb into its args — return null so the bar dismisses cleanly.
+    val subCmdQuery: Pair<String, String>? = remember(input.text) {
+        val t = input.text
+        if (!t.startsWith("/") || t.length < 2) return@remember null
+        val firstSpace = t.indexOf(' ')
+        if (firstSpace < 0) return@remember null  // still typing the parent command
+        val parent = t.substring(1, firstSpace).lowercase()
+        if (subCommandsFor(parent) == null) return@remember null
+        val rest = t.substring(firstSpace + 1)
+        // Stop hinting once the user has moved past the sub-verb into its arguments.
+        // For BouncerServ-style two-word sub-verbs ("network status") we do allow
+        // one embedded space, but only while the second token is still a prefix
+        // match — this is handled naturally because the subcommand names in the
+        // SUB_COMMANDS entry already contain that space.
+        if (rest.count { it == ' ' } > subCommandMaxSpaces(parent)) return@remember null
+        parent to rest
+    }
+
+    // Tab completion of nicks, for anyone with a physical keyboard.
+    var nickCycle by remember { mutableStateOf<NickCycle?>(null) }
+
+    /**
+     * Completes the word before the cursor against the nicklist.
+     * A repeat press cycles forward through the matches, Shift+Tab backwards.
+     * Returns false when there is nothing to complete.
+     */
+    fun completeNick(backwards: Boolean): Boolean {
+        if (completionNicks.isEmpty()) return false
+
+        fun bare(n: String) = n.trimStart('~', '&', '@', '%', '+')
+
+        // Non-null only while the field still holds exactly what the last completion
+        // left, so an edit in between starts a fresh completion rather than cycling
+        // matches for a word that is no longer there.
+        val cycle = nickCycle?.takeIf {
+            input.text == it.text &&
+                input.selection.start == it.cursor &&
+                input.selection.collapsed
+        }
+
+        val start: Int
+        val hadAt: Boolean
+        val matches: List<String>
+        val index: Int
+
+        if (cycle != null) {
+            start = cycle.start
+            hadAt = cycle.hadAt
+            matches = cycle.matches
+            index = if (backwards) {
+                (cycle.index - 1 + matches.size) % matches.size
+            } else {
+                (cycle.index + 1) % matches.size
+            }
+        } else {
+            val cursor = input.selection.start
+            if (!input.selection.collapsed) return false
+            var wordStart = cursor
+            while (wordStart > 0 && !input.text[wordStart - 1].isWhitespace()) wordStart--
+            val word = input.text.substring(wordStart, cursor)
+            if (word.isEmpty()) return false
+            hadAt = word.startsWith("@")
+            val prefix = if (hadAt) word.substring(1) else word
+            if (prefix.isEmpty()) return false
+            matches = completionNicks
+                .map { bare(it) }
+                .filter { it.startsWith(prefix, ignoreCase = true) }
+                .distinct()
+                .sortedBy { it.lowercase() }
+            if (matches.isEmpty()) return false
+            start = wordStart
+            index = 0
+        }
+        val nick = matches[index]
+        val suffix = if (start == 0) ": " else " "
+        val replacement = (if (hadAt) "@" else "") + nick + suffix
+        val end = input.selection.start
+        val newText = input.text.substring(0, start) + replacement + input.text.substring(end)
+        val newCursor = start + replacement.length
+        input = TextFieldValue(newText, TextRange(newCursor))
+        nickCycle = NickCycle(start, hadAt, matches, index, newText, newCursor)
+        return true
+    }
+
+    // Nick-hint query: non-null when the word at cursor starts with "@" and has ≥1 char after it.
+    // Only active in channel buffers (not server buffers or DCC chat).
+    val nickQuery = remember(input.text, completionNicks) {
+        if (completionNicks.isEmpty()) return@remember null
+        val t = input.text
+        // Find the last "@" that starts a word token before the cursor
+        val atIdx = t.lastIndexOf('@')
+        if (atIdx < 0) return@remember null
+        // An @ inside a word, as in an email address, is not a mention.
+        if (atIdx > 0 && t[atIdx - 1].let { it.isLetterOrDigit() || it in "._+-" }) return@remember null
+        val token = t.substring(atIdx + 1)
+        // Only trigger if the token after "@" is non-empty and contains no spaces (still typing)
+        if (token.isNotEmpty() && !token.contains(' ')) token else null
+    }
+
+    Column(modifier = Modifier
+        .fillMaxWidth()
+        .navigationBarsPadding()
+        .imePadding()
+    ) {
+        // Conversation switcher pinned just above the input bar (Settings > Network tabs > Tabs at
+        // bottom). It lists EVERY network and all of its buffers in one scrollable row: each
+        // network's server tab (network name + connection dot) followed by that network's channels
+        // and PMs. It replaces the drawer, which is disabled while this mode is on.
+        if (state.settings.networkTabsAtBottom) {
+            // Same network ordering/visibility the drawer uses (favourites first, then sort order,
+            // then name; only networks kept in the switcher, plus whichever one you're viewing),
+            // recomputed here from state because visibleNets is scoped to the drawer.
+            val barOpenNet = splitKey(selected).first
+            val barNets = state.networks
+                .sortedWith(compareBy({ !it.isFavourite }, { it.sortOrder }, { it.name }))
+                .filter { it.showInSidebar || it.id == barOpenNet }
+            val allTabKeys = barNets.flatMap { net ->
+                val g = buffersByNet[net.id]
+                listOf(g?.serverKey ?: "${net.id}::*server*") + (g?.others ?: emptyList())
+            }
+            if (allTabKeys.isNotEmpty()) {
+                val barSelIdx = allTabKeys.indexOf(selected).coerceIn(0, allTabKeys.lastIndex)
+                // key() on the tab set. ScrollableTabRow caches its subcomposition and reads
+                // tabPositions[selectedTabIndex] during layout; when the set shrinks (a network
+                // disconnects, a buffer closes) that cached index can momentarily point one past the
+                // new, shorter list and throw IndexOutOfBounds. A fresh identity per set discards the
+                // stale layout state and sidesteps the crash.
+                key(allTabKeys) {
+                SecondaryScrollableTabRow(
+                    selectedTabIndex = barSelIdx,
+                    edgePadding = 0.dp,
+                    containerColor = Color.Transparent,
+                ) {
+                    allTabKeys.forEachIndexed { i, key ->
+                        val (keyNet, keyName) = splitKey(key)
+                        val isServerTab = keyName == "*server*"
+                        // server tab shows the network name; channel/PM tabs show the buffer name
+                        // (channels already carry their #/& sigil, so PMs read as bare nicks).
+                        val label = if (isServerTab) netName(keyNet) else keyName
+                        val con = state.connections[keyNet]
+                        val dot = when {
+                            con?.connected == true  -> MaterialTheme.colorScheme.primary
+                            con?.connecting == true -> connectingDotColour()
+                            else -> MaterialTheme.colorScheme.onSurfaceVariant
+                        }
+                        val b = state.buffers[key]
+                        val unread = b?.unread ?: 0
+                        val hi = b?.highlights ?: 0
+                        // Close is one of the tab's actions for a screen reader, rather than a
+                        // stop of its own; touch, keyboard and D-pad still use the button.
+                        val closeTabLabel = stringResource(R.string.chat_cd_close_label, label)
+                        Tab(
+                            selected = i == barSelIdx,
+                            onClick = { onSelectBuffer(key) },
+                            modifier = Modifier
+                                .focusHighlight()
+                                .then(
+                                    if (isServerTab) Modifier else Modifier.semantics {
+                                        customActions = listOf(
+                                            CustomAccessibilityAction(closeTabLabel) { onSend("/closekey $key"); true }
+                                        )
+                                    }
+                                ),
+                            text = {
+                                // Read as one phrase, name first: "Libera, connected, 3 unread", or
+                                // "#rust, 2 unread" for a conversation.
+                                val tabConText = if (isServerTab) connectionDescription(con?.connected == true, con?.connecting == true) else null
+                                val tabBadge = unreadDescription(unread, hi).takeIf { unread > 0 }
+                                val tabSpoken = listOfNotNull(label, tabConText, tabBadge).joinToString(", ")
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                    modifier = Modifier.clearAndSetSemantics { contentDescription = tabSpoken },
+                                ) {
+                                    // The connection dot rides each network's server tab; the
+                                    // conversation tabs under it are named alone.
+                                    if (isServerTab) {
+                                        val conText = connectionDescription(con?.connected == true, con?.connecting == true)
+                                        ConnectionDot(con?.connected == true, con?.connecting == true, dot, conText)
+                                        networkIconOf(keyNet)?.let { iconUrl ->
+                                            var sbmp by remember(iconUrl) { mutableStateOf(RemoteImage.cached(iconUrl)) }
+                                            LaunchedEffect(iconUrl) { if (sbmp == null) sbmp = RemoteImage.fetch(iconUrl) }
+                                            sbmp?.let {
+                                                Image(
+                                                    bitmap = it,
+                                                    contentDescription = null,
+                                                    filterQuality = FilterQuality.High,
+                                                    contentScale = ContentScale.Crop,
+                                                    modifier = Modifier.size(16.dp).clip(RoundedCornerShape(4.dp)),
+                                                )
+                                            }
+                                        }
+                                    }
+                                    Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                    val badgeText = unreadDescription(unread, hi)
+                                    if (unread > 0) {
+                                        Badge(
+                                            containerColor = if (hi > 0) MaterialTheme.colorScheme.error
+                                                             else MaterialTheme.colorScheme.secondary,
+                                            modifier = Modifier.clearAndSetSemantics { contentDescription = badgeText },
+                                        ) { Text((if (hi > 0) "@" else "") + if (unread > 99) "99+" else "$unread") }
+                                    }
+                                    // Close button on conversation tabs.
+                                    if (!isServerTab) {
+                                        Icon(
+                                            imageVector = Icons.Default.Close,
+                                            contentDescription = closeTabLabel,
+                                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            modifier = Modifier
+                                                .semantics { hideFromAccessibility() }
+                                                .minimumInteractiveComponentSize()
+                                                .clip(CircleShape)
+                                                .focusHighlight(CircleShape)
+                                                .clickable(role = Role.Button) { onSend("/closekey $key") }
+                                                .padding(16.dp)
+                                        )
+                                    }
+                                }
+                            },
+                        )
+                    }
+                }
+                }
+            }
+        }
+        // Priority: nick hints > subcommand hints > command hints. Nick hints
+        // win on channels (user is mid-@mention). Subcommand hints win when
+        // we're past the parent-command space. Command hints are the baseline.
+        if (nickQuery != null && cmdQuery == null && subCmdQuery == null) {
+            NickHints(
+                prefix = nickQuery,
+                nicks = completionNicks,
+                inputText = input.text,
+                onPick = { completion ->
+                    // Replace the @prefix token at the end of input with the chosen completion
+                    val t = input.text
+                    val atIdx = t.lastIndexOf('@')
+                    val newText = if (atIdx >= 0) t.substring(0, atIdx) + completion else completion
+                    input = TextFieldValue(newText, TextRange(newText.length))
+                }
+            )
+        }
+        // Subcommand hints — shown after the user has typed a parent with a
+        // known sub-verb set (e.g. "/ns ", "/znc list", "/bouncerserv network ").
+        else if (subCmdQuery != null) {
+            val (parent, verbPrefix) = subCmdQuery
+            SubCommandHints(
+                parentCmd = parent,
+                query = verbPrefix,
+                onPick = { completion ->
+                    input = TextFieldValue(completion, TextRange(completion.length))
+                }
+            )
+        }
+        // Command hints popup - rendered above the input row inside a Column
+        else if (cmdQuery != null) {
+            // User-facing commands from loaded .hex scripts (e.g. /tr). Every script alias becomes
+            // a command, so drop internal helpers (which contain '_') and anything that duplicates
+            // a built-in. This surfaces script commands in the chips without the helper noise.
+            val scriptCmdLabel = stringResource(R.string.cmd_script_command)
+            val scriptCmdHints = remember(viewModel, scriptCmdLabel) {
+                (viewModel?.scriptEngine?.commandNames() ?: emptyList())
+                    .filter { '_' !in it && IRC_COMMANDS.none { c -> c.name.equals(it, ignoreCase = true) } }
+                    .sorted()
+                    .map { IrcCommand(it, "/$it", description = scriptCmdLabel) }
+            }
+            CommandHints(
+                query = cmdQuery,
+                scriptCommands = scriptCmdHints,
+                onPick = { completion ->
+                    input = TextFieldValue(completion, TextRange(completion.length))
+                }
+            )
+        }
+
+    Surface(
+        tonalElevation = 2.dp,
+        color = Color.Transparent,
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(bottomBarBrush)
+    ) {
+        Column(Modifier.fillMaxWidth()) {
+        // Typing indicator: shown above the input row whenever someone is composing.
+        // Visible even while the user is typing their own message.
+        // The last non-empty set, so the bar keeps its text while it animates out.
+        val lastTypers = remember { mutableStateOf(typingNicks) }
+        SideEffect { if (typingNicks.isNotEmpty()) lastTypers.value = typingNicks }
+        AnimatedVisibility(
+            visible = typingNicks.isNotEmpty(),
+            enter = fadeIn() + slideInVertically(initialOffsetY = { it }),
+            exit = fadeOut() + slideOutVertically(targetOffsetY = { it })
+        ) {
+            val typers = typingNicks.ifEmpty { lastTypers.value }
+            // The dots are animated below, so the strings' own ellipsis is dropped.
+            val typingLabel = when (typers.size) {
+                0 -> ""
+                1 -> stringResource(R.string.typing_one, typers.first())
+                2 -> {
+                    val (a, b) = typers.toList()
+                    stringResource(R.string.typing_two, a, b)
+                }
+                else -> stringResource(R.string.typing_several)
+            }.trimEnd('…', '.')
+            // Animate three dots cycling 0→1→2→3 dots every 500ms.
+            val dotCount by produceState(initialValue = 0) {
+                while (true) {
+                    kotlinx.coroutines.delay(500L)
+                    value = (value + 1) % 4
+                }
+            }
+            val dots = ".".repeat(dotCount).padEnd(3, ' ')  // keeps width stable
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 2.dp)
+                    .clearAndSetSemantics { contentDescription = typingLabel },
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                Text(
+                    text = typingLabel,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.primary.copy(alpha = 0.75f),
+                )
+                Text(
+                    text = dots,
+                    style = MaterialTheme.typography.labelSmall.copy(
+                        fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace
+                    ),
+                    color = MaterialTheme.colorScheme.primary.copy(alpha = 0.75f),
+                )
+            }
+        }
+        // Reply bar: shown when the user long-pressed a message to reply to it.
+        // Must be in the Column (not the Row) so it stacks vertically above the input.
+        val replyTarget = pendingReply
+        // Choosing Reply moves to the message field, and the bar below says what the
+        // reply is to, so the screen reader user knows it took.
+        LaunchedEffect(replyTarget) {
+            if (replyTarget != null) runCatching { inputFocus.requestFocus() }
+        }
+        if (replyTarget != null) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.6f))
+                    .padding(horizontal = 12.dp, vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Icon(
+                    imageVector = Icons.AutoMirrored.Filled.Reply,
+                    contentDescription = null,
+                    modifier = Modifier.size(14.dp),
+                    tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                )
+                val replyText = buildString {
+                    if (replyTarget.from != null) append("${replyTarget.from}: ")
+                    append(stripIrcFormatting(replyTarget.text).take(80))
+                }
+                Text(
+                    text = replyText,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSecondaryContainer,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f)
+                        .announced(stringResource(R.string.chat_replying_to, replyText)),
+                )
+                IconButton(
+                    onClick = { pendingReply = null },
+                    modifier = Modifier.focusHighlight(CircleShape),
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Close,
+                        contentDescription = stringResource(R.string.chat_cd_cancel_reply),
+                        modifier = Modifier.size(14.dp),
+                        tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                    )
+                }
+            }
+        }
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 4.dp, vertical = 2.dp),
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            // E2E lock badge at the start of the input row when the buffer has a key; tapping
+            // it opens the EncryptionDialog. Re-derived from state.e2eKeyVersion.
+            if (viewModel != null && selNetId.isNotBlank() &&
+                selBufName.isNotBlank() && selBufName != "*server*" && selBufName != "*status*"
+            ) {
+                // Read off the main thread: the key may come from secure storage, and its
+                // fingerprint is a hash.
+                val keyInfoState = androidx.compose.runtime.produceState<fail.terrible.dev.heydrun.IrcViewModel.E2eKeyInfo?>(
+                    null, selNetId, selBufName, state.e2eKeyVersion,
+                ) {
+                    value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                        runCatching { viewModel.getE2eKeyInfo(selNetId, selBufName) }.getOrNull()
+                    }
+                }
+                val keyInfo = keyInfoState.value
+                // An Off-the-Record conversation shows the padlock too, saying how it stands.
+                val otrWords = remember(selNetId, selBufName, state.e2eKeyVersion) {
+                    viewModel.otrUiInfo(selNetId, selBufName)
+                        .takeIf { it.state != fail.terrible.dev.heydrun.crypto.OtrBridge.State.PLAINTEXT }
+                        ?.let { viewModel.otrStateWords(it) }
+                }
+                if (keyInfo != null || otrWords != null) {
+                    IconButton(
+                        onClick = { onShowEncryptionDialogChange(true) },
+                        modifier = Modifier.focusHighlight(CircleShape),
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Lock,
+                            contentDescription = if (otrWords != null) stringResource(R.string.chat_cd_otr, otrWords)
+                                else stringResource(R.string.chat_cd_encryption_configured, keyInfo!!.scheme.displayName, keyInfo.fingerprint),
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(16.dp),
+                        )
+                    }
+                }
+            }
+            // Attach button inside the message box: shown when the server advertises a
+            // soju.im/FILEHOST upload endpoint (soju, Ergo, standalone filehost servers).
+            // Picks a document, uploads it, and appends the resulting URL to the input so
+            // the user can add text before sending.
+            val filehostUrl = state.connections[selNetId]?.filehostUrl
+            val canAttach = viewModel != null && filehostUrl != null
+            var uploading by remember { mutableStateOf(false) }
+            val ctxUpload = LocalContext.current
+            val uploadedText = stringResource(R.string.upload_done)
+            val uploadFailedText = stringResource(R.string.upload_failed)
+            val feedback = LocalFeedback.current
+            val filePicker = rememberLauncherForActivityResult(
+                ActivityResultContracts.OpenDocument()
+            ) { uri ->
+                if (uri != null && !uploading && viewModel != null) {
+                    uploading = true
+                    val startKey = selected
+                    viewModel.uploadFileToFilehost(selNetId, uri) { url, err ->
+                        uploading = false
+                        if (url != null) {
+                            if (liveSelected() == startKey) {
+                                val target = liveInputState()
+                                val cur = target.value
+                                val sep = if (cur.text.isEmpty() || cur.text.endsWith(" ")) "" else " "
+                                val newText = cur.text + sep + url
+                                target.value = cur.copy(
+                                    text = newText,
+                                    selection = TextRange(newText.length)
+                                )
+                            } else if (startKey.isNotBlank()) {
+                                // The user moved on; the link goes into that buffer's draft.
+                                val draft = draftFor(startKey)
+                                val sep = if (draft.text.isEmpty() || draft.text.endsWith(" ")) "" else " "
+                                val newText = draft.text + sep + url
+                                onDraftChanged(startKey, newText, newText.length)
+                            }
+                            // The "Uploading" status just goes; say it worked and where the link went.
+                            viewModel.speakNow(uploadedText)
+                        } else {
+                            feedback(err ?: uploadFailedText)
+                        }
+                    }
+                }
+            }
+            val keyboard = LocalSoftwareKeyboardController.current
+            // Build the text style for the input based on active formatting
+            val defaultTextColor = MaterialTheme.colorScheme.onSurface
+            val inputTextStyle = chatTextStyle.copy(
+                color = selectedFgColor?.let { mircColor(it) } ?: defaultTextColor,
+                fontWeight = if (boldActive) FontWeight.Bold else chatTextStyle.fontWeight,
+                fontStyle = if (italicActive) FontStyle.Italic else FontStyle.Normal,
+                textDecoration = if (underlineActive) TextDecoration.Underline else TextDecoration.None,
+                background = selectedBgColor?.let { mircColor(it) } ?: Color.Unspecified,
+                // Chat line spacing applies to the backlog, not the composer.
+                // Trim.Both here clamps back to the font's own metrics, so the input
+                // box is the same height on Tight, Normal and Relaxed.
+                lineHeightStyle = LineHeightStyle(
+                    alignment = LineHeightStyle.Alignment.Center,
+                    trim = LineHeightStyle.Trim.Both,
+                ),
+            )
+
+            val interactionSource = remember { MutableInteractionSource() }
+            val tfColors = OutlinedTextFieldDefaults.colors(
+                focusedBorderColor = MaterialTheme.colorScheme.primary,
+                unfocusedBorderColor = MaterialTheme.colorScheme.outline,
+                focusedTextColor = MaterialTheme.colorScheme.onSurface,
+                unfocusedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                cursorColor = MaterialTheme.colorScheme.primary
+            )
+            // The input shows formatting as it will look; selecting text adds formatting items to
+            // the text menu (see formatMenu).
+            val stopSpeakingLabel = stringResource(R.string.review_stop)
+            BasicTextField(
+                value = input,
+                onValueChange = { new ->
+                    input = new
+                    onTypingChanged(new.text)
+                },
+					cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
+					visualTransformation = inputFormatting,
+					modifier = Modifier
+						.weight(1f)
+						.heightIn(min = 40.dp)
+						.tourTarget(TourTarget.CHAT_INPUT)
+						.appendTextContextMenuComponents(formatMenu)
+						.focusRequester(inputFocus)
+						.onFocusChanged { onInputHasFocusChange(it.isFocused) }
+						// Kept short: the messages are on screen to explore by touch, and Jump to
+						// unread is a button. Only stopping the text-to-speech engine has nowhere
+						// else to be, as TalkBack's own gestures stop only TalkBack.
+						.then(
+							if (state.settings.speechEngine == fail.terrible.dev.heydrun.SpeechEngine.TEXT_TO_SPEECH)
+								Modifier.semantics {
+									customActions = listOf(
+										CustomAccessibilityAction(stopSpeakingLabel) { viewModel?.stopSpeaking(); true },
+									)
+								}
+							else Modifier
+						)
+						.onPreviewKeyEvent { ev ->
+                        // onPreviewKeyEvent rather than onKeyEvent because the text field's
+                        // own key handling consumes Enter for newline insertion before
+                        // onKeyEvent fires — particularly on ChromeOS and physical keyboards
+                        // attached to Android tablets, where pressing Enter would otherwise
+                        // insert a newline rather than send. Preview catches the key first.
+                        if (ev.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
+                        // Reviewing messages without leaving the field: Ctrl+Shift+1 to Ctrl+Shift+0 (as set) the
+                        // newest ten; stepping back and forth and stopping speech are on the keys set in Keyboard
+                        // shortcuts (Ctrl+Shift+Up, Down and End, and Ctrl+Space, by default).
+                        if (state.settings.reviewNumberModifier.matches(ev.isCtrlPressed, ev.isAltPressed, ev.isShiftPressed)) {
+                            val n = when (ev.key) {
+                                Key.One -> 1; Key.Two -> 2; Key.Three -> 3; Key.Four -> 4; Key.Five -> 5
+                                Key.Six -> 6; Key.Seven -> 7; Key.Eight -> 8; Key.Nine -> 9; Key.Zero -> 10
+                                else -> 0
+                            }
+                            if (n > 0) { reviewLast(n); return@onPreviewKeyEvent true }
+                        }
+                        // irssi's line editing: Ctrl+A and Ctrl+E to the start and end, Ctrl+U
+                        // deletes to the start, Ctrl+W the word before the cursor. Ctrl+B,
+                        // Ctrl+K, Ctrl+_ and Ctrl+O put in bold, colour, underline and reset.
+                        if (ev.isCtrlPressed && !ev.isAltPressed && !ev.isShiftPressed) {
+                            val t = input.text
+                            val cur = input.selection.min
+                            fun put(v: String, at: Int) {
+                                input = TextFieldValue(v, androidx.compose.ui.text.TextRange(at))
+                            }
+                            fun insert(code: Char) {
+                                val v = t.substring(0, cur) + code + t.substring(input.selection.max)
+                                put(v, cur + 1)
+                            }
+                            when (ev.key) {
+                                Key.A -> {
+                                    // Once to the start, as in irssi; twice quickly to select all.
+                                    val now = System.currentTimeMillis()
+                                    if (now - lastCtrlAMs < 500) {
+                                        input = TextFieldValue(t, androidx.compose.ui.text.TextRange(0, t.length))
+                                        lastCtrlAMs = 0L
+                                    } else {
+                                        put(t, 0)
+                                        lastCtrlAMs = now
+                                    }
+                                    return@onPreviewKeyEvent true
+                                }
+                                Key.E -> { put(t, t.length); return@onPreviewKeyEvent true }
+                                Key.U -> { put(t.substring(cur), 0); return@onPreviewKeyEvent true }
+                                Key.W -> {
+                                    var start = cur
+                                    while (start > 0 && t[start - 1].isWhitespace()) start--
+                                    while (start > 0 && !t[start - 1].isWhitespace()) start--
+                                    put(t.substring(0, start) + t.substring(cur), start)
+                                    return@onPreviewKeyEvent true
+                                }
+                                Key.B -> { insert('\u0002'); return@onPreviewKeyEvent true }
+                                Key.K -> { insert('\u0003'); return@onPreviewKeyEvent true }
+                                Key.Minus -> { insert('\u001F'); return@onPreviewKeyEvent true }
+                                Key.O -> { insert('\u000F'); return@onPreviewKeyEvent true }
+                                else -> {}
+                            }
+                        }
+                        // Stepping through recent messages, on the keys set in Keyboard shortcuts.
+                        KeyCombo.of(ev.isCtrlPressed, ev.isAltPressed, ev.isShiftPressed, ev.isMetaPressed, ev.key.nativeKeyCode)
+                            ?.let { state.settings.actionFor(it) }
+                            ?.let { action ->
+                                when (action) {
+                                    ChatAction.REVIEW_PREVIOUS -> { reviewPrevious(); return@onPreviewKeyEvent true }
+                                    ChatAction.REVIEW_NEXT -> { reviewNext(); return@onPreviewKeyEvent true }
+                                    ChatAction.REVIEW_NEWEST -> { reviewLast(1); return@onPreviewKeyEvent true }
+                                    ChatAction.REVIEW_REPEAT -> { reviewRepeat(); return@onPreviewKeyEvent true }
+                                    // Copying text selected in the field still copies it.
+                                    ChatAction.REVIEW_COPY -> if (input.selection.collapsed) { reviewCopy(); return@onPreviewKeyEvent true }
+                                    else -> Unit
+                                }
+                            }
+                        when (ev.key) {
+                            Key.Enter, Key.NumPadEnter -> {
+                                // Shift+Enter inserts a newline (multiline editing); plain
+                                // Enter sends. Matches Discord, Slack, modern chat conventions.
+                                if (ev.isShiftPressed) return@onPreviewKeyEvent false
+                                sendNow()
+                                true
+                            }
+                            Key.Tab -> {
+                                // Consumed only when it completed a nick; otherwise Tab
+                                // moves focus on, so keyboard users can always leave.
+                                completeNick(backwards = ev.isShiftPressed)
+                            }
+                            Key.Escape -> {
+                                // Cancels a reply first, then leaves the field.
+                                if (pendingReply != null) pendingReply = null
+                                else focusManager.clearFocus()
+                                true
+                            }
+                            Key.DirectionUp -> {
+                                // Up-arrow recalls input history. Only intercepted when the
+                                // input is empty or the cursor is on the first line — otherwise
+                                // it would steal cursor movement during multi-line editing.
+                                if (inputHistory.isEmpty()) return@onPreviewKeyEvent false
+                                if (input.text.contains('\n') &&
+                                    input.selection.start > input.text.indexOf('\n')) {
+                                    return@onPreviewKeyEvent false
+                                }
+                                if (historyIndex == -1) inputSnapshot = input.text
+                                val next = (if (historyIndex == -1) inputHistory.lastIndex
+                                            else (historyIndex - 1).coerceAtLeast(0))
+                                historyIndex = next
+                                val recalled = inputHistory[next]
+                                input = TextFieldValue(recalled, androidx.compose.ui.text.TextRange(recalled.length))
+                                true
+                            }
+                            Key.DirectionDown -> {
+                                // Down-arrow walks forward through history; same first-line
+                                // guard as Up so cursor movement still works while editing.
+                                if (historyIndex == -1) return@onPreviewKeyEvent false
+                                if (input.text.contains('\n') &&
+                                    input.selection.start <= input.text.lastIndexOf('\n')) {
+                                    return@onPreviewKeyEvent false
+                                }
+                                val next = historyIndex + 1
+                                if (next > inputHistory.lastIndex) {
+                                    historyIndex = -1
+                                    val snap = inputSnapshot
+                                    input = TextFieldValue(snap, androidx.compose.ui.text.TextRange(snap.length))
+                                } else {
+                                    historyIndex = next
+                                    val recalled = inputHistory[next]
+                                    input = TextFieldValue(recalled, androidx.compose.ui.text.TextRange(recalled.length))
+                                }
+                                true
+                            }
+                            else -> false
+                        }
+                    },
+					textStyle = inputTextStyle,
+					keyboardOptions = KeyboardOptions(imeAction = ImeAction.Default),
+					keyboardActions = KeyboardActions(onSend = { sendNow() }),
+					singleLine = false,
+					// Grow with content up to 6 visible lines before scrolling internally.
+					maxLines = 6,
+					minLines = 1,
+					interactionSource = interactionSource,
+					decorationBox = { innerTextField ->
+						OutlinedTextFieldDefaults.DecorationBox(
+							value = input.text,
+							// Emoji button at the start of the box and the attach button at its end, both kept
+							// on the bottom line as the box grows.
+							innerTextField = {
+								Row(verticalAlignment = Alignment.Bottom) {
+									IconButton(
+										onClick = {
+											keyboard?.hide()
+											onShowEmojiPickerChange(true)
+										},
+										modifier = Modifier.minimumInteractiveComponentSize().size(40.dp).focusHighlight(CircleShape),
+									) {
+										Icon(
+											imageVector = Icons.Default.EmojiEmotions,
+											contentDescription = stringResource(R.string.chat_cd_emoji),
+											tint = MaterialTheme.colorScheme.onSurfaceVariant,
+											modifier = Modifier.size(20.dp),
+										)
+									}
+									Box(
+										Modifier
+											.weight(1f)
+											.heightIn(min = 40.dp)
+											.padding(vertical = 9.dp),
+										contentAlignment = Alignment.CenterStart,
+									) {
+										// The field's name, kept once there's a draft (drawn in a transparent
+										// colour then), so a screen reader still says "Message" with what's
+										// typed, as text fields' labels do. Transparent text, unlike a zero
+										// alpha, stays in the accessibility tree.
+										Text(
+											text = stringResource(R.string.chat_message_label),
+											color = if (input.text.isEmpty()) MaterialTheme.colorScheme.onSurfaceVariant else Color.Transparent,
+											style = inputTextStyle,
+											maxLines = 1,
+											overflow = TextOverflow.Ellipsis,
+										)
+										innerTextField()
+									}
+									if (canAttach) {
+										// One button throughout, busy while uploading, so focus stays on it rather than being
+										// lost when it's swapped for a spinner. Live only while uploading, so the screen
+										// reader hears it start, and "Uploaded" (spoken when it ends) isn't talked over.
+										val uploadName = stringResource(R.string.chat_cd_upload_file)
+										val uploadingText = stringResource(R.string.paste_uploading)
+										IconButton(
+											onClick = { if (!uploading) filePicker.launchPicker(ctxUpload, arrayOf("*/*")) },
+											modifier = Modifier
+												.minimumInteractiveComponentSize()
+												.size(40.dp)
+												.focusHighlight(CircleShape)
+												.semantics {
+													contentDescription = uploadName
+													if (uploading) {
+														liveRegion = LiveRegionMode.Polite
+														stateDescription = uploadingText
+													}
+												},
+										) {
+											if (uploading) {
+												CircularProgressIndicator(
+													modifier = Modifier.size(18.dp).clearAndSetSemantics {},
+													strokeWidth = 2.dp
+												)
+											} else {
+												Icon(
+													imageVector = Icons.Default.AttachFile,
+													contentDescription = null,
+													tint = MaterialTheme.colorScheme.onSurfaceVariant,
+													modifier = Modifier.size(20.dp),
+												)
+											}
+										}
+									}
+								}
+							},
+							enabled = true,
+							singleLine = false,
+							visualTransformation = VisualTransformation.None,
+							interactionSource = interactionSource,
+							placeholder = null,
+							contentPadding = PaddingValues(start = 0.dp, end = if (canAttach) 0.dp else 8.dp, top = 0.dp, bottom = 0.dp),
+							colors = tfColors,
+							container = {
+								OutlinedTextFieldDefaults.Container(
+									enabled = true,
+									isError = false,
+									interactionSource = interactionSource,
+									colors = tfColors,
+									shape = RoundedCornerShape(4.dp)
+								)
+							}
+						)
+					}
+				)
+
+            if (isChannel && (canKick || canBan || canTopic)) {
+                val opsInteraction = remember { MutableInteractionSource() }
+                val opsPressed by opsInteraction.collectIsPressedAsState()
+                val accents = LocalAccentColors.current
+
+                Box(
+                    modifier = Modifier
+                        .minimumInteractiveComponentSize()
+                        .size(40.dp)
+                        .scale(if (opsPressed) 0.92f else 1f)
+                        .background(
+                            brush = Brush.linearGradient(colors = accents.channelTools),
+                            shape = RoundedCornerShape(4.dp)
+                        )
+                        .focusHighlight(RoundedCornerShape(4.dp))
+                        .focusRequester(ui.channelToolsButton)
+                        .clickable(
+                            role = Role.Button,
+                            interactionSource = opsInteraction,
+                            indication = ripple(bounded = false),
+                            onClick = { onShowChanOpsChange(true) }
+                        )
+                        .padding(6.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.Filled.Build,
+                        contentDescription = stringResource(R.string.chat_channel_tools),
+                        tint = accents.onAccent.copy(alpha = if (opsPressed) 0.7f else 1f),
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
+            }
+
+            run {
+                val sendInteraction = remember { MutableInteractionSource() }
+                val sendPressed by sendInteraction.collectIsPressedAsState()
+                val accents = LocalAccentColors.current
+
+                Box(
+                    modifier = Modifier
+                        .minimumInteractiveComponentSize()
+                        .size(40.dp)
+                        .scale(if (sendPressed) 0.92f else 1f)
+                        .background(
+                            brush = Brush.linearGradient(colors = accents.send),
+                            shape = RoundedCornerShape(4.dp)
+                        )
+                        .focusHighlight(RoundedCornerShape(4.dp))
+                        .clickable(
+                            role = Role.Button,
+                            interactionSource = sendInteraction,
+                            indication = ripple(bounded = false),
+                            onClick = sendNow
+                        )
+                        .padding(6.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.Send,
+                        contentDescription = stringResource(R.string.chat_send_message),
+                        tint = accents.onAccent.copy(alpha = if (sendPressed) 0.7f else 1f),
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
+            }
+        }
+    } // closes Row
+    } // closes Column(Modifier.fillMaxWidth) wrapping typing indicator + Row
+    } // closes Surface
+}

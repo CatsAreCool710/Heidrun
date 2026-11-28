@@ -41,7 +41,7 @@ The debug build is a separate app, `fail.terrible.dev.heydrun.debug`, so it inst
 ### Code
 
 - Follow the style of the file you're changing. The code is Kotlin with Jetpack Compose.
-- The package is still `com.boxlabs.hexdroid`, from HexDroid. Keep it: renaming it would make every change from HexDroid conflict.
+- The package is `fail.terrible.dev.heydrun`, the same as the application id. Heydrun began as HexDroid by boxlabs, and has gone its own way since; the +AGE, +AGM and read-receipt protocols stay compatible with it.
 - Prefer small changes. One fix or feature per commit, with a message saying what changed and why.
 - Keep shared state safe across threads. UI state changes through `_state.update`; maps used from several threads are concurrent ones.
 - Text from outside, such as servers, links, other apps, files and scripts, must never become a command or a second line sent to the server. Use the checks in `InputSafety.kt`.

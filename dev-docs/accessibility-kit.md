@@ -4,7 +4,7 @@ For developers. Heydrun's screens are built from a small set of shared parts, so
 
 ## The parts
 
-The screen parts all live in `ui/kit/`, in the `com.boxlabs.hexdroid.ui.kit` package; the logic helpers at the top of the table sit with the view model.
+The screen parts all live in `ui/kit/`, in the `fail.terrible.dev.heydrun.ui.kit` package; the logic helpers at the top of the table sit with the view model.
 
 | Part | Use it for | File |
 |---|---|---|

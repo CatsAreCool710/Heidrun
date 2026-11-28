@@ -1,0 +1,366 @@
+/*
+ * HexDroidIRC - An IRC Client for Android
+ * Copyright (C) 2026 boxlabs
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ */
+
+package fail.terrible.dev.heydrun.ui.script
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.background
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.width
+import androidx.compose.material3.minimumInteractiveComponentSize
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.error
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import fail.terrible.dev.heydrun.R
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import fail.terrible.dev.heydrun.ui.kit.ButtonStyle
+import fail.terrible.dev.heydrun.ui.kit.DialogAction
+import fail.terrible.dev.heydrun.ui.kit.FieldKind
+import fail.terrible.dev.heydrun.ui.kit.Heading
+import fail.terrible.dev.heydrun.ui.kit.KitButton
+import fail.terrible.dev.heydrun.ui.kit.KitDialog
+import fail.terrible.dev.heydrun.ui.kit.KitField
+import fail.terrible.dev.heydrun.ui.kit.SwitchRow
+import fail.terrible.dev.heydrun.ui.kit.focusHighlight
+import fail.terrible.dev.heydrun.ui.kit.tvInitialFocus
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import fail.terrible.dev.heydrun.script.ScriptInfo
+import fail.terrible.dev.heydrun.script.ScriptsUiState
+
+/**
+ * Scripts management: list, enable/disable, load status, and add by importing or pasting.
+ * [ScriptsScreen] is the full screen (Settings > Scripts); [ScriptsDialog] is a compact version for
+ * the chat overflow.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun ScriptsScreen(
+    state: ScriptsUiState,
+    onBack: () -> Unit,
+    onToggle: (name: String, enabled: Boolean) -> Unit,
+    onRemove: (name: String) -> Unit,
+    onReloadAll: () -> Unit,
+    onImportFile: () -> Unit,
+    onPaste: (name: String, source: String) -> Unit,
+    onRead: (name: String) -> String? = { null },
+    onRevert: (name: String) -> String? = { null },
+    onRestoreDefaults: () -> Unit = {},
+) {
+    var pasting by remember { mutableStateOf(false) }
+    var editingName by remember { mutableStateOf<String?>(null) }
+
+    // Full-screen source editor
+    val editing = editingName
+    if (editing != null) {
+        ScriptEditorScreen(
+            name = editing,
+            initialSource = onRead(editing) ?: "",
+            canRevert = state.scripts.firstOrNull { it.name == editing }?.bundled == true,
+            info = state.scripts.firstOrNull { it.name == editing },
+            onBack = { editingName = null },
+            // Saving keeps the editor open: it says Saved, and shows a load error with its line.
+            onSave = { src -> onPaste(editing, src) },
+            onRevert = { onRevert(editing) },
+        )
+        return
+    }
+
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Heading(stringResource(R.string.scripts_title), style = androidx.compose.material3.LocalTextStyle.current, fontWeight = null) },
+                navigationIcon = {
+                    KitButton(label = stringResource(R.string.back), onClick = onBack, modifier = Modifier.tvInitialFocus(), style = ButtonStyle.TEXT)
+                },
+                actions = {
+                    KitButton(label = stringResource(R.string.scripts_reload), onClick = onReloadAll, style = ButtonStyle.TEXT)
+                },
+            )
+        },
+    ) { pad ->
+        Column(Modifier.fillMaxSize().padding(pad)) {
+            // The header is the list's first item, so it scrolls away instead of permanently taking
+            // space that a landscape phone doesn't have.
+            LazyColumn(
+                Modifier.weight(1f),
+                contentPadding = PaddingValues(bottom = 4.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                item(key = "header") { ScriptsHeader(state, onRestoreDefaults) }
+                if (state.scripts.isEmpty()) {
+                    item(key = "empty") { ScriptsEmpty() }
+                } else {
+                    items(state.scripts, key = { it.name }) { s ->
+                        Box(Modifier.padding(horizontal = 12.dp)) {
+                            ScriptRow(s, onToggle, onRemove, onEdit = { editingName = it })
+                        }
+                    }
+                }
+            }
+
+            HorizontalDivider()
+            Row(Modifier.fillMaxWidth().padding(12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                KitButton(label = stringResource(R.string.scripts_import_file), onClick = { onImportFile() }, modifier = Modifier.weight(1f))
+                KitButton(label = stringResource(R.string.scripts_paste), onClick = { pasting = true }, modifier = Modifier.weight(1f))
+            }
+        }
+    }
+
+    if (pasting) PasteDialog(state.backendName, onDismiss = { pasting = false }) { name, src ->
+        pasting = false; onPaste(name, src)
+    }
+}
+
+@Composable
+private fun ScriptsHeader(state: ScriptsUiState, onRestoreDefaults: () -> Unit = {}) {
+    Card(
+        Modifier.fillMaxWidth().padding(12.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+    ) {
+        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(stringResource(R.string.scripts_title), fontWeight = FontWeight.SemiBold)
+            Text(
+                stringResource(R.string.scripts_header_desc, state.backendName),
+                 style = MaterialTheme.typography.bodySmall,
+                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            if (state.scripts.isNotEmpty()) {
+                val on = state.scripts.count { it.enabled }
+                val bad = state.scripts.count { it.enabled && !it.ok }
+                val enabledOf = stringResource(R.string.scripts_enabled_of, on, state.scripts.size)
+                val withErrors = if (bad > 0) stringResource(R.string.scripts_with_errors, bad) else ""
+                Text(
+                    buildString {
+                        append(enabledOf)
+                        if (bad > 0) append(withErrors)
+                    },
+                     style = MaterialTheme.typography.labelMedium,
+                     color = if (bad > 0) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
+                )
+            }
+            // Bundled scripts the user removed stay removed until brought back here.
+            if (state.missingBundled.isNotEmpty()) {
+                KitButton(
+                    label = stringResource(R.string.scripts_restore_defaults, state.missingBundled.size),
+                    onClick = onRestoreDefaults,
+                    style = ButtonStyle.TEXT,
+                    compact = true,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun ScriptsEmpty() {
+    Box(Modifier.fillMaxWidth().padding(32.dp), Alignment.Center) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(stringResource(R.string.scripts_none), color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(stringResource(R.string.scripts_none_hint),
+                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}
+
+@Composable
+private fun ScriptRow(
+    s: ScriptInfo,
+    onToggle: (String, Boolean) -> Unit,
+    onRemove: (String) -> Unit,
+    onEdit: (String) -> Unit = {},
+) {
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(12.dp)) {
+            // The name, then its badges and how it's doing, all read as the one switch.
+            SwitchRow(
+                label = s.name,
+                checked = s.enabled,
+                onCheckedChange = { onToggle(s.name, it) },
+                extra = {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        ExtBadge(s.ext)
+                        if (s.game) GameBadge()
+                    }
+                    Spacer(Modifier.height(4.dp))
+                    StatusPill(s)
+                },
+            )
+            // Show the load error in full
+            if (s.enabled && !s.ok) {
+                Spacer(Modifier.height(6.dp))
+                Surface(
+                    color = MaterialTheme.colorScheme.errorContainer,
+                    shape = RoundedCornerShape(6.dp),
+                        modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text(
+                        s.error ?: stringResource(R.string.scripts_load_error),
+                         style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
+                         color = MaterialTheme.colorScheme.onErrorContainer,
+                         modifier = Modifier.padding(8.dp),
+                    )
+                }
+            }
+            Spacer(Modifier.height(4.dp))
+            // Each button names its script, as every card has an Edit and a Remove.
+            val editLabel = stringResource(R.string.edit_named, s.name)
+            val removeLabel = stringResource(R.string.remove_named, s.name)
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                KitButton(label = stringResource(R.string.edit), onClick = { onEdit(s.name) }, description = editLabel, style = ButtonStyle.TEXT)
+                KitButton(
+                    label = stringResource(R.string.remove),
+                    onClick = { onRemove(s.name) },
+                    description = removeLabel,
+                    style = ButtonStyle.TEXT,
+                    destructive = true,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun ExtBadge(ext: String) {
+    Surface(shape = RoundedCornerShape(4.dp), color = MaterialTheme.colorScheme.secondaryContainer) {
+        Text(
+            ".$ext",
+             Modifier.padding(horizontal = 5.dp, vertical = 1.dp),
+             fontSize = 10.sp,
+             fontFamily = FontFamily.Monospace,
+             color = MaterialTheme.colorScheme.onSecondaryContainer,
+        )
+    }
+}
+
+@Composable
+private fun StatusPill(s: ScriptInfo) {
+    val (label, color) = when {
+        !s.enabled -> stringResource(R.string.scripts_status_disabled) to MaterialTheme.colorScheme.onSurfaceVariant
+        s.ok       -> stringResource(R.string.scripts_status_loaded) to MaterialTheme.colorScheme.primary
+        else       -> stringResource(R.string.scripts_status_error) to MaterialTheme.colorScheme.error
+    }
+    Text(label, fontSize = 12.sp, color = color)
+}
+
+@Composable
+private fun PasteDialog(ext: String, onDismiss: () -> Unit, onConfirm: (String, String) -> Unit) {
+    var name by remember { mutableStateOf("") }
+    var body by remember { mutableStateOf("") }
+    val nameLabel = stringResource(R.string.scripts_name_hint, ext)
+    val sourceLabel = stringResource(R.string.scripts_source)
+    val nameMissing = stringResource(R.string.kit_needed, nameLabel)
+    val sourceMissing = stringResource(R.string.kit_needed, sourceLabel)
+    KitDialog(
+        title = stringResource(R.string.scripts_paste_title),
+        onDismiss = onDismiss,
+        contentTakesFocus = true,
+        confirm = DialogAction(
+            stringResource(R.string.add),
+            blockedBy = when {
+                name.isBlank() -> nameMissing
+                body.isBlank() -> sourceMissing
+                else -> null
+            },
+        ) { onConfirm(name.trim(), body) },
+    ) {
+        KitField(
+            value = name,
+            onValueChange = { name = it },
+            label = nameLabel,
+            modifier = Modifier.tvInitialFocus(),
+            kind = FieldKind.IDENTIFIER,
+            required = true,
+            error = if (tried && name.isBlank()) nameMissing else null,
+        )
+        KitField(
+            value = body,
+            onValueChange = { body = it },
+            label = sourceLabel,
+            modifier = Modifier.height(220.dp),
+            required = true,
+            error = if (tried && body.isBlank()) sourceMissing else null,
+            singleLine = false,
+            textStyle = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
+        )
+    }
+}
+
+/** "Game", beside a script that says it's one. Read as part of the row. */
+@Composable
+private fun GameBadge() {
+    Surface(shape = RoundedCornerShape(4.dp), color = MaterialTheme.colorScheme.tertiaryContainer) {
+        Text(
+            stringResource(R.string.script_game_badge),
+            Modifier.padding(horizontal = 5.dp, vertical = 1.dp),
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onTertiaryContainer,
+        )
+    }
+}

@@ -16,8 +16,8 @@
 -keep class org.unifiedpush.android.connector.** { *; }
 
 # Our own components are named in the manifest and instantiated by the framework.
--keep class com.boxlabs.hexdroid.MainActivity { *; }
--keep class com.boxlabs.hexdroid.HexDroidApp { *; }
+-keep class fail.terrible.dev.heydrun.MainActivity { *; }
+-keep class fail.terrible.dev.heydrun.HeydrunApp { *; }
 -keep class * extends android.app.Service { *; }
 -keep class * extends android.content.BroadcastReceiver { *; }
 
@@ -28,10 +28,10 @@
 
 # These large composables keep their compiled signatures: R8 removing their Compose-generated
 # $changed and $default arguments produces code that fails verification on device.
--keep,allowobfuscation class com.boxlabs.hexdroid.ui.ChatScreenKt {
+-keep,allowobfuscation class fail.terrible.dev.heydrun.ui.ChatScreenKt {
     public static void ChatScreen(...);
 }
--keep,allowobfuscation class com.boxlabs.hexdroid.ui.ChatMessageItemKt {
+-keep,allowobfuscation class fail.terrible.dev.heydrun.ui.ChatMessageItemKt {
     *** SingleMessageItem*(...);
 }
 

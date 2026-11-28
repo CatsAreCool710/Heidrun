@@ -12,7 +12,7 @@ reader users alike. [Accessible scripts](scripting-for-screen-readers.md) shows 
 complete examples; §16 sums it up.
 
 Implementations: (`HexParser`, `HexScriptBackend`,
-`HexView`, `ScriptSurface`, `ScriptEngine`, `HexDroidScriptHost`)
+`HexView`, `ScriptSurface`, `ScriptEngine`, `HeydrunScriptHost`)
 
 ---
 

@@ -31,7 +31,7 @@ tasks.register("printVersionName") {
     doLast { println(name) }
 }
 android {
-    namespace = "com.boxlabs.hexdroid"
+    namespace = "fail.terrible.dev.heydrun"
     compileSdk = 37
     defaultConfig {
         applicationId = "fail.terrible.dev.heydrun"

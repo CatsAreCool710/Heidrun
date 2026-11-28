@@ -9,6 +9,8 @@ Heydrun's first release under its own name: HexDroid, taken rather too far for s
 - Releases come in two channels on GitHub: stable, and dev pre-releases built from the `dev` branch on every change. Obtainium can follow either.
 - The setup asks for notifications and unrestricted battery on a permissions step, explaining each, with phone makers' own battery limits and a link to dontkillmyapp.com, instead of at launch.
 
+- Connect when Heydrun starts, in Settings, IRC, on by default: whether the networks set to connect automatically connect when you open Heydrun. Off, you connect them yourself, and Reconnect after device restart still connects them after a restart.
+- Settings search finds ten more switches, among them Read the topic when you join, Do not disturb's away and private messages, and Ask before opening IRC links.
 ### Screen readers and braille
 - With events read aloud, each kind (joins, parts, quits, nick changes, topics, kicks, modes) can be on or off, and Read the topic when you join reads a channel's topic and who set it as you join.
 - Ctrl+Shift+Space reads the reviewed message again and Ctrl+Shift+C copies it. Go to newest is now Ctrl+Shift+J and Review the newest Ctrl+Shift+N, off keys the screen reader and text editing use. Stop speaking interrupts the screen reader too.
@@ -30,6 +32,10 @@ Heydrun's first release under its own name: HexDroid, taken rather too far for s
 - Speech commands, as in mIRC With Speech and AddiSpeak: `/ftts [on|off|here]`, `/tts voice|reader`, `/ttsrate`, `/ttspitch`, `/speak`, `/stfu`, `/last [#chan] [n]`, `/catchup [n]`, `/unread`, `/speechignore` and `/speechunignore` for a nick or channel, `/count`, `/lag`, `/typing` and `/spell [word]`.
 - Voice speed and Voice pitch, under Accessibility, Spoken alerts, for Heydrun's own voice; the screen reader keeps its own.
 
+- Dialogs work one way everywhere: Cancel first and the main button last, the title read as a heading, and a main button that can't be used yet saying what's missing instead of sitting greyed out. Risky choices, such as connecting without encryption or accepting files without asking, are marked, and on a TV focus starts on Cancel for them.
+- A switch that's off because of another says which to turn on first, as Reconnect after device restart does for Keep the connection alive, and Push notifications says a push app is needed.
+- Focus stays in place when a bouncer network's Import becomes "Already imported", or Import all goes.
+- `/x3`, `/cp`, `/win`, `/w` and `/nowplaying` appear in the command hints.
 ### Encryption
 - In a conversation with encryption on, a message someone sent unencrypted is marked with an open padlock and [not encrypted], said first when read aloud.
 - Log encrypted messages, in Settings, Logging, is on by default; turned off, messages in encrypted conversations stay out of chat logs.
@@ -77,6 +83,7 @@ Heydrun's first release under its own name: HexDroid, taken rather too far for s
 - On Ergo, a Device name in the network's settings is added to the SASL PLAIN login (account@phone), so Ergo tracks what each device missed while always-on.
 - Set up push notifications, in a ZNC network's settings, points znc-push at your UnifiedPush app, with a key only the phone knows. It asks whether to set it up for this network only or for all networks on the ZNC account, which also covers networks added later; asks ZNC which modules are loaded, loads push if needed, and says why if ZNC can't; and sets the service last, so no mention errors in between. Each network says how push is set up, and a ZNC network connected without it is pointed out. Show the commands writes the same steps into the server buffer, to send by hand. As those pushes aren't encrypted, they say who and where, not the message, unless Show message text in ZNC push (up to 300 characters), under Push notifications in Settings, IRC, is on; it's off by default, as the text then passes the push server readable, so it's only for a push server you trust or run yourself.
 
+- Heydrun asks before loading ZNC's push or controlpanel module on your ZNC, with Don't ask again; Settings, IRC has a switch for each to load it without asking.
 ### soju and Ergo
 - soju: manage its networks from the Networks screen, load older messages on demand, search its history, and keep your read position in step with other devices.
 - Upload a file from the message field on servers that offer it, such as soju and Ergo.
@@ -86,7 +93,7 @@ Heydrun's first release under its own name: HexDroid, taken rather too far for s
 - soju's Bouncer networks Actions can turn a network off and on, set the login soju uses for it (SASL), its connect commands, a login certificate and its auto-away, through BouncerServ, and the list shows which networks are turned off. `/clientcert` lists and unpins the certificates soju logs you in by, and the network's settings have both.
 - soju channel options, in a soju channel's More actions, set what soju does while it's detached: which messages show, what rejoins it, and how long it's quiet before soju detaches it.
 - soju server (admins) has soju's server status, its users, and adding, turning off and deleting a user, and a notice to everyone.
-- ZNC: add networks to your account, add servers to them and delete them from the Bouncer networks section, through *status and controlpanel, which Heydrun loads if needed. ZNC push can be checked, tested and turned off from the network's settings.
+- ZNC: add networks to your account, add servers to them and delete them from the Bouncer networks section, through *status and controlpanel, which Heydrun loads if needed, after asking. ZNC push can be checked, tested and turned off from the network's settings.
 - Server type starts at IRC server, which still recognises ZNC and soju once connected and offers to set the type to the one found; IRC server, never a bouncer, is for a server wrongly taken for one.
 
 ### Compatibility
@@ -132,6 +139,8 @@ Heydrun's first release under its own name: HexDroid, taken rather too far for s
 - Upload as a paste goes to the paste service (pastebin.cloud by default) instead of the network's file host, which asked for a login on servers where you were not authenticated. Clearing the paste service setting uses the file host again.
 
 ## [1.7.9] 2026-11-23
+- A network's webpush capability, in its advanced capabilities, wasn't kept, so it was always on, and had no switch; it has both now.
+- The chat bubble's buttons showed no focus outline.
 ### Added
 - Notify list for each network. Add someone with `/notify <nick>` or from their nick actions, remove them with `/unnotify <nick>`, or manage the list from the people button above the conversation list. On servers with MONITOR the list shows who is online, private chats with someone on it show a presence dot, and an optional notification says when they come online (Settings > Notifications). Lists are kept with the network and in backups.
 - Mentions, from the @ button above the conversation list or `/mentions`: every channel message that highlighted you this session, across all networks, newest first. Tap one to open the conversation at that message.

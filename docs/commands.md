@@ -46,7 +46,7 @@ To send a message that starts with `/`, use `/say`. You can also make your own c
 | `/search <text>` | Alias for /find |
 | `/gsearch <text>` | Search messages across all buffers on this network |
 | `/gfind <text>` | Alias for /gsearch |
-| `/window <number>` | Go to buffer number 1 to 20, in the order of the buffer list. `/w` for short |
+| `/window <number>` | Go to buffer number 1 to 20, in the order of the buffer list. `/w` or `/win` for short |
 | `/window goto <name>` | Go to the buffer whose name matches best |
 | `/window next`, `/window prev` | Go to the next or previous buffer |
 | `/window list` | List the buffers with their numbers |

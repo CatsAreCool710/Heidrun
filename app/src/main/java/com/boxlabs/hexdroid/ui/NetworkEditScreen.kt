@@ -16,6 +16,7 @@
 * along with this program.  If not, see <http://www.gnu.org/licenses/>.
 */
 
+
 @file:OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 
 package com.boxlabs.hexdroid.ui
@@ -25,14 +26,8 @@ import android.provider.OpenableColumns
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.selection.toggleable
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.Icons
@@ -48,38 +43,23 @@ import androidx.compose.material.icons.filled.Terminal
 import androidx.compose.material.icons.filled.Translate
 import androidx.compose.material.icons.filled.VpnKey
 import androidx.compose.material3.*
-import android.widget.Toast
 import androidx.compose.ui.platform.LocalResources
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import com.boxlabs.hexdroid.CapPrefs
 import com.boxlabs.hexdroid.ClientCertDraft
 import com.boxlabs.hexdroid.ClientCertFormat
-import com.boxlabs.hexdroid.EncodingHelper
-import com.boxlabs.hexdroid.SaslMechanism
 import com.boxlabs.hexdroid.UiState
-import com.boxlabs.hexdroid.data.AutoJoinChannel
 import com.boxlabs.hexdroid.data.NetworkProfile
 import com.boxlabs.hexdroid.connection.ProxyType
-import com.boxlabs.hexdroid.connection.ProxyConfig
 import androidx.compose.ui.res.stringResource
 import com.boxlabs.hexdroid.R
-import com.boxlabs.hexdroid.sameZncAccountAs
 
 /**
  * One page of the network editor. Order here is the order shown in the rail and hub.
@@ -134,56 +114,38 @@ fun NetworkEditScreen(
         return
     }
 
-    // Connection
-    var name by remember(n0.id) { mutableStateOf(n0.name) }
-    var host by remember(n0.id) { mutableStateOf(n0.host) }
-    var port by remember(n0.id) { mutableStateOf(n0.port.toString()) }
-    var portError by remember(n0.id) { mutableStateOf(false) }
-    var tls by remember(n0.id) { mutableStateOf(n0.useTls) }
-    var allowInvalidCerts by remember(n0.id) { mutableStateOf(n0.allowInvalidCerts) }
-    var allowInsecurePlaintext by remember(n0.id) { mutableStateOf(n0.allowInsecurePlaintext) }
+    val f = remember(n0.id) { NetworkEditForm(n0) }
+    // These follow the stored value when it changes, such as a password saved after registering.
+    LaunchedEffect(f, n0.tlsClientCertId) { f.tlsClientCertLabel = n0.tlsClientCertLabel ?: "" }
+    LaunchedEffect(f, n0.serverPassword) { f.serverPassword = n0.serverPassword ?: "" }
+    LaunchedEffect(f, n0.proxyPassword) { f.proxyPassword = n0.proxyPassword ?: "" }
+    LaunchedEffect(f, n0.saslPassword) { f.saslPassword = n0.saslPassword ?: "" }
+
+    var port by f::port
+    var portError by f::portError
+    var tls by f::tls
+    var certFormat by f::certFormat
+    var pendingPemUri by f::pendingPemUri
+    var pendingPemLabel by f::pendingPemLabel
+    var pendingCertUri by f::pendingCertUri
+    var pendingCertLabel by f::pendingCertLabel
+    var pendingKeyUri by f::pendingKeyUri
+    var pendingKeyLabel by f::pendingKeyLabel
+    var pendingKeyPassword by f::pendingKeyPassword
+    var removeClientCert by f::removeClientCert
+    var clientCertUiError by f::clientCertUiError
+    var proxyType by f::proxyType
+    var proxyPort by f::proxyPort
+    var proxyPortError by f::proxyPortError
 
     val ctx = LocalContext.current
     val res = LocalResources.current
-    val feedback = LocalFeedback.current
-
-    // TLS client certificate selection
-    var tlsClientCertId by remember(n0.id) { mutableStateOf(n0.tlsClientCertId) }
-    var tlsClientCertLabel by remember(n0.id, n0.tlsClientCertId) { mutableStateOf(n0.tlsClientCertLabel ?: "") }
-    var autoClientCert by remember(n0.id) { mutableStateOf(n0.autoClientCert) }
-
-    var certFormat by remember(n0.id) { mutableStateOf(ClientCertFormat.PEM_BUNDLE) }
-
-    var pendingPemUri by remember(n0.id) { mutableStateOf<Uri?>(null) }
-    var pendingPemLabel by remember(n0.id) { mutableStateOf<String?>(null) }
-
-    var pendingCertUri by remember(n0.id) { mutableStateOf<Uri?>(null) }
-    var pendingCertLabel by remember(n0.id) { mutableStateOf<String?>(null) }
-
-    var pendingKeyUri by remember(n0.id) { mutableStateOf<Uri?>(null) }
-    var pendingKeyLabel by remember(n0.id) { mutableStateOf<String?>(null) }
-
-    var pendingKeyPassword by remember(n0.id) { mutableStateOf("") }
-    var removeClientCert by remember(n0.id) { mutableStateOf(false) }
-    var clientCertUiError by remember(n0.id) { mutableStateOf<String?>(null) }
-
     fun queryDisplayName(uri: Uri): String? {
         val cr = ctx.contentResolver
         return cr.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c ->
             val idx = c.getColumnIndex(OpenableColumns.DISPLAY_NAME)
             if (idx >= 0 && c.moveToFirst()) c.getString(idx) else null
         }
-    }
-
-    fun clearPendingCertSelection() {
-        pendingPemUri = null
-        pendingPemLabel = null
-        pendingCertUri = null
-        pendingCertLabel = null
-        pendingKeyUri = null
-        pendingKeyLabel = null
-        pendingKeyPassword = ""
-        clientCertUiError = null
     }
 
     val pickPem = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
@@ -212,102 +174,6 @@ fun NetworkEditScreen(
             removeClientCert = false
         }
     }
-
-    var serverPassword by remember(n0.id, n0.serverPassword) { mutableStateOf(n0.serverPassword ?: "") }
-    var autoConnect by remember(n0.id) { mutableStateOf(n0.autoConnect) }
-    var showInSidebar by remember(n0.id) { mutableStateOf(n0.showInSidebar) }
-    var autoReconnect by remember(n0.id) { mutableStateOf(n0.autoReconnect) }
-    var notifyOnErrors by remember(n0.id) { mutableStateOf(n0.notifyOnErrors) }
-    var highlightIgnoreText by remember(n0.id) {
-        mutableStateOf(n0.highlightIgnoreMasks.joinToString("\n"))
-    }
-    // Server type: how Heydrun treats the server, stored as isBouncer and bouncerKind.
-    var serverType by remember(n0.id) { mutableStateOf(com.boxlabs.hexdroid.ServerType.of(n0.isBouncer, n0.bouncerKind)) }
-    val isBouncer = serverType.isBouncer
-    val bouncerKind = serverType.kind
-    var bouncerNetworkName by remember(n0.id) { mutableStateOf(n0.bouncerNetworkName ?: "") }
-    var bouncerClientId by remember(n0.id) { mutableStateOf(n0.bouncerClientId ?: "") }
-    var zncPlayback by remember(n0.id) { mutableStateOf(n0.zncPlayback) }
-    var zncClearAfterPlayback by remember(n0.id) { mutableStateOf(n0.zncClearAfterPlayback) }
-    var sojuShareMutes by remember(n0.id) { mutableStateOf(n0.sojuShareMutes) }
-    var sojuSharePins by remember(n0.id) { mutableStateOf(n0.sojuSharePins) }
-    var encoding by remember(n0.id) { mutableStateOf(n0.encoding) }
-
-    // Proxy (SOCKS/Tor)
-    var proxyType by remember(n0.id) { mutableStateOf(n0.proxyType) }
-    var proxyHost by remember(n0.id) { mutableStateOf(n0.proxyHost) }
-    var proxyPort by remember(n0.id) { mutableStateOf(n0.proxyPort.toString()) }
-    var proxyPortError by remember(n0.id) { mutableStateOf(false) }
-    var proxyUsername by remember(n0.id) { mutableStateOf(n0.proxyUsername ?: "") }
-    var proxyPassword by remember(n0.id, n0.proxyPassword) { mutableStateOf(n0.proxyPassword ?: "") }
-
-    // Identity
-    var nick by remember(n0.id) { mutableStateOf(n0.nick) }
-    var altNick by remember(n0.id) { mutableStateOf(n0.altNick ?: "") }
-    var username by remember(n0.id) { mutableStateOf(n0.username) }
-    var realname by remember(n0.id) { mutableStateOf(n0.realname) }
-
-    // SASL
-    var saslEnabled by remember(n0.id) { mutableStateOf(n0.saslEnabled) }
-    var saslMechanism by remember(n0.id) { mutableStateOf(n0.saslMechanism) }
-    var saslAuthcid by remember(n0.id) { mutableStateOf(n0.saslAuthcid ?: "") }
-    var saslPassword by remember(n0.id, n0.saslPassword) { mutableStateOf(n0.saslPassword ?: "") }
-
-    // IRCv3 caps
-    var showAdvancedCaps by remember { mutableStateOf(false) }
-    var capMessageTags by remember(n0.id) { mutableStateOf(n0.caps.messageTags) }
-    var capServerTime by remember(n0.id) { mutableStateOf(n0.caps.serverTime) }
-    var capEcho by remember(n0.id) { mutableStateOf(n0.caps.echoMessage) }
-    var capLabeled by remember(n0.id) { mutableStateOf(n0.caps.labeledResponse) }
-    var capBatch by remember(n0.id) { mutableStateOf(n0.caps.batch) }
-    var capDraftHistory by remember(n0.id) { mutableStateOf(n0.caps.draftChathistory) }
-    var capDraftPlayback by remember(n0.id) { mutableStateOf(n0.caps.draftEventPlayback) }
-    var capUtf8Only by remember(n0.id) { mutableStateOf(n0.caps.utf8Only) }
-    var capAccountNotify by remember(n0.id) { mutableStateOf(n0.caps.accountNotify) }
-    var capAwayNotify by remember(n0.id) { mutableStateOf(n0.caps.awayNotify) }
-    var capChghost by remember(n0.id) { mutableStateOf(n0.caps.chghost) }
-    var capExtendedJoin by remember(n0.id) { mutableStateOf(n0.caps.extendedJoin) }
-    var capInviteNotify by remember(n0.id) { mutableStateOf(n0.caps.inviteNotify) }
-    var capMultiPrefix by remember(n0.id) { mutableStateOf(n0.caps.multiPrefix) }
-    var capSetname by remember(n0.id) { mutableStateOf(n0.caps.setname) }
-    var capUserhostInNames by remember(n0.id) { mutableStateOf(n0.caps.userhostInNames) }
-    var capDraftRelaymsg by remember(n0.id) { mutableStateOf(n0.caps.draftRelaymsg) }
-    var capDraftReadMarker by remember(n0.id) { mutableStateOf(n0.caps.draftReadMarker) }
-    var capAccountTag by remember(n0.id) { mutableStateOf(n0.caps.accountTag) }
-    var capTypingIndicator by remember(n0.id) { mutableStateOf(n0.caps.typingIndicator) }
-    var capStandardReplies by remember(n0.id) { mutableStateOf(n0.caps.standardReplies) }
-    var capPreAway by remember(n0.id) { mutableStateOf(n0.caps.preAway) }
-    var capWhox by remember(n0.id) { mutableStateOf(n0.caps.whox) }
-    var capChannelRename by remember(n0.id) { mutableStateOf(n0.caps.channelRename) }
-    var capExtendedMonitor by remember(n0.id) { mutableStateOf(n0.caps.extendedMonitor) }
-    var capNoImplicitNames by remember(n0.id) { mutableStateOf(n0.caps.noImplicitNames) }
-    var capMultiline by remember(n0.id) { mutableStateOf(n0.caps.multiline) }
-    var capMessageRedaction by remember(n0.id) { mutableStateOf(n0.caps.messageRedaction) }
-    var capAccountRegistration by remember(n0.id) { mutableStateOf(n0.caps.accountRegistration) }
-    var capExtendedIsupport by remember(n0.id) { mutableStateOf(n0.caps.extendedIsupport) }
-    var capMetadata2 by remember(n0.id) { mutableStateOf(n0.caps.metadata2) }
-    var capFilehostUploads by remember(n0.id) { mutableStateOf(n0.caps.filehostUploads) }
-    var capWebPush by remember(n0.id) { mutableStateOf(n0.caps.webPush) }
-    // Bouncer-specific caps
-    var capSojuRead by remember(n0.id) { mutableStateOf(n0.caps.sojuRead) }
-    var capSojuNoImplicitNames by remember(n0.id) { mutableStateOf(n0.caps.sojuNoImplicitNames) }
-
-    var autoJoinText by remember(n0.id) {
-        mutableStateOf(n0.autoJoin.joinToString("\n") { it.toLine() })
-    }
-
-    // Post-connect commands
-    var postDelayText by remember(n0.id) { mutableStateOf(n0.autoCommandDelaySeconds.toString()) }
-    var serviceAuthCommand by remember(n0.id) { mutableStateOf(n0.serviceAuthCommand ?: "") }
-    var autoCommandsText by remember(n0.id) { mutableStateOf(n0.autoCommandsText) }
-
-    val mechLabels = mapOf(
-        SaslMechanism.PLAIN to "PLAIN",
-        SaslMechanism.EXTERNAL to stringResource(R.string.netedit_sasl_external),
-        SaslMechanism.SCRAM_SHA_256 to "SCRAM-SHA-256",
-        SaslMechanism.SCRAM_SHA_512 to "SCRAM-SHA-512",
-        SaslMechanism.ECDSA_NIST256P_CHALLENGE to stringResource(R.string.netedit_sasl_ecdsa),
-    )
 
     // Two level navigation: a rail beside the form on TV and tablets, a hub page that
     // opens one section at a time on phones.
@@ -388,55 +254,6 @@ fun NetworkEditScreen(
                             }
                         }
                         proxyPortError = false
-                        val aj = autoJoinText
-                            .lines()
-                            .map { it.trim() }
-                            .filter { it.isNotBlank() }
-                            .mapNotNull { line ->
-                                val parts = line.split(Regex("\\s+"))
-                                val c = parts.getOrNull(0) ?: return@mapNotNull null
-                                val k = parts.getOrNull(1)
-                                AutoJoinChannel(c, k?.takeIf { it.isNotBlank() })
-                            }
-
-                        val caps = CapPrefs(
-                            messageTags = capMessageTags,
-                            serverTime = capServerTime,
-                            echoMessage = capEcho,
-                            labeledResponse = capLabeled,
-                            batch = capBatch,
-                            draftChathistory = capDraftHistory,
-                            draftEventPlayback = capDraftPlayback,
-                            utf8Only = capUtf8Only,
-                            accountNotify = capAccountNotify,
-                            awayNotify = capAwayNotify,
-                            chghost = capChghost,
-                            extendedJoin = capExtendedJoin,
-                            inviteNotify = capInviteNotify,
-                            multiPrefix = capMultiPrefix,
-                            setname = capSetname,
-                            userhostInNames = capUserhostInNames,
-                            draftRelaymsg = capDraftRelaymsg,
-                            draftReadMarker = capDraftReadMarker,
-                            accountTag = capAccountTag,
-                            typingIndicator = capTypingIndicator,
-                            standardReplies = capStandardReplies,
-                            preAway = capPreAway,
-                            whox = capWhox,
-                            sojuRead = capSojuRead,
-                            sojuNoImplicitNames = capSojuNoImplicitNames,
-                            channelRename = capChannelRename,
-                            extendedMonitor = capExtendedMonitor,
-                            noImplicitNames = capNoImplicitNames,
-                            multiline = capMultiline,
-                            messageRedaction = capMessageRedaction,
-                            accountRegistration = capAccountRegistration,
-                            extendedIsupport = capExtendedIsupport,
-                            metadata2 = capMetadata2,
-                            filehostUploads = capFilehostUploads,
-                            webPush = capWebPush,
-                        )
-
                         clientCertUiError = null
                         val keyPwd = pendingKeyPassword.trim().takeIf { it.isNotBlank() }
 
@@ -476,55 +293,7 @@ fun NetworkEditScreen(
                         }
 
                         onSave(
-                            n0.copy(
-                                name = name.trim().ifBlank { res.getString(R.string.network_default_name) },
-                                host = host.trim(),
-                                port = p,
-                                useTls = tls,
-                                allowInvalidCerts = allowInvalidCerts,
-                                allowInsecurePlaintext = allowInsecurePlaintext,
-                                serverPassword = serverPassword.trim().takeIf { it.isNotBlank() },
-                                tlsClientCertId = tlsClientCertId,
-                                tlsClientCertLabel = tlsClientCertLabel.trim().takeIf { it.isNotBlank() },
-                                autoClientCert = autoClientCert,
-                                nick = nick.trim().ifBlank { "HeydrunUser" },
-                                altNick = altNick.trim().takeIf { it.isNotBlank() },
-                                username = username.trim().ifBlank { "heydrun" },
-                                realname = realname.trim().ifBlank { "Heydrun IRC for Android" },
-                                saslEnabled = saslEnabled,
-                                saslMechanism = saslMechanism,
-                                saslAuthcid = saslAuthcid.trim().takeIf { it.isNotBlank() },
-                                saslPassword = saslPassword.takeIf { it.isNotBlank() },
-                                caps = caps,
-                                autoJoin = aj,
-                                autoConnect = autoConnect,
-                                showInSidebar = showInSidebar,
-                                autoReconnect = autoReconnect,
-                                notifyOnErrors = notifyOnErrors,
-                                highlightIgnoreMasks = highlightIgnoreText
-                                    .split("\n")
-                                    .map { it.trim() }
-                                    .filter { it.isNotBlank() }
-                                    .distinct(),
-                                isBouncer = isBouncer,
-                                bouncerKind = bouncerKind,
-                                bouncerNetworkName = bouncerNetworkName.trim().takeIf { it.isNotBlank() },
-                                bouncerClientId = bouncerClientId.trim().takeIf { it.isNotBlank() },
-                                zncPlayback = zncPlayback,
-                                zncClearAfterPlayback = zncClearAfterPlayback,
-                                sojuShareMutes = sojuShareMutes,
-                                sojuSharePins = sojuSharePins,
-                                autoCommandDelaySeconds = postDelayText.toIntOrNull() ?: 0,
-                                serviceAuthCommand = serviceAuthCommand.trim().takeIf { it.isNotBlank() },
-                                autoCommandsText = autoCommandsText,
-                                encoding = encoding,
-                                proxyType = proxyType,
-                                proxyHost = proxyHost.trim(),
-                                proxyPort = proxyPort.filter { it.isDigit() }.toIntOrNull()
-                                    ?: ProxyConfig.TOR_ORBOT_PORT,
-                                proxyUsername = proxyUsername.trim().takeIf { it.isNotBlank() },
-                                proxyPassword = proxyPassword.takeIf { it.isNotBlank() }
-                            ),
+                            f.toProfile(n0, p, res.getString(R.string.network_default_name)),
                             certDraft,
                             removeClientCert
                         )
@@ -585,1006 +354,44 @@ fun NetworkEditScreen(
                     verticalArrangement = Arrangement.spacedBy(24.dp)
                 ) {
 
-            CardSection(stringResource(R.string.network_section_connection), visible = shown(NetEditSection.CONNECTION)) {
-                KitField(
-                    value = name,
-                    onValueChange = { name = it },
-                    label = stringResource(R.string.network_name_label),
-                    imeAction = ImeAction.Next,
-                )
-                KitField(
-                    value = host,
-                    onValueChange = { raw ->
-                        // If the user pastes a full IRC URL into the host field, extract the
-                        // host and port components so they land in the right fields rather than
-                        // producing a broken "host:port:port" connection string.
-                        val trimmed = raw.trim()
-                        val lower = trimmed.lowercase()
 
-                        // Determine scheme and whether TLS is implied by it.
-                        val (afterScheme, schemeTls) = when {
-                            lower.startsWith("ircs://")    -> trimmed.removePrefix("ircs://").removePrefix("IRCS://") to true
-                            lower.startsWith("irc+ssl://") -> trimmed.removePrefix("irc+ssl://").removePrefix("IRC+SSL://") to true
-                            lower.startsWith("irc://")     -> trimmed.removePrefix("irc://").removePrefix("IRC://") to false
-                            else                           -> null to false
-                        }
-
-                        if (afterScheme != null) {
-                            // Strip path, query, fragment — we only care about host[:port]
-                            val authority = afterScheme.substringBefore("/").substringBefore("?")
-
-                            // IPv6 literal: [::1] or [::1]:port
-                            val (rawHost, rawPort, plusTls) = if (authority.startsWith("[")) {
-                                val closeBracket = authority.indexOf(']')
-                                val ipv6Host = if (closeBracket >= 0)
-                                    authority.substring(0, closeBracket + 1) else authority
-                                val portPart = if (closeBracket >= 0 && authority.length > closeBracket + 2)
-                                    authority.substring(closeBracket + 2) // skip "]:"
-                                else null
-                                val plus = portPart?.startsWith("+") == true
-                                Triple(ipv6Host, portPart?.trimStart('+')?.toIntOrNull(), plus)
-                            } else {
-                                // Regular hostname or IPv4: split on last colon
-                                val colonIdx = authority.lastIndexOf(':')
-                                if (colonIdx >= 0) {
-                                    val portStr = authority.substring(colonIdx + 1)
-                                    val plus = portStr.startsWith("+")
-                                    val portNum = portStr.trimStart('+').toIntOrNull()
-                                    // Only treat it as a port if it parsed as a number
-                                    if (portNum != null)
-                                        Triple(authority.substring(0, colonIdx), portNum, plus)
-                                    else
-                                        Triple(authority, null, false)
-                                } else {
-                                    Triple(authority, null, false)
-                                }
-                            }
-
-                            val defaultPort = if (schemeTls) 6697 else 6667
-                            host = rawHost
-                            port = (rawPort ?: defaultPort).toString()
-                            tls = schemeTls || plusTls
-                            portError = false
-                        } else {
-                            host = raw
-                        }
-                    },
-                    label = stringResource(R.string.network_host_label),
-                    kind = FieldKind.HOST,
-                    imeAction = ImeAction.Next,
-                )
-                KitField(
-                    value = port,
-                    onValueChange = { port = it.filter { c -> c.isDigit() }; portError = false },
-                    label = stringResource(R.string.network_port_label),
-                    modifier = Modifier.focusRequester(portFocus),
-                    kind = FieldKind.NUMBER,
-                    error = if (portError) stringResource(R.string.netedit_port_range) else null,
-                    announceError = true,
-                    imeAction = ImeAction.Next,
-                )
-
-                HorizontalDivider(Modifier.padding(vertical = 12.dp))
-
-                SwitchRow(
-                    label = stringResource(R.string.network_use_tls_label),
-                    checked = tls,
-                    onCheckedChange = { tls = it },
-                )
-
-                AnimatedVisibility(visible = !tls) {
-                    SwitchRow(
-                        label = stringResource(R.string.network_allow_plaintext),
-                        checked = allowInsecurePlaintext,
-                        onCheckedChange = { allowInsecurePlaintext = it },
-                    )
-                }
-
-                if (tls) {
-                    SwitchRow(
-                        label = stringResource(R.string.network_allow_invalid_certs),
-                        checked = allowInvalidCerts,
-                        onCheckedChange = { allowInvalidCerts = it },
-                    )
-
-                    // STS: with a TLS-only policy for this host, connections use TLS with strict
-                    // certificate checks regardless of the toggles above. The row can clear a stale
-                    // policy early; it is re-learned on the next TLS connect if still advertised.
-                    var stsCleared by remember(n0.id) { mutableStateOf(false) }
-                    if (stsPolicyActive && !stsCleared) {
-                        HorizontalDivider()
-                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            Text(
-                                stringResource(R.string.network_sts_active_label),
-                                style = MaterialTheme.typography.labelMedium
-                            )
-                            Text(
-                                stringResource(R.string.network_sts_active_desc),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                            KitButton(label = stringResource(R.string.network_sts_forget), onClick = {
-                                    stsCleared = true
-                                    onClearStsPolicy?.invoke()
-                                }, modifier = Modifier.fillMaxWidth())
-                        }
-                    }
-                    // "Reset & re-pin" button is destructive (it discards every trust anchor
-                    // the user has established, including any round-robin-DNS extras), so it
-                    // only surfaces when the connection is in a known mismatch state. The
-                    // "Trust this server too" button alongside it is the round-robin-friendly
-                    // alternative, adds the new fingerprint to the trust set without clearing
-                    // the others, so a user pinning the N servers behind an irc.* rr
-                    // doesn't have to choose between starting over and giving up on TOFU.
-                    val hostnameIds = state.connections[n0.id]?.tlsHostnameMismatchIdentities
-                    if (hostnameIds != null) {
-                        HorizontalDivider()
-                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            Text(
-                                stringResource(R.string.network_cert_names_accepted),
-                                style = MaterialTheme.typography.labelMedium
-                            )
-                            for (id in hostnameIds) {
-                                Text(
-                                    id,
-                                    style = MaterialTheme.typography.bodySmall.copy(
-                                        fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace
-                                    ),
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
-                            KitButton(label = stringResource(R.string.network_trust_cert_names), onClick = { onSave(n0.copy(tlsAcceptedIdentities = hostnameIds.toSet()), null, false) }, modifier = Modifier.fillMaxWidth())
-                        }
-                    } else if (n0.tlsAcceptedIdentities.isNotEmpty()) {
-                        HorizontalDivider()
-                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            Text(
-                                stringResource(R.string.network_cert_names_accepted),
-                                style = MaterialTheme.typography.labelMedium
-                            )
-                            for (id in n0.tlsAcceptedIdentities) {
-                                Text(
-                                    id,
-                                    style = MaterialTheme.typography.bodySmall.copy(
-                                        fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace
-                                    ),
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
-                            KitButton(label = stringResource(R.string.network_clear_cert_names), onClick = { onSave(n0.copy(tlsAcceptedIdentities = emptySet()), null, false) }, modifier = Modifier.fillMaxWidth())
-                        }
-                    }
-
-                    val storedFp = n0.tlsTofuFingerprint
-                    val extraFps = n0.tlsTofuFingerprints
-                    if (storedFp != null || extraFps.isNotEmpty()) {
-                        HorizontalDivider()
-                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            Text(
-                                stringResource(R.string.network_pinned_cert_label),
-                                style = MaterialTheme.typography.labelMedium
-                            )
-                            // TOFU is gated on allowInvalidCerts: the pin layer only engages
-                            // when the user has opted out of CA validation. With invalid-certs
-                            // off, any stored fingerprints are dormant (kept on the profile
-                            // for if the user flips invalid-certs back on, but not consulted
-                            // during this connection). Surface that explicitly so the user
-                            // isn't confused why the fingerprints look "live" but the connection
-                            // says "(verified)" - the CA chain is doing the work, not the pin.
-                            if (!allowInvalidCerts) {
-                                Text(
-                                    stringResource(R.string.network_pinned_cert_dormant),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
-                            // Render the primary fingerprint first (normal weight) and any
-                            // extras below it (each on its own line). Mono font so the colon-
-                            // separated hex is easy to compare against an OpenSSL output.
-                            if (storedFp != null) {
-                                Text(
-                                    storedFp,
-                                    style = MaterialTheme.typography.bodySmall.copy(
-                                        fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace
-                                    ),
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
-                            for (fp in extraFps) {
-                                Text(
-                                    fp,
-                                    style = MaterialTheme.typography.bodySmall.copy(
-                                        fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace
-                                    ),
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
-                            val conn = state.connections[n0.id]
-                            val mismatch = conn?.tlsPinMismatch == true
-                            val actualFp = conn?.tlsPinMismatchActualFp
-                            if (mismatch) {
-                                if (actualFp != null) {
-                                    KitButton(label = stringResource(R.string.network_trust_extra_pinned_cert), onClick = {
-                                            // Add the actual-fp to the trust set without
-                                            // touching the primary or any other extras.
-                                            // Set semantics dedupe automatically.
-                                            onSave(
-                                                n0.copy(
-                                                    tlsTofuFingerprints = n0.tlsTofuFingerprints + actualFp
-                                                ),
-                                                null,
-                                                false
-                                            )
-                                        }, modifier = Modifier.fillMaxWidth())
-                                }
-                                KitButton(label = stringResource(R.string.network_reset_pinned_cert), onClick = {
-                                        // Reset & re-pin: clear EVERY pinned fingerprint
-                                        // (primary + extras). Next connect with allowInvalidCerts
-                                        // re-learns from scratch.
-                                        onSave(
-                                            n0.copy(
-                                                tlsTofuFingerprint = null,
-                                                tlsTofuFingerprints = emptySet()
-                                            ),
-                                            null,
-                                            false
-                                        )
-                                    }, modifier = Modifier.fillMaxWidth())
-                            }
-                        }
-                    }
-                }
-                // Server type: what kind of server this is, which decides how the login is written,
-                // whether channels are auto-joined, and the bouncer's own features.
-                // Focus comes back here after "Set Server type to …", which removes its own button,
-                // and the picker then reads the new type.
-                val serverTypeFocus = rememberRefocus()
-                ChoicePicker(
-                    modifier = serverTypeFocus.target,
-                    label = stringResource(R.string.network_server_type_label),
-                    choices = listOf(
-                        com.boxlabs.hexdroid.ServerType.DETECT to stringResource(R.string.network_server_type_detect),
-                        com.boxlabs.hexdroid.ServerType.PLAIN to stringResource(R.string.network_server_type_plain),
-                        com.boxlabs.hexdroid.ServerType.ZNC to stringResource(R.string.network_server_type_znc),
-                        com.boxlabs.hexdroid.ServerType.SOJU to stringResource(R.string.network_server_type_soju),
-                        com.boxlabs.hexdroid.ServerType.OTHER to stringResource(R.string.network_server_type_other),
-                    ),
-                    current = serverType,
-                ) { serverType = it }
-                Text(
-                    stringResource(R.string.network_server_type_desc),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                val liveConn = state.connections[n0.id]
-                if (serverType == com.boxlabs.hexdroid.ServerType.DETECT) {
-                    liveConn?.detectedBouncer?.let { found ->
-                        Text(stringResource(R.string.network_detected, found), style = MaterialTheme.typography.bodyMedium)
-                        // Detection already covers playback and push; the bouncer's own type adds the
-                        // network and device name fields, which go into the login.
-                        val (type, typeName) = if (found == "ZNC") com.boxlabs.hexdroid.ServerType.ZNC to stringResource(R.string.network_server_type_znc)
-                            else com.boxlabs.hexdroid.ServerType.SOJU to stringResource(R.string.network_server_type_soju)
-                        KitButton(label = stringResource(R.string.network_detected_switch, typeName), onClick = { serverType = type; serverTypeFocus.request() }, modifier = Modifier.padding(top = 4.dp))
-                    }
-                }
-                // Ergo's device name, once the server has shown it's Ergo (or one is already set).
-                if (serverType == com.boxlabs.hexdroid.ServerType.DETECT && liveConn?.detectedBouncer == null &&
-                    (liveConn?.alwaysOn != null || bouncerClientId.isNotBlank())
-                ) {
-                    KitField(
-                        value = bouncerClientId,
-                        onValueChange = { bouncerClientId = it },
-                        label = stringResource(R.string.network_device_name),
-                        modifier = Modifier.padding(top = 8.dp),
-                        kind = FieldKind.PLAIN,
-                        hint = stringResource(R.string.network_device_name_help),
-                        imeAction = ImeAction.Next,
-                    )
-                }
-                // Ergo's always-on, offered once the server has said whether it's on.
-                liveConn?.alwaysOn?.let { on ->
-                    SwitchRow(stringResource(R.string.network_always_on), on, { onSetAlwaysOn(n0.id, it) },
-                        description = stringResource(R.string.network_always_on_desc))
-                }
-                // ZNC has no Web Push, but its push module can post to this phone's push app.
-                val isZnc = serverType == com.boxlabs.hexdroid.ServerType.ZNC ||
-                    (serverType == com.boxlabs.hexdroid.ServerType.DETECT && liveConn?.detectedBouncer == "ZNC")
-                var zncPushChoosing by rememberSaveable { mutableStateOf(false) }
-                var zncPushOffAsk by rememberSaveable { mutableStateOf(false) }
-                if (isZnc && liveConn?.connected == true) {
-                    val pushMode = state.networks.firstOrNull { it.id == n0.id }?.zncPushMode
-                    // State first, then what can be done about it.
-                    Heading(stringResource(R.string.network_znc_push_heading), Modifier.padding(top = 12.dp))
-                    when (pushMode) {
-                        com.boxlabs.hexdroid.ZncPushMode.NETWORK -> stringResource(R.string.network_znc_push_now_network)
-                        com.boxlabs.hexdroid.ZncPushMode.USER -> stringResource(R.string.network_znc_push_now_user)
-                        else -> null
-                    }?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
-                    Text(
-                        stringResource(R.string.network_znc_push_desc),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    // Focus goes back to Check after Turn off, which hides Test and itself.
-                    val checkFocus = rememberRefocus()
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 4.dp)) {
-                        KitButton(label = stringResource(R.string.network_znc_push), onClick = { zncPushChoosing = true })
-                        KitButton(label = stringResource(R.string.network_znc_push_check), onClick = { onZncPushTool(n0.id, "check") }, modifier = checkFocus.target)
-                        if (pushMode != null && pushMode != com.boxlabs.hexdroid.ZncPushMode.NONE) {
-                            KitButton(label = stringResource(R.string.network_znc_push_test), onClick = { onZncPushTool(n0.id, "test") })
-                            KitButton(label = stringResource(R.string.network_znc_push_off), onClick = { zncPushOffAsk = true })
-                        }
-                    }
-                    if (zncPushOffAsk) {
-                        val forAccount = pushMode == com.boxlabs.hexdroid.ZncPushMode.USER
-                        ConfirmDialog(
-                            title = stringResource(R.string.znc_push_off_title),
-                            body = stringResource(if (forAccount) R.string.znc_push_off_user_body else R.string.znc_push_off_body),
-                            confirmLabel = stringResource(R.string.network_znc_push_off),
-                            onConfirm = { zncPushOffAsk = false; onZncPushTool(n0.id, "off"); checkFocus.request() },
-                            onDismiss = { zncPushOffAsk = false },
-                        )
-                    }
-                    if (zncPushChoosing) {
-                        // More than one network from this ZNC account here: one load covers them all.
-                        val accountNets = state.networks.count { it.sameZncAccountAs(n0) }
-                        ZncPushModeDialog(
-                            recommendAccount = accountNets > 1,
-                            onDismiss = { zncPushChoosing = false },
-                            onSetUp = { mode -> zncPushChoosing = false; onSetUpZncPush(n0.id, mode) },
-                            onShowCommands = { mode -> zncPushChoosing = false; onShowZncPushCommands(n0.id, mode) },
-                        )
-                    }
-                }
-                // Buffer mutes and pins shared with soju's other clients, such as goguma.
-                if (serverType == com.boxlabs.hexdroid.ServerType.SOJU ||
-                    (serverType == com.boxlabs.hexdroid.ServerType.DETECT && liveConn?.detectedBouncer == "soju")
-                ) {
-                    Heading(stringResource(R.string.network_soju_heading), Modifier.padding(top = 12.dp))
-                    SwitchRow(stringResource(R.string.network_soju_share_mutes), sojuShareMutes, { sojuShareMutes = it },
-                        description = stringResource(R.string.network_soju_share_mutes_desc))
-                    SwitchRow(stringResource(R.string.network_soju_share_pins), sojuSharePins, { sojuSharePins = it },
-                        description = stringResource(R.string.network_soju_share_pins_desc))
-                }
-                // soju can remember this phone's certificate for logging in, once logged in by SASL.
-                var certUnpinAsk by rememberSaveable { mutableStateOf(false) }
-                if (liveConn?.connected == true && liveConn.sojuClientCert && liveConn.myAccount != null) {
-                    Text(
-                        stringResource(R.string.network_soju_cert_desc),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(top = 8.dp),
-                    )
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 4.dp)) {
-                        KitButton(label = stringResource(R.string.network_soju_cert), onClick = { onPinSojuCert(n0.id) })
-                        KitButton(label = stringResource(R.string.network_soju_cert_list), onClick = { onSojuCertCommand(n0.id, "list") })
-                        KitButton(label = stringResource(R.string.network_soju_cert_unpin), onClick = { certUnpinAsk = true })
-                    }
-                    if (certUnpinAsk) {
-                        ConfirmDialog(
-                            title = stringResource(R.string.soju_cert_unpin_title),
-                            body = stringResource(R.string.soju_cert_unpin_body),
-                            confirmLabel = stringResource(R.string.network_soju_cert_unpin),
-                            onConfirm = { certUnpinAsk = false; onSojuCertCommand(n0.id, "delete") },
-                            onDismiss = { certUnpinAsk = false },
-                        )
-                    }
-                }
-                // The bouncer's login fields, for ZNC, soju or another bouncer.
-                AnimatedVisibility(visible = isBouncer) {
-                    Column(Modifier.fillMaxWidth()) {
-                        AnimatedVisibility(visible = bouncerKind != com.boxlabs.hexdroid.BouncerKind.NONE) {
-                            Column {
-                                KitField(
-                                    value = username,
-                                    onValueChange = { username = it },
-                                    label = stringResource(R.string.network_bouncer_username_label),
-                                    modifier = Modifier.padding(top = 8.dp),
-                                    kind = FieldKind.PLAIN,
-                                    imeAction = ImeAction.Next,
-                                )
-                                KitField(
-                                    value = bouncerNetworkName,
-                                    onValueChange = { bouncerNetworkName = it },
-                                    label = stringResource(R.string.network_bouncer_network_label),
-                                    modifier = Modifier.padding(top = 8.dp),
-                                )
-                                AnimatedVisibility(
-                                    visible = bouncerKind == com.boxlabs.hexdroid.BouncerKind.SOJU
-                                          || bouncerKind == com.boxlabs.hexdroid.BouncerKind.ZNC
-                                ) {
-                                    KitField(
-                                        value = bouncerClientId,
-                                        onValueChange = { bouncerClientId = it },
-                                        label = stringResource(R.string.network_bouncer_clientid_label),
-                                        modifier = Modifier.padding(top = 8.dp),
-                                        kind = FieldKind.PLAIN,
-                                        hint = stringResource(R.string.network_bouncer_clientid_help),
-                                        imeAction = ImeAction.Next,
-                                    )
-                                }
-                                // How ZNC's playback module is used.
-                                AnimatedVisibility(visible = bouncerKind == com.boxlabs.hexdroid.BouncerKind.ZNC) {
-                                    Column(Modifier.fillMaxWidth().padding(top = 8.dp)) {
-                                        ChoicePicker(
-                                            label = stringResource(R.string.network_znc_playback_label),
-                                            choices = listOf(
-                                                com.boxlabs.hexdroid.ZncPlayback.MISSED to stringResource(R.string.network_znc_playback_missed),
-                                                com.boxlabs.hexdroid.ZncPlayback.ALL to stringResource(R.string.network_znc_playback_all),
-                                                com.boxlabs.hexdroid.ZncPlayback.OFF to stringResource(R.string.network_znc_playback_off),
-                                            ),
-                                            current = zncPlayback,
-                                        ) { zncPlayback = it }
-                                        Text(
-                                            stringResource(R.string.network_znc_playback_help),
-                                            style = MaterialTheme.typography.bodySmall,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                                        )
-                                        AnimatedVisibility(visible = zncPlayback != com.boxlabs.hexdroid.ZncPlayback.OFF) {
-                                            SwitchRow(
-                                                label = stringResource(R.string.network_znc_clear_label),
-                                                checked = zncClearAfterPlayback,
-                                                onCheckedChange = { zncClearAfterPlayback = it },
-                                                modifier = Modifier.padding(top = 8.dp),
-                                                description = stringResource(R.string.network_znc_clear_desc),
-                                            )
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-
-            CardSection(stringResource(R.string.network_section_identity), visible = shown(NetEditSection.IDENTITY)) {
-                KitField(
-                    value = nick,
-                    onValueChange = { nick = it },
-                    label = stringResource(R.string.network_nickname_label),
-                    kind = FieldKind.PLAIN,
-                    imeAction = ImeAction.Next,
-                )
-                KitField(
-                    value = altNick,
-                    onValueChange = { altNick = it },
-                    label = stringResource(R.string.network_alt_nick_label),
-                    kind = FieldKind.PLAIN,
-                    imeAction = ImeAction.Next,
-                )
-                // Username (ident) is the IRC USER command's third field. for direct IRCd
-                // connections this is the local "ident" name. For bouncer profiles the
-                // bouncer-account login serves a completely different role (auth identity,
-                // not local-user-name) so we move that input into the Bouncer section
-                // below to avoid two fields fighting for the same conceptual slot. When
-                // [isBouncer] is on the field is hidden here and the Bouncer section
-                // exposes the same underlying state via a clearly-labeled "Username" field.
-                AnimatedVisibility(visible = !isBouncer) {
-                    KitField(
-                        value = username,
-                        onValueChange = { username = it },
-                        label = stringResource(R.string.network_username_label),
-                        kind = FieldKind.PLAIN,
-                        imeAction = ImeAction.Next,
-                    )
-                }
-                KitField(
-                    value = realname,
-                    onValueChange = { realname = it },
-                    label = stringResource(R.string.network_realname_label),
-                    imeAction = ImeAction.Next,
-                )
-            }
-
-            CardSection(stringResource(R.string.network_section_autoconnect), visible = shown(NetEditSection.AUTOCONNECT)) {
-                SwitchRow(
-                    label = stringResource(R.string.network_auto_connect_label),
-                    checked = autoConnect,
-                    onCheckedChange = { autoConnect = it },
-                )
-                SwitchRow(
-                    label = stringResource(R.string.network_show_in_switcher_label),
-                    checked = showInSidebar,
-                    onCheckedChange = { showInSidebar = it },
-                )
-                SwitchRow(
-                    label = stringResource(R.string.network_auto_reconnect_label),
-                    checked = autoReconnect,
-                    onCheckedChange = { autoReconnect = it },
-                )
-                KitField(
-                    value = serverPassword,
-                    onValueChange = { serverPassword = it },
-                    label = stringResource(R.string.network_server_password_label),
-                    kind = FieldKind.PASSWORD,
-                    imeAction = ImeAction.Done,
-                )
-            }
-
-            CardSection(stringResource(R.string.network_section_sasl), visible = shown(NetEditSection.SASL)) {
-                SwitchRow(
-                    label = stringResource(R.string.network_enable_sasl),
-                    checked = saslEnabled,
-                    onCheckedChange = { saslEnabled = it },
-                )
-                // Nudge bouncer users towards SASL, it's the structured auth path that
-                // works regardless of which bouncer the user has, whereas PASS requires
-                // them to know the exact `user[/network][@cid]:password` format their
-                // bouncer expects. Only shown for bouncer profiles with SASL off, since
-                // that's the configuration most likely to fail in confusing ways.
-                if (isBouncer && !saslEnabled) {
-                    Text(
-                        stringResource(R.string.network_sasl_recommended_for_bouncers),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-
-                AnimatedVisibility(visible = saslEnabled) {
-                    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                        ChoicePicker(
-                            label = stringResource(R.string.network_sasl_mechanism_label),
-                            choices = SaslMechanism.entries.map { it to (mechLabels[it] ?: it.name) },
-                            current = saslMechanism,
-                        ) { saslMechanism = it }
-
-                        if (saslMechanism == SaslMechanism.ECDSA_NIST256P_CHALLENGE) {
-                            KitField(
-                                value = saslAuthcid,
-                                onValueChange = { saslAuthcid = it },
-                                label = stringResource(R.string.network_sasl_username_label),
-                                kind = FieldKind.PLAIN,
-                                imeAction = ImeAction.Done,
-                            )
-                            EcdsaKeyPanel(n0.id)
-                        } else if (saslMechanism != SaslMechanism.EXTERNAL) {
-                            KitField(
-                                value = saslAuthcid,
-                                onValueChange = { saslAuthcid = it },
-                                label = stringResource(R.string.network_sasl_username_label),
-                                kind = FieldKind.PLAIN,
-                                imeAction = ImeAction.Next,
-                            )
-                            KitField(
-                                value = saslPassword,
-                                onValueChange = { saslPassword = it },
-                                label = stringResource(R.string.network_sasl_password_label),
-                                kind = FieldKind.PASSWORD,
-                                imeAction = ImeAction.Done,
-                            )
-                        } else {
-                            Text(
-                                stringResource(R.string.network_sasl_external_desc),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                    }
-                }
-            }
-
-            AnimatedVisibility(visible = tls && shown(NetEditSection.TLS_CERT)) {
-                CardSection(stringResource(R.string.network_section_tls_cert)) {
-                    val activeLabel = when {
-                        pendingPemLabel != null -> pendingPemLabel
-                        pendingCertLabel != null -> pendingCertLabel
-                        tlsClientCertLabel.isNotBlank() -> tlsClientCertLabel
-                        else -> null
-                    }
-
-                    // The network's own certificate, used when none is imported.
-                    if (activeLabel == null) {
-                        SwitchRow(
-                            label = stringResource(R.string.netcert_title),
-                            checked = autoClientCert,
-                            onCheckedChange = { autoClientCert = it },
-                            description = stringResource(R.string.netcert_desc),
-                        )
-                        if (autoClientCert) {
-                            // Only a saved network gets a key now; a new one gets it on first connect.
-                            val saved = state.networks.any { it.id == n0.id }
-                            var certFp by remember(n0.id) { mutableStateOf<String?>(null) }
-                            LaunchedEffect(n0.id, saved) { if (saved) certFp = onCertFingerprint(n0.id) }
-                            val fp = certFp
-                            if (fp == null) {
-                                Text(stringResource(R.string.netcert_pending), style = MaterialTheme.typography.bodySmall)
-                            } else {
-                                // Selectable, so it can be long-pressed and copied.
-                                SelectionContainer {
-                                    Text(
-                                        stringResource(R.string.netcert_fingerprint, fp),
-                                        style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
-                                    )
-                                }
-                                // Atheme/Anope use NickServ CERT ADD; X3/srvx use AuthServ ADDCERTFP.
-                                var service by remember(n0.id) { mutableStateOf(accountServiceFor(n0.id)) }
-                                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                                    listOf("NickServ", "AuthServ").forEach { name ->
-                                        FilterChip(
-                                            selected = service == name,
-                                            onClick = { service = name },
-                                            label = { Text(name) },
-                                            modifier = Modifier.focusHighlight(RoundedCornerShape(8.dp)),
-                                        )
-                                    }
-                                }
-                                KitButton(label = stringResource(R.string.netcert_add_nickserv, service), onClick = {
-                                        val sent = onAddCertToServices(n0.id, fp, service)
-                                        feedback(if (sent) res.getString(R.string.netcert_add_sent, service)
-                                            else res.getString(R.string.netcert_not_connected))
-                                    })
-                            }
-                        }
-                    }
-
-                    if (activeLabel != null) {
-                        Text(stringResource(R.string.network_cert_selected, activeLabel), style = MaterialTheme.typography.bodySmall)
-                    } else {
-                        Text(stringResource(R.string.network_cert_none), style = MaterialTheme.typography.bodySmall)
-                    }
-
-                    if (clientCertUiError != null) {
-                        Text(clientCertUiError!!, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall,
-                            modifier = Modifier.announced(clientCertUiError!!))
-                    }
-
-                    ChoicePicker(
-                        label = stringResource(R.string.network_cert_format_label),
-                        choices = listOf(
-                            ClientCertFormat.PEM_BUNDLE to stringResource(R.string.network_cert_format_pem),
-                            ClientCertFormat.CERT_AND_KEY to stringResource(R.string.network_cert_format_crt_key),
-                            ClientCertFormat.PKCS12 to stringResource(R.string.network_cert_format_p12),
-                        ),
-                        current = certFormat,
-                        // The field names the format briefly; the menu describes each.
-                        shown = when (certFormat) {
-                            ClientCertFormat.PEM_BUNDLE -> stringResource(R.string.netedit_cert_pem)
-                            ClientCertFormat.CERT_AND_KEY -> stringResource(R.string.netedit_cert_crtkey)
-                            ClientCertFormat.PKCS12 -> "PKCS#12 (.p12/.pfx)"
-                        },
-                    ) {
-                        certFormat = it
-                        clearPendingCertSelection()
-                    }
-
-                    when (certFormat) {
-                        ClientCertFormat.PEM_BUNDLE -> {
-                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                KitButton(label = if (pendingPemUri == null) stringResource(R.string.network_cert_choose_pem) else stringResource(R.string.network_cert_replace_pem), onClick = { pickPem.launchPicker(ctx, arrayOf("*/*")) }, style = ButtonStyle.FILLED)
-                                KitButton(label = stringResource(R.string.network_clear), onClick = {
-                                        pendingPemUri = null
-                                        pendingPemLabel = null
-                                        pendingKeyPassword = ""
-                                        clientCertUiError = null
-                                    }, enabled = pendingPemUri != null)
-                            }
-                            Text(stringResource(R.string.network_cert_pem_hint), style = MaterialTheme.typography.bodySmall)
-                        }
-                        ClientCertFormat.CERT_AND_KEY -> {
-                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                KitButton(label = if (pendingCertUri == null) stringResource(R.string.network_cert_choose_crt) else stringResource(R.string.network_cert_replace_crt), onClick = { pickCrt.launchPicker(ctx, arrayOf("*/*")) }, style = ButtonStyle.FILLED)
-                                KitButton(label = if (pendingKeyUri == null) stringResource(R.string.network_cert_choose_key) else stringResource(R.string.network_cert_replace_key), onClick = { pickKey.launchPicker(ctx, arrayOf("*/*")) }, style = ButtonStyle.FILLED)
-                            }
-                            val certName = pendingCertLabel?.let { stringResource(R.string.network_cert_label, it) }
-                            val keyName = pendingKeyLabel?.let { stringResource(R.string.network_key_label, it) }
-                            if (certName != null) Text(certName, style = MaterialTheme.typography.bodySmall)
-                            if (keyName != null) Text(keyName, style = MaterialTheme.typography.bodySmall)
-                        }
-                        ClientCertFormat.PKCS12 -> {
-                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                KitButton(label = if (pendingPemUri == null) stringResource(R.string.network_cert_choose_p12) else stringResource(R.string.network_cert_replace_p12), onClick = { pickPem.launchPicker(ctx, arrayOf("*/*")) }, style = ButtonStyle.FILLED)
-                                KitButton(label = stringResource(R.string.network_clear), onClick = {
-                                        pendingPemUri = null
-                                        pendingPemLabel = null
-                                        pendingKeyPassword = ""
-                                        clientCertUiError = null
-                                    }, enabled = pendingPemUri != null)
-                            }
-                            if (pendingPemLabel != null) Text(
-                                stringResource(R.string.network_cert_label, pendingPemLabel!!),
-                                style = MaterialTheme.typography.bodySmall
-                            )
-                            Text(stringResource(R.string.network_cert_p12_hint), style = MaterialTheme.typography.bodySmall)
-                        }
-                    }
-
-                    // Hidden as typed, like every password, with Show to check it.
-                    KitField(
-                        value = pendingKeyPassword,
-                        onValueChange = { pendingKeyPassword = it },
-                        label = stringResource(R.string.network_key_password_label),
-                        kind = FieldKind.PASSWORD,
-                        imeAction = ImeAction.Done,
-                    )
-
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        KitButton(label = stringResource(R.string.ignore_remove), onClick = {
-                                clearPendingCertSelection()
-                                tlsClientCertLabel = ""
-                                removeClientCert = true
-                            }, enabled = (tlsClientCertId != null) || (activeLabel != null))
-                        KitButton(label = stringResource(R.string.network_undo_remove), onClick = {
-                                removeClientCert = false
-                                clientCertUiError = null
-                            }, enabled = removeClientCert)
-                    }
-                }
-            }
-			
-            CardSection(stringResource(R.string.network_section_autojoin), visible = shown(NetEditSection.AUTOJOIN)) {
-                Text(
-                    stringResource(R.string.network_autojoin_hint),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                KitField(
-                    value = autoJoinText,
-                    onValueChange = { autoJoinText = it },
-                    label = stringResource(R.string.network_section_autojoin),
-                    singleLine = false,
-                    minLines = 4,
-                )
-            }
-
-            CardSection(stringResource(R.string.network_section_postcmds), visible = shown(NetEditSection.POSTCMDS)) {
-                KitField(
-                    value = postDelayText,
-                    onValueChange = { postDelayText = it.filter { c -> c.isDigit() } },
-                    label = stringResource(R.string.network_command_delay_label),
-                    kind = FieldKind.NUMBER,
-                    hint = stringResource(R.string.network_command_delay_desc),
-                    imeAction = ImeAction.Done,
-                )
-
-                KitField(
-                    value = serviceAuthCommand,
-                    onValueChange = { serviceAuthCommand = it },
-                    label = stringResource(R.string.network_service_auth_label),
-                    hint = stringResource(R.string.network_service_auth_hint),
-                    singleLine = false,
-                )
-
-                Text(
-                    stringResource(R.string.network_postcmds_hint),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                KitField(
-                    value = autoCommandsText,
-                    onValueChange = { autoCommandsText = it },
-                    label = stringResource(R.string.network_section_postcmds),
-                    hint = stringResource(R.string.network_commands_hint),
-                    singleLine = false,
-                    minLines = 3,
-                )
-            }
-
-            CardSection(stringResource(R.string.network_section_proxy), visible = shown(NetEditSection.PROXY)) {
-                // Proxy type selector. SOCKS5 is the right pick for Tor (Orbot) and for any
-                // modern proxy; SOCKS4a is offered for legacy proxies. Both resolve the
-                // destination host at the proxy (remote DNS), which is what lets `.onion`
-                // hosts work and stops the IRC server hostname leaking to the local resolver.
-                ChoicePicker(
-                    label = stringResource(R.string.network_proxy_type_label),
-                    choices = listOf(
-                        ProxyType.NONE to stringResource(R.string.network_proxy_type_none),
-                        ProxyType.SOCKS5 to stringResource(R.string.network_proxy_type_socks5),
-                        ProxyType.SOCKS4A to stringResource(R.string.network_proxy_type_socks4a),
-                    ),
-                    current = proxyType,
-                ) { type ->
-                    val wasNone = proxyType == ProxyType.NONE
-                    proxyType = type
-                    proxyPortError = false
-                    // First time a proxy is turned on with empty fields, drop in
-                    // the Tor/Orbot defaults so the common case is one tap.
-                    if (wasNone && type != ProxyType.NONE && proxyHost.isBlank()) {
-                        proxyHost = "127.0.0.1"
-                        proxyPort = ProxyConfig.TOR_ORBOT_PORT.toString()
-                    }
-                }
-
-                AnimatedVisibility(visible = proxyType != ProxyType.NONE) {
-                    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                        // Quick presets for the two common local Tor SOCKS ports.
-                        Row(
-                            Modifier.fillMaxWidth().padding(top = 8.dp),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            AssistChip(
-                                modifier = Modifier.focusHighlight(),
-                                onClick = {
-                                    proxyType = ProxyType.SOCKS5
-                                    proxyHost = "127.0.0.1"
-                                    proxyPort = ProxyConfig.TOR_ORBOT_PORT.toString()
-                                    proxyPortError = false
-                                },
-                                label = { Text(stringResource(R.string.network_proxy_preset_orbot)) }
-                            )
-                            AssistChip(
-                                modifier = Modifier.focusHighlight(),
-                                onClick = {
-                                    proxyType = ProxyType.SOCKS5
-                                    proxyHost = "127.0.0.1"
-                                    proxyPort = ProxyConfig.TOR_BROWSER_PORT.toString()
-                                    proxyPortError = false
-                                },
-                                label = { Text(stringResource(R.string.network_proxy_preset_tor_browser)) }
-                            )
-                        }
-
-                        Row(
-                            Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(12.dp)
-                        ) {
-                            KitField(
-                                value = proxyHost,
-                                onValueChange = { proxyHost = it.trim() },
-                                label = stringResource(R.string.network_proxy_host_label),
-                                modifier = Modifier.weight(1f),
-                                kind = FieldKind.HOST,
-                                imeAction = ImeAction.Next,
-                            )
-                            KitField(
-                                value = proxyPort,
-                                onValueChange = {
-                                    proxyPort = it.filter { c -> c.isDigit() }
-                                    proxyPortError = false
-                                },
-                                label = stringResource(R.string.network_proxy_port_label),
-                                modifier = Modifier.weight(0.5f).focusRequester(proxyPortFocus),
-                                kind = FieldKind.NUMBER,
-                                error = if (proxyPortError) stringResource(R.string.netedit_port_range) else null,
-                                announceError = true,
-                                imeAction = ImeAction.Next,
-                            )
-                        }
-
-                        // RFC 1929 user/pass auth applies to SOCKS5 only. For SOCKS4a the
-                        // username is sent as the USERID field and the password is ignored.
-                        KitField(
-                            value = proxyUsername,
-                            onValueChange = { proxyUsername = it },
-                            label = stringResource(R.string.network_proxy_username_label),
-                            kind = FieldKind.PLAIN,
-                            imeAction = ImeAction.Next,
-                        )
-                        AnimatedVisibility(visible = proxyType == ProxyType.SOCKS5) {
-                            KitField(
-                                value = proxyPassword,
-                                onValueChange = { proxyPassword = it },
-                                label = stringResource(R.string.network_proxy_password_label),
-                                kind = FieldKind.PASSWORD,
-                                imeAction = ImeAction.Done,
-                            )
-                        }
-
-                        Text(
-                            stringResource(R.string.network_proxy_hint),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                }
-            }
-
-            CardSection(stringResource(R.string.network_section_encoding), visible = shown(NetEditSection.ENCODING)) {
-                val encodingText = EncodingHelper.ENCODING_DISPLAY_NAMES[encoding] ?: encoding
-                ChoicePicker(
-                    label = stringResource(R.string.network_encoding_label),
-                    choices = EncodingHelper.ENCODING_DISPLAY_NAMES.map { (key, label) -> key to label },
-                    current = encoding,
-                    shown = encodingText,
-                ) { encoding = it }
-                Text(
-                    when (encoding) {
-                        "auto" -> stringResource(R.string.network_encoding_auto_desc)
-                        "windows-1251" -> stringResource(R.string.network_encoding_cyrillic_desc)
-                        "UTF-8" -> stringResource(R.string.network_encoding_utf8_desc)
-                        else -> stringResource(R.string.network_encoding_manual_desc)
-                    },
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-
-            CardSection(stringResource(R.string.network_section_notifications), visible = shown(NetEditSection.NOTIFICATIONS)) {
-                SwitchRow(
-                    label = stringResource(R.string.network_notify_errors_label),
-                    checked = notifyOnErrors,
-                    onCheckedChange = { notifyOnErrors = it },
-                    description = stringResource(R.string.network_notify_errors_desc),
-                )
-
-                Text(
-                    stringResource(R.string.network_highlight_ignore_desc),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                KitField(
-                    value = highlightIgnoreText,
-                    onValueChange = { highlightIgnoreText = it },
-                    label = stringResource(R.string.network_highlight_ignore_label),
-                    placeholder = stringResource(R.string.network_highlight_ignore_hint),
-                    singleLine = false,
-                    minLines = 2,
-                )
-            }
-
-            CardSection(stringResource(R.string.network_section_ircv3), visible = shown(NetEditSection.IRCV3)) {
-                SwitchRow(
-                    label = stringResource(R.string.network_edit_advanced_caps),
-                    checked = showAdvancedCaps,
-                    onCheckedChange = { showAdvancedCaps = it },
-                )
-
-                AnimatedVisibility(visible = showAdvancedCaps) {
-                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        CapSwitch("message-tags", capMessageTags) { capMessageTags = it }
-                        CapSwitch("server-time", capServerTime) { capServerTime = it }
-                        CapSwitch("echo-message", capEcho) { capEcho = it }
-                        CapSwitch("labeled-response", capLabeled) { capLabeled = it }
-                        CapSwitch("batch", capBatch) { capBatch = it }
-                        // Not a capability: whether to honour the server's UTF8ONLY (005) token.
-                        CapSwitch("UTF8ONLY (005)", capUtf8Only) { capUtf8Only = it }
-
-                        HorizontalDivider(Modifier.padding(vertical = 8.dp))
-
-                        CapSwitch("account-notify", capAccountNotify) { capAccountNotify = it }
-                        CapSwitch("away-notify", capAwayNotify) { capAwayNotify = it }
-                        CapSwitch("chghost", capChghost) { capChghost = it }
-                        CapSwitch("extended-join", capExtendedJoin) { capExtendedJoin = it }
-                        CapSwitch("invite-notify", capInviteNotify) { capInviteNotify = it }
-                        CapSwitch("multi-prefix", capMultiPrefix) { capMultiPrefix = it }
-                        CapSwitch("userhost-in-names", capUserhostInNames) { capUserhostInNames = it }
-                        CapSwitch("setname", capSetname) { capSetname = it }
-
-                        HorizontalDivider(Modifier.padding(vertical = 8.dp))
-
-                        CapSwitch("draft/chathistory", capDraftHistory, alias = "chathistory") { capDraftHistory = it }
-                        CapSwitch("draft/event-playback", capDraftPlayback) { capDraftPlayback = it }
-                        CapSwitch("draft/relaymsg", capDraftRelaymsg) { capDraftRelaymsg = it }
-                        CapSwitch("draft/read-marker", capDraftReadMarker) { capDraftReadMarker = it }
-                        CapSwitch("draft/multiline", capMultiline, alias = "multiline") { capMultiline = it }
-                        CapSwitch("draft/channel-rename", capChannelRename) { capChannelRename = it }
-                        CapSwitch("draft/extended-monitor", capExtendedMonitor, alias = "extended-monitor") { capExtendedMonitor = it }
-                        CapSwitch("draft/message-redaction", capMessageRedaction, alias = "message-redaction") { capMessageRedaction = it }
-                        CapSwitch("draft/account-registration", capAccountRegistration) { capAccountRegistration = it }
-                        CapSwitch("draft/extended-isupport", capExtendedIsupport) { capExtendedIsupport = it }
-                        CapSwitch("draft/metadata-2", capMetadata2) { capMetadata2 = it }
-                        CapSwitch("draft/no-implicit-names", capNoImplicitNames, alias = "no-implicit-names") { capNoImplicitNames = it }
-                        CapSwitch("soju.im/FILEHOST uploads", capFilehostUploads) { capFilehostUploads = it }
-                        CapSwitch("draft/webpush", capWebPush, alias = "soju.im/webpush") { capWebPush = it }
-
-                        HorizontalDivider(Modifier.padding(vertical = 8.dp))
-
-                        CapSwitch("account-tag", capAccountTag) { capAccountTag = it }
-                        CapSwitch("typing", capTypingIndicator) { capTypingIndicator = it }
-                        CapSwitch("standard-replies", capStandardReplies, alias = "draft/standard-replies") { capStandardReplies = it }
-                        CapSwitch("pre-away", capPreAway, alias = "draft/pre-away") { capPreAway = it }
-                        CapSwitch("WHOX (005)", capWhox) { capWhox = it }
-
-                        if (isBouncer) {
-                            HorizontalDivider(Modifier.padding(vertical = 8.dp))
-                            Text(
-                                stringResource(R.string.network_edit_bouncer_caps),
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                            CapSwitch("soju.im/read", capSojuRead) { capSojuRead = it }
-                            CapSwitch("soju.im/no-implicit-names", capSojuNoImplicitNames) { capSojuNoImplicitNames = it }
-                        }
-                    }
-                }
-
-                if (!showAdvancedCaps) {
-                    Text(
-                        stringResource(R.string.network_edit_caps_hint),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-            }
+            ConnectionSection(
+                f,
+                visible = shown(NetEditSection.CONNECTION),
+                state = state,
+                onSave = onSave,
+                stsPolicyActive = stsPolicyActive,
+                onClearStsPolicy = onClearStsPolicy,
+                onSetAlwaysOn = onSetAlwaysOn,
+                onSetUpZncPush = onSetUpZncPush,
+                onShowZncPushCommands = onShowZncPushCommands,
+                onZncPushTool = onZncPushTool,
+                onPinSojuCert = onPinSojuCert,
+                onSojuCertCommand = onSojuCertCommand,
+                n0 = n0,
+                portFocus = portFocus,
+            )
+            IdentitySection(f, visible = shown(NetEditSection.IDENTITY), state = state)
+            AutoconnectSection(f, visible = shown(NetEditSection.AUTOCONNECT))
+            SaslSection(f, visible = shown(NetEditSection.SASL), n0 = n0)
+            TlsCertSection(
+                f,
+                visible = shown(NetEditSection.TLS_CERT),
+                state = state,
+                onCertFingerprint = onCertFingerprint,
+                onAddCertToServices = onAddCertToServices,
+                accountServiceFor = accountServiceFor,
+                n0 = n0,
+                pickPem = pickPem,
+                pickCrt = pickCrt,
+                pickKey = pickKey,
+            )
+            AutojoinSection(f, visible = shown(NetEditSection.AUTOJOIN))
+            PostCommandsSection(f, visible = shown(NetEditSection.POSTCMDS))
+            ProxySection(f, visible = shown(NetEditSection.PROXY), proxyPortFocus = proxyPortFocus)
+            EncodingSection(f, visible = shown(NetEditSection.ENCODING))
+            NotificationsSection(f, visible = shown(NetEditSection.NOTIFICATIONS))
+            Ircv3Section(f, visible = shown(NetEditSection.IRCV3))
 
                     Spacer(Modifier.height(32.dp))
                 }
@@ -1594,27 +401,12 @@ fun NetworkEditScreen(
     }
 }
 
-@Composable
-private fun CapSwitch(
-    label: String,
-    checked: Boolean,
-    alias: String? = null,
-    onCheckedChange: (Boolean) -> Unit
-) {
-    SwitchRow(
-        label = label,
-        checked = checked,
-        onCheckedChange = onCheckedChange,
-        description = alias?.let { stringResource(R.string.network_edit_cap_also, it) },
-    )
-}
-
 /**
  * Titled card holding one group of fields. Renders nothing when [visible] is false,
  * which is how the editor shows a single section at a time.
  */
 @Composable
-private fun CardSection(
+internal fun CardSection(
     title: String,
     visible: Boolean = true,
     content: @Composable () -> Unit
@@ -1628,76 +420,5 @@ private fun CardSection(
             Heading(title, style = MaterialTheme.typography.titleMedium, fontWeight = null)
             content()
         }
-    }
-}
-
-/**
- * The ECDSA login key for [networkId]: made in the background the first time, its public key
- * shown, and the NickServ command that registers it copied with one button.
- */
-@Composable
-private fun EcdsaKeyPanel(networkId: String) {
-    val ctx = LocalContext.current
-    var publicKey by remember(networkId) { mutableStateOf<String?>(null) }
-    LaunchedEffect(networkId) {
-        publicKey = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-            runCatching { com.boxlabs.hexdroid.SaslEcdsaKeys.ensure(networkId) }
-            com.boxlabs.hexdroid.SaslEcdsaKeys.publicKey(networkId)
-        }
-    }
-    Text(
-        stringResource(R.string.netedit_ecdsa_help),
-        style = MaterialTheme.typography.bodySmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant
-    )
-    val key = publicKey
-    if (key != null) {
-        Text(stringResource(R.string.netedit_ecdsa_key_label), style = MaterialTheme.typography.labelSmall)
-        androidx.compose.foundation.text.selection.SelectionContainer {
-            Text(key, style = MaterialTheme.typography.bodyMedium.copy(fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace))
-        }
-        KitButton(
-            label = stringResource(R.string.netedit_ecdsa_copy),
-            onClick = {
-                copyText(ctx, "/msg NickServ SET PUBKEY $key", "NickServ")
-            },
-            modifier = Modifier.fillMaxWidth(),
-        )
-    }
-}
-
-/**
- * Set up push notifications' choice: ZNC's push module for this network alone, or loaded once
- * for the ZNC account, covering all its networks, those added later too.
- */
-@Composable
-private fun ZncPushModeDialog(
-    recommendAccount: Boolean,
-    onDismiss: () -> Unit,
-    onSetUp: (com.boxlabs.hexdroid.ZncPushMode) -> Unit,
-    onShowCommands: (com.boxlabs.hexdroid.ZncPushMode) -> Unit,
-) {
-    var mode by rememberSaveable {
-        mutableStateOf(if (recommendAccount) com.boxlabs.hexdroid.ZncPushMode.USER else com.boxlabs.hexdroid.ZncPushMode.NETWORK)
-    }
-    val accountLabel = stringResource(R.string.network_znc_push_mode_user)
-    KitDialog(
-        title = stringResource(R.string.network_znc_push),
-        onDismiss = onDismiss,
-        // The same steps, to send by hand, for a ZNC that answers in another language.
-        secondary = DialogAction(stringResource(R.string.network_znc_push_show_commands)) { onShowCommands(mode) },
-        confirm = DialogAction(stringResource(R.string.network_znc_push_start)) { onSetUp(mode) },
-    ) {
-        Text(stringResource(R.string.network_znc_push_dialog_note))
-        RadioGroup(
-            choices = listOf(
-                Choice(com.boxlabs.hexdroid.ZncPushMode.NETWORK, stringResource(R.string.network_znc_push_mode_network), stringResource(R.string.network_znc_push_mode_network_desc)),
-                Choice(com.boxlabs.hexdroid.ZncPushMode.USER,
-                    if (recommendAccount) stringResource(R.string.network_znc_push_recommended, accountLabel) else accountLabel,
-                    stringResource(R.string.network_znc_push_mode_user_desc)),
-            ),
-            selected = mode,
-            onSelect = { mode = it },
-        )
     }
 }

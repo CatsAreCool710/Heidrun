@@ -185,7 +185,7 @@ class HexParser(source: String) {
 
     /**
      * The mIRC header form `<level>:<EVENT>:<match>:<target>:`, for scripts pasted from mIRC. The
-     * level, and any prefix such as `@` or `!`, is accepted and ignored; HexDroid has no user
+     * level, and any prefix such as `@` or `!`, is accepted and ignored; Heydrun has no user
      * levels. For TEXT, ACTION and NOTICE the match text is everything between the event and the
      * last field (so it may contain colons) and the last field is the target. Channel events take
      * the target as their channel list. Null when [header] isn't in this form, so the native

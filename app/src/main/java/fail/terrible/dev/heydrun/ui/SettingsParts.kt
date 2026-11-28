@@ -726,7 +726,7 @@ internal fun themeColorLabel(c: ThemeColor): String = stringResource(
 )
 
 /**
- * Accent colour swatches: the HexDroid blue, the wallpaper's colours on Android 12 and later,
+ * Accent colour swatches: Heydrun's blue, the wallpaper's colours on Android 12 and later,
  * the presets, and a custom colour from the colour wheel.
  */
 @Composable

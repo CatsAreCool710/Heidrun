@@ -320,7 +320,7 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
                 from = ev.from,
                 // +draft/channel-context: a PM sent from a channel's context carries the
                 // channel name; annotate the line so the recipient sees what it relates
-                // to (hexdroid keeps PMs in their own buffer rather than rerouting them).
+                // to (Heydrun keeps PMs in their own buffer rather than rerouting them).
                 text = if (ev.isPrivate && ev.channelContext != null) "[${ev.channelContext}] $shownText" else shownText,
                 isAction = ev.isAction,
                 isHighlight = highlight,

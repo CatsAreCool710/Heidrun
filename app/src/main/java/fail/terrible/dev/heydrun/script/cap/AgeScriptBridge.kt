@@ -1,5 +1,7 @@
 /*
- * HexDroid — AgeScriptBridge
+ * Heydrun, an accessible IRC client for Android, based on HexDroid
+ * Copyright (C) 2026 boxlabs
+ * Copyright (C) 2026 Heydrun contributors
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by

@@ -27,7 +27,7 @@ import kotlinx.coroutines.launch
 /** How often the background idle time is checked. */
 private const val AUTO_AWAY_TICK_MS = 60_000L
 
-/** True while HexDroid is on screen: the app, an open bubble, or the floating window. */
+/** True while Heydrun is on screen: the app, an open bubble, or the floating window. */
 private fun IrcViewModel.inUseForAutoAway(): Boolean =
     AppVisibility.isForeground || bubblesShowing.isNotEmpty() || FloatingWindow.isShowing
 
@@ -54,7 +54,7 @@ internal fun IrcViewModel.onAutoAwayInteraction() {
     if (!AppVisibility.isForeground) startAutoAwayTimer()
 }
 
-/** Waits until HexDroid has been off screen for the set time, then marks every network away. */
+/** Waits until Heydrun has been off screen for the set time, then marks every network away. */
 private fun IrcViewModel.startAutoAwayTimer() {
     autoAwayJob?.cancel()
     autoAwayJob = null

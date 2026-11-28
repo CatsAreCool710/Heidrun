@@ -604,7 +604,7 @@ class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
 
         // draft/metadata-2: user/channel key-value metadata (display names, avatars).
         // The spec REQUIRES the batch capability, and forbids requesting metadata-notify
-        // alongside it (hexdroid never requests the deprecated metadata-notify at all).
+        // alongside it (Heydrun never requests the deprecated metadata-notify at all).
         // Draft name only, same MUST NOT-unprefixed clause as the other WIP specs.
         if (config.capPrefs.metadata2 && config.capPrefs.batch) req += "draft/metadata-2"
 
@@ -788,7 +788,7 @@ class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
                     // authcid fallback when none is set explicitly: the connection username, then
                     // the nick. An empty authcid is rejected by most servers. For bouncers the
                     // username is the bouncer login, which SASL must use; for direct servers it
-                    // usually matches the nick anyway. The literal default username ("hexdroid")
+                    // usually matches the nick anyway. The literal default username ("heydrun")
                     // counts as unset, so a profile that never changed it authenticates as the
                     // nick. effectiveAuthIdentity then appends /network and @clientid as the
                     // bouncer kind requires.

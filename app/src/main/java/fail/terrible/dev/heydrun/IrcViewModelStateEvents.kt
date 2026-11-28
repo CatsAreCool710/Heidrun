@@ -709,7 +709,7 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
         }
 
         is IrcEvent.CtcpRequest -> {
-            // Scripts only: HexDroid answers the CTCPs it knows itself. Ignored nicks never
+            // Scripts only: Heydrun answers the CTCPs it knows itself. Ignored nicks never
             // reach scripts, as for messages and notices.
             if (!ev.isHistory && !isIgnoredSender(netId, ev.from, IgnoreType.CTCP)) {
                 val inChannel = isChannelOnNet(netId, ev.target)

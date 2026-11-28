@@ -78,12 +78,27 @@ internal fun IrcViewModel.alert(
 ) {
     if (AppVisibility.isForeground) {
         if (inAppSound) event.sound?.let { playAppSound(it, detail) }
+        // The sound alone doesn't say who or where. With Announce mentions from other buffers on,
+        // the screen reader says it too, as it does mentions, when its buffer isn't on screen;
+        // being kicked always, as that line is otherwise read only with event lines read aloud.
+        val s = _state.value.settings
+        if (event in ANNOUNCED_ALERTS && s.announceOtherConversations && !dndOn(s.dndUntilMs) &&
+            (event == AlertEvent.KICKED || buffer == null || !isBufferInView(bufKey(netId, buffer)))
+        ) {
+            speakNow(if (text.isBlank()) title else "$title. $text")
+        }
         return
     }
     if (!_state.value.settings.notificationsEnabled) return
     if (buffer != null && isBufferMuted(bufKey(netId, buffer))) return
     runCatching { notifier.notifyAlert(event, netId, buffer, title, text, key, join) }
 }
+
+/** Alerts said aloud while Heydrun is open; connection, login and reaction alerts say themselves. */
+private val ANNOUNCED_ALERTS = setOf(
+    AlertEvent.KICKED, AlertEvent.INVITED, AlertEvent.NOTIFY_ONLINE, AlertEvent.NOTIFY_OFFLINE,
+    AlertEvent.TRANSFER_FAILED,
+)
 
 /** The name a network is shown by, for alert titles. */
 internal fun IrcViewModel.networkDisplayName(netId: String): String =

@@ -39,14 +39,14 @@ class OnePlaceTest {
 
     @Test
     fun clipboardIsWrittenByCopyText() {
-        assertEquals(mapOf("ui/KitStructure.kt" to 1), count(Regex("""setPrimaryClip|setClipEntry""")))
+        assertEquals(mapOf("ui/KitFeedback.kt" to 1), count(Regex("""setPrimaryClip|setClipEntry""")))
     }
 
     /** copyText's confirmation before Android 13, a launch with no app to open, and the floating window refused. */
     @Test
     fun toastsOnlyWhereNoScreenCanSpeak() {
         assertEquals(
-            mapOf("MainActivity.kt" to 1, "ui/KitStructure.kt" to 1, "ui/SafeLaunch.kt" to 2),
+            mapOf("MainActivity.kt" to 1, "ui/KitFeedback.kt" to 1, "ui/SafeLaunch.kt" to 2),
             count(Regex("""Toast\.makeText""")),
         )
     }

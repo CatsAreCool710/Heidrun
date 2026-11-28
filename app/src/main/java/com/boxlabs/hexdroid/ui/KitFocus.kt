@@ -37,6 +37,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -402,4 +403,22 @@ private fun pageKey(ev: KeyEvent, scroll: (Float) -> Unit): Boolean {
         Key.PageUp -> { scroll(-1f); true }
         else -> false
     }
+}
+
+/**
+ * Keeps a screen reader's place when the control just used goes away, such as an Import button
+ * that turns into "Imported": put [target] on the neighbour that should take focus, and call
+ * [request] from the action. Focus moves there once the screen has redrawn.
+ */
+class Refocus internal constructor(private val requester: FocusRequester, private val bump: () -> Unit) {
+    val target: Modifier get() = Modifier.focusRequester(requester)
+    fun request() = bump()
+}
+
+@Composable
+fun rememberRefocus(): Refocus {
+    val requester = remember { FocusRequester() }
+    var asks by remember { mutableIntStateOf(0) }
+    LaunchedEffect(asks) { if (asks > 0) runCatching { requester.requestFocus() } }
+    return remember { Refocus(requester) { asks++ } }
 }

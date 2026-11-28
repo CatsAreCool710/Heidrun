@@ -105,7 +105,7 @@ fun KitDialog(
             ) {
                 FormScope(tried).content()
                 // Said as it appears, once the button was pressed with something missing.
-                blocked?.let { Text(it, color = MaterialTheme.colorScheme.error, modifier = Modifier.announcedError(it)) }
+                blocked?.let { Text(it, color = MaterialTheme.colorScheme.error, modifier = Modifier.announced(it)) }
             }
         },
         confirmButton = { confirm?.let { c -> DialogButton(c, first = !contentTakesFocus && !c.destructive) { press(c) } } },
@@ -211,7 +211,7 @@ fun ChoiceDialog(
                         androidx.compose.material3.CircularProgressIndicator(
                             Modifier.size(20.dp).clearAndSetSemantics {}, strokeWidth = 2.dp,
                         )
-                        Text(busy, modifier = Modifier.announcedError(busy))
+                        Text(busy, modifier = Modifier.announced(busy))
                     }
                 } else {
                     choices.forEachIndexed { i, c ->

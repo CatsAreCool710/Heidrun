@@ -143,7 +143,7 @@ fun RegistrationDialog(
                     Text(
                         successText,
                         style = MaterialTheme.typography.bodyMedium,
-                        modifier = Modifier.announcedError(successText),
+                        modifier = Modifier.announced(successText),
                     )
                     reg?.message?.let {
                         Text(it, style = MaterialTheme.typography.bodySmall,
@@ -159,7 +159,7 @@ fun RegistrationDialog(
                     Text(
                         verifyText,
                         style = MaterialTheme.typography.bodyMedium,
-                        modifier = Modifier.announcedError(verifyText),
+                        modifier = Modifier.announced(verifyText),
                     )
                     KitField(
                         value = code,
@@ -178,7 +178,7 @@ fun RegistrationDialog(
                             failedText,
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.error,
-                            modifier = Modifier.announcedError(failedText),
+                            modifier = Modifier.announced(failedText),
                         )
                     }
                     Text(

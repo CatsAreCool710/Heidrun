@@ -606,7 +606,7 @@ internal fun ChatComposer(
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f)
-                        .announcedError(stringResource(R.string.chat_replying_to, replyText)),
+                        .announced(stringResource(R.string.chat_replying_to, replyText)),
                 )
                 IconButton(
                     onClick = { pendingReply = null },

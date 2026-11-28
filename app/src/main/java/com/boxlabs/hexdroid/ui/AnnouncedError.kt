@@ -36,13 +36,13 @@ import kotlinx.coroutines.delay
  * screen reader reads it out. Its text is set as the contentDescription too, since a live region
  * is only read reliably that way (issue 225780131).
  */
-fun Modifier.announcedError(text: String): Modifier = semantics {
+fun Modifier.announced(text: String): Modifier = semantics {
     contentDescription = text
     liveRegion = LiveRegionMode.Polite
 }
 
 /**
- * Like [announcedError], for text that changes as the user types, such as a count of search
+ * Like [announced], for text that changes as the user types, such as a count of search
  * results: read out only once it has stayed the same for [settleMs], so it doesn't talk over
  * every keystroke. Android asks live regions not to be used for content that updates often.
  */

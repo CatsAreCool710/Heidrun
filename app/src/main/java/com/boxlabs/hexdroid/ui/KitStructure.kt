@@ -114,56 +114,6 @@ private fun androidx.compose.ui.semantics.SemanticsPropertyReceiver.menuSemantic
     if (open) collapse { set(false); true } else expand { set(true); true }
 }
 
-/**
- * Keeps a screen reader's place when the control just used goes away, such as an Import button
- * that turns into "Imported": put [target] on the neighbour that should take focus, and call
- * [request] from the action. Focus moves there once the screen has redrawn.
- */
-class Refocus internal constructor(private val requester: FocusRequester, private val bump: () -> Unit) {
-    val target: Modifier get() = Modifier.focusRequester(requester)
-    fun request() = bump()
-}
 
-@Composable
-fun rememberRefocus(): Refocus {
-    val requester = remember { FocusRequester() }
-    var asks by remember { mutableIntStateOf(0) }
-    LaunchedEffect(asks) { if (asks > 0) runCatching { requester.requestFocus() } }
-    return remember { Refocus(requester) { asks++ } }
-}
 
-/**
- * Tells the user something from a screen, as the view model's feedback does: a snackbar, read as a
- * polite live region, or a toast while Heydrun is in the background. Use it for what isn't
- * already plain on screen, in place of a toast or announceForAccessibility, which Android 16
- * deprecates and readers may ignore.
- */
-val LocalFeedback = androidx.compose.runtime.staticCompositionLocalOf<(String) -> Unit> { {} }
 
-/**
- * Copies [text], named [label] for the clipboard. [sensitive] text, such as a key or a password,
- * is marked so Android 13 and later leave it out of the clipboard preview. Those versions confirm
- * the copy themselves; before them, [confirmation] is shown, unless null because the caller says
- * so itself. Returns whether it was copied.
- */
-fun copyText(
-    ctx: android.content.Context,
-    text: String,
-    label: String = "",
-    sensitive: Boolean = false,
-    confirmation: String? = ctx.getString(com.boxlabs.hexdroid.R.string.copied),
-): Boolean {
-    val cm = ctx.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as? android.content.ClipboardManager ?: return false
-    val clip = android.content.ClipData.newPlainText(label, text)
-    if (sensitive) {
-        clip.description.extras = android.os.PersistableBundle().apply {
-            // ClipDescription.EXTRA_IS_SENSITIVE, which Android 13 named; earlier ones read the same key.
-            putBoolean("android.content.extra.IS_SENSITIVE", true)
-        }
-    }
-    if (runCatching { cm.setPrimaryClip(clip) }.isFailure) return false
-    if (confirmation != null && android.os.Build.VERSION.SDK_INT < 33) {
-        android.widget.Toast.makeText(ctx, confirmation, android.widget.Toast.LENGTH_SHORT).show()
-    }
-    return true
-}

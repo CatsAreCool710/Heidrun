@@ -273,7 +273,7 @@ fun ListScreen(
                             Text(
                                 msg,
                                 style = MaterialTheme.typography.bodySmall,
-                                modifier = Modifier.weight(1f).announcedError(msg),
+                                modifier = Modifier.weight(1f).announced(msg),
                             )
                             KitButton(label = stringResource(R.string.list_retry), onClick = { onRefresh(minUsers, maxUsers) }, modifier = Modifier.focusHighlight(), style = ButtonStyle.TEXT)
                         }

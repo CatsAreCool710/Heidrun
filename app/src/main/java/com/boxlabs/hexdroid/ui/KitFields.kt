@@ -18,7 +18,9 @@
 
 package com.boxlabs.hexdroid.ui
 
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.MaterialTheme
@@ -33,12 +35,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.unit.dp
 import com.boxlabs.hexdroid.R
 
 /**
@@ -113,7 +117,7 @@ fun KitField(
         isError = error != null,
         supportingText = when {
             // Read out as it appears when it follows a button press, as focus isn't on the field then.
-            error != null -> ({ Text(error, modifier = if (announceError) Modifier.announcedError(error) else Modifier) })
+            error != null -> ({ Text(error, modifier = if (announceError) Modifier.announced(error) else Modifier) })
             // The count, read as "12 of 32 characters".
             maxLength != null -> ({ SupportingTextWithCount(hint, value.length, maxLength) })
             hint != null -> ({ Text(hint) })
@@ -178,4 +182,22 @@ fun KitNumberField(
         onImeAction = { focusManager.clearFocus() },
         enabled = enabled,
     )
+}
+
+/**
+ * A text field's supporting line with a character count at its end, as Material's counter, so
+ * the limit is stated before it's reached. The count is read as "37 of 200 characters".
+ */
+@Composable
+internal fun SupportingTextWithCount(help: String?, count: Int, max: Int) {
+    val spoken = stringResource(R.string.char_count, count, max)
+    Row(Modifier.fillMaxWidth()) {
+        Text(help.orEmpty(), modifier = Modifier.weight(1f))
+        Text(
+            "$count/$max",
+            modifier = Modifier
+                .padding(start = 8.dp)
+                .semantics { contentDescription = spoken },
+        )
+    }
 }

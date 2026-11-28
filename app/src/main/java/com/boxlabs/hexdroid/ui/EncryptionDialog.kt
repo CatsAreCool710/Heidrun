@@ -388,7 +388,7 @@ fun EncryptionDialog(
                 regenText,
                  style = MaterialTheme.typography.bodySmall,
                  color = MaterialTheme.colorScheme.error,
-                 modifier = Modifier.announcedError(regenText),
+                 modifier = Modifier.announced(regenText),
             )
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                 KitButton(label = stringResource(R.string.cancel), onClick = { pendingRegen = false }, modifier = Modifier.weight(1f))
@@ -407,7 +407,7 @@ fun EncryptionDialog(
                 clearText,
                  style = MaterialTheme.typography.bodySmall,
                  color = MaterialTheme.colorScheme.error,
-                 modifier = Modifier.announcedError(clearText),
+                 modifier = Modifier.announced(clearText),
             )
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                 KitButton(label = stringResource(R.string.cancel), onClick = { pendingClear = false }, modifier = Modifier.weight(1f))

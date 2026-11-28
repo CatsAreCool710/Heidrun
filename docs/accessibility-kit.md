@@ -10,12 +10,13 @@ For developers. Heydrun's screens are built from a small set of shared parts, so
 | `KitDialog`, `DialogAction`, `ConfirmDialog`, `InfoDialog` | Every dialog, asking before what's hard to undo, and showing something with only Close | `ui/KitDialogs.kt` |
 | `KitButton`, `ButtonStyle`, `StepButton`, `ActionRow` | Every button, a − or + that steps a value, and every row that does one thing | `ui/KitButtons.kt` |
 | `KitField`, `FieldKind`, `Modifier.fieldError` | Every text field, and the error of one that can't be a `KitField` | `ui/KitFields.kt` |
-| `Heading`, `MenuButton`, `ActionsMenuButton`, `Refocus` | Section titles, menus, keeping focus in place | `ui/KitStructure.kt` |
-| `feedback()`, `LocalFeedback` | Telling the user what happened, from the view model or a screen | `IrcViewModelFeedback.kt`, `ui/KitStructure.kt` |
-| `copyText()` | Copying, with keys and passwords marked sensitive | `ui/KitStructure.kt` |
+| `Heading`, `MenuButton`, `ActionsMenuButton` | Titles and menus | `ui/KitStructure.kt` |
+| `feedback()`, `LocalFeedback` | Telling the user what happened, from the view model or a screen | `IrcViewModelFeedback.kt`, `ui/KitFeedback.kt` |
+| `copyText()` | Copying, with keys and passwords marked sensitive | `ui/KitFeedback.kt` |
 | `bufferKey`, `splitBufferKey`, `NetConnState.fold`, `sameName` | Buffer keys, and comparing names by the server's CASEMAPPING | `UiState.kt`, `IrcViewModelUsers.kt` |
 | `launchLogged` | Background sends and saves, failures logged rather than lost | `IrcViewModelLaunch.kt` |
-| `focusHighlight`, `secretTransformation`, `dropdownSemantics` | Already shared, used by the parts above | `ui/TvFocus.kt`, `ui/SecretField.kt`, `ui/DropdownSemantics.kt` |
+| `focusHighlight`, `tvInitialFocus`, `Refocus`, `Modifier.announced` | Focus, where it starts and where it goes back to, and text read as it appears | `ui/KitFocus.kt`, `ui/AnnouncedError.kt` |
+| `secretTransformation`, `dropdownSemantics` | Used by the parts above | `ui/SecretField.kt`, `ui/DropdownSemantics.kt` |
 
 ## Rules
 

@@ -547,7 +547,7 @@ fun NetworkEditScreen(
                     color = MaterialTheme.colorScheme.error,
                     style = MaterialTheme.typography.bodyMedium,
                     // Read out when saving fails, so Save doesn't seem to do nothing.
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp).announcedError(it)
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp).announced(it)
                 )
             }
 
@@ -1225,7 +1225,7 @@ fun NetworkEditScreen(
 
                     if (clientCertUiError != null) {
                         Text(clientCertUiError!!, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall,
-                            modifier = Modifier.announcedError(clientCertUiError!!))
+                            modifier = Modifier.announced(clientCertUiError!!))
                     }
 
                     ChoicePicker(

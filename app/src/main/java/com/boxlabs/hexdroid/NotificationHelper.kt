@@ -44,6 +44,12 @@ class NotificationHelper(private val ctx: Context) {
     private fun post(id: Int, notification: Notification) = post(null, id, notification)
 
     companion object {
+        /**
+         * Nicks let through Do not disturb. Their conversation notifications mark the sender
+         * important, which Android uses for priority conversations.
+         */
+        @Volatile var importantNicks: Set<String> = emptySet()
+
         /** Set once the channels exist; they persist, so later calls can skip creating them. */
         @Volatile private var channelsReady = false
 
@@ -975,6 +981,7 @@ class NotificationHelper(private val ctx: Context) {
         Person.Builder()
             .setName(nick)
             .setKey(personKey(networkId, nick))
+            .setImportant(importantNicks.any { it.equals(nick, ignoreCase = true) })
             .setIcon(IconCompat.createWithBitmap(avatarFor(networkId, nick, missing)))
             .build()
 

@@ -946,6 +946,7 @@ class IrcViewModel(
                 val st = _state.value
                 // Once the saved settings are in: a Do not disturb left on picks up its timer.
                 if (!st.settingsLoaded) launch { resumeDnd() }
+                NotificationHelper.importantNicks = s.dndAllowNicks.toSet()
                 val applyDefaults = st.settings == UiSettings()
                 // When the user re-picks the log folder (even to the same URI), give
                 // LogWriter's "unreadable" cache for that URI a fresh shot - re-picking

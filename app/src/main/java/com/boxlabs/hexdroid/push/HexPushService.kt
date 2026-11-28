@@ -186,6 +186,9 @@ class HexPushService : PushService() {
         // the connection, it just raises no alert.
         if (policy.mutesNick(netId, from)) return
         if (policy.mutesBuffer(netId, buffer)) return
+        // Heydrun's Do not disturb: still posted, but without sound or vibration.
+        val dndQuiet = policy.dndHolds(from, isPrivate = !isChannel)
+        com.boxlabs.hexdroid.NotificationHelper.importantNicks = policy.dndAllowNicks
 
         val posted = if (isChannel) {
             if (!policy.notifyHighlights) return
@@ -200,6 +203,7 @@ class HexPushService : PushService() {
                 msgAnchor = msgAnchor,
                 networkName = netName,
                 body = text,
+                silent = dndQuiet,
             )
         } else {
             if (!policy.notifyPrivateMessages) return
@@ -213,12 +217,13 @@ class HexPushService : PushService() {
                 msgAnchor = msgAnchor,
                 networkName = netName,
                 body = text,
+                silent = dndQuiet,
             )
         }
 
         // Nothing was posted when the connection had already notified for this message,
         // and buzzing for it would be the second alert the dedupe exists to prevent.
-        if (posted && policy.vibrate) {
+        if (posted && policy.vibrate && !dndQuiet) {
             vibrateForHighlight(applicationContext, policy.vibrateIntensity)
         }
     }

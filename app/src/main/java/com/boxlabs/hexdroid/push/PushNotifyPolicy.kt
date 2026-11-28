@@ -45,6 +45,9 @@ object PushNotifyPolicy {
     private const val KEY_MUTED_UNTIL = "muted_until"
     private const val KEY_BUBBLES = "bubbles"
     private const val KEY_BG_STREAM = "background_stream"
+    private const val KEY_DND_UNTIL = "dnd_until"
+    private const val KEY_DND_PRIVATE = "dnd_private"
+    private const val KEY_DND_NICKS = "dnd_nicks"
 
     /**
      * The gate a pushed message passes through, with the highlight-ignore masks of every
@@ -62,7 +65,16 @@ object PushNotifyPolicy {
         val mutedBuffers: Set<String> = emptySet(),
         /** Buffers muted for a while, with the time (epoch ms) each mute ends. */
         val mutedUntil: Map<String, Long> = emptyMap(),
+        /** Heydrun's Do not disturb, as UiSettings has it. */
+        val dndUntilMs: Long = 0L,
+        val dndAllowPrivate: Boolean = false,
+        val dndAllowNicks: Set<String> = emptySet(),
     ) {
+        /** Whether Do not disturb keeps a message from [from] quiet: posted, without sound or vibration. */
+        fun dndHolds(from: String?, isPrivate: Boolean, nowMs: Long = System.currentTimeMillis()): Boolean =
+            com.boxlabs.hexdroid.dndOn(dndUntilMs, nowMs) &&
+                !com.boxlabs.hexdroid.dndLetsThrough(dndAllowPrivate, dndAllowNicks, from, isPrivate)
+
         /**
          * True when [nick] is muted for [netId]. An empty [netId] (push not attributable to a
          * network) applies every network's masks.
@@ -115,6 +127,9 @@ object PushNotifyPolicy {
             )
             .putBoolean(KEY_SOUND, settings.playSoundOnHighlight)
             .putBoolean(KEY_VIBRATE, settings.vibrateOnHighlight)
+            .putLong(KEY_DND_UNTIL, settings.dndUntilMs)
+            .putBoolean(KEY_DND_PRIVATE, settings.dndAllowPrivate)
+            .putStringSet(KEY_DND_NICKS, settings.dndAllowNicks.toSet())
             .putString(KEY_INTENSITY, settings.vibrateIntensity.name)
             .putString(KEY_MASKS, masks.toString())
             .putStringSet(KEY_MUTED_BUFFERS, channelPrefs.filterValues { it.muted }.keys.toSet())
@@ -181,6 +196,9 @@ object PushNotifyPolicy {
             muteMasks = masks,
             mutedBuffers = runCatching { p.getStringSet(KEY_MUTED_BUFFERS, null)?.toSet() }.getOrNull().orEmpty(),
             mutedUntil = decodeMutedUntil(p.getString(KEY_MUTED_UNTIL, null)),
+            dndUntilMs = p.getLong(KEY_DND_UNTIL, 0L),
+            dndAllowPrivate = p.getBoolean(KEY_DND_PRIVATE, false),
+            dndAllowNicks = runCatching { p.getStringSet(KEY_DND_NICKS, null)?.toSet() }.getOrNull().orEmpty(),
         )
     }
 }

@@ -1,0 +1,130 @@
+/*
+* HexDroidIRC - An IRC Client for Android
+* Copyright (C) 2026 boxlabs
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*
+* You should have received a copy of the GNU General Public License
+* along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+package com.boxlabs.hexdroid.ui
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+
+/** How a [KitButton] looks: [FILLED] for a screen's main action, [OUTLINED] for others, [TEXT] in bars and dialogs. */
+enum class ButtonStyle { FILLED, OUTLINED, TEXT }
+
+/**
+ * The app's button. It has the focus outline, an outline that shows on a card as well as on the
+ * background, and, when [destructive], the error colour. [description] is what a screen reader
+ * says in place of [label] when the label alone doesn't say enough, such as "Import, libera" for
+ * a row's Import; it should start with [label], so voice control can still say what's shown.
+ */
+@Composable
+fun KitButton(
+    label: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    style: ButtonStyle = ButtonStyle.OUTLINED,
+    destructive: Boolean = false,
+    enabled: Boolean = true,
+    description: String? = null,
+    icon: ImageVector? = null,
+) {
+    val m = modifier.focusHighlight(RoundedCornerShape(50))
+        .then(if (description != null) Modifier.semantics { contentDescription = description } else Modifier)
+    val error = MaterialTheme.colorScheme.error
+    val content: @Composable () -> Unit = {
+        if (icon != null) {
+            // Only a picture: the label says what it does.
+            Icon(icon, contentDescription = null, modifier = Modifier.size(18.dp))
+            Spacer(Modifier.width(8.dp))
+        }
+        Text(label)
+    }
+    when (style) {
+        ButtonStyle.FILLED -> Button(
+            onClick = onClick, modifier = m, enabled = enabled,
+            colors = if (destructive) ButtonDefaults.buttonColors(containerColor = error, contentColor = MaterialTheme.colorScheme.onError)
+            else ButtonDefaults.buttonColors(),
+        ) { content() }
+        ButtonStyle.OUTLINED -> OutlinedButton(
+            onClick = onClick, modifier = m, enabled = enabled,
+            // Material's default outline is barely darker than a card behind it.
+            border = BorderStroke(1.dp, if (destructive) error else MaterialTheme.colorScheme.outline),
+            colors = if (destructive) ButtonDefaults.outlinedButtonColors(contentColor = error) else ButtonDefaults.outlinedButtonColors(),
+        ) { content() }
+        ButtonStyle.TEXT -> TextButton(
+            onClick = onClick, modifier = m, enabled = enabled,
+            colors = if (destructive) ButtonDefaults.textButtonColors(contentColor = error) else ButtonDefaults.textButtonColors(),
+        ) { content() }
+    }
+}
+
+/**
+ * A full-width row that does one thing when chosen, such as an item in an actions sheet or a
+ * link on the About screen: [label], with [description] below it and an [icon] before it, both
+ * read as part of the row. [destructive] marks one that deletes or can't be undone.
+ */
+@Composable
+fun ActionRow(
+    label: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    description: String? = null,
+    icon: ImageVector? = null,
+    destructive: Boolean = false,
+    enabled: Boolean = true,
+) {
+    val color = if (destructive) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface
+    Row(
+        modifier.fillMaxWidth().heightIn(min = 48.dp).focusHighlight(RoundedCornerShape(8.dp))
+            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
+            .padding(horizontal = 12.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        if (icon != null) Icon(icon, contentDescription = null, tint = color)
+        Column(Modifier.weight(1f)) {
+            Text(label, color = color, style = MaterialTheme.typography.bodyLarge)
+            if (description != null) {
+                Text(description, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
+    }
+}

@@ -18,14 +18,17 @@
 
 package com.boxlabs.hexdroid
 
+import android.provider.OpenableColumns
 import androidx.lifecycle.viewModelScope
 import com.boxlabs.hexdroid.IrcViewModel.ScriptFilePick
 import com.boxlabs.hexdroid.IrcViewModel.ScriptLauncher
+import com.boxlabs.hexdroid.IrcViewModel.ScriptMediaGrant
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 internal fun IrcViewModel.ageKey(networkId: String, target: String) = "$networkId\u0000${target.lowercase()}"
 
@@ -739,4 +742,110 @@ fun IrcViewModel.scriptAppCommand(network: String?, buffer: String?, line: Strin
         return
     }
     sendInput(raw)
+}
+
+// ── What the UI calls: managing scripts, their file picks and views ──
+
+/**
+ * Load scripts, once. Called as the ViewModel starts, so scripts run when the app starts in
+ * the background (after a reboot, or restarted by the keep-alive service) with no screen
+ * open; the UI's call is then a no-op.
+ */
+fun IrcViewModel.initScripts() {
+    if (scriptsStarted) return
+    scriptsStarted = true
+    _scriptLaunchers.value = emptyList()
+    runCatching { scriptManager.seedBundled(); scriptManager.reloadAll() }
+    refreshScripts()
+}
+
+fun IrcViewModel.setScriptEnabled(name: String, enabled: Boolean) { beforeScriptReload(); scriptManager.setEnabled(name, enabled); refreshScripts() }
+
+fun IrcViewModel.installScript(name: String, source: String) { beforeScriptReload(); scriptManager.install(name, source); refreshScripts() }
+
+fun IrcViewModel.removeScript(name: String) { beforeScriptReload(); scriptManager.remove(name); refreshScripts() }
+
+fun IrcViewModel.restoreBundledScripts() { beforeScriptReload(); scriptManager.restoreBundled(); refreshScripts() }
+
+fun IrcViewModel.reloadScripts() { beforeScriptReload(); scriptManager.reloadAll(); refreshScripts() }
+
+fun IrcViewModel.readScript(name: String): String? = scriptManager.read(name)
+
+/** Reset a bundled script to its shipped default; returns the restored source (or null). */
+fun IrcViewModel.revertScript(name: String): String? {
+    beforeScriptReload()
+    val src = scriptManager.revertToBundled(name)
+    refreshScripts()
+    return src
+}
+
+/** Called by the UI once the user has picked a file or declined. */
+fun IrcViewModel.scriptFilePickResult(uri: android.net.Uri?) {
+    val cb = scriptPickCallback
+    val owner = scriptPickOwner
+    scriptPickCallback = null
+    scriptPickOwner = null
+    _scriptFilePick.value = null
+    if (cb == null || owner == null) return
+    if (uri == null) {
+        scriptPickQuietUntil[owner] = System.currentTimeMillis() + IrcViewModel.SCRIPT_PICK_QUIET_MS
+        cb(null)
+        return
+    }
+    viewModelScope.launch(Dispatchers.IO) {
+        val name = queryDisplayName(uri) ?: "file"
+        val mime = runCatching { appContext.contentResolver.getType(uri) }.getOrNull()
+            ?: "application/octet-stream"
+        val size = runCatching {
+            appContext.contentResolver.query(uri, arrayOf(OpenableColumns.SIZE), null, null, null)?.use { c ->
+                if (c.moveToFirst()) {
+                    val idx = c.getColumnIndex(OpenableColumns.SIZE)
+                    if (idx >= 0 && !c.isNull(idx)) c.getLong(idx) else -1L
+                } else -1L
+            } ?: -1L
+        }.getOrDefault(-1L)
+        val token = java.util.UUID.randomUUID().toString()
+        scriptMediaTokens[token] = ScriptMediaGrant(uri, owner)
+        withContext(Dispatchers.Main) {
+            cb(com.boxlabs.hexdroid.script.ScriptMediaRef(token, name, mime, size))
+        }
+    }
+}
+
+fun IrcViewModel.closeScriptView() {
+    _scriptView.value = null
+    // Also tell the script to stop driving its view; otherwise a pending timer (e.g. poker's
+    // scheduled bot loop) re-renders and the table pops straight back. Generic signal that any
+    // view-mounting script can listen for to halt.
+    runCatching {
+        scriptEngine.dispatch(
+            "SIGNAL:VIEW_CLOSED",
+            com.boxlabs.hexdroid.script.EventData(
+                network = _state.value.activeNetworkId ?: "",
+                buffer = splitKey(_state.value.selectedBuffer).second,
+            ),
+        )
+    }
+}
+
+/** Run a launcher's command/signal (opens its view). */
+fun IrcViewModel.runScriptLauncher(command: String) = runScriptAction(command, emptyList())
+
+/** A tap inside a mounted script view -> run the alias or fire the signal named by the button. */
+fun IrcViewModel.scriptViewAction(actionId: String, args: List<String>) = runScriptAction(actionId, args)
+
+/**
+ * Fired by the script view screen when the device rotates while a script view is mounted,
+ * so a layout-aware script (poker) can re-render for the new orientation. Scripts opt in
+ * with `on SIGNAL:screenchange { ... }`; scripts without a handler are unaffected.
+ */
+fun IrcViewModel.scriptScreenChanged() {
+    viewModelScope.launch(Dispatchers.Main.immediate) {
+        runCatching {
+            scriptEngine.dispatch(
+                "SIGNAL:screenchange",
+                com.boxlabs.hexdroid.script.EventData(network = "", buffer = ""),
+            )
+        }
+    }
 }

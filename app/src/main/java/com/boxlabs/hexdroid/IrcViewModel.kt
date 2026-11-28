@@ -1909,37 +1909,10 @@ fun startAddNetwork() {
         com.boxlabs.hexdroid.script.ScriptsUiState(emptyList(), "hex")
     )
     val scriptsState: kotlinx.coroutines.flow.StateFlow<com.boxlabs.hexdroid.script.ScriptsUiState> = _scriptsState
-    /**
-     * Load scripts, once. Called as the ViewModel starts, so scripts run when the app starts in
-     * the background (after a reboot, or restarted by the keep-alive service) with no screen
-     * open; the UI's call is then a no-op.
-     */
-    fun initScripts() {
-        if (scriptsStarted) return
-        scriptsStarted = true
-        _scriptLaunchers.value = emptyList()
-        runCatching { scriptManager.seedBundled(); scriptManager.reloadAll() }
-        refreshScripts()
-    }
-    private var scriptsStarted = false
+    internal var scriptsStarted = false
 
     // Posted rather than run inline, so it starts once construction has finished.
     init { viewModelScope.launch(Dispatchers.Main) { initScripts() } }
-
-    fun setScriptEnabled(name: String, enabled: Boolean) { beforeScriptReload(); scriptManager.setEnabled(name, enabled); refreshScripts() }
-    fun installScript(name: String, source: String) { beforeScriptReload(); scriptManager.install(name, source); refreshScripts() }
-    fun removeScript(name: String) { beforeScriptReload(); scriptManager.remove(name); refreshScripts() }
-    fun restoreBundledScripts() { beforeScriptReload(); scriptManager.restoreBundled(); refreshScripts() }
-    fun reloadScripts() { beforeScriptReload(); scriptManager.reloadAll(); refreshScripts() }
-    fun readScript(name: String): String? = scriptManager.read(name)
-
-    /** Reset a bundled script to its shipped default; returns the restored source (or null). */
-    fun revertScript(name: String): String? {
-        beforeScriptReload()
-        val src = scriptManager.revertToBundled(name)
-        refreshScripts()
-        return src
-    }
 
     // ---- script-contributed launchers (a menu that appears when scripts register entries) ----
     data class ScriptLauncher(val id: String, val label: String, val command: String)
@@ -1974,85 +1947,15 @@ fun startAddNetwork() {
     /** Per script, when a declined pick stops refusing requests the user did not start. */
     internal val scriptPickQuietUntil = HashMap<String, Long>()
 
-    /** Called by the UI once the user has picked a file or declined. */
-    fun scriptFilePickResult(uri: android.net.Uri?) {
-        val cb = scriptPickCallback
-        val owner = scriptPickOwner
-        scriptPickCallback = null
-        scriptPickOwner = null
-        _scriptFilePick.value = null
-        if (cb == null || owner == null) return
-        if (uri == null) {
-            scriptPickQuietUntil[owner] = System.currentTimeMillis() + SCRIPT_PICK_QUIET_MS
-            cb(null)
-            return
-        }
-        viewModelScope.launch(Dispatchers.IO) {
-            val name = queryDisplayName(uri) ?: "file"
-            val mime = runCatching { appContext.contentResolver.getType(uri) }.getOrNull()
-                ?: "application/octet-stream"
-            val size = runCatching {
-                appContext.contentResolver.query(uri, arrayOf(OpenableColumns.SIZE), null, null, null)?.use { c ->
-                    if (c.moveToFirst()) {
-                        val idx = c.getColumnIndex(OpenableColumns.SIZE)
-                        if (idx >= 0 && !c.isNull(idx)) c.getLong(idx) else -1L
-                    } else -1L
-                } ?: -1L
-            }.getOrDefault(-1L)
-            val token = java.util.UUID.randomUUID().toString()
-            scriptMediaTokens[token] = ScriptMediaGrant(uri, owner)
-            withContext(Dispatchers.Main) {
-                cb(com.boxlabs.hexdroid.script.ScriptMediaRef(token, name, mime, size))
-            }
-        }
-    }
-
     internal val scriptUploadDirLock = Any()
     internal var scriptUploadDirSwept = false
 
     // ---- a mounted script view (e.g. the poker table), shown as an overlay ----
     internal val _scriptView = kotlinx.coroutines.flow.MutableStateFlow<com.boxlabs.hexdroid.script.ScriptView?>(null)
     val scriptView: kotlinx.coroutines.flow.StateFlow<com.boxlabs.hexdroid.script.ScriptView?> = _scriptView
-    fun closeScriptView() {
-        _scriptView.value = null
-        // Also tell the script to stop driving its view; otherwise a pending timer (e.g. poker's
-        // scheduled bot loop) re-renders and the table pops straight back. Generic signal that any
-        // view-mounting script can listen for to halt.
-        runCatching {
-            scriptEngine.dispatch(
-                "SIGNAL:VIEW_CLOSED",
-                com.boxlabs.hexdroid.script.EventData(
-                    network = _state.value.activeNetworkId ?: "",
-                    buffer = splitKey(_state.value.selectedBuffer).second,
-                ),
-            )
-        }
-    }
-
-    /** Run a launcher's command/signal (opens its view). */
-    fun runScriptLauncher(command: String) = runScriptAction(command, emptyList())
-
-    /** A tap inside a mounted script view -> run the alias or fire the signal named by the button. */
-    fun scriptViewAction(actionId: String, args: List<String>) = runScriptAction(actionId, args)
 
     /** Whether the app was last reported in front, so APPACTIVE fires only on a change. */
     internal var appActiveForScripts: Boolean? = null
-
-    /**
-     * Fired by the script view screen when the device rotates while a script view is mounted,
-     * so a layout-aware script (poker) can re-render for the new orientation. Scripts opt in
-     * with `on SIGNAL:screenchange { ... }`; scripts without a handler are unaffected.
-     */
-    fun scriptScreenChanged() {
-        viewModelScope.launch(Dispatchers.Main.immediate) {
-            runCatching {
-                scriptEngine.dispatch(
-                    "SIGNAL:screenchange",
-                    com.boxlabs.hexdroid.script.EventData(network = "", buffer = ""),
-                )
-            }
-        }
-    }
 
     internal val ageBridges =
         java.util.concurrent.ConcurrentHashMap<String, com.boxlabs.hexdroid.script.cap.AgeScriptBridge>()

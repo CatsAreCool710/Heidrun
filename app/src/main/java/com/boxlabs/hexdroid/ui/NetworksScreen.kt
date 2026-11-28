@@ -19,6 +19,7 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
 package com.boxlabs.hexdroid.ui
 
+import androidx.compose.ui.semantics.selected
 import com.boxlabs.hexdroid.ui.tour.TourTarget
 import com.boxlabs.hexdroid.ui.tour.tourTarget
 
@@ -247,6 +248,10 @@ private fun NetworkRow(
     announceStatus: Boolean = true,
 ) {
     val shape = RoundedCornerShape(12.dp)
+    val openLabel = stringResource(R.string.networks_open_details)
+    // The dot already says Connected or Disconnected; the address line repeats it only when it says more.
+    val dotWord = connectionDescription(connected, connecting)
+    val addressSpoken = if (status == dotWord) "${profile.host}:${profile.port}" else "${profile.host}:${profile.port}, $status"
     val bg = if (isSelected) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surface
     val fg = if (isSelected) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurface
 
@@ -261,7 +266,9 @@ private fun NetworkRow(
                         .weight(1f)
                         .clip(shape)
                         .focusHighlight(shape)
-                        .clickable(role = Role.Button, onClick = onClick)
+                        .clickable(role = Role.Button, onClickLabel = openLabel, onClick = onClick)
+                        // In the two-pane layout the open network is shown by colour; say it too.
+                        .semantics { if (isSelected) selected = true }
                         .padding(horizontal = 12.dp, vertical = 10.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -310,6 +317,7 @@ private fun NetworkRow(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.semantics { contentDescription = addressSpoken },
                         )
                         if (!profile.useTls) {
                             Spacer(Modifier.height(4.dp))
@@ -317,10 +325,11 @@ private fun NetworkRow(
                         }
                     }
                     // Nothing else on the row hints that the name opens anything, and
-                    // edit, delete and reorder all live behind it.
+                    // edit, delete and reorder all live behind it. A screen reader hears that
+                    // as the row's action instead.
                     Icon(
                         Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                        contentDescription = stringResource(R.string.networks_open_details),
+                        contentDescription = null,
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(20.dp),
                     )

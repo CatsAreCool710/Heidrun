@@ -118,118 +118,105 @@ fun NotifyListDialog(
     onDismiss: () -> Unit,
 ) {
     var newNick by remember { mutableStateOf("") }
+    // Add pressed with nothing typed: the field says so.
+    var addTried by remember { mutableStateOf(false) }
     fun add() {
         val n = newNick.trim()
         if (n.isNotEmpty() && ' ' !in n && ',' !in n) {
             onAdd(n)
             newNick = ""
-        }
+            addTried = false
+        } else addTried = true
     }
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.notify_list_title, networkName)) },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(
-                    stringResource(R.string.notify_list_desc),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                if (monitorAvailable == false) {
-                    Text(
-                        stringResource(R.string.notify_unsupported),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.error,
-                    )
-                }
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    OutlinedTextField(
-                        value = newNick,
-                        onValueChange = { newNick = it.replace(" ", "") },
-                        singleLine = true,
-                        label = { Text(stringResource(R.string.notify_add_hint)) },
-                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                        keyboardActions = KeyboardActions(onDone = { add() }),
-                        modifier = Modifier.weight(1f),
-                    )
-                    TextButton(
-                        onClick = { add() },
-                        enabled = newNick.isNotBlank(),
-                        modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-                    ) { Text(stringResource(R.string.notify_add)) }
-                }
-                if (nicks.isEmpty()) {
-                    Text(
-                        stringResource(R.string.notify_empty),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(vertical = 8.dp),
-                    )
-                } else {
-                    LazyColumn(Modifier.fillMaxWidth().heightIn(max = 300.dp)) {
-                        items(nicks.distinctBy { it.lowercase(Locale.ROOT) }, key = { it.lowercase(Locale.ROOT) }) { nick ->
-                            val fold = nick.lowercase(Locale.ROOT)
-                            val state: Boolean? = when {
-                                !connected -> null
-                                fold in online -> true
-                                fold in offline -> false
-                                else -> null
-                            }
-                            Row(
-                                Modifier
-                                    .fillMaxWidth()
-                                    .focusHighlight(RoundedCornerShape(8.dp))
-                                    .clickable(role = Role.Button) { onOpenQuery(nick) }
-                                    .padding(vertical = 4.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(10.dp),
-                            ) {
-                                PresenceDot(state)
-                                Column(Modifier.weight(1f)) {
-                                    Text(nick, style = MaterialTheme.typography.bodyLarge)
-                                    Text(
-                                        when (state) {
-                                            true -> stringResource(R.string.notify_online)
-                                            false -> stringResource(R.string.notify_offline)
-                                            null -> stringResource(R.string.notify_unknown)
-                                        },
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    )
-                                }
-                                IconButton(
-                                    onClick = { onRemove(nick) },
-                                    modifier = Modifier.focusHighlight(CircleShape),
-                                ) {
-                                    Icon(
-                                        Icons.Default.Close,
-                                        contentDescription = stringResource(R.string.notify_remove, nick),
-                                        modifier = Modifier.size(18.dp),
-                                    )
-                                }
-                            }
+    // The nicks are a list of their own, so the dialog doesn't scroll as well.
+    InfoDialog(
+        title = stringResource(R.string.notify_list_title, networkName),
+        onDismiss = onDismiss,
+        scroll = false,
+    ) {
+        Text(
+            stringResource(R.string.notify_list_desc),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        if (monitorAvailable == false) {
+            Text(
+                stringResource(R.string.notify_unsupported),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.error,
+            )
+        }
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            val addLabel = stringResource(R.string.notify_add_hint)
+            KitField(
+                value = newNick,
+                onValueChange = { newNick = it.replace(" ", "") },
+                label = addLabel,
+                modifier = Modifier.weight(1f),
+                kind = FieldKind.IDENTIFIER,
+                error = if (addTried && newNick.isBlank()) stringResource(R.string.kit_needed, addLabel) else null,
+                imeAction = ImeAction.Done,
+                onImeAction = { add() },
+            )
+            TextButton(
+                onClick = { add() },
+                modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
+            ) { Text(stringResource(R.string.notify_add)) }
+        }
+        if (nicks.isEmpty()) {
+            Text(
+                stringResource(R.string.notify_empty),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(vertical = 8.dp),
+            )
+        } else {
+            LazyColumn(Modifier.fillMaxWidth().heightIn(max = 300.dp)) {
+                items(nicks.distinctBy { it.lowercase(Locale.ROOT) }, key = { it.lowercase(Locale.ROOT) }) { nick ->
+                    val fold = nick.lowercase(Locale.ROOT)
+                    val state: Boolean? = when {
+                        !connected -> null
+                        fold in online -> true
+                        fold in offline -> false
+                        else -> null
+                    }
+                    Row(
+                        Modifier
+                            .fillMaxWidth()
+                            .focusHighlight(RoundedCornerShape(8.dp))
+                            .clickable(role = Role.Button) { onOpenQuery(nick) }
+                            .padding(vertical = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
+                        PresenceDot(state)
+                        Column(Modifier.weight(1f)) {
+                            Text(nick, style = MaterialTheme.typography.bodyLarge)
+                            Text(
+                                when (state) {
+                                    true -> stringResource(R.string.notify_online)
+                                    false -> stringResource(R.string.notify_offline)
+                                    null -> stringResource(R.string.notify_unknown)
+                                },
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                        IconButton(
+                            onClick = { onRemove(nick) },
+                            modifier = Modifier.focusHighlight(CircleShape),
+                        ) {
+                            Icon(
+                                Icons.Default.Close,
+                                contentDescription = stringResource(R.string.notify_remove, nick),
+                                modifier = Modifier.size(18.dp),
+                            )
                         }
                     }
                 }
-                HorizontalDivider()
-                Row(Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(16.dp)).toggleable(value = alertsOn, role = Role.Switch, onValueChange = onToggleAlerts), verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        stringResource(R.string.setting_notify_list_alerts),
-                        style = MaterialTheme.typography.bodyMedium,
-                        modifier = Modifier.weight(1f),
-                    )
-                    Switch(
-                        checked = alertsOn,
-                        onCheckedChange = null,
-                        modifier = Modifier.minimumInteractiveComponentSize(),
-                    )
-                }
             }
-        },
-        confirmButton = {
-            TextButton(onClick = onDismiss, modifier = Modifier.tvInitialFocus().focusHighlight(RoundedCornerShape(50))) {
-                Text(stringResource(R.string.close))
-            }
-        },
-    )
+        }
+        HorizontalDivider()
+        SwitchRow(stringResource(R.string.setting_notify_list_alerts), alertsOn, onToggleAlerts)
+    }
 }

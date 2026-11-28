@@ -162,50 +162,45 @@ fun ShareTargetDialog(
         share.uris.isNotEmpty() -> pluralStringResource(R.plurals.share_files, share.uris.size, share.uris.size)
         else -> share.text.orEmpty()
     }
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.share_to_title)) },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(
-                    summary,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                if (targets.isEmpty()) {
-                    Text(stringResource(R.string.share_no_targets), style = MaterialTheme.typography.bodyMedium)
-                } else {
-                    LazyColumn(Modifier.fillMaxWidth().heightIn(max = 360.dp)) {
-                        items(targets, key = { it }) { key ->
-                            val netId = key.substringBefore("::")
-                            val name = key.substringAfter("::")
-                            val noUpload = share.uris.isNotEmpty() && !filehostUsable(state, netId)
-                            Column(
-                                Modifier
-                                    .fillMaxWidth()
-                                    .focusHighlight(RoundedCornerShape(8.dp))
-                                    .clickable(role = androidx.compose.ui.semantics.Role.Button) { onPick(key) }
-                                    .padding(vertical = 8.dp, horizontal = 4.dp)
-                            ) {
-                                Text(name, style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                                Text(
-                                    if (noUpload) "${netNames[netId] ?: netId} · ${stringResource(R.string.share_no_upload_short)}"
-                                    else netNames[netId] ?: netId,
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                            }
-                        }
+    // The conversations are a list of their own, so the dialog doesn't scroll as well.
+    InfoDialog(
+        title = stringResource(R.string.share_to_title),
+        onDismiss = onDismiss,
+        closeLabel = stringResource(R.string.cancel),
+        scroll = false,
+    ) {
+        Text(
+            summary,
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+        )
+        if (targets.isEmpty()) {
+            Text(stringResource(R.string.share_no_targets), style = MaterialTheme.typography.bodyMedium)
+        } else {
+            LazyColumn(Modifier.fillMaxWidth().heightIn(max = 360.dp)) {
+                items(targets, key = { it }) { key ->
+                    val netId = key.substringBefore("::")
+                    val name = key.substringAfter("::")
+                    val noUpload = share.uris.isNotEmpty() && !filehostUsable(state, netId)
+                    Column(
+                        Modifier
+                            .fillMaxWidth()
+                            .focusHighlight(RoundedCornerShape(8.dp))
+                            .clickable(role = androidx.compose.ui.semantics.Role.Button) { onPick(key) }
+                            .padding(vertical = 8.dp, horizontal = 4.dp)
+                    ) {
+                        Text(name, style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(
+                            if (noUpload) "${netNames[netId] ?: netId} · ${stringResource(R.string.share_no_upload_short)}"
+                            else netNames[netId] ?: netId,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
                     }
                 }
             }
-        },
-        confirmButton = {
-            TextButton(onClick = onDismiss, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
-                Text(stringResource(R.string.cancel))
-            }
-        },
-    )
+        }
+    }
 }

@@ -63,52 +63,47 @@ internal fun QuickSwitcher(entries: List<SwitcherEntry>, onPick: (String) -> Uni
         else entries.filter { it.name.contains(query, ignoreCase = true) || it.network.contains(query, ignoreCase = true) }
     }
     val count = stringResource(R.string.settings_search_count, matches.size)
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.switcher_title)) },
-        text = {
-            Column {
-                val searchFocus = remember { FocusRequester() }
-                LaunchedEffect(Unit) { searchFocus.requestFocus() }
-                OutlinedTextField(
-                    value = query,
-                    onValueChange = { query = it },
-                    label = { Text(stringResource(R.string.switcher_label)) },
-                    singleLine = true,
-                    keyboardOptions = KeyboardOptions(autoCorrectEnabled = false, imeAction = ImeAction.Go),
-                    keyboardActions = KeyboardActions(onGo = { matches.firstOrNull()?.let { onPick(it.key) } }),
-                    modifier = Modifier.fillMaxWidth().focusRequester(searchFocus),
-                )
-                Text(
-                    count,
-                    style = MaterialTheme.typography.labelMedium,
-                    modifier = Modifier.padding(vertical = 4.dp).announcedWhenSettled(count),
-                )
-                LazyColumn(Modifier.heightIn(max = 360.dp)) {
-                    items(matches, key = { it.key }) { e ->
-                        Column(
-                            Modifier
-                                .fillMaxWidth()
-                                .focusHighlight(RoundedCornerShape(8.dp))
-                                .clickable(role = Role.Button) { onPick(e.key) }
-                                .padding(vertical = 8.dp, horizontal = 4.dp)
-                        ) {
-                            Text(e.name, style = MaterialTheme.typography.bodyLarge)
-                            Text(
-                                listOfNotNull(e.network, e.unread).joinToString(", "),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                    }
+    // The search field has focus, and the matches are a list of their own.
+    InfoDialog(
+        title = stringResource(R.string.switcher_title),
+        onDismiss = onDismiss,
+        closeLabel = stringResource(R.string.cancel),
+        scroll = false,
+        contentTakesFocus = true,
+    ) {
+        val searchFocus = remember { FocusRequester() }
+        LaunchedEffect(Unit) { searchFocus.requestFocus() }
+        KitField(
+            value = query,
+            onValueChange = { query = it },
+            label = stringResource(R.string.switcher_label),
+            modifier = Modifier.focusRequester(searchFocus),
+            kind = FieldKind.IDENTIFIER,
+            imeAction = ImeAction.Go,
+            onImeAction = { matches.firstOrNull()?.let { onPick(it.key) } },
+        )
+        Text(
+            count,
+            style = MaterialTheme.typography.labelMedium,
+            modifier = Modifier.padding(vertical = 4.dp).announcedWhenSettled(count),
+        )
+        LazyColumn(Modifier.heightIn(max = 360.dp)) {
+            items(matches, key = { it.key }) { e ->
+                Column(
+                    Modifier
+                        .fillMaxWidth()
+                        .focusHighlight(RoundedCornerShape(8.dp))
+                        .clickable(role = Role.Button) { onPick(e.key) }
+                        .padding(vertical = 8.dp, horizontal = 4.dp)
+                ) {
+                    Text(e.name, style = MaterialTheme.typography.bodyLarge)
+                    Text(
+                        listOfNotNull(e.network, e.unread).joinToString(", "),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                 }
             }
-        },
-        confirmButton = {},
-        dismissButton = {
-            TextButton(onClick = onDismiss, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
-                Text(stringResource(R.string.cancel))
-            }
-        },
-    )
+        }
+    }
 }

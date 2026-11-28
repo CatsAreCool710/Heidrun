@@ -255,8 +255,12 @@ fun AppRoot(
             return@LaunchedEffect
         }
         delay(350)
+        // A step with a task leaves the screen reader where it is, so it's spoken. Any other
+        // moves the screen reader to its title, which reads it; speaking it too read it twice.
         val text = tourContext.getString(R.string.tour_step_announce, tourStepIndex + 1, tourSteps.size, s.title, s.body)
-        vm.speakNow(if (tourJustDone) "$tourDone $text" else text)
+        if (s.waitFor != null) {
+            vm.speakNow(if (tourJustDone) "$tourDone $text" else text)
+        } else if (tourJustDone) vm.speakNow(tourDone)
         tourJustDone = false
         if (s.waitFor != null) repeat(3) {
             delay(25_000)

@@ -83,6 +83,8 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.focused
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.isTraversalGroup
@@ -290,10 +292,14 @@ fun IntroTourOverlay(
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
+                            // The title says which step this is too, in place of the dots below,
+                            // so the step is read once, from here, without a spoken announcement.
+                            val titleSpoken = step.title + ", " + stringResource(R.string.tour_step_of, stepIndex + 1, stepCount)
                             Text(
                                 step.title,
                                 style = MaterialTheme.typography.titleMedium,
                                 modifier = Modifier.weight(1f).semantics {
+                                    contentDescription = titleSpoken
                                     heading()
                                     if (focusTitle) focused = true
                                 },
@@ -344,10 +350,11 @@ fun IntroTourOverlay(
                                 Spacer(Modifier.size(36.dp))
                             }
 
-                            // Progress dots
+                            // Progress dots, for the eye; the title says the step in words.
                             Row(
                                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                                 verticalAlignment = Alignment.CenterVertically,
+                                modifier = Modifier.clearAndSetSemantics {},
                             ) {
                                 repeat(stepCount) { i ->
                                     Box(

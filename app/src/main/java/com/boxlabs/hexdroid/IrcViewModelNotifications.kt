@@ -357,6 +357,9 @@ fun IrcViewModel.setUpZncPush(netId: String) {
             // Only while no client is connected: Heydrun tells you itself while it is, and a
             // ZNC push has no message id to tell the two apart.
             c.privmsg("*push", "set client_count_less_than 1")
+            // With the text asked for: znc-push cuts {message} to message_length, 100 by
+            // default, so allow more, still well inside a push's size.
+            if (_state.value.settings.zncPushText) c.privmsg("*push", "set message_length $ZNC_PUSH_TEXT_LENGTH")
         }
         say(R.string.push_znc_sent)
     }
@@ -397,3 +400,6 @@ internal fun IrcViewModel.launchNotificationAvatarSync() {
             .collect { Avatars.setAllowedUrls(it) }
     }
 }
+
+/** How much of a message ZNC push sends with Show message text in ZNC push on. */
+internal const val ZNC_PUSH_TEXT_LENGTH = 300

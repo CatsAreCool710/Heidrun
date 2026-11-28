@@ -63,7 +63,8 @@ enum class AppSound(val res: Int, val toggle: String, val labelRes: Int) {
 /**
  * Plays [AppSound]s inside the app, on the [AppSoundStream] chosen.
  * The sounds are all normalised to the same loudness (-12 dBFS RMS, peaks at most -1 dBFS). Sounds load once, in the
- * background; one asked for before it has loaded is skipped rather than played late.
+ * background; one asked for before it has loaded plays when it does, if that's within [LATE_MS], and is skipped
+ * rather than played later than that.
  */
 internal class AppSounds(context: Context, stream: AppSoundStream) {
     private val pool = SoundPool.Builder()
@@ -91,6 +92,11 @@ internal class AppSounds(context: Context, stream: AppSoundStream) {
     private var appliedCustom: Map<String, String> = emptyMap()
     /** A preview asked for before its sound had loaded, played when it does. */
     @Volatile private var pendingPreview: Pair<Int, Float>? = null
+    /**
+     * Sounds asked for before they had loaded, by sound id: the volume, and when. The player is
+     * made on the first sound wanted, so that one always arrives while everything still loads.
+     */
+    private val pendingPlays = ConcurrentHashMap<Int, Pair<Float, Long>>()
 
     init {
         pool.setOnLoadCompleteListener { p, id, status ->
@@ -99,6 +105,9 @@ internal class AppSounds(context: Context, stream: AppSoundStream) {
             pendingPreview?.takeIf { it.first == id }?.let { (_, v) ->
                 pendingPreview = null
                 p.play(id, v, v, 1, 0, 1f)
+            }
+            pendingPlays.remove(id)?.let { (v, at) ->
+                if (System.currentTimeMillis() - at <= LATE_MS) p.play(id, v, v, 1, 0, 1f)
             }
         }
         ids = AppSound.entries.associateWith { pool.load(appContext, it.res, 1) }
@@ -143,16 +152,25 @@ internal class AppSounds(context: Context, stream: AppSoundStream) {
      */
     fun play(sound: AppSound, volume: Float) {
         val id = idFor(sound) ?: return
-        if (id !in loaded) return
         val now = System.currentTimeMillis()
         val prev = lastPlayed[sound]
         if (prev != null && now - prev < 250) return
         lastPlayed[sound] = now
         val v = volume.coerceIn(0f, 1f)
+        if (id !in loaded) {
+            pendingPlays[id] = v to now
+            // It may have loaded in between; then nothing else will play it.
+            if (id !in loaded || pendingPlays.remove(id) == null) return
+        }
         runCatching { pool.play(id, v, v, 1, 0, 1f) }
     }
 
     fun release() {
         runCatching { pool.release() }
+    }
+
+    private companion object {
+        /** How late a sound that was still loading may play: after this it no longer fits what happened. */
+        const val LATE_MS = 2_000L
     }
 }

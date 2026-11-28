@@ -100,12 +100,12 @@
 
                 <!--
                 Only so /np can see which media is playing, which Android allows to an app with a
-                notification listener the user has turned on. It keeps nothing it's given.
+                notification listener the user has turned on. It keeps nothing it's given. No label
+                of its own: Notification access then lists it as Heydrun, where people look for it.
                 -->
                 <service
                     android:name=".NowPlayingListener"
                     android:exported="true"
-                    android:label="@string/perm_np_title"
                     android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
                     <intent-filter>
                         <action android:name="android.service.notification.NotificationListenerService" />

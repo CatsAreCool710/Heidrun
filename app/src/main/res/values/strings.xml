@@ -101,8 +101,8 @@
     <string name="setting_ansi_colours">Enable ANSI colours</string>
     <string name="setting_art_detection">Shrink ASCII/ANSI art</string>
     <string name="setting_show_topic_bar">Show topic bar</string>
-    <string name="setting_open_first_unread">Open conversations at the first unread message</string>
-    <string name="setting_open_first_unread_desc">When a conversation has unread messages, start at the first of them instead of the newest. Jump to unread does the same at any time.</string>
+    <string name="setting_open_first_unread">Open buffers at the first unread message</string>
+    <string name="setting_open_first_unread_desc">When a buffer has unread messages, start at the first of them instead of the newest. Jump to unread does the same at any time.</string>
     <string name="setting_group_presence">Group joins, parts and quits</string>
     <string name="setting_group_presence_desc">Three or more in a row show as one line, such as \"3 joined, 1 left\". Activate it to show each one.</string>
     <string name="presence_show">show each</string>
@@ -139,12 +139,12 @@
     <string name="speech_engine_screen_reader">Screen reader</string>
     <string name="speech_engine_tts">Text-to-speech</string>
     <string name="setting_speech_engine_desc">Screen reader speaks in your screen reader\'s voice. Text-to-speech uses Android\'s speech engine at the accessibility volume, and works even if a screen reader stops reading announcements.</string>
-    <string name="setting_busy_summary">Summarise busy conversations</string>
+    <string name="setting_busy_summary">Summarise busy buffers</string>
     <string name="setting_busy_summary_desc">When lines come faster than they can be read, read a count once it quiets down, such as \"12 more messages in #linux\", instead of every line. Mentions are always read.</string>
-    <string name="setting_announce_other">Announce mentions from other conversations</string>
-    <string name="setting_announce_other_desc">While Heydrun is open, read mentions and private messages from conversations you aren\'t looking at, such as \"alice in #rust: hi\", with their sound. Ctrl+Shift+S reads how many conversations are unread.</string>
+    <string name="setting_announce_other">Announce mentions from other buffers</string>
+    <string name="setting_announce_other_desc">While Heydrun is open, read mentions and private messages from buffers you aren\'t looking at, such as \"alice in #rust: hi\", with their sound. Ctrl+Shift+S reads how many buffers are unread.</string>
     <string name="setting_typing_alert">Someone typing</string>
-    <string name="setting_typing_alert_desc">When someone starts typing to you in a private conversation, while Heydrun is open. Only some servers and apps send this. Each conversation, channels too, can choose its own in its settings.</string>
+    <string name="setting_typing_alert_desc">When someone starts typing to you in a query, while Heydrun is open. Only some servers and apps send this. Each buffer, channels too, can choose its own in its settings.</string>
     <string name="setting_speech_brief">Brief wording</string>
     <string name="setting_speech_brief_desc">Shorter messages for braille displays and speech: no time, no \"37 of 400\", and no user@host in joins, parts and quits. The screen still shows them.</string>
     <string name="setting_units_in_full">Read units in full</string>
@@ -230,7 +230,7 @@
     <string name="setting_hide_away_notify">Hide away/back messages</string>
     <string name="setting_color_channel_events">Coloured channel events</string>
     <string name="setting_hide_topic_on_entry">Hide topic on entry</string>
-    <string name="setting_show_buffers_default">Show network/chans by default</string>
+    <string name="setting_show_buffers_default">Show buffer list by default</string>
     <string name="setting_show_nicklist_default">Show nicklist by default</string>
     <string name="setting_highlight_on_nick">Highlight on nick</string>
     <string name="setting_extra_highlights">Extra highlight words (one per line)</string>
@@ -240,9 +240,9 @@
     <string name="appearance_group_text">Text</string>
     <string name="appearance_group_layout">Layout</string>
     <string name="setting_network_tabs">Network tabs</string>
-    <string name="setting_network_tabs_desc">In the conversation list, show one network at a time, picked from tabs along the top, instead of every network in one long list.</string>
-    <string name="setting_network_tabs_bottom">Conversation bar above the message box</string>
-    <string name="setting_network_tabs_bottom_desc">Switch networks and conversations from a bar just above where you type, in place of the menu button and the conversation list.</string>
+    <string name="setting_network_tabs_desc">In the buffer list, show one network at a time, picked from tabs along the top, instead of every network in one long list.</string>
+    <string name="setting_network_tabs_bottom">Buffer bar above the message box</string>
+    <string name="setting_network_tabs_bottom_desc">Switch networks and buffers from a bar just above where you type, in place of the menu button and the buffer list.</string>
     <string name="setting_portrait_nicklist_overlay">Side pane nicklist</string>
     <string name="setting_portrait_nicklist_overlay_desc">Show the nicklist as a resizable side pane instead of a popup. When enabled, the nicklist toggle acts as a persistent show/hide.</string>
     <string name="setting_ignore_list">Ignore list</string>
@@ -286,16 +286,16 @@
     <string name="vibrate_preview_pm">Preview private message</string>
     <string name="vibrate_preview_mention_cd">Preview the vibration for a mention</string>
     <string name="vibrate_preview_pm_cd">Preview the vibration for a private message</string>
-    <string name="setting_mention_in_view">Sound in the open conversation</string>
-    <string name="setting_mention_in_view_desc">Mentions and private messages in the conversation on screen don\'t notify you. Play their sound anyway, and vibrate if that\'s on, even with in-app sounds off.</string>
+    <string name="setting_mention_in_view">Sound in the open buffer</string>
+    <string name="setting_mention_in_view_desc">Mentions and private messages in the buffer on screen don\'t notify you. Play their sound anyway, and vibrate if that\'s on, even with in-app sounds off.</string>
     <string name="setting_notify_while_open">While you\'re using Heydrun</string>
-    <string name="setting_notify_while_open_desc">Mentions and private messages in other conversations notify you while Heydrun is open too, with their sound at Heydrun\'s volume. Off: you only hear their sound until you leave the app.</string>
+    <string name="setting_notify_while_open_desc">Mentions and private messages in other buffers notify you while Heydrun is open too, with their sound at Heydrun\'s volume. Off: you only hear their sound until you leave the app.</string>
     <string name="setting_bg_sound">Notification sounds in the background</string>
     <string name="setting_bg_sound_same">At Heydrun\'s sound volume</string>
     <string name="setting_bg_sound_android">Like other apps</string>
     <string name="setting_bg_sound_desc">For mentions, highlight words and private messages while Heydrun isn\'t on screen. Like other apps: your ringer and Do Not Disturb decide, and each sound is set in Notification categories. At Heydrun\'s sound volume: they play at the Sound volume above, so with the accessibility or alarm volume you hear them on silent too.</string>
     <string name="setting_app_sounds">In-app sounds</string>
-    <string name="setting_app_sounds_desc">Short sounds while Heydrun is open, for what notifications don\'t cover: messages in the conversation on screen, your own messages, and connecting and disconnecting.</string>
+    <string name="setting_app_sounds_desc">Short sounds while Heydrun is open, for what notifications don\'t cover: messages in the buffer on screen, your own messages, and connecting and disconnecting.</string>
     <string name="setting_app_haptics">In-app vibration</string>
     <string name="setting_app_haptics_desc">A different vibration for each kind of event, with or without its sound. Turn each kind on or off below.</string>
     <string name="setting_haptic_type">Vibration type</string>
@@ -345,7 +345,7 @@
     <string name="setting_enable_logging">Enable logging</string>
     <string name="setting_log_server">Log server buffer</string>
     <string name="setting_log_encrypted">Log encrypted messages</string>
-    <string name="setting_log_encrypted_desc">On: messages in encrypted conversations go into chat logs as readable text, like any other. Off: they\'re kept out of the logs, so anyone who gets hold of your logs can\'t read them, but they won\'t be in the scrollback when you reopen Heydrun.</string>
+    <string name="setting_log_encrypted_desc">On: messages in encrypted channels and queries go into chat logs as readable text, like any other. Off: they\'re kept out of the logs, so anyone who gets hold of your logs can\'t read them, but they won\'t be in the scrollback when you reopen Heydrun.</string>
     <string name="setting_log_folder">Log folder</string>
     <string name="setting_choose_folder">Choose folder</string>
     <string name="setting_retention_days">Retention days</string>
@@ -367,7 +367,7 @@
     <string name="setting_ctcp_replies">Answer CTCP requests</string>
     <string name="setting_ctcp_replies_desc">Replies to VERSION, TIME, PING and similar requests. Turn off to ignore them.</string>
     <string name="setting_scripts_read_encrypted">Scripts can read encrypted messages</string>
-    <string name="setting_scripts_read_encrypted_desc">On: scripts see encrypted conversations as you do, so a script such as translate works there too. Off: scripts see none of the messages you send or receive in an encrypted conversation, so none can copy them elsewhere. Commands still reach scripts.</string>
+    <string name="setting_scripts_read_encrypted_desc">On: scripts see encrypted channels and queries as you do, so a script such as translate works there too. Off: scripts see none of the messages you send or receive in an encrypted channel or query, so none can copy them elsewhere. Commands still reach scripts.</string>
     <string name="setting_show_nick_icons">Show nick icons</string>
     <string name="setting_webpush">Push notifications</string>
     <string name="setting_webpush_desc">Let servers that support it deliver messages through a push distributor, so you can be notified without keeping a connection open.</string>
@@ -476,8 +476,8 @@
     <string name="tour_add_network_body">Add network, at the bottom right, adds a server; choose a network in the list to change it. Heydrun comes with a few to start with.</string>
     <string name="tour_connect_title">Connect</string>
     <string name="tour_connect_body">Choose Connect beside a network to connect to it. You can be connected to several networks at once.</string>
-    <string name="tour_switcher_title">Conversation list</string>
-    <string name="tour_switcher_body">Open the list of your conversations with Conversation list, the button at the top left. It has every server, channel and private conversation you have open, with unread counts. With a keyboard, Ctrl+G goes to one by name.</string>
+    <string name="tour_switcher_title">Buffer list</string>
+    <string name="tour_switcher_body">Open the list of your buffers with Buffer list, the button at the top left. It has every server, channel and query you have open, with unread counts. With a keyboard, Ctrl+G goes to one by name.</string>
     <string name="tour_send_title">Type a message</string>
     <string name="tour_send_body">Type something in the message field at the bottom. Nothing is sent until you choose Send, so try anything. Slash commands work there too, such as /join #channel and /msg nick text.</string>
     <string name="tour_more_title">More actions</string>
@@ -485,7 +485,7 @@
     <string name="tour_more_body">Open More actions, the button at the top right.</string>
     <string name="tour_close_list_title">Close the list</string>
     <string name="tour_close_list_body">Close the list again: press Back, or swipe it to the left.</string>
-    <string name="tour_close_more_body">More actions, at the top right, has the channel list, file transfers, log search, your mentions, this conversation\'s settings, Secure Chat, Settings, Networks and more. In a channel, Channel tools, beside the message field, has the topic, modes and operator tools. Close the menu with Back.</string>
+    <string name="tour_close_more_body">More actions, at the top right, has the channel list, file transfers, log search, your mentions, this buffer\'s settings, Secure Chat, Settings, Networks and more. In a channel, Channel tools, beside the message field, has the topic, modes and operator tools. Close the menu with Back.</string>
     <string name="tour_skip_step">Skip step</string>
     <string name="tour_end">End tour</string>
     <string name="tour_back_hint">Back doesn\'t leave the tour. To leave it, use End tour.</string>
@@ -504,7 +504,7 @@
     <string name="tour_replay_title">Replay this tour</string>
     <string name="tour_replay_body">You can run the walkthrough again any time from Settings, under Intro tour. Choose Done to finish.</string>
     <string name="tour_a11y_title">Screen readers and keyboards</string>
-    <string name="tour_a11y_body">Settings, Accessibility can read new messages aloud, say who\'s typing, and add captions, a flash for mentions and larger touch targets. Sounds and vibration are in Notifications. With a keyboard, Ctrl+Shift+1 to Ctrl+Shift+0 read recent messages, Ctrl+Shift+A goes to the next conversation with activity, Meta+/ lists the shortcuts, and /set changes any setting. The user guide lists everything.</string>
+    <string name="tour_a11y_body">Settings, Accessibility can read new messages aloud, say who\'s typing, and add captions, a flash for mentions and larger touch targets. Sounds and vibration are in Notifications. With a keyboard, Ctrl+Shift+1 to Ctrl+Shift+0 read recent messages, Ctrl+Shift+A goes to the next buffer with activity, Meta+/ lists the shortcuts, and /set changes any setting. The user guide lists everything.</string>
 
     <!-- Language names -->
 
@@ -654,7 +654,7 @@
     <string name="network_znc_playback_missed">Missed messages</string>
     <string name="network_znc_playback_all">Everything ZNC kept</string>
     <string name="network_znc_playback_off">Off</string>
-    <string name="network_znc_playback_help">Uses ZNC\'s playback module, when it\'s loaded. Missed messages plays what came in since Heydrun last saw each channel and private conversation. Everything plays all that ZNC kept, each time you connect. Off leaves ZNC to replay its buffers its own way.</string>
+    <string name="network_znc_playback_help">Uses ZNC\'s playback module, when it\'s loaded. Missed messages plays what came in since Heydrun last saw each channel and query. Everything plays all that ZNC kept, each time you connect. Off leaves ZNC to replay its buffers its own way.</string>
     <string name="network_znc_clear_label">Clear ZNC\'s copy after playback</string>
     <string name="network_znc_clear_desc">Once a buffer is played here, ZNC forgets those messages, for all your clients. Leave off if you also use ZNC from another device.</string>
     <string name="network_server_password_label">Server password (PASS)</string>
@@ -711,7 +711,7 @@
     <string name="chat_invex_title">Invex</string>
     <string name="chat_text_formatting">Text formatting</string>
     <string name="chat_send_message">Send message</string>
-    <string name="chat_user_list">User list</string>
+    <string name="chat_user_list">Nicklist</string>
     <string name="chat_drag_reorder">Drag to reorder</string>
     <string name="chat_clear_all">Clear all</string>
 
@@ -728,8 +728,8 @@
     <string name="menu_float">Float</string>
     <string name="float_needs_permission">Allow Heydrun to display over other apps to use the floating window</string>
     <string name="float_resize">Resize window</string>
-    <string name="resize_conversation_list">Resize conversation list</string>
-    <string name="resize_user_list">Resize user list</string>
+    <string name="resize_conversation_list">Resize buffer list</string>
+    <string name="resize_user_list">Resize nicklist</string>
     <string name="resize_wider">Wider</string>
     <string name="resize_narrower">Narrower</string>
     <string name="float_move_up">Move up</string>
@@ -763,7 +763,7 @@
     <string name="chat_delete_message_no_id">Can\'t be deleted: the server gave this message no ID</string>
     <string name="chat_send_again">Send again</string>
     <string name="chat_delete_confirm_title">Delete this message?</string>
-    <string name="chat_delete_confirm_body">It\'s removed for everyone in the conversation, if the server allows it. This can\'t be undone.</string>
+    <string name="chat_delete_confirm_body">It\'s removed for everyone in the channel or query, if the server allows it. This can\'t be undone.</string>
     <string name="chat_copy_messages">Copy messages…</string>
     <string name="chat_copy_messages_desc">Select multiple messages to copy</string>
     <string name="chat_message_actions">Message actions</string>
@@ -773,7 +773,7 @@
     <string name="chat_user_options">Options for %1$s</string>
     <string name="chat_find_current">Current match</string>
     <string name="review_stop">Stop speaking</string>
-    <string name="switcher_title">Go to conversation</string>
+    <string name="switcher_title">Go to buffer</string>
     <string name="switcher_label">Name to find</string>
     <string name="review_none">No messages yet</string>
     <string name="review_no_older">No older messages loaded</string>
@@ -922,10 +922,10 @@
     <string name="setting_line_spacing_tight">Tight</string>
     <string name="setting_line_spacing_normal">Normal</string>
     <string name="setting_line_spacing_relaxed">Relaxed</string>
-    <string name="setting_nicklist_font_label">User list text size</string>
+    <string name="setting_nicklist_font_label">Nicklist text size</string>
     <string name="setting_size_smaller">Smaller</string>
     <string name="setting_size_larger">Larger</string>
-    <string name="setting_nicklist_font_desc">Makes the user list\'s text larger or smaller. Widening the list still enlarges it too.</string>
+    <string name="setting_nicklist_font_desc">Makes the nicklist\'s text larger or smaller. Widening the nicklist still enlarges it too.</string>
     <string name="setting_log_internal">Internal storage</string>
     <string name="setting_logs_none">No logs saved yet</string>
     <string name="setting_logs_size">Logs use %1$s</string>
@@ -933,7 +933,7 @@
     <string name="setting_logs_export">Export logs</string>
     <string name="setting_logs_delete">Delete logs</string>
     <string name="setting_logs_delete_title">Delete all logs?</string>
-    <string name="setting_logs_delete_body">This permanently deletes the saved logs for every network. Open conversations keep showing what they\'ve already loaded until you close them or the app restarts.</string>
+    <string name="setting_logs_delete_body">This permanently deletes the saved logs for every network. Open buffers keep showing what they\'ve already loaded until you close them or the app restarts.</string>
     <string name="setting_logs_deleted">Logs deleted</string>
     <string name="setting_logs_delete_failed">Couldn\'t delete logs</string>
     <string name="setting_logs_exported">Logs exported</string>
@@ -1020,8 +1020,8 @@
     <string name="chat_unquiet">Unquiet</string>
     <string name="chat_remove">Remove</string>
     <!-- ChatScreen: nick action sheet -->
-    <string name="nick_open_query">Open private chat</string>
-    <string name="nick_open_query_desc">Start a private message conversation</string>
+    <string name="nick_open_query">Open query</string>
+    <string name="nick_open_query_desc">Open a query buffer with them</string>
     <string name="nick_whois">Whois</string>
     <string name="nick_whois_desc">Show user info, channels, idle time</string>
     <string name="nick_mention">Mention</string>
@@ -1038,7 +1038,7 @@
     <string name="nick_unignore_desc">Show messages from this user again</string>
     <string name="nick_ignore_notifs">Mute notifications</string>
     <string name="nick_unignore_notifs">Unmute notifications</string>
-    <string name="nick_ignore_notifs_desc">Mute highlight &amp; PM alerts; messages still show</string>
+    <string name="nick_ignore_notifs_desc">Mute highlight and private message alerts; messages still show</string>
     <string name="nick_unignore_notifs_desc">Allow alerts from this user again</string>
     <string name="nick_moderation">Moderation</string>
     <string name="nick_kick_ban">Kick / Ban…</string>
@@ -1050,7 +1050,7 @@
     <string name="nick_devoice">Devoice (-v)</string>
     <!-- IgnoreListScreen -->
     <string name="ignore_network_label">Network</string>
-    <string name="ignore_list_tip">Tip: you can also ignore someone from the nick list or by tapping their name in chat.</string>
+    <string name="ignore_list_tip">Tip: you can also ignore someone from the nicklist or by tapping their name in chat.</string>
     <!-- ListScreen -->
     <string name="list_loading">Loading… (%1$d)</string>
     <string name="list_join_button">Join</string>
@@ -1214,7 +1214,7 @@
     <string name="enc_verify_match">Verify this matches what the other party sees.</string>
     <string name="enc_cipher">Cipher</string>
     <string name="enc_agm_desc">Authenticated Group Messaging, shared with HexDroid. One random 256-bit key, with each message authenticated and encrypted. You share the key.</string>
-    <string name="enc_age_desc">Authenticated Group Exchange. Keys are negotiated automatically and rotate forward, with forward secrecy for private conversations.</string>
+    <string name="enc_age_desc">Authenticated Group Exchange. Keys are negotiated automatically and rotate forward, with forward secrecy for queries.</string>
     <string name="enc_fish_desc">Only use FiSH when the other side can\'t speak +AGM or +AGE.</string>
     <string name="enc_otr_desc">Off-the-Record works with irssi-otr, Pidgin and other OTR clients. Each conversation gets fresh keys, so it stays private even if your key is taken later. Nothing to set up first: start it, and their client answers.</string>
     <string name="enc_otr_dormant_key">Off-the-Record is on and encrypts messages here. Your saved %1$s key is kept but stays unused until it ends.</string>
@@ -1395,7 +1395,7 @@
 
     <!-- IrcViewModel command/feedback status -->
     <string name="vm_no_matches">No matches for \"%1$s\"</string>
-    <string name="vm_age_offer">%1$s wants to talk with +AGE end-to-end encryption. Turn it on from the lock menu to encrypt this conversation.</string>
+    <string name="vm_age_offer">%1$s wants to talk with +AGE end-to-end encryption. Turn it on from the lock menu to encrypt this query.</string>
     <string name="vm_sts_secure">STS: %1$s requires TLS - connecting securely on port %2$s</string>
     <string name="vm_turn_on_data">Turn on Wi-Fi or mobile data to reconnect automatically.</string>
     <string name="vm_conn_error">Connection error: %1$s (stack trace in logcat)</string>
@@ -1828,7 +1828,7 @@
     <string name="vm_otr_smp_aborted">Verifying %1$s was stopped.</string>
     <string name="vm_otr_starting">Asking %1$s for an Off-the-Record conversation.</string>
     <string name="vm_otr_smp_sent">Asked %1$s to verify. Waiting for their answer.</string>
-    <string name="vm_otr_private_only">Off-the-Record is only for private conversations.</string>
+    <string name="vm_otr_private_only">Off-the-Record is only for queries.</string>
     <string name="vm_otr_info">Off-the-Record with %1$s: %2$s. Their fingerprint: %3$s. Yours: %4$s.</string>
     <string name="vm_otr_info_none">No Off-the-Record conversation with %1$s. Your fingerprint: %2$s.</string>
     <string name="vm_otr_trusted">Trusting %1$s\'s fingerprint.</string>
@@ -1904,7 +1904,7 @@
     <string name="vm_ev_message_deleted">(message deleted by %1$s)</string>
     <string name="vm_ev_message_deleted_reason">(message deleted by %1$s: %2$s)</string>
     <string name="vm_history_divider">── Chat history, Last message: %1$s ──</string>
-    <string name="vm_history_gap">── Some older messages are still missing. Reopen this conversation to keep loading them ──</string>
+    <string name="vm_history_gap">── Some older messages are still missing. Reopen this buffer to keep loading them ──</string>
 
     <!-- IrcViewModel: notifications -->
     <string name="vm_notif_networks" tools:ignore="PluralsCandidate">%1$d networks: %2$s</string>
@@ -2067,12 +2067,12 @@
     <string name="cmd_names">List users in a channel</string>
     <string name="cmd_clear">Clear current buffer</string>
     <string name="cmd_close">Close the current buffer</string>
-    <string name="cmd_window">Go to a conversation by number or name, as in irssi</string>
-    <string name="window_no_such">No conversation %1$s</string>
+    <string name="cmd_window">Go to a buffer by number or name, as in irssi</string>
+    <string name="window_no_such">No buffer %1$s</string>
     <string name="window_usage">Usage: /window &lt;number&gt;, /window goto &lt;name&gt;, /window next, /window prev, /window list, /window close</string>
     <string name="cmd_set">Show or change a setting, as in irssi</string>
     <string name="cmd_toggle">Turn an on/off setting the other way</string>
-    <string name="cmd_chanset">Show or change this conversation\'s settings</string>
+    <string name="cmd_chanset">Show or change this buffer\'s settings</string>
     <string name="set_usage">Usage: /toggle name [on|off]</string>
     <string name="set_unknown">No setting called %1$s</string>
     <string name="set_bad_value">%1$s isn\'t a value %2$s can take</string>
@@ -2154,7 +2154,7 @@
     <string name="perm_allow_np">Allow now playing</string>
     <string name="setting_sysinfo_format">System info format (/sysinfo)</string>
     <string name="setting_sysinfo_format_desc">Which parts /sysinfo sends, and in what order, such as {device}, {memory}. The parts are {app}, {device}, {cpu}, {memory}, {storage}, {graphics}, {uptime} and {battery}. Blank sends all but the battery.</string>
-    <string name="cmd_query">Open a PM buffer with a user</string>
+    <string name="cmd_query">Open a query with a user</string>
     <string name="cmd_ns">Alias for /msg NickServ</string>
     <string name="cmd_cs">Alias for /msg ChanServ</string>
     <string name="cmd_as">Alias for /msg AuthServ</string>
@@ -2162,7 +2162,7 @@
     <string name="cmd_ms">Alias for /msg MemoServ</string>
     <string name="cmd_bs">Alias for /msg BotServ</string>
     <string name="cmd_znc">Send a command to ZNC\'s *status</string>
-    <string name="cmd_otr">Off-the-Record encryption in a private conversation</string>
+    <string name="cmd_otr">Off-the-Record encryption in a query</string>
     <string name="cmd_accept">Let someone message you while you have +g; -nick removes them, * lists</string>
     <string name="cmd_silence">Block someone on the server: +mask adds, -mask removes, alone lists</string>
     <string name="cmd_sasl">Log in again now with this network\'s SASL settings</string>
@@ -2350,7 +2350,7 @@
     <string name="dcc_trusted_nick_label">Nick to trust</string>
     <string name="dcc_trusted_desc">File offers from these nicknames are accepted without asking, so transfers can complete while you are away from the device. The list is per network and matched case-insensitively.</string>
     <string name="dcc_trusted_none">No trusted senders yet.</string>
-    <string name="dcc_trusted_tip">Tip: you can also trust someone from the nick list, or by tapping their name in chat.</string>
+    <string name="dcc_trusted_tip">Tip: you can also trust someone from the nicklist, or by tapping their name in chat.</string>
     <string name="dcc_trusted_dcc_off">DCC is currently off, so nothing here takes effect until you enable it.</string>
     <string name="dcc_trusted_entry_none">Nobody trusted yet</string>
 
@@ -2388,7 +2388,7 @@
     <string name="network_znc_push_desc">Sends the settings to ZNC\'s push module, so ZNC can reach Heydrun through your push app when you\'re mentioned or sent a private message, even while Heydrun is closed. Load the module on ZNC first with /msg *status loadmod push. These pushes aren\'t encrypted as soju\'s are, so Heydrun sends only who and where, never the message.</string>
     <string name="push_znc_need_setting">Turn on Push notifications in Settings, IRC first.</string>
     <string name="push_znc_asking">Asking your push app for an address; ZNC is set up as soon as it answers.</string>
-    <string name="push_znc_sent">Sent the push settings to ZNC\'s push module. Its replies are in the *push conversation; if ZNC says there\'s no such module, load it with /msg *status loadmod push and try again.</string>
+    <string name="push_znc_sent">Sent the push settings to ZNC\'s push module. Its replies are in the *push query; if ZNC says there\'s no such module, load it with /msg *status loadmod push and try again.</string>
     <string name="push_znc_mention">Mentioned you</string>
     <string name="push_znc_private">Sent you a private message</string>
     <string name="setting_smart_filter">Smart filter</string>
@@ -2396,7 +2396,7 @@
     <string name="setting_smart_filter_window">Spoke within the last</string>
     <string name="setting_smart_filter_minutes">%1$d min</string>
     <string name="menu_channel_settings">Channel settings</string>
-    <string name="menu_conversation_settings">Conversation settings</string>
+    <string name="menu_conversation_settings">Query settings</string>
     <string name="channel_settings_title">Settings for %1$s</string>
     <string name="channel_settings_mute">Mute notifications</string>
     <string name="channel_settings_mute_desc">Nothing here raises a notification. Unread counts still show.</string>
@@ -2417,7 +2417,7 @@
     <string name="channel_settings_events_custom">Custom for this channel</string>
     <string name="channel_settings_reset">Reset</string>
     <string name="notif_self_name">You</string>
-    <string name="bubble_label">PM</string>
+    <string name="bubble_label">Query</string>
     <string name="bubble_open_app">Open in Heydrun</string>
     <string name="bubble_message_hint">Message</string>
     <string name="bubble_send">Send</string>
@@ -2438,7 +2438,7 @@
     <string name="log_search_go">Go to message</string>
     <string name="log_search_searching">Searching…</string>
     <string name="log_search_server_searching">Searching the bouncer\'s history…</string>
-    <string name="log_search_server_count">Conversations searched on the bouncer: %1$d</string>
+    <string name="log_search_server_count">Buffers searched on the bouncer: %1$d</string>
     <string name="log_search_server_badge">Bouncer</string>
     <string name="ignore_type_channel">Channel messages</string>
     <string name="ignore_type_private">Private messages</string>
@@ -2495,7 +2495,7 @@
     <string name="mentions_empty">Messages that mention you will appear here.</string>
     <string name="mentions_clear">Clear</string>
     <string name="mentions_clear_title">Clear mentions?</string>
-    <string name="mentions_clear_body">Remove every mention from this list? The messages stay in their conversations.</string>
+    <string name="mentions_clear_body">Remove every mention from this list? The messages stay in their buffers.</string>
     <string name="mentions_dismiss">Remove from list</string>
     <string name="menu_notify_list">Notify list</string>
     <string name="notify_list_title">Notify list: %1$s</string>
@@ -2538,7 +2538,7 @@
     <string name="paste_no_service">No paste service is available for this network.</string>
     <string name="paste_no_upload_hint">To upload long text as a paste instead, set a paste service in Settings &gt; Chat &amp; Messages.</string>
     <string name="share_to_title">Share to</string>
-    <string name="share_no_targets">Open a channel or private chat first.</string>
+    <string name="share_no_targets">Open a channel or query first.</string>
     <string name="share_no_upload">This network has no upload service, so the files were not shared.</string>
     <string name="share_no_upload_short">no file uploads</string>
     <string name="section_paste_guard">Long pastes</string>

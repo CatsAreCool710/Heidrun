@@ -42,7 +42,7 @@ data class IntroTourStep(
     val action: IntroTourAction? = null,
     /** What the user is asked to do; the step goes on once it's done. Null: read, then Next. */
     val waitFor: TourEvent? = null,
-    /** Left out on a wide screen, where the conversation list is always shown. */
+    /** Left out on a wide screen, where the buffer list is always shown. */
     val skipWhenWide: Boolean = false,
 )
 
@@ -74,9 +74,9 @@ fun buildIntroTour(context: Context? = null): List<IntroTourStep> {
         IntroTourStep(
             screen = AppScreen.CHAT,
             target = TourTarget.CHAT_DRAWER_BUTTON,
-            title  = s(R.string.tour_switcher_title, "Conversation list"),
+            title  = s(R.string.tour_switcher_title, "Buffer list"),
             body   = s(R.string.tour_switcher_body,
-                "Open the list of your conversations with Conversation list, the button at the top left."),
+                "Open the list of your buffers with Buffer list, the button at the top left."),
             waitFor = TourEvent.DRAWER_OPENED,
             skipWhenWide = true,
         ),
@@ -124,7 +124,7 @@ fun buildIntroTour(context: Context? = null): List<IntroTourStep> {
             title  = s(R.string.tour_a11y_title, "Screen readers and keyboards"),
             body   = s(R.string.tour_a11y_body,
                 "Settings, Accessibility can read new messages aloud, play sounds or vibrate, and say who's typing. " +
-                "With a keyboard, Ctrl+Shift+1 to Ctrl+Shift+0 read recent messages, Ctrl+Shift+A goes to the next conversation " +
+                "With a keyboard, Ctrl+Shift+1 to Ctrl+Shift+0 read recent messages, Ctrl+Shift+A goes to the next buffer " +
                 "with activity, and /set changes any setting. The user guide lists everything."),
         ),
         // 7. Transfers — enable DCC toggle

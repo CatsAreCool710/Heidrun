@@ -51,8 +51,8 @@
         <item quantity="other">%1$d messages</item>
     </plurals>
     <plurals name="vm_replay_conversations">
-        <item quantity="one">%1$d conversation</item>
-        <item quantity="other">%1$d conversations</item>
+        <item quantity="one">%1$d buffer</item>
+        <item quantity="other">%1$d buffers</item>
     </plurals>
 
     <plurals name="paste_guard_title">
@@ -92,8 +92,8 @@
         <item quantity="other">%1$d quit</item>
     </plurals>
     <plurals name="unread_summary">
-        <item quantity="one">Unread: %1$d conversation, %2$d with mentions</item>
-        <item quantity="other">Unread: %1$d conversations, %2$d with mentions</item>
+        <item quantity="one">Unread: %1$d buffer, %2$d with mentions</item>
+        <item quantity="other">Unread: %1$d buffers, %2$d with mentions</item>
     </plurals>
     <plurals name="busy_summary">
         <item quantity="one">%1$d more message in %2$s</item>

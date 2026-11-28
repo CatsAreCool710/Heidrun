@@ -87,7 +87,7 @@ internal fun IrcViewModel.playAlertSound(sound: AppSound, detail: String? = null
     if (haptic) appHaptics.play(sound, s.appHapticType, s.appHapticStrength, s.appHapticWhenSilent)
 }
 
-/** "Unread: 3 conversations, 1 with mentions", for Ctrl+Alt+S. */
+/** "Unread: 3 buffers, 1 with mentions", for Ctrl+Alt+S. */
 fun IrcViewModel.speakUnreadSummary() {
     val bufs = _state.value.buffers
     val unread = bufs.count { it.value.unread > 0 }

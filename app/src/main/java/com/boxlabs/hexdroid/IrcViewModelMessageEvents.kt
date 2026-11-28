@@ -78,6 +78,9 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
             // unattended receiving.
             if (st.settings.dccEnabled
                 && isDccAutoAccepted(netId, offer0.from)
+                // Only a stated size up to the limit: whoever holds a trusted nick could
+                // otherwise fill the phone unattended. Anything else waits for the user.
+                && offer0.size in 1..DCC_AUTO_ACCEPT_MAX_BYTES
                 && getPartialFor(offer0) == null
                 && !dccBlockedByLanPermission(offer0)
             ) {
@@ -556,3 +559,6 @@ internal const val DCC_OFFERS_MAX = 20
 internal fun tooManyDccOffers(waiting: List<Pair<String, String>>, netId: String, from: String): Boolean =
     waiting.size >= DCC_OFFERS_MAX ||
         waiting.count { it.first == netId && it.second.equals(from, ignoreCase = true) } >= DCC_OFFERS_PER_SENDER
+
+/** The largest file a trusted sender's offer is accepted unattended for: 1 GiB. */
+internal const val DCC_AUTO_ACCEPT_MAX_BYTES = 1L shl 30

@@ -1,8 +1,10 @@
 name: Build Dev Pre-release
 
 # Every push to the dev branch publishes a signed pre-release, v<base>-dev.<version code>, for
-# anyone following dev builds (Obtainium with "Include prereleases" on). Stable releases come
-# from tags on main, in build.yml. Only the newest 10 dev pre-releases are kept.
+# anyone following dev builds (Obtainium with "Include prereleases" on), once check.yml passes.
+# Stable releases come from tags on main, in build.yml. Only the newest dev pre-release is kept:
+# Obtainium reads the version from the tag, so each build keeps a tag of its own rather than one
+# rolling "dev" tag.
 
 on:
   push:
@@ -11,52 +13,76 @@ on:
   workflow_dispatch:
 
 concurrency:
+  # One publish at a time; a half-published release is worse than a late one.
   group: dev-prerelease
   cancel-in-progress: false
 
+permissions:
+  contents: read
+
 jobs:
+  check:
+    uses: ./.github/workflows/check.yml
+
   build:
+    needs: check
     runs-on: ubuntu-latest
     permissions:
       contents: write
+    env:
+      # SHA-256 of Heydrun's signing certificate, a repository variable. When set, a build signed
+      # with any other key isn't published.
+      HEYDRUN_CERT_SHA256: ${{ vars.HEYDRUN_CERT_SHA256 }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           # The full history: the version code is the number of commits.
           fetch-depth: 0
 
-      - name: Set up JDK 17
-        uses: actions/setup-java@v5
+      - uses: actions/setup-java@v6
         with:
-          java-version: '17'
-          distribution: 'temurin'
+          distribution: temurin
+          java-version: 21
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v4
-        with:
-          packages: platform-tools
+      - uses: gradle/actions/setup-gradle@v6
 
-      - name: Decode keystore
+      - name: Install the signing key
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
-        run: echo "$KEYSTORE_BASE64" | base64 -d > $GITHUB_WORKSPACE/release.keystore
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "The KEYSTORE_BASE64 secret is missing, so the build can't be signed and published." >&2
+            exit 1
+          fi
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release.keystore"
 
       - name: Build dev APK
         env:
-          KEYSTORE_FILE: ${{ format('{0}/release.keystore', github.workspace) }}
+          KEYSTORE_FILE: ${{ runner.temp }}/release.keystore
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-        run: ./gradlew -Pdev=true :app:assembleRelease --no-daemon --no-build-cache
+        run: ./gradlew -Pdev=true :app:assembleRelease --no-build-cache --console=plain
 
-      - name: Clean up keystore
+      - name: Remove the signing key
         if: always()
-        run: rm -f $GITHUB_WORKSPACE/release.keystore
+        run: rm -f "$RUNNER_TEMP/release.keystore"
+
+      - name: Check the signing key
+        if: env.HEYDRUN_CERT_SHA256 != ''
+        run: |
+          apksigner=$(ls -d "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -n 1)
+          certs=$("$apksigner" verify --print-certs app/build/outputs/apk/release/app-release.apk)
+          if ! grep -qi "certificate SHA-256 digest: $HEYDRUN_CERT_SHA256" <<< "$certs"; then
+            echo "$certs" >&2
+            echo "The APK isn't signed with Heydrun's key, so it isn't published." >&2
+            exit 1
+          fi
 
       - name: Name the APK
         id: version
         run: |
-          VERSION=$(./gradlew -q --no-daemon -Pdev=true :app:printVersionName | tail -n 1)
+          VERSION=$(./gradlew -q -Pdev=true :app:printVersionName | tail -n 1)
           mv app/build/outputs/apk/release/app-release.apk "heydrun-v$VERSION.apk"
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
@@ -67,17 +93,19 @@ jobs:
           target_commitish: ${{ github.sha }}
           name: Heydrun ${{ steps.version.outputs.version }} (dev)
           prerelease: true
+          make_latest: false
           files: heydrun-v*.apk
           generate_release_notes: true
           body: |
             A development build of Heydrun, from the dev branch. It may have bugs; stable releases
             are the ones not marked pre-release. It updates, and is updated by, the stable app.
 
-      - name: Keep the newest 10 dev pre-releases
+      - name: Keep only the newest dev pre-release
         env:
           GH_TOKEN: ${{ github.token }}
+          CURRENT: v${{ steps.version.outputs.version }}
         run: |
-          gh release list --limit 200 --json tagName,isPrerelease,createdAt --jq '[.[] | select(.isPrerelease and (.tagName | test("-dev[.]")))] | sort_by(.createdAt) | reverse | .[10:] | .[].tagName' |
+          gh release list --limit 200 --json tagName,isPrerelease --jq '.[] | select(.isPrerelease and (.tagName | test("-dev[.]"))) | .tagName' |
           while read -r tag; do
-            gh release delete "$tag" --yes --cleanup-tag
+            if [ "$tag" != "$CURRENT" ]; then gh release delete "$tag" --yes --cleanup-tag; fi
           done

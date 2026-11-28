@@ -477,7 +477,8 @@ data class Notice(
     ) : IrcEvent()
 
     // ERROR :message - server-sent fatal error (usually precedes disconnect)
-    data class ServerError(val message: String) : IrcEvent()
+    /** The server's ERROR line; [goodbye] when it answers our own QUIT, as it always does. */
+    data class ServerError(val message: String, val goodbye: Boolean = false) : IrcEvent()
 
     // AWAY status change for another user in a shared channel (requires away-notify CAP)
     data class AwayChanged(

@@ -110,6 +110,11 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
 
         // Server-sent ERROR (fatal). IrcCore already emits Disconnected afterwards.
         is IrcEvent.ServerError -> {
+            // The server's goodbye to our own QUIT: its words, without calling it an error.
+            if (ev.goodbye) {
+                append(bufKey(netId, "*server*"), from = null, text = "*** ${ev.message}", doNotify = false, isLocal = false)
+                return
+            }
             // Stash for the imminent Disconnected handler. IrcCore may report the
             // disconnect reason as generic "socket closed" while the actual rejection
             // text (SASL required, K-Lined, etc.) only came in via this ERROR frame.

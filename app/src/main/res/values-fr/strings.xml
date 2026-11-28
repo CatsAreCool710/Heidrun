@@ -34,6 +34,7 @@
     <string name="cancel">Annuler</string>
     <string name="kit_required">%1$s (obligatoire)</string>
     <string name="kit_needed">%1$s est nécessaire.</string>
+    <string name="kit_turn_on_first">Activez d’abord « %1$s ».</string>
     <string name="save">Enregistrer</string>
     <string name="delete">Supprimer</string>
     <string name="close">Fermer</string>

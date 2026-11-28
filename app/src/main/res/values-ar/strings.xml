@@ -34,6 +34,7 @@
     <string name="cancel">إلغاء</string>
     <string name="kit_required">%1$s (مطلوب)</string>
     <string name="kit_needed">%1$s مطلوب.</string>
+    <string name="kit_turn_on_first">شغّل «%1$s» أولًا.</string>
     <string name="save">حفظ</string>
     <string name="delete">حذف</string>
     <string name="close">إغلاق</string>

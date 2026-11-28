@@ -34,6 +34,7 @@
     <string name="cancel">Annulla</string>
     <string name="kit_required">%1$s (obbligatorio)</string>
     <string name="kit_needed">Serve: %1$s.</string>
+    <string name="kit_turn_on_first">Attiva prima «%1$s».</string>
     <string name="save">Salva</string>
     <string name="delete">Elimina</string>
     <string name="close">Chiudi</string>

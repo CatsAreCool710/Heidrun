@@ -142,49 +142,31 @@ item(key = "set_53") {
     // Only meaningful with keep-alive on: without the foreground service a
     // boot-time connection is killed almost immediately, so the toggle is
     // disabled (and forced off) rather than doing nothing.
-    Column(Modifier.fillMaxWidth()) {
-        Row(
-            Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(16.dp)).toggleable(value = s.connectOnBoot, enabled = s.keepAliveInBackground, role = Role.Switch, onValueChange = { want -> onUpdate { copy(connectOnBoot = want) } }),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            Text(stringResource(R.string.setting_connect_on_boot), modifier = Modifier.weight(1f))
-            Switch(
-                // Store what the switch shows. Deriving `checked` from
-                // keepAliveInBackground while toggling only connectOnBoot let the
-                // stored value stay true behind an unchecked switch, then snap back
-                // on when keep-alive was re-enabled.
-                checked = s.connectOnBoot,
-                enabled = s.keepAliveInBackground,
-                onCheckedChange = null,
-                modifier = Modifier.minimumInteractiveComponentSize(),
-            )
-        }
-        Text(
-            stringResource(R.string.setting_connect_on_boot_desc),
-            style = MaterialTheme.typography.bodySmall,
+    val bootLabel = stringResource(R.string.setting_connect_on_boot)
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        // Store what the switch shows. Deriving `checked` from
+        // keepAliveInBackground while toggling only connectOnBoot let the
+        // stored value stay true behind an unchecked switch, then snap back
+        // on when keep-alive was re-enabled.
+        SwitchRow(
+            label = bootLabel,
+            checked = s.connectOnBoot,
+            onCheckedChange = { want -> onUpdate { copy(connectOnBoot = want) } },
+            description = stringResource(R.string.setting_connect_on_boot_desc),
+            enabled = s.keepAliveInBackground,
+            disabledReason = stringResource(R.string.kit_turn_on_first, stringResource(R.string.setting_keep_alive)),
         )
-
-        Row(
-            Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(16.dp)).toggleable(value = s.connectOnBootWifiOnly, enabled = s.keepAliveInBackground && s.connectOnBoot, role = Role.Switch, onValueChange = { want -> onUpdate { copy(connectOnBootWifiOnly = want) } }).padding(top = 8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            Column(Modifier.weight(1f)) {
-                Text(stringResource(R.string.setting_boot_wifi_only))
-                Text(
-                    stringResource(R.string.setting_boot_wifi_only_desc),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            Switch(
-                checked = s.connectOnBootWifiOnly,
-                enabled = s.keepAliveInBackground && s.connectOnBoot,
-                onCheckedChange = null,
-                modifier = Modifier.minimumInteractiveComponentSize(),
-            )
-        }
+        SwitchRow(
+            label = stringResource(R.string.setting_boot_wifi_only),
+            checked = s.connectOnBootWifiOnly,
+            onCheckedChange = { want -> onUpdate { copy(connectOnBootWifiOnly = want) } },
+            description = stringResource(R.string.setting_boot_wifi_only_desc),
+            enabled = s.keepAliveInBackground && s.connectOnBoot,
+            disabledReason = stringResource(
+                R.string.kit_turn_on_first,
+                if (!s.keepAliveInBackground) stringResource(R.string.setting_keep_alive) else bootLabel,
+            ),
+        )
     }
 }
 item(key = "set_54") { SettingToggle(stringResource(R.string.setting_auto_reconnect), s.autoReconnectEnabled) { onUpdate { copy(autoReconnectEnabled = !autoReconnectEnabled) } } }
@@ -261,29 +243,17 @@ item(key = "set_55") {
     val distributors = remember { com.boxlabs.hexdroid.push.WebPushManager.availableDistributors(ctx) }
     val current = com.boxlabs.hexdroid.push.WebPushManager.currentDistributor(ctx)
     Column(Modifier.fillMaxWidth()) {
-        Row(
-            Modifier
-                .fillMaxWidth()
-                .focusHighlight(RoundedCornerShape(16.dp))
-                .toggleable(value = s.webPushEnabled, enabled = distributors.isNotEmpty(), role = Role.Switch) { want ->
-                    onUpdate { copy(webPushEnabled = want) }
-                    onWebPushToggled(want)
-                },
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            Text(stringResource(R.string.setting_webpush), modifier = Modifier.weight(1f))
-            Switch(
-                checked = s.webPushEnabled,
-                enabled = distributors.isNotEmpty(),
-                onCheckedChange = null,
-                modifier = Modifier.minimumInteractiveComponentSize(),
-            )
-        }
-        Text(
-            stringResource(R.string.setting_webpush_desc),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        // Without a push app it can't be on, and says so in place of being only greyed out.
+        SwitchRow(
+            label = stringResource(R.string.setting_webpush),
+            checked = s.webPushEnabled,
+            onCheckedChange = { want ->
+                onUpdate { copy(webPushEnabled = want) }
+                onWebPushToggled(want)
+            },
+            description = stringResource(R.string.setting_webpush_desc),
+            enabled = distributors.isNotEmpty(),
+            disabledReason = stringResource(R.string.setting_webpush_no_distributor),
         )
         // ZNC push leaves the message out unless asked: it can't be encrypted on the way.
         if (s.webPushEnabled) {
@@ -320,16 +290,7 @@ item(key = "set_55") {
                 onUpdate { copy(zncAutoLoadPush = !zncAutoLoadPush) }
             }
         }
-        SettingToggle(stringResource(R.string.setting_znc_autoload_cp), s.zncAutoLoadControlpanel, description = stringResource(R.string.setting_znc_autoload_cp_desc)) {
-            onUpdate { copy(zncAutoLoadControlpanel = !zncAutoLoadControlpanel) }
-        }
-        if (distributors.isEmpty()) {
-            Text(
-                stringResource(R.string.setting_webpush_no_distributor),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.error,
-            )
-        } else if (s.webPushEnabled && distributors.size > 1) {
+        if (s.webPushEnabled && distributors.size > 1) {
             // Only worth asking when there is a choice to make; with one
             // installed the connector's default resolution is the right answer.
             Spacer(Modifier.height(4.dp))
@@ -345,6 +306,12 @@ item(key = "set_55") {
                 }
             }
         }
+    }
+}
+// ZNC's controlpanel serves more than push (networks, servers), so it's its own setting.
+item(key = "set_55_cp") {
+    SettingToggle(stringResource(R.string.setting_znc_autoload_cp), s.zncAutoLoadControlpanel, description = stringResource(R.string.setting_znc_autoload_cp_desc)) {
+        onUpdate { copy(zncAutoLoadControlpanel = !zncAutoLoadControlpanel) }
     }
 }
 item(key = "irc_hdr_tools") { SettingsSubheading(stringResource(R.string.irc_group_tools)) }
@@ -385,20 +352,13 @@ item(key = "set_46") {
 }
 item(key = "set_47") {
     Card(Modifier.fillMaxWidth()) {
-        Row(
-            Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(16.dp)).toggleable(value = s.rawLog, role = Role.Switch, onValueChange = { want -> onUpdate { copy(rawLog = want) } }).padding(12.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column(Modifier.weight(1f)) {
-                Text(stringResource(R.string.settings_raw_log), style = MaterialTheme.typography.titleSmall)
-                Text(stringResource(R.string.settings_raw_log_desc), style = MaterialTheme.typography.bodySmall)
-            }
-            Switch(
-                checked = s.rawLog,
-                onCheckedChange = null,
-                modifier = Modifier.minimumInteractiveComponentSize(),
-            )
-        }
+        SwitchRow(
+            label = stringResource(R.string.settings_raw_log),
+            checked = s.rawLog,
+            onCheckedChange = { want -> onUpdate { copy(rawLog = want) } },
+            modifier = Modifier.padding(12.dp),
+            description = stringResource(R.string.settings_raw_log_desc),
+        )
     }
 }
 

@@ -124,37 +124,47 @@ fun ChannelSettingsDialog(
         // What this conversation reads aloud, whatever the app-wide setting.
         HorizontalDivider()
         Heading(stringResource(R.string.channel_settings_speech))
-        Column(Modifier.selectableGroup()) {
-            ChoiceRow(stringResource(R.string.speech_follow), selected = speech == null) { speech = null }
-            ChoiceRow(stringResource(R.string.speech_all), selected = speech == ChannelSpeech.ALL) { speech = ChannelSpeech.ALL }
-            if (isChannel) {
-                ChoiceRow(stringResource(R.string.speech_mentions), selected = speech == ChannelSpeech.MENTIONS) { speech = ChannelSpeech.MENTIONS }
-            }
-            ChoiceRow(stringResource(R.string.speech_off), selected = speech == ChannelSpeech.OFF) { speech = ChannelSpeech.OFF }
-        }
+        RadioGroup(
+            listOfNotNull(
+                Choice(null, stringResource(R.string.speech_follow)),
+                Choice(ChannelSpeech.ALL, stringResource(R.string.speech_all)),
+                if (isChannel) Choice(ChannelSpeech.MENTIONS, stringResource(R.string.speech_mentions)) else null,
+                Choice(ChannelSpeech.OFF, stringResource(R.string.speech_off)),
+            ),
+            selected = speech,
+            onSelect = { speech = it },
+        )
         // When someone starts typing here.
         HorizontalDivider()
         Heading(stringResource(R.string.setting_typing_alert))
-        Column(Modifier.selectableGroup()) {
-            ChoiceRow(stringResource(R.string.speech_follow), selected = typing == null) { typing = null }
-            ChoiceRow(stringResource(R.string.typing_alert_sound), selected = typing == TypingAlert.SOUND) { typing = TypingAlert.SOUND }
-            ChoiceRow(stringResource(R.string.typing_alert_speak), selected = typing == TypingAlert.SPEAK) { typing = TypingAlert.SPEAK }
-            ChoiceRow(stringResource(R.string.typing_alert_both), selected = typing == TypingAlert.BOTH) { typing = TypingAlert.BOTH }
-            ChoiceRow(stringResource(R.string.speech_off), selected = typing == TypingAlert.OFF) { typing = TypingAlert.OFF }
-        }
+        RadioGroup(
+            listOf(
+                Choice(null, stringResource(R.string.speech_follow)),
+                Choice(TypingAlert.SOUND, stringResource(R.string.typing_alert_sound)),
+                Choice(TypingAlert.SPEAK, stringResource(R.string.typing_alert_speak)),
+                Choice(TypingAlert.BOTH, stringResource(R.string.typing_alert_both)),
+                Choice(TypingAlert.OFF, stringResource(R.string.speech_off)),
+            ),
+            selected = typing,
+            onSelect = { typing = it },
+        )
         if (isChannel) {
             HorizontalDivider()
             KitField(words, { words = it }, stringResource(R.string.channel_settings_words),
                 hint = stringResource(R.string.channel_settings_words_desc))
             HorizontalDivider()
             Heading(stringResource(R.string.setting_channel_events))
-            Column(Modifier.selectableGroup()) {
-                ChoiceRow(stringResource(R.string.channel_settings_events_follow), selected = !custom) { custom = false }
-                ChoiceRow(stringResource(R.string.channel_settings_events_custom), selected = custom) {
-                    if (!custom) events = globalEvents
-                    custom = true
-                }
-            }
+            RadioGroup(
+                listOf(
+                    Choice(false, stringResource(R.string.channel_settings_events_follow)),
+                    Choice(true, stringResource(R.string.channel_settings_events_custom)),
+                ),
+                selected = custom,
+                onSelect = { want ->
+                    if (want && !custom) events = globalEvents
+                    custom = want
+                },
+            )
             if (custom) {
                 ChannelEventChips(
                     prefs = events,
@@ -185,6 +195,10 @@ internal fun muteEndText(untilMs: Long): String {
     return format.format(java.util.Date(untilMs))
 }
 
+/**
+ * A choice of how long to pause notifications. Choosing a length starts the pause rather than
+ * being kept as the choice, so these aren't a [RadioGroup].
+ */
 @Composable
 private fun ChoiceRow(label: String, selected: Boolean, onSelect: () -> Unit) {
     Row(

@@ -272,8 +272,8 @@
     <string name="dnd_denied">%1$s больше не проходит через «Не беспокоить».</string>
     <string name="dnd_list">Проходят через «Не беспокоить»: %1$s</string>
     <string name="dnd_list_empty">Никто не проходит через «Не беспокоить».</string>
-    <string name="setting_znc_push_text_length">Длина текста в push от ZNC</string>
-    <string name="setting_znc_push_text_length_value">%1$d символов</string>
+    <string name="setting_znc_push_text_length_range">Введите число от 50 до 1000.</string>
+    <string name="setting_znc_push_text_length">Длина текста в push от ZNC (символов)</string>
     <string name="setting_znc_push_text_length_desc">Более длинные сообщения обрезаются. После изменения снова выберите «Настроить push-уведомления».</string>
     <string name="setting_znc_push_text">Показывать текст в push от ZNC</string>
     <string name="setting_znc_push_text_desc">По умолчанию выключено. Push от ZNC нельзя зашифровать: если включить, текст проходит через ваш push-сервер (например ntfy), где его может прочитать владелец. Включайте, только если доверяете серверу или держите его сами. Затем снова выберите «Настроить push-уведомления» в сети. Push soju шифруется и всегда показывает текст.</string>

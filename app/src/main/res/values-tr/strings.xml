@@ -272,8 +272,8 @@
     <string name="dnd_denied">%1$s artık rahatsız etmeyin modunu geçmiyor.</string>
     <string name="dnd_list">Rahatsız etmeyini geçenler: %1$s</string>
     <string name="dnd_list_empty">Rahatsız etmeyini kimse geçmiyor.</string>
-    <string name="setting_znc_push_text_length">ZNC bildiriminde mesaj uzunluğu</string>
-    <string name="setting_znc_push_text_length_value">%1$d karakter</string>
+    <string name="setting_znc_push_text_length_range">50 ile 1000 arasında bir sayı girin.</string>
+    <string name="setting_znc_push_text_length">ZNC bildiriminde mesaj uzunluğu (karakter)</string>
     <string name="setting_znc_push_text_length_desc">Daha uzun mesajlar burada kesilir. Değiştirdikten sonra Anlık bildirimleri ayarla\'yı yeniden seçin.</string>
     <string name="setting_znc_push_text">ZNC bildiriminde mesaj metnini göster</string>
     <string name="setting_znc_push_text_desc">Varsayılan olarak kapalı. ZNC push şifrelenemez; açıkken mesaj metni ntfy gibi push sunucunuzdan geçer ve onu işleten okuyabilir. Yalnızca o sunucuya güveniyorsanız ya da kendiniz işletiyorsanız açın. Ardından ağda \"Anlık bildirimleri ayarla\" seçeneğini yeniden seçin. soju push şifrelidir ve metni her zaman gösterir.</string>

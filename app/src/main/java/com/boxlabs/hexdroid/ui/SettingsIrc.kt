@@ -291,13 +291,27 @@ item(key = "set_55") {
                 onUpdate { copy(zncPushText = !zncPushText) }
             }
             if (s.zncPushText) {
-                val lengthName = stringResource(R.string.setting_znc_push_text_length)
-                val lengthNow = stringResource(R.string.setting_znc_push_text_length_value, s.zncPushTextLength)
-                Text(lengthName, style = MaterialTheme.typography.titleSmall, modifier = Modifier.clearAndSetSemantics {})
-                RemoteSafeSlider(s.zncPushTextLength.toFloat(), { v -> onUpdate { copy(zncPushTextLength = ((v / 50f).roundToInt() * 50).coerceIn(50, 1000)) } },
-                    50f..1000f, 50f, lengthName, lengthNow, steps = 18)
-                Text(lengthNow + ". " + stringResource(R.string.setting_znc_push_text_length_desc), style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+                // Typed, as a number of characters; saved once it's a whole number in range.
+                var lengthText by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(s.zncPushTextLength.toString()) }
+                val lengthValue = lengthText.trim().toIntOrNull()
+                val lengthBad = lengthValue == null || lengthValue !in 50..1000
+                val badText = stringResource(R.string.setting_znc_push_text_length_range)
+                androidx.compose.material3.OutlinedTextField(
+                    value = lengthText,
+                    onValueChange = { v ->
+                        lengthText = v.filter { it.isDigit() }.take(4)
+                        lengthText.toIntOrNull()?.takeIf { it in 50..1000 }?.let { n -> onUpdate { copy(zncPushTextLength = n) } }
+                    },
+                    label = { Text(stringResource(R.string.setting_znc_push_text_length)) },
+                    singleLine = true,
+                    isError = lengthBad,
+                    supportingText = {
+                        if (lengthBad) Text(badText, modifier = Modifier.announcedError(badText))
+                        else Text(stringResource(R.string.setting_znc_push_text_length_desc))
+                    },
+                    keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Number),
+                    modifier = Modifier.fillMaxWidth(),
+                )
             }
         }
         if (distributors.isEmpty()) {

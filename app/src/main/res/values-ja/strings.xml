@@ -272,8 +272,8 @@
     <string name="dnd_denied">%1$s はおやすみモード中は通知されなくなりました。</string>
     <string name="dnd_list">おやすみモード中も通知: %1$s</string>
     <string name="dnd_list_empty">おやすみモード中に通知される人はいません。</string>
-    <string name="setting_znc_push_text_length">ZNC プッシュの本文の長さ</string>
-    <string name="setting_znc_push_text_length_value">%1$d 文字</string>
+    <string name="setting_znc_push_text_length_range">50 から 1000 までの数を入力してください。</string>
+    <string name="setting_znc_push_text_length">ZNC プッシュの本文の長さ (文字数)</string>
     <string name="setting_znc_push_text_length_desc">これより長いメッセージは切られます。変更後に「プッシュ通知を設定」をもう一度選んでください。</string>
     <string name="setting_znc_push_text">ZNC プッシュにメッセージ本文を表示</string>
     <string name="setting_znc_push_text_desc">既定はオフ。ZNC のプッシュは暗号化できないため、オンにすると本文が ntfy などのプッシュサーバーを経由し、運営者が読めます。そのサーバーを信頼しているか自分で運用している場合だけオンにしてください。その後、ネットワークで「プッシュ通知を設定」をもう一度選びます。soju のプッシュは暗号化され、常に本文を表示します。</string>

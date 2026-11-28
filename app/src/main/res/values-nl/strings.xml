@@ -272,8 +272,8 @@
     <string name="dnd_denied">%1$s komt niet meer door Niet storen heen.</string>
     <string name="dnd_list">Komen door Niet storen: %1$s</string>
     <string name="dnd_list_empty">Niemand komt door Niet storen.</string>
-    <string name="setting_znc_push_text_length">Berichtlengte in ZNC-push</string>
-    <string name="setting_znc_push_text_length_value">%1$d tekens</string>
+    <string name="setting_znc_push_text_length_range">Voer een getal van 50 tot 1000 in.</string>
+    <string name="setting_znc_push_text_length">Berichtlengte in ZNC-push (tekens)</string>
     <string name="setting_znc_push_text_length_desc">Langere berichten worden daar afgekapt. Kies na het wijzigen opnieuw Pushmeldingen instellen.</string>
     <string name="setting_znc_push_text">Berichttekst tonen in ZNC-push</string>
     <string name="setting_znc_push_text_desc">Standaard uit. ZNC-push kan niet versleuteld worden: met dit aan gaat de tekst via je pushserver, zoals ntfy, waar de beheerder hem kan lezen. Zet het alleen aan als je die server vertrouwt of zelf draait. Kies daarna bij het netwerk opnieuw \'Pushmeldingen instellen\'. soju-push is versleuteld en toont altijd de tekst.</string>

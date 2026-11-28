@@ -24,15 +24,17 @@ When in doubt, echo. A line in the chat can be found again with a swipe, `/last`
 
 ### When an echo is read aloud
 
-An echo has no sender, so Heydrun treats it as an event line. Heydrun reads it aloud only when **Read messages aloud** and **Also read joins, parts, nick changes and other events** are both on, as for a join or a topic change. This is true for an echo from a command you typed too: unlike Heydrun's own command results, a script's echo isn't read as the result of the command. Otherwise a screen reader user finds the line the way they find any other: by swiping to it, or with `/last` or Ctrl+Shift+1.
+An echo is a local line, like Heydrun's own command results. An echo into the buffer on screen within a few seconds of a command you typed is read aloud as that command's result, as Heydrun's own are: even with reading aloud off, and during Do not disturb. So a script's answer to its own command, such as `/roll`, is heard at once.
+
+Any other echo has no sender, so Heydrun treats it as an event line, and reads it aloud only when **Read messages aloud** and **Also read joins, parts, nick changes and other events** are both on, as for a join or a topic change. Otherwise a screen reader user finds the line the way they find any other: by swiping to it, or with `/last` or Ctrl+Shift+1.
 
 So for the answer to something the person just did, such as a command or a button, either:
 
-- echo it, when it's worth keeping, and let them read it as they read the chat, or
+- echo it, when it's worth keeping: after a command, it's read at once, or
 - toast it, when it's a quick confirmation, so it's shown to everyone and TalkBack usually reads it out, or
 - in a view, put it in a `live` text.
 
-Pick one. Echoing and toasting the same thing means anyone who has events read aloud hears it twice.
+Pick one. Echoing and toasting the same thing means the person may hear it twice.
 
 ## Getting attention
 
@@ -40,7 +42,7 @@ Different people notice different things. A flash is no use to someone who can't
 
 | Command | What happens | Who it reaches |
 | --- | --- | --- |
-| `notify <text>` | A notification in Heydrun's **Scripts** category. Tapping it opens Heydrun. | Everyone, whether Heydrun is open or not. Android and the screen reader handle it like any other notification. |
+| `notify <text>` | A notification in Heydrun's **Scripts** category, titled with the buffer the script ran in. Tapping it opens that buffer. | Everyone, whether Heydrun is open or not. Android and the screen reader handle it like any other notification. |
 | `flash` | The edge of the screen flashes once, as it does for a mention. | People who can see the screen: deaf and hard-of-hearing people, and anyone in a noisy place or with the sound off. |
 | `vibrate` | One of Heydrun's vibrations: `vibrate mention`, `vibrate private`, or just `vibrate` for a short knock. | Anyone holding the phone, including in a quiet room or a loud one. |
 | `sound <name>` | One of Heydrun's own sounds, such as `sound mention` or `sound join`, with its caption when **Captions for sounds** is on. | People who can hear it, and, through the caption, people who can't. |
@@ -50,7 +52,7 @@ The names `sound` knows are: message, action, notice, private, mention, highligh
 
 Each one follows the person's own settings:
 
-- `notify` needs **Show notifications** on. Its sound, vibration and importance are the Scripts category's, which the person can change or turn off in Android's notification settings for Heydrun. It's posted while Heydrun is open too. Colour codes are taken out, and only the first 1000 characters are kept.
+- `notify` needs **Show notifications** on. Its sound, vibration and importance are the Scripts category's, which the person can change or turn off in Android's notification settings for Heydrun. It's posted while Heydrun is open too. Its title, and the buffer tapping it opens, is where the script ran, such as the channel a message came from or where its command was typed; a script running with no buffer, such as from a timer, uses the buffer on screen. Colour codes are taken out, and only the first 1000 characters are kept.
 - `flash`, `vibrate` and `sound` only work while Heydrun is open. When it isn't, use `notify`.
 - `flash` works whether or not **Flash for mentions** is on, and with Remove animations on it shows and goes without fading.
 - `vibrate` needs **In-app vibration** on, and follows **Vibration type**, **Vibration strength** and **Vibrate even on silent**.
@@ -195,7 +197,7 @@ The label still shows on screen; the `alt` is what's said. Write the name of wha
 
 ### Say, and show, what state a button is in
 
-- `selected` marks a button as chosen, such as a held card, a picked seat or your current answer. It's read as selected. It isn't drawn, so show it too: a `bg` colour, and a word somewhere on screen, such as "You said higher".
+- `selected` marks a button as chosen, such as a held card, a picked seat or your current answer. It's read as selected, and drawn with an outline in the theme's primary colour. A word somewhere on screen as well, such as "You said higher", helps anyone who misses the outline.
 - `disabled` marks a button that can't be used right now. It's drawn faded, read as disabled, and a tap does nothing. It stays where it is and can still be reached, so the person learns it exists.
 
 Prefer `disabled` to leaving a button out. A button that comes and goes moves everything after it, and the person loses their place.
@@ -596,7 +598,7 @@ The script:
 - `hl_new` starts a game: score 0, both buttons usable and neither chosen. `set` with no value empties a variable.
 - `hl_deal` picks a card: a number from 0 to 12 for its rank, which is also its place in both lists, and a face such as `Qh` for the queen of hearts.
 - `hl_guess` runs when a button is tapped, with `higher` or `lower` as `$1`. After a wrong guess it does nothing, as the buttons are disabled.
-- It remembers the old card in `%was`, deals a new one, and marks the button you tapped as selected, with a blue background so it shows, and the other not.
+- It remembers the old card in `%was`, deals a new one, and marks the button you tapped as selected, which outlines it, with a blue background too, and the other not.
 - Then it compares the ranks. The same card is free, a right guess adds a point, and a wrong one ends the game, disabling both buttons.
 - Every outcome becomes one sentence in `%hl_msg`, starting with the new card, so it's the first thing heard and seen. It says what you guessed and whether it was right in words, so neither the blue button nor a colour has to.
 

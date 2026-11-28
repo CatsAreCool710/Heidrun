@@ -12,7 +12,10 @@ These pages will be published on [Heydrun's website](https://dev.terrible.fail/h
 - [Commands](commands.md): every slash command.
 - [Settings reference](reference.md): every setting and network option.
 - [Encryption](encryption.md): encrypted channels and private messages.
+- [Using ZNC](znc.md): setting up the ZNC bouncer, playback, client IDs and detaching.
 - [Push notifications through ZNC](znc-push.md): be told about mentions while Heydrun isn't connected.
+- [Using soju](soju.md): the soju bouncer's networks, history, read markers, push and certificates.
+- [Using Ergo](ergo.md): Ergo servers' always-on, device names and push.
 - [Troubleshooting](troubleshooting.md): connection, notification and battery problems.
 - [Privacy](privacy.md): what Heydrun stores and what it sends.
 

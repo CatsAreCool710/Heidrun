@@ -4,7 +4,7 @@ A bouncer such as ZNC stays on IRC while your phone is away, but it can't wake H
 
 This needs work on two sides. The first part is done on the computer that runs ZNC, by whoever looks after it. The rest is done on your phone and in Heydrun.
 
-Soju and Ergo don't need any of this: they push through Heydrun's own **Push notifications** setting (see [Settings reference](reference.md)).
+Soju and Ergo don't need any of this: they push through Heydrun's own **Push notifications** setting (see [Using soju](soju.md#push-notifications) and [Using Ergo](ergo.md#push-notifications)). For the rest of what Heydrun does with ZNC, see [Using ZNC](znc.md).
 
 ## What you need
 

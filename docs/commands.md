@@ -26,7 +26,7 @@ To send a message that starts with `/`, use `/say`. You can also make your own c
 | --- | --- |
 | `/join <channel> [key]` | Join a channel |
 | `/part [channel] [reason]` | Leave a channel |
-| `/detach [channel]` | Through ZNC or soju: leave a channel here while the bouncer stays in it and keeps its history. `/join` brings it back. Also **Detach from channel** in More actions, and, with a screen reader, a Detach action on the channel in the buffer list. |
+| `/detach [channel]` | Through ZNC or soju: leave a channel here while the bouncer stays in it and keeps its history. `/join` brings it back. Also **Detach from channel** in More actions, and, with a screen reader, a Detach action on the channel in the buffer list. See [ZNC](znc.md#detaching-from-a-channel) and [soju](soju.md#detaching-from-a-channel) |
 | `/cycle [channel]` | Rejoin a channel (part then join) |
 | `/topic [new topic]` | Show or set the channel topic |
 | `/invite <nick> [channel]` | Invite a user to a channel |
@@ -215,20 +215,31 @@ For `/ban`, `/kb` and `/mute`, the letter chooses what the ban matches: `h` the 
 
 ## Bouncers
 
+These are Heydrun's own shortcuts. Each sends the rest of the line to the bouncer, as a private message to it, and the bouncer answers in the server buffer or a query. After the shortcut and a space, Heydrun suggests some of the bouncer's common commands as you type. What the bouncer accepts, and what each command does, is up to the bouncer, so see its own documentation, linked below.
+
 | Command | What it does |
 | --- | --- |
-| `/znc <command>` | Send a command to ZNC's *status |
-| `/playback <command>` | Send a command to ZNC's playback module |
-| `/controlpanel <command>` | Send a command to ZNC's controlpanel module. `/cp` for short |
+| `/znc <command>` | Send a command to ZNC's *status, as `/msg *status <command>` does |
+| `/playback <command>` | Send a command to ZNC's playback module, `*playback` |
+| `/controlpanel <command>` | Send a command to ZNC's controlpanel module, `*controlpanel`. `/cp` for short |
 | `/bouncerserv <command>` | Send a command to soju's BouncerServ |
 | `/bnc <command>` | Alias for /bouncerserv |
+| `/detach [channel]` | Leave a channel here while ZNC or soju stays in it; see [Channels](#channels) |
+
+The bouncers' own commands:
+
+- ZNC: [Using commands](https://wiki.znc.in/Using_commands) on the [ZNC wiki](https://wiki.znc.in/), which also has a page for each module, such as [controlpanel](https://wiki.znc.in/Controlpanel). The playback module isn't part of ZNC; its commands are in its own instructions.
+- soju: the BouncerServ commands are in [soju's manual](https://soju.im/doc/soju.1.html), and more is on [soju.im](https://soju.im/).
+- Ergo: Ergo is a server, so its services are reached with `/ns` and `/cs` as on other networks. See [Ergo's manual](https://github.com/ergochat/ergo/blob/stable/docs/MANUAL.md) and [ergo.chat](https://ergo.chat/).
+
+What Heydrun itself does with each is in [ZNC](znc.md), [soju](soju.md) and [Ergo](ergo.md).
 
 ## IRCv3
 
 | Command | What it does |
 | --- | --- |
 | `/setname <realname>` | Change your realname without reconnecting (SETNAME cap) |
-| `/persistence [on\|off\|default]` | On Ergo, show whether the server keeps you connected while no app is (always-on), or set it. `default` follows the server's own setting |
+| `/persistence [on\|off\|default]` | On Ergo, show whether the server keeps you connected while no app is (always-on), or set it. `default` follows the server's own setting. See [Ergo](ergo.md) |
 | `/markread [target] [timestamp]` | Mark a buffer as read (IRCv3 read-marker) |
 | `/monitor +nick \| -nick \| C \| L \| S` | Watch for nicks coming online (IRCv3 MONITOR) |
 | `/notify [nick]` | Show the notify list, or add a nick to it |
@@ -261,9 +272,9 @@ Most people set up encryption from Secure Chat in the More actions menu. See [En
 | `/otr authq <question>? <answer>` | Verify them with a question only they can answer |
 | `/otr authabort` | Stop verifying |
 
-## Services and bouncer commands
+## Services commands
 
-After `/ns`, `/cs` and the other services commands, Heydrun suggests the common commands for that service. These are the ones it suggests. Services accept others too: send `HELP` to the service to see them all. Which ones work depends on the network's services.
+After `/ns`, `/cs` and the other services commands, Heydrun suggests the common commands for that service. These are the ones it suggests. Services accept others too: send `HELP` to the service to see them all. Which ones work depends on the network's services. For the bouncers' commands after `/znc`, `/playback`, `/controlpanel` and `/bouncerserv`, see [Bouncers](#bouncers).
 
 ### NickServ (/ns)
 
@@ -379,92 +390,6 @@ After `/ns`, `/cs` and the other services commands, Heydrun suggests the common 
 | `FLAGS <channel> <user> [flags]` | Manage user flags/privileges |
 | `ACCESS <channel> [LIST\|ADD\|DEL] [user] [level]` | Manage access list |
 | `HELP [command]` | Show help |
-
-### ZNC (/znc)
-
-| Command | What it does |
-| --- | --- |
-| `Help [filter]` | List available commands |
-| `Version` | Print ZNC version |
-| `ListNetworks` | List your networks |
-| `JumpNetwork <network>` | Switch to another network |
-| `AddNetwork <name>` | Add a new network |
-| `DelNetwork <name>` | Delete a network |
-| `ListServers` | List servers on the current network |
-| `AddServer <host> [+port] [pass]` | Add an alternate server |
-| `DelServer <host> [port] [pass]` | Remove an alternate server |
-| `Connect` | Reconnect this network |
-| `Disconnect [message]` | Disconnect this network |
-| `Jump [server]` | Cycle to the next/given server |
-| `ListChans` | List joined channels |
-| `ListClients` | List clients connected to this session |
-| `ListMods` | List loaded modules |
-| `ListAvailMods` | List available modules |
-| `LoadMod <module> [args]` | Load a module |
-| `UnloadMod <module>` | Unload a module |
-| `ReloadMod <module> [args]` | Reload a module |
-| `Attach <#chan>` | Attach to a detached channel |
-| `Detach <#chan>` | Detach from a channel (stay joined server-side) |
-| `PlayBuffer <#chan>` | Replay a channel buffer |
-| `ClearBuffer <#chan>` | Clear a channel buffer |
-| `ClearAllChannelBuffers` | Clear all channel buffers |
-| `ClearAllQueryBuffers` | Clear all query buffers |
-| `SetBuffer <#chan> [lines]` | Set the buffer line limit for a channel |
-| `Topics` | Show topics across joined channels |
-| `Uptime` | Show ZNC uptime |
-| `Traffic` | Show bytes in/out |
-| `Rehash` | Reload znc.conf |
-| `SaveConfig` | Write znc.conf |
-| `ShowMOTD` | Show the ZNC MOTD |
-
-### ZNC playback (/playback)
-
-Buffers can be several, separated by commas, and can use `*` and `?`. Times are seconds since 1970.
-
-| Command | What it does |
-| --- | --- |
-| `PLAY <buffer(s)> [from] [to]` | Play buffers, optionally from and to a time |
-| `LIST [buffer(s)]` | List buffers with their first and last times |
-| `CLEAR <buffer(s)>` | Clear buffers on ZNC |
-| `LIMIT <client> [limit]` | Set how many lines a client is played |
-
-### ZNC controlpanel (/controlpanel or /cp)
-
-| Command | What it does |
-| --- | --- |
-| `Help [filter]` | List controlpanel's commands |
-| `Get <variable> [username]` | Show a user setting |
-| `Set <variable> <username> <value>` | Change a user setting |
-| `GetNetwork <variable> [username] [network]` | Show a network setting |
-| `SetNetwork <variable> <username> <network> <value>` | Change a network setting |
-| `GetChan <variable> [username] <network> <chan>` | Show a channel setting, such as its buffer size |
-| `SetChan <variable> <username> <network> <chan> <value>` | Change a channel setting |
-| `ListNetworks [username]` | List a user's networks |
-| `ListMods <username>` | List a user's modules |
-| `LoadModule <username> <module> [args]` | Load a module for a user |
-| `UnLoadModule <username> <module>` | Unload a user's module |
-| `ListUsers` | List ZNC's users (admin) |
-
-### soju BouncerServ (/bouncerserv or /bnc)
-
-| Command | What it does |
-| --- | --- |
-| `help [command]` | Show help for a command |
-| `network create -addr <uri> -name <name> [-nick <nick>] [-pass <pw>]` | Add a new upstream network |
-| `network update <name> [options]` | Update an existing network |
-| `network delete <name>` | Delete a network |
-| `network status` | List networks and connection status |
-| `network quote <name> <raw line>` | Send a raw IRC line on a network |
-| `channel status [-network <name>]` | List saved channels |
-| `channel update <name> [options]` | Update channel options (-detached, -relay-detached, …) |
-| `channel delete <name>` | Delete (leave) a saved channel |
-| `certfp generate [-network <name>]` | Generate a client CertFP for upstream |
-| `certfp fingerprint [-network <name>]` | Show the current CertFP |
-| `sasl status [-network <name>]` | Show SASL status |
-| `sasl set-plain [-network <name>] <user> <pass>` | Set PLAIN credentials |
-| `sasl reset [-network <name>]` | Remove SASL credentials |
-| `user update [options]` | Update your own user (-nick, -realname, -pass) |
-| `server status` | Show bouncer statistics (admin) |
 
 ## Commands from scripts
 

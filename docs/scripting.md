@@ -259,7 +259,7 @@ One command per statement (verb first). Full set:
 | `push %v <value>` | append to a list variable |
 | `setat %map <key> <value>` | set a map/list entry |
 | `rewrite <text>` | replace the current event's text (TEXT/ACTION/INPUT/NUMERIC), or what's said (SPEAK) |
-| `echo <buffer> <text>` | print a local line into `<buffer>` (not sent to the server). `-a` is the buffer you're in, `-s` the server buffer; a variable that's empty (like `$chan` in QUIT) also means the one you're in |
+| `echo <buffer> <text>` | print a local line into `<buffer>` (not sent to the server). `-a` is the buffer you're in, `-s` the server buffer; a variable that's empty (like `$chan` in QUIT) also means the one you're in. An echo into the buffer on screen just after a command you typed is read aloud as that command's result, as Heydrun's own are |
 | `msg <buffer> <text>` | send a PRIVMSG to `<buffer>`; if `<buffer>` is a variable that's empty, nothing is sent |
 | `raw <line>` | send a raw IRC line |
 | `signal <name> [args…]` | fire `SIGNAL:<name>` now |
@@ -275,7 +275,7 @@ One command per statement (verb first). Full set:
 | `return` / `halt` / `break` / `continue` | control flow (§7) |
 | `<aliasname> [args…]` | call another alias |
 | `toast <text>` | show a brief on-screen notice; TalkBack usually reads it |
-| `notify <text>` | post a notification in Heydrun's Scripts category, whether Heydrun is open or not; tapping it opens Heydrun at the buffer that was selected when it was posted, which is also its title. Needs Show notifications on; posted without sound during Do not disturb. Colour codes are removed and the text cut to 1000 characters |
+| `notify <text>` | post a notification in Heydrun's Scripts category, whether Heydrun is open or not; its title is the buffer the script ran in, such as the channel of the message or where its command was typed, and tapping it opens that buffer. A script that ran with no buffer, such as from a timer, uses the buffer on screen. Needs Show notifications on; posted without sound during Do not disturb. Colour codes are removed and the text cut to 1000 characters |
 | `flash` | flash the edge of the screen once, as for a mention, whether or not Flash for mentions is on; with Remove animations on it shows and goes without fading |
 | `vibrate [mention\|private]` | play Heydrun's mention or private message vibration; with anything else, or nothing, a short knock. Needs In-app vibration on, and follows Vibration type, Vibration strength and Vibrate even on silent |
 | `sound <name>` | play one of Heydrun's in-app sounds: `message`, `action`, `notice`, `private`, `mention`, `highlight`, `join`, `part`, `quit`, `nick`, `topic`, `typing`, `invite`, `kick`, `dcc`, `online`, `offline`, `connected` or `disconnected`. Follows In-app sounds and that sound's own switch, vibrates as that sound does, and shows its caption when Captions for sounds is on (all but message, action and notice have one). An unknown name is ignored |
@@ -490,8 +490,8 @@ A script's pictures load only while Settings > IRC > Let scripts load images is 
 
 On a `button`, `alt "<text>"` is its spoken name, for a label of symbols such as `"♠"` or
 `"▲"`; the label still shows. Quote an `alt` of more than one word. `selected` marks a
-button as chosen (a held card, a picked seat), read as selected; it isn't drawn, so show it
-as well, such as with a `bg` and a word on screen. `disabled` marks one that can't be used
+button as chosen (a held card, a picked seat): it's read as selected, and drawn with an
+outline in the theme's primary colour. A word on screen helps too, such as "You said higher". `disabled` marks one that can't be used
 right now: it's drawn faded, keeps its place and its focus, is read as disabled, and a tap
 does nothing. A variable can hold several props at once, such as `%pick` set to
 `selected bg #1565c0`.
@@ -807,8 +807,9 @@ People use Heydrun by eye, by ear with a screen reader, without sound, and in no
 quiet places, so a script should work for all of them. In short:
 
 - Show what a script has to say, with `echo`, `toast` or a view. A screen reader reads
-  what's on screen, so that reaches its users too. A script's echo is read aloud only when
-  events are read aloud, as it has no sender, even right after a command you typed.
+  what's on screen, so that reaches its users too. A script's echo right after a command you typed
+  is read aloud as that command's result; otherwise only when events are read aloud, as it
+  has no sender.
 - Get attention in more than one way: `notify` for everyone, open or not; `flash` to see;
   `vibrate` to feel; `sound <name>` to hear, captioned. Each follows the user's settings and
   Do not disturb, at most 5 in 5 seconds.
@@ -820,7 +821,7 @@ quiet places, so a script should work for all of them. In short:
   `on DND` runs as it changes.
 - `on SPEAK` can reword or silence what's read aloud, without changing the chat.
 - In a view: a `heading` names the screen, buttons have `alt` names and `selected` and
-  `disabled` states (show `selected` too, as it isn't drawn), `merge` reads a group as one
+  `disabled` states (`selected` is outlined, `disabled` faded), `merge` reads a group as one
   item, and one `live` text says what just happened. Don't let colour alone carry meaning.
   Rings read in seat order and cards by name. `game` on the root and `; @game` at the top
   mark a game.

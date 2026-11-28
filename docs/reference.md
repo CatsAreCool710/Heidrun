@@ -215,7 +215,7 @@ Each network has its own settings. Choose Edit on a network to change them.
 - **SASL authentication**: logs in to your account as you connect. Turn on Enable SASL, choose the Mechanism, and fill in the Username (authcid) and Password. EXTERNAL logs in with a TLS client certificate instead of a password. ECDSA key logs in with a key Heydrun makes for this network and keeps on the phone: register its public key once with `/msg NickServ SET PUBKEY` and the key (the Copy button gives you the whole command), on networks with Atheme services such as Libera.Chat. SCRAM-SHA-256 and SCRAM-SHA-512 never send your password; with PLAIN chosen, Heydrun switches to SCRAM by itself when the network offers it.
 - **TLS client certificate**: a certificate that identifies you. Heydrun can make one just for this network, so you can log in with SASL EXTERNAL.
 - **Auto-join channels**: one per line, written `#channel` or `#channel key`.
-- **Post-connect commands**: commands to run once connected. **Delay before commands (seconds)** waits before running them.
+- **Post-connect commands**: commands to run once connected. **Delay before commands (seconds)** waits before running them. **Service auth command**, such as `/msg NickServ IDENTIFY password`, runs first, before channels are joined, for networks without SASL. In the additional commands, one per line, `;wait 3` at the end of a line pauses 3 seconds after it.
 - **Proxy (SOCKS/Tor)**: sends this network's connection through a SOCKS5 or SOCKS4a proxy. The Tor (Orbot) and Tor Browser choices fill in the details for Tor. Addresses are looked up through the proxy, so .onion addresses work.
 - **Character encoding**: Auto is recommended. It starts with UTF-8 and detects other encodings.
 - **Notifications**: **Notify on errors**, off by default, shows a notification for server and connection errors; a brief reconnect never notifies. **Mute highlights from** lists senders, one per line, whose messages never highlight or notify: a plain nick, an IRC wildcard (`*` and `?`), or a regular expression between slashes, such as `/^(travis|circleci)/`. Their messages still appear in the channel.
@@ -223,9 +223,11 @@ Each network has its own settings. Choose Edit on a network to change them.
 
 ### Certificates
 
+- **Allow insecure plaintext**: shown with Use TLS off. Heydrun connects without TLS only with this on, and warns you first.
 - **Allow invalid certificates**: for servers with self-signed certificates. With this on, Heydrun remembers the server's certificate the first time and warns you if it changes (trust on first use).
-- **Trust these certificate names**: other names the server's certificate may use.
-- If a server publishes a Strict Transport Security policy, Heydrun always uses TLS for it and doesn't let you bypass certificate errors.
+- **Pinned certificate fingerprints**: the certificates remembered that way, listed so you can compare them. They're used only while Allow invalid certificates is on. If the server's certificate changes, **Trust this server too (round-robin DNS)** adds the new one beside the others, for an address that leads to several servers, and **Reset & re-pin** forgets them all, so the next connection remembers afresh.
+- **Trust these certificate names**: shown when the server's certificate is for another name, listing the names it's for. **Stop trusting these names** takes them off again.
+- **STS policy active**: if a server publishes a Strict Transport Security policy, Heydrun always uses TLS for it and doesn't let you bypass certificate errors, until the policy ends. **Forget STS policy for this host** clears it early; Heydrun learns it again on the next TLS connection if the server still sends it.
 
 ### Bouncers
 
@@ -242,33 +244,36 @@ As a bouncer, Heydrun skips auto-join, because the bouncer keeps you in your cha
 - **Network name (optional)**: which of the bouncer's networks this profile connects to.
 - **Client ID (optional)**: a short name for this device, such as `phone`. Bouncers that support it keep separate history for each device.
 
-SASL is recommended for bouncers. Leave the SASL username blank to use the bouncer username.
+For soju, SASL is the recommended way to log in; leave the SASL username blank to use the bouncer username. For ZNC, the Server password (PASS) is the usual way, and SASL works only on ZNC versions that accept it from clients, such as ZNC 1.10 with its saslplainauth module. In the Server password, enter just the password: Heydrun adds the username, network and client ID in front when they're set.
+
+The guides [Using ZNC](znc.md), [Using soju](soju.md) and [Using Ergo](ergo.md) go through each one.
 
 #### ZNC
 
-- **Playback**: shown for ZNC. With ZNC's playback module loaded, **Missed messages**, the default, plays each channel and query from the last line Heydrun saw in it, even after Heydrun was closed. **Everything ZNC kept** plays the whole of each buffer every time you connect. **Off** doesn't use the module, so ZNC replays its buffers its own way. Load the module with `/znc LoadMod playback`.
+- **Playback**: shown for ZNC. With ZNC's playback module loaded, **Missed messages**, the default, plays each channel and query from the last line Heydrun saw in it, even after Heydrun was closed. **Everything ZNC kept** plays the whole of each buffer every time you connect. **Off** doesn't use the module, so ZNC replays its buffers its own way.
 - **Clear ZNC's copy after playback**: once a buffer is played here, ZNC forgets those lines, for all your clients. Leave it off if you also use ZNC from another device.
-- **Client ID**: ZNC logs this device in as `user@phone/network`. The clientbuffer module uses that to keep this device's place apart from your other clients'; add the client first with `/msg *clientbuffer AddClient phone`. The route_replies module needs nothing from Heydrun: it already sends each reply, such as a WHOIS, only to the client that asked.
-- **Your messages from other clients**: Heydrun asks ZNC for what you send from your other devices, so queries read the same everywhere.
-- **buffextras**: with ZNC's buffextras module, joins, parts, quits, kicks, nick changes, topics and modes kept in a channel's buffer are shown as those events, grouped, sounded and hidden like any other, rather than as messages from *buffextras. A ZNC set to another language words them differently; those are shown as they come.
+- **Client ID**: ZNC logs this device in as `user@phone/network`, which modules such as clientbuffer use to keep this device's place apart from your other clients'.
+- **Set up push notifications**: shown while connected to ZNC. Points ZNC's push module, once it's loaded, at your push app. See [Push notifications through ZNC](znc-push.md).
 
-`/playback` and `/controlpanel` (or `/cp`) send commands to those modules, with hints as you type; see [Commands](commands.md#bouncers).
+Heydrun also shows your messages from other clients, and buffextras' lines as the events they were. See [Using ZNC](znc.md) for all of it.
 
 #### soju
 
-- **Bouncer networks**: on the Networks screen, a soju profile lists the networks soju is connected to, with each one's state. **Refresh** asks soju again, **Import** or **Import all** adds them as profiles here, and **Add network** and each network's actions add, change or remove them on soju itself.
+- **Bouncer networks**: on the Networks screen, a connected profile with Server type at soju bouncer or ZNC bouncer and no network name lists the bouncer's networks, with each one's state. **Refresh** asks again, and **Import** or **Import all** adds them as profiles here. On soju, **Add network** and each network's actions add, change or remove them on soju itself.
+- **Use this phone's certificate for soju**: shown while logged in to a soju that offers it. Asks soju to remember the certificate Heydrun connects with, so you can log in with SASL EXTERNAL instead of a password.
 - **Load older**, at the top of a buffer, fetches earlier messages from soju's history, and Search logs searches it too.
-- Where you've read up to is kept in step with your other devices.
-- **Upload file**: on servers that offer file uploads, such as soju and Ergo, the message field has an Upload file button. The file's link goes into your message, so you can add to it before sending.
-- `/bouncerserv`, or `/bnc`, sends commands to soju's BouncerServ, with hints as you type; see [Commands](commands.md#soju-bouncerserv-bouncerserv-or-bnc).
+- Where you've read up to, and buffers muted until you turn them back on, are kept in step with your other soju clients.
+- **Upload file**: on servers that offer file uploads, such as soju, the message field has an Upload file button. The file's link goes into your message, so you can add to it before sending.
+
+See [Using soju](soju.md) for all of it.
 
 #### Ergo
 
-Ergo is an IRC server, not a bouncer, but it can keep you connected while no app is (always-on), with history kept on the server. With Server type at Detect automatically, the network editor shows **Stay connected on the server (always-on)** once connected, to turn it on or off. `/persistence` shows whether it's on, and `/persistence on`, `off` or `default` changes it. **Device name**, shown there too, names this phone, such as `phone`, so Ergo tracks what it missed apart from your other devices; Heydrun adds it to the login as `account@phone`, only on Ergo and only with SASL PLAIN. Ergo sends push notifications only while it keeps you connected, so after push is set up, Heydrun says how to turn always-on on if it's off.
+Ergo is an IRC server, not a bouncer, but it can keep you connected while no app is (always-on), with history kept on the server. With Server type at Detect automatically, the network editor shows **Stay connected on the server (always-on)** once connected, to turn it on or off, and `/persistence` does the same by typing. **Device name**, shown there too, names this phone, such as `phone`, so Ergo tracks what it missed apart from your other devices; Heydrun adds it to the login as `account@phone`, only on Ergo and only with SASL PLAIN. See [Using Ergo](ergo.md).
 
-#### Push notifications through ZNC
+#### Bouncer commands
 
-While Heydrun isn't connected, ZNC can still tell your phone about mentions and private messages, with the znc-push module and a push app such as ntfy. The module needs installing on the computer that runs ZNC; once it's loaded, **Set up push notifications**, in the network's Connection settings, points it at your push app. See [Push notifications through ZNC](znc-push.md) for every step.
+`/znc`, `/playback`, `/controlpanel` (or `/cp`) and `/bouncerserv` (or `/bnc`) send commands to ZNC and soju, with suggestions as you type, and `/detach` leaves a channel while the bouncer stays in it. See [Commands](commands.md#bouncers).
 
 ## Settings by command
 

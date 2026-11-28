@@ -1,0 +1,81 @@
+# Using ZNC
+
+[ZNC](https://wiki.znc.in/) is a bouncer: it stays connected to IRC for you, keeps what was said while you were away, and plays it back when you connect. This page is about what Heydrun does with ZNC. ZNC's own commands, modules and settings are on the [ZNC wiki](https://wiki.znc.in/).
+
+## Setting up a ZNC network
+
+1. On the Networks screen, choose Add network, or edit an existing one.
+2. Under Connection, fill in ZNC's **Host** and **Port**, and **Use TLS** if your ZNC has it.
+3. Set **Server type** to **ZNC bouncer**.
+4. Fill in the fields that appear:
+   - **Username**: your ZNC user name.
+   - **Network name (optional)**: which of your ZNC networks this profile connects to, such as `libera`.
+   - **Client ID (optional)**: a short name for this device, such as `phone`. See [Client ID](#client-id).
+5. Under Auto-connect & Password, enter your ZNC password in **Server password (PASS)**. This is the usual way to log in to ZNC, and works with every version.
+
+Enter only the password. Heydrun writes the login as ZNC expects it, `user@clientid/network`, such as `alice@phone/libera`, and sends it with the password. Typing the whole `user/network:password` yourself works too.
+
+SASL PLAIN works only on a ZNC that accepts SASL from clients, such as ZNC 1.10 with its saslplainauth module loaded. There, you can turn on Enable SASL instead, with your ZNC password, and leave the SASL username blank to use the ZNC username.
+
+**Detect automatically**, the default Server type, recognises ZNC by itself once connected, by the capabilities ZNC offers, and the network editor then says "Detected: ZNC". That's enough for playback and push. Choose ZNC bouncer when you want a network name or a client ID, since those go into the login and must be set before connecting.
+
+Either way, Heydrun doesn't auto-join channels on ZNC, because ZNC keeps you in them.
+
+## Your ZNC networks
+
+When a ZNC profile without a network name is connected, its entry on the Networks screen has a **Bouncer networks** section. It lists the networks on your ZNC account, with each one's server and whether ZNC is connected to it. This needs Server type set to ZNC bouncer.
+
+- **Refresh** asks ZNC for the list again. The list also fills in when you send `/znc ListNetworks` yourself.
+- **Import** adds a network as its own profile here, with the same address and login and that network's name. **Import all** does every network not yet imported. Imported profiles start with auto-connect off, so turn it on for the ones you use.
+
+To add, change or remove networks on ZNC itself, use ZNC's own commands, such as `/znc AddNetwork`, or its web interface. Heydrun can manage networks only on soju.
+
+## Playback
+
+ZNC keeps a buffer of recent lines for each channel and private message. How Heydrun gets them is set by **Playback**, shown with Server type at ZNC bouncer. It uses ZNC's playback module, which has to be loaded on ZNC; its instructions are with the module.
+
+- **Missed messages**, the default: each channel and private message is played from the last line Heydrun saw in it. Heydrun remembers that place across restarts, so a reconnect doesn't repeat what you've read. Private messages are played too, which ZNC otherwise holds back.
+- **Everything ZNC kept**: the whole of each buffer, every time you connect.
+- **Off**: Heydrun doesn't use the module, and ZNC plays its buffers its own way.
+
+With Detect automatically, Heydrun uses Missed messages whenever the module is loaded.
+
+**Clear ZNC's copy after playback** makes ZNC forget a buffer's lines once they've been played here. That's for all your clients, so leave it off if you also use ZNC from another device.
+
+Played-back lines are shown with the times ZNC kept for them.
+
+### buffextras
+
+ZNC's buffextras module keeps joins, parts, quits, kicks, nick changes, topics and modes in a channel's buffer, as lines from `*buffextras`. Heydrun shows them as those events, grouped, sounded and hidden like any other, rather than as messages. A ZNC set to another language words them differently, and those are shown as they come.
+
+## Client ID
+
+With a **Client ID**, such as `phone`, ZNC logs this device in as `alice@phone/libera`. ZNC itself doesn't keep separate buffers per device, but some modules use the name, such as clientbuffer, which keeps each device's place apart. Such a module needs the client added on ZNC first; see the module's own instructions. Leave Client ID blank to share one place with your other clients.
+
+ZNC's route_replies module needs nothing from Heydrun: it sends each reply, such as a WHOIS, only to the client that asked.
+
+## Your messages from other clients
+
+Heydrun asks ZNC for what you send from your other devices, so a channel or private message reads the same everywhere.
+
+## Detaching from a channel
+
+`/detach`, or **Detach from channel** in More actions, leaves a channel here while ZNC stays in it and keeps its history. With a screen reader, a channel in the buffer list has a Detach action too. `/join` brings it back. Heydrun offers this once ZNC is detected or chosen as the Server type.
+
+## Push notifications
+
+While Heydrun isn't connected, ZNC can still tell your phone about mentions and private messages, with the znc-push module and a push app such as ntfy. With the module loaded, **Set up push notifications**, in the network's Connection settings, points it at your push app. These pushes aren't encrypted, so Heydrun asks only for who and where, never the message. See [Push notifications through ZNC](znc-push.md).
+
+## Away
+
+Heydrun's **Auto-away**, in Settings, IRC, leaves bouncer connections alone unless you turn on **Also on bouncer connections**, since ZNC usually has a module that marks you away itself.
+
+## Commands
+
+Heydrun has shortcuts that send a command to ZNC, with suggestions as you type:
+
+- `/znc <command>` sends it to ZNC's `*status`, such as `/znc ListNetworks`.
+- `/playback <command>` sends it to the playback module.
+- `/controlpanel <command>`, or `/cp`, sends it to the controlpanel module.
+
+What those commands do is ZNC's: see [Using commands](https://wiki.znc.in/Using_commands) on the ZNC wiki, and each module's page. Any other module can be reached the long way, such as `/msg *clientbuffer help`.

@@ -356,6 +356,27 @@ val SETTINGS_SEARCH_INDEX: List<SettingsSearchEntry> = listOf(
         descRes = R.string.setting_backup_export_desc, keywords = "backup export save json"),
     SettingsSearchEntry(R.string.settings_restore_backup, SettingsCategory.BACKUP,
         descRes = R.string.setting_restore_desc, keywords = "restore import backup json"),
+    // Switches that were missing from the index.
+    SettingsSearchEntry(R.string.setting_read_topic_join, SettingsCategory.ACCESSIBILITY,
+        descRes = R.string.setting_read_topic_join_desc, keywords = "topic join speak read"),
+    SettingsSearchEntry(R.string.setting_collect_own_links, SettingsCategory.CHAT,
+        keywords = "links url own collect"),
+    SettingsSearchEntry(R.string.setting_auto_away_bouncers, SettingsCategory.IRC,
+        descRes = R.string.setting_auto_away_bouncers_desc, keywords = "away auto bouncer znc soju"),
+    SettingsSearchEntry(R.string.setting_znc_autoload_push, SettingsCategory.IRC,
+        descRes = R.string.setting_znc_autoload_push_desc, keywords = "znc push module load"),
+    SettingsSearchEntry(R.string.setting_znc_autoload_cp, SettingsCategory.IRC,
+        descRes = R.string.setting_znc_autoload_cp_desc, keywords = "znc controlpanel module load"),
+    SettingsSearchEntry(R.string.setting_dnd_away, SettingsCategory.NOTIFICATIONS,
+        descRes = R.string.setting_dnd_away_desc, keywords = "do not disturb away dnd"),
+    SettingsSearchEntry(R.string.setting_dnd_allow_private, SettingsCategory.NOTIFICATIONS,
+        keywords = "do not disturb private query dnd"),
+    SettingsSearchEntry(R.string.setting_app_haptics, SettingsCategory.NOTIFICATIONS,
+        descRes = R.string.setting_app_haptics_desc, keywords = "vibration haptic"),
+    SettingsSearchEntry(R.string.setting_haptic_silent, SettingsCategory.NOTIFICATIONS,
+        keywords = "vibration silent haptic"),
+    SettingsSearchEntry(R.string.setting_confirm_irc_links, SettingsCategory.PRIVACY,
+        descRes = R.string.setting_confirm_irc_links_desc, keywords = "irc link open confirm"),
 )
 
 /** One indexed setting paired with the folded text it is matched against. */

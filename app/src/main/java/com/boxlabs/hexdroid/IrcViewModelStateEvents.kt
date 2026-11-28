@@ -37,14 +37,8 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
             if (ev.isHistory) return
             val myNick = _state.value.connections[netId]?.myNick ?: return
             val isMe = casefoldText(netId, ev.nick) == casefoldText(netId, myNick)
-            // Find channels where this nick is present
-            val affectedChannels = _state.value.nicklists
-                .filterKeys { it.startsWith("$netId::") }
-                .filter { (_, list) ->
-                    list.any { parseNickWithPrefixes(netId, it).first.let { b ->
-                        casefoldText(netId, b) == casefoldText(netId, ev.nick) } }
-                }
-                .map { it.key }
+            // The channels this nick is in with us, and its open query.
+            val affectedChannels = nickLineBuffers(netId, ev.nick, casefoldText(netId, ev.nick))
             val line = if (isMe) "* " + appContext.getString(R.string.vm_ev_your_host_now, ev.newUser, ev.newHost)
                        else "* " + appContext.getString(R.string.vm_ev_host_now, ev.nick, ev.newUser, ev.newHost)
             for (k in affectedChannels) {
@@ -70,14 +64,8 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
                 isMe -> "* " + appContext.getString(R.string.vm_ev_you_logged_in_as, ev.account)
                 else -> "* " + appContext.getString(R.string.vm_ev_nick_logged_in_as, ev.nick, ev.account)
             }
-            // Surface in channels where this nick is visible, or server buffer
-            val affected = _state.value.nicklists
-                .filterKeys { it.startsWith("$netId::") }
-                .filter { (_, list) ->
-                    list.any { parseNickWithPrefixes(netId, it).first.let { b ->
-                        casefoldText(netId, b) == casefoldText(netId, ev.nick) } }
-                }
-                .map { it.key }
+            // Surface in channels where this nick is visible and its open query, or server buffer
+            val affected = nickLineBuffers(netId, ev.nick, casefoldText(netId, ev.nick))
             val targets = if (affected.isNotEmpty()) affected else listOf(bufKey(netId, "*server*"))
             for (k in targets) {
                 append(k, from = null, text = line, timeMs = ev.timeMs, doNotify = false, isLocal = true)
@@ -91,13 +79,7 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
             val isMe = casefoldText(netId, ev.nick) == casefoldText(netId, myNick)
             val line = if (isMe) "* " + appContext.getString(R.string.vm_ev_your_realname_now, ev.newRealname)
                        else "* " + appContext.getString(R.string.vm_ev_realname_changed, ev.nick, ev.newRealname)
-            val affected = _state.value.nicklists
-                .filterKeys { it.startsWith("$netId::") }
-                .filter { (_, list) ->
-                    list.any { parseNickWithPrefixes(netId, it).first.let { b ->
-                        casefoldText(netId, b) == casefoldText(netId, ev.nick) } }
-                }
-                .map { it.key }
+            val affected = nickLineBuffers(netId, ev.nick, casefoldText(netId, ev.nick))
             val targets = if (affected.isNotEmpty()) affected else listOf(bufKey(netId, "*server*"))
             for (k in targets) {
                 append(k, from = null, text = line, timeMs = ev.timeMs, doNotify = false, isLocal = true)
@@ -159,7 +141,7 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
                     val noReason = ev.awayMessage.isBlank() || ev.awayMessage == "*"
                     val msg = if (noReason) "* " + appContext.getString(R.string.vm_ev_now_away, ev.nick)
                               else "* " + appContext.getString(R.string.vm_ev_now_away_msg, ev.nick, ev.awayMessage)
-                    for (k in awayLineBuffers(netId, ev.nick, fold)) {
+                    for (k in nickLineBuffers(netId, ev.nick, fold)) {
                         append(k, from = null, text = msg, timeMs = ev.timeMs, doNotify = false, isLocal = true)
                     }
                 }
@@ -173,7 +155,7 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
                 if (wasAway) {
                     if (!suppressAnnouncement) {
                         val msg = "* " + appContext.getString(R.string.vm_ev_back, ev.nick)
-                        for (k in awayLineBuffers(netId, ev.nick, fold)) {
+                        for (k in nickLineBuffers(netId, ev.nick, fold)) {
                             append(k, from = null, text = msg, timeMs = ev.timeMs, doNotify = false, isLocal = true)
                         }
                     }
@@ -730,11 +712,11 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
 }
 
 /**
- * Where a nick's going away or coming back is shown: the channels it's in with us, and its
- * query if one is open, which with extended-monitor also covers a notify list nick that shares
- * no channel with us. [fold] is the nick casefolded.
+ * Where a line about a nick is shown, such as its going away, logging in or changing host: the
+ * channels it's in with us, and its query if one is open, which with extended-monitor also
+ * covers a notify list nick that shares no channel with us. [fold] is the nick casefolded.
  */
-private fun IrcViewModel.awayLineBuffers(netId: String, nick: String, fold: String): List<String> {
+private fun IrcViewModel.nickLineBuffers(netId: String, nick: String, fold: String): List<String> {
     val st = _state.value
     val channels = st.nicklists
         .filterKeys { it.startsWith("$netId::") }

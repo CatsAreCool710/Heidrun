@@ -1041,6 +1041,7 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                             append(
                                 k,
                                 from = null,
+                                speechKind = "nick",
                                 text = lineColoured,
                                 isLocal = suppressUnread,
                                 timeMs = ev.timeMs,

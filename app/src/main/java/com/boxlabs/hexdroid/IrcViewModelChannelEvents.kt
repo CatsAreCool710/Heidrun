@@ -45,7 +45,7 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
             if (showsEvent(chanKey, ChannelEventKind.MODE)) {
                 val suppressUnread = ev.isHistory && !st.settings.ircHistoryCountsAsUnread
                 ensureBuffer(chanKey)
-                append(chanKey, from = null, text = ev.line, isLocal = suppressUnread, timeMs = ev.timeMs, doNotify = false, isHistory = ev.isHistory)
+                append(chanKey, from = null, speechKind = "mode", text = ev.line, isLocal = suppressUnread, timeMs = ev.timeMs, doNotify = false, isHistory = ev.isHistory)
             }
         }
 
@@ -164,6 +164,7 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
                     append(
                         chanKey,
                         from = null,
+                        speechKind = "join",
                         text = colorEvent(msg, 3),  // green
                         presence = Presence.JOIN,
                         isLocal = suppressUnread,
@@ -343,6 +344,7 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
                 append(
                     chanKey,
                     from = null,
+                    speechKind = "part",
                     text = colorEvent(msg, 7),  // orange
                     presence = Presence.PART,
                     isLocal = suppressUnread,
@@ -412,6 +414,7 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
                 append(
                     chanKey,
                     from = null,
+                    speechKind = "kick",
                     text = colorEvent(msg, 4),  // red
                     isLocal = suppressUnread,
                     timeMs = ev.timeMs,
@@ -530,6 +533,7 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
                     append(
                         k,
                         from = null,
+                        speechKind = "quit",
                         text = coloured,
                         presence = Presence.QUIT,
                         isLocal = suppressUnread,
@@ -592,6 +596,7 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
                 append(
                     chanKey,
                     from = null,
+                    speechKind = "topicjoin",
                     text = msg,
                     isLocal = suppressUnread,
                     doNotify = false
@@ -618,6 +623,7 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
                 append(
                     chanKey,
                     from = null,
+                    speechKind = "topicjoin",
                     text = msg,
                     isLocal = suppressUnread,
                     doNotify = false
@@ -640,7 +646,7 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
                     "* " + appContext.getString(R.string.vm_ev_topic_changed_by, ev.setter, topicText)
                 else
                     "* " + appContext.getString(R.string.vm_ev_topic_changed, topicText)
-                append(chanKey, from = null, text = line, doNotify = false, timeMs = ev.timeMs, isHistory = ev.isHistory)
+                append(chanKey, from = null, speechKind = "topic", text = line, doNotify = false, timeMs = ev.timeMs, isHistory = ev.isHistory)
             }
         }
         is IrcEvent.ChannelUserMode -> {

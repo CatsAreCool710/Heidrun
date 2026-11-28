@@ -272,6 +272,9 @@
     <string name="dnd_denied">%1$s non passa più con Non disturbare.</string>
     <string name="dnd_list">Passano con Non disturbare: %1$s</string>
     <string name="dnd_list_empty">Nessuno passa con Non disturbare.</string>
+    <string name="setting_speech_event_kinds">Eventi letti ad alta voce</string>
+    <string name="setting_read_topic_join">Leggi l\'argomento quando entri</string>
+    <string name="setting_read_topic_join_desc">L\'argomento di un canale e chi l\'ha impostato vengono letti quando entri, anche se gli eventi non vengono letti.</string>
     <string name="script_game_badge">Gioco</string>
     <string name="setting_scripts_speak">Gli script possono parlare</string>
     <string name="setting_scripts_speak_desc">Lo speak di uno script dice cose come \"tocca a te\" tramite lo screen reader o la voce di Heydrun, poche righe al massimo, mentre Heydrun è aperto e Non disturbare è disattivato.</string>

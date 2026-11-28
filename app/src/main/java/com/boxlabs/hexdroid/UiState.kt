@@ -318,6 +318,10 @@ data class UiSettings(
     val speechIgnore: List<String> = emptyList(),
     /** Scripts may speak (speak), while Heydrun is open and Do not disturb is off. */
     val scriptsCanSpeak: Boolean = true,
+    /** Kinds of event line (join, part, quit, nick, topic, kick, mode) not read aloud, with events read. */
+    val speechEventsOff: Set<String> = emptySet(),
+    /** Read a channel's topic, and who set it, as you join, even with events not read aloud. */
+    val readTopicOnJoin: Boolean = false,
     /** When lines come faster than they can be read, read a count instead; mentions still read. Off by default. */
     val speechBusySummary: Boolean = false,
     /** While the app is open, read mentions and private messages from conversations not on screen. */

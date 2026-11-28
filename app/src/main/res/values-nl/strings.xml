@@ -272,6 +272,9 @@
     <string name="dnd_denied">%1$s komt niet meer door Niet storen heen.</string>
     <string name="dnd_list">Komen door Niet storen: %1$s</string>
     <string name="dnd_list_empty">Niemand komt door Niet storen.</string>
+    <string name="setting_speech_event_kinds">Voorgelezen gebeurtenissen</string>
+    <string name="setting_read_topic_join">Onderwerp voorlezen bij binnenkomst</string>
+    <string name="setting_read_topic_join_desc">Het onderwerp van een kanaal en wie het instelde worden voorgelezen als je binnenkomt, ook als gebeurtenissen niet worden voorgelezen.</string>
     <string name="script_game_badge">Spel</string>
     <string name="setting_scripts_speak">Scripts mogen spreken</string>
     <string name="setting_scripts_speak_desc">De speak van een script zegt dingen als \"jij bent\" via je schermlezer of de stem van Heydrun, hooguit een paar regels tegelijk, zolang Heydrun open is en Niet storen uit staat.</string>

@@ -1093,6 +1093,8 @@ internal fun IrcViewModel.append(
     doNotify: Boolean = true,
     isMotd: Boolean = false,
     multiline: Boolean = false,
+    /** For an event line, its kind for reading aloud: join, part, quit, nick, topic, kick, mode or topicjoin. */
+    speechKind: String? = null,
     /**
      * True for genuine server/connection error lines (from = "ERROR"). When set, the
      * notification (if any) is routed through NotificationHelper.notifyError and gated
@@ -1351,7 +1353,13 @@ internal fun IrcViewModel.append(
     val isCommandResult = isLocal && from == null && !isHistory &&
         nowMs - lastUserCommandAtMs < COMMAND_RESULT_WINDOW_MS
     // A conversation's own Read aloud choice overrides the app-wide one.
-    val speaks = isConnAlert || isCommandResult || when (channelPrefsFor(bufferKey).speech) {
+    // An event's own kind can be left out of reading aloud; the topic on joining can be read anyway.
+    val kindSpeech: Boolean? = when {
+        speechKind == "topicjoin" && readSettings.readTopicOnJoin -> true
+        speechKind != null && (if (speechKind == "topicjoin") "topic" else speechKind) in readSettings.speechEventsOff -> false
+        else -> null
+    }
+    val speaks = isConnAlert || isCommandResult || kindSpeech ?: when (channelPrefsFor(bufferKey).speech) {
         null -> readsAloud(readSettings, from, isFromMe, false)
         com.boxlabs.hexdroid.data.ChannelSpeech.ALL -> readsAloud(readSettings.copy(readMessagesAloud = true), from, isFromMe, false)
         com.boxlabs.hexdroid.data.ChannelSpeech.MENTIONS -> from != null && !isFromMe && (effectiveHighlight || isPrivate)

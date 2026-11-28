@@ -272,6 +272,9 @@
     <string name="dnd_denied">%1$s більше не проходить крізь «Не турбувати».</string>
     <string name="dnd_list">Проходять крізь «Не турбувати»: %1$s</string>
     <string name="dnd_list_empty">Ніхто не проходить крізь «Не турбувати».</string>
+    <string name="setting_speech_event_kinds">Події, що читаються вголос</string>
+    <string name="setting_read_topic_join">Читати тему під час входу</string>
+    <string name="setting_read_topic_join_desc">Тема каналу і хто її задав читаються під час входу, навіть коли події не читаються.</string>
     <string name="script_game_badge">Гра</string>
     <string name="setting_scripts_speak">Скрипти можуть говорити</string>
     <string name="setting_scripts_speak_desc">Команда speak скрипта промовляє, наприклад, «ваш хід» через програму зчитування або голос Heydrun, не більше кількох рядків поспіль, поки Heydrun відкритий і «Не турбувати» вимкнено.</string>

@@ -272,6 +272,9 @@
     <string name="dnd_denied">%1$s はおやすみモード中は通知されなくなりました。</string>
     <string name="dnd_list">おやすみモード中も通知: %1$s</string>
     <string name="dnd_list_empty">おやすみモード中に通知される人はいません。</string>
+    <string name="setting_speech_event_kinds">読み上げるイベント</string>
+    <string name="setting_read_topic_join">参加時にトピックを読み上げる</string>
+    <string name="setting_read_topic_join_desc">参加時にチャンネルのトピックと設定者を読み上げます。イベントを読み上げない設定でも読み上げます。</string>
     <string name="script_game_badge">ゲーム</string>
     <string name="setting_scripts_speak">スクリプトの読み上げを許可</string>
     <string name="setting_scripts_speak_desc">スクリプトの speak が「あなたの番です」などをスクリーンリーダーか Heydrun の音声で読み上げます。一度に数行まで、Heydrun が開いていておやすみモードがオフのときだけです。</string>

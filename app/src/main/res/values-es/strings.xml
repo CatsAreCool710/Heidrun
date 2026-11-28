@@ -272,6 +272,9 @@
     <string name="dnd_denied">%1$s ya no pasa con No molestar.</string>
     <string name="dnd_list">Pasan con No molestar: %1$s</string>
     <string name="dnd_list_empty">Nadie pasa con No molestar.</string>
+    <string name="setting_speech_event_kinds">Eventos leídos en voz alta</string>
+    <string name="setting_read_topic_join">Leer el tema al entrar</string>
+    <string name="setting_read_topic_join_desc">El tema de un canal y quién lo puso se leen al entrar, aunque los eventos no se lean.</string>
     <string name="script_game_badge">Juego</string>
     <string name="setting_scripts_speak">Los scripts pueden hablar</string>
     <string name="setting_scripts_speak_desc">El speak de un script dice cosas como \"te toca\" con tu lector de pantalla o la voz de Heydrun, unas pocas líneas como mucho, mientras Heydrun esté abierto y No molestar desactivado.</string>

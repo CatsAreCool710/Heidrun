@@ -507,6 +507,10 @@ class SettingsRepository(private val ctx: Context) {
                     (0 until arr.length()).mapNotNull { i -> arr.optString(i).takeIf { it.isNotBlank() } }
                 } ?: emptyList(),
                 scriptsCanSpeak = o.optBoolean("scriptsCanSpeak", true),
+                speechEventsOff = o.optJSONArray("speechEventsOff")?.let { a ->
+                    (0 until a.length()).mapNotNull { i -> a.optString(i).takeIf { it.isNotBlank() } }.toSet()
+                } ?: emptySet(),
+                readTopicOnJoin = o.optBoolean("readTopicOnJoin", false),
                 dndUntilMs = o.optLong("dndUntilMs", 0L).coerceAtLeast(0L),
                 dndAwayNow = o.optBoolean("dndAwayNow", false),
                 dndSetAway = o.optBoolean("dndSetAway", false),
@@ -698,6 +702,8 @@ class SettingsRepository(private val ctx: Context) {
         o.put("speechPitch", s.speechPitch.toDouble())
         o.put("speechIgnore", JSONArray(s.speechIgnore))
         o.put("scriptsCanSpeak", s.scriptsCanSpeak)
+        o.put("speechEventsOff", JSONArray(s.speechEventsOff.sorted()))
+        o.put("readTopicOnJoin", s.readTopicOnJoin)
         o.put("dndUntilMs", s.dndUntilMs)
         o.put("dndAwayNow", s.dndAwayNow)
         o.put("dndSetAway", s.dndSetAway)

@@ -272,6 +272,9 @@
     <string name="dnd_denied">%1$s már nem jut át a Ne zavarjanakon.</string>
     <string name="dnd_list">Átjutnak a Ne zavarjanakon: %1$s</string>
     <string name="dnd_list_empty">Senki sem jut át a Ne zavarjanakon.</string>
+    <string name="setting_speech_event_kinds">Felolvasott események</string>
+    <string name="setting_read_topic_join">A téma felolvasása belépéskor</string>
+    <string name="setting_read_topic_join_desc">A csatorna témája és beállítója belépéskor elhangzik, akkor is, ha az események nem.</string>
     <string name="script_game_badge">Játék</string>
     <string name="setting_scripts_speak">A szkriptek beszélhetnek</string>
     <string name="setting_scripts_speak_desc">Egy szkript speak parancsa például azt mondja, „te jössz”, a képernyőolvasón vagy a Heydrun hangján, legfeljebb néhány sort, amíg a Heydrun nyitva van és a Ne zavarjanak ki van kapcsolva.</string>

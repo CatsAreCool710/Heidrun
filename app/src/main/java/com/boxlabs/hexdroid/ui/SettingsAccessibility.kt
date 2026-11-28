@@ -30,6 +30,9 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
 import com.boxlabs.hexdroid.SpeechEngine
 import com.boxlabs.hexdroid.actionFor
 import com.boxlabs.hexdroid.keyFor
@@ -47,6 +50,7 @@ import com.boxlabs.hexdroid.UiState
 import com.boxlabs.hexdroid.SpeechOrder
 import com.boxlabs.hexdroid.SpeechTime
 import com.boxlabs.hexdroid.data.ThemeMode
+import com.boxlabs.hexdroid.ui.focusHighlight
 import kotlin.math.roundToInt
 
 /** The accessibility category of the settings screen. */
@@ -142,6 +146,34 @@ if (s.readMessagesAloud) {
                 onUpdate { copy(speechBusySummary = !speechBusySummary) }
             }
         }
+    }
+}
+if (s.readMessagesAloud && s.readEventsAloud) item(key = "speech_event_kinds") {
+    // Which events are read: the same kinds as the channel events picker.
+    val kinds = listOf(
+        "join" to R.string.event_joins, "part" to R.string.event_parts, "quit" to R.string.event_quits,
+        "nick" to R.string.event_nick_changes, "topic" to R.string.event_topic_changes,
+        "kick" to R.string.event_kicks, "mode" to R.string.event_mode_changes,
+    )
+    Column(Modifier.fillMaxWidth()) {
+        Text(stringResource(R.string.setting_speech_event_kinds), style = MaterialTheme.typography.titleSmall,
+            modifier = Modifier.semantics { heading() })
+        androidx.compose.foundation.layout.FlowRow(horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)) {
+            for ((k, label) in kinds) {
+                val on = k !in s.speechEventsOff
+                androidx.compose.material3.FilterChip(
+                    selected = on,
+                    onClick = { onUpdate { copy(speechEventsOff = if (on) speechEventsOff + k else speechEventsOff - k) } },
+                    label = { Text(stringResource(label)) },
+                    modifier = Modifier.focusHighlight(RoundedCornerShape(8.dp)),
+                )
+            }
+        }
+    }
+}
+item(key = "read_topic_join") {
+    SettingToggle(stringResource(R.string.setting_read_topic_join), s.readTopicOnJoin, description = stringResource(R.string.setting_read_topic_join_desc)) {
+        onUpdate { copy(readTopicOnJoin = !readTopicOnJoin) }
     }
 }
 item(key = "a11y_hdr_alerts") { SettingsSubheading(stringResource(R.string.a11y_group_alerts)) }

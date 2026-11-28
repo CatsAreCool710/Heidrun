@@ -143,11 +143,3 @@ internal fun readsAloud(settings: UiSettings, from: String?, isFromMe: Boolean, 
     isConnAlert || (settings.readMessagesAloud &&
         (!isFromMe || settings.readOwnMessagesAloud) &&
         (from != null || settings.readEventsAloud))
-
-/**
- * A safety number or fingerprint as a screen reader should say it, one character at a time with a
- * pause between groups: "K4XR-T9BS" is "K 4 X R, T 9 B S". Read as written, a group can come out
- * as a word ("DEADBEEF") or a number ("12345678" as twelve million), which can't be compared.
- */
-internal fun spelledOut(code: String): String =
-    code.split(' ', '-', ':').filter { it.isNotEmpty() }.joinToString(", ") { it.toList().joinToString(" ") }

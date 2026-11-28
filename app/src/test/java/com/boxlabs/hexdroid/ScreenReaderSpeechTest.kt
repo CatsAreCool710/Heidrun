@@ -96,12 +96,4 @@ class ScreenReaderSpeechTest {
         assertEquals("ha $joy", speakableSymbols("ha $joy", SpeechSymbols.SCREEN_READER))
         assertEquals("plain text, unchanged", speakableSymbols("plain text, unchanged", SpeechSymbols.DROP))
     }
-
-    @Test
-    fun codesAreSpelledOutGroupByGroup() {
-        assertEquals("K 4 X R, T 9 B S", spelledOut("K4XR-T9BS"))
-        assertEquals("D E A D B E E F, 1 2 3 4 5 6 7 8", spelledOut("DEADBEEF 12345678"))
-        assertEquals("A B, 0 1", spelledOut("AB:01"))
-        assertEquals("", spelledOut(""))
-    }
 }

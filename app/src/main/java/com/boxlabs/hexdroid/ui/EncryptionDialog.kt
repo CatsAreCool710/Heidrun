@@ -89,7 +89,6 @@ import com.boxlabs.hexdroid.otrStart
 import com.boxlabs.hexdroid.otrStateWords
 import com.boxlabs.hexdroid.otrUiInfo
 import com.boxlabs.hexdroid.otrVerify
-import com.boxlabs.hexdroid.spelledOut
 
 /**
  * Per-target encryption settings dialog for three schemes: +AGM (AES-256-GCM, a shared key
@@ -214,7 +213,6 @@ fun EncryptionDialog(
                                 Text(
                                     cur.fingerprint,
                                      style = MaterialTheme.typography.titleMedium.copy(fontFamily = FontFamily.Monospace),
-                                     modifier = Modifier.semantics { contentDescription = spelledOut(cur.fingerprint) },
                                 )
                             }
                             Text(
@@ -467,7 +465,7 @@ private fun AgeControls(
             Text(
                 info.myFingerprint,
                  style = MaterialTheme.typography.titleMedium.copy(fontFamily = FontFamily.Monospace),
-                 modifier = Modifier.padding(8.dp).semantics { contentDescription = spelledOut(info.myFingerprint) },
+                 modifier = Modifier.padding(8.dp),
             )
         }
     }
@@ -513,7 +511,7 @@ private fun AgeControls(
                     Text(
                         info.peerFingerprint,
                          style = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace),
-                         modifier = Modifier.padding(8.dp).semantics { contentDescription = spelledOut(info.peerFingerprint) },
+                         modifier = Modifier.padding(8.dp),
                     )
                 }
             }
@@ -587,17 +585,11 @@ private fun OtrControls(
     }
     info.theirFingerprint?.let { fp ->
         Text(stringResource(R.string.enc_otr_their_fp), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        SelectionContainer {
-            Text(fp, style = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace),
-                modifier = Modifier.semantics { contentDescription = spelledOut(fp) })
-        }
+        SelectionContainer { Text(fp, style = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace)) }
     }
     info.ourFingerprint?.let { fp ->
         Text(stringResource(R.string.enc_otr_your_fp), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        SelectionContainer {
-            Text(fp, style = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace),
-                modifier = Modifier.semantics { contentDescription = spelledOut(fp) })
-        }
+        SelectionContainer { Text(fp, style = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace)) }
     }
     if (info.state != OtrBridge.State.ENCRYPTED) return
     Row(

@@ -61,11 +61,13 @@ class AccessibilitySemanticsTest {
 
     @Test
     fun dropdownIsADropdownListWithItsValue() {
-        rule.setContent { Box(Modifier.dropdownSemantics("Theme", "Dark") {}) }
+        rule.setContent { Box(Modifier.dropdownSemantics("Theme", "Dark", expanded = false) {}) }
         rule.onNodeWithContentDescription("Theme")
             .assert(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.DropdownList))
             .assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "Dark"))
             .assertHasClickAction()
+            // Closed, it offers to open, which screen readers say as collapsed.
+            .assert(SemanticsMatcher.keyIsDefined(SemanticsActions.Expand))
     }
 
     @Test

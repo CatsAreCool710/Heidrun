@@ -20,6 +20,7 @@ package com.boxlabs.hexdroid.ui
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -912,6 +913,8 @@ private fun ReactionRow(
                         if (mine) MaterialTheme.colorScheme.primary.copy(alpha = 0.18f)
                         else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f)
                     )
+                    // Yours is outlined too, so it can be told without the tint.
+                    .then(if (mine) Modifier.border(1.dp, MaterialTheme.colorScheme.primary, shape) else Modifier)
                     .then(
                         if (onToggle == null && onShowWho == null) Modifier
                         else Modifier

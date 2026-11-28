@@ -487,6 +487,8 @@ internal fun ChatMessagesPane(
                                         text = "▸",
                                         style = MaterialTheme.typography.labelSmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        // Only marks the row; read aloud it's "right-pointing triangle".
+                                        modifier = Modifier.clearAndSetSemantics {},
                                     )
                                     for (sender in senders) {
                                         Text(

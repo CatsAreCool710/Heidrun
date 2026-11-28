@@ -1285,6 +1285,20 @@
     <string name="bouncer_net_auto_away_title">Absent sur %1$s quand aucune app n\'est connectée</string>
     <string name="bouncer_net_auto_away_body">soju vous marque absent sur %1$s tant qu\'aucune app n\'y est connectée, et de retour dès qu\'une se connecte. C\'est activé sauf si on le désactive, et soju n\'indique pas l\'état actuel.</string>
     <string name="bouncer_serv_sent">Envoyé à soju. Sa réponse est dans le tampon du serveur.</string>
+    <string name="soju_chan_title">Options soju pour %1$s</string>
+    <string name="soju_chan_body">soju vous garde dans ce canal tant qu\'il est détaché. Ceci change ce qu\'il fait alors. Chaque option reste telle quelle sauf si vous choisissez, car soju n\'indique pas ce qui est réglé.</string>
+    <string name="soju_chan_relay">Pendant le détachement, afficher</string>
+    <string name="soju_chan_reattach">Le rattacher sur</string>
+    <string name="soju_chan_detach_on">Le temps calme repart sur</string>
+    <string name="soju_chan_detach_after">Détacher après ce temps calme</string>
+    <string name="soju_chan_detach_after_hint">Comme 30m, 2h ou 1h30m. 0 ne détache jamais ; vide le laisse tel quel.</string>
+    <string name="soju_chan_detach_after_bad">Indiquez une durée comme 30m, 2h ou 1h30m, ou 0.</string>
+    <string name="soju_filter_leave">Laisser tel quel</string>
+    <string name="soju_filter_default">Par défaut de soju</string>
+    <string name="soju_filter_message">Tout message</string>
+    <string name="soju_filter_highlight">Une mention de vous</string>
+    <string name="soju_filter_none">Rien</string>
+    <string name="soju_chan_apply">Appliquer</string>
 
     <!-- Bouncer-aware password field hint -->
     <string name="network_server_password_bouncer_hint">Pour les bouncers, SASL est recommandé. Si vous utilisez plutôt ce champ PASS, entrez juste le mot de passe ; le nom d\'utilisateur du bouncer et le réseau des champs ci-dessus sont ajoutés devant automatiquement. Saisir le <b>username/network:password</b> complet fonctionne aussi.</string>
@@ -2203,6 +2217,7 @@
     <string name="cmd_detach">Quitter un salon ici seulement : ZNC ou soju y reste et garde l\'historique ; /join le ramène</string>
     <string name="detach_not_bouncer">/detach passe par ZNC ou soju, qui restent dans le salon pour vous. Pour le quitter, utilisez /part.</string>
     <string name="menu_detach">Se détacher du salon</string>
+    <string name="menu_soju_channel">Options du canal dans soju…</string>
     <string name="menu_pin">Épingler en haut</string>
     <string name="menu_unpin">Désépingler</string>
     <string name="chat_cd_detach_label">Se détacher de %1$s</string>

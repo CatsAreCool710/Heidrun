@@ -1285,6 +1285,20 @@
     <string name="bouncer_net_auto_away_title">Hiçbir uygulama bağlı değilken %1$s ağında uzakta</string>
     <string name="bouncer_net_auto_away_body">soju, %1$s ağında hiçbir uygulama bağlı değilken sizi uzakta, biri bağlanınca geri döndü olarak işaretler. Kapatılmadıkça açıktır ve soju şu anki durumunu söylemez.</string>
     <string name="bouncer_serv_sent">soju\'ya gönderildi. Yanıtı sunucu arabelleğinde.</string>
+    <string name="soju_chan_title">%1$s için soju seçenekleri</string>
+    <string name="soju_chan_body">soju, bu kanal ayrılmışken sizi içinde tutar. Bunlar o sırada ne yapacağını değiştirir. soju şu anki ayarı söylemediği için bir seçim yapmadıkça her biri olduğu gibi kalır.</string>
+    <string name="soju_chan_relay">Ayrılmışken göster</string>
+    <string name="soju_chan_reattach">Yeniden bağlanma koşulu</string>
+    <string name="soju_chan_detach_on">Sessiz süre şununla yeniden başlar</string>
+    <string name="soju_chan_detach_after">Bu kadar sessizlikten sonra ayır</string>
+    <string name="soju_chan_detach_after_hint">Örneğin 30m, 2h ya da 1h30m. 0 hiç ayırmaz; boş bırakmak olduğu gibi bırakır.</string>
+    <string name="soju_chan_detach_after_bad">30m, 2h ya da 1h30m gibi bir süre ya da 0 girin.</string>
+    <string name="soju_filter_leave">Olduğu gibi bırak</string>
+    <string name="soju_filter_default">soju varsayılanı</string>
+    <string name="soju_filter_message">Herhangi bir mesaj</string>
+    <string name="soju_filter_highlight">Sizden bahsedilmesi</string>
+    <string name="soju_filter_none">Hiçbir şey</string>
+    <string name="soju_chan_apply">Uygula</string>
 
     <!-- Bouncer-aware password field hint -->
     <string name="network_server_password_bouncer_hint">Bouncer\'lar için SASL önerilir. Bunun yerine bu PASS alanını kullanırsanız yalnızca şifreyi girin; yukarıdaki alanlardaki bouncer kullanıcı adı ve ağ otomatik olarak başa eklenir. Tam <b>username/network:password</b> yazmak da çalışır.</string>
@@ -2203,6 +2217,7 @@
     <string name="cmd_detach">Kanaldan yalnızca burada çıkın: ZNC veya soju kanalda kalır ve geçmişi tutar; /join geri getirir</string>
     <string name="detach_not_bouncer">/detach, sizin yerinize kanalda kalan ZNC veya soju üzerinden çalışır. Çıkmak için /part kullanın.</string>
     <string name="menu_detach">Kanaldan ayrıl (bağlı kal)</string>
+    <string name="menu_soju_channel">soju kanal seçenekleri…</string>
     <string name="menu_pin">En üste sabitle</string>
     <string name="menu_unpin">Sabitlemeyi kaldır</string>
     <string name="chat_cd_detach_label">%1$s kanalından ayrıl</string>

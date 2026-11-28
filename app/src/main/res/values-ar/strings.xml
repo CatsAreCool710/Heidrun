@@ -1285,6 +1285,20 @@
     <string name="bouncer_net_auto_away_title">غائب على %1$s حين لا يتصل أي تطبيق</string>
     <string name="bouncer_net_auto_away_body">يضعك soju في حالة غياب على %1$s ما دام لا يتصل به أي تطبيق، ويعيدك حين يتصل أحدها. يكون مفعّلًا ما لم يُوقف، ولا يذكر soju حالته الآن.</string>
     <string name="bouncer_serv_sent">أُرسل إلى soju. ردّه في مخزن الخادم.</string>
+    <string name="soju_chan_title">خيارات soju لـ %1$s</string>
+    <string name="soju_chan_body">يبقيك soju في هذه القناة وهي مفصولة. هذه تغيّر ما يفعله حينها. يبقى كل منها كما هو ما لم تختر شيئًا، لأن soju لا يذكر الإعداد الحالي.</string>
+    <string name="soju_chan_relay">أثناء الفصل، اعرض</string>
+    <string name="soju_chan_reattach">أعد الانضمام عند</string>
+    <string name="soju_chan_detach_on">يُعاد عدّ الهدوء عند</string>
+    <string name="soju_chan_detach_after">افصل بعد هدوء بهذه المدة</string>
+    <string name="soju_chan_detach_after_hint">مثل 30m أو 2h أو 1h30m. ‏0 لا يفصلها أبدًا؛ تركه فارغًا يبقيه كما هو.</string>
+    <string name="soju_chan_detach_after_bad">استخدم مدة مثل 30m أو 2h أو 1h30m، أو 0.</string>
+    <string name="soju_filter_leave">اتركه كما هو</string>
+    <string name="soju_filter_default">الافتراضي في soju</string>
+    <string name="soju_filter_message">أي رسالة</string>
+    <string name="soju_filter_highlight">ذكرك</string>
+    <string name="soju_filter_none">لا شيء</string>
+    <string name="soju_chan_apply">تطبيق</string>
 
     <!-- Bouncer-aware password field hint -->
     <string name="network_server_password_bouncer_hint">للـ bouncer يُنصح باستخدام SASL. إذا استخدمت حقل PASS هذا بدلاً من ذلك، فأدخل كلمة المرور فقط؛ يُضاف اسم مستخدم الـ bouncer والشبكة من الحقول أعلاه في البداية تلقائيًا. كتابة <b>username/network:password</b> كاملة تعمل أيضًا.</string>
@@ -2203,6 +2217,7 @@
     <string name="cmd_detach">غادر قناة هنا فقط: يبقى ZNC أو soju فيها ويحتفظ بسجلها؛ ‎/join يعيدها</string>
     <string name="detach_not_bouncer">يعمل ‎/detach عبر ZNC أو soju، اللذين يبقيان في القناة نيابةً عنك. لمغادرتها استخدم ‎/part.</string>
     <string name="menu_detach">فصل عن القناة</string>
+    <string name="menu_soju_channel">خيارات القناة في soju…</string>
     <string name="menu_pin">تثبيت في الأعلى</string>
     <string name="menu_unpin">إلغاء التثبيت</string>
     <string name="chat_cd_detach_label">فصل عن %1$s</string>

@@ -1285,6 +1285,20 @@
     <string name="bouncer_net_auto_away_title">无应用连接时在 %1$s 设为离开</string>
     <string name="bouncer_net_auto_away_body">在没有应用连接时，soju 会在 %1$s 将你设为离开，有应用连接时设为回来。除非关闭，否则为开启，soju 不会显示当前状态。</string>
     <string name="bouncer_serv_sent">已发送给 soju。回复在服务器缓冲区中。</string>
+    <string name="soju_chan_title">%1$s 的 soju 选项</string>
+    <string name="soju_chan_body">频道分离时 soju 仍让你留在其中。这些选项决定它那时的行为。soju 不会显示当前设置，因此你未选择的项目保持不变。</string>
+    <string name="soju_chan_relay">分离时显示</string>
+    <string name="soju_chan_reattach">重新加入的条件</string>
+    <string name="soju_chan_detach_on">安静计时重置的条件</string>
+    <string name="soju_chan_detach_after">安静多久后分离</string>
+    <string name="soju_chan_detach_after_hint">例如 30m、2h 或 1h30m。0 表示从不分离；留空则保持不变。</string>
+    <string name="soju_chan_detach_after_bad">请输入 30m、2h、1h30m 这样的时长，或 0。</string>
+    <string name="soju_filter_leave">保持不变</string>
+    <string name="soju_filter_default">soju 默认</string>
+    <string name="soju_filter_message">任何消息</string>
+    <string name="soju_filter_highlight">提到你时</string>
+    <string name="soju_filter_none">无</string>
+    <string name="soju_chan_apply">应用</string>
 
     <!-- Bouncer-aware password field hint -->
     <string name="network_server_password_bouncer_hint">对于 bouncer，建议使用 SASL。如果改用此 PASS 字段，只需输入密码；上方字段中的 bouncer 用户名和网络会自动加在前面。直接输入完整的 <b>username/network:password</b> 也可以。</string>
@@ -2203,6 +2217,7 @@
     <string name="cmd_detach">仅在此处离开频道：ZNC 或 soju 会留在频道中并保留历史；/join 可恢复</string>
     <string name="detach_not_bouncer">/detach 需通过替你留在频道中的 ZNC 或 soju 使用。要离开频道，请用 /part。</string>
     <string name="menu_detach">从频道分离</string>
+    <string name="menu_soju_channel">soju 频道选项…</string>
     <string name="menu_pin">置顶</string>
     <string name="menu_unpin">取消置顶</string>
     <string name="chat_cd_detach_label">从 %1$s 分离</string>

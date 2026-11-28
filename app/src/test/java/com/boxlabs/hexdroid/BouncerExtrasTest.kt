@@ -97,6 +97,16 @@ class BouncerExtrasTest {
     }
 
     @Test
+    fun sojuChannelOptionsSendOnlyWhatChanges() {
+        assertEquals(null, sojuChannelUpdateCommand("#c"))
+        assertEquals("channel update \"#c\" -relay-detached highlight -detach-after 1h30m",
+            sojuChannelUpdateCommand("#c", relayDetached = "highlight", detachAfter = "1h30m"))
+        assertTrue(isSojuDuration("0") && isSojuDuration("30m") && isSojuDuration("2.5h") && isSojuDuration("1h30m"))
+        // soju's durations have no days, and no sign.
+        assertFalse(isSojuDuration("1d") || isSojuDuration("-5m") || isSojuDuration("30"))
+    }
+
+    @Test
     fun zncPushUriAsksForNoMessage() {
         assertFalse("{message}" in zncPushUri("https://push.example/up", "k", "n"))
     }

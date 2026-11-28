@@ -34,7 +34,9 @@ Connect a soju profile that has no network name, and its entry on the Networks s
   - **Connect commands** sets the raw IRC lines soju sends each time it connects, one per line, such as `PRIVMSG NickServ :IDENTIFY password`. They replace any set before; empty removes them. soju doesn't show which are set.
   - **Create a login certificate** has soju make a certificate for SASL EXTERNAL on that network and show its fingerprint, to add to your account there, such as with `/msg NickServ CERT ADD` and the fingerprint.
 
-For the rest of what BouncerServ does, such as channel detach settings, `/bouncerserv help` lists its commands; they're described in [soju's manual](https://soju.im/doc/soju.1.html).
+In a soju channel, **soju channel options**, in More actions, sets what soju does with it while it's detached: which messages still show (while detached, show), what brings it back (rejoin it on), what keeps it from detaching (quiet time restarts on), and how long it's quiet before soju detaches it, such as `30m` or `1h30m`, or `0` for never. Each can be soju's default, any message, a mention of you, or nothing. soju doesn't say what's set, so each starts at Leave as it is, and only what you change is sent.
+
+For the rest of what BouncerServ does, `/bouncerserv help` lists its commands; they're described in [soju's manual](https://soju.im/doc/soju.1.html).
 
 soju's answer, such as Added "libera" to the bouncer, or why it refused, is shown on the Networks screen.
 

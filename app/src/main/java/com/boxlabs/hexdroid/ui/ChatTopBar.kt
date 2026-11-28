@@ -60,6 +60,7 @@ import androidx.compose.material3.ripple
 import androidx.compose.material3.surfaceColorAtElevation
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -95,6 +96,7 @@ import com.boxlabs.hexdroid.openLinks
 import com.boxlabs.hexdroid.openMentions
 import com.boxlabs.hexdroid.R
 import com.boxlabs.hexdroid.UiState
+import com.boxlabs.hexdroid.sendSojuChannelUpdate
 import com.boxlabs.hexdroid.ui.tour.TourTarget
 import com.boxlabs.hexdroid.ui.tour.tourTarget
 import kotlinx.coroutines.delay
@@ -157,6 +159,15 @@ internal fun ChatTopBar(
     underlineActive: Boolean,
     viewModel: com.boxlabs.hexdroid.IrcViewModel?,
 ) {
+    // The soju channel options dialog, by the buffer key of the channel it was opened on.
+    var sojuChannelOpen by remember { mutableStateOf<String?>(null) }
+    sojuChannelOpen?.let { key ->
+        SojuChannelDialog(
+            channel = key.substringAfter("::"),
+            onApply = { cmd -> sojuChannelOpen = null; viewModel?.sendSojuChannelUpdate(key, cmd) },
+            onDismiss = { sojuChannelOpen = null },
+        )
+    }
     val topInset = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
     val imeInsets = WindowInsets.ime
     // A menu opened over the keyboard is placed in the space above it and stays there once the
@@ -493,6 +504,13 @@ internal fun ChatTopBar(
                                 })
                                 if (isChannel && canDetach(state, "$selNetId::$selBufName") { k: String -> k.substringBefore("::") to k.substringAfter("::") }) {
                                     add(MenuEntry(stringResource(R.string.menu_detach)) { onOverflowExpandedChange(false); viewModel.sendInput("/detach") })
+                                    // soju's own options for this channel, as set or found by detection.
+                                    val net = state.networks.firstOrNull { it.id == selNetId }
+                                    if (state.connections[selNetId]?.detectedBouncer == "soju" ||
+                                        (net?.isBouncer == true && net.bouncerKind == com.boxlabs.hexdroid.BouncerKind.SOJU)
+                                    ) {
+                                        add(MenuEntry(stringResource(R.string.menu_soju_channel)) { onOverflowExpandedChange(false); sojuChannelOpen = "$selNetId::$selBufName" })
+                                    }
                                 }
                             }
                             // draft/metadata-2 editor and draft/account-registration dialog,

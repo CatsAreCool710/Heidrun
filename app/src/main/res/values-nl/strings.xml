@@ -1285,6 +1285,20 @@
     <string name="bouncer_net_auto_away_title">Afwezig op %1$s als er geen app verbonden is</string>
     <string name="bouncer_net_auto_away_body">soju markeert je op %1$s als afwezig zolang er geen app verbonden is, en terug zodra er een verbindt. Het staat aan tenzij het uitgezet is, en soju zegt niet hoe het nu staat.</string>
     <string name="bouncer_serv_sent">Naar soju gestuurd. Het antwoord staat in de serverbuffer.</string>
+    <string name="soju_chan_title">soju-opties voor %1$s</string>
+    <string name="soju_chan_body">soju houdt je in dit kanaal terwijl het losgekoppeld is. Hiermee verander je wat het dan doet. Elke optie blijft zoals ze is tenzij je iets kiest, want soju zegt niet wat er nu is ingesteld.</string>
+    <string name="soju_chan_relay">Tijdens losgekoppeld tonen</string>
+    <string name="soju_chan_reattach">Weer aankoppelen bij</string>
+    <string name="soju_chan_detach_on">Stille tijd begint opnieuw bij</string>
+    <string name="soju_chan_detach_after">Loskoppelen na zo lang stilte</string>
+    <string name="soju_chan_detach_after_hint">Zoals 30m, 2h of 1h30m. 0 koppelt nooit los; leeg laat het zoals het is.</string>
+    <string name="soju_chan_detach_after_bad">Gebruik een duur zoals 30m, 2h of 1h30m, of 0.</string>
+    <string name="soju_filter_leave">Laten zoals het is</string>
+    <string name="soju_filter_default">Standaard van soju</string>
+    <string name="soju_filter_message">Elk bericht</string>
+    <string name="soju_filter_highlight">Een vermelding van jou</string>
+    <string name="soju_filter_none">Niets</string>
+    <string name="soju_chan_apply">Toepassen</string>
 
     <!-- Bouncer-aware password field hint -->
     <string name="network_server_password_bouncer_hint">Voor bouncers wordt SASL aanbevolen. Gebruik je in plaats daarvan dit PASS-veld, voer dan alleen het wachtwoord in; de bouncergebruikersnaam en het netwerk uit de velden hierboven worden automatisch ervoor gezet. De volledige <b>username/network:password</b> intypen werkt ook.</string>
@@ -2203,6 +2217,7 @@
     <string name="cmd_detach">Een kanaal alleen hier verlaten: ZNC of soju blijft erin en bewaart de geschiedenis; /join haalt het terug</string>
     <string name="detach_not_bouncer">/detach werkt via ZNC of soju, die voor jou in het kanaal blijven. Gebruik /part om het te verlaten.</string>
     <string name="menu_detach">Losmaken van kanaal</string>
+    <string name="menu_soju_channel">soju-kanaalopties…</string>
     <string name="menu_pin">Bovenaan vastmaken</string>
     <string name="menu_unpin">Losmaken</string>
     <string name="chat_cd_detach_label">Losmaken van %1$s</string>

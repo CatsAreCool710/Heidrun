@@ -1285,6 +1285,20 @@
     <string name="bouncer_net_auto_away_title">Відійшов у %1$s, коли немає підключених застосунків</string>
     <string name="bouncer_net_auto_away_body">soju позначає вас відійшовшим у %1$s, поки не підключено жодного застосунку, і таким, що повернувся, коли підключиться. Увімкнено, якщо не вимкнено, а soju не повідомляє, як зараз.</string>
     <string name="bouncer_serv_sent">Надіслано в soju. Відповідь — у буфері сервера.</string>
+    <string name="soju_chan_title">Налаштування soju для %1$s</string>
+    <string name="soju_chan_body">soju тримає вас у цьому каналі, поки його від\'єднано. Тут змінюється те, що він робить у цей час. Кожен параметр лишається як є, якщо ви нічого не вибрали: soju не повідомляє поточні значення.</string>
+    <string name="soju_chan_relay">Поки від\'єднано, показувати</string>
+    <string name="soju_chan_reattach">Приєднатися знову при</string>
+    <string name="soju_chan_detach_on">Час тиші скидається при</string>
+    <string name="soju_chan_detach_after">Від\'єднати після такої тиші</string>
+    <string name="soju_chan_detach_after_hint">Наприклад 30m, 2h або 1h30m. 0 — ніколи; порожнє — лишити як є.</string>
+    <string name="soju_chan_detach_after_bad">Вкажіть час, наприклад 30m, 2h або 1h30m, або 0.</string>
+    <string name="soju_filter_leave">Лишити як є</string>
+    <string name="soju_filter_default">Як за замовчуванням у soju</string>
+    <string name="soju_filter_message">Будь-якому повідомленні</string>
+    <string name="soju_filter_highlight">Згадці про вас</string>
+    <string name="soju_filter_none">Нічого</string>
+    <string name="soju_chan_apply">Застосувати</string>
 
     <!-- Bouncer-aware password field hint -->
     <string name="network_server_password_bouncer_hint">Для bouncer\'ів рекомендовано SASL. Якщо ви все ж використовуєте це поле PASS, просто введіть пароль; ім\'я користувача bouncer\'а та мережу з полів вище буде додано автоматично. Введення повного <b>username/network:password</b> також працює.</string>
@@ -2203,6 +2217,7 @@
     <string name="cmd_detach">Покинути канал лише тут: ZNC чи soju лишається в ньому й зберігає історію; /join повертає його</string>
     <string name="detach_not_bouncer">/detach працює через ZNC чи soju, які лишаються в каналі за вас. Щоб вийти, скористайтеся /part.</string>
     <string name="menu_detach">Від’єднатися від каналу</string>
+    <string name="menu_soju_channel">Налаштування каналу в soju…</string>
     <string name="menu_pin">Закріпити вгорі</string>
     <string name="menu_unpin">Відкріпити</string>
     <string name="chat_cd_detach_label">Від’єднатися від %1$s</string>

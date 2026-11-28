@@ -823,6 +823,39 @@ internal fun sojuEnableCommand(name: String, on: Boolean): String = "network upd
 /** BouncerServ: soju marks you away on network [name] while no client is connected, or doesn't. */
 internal fun sojuAutoAwayCommand(name: String, on: Boolean): String = "network update ${bouncerServQuote(name)} -auto-away $on"
 
+/**
+ * BouncerServ: what soju does with [channel] while it's detached, for the flags given; null
+ * ones are left as they are. Filters are default, none, highlight or message; [detachAfter] is a
+ * Go duration such as 30m or 1h30m, 0 to never detach. Null when nothing is to change.
+ */
+internal fun sojuChannelUpdateCommand(
+    channel: String,
+    relayDetached: String? = null,
+    reattachOn: String? = null,
+    detachOn: String? = null,
+    detachAfter: String? = null,
+): String? {
+    val flags = listOfNotNull(
+        relayDetached?.let { "-relay-detached $it" },
+        reattachOn?.let { "-reattach-on $it" },
+        detachOn?.let { "-detach-on $it" },
+        detachAfter?.let { "-detach-after $it" },
+    )
+    return if (flags.isEmpty()) null else "channel update ${bouncerServQuote(channel)} " + flags.joinToString(" ")
+}
+
+/** A length soju's -detach-after takes: 0, or Go's form such as 30s, 45m, 2h or 1h30m (no days). */
+internal fun isSojuDuration(s: String): Boolean =
+    s == "0" || Regex("""(\d+(\.\d+)?(h|m|s|ms))+""").matches(s)
+
+/** soju's options for [bufferKey]'s channel, sent on that network's own connection. */
+fun IrcViewModel.sendSojuChannelUpdate(bufferKey: String, command: String) {
+    val (netId, _) = splitKey(bufferKey)
+    val client = runtimes[netId]?.client ?: return
+    viewModelScope.launch { runCatching { client.privmsg("BouncerServ", command) } }
+    toastText(appContext.getString(R.string.bouncer_serv_sent))
+}
+
 /** BouncerServ: soju logs in to network [name] with SASL PLAIN as [user]. */
 internal fun sojuSaslCommand(name: String, user: String, password: String): String =
     "sasl set-plain -network ${bouncerServQuote(name)} ${bouncerServQuote(user)} ${bouncerServQuote(password)}"

@@ -1285,6 +1285,20 @@
     <string name="bouncer_net_auto_away_title">アプリ未接続時に %1$s で離席</string>
     <string name="bouncer_net_auto_away_body">アプリが 1 つも接続していない間、soju は %1$s であなたを離席にし、接続すると戻します。オフにしない限りオンで、soju は現在の状態を示しません。</string>
     <string name="bouncer_serv_sent">soju に送りました。応答はサーバーバッファーにあります。</string>
+    <string name="soju_chan_title">%1$s の soju 設定</string>
+    <string name="soju_chan_body">切り離し中も soju はこのチャンネルにとどまります。ここではその間の動作を変えます。soju は現在の設定を示さないため、選ばない項目はそのままです。</string>
+    <string name="soju_chan_relay">切り離し中に表示</string>
+    <string name="soju_chan_reattach">再接続のきっかけ</string>
+    <string name="soju_chan_detach_on">静かな時間を数え直すきっかけ</string>
+    <string name="soju_chan_detach_after">この時間静かなら切り離す</string>
+    <string name="soju_chan_detach_after_hint">例: 30m、2h、1h30m。0 なら切り離さず、空欄ならそのままです。</string>
+    <string name="soju_chan_detach_after_bad">30m、2h、1h30m のような長さか 0 を入力してください。</string>
+    <string name="soju_filter_leave">そのまま</string>
+    <string name="soju_filter_default">soju の既定</string>
+    <string name="soju_filter_message">すべてのメッセージ</string>
+    <string name="soju_filter_highlight">自分へのメンション</string>
+    <string name="soju_filter_none">なし</string>
+    <string name="soju_chan_apply">適用</string>
 
     <!-- Bouncer-aware password field hint -->
     <string name="network_server_password_bouncer_hint">バウンサーでは SASL を推奨します。代わりにこの PASS フィールドを使う場合は、パスワードだけを入力してください。上のフィールドのバウンサーユーザー名とネットワークが自動的に先頭に追加されます。<b>username/network:password</b> をすべて入力しても動作します。</string>
@@ -2203,6 +2217,7 @@
     <string name="cmd_detach">ここでだけチャンネルを離れます。ZNC や soju は残って履歴を保ちます。/join で戻ります</string>
     <string name="detach_not_bouncer">/detach は、あなたの代わりにチャンネルに残る ZNC や soju 経由でのみ使えます。退出するには /part を使ってください。</string>
     <string name="menu_detach">チャンネルから切り離す</string>
+    <string name="menu_soju_channel">soju のチャンネル設定…</string>
     <string name="menu_pin">上にピン留め</string>
     <string name="menu_unpin">ピン留めを外す</string>
     <string name="chat_cd_detach_label">%1$s から切り離す</string>

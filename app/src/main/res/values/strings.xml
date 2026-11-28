@@ -1269,6 +1269,20 @@
     <string name="bouncer_net_auto_away_title">Away on %1$s when no app is connected</string>
     <string name="bouncer_net_auto_away_body">soju marks you away on %1$s while no app is connected to it, and back when one connects. It\'s on unless turned off, and soju doesn\'t say which it is now.</string>
     <string name="bouncer_serv_sent">Sent to soju. Its answer is in the server buffer.</string>
+    <string name="soju_chan_title">soju options for %1$s</string>
+    <string name="soju_chan_body">soju keeps you in this channel while it\'s detached. These change what it does then. Each is left as it is unless you pick something, as soju doesn\'t say what\'s set now.</string>
+    <string name="soju_chan_relay">While detached, show</string>
+    <string name="soju_chan_reattach">Rejoin it on</string>
+    <string name="soju_chan_detach_on">Quiet time restarts on</string>
+    <string name="soju_chan_detach_after">Detach after this long quiet</string>
+    <string name="soju_chan_detach_after_hint">Such as 30m, 2h or 1h30m. 0 never detaches it; empty leaves it as it is.</string>
+    <string name="soju_chan_detach_after_bad">Use a length such as 30m, 2h or 1h30m, or 0.</string>
+    <string name="soju_filter_leave">Leave as it is</string>
+    <string name="soju_filter_default">soju\'s default</string>
+    <string name="soju_filter_message">Any message</string>
+    <string name="soju_filter_highlight">A mention of you</string>
+    <string name="soju_filter_none">Nothing</string>
+    <string name="soju_chan_apply">Apply</string>
 
     <!-- Bouncer-aware password field hint -->
     <string name="network_server_password_bouncer_hint">For bouncers, SASL is recommended. If you do use this PASS field instead, just enter the password; the bouncer username and network from the fields above are prepended automatically. Typing the full <b>username/network:password</b> also works.</string>
@@ -2193,6 +2207,7 @@
     <string name="cmd_detach">Leave a channel here only: ZNC or soju stays in it and keeps its history; /join brings it back</string>
     <string name="detach_not_bouncer">/detach works through ZNC or soju, which stay in the channel for you. To leave it, use /part.</string>
     <string name="menu_detach">Detach from channel</string>
+    <string name="menu_soju_channel">soju channel options…</string>
     <string name="menu_pin">Pin to top</string>
     <string name="menu_unpin">Unpin</string>
     <string name="chat_cd_detach_label">Detach from %1$s</string>

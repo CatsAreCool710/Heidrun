@@ -1285,6 +1285,20 @@
     <string name="bouncer_net_auto_away_title">Ausente en %1$s cuando no hay ninguna app conectada</string>
     <string name="bouncer_net_auto_away_body">soju te marca como ausente en %1$s mientras no haya ninguna app conectada, y de vuelta cuando se conecte una. Está activado salvo que se desactive, y soju no dice cómo está ahora.</string>
     <string name="bouncer_serv_sent">Enviado a soju. Su respuesta está en el búfer del servidor.</string>
+    <string name="soju_chan_title">Opciones de soju para %1$s</string>
+    <string name="soju_chan_body">soju te mantiene en este canal mientras está separado. Esto cambia lo que hace entonces. Cada opción queda como está salvo que elijas algo, ya que soju no dice qué hay ahora.</string>
+    <string name="soju_chan_relay">Mientras está separado, mostrar</string>
+    <string name="soju_chan_reattach">Volver a unirse ante</string>
+    <string name="soju_chan_detach_on">El tiempo de silencio se reinicia con</string>
+    <string name="soju_chan_detach_after">Separar tras este tiempo en silencio</string>
+    <string name="soju_chan_detach_after_hint">Como 30m, 2h o 1h30m. 0 no lo separa nunca; vacío lo deja como está.</string>
+    <string name="soju_chan_detach_after_bad">Usa una duración como 30m, 2h o 1h30m, o 0.</string>
+    <string name="soju_filter_leave">Dejar como está</string>
+    <string name="soju_filter_default">Lo predeterminado de soju</string>
+    <string name="soju_filter_message">Cualquier mensaje</string>
+    <string name="soju_filter_highlight">Una mención tuya</string>
+    <string name="soju_filter_none">Nada</string>
+    <string name="soju_chan_apply">Aplicar</string>
 
     <!-- Bouncer-aware password field hint -->
     <string name="network_server_password_bouncer_hint">Para bouncers se recomienda SASL. Si usas este campo PASS en su lugar, introduce solo la contraseña; el nombre de usuario del bouncer y la red de los campos de arriba se anteponen automáticamente. También funciona escribir el <b>username/network:password</b> completo.</string>
@@ -2203,6 +2217,7 @@
     <string name="cmd_detach">Salir de un canal solo aquí: ZNC o soju siguen en él y guardan su historial; /join lo recupera</string>
     <string name="detach_not_bouncer">/detach funciona a través de ZNC o soju, que siguen en el canal por ti. Para salir, usa /part.</string>
     <string name="menu_detach">Desvincular del canal</string>
+    <string name="menu_soju_channel">Opciones del canal en soju…</string>
     <string name="menu_pin">Fijar arriba</string>
     <string name="menu_unpin">Dejar de fijar</string>
     <string name="chat_cd_detach_label">Desvincular de %1$s</string>

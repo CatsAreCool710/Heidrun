@@ -1285,6 +1285,20 @@
     <string name="bouncer_net_auto_away_title">Távol itt: %1$s, ha nincs csatlakozott alkalmazás</string>
     <string name="bouncer_net_auto_away_body">A soju távollévőnek jelöl itt: %1$s, amíg nincs csatlakozott alkalmazás, és visszatértnek, amikor egy csatlakozik. Bekapcsolva van, hacsak ki nem kapcsolták, és a soju nem mondja meg, most melyik.</string>
     <string name="bouncer_serv_sent">Elküldve a sojunak. A válasza a szerver pufferében van.</string>
+    <string name="soju_chan_title">soju-beállítások: %1$s</string>
+    <string name="soju_chan_body">A soju bent tart ezen a csatornán, amíg le van választva. Ezekkel módosítod, mit tegyen ilyenkor. Mindegyik marad, ahogy van, hacsak nem választasz, mert a soju nem mondja meg, mi van most beállítva.</string>
+    <string name="soju_chan_relay">Leválasztva megjelenítendő</string>
+    <string name="soju_chan_reattach">Újracsatolás erre</string>
+    <string name="soju_chan_detach_on">A csendes idő újraindul erre</string>
+    <string name="soju_chan_detach_after">Leválasztás ennyi csend után</string>
+    <string name="soju_chan_detach_after_hint">Például 30m, 2h vagy 1h30m. 0: soha; üresen marad, ahogy van.</string>
+    <string name="soju_chan_detach_after_bad">Adj meg időtartamot, például 30m, 2h vagy 1h30m, vagy 0-t.</string>
+    <string name="soju_filter_leave">Maradjon, ahogy van</string>
+    <string name="soju_filter_default">A soju alapértéke</string>
+    <string name="soju_filter_message">Bármely üzenet</string>
+    <string name="soju_filter_highlight">Ha megemlítenek</string>
+    <string name="soju_filter_none">Semmi</string>
+    <string name="soju_chan_apply">Alkalmaz</string>
 
     <!-- Bouncer-aware password field hint -->
     <string name="network_server_password_bouncer_hint">Bouncerekhez SASL javasolt. Ha inkább a PASS mezőt használnád, csak add meg a jelszót; a fenti mezőkből származó bouncer felhasználónév és hálózat automatikusan előtag lesz. A teljes <b>felhasználónév/hálózat:jelszó</b> szintén működik.</string>
@@ -2203,6 +2217,7 @@
     <string name="cmd_detach">Csatorna elhagyása csak itt: a ZNC vagy a soju bent marad és megőrzi az előzményeket; a /join visszahozza</string>
     <string name="detach_not_bouncer">A /detach ZNC-n vagy sojun keresztül működik, amelyek bent maradnak helyetted. Kilépéshez használd a /part parancsot.</string>
     <string name="menu_detach">Leválás a csatornáról</string>
+    <string name="menu_soju_channel">Csatornabeállítások a sojuban…</string>
     <string name="menu_pin">Rögzítés felülre</string>
     <string name="menu_unpin">Rögzítés feloldása</string>
     <string name="chat_cd_detach_label">Leválás innen: %1$s</string>

@@ -146,6 +146,8 @@
     <string name="setting_typing_alert_desc">Когда кто-то начинает писать вам в личном разговоре, пока Heydrun открыт. Это отправляют лишь некоторые серверы и приложения. Каждый разговор, и каналы тоже, может выбрать своё в настройках.</string>
     <string name="setting_speech_brief">Краткие формулировки</string>
     <string name="setting_speech_brief_desc">Короче для брайлевских дисплеев и речи: без времени, без «37 из 400» и без user@host во входах и выходах. На экране они остаются.</string>
+    <string name="setting_units_in_full">Читать единицы полностью</string>
+    <string name="setting_units_in_full_desc">Размеры, скорость и время передачи файлов читаются словами, например «823 килобайта в секунду» и «4 минуты 30 секунд», а не буквами вроде «КБ/с». На экране остаётся краткая запись.</string>
     <string name="setting_flash_mention">Вспышка при упоминаниях</string>
     <string name="setting_flash_mention_desc">Цветная рамка на мгновение появляется по краю экрана, когда вас упоминают или пишут лично, пока Heydrun открыт, — если вы не слышите звуки.</string>
     <string name="setting_camera_flash">Вспышка камеры при упоминаниях</string>
@@ -2027,6 +2029,7 @@
     <string name="transfers_progress_spoken">%1$s из %2$s, %3$s</string>
     <string name="transfers_left_spoken">осталось %1$s</string>
     <string name="transfers_complete">Завершено — %1$s за %2$s  (в среднем %3$s)</string>
+    <string name="transfers_complete_spoken">Завершено — %1$s за %2$s  (в среднем %3$s)</string>
     <string name="transfers_sent">Отправлено %1$s</string>
 
     <!-- ChatScreen: topic expander, selection hint, font sample, bot marker -->

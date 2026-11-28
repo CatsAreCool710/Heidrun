@@ -146,6 +146,8 @@
     <string name="setting_typing_alert_desc">Amikor valaki privát beszélgetésben írni kezd neked, amíg a Heydrun nyitva van. Csak néhány szerver és alkalmazás küldi ezt. Minden beszélgetés, a csatornák is, a saját beállításaiban választhat.</string>
     <string name="setting_speech_brief">Tömör megfogalmazás</string>
     <string name="setting_speech_brief_desc">Rövidebb üzenetek Braille-kijelzőhöz és beszédhez: idő, „37 / 400” és user@host nélkül a belépéseknél, kilépéseknél. A képernyő továbbra is mutatja őket.</string>
+    <string name="setting_units_in_full">Mértékegységek teljes kiolvasása</string>
+    <string name="setting_units_in_full_desc">A fájlátvitelek mérete, sebessége és ideje szavakkal hangzik el, például „823 kilobájt másodpercenként” és „4 perc 30 másodperc”, nem betűkként, mint a „KB/s”. A képernyőn továbbra is a rövid alak látszik.</string>
     <string name="setting_flash_mention">Villanás említéskor</string>
     <string name="setting_flash_mention_desc">Színes keret villan a képernyő szélén, ha megemlítenek vagy privát üzenetet kapsz, amíg a Heydrun nyitva van – ha nem hallod a hangokat.</string>
     <string name="setting_camera_flash">Kameravaku említéskor</string>
@@ -2027,6 +2029,7 @@
     <string name="transfers_progress_spoken">%1$s / %2$s, %3$s</string>
     <string name="transfers_left_spoken">még %1$s</string>
     <string name="transfers_complete">Kész — %1$s ennyi idő alatt: %2$s  (átlag %3$s)</string>
+    <string name="transfers_complete_spoken">Kész — %1$s ennyi idő alatt: %2$s  (átlag %3$s)</string>
     <string name="transfers_sent">%1$s elküldve</string>
 
     <!-- ChatScreen: topic expander, selection hint, font sample, bot marker -->

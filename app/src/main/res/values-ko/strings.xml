@@ -146,6 +146,8 @@
     <string name="setting_typing_alert_desc">Heydrun이 열려 있을 때 개인 대화에서 누군가 입력을 시작하면 알립니다. 일부 서버와 앱만 이를 보냅니다. 각 대화(채널 포함)는 설정에서 따로 고를 수 있습니다.</string>
     <string name="setting_speech_brief">간결한 표현</string>
     <string name="setting_speech_brief_desc">점자 디스플레이와 음성을 위해 메시지를 짧게 합니다. 시간, \"400개 중 37\", 입장·퇴장·종료의 user@host를 뺍니다. 화면에는 계속 보입니다.</string>
+    <string name="setting_units_in_full">단위를 줄이지 않고 읽기</string>
+    <string name="setting_units_in_full_desc">파일 전송의 크기, 속도, 시간을 \"초당 823킬로바이트\", \"4분 30초\"처럼 단어로 읽고, \"KB/s\" 같은 글자로 읽지 않습니다. 화면에는 짧은 형태가 그대로 표시됩니다.</string>
     <string name="setting_flash_mention">멘션 시 화면 깜박임</string>
     <string name="setting_flash_mention_desc">Heydrun이 열려 있을 때 멘션이나 개인 메시지를 받으면 화면 가장자리에 색 테두리가 잠깐 나타납니다. 소리를 들을 수 없을 때를 위한 기능입니다.</string>
     <string name="setting_camera_flash">멘션 시 카메라 플래시</string>
@@ -2027,6 +2029,7 @@
     <string name="transfers_progress_spoken">%2$s 중 %1$s, %3$s</string>
     <string name="transfers_left_spoken">%1$s 남음</string>
     <string name="transfers_complete">완료 — %2$s 동안 %1$s  (평균 %3$s)</string>
+    <string name="transfers_complete_spoken">완료 — %2$s 동안 %1$s  (평균 %3$s)</string>
     <string name="transfers_sent">%1$s 전송함</string>
 
     <!-- ChatScreen: topic expander, selection hint, font sample, bot marker -->

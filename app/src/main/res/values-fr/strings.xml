@@ -146,6 +146,8 @@
     <string name="setting_typing_alert_desc">Quand quelqu\'un commence à vous écrire en privé, Heydrun ouvert. Seuls certains serveurs et applis l\'envoient. Chaque conversation, salons compris, peut choisir le sien dans ses réglages.</string>
     <string name="setting_speech_brief">Formulation brève</string>
     <string name="setting_speech_brief_desc">Messages plus courts pour les plages braille et la parole : sans heure, sans « 37 sur 400 » et sans user@host dans les arrivées, départs et déconnexions. L\'écran les affiche toujours.</string>
+    <string name="setting_units_in_full">Lire les unités en entier</string>
+    <string name="setting_units_in_full_desc">Les tailles, vitesses et durées des transferts sont lues en toutes lettres, par exemple « 823 kilo-octets par seconde » et « 4 minutes et 30 secondes », et non lettre par lettre comme « Ko/s ». L’écran garde la forme courte.</string>
     <string name="setting_flash_mention">Flash pour les mentions</string>
     <string name="setting_flash_mention_desc">Un cadre coloré apparaît un instant autour de l\'écran quand on vous mentionne ou vous envoie un message privé, Heydrun ouvert, si vous n\'entendez pas les sons.</string>
     <string name="setting_camera_flash">Flash de l\'appareil photo pour les mentions</string>
@@ -2027,6 +2029,7 @@
     <string name="transfers_progress_spoken">%1$s sur %2$s, %3$s</string>
     <string name="transfers_left_spoken">%1$s restantes</string>
     <string name="transfers_complete">Terminé — %1$s en %2$s  (%3$s en moyenne)</string>
+    <string name="transfers_complete_spoken">Terminé — %1$s en %2$s  (%3$s en moyenne)</string>
     <string name="transfers_sent">%1$s envoyés</string>
 
     <!-- ChatScreen: topic expander, selection hint, font sample, bot marker -->

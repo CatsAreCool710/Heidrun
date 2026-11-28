@@ -103,6 +103,13 @@ item(key = "speech_brief") {
         }
     }
 }
+item(key = "speech_units") {
+    Column(Modifier.fillMaxWidth()) {
+        SettingToggle(stringResource(R.string.setting_units_in_full), s.readUnitsInFull, description = stringResource(R.string.setting_units_in_full_desc)) {
+            onUpdate { copy(readUnitsInFull = !readUnitsInFull) }
+        }
+    }
+}
 item(key = "speech_symbols") {
     Column(Modifier.fillMaxWidth()) {
         ChoicePicker(

@@ -146,6 +146,8 @@
     <string name="setting_typing_alert_desc">Cuando alguien empieza a escribirte en una conversación privada, con Heydrun abierto. Solo algunos servidores y apps lo envían. Cada conversación, también los canales, puede elegir lo suyo en sus ajustes.</string>
     <string name="setting_speech_brief">Redacción breve</string>
     <string name="setting_speech_brief_desc">Mensajes más cortos para líneas braille y voz: sin hora, sin «37 de 400» y sin user@host en entradas, salidas y desconexiones. La pantalla los sigue mostrando.</string>
+    <string name="setting_units_in_full">Leer las unidades completas</string>
+    <string name="setting_units_in_full_desc">Los tamaños, velocidades y tiempos de las transferencias se leen como palabras, por ejemplo \"823 kilobytes por segundo\" y \"4 minutos y 30 segundos\", no como letras como \"KB/s\". La pantalla sigue mostrando la forma corta.</string>
     <string name="setting_flash_mention">Destello con menciones</string>
     <string name="setting_flash_mention_desc">Aparece un marco de color un momento alrededor de la pantalla cuando te mencionan o te envían un mensaje privado con Heydrun abierto, por si no oyes los sonidos.</string>
     <string name="setting_camera_flash">Luz de la cámara con menciones</string>
@@ -2027,6 +2029,7 @@
     <string name="transfers_progress_spoken">%1$s de %2$s, %3$s</string>
     <string name="transfers_left_spoken">quedan %1$s</string>
     <string name="transfers_complete">Completado — %1$s en %2$s  (%3$s de media)</string>
+    <string name="transfers_complete_spoken">Completado — %1$s en %2$s  (%3$s de media)</string>
     <string name="transfers_sent">%1$s enviados</string>
 
     <!-- ChatScreen: topic expander, selection hint, font sample, bot marker -->

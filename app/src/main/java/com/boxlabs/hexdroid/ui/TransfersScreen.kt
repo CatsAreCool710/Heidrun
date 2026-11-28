@@ -149,6 +149,10 @@ private fun spokenUnits(): MeasureFormat =
 
 private fun oneDecimal(v: Double): Double = Math.round(v * 10) / 10.0
 
+/** Reads as [spoken] in place of the text shown, when there is one. */
+private fun Modifier.spokenAs(spoken: String?): Modifier =
+    if (spoken == null) this else semantics { contentDescription = spoken }
+
 /** "1.4 megabytes", as [formatBytes] shows "1.4 MB". */
 private fun spokenBytes(bytes: Long): String = spokenUnits().format(when {
     bytes >= 1_073_741_824L -> Measure(oneDecimal(bytes / 1_073_741_824.0), MeasureUnit.GIGABYTE)
@@ -248,6 +252,8 @@ private fun TransferCard(
     onCancel: (() -> Unit)?,
     onClear: () -> Unit,
     onShare: (() -> Unit)?,
+    /** Read sizes, speeds and times as words; otherwise as shown. */
+    unitsInFull: Boolean,
 ) {
     val now = System.currentTimeMillis()
     val running = !done && error == null
@@ -315,7 +321,7 @@ private fun TransferCard(
                 }
                 InfoChip(
                     if (total > 0) formatBytes(total) else stringResource(R.string.transfers_unknown_size),
-                    spoken = if (total > 0) spokenBytes(total) else null,
+                    spoken = if (unitsInFull && total > 0) spokenBytes(total) else null,
                 )
             }
 
@@ -332,7 +338,7 @@ private fun TransferCard(
                     LinearProgressIndicator(modifier = Modifier.fillMaxWidth().clearAndSetSemantics {})
                 }
 
-                val progressSpoken = when {
+                val progressSpoken = if (!unitsInFull) null else when {
                     total > 0 -> stringResource(R.string.transfers_progress_spoken,
                         spokenBytes(transferred), spokenBytes(total), "${"%.1f".format(pct)}%")
                     incoming -> spokenBytes(transferred)
@@ -350,10 +356,10 @@ private fun TransferCard(
                         style = MaterialTheme.typography.bodySmall,
                         fontFamily = FontFamily.Monospace,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.semantics { contentDescription = progressSpoken },
+                        modifier = Modifier.spokenAs(progressSpoken),
                     )
                     if (speedBps > 0) {
-                        val speedSpoken = spokenSpeed(speedBps) +
+                        val speedSpoken = if (!unitsInFull) null else spokenSpeed(speedBps) +
                             if (etaSec >= 0) ", " + stringResource(R.string.transfers_left_spoken, spokenDuration(etaSec)) else ""
                         Text(
                             buildString {
@@ -363,18 +369,18 @@ private fun TransferCard(
                             style = MaterialTheme.typography.bodySmall,
                             fontFamily = FontFamily.Monospace,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.semantics { contentDescription = speedSpoken },
+                            modifier = Modifier.spokenAs(speedSpoken),
                         )
                     }
                 }
 
                 if (resumeOffset > 0L) {
-                    val resumingSpoken = stringResource(R.string.transfers_resuming_from, spokenBytes(resumeOffset))
+                    val resumingSpoken = if (unitsInFull) stringResource(R.string.transfers_resuming_from, spokenBytes(resumeOffset)) else null
                     Text(
                         stringResource(R.string.transfers_resuming_from, formatBytes(resumeOffset)),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.semantics { contentDescription = resumingSpoken },
+                        modifier = Modifier.spokenAs(resumingSpoken),
                     )
                 }
 
@@ -410,8 +416,8 @@ private fun TransferCard(
                         formatEta(elapsedDoneSec.toLong()),
                         formatSpeed(transferred / elapsedDoneSec),
                     )
-                    val completeSpoken = stringResource(
-                        R.string.transfers_complete,
+                    val completeSpoken = if (!unitsInFull) completeText else stringResource(
+                        R.string.transfers_complete_spoken,
                         spokenBytes(transferred),
                         spokenDuration(elapsedDoneSec.toLong()),
                         spokenSpeed(transferred / elapsedDoneSec),
@@ -488,6 +494,7 @@ private fun TransferEntry(
     onCancelOutgoing: (target: String, filename: String) -> Unit,
     onClearTransfer: (DccTransferState) -> Unit,
     onShareFile: (String) -> Unit,
+    unitsInFull: Boolean,
 ) {
     when (transfer) {
         is DccTransferState.Incoming -> TransferCard(
@@ -504,6 +511,7 @@ private fun TransferEntry(
             onCancel = { onCancelIncoming(transfer.offer) },
             onClear = { onClearTransfer(transfer) },
             onShare = transfer.savedPath?.let { path -> { onShareFile(path) } },
+            unitsInFull = unitsInFull,
         )
 
         is DccTransferState.Outgoing -> TransferCard(
@@ -520,6 +528,7 @@ private fun TransferEntry(
             onCancel = { onCancelOutgoing(transfer.target, transfer.filename) },
             onClear = { onClearTransfer(transfer) },
             onShare = null,
+            unitsInFull = unitsInFull,
         )
     }
 }
@@ -533,6 +542,7 @@ private fun FileOfferCard(
     onAccept: () -> Unit,
     onAcceptResume: () -> Unit,
     onReject: () -> Unit,
+    unitsInFull: Boolean,
 ) {
     Card(
         Modifier.fillMaxWidth(),
@@ -574,7 +584,7 @@ private fun FileOfferCard(
                 InfoChip(
                     text = if (offer.size > 0) formatBytes(offer.size)
                            else stringResource(R.string.transfers_unknown_size),
-                    spoken = if (offer.size > 0) spokenBytes(offer.size) else null,
+                    spoken = if (unitsInFull && offer.size > 0) spokenBytes(offer.size) else null,
                     container = MaterialTheme.colorScheme.secondary,
                     content = MaterialTheme.colorScheme.onSecondary,
                 )
@@ -616,12 +626,12 @@ private fun FileOfferCard(
             }
 
             if (partialBytes != null) {
-                val partialSpoken = stringResource(R.string.transfers_partial_available, spokenBytes(partialBytes))
+                val partialSpoken = if (unitsInFull) stringResource(R.string.transfers_partial_available, spokenBytes(partialBytes)) else null
                 Text(
                     stringResource(R.string.transfers_partial_available, formatBytes(partialBytes)),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.8f),
-                    modifier = Modifier.semantics { contentDescription = partialSpoken },
+                    modifier = Modifier.spokenAs(partialSpoken),
                 )
             }
 
@@ -866,6 +876,7 @@ fun TransfersScreen(
                                     onCancelOutgoing = onCancelOutgoing,
                                     onClearTransfer = onClearTransfer,
                                     onShareFile = onShareFile,
+                                    unitsInFull = state.settings.readUnitsInFull,
                                 )
                             }
                         }
@@ -886,6 +897,7 @@ fun TransfersScreen(
                                 onAccept = { onAccept(o) },
                                 onAcceptResume = { onAcceptResume(o) },
                                 onReject = { onReject(o) },
+                                unitsInFull = state.settings.readUnitsInFull,
                             )
                         }
                         if (state.dccChatOffers.isNotEmpty()) {
@@ -928,6 +940,7 @@ fun TransfersScreen(
                                     onCancelOutgoing = onCancelOutgoing,
                                     onClearTransfer = onClearTransfer,
                                     onShareFile = onShareFile,
+                                    unitsInFull = state.settings.readUnitsInFull,
                                 )
                             }
                         }

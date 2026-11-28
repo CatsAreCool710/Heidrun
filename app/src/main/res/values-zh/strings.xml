@@ -146,6 +146,8 @@
     <string name="setting_typing_alert_desc">Heydrun 打开时，有人在私聊中开始给你输入。只有部分服务器和应用会发送此信息。每个对话（包括频道）都可在其设置中自行选择。</string>
     <string name="setting_speech_brief">简洁措辞</string>
     <string name="setting_speech_brief_desc">为盲文显示器和语音缩短消息：不含时间、不含“400 条中的第 37 条”，加入/离开/退出中不含 user@host。屏幕上仍会显示。</string>
+    <string name="setting_units_in_full">完整朗读单位</string>
+    <string name="setting_units_in_full_desc">文件传输的大小、速度和时间以文字朗读，例如“每秒 823 千字节”和“4 分 30 秒”，而不是逐个读出“KB/s”这样的字母。屏幕上仍显示简写。</string>
     <string name="setting_flash_mention">提及时闪烁</string>
     <string name="setting_flash_mention_desc">Heydrun 打开时，有人提及你或给你发私信，屏幕边缘会短暂显示彩色边框，适合听不到声音时使用。</string>
     <string name="setting_camera_flash">提及时闪烁相机灯</string>
@@ -2027,6 +2029,7 @@
     <string name="transfers_progress_spoken">%1$s / %2$s，%3$s</string>
     <string name="transfers_left_spoken">剩余 %1$s</string>
     <string name="transfers_complete">已完成 — %2$s 内传输 %1$s（平均 %3$s）</string>
+    <string name="transfers_complete_spoken">已完成 — %2$s 内传输 %1$s（平均 %3$s）</string>
     <string name="transfers_sent">已发送 %1$s</string>
 
     <!-- ChatScreen: topic expander, selection hint, font sample, bot marker -->

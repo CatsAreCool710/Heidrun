@@ -146,6 +146,8 @@
     <string name="setting_typing_alert_desc">Wenn jemand in einer privaten Unterhaltung an dich zu tippen beginnt, solange Heydrun offen ist. Nur manche Server und Apps senden das. Jede Unterhaltung, auch Kanäle, kann in ihren Einstellungen eigenes wählen.</string>
     <string name="setting_speech_brief">Kurze Formulierung</string>
     <string name="setting_speech_brief_desc">Kürzere Nachrichten für Braillezeilen und Sprache: keine Uhrzeit, kein „37 von 400“ und kein user@host bei Beitritten, Austritten und Quits. Der Bildschirm zeigt sie weiterhin.</string>
+    <string name="setting_units_in_full">Einheiten ausschreiben</string>
+    <string name="setting_units_in_full_desc">Größen, Geschwindigkeiten und Zeiten von Dateiübertragungen werden als Wörter vorgelesen, etwa „823 Kilobyte pro Sekunde“ und „4 Minuten, 30 Sekunden“, nicht als Buchstaben wie „KB/s“. Der Bildschirm zeigt weiter die Kurzform.</string>
     <string name="setting_flash_mention">Bei Erwähnungen aufblinken</string>
     <string name="setting_flash_mention_desc">Ein farbiger Rahmen erscheint kurz am Bildschirmrand, wenn du erwähnt wirst oder eine private Nachricht bekommst, solange Heydrun offen ist – falls du die Töne nicht hörst.</string>
     <string name="setting_camera_flash">Kameralicht bei Erwähnungen</string>
@@ -2027,6 +2029,7 @@
     <string name="transfers_progress_spoken">%1$s von %2$s, %3$s</string>
     <string name="transfers_left_spoken">noch %1$s</string>
     <string name="transfers_complete">Abgeschlossen — %1$s in %2$s  (%3$s im Schnitt)</string>
+    <string name="transfers_complete_spoken">Abgeschlossen — %1$s in %2$s  (%3$s im Schnitt)</string>
     <string name="transfers_sent">%1$s gesendet</string>
 
     <!-- ChatScreen: topic expander, selection hint, font sample, bot marker -->

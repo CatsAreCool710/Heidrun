@@ -146,6 +146,8 @@
     <string name="setting_typing_alert_desc">Heydrun açıkken biri özel sohbette size yazmaya başladığında. Bunu yalnızca bazı sunucular ve uygulamalar gönderir. Her sohbet, kanallar da, ayarlarında kendininkini seçebilir.</string>
     <string name="setting_speech_brief">Kısa ifade</string>
     <string name="setting_speech_brief_desc">Braille ekranlar ve konuşma için daha kısa: saat yok, \"400\'de 37\" yok, katılma/ayrılma/çıkışlarda user@host yok. Ekran yine gösterir.</string>
+    <string name="setting_units_in_full">Birimleri tam oku</string>
+    <string name="setting_units_in_full_desc">Dosya aktarımlarının boyutu, hızı ve süresi \"saniyede 823 kilobayt\" ve \"4 dakika 30 saniye\" gibi sözcüklerle okunur, \"KB/s\" gibi harflerle okunmaz. Ekranda kısa biçim gösterilmeye devam eder.</string>
     <string name="setting_flash_mention">Bahsedilince ekranı yak</string>
     <string name="setting_flash_mention_desc">Heydrun açıkken sizden bahsedildiğinde veya özel mesaj geldiğinde ekranın çevresinde bir an renkli çerçeve görünür; sesleri duyamadığınızda işe yarar.</string>
     <string name="setting_camera_flash">Bahsedilince kamera ışığı</string>
@@ -2027,6 +2029,7 @@
     <string name="transfers_progress_spoken">%2$s içinden %1$s, %3$s</string>
     <string name="transfers_left_spoken">%1$s kaldı</string>
     <string name="transfers_complete">Tamamlandı — %2$s içinde %1$s  (ortalama %3$s)</string>
+    <string name="transfers_complete_spoken">Tamamlandı — %2$s içinde %1$s  (ortalama %3$s)</string>
     <string name="transfers_sent">%1$s gönderildi</string>
 
     <!-- ChatScreen: topic expander, selection hint, font sample, bot marker -->

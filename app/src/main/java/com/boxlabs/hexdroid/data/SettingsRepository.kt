@@ -339,6 +339,7 @@ class SettingsRepository(private val ctx: Context) {
                 speechBusySummary = o.optBoolean("speechBusySummary", false),
                 announceOtherConversations = o.optBoolean("announceOtherConversations", false),
                 speechBrief = o.optBoolean("speechBrief", false),
+                readUnitsInFull = o.optBoolean("readUnitsInFull", true),
                 flashOnMention = o.optBoolean("flashOnMention", false),
                 largerTargets = o.optBoolean("largerTargets", false),
                 soundCaptions = o.optBoolean("soundCaptions", false),
@@ -556,6 +557,7 @@ class SettingsRepository(private val ctx: Context) {
         o.put("speechBusySummary", s.speechBusySummary)
         o.put("announceOtherConversations", s.announceOtherConversations)
         o.put("speechBrief", s.speechBrief)
+        o.put("readUnitsInFull", s.readUnitsInFull)
         o.put("flashOnMention", s.flashOnMention)
         o.put("largerTargets", s.largerTargets)
         o.put("soundCaptions", s.soundCaptions)

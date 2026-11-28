@@ -262,6 +262,8 @@ val SETTINGS_SEARCH_INDEX: List<SettingsSearchEntry> = listOf(
         descRes = R.string.setting_speech_symbols_desc, keywords = "emoji symbols names braille"),
     SettingsSearchEntry(R.string.setting_speech_brief, SettingsCategory.ACCESSIBILITY,
         descRes = R.string.setting_speech_brief_desc, keywords = "brief short verbosity braille display concise"),
+    SettingsSearchEntry(R.string.setting_units_in_full, SettingsCategory.ACCESSIBILITY,
+        descRes = R.string.setting_units_in_full_desc, keywords = "units abbreviations words kilobytes megabytes seconds average transfers"),
     SettingsSearchEntry(R.string.setting_typing_alert, SettingsCategory.ACCESSIBILITY,
         descRes = R.string.setting_typing_alert_desc, keywords = "typing sound announce private"),
     SettingsSearchEntry(R.string.setting_mention_in_view, SettingsCategory.NOTIFICATIONS,

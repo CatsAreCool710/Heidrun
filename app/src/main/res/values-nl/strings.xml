@@ -146,6 +146,8 @@
     <string name="setting_typing_alert_desc">Als iemand in een privégesprek naar je begint te typen, terwijl Heydrun open is. Alleen sommige servers en apps sturen dit. Elk gesprek, ook kanalen, kan in zijn instellingen zelf kiezen.</string>
     <string name="setting_speech_brief">Beknopte bewoording</string>
     <string name="setting_speech_brief_desc">Kortere berichten voor brailleleesregels en spraak: geen tijd, geen \"37 van 400\" en geen user@host bij joins, parts en quits. Het scherm toont ze nog.</string>
+    <string name="setting_units_in_full">Eenheden voluit lezen</string>
+    <string name="setting_units_in_full_desc">Groottes, snelheden en tijden van bestandsoverdrachten worden als woorden voorgelezen, zoals \"823 kilobyte per seconde\" en \"4 minuten, 30 seconden\", niet als letters zoals \"KB/s\". Het scherm toont nog steeds de korte vorm.</string>
     <string name="setting_flash_mention">Flitsen bij vermeldingen</string>
     <string name="setting_flash_mention_desc">Er verschijnt even een gekleurde rand rond het scherm als je wordt vermeld of een privébericht krijgt terwijl Heydrun open is, voor als je de geluiden niet hoort.</string>
     <string name="setting_camera_flash">Cameralampje bij vermeldingen</string>
@@ -2026,7 +2028,8 @@
     <string name="transfers_eta">"  Resterend %1$s"</string>
     <string name="transfers_progress_spoken">%1$s van %2$s, %3$s</string>
     <string name="transfers_left_spoken">nog %1$s</string>
-    <string name="transfers_complete">Voltooid — %1$s in %2$s  (gemiddeld %3$s)</string>
+    <string name="transfers_complete">Voltooid — %1$s in %2$s  (gem. %3$s)</string>
+    <string name="transfers_complete_spoken">Voltooid — %1$s in %2$s, gemiddeld %3$s</string>
     <string name="transfers_sent">%1$s verstuurd</string>
 
     <!-- ChatScreen: topic expander, selection hint, font sample, bot marker -->

@@ -146,6 +146,8 @@
     <string name="setting_typing_alert_desc">عندما يبدأ أحدهم الكتابة إليك في محادثة خاصة، أثناء فتح Heydrun. ترسل ذلك بعض الخوادم والتطبيقات فقط. يمكن لكل محادثة، والقنوات أيضًا، اختيار ما يخصها في إعداداتها.</string>
     <string name="setting_speech_brief">صياغة موجزة</string>
     <string name="setting_speech_brief_desc">رسائل أقصر لأسطر برايل والكلام: بلا وقت، وبلا «37 من 400»، وبلا user@host في الانضمام والمغادرة والخروج. تبقى ظاهرة على الشاشة.</string>
+    <string name="setting_units_in_full">قراءة الوحدات كاملة</string>
+    <string name="setting_units_in_full_desc">تُقرأ أحجام نقل الملفات وسرعاتها وأوقاتها كلمات، مثل \"823 كيلوبايت في الثانية\" و\"4 دقائق و30 ثانية\"، لا حروفًا مثل \"KB/s\". وتبقى الشاشة تعرض الصيغة المختصرة.</string>
     <string name="setting_flash_mention">وميض للإشارات</string>
     <string name="setting_flash_mention_desc">يظهر إطار ملون حول الشاشة لحظة عند الإشارة إليك أو تلقي رسالة خاصة أثناء فتح Heydrun، لمن لا يسمع الأصوات.</string>
     <string name="setting_camera_flash">ضوء الكاميرا للإشارات</string>
@@ -2027,6 +2029,7 @@
     <string name="transfers_progress_spoken">%1$s من %2$s، %3$s</string>
     <string name="transfers_left_spoken">متبقٍ %1$s</string>
     <string name="transfers_complete">اكتمل — %1$s خلال %2$s  (بمعدل %3$s)</string>
+    <string name="transfers_complete_spoken">اكتمل — %1$s خلال %2$s  (بمعدل %3$s)</string>
     <string name="transfers_sent">تم إرسال %1$s</string>
 
     <!-- ChatScreen: topic expander, selection hint, font sample, bot marker -->

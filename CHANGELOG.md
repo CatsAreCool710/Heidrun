@@ -40,7 +40,7 @@ Heydrun's first release under its own name: HexDroid, taken rather too far for s
 ### Sound and vibration
 - Settings are sorted into sections with headings in Appearance, Chat and IRC, as in Notifications and Accessibility; Swipe to reply moves to Chat. One-page settings has Go to section, and jumps straight to a section, putting the screen reader on its heading.
 - Network tabs read as the network's name, connection and unread count, in that order, and a network's lag reads in seconds ("Lag 0.3 seconds").
-- File transfers read their sizes, speeds and times in words ("823 kilobytes per second, 4 minutes, 30 seconds left") rather than as letters, and safety numbers and fingerprints are read one character at a time, so they can be compared by ear.
+- File transfers read their sizes, speeds and times in words ("823 kilobytes per second, 4 minutes, 30 seconds left") rather than as letters. **Read units in full**, under Accessibility, Reading, turns this off.
 - Settings, Notifications, Sound explains that notification sounds are Android's, changed in each network's categories, and in-app sounds Heydrun's; Play now plays the sound your network's notifications really use.
 - Repeat alerts, under Notifications, alerts again every 2 minutes for a mention or private message still unread, once up to ten times, as Signal's does.
 - Mute a conversation for 1 hour, 8 hours, 1 day, 1 week, or until you turn it back on, in its settings, or with `/chanset mute 8h`. A pause that ends another day shows its date.

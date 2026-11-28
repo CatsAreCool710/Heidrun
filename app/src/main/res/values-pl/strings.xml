@@ -146,6 +146,8 @@
     <string name="setting_typing_alert_desc">Gdy ktoś zaczyna do ciebie pisać w rozmowie prywatnej, gdy Heydrun jest otwarty. Wysyłają to tylko niektóre serwery i aplikacje. Każda rozmowa, także kanały, może wybrać własne w ustawieniach.</string>
     <string name="setting_speech_brief">Zwięzłe sformułowania</string>
     <string name="setting_speech_brief_desc">Krótsze wiadomości dla monitorów brajlowskich i mowy: bez godziny, bez „37 z 400” i bez user@host przy wejściach i wyjściach. Ekran nadal je pokazuje.</string>
+    <string name="setting_units_in_full">Czytaj pełne nazwy jednostek</string>
+    <string name="setting_units_in_full_desc">Rozmiary, prędkości i czasy przesyłania plików są czytane słowami, np. „823 kilobajty na sekundę” i „4 minuty, 30 sekund”, a nie literami jak „KB/s”. Na ekranie nadal widać skróty.</string>
     <string name="setting_flash_mention">Błysk przy wzmiankach</string>
     <string name="setting_flash_mention_desc">Kolorowa ramka na chwilę pojawia się wokół ekranu, gdy ktoś cię wspomni lub wyśle prywatną wiadomość, gdy Heydrun jest otwarty – gdy nie słyszysz dźwięków.</string>
     <string name="setting_camera_flash">Lampa aparatu przy wzmiankach</string>
@@ -2027,6 +2029,7 @@
     <string name="transfers_progress_spoken">%1$s z %2$s, %3$s</string>
     <string name="transfers_left_spoken">pozostało %1$s</string>
     <string name="transfers_complete">Ukończono — %1$s w %2$s  (średnio %3$s)</string>
+    <string name="transfers_complete_spoken">Ukończono — %1$s w %2$s  (średnio %3$s)</string>
     <string name="transfers_sent">Wysłano %1$s</string>
 
     <!-- ChatScreen: topic expander, selection hint, font sample, bot marker -->

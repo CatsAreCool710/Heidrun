@@ -138,7 +138,7 @@ internal fun IrcViewModel.maybeApplyDndAway(netId: String) {
     if (!rt.client.registered) return
     dndAwayNets.add(netId)
     val msg = appContext.getString(R.string.dnd_away_message)
-    viewModelScope.launch { runCatching { rt.client.handleSlashCommand("away $msg", "*server*") } }
+    launchLogged { rt.client.handleSlashCommand("away $msg", "*server*") }
 }
 
 /** Marks back the networks Do not disturb set away. */
@@ -147,7 +147,7 @@ private fun IrcViewModel.returnFromDndAway() {
         dndAwayNets.remove(netId)
         val c = runtimes[netId]?.client
         if (c != null && c.registered && c.isConnectedNow()) {
-            viewModelScope.launch { runCatching { c.handleSlashCommand("back", "*server*") } }
+            launchLogged { c.handleSlashCommand("back", "*server*") }
         } else {
             awayMessages.remove(netId)
         }

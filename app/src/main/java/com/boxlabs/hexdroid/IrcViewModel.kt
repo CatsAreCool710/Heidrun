@@ -946,10 +946,10 @@ class IrcViewModel(
         // This must be a suspend call, so we run it in viewModelScope. It completes almost
         // instantly (single DataStore read) and sets flapPausedLoaded=true so the lazy guard
         // in ensureFlapPausedLoaded() is a no-op on any subsequent call.
-        viewModelScope.launch { runCatching { ensureFlapPausedLoaded() } }
+        launchLogged { ensureFlapPausedLoaded() }
         // Hydrate STS policies early too, so a startup auto-connect to a policy-covered
         // host is TLS-enforced from the very first attempt.
-        viewModelScope.launch { runCatching { ensureStsPoliciesLoaded() } }
+        launchLogged { ensureStsPoliciesLoaded() }
         // Expose "log folder is unreadable" to Settings: LogWriter's unreadable-URI set combined
         // with the saved log folder. A separate collector so the warning appears as soon as
         // LogWriter discovers the problem.
@@ -1241,13 +1241,13 @@ class IrcViewModel(
     fun toggleBufferList() {
         val st = _state.value
         _state.update { st -> st.copy(showBufferList = !st.showBufferList) }
-        viewModelScope.launch { runCatching { repo.updateSettings { it.copy(defaultShowBufferList = _state.value.showBufferList) } } }
+        launchLogged { repo.updateSettings { it.copy(defaultShowBufferList = _state.value.showBufferList) } }
     }
 
     fun toggleNickList() {
         val st = _state.value
         _state.update { st -> st.copy(showNickList = !st.showNickList) }
-        viewModelScope.launch { runCatching { repo.updateSettings { it.copy(defaultShowNickList = _state.value.showNickList) } } }
+        launchLogged { repo.updateSettings { it.copy(defaultShowNickList = _state.value.showNickList) } }
     }
 
 	/**
@@ -1265,7 +1265,7 @@ class IrcViewModel(
 		if (!isChannelOnNet(netId, buf)) return
 		if (st.connections[netId]?.connected != true) return
 		val rt = runtimes[netId] ?: return
-		viewModelScope.launch { runCatching { rt.client.querySilentModes(buf) } }
+		launchLogged { rt.client.querySilentModes(buf) }
 	}
 
 	/**
@@ -1290,7 +1290,7 @@ class IrcViewModel(
 		if (last != null && now - last < NICK_AWAY_LOOKUP_GAP_MS) return
 		if (nickAwayLookups.size > 512) nickAwayLookups.clear()
 		nickAwayLookups[lookupKey] = now
-		viewModelScope.launch { runCatching { rt.client.refreshChannelWho(base) } }
+		launchLogged { rt.client.refreshChannelWho(base) }
 	}
 
 	fun refreshNicklistForSelectedBuffer(force: Boolean = false) {
@@ -1308,7 +1308,7 @@ class IrcViewModel(
 		val fold = namesKeyFold(buf)
 		// A large channel's member WHO, skipped on join, runs the first time its list is shown.
 		if (rt.whoDeferred.remove(fold)) {
-			viewModelScope.launch { runCatching { rt.client.refreshChannelWho(buf) } }
+			launchLogged { rt.client.refreshChannelWho(buf) }
 		}
 		val now = SystemClock.elapsedRealtime()
 		val last = rt.lastNamesRefreshAtMs[fold] ?: 0L
@@ -1662,7 +1662,7 @@ fun startAddNetwork() {
         val rt = runtimes[networkId] ?: return false
         if (_state.value.connections[networkId]?.connected != true) return false
         val command = if (service.equals("AuthServ", ignoreCase = true)) "ADDCERTFP $fingerprint" else "CERT ADD $fingerprint"
-        viewModelScope.launch { runCatching { rt.client.sendRaw("PRIVMSG $service :$command") } }
+        launchLogged { rt.client.sendRaw("PRIVMSG $service :$command") }
         return true
     }
 

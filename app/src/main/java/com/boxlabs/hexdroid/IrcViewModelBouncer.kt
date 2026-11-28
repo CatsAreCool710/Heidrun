@@ -306,7 +306,7 @@ internal fun IrcViewModel.refreshBouncerNetworksImpl(parentNetId: String) {
         if (!st.bouncerNetworks.containsKey(parentNetId)) st
         else st.copy(bouncerNetworks = st.bouncerNetworks + (parentNetId to emptyMap()))
     }
-    viewModelScope.launch { runCatching { rt.client.sendRaw(cmd) } }
+    launchLogged { rt.client.sendRaw(cmd) }
     if (cmd == "BOUNCER LISTNETWORKS") requestSojuNetworkStatus(parentNetId)
 }
 
@@ -511,7 +511,7 @@ internal fun IrcViewModel.addBouncerNetworkImpl(parentNetId: String, draft: Boun
     val client = sojuControl(parentNetId) ?: return
     val attrs = draft.toAddAttrs()
     queueBouncerOp(parentNetId, BouncerOp("ADDNETWORK", null, draft.name.trim().ifEmpty { draft.host.trim() }, importAfter = importAfter))
-    viewModelScope.launch { runCatching { client.bouncerAddNetwork(attrs) } }
+    launchLogged { client.bouncerAddNetwork(attrs) }
 }
 
 /** See [IrcViewModel.editBouncerNetwork]. */
@@ -521,7 +521,7 @@ internal fun IrcViewModel.editBouncerNetworkImpl(parentNetId: String, upstreamId
     if (attrs.isEmpty()) return
     val client = sojuControl(parentNetId) ?: return
     queueBouncerOp(parentNetId, BouncerOp("CHANGENETWORK", upstreamId, current.name ?: upstreamId))
-    viewModelScope.launch { runCatching { client.bouncerChangeNetwork(upstreamId, attrs) } }
+    launchLogged { client.bouncerChangeNetwork(upstreamId, attrs) }
 }
 
 /** See [IrcViewModel.deleteBouncerNetwork]. */
@@ -534,7 +534,7 @@ internal fun IrcViewModel.deleteBouncerNetworkImpl(parentNetId: String, upstream
         st.networks.filter { it.id != parentNetId && it.importsUpstream(parent, upstream) }.map { it.id }
     } else emptyList()
     queueBouncerOp(parentNetId, BouncerOp("DELNETWORK", upstreamId, upstream.name ?: upstreamId, profileIds = profileIds))
-    viewModelScope.launch { runCatching { client.bouncerDeleteNetwork(upstreamId) } }
+    launchLogged { client.bouncerDeleteNetwork(upstreamId) }
 }
 
 /** The bouncer answered one of our network edits; they are answered in the order they went out. */
@@ -683,7 +683,7 @@ internal fun IrcViewModel.applySojuSharing(netId: String, before: NetworkProfile
         if (was == now) return
         sync.done = false
         sync.listed.clear()
-        viewModelScope.launch { runCatching { c.sendRaw("METADATA * " + (if (now) "SUB " else "UNSUB ") + key) } }
+        launchLogged { c.sendRaw("METADATA * " + (if (now) "SUB " else "UNSUB ") + key) }
     }
     switched(SOJU_MUTED_KEY, before.sojuShareMutes, after.sojuShareMutes, rt.muteSync)
     switched(SOJU_PINNED_KEY, before.sojuSharePins, after.sojuSharePins, rt.pinSync)
@@ -843,7 +843,7 @@ fun IrcViewModel.sendSojuChannelUpdate(bufferKey: String, command: String) {
     val (netId, _) = splitKey(bufferKey)
     val client = runtimes[netId]?.client ?: run { feedback(appContext.getString(R.string.vm_not_connected), Feedback.ERROR); return }
     speakRepliesFrom(netId, "BouncerServ")
-    viewModelScope.launch { runCatching { client.privmsg("BouncerServ", command) } }
+    launchLogged { client.privmsg("BouncerServ", command) }
     toastText(appContext.getString(R.string.bouncer_serv_sent))
 }
 

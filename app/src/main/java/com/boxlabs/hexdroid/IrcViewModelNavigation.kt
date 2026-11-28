@@ -372,7 +372,7 @@ internal fun IrcViewModel.openBuffer(key: String, switchToChat: Boolean) {
         val rt = runtimes[mrNet]
         val verb = rt?.client?.readMarkerVerb()
         if (verb != null) {
-            viewModelScope.launch { runCatching { rt.client.sendBackground("$verb $mrName timestamp=$mrTs") } }
+            launchLogged { rt.client.sendBackground("$verb $mrName timestamp=$mrTs") }
         }
     }
     // The read marker for the opening buffer is stamped when the user reaches the bottom, not here.
@@ -467,7 +467,7 @@ internal fun IrcViewModel.sendReadReceiptNow(key: String) {
     val id = newest.msgId ?: return
     if (readReceiptSentFor[key] == id) return
     readReceiptSentFor[key] = id
-    viewModelScope.launch { runCatching { rt.client.sendReadReceipt(name, id) } }
+    launchLogged { rt.client.sendReadReceipt(name, id) }
 }
 
 /**
@@ -480,7 +480,7 @@ internal fun IrcViewModel.requestQueryReadMarker(netId: String, name: String) {
     if (name == "*server*" || isPseudoBuffer(name) || isDccChatBufferName(name)) return
     if (isChannelOnNet(netId, name)) return
     if (!rt.queryReadMarkersRequested.add(casefoldText(netId, name))) return
-    viewModelScope.launch { runCatching { rt.client.sendBackground("$verb $name") } }
+    launchLogged { rt.client.sendBackground("$verb $name") }
 }
 
 /**

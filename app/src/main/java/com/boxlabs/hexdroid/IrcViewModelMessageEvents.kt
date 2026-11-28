@@ -140,7 +140,7 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
             val name = quoteDccFilenameIfNeeded(match.filename)
             val tokenField = if (r.token != null) " ${r.token}" else if (match.token != null) " ${match.token}" else ""
             val payload = "DCC ACCEPT $name ${r.port} ${r.position}$tokenField"
-            viewModelScope.launch { runCatching { c.ctcp(from, payload) } }
+            launchLogged { c.ctcp(from, payload) }
             append(bufKey(netId, "*server*"), from = null,
                 text = "*** " + appContext.getString(R.string.vm_dcc_resume_honour, from, r.position.toString()),
                 doNotify = false)

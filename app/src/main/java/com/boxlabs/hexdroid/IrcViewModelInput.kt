@@ -59,7 +59,7 @@ fun IrcViewModel.cancelTypingOnBackground() {
 internal fun IrcViewModel.sendTypingNow(key: String, state: String) {
     val (netId, bufferName) = splitKey(key)
     typingSentAtMs[key] = System.currentTimeMillis()
-    viewModelScope.launch { runCatching { runtimes[netId]?.client?.sendTypingStatus(bufferName, state) } }
+    launchLogged { runtimes[netId]?.client?.sendTypingStatus(bufferName, state) }
 }
 
 /** Sends "done" to buffer [key], waiting out the 3 s spacing if a notification went out more recently. */
@@ -1096,8 +1096,8 @@ private suspend fun IrcViewModel.runSingleInput(
                 }
                 val cli = runtimes[targetNet]?.client
                 when (detachBouncer(targetNet)) {
-                    BouncerKind.SOJU -> cli?.let { viewModelScope.launch { runCatching { it.sendRaw("PART $chan detach") } } }
-                    BouncerKind.ZNC -> cli?.let { viewModelScope.launch { runCatching { it.sendRaw("DETACH $chan") } } }
+                    BouncerKind.SOJU -> cli?.let { launchLogged { it.sendRaw("PART $chan detach") } }
+                    BouncerKind.ZNC -> cli?.let { launchLogged { it.sendRaw("DETACH $chan") } }
                     else -> append(currentKey, from = null, text = "*** " + appContext.getString(R.string.detach_not_bouncer), isLocal = true, doNotify = false)
                 }
                 return

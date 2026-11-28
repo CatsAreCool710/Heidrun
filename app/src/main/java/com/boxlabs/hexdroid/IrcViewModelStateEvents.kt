@@ -638,7 +638,7 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
                 // Deliberately NOT a re-query on every delta: a channel handing out
                 // +o/-o would then issue a MODE per change and queue behind flood pacing.
                 runtimes[netId]?.let { rt ->
-                    viewModelScope.launch { runCatching { rt.client.querySilentModes(ev.channel) } }
+                    launchLogged { rt.client.querySilentModes(ev.channel) }
                 }
             }
             if (merged != current) {

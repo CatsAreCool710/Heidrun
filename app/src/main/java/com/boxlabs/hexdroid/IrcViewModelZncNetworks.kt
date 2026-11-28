@@ -56,7 +56,7 @@ internal class ZncControlpanelQueue(val commands: List<String>) {
  */
 private fun IrcViewModel.sendZncControlpanel(netId: String, commands: List<String>) {
     val c = runtimes[netId]?.client ?: return
-    viewModelScope.launch { runCatching { for (cmd in commands) c.privmsg("*controlpanel", cmd) } }
+    launchLogged { for (cmd in commands) c.privmsg("*controlpanel", cmd) }
     // No answer about the module: it was loaded, and the commands went through.
     awaitBouncer(netId, listOf(BouncerReply("*status", startsWith("No such module controlpanel")) {
         if (_state.value.settings.zncAutoLoadControlpanel) loadZncControlpanel(netId, commands) else {
@@ -73,12 +73,12 @@ private fun IrcViewModel.sendZncControlpanel(netId: String, commands: List<Strin
 /** Load controlpanel for the user, agreed to, then send [commands] once ZNC has. */
 internal fun IrcViewModel.loadZncControlpanel(netId: String, commands: List<String>) {
     val c = runtimes[netId]?.client ?: run { zncPushSay(netId, appContext.getString(R.string.vm_not_connected)); return }
-    viewModelScope.launch { runCatching { c.privmsg("*status", "LoadMod controlpanel") } }
+    launchLogged { c.privmsg("*status", "LoadMod controlpanel") }
     awaitBouncer(
         netId,
         listOf(
             BouncerReply("*status", startsWith("Loaded module controlpanel")) {
-                viewModelScope.launch { runCatching { for (cmd in commands) c.privmsg("*controlpanel", cmd) } }
+                launchLogged { for (cmd in commands) c.privmsg("*controlpanel", cmd) }
             },
             BouncerReply("*status", { zncLoadFailed(it, "controlpanel") }) { text ->
                 zncPushSay(netId, appContext.getString(R.string.znc_controlpanel_failed, text))
@@ -98,7 +98,7 @@ private fun IrcViewModel.refreshZncNetworksSoon(netId: String) {
 fun IrcViewModel.addZncNetwork(parentNetId: String, name: String, host: String, port: Int?, tls: Boolean, password: String?, nick: String?) {
     val c = runtimes[parentNetId]?.client ?: run { zncPushSay(parentNetId, appContext.getString(R.string.vm_not_connected)); return }
     if (!isZncNetworkName(name) || !isZncHost(host.trim())) return
-    viewModelScope.launch { runCatching { c.privmsg("*status", "AddNetwork $name") } }
+    launchLogged { c.privmsg("*status", "AddNetwork $name") }
     val cmds = listOfNotNull(
         zncAddServerCommand(name, host.trim(), port, tls, password),
         nick?.trim()?.takeIf { it.isNotEmpty() && it.none(Char::isWhitespace) }?.let { "SetNetwork Nick \$me $name $it" },
@@ -131,7 +131,7 @@ fun IrcViewModel.deleteZncNetwork(parentNetId: String, name: String, deleteProfi
         if (parent == null || upstream == null) emptyList()
         else st.networks.filter { it.id != parentNetId && it.importsUpstream(parent.withDetectedBouncer("ZNC"), upstream) }.map { it.id }
     }
-    viewModelScope.launch { runCatching { c.privmsg("*status", "DelNetwork $name") } }
+    launchLogged { c.privmsg("*status", "DelNetwork $name") }
     awaitBouncer(parentNetId, listOf(
         BouncerReply("*status", startsWith("Network deleted")) {
             profileIds.forEach { deleteNetwork(it) }

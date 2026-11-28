@@ -89,7 +89,7 @@ internal fun IrcViewModel.startZncPushSetup(netId: String, mode: ZncPushMode, ch
     zncPushSetups[netId] = setup
     zncPushProgress(netId, appContext.getString(R.string.push_znc_checking))
     armZncPushTimer(netId, setup, ZNC_PUSH_NO_ANSWER_MS)
-    viewModelScope.launch { runCatching { c.privmsg("*status", "ListMods") } }
+    launchLogged { c.privmsg("*status", "ListMods") }
 }
 
 private fun IrcViewModel.armZncPushTimer(netId: String, setup: ZncPushSetup, ms: Long) {
@@ -198,12 +198,12 @@ private fun IrcViewModel.unloadZncPushCopies(netId: String, setup: ZncPushSetup)
     val group = if (here == null) emptyList() else nets.filter { it.id != netId && it.sameZncAccountAs(here) }
     // An explicit --type: without one, UnloadMod takes push's default, network, and with
     // none loaded there just says so.
-    if (setup.loadedForNetwork) viewModelScope.launch { runCatching { c.privmsg("*status", "UnloadMod --type=network push") } }
+    if (setup.loadedForNetwork) launchLogged { c.privmsg("*status", "UnloadMod --type=network push") }
     val unreachable = mutableListOf<String>()
     for (other in group) {
         val oc = runtimes[other.id]?.client
         if (oc != null && hasLiveConnection(other.id)) {
-            viewModelScope.launch { runCatching { oc.privmsg("*status", "UnloadMod --type=network push") } }
+            launchLogged { oc.privmsg("*status", "UnloadMod --type=network push") }
         } else if (other.zncPushMode == ZncPushMode.NETWORK) {
             unreachable += other.name
         }
@@ -347,7 +347,7 @@ private fun IrcViewModel.setZncPushMode(netId: String, mode: ZncPushMode) {
 fun IrcViewModel.testZncPush(netId: String) {
     val c = runtimes[netId]?.client ?: run { zncPushSay(netId, appContext.getString(R.string.vm_not_connected)); return }
     speakRepliesFrom(netId, "*push")
-    viewModelScope.launch { runCatching { c.privmsg("*push", "send test") } }
+    launchLogged { c.privmsg("*push", "send test") }
     zncPushSay(netId, appContext.getString(R.string.push_znc_test_sent))
 }
 
@@ -355,7 +355,7 @@ fun IrcViewModel.testZncPush(netId: String) {
 fun IrcViewModel.turnOffZncPush(netId: String) {
     val c = runtimes[netId]?.client ?: run { zncPushSay(netId, appContext.getString(R.string.vm_not_connected)); return }
     val forAccount = _state.value.networks.firstOrNull { it.id == netId }?.zncPushMode == ZncPushMode.USER
-    viewModelScope.launch { runCatching { c.privmsg("*status", "UnloadMod --type=${if (forAccount) "user" else "network"} push") } }
+    launchLogged { c.privmsg("*status", "UnloadMod --type=${if (forAccount) "user" else "network"} push") }
     zncPushSay(netId, appContext.getString(if (forAccount) R.string.push_znc_off_user else R.string.push_znc_off))
     setZncPushMode(netId, ZncPushMode.NONE)
 }
@@ -386,7 +386,7 @@ internal fun IrcViewModel.loadZncPush(netId: String, setup: ZncPushSetup) {
     setup.phase = ZncPushSetup.Phase.LOADING
     zncPushProgress(netId, appContext.getString(if (forAccount) R.string.push_znc_loading_user else R.string.push_znc_loading))
     // A plain LoadMod loads znc-push for this network, its default.
-    viewModelScope.launch { runCatching { c.privmsg("*status", if (forAccount) "LoadMod --type=user push" else "LoadMod push") } }
+    launchLogged { c.privmsg("*status", if (forAccount) "LoadMod --type=user push" else "LoadMod push") }
     // Only for this setup: a newer one started meanwhile isn't settled by its answer.
     val current = { zncPushSetups[netId] === setup }
     awaitBouncer(
@@ -456,6 +456,6 @@ internal fun IrcViewModel.repointZncPush() {
         if (n.zncPushMode == ZncPushMode.NONE || !hasLiveConnection(n.id) || n.id in pendingZncPushSetup) continue
         val c = runtimes[n.id]?.client ?: continue
         val uri = zncPushUri(endpoint, pm.zncSecret(appContext), n.id, withText = s.zncPushText, zncNetwork = n.zncPushMode == ZncPushMode.USER)
-        viewModelScope.launch { runCatching { c.privmsg("*push", "set message_uri $uri") } }
+        launchLogged { c.privmsg("*push", "set message_uri $uri") }
     }
 }

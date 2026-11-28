@@ -95,7 +95,7 @@ internal fun IrcViewModel.maybeApplyAutoAway(netId: String) {
     if (rt.client.isBouncer && !s.autoAwayOnBouncers) return
     val msg = s.autoAwayMessage.trim().ifBlank { appContext.getString(R.string.auto_away_default) }
     autoAwayNets.add(netId)
-    viewModelScope.launch { runCatching { rt.client.handleSlashCommand("away $msg", "*server*") } }
+    launchLogged { rt.client.handleSlashCommand("away $msg", "*server*") }
 }
 
 /** Marks back the networks auto-away set away. One no longer connected keeps no away message. */
@@ -104,7 +104,7 @@ private fun IrcViewModel.returnFromAutoAway() {
         autoAwayNets.remove(netId)
         val c = runtimes[netId]?.client
         if (c != null && c.registered && c.isConnectedNow()) {
-            viewModelScope.launch { runCatching { c.handleSlashCommand("back", "*server*") } }
+            launchLogged { c.handleSlashCommand("back", "*server*") }
         } else {
             awayMessages.remove(netId)
         }

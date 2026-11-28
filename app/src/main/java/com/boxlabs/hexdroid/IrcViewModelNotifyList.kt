@@ -79,7 +79,7 @@ fun IrcViewModel.addToNotifyList(netId: String, nick: String) {
         }
     }
     val c = runtimes[netId]?.client ?: return
-    if (c.registered) viewModelScope.launch { runCatching { c.notifyAdd(clean) } }
+    if (c.registered) launchLogged { c.notifyAdd(clean) }
 }
 
 /** Removes [nick] from [netId]'s notify list and stops watching it. */
@@ -92,7 +92,7 @@ fun IrcViewModel.removeFromNotifyList(netId: String, nick: String) {
     }
     setNetConn(netId) { it.copy(watchOnline = it.watchOnline - fold, watchOffline = it.watchOffline - fold) }
     val c = runtimes[netId]?.client ?: return
-    if (c.registered) viewModelScope.launch { runCatching { c.notifyRemove(nick.trim()) } }
+    if (c.registered) launchLogged { c.notifyRemove(nick.trim()) }
 }
 
 /**
@@ -108,7 +108,7 @@ internal fun IrcViewModel.maybeSendNotifyList(netId: String) {
     rt.notifyListSent = true
     setNetConn(netId) { it.copy(watchOnline = emptySet(), watchOffline = emptySet(), monitorSupported = true) }
     val nicks = notifyListFor(netId)
-    viewModelScope.launch { runCatching { c.notifyStart(nicks) } }
+    launchLogged { c.notifyStart(nicks) }
     syncSilence(netId)
 }
 
@@ -137,7 +137,7 @@ internal fun IrcViewModel.syncSilence(netId: String) {
     if (!c.registered) return
     val profile = _state.value.networks.firstOrNull { it.id == netId } ?: return
     val masks = silenceMasks(profile)
-    viewModelScope.launch { runCatching { c.silenceSync(masks) } }
+    launchLogged { c.silenceSync(masks) }
 }
 
 /**

@@ -100,7 +100,7 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
                 // channel of modest size, or when a large one's member list is first shown.
                 if (includesMe && rt.whoAfterJoin.remove(keyFold) && rt.client.whoxAvailable()) {
                     if (names.size <= WHO_ON_JOIN_MAX_MEMBERS) {
-                        viewModelScope.launch { runCatching { rt.client.refreshChannelWho(ev.channel) } }
+                        launchLogged { rt.client.refreshChannelWho(ev.channel) }
                     } else {
                         rt.whoDeferred.add(keyFold)
                     }
@@ -235,11 +235,11 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
                     } == true
                     if (rt != null && noImplicitNames && !rt.namesRequests.containsKey(keyFold)) {
                         rt.namesRequests[keyFold] = NamesRequest(replyBufferKey = chanKey, printToBuffer = false)
-                        viewModelScope.launch { runCatching { rt.client.sendBackground("NAMES ${ev.channel}") } }
+                        launchLogged { rt.client.sendBackground("NAMES ${ev.channel}") }
                     }
 
                     // Ask for the channel's modes so the title bar can show them
-                    rt?.let { r -> viewModelScope.launch { runCatching { r.client.querySilentModes(ev.channel) } } }
+                    rt?.let { r -> launchLogged { r.client.querySilentModes(ev.channel) } }
 
                     // Track for reconnect rejoin if not already covered by autoJoin.
                     // Skip history/playback - we only care about live self-joins.

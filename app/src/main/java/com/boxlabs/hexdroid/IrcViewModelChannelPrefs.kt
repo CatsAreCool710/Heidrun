@@ -94,5 +94,5 @@ internal fun IrcViewModel.storeChannelPrefs(bufferKey: String, prefs: ChannelPre
     _state.update { st ->
         st.copy(channelPrefs = if (cleaned.isDefault) st.channelPrefs - key else st.channelPrefs + (key to cleaned))
     }
-    viewModelScope.launch { runCatching { repo.setChannelPrefs(bufferKey, cleaned) } }
+    launchLogged { repo.setChannelPrefs(bufferKey, cleaned) }
 }

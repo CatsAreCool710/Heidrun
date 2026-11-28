@@ -683,7 +683,7 @@ fun IrcViewModel.scriptSendRaw(network: String?, line: String) {
     if (rt == null) {
         return
     }
-    viewModelScope.launch { runCatching { rt.client.sendRaw(line) } }
+    launchLogged { rt.client.sendRaw(line) }
 }
 
 fun IrcViewModel.scriptNick(network: String?): String? {

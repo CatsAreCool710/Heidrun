@@ -810,7 +810,7 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                             }
                             if (c.hasCap("draft/persistence")) {
                                 c.persistenceQuiet = true
-                                viewModelScope.launch { runCatching { c.sendRaw("PERSISTENCE GET") } }
+                                launchLogged { c.sendRaw("PERSISTENCE GET") }
                             }
                         }
                         if (connectionLostAlerted.remove(netId)) {

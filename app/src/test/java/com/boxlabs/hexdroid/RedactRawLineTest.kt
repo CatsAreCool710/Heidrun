@@ -44,4 +44,12 @@ class RedactRawLineTest {
         assertEquals(":srv 324 me #a +knt <hidden>", redactRawLine(":srv 324 me #a +knt secret"))
         assertEquals(":srv 324 me #a +nt", redactRawLine(":srv 324 me #a +nt"))
     }
+
+    @Test
+    fun aServicesPasswordIsHiddenInTheSentLine() {
+        assertEquals("IDENTIFY <hidden>", redactServiceText("NickServ", "IDENTIFY hunter2"))
+        assertEquals("SET <hidden>", redactServiceText("nickserv", "SET PASSWORD hunter2"))
+        assertEquals("hello there", redactServiceText("NickServ", "hello there"))
+        assertEquals("IDENTIFY me", redactServiceText("alice", "IDENTIFY me"))
+    }
 }

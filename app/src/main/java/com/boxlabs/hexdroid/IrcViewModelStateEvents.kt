@@ -326,7 +326,8 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
             append(
                 destKey,
                 from = null,
-                text = "* >${ev.target}< ${ev.text}",
+                // Shown, logged and maybe read aloud, so a services password is hidden.
+                text = "* >${ev.target}< ${redactServiceText(ev.target, ev.text)}",
                 isLocal = true,
                 doNotify = false,
             )

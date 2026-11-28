@@ -109,6 +109,16 @@ private fun hideChannelKey(args: String, modeIndex: Int, hide: (String) -> Strin
 }
 
 /**
+ * [text], as sent to [target], with a services password hidden ("IDENTIFY <hidden>"), for the
+ * line that shows a /msg or /notice: it's shown, logged and may be read aloud.
+ */
+internal fun redactServiceText(target: String, text: String): String {
+    val raw = "PRIVMSG $target :$text"
+    val red = redactRawLine(raw)
+    return if (red == raw) text else red.substringAfter(" :", text)
+}
+
+/**
  * Strip credentials from a raw protocol line before it is shown or copied.
  */
 internal fun redactRawLine(line: String): String {

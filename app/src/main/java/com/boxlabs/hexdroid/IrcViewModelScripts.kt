@@ -646,7 +646,8 @@ fun IrcViewModel.scriptAgeCapability(name: String, args: List<String>): String =
 fun IrcViewModel.scriptEcho(network: String?, buffer: String?, from: String?, text: String) {
     val net = network ?: _state.value.activeNetworkId ?: return
     val buf = buffer ?: _state.value.selectedBuffer.takeIf { it.isNotBlank() } ?: return
-    append(bufKey(net, buf), from = from, text = text, doNotify = false)
+    // Local, so one right after a command you typed is read as that command's result.
+    append(bufKey(net, buf), from = from, text = text, isLocal = true, doNotify = false)
 }
 
 fun IrcViewModel.scriptSendMessage(network: String?, buffer: String, text: String) {

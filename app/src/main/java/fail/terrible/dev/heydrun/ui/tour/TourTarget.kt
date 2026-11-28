@@ -27,7 +27,6 @@ enum class TourTarget {
     NETWORKS_ADD_FAB,
     NETWORKS_SETTINGS,
     NETWORKS_CONNECT_BUTTON,
-    NETWORKS_SUPPORT_ITEM,
 
     // Chat screen
     CHAT_DRAWER_BUTTON,

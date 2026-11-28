@@ -569,7 +569,7 @@
     <string name="networks_edit">Editar</string>
     <string name="networks_add">Adicionar rede</string>
     <string name="networks_empty_title">Nenhuma rede ainda</string>
-    <string name="networks_empty_body">Adicione uma rede para começar. Stormux é um bom primeiro passo: lá está o #heydrun, o canal de suporte do Heydrun.</string>
+    <string name="networks_empty_body">Adicione uma rede para começar.</string>
     <string name="networks_auto_connect">Ligação automática</string>
     <string name="network_edit_title">Editar rede</string>
     <string name="network_name">Nome</string>
@@ -617,10 +617,6 @@
     <string name="tour_dcc_body">Ative o DCC para enviar e receber arquivos diretamente entre usuários. Se você está atrás de um roteador, o DCC passivo evita problemas com encaminhamento de portas. SDCC também é suportado.</string>
     <string name="tour_send_file_title">Enviar um arquivo</string>
     <string name="tour_send_file_body">Insira o nick de destino e escolha um arquivo no armazenamento. Ofertas DCC recebidas também aparecem aqui, aceite-as ou rejeite-as pelas notificações.</string>
-    <string name="tour_support_title">Precisa de ajuda?</string>
-    <string name="tour_support_body">Conecte-se à Stormux e entre em #heydrun para suporte, sugestões ou apenas para conversar com outros usuários do Heydrun.</string>
-    <string name="tour_support_fallback">Stormux ainda não está na sua lista: toque em Adicionar Stormux para adicioná-la, depois conecte-se e entre em #heydrun.</string>
-    <string name="tour_support_action">Adicionar Stormux</string>
     <string name="tour_replay_title">Refazer este tour</string>
     <string name="tour_replay_body">Você pode executar o tutorial novamente a qualquer momento em Configurações, em Tour de introdução. Escolha Concluído para finalizar.</string>
     <string name="tour_a11y_title">Leitores de tela e teclados</string>
@@ -1239,7 +1235,6 @@
     <string name="about_doc_changelog">Registro de alterações</string>
     <string name="about_doc_changelog_desc">Notas de versão, novos recursos, correções e atualizações de segurança.</string>
     <string name="about_help_title">Precisa de ajuda?</string>
-    <string name="about_join_support_channel">Entrar no canal de suporte</string>
     <string name="about_report_issue">Relatar um problema</string>
     <string name="about_report_issue_desc">Erros e pedidos de recursos no GitHub.</string>
     <string name="about_privacy_policy">Política de privacidade</string>

@@ -573,7 +573,7 @@
     <string name="networks_edit">Edit</string>
     <string name="networks_add">Add network</string>
     <string name="networks_empty_title">No networks yet</string>
-    <string name="networks_empty_body">Add a network to get started. Stormux is a good first stop: Heydrun\'s support channel, #heydrun, is there.</string>
+    <string name="networks_empty_body">Add a network to get started.</string>
     <string name="networks_auto_connect">Auto-connect</string>
     <string name="network_edit_title">Edit network</string>
     <string name="network_name">Name</string>
@@ -621,10 +621,6 @@
     <string name="tour_dcc_body">Turn on DCC to send and receive files directly with other users. Behind a router, Passive DCC works without forwarding ports. Secure DCC (SDCC) is supported too.</string>
     <string name="tour_send_file_title">Send a file</string>
     <string name="tour_send_file_body">Enter the target nick, then pick a file from storage. Incoming DCC offers also arrive here, accept or reject them from notifications.</string>
-    <string name="tour_support_title">Need help?</string>
-    <string name="tour_support_body">Connect to Stormux and join #heydrun for support, feature requests, or just to chat with other Heydrun users.</string>
-    <string name="tour_support_fallback">Stormux isn\'t in your list yet: tap Add Stormux to add it, then connect and join #heydrun for support.</string>
-    <string name="tour_support_action">Add Stormux</string>
     <string name="tour_replay_title">Replay this tour</string>
     <string name="tour_replay_body">You can run the walkthrough again any time from Settings, under Intro tour. Choose Done to finish.</string>
     <string name="tour_a11y_title">Screen readers and keyboards</string>
@@ -1223,7 +1219,6 @@
     <string name="about_doc_changelog">Changelog</string>
     <string name="about_doc_changelog_desc">Release notes, new features, bug fixes and security updates.</string>
     <string name="about_help_title">Need help?</string>
-    <string name="about_join_support_channel">Join the support channel</string>
     <string name="about_report_issue">Report an issue</string>
     <string name="about_report_issue_desc">Bugs and feature requests on GitHub.</string>
     <string name="about_privacy_policy">Privacy policy</string>

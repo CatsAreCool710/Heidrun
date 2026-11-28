@@ -188,7 +188,7 @@ internal fun BufferRowItem(
             }
             Spacer(Modifier.weight(1f))
             if (pinned) {
-                // Read as part of the row: "#heydrun, Pinned, 3 unread".
+                // Read as part of the row: "#linux, Pinned, 3 unread".
                 Icon(
                     androidx.compose.material.icons.Icons.Default.PushPin,
                     contentDescription = stringResource(R.string.buffer_pinned),

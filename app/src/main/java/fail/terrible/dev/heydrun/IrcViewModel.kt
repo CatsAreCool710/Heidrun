@@ -1488,23 +1488,6 @@ class IrcViewModel(
     }
 
     /**
-     * Restore the built-in Stormux profile (used for support) if the user deleted it.
-     * Safe to call multiple times; it no-ops if a profile named/id Stormux already exists.
-     */
-    fun addSupportNetwork() {
-        viewModelScope.launch {
-            val st = _state.value
-            val exists = st.networks.any { it.id.equals("Stormux", ignoreCase = true) || it.name.equals("Stormux", ignoreCase = true) }
-            if (exists) return@launch
-
-            // The same profile a fresh install starts with.
-            val n = repo.defaultNetworks().firstOrNull { it.id == "Stormux" } ?: return@launch
-            // Back at the top, where a fresh install has it.
-            repo.upsertNetwork(n.copy(sortOrder = (st.networks.minOfOrNull { it.sortOrder } ?: 0) - 1))
-        }
-    }
-
-    /**
      * Called from the WelcomeScreen to persist the chosen language and nick, mark welcome as done,
      * and apply the nick to all default network profiles.
      */

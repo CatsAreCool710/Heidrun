@@ -569,7 +569,7 @@
     <string name="networks_edit">Modifica</string>
     <string name="networks_add">Aggiungi rete</string>
     <string name="networks_empty_title">Nessuna rete</string>
-    <string name="networks_empty_body">Aggiungi una rete per iniziare. Stormux è un buon punto di partenza: lì c\'è #heydrun, il canale di supporto di Heydrun.</string>
+    <string name="networks_empty_body">Aggiungi una rete per iniziare.</string>
     <string name="networks_auto_connect">Connessione automatica</string>
     <string name="network_edit_title">Modifica rete</string>
     <string name="network_name">Nome</string>
@@ -617,10 +617,6 @@
     <string name="tour_dcc_body">Abilita DCC per inviare e ricevere file direttamente tra utenti. Se sei dietro un router, il DCC passivo evita i problemi di port forwarding. È supportato anche SDCC.</string>
     <string name="tour_send_file_title">Invia un file</string>
     <string name="tour_send_file_body">Inserisci il nick destinatario, poi scegli un file dallo storage. Le offerte DCC in arrivo appaiono qui, accettale o rifiutale dalle notifiche.</string>
-    <string name="tour_support_title">Hai bisogno di aiuto?</string>
-    <string name="tour_support_body">Connettiti a Stormux e unisciti a #heydrun per supporto, richieste di funzionalità o per chattare con altri utenti.</string>
-    <string name="tour_support_fallback">Stormux non è ancora nel tuo elenco: tocca Aggiungi Stormux per aggiungerlo, poi connettiti e unisciti a #heydrun.</string>
-    <string name="tour_support_action">Aggiungi Stormux</string>
     <string name="tour_replay_title">Ripeti questo tour</string>
     <string name="tour_replay_body">Puoi riavviare la guida quando vuoi da Impostazioni, alla voce Tour introduttivo. Scegli Fatto per terminare.</string>
     <string name="tour_a11y_title">Screen reader e tastiere</string>
@@ -1239,7 +1235,6 @@
     <string name="about_doc_changelog">Registro delle modifiche</string>
     <string name="about_doc_changelog_desc">Note di rilascio, novità, correzioni e aggiornamenti di sicurezza.</string>
     <string name="about_help_title">Serve aiuto?</string>
-    <string name="about_join_support_channel">Entra nel canale di supporto</string>
     <string name="about_report_issue">Segnala un problema</string>
     <string name="about_report_issue_desc">Bug e richieste di funzionalità su GitHub.</string>
     <string name="about_privacy_policy">Informativa sulla privacy</string>

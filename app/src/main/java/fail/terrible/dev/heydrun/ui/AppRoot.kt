@@ -162,7 +162,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import fail.terrible.dev.heydrun.INTRO_TOUR_VERSION
 import fail.terrible.dev.heydrun.ui.tour.IntroTourOverlay
-import fail.terrible.dev.heydrun.ui.tour.IntroTourActionId
 import androidx.compose.ui.platform.LocalWindowInfo
 import fail.terrible.dev.heydrun.unignoreNick
 import fail.terrible.dev.heydrun.unignoreNotifications
@@ -777,11 +776,6 @@ fun AppRoot(
 	                finishTour()
             },
             onSkipStep = advanceTour,
-            onAction = { actionId ->
-                when (actionId) {
-                    IntroTourActionId.ADD_SUPPORT_NETWORK -> vm.addSupportNetwork()
-                }
-            },
         )
     }
 

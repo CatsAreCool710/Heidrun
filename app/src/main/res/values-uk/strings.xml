@@ -569,7 +569,7 @@
     <string name="networks_edit">Змінити</string>
     <string name="networks_add">Додати мережу</string>
     <string name="networks_empty_title">Ще немає мереж</string>
-    <string name="networks_empty_body">Додайте мережу, щоб почати. Stormux — гарний вибір для початку: там є #heydrun, канал підтримки Heydrun.</string>
+    <string name="networks_empty_body">Додайте мережу, щоб почати.</string>
     <string name="networks_auto_connect">Автопідключення</string>
     <string name="network_edit_title">Змінити мережу</string>
     <string name="network_name">Назва</string>
@@ -617,10 +617,6 @@
     <string name="tour_dcc_body">Увімкніть DCC, щоб надсилати й отримувати файли напряму між користувачами. Якщо ви за маршрутизатором, пасивний DCC дає змогу обійтися без переспрямування портів. SDCC також підтримується.</string>
     <string name="tour_send_file_title">Надсилання файлу</string>
     <string name="tour_send_file_body">Введіть нік отримувача, потім виберіть файл у сховищі. Вхідні пропозиції DCC теж надходять сюди, приймайте або відхиляйте їх зі сповіщень.</string>
-    <string name="tour_support_title">Потрібна допомога?</string>
-    <string name="tour_support_body">Підключіться до Stormux і зайдіть у #heydrun, щоб отримати підтримку, запропонувати функції або просто поспілкуватися з іншими користувачами Heydrun.</string>
-    <string name="tour_support_fallback">Stormux ще немає у вашому списку: натисніть «Додати Stormux», потім підключіться і зайдіть у #heydrun за підтримкою.</string>
-    <string name="tour_support_action">Додати Stormux</string>
     <string name="tour_replay_title">Повторити цей тур</string>
     <string name="tour_replay_body">Огляд можна пройти ще раз будь-коли в Налаштуваннях, у розділі «Вступний огляд». Виберіть «Готово», щоб завершити.</string>
     <string name="tour_a11y_title">Програми зчитування з екрана та клавіатури</string>
@@ -1239,7 +1235,6 @@
     <string name="about_doc_changelog">Історія змін</string>
     <string name="about_doc_changelog_desc">Примітки до випусків, нові функції, виправлення та оновлення безпеки.</string>
     <string name="about_help_title">Потрібна допомога?</string>
-    <string name="about_join_support_channel">Приєднатися до каналу підтримки</string>
     <string name="about_report_issue">Повідомити про проблему</string>
     <string name="about_report_issue_desc">Помилки та запити функцій на GitHub.</string>
     <string name="about_privacy_policy">Політика конфіденційності</string>

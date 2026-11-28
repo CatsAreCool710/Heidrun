@@ -569,7 +569,7 @@
     <string name="networks_edit">編集</string>
     <string name="networks_add">ネットワーク追加</string>
     <string name="networks_empty_title">ネットワークがまだありません</string>
-    <string name="networks_empty_body">まずネットワークを追加してください。最初は Stormux がおすすめです。Heydrun のサポートチャンネル #heydrun があります。</string>
+    <string name="networks_empty_body">まずネットワークを追加してください。</string>
     <string name="networks_auto_connect">自動接続</string>
     <string name="network_edit_title">ネットワークを編集</string>
     <string name="network_name">名前</string>
@@ -617,10 +617,6 @@
     <string name="tour_dcc_body">DCC を有効にすると、ユーザー間で直接ファイルを送受信できます。ルーターの背後にいる場合は、Passive DCC でポート転送の手間を回避できます。SDCC もサポートされています。</string>
     <string name="tour_send_file_title">ファイルを送信</string>
     <string name="tour_send_file_body">宛先のニックを入力し、ストレージからファイルを選びます。受信した DCC のオファーもここに届きます。通知から承認または拒否できます。</string>
-    <string name="tour_support_title">サポートが必要ですか？</string>
-    <string name="tour_support_body">Stormux に接続して #heydrun に参加してください。サポート、機能リクエスト、または他のユーザーとの雑談にどうぞ。</string>
-    <string name="tour_support_fallback">Stormux はまだ一覧にありません。「Stormux を追加」をタップして追加し、接続して #heydrun に参加してください。</string>
-    <string name="tour_support_action">Stormux を追加</string>
     <string name="tour_replay_title">ツアーを再生</string>
     <string name="tour_replay_body">ウォークスルーは設定の「イントロツアー」からいつでも再実行できます。「完了」を選んで終了します。</string>
     <string name="tour_a11y_title">スクリーンリーダーとキーボード</string>
@@ -1239,7 +1235,6 @@
     <string name="about_doc_changelog">変更履歴</string>
     <string name="about_doc_changelog_desc">リリースノート、新機能、バグ修正、セキュリティ更新。</string>
     <string name="about_help_title">お困りですか？</string>
-    <string name="about_join_support_channel">サポートチャンネルに参加</string>
     <string name="about_report_issue">問題を報告</string>
     <string name="about_report_issue_desc">GitHub でのバグ報告と機能リクエスト。</string>
     <string name="about_privacy_policy">プライバシーポリシー</string>

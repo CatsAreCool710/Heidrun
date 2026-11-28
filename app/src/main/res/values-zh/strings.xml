@@ -569,7 +569,7 @@
     <string name="networks_edit">编辑</string>
     <string name="networks_add">添加网络</string>
     <string name="networks_empty_title">还没有网络</string>
-    <string name="networks_empty_body">添加一个网络即可开始。Stormux 是不错的第一站：Heydrun 的支持频道 #heydrun 就在那里。</string>
+    <string name="networks_empty_body">添加一个网络即可开始。</string>
     <string name="networks_auto_connect">自动连接</string>
     <string name="network_edit_title">编辑网络</string>
     <string name="network_name">名称</string>
@@ -617,10 +617,6 @@
     <string name="tour_dcc_body">启用 DCC 以在用户间直接收发文件。若你处于路由器后方，被动 DCC 可避免端口转发的麻烦。同样支持 SDCC。</string>
     <string name="tour_send_file_title">发送文件</string>
     <string name="tour_send_file_body">输入目标昵称，然后从存储中选择文件。接收到的 DCC 邀请也会出现在此，可从通知中接受或拒绝。</string>
-    <string name="tour_support_title">需要帮助？</string>
-    <string name="tour_support_body">连接到 Stormux 并加入 #heydrun 获取支持、提交功能请求，或与其他 Heydrun 用户聊天。</string>
-    <string name="tour_support_fallback">Stormux 还不在你的列表中：点按“添加 Stormux”以添加，然后连接并加入 #heydrun 获取支持。</string>
-    <string name="tour_support_action">添加 Stormux</string>
     <string name="tour_replay_title">重新播放本导览</string>
     <string name="tour_replay_body">你随时可以在“设置”的“入门导览”中再次运行此向导。选择“完成”结束。</string>
     <string name="tour_a11y_title">屏幕阅读器与键盘</string>
@@ -1239,7 +1235,6 @@
     <string name="about_doc_changelog">更新日志</string>
     <string name="about_doc_changelog_desc">版本说明、新功能、错误修复和安全更新。</string>
     <string name="about_help_title">需要帮助？</string>
-    <string name="about_join_support_channel">加入支持频道</string>
     <string name="about_report_issue">报告问题</string>
     <string name="about_report_issue_desc">在 GitHub 上提交错误和功能请求。</string>
     <string name="about_privacy_policy">隐私政策</string>

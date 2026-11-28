@@ -784,7 +784,7 @@ data class NetworkProfile(
     /**
      * If true, this network appears in the buffer drawer / channel switcher. Default true so
      * app updates never silently hide a user's existing or edited networks. The shipped preset
-     * networks are seeded false (except Stormux, for support) so they don't clog the switcher out of the box;
+     * networks are seeded false (except Stormux) so they don't clog the switcher out of the box;
      * the network you're actively viewing is always shown regardless of this flag.
      */
     val showInSidebar: Boolean = true,

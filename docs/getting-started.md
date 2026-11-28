@@ -23,8 +23,6 @@ A short tour follows. It walks through the main screens. You can run it again at
 
 You can be connected to several networks at once.
 
-Stormux joins #heydrun for you when it connects. That's Heydrun's support channel, so you can ask questions there.
-
 ## Add a network
 
 On the Networks screen, choose Add network. The fields you need are:

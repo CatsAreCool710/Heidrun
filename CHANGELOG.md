@@ -5,7 +5,7 @@ All notable changes to Heydrun are documented here, including HexDroid's history
 Heydrun's first release under its own name: HexDroid, taken rather too far for screen reader and braille users.
 
 ### Heydrun
-- Heydrun is a fork of HexDroid by boxlabs, with its own name, icon, package (`fail.terrible.dev.heydrun`), guides, support channel (#heydrun on irc.stormux.org) and website (dev.terrible.fail/heydrun). HexDroid's own extras still work between the two: encrypted chats, read receipts, and restoring HexDroid backups.
+- Heydrun is a fork of HexDroid by boxlabs, with its own name, icon, package (`fail.terrible.dev.heydrun`), guides and website (dev.terrible.fail/heydrun). HexDroid's own extras still work between the two: encrypted chats, read receipts, and restoring HexDroid backups.
 - Releases come in two channels on GitHub: stable, and dev pre-releases built from the `dev` branch on every change. Obtainium can follow either.
 - The setup asks for notifications and unrestricted battery on a permissions step, explaining each, with phone makers' own battery limits and a link to dontkillmyapp.com, instead of at launch.
 
@@ -21,7 +21,7 @@ Heydrun's first release under its own name: HexDroid, taken rather too far for s
 - Disconnecting yourself shows the server's goodbye in its own words, as irssi and HexChat do, then Disconnected, instead of the goodbye twice as a "Server error".
 - What's read aloud is chosen kind by kind, as irssi's message levels under plainer names: channel and private messages, actions, channel and private notices, CTCP replies, DCC, server replies, server notices, wallops, invitations, Heydrun's notices and notes, and each event. Mentions are always read. `/set speech_levels +JOINS -CRAP` changes them with irssi's names. These replace the events switch and its event chips, and earlier choices carry over.
 - Server and service notices, such as NickServ's, are read aloud as messages rather than held back as events, and in the server buffer everything is read, as in a status window. Connecting says "Connecting to" the network at once.
-- Move to top and Move to bottom join Move up and Move down for reordering networks, as drag handle actions and on TV's network page. Stormux, Heydrun's support network, is first in the network list.
+- Move to top and Move to bottom join Move up and Move down for reordering networks, as drag handle actions and on TV's network page. Stormux is first in the network list.
 - More actions ends in groups: Networks, Reconnect and Disconnect; Scripts, Settings and About; then Exit, last.
 - Sending while disconnected says Not connected, and no longer marks the buffer unread.
 - Announce mentions from other buffers also says invites, the notify list, failed transfers and being kicked, which otherwise only sounded.

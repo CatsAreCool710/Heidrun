@@ -569,7 +569,7 @@
     <string name="networks_edit">편집</string>
     <string name="networks_add">네트워크 추가</string>
     <string name="networks_empty_title">아직 네트워크가 없습니다</string>
-    <string name="networks_empty_body">시작하려면 네트워크를 추가하세요. 처음에는 Stormux가 좋습니다. Heydrun 지원 채널 #heydrun이 있습니다.</string>
+    <string name="networks_empty_body">시작하려면 네트워크를 추가하세요.</string>
     <string name="networks_auto_connect">자동 연결</string>
     <string name="network_edit_title">네트워크 편집</string>
     <string name="network_name">이름</string>
@@ -617,10 +617,6 @@
     <string name="tour_dcc_body">DCC를 활성화하여 사용자 간에 파일을 직접 보내고 받으세요. 라우터 뒤에 있다면 패시브 DCC가 포트 포워딩 문제를 피해 줍니다. SDCC도 지원됩니다.</string>
     <string name="tour_send_file_title">파일 보내기</string>
     <string name="tour_send_file_body">대상 닉을 입력한 다음 저장소에서 파일을 선택하세요. 들어오는 DCC 제안도 여기에 도착하며, 알림에서 수락하거나 거부할 수 있습니다.</string>
-    <string name="tour_support_title">도움이 필요하신가요?</string>
-    <string name="tour_support_body">Stormux에 연결하고 #heydrun에 참여하여 지원을 받거나 기능 요청을 하거나 다른 Heydrun 사용자들과 대화하세요.</string>
-    <string name="tour_support_fallback">Stormux이 아직 목록에 없습니다: Stormux 추가를 탭하여 추가한 다음 연결하고 지원을 위해 #heydrun에 참여하세요.</string>
-    <string name="tour_support_action">Stormux 추가</string>
     <string name="tour_replay_title">이 투어 다시 보기</string>
     <string name="tour_replay_body">설정의 소개 둘러보기에서 언제든지 다시 실행할 수 있습니다. 완료를 선택해 종료하세요.</string>
     <string name="tour_a11y_title">스크린 리더와 키보드</string>
@@ -1239,7 +1235,6 @@
     <string name="about_doc_changelog">변경 기록</string>
     <string name="about_doc_changelog_desc">릴리스 노트, 새 기능, 버그 수정, 보안 업데이트.</string>
     <string name="about_help_title">도움이 필요하신가요?</string>
-    <string name="about_join_support_channel">지원 채널 참여</string>
     <string name="about_report_issue">문제 신고</string>
     <string name="about_report_issue_desc">GitHub의 버그 및 기능 요청.</string>
     <string name="about_privacy_policy">개인정보처리방침</string>

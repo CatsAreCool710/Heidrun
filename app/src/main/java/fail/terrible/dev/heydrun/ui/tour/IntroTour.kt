@@ -23,14 +23,6 @@ import android.content.Context
 import fail.terrible.dev.heydrun.AppScreen
 import fail.terrible.dev.heydrun.R
 
-
-enum class IntroTourActionId { ADD_SUPPORT_NETWORK }
-
-data class IntroTourAction(
-    val id: IntroTourActionId,
-    val label: String,
-    val fallbackOnly: Boolean = false,
-)
 data class IntroTourStep(
     val screen: AppScreen,
     val target: TourTarget? = null,
@@ -40,7 +32,6 @@ data class IntroTourStep(
     val body: String,
     // copy to show when we fall back away from [target].
     val fallbackBody: String? = null,
-    val action: IntroTourAction? = null,
     /** What the user is asked to do; the step goes on once it's done. Null: read, then Next. */
     val waitFor: TourEvent? = null,
     /** Left out on a wide screen, where the buffer list is always shown. */
@@ -146,25 +137,7 @@ fun buildIntroTour(context: Context? = null): List<IntroTourStep> {
                 "Enter the target nick, then pick a file from storage. " +
                 "Incoming DCC offers also arrive here — accept or reject them from this screen."),
         ),
-        // 9. Networks — Stormux support channel
-        IntroTourStep(
-            screen = AppScreen.NETWORKS,
-            target = TourTarget.NETWORKS_SUPPORT_ITEM,
-            fallbackTarget = TourTarget.NETWORKS_ADD_FAB,
-            title  = s(R.string.tour_support_title, "Need help?"),
-            body   = s(R.string.tour_support_body,
-                "Connect to Stormux and join #heydrun for support, feature requests, " +
-                "or just to chat with other Heydrun users."),
-            fallbackBody = s(R.string.tour_support_fallback,
-                "Stormux isn't in your list yet — tap Add Stormux to add it, " +
-                "then connect and join #heydrun for support."),
-            action = IntroTourAction(
-                IntroTourActionId.ADD_SUPPORT_NETWORK,
-                s(R.string.tour_support_action, "Add Stormux"),
-                fallbackOnly = true,
-            ),
-        ),
-        // 10. Settings — replay tour button
+        // 9. Settings — replay tour button
         IntroTourStep(
             screen = AppScreen.SETTINGS,
             target = TourTarget.SETTINGS_RUN_TOUR,

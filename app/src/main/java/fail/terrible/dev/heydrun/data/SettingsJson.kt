@@ -825,7 +825,6 @@ internal object SettingsJson {
     }
 
     internal fun defaultNetworks(): List<NetworkProfile> = listOf(
-        // Heydrun's support channel.
         NetworkProfile(
             id = "Stormux",
             name = "Stormux",
@@ -843,7 +842,7 @@ internal object SettingsJson {
             saslAuthcid = null,
             saslPassword = null,
             caps = CapPrefs(),
-            autoJoin = listOf(AutoJoinChannel("#heydrun", null))
+            autoJoin = emptyList()
         ),
         NetworkProfile(
             id = "AfterNET",
@@ -985,7 +984,7 @@ internal object SettingsJson {
             autoJoin = emptyList(),
             showInSidebar = false
         )
-    // In the order listed, so Stormux, Heydrun's support network, comes first.
+    // In the order listed, so Stormux comes first.
     ).mapIndexed { i, n -> n.copy(sortOrder = i) }
 
     private fun parseAutoJoinLine(line: String): AutoJoinChannel? {

@@ -569,7 +569,7 @@
     <string name="networks_edit">Düzenle</string>
     <string name="networks_add">Ağ ekle</string>
     <string name="networks_empty_title">Henüz ağ yok</string>
-    <string name="networks_empty_body">Başlamak için bir ağ ekleyin. Stormux iyi bir başlangıçtır: Heydrun\'ın destek kanalı #heydrun oradadır.</string>
+    <string name="networks_empty_body">Başlamak için bir ağ ekleyin.</string>
     <string name="networks_auto_connect">Otomatik bağlan</string>
     <string name="network_edit_title">Ağı düzenle</string>
     <string name="network_name">Ad</string>
@@ -617,10 +617,6 @@
     <string name="tour_dcc_body">Kullanıcılar arasında doğrudan dosya göndermek ve almak için DCC\'yi etkinleştirin. Bir yönlendiricinin arkasındaysanız, Pasif DCC port yönlendirme sorunlarını önler. SDCC de desteklenir.</string>
     <string name="tour_send_file_title">Dosya gönder</string>
     <string name="tour_send_file_body">Hedef nick\'i girin, ardından depolamadan bir dosya seçin. Gelen DCC teklifleri de burada gelir, bildirimlerden kabul edin veya reddedin.</string>
-    <string name="tour_support_title">Yardım mı lazım?</string>
-    <string name="tour_support_body">Stormux\'a bağlanın ve destek, özellik istekleri için veya diğer Heydrun kullanıcılarıyla sohbet etmek için #heydrun kanalına katılın.</string>
-    <string name="tour_support_fallback">Stormux henüz listenizde değil: Stormux Ekle\'ye dokunun, ardından bağlanıp destek için #heydrun kanalına katılın.</string>
-    <string name="tour_support_action">Stormux Ekle</string>
     <string name="tour_replay_title">Bu turu tekrar oynat</string>
     <string name="tour_replay_body">Tanıtımı istediğiniz zaman Ayarlar\'daki Tanıtım turu bölümünden tekrar başlatabilirsiniz. Bitirmek için Bitti\'yi seçin.</string>
     <string name="tour_a11y_title">Ekran okuyucular ve klavyeler</string>
@@ -1239,7 +1235,6 @@
     <string name="about_doc_changelog">Değişiklik günlüğü</string>
     <string name="about_doc_changelog_desc">Sürüm notları, yeni özellikler, hata düzeltmeleri ve güvenlik güncellemeleri.</string>
     <string name="about_help_title">Yardım mı lazım?</string>
-    <string name="about_join_support_channel">Destek kanalına katıl</string>
     <string name="about_report_issue">Sorun bildir</string>
     <string name="about_report_issue_desc">GitHub üzerinde hatalar ve özellik istekleri.</string>
     <string name="about_privacy_policy">Gizlilik politikası</string>

@@ -653,12 +653,10 @@ fun NetworksScreen(
         },
         snackbarHost = { SnackbarHost(snackbarHostState) }
     ) { padding ->
-        // Tour: scroll the support network into view when highlighted
+        // Tour: show Stormux, first in a fresh install's list, for the Connect step.
         LaunchedEffect(tourActive, tourTarget, state.networks) {
             if (!tourActive) return@LaunchedEffect
-            if (tourTarget == TourTarget.NETWORKS_SUPPORT_ITEM ||
-                tourTarget == TourTarget.NETWORKS_CONNECT_BUTTON
-            ) {
+            if (tourTarget == TourTarget.NETWORKS_CONNECT_BUTTON) {
                 val idx = sortedNetworks.indexOfFirst {
                     it.id.equals("Stormux", ignoreCase = true) ||
                     it.name.equals("Stormux", ignoreCase = true)
@@ -730,9 +728,6 @@ fun NetworksScreen(
                         val isConnecting = conn?.connecting == true
                         val status = conn?.status ?: stringResource(R.string.vm_status_disconnected)
 
-                        val isSupportNetwork = n.id.equals("Stormux", ignoreCase = true) ||
-                                               n.name.equals("Stormux", ignoreCase = true)
-
                         val isDragging = reorder.isDragging(n.id)
 
                         val iconUrl = state.connections[n.id]?.networkIconUrl
@@ -775,12 +770,7 @@ fun NetworksScreen(
                                 } else {
                                     Modifier
                                 },
-                                modifier = (if (isSupportNetwork) {
-                                    Modifier.tourTarget(TourTarget.NETWORKS_SUPPORT_ITEM)
-                                } else {
-                                    Modifier
-                                })
-                                    .then(if (idx == 0) Modifier.tvInitialFocus() else Modifier)
+                                modifier = (if (idx == 0) Modifier.tvInitialFocus() else Modifier)
                                     .then(if (isDragging) Modifier.shadow(8.dp) else Modifier),
                                 // Touch reorder lives on its own handle so the row body
                                 // stays a single focus stop for a remote. The detail

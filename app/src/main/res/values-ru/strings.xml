@@ -569,7 +569,7 @@
     <string name="networks_edit">Редактировать</string>
     <string name="networks_add">Добавить сеть</string>
     <string name="networks_empty_title">Пока нет сетей</string>
-    <string name="networks_empty_body">Добавьте сеть, чтобы начать. Stormux — хороший выбор для начала: там есть #heydrun, канал поддержки Heydrun.</string>
+    <string name="networks_empty_body">Добавьте сеть, чтобы начать.</string>
     <string name="networks_auto_connect">Автоподключение</string>
     <string name="network_edit_title">Редактировать сеть</string>
     <string name="network_name">Имя</string>
@@ -617,10 +617,6 @@
     <string name="tour_dcc_body">Включите DCC, чтобы отправлять и получать файлы напрямую между пользователями. Если вы за маршрутизатором, пассивный DCC избавит от настройки проброса портов. SDCC также поддерживается.</string>
     <string name="tour_send_file_title">Отправить файл</string>
     <string name="tour_send_file_body">Введите ник получателя, затем выберите файл из хранилища. Входящие предложения DCC также приходят сюда, принимайте или отклоняйте их через уведомления.</string>
-    <string name="tour_support_title">Нужна помощь?</string>
-    <string name="tour_support_body">Подключитесь к Stormux и зайдите в #heydrun за поддержкой, для предложений или просто пообщаться с другими пользователями Heydrun.</string>
-    <string name="tour_support_fallback">Stormux ещё нет в вашем списке: нажмите Добавить Stormux, чтобы добавить, затем подключитесь и зайдите в #heydrun за поддержкой.</string>
-    <string name="tour_support_action">Добавить Stormux</string>
     <string name="tour_replay_title">Повторить тур</string>
     <string name="tour_replay_body">Тур можно пройти снова в любое время в Настройках, в разделе «Вводный тур». Выберите «Готово», чтобы завершить.</string>
     <string name="tour_a11y_title">Программы чтения с экрана и клавиатуры</string>
@@ -1239,7 +1235,6 @@
     <string name="about_doc_changelog">История изменений</string>
     <string name="about_doc_changelog_desc">Примечания к выпускам, новые функции, исправления и обновления безопасности.</string>
     <string name="about_help_title">Нужна помощь?</string>
-    <string name="about_join_support_channel">Зайти в канал поддержки</string>
     <string name="about_report_issue">Сообщить о проблеме</string>
     <string name="about_report_issue_desc">Ошибки и предложения функций на GitHub.</string>
     <string name="about_privacy_policy">Политика конфиденциальности</string>

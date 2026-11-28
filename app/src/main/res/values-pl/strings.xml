@@ -569,7 +569,7 @@
     <string name="networks_edit">Edytuj</string>
     <string name="networks_add">Dodaj sieć</string>
     <string name="networks_empty_title">Brak sieci</string>
-    <string name="networks_empty_body">Dodaj sieć, aby zacząć. Stormux to dobry początek: jest tam #heydrun, kanał pomocy Heydrun.</string>
+    <string name="networks_empty_body">Dodaj sieć, aby zacząć.</string>
     <string name="networks_auto_connect">Automatyczne połączenie</string>
     <string name="network_edit_title">Edytuj sieć</string>
     <string name="network_name">Nazwa</string>
@@ -617,10 +617,6 @@
     <string name="tour_dcc_body">Włącz DCC, aby wysyłać i odbierać pliki bezpośrednio między użytkownikami. Pasywny DCC unika problemów z przekierowaniem portów za routerem. SDCC też jest obsługiwany.</string>
     <string name="tour_send_file_title">Wyślij plik</string>
     <string name="tour_send_file_body">Wpisz docelowy nick, potem wybierz plik z pamięci. Przychodzące oferty DCC pojawią się tutaj, akceptuj lub odrzucaj je z powiadomień.</string>
-    <string name="tour_support_title">Potrzebujesz pomocy?</string>
-    <string name="tour_support_body">Połącz się ze Stormux i wejdź na #heydrun, aby uzyskać wsparcie, zgłosić sugestie lub porozmawiać z innymi użytkownikami Heydrun.</string>
-    <string name="tour_support_fallback">Stormux nie jest jeszcze na twojej liście: dotknij Dodaj Stormux, aby dodać, potem połącz się i wejdź na #heydrun.</string>
-    <string name="tour_support_action">Dodaj Stormux</string>
     <string name="tour_replay_title">Powtórz przewodnik</string>
     <string name="tour_replay_body">Przewodnik możesz uruchomić ponownie w dowolnym momencie w Ustawieniach, w sekcji Przewodnik. Wybierz Gotowe, aby zakończyć.</string>
     <string name="tour_a11y_title">Czytniki ekranu i klawiatury</string>
@@ -1239,7 +1235,6 @@
     <string name="about_doc_changelog">Lista zmian</string>
     <string name="about_doc_changelog_desc">Informacje o wydaniu, nowe funkcje, poprawki błędów i aktualizacje zabezpieczeń.</string>
     <string name="about_help_title">Potrzebujesz pomocy?</string>
-    <string name="about_join_support_channel">Dołącz do kanału wsparcia</string>
     <string name="about_report_issue">Zgłoś problem</string>
     <string name="about_report_issue_desc">Błędy i propozycje funkcji na GitHubie.</string>
     <string name="about_privacy_policy">Polityka prywatności</string>

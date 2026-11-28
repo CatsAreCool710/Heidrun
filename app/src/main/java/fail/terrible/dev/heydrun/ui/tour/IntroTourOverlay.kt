@@ -117,7 +117,6 @@ fun IntroTourOverlay(
     onBack: (() -> Unit)?,
     onNext: () -> Unit,
     onSkip: () -> Unit,
-    onAction: ((IntroTourActionId) -> Unit)? = null,
     /** Moves on without doing a step's task. */
     onSkipStep: () -> Unit = onNext,
 ) {
@@ -146,7 +145,6 @@ fun IntroTourOverlay(
         // before deciding that the primary target is absent.
         val fallbackDelayMs = when (step.target) {
             TourTarget.NETWORKS_CONNECT_BUTTON,
-            TourTarget.NETWORKS_SUPPORT_ITEM,
             TourTarget.SETTINGS_APPEARANCE_SECTION,
             TourTarget.SETTINGS_RUN_TOUR -> 1000L
             else -> 400L
@@ -323,12 +321,6 @@ fun IntroTourOverlay(
                         }
 
                         Text(bodyText, style = MaterialTheme.typography.bodyMedium)
-
-                        // Action button (e.g. "Add Stormux")
-                        val action = step.action
-                        if (action != null && onAction != null && (!action.fallbackOnly || usingFallback)) {
-                            KitButton(label = action.label, onClick = { onAction(action.id) }, modifier = Modifier .fillMaxWidth())
-                        }
 
                         // Progress dots + prev/next row
                         Row(

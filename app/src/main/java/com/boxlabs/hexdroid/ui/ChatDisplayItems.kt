@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.sp
 import com.boxlabs.hexdroid.UiMessage
 import com.boxlabs.hexdroid.isAsciiDigit
 import com.boxlabs.hexdroid.stripIrcFormatting
+import androidx.compose.ui.Modifier
 
 /**
  * This exists to stop colour-heavy *text* (relay bots that paint the network
@@ -449,6 +450,7 @@ internal fun MotdLine(
     ansiColorsEnabled: Boolean = false,
     linkStyle: SpanStyle,
     onAnnotationClick: (String, String) -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     IrcLinkifiedText(
         text = text,
@@ -457,6 +459,7 @@ internal fun MotdLine(
         linkStyle = linkStyle,
         onAnnotationClick = onAnnotationClick,
         style = style.copy(fontSize = fontSizeSp.sp),
+        modifier = modifier,
     )
 }
 

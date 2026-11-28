@@ -416,6 +416,9 @@ internal fun SingleMessageItem(
             )
         }
 
+        // With a spoken version set on the row, the line as drawn is hidden from screen readers,
+        // or they read both. Its links, channels and nick are the row's actions.
+        val shownText = if (spokenText != null && !copyRangeMode) Modifier.clearAndSetSemantics { } else Modifier
         // Whether the message itself, not a link inside it, has keyboard focus.
         var messageFocused by remember { mutableStateOf(false) }
         Box(
@@ -582,6 +585,7 @@ internal fun SingleMessageItem(
                         ansiColorsEnabled = ansiColorsEnabled,
                         linkStyle = linkStyle,
                         onAnnotationClick = onAnnotationClick,
+                        modifier = shownText,
                     )
                 } else {
                     val hlBg = if (isSystemInDarkTheme())
@@ -604,6 +608,7 @@ internal fun SingleMessageItem(
                         findHighlightFg = hlFg,
                         prefixLength = ts.length,
                         prefixColor = timestampColor,
+                        modifier = shownText,
                     )
                 }
             } else if (m.isAction) {
@@ -642,7 +647,7 @@ internal fun SingleMessageItem(
                         if (readByPeer) { append(" "); appendInlineContent(STATUS_INLINE_ID, readLabel) }
                     }
                 }
-                AnnotatedClickableText(text = annotated, onAnnotationClick = onAnnotationClick, style = chatTextStyle, inlineContent = inlineBadges)
+                AnnotatedClickableText(text = annotated, onAnnotationClick = onAnnotationClick, style = chatTextStyle, inlineContent = inlineBadges, modifier = shownText)
             } else {
                 val fromDisplay = displayNick(fromNick)
                 val fromBase = baseNick(fromDisplay)
@@ -679,7 +684,7 @@ internal fun SingleMessageItem(
                         if (readByPeer) { append(" "); appendInlineContent(STATUS_INLINE_ID, readLabel) }
                     }
                 }
-                AnnotatedClickableText(text = annotated, onAnnotationClick = onAnnotationClick, style = chatTextStyle, inlineContent = inlineBadges)
+                AnnotatedClickableText(text = annotated, onAnnotationClick = onAnnotationClick, style = chatTextStyle, inlineContent = inlineBadges, modifier = shownText)
             }
         } // end Box
 

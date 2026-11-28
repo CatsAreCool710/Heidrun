@@ -272,6 +272,16 @@
     <string name="dnd_denied">%1$s ne passe plus malgré Ne pas déranger.</string>
     <string name="dnd_list">Passent malgré Ne pas déranger : %1$s</string>
     <string name="dnd_list_empty">Personne ne passe malgré Ne pas déranger.</string>
+    <string name="setting_dnd_desc">Retient les sons de Heydrun, la lecture à voix haute, les vibrations et les flashs, et affiche les notifications sans son. Les alertes de connexion et les erreurs passent toujours. Le Ne pas déranger d\'Android est distinct et reste actif. /dnd 30 ou /dnd until 14:30 l\'active pour un moment.</string>
+    <string name="setting_dnd_away">Absent tant qu\'il est activé</string>
+    <string name="setting_dnd_away_desc">Vous marque absent sur chaque réseau avec « Ne pas déranger », puis de retour à la fin. /dnd -a le fait une seule fois.</string>
+    <string name="setting_dnd_allow_private">Laisser passer les messages privés</string>
+    <string name="setting_dnd_allow_nicks">Laisser passer ces pseudos</string>
+    <string name="setting_dnd_allow_nicks_desc">Séparez-les par des virgules. Leurs notifications sont marquées importantes, pour que les conversations prioritaires d\'Android les laissent aussi passer.</string>
+    <string name="menu_dnd_on">Activer Ne pas déranger</string>
+    <string name="menu_dnd_off">Désactiver Ne pas déranger</string>
+    <string name="nick_dnd_allow">Laisser passer malgré Ne pas déranger</string>
+    <string name="nick_dnd_deny">Ne plus laisser passer malgré Ne pas déranger</string>
     <string name="notif_group_sound">Son</string>
     <string name="notif_group_vibration">Vibration</string>
     <string name="notif_group_in_app">Quand Heydrun est ouvert</string>

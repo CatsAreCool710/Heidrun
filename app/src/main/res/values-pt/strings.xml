@@ -272,6 +272,16 @@
     <string name="dnd_denied">%1$s já não passa pelo Não perturbar.</string>
     <string name="dnd_list">Passam pelo Não perturbar: %1$s</string>
     <string name="dnd_list_empty">Ninguém passa pelo Não perturbar.</string>
+    <string name="setting_dnd_desc">Segura os sons do Heydrun, a leitura em voz alta, a vibração e os flashes, e mostra as notificações sem som. Alertas de conexão e erros continuam a chegar. O Não perturbar do Android é separado e continua valendo. /dnd 30 ou /dnd until 14:30 ativa por um tempo.</string>
+    <string name="setting_dnd_away">Ausente enquanto ativo</string>
+    <string name="setting_dnd_away_desc">Marca você como ausente em todas as redes com \"Não perturbar\" e de volta no fim. /dnd -a faz isso uma vez.</string>
+    <string name="setting_dnd_allow_private">Deixar passar mensagens privadas</string>
+    <string name="setting_dnd_allow_nicks">Deixar passar estes nicks</string>
+    <string name="setting_dnd_allow_nicks_desc">Separe-os com vírgulas. As notificações deles ficam marcadas como importantes, para que as conversas prioritárias do Android também as deixem passar.</string>
+    <string name="menu_dnd_on">Ativar Não perturbar</string>
+    <string name="menu_dnd_off">Desativar Não perturbar</string>
+    <string name="nick_dnd_allow">Deixar passar no Não perturbar</string>
+    <string name="nick_dnd_deny">Deixar de deixar passar no Não perturbar</string>
     <string name="notif_group_sound">Som</string>
     <string name="notif_group_vibration">Vibração</string>
     <string name="notif_group_in_app">Com o Heydrun aberto</string>

@@ -272,6 +272,16 @@
     <string name="dnd_denied">%1$s은(는) 더 이상 방해 금지를 통과하지 않습니다.</string>
     <string name="dnd_list">방해 금지 통과: %1$s</string>
     <string name="dnd_list_empty">방해 금지를 통과하는 사람이 없습니다.</string>
+    <string name="setting_dnd_desc">Heydrun 자체 소리, 소리 내어 읽기, 진동, 깜박임을 멈추고 알림은 소리 없이 표시합니다. 연결 알림과 오류는 계속 전달됩니다. Android의 방해 금지는 별개로 계속 적용됩니다. /dnd 30이나 /dnd until 14:30으로 일정 시간 켤 수 있습니다.</string>
+    <string name="setting_dnd_away">켜져 있는 동안 자리 비움</string>
+    <string name="setting_dnd_away_desc">모든 네트워크에서 \"방해 금지\"로 자리 비움을 설정하고 끝나면 돌아옵니다. /dnd -a는 그때만 그렇게 합니다.</string>
+    <string name="setting_dnd_allow_private">개인 메시지는 통과</string>
+    <string name="setting_dnd_allow_nicks">통과할 닉네임</string>
+    <string name="setting_dnd_allow_nicks_desc">쉼표로 구분하세요. 알림이 중요로 표시되어 Android의 우선순위 대화로 방해 금지에서도 통과할 수 있습니다.</string>
+    <string name="menu_dnd_on">방해 금지 켜기</string>
+    <string name="menu_dnd_off">방해 금지 끄기</string>
+    <string name="nick_dnd_allow">방해 금지 중에도 통과</string>
+    <string name="nick_dnd_deny">방해 금지 통과 중지</string>
     <string name="notif_group_sound">소리</string>
     <string name="notif_group_vibration">진동</string>
     <string name="notif_group_in_app">Heydrun이 열려 있을 때</string>

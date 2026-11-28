@@ -272,6 +272,16 @@
     <string name="dnd_denied">لم يعد %1$s يتجاوز عدم الإزعاج.</string>
     <string name="dnd_list">يتجاوز عدم الإزعاج: %1$s</string>
     <string name="dnd_list_empty">لا أحد يتجاوز عدم الإزعاج.</string>
+    <string name="setting_dnd_desc">يوقف أصوات Heydrun والقراءة بصوت عالٍ والاهتزاز والوميض، ويعرض الإشعارات دون صوت. تبقى تنبيهات الاتصال والأخطاء. وضع عدم الإزعاج في Android منفصل ويبقى ساريًا. ‎/dnd 30 أو ‎/dnd until 14:30 يشغّله لمدة.</string>
+    <string name="setting_dnd_away">تعيين الغياب أثناء التشغيل</string>
+    <string name="setting_dnd_away_desc">يضعك غائبًا على كل الشبكات برسالة \"عدم الإزعاج\" ويعيدك عند انتهائه. ‎/dnd -a يفعل ذلك لمرة واحدة.</string>
+    <string name="setting_dnd_allow_private">السماح بمرور الرسائل الخاصة</string>
+    <string name="setting_dnd_allow_nicks">السماح بمرور هذه الأسماء</string>
+    <string name="setting_dnd_allow_nicks_desc">افصل بينها بفواصل. تُعلَّم إشعاراتهم بأنها مهمة، فتسمح بها محادثات Android ذات الأولوية في وضع عدم الإزعاج أيضًا.</string>
+    <string name="menu_dnd_on">تشغيل عدم الإزعاج</string>
+    <string name="menu_dnd_off">إيقاف عدم الإزعاج</string>
+    <string name="nick_dnd_allow">السماح بالمرور أثناء عدم الإزعاج</string>
+    <string name="nick_dnd_deny">إيقاف السماح بالمرور أثناء عدم الإزعاج</string>
     <string name="notif_group_sound">الصوت</string>
     <string name="notif_group_vibration">الاهتزاز</string>
     <string name="notif_group_in_app">أثناء فتح Heydrun</string>

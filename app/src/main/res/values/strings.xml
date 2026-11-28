@@ -272,6 +272,16 @@
     <string name="dnd_denied">%1$s no longer gets through Do not disturb.</string>
     <string name="dnd_list">Let through Do not disturb: %1$s</string>
     <string name="dnd_list_empty">No one is let through Do not disturb.</string>
+    <string name="setting_dnd_desc">Holds back Heydrun\'s own sounds, reading aloud, vibration and flashes, and posts notifications without sound. Connection alerts and errors still come through. Android\'s Do not disturb is separate and still applies. /dnd 30 or /dnd until 14:30 turns it on for a while.</string>
+    <string name="setting_dnd_away">Set away while on</string>
+    <string name="setting_dnd_away_desc">Marks you away on every network with \"Do not disturb\", and back when it ends. /dnd -a does it for one time.</string>
+    <string name="setting_dnd_allow_private">Let private messages through</string>
+    <string name="setting_dnd_allow_nicks">Let these nicks through</string>
+    <string name="setting_dnd_allow_nicks_desc">Separate them with commas. Their notifications are marked important, so Android\'s priority conversations can let them through its own Do not disturb too.</string>
+    <string name="menu_dnd_on">Turn on Do not disturb</string>
+    <string name="menu_dnd_off">Turn off Do not disturb</string>
+    <string name="nick_dnd_allow">Let through Do not disturb</string>
+    <string name="nick_dnd_deny">Stop letting through Do not disturb</string>
     <string name="notif_group_sound">Sound</string>
     <string name="notif_group_vibration">Vibration</string>
     <string name="notif_group_in_app">While Heydrun is open</string>

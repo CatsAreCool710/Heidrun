@@ -272,6 +272,16 @@
     <string name="dnd_denied">%1$s больше не проходит через «Не беспокоить».</string>
     <string name="dnd_list">Проходят через «Не беспокоить»: %1$s</string>
     <string name="dnd_list_empty">Никто не проходит через «Не беспокоить».</string>
+    <string name="setting_dnd_desc">Приглушает собственные звуки Heydrun, чтение вслух, вибрацию и вспышки; уведомления приходят без звука. Сообщения о подключении и ошибки по-прежнему проходят. Режим «Не беспокоить» Android работает отдельно. /dnd 30 или /dnd until 14:30 включает его на время.</string>
+    <string name="setting_dnd_away">«Отошёл», пока включено</string>
+    <string name="setting_dnd_away_desc">Ставит «Отошёл» с текстом «Не беспокоить» во всех сетях и снимает в конце. /dnd -a делает это разово.</string>
+    <string name="setting_dnd_allow_private">Пропускать личные сообщения</string>
+    <string name="setting_dnd_allow_nicks">Пропускать эти ники</string>
+    <string name="setting_dnd_allow_nicks_desc">Разделяйте запятыми. Их уведомления помечаются важными, чтобы приоритетные разговоры Android тоже их пропускали.</string>
+    <string name="menu_dnd_on">Включить «Не беспокоить»</string>
+    <string name="menu_dnd_off">Выключить «Не беспокоить»</string>
+    <string name="nick_dnd_allow">Пропускать при «Не беспокоить»</string>
+    <string name="nick_dnd_deny">Не пропускать при «Не беспокоить»</string>
     <string name="notif_group_sound">Звук</string>
     <string name="notif_group_vibration">Вибрация</string>
     <string name="notif_group_in_app">Пока Heydrun открыт</string>

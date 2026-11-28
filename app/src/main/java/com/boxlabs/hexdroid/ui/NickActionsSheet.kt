@@ -326,6 +326,16 @@ internal fun NickActionsSheet(
                             onShowNickActionsChange(false)
                         }
                     )
+                    // Let them through Do not disturb, as Android lets starred contacts through its own.
+                    val dndAllowed = state.settings.dndAllowNicks.any { it.equals(selectedNick, ignoreCase = true) }
+                    ActionRow(
+                        icon = if (dndAllowed) Icons.Default.NotificationsOff else Icons.Default.NotificationsActive,
+                        label = stringResource(if (dndAllowed) R.string.nick_dnd_deny else R.string.nick_dnd_allow),
+                        onClick = {
+                            viewModel.sendInput("/dnd " + (if (dndAllowed) "deny " else "allow ") + selectedNick)
+                            onShowNickActionsChange(false)
+                        }
+                    )
                 }
 
                 // ── DCC ─────────────────────────────────────────────────────

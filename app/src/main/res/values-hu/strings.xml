@@ -272,6 +272,16 @@
     <string name="dnd_denied">%1$s már nem jut át a Ne zavarjanakon.</string>
     <string name="dnd_list">Átjutnak a Ne zavarjanakon: %1$s</string>
     <string name="dnd_list_empty">Senki sem jut át a Ne zavarjanakon.</string>
+    <string name="setting_dnd_desc">Visszatartja a Heydrun saját hangjait, a felolvasást, a rezgést és a villogást, a értesítések pedig hang nélkül jelennek meg. A kapcsolati jelzések és hibák továbbra is átjutnak. Az Android Ne zavarjanak módja külön működik. A /dnd 30 vagy /dnd until 14:30 egy időre bekapcsolja.</string>
+    <string name="setting_dnd_away">Távol közben</string>
+    <string name="setting_dnd_away_desc">Minden hálózaton távollétre állít „Ne zavarjanak” üzenettel, a végén pedig vissza. A /dnd -a egyszer teszi meg.</string>
+    <string name="setting_dnd_allow_private">Privát üzenetek átengedése</string>
+    <string name="setting_dnd_allow_nicks">Ezeknek a nickeknek átengedése</string>
+    <string name="setting_dnd_allow_nicks_desc">Vesszővel válaszd el őket. Az értesítéseik fontosként jelennek meg, így az Android kiemelt beszélgetései is átengedhetik őket.</string>
+    <string name="menu_dnd_on">Ne zavarjanak bekapcsolása</string>
+    <string name="menu_dnd_off">Ne zavarjanak kikapcsolása</string>
+    <string name="nick_dnd_allow">Átengedés Ne zavarjanak alatt</string>
+    <string name="nick_dnd_deny">Átengedés megszüntetése</string>
     <string name="notif_group_sound">Hang</string>
     <string name="notif_group_vibration">Rezgés</string>
     <string name="notif_group_in_app">Amíg a Heydrun nyitva van</string>

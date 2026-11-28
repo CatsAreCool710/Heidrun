@@ -34,6 +34,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import com.boxlabs.hexdroid.AppSound
 import com.boxlabs.hexdroid.AppSoundStream
@@ -62,6 +63,54 @@ internal fun LazyListScope.notificationSettings(
     onPreviewHighlightVibration: (Boolean) -> Unit,
 ) {
 if (onePage) item(key = "hdr_NOTIFICATIONS") { OnePageHeader(SettingsCategory.NOTIFICATIONS) }
+item(key = "notif_group_dnd") { SettingsSubheading(stringResource(R.string.dnd_title)) }
+item(key = "dnd_main") {
+    // Heydrun's own Do not disturb: the switch is on until turned off; /dnd sets it for a while.
+    val on = com.boxlabs.hexdroid.dndOn(s.dndUntilMs)
+    val until = s.dndUntilMs
+    val status = when {
+        !on -> null
+        until == com.boxlabs.hexdroid.DND_UNTIL_OFF -> stringResource(R.string.dnd_on)
+        else -> stringResource(R.string.dnd_on_until, android.text.format.DateUtils.formatDateTime(ctx, until,
+            if (android.text.format.DateUtils.isToday(until)) android.text.format.DateUtils.FORMAT_SHOW_TIME
+            else android.text.format.DateUtils.FORMAT_SHOW_TIME or android.text.format.DateUtils.FORMAT_SHOW_DATE))
+    }
+    SettingToggle(
+        stringResource(R.string.dnd_title), on,
+        description = listOfNotNull(status, stringResource(R.string.setting_dnd_desc)).joinToString(" "),
+    ) {
+        onUpdate { if (on) copy(dndUntilMs = 0L, dndAwayNow = false) else copy(dndUntilMs = com.boxlabs.hexdroid.DND_UNTIL_OFF, dndAwayNow = dndSetAway) }
+    }
+}
+item(key = "dnd_away") {
+    SettingToggle(stringResource(R.string.setting_dnd_away), s.dndSetAway, description = stringResource(R.string.setting_dnd_away_desc)) {
+        onUpdate { copy(dndSetAway = !dndSetAway) }
+    }
+}
+item(key = "dnd_private") {
+    SettingToggle(stringResource(R.string.setting_dnd_allow_private), s.dndAllowPrivate) {
+        onUpdate { copy(dndAllowPrivate = !dndAllowPrivate) }
+    }
+}
+item(key = "dnd_nicks") {
+    // Edited as text and saved as it's typed; blanks and repeats are left out.
+    var text by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(s.dndAllowNicks.joinToString(", ")) }
+    Column(Modifier.fillMaxWidth()) {
+        androidx.compose.material3.OutlinedTextField(
+            value = text,
+            onValueChange = { v ->
+                text = v
+                val nicks = v.split(',', ' ').map { it.trim() }.filter { com.boxlabs.hexdroid.isIrcName(it) }
+                    .distinctBy { it.lowercase(java.util.Locale.ROOT) }
+                onUpdate { copy(dndAllowNicks = nicks) }
+            },
+            label = { Text(stringResource(R.string.setting_dnd_allow_nicks)) },
+            supportingText = { Text(stringResource(R.string.setting_dnd_allow_nicks_desc)) },
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth(),
+        )
+    }
+}
 item(key = "notif_group_alerts") { SettingsSubheading(stringResource(R.string.notif_group_alerts)) }
 item(key = "set_59") { SettingToggle(stringResource(R.string.setting_enable_notifications), s.notificationsEnabled) { onUpdate { copy(notificationsEnabled = !notificationsEnabled) } } }
 item(key = "set_60") { SettingToggle(stringResource(R.string.setting_notify_highlights), s.notifyOnHighlights) { onUpdate { copy(notifyOnHighlights = !notifyOnHighlights) } } }

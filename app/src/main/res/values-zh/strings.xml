@@ -272,6 +272,16 @@
     <string name="dnd_denied">%1$s 不再穿透勿扰。</string>
     <string name="dnd_list">可穿透勿扰：%1$s</string>
     <string name="dnd_list_empty">没有人可以穿透勿扰。</string>
+    <string name="setting_dnd_desc">暂停 Heydrun 自己的声音、朗读、振动和闪光，通知以静音方式显示。连接提醒和错误仍会送达。Android 的勿扰模式是独立的，仍然有效。/dnd 30 或 /dnd until 14:30 可开启一段时间。</string>
+    <string name="setting_dnd_away">开启时设为离开</string>
+    <string name="setting_dnd_away_desc">在所有网络中以“勿扰”设为离开，结束后恢复。/dnd -a 只这一次这样做。</string>
+    <string name="setting_dnd_allow_private">允许私信通过</string>
+    <string name="setting_dnd_allow_nicks">允许这些昵称通过</string>
+    <string name="setting_dnd_allow_nicks_desc">用逗号分隔。他们的通知会标为重要，Android 的优先对话也能在勿扰时放行。</string>
+    <string name="menu_dnd_on">开启勿扰</string>
+    <string name="menu_dnd_off">关闭勿扰</string>
+    <string name="nick_dnd_allow">勿扰时放行</string>
+    <string name="nick_dnd_deny">勿扰时不再放行</string>
     <string name="notif_group_sound">声音</string>
     <string name="notif_group_vibration">振动</string>
     <string name="notif_group_in_app">Heydrun 打开时</string>

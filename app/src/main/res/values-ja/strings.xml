@@ -272,6 +272,16 @@
     <string name="dnd_denied">%1$s はおやすみモード中は通知されなくなりました。</string>
     <string name="dnd_list">おやすみモード中も通知: %1$s</string>
     <string name="dnd_list_empty">おやすみモード中に通知される人はいません。</string>
+    <string name="setting_dnd_desc">Heydrun 独自の音、読み上げ、バイブ、点滅を止め、通知は音なしで表示します。接続の通知とエラーは届きます。Android のおやすみモードは別で、引き続き有効です。/dnd 30 や /dnd until 14:30 で一定時間オンにできます。</string>
+    <string name="setting_dnd_away">オンの間は離席にする</string>
+    <string name="setting_dnd_away_desc">すべてのネットワークで「おやすみモード」として離席にし、終わると戻します。/dnd -a はその回だけ行います。</string>
+    <string name="setting_dnd_allow_private">プライベートメッセージは通す</string>
+    <string name="setting_dnd_allow_nicks">通すニックネーム</string>
+    <string name="setting_dnd_allow_nicks_desc">カンマで区切ります。通知は重要としてマークされ、Android の優先度の高い会話としておやすみモードでも通知されます。</string>
+    <string name="menu_dnd_on">おやすみモードをオン</string>
+    <string name="menu_dnd_off">おやすみモードをオフ</string>
+    <string name="nick_dnd_allow">おやすみモード中も通知する</string>
+    <string name="nick_dnd_deny">おやすみモード中の通知をやめる</string>
     <string name="notif_group_sound">サウンド</string>
     <string name="notif_group_vibration">バイブ</string>
     <string name="notif_group_in_app">Heydrun を開いている間</string>

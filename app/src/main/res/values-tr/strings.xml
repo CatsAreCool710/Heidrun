@@ -272,6 +272,16 @@
     <string name="dnd_denied">%1$s artık rahatsız etmeyin modunu geçmiyor.</string>
     <string name="dnd_list">Rahatsız etmeyini geçenler: %1$s</string>
     <string name="dnd_list_empty">Rahatsız etmeyini kimse geçmiyor.</string>
+    <string name="setting_dnd_desc">Heydrun\'un kendi seslerini, sesli okumayı, titreşimi ve yanıp sönmeyi durdurur; bildirimler sessiz gelir. Bağlantı uyarıları ve hatalar yine gelir. Android\'in rahatsız etmeyin modu ayrıdır ve geçerli kalır. /dnd 30 ya da /dnd until 14:30 bir süreliğine açar.</string>
+    <string name="setting_dnd_away">Açıkken uzakta ol</string>
+    <string name="setting_dnd_away_desc">Her ağda \"Rahatsız etmeyin\" ile uzakta yapar, bitince geri getirir. /dnd -a bunu bir kez yapar.</string>
+    <string name="setting_dnd_allow_private">Özel mesajlar geçsin</string>
+    <string name="setting_dnd_allow_nicks">Bu takma adlar geçsin</string>
+    <string name="setting_dnd_allow_nicks_desc">Virgülle ayırın. Bildirimleri önemli olarak işaretlenir; böylece Android\'in öncelikli sohbetleri de onları geçirebilir.</string>
+    <string name="menu_dnd_on">Rahatsız etmeyini aç</string>
+    <string name="menu_dnd_off">Rahatsız etmeyini kapat</string>
+    <string name="nick_dnd_allow">Rahatsız etmeyinde geçsin</string>
+    <string name="nick_dnd_deny">Rahatsız etmeyinde artık geçmesin</string>
     <string name="notif_group_sound">Ses</string>
     <string name="notif_group_vibration">Titreşim</string>
     <string name="notif_group_in_app">Heydrun açıkken</string>

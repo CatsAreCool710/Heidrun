@@ -272,6 +272,16 @@
     <string name="dnd_denied">%1$s kommt nicht mehr durch Nicht stören.</string>
     <string name="dnd_list">Kommen durch Nicht stören: %1$s</string>
     <string name="dnd_list_empty">Niemand kommt durch Nicht stören.</string>
+    <string name="setting_dnd_desc">Hält Heydruns eigene Töne, das Vorlesen, Vibration und Blinken zurück und zeigt Benachrichtigungen ohne Ton. Verbindungshinweise und Fehler kommen weiter durch. Nicht stören von Android ist davon getrennt und gilt weiter. /dnd 30 oder /dnd until 14:30 schaltet es für eine Weile ein.</string>
+    <string name="setting_dnd_away">Währenddessen abwesend</string>
+    <string name="setting_dnd_away_desc">Setzt dich in allen Netzwerken mit „Nicht stören“ abwesend und danach zurück. /dnd -a tut es für ein Mal.</string>
+    <string name="setting_dnd_allow_private">Private Nachrichten durchlassen</string>
+    <string name="setting_dnd_allow_nicks">Diese Nicks durchlassen</string>
+    <string name="setting_dnd_allow_nicks_desc">Mit Kommas trennen. Ihre Benachrichtigungen werden als wichtig markiert, damit Androids priorisierte Unterhaltungen sie auch durch dessen Nicht stören lassen können.</string>
+    <string name="menu_dnd_on">Nicht stören einschalten</string>
+    <string name="menu_dnd_off">Nicht stören ausschalten</string>
+    <string name="nick_dnd_allow">Bei Nicht stören durchlassen</string>
+    <string name="nick_dnd_deny">Bei Nicht stören nicht mehr durchlassen</string>
     <string name="notif_group_sound">Ton</string>
     <string name="notif_group_vibration">Vibration</string>
     <string name="notif_group_in_app">Während Heydrun offen ist</string>

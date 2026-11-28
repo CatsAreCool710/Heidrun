@@ -272,6 +272,16 @@
     <string name="dnd_denied">%1$s komt niet meer door Niet storen heen.</string>
     <string name="dnd_list">Komen door Niet storen: %1$s</string>
     <string name="dnd_list_empty">Niemand komt door Niet storen.</string>
+    <string name="setting_dnd_desc">Houdt Heydruns eigen geluiden, voorlezen, trillen en flitsen tegen en toont meldingen zonder geluid. Verbindingsmeldingen en fouten komen nog door. Niet storen van Android staat hier los van en blijft gelden. /dnd 30 of /dnd until 14:30 zet het een tijdje aan.</string>
+    <string name="setting_dnd_away">Afwezig zolang het aan staat</string>
+    <string name="setting_dnd_away_desc">Zet je op elk netwerk afwezig met \"Niet storen\" en weer terug als het afloopt. /dnd -a doet het voor één keer.</string>
+    <string name="setting_dnd_allow_private">Privéberichten doorlaten</string>
+    <string name="setting_dnd_allow_nicks">Deze nicks doorlaten</string>
+    <string name="setting_dnd_allow_nicks_desc">Scheid ze met komma\'s. Hun meldingen worden als belangrijk gemarkeerd, zodat de prioriteitsgesprekken van Android ze ook doorlaten.</string>
+    <string name="menu_dnd_on">Niet storen aanzetten</string>
+    <string name="menu_dnd_off">Niet storen uitzetten</string>
+    <string name="nick_dnd_allow">Doorlaten bij Niet storen</string>
+    <string name="nick_dnd_deny">Niet meer doorlaten bij Niet storen</string>
     <string name="notif_group_sound">Geluid</string>
     <string name="notif_group_vibration">Trilling</string>
     <string name="notif_group_in_app">Terwijl Heydrun open is</string>

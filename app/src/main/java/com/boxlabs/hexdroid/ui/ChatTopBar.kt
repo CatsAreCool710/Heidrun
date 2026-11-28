@@ -249,9 +249,12 @@ internal fun ChatTopBar(
                         // larger system font scales.
                         style = titleStyle.copy(lineHeight = titleStyle.fontSize * 1.1f),
                     )
-                    if (topBarSubtitle != null) {
+                    // Do not disturb shares the second line with the modes, so the bar keeps its height.
+                    val dndNote = if (com.boxlabs.hexdroid.dndOn(state.settings.dndUntilMs)) stringResource(R.string.dnd_title) else null
+                    val modesNote = topBarSubtitle?.let { stringResource(R.string.chat_modes_label, it) }
+                    if (dndNote != null || modesNote != null) {
                         Text(
-                            text = stringResource(R.string.chat_modes_label, topBarSubtitle),
+                            text = listOfNotNull(dndNote, modesNote).joinToString(", "),
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                             style = MaterialTheme.typography.labelSmall.copy(lineHeight = 12.sp),
@@ -499,6 +502,10 @@ internal fun ChatTopBar(
                                     onOverflowExpandedChange(false); onShowRegistrationChange(true)
                                 })
                             }
+                            // Heydrun's own Do not disturb, without typing /dnd.
+                            add(MenuEntry(stringResource(if (com.boxlabs.hexdroid.dndOn(state.settings.dndUntilMs)) R.string.menu_dnd_off else R.string.menu_dnd_on)) {
+                                onOverflowExpandedChange(false); viewModel?.sendInput("/dnd")
+                            })
                             add(MenuEntry(stringResource(R.string.menu_settings)) { onOverflowExpandedChange(false); onOpenSettings() })
                             add(MenuEntry(stringResource(R.string.scripts_title)) { onOverflowExpandedChange(false); onOpenScripts() })
                             add(MenuEntry(stringResource(R.string.menu_networks)) { onOverflowExpandedChange(false); onOpenNetworks() })

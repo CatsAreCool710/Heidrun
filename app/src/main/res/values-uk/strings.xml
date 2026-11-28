@@ -272,6 +272,16 @@
     <string name="dnd_denied">%1$s більше не проходить крізь «Не турбувати».</string>
     <string name="dnd_list">Проходять крізь «Не турбувати»: %1$s</string>
     <string name="dnd_list_empty">Ніхто не проходить крізь «Не турбувати».</string>
+    <string name="setting_dnd_desc">Притримує власні звуки Heydrun, читання вголос, вібрацію та спалахи; сповіщення надходять без звуку. Повідомлення про з\'єднання й помилки й далі надходять. Режим «Не турбувати» Android працює окремо. /dnd 30 або /dnd until 14:30 вмикає його на час.</string>
+    <string name="setting_dnd_away">«Відійшов», поки ввімкнено</string>
+    <string name="setting_dnd_away_desc">Ставить «Відійшов» із текстом «Не турбувати» в усіх мережах і знімає наприкінці. /dnd -a робить це разово.</string>
+    <string name="setting_dnd_allow_private">Пропускати особисті повідомлення</string>
+    <string name="setting_dnd_allow_nicks">Пропускати ці ніки</string>
+    <string name="setting_dnd_allow_nicks_desc">Розділяйте комами. Їхні сповіщення позначаються важливими, щоб пріоритетні розмови Android теж їх пропускали.</string>
+    <string name="menu_dnd_on">Увімкнути «Не турбувати»</string>
+    <string name="menu_dnd_off">Вимкнути «Не турбувати»</string>
+    <string name="nick_dnd_allow">Пропускати при «Не турбувати»</string>
+    <string name="nick_dnd_deny">Не пропускати при «Не турбувати»</string>
     <string name="notif_group_sound">Звук</string>
     <string name="notif_group_vibration">Вібрація</string>
     <string name="notif_group_in_app">Доки Heydrun відкрито</string>

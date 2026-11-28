@@ -272,6 +272,16 @@
     <string name="dnd_denied">%1$s nie przechodzi już przez Nie przeszkadzać.</string>
     <string name="dnd_list">Przechodzą przez Nie przeszkadzać: %1$s</string>
     <string name="dnd_list_empty">Nikt nie przechodzi przez Nie przeszkadzać.</string>
+    <string name="setting_dnd_desc">Wstrzymuje dźwięki Heydrun, czytanie na głos, wibracje i błyski, a powiadomienia pokazuje bez dźwięku. Alerty połączenia i błędy nadal docierają. Tryb Nie przeszkadzać Androida działa osobno. /dnd 30 lub /dnd until 14:30 włącza go na jakiś czas.</string>
+    <string name="setting_dnd_away">Nieobecny, gdy włączony</string>
+    <string name="setting_dnd_away_desc">Ustawia nieobecność w każdej sieci z komunikatem „Nie przeszkadzać” i cofa ją na końcu. /dnd -a robi to jednorazowo.</string>
+    <string name="setting_dnd_allow_private">Przepuszczaj wiadomości prywatne</string>
+    <string name="setting_dnd_allow_nicks">Przepuszczaj te nicki</string>
+    <string name="setting_dnd_allow_nicks_desc">Rozdziel je przecinkami. Ich powiadomienia są oznaczane jako ważne, więc priorytetowe rozmowy Androida też je przepuszczą.</string>
+    <string name="menu_dnd_on">Włącz Nie przeszkadzać</string>
+    <string name="menu_dnd_off">Wyłącz Nie przeszkadzać</string>
+    <string name="nick_dnd_allow">Przepuszczaj w trybie Nie przeszkadzać</string>
+    <string name="nick_dnd_deny">Przestań przepuszczać w trybie Nie przeszkadzać</string>
     <string name="notif_group_sound">Dźwięk</string>
     <string name="notif_group_vibration">Wibracje</string>
     <string name="notif_group_in_app">Gdy Heydrun jest otwarty</string>

@@ -208,6 +208,10 @@ val SETTINGS_SEARCH_INDEX: List<SettingsSearchEntry> = listOf(
         descRes = R.string.setting_nick_regain_desc, keywords = "nick regain reclaim ghost alternate fallback"),
 
     // Notifications
+    SettingsSearchEntry(R.string.dnd_title, SettingsCategory.NOTIFICATIONS,
+        descRes = R.string.setting_dnd_desc, keywords = "dnd do not disturb quiet silence mute pause focus"),
+    SettingsSearchEntry(R.string.setting_dnd_allow_nicks, SettingsCategory.NOTIFICATIONS,
+        descRes = R.string.setting_dnd_allow_nicks_desc, keywords = "dnd allow contacts priority important through"),
     SettingsSearchEntry(R.string.setting_enable_notifications, SettingsCategory.NOTIFICATIONS,
         keywords = "notification alert"),
     SettingsSearchEntry(R.string.setting_notify_highlights, SettingsCategory.NOTIFICATIONS,

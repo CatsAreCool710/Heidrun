@@ -530,7 +530,7 @@
     <string name="transfers_reject">Reject</string>
     <string name="transfers_resume">Resume</string>
     <string name="transfers_resuming_from">Resuming from %1$s</string>
-    <string name="transfers_partial_available">%1$s partially downloaded. resume?</string>
+    <string name="transfers_partial_available">%1$s partially downloaded. Resume?</string>
     <string name="transfers_share_open">Share/Open file</string>
     <string name="transfers_tab_active">Active</string>
     <string name="transfers_tab_offers">Offers</string>

@@ -36,6 +36,10 @@ Heydrun's first release under its own name: HexDroid, taken rather too far for s
 - Scripts can read encrypted messages, in Settings, Privacy, is on by default; turned off, scripts see none of the messages in an encrypted conversation.
 - Off-the-Record (OTR 2 and 3) for private conversations, working with irssi-otr, Pidgin and other OTR clients. It sits in Secure Chat beside +AGE, +AGM and FiSH, with the same padlock and [Off-the-Record] before each message; start, end, compare fingerprints and verify by a question there or with irssi-otr's `/otr` commands. Heydrun answers when someone else starts it, keeps it across reconnects, and sends nothing unencrypted after the other side ends it.
 
+### Links
+- An optional Links list, as IRC clients' URL catchers keep: Collect links, in Settings, Chat & Messages, off by default, keeps the links people post on every network, and Include your own links adds yours. Open it from More actions or with `/urls [filter]`; each link reads with who posted it, where and when, and can be opened, copied, shared, removed or followed to its message. `/url [n]` opens the newest or nth newest, `/url copy [n]` copies it and `/url clear` empties the list. The newest 200 are kept until Heydrun closes, and links in encrypted buffers only while encrypted messages are logged.
+- Scripts get an `on URL` event for each link added, with `$url`.
+
 ### Keyboard
 - irssi-style keys, held with Ctrl because TalkBack, SandFly and other screen readers keep Alt: Ctrl+1 to Ctrl+0 and Ctrl+Alt+1 to Ctrl+Alt+0 for buffers 1 to 20, Ctrl+Shift+A for the next with activity, Ctrl+N and Ctrl+P, Ctrl+X for the next network, and Ctrl+A (twice to select all), Ctrl+E, Ctrl+U, Ctrl+W, Ctrl+B, Ctrl+K, Ctrl+- and Ctrl+O in the message field.
 - Ctrl+Shift+1 to Ctrl+Shift+0 read the last ten messages without leaving the message field; Ctrl+Shift+Up and Down step through them; Ctrl+Space stops speech. Ctrl+G goes to a buffer by name, Ctrl+Shift+S says what's unread, Ctrl+J jumps to the first unread, Page Up and Down scroll.
@@ -70,7 +74,7 @@ Heydrun's first release under its own name: HexDroid, taken rather too far for s
 - Your messages from other clients arrive through znc.in/self-message, and buffextras' joins, parts and other lines show as the events they were.
 - `/playback` and `/controlpanel` (`/cp`), with hints. The Client ID's use for clientbuffer is explained, and the guide shows how to get push notifications through znc-push and ntfy.
 - On Ergo, a Device name in the network's settings is added to the SASL PLAIN login (account@phone), so Ergo tracks what each device missed while always-on.
-- Set up push notifications, in a ZNC network's settings, points a loaded znc-push module at your UnifiedPush app in one step, with a key only the phone knows. As those pushes aren't encrypted, they say who and where, not the message.
+- Set up push notifications, in a ZNC network's settings, points a loaded znc-push module at your UnifiedPush app in one step, with a key only the phone knows. As those pushes aren't encrypted, they say who and where, not the message, unless Show message text in ZNC push, under Push notifications in Settings, IRC, is on; it's off by default, as the text then passes the push server readable, so it's only for a push server you trust or run yourself.
 
 ### soju and Ergo
 - soju: manage its networks from the Networks screen, load older messages on demand, search its history, and keep your read position in step with other devices.

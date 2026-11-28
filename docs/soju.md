@@ -15,18 +15,20 @@
 
 Heydrun writes the login as soju expects it: `user/network@clientid`, such as `alice/libera@phone`. If you use the Server password (PASS) field instead of SASL, enter only the password: Heydrun adds the user name and network in front.
 
-**Detect automatically**, the default Server type, recognises soju by itself once connected, by the capabilities soju offers, and the network editor then says "Detected: soju". Choose soju bouncer when you want a network name, a client ID or the Bouncer networks section, since those need it set before connecting.
+**Detect automatically**, the default Server type, recognises soju by itself once connected, by the capabilities soju offers, and the network editor then says "Detected: soju". Choose soju bouncer when you want a network name or a client ID, since those go into the login and must be set before connecting, and to import or manage networks from the [Bouncer networks](#bouncer-networks) section.
 
 Either way, Heydrun doesn't auto-join channels on soju, because soju keeps you in them. If soju says it needs an account, Heydrun reports a failed login rather than reconnecting over and over.
 
 ## Bouncer networks
 
-Connect a soju profile that has no network name, and its entry on the Networks screen has a **Bouncer networks** section. It lists the networks soju is connected to, each with its server, whether it uses TLS, its state (connected, connecting or disconnected) and any error soju reports. The list changes as soju's does.
+Connect a soju profile that has no network name, and its entry on the Networks screen has a **Bouncer networks** section, with Server type at soju bouncer, or at Detect automatically once soju is detected. It lists the networks soju is connected to, each with its server, whether it uses TLS, its state (connected, connecting or disconnected) and any error soju reports. The list changes as soju's does.
 
 - **Refresh** asks soju for the list again.
 - **Import** adds a network as its own profile here, with the same address and login and that network's name. **Import all** does every network not yet imported. Imported profiles start with auto-connect off, so turn it on for the ones you use. A network renamed on soju is followed by its profile, and the server buffer says so.
 - **Add network** adds a network to soju. Only the **Host** is needed; the other fields, such as Port, Use TLS, Network name, Nickname, Username, Real name and Server password, use soju's defaults when left blank. **Import it as a profile** imports it as soon as soju has added it.
 - Each network's **Actions** has **Edit**, to change it on soju, and **Delete**, which makes soju disconnect from it and forget it, along with the history it kept. **Also delete the imported profile** removes its profile here too.
+
+Importing, adding, editing and deleting need Server type set to soju bouncer; with Detect automatically, the list is shown only.
 
 soju's answer, such as Added "libera" to the bouncer, or why it refused, is shown on the Networks screen.
 

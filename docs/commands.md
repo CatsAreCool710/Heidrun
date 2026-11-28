@@ -51,6 +51,10 @@ To send a message that starts with `/`, use `/say`. You can also make your own c
 | `/window next`, `/window prev` | Go to the next or previous buffer |
 | `/window list` | List the buffers with their numbers |
 | `/window close` | Close the current buffer. `/wc` for short |
+| `/urls [filter]` | Open the Links list, filtered by a buffer, nick or part of a link if given. Needs **Collect links** on; see [The Links list](screen-readers.md#the-links-list) |
+| `/url [n]` | Open the newest link in the Links list, or the nth newest: `/url 2` is the one before |
+| `/url copy [n]` | Copy the newest link, or the nth newest |
+| `/url clear` | Empty the Links list |
 | `/j <channel>` | Short for /join |
 | `/q <nick> [message]` | Short for /query |
 

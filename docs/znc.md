@@ -23,7 +23,7 @@ Either way, Heydrun doesn't auto-join channels on ZNC, because ZNC keeps you in 
 
 ## Your ZNC networks
 
-When a ZNC profile without a network name is connected, its entry on the Networks screen has a **Bouncer networks** section. It lists the networks on your ZNC account, with each one's server and whether ZNC is connected to it. This needs Server type set to ZNC bouncer.
+When a ZNC profile without a network name is connected, its entry on the Networks screen has a **Bouncer networks** section. It lists the networks on your ZNC account, with each one's server and whether ZNC is connected to it. It's shown with Server type at ZNC bouncer, or at Detect automatically once ZNC is detected. Importing needs Server type set to ZNC bouncer.
 
 - **Refresh** asks ZNC for the list again. The list also fills in when you send `/znc ListNetworks` yourself.
 - **Import** adds a network as its own profile here, with the same address and login and that network's name. **Import all** does every network not yet imported. Imported profiles start with auto-connect off, so turn it on for the ones you use.
@@ -64,7 +64,7 @@ Heydrun asks ZNC for what you send from your other devices, so a channel or priv
 
 ## Push notifications
 
-While Heydrun isn't connected, ZNC can still tell your phone about mentions and private messages, with the znc-push module and a push app such as ntfy. With the module loaded, **Set up push notifications**, in the network's Connection settings, points it at your push app. These pushes aren't encrypted, so Heydrun asks only for who and where, never the message. See [Push notifications through ZNC](znc-push.md).
+While Heydrun isn't connected, ZNC can still tell your phone about mentions and private messages, with the znc-push module and a push app such as ntfy. With the module loaded, **Set up push notifications**, in the network's Connection settings, points it at your push app. These pushes aren't encrypted, so by default Heydrun asks only for who and where, not the message. **Show message text in ZNC push**, in Settings, IRC, under Push notifications, adds the text, but then it passes your push server, such as ntfy, readable by whoever runs it: turn it on only for a push server you trust or run yourself, and choose Set up push notifications again after changing it. soju's push is encrypted. See [Push notifications through ZNC](znc-push.md).
 
 ## Away
 

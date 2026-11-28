@@ -34,6 +34,7 @@ Settings are grouped into categories, and the longer ones into sections with hea
 - **Show topic bar**.
 - **Show timestamps**, **Timestamp format (Java)**, **Timestamp colour**, **Timestamp brackets** and **Nick brackets**.
 - **Hide MOTD on connect**: hides the server's message of the day.
+- **Collect links**: off by default. Keeps the links people post, on every network, in a **Links** list, opened from More actions or with `/urls`. The newest 200 are kept, newest first, until Heydrun closes; a link posted again moves back to the top. Links in encrypted buffers are kept only while **Log encrypted messages**, in Settings, Logging, is on. **Include your own links**, shown once it's on, keeps the ones you post too. See [The Links list](screen-readers.md#the-links-list).
 - **Open buffers at the first unread message**: a buffer with unread messages opens at the first of them instead of the newest. Jump to unread does the same at any time.
 - **Swipe to reply**: off by default, so scrolling can't start a reply by accident. Reply is always in each message's actions.
 - Hiding events: **Hide hostnames in join/part/quit messages**, **Hide topic on entry**, and **Hide away/back messages**. **Smart filter** shows joins, parts, quits and nick changes only for people who spoke recently, within the number of minutes you choose. If someone speaks soon after joining, their join is shown then. **Group joins, parts and quits**, off by default, shows three or more in a row as one line, such as "3 joined, 1 left"; activate it to show each one.
@@ -72,6 +73,7 @@ Your own slash commands. Give each one a name, without the `/`, and the command 
 - **Reconnect after device restart**: reconnects networks marked auto-connect after your phone restarts, without opening the app. Needs Keep the connection alive. **Wait for Wi-Fi** holds the connection until Wi-Fi is up.
 - **Auto-reconnect** and **Reconnect interval (seconds)**: whether and how often to retry when the connection drops.
 - **Push notifications**: lets servers that support it deliver messages through a push app, such as ntfy, so you can be notified without keeping a connection open.
+  - **Show message text in ZNC push**: shown with Push notifications on, and off by default. ZNC's push isn't encrypted, so with this on the message text passes your push server, such as ntfy, where whoever runs it can read it. Turn it on only for a push server you trust or run yourself. After changing it, choose **Set up push notifications** in the ZNC network's settings again. soju's and Ergo's pushes are encrypted and always show the text.
 - **Rejoin on kick**: rejoins a channel after you're kicked. A second kick within 60 seconds isn't rejoined.
 - **Regain primary nick**: if your nick was taken when you connected, keeps trying to get it back for a few minutes.
 
@@ -253,13 +255,13 @@ The guides [Using ZNC](znc.md), [Using soju](soju.md) and [Using Ergo](ergo.md) 
 - **Playback**: shown for ZNC. With ZNC's playback module loaded, **Missed messages**, the default, plays each channel and query from the last line Heydrun saw in it, even after Heydrun was closed. **Everything ZNC kept** plays the whole of each buffer every time you connect. **Off** doesn't use the module, so ZNC replays its buffers its own way.
 - **Clear ZNC's copy after playback**: once a buffer is played here, ZNC forgets those lines, for all your clients. Leave it off if you also use ZNC from another device.
 - **Client ID**: ZNC logs this device in as `user@phone/network`, which modules such as clientbuffer use to keep this device's place apart from your other clients'.
-- **Set up push notifications**: shown while connected to ZNC. Points ZNC's push module, once it's loaded, at your push app. See [Push notifications through ZNC](znc-push.md).
+- **Set up push notifications**: shown while connected to ZNC. Points ZNC's push module, once it's loaded, at your push app. The message text is left out unless **Show message text in ZNC push** is on, in Settings, IRC. See [Push notifications through ZNC](znc-push.md).
 
 Heydrun also shows your messages from other clients, and buffextras' lines as the events they were. See [Using ZNC](znc.md) for all of it.
 
 #### soju
 
-- **Bouncer networks**: on the Networks screen, a connected profile with Server type at soju bouncer or ZNC bouncer and no network name lists the bouncer's networks, with each one's state. **Refresh** asks again, and **Import** or **Import all** adds them as profiles here. On soju, **Add network** and each network's actions add, change or remove them on soju itself.
+- **Bouncer networks**: on the Networks screen, a connected soju or ZNC profile with no network name lists the bouncer's networks, with each one's state, whether Server type is set to the bouncer or it was detected. **Refresh** asks again. With Server type set to soju bouncer or ZNC bouncer, **Import** or **Import all** adds them as profiles here, and on soju, **Add network** and each network's actions add, change or remove them on soju itself.
 - **Use this phone's certificate for soju**: shown while logged in to a soju that offers it. Asks soju to remember the certificate Heydrun connects with, so you can log in with SASL EXTERNAL instead of a password.
 - **Load older**, at the top of a buffer, fetches earlier messages from soju's history, and Search logs searches it too.
 - Where you've read up to, and buffers muted until you turn them back on, are kept in step with your other soju clients.

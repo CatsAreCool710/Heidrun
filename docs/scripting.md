@@ -93,6 +93,7 @@ Populated per event/handler:
 | `$newnick` | NICK only: the new nick |
 | `$account` | JOIN only: the joiner's services account, when the server reports it |
 | `$isserver` | NOTICE only: `"true"` for a server notice |
+| `$url` | URL only: the link |
 
 Signals carry their own extra fields (e.g. HTTP callbacks add `$httpok`,
 `$httpstatus`, `$httpbody` - see §10).
@@ -165,6 +166,7 @@ Register with `on <EVENT> {... }`. Event names are case-insensitive.
 | `TYPING` | someone starts typing in a channel or query | `$nick`, `$chan` (for a query, their nick), `$isprivate`; `$text` is empty. Only while Show others' typing indicators is on, and only on servers that send typing notices |
 | `BUFFER` | you move to another buffer | `$chan` and `$network` are the buffer you moved to; `$text` is empty. Not when Heydrun opens or comes to the front (see APPACTIVE) |
 | `DND` | Heydrun's Do not disturb turns on or off, however it was done | `$text` is `on` or `off`, so `on DND:off` runs only as it ends; `$chan` is the buffer you're in |
+| `URL` | a link is added to the Links list | `$url` is the link, `$text` the whole message, `$nick` who posted it, `$chan` where. Once for each link in a line. Only while **Collect links** is on, so only for live lines, and your own only with **Include your own links**; links in encrypted buffers only while Log encrypted messages is on. An `on URL:<pattern>` filter matches `$text`, so `on URL:*youtube*` works |
 | `SIGNAL:<name>` | a `signal`, `timer`, or HTTP callback fires `<name>` | your own async plumbing |
 
 Optional glob filter: `on TEXT:*help*` only runs when the text matches the glob
@@ -226,7 +228,7 @@ or a filter such as `on SPEAK:*http*` rather than comparing it whole.
 on SPEAK:*http* { rewrite $re_replace($text, "https?://\S+", "link") }
 ```
 
-`HIGHLIGHT`, `TYPING`, `BUFFER` and `DND` report what happened, like the IRC events, and
+`HIGHLIGHT`, `TYPING`, `BUFFER`, `DND` and `URL` report what happened, like the IRC events, and
 can't `rewrite` or `halt` anything. HIGHLIGHT comes alongside Heydrun's own alerts for a
 mention, not instead of them, so a handler that alerts again makes it twice as loud; use it
 to keep, forward or count mentions rather than to sound them. BUFFER is how a script knows

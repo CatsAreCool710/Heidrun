@@ -32,6 +32,7 @@ Heydrun is built and tested with TalkBack, for screen reader and braille users f
 - Search one buffer with `/find`, or every buffer on a network with `/gsearch`.
 - Search the saved logs, and a soju bouncer's history, from More actions, Search logs: in this buffer, this network, or everywhere. Each result shows its line with the lines around it, and opens the buffer at that line.
 - A list of the messages that mention you, with `/mentions`.
+- A Links list of what people post, across every network, like other IRC clients' URL catchers, when you turn it on: open, copy or share a link, or go to its message. `/url` opens the newest.
 - Nick completion with Tab, and command suggestions as you type `/`.
 - Your own commands, with custom aliases.
 - Ask before sending long pastes, with the option to upload them to a paste site.

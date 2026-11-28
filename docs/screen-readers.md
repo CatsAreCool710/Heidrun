@@ -64,6 +64,14 @@ These work from the message field, like any command, and say their answer aloud.
 
 `/speechignore` and `/ftts here` are kept when Heydrun restarts, as settings are.
 
+## The Links list
+
+With **Collect links** on, in Settings, Chat & Messages, Heydrun keeps the links people post on every network in one list, newest first, until it closes. Open it from More actions, Links, or with `/urls`; `/urls alice` opens it filtered to alice. The filter field at the top matches part of a link, a nick, a buffer or a network.
+
+Each link reads as one item: the link, who posted it and in which buffer, the network, and the time, such as "https://example.com, from alice in #rust, Libera.Chat, 14:02". A link from an earlier day has its date too. Double-tap to open it. Its actions are Copy link, Share link, Go to message, which opens the buffer at the message it came in, and Remove. The same are behind the More for this link button beside it. **Clear all**, at the top, asks before emptying the list; the messages stay in their buffers.
+
+From the message field, `/url` opens the newest link without opening the list, `/url 2` the one before, and `/url copy` copies it.
+
 ## Jumping
 
 When you jump to your first unread message, to a mention, or to the message a reply answers, your screen reader's focus moves there too. You don't have to find it yourself.

@@ -53,7 +53,9 @@ If you have a push app that works with UnifiedPush, such as ntfy, Heydrun can do
 
 Heydrun asks your push app for an address and sends znc-push the settings: the url service, that address with a random key only this phone knows, and pushing only while no client is connected. ZNC's answers appear in the `*push` query.
 
-These pushes pass through your push app's server unencrypted, unlike soju's and Ergo's, so Heydrun asks only for who and where: the notification says "alice mentioned you in #rust" without the message. Your push app's address alone isn't enough to fake one, because pushes without the key are ignored. The key is part of the address ZNC posts to, which ZNC and the push server can see, so anyone who can read those could send false alerts, though never read your messages.
+These pushes pass through your push app's server unencrypted, unlike soju's and Ergo's, so by default Heydrun asks only for who and where: the notification says "alice mentioned you in #rust" without the message.
+
+To see the message too, turn on **Show message text in ZNC push**, under Push notifications in Settings, IRC, then choose Set up push notifications again. The text then passes your push server readable, so whoever runs that server, such as ntfy.sh, can read it. Turn it on only for a push server you trust or run yourself. Your push app's address alone isn't enough to fake one, because pushes without the key are ignored. The key is part of the address ZNC posts to, which ZNC and the push server can see, so anyone who can read those could send false alerts, though never read your messages.
 
 To do it by hand instead, with an ntfy topic of your own and the message included, follow the steps below.
 

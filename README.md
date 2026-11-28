@@ -71,6 +71,7 @@ Found something that doesn't work with your screen reader? Please report it, alo
 - Scripting engine: sandboxed `.hex` scripts add commands, react to events, draw native UI, and call HTTP APIs; they can speak, reword what's read aloud, and draw screens that read well with a screen reader
 - TOFU certificate pinning, SASL (PLAIN / SCRAM-SHA-256 / SCRAM-SHA-512 / EXTERNAL / ECDSA-NIST256P-CHALLENGE), client certificates
 - DCC SEND/CHAT, including TLS-encrypted SSEND/SCHAT. RESUME support for file transfers and IPv6 support
+- An optional Links list (URL catcher) across every network, with `/urls` and `/url`
 - `irc://` / `ircs://` link handling, image/video previews, mIRC + ANSI colour and ASCII art rendering
 - Per-network ignore list, mute list, channel op tools, IRCop panel
 - Joins, parts and quits can be hidden, filtered to people who spoke recently, or grouped into one line

@@ -128,11 +128,7 @@ internal fun ChannelToolsSheet(
                     .padding(top = 4.dp, bottom = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(2.dp)
             ) {
-                Text(
-                    stringResource(R.string.chat_channel_tools),
-                    style = MaterialTheme.typography.titleMedium,
-                    modifier = Modifier.semantics { heading() },
-                )
+                Heading(stringResource(R.string.chat_channel_tools), style = MaterialTheme.typography.titleMedium, fontWeight = null)
                 Row(
                     Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -172,7 +168,7 @@ internal fun ChannelToolsSheet(
 
                 // Topic
                 if (canTopic) {
-                    Text(stringResource(R.string.chat_topic_panel), fontWeight = FontWeight.Bold, modifier = Modifier.semantics { heading() })
+                    Heading(stringResource(R.string.chat_topic_panel), style = androidx.compose.material3.LocalTextStyle.current, fontWeight = FontWeight.Bold)
                     OutlinedTextField(
                         value = opsTopic,
                         onValueChange = { onOpsTopicChange(it) },
@@ -193,7 +189,7 @@ internal fun ChannelToolsSheet(
 
                 // Channel mode toggles
                 if (canMode) {
-                    Text(stringResource(R.string.chat_modes_panel), fontWeight = FontWeight.Bold, modifier = Modifier.semantics { heading() })
+                    Heading(stringResource(R.string.chat_modes_panel), style = androidx.compose.material3.LocalTextStyle.current, fontWeight = FontWeight.Bold)
 
                     // Optimistic local copy of the active simple modes. A switch moves at once and
                     // says it's waiting for the server; the server's answer resets both, and with
@@ -273,8 +269,7 @@ internal fun ChannelToolsSheet(
                     val removeWord = stringResource(R.string.ignore_remove)
                     Spacer(Modifier.height(4.dp))
                     val keyLabel = stringResource(R.string.chat_mode_key_label)
-                    Text(keyLabel, fontWeight = FontWeight.SemiBold,
-                        style = MaterialTheme.typography.bodyMedium, modifier = Modifier.semantics { heading() })
+                    Heading(keyLabel, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
                     var keyInput by remember { mutableStateOf("") }
                     Row(
                         Modifier.fillMaxWidth(),
@@ -299,8 +294,7 @@ internal fun ChannelToolsSheet(
                     // Limit
                     Spacer(Modifier.height(4.dp))
                     val limitLabel = stringResource(R.string.chat_mode_limit_label)
-                    Text(limitLabel, fontWeight = FontWeight.SemiBold,
-                        style = MaterialTheme.typography.bodyMedium, modifier = Modifier.semantics { heading() })
+                    Heading(limitLabel, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
                     var limitInput by remember { mutableStateOf("") }
                     Row(
                         Modifier.fillMaxWidth(),
@@ -327,7 +321,7 @@ internal fun ChannelToolsSheet(
 
                 // Kick / Ban
                 if (canKick || canBan) {
-                    Text(stringResource(R.string.chat_mode_kick_ban), fontWeight = FontWeight.Bold, modifier = Modifier.semantics { heading() })
+                    Heading(stringResource(R.string.chat_mode_kick_ban), style = androidx.compose.material3.LocalTextStyle.current, fontWeight = FontWeight.Bold)
                     OutlinedTextField(
                         value = opsNick,
                         onValueChange = { onOpsNickChange(it) },

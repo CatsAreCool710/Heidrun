@@ -111,7 +111,7 @@ fun MentionsScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(R.string.mentions_title), modifier = Modifier.semantics { heading() }) },
+                title = { Heading(stringResource(R.string.mentions_title), style = androidx.compose.material3.LocalTextStyle.current, fontWeight = null) },
                 navigationIcon = {
                     IconButton(onClick = onBack, modifier = Modifier.tvInitialFocus().focusHighlight()) { SymbolIcon("←", stringResource(R.string.back)) }
                 },

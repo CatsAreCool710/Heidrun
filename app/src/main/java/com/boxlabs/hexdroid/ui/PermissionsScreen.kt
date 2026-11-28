@@ -288,11 +288,7 @@ private fun PermissionCard(
     }
     Card(modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(
-                title,
-                style = MaterialTheme.typography.titleMedium,
-                modifier = Modifier.semantics { heading() }
-            )
+            Heading(title, style = MaterialTheme.typography.titleMedium, fontWeight = null)
             Text(description, style = MaterialTheme.typography.bodyMedium)
             val status = stringResource(if (allowed) R.string.perm_allowed else R.string.perm_not_allowed)
             Text(

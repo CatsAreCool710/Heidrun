@@ -156,8 +156,7 @@ if (s.readMessagesAloud && s.readEventsAloud) item(key = "speech_event_kinds") {
         "kick" to R.string.event_kicks, "mode" to R.string.event_mode_changes,
     )
     Column(Modifier.fillMaxWidth()) {
-        Text(stringResource(R.string.setting_speech_event_kinds), style = MaterialTheme.typography.titleSmall,
-            modifier = Modifier.semantics { heading() })
+        Heading(stringResource(R.string.setting_speech_event_kinds), style = MaterialTheme.typography.titleSmall, fontWeight = null)
         androidx.compose.foundation.layout.FlowRow(horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)) {
             for ((k, label) in kinds) {
                 val on = k !in s.speechEventsOff

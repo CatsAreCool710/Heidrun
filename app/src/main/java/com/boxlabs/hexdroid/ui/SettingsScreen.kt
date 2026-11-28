@@ -275,7 +275,7 @@ fun SettingsScreen(
         topBar = {
             TopAppBar(
                 title = {
-                    Text(screenTitle, modifier = Modifier.semantics { heading() })
+                    Heading(screenTitle, style = androidx.compose.material3.LocalTextStyle.current, fontWeight = null)
                 },
                 navigationIcon = {
                     IconButton(

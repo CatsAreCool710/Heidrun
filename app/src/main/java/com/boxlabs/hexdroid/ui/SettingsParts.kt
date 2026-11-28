@@ -577,12 +577,7 @@ internal fun IntroTourCard(onRunTour: () -> Unit) {
 /** A heading within a settings section, so heading navigation can move between groups. */
 @Composable
 internal fun SettingsSubheading(text: String) {
-    Text(
-        text,
-        style = MaterialTheme.typography.titleSmall,
-        color = MaterialTheme.colorScheme.primary,
-        modifier = Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 2.dp).semantics { heading() },
-    )
+    Heading(text, modifier = Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 2.dp), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary, fontWeight = null)
 }
 
 @Composable
@@ -663,7 +658,7 @@ internal fun SupportingTextWithCount(help: String?, count: Int, max: Int) {
 
 @Composable
 internal fun SectionTitle(t: String, modifier: Modifier = Modifier) {
-    Text(t, style = MaterialTheme.typography.titleMedium, modifier = modifier.semantics { heading() })
+    Heading(t, modifier = modifier, style = MaterialTheme.typography.titleMedium, fontWeight = null)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)

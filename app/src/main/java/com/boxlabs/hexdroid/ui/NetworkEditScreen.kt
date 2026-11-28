@@ -359,7 +359,7 @@ fun NetworkEditScreen(
         topBar = {
             TopAppBar(
                 title = {
-                    Text(screenTitle, modifier = Modifier.semantics { heading() })
+                    Heading(screenTitle, style = androidx.compose.material3.LocalTextStyle.current, fontWeight = null)
                 },
                 navigationIcon = {
                     IconButton(
@@ -1816,7 +1816,7 @@ private fun CardSection(
             Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Text(title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
+            Heading(title, style = MaterialTheme.typography.titleMedium, fontWeight = null)
             content()
         }
     }

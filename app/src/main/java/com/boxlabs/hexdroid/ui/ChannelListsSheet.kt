@@ -192,11 +192,7 @@ internal fun ChannelListsSheet(
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        ui.title,
-                        style = MaterialTheme.typography.titleLarge,
-                        modifier = Modifier.weight(1f).semantics { heading() }
-                    )
+                    Heading(ui.title, modifier = Modifier.weight(1f), style = MaterialTheme.typography.titleLarge, fontWeight = null)
                     if (ui.loading) {
                         val loadingLabel = stringResource(R.string.a11y_loading)
                         CircularProgressIndicator(

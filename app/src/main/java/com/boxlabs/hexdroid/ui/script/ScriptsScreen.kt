@@ -79,6 +79,7 @@ import androidx.compose.ui.Modifier
 import com.boxlabs.hexdroid.ui.ButtonStyle
 import com.boxlabs.hexdroid.ui.DialogAction
 import com.boxlabs.hexdroid.ui.FieldKind
+import com.boxlabs.hexdroid.ui.Heading
 import com.boxlabs.hexdroid.ui.KitButton
 import com.boxlabs.hexdroid.ui.KitDialog
 import com.boxlabs.hexdroid.ui.KitField
@@ -133,7 +134,7 @@ fun ScriptsScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(R.string.scripts_title), modifier = Modifier.semantics { heading() }) },
+                title = { Heading(stringResource(R.string.scripts_title), style = androidx.compose.material3.LocalTextStyle.current, fontWeight = null) },
                 navigationIcon = {
                     KitButton(label = stringResource(R.string.back), onClick = onBack, modifier = Modifier.tvInitialFocus(), style = ButtonStyle.TEXT)
                 },

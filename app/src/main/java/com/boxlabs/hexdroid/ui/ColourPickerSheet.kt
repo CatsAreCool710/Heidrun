@@ -144,11 +144,7 @@ internal fun ColourPickerSheet(
                 }
 
                 // ── Header ────────────────────────────────────────────────────
-                Text(
-                    stringResource(R.string.chat_text_formatting),
-                    style = MaterialTheme.typography.titleMedium,
-                    modifier = Modifier.semantics { heading() },
-                )
+                Heading(stringResource(R.string.chat_text_formatting), style = MaterialTheme.typography.titleMedium, fontWeight = null)
 
                 // ── Live preview ──────────────────────────────────────────────
                 val previewText = buildAnnotatedString {

@@ -180,11 +180,7 @@ internal fun NickActionsSheet(
                             }
                         }
                         Column {
-                            Text(
-                                selectedNick,
-                                style = MaterialTheme.typography.titleLarge,
-                                modifier = Modifier.semantics { heading() },
-                            )
+                            Heading(selectedNick, style = MaterialTheme.typography.titleLarge, fontWeight = null)
                             if (sheetBot) {
                                 Text(
                                     stringResource(R.string.nick_bot),

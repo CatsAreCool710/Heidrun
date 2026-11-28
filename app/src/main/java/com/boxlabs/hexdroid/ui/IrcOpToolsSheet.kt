@@ -89,8 +89,7 @@ internal fun IrcOpToolsSheet(netName: String, onSend: (String) -> Unit, onDismis
                 Icon(Icons.Default.AdminPanelSettings,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.primary)
-                Text(stringResource(R.string.chat_ircop_tools), style = MaterialTheme.typography.titleLarge,
-                    modifier = Modifier.semantics { heading() })
+                Heading(stringResource(R.string.chat_ircop_tools), style = MaterialTheme.typography.titleLarge, fontWeight = null)
             }
             Text(netName, style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -103,7 +102,7 @@ internal fun IrcOpToolsSheet(netName: String, onSend: (String) -> Unit, onDismis
             var opMessage by remember { mutableStateOf("") }
 
             // Target / Reason fields
-            Text(stringResource(R.string.chat_target_label), fontWeight = FontWeight.Bold, modifier = Modifier.semantics { heading() })
+            Heading(stringResource(R.string.chat_target_label), style = androidx.compose.material3.LocalTextStyle.current, fontWeight = FontWeight.Bold)
             OutlinedTextField(
                 value = opTarget, onValueChange = { opTarget = it },
                 modifier = Modifier.fillMaxWidth(), singleLine = true,
@@ -125,7 +124,7 @@ internal fun IrcOpToolsSheet(netName: String, onSend: (String) -> Unit, onDismis
             )
 
             // Kill / K-line / Z-line
-            Text(stringResource(R.string.chat_punishments), fontWeight = FontWeight.Bold, modifier = Modifier.semantics { heading() })
+            Heading(stringResource(R.string.chat_punishments), style = androidx.compose.material3.LocalTextStyle.current, fontWeight = FontWeight.Bold)
             val noReasonStr = stringResource(R.string.chat_no_reason)
             // The timed line/shun commands take <mask> <duration> [reason]; require both a
             // target and a duration so we never send a bare "<mask> <reason>" that the
@@ -189,7 +188,7 @@ internal fun IrcOpToolsSheet(netName: String, onSend: (String) -> Unit, onDismis
             HorizontalDivider()
 
             // Force join/part
-            Text(stringResource(R.string.chat_force_joinpart), fontWeight = FontWeight.Bold, modifier = Modifier.semantics { heading() })
+            Heading(stringResource(R.string.chat_force_joinpart), style = androidx.compose.material3.LocalTextStyle.current, fontWeight = FontWeight.Bold)
             OutlinedTextField(
                 value = opServer, onValueChange = { opServer = it },
                 modifier = Modifier.fillMaxWidth(), singleLine = true,
@@ -212,7 +211,7 @@ internal fun IrcOpToolsSheet(netName: String, onSend: (String) -> Unit, onDismis
             HorizontalDivider()
 
             // Broadcast messages
-            Text(stringResource(R.string.chat_broadcast), fontWeight = FontWeight.Bold, modifier = Modifier.semantics { heading() })
+            Heading(stringResource(R.string.chat_broadcast), style = androidx.compose.material3.LocalTextStyle.current, fontWeight = FontWeight.Bold)
             OutlinedTextField(
                 value = opMessage, onValueChange = { opMessage = it },
                 modifier = Modifier.fillMaxWidth(), singleLine = true,
@@ -230,7 +229,7 @@ internal fun IrcOpToolsSheet(netName: String, onSend: (String) -> Unit, onDismis
             HorizontalDivider()
 
             // Server queries
-            Text(stringResource(R.string.chat_server_queries), fontWeight = FontWeight.Bold, modifier = Modifier.semantics { heading() })
+            Heading(stringResource(R.string.chat_server_queries), style = androidx.compose.material3.LocalTextStyle.current, fontWeight = FontWeight.Bold)
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)

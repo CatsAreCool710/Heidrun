@@ -50,10 +50,21 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.res.stringResource
 import com.boxlabs.hexdroid.R
 
-/** A section's title, which screen readers can jump between by heading. */
+/**
+ * A title, which screen readers can jump between by heading: a section's, a screen's in its top
+ * bar, or a sheet's. Bold unless [fontWeight] says otherwise.
+ */
 @Composable
-fun Heading(text: String, modifier: Modifier = Modifier, style: TextStyle = MaterialTheme.typography.titleSmall) {
-    Text(text, style = style, fontWeight = FontWeight.Bold, modifier = modifier.semantics { heading() })
+fun Heading(
+    text: String,
+    modifier: Modifier = Modifier,
+    style: TextStyle = MaterialTheme.typography.titleSmall,
+    color: androidx.compose.ui.graphics.Color = androidx.compose.ui.graphics.Color.Unspecified,
+    fontWeight: FontWeight? = FontWeight.Bold,
+    maxLines: Int = Int.MAX_VALUE,
+    overflow: androidx.compose.ui.text.style.TextOverflow = androidx.compose.ui.text.style.TextOverflow.Clip,
+) {
+    Text(text, style = style, color = color, fontWeight = fontWeight, maxLines = maxLines, overflow = overflow, modifier = modifier.semantics { heading() })
 }
 
 /**

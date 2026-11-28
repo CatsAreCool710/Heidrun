@@ -101,7 +101,7 @@ fun LicensesScreen(onBack: () -> Unit) {
         modifier = Modifier.semantics { paneTitle = title },
         topBar = {
             TopAppBar(
-                title = { Text(title, modifier = Modifier.semantics { heading() }) },
+                title = { Heading(title, style = androidx.compose.material3.LocalTextStyle.current, fontWeight = null) },
                 navigationIcon = {
                     IconButton(
                         onClick = { if (work != null) open = null else onBack() },
@@ -133,12 +133,7 @@ fun LicensesScreen(onBack: () -> Unit) {
                     R.string.licenses_group_sounds to SOUNDS,
                 ).forEach { (headingRes, works) ->
                     item {
-                        Text(
-                            stringResource(headingRes),
-                            style = MaterialTheme.typography.titleMedium,
-                            color = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.padding(top = 12.dp, bottom = 4.dp).semantics { heading() },
-                        )
+                        Heading(stringResource(headingRes), modifier = Modifier.padding(top = 12.dp, bottom = 4.dp), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary, fontWeight = null)
                     }
                     items(works, key = { it.name }) { w ->
                         Column(

@@ -401,13 +401,7 @@ private fun NetworkDetailPane(
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text(
-            profile.name,
-            style = MaterialTheme.typography.titleLarge,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.semantics { heading() },
-        )
+        Heading(profile.name, style = MaterialTheme.typography.titleLarge, fontWeight = null, maxLines = 2, overflow = TextOverflow.Ellipsis)
 
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -471,11 +465,7 @@ private fun NetworkDetailPane(
         HorizontalDivider()
 
         // Reorder without dragging, which is the only way to do it from a remote.
-        Text(
-            stringResource(R.string.networks_order),
-            style = MaterialTheme.typography.titleSmall,
-            modifier = Modifier.semantics { heading() },
-        )
+        Heading(stringResource(R.string.networks_order), style = MaterialTheme.typography.titleSmall, fontWeight = null)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
             OutlinedButton(
                 onClick = { if (index > 0) onReorder(index, index - 1) },
@@ -642,7 +632,7 @@ fun NetworksScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(R.string.networks_title), modifier = Modifier.semantics { heading() }) },
+                title = { Heading(stringResource(R.string.networks_title), style = androidx.compose.material3.LocalTextStyle.current, fontWeight = null) },
                 navigationIcon = { IconButton(onClick = onBack, modifier = Modifier.focusHighlight()) { SymbolIcon("←", stringResource(R.string.back)) } },
                 actions = {
                     IconButton(

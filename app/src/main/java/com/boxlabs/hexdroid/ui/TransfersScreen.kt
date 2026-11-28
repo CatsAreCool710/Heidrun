@@ -785,7 +785,7 @@ fun TransfersScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(R.string.transfers_title), modifier = Modifier.semantics { heading() }) },
+                title = { Heading(stringResource(R.string.transfers_title), style = androidx.compose.material3.LocalTextStyle.current, fontWeight = null) },
                 navigationIcon = {
                     IconButton(onClick = onBack, modifier = Modifier.focusHighlight()) { SymbolIcon("←", stringResource(R.string.back)) }
                 }
@@ -925,11 +925,7 @@ fun TransfersScreen(
                             item { DccOffBanner(onEnable = { onSetDccEnabled(true) }) }
                         }
                         item {
-                            Text(
-                                stringResource(R.string.transfers_send_file_section),
-                                style = MaterialTheme.typography.titleMedium,
-                                modifier = Modifier.semantics { heading() },
-                            )
+                            Heading(stringResource(R.string.transfers_send_file_section), style = MaterialTheme.typography.titleMedium, fontWeight = null)
                         }
                         item {
                             OutlinedTextField(
@@ -947,11 +943,7 @@ fun TransfersScreen(
                         item { HorizontalDivider(Modifier.padding(vertical = 4.dp)) }
 
                         item {
-                            Text(
-                                stringResource(R.string.transfers_dcc_chat_section),
-                                style = MaterialTheme.typography.titleMedium,
-                                modifier = Modifier.semantics { heading() },
-                            )
+                            Heading(stringResource(R.string.transfers_dcc_chat_section), style = MaterialTheme.typography.titleMedium, fontWeight = null)
                         }
                         item {
                             OutlinedTextField(

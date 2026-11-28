@@ -26,7 +26,7 @@ To send a message that starts with `/`, use `/say`. You can also make your own c
 | --- | --- |
 | `/join <channel> [key]` | Join a channel |
 | `/part [channel] [reason]` | Leave a channel |
-| `/detach [channel]` | Through ZNC or soju: leave a channel here while the bouncer stays in it and keeps its history. `/join` brings it back. Also **Detach from channel** in More actions, and, with a screen reader, a Detach action on the channel in the conversation list. |
+| `/detach [channel]` | Through ZNC or soju: leave a channel here while the bouncer stays in it and keeps its history. `/join` brings it back. Also **Detach from channel** in More actions, and, with a screen reader, a Detach action on the channel in the buffer list. |
 | `/cycle [channel]` | Rejoin a channel (part then join) |
 | `/topic [new topic]` | Show or set the channel topic |
 | `/invite <nick> [channel]` | Invite a user to a channel |
@@ -156,7 +156,7 @@ For `/ban`, `/kb` and `/mute`, the letter chooses what the ban matches: `h` the 
 | `/slap <nick>` | Slap a user with a fish |
 | `/raw <command>` | Send a raw IRC line to the server |
 | `/quote <command>` | Alias for /raw — send a raw IRC line to the server |
-| `/sysinfo [part] [-show]` | Post your phone's details to the conversation: the app version, device and Android version, CPU, memory, storage, graphics and uptime. A part (`app`, `device`, `cpu`, `memory`, `storage`, `graphics`, `uptime` or `battery`) sends just that one; `-show` shows it to you without sending it. **System info format**, in Settings, IRC, picks the parts and their order, such as `{device}, {battery}`. The device is named by maker and model, never by the name you gave the phone. |
+| `/sysinfo [part] [-show]` | Post your phone's details to the buffer: the app version, device and Android version, CPU, memory, storage, graphics and uptime. A part (`app`, `device`, `cpu`, `memory`, `storage`, `graphics`, `uptime` or `battery`) sends just that one; `-show` shows it to you without sending it. **System info format**, in Settings, IRC, picks the parts and their order, such as `{device}, {battery}`. The device is named by maker and model, never by the name you gave the phone. |
 | `/flip` | Flip a table |
 | `/set [name] [value]` | List settings, or one setting, or change it, as in irssi: `/set group_presence on`. `/set -default <name>` resets one |
 | `/toggle <name> [on\|off]` | Turn an on/off setting the other way |
@@ -166,7 +166,7 @@ For `/ban`, `/kb` and `/mute`, the letter chooses what the ban matches: `h` the 
 
 | Command | What it does |
 | --- | --- |
-| `/query <nick> [message]` | Open a PM buffer with a user |
+| `/query <nick> [message]` | Open a query with a user |
 | `/ns <command>` | Alias for /msg NickServ |
 | `/cs <command>` | Alias for /msg ChanServ |
 | `/as <command>` | Alias for /msg AuthServ |
@@ -208,14 +208,14 @@ Most people set up encryption from Secure Chat in the More actions menu. See [En
 
 | Command | What it does |
 | --- | --- |
-| `/agm-key gen [target]` | Make a new +AGM key for this conversation, or for the given channel or nick, and show it so you can share it |
+| `/agm-key gen [target]` | Make a new +AGM key for this buffer, or for the given channel or nick, and show it so you can share it |
 | `/agm-key set <target> <key>` | Use a +AGM key someone shared with you |
 | `/agm-key clear <target>` | Remove the +AGM key, so messages are sent unencrypted |
 | `/agm-key info [target]` | Show the encryption in use and the key's fingerprint |
 | `/age pending` | List people whose +AGE identity changed and is waiting for your decision |
 | `/age trust <nick>` | Accept the new +AGE identity for that nick |
 | `/age reject <nick>` | Refuse the new +AGE identity and keep the old one |
-| `/otr init` | Start an Off-the-Record conversation in this private conversation. `/otr start` also works |
+| `/otr init` | Start an Off-the-Record conversation in this query. `/otr start` also works |
 | `/otr finish` | End it. `/otr end` also works |
 | `/otr info` | Show how it stands, with their fingerprint and yours |
 | `/otr trust`, `/otr distrust` | Trust their fingerprint once you've checked it, or stop trusting it |

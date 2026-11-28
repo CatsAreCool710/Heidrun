@@ -22,17 +22,17 @@ Heydrun is a free and open source IRC client for Android, built first for screen
 ### Screen readers and braille
 
 - Every message reads the same whether you swipe to it, hear it read aloud, or feel it on a braille display, in an order and wording you choose: nick first or message first, the time before, after or not at all, or your own template
-- **Read messages aloud** through TalkBack or a text-to-speech voice of its own, with a choice per conversation (all, only mentions, or nothing), and a short summary instead of every line when a channel gets busy
+- **Read messages aloud** through TalkBack or a text-to-speech voice of its own, with a choice per buffer (all, only mentions, or nothing), and a short summary instead of every line when a channel gets busy
 - **Brief wording** leaves out the time, the "37 of 400" position and the user@host on joins, so a line fits a braille display sooner; repeated emoji can be counted ("3 face with tears of joy") or left out
-- Mentions and private messages from other conversations can be read as they arrive, such as "alice in #rust: hi", and someone starting to type can be said or sounded
-- Days and the first unread message are headings, so heading navigation moves through the backlog a day at a time; conversations can open at the first unread
-- Messages have screen reader actions: reply, react, copy, delete, open each link, and more; so do conversations (close) and people in the user list (private chat, whois, mention); failed sends say so and offer Send again; deleting asks first
+- Mentions and private messages from other buffers can be read as they arrive, such as "alice in #rust: hi", and someone starting to type can be said or sounded
+- Days and the first unread message are headings, so heading navigation moves through the backlog a day at a time; buffers can open at the first unread
+- Messages have screen reader actions: reply, react, copy, delete, open each link, and more; so do buffers (close) and people in the nicklist (query, whois, mention); failed sends say so and offer Send again; deleting asks first
 - Every button, icon and symbol has a spoken name; unread counts, mentions, nick modes and away status are read in words; screens, sheets and dialogs announce themselves, and focus follows you after a jump
 - The intro tour, the setup steps and the script editor all work with a screen reader
 
 ### Sound and vibration
 
-- Short sounds for what happens in the conversation on screen, mostly from [irssi-sound](https://git.stormux.org/storm/irssi-sound), levelled to be heard through a phone speaker, on the audio channel you choose
+- Short sounds for what happens in the buffer on screen, mostly from [irssi-sound](https://git.stormux.org/storm/irssi-sound), levelled to be heard through a phone speaker, on the audio channel you choose
 - A distinct vibration for each kind of event, using the phone's rich haptics and textures TalkBack doesn't, so a message, a mention, a private message, a join and a part can be told apart by touch alone
 - Each event has its own sound switch and vibration switch, with Play and Preview, so anything can sound, vibrate, both, or neither
 
@@ -65,7 +65,7 @@ Found something that doesn't work with your screen reader? Please report it, alo
 - Comprehensive IRCv3 support
 - Bouncer support (ZNC, soju) with profile discovery; ZNC playback of missed messages, private ones included, chosen per network, plus self-message, buffextras events and `/playback` and `/controlpanel`; soju network management, on-demand history and read sync; Ergo always-on with `/persistence`
 - File uploads from the message field on servers that offer them (soju, Ergo)
-- End-to-end encrypted chat per channel/PM: automatic `+AGE`, AES-256-GCM (`+AGM`), Blowfish/FiSH (`+OK`), and Off-the-Record (OTR) for private conversations with irssi-otr, Pidgin and other OTR clients
+- End-to-end encrypted chat per channel or query: automatic `+AGE`, AES-256-GCM (`+AGM`), Blowfish/FiSH (`+OK`), and Off-the-Record (OTR) for queries with irssi-otr, Pidgin and other OTR clients
 - Scripting engine: sandboxed `.hex` scripts add commands, react to events, draw native UI, and call HTTP APIs
 - TOFU certificate pinning, SASL (PLAIN / SCRAM-SHA-256 / SCRAM-SHA-512 / EXTERNAL / ECDSA-NIST256P-CHALLENGE), client certificates
 - DCC SEND/CHAT, including TLS-encrypted SSEND/SCHAT. RESUME support for file transfers and IPv6 support

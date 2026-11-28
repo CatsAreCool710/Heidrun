@@ -30,7 +30,7 @@ make install
 
 ## 2. Load the module
 
-From Heydrun, in the conversation for your ZNC network, either for every network on your ZNC account:
+From Heydrun, in the server buffer for your ZNC network, either for every network on your ZNC account:
 
 ```
 /msg *status loadmod --type=user push
@@ -51,7 +51,7 @@ If you have a push app that works with UnifiedPush, such as ntfy, Heydrun can do
 1. Turn on **Push notifications** in Settings, IRC.
 2. While connected to ZNC, open the network's settings. Under Connection, with Server type at ZNC or Detect automatically, choose **Set up push notifications**.
 
-Heydrun asks your push app for an address and sends znc-push the settings: the url service, that address with a random key only this phone knows, and pushing only while no client is connected. ZNC's answers appear in the `*push` conversation.
+Heydrun asks your push app for an address and sends znc-push the settings: the url service, that address with a random key only this phone knows, and pushing only while no client is connected. ZNC's answers appear in the `*push` query.
 
 These pushes pass through your push app's server unencrypted, unlike soju's and Ergo's, so Heydrun asks only for who and where: the notification says "alice mentioned you in #rust" without the message. Your push app's address alone isn't enough to fake one, because pushes without the key are ignored. The key is part of the address ZNC posts to, which ZNC and the push server can see, so anyone who can read those could send false alerts, though never read your messages.
 
@@ -90,7 +90,7 @@ Other conditions you may want:
 
 - `/msg *push set highlight word another` adds words that count as a mention, besides your nick.
 - `/msg *push set away_only yes` pushes only while you're marked away.
-- `/msg *push set last_notification 300` waits at least this many seconds between pushes for the same conversation. 300 is the default.
+- `/msg *push set last_notification 300` waits at least this many seconds between pushes for the same buffer. 300 is the default.
 
 ## 7. Test it
 
@@ -98,7 +98,7 @@ Other conditions you may want:
 /msg *push send test
 ```
 
-A notification saying "test" should arrive from ntfy, or, set up the quick way, one from Heydrun. If it doesn't, `/msg *push set debug on` makes the module report what it tried, in the `*push` conversation.
+A notification saying "test" should arrive from ntfy, or, set up the quick way, one from Heydrun. If it doesn't, `/msg *push set debug on` makes the module report what it tried, in the `*push` query.
 
 ## Turning it off
 

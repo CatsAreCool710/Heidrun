@@ -17,9 +17,9 @@ Heydrun's first release under its own name: HexDroid, taken rather too far for s
 - Every message has screen reader actions: reply, react, copy, open each link, nick and channel. Failed sends say "Not delivered" and offer Send again; deleting asks first. Jumps move screen reader focus too.
 - Every button, symbol and status has a spoken name; unread counts, mentions, nick modes, away, encryption and reply quotes are read in words; screens, sheets and dialogs announce themselves; headings, list positions, expand and collapse, and disabled states are all reported. Bullets, which screen readers read as "bullet", are gone from what's shown.
 - The script editor, intro tour, setup steps, colour picker, channel list, log search and transfers were reworked for screen readers.
-- The intro tour is interactive, as SandFly's tutorial is: some steps ask you to open the conversation list and close it, type in the message field, and open More actions and close it, and go on once you have. Each step is spoken, with Done after a task, and the screen stays usable throughout, for sighted users and screen readers alike.
-- Back closes the conversation list instead of leaving the app with it open.
-- Messages also have Copy, Custom reaction and Delete in their actions menu; conversations and tabs have Close; people in the user list have Open private chat, Whois and Mention. A refused message shows a notice with Send again.
+- The intro tour is interactive, as SandFly's tutorial is: some steps ask you to open the buffer list and close it, type in the message field, and open More actions and close it, and go on once you have. Each step is spoken, with Done after a task, and the screen stays usable throughout, for sighted users and screen readers alike.
+- Back closes the buffer list instead of leaving the app with it open.
+- Messages also have Copy, Custom reaction and Delete in their actions menu; buffers and tabs have Close; people in the nicklist have Open query, Whois and Mention. A refused message shows a notice with Send again.
 - Drop-downs say whether they're open and which choice is current, settings switches are read with their description, fields with a limit count their characters, and every IRC colour has a name. Focus returns to what opened a sheet when it closes.
 - The dividers beside the side panes are named and adjust like a slider, with Wider and Narrower actions.
 - Password fields have a Show button and follow Android's Show passwords; the overflow menu's rows are full size; away nicks and two icons keep full contrast.
@@ -68,7 +68,7 @@ Heydrun's first release under its own name: HexDroid, taken rather too far for s
 ### soju and Ergo
 - soju: manage its networks from the Networks screen, load older messages on demand, search its history, and keep your read position in step with other devices.
 - Upload a file from the message field on servers that offer it, such as soju and Ergo.
-- Detach from a channel through ZNC or soju, with `/detach`, More actions or, with a screen reader, the channel's actions in the conversation list: the bouncer stays in it and keeps its history, and `/join` brings it back. soju also gets older read markers through soju.im/read, and file uploads check what types the server takes before sending.
+- Detach from a channel through ZNC or soju, with `/detach`, More actions or, with a screen reader, the channel's actions in the buffer list: the bouncer stays in it and keeps its history, and `/join` brings it back. soju also gets older read markers through soju.im/read, and file uploads check what types the server takes before sending.
 - On a soju that offers soju.im/client-cert, Use this phone's certificate for soju, in the network's settings, asks soju to remember the certificate Heydrun connects with, so SASL EXTERNAL can replace the password.
 - Ergo: `/persistence` shows or sets always-on, and after push is set up Heydrun says how to turn it on if Ergo wouldn't push otherwise.
 

@@ -1,20 +1,20 @@
 # Encryption
 
-IRC servers can read everything you send. Heydrun can encrypt a channel or private conversation end to end, so only the people taking part can read it. The server still sees who is talking, when, and in which channel.
+IRC servers can read everything you send. Heydrun can encrypt a channel or query end to end, so only the people taking part can read it. The server still sees who is talking, when, and in which channel.
 
-Encryption is set up for each conversation separately. Open the conversation, then choose Secure Chat from the More actions menu. Once a conversation is encrypted, a lock button appears at the start of the message field, which opens the same screen. Each encrypted message starts with [encrypted], [encrypted, forward secret], [Off-the-Record] or [weak encryption], so you can hear how it was sent. Messages read aloud start with the same words.
+Encryption is set up for each channel or query separately. Open it, then choose Secure Chat from the More actions menu. Once it's encrypted, a lock button appears at the start of the message field, which opens the same screen. Each encrypted message starts with [encrypted], [encrypted, forward secret], [Off-the-Record] or [weak encryption], so you can hear how it was sent. Messages read aloud start with the same words.
 
 Heydrun supports four kinds of encryption. +AGE, +AGM and FiSH are the same as HexDroid's, so they work between Heydrun and HexDroid users; Off-the-Record works with irssi-otr, Pidgin and other OTR clients.
 
-Only one encrypts a conversation at a time. +AGE comes first when it's on, then Off-the-Record while a conversation is on, then a saved +AGM or FiSH key. A saved key is kept while +AGE or Off-the-Record is in use, and used again once they're off.
+Only one encrypts a channel or query at a time. +AGE comes first when it's on, then Off-the-Record while one is running, then a saved +AGM or FiSH key. A saved key is kept while +AGE or Off-the-Record is in use, and used again once they're off.
 
-## +AGE: automatic, for private conversations
+## +AGE: automatic, for queries
 
 +AGE needs no shared key. Each person has an identity, and keys are exchanged automatically once both sides have +AGE turned on. Keys keep changing as you talk, so a key stolen later can't decrypt earlier messages (forward secrecy).
 
 To use it:
 
-1. Open Secure Chat in the conversation and choose Turn on +AGE. The other person does the same.
+1. Open Secure Chat in the query and choose Turn on +AGE. The other person does the same.
 2. The first time Heydrun sees the other person's identity, it remembers it (trust on first use).
 3. To be sure you're talking to the right person, compare safety numbers. Secure Chat shows yours under Your +AGE safety number, with Copy safety number, and theirs under This contact. Compare them by another route, such as a phone call, then choose Mark verified.
 
@@ -28,7 +28,7 @@ If someone's identity changes later, Heydrun doesn't accept it silently. It tell
 
 ## +AGM: a shared key, for channels
 
-+AGM uses one random key that everyone in the conversation shares. Anyone with the key can read and send messages.
++AGM uses one random key that everyone in the channel or query shares. Anyone with the key can read and send messages.
 
 1. Open Secure Chat and choose Generate key.
 2. Choose Reveal key to share, and give the key to the others privately, not in the channel.
@@ -40,13 +40,13 @@ The same can be done with commands: `/agm-key gen`, `/agm-key set`, `/agm-key cl
 
 +AGM also works with desktop clients. HexDroid's plugins for HexChat, irssi and WeeChat are in the [aes-client-plugins](https://github.com/CatsAreCool710/Heydrun/tree/main/aes-client-plugins) folder, each with instructions.
 
-## Off-the-Record (OTR), for private conversations with other clients
+## Off-the-Record (OTR), for queries with other clients
 
-Off-the-Record (OTR versions 2 and 3) is the encryption irssi-otr, Pidgin, WeeChat's OTR script and many other clients use for private conversations. There's nothing to set up beforehand. In Secure Chat choose OTR, then Start Off-the-Record, or type `/otr init`; the other person's client answers by itself. If they start one, Heydrun answers too. Each conversation gets fresh keys, so it stays private even if your key is taken later.
+Off-the-Record (OTR versions 2 and 3) is the encryption irssi-otr, Pidgin, WeeChat's OTR script and many other clients use for queries. There's nothing to set up beforehand. In Secure Chat choose OTR, then Start Off-the-Record, or type `/otr init`; the other person's client answers by itself. If they start one, Heydrun answers too. Each conversation gets fresh keys, so it stays private even if your key is taken later.
 
-To be sure you're talking to the right person, either compare fingerprints, shown in Secure Chat or with `/otr info`, over some other channel and then switch on "I've checked their fingerprint" (`/otr trust`); or ask a question only they can answer (`/otr authq Where did we meet? at the station`). They're asked to answer in their client, and if the answers match, each of you is marked as verified. When someone asks you, the question appears in the conversation and in Secure Chat, where you can answer, or answer with `/otr auth` and the answer.
+To be sure you're talking to the right person, either compare fingerprints, shown in Secure Chat or with `/otr info`, over some other channel and then switch on "I've checked their fingerprint" (`/otr trust`); or ask a question only they can answer (`/otr authq Where did we meet? at the station`). They're asked to answer in their client, and if the answers match, each of you is marked as verified. When someone asks you, the question appears in the query and in Secure Chat, where you can answer, or answer with `/otr auth` and the answer.
 
-End it with End Off-the-Record or `/otr finish`. If the other person ends it, nothing you type is sent until you end it too, or start again, so a message meant to be private never goes out unencrypted. Off-the-Record lasts while Heydrun is running; reconnecting keeps it, and a conversation restarts by itself if one side lost it. Messages a bouncer plays back from an earlier OTR conversation can't be read, and are skipped.
+End it with End Off-the-Record or `/otr finish`. If the other person ends it, nothing you type is sent until you end it too, or start again, so a message meant to be private never goes out unencrypted. Off-the-Record lasts while Heydrun is running; reconnecting keeps it, and an Off-the-Record conversation restarts by itself if one side lost it. Messages a bouncer plays back from an earlier OTR conversation can't be read, and are skipped.
 
 Heydrun uses [otr4j](https://github.com/jitsi/otr4j) for OTR, under the Apache License 2.0.
 
@@ -58,19 +58,19 @@ For FiSH, you and the other person type the same Passphrase. Use at least 12 cha
 
 ## Messages that weren't encrypted
 
-In a conversation with encryption on, a message someone sent without it is marked with an open padlock and [not encrypted], which screen readers say first. It may be from someone without the key, or a client that isn't set up for it. Anyone on the network could read it, and could have written it.
+In a channel or query with encryption on, a message someone sent without it is marked with an open padlock and [not encrypted], which screen readers say first. It may be from someone without the key, or a client that isn't set up for it. Anyone on the network could read it, and could have written it.
 
 ## Turning encryption off
 
-In Secure Chat, choose Clear to remove the key, Turn off +AGE, or End Off-the-Record. Messages in that conversation are then sent unencrypted, unless another kind is still set up.
+In Secure Chat, choose Clear to remove the key, Turn off +AGE, or End Off-the-Record. Messages there are then sent unencrypted, unless another kind is still set up.
 
-## Scripts and encrypted conversations
+## Scripts and encrypted buffers
 
-Scripts see encrypted conversations as you do, so a script such as translate works there too. To keep them out, turn off **Scripts can read encrypted messages** in Settings, Privacy. Scripts then see none of the messages you send or receive in a conversation with a key, +AGE or Off-the-Record, so none can copy them anywhere. Commands you type there still reach scripts.
+Scripts see encrypted channels and queries as you do, so a script such as translate works there too. To keep them out, turn off **Scripts can read encrypted messages** in Settings, Privacy. Scripts then see none of the messages you send or receive in a channel or query with a key, +AGE or Off-the-Record, so none can copy them anywhere. Commands you type there still reach scripts.
 
-## Chat logs and encrypted conversations
+## Chat logs and encrypted buffers
 
-When logging is on, messages in encrypted conversations are written to the chat logs as readable text, like any other. Anyone who gets hold of your logs can read them. To keep them out, turn off **Log encrypted messages** in Settings, Logging. They then won't be in the scrollback when you reopen Heydrun, though a server or bouncer that keeps history can still send them again.
+When logging is on, messages in encrypted channels and queries are written to the chat logs as readable text, like any other. Anyone who gets hold of your logs can read them. To keep them out, turn off **Log encrypted messages** in Settings, Logging. They then won't be in the scrollback when you reopen Heydrun, though a server or bouncer that keeps history can still send them again.
 
 ## How it works
 

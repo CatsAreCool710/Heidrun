@@ -652,7 +652,7 @@ callbacks.
 - A script only affects buffers/networks via `echo`/`msg`/`raw`, and UI via
   `view`/`sidebar`.
 - With **Scripts can read encrypted messages** off (Settings, Privacy), `on TEXT`,
-  `on NOTICE` and `on INPUT` don't fire for messages in an encrypted conversation.
+  `on NOTICE` and `on INPUT` don't fire for messages in an encrypted channel or query.
   Commands typed there still reach `on INPUT`.
 - Bundled scripts ship **disabled**; the user opts in from the Scripts screen.
   Editing a bundled script in-app preserves your edits across app updates; unedited

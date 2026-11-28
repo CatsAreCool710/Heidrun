@@ -68,16 +68,16 @@ Messages that mention you are read with "Mentions you", and marked on screen wit
 - **Read messages aloud**: speaks new messages in the buffer on screen, while Heydrun is open. Messages fetched from history aren't read. Once it's on:
   - **Also read joins, parts, nick changes and other events**: off by default. Only events shown in the chat are read.
   - **Also read your own messages and actions**.
-  - **Summarise busy conversations**: off by default. When lines come faster than they can be read, Heydrun reads a count once it quiets down, such as "12 more messages in #linux", instead of every line. Mentions are always read.
-- **Each buffer's own choice**: in a channel's or private conversation's settings, or with `/chanset speech`, **Read aloud** can follow the app setting, read all messages, read only mentions (channels), or be off. So a busy channel can read only mentions while private conversations read everything.
+  - **Summarise busy buffers**: off by default. When lines come faster than they can be read, Heydrun reads a count once it quiets down, such as "12 more messages in #linux", instead of every line. Mentions are always read.
+- **Each buffer's own choice**: in a channel's or query's settings, or with `/chanset speech`, **Read aloud** can follow the app setting, read all messages, read only mentions (channels), or be off. So a busy channel can read only mentions while queries read everything.
 
 Connection alerts, such as a lost or restored connection, are spoken once, not repeated. They're spoken even with reading aloud off, and so are the results of a command you type, such as `/find` finding nothing.
 
 ### Spoken alerts
 
 - **Speak with**: Screen reader uses your screen reader's voice. Text-to-speech uses Android's speech engine at the accessibility volume. Android 16 deprecated the way apps ask a screen reader to speak, so if your screen reader ever stops reading new messages, choose Text-to-speech.
-- **Announce mentions from other conversations**: off by default. While Heydrun is open, mentions and private messages from buffers you aren't looking at are read, such as "alice in #rust: hi", with their sound.
-- **Someone typing**: off by default. When someone starts typing to you in a private conversation while Heydrun is open, play a soft sound, say "alice is typing", or both. Only some servers and apps send typing notices. Each buffer, channels included, can choose its own in its settings or with `/chanset typing sound`.
+- **Announce mentions from other buffers**: off by default. While Heydrun is open, mentions and private messages from buffers you aren't looking at are read, such as "alice in #rust: hi", with their sound.
+- **Someone typing**: off by default. When someone starts typing to you in a query while Heydrun is open, play a soft sound, say "alice is typing", or both. Only some servers and apps send typing notices. Each buffer, channels included, can choose its own in its settings or with `/chanset typing sound`.
 
 ### Vision
 
@@ -111,7 +111,7 @@ Each chat action's key can be changed: activate one, press the new keys, and Sav
 
 Heydrun can play a short sound and a vibration for what happens in the buffer on screen: new messages, your own messages, actions, notices, private messages, mentions, highlight words, joins, parts and kicks, quits, someone typing, and connecting and disconnecting. Being kicked, invites, file and chat offers, and people on your notify list coming online or going offline sound wherever you are in Heydrun; nick and topic changes only in the buffer on screen. Turn them on in Settings, Notifications, under While Heydrun is open, with **In-app sounds** and **In-app vibration**. Each event has its own sound switch with **Play** and **Change**, and its own vibrate switch with **Preview**, so something can vibrate without a sound or sound without vibrating. **Sound volume** set to Accessibility volume makes the sounds follow your screen reader's volume, and play even when your phone is on vibrate or silent.
 
-A mention of your nick has irssi-sound's hilight sound; a highlight word has its own, two quick rising chirps, so you can tell which it was. While Heydrun is open, mentions and private messages in other conversations play the app's own sounds at the same volume too. While it isn't, their notifications follow Android's ringer and Do Not Disturb by default, as other apps' do; set **Notification sounds in the background**, under Notifications, to **At Heydrun's sound volume** to hear them at your screen reader's volume through silent mode and Do Not Disturb. Losing a connection, a failed login, being kicked or invited, your notify list and failed transfers notify while Heydrun isn't open. The sounds Android plays for notifications are separate from the in-app ones, and are changed in Notification categories, network by network; [Changing sounds](reference.md#changing-sounds) walks through it. The [settings reference](reference.md#how-sounds-and-notifications-work) explains it all.
+A mention of your nick has irssi-sound's hilight sound; a highlight word has its own, two quick rising chirps, so you can tell which it was. While Heydrun is open, mentions and private messages in other buffers play the app's own sounds at the same volume too. While it isn't, their notifications follow Android's ringer and Do Not Disturb by default, as other apps' do; set **Notification sounds in the background**, under Notifications, to **At Heydrun's sound volume** to hear them at your screen reader's volume through silent mode and Do Not Disturb. Losing a connection, a failed login, being kicked or invited, your notify list and failed transfers notify while Heydrun isn't open. The sounds Android plays for notifications are separate from the in-app ones, and are changed in Notification categories, network by network; [Changing sounds](reference.md#changing-sounds) walks through it. The [settings reference](reference.md#how-sounds-and-notifications-work) explains it all.
 
 The vibrations use textures TalkBack doesn't, so they stand out from its taps: a message is a knock, a mention two strong knocks and a thud, a highlight word two knocks and a rise, a private message a swirl and two knocks, a join a thud that settles, a part or kick a swell into a thud, and a quit a fall between two thuds. With a screen reader on, Preview waits for its own tap to finish first.
 
@@ -123,19 +123,19 @@ The vibrations use textures TalkBack doesn't, so they stand out from its taps: a
 - Connection status is announced as it changes.
 - Drop-down fields say whether they're expanded or collapsed, and the current choice in their list is read as selected.
 - Settings switches are read with their description, as one item.
-- Each conversation in the conversation list, and each conversation tab, has **Close** in its actions menu, rather than a separate button after it.
-- Each person in the user list has **Open private chat**, **Whois** and **Mention** in its actions menu; double-tap for everything else.
-- When a sheet or menu closes, focus goes back to what opened it: the message, the person in the user list, the channel tools button, or the message field after choosing a colour or emoji.
+- Each buffer in the buffer list, and each tab in the buffer bar, has **Close** in its actions menu, rather than a separate button after it.
+- Each person in the nicklist has **Open query**, **Whois** and **Mention** in its actions menu; double-tap for everything else.
+- When a sheet or menu closes, focus goes back to what opened it: the message, the person in the nicklist, the channel tools button, or the message field after choosing a colour or emoji.
 - Fields with a length limit say how much is used, such as "37 of 200 characters". Password fields have a **Show** button, and follow Android's Show passwords setting.
 - Each file transfer, and each file or chat offer, is one item, saying whether it's incoming or outgoing.
 
 ## Reordering
 
-Networks can be dragged into a different order. With a screen reader, use the **Move up** and **Move down** actions instead. They're on each network on the Networks screen, and on the drag handles in the conversation list.
+Networks can be dragged into a different order. With a screen reader, use the **Move up** and **Move down** actions instead. They're on each network on the Networks screen, and on the drag handles in the buffer list.
 
 The floating chat window has **Smaller** and **Larger** actions to resize it.
 
-The dividers beside the side panes, in landscape and with the side nicklist in portrait, are named **Resize conversation list** and **Resize user list**. They adjust like a slider (in TalkBack, swipe up or down, or use the volume keys), and have **Wider** and **Narrower** actions.
+The dividers beside the side panes, in landscape and with the side nicklist in portrait, are named **Resize buffer list** and **Resize nicklist**. They adjust like a slider (in TalkBack, swipe up or down, or use the volume keys), and have **Wider** and **Narrower** actions.
 
 ## Typing
 
@@ -203,4 +203,4 @@ Almost everything in Heydrun's menus is also a slash command, which can be quick
 
 ## The intro tour
 
-The intro tour goes through the main screens one step at a time, as SandFly's tutorial does. Some steps ask you to do something in the app itself: open the conversation list and close it, type in the message field, and open More actions and close it. The step waits until you have, says "Done", and goes on. Each step is read out as it starts, such as "Step 3 of 13: Conversation list. Open the list…", and a step you haven't done yet is read again after 25 seconds, three times at most. The screen stays usable while the tour runs. The step's card, read first, has Back, Next (or Skip step for a step that asks for something) and End tour. With a keyboard, Page Down goes on, Page Up goes back, and Escape ends the tour. Start it again from Settings, with Start tour.
+The intro tour goes through the main screens one step at a time, as SandFly's tutorial does. Some steps ask you to do something in the app itself: open the buffer list and close it, type in the message field, and open More actions and close it. The step waits until you have, says "Done", and goes on. Each step is read out as it starts, such as "Step 3 of 13: Buffer list. Open the list…", and a step you haven't done yet is read again after 25 seconds, three times at most. The screen stays usable while the tour runs. The step's card, read first, has Back, Next (or Skip step for a step that asks for something) and End tour. With a keyboard, Page Down goes on, Page Up goes back, and Escape ends the tour. Start it again from Settings, with Start tour.

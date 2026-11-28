@@ -26,7 +26,7 @@ If your server supports it, Push notifications can tell you about messages witho
 
 - Check that Android allows Heydrun to show notifications, in Android's settings for the app.
 - Check Show notifications, Mentions and highlight words, and Private messages in Settings, Notifications, under Alerts.
-- You don't get a notification for messages in the conversation you have open on screen.
+- You don't get a notification for messages in the buffer you have open on screen.
 - To be notified when a word other than your nick is said, add it under Highlights.
 
 ## My nick is taken

@@ -6,7 +6,7 @@ Heydrun is built and tested with TalkBack, for screen reader and braille users f
 
 - New messages read aloud through the screen reader or a voice of its own, in the wording you choose, per buffer, with busy buffers summarised. Mentions from other buffers and someone typing can be announced.
 - Messages read the same when swiped to or on a braille display, with Brief wording and emoji counted or left out. Days and the first unread are headings; mentions are marked.
-- Every message has screen reader actions, as do conversations and the people in the user list. Every control has a spoken name, and focus follows you when you jump and comes back when a sheet closes.
+- Every message has screen reader actions, as do buffers and the people in the nicklist. Every control has a spoken name, and focus follows you when you jump and comes back when a sheet closes.
 - irssi-style keys and commands, on Ctrl so they don't clash with screen readers, Ctrl+Shift+1 to Ctrl+Shift+0 to read recent messages, and every shortcut adjustable and listed in Android's shortcuts list (Meta+/).
 - Sounds and a distinct vibration for each event, each with its own switch and preview.
 - High contrast themes, text up to 200%, Atkinson Hyperlegible, bold text, shapes before nicks, captions for sounds, a flash and the camera light for mentions, and larger touch targets.
@@ -17,7 +17,7 @@ Heydrun is built and tested with TalkBack, for screen reader and braille users f
 - Stormux, home of Heydrun's support channel, is set up already, along with other popular networks.
 - Log in with SASL: PLAIN, SCRAM-SHA-256, SCRAM-SHA-512, EXTERNAL, which uses a client certificate, or an ECDSA key kept on the phone (ECDSA-NIST256P-CHALLENGE). Heydrun can make a certificate for each network.
 - Connect through a SOCKS proxy or Tor, including .onion addresses.
-- Use a ZNC or soju bouncer, with history replay and a separate history for each device. With soju, manage its networks from the app, load older messages, and keep your read position in step across devices; Ergo servers can keep you always on without a bouncer. With ZNC, choose per network whether to play back missed messages, everything ZNC kept, or neither; private conversations are played back too, your messages from other devices show up, and buffextras' joins and parts show as events. See [Bouncers](reference.md#bouncers).
+- Use a ZNC or soju bouncer, with history replay and a separate history for each device. With soju, manage its networks from the app, load older messages, and keep your read position in step across devices; Ergo servers can keep you always on without a bouncer. With ZNC, choose per network whether to play back missed messages, everything ZNC kept, or neither; queries are played back too, your messages from other devices show up, and buffextras' joins and parts show as events. See [Bouncers](reference.md#bouncers).
 - Open `irc://` and `ircs://` links from other apps.
 - Stay connected in the background, reconnect automatically, and reconnect after your phone restarts.
 - Push notifications through UnifiedPush, on servers that support it, so you can get messages without staying connected. With ZNC, the znc-push module does the same; see [Push notifications through ZNC](znc-push.md).
@@ -27,7 +27,7 @@ Heydrun is built and tested with TalkBack, for screen reader and braille users f
 - Channels, private messages, notices and actions.
 - Replies, emoji reactions and message deletion, on servers that support them, and Send again for a message the server refused.
 - Upload a file from the message field, on servers that offer it, such as soju and Ergo.
-- Search one conversation with `/find`, or every conversation on a network with `/gsearch`.
+- Search one buffer with `/find`, or every buffer on a network with `/gsearch`.
 - Search the saved logs, and a soju bouncer's history, from More actions, Search logs: in this buffer, this network, or everywhere. Each result shows its line with the lines around it, and opens the buffer at that line.
 - A list of the messages that mention you, with `/mentions`.
 - Nick completion with Tab, and command suggestions as you type `/`.
@@ -44,7 +44,7 @@ Heydrun supports a wide range of IRCv3 features, including chat history, read ma
 ## Security and privacy
 
 - TLS by default, with a warning before any unencrypted connection.
-- End-to-end encryption for channels and private messages: +AGE, +AGM and FiSH, and Off-the-Record (OTR) for private conversations with irssi-otr, Pidgin and other OTR clients. See [Encryption](encryption.md).
+- End-to-end encryption for channels and private messages: +AGE, +AGM and FiSH, and Off-the-Record (OTR) for queries with irssi-otr, Pidgin and other OTR clients. See [Encryption](encryption.md).
 - About, Licences lists Heydrun's licence and those of every library, font and sound it includes.
 - Trust on first use for self-signed certificates.
 - No ads, no trackers, no account. See [Privacy](privacy.md).

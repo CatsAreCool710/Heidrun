@@ -48,11 +48,11 @@ To join a channel every time you connect, add it to the network's Auto-join Chan
 
 ## Talk to someone privately
 
-Type `/query nick`, or `/msg nick message`. Each private conversation gets its own buffer.
+Type `/query nick`, or `/msg nick message`. Each query gets its own buffer.
 
-## Move between conversations
+## Move between buffers
 
-The conversation list holds every server, channel and private conversation you have open. Each one says how many messages are unread and whether you were mentioned.
+The buffer list holds every server, channel and query you have open. Each one says how many messages are unread and whether you were mentioned.
 
 ## Log in to your account
 

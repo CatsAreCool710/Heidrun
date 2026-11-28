@@ -9,7 +9,7 @@ This page lists everything Heydrun stores and everything it sends, and where.
 - Your networks and settings, including passwords you save for networks.
 - Encryption keys and the identities of people you talk to with +AGE.
 - Certificates Heydrun makes for logging in with SASL EXTERNAL.
-- Chat logs, if you turn on logging. Logging is off by default. Logs are kept in Heydrun's own storage, or in a folder you choose, for as long as you set under Retention days. Messages in encrypted conversations are logged as readable text unless you turn off Log encrypted messages.
+- Chat logs, if you turn on logging. Logging is off by default. Logs are kept in Heydrun's own storage, or in a folder you choose, for as long as you set under Retention days. Messages in encrypted channels and queries are logged as readable text unless you turn off Log encrypted messages.
 
 These stay on your phone unless you export a backup or logs yourself. Uninstalling Heydrun deletes them, except logs saved to a folder you chose.
 
@@ -17,7 +17,7 @@ These stay on your phone unless you export a backup or logs yourself. Uninstalli
 
 Heydrun connects only to the IRC servers you set up, or through the proxy you choose. The server, and the people you chat with, can see:
 
-- Your messages, unless the conversation is [encrypted](encryption.md).
+- Your messages, unless the channel or query is [encrypted](encryption.md).
 - Your nick, username and real name. By default, the username is `heydrun` and the real name is "Heydrun IRC for Android". You can change both for each network.
 - Your IP address, unless you connect through a proxy, Tor or a bouncer.
 - Your account name and password, if you log in. They're sent only to the server, over TLS when TLS is on.

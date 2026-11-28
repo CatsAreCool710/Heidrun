@@ -160,7 +160,8 @@ internal fun IrcViewModel.isDndAllowed(nick: String): Boolean =
 /** /dnd [args] in [currentKey]: returns the line to show there. */
 internal fun IrcViewModel.dndCommand(args: String): String =
     when (val r = parseDnd(args, System.currentTimeMillis())) {
-        is DndRequest.Toggle -> setDnd(if (dndActive()) null else DND_UNTIL_OFF, away = r.away || _state.value.settings.dndSetAway)
+        // With -a it always turns on (setting away), rather than off when it's already on.
+        is DndRequest.Toggle -> setDnd(if (dndActive() && !r.away) null else DND_UNTIL_OFF, away = r.away || _state.value.settings.dndSetAway)
         is DndRequest.On -> setDnd(r.untilMs, away = r.away || _state.value.settings.dndSetAway)
         DndRequest.Off -> setDnd(null)
         is DndRequest.Allow -> { setDndAllowed(r.nick, true); appContext.getString(R.string.dnd_allowed, r.nick) }

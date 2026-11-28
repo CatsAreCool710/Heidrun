@@ -1802,6 +1802,7 @@
     <string name="vm_backup_saved">백업을 저장했습니다.\n참고: 비밀번호와 인증서는 포함되지 않습니다.</string>
     <string name="vm_backup_failed">백업에 실패했습니다: %1$s</string>
     <string name="vm_restore_no_input">백업 파일을 읽을 수 없습니다</string>
+    <string name="vm_restore_not_backup">Heydrun 백업이 아니거나 손상되었습니다.</string>
     <string name="vm_restore_done">백업을 복원했습니다.\n비밀번호는 복원되지 않으므로 각 네트워크 설정에서 다시 입력하세요.</string>
     <string name="vm_restore_failed">복원에 실패했습니다: %1$s</string>
 

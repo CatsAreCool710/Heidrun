@@ -37,8 +37,18 @@ fun IrcViewModel.restoreBackup(uri: android.net.Uri, passphrase: String?, withou
     }
     viewModelScope.launch(Dispatchers.IO) {
         val result = runCatching {
-            val json = appContext.contentResolver.openInputStream(uri)?.use { it.readBytes() }
-                ?.toString(Charsets.UTF_8)
+            // Read with a ceiling: a backup is a few hundred kilobytes, and any file can be picked.
+            val json = appContext.contentResolver.openInputStream(uri)?.use { input ->
+                val out = java.io.ByteArrayOutputStream()
+                val buf = ByteArray(8192)
+                while (true) {
+                    val n = input.read(buf)
+                    if (n < 0) break
+                    if (out.size() + n > MAX_BACKUP_BYTES) throw org.json.JSONException("too large")
+                    out.write(buf, 0, n)
+                }
+                out.toByteArray()
+            }?.toString(Charsets.UTF_8)
                 ?: throw java.io.IOException(appContext.getString(R.string.vm_restore_no_input))
             if (passphrase == null && !withoutPasswords && repo.backupHasEncryptedSecrets(json)) {
                 _state.update { it.copy(restorePassphraseUri = uri.toString(), restorePassphraseWrong = false) }
@@ -105,7 +115,11 @@ fun IrcViewModel.restoreBackup(uri: android.net.Uri, passphrase: String?, withou
             }
             appContext.getString(R.string.vm_restore_done)
         }
-        val msg = result.getOrElse { e -> appContext.getString(R.string.vm_restore_failed, e.message) }
+        // A parse error's message can quote the file, passwords and all, so it's never shown.
+        val msg = result.getOrElse { e ->
+            appContext.getString(R.string.vm_restore_failed,
+                if (e is org.json.JSONException) appContext.getString(R.string.vm_restore_not_backup) else e.message)
+        }
         _state.update {
             it.copy(
                 backupMessage = msg,
@@ -116,3 +130,6 @@ fun IrcViewModel.restoreBackup(uri: android.net.Uri, passphrase: String?, withou
         }
     }
 }
+
+/** The largest file read as a backup: far more than any real one. */
+private const val MAX_BACKUP_BYTES = 16 * 1024 * 1024

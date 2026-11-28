@@ -1802,6 +1802,7 @@
     <string name="vm_backup_saved">Back-up opgeslagen.\nLet op: wachtwoorden en certificaten zitten er niet in.</string>
     <string name="vm_backup_failed">Back-up mislukt: %1$s</string>
     <string name="vm_restore_no_input">Kan het back-upbestand niet lezen</string>
+    <string name="vm_restore_not_backup">Dit is geen Heydrun-back-up, of hij is beschadigd.</string>
     <string name="vm_restore_done">Back-up teruggezet.\nWachtwoorden zijn niet teruggezet, voer ze dus opnieuw in bij de instellingen van elk netwerk.</string>
     <string name="vm_restore_failed">Terugzetten mislukt: %1$s</string>
 

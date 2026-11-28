@@ -1802,6 +1802,7 @@
     <string name="vm_backup_saved">バックアップを保存しました。\n注意: パスワードと証明書は含まれません。</string>
     <string name="vm_backup_failed">バックアップに失敗しました: %1$s</string>
     <string name="vm_restore_no_input">バックアップファイルを読み取れません</string>
+    <string name="vm_restore_not_backup">Heydrun のバックアップではないか、破損しています。</string>
     <string name="vm_restore_done">バックアップを復元しました。\nパスワードは復元されないため、各ネットワークの設定で入力し直してください。</string>
     <string name="vm_restore_failed">復元に失敗しました: %1$s</string>
 

@@ -1802,6 +1802,7 @@
     <string name="vm_backup_saved">Backup gespeichert.\nHinweis: Passwörter und Zertifikate sind nicht enthalten.</string>
     <string name="vm_backup_failed">Backup fehlgeschlagen: %1$s</string>
     <string name="vm_restore_no_input">Die Backup-Datei konnte nicht gelesen werden</string>
+    <string name="vm_restore_not_backup">Das ist keine Heydrun-Sicherung, oder sie ist beschädigt.</string>
     <string name="vm_restore_done">Backup wiederhergestellt.\nPasswörter wurden nicht wiederhergestellt, gib sie in den Einstellungen jedes Netzwerks erneut ein.</string>
     <string name="vm_restore_failed">Wiederherstellung fehlgeschlagen: %1$s</string>
 

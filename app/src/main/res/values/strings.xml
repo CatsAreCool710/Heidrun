@@ -1789,6 +1789,7 @@
     <string name="vm_backup_saved">Backup saved.\nNote: passwords and certificates are not included.</string>
     <string name="vm_backup_failed">Backup failed: %1$s</string>
     <string name="vm_restore_no_input">Unable to read the backup file</string>
+    <string name="vm_restore_not_backup">This isn\'t a Heydrun backup, or it\'s damaged.</string>
     <string name="vm_restore_done">Backup restored.\nPasswords were not restored, so re-enter them in each network\'s settings.</string>
     <string name="vm_restore_failed">Restore failed: %1$s</string>
 

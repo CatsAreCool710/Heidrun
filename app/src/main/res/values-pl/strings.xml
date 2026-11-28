@@ -1802,6 +1802,7 @@
     <string name="vm_backup_saved">Zapisano kopię zapasową.\nUwaga: hasła i certyfikaty nie są w niej zawarte.</string>
     <string name="vm_backup_failed">Tworzenie kopii zapasowej nie powiodło się: %1$s</string>
     <string name="vm_restore_no_input">Nie można odczytać pliku kopii zapasowej</string>
+    <string name="vm_restore_not_backup">To nie jest kopia zapasowa Heydrun albo jest uszkodzona.</string>
     <string name="vm_restore_done">Przywrócono kopię zapasową.\nHasła nie zostały przywrócone, więc wpisz je ponownie w ustawieniach każdej sieci.</string>
     <string name="vm_restore_failed">Przywracanie nie powiodło się: %1$s</string>
 

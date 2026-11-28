@@ -1802,6 +1802,7 @@
     <string name="vm_backup_saved">备份已保存。\n注意：不包含密码和证书。</string>
     <string name="vm_backup_failed">备份失败：%1$s</string>
     <string name="vm_restore_no_input">无法读取备份文件</string>
+    <string name="vm_restore_not_backup">这不是 Heydrun 备份，或者文件已损坏。</string>
     <string name="vm_restore_done">备份已恢复。\n密码不会被恢复，请在各网络的设置中重新输入。</string>
     <string name="vm_restore_failed">恢复失败：%1$s</string>
 

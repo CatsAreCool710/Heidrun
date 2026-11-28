@@ -1802,6 +1802,7 @@
     <string name="vm_backup_saved">Резервная копия сохранена.\nПримечание: пароли и сертификаты не включены.</string>
     <string name="vm_backup_failed">Не удалось создать резервную копию: %1$s</string>
     <string name="vm_restore_no_input">Не удалось прочитать файл резервной копии</string>
+    <string name="vm_restore_not_backup">Это не резервная копия Heydrun, или она повреждена.</string>
     <string name="vm_restore_done">Резервная копия восстановлена.\nПароли не восстановлены, введите их заново в настройках каждой сети.</string>
     <string name="vm_restore_failed">Не удалось восстановить: %1$s</string>
 

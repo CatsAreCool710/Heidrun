@@ -1802,6 +1802,7 @@
     <string name="vm_backup_saved">A mentés elkészült.\nMegjegyzés: a jelszavak és a tanúsítványok nincsenek benne.</string>
     <string name="vm_backup_failed">A mentés nem sikerült: %1$s</string>
     <string name="vm_restore_no_input">A mentésfájl nem olvasható</string>
+    <string name="vm_restore_not_backup">Ez nem Heydrun-biztonsági mentés, vagy sérült.</string>
     <string name="vm_restore_done">A mentés visszaállítva.\nA jelszavak nem álltak vissza, ezért add meg őket újra az egyes hálózatok beállításaiban.</string>
     <string name="vm_restore_failed">A visszaállítás nem sikerült: %1$s</string>
 

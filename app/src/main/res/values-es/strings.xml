@@ -1802,6 +1802,7 @@
     <string name="vm_backup_saved">Copia de seguridad guardada. Nota: no se incluyen las contraseñas ni los certificados.</string>
     <string name="vm_backup_failed">Falló la copia de seguridad: %1$s</string>
     <string name="vm_restore_no_input">No se pudo leer el archivo de copia de seguridad</string>
+    <string name="vm_restore_not_backup">No es una copia de seguridad de Heydrun o está dañada.</string>
     <string name="vm_restore_done">Copia de seguridad restaurada. Las contraseñas no se han restaurado, así que vuelve a introducirlas en los ajustes de cada red.</string>
     <string name="vm_restore_failed">Falló la restauración: %1$s</string>
 

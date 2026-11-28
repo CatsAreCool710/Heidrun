@@ -1802,6 +1802,7 @@
     <string name="vm_backup_saved">Yedek kaydedildi.\nNot: parolalar ve sertifikalar dahil değildir.</string>
     <string name="vm_backup_failed">Yedekleme başarısız: %1$s</string>
     <string name="vm_restore_no_input">Yedek dosyası okunamadı</string>
+    <string name="vm_restore_not_backup">Bu bir Heydrun yedeği değil ya da bozuk.</string>
     <string name="vm_restore_done">Yedek geri yüklendi.\nParolalar geri yüklenmedi, bu yüzden her ağın ayarlarında yeniden girin.</string>
     <string name="vm_restore_failed">Geri yükleme başarısız: %1$s</string>
 

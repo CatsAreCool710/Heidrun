@@ -1802,6 +1802,7 @@
     <string name="vm_backup_saved">تم حفظ النسخة الاحتياطية.\nملاحظة: كلمات المرور والشهادات غير مضمّنة.</string>
     <string name="vm_backup_failed">فشلت النسخة الاحتياطية: %1$s</string>
     <string name="vm_restore_no_input">تعذّرت قراءة ملف النسخة الاحتياطية</string>
+    <string name="vm_restore_not_backup">هذا ليس ملف نسخ احتياطي لـ Heydrun، أو أنه تالف.</string>
     <string name="vm_restore_done">تمت استعادة النسخة الاحتياطية.\nلم تُستعد كلمات المرور، لذا أعد إدخالها في إعدادات كل شبكة.</string>
     <string name="vm_restore_failed">فشلت الاستعادة: %1$s</string>
 

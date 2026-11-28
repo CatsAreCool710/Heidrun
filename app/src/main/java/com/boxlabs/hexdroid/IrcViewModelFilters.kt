@@ -95,6 +95,16 @@ internal enum class HighlightKind { NICK, WORD }
 internal fun IrcViewModel.isHighlight(netId: String, text: String, isPrivate: Boolean, bufferKey: String? = null): Boolean =
     highlightKind(netId, text, isPrivate, bufferKey) != null
 
+/**
+ * Whether a message replying to [replyToMsgId] in [bufferKey] answers one of yours, so it counts
+ * as a mention without your nick in it, as a reply does in Discord and Element.
+ */
+internal fun IrcViewModel.repliesToMine(netId: String, bufferKey: String, replyToMsgId: String?): Boolean {
+    if (replyToMsgId == null) return false
+    val original = _state.value.buffers[bufferKey]?.messages?.lastOrNull { it.msgId == replyToMsgId } ?: return false
+    return isMyNick(netId, original.from)
+}
+
 /** What [text] highlights for on [netId], as [isHighlight] decides it, or null when it doesn't. */
 internal fun IrcViewModel.highlightKind(netId: String, text: String, isPrivate: Boolean, bufferKey: String? = null): HighlightKind? {
     if (isPrivate) return HighlightKind.NICK

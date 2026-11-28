@@ -58,6 +58,8 @@ Your own slash commands. Give each one a name, without the `/`, and the command 
 - **Highlight on nick**: a message containing your nick counts as a mention.
 - **Extra highlight words (one per line)**: other words that count as mentions.
 
+A reply to one of your messages counts as a mention too, with or without your nick in it, on servers that send replies (`+draft/reply`).
+
 ## IRC
 
 - **Ignore list**: hides messages and DCC offers from the nicks you choose, per network. On servers that offer SILENCE (UnrealIRCd, InspIRCd, Hybrid and others), anyone you ignore completely in private, as `/ignore` does by default, is also blocked on the server, so their private messages, notices and invites never reach your phone at all. If the server's list is full, the rest are ignored on your phone only.

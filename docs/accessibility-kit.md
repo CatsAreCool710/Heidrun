@@ -8,9 +8,13 @@ For developers. Heydrun's screens are built from a small set of shared parts, so
 |---|---|---|
 | `SwitchRow`, `CheckRow`, `RadioGroup` | Any on/off, yes/no or one-of-a-few choice | `ui/KitRows.kt` |
 | `KitDialog`, `DialogAction`, `ConfirmDialog`, `InfoDialog` | Every dialog, asking before what's hard to undo, and showing something with only Close | `ui/KitDialogs.kt` |
-| `KitField`, `FieldKind` | Every text field | `ui/KitFields.kt` |
+| `KitButton`, `ButtonStyle`, `ActionRow` | Every button, and every row that does one thing | `ui/KitButtons.kt` |
+| `KitField`, `FieldKind`, `Modifier.fieldError` | Every text field, and the error of one that can't be a `KitField` | `ui/KitFields.kt` |
 | `Heading`, `MenuButton`, `ActionsMenuButton`, `Refocus` | Section titles, menus, keeping focus in place | `ui/KitStructure.kt` |
-| `feedback()` | Telling the user what happened | `IrcViewModelFeedback.kt` |
+| `feedback()`, `LocalFeedback` | Telling the user what happened, from the view model or a screen | `IrcViewModelFeedback.kt`, `ui/KitStructure.kt` |
+| `copyText()` | Copying, with keys and passwords marked sensitive | `ui/KitStructure.kt` |
+| `bufferKey`, `splitBufferKey`, `NetConnState.fold`, `sameName` | Buffer keys, and comparing names by the server's CASEMAPPING | `UiState.kt`, `IrcViewModelUsers.kt` |
+| `launchLogged` | Background sends and saves, failures logged rather than lost | `IrcViewModelLaunch.kt` |
 | `focusHighlight`, `secretTransformation`, `dropdownSemantics` | Already shared, used by the parts above | `ui/TvFocus.kt`, `ui/SecretField.kt`, `ui/DropdownSemantics.kt` |
 
 ## Rules
@@ -49,11 +53,13 @@ For developers. Heydrun's screens are built from a small set of shared parts, so
 
 **Say when a switch depends on another.** `disabledReason = stringResource(R.string.kit_turn_on_first, …)` names the switch to turn on first.
 
+**Compare names as the server does.** Nicks and channels are equal when the server says so: under rfc1459, `[` is `{`'s capital. Use `sameName`, `casefoldText` or `NetConnState.fold`, never `lowercase()` or `ignoreCase`, for a name a user typed or saved.
+
 **Exceptions.** Five things aren't the kit's, because they don't fit it: the paste guard, the encryption panel, key capture, the account registration flow, and three rows with content of their own (channel modes, a network's compact switches, a script's row). `AccessibilityKitTest` lists them by file with the reason, and fails on any new hand-built dialog or switch row.
 
 ## Checking
 
-Unit tests guard what the kit can't: `AccessibilityKitTest` (dialogs and rows are the kit's), `SettingsSearchTest` (every settings switch can be searched), `CommandHintsTest` (every command Heydrun handles has a hint), `TranslationsTest` (every language has every string, with the same arguments, and every string is used) and `SettingsRoundTripTest` (every setting is saved).
+Unit tests guard what the kit can't: `AccessibilityKitTest` (dialogs, rows, buttons and fields are the kit's, field errors are read, no deprecated announcements, keys built in one place), `SettingsSearchTest` (every settings switch can be searched), `CommandHintsTest` (every command Heydrun handles has a hint), `OnePlaceTest` (copying, toasts and background work each in one place), `CaseMappingTest`, `TranslationsTest` (every language has every string, with the same arguments, and every string is used) and `SettingsRoundTripTest` (every setting is saved).
 
 Test with Google TalkBack, Samsung TalkBack on One UI, SandFly, and Jieshuo with actions in its menu both off and on, with a braille display, and with a keyboard.
 

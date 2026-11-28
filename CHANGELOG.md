@@ -138,6 +138,12 @@ Heydrun's first release under its own name: HexDroid, taken rather too far for s
 - A Licences screen in About lists Heydrun's licence and those of every library, font and sound it includes, each readable in full.
 - Upload as a paste goes to the paste service (pastebin.cloud by default) instead of the network's file host, which asked for a login on servers where you were not authenticated. Clearing the paste service setting uses the file host again.
 
+- Nicks on the notify list and the ignore list, and DCC offers, are matched as the server matches them, so an entry saved as `foo{m}` now matches `Foo[m]` on servers where those are one nick.
+- A client certificate's key password was shown as it was typed; it's hidden now, with Show to check it.
+- The copied +AGM key and Blowfish passphrase are marked sensitive, so Android 13 and later leave them out of the clipboard preview.
+- Ten fields with an error, among them the port, the welcome nick, the paste service and registration's, read that error on reaching them, not only "Invalid input".
+- Moving a network in the list says where it went in a way every screen reader hears, instead of through an announcement Android 16 deprecates.
+- Outlined buttons on cards, such as the setup's Allow, have an outline that can be seen.
 ## [1.7.9] 2026-11-23
 - A network's webpush capability, in its advanced capabilities, wasn't kept, so it was always on, and had no switch; it has both now.
 - The chat bubble's buttons showed no focus outline.

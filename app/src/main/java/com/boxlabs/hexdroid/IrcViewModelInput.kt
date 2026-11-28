@@ -503,6 +503,14 @@ private suspend fun IrcViewModel.runSingleInput(
                 return
             }
 
+            in LINK_COMMANDS -> {
+                // The Links list; see IrcViewModelLinks.kt.
+                linkCommand(cmd, cmdLine.substringAfter(' ', ""))?.let {
+                    append(currentKey, from = null, text = "*** " + it, isLocal = true, doNotify = false)
+                }
+                return
+            }
+
             in SPEECH_COMMANDS -> {
                 // Speech commands; see IrcViewModelSpeech.kt.
                 speechCommand(cmd, cmdLine.substringAfter(' ', ""), currentKey)?.let {

@@ -91,6 +91,7 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.boxlabs.hexdroid.openLinks
 import com.boxlabs.hexdroid.openMentions
 import com.boxlabs.hexdroid.R
 import com.boxlabs.hexdroid.UiState
@@ -457,6 +458,8 @@ internal fun ChatTopBar(
                             add(MenuEntry(stringResource(R.string.menu_file_transfers)) { onOverflowExpandedChange(false); onOpenTransfers() })
                             if (viewModel != null) {
                                 add(MenuEntry(stringResource(R.string.menu_search_logs)) { onOverflowExpandedChange(false); onShowLogSearchChange(true) })
+                                // The Links list, as an IRC client's URL catcher.
+                                add(MenuEntry(stringResource(R.string.links_title)) { onOverflowExpandedChange(false); viewModel.openLinks() })
                                 // Mentions and the notify list live in the conversation list's toolbar,
                                 // which tabs at the bottom replace.
                                 if (!isWide && state.settings.networkTabsAtBottom) {

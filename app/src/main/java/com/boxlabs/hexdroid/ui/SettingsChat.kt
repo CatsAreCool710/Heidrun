@@ -190,6 +190,16 @@ item(key = "swipe_to_reply") {
 }
 item(key = "set_24") { SettingToggle(stringResource(R.string.setting_show_topic_bar), s.showTopicBar) { onUpdate { copy(showTopicBar = !showTopicBar) } } }
 item(key = "set_31") { SettingToggle(stringResource(R.string.setting_hide_motd), s.hideMotdOnConnect) { onUpdate { copy(hideMotdOnConnect = !hideMotdOnConnect) } } }
+item(key = "collect_links") {
+    SettingToggle(stringResource(R.string.setting_collect_links), s.collectLinks, description = stringResource(R.string.setting_collect_links_desc)) {
+        onUpdate { copy(collectLinks = !collectLinks) }
+    }
+}
+if (s.collectLinks) item(key = "collect_own_links") {
+    SettingToggle(stringResource(R.string.setting_collect_own_links), s.collectOwnLinks) {
+        onUpdate { copy(collectOwnLinks = !collectOwnLinks) }
+    }
+}
 item(key = "chat_hdr_format") { SettingsSubheading(stringResource(R.string.chat_group_format)) }
 item(key = "set_25") { SettingToggle(stringResource(R.string.setting_show_timestamps), s.showTimestamps) { onUpdate { copy(showTimestamps = !showTimestamps) } } }
 item(key = "set_26") {

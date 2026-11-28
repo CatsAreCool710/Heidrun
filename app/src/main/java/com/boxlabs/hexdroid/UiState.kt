@@ -30,7 +30,7 @@ enum class TypingAlert { OFF, SOUND, SPEAK, BOTH }
 /** Which comings and goings a line records, so runs of them can be folded into one. */
 enum class Presence { JOIN, PART, QUIT }
 
-enum class AppScreen { CHAT, LIST, SETTINGS, NETWORKS, NETWORK_EDIT, TRANSFERS, ABOUT, IGNORE, SCRIPTS, DCC_TRUSTED, MENTIONS }
+enum class AppScreen { CHAT, LIST, SETTINGS, NETWORKS, NETWORK_EDIT, TRANSFERS, ABOUT, IGNORE, SCRIPTS, DCC_TRUSTED, MENTIONS, LINKS }
 
 /**
  * UI-level message model. [id] must be unique within a buffer: it is the LazyColumn key, and
@@ -318,6 +318,10 @@ data class UiSettings(
     val speechIgnore: List<String> = emptyList(),
     /** Scripts may speak (speak), while Heydrun is open and Do not disturb is off. */
     val scriptsCanSpeak: Boolean = true,
+    /** Keep the links people post, for the Links list. Off by default. */
+    val collectLinks: Boolean = false,
+    /** With [collectLinks], keep the links you post too. */
+    val collectOwnLinks: Boolean = false,
     /** Kinds of event line (join, part, quit, nick, topic, kick, mode) not read aloud, with events read. */
     val speechEventsOff: Set<String> = emptySet(),
     /** Read a channel's topic, and who set it, as you join, even with events not read aloud. */
@@ -717,6 +721,18 @@ data class MentionEntry(
     val msgId: String? = null,
 )
 
+/** A link kept for the Links list: what, who, where and when, and the line it came in. */
+data class LinkEntry(
+    val netId: String,
+    val bufferKey: String,
+    val from: String,
+    val url: String,
+    val text: String,
+    val timeMs: Long,
+    /** Server msgid, when the message had one. */
+    val msgId: String? = null,
+)
+
 /** Text held by the paste guard until the user decides how to send it. */
 data class PasteGuardRequest(
     val bufferKey: String,
@@ -863,6 +879,10 @@ data class UiState(
     val pendingShareConfirm: Pair<String, PendingShare>? = null,
     /** Highlights for the Mentions view, newest last. */
     val mentions: List<MentionEntry> = emptyList(),
+    /** Links posted this session, oldest first, when collecting links is on. */
+    val links: List<LinkEntry> = emptyList(),
+    /** What the Links list is filtered by: a buffer, nick or part of a link. */
+    val linksFilter: String = "",
     /** Highlights since the Mentions view was last opened. */
     val unseenMentions: Int = 0,
     /** Text held by the paste guard, or null. */

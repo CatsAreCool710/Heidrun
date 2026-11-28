@@ -89,6 +89,8 @@ internal val IRC_COMMANDS = listOf(
     IrcCommand("lag", "/lag", R.string.cmd_lag),
     IrcCommand("typing", "/typing", R.string.cmd_typing),
     IrcCommand("spell", "/spell [word]", R.string.cmd_spell),
+    IrcCommand("urls", "/urls [filter]", R.string.cmd_urls),
+    IrcCommand("url", "/url [n] | copy [n] | clear", R.string.cmd_url),
     IrcCommand("msg", "/msg <nick> <message>", R.string.cmd_msg),
     IrcCommand("notice", "/notice <target> <text>", R.string.cmd_notice),
     IrcCommand("react", "/react <emoji> [n]", R.string.cmd_react),

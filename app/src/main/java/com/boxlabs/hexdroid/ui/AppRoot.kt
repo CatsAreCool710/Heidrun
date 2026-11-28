@@ -55,7 +55,13 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.ui.res.stringResource
+import com.boxlabs.hexdroid.clearLinks
+import com.boxlabs.hexdroid.copyUrl
+import com.boxlabs.hexdroid.dismissLink
+import com.boxlabs.hexdroid.openLinkSource
+import com.boxlabs.hexdroid.openUrl
 import com.boxlabs.hexdroid.setAlwaysOn
+import com.boxlabs.hexdroid.setLinksFilter
 import com.boxlabs.hexdroid.setUpZncPush
 import com.boxlabs.hexdroid.pinSojuClientCert
 import com.boxlabs.hexdroid.R
@@ -412,6 +418,7 @@ fun AppRoot(
                 AppScreen.DCC_TRUSTED -> stringResource(R.string.dcc_trusted_title)
                 AppScreen.IGNORE -> stringResource(R.string.ignore_title)
                 AppScreen.MENTIONS -> stringResource(R.string.mentions_title)
+                AppScreen.LINKS -> stringResource(R.string.links_title)
                 else -> null
             }
             Box(modifier = Modifier.fillMaxSize().then(
@@ -424,6 +431,7 @@ fun AppRoot(
             Box(Modifier.fillMaxSize()) {
             screenStateHolder.SaveableStateProvider(state.screen) {
 
+            val ctxCopied = stringResource(R.string.copied)
             when (state.screen) {
                 AppScreen.CHAT -> ChatScreen(
                     state = state,
@@ -637,6 +645,17 @@ fun AppRoot(
                     onOpen = { entry -> vm.openMention(entry) },
                     onDismiss = { entry -> vm.dismissMention(entry) },
                     onClearAll = { vm.clearMentions() },
+                )
+
+                AppScreen.LINKS -> LinksScreen(
+                    state = state,
+                    onBack = vm::backToChat,
+                    onFilter = { vm.setLinksFilter(it) },
+                    onOpenLink = { vm.openUrl(it.url) },
+                    onCopy = { vm.copyUrl(it.url); vm.speakNow(ctxCopied) },
+                    onGoToMessage = { vm.openLinkSource(it) },
+                    onDismiss = { vm.dismissLink(it) },
+                    onClearAll = { vm.clearLinks() },
                 )
 }
             }

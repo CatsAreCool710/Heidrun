@@ -507,6 +507,8 @@ class SettingsRepository(private val ctx: Context) {
                     (0 until arr.length()).mapNotNull { i -> arr.optString(i).takeIf { it.isNotBlank() } }
                 } ?: emptyList(),
                 scriptsCanSpeak = o.optBoolean("scriptsCanSpeak", true),
+                collectLinks = o.optBoolean("collectLinks", false),
+                collectOwnLinks = o.optBoolean("collectOwnLinks", false),
                 speechEventsOff = o.optJSONArray("speechEventsOff")?.let { a ->
                     (0 until a.length()).mapNotNull { i -> a.optString(i).takeIf { it.isNotBlank() } }.toSet()
                 } ?: emptySet(),
@@ -702,6 +704,8 @@ class SettingsRepository(private val ctx: Context) {
         o.put("speechPitch", s.speechPitch.toDouble())
         o.put("speechIgnore", JSONArray(s.speechIgnore))
         o.put("scriptsCanSpeak", s.scriptsCanSpeak)
+        o.put("collectLinks", s.collectLinks)
+        o.put("collectOwnLinks", s.collectOwnLinks)
         o.put("speechEventsOff", JSONArray(s.speechEventsOff.sorted()))
         o.put("readTopicOnJoin", s.readTopicOnJoin)
         o.put("dndUntilMs", s.dndUntilMs)

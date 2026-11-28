@@ -123,7 +123,7 @@ class HexScriptBackend : ScriptBackend {
         "LOAD", "TEXT", "ACTION", "INPUT", "NUMERIC", "JOIN", "PART", "QUIT", "KICK", "MODE", "NICK",
         "NOTICE", "CONNECT", "DISCONNECT", "OP", "DEOP", "VOICE", "DEVOICE", "HELP", "DEHELP",
         "BAN", "UNBAN", "RAWMODE", "TOPIC", "INVITE", "CTCP", "CTCPREPLY", "SNOTICE", "NOTIFY",
-        "UNOTIFY", "APPACTIVE", "FILERCVD", "FILESENT", "SPEAK", "HIGHLIGHT", "TYPING", "BUFFER", "DND",
+        "UNOTIFY", "APPACTIVE", "FILERCVD", "FILESENT", "SPEAK", "HIGHLIGHT", "TYPING", "BUFFER", "DND", "URL",
     )
 
     private fun filterMatches(block: HexBlock, text: String): Boolean {

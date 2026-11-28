@@ -77,6 +77,7 @@ fun ChannelSettingsDialog(
     var events by remember { mutableStateOf(prefs.events ?: globalEvents) }
     var speech by remember { mutableStateOf(prefs.speech) }
     var typing by remember { mutableStateOf(prefs.typing) }
+    var pinned by remember { mutableStateOf(prefs.pinned) }
 
     fun current() = ChannelPrefs(
         muted = muted,
@@ -85,6 +86,7 @@ fun ChannelSettingsDialog(
         mutedUntilMs = mutedUntil,
         speech = speech,
         typing = typing,
+        pinned = pinned,
     )
 
     AlertDialog(
@@ -95,6 +97,21 @@ fun ChannelSettingsDialog(
                 Modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
+                Row(
+                    Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(8.dp))
+                        .toggleable(value = pinned, role = Role.Switch, onValueChange = { pinned = it }),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Column(Modifier.weight(1f).padding(end = 12.dp)) {
+                        Text(stringResource(R.string.channel_settings_pin))
+                        Text(
+                            stringResource(R.string.channel_settings_pin_desc),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    androidx.compose.material3.Switch(checked = pinned, onCheckedChange = null, modifier = Modifier.minimumInteractiveComponentSize())
+                }
                 // How long to mute, as messengers offer: off, for a while, or until turned back on.
                 Text(
                     stringResource(R.string.channel_settings_mute),
@@ -182,7 +199,7 @@ fun ChannelSettingsDialog(
         },
         dismissButton = {
             Row {
-                if (!prefs.copy(syncedMute = false).isDefault) {
+                if (!prefs.copy(syncedMute = false, syncedPin = false).isDefault) {
                     TextButton(
                         onClick = { onSave(ChannelPrefs()) },
                         modifier = Modifier.focusHighlight(RoundedCornerShape(50)),

@@ -486,6 +486,11 @@ internal fun ChatTopBar(
                                 add(MenuEntry(stringResource(
                                     if (isChannel) R.string.menu_channel_settings else R.string.menu_conversation_settings
                                 )) { onOverflowExpandedChange(false); onShowChannelSettingsChange(true) })
+                                val selKey = "$selNetId::$selBufName"
+                                val selPinned = state.channelPrefs[com.boxlabs.hexdroid.data.ChannelPrefsCodec.keyFor(selKey)]?.pinned == true
+                                add(MenuEntry(stringResource(if (selPinned) R.string.menu_unpin else R.string.menu_pin)) {
+                                    onOverflowExpandedChange(false); viewModel.setBufferPinned(selKey, !selPinned)
+                                })
                                 if (isChannel && canDetach(state, "$selNetId::$selBufName") { k: String -> k.substringBefore("::") to k.substringAfter("::") }) {
                                     add(MenuEntry(stringResource(R.string.menu_detach)) { onOverflowExpandedChange(false); viewModel.sendInput("/detach") })
                                 }

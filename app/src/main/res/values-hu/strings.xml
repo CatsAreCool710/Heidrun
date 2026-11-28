@@ -1582,6 +1582,8 @@
     <string name="vm_unignored">Már nincs figyelmen kívül hagyva: %1$s</string>
     <string name="vm_notif_muted">Értesítések némítva ehhez: %1$s</string>
     <string name="vm_notif_unmuted">Értesítések némítása feloldva ehhez: %1$s</string>
+    <string name="vm_pinned">%1$s rögzítve</string>
+    <string name="vm_unpinned">%1$s rögzítése feloldva</string>
     <string name="vm_halted_rejected">Az automatikus újracsatlakozás leállt: a kiszolgáló elutasította a kapcsolatot.</string>
     <string name="vm_tls_persist_fail">TLS: Nem sikerült megőrizni a tanúsítvány ujjlenyomatát: %1$s</string>
     <string name="vm_mode_change">Mód %1$s %2$s</string>
@@ -2192,7 +2194,12 @@
     <string name="cmd_detach">Csatorna elhagyása csak itt: a ZNC vagy a soju bent marad és megőrzi az előzményeket; a /join visszahozza</string>
     <string name="detach_not_bouncer">A /detach ZNC-n vagy sojun keresztül működik, amelyek bent maradnak helyetted. Kilépéshez használd a /part parancsot.</string>
     <string name="menu_detach">Leválás a csatornáról</string>
+    <string name="menu_pin">Rögzítés felülre</string>
+    <string name="menu_unpin">Rögzítés feloldása</string>
     <string name="chat_cd_detach_label">Leválás innen: %1$s</string>
+    <string name="buffer_pin">%1$s rögzítése</string>
+    <string name="buffer_unpin">%1$s rögzítésének feloldása</string>
+    <string name="buffer_pinned">Rögzítve</string>
     <string name="cmd_cycle">Újbóli belépés egy csatornára (kilépés, majd belépés)</string>
     <string name="cmd_topic">A csatorna topikjának megjelenítése vagy beállítása</string>
     <string name="cmd_invite">Felhasználó meghívása egy csatornára</string>
@@ -2307,6 +2314,9 @@
     <string name="cmd_setname">A valódi neved megváltoztatása újracsatlakozás nélkül (SETNAME cap)</string>
     <string name="cmd_persistence">Megmutatja vagy beállítja, hogy a szerver kliens nélkül is kapcsolatban tartson-e (Ergo)</string>
     <string name="cmd_bot">Jelöld magad botként, vagy vedd le, ha a szervernek van bot módja</string>
+    <string name="cmd_pin">A beszélgetés rögzítése a hálózata tetejére</string>
+    <string name="cmd_unpin">A beszélgetés rögzítésének feloldása</string>
+    <string name="cmd_pin_not_here">Csak csatornák és privát beszélgetések rögzíthetők; a szerver puffere mindig az első.</string>
     <string name="cmd_clientcert">A soju által a belépéshez használt tanúsítványok listája, vagy egy eltávolítása (soju.im/client-cert)</string>
     <string name="cmd_age">Megváltozott +AGE-azonosítók áttekintése: pending, trust vagy reject</string>
     <string name="cmd_agm_key">+AGM titkosítási kulcs létrehozása, beállítása, törlése vagy megjelenítése</string>
@@ -2568,6 +2578,8 @@
     <string name="channel_settings_title">%1$s beállításai</string>
     <string name="channel_settings_mute">Értesítések némítása</string>
     <string name="channel_settings_mute_desc">Innen semmi sem küld értesítést. Az olvasatlan számlálók látszanak.</string>
+    <string name="channel_settings_pin">Rögzítés felülre</string>
+    <string name="channel_settings_pin_desc">A hálózat beszélgetései között elsőként jelenik meg, a szerver puffere után.</string>
     <string name="mute_off">Ki</string>
     <string name="mute_1h">1 órára</string>
     <string name="mute_8h">8 órára</string>

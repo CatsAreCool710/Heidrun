@@ -31,9 +31,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.filled.PushPin
 import androidx.compose.material3.Badge
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
@@ -90,7 +92,7 @@ internal fun BufferRowItem(
     meta: com.boxlabs.hexdroid.UiBuffer?,
     indent: Dp,
     closable: Boolean,
-    onClose: () -> Unit, onDetach: (() -> Unit)? = null, lagLabel: String? = null, lagProgress: Float? = null, networkIconUrl: String? = null, lagSpoken: String? = null,
+    onClose: () -> Unit, onDetach: (() -> Unit)? = null, onTogglePin: (() -> Unit)? = null, lagLabel: String? = null, lagProgress: Float? = null, networkIconUrl: String? = null, lagSpoken: String? = null,
     drawerState: androidx.compose.material3.DrawerState,
     isWide: Boolean,
     onSelectBuffer: (String) -> Unit,
@@ -117,6 +119,8 @@ internal fun BufferRowItem(
     // after every row; touch, keyboard and D-pad still use the button.
     val closeLabel = stringResource(R.string.chat_cd_close_label, label)
     val detachLabel = stringResource(R.string.chat_cd_detach_label, label)
+    val pinned = state.channelPrefs[com.boxlabs.hexdroid.data.ChannelPrefsCodec.keyFor(key)]?.pinned == true
+    val pinLabel = stringResource(if (pinned) R.string.buffer_unpin else R.string.buffer_pin, label)
     Column(
         Modifier
             .fillMaxWidth()
@@ -130,6 +134,7 @@ internal fun BufferRowItem(
                     customActions = listOfNotNull(
                         CustomAccessibilityAction(closeLabel) { onClose(); true },
                         onDetach?.let { d -> CustomAccessibilityAction(detachLabel) { d(); true } },
+                        onTogglePin?.let { t -> CustomAccessibilityAction(pinLabel) { t(); true } },
                     )
                 } else Modifier
             )
@@ -169,6 +174,15 @@ internal fun BufferRowItem(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
+            if (pinned) {
+                // Read as part of the row: "#heydrun, Pinned, 3 unread".
+                Icon(
+                    androidx.compose.material.icons.Icons.Default.PushPin,
+                    contentDescription = stringResource(R.string.buffer_pinned),
+                    modifier = Modifier.padding(start = 6.dp).size(16.dp),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
 
             if (!lagLabel.isNullOrBlank()) {
                 Spacer(Modifier.width(8.dp))

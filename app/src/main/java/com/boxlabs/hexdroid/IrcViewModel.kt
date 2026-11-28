@@ -2850,8 +2850,20 @@ fun startAddNetwork() {
      */
     fun setChannelPrefs(bufferKey: String, prefs: ChannelPrefs) {
         val before = channelPrefsFor(bufferKey)
-        storeChannelPrefs(bufferKey, prefs.copy(syncedMute = before.syncedMute))
+        storeChannelPrefs(bufferKey, prefs.copy(syncedMute = before.syncedMute, syncedPin = before.syncedPin))
         if (prefs.muted != before.muted) shareSojuMute(bufferKey, prefs.muted)
+    }
+
+    /**
+     * Pin [bufferKey] to the top of its network's conversations, or unpin it, and say so.
+     * The server buffer is always first and isn't pinned.
+     */
+    fun setBufferPinned(bufferKey: String, pinned: Boolean) {
+        val (_, name) = splitKey(bufferKey)
+        if (name.isBlank() || name == "*server*") return
+        val p = channelPrefsFor(bufferKey)
+        if (p.pinned != pinned) setChannelPrefs(bufferKey, p.copy(pinned = pinned))
+        toastText(appContext.getString(if (pinned) R.string.vm_pinned else R.string.vm_unpinned, name))
     }
 
     /** [setChannelPrefs] without telling the bouncer. */

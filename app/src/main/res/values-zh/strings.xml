@@ -1582,6 +1582,8 @@
     <string name="vm_unignored">已取消忽略 %1$s</string>
     <string name="vm_notif_muted">已屏蔽 %1$s 的通知</string>
     <string name="vm_notif_unmuted">已取消屏蔽 %1$s 的通知</string>
+    <string name="vm_pinned">已置顶 %1$s</string>
+    <string name="vm_unpinned">已取消置顶 %1$s</string>
     <string name="vm_halted_rejected">自动重连已停止：服务器拒绝了连接。</string>
     <string name="vm_tls_persist_fail">TLS：无法保存证书指纹：%1$s</string>
     <string name="vm_mode_change">模式 %1$s %2$s</string>
@@ -2192,7 +2194,12 @@
     <string name="cmd_detach">仅在此处离开频道：ZNC 或 soju 会留在频道中并保留历史；/join 可恢复</string>
     <string name="detach_not_bouncer">/detach 需通过替你留在频道中的 ZNC 或 soju 使用。要离开频道，请用 /part。</string>
     <string name="menu_detach">从频道分离</string>
+    <string name="menu_pin">置顶</string>
+    <string name="menu_unpin">取消置顶</string>
     <string name="chat_cd_detach_label">从 %1$s 分离</string>
+    <string name="buffer_pin">置顶 %1$s</string>
+    <string name="buffer_unpin">取消置顶 %1$s</string>
+    <string name="buffer_pinned">已置顶</string>
     <string name="cmd_cycle">重新加入频道（先退出再加入）</string>
     <string name="cmd_topic">查看或设置频道主题</string>
     <string name="cmd_invite">邀请用户加入频道</string>
@@ -2307,6 +2314,9 @@
     <string name="cmd_setname">无需重连即可更改真实姓名（SETNAME 能力）</string>
     <string name="cmd_persistence">查看或设置没有客户端时服务器是否保持你在线 (Ergo)</string>
     <string name="cmd_bot">在服务器支持机器人模式时，将自己标记为机器人或取消标记</string>
+    <string name="cmd_pin">将此会话置顶在其网络中</string>
+    <string name="cmd_unpin">取消置顶此会话</string>
+    <string name="cmd_pin_not_here">只能置顶频道和私聊；服务器缓冲区始终在最前。</string>
     <string name="cmd_clientcert">列出 soju 用于登录的证书，或取消固定其中一个（soju.im/client-cert）</string>
     <string name="cmd_age">查看已更改的 +AGE 身份：pending、trust 或 reject</string>
     <string name="cmd_agm_key">生成、设置、清除或查看 +AGM 加密密钥</string>
@@ -2568,6 +2578,8 @@
     <string name="channel_settings_title">%1$s 的设置</string>
     <string name="channel_settings_mute">静音通知</string>
     <string name="channel_settings_mute_desc">这里的消息不会发出通知。未读计数仍会显示。</string>
+    <string name="channel_settings_pin">置顶</string>
+    <string name="channel_settings_pin_desc">在此网络的会话中显示在最前，位于服务器缓冲区之后。</string>
     <string name="mute_off">关闭</string>
     <string name="mute_1h">1 小时</string>
     <string name="mute_8h">8 小时</string>

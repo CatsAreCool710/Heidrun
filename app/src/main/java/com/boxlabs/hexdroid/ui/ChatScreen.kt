@@ -461,7 +461,9 @@ fun ChatScreen(
     // counts are read directly in BufferRow/sidebarItems below, not cached here.
     val bufferKeySet = state.buffers.keys
     val chanTypesByNet = state.connections.mapValues { it.value.chanTypes }
-    val buffersByNet = remember(bufferKeySet, state.channelsOnly, chanTypesByNet) {
+    // Pinned conversations come first in their network, after the server buffer.
+    val pinnedKeys = remember(state.channelPrefs) { state.channelPrefs.filterValues { it.pinned }.keys }
+    val buffersByNet = remember(bufferKeySet, state.channelsOnly, chanTypesByNet, pinnedKeys) {
         val groups = mutableMapOf<String, MutableList<String>>()
         for (k in bufferKeySet) {
             val idx = k.indexOf("::")
@@ -481,7 +483,7 @@ fun ChatScreen(
                         else -> true
                     }
                 }
-                .sortedBy { splitKey(it).second.lowercase() }
+                .sortedWith(compareBy<String>({ com.boxlabs.hexdroid.data.ChannelPrefsCodec.keyFor(it) !in pinnedKeys }, { splitKey(it).second.lowercase() }))
                 .toList()
 
             NetBuffers(serverKey, others)

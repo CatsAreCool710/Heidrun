@@ -1582,6 +1582,8 @@
     <string name="vm_unignored">%1$s artık yok sayılmıyor</string>
     <string name="vm_notif_muted">Bildirimler susturuldu: %1$s</string>
     <string name="vm_notif_unmuted">Bildirimlerin susturması kaldırıldı: %1$s</string>
+    <string name="vm_pinned">%1$s sabitlendi</string>
+    <string name="vm_unpinned">%1$s sabitlemesi kaldırıldı</string>
     <string name="vm_halted_rejected">Otomatik yeniden bağlanma durduruldu: sunucu bağlantıyı reddetti.</string>
     <string name="vm_tls_persist_fail">TLS: Sertifika parmak izi kalıcı olarak kaydedilemedi: %1$s</string>
     <string name="vm_mode_change">Kip %1$s %2$s</string>
@@ -2192,7 +2194,12 @@
     <string name="cmd_detach">Kanaldan yalnızca burada çıkın: ZNC veya soju kanalda kalır ve geçmişi tutar; /join geri getirir</string>
     <string name="detach_not_bouncer">/detach, sizin yerinize kanalda kalan ZNC veya soju üzerinden çalışır. Çıkmak için /part kullanın.</string>
     <string name="menu_detach">Kanaldan ayrıl (bağlı kal)</string>
+    <string name="menu_pin">En üste sabitle</string>
+    <string name="menu_unpin">Sabitlemeyi kaldır</string>
     <string name="chat_cd_detach_label">%1$s kanalından ayrıl</string>
+    <string name="buffer_pin">%1$s sabitle</string>
+    <string name="buffer_unpin">%1$s sabitlemesini kaldır</string>
+    <string name="buffer_pinned">Sabitlendi</string>
     <string name="cmd_cycle">Kanala yeniden katılır (ayrılıp girer)</string>
     <string name="cmd_topic">Kanal konusunu gösterir veya ayarlar</string>
     <string name="cmd_invite">Bir kullanıcıyı kanala davet eder</string>
@@ -2307,6 +2314,9 @@
     <string name="cmd_setname">Yeniden bağlanmadan gerçek adınızı değiştirir (SETNAME cap)</string>
     <string name="cmd_persistence">Sunucunun istemci yokken sizi bağlı tutup tutmayacağını göster veya ayarla (Ergo)</string>
     <string name="cmd_bot">Sunucuda bot modu varsa kendinizi bot olarak işaretleyin ya da kaldırın</string>
+    <string name="cmd_pin">Bu konuşmayı ağının en üstüne sabitle</string>
+    <string name="cmd_unpin">Bu konuşmanın sabitlemesini kaldır</string>
+    <string name="cmd_pin_not_here">Yalnızca kanallar ve özel konuşmalar sabitlenebilir; sunucu arabelleği her zaman ilk sıradadır.</string>
     <string name="cmd_clientcert">soju\'nun sizi giriş yaptırdığı sertifikaları listeleyin ya da birini kaldırın (soju.im/client-cert)</string>
     <string name="cmd_age">Değişen +AGE kimliklerini incele: pending, trust veya reject</string>
     <string name="cmd_agm_key">+AGM şifreleme anahtarı oluştur, ayarla, temizle veya göster</string>
@@ -2568,6 +2578,8 @@
     <string name="channel_settings_title">%1$s ayarları</string>
     <string name="channel_settings_mute">Bildirimleri sessize al</string>
     <string name="channel_settings_mute_desc">Buradan hiçbir şey bildirim oluşturmaz. Okunmamış sayıları görünmeye devam eder.</string>
+    <string name="channel_settings_pin">En üste sabitle</string>
+    <string name="channel_settings_pin_desc">Bu ağın konuşmaları arasında, sunucu arabelleğinden sonra ilk gösterilir.</string>
     <string name="mute_off">Kapalı</string>
     <string name="mute_1h">1 saatliğine</string>
     <string name="mute_8h">8 saatliğine</string>

@@ -1582,6 +1582,8 @@
     <string name="vm_unignored">%1$s wird nicht mehr ignoriert</string>
     <string name="vm_notif_muted">Benachrichtigungen für %1$s stummgeschaltet</string>
     <string name="vm_notif_unmuted">Stummschaltung der Benachrichtigungen für %1$s aufgehoben</string>
+    <string name="vm_pinned">%1$s angeheftet</string>
+    <string name="vm_unpinned">%1$s gelöst</string>
     <string name="vm_halted_rejected">Automatische Wiederverbindung gestoppt: Der Server hat die Verbindung abgelehnt.</string>
     <string name="vm_tls_persist_fail">TLS: Zertifikat-Fingerabdruck konnte nicht gespeichert werden: %1$s</string>
     <string name="vm_mode_change">Modus %1$s %2$s</string>
@@ -2192,7 +2194,12 @@
     <string name="cmd_detach">Einen Kanal nur hier verlassen: ZNC oder soju bleibt drin und behält den Verlauf; /join holt ihn zurück</string>
     <string name="detach_not_bouncer">/detach funktioniert über ZNC oder soju, die für dich im Kanal bleiben. Zum Verlassen nutze /part.</string>
     <string name="menu_detach">Vom Kanal lösen</string>
+    <string name="menu_pin">Oben anheften</string>
+    <string name="menu_unpin">Lösen</string>
     <string name="chat_cd_detach_label">Von %1$s lösen</string>
+    <string name="buffer_pin">%1$s anheften</string>
+    <string name="buffer_unpin">%1$s lösen</string>
+    <string name="buffer_pinned">Angeheftet</string>
     <string name="cmd_cycle">Betritt einen Kanal neu (verlassen, dann betreten)</string>
     <string name="cmd_topic">Zeigt oder setzt das Kanalthema</string>
     <string name="cmd_invite">Lädt einen Benutzer in einen Kanal ein</string>
@@ -2307,6 +2314,9 @@
     <string name="cmd_setname">Ändert deinen echten Namen ohne Neuverbindung (SETNAME-Cap)</string>
     <string name="cmd_persistence">Anzeigen oder festlegen, ob der Server dich ohne Client verbunden hält (Ergo)</string>
     <string name="cmd_bot">Dich als Bot kennzeichnen oder nicht, wo der Server einen Bot-Modus hat</string>
+    <string name="cmd_pin">Diese Unterhaltung oben in ihrem Netzwerk anheften</string>
+    <string name="cmd_unpin">Diese Unterhaltung lösen</string>
+    <string name="cmd_pin_not_here">Nur Kanäle und Queries lassen sich anheften; der Server-Puffer steht immer zuerst.</string>
     <string name="cmd_clientcert">Die Zertifikate auflisten, mit denen soju dich anmeldet, oder eines entfernen (soju.im/client-cert)</string>
     <string name="cmd_age">Geänderte +AGE-Identitäten prüfen: pending, trust oder reject</string>
     <string name="cmd_agm_key">+AGM-Schlüssel erzeugen, setzen, entfernen oder anzeigen</string>
@@ -2568,6 +2578,8 @@
     <string name="channel_settings_title">Einstellungen für %1$s</string>
     <string name="channel_settings_mute">Benachrichtigungen stummschalten</string>
     <string name="channel_settings_mute_desc">Von hier kommen keine Benachrichtigungen. Ungelesen-Zähler bleiben sichtbar.</string>
+    <string name="channel_settings_pin">Oben anheften</string>
+    <string name="channel_settings_pin_desc">Wird unter den Unterhaltungen dieses Netzwerks zuerst gezeigt, nach dem Server-Puffer.</string>
     <string name="mute_off">Aus</string>
     <string name="mute_1h">Für 1 Stunde</string>
     <string name="mute_8h">Für 8 Stunden</string>

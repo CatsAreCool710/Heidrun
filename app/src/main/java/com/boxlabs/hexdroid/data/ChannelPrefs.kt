@@ -59,8 +59,13 @@ data class ChannelPrefs(
     val speech: ChannelSpeech? = null,
     /** When someone starts typing here, or null to follow the app-wide setting (private conversations only). */
     val typing: com.boxlabs.hexdroid.TypingAlert? = null,
+    /** Shown first among its network's conversations, after the server buffer. */
+    val pinned: Boolean = false,
+    /** soju had this buffer pinned (soju.im/pinned) when the two last agreed, as [syncedMute] is for mutes. */
+    val syncedPin: Boolean = false,
 ) {
-    val isDefault: Boolean get() = !muted && highlightWords.isEmpty() && events == null && !syncedMute && mutedUntilMs <= 0L && speech == null && typing == null
+    val isDefault: Boolean get() = !muted && highlightWords.isEmpty() && events == null && !syncedMute && mutedUntilMs <= 0L && speech == null && typing == null &&
+        !pinned && !syncedPin
 
     /** True when notifications from this buffer are silenced at [nowMs]. */
     fun isMutedAt(nowMs: Long): Boolean = muted || mutedUntilMs > nowMs
@@ -103,6 +108,8 @@ object ChannelPrefsCodec {
             val o = JSONObject()
             if (p.muted) o.put("muted", true)
             if (p.syncedMute) o.put("syncedMute", true)
+            if (p.pinned) o.put("pinned", true)
+            if (p.syncedPin) o.put("syncedPin", true)
             if (p.mutedUntilMs > 0L) o.put("mutedUntilMs", p.mutedUntilMs)
             p.speech?.let { o.put("speech", it.name) }
             p.typing?.let { o.put("typing", it.name) }
@@ -152,6 +159,8 @@ object ChannelPrefsCodec {
                 highlightWords = words,
                 events = events,
                 syncedMute = o.optBoolean("syncedMute", false),
+                pinned = o.optBoolean("pinned", false),
+                syncedPin = o.optBoolean("syncedPin", false),
                 mutedUntilMs = o.optLong("mutedUntilMs", 0L),
                 speech = o.optString("speech", "").takeIf { it.isNotBlank() }
                     ?.let { runCatching { ChannelSpeech.valueOf(it) }.getOrNull() },

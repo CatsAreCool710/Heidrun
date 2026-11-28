@@ -1582,6 +1582,8 @@
     <string name="vm_unignored">Zakończono ignorowanie: %1$s</string>
     <string name="vm_notif_muted">Wyciszono powiadomienia dla %1$s</string>
     <string name="vm_notif_unmuted">Włączono powiadomienia dla %1$s</string>
+    <string name="vm_pinned">Przypięto %1$s</string>
+    <string name="vm_unpinned">Odpięto %1$s</string>
     <string name="vm_halted_rejected">Automatyczne łączenie zatrzymane: serwer odrzucił połączenie.</string>
     <string name="vm_tls_persist_fail">TLS: Nie udało się zapisać odcisku palca certyfikatu: %1$s</string>
     <string name="vm_mode_change">Tryb %1$s %2$s</string>
@@ -2192,7 +2194,12 @@
     <string name="cmd_detach">Opuść kanał tylko tutaj: ZNC lub soju zostaje na nim i zachowuje historię; /join go przywraca</string>
     <string name="detach_not_bouncer">/detach działa przez ZNC lub soju, które zostają na kanale za ciebie. Aby wyjść, użyj /part.</string>
     <string name="menu_detach">Odłącz od kanału</string>
+    <string name="menu_pin">Przypnij na górze</string>
+    <string name="menu_unpin">Odepnij</string>
     <string name="chat_cd_detach_label">Odłącz od %1$s</string>
+    <string name="buffer_pin">Przypnij %1$s</string>
+    <string name="buffer_unpin">Odepnij %1$s</string>
+    <string name="buffer_pinned">Przypięty</string>
     <string name="cmd_cycle">Wchodzi ponownie na kanał (wyjście i wejście)</string>
     <string name="cmd_topic">Pokazuje lub ustawia temat kanału</string>
     <string name="cmd_invite">Zaprasza użytkownika na kanał</string>
@@ -2307,6 +2314,9 @@
     <string name="cmd_setname">Zmienia twoją prawdziwą nazwę bez ponownego łączenia (CAP SETNAME)</string>
     <string name="cmd_persistence">Pokaż lub ustaw, czy serwer utrzymuje połączenie bez klienta (Ergo)</string>
     <string name="cmd_bot">Oznacz się jako bot lub nie, gdy serwer ma tryb bota</string>
+    <string name="cmd_pin">Przypnij tę rozmowę na górze jej sieci</string>
+    <string name="cmd_unpin">Odepnij tę rozmowę</string>
+    <string name="cmd_pin_not_here">Przypinać można tylko kanały i rozmowy prywatne; bufor serwera jest zawsze pierwszy.</string>
     <string name="cmd_clientcert">Wyświetl certyfikaty, którymi soju cię loguje, lub usuń jeden (soju.im/client-cert)</string>
     <string name="cmd_age">Przejrzyj zmienione tożsamości +AGE: pending, trust lub reject</string>
     <string name="cmd_agm_key">Utwórz, ustaw, usuń lub pokaż klucz szyfrowania +AGM</string>
@@ -2568,6 +2578,8 @@
     <string name="channel_settings_title">Ustawienia: %1$s</string>
     <string name="channel_settings_mute">Wycisz powiadomienia</string>
     <string name="channel_settings_mute_desc">Nic stąd nie wywoła powiadomienia. Liczniki nieprzeczytanych nadal są widoczne.</string>
+    <string name="channel_settings_pin">Przypnij na górze</string>
+    <string name="channel_settings_pin_desc">Pokazywany jako pierwszy wśród rozmów tej sieci, po buforze serwera.</string>
     <string name="mute_off">Wyłączone</string>
     <string name="mute_1h">Na 1 godzinę</string>
     <string name="mute_8h">Na 8 godzin</string>

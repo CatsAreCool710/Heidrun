@@ -1582,6 +1582,8 @@
     <string name="vm_unignored">%1$s 무시를 해제했습니다</string>
     <string name="vm_notif_muted">%1$s의 알림을 음소거했습니다</string>
     <string name="vm_notif_unmuted">%1$s의 알림 음소거를 해제했습니다</string>
+    <string name="vm_pinned">%1$s 고정함</string>
+    <string name="vm_unpinned">%1$s 고정 해제함</string>
     <string name="vm_halted_rejected">자동 재연결이 중단되었습니다: 서버가 연결을 거부했습니다.</string>
     <string name="vm_tls_persist_fail">TLS: 인증서 지문을 저장하지 못했습니다: %1$s</string>
     <string name="vm_mode_change">모드 %1$s %2$s</string>
@@ -2192,7 +2194,12 @@
     <string name="cmd_detach">여기서만 채널을 나갑니다. ZNC나 soju는 남아서 기록을 보관하며 /join으로 다시 돌아옵니다</string>
     <string name="detach_not_bouncer">/detach는 대신 채널에 남아 있는 ZNC나 soju를 통해서만 작동합니다. 나가려면 /part를 쓰세요.</string>
     <string name="menu_detach">채널에서 분리</string>
+    <string name="menu_pin">맨 위에 고정</string>
+    <string name="menu_unpin">고정 해제</string>
     <string name="chat_cd_detach_label">%1$s에서 분리</string>
+    <string name="buffer_pin">%1$s 고정</string>
+    <string name="buffer_unpin">%1$s 고정 해제</string>
+    <string name="buffer_pinned">고정됨</string>
     <string name="cmd_cycle">채널에 다시 참여합니다 (나갔다가 들어감)</string>
     <string name="cmd_topic">채널 주제를 보거나 설정합니다</string>
     <string name="cmd_invite">사용자를 채널에 초대합니다</string>
@@ -2307,6 +2314,9 @@
     <string name="cmd_setname">재연결 없이 실명을 바꿉니다 (SETNAME cap)</string>
     <string name="cmd_persistence">클라이언트가 없어도 서버가 연결을 유지할지 보기 또는 설정 (Ergo)</string>
     <string name="cmd_bot">서버에 봇 모드가 있으면 나를 봇으로 표시하거나 해제</string>
+    <string name="cmd_pin">이 대화를 네트워크 맨 위에 고정</string>
+    <string name="cmd_unpin">이 대화 고정 해제</string>
+    <string name="cmd_pin_not_here">채널과 쿼리만 고정할 수 있습니다. 서버 버퍼는 항상 처음입니다.</string>
     <string name="cmd_clientcert">soju 로그인에 쓰는 인증서 목록 보기 또는 등록 해제(soju.im/client-cert)</string>
     <string name="cmd_age">변경된 +AGE 신원 검토: pending, trust, reject</string>
     <string name="cmd_agm_key">+AGM 암호화 키 만들기, 설정, 지우기, 보기</string>
@@ -2568,6 +2578,8 @@
     <string name="channel_settings_title">%1$s 설정</string>
     <string name="channel_settings_mute">알림 끄기</string>
     <string name="channel_settings_mute_desc">여기서는 알림이 오지 않습니다. 읽지 않은 수는 계속 표시됩니다.</string>
+    <string name="channel_settings_pin">맨 위에 고정</string>
+    <string name="channel_settings_pin_desc">이 네트워크의 대화 중 서버 버퍼 다음에 가장 먼저 표시합니다.</string>
     <string name="mute_off">끄기</string>
     <string name="mute_1h">1시간 동안</string>
     <string name="mute_8h">8시간 동안</string>

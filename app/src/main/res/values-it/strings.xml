@@ -1582,6 +1582,8 @@
     <string name="vm_unignored">%1$s non più ignorato</string>
     <string name="vm_notif_muted">Notifiche silenziate per %1$s</string>
     <string name="vm_notif_unmuted">Notifiche riattivate per %1$s</string>
+    <string name="vm_pinned">%1$s fissato</string>
+    <string name="vm_unpinned">%1$s sbloccato</string>
     <string name="vm_halted_rejected">Riconnessione automatica interrotta: il server ha rifiutato la connessione.</string>
     <string name="vm_tls_persist_fail">TLS: impossibile salvare l\'impronta del certificato: %1$s</string>
     <string name="vm_mode_change">Modo %1$s %2$s</string>
@@ -2192,7 +2194,12 @@
     <string name="cmd_detach">Esci da un canale solo qui: ZNC o soju ci restano e ne conservano la cronologia; /join lo riporta</string>
     <string name="detach_not_bouncer">/detach funziona tramite ZNC o soju, che restano nel canale per te. Per uscire, usa /part.</string>
     <string name="menu_detach">Stacca dal canale</string>
+    <string name="menu_pin">Fissa in alto</string>
+    <string name="menu_unpin">Sblocca</string>
     <string name="chat_cd_detach_label">Stacca da %1$s</string>
+    <string name="buffer_pin">Fissa %1$s</string>
+    <string name="buffer_unpin">Sblocca %1$s</string>
+    <string name="buffer_pinned">Fissato</string>
     <string name="cmd_cycle">Rientra in un canale (esce e rientra)</string>
     <string name="cmd_topic">Mostra o imposta l\'argomento del canale</string>
     <string name="cmd_invite">Invita un utente in un canale</string>
@@ -2307,6 +2314,9 @@
     <string name="cmd_setname">Cambia il tuo nome reale senza riconnetterti (cap SETNAME)</string>
     <string name="cmd_persistence">Mostra o imposta se il server ti tiene connesso senza client (Ergo)</string>
     <string name="cmd_bot">Segnalarti come bot, o no, se il server ha la modalità bot</string>
+    <string name="cmd_pin">Fissa questa conversazione in cima alla sua rete</string>
+    <string name="cmd_unpin">Sblocca questa conversazione</string>
+    <string name="cmd_pin_not_here">Si possono fissare solo canali e query; il buffer del server è sempre il primo.</string>
     <string name="cmd_clientcert">Elenca i certificati con cui soju ti fa accedere, o rimuovine uno (soju.im/client-cert)</string>
     <string name="cmd_age">Rivedi le identità +AGE cambiate: pending, trust o reject</string>
     <string name="cmd_agm_key">Crea, imposta, rimuovi o mostra una chiave di cifratura +AGM</string>
@@ -2568,6 +2578,8 @@
     <string name="channel_settings_title">Impostazioni di %1$s</string>
     <string name="channel_settings_mute">Silenzia notifiche</string>
     <string name="channel_settings_mute_desc">Niente qui genera notifiche. I contatori dei non letti restano visibili.</string>
+    <string name="channel_settings_pin">Fissa in alto</string>
+    <string name="channel_settings_pin_desc">Mostrato per primo tra le conversazioni di questa rete, dopo il buffer del server.</string>
     <string name="mute_off">Disattivato</string>
     <string name="mute_1h">Per 1 ora</string>
     <string name="mute_8h">Per 8 ore</string>

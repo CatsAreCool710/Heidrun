@@ -1582,6 +1582,8 @@
     <string name="vm_unignored">%1$s n\'est plus ignoré</string>
     <string name="vm_notif_muted">Notifications coupées pour %1$s</string>
     <string name="vm_notif_unmuted">Notifications réactivées pour %1$s</string>
+    <string name="vm_pinned">%1$s épinglé</string>
+    <string name="vm_unpinned">%1$s désépinglé</string>
     <string name="vm_halted_rejected">Reconnexion automatique interrompue : le serveur a rejeté la connexion.</string>
     <string name="vm_tls_persist_fail">TLS : impossible d\'enregistrer l\'empreinte du certificat : %1$s</string>
     <string name="vm_mode_change">Mode %1$s %2$s</string>
@@ -2192,7 +2194,12 @@
     <string name="cmd_detach">Quitter un salon ici seulement : ZNC ou soju y reste et garde l\'historique ; /join le ramène</string>
     <string name="detach_not_bouncer">/detach passe par ZNC ou soju, qui restent dans le salon pour vous. Pour le quitter, utilisez /part.</string>
     <string name="menu_detach">Se détacher du salon</string>
+    <string name="menu_pin">Épingler en haut</string>
+    <string name="menu_unpin">Désépingler</string>
     <string name="chat_cd_detach_label">Se détacher de %1$s</string>
+    <string name="buffer_pin">Épingler %1$s</string>
+    <string name="buffer_unpin">Désépingler %1$s</string>
+    <string name="buffer_pinned">Épinglé</string>
     <string name="cmd_cycle">Quitte puis rejoint un canal</string>
     <string name="cmd_topic">Affiche ou définit le sujet du canal</string>
     <string name="cmd_invite">Invite un utilisateur dans un canal</string>
@@ -2307,6 +2314,9 @@
     <string name="cmd_setname">Change votre nom réel sans reconnexion (cap SETNAME)</string>
     <string name="cmd_persistence">Voir ou choisir si le serveur vous garde connecté sans client (Ergo)</string>
     <string name="cmd_bot">Vous signaler comme bot, ou non, si le serveur a un mode bot</string>
+    <string name="cmd_pin">Épingler cette conversation en haut de son réseau</string>
+    <string name="cmd_unpin">Désépingler cette conversation</string>
+    <string name="cmd_pin_not_here">Seuls les canaux et les requêtes peuvent être épinglés ; le tampon du serveur est toujours en premier.</string>
     <string name="cmd_clientcert">Lister les certificats avec lesquels soju vous connecte, ou en retirer un (soju.im/client-cert)</string>
     <string name="cmd_age">Examiner les identités +AGE modifiées : pending, trust ou reject</string>
     <string name="cmd_agm_key">Créer, définir, effacer ou afficher une clé de chiffrement +AGM</string>
@@ -2568,6 +2578,8 @@
     <string name="channel_settings_title">Paramètres de %1$s</string>
     <string name="channel_settings_mute">Couper les notifications</string>
     <string name="channel_settings_mute_desc">Rien ici ne déclenche de notification. Les compteurs de non-lus restent visibles.</string>
+    <string name="channel_settings_pin">Épingler en haut</string>
+    <string name="channel_settings_pin_desc">Affiché en premier parmi les conversations de ce réseau, après le tampon du serveur.</string>
     <string name="mute_off">Désactivé</string>
     <string name="mute_1h">Pendant 1 heure</string>
     <string name="mute_8h">Pendant 8 heures</string>

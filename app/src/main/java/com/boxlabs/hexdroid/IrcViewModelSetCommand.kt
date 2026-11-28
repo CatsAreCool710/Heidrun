@@ -115,7 +115,7 @@ internal fun IrcViewModel.setCommand(args: String, toggle: Boolean, say: (String
     say("${snake(key)} = ${shown(landed)}")
 }
 
-/** /chanset [name [value]] for the conversation in [bufferKey]: speech, mute, highlight, typing. */
+/** /chanset [name [value]] for the conversation in [bufferKey]: speech, mute, highlight, typing, pin. */
 internal fun IrcViewModel.chansetCommand(bufferKey: String, args: String, say: (String) -> Unit) {
     val p = channelPrefsFor(bufferKey)
     val name = args.trim().substringBefore(' ').lowercase()
@@ -126,6 +126,7 @@ internal fun IrcViewModel.chansetCommand(bufferKey: String, args: String, say: (
         say("mute = ${shown(p.muted)}")
         say("highlight = ${p.highlightWords.joinToString(" ")}")
         say("typing = ${p.typing?.name ?: "DEFAULT"}")
+        say("pin = ${shown(p.pinned)}")
     }
     when (name) {
         "" -> showAll()
@@ -166,6 +167,12 @@ internal fun IrcViewModel.chansetCommand(bufferKey: String, args: String, say: (
                     ?: run { say(appContext.getString(R.string.set_bad_value, value, "typing")); return }
             setChannelPrefs(bufferKey, p.copy(typing = t))
             say("typing = ${t?.name ?: "DEFAULT"}")
+        }
+        "pin" -> {
+            if (value.isEmpty()) { say("pin = ${shown(p.pinned)}"); return }
+            val on = parseBool(value) ?: run { say(appContext.getString(R.string.set_bad_value, value, "pin")); return }
+            setChannelPrefs(bufferKey, p.copy(pinned = on))
+            say("pin = ${shown(on)}")
         }
         else -> say(appContext.getString(R.string.set_unknown, name))
     }

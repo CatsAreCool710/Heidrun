@@ -1582,6 +1582,8 @@
     <string name="vm_unignored">%1$s の無視を解除しました</string>
     <string name="vm_notif_muted">%1$s の通知をミュートしました</string>
     <string name="vm_notif_unmuted">%1$s の通知のミュートを解除しました</string>
+    <string name="vm_pinned">%1$s をピン留めしました</string>
+    <string name="vm_unpinned">%1$s のピン留めを外しました</string>
     <string name="vm_halted_rejected">自動再接続を停止しました: サーバーが接続を拒否しました。</string>
     <string name="vm_tls_persist_fail">TLS: 証明書のフィンガープリントを保存できませんでした: %1$s</string>
     <string name="vm_mode_change">モード %1$s %2$s</string>
@@ -2192,7 +2194,12 @@
     <string name="cmd_detach">ここでだけチャンネルを離れます。ZNC や soju は残って履歴を保ちます。/join で戻ります</string>
     <string name="detach_not_bouncer">/detach は、あなたの代わりにチャンネルに残る ZNC や soju 経由でのみ使えます。退出するには /part を使ってください。</string>
     <string name="menu_detach">チャンネルから切り離す</string>
+    <string name="menu_pin">上にピン留め</string>
+    <string name="menu_unpin">ピン留めを外す</string>
     <string name="chat_cd_detach_label">%1$s から切り離す</string>
+    <string name="buffer_pin">%1$s をピン留め</string>
+    <string name="buffer_unpin">%1$s のピン留めを外す</string>
+    <string name="buffer_pinned">ピン留め</string>
     <string name="cmd_cycle">チャンネルに入り直します (退出してから参加)</string>
     <string name="cmd_topic">チャンネルのトピックを表示または設定します</string>
     <string name="cmd_invite">ユーザーをチャンネルに招待します</string>
@@ -2307,6 +2314,9 @@
     <string name="cmd_setname">再接続せずに本名を変更します (SETNAME cap)</string>
     <string name="cmd_persistence">クライアントがなくてもサーバーが接続を保つかを表示・設定 (Ergo)</string>
     <string name="cmd_bot">サーバーにボットモードがあるとき、自分をボットとして示す／やめる</string>
+    <string name="cmd_pin">この会話をネットワークの上にピン留め</string>
+    <string name="cmd_unpin">この会話のピン留めを外す</string>
+    <string name="cmd_pin_not_here">ピン留めできるのはチャンネルとクエリだけです。サーバーバッファーは常に先頭です。</string>
     <string name="cmd_clientcert">soju のログインに使う証明書を一覧表示、または登録を解除 (soju.im/client-cert)</string>
     <string name="cmd_age">変更された +AGE の身元を確認: pending、trust、reject</string>
     <string name="cmd_agm_key">+AGM 暗号鍵の作成・設定・削除・表示</string>
@@ -2568,6 +2578,8 @@
     <string name="channel_settings_title">%1$s の設定</string>
     <string name="channel_settings_mute">通知をミュート</string>
     <string name="channel_settings_mute_desc">ここからは通知しません。未読数は引き続き表示されます。</string>
+    <string name="channel_settings_pin">上にピン留め</string>
+    <string name="channel_settings_pin_desc">このネットワークの会話の中で、サーバーバッファーの次に最初に表示します。</string>
     <string name="mute_off">オフ</string>
     <string name="mute_1h">1時間</string>
     <string name="mute_8h">8時間</string>

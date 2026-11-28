@@ -1569,6 +1569,8 @@
     <string name="vm_unignored">Unignored %1$s</string>
     <string name="vm_notif_muted">Notifications muted for %1$s</string>
     <string name="vm_notif_unmuted">Notifications unmuted for %1$s</string>
+    <string name="vm_pinned">Pinned %1$s</string>
+    <string name="vm_unpinned">Unpinned %1$s</string>
     <string name="vm_halted_rejected">Auto-reconnect halted: server rejected the connection.</string>
     <string name="vm_tls_persist_fail">TLS: Could not persist certificate fingerprint: %1$s</string>
     <string name="vm_mode_change">Mode %1$s %2$s</string>
@@ -2182,7 +2184,12 @@
     <string name="cmd_detach">Leave a channel here only: ZNC or soju stays in it and keeps its history; /join brings it back</string>
     <string name="detach_not_bouncer">/detach works through ZNC or soju, which stay in the channel for you. To leave it, use /part.</string>
     <string name="menu_detach">Detach from channel</string>
+    <string name="menu_pin">Pin to top</string>
+    <string name="menu_unpin">Unpin</string>
     <string name="chat_cd_detach_label">Detach from %1$s</string>
+    <string name="buffer_pin">Pin %1$s</string>
+    <string name="buffer_unpin">Unpin %1$s</string>
+    <string name="buffer_pinned">Pinned</string>
     <string name="cmd_cycle">Rejoin a channel (part then join)</string>
     <string name="cmd_topic">Show or set the channel topic</string>
     <string name="cmd_invite">Invite a user to a channel</string>
@@ -2297,6 +2304,9 @@
     <string name="cmd_setname">Change your realname without reconnecting (SETNAME cap)</string>
     <string name="cmd_persistence">Show or set whether the server keeps you connected while no client is (Ergo)</string>
     <string name="cmd_bot">Mark yourself as a bot, or not, where the server has bot mode</string>
+    <string name="cmd_pin">Pin this conversation to the top of its network</string>
+    <string name="cmd_unpin">Unpin this conversation</string>
+    <string name="cmd_pin_not_here">Only channels and queries can be pinned; the server buffer is always first.</string>
     <string name="cmd_clientcert">List the certificates soju logs you in by, or unpin one (soju.im/client-cert)</string>
     <string name="cmd_age">Review +AGE identities that changed: pending, trust or reject</string>
     <string name="cmd_agm_key">Make, set, clear or show a +AGM encryption key</string>
@@ -2550,6 +2560,8 @@
     <string name="channel_settings_title">Settings for %1$s</string>
     <string name="channel_settings_mute">Mute notifications</string>
     <string name="channel_settings_mute_desc">Nothing here raises a notification. Unread counts still show.</string>
+    <string name="channel_settings_pin">Pin to top</string>
+    <string name="channel_settings_pin_desc">Shown first among this network\'s conversations, after its server buffer.</string>
     <string name="mute_off">Off</string>
     <string name="mute_1h">For 1 hour</string>
     <string name="mute_8h">For 8 hours</string>

@@ -1066,6 +1066,16 @@ private suspend fun IrcViewModel.runSingleInput(
                 return
             }
 
+            "pin", "unpin" -> {
+                // Pin the current conversation to the top of its network, or unpin it.
+                if (bufferName.isBlank() || bufferName == "*server*") {
+                    append(currentKey, from = null, text = "*** " + appContext.getString(R.string.cmd_pin_not_here), isLocal = true, doNotify = false)
+                } else {
+                    setBufferPinned(currentKey, cmd == "pin")
+                }
+                return
+            }
+
             "detach" -> {
                 // /detach [#chan | net::#chan]: leave the channel here while the bouncer stays in
                 // it. soju takes "PART #chan detach", ZNC its own DETACH; /join reattaches.

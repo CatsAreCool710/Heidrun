@@ -1582,6 +1582,8 @@
     <string name="vm_unignored">لم يعد %1$s متجاهَلاً</string>
     <string name="vm_notif_muted">كُتمت الإشعارات لـ %1$s</string>
     <string name="vm_notif_unmuted">أُلغي كتم الإشعارات لـ %1$s</string>
+    <string name="vm_pinned">تم تثبيت %1$s</string>
+    <string name="vm_unpinned">تم إلغاء تثبيت %1$s</string>
     <string name="vm_halted_rejected">أُوقفت إعادة الاتصال التلقائية: رفض الخادم الاتصال.</string>
     <string name="vm_tls_persist_fail">‏TLS: تعذّر حفظ بصمة الشهادة: %1$s</string>
     <string name="vm_mode_change">الوضع %1$s %2$s</string>
@@ -2192,7 +2194,12 @@
     <string name="cmd_detach">غادر قناة هنا فقط: يبقى ZNC أو soju فيها ويحتفظ بسجلها؛ ‎/join يعيدها</string>
     <string name="detach_not_bouncer">يعمل ‎/detach عبر ZNC أو soju، اللذين يبقيان في القناة نيابةً عنك. لمغادرتها استخدم ‎/part.</string>
     <string name="menu_detach">فصل عن القناة</string>
+    <string name="menu_pin">تثبيت في الأعلى</string>
+    <string name="menu_unpin">إلغاء التثبيت</string>
     <string name="chat_cd_detach_label">فصل عن %1$s</string>
+    <string name="buffer_pin">تثبيت %1$s</string>
+    <string name="buffer_unpin">إلغاء تثبيت %1$s</string>
+    <string name="buffer_pinned">مثبّت</string>
     <string name="cmd_cycle">يعيد الانضمام إلى قناة (مغادرة ثم انضمام)</string>
     <string name="cmd_topic">يعرض موضوع القناة أو يضبطه</string>
     <string name="cmd_invite">يدعو مستخدماً إلى قناة</string>
@@ -2307,6 +2314,9 @@
     <string name="cmd_setname">يغيّر اسمك الحقيقي دون إعادة اتصال (قدرة SETNAME)</string>
     <string name="cmd_persistence">عرض أو ضبط ما إذا كان الخادم يبقيك متصلاً دون أي عميل (Ergo)</string>
     <string name="cmd_bot">عرّف نفسك بوتًا أو ألغِ ذلك، حيث يدعم الخادم وضع البوت</string>
+    <string name="cmd_pin">ثبّت هذه المحادثة في أعلى شبكتها</string>
+    <string name="cmd_unpin">ألغِ تثبيت هذه المحادثة</string>
+    <string name="cmd_pin_not_here">لا تُثبَّت إلا القنوات والمحادثات الخاصة؛ مخزن الخادم يظهر أولًا دائمًا.</string>
     <string name="cmd_clientcert">اعرض الشهادات التي يسجّل soju دخولك بها، أو ألغِ تثبيت إحداها (soju.im/client-cert)</string>
     <string name="cmd_age">مراجعة هويات +AGE التي تغيّرت: معلّقة أو ثقة أو رفض</string>
     <string name="cmd_agm_key">إنشاء مفتاح تشفير +AGM أو ضبطه أو مسحه أو عرضه</string>
@@ -2568,6 +2578,8 @@
     <string name="channel_settings_title">إعدادات %1$s</string>
     <string name="channel_settings_mute">كتم الإشعارات</string>
     <string name="channel_settings_mute_desc">لا شيء هنا يرسل إشعاراً. تبقى أعداد غير المقروء ظاهرة.</string>
+    <string name="channel_settings_pin">تثبيت في الأعلى</string>
+    <string name="channel_settings_pin_desc">تظهر أولًا بين محادثات هذه الشبكة، بعد مخزن الخادم.</string>
     <string name="mute_off">إيقاف</string>
     <string name="mute_1h">لمدة ساعة</string>
     <string name="mute_8h">لمدة 8 ساعات</string>

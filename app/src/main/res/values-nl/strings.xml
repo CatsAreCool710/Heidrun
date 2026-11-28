@@ -1582,6 +1582,8 @@
     <string name="vm_unignored">%1$s wordt niet meer genegeerd</string>
     <string name="vm_notif_muted">Meldingen gedempt voor %1$s</string>
     <string name="vm_notif_unmuted">Meldingen weer ingeschakeld voor %1$s</string>
+    <string name="vm_pinned">%1$s vastgemaakt</string>
+    <string name="vm_unpinned">%1$s losgemaakt</string>
     <string name="vm_halted_rejected">Automatisch opnieuw verbinden gestopt: de server heeft de verbinding geweigerd.</string>
     <string name="vm_tls_persist_fail">TLS: kon de certificaatvingerafdruk niet bewaren: %1$s</string>
     <string name="vm_mode_change">Modus %1$s %2$s</string>
@@ -2192,7 +2194,12 @@
     <string name="cmd_detach">Een kanaal alleen hier verlaten: ZNC of soju blijft erin en bewaart de geschiedenis; /join haalt het terug</string>
     <string name="detach_not_bouncer">/detach werkt via ZNC of soju, die voor jou in het kanaal blijven. Gebruik /part om het te verlaten.</string>
     <string name="menu_detach">Losmaken van kanaal</string>
+    <string name="menu_pin">Bovenaan vastmaken</string>
+    <string name="menu_unpin">Losmaken</string>
     <string name="chat_cd_detach_label">Losmaken van %1$s</string>
+    <string name="buffer_pin">%1$s vastmaken</string>
+    <string name="buffer_unpin">%1$s losmaken</string>
+    <string name="buffer_pinned">Vastgemaakt</string>
     <string name="cmd_cycle">Betreedt een kanaal opnieuw (verlaten en weer binnengaan)</string>
     <string name="cmd_topic">Toont of stelt het onderwerp van het kanaal in</string>
     <string name="cmd_invite">Nodigt een gebruiker uit voor een kanaal</string>
@@ -2307,6 +2314,9 @@
     <string name="cmd_setname">Wijzigt je echte naam zonder opnieuw te verbinden (SETNAME-cap)</string>
     <string name="cmd_persistence">Toon of kies of de server je verbonden houdt zonder client (Ergo)</string>
     <string name="cmd_bot">Jezelf als bot markeren, of niet, als de server een botmodus heeft</string>
+    <string name="cmd_pin">Dit gesprek bovenaan zijn netwerk vastmaken</string>
+    <string name="cmd_unpin">Dit gesprek losmaken</string>
+    <string name="cmd_pin_not_here">Alleen kanalen en query\'s kunnen worden vastgemaakt; de serverbuffer staat altijd bovenaan.</string>
     <string name="cmd_clientcert">De certificaten waarmee soju je aanmeldt tonen, of er een verwijderen (soju.im/client-cert)</string>
     <string name="cmd_age">Gewijzigde +AGE-identiteiten bekijken: pending, trust of reject</string>
     <string name="cmd_agm_key">Een +AGM-sleutel maken, instellen, wissen of tonen</string>
@@ -2568,6 +2578,8 @@
     <string name="channel_settings_title">Instellingen voor %1$s</string>
     <string name="channel_settings_mute">Meldingen dempen</string>
     <string name="channel_settings_mute_desc">Niets hier geeft een melding. Ongelezen-tellers blijven zichtbaar.</string>
+    <string name="channel_settings_pin">Bovenaan vastmaken</string>
+    <string name="channel_settings_pin_desc">Als eerste getoond tussen de gesprekken van dit netwerk, na de serverbuffer.</string>
     <string name="mute_off">Uit</string>
     <string name="mute_1h">1 uur</string>
     <string name="mute_8h">8 uur</string>

@@ -1582,6 +1582,8 @@
     <string name="vm_unignored">%1$s больше не игнорируется</string>
     <string name="vm_notif_muted">Уведомления для %1$s отключены</string>
     <string name="vm_notif_unmuted">Уведомления для %1$s включены</string>
+    <string name="vm_pinned">%1$s закреплён</string>
+    <string name="vm_unpinned">%1$s откреплён</string>
     <string name="vm_halted_rejected">Автоподключение остановлено: сервер отклонил подключение.</string>
     <string name="vm_tls_persist_fail">TLS: не удалось сохранить отпечаток сертификата: %1$s</string>
     <string name="vm_mode_change">Режим %1$s %2$s</string>
@@ -2192,7 +2194,12 @@
     <string name="cmd_detach">Покинуть канал только здесь: ZNC или soju остаётся в нём и хранит историю; /join возвращает его</string>
     <string name="detach_not_bouncer">/detach работает через ZNC или soju, которые остаются в канале за вас. Чтобы выйти, используйте /part.</string>
     <string name="menu_detach">Отсоединиться от канала</string>
+    <string name="menu_pin">Закрепить вверху</string>
+    <string name="menu_unpin">Открепить</string>
     <string name="chat_cd_detach_label">Отсоединиться от %1$s</string>
+    <string name="buffer_pin">Закрепить %1$s</string>
+    <string name="buffer_unpin">Открепить %1$s</string>
+    <string name="buffer_pinned">Закреплён</string>
     <string name="cmd_cycle">Перезаходит в канал (выход и вход)</string>
     <string name="cmd_topic">Показывает или задаёт тему канала</string>
     <string name="cmd_invite">Приглашает пользователя в канал</string>
@@ -2307,6 +2314,9 @@
     <string name="cmd_setname">Меняет ваше настоящее имя без переподключения (кэп SETNAME)</string>
     <string name="cmd_persistence">Показать или задать, держит ли сервер вас в сети без клиента (Ergo)</string>
     <string name="cmd_bot">Отметить себя ботом или снять отметку, если на сервере есть режим бота</string>
+    <string name="cmd_pin">Закрепить эту беседу вверху её сети</string>
+    <string name="cmd_unpin">Открепить эту беседу</string>
+    <string name="cmd_pin_not_here">Закрепить можно только каналы и приваты; буфер сервера всегда первый.</string>
     <string name="cmd_clientcert">Показать сертификаты, по которым soju выполняет вход, или удалить один (soju.im/client-cert)</string>
     <string name="cmd_age">Проверить изменившиеся личности +AGE: pending, trust или reject</string>
     <string name="cmd_agm_key">Создать, задать, удалить или показать ключ шифрования +AGM</string>
@@ -2568,6 +2578,8 @@
     <string name="channel_settings_title">Настройки: %1$s</string>
     <string name="channel_settings_mute">Отключить уведомления</string>
     <string name="channel_settings_mute_desc">Отсюда не приходят уведомления. Счётчики непрочитанного остаются.</string>
+    <string name="channel_settings_pin">Закрепить вверху</string>
+    <string name="channel_settings_pin_desc">Показывается первым среди бесед этой сети, после буфера сервера.</string>
     <string name="mute_off">Выкл.</string>
     <string name="mute_1h">На 1 час</string>
     <string name="mute_8h">На 8 часов</string>

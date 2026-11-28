@@ -154,6 +154,10 @@ fun BufferRow(
         closable = closable,
         onClose = onClose,
         onDetach = onDetach,
+        // The server buffer is always first, so only conversations are pinned.
+        onTogglePin = if (closable && viewModel != null) ({
+            viewModel.setBufferPinned(key, state.channelPrefs[com.boxlabs.hexdroid.data.ChannelPrefsCodec.keyFor(key)]?.pinned != true)
+        }) else null,
         lagLabel = lagLabel,
         lagProgress = lagProgress,
         networkIconUrl = networkIconUrl,

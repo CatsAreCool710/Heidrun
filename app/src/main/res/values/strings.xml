@@ -2121,9 +2121,7 @@
     <string name="scripts_reload">Reload</string>
     <string name="scripts_restore_defaults">Restore default scripts (%1$d)</string>
     <string name="scripts_import_file">Import file…</string>
-    <string name="scripts_import">Import…</string>
     <string name="scripts_paste">Paste…</string>
-    <string name="scripts_enabled_count">%1$d/%2$d on</string>
     <string name="scripts_none">No scripts installed yet.</string>
     <string name="scripts_none_hint">Import a file or paste source below to add one.</string>
     <string name="scripts_revert">Revert</string>
@@ -2193,7 +2191,6 @@
     <string name="core_usage_invite">Usage: /invite &lt;nick&gt; [#channel]</string>
 
     <!-- ScriptsScreen: header, status and errors -->
-    <string name="scripts_backend_hint">Features live in .%1$s scripts (toggle them on or off)</string>
     <string name="scripts_header_desc">Add or remove features as .%1$s scripts. Disabled scripts stay installed but are unloaded.</string>
     <string name="scripts_enabled_of" tools:ignore="PluralsCandidate">%1$d of %2$d enabled</string>
     <string name="scripts_with_errors" tools:ignore="PluralsCandidate">" · %1$d with errors"</string>

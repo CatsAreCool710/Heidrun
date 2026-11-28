@@ -2134,9 +2134,7 @@
     <string name="scripts_reload">Yeniden yükle</string>
     <string name="scripts_restore_defaults">Varsayılan betikleri geri yükle (%1$d)</string>
     <string name="scripts_import_file">Dosya içe aktar…</string>
-    <string name="scripts_import">İçe aktar…</string>
     <string name="scripts_paste">Yapıştır…</string>
-    <string name="scripts_enabled_count">%1$d/%2$d açık</string>
     <string name="scripts_none">Henüz betik yüklenmedi.</string>
     <string name="scripts_none_hint">Bir tane eklemek için dosya içe aktarın ya da aşağıya kaynak yapıştırın.</string>
     <string name="scripts_revert">Geri al</string>
@@ -2203,7 +2201,6 @@
     <string name="core_usage_invite">Kullanım: /invite &lt;nick&gt; [#channel]</string>
 
     <!-- ScriptsScreen: header, status and errors -->
-    <string name="scripts_backend_hint">Özellikler .%1$s betiklerinde bulunur (açıp kapatabilirsiniz)</string>
     <string name="scripts_header_desc">Özellikleri .%1$s betiği olarak ekleyin veya kaldırın. Devre dışı betikler kurulu kalır ancak yüklenmez.</string>
     <string name="scripts_enabled_of">%2$d betikten %1$d tanesi etkin</string>
     <string name="scripts_with_errors">" · %1$d tanesinde hata var"</string>

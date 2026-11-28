@@ -34,6 +34,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import com.boxlabs.hexdroid.R
@@ -75,6 +76,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import com.boxlabs.hexdroid.ui.DialogAction
+import com.boxlabs.hexdroid.ui.FieldKind
+import com.boxlabs.hexdroid.ui.KitDialog
+import com.boxlabs.hexdroid.ui.KitField
 import com.boxlabs.hexdroid.ui.focusHighlight
 import com.boxlabs.hexdroid.ui.tvInitialFocus
 import androidx.compose.ui.text.font.FontFamily
@@ -175,78 +180,6 @@ fun ScriptsScreen(
             }
         }
     }
-
-    if (pasting) PasteDialog(state.backendName, onDismiss = { pasting = false }) { name, src ->
-        pasting = false; onPaste(name, src)
-    }
-}
-
-/** Compact pop-up for quick access. */
-@Composable
-fun ScriptsDialog(
-    state: ScriptsUiState,
-    onDismiss: () -> Unit,
-    onToggle: (name: String, enabled: Boolean) -> Unit,
-    onRemove: (name: String) -> Unit,
-    onReloadAll: () -> Unit,
-    onImportFile: () -> Unit,
-    onPaste: (name: String, source: String) -> Unit,
-    onRead: (name: String) -> String? = { null },
-) {
-    var pasting by remember { mutableStateOf(false) }
-
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text(stringResource(R.string.scripts_title), Modifier.weight(1f))
-                val on = state.scripts.count { it.enabled }
-                Text(stringResource(R.string.scripts_enabled_count, on, state.scripts.size), style = MaterialTheme.typography.labelMedium,
-                     color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-        },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(
-                    stringResource(R.string.scripts_backend_hint, state.backendName),
-                     style = MaterialTheme.typography.bodySmall,
-                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                if (state.scripts.isEmpty()) {
-                    Text(stringResource(R.string.scripts_none), color = MaterialTheme.colorScheme.onSurfaceVariant)
-                } else {
-                    LazyColumn(
-                        Modifier.fillMaxWidth().weight(1f, fill = false).heightIn(max = 320.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        items(state.scripts, key = { it.name }) { s -> ScriptRow(s, onToggle, onRemove) }
-                    }
-                }
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedButton(
-                        { onImportFile() },
-                        Modifier.weight(1f).focusHighlight(RoundedCornerShape(50)),
-                    ) { Text(stringResource(R.string.scripts_import)) }
-                    OutlinedButton(
-                        { pasting = true },
-                        Modifier.weight(1f).focusHighlight(RoundedCornerShape(50)),
-                    ) { Text(stringResource(R.string.scripts_paste)) }
-                }
-            }
-        },
-        confirmButton = {
-            TextButton(
-                onClick = onReloadAll,
-                modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-            ) { Text(stringResource(R.string.scripts_reload)) }
-        },
-        dismissButton = {
-            TextButton(
-                onClick = onDismiss,
-                modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-            ) { Text(stringResource(R.string.close)) }
-        },
-    )
 
     if (pasting) PasteDialog(state.backendName, onDismiss = { pasting = false }) { name, src ->
         pasting = false; onPaste(name, src)
@@ -391,40 +324,41 @@ private fun StatusPill(s: ScriptInfo) {
 private fun PasteDialog(ext: String, onDismiss: () -> Unit, onConfirm: (String, String) -> Unit) {
     var name by remember { mutableStateOf("") }
     var body by remember { mutableStateOf("") }
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.scripts_paste_title), modifier = Modifier.semantics { heading() }) },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedTextField(
-                    name,
-                    { name = it },
-                    label = { Text(stringResource(R.string.scripts_name_hint, ext)) },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth().tvInitialFocus(),
-                )
-                OutlinedTextField(
-                    body, { body = it }, label = { Text(stringResource(R.string.scripts_source)) },
-                    modifier = Modifier.fillMaxWidth().height(220.dp),
-                    textStyle = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
-                )
-            }
-        },
-        confirmButton = {
-            TextButton(
-                onClick = { if (name.isNotBlank() && body.isNotBlank()) onConfirm(name.trim(), body) },
-                // Disabled until both are filled, rather than doing nothing when tapped.
-                enabled = name.isNotBlank() && body.isNotBlank(),
-                modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-            ) { Text(stringResource(R.string.add)) }
-        },
-        dismissButton = {
-            TextButton(
-                onClick = onDismiss,
-                modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-            ) { Text(stringResource(R.string.cancel)) }
-        },
-    )
+    val nameLabel = stringResource(R.string.scripts_name_hint, ext)
+    val sourceLabel = stringResource(R.string.scripts_source)
+    val nameMissing = stringResource(R.string.kit_needed, nameLabel)
+    val sourceMissing = stringResource(R.string.kit_needed, sourceLabel)
+    KitDialog(
+        title = stringResource(R.string.scripts_paste_title),
+        onDismiss = onDismiss,
+        contentTakesFocus = true,
+        confirm = DialogAction(
+            stringResource(R.string.add),
+            blockedBy = when {
+                name.isBlank() -> nameMissing
+                body.isBlank() -> sourceMissing
+                else -> null
+            },
+        ) { onConfirm(name.trim(), body) },
+    ) {
+        KitField(
+            value = name,
+            onValueChange = { name = it },
+            label = nameLabel,
+            modifier = Modifier.tvInitialFocus(),
+            kind = FieldKind.IDENTIFIER,
+            required = true,
+            error = if (tried && name.isBlank()) nameMissing else null,
+        )
+        OutlinedTextField(
+            body, { body = it }, label = { Text(stringResource(R.string.kit_required, sourceLabel)) },
+            modifier = Modifier.fillMaxWidth().height(220.dp)
+                .then(if (tried && body.isBlank()) Modifier.semantics { error(sourceMissing) } else Modifier),
+            isError = tried && body.isBlank(),
+            supportingText = if (tried && body.isBlank()) ({ Text(sourceMissing) }) else null,
+            textStyle = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
+        )
+    }
 }
 
 /** "Game", beside a script that says it's one. Read as part of the row. */

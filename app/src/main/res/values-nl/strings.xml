@@ -2134,9 +2134,7 @@
     <string name="scripts_reload">Opnieuw laden</string>
     <string name="scripts_restore_defaults">Standaardscripts herstellen (%1$d)</string>
     <string name="scripts_import_file">Bestand importeren…</string>
-    <string name="scripts_import">Importeren…</string>
     <string name="scripts_paste">Plakken…</string>
-    <string name="scripts_enabled_count">%1$d/%2$d aan</string>
     <string name="scripts_none">Nog geen scripts geïnstalleerd.</string>
     <string name="scripts_none_hint">Importeer een bestand of plak hieronder broncode om er een toe te voegen.</string>
     <string name="scripts_revert">Terugzetten</string>
@@ -2203,7 +2201,6 @@
     <string name="core_usage_invite">Gebruik: /invite &lt;nick&gt; [#channel]</string>
 
     <!-- ScriptsScreen: header, status and errors -->
-    <string name="scripts_backend_hint">Functies zitten in .%1$s-scripts (zet ze aan of uit)</string>
     <string name="scripts_header_desc">Voeg functies toe of verwijder ze als .%1$s-scripts. Uitgeschakelde scripts blijven geïnstalleerd maar worden niet geladen.</string>
     <string name="scripts_enabled_of">%1$d van %2$d ingeschakeld</string>
     <string name="scripts_with_errors">" · %1$d met fouten"</string>

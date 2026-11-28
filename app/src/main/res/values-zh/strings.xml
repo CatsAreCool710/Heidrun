@@ -2134,9 +2134,7 @@
     <string name="scripts_reload">重新加载</string>
     <string name="scripts_restore_defaults">恢复默认脚本 (%1$d)</string>
     <string name="scripts_import_file">导入文件…</string>
-    <string name="scripts_import">导入…</string>
     <string name="scripts_paste">粘贴…</string>
-    <string name="scripts_enabled_count">已启用 %1$d/%2$d</string>
     <string name="scripts_none">尚未安装任何脚本。</string>
     <string name="scripts_none_hint">导入文件，或在下方粘贴源代码即可添加。</string>
     <string name="scripts_revert">还原</string>
@@ -2203,7 +2201,6 @@
     <string name="core_usage_invite">用法：/invite &lt;nick&gt; [#channel]</string>
 
     <!-- ScriptsScreen: header, status and errors -->
-    <string name="scripts_backend_hint">各项功能位于 .%1$s 脚本中（可自行开启或关闭）</string>
     <string name="scripts_header_desc">以 .%1$s 脚本的形式添加或移除功能。已停用的脚本仍会保留，但不会被加载。</string>
     <string name="scripts_enabled_of">已启用 %2$d 个中的 %1$d 个</string>
     <string name="scripts_with_errors">" · %1$d 个有错误"</string>

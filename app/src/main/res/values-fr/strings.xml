@@ -2134,9 +2134,7 @@
     <string name="scripts_reload">Recharger</string>
     <string name="scripts_restore_defaults">Restaurer les scripts par défaut (%1$d)</string>
     <string name="scripts_import_file">Importer un fichier…</string>
-    <string name="scripts_import">Importer…</string>
     <string name="scripts_paste">Coller…</string>
-    <string name="scripts_enabled_count">%1$d/%2$d actifs</string>
     <string name="scripts_none">Aucun script installé pour le moment.</string>
     <string name="scripts_none_hint">Importez un fichier ou collez du code source ci-dessous pour en ajouter un.</string>
     <string name="scripts_revert">Rétablir</string>
@@ -2203,7 +2201,6 @@
     <string name="core_usage_invite">Utilisation : /invite &lt;nick&gt; [#channel]</string>
 
     <!-- ScriptsScreen: header, status and errors -->
-    <string name="scripts_backend_hint">Les fonctionnalités se trouvent dans les scripts .%1$s (activez-les ou désactivez-les)</string>
     <string name="scripts_header_desc">Ajoutez ou supprimez des fonctionnalités sous forme de scripts .%1$s. Les scripts désactivés restent installés mais ne sont pas chargés.</string>
     <string name="scripts_enabled_of">%1$d sur %2$d activés</string>
     <string name="scripts_with_errors">" · %1$d avec erreurs"</string>

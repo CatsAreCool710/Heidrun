@@ -2134,9 +2134,7 @@
     <string name="scripts_reload">Wczytaj ponownie</string>
     <string name="scripts_restore_defaults">Przywróć domyślne skrypty (%1$d)</string>
     <string name="scripts_import_file">Importuj plik…</string>
-    <string name="scripts_import">Importuj…</string>
     <string name="scripts_paste">Wklej…</string>
-    <string name="scripts_enabled_count">%1$d/%2$d wł.</string>
     <string name="scripts_none">Nie zainstalowano jeszcze żadnych skryptów.</string>
     <string name="scripts_none_hint">Zaimportuj plik albo wklej poniżej kod źródłowy, aby dodać skrypt.</string>
     <string name="scripts_revert">Przywróć</string>
@@ -2203,7 +2201,6 @@
     <string name="core_usage_invite">Użycie: /invite &lt;nick&gt; [#channel]</string>
 
     <!-- ScriptsScreen: header, status and errors -->
-    <string name="scripts_backend_hint">Funkcje znajdują się w skryptach .%1$s (włączaj je i wyłączaj)</string>
     <string name="scripts_header_desc">Dodawaj i usuwaj funkcje jako skrypty .%1$s. Wyłączone skrypty pozostają zainstalowane, ale nie są wczytywane.</string>
     <string name="scripts_enabled_of">Włączone: %1$d z %2$d</string>
     <string name="scripts_with_errors">" · z błędami: %1$d"</string>

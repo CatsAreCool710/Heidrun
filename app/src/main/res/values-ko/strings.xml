@@ -2134,9 +2134,7 @@
     <string name="scripts_reload">다시 불러오기</string>
     <string name="scripts_restore_defaults">기본 스크립트 복원 (%1$d)</string>
     <string name="scripts_import_file">파일 가져오기…</string>
-    <string name="scripts_import">가져오기…</string>
     <string name="scripts_paste">붙여넣기…</string>
-    <string name="scripts_enabled_count">%1$d/%2$d 켜짐</string>
     <string name="scripts_none">아직 설치된 스크립트가 없습니다.</string>
     <string name="scripts_none_hint">파일을 가져오거나 아래에 소스를 붙여넣어 추가하세요.</string>
     <string name="scripts_revert">되돌리기</string>
@@ -2203,7 +2201,6 @@
     <string name="core_usage_invite">사용법: /invite &lt;nick&gt; [#channel]</string>
 
     <!-- ScriptsScreen: header, status and errors -->
-    <string name="scripts_backend_hint">기능은 .%1$s 스크립트에 들어 있습니다 (켜거나 끌 수 있습니다)</string>
     <string name="scripts_header_desc">기능을 .%1$s 스크립트로 추가하거나 제거합니다. 꺼진 스크립트는 설치된 채로 남지만 불러오지 않습니다.</string>
     <string name="scripts_enabled_of">%2$d개 중 %1$d개 켜짐</string>
     <string name="scripts_with_errors">" · 오류 %1$d개"</string>

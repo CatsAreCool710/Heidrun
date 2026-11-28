@@ -2134,9 +2134,7 @@
     <string name="scripts_reload">Перезавантажити</string>
     <string name="scripts_restore_defaults">Відновити стандартні скрипти (%1$d)</string>
     <string name="scripts_import_file">Імпортувати файл…</string>
-    <string name="scripts_import">Імпортувати…</string>
     <string name="scripts_paste">Вставити…</string>
-    <string name="scripts_enabled_count">%1$d/%2$d увімк.</string>
     <string name="scripts_none">Скриптів ще не встановлено.</string>
     <string name="scripts_none_hint">Імпортуйте файл або вставте вихідний код нижче, щоб додати скрипт.</string>
     <string name="scripts_revert">Повернути</string>
@@ -2203,7 +2201,6 @@
     <string name="core_usage_invite">Використання: /invite &lt;nick&gt; [#channel]</string>
 
     <!-- ScriptsScreen: header, status and errors -->
-    <string name="scripts_backend_hint">Функції містяться у скриптах .%1$s (увімкніть або вимкніть їх)</string>
     <string name="scripts_header_desc">Додавайте або вилучайте функції як скрипти .%1$s. Вимкнені скрипти залишаються встановленими, але не завантажуються.</string>
     <string name="scripts_enabled_of">Увімкнено %1$d з %2$d</string>
     <string name="scripts_with_errors">" · з помилками: %1$d"</string>

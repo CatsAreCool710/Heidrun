@@ -2134,9 +2134,7 @@
     <string name="scripts_reload">Újratöltés</string>
     <string name="scripts_restore_defaults">Alapértelmezett szkriptek visszaállítása (%1$d)</string>
     <string name="scripts_import_file">Fájl importálása…</string>
-    <string name="scripts_import">Importálás…</string>
     <string name="scripts_paste">Beillesztés…</string>
-    <string name="scripts_enabled_count">%1$d/%2$d bekapcsolva</string>
     <string name="scripts_none">Még nincs telepített szkript.</string>
     <string name="scripts_none_hint">Importálj egy fájlt, vagy illessz be forráskódot alább egy szkript hozzáadásához.</string>
     <string name="scripts_revert">Visszaállítás</string>
@@ -2203,7 +2201,6 @@
     <string name="core_usage_invite">Használat: /invite &lt;nick&gt; [#channel]</string>
 
     <!-- ScriptsScreen: header, status and errors -->
-    <string name="scripts_backend_hint">A funkciók .%1$s szkriptekben találhatók (be- és kikapcsolhatod őket)</string>
     <string name="scripts_header_desc">Funkciók hozzáadása vagy eltávolítása .%1$s szkriptként. A letiltott szkriptek telepítve maradnak, de nem töltődnek be.</string>
     <string name="scripts_enabled_of">%2$d közül %1$d bekapcsolva</string>
     <string name="scripts_with_errors">" · %1$d hibás"</string>

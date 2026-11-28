@@ -2134,9 +2134,7 @@
     <string name="scripts_reload">Перезагрузить</string>
     <string name="scripts_restore_defaults">Восстановить стандартные скрипты (%1$d)</string>
     <string name="scripts_import_file">Импортировать файл…</string>
-    <string name="scripts_import">Импортировать…</string>
     <string name="scripts_paste">Вставить…</string>
-    <string name="scripts_enabled_count">%1$d/%2$d вкл.</string>
     <string name="scripts_none">Скрипты пока не установлены.</string>
     <string name="scripts_none_hint">Импортируйте файл или вставьте исходный код ниже, чтобы добавить скрипт.</string>
     <string name="scripts_revert">Вернуть</string>
@@ -2203,7 +2201,6 @@
     <string name="core_usage_invite">Использование: /invite &lt;nick&gt; [#channel]</string>
 
     <!-- ScriptsScreen: header, status and errors -->
-    <string name="scripts_backend_hint">Функции находятся в скриптах .%1$s (включайте и выключайте их)</string>
     <string name="scripts_header_desc">Добавляйте и удаляйте функции в виде скриптов .%1$s. Отключённые скрипты остаются установленными, но не загружаются.</string>
     <string name="scripts_enabled_of">Включено %1$d из %2$d</string>
     <string name="scripts_with_errors">" · с ошибками: %1$d"</string>

@@ -2134,9 +2134,7 @@
     <string name="scripts_reload">إعادة التحميل</string>
     <string name="scripts_restore_defaults">استعادة السكربتات الافتراضية (%1$d)</string>
     <string name="scripts_import_file">استيراد ملف…</string>
-    <string name="scripts_import">استيراد…</string>
     <string name="scripts_paste">لصق…</string>
-    <string name="scripts_enabled_count">‏%1$d/%2$d مفعّل</string>
     <string name="scripts_none">لم تُثبَّت أي سكربتات بعد.</string>
     <string name="scripts_none_hint">استورد ملفاً أو ألصق الكود المصدري أدناه لإضافة سكربت.</string>
     <string name="scripts_revert">استرجاع</string>
@@ -2203,7 +2201,6 @@
     <string name="core_usage_invite">الاستخدام: ‎/invite &lt;nick&gt; [#channel]</string>
 
     <!-- ScriptsScreen: header, status and errors -->
-    <string name="scripts_backend_hint">توجد الميزات في سكربتات .%1$s (فعّلها أو عطّلها)</string>
     <string name="scripts_header_desc">أضف أو أزل الميزات كسكربتات .%1$s. تبقى السكربتات المعطّلة مثبّتة لكنها غير محمّلة.</string>
     <string name="scripts_enabled_of">‏%1$d من %2$d مفعّل</string>
     <string name="scripts_with_errors">" · %1$d بها أخطاء"</string>

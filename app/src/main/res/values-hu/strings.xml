@@ -1083,7 +1083,7 @@
     <string name="about_doc_features">Funkciók</string>
     <string name="about_doc_features_desc">Mit tud a Heydrun, és milyen használni.</string>
     <string name="about_doc_reference">Referencia</string>
-    <string name="about_doc_reference_desc">Minden IRCv3 képesség és minden beállítás, teljes egészében.</string>
+    <string name="about_doc_reference_desc">Minden beállítás, részletesen.</string>
     <string name="about_doc_commands">Parancsok</string>
     <string name="about_doc_commands_desc">Az összes perjeles parancs szintaxissal, példákkal és megjegyzésekkel.</string>
     <string name="about_doc_scripting">Szkriptelés</string>

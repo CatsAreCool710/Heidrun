@@ -1083,7 +1083,7 @@
     <string name="about_doc_features">الميزات</string>
     <string name="about_doc_features_desc">ما يفعله Heydrun وكيف يبدو استخدامه.</string>
     <string name="about_doc_reference">المرجع</string>
-    <string name="about_doc_reference_desc">كل قدرات IRCv3 وكل إعداد، بالكامل.</string>
+    <string name="about_doc_reference_desc">كل الإعدادات بالتفصيل.</string>
     <string name="about_doc_commands">الأوامر</string>
     <string name="about_doc_commands_desc">جميع أوامر الشرطة المائلة مع الصياغة والأمثلة والملاحظات.</string>
     <string name="about_doc_scripting">البرمجة النصية</string>

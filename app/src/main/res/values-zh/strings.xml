@@ -1083,7 +1083,7 @@
     <string name="about_doc_features">功能</string>
     <string name="about_doc_features_desc">Heydrun 能做什么，用起来是什么感觉。</string>
     <string name="about_doc_reference">参考</string>
-    <string name="about_doc_reference_desc">全部 IRCv3 能力和全部设置，完整收录。</string>
+    <string name="about_doc_reference_desc">所有设置的完整说明。</string>
     <string name="about_doc_commands">命令</string>
     <string name="about_doc_commands_desc">所有斜杠命令的语法、示例和注意事项。</string>
     <string name="about_doc_scripting">脚本</string>

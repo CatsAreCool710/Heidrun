@@ -1083,7 +1083,7 @@
     <string name="about_doc_features">Functies</string>
     <string name="about_doc_features_desc">Wat Heydrun doet en hoe het werkt in gebruik.</string>
     <string name="about_doc_reference">Naslag</string>
-    <string name="about_doc_reference_desc">Elke IRCv3-mogelijkheid en elke instelling, volledig.</string>
+    <string name="about_doc_reference_desc">Elke instelling, volledig.</string>
     <string name="about_doc_commands">Commando\'s</string>
     <string name="about_doc_commands_desc">Alle slash-commando\'s met syntaxis, voorbeelden en opmerkingen.</string>
     <string name="about_doc_scripting">Scripting</string>

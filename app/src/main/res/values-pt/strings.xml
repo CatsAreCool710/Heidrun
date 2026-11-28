@@ -1083,7 +1083,7 @@
     <string name="about_doc_features">Recursos</string>
     <string name="about_doc_features_desc">O que o Heydrun faz e como é usá-lo.</string>
     <string name="about_doc_reference">Referência</string>
-    <string name="about_doc_reference_desc">Todos os recursos IRCv3 e todas as configurações, por completo.</string>
+    <string name="about_doc_reference_desc">Todas as definições, por completo.</string>
     <string name="about_doc_commands">Comandos</string>
     <string name="about_doc_commands_desc">Todos os comandos de barra com sintaxe, exemplos e observações.</string>
     <string name="about_doc_scripting">Scripts</string>

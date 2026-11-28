@@ -1083,7 +1083,7 @@
     <string name="about_doc_features">Funkcje</string>
     <string name="about_doc_features_desc">Co robi Heydrun i jak się z niego korzysta.</string>
     <string name="about_doc_reference">Dokumentacja</string>
-    <string name="about_doc_reference_desc">Wszystkie możliwości IRCv3 i wszystkie ustawienia, w całości.</string>
+    <string name="about_doc_reference_desc">Wszystkie ustawienia, w całości.</string>
     <string name="about_doc_commands">Komendy</string>
     <string name="about_doc_commands_desc">Wszystkie komendy ze slashem wraz ze składnią, przykładami i uwagami.</string>
     <string name="about_doc_scripting">Skrypty</string>

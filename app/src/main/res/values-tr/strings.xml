@@ -1083,7 +1083,7 @@
     <string name="about_doc_features">Özellikler</string>
     <string name="about_doc_features_desc">Heydrun ne yapar ve kullanımı nasıldır.</string>
     <string name="about_doc_reference">Başvuru</string>
-    <string name="about_doc_reference_desc">Tüm IRCv3 yetenekleri ve tüm ayarlar, eksiksiz.</string>
+    <string name="about_doc_reference_desc">Tüm ayarlar, ayrıntılı.</string>
     <string name="about_doc_commands">Komutlar</string>
     <string name="about_doc_commands_desc">Tüm eğik çizgi komutları; söz dizimi, örnekler ve notlarla.</string>
     <string name="about_doc_scripting">Betik yazma</string>

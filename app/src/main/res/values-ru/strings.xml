@@ -1083,7 +1083,7 @@
     <string name="about_doc_features">Возможности</string>
     <string name="about_doc_features_desc">Что умеет Heydrun и каково им пользоваться.</string>
     <string name="about_doc_reference">Справочник</string>
-    <string name="about_doc_reference_desc">Все возможности IRCv3 и все настройки, полностью.</string>
+    <string name="about_doc_reference_desc">Все настройки, подробно.</string>
     <string name="about_doc_commands">Команды</string>
     <string name="about_doc_commands_desc">Все слэш-команды с синтаксисом, примерами и примечаниями.</string>
     <string name="about_doc_scripting">Скрипты</string>

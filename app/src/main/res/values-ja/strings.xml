@@ -1083,7 +1083,7 @@
     <string name="about_doc_features">機能</string>
     <string name="about_doc_features_desc">Heydrun でできることと使い心地。</string>
     <string name="about_doc_reference">リファレンス</string>
-    <string name="about_doc_reference_desc">すべての IRCv3 機能とすべての設定を網羅。</string>
+    <string name="about_doc_reference_desc">すべての設定を詳しく。</string>
     <string name="about_doc_commands">コマンド</string>
     <string name="about_doc_commands_desc">すべてのスラッシュコマンドの構文、例、注意点。</string>
     <string name="about_doc_scripting">スクリプト</string>

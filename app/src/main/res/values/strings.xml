@@ -1067,7 +1067,7 @@
     <string name="about_doc_features">Features</string>
     <string name="about_doc_features_desc">What Heydrun does and what it is like to use.</string>
     <string name="about_doc_reference">Reference</string>
-    <string name="about_doc_reference_desc">Every IRCv3 capability and every setting, in full.</string>
+    <string name="about_doc_reference_desc">Every setting, in full.</string>
     <string name="about_doc_commands">Commands</string>
     <string name="about_doc_commands_desc">All slash commands with syntax, examples and notes.</string>
     <string name="about_doc_scripting">Scripting</string>

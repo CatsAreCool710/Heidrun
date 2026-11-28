@@ -339,7 +339,7 @@ class SettingsRepository(private val ctx: Context) {
                 speechBusySummary = o.optBoolean("speechBusySummary", false),
                 announceOtherConversations = o.optBoolean("announceOtherConversations", false),
                 speechBrief = o.optBoolean("speechBrief", false),
-                readUnitsInFull = o.optBoolean("readUnitsInFull", true),
+                readUnitsInFull = o.optBoolean("readUnitsInFull", false),
                 flashOnMention = o.optBoolean("flashOnMention", false),
                 largerTargets = o.optBoolean("largerTargets", false),
                 soundCaptions = o.optBoolean("soundCaptions", false),

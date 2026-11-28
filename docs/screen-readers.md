@@ -58,7 +58,7 @@ These change what you hear when you swipe to a message, what a braille display s
 - **Strip brackets**: leaves out the brackets around the time and nick, in case your screen reader speaks punctuation.
 - **Custom format (advanced)**: your own wording, using `{time}`, `{nick}` and `{message}`. For example, `{nick} says {message}`. Leave it empty to use the choices above.
 - **Brief wording**: off by default. Shorter messages for a braille display and for speech: no time, no "37 of 400", and no user@host in joins, parts and quits. The screen still shows them.
-- **Read units in full**: on by default. File transfer sizes, speeds and times are read as words, such as "823 kilobytes per second" and "4 minutes, 30 seconds", and "avg" as "average". Off, they're read as the screen shows them, such as "823 KB/s".
+- **Read units in full**: off by default. File transfer sizes, speeds and times are read as the screen shows them, such as "823 KB/s" and "4m 30s"; many speech engines say these in full already. If yours spells them out letter by letter, turn this on to hear "823 kilobytes per second" and "4 minutes, 30 seconds", and "avg" as "average".
 - **Emoji in messages**: as the screen reader reads them, by default, which is every one. **Count repeats** reads a run of the same emoji once, with how many, such as "3 face with tears of joy", still named by your screen reader in your language; **Leave them out** skips them.
 
 Messages that mention you are read with "Mentions you", and marked on screen with a bar down the left edge and the sender in bold.

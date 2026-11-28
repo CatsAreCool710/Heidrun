@@ -343,8 +343,12 @@ data class UiSettings(
     val speechSymbols: SpeechSymbols = SpeechSymbols.SCREEN_READER,
     /** Shorter lines for braille and speech: no time, no list position, no user@host on joins. */
     val speechBrief: Boolean = false,
-    /** Transfer sizes, speeds and times read as words ("823 kilobytes per second"), not as shown ("823 KB/s"). */
-    val readUnitsInFull: Boolean = true,
+    /**
+     * Transfer sizes, speeds and times read as words ("823 kilobytes per second"), not as shown
+     * ("823 KB/s"). Off by default: many speech engines already say "KB/s" in full, and only some
+     * spell it out.
+     */
+    val readUnitsInFull: Boolean = false,
     /** When someone starts typing in a private conversation; conversations can choose their own. */
     val typingAlert: TypingAlert = TypingAlert.OFF,
     /** When not blank, lays out messages read aloud with {time}, {nick} and {message}. */

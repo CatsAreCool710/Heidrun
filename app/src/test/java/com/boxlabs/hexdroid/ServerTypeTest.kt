@@ -88,6 +88,14 @@ class ServerTypeTest {
     }
 
     @Test
+    fun ergoIsNotTakenForZnc() {
+        // Ergo's own list includes znc.in/playback and znc.in/self-message.
+        val h = harness("batch echo-message message-tags server-time draft/persistence ergo.chat/nope znc.in/playback znc.in/self-message", BouncerKind.NONE)
+        assertNull(h.client.detectedBouncer)
+        assertFalse(h.client.isBouncer)
+    }
+
+    @Test
     fun anOrdinaryServerIsNotABouncer() {
         val h = harness("echo-message batch message-tags server-time", BouncerKind.NONE)
         assertNull(h.client.detectedBouncer)

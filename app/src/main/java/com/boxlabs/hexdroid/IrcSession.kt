@@ -164,10 +164,13 @@ class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
     /**
      * With Server type Detect automatically, the bouncer the server's capabilities show: ZNC by
      * its znc.in/ capabilities, soju by bouncer-networks. Null otherwise, or before CAP LS.
+     * Ergo offers znc.in/playback and znc.in/self-message too, so a server showing Ergo's own
+     * ergo.chat/nope or draft/persistence isn't taken for ZNC.
      */
     val detectedBouncer: BouncerKind? get() = when {
         !config.detectBouncer -> null
-        serverCaps.any { it.startsWith("znc.in/") } -> BouncerKind.ZNC
+        serverCaps.any { it.startsWith("znc.in/") } &&
+            !serverCaps.contains("ergo.chat/nope") && !serverCaps.contains("draft/persistence") -> BouncerKind.ZNC
         serverCaps.contains("soju.im/bouncer-networks") -> BouncerKind.SOJU
         else -> null
     }

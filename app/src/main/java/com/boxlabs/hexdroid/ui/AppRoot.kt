@@ -741,34 +741,23 @@ fun AppRoot(
     // cannot put a file chooser on screen by itself, and declining answers the script with
     // nothing rather than leaving it waiting.
     scriptFilePick?.let { pick ->
-        AlertDialog(
-            onDismissRequest = { vm.scriptFilePickResult(null) },
-            title = { Text(stringResource(R.string.script_pick_file_title)) },
-            text = {
-                Text(
-                    if (pick.buffer.isNullOrBlank()) {
-                        stringResource(R.string.script_pick_file_body)
-                    } else {
-                        stringResource(R.string.script_pick_file_body_in, pick.buffer)
-                    }
-                )
+        ConfirmDialog(
+            title = stringResource(R.string.script_pick_file_title),
+            body = if (pick.buffer.isNullOrBlank()) {
+                stringResource(R.string.script_pick_file_body)
+            } else {
+                stringResource(R.string.script_pick_file_body_in, pick.buffer)
             },
-            confirmButton = {
-                TextButton(onClick = {
-                    try {
-                        scriptFilePicker.launch(arrayOf(pick.mimeFilter))
-                    } catch (_: android.content.ActivityNotFoundException) {
-                        vm.scriptFilePickResult(null)
-                    }
-                }) {
-                    Text(stringResource(R.string.script_pick_file_choose))
+            confirmLabel = stringResource(R.string.script_pick_file_choose),
+            onConfirm = {
+                try {
+                    scriptFilePicker.launch(arrayOf(pick.mimeFilter))
+                } catch (_: android.content.ActivityNotFoundException) {
+                    vm.scriptFilePickResult(null)
                 }
             },
-            dismissButton = {
-                TextButton(onClick = { vm.scriptFilePickResult(null) }) {
-                    Text(stringResource(R.string.cancel))
-                }
-            },
+            onDismiss = { vm.scriptFilePickResult(null) },
+            destructive = false,
         )
     }
 
@@ -776,20 +765,13 @@ fun AppRoot(
     // /dcc send a prompt names the recipient first.
     dccSendPick?.takeIf { !it.launched }?.let { pick ->
         if (pick.confirm) {
-            AlertDialog(
-                onDismissRequest = { vm.dccSendPickResult(null) },
-                title = { Text(stringResource(R.string.dcc_send_pick_title, pick.nick)) },
-                text = { Text(stringResource(R.string.dcc_send_pick_body, pick.nick, pick.networkName)) },
-                confirmButton = {
-                    TextButton(onClick = { launchDccSendPicker(pick) }) {
-                        Text(stringResource(R.string.script_pick_file_choose))
-                    }
-                },
-                dismissButton = {
-                    TextButton(onClick = { vm.dccSendPickResult(null) }) {
-                        Text(stringResource(R.string.cancel))
-                    }
-                },
+            ConfirmDialog(
+                title = stringResource(R.string.dcc_send_pick_title, pick.nick),
+                body = stringResource(R.string.dcc_send_pick_body, pick.nick, pick.networkName),
+                confirmLabel = stringResource(R.string.script_pick_file_choose),
+                onConfirm = { launchDccSendPicker(pick) },
+                onDismiss = { vm.dccSendPickResult(null) },
+                destructive = false,
             )
         } else {
             LaunchedEffect(pick.id) { launchDccSendPicker(pick) }
@@ -832,20 +814,13 @@ fun AppRoot(
 
     // An IRC link from elsewhere, for a saved network: joins or connects only once agreed.
     state.ircLinkPrompt?.let { prompt ->
-        AlertDialog(
-            onDismissRequest = { vm.answerIrcLink(false) },
-            title = { Text(stringResource(R.string.irc_link_title)) },
-            text = { Text(prompt) },
-            confirmButton = {
-                TextButton(onClick = { vm.answerIrcLink(true) }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
-                    Text(stringResource(R.string.irc_link_open))
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { vm.answerIrcLink(false) }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
-                    Text(stringResource(R.string.cancel))
-                }
-            },
+        ConfirmDialog(
+            title = stringResource(R.string.irc_link_title),
+            body = prompt,
+            confirmLabel = stringResource(R.string.irc_link_open),
+            onConfirm = { vm.answerIrcLink(true) },
+            onDismiss = { vm.answerIrcLink(false) },
+            destructive = false,
         )
     }
 
@@ -854,20 +829,13 @@ fun AppRoot(
         // "#channel on Network", so it's plain where the files will go.
         val netName = state.networks.firstOrNull { it.id == target.substringBefore("::") }?.name ?: target.substringBefore("::")
         val where = target.substringAfter("::") + " (" + netName + ")"
-        AlertDialog(
-            onDismissRequest = { vm.cancelShare() },
-            title = { Text(pluralStringResource(R.plurals.share_confirm_title, share.uris.size, share.uris.size, where)) },
-            text = { Text(stringResource(R.string.share_confirm_text)) },
-            confirmButton = {
-                TextButton(onClick = { vm.confirmShare() }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
-                    Text(stringResource(R.string.share_confirm_upload))
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { vm.cancelShare() }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
-                    Text(stringResource(R.string.cancel))
-                }
-            },
+        ConfirmDialog(
+            title = pluralStringResource(R.plurals.share_confirm_title, share.uris.size, share.uris.size, where),
+            body = stringResource(R.string.share_confirm_text),
+            confirmLabel = stringResource(R.string.share_confirm_upload),
+            onConfirm = { vm.confirmShare() },
+            onDismiss = { vm.cancelShare() },
+            destructive = false,
         )
     }
 

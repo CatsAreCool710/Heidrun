@@ -2296,19 +2296,15 @@ fun ChatScreen(
     }
 
     confirmRedact?.let { (net, buf, msgId) ->
-        androidx.compose.material3.AlertDialog(
-            onDismissRequest = { confirmRedact = null },
-            title = { Text(stringResource(R.string.chat_delete_confirm_title)) },
-            text = { Text(stringResource(R.string.chat_delete_confirm_body)) },
-            confirmButton = {
-                TextButton(onClick = {
-                    viewModel?.redactMessage(net, buf, msgId)
-                    confirmRedact = null
-                }) { Text(stringResource(R.string.delete)) }
+        ConfirmDialog(
+            title = stringResource(R.string.chat_delete_confirm_title),
+            body = stringResource(R.string.chat_delete_confirm_body),
+            confirmLabel = stringResource(R.string.delete),
+            onConfirm = {
+                viewModel?.redactMessage(net, buf, msgId)
+                confirmRedact = null
             },
-            dismissButton = {
-                TextButton(onClick = { confirmRedact = null }) { Text(stringResource(R.string.cancel)) }
-            },
+            onDismiss = { confirmRedact = null },
         )
     }
 
@@ -2318,74 +2314,57 @@ fun ChatScreen(
         val focusRequester = remember { FocusRequester() }
         LaunchedEffect(reactMsgId) { runCatching { focusRequester.requestFocus() } }
 
-        androidx.compose.material3.AlertDialog(
-            onDismissRequest = { customReactionFor = null },
-            title = { Text(stringResource(R.string.chat_react_custom)) },
-            text = {
-                OutlinedTextField(
-                    value = reactionText,
-                    onValueChange = {
-                        // A reaction is a label, not a reply.
-                        reactionText = it.replace("\n", "").take(32)
-                    },
-                    label = { Text(stringResource(R.string.chat_react_custom_hint)) },
-                    supportingText = { SupportingTextWithCount(null, reactionText.length, 32) },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .focusRequester(focusRequester),
-                    singleLine = true,
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
-                    keyboardActions = KeyboardActions(onSend = {
-                        val t = reactionText.trim()
-                        if (t.isNotEmpty()) onSendReaction(reactMsgId, t, false)
-                        customReactionFor = null
-                    }),
-                )
+        val reactionLabel = stringResource(R.string.chat_react_custom_hint)
+        KitDialog(
+            title = stringResource(R.string.chat_react_custom),
+            onDismiss = { customReactionFor = null },
+            confirm = DialogAction(
+                stringResource(R.string.chat_react_send),
+                blockedBy = if (reactionText.isBlank()) stringResource(R.string.kit_needed, reactionLabel) else null,
+            ) {
+                onSendReaction(reactMsgId, reactionText.trim(), false)
+                customReactionFor = null
             },
-            confirmButton = {
-                TextButton(
-                    enabled = reactionText.isNotBlank(),
-                    onClick = {
-                        onSendReaction(reactMsgId, reactionText.trim(), false)
-                        customReactionFor = null
-                    },
-                ) { Text(stringResource(R.string.chat_react_send)) }
-            },
-            dismissButton = {
-                TextButton(onClick = { customReactionFor = null }) {
-                    Text(stringResource(R.string.cancel))
-                }
-            },
-        )
+        ) {
+            KitField(
+                value = reactionText,
+                // A reaction is a label, not a reply.
+                onValueChange = { reactionText = it.replace("\n", "") },
+                label = reactionLabel,
+                modifier = Modifier.focusRequester(focusRequester),
+                required = true,
+                error = if (tried && reactionText.isBlank()) stringResource(R.string.kit_needed, reactionLabel) else null,
+                maxLength = 32,
+                imeAction = ImeAction.Send,
+                onImeAction = {
+                    val t = reactionText.trim()
+                    if (t.isNotEmpty()) onSendReaction(reactMsgId, t, false)
+                    customReactionFor = null
+                },
+            )
+        }
     }
 
     // Topic quick-edit dialog appears when an op long-presses the topic bar.
     if (showTopicQuickEdit && canTopic) {
         var editTopicText by remember(topic) { mutableStateOf(topic ?: "") }
-        androidx.compose.material3.AlertDialog(
-            onDismissRequest = { showTopicQuickEdit = false },
-            title = { Text(stringResource(R.string.topic_edit_title)) },
-            text = {
-                OutlinedTextField(
-                    value = editTopicText,
-                    onValueChange = { editTopicText = it },
-                    label = { Text(stringResource(R.string.topic_edit_label)) },
-                    modifier = Modifier.fillMaxWidth(),
-                    singleLine = false,
-                    maxLines = 4,
-                )
+        KitDialog(
+            title = stringResource(R.string.topic_edit_title),
+            onDismiss = { showTopicQuickEdit = false },
+            confirm = DialogAction(stringResource(R.string.topic_set)) {
+                val t = editTopicText.trim()
+                onSend("/topic $selBufName $t")
+                showTopicQuickEdit = false
             },
-            confirmButton = {
-                TextButton(onClick = {
-                    val t = editTopicText.trim()
-                    onSend("/topic $selBufName $t")
-                    showTopicQuickEdit = false
-                }, modifier = Modifier.tvInitialFocus().focusHighlight(RoundedCornerShape(50))) { Text(stringResource(R.string.topic_set)) }
-            },
-            dismissButton = {
-                TextButton(onClick = { showTopicQuickEdit = false }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) { Text(stringResource(R.string.cancel)) }
-            }
-        )
+        ) {
+            KitField(
+                value = editTopicText,
+                onValueChange = { editTopicText = it },
+                label = stringResource(R.string.topic_edit_label),
+                singleLine = false,
+                maxLines = 4,
+            )
+        }
     }
 
     // Who reacted to a message. Read from the buffer each time, so it follows reactions
@@ -2479,23 +2458,18 @@ fun ChatScreen(
     }
 
     confirmAutoAcceptFor?.let { pendingNick ->
-        androidx.compose.material3.AlertDialog(
-            onDismissRequest = { confirmAutoAcceptFor = null },
-            icon = { Icon(Icons.Default.Warning, contentDescription = null) },
-            title = { Text(stringResource(R.string.dcc_auto_confirm_title, pendingNick)) },
-            text = { Text(stringResource(R.string.dcc_auto_confirm_body, pendingNick)) },
-            confirmButton = {
-                TextButton(onClick = {
-                    onSetDccAutoAccept(selNetId, pendingNick, true)
-                    confirmAutoAcceptFor = null
-                    showNickActions = false
-                }, modifier = Modifier.tvInitialFocus().focusHighlight(RoundedCornerShape(50))) { Text(stringResource(R.string.dcc_auto_confirm_ok)) }
+        // Accepting files without asking is a risk, so it's marked as one, with focus on Cancel.
+        ConfirmDialog(
+            title = stringResource(R.string.dcc_auto_confirm_title, pendingNick),
+            body = stringResource(R.string.dcc_auto_confirm_body, pendingNick),
+            confirmLabel = stringResource(R.string.dcc_auto_confirm_ok),
+            onConfirm = {
+                onSetDccAutoAccept(selNetId, pendingNick, true)
+                confirmAutoAcceptFor = null
+                showNickActions = false
             },
-            dismissButton = {
-                TextButton(onClick = { confirmAutoAcceptFor = null }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
-                    Text(stringResource(R.string.cancel))
-                }
-            }
+            onDismiss = { confirmAutoAcceptFor = null },
+            icon = Icons.Default.Warning,
         )
     }
 

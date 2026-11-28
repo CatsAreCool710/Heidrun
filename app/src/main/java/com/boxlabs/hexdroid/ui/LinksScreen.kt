@@ -111,21 +111,12 @@ fun LinksScreen(
     }
 
     if (confirmClear) {
-        AlertDialog(
-            onDismissRequest = { confirmClear = false },
-            title = { Text(stringResource(R.string.links_clear_title), modifier = Modifier.semantics { heading() }) },
-            text = { Text(stringResource(R.string.links_clear_body)) },
-            confirmButton = {
-                TextButton(
-                    onClick = { confirmClear = false; onClearAll() },
-                    modifier = Modifier.tvInitialFocus().focusHighlight(RoundedCornerShape(50)),
-                ) { Text(stringResource(R.string.clear)) }
-            },
-            dismissButton = {
-                TextButton(onClick = { confirmClear = false }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
-                    Text(stringResource(R.string.cancel))
-                }
-            },
+        ConfirmDialog(
+            title = stringResource(R.string.links_clear_title),
+            body = stringResource(R.string.links_clear_body),
+            confirmLabel = stringResource(R.string.clear),
+            onConfirm = { confirmClear = false; onClearAll() },
+            onDismiss = { confirmClear = false },
         )
     }
 

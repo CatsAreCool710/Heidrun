@@ -36,6 +36,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Button
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.DropdownMenu
@@ -99,20 +101,17 @@ fun DccTrustedScreen(
     var confirmFor by remember { mutableStateOf<String?>(null) }
 
     confirmFor?.let { pendingNick ->
-        androidx.compose.material3.AlertDialog(
-            onDismissRequest = { confirmFor = null },
-            title = { Text(stringResource(R.string.dcc_auto_confirm_title, pendingNick)) },
-            text = { Text(stringResource(R.string.dcc_auto_confirm_body, pendingNick)) },
-            confirmButton = {
-                TextButton(onClick = {
-                    onSetDccAutoAccept(selectedNetId, pendingNick, true)
-                    addNick = ""
-                    confirmFor = null
-                }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) { Text(stringResource(R.string.dcc_auto_confirm_ok)) }
+        ConfirmDialog(
+            title = stringResource(R.string.dcc_auto_confirm_title, pendingNick),
+            body = stringResource(R.string.dcc_auto_confirm_body, pendingNick),
+            confirmLabel = stringResource(R.string.dcc_auto_confirm_ok),
+            onConfirm = {
+                onSetDccAutoAccept(selectedNetId, pendingNick, true)
+                addNick = ""
+                confirmFor = null
             },
-            dismissButton = {
-                TextButton(onClick = { confirmFor = null }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) { Text(stringResource(R.string.cancel)) }
-            }
+            onDismiss = { confirmFor = null },
+            icon = Icons.Default.Warning,
         )
     }
 

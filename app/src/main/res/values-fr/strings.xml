@@ -115,6 +115,10 @@
     <string name="setting_read_messages_aloud">Lire les messages à voix haute</string>
     <string name="setting_read_events_aloud">Lire aussi les arrivées, départs, changements de pseudo et autres événements</string>
     <string name="setting_read_events_aloud_desc">Seuls les événements affichés dans le chat sont lus. Désactivé, ils restent affichés dans le chat mais ne sont pas lus à voix haute. Les pertes et rétablissements de connexion sont toujours lus.</string>
+    <string name="setting_read_notices_aloud">Lire les notices</string>
+    <string name="setting_read_notices_aloud_desc">Les notices des personnes et des services, comme NickServ et ChanServ, qui vous parlent ainsi.</string>
+    <string name="setting_read_server_notices_aloud">Lire les notices du serveur</string>
+    <string name="setting_read_server_notices_aloud_desc">Les notices du serveur lui-même, comme ses vérifications à la connexion, et les notices serveur des opérateurs IRC.</string>
     <string name="a11y_group_reading">Lecture des messages</string>
     <string name="a11y_group_aloud">Lecture à voix haute</string>
     <string name="a11y_group_alerts">Alertes parlées</string>

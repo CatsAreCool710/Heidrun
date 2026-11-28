@@ -1353,6 +1353,10 @@ internal fun IrcViewModel.append(
     // A conversation's own Read aloud choice overrides the app-wide one.
     // An event's own kind can be left out of reading aloud; the topic on joining can be read anyway.
     val kindSpeech: Boolean? = when {
+        speechKind == "notice" || speechKind == "snotice" ->
+            channelPrefsFor(bufferKey).speech != fail.terrible.dev.heydrun.data.ChannelSpeech.OFF &&
+                readSettings.readMessagesAloud &&
+                (if (speechKind == "snotice") readSettings.readServerNoticesAloud else readSettings.readNoticesAloud)
         speechKind == "topicjoin" && readSettings.readTopicOnJoin -> true
         speechKind != null && (if (speechKind == "topicjoin") "topic" else speechKind) in readSettings.speechEventsOff -> false
         else -> null

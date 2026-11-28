@@ -115,6 +115,10 @@
     <string name="setting_read_messages_aloud">Mesajları sesli oku</string>
     <string name="setting_read_events_aloud">Katılma, ayrılma, takma ad değişikliği ve diğer olayları da oku</string>
     <string name="setting_read_events_aloud_desc">Yalnızca sohbette gösterilen olaylar okunur. Kapalıyken sohbette görünmeye devam eder, yalnızca sesli okunmaz. Kopan ve yeniden kurulan bağlantılar her zaman okunur.</string>
+    <string name="setting_read_notices_aloud">Bildirimleri oku</string>
+    <string name="setting_read_notices_aloud_desc">Kişilerden ve NickServ, ChanServ gibi hizmetlerden gelen bildirimler; hizmetler seninle böyle konuşur.</string>
+    <string name="setting_read_server_notices_aloud">Sunucu bildirimlerini oku</string>
+    <string name="setting_read_server_notices_aloud_desc">Sunucunun kendi bildirimleri, örneğin bağlanırken yaptığı kontroller, ve IRC operatörleri için sunucu bildirimleri.</string>
     <string name="a11y_group_reading">Mesajlar nasıl okunur</string>
     <string name="a11y_group_aloud">Sesli okuma</string>
     <string name="a11y_group_alerts">Sesli uyarılar</string>

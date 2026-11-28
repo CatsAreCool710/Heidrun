@@ -510,6 +510,8 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
                 destKey,
                 from = null,
                 text = rendered,
+                // Read aloud as the notice switches say: the server's own, or a person's or service's.
+                speechKind = if (ev.isServer) "snotice" else "notice",
                 isHighlight = personalNotice,
                 isPrivate = personalNotice,
                 isLocal = suppressUnread || entryNotice,

@@ -115,6 +115,10 @@
     <string name="setting_read_messages_aloud">Читать сообщения вслух</string>
     <string name="setting_read_events_aloud">Также читать входы, выходы, смены ника и другие события</string>
     <string name="setting_read_events_aloud_desc">Читаются только события, показанные в чате. Если выключено, они по-прежнему видны в чате, но не читаются вслух. О потере и восстановлении соединения сообщается всегда.</string>
+    <string name="setting_read_notices_aloud">Читать уведомления</string>
+    <string name="setting_read_notices_aloud_desc">Уведомления от людей и служб, таких как NickServ и ChanServ, которые так с вами общаются.</string>
+    <string name="setting_read_server_notices_aloud">Читать уведомления сервера</string>
+    <string name="setting_read_server_notices_aloud_desc">Уведомления самого сервера, например проверки при подключении, и серверные уведомления для операторов IRC.</string>
     <string name="a11y_group_reading">Как читаются сообщения</string>
     <string name="a11y_group_aloud">Чтение вслух</string>
     <string name="a11y_group_alerts">Голосовые оповещения</string>

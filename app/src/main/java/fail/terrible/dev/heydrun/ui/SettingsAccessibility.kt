@@ -143,6 +143,17 @@ if (s.readMessagesAloud) {
             Text(stringResource(R.string.setting_read_events_aloud_desc), style = MaterialTheme.typography.bodySmall)
         }
     }
+    // Services talk in notices, so these are on whether or not events are read.
+    item(key = "read_notices") {
+        SettingToggle(stringResource(R.string.setting_read_notices_aloud), s.readNoticesAloud, description = stringResource(R.string.setting_read_notices_aloud_desc)) {
+            onUpdate { copy(readNoticesAloud = !readNoticesAloud) }
+        }
+    }
+    item(key = "read_server_notices") {
+        SettingToggle(stringResource(R.string.setting_read_server_notices_aloud), s.readServerNoticesAloud, description = stringResource(R.string.setting_read_server_notices_aloud_desc)) {
+            onUpdate { copy(readServerNoticesAloud = !readServerNoticesAloud) }
+        }
+    }
     item(key = "set_69") { SettingToggle(stringResource(R.string.setting_read_own_messages_aloud), s.readOwnMessagesAloud) { onUpdate { copy(readOwnMessagesAloud = !readOwnMessagesAloud) } } }
     item(key = "speech_busy") {
         Column(Modifier.fillMaxWidth()) {

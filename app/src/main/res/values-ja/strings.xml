@@ -115,6 +115,10 @@
     <string name="setting_read_messages_aloud">メッセージを読み上げる</string>
     <string name="setting_read_events_aloud">参加、退出、ニック変更などのイベントも読み上げる</string>
     <string name="setting_read_events_aloud_desc">チャットに表示されるイベントだけが読み上げられます。オフにしてもチャットには表示され、読み上げられないだけです。接続の切断と復帰は常に読み上げます。</string>
+    <string name="setting_read_notices_aloud">NOTICE を読み上げる</string>
+    <string name="setting_read_notices_aloud_desc">人や NickServ、ChanServ などのサービスからの NOTICE。サービスはこの方法で話しかけます。</string>
+    <string name="setting_read_server_notices_aloud">サーバーの NOTICE を読み上げる</string>
+    <string name="setting_read_server_notices_aloud_desc">接続時のチェックなどサーバー自身の NOTICE と、IRC オペレーター向けのサーバー NOTICE。</string>
     <string name="a11y_group_reading">メッセージの読み方</string>
     <string name="a11y_group_aloud">読み上げ</string>
     <string name="a11y_group_alerts">音声での通知</string>

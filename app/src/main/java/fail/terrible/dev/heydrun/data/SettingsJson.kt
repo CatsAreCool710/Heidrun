@@ -107,6 +107,8 @@ internal object SettingsJson {
                 hideMotdOnConnect = o.optBoolean("hideMotdOnConnect", false),
                 readMessagesAloud = o.optBoolean("readMessagesAloud", true),
                 readEventsAloud = o.optBoolean("readEventsAloud", false),
+                readNoticesAloud = o.optBoolean("readNoticesAloud", true),
+                readServerNoticesAloud = o.optBoolean("readServerNoticesAloud", true),
                 readOwnMessagesAloud = o.optBoolean("readOwnMessagesAloud", false),
                 speechOrder = runCatching {
                     fail.terrible.dev.heydrun.SpeechOrder.valueOf(
@@ -354,6 +356,8 @@ internal object SettingsJson {
         o.put("hideMotdOnConnect", s.hideMotdOnConnect)
         o.put("readMessagesAloud", s.readMessagesAloud)
         o.put("readEventsAloud", s.readEventsAloud)
+        o.put("readNoticesAloud", s.readNoticesAloud)
+        o.put("readServerNoticesAloud", s.readServerNoticesAloud)
         o.put("readOwnMessagesAloud", s.readOwnMessagesAloud)
         o.put("speechOrder", s.speechOrder.name)
         o.put("speechTime", s.speechTime.name)

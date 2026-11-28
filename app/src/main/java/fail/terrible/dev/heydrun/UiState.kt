@@ -306,6 +306,10 @@ data class UiSettings(
     val readMessagesAloud: Boolean = true,
     /** With [readMessagesAloud], joins, parts, nick changes and other event lines are read too. */
     val readEventsAloud: Boolean = false,
+    /** Notices from people and services, such as NickServ and ChanServ, are read aloud. */
+    val readNoticesAloud: Boolean = true,
+    /** The server's own notices are read aloud: its connection checks, and an operator's server notices. */
+    val readServerNoticesAloud: Boolean = true,
     /** With [readMessagesAloud], your own messages and actions are read too. */
     val readOwnMessagesAloud: Boolean = false,
     val speechOrder: SpeechOrder = SpeechOrder.NICK_FIRST,

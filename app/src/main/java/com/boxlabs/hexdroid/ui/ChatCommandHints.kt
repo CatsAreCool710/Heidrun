@@ -120,6 +120,8 @@ internal val IRC_COMMANDS = listOf(
     IrcCommand("pin", "/pin [up | down]", R.string.cmd_pin),
     IrcCommand("unpin", "/unpin", R.string.cmd_unpin),
     IrcCommand("window", "/window <number> | goto <name> | next | prev | list | close", R.string.cmd_window),
+    IrcCommand("win", "/win <number> | goto <name> | next | prev | list | close", R.string.cmd_window),
+    IrcCommand("w", "/w <number> | goto <name> | next | prev | list | close", R.string.cmd_window),
     IrcCommand("closekey", "/closekey <net::buffer>", R.string.cmd_closekey),
     IrcCommand("find", "/find <text>", R.string.cmd_find),
     IrcCommand("grep", "/grep <text>", R.string.cmd_grep),
@@ -203,6 +205,7 @@ internal val IRC_COMMANDS = listOf(
     IrcCommand("raw", "/raw <command>", R.string.cmd_raw),
     IrcCommand("quote", "/quote <command>", R.string.cmd_quote),
     IrcCommand("np", "/np [-show]", R.string.cmd_np),
+    IrcCommand("nowplaying", "/nowplaying [-show]", R.string.cmd_np),
     IrcCommand("sysinfo", "/sysinfo [app | device | cpu | memory | storage | graphics | uptime | battery] [-show]", R.string.cmd_sysinfo),
 
     // Query / services shorthands
@@ -211,6 +214,7 @@ internal val IRC_COMMANDS = listOf(
     IrcCommand("ns", "/ns <command>", R.string.cmd_ns),
     IrcCommand("cs", "/cs <command>", R.string.cmd_cs),
     IrcCommand("as", "/as <command>", R.string.cmd_as),
+    IrcCommand("x3", "/x3 <command>", R.string.cmd_x3),
     IrcCommand("hs", "/hs <command>", R.string.cmd_hs),
     IrcCommand("ms", "/ms <command>", R.string.cmd_ms),
     IrcCommand("bs", "/bs <command>", R.string.cmd_bs),
@@ -225,6 +229,7 @@ internal val IRC_COMMANDS = listOf(
     IrcCommand("sasl", "/sasl", R.string.cmd_sasl),
     IrcCommand("playback", "/playback <command>", R.string.cmd_playback),
     IrcCommand("controlpanel", "/controlpanel <command>", R.string.cmd_controlpanel),
+    IrcCommand("cp", "/cp <command>", R.string.cmd_controlpanel),
     IrcCommand("bouncerserv", "/bouncerserv <command>", R.string.cmd_bouncerserv),
     IrcCommand("bnc", "/bnc <command>", R.string.cmd_bnc),
 

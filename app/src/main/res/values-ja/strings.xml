@@ -2365,6 +2365,7 @@
     <string name="cmd_ns">/msg NickServ の別名</string>
     <string name="cmd_cs">/msg ChanServ の別名</string>
     <string name="cmd_as">/msg AuthServ の別名</string>
+    <string name="cmd_x3">/msg X3 の別名</string>
     <string name="cmd_hs">/msg HostServ の別名</string>
     <string name="cmd_ms">/msg MemoServ の別名</string>
     <string name="cmd_bs">/msg BotServ の別名</string>

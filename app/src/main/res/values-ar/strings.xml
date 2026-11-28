@@ -2365,6 +2365,7 @@
     <string name="cmd_ns">اختصار لـ ‎/msg NickServ</string>
     <string name="cmd_cs">اختصار لـ ‎/msg ChanServ</string>
     <string name="cmd_as">اختصار لـ ‎/msg AuthServ</string>
+    <string name="cmd_x3">اختصار لـ ‎/msg X3</string>
     <string name="cmd_hs">اختصار لـ ‎/msg HostServ</string>
     <string name="cmd_ms">اختصار لـ ‎/msg MemoServ</string>
     <string name="cmd_bs">اختصار لـ ‎/msg BotServ</string>

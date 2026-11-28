@@ -2365,6 +2365,7 @@
     <string name="cmd_ns">A /msg NickServ másik neve</string>
     <string name="cmd_cs">A /msg ChanServ másik neve</string>
     <string name="cmd_as">A /msg AuthServ másik neve</string>
+    <string name="cmd_x3">A /msg X3 másik neve</string>
     <string name="cmd_hs">A /msg HostServ másik neve</string>
     <string name="cmd_ms">A /msg MemoServ másik neve</string>
     <string name="cmd_bs">A /msg BotServ másik neve</string>

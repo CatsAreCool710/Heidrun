@@ -2365,6 +2365,7 @@
     <string name="cmd_ns">To samo co /msg NickServ</string>
     <string name="cmd_cs">To samo co /msg ChanServ</string>
     <string name="cmd_as">To samo co /msg AuthServ</string>
+    <string name="cmd_x3">To samo co /msg X3</string>
     <string name="cmd_hs">To samo co /msg HostServ</string>
     <string name="cmd_ms">To samo co /msg MemoServ</string>
     <string name="cmd_bs">To samo co /msg BotServ</string>

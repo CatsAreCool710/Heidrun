@@ -2365,6 +2365,7 @@
     <string name="cmd_ns">То же, что /msg NickServ</string>
     <string name="cmd_cs">То же, что /msg ChanServ</string>
     <string name="cmd_as">То же, что /msg AuthServ</string>
+    <string name="cmd_x3">То же, что /msg X3</string>
     <string name="cmd_hs">То же, что /msg HostServ</string>
     <string name="cmd_ms">То же, что /msg MemoServ</string>
     <string name="cmd_bs">То же, что /msg BotServ</string>

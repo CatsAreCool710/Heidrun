@@ -2365,6 +2365,7 @@
     <string name="cmd_ns">/msg NickServ의 다른 이름</string>
     <string name="cmd_cs">/msg ChanServ의 다른 이름</string>
     <string name="cmd_as">/msg AuthServ의 다른 이름</string>
+    <string name="cmd_x3">/msg X3의 다른 이름</string>
     <string name="cmd_hs">/msg HostServ의 다른 이름</string>
     <string name="cmd_ms">/msg MemoServ의 다른 이름</string>
     <string name="cmd_bs">/msg BotServ의 다른 이름</string>

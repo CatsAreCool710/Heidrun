@@ -2365,6 +2365,7 @@
     <string name="cmd_ns">/msg NickServ 的别名</string>
     <string name="cmd_cs">/msg ChanServ 的别名</string>
     <string name="cmd_as">/msg AuthServ 的别名</string>
+    <string name="cmd_x3">/msg X3 的别名</string>
     <string name="cmd_hs">/msg HostServ 的别名</string>
     <string name="cmd_ms">/msg MemoServ 的别名</string>
     <string name="cmd_bs">/msg BotServ 的别名</string>

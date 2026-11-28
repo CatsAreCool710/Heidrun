@@ -2365,6 +2365,7 @@
     <string name="cmd_ns">/msg NickServ için takma ad</string>
     <string name="cmd_cs">/msg ChanServ için takma ad</string>
     <string name="cmd_as">/msg AuthServ için takma ad</string>
+    <string name="cmd_x3">/msg X3 için takma ad</string>
     <string name="cmd_hs">/msg HostServ için takma ad</string>
     <string name="cmd_ms">/msg MemoServ için takma ad</string>
     <string name="cmd_bs">/msg BotServ için takma ad</string>

@@ -2365,6 +2365,7 @@
     <string name="cmd_ns">Alias de /msg NickServ</string>
     <string name="cmd_cs">Alias de /msg ChanServ</string>
     <string name="cmd_as">Alias de /msg AuthServ</string>
+    <string name="cmd_x3">Alias de /msg X3</string>
     <string name="cmd_hs">Alias de /msg HostServ</string>
     <string name="cmd_ms">Alias de /msg MemoServ</string>
     <string name="cmd_bs">Alias de /msg BotServ</string>

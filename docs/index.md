@@ -2,6 +2,8 @@
 
 Heydrun is an IRC client for Android, built to work well with TalkBack and other screen readers. It is based on HexDroid by boxlabs.
 
+Heydrun is still in development. Some things may not work as expected, and some wording may be unclear or wrong, in English or in translation. Please [report what you find](https://github.com/CatsAreCool710/Heydrun/issues).
+
 ## Using Heydrun
 
 - [Installing Heydrun](install.md): download it, and keep it up to date.
@@ -27,6 +29,12 @@ Heydrun is an IRC client for Android, built to work well with TalkBack and other
 ## For developers
 
 Building Heydrun, the accessibility kit its screens are made from, releasing, and the +AGE and +AGM encryption protocols are documented [in the repository's dev-docs folder](https://github.com/CatsAreCool710/Heydrun/tree/main/dev-docs).
+
+## How Heydrun is made
+
+Much of Heydrun's code, these guides and its translations are written with AI coding tools, mainly Claude, directed by its maintainer, a programmer who uses a screen reader every day. The maintainer reviews all of the AI's code before it goes in, and changes are tested before they're released. AI can still get things wrong in ways that aren't obvious, so if something looks wrong or reads oddly, please report it.
+
+If software made with AI isn't for you, that's completely fine, and no hard feelings: there are plenty of other good IRC clients.
 
 ## Getting help
 

@@ -15,6 +15,8 @@ Heydrun is a free and open source IRC client for Android, built first for screen
 
 > **Requirements:** Android 8.0 (API 26) or higher &nbsp;·&nbsp; **License:** GPLv3
 
+> **Still in development.** Heydrun changes quickly. Some things may not work as expected, and some wording may be unclear or wrong, in English or in translation. Please [report what you find](https://github.com/CatsAreCool710/Heydrun/issues). It's written with AI help; see [How Heydrun is made](#how-heydrun-is-made).
+
 ---
 
 ## Accessibility
@@ -160,9 +162,11 @@ See [CHANGELOG.md](CHANGELOG.md). It includes HexDroid's history, which Heydrun 
 
 ## How Heydrun is made
 
-Much of Heydrun's code, guides and translations are written with AI coding tools, mainly Claude, directed by its maintainer, who uses a screen reader every day. Changes are built and unit-tested before they're committed, and many are tried on a real phone with a screen reader.
+Much of Heydrun's code, guides and translations are written with AI coding tools, mainly Claude, directed by its maintainer, a programmer who uses a screen reader every day. The maintainer reviews all of the AI's code before it goes in. Changes are built and unit-tested before they're committed, and many are tried on a real phone with a screen reader.
 
 Even so, AI can get things wrong in ways that aren't obvious, and most translations haven't been checked by a native speaker yet. If something looks wrong, reads oddly or doesn't work with your screen reader, please report it.
+
+If software made with AI isn't for you, that's completely fine, and no hard feelings: there are plenty of other good IRC clients.
 
 ---
 

@@ -82,7 +82,7 @@ Your own slash commands. Give each one a name, without the `/`, and the command 
 - **While Heydrun is open**, every sound is the app's own, at the **Sound volume** you choose: the buffer on screen, mentions, highlight words and private messages in other buffers, and events such as joins, invites and connecting. A notification for another buffer appears silently, and the app plays its sound, vibration and caption instead.
 - **While Heydrun isn't open**, alerts are Android notifications. Each kind has its own category in **Notification categories**, where you can change its sound, vibration and importance, or turn it off. By default they follow the phone's ringer and Do Not Disturb, like other apps.
 - **The sounds** are irssi-sound's wherever it has one: messages, your own messages, actions, notices, private messages, joins, parts, quits, and the hilight sound, which Heydrun keeps for your nick. A **highlight word** has its own sound in the same style, two quick rising chirps, so you can tell them apart. Connecting, disconnecting, typing, invites, being kicked, file and chat offers, the notify list, and nick and topic changes have Heydrun's own sounds in irssi-sound's style. Most sounds are by Jeremiah Ticket and Storm Dragon.
-- **Notification categories**: Mentions, Highlight words and Private messages for each network, and under Events: Connection lost, Reconnected, Login failed, Kicked from a channel, Invites (with a Join button), Notify list online and offline, and Transfer failed. Connection lost is said once when a connection you wanted drops, and Reconnected or Login failed replaces it; a disconnect you ask for doesn't notify. Events notify only while Heydrun isn't open, since the app shows them while it is.
+- **Notification categories**: Mentions, Highlight words and Private messages for each network, and under Events: Connection lost, Reconnected, Login failed, Kicked from a channel, Invites (with a Join button), Notify list online and offline, and Transfer failed. Connection lost is said once when a connection you wanted drops, and Reconnected or Login failed replaces it; a disconnect you ask for doesn't notify. Events notify only while Heydrun isn't open, since the app shows them while it is. A **Scripts** category holds what your scripts post with `notify`, which is posted while Heydrun is open too; see [Scripting](scripting.md).
 
 ### Changing sounds
 
@@ -145,7 +145,7 @@ Seven groups: How messages read, Read aloud, Spoken alerts, Vision, Hearing, Int
 Spoken alerts also has:
 
 - **Voice speed** and **Voice pitch**: shown with Speak with set to Text-to-speech. Heydrun's own voice only, from 0.5 to 3 and 0.5 to 2, where 1 is normal; your screen reader keeps its own. Also `/ttsrate` and `/ttspitch`.
-- **Scripts can speak**: on by default. A script's `speak` is said through your screen reader or Heydrun's voice, a few lines at a time at most, while Heydrun is open and Do not disturb is off. See [Scripting for screen readers](scripting-for-screen-readers.md).
+- **Scripts can speak**: on by default. A script's `speak` is said through your screen reader or Heydrun's voice, for a spoken cue such as "your turn", a few lines at a time at most, while Heydrun is open and Do not disturb is off. See [Accessible scripts](scripting-for-screen-readers.md).
 
 ## Logging
 

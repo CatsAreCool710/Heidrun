@@ -65,7 +65,7 @@ Heydrun supports a wide range of IRCv3 features, including chat history, read ma
 
 `.hex` scripts can add commands, react to messages and other events, show their own screens, and call web services. Scripts run sandboxed. See [Scripting](scripting.md).
 
-Scripts can speak, change what's read aloud, and draw screens with headings, named buttons and live text that work with a screen reader. See [Scripting for screen readers](scripting-for-screen-readers.md).
+Scripts can show things, get your attention with a notification, a flash, a vibration or a captioned sound, change what's read aloud, and draw screens with headings, named buttons and live text that work for everyone, with or without a screen reader. See [Accessible scripts](scripting-for-screen-readers.md).
 
 ## And more
 

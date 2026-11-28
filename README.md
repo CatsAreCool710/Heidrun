@@ -103,7 +103,7 @@ The guides are in [`docs`](docs/index.md), and will be published at [dev.terribl
 - [Troubleshooting](docs/troubleshooting.md)
 - [Privacy](docs/privacy.md)
 - [Scripting](docs/scripting.md)
-- [Scripting for screen readers](docs/scripting-for-screen-readers.md)
+- [Accessible scripts](docs/scripting-for-screen-readers.md)
 
 ## Install
 

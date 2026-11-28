@@ -1,72 +1,130 @@
-# Scripting for screen readers
+# Accessible scripts
 
-This guide is about writing `.hex` scripts that work well for people who listen to Heydrun rather than look at it: what to say, when to say it, how to build a screen that reads well, and how to check it with TalkBack. It ends with complete examples to copy and change.
+This guide is about writing `.hex` scripts that work for everyone who uses Heydrun: people who look at the screen, people who listen to it with a screen reader, people who can't hear it, and people with the sound off. It covers how to show things, how to get someone's attention, how to draw a screen that reads well and looks clear, and how to test. It ends with complete examples to copy and change.
 
 The language itself is described in [Scripting](scripting.md). Everything used here is in it.
 
-## Four ways to tell someone something
+## The short version
 
-A script can put a line in the chat, show a notice, change a view, or speak. They suit different things.
+- **Show it.** Put what a script has to say on screen, with `echo`, `toast` or a view. A screen reader already reads what's on screen, so showing it is how it reaches a screen reader user too.
+- **Get attention in more than one way.** A flash can't be heard, and a sound can't be seen. When something needs attention, use two or three of `notify`, `flash`, `vibrate` and `sound`.
+- **Speak only what isn't shown.** `speak` is for a spoken cue that has no place on screen, or that someone would otherwise have to go looking for. Most scripts never need it.
+- **Respect the person's settings.** Do not disturb, Remove animations and the sound switches are there for a reason. Heydrun follows them for you, as far as it can.
+
+## Showing things
 
 | Way | What happens | Use it for |
 | --- | --- | --- |
-| `echo <buffer> <text>` | A line appears in the chat and stays there. It has no sender, so it's read aloud only when **Read messages aloud** and **Also read joins, parts, nick changes and other events** are both on. | A record: results, errors, help text. Something the person can come back to. |
-| `toast <text>` | A short notice at the bottom of the screen, gone in a few seconds. TalkBack usually reads it. | A quick "done" or "saved" after a button. |
-| `text "…" live` in a view | Read out whenever it changes, while the view is on screen. | What just happened in a game or a form: the score, whose turn it is, a result. |
-| `speak <text>` | Said now, through the voice chosen in **Speak with**. | Something worth interrupting for: your turn, a reminder you asked for, an answer you're waiting on. |
+| `echo <buffer> <text>` | A line appears in the chat and stays there. | A record: results, errors, help text. Something the person can come back to. |
+| `toast <text>` | A short notice at the bottom of the screen, gone in a few seconds. TalkBack usually reads it. | A quick "done" or "saved" after a command or a button. |
+| `view { … }` | The script's own screen, with text, buttons, cards and pictures. | A game, a form, anything with buttons. |
+| `text "…" live` in a view | Shown, and read out by a screen reader whenever it changes, while the view is on screen. | What just happened: the score, whose turn it is, a result. |
 
-When in doubt, echo. A line in the chat can be found again with a swipe, `/last` or `/find`; speech is gone once it's said.
+When in doubt, echo. A line in the chat can be found again with a swipe, `/last`, `/find` or Ctrl+Shift+1; a toast is gone in a few seconds.
 
-Don't speak and echo the same thing if the person also has events read aloud, or they'll hear it twice. And don't speak what a `live` text already says.
+### When an echo is read aloud
 
-## Speaking
+An echo has no sender, so Heydrun treats it as an event line. Heydrun reads it aloud only when **Read messages aloud** and **Also read joins, parts, nick changes and other events** are both on, as for a join or a topic change. This is true for an echo from a command you typed too: unlike Heydrun's own command results, a script's echo isn't read as the result of the command. Otherwise a screen reader user finds the line the way they find any other: by swiping to it, or with `/last` or Ctrl+Shift+1.
+
+So for the answer to something the person just did, such as a command or a button, either:
+
+- echo it, when it's worth keeping, and let them read it as they read the chat, or
+- toast it, when it's a quick confirmation, so it's shown to everyone and TalkBack usually reads it out, or
+- in a view, put it in a `live` text.
+
+Pick one. Echoing and toasting the same thing means anyone who has events read aloud hears it twice.
+
+## Getting attention
+
+Different people notice different things. A flash is no use to someone who can't see the screen; a sound is no use to someone who can't hear it, or has the phone on silent. These commands each reach someone, and together they reach almost everyone.
+
+| Command | What happens | Who it reaches |
+| --- | --- | --- |
+| `notify <text>` | A notification in Heydrun's **Scripts** category. Tapping it opens Heydrun. | Everyone, whether Heydrun is open or not. Android and the screen reader handle it like any other notification. |
+| `flash` | The edge of the screen flashes once, as it does for a mention. | People who can see the screen: deaf and hard-of-hearing people, and anyone in a noisy place or with the sound off. |
+| `vibrate` | One of Heydrun's vibrations: `vibrate mention`, `vibrate private`, or just `vibrate` for a short knock. | Anyone holding the phone, including in a quiet room or a loud one. |
+| `sound <name>` | One of Heydrun's own sounds, such as `sound mention` or `sound join`, with its caption when **Captions for sounds** is on. | People who can hear it, and, through the caption, people who can't. |
+| `speak <text>` | Said through the screen reader or Heydrun's voice. | People listening. See [Speaking](#speaking-for-what-isnt-on-screen). |
+
+The names `sound` knows are: message, action, notice, private, mention, highlight, join, part, quit, nick, topic, typing, invite, kick, dcc, online, offline, connected and disconnected. A name it doesn't know is ignored.
+
+Each one follows the person's own settings:
+
+- `notify` needs **Show notifications** on. Its sound, vibration and importance are the Scripts category's, which the person can change or turn off in Android's notification settings for Heydrun. It's posted while Heydrun is open too. Colour codes are taken out, and only the first 1000 characters are kept.
+- `flash`, `vibrate` and `sound` only work while Heydrun is open. When it isn't, use `notify`.
+- `flash` works whether or not **Flash for mentions** is on, and with Remove animations on it shows and goes without fading.
+- `vibrate` needs **In-app vibration** on, and follows **Vibration type**, **Vibration strength** and **Vibrate even on silent**.
+- `sound` follows **In-app sounds** and that sound's own switch, and vibrates as that sound does when its vibration is on.
+- Each of them works at most five times in five seconds. Past that they're dropped, not saved for later.
+
+None of these make an error when they're held back, so a script carries on as usual.
+
+### Choosing
+
+- **Something the person asked for, and will want even if they're away**, such as a reminder: `notify`. It waits in the notification shade.
+- **Something happening now, while they're in Heydrun**: `flash` and `vibrate`, and a `sound` if it suits. Together they reach the eye, the hand and the ear.
+- **Something that matters but isn't urgent**: an echo is enough. People check the chat.
+- **Don't add to what Heydrun already does.** A mention or a private message already notifies, sounds, flashes and vibrates as the person has chosen. A script that alerts for the same line again makes it twice as loud.
+
+### Speaking, for what isn't on screen
 
 ```
-speak Your turn.
-speak -i The game is starting now!
+speak Ten seconds left
+speak -i Your turn
 stfu
 ```
 
-- `speak <text>` says the text through **Speak with**: your screen reader, or Heydrun's own voice with its **Voice speed** and **Voice pitch**. With Speak with set to Screen reader and no screen reader running, nothing is said.
+- `speak <text>` says the text through **Speak with**: the screen reader, or Heydrun's own voice with its **Voice speed** and **Voice pitch**. With Speak with set to Screen reader and no screen reader running, nothing is said.
 - `speak -i <text>` stops whatever is being said first, the screen reader included, then says the text.
 - `stfu` stops speaking, as the `/stfu` command does.
+
+A screen reader already reads what's on screen. So `speak` isn't for a script's ordinary output; echo, toast or a view does that, for everyone. `speak` is for the few things a listener needs said that aren't shown, or shouldn't be:
+
+- **A spoken cue that would get in the way on screen.** In a game, a countdown that's redrawn every second never lets anything else be heard. One spoken "ten seconds left", with a `flash` for those who can't hear it, says it once and leaves the view, and the screen reader's place in it, as they were.
+- **Something time-critical that would otherwise need finding.** A game bot that says "Red to play" doesn't say it's you. A sighted player sees the line and knows their colour; a screen reader user would have to stop, find the line and work it out. "Your turn", said at once, is the part that matters. The [turn cue](#turn-cue) example does this.
+
+If what you'd speak is also shown on screen, in a toast, a live text or an echo that's read aloud, don't speak it too: the person hears it twice.
 
 A script's speech is only said when all of these are true:
 
 - **Scripts can speak** is on, in Settings, Accessibility, under Spoken alerts. It's on by default.
-- Heydrun is open. A script can't speak from the background; a notification does that job.
+- Heydrun is open.
 - Heydrun's Do not disturb is off.
-- The script hasn't spoken five times in the last five seconds. Lines past that are dropped, not saved for later.
+- The script hasn't spoken five times in the last five seconds. Lines past that are dropped.
 
-Colour and bold codes are taken out, and only the first 500 characters are said. A line that isn't said makes no error, so a script carries on as usual.
+Colour and bold codes are taken out, and only the first 500 characters are said.
 
-### Speech etiquette
+When you do speak:
 
-- **Speak rarely.** Every spoken line interrupts something: a message being read, a menu the person is in, a sentence they're typing. Speak only what they'd want to be interrupted for.
 - **Use `-i` only for what can't wait.** It cuts off whatever was being said, which may be the very message that caused it. "Your turn" is worth it. "Bob joined" isn't.
 - **Say the important word first.** "Your turn in #uno" beats "In #uno, it is now your turn", because people often stop listening, or interrupt, after the first few words.
-- **Keep it short.** One sentence. Detail belongs in the chat, with echo.
-- **Don't count on being heard.** Speech can be off, rate limited, or held by Do not disturb. Anything that matters should also be in the chat or on screen.
-- **Respect Do not disturb.** Speech is held already, but a script that does anything else to get attention, such as sending a message to make someone's phone sound, should check `$screen.dnd` first.
+- **Keep it short.** One sentence. Detail belongs on screen.
+- **Don't count on being heard.** Speech can be off, rate limited or held. Anything that matters should also be on screen, or felt.
 
-## Knowing who's listening
+## Respecting settings and Do not disturb
 
 Three read-only values say how the person is using their phone. They're read when the script asks, so they're always current.
 
 | Field | Value |
 | --- | --- |
-| `$screen.reader` | `1` while a screen reader, such as TalkBack, is on; otherwise `0`. |
+| `$screen.reader` | `1` while a screen reader using explore by touch, such as TalkBack, is on; otherwise `0`. |
 | `$screen.dnd` | `1` while Heydrun's Do not disturb is on; otherwise `0`. |
 | `$screen.motion` | `0` when the phone's **Remove animations** is on; otherwise `1`. |
 
-Use `$screen.reader` to say more, or less. For example, a script that decorates its output with emoji might leave them out for a screen reader, where each one is read by name:
+Use `$screen.reader` to change how something is worded, not whether it's shown. For example, a script that decorates its output with emoji might leave them out for a screen reader, where each one is read by name:
 
 ```
 if ($screen.reader == 1) { echo $chan Score: %score }
 else { echo $chan 🏆 Score: %score 🏆 }
 ```
 
-A script can also turn Do not disturb on and off itself:
+### Do not disturb
+
+While Heydrun's Do not disturb is on, a script's `speak`, `flash`, `vibrate` and `sound` are held, as Heydrun's own are. A held `sound` still shows its caption, with Captions for sounds on. `connected` and `disconnected` sound anyway, as Heydrun's own connection alerts do, and `private` sounds when **Let private messages through** is on. `notify` is still posted, without sound, so it's there afterwards.
+
+Heydrun holds those for you. What it can't know about is anything else a script does to get attention, such as sending a message that makes someone else's phone sound. Check `$screen.dnd` first.
+
+A script can turn Do not disturb on and off itself:
 
 ```
 dnd on        ; on until it's turned off
@@ -83,7 +141,11 @@ alias focus {
 }
 ```
 
-Toast is used rather than speak here: once Do not disturb is on, a script's speech is held.
+`on DND` runs when Do not disturb turns on or off, however it was done: the switch, `/dnd`, a script, or its time running out. `$text` is `on` or `off`, so `on DND:off` runs only as it ends. The [what I missed](#what-i-missed) example uses it.
+
+### Motion
+
+Heydrun follows the phone's **Remove animations**: with it on, cards in a view appear without dropping in, and the flash shows without fading. A game can keep its animations; see [Games](#games). A script that moves things itself, such as by redrawing a view on a timer, should check `$screen.motion` and do less, or nothing, when it's `0`.
 
 ## Changing what's read aloud: the SPEAK event
 
@@ -93,23 +155,24 @@ Toast is used rather than speak here: once Do not disturb is on, a script's spee
 - `halt` to say nothing at all,
 - or return, to leave it as it was.
 
-The line in the chat is never changed, only what's said.
+The line in the chat is never changed, only what's said. SPEAK changes Heydrun's reading aloud only; when the person swipes to the line with their screen reader, they hear the line as it is.
 
 In a SPEAK handler:
 
-- `$text` is the whole line as it would be spoken, worded by your settings in How messages read: the encryption note, such as [not encrypted], where there is one, the nick, the time if it's read, and the message. So match it loosely, with `isin`, `iswm` or a filter such as `on SPEAK:*http*`, rather than comparing it whole.
+- `$text` is the whole line as it would be spoken, worded by the settings in How messages read: the encryption note, such as [not encrypted], where there is one, the nick, the time if it's read, and the message. So match it loosely, with `isin`, `iswm` or a filter such as `on SPEAK:*http*`, rather than comparing it whole.
 - `$nick` is who sent it, and is empty for events, alerts and command results.
+- `$isme` is `true` for your own line, when your own messages are read aloud.
 - `$chan`, `$network`, `$isprivate` and `$me` work as in other events.
 
 SPEAK doesn't run for mentions announced from other buffers, for `/speak`, `/last` or `/catchup`, or for a script's own `speak`. Lines from an encrypted channel or query only reach it while **Scripts can read encrypted messages** is on, in Settings, Privacy.
 
 A SPEAK handler runs for every line read aloud, so keep it quick.
 
-To stop reading a nick or a channel altogether, there's no need for a script: `/speechignore nick` does it. SPEAK is for the cleverer cases, such as a bot that should only be read when it mentions you.
+To stop reading a nick or a channel altogether, there's no need for a script: `/speechignore nick` does it. SPEAK is for the cleverer cases, such as a bot that should only be read when it mentions you. The examples below have three.
 
-## Views that read well
+## Drawing views that work for everyone
 
-A view is read the way it's written: top to bottom, and left to right within a row. A screen reader user meets it one item at a time, without the layout to help, so each item has to make sense on its own.
+A view is read the way it's written: top to bottom, and left to right within a row. A screen reader user meets it one item at a time, without the layout to help, so each item has to make sense on its own. A sighted user sees it all at once, so what matters has to show, not only be said.
 
 ### Name the screen with a heading
 
@@ -117,7 +180,7 @@ A view is read the way it's written: top to bottom, and left to right within a r
 text "Higher or lower" heading bold
 ```
 
-The first heading names the screen, and is said when it opens. Headings also let people jump between parts of a long view. Give each part a heading, but not every line.
+The first heading names the screen, and is said when it opens. Headings also let people jump between parts of a long view. Give each part a heading, but not every line. `bold` and a larger `textsize` make it look like a heading too.
 
 ### Give every button a name it can say
 
@@ -128,12 +191,12 @@ button "▲" hl_guess higher alt "Higher"
 button "♠" pick_suit s alt "Spades"
 ```
 
-The label still shows on screen; the `alt` is what's said. Write the name of what the button does, not what it looks like.
+The label still shows on screen; the `alt` is what's said. Write the name of what the button does, not what it looks like. Quote an `alt` of more than one word.
 
-### Say what state a button is in
+### Say, and show, what state a button is in
 
-- `selected` marks a button as chosen, such as a held card, a picked seat or your current answer. It's read as selected.
-- `disabled` marks a button that can't be used right now. It stays where it is and can still be reached, so the person learns it exists, but it's read as disabled and a tap does nothing.
+- `selected` marks a button as chosen, such as a held card, a picked seat or your current answer. It's read as selected. It isn't drawn, so show it too: a `bg` colour, and a word somewhere on screen, such as "You said higher".
+- `disabled` marks a button that can't be used right now. It's drawn faded, read as disabled, and a tap does nothing. It stays where it is and can still be reached, so the person learns it exists.
 
 Prefer `disabled` to leaving a button out. A button that comes and goes moves everything after it, and the person loses their place.
 
@@ -145,7 +208,19 @@ set %hl_off disabled
 button "▲" hl_guess higher alt "Higher" %hl_off
 ```
 
-While `%hl_off` is empty, the button is usable; set it to `disabled`, draw the view again, and it isn't.
+While `%hl_off` is empty, the button is usable; set it to `disabled`, draw the view again, and it isn't. A variable can hold more than one prop, such as `selected bg #1565c0`.
+
+### Don't use colour alone
+
+Some people can't tell red from green, and a screen reader doesn't say colours at all. Whatever a colour means, say it in words or a symbol as well:
+
+- A right or wrong answer: "Right!" or "Wrong", not only a green or red text.
+- Whose turn it is: the name in a live text, not only a coloured border round their seat.
+- A chosen button: `selected`, and a word on screen, not only a `bg`.
+
+Cards are already done for you: a red card shows its suit symbol as well as its colour, and is read by name.
+
+Keep text readable against its background. White on a dark blue, such as `#1565c0`, is fine; light grey on white isn't.
 
 ### Group what belongs together
 
@@ -160,7 +235,7 @@ row merge gap 6 {
 
 That's read as "Score, 3", in one swipe, instead of "Score" and then a lone "3". Use it for a label and its value, or a player's name, chips and cards.
 
-`alt` on a merged container names the whole group instead of reading what's in it. Quote a name of more than one word.
+`alt` on a merged container names the whole group instead of reading what's in it. Quote a name of more than one word: `column merge alt "Seat 1, 500 chips"`.
 
 ### Use live text for what changes
 
@@ -168,11 +243,11 @@ That's read as "Score, 3", in one swipe, instead of "Score" and then a lone "3".
 text "%status" live
 ```
 
-A `live` text is read whenever it changes, without the person having to find it. Use one, near the top, for what just happened. Two live texts that change together are read one after the other, and a live text that changes every second, such as a timer, never lets anything else be heard.
+A `live` text is shown like any other, and read by a screen reader whenever it changes, without the person having to find it. Use one, near the top, for what just happened. Two live texts that change together are read one after the other, and a live text that changes every second, such as a timer, never lets anything else be heard.
 
-When a tap changes several things, put them in one live sentence: "A queen. Right! Score 3." rather than a live card, a live result and a live score.
+When a tap changes several things, put them in one live sentence: "It's a queen. Right! Score 3." rather than a live card, a live result and a live score.
 
-### Pictures and cards
+### Pictures, cards and rings
 
 - An `image` is skipped unless it has `alt "…"` saying what it shows. Leave `alt` off for decoration.
 - A `card` is read as one name, such as "Queen of hearts", "Face-down card" or "Empty", not as its rank and suit symbols.
@@ -181,7 +256,7 @@ When a tap changes several things, put them in one live sentence: "A queen. Righ
 ### Don't chatter
 
 - Draw the view again when something changes, not on a timer.
-- Say each thing once: in a live text, or with speak, not both.
+- Say each thing once: in a live text, or a toast, not both.
 - Keep labels short. "Fold", not "Click here to fold your hand".
 
 ## Games
@@ -192,20 +267,33 @@ Three things mark a script as a game:
 - `game` on the outermost container of its view keeps the view's animations when the phone's **Remove animations** is on, as Android games do. Other views follow that setting: cards appear without dropping in. `game` only works on the outermost container, so the view needs a single one, such as a `column`, holding everything else.
 - `$screen.motion` tells the script whether Remove animations is on, should it want to do less itself.
 
-Whose turn it is matters most in a game. Put it in a live text while the game is on screen, and use `speak -i` for "your turn" when the person may be somewhere else in Heydrun.
+Whose turn it is matters most in a game. Put it in a live text while the game is on screen. When the person may be elsewhere in Heydrun, `flash` and `vibrate` reach those who are looking or holding the phone, and a short `speak -i` reaches those who are listening, when nothing on screen would say it.
 
-## Testing with TalkBack
+## Testing
 
-Turn your script on in Settings, IRC, Scripts, and reload it after each change. Then:
+Turn your script on in Settings, IRC, Scripts, and reload it after each change.
+
+### With TalkBack
 
 1. **Open it and listen.** The first thing said should be the screen's name, from its first heading.
 2. **Swipe right through everything**, from the top. Is the order the order things happen in? Does each item make sense on its own? Is any button read as a symbol, or as just "button"?
 3. **Move by heading.** In recent versions of TalkBack, swipe up then down to choose Headings, then swipe down to move. Each part should have one.
-4. **Double-tap each button**, and listen. You should hear what happened, from a live text or the chat, once. Note where focus is afterwards.
+4. **Double-tap each button**, and listen. You should hear what happened, from a live text or a toast, once. Note where focus is afterwards.
 5. **Check states.** A chosen button should say selected; one that can't be used, disabled. Double-tap a disabled one: nothing should happen.
 6. **Explore by touch**, dragging a finger round the screen, to find anything a swipe skipped, or anything read twice.
-7. **Try the settings that change speech**: Speak with set to Screen reader and to Text-to-speech, Scripts can speak off, Do not disturb on, and Remove animations on.
-8. **Try it fast.** Tap a button many times quickly. Speech past five lines in five seconds is dropped; make sure nothing important was in it.
+7. **Try the settings that change speech**: Speak with set to Screen reader and to Text-to-speech, Scripts can speak off, and events read aloud on and off. With events read aloud off, can you still find every echo?
+
+### With the sound off
+
+1. **Turn the sound off**, or the phone to silent, and use the script by eye. Is everything that matters shown? Does anything that alerts by sound also flash, vibrate or notify?
+2. **Turn on Captions for sounds**, and check each `sound` shows what it's for.
+3. **Look at the colours.** Does anything rely on colour alone? Is all the text easy to read?
+
+### With the person's settings
+
+1. **Turn Do not disturb on.** The script should stay quiet: no speech, flashes, buzzes or sounds, and notifications without sound.
+2. **Turn on Remove animations**, in Android's accessibility settings. Only a `game` view should still move.
+3. **Try it fast.** Tap a button many times quickly. Past five in five seconds, speech, flashes, vibrations, sounds and notifications are dropped; make sure nothing important was in them.
 
 If something isn't working, `log <text>` writes to the script log, and an error there is often why a view or a line is missing.
 
@@ -215,7 +303,7 @@ Each example is a complete script. Paste one into a new script on the Scripts sc
 
 ### Dice roller
 
-`/roll` rolls a six-sided die; `/roll 2d6` rolls two; `/roll d20` one twenty-sided die. The roll goes to the channel as an action, and you hear the result.
+`/roll` rolls a six-sided die; `/roll 2d6` rolls two; `/roll d20` one twenty-sided die. The roll goes to the channel as an action, so everyone sees it, you included.
 
 ```
 ; dice.hex: /roll, /roll 2d6 or /roll d20
@@ -238,7 +326,6 @@ alias roll {
   }
   set -l %total $sum(%rolls)
   me rolls %count d%sides: $join(%rolls, ", "). Total %total.
-  speak You rolled $join(%rolls, ", "). Total %total.
 }
 ```
 
@@ -249,28 +336,125 @@ alias roll {
 - `$clamp($int(…), 1, 10)` turns the count into a whole number from 1 to 10, so `/roll 500d6` or `/roll xd6` can't flood the channel. The sides go from 2 to 100.
 - The `while` loop rolls once per die. `$rand(1, %sides)` picks a number from 1 to the number of sides, and `push` adds it to the list.
 - `$sum` adds them up.
-- `me` sends the roll to the channel as an action, such as "rolls 2 d6: 4, 6. Total 10."
-- `speak` tells you the same, without waiting for the channel. If you have your own messages read aloud, you'll hear the action too; take the `speak` line out if so.
+- `me` sends the roll to the channel as an action, such as "rolls 2 d6: 4, 6. Total 10." It shows in the chat like any line you send, and is read aloud if you have your own messages read.
 
-### Your turn
+### Reminder
 
-Says at once when someone in a channel says it's your turn, even while something else is being read.
+`/remind 10 the tea is ready` puts a line in the chat now, and a reminder in the chat and the notification shade in ten minutes.
 
 ```
-; yourturn.hex: speak at once when someone says it's your turn.
-on TEXT:*turn* {
-  if ($isme == true) { return }
-  if (!($me isin $text)) { return }
-  speak -i $nick says it's your turn in $chan
+; remind.hex: /remind <minutes> <what>
+alias remind {
+  if ($0 < 2) { echo $chan Usage: /remind <minutes> <what> | return }
+  set -l %mins $int($1)
+  if (%mins < 1) { echo $chan Give the minutes as a number, such as /remind 10 tea | return }
+  timer $calc(%mins * 60000) remind_due $2-
+  echo $chan I'll remind you in %mins minutes: $2-
+}
+
+on SIGNAL:remind_due {
+  echo $chan Reminder: $1-
+  notify Reminder: $1-
+  flash
 }
 ```
 
-- `on TEXT:*turn*` runs for incoming lines with "turn" anywhere in them. The filter ignores case.
-- The first `if` skips your own lines, such as ones you sent from another device.
-- The second skips lines that don't contain your nick, so another player's turn stays quiet. `isin` is case-sensitive, which suits game bots, as they write nicks exactly.
-- `speak -i` interrupts whatever is being said, the bot's own line included, and says, for example, "UnoBot says it's your turn in #uno".
+- `$0` is how many words followed `/remind`. With fewer than two, it shows how to use it and stops; `|` puts two statements on one line.
+- `$int` makes the minutes a whole number; anything that isn't a number becomes 0, which the next line turns away.
+- `timer` waits that many milliseconds (60000 to a minute), then runs `SIGNAL:remind_due`, handing it everything after the minutes, `$2-`.
+- The echo confirms it, in the chat, where you can check it later.
+- When the time comes, `on SIGNAL:remind_due` puts the reminder in the same buffer you set it from, and posts it as a notification. The notification is what alerts you, with the sound and vibration of the Scripts category, whether Heydrun is open or not, and it waits in the shade until you've seen it.
+- `flash` is for when you're looking at Heydrun with the sound off. With Heydrun closed, it does nothing.
 
-This only speaks while Heydrun is open. When it isn't, the line mentions your nick, so it notifies you as any mention does.
+During Do not disturb, the notification comes without sound and the flash is held, so the reminder waits for you quietly. A reminder is lost if scripts are reloaded or Android closes Heydrun.
+
+### Turn cue
+
+For a game bot that announces turns by colour, such as "Red to play", rather than by nick. `/colour red` tells the script which colour you are. When it's your turn, the screen flashes, the phone vibrates, and "Your turn" is said.
+
+```
+; turncue.hex: /colour <your colour>, then a cue when it's your turn.
+alias colour {
+  set %tc_colour $1
+  toast You're playing %tc_colour
+}
+
+on TEXT:*to play* {
+  if ($len(%tc_colour) == 0) { return }
+  if (!($text iswm %tc_colour to play*)) { return }
+  flash
+  vibrate mention
+  speak -i Your turn
+}
+```
+
+- `alias colour` remembers your colour, and confirms it with a toast, which is shown and usually read by TalkBack.
+- `on TEXT:*to play*` runs for incoming lines with "to play" in them. The filter ignores case.
+- The first `if` does nothing until you've chosen a colour. The second checks the line starts with your colour; `iswm` ignores case too, so "RED to play" counts.
+- `flash` and `vibrate mention` are for everyone looking at the screen or holding the phone.
+- `speak -i` is the one place in these examples where speaking is right. The bot's line is already on screen, so an echo or a toast would only repeat "Red to play". What it doesn't say is that red is you, and someone listening would have to stop, find the line and work that out while the game moves on. "Your turn", said at once, cutting in, is the part that matters, and it isn't anywhere on screen.
+
+Because the bot's line doesn't contain your nick, Heydrun doesn't treat it as a mention, so none of this doubles up with its own alerts. None of it happens while Heydrun is closed, or during Do not disturb.
+
+### What I missed
+
+While Do not disturb is on, keeps every mention and private message. When it ends, lists them in the chat.
+
+```
+; missed.hex: list the mentions and private messages from Do not disturb.
+on LOAD { set %ms_list $list() }
+
+on HIGHLIGHT {
+  if ($screen.dnd != 1) { return }
+  push %ms_list $time $chan <$nick> $text
+}
+
+on DND:off {
+  if ($len(%ms_list) == 0) { return }
+  toast $len(%ms_list) messages while Do not disturb was on
+  foreach %m %ms_list { echo -a %m }
+  set %ms_list $list()
+}
+```
+
+- `on HIGHLIGHT` runs for a live line from someone else that mentions you, or a private message, in any buffer, whether Heydrun is open or not.
+- While Do not disturb is on, `push` adds the time, the buffer, the nick and the message to a list.
+- `on DND:off` runs as Do not disturb ends. With nothing kept, it stops.
+- `toast` says how many, on screen, where TalkBack usually reads it too.
+- `foreach` echoes each one into the buffer you're in, `-a`, where they stay to be read at your own pace. Then the list is emptied for next time.
+
+The messages are still in their own buffers as well; this just gathers them in one place. The list is lost if scripts are reloaded.
+
+### Away notes during Do not disturb
+
+While Do not disturb is on, tells anyone who sends you a private message that you'll read it later, once an hour per person at most.
+
+```
+; dndnote.hex: during Do not disturb, say you'll answer later.
+on LOAD { set %dn_told $map() }
+
+on TEXT {
+  if ($isprivate != true) { return }
+  if ($isme == true) { return }
+  if ($screen.dnd != 1) { return }
+  set -l %who $lower($nick)
+  set -l %last $get(%dn_told, %who)
+  if ($len(%last) > 0) {
+    if ($calc($ctime - %last) < 3600) { return }
+  }
+  setat %dn_told %who $ctime
+  notice $nick I'm not reading IRC just now. I'll see your message later.
+}
+```
+
+- `on LOAD` makes an empty map, to remember when each person was last told.
+- `on TEXT` runs for every incoming message. The first three lines let through only private messages, from someone else, while Do not disturb is on.
+- `%who` is the nick in lower case, so Alice and alice count as one person.
+- `$get` looks up when they were last told. Nothing there means never.
+- If it was less than an hour ago (3600 seconds), it stops, so a chatty friend gets one note, not one per line.
+- `setat` remembers now, `$ctime`, and `notice` sends the note. A notice is used because, by IRC custom, nothing answers a notice automatically, so two away scripts can't answer each other for ever.
+
+People let through Do not disturb get the note too. To leave them out, check their nick before sending.
 
 ### Shorter joins and quits
 
@@ -328,37 +512,9 @@ on SPEAK:*http* {
 - `on SPEAK:*http*` runs only for lines containing "http".
 - The pattern matches `http://` or `https://` and everything up to the next space, and `rewrite` says "link" in its place. The link itself is still in the message, and in its Open action.
 
-### Reminder
-
-`/remind 10 the tea is ready` puts a line in the chat and says it in ten minutes.
-
-```
-; remind.hex: /remind <minutes> <what>
-alias remind {
-  if ($0 < 2) { echo $chan Usage: /remind <minutes> <what> | return }
-  set -l %mins $int($1)
-  if (%mins < 1) { echo $chan Give the minutes as a number, such as /remind 10 tea | return }
-  timer $calc(%mins * 60000) remind_due $2-
-  echo $chan I'll remind you in %mins minutes: $2-
-}
-
-on SIGNAL:remind_due {
-  echo $chan Reminder: $1-
-  speak Reminder: $1-
-}
-```
-
-- `$0` is how many words followed `/remind`. With fewer than two, it shows how to use it and stops; `|` puts two statements on one line.
-- `$int` makes the minutes a whole number; anything that isn't a number becomes 0, which the next line turns away.
-- `timer` waits that many milliseconds (60000 to a minute), then runs `SIGNAL:remind_due`, handing it everything after the minutes, `$2-`.
-- The echo confirms it, in the chat, where you can check it later.
-- When the time comes, `on SIGNAL:remind_due` puts the reminder in the same buffer you set it from, and says it. Plain `speak`, without `-i`, waits for what's being said to finish.
-
-A reminder is lost if scripts are reloaded or Android closes Heydrun. It's only spoken while Heydrun is open and Do not disturb is off; the chat line is there either way.
-
 ### Higher or lower
 
-A small card game with a view built for a screen reader. Open it from the script launchers, under Higher or lower.
+A small card game with a view that reads well and shows clearly. Open it from the script launchers, under Higher or lower.
 
 ```
 ; @game
@@ -392,23 +548,23 @@ alias hl_guess {
   hl_deal
   set -l %name $get(%hl_names, %hl_card)
   if ($1 == higher) {
-    set %hl_hi selected
+    set %hl_hi selected bg #1565c0
     set %hl_lo
   }
   else {
-    set %hl_lo selected
+    set %hl_lo selected bg #1565c0
     set %hl_hi
   }
   if (%hl_card == %was) {
-    set %hl_msg It's %name, the same. That one's free.
+    set %hl_msg It's %name, the same. You said $1. That one's free.
   }
   elseif ((%hl_card > %was && $1 == higher) || (%hl_card < %was && $1 == lower)) {
     inc %hl_score
-    set %hl_msg It's %name. Right! Score %hl_score.
+    set %hl_msg It's %name. You said $1: right! Score %hl_score.
   }
   else {
     set %hl_off disabled
-    set %hl_msg It's %name. Wrong. You scored %hl_score.
+    set %hl_msg It's %name. You said $1: wrong. You scored %hl_score.
   }
   hl_draw
 }
@@ -436,51 +592,20 @@ alias hl_draw {
 The script:
 
 - `; @game`, as the first line, gives the script a Game badge on the Scripts screen.
-- `on LOAD` keeps three lists: the card faces the renderer draws (T is ten), the same cards as words for speech, and the four suits. `sidebar add` puts Higher or lower among the script launchers.
+- `on LOAD` keeps three lists: the card faces the renderer draws (T is ten), the same cards as words, and the four suits. `sidebar add` puts Higher or lower among the script launchers.
 - `hl_new` starts a game: score 0, both buttons usable and neither chosen. `set` with no value empties a variable.
 - `hl_deal` picks a card: a number from 0 to 12 for its rank, which is also its place in both lists, and a face such as `Qh` for the queen of hearts.
 - `hl_guess` runs when a button is tapped, with `higher` or `lower` as `$1`. After a wrong guess it does nothing, as the buttons are disabled.
-- It remembers the old card in `%was`, deals a new one, and marks the button you tapped as selected and the other not.
+- It remembers the old card in `%was`, deals a new one, and marks the button you tapped as selected, with a blue background so it shows, and the other not.
 - Then it compares the ranks. The same card is free, a right guess adds a point, and a wrong one ends the game, disabling both buttons.
-- Every outcome becomes one sentence in `%hl_msg`, starting with the new card, so it's the first thing heard.
+- Every outcome becomes one sentence in `%hl_msg`, starting with the new card, so it's the first thing heard and seen. It says what you guessed and whether it was right in words, so neither the blue button nor a colour has to.
 
 The view:
 
 - `column game` holds everything, so `game` is on the outermost container: the card drops in even with Remove animations on.
-- The heading names the screen, "Higher or lower", when it opens.
-- The card is read as its name, such as "Queen of hearts".
-- The live text is read after each tap, such as "It's a queen. Right! Score 3." That's the only thing that speaks.
+- The heading names the screen, "Higher or lower", when it opens, and is large and bold on screen.
+- The card is drawn with its rank and suit, and read as its name, such as "Queen of hearts".
+- The live text shows the outcome, and is read after each tap, such as "It's a queen. You said higher: right! Score 3." Nothing else in the game speaks.
 - `row merge` reads the score as one item, "Score, 3".
-- The arrow buttons are read as "Higher" and "Lower", from `alt`. `%hl_hi`, `%hl_lo` and `%hl_off` fill in `selected` and `disabled` when they're set, and nothing when they're empty.
+- The arrow buttons show arrows and are read as "Higher" and "Lower", from `alt`. `%hl_hi`, `%hl_lo` and `%hl_off` fill in `selected`, its background and `disabled` when they're set, and nothing when they're empty. A disabled button is drawn faded.
 - New game is always there, and starts again.
-
-### Away notes during Do not disturb
-
-While Do not disturb is on, tells anyone who sends you a private message that you'll read it later, once an hour per person at most.
-
-```
-; dndnote.hex: during Do not disturb, say you'll answer later.
-on LOAD { set %dn_told $map() }
-
-on TEXT {
-  if ($isprivate != true) { return }
-  if ($isme == true) { return }
-  if ($screen.dnd != 1) { return }
-  set -l %who $lower($nick)
-  set -l %last $get(%dn_told, %who)
-  if ($len(%last) > 0) {
-    if ($calc($ctime - %last) < 3600) { return }
-  }
-  setat %dn_told %who $ctime
-  notice $nick I'm not reading IRC just now. I'll see your message later.
-}
-```
-
-- `on LOAD` makes an empty map, to remember when each person was last told.
-- `on TEXT` runs for every incoming message. The first three lines let through only private messages, from someone else, while Do not disturb is on.
-- `%who` is the nick in lower case, so Alice and alice count as one person.
-- `$get` looks up when they were last told. Nothing there means never.
-- If it was less than an hour ago (3600 seconds), it stops, so a chatty friend gets one note, not one per line.
-- `setat` remembers now, `$ctime`, and `notice` sends the note. A notice is used because, by IRC custom, nothing answers a notice automatically, so two away scripts can't answer each other for ever.
-
-People let through Do not disturb get the note too. To leave them out, check their nick before sending.

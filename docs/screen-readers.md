@@ -103,7 +103,7 @@ Connection alerts, such as a lost or restored connection, are spoken once, not r
 
 - **Speak with**: Screen reader uses your screen reader's voice. Text-to-speech uses Android's speech engine at the accessibility volume. Android 16 deprecated the way apps ask a screen reader to speak, so if your screen reader ever stops reading new messages, choose Text-to-speech. `/tts voice` and `/tts reader` change it too.
 - **Voice speed** and **Voice pitch**: shown with Speak with set to Text-to-speech. Sliders for Heydrun's own voice, from 0.5 to 3 for speed and 0.5 to 2 for pitch, where 1 is the voice's normal; `/ttsrate` and `/ttspitch` set them by typing. Your screen reader keeps its own speed and pitch.
-- **Scripts can speak**: on by default. Lets scripts say things such as "your turn" aloud, through your screen reader or Heydrun's voice, while Heydrun is open and Do not disturb is off, and only a few lines at a time. Turn it off to keep scripts quiet. See [Scripting for screen readers](scripting-for-screen-readers.md).
+- **Scripts can speak**: on by default. Lets scripts say things such as "your turn" aloud, through your screen reader or Heydrun's voice, while Heydrun is open and Do not disturb is off, and only a few lines at a time. Turn it off to keep scripts quiet. See [Accessible scripts](scripting-for-screen-readers.md).
 - **Announce mentions from other buffers**: off by default. While Heydrun is open, mentions and private messages from buffers you aren't looking at are read, such as "alice in #rust: hi", with their sound.
 - **Someone typing**: off by default. When someone starts typing to you in a query while Heydrun is open, play a soft sound, say "alice is typing", or both. Only some servers and apps send typing notices. Each buffer, channels included, can choose its own in its settings or with `/chanset typing sound`.
 
@@ -266,7 +266,7 @@ The script editor, in Settings under IRC, then Scripts, is a normal text field, 
 
 Save, or Ctrl+S, keeps the editor open and says "Saved". If the script then fails to load, the error appears at the top with **Go to error**, which moves to the line it names. Leaving with unsaved changes asks first.
 
-On the Scripts screen, a script that's a game has a **Game** badge, read as part of its row. To write scripts that speak, or screens that read well, see [Scripting for screen readers](scripting-for-screen-readers.md).
+On the Scripts screen, a script that's a game has a **Game** badge, read as part of its row. To write scripts and screens that work well with a screen reader, see [Accessible scripts](scripting-for-screen-readers.md).
 
 ## Commands instead of menus
 

@@ -468,4 +468,4 @@ Buffers can be several, separated by commas, and can use `*` and `?`. Times are 
 
 ## Commands from scripts
 
-Scripts can add their own commands. Once a script is loaded, its commands are suggested along with the built-in ones. See [Scripting](scripting.md), and [Scripting for screen readers](scripting-for-screen-readers.md) for examples such as `/roll` and `/remind`.
+Scripts can add their own commands. Once a script is loaded, its commands are suggested along with the built-in ones. See [Scripting](scripting.md), and [Accessible scripts](scripting-for-screen-readers.md) for examples such as `/roll` and `/remind`.

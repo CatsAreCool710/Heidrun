@@ -20,6 +20,7 @@ Heydrun's first release under its own name: HexDroid, taken rather too far for s
 - A reply to one of your messages counts as a mention, so it notifies and sounds as one, even without your nick in it.
 - Disconnecting yourself shows the server's goodbye in its own words, as irssi and HexChat do, then Disconnected, instead of the goodbye twice as a "Server error".
 - More actions ends in groups: Networks, Reconnect and Disconnect; Scripts, Settings and About; then Exit, last.
+- Losing the phone's network, Reconnect and Disconnect tidy up as a server's disconnect does: scripts' on DISCONNECT runs, channels' member lists clear, and messages still waiting for the server's echo are logged.
 - A server closing the connection, as for a ping timeout or a ban, shows its reason once instead of twice.
 - A failed connection, a failed login and a connection Heydrun stops retrying are said wherever you are too, once, with the network's name.
 - Connecting and disconnecting are said wherever you are in Heydrun, "Connected to Libera.Chat" and "Disconnected from Libera.Chat", the Networks screen included; in a buffer on screen, its own line with the reason is read instead.

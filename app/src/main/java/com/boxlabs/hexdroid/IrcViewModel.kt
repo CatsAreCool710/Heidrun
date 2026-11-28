@@ -2077,6 +2077,8 @@ fun startAddNetwork() {
             runCatching { oldRt?.job?.cancel() }
 
             val wasUp = _state.value.connections[netId]?.connected == true
+            tidyAfterConnection(netId, quitMsg)
+
             val status = appContext.getString(R.string.vm_status_disconnected)
             _state.update { st ->
                 val prev = st.connections[netId] ?: NetConnState()

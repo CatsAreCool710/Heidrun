@@ -526,6 +526,21 @@ internal fun IrcViewModel.maybeAutoConnect() {
  * pending closes, typing timers and, with [resetReconnectState], reconnect state) so they don't
  * accumulate for networks that no longer exist.
  */
+/**
+ * The tidying the Disconnected handler does, for the places that end a connection by cancelling
+ * its job, which drops that event: scripts' DISCONNECT, the replay tally, +AGE's state, and the
+ * per-network maps (nicklists, sends awaiting their echo, typing timers). DISCONNECT only while
+ * [netId] is still marked connected, so it isn't run twice when the handler got there first.
+ */
+internal fun IrcViewModel.tidyAfterConnection(netId: String, reason: String) {
+    if (_state.value.connections[netId]?.connected == true) {
+        scriptEvent("DISCONNECT", netId, "*server*", text = reason, isMe = true)
+    }
+    replayTallies.remove(netId)?.job?.cancel()
+    ageBridges[netId]?.onConnectionLost()
+    cleanupNetworkMaps(netId)
+}
+
 internal fun IrcViewModel.cleanupNetworkMaps(netId: String, resetReconnectState: Boolean = false) {
     // Per-channel nick maps
     val chanPrefix = "$netId::"
@@ -788,6 +803,7 @@ internal suspend fun IrcViewModel.connectNetworkInternal(netId: String, force: B
     if (existing != null) {
         runCatching { existing.client.forceClose("Reconnecting") }
         runCatching { existing.job?.cancel() }
+        tidyAfterConnection(netId, "Reconnecting")
     }
 
     val profile = profilePre ?: st.networks.firstOrNull { it.id == netId }
@@ -1103,6 +1119,7 @@ fun IrcViewModel.reconnectNetwork(netId: String) {
         runCatching { oldRt?.client?.disconnect(quitMsg) }
         runCatching { oldRt?.client?.forceClose() }
         runCatching { oldRt?.job?.cancel() }
+        tidyAfterConnection(netId, quitMsg)
 
         // Marked as connecting already, so nothing starts a second connect while this one
         // reads its credentials. Every early exit of connectNetworkInternal clears it.
@@ -1193,6 +1210,7 @@ internal fun IrcViewModel.dropConnectionForNetworkLoss(
             val oldRt = runtimes.remove(netId)
             runCatching { oldRt?.client?.forceClose("Network lost") }
             runCatching { oldRt?.job?.cancel() }
+            tidyAfterConnection(netId, statusText)
             // The cancelled job drops the Disconnected event, so its line, announcement and
             // Connection lost alert are given here.
             if (wasUp) {

@@ -68,6 +68,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.ui.res.stringResource
+import com.boxlabs.hexdroid.Feedback
 import com.boxlabs.hexdroid.acceptDcc
 import com.boxlabs.hexdroid.acceptDccResume
 import com.boxlabs.hexdroid.addZncNetwork
@@ -85,6 +86,7 @@ import com.boxlabs.hexdroid.dccSendPickResult
 import com.boxlabs.hexdroid.dccSendPickUnavailable
 import com.boxlabs.hexdroid.deleteZncNetwork
 import com.boxlabs.hexdroid.dismissLink
+import com.boxlabs.hexdroid.feedback
 import com.boxlabs.hexdroid.getPartialFor
 import com.boxlabs.hexdroid.ignoreNick
 import com.boxlabs.hexdroid.ignoreNotifications
@@ -432,6 +434,7 @@ fun AppRoot(
         } else {
 
         CompositionLocalProvider(
+            LocalFeedback provides { text -> vm.feedback(text, Feedback.RESULT) },
             LocalDensity provides scaledDensity,
             LocalTourRegistry provides tourRegistry,
             LocalTourEvents provides reportTourEvent,

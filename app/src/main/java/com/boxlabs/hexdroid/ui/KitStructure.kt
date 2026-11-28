@@ -110,3 +110,11 @@ fun rememberRefocus(): Refocus {
     LaunchedEffect(asks) { if (asks > 0) runCatching { requester.requestFocus() } }
     return remember { Refocus(requester) { asks++ } }
 }
+
+/**
+ * Tells the user something from a screen, as the view model's feedback does: a snackbar, read as a
+ * polite live region, or a toast while Heydrun is in the background. Use it for what isn't
+ * already plain on screen, in place of a toast or announceForAccessibility, which Android 16
+ * deprecates and readers may ignore.
+ */
+val LocalFeedback = androidx.compose.runtime.staticCompositionLocalOf<(String) -> Unit> { {} }

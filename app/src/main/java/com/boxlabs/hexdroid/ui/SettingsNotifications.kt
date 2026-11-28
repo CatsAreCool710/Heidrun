@@ -180,13 +180,14 @@ item(key = "set_64") { SettingToggle(stringResource(R.string.setting_sound_highl
 // The notification sounds as Android has them now, which may be the user's own choice.
 item(key = "notif_sound_preview") {
     val quietText = stringResource(R.string.notif_preview_quiet)
+    val feedback = LocalFeedback.current
     // Says why nothing plays, when silent mode or Do Not Disturb would keep the notification quiet.
     // The network in view, whose own categories its notifications sound from.
     val soundNetwork = (state.networks.firstOrNull { it.id == state.activeNetworkId } ?: state.networks.firstOrNull())?.name.orEmpty()
     fun preview(pm: Boolean, word: Boolean = false) {
         // On the Sound channel, as these sound while Heydrun is open.
         if (!com.boxlabs.hexdroid.NotificationHelper(ctx).previewChannelSound(pm = pm, word = word, stream = s.appSoundStream, networkName = soundNetwork)) {
-            android.widget.Toast.makeText(ctx, quietText, android.widget.Toast.LENGTH_LONG).show()
+            feedback(quietText)
         }
     }
     // Named by their text, so Voice Access finds each by what it says.

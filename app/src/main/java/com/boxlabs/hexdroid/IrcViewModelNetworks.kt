@@ -70,7 +70,7 @@ fun IrcViewModel.updateAllDefaultNetworkNicks(nick: String) {
 }
 
 internal suspend fun IrcViewModel.logsToast(res: Int) = withContext(Dispatchers.Main) {
-    android.widget.Toast.makeText(appContext, appContext.getString(res), android.widget.Toast.LENGTH_LONG).show()
+    feedback(appContext.getString(res), Feedback.RESULT)
 }
 
 /** Show [text] as a toast, which screen readers read too, from any thread. */

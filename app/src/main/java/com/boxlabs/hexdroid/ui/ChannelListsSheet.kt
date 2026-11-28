@@ -211,6 +211,7 @@ internal fun ChannelListsSheet(
                 val context = LocalContext.current
 
                 val noQuietSupportStr = stringResource(R.string.chat_no_quiet_support)
+                val feedback = LocalFeedback.current
                 val noExceptSupportStr = stringResource(R.string.chat_no_except_support)
                 val noInvexSupportStr = stringResource(R.string.chat_no_invex_support)
 
@@ -226,11 +227,7 @@ internal fun ChannelListsSheet(
                             if (supportsQuiet) {
                                 onChanListTabChange(1)
                             } else {
-                                Toast.makeText(
-                                    context,  // ← use the captured context here
-                                    noQuietSupportStr,
-                                    Toast.LENGTH_LONG
-                                ).show()
+                                feedback(noQuietSupportStr)
                                 onChanListTabChange(0)
                             }
                         }
@@ -242,11 +239,7 @@ internal fun ChannelListsSheet(
                             if (supportsExcept) {
                                 onChanListTabChange(2)
                             } else {
-                                Toast.makeText(
-                                    context,
-                                    noExceptSupportStr,
-                                    Toast.LENGTH_LONG
-                                ).show()
+                                feedback(noExceptSupportStr)
                                 onChanListTabChange(0)
                             }
                         }
@@ -258,11 +251,7 @@ internal fun ChannelListsSheet(
                             if (supportsInvex) {
                                 onChanListTabChange(3)
                             } else {
-                                Toast.makeText(
-                                    context,
-                                    noInvexSupportStr,
-                                    Toast.LENGTH_LONG
-                                ).show()
+                                feedback(noInvexSupportStr)
                                 onChanListTabChange(0)
                             }
                         }

@@ -477,7 +477,7 @@ fun IrcViewModel.scriptMountView(view: com.boxlabs.hexdroid.script.ScriptView) {
 fun IrcViewModel.scriptToast(message: String) {
     if (message.isBlank()) return
     android.os.Handler(android.os.Looper.getMainLooper()).post {
-        android.widget.Toast.makeText(appContext, message, android.widget.Toast.LENGTH_LONG).show()
+        feedback(message, Feedback.RESULT)
     }
 }
 

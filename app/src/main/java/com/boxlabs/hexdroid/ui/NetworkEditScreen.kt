@@ -145,6 +145,7 @@ fun NetworkEditScreen(
 
     val ctx = LocalContext.current
     val res = LocalResources.current
+    val feedback = LocalFeedback.current
 
     // TLS client certificate selection
     var tlsClientCertId by remember(n0.id) { mutableStateOf(n0.tlsClientCertId) }
@@ -1332,12 +1333,8 @@ fun NetworkEditScreen(
                                 OutlinedButton(
                                     onClick = {
                                         val sent = onAddCertToServices(n0.id, fp, service)
-                                        Toast.makeText(
-                                            ctx,
-                                            if (sent) res.getString(R.string.netcert_add_sent, service)
-                                            else res.getString(R.string.netcert_not_connected),
-                                            Toast.LENGTH_LONG,
-                                        ).show()
+                                        feedback(if (sent) res.getString(R.string.netcert_add_sent, service)
+                                            else res.getString(R.string.netcert_not_connected))
                                     },
                                     modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
                                 ) { Text(stringResource(R.string.netcert_add_nickserv, service)) }

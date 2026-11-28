@@ -451,6 +451,7 @@ fun BufferRow(
         // One position up or down, for the D-pad and the screen reader's actions, which then
         // hear where it went: nothing on screen says so but its place in the list.
         val movedFormat = stringResource(R.string.networks_moved_to)
+        val feedback = LocalFeedback.current
         val view = androidx.compose.ui.platform.LocalView.current
         val stepNet: (String, Int) -> Unit = { movedId, delta ->
             val order = currentNetOrder
@@ -463,8 +464,7 @@ fun BufferRow(
                 reorderIndices(currentFullNetIds, moved, movedId)?.let { (from, to) ->
                     onReorderNetworks(from, to)
                     val name = state.networks.firstOrNull { it.id == movedId }?.name.orEmpty()
-                    @Suppress("DEPRECATION")
-                    view.announceForAccessibility(String.format(movedFormat, name, target + 1, order.size))
+                    feedback(String.format(movedFormat, name, target + 1, order.size))
                 }
             }
         }

@@ -91,10 +91,11 @@ internal fun BloomEasterEgg(trigger: Int, onDone: () -> Unit) {
     val ctx = LocalContext.current
     val view = LocalView.current
     val said = stringResource(R.string.about_bloom_said)
+    val feedback = LocalFeedback.current
     var t by remember(trigger) { mutableFloatStateOf(0f) }
     LaunchedEffect(trigger) {
         // Said, for those who can't see it.
-        view.announceForAccessibility(said)
+        feedback(said)
         runCatching {
             MediaPlayer.create(ctx, R.raw.snd_bloom)?.apply {
                 setOnCompletionListener { it.release() }

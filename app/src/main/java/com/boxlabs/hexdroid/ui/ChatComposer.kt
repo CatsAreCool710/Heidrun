@@ -674,6 +674,7 @@ internal fun ChatComposer(
             val ctxUpload = LocalContext.current
             val uploadedText = stringResource(R.string.upload_done)
             val uploadFailedText = stringResource(R.string.upload_failed)
+            val feedback = LocalFeedback.current
             val filePicker = rememberLauncherForActivityResult(
                 ActivityResultContracts.OpenDocument()
             ) { uri ->
@@ -702,7 +703,7 @@ internal fun ChatComposer(
                             // The "Uploading" status just goes; say it worked and where the link went.
                             viewModel.speakNow(uploadedText)
                         } else {
-                            Toast.makeText(ctxUpload.applicationContext, err ?: uploadFailedText, Toast.LENGTH_LONG).show()
+                            feedback(err ?: uploadFailedText)
                         }
                     }
                 }

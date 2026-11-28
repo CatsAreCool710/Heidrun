@@ -250,10 +250,12 @@ item(key = "set_13") {
                 style = MaterialTheme.typography.titleSmall,
                 modifier = Modifier.weight(1f)
             )
+            // As the font size buttons: enabled at the ends, so focus stays, and each says the size.
+            val offsetNow = if (s.nicklistFontOffset > 0) "+${s.nicklistFontOffset}" else "${s.nicklistFontOffset}"
             OutlinedButton(
-                onClick = { onUpdate { copy(nicklistFontOffset = nicklistFontOffset - 1) } },
-                enabled = s.nicklistFontOffset > -3,
+                onClick = { if (s.nicklistFontOffset > -3) onUpdate { copy(nicklistFontOffset = nicklistFontOffset - 1) } },
                 modifier = Modifier.widthIn(min = 40.dp).focusHighlight(RoundedCornerShape(50))
+                    .semantics { stateDescription = offsetNow }
             ) { SymbolIcon("\u2212", stringResource(R.string.setting_size_smaller)) }
             Text(
                 if (s.nicklistFontOffset > 0) "+${s.nicklistFontOffset}" else "${s.nicklistFontOffset}",
@@ -261,9 +263,9 @@ item(key = "set_13") {
                 modifier = Modifier.padding(horizontal = 10.dp)
             )
             OutlinedButton(
-                onClick = { onUpdate { copy(nicklistFontOffset = nicklistFontOffset + 1) } },
-                enabled = s.nicklistFontOffset < 4,
+                onClick = { if (s.nicklistFontOffset < 4) onUpdate { copy(nicklistFontOffset = nicklistFontOffset + 1) } },
                 modifier = Modifier.widthIn(min = 40.dp).focusHighlight(RoundedCornerShape(50))
+                    .semantics { stateDescription = offsetNow }
             ) { SymbolIcon("+", stringResource(R.string.setting_size_larger)) }
         }
         Text(

@@ -123,43 +123,6 @@ private fun DetailSwitch(
     SwitchRow(label, checked, onCheckedChange, modifier)
 }
 
-/**
- * Label plus a scaled-down switch, for the per-network toggles on a list row.
- */
-@Composable
-private fun CompactSwitch(
-    label: String,
-    checked: Boolean,
-    onCheckedChange: (Boolean) -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val shape = RoundedCornerShape(8.dp)
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = modifier
-            .clip(shape)
-            .focusHighlight(shape)
-            .toggleable(value = checked, role = Role.Switch, onValueChange = onCheckedChange)
-            .padding(start = 4.dp)
-            .heightIn(min = 36.dp)
-    ) {
-        Text(
-            label,
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier
-                .weight(1f)
-                .padding(end = 8.dp)
-        )
-        Switch(
-            checked = checked,
-            onCheckedChange = null,
-            modifier = Modifier.graphicsLayer { scaleX = 0.8f; scaleY = 0.8f }.minimumInteractiveComponentSize()
-        )
-    }
-}
 
 /**
  * Status dot, or a spinner while a connection attempt is in flight.
@@ -337,13 +300,15 @@ private fun NetworkRow(
                     )
 
                     Column(Modifier.weight(1f)) {
-                        CompactSwitch(
+                        SwitchRow(
+                            compact = true,
                             label = stringResource(R.string.networks_auto_connect),
                             checked = profile.autoConnect,
                             onCheckedChange = onSetAutoConnect,
                             modifier = Modifier.fillMaxWidth(),
                         )
-                        CompactSwitch(
+                        SwitchRow(
+                            compact = true,
                             label = stringResource(R.string.network_show_in_switcher_label),
                             checked = profile.showInSidebar,
                             onCheckedChange = onSetShowInSidebar,

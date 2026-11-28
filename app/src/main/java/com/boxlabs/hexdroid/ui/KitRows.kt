@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
@@ -38,6 +39,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
@@ -70,15 +73,34 @@ fun SwitchRow(
     enabled: Boolean = true,
     disabledReason: String? = null,
     tag: String? = null,
+    compact: Boolean = false,
 ) {
+    // Compact: smaller text and switch, for several side by side on a list row.
+    val shape = RoundedCornerShape(if (compact) 8.dp else 16.dp)
     Row(
-        modifier.then(if (tag != null) Modifier.testTag(tag) else Modifier).fillMaxWidth().focusHighlight(RoundedCornerShape(16.dp))
-            .toggleable(value = checked, enabled = enabled, role = Role.Switch, onValueChange = onCheckedChange),
+        modifier.then(if (tag != null) Modifier.testTag(tag) else Modifier).fillMaxWidth()
+            .then(if (compact) Modifier.clip(shape) else Modifier).focusHighlight(shape)
+            .toggleable(value = checked, enabled = enabled, role = Role.Switch, onValueChange = onCheckedChange)
+            .then(if (compact) Modifier.padding(start = 4.dp).heightIn(min = 36.dp) else Modifier),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
-        RowText(label, description, disabledReason, enabled, Modifier.weight(1f).padding(end = 12.dp))
-        Switch(checked = checked, onCheckedChange = null, enabled = enabled, modifier = Modifier.minimumInteractiveComponentSize())
+        if (compact) {
+            Text(
+                label,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 2,
+                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f).padding(end = 8.dp),
+            )
+        } else {
+            RowText(label, description, disabledReason, enabled, Modifier.weight(1f).padding(end = 12.dp))
+        }
+        Switch(
+            checked = checked, onCheckedChange = null, enabled = enabled,
+            modifier = (if (compact) Modifier.graphicsLayer { scaleX = 0.8f; scaleY = 0.8f } else Modifier).minimumInteractiveComponentSize(),
+        )
     }
 }
 

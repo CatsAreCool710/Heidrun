@@ -225,36 +225,16 @@ internal fun ChannelToolsSheet(
                             pendingModes = pendingModes + flag
                             onSend("/mode $selBufName ${if (enable) "+" else "-"}$flag")
                         }
-                        Row(
-                            Modifier
-                                .fillMaxWidth()
-                                .focusHighlight(RoundedCornerShape(8.dp))
-                                .toggleable(value = active, role = Role.Switch, onValueChange = { toggle() })
-                                .then(
-                                    if (flag in pendingModes) Modifier.semantics {
-                                        stateDescription = if (active) pendingOn else pendingOff
-                                    } else Modifier
-                                )
-                                .padding(vertical = 6.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(12.dp)
-                        ) {
-                            Switch(checked = active, onCheckedChange = null, modifier = Modifier.minimumInteractiveComponentSize())
-                            Column(Modifier.weight(1f)) {
-                                Text(label, style = MaterialTheme.typography.bodyMedium)
-                                Text(
-                                    description,
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
-                            Text(
-                                "+$flag",
-                                style = MaterialTheme.typography.labelSmall,
-                                fontFamily = FontFamily.Monospace,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
+                        // The mode letter after its description; while the server hasn't confirmed, that's its state.
+                        SwitchRow(
+                            label = label,
+                            checked = active,
+                            onCheckedChange = { toggle() },
+                            modifier = if (flag in pendingModes) Modifier.semantics {
+                                stateDescription = if (active) pendingOn else pendingOff
+                            } else Modifier,
+                            description = "$description (+$flag)",
+                        )
                     }
 
                     ModeToggle('n', stringResource(R.string.chat_mode_no_external), stringResource(R.string.chat_mode_no_external_desc))

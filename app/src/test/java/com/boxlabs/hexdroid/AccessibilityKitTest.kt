@@ -42,8 +42,6 @@ class AccessibilityKitTest {
     )
     private val toggles = mapOf(
         "ui/KitRows.kt" to 2,              // the kit's own
-        "ui/ChannelToolsSheet.kt" to 1,    // channel modes: show the mode letter and a pending state
-        "ui/NetworksScreen.kt" to 1,       // the compact switches side by side on a network's row
         "ui/script/ScriptsScreen.kt" to 1, // a script's row: its name, badges and status
     )
 
@@ -105,6 +103,12 @@ class AccessibilityKitTest {
             }
         }
         assertEquals(emptyList<String>(), wrong)
+    }
+
+    /** Every drop-down is the kit's ChoicePicker, so each opens, reads and shows its choice the one way. */
+    @Test
+    fun dropDownsAreTheKits() {
+        assertEquals(mapOf("ui/KitRows.kt" to 1), count(Regex("""ExposedDropdownMenuBox\(""")))
     }
 
     /** announceForAccessibility is deprecated in Android 16, and some readers ignore it: use LocalFeedback. */

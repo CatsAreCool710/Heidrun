@@ -161,7 +161,7 @@ internal fun IrcViewModel.isIgnoredSender(netId: String, nick: String?, type: Ig
     val net = _state.value.networks.firstOrNull { it.id == netId } ?: return false
     if (net.ignoredNicks.isEmpty()) return false
     val uh = userHost?.takeIf { it.contains('@') && !it.startsWith("*") } ?: runtimes[netId]?.client?.userHostOf(n)
-    return IgnoreRules.ignores(net.ignoredNicks, net.ignoreLevels, n, uh, type)
+    return IgnoreRules.ignores(net.ignoredNicks, net.ignoreLevels, n, uh, type) { casefoldText(netId, it) }
 }
 
 /**
@@ -257,6 +257,10 @@ internal fun IrcViewModel.namesKeyFold(channel: String): String {
  */
 internal fun IrcViewModel.casefoldText(netId: String, s: String): String =
     ircCasefold(s, runtimes[netId]?.support?.caseMapping ?: "rfc1459")
+
+/** True when [a] and [b] are the same nick or channel on [netId], by its server's CASEMAPPING. */
+internal fun IrcViewModel.sameName(netId: String, a: String, b: String): Boolean =
+    casefoldText(netId, a) == casefoldText(netId, b)
 
 internal fun IrcViewModel.prefixModes(netId: String): String = runtimes[netId]?.support?.prefixModes ?: "qaohv"
 

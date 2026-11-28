@@ -54,8 +54,7 @@ fun IrcViewModel.notifyListFor(netId: String): List<String> =
 
 /** True when [nick] is on [netId]'s notify list. */
 fun IrcViewModel.isOnNotifyList(netId: String, nick: String): Boolean {
-    val fold = nick.lowercase(Locale.ROOT)
-    return notifyListFor(netId).any { it.lowercase(Locale.ROOT) == fold }
+    return notifyListFor(netId).any { sameName(netId, it, nick) }
 }
 
 /**
@@ -85,10 +84,10 @@ fun IrcViewModel.addToNotifyList(netId: String, nick: String) {
 
 /** Removes [nick] from [netId]'s notify list and stops watching it. */
 fun IrcViewModel.removeFromNotifyList(netId: String, nick: String) {
-    val fold = nick.trim().lowercase(Locale.ROOT)
+    val fold = casefoldText(netId, nick.trim())
     viewModelScope.launch {
         runCatching {
-            repo.updateNetworkProfile(netId) { p -> p.copy(notifyList = p.notifyList.filter { it.lowercase(Locale.ROOT) != fold }) }
+            repo.updateNetworkProfile(netId) { p -> p.copy(notifyList = p.notifyList.filter { casefoldText(netId, it) != fold }) }
         }
     }
     setNetConn(netId) { it.copy(watchOnline = it.watchOnline - fold, watchOffline = it.watchOffline - fold) }
@@ -147,7 +146,7 @@ internal fun IrcViewModel.syncSilence(netId: String) {
  * connection.
  */
 internal fun IrcViewModel.onWatchedStatus(netId: String, nick: String, online: Boolean): Boolean {
-    val fold = nick.lowercase(Locale.ROOT)
+    val fold = casefoldText(netId, nick)
     val before = _state.value.connections[netId]
     val wasOffline = before?.watchOffline?.contains(fold) == true
     val known = wasOffline || before?.watchOnline?.contains(fold) == true
@@ -182,7 +181,7 @@ internal fun IrcViewModel.notifyCallerIdBlocked(netId: String, nick: String) {
     val st = _state.value
     if (!st.settings.notificationsEnabled || !st.settings.notifyOnPrivateMessages) return
     if (isBufferMuted(bufKey(netId, nick))) return
-    val key = netId + "\u0000" + nick.lowercase(Locale.ROOT)
+    val key = netId + "\u0000" + casefoldText(netId, nick)
     val now = System.currentTimeMillis()
     val last = callerIdNotifiedAt[key]
     if (last != null && now - last < 60_000L) return
@@ -219,7 +218,7 @@ internal fun IrcViewModel.handleNotifyCommand(netId: String, currentKey: String,
         }
         val conn = _state.value.connections[netId]
         val shown = list.joinToString(", ") { n ->
-            val f = n.lowercase(Locale.ROOT)
+            val f = casefoldText(netId, n)
             when {
                 conn?.watchOnline?.contains(f) == true -> "$n (${appContext.getString(R.string.notify_online)})"
                 conn?.watchOffline?.contains(f) == true -> "$n (${appContext.getString(R.string.notify_offline)})"

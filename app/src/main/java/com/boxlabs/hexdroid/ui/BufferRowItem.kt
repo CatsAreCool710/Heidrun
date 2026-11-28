@@ -69,8 +69,10 @@ import androidx.compose.ui.unit.dp
 import com.boxlabs.hexdroid.R
 import com.boxlabs.hexdroid.UiState
 import com.boxlabs.hexdroid.bouncerOf
+import com.boxlabs.hexdroid.fold
 import com.boxlabs.hexdroid.openPins
 import com.boxlabs.hexdroid.ui.components.LagBar
+import com.boxlabs.hexdroid.watchStatus
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
@@ -108,12 +110,10 @@ internal fun BufferRowItem(
     val rowConn = state.connections[rowNet]
     val watched = rowName.isNotBlank() && !rowName.startsWith("*") && !rowName.startsWith("DCCCHAT:") &&
         rowName.first() !in (rowConn?.chanTypes ?: "#&!+") &&
-        state.networks.firstOrNull { it.id == rowNet }?.notifyList.orEmpty().any { it.equals(rowName, ignoreCase = true) }
+        state.networks.firstOrNull { it.id == rowNet }?.notifyList.orEmpty().any { rowConn != null && rowConn.fold(it) == rowConn.fold(rowName) }
     val presence: Boolean? = when {
         !watched || rowConn?.connected != true -> null
-        rowName.lowercase() in rowConn.watchOnline -> true
-        rowName.lowercase() in rowConn.watchOffline -> false
-        else -> null
+        else -> rowConn.watchStatus(rowName)
     }
 
     // Close is one of the row's actions for a screen reader, rather than a stop of its own

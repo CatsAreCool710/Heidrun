@@ -697,6 +697,8 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                             )
                         }
 
+                        setNetConn(netId) { it.copy(caseMapping = ev.caseMapping) }
+
                         // Surface server-side LIST user-count filtering ("LIST >N") to the channel-list UI
                         if (netId == _state.value.activeNetworkId) {
                             _state.update { it.copy(listElistUserFilter = ev.elist?.contains('U') == true) }

@@ -310,6 +310,7 @@ import com.boxlabs.hexdroid.ui.tour.TourTarget
 import com.boxlabs.hexdroid.ui.tour.tourTarget
 import com.boxlabs.hexdroid.ui.tour.LocalTourEvents
 import com.boxlabs.hexdroid.ui.tour.TourEvent
+import com.boxlabs.hexdroid.watchStatus
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -2436,8 +2437,7 @@ fun ChatScreen(
         NotifyListDialog(
             networkName = selNetName,
             nicks = state.networks.firstOrNull { it.id == selNetId }?.notifyList.orEmpty(),
-            online = conn?.watchOnline ?: emptySet(),
-            offline = conn?.watchOffline ?: emptySet(),
+            status = { nick -> conn?.watchStatus(nick) },
             connected = conn?.connected == true,
             monitorAvailable = conn?.monitorSupported,
             alertsOn = state.settings.notifyListAlerts,

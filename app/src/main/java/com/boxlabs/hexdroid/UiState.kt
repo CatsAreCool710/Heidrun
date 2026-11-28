@@ -619,6 +619,8 @@ data class UiSettings(
 
 data class NetConnState(
     val connected: Boolean = false,
+    /** The server's CASEMAPPING, so names are compared as it compares them (see [fold]). */
+    val caseMapping: String = "rfc1459",
     /** With the default Server type, IRC server, the bouncer found ("ZNC", "soju"), or null. */
     val detectedBouncer: String? = null,
     /** Ergo's always-on as in effect, or null when the server doesn't offer it. */
@@ -1026,4 +1028,14 @@ fun UiState.openPins(netId: String): List<String> {
     val open = buffers.keys.mapTo(HashSet()) { com.boxlabs.hexdroid.data.ChannelPrefsCodec.keyFor(it) }
     return channelPrefs.filter { (k, p) -> p.pinned && k.startsWith(prefix) && k in open }
         .entries.sortedWith(compareBy({ it.value.pinOrder }, { it.key })).map { it.key }
+}
+
+/** [name] as this network's server compares names: `[` and `{` alike under rfc1459, and so on. */
+fun NetConnState.fold(name: String): String = ircCasefold(name, caseMapping)
+
+/** Whether MONITOR says [nick] is online (true) or offline (false), or null when it hasn't said. */
+fun NetConnState.watchStatus(nick: String): Boolean? = when (fold(nick)) {
+    in watchOnline -> true
+    in watchOffline -> false
+    else -> null
 }

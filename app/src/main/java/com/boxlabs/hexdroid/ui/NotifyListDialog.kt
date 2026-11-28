@@ -106,8 +106,8 @@ internal fun PresenceDot(online: Boolean?, modifier: Modifier = Modifier, descri
 fun NotifyListDialog(
     networkName: String,
     nicks: List<String>,
-    online: Set<String>,
-    offline: Set<String>,
+    /** Whether MONITOR says a nick is online, as [NetConnState.watchStatus] reads it. */
+    status: (String) -> Boolean?,
     connected: Boolean,
     monitorAvailable: Boolean?,
     alertsOn: Boolean,
@@ -173,13 +173,7 @@ fun NotifyListDialog(
         } else {
             LazyColumn(Modifier.fillMaxWidth().heightIn(max = 300.dp)) {
                 items(nicks.distinctBy { it.lowercase(Locale.ROOT) }, key = { it.lowercase(Locale.ROOT) }) { nick ->
-                    val fold = nick.lowercase(Locale.ROOT)
-                    val state: Boolean? = when {
-                        !connected -> null
-                        fold in online -> true
-                        fold in offline -> false
-                        else -> null
-                    }
+                    val state: Boolean? = if (connected) status(nick) else null
                     Row(
                         Modifier
                             .fillMaxWidth()

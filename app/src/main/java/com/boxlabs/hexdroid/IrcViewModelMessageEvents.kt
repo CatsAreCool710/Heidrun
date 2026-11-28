@@ -39,7 +39,7 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
             if (token != null) {
                 val pending = pendingPassiveDccSends[token]
                 if (pending != null
-                    && pending.target.equals(offer0.from, ignoreCase = true)
+                    && sameName(netId, pending.target, offer0.from)
                     && pending.filename == baseName
                     && offer0.port > 0
                     && (offer0.size == 0L || pending.size == 0L || offer0.size == pending.size)
@@ -51,7 +51,7 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
             } else {
                 // Fallback: some clients (or bouncers) reply without a token; match by target+filename(+size).
                 val match = pendingPassiveDccSends.entries.firstOrNull { (_, p) ->
-                    p.target.equals(offer0.from, ignoreCase = true)
+                    sameName(netId, p.target, offer0.from)
                         && p.filename == baseName
                         && offer0.port > 0
                         && (offer0.size == 0L || p.size == 0L || offer0.size == p.size)
@@ -108,7 +108,7 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
 
             // Two ways to match: passive (token-based) or active (port-based).
             val match = liveOutgoingSends.values.firstOrNull { live ->
-                if (!live.target.equals(from, ignoreCase = true)) return@firstOrNull false
+                if (!sameName(netId, live.target, from)) return@firstOrNull false
                 val nameMatches = live.filename.substringAfterLast('/').substringAfterLast('\\') == baseName
                 if (!nameMatches) return@firstOrNull false
                 if (r.token != null && live.token != null) {
@@ -174,7 +174,7 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
             val tok = offer0.token
             if (tok != null && offer0.port > 0) {
                 val pending = pendingPassiveDccChats[tok]
-                if (pending != null && pending.target.equals(offer0.from, ignoreCase = true)) {
+                if (pending != null && sameName(netId, pending.target, offer0.from)) {
                     pendingPassiveDccChats.remove(tok)
                     pending.reply.complete(offer0)
                     return

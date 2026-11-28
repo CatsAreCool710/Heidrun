@@ -62,11 +62,12 @@ object IgnoreRules {
     /**
      * True when [pattern] matches [nick], whose `user@host` is [userHost] when known. A host
      * mask with no known host is matched against `nick!*@*`, so only a mask that leaves the
-     * user and host open can match it.
+     * user and host open can match it. Both are compared after [fold], the server's
+     * CASEMAPPING, so `foo[m]` matches `Foo{m}` where the server says they're one nick.
      */
-    fun matches(pattern: String, nick: String, userHost: String?): Boolean {
-        val p = pattern.trim()
-        val base = nick.trim().trimStart('~', '&', '@', '%', '+')
+    fun matches(pattern: String, nick: String, userHost: String?, fold: (String) -> String = { it }): Boolean {
+        val p = fold(pattern.trim())
+        val base = fold(nick.trim().trimStart('~', '&', '@', '%', '+'))
         if (p.isEmpty() || base.isEmpty()) return false
         return when {
             isHostMask(p) -> NotifyMasks.matchIrcGlob(p, "$base!${userHost?.takeIf { it.contains('@') } ?: "*@*"}")
@@ -82,9 +83,10 @@ object IgnoreRules {
         nick: String?,
         userHost: String?,
         type: IgnoreType,
+        fold: (String) -> String = { it },
     ): Boolean {
         if (nick.isNullOrBlank() || masks.isEmpty()) return false
-        return masks.any { m -> type in typesFor(levels, m) && matches(m, nick, userHost) }
+        return masks.any { m -> type in typesFor(levels, m) && matches(m, nick, userHost, fold) }
     }
 
     /**

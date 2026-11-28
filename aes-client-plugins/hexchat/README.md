@@ -76,7 +76,7 @@ traffic is `PRIVMSG #channel :+AGM <ciphertext>`.
 
 ## Wire format
 
-The plugin implements the format documented in `docs/agm-wire-format.md` in
+The plugin implements the format documented in `dev-docs/agm-wire-format.md` in
 the HexDroid repository. Summary:
 
 ```

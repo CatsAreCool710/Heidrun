@@ -93,7 +93,9 @@ Heydrun keeps HexDroid's own extras working between the two apps:
 
 ## Documentation
 
-The guides are in [`docs`](docs/index.md), and will be published at [dev.terrible.fail/heydrun](https://dev.terrible.fail/heydrun):
+The guides are in [`docs`](docs/index.md), published at [dev.terrible.fail/heydrun](https://dev.terrible.fail/heydrun) by `python tools/site/build.py`. Developer documentation is in [`dev-docs`](dev-docs/README.md).
+
+- [Installing Heydrun](docs/install.md)
 
 - [Getting started](docs/getting-started.md)
 - [Using Heydrun with a screen reader](docs/screen-readers.md)
@@ -167,7 +169,7 @@ Even so, AI can get things wrong in ways that aren't obvious, and most translati
 
 Bug reports, translations and pull requests are welcome, especially from screen reader and braille users. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to report a bug, build Heydrun and make a change, and everyone taking part follows the [code of conduct](CODE_OF_CONDUCT.md). AI coding agents also have [AGENTS.md](AGENTS.md).
 
-Work goes to the `dev` branch, which publishes a dev pre-release on every push; `main` holds stable releases. See [docs/releasing.md](docs/releasing.md).
+Work goes to the `dev` branch, which publishes a dev pre-release on every push; `main` holds stable releases. See [dev-docs/releasing.md](dev-docs/releasing.md).
 
 ---
 

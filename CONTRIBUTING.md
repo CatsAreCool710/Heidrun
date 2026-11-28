@@ -25,7 +25,7 @@ Open an issue and say what you want to do, not only how. If another app does it 
 
 ### Branches
 
-Work goes to `dev`, which publishes a dev pre-release on every push. `main` holds stable releases. Open pull requests against `dev`. [docs/releasing.md](docs/releasing.md) explains the release process.
+Work goes to `dev`, which publishes a dev pre-release on every push. `main` holds stable releases. Open pull requests against `dev`. [dev-docs/releasing.md](dev-docs/releasing.md) explains the release process.
 
 ### Building
 
@@ -52,7 +52,7 @@ The debug build is a separate app, `fail.terrible.dev.heydrun.debug`, so it inst
 
 Every change has to work with a screen reader, with a keyboard, and at large text sizes:
 
-- Build screens from the accessibility kit in `ui/kit/`: its buttons, dialogs, fields and rows already read and behave the same way everywhere. [The kit's guide](docs/accessibility-kit.md) says which part to use for what, and the tests fail if one is built by hand.
+- Build screens from the accessibility kit in `ui/kit/`: its buttons, dialogs, fields and rows already read and behave the same way everywhere. [The kit's guide](dev-docs/accessibility-kit.md) says which part to use for what, and the tests fail if one is built by hand.
 - Every button, icon and symbol has a spoken name, and nothing is shown by colour alone.
 - Group settings under headings, and give each control its explanation in the same item, so it's read with it.
 - Say the result of an action where the person is, such as with a toast, not only somewhere they can't see.

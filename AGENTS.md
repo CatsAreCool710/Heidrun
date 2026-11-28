@@ -12,14 +12,15 @@ An accessible, overengineered IRC client for Android, built first for screen rea
   - `IrcCore.kt`, `IrcSession.kt`, `IrcMessages.kt`, `IrcMessageHandler.kt`: the IRC protocol
   - `IrcViewModel*.kt`: app state and behaviour, split by area as extension functions
   - `ui/`: Jetpack Compose screens; `ui/Settings*.kt` are the settings categories, and `ui/NetworkEdit*.kt` the network editor, one function per section
-  - `ui/kit/`: the accessibility kit, the parts every screen is built from: buttons, dialogs, fields, rows, focus and announcements. See `docs/accessibility-kit.md`
+  - `ui/kit/`: the accessibility kit, the parts every screen is built from: buttons, dialogs, fields, rows, focus and announcements. See `dev-docs/accessibility-kit.md`
   - `crypto/`: +AGE, +AGM, FiSH and OTR
   - `script/`: the `.hex` scripting engine
   - `NotificationHelper.kt`, `push/`: notifications and UnifiedPush
   - `InputSafety.kt`: checks for text from outside
 - `app/src/main/res/values*/strings.xml`: strings, in 16 languages
 - `app/src/test/`: unit tests; `TestIrcServer.kt` is a fake server for client tests
-- `docs/`: the user guides, published as the website
+- `docs/`: the user guides, published as the website by `tools/site/build.py`
+- `dev-docs/`: for developers: the accessibility kit, releasing, and the +AGE and +AGM protocols
 - `CHANGELOG.md`: user-visible changes, newest under Unreleased
 
 ## Build and test

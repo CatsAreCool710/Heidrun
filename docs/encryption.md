@@ -76,7 +76,7 @@ When logging is on, messages in encrypted channels and queries are written to th
 
 The protocols are documented for anyone who wants to check them or support them in another client:
 
-- [+AGE handshake](age-handshake-spec.md)
-- [+AGE wire format](age-wire-format.md)
-- [+AGM wire format](agm-wire-format.md)
+- [+AGE handshake](https://github.com/CatsAreCool710/Heydrun/blob/main/dev-docs/age-handshake-spec.md)
+- [+AGE wire format](https://github.com/CatsAreCool710/Heydrun/blob/main/dev-docs/age-wire-format.md)
+- [+AGM wire format](https://github.com/CatsAreCool710/Heydrun/blob/main/dev-docs/agm-wire-format.md)
 - Off-the-Record: the [OTR version 3 protocol](https://otr.cypherpunks.ca/Protocol-v3-4.1.1.html)

@@ -108,7 +108,7 @@ Both sides now show a `[+AGM]` marker on messages and the wire traffic is
 
 ## Wire format
 
-Implements the format in `docs/agm-wire-format.md`. Summary:
+Implements the format in `dev-docs/agm-wire-format.md`. Summary:
 
 ```
 +AGM <base64-nopad(version || nonce || ciphertext || tag)>

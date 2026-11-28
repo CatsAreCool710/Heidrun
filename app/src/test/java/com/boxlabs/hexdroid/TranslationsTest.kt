@@ -69,6 +69,22 @@ class TranslationsTest {
     private val locales = res.listFiles { f -> f.isDirectory && f.name.matches(Regex("values-[a-z]{2}(-r[A-Z]{2})?")) }
         .orEmpty().sortedBy { it.name }
 
+    /** Every English string and plural is used by the code, a layout or the manifest, so none is left to translate for nothing. */
+    @Test
+    fun everyStringIsUsed() {
+        val main = File("src/main")
+        val code = main.walkTopDown()
+            .filter { f ->
+                f.isFile && (f.extension == "kt" || f.extension == "java" || f.extension == "xml") &&
+                    !(f.parentFile.name.startsWith("values") && (f.name == "strings.xml" || f.name == "plurals.xml"))
+            }
+            .joinToString("\n") { it.readText() }
+        val unused = base.keys.map { it.substringBefore('#') }.distinct().filterNot { name ->
+            Regex("(R\\.(string|plurals|array)\\.|@(string|plurals|array)/)" + Regex.escape(name) + "\\b").containsMatchIn(code)
+        }
+        assertEquals(emptyList<String>(), unused)
+    }
+
     @Test
     fun everyLanguageHasEveryString() {
         assertTrue(locales.size >= 15)

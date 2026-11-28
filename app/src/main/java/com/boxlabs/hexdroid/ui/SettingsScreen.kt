@@ -375,13 +375,13 @@ fun SettingsScreen(
         ) {
 
         if (searchOpen) {
-            OutlinedTextField(
+            KitField(
                 value = searchQuery,
                 onValueChange = { searchQuery = it },
-                label = { Text(stringResource(R.string.buffer_toolbar_search_action)) },
-                singleLine = true,
-                leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
-                trailingIcon = {
+                label = stringResource(R.string.buffer_toolbar_search_action),
+                modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp).focusRequester(searchFocus).focusHighlight(RoundedCornerShape(4.dp)),
+                leadingIcon = Icons.Filled.Search,
+                trailing = {
                     if (searchQuery.isNotEmpty()) {
                         IconButton(
                             onClick = { searchQuery = "" },
@@ -394,13 +394,8 @@ fun SettingsScreen(
                         }
                     }
                 },
-                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                keyboardActions = KeyboardActions(onSearch = { focusManager.clearFocus() }),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 12.dp, vertical = 8.dp)
-                    .focusRequester(searchFocus)
-                    .focusHighlight(RoundedCornerShape(4.dp))
+                imeAction = ImeAction.Search,
+                onImeAction = { focusManager.clearFocus() },
             )
 
             // Opening search puts the caret in the field, so the keyboard is up

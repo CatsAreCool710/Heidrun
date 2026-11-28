@@ -96,7 +96,7 @@ item(key = "dnd_nicks") {
     // Edited as text and saved as it's typed; blanks and repeats are left out.
     var text by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(s.dndAllowNicks.joinToString(", ")) }
     Column(Modifier.fillMaxWidth()) {
-        androidx.compose.material3.OutlinedTextField(
+        KitField(
             value = text,
             onValueChange = { v ->
                 text = v
@@ -104,10 +104,8 @@ item(key = "dnd_nicks") {
                     .distinctBy { it.lowercase(java.util.Locale.ROOT) }
                 onUpdate { copy(dndAllowNicks = nicks) }
             },
-            label = { Text(stringResource(R.string.setting_dnd_allow_nicks)) },
-            supportingText = { Text(stringResource(R.string.setting_dnd_allow_nicks_desc)) },
-            singleLine = true,
-            modifier = Modifier.fillMaxWidth(),
+            label = stringResource(R.string.setting_dnd_allow_nicks),
+            hint = stringResource(R.string.setting_dnd_allow_nicks_desc),
         )
     }
 }

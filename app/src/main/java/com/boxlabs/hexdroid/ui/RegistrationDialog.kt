@@ -160,24 +160,13 @@ fun RegistrationDialog(
                                 imeAction = ImeAction.Next,
                             )
                         }
-                        OutlinedTextField(
+                        KitField(
                             value = email,
                             onValueChange = { email = it },
-                            label = {
-                                Text(stringResource(
-                                    if (emailRequired) R.string.register_email_required
-                                    else R.string.register_email_optional
-                                ))
-                            },
-                            singleLine = true,
-                            isError = emailRequired && email.isBlank(),
-                            // Said in words, not only by the red outline, so a screen reader reads it.
-                            supportingText = if (emailRequired && email.isBlank()) {
-                                { Text(stringResource(R.string.register_email_missing)) }
-                            } else null,
-                            modifier = Modifier.fillMaxWidth()
-                                .fieldError(if (emailRequired && email.isBlank()) stringResource(R.string.register_email_missing) else null),
-                            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next, keyboardType = KeyboardType.Email),
+                            label = stringResource(if (emailRequired) R.string.register_email_required else R.string.register_email_optional),
+                            kind = FieldKind.EMAIL,
+                            error = if (emailRequired && email.isBlank()) stringResource(R.string.register_email_missing) else null,
+                            imeAction = ImeAction.Next,
                         )
                         KitField(
                             value = password,
@@ -187,20 +176,13 @@ fun RegistrationDialog(
                             imeAction = ImeAction.Next,
                         )
                         var showConfirm by remember { mutableStateOf(false) }
-                        OutlinedTextField(
+                        KitField(
                             value = confirm,
                             onValueChange = { confirm = it },
-                            label = { Text(stringResource(R.string.register_password_confirm)) },
-                            singleLine = true,
-                            visualTransformation = secretTransformation(showConfirm, confirm),
-                            trailingIcon = { SecretToggle(showConfirm) { showConfirm = it } },
-                            isError = confirm.isNotEmpty() && confirm != password,
-                            supportingText = if (confirm.isNotEmpty() && confirm != password) {
-                                { Text(stringResource(R.string.register_password_mismatch)) }
-                            } else null,
-                            modifier = Modifier.fillMaxWidth().secretField(showConfirm)
-                                .fieldError(if (confirm.isNotEmpty() && confirm != password) stringResource(R.string.register_password_mismatch) else null),
-                            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done, keyboardType = KeyboardType.Password),
+                            label = stringResource(R.string.register_password_confirm),
+                            kind = FieldKind.PASSWORD,
+                            error = if (confirm.isNotEmpty() && confirm != password) stringResource(R.string.register_password_mismatch) else null,
+                            imeAction = ImeAction.Done,
                         )
                     }
                 }

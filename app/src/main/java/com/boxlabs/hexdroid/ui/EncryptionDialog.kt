@@ -663,24 +663,15 @@ private fun AgmControls(
         HorizontalDivider()
     }
 
-    OutlinedTextField(
+    KitField(
         value = importText,
         onValueChange = onImportTextChange,
-        label = { Text(stringResource(R.string.enc_paste_key)) },
-        placeholder = { Text(stringResource(R.string.enc_key_placeholder)) },
-                      isError = importError != null,
-                      singleLine = false,
-                      modifier = Modifier.fillMaxWidth().fieldError(importError),
+        label = stringResource(R.string.enc_paste_key),
+        placeholder = stringResource(R.string.enc_key_placeholder),
+        error = importError,
+        announceError = true,
+        singleLine = false,
     )
-    if (importError != null) {
-        Text(importError, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall,
-            // Read out as it appears, not only when focus reaches it.
-            // A live region is only read reliably with its text as contentDescription too (issue 225780131).
-            modifier = Modifier.semantics {
-                contentDescription = importError
-                liveRegion = LiveRegionMode.Polite
-            })
-    }
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
         KitButton(label = stringResource(R.string.paste), onClick = onPasteFromClipboard, modifier = Modifier.weight(1f))
         KitButton(label = stringResource(R.string.action_import), onClick = onImport, modifier = Modifier.weight(1f), enabled = importText.isNotBlank(), style = ButtonStyle.FILLED)
@@ -735,26 +726,15 @@ private fun BlowfishControls(
          color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
     var showPassphrase by remember { mutableStateOf(false) }
-    OutlinedTextField(
+    KitField(
         value = passphrase,
-        visualTransformation = secretTransformation(showPassphrase, passphrase),
-        trailingIcon = { SecretToggle(showPassphrase) { showPassphrase = it } },
         onValueChange = onPassphraseChange,
-        label = { Text(stringResource(R.string.enc_passphrase_placeholder)) },
-                      isError = importError != null,
-                      singleLine = true,
-                      modifier = Modifier.fillMaxWidth().secretField(showPassphrase).fieldError(importError),
-                      keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, autoCorrectEnabled = false),
+        label = stringResource(R.string.enc_passphrase_placeholder),
+        kind = FieldKind.PASSWORD,
+        error = importError,
+        announceError = true,
     )
-    if (importError != null) {
-        Text(importError, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall,
-            // Read out as it appears, not only when focus reaches it.
-            // A live region is only read reliably with its text as contentDescription too (issue 225780131).
-            modifier = Modifier.semantics {
-                contentDescription = importError
-                liveRegion = LiveRegionMode.Polite
-            })
-    } else if (passphrase.isNotEmpty() && passphrase.length < 8) {
+    if (importError == null && passphrase.isNotEmpty() && passphrase.length < 8) {
         Text(
             stringResource(R.string.enc_passphrase_weak),
              color = MaterialTheme.colorScheme.tertiary,

@@ -169,26 +169,20 @@ fun ListScreen(
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
-                        OutlinedTextField(
+                        KitField(
                             value = minUsersText,
                             onValueChange = { if (it.all(Char::isDigit) && it.length <= 6) minUsersText = it },
-                            label = { Text(stringResource(R.string.list_users_min)) },
-                            singleLine = true,
+                            label = stringResource(R.string.list_users_min),
                             modifier = Modifier.weight(1f),
-                            keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(
-                                keyboardType = androidx.compose.ui.text.input.KeyboardType.Number
-                            ),
+                            kind = FieldKind.NUMBER,
                         )
                         Text("–", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.clearAndSetSemantics {})
-                        OutlinedTextField(
+                        KitField(
                             value = maxUsersText,
                             onValueChange = { if (it.all(Char::isDigit) && it.length <= 6) maxUsersText = it },
-                            label = { Text(stringResource(R.string.list_users_max)) },
-                            singleLine = true,
+                            label = stringResource(R.string.list_users_max),
                             modifier = Modifier.weight(1f),
-                            keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(
-                                keyboardType = androidx.compose.ui.text.input.KeyboardType.Number
-                            ),
+                            kind = FieldKind.NUMBER,
                         )
                     }
 

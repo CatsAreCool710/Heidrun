@@ -339,16 +339,14 @@ item(key = "set_40") {
         Spacer(Modifier.height(4.dp))
         val urlOk = s.pasteServiceUrl.isBlank() || PasteService.isUsable(s.pasteServiceUrl)
         // The field's own label, so a screen reader names it (a title above isn't tied to it).
-        OutlinedTextField(
+        KitField(
             value = s.pasteServiceUrl,
             onValueChange = { v -> onUpdate { copy(pasteServiceUrl = v.trim()) } },
-            label = { Text(stringResource(R.string.setting_paste_service)) },
-            placeholder = { Text("https://paste.example/api.php") },
-            isError = !urlOk,
-            supportingText = if (urlOk) null else ({ Text(stringResource(R.string.setting_paste_service_https)) }),
-            singleLine = true,
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Done),
-            modifier = Modifier.fillMaxWidth().fieldError(if (urlOk) null else stringResource(R.string.setting_paste_service_https)),
+            label = stringResource(R.string.setting_paste_service),
+            placeholder = "https://paste.example/api.php",
+            kind = FieldKind.HOST,
+            error = if (urlOk) null else stringResource(R.string.setting_paste_service_https),
+            imeAction = ImeAction.Done,
         )
     }
 }

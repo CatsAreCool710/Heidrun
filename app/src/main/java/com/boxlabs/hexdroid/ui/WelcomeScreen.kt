@@ -45,6 +45,7 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.core.os.LocaleListCompat
@@ -197,40 +198,21 @@ fun WelcomeScreen(
 
                     Spacer(Modifier.height(24.dp))
 
-                    OutlinedTextField(
-                        label = { Text(stringResource(R.string.welcome_nick_label)) },
+                    KitField(
                         value = nick,
                         onValueChange = { v ->
                             nick = v.trim()
                             nickError = null
                         },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .focusHighlight(RoundedCornerShape(4.dp))
-                            .fieldError(nickError),
-                        singleLine = true,
-                        placeholder = { Text(stringResource(R.string.welcome_nick_hint)) },
-                        supportingText = {
-                            if (nickError != null) {
-                                Text(nickError!!, color = MaterialTheme.colorScheme.error,
-                                    // A live region is only read reliably with its text as contentDescription too (issue 225780131).
-                                    modifier = Modifier.semantics {
-                                        contentDescription = nickError!!
-                                        liveRegion = LiveRegionMode.Polite
-                                    })
-                            } else {
-                                Text(stringResource(R.string.welcome_nick_helper))
-                            }
-                        },
-                        isError = nickError != null,
-                        // A nick isn't a word: no corrections or capitals, and Done continues.
-                        keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(
-                            capitalization = androidx.compose.ui.text.input.KeyboardCapitalization.None,
-                            autoCorrectEnabled = false,
-                            keyboardType = androidx.compose.ui.text.input.KeyboardType.Ascii,
-                            imeAction = androidx.compose.ui.text.input.ImeAction.Done,
-                        ),
-                        keyboardActions = androidx.compose.foundation.text.KeyboardActions(onDone = { submit() }),
+                        label = stringResource(R.string.welcome_nick_label),
+                        modifier = Modifier.focusHighlight(RoundedCornerShape(4.dp)),
+                        kind = FieldKind.IDENTIFIER,
+                        placeholder = stringResource(R.string.welcome_nick_hint),
+                        hint = stringResource(R.string.welcome_nick_helper),
+                        error = nickError,
+                        announceError = true,
+                        imeAction = ImeAction.Done,
+                        onImeAction = { submit() },
                     )
 
                     Spacer(Modifier.height(24.dp))

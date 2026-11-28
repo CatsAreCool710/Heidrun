@@ -592,7 +592,7 @@ fun NetworkEditScreen(
                     label = stringResource(R.string.network_name_label),
                     imeAction = ImeAction.Next,
                 )
-                OutlinedTextField(
+                KitField(
                     value = host,
                     onValueChange = { raw ->
                         // If the user pastes a full IRC URL into the host field, extract the
@@ -649,23 +649,19 @@ fun NetworkEditScreen(
                             host = raw
                         }
                     },
-                    label = { Text(stringResource(R.string.network_host_label)) },
-                    modifier = Modifier.fillMaxWidth(),
-                    singleLine = true,
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next, keyboardType = KeyboardType.Uri),
+                    label = stringResource(R.string.network_host_label),
+                    kind = FieldKind.HOST,
+                    imeAction = ImeAction.Next,
                 )
-                OutlinedTextField(
+                KitField(
                     value = port,
                     onValueChange = { port = it.filter { c -> c.isDigit() }; portError = false },
-                    label = { Text(stringResource(R.string.network_port_label)) },
-                    isError = portError,
-                    supportingText = if (portError) {
-                        { Text(stringResource(R.string.netedit_port_range), modifier = Modifier.announcedError(stringResource(R.string.netedit_port_range))) }
-                    } else null,
-                    modifier = Modifier.fillMaxWidth().focusRequester(portFocus)
-                        .fieldError(if (portError) stringResource(R.string.netedit_port_range) else null),
-                    singleLine = true,
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next, keyboardType = KeyboardType.Number),
+                    label = stringResource(R.string.network_port_label),
+                    modifier = Modifier.focusRequester(portFocus),
+                    kind = FieldKind.NUMBER,
+                    error = if (portError) stringResource(R.string.netedit_port_range) else null,
+                    announceError = true,
+                    imeAction = ImeAction.Next,
                 )
 
                 HorizontalDivider(Modifier.padding(vertical = 12.dp))
@@ -1429,23 +1425,18 @@ fun NetworkEditScreen(
                                 kind = FieldKind.HOST,
                                 imeAction = ImeAction.Next,
                             )
-                            OutlinedTextField(
+                            KitField(
                                 value = proxyPort,
                                 onValueChange = {
                                     proxyPort = it.filter { c -> c.isDigit() }
                                     proxyPortError = false
                                 },
-                                label = { Text(stringResource(R.string.network_proxy_port_label)) },
-                                singleLine = true,
-                                isError = proxyPortError,
-                                supportingText = if (proxyPortError) {
-                                    { Text(stringResource(R.string.netedit_port_range), modifier = Modifier.announcedError(stringResource(R.string.netedit_port_range))) }
-                                } else null,
-                                // A share of the row, not a fixed width, so large text and the range
-                                // error still fit.
-                                modifier = Modifier.weight(0.5f).focusRequester(proxyPortFocus)
-                                    .fieldError(if (proxyPortError) stringResource(R.string.netedit_port_range) else null),
-                                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next, keyboardType = KeyboardType.Number)
+                                label = stringResource(R.string.network_proxy_port_label),
+                                modifier = Modifier.weight(0.5f).focusRequester(proxyPortFocus),
+                                kind = FieldKind.NUMBER,
+                                error = if (proxyPortError) stringResource(R.string.netedit_port_range) else null,
+                                announceError = true,
+                                imeAction = ImeAction.Next,
                             )
                         }
 

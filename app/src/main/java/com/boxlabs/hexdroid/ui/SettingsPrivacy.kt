@@ -109,35 +109,21 @@ item(key = "scripts_read_encrypted") {
 
 if (s.ctcpRepliesEnabled) {
     item(key = "ctcp_version_reply") {
-        OutlinedTextField(
+        KitField(
             value = s.ctcpVersionReply,
             onValueChange = { v -> onUpdate { copy(ctcpVersionReply = v.take(CTCP_VERSION_REPLY_MAX)) } },
-            label = { Text(stringResource(R.string.setting_ctcp_version_reply)) },
-            supportingText = {
-                SupportingTextWithCount(
-                    stringResource(R.string.setting_ctcp_reply_blank),
-                    s.ctcpVersionReply.length,
-                    CTCP_VERSION_REPLY_MAX,
-                )
-            },
-            modifier = Modifier.fillMaxWidth(),
-            singleLine = true
+            label = stringResource(R.string.setting_ctcp_version_reply),
+            hint = stringResource(R.string.setting_ctcp_reply_blank),
+            maxLength = CTCP_VERSION_REPLY_MAX,
         )
     }
     item(key = "ctcp_userinfo_reply") {
-        OutlinedTextField(
+        KitField(
             value = s.ctcpUserinfoReply,
             onValueChange = { v -> onUpdate { copy(ctcpUserinfoReply = v.take(CTCP_USERINFO_REPLY_MAX)) } },
-            label = { Text(stringResource(R.string.setting_ctcp_userinfo_reply)) },
-            supportingText = {
-                SupportingTextWithCount(
-                    stringResource(R.string.setting_ctcp_reply_blank_name),
-                    s.ctcpUserinfoReply.length,
-                    CTCP_USERINFO_REPLY_MAX,
-                )
-            },
-            modifier = Modifier.fillMaxWidth(),
-            singleLine = true
+            label = stringResource(R.string.setting_ctcp_userinfo_reply),
+            hint = stringResource(R.string.setting_ctcp_reply_blank_name),
+            maxLength = CTCP_USERINFO_REPLY_MAX,
         )
     }
 }

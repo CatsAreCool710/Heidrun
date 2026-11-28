@@ -261,21 +261,17 @@ item(key = "set_55") {
                 val lengthValue = lengthText.trim().toIntOrNull()
                 val lengthBad = lengthValue == null || lengthValue !in 50..1000
                 val badText = stringResource(R.string.setting_znc_push_text_length_range)
-                androidx.compose.material3.OutlinedTextField(
+                KitField(
                     value = lengthText,
                     onValueChange = { v ->
                         lengthText = v.filter { it.isDigit() }.take(4)
                         lengthText.toIntOrNull()?.takeIf { it in 50..1000 }?.let { n -> onUpdate { copy(zncPushTextLength = n) } }
                     },
-                    label = { Text(stringResource(R.string.setting_znc_push_text_length)) },
-                    singleLine = true,
-                    isError = lengthBad,
-                    supportingText = {
-                        if (lengthBad) Text(badText, modifier = Modifier.announcedError(badText))
-                        else Text(stringResource(R.string.setting_znc_push_text_length_desc))
-                    },
-                    keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Number),
-                    modifier = Modifier.fillMaxWidth().fieldError(if (lengthBad) badText else null),
+                    label = stringResource(R.string.setting_znc_push_text_length),
+                    kind = FieldKind.NUMBER,
+                    hint = stringResource(R.string.setting_znc_push_text_length_desc),
+                    error = if (lengthBad) badText else null,
+                    announceError = true,
                 )
             }
         }

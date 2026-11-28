@@ -48,7 +48,7 @@ import com.boxlabs.hexdroid.R
  * - [NUMBER], digits;
  * - [PASSWORD], hidden, with a button to show it, and marked as a password for screen readers.
  */
-enum class FieldKind { TEXT, PLAIN, IDENTIFIER, HOST, NUMBER, PASSWORD }
+enum class FieldKind { TEXT, PLAIN, IDENTIFIER, HOST, EMAIL, NUMBER, PASSWORD }
 
 /**
  * The app's text field. [required] adds "(required)" to the label. [error] is shown in place of
@@ -78,6 +78,7 @@ fun KitField(
     trailing: (@androidx.compose.runtime.Composable () -> Unit)? = null,
     textStyle: androidx.compose.ui.text.TextStyle? = null,
     enabled: Boolean = true,
+    announceError: Boolean = false,
 ) {
     var shown by rememberSaveable { mutableStateOf(false) }
     val keyboard = when (kind) {
@@ -86,6 +87,7 @@ fun KitField(
         FieldKind.PLAIN -> KeyboardOptions(autoCorrectEnabled = false, capitalization = KeyboardCapitalization.None, imeAction = imeAction)
         FieldKind.IDENTIFIER -> KeyboardOptions(autoCorrectEnabled = false, capitalization = KeyboardCapitalization.None, keyboardType = KeyboardType.Ascii, imeAction = imeAction)
         FieldKind.HOST -> KeyboardOptions(autoCorrectEnabled = false, capitalization = KeyboardCapitalization.None, keyboardType = KeyboardType.Uri, imeAction = imeAction)
+        FieldKind.EMAIL -> KeyboardOptions(autoCorrectEnabled = false, capitalization = KeyboardCapitalization.None, keyboardType = KeyboardType.Email, imeAction = imeAction)
         FieldKind.NUMBER -> KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = imeAction)
         FieldKind.PASSWORD -> KeyboardOptions(autoCorrectEnabled = false, keyboardType = KeyboardType.Password, imeAction = imeAction)
     }
@@ -106,7 +108,8 @@ fun KitField(
         maxLines = if (secret || singleLine) 1 else maxLines,
         isError = error != null,
         supportingText = when {
-            error != null -> ({ Text(error) })
+            // Read out as it appears when it follows a button press, as focus isn't on the field then.
+            error != null -> ({ Text(error, modifier = if (announceError) Modifier.announcedError(error) else Modifier) })
             // The count, read as "12 of 32 characters".
             maxLength != null -> ({ SupportingTextWithCount(hint, value.length, maxLength) })
             hint != null -> ({ Text(hint) })

@@ -241,7 +241,7 @@ internal fun NickColourPickerDialog(
             // Only a complete code can be wrong; part-typed is fine.
             val hexBad = hexText.removePrefix("#").length >= 6 && parseHexColour(hexText) == null
             val hexBadText = stringResource(R.string.colour_hex_invalid)
-            OutlinedTextField(
+            KitField(
                 value = hexText,
                 onValueChange = { t ->
                     hexText = t.take(7)
@@ -251,15 +251,11 @@ internal fun NickColourPickerDialog(
                         hue = hsv[0]; sat = hsv[1]; value = hsv[2]
                     }
                 },
-                label = { Text(stringResource(R.string.colour_hex)) },
-                singleLine = true,
-                // Only a complete code can be wrong; part-typed is fine.
-                isError = hexBad,
-                supportingText = if (hexBad) {
-                    { Text(hexBadText, modifier = Modifier.announcedError(hexBadText)) }
-                } else null,
-                modifier = Modifier.fillMaxWidth().fieldError(if (hexBad) hexBadText else null),
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Ascii, imeAction = ImeAction.Done),
+                label = stringResource(R.string.colour_hex),
+                kind = FieldKind.IDENTIFIER,
+                error = if (hexBad) hexBadText else null,
+                announceError = true,
+                imeAction = ImeAction.Done,
             )
 
             // Hue wheel. For touch and D-pad; the sliders below do the same by name.

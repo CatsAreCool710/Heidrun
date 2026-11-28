@@ -92,6 +92,7 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.boxlabs.hexdroid.bouncerOf
 import com.boxlabs.hexdroid.openLinks
 import com.boxlabs.hexdroid.openMentions
 import com.boxlabs.hexdroid.R
@@ -511,10 +512,7 @@ internal fun ChatTopBar(
                                 if (isChannel && canDetach(state, "$selNetId::$selBufName") { k: String -> k.substringBefore("::") to k.substringAfter("::") }) {
                                     add(MenuEntry(stringResource(R.string.menu_detach)) { onOverflowExpandedChange(false); viewModel.sendInput("/detach") })
                                     // soju's own options for this channel, as set or found by detection.
-                                    val net = state.networks.firstOrNull { it.id == selNetId }
-                                    if (state.connections[selNetId]?.detectedBouncer == "soju" ||
-                                        (net?.isBouncer == true && net.bouncerKind == com.boxlabs.hexdroid.BouncerKind.SOJU)
-                                    ) {
+                                    if (state.bouncerOf(selNetId) == com.boxlabs.hexdroid.BouncerKind.SOJU) {
                                         add(MenuEntry(stringResource(R.string.menu_soju_channel)) { onOverflowExpandedChange(false); sojuChannelOpen = "$selNetId::$selBufName" })
                                     }
                                 }

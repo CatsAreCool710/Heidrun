@@ -409,8 +409,8 @@ private fun NetworkDetailPane(
     // Bouncer discovery only applies to a live root bouncer profile: an imported
     // per-upstream clone binds to one upstream and never sees the discovery list.
     // Set as ZNC or soju, or detected as one with Server type IRC server.
-    val showBouncer = (profile.bouncerKind == BouncerKind.SOJU || profile.bouncerKind == BouncerKind.ZNC ||
-        conn?.detectedBouncer != null) &&
+    val kind = com.boxlabs.hexdroid.effectiveBouncer(profile, conn?.detectedBouncer)
+    val showBouncer = (kind == BouncerKind.SOJU || kind == BouncerKind.ZNC) &&
         profile.bouncerNetworkName.isNullOrBlank() &&
         isConn
 

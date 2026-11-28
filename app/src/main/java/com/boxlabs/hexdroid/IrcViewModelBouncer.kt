@@ -173,11 +173,8 @@ private fun IrcViewModel.bouncerMessage(text: String) {
 // ── What the bouncer reports ──
 
 /** ZNC or soju when [netId] goes through one that can detach channels, from its settings or what it showed. */
-internal fun IrcViewModel.detachBouncer(netId: String): BouncerKind? {
-    val c = runtimes[netId]?.client ?: return null
-    c.detectedBouncer?.takeIf { it == BouncerKind.ZNC || it == BouncerKind.SOJU }?.let { return it }
-    return c.config.bouncerKind.takeIf { c.config.isBouncer && (it == BouncerKind.ZNC || it == BouncerKind.SOJU) }
-}
+internal fun IrcViewModel.detachBouncer(netId: String): BouncerKind? =
+    runtimes[netId]?.client?.effectiveBouncer?.takeIf { it == BouncerKind.ZNC || it == BouncerKind.SOJU }
 
 /** A `BOUNCER NETWORK` line or ZNC ListNetworks row: merge it into what [netId]'s bouncer reported. */
 internal fun IrcViewModel.handleBouncerNetwork(netId: String, ev: IrcEvent.BouncerNetwork) {
@@ -246,8 +243,9 @@ internal fun IrcViewModel.handleBouncerNetwork(netId: String, ev: IrcEvent.Bounc
  */
 private fun IrcViewModel.followBouncerNetwork(netId: String, upstream: BouncerUpstreamInfo) {
     val st = _state.value
-    val reporter = st.networks.firstOrNull { it.id == netId } ?: return
-    if (reporter.bouncerKind != BouncerKind.SOJU) return
+    // A soju found by detection is stored as an IRC server; compared as the soju it is.
+    if (bouncerOf(netId) != BouncerKind.SOJU) return
+    val reporter = st.networks.firstOrNull { it.id == netId }?.withDetectedBouncer(st.connections[netId]?.detectedBouncer) ?: return
     val name = upstream.name?.takeIf { it.isNotBlank() } ?: return
     for (p in st.networks) {
         val old = p.bouncerNetworkName?.takeIf { it.isNotBlank() } ?: continue
@@ -283,7 +281,7 @@ private fun IrcViewModel.followBouncerNetwork(netId: String, upstream: BouncerUp
 internal fun IrcViewModel.noteBouncerNetId(netId: String, bouncerNetId: String?) {
     if (bouncerNetId == null) return
     val p = _state.value.networks.firstOrNull { it.id == netId } ?: return
-    if (p.bouncerKind != BouncerKind.SOJU || p.bouncerNetworkId == bouncerNetId) return
+    if (bouncerOf(netId) != BouncerKind.SOJU || p.bouncerNetworkId == bouncerNetId) return
     viewModelScope.launch {
         runCatching { repo.updateNetworkProfile(netId) { it.copy(bouncerNetworkId = bouncerNetId) } }
     }
@@ -294,12 +292,12 @@ internal fun IrcViewModel.noteBouncerNetId(netId: String, bouncerNetId: String?)
 /** See [IrcViewModel.refreshBouncerNetworks]. */
 internal fun IrcViewModel.refreshBouncerNetworksImpl(parentNetId: String) {
     val rt = runtimes[parentNetId] ?: return
-    val profile = _state.value.networks.firstOrNull { it.id == parentNetId } ?: return
+    if (_state.value.networks.none { it.id == parentNetId }) return
     // As set for the network, or as the default Server type, IRC server, detected it.
-    val cmd = when (rt.client.detectedBouncer ?: profile.bouncerKind) {
+    val cmd = when (bouncerOf(parentNetId)) {
         BouncerKind.SOJU -> "BOUNCER LISTNETWORKS"
         BouncerKind.ZNC -> "PRIVMSG *status :ListNetworks"
-        BouncerKind.GENERIC, BouncerKind.NONE, BouncerKind.PLAIN -> return
+        else -> return
     }
     // Neither bouncer reports a network removed while this client was away, so the reply
     // replaces the list rather than updating it.
@@ -484,10 +482,8 @@ private suspend fun IrcViewModel.cloneUpstream(
 private fun IrcViewModel.sojuControl(parentNetId: String): IrcClient? {
     // As set, or as detection found it: a soju found by the default Server type is stored as
     // an IRC server.
-    val profile = _state.value.networks.firstOrNull { it.id == parentNetId }
-        ?.withDetectedBouncer(_state.value.connections[parentNetId]?.detectedBouncer)
     val rt = runtimes[parentNetId]
-    if (profile?.bouncerKind != BouncerKind.SOJU || rt == null ||
+    if (bouncerOf(parentNetId) != BouncerKind.SOJU || rt == null ||
         _state.value.connections[parentNetId]?.connected != true ||
         !rt.client.hasCap("soju.im/bouncer-networks")
     ) {

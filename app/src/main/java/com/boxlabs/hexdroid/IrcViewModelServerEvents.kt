@@ -797,7 +797,7 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                         runtimes[netId]?.client?.let { c ->
                             val found = when (c.detectedBouncer) { BouncerKind.ZNC -> "ZNC"; BouncerKind.SOJU -> "soju"; else -> null }
                             setNetConn(netId) { it.copy(detectedBouncer = found, alwaysOn = null, sojuClientCert = c.hasCap("soju.im/client-cert")) }
-                            if (c.detectedBouncer == BouncerKind.ZNC || (c.config.isBouncer && c.config.bouncerKind == BouncerKind.ZNC)) {
+                            if (c.effectiveBouncer == BouncerKind.ZNC) {
                                 checkZncPushCoverage(netId)
                             }
                             if (c.hasCap("draft/persistence")) {
@@ -873,7 +873,7 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
 
                         // soju bouncer-networks: proactively request the upstream network list on every
                         // registration when we actually negotiated soju.im/bouncer-networks when not bound to an upstream
-                        if ((profile?.bouncerKind == BouncerKind.SOJU || rt.client.detectedBouncer == BouncerKind.SOJU) &&
+                        if (rt.client.effectiveBouncer == BouncerKind.SOJU &&
                             rt.client.hasCap("soju.im/bouncer-networks")) {
                             refreshBouncerNetworks(netId)
                         }

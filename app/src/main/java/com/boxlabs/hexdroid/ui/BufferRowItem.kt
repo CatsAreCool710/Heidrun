@@ -68,6 +68,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.boxlabs.hexdroid.R
 import com.boxlabs.hexdroid.UiState
+import com.boxlabs.hexdroid.bouncerOf
 import com.boxlabs.hexdroid.ui.components.LagBar
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -77,9 +78,8 @@ internal fun canDetach(state: UiState, key: String, splitKey: (String) -> Pair<S
     val (netId, name) = splitKey(key)
     val conn = state.connections[netId] ?: return false
     if (!conn.connected || name.isBlank() || name.first() !in conn.chanTypes) return false
-    if (conn.detectedBouncer != null) return true
-    val net = state.networks.firstOrNull { it.id == netId } ?: return false
-    return net.isBouncer && (net.bouncerKind == com.boxlabs.hexdroid.BouncerKind.ZNC || net.bouncerKind == com.boxlabs.hexdroid.BouncerKind.SOJU)
+    val kind = state.bouncerOf(netId)
+    return kind == com.boxlabs.hexdroid.BouncerKind.ZNC || kind == com.boxlabs.hexdroid.BouncerKind.SOJU
 }
 
 /** One row of the conversation list: a network or conversation, with its unread count and close button. Moved from ChatScreen. */

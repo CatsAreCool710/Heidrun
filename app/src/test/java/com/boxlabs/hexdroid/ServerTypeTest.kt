@@ -103,6 +103,30 @@ class ServerTypeTest {
     }
 
     @Test
+    fun everyFeatureGetsOneAnswerForTheKindOfServer() {
+        val base = IrcConfig(
+            host = "h", port = 6667, useTls = false, allowInvalidCerts = false,
+            nick = "me", altNick = null, username = "u", realname = "r",
+        )
+        fun p(isBouncer: Boolean, kind: BouncerKind) = com.boxlabs.hexdroid.data.NetworkProfile(
+            id = "n", name = "n", host = "h", port = 6667, useTls = false, allowInvalidCerts = false,
+            nick = "me", altNick = null, username = "u", realname = "r",
+            saslEnabled = false, saslMechanism = SaslMechanism.PLAIN, caps = CapPrefs(), autoJoin = emptyList(),
+            isBouncer = isBouncer, bouncerKind = kind,
+        )
+        // IRC server, the default: what detection found, if anything.
+        assertEquals(BouncerKind.SOJU, effectiveBouncer(p(false, BouncerKind.NONE), "soju"))
+        assertNull(effectiveBouncer(p(false, BouncerKind.NONE), null))
+        // A type left chosen with bouncer mode off is still the default.
+        assertEquals(BouncerKind.ZNC, effectiveBouncer(p(false, BouncerKind.SOJU), "ZNC"))
+        // Never a bouncer, whatever was seen; set types as set; Other bouncer is GENERIC.
+        assertNull(effectiveBouncer(p(false, BouncerKind.PLAIN), "ZNC"))
+        assertEquals(BouncerKind.SOJU, effectiveBouncer(p(true, BouncerKind.SOJU), null))
+        assertEquals(BouncerKind.GENERIC, effectiveBouncer(p(true, BouncerKind.NONE), "soju"))
+        assertFalse(base.isBouncer)
+    }
+
+    @Test
     fun ergoIsNotTakenForZnc() {
         // Ergo's own list includes znc.in/playback and znc.in/self-message.
         val h = harness("batch echo-message message-tags server-time draft/persistence ergo.chat/nope znc.in/playback znc.in/self-message", BouncerKind.NONE)

@@ -31,7 +31,7 @@ If your server supports it, Push notifications can tell you about messages witho
 
 ## My nick is taken
 
-Heydrun connects with your Alternate Nick instead. If Regain primary nick is on, it keeps trying to switch back for a few minutes.
+Heydrun connects with your Alternate nick instead. If Regain primary nick is on, it keeps trying to switch back for a few minutes.
 
 If the nick is yours and registered, someone, or an old connection of yours, may be using it. Use `/ns GHOST nick password` or `/ns RECOVER nick password`, depending on the network's services.
 
@@ -45,7 +45,7 @@ If the nick is yours and registered, someone, or an old connection of yours, may
 
 When you send a file or start a DCC chat, the other person's client connects to your phone. On mobile data, and on most Wi-Fi networks, your phone can't accept incoming connections, so sending fails even though receiving works.
 
-- On your own Wi-Fi, forward the ports set in Incoming port min and Incoming port max to your phone.
+- On your own Wi-Fi, forward the ports set in Lowest incoming port and Highest incoming port to your phone.
 - Set DCC send mode to Passive, so the other person's client listens and your phone connects to it. This works for files and chats, if their client supports passive DCC, as HexChat, irssi and KVIrc do. Through a proxy, Heydrun always offers passive.
 - Receiving needs your phone to reach the sender. If their network blocks incoming connections, their client may offer passive (reverse) DCC instead, which Heydrun accepts.
 - Encrypted transfers (SDCC) only work if both clients support them.

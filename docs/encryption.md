@@ -34,7 +34,7 @@ If someone's identity changes later, Heydrun doesn't accept it silently. It tell
 2. Choose Reveal key to share, and give the key to the others privately, not in the channel.
 3. Each of them adds the key in their own client. In Heydrun or HexDroid, that's Paste a key from another user, in Secure Chat.
 
-Regen makes a new key. The old key stops working at once, so everyone has to add the new one.
+New key makes a new key. The old key stops working at once, so everyone has to add the new one.
 
 The same can be done with commands: `/agm-key gen`, `/agm-key set`, `/agm-key clear` and `/agm-key info`. See [Commands](commands.md#encryption).
 

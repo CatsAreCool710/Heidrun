@@ -41,14 +41,14 @@ Settings are grouped into categories, and the longer ones into sections with hea
 - **Portrait layout**: **Side pane nicklist** shows the nicklist as a side pane instead of a popup.
 - **Long pastes**: **Ask before sending long pastes** asks what to do when a message would go out as many lines: send them, join them into one line, or upload them as a paste. **Ask above this many lines** sets when it asks. **Paste service** is where pastes are uploaded. The default is pastebin.cloud.
 
-## Media Previews
+## Media previews
 
 - **Enable image & video previews**: allows previews for images and YouTube links. Previews load only when you ask for them.
 - **Link previews**: shows the title of a linked web page under the message. Heydrun fetches the page itself, so the site sees your IP address.
 - **Show avatars**: shows the pictures people set for themselves, in the nicklist and in notifications. Heydrun fetches them from the address each person chose, so those sites see your IP address. Never on a network that uses a proxy.
 - **Wi-Fi only**: loads previews only on Wi-Fi.
 
-## Custom Aliases
+## Custom aliases
 
 Your own slash commands. Give each one a name, without the `/`, and the command it runs, also without the `/`. You can also manage them with `/alias`.
 
@@ -139,8 +139,8 @@ Seven groups: How messages read, Read aloud, Spoken alerts, Vision, Hearing, Int
 - **Log encrypted messages**: on by default. Messages in encrypted channels and queries go into chat logs as readable text, like any other. Off, they're kept out of the logs, but they won't be in the scrollback when you reopen Heydrun. See [Encryption](encryption.md#chat-logs-and-encrypted-buffers).
 - **Log folder**: Heydrun's own storage, or a folder you choose.
 - **Export logs** and **Delete logs**.
-- **Retention days**: how long logs are kept. 0 keeps them forever.
-- **Max scrollback lines**: how many lines each buffer keeps. The default is 800.
+- **Keep logs for (days)**: how long logs are kept. 0 keeps them forever.
+- **Lines kept per buffer**: how many lines each buffer keeps. The default is 800.
 
 ## Privacy
 
@@ -154,7 +154,7 @@ Seven groups: How messages read, Read aloud, Spoken alerts, Vision, Hearing, Int
   - **VERSION reply**: your own answer to VERSION, as irssi's `ctcp_version_reply`, up to 200 characters. Blank sends Heydrun's version.
   - **USERINFO and FINGER reply**: up to 100 characters. Blank sends your real name.
 
-## IRCv3 History
+## IRCv3 history
 
 - **History fetch limit**: how many past messages to fetch when you join a channel, on servers that keep history. 0 turns it off.
 - **Count fetched history as unread** and **Trigger notifications for fetched history**.
@@ -164,7 +164,7 @@ Seven groups: How messages read, Read aloud, Spoken alerts, Vision, Hearing, Int
 - **Enable DCC**.
 - **Use SDCC (TLS encryption)**: encrypts the files and chats you start. The other person's client must support it too.
 - **Download folder**.
-- **Incoming port min** and **Incoming port max**: the ports Heydrun listens on for transfers.
+- **Lowest incoming port** and **Highest incoming port**: the ports Heydrun listens on for transfers.
 - **Trusted senders**, on the File transfers screen: nicks whose file offers are accepted without asking, so transfers can finish while you're away. The list is per network and ignores case. You can also choose **Auto-accept files** on a person in the nicklist, or by tapping their name in chat, and **Stop auto-accepting** to undo it. Only trust people you know: a nick isn't an identity, and someone else can take it once its owner disconnects. Only files that state a size of up to 1 GB are accepted unattended; larger ones, and ones with no size, wait for you. A sender can have three offers waiting at once, and there can be twenty in all; more are ignored, with a note in the server buffer.
 
 ## Backup & Restore
@@ -186,21 +186,21 @@ Some items in the More actions menu appear only when they apply.
 
 - **Edit metadata**: on servers that offer IRCv3 metadata, sets the profile details other clients on the network can see: Display name, Status, Nick colour, Avatar URL, Homepage URL, Pronouns and Bio. Emptying a field and saving removes it from the server.
 - **Register account**: on servers that offer IRCv3 account registration, while you aren't logged in, registers an account with the network directly, without services. Fill in the account name (optional), an email if the server asks for one, and a password. If the server sends a verification code, enter it to finish. **Save this password for automatic login (SASL) next time** saves the account and password as the network's SASL login.
-- **Float**: opens Heydrun in a floating window over other apps, which can be moved and resized. The first time, Android asks you to allow Heydrun to display over other apps.
+- **Open in a floating window**: opens Heydrun in a floating window over other apps, which can be moved and resized. The first time, Android asks you to allow Heydrun to display over other apps.
 
 ## Network options
 
 Each network has its own settings. Choose Edit on a network to change them.
 
-- **Connection**: Network Name, Host, Port, Use TLS and Server type (see [Bouncers](#bouncers)).
-- **Identity**: Nickname, Alternate Nick, Username (ident) and Real Name.
+- **Connection**: Network name, Host, Port, Use TLS and Server type (see [Bouncers](#bouncers)).
+- **Identity**: Nickname, Alternate nick, Username (ident) and Real name.
 - **Auto-connect & Password**: Connect on app start, Show in channel switcher, Auto-reconnect on disconnect, and Server password (PASS). With Show in channel switcher off, the network is left out of the buffer list and the buffer bar, except while you're in it. Each network on the Networks screen has the same switch.
-- **SASL Authentication**: logs in to your account as you connect. Turn on Enable SASL, choose the Mechanism, and fill in the Username (authcid) and Password. EXTERNAL logs in with a TLS client certificate instead of a password. ECDSA key logs in with a key Heydrun makes for this network and keeps on the phone: register its public key once with `/msg NickServ SET PUBKEY` and the key (the Copy button gives you the whole command), on networks with Atheme services such as Libera.Chat. SCRAM-SHA-256 and SCRAM-SHA-512 never send your password; with PLAIN chosen, Heydrun switches to SCRAM by itself when the network offers it.
-- **TLS Client Certificate**: a certificate that identifies you. Heydrun can make one just for this network, so you can log in with SASL EXTERNAL.
-- **Auto-join Channels**: one per line, written `#channel` or `#channel key`.
-- **Post-connect Commands**: commands to run once connected. **Delay before commands (seconds)** waits before running them.
+- **SASL authentication**: logs in to your account as you connect. Turn on Enable SASL, choose the Mechanism, and fill in the Username (authcid) and Password. EXTERNAL logs in with a TLS client certificate instead of a password. ECDSA key logs in with a key Heydrun makes for this network and keeps on the phone: register its public key once with `/msg NickServ SET PUBKEY` and the key (the Copy button gives you the whole command), on networks with Atheme services such as Libera.Chat. SCRAM-SHA-256 and SCRAM-SHA-512 never send your password; with PLAIN chosen, Heydrun switches to SCRAM by itself when the network offers it.
+- **TLS client certificate**: a certificate that identifies you. Heydrun can make one just for this network, so you can log in with SASL EXTERNAL.
+- **Auto-join channels**: one per line, written `#channel` or `#channel key`.
+- **Post-connect commands**: commands to run once connected. **Delay before commands (seconds)** waits before running them.
 - **Proxy (SOCKS/Tor)**: sends this network's connection through a SOCKS5 or SOCKS4a proxy. The Tor (Orbot) and Tor Browser choices fill in the details for Tor. Addresses are looked up through the proxy, so .onion addresses work.
-- **Character Encoding**: Auto is recommended. It starts with UTF-8 and detects other encodings.
+- **Character encoding**: Auto is recommended. It starts with UTF-8 and detects other encodings.
 - **Notifications**: **Notify on errors**, off by default, shows a notification for server and connection errors; a brief reconnect never notifies. **Mute highlights from** lists senders, one per line, whose messages never highlight or notify: a plain nick, an IRC wildcard (`*` and `?`), or a regular expression between slashes, such as `/^(travis|circleci)/`. Their messages still appear in the channel.
 - **IRCv3.x Capabilities**: the IRCv3 features Heydrun asks the server for. The basic ones are on by default; **Advanced IRCv3 caps** shows the rest.
 

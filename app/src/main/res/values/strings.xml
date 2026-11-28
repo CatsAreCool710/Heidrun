@@ -82,7 +82,7 @@
     <string name="section_notifications">Notifications</string>
     <string name="section_logging">Logging</string>
     <string name="section_privacy">Privacy</string>
-    <string name="section_ircv3_history">IRCv3 History</string>
+    <string name="section_ircv3_history">IRCv3 history</string>
     <string name="section_file_transfers">File transfers</string>
     <string name="setting_colorise_nicks">Colourise nicks</string>
     <string name="setting_own_nick_colour_title">My nick colour</string>
@@ -257,7 +257,7 @@
     <string name="setting_reconnect_interval_desc">How often to retry when the connection drops.</string>
     <string name="setting_seconds">Seconds</string>
     <string name="setting_rejoin_on_kick">Rejoin on kick</string>
-    <string name="setting_rejoin_on_kick_desc">Automatically rejoin a channel after being kicked. A second kick on the same channel within 60 seconds is not rejoined, to avoid loops against +i/+k/+b modes.</string>
+    <string name="setting_rejoin_on_kick_desc">Rejoin a channel after being kicked. A second kick from the same channel within 60 seconds isn\'t rejoined, so it doesn\'t loop when the channel is invite-only (+i), needs a key (+k) or bans you (+b).</string>
     <string name="setting_nick_regain">Regain primary nick</string>
     <string name="setting_nick_regain_desc">When you connect on an alternate nick because yours is taken, keep trying to switch back to it for a few minutes.</string>
     <string name="setting_enable_notifications">Show notifications</string>
@@ -351,18 +351,18 @@
     <string name="setting_log_encrypted_desc">On: messages in encrypted channels and queries go into chat logs as readable text, like any other. Off: they\'re kept out of the logs, so anyone who gets hold of your logs can\'t read them, but they won\'t be in the scrollback when you reopen Heydrun.</string>
     <string name="setting_log_folder">Log folder</string>
     <string name="setting_choose_folder">Choose folder</string>
-    <string name="setting_retention_days">Retention days</string>
+    <string name="setting_retention_days">Keep logs for (days)</string>
     <string name="setting_retention_days_hint">0 = keep forever</string>
     <string name="setting_retention_forever">Keeping logs forever (auto-delete off)</string>
-    <string name="setting_max_scrollback">Max scrollback lines</string>
+    <string name="setting_max_scrollback">Lines kept per buffer</string>
     <string name="setting_history_limit">History fetch limit</string>
-    <string name="setting_history_limit_desc">Number of messages to request per channel on join (CHATHISTORY LATEST). Set to 0 to disable.</string>
+    <string name="setting_history_limit_desc">How many past messages to fetch for each channel when you join. 0 turns it off.</string>
     <string name="setting_messages">Messages</string>
     <string name="setting_count_unread">Count fetched history as unread</string>
     <string name="setting_trigger_notif">Trigger notifications for fetched history</string>
     <string name="setting_download_folder">Download folder</string>
-    <string name="setting_incoming_port_min">Incoming port min</string>
-    <string name="setting_incoming_port_max">Incoming port max</string>
+    <string name="setting_incoming_port_min">Lowest incoming port</string>
+    <string name="setting_incoming_port_max">Highest incoming port</string>
     <string name="setting_keep_alive">Keep the connection alive</string>
     <string name="setting_connect_on_boot">Reconnect after device restart</string>
     <string name="setting_connect_on_boot_desc">After the device reboots, reconnect the networks marked auto-connect without opening the app. Requires \"Keep the connection alive\".</string>
@@ -373,8 +373,8 @@
     <string name="setting_scripts_read_encrypted_desc">On: scripts see encrypted channels and queries as you do, so a script such as translate works there too. Off: scripts see none of the messages you send or receive in an encrypted channel or query, so none can copy them elsewhere. Commands still reach scripts.</string>
     <string name="setting_show_nick_icons">Show nick icons</string>
     <string name="setting_webpush">Push notifications</string>
-    <string name="setting_webpush_desc">Let servers that support it deliver messages through a push distributor, so you can be notified without keeping a connection open.</string>
-    <string name="setting_webpush_no_distributor">No push distributor installed. Install one (for example ntfy) to use this.</string>
+    <string name="setting_webpush_desc">Let servers that support it deliver messages through a push app such as ntfy, so you\'re notified without keeping a connection open.</string>
+    <string name="setting_webpush_no_distributor">No push app installed. Install one, such as ntfy, to use this.</string>
     <string name="setting_webpush_distributor_current">%1$s (in use)</string>
 
     <!-- Settings categories -->
@@ -423,7 +423,7 @@
     <string name="chat_nick">Nick</string>
     <string name="chat_reason">Reason</string>
     <string name="chat_duration_label">Duration</string>
-    <string name="chat_duration_hint">e.g. 1d, 2h; 0 is usually permanent</string>
+    <string name="chat_duration_hint">Such as 1d or 2h; 0 is usually permanent</string>
     <string name="chat_kick">Kick</string>
     <string name="chat_ban">Ban</string>
     <string name="chat_kick_ban_btn">Kick+Ban</string>
@@ -459,8 +459,8 @@
     <string name="network_host">Host</string>
     <string name="network_port">Port</string>
     <string name="network_allow_invalid_certs">Allow invalid certificates</string>
-    <string name="network_pinned_cert_label">Pinned certificate fingerprints (TOFU)</string>
-    <string name="network_pinned_cert_dormant">TOFU pinning only engages when \"Allow invalid certificates\" is on. The fingerprints below are kept for reference; the current connection is verified by the system CA chain instead.</string>
+    <string name="network_pinned_cert_label">Pinned certificate fingerprints (trust on first use)</string>
+    <string name="network_pinned_cert_dormant">Pinning only takes effect when \"Allow invalid certificates\" is on. The fingerprints below are kept for reference; this connection is checked against the system\'s certificate authorities instead.</string>
     <string name="network_reset_pinned_cert">Reset &amp; re-pin (clears all)</string>
     <string name="network_sts_active_label">STS policy active</string>
     <string name="network_sts_active_desc">This server published a Strict Transport Security policy: connections are forced onto TLS and certificate errors cannot be bypassed until the policy expires or the server withdraws it.</string>
@@ -495,9 +495,9 @@
     <string name="tour_step_done">Done.</string>
     <string name="tour_step_announce">Step %1$d of %2$d: %3$s. %4$s</string>
     <string name="tour_settings_title">Appearance &amp; settings</string>
-    <string name="tour_settings_body">Choose a theme, adjust font size, tweak notification sounds, privacy options, and much more. Changes apply instantly.</string>
+    <string name="tour_settings_body">Choose a theme and text size, notification sounds, privacy and much more. Changes take effect straight away.</string>
     <string name="tour_dcc_title">File transfers (DCC)</string>
-    <string name="tour_dcc_body">Enable DCC to send and receive files directly between users. If you\'re behind a router, Passive DCC avoids port-forwarding headaches. SDCC is also supported.</string>
+    <string name="tour_dcc_body">Turn on DCC to send and receive files directly with other users. Behind a router, Passive DCC works without forwarding ports. Secure DCC (SDCC) is supported too.</string>
     <string name="tour_send_file_title">Send a file</string>
     <string name="tour_send_file_body">Enter the target nick, then pick a file from storage. Incoming DCC offers also arrive here, accept or reject them from notifications.</string>
     <string name="tour_support_title">Need help?</string>
@@ -607,7 +607,7 @@
 
     <!-- Settings: typing privacy -->
     <string name="setting_send_typing">Send typing indicators</string>
-    <string name="setting_send_typing_desc">Let others see when you are composing a message (draft/typing). Disabled by default for privacy.</string>
+    <string name="setting_send_typing_desc">Let others see when you\'re typing a message. Off by default, for privacy.</string>
     <string name="setting_receive_typing">Show others\' typing indicators</string>
     <string name="setting_receive_typing_desc">Display an indicator when someone else is composing a message in a channel or query.</string>
     <string name="setting_read_receipts">Read receipts</string>
@@ -621,11 +621,11 @@
     <!-- CHATHISTORY TARGETS section title -->
 
     <!-- Network edit screen -->
-    <string name="network_name_label">Network Name</string>
+    <string name="network_name_label">Network name</string>
     <string name="network_host_label">Host</string>
     <string name="network_port_label">Port</string>
     <string name="network_nickname_label">Nickname</string>
-    <string name="network_alt_nick_label">Alternate Nick</string>
+    <string name="network_alt_nick_label">Alternate nick</string>
     <string name="network_username_label">Username (ident)</string>
     <string name="network_bouncer_username_label">Username</string>
     <string name="network_server_type_label">Server type</string>
@@ -638,7 +638,7 @@
     <string name="network_detected">Detected: %1$s</string>
     <string name="network_always_on">Stay connected on the server (always-on)</string>
     <string name="network_always_on_desc">Ergo keeps you in your channels and keeps their history while no app is connected. Push notifications from Ergo need it.</string>
-    <string name="network_realname_label">Real Name</string>
+    <string name="network_realname_label">Real name</string>
     <string name="network_use_tls_label">Use TLS</string>
     <string name="network_allow_plaintext">Allow insecure plaintext</string>
     <string name="network_auto_connect_label">Connect on app start</string>
@@ -657,7 +657,7 @@
     <string name="network_znc_playback_missed">Missed messages</string>
     <string name="network_znc_playback_all">Everything ZNC kept</string>
     <string name="network_znc_playback_off">Off</string>
-    <string name="network_znc_playback_help">Uses ZNC\'s playback module, when it\'s loaded. Missed messages plays what came in since Heydrun last saw each channel and query. Everything plays all that ZNC kept, each time you connect. Off leaves ZNC to replay its buffers its own way.</string>
+    <string name="network_znc_playback_help">Uses ZNC\'s playback module, when it\'s loaded. Missed messages plays what came in since Heydrun last saw each channel and query. Everything ZNC kept plays all of it, each time you connect. Off leaves ZNC to replay its buffers its own way.</string>
     <string name="network_znc_clear_label">Clear ZNC\'s copy after playback</string>
     <string name="network_znc_clear_desc">Once a buffer is played here, ZNC forgets those messages, for all your clients. Leave off if you also use ZNC from another device.</string>
     <string name="network_server_password_label">Server password (PASS)</string>
@@ -675,8 +675,8 @@
     <string name="network_command_delay_label">Delay before commands (seconds)</string>
     <string name="network_command_delay_desc">Wait this many seconds after connecting before running commands</string>
     <string name="network_service_auth_label">Service auth command</string>
-    <string name="network_service_auth_hint">e.g., /msg NickServ IDENTIFY password</string>
-    <string name="network_commands_hint">One command per line. Append ;wait N to pause N seconds after that line, e.g. /msg NickServ identify pass ;wait 3</string>
+    <string name="network_service_auth_hint">Such as /msg NickServ IDENTIFY password</string>
+    <string name="network_commands_hint">One command per line. Add ;wait N to pause N seconds after that line, such as /msg NickServ identify pass ;wait 3</string>
     <string name="network_no_network_selected">No network selected</string>
     <string name="network_undo_remove">Undo remove</string>
 
@@ -685,7 +685,7 @@
     <string name="networks_drag_reorder">Drag to reorder</string>
     <string name="networks_insecure_title">Insecure connection blocked</string>
     <string name="networks_local_title">Local network access required</string>
-    <string name="networks_local_body">Connecting to %1$s requires the Local Network permission.\n\nThis is a new Android 17 requirement for connecting to servers on your local network (home network, bouncer, etc.).</string>
+    <string name="networks_local_body">Connecting to %1$s needs the Devices on your network permission.\n\nAndroid 17 asks for it to connect to servers on your local network, such as a home server or a bouncer.</string>
     <string name="networks_local_grant">Grant permission</string>
     <string name="networks_insecure_body">Plaintext IRC connections are not encrypted and can expose your messages and password.</string>
     <string name="networks_insecure_body2">To connect to %1$s without TLS, you must explicitly allow insecure plaintext connections for this network.</string>
@@ -730,7 +730,7 @@
     <string name="menu_reconnect">Reconnect</string>
     <string name="menu_disconnect">Disconnect</string>
     <string name="menu_exit">Exit</string>
-    <string name="menu_float">Float</string>
+    <string name="menu_float">Open in a floating window</string>
     <string name="float_needs_permission">Allow Heydrun to display over other apps to use the floating window</string>
     <string name="float_resize">Resize window</string>
     <string name="resize_conversation_list">Resize buffer list</string>
@@ -817,7 +817,7 @@
     <string name="about_bloom_said">A red rose blooms among purple and pink flowers as a blue morpho butterfly flutters by</string>
     <string name="about_credits_development">Development</string>
     <string name="about_credits_thanks">Special thanks</string>
-    <string name="about_open_website">Open Website</string>
+    <string name="about_open_website">Open website</string>
 
     <!-- DCC mode options -->
     <string name="transfers_dcc_auto">Auto</string>
@@ -852,11 +852,11 @@
     <string name="network_section_ircv3_desc">Capabilities to request from the server</string>
     <string name="network_section_identity">Identity</string>
     <string name="network_section_autoconnect">Auto-connect &amp; Password</string>
-    <string name="network_section_sasl">SASL Authentication</string>
-    <string name="network_section_tls_cert">TLS Client Certificate</string>
-    <string name="network_section_autojoin">Auto-join Channels</string>
-    <string name="network_section_postcmds">Post-connect Commands</string>
-    <string name="network_section_encoding">Character Encoding</string>
+    <string name="network_section_sasl">SASL authentication</string>
+    <string name="network_section_tls_cert">TLS client certificate</string>
+    <string name="network_section_autojoin">Auto-join channels</string>
+    <string name="network_section_postcmds">Post-connect commands</string>
+    <string name="network_section_encoding">Character encoding</string>
     <string name="network_section_ircv3">IRCv3.x Capabilities</string>
     <!-- NetworkEditScreen: proxy/Tor -->
     <string name="network_section_proxy">Proxy (SOCKS/Tor)</string>
@@ -876,7 +876,7 @@
     <string name="network_notify_errors_label">Notify on errors</string>
     <string name="network_notify_errors_desc">Show a notification for server and connection errors. Off by default; transient reconnects never notify.</string>
     <string name="network_highlight_ignore_label">Mute highlights from</string>
-    <string name="network_highlight_ignore_hint">e.g. GitHub, *-bot, or /^(travis|circleci)/ [One per line]</string>
+    <string name="network_highlight_ignore_hint">Such as GitHub, *-bot or /^(travis|circleci)/, one per line</string>
     <string name="network_highlight_ignore_desc">One sender per line whose messages should never highlight or notify. Use a plain nick, an IRC wildcard (* and ?), or a regular expression wrapped in /slashes/. Messages still appear in their channel.</string>
     <!-- NetworkEditScreen: misc -->
     <string name="network_default_name">Network</string>
@@ -957,9 +957,9 @@
     <string name="theme_terminal">Terminal</string>
     <string name="theme_high_contrast_dark">High contrast dark</string>
     <string name="theme_high_contrast_light">High contrast light</string>
-    <string name="section_media_previews">Media Previews</string>
+    <string name="section_media_previews">Media previews</string>
     <string name="setting_image_previews">Enable image &amp; video previews</string>
-    <string name="setting_image_previews_desc">Allow previews for images and YouTube links posted in chat. Twitter/X links are resolved via fxtwitter.com - Previews are not automatic.</string>
+    <string name="setting_image_previews_desc">Allow previews for images and YouTube links posted in chat. Twitter and X links are looked up through fxtwitter.com. Previews load only when you ask.</string>
     <string name="setting_avatars">Show avatars</string>
     <string name="setting_avatars_desc">Pictures people set for themselves, in the nicklist and in notifications. Heydrun fetches them from the address each person chose, so those sites see your IP address. Never on a network that uses a proxy.</string>
     <string name="setting_previews_wifi_only">Wi-Fi only</string>
@@ -1035,7 +1035,7 @@
     <string name="nick_send_file">Send file</string>
     <string name="nick_send_file_desc">Send a file via DCC SEND</string>
     <string name="nick_dcc_disabled">DCC is disabled in settings</string>
-    <string name="nick_dcc_chat">DCC Chat</string>
+    <string name="nick_dcc_chat">DCC CHAT</string>
     <string name="nick_dcc_chat_desc">Open a direct peer-to-peer chat session</string>
     <string name="nick_ignore">Ignore</string>
     <string name="nick_unignore">Unignore</string>
@@ -1067,7 +1067,7 @@
     <string name="about_support_desc">Guides and help for Heydrun are on its website.</string>
     <string name="about_credits_title">Contributors</string>
     <string name="about_credits_contribute">Want to contribute?</string>
-    <string name="about_doc_getting_started">Getting Started</string>
+    <string name="about_doc_getting_started">Getting started</string>
     <string name="about_doc_getting_started_desc">Connect in three steps, then set up accounts and bouncers.</string>
     <string name="about_doc_screen_readers">Screen readers and keyboards</string>
     <string name="about_doc_screen_readers_desc">TalkBack, braille, reading aloud and keyboard shortcuts.</string>
@@ -1162,7 +1162,7 @@
     <string name="metadata_display_name">Display name</string>
     <string name="metadata_status">Status</string>
     <string name="metadata_color">Nick colour (6 hex digits)</string>
-    <string name="metadata_color_hint">Enter exactly 6 hex digits, e.g. 3f8ac2</string>
+    <string name="metadata_color_hint">Enter exactly 6 hex digits, such as 3f8ac2</string>
     <string name="metadata_avatar">Avatar URL (https)</string>
     <string name="metadata_homepage">Homepage URL</string>
     <string name="metadata_pronouns">Pronouns</string>
@@ -1214,7 +1214,7 @@
     <string name="enc_for_target">for %1$s</string>
     <string name="enc_kind_channel">channel</string>
     <string name="enc_kind_query">query</string>
-    <string name="enc_cleartext_desc">Messages in this %1$s are sent and received in cleartext.</string>
+    <string name="enc_cleartext_desc">Messages in this %1$s are sent and received unencrypted.</string>
     <string name="enc_active">Active: </string>
     <string name="enc_age_dormant_key">+AGE is on and encrypts messages here. Your saved %1$s key is kept but stays unused until you turn +AGE off.</string>
     <string name="enc_safety_number">Safety number</string>
@@ -1238,9 +1238,9 @@
     <string name="enc_otr_verify_heading">Verify with a question</string>
     <string name="enc_otr_question">Question (optional)</string>
     <string name="enc_otr_ask">Ask</string>
-    <string name="enc_regen">Regen</string>
+    <string name="enc_regen">New key</string>
     <string name="enc_regen_confirm">Generate a new key? The current key stops working immediately and the other party must import the new one.</string>
-    <string name="enc_clear_confirm">Remove encryption for this %1$s? Messages will be sent and received in cleartext.</string>
+    <string name="enc_clear_confirm">Remove encryption for this %1$s? Messages will be sent and received unencrypted.</string>
     <string name="enc_generate_key">Generate key</string>
     <string name="enc_age_safety_number">Your +AGE safety number</string>
     <string name="enc_copy_safety_number">Copy safety number</string>
@@ -1259,13 +1259,13 @@
     <string name="enc_key_bytes">Key (32 bytes, base64)</string>
     <string name="enc_key_leak_warn">Anyone with this string can decrypt messages for this target.</string>
     <string name="enc_paste_key">Paste a key from another user</string>
-    <string name="enc_key_placeholder">Base64-enc 32-byte key</string>
+    <string name="enc_key_placeholder">32-byte key, in base64</string>
     <string name="enc_reveal_passphrase">Reveal passphrase</string>
     <string name="show_secret">Show what\'s typed</string>
     <string name="enc_passphrase">Passphrase</string>
     <string name="enc_passphrase_desc">Type the same passphrase your FiSH contact will use.</string>
-    <string name="enc_passphrase_placeholder">Passphrase (4–56 chars)…</string>
-    <string name="enc_passphrase_weak">Short passphrases (&lt;8 chars) are easy to brute-force. Use at least 12.</string>
+    <string name="enc_passphrase_placeholder">Passphrase, 4 to 56 characters…</string>
+    <string name="enc_passphrase_weak">Passphrases shorter than 8 characters are easy to guess. Use at least 12.</string>
 
     <!-- Image/link preview -->
     <string name="img_load_preview">Load preview</string>
@@ -1347,8 +1347,8 @@
     <string name="session_sasl_mech_downgraded">SASL: the server does not offer SCRAM-SHA-256, falling back to PLAIN (offered: %1$s). Your password is sent to the server inside the TLS connection.</string>
     <string name="session_sasl_mech_no_downgrade_cleartext">SASL aborted: the server offers only %1$s, and falling back to PLAIN would send your password over an unencrypted connection. Enable TLS for this network.</string>
     <string name="session_sasl_mech_no_downgrade_unverified">SASL aborted: the server offers only %1$s, and its certificate isn\'t verified, so falling back to PLAIN could send your password to an impostor. Turn off Allow invalid certificates, or choose PLAIN for this network.</string>
-    <string name="session_sasl_mech_unavailable">SASL aborted: the server does not support %1$s. It offers: %2$s. Change the SASL mechanism in Network Settings.</string>
-    <string name="session_sasl_prep_failed">SASL aborted: the username or password contains a character that is not allowed in a credential (%1$s). Change it in Network Settings.</string>
+    <string name="session_sasl_mech_unavailable">SASL aborted: the server does not support %1$s. It offers: %2$s. Change the SASL mechanism in the network\'s settings.</string>
+    <string name="session_sasl_prep_failed">SASL aborted: the username or password contains a character that is not allowed in a credential (%1$s). Change it in the network\'s settings.</string>
     <string name="session_sasl_plain_no_pw">SASL PLAIN stopped: no SASL password is set for this network. Edit the network and enter it; a backup restored without passwords leaves it empty.</string>
     <string name="session_sasl_plain_aborted">SASL PLAIN: server aborted authentication</string>
     <string name="session_sasl_plain_unexpected">SASL PLAIN: unexpected server challenge &quot;%1$s&quot;, aborting</string>
@@ -1392,7 +1392,7 @@
     <string name="core_monitor_empty">MONITOR list is empty</string>
     <string name="core_monitor_list">MONITOR list (%1$s): %2$s</string>
     <string name="core_negotiating_caps">Negotiating capabilities…</string>
-    <string name="core_legacy_encoding">Auto-detected legacy encoding: %1$s — you can set this explicitly in Network Settings</string>
+    <string name="core_legacy_encoding">Auto-detected legacy encoding: %1$s. You can set it in the network\'s settings.</string>
     <string name="core_nick_in_use_alt">Nick in use; trying alt nick: %1$s</string>
     <string name="core_nick_in_use_next">Nick in use; trying: %1$s</string>
     <string name="core_netsplit">%1$s%2$s — %3$s affected</string>
@@ -1405,7 +1405,7 @@
     <string name="vm_age_offer">%1$s wants to talk with +AGE end-to-end encryption. Turn it on from the lock menu to encrypt this query.</string>
     <string name="vm_sts_secure">STS: %1$s requires TLS - connecting securely on port %2$s</string>
     <string name="vm_turn_on_data">Turn on Wi-Fi or mobile data to reconnect automatically.</string>
-    <string name="vm_conn_error">Connection error: %1$s (stack trace in logcat)</string>
+    <string name="vm_conn_error">Connection error: %1$s</string>
     <string name="vm_agmkey_usage">/agm-key gen [target] | set &lt;target&gt; &lt;b64&gt; | clear &lt;target&gt; | info [target]</string>
     <string name="vm_agmkey_gen_needs_target">/agm-key gen needs a target (or run it inside a channel/query)</string>
     <string name="vm_agmkey_generated">AGM key generated for %1$s. Fingerprint: %2$s</string>
@@ -1417,7 +1417,7 @@
     <string name="vm_agmkey_installed">AGM key installed for %1$s. Fingerprint: %2$s</string>
     <string name="vm_agmkey_store_fail">Failed to store key: %1$s</string>
     <string name="vm_agmkey_clear_needs_target">/agm-key clear needs a target (or run it inside a channel/query)</string>
-    <string name="vm_agmkey_cleared">AGM key cleared for %1$s. Messages will now be sent in cleartext.</string>
+    <string name="vm_agmkey_cleared">AGM key cleared for %1$s. Messages will now be sent unencrypted.</string>
     <string name="vm_agmkey_info_needs_target">/agm-key info needs a target (or run it inside a channel/query)</string>
     <string name="vm_agmkey_none">No encryption key configured for %1$s</string>
     <string name="vm_agmkey_info">%1$s: scheme=%2$s  fingerprint=%3$s</string>
@@ -1471,9 +1471,9 @@
 
     <!-- IrcViewModel TLS/halt multi-line -->
     <string name="vm_halted_tls">Auto-reconnect halted: TLS error is unlikely to fix itself. Adjust certificate trust settings, then reconnect manually.</string>
-    <string name="vm_halted_unreachable">Auto-reconnect halted: server unreachable (hostname doesn\'t resolve or port is closed). Check the host and port in Network Settings, then reconnect manually.</string>
-    <string name="vm_tls_tofu_pinned">TLS: Certificate fingerprint learned and pinned (TOFU). Future connections will verify: %1$s</string>
-    <string name="vm_cert_hostname_mismatch">Certificate hostname mismatch! Connected to %1$s but the certificate is issued for: %2$s  - Connection refused. Auto-reconnect halted. If this is the server you meant and it simply has a misconfigured or legacy certificate, open Network Settings and tap \'Trust these certificate names\'. If you did not expect this, do not accept it: someone may be intercepting the connection.</string>
+    <string name="vm_halted_unreachable">Auto-reconnect halted: server unreachable (hostname doesn\'t resolve or port is closed). Check the host and port in the network\'s settings, then reconnect.</string>
+    <string name="vm_tls_tofu_pinned">TLS: certificate fingerprint learned and pinned on first use. Future connections will check it: %1$s</string>
+    <string name="vm_cert_hostname_mismatch">Certificate hostname mismatch! Connected to %1$s but the certificate is issued for: %2$s  - Connection refused. Auto-reconnect halted. If this is the server you meant and it simply has a misconfigured or legacy certificate, open the network\'s settings and tap \'Trust these certificate names\'. If you did not expect this, do not accept it: someone may be intercepting the connection.</string>
 
     <!-- IrcViewModel DCC/bouncer/channel status -->
     <string name="vm_dcc_resume_nomatch">Ignored DCC RESUME from %1$s for %2$s — no matching send in progress.</string>
@@ -1523,7 +1523,7 @@
     <string name="vm_dcc_chat_connected">DCC CHAT connected to %1$s</string>
     <string name="vm_dcc_chat_not_connected">DCC CHAT not connected.</string>
     <string name="vm_dcc_chat_send_failed">DCC CHAT send failed: %1$s</string>
-    <string name="vm_dcc_chat_lan_perm">DCC CHAT from %1$s: local network permission required (Android 17+). Grant it in Settings → Apps → Heydrun → Permissions.</string>
+    <string name="vm_dcc_chat_lan_perm">DCC CHAT from %1$s: needs the Devices on your network permission (Android 17 and later). Allow it in Android\'s Settings, Apps, Heydrun, Permissions.</string>
     <string name="vm_dcc_chat_connecting">Connecting DCC CHAT to %1$s (%2$s:%3$s)…</string>
     <string name="vm_dcc_chat_connect_failed">DCC CHAT connect failed: %1$s</string>
     <string name="vm_dcc_chat_rejected">Rejected DCC CHAT offer from %1$s</string>
@@ -1585,7 +1585,7 @@
     <string name="vm_auth_halt_suffix">Auto-reconnect halted; tap reconnect after fixing credentials.</string>
 
     <!-- IrcViewModel misc -->
-    <string name="vm_cert_changed">Server certificate fingerprint has CHANGED! Expected: %1$s. Got: %2$s  - Connection refused. Auto-reconnect halted. If this server uses round-robin DNS (irc.example.tld), open Network Settings and tap \'Trust this server too\' to add the new fingerprint without losing the others. If the cert was rotated/renewed, tap \'Reset &amp; re-pin\' instead - that discards every previously-trusted fingerprint and re-learns from scratch.</string>
+    <string name="vm_cert_changed">Server certificate fingerprint has CHANGED! Expected: %1$s. Got: %2$s  - Connection refused. Auto-reconnect halted. If this server uses round-robin DNS (irc.example.tld), open the network\'s settings and tap \'Trust this server too\' to add the new fingerprint without losing the others. If the cert was rotated/renewed, tap \'Reset &amp; re-pin\' instead - that discards every previously-trusted fingerprint and re-learns from scratch.</string>
     <string name="vm_no_local_profile">no local profile for \"%1$s\" - add one to connect to this upstream.</string>
     <string name="vm_scrollback_divider">Scrollback from logs, Last message: %1$s</string>
 
@@ -1607,7 +1607,7 @@
     <string name="netedit_cert_pem">PEM (.pem)</string>
     <string name="netedit_cert_crtkey">CRT + KEY (.crt/.key)</string>
     <string name="settings_reset_100">Reset to 100%</string>
-    <string name="settings_custom_aliases">Custom Aliases</string>
+    <string name="settings_custom_aliases">Custom aliases</string>
     <string name="settings_no_aliases">No aliases yet.</string>
     <string name="settings_alias_name">Alias name (no “/”)</string>
     <string name="settings_alias_expansion">Expansion (a command, no “/”)</string>
@@ -1623,7 +1623,7 @@
     <string name="core_disconnect_server_error">Server error: %1$s</string>
     <string name="core_disconnect_tls_fingerprint_changed">TLS certificate fingerprint changed</string>
     <string name="core_disconnect_tls_hostname_mismatch">TLS certificate is not valid for this host</string>
-    <string name="vm_cert_hostname_grace">Certificate hostname mismatch: connected to %1$s but the certificate is issued for: %2$s. Heydrun did not check this before, so these names have been accepted once to keep this profile working, and the connection is being retried. If you did not expect this, open Network Settings and tap \'Stop trusting these names\'.</string>
+    <string name="vm_cert_hostname_grace">Certificate hostname mismatch: connected to %1$s but the certificate is issued for: %2$s. Heydrun did not check this before, so these names have been accepted once to keep this profile working, and the connection is being retried. If you did not expect this, open the network\'s settings and tap \'Stop trusting these names\'.</string>
     <string name="core_disconnect_connect_failed">Connect failed: %1$s</string>
     <string name="core_disconnect_connection_error">Connection error: %1$s</string>
     <string name="core_disconnect_registration_timeout">Registration timeout</string>
@@ -1866,7 +1866,7 @@
 
     <!-- IrcViewModel: /alias and /react -->
     <string name="vm_alias_none">No aliases. Add one with: /alias add &lt;name&gt; &lt;expansion&gt;</string>
-    <string name="vm_alias_usage_add">Usage: /alias add &lt;name&gt; &lt;expansion&gt;   e.g. /alias add bl msg *backlog $channel $1</string>
+    <string name="vm_alias_usage_add">Usage: /alias add &lt;name&gt; &lt;expansion&gt;, for example /alias add bl msg *backlog $channel $1</string>
     <string name="vm_alias_usage_remove">Usage: /alias remove &lt;name&gt;</string>
     <string name="vm_alias_usage">Usage: /alias [list] | add &lt;name&gt; &lt;expansion&gt; | remove &lt;name&gt;</string>
     <string name="vm_alias_bad_name">Alias name can\'t contain spaces or \'/\'.</string>
@@ -2009,7 +2009,7 @@
     <!-- NetworksScreen: fallback label when the active network has no name yet -->
 
     <!-- SettingsScreen: SAF folder grant lost after reinstall -->
-    <string name="setting_log_permission_lost">Permission lost — tap \"Choose folder\" to re-pick. SAF grants don\'t survive uninstall/reinstall, so the saved folder from your backup isn\'t accessible to this install. Logging and scrollback are silently skipped until you re-pick.</string>
+    <string name="setting_log_permission_lost">Permission lost — tap \"Choose folder\" to re-pick. Folder access doesn\'t survive reinstalling, so the saved folder from your backup isn\'t accessible to this install. Logging and scrollback are silently skipped until you re-pick.</string>
 
     <!-- IrcCore: /invite usage -->
     <string name="core_usage_invite">Usage: /invite &lt;nick&gt; [#channel]</string>
@@ -2546,7 +2546,7 @@
     <string name="paste_uploading">Uploading…</string>
     <string name="paste_upload_failed">Upload failed: %1$s</string>
     <string name="paste_no_service">No paste service is available for this network.</string>
-    <string name="paste_no_upload_hint">To upload long text as a paste instead, set a paste service in Settings &gt; Chat &amp; Messages.</string>
+    <string name="paste_no_upload_hint">To upload long text as a paste instead, set a paste service in Settings, Chat &amp; Messages.</string>
     <string name="share_to_title">Share to</string>
     <string name="share_no_targets">Open a channel or query first.</string>
     <string name="share_no_upload">This network has no upload service, so the files were not shared.</string>
@@ -2556,7 +2556,7 @@
     <string name="setting_paste_guard_desc">When a message would go out as many lines, choose whether to send them, join them into one line or upload them as a paste.</string>
     <string name="setting_paste_guard_lines">Ask above this many lines</string>
     <string name="setting_paste_service">Paste service</string>
-    <string name="setting_paste_service_desc">Where \"Upload as a paste\" sends long text. The default is pastebin.cloud. You can enter another Paste site\'s api.php address, or any service that takes the text as the request body and answers with a link. Leave blank to use the network\'s own upload service instead, where it has one.</string>
+    <string name="setting_paste_service_desc">Where \"Upload as a paste\" sends long text. The default is pastebin.cloud. You can enter another paste site\'s api.php address, or any service that takes the text as the request body and answers with a link. Leave blank to use the network\'s own upload service instead, where it has one.</string>
     <string name="setting_paste_service_https">Must be an https:// address</string>
     <string name="setting_link_previews">Link previews</string>
     <string name="setting_link_previews_desc">Show the title of a linked web page under the message. Heydrun fetches the page itself, so the site sees your IP address. Only https links on the public internet, and never on a network that uses a proxy.</string>

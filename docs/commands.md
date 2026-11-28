@@ -4,7 +4,7 @@ Type a command in the message field, starting with `/`. As you type, Heydrun sug
 
 In the usage column, `<angle brackets>` mark something you must give, and `[square brackets]` mark something you can leave out. A `|` separates choices.
 
-To send a message that starts with `/`, use `/say`. You can also make your own commands in Settings, under Custom Aliases, or with `/alias`.
+To send a message that starts with `/`, use `/say`. You can also make your own commands in Settings, under Custom aliases, or with `/alias`.
 
 ## Messages
 

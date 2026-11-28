@@ -29,12 +29,12 @@ Stormux joins #heydrun for you when it connects. That's Heydrun's support channe
 
 On the Networks screen, choose Add network. The fields you need are:
 
-- **Network Name**: what Heydrun calls the network.
+- **Network name**: what Heydrun calls the network.
 - **Host**: the server's address, for example irc.libera.chat.
 - **Port**: usually 6697 for TLS.
 - **Use TLS**: leave this on unless the network has no TLS.
-- **Nickname** and **Alternate Nick**: the alternate is used if your nickname is taken.
-- **Auto-join Channels**: one per line. A channel with a key is written `#channel key`.
+- **Nickname** and **Alternate nick**: the alternate is used if your nickname is taken.
+- **Auto-join channels**: one per line. A channel with a key is written `#channel key`.
 
 Everything else can be left as it is. The [settings reference](reference.md#network-options) describes each option.
 
@@ -44,7 +44,7 @@ Everything else can be left as it is. The [settings reference](reference.md#netw
 - To find channels, type `/list`, or choose Channel list from the More actions menu.
 - To leave, type `/part`, or close the buffer.
 
-To join a channel every time you connect, add it to the network's Auto-join Channels.
+To join a channel every time you connect, add it to the network's Auto-join channels.
 
 ## Talk to someone privately
 
@@ -59,7 +59,7 @@ The buffer list holds every server, channel and query you have open. Each one sa
 Most networks let you register your nickname, so nobody else can use it. Once you have an account, let Heydrun log you in as you connect:
 
 1. Edit the network.
-2. Under SASL Authentication, turn on Enable SASL.
+2. Under SASL authentication, turn on Enable SASL.
 3. Leave the Mechanism as PLAIN unless the network recommends another.
 4. Enter your account name as the Username and your Password.
 

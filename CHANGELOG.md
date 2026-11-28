@@ -74,7 +74,7 @@ Heydrun's first release under its own name: HexDroid, taken rather too far for s
 - Your messages from other clients arrive through znc.in/self-message, and buffextras' joins, parts and other lines show as the events they were.
 - `/playback` and `/controlpanel` (`/cp`), with hints. The Client ID's use for clientbuffer is explained, and the guide shows how to get push notifications through znc-push and ntfy.
 - On Ergo, a Device name in the network's settings is added to the SASL PLAIN login (account@phone), so Ergo tracks what each device missed while always-on.
-- Set up push notifications, in a ZNC network's settings, points a loaded znc-push module at your UnifiedPush app in one step, with a key only the phone knows. As those pushes aren't encrypted, they say who and where, not the message, unless Show message text in ZNC push (up to 300 characters), under Push notifications in Settings, IRC, is on; it's off by default, as the text then passes the push server readable, so it's only for a push server you trust or run yourself.
+- Set up push notifications, in a ZNC network's settings, points znc-push at your UnifiedPush app, with a key only the phone knows. It asks whether to set it up for this network only or for all networks on the ZNC account, which also covers networks added later; asks ZNC which modules are loaded, loads push if needed, and says why if ZNC can't; and sets the service last, so no mention errors in between. Each network says how push is set up, and a ZNC network connected without it is pointed out. Show the commands writes the same steps into the server buffer, to send by hand. As those pushes aren't encrypted, they say who and where, not the message, unless Show message text in ZNC push (up to 300 characters), under Push notifications in Settings, IRC, is on; it's off by default, as the text then passes the push server readable, so it's only for a push server you trust or run yourself.
 
 ### soju and Ergo
 - soju: manage its networks from the Networks screen, load older messages on demand, search its history, and keep your read position in step with other devices.
@@ -82,6 +82,8 @@ Heydrun's first release under its own name: HexDroid, taken rather too far for s
 - Detach from a channel through ZNC or soju, with `/detach`, More actions or, with a screen reader, the channel's actions in the buffer list: the bouncer stays in it and keeps its history, and `/join` brings it back. soju also gets older read markers through soju.im/read, and file uploads check what types the server takes before sending.
 - On a soju that offers soju.im/client-cert, Use this phone's certificate for soju, in the network's settings, asks soju to remember the certificate Heydrun connects with, so SASL EXTERNAL can replace the password.
 - Ergo: `/persistence` shows or sets always-on, and after push is set up Heydrun says how to turn it on if Ergo wouldn't push otherwise.
+- soju's Bouncer networks Actions can turn a network off and on, set the login soju uses for it (SASL), its connect commands, and a login certificate, through BouncerServ. `/clientcert` lists and unpins the certificates soju logs you in by, and the network's settings have both.
+- Server type starts at IRC server, which still recognises ZNC and soju once connected and offers to set the type to the one found; IRC server, never a bouncer, is for a server wrongly taken for one.
 
 ### Compatibility
 - Older UnrealIRCd servers are asked for every rank in member lists by PROTOCTL NAMESX (and UHNAMES, when that's chosen), as the multi-prefix and userhost-in-names capabilities do elsewhere.
@@ -93,6 +95,7 @@ Heydrun's first release under its own name: HexDroid, taken rather too far for s
 - `/sysinfo` can send one part, such as `/sysinfo memory`, show the details only to you with `-show`, and include the battery; System info format, in Settings, IRC, picks the parts and their order.
 - `/np` sends the music or podcast that's playing, worded by a template of your own. It's opt in: it needs Android's notification access, which the permissions screen explains and offers, and Heydrun keeps nothing from other apps' notifications.
 - Passive DCC chat, both ways: Heydrun accepts passive chat offers by listening and answering with its port, and offers passive chats itself when DCC send mode is Passive or a proxy is on, instead of refusing to chat through a proxy.
+- `/bot on|off` marks you as a bot on servers with bot mode. Being forwarded to another channel (470) is explained, and someone in a query going away or coming back is shown there, which with extended-monitor includes your notify list.
 - User mode +g (CALLERID) is explained in words: who was blocked and how to let them through with `/accept`, and why a message to someone with +g wasn't delivered.
 - The side-by-side layout goes by width, so cover screens get the phone layout and tablets get the panes upright too. The chat keeps clear of camera cutouts, and folding, switching dark mode or connecting a keyboard no longer restarts the screen.
 
@@ -107,6 +110,10 @@ Heydrun's first release under its own name: HexDroid, taken rather too far for s
 - New guides for ZNC, soju and Ergo, on what Heydrun does with each. The commands page now lists only Heydrun's own bouncer shortcuts, and links to each bouncer's documentation for its commands.
 
 ### Fixed
+- Heydrun asked servers for capabilities that don't exist, such as monitor, message-ids and unprefixed names of draft specifications, and showed switches for them that did nothing. It now asks only for real capability names.
+- Ergo was taken for a ZNC bouncer, skipping auto-join. soju was sent the server password with the user name in front, which soju doesn't read. A ZNC found by detection didn't fill in its network list, and networks imported from a bouncer lost the client ID.
+- A nick the server refuses or holds during connecting (432, 437) is retried with the alternate nick, then Guest and four digits, instead of waiting for the registration timeout.
+- Passwords and push keys in commands sent to BouncerServ, *push and *controlpanel are shown as dots in the server buffer and its log.
 - A song title can't run a command through /np, or send a CTCP: control and direction characters from the media app become spaces, and /say escapes text with the same check sending uses.
 - Backups keep the services login and on-connect commands only when passwords are included, encrypted with them. After a restore, the networks that run commands on connect are named. A damaged backup's error no longer quotes the file.
 - A services password typed with /msg NickServ IDENTIFY, or run on connect, is hidden in the line that shows it, so it isn't logged or read aloud.

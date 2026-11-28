@@ -272,6 +272,8 @@
     <string name="dnd_denied">%1$s ne passe plus malgré Ne pas déranger.</string>
     <string name="dnd_list">Passent malgré Ne pas déranger : %1$s</string>
     <string name="dnd_list_empty">Personne ne passe malgré Ne pas déranger.</string>
+    <string name="key_review_repeat">Relire le message en revue</string>
+    <string name="key_review_copy">Copier le message en revue</string>
     <string name="setting_speech_event_kinds">Événements lus à voix haute</string>
     <string name="setting_read_topic_join">Lire le sujet en rejoignant</string>
     <string name="setting_read_topic_join_desc">Le sujet d\'un canal et qui l\'a défini sont lus quand vous le rejoignez, même si les événements ne sont pas lus.</string>

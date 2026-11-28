@@ -272,6 +272,8 @@
     <string name="dnd_denied">%1$s 不再穿透勿扰。</string>
     <string name="dnd_list">可穿透勿扰：%1$s</string>
     <string name="dnd_list_empty">没有人可以穿透勿扰。</string>
+    <string name="key_review_repeat">重读正在查看的消息</string>
+    <string name="key_review_copy">复制正在查看的消息</string>
     <string name="setting_speech_event_kinds">朗读的事件</string>
     <string name="setting_read_topic_join">加入时朗读主题</string>
     <string name="setting_read_topic_join_desc">加入频道时朗读主题和设置者，即使不朗读事件也会朗读。</string>

@@ -1257,7 +1257,8 @@ fun ChatScreen(
                 ChatAction.FIRST_UNREAD -> jumpToFirstUnread()
                 ChatAction.NEWEST -> scope.launch { runCatching { listState.scrollToItemMotion(reduceMotion, 0) } }
                 ChatAction.STOP_SPEAKING -> viewModel?.stopSpeaking()
-                ChatAction.REVIEW_PREVIOUS, ChatAction.REVIEW_NEXT, ChatAction.REVIEW_NEWEST -> Unit
+                ChatAction.REVIEW_PREVIOUS, ChatAction.REVIEW_NEXT, ChatAction.REVIEW_NEWEST,
+                ChatAction.REVIEW_REPEAT, ChatAction.REVIEW_COPY -> Unit
             }
             return true
         }
@@ -1293,6 +1294,21 @@ fun ChatScreen(
     fun reviewLast(n: Int = 1) {
         if (messages.isEmpty()) { viewModel?.speakNow(noMessagesText); return }
         reviewSay((messages.size - n).coerceAtLeast(0))
+    }
+    /** Reads the reviewed message again, or the newest when none is yet. */
+    fun reviewRepeat() {
+        if (reviewPos in messages.indices) reviewSay(reviewPos) else reviewLast(1)
+    }
+    val reviewClipboard = androidx.compose.ui.platform.LocalContext.current
+    /** Copies the reviewed message, or the newest, as "<nick> text", and says so. */
+    fun reviewCopy() {
+        val m = messages.getOrNull(if (reviewPos in messages.indices) reviewPos else messages.size - 1) ?: run {
+            viewModel?.speakNow(noMessagesText); return
+        }
+        val text = (m.from?.let { "<$it> " } ?: "") + stripIrcFormatting(m.text)
+        val cm = reviewClipboard.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as? android.content.ClipboardManager
+        runCatching { cm?.setPrimaryClip(android.content.ClipData.newPlainText("", text)) }
+        viewModel?.speakNow(copiedText)
     }
     fun reviewPrevious() {
         val from = if (reviewPos < 0) messages.size else reviewPos
@@ -1759,6 +1775,8 @@ fun ChatScreen(
             reviewLast = ::reviewLast,
             reviewNext = ::reviewNext,
             reviewPrevious = ::reviewPrevious,
+            reviewRepeat = ::reviewRepeat,
+            reviewCopy = ::reviewCopy,
             sendNow = ::sendNow,
             inputState = inputState,
             conversationUi = conversationUi,

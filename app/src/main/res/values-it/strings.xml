@@ -272,6 +272,8 @@
     <string name="dnd_denied">%1$s non passa più con Non disturbare.</string>
     <string name="dnd_list">Passano con Non disturbare: %1$s</string>
     <string name="dnd_list_empty">Nessuno passa con Non disturbare.</string>
+    <string name="key_review_repeat">Rileggi il messaggio in revisione</string>
+    <string name="key_review_copy">Copia il messaggio in revisione</string>
     <string name="setting_speech_event_kinds">Eventi letti ad alta voce</string>
     <string name="setting_read_topic_join">Leggi l\'argomento quando entri</string>
     <string name="setting_read_topic_join_desc">L\'argomento di un canale e chi l\'ha impostato vengono letti quando entri, anche se gli eventi non vengono letti.</string>

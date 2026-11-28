@@ -272,6 +272,8 @@
     <string name="dnd_denied">%1$s már nem jut át a Ne zavarjanakon.</string>
     <string name="dnd_list">Átjutnak a Ne zavarjanakon: %1$s</string>
     <string name="dnd_list_empty">Senki sem jut át a Ne zavarjanakon.</string>
+    <string name="key_review_repeat">Az áttekintett üzenet újbóli felolvasása</string>
+    <string name="key_review_copy">Az áttekintett üzenet másolása</string>
     <string name="setting_speech_event_kinds">Felolvasott események</string>
     <string name="setting_read_topic_join">A téma felolvasása belépéskor</string>
     <string name="setting_read_topic_join_desc">A csatorna témája és beállítója belépéskor elhangzik, akkor is, ha az események nem.</string>

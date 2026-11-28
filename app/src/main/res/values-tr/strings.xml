@@ -272,6 +272,8 @@
     <string name="dnd_denied">%1$s artık rahatsız etmeyin modunu geçmiyor.</string>
     <string name="dnd_list">Rahatsız etmeyini geçenler: %1$s</string>
     <string name="dnd_list_empty">Rahatsız etmeyini kimse geçmiyor.</string>
+    <string name="key_review_repeat">İncelenen mesajı yeniden oku</string>
+    <string name="key_review_copy">İncelenen mesajı kopyala</string>
     <string name="setting_speech_event_kinds">Sesli okunan olaylar</string>
     <string name="setting_read_topic_join">Katılınca konuyu oku</string>
     <string name="setting_read_topic_join_desc">Bir kanalın konusu ve onu kimin ayarladığı, olaylar okunmasa bile katılınca okunur.</string>

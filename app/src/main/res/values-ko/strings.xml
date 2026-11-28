@@ -272,6 +272,8 @@
     <string name="dnd_denied">%1$s은(는) 더 이상 방해 금지를 통과하지 않습니다.</string>
     <string name="dnd_list">방해 금지 통과: %1$s</string>
     <string name="dnd_list_empty">방해 금지를 통과하는 사람이 없습니다.</string>
+    <string name="key_review_repeat">검토 중인 메시지 다시 읽기</string>
+    <string name="key_review_copy">검토 중인 메시지 복사</string>
     <string name="setting_speech_event_kinds">소리 내어 읽을 이벤트</string>
     <string name="setting_read_topic_join">참여할 때 주제 읽기</string>
     <string name="setting_read_topic_join_desc">채널에 참여하면 주제와 설정한 사람을 읽습니다. 이벤트를 읽지 않아도 읽습니다.</string>

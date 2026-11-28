@@ -272,6 +272,8 @@
     <string name="dnd_denied">%1$s nie przechodzi już przez Nie przeszkadzać.</string>
     <string name="dnd_list">Przechodzą przez Nie przeszkadzać: %1$s</string>
     <string name="dnd_list_empty">Nikt nie przechodzi przez Nie przeszkadzać.</string>
+    <string name="key_review_repeat">Przeczytaj ponownie przeglądaną wiadomość</string>
+    <string name="key_review_copy">Kopiuj przeglądaną wiadomość</string>
     <string name="setting_speech_event_kinds">Zdarzenia czytane na głos</string>
     <string name="setting_read_topic_join">Czytaj temat po dołączeniu</string>
     <string name="setting_read_topic_join_desc">Temat kanału i to, kto go ustawił, są czytane po dołączeniu, nawet gdy zdarzenia nie są czytane.</string>

@@ -272,6 +272,8 @@
     <string name="dnd_denied">%1$s no longer gets through Do not disturb.</string>
     <string name="dnd_list">Let through Do not disturb: %1$s</string>
     <string name="dnd_list_empty">No one is let through Do not disturb.</string>
+    <string name="key_review_repeat">Read the reviewed message again</string>
+    <string name="key_review_copy">Copy the reviewed message</string>
     <string name="setting_speech_event_kinds">Events read aloud</string>
     <string name="setting_read_topic_join">Read the topic when you join</string>
     <string name="setting_read_topic_join_desc">A channel\'s topic, and who set it, are read as you join, even when events aren\'t read aloud.</string>

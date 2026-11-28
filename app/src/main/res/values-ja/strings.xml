@@ -272,6 +272,8 @@
     <string name="dnd_denied">%1$s はおやすみモード中は通知されなくなりました。</string>
     <string name="dnd_list">おやすみモード中も通知: %1$s</string>
     <string name="dnd_list_empty">おやすみモード中に通知される人はいません。</string>
+    <string name="key_review_repeat">確認中のメッセージを再度読む</string>
+    <string name="key_review_copy">確認中のメッセージをコピー</string>
     <string name="setting_speech_event_kinds">読み上げるイベント</string>
     <string name="setting_read_topic_join">参加時にトピックを読み上げる</string>
     <string name="setting_read_topic_join_desc">参加時にチャンネルのトピックと設定者を読み上げます。イベントを読み上げない設定でも読み上げます。</string>

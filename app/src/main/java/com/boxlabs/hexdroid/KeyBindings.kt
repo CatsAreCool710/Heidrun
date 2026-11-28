@@ -93,10 +93,14 @@ enum class ChatAction(val id: String, val labelRes: Int, val default: KeyCombo) 
     REVIEW_PREVIOUS("review_previous", R.string.key_review_previous, KeyCombo(ctrl = true, shift = true, keyCode = KeyEvent.KEYCODE_DPAD_UP)),
     REVIEW_NEXT("review_next", R.string.key_review_next, KeyCombo(ctrl = true, shift = true, keyCode = KeyEvent.KEYCODE_DPAD_DOWN)),
     REVIEW_NEWEST("review_newest", R.string.key_review_newest, KeyCombo(ctrl = true, shift = true, keyCode = KeyEvent.KEYCODE_MOVE_END)),
+    // Read the reviewed message again, and copy it, as AddiSpeak has them.
+    REVIEW_REPEAT("review_repeat", R.string.key_review_repeat, KeyCombo(ctrl = true, shift = true, keyCode = KeyEvent.KEYCODE_SPACE)),
+    REVIEW_COPY("review_copy", R.string.key_review_copy, KeyCombo(ctrl = true, shift = true, keyCode = KeyEvent.KEYCODE_C)),
     ;
 
     /** Actions for the message field, handled there rather than chat-wide. */
-    val inMessageField: Boolean get() = this == REVIEW_PREVIOUS || this == REVIEW_NEXT || this == REVIEW_NEWEST
+    val inMessageField: Boolean get() = this == REVIEW_PREVIOUS || this == REVIEW_NEXT || this == REVIEW_NEWEST ||
+        this == REVIEW_REPEAT || this == REVIEW_COPY
 }
 
 /** The modifier held with the number keys: for buffers 1 to 20, or for reading recent messages. */

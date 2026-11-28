@@ -203,6 +203,8 @@ internal fun ChatComposer(
     reviewLast: (Int) -> Unit,
     reviewNext: () -> Unit,
     reviewPrevious: () -> Unit,
+    reviewRepeat: () -> Unit = {},
+    reviewCopy: () -> Unit = {},
     sendNow: () -> Unit,
     inputState: androidx.compose.runtime.MutableState<androidx.compose.ui.text.input.TextFieldValue>,
     conversationUi: ConversationUiState,
@@ -828,6 +830,9 @@ internal fun ChatComposer(
                                     ChatAction.REVIEW_PREVIOUS -> { reviewPrevious(); return@onPreviewKeyEvent true }
                                     ChatAction.REVIEW_NEXT -> { reviewNext(); return@onPreviewKeyEvent true }
                                     ChatAction.REVIEW_NEWEST -> { reviewLast(1); return@onPreviewKeyEvent true }
+                                    ChatAction.REVIEW_REPEAT -> { reviewRepeat(); return@onPreviewKeyEvent true }
+                                    // Copying text selected in the field still copies it.
+                                    ChatAction.REVIEW_COPY -> if (input.selection.collapsed) { reviewCopy(); return@onPreviewKeyEvent true }
                                     else -> Unit
                                 }
                             }

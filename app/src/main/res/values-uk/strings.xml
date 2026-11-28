@@ -272,6 +272,8 @@
     <string name="dnd_denied">%1$s більше не проходить крізь «Не турбувати».</string>
     <string name="dnd_list">Проходять крізь «Не турбувати»: %1$s</string>
     <string name="dnd_list_empty">Ніхто не проходить крізь «Не турбувати».</string>
+    <string name="key_review_repeat">Перечитати переглядуване повідомлення</string>
+    <string name="key_review_copy">Копіювати переглядуване повідомлення</string>
     <string name="setting_speech_event_kinds">Події, що читаються вголос</string>
     <string name="setting_read_topic_join">Читати тему під час входу</string>
     <string name="setting_read_topic_join_desc">Тема каналу і хто її задав читаються під час входу, навіть коли події не читаються.</string>

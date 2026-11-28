@@ -272,6 +272,8 @@
     <string name="dnd_denied">%1$s kommt nicht mehr durch Nicht stören.</string>
     <string name="dnd_list">Kommen durch Nicht stören: %1$s</string>
     <string name="dnd_list_empty">Niemand kommt durch Nicht stören.</string>
+    <string name="key_review_repeat">Geprüfte Nachricht erneut vorlesen</string>
+    <string name="key_review_copy">Geprüfte Nachricht kopieren</string>
     <string name="setting_speech_event_kinds">Vorgelesene Ereignisse</string>
     <string name="setting_read_topic_join">Thema beim Betreten vorlesen</string>
     <string name="setting_read_topic_join_desc">Das Thema eines Kanals und wer es gesetzt hat, werden beim Betreten vorgelesen, auch wenn Ereignisse sonst nicht vorgelesen werden.</string>

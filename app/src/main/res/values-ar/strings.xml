@@ -272,6 +272,8 @@
     <string name="dnd_denied">لم يعد %1$s يتجاوز عدم الإزعاج.</string>
     <string name="dnd_list">يتجاوز عدم الإزعاج: %1$s</string>
     <string name="dnd_list_empty">لا أحد يتجاوز عدم الإزعاج.</string>
+    <string name="key_review_repeat">إعادة قراءة الرسالة المراجَعة</string>
+    <string name="key_review_copy">نسخ الرسالة المراجَعة</string>
     <string name="setting_speech_event_kinds">الأحداث التي تُقرأ</string>
     <string name="setting_read_topic_join">قراءة الموضوع عند الانضمام</string>
     <string name="setting_read_topic_join_desc">يُقرأ موضوع القناة ومن عيّنه عند انضمامك، حتى إن لم تُقرأ الأحداث.</string>

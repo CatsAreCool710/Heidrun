@@ -272,6 +272,8 @@
     <string name="dnd_denied">%1$s komt niet meer door Niet storen heen.</string>
     <string name="dnd_list">Komen door Niet storen: %1$s</string>
     <string name="dnd_list_empty">Niemand komt door Niet storen.</string>
+    <string name="key_review_repeat">Bekeken bericht opnieuw voorlezen</string>
+    <string name="key_review_copy">Bekeken bericht kopiëren</string>
     <string name="setting_speech_event_kinds">Voorgelezen gebeurtenissen</string>
     <string name="setting_read_topic_join">Onderwerp voorlezen bij binnenkomst</string>
     <string name="setting_read_topic_join_desc">Het onderwerp van een kanaal en wie het instelde worden voorgelezen als je binnenkomt, ook als gebeurtenissen niet worden voorgelezen.</string>

@@ -272,6 +272,8 @@
     <string name="dnd_denied">%1$s больше не проходит через «Не беспокоить».</string>
     <string name="dnd_list">Проходят через «Не беспокоить»: %1$s</string>
     <string name="dnd_list_empty">Никто не проходит через «Не беспокоить».</string>
+    <string name="key_review_repeat">Перечитать просматриваемое сообщение</string>
+    <string name="key_review_copy">Копировать просматриваемое сообщение</string>
     <string name="setting_speech_event_kinds">Читаемые вслух события</string>
     <string name="setting_read_topic_join">Читать тему при входе</string>
     <string name="setting_read_topic_join_desc">Тема канала и кто её задал читаются при входе, даже если события вслух не читаются.</string>

@@ -2502,7 +2502,16 @@
     <string name="vm_ev_has_quit_nohost">%1$s已退出</string>
     <string name="push_encrypted">加密消息</string>
     <string name="network_znc_push">设置推送通知</string>
-    <string name="network_znc_push_desc">Heydrun 会替你与 ZNC 沟通：询问 *status 已加载哪些模块，若未加载则为此网络加载 push 模块，并把设置发给它，这样在有人提到你或给你发私信时，即使 Heydrun 已关闭，ZNC 也能通过推送应用通知 Heydrun。ZNC 的回复显示在服务器缓冲区中。这些推送不像 soju 那样加密，因此 Heydrun 只发送是谁在哪里，从不发送消息内容。开启“在 ZNC 推送中显示消息内容”后也会发送消息。</string>
+    <string name="network_znc_push_desc">Heydrun 会替你与 ZNC 沟通：询问 *status 已加载哪些模块，若未加载则加载 push 模块，并把设置发给它，这样在有人提到你或给你发私信时，即使 Heydrun 已关闭，ZNC 也能通过推送应用通知 Heydrun。ZNC 的回复显示在服务器缓冲区中。这些推送不像 soju 那样加密，因此 Heydrun 只发送是谁在哪里，从不发送消息内容。开启“在 ZNC 推送中显示消息内容”后也会发送消息。</string>
+    <string name="network_znc_push_dialog_note">Heydrun 会询问 ZNC 的 *status 已加载哪些模块，必要时加载 push 模块并发送设置。ZNC 的回复显示在服务器缓冲区中。</string>
+    <string name="network_znc_push_mode_network">仅此网络</string>
+    <string name="network_znc_push_mode_network_desc">push 为此网络使用单独的设置。其他网络各自设置。</string>
+    <string name="network_znc_push_mode_user">此 ZNC 帐户的所有网络</string>
+    <string name="network_znc_push_mode_user_desc">为帐户中的所有网络一次设置，包括以后添加到 ZNC 的网络。模块不能同时以两种方式加载，因此为单个网络加载的副本会被卸载。</string>
+    <string name="network_znc_push_recommended">%1$s（推荐）</string>
+    <string name="network_znc_push_start">设置</string>
+    <string name="network_znc_push_now_network">已为此网络设置推送。</string>
+    <string name="network_znc_push_now_user">已为此 ZNC 帐户的所有网络设置推送。</string>
     <string name="push_znc_need_setting">请先在 设置 › IRC 中打开推送通知。</string>
     <string name="push_znc_asking">正在向推送应用请求地址；一收到回应就会设置 ZNC。</string>
     <string name="push_znc_sent">已为此网络设置 ZNC 的 push 模块。ZNC 的回复在服务器缓冲区中。</string>
@@ -2510,7 +2519,10 @@
     <string name="push_znc_loading">正在为此网络加载 ZNC 的 push 模块…</string>
     <string name="push_znc_load_failed">ZNC 无法加载 push 模块。ZNC 的回复：%1$s ZNC 上可能没有安装该模块；指南中的“通过 ZNC 推送通知”页面说明了安装方法。</string>
     <string name="push_znc_no_answer">ZNC 的回复与 Heydrun 预期的不同，因此没有做任何更改。手动设置的命令见指南中的“通过 ZNC 推送通知”页面。</string>
-    <string name="push_znc_user_wide">ZNC 的 push 模块是为整个 ZNC 帐户加载的，其设置由帐户中所有网络共享。没有做任何更改。若只想为此网络设置，请先用 /msg *status unloadmod --type=user push 卸载它。</string>
+    <string name="push_znc_user_wide">ZNC 的 push 模块是为整个 ZNC 帐户加载的，其设置由帐户中所有网络共享。没有做任何更改。请改选“此 ZNC 帐户的所有网络”，或先用 /msg *status unloadmod --type=user push 卸载它。</string>
+    <string name="push_znc_sent_user">已为你的 ZNC 帐户中的所有网络设置 push 模块。ZNC 的回复在服务器缓冲区中。</string>
+    <string name="push_znc_loading_user">正在为整个 ZNC 帐户加载 push 模块…</string>
+    <string name="push_znc_unload_elsewhere">以下网络未连接，它们各自的 push 模块可能仍在加载：%1$s。请逐个连接并在其中发送 /msg *status unloadmod --type=network push，否则可能会收到两次通知。</string>
     <string name="push_znc_mention">提到了你</string>
     <string name="push_znc_private">给你发了私信</string>
     <string name="setting_smart_filter">智能过滤</string>

@@ -2502,7 +2502,16 @@
     <string name="vm_ev_has_quit_nohost">%1$s se ha desconectado</string>
     <string name="push_encrypted">Mensaje cifrado</string>
     <string name="network_znc_push">Configurar notificaciones push</string>
-    <string name="network_znc_push_desc">Heydrun habla con ZNC por ti: pregunta a *status qué módulos están cargados, carga el módulo push para esta red si no lo está y le envía los ajustes, para que ZNC avise a Heydrun mediante tu app de push cuando te mencionen o te envíen un mensaje privado, aunque Heydrun esté cerrado. Las respuestas de ZNC aparecen en el búfer del servidor. Estos avisos no van cifrados como los de soju, así que Heydrun solo envía quién y dónde, nunca el mensaje. Con Mostrar el texto en ZNC push activado, también se envía el mensaje.</string>
+    <string name="network_znc_push_desc">Heydrun habla con ZNC por ti: pregunta a *status qué módulos están cargados, carga el módulo push si no lo está y le envía los ajustes, para que ZNC avise a Heydrun mediante tu app de push cuando te mencionen o te envíen un mensaje privado, aunque Heydrun esté cerrado. Las respuestas de ZNC aparecen en el búfer del servidor. Estos avisos no van cifrados como los de soju, así que Heydrun solo envía quién y dónde, nunca el mensaje. Con Mostrar el texto en ZNC push activado, también se envía el mensaje.</string>
+    <string name="network_znc_push_dialog_note">Heydrun preguntará a *status de ZNC qué módulos están cargados, cargará el módulo push si hace falta y le enviará los ajustes. Las respuestas de ZNC aparecen en el búfer del servidor.</string>
+    <string name="network_znc_push_mode_network">Solo esta red</string>
+    <string name="network_znc_push_mode_network_desc">Push tiene sus propios ajustes para esta red. Cada otra red se configura por separado.</string>
+    <string name="network_znc_push_mode_user">Todas las redes de esta cuenta de ZNC</string>
+    <string name="network_znc_push_mode_user_desc">Una sola configuración para todas las redes de la cuenta, también las que añadas a ZNC más tarde. Se descarga cualquier copia cargada para una sola red, porque el módulo no debe cargarse de las dos formas.</string>
+    <string name="network_znc_push_recommended">%1$s (recomendado)</string>
+    <string name="network_znc_push_start">Configurar</string>
+    <string name="network_znc_push_now_network">Push está configurado para esta red.</string>
+    <string name="network_znc_push_now_user">Push está configurado para todas las redes de esta cuenta de ZNC.</string>
     <string name="push_znc_need_setting">Primero activa Notificaciones push en Ajustes, IRC.</string>
     <string name="push_znc_asking">Pidiendo una dirección a tu app push; ZNC se configura en cuanto responda.</string>
     <string name="push_znc_sent">Se ha configurado el módulo push de ZNC para esta red. Las respuestas de ZNC están en el búfer del servidor.</string>
@@ -2510,7 +2519,10 @@
     <string name="push_znc_loading">Cargando el módulo push de ZNC para esta red…</string>
     <string name="push_znc_load_failed">ZNC no pudo cargar su módulo push. ZNC dijo: %1$s Puede que el módulo no esté instalado en ZNC; la página Notificaciones push con ZNC de la guía explica cómo instalarlo.</string>
     <string name="push_znc_no_answer">ZNC no respondió como Heydrun esperaba, así que no se cambió nada. La página Notificaciones push con ZNC de la guía tiene los comandos para configurarlo a mano.</string>
-    <string name="push_znc_user_wide">El módulo push de ZNC está cargado para toda tu cuenta de ZNC, así que sus ajustes los comparten todas sus redes. No se cambió nada. Para configurarlo solo para esta red, descárgalo antes con /msg *status unloadmod --type=user push.</string>
+    <string name="push_znc_user_wide">El módulo push de ZNC está cargado para toda tu cuenta de ZNC, así que sus ajustes los comparten todas sus redes. No se cambió nada. Elige Todas las redes de esta cuenta de ZNC, o descárgalo antes con /msg *status unloadmod --type=user push.</string>
+    <string name="push_znc_sent_user">Se ha configurado el módulo push de ZNC para todas las redes de tu cuenta. Las respuestas de ZNC están en el búfer del servidor.</string>
+    <string name="push_znc_loading_user">Cargando el módulo push de ZNC para toda tu cuenta…</string>
+    <string name="push_znc_unload_elsewhere">Estas redes no están conectadas, así que puede que su propia copia del módulo push siga cargada: %1$s. Conecta cada una y envía allí /msg *status unloadmod --type=network push, o puede que te avise dos veces.</string>
     <string name="push_znc_mention">Te mencionó</string>
     <string name="push_znc_private">Te envió un mensaje privado</string>
     <string name="setting_smart_filter">Filtro inteligente</string>

@@ -2502,7 +2502,16 @@
     <string name="vm_ev_has_quit_nohost">خرج %1$s</string>
     <string name="push_encrypted">رسالة مشفّرة</string>
     <string name="network_znc_push">إعداد الإشعارات الفورية</string>
-    <string name="network_znc_push_desc">يتواصل Heydrun مع ZNC نيابةً عنك: يسأل ‎*status عن الوحدات المحمّلة، ويحمّل وحدة push لهذه الشبكة إن لم تكن محمّلة، ويرسل إليها الإعدادات، كي يصل ZNC إلى Heydrun عبر تطبيق الإشعارات عند ذكرك أو إرسال رسالة خاصة إليك، حتى وHeydrun مغلق. تظهر ردود ZNC في مخزن الخادم. هذه الإشعارات غير مشفّرة كإشعارات soju، لذا لا يرسل Heydrun إلا من وأين، لا الرسالة. مع تفعيل «إظهار نص الرسالة في إشعارات ZNC» تُرسل الرسالة أيضًا.</string>
+    <string name="network_znc_push_desc">يتواصل Heydrun مع ZNC نيابةً عنك: يسأل ‎*status عن الوحدات المحمّلة، ويحمّل وحدة push إن لم تكن محمّلة، ويرسل إليها الإعدادات، كي يصل ZNC إلى Heydrun عبر تطبيق الإشعارات عند ذكرك أو إرسال رسالة خاصة إليك، حتى وHeydrun مغلق. تظهر ردود ZNC في مخزن الخادم. هذه الإشعارات غير مشفّرة كإشعارات soju، لذا لا يرسل Heydrun إلا من وأين، لا الرسالة. مع تفعيل «إظهار نص الرسالة في إشعارات ZNC» تُرسل الرسالة أيضًا.</string>
+    <string name="network_znc_push_dialog_note">سيسأل Heydrun ‏‎*status في ZNC عن الوحدات المحمّلة، ويحمّل وحدة push عند الحاجة، ويرسل إليها الإعدادات. تظهر ردود ZNC في مخزن الخادم.</string>
+    <string name="network_znc_push_mode_network">هذه الشبكة فقط</string>
+    <string name="network_znc_push_mode_network_desc">لوحدة push إعدادات خاصة بهذه الشبكة. تُعدّ كل شبكة أخرى على حدة.</string>
+    <string name="network_znc_push_mode_user">كل الشبكات على حساب ZNC هذا</string>
+    <string name="network_znc_push_mode_user_desc">إعداد واحد لكل شبكات الحساب، ومنها ما تضيفه إلى ZNC لاحقًا. تُزال أي نسخة محمّلة لشبكة واحدة، إذ لا يجوز تحميل الوحدة بالطريقتين.</string>
+    <string name="network_znc_push_recommended">%1$s (موصى به)</string>
+    <string name="network_znc_push_start">إعداد</string>
+    <string name="network_znc_push_now_network">تم إعداد الإشعارات لهذه الشبكة.</string>
+    <string name="network_znc_push_now_user">تم إعداد الإشعارات لكل الشبكات على حساب ZNC هذا.</string>
     <string name="push_znc_need_setting">فعّل الإشعارات الفورية من الإعدادات، IRC أولًا.</string>
     <string name="push_znc_asking">جارٍ طلب عنوان من تطبيق الإشعارات الفورية؛ يُعدّ ZNC فور الرد.</string>
     <string name="push_znc_sent">تم إعداد وحدة push في ZNC لهذه الشبكة. ردود ZNC في مخزن الخادم.</string>
@@ -2510,7 +2519,10 @@
     <string name="push_znc_loading">جارٍ تحميل وحدة push في ZNC لهذه الشبكة…</string>
     <string name="push_znc_load_failed">تعذّر على ZNC تحميل وحدة push. قال ZNC: %1$s قد لا تكون الوحدة مثبّتة على ZNC؛ تشرح صفحة «الإشعارات عبر ZNC» في الدليل كيفية تثبيتها.</string>
     <string name="push_znc_no_answer">لم يردّ ZNC كما توقّع Heydrun، فلم يُغيَّر شيء. في صفحة «الإشعارات عبر ZNC» في الدليل أوامر الإعداد يدويًا.</string>
-    <string name="push_znc_user_wide">وحدة push في ZNC محمّلة لحسابك كله، فإعداداتها مشتركة بين كل شبكاته. لم يُغيَّر شيء. لإعدادها لهذه الشبكة وحدها، أزل تحميلها أولًا بالأمر ‎/msg *status unloadmod --type=user push.</string>
+    <string name="push_znc_user_wide">وحدة push في ZNC محمّلة لحسابك كله، فإعداداتها مشتركة بين كل شبكاته. لم يُغيَّر شيء. اختر «كل الشبكات على حساب ZNC هذا» بدلًا من ذلك، أو أزل تحميلها أولًا بالأمر ‎/msg *status unloadmod --type=user push.</string>
+    <string name="push_znc_sent_user">تم إعداد وحدة push في ZNC لكل الشبكات على حسابك. ردود ZNC في مخزن الخادم.</string>
+    <string name="push_znc_loading_user">جارٍ تحميل وحدة push في ZNC لحسابك كله…</string>
+    <string name="push_znc_unload_elsewhere">هذه الشبكات غير متصلة، فقد تبقى نسختها من وحدة push محمّلة: %1$s. اتصل بكل منها وأرسل فيها ‎/msg *status unloadmod --type=network push، وإلا فقد تصلك الإشعارات مرتين.</string>
     <string name="push_znc_mention">ذكرك</string>
     <string name="push_znc_private">أرسل إليك رسالة خاصة</string>
     <string name="setting_smart_filter">المرشح الذكي</string>

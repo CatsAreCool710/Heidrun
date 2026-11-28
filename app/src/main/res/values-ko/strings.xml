@@ -2502,7 +2502,16 @@
     <string name="vm_ev_has_quit_nohost">%1$s이(가) 종료했습니다</string>
     <string name="push_encrypted">암호화된 메시지</string>
     <string name="network_znc_push">푸시 알림 설정</string>
-    <string name="network_znc_push_desc">Heydrun이 대신 ZNC와 대화합니다. *status에 어떤 모듈이 로드되었는지 묻고, 없으면 이 네트워크용 push 모듈을 로드한 뒤 설정을 보냅니다. 그러면 누군가 나를 언급하거나 개인 메시지를 보낼 때 Heydrun이 닫혀 있어도 ZNC가 푸시 앱을 통해 Heydrun에 알립니다. ZNC의 응답은 서버 버퍼에 표시됩니다. 이 알림은 soju처럼 암호화되지 않으므로 Heydrun은 누가 어디서인지만 보내고 메시지는 보내지 않습니다. ZNC 푸시에 메시지 내용 표시를 켜면 메시지도 보냅니다.</string>
+    <string name="network_znc_push_desc">Heydrun이 대신 ZNC와 대화합니다. *status에 어떤 모듈이 로드되었는지 묻고, 없으면 push 모듈을 로드한 뒤 설정을 보냅니다. 그러면 누군가 나를 언급하거나 개인 메시지를 보낼 때 Heydrun이 닫혀 있어도 ZNC가 푸시 앱을 통해 Heydrun에 알립니다. ZNC의 응답은 서버 버퍼에 표시됩니다. 이 알림은 soju처럼 암호화되지 않으므로 Heydrun은 누가 어디서인지만 보내고 메시지는 보내지 않습니다. ZNC 푸시에 메시지 내용 표시를 켜면 메시지도 보냅니다.</string>
+    <string name="network_znc_push_dialog_note">Heydrun은 ZNC의 *status에 로드된 모듈을 묻고, 필요하면 push 모듈을 로드한 뒤 설정을 보냅니다. ZNC의 응답은 서버 버퍼에 표시됩니다.</string>
+    <string name="network_znc_push_mode_network">이 네트워크만</string>
+    <string name="network_znc_push_mode_network_desc">push가 이 네트워크만의 설정을 갖습니다. 다른 네트워크는 각각 설정합니다.</string>
+    <string name="network_znc_push_mode_user">이 ZNC 계정의 모든 네트워크</string>
+    <string name="network_znc_push_mode_user_desc">계정의 모든 네트워크를 한 번에 설정하며, 나중에 ZNC에 추가하는 네트워크도 포함합니다. 모듈은 두 방식으로 함께 로드하면 안 되므로, 한 네트워크에만 로드된 것은 언로드합니다.</string>
+    <string name="network_znc_push_recommended">%1$s (권장)</string>
+    <string name="network_znc_push_start">설정</string>
+    <string name="network_znc_push_now_network">이 네트워크에 푸시가 설정되어 있습니다.</string>
+    <string name="network_znc_push_now_user">이 ZNC 계정의 모든 네트워크에 푸시가 설정되어 있습니다.</string>
     <string name="push_znc_need_setting">먼저 설정, IRC에서 푸시 알림을 켜세요.</string>
     <string name="push_znc_asking">푸시 앱에 주소를 요청하는 중입니다. 응답하면 바로 ZNC를 설정합니다.</string>
     <string name="push_znc_sent">이 네트워크의 ZNC push 모듈을 설정했습니다. ZNC의 응답은 서버 버퍼에 있습니다.</string>
@@ -2510,7 +2519,10 @@
     <string name="push_znc_loading">이 네트워크용 ZNC push 모듈을 로드하는 중…</string>
     <string name="push_znc_load_failed">ZNC가 push 모듈을 로드하지 못했습니다. ZNC 응답: %1$s ZNC에 모듈이 설치되지 않았을 수 있습니다. 설치 방법은 가이드의 ZNC를 통한 푸시 알림 페이지에 있습니다.</string>
     <string name="push_znc_no_answer">ZNC가 예상대로 응답하지 않아 아무것도 바꾸지 않았습니다. 직접 설정하는 명령은 가이드의 ZNC를 통한 푸시 알림 페이지에 있습니다.</string>
-    <string name="push_znc_user_wide">ZNC push 모듈이 ZNC 계정 전체에 로드되어 있어 설정이 모든 네트워크에 공유됩니다. 아무것도 바꾸지 않았습니다. 이 네트워크만 설정하려면 먼저 /msg *status unloadmod --type=user push로 언로드하세요.</string>
+    <string name="push_znc_user_wide">ZNC push 모듈이 ZNC 계정 전체에 로드되어 있어 설정이 모든 네트워크에 공유됩니다. 아무것도 바꾸지 않았습니다. 대신 이 ZNC 계정의 모든 네트워크를 고르거나, 먼저 /msg *status unloadmod --type=user push로 언로드하세요.</string>
+    <string name="push_znc_sent_user">ZNC 계정의 모든 네트워크에 push 모듈을 설정했습니다. ZNC의 응답은 서버 버퍼에 있습니다.</string>
+    <string name="push_znc_loading_user">ZNC 계정 전체에 push 모듈을 로드하는 중…</string>
+    <string name="push_znc_unload_elsewhere">다음 네트워크는 연결되어 있지 않아 각자의 push 모듈이 아직 로드되어 있을 수 있습니다: %1$s. 각각 연결해 /msg *status unloadmod --type=network push를 보내세요. 그러지 않으면 알림을 두 번 받을 수 있습니다.</string>
     <string name="push_znc_mention">나를 언급함</string>
     <string name="push_znc_private">개인 메시지를 보냄</string>
     <string name="setting_smart_filter">스마트 필터</string>

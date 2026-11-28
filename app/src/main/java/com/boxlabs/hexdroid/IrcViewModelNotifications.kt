@@ -317,12 +317,28 @@ fun IrcViewModel.networkForPushTarget(buffer: String): Pair<String, String>? {
 /**
  * The message_uri znc-push sends to: [endpoint] with the phone's [secret], the network and
  * znc-push's {context} and {nick}, which it fills in. {message} only with [withText]: the push
- * isn't encrypted, so the text is readable at the push server.
+ * isn't encrypted, so the text is readable at the push server. With [zncNetwork], for a load
+ * that covers the whole account, ZNC's {network} too, to tell its networks apart.
  */
-internal fun zncPushUri(endpoint: String, secret: String, netId: String, withText: Boolean = false): String {
+internal fun zncPushUri(endpoint: String, secret: String, netId: String, withText: Boolean = false, zncNetwork: Boolean = false): String {
     val sep = if ('?' in endpoint) "&" else "?"
     val net = java.net.URLEncoder.encode(netId, "UTF-8")
-    return endpoint + sep + "hxk=" + secret + "&hxn=" + net + "&c={context}&n={nick}" + if (withText) "&m={message}" else ""
+    return endpoint + sep + "hxk=" + secret + "&hxn=" + net + "&c={context}&n={nick}" +
+        (if (zncNetwork) "&zn={network}" else "") + if (withText) "&m={message}" else ""
+}
+
+/**
+ * The network a ZNC push is about: [netId], the profile it was set up from, or, for one set up
+ * for the whole account, the profile on that account with ZNC's network name [zncNetwork]. With
+ * none imported for it, [netId] with ZNC's name added, so it's still told apart.
+ */
+fun IrcViewModel.zncPushNetwork(netId: String, zncNetwork: String?): Pair<String, String> {
+    val nets = _state.value.networks
+    val base = nets.firstOrNull { it.id == netId }
+    val zn = zncNetwork?.takeIf { it.isNotBlank() && it != "(No network)" }
+    if (base == null || zn == null) return netId to networkDisplayName(netId)
+    val match = nets.firstOrNull { it.sameZncAccountAs(base) && it.bouncerNetworkName.equals(zn, ignoreCase = true) }
+    return match?.let { it.id to networkDisplayName(it.id) } ?: (netId to networkDisplayName(netId) + " – " + zn)
 }
 
 /**
@@ -331,7 +347,7 @@ internal fun zncPushUri(endpoint: String, secret: String, netId: String, withTex
  * message, since nothing encrypts it on the way. Once the phone has a push address, this asks
  * ZNC what's loaded and goes on from there (see [startZncPushSetup]).
  */
-fun IrcViewModel.setUpZncPush(netId: String) {
+fun IrcViewModel.setUpZncPush(netId: String, mode: ZncPushMode = ZncPushMode.NETWORK) {
     val say = { res: Int -> zncPushSay(netId, appContext.getString(res)) }
     if (runtimes[netId]?.client == null) { say(R.string.vm_not_connected); return }
     if (!_state.value.settings.webPushEnabled) { say(R.string.push_znc_need_setting); return }
@@ -339,11 +355,11 @@ fun IrcViewModel.setUpZncPush(netId: String) {
     val endpoint = pm.zncEndpoint(appContext)
     if (endpoint == null) {
         if (!pm.registerZnc(appContext)) { say(R.string.setting_webpush_no_distributor); return }
-        pendingZncPushSetup.add(netId)
+        pendingZncPushSetup[netId] = mode
         say(R.string.push_znc_asking)
         return
     }
-    startZncPushSetup(netId)
+    startZncPushSetup(netId, mode)
 }
 
 /**
@@ -355,9 +371,9 @@ fun IrcViewModel.setUpZncPush(netId: String) {
 fun IrcViewModel.onPushEndpointChanged() {
     if (!_state.value.settings.webPushEnabled) return
     if (com.boxlabs.hexdroid.push.WebPushManager.zncEndpoint(appContext) != null) {
-        for (netId in pendingZncPushSetup.toList()) {
+        for ((netId, mode) in pendingZncPushSetup.toMap()) {
             pendingZncPushSetup.remove(netId)
-            setUpZncPush(netId)
+            setUpZncPush(netId, mode)
         }
     }
     for (netId in runtimes.keys.toList()) maybeRegisterWebPush(netId)

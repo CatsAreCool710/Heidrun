@@ -2502,7 +2502,16 @@
     <string name="vm_ev_has_quit_nohost">%1$s отключился</string>
     <string name="push_encrypted">Зашифрованное сообщение</string>
     <string name="network_znc_push">Настроить push-уведомления</string>
-    <string name="network_znc_push_desc">Heydrun сам общается с ZNC: спрашивает у *status, какие модули загружены, при необходимости загружает модуль push для этой сети и отправляет ему настройки, чтобы ZNC мог достучаться до Heydrun через push-приложение, когда вас упоминают или пишут в личку, даже если Heydrun закрыт. Ответы ZNC видны в буфере сервера. Эти push не шифруются, как у soju, поэтому Heydrun отправляет только кто и где, без текста. С включённым «Показывать текст в push от ZNC» отправляется и текст.</string>
+    <string name="network_znc_push_desc">Heydrun сам общается с ZNC: спрашивает у *status, какие модули загружены, при необходимости загружает модуль push и отправляет ему настройки, чтобы ZNC мог достучаться до Heydrun через push-приложение, когда вас упоминают или пишут в личку, даже если Heydrun закрыт. Ответы ZNC видны в буфере сервера. Эти push не шифруются, как у soju, поэтому Heydrun отправляет только кто и где, без текста. С включённым «Показывать текст в push от ZNC» отправляется и текст.</string>
+    <string name="network_znc_push_dialog_note">Heydrun спросит у *status в ZNC, какие модули загружены, при необходимости загрузит модуль push и отправит ему настройки. Ответы ZNC появятся в буфере сервера.</string>
+    <string name="network_znc_push_mode_network">Только эта сеть</string>
+    <string name="network_znc_push_mode_network_desc">У push свои настройки для этой сети. Каждая другая сеть настраивается отдельно.</string>
+    <string name="network_znc_push_mode_user">Все сети этой учётной записи ZNC</string>
+    <string name="network_znc_push_mode_user_desc">Одна настройка для всех сетей учётной записи, в том числе добавленных в ZNC позже. Копия, загруженная для отдельной сети, выгружается, так как модуль нельзя загружать обоими способами.</string>
+    <string name="network_znc_push_recommended">%1$s (рекомендуется)</string>
+    <string name="network_znc_push_start">Настроить</string>
+    <string name="network_znc_push_now_network">Push настроен для этой сети.</string>
+    <string name="network_znc_push_now_user">Push настроен для всех сетей этой учётной записи ZNC.</string>
     <string name="push_znc_need_setting">Сначала включите push-уведомления в Настройки, IRC.</string>
     <string name="push_znc_asking">Запрашиваю адрес у push-приложения; ZNC настроится, как только оно ответит.</string>
     <string name="push_znc_sent">Модуль push в ZNC настроен для этой сети. Ответы ZNC — в буфере сервера.</string>
@@ -2510,7 +2519,10 @@
     <string name="push_znc_loading">Загружаю модуль push в ZNC для этой сети…</string>
     <string name="push_znc_load_failed">ZNC не смог загрузить модуль push. Ответ ZNC: %1$s Возможно, модуль не установлен в ZNC; как его установить, описано на странице руководства «Push-уведомления через ZNC».</string>
     <string name="push_znc_no_answer">ZNC ответил не так, как ожидал Heydrun, поэтому ничего не изменено. Команды для ручной настройки — на странице руководства «Push-уведомления через ZNC».</string>
-    <string name="push_znc_user_wide">Модуль push в ZNC загружен для всей учётной записи, поэтому его настройки общие для всех сетей. Ничего не изменено. Чтобы настроить его только для этой сети, сначала выгрузите его: /msg *status unloadmod --type=user push.</string>
+    <string name="push_znc_user_wide">Модуль push в ZNC загружен для всей учётной записи, поэтому его настройки общие для всех сетей. Ничего не изменено. Выберите «Все сети этой учётной записи ZNC» или сначала выгрузите его: /msg *status unloadmod --type=user push.</string>
+    <string name="push_znc_sent_user">Модуль push в ZNC настроен для всех сетей вашей учётной записи. Ответы ZNC — в буфере сервера.</string>
+    <string name="push_znc_loading_user">Загружаю модуль push в ZNC для всей учётной записи…</string>
+    <string name="push_znc_unload_elsewhere">Эти сети не подключены, поэтому их собственная копия модуля push может быть ещё загружена: %1$s. Подключитесь к каждой и отправьте там /msg *status unloadmod --type=network push, иначе уведомления могут приходить дважды.</string>
     <string name="push_znc_mention">Упомянул(а) вас</string>
     <string name="push_znc_private">Написал(а) вам лично</string>
     <string name="setting_smart_filter">Умный фильтр</string>

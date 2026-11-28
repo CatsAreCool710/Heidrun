@@ -334,6 +334,8 @@ fun IrcViewModel.saveEditingNetwork(profile: NetworkProfile, clientCertDraft: Cl
         // A soju netid belongs to the account and network it was learned for; pointing the
         // profile elsewhere drops it, or a rename seen on the old network would undo the edit.
         val stored = _state.value.networks.firstOrNull { it.id == profile.id }
+        // Set up push notifications sets this, maybe while the editor was open.
+        if (stored != null) updated = updated.copy(zncPushMode = stored.zncPushMode)
         if (stored != null && updated.bouncerNetworkId != null && (
                 stored.bouncerKind != updated.bouncerKind ||
                 !stored.host.equals(updated.host, ignoreCase = true) || stored.port != updated.port ||

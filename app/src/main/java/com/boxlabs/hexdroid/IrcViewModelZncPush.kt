@@ -27,7 +27,7 @@ import kotlinx.coroutines.launch
  * A ZNC push setup waiting on ZNC: first for *status ListMods, to see whether znc-push is
  * loaded and how, then, if it had to be loaded, for LoadMod's answer.
  */
-internal class ZncPushSetup {
+internal class ZncPushSetup(val mode: ZncPushMode) {
     enum class Phase { LISTING, LOADING }
     enum class Section { GLOBAL, USER, NETWORK }
     var phase = Phase.LISTING
@@ -55,10 +55,10 @@ internal fun IrcViewModel.zncPushSay(netId: String, text: String) {
  * Start setting up [netId]'s ZNC push module: ask *status which modules are loaded, and carry
  * on from its answer in [onZncPushSetupReply].
  */
-internal fun IrcViewModel.startZncPushSetup(netId: String) {
+internal fun IrcViewModel.startZncPushSetup(netId: String, mode: ZncPushMode) {
     val c = runtimes[netId]?.client ?: run { zncPushSay(netId, appContext.getString(R.string.vm_not_connected)); return }
     zncPushSetups.remove(netId)?.timer?.cancel()
-    val setup = ZncPushSetup()
+    val setup = ZncPushSetup(mode)
     zncPushSetups[netId] = setup
     zncPushSay(netId, appContext.getString(R.string.push_znc_checking))
     armZncPushTimer(netId, setup, ZNC_PUSH_NO_ANSWER_MS)
@@ -121,9 +121,10 @@ internal fun IrcViewModel.onZncPushSetupReply(netId: String, from: String, raw: 
     }
 }
 
-/** With what's loaded known: configure push, load it for this network first, or stop. */
+/** With what's loaded known: configure push, load it first, or stop. */
 private fun IrcViewModel.decideZncPush(netId: String, setup: ZncPushSetup) {
     setup.timer?.cancel()
+    if (setup.mode == ZncPushMode.USER) { decideZncPushForAccount(netId, setup); return }
     when {
         // Its settings are shared by every network on the account; changing them from here
         // would point all of them at this one.
@@ -155,7 +156,9 @@ private fun IrcViewModel.configureZncPush(netId: String, setup: ZncPushSetup) {
     val pm = com.boxlabs.hexdroid.push.WebPushManager
     val endpoint = pm.zncEndpoint(appContext) ?: return
     val s = _state.value.settings
-    val uri = zncPushUri(endpoint, pm.zncSecret(appContext), netId, withText = s.zncPushText)
+    val forAccount = setup.mode == ZncPushMode.USER
+    val uri = zncPushUri(endpoint, pm.zncSecret(appContext), netId, withText = s.zncPushText, zncNetwork = forAccount)
+    recordZncPushMode(netId, setup.mode)
     viewModelScope.launch {
         runCatching {
             c.privmsg("*push", "set message_uri $uri")
@@ -168,6 +171,61 @@ private fun IrcViewModel.configureZncPush(netId: String, setup: ZncPushSetup) {
             if (s.zncPushText) c.privmsg("*push", "set message_length ${s.zncPushTextLength.coerceIn(50, 1000)}")
             c.privmsg("*push", "set service url")
         }
-        zncPushSay(netId, appContext.getString(R.string.push_znc_sent))
+        zncPushSay(netId, appContext.getString(if (forAccount) R.string.push_znc_sent_user else R.string.push_znc_sent))
+    }
+}
+/**
+ * For the whole account: znc-push mustn't be loaded both ways, so the network's own copy goes,
+ * here and on the account's other connected networks; then push is configured, loaded for the
+ * account first if it isn't.
+ */
+private fun IrcViewModel.decideZncPushForAccount(netId: String, setup: ZncPushSetup) {
+    val c = runtimes[netId]?.client ?: run { zncPushSetups.remove(netId); return }
+    val nets = _state.value.networks
+    val here = nets.firstOrNull { it.id == netId }
+    val group = if (here == null) emptyList() else nets.filter { it.id != netId && it.sameZncAccountAs(here) }
+    // An explicit --type: without one, UnloadMod takes push's default, network, and with
+    // none loaded there just says so.
+    if (setup.loadedForNetwork) viewModelScope.launch { runCatching { c.privmsg("*status", "UnloadMod --type=network push") } }
+    val unreachable = mutableListOf<String>()
+    for (other in group) {
+        val oc = runtimes[other.id]?.client
+        if (oc != null && hasLiveConnection(other.id)) {
+            viewModelScope.launch { runCatching { oc.privmsg("*status", "UnloadMod --type=network push") } }
+        } else if (other.zncPushMode == ZncPushMode.NETWORK) {
+            unreachable += other.name
+        }
+    }
+    if (unreachable.isNotEmpty()) {
+        zncPushSay(netId, appContext.getString(R.string.push_znc_unload_elsewhere, unreachable.joinToString(", ")))
+    }
+    if (setup.loadedForUser) {
+        configureZncPush(netId, setup)
+    } else {
+        setup.phase = ZncPushSetup.Phase.LOADING
+        zncPushSay(netId, appContext.getString(R.string.push_znc_loading_user))
+        armZncPushTimer(netId, setup, ZNC_PUSH_NO_ANSWER_MS)
+        viewModelScope.launch { runCatching { c.privmsg("*status", "LoadMod --type=user push") } }
+    }
+}
+
+/**
+ * Remember how push was set up: for the account, on every profile of it; for one network, on
+ * that one, and an account-wide mark left on the others goes, as there's no such load now.
+ */
+private fun IrcViewModel.recordZncPushMode(netId: String, mode: ZncPushMode) {
+    viewModelScope.launch {
+        val nets = _state.value.networks
+        val here = nets.firstOrNull { it.id == netId } ?: return@launch
+        val updated = nets.map { n ->
+            when {
+                n.id == netId -> n.copy(zncPushMode = mode)
+                !n.sameZncAccountAs(here) -> n
+                mode == ZncPushMode.USER -> n.copy(zncPushMode = ZncPushMode.USER)
+                n.zncPushMode == ZncPushMode.USER -> n.copy(zncPushMode = ZncPushMode.NONE)
+                else -> n
+            }
+        }
+        if (updated != nets) repo.saveNetworks(updated)
     }
 }

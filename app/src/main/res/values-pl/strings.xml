@@ -2502,7 +2502,16 @@
     <string name="vm_ev_has_quit_nohost">%1$s rozłączył się</string>
     <string name="push_encrypted">Zaszyfrowana wiadomość</string>
     <string name="network_znc_push">Skonfiguruj powiadomienia push</string>
-    <string name="network_znc_push_desc">Heydrun rozmawia z ZNC za ciebie: pyta *status, które moduły są załadowane, w razie potrzeby ładuje moduł push dla tej sieci i wysyła mu ustawienia, aby ZNC docierał do Heydrun przez aplikację push, gdy ktoś cię wspomni lub wyśle prywatną wiadomość, nawet gdy Heydrun jest zamknięty. Odpowiedzi ZNC pojawiają się w buforze serwera. Te powiadomienia nie są szyfrowane jak w soju, więc Heydrun wysyła tylko kto i gdzie, nigdy treści. Z włączonym Pokazuj treść w pushu ZNC wysyłana jest też wiadomość.</string>
+    <string name="network_znc_push_desc">Heydrun rozmawia z ZNC za ciebie: pyta *status, które moduły są załadowane, w razie potrzeby ładuje moduł push i wysyła mu ustawienia, aby ZNC docierał do Heydrun przez aplikację push, gdy ktoś cię wspomni lub wyśle prywatną wiadomość, nawet gdy Heydrun jest zamknięty. Odpowiedzi ZNC pojawiają się w buforze serwera. Te powiadomienia nie są szyfrowane jak w soju, więc Heydrun wysyła tylko kto i gdzie, nigdy treści. Z włączonym Pokazuj treść w pushu ZNC wysyłana jest też wiadomość.</string>
+    <string name="network_znc_push_dialog_note">Heydrun zapyta *status ZNC, które moduły są załadowane, w razie potrzeby załaduje moduł push i wyśle mu ustawienia. Odpowiedzi ZNC pojawią się w buforze serwera.</string>
+    <string name="network_znc_push_mode_network">Tylko ta sieć</string>
+    <string name="network_znc_push_mode_network_desc">Push ma własne ustawienia dla tej sieci. Każdą inną sieć konfiguruje się osobno.</string>
+    <string name="network_znc_push_mode_user">Wszystkie sieci tego konta ZNC</string>
+    <string name="network_znc_push_mode_user_desc">Jedna konfiguracja dla wszystkich sieci konta, także tych dodanych później do ZNC. Kopia załadowana dla jednej sieci jest wyładowywana, bo modułu nie wolno ładować na oba sposoby.</string>
+    <string name="network_znc_push_recommended">%1$s (zalecane)</string>
+    <string name="network_znc_push_start">Skonfiguruj</string>
+    <string name="network_znc_push_now_network">Push jest skonfigurowany dla tej sieci.</string>
+    <string name="network_znc_push_now_user">Push jest skonfigurowany dla wszystkich sieci tego konta ZNC.</string>
     <string name="push_znc_need_setting">Najpierw włącz Powiadomienia push w Ustawienia, IRC.</string>
     <string name="push_znc_asking">Proszę aplikację push o adres; ZNC zostanie skonfigurowany, gdy odpowie.</string>
     <string name="push_znc_sent">Moduł push ZNC jest skonfigurowany dla tej sieci. Odpowiedzi ZNC są w buforze serwera.</string>
@@ -2510,7 +2519,10 @@
     <string name="push_znc_loading">Ładuję moduł push ZNC dla tej sieci…</string>
     <string name="push_znc_load_failed">ZNC nie mógł załadować modułu push. ZNC odpowiedział: %1$s Moduł może nie być zainstalowany w ZNC; strona Powiadomienia push przez ZNC w przewodniku wyjaśnia, jak go zainstalować.</string>
     <string name="push_znc_no_answer">ZNC nie odpowiedział tak, jak oczekiwał Heydrun, więc nic nie zmieniono. Strona Powiadomienia push przez ZNC w przewodniku zawiera polecenia do ręcznej konfiguracji.</string>
-    <string name="push_znc_user_wide">Moduł push ZNC jest załadowany dla całego konta ZNC, więc jego ustawienia dotyczą wszystkich sieci. Nic nie zmieniono. Aby skonfigurować go tylko dla tej sieci, najpierw go wyładuj: /msg *status unloadmod --type=user push.</string>
+    <string name="push_znc_user_wide">Moduł push ZNC jest załadowany dla całego konta ZNC, więc jego ustawienia dotyczą wszystkich sieci. Nic nie zmieniono. Wybierz zamiast tego Wszystkie sieci tego konta ZNC albo najpierw go wyładuj: /msg *status unloadmod --type=user push.</string>
+    <string name="push_znc_sent_user">Moduł push ZNC jest skonfigurowany dla wszystkich sieci konta ZNC. Odpowiedzi ZNC są w buforze serwera.</string>
+    <string name="push_znc_loading_user">Ładuję moduł push ZNC dla całego konta…</string>
+    <string name="push_znc_unload_elsewhere">Te sieci nie są połączone, więc ich własna kopia modułu push może być nadal załadowana: %1$s. Połącz każdą i wyślij tam /msg *status unloadmod --type=network push, inaczej powiadomienia mogą przychodzić podwójnie.</string>
     <string name="push_znc_mention">Wspomniał(a) o tobie</string>
     <string name="push_znc_private">Wysłał(a) ci prywatną wiadomość</string>
     <string name="setting_smart_filter">Inteligentny filtr</string>

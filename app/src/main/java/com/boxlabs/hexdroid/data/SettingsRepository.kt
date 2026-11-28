@@ -871,6 +871,9 @@ class SettingsRepository(private val ctx: Context) {
                             com.boxlabs.hexdroid.ZncPlayback.valueOf(o.optString("zncPlayback", "MISSED"))
                         }.getOrDefault(com.boxlabs.hexdroid.ZncPlayback.MISSED),
                         zncClearAfterPlayback = o.optBoolean("zncClearAfterPlayback", false),
+                        zncPushMode = runCatching {
+                            com.boxlabs.hexdroid.ZncPushMode.valueOf(o.optString("zncPushMode", "NONE"))
+                        }.getOrDefault(com.boxlabs.hexdroid.ZncPushMode.NONE),
                         tlsTofuFingerprint = o.optString("tlsTofuFingerprint", "").takeIf { it.isNotBlank() },
                         tlsAcceptedIdentities = run {
                             val arr = o.optJSONArray("tlsAcceptedIdentities") ?: return@run emptySet()
@@ -996,6 +999,7 @@ class SettingsRepository(private val ctx: Context) {
             if (!n.bouncerClientId.isNullOrBlank()) o.put("bouncerClientId", n.bouncerClientId)
             o.put("zncPlayback", n.zncPlayback.name)
             o.put("zncClearAfterPlayback", n.zncClearAfterPlayback)
+            o.put("zncPushMode", n.zncPushMode.name)
             if (n.tlsTofuFingerprint != null) o.put("tlsTofuFingerprint", n.tlsTofuFingerprint)
             o.put("tlsHostnameGrace", n.tlsHostnameGrace)
             if (n.tlsAcceptedIdentities.isNotEmpty()) {
@@ -1741,6 +1745,8 @@ data class NetworkProfile(
     val zncPlayback: com.boxlabs.hexdroid.ZncPlayback = com.boxlabs.hexdroid.ZncPlayback.MISSED,
     /** Clear ZNC's copy of each buffer once it's been played here. */
     val zncClearAfterPlayback: Boolean = false,
+    /** How Set up push notifications last set up ZNC's push module for this network. */
+    val zncPushMode: com.boxlabs.hexdroid.ZncPushMode = com.boxlabs.hexdroid.ZncPushMode.NONE,
     /**
      * Primary TOFU fingerprint (SHA-256, colon-separated hex). Null until learned on the first
      * connect with [allowInvalidCerts]; once set, a different certificate aborts the connection.

@@ -28,6 +28,8 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
@@ -77,6 +79,7 @@ import com.boxlabs.hexdroid.connection.ProxyType
 import com.boxlabs.hexdroid.connection.ProxyConfig
 import androidx.compose.ui.res.stringResource
 import com.boxlabs.hexdroid.R
+import com.boxlabs.hexdroid.sameZncAccountAs
 
 /**
  * One page of the network editor. Order here is the order shown in the rail and hub.
@@ -117,7 +120,7 @@ fun NetworkEditScreen(
     /** Turn Ergo's always-on on or off for a connected network. */
     onSetAlwaysOn: (networkId: String, on: Boolean) -> Unit = { _, _ -> },
     /** Set up ZNC's push module for a connected network. */
-    onSetUpZncPush: (networkId: String) -> Unit = {},
+    onSetUpZncPush: (networkId: String, mode: com.boxlabs.hexdroid.ZncPushMode) -> Unit = { _, _ -> },
     /** Pin this phone's certificate on soju for SASL EXTERNAL. */
     onPinSojuCert: (networkId: String) -> Unit = {},
 ) {
@@ -932,9 +935,10 @@ fun NetworkEditScreen(
                 // ZNC has no Web Push, but its push module can post to this phone's push app.
                 val isZnc = serverType == com.boxlabs.hexdroid.ServerType.ZNC ||
                     (serverType == com.boxlabs.hexdroid.ServerType.DETECT && liveConn?.detectedBouncer == "ZNC")
+                var zncPushChoosing by rememberSaveable { mutableStateOf(false) }
                 if (isZnc && liveConn?.connected == true) {
                     OutlinedButton(
-                        onClick = { onSetUpZncPush(n0.id) },
+                        onClick = { zncPushChoosing = true },
                         modifier = Modifier.padding(top = 8.dp).focusHighlight(RoundedCornerShape(50)),
                     ) { Text(stringResource(R.string.network_znc_push)) }
                     Text(
@@ -942,6 +946,20 @@ fun NetworkEditScreen(
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
+                    when (state.networks.firstOrNull { it.id == n0.id }?.zncPushMode) {
+                        com.boxlabs.hexdroid.ZncPushMode.NETWORK -> stringResource(R.string.network_znc_push_now_network)
+                        com.boxlabs.hexdroid.ZncPushMode.USER -> stringResource(R.string.network_znc_push_now_user)
+                        else -> null
+                    }?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
+                    if (zncPushChoosing) {
+                        // More than one network from this ZNC account here: one load covers them all.
+                        val accountNets = state.networks.count { it.sameZncAccountAs(n0) }
+                        ZncPushModeDialog(
+                            recommendAccount = accountNets > 1,
+                            onDismiss = { zncPushChoosing = false },
+                            onSetUp = { mode -> zncPushChoosing = false; onSetUpZncPush(n0.id, mode) },
+                        )
+                    }
                 }
                 // soju can remember this phone's certificate for logging in, once logged in by SASL.
                 if (liveConn?.connected == true && liveConn.sojuClientCert && liveConn.myAccount != null) {
@@ -1915,4 +1933,61 @@ private fun EcdsaKeyPanel(networkId: String) {
             modifier = Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(50)),
         ) { Text(stringResource(R.string.netedit_ecdsa_copy)) }
     }
+}
+
+/**
+ * Set up push notifications' choice: ZNC's push module for this network alone, or loaded once
+ * for the ZNC account, covering all its networks, those added later too.
+ */
+@Composable
+private fun ZncPushModeDialog(
+    recommendAccount: Boolean,
+    onDismiss: () -> Unit,
+    onSetUp: (com.boxlabs.hexdroid.ZncPushMode) -> Unit,
+) {
+    var mode by rememberSaveable {
+        mutableStateOf(if (recommendAccount) com.boxlabs.hexdroid.ZncPushMode.USER else com.boxlabs.hexdroid.ZncPushMode.NETWORK)
+    }
+    val accountLabel = stringResource(R.string.network_znc_push_mode_user)
+    val choices = listOf(
+        Triple(com.boxlabs.hexdroid.ZncPushMode.NETWORK, stringResource(R.string.network_znc_push_mode_network), stringResource(R.string.network_znc_push_mode_network_desc)),
+        Triple(com.boxlabs.hexdroid.ZncPushMode.USER,
+            if (recommendAccount) stringResource(R.string.network_znc_push_recommended, accountLabel) else accountLabel,
+            stringResource(R.string.network_znc_push_mode_user_desc)),
+    )
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.network_znc_push)) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(stringResource(R.string.network_znc_push_dialog_note))
+                Column(Modifier.selectableGroup()) {
+                    choices.forEach { (value, label, desc) ->
+                        Row(
+                            Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(16.dp))
+                                .selectable(selected = mode == value, role = Role.RadioButton) { mode = value }
+                                .padding(vertical = 8.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            RadioButton(selected = mode == value, onClick = null)
+                            Column(Modifier.padding(start = 12.dp)) {
+                                Text(label)
+                                Text(desc, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = { onSetUp(mode) }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
+                Text(stringResource(R.string.network_znc_push_start))
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
+                Text(stringResource(android.R.string.cancel))
+            }
+        },
+    )
 }

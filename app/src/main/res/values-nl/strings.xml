@@ -2502,7 +2502,16 @@
     <string name="vm_ev_has_quit_nohost">%1$s is vertrokken</string>
     <string name="push_encrypted">Versleuteld bericht</string>
     <string name="network_znc_push">Pushmeldingen instellen</string>
-    <string name="network_znc_push_desc">Heydrun praat voor je met ZNC: het vraagt *status welke modules geladen zijn, laadt de push-module voor dit netwerk als dat nog niet zo is en stuurt haar de instellingen, zodat ZNC Heydrun via je push-app bereikt als je genoemd wordt of een privébericht krijgt, ook als Heydrun dicht is. De antwoorden van ZNC staan in de serverbuffer. Deze pushes zijn niet versleuteld zoals die van soju, dus Heydrun stuurt alleen wie en waar, nooit het bericht. Met Berichttekst tonen in ZNC-push aan gaat het bericht ook mee.</string>
+    <string name="network_znc_push_desc">Heydrun praat voor je met ZNC: het vraagt *status welke modules geladen zijn, laadt de push-module als dat nog niet zo is en stuurt haar de instellingen, zodat ZNC Heydrun via je push-app bereikt als je genoemd wordt of een privébericht krijgt, ook als Heydrun dicht is. De antwoorden van ZNC staan in de serverbuffer. Deze pushes zijn niet versleuteld zoals die van soju, dus Heydrun stuurt alleen wie en waar, nooit het bericht. Met Berichttekst tonen in ZNC-push aan gaat het bericht ook mee.</string>
+    <string name="network_znc_push_dialog_note">Heydrun vraagt *status van ZNC welke modules geladen zijn, laadt zo nodig de push-module en stuurt haar de instellingen. De antwoorden van ZNC staan in de serverbuffer.</string>
+    <string name="network_znc_push_mode_network">Alleen dit netwerk</string>
+    <string name="network_znc_push_mode_network_desc">Push krijgt eigen instellingen voor dit netwerk. Elk ander netwerk stel je apart in.</string>
+    <string name="network_znc_push_mode_user">Alle netwerken van dit ZNC-account</string>
+    <string name="network_znc_push_mode_user_desc">Eén keer instellen voor alle netwerken van het account, ook die je later aan ZNC toevoegt. Een kopie die voor één netwerk geladen is, wordt ontladen, want de module mag niet op beide manieren geladen zijn.</string>
+    <string name="network_znc_push_recommended">%1$s (aanbevolen)</string>
+    <string name="network_znc_push_start">Instellen</string>
+    <string name="network_znc_push_now_network">Push is ingesteld voor dit netwerk.</string>
+    <string name="network_znc_push_now_user">Push is ingesteld voor alle netwerken van dit ZNC-account.</string>
     <string name="push_znc_need_setting">Zet eerst Pushmeldingen aan onder Instellingen, IRC.</string>
     <string name="push_znc_asking">Je push-app om een adres vragen; ZNC wordt ingesteld zodra die antwoordt.</string>
     <string name="push_znc_sent">De push-module van ZNC is ingesteld voor dit netwerk. De antwoorden van ZNC staan in de serverbuffer.</string>
@@ -2510,7 +2519,10 @@
     <string name="push_znc_loading">De push-module van ZNC laden voor dit netwerk…</string>
     <string name="push_znc_load_failed">ZNC kon zijn push-module niet laden. ZNC zei: %1$s De module is misschien niet op ZNC geïnstalleerd; de pagina Pushmeldingen via ZNC in de handleiding legt uit hoe.</string>
     <string name="push_znc_no_answer">ZNC antwoordde niet zoals Heydrun verwachtte, dus er is niets veranderd. De pagina Pushmeldingen via ZNC in de handleiding heeft de commando\'s om het met de hand te doen.</string>
-    <string name="push_znc_user_wide">De push-module van ZNC is geladen voor je hele ZNC-account, dus de instellingen gelden voor alle netwerken erop. Er is niets veranderd. Om het alleen voor dit netwerk in te stellen, ontlaad je het eerst met /msg *status unloadmod --type=user push.</string>
+    <string name="push_znc_user_wide">De push-module van ZNC is geladen voor je hele ZNC-account, dus de instellingen gelden voor alle netwerken erop. Er is niets veranderd. Kies in plaats daarvan Alle netwerken van dit ZNC-account, of ontlaad het eerst met /msg *status unloadmod --type=user push.</string>
+    <string name="push_znc_sent_user">De push-module van ZNC is ingesteld voor alle netwerken van je ZNC-account. De antwoorden van ZNC staan in de serverbuffer.</string>
+    <string name="push_znc_loading_user">De push-module van ZNC laden voor je hele ZNC-account…</string>
+    <string name="push_znc_unload_elsewhere">Deze netwerken zijn niet verbonden, dus hun eigen push-module is misschien nog geladen: %1$s. Verbind elk en stuur daar /msg *status unloadmod --type=network push, anders krijg je misschien alles dubbel.</string>
     <string name="push_znc_mention">Heeft je genoemd</string>
     <string name="push_znc_private">Heeft je een privébericht gestuurd</string>
     <string name="setting_smart_filter">Slim filter</string>

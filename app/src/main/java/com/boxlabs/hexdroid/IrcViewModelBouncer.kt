@@ -89,6 +89,13 @@ internal fun NetworkProfile.bouncerAccount(): String {
     return raw.substringBefore('/').substringBefore('@').lowercase(Locale.ROOT)
 }
 
+/**
+ * True when [other] reaches the same ZNC account: same host, port and account. The kind isn't
+ * compared, as a ZNC found by detection is stored as an IRC server.
+ */
+internal fun NetworkProfile.sameZncAccountAs(other: NetworkProfile): Boolean =
+    host.equals(other.host, ignoreCase = true) && port == other.port && bouncerAccount() == other.bouncerAccount()
+
 /** True when [other] is a profile for the same bouncer account: same kind, host, port and account. */
 private fun NetworkProfile.sameBouncerAs(other: NetworkProfile): Boolean =
     bouncerKind == other.bouncerKind && host.equals(other.host, ignoreCase = true) && port == other.port &&

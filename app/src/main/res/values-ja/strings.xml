@@ -2502,7 +2502,16 @@
     <string name="vm_ev_has_quit_nohost">%1$s が終了しました</string>
     <string name="push_encrypted">暗号化されたメッセージ</string>
     <string name="network_znc_push">プッシュ通知を設定</string>
-    <string name="network_znc_push_desc">Heydrun が代わりに ZNC とやり取りします。*status に読み込み済みのモジュールを尋ね、未読み込みならこのネットワーク用に push モジュールを読み込み、設定を送ります。これで、メンションや個人メッセージがあったとき、Heydrun を閉じていても ZNC がプッシュアプリ経由で Heydrun に届けます。ZNC の応答はサーバーバッファーに表示されます。この通知は soju のように暗号化されないため、Heydrun が送るのは誰がどこでかだけで、本文は送りません。「ZNC プッシュにメッセージ本文を表示」をオンにすると本文も送られます。</string>
+    <string name="network_znc_push_desc">Heydrun が代わりに ZNC とやり取りします。*status に読み込み済みのモジュールを尋ね、未読み込みなら push モジュールを読み込み、設定を送ります。これで、メンションや個人メッセージがあったとき、Heydrun を閉じていても ZNC がプッシュアプリ経由で Heydrun に届けます。ZNC の応答はサーバーバッファーに表示されます。この通知は soju のように暗号化されないため、Heydrun が送るのは誰がどこでかだけで、本文は送りません。「ZNC プッシュにメッセージ本文を表示」をオンにすると本文も送られます。</string>
+    <string name="network_znc_push_dialog_note">Heydrun は ZNC の *status に読み込み済みのモジュールを尋ね、必要なら push モジュールを読み込み、設定を送ります。ZNC の応答はサーバーバッファーに表示されます。</string>
+    <string name="network_znc_push_mode_network">このネットワークのみ</string>
+    <string name="network_znc_push_mode_network_desc">push はこのネットワーク専用の設定を持ちます。ほかのネットワークはそれぞれ設定します。</string>
+    <string name="network_znc_push_mode_user">この ZNC アカウントのすべてのネットワーク</string>
+    <string name="network_znc_push_mode_user_desc">アカウントのすべてのネットワークを 1 回で設定し、後から ZNC に追加したものも含みます。モジュールを両方の方法で読み込んではいけないため、1 つのネットワーク用に読み込まれたものは解除します。</string>
+    <string name="network_znc_push_recommended">%1$s (おすすめ)</string>
+    <string name="network_znc_push_start">設定</string>
+    <string name="network_znc_push_now_network">このネットワークにプッシュを設定済みです。</string>
+    <string name="network_znc_push_now_user">この ZNC アカウントのすべてのネットワークにプッシュを設定済みです。</string>
     <string name="push_znc_need_setting">先に 設定 › IRC で プッシュ通知 をオンにしてください。</string>
     <string name="push_znc_asking">プッシュアプリにアドレスを要求しています。応答があり次第 ZNC を設定します。</string>
     <string name="push_znc_sent">このネットワークの ZNC push モジュールを設定しました。ZNC の応答はサーバーバッファーにあります。</string>
@@ -2510,7 +2519,10 @@
     <string name="push_znc_loading">このネットワーク用に ZNC の push モジュールを読み込んでいます…</string>
     <string name="push_znc_load_failed">ZNC は push モジュールを読み込めませんでした。ZNC の応答: %1$s ZNC にモジュールがインストールされていない可能性があります。インストール方法はガイドの「ZNC 経由のプッシュ通知」にあります。</string>
     <string name="push_znc_no_answer">ZNC が想定どおりに応答しなかったため、何も変更していません。手動で設定するコマンドはガイドの「ZNC 経由のプッシュ通知」にあります。</string>
-    <string name="push_znc_user_wide">ZNC の push モジュールはアカウント全体に読み込まれているため、設定はすべてのネットワークで共有されます。何も変更していません。このネットワークだけに設定するには、先に /msg *status unloadmod --type=user push で解除してください。</string>
+    <string name="push_znc_user_wide">ZNC の push モジュールはアカウント全体に読み込まれているため、設定はすべてのネットワークで共有されます。何も変更していません。代わりに「この ZNC アカウントのすべてのネットワーク」を選ぶか、先に /msg *status unloadmod --type=user push で解除してください。</string>
+    <string name="push_znc_sent_user">ZNC アカウントのすべてのネットワーク用に push モジュールを設定しました。ZNC の応答はサーバーバッファーにあります。</string>
+    <string name="push_znc_loading_user">ZNC アカウント全体に push モジュールを読み込んでいます…</string>
+    <string name="push_znc_unload_elsewhere">次のネットワークは接続されていないため、それぞれの push モジュールがまだ読み込まれている可能性があります: %1$s。各ネットワークに接続し、そこで /msg *status unloadmod --type=network push を送ってください。そうしないと通知が二重に届くことがあります。</string>
     <string name="push_znc_mention">あなたに言及しました</string>
     <string name="push_znc_private">個人メッセージを送りました</string>
     <string name="setting_smart_filter">スマートフィルター</string>

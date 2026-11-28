@@ -354,6 +354,12 @@ enum class ServerType(val isBouncer: Boolean, val kind: BouncerKind) {
 enum class ZncPlayback { OFF, MISSED, ALL }
 
 /**
+ * How ZNC's push module was set up from Heydrun for a network: not at all, loaded for that
+ * network alone, or loaded once for the whole ZNC account, which covers all its networks.
+ */
+enum class ZncPushMode { NONE, NETWORK, USER }
+
+/**
  * Machine-readable cause of a disconnect, so reasons can be translated.
  * [IrcEvent.Disconnected].
  */

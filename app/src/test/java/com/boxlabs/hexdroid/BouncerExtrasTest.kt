@@ -46,6 +46,14 @@ class BouncerExtrasTest {
     }
 
     @Test
+    fun zncPushUriForTheWholeAccountAsksForZncsNetwork() {
+        assertEquals(
+            "https://push.example/up?hxk=k&hxn=n&c={context}&n={nick}&zn={network}",
+            zncPushUri("https://push.example/up", "k", "n", zncNetwork = true),
+        )
+    }
+
+    @Test
     fun zncPushUriAsksForNoMessage() {
         assertFalse("{message}" in zncPushUri("https://push.example/up", "k", "n"))
     }

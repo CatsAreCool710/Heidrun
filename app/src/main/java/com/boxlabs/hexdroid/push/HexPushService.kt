@@ -26,6 +26,7 @@ import com.boxlabs.hexdroid.networkForPushTarget
 import com.boxlabs.hexdroid.onPushEndpointChanged
 import com.boxlabs.hexdroid.stripIrcFormatting
 import com.boxlabs.hexdroid.vibrateForHighlight
+import com.boxlabs.hexdroid.zncPushNetwork
 import org.unifiedpush.android.connector.FailedReason
 import org.unifiedpush.android.connector.PushService
 import org.unifiedpush.android.connector.data.PushEndpoint
@@ -128,13 +129,14 @@ class HexPushService : PushService() {
             ?.let { com.boxlabs.hexdroid.stripIrcFormatting(it).take(1000) }
         val body = text ?: getString(if (isChannel) com.boxlabs.hexdroid.R.string.push_znc_mention else com.boxlabs.hexdroid.R.string.push_znc_private)
         val netId = fields["hxn"].orEmpty()
-        val net = if (netId.isNotEmpty()) netId to zncNetworkName(netId) else null
+        val net = if (netId.isNotEmpty()) zncNetwork(netId, fields["zn"]) else null
         notifyMessage(from, if (isChannel) context else from, body, null, policy, net)
     }
 
-    private fun zncNetworkName(netId: String): String {
-        val vm = (applicationContext as? com.boxlabs.hexdroid.HexDroidApp)?.ircViewModelOrNull ?: return ""
-        return runCatching { vm.networkDisplayName(netId) }.getOrDefault("")
+    /** The network id and name a ZNC push belongs to; [zncNetwork] is ZNC's name, for a load covering the account. */
+    private fun zncNetwork(netId: String, zncNetwork: String?): Pair<String, String> {
+        val vm = (applicationContext as? com.boxlabs.hexdroid.HexDroidApp)?.ircViewModelOrNull ?: return netId to (zncNetwork ?: "")
+        return runCatching { vm.zncPushNetwork(netId, zncNetwork) }.getOrDefault(netId to "")
     }
 
     /**

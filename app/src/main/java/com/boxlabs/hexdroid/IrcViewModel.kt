@@ -791,7 +791,7 @@ class IrcViewModel(
         java.util.concurrent.ConcurrentHashMap()
 
     /** Networks waiting for ZNC's push endpoint before their push module can be set up. */
-    internal val pendingZncPushSetup: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
+    internal val pendingZncPushSetup: MutableMap<String, ZncPushMode> = java.util.concurrent.ConcurrentHashMap()
 
     /** ZNC push setups waiting on ZNC's answers, by network. */
     internal val zncPushSetups: MutableMap<String, ZncPushSetup> = java.util.concurrent.ConcurrentHashMap()

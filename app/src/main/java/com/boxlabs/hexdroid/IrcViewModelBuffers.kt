@@ -1422,7 +1422,7 @@ internal fun IrcViewModel.append(
     // The Links list: live links, ours too when asked for, encrypted ones only as they're logged.
     if (readSettings.collectLinks && !isHistory && !staleLive && from != null &&
         (!isFromMe || readSettings.collectOwnLinks) && mayShareDecrypted(encryption, readSettings.logEncrypted)) {
-        recordLinks(bufferKey, from, text, ts, msgId)
+        recordLinks(bufferKey, from, text, ts, msgId, toScripts = mayShareDecrypted(encryption, readSettings.scriptsReadEncrypted))
     }
     // A frame round the screen for a mention or private message, in any conversation.
     if (readSettings.flashOnMention && !dndQuiet && AppVisibility.isForeground && !isHistory && !staleLive &&

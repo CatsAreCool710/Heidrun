@@ -45,14 +45,14 @@ internal fun withLink(list: List<LinkEntry>, entry: LinkEntry, max: Int = MAX_LI
     (list.filterNot { it.url == entry.url } + entry).takeLast(max)
 
 /** Notes the links in a live line from [from], when collecting links is on. */
-internal fun IrcViewModel.recordLinks(bufferKey: String, from: String, text: String, timeMs: Long, msgId: String?) {
+internal fun IrcViewModel.recordLinks(bufferKey: String, from: String, text: String, timeMs: Long, msgId: String?, toScripts: Boolean = true) {
     val urls = com.boxlabs.hexdroid.ui.messageUrls(text).toList()
     if (urls.isEmpty()) return
     val netId = splitKey(bufferKey).first
     for (url in urls) {
         _state.update { st -> st.copy(links = withLink(st.links, LinkEntry(netId, bufferKey, from, url, text, timeMs, msgId))) }
-        // URL for scripts, with $url.
-        runCatching {
+        // URL for scripts, with $url; an encrypted line's only when scripts may read those.
+        if (toScripts) runCatching {
             scriptEngine.dispatch("URL", com.boxlabs.hexdroid.script.EventData(
                 network = netId, buffer = splitKey(bufferKey).second, from = from, text = text,
                 fields = mapOf("url" to url),

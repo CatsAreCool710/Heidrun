@@ -510,7 +510,9 @@ private suspend fun IrcViewModel.runSingleInput(
                     append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_say_usage), isLocal = true, doNotify = false)
                     return
                 }
-                runInput(if (text.startsWith("/")) "/$text" else text, aliasDepth, currentKey, fromUser, pasteConfirmed)
+                // Escaped by the same test the send path uses, so formatting codes in front of a
+                // slash (as /np's song title might carry) can't turn the text into a command.
+                runInput(SlashInput.escapeIfCommand(text), aliasDepth, currentKey, fromUser, pasteConfirmed)
                 return
             }
 

@@ -29,6 +29,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
@@ -92,7 +93,7 @@ fun BubbleChat(
                     modifier = Modifier.weight(1f),
                     maxLines = 1,
                 )
-                IconButton(onClick = onOpenApp) {
+                IconButton(onClick = onOpenApp, modifier = Modifier.focusHighlight(CircleShape)) {
                     Icon(Icons.Filled.OpenInFull, contentDescription = stringResource(R.string.bubble_open_app))
                 }
             }
@@ -123,7 +124,7 @@ fun BubbleChat(
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
                     keyboardActions = KeyboardActions(onSend = { send() }),
                 )
-                IconButton(onClick = { send() }, enabled = text.isNotBlank()) {
+                IconButton(onClick = { send() }, enabled = text.isNotBlank(), modifier = Modifier.focusHighlight(CircleShape)) {
                     Icon(Icons.AutoMirrored.Filled.Send, contentDescription = stringResource(R.string.bubble_send))
                 }
             }

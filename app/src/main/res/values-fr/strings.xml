@@ -272,6 +272,8 @@
     <string name="dnd_denied">%1$s ne passe plus malgré Ne pas déranger.</string>
     <string name="dnd_list">Passent malgré Ne pas déranger : %1$s</string>
     <string name="dnd_list_empty">Personne ne passe malgré Ne pas déranger.</string>
+    <string name="setting_scripts_speak">Les scripts peuvent parler</string>
+    <string name="setting_scripts_speak_desc">Le speak d\'un script dit par exemple « à vous de jouer » via le lecteur d\'écran ou la voix de Heydrun, quelques lignes au plus, tant que Heydrun est ouvert et Ne pas déranger désactivé.</string>
     <string name="setting_voice_rate">Vitesse de la voix</string>
     <string name="setting_voice_pitch">Hauteur de la voix</string>
     <string name="setting_voice_rate_desc">1 est la valeur normale. Aussi /ttsrate et /ttspitch.</string>

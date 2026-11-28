@@ -272,6 +272,8 @@
     <string name="dnd_denied">%1$s kommt nicht mehr durch Nicht stören.</string>
     <string name="dnd_list">Kommen durch Nicht stören: %1$s</string>
     <string name="dnd_list_empty">Niemand kommt durch Nicht stören.</string>
+    <string name="setting_scripts_speak">Skripte dürfen sprechen</string>
+    <string name="setting_scripts_speak_desc">Das speak eines Skripts sagt etwa „du bist dran“ über den Screenreader oder Heydruns Stimme, höchstens ein paar Zeilen auf einmal, solange Heydrun offen und Nicht stören aus ist.</string>
     <string name="setting_voice_rate">Sprechtempo</string>
     <string name="setting_voice_pitch">Tonhöhe</string>
     <string name="setting_voice_rate_desc">1 ist normal. Auch /ttsrate und /ttspitch.</string>

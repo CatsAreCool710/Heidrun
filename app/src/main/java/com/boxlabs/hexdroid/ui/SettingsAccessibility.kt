@@ -170,6 +170,11 @@ if (s.speechEngine == SpeechEngine.TEXT_TO_SPEECH) item(key = "voice_rate") {
         Text(stringResource(R.string.setting_voice_rate_desc), style = MaterialTheme.typography.bodySmall)
     }
 }
+item(key = "scripts_speak") {
+    SettingToggle(stringResource(R.string.setting_scripts_speak), s.scriptsCanSpeak, description = stringResource(R.string.setting_scripts_speak_desc)) {
+        onUpdate { copy(scriptsCanSpeak = !scriptsCanSpeak) }
+    }
+}
 item(key = "announce_other") {
     Column(Modifier.fillMaxWidth()) {
         SettingToggle(stringResource(R.string.setting_announce_other), s.announceOtherConversations, description = stringResource(R.string.setting_announce_other_desc)) {

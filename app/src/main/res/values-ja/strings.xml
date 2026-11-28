@@ -272,6 +272,8 @@
     <string name="dnd_denied">%1$s はおやすみモード中は通知されなくなりました。</string>
     <string name="dnd_list">おやすみモード中も通知: %1$s</string>
     <string name="dnd_list_empty">おやすみモード中に通知される人はいません。</string>
+    <string name="setting_scripts_speak">スクリプトの読み上げを許可</string>
+    <string name="setting_scripts_speak_desc">スクリプトの speak が「あなたの番です」などをスクリーンリーダーか Heydrun の音声で読み上げます。一度に数行まで、Heydrun が開いていておやすみモードがオフのときだけです。</string>
     <string name="setting_voice_rate">音声の速さ</string>
     <string name="setting_voice_pitch">音声の高さ</string>
     <string name="setting_voice_rate_desc">1 が標準です。/ttsrate と /ttspitch でも変更できます。</string>

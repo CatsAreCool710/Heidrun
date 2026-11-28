@@ -506,6 +506,7 @@ class SettingsRepository(private val ctx: Context) {
                 speechIgnore = o.optJSONArray("speechIgnore")?.let { arr ->
                     (0 until arr.length()).mapNotNull { i -> arr.optString(i).takeIf { it.isNotBlank() } }
                 } ?: emptyList(),
+                scriptsCanSpeak = o.optBoolean("scriptsCanSpeak", true),
                 dndUntilMs = o.optLong("dndUntilMs", 0L).coerceAtLeast(0L),
                 dndAwayNow = o.optBoolean("dndAwayNow", false),
                 dndSetAway = o.optBoolean("dndSetAway", false),
@@ -696,6 +697,7 @@ class SettingsRepository(private val ctx: Context) {
         o.put("speechRate", s.speechRate.toDouble())
         o.put("speechPitch", s.speechPitch.toDouble())
         o.put("speechIgnore", JSONArray(s.speechIgnore))
+        o.put("scriptsCanSpeak", s.scriptsCanSpeak)
         o.put("dndUntilMs", s.dndUntilMs)
         o.put("dndAwayNow", s.dndAwayNow)
         o.put("dndSetAway", s.dndSetAway)

@@ -478,6 +478,48 @@ fun IrcViewModel.scriptToast(message: String) {
     }
 }
 
+/**
+ * A script's `speak`: said while Heydrun is open, Scripts can speak is on and Do not disturb is
+ * off, a few lines at a time at most so a script can't chatter. [interrupt] stops what's being
+ * said first.
+ */
+fun IrcViewModel.scriptSpeak(text: String, interrupt: Boolean) {
+    val s = _state.value.settings
+    if (!s.scriptsCanSpeak || dndActive() || !AppVisibility.isForeground) return
+    if (!scriptSpeechAllowed(System.currentTimeMillis())) return
+    val line = stripIrcFormatting(text).take(500)
+    android.os.Handler(android.os.Looper.getMainLooper()).post {
+        if (interrupt) stopSpeaking()
+        speakNow(line)
+    }
+}
+
+/** A script's `stfu`. */
+fun IrcViewModel.scriptStopSpeaking() {
+    android.os.Handler(android.os.Looper.getMainLooper()).post { stopSpeaking() }
+}
+
+/** A script's `dnd on | off | <minutes>`. */
+fun IrcViewModel.scriptDnd(arg: String) {
+    val until = when {
+        arg.equals("on", ignoreCase = true) -> DND_UNTIL_OFF
+        arg.equals("off", ignoreCase = true) -> null
+        else -> arg.toLongOrNull()?.takeIf { it in 1..10_080 }?.let { System.currentTimeMillis() + it * 60_000L } ?: return
+    }
+    android.os.Handler(android.os.Looper.getMainLooper()).post { setDnd(until) }
+}
+
+/** Script speech: at most [SCRIPT_SPEECH_BURST] lines in any [SCRIPT_SPEECH_WINDOW_MS]. */
+private fun IrcViewModel.scriptSpeechAllowed(nowMs: Long): Boolean = synchronized(scriptSpeechTimes) {
+    while (scriptSpeechTimes.isNotEmpty() && nowMs - scriptSpeechTimes.first() > SCRIPT_SPEECH_WINDOW_MS) scriptSpeechTimes.removeFirst()
+    if (scriptSpeechTimes.size >= SCRIPT_SPEECH_BURST) return false
+    scriptSpeechTimes.addLast(nowMs)
+    true
+}
+
+private const val SCRIPT_SPEECH_BURST = 5
+private const val SCRIPT_SPEECH_WINDOW_MS = 5_000L
+
 /** Read-only display metrics for the script `$screen.*` capability (see HexDroidScriptHost). */
 fun IrcViewModel.scriptScreenInfo(key: String): String {
     val cfg = appContext.resources.configuration
@@ -487,6 +529,13 @@ fun IrcViewModel.scriptScreenInfo(key: String): String {
         "height" -> cfg.screenHeightDp.toString()
         "tv" -> if ((cfg.uiMode and android.content.res.Configuration.UI_MODE_TYPE_MASK) ==
             android.content.res.Configuration.UI_MODE_TYPE_TELEVISION) "1" else "0"
+        // A screen reader (or other spoken feedback) is on, so a script can describe more.
+        "reader" -> if ((appContext.getSystemService(android.content.Context.ACCESSIBILITY_SERVICE) as? android.view.accessibility.AccessibilityManager)
+            ?.isTouchExplorationEnabled == true) "1" else "0"
+        "dnd" -> if (dndActive()) "1" else "0"
+        // 0 when the system's Remove animations is on.
+        "motion" -> if (android.provider.Settings.Global.getFloat(appContext.contentResolver,
+            android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f) "0" else "1"
         else -> ""
     }
 }

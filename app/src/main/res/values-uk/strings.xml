@@ -272,6 +272,8 @@
     <string name="dnd_denied">%1$s більше не проходить крізь «Не турбувати».</string>
     <string name="dnd_list">Проходять крізь «Не турбувати»: %1$s</string>
     <string name="dnd_list_empty">Ніхто не проходить крізь «Не турбувати».</string>
+    <string name="setting_scripts_speak">Скрипти можуть говорити</string>
+    <string name="setting_scripts_speak_desc">Команда speak скрипта промовляє, наприклад, «ваш хід» через програму зчитування або голос Heydrun, не більше кількох рядків поспіль, поки Heydrun відкритий і «Не турбувати» вимкнено.</string>
     <string name="setting_voice_rate">Швидкість голосу</string>
     <string name="setting_voice_pitch">Висота голосу</string>
     <string name="setting_voice_rate_desc">1 — звичайно. Також /ttsrate і /ttspitch.</string>

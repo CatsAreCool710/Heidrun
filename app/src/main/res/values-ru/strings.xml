@@ -272,6 +272,8 @@
     <string name="dnd_denied">%1$s больше не проходит через «Не беспокоить».</string>
     <string name="dnd_list">Проходят через «Не беспокоить»: %1$s</string>
     <string name="dnd_list_empty">Никто не проходит через «Не беспокоить».</string>
+    <string name="setting_scripts_speak">Скрипты могут говорить</string>
+    <string name="setting_scripts_speak_desc">Команда speak скрипта произносит, например, «ваш ход» через программу чтения или голос Heydrun, не больше нескольких строк подряд, пока Heydrun открыт и «Не беспокоить» выключен.</string>
     <string name="setting_voice_rate">Скорость голоса</string>
     <string name="setting_voice_pitch">Высота голоса</string>
     <string name="setting_voice_rate_desc">1 — обычно. Также /ttsrate и /ttspitch.</string>

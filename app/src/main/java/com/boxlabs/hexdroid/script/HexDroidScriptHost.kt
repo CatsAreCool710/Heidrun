@@ -26,6 +26,7 @@ import com.boxlabs.hexdroid.scriptActiveBuffer
 import com.boxlabs.hexdroid.scriptActiveNetwork
 import com.boxlabs.hexdroid.scriptAgeCapability
 import com.boxlabs.hexdroid.scriptAppCommand
+import com.boxlabs.hexdroid.scriptDnd
 import com.boxlabs.hexdroid.scriptEcho
 import com.boxlabs.hexdroid.scriptMediaPick
 import com.boxlabs.hexdroid.scriptMediaSource
@@ -39,6 +40,8 @@ import com.boxlabs.hexdroid.scriptScreenInfo
 import com.boxlabs.hexdroid.scriptSendMessage
 import com.boxlabs.hexdroid.scriptSendRaw
 import com.boxlabs.hexdroid.scriptSetting
+import com.boxlabs.hexdroid.scriptSpeak
+import com.boxlabs.hexdroid.scriptStopSpeaking
 import com.boxlabs.hexdroid.scriptToast
 import com.boxlabs.hexdroid.scriptUnregisterLauncher
 import com.boxlabs.hexdroid.scriptUploadCacheDir
@@ -206,6 +209,15 @@ class HexDroidScriptHost(
             // for almost all their user-facing status ("Joined the table", "Table keyed…", "Only the
             // host deals"), so leaving it unhandled made those flows look dead. Rejoin the split words.
             "toast" -> args.joinToString(" ").takeIf { it.isNotBlank() }?.let { vm.scriptToast(it) }
+            // `speak [-i] <text>`: said through the user's speech output; -i interrupts first.
+            "speak" -> {
+                val interrupt = args.firstOrNull() == "-i"
+                val text = (if (interrupt) args.drop(1) else args).joinToString(" ")
+                if (text.isNotBlank()) vm.scriptSpeak(text, interrupt)
+            }
+            "stfu" -> vm.scriptStopSpeaking()
+            // `dnd on | off | <minutes>`: Heydrun's Do not disturb.
+            "dnd" -> vm.scriptDnd(args.firstOrNull().orEmpty())
             // `sidebar add <id> <command> <label words…>` a script-contributed launcher.
             // `sidebar remove <id>` — drop it.
             "sidebar" -> when (args.getOrNull(0)) {

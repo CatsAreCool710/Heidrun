@@ -268,6 +268,8 @@ val SETTINGS_SEARCH_INDEX: List<SettingsSearchEntry> = listOf(
         descRes = R.string.setting_flash_mention_desc, keywords = "flash visual deaf hard of hearing mention alert screen"),
     SettingsSearchEntry(R.string.setting_speech_symbols, SettingsCategory.ACCESSIBILITY,
         descRes = R.string.setting_speech_symbols_desc, keywords = "emoji symbols names braille"),
+    SettingsSearchEntry(R.string.setting_scripts_speak, SettingsCategory.ACCESSIBILITY,
+        descRes = R.string.setting_scripts_speak_desc, keywords = "scripts speak speech games voice tts"),
     SettingsSearchEntry(R.string.setting_speech_brief, SettingsCategory.ACCESSIBILITY,
         descRes = R.string.setting_speech_brief_desc, keywords = "brief short verbosity braille display concise"),
     SettingsSearchEntry(R.string.setting_units_in_full, SettingsCategory.ACCESSIBILITY,

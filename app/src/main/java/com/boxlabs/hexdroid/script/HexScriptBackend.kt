@@ -123,7 +123,7 @@ class HexScriptBackend : ScriptBackend {
         "LOAD", "TEXT", "ACTION", "INPUT", "NUMERIC", "JOIN", "PART", "QUIT", "KICK", "MODE", "NICK",
         "NOTICE", "CONNECT", "DISCONNECT", "OP", "DEOP", "VOICE", "DEVOICE", "HELP", "DEHELP",
         "BAN", "UNBAN", "RAWMODE", "TOPIC", "INVITE", "CTCP", "CTCPREPLY", "SNOTICE", "NOTIFY",
-        "UNOTIFY", "APPACTIVE", "FILERCVD", "FILESENT",
+        "UNOTIFY", "APPACTIVE", "FILERCVD", "FILESENT", "SPEAK",
     )
 
     private fun filterMatches(block: HexBlock, text: String): Boolean {
@@ -265,7 +265,7 @@ class HexScriptBackend : ScriptBackend {
             "signal" -> { val a = expand(raw, env).trim().split(' '); if (a.isNotEmpty()) cb.raiseEvent("SIGNAL:${a[0].uppercase()}", emptyMap(), a.drop(1)) }
             "timer" -> doTimer(raw, env)
             "log", "debug" -> cb.log(expand(raw, env))
-            "toast", "decorate", "action", "sidebar" -> cb.uiIntent(verb, expand(raw, env).trim().split(' '))
+            "toast", "decorate", "action", "sidebar", "speak", "stfu", "dnd" -> cb.uiIntent(verb, expand(raw, env).trim().split(' '))
             "http.get" -> doHttp(raw, env, post = false)
             "http.post" -> doHttp(raw, env, post = true)
             "media.pick" -> doMediaPick(raw, env)

@@ -99,6 +99,8 @@ class IrcViewModel(
     internal var autoAwayJob: Job? = null
     /** Networks marked away by Do not disturb, which are the only ones it marks back. */
     internal val dndAwayNets: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
+    /** When scripts last spoke, for their rate limit. */
+    internal val scriptSpeechTimes = ArrayDeque<Long>()
     /** Ends a timed Do not disturb. */
     internal var dndEndJob: Job? = null
     /** Auto-away is in effect: the app has been in the background long enough. */

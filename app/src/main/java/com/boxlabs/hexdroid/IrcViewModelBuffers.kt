@@ -1369,7 +1369,13 @@ internal fun IrcViewModel.append(
         // are always read.
         val always = isConnAlert || isCommandResult || effectiveHighlight
         if (always || !speechBusy(bufferKey)) {
-            announceForScreenReader(speechFor(from, text, isAction, ts, encryption, unencrypted), bufferKey)
+            val spoken = speechFor(from, text, isAction, ts, encryption, unencrypted)
+            // A script's SPEAK handler may reword it or keep it quiet; an encrypted line only
+            // reaches it when scripts may read encrypted messages.
+            val said = if (mayShareDecrypted(encryption, readSettings.scriptsReadEncrypted))
+                scriptEngine.onSpeak(splitKey(bufferKey).first, splitKey(bufferKey).second, from, spoken, isPrivate)
+            else com.boxlabs.hexdroid.script.TextResult(spoken, false)
+            if (!said.halted && said.text.isNotBlank()) announceForScreenReader(said.text, bufferKey)
         }
     }
     // Whether a notification with a sound will be posted for this line, so nothing else sounds too.

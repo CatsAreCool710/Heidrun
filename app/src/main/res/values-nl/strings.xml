@@ -675,7 +675,7 @@
     <string name="network_sasl_mechanism_label">Mechanisme</string>
     <string name="network_sasl_username_label">Gebruikersnaam (authcid)</string>
     <string name="network_sasl_password_label">Wachtwoord</string>
-    <string name="network_sasl_recommended_for_bouncers">Aanbevolen voor bouncers — laat het gebruikersnaamveld leeg om de bouncergebruikersnaam uit het gedeelte Algemeen hierboven te gebruiken.</string>
+    <string name="network_sasl_recommended_for_bouncers">Aanbevolen voor bouncers. Laat de gebruikersnaam leeg om de bouncer-gebruikersnaam uit Verbinding hierboven te gebruiken.</string>
     <string name="network_cert_format_label">Certificaatformaat</string>
     <string name="network_cert_format_pem">PEM (.pem/.crt/.cer)</string>
     <string name="network_cert_format_crt_key">CRT + KEY (.crt/.key)</string>

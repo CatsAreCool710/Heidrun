@@ -675,7 +675,7 @@
     <string name="network_sasl_mechanism_label">Механизм</string>
     <string name="network_sasl_username_label">Имя пользователя (authcid)</string>
     <string name="network_sasl_password_label">Пароль</string>
-    <string name="network_sasl_recommended_for_bouncers">Рекомендуется для bouncer\'ов — оставьте поле имени пользователя пустым, чтобы использовать имя пользователя bouncer\'а из раздела «Общие» выше.</string>
+    <string name="network_sasl_recommended_for_bouncers">Рекомендуется для баунсеров. Оставьте имя пользователя пустым, чтобы использовать имя баунсера из раздела «Подключение» выше.</string>
     <string name="network_cert_format_label">Формат сертификата</string>
     <string name="network_cert_format_pem">PEM (.pem/.crt/.cer)</string>
     <string name="network_cert_format_crt_key">CRT + KEY (.crt/.key)</string>

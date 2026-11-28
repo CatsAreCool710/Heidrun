@@ -662,7 +662,7 @@
     <string name="network_sasl_mechanism_label">Mechanism</string>
     <string name="network_sasl_username_label">Username (authcid)</string>
     <string name="network_sasl_password_label">Password</string>
-    <string name="network_sasl_recommended_for_bouncers">Recommended for bouncers (leave the username field blank to use the bouncer username from the General section above.)</string>
+    <string name="network_sasl_recommended_for_bouncers">Recommended for bouncers. Leave the username blank to use the bouncer username, in Connection above.</string>
     <string name="network_cert_format_label">Certificate format</string>
     <string name="network_cert_format_pem">PEM (.pem/.crt/.cer)</string>
     <string name="network_cert_format_crt_key">CRT + KEY (.crt/.key)</string>

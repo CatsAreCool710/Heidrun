@@ -675,7 +675,7 @@
     <string name="network_sasl_mechanism_label">机制</string>
     <string name="network_sasl_username_label">用户名 (authcid)</string>
     <string name="network_sasl_password_label">密码</string>
-    <string name="network_sasl_recommended_for_bouncers">推荐用于 bouncer — 留空用户名字段以使用上方\"常规\"部分的 bouncer 用户名。</string>
+    <string name="network_sasl_recommended_for_bouncers">推荐用于 bouncer。用户名留空即可使用上方“连接”中的 bouncer 用户名。</string>
     <string name="network_cert_format_label">证书格式</string>
     <string name="network_cert_format_pem">PEM (.pem/.crt/.cer)</string>
     <string name="network_cert_format_crt_key">CRT + KEY (.crt/.key)</string>

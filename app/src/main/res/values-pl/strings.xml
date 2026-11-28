@@ -675,7 +675,7 @@
     <string name="network_sasl_mechanism_label">Mechanizm</string>
     <string name="network_sasl_username_label">Nazwa użytkownika (authcid)</string>
     <string name="network_sasl_password_label">Hasło</string>
-    <string name="network_sasl_recommended_for_bouncers">Zalecane dla bouncerów — pozostaw pole nazwy użytkownika puste, aby użyć nazwy użytkownika bouncera z sekcji „Ogólne” powyżej.</string>
+    <string name="network_sasl_recommended_for_bouncers">Zalecane dla bouncerów. Zostaw nazwę użytkownika pustą, aby użyć nazwy z bouncera w sekcji Połączenie powyżej.</string>
     <string name="network_cert_format_label">Format certyfikatu</string>
     <string name="network_cert_format_pem">PEM (.pem/.crt/.cer)</string>
     <string name="network_cert_format_crt_key">CRT + KEY (.crt/.key)</string>

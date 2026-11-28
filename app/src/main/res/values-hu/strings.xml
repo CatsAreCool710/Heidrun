@@ -675,7 +675,7 @@
     <string name="network_sasl_mechanism_label">Eljárás</string>
     <string name="network_sasl_username_label">Felhasználónév (authcid)</string>
     <string name="network_sasl_password_label">Jelszó</string>
-    <string name="network_sasl_recommended_for_bouncers">Bouncerekhez javasolt (A fenti Általános részben lévő bouncer felhasználónév használatához, hagyd üresen a felhasználónév mezőt.)</string>
+    <string name="network_sasl_recommended_for_bouncers">Bouncerekhez ajánlott. Hagyd üresen a felhasználónevet, hogy a fenti Kapcsolat részben megadott bouncer-felhasználónevet használja.</string>
     <string name="network_cert_format_label">Tanúsítvány formátum</string>
     <string name="network_cert_format_pem">PEM (.pem/.crt/.cer)</string>
     <string name="network_cert_format_crt_key">CRT + KEY (.crt/.key)</string>

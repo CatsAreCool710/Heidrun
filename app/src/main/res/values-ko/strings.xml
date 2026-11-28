@@ -675,7 +675,7 @@
     <string name="network_sasl_mechanism_label">메커니즘</string>
     <string name="network_sasl_username_label">사용자 이름 (authcid)</string>
     <string name="network_sasl_password_label">비밀번호</string>
-    <string name="network_sasl_recommended_for_bouncers">바운서에 권장 — 사용자 이름 필드를 비워두면 위의 \"일반\" 섹션의 바운서 사용자 이름이 사용됩니다.</string>
+    <string name="network_sasl_recommended_for_bouncers">바운서에 권장합니다. 사용자 이름을 비워 두면 위의 연결에 있는 바운서 사용자 이름을 씁니다.</string>
     <string name="network_cert_format_label">인증서 형식</string>
     <string name="network_cert_format_pem">PEM (.pem/.crt/.cer)</string>
     <string name="network_cert_format_crt_key">CRT + KEY (.crt/.key)</string>

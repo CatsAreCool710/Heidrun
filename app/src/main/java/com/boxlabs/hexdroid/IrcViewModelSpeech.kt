@@ -18,8 +18,6 @@
 
 package com.boxlabs.hexdroid
 
-import android.content.Context
-import android.view.accessibility.AccessibilityManager
 import com.boxlabs.hexdroid.data.ChannelSpeech
 import java.util.Locale
 
@@ -151,11 +149,4 @@ internal fun IrcViewModel.speechCommand(cmd: String, args: String, currentKey: S
         }
         else -> null
     }
-}
-
-/** Stops what Heydrun's voice is saying, and asks the screen reader to stop too. */
-internal fun IrcViewModel.stopSpeaking() {
-    runCatching { ttsSpeaker.stop() }
-    val manager = appContext.getSystemService(Context.ACCESSIBILITY_SERVICE) as? AccessibilityManager
-    if (manager?.isEnabled == true) runCatching { manager.interrupt() }
 }

@@ -3200,9 +3200,14 @@ fun startAddNetwork() {
     /** A recent error, for debug reports. */
     internal class DebugError(val timeMs: Long, val netId: String, val text: String)
 
-    /** Stops text-to-speech and drops what's waiting, as when the app goes to the background. */
+    /**
+     * Stops text-to-speech and drops what's waiting, as when the app goes to the background, and
+     * asks the screen reader to stop too (/stfu, a script's stfu, the Stop speaking key).
+     */
     fun stopSpeaking() {
         ttsSpeaker.stop()
+        val manager = appContext.getSystemService(Context.ACCESSIBILITY_SERVICE) as? android.view.accessibility.AccessibilityManager
+        if (manager?.isEnabled == true) runCatching { manager.interrupt() }
     }
 
     override fun onCleared() {

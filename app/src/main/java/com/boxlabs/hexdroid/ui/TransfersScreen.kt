@@ -338,9 +338,12 @@ private fun TransferCard(
                     LinearProgressIndicator(modifier = Modifier.fillMaxWidth().clearAndSetSemantics {})
                 }
 
-                val progressSpoken = if (!unitsInFull) null else when {
+                // "1.2 MB of 3.4 MB, 35%", never "slash"; the units are words only with the setting on.
+                val sizeSpoken: (Long) -> String = { if (unitsInFull) spokenBytes(it) else formatBytes(it) }
+                val progressSpoken = when {
                     total > 0 -> stringResource(R.string.transfers_progress_spoken,
-                        spokenBytes(transferred), spokenBytes(total), "${"%.1f".format(pct)}%")
+                        sizeSpoken(transferred), sizeSpoken(total), "${"%.1f".format(pct)}%")
+                    !unitsInFull -> null
                     incoming -> spokenBytes(transferred)
                     else -> stringResource(R.string.transfers_sent, spokenBytes(transferred))
                 }

@@ -1214,6 +1214,9 @@
     <string name="about_tagline">アクセシブルで、作り込みすぎた Android 用 IRC クライアント</string>
     <string name="about_support_title">ドキュメント &amp; サポート</string>
     <string name="about_support_desc">Heydrun のガイドとヘルプはウェブサイトにあります。</string>
+    <string name="about_dev_title">開発中です</string>
+    <string name="about_dev_body">Heydrun は頻繁に変わります。思いどおりに動かないところや、英語や翻訳でわかりにくい、または誤った言い回しがあるかもしれません。見つけたことをぜひ報告してください。</string>
+    <string name="about_ai_body">Heydrun の多くは AI コーディングツール（主に Claude）で書かれています。指示しているのはメンテナーで、毎日スクリーンリーダーを使うプログラマーです。AI のコードはすべて取り込む前に確認しています。AI で作られたソフトウェアが合わない方も、まったく問題ありません。</string>
     <string name="about_credits_title">貢献者</string>
     <string name="about_credits_contribute">貢献しませんか？</string>
     <string name="about_doc_getting_started">はじめに</string>

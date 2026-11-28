@@ -1214,6 +1214,9 @@
     <string name="about_tagline">접근성 좋고 과하게 설계된 Android용 IRC 클라이언트</string>
     <string name="about_support_title">문서 &amp; 지원</string>
     <string name="about_support_desc">Heydrun 가이드와 도움말은 웹사이트에 있습니다.</string>
+    <string name="about_dev_title">아직 개발 중</string>
+    <string name="about_dev_body">Heydrun은 빠르게 바뀝니다. 일부 기능이 예상대로 작동하지 않거나, 영어나 번역의 일부 문구가 불분명하거나 틀릴 수 있습니다. 발견한 내용을 알려 주세요.</string>
+    <string name="about_ai_body">Heydrun의 상당 부분은 AI 코딩 도구, 주로 Claude로 작성됩니다. 매일 화면 낭독기를 쓰는 프로그래머인 관리자가 이를 지휘하며, AI의 코드는 모두 반영하기 전에 검토합니다. AI로 만든 소프트웨어가 맞지 않는다면 전혀 괜찮습니다. 서운해하지 않아요.</string>
     <string name="about_credits_title">기여자</string>
     <string name="about_credits_contribute">기여하고 싶으신가요?</string>
     <string name="about_doc_getting_started">시작하기</string>

@@ -1214,6 +1214,9 @@
     <string name="about_tagline">Akadálymentes, túltervezett IRC-kliens Androidra</string>
     <string name="about_support_title">Dokumentáció &amp; Támogatás</string>
     <string name="about_support_desc">A Heydrun útmutatói és súgója a honlapján találhatók.</string>
+    <string name="about_dev_title">Még fejlesztés alatt</string>
+    <string name="about_dev_body">A Heydrun gyorsan változik. Előfordulhat, hogy valami nem a várt módon működik, vagy egy szöveg nem világos vagy hibás, angolul vagy a fordításban. Kérjük, jelezd, amit találsz.</string>
+    <string name="about_ai_body">A Heydrun nagy része MI-alapú programozási eszközökkel készül, főleg a Claude-dal, a karbantartó irányításával, aki programozó, minden nap képernyőolvasót használ, és az MI minden kódját átnézi, mielőtt bekerül. Ha a mesterséges intelligenciával készült szoftver nem neked való, az teljesen rendben van, semmi harag.</string>
     <string name="about_credits_title">Közreműködők</string>
     <string name="about_credits_contribute">Szeretnél közreműködni?</string>
     <string name="about_doc_getting_started">Első lépések</string>

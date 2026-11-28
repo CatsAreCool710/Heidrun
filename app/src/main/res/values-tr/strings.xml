@@ -1214,6 +1214,9 @@
     <string name="about_tagline">Android için erişilebilir, aşırı mühendislik ürünü bir IRC istemcisi</string>
     <string name="about_support_title">Belgeler &amp; Destek</string>
     <string name="about_support_desc">Heydrun kılavuzları ve yardımı web sitesinde.</string>
+    <string name="about_dev_title">Hâlâ geliştiriliyor</string>
+    <string name="about_dev_body">Heydrun hızla değişiyor. Bazı şeyler beklendiği gibi çalışmayabilir, bazı ifadeler İngilizcede ya da çeviride belirsiz veya yanlış olabilir. Lütfen bulduklarını bildir.</string>
+    <string name="about_ai_body">Heydrun\'ın büyük bölümü yapay zekâ kodlama araçlarıyla, çoğunlukla Claude ile yazılıyor; bunu her gün ekran okuyucu kullanan bir programcı olan geliştiricisi yönetiyor ve yapay zekânın tüm kodunu eklenmeden önce inceliyor. Yapay zekâyla yapılan yazılımlar sana göre değilse, bu tamamen normal, alınmayız.</string>
     <string name="about_credits_title">Katkıda bulunanlar</string>
     <string name="about_credits_contribute">Katkıda bulunmak ister misiniz?</string>
     <string name="about_doc_getting_started">Başlarken</string>

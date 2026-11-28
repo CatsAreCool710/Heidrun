@@ -275,6 +275,20 @@ private fun AboutContent(ctx: Context, website: String, sourceUrl: String, onDeb
 
     AboutHeader(accent)
 
+    // What to expect: an app in development, written with AI help the maintainer reviews.
+    AboutCard(accent, stringResource(R.string.about_dev_title)) {
+        Text(
+            stringResource(R.string.about_dev_body),
+            style = MaterialTheme.typography.bodyMedium,
+            color = Color.White.copy(alpha = 0.7f)
+        )
+        Text(
+            stringResource(R.string.about_ai_body),
+            style = MaterialTheme.typography.bodyMedium,
+            color = Color.White.copy(alpha = 0.7f)
+        )
+    }
+
     // Documentation
     AboutCard(accent, stringResource(R.string.about_support_title)) {
         Text(

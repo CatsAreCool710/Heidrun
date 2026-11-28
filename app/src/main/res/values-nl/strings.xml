@@ -1214,6 +1214,9 @@
     <string name="about_tagline">Een toegankelijke, overontworpen IRC-client voor Android</string>
     <string name="about_support_title">Documentatie &amp; Ondersteuning</string>
     <string name="about_support_desc">Handleidingen en hulp voor Heydrun staan op de website.</string>
+    <string name="about_dev_title">Nog in ontwikkeling</string>
+    <string name="about_dev_body">Heydrun verandert snel. Sommige dingen werken misschien niet zoals verwacht, en sommige teksten zijn misschien onduidelijk of fout, in het Engels of in de vertaling. Meld alsjeblieft wat je vindt.</string>
+    <string name="about_ai_body">Een groot deel van Heydrun wordt geschreven met AI-programmeertools, vooral Claude, aangestuurd door de beheerder, een programmeur die elke dag een schermlezer gebruikt en alle code van de AI nakijkt voordat die erin komt. Is software die met AI is gemaakt niets voor jou, dan is dat helemaal prima, geen probleem.</string>
     <string name="about_credits_title">Bijdragers</string>
     <string name="about_credits_contribute">Wil je bijdragen?</string>
     <string name="about_doc_getting_started">Aan de slag</string>

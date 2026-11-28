@@ -1214,6 +1214,9 @@
     <string name="about_tagline">عميل IRC لنظام Android سهل الوصول ومُفرط الهندسة</string>
     <string name="about_support_title">التوثيق &amp; الدعم</string>
     <string name="about_support_desc">الأدلة والمساعدة الخاصة بـ Heydrun متوفرة على موقعه.</string>
+    <string name="about_dev_title">ما زال قيد التطوير</string>
+    <string name="about_dev_body">يتغير Heydrun بسرعة. قد لا تعمل بعض الأشياء كما هو متوقع، وقد تكون بعض العبارات غير واضحة أو خاطئة، بالإنجليزية أو في الترجمة. يُرجى الإبلاغ عمّا تجده.</string>
+    <string name="about_ai_body">كُتب جزء كبير من Heydrun بأدوات برمجة بالذكاء الاصطناعي، أساسًا Claude، بتوجيه من مشرفه، وهو مبرمج يستخدم قارئ شاشة كل يوم ويراجع كل شيفرة الذكاء الاصطناعي قبل إضافتها. إن لم تكن البرامج المصنوعة بالذكاء الاصطناعي تناسبك، فلا بأس إطلاقًا، ولا ضغينة.</string>
     <string name="about_credits_title">المساهمون</string>
     <string name="about_credits_contribute">هل تريد المساهمة؟</string>
     <string name="about_doc_getting_started">البدء</string>

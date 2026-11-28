@@ -1214,6 +1214,9 @@
     <string name="about_tagline">Ein barrierefreier, überentwickelter IRC-Client für Android</string>
     <string name="about_support_title">Dokumentation &amp; Support</string>
     <string name="about_support_desc">Anleitungen und Hilfe zu Heydrun gibt es auf der Website.</string>
+    <string name="about_dev_title">Noch in Entwicklung</string>
+    <string name="about_dev_body">Heydrun ändert sich schnell. Manches funktioniert vielleicht nicht wie erwartet, und manche Formulierungen sind vielleicht unklar oder falsch, auf Englisch oder in der Übersetzung. Bitte melde, was dir auffällt.</string>
+    <string name="about_ai_body">Ein Großteil von Heydrun wird mit KI-Programmierwerkzeugen geschrieben, vor allem Claude, gesteuert vom Maintainer, einem Programmierer, der jeden Tag einen Screenreader nutzt und den gesamten Code der KI prüft, bevor er aufgenommen wird. Wenn mit KI erstellte Software nichts für dich ist, ist das völlig in Ordnung, nichts für ungut.</string>
     <string name="about_credits_title">Mitwirkende</string>
     <string name="about_credits_contribute">Möchtest du mitwirken?</string>
     <string name="about_doc_getting_started">Erste Schritte</string>

@@ -1214,6 +1214,9 @@
     <string name="about_tagline">Um cliente IRC para Android acessível e superprojetado</string>
     <string name="about_support_title">Documentação &amp; Suporte</string>
     <string name="about_support_desc">Os guias e a ajuda do Heydrun estão no site.</string>
+    <string name="about_dev_title">Ainda em desenvolvimento</string>
+    <string name="about_dev_body">O Heydrun muda depressa. Algumas coisas podem não funcionar como esperado, e alguns textos podem estar pouco claros ou errados, em inglês ou na tradução. Por favor, comunique o que encontrar.</string>
+    <string name="about_ai_body">Grande parte do Heydrun é escrita com ferramentas de programação com IA, sobretudo o Claude, orientadas pelo seu responsável, um programador que usa um leitor de ecrã todos os dias e revê todo o código da IA antes de o incluir. Se software feito com IA não é para si, não há problema nenhum, sem ressentimentos.</string>
     <string name="about_credits_title">Colaboradores</string>
     <string name="about_credits_contribute">Quer contribuir?</string>
     <string name="about_doc_getting_started">Primeiros passos</string>

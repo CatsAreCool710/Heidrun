@@ -1214,6 +1214,9 @@
     <string name="about_tagline">Доступний і переускладнений IRC-клієнт для Android</string>
     <string name="about_support_title">Документація &amp; підтримка</string>
     <string name="about_support_desc">Інструкції та довідка Heydrun — на його сайті.</string>
+    <string name="about_dev_title">Ще в розробці</string>
+    <string name="about_dev_body">Heydrun швидко змінюється. Щось може працювати не так, як очікується, а деякі формулювання можуть бути незрозумілими чи хибними, англійською або в перекладі. Будь ласка, повідомляйте про те, що знайдете.</string>
+    <string name="about_ai_body">Значну частину Heydrun написано за допомогою інструментів програмування на основі ШІ, переважно Claude, під керівництвом супровідника — програміста, який щодня користується екранним читачем і перевіряє весь код ШІ, перш ніж його додати. Якщо програми, створені з ШІ, вам не до вподоби, це цілком нормально, без образ.</string>
     <string name="about_credits_title">Учасники</string>
     <string name="about_credits_contribute">Хочете допомогти проєкту?</string>
     <string name="about_doc_getting_started">Перші кроки</string>

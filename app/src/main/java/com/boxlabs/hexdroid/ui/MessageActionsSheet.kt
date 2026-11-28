@@ -108,6 +108,8 @@ internal fun MessageActionsSheet(
             if (ctxMsg.from != null) append("<${ctxMsg.from}> ")
             append(stripIrcFormatting(ctxMsg.text))
         }
+        // Read as "alice: hello"; the brackets would be read out as "less than" and "greater than".
+        val spokenCtx = if (ctxMsg.from != null) "${ctxMsg.from}: " + stripIrcFormatting(ctxMsg.text) else plainCtx
         // Named as a pane, so the screen reader says which sheet opened.
         val sheetTitle = stringResource(R.string.chat_message_actions)
         ModalBottomSheet(onDismissRequest = { onLongPressedMessageChange(null) }, modifier = Modifier.semantics { paneTitle = sheetTitle }) {
@@ -124,7 +126,8 @@ internal fun MessageActionsSheet(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+                        .semantics { contentDescription = spokenCtx },
                 )
                 // Quick reactions: only where the server takes them, and for messages with a
                 // server msgid to name. Elsewhere they're left out rather than failing on a tap.

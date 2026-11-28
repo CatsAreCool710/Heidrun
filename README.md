@@ -177,6 +177,8 @@ Work goes to the `dev` branch, which publishes a dev pre-release on every push; 
 
 Heydrun is a fork of [HexDroid](https://github.com/boxlabss/HexDroid), © boxlabs and contributors. Thank you to them for the client this is built on.
 
+Heydrun is a modified version of HexDroid, changed throughout since 23 November 2026. Its code is copyright © 2026 boxlabs and © 2026 Heydrun contributors, under the GNU General Public License, version 3 or later, as each source file says.
+
 Most of Heydrun's sounds come from [irssi-sound](https://git.stormux.org/storm/irssi-sound), by Jeremiah Ticket and Storm Dragon, released under the WTFPL.
 
 Off-the-Record uses [otr4j](https://github.com/jitsi/otr4j), under the Apache License 2.0.

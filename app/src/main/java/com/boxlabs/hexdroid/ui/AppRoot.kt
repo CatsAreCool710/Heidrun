@@ -24,9 +24,17 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.CompositionLocalProvider
@@ -36,6 +44,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
@@ -57,6 +66,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.ui.res.stringResource
 import com.boxlabs.hexdroid.addZncNetwork
 import com.boxlabs.hexdroid.addZncServer
+import com.boxlabs.hexdroid.answerZncLoad
 import com.boxlabs.hexdroid.checkZncPush
 import com.boxlabs.hexdroid.clearLinks
 import com.boxlabs.hexdroid.copyUrl
@@ -783,6 +793,42 @@ fun AppRoot(
     // Text held by the paste guard until the user chooses how to send it.
     state.pasteGuard?.let { req ->
         PasteGuardDialog(req = req, onChoice = { choice -> vm.resolvePasteGuard(choice) })
+    }
+
+    // A ZNC module Heydrun would load: nothing is loaded on the server without the user's say.
+    state.zncLoadPrompt?.let { p ->
+        var dontAsk by remember(p) { mutableStateOf(false) }
+        AlertDialog(
+            onDismissRequest = { vm.answerZncLoad(false, false) },
+            title = { Text(stringResource(if (p.module == "push") R.string.znc_load_push_title else R.string.znc_load_cp_title)) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(stringResource(when {
+                        p.module != "push" -> R.string.znc_load_cp_body
+                        p.forAccount -> R.string.znc_load_push_user_body
+                        else -> R.string.znc_load_push_body
+                    }))
+                    Row(
+                        Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(8.dp))
+                            .toggleable(value = dontAsk, role = Role.Checkbox, onValueChange = { dontAsk = it }),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Checkbox(checked = dontAsk, onCheckedChange = null, modifier = Modifier.minimumInteractiveComponentSize())
+                        Text(stringResource(R.string.znc_load_dont_ask), modifier = Modifier.padding(start = 8.dp))
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { vm.answerZncLoad(true, dontAsk) }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
+                    Text(stringResource(R.string.znc_load_confirm))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { vm.answerZncLoad(false, false) }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
+                    Text(stringResource(R.string.znc_load_cancel))
+                }
+            },
+        )
     }
 
     // An IRC link from elsewhere, for a saved network: joins or connects only once agreed.

@@ -314,6 +314,15 @@ item(key = "set_55") {
                 )
             }
         }
+        // Loading ZNC modules: asked first unless these say not to.
+        if (s.webPushEnabled) {
+            SettingToggle(stringResource(R.string.setting_znc_autoload_push), s.zncAutoLoadPush, description = stringResource(R.string.setting_znc_autoload_push_desc)) {
+                onUpdate { copy(zncAutoLoadPush = !zncAutoLoadPush) }
+            }
+        }
+        SettingToggle(stringResource(R.string.setting_znc_autoload_cp), s.zncAutoLoadControlpanel, description = stringResource(R.string.setting_znc_autoload_cp_desc)) {
+            onUpdate { copy(zncAutoLoadControlpanel = !zncAutoLoadControlpanel) }
+        }
         if (distributors.isEmpty()) {
             Text(
                 stringResource(R.string.setting_webpush_no_distributor),

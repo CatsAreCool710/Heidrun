@@ -275,6 +275,10 @@
     <string name="setting_znc_push_text_length_range">Wpisz liczbę od 50 do 1000.</string>
     <string name="setting_znc_push_text_length">Długość treści w pushu ZNC (znaki)</string>
     <string name="setting_znc_push_text_length_desc">Dłuższe wiadomości są tu ucinane. Po zmianie wybierz ponownie Skonfiguruj powiadomienia push.</string>
+    <string name="setting_znc_autoload_push">Ładuj moduł push ZNC bez pytania</string>
+    <string name="setting_znc_autoload_push_desc">Domyślnie wyłączone. Gdy konfiguracja push ZNC zastanie niezaładowany moduł, Heydrun pyta przed załadowaniem go w ZNC; po włączeniu ładuje od razu.</string>
+    <string name="setting_znc_autoload_cp">Ładuj moduł controlpanel ZNC bez pytania</string>
+    <string name="setting_znc_autoload_cp_desc">Domyślnie wyłączone. Przy dodawaniu sieci ZNC serwer i nick ustawia controlpanel; gdy nie jest załadowany, Heydrun pyta przed załadowaniem. Po włączeniu ładuje od razu.</string>
     <string name="setting_znc_push_text">Pokazuj treść w powiadomieniach ZNC</string>
     <string name="setting_znc_push_text_desc">Domyślnie wyłączone. Pusha ZNC nie da się zaszyfrować, więc po włączeniu treść przechodzi przez serwer push, np. ntfy, gdzie jego operator może ją przeczytać. Włącz tylko, jeśli ufasz temu serwerowi lub prowadzisz go sam. Potem w sieci wybierz ponownie „Skonfiguruj powiadomienia push”. Push soju jest szyfrowany i zawsze pokazuje treść.</string>
     <string name="links_title">Linki</string>
@@ -1286,7 +1290,7 @@
     <string name="bouncer_net_auto_away_body">soju oznacza cię w %1$s jako nieobecnego, gdy żadna aplikacja nie jest połączona, i jako obecnego, gdy któraś się połączy. Jest włączone, chyba że je wyłączysz, a soju nie mówi, jak jest teraz.</string>
     <string name="bouncer_serv_sent">Wysłano do soju. Odpowiedź jest w buforze serwera.</string>
     <string name="bouncer_serv_sent_znc">Wysłano do ZNC. Odpowiedzi są w buforze serwera.</string>
-    <string name="znc_net_dialog_body">Heydrun prosi *status ZNC o dodanie sieci, a potem moduł controlpanel o ustawienie serwera i nicka, w razie potrzeby ładując controlpanel dla twojego użytkownika ZNC. Odpowiedzi pojawią się w buforze serwera.</string>
+    <string name="znc_net_dialog_body">Heydrun prosi *status ZNC o dodanie sieci, a potem moduł controlpanel o ustawienie serwera i nicka. Jeśli controlpanel nie jest załadowany, Heydrun zapyta cię przed załadowaniem go dla twojego użytkownika. Odpowiedzi pojawią się w buforze serwera.</string>
     <string name="znc_net_name_rule">Tylko litery, cyfry, - i _.</string>
     <string name="znc_add_server">Dodaj serwer…</string>
     <string name="znc_add_server_title">Dodaj serwer do %1$s</string>
@@ -2597,8 +2601,8 @@
     <string name="vm_ev_has_quit_nohost">%1$s rozłączył się</string>
     <string name="push_encrypted">Zaszyfrowana wiadomość</string>
     <string name="network_znc_push">Skonfiguruj powiadomienia push</string>
-    <string name="network_znc_push_desc">Heydrun rozmawia z ZNC za ciebie: pyta *status, które moduły są załadowane, w razie potrzeby ładuje moduł push i wysyła mu ustawienia, aby ZNC docierał do Heydrun przez aplikację push, gdy ktoś cię wspomni lub wyśle prywatną wiadomość, nawet gdy Heydrun jest zamknięty. Odpowiedzi ZNC pojawiają się w buforze serwera. Te powiadomienia nie są szyfrowane jak w soju, więc Heydrun wysyła tylko kto i gdzie, nigdy treści. Z włączonym Pokazuj treść w pushu ZNC wysyłana jest też wiadomość.</string>
-    <string name="network_znc_push_dialog_note">Heydrun zapyta *status ZNC, które moduły są załadowane, w razie potrzeby załaduje moduł push i wyśle mu ustawienia. Odpowiedzi ZNC pojawią się w buforze serwera.</string>
+    <string name="network_znc_push_desc">Heydrun rozmawia z ZNC za ciebie: pyta *status, które moduły są załadowane, w razie potrzeby pyta przed załadowaniem modułu push i wysyła mu ustawienia, aby ZNC docierał do Heydrun przez aplikację push, gdy ktoś cię wspomni lub wyśle prywatną wiadomość, nawet gdy Heydrun jest zamknięty. Odpowiedzi ZNC pojawiają się w buforze serwera. Te powiadomienia nie są szyfrowane jak w soju, więc Heydrun wysyła tylko kto i gdzie, nigdy treści. Z włączonym Pokazuj treść w pushu ZNC wysyłana jest też wiadomość.</string>
+    <string name="network_znc_push_dialog_note">Heydrun zapyta *status ZNC, które moduły są załadowane, zapyta cię przed załadowaniem modułu push, jeśli go nie ma, i wyśle mu ustawienia. Odpowiedzi ZNC pojawią się w buforze serwera.</string>
     <string name="network_znc_push_mode_network">Tylko ta sieć</string>
     <string name="network_znc_push_mode_network_desc">Push ma własne ustawienia dla tej sieci. Każdą inną sieć konfiguruje się osobno.</string>
     <string name="network_znc_push_mode_user">Wszystkie sieci tego konta ZNC</string>
@@ -2623,6 +2627,16 @@
     <string name="push_znc_loading_user">Ładuję moduł push ZNC dla całego konta…</string>
     <string name="push_znc_unload_elsewhere">Te sieci nie są połączone, więc ich własna kopia modułu push może być nadal załadowana: %1$s. Połącz każdą i wyślij tam /msg *status unloadmod --type=network push, inaczej powiadomienia mogą przychodzić podwójnie.</string>
     <string name="push_znc_not_here">Powiadomienia push ZNC są skonfigurowane na tym koncie dla %1$s, ale nie dla tej sieci. Aby ją objąć, wybierz Skonfiguruj powiadomienia push w ustawieniach tej sieci, dla tej sieci lub wszystkich sieci konta.</string>
+    <string name="znc_load_push_title">Załadować moduł push ZNC?</string>
+    <string name="znc_load_cp_title">Załadować moduł controlpanel ZNC?</string>
+    <string name="znc_load_push_body">Moduł push ZNC nie jest załadowany. Heydrun może go załadować dla tej sieci poleceniem /msg *status LoadMod push, a potem skonfigurować. Zostaje załadowany w ZNC, dopóki go nie wyładujesz.</string>
+    <string name="znc_load_push_user_body">Moduł push ZNC nie jest załadowany. Heydrun może go załadować dla całego konta poleceniem /msg *status LoadMod --type=user push, a potem skonfigurować. Zostaje załadowany w ZNC, dopóki go nie wyładujesz.</string>
+    <string name="znc_load_cp_body">Moduł controlpanel ZNC nie jest załadowany, a Heydrun potrzebuje go do ustawienia serwera i nicka nowej sieci. Heydrun może go załadować dla twojego użytkownika poleceniem /msg *status LoadMod controlpanel. Zostaje załadowany w ZNC, dopóki go nie wyładujesz.</string>
+    <string name="znc_load_confirm">Załaduj</string>
+    <string name="znc_load_cancel">Nie ładuj</string>
+    <string name="znc_load_dont_ask">Nie pytaj ponownie</string>
+    <string name="push_znc_not_loaded">Push nie został skonfigurowany, bo moduł push ZNC nie jest załadowany. W ZNC nic nie zmieniono.</string>
+    <string name="znc_cp_not_loaded">Sieć została dodana, ale bez serwera i nicka, bo controlpanel nie jest załadowany. Dodaj je przez Dodaj serwer lub w interfejsie WWW ZNC.</string>
     <string name="push_znc_check_user">Moduł push ZNC jest załadowany dla całego konta ZNC.</string>
     <string name="push_znc_check_network">Moduł push ZNC jest załadowany dla tej sieci.</string>
     <string name="push_znc_check_none">Moduł push ZNC nie jest załadowany ani dla tej sieci, ani dla konta.</string>

@@ -275,6 +275,10 @@
     <string name="setting_znc_push_text_length_range">Adj meg egy számot 50 és 1000 között.</string>
     <string name="setting_znc_push_text_length">Üzenethossz a ZNC-értesítésben (karakter)</string>
     <string name="setting_znc_push_text_length_desc">A hosszabb üzenetek itt levágódnak. Módosítás után válaszd újra a push-értesítések beállítását.</string>
+    <string name="setting_znc_autoload_push">A ZNC push moduljának betöltése kérdés nélkül</string>
+    <string name="setting_znc_autoload_push_desc">Alapból ki van kapcsolva. Ha a ZNC push beállítása nem találja betöltve a modult, a Heydrun rákérdez a betöltés előtt; bekapcsolva azonnal betölti.</string>
+    <string name="setting_znc_autoload_cp">A ZNC controlpanel moduljának betöltése kérdés nélkül</string>
+    <string name="setting_znc_autoload_cp_desc">Alapból ki van kapcsolva. ZNC-hálózat hozzáadásakor a szervert és a nicknevet a controlpanel állítja be; ha nincs betöltve, a Heydrun rákérdez. Bekapcsolva azonnal betölti.</string>
     <string name="setting_znc_push_text">Üzenetszöveg a ZNC-értesítésekben</string>
     <string name="setting_znc_push_text_desc">Alapból ki. A ZNC push nem titkosítható, így bekapcsolva az üzenet szövege átmegy a push-kiszolgálón (például ntfy), ahol az üzemeltető elolvashatja. Csak akkor kapcsold be, ha megbízol a kiszolgálóban, vagy te üzemelteted. Utána a hálózatnál válaszd újra ezt: „Push-értesítések beállítása”. A soju pushja titkosított, és mindig mutatja a szöveget.</string>
     <string name="links_title">Hivatkozások</string>
@@ -1286,7 +1290,7 @@
     <string name="bouncer_net_auto_away_body">A soju távollévőnek jelöl itt: %1$s, amíg nincs csatlakozott alkalmazás, és visszatértnek, amikor egy csatlakozik. Bekapcsolva van, hacsak ki nem kapcsolták, és a soju nem mondja meg, most melyik.</string>
     <string name="bouncer_serv_sent">Elküldve a sojunak. A válasza a szerver pufferében van.</string>
     <string name="bouncer_serv_sent_znc">Elküldve a ZNC-nek. A válaszai a szerver pufferében vannak.</string>
-    <string name="znc_net_dialog_body">A Heydrun megkéri a ZNC *status-át a hálózat felvételére, majd a controlpanel modult a szerver és a nicknév megadására, szükség esetén betöltve a controlpanelt a ZNC-felhasználódnak. A válaszok a szerver pufferében jelennek meg.</string>
+    <string name="znc_net_dialog_body">A Heydrun megkéri a ZNC *status-át a hálózat felvételére, majd a controlpanel modult a szerver és a nicknév megadására. Ha a controlpanel nincs betöltve, a Heydrun rákérdez, mielőtt betöltené a felhasználódnak. A válaszok a szerver pufferében jelennek meg.</string>
     <string name="znc_net_name_rule">Csak betűk, számjegyek, - és _.</string>
     <string name="znc_add_server">Szerver hozzáadása…</string>
     <string name="znc_add_server_title">Szerver hozzáadása ehhez: %1$s</string>
@@ -2597,8 +2601,8 @@
     <string name="vm_ev_has_quit_nohost">%1$s kilépett</string>
     <string name="push_encrypted">Titkosított üzenet</string>
     <string name="network_znc_push">Push-értesítések beállítása</string>
-    <string name="network_znc_push_desc">A Heydrun beszél helyetted a ZNC-vel: megkérdezi a *status-t, mely modulok vannak betöltve, ha kell, betölti a push modult, és elküldi neki a beállításokat, így a ZNC a push-alkalmazáson át értesíti a Heydrunt, ha megemlítenek vagy privát üzenetet kapsz, akkor is, ha a Heydrun be van zárva. A ZNC válaszai a szerver pufferében jelennek meg. Ezek az értesítések nincsenek titkosítva, mint a soju-éi, ezért a Heydrun csak azt küldi, ki és hol, az üzenetet soha. Az Üzenetszöveg a ZNC-értesítésben bekapcsolásával az üzenet is megy.</string>
-    <string name="network_znc_push_dialog_note">A Heydrun megkérdezi a ZNC *status-át, mely modulok vannak betöltve, szükség esetén betölti a push modult, és elküldi neki a beállításokat. A ZNC válaszai a szerver pufferében jelennek meg.</string>
+    <string name="network_znc_push_desc">A Heydrun beszél helyetted a ZNC-vel: megkérdezi a *status-t, mely modulok vannak betöltve, ha kell, rákérdez, mielőtt betöltené a push modult, és elküldi neki a beállításokat, így a ZNC a push-alkalmazáson át értesíti a Heydrunt, ha megemlítenek vagy privát üzenetet kapsz, akkor is, ha a Heydrun be van zárva. A ZNC válaszai a szerver pufferében jelennek meg. Ezek az értesítések nincsenek titkosítva, mint a soju-éi, ezért a Heydrun csak azt küldi, ki és hol, az üzenetet soha. Az Üzenetszöveg a ZNC-értesítésben bekapcsolásával az üzenet is megy.</string>
+    <string name="network_znc_push_dialog_note">A Heydrun megkérdezi a ZNC *status-át, mely modulok vannak betöltve, rákérdez nálad, mielőtt betöltené a push modult, ha hiányzik, és elküldi neki a beállításokat. A ZNC válaszai a szerver pufferében jelennek meg.</string>
     <string name="network_znc_push_mode_network">Csak ez a hálózat</string>
     <string name="network_znc_push_mode_network_desc">A push saját beállításokat kap ehhez a hálózathoz. Minden más hálózatot külön kell beállítani.</string>
     <string name="network_znc_push_mode_user">A ZNC-fiók összes hálózata</string>
@@ -2623,6 +2627,16 @@
     <string name="push_znc_loading_user">A ZNC push moduljának betöltése a teljes fiókhoz…</string>
     <string name="push_znc_unload_elsewhere">Ezek a hálózatok nincsenek csatlakoztatva, így a saját push-modul-példányuk még betöltve lehet: %1$s. Csatlakozz mindegyikhez, és küldd el ott: /msg *status unloadmod --type=network push, különben kétszer kaphatsz értesítést.</string>
     <string name="push_znc_not_here">A ZNC push-értesítések be vannak állítva ezen a ZNC-fiókon ehhez: %1$s, de ehhez a hálózathoz nem. Ehhez válaszd a hálózat beállításaiban a Push-értesítések beállítását, csak ehhez vagy a fiók összes hálózatához.</string>
+    <string name="znc_load_push_title">Betöltöd a ZNC push modulját?</string>
+    <string name="znc_load_cp_title">Betöltöd a ZNC controlpanel modulját?</string>
+    <string name="znc_load_push_body">A ZNC push modulja nincs betöltve. A Heydrun betöltheti ehhez a hálózathoz ezzel: /msg *status LoadMod push, majd beállítja. Betöltve marad a ZNC-n, amíg ki nem töltik.</string>
+    <string name="znc_load_push_user_body">A ZNC push modulja nincs betöltve. A Heydrun betöltheti a teljes fiókodhoz ezzel: /msg *status LoadMod --type=user push, majd beállítja. Betöltve marad a ZNC-n, amíg ki nem töltik.</string>
+    <string name="znc_load_cp_body">A ZNC controlpanel modulja nincs betöltve, pedig a Heydrunnak kell az új hálózat szerverének és nicknevének beállításához. A Heydrun betöltheti a felhasználódnak ezzel: /msg *status LoadMod controlpanel. Betöltve marad a ZNC-n, amíg ki nem töltik.</string>
+    <string name="znc_load_confirm">Betöltés</string>
+    <string name="znc_load_cancel">Ne töltse be</string>
+    <string name="znc_load_dont_ask">Ne kérdezze újra</string>
+    <string name="push_znc_not_loaded">A push nincs beállítva, mert a ZNC push modulja nincs betöltve. A ZNC-n semmi sem változott.</string>
+    <string name="znc_cp_not_loaded">A hálózat felkerült, de a szervere és a nickneve nincs beállítva, mert a controlpanel nincs betöltve. Add meg őket a Szerver hozzáadása menüvel vagy a ZNC webes felületén.</string>
     <string name="push_znc_check_user">A ZNC push modulja a teljes ZNC-fiókodra van betöltve.</string>
     <string name="push_znc_check_network">A ZNC push modulja ehhez a hálózathoz van betöltve.</string>
     <string name="push_znc_check_none">A ZNC push modulja sem ehhez a hálózathoz, sem a fiókodhoz nincs betöltve.</string>

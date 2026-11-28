@@ -403,6 +403,8 @@ class SettingsRepository(private val ctx: Context) {
                 webPushEnabled = o.optBoolean("webPushEnabled", false),
                 zncPushText = o.optBoolean("zncPushText", false),
                 zncPushTextLength = o.optInt("zncPushTextLength", 300).coerceIn(50, 1000),
+                zncAutoLoadPush = o.optBoolean("zncAutoLoadPush", false),
+                zncAutoLoadControlpanel = o.optBoolean("zncAutoLoadControlpanel", false),
                 connectOnBoot = o.optBoolean("connectOnBoot", false),
                 connectOnBootWifiOnly = o.optBoolean("connectOnBootWifiOnly", false),
                 autoReconnectEnabled = o.optBoolean("autoReconnectEnabled", true),
@@ -626,6 +628,8 @@ class SettingsRepository(private val ctx: Context) {
         o.put("webPushEnabled", s.webPushEnabled)
         o.put("zncPushText", s.zncPushText)
         o.put("zncPushTextLength", s.zncPushTextLength)
+        o.put("zncAutoLoadPush", s.zncAutoLoadPush)
+        o.put("zncAutoLoadControlpanel", s.zncAutoLoadControlpanel)
         o.put("connectOnBoot", s.connectOnBoot)
         o.put("connectOnBootWifiOnly", s.connectOnBootWifiOnly)
         o.put("autoReconnectEnabled", s.autoReconnectEnabled)

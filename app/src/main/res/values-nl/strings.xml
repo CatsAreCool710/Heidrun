@@ -275,6 +275,10 @@
     <string name="setting_znc_push_text_length_range">Voer een getal van 50 tot 1000 in.</string>
     <string name="setting_znc_push_text_length">Berichtlengte in ZNC-push (tekens)</string>
     <string name="setting_znc_push_text_length_desc">Langere berichten worden daar afgekapt. Kies na het wijzigen opnieuw Pushmeldingen instellen.</string>
+    <string name="setting_znc_autoload_push">Push-module van ZNC laden zonder te vragen</string>
+    <string name="setting_znc_autoload_push_desc">Standaard uit. Vindt het instellen van ZNC-push de module niet geladen, dan vraagt Heydrun voor het laden op ZNC; met dit aan laadt het meteen.</string>
+    <string name="setting_znc_autoload_cp">controlpanel-module van ZNC laden zonder te vragen</string>
+    <string name="setting_znc_autoload_cp_desc">Standaard uit. Een ZNC-netwerk toevoegen stelt server en nick in via controlpanel; is dat niet geladen, dan vraagt Heydrun eerst. Met dit aan laadt het meteen.</string>
     <string name="setting_znc_push_text">Berichttekst tonen in ZNC-push</string>
     <string name="setting_znc_push_text_desc">Standaard uit. ZNC-push kan niet versleuteld worden: met dit aan gaat de tekst via je pushserver, zoals ntfy, waar de beheerder hem kan lezen. Zet het alleen aan als je die server vertrouwt of zelf draait. Kies daarna bij het netwerk opnieuw \'Pushmeldingen instellen\'. soju-push is versleuteld en toont altijd de tekst.</string>
     <string name="links_title">Links</string>
@@ -1286,7 +1290,7 @@
     <string name="bouncer_net_auto_away_body">soju markeert je op %1$s als afwezig zolang er geen app verbonden is, en terug zodra er een verbindt. Het staat aan tenzij het uitgezet is, en soju zegt niet hoe het nu staat.</string>
     <string name="bouncer_serv_sent">Naar soju gestuurd. Het antwoord staat in de serverbuffer.</string>
     <string name="bouncer_serv_sent_znc">Naar ZNC gestuurd. De antwoorden staan in de serverbuffer.</string>
-    <string name="znc_net_dialog_body">Heydrun vraagt *status van ZNC het netwerk toe te voegen en daarna de controlpanel-module de server en nick in te stellen, en laadt controlpanel voor je ZNC-gebruiker als dat nodig is. De antwoorden staan in de serverbuffer.</string>
+    <string name="znc_net_dialog_body">Heydrun vraagt *status van ZNC het netwerk toe te voegen en daarna de controlpanel-module de server en nick in te stellen. Is controlpanel niet geladen, dan vraagt Heydrun je voordat het hem voor je ZNC-gebruiker laadt. De antwoorden staan in de serverbuffer.</string>
     <string name="znc_net_name_rule">Alleen letters, cijfers, - en _.</string>
     <string name="znc_add_server">Server toevoegen…</string>
     <string name="znc_add_server_title">Server toevoegen aan %1$s</string>
@@ -2597,8 +2601,8 @@
     <string name="vm_ev_has_quit_nohost">%1$s is vertrokken</string>
     <string name="push_encrypted">Versleuteld bericht</string>
     <string name="network_znc_push">Pushmeldingen instellen</string>
-    <string name="network_znc_push_desc">Heydrun praat voor je met ZNC: het vraagt *status welke modules geladen zijn, laadt de push-module als dat nog niet zo is en stuurt haar de instellingen, zodat ZNC Heydrun via je push-app bereikt als je genoemd wordt of een privébericht krijgt, ook als Heydrun dicht is. De antwoorden van ZNC staan in de serverbuffer. Deze pushes zijn niet versleuteld zoals die van soju, dus Heydrun stuurt alleen wie en waar, nooit het bericht. Met Berichttekst tonen in ZNC-push aan gaat het bericht ook mee.</string>
-    <string name="network_znc_push_dialog_note">Heydrun vraagt *status van ZNC welke modules geladen zijn, laadt zo nodig de push-module en stuurt haar de instellingen. De antwoorden van ZNC staan in de serverbuffer.</string>
+    <string name="network_znc_push_desc">Heydrun praat voor je met ZNC: het vraagt *status welke modules geladen zijn, vraagt je voordat het de push-module laadt als dat nog niet zo is en stuurt haar de instellingen, zodat ZNC Heydrun via je push-app bereikt als je genoemd wordt of een privébericht krijgt, ook als Heydrun dicht is. De antwoorden van ZNC staan in de serverbuffer. Deze pushes zijn niet versleuteld zoals die van soju, dus Heydrun stuurt alleen wie en waar, nooit het bericht. Met Berichttekst tonen in ZNC-push aan gaat het bericht ook mee.</string>
+    <string name="network_znc_push_dialog_note">Heydrun vraagt *status van ZNC welke modules geladen zijn, vraagt jou voordat het de push-module laadt als die ontbreekt, en stuurt haar de instellingen. De antwoorden van ZNC staan in de serverbuffer.</string>
     <string name="network_znc_push_mode_network">Alleen dit netwerk</string>
     <string name="network_znc_push_mode_network_desc">Push krijgt eigen instellingen voor dit netwerk. Elk ander netwerk stel je apart in.</string>
     <string name="network_znc_push_mode_user">Alle netwerken van dit ZNC-account</string>
@@ -2623,6 +2627,16 @@
     <string name="push_znc_loading_user">De push-module van ZNC laden voor je hele ZNC-account…</string>
     <string name="push_znc_unload_elsewhere">Deze netwerken zijn niet verbonden, dus hun eigen push-module is misschien nog geladen: %1$s. Verbind elk en stuur daar /msg *status unloadmod --type=network push, anders krijg je misschien alles dubbel.</string>
     <string name="push_znc_not_here">ZNC-pushmeldingen zijn op dit ZNC-account ingesteld voor %1$s, maar niet voor dit netwerk. Kies daarvoor Pushmeldingen instellen in de instellingen van dit netwerk, voor dit netwerk of voor alle netwerken van het account.</string>
+    <string name="znc_load_push_title">Push-module van ZNC laden?</string>
+    <string name="znc_load_cp_title">controlpanel-module van ZNC laden?</string>
+    <string name="znc_load_push_body">De push-module van ZNC is niet geladen. Heydrun kan hem voor dit netwerk laden met /msg *status LoadMod push en dan instellen. Hij blijft op ZNC geladen tot hij ontladen wordt.</string>
+    <string name="znc_load_push_user_body">De push-module van ZNC is niet geladen. Heydrun kan hem voor je hele ZNC-account laden met /msg *status LoadMod --type=user push en dan instellen. Hij blijft op ZNC geladen tot hij ontladen wordt.</string>
+    <string name="znc_load_cp_body">De controlpanel-module van ZNC is niet geladen, en Heydrun heeft hem nodig voor de server en nick van het nieuwe netwerk. Heydrun kan hem voor je ZNC-gebruiker laden met /msg *status LoadMod controlpanel. Hij blijft op ZNC geladen tot hij ontladen wordt.</string>
+    <string name="znc_load_confirm">Laden</string>
+    <string name="znc_load_cancel">Niet laden</string>
+    <string name="znc_load_dont_ask">Niet meer vragen</string>
+    <string name="push_znc_not_loaded">Push is niet ingesteld, want de push-module van ZNC is niet geladen. Op ZNC is niets veranderd.</string>
+    <string name="znc_cp_not_loaded">Het netwerk is toegevoegd, maar server en nick zijn niet ingesteld, want controlpanel is niet geladen. Voeg ze toe met Server toevoegen of in de webinterface van ZNC.</string>
     <string name="push_znc_check_user">De push-module van ZNC is geladen voor je hele ZNC-account.</string>
     <string name="push_znc_check_network">De push-module van ZNC is geladen voor dit netwerk.</string>
     <string name="push_znc_check_none">De push-module van ZNC is niet geladen voor dit netwerk of je account.</string>

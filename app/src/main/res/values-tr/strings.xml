@@ -275,6 +275,10 @@
     <string name="setting_znc_push_text_length_range">50 ile 1000 arasında bir sayı girin.</string>
     <string name="setting_znc_push_text_length">ZNC bildiriminde mesaj uzunluğu (karakter)</string>
     <string name="setting_znc_push_text_length_desc">Daha uzun mesajlar burada kesilir. Değiştirdikten sonra Anlık bildirimleri ayarla\'yı yeniden seçin.</string>
+    <string name="setting_znc_autoload_push">ZNC\'nin push modülünü sormadan yükle</string>
+    <string name="setting_znc_autoload_push_desc">Varsayılan olarak kapalı. ZNC push ayarlanırken modül yüklü değilse Heydrun ZNC\'ye yüklemeden önce sorar; açıksa hemen yükler.</string>
+    <string name="setting_znc_autoload_cp">ZNC\'nin controlpanel modülünü sormadan yükle</string>
+    <string name="setting_znc_autoload_cp_desc">Varsayılan olarak kapalı. ZNC ağı eklenirken sunucu ve takma ad controlpanel ile ayarlanır; yüklü değilse Heydrun yüklemeden önce sorar. Açıksa hemen yükler.</string>
     <string name="setting_znc_push_text">ZNC bildiriminde mesaj metnini göster</string>
     <string name="setting_znc_push_text_desc">Varsayılan olarak kapalı. ZNC push şifrelenemez; açıkken mesaj metni ntfy gibi push sunucunuzdan geçer ve onu işleten okuyabilir. Yalnızca o sunucuya güveniyorsanız ya da kendiniz işletiyorsanız açın. Ardından ağda \"Anlık bildirimleri ayarla\" seçeneğini yeniden seçin. soju push şifrelidir ve metni her zaman gösterir.</string>
     <string name="links_title">Bağlantılar</string>
@@ -1286,7 +1290,7 @@
     <string name="bouncer_net_auto_away_body">soju, %1$s ağında hiçbir uygulama bağlı değilken sizi uzakta, biri bağlanınca geri döndü olarak işaretler. Kapatılmadıkça açıktır ve soju şu anki durumunu söylemez.</string>
     <string name="bouncer_serv_sent">soju\'ya gönderildi. Yanıtı sunucu arabelleğinde.</string>
     <string name="bouncer_serv_sent_znc">ZNC\'ye gönderildi. Yanıtları sunucu arabelleğinde.</string>
-    <string name="znc_net_dialog_body">Heydrun, ZNC\'nin *status\'undan ağı eklemesini, ardından controlpanel modülünden sunucusunu ve takma adını ayarlamasını ister; gerekirse controlpanel\'i ZNC kullanıcınız için yükler. Yanıtlar sunucu arabelleğinde görünür.</string>
+    <string name="znc_net_dialog_body">Heydrun, ZNC\'nin *status\'undan ağı eklemesini, ardından controlpanel modülünden sunucusunu ve takma adını ayarlamasını ister. controlpanel yüklü değilse Heydrun kullanıcınız için yüklemeden önce size sorar. Yanıtlar sunucu arabelleğinde görünür.</string>
     <string name="znc_net_name_rule">Yalnızca harf, rakam, - ve _.</string>
     <string name="znc_add_server">Sunucu ekle…</string>
     <string name="znc_add_server_title">%1$s ağına sunucu ekle</string>
@@ -2597,8 +2601,8 @@
     <string name="vm_ev_has_quit_nohost">%1$s çıkış yaptı</string>
     <string name="push_encrypted">Şifreli mesaj</string>
     <string name="network_znc_push">Anlık bildirimleri ayarla</string>
-    <string name="network_znc_push_desc">Heydrun sizin yerinize ZNC ile konuşur: *status\'a hangi modüllerin yüklü olduğunu sorar, yüklü değilse push modülünü yükler ve ayarları gönderir; böylece biri sizden bahsettiğinde ya da özel mesaj attığında, Heydrun kapalıyken bile ZNC push uygulamanız üzerinden Heydrun\'a ulaşır. ZNC\'nin yanıtları sunucu arabelleğinde görünür. Bu bildirimler soju\'nunkiler gibi şifrelenmez, bu yüzden Heydrun yalnızca kim ve nerede bilgisini gönderir, mesajı asla. ZNC bildiriminde mesaj metnini göster açıkken mesaj da gönderilir.</string>
-    <string name="network_znc_push_dialog_note">Heydrun, ZNC\'nin *status\'una hangi modüllerin yüklü olduğunu soracak, gerekirse push modülünü yükleyip ayarları gönderecek. ZNC\'nin yanıtları sunucu arabelleğinde görünür.</string>
+    <string name="network_znc_push_desc">Heydrun sizin yerinize ZNC ile konuşur: *status\'a hangi modüllerin yüklü olduğunu sorar, yüklü değilse push modülünü yüklemeden önce sorar ve ayarları gönderir; böylece biri sizden bahsettiğinde ya da özel mesaj attığında, Heydrun kapalıyken bile ZNC push uygulamanız üzerinden Heydrun\'a ulaşır. ZNC\'nin yanıtları sunucu arabelleğinde görünür. Bu bildirimler soju\'nunkiler gibi şifrelenmez, bu yüzden Heydrun yalnızca kim ve nerede bilgisini gönderir, mesajı asla. ZNC bildiriminde mesaj metnini göster açıkken mesaj da gönderilir.</string>
+    <string name="network_znc_push_dialog_note">Heydrun, ZNC\'nin *status\'una hangi modüllerin yüklü olduğunu soracak, push modülü yoksa yüklemeden önce size soracak ve ayarları gönderecek. ZNC\'nin yanıtları sunucu arabelleğinde görünür.</string>
     <string name="network_znc_push_mode_network">Yalnızca bu ağ</string>
     <string name="network_znc_push_mode_network_desc">Push\'un bu ağ için kendi ayarları olur. Diğer her ağ ayrı ayarlanır.</string>
     <string name="network_znc_push_mode_user">Bu ZNC hesabındaki tüm ağlar</string>
@@ -2623,6 +2627,16 @@
     <string name="push_znc_loading_user">ZNC\'nin push modülü tüm hesap için yükleniyor…</string>
     <string name="push_znc_unload_elsewhere">Bu ağlar bağlı değil, bu yüzden kendi push modülü kopyaları hâlâ yüklü olabilir: %1$s. Her birine bağlanıp orada /msg *status unloadmod --type=network push gönderin, yoksa bildirimler iki kez gelebilir.</string>
     <string name="push_znc_not_here">ZNC anlık bildirimleri bu ZNC hesabında %1$s için ayarlı, ama bu ağ için değil. Bu ağı da kapsamak için bu ağın ayarlarında Anlık bildirimleri ayarla\'yı seçin; yalnızca bu ağ için ya da hesaptaki tüm ağlar için.</string>
+    <string name="znc_load_push_title">ZNC\'nin push modülü yüklensin mi?</string>
+    <string name="znc_load_cp_title">ZNC\'nin controlpanel modülü yüklensin mi?</string>
+    <string name="znc_load_push_body">ZNC\'nin push modülü yüklü değil. Heydrun onu bu ağ için /msg *status LoadMod push ile yükleyip ayarlayabilir. Kaldırılana kadar ZNC\'de yüklü kalır.</string>
+    <string name="znc_load_push_user_body">ZNC\'nin push modülü yüklü değil. Heydrun onu tüm ZNC hesabınız için /msg *status LoadMod --type=user push ile yükleyip ayarlayabilir. Kaldırılana kadar ZNC\'de yüklü kalır.</string>
+    <string name="znc_load_cp_body">ZNC\'nin controlpanel modülü yüklü değil; Heydrun\'ın yeni ağın sunucusunu ve takma adını ayarlamak için ona ihtiyacı var. Heydrun onu kullanıcınız için /msg *status LoadMod controlpanel ile yükleyebilir. Kaldırılana kadar ZNC\'de yüklü kalır.</string>
+    <string name="znc_load_confirm">Yükle</string>
+    <string name="znc_load_cancel">Yükleme</string>
+    <string name="znc_load_dont_ask">Bir daha sorma</string>
+    <string name="push_znc_not_loaded">ZNC\'nin push modülü yüklü olmadığı için push ayarlanmadı. ZNC\'de hiçbir şey değiştirilmedi.</string>
+    <string name="znc_cp_not_loaded">Ağ eklendi, ama controlpanel yüklü olmadığı için sunucusu ve takma adı ayarlanmadı. Bunları Sunucu ekle ile ya da ZNC\'nin web arayüzünden ekleyin.</string>
     <string name="push_znc_check_user">ZNC\'nin push modülü tüm ZNC hesabınız için yüklü.</string>
     <string name="push_znc_check_network">ZNC\'nin push modülü bu ağ için yüklü.</string>
     <string name="push_znc_check_none">ZNC\'nin push modülü ne bu ağ ne de hesabınız için yüklü.</string>

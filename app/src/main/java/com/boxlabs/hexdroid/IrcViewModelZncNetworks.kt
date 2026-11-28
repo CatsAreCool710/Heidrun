@@ -20,14 +20,15 @@ package com.boxlabs.hexdroid
 
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 // ── Managing ZNC's networks ──
 //
 // *status adds and deletes networks on your own ZNC account, but adds servers only to the network
 // this connection is on, so a new network's server and nick go through ZNC's controlpanel
-// module, as $me. controlpanel isn't always loaded: if ZNC says there's no such module, it's
-// loaded for your user and the commands are sent again.
+// module, as $me. controlpanel isn't always loaded: if ZNC says there's no such module, the user
+// is asked before it's loaded for them, and the commands are sent again once it is.
 
 /** A ZNC network name as ZNC takes it: letters, digits, - and _. */
 internal fun isZncNetworkName(name: String): Boolean = name.isNotEmpty() && name.all { it.isLetterOrDigit() || it == '-' || it == '_' }
@@ -40,6 +41,8 @@ internal fun zncAddServerCommand(network: String, host: String, port: Int?, tls:
 
 /** The controlpanel commands waiting to be sent again on [netId] once the module is loaded. */
 internal class ZncControlpanelQueue(val commands: List<String>) {
+    /** Asking the user whether to load the module. */
+    @Volatile var asking = false
     @Volatile var loading = false
 }
 
@@ -51,7 +54,7 @@ private fun IrcViewModel.sendZncControlpanel(netId: String, commands: List<Strin
         runCatching { for (cmd in commands) c.privmsg("*controlpanel", cmd) }
         // Nothing heard back about the module: it was loaded, so nothing waits.
         delay(15_000L)
-        zncControlpanelQueues[netId]?.takeIf { !it.loading }?.let { zncControlpanelQueues.remove(netId) }
+        zncControlpanelQueues[netId]?.takeIf { !it.loading && !it.asking }?.let { zncControlpanelQueues.remove(netId) }
     }
 }
 
@@ -61,9 +64,12 @@ internal fun IrcViewModel.onZncControlpanelReply(netId: String, from: String, te
     if (!from.equals("*status", ignoreCase = true)) return
     val c = runtimes[netId]?.client ?: return
     when {
-        text.startsWith("No such module controlpanel", ignoreCase = true) && !q.loading -> {
-            q.loading = true
-            viewModelScope.launch { runCatching { c.privmsg("*status", "LoadMod controlpanel") } }
+        text.startsWith("No such module controlpanel", ignoreCase = true) && !q.loading && !q.asking -> {
+            // Nothing is loaded on ZNC without the user's say, unless they said not to ask.
+            if (_state.value.settings.zncAutoLoadControlpanel) loadZncControlpanel(netId) else {
+                q.asking = true
+                _state.update { it.copy(zncLoadPrompt = ZncLoadPrompt(netId, "controlpanel")) }
+            }
         }
         q.loading && text.startsWith("Loaded module controlpanel") -> {
             zncControlpanelQueues.remove(netId)
@@ -74,6 +80,15 @@ internal fun IrcViewModel.onZncControlpanelReply(netId: String, from: String, te
             zncPushSay(netId, appContext.getString(R.string.znc_controlpanel_failed, text))
         }
     }
+}
+
+/** Load controlpanel for the user, agreed to, then send the waiting commands once ZNC has. */
+internal fun IrcViewModel.loadZncControlpanel(netId: String) {
+    val q = zncControlpanelQueues[netId] ?: return
+    val c = runtimes[netId]?.client ?: return
+    q.asking = false
+    q.loading = true
+    viewModelScope.launch { runCatching { c.privmsg("*status", "LoadMod controlpanel") } }
 }
 
 /** Ask ZNC for its networks again once it has had a moment to act. */

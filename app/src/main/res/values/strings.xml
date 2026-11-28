@@ -275,6 +275,10 @@
     <string name="setting_znc_push_text_length_range">Enter a number from 50 to 1000.</string>
     <string name="setting_znc_push_text_length">Message length in ZNC push (characters)</string>
     <string name="setting_znc_push_text_length_desc">Longer messages are cut there. Choose Set up push notifications again after changing it.</string>
+    <string name="setting_znc_autoload_push">Load ZNC\'s push module without asking</string>
+    <string name="setting_znc_autoload_push_desc">Off by default. When setting up ZNC push finds the module isn\'t loaded, Heydrun asks before loading it on ZNC; with this on, it loads it straight away.</string>
+    <string name="setting_znc_autoload_cp">Load ZNC\'s controlpanel module without asking</string>
+    <string name="setting_znc_autoload_cp_desc">Off by default. Adding a ZNC network sets its server and nick through ZNC\'s controlpanel module; when that isn\'t loaded, Heydrun asks before loading it on ZNC. With this on, it loads it straight away.</string>
     <string name="setting_znc_push_text">Show message text in ZNC push</string>
     <string name="setting_znc_push_text_desc">Off by default. ZNC\'s push can\'t be encrypted, so with this on the message text passes your push server, such as ntfy, where whoever runs it can read it. Turn it on only if you trust that server or run it yourself. Then choose Set up push notifications on the network again. soju\'s push is encrypted and always shows the text.</string>
     <string name="links_title">Links</string>
@@ -1270,7 +1274,7 @@
     <string name="bouncer_net_auto_away_body">soju marks you away on %1$s while no app is connected to it, and back when one connects. It\'s on unless turned off, and soju doesn\'t say which it is now.</string>
     <string name="bouncer_serv_sent">Sent to soju. Its answer is in the server buffer.</string>
     <string name="bouncer_serv_sent_znc">Sent to ZNC. Its answers are in the server buffer.</string>
-    <string name="znc_net_dialog_body">Heydrun asks ZNC\'s *status to add the network, then ZNC\'s controlpanel module to add its server and nick, loading controlpanel for your ZNC user if it isn\'t already. ZNC\'s answers appear in the server buffer.</string>
+    <string name="znc_net_dialog_body">Heydrun asks ZNC\'s *status to add the network, then ZNC\'s controlpanel module to add its server and nick. If controlpanel isn\'t loaded, Heydrun asks you before loading it for your ZNC user. ZNC\'s answers appear in the server buffer.</string>
     <string name="znc_net_name_rule">Letters, digits, - and _ only.</string>
     <string name="znc_add_server">Add a server…</string>
     <string name="znc_add_server_title">Add a server to %1$s</string>
@@ -2579,8 +2583,8 @@
     <string name="vm_ev_has_quit_nohost">%1$s has quit</string>
     <string name="push_encrypted">Encrypted message</string>
     <string name="network_znc_push">Set up push notifications</string>
-    <string name="network_znc_push_desc">Heydrun talks to ZNC for you: it asks *status which modules are loaded, loads the push module if it isn\'t, and sends it the settings, so ZNC can reach Heydrun through your push app when you\'re mentioned or sent a private message, even while Heydrun is closed. ZNC\'s answers appear in the server buffer. These pushes aren\'t encrypted as soju\'s are, so Heydrun sends only who and where, never the message. With Show message text in ZNC push on, the message is sent too.</string>
-    <string name="network_znc_push_dialog_note">Heydrun will ask ZNC\'s *status which modules are loaded, load the push module if needed, and send it the settings. ZNC\'s answers appear in the server buffer.</string>
+    <string name="network_znc_push_desc">Heydrun talks to ZNC for you: it asks *status which modules are loaded, asks you before loading the push module if it isn\'t, and sends it the settings, so ZNC can reach Heydrun through your push app when you\'re mentioned or sent a private message, even while Heydrun is closed. ZNC\'s answers appear in the server buffer. These pushes aren\'t encrypted as soju\'s are, so Heydrun sends only who and where, never the message. With Show message text in ZNC push on, the message is sent too.</string>
+    <string name="network_znc_push_dialog_note">Heydrun will ask ZNC\'s *status which modules are loaded, ask you before loading the push module if it isn\'t, and send it the settings. ZNC\'s answers appear in the server buffer.</string>
     <string name="network_znc_push_mode_network">This network only</string>
     <string name="network_znc_push_mode_network_desc">Push has its own settings for this network. Each other network is set up on its own.</string>
     <string name="network_znc_push_mode_user">All networks on this ZNC account</string>
@@ -2605,6 +2609,16 @@
     <string name="push_znc_loading_user">Loading ZNC\'s push module for your whole ZNC account…</string>
     <string name="push_znc_unload_elsewhere">These networks aren\'t connected, so their own copy of ZNC\'s push module may still be loaded: %1$s. Connect each and send /msg *status unloadmod --type=network push there, or you may be told twice.</string>
     <string name="push_znc_not_here">ZNC push notifications are set up for %1$s on this ZNC account, but not for this network. To cover it, choose Set up push notifications in this network\'s settings, for this network or for all networks on the account.</string>
+    <string name="znc_load_push_title">Load ZNC\'s push module?</string>
+    <string name="znc_load_cp_title">Load ZNC\'s controlpanel module?</string>
+    <string name="znc_load_push_body">ZNC\'s push module isn\'t loaded. Heydrun can load it for this network with /msg *status LoadMod push, then set it up. It stays loaded on ZNC until it\'s unloaded.</string>
+    <string name="znc_load_push_user_body">ZNC\'s push module isn\'t loaded. Heydrun can load it for your whole ZNC account with /msg *status LoadMod --type=user push, then set it up. It stays loaded on ZNC until it\'s unloaded.</string>
+    <string name="znc_load_cp_body">ZNC\'s controlpanel module isn\'t loaded, and Heydrun needs it to set the new network\'s server and nick. Heydrun can load it for your ZNC user with /msg *status LoadMod controlpanel. It stays loaded on ZNC until it\'s unloaded.</string>
+    <string name="znc_load_confirm">Load it</string>
+    <string name="znc_load_cancel">Don\'t load</string>
+    <string name="znc_load_dont_ask">Don\'t ask again</string>
+    <string name="push_znc_not_loaded">Push wasn\'t set up, as ZNC\'s push module isn\'t loaded. Nothing was changed on ZNC.</string>
+    <string name="znc_cp_not_loaded">The network was added, but its server and nick weren\'t set, as ZNC\'s controlpanel module isn\'t loaded. Add them with Add a server, or in ZNC\'s web interface.</string>
     <string name="push_znc_check_user">ZNC\'s push module is loaded for your whole ZNC account.</string>
     <string name="push_znc_check_network">ZNC\'s push module is loaded for this network.</string>
     <string name="push_znc_check_none">ZNC\'s push module isn\'t loaded for this network or your ZNC account.</string>

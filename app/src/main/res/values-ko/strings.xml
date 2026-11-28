@@ -275,6 +275,10 @@
     <string name="setting_znc_push_text_length_range">50에서 1000 사이의 숫자를 입력하세요.</string>
     <string name="setting_znc_push_text_length">ZNC 푸시 메시지 길이(자)</string>
     <string name="setting_znc_push_text_length_desc">더 긴 메시지는 여기서 잘립니다. 바꾼 뒤 푸시 알림 설정을 다시 선택하세요.</string>
+    <string name="setting_znc_autoload_push">묻지 않고 ZNC push 모듈 로드</string>
+    <string name="setting_znc_autoload_push_desc">기본값은 꺼짐입니다. ZNC 푸시 설정 시 모듈이 없으면 Heydrun이 ZNC에 로드하기 전에 묻습니다. 켜면 바로 로드합니다.</string>
+    <string name="setting_znc_autoload_cp">묻지 않고 ZNC controlpanel 모듈 로드</string>
+    <string name="setting_znc_autoload_cp_desc">기본값은 꺼짐입니다. ZNC 네트워크를 추가할 때 서버와 닉네임은 controlpanel로 설정하며, 없으면 Heydrun이 로드 전에 묻습니다. 켜면 바로 로드합니다.</string>
     <string name="setting_znc_push_text">ZNC 푸시에 메시지 내용 표시</string>
     <string name="setting_znc_push_text_desc">기본값은 꺼짐. ZNC 푸시는 암호화할 수 없어, 켜면 메시지 내용이 ntfy 같은 푸시 서버를 거치며 운영자가 읽을 수 있습니다. 그 서버를 믿거나 직접 운영할 때만 켜세요. 그다음 네트워크에서 \'푸시 알림 설정\'을(를) 다시 선택하세요. soju 푸시는 암호화되며 항상 내용을 보여 줍니다.</string>
     <string name="links_title">링크</string>
@@ -1286,7 +1290,7 @@
     <string name="bouncer_net_auto_away_body">앱이 하나도 연결되지 않은 동안 soju가 %1$s에서 자리 비움으로 표시하고, 연결되면 돌아옴으로 표시합니다. 끄지 않으면 켜져 있으며, soju는 현재 상태를 알려 주지 않습니다.</string>
     <string name="bouncer_serv_sent">soju에 보냈습니다. 응답은 서버 버퍼에 있습니다.</string>
     <string name="bouncer_serv_sent_znc">ZNC에 보냈습니다. 응답은 서버 버퍼에 있습니다.</string>
-    <string name="znc_net_dialog_body">Heydrun이 ZNC의 *status에 네트워크 추가를 요청하고, controlpanel 모듈로 서버와 닉네임을 설정합니다. controlpanel이 없으면 ZNC 사용자에게 로드합니다. ZNC의 응답은 서버 버퍼에 표시됩니다.</string>
+    <string name="znc_net_dialog_body">Heydrun이 ZNC의 *status에 네트워크 추가를 요청하고, controlpanel 모듈로 서버와 닉네임을 설정합니다. controlpanel이 없으면 ZNC 사용자에게 로드하기 전에 확인을 구합니다. ZNC의 응답은 서버 버퍼에 표시됩니다.</string>
     <string name="znc_net_name_rule">문자, 숫자, -, _만 가능합니다.</string>
     <string name="znc_add_server">서버 추가…</string>
     <string name="znc_add_server_title">%1$s에 서버 추가</string>
@@ -2597,8 +2601,8 @@
     <string name="vm_ev_has_quit_nohost">%1$s이(가) 종료했습니다</string>
     <string name="push_encrypted">암호화된 메시지</string>
     <string name="network_znc_push">푸시 알림 설정</string>
-    <string name="network_znc_push_desc">Heydrun이 대신 ZNC와 대화합니다. *status에 어떤 모듈이 로드되었는지 묻고, 없으면 push 모듈을 로드한 뒤 설정을 보냅니다. 그러면 누군가 나를 언급하거나 개인 메시지를 보낼 때 Heydrun이 닫혀 있어도 ZNC가 푸시 앱을 통해 Heydrun에 알립니다. ZNC의 응답은 서버 버퍼에 표시됩니다. 이 알림은 soju처럼 암호화되지 않으므로 Heydrun은 누가 어디서인지만 보내고 메시지는 보내지 않습니다. ZNC 푸시에 메시지 내용 표시를 켜면 메시지도 보냅니다.</string>
-    <string name="network_znc_push_dialog_note">Heydrun은 ZNC의 *status에 로드된 모듈을 묻고, 필요하면 push 모듈을 로드한 뒤 설정을 보냅니다. ZNC의 응답은 서버 버퍼에 표시됩니다.</string>
+    <string name="network_znc_push_desc">Heydrun이 대신 ZNC와 대화합니다. *status에 어떤 모듈이 로드되었는지 묻고, 없으면 push 모듈을 로드하기 전에 확인한 뒤 설정을 보냅니다. 그러면 누군가 나를 언급하거나 개인 메시지를 보낼 때 Heydrun이 닫혀 있어도 ZNC가 푸시 앱을 통해 Heydrun에 알립니다. ZNC의 응답은 서버 버퍼에 표시됩니다. 이 알림은 soju처럼 암호화되지 않으므로 Heydrun은 누가 어디서인지만 보내고 메시지는 보내지 않습니다. ZNC 푸시에 메시지 내용 표시를 켜면 메시지도 보냅니다.</string>
+    <string name="network_znc_push_dialog_note">Heydrun은 ZNC의 *status에 로드된 모듈을 묻고, push 모듈이 없으면 로드하기 전에 확인을 구한 뒤 설정을 보냅니다. ZNC의 응답은 서버 버퍼에 표시됩니다.</string>
     <string name="network_znc_push_mode_network">이 네트워크만</string>
     <string name="network_znc_push_mode_network_desc">push가 이 네트워크만의 설정을 갖습니다. 다른 네트워크는 각각 설정합니다.</string>
     <string name="network_znc_push_mode_user">이 ZNC 계정의 모든 네트워크</string>
@@ -2623,6 +2627,16 @@
     <string name="push_znc_loading_user">ZNC 계정 전체에 push 모듈을 로드하는 중…</string>
     <string name="push_znc_unload_elsewhere">다음 네트워크는 연결되어 있지 않아 각자의 push 모듈이 아직 로드되어 있을 수 있습니다: %1$s. 각각 연결해 /msg *status unloadmod --type=network push를 보내세요. 그러지 않으면 알림을 두 번 받을 수 있습니다.</string>
     <string name="push_znc_not_here">이 ZNC 계정에서 %1$s에는 푸시 알림이 설정되어 있지만 이 네트워크에는 없습니다. 포함하려면 이 네트워크 설정에서 푸시 알림 설정을 골라 이 네트워크만 또는 계정의 모든 네트워크를 선택하세요.</string>
+    <string name="znc_load_push_title">ZNC push 모듈을 로드할까요?</string>
+    <string name="znc_load_cp_title">ZNC controlpanel 모듈을 로드할까요?</string>
+    <string name="znc_load_push_body">ZNC push 모듈이 로드되어 있지 않습니다. Heydrun이 /msg *status LoadMod push로 이 네트워크에 로드한 뒤 설정할 수 있습니다. 언로드할 때까지 ZNC에 로드된 채로 남습니다.</string>
+    <string name="znc_load_push_user_body">ZNC push 모듈이 로드되어 있지 않습니다. Heydrun이 /msg *status LoadMod --type=user push로 ZNC 계정 전체에 로드한 뒤 설정할 수 있습니다. 언로드할 때까지 ZNC에 로드된 채로 남습니다.</string>
+    <string name="znc_load_cp_body">ZNC controlpanel 모듈이 로드되어 있지 않은데, 새 네트워크의 서버와 닉네임을 설정하려면 필요합니다. Heydrun이 /msg *status LoadMod controlpanel로 사용자에게 로드할 수 있습니다. 언로드할 때까지 ZNC에 로드된 채로 남습니다.</string>
+    <string name="znc_load_confirm">로드</string>
+    <string name="znc_load_cancel">로드 안 함</string>
+    <string name="znc_load_dont_ask">다시 묻지 않기</string>
+    <string name="push_znc_not_loaded">ZNC push 모듈이 로드되지 않아 푸시를 설정하지 않았습니다. ZNC에서는 아무것도 바꾸지 않았습니다.</string>
+    <string name="znc_cp_not_loaded">네트워크는 추가했지만 controlpanel이 로드되지 않아 서버와 닉네임은 설정하지 않았습니다. 서버 추가나 ZNC 웹 화면에서 추가하세요.</string>
     <string name="push_znc_check_user">ZNC push 모듈이 ZNC 계정 전체에 로드되어 있습니다.</string>
     <string name="push_znc_check_network">ZNC push 모듈이 이 네트워크에 로드되어 있습니다.</string>
     <string name="push_znc_check_none">ZNC push 모듈이 이 네트워크에도 계정에도 로드되어 있지 않습니다.</string>

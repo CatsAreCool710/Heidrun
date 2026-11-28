@@ -275,6 +275,10 @@
     <string name="setting_znc_push_text_length_range">50 から 1000 までの数を入力してください。</string>
     <string name="setting_znc_push_text_length">ZNC プッシュの本文の長さ (文字数)</string>
     <string name="setting_znc_push_text_length_desc">これより長いメッセージは切られます。変更後に「プッシュ通知を設定」をもう一度選んでください。</string>
+    <string name="setting_znc_autoload_push">確認せずに ZNC の push モジュールを読み込む</string>
+    <string name="setting_znc_autoload_push_desc">既定ではオフです。ZNC プッシュの設定でモジュールが未読み込みなら、Heydrun は ZNC に読み込む前に確認します。オンにするとすぐに読み込みます。</string>
+    <string name="setting_znc_autoload_cp">確認せずに ZNC の controlpanel モジュールを読み込む</string>
+    <string name="setting_znc_autoload_cp_desc">既定ではオフです。ZNC ネットワークを追加するとき、サーバーとニックネームは controlpanel で設定します。未読み込みなら Heydrun は読み込む前に確認します。オンにするとすぐに読み込みます。</string>
     <string name="setting_znc_push_text">ZNC プッシュにメッセージ本文を表示</string>
     <string name="setting_znc_push_text_desc">既定はオフ。ZNC のプッシュは暗号化できないため、オンにすると本文が ntfy などのプッシュサーバーを経由し、運営者が読めます。そのサーバーを信頼しているか自分で運用している場合だけオンにしてください。その後、ネットワークで「プッシュ通知を設定」をもう一度選びます。soju のプッシュは暗号化され、常に本文を表示します。</string>
     <string name="links_title">リンク</string>
@@ -1286,7 +1290,7 @@
     <string name="bouncer_net_auto_away_body">アプリが 1 つも接続していない間、soju は %1$s であなたを離席にし、接続すると戻します。オフにしない限りオンで、soju は現在の状態を示しません。</string>
     <string name="bouncer_serv_sent">soju に送りました。応答はサーバーバッファーにあります。</string>
     <string name="bouncer_serv_sent_znc">ZNC に送りました。応答はサーバーバッファーにあります。</string>
-    <string name="znc_net_dialog_body">Heydrun は ZNC の *status にネットワークの追加を頼み、続けて controlpanel モジュールにサーバーとニックネームを設定させます。controlpanel が未読み込みならユーザー用に読み込みます。ZNC の応答はサーバーバッファーに表示されます。</string>
+    <string name="znc_net_dialog_body">Heydrun は ZNC の *status にネットワークの追加を頼み、続けて controlpanel モジュールにサーバーとニックネームを設定させます。controlpanel が未読み込みなら、ユーザー用に読み込む前にあなたに確認します。ZNC の応答はサーバーバッファーに表示されます。</string>
     <string name="znc_net_name_rule">英字、数字、- と _ のみ。</string>
     <string name="znc_add_server">サーバーを追加…</string>
     <string name="znc_add_server_title">%1$s にサーバーを追加</string>
@@ -2597,8 +2601,8 @@
     <string name="vm_ev_has_quit_nohost">%1$s が終了しました</string>
     <string name="push_encrypted">暗号化されたメッセージ</string>
     <string name="network_znc_push">プッシュ通知を設定</string>
-    <string name="network_znc_push_desc">Heydrun が代わりに ZNC とやり取りします。*status に読み込み済みのモジュールを尋ね、未読み込みなら push モジュールを読み込み、設定を送ります。これで、メンションや個人メッセージがあったとき、Heydrun を閉じていても ZNC がプッシュアプリ経由で Heydrun に届けます。ZNC の応答はサーバーバッファーに表示されます。この通知は soju のように暗号化されないため、Heydrun が送るのは誰がどこでかだけで、本文は送りません。「ZNC プッシュにメッセージ本文を表示」をオンにすると本文も送られます。</string>
-    <string name="network_znc_push_dialog_note">Heydrun は ZNC の *status に読み込み済みのモジュールを尋ね、必要なら push モジュールを読み込み、設定を送ります。ZNC の応答はサーバーバッファーに表示されます。</string>
+    <string name="network_znc_push_desc">Heydrun が代わりに ZNC とやり取りします。*status に読み込み済みのモジュールを尋ね、未読み込みなら push モジュールを読み込む前に確認し、設定を送ります。これで、メンションや個人メッセージがあったとき、Heydrun を閉じていても ZNC がプッシュアプリ経由で Heydrun に届けます。ZNC の応答はサーバーバッファーに表示されます。この通知は soju のように暗号化されないため、Heydrun が送るのは誰がどこでかだけで、本文は送りません。「ZNC プッシュにメッセージ本文を表示」をオンにすると本文も送られます。</string>
+    <string name="network_znc_push_dialog_note">Heydrun は ZNC の *status に読み込み済みのモジュールを尋ね、push モジュールが未読み込みなら読み込む前にあなたに確認し、設定を送ります。ZNC の応答はサーバーバッファーに表示されます。</string>
     <string name="network_znc_push_mode_network">このネットワークのみ</string>
     <string name="network_znc_push_mode_network_desc">push はこのネットワーク専用の設定を持ちます。ほかのネットワークはそれぞれ設定します。</string>
     <string name="network_znc_push_mode_user">この ZNC アカウントのすべてのネットワーク</string>
@@ -2623,6 +2627,16 @@
     <string name="push_znc_loading_user">ZNC アカウント全体に push モジュールを読み込んでいます…</string>
     <string name="push_znc_unload_elsewhere">次のネットワークは接続されていないため、それぞれの push モジュールがまだ読み込まれている可能性があります: %1$s。各ネットワークに接続し、そこで /msg *status unloadmod --type=network push を送ってください。そうしないと通知が二重に届くことがあります。</string>
     <string name="push_znc_not_here">この ZNC アカウントでは %1$s にプッシュ通知が設定されていますが、このネットワークには設定されていません。含めるには、このネットワークの設定で「プッシュ通知を設定」を選び、このネットワークだけか、アカウントのすべてのネットワークを選んでください。</string>
+    <string name="znc_load_push_title">ZNC の push モジュールを読み込みますか?</string>
+    <string name="znc_load_cp_title">ZNC の controlpanel モジュールを読み込みますか?</string>
+    <string name="znc_load_push_body">ZNC の push モジュールが読み込まれていません。Heydrun は /msg *status LoadMod push でこのネットワーク用に読み込み、設定できます。解除するまで ZNC に読み込まれたままです。</string>
+    <string name="znc_load_push_user_body">ZNC の push モジュールが読み込まれていません。Heydrun は /msg *status LoadMod --type=user push でアカウント全体に読み込み、設定できます。解除するまで ZNC に読み込まれたままです。</string>
+    <string name="znc_load_cp_body">ZNC の controlpanel モジュールが読み込まれていません。新しいネットワークのサーバーとニックネームを設定するのに必要です。Heydrun は /msg *status LoadMod controlpanel でユーザー用に読み込めます。解除するまで ZNC に読み込まれたままです。</string>
+    <string name="znc_load_confirm">読み込む</string>
+    <string name="znc_load_cancel">読み込まない</string>
+    <string name="znc_load_dont_ask">次回から確認しない</string>
+    <string name="push_znc_not_loaded">ZNC の push モジュールが読み込まれていないため、プッシュは設定していません。ZNC では何も変更していません。</string>
+    <string name="znc_cp_not_loaded">ネットワークは追加しましたが、controlpanel が読み込まれていないためサーバーとニックネームは未設定です。「サーバーを追加」か ZNC の Web 画面で追加してください。</string>
     <string name="push_znc_check_user">ZNC の push モジュールはアカウント全体に読み込まれています。</string>
     <string name="push_znc_check_network">ZNC の push モジュールはこのネットワークに読み込まれています。</string>
     <string name="push_znc_check_none">ZNC の push モジュールは、このネットワークにもアカウントにも読み込まれていません。</string>

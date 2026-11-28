@@ -275,6 +275,10 @@
     <string name="setting_znc_push_text_length_range">Введіть число від 50 до 1000.</string>
     <string name="setting_znc_push_text_length">Довжина тексту в push від ZNC (символів)</string>
     <string name="setting_znc_push_text_length_desc">Довші повідомлення обрізаються. Після зміни знову виберіть «Налаштувати push-сповіщення».</string>
+    <string name="setting_znc_autoload_push">Завантажувати модуль push у ZNC без питання</string>
+    <string name="setting_znc_autoload_push_desc">Типово вимкнено. Якщо під час налаштування push від ZNC модуль не завантажено, Heydrun питає перед завантаженням у ZNC; якщо ввімкнено, завантажує одразу.</string>
+    <string name="setting_znc_autoload_cp">Завантажувати модуль controlpanel у ZNC без питання</string>
+    <string name="setting_znc_autoload_cp_desc">Типово вимкнено. Під час додавання мережі ZNC сервер і нік задаються через controlpanel; якщо його не завантажено, Heydrun питає перед завантаженням. Якщо ввімкнено, завантажує одразу.</string>
     <string name="setting_znc_push_text">Показувати текст у push від ZNC</string>
     <string name="setting_znc_push_text_desc">Типово вимкнено. Push від ZNC не можна зашифрувати: якщо ввімкнути, текст проходить через ваш push-сервер (наприклад ntfy), де його може прочитати власник. Вмикайте, лише якщо довіряєте серверу чи тримаєте його самі. Потім знову виберіть «Налаштувати push-сповіщення» у мережі. Push soju шифрується й завжди показує текст.</string>
     <string name="links_title">Посилання</string>
@@ -1286,7 +1290,7 @@
     <string name="bouncer_net_auto_away_body">soju позначає вас відійшовшим у %1$s, поки не підключено жодного застосунку, і таким, що повернувся, коли підключиться. Увімкнено, якщо не вимкнено, а soju не повідомляє, як зараз.</string>
     <string name="bouncer_serv_sent">Надіслано в soju. Відповідь — у буфері сервера.</string>
     <string name="bouncer_serv_sent_znc">Надіслано в ZNC. Відповіді — у буфері сервера.</string>
-    <string name="znc_net_dialog_body">Heydrun просить *status у ZNC додати мережу, а тоді модуль controlpanel — задати її сервер і нік, за потреби завантажуючи controlpanel для вашого користувача ZNC. Відповіді ZNC з\'являться в буфері сервера.</string>
+    <string name="znc_net_dialog_body">Heydrun просить *status у ZNC додати мережу, а тоді модуль controlpanel — задати її сервер і нік. Якщо controlpanel не завантажено, Heydrun спитає вас перед завантаженням для вашого користувача. Відповіді ZNC з\'являться в буфері сервера.</string>
     <string name="znc_net_name_rule">Лише літери, цифри, - і _.</string>
     <string name="znc_add_server">Додати сервер…</string>
     <string name="znc_add_server_title">Додати сервер до %1$s</string>
@@ -2597,8 +2601,8 @@
     <string name="vm_ev_has_quit_nohost">%1$s вийшов</string>
     <string name="push_encrypted">Зашифроване повідомлення</string>
     <string name="network_znc_push">Налаштувати push-сповіщення</string>
-    <string name="network_znc_push_desc">Heydrun сам спілкується з ZNC: питає в *status, які модулі завантажено, за потреби завантажує модуль push й надсилає йому налаштування, щоб ZNC міг достукатися до Heydrun через push-застосунок, коли вас згадують чи пишуть в особисті, навіть якщо Heydrun закрито. Відповіді ZNC видно в буфері сервера. Ці push не шифруються, як у soju, тож Heydrun надсилає лише хто й де, без тексту. З увімкненим «Показувати текст у push від ZNC» надсилається й текст.</string>
-    <string name="network_znc_push_dialog_note">Heydrun спитає в *status у ZNC, які модулі завантажено, за потреби завантажить модуль push і надішле йому налаштування. Відповіді ZNC з\'являться в буфері сервера.</string>
+    <string name="network_znc_push_desc">Heydrun сам спілкується з ZNC: питає в *status, які модулі завантажено, за потреби питає перед завантаженням модуля push й надсилає йому налаштування, щоб ZNC міг достукатися до Heydrun через push-застосунок, коли вас згадують чи пишуть в особисті, навіть якщо Heydrun закрито. Відповіді ZNC видно в буфері сервера. Ці push не шифруються, як у soju, тож Heydrun надсилає лише хто й де, без тексту. З увімкненим «Показувати текст у push від ZNC» надсилається й текст.</string>
+    <string name="network_znc_push_dialog_note">Heydrun спитає в *status у ZNC, які модулі завантажено, спитає вас перед завантаженням модуля push, якщо його немає, і надішле йому налаштування. Відповіді ZNC з\'являться в буфері сервера.</string>
     <string name="network_znc_push_mode_network">Лише ця мережа</string>
     <string name="network_znc_push_mode_network_desc">У push власні налаштування для цієї мережі. Кожна інша мережа налаштовується окремо.</string>
     <string name="network_znc_push_mode_user">Усі мережі цього облікового запису ZNC</string>
@@ -2623,6 +2627,16 @@
     <string name="push_znc_loading_user">Завантажую модуль push у ZNC для всього облікового запису…</string>
     <string name="push_znc_unload_elsewhere">Ці мережі не підключено, тож їхня власна копія модуля push може бути ще завантажена: %1$s. Підключіться до кожної й надішліть там /msg *status unloadmod --type=network push, інакше сповіщення можуть приходити двічі.</string>
     <string name="push_znc_not_here">Push-сповіщення ZNC на цьому обліковому записі налаштовано для %1$s, але не для цієї мережі. Щоб охопити й її, виберіть «Налаштувати push-сповіщення» в налаштуваннях цієї мережі — лише для неї або для всіх мереж облікового запису.</string>
+    <string name="znc_load_push_title">Завантажити модуль push у ZNC?</string>
+    <string name="znc_load_cp_title">Завантажити модуль controlpanel у ZNC?</string>
+    <string name="znc_load_push_body">Модуль push у ZNC не завантажено. Heydrun може завантажити його для цієї мережі командою /msg *status LoadMod push і налаштувати. Він лишиться завантаженим у ZNC, доки його не вивантажать.</string>
+    <string name="znc_load_push_user_body">Модуль push у ZNC не завантажено. Heydrun може завантажити його для всього облікового запису командою /msg *status LoadMod --type=user push і налаштувати. Він лишиться завантаженим у ZNC, доки його не вивантажать.</string>
+    <string name="znc_load_cp_body">Модуль controlpanel у ZNC не завантажено, а Heydrun він потрібен, щоб задати сервер і нік нової мережі. Heydrun може завантажити його для вашого користувача командою /msg *status LoadMod controlpanel. Він лишиться завантаженим у ZNC, доки його не вивантажать.</string>
+    <string name="znc_load_confirm">Завантажити</string>
+    <string name="znc_load_cancel">Не завантажувати</string>
+    <string name="znc_load_dont_ask">Більше не питати</string>
+    <string name="push_znc_not_loaded">Push не налаштовано, бо модуль push у ZNC не завантажено. У ZNC нічого не змінено.</string>
+    <string name="znc_cp_not_loaded">Мережу додано, але її сервер і нік не задано, бо controlpanel не завантажено. Додайте їх через «Додати сервер» або у вебінтерфейсі ZNC.</string>
     <string name="push_znc_check_user">Модуль push у ZNC завантажено для всього облікового запису.</string>
     <string name="push_znc_check_network">Модуль push у ZNC завантажено для цієї мережі.</string>
     <string name="push_znc_check_none">Модуль push у ZNC не завантажено ні для цієї мережі, ні для облікового запису.</string>

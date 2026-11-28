@@ -275,6 +275,10 @@
     <string name="setting_znc_push_text_length_range">请输入 50 到 1000 之间的数字。</string>
     <string name="setting_znc_push_text_length">ZNC 推送消息长度（字符）</string>
     <string name="setting_znc_push_text_length_desc">更长的消息会在此截断。更改后请再次选择“设置推送通知”。</string>
+    <string name="setting_znc_autoload_push">无需询问即加载 ZNC 的 push 模块</string>
+    <string name="setting_znc_autoload_push_desc">默认关闭。设置 ZNC 推送时若模块未加载，Heydrun 会在加载到 ZNC 前询问；开启后直接加载。</string>
+    <string name="setting_znc_autoload_cp">无需询问即加载 ZNC 的 controlpanel 模块</string>
+    <string name="setting_znc_autoload_cp_desc">默认关闭。添加 ZNC 网络时通过 controlpanel 设置服务器和昵称；若未加载，Heydrun 会在加载前询问。开启后直接加载。</string>
     <string name="setting_znc_push_text">在 ZNC 推送中显示消息内容</string>
     <string name="setting_znc_push_text_desc">默认关闭。ZNC 推送无法加密，开启后消息内容会经过你的推送服务器（如 ntfy），其运营者可以读取。只有在信任该服务器或自行运营时才开启。之后在网络中再次选择“设置推送通知”。soju 的推送是加密的，始终显示内容。</string>
     <string name="links_title">链接</string>
@@ -1286,7 +1290,7 @@
     <string name="bouncer_net_auto_away_body">在没有应用连接时，soju 会在 %1$s 将你设为离开，有应用连接时设为回来。除非关闭，否则为开启，soju 不会显示当前状态。</string>
     <string name="bouncer_serv_sent">已发送给 soju。回复在服务器缓冲区中。</string>
     <string name="bouncer_serv_sent_znc">已发送给 ZNC。回复在服务器缓冲区中。</string>
-    <string name="znc_net_dialog_body">Heydrun 会请 ZNC 的 *status 添加网络，再通过 controlpanel 模块设置服务器和昵称；如未加载，会为你的 ZNC 用户加载 controlpanel。ZNC 的回复显示在服务器缓冲区中。</string>
+    <string name="znc_net_dialog_body">Heydrun 会请 ZNC 的 *status 添加网络，再通过 controlpanel 模块设置服务器和昵称。若 controlpanel 未加载，Heydrun 会在为你的用户加载前询问你。ZNC 的回复显示在服务器缓冲区中。</string>
     <string name="znc_net_name_rule">仅限字母、数字、- 和 _。</string>
     <string name="znc_add_server">添加服务器…</string>
     <string name="znc_add_server_title">向 %1$s 添加服务器</string>
@@ -2597,8 +2601,8 @@
     <string name="vm_ev_has_quit_nohost">%1$s已退出</string>
     <string name="push_encrypted">加密消息</string>
     <string name="network_znc_push">设置推送通知</string>
-    <string name="network_znc_push_desc">Heydrun 会替你与 ZNC 沟通：询问 *status 已加载哪些模块，若未加载则加载 push 模块，并把设置发给它，这样在有人提到你或给你发私信时，即使 Heydrun 已关闭，ZNC 也能通过推送应用通知 Heydrun。ZNC 的回复显示在服务器缓冲区中。这些推送不像 soju 那样加密，因此 Heydrun 只发送是谁在哪里，从不发送消息内容。开启“在 ZNC 推送中显示消息内容”后也会发送消息。</string>
-    <string name="network_znc_push_dialog_note">Heydrun 会询问 ZNC 的 *status 已加载哪些模块，必要时加载 push 模块并发送设置。ZNC 的回复显示在服务器缓冲区中。</string>
+    <string name="network_znc_push_desc">Heydrun 会替你与 ZNC 沟通：询问 *status 已加载哪些模块，若未加载 push 模块，会在加载前询问你，并把设置发给它，这样在有人提到你或给你发私信时，即使 Heydrun 已关闭，ZNC 也能通过推送应用通知 Heydrun。ZNC 的回复显示在服务器缓冲区中。这些推送不像 soju 那样加密，因此 Heydrun 只发送是谁在哪里，从不发送消息内容。开启“在 ZNC 推送中显示消息内容”后也会发送消息。</string>
+    <string name="network_znc_push_dialog_note">Heydrun 会询问 ZNC 的 *status 已加载哪些模块；若未加载 push 模块，会在加载前询问你，然后发送设置。ZNC 的回复显示在服务器缓冲区中。</string>
     <string name="network_znc_push_mode_network">仅此网络</string>
     <string name="network_znc_push_mode_network_desc">push 为此网络使用单独的设置。其他网络各自设置。</string>
     <string name="network_znc_push_mode_user">此 ZNC 帐户的所有网络</string>
@@ -2623,6 +2627,16 @@
     <string name="push_znc_loading_user">正在为整个 ZNC 帐户加载 push 模块…</string>
     <string name="push_znc_unload_elsewhere">以下网络未连接，它们各自的 push 模块可能仍在加载：%1$s。请逐个连接并在其中发送 /msg *status unloadmod --type=network push，否则可能会收到两次通知。</string>
     <string name="push_znc_not_here">此 ZNC 帐户已为 %1$s 设置推送通知，但没有为此网络设置。若要包含它，请在此网络的设置中选择“设置推送通知”，仅为此网络或为帐户中的所有网络设置。</string>
+    <string name="znc_load_push_title">加载 ZNC 的 push 模块？</string>
+    <string name="znc_load_cp_title">加载 ZNC 的 controlpanel 模块？</string>
+    <string name="znc_load_push_body">ZNC 的 push 模块未加载。Heydrun 可以用 /msg *status LoadMod push 为此网络加载并设置它。它会一直加载在 ZNC 上，直到被卸载。</string>
+    <string name="znc_load_push_user_body">ZNC 的 push 模块未加载。Heydrun 可以用 /msg *status LoadMod --type=user push 为整个 ZNC 帐户加载并设置它。它会一直加载在 ZNC 上，直到被卸载。</string>
+    <string name="znc_load_cp_body">ZNC 的 controlpanel 模块未加载，而 Heydrun 需要它来设置新网络的服务器和昵称。Heydrun 可以用 /msg *status LoadMod controlpanel 为你的用户加载它。它会一直加载在 ZNC 上，直到被卸载。</string>
+    <string name="znc_load_confirm">加载</string>
+    <string name="znc_load_cancel">不加载</string>
+    <string name="znc_load_dont_ask">不再询问</string>
+    <string name="push_znc_not_loaded">由于 ZNC 的 push 模块未加载，未设置推送。ZNC 上没有任何更改。</string>
+    <string name="znc_cp_not_loaded">网络已添加，但由于 controlpanel 未加载，未设置其服务器和昵称。请用“添加服务器”或在 ZNC 的网页界面中添加。</string>
     <string name="push_znc_check_user">ZNC 的 push 模块已为整个 ZNC 帐户加载。</string>
     <string name="push_znc_check_network">ZNC 的 push 模块已为此网络加载。</string>
     <string name="push_znc_check_none">ZNC 的 push 模块既未为此网络加载，也未为你的帐户加载。</string>

@@ -275,6 +275,10 @@
     <string name="setting_znc_push_text_length_range">أدخل رقمًا من 50 إلى 1000.</string>
     <string name="setting_znc_push_text_length">طول الرسالة في إشعارات ZNC (أحرف)</string>
     <string name="setting_znc_push_text_length_desc">تُقطع الرسائل الأطول عند هذا الحد. اختر إعداد الإشعارات الفورية مجددًا بعد تغييره.</string>
+    <string name="setting_znc_autoload_push">تحميل وحدة push في ZNC دون سؤال</string>
+    <string name="setting_znc_autoload_push_desc">مُعطّل افتراضيًا. حين يجد إعداد push أن الوحدة غير محمّلة، يسأل Heydrun قبل تحميلها على ZNC؛ مع تفعيل هذا يحمّلها مباشرة.</string>
+    <string name="setting_znc_autoload_cp">تحميل وحدة controlpanel في ZNC دون سؤال</string>
+    <string name="setting_znc_autoload_cp_desc">مُعطّل افتراضيًا. تضبط إضافة شبكة ZNC خادمها واسمك المستعار عبر وحدة controlpanel؛ وإن لم تكن محمّلة يسأل Heydrun قبل تحميلها. مع تفعيل هذا يحمّلها مباشرة.</string>
     <string name="setting_znc_push_text">إظهار نص الرسالة في إشعارات ZNC</string>
     <string name="setting_znc_push_text_desc">متوقف افتراضيًا. لا يمكن تشفير دفع ZNC، فعند تشغيله يمر نص الرسالة عبر خادم الدفع مثل ntfy حيث يمكن لمن يديره قراءته. فعّله فقط إن كنت تثق بذلك الخادم أو تديره بنفسك، ثم اختر \"إعداد الإشعارات الفورية\" للشبكة مرة أخرى. دفع soju مشفّر ويُظهر النص دائمًا.</string>
     <string name="links_title">الروابط</string>
@@ -1286,7 +1290,7 @@
     <string name="bouncer_net_auto_away_body">يضعك soju في حالة غياب على %1$s ما دام لا يتصل به أي تطبيق، ويعيدك حين يتصل أحدها. يكون مفعّلًا ما لم يُوقف، ولا يذكر soju حالته الآن.</string>
     <string name="bouncer_serv_sent">أُرسل إلى soju. ردّه في مخزن الخادم.</string>
     <string name="bouncer_serv_sent_znc">أُرسل إلى ZNC. ردوده في مخزن الخادم.</string>
-    <string name="znc_net_dialog_body">يطلب Heydrun من ‎*status في ZNC إضافة الشبكة، ثم من وحدة controlpanel إضافة خادمها والاسم المستعار، ويحمّل controlpanel لمستخدمك إن لم تكن محمّلة. تظهر ردود ZNC في مخزن الخادم.</string>
+    <string name="znc_net_dialog_body">يطلب Heydrun من ‎*status في ZNC إضافة الشبكة، ثم من وحدة controlpanel إضافة خادمها والاسم المستعار. إن لم تكن controlpanel محمّلة، يسألك Heydrun قبل تحميلها لمستخدمك. تظهر ردود ZNC في مخزن الخادم.</string>
     <string name="znc_net_name_rule">حروف وأرقام و- و_ فقط.</string>
     <string name="znc_add_server">إضافة خادم…</string>
     <string name="znc_add_server_title">إضافة خادم إلى %1$s</string>
@@ -2597,8 +2601,8 @@
     <string name="vm_ev_has_quit_nohost">خرج %1$s</string>
     <string name="push_encrypted">رسالة مشفّرة</string>
     <string name="network_znc_push">إعداد الإشعارات الفورية</string>
-    <string name="network_znc_push_desc">يتواصل Heydrun مع ZNC نيابةً عنك: يسأل ‎*status عن الوحدات المحمّلة، ويحمّل وحدة push إن لم تكن محمّلة، ويرسل إليها الإعدادات، كي يصل ZNC إلى Heydrun عبر تطبيق الإشعارات عند ذكرك أو إرسال رسالة خاصة إليك، حتى وHeydrun مغلق. تظهر ردود ZNC في مخزن الخادم. هذه الإشعارات غير مشفّرة كإشعارات soju، لذا لا يرسل Heydrun إلا من وأين، لا الرسالة. مع تفعيل «إظهار نص الرسالة في إشعارات ZNC» تُرسل الرسالة أيضًا.</string>
-    <string name="network_znc_push_dialog_note">سيسأل Heydrun ‏‎*status في ZNC عن الوحدات المحمّلة، ويحمّل وحدة push عند الحاجة، ويرسل إليها الإعدادات. تظهر ردود ZNC في مخزن الخادم.</string>
+    <string name="network_znc_push_desc">يتواصل Heydrun مع ZNC نيابةً عنك: يسأل ‎*status عن الوحدات المحمّلة، ويسألك قبل تحميل وحدة push إن لم تكن محمّلة، ويرسل إليها الإعدادات، كي يصل ZNC إلى Heydrun عبر تطبيق الإشعارات عند ذكرك أو إرسال رسالة خاصة إليك، حتى وHeydrun مغلق. تظهر ردود ZNC في مخزن الخادم. هذه الإشعارات غير مشفّرة كإشعارات soju، لذا لا يرسل Heydrun إلا من وأين، لا الرسالة. مع تفعيل «إظهار نص الرسالة في إشعارات ZNC» تُرسل الرسالة أيضًا.</string>
+    <string name="network_znc_push_dialog_note">سيسأل Heydrun ‏‎*status في ZNC عن الوحدات المحمّلة، ويسألك قبل تحميل وحدة push إن لم تكن محمّلة، ثم يرسل إليها الإعدادات. تظهر ردود ZNC في مخزن الخادم.</string>
     <string name="network_znc_push_mode_network">هذه الشبكة فقط</string>
     <string name="network_znc_push_mode_network_desc">لوحدة push إعدادات خاصة بهذه الشبكة. تُعدّ كل شبكة أخرى على حدة.</string>
     <string name="network_znc_push_mode_user">كل الشبكات على حساب ZNC هذا</string>
@@ -2623,6 +2627,16 @@
     <string name="push_znc_loading_user">جارٍ تحميل وحدة push في ZNC لحسابك كله…</string>
     <string name="push_znc_unload_elsewhere">هذه الشبكات غير متصلة، فقد تبقى نسختها من وحدة push محمّلة: %1$s. اتصل بكل منها وأرسل فيها ‎/msg *status unloadmod --type=network push، وإلا فقد تصلك الإشعارات مرتين.</string>
     <string name="push_znc_not_here">إشعارات ZNC مُعدّة لـ %1$s على حساب ZNC هذا، لكن ليس لهذه الشبكة. لتشملها، اختر «إعداد الإشعارات الفورية» في إعدادات هذه الشبكة، لها وحدها أو لكل شبكات الحساب.</string>
+    <string name="znc_load_push_title">تحميل وحدة push في ZNC؟</string>
+    <string name="znc_load_cp_title">تحميل وحدة controlpanel في ZNC؟</string>
+    <string name="znc_load_push_body">وحدة push في ZNC غير محمّلة. يمكن لـ Heydrun تحميلها لهذه الشبكة بالأمر ‎/msg *status LoadMod push ثم إعدادها. تبقى محمّلة على ZNC حتى يُزال تحميلها.</string>
+    <string name="znc_load_push_user_body">وحدة push في ZNC غير محمّلة. يمكن لـ Heydrun تحميلها لحسابك كله بالأمر ‎/msg *status LoadMod --type=user push ثم إعدادها. تبقى محمّلة على ZNC حتى يُزال تحميلها.</string>
+    <string name="znc_load_cp_body">وحدة controlpanel في ZNC غير محمّلة، ويحتاجها Heydrun لضبط خادم الشبكة الجديدة واسمك المستعار. يمكنه تحميلها لمستخدمك بالأمر ‎/msg *status LoadMod controlpanel. تبقى محمّلة على ZNC حتى يُزال تحميلها.</string>
+    <string name="znc_load_confirm">تحميلها</string>
+    <string name="znc_load_cancel">عدم التحميل</string>
+    <string name="znc_load_dont_ask">لا تسأل مجددًا</string>
+    <string name="push_znc_not_loaded">لم يُعدّ push لأن وحدته غير محمّلة على ZNC. لم يتغير شيء على ZNC.</string>
+    <string name="znc_cp_not_loaded">أُضيفت الشبكة، لكن لم يُضبط خادمها واسمك المستعار لأن controlpanel غير محمّلة. أضفهما عبر «إضافة خادم» أو من واجهة ZNC على الويب.</string>
     <string name="push_znc_check_user">وحدة push في ZNC محمّلة لحسابك كله.</string>
     <string name="push_znc_check_network">وحدة push في ZNC محمّلة لهذه الشبكة.</string>
     <string name="push_znc_check_none">وحدة push في ZNC غير محمّلة لهذه الشبكة ولا لحسابك.</string>

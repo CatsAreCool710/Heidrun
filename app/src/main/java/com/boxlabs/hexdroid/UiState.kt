@@ -422,6 +422,10 @@ data class UiSettings(
     val zncPushText: Boolean = false,
     /** With [zncPushText], how many characters of a message ZNC sends (znc-push's message_length). */
     val zncPushTextLength: Int = 300,
+    /** Load ZNC's push module, when setting up push finds it missing, without asking first. */
+    val zncAutoLoadPush: Boolean = false,
+    /** Load ZNC's controlpanel module, when adding a network needs it, without asking first. */
+    val zncAutoLoadControlpanel: Boolean = false,
     /**
      * Reconnect the networks marked auto-connect after the device reboots, without the
      * user opening the app. Off by default.
@@ -958,6 +962,8 @@ data class UiState(
     val bouncerNetworks: Map<String, Map<String, BouncerUpstreamInfo>> = emptyMap(),
     /** By bouncer profile, the names (lowercased) of the soju networks BouncerServ says are turned off. */
     val sojuNetworksOff: Map<String, Set<String>> = emptyMap(),
+    /** A ZNC module Heydrun would load, waiting for the user to agree. */
+    val zncLoadPrompt: ZncLoadPrompt? = null,
 
     val plaintextWarningNetworkId: String? = null,
     /** Non-null when a connect attempt was blocked because ACCESS_LOCAL_NETWORK is not granted (API 37+). */
@@ -999,3 +1005,9 @@ data class UiState(
      */
     val e2eKeyVersion: Int = 0,
 )
+
+/**
+ * Asking before loading ZNC's [module], push or controlpanel, on [netId]'s ZNC: nothing is loaded
+ * on a server without the user's say. [forAccount]: push for the whole ZNC account.
+ */
+data class ZncLoadPrompt(val netId: String, val module: String, val forAccount: Boolean = false)

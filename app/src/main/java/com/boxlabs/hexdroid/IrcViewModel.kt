@@ -2079,6 +2079,14 @@ fun startAddNetwork() {
 
             val st = _state.value
             val prev = st.connections[netId] ?: NetConnState()
+            // Still connected here, the Disconnected event was dropped with the cancelled job, as when
+            // the server's goodbye takes longer than QUIT's wait: say it here, as that handler would.
+            if (prev.connected) {
+                appendConnStatus(netId, "*** " + appContext.getString(R.string.vm_status_disconnected), broadcast = true)
+                speakConnectionChange(netId,
+                    appContext.getString(R.string.vm_status_disconnected_from, networkDisplayName(netId)),
+                    inViewSaysIt = true)
+            }
             val newConns = st.connections + (netId to prev.copy(connected = false, connecting = false, status = appContext.getString(R.string.vm_status_disconnected)))
             _state.value = syncActiveNetworkSummary(st.copy(connections = newConns))
             if (st.activeNetworkId == netId) clearConnectionNotification()

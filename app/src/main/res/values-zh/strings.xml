@@ -2024,6 +2024,8 @@
     <string name="transfers_dcc_chat_from">来自 %1$s 的 DCC CHAT</string>
     <string name="transfers_from">来自 %1$s</string>
     <string name="transfers_eta">"  剩余 %1$s"</string>
+    <string name="transfers_progress_spoken">%1$s / %2$s，%3$s</string>
+    <string name="transfers_left_spoken">剩余 %1$s</string>
     <string name="transfers_complete">已完成 — %2$s 内传输 %1$s（平均 %3$s）</string>
     <string name="transfers_sent">已发送 %1$s</string>
 

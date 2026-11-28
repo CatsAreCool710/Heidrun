@@ -2024,6 +2024,8 @@
     <string name="transfers_dcc_chat_from">%1$s의 DCC CHAT</string>
     <string name="transfers_from">보낸이: %1$s</string>
     <string name="transfers_eta">"  남은 시간 %1$s"</string>
+    <string name="transfers_progress_spoken">%2$s 중 %1$s, %3$s</string>
+    <string name="transfers_left_spoken">%1$s 남음</string>
     <string name="transfers_complete">완료 — %2$s 동안 %1$s  (평균 %3$s)</string>
     <string name="transfers_sent">%1$s 전송함</string>
 

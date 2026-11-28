@@ -2024,6 +2024,8 @@
     <string name="transfers_dcc_chat_from">DCC CHAT от %1$s</string>
     <string name="transfers_from">от %1$s</string>
     <string name="transfers_eta">"  Осталось %1$s"</string>
+    <string name="transfers_progress_spoken">%1$s из %2$s, %3$s</string>
+    <string name="transfers_left_spoken">осталось %1$s</string>
     <string name="transfers_complete">Завершено — %1$s за %2$s  (в среднем %3$s)</string>
     <string name="transfers_sent">Отправлено %1$s</string>
 

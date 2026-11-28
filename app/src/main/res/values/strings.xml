@@ -2014,7 +2014,9 @@
     <string name="transfers_dcc_chat_from">DCC CHAT from %1$s</string>
     <string name="transfers_from">from %1$s</string>
     <string name="transfers_eta">"  ETA %1$s"</string>
-    <string name="transfers_complete">Complete — %1$s in %2$s  (%3$s avg)</string>
+    <string name="transfers_progress_spoken">%1$s of %2$s, %3$s</string>
+    <string name="transfers_left_spoken">%1$s left</string>
+    <string name="transfers_complete">Complete — %1$s in %2$s  (%3$s average)</string>
     <string name="transfers_sent">%1$s sent</string>
 
     <!-- ChatScreen: topic expander, selection hint, font sample, bot marker -->

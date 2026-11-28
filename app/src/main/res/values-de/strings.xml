@@ -2024,6 +2024,8 @@
     <string name="transfers_dcc_chat_from">DCC CHAT von %1$s</string>
     <string name="transfers_from">von %1$s</string>
     <string name="transfers_eta">"  Rest %1$s"</string>
+    <string name="transfers_progress_spoken">%1$s von %2$s, %3$s</string>
+    <string name="transfers_left_spoken">noch %1$s</string>
     <string name="transfers_complete">Abgeschlossen — %1$s in %2$s  (%3$s im Schnitt)</string>
     <string name="transfers_sent">%1$s gesendet</string>
 

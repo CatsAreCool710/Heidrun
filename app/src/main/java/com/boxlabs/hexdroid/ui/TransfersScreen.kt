@@ -20,6 +20,9 @@
 
 package com.boxlabs.hexdroid.ui
 
+import android.icu.text.MeasureFormat
+import android.icu.util.Measure
+import android.icu.util.MeasureUnit
 import com.boxlabs.hexdroid.ui.tour.TourTarget
 import com.boxlabs.hexdroid.ui.tour.tourTarget
 
@@ -107,6 +110,8 @@ import com.boxlabs.hexdroid.DccSendMode
 import com.boxlabs.hexdroid.DccTransferState
 import com.boxlabs.hexdroid.R
 import com.boxlabs.hexdroid.UiState
+import java.text.FieldPosition
+import java.util.Locale
 
 /** Green used for the completed state, matching the connected dot elsewhere. */
 private val DONE_GREEN = Color(0xFF4CAF50)
@@ -133,6 +138,43 @@ private fun formatEta(seconds: Long): String = when {
     seconds < 60   -> "${seconds}s"
     seconds < 3600 -> "${seconds / 60}m ${seconds % 60}s"
     else           -> "${seconds / 3600}h ${(seconds % 3600) / 60}m"
+}
+
+/*
+ * The sizes, speeds and times above in words, for a screen reader, which reads "KB/s" or
+ * "4m 30s" out as letters. Android names the units in the device's language.
+ */
+private fun spokenUnits(): MeasureFormat =
+    MeasureFormat.getInstance(Locale.getDefault(), MeasureFormat.FormatWidth.WIDE)
+
+private fun oneDecimal(v: Double): Double = Math.round(v * 10) / 10.0
+
+/** "1.4 megabytes", as [formatBytes] shows "1.4 MB". */
+private fun spokenBytes(bytes: Long): String = spokenUnits().format(when {
+    bytes >= 1_073_741_824L -> Measure(oneDecimal(bytes / 1_073_741_824.0), MeasureUnit.GIGABYTE)
+    bytes >= 1_048_576L     -> Measure(oneDecimal(bytes / 1_048_576.0), MeasureUnit.MEGABYTE)
+    bytes >= 1_024L         -> Measure(oneDecimal(bytes / 1_024.0), MeasureUnit.KILOBYTE)
+    else                    -> Measure(bytes, MeasureUnit.BYTE)
+})
+
+/** "823 kilobytes per second", as [formatSpeed] shows "823 KB/s". */
+private fun spokenSpeed(bytesPerSec: Double): String {
+    val amount = when {
+        bytesPerSec >= 1_048_576.0 -> Measure(oneDecimal(bytesPerSec / 1_048_576.0), MeasureUnit.MEGABYTE)
+        bytesPerSec >= 1_024.0     -> Measure(Math.round(bytesPerSec / 1_024.0), MeasureUnit.KILOBYTE)
+        else                       -> Measure(bytesPerSec.toLong(), MeasureUnit.BYTE)
+    }
+    return spokenUnits().formatMeasurePerUnit(amount, MeasureUnit.SECOND, StringBuilder(), FieldPosition(0)).toString()
+}
+
+/** "4 minutes, 30 seconds", as [formatEta] shows "4m 30s"; under a second is said as 1 second. */
+private fun spokenDuration(seconds: Long): String {
+    val (big, small) = when {
+        seconds < 60   -> null to Measure(seconds.coerceAtLeast(1), MeasureUnit.SECOND)
+        seconds < 3600 -> Measure(seconds / 60, MeasureUnit.MINUTE) to (seconds % 60).takeIf { it > 0 }?.let { Measure(it, MeasureUnit.SECOND) }
+        else           -> Measure(seconds / 3600, MeasureUnit.HOUR) to ((seconds % 3600) / 60).takeIf { it > 0 }?.let { Measure(it, MeasureUnit.MINUTE) }
+    }
+    return spokenUnits().formatMeasures(*listOfNotNull(big, small).toTypedArray())
 }
 
 /** True while a transfer is neither finished nor failed. */
@@ -164,13 +206,15 @@ private fun InfoChip(
     text: String,
     container: Color = MaterialTheme.colorScheme.surfaceVariant,
     content: Color = MaterialTheme.colorScheme.onSurfaceVariant,
+    spoken: String? = null,
 ) {
     Surface(shape = RoundedCornerShape(4.dp), color = container) {
         Text(
             text,
             style = MaterialTheme.typography.labelSmall,
             color = content,
-            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
+            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                .then(if (spoken != null) Modifier.semantics { contentDescription = spoken } else Modifier),
         )
     }
 }
@@ -270,7 +314,8 @@ private fun TransferCard(
                     )
                 }
                 InfoChip(
-                    if (total > 0) formatBytes(total) else stringResource(R.string.transfers_unknown_size)
+                    if (total > 0) formatBytes(total) else stringResource(R.string.transfers_unknown_size),
+                    spoken = if (total > 0) spokenBytes(total) else null,
                 )
             }
 
@@ -287,6 +332,12 @@ private fun TransferCard(
                     LinearProgressIndicator(modifier = Modifier.fillMaxWidth().clearAndSetSemantics {})
                 }
 
+                val progressSpoken = when {
+                    total > 0 -> stringResource(R.string.transfers_progress_spoken,
+                        spokenBytes(transferred), spokenBytes(total), "${"%.1f".format(pct)}%")
+                    incoming -> spokenBytes(transferred)
+                    else -> stringResource(R.string.transfers_sent, spokenBytes(transferred))
+                }
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                     Text(
                         if (total > 0) {
@@ -299,8 +350,11 @@ private fun TransferCard(
                         style = MaterialTheme.typography.bodySmall,
                         fontFamily = FontFamily.Monospace,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.semantics { contentDescription = progressSpoken },
                     )
                     if (speedBps > 0) {
+                        val speedSpoken = spokenSpeed(speedBps) +
+                            if (etaSec >= 0) ", " + stringResource(R.string.transfers_left_spoken, spokenDuration(etaSec)) else ""
                         Text(
                             buildString {
                                 append(formatSpeed(speedBps))
@@ -309,15 +363,18 @@ private fun TransferCard(
                             style = MaterialTheme.typography.bodySmall,
                             fontFamily = FontFamily.Monospace,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.semantics { contentDescription = speedSpoken },
                         )
                     }
                 }
 
                 if (resumeOffset > 0L) {
+                    val resumingSpoken = stringResource(R.string.transfers_resuming_from, spokenBytes(resumeOffset))
                     Text(
                         stringResource(R.string.transfers_resuming_from, formatBytes(resumeOffset)),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.semantics { contentDescription = resumingSpoken },
                     )
                 }
 
@@ -353,6 +410,12 @@ private fun TransferCard(
                         formatEta(elapsedDoneSec.toLong()),
                         formatSpeed(transferred / elapsedDoneSec),
                     )
+                    val completeSpoken = stringResource(
+                        R.string.transfers_complete,
+                        spokenBytes(transferred),
+                        spokenDuration(elapsedDoneSec.toLong()),
+                        spokenSpeed(transferred / elapsedDoneSec),
+                    )
                     Text(
                         completeText,
                         style = MaterialTheme.typography.bodySmall,
@@ -360,7 +423,7 @@ private fun TransferCard(
                         // Read out as it finishes, not only when focus reaches it.
                         // A live region is only read reliably with its text as contentDescription too (issue 225780131).
                         modifier = Modifier.weight(1f).semantics {
-                            contentDescription = completeText
+                            contentDescription = completeSpoken
                             liveRegion = LiveRegionMode.Polite
                         },
                     )
@@ -511,6 +574,7 @@ private fun FileOfferCard(
                 InfoChip(
                     text = if (offer.size > 0) formatBytes(offer.size)
                            else stringResource(R.string.transfers_unknown_size),
+                    spoken = if (offer.size > 0) spokenBytes(offer.size) else null,
                     container = MaterialTheme.colorScheme.secondary,
                     content = MaterialTheme.colorScheme.onSecondary,
                 )
@@ -552,10 +616,12 @@ private fun FileOfferCard(
             }
 
             if (partialBytes != null) {
+                val partialSpoken = stringResource(R.string.transfers_partial_available, spokenBytes(partialBytes))
                 Text(
                     stringResource(R.string.transfers_partial_available, formatBytes(partialBytes)),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.8f),
+                    modifier = Modifier.semantics { contentDescription = partialSpoken },
                 )
             }
 

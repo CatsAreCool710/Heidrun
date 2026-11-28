@@ -2024,6 +2024,8 @@
     <string name="transfers_dcc_chat_from">%1$s からの DCC CHAT</string>
     <string name="transfers_from">送信元: %1$s</string>
     <string name="transfers_eta">"  残り %1$s"</string>
+    <string name="transfers_progress_spoken">%2$s 中 %1$s、%3$s</string>
+    <string name="transfers_left_spoken">残り %1$s</string>
     <string name="transfers_complete">完了 — %2$s で %1$s  (平均 %3$s)</string>
     <string name="transfers_sent">%1$s 送信済み</string>
 

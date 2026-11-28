@@ -2024,7 +2024,9 @@
     <string name="transfers_dcc_chat_from">DCC CHAT van %1$s</string>
     <string name="transfers_from">van %1$s</string>
     <string name="transfers_eta">"  Resterend %1$s"</string>
-    <string name="transfers_complete">Voltooid — %1$s in %2$s  (gem. %3$s)</string>
+    <string name="transfers_progress_spoken">%1$s van %2$s, %3$s</string>
+    <string name="transfers_left_spoken">nog %1$s</string>
+    <string name="transfers_complete">Voltooid — %1$s in %2$s  (gemiddeld %3$s)</string>
     <string name="transfers_sent">%1$s verstuurd</string>
 
     <!-- ChatScreen: topic expander, selection hint, font sample, bot marker -->

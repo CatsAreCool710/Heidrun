@@ -2024,6 +2024,8 @@
     <string name="transfers_dcc_chat_from">DCC CHAT tőle: %1$s</string>
     <string name="transfers_from">tőle: %1$s</string>
     <string name="transfers_eta">"  Hátra %1$s"</string>
+    <string name="transfers_progress_spoken">%1$s / %2$s, %3$s</string>
+    <string name="transfers_left_spoken">még %1$s</string>
     <string name="transfers_complete">Kész — %1$s ennyi idő alatt: %2$s  (átlag %3$s)</string>
     <string name="transfers_sent">%1$s elküldve</string>
 

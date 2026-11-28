@@ -2024,6 +2024,8 @@
     <string name="transfers_dcc_chat_from">%1$s kaynaklı DCC CHAT</string>
     <string name="transfers_from">gönderen: %1$s</string>
     <string name="transfers_eta">"  Kalan %1$s"</string>
+    <string name="transfers_progress_spoken">%2$s içinden %1$s, %3$s</string>
+    <string name="transfers_left_spoken">%1$s kaldı</string>
     <string name="transfers_complete">Tamamlandı — %2$s içinde %1$s  (ortalama %3$s)</string>
     <string name="transfers_sent">%1$s gönderildi</string>
 

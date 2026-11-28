@@ -759,7 +759,7 @@
     <string name="network_sasl_mechanism_label">Механізм</string>
     <string name="network_sasl_username_label">Ім\'я користувача (authcid)</string>
     <string name="network_sasl_password_label">Пароль</string>
-    <string name="network_sasl_recommended_for_bouncers">Рекомендовано для баунсерів. Залиште ім\'я користувача порожнім, щоб використати ім\'я баунсера з розділу «З\'єднання» вище.</string>
+    <string name="network_sasl_recommended_for_bouncers">Рекомендовано для soju. Для ZNC зазвичай використовують пароль сервера; SASL працює лише з версіями ZNC, які приймають його від клієнтів. Залиште ім\'я користувача порожнім, щоб використати ім\'я баунсера з розділу «З\'єднання» вище.</string>
     <string name="network_cert_format_label">Формат сертифіката</string>
     <string name="network_cert_format_pem">PEM (.pem/.crt/.cer)</string>
     <string name="network_cert_format_crt_key">CRT + KEY (.crt/.key)</string>

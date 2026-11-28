@@ -759,7 +759,7 @@
     <string name="network_sasl_mechanism_label">Mecanismo</string>
     <string name="network_sasl_username_label">Usuario (authcid)</string>
     <string name="network_sasl_password_label">Contraseña</string>
-    <string name="network_sasl_recommended_for_bouncers">Recomendado para bouncers. Deja el usuario vacío para usar el usuario del bouncer, en Conexión, más arriba.</string>
+    <string name="network_sasl_recommended_for_bouncers">Recomendado para soju. En ZNC lo habitual es la contraseña del servidor; SASL solo funciona en versiones de ZNC que lo aceptan de los clientes. Deja el usuario vacío para usar el usuario del bouncer, en Conexión, más arriba.</string>
     <string name="network_cert_format_label">Formato de certificado</string>
     <string name="network_cert_format_pem">PEM (.pem/.crt/.cer)</string>
     <string name="network_cert_format_crt_key">CRT + KEY (.crt/.key)</string>

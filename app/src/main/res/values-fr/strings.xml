@@ -759,7 +759,7 @@
     <string name="network_sasl_mechanism_label">Mécanisme</string>
     <string name="network_sasl_username_label">Nom d\'utilisateur (authcid)</string>
     <string name="network_sasl_password_label">Mot de passe</string>
-    <string name="network_sasl_recommended_for_bouncers">Recommandé pour les bouncers. Laissez le nom d\'utilisateur vide pour utiliser celui du bouncer, dans Connexion ci-dessus.</string>
+    <string name="network_sasl_recommended_for_bouncers">Recommandé pour soju. Pour ZNC, le mot de passe du serveur est l\'usage courant ; SASL ne marche qu\'avec les versions de ZNC qui l\'acceptent des clients. Laissez le nom d\'utilisateur vide pour utiliser celui du bouncer, dans Connexion ci-dessus.</string>
     <string name="network_cert_format_label">Format du certificat</string>
     <string name="network_cert_format_pem">PEM (.pem/.crt/.cer)</string>
     <string name="network_cert_format_crt_key">CRT + KEY (.crt/.key)</string>

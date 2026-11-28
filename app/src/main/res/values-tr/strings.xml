@@ -759,7 +759,7 @@
     <string name="network_sasl_mechanism_label">Mekanizma</string>
     <string name="network_sasl_username_label">Kullanıcı adı (authcid)</string>
     <string name="network_sasl_password_label">Şifre</string>
-    <string name="network_sasl_recommended_for_bouncers">Bouncer\'lar için önerilir. Yukarıdaki Bağlantı bölümündeki bouncer kullanıcı adını kullanmak için kullanıcı adını boş bırakın.</string>
+    <string name="network_sasl_recommended_for_bouncers">soju için önerilir. ZNC\'de genellikle sunucu parolası kullanılır; SASL yalnızca istemcilerden kabul eden ZNC sürümlerinde çalışır. Yukarıdaki Bağlantı bölümündeki bouncer kullanıcı adını kullanmak için kullanıcı adını boş bırakın.</string>
     <string name="network_cert_format_label">Sertifika biçimi</string>
     <string name="network_cert_format_pem">PEM (.pem/.crt/.cer)</string>
     <string name="network_cert_format_crt_key">CRT + KEY (.crt/.key)</string>

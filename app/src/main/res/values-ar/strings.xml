@@ -759,7 +759,7 @@
     <string name="network_sasl_mechanism_label">الآلية</string>
     <string name="network_sasl_username_label">اسم المستخدم (authcid)</string>
     <string name="network_sasl_password_label">كلمة المرور</string>
-    <string name="network_sasl_recommended_for_bouncers">موصى به للخوادم الوسيطة. اترك اسم المستخدم فارغًا لاستخدام اسم مستخدم الخادم الوسيط، في الاتصال أعلاه.</string>
+    <string name="network_sasl_recommended_for_bouncers">موصى به لـ soju. أما لـ ZNC فكلمة مرور الخادم هي الطريقة المعتادة، ولا يعمل SASL إلا مع إصدارات ZNC التي تقبله من العملاء. اترك اسم المستخدم فارغًا لاستخدام اسم مستخدم الخادم الوسيط، في الاتصال أعلاه.</string>
     <string name="network_cert_format_label">تنسيق الشهادة</string>
     <string name="network_cert_format_pem">PEM (.pem/.crt/.cer)</string>
     <string name="network_cert_format_crt_key">CRT + KEY (.crt/.key)</string>

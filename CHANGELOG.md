@@ -21,7 +21,9 @@ Heydrun's first release under its own name: HexDroid, taken rather too far for s
 - Back closes the buffer list instead of leaving the app with it open.
 - Messages also have Copy, Custom reaction and Delete in their actions menu; buffers and tabs have Close; people in the nicklist have Open query, Whois and Mention. A refused message shows a notice with Send again.
 - Drop-downs say whether they're open and which choice is current, settings switches are read with their description, fields with a limit count their characters, and every IRC colour has a name. Focus returns to what opened a sheet when it closes.
-- The dividers beside the side panes are named and adjust like a slider, with Wider and Narrower actions.
+- The dividers beside the side panes are named and adjust like a slider, with Wider and Narrower actions; their touch strips are 24 dp, and Settings, Chat has width sliders for each pane.
+- Network tabs show the connection by shape as well as colour, mention badges show @, your own reactions are outlined, and ASCII art has zoom buttons as well as pinch.
+- Each network's drag handle is named for it and says where a move put it; each tour step is read once; the floating window's tabs are larger; errors in the bouncer network form and the hex colour field are announced.
 - Password fields have a Show button and follow Android's Show passwords; the overflow menu's rows are full size; away nicks and two icons keep full contrast.
 
 ### Encryption

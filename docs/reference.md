@@ -37,8 +37,8 @@ Settings are grouped into categories, and the longer ones into sections with hea
 - **Open buffers at the first unread message**: a buffer with unread messages opens at the first of them instead of the newest. Jump to unread does the same at any time.
 - **Swipe to reply**: off by default, so scrolling can't start a reply by accident. Reply is always in each message's actions.
 - Hiding events: **Hide hostnames in join/part/quit messages**, **Hide topic on entry**, and **Hide away/back messages**. **Smart filter** shows joins, parts, quits and nick changes only for people who spoke recently, within the number of minutes you choose. If someone speaks soon after joining, their join is shown then. **Group joins, parts and quits**, off by default, shows three or more in a row as one line, such as "3 joined, 1 left"; activate it to show each one.
-- **Landscape layout**: **Show buffer list by default** and **Show nicklist by default**.
-- **Portrait layout**: **Side pane nicklist** shows the nicklist as a side pane instead of a popup.
+- **Landscape layout**: **Show buffer list by default** and **Show nicklist by default**. **Buffer list width** and **Nicklist width** set how wide each pane is, as a share of the screen, the same as dragging the divider beside it.
+- **Portrait layout**: **Side pane nicklist** shows the nicklist as a side pane instead of a popup, and **Nicklist width** sets how wide it is.
 - **Long pastes**: **Ask before sending long pastes** asks what to do when a message would go out as many lines: send them, join them into one line, or upload them as a paste. **Ask above this many lines** sets when it asks. **Paste service** is where pastes are uploaded. The default is pastebin.cloud.
 
 ## Media previews

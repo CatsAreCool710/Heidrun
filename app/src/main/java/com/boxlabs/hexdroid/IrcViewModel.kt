@@ -1837,13 +1837,6 @@ fun startAddNetwork() {
         val keyB64: String,
     )
 
-    fun getE2eKeyInfo(networkId: String, target: String): E2eKeyInfo? {
-        val entry = e2eKeyStore.get(networkId, target) ?: return null
-        val fp = com.boxlabs.hexdroid.crypto.E2eFingerprint.compute(entry.scheme, entry.key)
-        val b64 = android.util.Base64.encodeToString(entry.key, android.util.Base64.NO_WRAP or android.util.Base64.NO_PADDING)
-        return E2eKeyInfo(entry.scheme, fp, b64)
-    }
-
     // ── +AGE encryption dialog ──
     // No pasted key: +AGE uses a per-device identity, TOFU-pinned peers and a forward-secret
     // ratchet. Backs the dialog's safety number, pin/verify status and per-target enable flag.
@@ -1889,59 +1882,6 @@ fun startAddNetwork() {
         val peerVerified: Boolean,
         val enabled: Boolean,           // is +AGE turned on for this target?
     )
-
-    fun getAgeUiInfo(networkId: String, target: String): AgeUiInfo {
-        val p = ageP
-        val store = ageStore
-        val isChan = isChannelTarget(target)
-        if (p == null || store == null) return AgeUiInfo(false, "", isChan, false, null, false, false)
-
-        val me = runCatching { ageIdentityStore.loadOrCreate(p) }.getOrNull()
-        val myFp = me?.let {
-            com.boxlabs.hexdroid.crypto.AgeFingerprint.display(
-                com.boxlabs.hexdroid.crypto.AgeFingerprint.of(p, it.publicBundle()))
-        } ?: ""
-
-        var peerKnown = false; var peerFp: String? = null; var peerVerified = false
-        if (!isChan) {
-            val pin = runCatching { store.lookupByNick(target) }.getOrNull()
-            if (pin != null) {
-                peerKnown = true
-                val fpBytes = com.boxlabs.hexdroid.crypto.AgeFingerprint.of(p, pin)
-                peerFp = com.boxlabs.hexdroid.crypto.AgeFingerprint.display(fpBytes)
-                peerVerified = store.isVerified(com.boxlabs.hexdroid.crypto.AgeFingerprint.hex(fpBytes))
-            }
-        }
-        val enabled = ageEnabledPrefs.getBoolean(ageKey(networkId, target), false)
-        return AgeUiInfo(myFp.isNotEmpty(), myFp, isChan, peerKnown, peerFp, peerVerified, enabled)
-    }
-
-    fun enableAge(networkId: String, target: String) {
-        ageEnabledPrefs.edit().putBoolean(ageKey(networkId, target), true).apply()
-        ageP?.let { runCatching { ageIdentityStore.loadOrCreate(it) } }   // ensure we have an identity to announce
-        val bridge = ageBridgeFor(networkId)
-        if (isChannelTarget(target)) bridge?.enableChat(target)  // channels: announce + hostless key agreement
-        else {
-            bridge?.enablePm(target)                             // 1:1 PM: announce + X3DH handshake
-            // Start the reliability retry loop now, so the handshake completes (and shows Established)
-            // even if the user enables without sending a message. No-op once the ratchet is up.
-            if (bridge != null && !bridge.pmReady(target)) scheduleAgePmGrace(networkId, target, bridge)
-        }
-    }
-
-    fun disableAge(networkId: String, target: String) {
-        ageEnabledPrefs.edit().remove(ageKey(networkId, target)).apply()
-        ageBridgeFor(networkId)?.disableChat(target)
-        ageBridgeFor(networkId)?.disablePm(target)
-    }
-
-    fun markAgeContactVerified(networkId: String, target: String) {
-        val p = ageP ?: return
-        val store = ageStore ?: return
-        val pin = runCatching { store.lookupByNick(target) }.getOrNull() ?: return
-        store.markVerified(com.boxlabs.hexdroid.crypto.AgeFingerprint.hex(
-            com.boxlabs.hexdroid.crypto.AgeFingerprint.of(p, pin)))
-    }
 
     // ──────────────────────────────────────────────────────────────────────────
     //  Script runtime owns the engine/manager and the bridge HexDroidScriptHost
@@ -2130,85 +2070,10 @@ fun startAddNetwork() {
     // Ceiling for the exponential handshake-retry backoff, so the interval never grows unbounded.
     internal val AGE_PM_RETRY_CAP_MS = 24000L
 
-    /**
-     * Generate a fresh 256-bit AES-GCM key for [target] on [networkId] and store it.
-     * Returns the key info so the dialog can display the fingerprint and copyable
-     * base64 immediately. Overwrites any existing key (the dialog confirms first).
-     */
-    fun generateE2eKey(networkId: String, target: String): E2eKeyInfo {
-        val key = ByteArray(32).also { java.security.SecureRandom().nextBytes(it) }
-        e2eKeyStore.set(networkId, target, com.boxlabs.hexdroid.crypto.E2eKeyStore.Entry(
-            com.boxlabs.hexdroid.crypto.E2eScheme.AGM, key))
-        bumpE2eKeyVersion()
-        return E2eKeyInfo(
-            com.boxlabs.hexdroid.crypto.E2eScheme.AGM,
-            com.boxlabs.hexdroid.crypto.E2eFingerprint.compute(com.boxlabs.hexdroid.crypto.E2eScheme.AGM, key),
-            android.util.Base64.encodeToString(key, android.util.Base64.NO_WRAP or android.util.Base64.NO_PADDING),
-        )
-    }
-
     /** Result of attempting to install a key entered by the user. */
     sealed class E2eImportResult {
         data class Success(val info: E2eKeyInfo) : E2eImportResult()
         data class Failure(val reason: String) : E2eImportResult()
-    }
-
-    fun importE2eKey(networkId: String, target: String, b64: String): E2eImportResult {
-        val cleaned = b64.trim().replace(Regex("\\s+"), "")
-        if (cleaned.isEmpty()) return E2eImportResult.Failure(appContext.getString(R.string.vm_key_empty))
-        val keyBytes = try {
-            android.util.Base64.decode(cleaned, android.util.Base64.DEFAULT)
-        } catch (_: IllegalArgumentException) {
-            return E2eImportResult.Failure(appContext.getString(R.string.vm_key_not_base64))
-        }
-        if (keyBytes.size != 32) {
-            return E2eImportResult.Failure(appContext.getString(R.string.vm_key_wrong_length, keyBytes.size))
-        }
-        return try {
-            e2eKeyStore.set(networkId, target, com.boxlabs.hexdroid.crypto.E2eKeyStore.Entry(
-                com.boxlabs.hexdroid.crypto.E2eScheme.AGM, keyBytes))
-            bumpE2eKeyVersion()
-            val fp = com.boxlabs.hexdroid.crypto.E2eFingerprint.compute(com.boxlabs.hexdroid.crypto.E2eScheme.AGM, keyBytes)
-            E2eImportResult.Success(E2eKeyInfo(
-                com.boxlabs.hexdroid.crypto.E2eScheme.AGM, fp,
-                android.util.Base64.encodeToString(keyBytes, android.util.Base64.NO_WRAP or android.util.Base64.NO_PADDING),
-            ))
-        } catch (t: Throwable) {
-            E2eImportResult.Failure(appContext.getString(R.string.vm_key_store_failed, t.message ?: t::class.java.simpleName))
-        }
-    }
-
-    fun clearE2eKeyForTarget(networkId: String, target: String) {
-        e2eKeyStore.clear(networkId, target)
-        bumpE2eKeyVersion()
-    }
-
-    /**
-     * Set a Blowfish key for [target] from a passphrase used directly as the key, as HexChat's
-     * fishlim does, so both clients derive the same key. Passphrases over 56 bytes are rejected
-     * rather than truncated. Returns the key info, or a failure reason.
-     */
-    fun setE2eBlowfishPassphrase(networkId: String, target: String, passphrase: String): E2eImportResult {
-        val raw = passphrase.toByteArray(Charsets.UTF_8)
-        if (raw.isEmpty()) return E2eImportResult.Failure(appContext.getString(R.string.vm_pass_empty))
-        if (raw.size < 4) return E2eImportResult.Failure(appContext.getString(R.string.vm_pass_too_short))
-        if (raw.size > 56) return E2eImportResult.Failure(appContext.getString(R.string.vm_pass_too_long, raw.size))
-        return try {
-            e2eKeyStore.set(networkId, target, com.boxlabs.hexdroid.crypto.E2eKeyStore.Entry(
-                com.boxlabs.hexdroid.crypto.E2eScheme.BLOWFISH, raw))
-            bumpE2eKeyVersion()
-            val fp = com.boxlabs.hexdroid.crypto.E2eFingerprint.compute(com.boxlabs.hexdroid.crypto.E2eScheme.BLOWFISH, raw)
-            // The "key bytes" surfaced to the dialog for Blowfish are the
-            // passphrase the user typed. Showing them back is useful for the
-            // "reveal key" flow so the user can re-copy the passphrase for
-            // their HexChat-using friend later.
-            E2eImportResult.Success(E2eKeyInfo(
-                com.boxlabs.hexdroid.crypto.E2eScheme.BLOWFISH, fp,
-                android.util.Base64.encodeToString(raw, android.util.Base64.NO_WRAP or android.util.Base64.NO_PADDING),
-            ))
-        } catch (t: Throwable) {
-            E2eImportResult.Failure(appContext.getString(R.string.vm_key_store_failed, t.message ?: t::class.java.simpleName))
-        }
     }
 
     /** Stored credentials for one connect attempt, read before it starts. */

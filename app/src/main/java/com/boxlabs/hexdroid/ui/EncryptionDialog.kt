@@ -78,9 +78,17 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.boxlabs.hexdroid.IrcViewModel
 import com.boxlabs.hexdroid.OtrUiInfo
+import com.boxlabs.hexdroid.clearE2eKeyForTarget
 import com.boxlabs.hexdroid.crypto.E2eScheme
 import com.boxlabs.hexdroid.R
 import com.boxlabs.hexdroid.crypto.OtrBridge
+import com.boxlabs.hexdroid.disableAge
+import com.boxlabs.hexdroid.enableAge
+import com.boxlabs.hexdroid.generateE2eKey
+import com.boxlabs.hexdroid.getAgeUiInfo
+import com.boxlabs.hexdroid.getE2eKeyInfo
+import com.boxlabs.hexdroid.importE2eKey
+import com.boxlabs.hexdroid.markAgeContactVerified
 import com.boxlabs.hexdroid.otrAnswer
 import com.boxlabs.hexdroid.otrEnd
 import com.boxlabs.hexdroid.otrPrepare
@@ -89,6 +97,7 @@ import com.boxlabs.hexdroid.otrStart
 import com.boxlabs.hexdroid.otrStateWords
 import com.boxlabs.hexdroid.otrUiInfo
 import com.boxlabs.hexdroid.otrVerify
+import com.boxlabs.hexdroid.setE2eBlowfishPassphrase
 
 /**
  * Per-target encryption settings dialog for three schemes: +AGM (AES-256-GCM, a shared key

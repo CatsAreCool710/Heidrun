@@ -141,6 +141,7 @@ import androidx.compose.ui.unit.dp
 import com.boxlabs.hexdroid.ChatAction
 import com.boxlabs.hexdroid.KeyCombo
 import com.boxlabs.hexdroid.actionFor
+import com.boxlabs.hexdroid.getE2eKeyInfo
 import com.boxlabs.hexdroid.otrStateWords
 import com.boxlabs.hexdroid.otrUiInfo
 import com.boxlabs.hexdroid.R

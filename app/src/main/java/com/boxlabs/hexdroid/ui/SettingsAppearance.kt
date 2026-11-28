@@ -149,10 +149,13 @@ item(key = "set_10") {
                 style = MaterialTheme.typography.titleSmall,
                 modifier = Modifier.weight(1f)
             )
+            // Both stay enabled, doing nothing at the end, so focus isn't dropped there (as in
+            // RemoteSafeSlider), and each says the size, which is read out as it changes.
+            val sizeNow = "${(s.fontScale * 100).toInt()}%"
             OutlinedButton(
                 onClick = { if (currentIdx > 0) onUpdate { copy(fontScale = fontSteps[currentIdx - 1]) } },
-                enabled = currentIdx > 0,
                 modifier = Modifier.widthIn(min = 40.dp).focusHighlight(RoundedCornerShape(50))
+                    .semantics { stateDescription = sizeNow }
             ) { SymbolIcon("−", stringResource(R.string.setting_size_smaller)) }
             Text(
                 "${(s.fontScale * 100).toInt()}%",
@@ -161,8 +164,8 @@ item(key = "set_10") {
             )
             OutlinedButton(
                 onClick = { if (currentIdx < fontSteps.lastIndex) onUpdate { copy(fontScale = fontSteps[currentIdx + 1]) } },
-                enabled = currentIdx < fontSteps.lastIndex,
                 modifier = Modifier.widthIn(min = 40.dp).focusHighlight(RoundedCornerShape(50))
+                    .semantics { stateDescription = sizeNow }
             ) { SymbolIcon("+", stringResource(R.string.setting_size_larger)) }
         }
         // Not on TV. A Slider consumes D-pad left and right to change its value

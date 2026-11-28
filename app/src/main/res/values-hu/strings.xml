@@ -34,6 +34,7 @@
     <string name="cancel">Mégse</string>
     <string name="kit_required">%1$s (kötelező)</string>
     <string name="kit_needed">Szükséges: %1$s.</string>
+    <string name="kit_field_problem">%1$s: %2$s</string>
     <string name="kit_turn_on_first">Előbb kapcsold be ezt: „%1$s”.</string>
     <string name="save">Mentés</string>
     <string name="delete">Törlés</string>

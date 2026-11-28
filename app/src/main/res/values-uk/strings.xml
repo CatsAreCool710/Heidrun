@@ -34,6 +34,7 @@
     <string name="cancel">Скасувати</string>
     <string name="kit_required">%1$s (обов\'язково)</string>
     <string name="kit_needed">Потрібно вказати: %1$s.</string>
+    <string name="kit_field_problem">%1$s: %2$s</string>
     <string name="kit_turn_on_first">Спершу увімкніть «%1$s».</string>
     <string name="save">Зберегти</string>
     <string name="delete">Видалити</string>

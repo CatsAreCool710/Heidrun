@@ -34,6 +34,7 @@
     <string name="cancel">Cancelar</string>
     <string name="kit_required">%1$s (obligatorio)</string>
     <string name="kit_needed">Falta: %1$s.</string>
+    <string name="kit_field_problem">%1$s: %2$s</string>
     <string name="kit_turn_on_first">Activa primero «%1$s».</string>
     <string name="save">Guardar</string>
     <string name="delete">Eliminar</string>

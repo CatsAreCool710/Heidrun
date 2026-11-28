@@ -58,6 +58,8 @@ fun ExportBackupDialog(onExport: (passphrase: String?) -> Unit, onDismiss: () ->
     val mismatch = repeat != pass
     val shortText = stringResource(R.string.backup_passphrase_short, BackupCrypto.MIN_PASSPHRASE_LENGTH)
     val mismatchText = stringResource(R.string.backup_passphrase_mismatch)
+    val passLabel = stringResource(R.string.backup_passphrase)
+    val repeatLabel = stringResource(R.string.backup_passphrase_confirm)
 
     KitDialog(
         title = stringResource(R.string.backup_export_title),
@@ -66,8 +68,9 @@ fun ExportBackupDialog(onExport: (passphrase: String?) -> Unit, onDismiss: () ->
             stringResource(R.string.backup_export_action),
             blockedBy = when {
                 !include -> null
-                tooShort -> shortText
-                mismatch -> mismatchText
+                // Named for its field, as the field shows the same words.
+                tooShort -> stringResource(R.string.kit_field_problem, passLabel, shortText)
+                mismatch -> stringResource(R.string.kit_field_problem, repeatLabel, mismatchText)
                 else -> null
             },
         ) { onExport(if (include) pass else null) },
@@ -82,7 +85,7 @@ fun ExportBackupDialog(onExport: (passphrase: String?) -> Unit, onDismiss: () ->
             KitField(
                 value = pass,
                 onValueChange = { pass = it },
-                label = stringResource(R.string.backup_passphrase),
+                label = passLabel,
                 kind = FieldKind.PASSWORD,
                 required = true,
                 error = if ((tried || pass.isNotEmpty()) && tooShort) shortText else null,
@@ -91,7 +94,7 @@ fun ExportBackupDialog(onExport: (passphrase: String?) -> Unit, onDismiss: () ->
             KitField(
                 value = repeat,
                 onValueChange = { repeat = it },
-                label = stringResource(R.string.backup_passphrase_confirm),
+                label = repeatLabel,
                 kind = FieldKind.PASSWORD,
                 required = true,
                 error = if ((tried || repeat.isNotEmpty()) && mismatch) mismatchText else null,

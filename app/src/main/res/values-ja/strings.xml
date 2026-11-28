@@ -34,6 +34,7 @@
     <string name="cancel">キャンセル</string>
     <string name="kit_required">%1$s (必須)</string>
     <string name="kit_needed">%1$s が必要です。</string>
+    <string name="kit_field_problem">%1$s：%2$s</string>
     <string name="kit_turn_on_first">先に「%1$s」をオンにしてください。</string>
     <string name="save">保存</string>
     <string name="delete">削除</string>

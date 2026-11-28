@@ -86,6 +86,12 @@ Heydrun's first release under its own name: HexDroid, taken rather too far for s
 - The side-by-side layout goes by width, so cover screens get the phone layout and tablets get the panes upright too. The chat keeps clear of camera cutouts, and folding, switching dark mode or connecting a keyboard no longer restarts the screen.
 
 ### Fixed
+- A song title can't run a command through /np, or send a CTCP: control and direction characters from the media app become spaces, and /say escapes text with the same check sending uses.
+- Backups keep the services login and on-connect commands only when passwords are included, encrypted with them. After a restore, the networks that run commands on connect are named. A damaged backup's error no longer quotes the file.
+- A services password typed with /msg NickServ IDENTIFY, or run on connect, is hidden in the line that shows it, so it isn't logged or read aloud.
+- In encrypted buffers, a plain notice and a line that failed to decrypt are marked as not encrypted, a /msg echo counts as encrypted for the log, and scripts set not to read encrypted messages don't see escaped or multi-line ones either.
+- Repeat alerts stop when they or notifications are turned off. Unknown CTCPs no longer use up the reply limit.
+- DCC offers are limited per sender and in all, and trusted senders' files are accepted unattended only up to 1 GB. Image previews refuse local addresses and https-to-http redirects, as link titles do.
 - Mention and private message notifications played the wrong sound after sounds were added; sounds are now linked by name.
 - Renaming a network lost its log history from the scrollback and search, and left its notification categories behind.
 - Encryption key fingerprints no longer depend on the order schemes are listed in the code.

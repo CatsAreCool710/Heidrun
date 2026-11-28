@@ -165,12 +165,12 @@ Seven groups: How messages read, Read aloud, Spoken alerts, Vision, Hearing, Int
 - **Use SDCC (TLS encryption)**: encrypts the files and chats you start. The other person's client must support it too.
 - **Download folder**.
 - **Incoming port min** and **Incoming port max**: the ports Heydrun listens on for transfers.
-- **Trusted senders**, on the File transfers screen: nicks whose file offers are accepted without asking, so transfers can finish while you're away. The list is per network and ignores case. You can also choose **Auto-accept files** on a person in the nicklist, or by tapping their name in chat, and **Stop auto-accepting** to undo it. Only trust people you know: a nick isn't an identity, and someone else can take it once its owner disconnects.
+- **Trusted senders**, on the File transfers screen: nicks whose file offers are accepted without asking, so transfers can finish while you're away. The list is per network and ignores case. You can also choose **Auto-accept files** on a person in the nicklist, or by tapping their name in chat, and **Stop auto-accepting** to undo it. Only trust people you know: a nick isn't an identity, and someone else can take it once its owner disconnects. Only files that state a size of up to 1 GB are accepted unattended; larger ones, and ones with no size, wait for you. A sender can have three offers waiting at once, and there can be twenty in all; more are ignored, with a note in the server buffer.
 
 ## Backup & Restore
 
-- **Export backup**: saves your networks and settings to a file. Passwords can be included, encrypted with a passphrase you choose.
-- **Restore backup**: replaces all your networks and settings with the ones in the file. Backups made by HexDroid can be restored too.
+- **Export backup**: saves your networks and settings to a file. With **Include passwords**, the server, SASL and proxy passwords, and each network's services login and on-connect commands, are encrypted with a passphrase you choose. Without it they're left out, and you add them again in each network's settings after restoring.
+- **Restore backup**: replaces all your networks and settings with the ones in the file. Backups made by HexDroid can be restored too. Afterwards Heydrun names any networks that run commands when they connect, so you can check them first.
 
 ## Intro tour
 

@@ -715,7 +715,7 @@ private fun AgmControls(
         placeholder = { Text(stringResource(R.string.enc_key_placeholder)) },
                       isError = importError != null,
                       singleLine = false,
-                      modifier = Modifier.fillMaxWidth(),
+                      modifier = Modifier.fillMaxWidth().fieldError(importError),
     )
     if (importError != null) {
         Text(importError, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall,
@@ -793,7 +793,7 @@ private fun BlowfishControls(
         label = { Text(stringResource(R.string.enc_passphrase_placeholder)) },
                       isError = importError != null,
                       singleLine = true,
-                      modifier = Modifier.fillMaxWidth().secretField(showPassphrase),
+                      modifier = Modifier.fillMaxWidth().secretField(showPassphrase).fieldError(importError),
                       keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, autoCorrectEnabled = false),
     )
     if (importError != null) {

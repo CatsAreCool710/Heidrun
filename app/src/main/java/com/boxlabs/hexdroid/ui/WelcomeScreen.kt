@@ -241,7 +241,8 @@ fun WelcomeScreen(
                         },
                         modifier = Modifier
                             .fillMaxWidth()
-                            .focusHighlight(RoundedCornerShape(4.dp)),
+                            .focusHighlight(RoundedCornerShape(4.dp))
+                            .fieldError(nickError),
                         singleLine = true,
                         placeholder = { Text(stringResource(R.string.welcome_nick_hint)) },
                         supportingText = {

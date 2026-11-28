@@ -176,7 +176,8 @@ fun RegistrationDialog(
                             supportingText = if (emailRequired && email.isBlank()) {
                                 { Text(stringResource(R.string.register_email_missing)) }
                             } else null,
-                            modifier = Modifier.fillMaxWidth(),
+                            modifier = Modifier.fillMaxWidth()
+                                .fieldError(if (emailRequired && email.isBlank()) stringResource(R.string.register_email_missing) else null),
                             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next, keyboardType = KeyboardType.Email),
                         )
                         var showPassword by remember { mutableStateOf(false) }
@@ -202,7 +203,8 @@ fun RegistrationDialog(
                             supportingText = if (confirm.isNotEmpty() && confirm != password) {
                                 { Text(stringResource(R.string.register_password_mismatch)) }
                             } else null,
-                            modifier = Modifier.fillMaxWidth().secretField(showConfirm),
+                            modifier = Modifier.fillMaxWidth().secretField(showConfirm)
+                                .fieldError(if (confirm.isNotEmpty() && confirm != password) stringResource(R.string.register_password_mismatch) else null),
                             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done, keyboardType = KeyboardType.Password),
                         )
                     }

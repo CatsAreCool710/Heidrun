@@ -106,7 +106,14 @@ fun KitField(
         modifier = modifier.fillMaxWidth()
             .then(if (tag != null) Modifier.testTag(tag) else Modifier)
             .then(if (secret) Modifier.secretField(shown) else Modifier)
-            // The specific message, not Material's general "Invalid input".
-            .then(if (error != null) Modifier.semantics { error(error) } else Modifier),
+            .fieldError(error),
     )
 }
+
+/**
+ * Gives a text field its error, [message], when there is one: readers say it on reaching the
+ * field and as it changes, instead of Material's general "Invalid input". For a field that
+ * isn't a [KitField].
+ */
+fun Modifier.fieldError(message: String?): Modifier =
+    if (message != null) this.semantics { error(message) } else this

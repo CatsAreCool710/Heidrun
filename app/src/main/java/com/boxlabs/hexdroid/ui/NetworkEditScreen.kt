@@ -1467,13 +1467,13 @@ fun NetworkEditScreen(
                         }
                     }
 
-                    OutlinedTextField(
+                    // Hidden as typed, like every password, with Show to check it.
+                    KitField(
                         value = pendingKeyPassword,
                         onValueChange = { pendingKeyPassword = it },
-                        modifier = Modifier.fillMaxWidth(),
-                        singleLine = true,
-                        label = { Text(stringResource(R.string.network_key_password_label)) },
-                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done, autoCorrectEnabled = false)
+                        label = stringResource(R.string.network_key_password_label),
+                        kind = FieldKind.PASSWORD,
+                        imeAction = ImeAction.Done,
                     )
 
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

@@ -358,7 +358,7 @@ item(key = "set_40") {
             supportingText = if (urlOk) null else ({ Text(stringResource(R.string.setting_paste_service_https)) }),
             singleLine = true,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Done),
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().fieldError(if (urlOk) null else stringResource(R.string.setting_paste_service_https)),
         )
     }
 }

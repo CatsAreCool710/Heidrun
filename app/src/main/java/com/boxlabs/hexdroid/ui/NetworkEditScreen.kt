@@ -121,6 +121,7 @@ fun NetworkEditScreen(
     onSetAlwaysOn: (networkId: String, on: Boolean) -> Unit = { _, _ -> },
     /** Set up ZNC's push module for a connected network. */
     onSetUpZncPush: (networkId: String, mode: com.boxlabs.hexdroid.ZncPushMode) -> Unit = { _, _ -> },
+    onShowZncPushCommands: (networkId: String, mode: com.boxlabs.hexdroid.ZncPushMode) -> Unit = { _, _ -> },
     /** Pin this phone's certificate on soju for SASL EXTERNAL. */
     onPinSojuCert: (networkId: String) -> Unit = {},
 ) {
@@ -958,6 +959,7 @@ fun NetworkEditScreen(
                             recommendAccount = accountNets > 1,
                             onDismiss = { zncPushChoosing = false },
                             onSetUp = { mode -> zncPushChoosing = false; onSetUpZncPush(n0.id, mode) },
+                            onShowCommands = { mode -> zncPushChoosing = false; onShowZncPushCommands(n0.id, mode) },
                         )
                     }
                 }
@@ -1944,6 +1946,7 @@ private fun ZncPushModeDialog(
     recommendAccount: Boolean,
     onDismiss: () -> Unit,
     onSetUp: (com.boxlabs.hexdroid.ZncPushMode) -> Unit,
+    onShowCommands: (com.boxlabs.hexdroid.ZncPushMode) -> Unit,
 ) {
     var mode by rememberSaveable {
         mutableStateOf(if (recommendAccount) com.boxlabs.hexdroid.ZncPushMode.USER else com.boxlabs.hexdroid.ZncPushMode.NETWORK)
@@ -1985,8 +1988,14 @@ private fun ZncPushModeDialog(
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
-                Text(stringResource(android.R.string.cancel))
+            Row {
+                // The same steps, to send by hand, for a ZNC that answers in another language.
+                TextButton(onClick = { onShowCommands(mode) }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
+                    Text(stringResource(R.string.network_znc_push_show_commands))
+                }
+                TextButton(onClick = onDismiss, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
+                    Text(stringResource(android.R.string.cancel))
+                }
             }
         },
     )

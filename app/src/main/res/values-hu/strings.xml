@@ -2510,6 +2510,7 @@
     <string name="network_znc_push_mode_user_desc">Egy beállítás a fiók összes hálózatához, a később a ZNC-hez adottakhoz is. Az egyetlen hálózatra betöltött példány kitöltődik, mert a modult nem szabad mindkét módon betölteni.</string>
     <string name="network_znc_push_recommended">%1$s (ajánlott)</string>
     <string name="network_znc_push_start">Beállítás</string>
+    <string name="network_znc_push_show_commands">Parancsok megjelenítése</string>
     <string name="network_znc_push_now_network">A push be van állítva ehhez a hálózathoz.</string>
     <string name="network_znc_push_now_user">A push be van állítva a ZNC-fiók összes hálózatához.</string>
     <string name="push_znc_need_setting">Előbb kapcsold be a Push-értesítéseket: Beállítások, IRC.</string>
@@ -2524,6 +2525,8 @@
     <string name="push_znc_loading_user">A ZNC push moduljának betöltése a teljes fiókhoz…</string>
     <string name="push_znc_unload_elsewhere">Ezek a hálózatok nincsenek csatlakoztatva, így a saját push-modul-példányuk még betöltve lehet: %1$s. Csatlakozz mindegyikhez, és küldd el ott: /msg *status unloadmod --type=network push, különben kétszer kaphatsz értesítést.</string>
     <string name="push_znc_not_here">A ZNC push-értesítések be vannak állítva ezen a ZNC-fiókon ehhez: %1$s, de ehhez a hálózathoz nem. Ehhez válaszd a hálózat beállításaiban a Push-értesítések beállítását, csak ehhez vagy a fiók összes hálózatához.</string>
+    <string name="push_znc_commands_intro">A ZNC push kézi beállításához ehhez a hálózathoz küldd el ezeket itt, sorban. A cím a telefon push-kulcsát tartalmazza, ezért ne oszd meg.</string>
+    <string name="push_znc_commands_intro_user">A ZNC push kézi beállításához a fiók összes hálózatához küldd el ezeket itt, sorban, az elsőt pedig a fiók minden más hálózatán is. A cím a telefon push-kulcsát tartalmazza, ezért ne oszd meg.</string>
     <string name="push_znc_mention">Megemlített</string>
     <string name="push_znc_private">Privát üzenetet küldött</string>
     <string name="setting_smart_filter">Okos szűrő</string>

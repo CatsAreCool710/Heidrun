@@ -2510,6 +2510,7 @@
     <string name="network_znc_push_mode_user_desc">Hesaptaki tüm ağlar için tek kurulum, ZNC\'ye sonradan eklediğiniz ağlar da dahil. Modül iki şekilde birden yüklenmemeli; bu yüzden tek bir ağ için yüklenmiş kopya kaldırılır.</string>
     <string name="network_znc_push_recommended">%1$s (önerilir)</string>
     <string name="network_znc_push_start">Ayarla</string>
+    <string name="network_znc_push_show_commands">Komutları göster</string>
     <string name="network_znc_push_now_network">Bu ağ için push ayarlı.</string>
     <string name="network_znc_push_now_user">Bu ZNC hesabındaki tüm ağlar için push ayarlı.</string>
     <string name="push_znc_need_setting">Önce Ayarlar, IRC\'de Anlık bildirimleri açın.</string>
@@ -2524,6 +2525,8 @@
     <string name="push_znc_loading_user">ZNC\'nin push modülü tüm hesap için yükleniyor…</string>
     <string name="push_znc_unload_elsewhere">Bu ağlar bağlı değil, bu yüzden kendi push modülü kopyaları hâlâ yüklü olabilir: %1$s. Her birine bağlanıp orada /msg *status unloadmod --type=network push gönderin, yoksa bildirimler iki kez gelebilir.</string>
     <string name="push_znc_not_here">ZNC anlık bildirimleri bu ZNC hesabında %1$s için ayarlı, ama bu ağ için değil. Bu ağı da kapsamak için bu ağın ayarlarında Anlık bildirimleri ayarla\'yı seçin; yalnızca bu ağ için ya da hesaptaki tüm ağlar için.</string>
+    <string name="push_znc_commands_intro">Bu ağ için ZNC push\'u elle ayarlamak için bunları burada sırayla gönderin. Adres bu telefonun push anahtarını içerir, kimseyle paylaşmayın.</string>
+    <string name="push_znc_commands_intro_user">Bu ZNC hesabındaki tüm ağlar için push\'u elle ayarlamak için bunları burada sırayla gönderin, ilkini hesabın diğer her ağında da. Adres bu telefonun push anahtarını içerir, kimseyle paylaşmayın.</string>
     <string name="push_znc_mention">Sizden bahsetti</string>
     <string name="push_znc_private">Size özel mesaj gönderdi</string>
     <string name="setting_smart_filter">Akıllı filtre</string>

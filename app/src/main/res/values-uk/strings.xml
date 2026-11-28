@@ -2510,6 +2510,7 @@
     <string name="network_znc_push_mode_user_desc">Одне налаштування для всіх мереж облікового запису, зокрема доданих у ZNC пізніше. Копію, завантажену для окремої мережі, вивантажено, бо модуль не можна завантажувати обома способами.</string>
     <string name="network_znc_push_recommended">%1$s (рекомендовано)</string>
     <string name="network_znc_push_start">Налаштувати</string>
+    <string name="network_znc_push_show_commands">Показати команди</string>
     <string name="network_znc_push_now_network">Push налаштовано для цієї мережі.</string>
     <string name="network_znc_push_now_user">Push налаштовано для всіх мереж цього облікового запису ZNC.</string>
     <string name="push_znc_need_setting">Спершу ввімкніть push-сповіщення в Налаштування, IRC.</string>
@@ -2524,6 +2525,8 @@
     <string name="push_znc_loading_user">Завантажую модуль push у ZNC для всього облікового запису…</string>
     <string name="push_znc_unload_elsewhere">Ці мережі не підключено, тож їхня власна копія модуля push може бути ще завантажена: %1$s. Підключіться до кожної й надішліть там /msg *status unloadmod --type=network push, інакше сповіщення можуть приходити двічі.</string>
     <string name="push_znc_not_here">Push-сповіщення ZNC на цьому обліковому записі налаштовано для %1$s, але не для цієї мережі. Щоб охопити й її, виберіть «Налаштувати push-сповіщення» в налаштуваннях цієї мережі — лише для неї або для всіх мереж облікового запису.</string>
+    <string name="push_znc_commands_intro">Щоб налаштувати push від ZNC вручну для цієї мережі, надішліть тут по черзі. В адресі є push-ключ цього телефона, тож нікому його не показуйте.</string>
+    <string name="push_znc_commands_intro_user">Щоб налаштувати push від ZNC вручну для всіх мереж цього облікового запису, надішліть тут по черзі, а першу команду — ще й у кожній іншій його мережі. В адресі є push-ключ цього телефона, тож нікому його не показуйте.</string>
     <string name="push_znc_mention">Згадав(ла) вас</string>
     <string name="push_znc_private">Написав(ла) вам особисто</string>
     <string name="setting_smart_filter">Розумний фільтр</string>

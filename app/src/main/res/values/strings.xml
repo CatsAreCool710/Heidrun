@@ -2492,6 +2492,7 @@
     <string name="network_znc_push_mode_user_desc">One setup for every network on the account, those you add to ZNC later too. Any copy loaded for a single network is unloaded, as the module mustn\'t be loaded both ways.</string>
     <string name="network_znc_push_recommended">%1$s (recommended)</string>
     <string name="network_znc_push_start">Set up</string>
+    <string name="network_znc_push_show_commands">Show the commands</string>
     <string name="network_znc_push_now_network">Push is set up for this network.</string>
     <string name="network_znc_push_now_user">Push is set up for all networks on this ZNC account.</string>
     <string name="push_znc_need_setting">Turn on Push notifications in Settings, IRC first.</string>
@@ -2506,6 +2507,8 @@
     <string name="push_znc_loading_user">Loading ZNC\'s push module for your whole ZNC account…</string>
     <string name="push_znc_unload_elsewhere">These networks aren\'t connected, so their own copy of ZNC\'s push module may still be loaded: %1$s. Connect each and send /msg *status unloadmod --type=network push there, or you may be told twice.</string>
     <string name="push_znc_not_here">ZNC push notifications are set up for %1$s on this ZNC account, but not for this network. To cover it, choose Set up push notifications in this network\'s settings, for this network or for all networks on the account.</string>
+    <string name="push_znc_commands_intro">To set up ZNC push by hand for this network, send these here, in order. The address holds this phone\'s push key, so keep it to yourself.</string>
+    <string name="push_znc_commands_intro_user">To set up ZNC push by hand for all networks on this ZNC account, send these here, in order, and the first one on each of its other networks too. The address holds this phone\'s push key, so keep it to yourself.</string>
     <string name="push_znc_mention">Mentioned you</string>
     <string name="push_znc_private">Sent you a private message</string>
     <string name="setting_smart_filter">Smart filter</string>

@@ -2510,6 +2510,7 @@
     <string name="network_znc_push_mode_user_desc">إعداد واحد لكل شبكات الحساب، ومنها ما تضيفه إلى ZNC لاحقًا. تُزال أي نسخة محمّلة لشبكة واحدة، إذ لا يجوز تحميل الوحدة بالطريقتين.</string>
     <string name="network_znc_push_recommended">%1$s (موصى به)</string>
     <string name="network_znc_push_start">إعداد</string>
+    <string name="network_znc_push_show_commands">إظهار الأوامر</string>
     <string name="network_znc_push_now_network">تم إعداد الإشعارات لهذه الشبكة.</string>
     <string name="network_znc_push_now_user">تم إعداد الإشعارات لكل الشبكات على حساب ZNC هذا.</string>
     <string name="push_znc_need_setting">فعّل الإشعارات الفورية من الإعدادات، IRC أولًا.</string>
@@ -2524,6 +2525,8 @@
     <string name="push_znc_loading_user">جارٍ تحميل وحدة push في ZNC لحسابك كله…</string>
     <string name="push_znc_unload_elsewhere">هذه الشبكات غير متصلة، فقد تبقى نسختها من وحدة push محمّلة: %1$s. اتصل بكل منها وأرسل فيها ‎/msg *status unloadmod --type=network push، وإلا فقد تصلك الإشعارات مرتين.</string>
     <string name="push_znc_not_here">إشعارات ZNC مُعدّة لـ %1$s على حساب ZNC هذا، لكن ليس لهذه الشبكة. لتشملها، اختر «إعداد الإشعارات الفورية» في إعدادات هذه الشبكة، لها وحدها أو لكل شبكات الحساب.</string>
+    <string name="push_znc_commands_intro">لإعداد إشعارات ZNC يدويًا لهذه الشبكة، أرسل هذه هنا بالترتيب. العنوان يحمل مفتاح الإشعارات لهذا الهاتف، فلا تشاركه.</string>
+    <string name="push_znc_commands_intro_user">لإعداد إشعارات ZNC يدويًا لكل شبكات حساب ZNC هذا، أرسل هذه هنا بالترتيب، والأمر الأول في كل شبكة أخرى من شبكاته أيضًا. العنوان يحمل مفتاح الإشعارات لهذا الهاتف، فلا تشاركه.</string>
     <string name="push_znc_mention">ذكرك</string>
     <string name="push_znc_private">أرسل إليك رسالة خاصة</string>
     <string name="setting_smart_filter">المرشح الذكي</string>

@@ -252,3 +252,49 @@ internal fun IrcViewModel.checkZncPushCoverage(netId: String) {
         }
     }
 }
+
+/**
+ * The commands Set up push notifications would send for [mode], for typing or copying: the
+ * module loaded the chosen way, then its settings with the service last. Null without a push
+ * address yet.
+ */
+internal fun IrcViewModel.zncPushCommands(netId: String, mode: ZncPushMode): List<String>? {
+    val pm = com.boxlabs.hexdroid.push.WebPushManager
+    val endpoint = pm.zncEndpoint(appContext) ?: return null
+    val s = _state.value.settings
+    val forAccount = mode == ZncPushMode.USER
+    val uri = zncPushUri(endpoint, pm.zncSecret(appContext), netId, withText = s.zncPushText, zncNetwork = forAccount)
+    return buildList {
+        if (forAccount) {
+            add("/msg *status unloadmod --type=network push")
+            add("/msg *status loadmod --type=user push")
+        } else {
+            add("/msg *status loadmod push")
+        }
+        add("/msg *push set message_uri $uri")
+        add("/msg *push set message_uri_post yes")
+        add("/msg *push set client_count_less_than 1")
+        if (s.zncPushText) add("/msg *push set message_length ${s.zncPushTextLength.coerceIn(50, 1000)}")
+        add("/msg *push set service url")
+    }
+}
+
+/**
+ * Write [zncPushCommands] into [netId]'s server buffer, each on a line of its own so it can be
+ * copied as it is, after asking the push app for an address if there's none yet.
+ */
+fun IrcViewModel.showZncPushCommands(netId: String, mode: ZncPushMode) {
+    if (!_state.value.settings.webPushEnabled) { zncPushSay(netId, appContext.getString(R.string.push_znc_need_setting)); return }
+    val cmds = zncPushCommands(netId, mode)
+    if (cmds == null) {
+        val pm = com.boxlabs.hexdroid.push.WebPushManager
+        if (!pm.registerZnc(appContext)) { zncPushSay(netId, appContext.getString(R.string.setting_webpush_no_distributor)); return }
+        pendingZncPushCommands[netId] = mode
+        zncPushSay(netId, appContext.getString(R.string.push_znc_asking))
+        return
+    }
+    val key = bufKey(netId, "*server*")
+    zncPushSay(netId, appContext.getString(
+        if (mode == ZncPushMode.USER) R.string.push_znc_commands_intro_user else R.string.push_znc_commands_intro))
+    for (cmd in cmds) append(key, from = null, text = cmd, isLocal = true, doNotify = false)
+}

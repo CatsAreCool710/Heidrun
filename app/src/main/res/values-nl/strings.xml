@@ -2510,6 +2510,7 @@
     <string name="network_znc_push_mode_user_desc">Eén keer instellen voor alle netwerken van het account, ook die je later aan ZNC toevoegt. Een kopie die voor één netwerk geladen is, wordt ontladen, want de module mag niet op beide manieren geladen zijn.</string>
     <string name="network_znc_push_recommended">%1$s (aanbevolen)</string>
     <string name="network_znc_push_start">Instellen</string>
+    <string name="network_znc_push_show_commands">Commando\'s tonen</string>
     <string name="network_znc_push_now_network">Push is ingesteld voor dit netwerk.</string>
     <string name="network_znc_push_now_user">Push is ingesteld voor alle netwerken van dit ZNC-account.</string>
     <string name="push_znc_need_setting">Zet eerst Pushmeldingen aan onder Instellingen, IRC.</string>
@@ -2524,6 +2525,8 @@
     <string name="push_znc_loading_user">De push-module van ZNC laden voor je hele ZNC-account…</string>
     <string name="push_znc_unload_elsewhere">Deze netwerken zijn niet verbonden, dus hun eigen push-module is misschien nog geladen: %1$s. Verbind elk en stuur daar /msg *status unloadmod --type=network push, anders krijg je misschien alles dubbel.</string>
     <string name="push_znc_not_here">ZNC-pushmeldingen zijn op dit ZNC-account ingesteld voor %1$s, maar niet voor dit netwerk. Kies daarvoor Pushmeldingen instellen in de instellingen van dit netwerk, voor dit netwerk of voor alle netwerken van het account.</string>
+    <string name="push_znc_commands_intro">Om ZNC-push voor dit netwerk met de hand in te stellen, stuur je deze hier, op volgorde. Het adres bevat de pushsleutel van deze telefoon, dus houd het voor jezelf.</string>
+    <string name="push_znc_commands_intro_user">Om ZNC-push met de hand in te stellen voor alle netwerken van dit ZNC-account, stuur je deze hier op volgorde, en de eerste ook in elk ander netwerk ervan. Het adres bevat de pushsleutel van deze telefoon, dus houd het voor jezelf.</string>
     <string name="push_znc_mention">Heeft je genoemd</string>
     <string name="push_znc_private">Heeft je een privébericht gestuurd</string>
     <string name="setting_smart_filter">Slim filter</string>

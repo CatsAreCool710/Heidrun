@@ -2510,6 +2510,7 @@
     <string name="network_znc_push_mode_user_desc">Uma configuração para todas as redes da conta, incluindo as que você adicionar ao ZNC depois. Qualquer cópia carregada para uma só rede é descarregada, pois o módulo não pode ser carregado dos dois jeitos.</string>
     <string name="network_znc_push_recommended">%1$s (recomendado)</string>
     <string name="network_znc_push_start">Configurar</string>
+    <string name="network_znc_push_show_commands">Mostrar os comandos</string>
     <string name="network_znc_push_now_network">O push está configurado para esta rede.</string>
     <string name="network_znc_push_now_user">O push está configurado para todas as redes desta conta do ZNC.</string>
     <string name="push_znc_need_setting">Primeiro ative Notificações push em Configurações, IRC.</string>
@@ -2524,6 +2525,8 @@
     <string name="push_znc_loading_user">Carregando o módulo push do ZNC para toda a sua conta…</string>
     <string name="push_znc_unload_elsewhere">Estas redes não estão conectadas, então a cópia própria do módulo push pode continuar carregada: %1$s. Conecte cada uma e envie lá /msg *status unloadmod --type=network push, ou você pode ser avisado duas vezes.</string>
     <string name="push_znc_not_here">As notificações push do ZNC estão configuradas para %1$s nesta conta do ZNC, mas não para esta rede. Para incluí-la, escolha Configurar notificações push nas configurações desta rede, só para ela ou para todas as redes da conta.</string>
+    <string name="push_znc_commands_intro">Para configurar o push do ZNC à mão para esta rede, envie estes aqui, em ordem. O endereço contém a chave de push deste telefone, então não o compartilhe.</string>
+    <string name="push_znc_commands_intro_user">Para configurar o push do ZNC à mão para todas as redes desta conta, envie estes aqui, em ordem, e o primeiro também em cada uma das outras redes. O endereço contém a chave de push deste telefone, então não o compartilhe.</string>
     <string name="push_znc_mention">Mencionou você</string>
     <string name="push_znc_private">Enviou uma mensagem privada</string>
     <string name="setting_smart_filter">Filtro inteligente</string>

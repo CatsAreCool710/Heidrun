@@ -2510,6 +2510,7 @@
     <string name="network_znc_push_mode_user_desc">Jedna konfiguracja dla wszystkich sieci konta, także tych dodanych później do ZNC. Kopia załadowana dla jednej sieci jest wyładowywana, bo modułu nie wolno ładować na oba sposoby.</string>
     <string name="network_znc_push_recommended">%1$s (zalecane)</string>
     <string name="network_znc_push_start">Skonfiguruj</string>
+    <string name="network_znc_push_show_commands">Pokaż polecenia</string>
     <string name="network_znc_push_now_network">Push jest skonfigurowany dla tej sieci.</string>
     <string name="network_znc_push_now_user">Push jest skonfigurowany dla wszystkich sieci tego konta ZNC.</string>
     <string name="push_znc_need_setting">Najpierw włącz Powiadomienia push w Ustawienia, IRC.</string>
@@ -2524,6 +2525,8 @@
     <string name="push_znc_loading_user">Ładuję moduł push ZNC dla całego konta…</string>
     <string name="push_znc_unload_elsewhere">Te sieci nie są połączone, więc ich własna kopia modułu push może być nadal załadowana: %1$s. Połącz każdą i wyślij tam /msg *status unloadmod --type=network push, inaczej powiadomienia mogą przychodzić podwójnie.</string>
     <string name="push_znc_not_here">Powiadomienia push ZNC są skonfigurowane na tym koncie dla %1$s, ale nie dla tej sieci. Aby ją objąć, wybierz Skonfiguruj powiadomienia push w ustawieniach tej sieci, dla tej sieci lub wszystkich sieci konta.</string>
+    <string name="push_znc_commands_intro">Aby ręcznie skonfigurować push ZNC dla tej sieci, wyślij tu kolejno poniższe. Adres zawiera klucz push tego telefonu, więc zachowaj go dla siebie.</string>
+    <string name="push_znc_commands_intro_user">Aby ręcznie skonfigurować push ZNC dla wszystkich sieci tego konta, wyślij tu kolejno poniższe, a pierwsze polecenie także w każdej innej sieci konta. Adres zawiera klucz push tego telefonu, więc zachowaj go dla siebie.</string>
     <string name="push_znc_mention">Wspomniał(a) o tobie</string>
     <string name="push_znc_private">Wysłał(a) ci prywatną wiadomość</string>
     <string name="setting_smart_filter">Inteligentny filtr</string>

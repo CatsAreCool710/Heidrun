@@ -796,6 +796,9 @@ class IrcViewModel(
     /** Networks told this run that ZNC push isn't set up for them, as it is for others on the account. */
     internal val zncPushReminded: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
 
+    /** Networks whose ZNC push commands wait for the push address, and for which mode. */
+    internal val pendingZncPushCommands: MutableMap<String, ZncPushMode> = java.util.concurrent.ConcurrentHashMap()
+
     /** ZNC push setups waiting on ZNC's answers, by network. */
     internal val zncPushSetups: MutableMap<String, ZncPushSetup> = java.util.concurrent.ConcurrentHashMap()
 

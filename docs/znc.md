@@ -64,7 +64,7 @@ Heydrun asks ZNC for what you send from your other devices, so a channel or priv
 
 ## Push notifications
 
-While Heydrun isn't connected, ZNC can still tell your phone about mentions and private messages, with the znc-push module and a push app such as ntfy. With the module loaded, **Set up push notifications**, in the network's Connection settings, points it at your push app. These pushes aren't encrypted, so by default Heydrun asks only for who and where, not the message. **Show message text in ZNC push**, in Settings, IRC, under Push notifications, adds the text, but then it passes your push server, such as ntfy, readable by whoever runs it: turn it on only for a push server you trust or run yourself, and choose Set up push notifications again after changing it. soju's push is encrypted. See [Push notifications through ZNC](znc-push.md).
+While Heydrun isn't connected, ZNC can still tell your phone about mentions and private messages, with the znc-push module and a push app such as ntfy. **Set up push notifications**, in the network's Connection settings, loads the module if needed, for this network or for all networks on your ZNC account, and points it at your push app. These pushes aren't encrypted, so by default Heydrun asks only for who and where, not the message. **Show message text in ZNC push**, in Settings, IRC, under Push notifications, adds the text, but then it passes your push server, such as ntfy, readable by whoever runs it: turn it on only for a push server you trust or run yourself, and choose Set up push notifications again after changing it. soju's push is encrypted. See [Push notifications through ZNC](znc-push.md).
 
 ## Away
 

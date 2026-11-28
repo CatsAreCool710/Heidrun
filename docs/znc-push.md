@@ -30,7 +30,7 @@ make install
 
 ## 2. Load the module
 
-From Heydrun, in the server buffer for your ZNC network, either for every network on your ZNC account:
+The quick way in step 3 loads it for you. To load it yourself, from Heydrun, in the server buffer for your ZNC network, either for every network on your ZNC account:
 
 ```
 /msg *status loadmod --type=user push
@@ -42,16 +42,35 @@ or for this network only:
 /msg *status loadmod push
 ```
 
-Load it one way, not both.
+Load it one way, not both, or you may be told about each message twice.
+
+### This network or all networks
+
+- **All networks on the account**: one set of settings covers every network, including ones you add to ZNC later. Each push still says which network it came from, and Heydrun opens the matching network. "Only while no client is connected" still counts each network on its own, so being connected to one network doesn't hold back pushes from another. But the wait between pushes and the "replied" rule go by the channel or nick's name, not the network, so `#linux` on two networks shares one wait, and the conditions can't differ between networks.
+- **This network only**: its own settings, kept apart from your other networks. Each network you want pushes from is set up on its own.
+
+Some people have found that push loaded for the whole account stopped notifying until its stored settings were removed. If that happens, unload it, delete `moddata/push/.registry` in your user's folder on the ZNC computer (such as `~/.znc/users/alice/moddata/push/.registry`), then load and set it up again. This is [znc-push issue 248](https://github.com/amyreese/znc-push/issues/248).
 
 ## 3. The quick way: let Heydrun set it up
 
-If you have a push app that works with UnifiedPush, such as ntfy, Heydrun can do steps 4 to 6 for you:
+If you have a push app that works with UnifiedPush, such as ntfy, Heydrun can do steps 2 and 4 to 6 for you:
 
 1. Turn on **Push notifications** in Settings, IRC.
 2. While connected to ZNC, open the network's settings. Under Connection, with Server type at ZNC bouncer, or at IRC server once ZNC is detected, choose **Set up push notifications**.
+3. Choose **This network only** or **All networks on this ZNC account**. All networks is marked recommended when Heydrun has more than one network from the same ZNC account, which it tells by the server, port and ZNC username.
+4. Choose **Set up**.
 
-Heydrun asks your push app for an address and sends znc-push the settings: the url service, that address with a random key only this phone knows, and pushing only while no client is connected. ZNC's answers appear in the `*push` query.
+Heydrun then talks to ZNC for you, and ZNC's answers appear in the server buffer:
+
+- It asks `*status` which modules are loaded (`ListMods`).
+- If push isn't loaded, it loads it the way you chose. If ZNC can't, because the module isn't installed or your ZNC user isn't allowed to load modules, Heydrun shows ZNC's reason.
+- For all networks, it unloads any copy loaded for a single network, on each of the account's networks that's connected. Any that aren't are listed, with the command to send there.
+- For this network only, if push is already loaded for the whole account, it changes nothing and says so, since those settings are shared by every network.
+- It sends push its settings: your push app's address with a random key only this phone knows, and pushing only while no client is connected. The service goes last, as until it's set znc-push reports an error for every mention.
+
+The network's settings then say how push is set up. Connect another network from the same ZNC account later, and Heydrun notices: with all networks chosen, the new one is covered already; with this network only, the server buffer says the new one isn't, so you can set it up too, or switch to all networks.
+
+Heydrun understands ZNC's answers in English. If ZNC uses another language, or Heydrun says ZNC didn't answer as expected, choose **Show the commands** in the same dialog. It writes the commands Heydrun would send into the server buffer, each on its own line, for you to send or copy. They include your push app's address with the key, so keep them to yourself.
 
 These pushes pass through your push app's server unencrypted, unlike soju's and Ergo's, so by default Heydrun asks only for who and where: the notification says "alice mentioned you in #rust" without the message.
 

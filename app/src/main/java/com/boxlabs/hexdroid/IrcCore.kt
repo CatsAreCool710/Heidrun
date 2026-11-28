@@ -1235,7 +1235,9 @@ class IrcClient(val config: IrcConfig) {
 
     /** Hard ceilings on inbound batch state; a server that never closes a batch can't grow us without bound. */
     private val multilineMaxParts = 8192
-    private val multilineMaxBytes = 1 shl 20
+    // 64 KiB: far past any server's multiline-max-bytes, and each finished message stays in
+    // scrollback, so a hostile server can't fill memory a megabyte a line.
+    private val multilineMaxBytes = 64 * 1024
     private val multilineMaxOpenBatches = 64
 
     /** Accept the tag with or without the client-only '+' and with or without the draft/ prefix. */

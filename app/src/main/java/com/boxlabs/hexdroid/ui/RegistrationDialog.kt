@@ -179,16 +179,12 @@ fun RegistrationDialog(
                                 .fieldError(if (emailRequired && email.isBlank()) stringResource(R.string.register_email_missing) else null),
                             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next, keyboardType = KeyboardType.Email),
                         )
-                        var showPassword by remember { mutableStateOf(false) }
-                        OutlinedTextField(
+                        KitField(
                             value = password,
                             onValueChange = { password = it },
-                            label = { Text(stringResource(R.string.register_password)) },
-                            singleLine = true,
-                            visualTransformation = secretTransformation(showPassword, password),
-                            trailingIcon = { SecretToggle(showPassword) { showPassword = it } },
-                            modifier = Modifier.fillMaxWidth().secretField(showPassword),
-                            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next, keyboardType = KeyboardType.Password),
+                            label = stringResource(R.string.register_password),
+                            kind = FieldKind.PASSWORD,
+                            imeAction = ImeAction.Next,
                         )
                         var showConfirm by remember { mutableStateOf(false) }
                         OutlinedTextField(

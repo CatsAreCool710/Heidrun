@@ -1096,16 +1096,12 @@ fun NetworkEditScreen(
                     checked = autoReconnect,
                     onCheckedChange = { autoReconnect = it },
                 )
-                var showServerPassword by remember { mutableStateOf(false) }
-                OutlinedTextField(
+                KitField(
                     value = serverPassword,
-                    visualTransformation = secretTransformation(showServerPassword, serverPassword),
-                    trailingIcon = { SecretToggle(showServerPassword) { showServerPassword = it } },
                     onValueChange = { serverPassword = it },
-                    label = { Text(stringResource(R.string.network_server_password_label)) },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth().secretField(showServerPassword),
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Done, autoCorrectEnabled = false),
+                    label = stringResource(R.string.network_server_password_label),
+                    kind = FieldKind.PASSWORD,
+                    imeAction = ImeAction.Done,
                 )
             }
 
@@ -1153,16 +1149,12 @@ fun NetworkEditScreen(
                                 kind = FieldKind.PLAIN,
                                 imeAction = ImeAction.Next,
                             )
-                            var showSaslPassword by remember { mutableStateOf(false) }
-                            OutlinedTextField(
+                            KitField(
                                 value = saslPassword,
-                                visualTransformation = secretTransformation(showSaslPassword, saslPassword),
-                                trailingIcon = { SecretToggle(showSaslPassword) { showSaslPassword = it } },
                                 onValueChange = { saslPassword = it },
-                                label = { Text(stringResource(R.string.network_sasl_password_label)) },
-                                singleLine = true,
-                                modifier = Modifier.fillMaxWidth().secretField(showSaslPassword),
-                                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Done, autoCorrectEnabled = false)
+                                label = stringResource(R.string.network_sasl_password_label),
+                                kind = FieldKind.PASSWORD,
+                                imeAction = ImeAction.Done,
                             )
                         } else {
                             Text(
@@ -1467,16 +1459,12 @@ fun NetworkEditScreen(
                             imeAction = ImeAction.Next,
                         )
                         AnimatedVisibility(visible = proxyType == ProxyType.SOCKS5) {
-                            var showProxyPassword by remember { mutableStateOf(false) }
-                            OutlinedTextField(
+                            KitField(
                                 value = proxyPassword,
-                                visualTransformation = secretTransformation(showProxyPassword, proxyPassword),
-                                trailingIcon = { SecretToggle(showProxyPassword) { showProxyPassword = it } },
                                 onValueChange = { proxyPassword = it },
-                                label = { Text(stringResource(R.string.network_proxy_password_label)) },
-                                singleLine = true,
-                                modifier = Modifier.fillMaxWidth().secretField(showProxyPassword),
-                                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Done, autoCorrectEnabled = false)
+                                label = stringResource(R.string.network_proxy_password_label),
+                                kind = FieldKind.PASSWORD,
+                                imeAction = ImeAction.Done,
                             )
                         }
 
@@ -1522,13 +1510,13 @@ fun NetworkEditScreen(
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
-                OutlinedTextField(
+                KitField(
                     value = highlightIgnoreText,
                     onValueChange = { highlightIgnoreText = it },
-                    label = { Text(stringResource(R.string.network_highlight_ignore_label)) },
-                    placeholder = { Text(stringResource(R.string.network_highlight_ignore_hint)) },
-                    modifier = Modifier.fillMaxWidth(),
-                    minLines = 2
+                    label = stringResource(R.string.network_highlight_ignore_label),
+                    placeholder = stringResource(R.string.network_highlight_ignore_hint),
+                    singleLine = false,
+                    minLines = 2,
                 )
             }
 

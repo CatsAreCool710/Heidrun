@@ -96,14 +96,12 @@ item(key = "sysinfo_format") {
     )
 }
 item(key = "np_format") {
-    OutlinedTextField(
+    KitField(
         value = s.nowPlayingFormat,
         onValueChange = { v -> onUpdate { copy(nowPlayingFormat = v) } },
-        label = { Text(stringResource(R.string.setting_np_format)) },
-        placeholder = { Text(NowPlayingReader.DEFAULT_FORMAT) },
-        supportingText = { Text(stringResource(R.string.setting_np_format_desc)) },
-        modifier = Modifier.fillMaxWidth(),
-        singleLine = true
+        label = stringResource(R.string.setting_np_format),
+        placeholder = NowPlayingReader.DEFAULT_FORMAT,
+        hint = stringResource(R.string.setting_np_format_desc),
     )
 }
 item(key = "irc_hdr_connection") { SettingsSubheading(stringResource(R.string.irc_group_connection)) }
@@ -223,13 +221,11 @@ item(key = "set_50") {
                 modifier = Modifier.widthIn(max = 220.dp),
             )
             Spacer(Modifier.height(8.dp))
-            OutlinedTextField(
+            KitField(
                 value = s.autoAwayMessage,
                 onValueChange = { v -> onUpdate { copy(autoAwayMessage = v) } },
-                label = { Text(stringResource(R.string.setting_auto_away_message)) },
-                placeholder = { Text(stringResource(R.string.auto_away_default)) },
-                singleLine = true,
-                modifier = Modifier.fillMaxWidth(),
+                label = stringResource(R.string.setting_auto_away_message),
+                placeholder = stringResource(R.string.auto_away_default),
             )
             SettingToggle(stringResource(R.string.setting_auto_away_bouncers), s.autoAwayOnBouncers, description = stringResource(R.string.setting_auto_away_bouncers_desc)) {
                 onUpdate { copy(autoAwayOnBouncers = !autoAwayOnBouncers) }

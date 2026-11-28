@@ -73,6 +73,11 @@ fun KitField(
     maxLength: Int? = null,
     maxLines: Int = Int.MAX_VALUE,
     tag: String? = null,
+    placeholder: String? = null,
+    leadingIcon: androidx.compose.ui.graphics.vector.ImageVector? = null,
+    trailing: (@androidx.compose.runtime.Composable () -> Unit)? = null,
+    textStyle: androidx.compose.ui.text.TextStyle? = null,
+    enabled: Boolean = true,
 ) {
     var shown by rememberSaveable { mutableStateOf(false) }
     val keyboard = when (kind) {
@@ -90,6 +95,12 @@ fun KitField(
         value = value,
         onValueChange = { onValueChange(if (maxLength != null) it.take(maxLength) else it) },
         label = { Text(fullLabel) },
+        // An example of what to type, shown while empty; the label still names the field.
+        placeholder = placeholder?.let { p -> { Text(p) } },
+        // Only a picture: the label says what the field is for.
+        leadingIcon = leadingIcon?.let { i -> { androidx.compose.material3.Icon(i, contentDescription = null) } },
+        textStyle = textStyle ?: androidx.compose.material3.LocalTextStyle.current,
+        enabled = enabled,
         singleLine = singleLine && !secret || secret,
         minLines = if (secret) 1 else minLines,
         maxLines = if (secret || singleLine) 1 else maxLines,
@@ -102,7 +113,7 @@ fun KitField(
             else -> null
         },
         visualTransformation = if (secret) secretTransformation(shown, value) else VisualTransformation.None,
-        trailingIcon = if (secret) ({ SecretToggle(shown) { shown = it } }) else null,
+        trailingIcon = if (secret) ({ SecretToggle(shown) { shown = it } }) else trailing,
         keyboardOptions = keyboard,
         keyboardActions = if (onImeAction != null) KeyboardActions(onAny = { onImeAction() }) else KeyboardActions.Default,
         modifier = modifier.fillMaxWidth()

@@ -595,15 +595,11 @@ private fun OtrControls(
             style = MaterialTheme.typography.bodyMedium,
         )
         var showAnswer by remember { mutableStateOf(false) }
-        OutlinedTextField(
+        KitField(
             value = answer,
-            visualTransformation = secretTransformation(showAnswer, answer),
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-            trailingIcon = { SecretToggle(showAnswer) { showAnswer = it } },
             onValueChange = { answer = it },
-            label = { Text(stringResource(R.string.enc_otr_answer)) },
-            singleLine = true,
-            modifier = Modifier.fillMaxWidth().secretField(showAnswer),
+            label = stringResource(R.string.enc_otr_answer),
+            kind = FieldKind.PASSWORD,
         )
         KitButton(label = stringResource(R.string.enc_otr_reply), onClick = { onAnswer(answer.trim()); answer = "" }, modifier = Modifier.fillMaxWidth(), enabled = answer.isNotBlank(), style = ButtonStyle.FILLED)
     } else {
@@ -614,15 +610,11 @@ private fun OtrControls(
             label = stringResource(R.string.enc_otr_question),
         )
         var showAnswer by remember { mutableStateOf(false) }
-        OutlinedTextField(
+        KitField(
             value = answer,
-            visualTransformation = secretTransformation(showAnswer, answer),
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-            trailingIcon = { SecretToggle(showAnswer) { showAnswer = it } },
             onValueChange = { answer = it },
-            label = { Text(stringResource(R.string.enc_otr_answer)) },
-            singleLine = true,
-            modifier = Modifier.fillMaxWidth().secretField(showAnswer),
+            label = stringResource(R.string.enc_otr_answer),
+            kind = FieldKind.PASSWORD,
         )
         KitButton(label = stringResource(R.string.enc_otr_ask), onClick = { onVerify(question.trim(), answer.trim()); question = ""; answer = "" }, modifier = Modifier.fillMaxWidth(), enabled = answer.isNotBlank(), style = ButtonStyle.FILLED)
     }

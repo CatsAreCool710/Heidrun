@@ -137,15 +137,14 @@ fun LogSearchDialog(
                     Heading(title, style = MaterialTheme.typography.titleLarge, fontWeight = null)
                 }
                 Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedTextField(
+                    KitField(
                         value = text,
                         onValueChange = { text = it },
-                        modifier = Modifier.fillMaxWidth().focusRequester(fieldFocus),
-                        singleLine = true,
-                        label = { Text(stringResource(R.string.log_search_hint)) },
-                        leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
-                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                        keyboardActions = KeyboardActions(onSearch = { run() }),
+                        label = stringResource(R.string.log_search_hint),
+                        modifier = Modifier.focusRequester(fieldFocus),
+                        leadingIcon = Icons.Filled.Search,
+                        imeAction = ImeAction.Search,
+                        onImeAction = { run() },
                     )
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         if (hasBuffer) {

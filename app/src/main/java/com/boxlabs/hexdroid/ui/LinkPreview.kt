@@ -102,7 +102,8 @@ internal object LinkTitleFetcher {
         }
     }
 
-    private object PublicDns : Dns {
+    /** Resolves only to public addresses; image previews use it too. */
+    internal object PublicDns : Dns {
         override fun lookup(hostname: String): List<InetAddress> {
             val found = Dns.SYSTEM.lookup(hostname).filter { isPublic(it) }
             if (found.isEmpty()) throw UnknownHostException("$hostname has no public address")
@@ -111,7 +112,7 @@ internal object LinkTitleFetcher {
     }
 
     /** Refuses a connection to a non-public address, which an IP literal reaches without DNS. */
-    private val publicOnly = Interceptor { chain ->
+    internal val publicOnly = Interceptor { chain ->
         val addr = chain.connection()?.route()?.socketAddress?.address
         if (addr != null && !isPublic(addr)) throw IOException("Refusing a non-public address")
         chain.proceed(chain.request())

@@ -231,6 +231,11 @@ private fun httpClient(ctx: Context): OkHttpClient =
             .connectTimeout(10, TimeUnit.SECONDS)
             .readTimeout(15, TimeUnit.SECONDS)
             .callTimeout(20, TimeUnit.SECONDS)
+            // As link titles: public addresses only, so a link can't reach the home network,
+            // and no redirect from https down to http.
+            .followSslRedirects(false)
+            .dns(LinkTitleFetcher.PublicDns)
+            .addNetworkInterceptor(LinkTitleFetcher.publicOnly)
             .cache(
                 okhttp3.Cache(
                     java.io.File(ctx.applicationContext.cacheDir, "image_preview_cache"),

@@ -272,6 +272,9 @@
     <string name="dnd_denied">%1$s ya no pasa con No molestar.</string>
     <string name="dnd_list">Pasan con No molestar: %1$s</string>
     <string name="dnd_list_empty">Nadie pasa con No molestar.</string>
+    <string name="setting_voice_rate">Velocidad de la voz</string>
+    <string name="setting_voice_pitch">Tono de la voz</string>
+    <string name="setting_voice_rate_desc">1 es lo normal. También /ttsrate y /ttspitch.</string>
     <string name="speech_ftts_on">Leer los mensajes nuevos en voz alta está activado.</string>
     <string name="speech_ftts_off">Leer los mensajes nuevos en voz alta está desactivado.</string>
     <string name="speech_ftts_here_all">Este búfer lee en voz alta cada mensaje.</string>

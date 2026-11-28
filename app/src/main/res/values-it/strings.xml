@@ -272,6 +272,9 @@
     <string name="dnd_denied">%1$s non passa più con Non disturbare.</string>
     <string name="dnd_list">Passano con Non disturbare: %1$s</string>
     <string name="dnd_list_empty">Nessuno passa con Non disturbare.</string>
+    <string name="setting_voice_rate">Velocità della voce</string>
+    <string name="setting_voice_pitch">Tono della voce</string>
+    <string name="setting_voice_rate_desc">1 è il normale. Anche /ttsrate e /ttspitch.</string>
     <string name="speech_ftts_on">La lettura ad alta voce dei nuovi messaggi è attiva.</string>
     <string name="speech_ftts_off">La lettura ad alta voce dei nuovi messaggi è disattivata.</string>
     <string name="speech_ftts_here_all">Questo buffer legge ad alta voce ogni messaggio.</string>

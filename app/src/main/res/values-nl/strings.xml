@@ -272,6 +272,9 @@
     <string name="dnd_denied">%1$s komt niet meer door Niet storen heen.</string>
     <string name="dnd_list">Komen door Niet storen: %1$s</string>
     <string name="dnd_list_empty">Niemand komt door Niet storen.</string>
+    <string name="setting_voice_rate">Spreeksnelheid</string>
+    <string name="setting_voice_pitch">Toonhoogte</string>
+    <string name="setting_voice_rate_desc">1 is normaal. Ook /ttsrate en /ttspitch.</string>
     <string name="speech_ftts_on">Nieuwe berichten voorlezen staat aan.</string>
     <string name="speech_ftts_off">Nieuwe berichten voorlezen staat uit.</string>
     <string name="speech_ftts_here_all">Deze buffer leest elk bericht voor.</string>

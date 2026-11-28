@@ -272,6 +272,9 @@
     <string name="dnd_denied">%1$s kommt nicht mehr durch Nicht stören.</string>
     <string name="dnd_list">Kommen durch Nicht stören: %1$s</string>
     <string name="dnd_list_empty">Niemand kommt durch Nicht stören.</string>
+    <string name="setting_voice_rate">Sprechtempo</string>
+    <string name="setting_voice_pitch">Tonhöhe</string>
+    <string name="setting_voice_rate_desc">1 ist normal. Auch /ttsrate und /ttspitch.</string>
     <string name="speech_ftts_on">Neue Nachrichten vorlesen ist an.</string>
     <string name="speech_ftts_off">Neue Nachrichten vorlesen ist aus.</string>
     <string name="speech_ftts_here_all">Dieser Puffer liest jede Nachricht vor.</string>

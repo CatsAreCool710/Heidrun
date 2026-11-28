@@ -272,6 +272,9 @@
     <string name="dnd_denied">%1$s больше не проходит через «Не беспокоить».</string>
     <string name="dnd_list">Проходят через «Не беспокоить»: %1$s</string>
     <string name="dnd_list_empty">Никто не проходит через «Не беспокоить».</string>
+    <string name="setting_voice_rate">Скорость голоса</string>
+    <string name="setting_voice_pitch">Высота голоса</string>
+    <string name="setting_voice_rate_desc">1 — обычно. Также /ttsrate и /ttspitch.</string>
     <string name="speech_ftts_on">Чтение новых сообщений вслух включено.</string>
     <string name="speech_ftts_off">Чтение новых сообщений вслух выключено.</string>
     <string name="speech_ftts_here_all">Этот буфер читает вслух каждое сообщение.</string>

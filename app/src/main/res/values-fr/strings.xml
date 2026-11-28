@@ -272,6 +272,9 @@
     <string name="dnd_denied">%1$s ne passe plus malgré Ne pas déranger.</string>
     <string name="dnd_list">Passent malgré Ne pas déranger : %1$s</string>
     <string name="dnd_list_empty">Personne ne passe malgré Ne pas déranger.</string>
+    <string name="setting_voice_rate">Vitesse de la voix</string>
+    <string name="setting_voice_pitch">Hauteur de la voix</string>
+    <string name="setting_voice_rate_desc">1 est la valeur normale. Aussi /ttsrate et /ttspitch.</string>
     <string name="speech_ftts_on">La lecture à voix haute des nouveaux messages est activée.</string>
     <string name="speech_ftts_off">La lecture à voix haute des nouveaux messages est désactivée.</string>
     <string name="speech_ftts_here_all">Ce tampon lit chaque message à voix haute.</string>

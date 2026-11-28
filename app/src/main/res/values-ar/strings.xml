@@ -272,6 +272,9 @@
     <string name="dnd_denied">لم يعد %1$s يتجاوز عدم الإزعاج.</string>
     <string name="dnd_list">يتجاوز عدم الإزعاج: %1$s</string>
     <string name="dnd_list_empty">لا أحد يتجاوز عدم الإزعاج.</string>
+    <string name="setting_voice_rate">سرعة الصوت</string>
+    <string name="setting_voice_pitch">طبقة الصوت</string>
+    <string name="setting_voice_rate_desc">1 هو المعتاد للصوت. يمكن أيضًا ‎/ttsrate و‎/ttspitch.</string>
     <string name="speech_ftts_on">قراءة الرسائل الجديدة بصوت عالٍ مفعّلة.</string>
     <string name="speech_ftts_off">قراءة الرسائل الجديدة بصوت عالٍ متوقفة.</string>
     <string name="speech_ftts_here_all">هذا المخزن يقرأ كل رسالة بصوت عالٍ.</string>

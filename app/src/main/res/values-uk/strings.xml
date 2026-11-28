@@ -272,6 +272,9 @@
     <string name="dnd_denied">%1$s більше не проходить крізь «Не турбувати».</string>
     <string name="dnd_list">Проходять крізь «Не турбувати»: %1$s</string>
     <string name="dnd_list_empty">Ніхто не проходить крізь «Не турбувати».</string>
+    <string name="setting_voice_rate">Швидкість голосу</string>
+    <string name="setting_voice_pitch">Висота голосу</string>
+    <string name="setting_voice_rate_desc">1 — звичайно. Також /ttsrate і /ttspitch.</string>
     <string name="speech_ftts_on">Читання нових повідомлень уголос увімкнено.</string>
     <string name="speech_ftts_off">Читання нових повідомлень уголос вимкнено.</string>
     <string name="speech_ftts_here_all">Цей буфер читає вголос кожне повідомлення.</string>

@@ -272,6 +272,9 @@
     <string name="dnd_denied">%1$s은(는) 더 이상 방해 금지를 통과하지 않습니다.</string>
     <string name="dnd_list">방해 금지 통과: %1$s</string>
     <string name="dnd_list_empty">방해 금지를 통과하는 사람이 없습니다.</string>
+    <string name="setting_voice_rate">음성 속도</string>
+    <string name="setting_voice_pitch">음성 높낮이</string>
+    <string name="setting_voice_rate_desc">1이 보통입니다. /ttsrate와 /ttspitch로도 바꿀 수 있습니다.</string>
     <string name="speech_ftts_on">새 메시지 소리 내어 읽기가 켜졌습니다.</string>
     <string name="speech_ftts_off">새 메시지 소리 내어 읽기가 꺼졌습니다.</string>
     <string name="speech_ftts_here_all">이 버퍼는 모든 메시지를 읽습니다.</string>

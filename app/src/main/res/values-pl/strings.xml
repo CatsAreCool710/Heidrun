@@ -272,6 +272,9 @@
     <string name="dnd_denied">%1$s nie przechodzi już przez Nie przeszkadzać.</string>
     <string name="dnd_list">Przechodzą przez Nie przeszkadzać: %1$s</string>
     <string name="dnd_list_empty">Nikt nie przechodzi przez Nie przeszkadzać.</string>
+    <string name="setting_voice_rate">Szybkość głosu</string>
+    <string name="setting_voice_pitch">Wysokość głosu</string>
+    <string name="setting_voice_rate_desc">1 to normalnie. Także /ttsrate i /ttspitch.</string>
     <string name="speech_ftts_on">Czytanie nowych wiadomości na głos jest włączone.</string>
     <string name="speech_ftts_off">Czytanie nowych wiadomości na głos jest wyłączone.</string>
     <string name="speech_ftts_here_all">Ten bufor czyta na głos każdą wiadomość.</string>

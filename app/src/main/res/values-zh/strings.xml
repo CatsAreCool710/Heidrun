@@ -272,6 +272,9 @@
     <string name="dnd_denied">%1$s 不再穿透勿扰。</string>
     <string name="dnd_list">可穿透勿扰：%1$s</string>
     <string name="dnd_list_empty">没有人可以穿透勿扰。</string>
+    <string name="setting_voice_rate">语速</string>
+    <string name="setting_voice_pitch">音调</string>
+    <string name="setting_voice_rate_desc">1 为正常。也可用 /ttsrate 和 /ttspitch。</string>
     <string name="speech_ftts_on">朗读新消息已开启。</string>
     <string name="speech_ftts_off">朗读新消息已关闭。</string>
     <string name="speech_ftts_here_all">此缓冲区会朗读每条消息。</string>

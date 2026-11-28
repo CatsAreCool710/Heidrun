@@ -272,6 +272,9 @@
     <string name="dnd_denied">%1$s már nem jut át a Ne zavarjanakon.</string>
     <string name="dnd_list">Átjutnak a Ne zavarjanakon: %1$s</string>
     <string name="dnd_list_empty">Senki sem jut át a Ne zavarjanakon.</string>
+    <string name="setting_voice_rate">Beszédsebesség</string>
+    <string name="setting_voice_pitch">Hangmagasság</string>
+    <string name="setting_voice_rate_desc">Az 1 a normál. /ttsrate és /ttspitch is.</string>
     <string name="speech_ftts_on">Az új üzenetek felolvasása be van kapcsolva.</string>
     <string name="speech_ftts_off">Az új üzenetek felolvasása ki van kapcsolva.</string>
     <string name="speech_ftts_here_all">Ez a puffer minden üzenetet felolvas.</string>

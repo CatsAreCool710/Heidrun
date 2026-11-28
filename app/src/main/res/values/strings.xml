@@ -272,6 +272,9 @@
     <string name="dnd_denied">%1$s no longer gets through Do not disturb.</string>
     <string name="dnd_list">Let through Do not disturb: %1$s</string>
     <string name="dnd_list_empty">No one is let through Do not disturb.</string>
+    <string name="setting_voice_rate">Voice speed</string>
+    <string name="setting_voice_pitch">Voice pitch</string>
+    <string name="setting_voice_rate_desc">1 is the voice\'s normal. Also /ttsrate and /ttspitch.</string>
     <string name="speech_ftts_on">Reading new messages aloud is on.</string>
     <string name="speech_ftts_off">Reading new messages aloud is off.</string>
     <string name="speech_ftts_here_all">This buffer reads every message aloud.</string>

@@ -272,6 +272,9 @@
     <string name="dnd_denied">%1$s はおやすみモード中は通知されなくなりました。</string>
     <string name="dnd_list">おやすみモード中も通知: %1$s</string>
     <string name="dnd_list_empty">おやすみモード中に通知される人はいません。</string>
+    <string name="setting_voice_rate">音声の速さ</string>
+    <string name="setting_voice_pitch">音声の高さ</string>
+    <string name="setting_voice_rate_desc">1 が標準です。/ttsrate と /ttspitch でも変更できます。</string>
     <string name="speech_ftts_on">新着メッセージの読み上げはオンです。</string>
     <string name="speech_ftts_off">新着メッセージの読み上げはオフです。</string>
     <string name="speech_ftts_here_all">このバッファーはすべてのメッセージを読み上げます。</string>

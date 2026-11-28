@@ -272,6 +272,9 @@
     <string name="dnd_denied">%1$s artık rahatsız etmeyin modunu geçmiyor.</string>
     <string name="dnd_list">Rahatsız etmeyini geçenler: %1$s</string>
     <string name="dnd_list_empty">Rahatsız etmeyini kimse geçmiyor.</string>
+    <string name="setting_voice_rate">Ses hızı</string>
+    <string name="setting_voice_pitch">Ses perdesi</string>
+    <string name="setting_voice_rate_desc">1 normaldir. Ayrıca /ttsrate ve /ttspitch.</string>
     <string name="speech_ftts_on">Yeni mesajları sesli okuma açık.</string>
     <string name="speech_ftts_off">Yeni mesajları sesli okuma kapalı.</string>
     <string name="speech_ftts_here_all">Bu arabellek her mesajı sesli okur.</string>

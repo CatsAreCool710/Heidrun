@@ -308,7 +308,8 @@ class ScriptEngine(
         // host's own cross-network guard could never fire, because network was always null.
         override fun appCommand(line: String) = host.appCommand(curNet, curBuf, line)
 
-        override fun uiIntent(kind: String, args: List<String>) = host.uiIntent(kind, args)
+        // With the network and buffer the script is running in, so notify opens that one.
+        override fun uiIntent(kind: String, args: List<String>) = host.uiIntent(kind, args, curNet, curBuf)
 
         override fun mountView(view: ScriptView) = host.mountView(view)
 

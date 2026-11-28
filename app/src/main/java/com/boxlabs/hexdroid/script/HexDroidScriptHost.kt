@@ -207,7 +207,7 @@ class HexDroidScriptHost(
     // ── UI surface ────────────────────────────────────────────────────────────────
     override fun mountView(view: ScriptView) { vm.scriptMountView(view) }
 
-    override fun uiIntent(kind: String, args: List<String>) {
+    override fun uiIntent(kind: String, args: List<String>, network: String?, buffer: String?) {
         when (kind) {
             // `toast <text…>`: transient on-screen feedback. Scripts (poker/blackjack/dice) use this
             // for almost all their user-facing status ("Joined the table", "Table keyed…", "Only the
@@ -226,7 +226,7 @@ class HexDroidScriptHost(
             "flash" -> vm.scriptFlash()
             "vibrate" -> vm.scriptVibrate(args.firstOrNull().orEmpty())
             "sound" -> vm.scriptSound(args.firstOrNull().orEmpty())
-            "notify" -> args.joinToString(" ").takeIf { it.isNotBlank() }?.let { vm.scriptNotify(it) }
+            "notify" -> args.joinToString(" ").takeIf { it.isNotBlank() }?.let { vm.scriptNotify(it, network, buffer) }
             // `dnd on | off | <minutes>`: Heydrun's Do not disturb.
             "dnd" -> vm.scriptDnd(args.firstOrNull().orEmpty())
             // `sidebar add <id> <command> <label words…>` a script-contributed launcher.

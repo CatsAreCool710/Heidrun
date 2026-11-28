@@ -78,7 +78,7 @@ interface ScriptHost {
     fun appCommand(network: String?, buffer: String?, line: String)
 
     /** Apply a script UI-intent (decorate/action/sidebar/toast) into _state for ChatScreen to render. */
-    fun uiIntent(kind: String, args: List<String>)
+    fun uiIntent(kind: String, args: List<String>, network: String? = null, buffer: String? = null)
 
     /** Run [block] on the main thread after [delayMs] (host owns the timer). */
     fun postDelayed(delayMs: Long, block: () -> Unit)

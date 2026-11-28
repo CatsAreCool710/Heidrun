@@ -552,10 +552,11 @@ internal fun scriptSoundNamed(name: String): AppSound? = when (name.lowercase(ja
  * A script's `notify <text>`: a notification in the Scripts category, opening the buffer the
  * script ran in. Posted without sound during Do not disturb.
  */
-fun IrcViewModel.scriptNotify(text: String) {
+fun IrcViewModel.scriptNotify(text: String, network: String? = null, buffer: String? = null) {
     if (!_state.value.settings.notificationsEnabled || !scriptAlertAllowed("notify")) return
-    val key = _state.value.selectedBuffer
-    val (netId, buffer) = splitKey(key)
+    // The buffer the script ran in; one with no buffer (a timer, say) uses the one on screen.
+    val (netId, buffer) = if (!network.isNullOrBlank() && !buffer.isNullOrBlank()) network to buffer
+        else splitKey(_state.value.selectedBuffer)
     runCatching { notifier.notifyScript(netId, buffer, stripIrcFormatting(text).take(1000), silent = dndActive()) }
 }
 

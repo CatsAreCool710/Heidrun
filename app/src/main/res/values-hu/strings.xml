@@ -2596,6 +2596,7 @@
     <string name="notif_channel_errors">Hibák</string>
     <string name="notif_channel_errors_desc">Szerver- és kapcsolati hibák azokon a hálózatokon, ahol bekapcsoltad őket.</string>
     <string name="notif_channel_scripts">Szkriptek</string>
+    <string name="notif_channel_channel_messages">Csatornaüzenetek</string>
     <string name="notif_channel_scripts_desc">Értesítések, amelyeket a szkriptjeid a notify paranccsal küldenek.</string>
     <string name="notif_channel_group_networks">Hálózatok</string>
     <string name="notif_channel_net_highlight_silent">%1$s: említések (néma)</string>
@@ -2671,6 +2672,8 @@
     <string name="channel_settings_title">%1$s beállításai</string>
     <string name="channel_settings_mute">Értesítések némítása</string>
     <string name="channel_settings_mute_desc">Innen semmi sem küld értesítést. Az olvasatlan számlálók látszanak.</string>
+    <string name="channel_settings_notify_all">Értesítés minden üzenetről</string>
+    <string name="channel_settings_notify_all_desc">Nem csak az említések. A némítás ezt is elhallgattatja.</string>
     <string name="channel_settings_pin">Rögzítés felülre</string>
     <string name="channel_settings_pin_desc">A hálózat beszélgetései között elsőként jelenik meg, a szerver puffere után.</string>
     <string name="mute_off">Ki</string>

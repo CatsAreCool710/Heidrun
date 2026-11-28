@@ -65,9 +65,11 @@ data class ChannelPrefs(
     val syncedPin: Boolean = false,
     /** Where it comes among its network's pins, lowest first; kept here only, as soju has no order. */
     val pinOrder: Int = 0,
+    /** Every message here notifies, not only mentions, unless the conversation is muted. */
+    val notifyAll: Boolean = false,
 ) {
     val isDefault: Boolean get() = !muted && highlightWords.isEmpty() && events == null && !syncedMute && mutedUntilMs <= 0L && speech == null && typing == null &&
-        !pinned && !syncedPin
+        !pinned && !syncedPin && !notifyAll
 
     /** True when notifications from this buffer are silenced at [nowMs]. */
     fun isMutedAt(nowMs: Long): Boolean = muted || mutedUntilMs > nowMs
@@ -113,6 +115,7 @@ object ChannelPrefsCodec {
             if (p.pinned) o.put("pinned", true)
             if (p.pinned && p.pinOrder != 0) o.put("pinOrder", p.pinOrder)
             if (p.syncedPin) o.put("syncedPin", true)
+            if (p.notifyAll) o.put("notifyAll", true)
             if (p.mutedUntilMs > 0L) o.put("mutedUntilMs", p.mutedUntilMs)
             p.speech?.let { o.put("speech", it.name) }
             p.typing?.let { o.put("typing", it.name) }
@@ -165,6 +168,7 @@ object ChannelPrefsCodec {
                 pinned = o.optBoolean("pinned", false),
                 pinOrder = o.optInt("pinOrder", 0),
                 syncedPin = o.optBoolean("syncedPin", false),
+                notifyAll = o.optBoolean("notifyAll", false),
                 mutedUntilMs = o.optLong("mutedUntilMs", 0L),
                 speech = o.optString("speech", "").takeIf { it.isNotBlank() }
                     ?.let { runCatching { ChannelSpeech.valueOf(it) }.getOrNull() },

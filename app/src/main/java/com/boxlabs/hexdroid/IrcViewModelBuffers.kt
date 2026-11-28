@@ -1530,6 +1530,12 @@ internal fun IrcViewModel.append(
                 }
                 if (posted && !inApp && !dndQuiet) scheduleRepeatAlerts(bufferKey, privateMessage = false)
             }
+            // A channel set to notify for every message: someone else's line that isn't a mention.
+            !isPrivate && from != null && !isFromMe && channelPrefsFor(bufferKey).notifyAll -> {
+                val posted = runCatching { notifier.notifyHighlight(netId, bufferForNotif, preview, true, msg.id, notifTitle, from = senderNick, originalText = originalSnippet, msgAnchor = msgAnchor, networkName = netDisplayName, body = notifBody, timeMs = ts, selfName = selfNick, silent = postSilent, channelId = com.boxlabs.hexdroid.NotificationHelper.CH_CHANNEL_MESSAGES) }
+                    .getOrDefault(false)
+                if (posted && inApp) playAlertSound(AppSound.MESSAGE, from)
+            }
         }
     }
 }

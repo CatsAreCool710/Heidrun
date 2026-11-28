@@ -2578,6 +2578,7 @@
     <string name="notif_channel_errors">Errors</string>
     <string name="notif_channel_errors_desc">Server and connection errors, for networks where you\'ve turned them on.</string>
     <string name="notif_channel_scripts">Scripts</string>
+    <string name="notif_channel_channel_messages">Channel messages</string>
     <string name="notif_channel_scripts_desc">Notifications your scripts post with notify.</string>
     <string name="notif_channel_group_networks">Networks</string>
     <string name="notif_channel_net_highlight_silent">%1$s: mentions (silent)</string>
@@ -2653,6 +2654,8 @@
     <string name="channel_settings_title">Settings for %1$s</string>
     <string name="channel_settings_mute">Mute notifications</string>
     <string name="channel_settings_mute_desc">Nothing here raises a notification. Unread counts still show.</string>
+    <string name="channel_settings_notify_all">Notify for every message</string>
+    <string name="channel_settings_notify_all_desc">Not only mentions. Muting still silences it.</string>
     <string name="channel_settings_pin">Pin to top</string>
     <string name="channel_settings_pin_desc">Shown first among this network\'s conversations, after its server buffer.</string>
     <string name="mute_off">Off</string>

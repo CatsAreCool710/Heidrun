@@ -2596,6 +2596,7 @@
     <string name="notif_channel_errors">Erros</string>
     <string name="notif_channel_errors_desc">Erros do servidor e de conexão, nas redes em que você os ativou.</string>
     <string name="notif_channel_scripts">Scripts</string>
+    <string name="notif_channel_channel_messages">Mensagens de canais</string>
     <string name="notif_channel_scripts_desc">Notificações que os seus scripts publicam com notify.</string>
     <string name="notif_channel_group_networks">Redes</string>
     <string name="notif_channel_net_highlight_silent">%1$s: menções (silenciosas)</string>
@@ -2671,6 +2672,8 @@
     <string name="channel_settings_title">Configurações de %1$s</string>
     <string name="channel_settings_mute">Silenciar notificações</string>
     <string name="channel_settings_mute_desc">Nada daqui gera notificação. Os contadores de não lidas continuam visíveis.</string>
+    <string name="channel_settings_notify_all">Notificar todas as mensagens</string>
+    <string name="channel_settings_notify_all_desc">Não só as menções. Silenciar continua a calá-lo.</string>
     <string name="channel_settings_pin">Fixar no topo</string>
     <string name="channel_settings_pin_desc">Mostrado primeiro entre as conversas desta rede, depois do buffer do servidor.</string>
     <string name="mute_off">Desativado</string>

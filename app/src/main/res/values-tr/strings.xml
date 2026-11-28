@@ -2596,6 +2596,7 @@
     <string name="notif_channel_errors">Hatalar</string>
     <string name="notif_channel_errors_desc">Sunucu ve bağlantı hataları, açtığınız ağlar için.</string>
     <string name="notif_channel_scripts">Betikler</string>
+    <string name="notif_channel_channel_messages">Kanal mesajları</string>
     <string name="notif_channel_scripts_desc">Betiklerinizin notify ile gönderdiği bildirimler.</string>
     <string name="notif_channel_group_networks">Ağlar</string>
     <string name="notif_channel_net_highlight_silent">%1$s: bahsedilmeler (sessiz)</string>
@@ -2671,6 +2672,8 @@
     <string name="channel_settings_title">%1$s ayarları</string>
     <string name="channel_settings_mute">Bildirimleri sessize al</string>
     <string name="channel_settings_mute_desc">Buradan hiçbir şey bildirim oluşturmaz. Okunmamış sayıları görünmeye devam eder.</string>
+    <string name="channel_settings_notify_all">Her mesajda bildir</string>
+    <string name="channel_settings_notify_all_desc">Yalnızca bahsedilmeler değil. Sessize almak yine de susturur.</string>
     <string name="channel_settings_pin">En üste sabitle</string>
     <string name="channel_settings_pin_desc">Bu ağın konuşmaları arasında, sunucu arabelleğinden sonra ilk gösterilir.</string>
     <string name="mute_off">Kapalı</string>

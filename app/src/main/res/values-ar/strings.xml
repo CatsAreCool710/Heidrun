@@ -2596,6 +2596,7 @@
     <string name="notif_channel_errors">الأخطاء</string>
     <string name="notif_channel_errors_desc">أخطاء الخادم والاتصال، للشبكات التي فعّلتها فيها.</string>
     <string name="notif_channel_scripts">النصوص البرمجية</string>
+    <string name="notif_channel_channel_messages">رسائل القنوات</string>
     <string name="notif_channel_scripts_desc">الإشعارات التي تنشرها نصوصك البرمجية بأمر notify.</string>
     <string name="notif_channel_group_networks">الشبكات</string>
     <string name="notif_channel_net_highlight_silent">%1$s: الإشارات (صامتة)</string>
@@ -2671,6 +2672,8 @@
     <string name="channel_settings_title">إعدادات %1$s</string>
     <string name="channel_settings_mute">كتم الإشعارات</string>
     <string name="channel_settings_mute_desc">لا شيء هنا يرسل إشعاراً. تبقى أعداد غير المقروء ظاهرة.</string>
+    <string name="channel_settings_notify_all">إشعار بكل رسالة</string>
+    <string name="channel_settings_notify_all_desc">ليس الإشارات فقط. الكتم يُسكته مع ذلك.</string>
     <string name="channel_settings_pin">تثبيت في الأعلى</string>
     <string name="channel_settings_pin_desc">تظهر أولًا بين محادثات هذه الشبكة، بعد مخزن الخادم.</string>
     <string name="mute_off">إيقاف</string>

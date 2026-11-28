@@ -2596,6 +2596,7 @@
     <string name="notif_channel_errors">Ошибки</string>
     <string name="notif_channel_errors_desc">Ошибки сервера и соединения, для сетей, где вы их включили.</string>
     <string name="notif_channel_scripts">Скрипты</string>
+    <string name="notif_channel_channel_messages">Сообщения каналов</string>
     <string name="notif_channel_scripts_desc">Уведомления, которые ваши скрипты отправляют командой notify.</string>
     <string name="notif_channel_group_networks">Сети</string>
     <string name="notif_channel_net_highlight_silent">%1$s: упоминания (без звука)</string>
@@ -2671,6 +2672,8 @@
     <string name="channel_settings_title">Настройки: %1$s</string>
     <string name="channel_settings_mute">Отключить уведомления</string>
     <string name="channel_settings_mute_desc">Отсюда не приходят уведомления. Счётчики непрочитанного остаются.</string>
+    <string name="channel_settings_notify_all">Уведомлять о каждом сообщении</string>
+    <string name="channel_settings_notify_all_desc">Не только упоминания. Отключение звука всё равно его заглушает.</string>
     <string name="channel_settings_pin">Закрепить вверху</string>
     <string name="channel_settings_pin_desc">Показывается первым среди бесед этой сети, после буфера сервера.</string>
     <string name="mute_off">Выкл.</string>

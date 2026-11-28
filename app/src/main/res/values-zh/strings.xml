@@ -2596,6 +2596,7 @@
     <string name="notif_channel_errors">错误</string>
     <string name="notif_channel_errors_desc">服务器和连接错误，仅限你开启了此项的网络。</string>
     <string name="notif_channel_scripts">脚本</string>
+    <string name="notif_channel_channel_messages">频道消息</string>
     <string name="notif_channel_scripts_desc">脚本通过 notify 发出的通知。</string>
     <string name="notif_channel_group_networks">网络</string>
     <string name="notif_channel_net_highlight_silent">%1$s：提及（静音）</string>
@@ -2671,6 +2672,8 @@
     <string name="channel_settings_title">%1$s 的设置</string>
     <string name="channel_settings_mute">静音通知</string>
     <string name="channel_settings_mute_desc">这里的消息不会发出通知。未读计数仍会显示。</string>
+    <string name="channel_settings_notify_all">每条消息都通知</string>
+    <string name="channel_settings_notify_all_desc">不只是提及。静音时仍不通知。</string>
     <string name="channel_settings_pin">置顶</string>
     <string name="channel_settings_pin_desc">在此网络的会话中显示在最前，位于服务器缓冲区之后。</string>
     <string name="mute_off">关闭</string>

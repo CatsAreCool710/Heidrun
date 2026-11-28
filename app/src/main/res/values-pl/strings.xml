@@ -2596,6 +2596,7 @@
     <string name="notif_channel_errors">Błędy</string>
     <string name="notif_channel_errors_desc">Błędy serwera i połączenia, w sieciach, w których je włączono.</string>
     <string name="notif_channel_scripts">Skrypty</string>
+    <string name="notif_channel_channel_messages">Wiadomości z kanałów</string>
     <string name="notif_channel_scripts_desc">Powiadomienia, które skrypty wysyłają poleceniem notify.</string>
     <string name="notif_channel_group_networks">Sieci</string>
     <string name="notif_channel_net_highlight_silent">%1$s: wzmianki (ciche)</string>
@@ -2671,6 +2672,8 @@
     <string name="channel_settings_title">Ustawienia: %1$s</string>
     <string name="channel_settings_mute">Wycisz powiadomienia</string>
     <string name="channel_settings_mute_desc">Nic stąd nie wywoła powiadomienia. Liczniki nieprzeczytanych nadal są widoczne.</string>
+    <string name="channel_settings_notify_all">Powiadamiaj o każdej wiadomości</string>
+    <string name="channel_settings_notify_all_desc">Nie tylko wzmianki. Wyciszenie nadal je ucisza.</string>
     <string name="channel_settings_pin">Przypnij na górze</string>
     <string name="channel_settings_pin_desc">Pokazywany jako pierwszy wśród rozmów tej sieci, po buforze serwera.</string>
     <string name="mute_off">Wyłączone</string>

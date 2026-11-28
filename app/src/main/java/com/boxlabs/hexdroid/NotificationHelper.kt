@@ -64,6 +64,8 @@ class NotificationHelper(private val ctx: Context) {
         const val CH_DCC = "hexdroid_dcc"
         const val CH_ERROR = "hexdroid_error"
         const val CH_SCRIPT = "hexdroid_script"
+        /** Every message in a channel set to notify for all of them, apart from mentions. */
+        const val CH_CHANNEL_MESSAGES = "hexdroid_channel_messages"
 
         /** Per-network highlight channel ID. Each network gets its own channel so the user
          *  can set a distinct sound in Android system settings. Falls back to the global
@@ -458,6 +460,9 @@ class NotificationHelper(private val ctx: Context) {
         val error = NotificationChannel(CH_ERROR, ctx.getString(R.string.notif_channel_errors), NotificationManager.IMPORTANCE_DEFAULT).apply {
             description = ctx.getString(R.string.notif_channel_errors_desc)
         }
+        val channelMessages = NotificationChannel(CH_CHANNEL_MESSAGES, ctx.getString(R.string.notif_channel_channel_messages), NotificationManager.IMPORTANCE_DEFAULT).apply {
+            setSound(rawSoundUri(R.raw.snd_message), messageSoundAttributes())
+        }
         val script = NotificationChannel(CH_SCRIPT, ctx.getString(R.string.notif_channel_scripts), NotificationManager.IMPORTANCE_DEFAULT).apply {
             description = ctx.getString(R.string.notif_channel_scripts_desc)
         }
@@ -475,6 +480,7 @@ class NotificationHelper(private val ctx: Context) {
             nm.createNotificationChannel(dcc)
             nm.createNotificationChannel(error)
             nm.createNotificationChannel(script)
+            nm.createNotificationChannel(channelMessages)
             channelsReady = true
         } catch (_: Throwable) {}
     }
@@ -666,12 +672,13 @@ class NotificationHelper(private val ctx: Context) {
      * [body] is the message without the sender, for the conversation view; [text] is the one-line
      * fallback. A channel highlight is shown as a group conversation.
      */
-    fun notifyHighlight(networkId: String, buffer: String, text: String, playSound: Boolean, msgId: Long = -1L, displayTitle: String = buffer, from: String = "", originalText: String = "", msgAnchor: String? = null, networkName: String = "", body: String? = null, timeMs: Long = System.currentTimeMillis(), selfName: String? = null, silent: Boolean = false, word: Boolean = false): Boolean {
+    fun notifyHighlight(networkId: String, buffer: String, text: String, playSound: Boolean, msgId: Long = -1L, displayTitle: String = buffer, from: String = "", originalText: String = "", msgAnchor: String? = null, networkName: String = "", body: String? = null, timeMs: Long = System.currentTimeMillis(), selfName: String? = null, silent: Boolean = false, word: Boolean = false, channelId: String? = null): Boolean {
         // One message, one ping: a Web Push and the live connection can both surface the
         // same message, and which of them fires depends on the bouncer's configuration.
         if (!com.boxlabs.hexdroid.data.NotifiedMessages.claim(ctx, msgAnchor)) return false
         ensureChannels()
-        val channelId = highlightChannelFor(networkName, playSound, word)
+        // A channel's other messages have their own category, so their sound is set apart from mentions'.
+        val channelId = channelId ?: highlightChannelFor(networkName, playSound, word)
         val loud = if (!silent && playSound) backgroundStream() else null
         postConversation(
             channelId = channelId,

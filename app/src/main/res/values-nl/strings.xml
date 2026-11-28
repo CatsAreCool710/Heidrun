@@ -2596,6 +2596,7 @@
     <string name="notif_channel_errors">Fouten</string>
     <string name="notif_channel_errors_desc">Server- en verbindingsfouten, voor netwerken waar je ze hebt aangezet.</string>
     <string name="notif_channel_scripts">Scripts</string>
+    <string name="notif_channel_channel_messages">Kanaalberichten</string>
     <string name="notif_channel_scripts_desc">Meldingen die je scripts met notify plaatsen.</string>
     <string name="notif_channel_group_networks">Netwerken</string>
     <string name="notif_channel_net_highlight_silent">%1$s: vermeldingen (stil)</string>
@@ -2671,6 +2672,8 @@
     <string name="channel_settings_title">Instellingen voor %1$s</string>
     <string name="channel_settings_mute">Meldingen dempen</string>
     <string name="channel_settings_mute_desc">Niets hier geeft een melding. Ongelezen-tellers blijven zichtbaar.</string>
+    <string name="channel_settings_notify_all">Melding bij elk bericht</string>
+    <string name="channel_settings_notify_all_desc">Niet alleen vermeldingen. Dempen maakt het nog steeds stil.</string>
     <string name="channel_settings_pin">Bovenaan vastmaken</string>
     <string name="channel_settings_pin_desc">Als eerste getoond tussen de gesprekken van dit netwerk, na de serverbuffer.</string>
     <string name="mute_off">Uit</string>

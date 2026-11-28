@@ -2596,6 +2596,7 @@
     <string name="notif_channel_errors">Помилки</string>
     <string name="notif_channel_errors_desc">Помилки сервера та з\'єднання, для мереж, де ви їх увімкнули.</string>
     <string name="notif_channel_scripts">Скрипти</string>
+    <string name="notif_channel_channel_messages">Повідомлення каналів</string>
     <string name="notif_channel_scripts_desc">Сповіщення, які ваші скрипти надсилають командою notify.</string>
     <string name="notif_channel_group_networks">Мережі</string>
     <string name="notif_channel_net_highlight_silent">%1$s: згадки (без звуку)</string>
@@ -2671,6 +2672,8 @@
     <string name="channel_settings_title">Налаштування: %1$s</string>
     <string name="channel_settings_mute">Вимкнути сповіщення</string>
     <string name="channel_settings_mute_desc">Звідси не надходять сповіщення. Лічильники непрочитаного залишаються.</string>
+    <string name="channel_settings_notify_all">Сповіщати про кожне повідомлення</string>
+    <string name="channel_settings_notify_all_desc">Не лише згадки. Вимкнення звуку все одно його заглушує.</string>
     <string name="channel_settings_pin">Закріпити вгорі</string>
     <string name="channel_settings_pin_desc">Показується першим серед розмов цієї мережі, після буфера сервера.</string>
     <string name="mute_off">Вимк.</string>

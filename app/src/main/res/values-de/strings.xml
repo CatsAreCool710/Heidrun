@@ -2596,6 +2596,7 @@
     <string name="notif_channel_errors">Fehler</string>
     <string name="notif_channel_errors_desc">Server- und Verbindungsfehler, für Netzwerke, in denen du sie eingeschaltet hast.</string>
     <string name="notif_channel_scripts">Skripte</string>
+    <string name="notif_channel_channel_messages">Kanalnachrichten</string>
     <string name="notif_channel_scripts_desc">Benachrichtigungen, die deine Skripte mit notify senden.</string>
     <string name="notif_channel_group_networks">Netzwerke</string>
     <string name="notif_channel_net_highlight_silent">%1$s: Erwähnungen (lautlos)</string>
@@ -2671,6 +2672,8 @@
     <string name="channel_settings_title">Einstellungen für %1$s</string>
     <string name="channel_settings_mute">Benachrichtigungen stummschalten</string>
     <string name="channel_settings_mute_desc">Von hier kommen keine Benachrichtigungen. Ungelesen-Zähler bleiben sichtbar.</string>
+    <string name="channel_settings_notify_all">Bei jeder Nachricht benachrichtigen</string>
+    <string name="channel_settings_notify_all_desc">Nicht nur Erwähnungen. Stummschalten bringt es trotzdem zum Schweigen.</string>
     <string name="channel_settings_pin">Oben anheften</string>
     <string name="channel_settings_pin_desc">Wird unter den Unterhaltungen dieses Netzwerks zuerst gezeigt, nach dem Server-Puffer.</string>
     <string name="mute_off">Aus</string>

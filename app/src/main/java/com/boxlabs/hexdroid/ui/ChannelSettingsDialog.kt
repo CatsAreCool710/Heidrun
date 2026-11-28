@@ -86,6 +86,7 @@ fun ChannelSettingsDialog(
     var speech by remember { mutableStateOf(prefs.speech) }
     var typing by remember { mutableStateOf(prefs.typing) }
     var pinned by remember { mutableStateOf(prefs.pinned) }
+    var notifyAll by remember { mutableStateOf(prefs.notifyAll) }
 
     // From the stored settings, so what this dialog doesn't show, such as a pin's place, is kept.
     fun current() = prefs.copy(
@@ -96,6 +97,7 @@ fun ChannelSettingsDialog(
         speech = speech,
         typing = typing,
         pinned = pinned,
+        notifyAll = notifyAll,
     )
 
     KitDialog(
@@ -128,6 +130,11 @@ fun ChannelSettingsDialog(
                 ChoiceRow(stringResource(res), selected = false) { muted = false; mutedUntil = System.currentTimeMillis() + ms }
             }
             ChoiceRow(stringResource(R.string.mute_always), selected = muted) { muted = true; mutedUntil = 0L }
+        }
+        // A private conversation notifies for every message already.
+        if (isChannel) {
+            SwitchRow(stringResource(R.string.channel_settings_notify_all), notifyAll, { notifyAll = it },
+                description = stringResource(R.string.channel_settings_notify_all_desc))
         }
         // What this conversation reads aloud, whatever the app-wide setting.
         HorizontalDivider()

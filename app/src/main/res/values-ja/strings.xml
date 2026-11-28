@@ -2596,6 +2596,7 @@
     <string name="notif_channel_errors">エラー</string>
     <string name="notif_channel_errors_desc">サーバーと接続のエラーです。オンにしたネットワークだけで通知します。</string>
     <string name="notif_channel_scripts">スクリプト</string>
+    <string name="notif_channel_channel_messages">チャンネルのメッセージ</string>
     <string name="notif_channel_scripts_desc">スクリプトが notify で出す通知。</string>
     <string name="notif_channel_group_networks">ネットワーク</string>
     <string name="notif_channel_net_highlight_silent">%1$s: メンション（サイレント）</string>
@@ -2671,6 +2672,8 @@
     <string name="channel_settings_title">%1$s の設定</string>
     <string name="channel_settings_mute">通知をミュート</string>
     <string name="channel_settings_mute_desc">ここからは通知しません。未読数は引き続き表示されます。</string>
+    <string name="channel_settings_notify_all">すべてのメッセージを通知</string>
+    <string name="channel_settings_notify_all_desc">メンションだけではありません。ミュート中は通知されません。</string>
     <string name="channel_settings_pin">上にピン留め</string>
     <string name="channel_settings_pin_desc">このネットワークの会話の中で、サーバーバッファーの次に最初に表示します。</string>
     <string name="mute_off">オフ</string>

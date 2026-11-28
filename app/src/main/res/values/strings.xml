@@ -1749,7 +1749,6 @@
     <!-- IrcViewModel final status -->
     <string name="vm_status_unreachable_halted">Server unreachable: reconnect halted</string>
     <string name="vm_status_rejected_halted">Server rejected connection: reconnect halted</string>
-    <string name="vm_server_error">Server error: %1$s</string>
     <string name="vm_dcc_disabled">DCC is disabled in settings.</string>
     <string name="vm_dcc_chat_proxy">A proxy is on, so the chat is offered the passive way: the other person listens, and Heydrun connects to them through the proxy.</string>
     <string name="vm_dcc_chat_offer_passive">Passive DCC CHAT offer from %1$s: accepting makes Heydrun wait for them to connect. Use /dcc accept %1$s or open Transfers to accept.</string>

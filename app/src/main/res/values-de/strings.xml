@@ -1762,7 +1762,6 @@
     <!-- IrcViewModel final status -->
     <string name="vm_status_unreachable_halted">Server nicht erreichbar: Wiederverbindung gestoppt</string>
     <string name="vm_status_rejected_halted">Server hat die Verbindung abgelehnt: Wiederverbindung gestoppt</string>
-    <string name="vm_server_error">Serverfehler: %1$s</string>
     <string name="vm_dcc_disabled">DCC ist in den Einstellungen deaktiviert.</string>
     <string name="vm_dcc_chat_proxy">Ein Proxy ist an, daher wird der Chat passiv angeboten: Die andere Person wartet auf die Verbindung, und Heydrun verbindet sich über den Proxy mit ihr.</string>
     <string name="vm_dcc_chat_offer_passive">Passives DCC-CHAT-Angebot von %1$s: Beim Annehmen wartet Heydrun, bis die Person sich verbindet. Nimm mit /dcc accept %1$s oder unter Übertragungen an.</string>

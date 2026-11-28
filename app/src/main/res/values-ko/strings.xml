@@ -1762,7 +1762,6 @@
     <!-- IrcViewModel final status -->
     <string name="vm_status_unreachable_halted">서버에 연결할 수 없음: 재연결 중단</string>
     <string name="vm_status_rejected_halted">서버가 연결을 거부함: 재연결 중단</string>
-    <string name="vm_server_error">서버 오류: %1$s</string>
     <string name="vm_dcc_disabled">설정에서 DCC가 꺼져 있습니다.</string>
     <string name="vm_dcc_chat_proxy">프록시가 켜져 있어 채팅을 패시브 방식으로 제안합니다. 상대방이 대기하고 Heydrun이 프록시를 통해 접속합니다.</string>
     <string name="vm_dcc_chat_offer_passive">%1$s의 패시브 DCC CHAT 제안: 수락하면 Heydrun이 상대의 접속을 기다립니다. /dcc accept %1$s 또는 전송 화면에서 수락하세요.</string>

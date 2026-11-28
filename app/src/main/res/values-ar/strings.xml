@@ -1762,7 +1762,6 @@
     <!-- IrcViewModel final status -->
     <string name="vm_status_unreachable_halted">الخادم غير قابل للوصول: أُوقفت إعادة الاتصال</string>
     <string name="vm_status_rejected_halted">رفض الخادم الاتصال: أُوقفت إعادة الاتصال</string>
-    <string name="vm_server_error">خطأ الخادم: %1$s</string>
     <string name="vm_dcc_disabled">‏DCC معطّل في الإعدادات.</string>
     <string name="vm_dcc_chat_proxy">الوكيل مفعّل، لذا يُعرض الحوار بالطريقة السلبية: يستمع الطرف الآخر، ويتصل به Heydrun عبر الوكيل.</string>
     <string name="vm_dcc_chat_offer_passive">عرض حوار DCC CHAT سلبي من %1$s: القبول يجعل Heydrun ينتظر اتصالهم. استخدم ‎/dcc accept %1$s أو افتح النقل للقبول.</string>

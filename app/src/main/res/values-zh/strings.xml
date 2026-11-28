@@ -1762,7 +1762,6 @@
     <!-- IrcViewModel final status -->
     <string name="vm_status_unreachable_halted">无法访问服务器：重连已停止</string>
     <string name="vm_status_rejected_halted">服务器拒绝连接：重连已停止</string>
-    <string name="vm_server_error">服务器错误：%1$s</string>
     <string name="vm_dcc_disabled">设置中已禁用 DCC。</string>
     <string name="vm_dcc_chat_proxy">代理已开启，因此以被动方式发起聊天：对方监听，Heydrun 通过代理连接对方。</string>
     <string name="vm_dcc_chat_offer_passive">来自 %1$s 的被动 DCC CHAT 邀请：接受后 Heydrun 会等待对方连接。使用 /dcc accept %1$s 或打开传输来接受。</string>

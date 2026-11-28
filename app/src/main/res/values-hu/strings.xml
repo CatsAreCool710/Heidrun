@@ -1762,7 +1762,6 @@
     <!-- IrcViewModel final status -->
     <string name="vm_status_unreachable_halted">A kiszolgáló nem érhető el: az újracsatlakozás leállt</string>
     <string name="vm_status_rejected_halted">A kiszolgáló elutasította a kapcsolatot: az újracsatlakozás leállt</string>
-    <string name="vm_server_error">Kiszolgálóhiba: %1$s</string>
     <string name="vm_dcc_disabled">A DCC ki van kapcsolva a beállításokban.</string>
     <string name="vm_dcc_chat_proxy">Proxy van bekapcsolva, ezért a csevegés passzív módon lesz felajánlva: a másik fél figyel, és a Heydrun a proxyn át csatlakozik hozzá.</string>
     <string name="vm_dcc_chat_offer_passive">Passzív DCC CHAT ajánlat tőle: %1$s. Elfogadáskor a Heydrun megvárja, hogy csatlakozzon. Fogadd el: /dcc accept %1$s, vagy az Átvitelek között.</string>

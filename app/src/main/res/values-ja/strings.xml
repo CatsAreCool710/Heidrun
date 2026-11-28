@@ -1762,7 +1762,6 @@
     <!-- IrcViewModel final status -->
     <string name="vm_status_unreachable_halted">サーバーに到達できません: 再接続を停止</string>
     <string name="vm_status_rejected_halted">サーバーが接続を拒否: 再接続を停止</string>
-    <string name="vm_server_error">サーバーエラー: %1$s</string>
     <string name="vm_dcc_disabled">設定で DCC が無効になっています。</string>
     <string name="vm_dcc_chat_proxy">プロキシが有効なので、チャットはパッシブ方式で申し出ます。相手が待ち受け、Heydrun がプロキシ経由で接続します。</string>
     <string name="vm_dcc_chat_offer_passive">%1$s からのパッシブ DCC CHAT の申し出: 承諾すると Heydrun は相手の接続を待ちます。/dcc accept %1$s か転送画面で承諾してください。</string>

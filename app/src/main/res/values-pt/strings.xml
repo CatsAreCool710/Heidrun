@@ -1762,7 +1762,6 @@
     <!-- IrcViewModel final status -->
     <string name="vm_status_unreachable_halted">Servidor inacessível: religação interrompida</string>
     <string name="vm_status_rejected_halted">O servidor rejeitou a ligação: religação interrompida</string>
-    <string name="vm_server_error">Erro do servidor: %1$s</string>
     <string name="vm_dcc_disabled">O DCC está desativado nas definições.</string>
     <string name="vm_dcc_chat_proxy">Há um proxy ativo, então o chat é oferecido no modo passivo: a outra pessoa escuta e o Heydrun se conecta a ela pelo proxy.</string>
     <string name="vm_dcc_chat_offer_passive">Oferta de DCC CHAT passivo de %1$s: ao aceitar, o Heydrun espera a pessoa se conectar. Use /dcc accept %1$s ou abra Transferências para aceitar.</string>

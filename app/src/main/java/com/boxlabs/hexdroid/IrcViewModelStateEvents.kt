@@ -118,9 +118,9 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
             // Stash for the imminent Disconnected handler. IrcCore may report the
             // disconnect reason as generic "socket closed" while the actual rejection
             // text (SASL required, K-Lined, etc.) only came in via this ERROR frame.
+            // Not shown on its own: the Disconnected line that always follows gives the same text,
+            // and showed it twice.
             lastServerErrorByNet[netId] = ev.message to System.currentTimeMillis()
-            val serverKey = bufKey(netId, "*server*")
-            append(serverKey, from = null, text = "*** " + appContext.getString(R.string.vm_server_error, ev.message), doNotify = false, isLocal = false)
         }
 
         // Another user's away state (away-notify). The state is always tracked for the

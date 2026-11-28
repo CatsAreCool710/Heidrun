@@ -1762,7 +1762,6 @@
     <!-- IrcViewModel final status -->
     <string name="vm_status_unreachable_halted">Сервер недоступний: перепідключення припинено</string>
     <string name="vm_status_rejected_halted">Сервер відхилив підключення: перепідключення припинено</string>
-    <string name="vm_server_error">Помилка сервера: %1$s</string>
     <string name="vm_dcc_disabled">DCC вимкнено в налаштуваннях.</string>
     <string name="vm_dcc_chat_proxy">Увімкнено проксі, тож чат пропонується пасивно: співрозмовник чекає з’єднання, а Heydrun під’єднується до нього через проксі.</string>
     <string name="vm_dcc_chat_offer_passive">Пасивна пропозиція DCC CHAT від %1$s: після прийняття Heydrun чекає на з’єднання. Прийміть через /dcc accept %1$s або в розділі Передачі.</string>

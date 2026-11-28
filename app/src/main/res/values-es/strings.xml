@@ -1762,7 +1762,6 @@
     <!-- IrcViewModel final status -->
     <string name="vm_status_unreachable_halted">Servidor inaccesible: reconexión detenida</string>
     <string name="vm_status_rejected_halted">El servidor rechazó la conexión: reconexión detenida</string>
-    <string name="vm_server_error">Error del servidor: %1$s</string>
     <string name="vm_dcc_disabled">DCC está desactivado en los ajustes.</string>
     <string name="vm_dcc_chat_proxy">Hay un proxy activo, así que el chat se ofrece en modo pasivo: la otra persona escucha y Heydrun se conecta a ella a través del proxy.</string>
     <string name="vm_dcc_chat_offer_passive">Oferta de DCC CHAT pasivo de %1$s: al aceptar, Heydrun espera a que se conecte. Usa /dcc accept %1$s o abre Transferencias para aceptar.</string>

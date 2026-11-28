@@ -1762,7 +1762,6 @@
     <!-- IrcViewModel final status -->
     <string name="vm_status_unreachable_halted">Serwer nieosiągalny: łączenie zatrzymane</string>
     <string name="vm_status_rejected_halted">Serwer odrzucił połączenie: łączenie zatrzymane</string>
-    <string name="vm_server_error">Błąd serwera: %1$s</string>
     <string name="vm_dcc_disabled">DCC jest wyłączone w ustawieniach.</string>
     <string name="vm_dcc_chat_proxy">Proxy jest włączony, więc czat jest proponowany w trybie pasywnym: druga osoba nasłuchuje, a Heydrun łączy się z nią przez proxy.</string>
     <string name="vm_dcc_chat_offer_passive">Pasywna propozycja DCC CHAT od %1$s: po akceptacji Heydrun czeka, aż ta osoba się połączy. Użyj /dcc accept %1$s lub otwórz Transfery.</string>

@@ -105,7 +105,8 @@ item(key = "set_41") {
         val cleanName = newName.trim().removePrefix("/").lowercase()
         val valid = cleanName.isNotBlank() && newExpansion.isNotBlank() &&
             cleanName.none { it.isWhitespace() || it == '/' }
-        Button(
+        KitButton(
+            label = stringResource(R.string.settings_add_alias),
             onClick = {
                 val name = cleanName
                 val expansion = newExpansion.trim()
@@ -113,8 +114,9 @@ item(key = "set_41") {
                 newName = ""
                 newExpansion = ""
             },
-            enabled = valid, modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-        ) { Text(stringResource(R.string.settings_add_alias)) }
+            enabled = valid,
+            style = ButtonStyle.FILLED,
+        )
     }
 }
 

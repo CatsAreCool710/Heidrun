@@ -68,12 +68,8 @@ class AccessibilityKitTest {
      * to the kit, lower its count.
      */
     private val rawButtons = mapOf(
-        "ui/BouncerNetworks.kt" to 1, "ui/ChannelToolsSheet.kt" to 2, "ui/ChatMessagesPane.kt" to 3, "ui/ChatRows.kt" to 1,
-        "ui/DccTrustedScreen.kt" to 1, "ui/EncryptionDialog.kt" to 2, "ui/IgnoreListScreen.kt" to 1, "ui/IrcOpToolsSheet.kt" to 1,
-        "ui/KitButtons.kt" to 3, "ui/KitDialogs.kt" to 3, "ui/KitStructure.kt" to 1, "ui/NetworkEditScreen.kt" to 1,
-        "ui/NetworksScreen.kt" to 7, "ui/PermissionsScreen.kt" to 2, "ui/RegistrationDialog.kt" to 1, "ui/SettingsAliases.kt" to 1,
-        "ui/SettingsAppearance.kt" to 5, "ui/SettingsIrc.kt" to 1, "ui/SettingsParts.kt" to 4, "ui/TransfersScreen.kt" to 2,
-        "ui/WelcomeScreen.kt" to 1, "ui/script/ScriptsScreen.kt" to 2,
+        "ui/KitButtons.kt" to 4, "ui/KitDialogs.kt" to 3, "ui/KitStructure.kt" to 1,  // the kit's own
+        "ui/ChatRows.kt" to 1,  // Load older messages, whose label gives way to a spinner while loading
     )
     private val rawFields = mapOf(
         "ui/KitFields.kt" to 1, "ui/KitRows.kt" to 1,  // the kit's own

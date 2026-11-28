@@ -206,13 +206,12 @@ private fun ScriptsHeader(state: ScriptsUiState, onRestoreDefaults: () -> Unit =
             }
             // Bundled scripts the user removed stay removed until brought back here.
             if (state.missingBundled.isNotEmpty()) {
-                TextButton(
+                KitButton(
+                    label = stringResource(R.string.scripts_restore_defaults, state.missingBundled.size),
                     onClick = onRestoreDefaults,
-                    modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-                    contentPadding = PaddingValues(horizontal = 0.dp, vertical = 0.dp),
-                ) {
-                    Text(stringResource(R.string.scripts_restore_defaults, state.missingBundled.size))
-                }
+                    style = ButtonStyle.TEXT,
+                    compact = true,
+                )
             }
         }
     }
@@ -276,10 +275,13 @@ private fun ScriptRow(
             val removeLabel = stringResource(R.string.remove_named, s.name)
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                 KitButton(label = stringResource(R.string.edit), onClick = { onEdit(s.name) }, description = editLabel, style = ButtonStyle.TEXT)
-                TextButton(
-                    { onRemove(s.name) },
-                    Modifier.focusHighlight(RoundedCornerShape(50)).semantics { contentDescription = removeLabel },
-                ) { Text(stringResource(R.string.remove), color = MaterialTheme.colorScheme.error) }
+                KitButton(
+                    label = stringResource(R.string.remove),
+                    onClick = { onRemove(s.name) },
+                    description = removeLabel,
+                    style = ButtonStyle.TEXT,
+                    destructive = true,
+                )
             }
         }
     }

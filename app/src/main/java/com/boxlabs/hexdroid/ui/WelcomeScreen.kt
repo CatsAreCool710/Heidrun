@@ -220,21 +220,13 @@ fun WelcomeScreen(
 
                 // Outside the scroll, so it is on screen from the moment the page opens
                 // whatever the window height.
-                Button(
+                KitButton(
+                    label = stringResource(R.string.welcome_continue),
                     onClick = { submit() },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 24.dp, vertical = 16.dp)
-                        // A minimum, so large text grows the button instead of being cut off.
-                        .heightIn(min = 52.dp)
-                        .focusHighlight(),
-                    shape = RoundedCornerShape(14.dp)
-                ) {
-                    Text(
-                        stringResource(R.string.welcome_continue),
-                        style = MaterialTheme.typography.titleMedium
-                    )
-                }
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 16.dp),
+                    style = ButtonStyle.FILLED,
+                    large = true,
+                )
             }
         }
     }

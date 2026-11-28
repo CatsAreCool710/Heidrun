@@ -147,10 +147,13 @@ internal fun ChannelToolsSheet(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     } else {
-                        TextButton(
+                        KitButton(
+                            label = stringResource(R.string.chat_fetch_modes),
                             onClick = { onSend("/mode $selBufName") },
-                            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp), modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-                        ) { Text(stringResource(R.string.chat_fetch_modes), style = MaterialTheme.typography.labelSmall) }
+                            style = ButtonStyle.TEXT,
+                            compact = true,
+                            textStyle = MaterialTheme.typography.labelSmall,
+                        )
                     }
                 }
             }
@@ -375,7 +378,8 @@ internal fun ChannelToolsSheet(
                                         onShowChanOpsChange(false)
                                     }
                                 })
-                            OutlinedButton(
+                            KitButton(
+                                label = stringResource(R.string.chat_kick_ban_btn),
                                 onClick = {
                                     val n = opsNick.trim()
                                     if (n.isNotBlank()) {
@@ -383,8 +387,8 @@ internal fun ChannelToolsSheet(
                                         onSend(if (r.isBlank()) "/kb $selBufName $n $opsBanType" else "/kb $selBufName $n $opsBanType $r")
                                         onShowChanOpsChange(false)
                                     }
-                                }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))
-                            ) { Text(stringResource(R.string.chat_kick_ban_btn)) }
+                                },
+                            )
                         }
                     }
                     if (canBan) {

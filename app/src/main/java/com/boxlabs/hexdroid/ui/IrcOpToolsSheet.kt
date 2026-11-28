@@ -237,7 +237,10 @@ internal fun IrcOpToolsSheet(netName: String, onSend: (String) -> Unit, onDismis
                 KitButton(label = stringResource(R.string.ircop_motd), onClick = { onSend("/motd"); onDismiss() })
                 KitButton(label = stringResource(R.string.ircop_admin), onClick = { onSend("/admin"); onDismiss() })
                 KitButton(label = stringResource(R.string.ircop_uptime), onClick = { onSend("/stats u"); onDismiss() })
-                OutlinedButton(onClick = { onSend("/stats l"); onDismiss() }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) { Text(stringResource(R.string.ircop_links)) }
+                KitButton(
+                    label = stringResource(R.string.ircop_links),
+                    onClick = { onSend("/stats l"); onDismiss() },
+                )
             }
 
             Spacer(Modifier.height(8.dp))

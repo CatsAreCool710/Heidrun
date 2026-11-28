@@ -29,6 +29,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -45,16 +46,24 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 
-/** How a [KitButton] looks: [FILLED] for a screen's main action, [OUTLINED] for others, [TEXT] in bars and dialogs. */
-enum class ButtonStyle { FILLED, OUTLINED, TEXT }
+/**
+ * How a [KitButton] looks: [FILLED] for a screen's main action, [TONAL] for a quieter one beside
+ * it (Disconnect beside Connect), [OUTLINED] for others, [TEXT] in bars and dialogs.
+ */
+enum class ButtonStyle { FILLED, TONAL, OUTLINED, TEXT }
 
 /**
  * The app's button. It has the focus outline, an outline that shows on a card as well as on the
  * background, and, when [destructive], the error colour. [description] is what a screen reader
  * says in place of [label] when the label alone doesn't say enough, such as "Import, libera" for
  * a row's Import; it should start with [label], so voice control can still say what's shown.
+ *
+ * [large] is a setup screen's main button, tall and with large text. [compact] has little padding,
+ * for a button that sits in a line of text. [textStyle] sets the label's style, and
+ * [contentColor] its colour on a coloured bar.
  */
 @Composable
 fun KitButton(
@@ -66,35 +75,65 @@ fun KitButton(
     enabled: Boolean = true,
     description: String? = null,
     icon: ImageVector? = null,
+    large: Boolean = false,
+    compact: Boolean = false,
+    textStyle: androidx.compose.ui.text.TextStyle? = null,
+    contentColor: androidx.compose.ui.graphics.Color? = null,
 ) {
-    val m = modifier.focusHighlight(RoundedCornerShape(50))
+    val m = modifier
+        .then(if (large) Modifier.heightIn(min = 52.dp) else Modifier)
+        .focusHighlight(RoundedCornerShape(if (large) 14.dp else 50.dp))
         .then(if (description != null) Modifier.semantics { contentDescription = description } else Modifier)
     val error = MaterialTheme.colorScheme.error
+    val shape = if (large) RoundedCornerShape(14.dp) else ButtonDefaults.shape
+    val padding = if (compact) androidx.compose.foundation.layout.PaddingValues(horizontal = 8.dp, vertical = 0.dp) else ButtonDefaults.ContentPadding
+    val labelStyle = textStyle ?: if (large) MaterialTheme.typography.titleMedium else androidx.compose.material3.LocalTextStyle.current
     val content: @Composable () -> Unit = {
         if (icon != null) {
             // Only a picture: the label says what it does.
             Icon(icon, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(8.dp))
         }
-        Text(label)
+        Text(label, style = labelStyle)
     }
+    val tint = if (destructive) error else contentColor
     when (style) {
         ButtonStyle.FILLED -> Button(
-            onClick = onClick, modifier = m, enabled = enabled,
+            onClick = onClick, modifier = m, enabled = enabled, shape = shape, contentPadding = padding,
             colors = if (destructive) ButtonDefaults.buttonColors(containerColor = error, contentColor = MaterialTheme.colorScheme.onError)
             else ButtonDefaults.buttonColors(),
         ) { content() }
+        ButtonStyle.TONAL -> androidx.compose.material3.FilledTonalButton(
+            onClick = onClick, modifier = m, enabled = enabled, shape = shape, contentPadding = padding,
+        ) { content() }
         ButtonStyle.OUTLINED -> OutlinedButton(
-            onClick = onClick, modifier = m, enabled = enabled,
+            onClick = onClick, modifier = m, enabled = enabled, shape = shape, contentPadding = padding,
             // Material's default outline is barely darker than a card behind it.
             border = BorderStroke(1.dp, if (destructive) error else MaterialTheme.colorScheme.outline),
-            colors = if (destructive) ButtonDefaults.outlinedButtonColors(contentColor = error) else ButtonDefaults.outlinedButtonColors(),
+            colors = if (tint != null) ButtonDefaults.outlinedButtonColors(contentColor = tint) else ButtonDefaults.outlinedButtonColors(),
         ) { content() }
         ButtonStyle.TEXT -> TextButton(
-            onClick = onClick, modifier = m, enabled = enabled,
-            colors = if (destructive) ButtonDefaults.textButtonColors(contentColor = error) else ButtonDefaults.textButtonColors(),
+            onClick = onClick, modifier = m, enabled = enabled, shape = shape,
+            contentPadding = if (compact) padding else ButtonDefaults.TextButtonContentPadding,
+            colors = if (tint != null) ButtonDefaults.textButtonColors(contentColor = tint, disabledContentColor = tint.copy(alpha = 0.38f))
+            else ButtonDefaults.textButtonColors(),
         ) { content() }
     }
+}
+
+/**
+ * A − or + button that steps a value, such as text size: [symbol] shown, [description] read
+ * ("Smaller"), and [state], the value now ("120%"), read as its state so each press is heard.
+ */
+@Composable
+fun StepButton(symbol: String, description: String, state: String, onClick: () -> Unit, enabled: Boolean = true) {
+    OutlinedButton(
+        onClick = onClick,
+        enabled = enabled,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+        modifier = Modifier.widthIn(min = 40.dp).focusHighlight(RoundedCornerShape(50))
+            .semantics { stateDescription = state },
+    ) { SymbolIcon(symbol, description) }
 }
 
 /**

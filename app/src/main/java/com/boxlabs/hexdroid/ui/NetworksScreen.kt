@@ -327,13 +327,14 @@ private fun NetworkRow(
                 ) {
                     val disconnects = connected || connecting
                     val connectWord = stringResource(if (disconnects) R.string.networks_disconnect else R.string.networks_connect)
-                    Button(
+                    KitButton(
+                        label = connectWord,
                         onClick = if (disconnects) onDisconnect else onConnect,
-                        colors = if (disconnects) ButtonDefaults.filledTonalButtonColors() else ButtonDefaults.buttonColors(),
-                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
-                        modifier = connectModifier.focusHighlight(RoundedCornerShape(50))
-                            .semantics { contentDescription = connectWord + ", " + profile.name },
-                    ) { Text(connectWord, maxLines = 2) }
+                        modifier = connectModifier,
+                        description = connectWord + ", " + profile.name,
+                        style = if (disconnects) ButtonStyle.TONAL else ButtonStyle.FILLED,
+                        compact = true,
+                    )
 
                     Column(Modifier.weight(1f)) {
                         CompactSwitch(
@@ -423,24 +424,23 @@ private fun NetworkDetailPane(
             .focusHighlight(RoundedCornerShape(50))
 
         val disconnects = isConn || isConnecting
-        Button(
+        KitButton(
+            label = stringResource(if (disconnects) R.string.networks_disconnect else R.string.networks_connect),
             onClick = {
                 onSelect(profile.id)
                 if (disconnects) onDisconnect(profile.id) else onConnect(profile.id)
                 onActionTaken()
             },
-            colors = if (disconnects) ButtonDefaults.filledTonalButtonColors() else ButtonDefaults.buttonColors(),
-            modifier = connectMod,
-        ) { Text(stringResource(if (disconnects) R.string.networks_disconnect else R.string.networks_connect)) }
+            modifier = Modifier.fillMaxWidth(),
+            style = if (disconnects) ButtonStyle.TONAL else ButtonStyle.FILLED,
+        )
 
-        OutlinedButton(
+        KitButton(
+            label = stringResource(R.string.networks_edit),
             onClick = { onEdit(profile.id); onActionTaken() },
-            modifier = Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(50)),
-        ) {
-            Icon(Icons.Default.Edit, contentDescription = null, modifier = Modifier.size(18.dp))
-            Spacer(Modifier.width(8.dp))
-            Text(stringResource(R.string.networks_edit))
-        }
+            modifier = Modifier.fillMaxWidth(),
+            icon = Icons.Default.Edit,
+        )
 
         HorizontalDivider()
 
@@ -467,24 +467,20 @@ private fun NetworkDetailPane(
         // Reorder without dragging, which is the only way to do it from a remote.
         Heading(stringResource(R.string.networks_order), style = MaterialTheme.typography.titleSmall, fontWeight = null)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-            OutlinedButton(
+            KitButton(
+                label = stringResource(R.string.networks_move_up),
                 onClick = { if (index > 0) onReorder(index, index - 1) },
+                modifier = Modifier.weight(1f),
                 enabled = index > 0,
-                modifier = Modifier.weight(1f).focusHighlight(RoundedCornerShape(50)),
-            ) {
-                Icon(Icons.Default.ArrowUpward, contentDescription = null, modifier = Modifier.size(18.dp))
-                Spacer(Modifier.width(8.dp))
-                Text(stringResource(R.string.networks_move_up))
-            }
-            OutlinedButton(
+                icon = Icons.Default.ArrowUpward,
+            )
+            KitButton(
+                label = stringResource(R.string.networks_move_down),
                 onClick = { if (index >= 0 && index < orderedIds.lastIndex) onReorder(index, index + 1) },
+                modifier = Modifier.weight(1f),
                 enabled = index >= 0 && index < orderedIds.lastIndex,
-                modifier = Modifier.weight(1f).focusHighlight(RoundedCornerShape(50)),
-            ) {
-                Icon(Icons.Default.ArrowDownward, contentDescription = null, modifier = Modifier.size(18.dp))
-                Spacer(Modifier.width(8.dp))
-                Text(stringResource(R.string.networks_move_down))
-            }
+                icon = Icons.Default.ArrowDownward,
+            )
         }
 
         if (showBouncer) {
@@ -502,15 +498,13 @@ private fun NetworkDetailPane(
 
         HorizontalDivider()
 
-        OutlinedButton(
+        KitButton(
+            label = stringResource(R.string.delete),
             onClick = { onDelete(profile.id); onActionTaken() },
-            colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
-            modifier = Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(50)),
-        ) {
-            Icon(Icons.Default.Delete, contentDescription = null, modifier = Modifier.size(18.dp))
-            Spacer(Modifier.width(8.dp))
-            Text(stringResource(R.string.delete))
-        }
+            modifier = Modifier.fillMaxWidth(),
+            destructive = true,
+            icon = Icons.Default.Delete,
+        )
 
         Spacer(Modifier.height(24.dp))
     }
@@ -716,17 +710,12 @@ fun NetworksScreen(
                 if (railLayout && sortedNetworks.isNotEmpty()) {
                     // A remote can reach the FAB, but a labelled button at the top of
                     // the list is the first thing a D-pad lands on.
-                    OutlinedButton(
+                    KitButton(
+                        label = stringResource(R.string.networks_add),
                         onClick = onAdd,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(bottom = 8.dp)
-                            .focusHighlight(RoundedCornerShape(50)),
-                    ) {
-                        Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(18.dp))
-                        Spacer(Modifier.width(8.dp))
-                        Text(stringResource(R.string.networks_add))
-                    }
+                        modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
+                        icon = Icons.Default.Add,
+                    )
                 }
 
                 LazyColumn(

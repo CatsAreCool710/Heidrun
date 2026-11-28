@@ -171,14 +171,11 @@ internal fun BouncerNetworksSection(
             if (canManage || canManageZnc || anyToImport) {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     if (canManage || canManageZnc) {
-                        OutlinedButton(
+                        KitButton(
+                            label = stringResource(R.string.bouncer_networks_add),
                             onClick = { if (canManageZnc) zncAdding = true else adding = true },
-                            modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-                        ) {
-                            Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(18.dp))
-                            Spacer(Modifier.width(8.dp))
-                            Text(stringResource(R.string.bouncer_networks_add))
-                        }
+                            icon = Icons.Default.Add,
+                        )
                     }
                     if (canManage) SojuAdminButton { cmds -> actions.serv(parent.id, cmds) }
                     if (anyToImport) {

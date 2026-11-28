@@ -372,10 +372,12 @@ fun EncryptionDialog(
                         if (curManage.scheme == E2eScheme.AGM) {
                             KitButton(label = stringResource(R.string.enc_regen), onClick = { pendingRegen = true }, modifier = Modifier.weight(1f))
                         }
-                        OutlinedButton(
+                        KitButton(
+                            label = stringResource(R.string.clear),
                             onClick = { pendingClear = true },
-                            modifier = Modifier.weight(1f).focusHighlight(RoundedCornerShape(50)),
-                        ) { Text(stringResource(R.string.clear), color = MaterialTheme.colorScheme.error) }
+                            modifier = Modifier.weight(1f),
+                            destructive = true,
+                        )
                     }
                 }
                 if (pendingRegen) {
@@ -538,9 +540,12 @@ private fun AgeControls(
              style = MaterialTheme.typography.bodyMedium,
              color = MaterialTheme.colorScheme.primary,
         )
-        OutlinedButton(onClick = onDisable, modifier = Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(50))) {
-            Text(stringResource(R.string.enc_turn_off_age), color = MaterialTheme.colorScheme.error)
-        }
+        KitButton(
+            label = stringResource(R.string.enc_turn_off_age),
+            onClick = onDisable,
+            modifier = Modifier.fillMaxWidth(),
+            destructive = true,
+        )
     } else {
         Text(
             stringResource(R.string.enc_age_enable_desc),

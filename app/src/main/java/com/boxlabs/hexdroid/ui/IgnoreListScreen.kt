@@ -238,19 +238,16 @@ fun IgnoreListScreen(
                                 ) {
                                     Text(nick, modifier = Modifier.weight(1f))
                                     Spacer(Modifier.width(8.dp))
-                                    OutlinedButton(
+                                    KitButton(
+                                        label = stringResource(R.string.ignore_remove),
                                         onClick = {
                                             val i = rows.indexOf(nick)
                                             focusNick = (rows.getOrNull(i + 1) ?: rows.getOrNull(i - 1))?.lowercase()
                                             onUnignoreNick(selectedNetId, nick)
                                         },
-                                        modifier = Modifier.focusHighlight(RoundedCornerShape(50))
-                                            .focusRequester(removeFocus)
-                                            .semantics {
-                                                contentDescription = removeName
-                                                if (focusNick == nick.lowercase()) focused = true
-                                            }
-                                    ) { Text(stringResource(R.string.ignore_remove)) }
+                                        modifier = Modifier.focusRequester(removeFocus).semantics { if (focusNick == nick.lowercase()) focused = true },
+                                        description = removeName,
+                                    )
                                 }
                                 // The chips' label, so they're read as choices for this nick.
                                 Text(

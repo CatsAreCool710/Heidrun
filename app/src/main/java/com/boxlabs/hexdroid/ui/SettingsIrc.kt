@@ -286,15 +286,12 @@ item(key = "set_55") {
             // installed the connector's default resolution is the right answer.
             Spacer(Modifier.height(4.dp))
             distributors.forEach { d ->
-                TextButton(
+                KitButton(
+                    label = if (d == current) stringResource(R.string.setting_webpush_distributor_current, d) else d,
                     onClick = { onSelectPushDistributor(d) },
-                    modifier = Modifier.focusHighlight(RoundedCornerShape(16.dp)),
-                ) {
-                    Text(
-                        if (d == current) stringResource(R.string.setting_webpush_distributor_current, d) else d,
-                        style = MaterialTheme.typography.bodySmall,
-                    )
-                }
+                    style = ButtonStyle.TEXT,
+                    textStyle = MaterialTheme.typography.bodySmall,
+                )
             }
         }
     }

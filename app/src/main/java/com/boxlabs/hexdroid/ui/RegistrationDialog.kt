@@ -208,9 +208,8 @@ fun RegistrationDialog(
                 }
 
                 else -> {
-                    TextButton(
-                        enabled = canRegister,
-                        modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
+                    KitButton(
+                        label = stringResource(R.string.register_action),
                         onClick = {
                             viewModel.registerAccount(
                                 networkId,
@@ -219,7 +218,9 @@ fun RegistrationDialog(
                                 password.trim(),
                             )
                         },
-                    ) { Text(stringResource(R.string.register_action)) }
+                        enabled = canRegister,
+                        style = ButtonStyle.TEXT,
+                    )
                 }
             }
         },

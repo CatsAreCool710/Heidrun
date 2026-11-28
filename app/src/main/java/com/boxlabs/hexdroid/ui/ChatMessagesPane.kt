@@ -254,15 +254,13 @@ internal fun ChatMessagesPane(
                     val showToggle = topicExpanded || topicHasOverflow
                     if (showToggle) {
                         Spacer(Modifier.width(8.dp))
-                        TextButton(
+                        KitButton(
+                            label = stringResource(if (topicExpanded) R.string.chat_topic_less else R.string.chat_topic_more),
                             onClick = { onTopicExpandedChange(!topicExpanded) },
-                            contentPadding = PaddingValues(0.dp),
-                            // The topic's folded state, as expand and collapse actions.
-                            modifier = Modifier.focusHighlight(RoundedCornerShape(50)).semantics {
-                                if (topicExpanded) collapse { onTopicExpandedChange(false); true }
-                                else expand { onTopicExpandedChange(true); true }
-                            }
-                        ) { Text(stringResource(if (topicExpanded) R.string.chat_topic_less else R.string.chat_topic_more)) }
+                            modifier = Modifier.semantics { if (topicExpanded) collapse { onTopicExpandedChange(false); true } else expand { onTopicExpandedChange(true); true } },
+                            style = ButtonStyle.TEXT,
+                            compact = true,
+                        )
                     }
                     if (canTopic) {
                         Icon(
@@ -756,7 +754,8 @@ internal fun ChatMessagesPane(
                         color = MaterialTheme.colorScheme.onPrimaryContainer,
                         modifier = Modifier.weight(1f).announcedWhenSettled(selectionText),
                     )
-                    TextButton(
+                    KitButton(
+                        label = stringResource(R.string.copy),
                         onClick = {
                             // Buffer order, not timestamp order. Logs are placed as a
                             // block above the session whatever their dates, so sorting
@@ -778,20 +777,18 @@ internal fun ChatMessagesPane(
                             selectedMsgIds = emptySet()
                         },
                         enabled = selectedMsgIds.isNotEmpty(),
-                        colors = ButtonDefaults.textButtonColors(
-                            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                            disabledContentColor = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.38f),
-                        ), modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-                    ) { Text(stringResource(R.string.copy)) }
-                    TextButton(
+                        style = ButtonStyle.TEXT,
+                        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                    )
+                    KitButton(
+                        label = stringResource(R.string.cancel),
                         onClick = {
                             onCopyRangeModeChange(false)
                             selectedMsgIds = emptySet()
                         },
-                        colors = ButtonDefaults.textButtonColors(
-                            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                        ), modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-                    ) { Text(stringResource(R.string.cancel)) }
+                        style = ButtonStyle.TEXT,
+                        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                    )
                 }
             }
         }

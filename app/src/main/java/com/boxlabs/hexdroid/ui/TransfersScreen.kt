@@ -388,18 +388,15 @@ private fun TransferCard(
                 }
 
                 if (onCancel != null) {
-                    TextButton(
+                    KitButton(
+                        label = stringResource(R.string.cancel),
                         onClick = onCancel,
-                        colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
-                        modifier = Modifier
-                            .align(Alignment.End)
-                            .focusHighlight(RoundedCornerShape(50))
-                            .semantics { contentDescription = cancelLabel },
-                    ) {
-                        Icon(Icons.Default.Close, contentDescription = null, modifier = Modifier.size(16.dp))
-                        Spacer(Modifier.width(4.dp))
-                        Text(stringResource(R.string.cancel))
-                    }
+                        modifier = Modifier.align(Alignment.End),
+                        description = cancelLabel,
+                        style = ButtonStyle.TEXT,
+                        destructive = true,
+                        icon = Icons.Default.Close,
+                    )
                 }
             }
 
@@ -983,14 +980,11 @@ fun TransfersScreen(
                                         })
                                         Text(modeLabel)
                                         Box {
-                                            OutlinedButton(
+                                            KitButton(
+                                                label = modeText,
                                                 onClick = { modeMenu = true },
-                                                // Read as a drop-down list named by its label, showing the mode.
-                                                modifier = Modifier.focusHighlight(RoundedCornerShape(50))
-                                                    .dropdownSemantics(modeLabel, modeText, modeMenu) { modeMenu = !modeMenu },
-                                            ) {
-                                                Text(modeText)
-                                            }
+                                                modifier = Modifier.dropdownSemantics(modeLabel, modeText, modeMenu) { modeMenu = !modeMenu },
+                                            )
                                             DropdownMenu(
                                                 expanded = modeMenu,
                                                 onDismissRequest = { modeMenu = false },

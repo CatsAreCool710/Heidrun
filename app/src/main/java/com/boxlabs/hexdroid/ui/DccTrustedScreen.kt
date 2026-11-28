@@ -243,18 +243,16 @@ fun DccTrustedScreen(
                             ) {
                                 Text(nick, modifier = Modifier.weight(1f))
                                 Spacer(Modifier.width(8.dp))
-                                OutlinedButton(
+                                KitButton(
+                                    label = stringResource(R.string.ignore_remove),
                                     onClick = {
                                         val i = rows.indexOf(nick)
                                         focusNick = (rows.getOrNull(i + 1) ?: rows.getOrNull(i - 1))?.lowercase()
                                         onSetDccAutoAccept(selectedNetId, nick, false)
                                     },
-                                    modifier = Modifier.focusHighlight(RoundedCornerShape(50))
-                                        .semantics {
-                                            contentDescription = removeName
-                                            if (focusNick == nick.lowercase()) focused = true
-                                        }
-                                ) { Text(stringResource(R.string.ignore_remove)) }
+                                    modifier = Modifier.semantics { if (focusNick == nick.lowercase()) focused = true },
+                                    description = removeName,
+                                )
                             }
                         }
                     }

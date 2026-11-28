@@ -470,17 +470,9 @@ internal fun RemoteSafeSlider(
         // Both stay enabled, doing nothing at the end of the range: a disabled button can't keep
         // focus, so the remote would lose its place. Each says the value, which the screen
         // reader reads out as it changes on the button in focus.
-        OutlinedButton(
-            onClick = { onValueChange((value - step).coerceIn(range.start, range.endInclusive)) },
-            modifier = Modifier.widthIn(min = 40.dp).focusHighlight(RoundedCornerShape(50))
-                .semantics { stateDescription = spoken },
-        ) { SymbolIcon("−", stringResource(R.string.a11y_decrease, name)) }
+        StepButton(symbol = "−", description = stringResource(R.string.a11y_decrease, name), state = spoken, onClick = { onValueChange((value - step).coerceIn(range.start, range.endInclusive)) })
         Text(spoken, modifier = Modifier.weight(1f).clearAndSetSemantics {}, textAlign = TextAlign.Center)
-        OutlinedButton(
-            onClick = { onValueChange((value + step).coerceIn(range.start, range.endInclusive)) },
-            modifier = Modifier.widthIn(min = 40.dp).focusHighlight(RoundedCornerShape(50))
-                .semantics { stateDescription = spoken },
-        ) { SymbolIcon("+", stringResource(R.string.a11y_increase, name)) }
+        StepButton(symbol = "+", description = stringResource(R.string.a11y_increase, name), state = spoken, onClick = { onValueChange((value + step).coerceIn(range.start, range.endInclusive)) })
     }
 }
 
@@ -1035,15 +1027,20 @@ internal fun SpacingStepRow(
                 val choice = Modifier.weight(1f).focusHighlight(RoundedCornerShape(50))
                     .semantics { this.selected = selected; role = Role.RadioButton }
                 if (selected) {
-                    Button(
+                    KitButton(
+                        label = stringResource(labelRes),
                         onClick = { onSelect(value) },
-                        modifier = choice
-                    ) { Text(stringResource(labelRes), style = MaterialTheme.typography.labelLarge) }
+                        modifier = choice,
+                        style = ButtonStyle.FILLED,
+                        textStyle = MaterialTheme.typography.labelLarge,
+                    )
                 } else {
-                    OutlinedButton(
+                    KitButton(
+                        label = stringResource(labelRes),
                         onClick = { onSelect(value) },
-                        modifier = choice
-                    ) { Text(stringResource(labelRes), style = MaterialTheme.typography.labelLarge) }
+                        modifier = choice,
+                        textStyle = MaterialTheme.typography.labelLarge,
+                    )
                 }
             }
         }

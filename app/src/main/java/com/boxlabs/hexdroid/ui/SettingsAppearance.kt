@@ -152,21 +152,13 @@ item(key = "set_10") {
             // Both stay enabled, doing nothing at the end, so focus isn't dropped there (as in
             // RemoteSafeSlider), and each says the size, which is read out as it changes.
             val sizeNow = "${(s.fontScale * 100).toInt()}%"
-            OutlinedButton(
-                onClick = { if (currentIdx > 0) onUpdate { copy(fontScale = fontSteps[currentIdx - 1]) } },
-                modifier = Modifier.widthIn(min = 40.dp).focusHighlight(RoundedCornerShape(50))
-                    .semantics { stateDescription = sizeNow }
-            ) { SymbolIcon("−", stringResource(R.string.setting_size_smaller)) }
+            StepButton(symbol = "−", description = stringResource(R.string.setting_size_smaller), state = sizeNow, onClick = { if (currentIdx > 0) onUpdate { copy(fontScale = fontSteps[currentIdx - 1]) } })
             Text(
                 "${(s.fontScale * 100).toInt()}%",
                 style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier.padding(horizontal = 10.dp)
             )
-            OutlinedButton(
-                onClick = { if (currentIdx < fontSteps.lastIndex) onUpdate { copy(fontScale = fontSteps[currentIdx + 1]) } },
-                modifier = Modifier.widthIn(min = 40.dp).focusHighlight(RoundedCornerShape(50))
-                    .semantics { stateDescription = sizeNow }
-            ) { SymbolIcon("+", stringResource(R.string.setting_size_larger)) }
+            StepButton(symbol = "+", description = stringResource(R.string.setting_size_larger), state = sizeNow, onClick = { if (currentIdx < fontSteps.lastIndex) onUpdate { copy(fontScale = fontSteps[currentIdx + 1]) } })
         }
         // Not on TV. A Slider consumes D-pad left and right to change its value
         // and centre does nothing, so focus lands on it and cannot be moved off
@@ -194,12 +186,12 @@ item(key = "set_10") {
             verticalAlignment = Alignment.CenterVertically) {
             Text("60%", style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.clearAndSetSemantics {})
-            OutlinedButton(
+            KitButton(
+                label = stringResource(R.string.settings_reset_100),
                 onClick = { onUpdate { copy(fontScale = 1.0f) } },
-                enabled = s.fontScale != 1.0f, modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-            ) {
-                Text(stringResource(R.string.settings_reset_100), style = MaterialTheme.typography.labelSmall)
-            }
+                enabled = s.fontScale != 1.0f,
+                textStyle = MaterialTheme.typography.labelSmall,
+            )
             Text("200%", style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.clearAndSetSemantics {})
         }
@@ -252,21 +244,13 @@ item(key = "set_13") {
             )
             // As the font size buttons: enabled at the ends, so focus stays, and each says the size.
             val offsetNow = if (s.nicklistFontOffset > 0) "+${s.nicklistFontOffset}" else "${s.nicklistFontOffset}"
-            OutlinedButton(
-                onClick = { if (s.nicklistFontOffset > -3) onUpdate { copy(nicklistFontOffset = nicklistFontOffset - 1) } },
-                modifier = Modifier.widthIn(min = 40.dp).focusHighlight(RoundedCornerShape(50))
-                    .semantics { stateDescription = offsetNow }
-            ) { SymbolIcon("\u2212", stringResource(R.string.setting_size_smaller)) }
+            StepButton(symbol = "\u2212", description = stringResource(R.string.setting_size_smaller), state = offsetNow, onClick = { if (s.nicklistFontOffset > -3) onUpdate { copy(nicklistFontOffset = nicklistFontOffset - 1) } })
             Text(
                 if (s.nicklistFontOffset > 0) "+${s.nicklistFontOffset}" else "${s.nicklistFontOffset}",
                 style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier.padding(horizontal = 10.dp)
             )
-            OutlinedButton(
-                onClick = { if (s.nicklistFontOffset < 4) onUpdate { copy(nicklistFontOffset = nicklistFontOffset + 1) } },
-                modifier = Modifier.widthIn(min = 40.dp).focusHighlight(RoundedCornerShape(50))
-                    .semantics { stateDescription = offsetNow }
-            ) { SymbolIcon("+", stringResource(R.string.setting_size_larger)) }
+            StepButton(symbol = "+", description = stringResource(R.string.setting_size_larger), state = offsetNow, onClick = { if (s.nicklistFontOffset < 4) onUpdate { copy(nicklistFontOffset = nicklistFontOffset + 1) } })
         }
         Text(
             stringResource(R.string.setting_nicklist_font_desc),

@@ -247,20 +247,13 @@ fun PermissionsScreen(onContinue: () -> Unit) {
         }
 
         // Outside the scroll, like the welcome screen's, so it is always on screen.
-        Button(
+        KitButton(
+            label = stringResource(R.string.welcome_continue),
             onClick = onContinue,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 24.dp, vertical = 16.dp)
-                .heightIn(min = 52.dp)
-                .focusHighlight(),
-            shape = RoundedCornerShape(14.dp)
-        ) {
-            Text(
-                stringResource(R.string.welcome_continue),
-                style = MaterialTheme.typography.titleMedium
-            )
-        }
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 16.dp),
+            style = ButtonStyle.FILLED,
+            large = true,
+        )
     }
 }
 
@@ -301,16 +294,12 @@ private fun PermissionCard(
                 }
             )
             if (!allowed) {
-                OutlinedButton(
+                KitButton(
+                    label = buttonLabel,
                     onClick = onClick,
-                    // On the card, the default border is barely darker than the card itself.
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
-                    modifier = Modifier
-                        .then(if (firstFocus) Modifier.tvInitialFocus() else Modifier)
-                        .focusHighlight(RoundedCornerShape(50))
-                ) {
-                    Text(buttonLabel, modifier = Modifier.semantics { contentDescription = buttonDescription })
-                }
+                    modifier = if (firstFocus) Modifier.tvInitialFocus() else Modifier,
+                    description = buttonDescription,
+                )
             }
         }
     }

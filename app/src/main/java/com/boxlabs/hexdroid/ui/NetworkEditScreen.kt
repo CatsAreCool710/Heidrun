@@ -1656,12 +1656,13 @@ private fun EcdsaKeyPanel(networkId: String) {
         androidx.compose.foundation.text.selection.SelectionContainer {
             Text(key, style = MaterialTheme.typography.bodyMedium.copy(fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace))
         }
-        OutlinedButton(
+        KitButton(
+            label = stringResource(R.string.netedit_ecdsa_copy),
             onClick = {
                 copyText(ctx, "/msg NickServ SET PUBKEY $key", "NickServ")
             },
-            modifier = Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(50)),
-        ) { Text(stringResource(R.string.netedit_ecdsa_copy)) }
+            modifier = Modifier.fillMaxWidth(),
+        )
     }
 }
 

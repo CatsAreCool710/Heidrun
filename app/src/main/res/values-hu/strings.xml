@@ -956,7 +956,7 @@
     <string name="section_backup_restore">Mentés &amp; Visszaállítás</string>
     <string name="setting_backup_export_desc">Exportáld a hálózati beállításokat és az alkalmazás beállításait egy JSON-fájlba. A jelszavak jelmondattal titkosítva hozzáadhatók. A TLS-tanúsítványok nincsenek benne.</string>
     <string name="setting_restore_desc">A visszaállítás felülír minden jelenlegi hálózatot és beállítást.</string>
-    <string name="setting_restore_confirm">Ez felülír minden jelenlegi hálózatot és beállítást a mentett fájlban lévőkkel. Jelszó azonban nem lett eltárolva, ezért azokat ismét meg kell adni. A művelet nem visszavonható.</string>
+    <string name="setting_restore_confirm">Ez minden hálózatodat és beállításodat a mentésben lévőkre cseréli. Nem vonható vissza.</string>
     <string name="setting_backup_error">Hiba</string>
     <string name="setting_backup_done">Kész</string>
     <string name="setting_battery_tip">Hogy kikapcsolt képernyővel is kapcsolatban maradj, engedd a Heydrunt korlátozás nélkül futni a háttérben.</string>
@@ -1358,12 +1358,12 @@
     <string name="session_sasl_mech_no_downgrade_unverified">SASL megszakítva: a kiszolgáló csak ezt kínálja: %1$s, és a tanúsítványa nincs ellenőrizve, így a PLAIN-re váltás egy csalónak küldheti el a jelszavad. Kapcsold ki az Érvénytelen tanúsítványok engedélyezését, vagy válaszd a PLAIN-t ehhez a hálózathoz.</string>
     <string name="session_sasl_mech_unavailable">SASL megszakítva: a kiszolgáló nem támogatja ezt: %1$s. Amit kínál: %2$s. Módosítsd a SASL mechanizmust a hálózati beállításokban.</string>
     <string name="session_sasl_prep_failed">SASL megszakítva: a felhasználónév vagy a jelszó olyan karaktert tartalmaz, amely hitelesítő adatban nem megengedett (%1$s). Módosítsd a hálózati beállításokban.</string>
-    <string name="session_sasl_plain_no_pw">SASL PLAIN megszakítva: ehhez a profilhoz nincs jelszó beállítva. Nyisd meg a Hálózati beállításokat, és add meg újra a SASL jelszót (a jelszavak biztonsági okból nem kerülnek a mentésekbe).</string>
+    <string name="session_sasl_plain_no_pw">SASL PLAIN leállítva: ehhez a hálózathoz nincs SASL-jelszó. Szerkeszd a hálózatot, és add meg; a jelszavak nélkül visszaállított mentés üresen hagyja.</string>
     <string name="session_sasl_plain_aborted">SASL PLAIN: a kiszolgáló megszakította a hitelesítést</string>
     <string name="session_sasl_plain_unexpected">SASL PLAIN: váratlan kiszolgálói kihívás &quot;%1$s&quot;, megszakítás</string>
     <string name="session_sasl_external_aborted">SASL EXTERNAL: a kiszolgáló megszakította a hitelesítést</string>
     <string name="session_sasl_external_unexpected">SASL EXTERNAL: váratlan kiszolgálói kihívás &quot;%1$s&quot;, megszakítás</string>
-    <string name="session_sasl_scram_no_pw">SASL SCRAM-SHA-256 megszakítva: ehhez a profilhoz nincs jelszó beállítva. Nyisd meg a Hálózati beállításokat, és add meg újra a SASL jelszót (a jelszavak biztonsági okból nem kerülnek a mentésekbe).</string>
+    <string name="session_sasl_scram_no_pw">SASL SCRAM-SHA-256 leállítva: ehhez a hálózathoz nincs SASL-jelszó. Szerkeszd a hálózatot, és add meg; a jelszavak nélkül visszaállított mentés üresen hagyja.</string>
     <string name="session_sasl_ecdsa_no_key">SASL: nincs ECDSA-kulcs ehhez a hálózathoz. Szerkeszd a hálózatot, és válaszd az ECDSA-kulcsos bejelentkezést egy létrehozásához.</string>
     <string name="session_sasl_ecdsa_failed">SASL: nem sikerült aláírni a bejelentkezési kihívást: %1$s</string>
     <string name="session_sasl_decode_fail">SASL: nem sikerült dekódolni a kiszolgáló AUTHENTICATE adatát</string>

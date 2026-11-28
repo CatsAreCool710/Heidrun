@@ -956,7 +956,7 @@
     <string name="section_backup_restore">Sichern &amp; Wiederherstellen</string>
     <string name="setting_backup_export_desc">Exportiere deine Netzwerkkonfigurationen und App-Einstellungen in eine JSON-Datei. Passwörter können mit einer Passphrase verschlüsselt eingeschlossen werden. TLS-Zertifikate sind nicht enthalten.</string>
     <string name="setting_restore_desc">Beim Wiederherstellen werden alle aktuellen Netzwerke und Einstellungen ersetzt.</string>
-    <string name="setting_restore_confirm">Dadurch werden alle aktuellen Netzwerke und Einstellungen durch die aus der Backup-Datei ersetzt. Passwörter waren nicht im Backup enthalten und müssen neu eingegeben werden. Das lässt sich nicht rückgängig machen.</string>
+    <string name="setting_restore_confirm">Dies ersetzt alle deine Netzwerke und Einstellungen durch die aus der Sicherung. Das lässt sich nicht rückgängig machen.</string>
     <string name="setting_backup_error">Fehler</string>
     <string name="setting_backup_done">Fertig</string>
     <string name="setting_battery_tip">Damit du bei ausgeschaltetem Bildschirm verbunden bleibst, lass Heydrun uneingeschränkt im Hintergrund laufen.</string>
@@ -1358,12 +1358,12 @@
     <string name="session_sasl_mech_no_downgrade_unverified">SASL abgebrochen: Der Server bietet nur %1$s an, und sein Zertifikat ist nicht geprüft. Ein Rückfall auf PLAIN könnte dein Passwort an einen Betrüger senden. Schalte Ungültige Zertifikate erlauben aus oder wähle PLAIN für dieses Netzwerk.</string>
     <string name="session_sasl_mech_unavailable">SASL abgebrochen: Der Server unterstützt %1$s nicht. Er bietet an: %2$s. Ändere den SASL-Mechanismus in den Netzwerkeinstellungen.</string>
     <string name="session_sasl_prep_failed">SASL abgebrochen: Der Benutzername oder das Passwort enthält ein Zeichen, das in einer Anmeldeinformation nicht erlaubt ist (%1$s). Ändere es in den Netzwerkeinstellungen.</string>
-    <string name="session_sasl_plain_no_pw">SASL PLAIN abgebrochen: Für dieses Profil ist kein Passwort gesetzt. Öffne die Netzwerkeinstellungen und gib das SASL-Passwort erneut ein (Passwörter sind aus Sicherheitsgründen nicht in Backups enthalten).</string>
+    <string name="session_sasl_plain_no_pw">SASL PLAIN abgebrochen: Für dieses Netzwerk ist kein SASL-Passwort gesetzt. Bearbeite das Netzwerk und gib es ein; eine ohne Passwörter wiederhergestellte Sicherung lässt es leer.</string>
     <string name="session_sasl_plain_aborted">SASL PLAIN: Der Server hat die Authentifizierung abgebrochen</string>
     <string name="session_sasl_plain_unexpected">SASL PLAIN: unerwartete Server-Challenge &quot;%1$s&quot;, Abbruch</string>
     <string name="session_sasl_external_aborted">SASL EXTERNAL: Der Server hat die Authentifizierung abgebrochen</string>
     <string name="session_sasl_external_unexpected">SASL EXTERNAL: unerwartete Server-Challenge &quot;%1$s&quot;, Abbruch</string>
-    <string name="session_sasl_scram_no_pw">SASL SCRAM-SHA-256 abgebrochen: Für dieses Profil ist kein Passwort gesetzt. Öffne die Netzwerkeinstellungen und gib das SASL-Passwort erneut ein (Passwörter sind aus Sicherheitsgründen nicht in Backups enthalten).</string>
+    <string name="session_sasl_scram_no_pw">SASL SCRAM-SHA-256 abgebrochen: Für dieses Netzwerk ist kein SASL-Passwort gesetzt. Bearbeite das Netzwerk und gib es ein; eine ohne Passwörter wiederhergestellte Sicherung lässt es leer.</string>
     <string name="session_sasl_ecdsa_no_key">SASL: kein ECDSA-Schlüssel für dieses Netzwerk. Bearbeite das Netzwerk und wähle die Anmeldung mit ECDSA-Schlüssel, um einen zu erstellen.</string>
     <string name="session_sasl_ecdsa_failed">SASL: Die Anmelde-Challenge konnte nicht signiert werden: %1$s</string>
     <string name="session_sasl_decode_fail">SASL: AUTHENTICATE-Payload des Servers konnte nicht dekodiert werden</string>

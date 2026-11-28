@@ -956,7 +956,7 @@
     <string name="section_backup_restore">Yedekleme &amp; Geri yükleme</string>
     <string name="setting_backup_export_desc">Ağ yapılandırmalarınızı ve uygulama ayarlarınızı bir JSON dosyasına aktarın. Parolalar bir parola ifadesiyle şifrelenerek eklenebilir. TLS sertifikaları dahil değildir.</string>
     <string name="setting_restore_desc">Geri yükleme tüm mevcut ağları ve ayarları değiştirir.</string>
-    <string name="setting_restore_confirm">Bu, tüm mevcut ağları ve ayarları yedek dosyasındakilerle değiştirir. Şifreler yedekte yer almıyordu ve yeniden girilmesi gerekecek. Bu işlem geri alınamaz.</string>
+    <string name="setting_restore_confirm">Bu, tüm ağlarınızı ve ayarlarınızı yedektekilerle değiştirir. Geri alınamaz.</string>
     <string name="setting_backup_error">Hata</string>
     <string name="setting_backup_done">Tamam</string>
     <string name="setting_battery_tip">Ekran kapalıyken bağlı kalmak için Heydrun\'ın arka planda kısıtlamasız çalışmasına izin verin.</string>
@@ -1358,12 +1358,12 @@
     <string name="session_sasl_mech_no_downgrade_unverified">SASL iptal edildi: sunucu yalnızca %1$s sunuyor ve sertifikası doğrulanmadı; PLAIN\'e geçmek parolanızı bir sahtekâra gönderebilir. Geçersiz sertifikalara izin ver\'i kapatın veya bu ağ için PLAIN\'i seçin.</string>
     <string name="session_sasl_mech_unavailable">SASL durduruldu: sunucu %1$s desteklemiyor. Sunduğu: %2$s. SASL mekanizmasını ağ ayarlarından değiştirin.</string>
     <string name="session_sasl_prep_failed">SASL durduruldu: kullanıcı adı veya parola, kimlik bilgisinde izin verilmeyen bir karakter içeriyor (%1$s). Ağ ayarlarından değiştirin.</string>
-    <string name="session_sasl_plain_no_pw">SASL PLAIN iptal edildi: bu profil için parola ayarlanmamış. Ağ Ayarları bölümünü açıp SASL parolasını yeniden girin (güvenlik nedeniyle parolalar yedeklere dahil edilmez).</string>
+    <string name="session_sasl_plain_no_pw">SASL PLAIN durduruldu: bu ağ için SASL parolası yok. Ağı düzenleyip girin; parolasız geri yüklenen bir yedek bunu boş bırakır.</string>
     <string name="session_sasl_plain_aborted">SASL PLAIN: sunucu kimlik doğrulamayı iptal etti</string>
     <string name="session_sasl_plain_unexpected">SASL PLAIN: sunucudan beklenmeyen istek &quot;%1$s&quot;, iptal ediliyor</string>
     <string name="session_sasl_external_aborted">SASL EXTERNAL: sunucu kimlik doğrulamayı iptal etti</string>
     <string name="session_sasl_external_unexpected">SASL EXTERNAL: sunucudan beklenmeyen istek &quot;%1$s&quot;, iptal ediliyor</string>
-    <string name="session_sasl_scram_no_pw">SASL SCRAM-SHA-256 iptal edildi: bu profil için parola ayarlanmamış. Ağ Ayarları bölümünü açıp SASL parolasını yeniden girin (güvenlik nedeniyle parolalar yedeklere dahil edilmez).</string>
+    <string name="session_sasl_scram_no_pw">SASL SCRAM-SHA-256 durduruldu: bu ağ için SASL parolası yok. Ağı düzenleyip girin; parolasız geri yüklenen bir yedek bunu boş bırakır.</string>
     <string name="session_sasl_ecdsa_no_key">SASL: bu ağ için ECDSA anahtarı yok. Ağı düzenleyip ECDSA anahtarıyla girişi seçerek bir tane oluşturun.</string>
     <string name="session_sasl_ecdsa_failed">SASL: giriş sınaması imzalanamadı: %1$s</string>
     <string name="session_sasl_decode_fail">SASL: sunucunun AUTHENTICATE yükü çözülemedi</string>

@@ -956,7 +956,7 @@
     <string name="section_backup_restore">백업 &amp; 복원</string>
     <string name="setting_backup_export_desc">네트워크 구성과 앱 설정을 JSON 파일로 내보냅니다. 비밀번호는 암호문구로 암호화해 포함할 수 있습니다. TLS 인증서는 포함되지 않습니다.</string>
     <string name="setting_restore_desc">복원하면 현재의 모든 네트워크와 설정이 교체됩니다.</string>
-    <string name="setting_restore_confirm">이렇게 하면 현재의 모든 네트워크와 설정이 백업 파일의 것으로 교체됩니다. 비밀번호는 백업에 포함되지 않았으므로 다시 입력해야 합니다. 이 작업은 취소할 수 없습니다.</string>
+    <string name="setting_restore_confirm">모든 네트워크와 설정을 백업에 있는 것으로 바꿉니다. 되돌릴 수 없습니다.</string>
     <string name="setting_backup_error">오류</string>
     <string name="setting_backup_done">완료</string>
     <string name="setting_battery_tip">화면이 꺼져도 연결을 유지하려면 Heydrun이 백그라운드에서 제한 없이 실행되도록 허용하세요.</string>
@@ -1358,12 +1358,12 @@
     <string name="session_sasl_mech_no_downgrade_unverified">SASL 중단: 서버가 %1$s만 제공하고 인증서가 확인되지 않아, PLAIN으로 바꾸면 비밀번호가 사칭자에게 전송될 수 있습니다. 잘못된 인증서 허용을 끄거나 이 네트워크에서 PLAIN을 선택하세요.</string>
     <string name="session_sasl_mech_unavailable">SASL 중단: 서버가 %1$s을(를) 지원하지 않습니다. 제공하는 것: %2$s. 네트워크 설정에서 SASL 메커니즘을 변경하세요.</string>
     <string name="session_sasl_prep_failed">SASL 중단: 사용자 이름 또는 비밀번호에 자격 증명에 사용할 수 없는 문자가 있습니다 (%1$s). 네트워크 설정에서 변경하세요.</string>
-    <string name="session_sasl_plain_no_pw">SASL PLAIN 중단: 이 프로필에 비밀번호가 설정되어 있지 않습니다. 네트워크 설정을 열고 SASL 비밀번호를 다시 입력하세요 (보안상 비밀번호는 백업에 포함되지 않습니다).</string>
+    <string name="session_sasl_plain_no_pw">SASL PLAIN 중단: 이 네트워크에 SASL 비밀번호가 없습니다. 네트워크를 편집해 입력하세요. 비밀번호 없이 복원한 백업은 비워 둡니다.</string>
     <string name="session_sasl_plain_aborted">SASL PLAIN: 서버가 인증을 중단했습니다</string>
     <string name="session_sasl_plain_unexpected">SASL PLAIN: 예기치 않은 서버 챌린지 &quot;%1$s&quot;, 중단합니다</string>
     <string name="session_sasl_external_aborted">SASL EXTERNAL: 서버가 인증을 중단했습니다</string>
     <string name="session_sasl_external_unexpected">SASL EXTERNAL: 예기치 않은 서버 챌린지 &quot;%1$s&quot;, 중단합니다</string>
-    <string name="session_sasl_scram_no_pw">SASL SCRAM-SHA-256 중단: 이 프로필에 비밀번호가 설정되어 있지 않습니다. 네트워크 설정을 열고 SASL 비밀번호를 다시 입력하세요 (보안상 비밀번호는 백업에 포함되지 않습니다).</string>
+    <string name="session_sasl_scram_no_pw">SASL SCRAM-SHA-256 중단: 이 네트워크에 SASL 비밀번호가 없습니다. 네트워크를 편집해 입력하세요. 비밀번호 없이 복원한 백업은 비워 둡니다.</string>
     <string name="session_sasl_ecdsa_no_key">SASL: 이 네트워크의 ECDSA 키가 없습니다. 네트워크를 편집하고 ECDSA 키 로그인을 선택하면 만들어집니다.</string>
     <string name="session_sasl_ecdsa_failed">SASL: 로그인 챌린지에 서명하지 못했습니다: %1$s</string>
     <string name="session_sasl_decode_fail">SASL: 서버의 AUTHENTICATE 페이로드를 디코딩하지 못했습니다</string>

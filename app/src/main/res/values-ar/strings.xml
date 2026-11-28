@@ -956,7 +956,7 @@
     <string name="section_backup_restore">النسخ الاحتياطي &amp; الاستعادة</string>
     <string name="setting_backup_export_desc">صدّر إعدادات الشبكات والتطبيق إلى ملف JSON. يمكن تضمين كلمات المرور مشفّرة بعبارة مرور. شهادات TLS غير مضمّنة.</string>
     <string name="setting_restore_desc">يستبدل الاستعادة جميع الشبكات والإعدادات الحالية.</string>
-    <string name="setting_restore_confirm">سيستبدل هذا جميع الشبكات والإعدادات الحالية بتلك الموجودة في ملف النسخ الاحتياطي. لم تكن كلمات المرور مضمنة في النسخ الاحتياطي وستحتاج إلى إعادة إدخالها. لا يمكن التراجع عن هذا.</string>
+    <string name="setting_restore_confirm">يستبدل هذا كل شبكاتك وإعداداتك بما في النسخة الاحتياطية. لا يمكن التراجع عن ذلك.</string>
     <string name="setting_backup_error">خطأ</string>
     <string name="setting_backup_done">تم</string>
     <string name="setting_battery_tip">للبقاء متصلاً والشاشة مطفأة، اسمح لتطبيق Heydrun بالعمل في الخلفية دون قيود.</string>
@@ -1358,12 +1358,12 @@
     <string name="session_sasl_mech_no_downgrade_unverified">أُلغي SASL: يعرض الخادم %1$s فقط، وشهادته غير موثّقة، لذا قد يؤدي الرجوع إلى PLAIN إلى إرسال كلمة مرورك إلى منتحل. أوقف السماح بالشهادات غير الصالحة، أو اختر PLAIN لهذه الشبكة.</string>
     <string name="session_sasl_mech_unavailable">تم إيقاف SASL: الخادم لا يدعم %1$s. وهو يوفّر: %2$s. غيّر آلية SASL في إعدادات الشبكة.</string>
     <string name="session_sasl_prep_failed">تم إيقاف SASL: اسم المستخدم أو كلمة المرور يحتوي على حرف غير مسموح به في بيانات الاعتماد (%1$s). غيّره في إعدادات الشبكة.</string>
-    <string name="session_sasl_plain_no_pw">أُلغي SASL PLAIN: لا توجد كلمة مرور محددة لهذا الملف الشخصي. افتح إعدادات الشبكة وأعد إدخال كلمة مرور SASL (كلمات المرور غير مضمّنة في النسخ الاحتياطية لأسباب أمنية).</string>
+    <string name="session_sasl_plain_no_pw">توقف SASL PLAIN: لا توجد كلمة مرور SASL لهذه الشبكة. عدّل الشبكة وأدخلها؛ فالنسخة الاحتياطية المستعادة دون كلمات مرور تتركها فارغة.</string>
     <string name="session_sasl_plain_aborted">‏SASL PLAIN: أنهى الخادم المصادقة</string>
     <string name="session_sasl_plain_unexpected">‏SASL PLAIN: تحدٍّ غير متوقع من الخادم &quot;%1$s&quot;، جارٍ الإلغاء</string>
     <string name="session_sasl_external_aborted">‏SASL EXTERNAL: أنهى الخادم المصادقة</string>
     <string name="session_sasl_external_unexpected">‏SASL EXTERNAL: تحدٍّ غير متوقع من الخادم &quot;%1$s&quot;، جارٍ الإلغاء</string>
-    <string name="session_sasl_scram_no_pw">أُلغي SASL SCRAM-SHA-256: لا توجد كلمة مرور محددة لهذا الملف الشخصي. افتح إعدادات الشبكة وأعد إدخال كلمة مرور SASL (كلمات المرور غير مضمّنة في النسخ الاحتياطية لأسباب أمنية).</string>
+    <string name="session_sasl_scram_no_pw">توقف SASL SCRAM-SHA-256: لا توجد كلمة مرور SASL لهذه الشبكة. عدّل الشبكة وأدخلها؛ فالنسخة الاحتياطية المستعادة دون كلمات مرور تتركها فارغة.</string>
     <string name="session_sasl_ecdsa_no_key">SASL: لا يوجد مفتاح ECDSA لهذه الشبكة. حرّر الشبكة واختر تسجيل الدخول بمفتاح ECDSA لإنشاء واحد.</string>
     <string name="session_sasl_ecdsa_failed">SASL: تعذّر توقيع تحدي تسجيل الدخول: %1$s</string>
     <string name="session_sasl_decode_fail">‏SASL: تعذّر فك ترميز حِمل AUTHENTICATE من الخادم</string>

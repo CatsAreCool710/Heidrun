@@ -943,7 +943,7 @@
     <string name="setting_dcc_downloads_custom">Custom folder</string>
     <string name="section_backup_restore">Backup &amp; Restore</string>
     <string name="setting_restore_desc">Restoring replaces all current networks and settings.</string>
-    <string name="setting_restore_confirm">This will replace all current networks and settings with those in the backup file. Passwords were not included in the backup and will need to be re-entered. This cannot be undone.</string>
+    <string name="setting_restore_confirm">This replaces all your networks and settings with those in the backup. This can\'t be undone.</string>
     <string name="setting_backup_error">Error</string>
     <string name="setting_backup_done">Done</string>
     <string name="setting_battery_tip">To stay connected with the screen off, let Heydrun run unrestricted in the background.</string>
@@ -1342,12 +1342,12 @@
     <string name="session_sasl_mech_no_downgrade_unverified">SASL aborted: the server offers only %1$s, and its certificate isn\'t verified, so falling back to PLAIN could send your password to an impostor. Turn off Allow invalid certificates, or choose PLAIN for this network.</string>
     <string name="session_sasl_mech_unavailable">SASL aborted: the server does not support %1$s. It offers: %2$s. Change the SASL mechanism in Network Settings.</string>
     <string name="session_sasl_prep_failed">SASL aborted: the username or password contains a character that is not allowed in a credential (%1$s). Change it in Network Settings.</string>
-    <string name="session_sasl_plain_no_pw">SASL PLAIN aborted: no password set for this profile. Open Network Settings and re-enter the SASL password (passwords are not included in backups for security reasons).</string>
+    <string name="session_sasl_plain_no_pw">SASL PLAIN stopped: no SASL password is set for this network. Edit the network and enter it; a backup restored without passwords leaves it empty.</string>
     <string name="session_sasl_plain_aborted">SASL PLAIN: server aborted authentication</string>
     <string name="session_sasl_plain_unexpected">SASL PLAIN: unexpected server challenge &quot;%1$s&quot;, aborting</string>
     <string name="session_sasl_external_aborted">SASL EXTERNAL: server aborted authentication</string>
     <string name="session_sasl_external_unexpected">SASL EXTERNAL: unexpected server challenge &quot;%1$s&quot;, aborting</string>
-    <string name="session_sasl_scram_no_pw">SASL SCRAM-SHA-256 aborted: no password set for this profile. Open Network Settings and re-enter the SASL password (passwords are not included in backups for security reasons).</string>
+    <string name="session_sasl_scram_no_pw">SASL SCRAM-SHA-256 stopped: no SASL password is set for this network. Edit the network and enter it; a backup restored without passwords leaves it empty.</string>
     <string name="session_sasl_ecdsa_no_key">SASL: no ECDSA key for this network. Edit the network and choose the ECDSA key login to make one.</string>
     <string name="session_sasl_ecdsa_failed">SASL: couldn\'t sign the login challenge: %1$s</string>
     <string name="session_sasl_decode_fail">SASL: could not decode server AUTHENTICATE payload</string>

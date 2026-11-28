@@ -956,7 +956,7 @@
     <string name="section_backup_restore">Cópia de segurança &amp; Restauração</string>
     <string name="setting_backup_export_desc">Exporte as configurações das suas redes e do app para um arquivo JSON. As senhas podem ser incluídas, criptografadas com uma frase secreta. Os certificados TLS não são incluídos.</string>
     <string name="setting_restore_desc">A restauração substitui todas as redes e configurações atuais.</string>
-    <string name="setting_restore_confirm">Isto substituirá todas as redes e configurações atuais pelas do ficheiro de cópia de segurança. As palavras-passe não estavam incluídas na cópia de segurança e terão de ser reintroduzidas. Isto não pode ser desfeito.</string>
+    <string name="setting_restore_confirm">Isto substitui todas as suas redes e definições pelas do backup. Não pode ser desfeito.</string>
     <string name="setting_backup_error">Erro</string>
     <string name="setting_backup_done">Concluído</string>
     <string name="setting_battery_tip">Para continuar conectado com a tela desligada, deixe o Heydrun funcionar sem restrições em segundo plano.</string>
@@ -1358,12 +1358,12 @@
     <string name="session_sasl_mech_no_downgrade_unverified">SASL cancelado: o servidor só oferece %1$s e o certificado não está verificado, por isso recorrer a PLAIN pode enviar a palavra-passe a um impostor. Desative Permitir certificados inválidos ou escolha PLAIN para esta rede.</string>
     <string name="session_sasl_mech_unavailable">SASL cancelado: o servidor não oferece suporte a %1$s. Ele oferece: %2$s. Mude o mecanismo SASL nas configurações da rede.</string>
     <string name="session_sasl_prep_failed">SASL cancelado: o nome de usuário ou a senha contém um caractere não permitido em uma credencial (%1$s). Altere-o nas configurações da rede.</string>
-    <string name="session_sasl_plain_no_pw">SASL PLAIN cancelado: não há palavra-passe definida para este perfil. Abra as definições de rede e introduza novamente a palavra-passe SASL (por razões de segurança, as palavras-passe não são incluídas nas cópias de segurança).</string>
+    <string name="session_sasl_plain_no_pw">SASL PLAIN interrompido: esta rede não tem senha SASL. Edite a rede e digite-a; um backup restaurado sem senhas a deixa vazia.</string>
     <string name="session_sasl_plain_aborted">SASL PLAIN: o servidor cancelou a autenticação</string>
     <string name="session_sasl_plain_unexpected">SASL PLAIN: desafio inesperado do servidor &quot;%1$s&quot;, a cancelar</string>
     <string name="session_sasl_external_aborted">SASL EXTERNAL: o servidor cancelou a autenticação</string>
     <string name="session_sasl_external_unexpected">SASL EXTERNAL: desafio inesperado do servidor &quot;%1$s&quot;, a cancelar</string>
-    <string name="session_sasl_scram_no_pw">SASL SCRAM-SHA-256 cancelado: não há palavra-passe definida para este perfil. Abra as definições de rede e introduza novamente a palavra-passe SASL (por razões de segurança, as palavras-passe não são incluídas nas cópias de segurança).</string>
+    <string name="session_sasl_scram_no_pw">SASL SCRAM-SHA-256 interrompido: esta rede não tem senha SASL. Edite a rede e digite-a; um backup restaurado sem senhas a deixa vazia.</string>
     <string name="session_sasl_ecdsa_no_key">SASL: não há chave ECDSA para esta rede. Edite a rede e escolha o login com chave ECDSA para criar uma.</string>
     <string name="session_sasl_ecdsa_failed">SASL: não foi possível assinar o desafio de login: %1$s</string>
     <string name="session_sasl_decode_fail">SASL: não foi possível descodificar o conteúdo AUTHENTICATE do servidor</string>

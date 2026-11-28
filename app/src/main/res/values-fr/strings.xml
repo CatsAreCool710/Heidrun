@@ -956,7 +956,7 @@
     <string name="section_backup_restore">Sauvegarde &amp; Restauration</string>
     <string name="setting_backup_export_desc">Exportez vos configurations réseau et paramètres de l\'application dans un fichier JSON. Les mots de passe peuvent être inclus, chiffrés avec une phrase secrète. Les certificats TLS ne sont pas inclus.</string>
     <string name="setting_restore_desc">La restauration remplace tous les réseaux et paramètres actuels.</string>
-    <string name="setting_restore_confirm">Cela remplacera tous les réseaux et paramètres actuels par ceux du fichier de sauvegarde. Les mots de passe n\'étaient pas inclus dans la sauvegarde et devront être ressaisis. Ceci ne peut pas être annulé.</string>
+    <string name="setting_restore_confirm">Cela remplace tous vos réseaux et réglages par ceux de la sauvegarde. Impossible d\'annuler.</string>
     <string name="setting_backup_error">Erreur</string>
     <string name="setting_backup_done">Terminé</string>
     <string name="setting_battery_tip">Pour rester connecté écran éteint, laissez Heydrun fonctionner sans restriction en arrière-plan.</string>
@@ -1358,12 +1358,12 @@
     <string name="session_sasl_mech_no_downgrade_unverified">SASL annulé : le serveur ne propose que %1$s et son certificat n’est pas vérifié ; revenir à PLAIN pourrait envoyer votre mot de passe à un imposteur. Désactivez Autoriser les certificats non valides ou choisissez PLAIN pour ce réseau.</string>
     <string name="session_sasl_mech_unavailable">SASL interrompu : le serveur ne prend pas en charge %1$s. Il propose : %2$s. Changez le mécanisme SASL dans les paramètres du réseau.</string>
     <string name="session_sasl_prep_failed">SASL interrompu : le nom d\'utilisateur ou le mot de passe contient un caractère interdit dans un identifiant (%1$s). Modifiez-le dans les paramètres du réseau.</string>
-    <string name="session_sasl_plain_no_pw">SASL PLAIN interrompu : aucun mot de passe défini pour ce profil. Ouvrez les paramètres du réseau et saisissez à nouveau le mot de passe SASL (les mots de passe ne sont pas inclus dans les sauvegardes pour des raisons de sécurité).</string>
+    <string name="session_sasl_plain_no_pw">SASL PLAIN arrêté : aucun mot de passe SASL n\'est défini pour ce réseau. Modifiez le réseau et saisissez-le ; une sauvegarde restaurée sans mots de passe le laisse vide.</string>
     <string name="session_sasl_plain_aborted">SASL PLAIN : le serveur a interrompu l\'authentification</string>
     <string name="session_sasl_plain_unexpected">SASL PLAIN : défi serveur inattendu « %1$s », abandon</string>
     <string name="session_sasl_external_aborted">SASL EXTERNAL : le serveur a interrompu l\'authentification</string>
     <string name="session_sasl_external_unexpected">SASL EXTERNAL : défi serveur inattendu « %1$s », abandon</string>
-    <string name="session_sasl_scram_no_pw">SASL SCRAM-SHA-256 interrompu : aucun mot de passe défini pour ce profil. Ouvrez les paramètres du réseau et saisissez à nouveau le mot de passe SASL (les mots de passe ne sont pas inclus dans les sauvegardes pour des raisons de sécurité).</string>
+    <string name="session_sasl_scram_no_pw">SASL SCRAM-SHA-256 arrêté : aucun mot de passe SASL n\'est défini pour ce réseau. Modifiez le réseau et saisissez-le ; une sauvegarde restaurée sans mots de passe le laisse vide.</string>
     <string name="session_sasl_ecdsa_no_key">SASL : pas de clé ECDSA pour ce réseau. Modifiez le réseau et choisissez la connexion par clé ECDSA pour en créer une.</string>
     <string name="session_sasl_ecdsa_failed">SASL : impossible de signer le défi de connexion : %1$s</string>
     <string name="session_sasl_decode_fail">SASL : impossible de décoder la charge utile AUTHENTICATE du serveur</string>

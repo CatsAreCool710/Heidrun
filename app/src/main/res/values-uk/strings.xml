@@ -956,7 +956,7 @@
     <string name="section_backup_restore">Резервне копіювання &amp; відновлення</string>
     <string name="setting_backup_export_desc">Експортуйте налаштування мереж і застосунку у файл JSON. Паролі можна включити, зашифрувавши їх парольною фразою. Сертифікати TLS не включаються.</string>
     <string name="setting_restore_desc">Відновлення замінює всі поточні мережі й налаштування.</string>
-    <string name="setting_restore_confirm">Це замінить усі поточні мережі й налаштування тими, що є у файлі резервної копії. Паролі не було включено до резервної копії, тому їх доведеться ввести заново. Цю дію не можна скасувати.</string>
+    <string name="setting_restore_confirm">Усі мережі й налаштування буде замінено даними з резервної копії. Це не можна скасувати.</string>
     <string name="setting_backup_error">Помилка</string>
     <string name="setting_backup_done">Готово</string>
     <string name="setting_battery_tip">Щоб залишатися на зв\'язку з вимкненим екраном, дозвольте Heydrun працювати у фоні без обмежень.</string>
@@ -1358,12 +1358,12 @@
     <string name="session_sasl_mech_no_downgrade_unverified">SASL перервано: сервер пропонує лише %1$s, а його сертифікат не перевірено, тож перехід на PLAIN може надіслати пароль самозванцю. Вимкніть «Дозволити недійсні сертифікати» або виберіть PLAIN для цієї мережі.</string>
     <string name="session_sasl_mech_unavailable">SASL перервано: сервер не підтримує %1$s. Він пропонує: %2$s. Змініть механізм SASL у налаштуваннях мережі.</string>
     <string name="session_sasl_prep_failed">SASL перервано: ім\'я користувача або пароль містить символ, недопустимий в облікових даних (%1$s). Змініть його в налаштуваннях мережі.</string>
-    <string name="session_sasl_plain_no_pw">SASL PLAIN перервано: для цього профілю не задано пароль. Відкрийте налаштування мережі та введіть пароль SASL заново (паролі не включаються до резервних копій з причин безпеки).</string>
+    <string name="session_sasl_plain_no_pw">SASL PLAIN зупинено: для цієї мережі не задано пароль SASL. Змініть мережу й введіть його; резервна копія, відновлена без паролів, лишає його порожнім.</string>
     <string name="session_sasl_plain_aborted">SASL PLAIN: сервер перервав автентифікацію</string>
     <string name="session_sasl_plain_unexpected">SASL PLAIN: неочікуваний запит сервера &quot;%1$s&quot;, перервано</string>
     <string name="session_sasl_external_aborted">SASL EXTERNAL: сервер перервав автентифікацію</string>
     <string name="session_sasl_external_unexpected">SASL EXTERNAL: неочікуваний запит сервера &quot;%1$s&quot;, перервано</string>
-    <string name="session_sasl_scram_no_pw">SASL SCRAM-SHA-256 перервано: для цього профілю не задано пароль. Відкрийте налаштування мережі та введіть пароль SASL заново (паролі не включаються до резервних копій з причин безпеки).</string>
+    <string name="session_sasl_scram_no_pw">SASL SCRAM-SHA-256 зупинено: для цієї мережі не задано пароль SASL. Змініть мережу й введіть його; резервна копія, відновлена без паролів, лишає його порожнім.</string>
     <string name="session_sasl_ecdsa_no_key">SASL: немає ключа ECDSA для цієї мережі. Змініть мережу й виберіть вхід за ключем ECDSA, щоб створити його.</string>
     <string name="session_sasl_ecdsa_failed">SASL: не вдалося підписати запит входу: %1$s</string>
     <string name="session_sasl_decode_fail">SASL: не вдалося декодувати вміст AUTHENTICATE від сервера</string>

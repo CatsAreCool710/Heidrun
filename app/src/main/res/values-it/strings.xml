@@ -956,7 +956,7 @@
     <string name="section_backup_restore">Backup &amp; Ripristino</string>
     <string name="setting_backup_export_desc">Esporta le configurazioni delle reti e le impostazioni dell\'app in un file JSON. Le password possono essere incluse, cifrate con una passphrase. I certificati TLS non sono inclusi.</string>
     <string name="setting_restore_desc">Il ripristino sostituisce tutte le reti e impostazioni attuali.</string>
-    <string name="setting_restore_confirm">Questo sostituirà tutte le reti e impostazioni attuali con quelle nel file di backup. Le password non erano incluse nel backup e dovranno essere reinserite. Questa operazione non può essere annullata.</string>
+    <string name="setting_restore_confirm">Sostituisce tutte le reti e le impostazioni con quelle del backup. Non si può annullare.</string>
     <string name="setting_backup_error">Errore</string>
     <string name="setting_backup_done">Fatto</string>
     <string name="setting_battery_tip">Per restare connessi a schermo spento, lascia che Heydrun funzioni senza restrizioni in background.</string>
@@ -1358,12 +1358,12 @@
     <string name="session_sasl_mech_no_downgrade_unverified">SASL annullato: il server offre solo %1$s e il suo certificato non è verificato, quindi ripiegare su PLAIN potrebbe inviare la password a un impostore. Disattiva Consenti certificati non validi o scegli PLAIN per questa rete.</string>
     <string name="session_sasl_mech_unavailable">SASL interrotto: il server non supporta %1$s. Offre: %2$s. Cambia il meccanismo SASL nelle impostazioni di rete.</string>
     <string name="session_sasl_prep_failed">SASL interrotto: il nome utente o la password contiene un carattere non consentito in una credenziale (%1$s). Modificalo nelle impostazioni di rete.</string>
-    <string name="session_sasl_plain_no_pw">SASL PLAIN interrotto: nessuna password impostata per questo profilo. Apri le impostazioni di rete e reinserisci la password SASL (per motivi di sicurezza le password non sono incluse nei backup).</string>
+    <string name="session_sasl_plain_no_pw">SASL PLAIN interrotto: nessuna password SASL impostata per questa rete. Modifica la rete e inseriscila; un backup ripristinato senza password la lascia vuota.</string>
     <string name="session_sasl_plain_aborted">SASL PLAIN: il server ha interrotto l\'autenticazione</string>
     <string name="session_sasl_plain_unexpected">SASL PLAIN: challenge inattesa dal server &quot;%1$s&quot;, interruzione</string>
     <string name="session_sasl_external_aborted">SASL EXTERNAL: il server ha interrotto l\'autenticazione</string>
     <string name="session_sasl_external_unexpected">SASL EXTERNAL: challenge inattesa dal server &quot;%1$s&quot;, interruzione</string>
-    <string name="session_sasl_scram_no_pw">SASL SCRAM-SHA-256 interrotto: nessuna password impostata per questo profilo. Apri le impostazioni di rete e reinserisci la password SASL (per motivi di sicurezza le password non sono incluse nei backup).</string>
+    <string name="session_sasl_scram_no_pw">SASL SCRAM-SHA-256 interrotto: nessuna password SASL impostata per questa rete. Modifica la rete e inseriscila; un backup ripristinato senza password la lascia vuota.</string>
     <string name="session_sasl_ecdsa_no_key">SASL: nessuna chiave ECDSA per questa rete. Modifica la rete e scegli l\'accesso con chiave ECDSA per crearne una.</string>
     <string name="session_sasl_ecdsa_failed">SASL: impossibile firmare la sfida di accesso: %1$s</string>
     <string name="session_sasl_decode_fail">SASL: impossibile decodificare il payload AUTHENTICATE del server</string>

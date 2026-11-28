@@ -956,7 +956,7 @@
     <string name="section_backup_restore">Back-up &amp; Herstel</string>
     <string name="setting_backup_export_desc">Exporteer je netwerkconfiguraties en app-instellingen naar een JSON-bestand. Wachtwoorden kunnen worden meegenomen, versleuteld met een wachtwoordzin. TLS-certificaten zijn niet inbegrepen.</string>
     <string name="setting_restore_desc">Herstellen vervangt alle huidige netwerken en instellingen.</string>
-    <string name="setting_restore_confirm">Dit vervangt alle huidige netwerken en instellingen door die in het back-upbestand. Wachtwoorden waren niet inbegrepen in de back-up en moeten opnieuw worden ingevoerd. Dit kan niet ongedaan worden gemaakt.</string>
+    <string name="setting_restore_confirm">Dit vervangt al je netwerken en instellingen door die uit de back-up. Dit kan niet ongedaan worden gemaakt.</string>
     <string name="setting_backup_error">Fout</string>
     <string name="setting_backup_done">Klaar</string>
     <string name="setting_battery_tip">Laat Heydrun onbeperkt op de achtergrond draaien om verbonden te blijven met het scherm uit.</string>
@@ -1358,12 +1358,12 @@
     <string name="session_sasl_mech_no_downgrade_unverified">SASL afgebroken: de server biedt alleen %1$s aan en het certificaat is niet geverifieerd, dus terugvallen op PLAIN kan je wachtwoord naar een bedrieger sturen. Zet Ongeldige certificaten toestaan uit of kies PLAIN voor dit netwerk.</string>
     <string name="session_sasl_mech_unavailable">SASL afgebroken: de server ondersteunt %1$s niet. Aangeboden: %2$s. Wijzig het SASL-mechanisme in de netwerkinstellingen.</string>
     <string name="session_sasl_prep_failed">SASL afgebroken: de gebruikersnaam of het wachtwoord bevat een teken dat niet is toegestaan in inloggegevens (%1$s). Wijzig dit in de netwerkinstellingen.</string>
-    <string name="session_sasl_plain_no_pw">SASL PLAIN afgebroken: er is geen wachtwoord ingesteld voor dit profiel. Open de netwerkinstellingen en voer het SASL-wachtwoord opnieuw in (wachtwoorden staan om veiligheidsredenen niet in back-ups).</string>
+    <string name="session_sasl_plain_no_pw">SASL PLAIN gestopt: er is geen SASL-wachtwoord ingesteld voor dit netwerk. Bewerk het netwerk en vul het in; een back-up die zonder wachtwoorden is teruggezet laat het leeg.</string>
     <string name="session_sasl_plain_aborted">SASL PLAIN: de server heeft de authenticatie afgebroken</string>
     <string name="session_sasl_plain_unexpected">SASL PLAIN: onverwachte serveruitdaging &quot;%1$s&quot;, afbreken</string>
     <string name="session_sasl_external_aborted">SASL EXTERNAL: de server heeft de authenticatie afgebroken</string>
     <string name="session_sasl_external_unexpected">SASL EXTERNAL: onverwachte serveruitdaging &quot;%1$s&quot;, afbreken</string>
-    <string name="session_sasl_scram_no_pw">SASL SCRAM-SHA-256 afgebroken: er is geen wachtwoord ingesteld voor dit profiel. Open de netwerkinstellingen en voer het SASL-wachtwoord opnieuw in (wachtwoorden staan om veiligheidsredenen niet in back-ups).</string>
+    <string name="session_sasl_scram_no_pw">SASL SCRAM-SHA-256 gestopt: er is geen SASL-wachtwoord ingesteld voor dit netwerk. Bewerk het netwerk en vul het in; een back-up die zonder wachtwoorden is teruggezet laat het leeg.</string>
     <string name="session_sasl_ecdsa_no_key">SASL: geen ECDSA-sleutel voor dit netwerk. Bewerk het netwerk en kies inloggen met ECDSA-sleutel om er een te maken.</string>
     <string name="session_sasl_ecdsa_failed">SASL: kon de inloguitdaging niet ondertekenen: %1$s</string>
     <string name="session_sasl_decode_fail">SASL: kon de AUTHENTICATE-payload van de server niet decoderen</string>

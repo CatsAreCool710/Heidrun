@@ -300,7 +300,8 @@ internal fun IrcViewModel.refreshBouncerNetworksImpl(parentNetId: String) {
 internal fun IrcViewModel.cloneBouncerNetworkImpl(parentNetId: String, bouncerNetworkName: String, upstreamId: String?) {
     viewModelScope.launch {
         val st = _state.value
-        val parent = st.networks.firstOrNull { it.id == parentNetId } ?: run {
+        val parent = st.networks.firstOrNull { it.id == parentNetId }
+            ?.withDetectedBouncer(st.connections[parentNetId]?.detectedBouncer) ?: run {
             bouncerMessage(appContext.getString(R.string.vm_clone_no_parent))
             return@launch
         }
@@ -331,7 +332,8 @@ internal fun IrcViewModel.cloneBouncerNetworkImpl(parentNetId: String, bouncerNe
 internal fun IrcViewModel.importAllBouncerNetworksImpl(parentNetId: String) {
     viewModelScope.launch {
         val st = _state.value
-        val parent = st.networks.firstOrNull { it.id == parentNetId } ?: return@launch
+        val parent = st.networks.firstOrNull { it.id == parentNetId }
+            ?.withDetectedBouncer(st.connections[parentNetId]?.detectedBouncer) ?: return@launch
         if (parent.bouncerKind != BouncerKind.SOJU && parent.bouncerKind != BouncerKind.ZNC) return@launch
         val pending = st.bouncerNetworks[parentNetId]?.values.orEmpty()
             .filter { u -> !u.name.isNullOrBlank() && st.networks.none { it.importsUpstream(parent, u) } }
@@ -700,4 +702,17 @@ internal suspend fun IrcViewModel.finishServerSearches(
     }
     val all = local + found
     return Triple(LogSearch.newestFirst(all, LOG_SEARCH_LIMIT), answered.size, localTruncated || all.size > LOG_SEARCH_LIMIT)
+}
+
+/**
+ * This profile as the bouncer kind Detect automatically found ([detected] is "ZNC" or "soju"),
+ * when it's left on Detect; as it is otherwise. Imported copies then log in the bouncer's way.
+ */
+internal fun NetworkProfile.withDetectedBouncer(detected: String?): NetworkProfile {
+    if (bouncerKind == BouncerKind.SOJU || bouncerKind == BouncerKind.ZNC) return this
+    return when (detected) {
+        "ZNC" -> copy(bouncerKind = BouncerKind.ZNC)
+        "soju" -> copy(bouncerKind = BouncerKind.SOJU)
+        else -> this
+    }
 }

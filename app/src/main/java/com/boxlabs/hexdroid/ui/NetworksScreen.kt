@@ -105,6 +105,7 @@ import com.boxlabs.hexdroid.BouncerKind
 import com.boxlabs.hexdroid.R
 import com.boxlabs.hexdroid.UiState
 import com.boxlabs.hexdroid.data.NetworkProfile
+import com.boxlabs.hexdroid.withDetectedBouncer
 import kotlinx.coroutines.delay
 
 /** Green status dot */
@@ -520,7 +521,9 @@ private fun NetworkDetailPane(
         if (showBouncer) {
             HorizontalDivider()
             BouncerNetworksSection(
-                parent = profile,
+                // A bouncer Detect automatically found counts as that kind here, so it can be
+                // managed and imported from as one set by hand.
+                parent = profile.withDetectedBouncer(conn?.detectedBouncer),
                 upstreams = state.bouncerNetworks[profile.id] ?: emptyMap(),
                 existingProfiles = state.networks,
                 actions = bouncerActions,

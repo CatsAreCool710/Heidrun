@@ -2889,15 +2889,13 @@ fun startAddNetwork() {
     }
 
     /** The settings keys of [bufferKey]'s network's pinned buffers, in their order. */
-    internal fun pinnedInNetwork(bufferKey: String): List<String> {
-        val prefix = ChannelPrefsCodec.keyFor(splitKey(bufferKey).first + "::")
-        return _state.value.channelPrefs.filter { (k, p) -> p.pinned && k.startsWith(prefix) }
-            .entries.sortedWith(compareBy({ it.value.pinOrder }, { it.key })).map { it.key }
-    }
+    internal fun pinnedInNetwork(bufferKey: String): List<String> = _state.value.openPins(splitKey(bufferKey).first)
 
     /** The order for a new pin in [bufferKey]'s network: after the others. */
-    internal fun nextPinOrder(bufferKey: String): Int =
-        (pinnedInNetwork(bufferKey).maxOfOrNull { _state.value.channelPrefs[it]?.pinOrder ?: 0 } ?: 0) + 1
+    internal fun nextPinOrder(bufferKey: String): Int {
+        val prefix = ChannelPrefsCodec.keyFor(splitKey(bufferKey).first + "::")
+        return (_state.value.channelPrefs.filter { (k, p) -> p.pinned && k.startsWith(prefix) }.values.maxOfOrNull { it.pinOrder } ?: 0) + 1
+    }
 
     /** Move pinned [bufferKey] one place up or down among its network's pins, and say where it is. */
     fun moveBufferPin(bufferKey: String, up: Boolean) {

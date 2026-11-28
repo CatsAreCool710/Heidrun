@@ -41,6 +41,20 @@ class BufferPinTest {
     }
 
     @Test
+    fun onlyOpenPinsAreInTheOrder() {
+        val st = UiState(
+            buffers = mapOf("net::#a" to UiBuffer("#a"), "net::#c" to UiBuffer("#c")),
+            channelPrefs = mapOf(
+                "net::#a" to ChannelPrefs(pinned = true, pinOrder = 2),
+                "net::#b" to ChannelPrefs(pinned = true, pinOrder = 1),
+                "net::#c" to ChannelPrefs(pinned = true, pinOrder = 3),
+            ),
+        )
+        // #b is pinned but not open, so #a can't be moved above it.
+        assertEquals(listOf("net::#a", "net::#c"), st.openPins("net"))
+    }
+
+    @Test
     fun pinsKeepTheirOrder() {
         val nets = listOf(NetworkProfile(id = "net", name = "Net", host = "h", port = 6697, useTls = true, allowInvalidCerts = false,
             nick = "me", altNick = null, username = "me", realname = "me",

@@ -1072,7 +1072,7 @@ private suspend fun IrcViewModel.runSingleInput(
                     append(currentKey, from = null, text = "*** " + appContext.getString(R.string.cmd_pin_not_here), isLocal = true, doNotify = false)
                 } else {
                     // /pin up and /pin down move a pin among its network's pins.
-                    when (cmdLine.substringAfter(' ', "").trim().lowercase()) {
+                    when (if (cmd == "pin") cmdLine.substringAfter(' ', "").trim().lowercase() else "") {
                         "up" -> moveBufferPin(currentKey, up = true)
                         "down" -> moveBufferPin(currentKey, up = false)
                         else -> setBufferPinned(currentKey, cmd == "pin")

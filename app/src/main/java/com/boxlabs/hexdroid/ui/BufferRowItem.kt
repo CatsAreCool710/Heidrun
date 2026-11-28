@@ -69,6 +69,7 @@ import androidx.compose.ui.unit.dp
 import com.boxlabs.hexdroid.R
 import com.boxlabs.hexdroid.UiState
 import com.boxlabs.hexdroid.bouncerOf
+import com.boxlabs.hexdroid.openPins
 import com.boxlabs.hexdroid.ui.components.LagBar
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -122,11 +123,7 @@ internal fun BufferRowItem(
     val pinned = state.channelPrefs[com.boxlabs.hexdroid.data.ChannelPrefsCodec.keyFor(key)]?.pinned == true
     val pinLabel = stringResource(if (pinned) R.string.buffer_unpin else R.string.buffer_pin, label)
     // Up and down among the network's pins, where there's somewhere to go.
-    val pins = if (pinned) {
-        val prefix = com.boxlabs.hexdroid.data.ChannelPrefsCodec.keyFor(rowNet + "::")
-        state.channelPrefs.filter { (k, p) -> p.pinned && k.startsWith(prefix) }.entries
-            .sortedWith(compareBy({ it.value.pinOrder }, { it.key })).map { it.key }
-    } else emptyList()
+    val pins = if (pinned) state.openPins(rowNet) else emptyList()
     val pinAt = pins.indexOf(com.boxlabs.hexdroid.data.ChannelPrefsCodec.keyFor(key))
     val upLabel = stringResource(R.string.buffer_pin_up, label)
     val downLabel = stringResource(R.string.buffer_pin_down, label)
@@ -140,12 +137,13 @@ internal fun BufferRowItem(
             }
             .then(
                 if (closable) Modifier.semantics {
+                    // Most used first; Close, which can't be undone from here, last.
                     customActions = listOfNotNull(
-                        CustomAccessibilityAction(closeLabel) { onClose(); true },
-                        onDetach?.let { d -> CustomAccessibilityAction(detachLabel) { d(); true } },
                         onTogglePin?.let { t -> CustomAccessibilityAction(pinLabel) { t(); true } },
                         onMovePin?.takeIf { pinAt > 0 }?.let { m -> CustomAccessibilityAction(upLabel) { m(true); true } },
                         onMovePin?.takeIf { pinAt >= 0 && pinAt < pins.lastIndex }?.let { m -> CustomAccessibilityAction(downLabel) { m(false); true } },
+                        onDetach?.let { d -> CustomAccessibilityAction(detachLabel) { d(); true } },
+                        CustomAccessibilityAction(closeLabel) { onClose(); true },
                     )
                 } else Modifier
             )
@@ -175,16 +173,18 @@ internal fun BufferRowItem(
                     )
                 }
             }
-            if (watched) {
-                PresenceDot(presence, Modifier.padding(end = 6.dp), describe = true)
-            }
+            // The name first, then whether they're online, on screen as read: "alice, Online".
             Text(
                 text = label,
                 fontWeight = if (key == selected) FontWeight.Bold else FontWeight.Normal,
-                modifier = Modifier.weight(1f),
+                modifier = Modifier.weight(1f, fill = false),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
+            if (watched) {
+                PresenceDot(presence, Modifier.padding(start = 6.dp), describe = true)
+            }
+            Spacer(Modifier.weight(1f))
             if (pinned) {
                 // Read as part of the row: "#heydrun, Pinned, 3 unread".
                 Icon(

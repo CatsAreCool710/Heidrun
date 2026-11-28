@@ -1016,3 +1016,15 @@ data class ZncLoadPrompt(val netId: String, val module: String, val forAccount: 
 
 private val zncLoadPromptIds = java.util.concurrent.atomic.AtomicLong()
 private fun nextZncLoadPromptId(): Long = zncLoadPromptIds.incrementAndGet()
+
+/**
+ * The settings keys of [netId]'s pinned buffers that are open, in their order: the pins the list
+ * shows. A pin kept for a buffer that's closed, or one soju shares that was never opened here,
+ * isn't among them, so moving a pin never swaps it with one that can't be seen.
+ */
+fun UiState.openPins(netId: String): List<String> {
+    val prefix = com.boxlabs.hexdroid.data.ChannelPrefsCodec.keyFor("$netId::")
+    val open = buffers.keys.mapTo(HashSet()) { com.boxlabs.hexdroid.data.ChannelPrefsCodec.keyFor(it) }
+    return channelPrefs.filter { (k, p) -> p.pinned && k.startsWith(prefix) && k in open }
+        .entries.sortedWith(compareBy({ it.value.pinOrder }, { it.key })).map { it.key }
+}

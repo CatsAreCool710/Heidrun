@@ -414,7 +414,9 @@ fun SettingsScreen(
 
         if (searchOpen && searchQuery.isNotBlank()) {
             SettingsSearchResults(
-                results = searchResults,
+                found = searchResults,
+                settings = s,
+                hasLogs = (logsBytes ?: 0L) > 0L,
                 onOpen = { entry ->
                     if (onePage) jumpTo = entry.category else picked = entry.category
                     closeSearch()

@@ -46,6 +46,7 @@ import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.boxlabs.hexdroid.R
+import com.boxlabs.hexdroid.UiSettings
 import com.boxlabs.hexdroid.ui.SUPPORTED_LANGUAGES
 import com.boxlabs.hexdroid.ui.SettingsCategory
 import kotlinx.coroutines.Dispatchers
@@ -379,6 +380,32 @@ val SETTINGS_SEARCH_INDEX: List<SettingsSearchEntry> = listOf(
         descRes = R.string.setting_confirm_irc_links_desc, keywords = "irc link open confirm"),
 )
 
+/** What a setting needs before its screen shows it. */
+sealed interface SearchNeed {
+    /** Shown only once there are logs: its result is left out until then. */
+    data object Logs : SearchNeed
+    /** Shown while the setting [parentRes] is on, as [isOn] reads it: its result says to turn that on first. */
+    class Setting(val parentRes: Int, val isOn: (UiSettings) -> Boolean) : SearchNeed
+}
+
+/** The indexed settings a screen shows only sometimes, by their title. */
+private val SEARCH_NEEDS: Map<Int, SearchNeed> = mapOf(
+    R.string.setting_logs_export to SearchNeed.Logs,
+    R.string.setting_logs_delete to SearchNeed.Logs,
+    R.string.setting_read_events_aloud to SearchNeed.Setting(R.string.setting_read_messages_aloud) { it.readMessagesAloud },
+    R.string.setting_read_own_messages_aloud to SearchNeed.Setting(R.string.setting_read_messages_aloud) { it.readMessagesAloud },
+    R.string.setting_busy_summary to SearchNeed.Setting(R.string.setting_read_messages_aloud) { it.readMessagesAloud },
+    R.string.setting_collect_own_links to SearchNeed.Setting(R.string.setting_collect_links) { it.collectLinks },
+    R.string.setting_auto_away_bouncers to SearchNeed.Setting(R.string.setting_auto_away) { it.autoAwayEnabled },
+    R.string.setting_znc_push_text to SearchNeed.Setting(R.string.setting_webpush) { it.webPushEnabled },
+    R.string.setting_znc_autoload_push to SearchNeed.Setting(R.string.setting_webpush) { it.webPushEnabled },
+    R.string.setting_haptic_silent to SearchNeed.Setting(R.string.setting_app_haptics) { it.appHapticsEnabled },
+    R.string.setting_dcc_secure to SearchNeed.Setting(R.string.transfers_enable_dcc) { it.dccEnabled },
+)
+
+/** What [entry] needs before its screen shows it, if anything. */
+val SettingsSearchEntry.need: SearchNeed? get() = SEARCH_NEEDS[titleRes]
+
 /** One indexed setting paired with the folded text it is matched against. */
 private typealias SearchRow = Pair<SettingsSearchEntry, String>
 
@@ -475,10 +502,14 @@ fun rememberSettingsSearchResults(query: String): List<SettingsSearchEntry> {
  */
 @Composable
 fun SettingsSearchResults(
-    results: List<SettingsSearchEntry>,
+    found: List<SettingsSearchEntry>,
+    settings: UiSettings,
+    hasLogs: Boolean,
     onOpen: (SettingsSearchEntry) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    // A result for something its screen isn't showing would lead nowhere.
+    val results = found.filter { it.need != SearchNeed.Logs || hasLogs }
     if (results.isEmpty()) {
         val none = stringResource(R.string.settings_search_none)
         Column(
@@ -519,7 +550,7 @@ fun SettingsSearchResults(
         }
         items(results.size) { index ->
             val entry = results[index]
-            SettingsSearchRow(entry = entry, onOpen = onOpen)
+            SettingsSearchRow(entry = entry, settings = settings, onOpen = onOpen)
         }
     }
 }
@@ -531,11 +562,17 @@ fun SettingsSearchResults(
 @Composable
 private fun SettingsSearchRow(
     entry: SettingsSearchEntry,
+    settings: UiSettings,
     onOpen: (SettingsSearchEntry) -> Unit,
 ) {
+    val category = stringResource(entry.category.titleRes)
+    val need = entry.need as? SearchNeed.Setting
     SectionRow(
         label = stringResource(entry.titleRes),
-        summary = stringResource(entry.category.titleRes),
+        // Hidden on its screen until another setting is on, so it says which.
+        summary = if (need != null && !need.isOn(settings)) {
+            category + ". " + stringResource(R.string.kit_turn_on_first, stringResource(need.parentRes))
+        } else category,
         icon = entry.category.icon,
         onClick = { onOpen(entry) },
     )

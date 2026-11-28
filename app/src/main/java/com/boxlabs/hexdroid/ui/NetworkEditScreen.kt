@@ -153,7 +153,6 @@ fun NetworkEditScreen(
     var autoClientCert by remember(n0.id) { mutableStateOf(n0.autoClientCert) }
 
     var certFormat by remember(n0.id) { mutableStateOf(ClientCertFormat.PEM_BUNDLE) }
-    var certFormatExpanded by remember(n0.id) { mutableStateOf(false) }
 
     var pendingPemUri by remember(n0.id) { mutableStateOf<Uri?>(null) }
     var pendingPemLabel by remember(n0.id) { mutableStateOf<String?>(null) }
@@ -229,16 +228,13 @@ fun NetworkEditScreen(
     var bouncerNetworkName by remember(n0.id) { mutableStateOf(n0.bouncerNetworkName ?: "") }
     var bouncerClientId by remember(n0.id) { mutableStateOf(n0.bouncerClientId ?: "") }
     var zncPlayback by remember(n0.id) { mutableStateOf(n0.zncPlayback) }
-    var zncPlaybackExpanded by remember { mutableStateOf(false) }
     var zncClearAfterPlayback by remember(n0.id) { mutableStateOf(n0.zncClearAfterPlayback) }
     var sojuShareMutes by remember(n0.id) { mutableStateOf(n0.sojuShareMutes) }
     var sojuSharePins by remember(n0.id) { mutableStateOf(n0.sojuSharePins) }
     var encoding by remember(n0.id) { mutableStateOf(n0.encoding) }
-    var encodingExpanded by remember { mutableStateOf(false) }
 
     // Proxy (SOCKS/Tor)
     var proxyType by remember(n0.id) { mutableStateOf(n0.proxyType) }
-    var proxyTypeExpanded by remember { mutableStateOf(false) }
     var proxyHost by remember(n0.id) { mutableStateOf(n0.proxyHost) }
     var proxyPort by remember(n0.id) { mutableStateOf(n0.proxyPort.toString()) }
     var proxyPortError by remember(n0.id) { mutableStateOf(false) }
@@ -1019,43 +1015,15 @@ fun NetworkEditScreen(
                                             com.boxlabs.hexdroid.ZncPlayback.MISSED -> R.string.network_znc_playback_missed
                                             com.boxlabs.hexdroid.ZncPlayback.ALL -> R.string.network_znc_playback_all
                                         })
-                                        ExposedDropdownMenuBox(
-                                            expanded = zncPlaybackExpanded,
-                                            onExpandedChange = { zncPlaybackExpanded = it }
-                                        ) {
-                                            Box(Modifier.dropdownSemantics(stringResource(R.string.network_znc_playback_label), playbackText, zncPlaybackExpanded) { zncPlaybackExpanded = !zncPlaybackExpanded }) {
-                                                OutlinedTextField(
-                                                    value = playbackText,
-                                                    onValueChange = {},
-                                                    readOnly = true,
-                                                    modifier = Modifier
-                                                        .fillMaxWidth()
-                                                        .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
-                                                        .dpadActivate { zncPlaybackExpanded = !zncPlaybackExpanded },
-                                                    label = { Text(stringResource(R.string.network_znc_playback_label)) },
-                                                    trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = zncPlaybackExpanded) }
-                                                )
-                                            }
-                                            ExposedDropdownMenu(
-                                                expanded = zncPlaybackExpanded,
-                                                onDismissRequest = { zncPlaybackExpanded = false }
-                                            ) {
-                                                listOf(
-                                                    com.boxlabs.hexdroid.ZncPlayback.MISSED to R.string.network_znc_playback_missed,
-                                                    com.boxlabs.hexdroid.ZncPlayback.ALL to R.string.network_znc_playback_all,
-                                                    com.boxlabs.hexdroid.ZncPlayback.OFF to R.string.network_znc_playback_off,
-                                                ).forEach { (mode, labelRes) ->
-                                                    ChoiceMenuItem(
-                                                        text = { Text(stringResource(labelRes)) },
-                                                        selected = zncPlayback == mode,
-                                                        onClick = {
-                                                            zncPlayback = mode
-                                                            zncPlaybackExpanded = false
-                                                        }
-                                                    )
-                                                }
-                                            }
-                                        }
+                                        ChoicePicker(
+                                            label = stringResource(R.string.network_znc_playback_label),
+                                            choices = listOf(
+                                                com.boxlabs.hexdroid.ZncPlayback.MISSED to stringResource(R.string.network_znc_playback_missed),
+                                                com.boxlabs.hexdroid.ZncPlayback.ALL to stringResource(R.string.network_znc_playback_all),
+                                                com.boxlabs.hexdroid.ZncPlayback.OFF to stringResource(R.string.network_znc_playback_off),
+                                            ),
+                                            current = zncPlayback,
+                                        ) { zncPlayback = it }
                                         Text(
                                             stringResource(R.string.network_znc_playback_help),
                                             style = MaterialTheme.typography.bodySmall,
@@ -1167,29 +1135,12 @@ fun NetworkEditScreen(
 
                 AnimatedVisibility(visible = saslEnabled) {
                     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                        var mechExpanded by remember { mutableStateOf(false) }
                         val mechText = mechLabels[saslMechanism] ?: saslMechanism.name
-                        ExposedDropdownMenuBox(mechExpanded, { mechExpanded = it }) {
-                            Box(Modifier.dropdownSemantics(stringResource(R.string.network_sasl_mechanism_label), mechText, mechExpanded) { mechExpanded = !mechExpanded }) {
-                                OutlinedTextField(
-                                    value = mechText,
-                                    onValueChange = {},
-                                    readOnly = true,
-                                    label = { Text(stringResource(R.string.network_sasl_mechanism_label)) },
-                                    trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = mechExpanded) },
-                                    modifier = Modifier.menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable).fillMaxWidth().dpadActivate { mechExpanded = !mechExpanded }
-                                )
-                            }
-                            ExposedDropdownMenu(mechExpanded, { mechExpanded = false }) {
-                                SaslMechanism.entries.forEach { mech ->
-                                    ChoiceMenuItem(
-                                        text = { Text(mechLabels[mech] ?: mech.name) },
-                                        selected = saslMechanism == mech,
-                                        onClick = { saslMechanism = mech; mechExpanded = false }
-                                    )
-                                }
-                            }
-                        }
+                        ChoicePicker(
+                            label = stringResource(R.string.network_sasl_mechanism_label),
+                            choices = SaslMechanism.entries.map { it to (mechLabels[it] ?: it.name) },
+                            current = saslMechanism,
+                        ) { saslMechanism = it }
 
                         if (saslMechanism == SaslMechanism.ECDSA_NIST256P_CHALLENGE) {
                             KitField(
@@ -1295,58 +1246,17 @@ fun NetworkEditScreen(
                             modifier = Modifier.announcedError(clientCertUiError!!))
                     }
 
-                    ExposedDropdownMenuBox(
-                        expanded = certFormatExpanded,
-                        onExpandedChange = { certFormatExpanded = it },
-                        modifier = Modifier.fillMaxWidth()
+                    ChoicePicker(
+                        label = stringResource(R.string.network_cert_format_label),
+                        choices = listOf(
+                            ClientCertFormat.PEM_BUNDLE to stringResource(R.string.network_cert_format_pem),
+                            ClientCertFormat.CERT_AND_KEY to stringResource(R.string.network_cert_format_crt_key),
+                            ClientCertFormat.PKCS12 to stringResource(R.string.network_cert_format_p12),
+                        ),
+                        current = certFormat,
                     ) {
-                        val label = when (certFormat) {
-                            ClientCertFormat.PEM_BUNDLE -> stringResource(R.string.netedit_cert_pem)
-                            ClientCertFormat.CERT_AND_KEY -> stringResource(R.string.netedit_cert_crtkey)
-                            ClientCertFormat.PKCS12 -> "PKCS#12 (.p12/.pfx)"
-                        }
-                        Box(Modifier.dropdownSemantics(stringResource(R.string.network_cert_format_label), label, certFormatExpanded) { certFormatExpanded = !certFormatExpanded }) {
-                            OutlinedTextField(
-                                value = label,
-                                onValueChange = {},
-                                readOnly = true,
-                                label = { Text(stringResource(R.string.network_cert_format_label)) },
-                                trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = certFormatExpanded) },
-                                modifier = Modifier.menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable).fillMaxWidth().dpadActivate { certFormatExpanded = !certFormatExpanded }
-                            )
-                        }
-                        ExposedDropdownMenu(
-                            expanded = certFormatExpanded,
-                            onDismissRequest = { certFormatExpanded = false }
-                        ) {
-                            ChoiceMenuItem(
-                                text = { Text(stringResource(R.string.network_cert_format_pem)) },
-                                selected = certFormat == ClientCertFormat.PEM_BUNDLE,
-                                onClick = {
-                                    certFormat = ClientCertFormat.PEM_BUNDLE
-                                    clearPendingCertSelection()
-                                    certFormatExpanded = false
-                                }
-                            )
-                            ChoiceMenuItem(
-                                text = { Text(stringResource(R.string.network_cert_format_crt_key)) },
-                                selected = certFormat == ClientCertFormat.CERT_AND_KEY,
-                                onClick = {
-                                    certFormat = ClientCertFormat.CERT_AND_KEY
-                                    clearPendingCertSelection()
-                                    certFormatExpanded = false
-                                }
-                            )
-                            ChoiceMenuItem(
-                                text = { Text(stringResource(R.string.network_cert_format_p12)) },
-                                selected = certFormat == ClientCertFormat.PKCS12,
-                                onClick = {
-                                    certFormat = ClientCertFormat.PKCS12
-                                    clearPendingCertSelection()
-                                    certFormatExpanded = false
-                                }
-                            )
-                        }
+                        certFormat = it
+                        clearPendingCertSelection()
                     }
 
                     when (certFormat) {
@@ -1471,49 +1381,23 @@ fun NetworkEditScreen(
                     ProxyType.SOCKS5 -> R.string.network_proxy_type_socks5
                     ProxyType.SOCKS4A -> R.string.network_proxy_type_socks4a
                 })
-                ExposedDropdownMenuBox(
-                    expanded = proxyTypeExpanded,
-                    onExpandedChange = { proxyTypeExpanded = it }
-                ) {
-                    Box(Modifier.dropdownSemantics(stringResource(R.string.network_proxy_type_label), proxyTypeText, proxyTypeExpanded) { proxyTypeExpanded = !proxyTypeExpanded }) {
-                        OutlinedTextField(
-                            value = proxyTypeText,
-                            onValueChange = {},
-                            readOnly = true,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
-                                .dpadActivate { proxyTypeExpanded = !proxyTypeExpanded },
-                            label = { Text(stringResource(R.string.network_proxy_type_label)) },
-                            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = proxyTypeExpanded) }
-                        )
-                    }
-                    ExposedDropdownMenu(
-                        expanded = proxyTypeExpanded,
-                        onDismissRequest = { proxyTypeExpanded = false }
-                    ) {
-                        listOf(
-                            ProxyType.NONE to R.string.network_proxy_type_none,
-                            ProxyType.SOCKS5 to R.string.network_proxy_type_socks5,
-                            ProxyType.SOCKS4A to R.string.network_proxy_type_socks4a,
-                        ).forEach { (type, labelRes) ->
-                            ChoiceMenuItem(
-                                text = { Text(stringResource(labelRes)) },
-                                selected = proxyType == type,
-                                onClick = {
-                                    val wasNone = proxyType == ProxyType.NONE
-                                    proxyType = type
-                                    proxyTypeExpanded = false
-                                    proxyPortError = false
-                                    // First time a proxy is turned on with empty fields, drop in
-                                    // the Tor/Orbot defaults so the common case is one tap.
-                                    if (wasNone && type != ProxyType.NONE && proxyHost.isBlank()) {
-                                        proxyHost = "127.0.0.1"
-                                        proxyPort = ProxyConfig.TOR_ORBOT_PORT.toString()
-                                    }
-                                }
-                            )
-                        }
+                ChoicePicker(
+                    label = stringResource(R.string.network_proxy_type_label),
+                    choices = listOf(
+                        ProxyType.NONE to stringResource(R.string.network_proxy_type_none),
+                        ProxyType.SOCKS5 to stringResource(R.string.network_proxy_type_socks5),
+                        ProxyType.SOCKS4A to stringResource(R.string.network_proxy_type_socks4a),
+                    ),
+                    current = proxyType,
+                ) { type ->
+                    val wasNone = proxyType == ProxyType.NONE
+                    proxyType = type
+                    proxyPortError = false
+                    // First time a proxy is turned on with empty fields, drop in
+                    // the Tor/Orbot defaults so the common case is one tap.
+                    if (wasNone && type != ProxyType.NONE && proxyHost.isBlank()) {
+                        proxyHost = "127.0.0.1"
+                        proxyPort = ProxyConfig.TOR_ORBOT_PORT.toString()
                     }
                 }
 
@@ -1612,39 +1496,12 @@ fun NetworkEditScreen(
 
             CardSection(stringResource(R.string.network_section_encoding), visible = shown(NetEditSection.ENCODING)) {
                 val encodingText = EncodingHelper.ENCODING_DISPLAY_NAMES[encoding] ?: encoding
-                ExposedDropdownMenuBox(
-                    expanded = encodingExpanded,
-                    onExpandedChange = { encodingExpanded = it }
-                ) {
-                    Box(Modifier.dropdownSemantics(stringResource(R.string.network_encoding_label), encodingText, encodingExpanded) { encodingExpanded = !encodingExpanded }) {
-                        OutlinedTextField(
-                            value = encodingText,
-                            onValueChange = {},
-                            readOnly = true,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
-                                .dpadActivate { encodingExpanded = !encodingExpanded },
-                            label = { Text(stringResource(R.string.network_encoding_label)) },
-                            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = encodingExpanded) }
-                        )
-                    }
-                    ExposedDropdownMenu(
-                        expanded = encodingExpanded,
-                        onDismissRequest = { encodingExpanded = false }
-                    ) {
-                        EncodingHelper.ENCODING_DISPLAY_NAMES.forEach { (key, label) ->
-                            ChoiceMenuItem(
-                                text = { Text(label) },
-                                selected = encoding == key,
-                                onClick = {
-                                    encoding = key
-                                    encodingExpanded = false
-                                }
-                            )
-                        }
-                    }
-                }
+                ChoicePicker(
+                    label = stringResource(R.string.network_encoding_label),
+                    choices = EncodingHelper.ENCODING_DISPLAY_NAMES.map { (key, label) -> key to label },
+                    current = encoding,
+                    shown = encodingText,
+                ) { encoding = it }
                 Text(
                     when (encoding) {
                         "auto" -> stringResource(R.string.network_encoding_auto_desc)

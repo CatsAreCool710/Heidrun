@@ -661,42 +661,19 @@ internal fun SectionTitle(t: String, modifier: Modifier = Modifier) {
     Heading(t, modifier = modifier, style = MaterialTheme.typography.titleMedium, fontWeight = null)
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun LanguagePicker(currentCode: String?, onPick: (String) -> Unit) {
-    var expanded by remember { mutableStateOf(false) }
     val languages = com.boxlabs.hexdroid.ui.SUPPORTED_LANGUAGES
     val systemLabel = stringResource(R.string.setting_lang_system)
-    val currentLabel = languages.firstOrNull { it.code == currentCode }?.nativeName ?: systemLabel
-    val currentSpoken = languages.firstOrNull { it.code == currentCode }?.spokenName
-        ?: androidx.compose.ui.text.AnnotatedString(systemLabel)
-
-    ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = !expanded }) {
-        Box(Modifier.dropdownSemantics(stringResource(R.string.welcome_language_label), currentSpoken, expanded) { expanded = !expanded }) {
-            OutlinedTextField(
-                value = currentLabel,
-                onValueChange = {},
-                readOnly = true,
-                label = { Text(stringResource(R.string.welcome_language_label)) },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .focusHighlight(RoundedCornerShape(4.dp))
-                    // D-pad path: the anchor opens its menu from a tap detector, so a
-                    // remote or keyboard select needs to toggle the menu explicitly.
-                    .dpadActivate { expanded = !expanded }
-                    .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
-            )
-        }
-        ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-            for (lang in languages) {
-                ChoiceMenuItem(
-                    text = { Text(lang.spokenName) },
-                    selected = lang.code == currentCode,
-                    onClick = { onPick(lang.code); expanded = false }
-                )
-            }
-        }
-    }
+    val current = languages.firstOrNull { it.code == currentCode }
+    // Each name is read in its own language; the field shows it as written there.
+    AnnotatedChoicePicker(
+        label = stringResource(R.string.welcome_language_label),
+        choices = languages.map { it.code to it.spokenName },
+        current = currentCode,
+        shown = current?.nativeName ?: systemLabel,
+        spoken = current?.spokenName ?: androidx.compose.ui.text.AnnotatedString(systemLabel),
+    ) { code -> if (code != null) onPick(code) }
 }
 
 /**
@@ -888,10 +865,8 @@ internal fun ThemeColorPicker(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun ThemePicker(current: ThemeMode, onPick: (ThemeMode) -> Unit) {
-    var expanded by remember { mutableStateOf(false) }
     val label = when (current) {
         ThemeMode.DARK -> stringResource(R.string.theme_dark)
         ThemeMode.LIGHT -> stringResource(R.string.theme_light)
@@ -901,36 +876,23 @@ internal fun ThemePicker(current: ThemeMode, onPick: (ThemeMode) -> Unit) {
         ThemeMode.HIGH_CONTRAST_LIGHT -> stringResource(R.string.theme_high_contrast_light)
         ThemeMode.SYSTEM -> stringResource(R.string.theme_system_default)
     }
-
-    ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = !expanded }) {
-        Box(Modifier.dropdownSemantics(stringResource(R.string.theme_label), label, expanded) { expanded = !expanded }) {
-            OutlinedTextField(
-                value = label,
-                onValueChange = {},
-                readOnly = true,
-                label = { Text(stringResource(R.string.theme_label)) },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .focusHighlight(RoundedCornerShape(4.dp))
-                    // D-pad path: the anchor opens its menu from a tap detector, so a
-                    // remote or keyboard select needs to toggle the menu explicitly.
-                    .dpadActivate { expanded = !expanded }
-                    .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
-            )
-        }
-        ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-            ChoiceMenuItem(text = { Text(stringResource(R.string.theme_dark)) }, selected = current == ThemeMode.DARK, onClick = { onPick(ThemeMode.DARK); expanded = false })
-            ChoiceMenuItem(text = { Text(stringResource(R.string.theme_light)) }, selected = current == ThemeMode.LIGHT, onClick = { onPick(ThemeMode.LIGHT); expanded = false })
-            ChoiceMenuItem(text = { Text(stringResource(R.string.settings_matrix_theme)) }, selected = current == ThemeMode.MATRIX, onClick = { onPick(ThemeMode.MATRIX); expanded = false })
-            ChoiceMenuItem(text = { Text(stringResource(R.string.theme_terminal)) }, selected = current == ThemeMode.TERMINAL, onClick = { onPick(ThemeMode.TERMINAL); expanded = false })
-            ChoiceMenuItem(text = { Text(stringResource(R.string.theme_high_contrast_dark)) }, selected = current == ThemeMode.HIGH_CONTRAST_DARK, onClick = { onPick(ThemeMode.HIGH_CONTRAST_DARK); expanded = false })
-            ChoiceMenuItem(text = { Text(stringResource(R.string.theme_high_contrast_light)) }, selected = current == ThemeMode.HIGH_CONTRAST_LIGHT, onClick = { onPick(ThemeMode.HIGH_CONTRAST_LIGHT); expanded = false })
-            ChoiceMenuItem(text = { Text(stringResource(R.string.settings_system_default)) }, selected = current == ThemeMode.SYSTEM, onClick = { onPick(ThemeMode.SYSTEM); expanded = false })
-        }
-    }
+    ChoicePicker(
+        label = stringResource(R.string.theme_label),
+        choices = listOf(
+            ThemeMode.DARK to stringResource(R.string.theme_dark),
+            ThemeMode.LIGHT to stringResource(R.string.theme_light),
+            ThemeMode.MATRIX to stringResource(R.string.settings_matrix_theme),
+            ThemeMode.TERMINAL to stringResource(R.string.theme_terminal),
+            ThemeMode.HIGH_CONTRAST_DARK to stringResource(R.string.theme_high_contrast_dark),
+            ThemeMode.HIGH_CONTRAST_LIGHT to stringResource(R.string.theme_high_contrast_light),
+            ThemeMode.SYSTEM to stringResource(R.string.settings_system_default),
+        ),
+        current = current,
+        shown = label,
+        onPick = onPick,
+    )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun FontPicker(
     fieldLabel: String,
@@ -939,7 +901,6 @@ internal fun FontPicker(
     onPick: (FontChoice) -> Unit,
     onPickCustom: (() -> Unit)? = null
 ) {
-    var expanded by remember { mutableStateOf(false) }
     val currentLabel = when (current) {
         FontChoice.OPEN_SANS -> "Open Sans"
         FontChoice.INTER -> "Inter"
@@ -947,77 +908,34 @@ internal fun FontPicker(
         FontChoice.ATKINSON_HYPERLEGIBLE -> stringResource(R.string.font_atkinson)
         FontChoice.CUSTOM -> customFontName ?: stringResource(R.string.theme_colour_custom)
     }
-
-    ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = !expanded }) {
-        Box(Modifier.dropdownSemantics(fieldLabel, currentLabel, expanded) { expanded = !expanded }) {
-            OutlinedTextField(
-                value = currentLabel,
-                onValueChange = {},
-                readOnly = true,
-                label = { Text(fieldLabel) },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .focusHighlight(RoundedCornerShape(4.dp))
-                    // D-pad path: the anchor opens its menu from a tap detector, so a
-                    // remote or keyboard select needs to toggle the menu explicitly.
-                    .dpadActivate { expanded = !expanded }
-                    .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
-            )
-        }
-        ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-            // Open Sans is the default UI font.
-            ChoiceMenuItem(text = { Text(stringResource(R.string.font_open_sans)) }, selected = current == FontChoice.OPEN_SANS, onClick = { onPick(FontChoice.OPEN_SANS); expanded = false })
-            ChoiceMenuItem(text = { Text(stringResource(R.string.font_inter)) }, selected = current == FontChoice.INTER, onClick = { onPick(FontChoice.INTER); expanded = false })
-            ChoiceMenuItem(text = { Text(stringResource(R.string.font_monospace)) }, selected = current == FontChoice.MONOSPACE, onClick = { onPick(FontChoice.MONOSPACE); expanded = false })
-            ChoiceMenuItem(text = { Text(stringResource(R.string.font_atkinson)) }, selected = current == FontChoice.ATKINSON_HYPERLEGIBLE, onClick = { onPick(FontChoice.ATKINSON_HYPERLEGIBLE); expanded = false })
-            if (onPickCustom != null) {
-                ChoiceMenuItem(
-                    text = { Text(stringResource(R.string.settings_custom_font)) },
-                    selected = current == FontChoice.CUSTOM,
-                    onClick = {
-                        expanded = false
-                        onPickCustom()
-                    }
-                )
-            }
-        }
-    }
+    // Open Sans is the default UI font. A custom font is picked as a file, not set directly.
+    ChoicePicker(
+        label = fieldLabel,
+        choices = listOfNotNull(
+            FontChoice.OPEN_SANS to stringResource(R.string.font_open_sans),
+            FontChoice.INTER to stringResource(R.string.font_inter),
+            FontChoice.MONOSPACE to stringResource(R.string.font_monospace),
+            FontChoice.ATKINSON_HYPERLEGIBLE to stringResource(R.string.font_atkinson),
+            if (onPickCustom != null) FontChoice.CUSTOM to stringResource(R.string.settings_custom_font) else null,
+        ),
+        current = current,
+        shown = currentLabel,
+    ) { choice -> if (choice == FontChoice.CUSTOM) onPickCustom?.invoke() else onPick(choice) }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun ChatFontStylePicker(current: ChatFontStyle, onPick: (ChatFontStyle) -> Unit) {
-    var expanded by remember { mutableStateOf(false) }
-    val currentLabel = when (current) {
-        ChatFontStyle.REGULAR -> stringResource(R.string.style_regular)
-        ChatFontStyle.BOLD -> stringResource(R.string.style_bold)
-        ChatFontStyle.ITALIC -> stringResource(R.string.style_italic)
-        ChatFontStyle.BOLD_ITALIC -> stringResource(R.string.style_bold_italic)
-    }
-
-    ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = !expanded }) {
-        Box(Modifier.dropdownSemantics(stringResource(R.string.chat_font_style), currentLabel, expanded) { expanded = !expanded }) {
-            OutlinedTextField(
-                value = currentLabel,
-                onValueChange = {},
-                readOnly = true,
-                label = { Text(stringResource(R.string.chat_font_style)) },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .focusHighlight(RoundedCornerShape(4.dp))
-                    // D-pad path: the anchor opens its menu from a tap detector, so a
-                    // remote or keyboard select needs to toggle the menu explicitly.
-                    .dpadActivate { expanded = !expanded }
-                    .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
-            )
-        }
-        ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-            ChoiceMenuItem(text = { Text(stringResource(R.string.style_regular)) }, selected = current == ChatFontStyle.REGULAR, onClick = { onPick(ChatFontStyle.REGULAR); expanded = false })
-            ChoiceMenuItem(text = { Text(stringResource(R.string.style_bold)) }, selected = current == ChatFontStyle.BOLD, onClick = { onPick(ChatFontStyle.BOLD); expanded = false })
-            ChoiceMenuItem(text = { Text(stringResource(R.string.style_italic)) }, selected = current == ChatFontStyle.ITALIC, onClick = { onPick(ChatFontStyle.ITALIC); expanded = false })
-            ChoiceMenuItem(text = { Text(stringResource(R.string.style_bold_italic)) }, selected = current == ChatFontStyle.BOLD_ITALIC, onClick = { onPick(ChatFontStyle.BOLD_ITALIC); expanded = false })
-        }
-    }
+    ChoicePicker(
+        label = stringResource(R.string.chat_font_style),
+        choices = listOf(
+            ChatFontStyle.REGULAR to stringResource(R.string.style_regular),
+            ChatFontStyle.BOLD to stringResource(R.string.style_bold),
+            ChatFontStyle.ITALIC to stringResource(R.string.style_italic),
+            ChatFontStyle.BOLD_ITALIC to stringResource(R.string.style_bold_italic),
+        ),
+        current = current,
+        onPick = onPick,
+    )
 }
 
 /** Sample of how a chat line will look with the chosen brackets and colour. */
@@ -1050,136 +968,44 @@ internal fun ChatFormatPreview(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun TimestampStylePicker(current: TimestampStyle, onPick: (TimestampStyle) -> Unit) {
-    var expanded by remember { mutableStateOf(false) }
     // Show the brackets themselves rather than naming them, since the name of a
     // bracket is less recognisable than the bracket.
     fun label(style: TimestampStyle): String =
         if (style == TimestampStyle.NONE) "12:34:56" else "${style.open}12:34:56${style.close}"
-
-    ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = !expanded }) {
-        Box(Modifier.dropdownSemantics(stringResource(R.string.setting_timestamp_style), label(current), expanded) { expanded = !expanded }) {
-            OutlinedTextField(
-                value = label(current),
-                onValueChange = {},
-                readOnly = true,
-                label = { Text(stringResource(R.string.setting_timestamp_style)) },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .focusHighlight(RoundedCornerShape(4.dp))
-                    .dpadActivate { expanded = !expanded }
-                    .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
-            )
-        }
-        ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-            TimestampStyle.values().forEach { style ->
-                ChoiceMenuItem(
-                    text = { Text(label(style)) },
-                    selected = current == style,
-                    onClick = { onPick(style); expanded = false },
-                )
-            }
-        }
-    }
+    ChoicePicker(
+        label = stringResource(R.string.setting_timestamp_style),
+        choices = TimestampStyle.values().map { it to label(it) },
+        current = current,
+        onPick = onPick,
+    )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun NickStylePicker(current: NickStyle, onPick: (NickStyle) -> Unit) {
-    var expanded by remember { mutableStateOf(false) }
-    fun label(style: NickStyle): String = "${style.open}nick${style.close}"
-
-    ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = !expanded }) {
-        Box(Modifier.dropdownSemantics(stringResource(R.string.setting_nick_style), label(current), expanded) { expanded = !expanded }) {
-            OutlinedTextField(
-                value = label(current),
-                onValueChange = {},
-                readOnly = true,
-                label = { Text(stringResource(R.string.setting_nick_style)) },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .focusHighlight(RoundedCornerShape(4.dp))
-                    .dpadActivate { expanded = !expanded }
-                    .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
-            )
-        }
-        ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-            NickStyle.values().forEach { style ->
-                ChoiceMenuItem(
-                    text = { Text(label(style)) },
-                    selected = current == style,
-                    onClick = { onPick(style); expanded = false },
-                )
-            }
-        }
-    }
+    ChoicePicker(
+        label = stringResource(R.string.setting_nick_style),
+        choices = NickStyle.values().map { it to "${it.open}nick${it.close}" },
+        current = current,
+        onPick = onPick,
+    )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun VibrateIntensityPicker(current: VibrateIntensity, onPick: (VibrateIntensity) -> Unit) {
-    var expanded by remember { mutableStateOf(false) }
-    val label = when (current) {
-        VibrateIntensity.LOW -> stringResource(R.string.vibration_low)
-        VibrateIntensity.MEDIUM -> stringResource(R.string.vibration_medium)
-        VibrateIntensity.HIGH -> stringResource(R.string.vibration_high)
-    }
-
-    ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = !expanded }) {
-        Box(Modifier.dropdownSemantics(stringResource(R.string.vibration_intensity), label, expanded) { expanded = !expanded }) {
-            OutlinedTextField(
-                value = label,
-                onValueChange = {},
-                readOnly = true,
-                label = { Text(stringResource(R.string.vibration_intensity)) },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .focusHighlight(RoundedCornerShape(4.dp))
-                    // D-pad path: the anchor opens its menu from a tap detector, so a
-                    // remote or keyboard select needs to toggle the menu explicitly.
-                    .dpadActivate { expanded = !expanded }
-                    .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
-            )
-        }
-        ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-            ChoiceMenuItem(text = { Text(stringResource(R.string.vibration_low)) }, selected = current == VibrateIntensity.LOW, onClick = { onPick(VibrateIntensity.LOW); expanded = false })
-            ChoiceMenuItem(text = { Text(stringResource(R.string.vibration_medium)) }, selected = current == VibrateIntensity.MEDIUM, onClick = { onPick(VibrateIntensity.MEDIUM); expanded = false })
-            ChoiceMenuItem(text = { Text(stringResource(R.string.vibration_high)) }, selected = current == VibrateIntensity.HIGH, onClick = { onPick(VibrateIntensity.HIGH); expanded = false })
-        }
-    }
+    ChoicePicker(
+        label = stringResource(R.string.vibration_intensity),
+        choices = listOf(
+            VibrateIntensity.LOW to stringResource(R.string.vibration_low),
+            VibrateIntensity.MEDIUM to stringResource(R.string.vibration_medium),
+            VibrateIntensity.HIGH to stringResource(R.string.vibration_high),
+        ),
+        current = current,
+        onPick = onPick,
+    )
 }
 
-/** Dropdown of [choices], each value paired with its label; the field shows [current]'s label. */
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-internal fun <T> ChoicePicker(label: String, choices: List<Pair<T, String>>, current: T, modifier: Modifier = Modifier, onPick: (T) -> Unit) {
-    var expanded by remember { mutableStateOf(false) }
-
-    val currentText = choices.firstOrNull { it.first == current }?.second.orEmpty()
-    ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = !expanded }) {
-        Box(modifier.dropdownSemantics(label, currentText, expanded) { expanded = !expanded }) {
-            OutlinedTextField(
-                value = currentText,
-                onValueChange = {},
-                readOnly = true,
-                label = { Text(label) },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .focusHighlight(RoundedCornerShape(4.dp))
-                    // D-pad path, as in VibrateIntensityPicker.
-                    .dpadActivate { expanded = !expanded }
-                    .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
-            )
-        }
-        ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-            for ((value, text) in choices) {
-                ChoiceMenuItem(text = { Text(text) }, selected = current == value, onClick = { onPick(value); expanded = false })
-            }
-        }
-    }
-}
 
 /**
  * Three-way Tight / Normal / Relaxed selector, shared by the chat line spacing and font

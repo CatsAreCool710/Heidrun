@@ -129,7 +129,6 @@ fun WelcomeScreen(
         SUPPORTED_LANGUAGES.firstOrNull { it.code == selectedLang }?.spokenName
             ?: androidx.compose.ui.text.AnnotatedString("English")
     }
-    var langMenu by remember { mutableStateOf(false) }
     val welcomeTitle = stringResource(R.string.welcome_title)
     // Continue, from its button or the keyboard's Done: check the nick, then go on.
     val submit = {
@@ -186,49 +185,15 @@ fun WelcomeScreen(
 
                     Spacer(Modifier.height(32.dp))
 
-                    Text(
-                        text = stringResource(R.string.welcome_language_label),
-                        style = MaterialTheme.typography.titleSmall,
-                        modifier = Modifier.fillMaxWidth()
-                    )
-                    Spacer(Modifier.height(8.dp))
-
-                    // A menu rather than an inline list
-                    ExposedDropdownMenuBox(
-                        expanded = langMenu,
-                        onExpandedChange = { langMenu = !langMenu },
-                    ) {
-                        Box(Modifier.dropdownSemantics(stringResource(R.string.welcome_language_label), selectedSpoken, langMenu) { langMenu = !langMenu }) {
-                            OutlinedTextField(
-                                value = selectedName,
-                                onValueChange = {},
-                                readOnly = true,
-                                singleLine = true,
-                                trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = langMenu) },
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .tvInitialFocus()
-                                    .focusHighlight(RoundedCornerShape(4.dp))
-                                    .dpadActivate { langMenu = !langMenu }
-                                    .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
-                            )
-                        }
-                        ExposedDropdownMenu(
-                            expanded = langMenu,
-                            onDismissRequest = { langMenu = false },
-                        ) {
-                            SUPPORTED_LANGUAGES.forEach { lang ->
-                                ChoiceMenuItem(
-                                    text = { Text(lang.spokenName) },
-                                    selected = lang.code == selectedLang,
-                                    onClick = {
-                                        selectedLang = lang.code
-                                        langMenu = false
-                                    },
-                                )
-                            }
-                        }
-                    }
+                    // A menu rather than an inline list; each language's name is read in that language.
+                    AnnotatedChoicePicker(
+                        label = stringResource(R.string.welcome_language_label),
+                        choices = SUPPORTED_LANGUAGES.map { it.code to it.spokenName },
+                        current = selectedLang,
+                        shown = selectedName,
+                        spoken = selectedSpoken,
+                        tvFirstFocus = true,
+                    ) { selectedLang = it }
 
                     Spacer(Modifier.height(24.dp))
 

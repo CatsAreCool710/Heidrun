@@ -34,6 +34,8 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -118,6 +120,70 @@ fun <T> RadioGroup(choices: List<Choice<T>>, selected: T, onSelect: (T) -> Unit,
             ) {
                 RadioButton(selected = c.value == selected, onClick = null, modifier = Modifier.minimumInteractiveComponentSize())
                 RowText(c.label, c.description, null, true, Modifier.padding(start = 8.dp))
+            }
+        }
+    }
+}
+
+/**
+ * One of several choices, picked from a drop-down: the field shows [current]'s label, or [shown],
+ * and is read as a drop-down with its value, expanded or collapsed. A remote or keyboard opens it
+ * too. Each item says whether it's the one chosen.
+ */
+@Composable
+internal fun <T> ChoicePicker(
+    label: String,
+    choices: List<Pair<T, String>>,
+    current: T,
+    modifier: Modifier = Modifier,
+    shown: String? = null,
+    tvFirstFocus: Boolean = false,
+    onPick: (T) -> Unit,
+) = AnnotatedChoicePicker(label, choices.map { it.first to androidx.compose.ui.text.AnnotatedString(it.second) }, current, modifier, shown, null, tvFirstFocus, onPick)
+
+/**
+ * [ChoicePicker] whose labels carry spans, such as each language's name read in that language.
+ * [spoken] is what a screen reader says for the field's value, when it differs from [shown].
+ */
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+@Composable
+internal fun <T> AnnotatedChoicePicker(
+    label: String,
+    choices: List<Pair<T, androidx.compose.ui.text.AnnotatedString>>,
+    current: T,
+    modifier: Modifier = Modifier,
+    shown: String? = null,
+    spoken: androidx.compose.ui.text.AnnotatedString? = null,
+    tvFirstFocus: Boolean = false,
+    onPick: (T) -> Unit,
+) {
+    var expanded by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(false) }
+    val currentLabel = choices.firstOrNull { it.first == current }?.second
+    val currentText = shown ?: currentLabel?.text.orEmpty()
+    androidx.compose.material3.ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = !expanded }) {
+        val semantics = if (spoken != null) Modifier.dropdownSemantics(label, spoken, expanded) { expanded = !expanded }
+        else Modifier.dropdownSemantics(label, currentText, expanded) { expanded = !expanded }
+        androidx.compose.foundation.layout.Box(modifier.then(semantics)) {
+            androidx.compose.material3.OutlinedTextField(
+                value = currentText,
+                onValueChange = {},
+                readOnly = true,
+                label = { Text(label) },
+                // The arrow shows it opens a list; screen readers hear that from the drop-down role.
+                trailingIcon = { androidx.compose.material3.ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .then(if (tvFirstFocus) Modifier.tvInitialFocus() else Modifier)
+                    .focusHighlight(RoundedCornerShape(4.dp))
+                    // The anchor opens its menu from a tap detector, so a remote or keyboard
+                    // select toggles it here.
+                    .dpadActivate { expanded = !expanded }
+                    .menuAnchor(androidx.compose.material3.ExposedDropdownMenuAnchorType.PrimaryNotEditable)
+            )
+        }
+        ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+            for ((value, text) in choices) {
+                ChoiceMenuItem(text = { Text(text) }, selected = current == value, onClick = { expanded = false; onPick(value) })
             }
         }
     }

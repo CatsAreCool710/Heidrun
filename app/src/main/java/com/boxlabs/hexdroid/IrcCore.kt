@@ -2223,7 +2223,11 @@ class IrcClient(val config: IrcConfig) {
             send(IrcEvent.ServerText("*** " + tr(R.string.core_using_encoding, config.encoding)))
         }
 
-        suspend fun writeLine(line: String) = withContext(Dispatchers.IO) {
+        suspend fun writeLine(unsafe: String) = withContext(Dispatchers.IO) {
+            // Registration, PONG and the nick-reclaim retries come here without sendLine's
+            // cleaning, and carry the nick, real name and server password, which an imported
+            // backup could hold with a line break in: one line only, always.
+            val line = unsafe.replace("\r", "").replace("\n", " ").replace("\u0000", "")
             // Raw log, outgoing. Hooked here rather than in sendRaw so lines that bypass
             // the outbound queue (registration, PONG, the nick-reclaim retries) are logged
             val redacted = redactRawLine(line)

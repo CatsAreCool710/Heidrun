@@ -425,6 +425,17 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
                 else -> commandEvents.trySend(IrcEvent.ServerText(tr(R.string.core_usage_persistence)))
             }
         }
+        "bot" -> {
+            // Bot mode: mark ourselves a bot with the user mode the server's BOT token names.
+            val arg = parts.getOrNull(1)?.lowercase(Locale.ROOT)
+            val letter = botModeChar
+            when {
+                letter == null -> commandEvents.trySend(IrcEvent.ServerText(tr(R.string.core_no_bot_mode)))
+                arg == "on" -> sendRaw("MODE $currentNick +$letter")
+                arg == "off" -> sendRaw("MODE $currentNick -$letter")
+                else -> commandEvents.trySend(IrcEvent.ServerText(tr(R.string.core_usage_bot)))
+            }
+        }
         "setname" -> {
             // IRCv3 SETNAME: change your own realname (requires setname CAP).
             val newRealname = parts.drop(1).joinToString(" ").trim()

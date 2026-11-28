@@ -1420,6 +1420,8 @@
     <string name="core_persistence_off">オフ</string>
     <string name="core_persistence_default">サーバーの既定</string>
     <string name="core_no_persistence">このサーバーはクライアントなしの接続維持に対応していません (draft/persistence)。</string>
+    <string name="core_no_bot_mode">このサーバーにはボットモードがありません。</string>
+    <string name="core_usage_bot">使い方: /bot on | off</string>
     <string name="core_usage_persistence">使い方: /persistence [on|off|default]</string>
     <string name="irc_link_title">IRC リンクを開きますか?</string>
     <string name="irc_link_join">%2$s の %1$s に参加しますか?</string>
@@ -2296,6 +2298,7 @@
     <string name="cmd_bnc">/bouncerserv の別名</string>
     <string name="cmd_setname">再接続せずに本名を変更します (SETNAME cap)</string>
     <string name="cmd_persistence">クライアントがなくてもサーバーが接続を保つかを表示・設定 (Ergo)</string>
+    <string name="cmd_bot">サーバーにボットモードがあるとき、自分をボットとして示す／やめる</string>
     <string name="cmd_age">変更された +AGE の身元を確認: pending、trust、reject</string>
     <string name="cmd_agm_key">+AGM 暗号鍵の作成・設定・削除・表示</string>
     <string name="cmd_flip">ちゃぶ台返し</string>

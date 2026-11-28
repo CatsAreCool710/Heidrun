@@ -228,6 +228,7 @@ internal val IRC_COMMANDS = listOf(
 
     // IRCv3
     IrcCommand("setname", "/setname <realname>", R.string.cmd_setname),
+    IrcCommand("bot", "/bot on | off", R.string.cmd_bot),
     IrcCommand("persistence", "/persistence [on | off | default]", R.string.cmd_persistence),
     IrcCommand("markread", "/markread [target] [timestamp]", R.string.cmd_markread),
     IrcCommand("monitor", "/monitor +nick | -nick | C | L | S", R.string.cmd_monitor),

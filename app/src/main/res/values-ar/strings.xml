@@ -1420,6 +1420,8 @@
     <string name="core_persistence_off">معطّل</string>
     <string name="core_persistence_default">الافتراضي للخادم</string>
     <string name="core_no_persistence">هذا الخادم لا يتيح البقاء متصلاً دون عميل (draft/persistence).</string>
+    <string name="core_no_bot_mode">لا يدعم هذا الخادم وضع البوت.</string>
+    <string name="core_usage_bot">الاستخدام: ‎/bot on | off</string>
     <string name="core_usage_persistence">الاستخدام: ‎/persistence [on|off|default]</string>
     <string name="irc_link_title">فتح رابط IRC؟</string>
     <string name="irc_link_join">الانضمام إلى %1$s على %2$s؟</string>
@@ -2296,6 +2298,7 @@
     <string name="cmd_bnc">اختصار لـ ‎/bouncerserv</string>
     <string name="cmd_setname">يغيّر اسمك الحقيقي دون إعادة اتصال (قدرة SETNAME)</string>
     <string name="cmd_persistence">عرض أو ضبط ما إذا كان الخادم يبقيك متصلاً دون أي عميل (Ergo)</string>
+    <string name="cmd_bot">عرّف نفسك بوتًا أو ألغِ ذلك، حيث يدعم الخادم وضع البوت</string>
     <string name="cmd_age">مراجعة هويات +AGE التي تغيّرت: معلّقة أو ثقة أو رفض</string>
     <string name="cmd_agm_key">إنشاء مفتاح تشفير +AGM أو ضبطه أو مسحه أو عرضه</string>
     <string name="cmd_flip">اقلب الطاولة</string>

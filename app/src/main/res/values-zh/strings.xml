@@ -1420,6 +1420,8 @@
     <string name="core_persistence_off">关</string>
     <string name="core_persistence_default">服务器默认</string>
     <string name="core_no_persistence">此服务器不支持无客户端时保持连接 (draft/persistence)。</string>
+    <string name="core_no_bot_mode">此服务器没有机器人模式。</string>
+    <string name="core_usage_bot">用法：/bot on | off</string>
     <string name="core_usage_persistence">用法：/persistence [on|off|default]</string>
     <string name="irc_link_title">打开 IRC 链接？</string>
     <string name="irc_link_join">加入 %2$s 上的 %1$s？</string>
@@ -2296,6 +2298,7 @@
     <string name="cmd_bnc">/bouncerserv 的别名</string>
     <string name="cmd_setname">无需重连即可更改真实姓名（SETNAME 能力）</string>
     <string name="cmd_persistence">查看或设置没有客户端时服务器是否保持你在线 (Ergo)</string>
+    <string name="cmd_bot">在服务器支持机器人模式时，将自己标记为机器人或取消标记</string>
     <string name="cmd_age">查看已更改的 +AGE 身份：pending、trust 或 reject</string>
     <string name="cmd_agm_key">生成、设置、清除或查看 +AGM 加密密钥</string>
     <string name="cmd_flip">掀桌子</string>

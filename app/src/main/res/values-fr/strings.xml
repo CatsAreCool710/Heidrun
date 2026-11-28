@@ -1420,6 +1420,8 @@
     <string name="core_persistence_off">désactivé</string>
     <string name="core_persistence_default">la valeur par défaut du serveur</string>
     <string name="core_no_persistence">Ce serveur ne propose pas de rester connecté sans client (draft/persistence).</string>
+    <string name="core_no_bot_mode">Ce serveur n\'a pas de mode bot.</string>
+    <string name="core_usage_bot">Utilisation : /bot on | off</string>
     <string name="core_usage_persistence">Utilisation : /persistence [on|off|default]</string>
     <string name="irc_link_title">Ouvrir le lien IRC ?</string>
     <string name="irc_link_join">Rejoindre %1$s sur %2$s ?</string>
@@ -2296,6 +2298,7 @@
     <string name="cmd_bnc">Alias de /bouncerserv</string>
     <string name="cmd_setname">Change votre nom réel sans reconnexion (cap SETNAME)</string>
     <string name="cmd_persistence">Voir ou choisir si le serveur vous garde connecté sans client (Ergo)</string>
+    <string name="cmd_bot">Vous signaler comme bot, ou non, si le serveur a un mode bot</string>
     <string name="cmd_age">Examiner les identités +AGE modifiées : pending, trust ou reject</string>
     <string name="cmd_agm_key">Créer, définir, effacer ou afficher une clé de chiffrement +AGM</string>
     <string name="cmd_flip">Renverser une table</string>

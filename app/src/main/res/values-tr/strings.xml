@@ -1420,6 +1420,8 @@
     <string name="core_persistence_off">kapalı</string>
     <string name="core_persistence_default">sunucu varsayılanı</string>
     <string name="core_no_persistence">Bu sunucu istemci olmadan bağlı kalmayı sunmuyor (draft/persistence).</string>
+    <string name="core_no_bot_mode">Bu sunucuda bot modu yok.</string>
+    <string name="core_usage_bot">Kullanım: /bot on | off</string>
     <string name="core_usage_persistence">Kullanım: /persistence [on|off|default]</string>
     <string name="irc_link_title">IRC bağlantısı açılsın mı?</string>
     <string name="irc_link_join">%2$s üzerinde %1$s kanalına katılınsın mı?</string>
@@ -2296,6 +2298,7 @@
     <string name="cmd_bnc">/bouncerserv için takma ad</string>
     <string name="cmd_setname">Yeniden bağlanmadan gerçek adınızı değiştirir (SETNAME cap)</string>
     <string name="cmd_persistence">Sunucunun istemci yokken sizi bağlı tutup tutmayacağını göster veya ayarla (Ergo)</string>
+    <string name="cmd_bot">Sunucuda bot modu varsa kendinizi bot olarak işaretleyin ya da kaldırın</string>
     <string name="cmd_age">Değişen +AGE kimliklerini incele: pending, trust veya reject</string>
     <string name="cmd_agm_key">+AGM şifreleme anahtarı oluştur, ayarla, temizle veya göster</string>
     <string name="cmd_flip">Masayı devir</string>

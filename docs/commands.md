@@ -243,6 +243,7 @@ What Heydrun itself does with each is in [ZNC](znc.md), [soju](soju.md) and [Erg
 | Command | What it does |
 | --- | --- |
 | `/setname <realname>` | Change your realname without reconnecting (SETNAME cap) |
+| `/bot on\|off` | Mark yourself as a bot, or not, on a server with bot mode, so other clients can show it. Scripts that answer for you can use it. Heydrun uses the mode letter the server names, usually `B` |
 | `/persistence [on\|off\|default]` | On Ergo, show whether the server keeps you connected while no app is (always-on), or set it. `default` follows the server's own setting. See [Ergo](ergo.md) |
 | `/markread [target] [timestamp]` | Mark a buffer as read (IRCv3 read-marker) |
 | `/monitor +nick \| -nick \| C \| L \| S` | Watch for nicks coming online (IRCv3 MONITOR) |

@@ -1420,6 +1420,8 @@
     <string name="core_persistence_off">выкл.</string>
     <string name="core_persistence_default">по умолчанию сервера</string>
     <string name="core_no_persistence">Этот сервер не поддерживает связь без клиента (draft/persistence).</string>
+    <string name="core_no_bot_mode">На этом сервере нет режима бота.</string>
+    <string name="core_usage_bot">Использование: /bot on | off</string>
     <string name="core_usage_persistence">Использование: /persistence [on|off|default]</string>
     <string name="irc_link_title">Открыть ссылку IRC?</string>
     <string name="irc_link_join">Войти в %1$s в сети %2$s?</string>
@@ -2296,6 +2298,7 @@
     <string name="cmd_bnc">То же, что /bouncerserv</string>
     <string name="cmd_setname">Меняет ваше настоящее имя без переподключения (кэп SETNAME)</string>
     <string name="cmd_persistence">Показать или задать, держит ли сервер вас в сети без клиента (Ergo)</string>
+    <string name="cmd_bot">Отметить себя ботом или снять отметку, если на сервере есть режим бота</string>
     <string name="cmd_age">Проверить изменившиеся личности +AGE: pending, trust или reject</string>
     <string name="cmd_agm_key">Создать, задать, удалить или показать ключ шифрования +AGM</string>
     <string name="cmd_flip">Перевернуть стол</string>

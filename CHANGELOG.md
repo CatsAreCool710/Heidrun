@@ -74,7 +74,7 @@ Heydrun's first release under its own name: HexDroid, taken rather too far for s
 - Your messages from other clients arrive through znc.in/self-message, and buffextras' joins, parts and other lines show as the events they were.
 - `/playback` and `/controlpanel` (`/cp`), with hints. The Client ID's use for clientbuffer is explained, and the guide shows how to get push notifications through znc-push and ntfy.
 - On Ergo, a Device name in the network's settings is added to the SASL PLAIN login (account@phone), so Ergo tracks what each device missed while always-on.
-- Set up push notifications, in a ZNC network's settings, points a loaded znc-push module at your UnifiedPush app in one step, with a key only the phone knows. As those pushes aren't encrypted, they say who and where, not the message, unless Show message text in ZNC push, under Push notifications in Settings, IRC, is on; it's off by default, as the text then passes the push server readable, so it's only for a push server you trust or run yourself.
+- Set up push notifications, in a ZNC network's settings, points a loaded znc-push module at your UnifiedPush app in one step, with a key only the phone knows. As those pushes aren't encrypted, they say who and where, not the message, unless Show message text in ZNC push (up to 300 characters), under Push notifications in Settings, IRC, is on; it's off by default, as the text then passes the push server readable, so it's only for a push server you trust or run yourself.
 
 ### soju and Ergo
 - soju: manage its networks from the Networks screen, load older messages on demand, search its history, and keep your read position in step with other devices.

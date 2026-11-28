@@ -106,9 +106,19 @@ internal object SettingsJson {
                 hideTopicOnEntry = o.optBoolean("hideTopicOnEntry", false),
                 hideMotdOnConnect = o.optBoolean("hideMotdOnConnect", false),
                 readMessagesAloud = o.optBoolean("readMessagesAloud", true),
-                readEventsAloud = o.optBoolean("readEventsAloud", false),
-                readNoticesAloud = o.optBoolean("readNoticesAloud", true),
-                readServerNoticesAloud = o.optBoolean("readServerNoticesAloud", true),
+                // Saved before there were levels: the events and notice switches, as levels.
+                speechLevels = if (o.has("speechLevels")) {
+                    fail.terrible.dev.heydrun.parseSpeechLevels(o.optString("speechLevels"))
+                } else {
+                    fail.terrible.dev.heydrun.legacySpeechLevels(
+                        readEvents = o.optBoolean("readEventsAloud", false),
+                        eventsOff = o.optJSONArray("speechEventsOff")?.let { a ->
+                            (0 until a.length()).map { i -> a.optString(i) }.toSet()
+                        } ?: emptySet(),
+                        readNotices = o.optBoolean("readNoticesAloud", true),
+                        readServerNotices = o.optBoolean("readServerNoticesAloud", true),
+                    )
+                },
                 readOwnMessagesAloud = o.optBoolean("readOwnMessagesAloud", false),
                 speechOrder = runCatching {
                     fail.terrible.dev.heydrun.SpeechOrder.valueOf(
@@ -296,9 +306,6 @@ internal object SettingsJson {
                 scriptsCanSpeak = o.optBoolean("scriptsCanSpeak", true),
                 collectLinks = o.optBoolean("collectLinks", false),
                 collectOwnLinks = o.optBoolean("collectOwnLinks", false),
-                speechEventsOff = o.optJSONArray("speechEventsOff")?.let { a ->
-                    (0 until a.length()).mapNotNull { i -> a.optString(i).takeIf { it.isNotBlank() } }.toSet()
-                } ?: emptySet(),
                 readTopicOnJoin = o.optBoolean("readTopicOnJoin", false),
                 dndUntilMs = o.optLong("dndUntilMs", 0L).coerceAtLeast(0L),
                 dndAwayNow = o.optBoolean("dndAwayNow", false),
@@ -355,9 +362,7 @@ internal object SettingsJson {
         o.put("hideTopicOnEntry", s.hideTopicOnEntry)
         o.put("hideMotdOnConnect", s.hideMotdOnConnect)
         o.put("readMessagesAloud", s.readMessagesAloud)
-        o.put("readEventsAloud", s.readEventsAloud)
-        o.put("readNoticesAloud", s.readNoticesAloud)
-        o.put("readServerNoticesAloud", s.readServerNoticesAloud)
+        o.put("speechLevels", fail.terrible.dev.heydrun.speechLevelsText(s.speechLevels))
         o.put("readOwnMessagesAloud", s.readOwnMessagesAloud)
         o.put("speechOrder", s.speechOrder.name)
         o.put("speechTime", s.speechTime.name)
@@ -500,7 +505,6 @@ internal object SettingsJson {
         o.put("scriptsCanSpeak", s.scriptsCanSpeak)
         o.put("collectLinks", s.collectLinks)
         o.put("collectOwnLinks", s.collectOwnLinks)
-        o.put("speechEventsOff", JSONArray(s.speechEventsOff.sorted()))
         o.put("readTopicOnJoin", s.readTopicOnJoin)
         o.put("dndUntilMs", s.dndUntilMs)
         o.put("dndAwayNow", s.dndAwayNow)

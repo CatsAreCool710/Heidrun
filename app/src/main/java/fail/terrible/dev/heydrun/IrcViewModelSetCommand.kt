@@ -89,6 +89,10 @@ internal fun IrcViewModel.setCommand(args: String, toggle: Boolean, say: (String
 
     val newValue: Any = when {
         reset -> repo.toSettingsJson(UiSettings()).opt(key) ?: run { say(appContext.getString(R.string.set_unknown, name)); return }
+        // Reading levels change as irssi's do: +JOINS -QUITS, plain names, ALL, NONE or DEFAULT.
+        key == "speechLevels" && !toggle -> changeSpeechLevels(_state.value.settings.speechLevels, value)
+            ?.let { speechLevelsText(it) }
+            ?: run { say(appContext.getString(R.string.set_bad_value, value, snake(key))); return }
         current is Boolean -> when {
             toggle && value.isEmpty() -> !current
             else -> parseBool(value) ?: run { say(appContext.getString(R.string.set_bad_value, value, snake(key))); return }

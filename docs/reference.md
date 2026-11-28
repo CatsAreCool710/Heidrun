@@ -295,4 +295,5 @@ Every setting can also be read and changed by typing a command, as in irssi. Nam
 - `/set group_presence on` changes one. Choices are typed as words, such as `/set speech_engine text_to_speech`.
 - `/set -default group_presence` puts it back to how it started.
 - `/toggle group_presence` turns an on/off setting the other way.
+- `/set speech_levels +JOINS -CRAP` changes what's read aloud, with irssi's level names. See [Screen readers](screen-readers.md) for the names.
 - `/chanset` shows this buffer's own settings: `/chanset speech mentions` (all, mentions, off or default), `/chanset mute on` or a length such as `/chanset mute 8h` (`30m`, `1d`, `1w`), `/chanset highlight word another`, `/chanset typing sound` (off, sound, speak, both or default), and `/chanset pin on`.

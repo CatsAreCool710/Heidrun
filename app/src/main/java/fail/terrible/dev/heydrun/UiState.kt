@@ -304,12 +304,8 @@ data class UiSettings(
     val hideMotdOnConnect: Boolean = false,
     /** The screen reader reads new messages in the open buffer aloud, as announcements. */
     val readMessagesAloud: Boolean = true,
-    /** With [readMessagesAloud], joins, parts, nick changes and other event lines are read too. */
-    val readEventsAloud: Boolean = false,
-    /** Notices from people and services, such as NickServ and ChanServ, are read aloud. */
-    val readNoticesAloud: Boolean = true,
-    /** The server's own notices are read aloud: its connection checks, and an operator's server notices. */
-    val readServerNoticesAloud: Boolean = true,
+    /** With [readMessagesAloud], the kinds of line read aloud, as irssi's message levels; mentions always are. */
+    val speechLevels: Set<SpeechLevel> = DEFAULT_SPEECH_LEVELS,
     /** With [readMessagesAloud], your own messages and actions are read too. */
     val readOwnMessagesAloud: Boolean = false,
     val speechOrder: SpeechOrder = SpeechOrder.NICK_FIRST,
@@ -327,8 +323,6 @@ data class UiSettings(
     val collectLinks: Boolean = false,
     /** With [collectLinks], keep the links you post too. */
     val collectOwnLinks: Boolean = false,
-    /** Kinds of event line (join, part, quit, nick, topic, kick, mode) not read aloud, with events read. */
-    val speechEventsOff: Set<String> = emptySet(),
     /** Read a channel's topic, and who set it, as you join, even with events not read aloud. */
     val readTopicOnJoin: Boolean = false,
     /** When lines come faster than they can be read, read a count instead; mentions still read. Off by default. */

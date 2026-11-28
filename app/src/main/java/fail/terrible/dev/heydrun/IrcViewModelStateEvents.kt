@@ -93,7 +93,7 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
             scriptEvent("INVITE", netId, "", ev.from, fields = mapOf("chan" to ev.channel))
             val serverKey = bufKey(netId, "*server*")
             val line = "* " + appContext.getString(R.string.vm_ev_invited_you, ev.from, ev.channel)
-            append(serverKey, from = null, text = line, timeMs = ev.timeMs, doNotify = false, isLocal = false, isHighlight = true)
+            append(serverKey, from = null, text = line, speechKind = "invite", timeMs = ev.timeMs, doNotify = false, isLocal = false, isHighlight = true)
             alert(
                 AlertEvent.INVITED, netId,
                 title = appContext.getString(R.string.alert_invited_title, ev.from, ev.channel),
@@ -105,7 +105,7 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
             // Also surface in the channel buffer if it already exists (e.g. we were kicked)
             val chanKey = resolveBufferKey(netId, ev.channel)
             if (_state.value.buffers.containsKey(chanKey)) {
-                append(chanKey, from = null, text = "* " + appContext.getString(R.string.vm_invited_here, ev.from), timeMs = ev.timeMs, doNotify = false, isLocal = false)
+                append(chanKey, from = null, text = "* " + appContext.getString(R.string.vm_invited_here, ev.from), speechKind = "invite", timeMs = ev.timeMs, doNotify = false, isLocal = false)
             }
         }
 

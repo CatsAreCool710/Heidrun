@@ -136,20 +136,16 @@ internal fun spokenLine(
 }
 
 /**
- * Whether a live line in the buffer in view is read aloud. [isEvent] is a join, part, quit, nick
- * change, topic, kick or mode, the message of the day, or a note of Heydrun's own (someone away,
- * a changed host): those are read only with events read too. A line with no sender that isn't
- * one, such as a server's or NickServ's notice, is read as a message. A connection alert, a drop
- * or return copied into every buffer, is read whatever the settings, as nothing else tells a
- * blind user the connection has gone.
+ * Whether a live line in the buffer in view is read aloud. [levelRead] is whether its kind is
+ * read, by [UiSettings.speechLevels], or it mentions you. A connection alert, a drop or return
+ * copied into every buffer, is read whatever the settings, as nothing else tells a blind user
+ * the connection has gone.
  */
 internal fun readsAloud(
     settings: UiSettings,
-    from: String?,
     isFromMe: Boolean,
     isConnAlert: Boolean,
-    isEvent: Boolean = from == null,
+    levelRead: Boolean,
 ): Boolean =
     isConnAlert || (settings.readMessagesAloud &&
-        (!isFromMe || settings.readOwnMessagesAloud) &&
-        (!isEvent || settings.readEventsAloud))
+        (!isFromMe || settings.readOwnMessagesAloud) && levelRead)

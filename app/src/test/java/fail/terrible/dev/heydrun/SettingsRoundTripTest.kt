@@ -43,9 +43,13 @@ class SettingsRoundTripTest {
 
     /**
      * Values a setting only takes from the app, not the user: speech's time OFF follows whether
-     * timestamps are shown, so the saved choice is only ever before or after.
+     * timestamps are shown, so the saved choice is only ever before or after. Reading levels
+     * are levels, not any text.
      */
-    private val choices = mapOf<String, Any>("speechTime" to SpeechTime.AFTER)
+    private val choices = mapOf<String, Any>(
+        "speechTime" to SpeechTime.AFTER,
+        "speechLevels" to DEFAULT_SPEECH_LEVELS + SpeechLevel.JOINS,
+    )
 
     /** A value of the same type as [v] that differs from it, or null for a type this test doesn't vary. */
     private fun changed(type: Class<*>, v: Any?): Any? = when {

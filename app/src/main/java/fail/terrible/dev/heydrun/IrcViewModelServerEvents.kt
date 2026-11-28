@@ -549,6 +549,11 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                                 text = scripted?.text ?: ev.text,
                                 doNotify = false,
                                 isMotd = isMotdLine,
+                                speechKind = when (code) {
+                                    "WALLOPS", "GLOBOPS", "LOCOPS", "OPERWALL" -> "wallops"
+                                    "SNOTICE" -> "snotice"
+                                    else -> null
+                                },
                             )
                         }
 

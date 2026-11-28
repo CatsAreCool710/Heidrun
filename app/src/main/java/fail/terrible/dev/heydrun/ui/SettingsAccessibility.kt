@@ -35,6 +35,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import fail.terrible.dev.heydrun.SpeechEngine
+import fail.terrible.dev.heydrun.SpeechLevel
 import fail.terrible.dev.heydrun.actionFor
 import fail.terrible.dev.heydrun.keyFor
 import androidx.compose.runtime.getValue
@@ -137,23 +138,6 @@ item(key = "speech_symbols") {
 item(key = "a11y_hdr_aloud") { SettingsSubheading(stringResource(R.string.a11y_group_aloud)) }
 item(key = "set_67") { SettingToggle(stringResource(R.string.setting_read_messages_aloud), s.readMessagesAloud) { onUpdate { copy(readMessagesAloud = !readMessagesAloud) } } }
 if (s.readMessagesAloud) {
-    item(key = "set_68") {
-        Column(Modifier.fillMaxWidth()) {
-            SettingToggle(stringResource(R.string.setting_read_events_aloud), s.readEventsAloud) { onUpdate { copy(readEventsAloud = !readEventsAloud) } }
-            Text(stringResource(R.string.setting_read_events_aloud_desc), style = MaterialTheme.typography.bodySmall)
-        }
-    }
-    // Services talk in notices, so these are on whether or not events are read.
-    item(key = "read_notices") {
-        SettingToggle(stringResource(R.string.setting_read_notices_aloud), s.readNoticesAloud, description = stringResource(R.string.setting_read_notices_aloud_desc)) {
-            onUpdate { copy(readNoticesAloud = !readNoticesAloud) }
-        }
-    }
-    item(key = "read_server_notices") {
-        SettingToggle(stringResource(R.string.setting_read_server_notices_aloud), s.readServerNoticesAloud, description = stringResource(R.string.setting_read_server_notices_aloud_desc)) {
-            onUpdate { copy(readServerNoticesAloud = !readServerNoticesAloud) }
-        }
-    }
     item(key = "set_69") { SettingToggle(stringResource(R.string.setting_read_own_messages_aloud), s.readOwnMessagesAloud) { onUpdate { copy(readOwnMessagesAloud = !readOwnMessagesAloud) } } }
     item(key = "speech_busy") {
         Column(Modifier.fillMaxWidth()) {
@@ -163,31 +147,26 @@ if (s.readMessagesAloud) {
         }
     }
 }
-if (s.readMessagesAloud && s.readEventsAloud) item(key = "speech_event_kinds") {
-    // Which events are read: the same kinds as the channel events picker.
-    val kinds = listOf(
-        "join" to R.string.event_joins, "part" to R.string.event_parts, "quit" to R.string.event_quits,
-        "nick" to R.string.event_nick_changes, "topic" to R.string.event_topic_changes,
-        "kick" to R.string.event_kicks, "mode" to R.string.event_mode_changes,
-    )
-    Column(Modifier.fillMaxWidth()) {
-        Heading(stringResource(R.string.setting_speech_event_kinds), style = MaterialTheme.typography.titleSmall, fontWeight = null)
-        androidx.compose.foundation.layout.FlowRow(horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)) {
-            for ((k, label) in kinds) {
-                val on = k !in s.speechEventsOff
-                androidx.compose.material3.FilterChip(
-                    selected = on,
-                    onClick = { onUpdate { copy(speechEventsOff = if (on) speechEventsOff + k else speechEventsOff - k) } },
-                    label = { Text(stringResource(label)) },
-                    modifier = Modifier.focusHighlight(RoundedCornerShape(8.dp)),
-                )
+if (s.readMessagesAloud) {
+    // What is read, kind by kind: irssi's message levels under plainer names. The note is about
+    // every group, so it comes before their headings rather than under the first.
+    item(key = "speech_levels_desc") {
+        Text(stringResource(R.string.speech_levels_desc), style = MaterialTheme.typography.bodySmall, modifier = Modifier.fillMaxWidth())
+    }
+    for ((group, rows) in SPEECH_LEVEL_GROUPS) {
+        item(key = "speech_levels_$group") {
+            Heading(stringResource(group), style = MaterialTheme.typography.titleSmall, fontWeight = null)
+        }
+        for (r in rows) item(key = "speech_level_${r.level.name}") {
+            SettingToggle(stringResource(r.label), r.level in s.speechLevels, description = r.desc?.let { stringResource(it) }) {
+                onUpdate { copy(speechLevels = if (r.level in speechLevels) speechLevels - r.level else speechLevels + r.level) }
             }
         }
     }
-}
-item(key = "read_topic_join") {
-    SettingToggle(stringResource(R.string.setting_read_topic_join), s.readTopicOnJoin, description = stringResource(R.string.setting_read_topic_join_desc)) {
-        onUpdate { copy(readTopicOnJoin = !readTopicOnJoin) }
+    item(key = "read_topic_join") {
+        SettingToggle(stringResource(R.string.setting_read_topic_join), s.readTopicOnJoin, description = stringResource(R.string.setting_read_topic_join_desc)) {
+            onUpdate { copy(readTopicOnJoin = !readTopicOnJoin) }
+        }
     }
 }
 item(key = "a11y_hdr_alerts") { SettingsSubheading(stringResource(R.string.a11y_group_alerts)) }
@@ -387,3 +366,38 @@ item(key = "keys_reset_all") {
     KitButton(label = stringResource(R.string.key_reset_all), onClick = { onUpdate { copy(keyBindings = emptyMap(), bufferNumberModifier = fail.terrible.dev.heydrun.NumberModifier.CTRL, reviewNumberModifier = fail.terrible.dev.heydrun.NumberModifier.CTRL_SHIFT) } }, style = ButtonStyle.TEXT)
 }
 }
+
+/** A reading level's switch: its name, and what it covers when the name alone doesn't say. */
+internal data class SpeechLevelRow(val level: SpeechLevel, val label: Int, val desc: Int? = null)
+
+/** The reading levels' switches by heading, as Settings shows them and search finds them. */
+internal val SPEECH_LEVEL_GROUPS: List<Pair<Int, List<SpeechLevelRow>>> = listOf(
+    R.string.speech_levels_messages to listOf(
+        SpeechLevelRow(SpeechLevel.PUBLIC, R.string.speech_level_public),
+        SpeechLevelRow(SpeechLevel.MSGS, R.string.speech_level_msgs),
+        SpeechLevelRow(SpeechLevel.ACTIONS, R.string.speech_level_actions, R.string.speech_level_actions_desc),
+        SpeechLevelRow(SpeechLevel.PUBNOTICES, R.string.speech_level_pubnotices, R.string.speech_level_pubnotices_desc),
+        SpeechLevelRow(SpeechLevel.NOTICES, R.string.setting_read_notices_aloud, R.string.setting_read_notices_aloud_desc),
+        SpeechLevelRow(SpeechLevel.CTCPS, R.string.speech_level_ctcps, R.string.speech_level_ctcps_desc),
+        SpeechLevelRow(SpeechLevel.DCC, R.string.speech_level_dcc),
+    ),
+    R.string.speech_levels_server to listOf(
+        SpeechLevelRow(SpeechLevel.CRAP, R.string.speech_level_crap, R.string.speech_level_crap_desc),
+        SpeechLevelRow(SpeechLevel.SNOTES, R.string.setting_read_server_notices_aloud, R.string.setting_read_server_notices_aloud_desc),
+        SpeechLevelRow(SpeechLevel.WALLOPS, R.string.speech_level_wallops, R.string.speech_level_wallops_desc),
+        SpeechLevelRow(SpeechLevel.INVITES, R.string.speech_level_invites),
+    ),
+    R.string.speech_levels_heydrun to listOf(
+        SpeechLevelRow(SpeechLevel.CLIENTNOTICES, R.string.speech_level_clientnotices, R.string.speech_level_clientnotices_desc),
+        SpeechLevelRow(SpeechLevel.CLIENTCRAP, R.string.speech_level_clientcrap, R.string.speech_level_clientcrap_desc),
+    ),
+    R.string.setting_speech_event_kinds to listOf(
+        SpeechLevelRow(SpeechLevel.JOINS, R.string.event_joins),
+        SpeechLevelRow(SpeechLevel.PARTS, R.string.event_parts),
+        SpeechLevelRow(SpeechLevel.QUITS, R.string.event_quits),
+        SpeechLevelRow(SpeechLevel.NICKS, R.string.event_nick_changes),
+        SpeechLevelRow(SpeechLevel.TOPICS, R.string.event_topic_changes),
+        SpeechLevelRow(SpeechLevel.KICKS, R.string.event_kicks),
+        SpeechLevelRow(SpeechLevel.MODES, R.string.event_mode_changes),
+    ),
+)

@@ -72,27 +72,20 @@ class ScreenReaderSpeechTest {
     @Test
     fun connectionAlertsAreAlwaysRead() {
         val off = UiSettings(readMessagesAloud = false)
-        val on = UiSettings(readMessagesAloud = true, readEventsAloud = false)
-        assertEquals(true, readsAloud(off, from = null, isFromMe = false, isConnAlert = true))
-        assertEquals(true, readsAloud(on, from = null, isFromMe = false, isConnAlert = true))
-        // With events read too, it is still one decision, so one reading.
-        assertEquals(true, readsAloud(on.copy(readEventsAloud = true), from = null, isFromMe = false, isConnAlert = true))
-        // Other event lines still follow the settings.
-        assertEquals(false, readsAloud(on, from = null, isFromMe = false, isConnAlert = false))
-        assertEquals(false, readsAloud(off, from = "alice", isFromMe = false, isConnAlert = false))
-        assertEquals(true, readsAloud(on, from = "alice", isFromMe = false, isConnAlert = false))
+        val on = UiSettings(readMessagesAloud = true)
+        assertEquals(true, readsAloud(off, isFromMe = false, isConnAlert = true, levelRead = false))
+        assertEquals(true, readsAloud(on, isFromMe = false, isConnAlert = true, levelRead = false))
+        // Other lines follow the settings.
+        assertEquals(false, readsAloud(on, isFromMe = false, isConnAlert = false, levelRead = false))
+        assertEquals(false, readsAloud(off, isFromMe = false, isConnAlert = false, levelRead = true))
+        assertEquals(true, readsAloud(on, isFromMe = false, isConnAlert = false, levelRead = true))
     }
 
     @Test
-    fun serverAndServiceNoticesAreMessagesNotEvents() {
-        val on = UiSettings(readMessagesAloud = true, readEventsAloud = false)
-        // A NickServ or server notice has no sender, but is read as a message.
-        assertEquals(true, readsAloud(on, from = null, isFromMe = false, isConnAlert = false, isEvent = false))
-        // Joins, parts and the like wait for events to be read too.
-        assertEquals(false, readsAloud(on, from = null, isFromMe = false, isConnAlert = false, isEvent = true))
-        assertEquals(true, readsAloud(on.copy(readEventsAloud = true), from = null, isFromMe = false, isConnAlert = false, isEvent = true))
-        // With reading aloud off, neither is read.
-        assertEquals(false, readsAloud(on.copy(readMessagesAloud = false), from = null, isFromMe = false, isConnAlert = false, isEvent = false))
+    fun ownMessagesWaitForTheirSwitch() {
+        val on = UiSettings(readMessagesAloud = true)
+        assertEquals(false, readsAloud(on, isFromMe = true, isConnAlert = false, levelRead = true))
+        assertEquals(true, readsAloud(on.copy(readOwnMessagesAloud = true), isFromMe = true, isConnAlert = false, levelRead = true))
     }
 
     @Test

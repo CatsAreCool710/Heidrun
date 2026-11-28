@@ -98,12 +98,47 @@ Messages that mention you are read with "Mentions you", and marked on screen wit
 
 ### Read aloud
 
-- **Read the topic when you join**: off by default. A channel's topic, and who set it, are read as you join, even when events aren't read aloud.
-- **Read messages aloud**, on by default: speaks new messages in the buffer on screen, while Heydrun is open. Messages fetched from history aren't read. Once it's on:
-  - **Also read joins, parts, nick changes and other events**: off by default. Only events shown in the chat are read. **Events read aloud** then picks which: joins, parts, quits, nick changes, topics, kicks and modes. Notices aren't events: **Read notices**, on by default, reads those from people and services such as NickServ and ChanServ, and **Read server notices**, on by default, the server's own, including an operator's server notices. In a network's server buffer everything is read, as in irssi's status window, the message of the day included.
+- **Read messages aloud**, on by default: speaks new lines in the buffer on screen, while Heydrun is open. Lines fetched from history aren't read. Once it's on:
   - **Also read your own messages and actions**.
   - **Summarise busy buffers**: off by default. When lines come faster than they can be read, Heydrun reads a count once it quiets down, such as "12 more messages in #linux", instead of every line. Mentions are always read.
+  - **What's read**, kind by kind, in four groups. These are irssi's message levels under plainer names. Mentions of you are always read, and a line that isn't read still shows in the chat.
+    - **Messages read aloud**, all on by default: Channel messages, Private messages, Actions (written with `/me`), Channel notices (such as a channel's greeting as you join), Private notices (from people, and from services such as NickServ and ChanServ), CTCP replies, and File transfers and direct chats.
+    - **Server lines read aloud**, all on by default: Server replies (WHOIS, the message of the day, and the rest), Server notices (the server's own, including an operator's server notices), Wallops, and Invitations.
+    - **Heydrun's lines read aloud**: Heydrun's notices and errors, such as connecting and what went wrong, on by default; and Heydrun's notes, off by default: someone going away, logging in or changing their host, and what scripts echo. In a network's server buffer these notes count as notices, so it reads everything, as irssi's status window does.
+    - **Events read aloud**, all off by default: joins, parts, quits, nick changes, topic changes, kicks and mode changes.
+  - **Read the topic when you join**: off by default. A channel's topic, and who set it, are read as you join, even with topic changes not read.
 - **Each buffer's own choice**: in a channel's or query's settings, or with `/chanset speech`, **Read aloud** can follow the app setting, read all messages, read only mentions (channels), or be off. So a busy channel can read only mentions while queries read everything.
+
+#### Reading levels by command
+
+`/set speech_levels` says which are read, by irssi's names, and changes them the way irssi changes a level setting:
+
+- `/set speech_levels +JOINS +PARTS` reads joins and parts as well.
+- `/set speech_levels -CRAP` stops reading server replies.
+- `/set speech_levels ALL -MODES` reads everything but mode changes; `NONE` reads nothing but mentions.
+- `/set speech_levels PUBLIC MSGS`, with no `+` or `-`, reads only what's named.
+- `/set -default speech_levels` puts back how it started.
+
+`EVENTS` stands for all seven events, a name works without its last S (`JOIN`), and irssi's other spellings work too: `CLIENTNOTICE`, `CLIENTERROR` and `DCCMSGS`.
+
+| Setting | Name |
+|---|---|
+| Channel messages | `PUBLIC` |
+| Private messages | `MSGS` |
+| Actions | `ACTIONS` |
+| Channel notices | `PUBNOTICES` |
+| Private notices | `NOTICES` |
+| CTCP replies | `CTCPS` |
+| File transfers and direct chats | `DCC` |
+| Server replies | `CRAP` |
+| Server notices | `SNOTES` |
+| Wallops | `WALLOPS` |
+| Invitations | `INVITES` |
+| Heydrun's notices and errors | `CLIENTNOTICES` |
+| Heydrun's notes | `CLIENTCRAP` |
+| Joins, Parts, Quits | `JOINS`, `PARTS`, `QUITS` |
+| Nick changes, Topic changes | `NICKS`, `TOPICS` |
+| Kicks, Mode changes | `KICKS`, `MODES` |
 
 Connection alerts, such as a lost or restored connection, are spoken once, not repeated. They're spoken even with reading aloud off, and so are the results of a command you type, such as `/find` finding nothing.
 

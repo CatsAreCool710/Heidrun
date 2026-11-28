@@ -19,7 +19,7 @@ Heydrun's first release under its own name: HexDroid, taken rather too far for s
 - Notify for every message, in a channel's settings, notifies for all of its messages, in a Channel messages category of their own; muting still wins.
 - A reply to one of your messages counts as a mention, so it notifies and sounds as one, even without your nick in it.
 - Disconnecting yourself shows the server's goodbye in its own words, as irssi and HexChat do, then Disconnected, instead of the goodbye twice as a "Server error".
-- Read notices and Read server notices, under Accessibility, both on by default, choose whether people's and services' notices, and the server's own, are read aloud.
+- What's read aloud is chosen kind by kind, as irssi's message levels under plainer names: channel and private messages, actions, channel and private notices, CTCP replies, DCC, server replies, server notices, wallops, invitations, Heydrun's notices and notes, and each event. Mentions are always read. `/set speech_levels +JOINS -CRAP` changes them with irssi's names. These replace the events switch and its event chips, and earlier choices carry over.
 - Server and service notices, such as NickServ's, are read aloud as messages rather than held back as events, and in the server buffer everything is read, as in a status window. Connecting says "Connecting to" the network at once.
 - Move to top and Move to bottom join Move up and Move down for reordering networks, as drag handle actions and on TV's network page. Stormux, Heydrun's support network, is first in the network list.
 - More actions ends in groups: Networks, Reconnect and Disconnect; Scripts, Settings and About; then Exit, last.

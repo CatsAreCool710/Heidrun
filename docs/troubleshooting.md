@@ -52,7 +52,8 @@ When you send a file or start a DCC chat, the other person's client connects to 
 
 ## Too much is being read aloud
 
-- Turn off Also read joins, parts, nick changes and other events, in Settings under Accessibility.
+- In Settings under Accessibility, turn off the kinds of line you don't need, under Messages read aloud, Server lines read aloud, Heydrun's lines read aloud and Events read aloud. Or type `/set speech_levels -CRAP -JOINS`, with the names in [Screen readers](screen-readers.md).
+- For one busy channel, `/chanset speech mentions` reads only lines that mention you.
 - Turn on Smart filter, in Settings under Chat & Messages, so joins and parts show only for people who spoke recently.
 - Change the Read order, or write a shorter Custom format.
 

@@ -1091,7 +1091,10 @@ internal fun IrcViewModel.append(
     doNotify: Boolean = true,
     isMotd: Boolean = false,
     multiline: Boolean = false,
-    /** For an event line, its kind for reading aloud: join, part, quit, nick, topic, kick, mode or topicjoin. */
+    /**
+     * Its kind for reading aloud, when where it lands doesn't say: join, part, quit, nick, topic,
+     * kick, mode or topicjoin; notice, pubnotice or snotice; ctcp, wallops, invite or dcc.
+     */
     speechKind: String? = null,
     /**
      * True for genuine server/connection error lines (from = "ERROR"). When set, the
@@ -1350,25 +1353,17 @@ internal fun IrcViewModel.append(
     val readSettings = st.settings
     val isCommandResult = isLocal && from == null && !isHistory &&
         nowMs - lastUserCommandAtMs < COMMAND_RESULT_WINDOW_MS
+    // Each kind of line is read or not as its level says, as irssi's levels; mentions always are,
+    // and the topic on joining can be read with topic changes not.
+    val bufferName = splitKey(bufferKey).second
+    val level = speechLevelOf(speechKind, from, isAction, bufferName, isChannelOnNet(splitKey(bufferKey).first, bufferName), isLocal)
+    val levelRead = effectiveHighlight || level in readSettings.speechLevels ||
+        (speechKind == "topicjoin" && readSettings.readTopicOnJoin)
     // A conversation's own Read aloud choice overrides the app-wide one.
-    // An event's own kind can be left out of reading aloud; the topic on joining can be read anyway.
-    val kindSpeech: Boolean? = when {
-        speechKind == "notice" || speechKind == "snotice" ->
-            channelPrefsFor(bufferKey).speech != fail.terrible.dev.heydrun.data.ChannelSpeech.OFF &&
-                readSettings.readMessagesAloud &&
-                (if (speechKind == "snotice") readSettings.readServerNoticesAloud else readSettings.readNoticesAloud)
-        speechKind == "topicjoin" && readSettings.readTopicOnJoin -> true
-        speechKind != null && (if (speechKind == "topicjoin") "topic" else speechKind) in readSettings.speechEventsOff -> false
-        else -> null
-    }
-    // An event only when it is one: a server's or a service's notice has no sender but is a message.
-    // In the server buffer everything is read, as a status window is, the message of the day too.
-    val isEventLine = from == null && splitKey(bufferKey).second != "*server*" &&
-        (speechKind != null || isMotd || isLocal)
-    val speaks = isConnAlert || isCommandResult || kindSpeech ?: when (channelPrefsFor(bufferKey).speech) {
-        null -> readsAloud(readSettings, from, isFromMe, false, isEventLine)
-        fail.terrible.dev.heydrun.data.ChannelSpeech.ALL -> readsAloud(readSettings.copy(readMessagesAloud = true), from, isFromMe, false, isEventLine)
-        fail.terrible.dev.heydrun.data.ChannelSpeech.MENTIONS -> from != null && !isFromMe && (effectiveHighlight || isPrivate)
+    val speaks = isConnAlert || isCommandResult || when (channelPrefsFor(bufferKey).speech) {
+        null -> readsAloud(readSettings, isFromMe, false, levelRead)
+        fail.terrible.dev.heydrun.data.ChannelSpeech.ALL -> readsAloud(readSettings.copy(readMessagesAloud = true), isFromMe, false, levelRead)
+        fail.terrible.dev.heydrun.data.ChannelSpeech.MENTIONS -> !isFromMe && (effectiveHighlight || isPrivate)
         fail.terrible.dev.heydrun.data.ChannelSpeech.OFF -> false
     }
     // Do not disturb holds back reading aloud, but not connection alerts, the results of what

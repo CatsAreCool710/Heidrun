@@ -251,8 +251,7 @@ val SETTINGS_SEARCH_INDEX: List<SettingsSearchEntry> = listOf(
     // Accessibility
     SettingsSearchEntry(R.string.setting_read_messages_aloud, SettingsCategory.ACCESSIBILITY,
         keywords = "accessibility screen reader talkback speech speak announce read aloud"),
-    SettingsSearchEntry(R.string.setting_read_events_aloud, SettingsCategory.ACCESSIBILITY,
-        descRes = R.string.setting_read_events_aloud_desc, keywords = "accessibility screen reader talkback speech join part quit nick events"),
+    *speechLevelSearchEntries(),
     SettingsSearchEntry(R.string.setting_read_own_messages_aloud, SettingsCategory.ACCESSIBILITY,
         keywords = "accessibility screen reader talkback speech own sent echo"),
     SettingsSearchEntry(R.string.setting_a11y_high_contrast, SettingsCategory.ACCESSIBILITY,
@@ -362,10 +361,6 @@ val SETTINGS_SEARCH_INDEX: List<SettingsSearchEntry> = listOf(
     SettingsSearchEntry(R.string.settings_restore_backup, SettingsCategory.BACKUP,
         descRes = R.string.setting_restore_desc, keywords = "restore import backup json"),
     // Switches that were missing from the index.
-    SettingsSearchEntry(R.string.setting_read_notices_aloud, SettingsCategory.ACCESSIBILITY,
-        descRes = R.string.setting_read_notices_aloud_desc, keywords = "notice nickserv chanserv services speak read"),
-    SettingsSearchEntry(R.string.setting_read_server_notices_aloud, SettingsCategory.ACCESSIBILITY,
-        descRes = R.string.setting_read_server_notices_aloud_desc, keywords = "server notice snotice oper speak read"),
     SettingsSearchEntry(R.string.setting_read_topic_join, SettingsCategory.ACCESSIBILITY,
         descRes = R.string.setting_read_topic_join_desc, keywords = "topic join speak read"),
     SettingsSearchEntry(R.string.setting_collect_own_links, SettingsCategory.CHAT,
@@ -400,9 +395,6 @@ sealed interface SearchNeed {
 private val SEARCH_NEEDS: Map<Int, SearchNeed> = mapOf(
     R.string.setting_logs_export to SearchNeed.Logs,
     R.string.setting_logs_delete to SearchNeed.Logs,
-    R.string.setting_read_events_aloud to SearchNeed.Setting(R.string.setting_read_messages_aloud) { it.readMessagesAloud },
-    R.string.setting_read_notices_aloud to SearchNeed.Setting(R.string.setting_read_messages_aloud) { it.readMessagesAloud },
-    R.string.setting_read_server_notices_aloud to SearchNeed.Setting(R.string.setting_read_messages_aloud) { it.readMessagesAloud },
     R.string.setting_read_own_messages_aloud to SearchNeed.Setting(R.string.setting_read_messages_aloud) { it.readMessagesAloud },
     R.string.setting_busy_summary to SearchNeed.Setting(R.string.setting_read_messages_aloud) { it.readMessagesAloud },
     R.string.setting_collect_own_links to SearchNeed.Setting(R.string.setting_collect_links) { it.collectLinks },
@@ -414,7 +406,19 @@ private val SEARCH_NEEDS: Map<Int, SearchNeed> = mapOf(
 )
 
 /** What [entry] needs before its screen shows it, if anything. */
-val SettingsSearchEntry.need: SearchNeed? get() = SEARCH_NEEDS[titleRes]
+val SettingsSearchEntry.need: SearchNeed? get() = SEARCH_NEEDS[titleRes] ?: SPEECH_LEVEL_NEEDS[titleRes]
+
+/** The reading levels' switches, shown while Read messages aloud is on. */
+private val SPEECH_LEVEL_NEEDS: Map<Int, SearchNeed> = SPEECH_LEVEL_GROUPS.flatMap { it.second }.associate { r ->
+    r.label to SearchNeed.Setting(R.string.setting_read_messages_aloud) { it.readMessagesAloud }
+}
+
+/** A search entry for each reading level's switch, found by its own name or irssi's. */
+private fun speechLevelSearchEntries(): Array<SettingsSearchEntry> = SPEECH_LEVEL_GROUPS.flatMap { it.second }.map { r ->
+    val names = (listOf(r.level.name) + r.level.aliases).joinToString(" ") { it.lowercase() }
+    SettingsSearchEntry(r.label, SettingsCategory.ACCESSIBILITY, descRes = r.desc,
+        keywords = "accessibility screen reader talkback speech speak read aloud level $names")
+}.toTypedArray()
 
 /** One indexed setting paired with the folded text it is matched against. */
 private typealias SearchRow = Pair<SettingsSearchEntry, String>

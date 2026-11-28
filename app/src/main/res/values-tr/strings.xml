@@ -749,8 +749,16 @@
     <string name="network_device_name_help">Bu cihaz için kısa bir ad, örneğin phone. Ergo sizi bağlı tuttuğu sürece her cihazın kaçırdıklarını bu adla izler. Heydrun bunu girişinize (account@phone) yalnızca Ergo\'da ve yalnızca SASL PLAIN ile ekler.</string>
     <string name="network_soju_cert">Bu telefonun sertifikasını soju için kullan</string>
     <string name="network_soju_cert_desc">soju\'dan Heydrun\'un bağlandığı sertifikayı hatırlamasını ister; böylece parola yerine onunla (SASL EXTERNAL) giriş yapar. soju onaylayınca bu ağın SASL yöntemini EXTERNAL yapın. soju yöneticisinin sertifikayla girişe izin vermesi gerekir.</string>
+    <string name="network_soju_cert_list">Kayıtlı sertifikaları göster</string>
+    <string name="network_soju_cert_unpin">Bu telefonun sertifikasını kaldır</string>
     <string name="soju_cert_asked">soju\'dan bu telefonun sertifikasını hatırlaması istendi. Yanıtı ağın sunucu mesajlarında.</string>
     <string name="core_clientcert_created">soju bu telefonun sertifikasını kaydetti. Onunla giriş yapmak için bu ağın SASL yöntemini EXTERNAL yapın.</string>
+    <string name="core_clientcert_deleted">soju sertifikayı kaldırdı.</string>
+    <string name="core_clientcert_entry">Kayıtlı sertifika %1$s, parmak izi %2$s.</string>
+    <string name="core_clientcert_added">Eklenme %1$s.</string>
+    <string name="core_clientcert_from">Kaynak %1$s.</string>
+    <string name="core_no_clientcert">Bu sunucu sertifika kaydetmeyi desteklemiyor (soju.im/client-cert).</string>
+    <string name="core_usage_clientcert">Kullanım: /clientcert list | delete [parmak izi]</string>
     <string name="network_znc_playback_label">Oynatma</string>
     <string name="network_znc_playback_missed">Kaçırılan mesajlar</string>
     <string name="network_znc_playback_all">ZNC\'nin tuttuğu her şey</string>
@@ -2299,6 +2307,7 @@
     <string name="cmd_setname">Yeniden bağlanmadan gerçek adınızı değiştirir (SETNAME cap)</string>
     <string name="cmd_persistence">Sunucunun istemci yokken sizi bağlı tutup tutmayacağını göster veya ayarla (Ergo)</string>
     <string name="cmd_bot">Sunucuda bot modu varsa kendinizi bot olarak işaretleyin ya da kaldırın</string>
+    <string name="cmd_clientcert">soju\'nun sizi giriş yaptırdığı sertifikaları listeleyin ya da birini kaldırın (soju.im/client-cert)</string>
     <string name="cmd_age">Değişen +AGE kimliklerini incele: pending, trust veya reject</string>
     <string name="cmd_agm_key">+AGM şifreleme anahtarı oluştur, ayarla, temizle veya göster</string>
     <string name="cmd_flip">Masayı devir</string>

@@ -124,6 +124,8 @@ fun NetworkEditScreen(
     onShowZncPushCommands: (networkId: String, mode: com.boxlabs.hexdroid.ZncPushMode) -> Unit = { _, _ -> },
     /** Pin this phone's certificate on soju for SASL EXTERNAL. */
     onPinSojuCert: (networkId: String) -> Unit = {},
+    /** /clientcert's argument for this network: list, or delete for this phone's. */
+    onSojuCertCommand: (networkId: String, arg: String) -> Unit = { _, _ -> },
 ) {
     val n0 = state.editingNetwork ?: run {
         Text(stringResource(R.string.network_no_network_selected))
@@ -974,6 +976,16 @@ fun NetworkEditScreen(
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 4.dp)) {
+                        OutlinedButton(
+                            onClick = { onSojuCertCommand(n0.id, "list") },
+                            modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
+                        ) { Text(stringResource(R.string.network_soju_cert_list)) }
+                        OutlinedButton(
+                            onClick = { onSojuCertCommand(n0.id, "delete") },
+                            modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
+                        ) { Text(stringResource(R.string.network_soju_cert_unpin)) }
+                    }
                 }
                 // The bouncer's login fields, for ZNC, soju or another bouncer.
                 AnimatedVisibility(visible = isBouncer) {

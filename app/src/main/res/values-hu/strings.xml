@@ -749,8 +749,16 @@
     <string name="network_device_name_help">Rövid név ennek az eszköznek, például phone. Amíg az Ergo kapcsolatban tart, e név alapján követi, mit mulasztott el az egyes eszköz. A Heydrun csak Ergón és csak SASL PLAIN esetén fűzi a bejelentkezéshez (account@phone).</string>
     <string name="network_soju_cert">A telefon tanúsítványának használata a sojuhoz</string>
     <string name="network_soju_cert_desc">Megkéri a sojut, hogy jegyezze meg a tanúsítványt, amellyel a Heydrun csatlakozik, így azzal léptet be (SASL EXTERNAL) a jelszó helyett. Ha a soju megerősíti, állítsd e hálózat SASL-mechanizmusát EXTERNAL-ra. A soju rendszergazdájának engedélyeznie kell a tanúsítványos belépést.</string>
+    <string name="network_soju_cert_list">Mentett tanúsítványok</string>
+    <string name="network_soju_cert_unpin">A telefon tanúsítványának eltávolítása</string>
     <string name="soju_cert_asked">A soju megkapta a kérést, hogy jegyezze meg a telefon tanúsítványát. A válasza a hálózat szerverüzeneteiben lesz.</string>
     <string name="core_clientcert_created">A soju elmentette a telefon tanúsítványát. Állítsd e hálózat SASL-mechanizmusát EXTERNAL-ra, hogy azzal lépj be.</string>
+    <string name="core_clientcert_deleted">A soju eltávolította a tanúsítványt.</string>
+    <string name="core_clientcert_entry">Mentett tanúsítvány: %1$s, ujjlenyomat: %2$s.</string>
+    <string name="core_clientcert_added">Hozzáadva: %1$s.</string>
+    <string name="core_clientcert_from">Innen: %1$s.</string>
+    <string name="core_no_clientcert">Ez a szerver nem kínál tanúsítványmentést (soju.im/client-cert).</string>
+    <string name="core_usage_clientcert">Használat: /clientcert list | delete [ujjlenyomat]</string>
     <string name="network_znc_playback_label">Visszajátszás</string>
     <string name="network_znc_playback_missed">Lemaradt üzenetek</string>
     <string name="network_znc_playback_all">Minden, amit a ZNC megőrzött</string>
@@ -2299,6 +2307,7 @@
     <string name="cmd_setname">A valódi neved megváltoztatása újracsatlakozás nélkül (SETNAME cap)</string>
     <string name="cmd_persistence">Megmutatja vagy beállítja, hogy a szerver kliens nélkül is kapcsolatban tartson-e (Ergo)</string>
     <string name="cmd_bot">Jelöld magad botként, vagy vedd le, ha a szervernek van bot módja</string>
+    <string name="cmd_clientcert">A soju által a belépéshez használt tanúsítványok listája, vagy egy eltávolítása (soju.im/client-cert)</string>
     <string name="cmd_age">Megváltozott +AGE-azonosítók áttekintése: pending, trust vagy reject</string>
     <string name="cmd_agm_key">+AGM titkosítási kulcs létrehozása, beállítása, törlése vagy megjelenítése</string>
     <string name="cmd_flip">Felborít egy asztalt</string>

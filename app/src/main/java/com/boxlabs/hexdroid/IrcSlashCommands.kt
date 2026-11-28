@@ -425,6 +425,19 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
                 else -> commandEvents.trySend(IrcEvent.ServerText(tr(R.string.core_usage_persistence)))
             }
         }
+        "clientcert" -> {
+            // soju.im/client-cert: list the certificates soju logs us in by, or unpin one; with
+            // no fingerprint, DELETE unpins the one this connection presents.
+            val arg = parts.getOrNull(1)?.lowercase(Locale.ROOT)
+            val fp = parts.getOrNull(2)
+            when {
+                !hasCap("soju.im/client-cert") -> commandEvents.trySend(IrcEvent.ServerText(tr(R.string.core_no_clientcert)))
+                arg == "list" -> sendRaw("CLIENTCERT LIST")
+                arg == "delete" && fp == null -> sendRaw("CLIENTCERT DELETE")
+                arg == "delete" && fp != null && fp.none { it.isWhitespace() || it == ':' } -> sendRaw("CLIENTCERT DELETE $fp")
+                else -> commandEvents.trySend(IrcEvent.ServerText(tr(R.string.core_usage_clientcert)))
+            }
+        }
         "bot" -> {
             // Bot mode: mark ourselves a bot with the user mode the server's BOT token names.
             val arg = parts.getOrNull(1)?.lowercase(Locale.ROOT)

@@ -749,8 +749,16 @@
     <string name="network_device_name_help">Короткое имя этого устройства, например phone. Пока Ergo держит вас подключённым, он по этому имени отслеживает, что пропустило каждое устройство. Heydrun добавляет его к логину (account@phone) только на Ergo и только с SASL PLAIN.</string>
     <string name="network_soju_cert">Использовать сертификат этого телефона для soju</string>
     <string name="network_soju_cert_desc">Просит soju запомнить сертификат, с которым подключается Heydrun, чтобы входить по нему (SASL EXTERNAL) вместо пароля. Когда soju подтвердит, выберите для этой сети механизм SASL EXTERNAL. Администратор soju должен разрешить вход по сертификату.</string>
+    <string name="network_soju_cert_list">Показать сохранённые сертификаты</string>
+    <string name="network_soju_cert_unpin">Удалить сертификат этого телефона</string>
     <string name="soju_cert_asked">soju попросили запомнить сертификат этого телефона. Ответ — в сообщениях сервера этой сети.</string>
     <string name="core_clientcert_created">soju сохранил сертификат этого телефона. Чтобы входить по нему, выберите для этой сети механизм SASL EXTERNAL.</string>
+    <string name="core_clientcert_deleted">soju удалил сертификат.</string>
+    <string name="core_clientcert_entry">Сохранённый сертификат %1$s, отпечаток %2$s.</string>
+    <string name="core_clientcert_added">Добавлен %1$s.</string>
+    <string name="core_clientcert_from">С адреса %1$s.</string>
+    <string name="core_no_clientcert">Этот сервер не поддерживает сохранение сертификатов (soju.im/client-cert).</string>
+    <string name="core_usage_clientcert">Использование: /clientcert list | delete [отпечаток]</string>
     <string name="network_znc_playback_label">Воспроизведение</string>
     <string name="network_znc_playback_missed">Пропущенные сообщения</string>
     <string name="network_znc_playback_all">Всё, что сохранил ZNC</string>
@@ -2299,6 +2307,7 @@
     <string name="cmd_setname">Меняет ваше настоящее имя без переподключения (кэп SETNAME)</string>
     <string name="cmd_persistence">Показать или задать, держит ли сервер вас в сети без клиента (Ergo)</string>
     <string name="cmd_bot">Отметить себя ботом или снять отметку, если на сервере есть режим бота</string>
+    <string name="cmd_clientcert">Показать сертификаты, по которым soju выполняет вход, или удалить один (soju.im/client-cert)</string>
     <string name="cmd_age">Проверить изменившиеся личности +AGE: pending, trust или reject</string>
     <string name="cmd_agm_key">Создать, задать, удалить или показать ключ шифрования +AGM</string>
     <string name="cmd_flip">Перевернуть стол</string>

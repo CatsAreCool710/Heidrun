@@ -105,6 +105,11 @@ fun IrcViewModel.pinSojuClientCert(netId: String) {
     toastText(appContext.getString(R.string.soju_cert_asked))
 }
 
+/** soju's pinned certificates, from the network editor: [arg] is list, or delete for this phone's. */
+fun IrcViewModel.sojuClientCertCommand(netId: String, arg: String) {
+    sendInput("/clientcert $arg", bufKey(netId, "*server*"))
+}
+
 /** Join from an invite notification's Join button. */
 fun IrcViewModel.joinFromNotification(netId: String, channel: String) {
     // A channel name only: one word, starting with a channel prefix.

@@ -749,8 +749,16 @@
     <string name="network_device_name_help">このデバイスの短い名前（例: phone）。Ergo が接続を維持している間、この名前でデバイスごとに見逃した内容を記録します。Heydrun がログイン名に付けるのは（account@phone）、Ergo で SASL PLAIN を使う場合だけです。</string>
     <string name="network_soju_cert">この電話の証明書を soju で使う</string>
     <string name="network_soju_cert_desc">Heydrun が接続に使う証明書を soju に覚えてもらい、パスワードの代わりにそれでログインできるようにします（SASL EXTERNAL）。soju が確認したら、このネットワークの SASL 方式を EXTERNAL にしてください。soju の管理者が証明書ログインを許可している必要があります。</string>
+    <string name="network_soju_cert_list">登録済みの証明書を表示</string>
+    <string name="network_soju_cert_unpin">この端末の証明書の登録を解除</string>
     <string name="soju_cert_asked">この電話の証明書を覚えるよう soju に依頼しました。返答はネットワークのサーバーメッセージにあります。</string>
     <string name="core_clientcert_created">soju がこの電話の証明書を保存しました。それでログインするには、このネットワークの SASL 方式を EXTERNAL にしてください。</string>
+    <string name="core_clientcert_deleted">soju が証明書の登録を解除しました。</string>
+    <string name="core_clientcert_entry">登録済みの証明書 %1$s、フィンガープリント %2$s。</string>
+    <string name="core_clientcert_added">追加日時 %1$s。</string>
+    <string name="core_clientcert_from">接続元 %1$s。</string>
+    <string name="core_no_clientcert">このサーバーは証明書の登録に対応していません (soju.im/client-cert)。</string>
+    <string name="core_usage_clientcert">使い方: /clientcert list | delete [フィンガープリント]</string>
     <string name="network_znc_playback_label">再生</string>
     <string name="network_znc_playback_missed">見逃したメッセージ</string>
     <string name="network_znc_playback_all">ZNC が保存したすべて</string>
@@ -2299,6 +2307,7 @@
     <string name="cmd_setname">再接続せずに本名を変更します (SETNAME cap)</string>
     <string name="cmd_persistence">クライアントがなくてもサーバーが接続を保つかを表示・設定 (Ergo)</string>
     <string name="cmd_bot">サーバーにボットモードがあるとき、自分をボットとして示す／やめる</string>
+    <string name="cmd_clientcert">soju のログインに使う証明書を一覧表示、または登録を解除 (soju.im/client-cert)</string>
     <string name="cmd_age">変更された +AGE の身元を確認: pending、trust、reject</string>
     <string name="cmd_agm_key">+AGM 暗号鍵の作成・設定・削除・表示</string>
     <string name="cmd_flip">ちゃぶ台返し</string>

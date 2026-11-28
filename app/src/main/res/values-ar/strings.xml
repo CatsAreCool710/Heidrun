@@ -749,8 +749,16 @@
     <string name="network_device_name_help">اسم قصير لهذا الجهاز، مثل phone. حين يبقيك Ergo متصلًا، يتتبع ما فات كل جهاز بهذا الاسم. يضيفه Heydrun إلى تسجيل دخولك (account@phone) على Ergo فقط، ومع SASL PLAIN فقط.</string>
     <string name="network_soju_cert">استخدم شهادة هذا الهاتف مع soju</string>
     <string name="network_soju_cert_desc">يطلب من soju تذكّر الشهادة التي يتصل بها Heydrun، ليسجّل دخولك بها (SASL EXTERNAL) بدل كلمة المرور. حين يؤكد soju، اضبط آلية SASL لهذه الشبكة على EXTERNAL. يجب أن يسمح مسؤول soju بتسجيل الدخول بالشهادات.</string>
+    <string name="network_soju_cert_list">إظهار الشهادات المثبّتة</string>
+    <string name="network_soju_cert_unpin">إلغاء تثبيت شهادة هذا الهاتف</string>
     <string name="soju_cert_asked">طُلب من soju تذكّر شهادة هذا الهاتف. ردّه في رسائل خادم الشبكة.</string>
     <string name="core_clientcert_created">حفظ soju شهادة هذا الهاتف. اضبط آلية SASL لهذه الشبكة على EXTERNAL لتسجيل الدخول بها.</string>
+    <string name="core_clientcert_deleted">أزال soju تثبيت الشهادة.</string>
+    <string name="core_clientcert_entry">شهادة مثبّتة %1$s، البصمة %2$s.</string>
+    <string name="core_clientcert_added">أُضيفت %1$s.</string>
+    <string name="core_clientcert_from">من %1$s.</string>
+    <string name="core_no_clientcert">لا يتيح هذا الخادم تثبيت الشهادات (soju.im/client-cert).</string>
+    <string name="core_usage_clientcert">الاستخدام: ‎/clientcert list | delete [fingerprint]</string>
     <string name="network_znc_playback_label">إعادة التشغيل</string>
     <string name="network_znc_playback_missed">الرسائل الفائتة</string>
     <string name="network_znc_playback_all">كل ما احتفظ به ZNC</string>
@@ -2299,6 +2307,7 @@
     <string name="cmd_setname">يغيّر اسمك الحقيقي دون إعادة اتصال (قدرة SETNAME)</string>
     <string name="cmd_persistence">عرض أو ضبط ما إذا كان الخادم يبقيك متصلاً دون أي عميل (Ergo)</string>
     <string name="cmd_bot">عرّف نفسك بوتًا أو ألغِ ذلك، حيث يدعم الخادم وضع البوت</string>
+    <string name="cmd_clientcert">اعرض الشهادات التي يسجّل soju دخولك بها، أو ألغِ تثبيت إحداها (soju.im/client-cert)</string>
     <string name="cmd_age">مراجعة هويات +AGE التي تغيّرت: معلّقة أو ثقة أو رفض</string>
     <string name="cmd_agm_key">إنشاء مفتاح تشفير +AGM أو ضبطه أو مسحه أو عرضه</string>
     <string name="cmd_flip">اقلب الطاولة</string>

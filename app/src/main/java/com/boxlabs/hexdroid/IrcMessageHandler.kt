@@ -208,10 +208,21 @@ internal suspend fun IrcClient.handleMessageCommand(
                 ))
             }
 
-            // soju.im/client-cert: the echo of a CREATE we sent; failures arrive as FAIL CLIENTCERT.
+            // soju.im/client-cert: the echo of a CREATE or DELETE we sent, and LIST's entries,
+            // <fingerprint> [name=… time=… ip=…]; failures arrive as FAIL CLIENTCERT.
             "CLIENTCERT" -> {
-                if (msg.allParams.getOrNull(0)?.uppercase(Locale.ROOT) == "CREATE") {
-                    send(IrcEvent.ServerText(tr(R.string.core_clientcert_created), code = "CLIENTCERT"))
+                val ap = msg.allParams
+                when (ap.getOrNull(0)?.uppercase(Locale.ROOT)) {
+                    "CREATE" -> send(IrcEvent.ServerText(tr(R.string.core_clientcert_created), code = "CLIENTCERT"))
+                    "DELETE" -> send(IrcEvent.ServerText(tr(R.string.core_clientcert_deleted), code = "CLIENTCERT"))
+                    "LIST" -> {
+                        val fp = ap.getOrNull(1)?.takeIf { it.isNotBlank() } ?: return
+                        val meta = ap.drop(2).mapNotNull { kv -> kv.split('=', limit = 2).takeIf { it.size == 2 }?.let { it[0] to it[1] } }.toMap()
+                        var line = tr(R.string.core_clientcert_entry, meta["name"]?.takeIf { it.isNotBlank() } ?: "?", fp)
+                        meta["time"]?.takeIf { it.isNotBlank() }?.let { line += " " + tr(R.string.core_clientcert_added, it.replace('T', ' ').take(16)) }
+                        meta["ip"]?.takeIf { it.isNotBlank() }?.let { line += " " + tr(R.string.core_clientcert_from, it) }
+                        send(IrcEvent.ServerText(line, code = "CLIENTCERT"))
+                    }
                 }
             }
             // Server confirmation of a subscription change.

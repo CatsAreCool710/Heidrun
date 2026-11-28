@@ -749,8 +749,16 @@
     <string name="network_device_name_help">此设备的简短名称，例如 phone。Ergo 为你保持连接时，会按此名称记录每台设备错过的内容。Heydrun 只在 Ergo 上且使用 SASL PLAIN 时将其加到登录名中（account@phone）。</string>
     <string name="network_soju_cert">在 soju 上使用此手机的证书</string>
     <string name="network_soju_cert_desc">请 soju 记住 Heydrun 连接时使用的证书，以便用它（SASL EXTERNAL）代替密码登录。soju 确认后，请将此网络的 SASL 方式设为 EXTERNAL。soju 管理员需允许证书登录。</string>
+    <string name="network_soju_cert_list">显示已固定的证书</string>
+    <string name="network_soju_cert_unpin">取消固定此手机的证书</string>
     <string name="soju_cert_asked">已请求 soju 记住此手机的证书。回复在该网络的服务器消息中。</string>
     <string name="core_clientcert_created">soju 已保存此手机的证书。要用它登录，请将此网络的 SASL 方式设为 EXTERNAL。</string>
+    <string name="core_clientcert_deleted">soju 已取消固定该证书。</string>
+    <string name="core_clientcert_entry">已固定的证书 %1$s，指纹 %2$s。</string>
+    <string name="core_clientcert_added">添加于 %1$s。</string>
+    <string name="core_clientcert_from">来自 %1$s。</string>
+    <string name="core_no_clientcert">此服务器不支持固定证书（soju.im/client-cert）。</string>
+    <string name="core_usage_clientcert">用法：/clientcert list | delete [指纹]</string>
     <string name="network_znc_playback_label">回放</string>
     <string name="network_znc_playback_missed">错过的消息</string>
     <string name="network_znc_playback_all">ZNC 保存的全部内容</string>
@@ -2299,6 +2307,7 @@
     <string name="cmd_setname">无需重连即可更改真实姓名（SETNAME 能力）</string>
     <string name="cmd_persistence">查看或设置没有客户端时服务器是否保持你在线 (Ergo)</string>
     <string name="cmd_bot">在服务器支持机器人模式时，将自己标记为机器人或取消标记</string>
+    <string name="cmd_clientcert">列出 soju 用于登录的证书，或取消固定其中一个（soju.im/client-cert）</string>
     <string name="cmd_age">查看已更改的 +AGE 身份：pending、trust 或 reject</string>
     <string name="cmd_agm_key">生成、设置、清除或查看 +AGM 加密密钥</string>
     <string name="cmd_flip">掀桌子</string>

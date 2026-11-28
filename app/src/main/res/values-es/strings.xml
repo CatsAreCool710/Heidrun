@@ -749,8 +749,16 @@
     <string name="network_device_name_help">Un nombre corto para este dispositivo, como phone. Mientras Ergo te mantiene conectado, registra con él lo que se ha perdido cada dispositivo. Heydrun lo añade a tu inicio de sesión (account@phone) solo en Ergo y solo con SASL PLAIN.</string>
     <string name="network_soju_cert">Usar el certificado de este teléfono con soju</string>
     <string name="network_soju_cert_desc">Pide a soju que recuerde el certificado con el que se conecta Heydrun, para iniciar tu sesión con él (SASL EXTERNAL) en lugar de tu contraseña. Cuando soju lo confirme, pon el mecanismo SASL de esta red en EXTERNAL. El administrador de soju debe permitir los inicios de sesión con certificado.</string>
+    <string name="network_soju_cert_list">Ver certificados guardados</string>
+    <string name="network_soju_cert_unpin">Quitar el certificado de este teléfono</string>
     <string name="soju_cert_asked">Se pidió a soju que recuerde el certificado de este teléfono. Su respuesta está en los mensajes del servidor de la red.</string>
     <string name="core_clientcert_created">soju ha guardado el certificado de este teléfono. Pon el mecanismo SASL de esta red en EXTERNAL para entrar con él.</string>
+    <string name="core_clientcert_deleted">soju ha quitado el certificado.</string>
+    <string name="core_clientcert_entry">Certificado guardado %1$s, huella %2$s.</string>
+    <string name="core_clientcert_added">Añadido %1$s.</string>
+    <string name="core_clientcert_from">Desde %1$s.</string>
+    <string name="core_no_clientcert">Este servidor no permite guardar certificados (soju.im/client-cert).</string>
+    <string name="core_usage_clientcert">Uso: /clientcert list | delete [huella]</string>
     <string name="network_znc_playback_label">Reproducción</string>
     <string name="network_znc_playback_missed">Mensajes perdidos</string>
     <string name="network_znc_playback_all">Todo lo que guardó ZNC</string>
@@ -2299,6 +2307,7 @@
     <string name="cmd_setname">Cambia tu nombre real sin reconectar (cap SETNAME)</string>
     <string name="cmd_persistence">Ver o elegir si el servidor te mantiene conectado sin ningún cliente (Ergo)</string>
     <string name="cmd_bot">Marcarte como bot, o dejar de hacerlo, si el servidor tiene modo bot</string>
+    <string name="cmd_clientcert">Listar los certificados con que soju te identifica, o quitar uno (soju.im/client-cert)</string>
     <string name="cmd_age">Revisar identidades +AGE que cambiaron: pending, trust o reject</string>
     <string name="cmd_agm_key">Crear, poner, quitar o ver una clave de cifrado +AGM</string>
     <string name="cmd_flip">Volcar una mesa</string>

@@ -84,6 +84,7 @@ import com.boxlabs.hexdroid.saveEditingNetwork
 import com.boxlabs.hexdroid.setNetworkAutoConnect
 import com.boxlabs.hexdroid.shareFile
 import com.boxlabs.hexdroid.showZncPushCommands
+import com.boxlabs.hexdroid.sojuClientCertCommand
 import com.boxlabs.hexdroid.ui.script.ScriptsScreen
 import com.boxlabs.hexdroid.ui.script.ScriptViewHost
 import com.boxlabs.hexdroid.IrcViewModel
@@ -533,6 +534,7 @@ fun AppRoot(
                     onSetUpZncPush = vm::setUpZncPush,
                     onShowZncPushCommands = vm::showZncPushCommands,
                     onPinSojuCert = vm::pinSojuClientCert,
+                    onSojuCertCommand = vm::sojuClientCertCommand,
                 )
 
                 AppScreen.LIST -> ListScreen(

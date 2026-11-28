@@ -284,6 +284,7 @@ import com.boxlabs.hexdroid.KeyCombo
 import com.boxlabs.hexdroid.SlashInput
 import com.boxlabs.hexdroid.actionFor
 import com.boxlabs.hexdroid.addToNotifyList
+import com.boxlabs.hexdroid.bufferKey
 import com.boxlabs.hexdroid.bufferKeyFor
 import com.boxlabs.hexdroid.channelPrefsFor
 import com.boxlabs.hexdroid.loadMessageContext
@@ -300,6 +301,7 @@ import com.boxlabs.hexdroid.data.eventPrefs
 import com.boxlabs.hexdroid.setChannelPrefs
 import com.boxlabs.hexdroid.speakNow
 import com.boxlabs.hexdroid.speakUnreadSummary
+import com.boxlabs.hexdroid.splitBufferKey
 import com.boxlabs.hexdroid.spokenMessage
 import com.boxlabs.hexdroid.stripIrcFormatting
 import com.boxlabs.hexdroid.supportsChatHistory
@@ -442,13 +444,8 @@ fun ChatScreen(
         if (!isWide && !tourWantsBuffers && drawerState.isOpen) drawerState.close()
     }
 
-    fun splitKey(key: String): Pair<String, String> {
-        val idx = key.indexOf("::")
-        return if (idx <= 0) ("unknown" to key) else (key.take(idx) to key.drop(idx + 2))
-    }
-
     /** Membership prefix symbols: the common set plus any the selected network adds in PREFIX. */
-    val nickPrefixChars = "~&@%+" + (state.connections[splitKey(state.selectedBuffer).first]?.prefixSymbols ?: "")
+    val nickPrefixChars = "~&@%+" + (state.connections[splitBufferKey(state.selectedBuffer).first]?.prefixSymbols ?: "")
 
     fun baseNick(display: String): String = display.trimStart { it in nickPrefixChars }
 
@@ -480,7 +477,7 @@ fun ChatScreen(
             val others = keys.asSequence()
                 .filter { it != serverKey }
                 .filter { key ->
-                    val (_, name) = splitKey(key)
+                    val (_, name) = splitBufferKey(key)
                     when {
                         state.channelsOnly -> name.firstOrNull()?.let { it in (chanTypesByNet[netId] ?: "#&!+") } == true
                         else -> true
@@ -489,7 +486,7 @@ fun ChatScreen(
                 .sortedWith(compareBy<String>(
                     { com.boxlabs.hexdroid.data.ChannelPrefsCodec.keyFor(it) !in pinnedKeys },
                     { pinnedKeys[com.boxlabs.hexdroid.data.ChannelPrefsCodec.keyFor(it)] ?: 0 },
-                    { splitKey(it).second.lowercase() },
+                    { splitBufferKey(it).second.lowercase() },
                 ))
                 .toList()
 
@@ -498,7 +495,7 @@ fun ChatScreen(
     }
 
     val selected = state.selectedBuffer
-    val (selNetId, selBufName) = splitKey(selected)
+    val (selNetId, selBufName) = splitBufferKey(selected)
     val selNetName = netName(selNetId)
 
     val buf = state.buffers[selected]
@@ -975,7 +972,7 @@ fun ChatScreen(
             selNetId = selNetId,
             selected = selected,
             onShowNotifyListChange = { showNotifyList = it },
-            splitKey = ::splitKey,
+            splitKey = ::splitBufferKey,
             state = state,
             viewModel = viewModel,
         )
@@ -997,7 +994,7 @@ fun ChatScreen(
             nickPrefix = ::nickPrefix,
             nicklist = nicklist,
             sortedBaseNicks = sortedBaseNicks,
-            onOpenQuery = { nick -> onSelectBuffer("$selNetId::$nick") },
+            onOpenQuery = { nick -> onSelectBuffer(bufferKey(selNetId, nick)) },
             onWhois = onWhois,
             onMention = { nick -> mention(nick) },
             state = state,
@@ -1210,7 +1207,7 @@ fun ChatScreen(
     fun goToNextNetwork() {
         val nets = state.networks.map { it.id }.filter { !buffersByNet[it]?.let { g -> listOfNotNull(g.serverKey) + g.others }.isNullOrEmpty() }
         if (nets.size < 2) return
-        val cur = nets.indexOf(splitKey(selected).first)
+        val cur = nets.indexOf(splitBufferKey(selected).first)
         val next = nets[((if (cur < 0) 0 else cur) + 1).mod(nets.size)]
         buffersByNet[next]?.let { g -> (listOfNotNull(g.serverKey) + g.others).firstOrNull() }?.let(onSelectBuffer)
     }
@@ -1585,7 +1582,7 @@ fun ChatScreen(
                 // Option A: treat #channel as a channel on the currently active network.
                 val netId = selNetId.ifBlank { state.activeNetworkId ?: selNetId }
                 onSend("/join $value")
-                if (netId.isNotBlank()) onSelectBuffer("$netId::$value")
+                if (netId.isNotBlank()) onSelectBuffer(bufferKey(netId, value))
             }
 
             ANN_NICK -> {
@@ -1775,7 +1772,7 @@ fun ChatScreen(
             onShowChanOpsChange = { showChanOps = it },
             onShowEmojiPickerChange = { showEmojiPicker = it },
             onShowEncryptionDialogChange = { showEncryptionDialog = it },
-            splitKey = ::splitKey,
+            splitKey = ::splitBufferKey,
             state = state,
             typingNicks = typingNicks,
             underlineActive = underlineActive,
@@ -2082,7 +2079,7 @@ fun ChatScreen(
     if (showSwitcher) {
         val unreadFmt = @Composable { u: Int, h: Int -> unreadDescription(u, h).takeIf { it.isNotBlank() } }
         val entries = orderedKeys.map { k ->
-            val (net, name) = splitKey(k)
+            val (net, name) = splitBufferKey(k)
             val b = state.buffers[k]
             SwitcherEntry(
                 key = k,

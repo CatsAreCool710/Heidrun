@@ -88,7 +88,7 @@ class NotificationReplyReceiver : BroadcastReceiver() {
             return
         }
         // No ViewModel in this process: write the setting directly so it holds when one starts.
-        val key = "$netId::$buffer"
+        val key = bufferKey(netId, buffer)
         com.boxlabs.hexdroid.push.PushNotifyPolicy.setMutedUntil(ctx, key, until)
         val pending = goAsync()
         kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO).launch {

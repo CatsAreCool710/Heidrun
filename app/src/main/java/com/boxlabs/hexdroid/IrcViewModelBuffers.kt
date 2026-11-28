@@ -152,7 +152,7 @@ internal suspend fun IrcViewModel.postReplaySummary(netId: String, tally: Replay
 internal fun IrcViewModel.isPseudoBuffer(bufferName: String): Boolean =
     bufferName == "*server*" || bufferName == RAW_BUFFER
 
-internal fun IrcViewModel.bufKey(netId: String, bufferName: String): String = "$netId::$bufferName"
+internal fun IrcViewModel.bufKey(netId: String, bufferName: String): String = bufferKey(netId, bufferName)
 
 // Keyed by casefoldText, not lowercase(): a nick like "foo[bar]" that the server
 // echoes back as "foo{bar}" on an rfc1459 network is the same nick, and a raw
@@ -326,10 +326,7 @@ internal fun IrcViewModel.popPendingCloseForChannel(netId: String, channel: Stri
     return match
 }
 
-internal fun IrcViewModel.splitKey(key: String): Pair<String, String> {
-    val idx = key.indexOf("::")
-    return if (idx <= 0) ("unknown" to key) else (key.take(idx) to key.drop(idx + 2))
-}
+internal fun IrcViewModel.splitKey(key: String): Pair<String, String> = splitBufferKey(key)
 
 internal fun IrcViewModel.normalizeIncomingBufferName(netId: String, raw: String?): String {
     val t = raw?.trim().orEmpty()

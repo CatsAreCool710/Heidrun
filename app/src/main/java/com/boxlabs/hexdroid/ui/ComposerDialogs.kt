@@ -54,6 +54,7 @@ import com.boxlabs.hexdroid.PendingShare
 import com.boxlabs.hexdroid.R
 import com.boxlabs.hexdroid.UiState
 import com.boxlabs.hexdroid.filehostUsable
+import com.boxlabs.hexdroid.splitBufferKey
 import com.boxlabs.hexdroid.stripIrcFormatting
 
 /**
@@ -145,7 +146,7 @@ fun ShareTargetDialog(
                 name.isNotBlank() && !name.startsWith("*") && !name.startsWith("DCCCHAT:")
             }
             .sortedWith(
-                compareBy<String>({ it != state.selectedBuffer }, { order[it.substringBefore("::")] ?: Int.MAX_VALUE }, { it.substringAfter("::").lowercase() })
+                compareBy<String>({ it != state.selectedBuffer }, { order[splitBufferKey(it).first] ?: Int.MAX_VALUE }, { it.substringAfter("::").lowercase() })
             )
     }
     val summary = when {
@@ -171,7 +172,7 @@ fun ShareTargetDialog(
         } else {
             LazyColumn(Modifier.fillMaxWidth().heightIn(max = 360.dp)) {
                 items(targets, key = { it }) { key ->
-                    val netId = key.substringBefore("::")
+                    val netId = splitBufferKey(key).first
                     val name = key.substringAfter("::")
                     val noUpload = share.uris.isNotEmpty() && !filehostUsable(state, netId)
                     Column(

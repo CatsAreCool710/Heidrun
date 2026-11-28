@@ -1039,3 +1039,12 @@ fun NetConnState.watchStatus(nick: String): Boolean? = when (fold(nick)) {
     in watchOffline -> false
     else -> null
 }
+
+/** The key of buffer [name] on network [netId], as buffers, prefs and notifications are kept by. */
+fun bufferKey(netId: String, name: String): String = "$netId::$name"
+
+/** [key] as its network id and buffer name; "unknown" stands for a key with no network. */
+fun splitBufferKey(key: String): Pair<String, String> {
+    val idx = key.indexOf("::")
+    return if (idx <= 0) ("unknown" to key) else (key.take(idx) to key.drop(idx + 2))
+}

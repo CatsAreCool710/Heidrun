@@ -183,7 +183,7 @@ class NotificationHelper(private val ctx: Context) {
          * Tag identifying every notification raised for one buffer, so they can be taken
          * down together once the user has seen the conversation.
          */
-        fun notifTagFor(networkId: String, buffer: String): String = "$networkId::$buffer"
+        fun notifTagFor(networkId: String, buffer: String): String = bufferKey(networkId, buffer)
 
         // Monotonically-increasing notification ID counter.
         // Using System.currentTimeMillis() % 100000 causes two problems:

@@ -137,6 +137,7 @@ import com.boxlabs.hexdroid.setNetworkAutoConnect
 import com.boxlabs.hexdroid.shareFile
 import com.boxlabs.hexdroid.showZncPushCommands
 import com.boxlabs.hexdroid.sojuClientCertCommand
+import com.boxlabs.hexdroid.splitBufferKey
 import com.boxlabs.hexdroid.startDccChat
 import com.boxlabs.hexdroid.testZncPush
 import com.boxlabs.hexdroid.turnOffZncPush
@@ -865,7 +866,7 @@ fun AppRoot(
     // Files shared to a conversation shortcut: uploaded only once agreed.
     state.pendingShareConfirm?.let { (target, share) ->
         // "#channel on Network", so it's plain where the files will go.
-        val netName = state.networks.firstOrNull { it.id == target.substringBefore("::") }?.name ?: target.substringBefore("::")
+        val netName = state.networks.firstOrNull { it.id == splitBufferKey(target).first }?.name ?: splitBufferKey(target).first
         val where = target.substringAfter("::") + " (" + netName + ")"
         ConfirmDialog(
             title = pluralStringResource(R.plurals.share_confirm_title, share.uris.size, share.uris.size, where),

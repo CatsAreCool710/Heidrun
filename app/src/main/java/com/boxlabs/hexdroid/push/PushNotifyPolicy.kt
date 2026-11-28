@@ -95,7 +95,7 @@ object PushNotifyPolicy {
             if (buffer.isBlank()) return false
             val muted = mutedBuffers + mutedUntil.filterValues { it > nowMs }.keys
             if (muted.isEmpty()) return false
-            if (netId.isNotBlank()) return ChannelPrefsCodec.keyFor("$netId::$buffer") in muted
+            if (netId.isNotBlank()) return ChannelPrefsCodec.keyFor(com.boxlabs.hexdroid.bufferKey(netId, buffer)) in muted
             val suffix = ChannelPrefsCodec.keyFor("::$buffer")
             return muted.any { it.endsWith(suffix) }
         }

@@ -81,6 +81,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.material.icons.filled.PersonAdd
 import androidx.compose.material.icons.filled.PersonRemove
 import com.boxlabs.hexdroid.addToNotifyList
+import com.boxlabs.hexdroid.bufferKey
 import com.boxlabs.hexdroid.removeFromNotifyList
 import com.boxlabs.hexdroid.R
 import com.boxlabs.hexdroid.UiState
@@ -279,7 +280,7 @@ internal fun NickActionsSheet(
                     icon = Icons.AutoMirrored.Filled.Chat,
                     label = stringResource(R.string.nick_open_query),
                     subtitle = stringResource(R.string.nick_open_query_desc),
-                    onClick = { onSelectBuffer("$selNetId::$selectedNick"); onShowNickActionsChange(false) }
+                    onClick = { onSelectBuffer(bufferKey(selNetId, selectedNick)); onShowNickActionsChange(false) }
                 )
                 ActionRow(
                     icon = Icons.Default.PersonSearch,

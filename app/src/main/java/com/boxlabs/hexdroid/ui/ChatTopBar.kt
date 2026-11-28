@@ -93,6 +93,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.boxlabs.hexdroid.bouncerOf
+import com.boxlabs.hexdroid.bufferKey
 import com.boxlabs.hexdroid.moveBufferPin
 import com.boxlabs.hexdroid.openLinks
 import com.boxlabs.hexdroid.openMentions
@@ -103,6 +104,7 @@ import com.boxlabs.hexdroid.sendSojuChannelUpdate
 import com.boxlabs.hexdroid.serverSupportsAccountReg
 import com.boxlabs.hexdroid.serverSupportsMetadata
 import com.boxlabs.hexdroid.setBufferPinned
+import com.boxlabs.hexdroid.splitBufferKey
 import com.boxlabs.hexdroid.ui.tour.TourTarget
 import com.boxlabs.hexdroid.ui.tour.tourTarget
 import kotlinx.coroutines.delay
@@ -503,7 +505,7 @@ internal fun ChatTopBar(
                                 add(MenuEntry(stringResource(
                                     if (isChannel) R.string.menu_channel_settings else R.string.menu_conversation_settings
                                 )) { onOverflowExpandedChange(false); onShowChannelSettingsChange(true) })
-                                val selKey = "$selNetId::$selBufName"
+                                val selKey = bufferKey(selNetId, selBufName)
                                 val selPinned = state.channelPrefs[com.boxlabs.hexdroid.data.ChannelPrefsCodec.keyFor(selKey)]?.pinned == true
                                 add(MenuEntry(stringResource(if (selPinned) R.string.menu_unpin else R.string.menu_pin)) {
                                     onOverflowExpandedChange(false); viewModel.setBufferPinned(selKey, !selPinned)
@@ -514,7 +516,7 @@ internal fun ChatTopBar(
                                     if (at > 0) add(MenuEntry(stringResource(R.string.menu_pin_up)) { onOverflowExpandedChange(false); viewModel.moveBufferPin(selKey, true) })
                                     if (at in 0 until pins.lastIndex) add(MenuEntry(stringResource(R.string.menu_pin_down)) { onOverflowExpandedChange(false); viewModel.moveBufferPin(selKey, false) })
                                 }
-                                if (isChannel && canDetach(state, "$selNetId::$selBufName") { k: String -> k.substringBefore("::") to k.substringAfter("::") }) {
+                                if (isChannel && canDetach(state, bufferKey(selNetId, selBufName)) { k: String -> splitBufferKey(k) }) {
                                     add(MenuEntry(stringResource(R.string.menu_detach)) { onOverflowExpandedChange(false); viewModel.sendInput("/detach") })
                                     // soju's own options for this channel, as set or found by detection.
                                     if (state.bouncerOf(selNetId) == com.boxlabs.hexdroid.BouncerKind.SOJU) {

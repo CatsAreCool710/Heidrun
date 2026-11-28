@@ -159,13 +159,7 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
                     val noReason = ev.awayMessage.isBlank() || ev.awayMessage == "*"
                     val msg = if (noReason) "* " + appContext.getString(R.string.vm_ev_now_away, ev.nick)
                               else "* " + appContext.getString(R.string.vm_ev_now_away_msg, ev.nick, ev.awayMessage)
-                    val affected = _state.value.nicklists
-                        .filterKeys { it.startsWith("$netId::") }
-                        .filter { (_, list) ->
-                            list.any { parseNickWithPrefixes(netId, it).first
-                                .let { b -> casefoldText(netId, b) == fold } }
-                        }.map { it.key }
-                    for (k in affected) {
+                    for (k in awayLineBuffers(netId, ev.nick, fold)) {
                         append(k, from = null, text = msg, timeMs = ev.timeMs, doNotify = false, isLocal = true)
                     }
                 }
@@ -179,13 +173,7 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
                 if (wasAway) {
                     if (!suppressAnnouncement) {
                         val msg = "* " + appContext.getString(R.string.vm_ev_back, ev.nick)
-                        val affected = _state.value.nicklists
-                            .filterKeys { it.startsWith("$netId::") }
-                            .filter { (_, list) ->
-                                list.any { parseNickWithPrefixes(netId, it).first
-                                    .let { b -> casefoldText(netId, b) == fold } }
-                            }.map { it.key }
-                        for (k in affected) {
+                        for (k in awayLineBuffers(netId, ev.nick, fold)) {
                             append(k, from = null, text = msg, timeMs = ev.timeMs, doNotify = false, isLocal = true)
                         }
                     }
@@ -731,4 +719,19 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
         }
         else -> Unit
     }
+}
+
+/**
+ * Where a nick's going away or coming back is shown: the channels it's in with us, and its
+ * query if one is open, which with extended-monitor also covers a notify list nick that shares
+ * no channel with us. [fold] is the nick casefolded.
+ */
+private fun IrcViewModel.awayLineBuffers(netId: String, nick: String, fold: String): List<String> {
+    val st = _state.value
+    val channels = st.nicklists
+        .filterKeys { it.startsWith("$netId::") }
+        .filter { (_, list) -> list.any { casefoldText(netId, parseNickWithPrefixes(netId, it).first) == fold } }
+        .map { it.key }
+    val query = resolveBufferKey(netId, nick).takeIf { st.buffers.containsKey(it) && it !in channels }
+    return channels + listOfNotNull(query)
 }

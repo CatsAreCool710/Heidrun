@@ -131,7 +131,10 @@ fun KitButton(
             Icon(icon, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(8.dp))
         }
-        Text(shownLabel, style = labelStyle)
+        // With a description, that's what's read: the label inside too would make
+        // "Connect, Libera.Chat, Connect".
+        Text(shownLabel, style = labelStyle,
+            modifier = if (description != null && !loading) Modifier.clearAndSetSemantics {} else Modifier)
     }
     val tint = if (destructive) error else contentColor
     when (style) {

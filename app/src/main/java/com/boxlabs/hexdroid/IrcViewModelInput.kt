@@ -503,6 +503,12 @@ private suspend fun IrcViewModel.runSingleInput(
                 return
             }
 
+            "dnd" -> {
+                // Heydrun's own Do not disturb; see Dnd.kt.
+                append(currentKey, from = null, text = "*** " + dndCommand(cmdLine.substringAfter(' ', "")), isLocal = true, doNotify = false)
+                return
+            }
+
             "say" -> {
                 // /say <text>: send text as typed, even when it starts with a slash.
                 val text = cmdLine.substringAfter(' ', "").trim()

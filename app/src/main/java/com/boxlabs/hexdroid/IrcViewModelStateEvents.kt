@@ -404,7 +404,7 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
                 val alert = channelPrefsFor(targetKey).typing
                     ?: if (!isChannelOnNet(netId, bufferName)) _state.value.settings.typingAlert else TypingAlert.OFF
                 if (alert == TypingAlert.SOUND || alert == TypingAlert.BOTH) playAppSound(AppSound.TYPING, ev.nick)
-                if (alert == TypingAlert.SPEAK || alert == TypingAlert.BOTH) {
+                if ((alert == TypingAlert.SPEAK || alert == TypingAlert.BOTH) && !dndHolds(ev.nick, isPrivate = true)) {
                     speakNow(
                         if (isChannelOnNet(netId, bufferName)) appContext.getString(R.string.typing_in, ev.nick, bufferName)
                         else appContext.getString(R.string.typing_now, ev.nick)

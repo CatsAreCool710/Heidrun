@@ -262,6 +262,16 @@
     <string name="setting_nick_regain_desc">Se ligar com um nick alternativo porque o seu está ocupado, continua a tentar voltar a ele durante alguns minutos.</string>
     <string name="setting_enable_notifications">Mostrar notificações</string>
     <string name="notif_group_alerts">Alertas</string>
+    <string name="dnd_title">Não perturbar</string>
+    <string name="dnd_on">Não perturbar está ativo até você desativar.</string>
+    <string name="dnd_on_until">Não perturbar até %1$s.</string>
+    <string name="dnd_off">Não perturbar está desativado.</string>
+    <string name="dnd_away_message">Não perturbar</string>
+    <string name="dnd_usage">Uso: /dnd para ativar ou desativar; /dnd 30, /dnd 2h ou /dnd until 14:30 por um tempo; /dnd off; adicione -a para ficar ausente. /dnd allow &lt;nick&gt;, /dnd deny &lt;nick&gt; e /dnd list escolhem quem passa.</string>
+    <string name="dnd_allowed">%1$s passa pelo Não perturbar.</string>
+    <string name="dnd_denied">%1$s já não passa pelo Não perturbar.</string>
+    <string name="dnd_list">Passam pelo Não perturbar: %1$s</string>
+    <string name="dnd_list_empty">Ninguém passa pelo Não perturbar.</string>
     <string name="notif_group_sound">Som</string>
     <string name="notif_group_vibration">Vibração</string>
     <string name="notif_group_in_app">Com o Heydrun aberto</string>

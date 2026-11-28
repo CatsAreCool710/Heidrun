@@ -501,6 +501,13 @@ class SettingsRepository(private val ctx: Context) {
                 pasteServiceUrl = o.optString("pasteServiceUrl", com.boxlabs.hexdroid.PasteService.DEFAULT_SERVICE),
                 notifyListAlerts = o.optBoolean("notifyListAlerts", true),
                 repeatAlerts = o.optInt("repeatAlerts", 0).coerceIn(0, 10),
+                dndUntilMs = o.optLong("dndUntilMs", 0L).coerceAtLeast(0L),
+                dndAwayNow = o.optBoolean("dndAwayNow", false),
+                dndSetAway = o.optBoolean("dndSetAway", false),
+                dndAllowPrivate = o.optBoolean("dndAllowPrivate", false),
+                dndAllowNicks = o.optJSONArray("dndAllowNicks")?.let { arr ->
+                    (0 until arr.length()).mapNotNull { i -> arr.optString(i).takeIf { it.isNotBlank() } }
+                } ?: emptyList(),
                 bubblesEnabled = o.optBoolean("bubblesEnabled", true),
                 autoAwayEnabled = o.optBoolean("autoAwayEnabled", false),
                 autoAwayMinutes = o.optInt("autoAwayMinutes", 10).coerceIn(1, 240),
@@ -681,6 +688,11 @@ class SettingsRepository(private val ctx: Context) {
         o.put("pasteServiceUrl", s.pasteServiceUrl)
         o.put("notifyListAlerts", s.notifyListAlerts)
         o.put("repeatAlerts", s.repeatAlerts)
+        o.put("dndUntilMs", s.dndUntilMs)
+        o.put("dndAwayNow", s.dndAwayNow)
+        o.put("dndSetAway", s.dndSetAway)
+        o.put("dndAllowPrivate", s.dndAllowPrivate)
+        o.put("dndAllowNicks", JSONArray(s.dndAllowNicks))
         o.put("bubblesEnabled", s.bubblesEnabled)
         o.put("autoAwayEnabled", s.autoAwayEnabled)
         o.put("autoAwayMinutes", s.autoAwayMinutes)

@@ -262,6 +262,16 @@
     <string name="setting_nick_regain_desc">Nick\'in kullanımda olduğu için yedek bir nick ile bağlandığında, birkaç dakika boyunca kendi nick\'ine dönmeyi dener.</string>
     <string name="setting_enable_notifications">Bildirimleri göster</string>
     <string name="notif_group_alerts">Uyarılar</string>
+    <string name="dnd_title">Rahatsız etmeyin</string>
+    <string name="dnd_on">Rahatsız etmeyin, siz kapatana kadar açık.</string>
+    <string name="dnd_on_until">%1$s saatine kadar rahatsız etmeyin.</string>
+    <string name="dnd_off">Rahatsız etmeyin kapalı.</string>
+    <string name="dnd_away_message">Rahatsız etmeyin</string>
+    <string name="dnd_usage">Kullanım: /dnd açar veya kapatır; /dnd 30, /dnd 2h ya da /dnd until 14:30 bir süreliğine; /dnd off; uzakta olmak için -a ekleyin. /dnd allow &lt;nick&gt;, /dnd deny &lt;nick&gt; ve /dnd list kimin geçeceğini seçer.</string>
+    <string name="dnd_allowed">%1$s, rahatsız etmeyin modunu geçer.</string>
+    <string name="dnd_denied">%1$s artık rahatsız etmeyin modunu geçmiyor.</string>
+    <string name="dnd_list">Rahatsız etmeyini geçenler: %1$s</string>
+    <string name="dnd_list_empty">Rahatsız etmeyini kimse geçmiyor.</string>
     <string name="notif_group_sound">Ses</string>
     <string name="notif_group_vibration">Titreşim</string>
     <string name="notif_group_in_app">Heydrun açıkken</string>

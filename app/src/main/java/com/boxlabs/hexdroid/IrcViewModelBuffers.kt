@@ -1357,7 +1357,11 @@ internal fun IrcViewModel.append(
         com.boxlabs.hexdroid.data.ChannelSpeech.MENTIONS -> from != null && !isFromMe && (effectiveHighlight || isPrivate)
         com.boxlabs.hexdroid.data.ChannelSpeech.OFF -> false
     }
+    // Do not disturb holds back reading aloud, but not connection alerts, the results of what
+    // you typed, or those let through.
+    val dndQuiet = dndHolds(from, isPrivate)
     if (isActivelyVisible && !isHistory && !staleLive && speaks &&
+        (!dndQuiet || isConnAlert || isCommandResult) &&
         (!isConnAlert || firstConnAlert("${splitKey(bufferKey).first}|$text"))) {
         // In a busy conversation, ordinary lines become a count; alerts, results and mentions
         // are always read.
@@ -1375,7 +1379,7 @@ internal fun IrcViewModel.append(
             (!isPrivate && effectiveHighlight && st.settings.notifyOnHighlights && st.settings.playSoundOnHighlight))
     // Mentions and private messages from conversations not on screen, read while the app is open,
     // with their sound, when asked for; a conversation set not to read aloud stays quiet.
-    if (readSettings.announceOtherConversations && !isActivelyVisible && AppVisibility.isForeground &&
+    if (readSettings.announceOtherConversations && !dndQuiet && !isActivelyVisible && AppVisibility.isForeground &&
         !isHistory && !staleLive && from != null && !isFromMe && (effectiveHighlight || isPrivate) &&
         channelPrefsFor(bufferKey).speech != com.boxlabs.hexdroid.data.ChannelSpeech.OFF
     ) {
@@ -1389,13 +1393,13 @@ internal fun IrcViewModel.append(
         if (!notificationWillSound) appSoundForOther(if (isPrivate) AppSound.PRIVATE else mentionSound, from)
     }
     // A frame round the screen for a mention or private message, in any conversation.
-    if (readSettings.flashOnMention && AppVisibility.isForeground && !isHistory && !staleLive &&
+    if (readSettings.flashOnMention && !dndQuiet && AppVisibility.isForeground && !isHistory && !staleLive &&
         from != null && !isFromMe && (effectiveHighlight || isPrivate)
     ) {
         mentionFlash.tryEmit(Unit)
     }
     // The camera light, too, when asked for.
-    if (readSettings.cameraFlashOnMention && AppVisibility.isForeground && !isHistory && !staleLive &&
+    if (readSettings.cameraFlashOnMention && !dndQuiet && AppVisibility.isForeground && !isHistory && !staleLive &&
         from != null && !isFromMe && (effectiveHighlight || isPrivate)
     ) {
         viewModelScope.launch { blinkCameraLight(appContext) }
@@ -1464,6 +1468,8 @@ internal fun IrcViewModel.append(
         // Settings: the notification is posted silently and the alert sound is played here.
         // In the background, the notification's channel sounds, as Android has it set.
         val inApp = AppVisibility.isForeground
+        // Do not disturb: the notification still comes, without sound, vibration or repeats.
+        val postSilent = inApp || dndQuiet
         when {
             // Errors: opt-in per network, dedicated error notification, never a chat ping.
             isError -> {
@@ -1476,24 +1482,24 @@ internal fun IrcViewModel.append(
             senderNotifyIgnored || isBufferMuted(bufferKey) -> { /* intentionally silent */ }
             isPrivate && st.settings.notifyOnPrivateMessages -> {
                 // A false return means a Web Push already alerted for this message
-                val posted = runCatching { notifier.notifyPm(netId, bufferForNotif, preview, msg.id, notifTitle, from = senderNick, originalText = originalSnippet, msgAnchor = msgAnchor, networkName = netDisplayName, body = notifBody, timeMs = ts, selfName = selfNick, silent = inApp) }
+                val posted = runCatching { notifier.notifyPm(netId, bufferForNotif, preview, msg.id, notifTitle, from = senderNick, originalText = originalSnippet, msgAnchor = msgAnchor, networkName = netDisplayName, body = notifBody, timeMs = ts, selfName = selfNick, silent = postSilent) }
                     .getOrDefault(false)
                 if (posted && inApp) {
                     playAlertSound(AppSound.PRIVATE, from)
-                } else if (posted && st.settings.vibrateOnHighlight) {
+                } else if (posted && !dndQuiet && st.settings.vibrateOnHighlight) {
                     runCatching { vibrateForHighlight(st.settings.vibrateIntensity, private = true) }
                 }
-                if (posted && !inApp) scheduleRepeatAlerts(bufferKey, privateMessage = true)
+                if (posted && !inApp && !dndQuiet) scheduleRepeatAlerts(bufferKey, privateMessage = true)
             }
             effectiveHighlight && st.settings.notifyOnHighlights -> {
-                val posted = runCatching { notifier.notifyHighlight(netId, bufferForNotif, preview, st.settings.playSoundOnHighlight, msg.id, notifTitle, from = senderNick, originalText = originalSnippet, msgAnchor = msgAnchor, networkName = netDisplayName, body = notifBody, timeMs = ts, selfName = selfNick, silent = inApp, word = mentionSound == AppSound.HIGHLIGHT) }
+                val posted = runCatching { notifier.notifyHighlight(netId, bufferForNotif, preview, st.settings.playSoundOnHighlight, msg.id, notifTitle, from = senderNick, originalText = originalSnippet, msgAnchor = msgAnchor, networkName = netDisplayName, body = notifBody, timeMs = ts, selfName = selfNick, silent = postSilent, word = mentionSound == AppSound.HIGHLIGHT) }
                     .getOrDefault(false)
                 if (posted && inApp && st.settings.playSoundOnHighlight) {
                     playAlertSound(mentionSound, from)
-                } else if (posted && st.settings.vibrateOnHighlight) {
+                } else if (posted && !dndQuiet && st.settings.vibrateOnHighlight) {
                     runCatching { vibrateForHighlight(st.settings.vibrateIntensity) }
                 }
-                if (posted && !inApp) scheduleRepeatAlerts(bufferKey, privateMessage = false)
+                if (posted && !inApp && !dndQuiet) scheduleRepeatAlerts(bufferKey, privateMessage = false)
             }
         }
     }

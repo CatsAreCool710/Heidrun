@@ -87,7 +87,7 @@ internal fun IrcViewModel.scheduleRepeatAlerts(bufferKey: String, privateMessage
             if (AppVisibility.isForeground || isBufferMuted(bufferKey)) return@launch
             // The settings as they are now, not as they were when the message came in.
             val now = _state.value.settings
-            if (done >= now.repeatAlerts || !now.notificationsEnabled ||
+            if (done >= now.repeatAlerts || !now.notificationsEnabled || dndOn(now.dndUntilMs) ||
                 !(if (privateMessage) now.notifyOnPrivateMessages else now.notifyOnHighlights)) return@launch
             if (!runCatching { notifier.realert(netId, bufferName) }.getOrDefault(false)) return@launch
             val s = _state.value.settings

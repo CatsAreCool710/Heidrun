@@ -559,6 +559,19 @@ data class UiSettings(
     val notifyListAlerts: Boolean = true,
     /** How many times to alert again for an unread mention or private message; 0 for never. */
     val repeatAlerts: Int = 0,
+    /**
+     * Heydrun's own Do not disturb ends at this time (epoch ms): 0 when off, [DND_UNTIL_OFF] for
+     * until turned off. Kept, so a restart doesn't end it.
+     */
+    val dndUntilMs: Long = 0L,
+    /** Whether the Do not disturb now on set you away; it marks you back when it ends. */
+    val dndAwayNow: Boolean = false,
+    /** Do not disturb sets you away while it's on, even without /dnd -a. */
+    val dndSetAway: Boolean = false,
+    /** Private messages get through Do not disturb. */
+    val dndAllowPrivate: Boolean = false,
+    /** Nicks whose messages get through Do not disturb; their notifications are marked important. */
+    val dndAllowNicks: List<String> = emptyList(),
 
     /** Offer conversations as bubbles (Android 11 and later). */
     val bubblesEnabled: Boolean = true,

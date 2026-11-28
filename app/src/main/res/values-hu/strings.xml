@@ -262,6 +262,16 @@
     <string name="setting_nick_regain_desc">Ha foglalt a beceneved, és tartalék becenévvel csatlakozol, néhány percig próbál visszaváltani rá.</string>
     <string name="setting_enable_notifications">Értesítések megjelenítése</string>
     <string name="notif_group_alerts">Riasztások</string>
+    <string name="dnd_title">Ne zavarjanak</string>
+    <string name="dnd_on">A Ne zavarjanak be van kapcsolva, amíg ki nem kapcsolod.</string>
+    <string name="dnd_on_until">Ne zavarjanak eddig: %1$s.</string>
+    <string name="dnd_off">A Ne zavarjanak ki van kapcsolva.</string>
+    <string name="dnd_away_message">Ne zavarjanak</string>
+    <string name="dnd_usage">Használat: /dnd be- vagy kikapcsol; /dnd 30, /dnd 2h vagy /dnd until 14:30 egy időre; /dnd off; a -a távollétre állít. /dnd allow &lt;nick&gt;, /dnd deny &lt;nick&gt; és /dnd list: ki jut át.</string>
+    <string name="dnd_allowed">%1$s átjut a Ne zavarjanakon.</string>
+    <string name="dnd_denied">%1$s már nem jut át a Ne zavarjanakon.</string>
+    <string name="dnd_list">Átjutnak a Ne zavarjanakon: %1$s</string>
+    <string name="dnd_list_empty">Senki sem jut át a Ne zavarjanakon.</string>
     <string name="notif_group_sound">Hang</string>
     <string name="notif_group_vibration">Rezgés</string>
     <string name="notif_group_in_app">Amíg a Heydrun nyitva van</string>

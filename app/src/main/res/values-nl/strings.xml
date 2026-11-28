@@ -262,6 +262,16 @@
     <string name="setting_nick_regain_desc">Als je verbindt met een alternatieve nick omdat de jouwe bezet is, wordt een paar minuten lang geprobeerd terug te wisselen.</string>
     <string name="setting_enable_notifications">Meldingen tonen</string>
     <string name="notif_group_alerts">Meldingen</string>
+    <string name="dnd_title">Niet storen</string>
+    <string name="dnd_on">Niet storen staat aan tot je het uitzet.</string>
+    <string name="dnd_on_until">Niet storen tot %1$s.</string>
+    <string name="dnd_off">Niet storen staat uit.</string>
+    <string name="dnd_away_message">Niet storen</string>
+    <string name="dnd_usage">Gebruik: /dnd om het aan of uit te zetten; /dnd 30, /dnd 2h of /dnd until 14:30 voor een tijdje; /dnd off; voeg -a toe om afwezig te worden. /dnd allow &lt;nick&gt;, /dnd deny &lt;nick&gt; en /dnd list kiezen wie erdoor komt.</string>
+    <string name="dnd_allowed">%1$s komt door Niet storen heen.</string>
+    <string name="dnd_denied">%1$s komt niet meer door Niet storen heen.</string>
+    <string name="dnd_list">Komen door Niet storen: %1$s</string>
+    <string name="dnd_list_empty">Niemand komt door Niet storen.</string>
     <string name="notif_group_sound">Geluid</string>
     <string name="notif_group_vibration">Trilling</string>
     <string name="notif_group_in_app">Terwijl Heydrun open is</string>

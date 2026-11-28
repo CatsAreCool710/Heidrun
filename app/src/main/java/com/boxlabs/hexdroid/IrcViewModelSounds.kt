@@ -31,6 +31,8 @@ internal fun IrcViewModel.playAppSound(sound: AppSound, detail: String? = null) 
     val s = _state.value.settings
     if (!AppVisibility.isForeground) return
     captionSound(sound, detail)
+    // Do not disturb: shown as a caption, but not sounded or felt.
+    if (dndHoldsSound(sound, detail)) return
     // Sound and vibration each have their own switch per event.
     val withSound = s.appSoundsEnabled && sound.toggle !in s.appSoundsOff
     val withHaptic = s.appHapticsEnabled && sound.toggle !in s.appHapticsOff
@@ -78,6 +80,7 @@ internal fun IrcViewModel.playAlertSound(sound: AppSound, detail: String? = null
     val s = _state.value.settings
     if (!AppVisibility.isForeground) return
     captionSound(sound, detail)
+    if (dndHoldsSound(sound, detail)) return
     if (!(s.appSoundsEnabled && sound.toggle in s.appSoundsOff)) {
         val player = appSoundsFor(s.appSoundStream)
         player.applyCustom(s.appSoundCustom)

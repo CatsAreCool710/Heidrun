@@ -262,6 +262,16 @@
     <string name="setting_nick_regain_desc">عند الاتصال بنيك بديل لأن نيكك مستخدم، يواصل المحاولة للعودة إليه لبضع دقائق.</string>
     <string name="setting_enable_notifications">إظهار الإشعارات</string>
     <string name="notif_group_alerts">التنبيهات</string>
+    <string name="dnd_title">عدم الإزعاج</string>
+    <string name="dnd_on">عدم الإزعاج مفعّل حتى توقفه.</string>
+    <string name="dnd_on_until">عدم الإزعاج حتى %1$s.</string>
+    <string name="dnd_off">تم إيقاف عدم الإزعاج.</string>
+    <string name="dnd_away_message">عدم الإزعاج</string>
+    <string name="dnd_usage">الاستخدام: ‎/dnd للتشغيل أو الإيقاف؛ ‎/dnd 30 أو ‎/dnd 2h أو ‎/dnd until 14:30 لمدة؛ ‎/dnd off؛ أضف ‎-a لتعيين الغياب. ‎/dnd allow &lt;nick&gt; و‎/dnd deny &lt;nick&gt; و‎/dnd list لاختيار من يتجاوزه.</string>
+    <string name="dnd_allowed">يتجاوز %1$s عدم الإزعاج.</string>
+    <string name="dnd_denied">لم يعد %1$s يتجاوز عدم الإزعاج.</string>
+    <string name="dnd_list">يتجاوز عدم الإزعاج: %1$s</string>
+    <string name="dnd_list_empty">لا أحد يتجاوز عدم الإزعاج.</string>
     <string name="notif_group_sound">الصوت</string>
     <string name="notif_group_vibration">الاهتزاز</string>
     <string name="notif_group_in_app">أثناء فتح Heydrun</string>

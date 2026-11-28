@@ -262,6 +262,16 @@
     <string name="setting_nick_regain_desc">因昵称被占用而使用备用昵称连接时，在几分钟内持续尝试切换回原昵称。</string>
     <string name="setting_enable_notifications">显示通知</string>
     <string name="notif_group_alerts">提醒</string>
+    <string name="dnd_title">勿扰</string>
+    <string name="dnd_on">勿扰已开启，直到你关闭为止。</string>
+    <string name="dnd_on_until">勿扰至 %1$s。</string>
+    <string name="dnd_off">勿扰已关闭。</string>
+    <string name="dnd_away_message">勿扰</string>
+    <string name="dnd_usage">用法：/dnd 开启或关闭；/dnd 30、/dnd 2h 或 /dnd until 14:30 开启一段时间；/dnd off；加 -a 同时设为离开。/dnd allow &lt;nick&gt;、/dnd deny &lt;nick&gt; 和 /dnd list 选择谁可以通过。</string>
+    <string name="dnd_allowed">%1$s 可以穿透勿扰。</string>
+    <string name="dnd_denied">%1$s 不再穿透勿扰。</string>
+    <string name="dnd_list">可穿透勿扰：%1$s</string>
+    <string name="dnd_list_empty">没有人可以穿透勿扰。</string>
     <string name="notif_group_sound">声音</string>
     <string name="notif_group_vibration">振动</string>
     <string name="notif_group_in_app">Heydrun 打开时</string>

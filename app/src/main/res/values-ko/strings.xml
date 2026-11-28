@@ -262,6 +262,16 @@
     <string name="setting_nick_regain_desc">닉이 사용 중이라 대체 닉으로 접속한 경우, 몇 분 동안 원래 닉으로 되돌아가기를 계속 시도합니다.</string>
     <string name="setting_enable_notifications">알림 표시</string>
     <string name="notif_group_alerts">알림 받기</string>
+    <string name="dnd_title">방해 금지</string>
+    <string name="dnd_on">방해 금지가 끌 때까지 켜져 있습니다.</string>
+    <string name="dnd_on_until">%1$s까지 방해 금지.</string>
+    <string name="dnd_off">방해 금지가 꺼졌습니다.</string>
+    <string name="dnd_away_message">방해 금지</string>
+    <string name="dnd_usage">사용법: /dnd로 켜고 끕니다. /dnd 30, /dnd 2h, /dnd until 14:30은 일정 시간 동안. /dnd off. -a를 붙이면 자리 비움. /dnd allow &lt;nick&gt;, /dnd deny &lt;nick&gt;, /dnd list로 통과할 사람을 정합니다.</string>
+    <string name="dnd_allowed">%1$s은(는) 방해 금지를 통과합니다.</string>
+    <string name="dnd_denied">%1$s은(는) 더 이상 방해 금지를 통과하지 않습니다.</string>
+    <string name="dnd_list">방해 금지 통과: %1$s</string>
+    <string name="dnd_list_empty">방해 금지를 통과하는 사람이 없습니다.</string>
     <string name="notif_group_sound">소리</string>
     <string name="notif_group_vibration">진동</string>
     <string name="notif_group_in_app">Heydrun이 열려 있을 때</string>

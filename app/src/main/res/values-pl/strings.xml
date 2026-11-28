@@ -262,6 +262,16 @@
     <string name="setting_nick_regain_desc">Gdy łączysz się z zapasowym nickiem, bo Twój jest zajęty, przez kilka minut próbuje wrócić do Twojego.</string>
     <string name="setting_enable_notifications">Pokazuj powiadomienia</string>
     <string name="notif_group_alerts">Alerty</string>
+    <string name="dnd_title">Nie przeszkadzać</string>
+    <string name="dnd_on">Tryb Nie przeszkadzać jest włączony, dopóki go nie wyłączysz.</string>
+    <string name="dnd_on_until">Nie przeszkadzać do %1$s.</string>
+    <string name="dnd_off">Tryb Nie przeszkadzać jest wyłączony.</string>
+    <string name="dnd_away_message">Nie przeszkadzać</string>
+    <string name="dnd_usage">Użycie: /dnd włącza lub wyłącza; /dnd 30, /dnd 2h lub /dnd until 14:30 na pewien czas; /dnd off; dodaj -a, by ustawić nieobecność. /dnd allow &lt;nick&gt;, /dnd deny &lt;nick&gt; i /dnd list wybierają, kto przejdzie.</string>
+    <string name="dnd_allowed">%1$s przechodzi przez Nie przeszkadzać.</string>
+    <string name="dnd_denied">%1$s nie przechodzi już przez Nie przeszkadzać.</string>
+    <string name="dnd_list">Przechodzą przez Nie przeszkadzać: %1$s</string>
+    <string name="dnd_list_empty">Nikt nie przechodzi przez Nie przeszkadzać.</string>
     <string name="notif_group_sound">Dźwięk</string>
     <string name="notif_group_vibration">Wibracje</string>
     <string name="notif_group_in_app">Gdy Heydrun jest otwarty</string>

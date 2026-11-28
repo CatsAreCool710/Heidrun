@@ -262,6 +262,16 @@
     <string name="setting_nick_regain_desc">Si vous vous connectez avec un pseudo de secours parce que le vôtre est pris, l\'application tente de le reprendre pendant quelques minutes.</string>
     <string name="setting_enable_notifications">Afficher les notifications</string>
     <string name="notif_group_alerts">Alertes</string>
+    <string name="dnd_title">Ne pas déranger</string>
+    <string name="dnd_on">Ne pas déranger est activé jusqu\'à ce que vous le désactiviez.</string>
+    <string name="dnd_on_until">Ne pas déranger jusqu\'à %1$s.</string>
+    <string name="dnd_off">Ne pas déranger est désactivé.</string>
+    <string name="dnd_away_message">Ne pas déranger</string>
+    <string name="dnd_usage">Utilisation : /dnd pour l\'activer ou le désactiver ; /dnd 30, /dnd 2h ou /dnd until 14:30 pour un moment ; /dnd off ; ajoutez -a pour passer absent. /dnd allow &lt;nick&gt;, /dnd deny &lt;nick&gt; et /dnd list choisissent qui passe.</string>
+    <string name="dnd_allowed">%1$s passe malgré Ne pas déranger.</string>
+    <string name="dnd_denied">%1$s ne passe plus malgré Ne pas déranger.</string>
+    <string name="dnd_list">Passent malgré Ne pas déranger : %1$s</string>
+    <string name="dnd_list_empty">Personne ne passe malgré Ne pas déranger.</string>
     <string name="notif_group_sound">Son</string>
     <string name="notif_group_vibration">Vibration</string>
     <string name="notif_group_in_app">Quand Heydrun est ouvert</string>

@@ -262,6 +262,16 @@
     <string name="setting_nick_regain_desc">ニックが使用中のため代替ニックで接続した場合、数分間元のニックへの切り替えを試み続けます。</string>
     <string name="setting_enable_notifications">通知を表示</string>
     <string name="notif_group_alerts">アラート</string>
+    <string name="dnd_title">おやすみモード</string>
+    <string name="dnd_on">おやすみモードはオフにするまでオンです。</string>
+    <string name="dnd_on_until">%1$s までおやすみモード。</string>
+    <string name="dnd_off">おやすみモードはオフです。</string>
+    <string name="dnd_away_message">おやすみモード</string>
+    <string name="dnd_usage">使い方: /dnd でオン・オフ。/dnd 30、/dnd 2h、/dnd until 14:30 で一定時間。/dnd off。-a で離席にします。/dnd allow &lt;nick&gt;、/dnd deny &lt;nick&gt;、/dnd list で通す相手を選びます。</string>
+    <string name="dnd_allowed">%1$s はおやすみモード中も通知されます。</string>
+    <string name="dnd_denied">%1$s はおやすみモード中は通知されなくなりました。</string>
+    <string name="dnd_list">おやすみモード中も通知: %1$s</string>
+    <string name="dnd_list_empty">おやすみモード中に通知される人はいません。</string>
     <string name="notif_group_sound">サウンド</string>
     <string name="notif_group_vibration">バイブ</string>
     <string name="notif_group_in_app">Heydrun を開いている間</string>

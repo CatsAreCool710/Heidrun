@@ -262,6 +262,16 @@
     <string name="setting_nick_regain_desc">Wenn du mit einem Ausweich-Nick verbindest, weil deiner belegt ist, wird einige Minuten lang versucht, zu ihm zurückzuwechseln.</string>
     <string name="setting_enable_notifications">Benachrichtigungen anzeigen</string>
     <string name="notif_group_alerts">Hinweise</string>
+    <string name="dnd_title">Nicht stören</string>
+    <string name="dnd_on">Nicht stören ist an, bis du es ausschaltest.</string>
+    <string name="dnd_on_until">Nicht stören bis %1$s.</string>
+    <string name="dnd_off">Nicht stören ist aus.</string>
+    <string name="dnd_away_message">Nicht stören</string>
+    <string name="dnd_usage">Verwendung: /dnd zum Ein- oder Ausschalten; /dnd 30, /dnd 2h oder /dnd until 14:30 für eine Weile; /dnd off; -a setzt abwesend. /dnd allow &lt;nick&gt;, /dnd deny &lt;nick&gt; und /dnd list wählen, wer durchkommt.</string>
+    <string name="dnd_allowed">%1$s kommt durch Nicht stören.</string>
+    <string name="dnd_denied">%1$s kommt nicht mehr durch Nicht stören.</string>
+    <string name="dnd_list">Kommen durch Nicht stören: %1$s</string>
+    <string name="dnd_list_empty">Niemand kommt durch Nicht stören.</string>
     <string name="notif_group_sound">Ton</string>
     <string name="notif_group_vibration">Vibration</string>
     <string name="notif_group_in_app">Während Heydrun offen ist</string>

@@ -97,6 +97,10 @@ class IrcViewModel(
     internal val autoAwayNets: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
     /** Waits out the background delay before auto-away. */
     internal var autoAwayJob: Job? = null
+    /** Networks marked away by Do not disturb, which are the only ones it marks back. */
+    internal val dndAwayNets: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
+    /** Ends a timed Do not disturb. */
+    internal var dndEndJob: Job? = null
     /** Auto-away is in effect: the app has been in the background long enough. */
     @Volatile internal var autoAwayActive = false
 
@@ -940,6 +944,8 @@ class IrcViewModel(
             var lastPurgeKey: Triple<Boolean, Int, String?>? = null
             repo.settingsFlow.collect { s ->
                 val st = _state.value
+                // Once the saved settings are in: a Do not disturb left on picks up its timer.
+                if (!st.settingsLoaded) launch { resumeDnd() }
                 val applyDefaults = st.settings == UiSettings()
                 // When the user re-picks the log folder (even to the same URI), give
                 // LogWriter's "unreadable" cache for that URI a fresh shot - re-picking

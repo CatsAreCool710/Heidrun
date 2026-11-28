@@ -262,6 +262,16 @@
     <string name="setting_nick_regain_desc">Если вы подключились под запасным ником, потому что ваш занят, несколько минут продолжать попытки вернуть его.</string>
     <string name="setting_enable_notifications">Показывать уведомления</string>
     <string name="notif_group_alerts">Оповещения</string>
+    <string name="dnd_title">Не беспокоить</string>
+    <string name="dnd_on">Режим «Не беспокоить» включён, пока вы его не выключите.</string>
+    <string name="dnd_on_until">«Не беспокоить» до %1$s.</string>
+    <string name="dnd_off">Режим «Не беспокоить» выключен.</string>
+    <string name="dnd_away_message">Не беспокоить</string>
+    <string name="dnd_usage">Использование: /dnd включает или выключает; /dnd 30, /dnd 2h или /dnd until 14:30 на время; /dnd off; добавьте -a, чтобы стать «отошёл». /dnd allow &lt;nick&gt;, /dnd deny &lt;nick&gt; и /dnd list выбирают, кто проходит.</string>
+    <string name="dnd_allowed">%1$s проходит через «Не беспокоить».</string>
+    <string name="dnd_denied">%1$s больше не проходит через «Не беспокоить».</string>
+    <string name="dnd_list">Проходят через «Не беспокоить»: %1$s</string>
+    <string name="dnd_list_empty">Никто не проходит через «Не беспокоить».</string>
     <string name="notif_group_sound">Звук</string>
     <string name="notif_group_vibration">Вибрация</string>
     <string name="notif_group_in_app">Пока Heydrun открыт</string>

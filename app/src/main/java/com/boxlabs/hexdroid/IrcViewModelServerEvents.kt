@@ -821,6 +821,7 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                         reapplyOwnMetadata(netId)
                         maybeSendNotifyList(netId)
                         maybeApplyAutoAway(netId)
+                        maybeApplyDndAway(netId)
                         append(bufKey(netId, "*server*"), from = null, text = "*** " + appContext.getString(R.string.vm_registered_as, ev.nick), doNotify = false)
                         // After a reconnect (backoff attempts > 0), announce it in every channel and query
                         // buffer. Done before the dedup reset.

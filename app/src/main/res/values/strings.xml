@@ -262,6 +262,16 @@
     <string name="setting_nick_regain_desc">When you connect on an alternate nick because yours is taken, keep trying to switch back to it for a few minutes.</string>
     <string name="setting_enable_notifications">Show notifications</string>
     <string name="notif_group_alerts">Alerts</string>
+    <string name="dnd_title">Do not disturb</string>
+    <string name="dnd_on">Do not disturb is on, until you turn it off.</string>
+    <string name="dnd_on_until">Do not disturb until %1$s.</string>
+    <string name="dnd_off">Do not disturb is off.</string>
+    <string name="dnd_away_message">Do not disturb</string>
+    <string name="dnd_usage">Usage: /dnd to turn it on or off; /dnd 30, /dnd 2h or /dnd until 14:30 for a while; /dnd off; add -a to set away. /dnd allow &lt;nick&gt;, /dnd deny &lt;nick&gt; and /dnd list choose who gets through.</string>
+    <string name="dnd_allowed">%1$s gets through Do not disturb.</string>
+    <string name="dnd_denied">%1$s no longer gets through Do not disturb.</string>
+    <string name="dnd_list">Let through Do not disturb: %1$s</string>
+    <string name="dnd_list_empty">No one is let through Do not disturb.</string>
     <string name="notif_group_sound">Sound</string>
     <string name="notif_group_vibration">Vibration</string>
     <string name="notif_group_in_app">While Heydrun is open</string>

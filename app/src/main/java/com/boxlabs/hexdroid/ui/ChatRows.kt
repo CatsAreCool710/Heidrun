@@ -261,8 +261,9 @@ internal fun LoadOlderHistoryRow(
                 },
         ) {
             if (loading) {
+                // The button's state already says it's loading; merged in, the spinner adds its own reading.
                 CircularProgressIndicator(
-                    modifier = Modifier.size(16.dp),
+                    modifier = Modifier.size(16.dp).clearAndSetSemantics {},
                     strokeWidth = 2.dp,
                     color = MaterialTheme.colorScheme.primary,
                 )

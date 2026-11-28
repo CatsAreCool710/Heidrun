@@ -2631,6 +2631,7 @@
     <string name="znc_load_cp_title">Załadować moduł controlpanel ZNC?</string>
     <string name="znc_load_push_body">Moduł push ZNC nie jest załadowany. Heydrun może go załadować dla tej sieci poleceniem /msg *status LoadMod push, a potem skonfigurować. Zostaje załadowany w ZNC, dopóki go nie wyładujesz.</string>
     <string name="znc_load_push_user_body">Moduł push ZNC nie jest załadowany. Heydrun może go załadować dla całego konta poleceniem /msg *status LoadMod --type=user push, a potem skonfigurować. Zostaje załadowany w ZNC, dopóki go nie wyładujesz.</string>
+    <string name="znc_load_push_user_copies">Po załadowaniu każda kopia załadowana dla jednej sieci tego konta jest wyładowywana, bo nie wolno ładować go na oba sposoby.</string>
     <string name="znc_load_cp_body">Moduł controlpanel ZNC nie jest załadowany, a Heydrun potrzebuje go do ustawienia serwera i nicka nowej sieci. Heydrun może go załadować dla twojego użytkownika poleceniem /msg *status LoadMod controlpanel. Zostaje załadowany w ZNC, dopóki go nie wyładujesz.</string>
     <string name="znc_load_confirm">Załaduj</string>
     <string name="znc_load_cancel">Nie ładuj</string>

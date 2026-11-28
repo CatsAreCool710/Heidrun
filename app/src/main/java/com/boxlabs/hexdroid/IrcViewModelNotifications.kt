@@ -379,6 +379,7 @@ fun IrcViewModel.onPushEndpointChanged() {
             pendingZncPushCommands.remove(netId)
             showZncPushCommands(netId, mode)
         }
+        repointZncPush()
     }
     for (netId in runtimes.keys.toList()) maybeRegisterWebPush(netId)
 }

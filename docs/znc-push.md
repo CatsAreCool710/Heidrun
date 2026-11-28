@@ -64,7 +64,7 @@ Heydrun then talks to ZNC for you, and ZNC's answers appear in the server buffer
 
 - It asks `*status` which modules are loaded (`ListMods`).
 - If push isn't loaded, it asks you before loading it the way you chose, showing the command, with **Don't ask again** to skip asking from then on, as does **Load ZNC's push module without asking** in Settings, IRC. Choose Don't load and nothing on ZNC changes. If ZNC can't load it, because the module isn't installed or your ZNC user isn't allowed to load modules, Heydrun shows ZNC's reason.
-- For all networks, it unloads any copy loaded for a single network, on each of the account's networks that's connected. Any that aren't are listed, with the command to send there.
+- For all networks, once push is loaded for the account, it unloads any copy loaded for a single network, on each of the account's networks that's connected, so a failed load leaves push as it was. Any that aren't connected are listed, with the command to send there.
 - For this network only, if push is already loaded for the whole account, it changes nothing and says so, since those settings are shared by every network.
 - It sends push its settings: your push app's address with a random key only this phone knows, and pushing only while no client is connected. The service goes last, as until it's set znc-push reports an error for every mention.
 

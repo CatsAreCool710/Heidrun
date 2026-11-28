@@ -2631,6 +2631,7 @@
     <string name="znc_load_cp_title">¿Cargar el módulo controlpanel de ZNC?</string>
     <string name="znc_load_push_body">El módulo push de ZNC no está cargado. Heydrun puede cargarlo para esta red con /msg *status LoadMod push y luego configurarlo. Queda cargado en ZNC hasta que se descargue.</string>
     <string name="znc_load_push_user_body">El módulo push de ZNC no está cargado. Heydrun puede cargarlo para toda tu cuenta con /msg *status LoadMod --type=user push y luego configurarlo. Queda cargado en ZNC hasta que se descargue.</string>
+    <string name="znc_load_push_user_copies">Una vez cargado, se descarga cualquier copia cargada para una sola red de esta cuenta, porque no debe cargarse de las dos formas.</string>
     <string name="znc_load_cp_body">El módulo controlpanel de ZNC no está cargado, y Heydrun lo necesita para definir el servidor y el nick de la nueva red. Heydrun puede cargarlo para tu usuario con /msg *status LoadMod controlpanel. Queda cargado en ZNC hasta que se descargue.</string>
     <string name="znc_load_confirm">Cargarlo</string>
     <string name="znc_load_cancel">No cargar</string>

@@ -433,6 +433,8 @@ private suspend fun IrcViewModel.cloneUpstream(
         // The client ID names this device to the bouncer, and the copy is used from the same
         // device, so it keeps the parent's: soju and ZNC's clientbuffer track playback by it.
         bouncerClientId = parent.bouncerClientId,
+        // Push loaded for the account covers the copy; one loaded for the parent's network doesn't.
+        zncPushMode = if (parent.zncPushMode == ZncPushMode.USER) ZncPushMode.USER else ZncPushMode.NONE,
         autoJoin = emptyList(),
         notifyList = emptyList(),
         autoConnect = false,

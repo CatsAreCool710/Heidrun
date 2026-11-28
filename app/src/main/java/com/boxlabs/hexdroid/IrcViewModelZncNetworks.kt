@@ -43,18 +43,22 @@ internal fun zncAddServerCommand(network: String, host: String, port: Int?, tls:
 internal class ZncControlpanelQueue(val commands: List<String>) {
     /** Asking the user whether to load the module. */
     @Volatile var asking = false
+    /** The prompt asking, while one is open. */
+    @Volatile var promptId: Long? = null
     @Volatile var loading = false
 }
 
 /** Send [commands] to ZNC's controlpanel on [netId], loading the module first if ZNC says to. */
 private fun IrcViewModel.sendZncControlpanel(netId: String, commands: List<String>) {
     val c = runtimes[netId]?.client ?: return
-    zncControlpanelQueues[netId] = ZncControlpanelQueue(commands)
+    val q = ZncControlpanelQueue(commands)
+    zncControlpanelQueues.remove(netId)?.let { dropZncLoadPrompt(it.promptId) }
+    zncControlpanelQueues[netId] = q
     viewModelScope.launch {
         runCatching { for (cmd in commands) c.privmsg("*controlpanel", cmd) }
         // Nothing heard back about the module: it was loaded, so nothing waits.
         delay(15_000L)
-        zncControlpanelQueues[netId]?.takeIf { !it.loading && !it.asking }?.let { zncControlpanelQueues.remove(netId) }
+        if (zncControlpanelQueues[netId] === q && !q.loading && !q.asking) zncControlpanelQueues.remove(netId)
     }
 }
 
@@ -68,14 +72,16 @@ internal fun IrcViewModel.onZncControlpanelReply(netId: String, from: String, te
             // Nothing is loaded on ZNC without the user's say, unless they said not to ask.
             if (_state.value.settings.zncAutoLoadControlpanel) loadZncControlpanel(netId) else {
                 q.asking = true
-                _state.update { it.copy(zncLoadPrompt = ZncLoadPrompt(netId, "controlpanel")) }
+                val prompt = ZncLoadPrompt(netId, "controlpanel")
+                q.promptId = prompt.id
+                _state.update { it.copy(zncLoadPrompts = it.zncLoadPrompts + prompt) }
             }
         }
         q.loading && text.startsWith("Loaded module controlpanel") -> {
             zncControlpanelQueues.remove(netId)
             viewModelScope.launch { runCatching { for (cmd in q.commands) c.privmsg("*controlpanel", cmd) } }
         }
-        q.loading && text.startsWith("Unable to load") -> {
+        q.loading && zncLoadFailed(text, "controlpanel") -> {
             zncControlpanelQueues.remove(netId)
             zncPushSay(netId, appContext.getString(R.string.znc_controlpanel_failed, text))
         }
@@ -85,10 +91,23 @@ internal fun IrcViewModel.onZncControlpanelReply(netId: String, from: String, te
 /** Load controlpanel for the user, agreed to, then send the waiting commands once ZNC has. */
 internal fun IrcViewModel.loadZncControlpanel(netId: String) {
     val q = zncControlpanelQueues[netId] ?: return
-    val c = runtimes[netId]?.client ?: return
+    val c = runtimes[netId]?.client ?: run {
+        zncControlpanelQueues.remove(netId)
+        zncPushSay(netId, appContext.getString(R.string.vm_not_connected))
+        return
+    }
     q.asking = false
+    q.promptId = null
     q.loading = true
-    viewModelScope.launch { runCatching { c.privmsg("*status", "LoadMod controlpanel") } }
+    viewModelScope.launch {
+        runCatching { c.privmsg("*status", "LoadMod controlpanel") }
+        // No answer ZNC's English is known for: give up, so later lines aren't taken for it.
+        delay(15_000L)
+        if (zncControlpanelQueues[netId] === q) {
+            zncControlpanelQueues.remove(netId)
+            zncPushSay(netId, appContext.getString(R.string.push_znc_no_answer))
+        }
+    }
 }
 
 /** Ask ZNC for its networks again once it has had a moment to act. */

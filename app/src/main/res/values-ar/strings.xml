@@ -2631,6 +2631,7 @@
     <string name="znc_load_cp_title">تحميل وحدة controlpanel في ZNC؟</string>
     <string name="znc_load_push_body">وحدة push في ZNC غير محمّلة. يمكن لـ Heydrun تحميلها لهذه الشبكة بالأمر ‎/msg *status LoadMod push ثم إعدادها. تبقى محمّلة على ZNC حتى يُزال تحميلها.</string>
     <string name="znc_load_push_user_body">وحدة push في ZNC غير محمّلة. يمكن لـ Heydrun تحميلها لحسابك كله بالأمر ‎/msg *status LoadMod --type=user push ثم إعدادها. تبقى محمّلة على ZNC حتى يُزال تحميلها.</string>
+    <string name="znc_load_push_user_copies">بعد تحميلها، تُزال أي نسخة محمّلة لشبكة واحدة على حساب ZNC هذا، إذ لا يجوز تحميلها بالطريقتين.</string>
     <string name="znc_load_cp_body">وحدة controlpanel في ZNC غير محمّلة، ويحتاجها Heydrun لضبط خادم الشبكة الجديدة واسمك المستعار. يمكنه تحميلها لمستخدمك بالأمر ‎/msg *status LoadMod controlpanel. تبقى محمّلة على ZNC حتى يُزال تحميلها.</string>
     <string name="znc_load_confirm">تحميلها</string>
     <string name="znc_load_cancel">عدم التحميل</string>

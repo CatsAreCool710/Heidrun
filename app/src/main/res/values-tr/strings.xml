@@ -2631,6 +2631,7 @@
     <string name="znc_load_cp_title">ZNC\'nin controlpanel modülü yüklensin mi?</string>
     <string name="znc_load_push_body">ZNC\'nin push modülü yüklü değil. Heydrun onu bu ağ için /msg *status LoadMod push ile yükleyip ayarlayabilir. Kaldırılana kadar ZNC\'de yüklü kalır.</string>
     <string name="znc_load_push_user_body">ZNC\'nin push modülü yüklü değil. Heydrun onu tüm ZNC hesabınız için /msg *status LoadMod --type=user push ile yükleyip ayarlayabilir. Kaldırılana kadar ZNC\'de yüklü kalır.</string>
+    <string name="znc_load_push_user_copies">Yüklendikten sonra bu ZNC hesabında tek bir ağ için yüklenmiş kopya kaldırılır; iki şekilde birden yüklenmemelidir.</string>
     <string name="znc_load_cp_body">ZNC\'nin controlpanel modülü yüklü değil; Heydrun\'ın yeni ağın sunucusunu ve takma adını ayarlamak için ona ihtiyacı var. Heydrun onu kullanıcınız için /msg *status LoadMod controlpanel ile yükleyebilir. Kaldırılana kadar ZNC\'de yüklü kalır.</string>
     <string name="znc_load_confirm">Yükle</string>
     <string name="znc_load_cancel">Yükleme</string>

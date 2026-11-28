@@ -2631,6 +2631,7 @@
     <string name="znc_load_cp_title">ZNC の controlpanel モジュールを読み込みますか?</string>
     <string name="znc_load_push_body">ZNC の push モジュールが読み込まれていません。Heydrun は /msg *status LoadMod push でこのネットワーク用に読み込み、設定できます。解除するまで ZNC に読み込まれたままです。</string>
     <string name="znc_load_push_user_body">ZNC の push モジュールが読み込まれていません。Heydrun は /msg *status LoadMod --type=user push でアカウント全体に読み込み、設定できます。解除するまで ZNC に読み込まれたままです。</string>
+    <string name="znc_load_push_user_copies">読み込んだ後、この ZNC アカウントで 1 つのネットワーク用に読み込まれているものは解除します。両方の方法で読み込んではいけないためです。</string>
     <string name="znc_load_cp_body">ZNC の controlpanel モジュールが読み込まれていません。新しいネットワークのサーバーとニックネームを設定するのに必要です。Heydrun は /msg *status LoadMod controlpanel でユーザー用に読み込めます。解除するまで ZNC に読み込まれたままです。</string>
     <string name="znc_load_confirm">読み込む</string>
     <string name="znc_load_cancel">読み込まない</string>

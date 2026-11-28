@@ -2631,6 +2631,7 @@
     <string name="znc_load_cp_title">ZNC controlpanel 모듈을 로드할까요?</string>
     <string name="znc_load_push_body">ZNC push 모듈이 로드되어 있지 않습니다. Heydrun이 /msg *status LoadMod push로 이 네트워크에 로드한 뒤 설정할 수 있습니다. 언로드할 때까지 ZNC에 로드된 채로 남습니다.</string>
     <string name="znc_load_push_user_body">ZNC push 모듈이 로드되어 있지 않습니다. Heydrun이 /msg *status LoadMod --type=user push로 ZNC 계정 전체에 로드한 뒤 설정할 수 있습니다. 언로드할 때까지 ZNC에 로드된 채로 남습니다.</string>
+    <string name="znc_load_push_user_copies">로드한 뒤에는 이 ZNC 계정에서 한 네트워크에만 로드된 것을 언로드합니다. 두 방식으로 함께 로드하면 안 되기 때문입니다.</string>
     <string name="znc_load_cp_body">ZNC controlpanel 모듈이 로드되어 있지 않은데, 새 네트워크의 서버와 닉네임을 설정하려면 필요합니다. Heydrun이 /msg *status LoadMod controlpanel로 사용자에게 로드할 수 있습니다. 언로드할 때까지 ZNC에 로드된 채로 남습니다.</string>
     <string name="znc_load_confirm">로드</string>
     <string name="znc_load_cancel">로드 안 함</string>

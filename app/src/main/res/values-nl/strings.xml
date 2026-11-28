@@ -2631,6 +2631,7 @@
     <string name="znc_load_cp_title">controlpanel-module van ZNC laden?</string>
     <string name="znc_load_push_body">De push-module van ZNC is niet geladen. Heydrun kan hem voor dit netwerk laden met /msg *status LoadMod push en dan instellen. Hij blijft op ZNC geladen tot hij ontladen wordt.</string>
     <string name="znc_load_push_user_body">De push-module van ZNC is niet geladen. Heydrun kan hem voor je hele ZNC-account laden met /msg *status LoadMod --type=user push en dan instellen. Hij blijft op ZNC geladen tot hij ontladen wordt.</string>
+    <string name="znc_load_push_user_copies">Zodra hij geladen is, wordt elke kopie die voor één netwerk van dit ZNC-account geladen is ontladen, want hij mag niet op beide manieren geladen zijn.</string>
     <string name="znc_load_cp_body">De controlpanel-module van ZNC is niet geladen, en Heydrun heeft hem nodig voor de server en nick van het nieuwe netwerk. Heydrun kan hem voor je ZNC-gebruiker laden met /msg *status LoadMod controlpanel. Hij blijft op ZNC geladen tot hij ontladen wordt.</string>
     <string name="znc_load_confirm">Laden</string>
     <string name="znc_load_cancel">Niet laden</string>

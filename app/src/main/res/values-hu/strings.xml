@@ -2631,6 +2631,7 @@
     <string name="znc_load_cp_title">Betöltöd a ZNC controlpanel modulját?</string>
     <string name="znc_load_push_body">A ZNC push modulja nincs betöltve. A Heydrun betöltheti ehhez a hálózathoz ezzel: /msg *status LoadMod push, majd beállítja. Betöltve marad a ZNC-n, amíg ki nem töltik.</string>
     <string name="znc_load_push_user_body">A ZNC push modulja nincs betöltve. A Heydrun betöltheti a teljes fiókodhoz ezzel: /msg *status LoadMod --type=user push, majd beállítja. Betöltve marad a ZNC-n, amíg ki nem töltik.</string>
+    <string name="znc_load_push_user_copies">Betöltés után a fiók egyetlen hálózatára betöltött példányai kitöltődnek, mert nem szabad mindkét módon betölteni.</string>
     <string name="znc_load_cp_body">A ZNC controlpanel modulja nincs betöltve, pedig a Heydrunnak kell az új hálózat szerverének és nicknevének beállításához. A Heydrun betöltheti a felhasználódnak ezzel: /msg *status LoadMod controlpanel. Betöltve marad a ZNC-n, amíg ki nem töltik.</string>
     <string name="znc_load_confirm">Betöltés</string>
     <string name="znc_load_cancel">Ne töltse be</string>

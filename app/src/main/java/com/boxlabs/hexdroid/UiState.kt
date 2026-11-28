@@ -962,8 +962,8 @@ data class UiState(
     val bouncerNetworks: Map<String, Map<String, BouncerUpstreamInfo>> = emptyMap(),
     /** By bouncer profile, the names (lowercased) of the soju networks BouncerServ says are turned off. */
     val sojuNetworksOff: Map<String, Set<String>> = emptyMap(),
-    /** A ZNC module Heydrun would load, waiting for the user to agree. */
-    val zncLoadPrompt: ZncLoadPrompt? = null,
+    /** ZNC modules Heydrun would load, each waiting for the user to agree; the first is shown. */
+    val zncLoadPrompts: List<ZncLoadPrompt> = emptyList(),
 
     val plaintextWarningNetworkId: String? = null,
     /** Non-null when a connect attempt was blocked because ACCESS_LOCAL_NETWORK is not granted (API 37+). */
@@ -1010,4 +1010,7 @@ data class UiState(
  * Asking before loading ZNC's [module], push or controlpanel, on [netId]'s ZNC: nothing is loaded
  * on a server without the user's say. [forAccount]: push for the whole ZNC account.
  */
-data class ZncLoadPrompt(val netId: String, val module: String, val forAccount: Boolean = false)
+data class ZncLoadPrompt(val netId: String, val module: String, val forAccount: Boolean = false, val id: Long = nextZncLoadPromptId())
+
+private val zncLoadPromptIds = java.util.concurrent.atomic.AtomicLong()
+private fun nextZncLoadPromptId(): Long = zncLoadPromptIds.incrementAndGet()

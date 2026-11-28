@@ -147,6 +147,14 @@ class BouncerExtrasTest {
     }
 
     @Test
+    fun aLoadFailureIsMatchedToItsModule() {
+        assertTrue(zncLoadFailed("Unable to load push: Unable to find module push.", "push"))
+        assertTrue(zncLoadFailed("Unable to load module controlpanel: Module controlpanel aborted.", "controlpanel"))
+        assertFalse(zncLoadFailed("Unable to load push: Access denied.", "controlpanel"))
+        assertFalse(zncLoadFailed("Unable to load pushover: x", "push"))
+    }
+
+    @Test
     fun zncPushUriAsksForNoMessage() {
         assertFalse("{message}" in zncPushUri("https://push.example/up", "k", "n"))
     }

@@ -796,10 +796,10 @@ fun AppRoot(
     }
 
     // A ZNC module Heydrun would load: nothing is loaded on the server without the user's say.
-    state.zncLoadPrompt?.let { p ->
+    state.zncLoadPrompts.firstOrNull()?.let { p ->
         var dontAsk by remember(p) { mutableStateOf(false) }
         AlertDialog(
-            onDismissRequest = { vm.answerZncLoad(false, false) },
+            onDismissRequest = { vm.answerZncLoad(p.id, false, false) },
             title = { Text(stringResource(if (p.module == "push") R.string.znc_load_push_title else R.string.znc_load_cp_title)) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -808,6 +808,8 @@ fun AppRoot(
                         p.forAccount -> R.string.znc_load_push_user_body
                         else -> R.string.znc_load_push_body
                     }))
+                    // What else happens once it's loaded, so agreeing covers it.
+                    if (p.module == "push" && p.forAccount) Text(stringResource(R.string.znc_load_push_user_copies))
                     Row(
                         Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(8.dp))
                             .toggleable(value = dontAsk, role = Role.Checkbox, onValueChange = { dontAsk = it }),
@@ -819,12 +821,12 @@ fun AppRoot(
                 }
             },
             confirmButton = {
-                TextButton(onClick = { vm.answerZncLoad(true, dontAsk) }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
+                TextButton(onClick = { vm.answerZncLoad(p.id, true, dontAsk) }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
                     Text(stringResource(R.string.znc_load_confirm))
                 }
             },
             dismissButton = {
-                TextButton(onClick = { vm.answerZncLoad(false, false) }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
+                TextButton(onClick = { vm.answerZncLoad(p.id, false, false) }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
                     Text(stringResource(R.string.znc_load_cancel))
                 }
             },

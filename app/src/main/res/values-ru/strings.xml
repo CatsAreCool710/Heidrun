@@ -2631,6 +2631,7 @@
     <string name="znc_load_cp_title">Загрузить модуль controlpanel в ZNC?</string>
     <string name="znc_load_push_body">Модуль push в ZNC не загружен. Heydrun может загрузить его для этой сети командой /msg *status LoadMod push и настроить. Он останется загруженным в ZNC, пока его не выгрузят.</string>
     <string name="znc_load_push_user_body">Модуль push в ZNC не загружен. Heydrun может загрузить его для всей учётной записи командой /msg *status LoadMod --type=user push и настроить. Он останется загруженным в ZNC, пока его не выгрузят.</string>
+    <string name="znc_load_push_user_copies">После загрузки копия, загруженная для отдельной сети этой учётной записи, выгружается, так как его нельзя загружать обоими способами.</string>
     <string name="znc_load_cp_body">Модуль controlpanel в ZNC не загружен, а Heydrun нужен он, чтобы задать сервер и ник новой сети. Heydrun может загрузить его для вашего пользователя командой /msg *status LoadMod controlpanel. Он останется загруженным в ZNC, пока его не выгрузят.</string>
     <string name="znc_load_confirm">Загрузить</string>
     <string name="znc_load_cancel">Не загружать</string>

@@ -2631,6 +2631,7 @@
     <string name="znc_load_cp_title">加载 ZNC 的 controlpanel 模块？</string>
     <string name="znc_load_push_body">ZNC 的 push 模块未加载。Heydrun 可以用 /msg *status LoadMod push 为此网络加载并设置它。它会一直加载在 ZNC 上，直到被卸载。</string>
     <string name="znc_load_push_user_body">ZNC 的 push 模块未加载。Heydrun 可以用 /msg *status LoadMod --type=user push 为整个 ZNC 帐户加载并设置它。它会一直加载在 ZNC 上，直到被卸载。</string>
+    <string name="znc_load_push_user_copies">加载后，会卸载此 ZNC 帐户中为单个网络加载的副本，因为不能同时以两种方式加载。</string>
     <string name="znc_load_cp_body">ZNC 的 controlpanel 模块未加载，而 Heydrun 需要它来设置新网络的服务器和昵称。Heydrun 可以用 /msg *status LoadMod controlpanel 为你的用户加载它。它会一直加载在 ZNC 上，直到被卸载。</string>
     <string name="znc_load_confirm">加载</string>
     <string name="znc_load_cancel">不加载</string>

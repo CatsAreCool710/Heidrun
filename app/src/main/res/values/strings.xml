@@ -2613,6 +2613,7 @@
     <string name="znc_load_cp_title">Load ZNC\'s controlpanel module?</string>
     <string name="znc_load_push_body">ZNC\'s push module isn\'t loaded. Heydrun can load it for this network with /msg *status LoadMod push, then set it up. It stays loaded on ZNC until it\'s unloaded.</string>
     <string name="znc_load_push_user_body">ZNC\'s push module isn\'t loaded. Heydrun can load it for your whole ZNC account with /msg *status LoadMod --type=user push, then set it up. It stays loaded on ZNC until it\'s unloaded.</string>
+    <string name="znc_load_push_user_copies">Once it\'s loaded, any copy loaded for a single network on this ZNC account is unloaded, as it mustn\'t be loaded both ways.</string>
     <string name="znc_load_cp_body">ZNC\'s controlpanel module isn\'t loaded, and Heydrun needs it to set the new network\'s server and nick. Heydrun can load it for your ZNC user with /msg *status LoadMod controlpanel. It stays loaded on ZNC until it\'s unloaded.</string>
     <string name="znc_load_confirm">Load it</string>
     <string name="znc_load_cancel">Don\'t load</string>

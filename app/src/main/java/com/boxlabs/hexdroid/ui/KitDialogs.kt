@@ -147,7 +147,8 @@ fun ConfirmDialog(
 
 /**
  * A dialog that only shows something, with one button, [closeLabel], that closes it. Long
- * content scrolls, unless [scroll] is false for content that is itself a list.
+ * content scrolls, unless [scroll] is false for content that is itself a list. On a TV, focus
+ * starts on [closeLabel], or with [contentTakesFocus], on a field in the content.
  */
 @Composable
 fun InfoDialog(
@@ -155,6 +156,7 @@ fun InfoDialog(
     onDismiss: () -> Unit,
     closeLabel: String = stringResource(R.string.close),
     scroll: Boolean = true,
+    contentTakesFocus: Boolean = false,
     content: @Composable () -> Unit,
 ) {
     AlertDialog(
@@ -167,7 +169,10 @@ fun InfoDialog(
             ) { content() }
         },
         confirmButton = {
-            TextButton(onClick = onDismiss, modifier = Modifier.tvInitialFocus().focusHighlight(RoundedCornerShape(50))) { Text(closeLabel) }
+            TextButton(
+                onClick = onDismiss,
+                modifier = (if (contentTakesFocus) Modifier else Modifier.tvInitialFocus()).focusHighlight(RoundedCornerShape(50)),
+            ) { Text(closeLabel) }
         },
     )
 }

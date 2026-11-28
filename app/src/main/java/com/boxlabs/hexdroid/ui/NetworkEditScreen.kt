@@ -49,6 +49,7 @@ import androidx.compose.material3.*
 import android.widget.Toast
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
@@ -77,6 +78,7 @@ import com.boxlabs.hexdroid.connection.ProxyType
 import com.boxlabs.hexdroid.connection.ProxyConfig
 import androidx.compose.ui.res.stringResource
 import com.boxlabs.hexdroid.R
+import com.boxlabs.hexdroid.spelledOut
 
 /**
  * One page of the network editor. Order here is the order shown in the rail and hub.
@@ -813,7 +815,8 @@ fun NetworkEditScreen(
                                     style = MaterialTheme.typography.bodySmall.copy(
                                         fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace
                                     ),
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.semantics { contentDescription = spelledOut(storedFp) },
                                 )
                             }
                             for (fp in extraFps) {
@@ -822,7 +825,8 @@ fun NetworkEditScreen(
                                     style = MaterialTheme.typography.bodySmall.copy(
                                         fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace
                                     ),
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.semantics { contentDescription = spelledOut(fp) },
                                 )
                             }
                             val conn = state.connections[n0.id]
@@ -1273,10 +1277,12 @@ fun NetworkEditScreen(
                                 Text(stringResource(R.string.netcert_pending), style = MaterialTheme.typography.bodySmall)
                             } else {
                                 // Selectable, so it can be long-pressed and copied.
+                                val fpSpoken = stringResource(R.string.netcert_fingerprint, spelledOut(fp))
                                 SelectionContainer {
                                     Text(
                                         stringResource(R.string.netcert_fingerprint, fp),
                                         style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
+                                        modifier = Modifier.semantics { contentDescription = fpSpoken },
                                     )
                                 }
                                 // Atheme/Anope use NickServ CERT ADD; X3/srvx use AuthServ ADDCERTFP.

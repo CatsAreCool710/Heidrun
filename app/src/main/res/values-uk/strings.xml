@@ -749,6 +749,10 @@
     <string name="network_device_name_help">Коротка назва цього пристрою, наприклад phone. Поки Ergo тримає вас під’єднаним, він за цією назвою відстежує, що пропустив кожен пристрій. Heydrun додає її до логіна (account@phone) лише на Ergo і лише з SASL PLAIN.</string>
     <string name="network_soju_cert">Використовувати сертифікат цього телефона для soju</string>
     <string name="network_soju_cert_desc">Просить soju запам’ятати сертифікат, з яким під’єднується Heydrun, щоб входити за ним (SASL EXTERNAL) замість пароля. Коли soju підтвердить, виберіть для цієї мережі механізм SASL EXTERNAL. Адміністратор soju має дозволити вхід за сертифікатом.</string>
+    <string name="network_soju_share_mutes">Ділитися вимкненням звуку з soju</string>
+    <string name="network_soju_share_mutes_desc">Буфер, у якому звук вимкнено тут або в іншому застосунку для soju, як-от goguma, вимкнено в обох (soju.im/muted). Якщо вимкнено, це лишається лише на цьому телефоні. Діє з наступного підключення.</string>
+    <string name="network_soju_share_pins">Ділитися закріпленими з soju</string>
+    <string name="network_soju_share_pins_desc">Буфер, закріплений тут або в іншому застосунку для soju, як-от goguma, закріплено в обох (soju.im/pinned). Якщо вимкнено, закріплення лишається лише на цьому телефоні. Діє з наступного підключення.</string>
     <string name="network_soju_cert_list">Показати збережені сертифікати</string>
     <string name="network_soju_cert_unpin">Видалити сертифікат цього телефона</string>
     <string name="soju_cert_asked">soju попросили запам\'ятати сертифікат цього телефона. Відповідь — у повідомленнях сервера цієї мережі.</string>

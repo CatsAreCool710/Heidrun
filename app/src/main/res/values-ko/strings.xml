@@ -749,6 +749,10 @@
     <string name="network_device_name_help">이 기기의 짧은 이름입니다(예: phone). Ergo가 연결을 유지하는 동안 이 이름으로 기기별로 놓친 내용을 추적합니다. Heydrun은 Ergo에서 SASL PLAIN을 쓸 때만 로그인에 붙입니다(account@phone).</string>
     <string name="network_soju_cert">이 휴대전화의 인증서를 soju에 사용</string>
     <string name="network_soju_cert_desc">Heydrun이 접속에 쓰는 인증서를 soju가 기억하게 해서, 비밀번호 대신 그것으로 로그인합니다(SASL EXTERNAL). soju가 확인하면 이 네트워크의 SASL 방식을 EXTERNAL로 바꾸세요. soju 관리자가 인증서 로그인을 허용해야 합니다.</string>
+    <string name="network_soju_share_mutes">soju와 음소거 공유</string>
+    <string name="network_soju_share_mutes_desc">여기나 goguma 같은 다른 soju 앱에서 음소거한 버퍼는 양쪽에서 음소거됩니다(soju.im/muted). 끄면 음소거는 이 휴대폰에만 남습니다. 다음 연결부터 적용됩니다.</string>
+    <string name="network_soju_share_pins">soju와 고정 공유</string>
+    <string name="network_soju_share_pins_desc">여기나 goguma 같은 다른 soju 앱에서 고정한 버퍼는 양쪽에서 고정됩니다(soju.im/pinned). 끄면 고정은 이 휴대폰에만 남습니다. 다음 연결부터 적용됩니다.</string>
     <string name="network_soju_cert_list">등록된 인증서 보기</string>
     <string name="network_soju_cert_unpin">이 휴대폰 인증서 등록 해제</string>
     <string name="soju_cert_asked">soju에 이 휴대전화의 인증서를 기억하도록 요청했습니다. 응답은 네트워크의 서버 메시지에 있습니다.</string>

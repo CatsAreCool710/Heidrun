@@ -194,7 +194,10 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
         is IrcEvent.BouncerNetwork -> handleBouncerNetwork(netId, ev)
         is IrcEvent.BouncerCommandResult -> handleBouncerCommandResult(netId, ev)
         is IrcEvent.SearchResults -> handleSearchResults(ev)
-        is IrcEvent.MetadataSubscribed -> if (ev.key == SOJU_MUTED_KEY) finishMuteSync(netId)
+        is IrcEvent.MetadataSubscribed -> when (ev.key) {
+            SOJU_MUTED_KEY -> finishMuteSync(netId)
+            SOJU_PINNED_KEY -> finishPinSync(netId)
+        }
 
         is IrcEvent.CallerIdBlocked -> notifyCallerIdBlocked(netId, ev.nick)
 
@@ -497,6 +500,10 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
         is IrcEvent.MetadataChanged -> {
             if (ev.key == SOJU_MUTED_KEY) {
                 noteSojuMuted(netId, ev.target, ev.value)
+                return
+            }
+            if (ev.key == SOJU_PINNED_KEY) {
+                noteSojuPinned(netId, ev.target, ev.value)
                 return
             }
             // draft/metadata-2. Only the keys this client actually renders are

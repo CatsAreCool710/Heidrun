@@ -228,6 +228,8 @@ fun NetworkEditScreen(
     var zncPlayback by remember(n0.id) { mutableStateOf(n0.zncPlayback) }
     var zncPlaybackExpanded by remember { mutableStateOf(false) }
     var zncClearAfterPlayback by remember(n0.id) { mutableStateOf(n0.zncClearAfterPlayback) }
+    var sojuShareMutes by remember(n0.id) { mutableStateOf(n0.sojuShareMutes) }
+    var sojuSharePins by remember(n0.id) { mutableStateOf(n0.sojuSharePins) }
     var encoding by remember(n0.id) { mutableStateOf(n0.encoding) }
     var encodingExpanded by remember { mutableStateOf(false) }
 
@@ -509,6 +511,8 @@ fun NetworkEditScreen(
                                 bouncerClientId = bouncerClientId.trim().takeIf { it.isNotBlank() },
                                 zncPlayback = zncPlayback,
                                 zncClearAfterPlayback = zncClearAfterPlayback,
+                                sojuShareMutes = sojuShareMutes,
+                                sojuSharePins = sojuSharePins,
                                 autoCommandDelaySeconds = postDelayText.toIntOrNull() ?: 0,
                                 serviceAuthCommand = serviceAuthCommand.trim().takeIf { it.isNotBlank() },
                                 autoCommandsText = autoCommandsText,
@@ -963,6 +967,33 @@ fun NetworkEditScreen(
                             onSetUp = { mode -> zncPushChoosing = false; onSetUpZncPush(n0.id, mode) },
                             onShowCommands = { mode -> zncPushChoosing = false; onShowZncPushCommands(n0.id, mode) },
                         )
+                    }
+                }
+                // Buffer mutes and pins shared with soju's other clients, such as goguma.
+                if (serverType == com.boxlabs.hexdroid.ServerType.SOJU ||
+                    (serverType == com.boxlabs.hexdroid.ServerType.DETECT && liveConn?.detectedBouncer == "soju")
+                ) {
+                    for ((on, labels) in listOf(
+                        sojuShareMutes to (R.string.network_soju_share_mutes to R.string.network_soju_share_mutes_desc),
+                        sojuSharePins to (R.string.network_soju_share_pins to R.string.network_soju_share_pins_desc),
+                    )) {
+                        val flip = { v: Boolean -> if (labels.first == R.string.network_soju_share_mutes) sojuShareMutes = v else sojuSharePins = v }
+                        Row(
+                            Modifier.fillMaxWidth().padding(top = 8.dp).focusHighlight(RoundedCornerShape(16.dp))
+                                .toggleable(value = on, role = Role.Switch, onValueChange = flip),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Column(Modifier.weight(1f).padding(end = 12.dp)) {
+                                Text(stringResource(labels.first))
+                                Text(
+                                    stringResource(labels.second),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                            Switch(checked = on, onCheckedChange = null, modifier = Modifier.minimumInteractiveComponentSize())
+                        }
                     }
                 }
                 // soju can remember this phone's certificate for logging in, once logged in by SASL.

@@ -871,6 +871,8 @@ class SettingsRepository(private val ctx: Context) {
                             com.boxlabs.hexdroid.ZncPlayback.valueOf(o.optString("zncPlayback", "MISSED"))
                         }.getOrDefault(com.boxlabs.hexdroid.ZncPlayback.MISSED),
                         zncClearAfterPlayback = o.optBoolean("zncClearAfterPlayback", false),
+                        sojuShareMutes = o.optBoolean("sojuShareMutes", true),
+                        sojuSharePins = o.optBoolean("sojuSharePins", true),
                         zncPushMode = runCatching {
                             com.boxlabs.hexdroid.ZncPushMode.valueOf(o.optString("zncPushMode", "NONE"))
                         }.getOrDefault(com.boxlabs.hexdroid.ZncPushMode.NONE),
@@ -999,6 +1001,8 @@ class SettingsRepository(private val ctx: Context) {
             if (!n.bouncerClientId.isNullOrBlank()) o.put("bouncerClientId", n.bouncerClientId)
             o.put("zncPlayback", n.zncPlayback.name)
             o.put("zncClearAfterPlayback", n.zncClearAfterPlayback)
+            o.put("sojuShareMutes", n.sojuShareMutes)
+            o.put("sojuSharePins", n.sojuSharePins)
             o.put("zncPushMode", n.zncPushMode.name)
             if (n.tlsTofuFingerprint != null) o.put("tlsTofuFingerprint", n.tlsTofuFingerprint)
             o.put("tlsHostnameGrace", n.tlsHostnameGrace)
@@ -1745,6 +1749,10 @@ data class NetworkProfile(
     val zncPlayback: com.boxlabs.hexdroid.ZncPlayback = com.boxlabs.hexdroid.ZncPlayback.MISSED,
     /** Clear ZNC's copy of each buffer once it's been played here. */
     val zncClearAfterPlayback: Boolean = false,
+    /** On soju, share buffer mutes with its other clients. */
+    val sojuShareMutes: Boolean = true,
+    /** On soju, share pinned buffers with its other clients. */
+    val sojuSharePins: Boolean = true,
     /** How Set up push notifications last set up ZNC's push module for this network. */
     val zncPushMode: com.boxlabs.hexdroid.ZncPushMode = com.boxlabs.hexdroid.ZncPushMode.NONE,
     /**
@@ -1818,6 +1826,8 @@ data class NetworkProfile(
             bouncerClientId = bouncerClientId?.takeIf { it.isNotBlank() },
             zncPlayback = zncPlayback,
             zncClearAfterPlayback = zncClearAfterPlayback,
+            sojuShareMutes = sojuShareMutes,
+            sojuSharePins = sojuSharePins,
             tlsTofuFingerprint = tlsTofuFingerprint,
             tlsTofuFingerprints = tlsTofuFingerprints,
             tlsAcceptedIdentities = tlsAcceptedIdentities,

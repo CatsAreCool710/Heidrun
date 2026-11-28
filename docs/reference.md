@@ -113,6 +113,7 @@ Heydrun's own Do not disturb, at the top of Notifications. It's separate from An
 
 - **Show notifications**, **Mentions and highlight words** and **Private messages** choose what notifies you.
 - **Repeat alerts**: Never by default. If a mention or private message stays unread, Heydrun alerts again every 2 minutes, up to the number of times you choose, while it isn't on screen. Reading, dismissing or muting the buffer stops the repeats, and a newer message starts the count again.
+- **Pin a buffer** to the top of its network, after the server buffer: **Pin to top** in More actions or in Channel settings or Query settings, Pin in the buffer's actions in the buffer list, or `/pin` and `/unpin`. A pinned buffer shows a pin, read as "Pinned".
 - **Mute a buffer** from **Channel settings** or **Query settings**, in More actions: Off, for 1 hour, 8 hours, 1 day or 1 week, or until you turn it back on. A notification's Mute for 1 hour does the first. A timed mute shows when it ends.
 - **Notify list**: a notification when someone on a network's notify list comes online or goes offline. Add people with `/notify nick`. It works on every server: by MONITOR where the server offers it, otherwise WATCH, otherwise by asking once a minute (ISON), so there someone may show as online up to a minute late.
 - **Conversation bubbles**: message notifications can open the conversation as a floating bubble.
@@ -265,7 +266,7 @@ Heydrun also shows your messages from other clients, and buffextras' lines as th
 - **Bouncer networks**: on the Networks screen, a connected soju or ZNC profile with no network name lists the bouncer's networks, with each one's state, whether Server type is set to the bouncer or it was detected. **Refresh** asks again. With Server type set to soju bouncer or ZNC bouncer, **Import** or **Import all** adds them as profiles here, and on soju, **Add network** and each network's actions add, change or remove them on soju itself.
 - **Use this phone's certificate for soju**: shown while logged in to a soju that offers it. Asks soju to remember the certificate Heydrun connects with, so you can log in with SASL EXTERNAL instead of a password.
 - **Load older**, at the top of a buffer, fetches earlier messages from soju's history, and Search logs searches it too.
-- Where you've read up to, and buffers muted until you turn them back on, are kept in step with your other soju clients.
+- Where you've read up to, buffers muted until you turn them back on, and pinned buffers are kept in step with your other soju clients. **Share mutes with soju** and **Share pins with soju**, in the network's settings, turn the last two off.
 - **Upload file**: on servers that offer file uploads, such as soju, the message field has an Upload file button. The file's link goes into your message, so you can add to it before sending.
 
 See [Using soju](soju.md) for all of it.
@@ -286,4 +287,4 @@ Every setting can also be read and changed by typing a command, as in irssi. Nam
 - `/set group_presence on` changes one. Choices are typed as words, such as `/set speech_engine text_to_speech`.
 - `/set -default group_presence` puts it back to how it started.
 - `/toggle group_presence` turns an on/off setting the other way.
-- `/chanset` shows this buffer's own settings: `/chanset speech mentions` (all, mentions, off or default), `/chanset mute on` or a length such as `/chanset mute 8h` (`30m`, `1d`, `1w`), `/chanset highlight word another`, and `/chanset typing sound` (off, sound, speak, both or default).
+- `/chanset` shows this buffer's own settings: `/chanset speech mentions` (all, mentions, off or default), `/chanset mute on` or a length such as `/chanset mute 8h` (`30m`, `1d`, `1w`), `/chanset highlight word another`, `/chanset typing sound` (off, sound, speak, both or default), and `/chanset pin on`.

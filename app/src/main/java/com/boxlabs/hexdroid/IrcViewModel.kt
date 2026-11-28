@@ -398,6 +398,8 @@ class IrcViewModel(
         val bouncerOps: ArrayDeque<BouncerOp> = ArrayDeque(),
         /** soju.im/muted values listed on this connection before the subscription was confirmed. */
         val muteSync: MuteSync = MuteSync(),
+        /** soju.im/pinned values listed on this connection before the subscription was confirmed. */
+        val pinSync: MuteSync = MuteSync(),
         /** The notify list has been sent with MONITOR on this connection. */
         @Volatile var notifyListSent: Boolean = false,
     )
@@ -2845,13 +2847,14 @@ fun startAddNetwork() {
         _state.value.channelPrefs[ChannelPrefsCodec.keyFor(bufferKey)] ?: ChannelPrefs()
 
     /**
-     * Saves [prefs] for [bufferKey]. Default values clear what was stored. A change of mute is
-     * passed on to a soju bouncer that shares mutes.
+     * Saves [prefs] for [bufferKey]. Default values clear what was stored. A change of mute or
+     * pin is passed on to a soju bouncer that shares them.
      */
     fun setChannelPrefs(bufferKey: String, prefs: ChannelPrefs) {
         val before = channelPrefsFor(bufferKey)
         storeChannelPrefs(bufferKey, prefs.copy(syncedMute = before.syncedMute, syncedPin = before.syncedPin))
         if (prefs.muted != before.muted) shareSojuMute(bufferKey, prefs.muted)
+        if (prefs.pinned != before.pinned) shareSojuPin(bufferKey, prefs.pinned)
     }
 
     /**

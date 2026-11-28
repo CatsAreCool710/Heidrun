@@ -749,6 +749,10 @@
     <string name="network_device_name_help">اسم قصير لهذا الجهاز، مثل phone. حين يبقيك Ergo متصلًا، يتتبع ما فات كل جهاز بهذا الاسم. يضيفه Heydrun إلى تسجيل دخولك (account@phone) على Ergo فقط، ومع SASL PLAIN فقط.</string>
     <string name="network_soju_cert">استخدم شهادة هذا الهاتف مع soju</string>
     <string name="network_soju_cert_desc">يطلب من soju تذكّر الشهادة التي يتصل بها Heydrun، ليسجّل دخولك بها (SASL EXTERNAL) بدل كلمة المرور. حين يؤكد soju، اضبط آلية SASL لهذه الشبكة على EXTERNAL. يجب أن يسمح مسؤول soju بتسجيل الدخول بالشهادات.</string>
+    <string name="network_soju_share_mutes">مشاركة الكتم مع soju</string>
+    <string name="network_soju_share_mutes_desc">يُكتم المخزن هنا وفي تطبيق soju آخر مثل goguma معًا (soju.im/muted). عند الإيقاف يبقى الكتم على هذا الهاتف. يسري التغيير من الاتصال التالي.</string>
+    <string name="network_soju_share_pins">مشاركة التثبيت مع soju</string>
+    <string name="network_soju_share_pins_desc">يُثبَّت المخزن هنا وفي تطبيق soju آخر مثل goguma معًا (soju.im/pinned). عند الإيقاف يبقى التثبيت على هذا الهاتف. يسري التغيير من الاتصال التالي.</string>
     <string name="network_soju_cert_list">إظهار الشهادات المثبّتة</string>
     <string name="network_soju_cert_unpin">إلغاء تثبيت شهادة هذا الهاتف</string>
     <string name="soju_cert_asked">طُلب من soju تذكّر شهادة هذا الهاتف. ردّه في رسائل خادم الشبكة.</string>

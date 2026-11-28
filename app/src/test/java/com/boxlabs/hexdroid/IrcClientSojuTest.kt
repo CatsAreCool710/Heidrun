@@ -32,7 +32,11 @@ class IrcClientSojuTest {
 
     private val harnesses = mutableListOf<IrcTestHarness>()
 
-    private fun soju(caps: String = SOJU_CAPS, isupport: String = "BOUNCER_NETID=3 SOJU.IM/SAFERATE") =
+    private fun soju(
+        caps: String = SOJU_CAPS,
+        isupport: String = "BOUNCER_NETID=3 SOJU.IM/SAFERATE",
+        configure: (IrcConfig) -> IrcConfig = { it },
+    ) =
         IrcTestHarness(
             caps,
             listOf(
@@ -40,6 +44,7 @@ class IrcClientSojuTest {
                 ":srv 005 me CHANTYPES=# PREFIX=(ov)@+ $isupport :are supported",
                 ":srv 422 me :No MOTD",
             ),
+            configure = configure,
         ).also { harnesses += it }
 
     @After
@@ -101,13 +106,22 @@ class IrcClientSojuTest {
     }
 
     @Test
-    fun sojuIsAskedOnlyForItsMuteKeyOnceBound() {
+    fun sojuIsAskedOnlyForTheBufferFlagsItSharesOnceBound() {
         val h = soju()
-        assertEquals("METADATA * SUB soju.im/muted", h.server.expect { it.startsWith("METADATA") })
-        h.server.send(":srv METADATA #chan soju.im/muted * 1")
-        h.server.send(":srv 770 me soju.im/muted")
-        h.await<IrcEvent.MetadataChanged> { it.target == "#chan" && it.key == "soju.im/muted" && it.value == "1" }
-        h.await<IrcEvent.MetadataSubscribed> { it.key == "soju.im/muted" }
+        assertEquals("METADATA * SUB soju.im/muted soju.im/pinned", h.server.expect { it.startsWith("METADATA") })
+        h.server.send(":srv METADATA #chan soju.im/pinned * 1")
+        h.server.send(":srv 770 me soju.im/muted soju.im/pinned")
+        h.await<IrcEvent.MetadataChanged> { it.target == "#chan" && it.key == "soju.im/pinned" && it.value == "1" }
+        h.await<IrcEvent.MetadataSubscribed> { it.key == "soju.im/pinned" }
+    }
+
+    @Test
+    fun aFlagNotSharedIsNotSubscribedTo() {
+        val mutesOnly = soju(configure = { it.copy(sojuSharePins = false) })
+        assertEquals("METADATA * SUB soju.im/muted", mutesOnly.server.expect { it.startsWith("METADATA") })
+        val neither = soju(configure = { it.copy(sojuSharePins = false, sojuShareMutes = false) })
+        neither.sync("done")
+        assertFalse(neither.server.pending().any { it.startsWith("METADATA * SUB") })
     }
 
     @Test

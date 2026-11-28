@@ -749,6 +749,10 @@
     <string name="network_device_name_help">此设备的简短名称，例如 phone。Ergo 为你保持连接时，会按此名称记录每台设备错过的内容。Heydrun 只在 Ergo 上且使用 SASL PLAIN 时将其加到登录名中（account@phone）。</string>
     <string name="network_soju_cert">在 soju 上使用此手机的证书</string>
     <string name="network_soju_cert_desc">请 soju 记住 Heydrun 连接时使用的证书，以便用它（SASL EXTERNAL）代替密码登录。soju 确认后，请将此网络的 SASL 方式设为 EXTERNAL。soju 管理员需允许证书登录。</string>
+    <string name="network_soju_share_mutes">与 soju 共享静音</string>
+    <string name="network_soju_share_mutes_desc">在此处或 goguma 等其他 soju 应用中静音的缓冲区会在两边都静音（soju.im/muted）。关闭后，静音只保留在此手机上。从下次连接起生效。</string>
+    <string name="network_soju_share_pins">与 soju 共享置顶</string>
+    <string name="network_soju_share_pins_desc">在此处或 goguma 等其他 soju 应用中置顶的缓冲区会在两边都置顶（soju.im/pinned）。关闭后，置顶只保留在此手机上。从下次连接起生效。</string>
     <string name="network_soju_cert_list">显示已固定的证书</string>
     <string name="network_soju_cert_unpin">取消固定此手机的证书</string>
     <string name="soju_cert_asked">已请求 soju 记住此手机的证书。回复在该网络的服务器消息中。</string>

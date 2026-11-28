@@ -749,6 +749,10 @@
     <string name="network_device_name_help">このデバイスの短い名前（例: phone）。Ergo が接続を維持している間、この名前でデバイスごとに見逃した内容を記録します。Heydrun がログイン名に付けるのは（account@phone）、Ergo で SASL PLAIN を使う場合だけです。</string>
     <string name="network_soju_cert">この電話の証明書を soju で使う</string>
     <string name="network_soju_cert_desc">Heydrun が接続に使う証明書を soju に覚えてもらい、パスワードの代わりにそれでログインできるようにします（SASL EXTERNAL）。soju が確認したら、このネットワークの SASL 方式を EXTERNAL にしてください。soju の管理者が証明書ログインを許可している必要があります。</string>
+    <string name="network_soju_share_mutes">ミュートを soju と共有</string>
+    <string name="network_soju_share_mutes_desc">ここや goguma など別の soju アプリでミュートしたバッファーは両方でミュートされます (soju.im/muted)。オフにするとミュートはこの端末だけに残ります。次の接続から適用されます。</string>
+    <string name="network_soju_share_pins">ピン留めを soju と共有</string>
+    <string name="network_soju_share_pins_desc">ここや goguma など別の soju アプリでピン留めしたバッファーは両方でピン留めされます (soju.im/pinned)。オフにするとピン留めはこの端末だけに残ります。次の接続から適用されます。</string>
     <string name="network_soju_cert_list">登録済みの証明書を表示</string>
     <string name="network_soju_cert_unpin">この端末の証明書の登録を解除</string>
     <string name="soju_cert_asked">この電話の証明書を覚えるよう soju に依頼しました。返答はネットワークのサーバーメッセージにあります。</string>

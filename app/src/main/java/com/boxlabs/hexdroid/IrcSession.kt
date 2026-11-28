@@ -189,7 +189,14 @@ class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
         metadataSubSent = true
         // soju answers any other key with FAIL KEY_INVALID. soju.im/blocked stays off: soju
         // hides blocked users itself only from clients that don't subscribe to it.
-        if (sojuMetadata) return "METADATA * SUB soju.im/muted"
+        if (sojuMetadata) {
+            // Only the buffer flags this network shares; with neither, nothing to subscribe to.
+            val keys = listOfNotNull(
+                "soju.im/muted".takeIf { config.sojuShareMutes },
+                "soju.im/pinned".takeIf { config.sojuSharePins },
+            )
+            return if (keys.isEmpty()) null else "METADATA * SUB " + keys.joinToString(" ")
+        }
         // Keys we actually render, in preference order. The server stops at the
         // max-subs limit, so the most visible keys lead: display-name and avatar,
         // then colour and status, then the tap-sheet extras. bio trails since it's

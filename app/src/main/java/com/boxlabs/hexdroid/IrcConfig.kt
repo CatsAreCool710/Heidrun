@@ -225,6 +225,10 @@ data class IrcConfig(
     val zncPlayback: ZncPlayback = ZncPlayback.MISSED,
     /** After playing a buffer, ask ZNC to clear it, so it isn't kept on the bouncer. */
     val zncClearAfterPlayback: Boolean = false,
+    /** On soju, keep buffer mutes in step with its other clients (soju.im/muted). */
+    val sojuShareMutes: Boolean = true,
+    /** On soju, keep pinned buffers in step with its other clients (soju.im/pinned). */
+    val sojuSharePins: Boolean = true,
     /**
      * When each buffer was last seen, in epoch seconds, keyed by lower-cased buffer name.
      * Saved by the ViewModel between connections, so playback can start where it left off.

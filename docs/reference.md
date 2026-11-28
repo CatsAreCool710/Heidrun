@@ -116,7 +116,7 @@ Heydrun's own Do not disturb, at the top of Notifications. It's separate from An
 
 ### Alerts
 
-- **Show notifications**, **Mentions and highlight words** and **Private messages** choose what notifies you.
+- **Show notifications**, **Mentions and highlight words** and **Private messages** choose what notifies you. A notice a person sends you counts as a private message; one from a service such as NickServ, a bouncer such as ZNC's `*status`, the server, or a bot marked by the IRCv3 `bot` tag doesn't.
 - **Repeat alerts**: Never by default. If a mention or private message stays unread, Heydrun alerts again every 2 minutes, up to the number of times you choose, while it isn't on screen. Reading, dismissing or muting the buffer stops the repeats, and a newer message starts the count again.
 - **Pin a buffer** to the top of its network, after the server buffer: **Pin to top** in More actions or in Channel settings or Query settings, or `/pin`; **Unpin** or `/unpin` undoes it. A pinned buffer shows a pin, read as "Pinned". New pins go after the others; **Move pin up** and **Move pin down** in More actions, or `/pin up` and `/pin down`, change the order, which stays on this phone. With a screen reader, a buffer's actions in the buffer list also have them, named for the buffer: **Pin #heydrun**, **Move #heydrun up** and **Move #heydrun down**.
 - **Mute a buffer** from **Channel settings** or **Query settings**, in More actions: Off, for 1 hour, 8 hours, 1 day or 1 week, or until you turn it back on. A notification's Mute for 1 hour does the first. A timed mute shows when it ends.

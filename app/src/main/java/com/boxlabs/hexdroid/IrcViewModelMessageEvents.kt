@@ -500,14 +500,21 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
             val entryNotice = !replayedNotice &&
                 recentJoinAtMs[destKey]?.let { System.currentTimeMillis() - it <= ENTRY_NOTICE_WINDOW_MS } == true
             if (isChanTarget && !ev.isServer) noteChannelSpeaker(netId, destKey, ev.from, ev.timeMs)
+            // A person's notice to you is written to you, as a private message is, so it alerts
+            // as one. A service's answers to your own commands, the server's, and a bot's (by the
+            // IRCv3 bot tag) don't.
+            val personalNotice = ev.isPrivate && !ev.isServer && !replayedNotice && !entryNotice &&
+                !ev.fromBot && !isMyNick(netId, ev.from) && !isServiceNick(ev.from)
             append(
                 destKey,
                 from = null,
                 text = rendered,
+                isHighlight = personalNotice,
+                isPrivate = personalNotice,
                 isLocal = suppressUnread || entryNotice,
                 timeMs = ev.timeMs,
                 isHistory = ev.isHistory,
-                doNotify = false,
+                doNotify = personalNotice,
                 msgId = ev.msgId,
                 replyToMsgId = ev.replyToMsgId,
                 encryption = ev.encryption,
@@ -516,7 +523,8 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
                     isEncryptedConversation(netId, splitKey(destKey).second)
                 },
             )
-            if (!replayedNotice && isBufferInView(destKey)) {
+            // A personal notice has sounded as a private message above.
+            if (!replayedNotice && !personalNotice && isBufferInView(destKey)) {
                 playAppSound(if (isMyNick(netId, ev.from)) AppSound.OWN_NOTICE else AppSound.NOTICE)
             }
         }

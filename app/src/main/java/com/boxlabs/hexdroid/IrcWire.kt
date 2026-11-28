@@ -91,6 +91,26 @@ private val SERVICE_NICKS = setOf(
     "ns", "cs", "hs", "os", "bs", "ms", "x", "q", "l", "w",
 )
 
+/**
+ * Services' nicks as their software names them, lowercased: Atheme and Anope's, srvx's AuthServ
+ * and OpServ, Ergo's HistServ, soju's BouncerServ, QuakeNet's Q and Undernet's X. IRC has no
+ * standard way to mark a service, so their documented names are what's left to go by.
+ */
+private val SERVICE_SENDERS = setOf(
+    "nickserv", "chanserv", "memoserv", "operserv", "hostserv", "botserv", "global",
+    "saslserv", "alis", "infoserv", "groupserv", "helpserv", "statserv", "gameserv",
+    "authserv", "opserv", "histserv", "bouncerserv", "q", "x",
+)
+
+/**
+ * Whether [nick] is a network service or a bouncer's own user rather than a person: a documented
+ * service name, or a ZNC module's "*status" and the like, which start with "*" by design.
+ */
+internal fun isServiceNick(nick: String): Boolean {
+    val n = nick.lowercase(Locale.ROOT)
+    return n in SERVICE_SENDERS || n.startsWith("*")
+}
+
 /** Service subcommands whose arguments carry a password. */
 private val SERVICE_SECRET_CMDS = setOf(
     "IDENTIFY", "ID", "REGISTER", "SETPASS", "GHOST", "RECOVER", "RELEASE",

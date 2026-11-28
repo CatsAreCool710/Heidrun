@@ -22,6 +22,7 @@ These pages will be published on [Heydrun's website](https://dev.terrible.fail/h
 ## For developers
 
 - [Releasing](releasing.md): the dev and stable channels, version numbers, and how to publish a release.
+- [The accessibility kit](accessibility-kit.md): the shared parts Heydrun's screens are built from, and why each works the way it does.
 - [Scripting](scripting.md): the `.hex` scripting language.
 - [Accessible scripts](scripting-for-screen-readers.md): scripts and screens that work for everyone, screen reader users and deaf and hard-of-hearing people included, with examples.
 - [+AGE handshake](age-handshake-spec.md), [+AGE wire format](age-wire-format.md) and [+AGM wire format](agm-wire-format.md): the encryption protocols Heydrun shares with HexDroid.

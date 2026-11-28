@@ -11,7 +11,8 @@ An accessible, overengineered IRC client for Android, built first for screen rea
 - `app/src/main/java/com/boxlabs/hexdroid/`: the app. The package name is HexDroid's and stays, so changes from HexDroid still merge. The application id is `fail.terrible.dev.heydrun`.
   - `IrcCore.kt`, `IrcSession.kt`, `IrcMessages.kt`, `IrcMessageHandler.kt`: the IRC protocol
   - `IrcViewModel*.kt`: app state and behaviour, split by area as extension functions
-  - `ui/`: Jetpack Compose screens; `ui/Settings*.kt` are the settings categories
+  - `ui/`: Jetpack Compose screens; `ui/Settings*.kt` are the settings categories, and `ui/NetworkEdit*.kt` the network editor, one function per section
+  - `ui/kit/`: the accessibility kit, the parts every screen is built from: buttons, dialogs, fields, rows, focus and announcements. See `docs/accessibility-kit.md`
   - `crypto/`: +AGE, +AGM, FiSH and OTR
   - `script/`: the `.hex` scripting engine
   - `NotificationHelper.kt`, `push/`: notifications and UnifiedPush
@@ -56,6 +57,7 @@ Never handle signing keys, keystore passwords or other secrets.
 
 ### Accessibility checklist
 
+- Build controls from the kit in `ui/kit/` (`KitButton`, `KitDialog`, `KitField`, `SwitchRow` and the rest), not from Material's directly. `AccessibilityKitTest` and `OnePlaceTest` fail when a dialog, button, field, switch row, drop-down, copy or toast is built by hand outside it.
 - Every control and symbol has a spoken name, and its explanation is in the same item, so a screen reader reads them together.
 - Settings are grouped under headings (`SettingsSubheading`) when there are many.
 - An action says its result where the person is: a toast or an announcement, not only a line in another buffer.

@@ -491,6 +491,10 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
                 msgId = ev.msgId,
                 replyToMsgId = ev.replyToMsgId,
                 encryption = ev.encryption,
+                // As for a message: a readable notice from someone else in an encrypted conversation.
+                unencrypted = !ev.isServer && arrivedUnencrypted(isMyNick(netId, ev.from), ev.isHistory, ev.encryption, ev.text) {
+                    isEncryptedConversation(netId, splitKey(destKey).second)
+                },
             )
             if (!replayedNotice && isBufferInView(destKey)) {
                 playAppSound(if (isMyNick(netId, ev.from)) AppSound.OWN_NOTICE else AppSound.NOTICE)

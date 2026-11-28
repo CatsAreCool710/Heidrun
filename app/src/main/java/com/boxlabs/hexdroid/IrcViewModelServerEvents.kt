@@ -140,6 +140,10 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                                 inViewSaysIt = true)
                             if (code == DisconnectCode.USER_QUIT) previousDisconnect.remove(netId)
                             else previousDisconnect[netId] = r?.takeIf { it.isNotBlank() && code != DisconnectCode.EOF } ?: disconnectedLabel
+                        } else if (code != DisconnectCode.USER_QUIT && (reconnectAttempts[netId] ?: 0) == 0) {
+                            // A connect that failed before it was up: said off the chat too, once,
+                            // not again on every retry.
+                            speakConnectionChange(netId, "${networkDisplayName(netId)}: $pretty", inViewSaysIt = true)
                         }
                         setNetConn(netId) { it.copy(connecting = false, connected = false, status = pretty, lagMs = null) }
                         if (_state.value.activeNetworkId == netId) clearConnectionNotification()
@@ -252,6 +256,7 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                                     isHighlight = false,
                                     broadcast = true,
                                 )
+                                speakConnectionChange(netId, "${networkDisplayName(netId)}: " + appContext.getString(R.string.vm_halted_tls), inViewSaysIt = true)
                                 setNetConn(netId) { it.copy(status = appContext.getString(R.string.vm_status_tls_halted)) }
                                 return
                             }
@@ -269,6 +274,7 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                                     isHighlight = false,
                                     broadcast = true,
                                 )
+                                speakConnectionChange(netId, "${networkDisplayName(netId)}: " + appContext.getString(R.string.vm_halted_unreachable), inViewSaysIt = true)
                                 setNetConn(netId) { it.copy(status = appContext.getString(R.string.vm_status_unreachable_halted)) }
                                 return
                             }
@@ -282,6 +288,7 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                                     isHighlight = false,
                                     broadcast = true,
                                 )
+                                speakConnectionChange(netId, "${networkDisplayName(netId)}: " + appContext.getString(R.string.vm_halted_rejected), inViewSaysIt = true)
                                 setNetConn(netId) { it.copy(status = appContext.getString(R.string.vm_status_rejected_halted)) }
                                 return
                             }
@@ -388,6 +395,10 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                         alert(AlertEvent.LOGIN_FAILED, netId,
                             title = appContext.getString(R.string.alert_login_failed_title, networkDisplayName(netId)),
                             text = hint + haltSuffix)
+                        // While Heydrun is open the alert has no sound: said off the chat too.
+                        speakConnectionChange(netId,
+                            appContext.getString(R.string.alert_login_failed_title, networkDisplayName(netId)) + ". " + hint + haltSuffix,
+                            inViewSaysIt = true)
                         // EXTERNAL with the network's own certificate: a reinstall, restore or data clear
                         // makes a new one, which the account doesn't know yet.
                         val netCertHint = if (isSaslFailure && profile != null && profile.saslMechanism == SaslMechanism.EXTERNAL &&

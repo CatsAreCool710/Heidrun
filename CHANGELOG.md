@@ -20,6 +20,7 @@ Heydrun's first release under its own name: HexDroid, taken rather too far for s
 - A reply to one of your messages counts as a mention, so it notifies and sounds as one, even without your nick in it.
 - Disconnecting yourself shows the server's goodbye in its own words, as irssi and HexChat do, then Disconnected, instead of the goodbye twice as a "Server error".
 - A server closing the connection, as for a ping timeout or a ban, shows its reason once instead of twice.
+- A failed connection, a failed login and a connection Heydrun stops retrying are said wherever you are too, once, with the network's name.
 - Connecting and disconnecting are said wherever you are in Heydrun, "Connected to Libera.Chat" and "Disconnected from Libera.Chat", the Networks screen included; in a buffer on screen, its own line with the reason is read instead.
 - Read new messages aloud, on by default, through the screen reader or a text-to-speech voice of its own, with the word order, time, brackets and a template of your choosing. Each buffer can read everything, only mentions, or nothing. Busy buffers can be summarised instead of read line by line. Events and your own messages can be read too.
 - Messages are read the same way when you swipe to them or feel them on a braille display. Brief wording leaves out the time, the "37 of 400" position and user@host on joins. Repeated emoji can be counted ("3 face with tears of joy") or left out.

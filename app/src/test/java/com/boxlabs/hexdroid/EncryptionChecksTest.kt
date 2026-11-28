@@ -48,6 +48,11 @@ class EncryptionChecksTest {
         assertTrue(isTypedMessage("/ME waves"))
         assertTrue(isTypedMessage("/say /not a command"))
         assertFalse(isTypedMessage("/join #a"))
+        // As the send path decides: escaped, non-verb and multi-line input are messages.
+        assertTrue(isTypedMessage("//etc/passwd is mine"))
+        assertTrue(isTypedMessage("/ :)"))
+        assertTrue(isTypedMessage("/join #x\nsecret"))
+        assertFalse(isTypedMessage("\u0002/join #a"))
         assertFalse(isTypedMessage("/tr fr hello"))
         // /meow is a command of its own, not /me.
         assertFalse(isTypedMessage("/meow"))

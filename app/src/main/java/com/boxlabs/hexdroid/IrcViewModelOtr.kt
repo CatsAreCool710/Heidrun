@@ -77,8 +77,11 @@ internal fun mayShareDecrypted(encryption: E2eScheme?, allowed: Boolean): Boolea
 
 /** Whether [raw], typed in the input box, is a message rather than a command. /me and /say are messages. */
 internal fun isTypedMessage(raw: String): Boolean {
-    val t = raw.trimStart()
-    return !t.startsWith("/") || t.startsWith("/me ", ignoreCase = true) || t.startsWith("/say ", ignoreCase = true)
+    // The send path's own test, so "//text", "/ :)" and a formatted line count as messages.
+    val t = SlashInput.stripLeadingFormatting(raw.trim())
+    // Lines after the first go out as messages even under a command.
+    if ('\n' in t || '\r' in t) return true
+    return !SlashInput.isCommand(t) || t.startsWith("/me ", ignoreCase = true) || t.startsWith("/say ", ignoreCase = true)
 }
 
 /**

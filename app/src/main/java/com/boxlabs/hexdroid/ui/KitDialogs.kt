@@ -63,7 +63,8 @@ class FormScope internal constructor(val tried: Boolean)
  * [confirm], so the main action is last for a screen reader and on the right on screen, and
  * Cancel never sits between two choices that go together. Long content scrolls, unless
  * [scroll] is false for content that is itself a list. On a TV, focus starts on [confirm], or on
- * Cancel when [confirm] is destructive, so a press of OK can't delete by accident.
+ * Cancel when [confirm] is destructive, so a press of OK can't delete by accident; with
+ * [contentTakesFocus], a field in the content asks for it instead.
  */
 @Composable
 fun KitDialog(
@@ -74,6 +75,7 @@ fun KitDialog(
     dismissLabel: String = stringResource(R.string.cancel),
     icon: ImageVector? = null,
     scroll: Boolean = true,
+    contentTakesFocus: Boolean = false,
     content: @Composable FormScope.() -> Unit,
 ) {
     var tried by remember { mutableStateOf(false) }
@@ -99,12 +101,12 @@ fun KitDialog(
                 blocked?.let { Text(it, color = MaterialTheme.colorScheme.error, modifier = Modifier.announcedError(it)) }
             }
         },
-        confirmButton = { DialogButton(confirm, first = !confirm.destructive) { press(confirm) } },
+        confirmButton = { DialogButton(confirm, first = !contentTakesFocus && !confirm.destructive) { press(confirm) } },
         dismissButton = {
             Row {
                 TextButton(
                     onClick = onDismiss,
-                    modifier = (if (confirm.destructive) Modifier.tvInitialFocus() else Modifier).focusHighlight(RoundedCornerShape(50)),
+                    modifier = (if (!contentTakesFocus && confirm.destructive) Modifier.tvInitialFocus() else Modifier).focusHighlight(RoundedCornerShape(50)),
                 ) { Text(dismissLabel) }
                 secondary?.let { s -> DialogButton(s, first = false) { press(s) } }
             }

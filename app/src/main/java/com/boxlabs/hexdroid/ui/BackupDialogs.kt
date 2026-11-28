@@ -56,76 +56,48 @@ fun ExportBackupDialog(onExport: (passphrase: String?) -> Unit, onDismiss: () ->
     var repeat by remember { mutableStateOf("") }
     val tooShort = pass.length < BackupCrypto.MIN_PASSPHRASE_LENGTH
     val mismatch = repeat != pass
-    val ok = !include || (!tooShort && !mismatch)
+    val shortText = stringResource(R.string.backup_passphrase_short, BackupCrypto.MIN_PASSPHRASE_LENGTH)
+    val mismatchText = stringResource(R.string.backup_passphrase_mismatch)
 
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.backup_export_title)) },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Row(Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(16.dp)).toggleable(value = include, role = Role.Switch, onValueChange = { include = it }), verticalAlignment = Alignment.CenterVertically) {
-                    Column(Modifier.weight(1f)) {
-                        Text(stringResource(R.string.backup_include_passwords))
-                        Text(
-                            stringResource(R.string.backup_include_passwords_desc),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                    Switch(
-                        checked = include,
-                        onCheckedChange = null,
-                        modifier = Modifier.minimumInteractiveComponentSize(),
-                    )
-                }
-                if (include) {
-                    val shortText = stringResource(R.string.backup_passphrase_short, BackupCrypto.MIN_PASSPHRASE_LENGTH)
-                    var showPass by remember { mutableStateOf(false) }
-                    OutlinedTextField(
-                        value = pass,
-                        onValueChange = { pass = it },
-                        label = { Text(stringResource(R.string.backup_passphrase)) },
-                        singleLine = true,
-                        visualTransformation = secretTransformation(showPass, pass),
-                        trailingIcon = { SecretToggle(showPass) { showPass = it } },
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                        isError = pass.isNotEmpty() && tooShort,
-                        supportingText = { Text(stringResource(R.string.backup_passphrase_short, BackupCrypto.MIN_PASSPHRASE_LENGTH)) },
-                        modifier = Modifier.fillMaxWidth().secretField(showPass).semantics {
-                            if (pass.isNotEmpty() && tooShort) error(shortText)
-                        },
-                    )
-                    var showRepeat by remember { mutableStateOf(false) }
-                    OutlinedTextField(
-                        value = repeat,
-                        onValueChange = { repeat = it },
-                        label = { Text(stringResource(R.string.backup_passphrase_confirm)) },
-                        singleLine = true,
-                        visualTransformation = secretTransformation(showRepeat, repeat),
-                        trailingIcon = { SecretToggle(showRepeat) { showRepeat = it } },
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                        isError = repeat.isNotEmpty() && mismatch,
-                        supportingText = if (repeat.isNotEmpty() && mismatch) {
-                            { Text(stringResource(R.string.backup_passphrase_mismatch)) }
-                        } else null,
-                        modifier = Modifier.fillMaxWidth().secretField(showRepeat),
-                    )
-                }
-            }
-        },
-        confirmButton = {
-            TextButton(
-                onClick = { onExport(if (include) pass else null) },
-                enabled = ok,
-                modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-            ) { Text(stringResource(R.string.backup_export_action)) }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
-                Text(stringResource(R.string.cancel))
-            }
-        },
-    )
+    KitDialog(
+        title = stringResource(R.string.backup_export_title),
+        onDismiss = onDismiss,
+        confirm = DialogAction(
+            stringResource(R.string.backup_export_action),
+            blockedBy = when {
+                !include -> null
+                tooShort -> shortText
+                mismatch -> mismatchText
+                else -> null
+            },
+        ) { onExport(if (include) pass else null) },
+    ) {
+        SwitchRow(
+            label = stringResource(R.string.backup_include_passwords),
+            checked = include,
+            onCheckedChange = { include = it },
+            description = stringResource(R.string.backup_include_passwords_desc),
+        )
+        if (include) {
+            KitField(
+                value = pass,
+                onValueChange = { pass = it },
+                label = stringResource(R.string.backup_passphrase),
+                kind = FieldKind.PASSWORD,
+                required = true,
+                error = if ((tried || pass.isNotEmpty()) && tooShort) shortText else null,
+                hint = shortText,
+            )
+            KitField(
+                value = repeat,
+                onValueChange = { repeat = it },
+                label = stringResource(R.string.backup_passphrase_confirm),
+                kind = FieldKind.PASSWORD,
+                required = true,
+                error = if ((tried || repeat.isNotEmpty()) && mismatch) mismatchText else null,
+            )
+        }
+    }
 }
 
 /** Asks for the passphrase of a backup's passwords, or to restore without them. */
@@ -137,43 +109,24 @@ fun RestorePassphraseDialog(
     onDismiss: () -> Unit,
 ) {
     var pass by remember { mutableStateOf("") }
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.restore_passphrase_title)) },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text(stringResource(R.string.restore_passphrase_body))
-                var showPass by remember { mutableStateOf(false) }
-                OutlinedTextField(
-                    value = pass,
-                    onValueChange = { pass = it },
-                    label = { Text(stringResource(R.string.backup_passphrase)) },
-                    singleLine = true,
-                    visualTransformation = secretTransformation(showPass, pass),
-                    trailingIcon = { SecretToggle(showPass) { showPass = it } },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                    isError = wrong,
-                    supportingText = if (wrong) {
-                        { Text(stringResource(R.string.restore_passphrase_wrong)) }
-                    } else null,
-                    modifier = Modifier.fillMaxWidth().secretField(showPass),
-                )
-                TextButton(onClick = onRestoreWithout, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
-                    Text(stringResource(R.string.restore_without_passwords))
-                }
-            }
-        },
-        confirmButton = {
-            TextButton(
-                onClick = { onRestore(pass) },
-                enabled = pass.isNotEmpty(),
-                modifier = Modifier.focusHighlight(RoundedCornerShape(50)),
-            ) { Text(stringResource(R.string.restore_with_passwords)) }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) {
-                Text(stringResource(R.string.cancel))
-            }
-        },
-    )
+    val passLabel = stringResource(R.string.backup_passphrase)
+    KitDialog(
+        title = stringResource(R.string.restore_passphrase_title),
+        onDismiss = onDismiss,
+        confirm = DialogAction(
+            stringResource(R.string.restore_with_passwords),
+            blockedBy = if (pass.isEmpty()) stringResource(R.string.kit_needed, passLabel) else null,
+        ) { onRestore(pass) },
+        secondary = DialogAction(stringResource(R.string.restore_without_passwords), onClick = onRestoreWithout),
+    ) {
+        Text(stringResource(R.string.restore_passphrase_body))
+        KitField(
+            value = pass,
+            onValueChange = { pass = it },
+            label = passLabel,
+            kind = FieldKind.PASSWORD,
+            required = true,
+            error = if (wrong) stringResource(R.string.restore_passphrase_wrong) else null,
+        )
+    }
 }

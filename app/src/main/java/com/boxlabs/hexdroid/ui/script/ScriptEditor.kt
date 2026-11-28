@@ -408,6 +408,7 @@ internal fun ScriptEditorScreen(
         KitDialog(
             title = stringResource(R.string.editor_go_to_line),
             onDismiss = { goToLine = false },
+            contentTakesFocus = true,
             confirm = DialogAction(stringResource(R.string.editor_go), blockedBy = if (number.toIntOrNull() == null) missing else null) {
                 number.toIntOrNull()?.let { goToLine = false; jumpToLine(it.coerceIn(1, total)) }
             },

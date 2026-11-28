@@ -89,6 +89,7 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -379,49 +380,35 @@ fun BufferRow(
             var query by remember { mutableStateOf("") }
             // Default to global search
             var globalSearch by remember { mutableStateOf(true) }
-            androidx.compose.material3.AlertDialog(
-                onDismissRequest = { showSearchDialog = false },
-                title = { Text(stringResource(R.string.buffer_toolbar_search_dialog_title)) },
-                text = {
-                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        OutlinedTextField(
-                            value = query,
-                            onValueChange = { query = it },
-                            label = { Text(stringResource(R.string.buffer_toolbar_search_placeholder)) },
-                            singleLine = true,
-                            modifier = Modifier.fillMaxWidth()
-                        )
-                        Row(Modifier.fillMaxWidth().focusHighlight(RoundedCornerShape(16.dp)).toggleable(value = globalSearch, role = Role.Checkbox, onValueChange = { globalSearch = it }), verticalAlignment = Alignment.CenterVertically) {
-                            androidx.compose.material3.Checkbox(
-                                checked = globalSearch,
-                                onCheckedChange = null,
-                                modifier = Modifier.minimumInteractiveComponentSize(),
-                            )
-                            Text(
-                                stringResource(R.string.buffer_toolbar_search_global),
-                                style = MaterialTheme.typography.bodySmall
-                            )
-                        }
-                    }
-                },
-                confirmButton = {
-                    TextButton(
-                        enabled = query.isNotBlank(),
-                        onClick = {
-                            onSearchFromToolbar(query, globalSearch)
-                            showSearchDialog = false
-                            // Close the drawer so the search-result navigation lands the
-                            // user directly on the matched message in the chat view rather
-                            // than leaving the sidebar open obscuring it. Mirrors what
-                            // happens when the user picks a buffer from the sidebar.
-                            scope.launch { if (!isWide) drawerState.close() }
-                        }, modifier = Modifier.tvInitialFocus().focusHighlight(RoundedCornerShape(50))
-                    ) { Text(stringResource(R.string.buffer_toolbar_search_action)) }
-                },
-                dismissButton = {
-                    TextButton(onClick = { showSearchDialog = false }, modifier = Modifier.focusHighlight(RoundedCornerShape(50))) { Text(stringResource(R.string.cancel)) }
-                }
-            )
+            val searchLabel = stringResource(R.string.buffer_toolbar_search_placeholder)
+            fun search() {
+                onSearchFromToolbar(query, globalSearch)
+                showSearchDialog = false
+                // Close the drawer so the search-result navigation lands the
+                // user directly on the matched message in the chat view rather
+                // than leaving the sidebar open obscuring it. Mirrors what
+                // happens when the user picks a buffer from the sidebar.
+                scope.launch { if (!isWide) drawerState.close() }
+            }
+            KitDialog(
+                title = stringResource(R.string.buffer_toolbar_search_dialog_title),
+                onDismiss = { showSearchDialog = false },
+                confirm = DialogAction(
+                    stringResource(R.string.buffer_toolbar_search_action),
+                    blockedBy = if (query.isBlank()) stringResource(R.string.kit_needed, searchLabel) else null,
+                ) { search() },
+            ) {
+                KitField(
+                    value = query,
+                    onValueChange = { query = it },
+                    label = searchLabel,
+                    required = true,
+                    error = if (tried && query.isBlank()) stringResource(R.string.kit_needed, searchLabel) else null,
+                    imeAction = ImeAction.Search,
+                    onImeAction = { if (query.isNotBlank()) search() },
+                )
+                CheckRow(stringResource(R.string.buffer_toolbar_search_global), globalSearch, { globalSearch = it })
+            }
         }
 
         // Current display order of root netIds - kept in sync with sidebarItems

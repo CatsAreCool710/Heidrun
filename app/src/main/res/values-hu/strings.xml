@@ -273,7 +273,7 @@
     <string name="dnd_list">Átjutnak a Ne zavarjanakon: %1$s</string>
     <string name="dnd_list_empty">Senki sem jut át a Ne zavarjanakon.</string>
     <string name="setting_znc_push_text">Üzenetszöveg a ZNC-értesítésekben</string>
-    <string name="setting_znc_push_text_desc">Alapból ki. A ZNC push nem titkosítható, így bekapcsolva az üzenet szövege átmegy a push-kiszolgálón (például ntfy), ahol az üzemeltető elolvashatja. Csak akkor kapcsold be, ha megbízol a kiszolgálóban, vagy te üzemelteted. Utána a hálózatnál válaszd újra a ZNC push beállítását. A soju pushja titkosított, és mindig mutatja a szöveget.</string>
+    <string name="setting_znc_push_text_desc">Alapból ki. A ZNC push nem titkosítható, így bekapcsolva az üzenet szövege átmegy a push-kiszolgálón (például ntfy), ahol az üzemeltető elolvashatja. Csak akkor kapcsold be, ha megbízol a kiszolgálóban, vagy te üzemelteted. Utána a hálózatnál válaszd újra ezt: „Push-értesítések beállítása”. A soju pushja titkosított, és mindig mutatja a szöveget.</string>
     <string name="links_title">Hivatkozások</string>
     <string name="links_empty">Még nincs hivatkozás. A közzétett hivatkozások itt jelennek meg, a legújabb elöl.</string>
     <string name="links_no_match">Nincs egyező hivatkozás.</string>
@@ -2496,7 +2496,7 @@
     <string name="vm_ev_has_quit_nohost">%1$s kilépett</string>
     <string name="push_encrypted">Titkosított üzenet</string>
     <string name="network_znc_push">Push-értesítések beállítása</string>
-    <string name="network_znc_push_desc">Elküldi a beállításokat a ZNC push moduljának, hogy a ZNC a push alkalmazásodon át elérje a Heydrunt, ha megemlítenek vagy privát üzenetet kapsz, akkor is, ha a Heydrun be van zárva. Előbb töltsd be a modult: /msg *status loadmod push. Ezek nem titkosítottak, mint a soju értesítései, ezért a Heydrun csak azt küldi, ki és hol, az üzenetet soha.</string>
+    <string name="network_znc_push_desc">Elküldi a beállításokat a ZNC push moduljának, hogy a ZNC a push alkalmazásodon át elérje a Heydrunt, ha megemlítenek vagy privát üzenetet kapsz, akkor is, ha a Heydrun be van zárva. Előbb töltsd be a modult: /msg *status loadmod push. Ezek nem titkosítottak, mint a soju értesítései, ezért a Heydrun csak azt küldi, ki és hol, az üzenetet soha. Ha be van kapcsolva az „Üzenetszöveg a ZNC-értesítésekben”, az üzenet is elmegy.</string>
     <string name="push_znc_need_setting">Előbb kapcsold be a Push-értesítéseket: Beállítások, IRC.</string>
     <string name="push_znc_asking">Cím kérése a push alkalmazástól; a ZNC beállítása a válasz után történik.</string>
     <string name="push_znc_sent">A push-beállítások elküldve a ZNC push moduljának. Válaszai a *push beszélgetésben vannak; ha a ZNC szerint nincs ilyen modul, töltsd be: /msg *status loadmod push, és próbáld újra.</string>

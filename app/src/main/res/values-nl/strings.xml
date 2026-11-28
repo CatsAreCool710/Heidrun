@@ -273,7 +273,7 @@
     <string name="dnd_list">Komen door Niet storen: %1$s</string>
     <string name="dnd_list_empty">Niemand komt door Niet storen.</string>
     <string name="setting_znc_push_text">Berichttekst tonen in ZNC-push</string>
-    <string name="setting_znc_push_text_desc">Standaard uit. ZNC-push kan niet versleuteld worden: met dit aan gaat de tekst via je pushserver, zoals ntfy, waar de beheerder hem kan lezen. Zet het alleen aan als je die server vertrouwt of zelf draait. Kies daarna bij het netwerk opnieuw ZNC-push instellen. soju-push is versleuteld en toont altijd de tekst.</string>
+    <string name="setting_znc_push_text_desc">Standaard uit. ZNC-push kan niet versleuteld worden: met dit aan gaat de tekst via je pushserver, zoals ntfy, waar de beheerder hem kan lezen. Zet het alleen aan als je die server vertrouwt of zelf draait. Kies daarna bij het netwerk opnieuw \'Pushmeldingen instellen\'. soju-push is versleuteld en toont altijd de tekst.</string>
     <string name="links_title">Links</string>
     <string name="links_empty">Nog geen links. Geplaatste links verschijnen hier, nieuwste eerst.</string>
     <string name="links_no_match">Geen overeenkomende links.</string>
@@ -2496,7 +2496,7 @@
     <string name="vm_ev_has_quit_nohost">%1$s is vertrokken</string>
     <string name="push_encrypted">Versleuteld bericht</string>
     <string name="network_znc_push">Pushmeldingen instellen</string>
-    <string name="network_znc_push_desc">Stuurt de instellingen naar de push-module van ZNC, zodat ZNC Heydrun via je push-app kan bereiken als je genoemd wordt of een privébericht krijgt, ook als Heydrun dicht is. Laad de module eerst in ZNC met /msg *status loadmod push. Deze pushes zijn niet versleuteld zoals die van soju, dus Heydrun stuurt alleen wie en waar, nooit het bericht.</string>
+    <string name="network_znc_push_desc">Stuurt de instellingen naar de push-module van ZNC, zodat ZNC Heydrun via je push-app kan bereiken als je genoemd wordt of een privébericht krijgt, ook als Heydrun dicht is. Laad de module eerst in ZNC met /msg *status loadmod push. Deze pushes zijn niet versleuteld zoals die van soju, dus Heydrun stuurt alleen wie en waar, nooit het bericht. Met \'Berichttekst tonen in ZNC-push\' aan wordt ook het bericht verstuurd.</string>
     <string name="push_znc_need_setting">Zet eerst Pushmeldingen aan onder Instellingen, IRC.</string>
     <string name="push_znc_asking">Je push-app om een adres vragen; ZNC wordt ingesteld zodra die antwoordt.</string>
     <string name="push_znc_sent">Pushinstellingen naar de push-module van ZNC gestuurd. De antwoorden staan in het gesprek *push; zegt ZNC dat de module niet bestaat, laad hem dan met /msg *status loadmod push en probeer opnieuw.</string>

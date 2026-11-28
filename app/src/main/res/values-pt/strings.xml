@@ -273,7 +273,7 @@
     <string name="dnd_list">Passam pelo Não perturbar: %1$s</string>
     <string name="dnd_list_empty">Ninguém passa pelo Não perturbar.</string>
     <string name="setting_znc_push_text">Mostrar o texto nas notificações do ZNC</string>
-    <string name="setting_znc_push_text_desc">Desativado por omissão. O push do ZNC não pode ser cifrado: ativado, o texto passa pelo servidor de push, como o ntfy, onde quem o gere pode lê-lo. Ative só se confiar nesse servidor ou o gerir você. Depois escolha de novo Configurar push do ZNC na rede. O push do soju é cifrado e mostra sempre o texto.</string>
+    <string name="setting_znc_push_text_desc">Desativado por omissão. O push do ZNC não pode ser cifrado: ativado, o texto passa pelo servidor de push, como o ntfy, onde quem o gere pode lê-lo. Ative só se confiar nesse servidor ou o gerir você. Depois escolha de novo «Configurar notificações push» na rede. O push do soju é cifrado e mostra sempre o texto.</string>
     <string name="links_title">Links</string>
     <string name="links_empty">Ainda não há links. Os publicados aparecem aqui, os mais recentes primeiro.</string>
     <string name="links_no_match">Nenhum link corresponde.</string>
@@ -2496,7 +2496,7 @@
     <string name="vm_ev_has_quit_nohost">%1$s saiu</string>
     <string name="push_encrypted">Mensagem cifrada</string>
     <string name="network_znc_push">Configurar notificações push</string>
-    <string name="network_znc_push_desc">Envia as configurações ao módulo push do ZNC, para que o ZNC alcance o Heydrun pelo seu app de push quando você for mencionado ou receber uma mensagem privada, mesmo com o Heydrun fechado. Carregue antes o módulo no ZNC com /msg *status loadmod push. Esses avisos não são criptografados como os do soju, então o Heydrun envia só quem e onde, nunca a mensagem.</string>
+    <string name="network_znc_push_desc">Envia as configurações ao módulo push do ZNC, para que o ZNC alcance o Heydrun pelo seu app de push quando você for mencionado ou receber uma mensagem privada, mesmo com o Heydrun fechado. Carregue antes o módulo no ZNC com /msg *status loadmod push. Esses avisos não são criptografados como os do soju, então o Heydrun envia só quem e onde, nunca a mensagem. Com «Mostrar o texto nas notificações do ZNC» ativado, a mensagem também é enviada.</string>
     <string name="push_znc_need_setting">Primeiro ative Notificações push em Configurações, IRC.</string>
     <string name="push_znc_asking">Pedindo um endereço ao seu app de push; o ZNC é configurado assim que ele responder.</string>
     <string name="push_znc_sent">Configurações de push enviadas ao módulo push do ZNC. As respostas estão na conversa *push; se o ZNC disser que o módulo não existe, carregue com /msg *status loadmod push e tente de novo.</string>

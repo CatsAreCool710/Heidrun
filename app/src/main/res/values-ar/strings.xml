@@ -273,7 +273,7 @@
     <string name="dnd_list">يتجاوز عدم الإزعاج: %1$s</string>
     <string name="dnd_list_empty">لا أحد يتجاوز عدم الإزعاج.</string>
     <string name="setting_znc_push_text">إظهار نص الرسالة في إشعارات ZNC</string>
-    <string name="setting_znc_push_text_desc">متوقف افتراضيًا. لا يمكن تشفير دفع ZNC، فعند تشغيله يمر نص الرسالة عبر خادم الدفع مثل ntfy حيث يمكن لمن يديره قراءته. فعّله فقط إن كنت تثق بذلك الخادم أو تديره بنفسك، ثم اختر إعداد دفع ZNC للشبكة مرة أخرى. دفع soju مشفّر ويُظهر النص دائمًا.</string>
+    <string name="setting_znc_push_text_desc">متوقف افتراضيًا. لا يمكن تشفير دفع ZNC، فعند تشغيله يمر نص الرسالة عبر خادم الدفع مثل ntfy حيث يمكن لمن يديره قراءته. فعّله فقط إن كنت تثق بذلك الخادم أو تديره بنفسك، ثم اختر \"إعداد الإشعارات الفورية\" للشبكة مرة أخرى. دفع soju مشفّر ويُظهر النص دائمًا.</string>
     <string name="links_title">الروابط</string>
     <string name="links_empty">لا روابط بعد. تظهر هنا الروابط التي ينشرها الناس، الأحدث أولًا.</string>
     <string name="links_no_match">لا روابط مطابقة.</string>
@@ -2496,7 +2496,7 @@
     <string name="vm_ev_has_quit_nohost">خرج %1$s</string>
     <string name="push_encrypted">رسالة مشفّرة</string>
     <string name="network_znc_push">إعداد الإشعارات الفورية</string>
-    <string name="network_znc_push_desc">يرسل الإعدادات إلى وحدة push في ZNC، ليصل ZNC إلى Heydrun عبر تطبيق الإشعارات الفورية حين تُذكر أو تصلك رسالة خاصة، حتى وHeydrun مغلق. حمّل الوحدة في ZNC أولًا بالأمر ‎/msg *status loadmod push. هذه الإشعارات غير مشفرة كإشعارات soju، لذا يرسل Heydrun من وأين فقط، لا الرسالة.</string>
+    <string name="network_znc_push_desc">يرسل الإعدادات إلى وحدة push في ZNC، ليصل ZNC إلى Heydrun عبر تطبيق الإشعارات الفورية حين تُذكر أو تصلك رسالة خاصة، حتى وHeydrun مغلق. حمّل الوحدة في ZNC أولًا بالأمر ‎/msg *status loadmod push. هذه الإشعارات غير مشفرة كإشعارات soju، لذا يرسل Heydrun من وأين فقط، لا الرسالة. ومع تشغيل إظهار نص الرسالة في إشعارات ZNC، تُرسَل الرسالة أيضًا.</string>
     <string name="push_znc_need_setting">فعّل الإشعارات الفورية من الإعدادات، IRC أولًا.</string>
     <string name="push_znc_asking">جارٍ طلب عنوان من تطبيق الإشعارات الفورية؛ يُعدّ ZNC فور الرد.</string>
     <string name="push_znc_sent">أُرسلت إعدادات الإشعارات إلى وحدة push في ZNC. ردودها في محادثة ‎*push؛ إن قال ZNC إن الوحدة غير موجودة، فحمّلها بالأمر ‎/msg *status loadmod push وأعد المحاولة.</string>

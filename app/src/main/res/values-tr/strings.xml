@@ -273,7 +273,7 @@
     <string name="dnd_list">Rahatsız etmeyini geçenler: %1$s</string>
     <string name="dnd_list_empty">Rahatsız etmeyini kimse geçmiyor.</string>
     <string name="setting_znc_push_text">ZNC bildiriminde mesaj metnini göster</string>
-    <string name="setting_znc_push_text_desc">Varsayılan olarak kapalı. ZNC push şifrelenemez; açıkken mesaj metni ntfy gibi push sunucunuzdan geçer ve onu işleten okuyabilir. Yalnızca o sunucuya güveniyorsanız ya da kendiniz işletiyorsanız açın. Ardından ağda ZNC push\'u ayarla\'yı yeniden seçin. soju push şifrelidir ve metni her zaman gösterir.</string>
+    <string name="setting_znc_push_text_desc">Varsayılan olarak kapalı. ZNC push şifrelenemez; açıkken mesaj metni ntfy gibi push sunucunuzdan geçer ve onu işleten okuyabilir. Yalnızca o sunucuya güveniyorsanız ya da kendiniz işletiyorsanız açın. Ardından ağda \"Anlık bildirimleri ayarla\" seçeneğini yeniden seçin. soju push şifrelidir ve metni her zaman gösterir.</string>
     <string name="links_title">Bağlantılar</string>
     <string name="links_empty">Henüz bağlantı yok. Paylaşılan bağlantılar burada, en yenisi önce görünür.</string>
     <string name="links_no_match">Eşleşen bağlantı yok.</string>
@@ -2496,7 +2496,7 @@
     <string name="vm_ev_has_quit_nohost">%1$s çıkış yaptı</string>
     <string name="push_encrypted">Şifreli mesaj</string>
     <string name="network_znc_push">Anlık bildirimleri ayarla</string>
-    <string name="network_znc_push_desc">Ayarları ZNC\'nin push modülüne gönderir; böylece biri sizden bahsettiğinde veya özel mesaj attığında, Heydrun kapalıyken bile ZNC push uygulamanız üzerinden Heydrun\'a ulaşabilir. Önce modülü ZNC\'de /msg *status loadmod push ile yükleyin. Bu bildirimler soju\'nunkiler gibi şifreli değildir, bu yüzden Heydrun yalnızca kim ve nerede bilgisini gönderir, mesajı asla.</string>
+    <string name="network_znc_push_desc">Ayarları ZNC\'nin push modülüne gönderir; böylece biri sizden bahsettiğinde veya özel mesaj attığında, Heydrun kapalıyken bile ZNC push uygulamanız üzerinden Heydrun\'a ulaşabilir. Önce modülü ZNC\'de /msg *status loadmod push ile yükleyin. Bu bildirimler soju\'nunkiler gibi şifreli değildir, bu yüzden Heydrun yalnızca kim ve nerede bilgisini gönderir, mesajı asla. \"ZNC bildiriminde mesaj metnini göster\" açıksa mesaj da gönderilir.</string>
     <string name="push_znc_need_setting">Önce Ayarlar, IRC\'de Anlık bildirimleri açın.</string>
     <string name="push_znc_asking">Push uygulamanızdan adres isteniyor; yanıt gelir gelmez ZNC ayarlanacak.</string>
     <string name="push_znc_sent">Push ayarları ZNC\'nin push modülüne gönderildi. Yanıtları *push sohbetinde; ZNC böyle bir modül olmadığını söylerse /msg *status loadmod push ile yükleyip yeniden deneyin.</string>

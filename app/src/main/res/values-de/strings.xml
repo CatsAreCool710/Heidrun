@@ -273,7 +273,7 @@
     <string name="dnd_list">Kommen durch Nicht stören: %1$s</string>
     <string name="dnd_list_empty">Niemand kommt durch Nicht stören.</string>
     <string name="setting_znc_push_text">Nachrichtentext in ZNC-Push zeigen</string>
-    <string name="setting_znc_push_text_desc">Standardmäßig aus. ZNC-Push lässt sich nicht verschlüsseln: Ist das an, läuft der Text über deinen Push-Server, etwa ntfy, wo der Betreiber ihn lesen kann. Nur einschalten, wenn du dem Server vertraust oder ihn selbst betreibst. Danach im Netzwerk erneut ZNC-Push einrichten wählen. soju-Push ist verschlüsselt und zeigt den Text immer.</string>
+    <string name="setting_znc_push_text_desc">Standardmäßig aus. ZNC-Push lässt sich nicht verschlüsseln: Ist das an, läuft der Text über deinen Push-Server, etwa ntfy, wo der Betreiber ihn lesen kann. Nur einschalten, wenn du dem Server vertraust oder ihn selbst betreibst. Danach im Netzwerk erneut „Push-Benachrichtigungen einrichten“ wählen. soju-Push ist verschlüsselt und zeigt den Text immer.</string>
     <string name="links_title">Links</string>
     <string name="links_empty">Noch keine Links. Gepostete Links erscheinen hier, neueste zuerst.</string>
     <string name="links_no_match">Keine passenden Links.</string>
@@ -2496,7 +2496,7 @@
     <string name="vm_ev_has_quit_nohost">%1$s hat die Verbindung beendet</string>
     <string name="push_encrypted">Verschlüsselte Nachricht</string>
     <string name="network_znc_push">Push-Benachrichtigungen einrichten</string>
-    <string name="network_znc_push_desc">Sendet die Einstellungen an ZNCs Push-Modul, damit ZNC Heydrun über deine Push-App erreicht, wenn du erwähnt wirst oder eine private Nachricht bekommst, auch wenn Heydrun geschlossen ist. Lade das Modul zuerst mit /msg *status loadmod push. Diese Pushes sind nicht wie bei soju verschlüsselt, daher sendet Heydrun nur wer und wo, nie die Nachricht.</string>
+    <string name="network_znc_push_desc">Sendet die Einstellungen an ZNCs Push-Modul, damit ZNC Heydrun über deine Push-App erreicht, wenn du erwähnt wirst oder eine private Nachricht bekommst, auch wenn Heydrun geschlossen ist. Lade das Modul zuerst mit /msg *status loadmod push. Diese Pushes sind nicht wie bei soju verschlüsselt, daher sendet Heydrun nur wer und wo, nie die Nachricht. Mit „Nachrichtentext in ZNC-Push zeigen“ wird auch die Nachricht gesendet.</string>
     <string name="push_znc_need_setting">Schalte zuerst Push-Benachrichtigungen unter Einstellungen, IRC ein.</string>
     <string name="push_znc_asking">Frage deine Push-App nach einer Adresse; ZNC wird eingerichtet, sobald sie antwortet.</string>
     <string name="push_znc_sent">Push-Einstellungen an ZNCs Push-Modul gesendet. Seine Antworten stehen in der Unterhaltung *push; meldet ZNC, dass es das Modul nicht gibt, lade es mit /msg *status loadmod push und versuche es erneut.</string>

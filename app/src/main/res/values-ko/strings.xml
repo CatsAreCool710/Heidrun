@@ -273,7 +273,7 @@
     <string name="dnd_list">방해 금지 통과: %1$s</string>
     <string name="dnd_list_empty">방해 금지를 통과하는 사람이 없습니다.</string>
     <string name="setting_znc_push_text">ZNC 푸시에 메시지 내용 표시</string>
-    <string name="setting_znc_push_text_desc">기본값은 꺼짐. ZNC 푸시는 암호화할 수 없어, 켜면 메시지 내용이 ntfy 같은 푸시 서버를 거치며 운영자가 읽을 수 있습니다. 그 서버를 믿거나 직접 운영할 때만 켜세요. 그다음 네트워크에서 ZNC 푸시 설정을 다시 선택하세요. soju 푸시는 암호화되며 항상 내용을 보여 줍니다.</string>
+    <string name="setting_znc_push_text_desc">기본값은 꺼짐. ZNC 푸시는 암호화할 수 없어, 켜면 메시지 내용이 ntfy 같은 푸시 서버를 거치며 운영자가 읽을 수 있습니다. 그 서버를 믿거나 직접 운영할 때만 켜세요. 그다음 네트워크에서 \'푸시 알림 설정\'을(를) 다시 선택하세요. soju 푸시는 암호화되며 항상 내용을 보여 줍니다.</string>
     <string name="links_title">링크</string>
     <string name="links_empty">아직 링크가 없습니다. 올라온 링크가 최신순으로 여기에 표시됩니다.</string>
     <string name="links_no_match">일치하는 링크가 없습니다.</string>
@@ -2496,7 +2496,7 @@
     <string name="vm_ev_has_quit_nohost">%1$s이(가) 종료했습니다</string>
     <string name="push_encrypted">암호화된 메시지</string>
     <string name="network_znc_push">푸시 알림 설정</string>
-    <string name="network_znc_push_desc">ZNC의 push 모듈에 설정을 보내, 멘션되거나 개인 메시지를 받으면 Heydrun이 닫혀 있어도 푸시 앱을 통해 알릴 수 있게 합니다. 먼저 ZNC에서 /msg *status loadmod push로 모듈을 불러오세요. soju와 달리 암호화되지 않으므로 Heydrun은 누가 어디서인지만 보내고 메시지는 보내지 않습니다.</string>
+    <string name="network_znc_push_desc">ZNC의 push 모듈에 설정을 보내, 멘션되거나 개인 메시지를 받으면 Heydrun이 닫혀 있어도 푸시 앱을 통해 알릴 수 있게 합니다. 먼저 ZNC에서 /msg *status loadmod push로 모듈을 불러오세요. soju와 달리 암호화되지 않으므로 Heydrun은 누가 어디서인지만 보내고 메시지는 보내지 않습니다. \'ZNC 푸시에 메시지 내용 표시\'가 켜져 있으면 메시지도 보냅니다.</string>
     <string name="push_znc_need_setting">먼저 설정, IRC에서 푸시 알림을 켜세요.</string>
     <string name="push_znc_asking">푸시 앱에 주소를 요청하는 중입니다. 응답하면 바로 ZNC를 설정합니다.</string>
     <string name="push_znc_sent">ZNC의 push 모듈에 설정을 보냈습니다. 응답은 *push 대화에 있습니다. 모듈이 없다고 하면 /msg *status loadmod push로 불러온 뒤 다시 시도하세요.</string>

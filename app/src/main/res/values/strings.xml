@@ -273,7 +273,7 @@
     <string name="dnd_list">Let through Do not disturb: %1$s</string>
     <string name="dnd_list_empty">No one is let through Do not disturb.</string>
     <string name="setting_znc_push_text">Show message text in ZNC push</string>
-    <string name="setting_znc_push_text_desc">Off by default. ZNC\'s push can\'t be encrypted, so with this on the message text passes your push server, such as ntfy, where whoever runs it can read it. Turn it on only if you trust that server or run it yourself. Then choose Set up ZNC push on the network again. soju\'s push is encrypted and always shows the text.</string>
+    <string name="setting_znc_push_text_desc">Off by default. ZNC\'s push can\'t be encrypted, so with this on the message text passes your push server, such as ntfy, where whoever runs it can read it. Turn it on only if you trust that server or run it yourself. Then choose Set up push notifications on the network again. soju\'s push is encrypted and always shows the text.</string>
     <string name="links_title">Links</string>
     <string name="links_empty">No links yet. Links people post appear here, newest first.</string>
     <string name="links_no_match">No links match.</string>
@@ -2478,7 +2478,7 @@
     <string name="vm_ev_has_quit_nohost">%1$s has quit</string>
     <string name="push_encrypted">Encrypted message</string>
     <string name="network_znc_push">Set up push notifications</string>
-    <string name="network_znc_push_desc">Sends the settings to ZNC\'s push module, so ZNC can reach Heydrun through your push app when you\'re mentioned or sent a private message, even while Heydrun is closed. Load the module on ZNC first with /msg *status loadmod push. These pushes aren\'t encrypted as soju\'s are, so Heydrun sends only who and where, never the message.</string>
+    <string name="network_znc_push_desc">Sends the settings to ZNC\'s push module, so ZNC can reach Heydrun through your push app when you\'re mentioned or sent a private message, even while Heydrun is closed. Load the module on ZNC first with /msg *status loadmod push. These pushes aren\'t encrypted as soju\'s are, so Heydrun sends only who and where, never the message. With Show message text in ZNC push on, the message is sent too.</string>
     <string name="push_znc_need_setting">Turn on Push notifications in Settings, IRC first.</string>
     <string name="push_znc_asking">Asking your push app for an address; ZNC is set up as soon as it answers.</string>
     <string name="push_znc_sent">Sent the push settings to ZNC\'s push module. Its replies are in the *push query; if ZNC says there\'s no such module, load it with /msg *status loadmod push and try again.</string>

@@ -273,7 +273,7 @@
     <string name="dnd_list">可穿透勿扰：%1$s</string>
     <string name="dnd_list_empty">没有人可以穿透勿扰。</string>
     <string name="setting_znc_push_text">在 ZNC 推送中显示消息内容</string>
-    <string name="setting_znc_push_text_desc">默认关闭。ZNC 推送无法加密，开启后消息内容会经过你的推送服务器（如 ntfy），其运营者可以读取。只有在信任该服务器或自行运营时才开启。之后在网络中再次选择“设置 ZNC 推送”。soju 的推送是加密的，始终显示内容。</string>
+    <string name="setting_znc_push_text_desc">默认关闭。ZNC 推送无法加密，开启后消息内容会经过你的推送服务器（如 ntfy），其运营者可以读取。只有在信任该服务器或自行运营时才开启。之后在网络中再次选择“设置推送通知”。soju 的推送是加密的，始终显示内容。</string>
     <string name="links_title">链接</string>
     <string name="links_empty">还没有链接。大家发布的链接会显示在这里，最新的在前。</string>
     <string name="links_no_match">没有匹配的链接。</string>
@@ -2496,7 +2496,7 @@
     <string name="vm_ev_has_quit_nohost">%1$s已退出</string>
     <string name="push_encrypted">加密消息</string>
     <string name="network_znc_push">设置推送通知</string>
-    <string name="network_znc_push_desc">将设置发送给 ZNC 的 push 模块，这样有人提到你或给你发私信时，即使 Heydrun 已关闭，ZNC 也能通过你的推送应用通知 Heydrun。请先在 ZNC 上用 /msg *status loadmod push 加载模块。这些推送不像 soju 那样加密，所以 Heydrun 只发送是谁、在哪里，从不发送消息内容。</string>
+    <string name="network_znc_push_desc">将设置发送给 ZNC 的 push 模块，这样有人提到你或给你发私信时，即使 Heydrun 已关闭，ZNC 也能通过你的推送应用通知 Heydrun。请先在 ZNC 上用 /msg *status loadmod push 加载模块。这些推送不像 soju 那样加密，所以 Heydrun 只发送是谁、在哪里，从不发送消息内容。 开启“在 ZNC 推送中显示消息内容”后，也会发送消息内容。</string>
     <string name="push_znc_need_setting">请先在 设置 › IRC 中打开推送通知。</string>
     <string name="push_znc_asking">正在向推送应用请求地址；一收到回应就会设置 ZNC。</string>
     <string name="push_znc_sent">已将推送设置发送给 ZNC 的 push 模块。它的回复在 *push 对话中；如果 ZNC 说没有这个模块，请用 /msg *status loadmod push 加载后再试。</string>

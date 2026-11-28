@@ -197,6 +197,8 @@ val SETTINGS_SEARCH_INDEX: List<SettingsSearchEntry> = listOf(
         descRes = R.string.setting_boot_wifi_only_desc, keywords = "wifi boot mobile data"),
     SettingsSearchEntry(R.string.setting_auto_reconnect, SettingsCategory.IRC,
         keywords = "reconnect automatic"),
+    SettingsSearchEntry(R.string.setting_znc_push_text, SettingsCategory.IRC,
+        descRes = R.string.setting_znc_push_text_desc, keywords = "znc push message text ntfy unifiedpush preview"),
     SettingsSearchEntry(R.string.setting_webpush, SettingsCategory.IRC,
         descRes = R.string.setting_webpush_desc,
         keywords = "push notifications unifiedpush distributor webpush background wake"),

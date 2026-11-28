@@ -272,6 +272,8 @@
     <string name="dnd_denied">%1$s komt niet meer door Niet storen heen.</string>
     <string name="dnd_list">Komen door Niet storen: %1$s</string>
     <string name="dnd_list_empty">Niemand komt door Niet storen.</string>
+    <string name="setting_znc_push_text">Berichttekst tonen in ZNC-push</string>
+    <string name="setting_znc_push_text_desc">Standaard uit. ZNC-push kan niet versleuteld worden: met dit aan gaat de tekst via je pushserver, zoals ntfy, waar de beheerder hem kan lezen. Zet het alleen aan als je die server vertrouwt of zelf draait. Kies daarna bij het netwerk opnieuw ZNC-push instellen. soju-push is versleuteld en toont altijd de tekst.</string>
     <string name="links_title">Links</string>
     <string name="links_empty">Nog geen links. Geplaatste links verschijnen hier, nieuwste eerst.</string>
     <string name="links_no_match">Geen overeenkomende links.</string>

@@ -46,6 +46,7 @@ object PushNotifyPolicy {
     private const val KEY_BUBBLES = "bubbles"
     private const val KEY_BG_STREAM = "background_stream"
     private const val KEY_DND_UNTIL = "dnd_until"
+    private const val KEY_ZNC_TEXT = "znc_text"
     private const val KEY_DND_PRIVATE = "dnd_private"
     private const val KEY_DND_NICKS = "dnd_nicks"
 
@@ -69,6 +70,8 @@ object PushNotifyPolicy {
         val dndUntilMs: Long = 0L,
         val dndAllowPrivate: Boolean = false,
         val dndAllowNicks: Set<String> = emptySet(),
+        /** Show a ZNC push's message text, when it carries one; see UiSettings.zncPushText. */
+        val zncPushText: Boolean = false,
     ) {
         /** Whether Do not disturb keeps a message from [from] quiet: posted, without sound or vibration. */
         fun dndHolds(from: String?, isPrivate: Boolean, nowMs: Long = System.currentTimeMillis()): Boolean =
@@ -128,6 +131,7 @@ object PushNotifyPolicy {
             .putBoolean(KEY_SOUND, settings.playSoundOnHighlight)
             .putBoolean(KEY_VIBRATE, settings.vibrateOnHighlight)
             .putLong(KEY_DND_UNTIL, settings.dndUntilMs)
+            .putBoolean(KEY_ZNC_TEXT, settings.zncPushText)
             .putBoolean(KEY_DND_PRIVATE, settings.dndAllowPrivate)
             .putStringSet(KEY_DND_NICKS, settings.dndAllowNicks.toSet())
             .putString(KEY_INTENSITY, settings.vibrateIntensity.name)
@@ -197,6 +201,7 @@ object PushNotifyPolicy {
             mutedBuffers = runCatching { p.getStringSet(KEY_MUTED_BUFFERS, null)?.toSet() }.getOrNull().orEmpty(),
             mutedUntil = decodeMutedUntil(p.getString(KEY_MUTED_UNTIL, null)),
             dndUntilMs = p.getLong(KEY_DND_UNTIL, 0L),
+            zncPushText = p.getBoolean(KEY_ZNC_TEXT, false),
             dndAllowPrivate = p.getBoolean(KEY_DND_PRIVATE, false),
             dndAllowNicks = runCatching { p.getStringSet(KEY_DND_NICKS, null)?.toSet() }.getOrNull().orEmpty(),
         )

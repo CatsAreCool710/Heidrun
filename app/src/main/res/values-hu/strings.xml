@@ -272,6 +272,8 @@
     <string name="dnd_denied">%1$s már nem jut át a Ne zavarjanakon.</string>
     <string name="dnd_list">Átjutnak a Ne zavarjanakon: %1$s</string>
     <string name="dnd_list_empty">Senki sem jut át a Ne zavarjanakon.</string>
+    <string name="setting_znc_push_text">Üzenetszöveg a ZNC-értesítésekben</string>
+    <string name="setting_znc_push_text_desc">Alapból ki. A ZNC push nem titkosítható, így bekapcsolva az üzenet szövege átmegy a push-kiszolgálón (például ntfy), ahol az üzemeltető elolvashatja. Csak akkor kapcsold be, ha megbízol a kiszolgálóban, vagy te üzemelteted. Utána a hálózatnál válaszd újra a ZNC push beállítását. A soju pushja titkosított, és mindig mutatja a szöveget.</string>
     <string name="links_title">Hivatkozások</string>
     <string name="links_empty">Még nincs hivatkozás. A közzétett hivatkozások itt jelennek meg, a legújabb elöl.</string>
     <string name="links_no_match">Nincs egyező hivatkozás.</string>

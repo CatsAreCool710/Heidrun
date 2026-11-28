@@ -283,6 +283,12 @@ item(key = "set_55") {
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
+        // ZNC push leaves the message out unless asked: it can't be encrypted on the way.
+        if (s.webPushEnabled) {
+            SettingToggle(stringResource(R.string.setting_znc_push_text), s.zncPushText, description = stringResource(R.string.setting_znc_push_text_desc)) {
+                onUpdate { copy(zncPushText = !zncPushText) }
+            }
+        }
         if (distributors.isEmpty()) {
             Text(
                 stringResource(R.string.setting_webpush_no_distributor),

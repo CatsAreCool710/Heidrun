@@ -272,6 +272,8 @@
     <string name="dnd_denied">%1$s kommt nicht mehr durch Nicht stören.</string>
     <string name="dnd_list">Kommen durch Nicht stören: %1$s</string>
     <string name="dnd_list_empty">Niemand kommt durch Nicht stören.</string>
+    <string name="setting_znc_push_text">Nachrichtentext in ZNC-Push zeigen</string>
+    <string name="setting_znc_push_text_desc">Standardmäßig aus. ZNC-Push lässt sich nicht verschlüsseln: Ist das an, läuft der Text über deinen Push-Server, etwa ntfy, wo der Betreiber ihn lesen kann. Nur einschalten, wenn du dem Server vertraust oder ihn selbst betreibst. Danach im Netzwerk erneut ZNC-Push einrichten wählen. soju-Push ist verschlüsselt und zeigt den Text immer.</string>
     <string name="links_title">Links</string>
     <string name="links_empty">Noch keine Links. Gepostete Links erscheinen hier, neueste zuerst.</string>
     <string name="links_no_match">Keine passenden Links.</string>

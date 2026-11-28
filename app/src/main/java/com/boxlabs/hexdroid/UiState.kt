@@ -416,6 +416,11 @@ data class UiSettings(
      */
     val webPushEnabled: Boolean = false,
     /**
+     * ZNC push sends the message text too. Off by default: it passes the push server (such as
+     * ntfy) unencrypted, so it's only for a server you trust or run yourself.
+     */
+    val zncPushText: Boolean = false,
+    /**
      * Reconnect the networks marked auto-connect after the device reboots, without the
      * user opening the app. Off by default.
      */

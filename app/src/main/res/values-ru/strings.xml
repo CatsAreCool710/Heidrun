@@ -272,6 +272,8 @@
     <string name="dnd_denied">%1$s больше не проходит через «Не беспокоить».</string>
     <string name="dnd_list">Проходят через «Не беспокоить»: %1$s</string>
     <string name="dnd_list_empty">Никто не проходит через «Не беспокоить».</string>
+    <string name="setting_znc_push_text">Показывать текст в push от ZNC</string>
+    <string name="setting_znc_push_text_desc">По умолчанию выключено. Push от ZNC нельзя зашифровать: если включить, текст проходит через ваш push-сервер (например ntfy), где его может прочитать владелец. Включайте, только если доверяете серверу или держите его сами. Затем снова выберите «Настроить push ZNC» в сети. Push soju шифруется и всегда показывает текст.</string>
     <string name="links_title">Ссылки</string>
     <string name="links_empty">Ссылок пока нет. Опубликованные ссылки появятся здесь, новые сверху.</string>
     <string name="links_no_match">Нет подходящих ссылок.</string>

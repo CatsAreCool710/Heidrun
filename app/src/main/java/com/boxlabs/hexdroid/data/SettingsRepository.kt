@@ -401,6 +401,7 @@ class SettingsRepository(private val ctx: Context) {
                 showConnectionStatusNotification = o.optBoolean("showConnectionStatusNotification", true),
                 keepAliveInBackground = o.optBoolean("keepAliveInBackground", true),
                 webPushEnabled = o.optBoolean("webPushEnabled", false),
+                zncPushText = o.optBoolean("zncPushText", false),
                 connectOnBoot = o.optBoolean("connectOnBoot", false),
                 connectOnBootWifiOnly = o.optBoolean("connectOnBootWifiOnly", false),
                 autoReconnectEnabled = o.optBoolean("autoReconnectEnabled", true),
@@ -622,6 +623,7 @@ class SettingsRepository(private val ctx: Context) {
         o.put("showConnectionStatusNotification", s.showConnectionStatusNotification)
         o.put("keepAliveInBackground", s.keepAliveInBackground)
         o.put("webPushEnabled", s.webPushEnabled)
+        o.put("zncPushText", s.zncPushText)
         o.put("connectOnBoot", s.connectOnBoot)
         o.put("connectOnBootWifiOnly", s.connectOnBootWifiOnly)
         o.put("autoReconnectEnabled", s.autoReconnectEnabled)

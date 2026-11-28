@@ -272,6 +272,8 @@
     <string name="dnd_denied">%1$s більше не проходить крізь «Не турбувати».</string>
     <string name="dnd_list">Проходять крізь «Не турбувати»: %1$s</string>
     <string name="dnd_list_empty">Ніхто не проходить крізь «Не турбувати».</string>
+    <string name="setting_znc_push_text">Показувати текст у push від ZNC</string>
+    <string name="setting_znc_push_text_desc">Типово вимкнено. Push від ZNC не можна зашифрувати: якщо ввімкнути, текст проходить через ваш push-сервер (наприклад ntfy), де його може прочитати власник. Вмикайте, лише якщо довіряєте серверу чи тримаєте його самі. Потім знову виберіть «Налаштувати push ZNC» у мережі. Push soju шифрується й завжди показує текст.</string>
     <string name="links_title">Посилання</string>
     <string name="links_empty">Посилань поки немає. Опубліковані посилання з\'являться тут, нові вгорі.</string>
     <string name="links_no_match">Немає відповідних посилань.</string>

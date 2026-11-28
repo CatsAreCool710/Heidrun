@@ -272,6 +272,8 @@
     <string name="dnd_denied">%1$s artık rahatsız etmeyin modunu geçmiyor.</string>
     <string name="dnd_list">Rahatsız etmeyini geçenler: %1$s</string>
     <string name="dnd_list_empty">Rahatsız etmeyini kimse geçmiyor.</string>
+    <string name="setting_znc_push_text">ZNC bildiriminde mesaj metnini göster</string>
+    <string name="setting_znc_push_text_desc">Varsayılan olarak kapalı. ZNC push şifrelenemez; açıkken mesaj metni ntfy gibi push sunucunuzdan geçer ve onu işleten okuyabilir. Yalnızca o sunucuya güveniyorsanız ya da kendiniz işletiyorsanız açın. Ardından ağda ZNC push\'u ayarla\'yı yeniden seçin. soju push şifrelidir ve metni her zaman gösterir.</string>
     <string name="links_title">Bağlantılar</string>
     <string name="links_empty">Henüz bağlantı yok. Paylaşılan bağlantılar burada, en yenisi önce görünür.</string>
     <string name="links_no_match">Eşleşen bağlantı yok.</string>

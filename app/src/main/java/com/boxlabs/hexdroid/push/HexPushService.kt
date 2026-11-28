@@ -108,8 +108,8 @@ class HexPushService : PushService() {
 
     /**
      * A push from ZNC's push module: form data with our key, the network, the conversation and
-     * the sender. Without the right key it's ignored. The message itself isn't sent, as these
-     * pushes pass the push server unencrypted, so the notification says who and where.
+     * the sender. Without the right key it's ignored. The message itself is sent and shown only
+     * with Show message text in ZNC push on, as these pushes pass the push server unencrypted.
      */
     private fun onZncPush(content: ByteArray) {
         val form = runCatching { String(content, Charsets.UTF_8) }.getOrNull() ?: return
@@ -122,9 +122,11 @@ class HexPushService : PushService() {
         val policy = PushNotifyPolicy.read(applicationContext)
         if (!policy.notificationsEnabled) return
         val isChannel = context.first() in "#&!+"
-        // Who and where only: a message the push carried would have passed the push server
-        // readable, so none is shown even if znc-push was set up by hand to send one.
-        val body = getString(if (isChannel) com.boxlabs.hexdroid.R.string.push_znc_mention else com.boxlabs.hexdroid.R.string.push_znc_private)
+        // Who and where, unless the text was asked for: it passed the push server readable,
+        // so it's shown only with Show message text in ZNC push on.
+        val text = fields["m"]?.takeIf { policy.zncPushText && it.isNotBlank() }
+            ?.let { com.boxlabs.hexdroid.stripIrcFormatting(it).take(1000) }
+        val body = text ?: getString(if (isChannel) com.boxlabs.hexdroid.R.string.push_znc_mention else com.boxlabs.hexdroid.R.string.push_znc_private)
         val netId = fields["hxn"].orEmpty()
         val net = if (netId.isNotEmpty()) netId to zncNetworkName(netId) else null
         notifyMessage(from, if (isChannel) context else from, body, null, policy, net)

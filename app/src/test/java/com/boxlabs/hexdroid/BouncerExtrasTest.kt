@@ -97,4 +97,12 @@ class BouncerExtrasTest {
         assertFalse("disconnected", canDetach(state(connected = false, detected = "soju"), "n|#a", ::split))
         assertFalse("unknown network", canDetach(state(detected = "soju"), "x|#a", ::split))
     }
+
+    @Test
+    fun zncPushUriAsksForTheTextOnlyWhenWanted() {
+        assertEquals(
+            "https://push.example/up?hxk=k&hxn=n&c={context}&n={nick}&m={message}",
+            zncPushUri("https://push.example/up", "k", "n", withText = true),
+        )
+    }
 }

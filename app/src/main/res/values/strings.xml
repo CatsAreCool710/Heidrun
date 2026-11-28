@@ -272,6 +272,8 @@
     <string name="dnd_denied">%1$s no longer gets through Do not disturb.</string>
     <string name="dnd_list">Let through Do not disturb: %1$s</string>
     <string name="dnd_list_empty">No one is let through Do not disturb.</string>
+    <string name="setting_znc_push_text">Show message text in ZNC push</string>
+    <string name="setting_znc_push_text_desc">Off by default. ZNC\'s push can\'t be encrypted, so with this on the message text passes your push server, such as ntfy, where whoever runs it can read it. Turn it on only if you trust that server or run it yourself. Then choose Set up ZNC push on the network again. soju\'s push is encrypted and always shows the text.</string>
     <string name="links_title">Links</string>
     <string name="links_empty">No links yet. Links people post appear here, newest first.</string>
     <string name="links_no_match">No links match.</string>

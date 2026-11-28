@@ -316,12 +316,13 @@ fun IrcViewModel.networkForPushTarget(buffer: String): Pair<String, String>? {
 
 /**
  * The message_uri znc-push sends to: [endpoint] with the phone's [secret], the network and
- * znc-push's {context} and {nick}, which it fills in. No {message}: the push isn't encrypted.
+ * znc-push's {context} and {nick}, which it fills in. {message} only with [withText]: the push
+ * isn't encrypted, so the text is readable at the push server.
  */
-internal fun zncPushUri(endpoint: String, secret: String, netId: String): String {
+internal fun zncPushUri(endpoint: String, secret: String, netId: String, withText: Boolean = false): String {
     val sep = if ('?' in endpoint) "&" else "?"
     val net = java.net.URLEncoder.encode(netId, "UTF-8")
-    return endpoint + sep + "hxk=" + secret + "&hxn=" + net + "&c={context}&n={nick}"
+    return endpoint + sep + "hxk=" + secret + "&hxn=" + net + "&c={context}&n={nick}" + if (withText) "&m={message}" else ""
 }
 
 /**
@@ -347,7 +348,7 @@ fun IrcViewModel.setUpZncPush(netId: String) {
         say(R.string.push_znc_asking)
         return
     }
-    val uri = zncPushUri(endpoint, pm.zncSecret(appContext), netId)
+    val uri = zncPushUri(endpoint, pm.zncSecret(appContext), netId, withText = _state.value.settings.zncPushText)
     viewModelScope.launch {
         runCatching {
             c.privmsg("*push", "set service url")

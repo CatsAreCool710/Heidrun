@@ -272,6 +272,8 @@
     <string name="dnd_denied">%1$s はおやすみモード中は通知されなくなりました。</string>
     <string name="dnd_list">おやすみモード中も通知: %1$s</string>
     <string name="dnd_list_empty">おやすみモード中に通知される人はいません。</string>
+    <string name="setting_znc_push_text">ZNC プッシュにメッセージ本文を表示</string>
+    <string name="setting_znc_push_text_desc">既定はオフ。ZNC のプッシュは暗号化できないため、オンにすると本文が ntfy などのプッシュサーバーを経由し、運営者が読めます。そのサーバーを信頼しているか自分で運用している場合だけオンにしてください。その後、ネットワークで「ZNC プッシュを設定」をもう一度選びます。soju のプッシュは暗号化され、常に本文を表示します。</string>
     <string name="links_title">リンク</string>
     <string name="links_empty">まだリンクはありません。投稿されたリンクが新しい順にここに表示されます。</string>
     <string name="links_no_match">一致するリンクはありません。</string>

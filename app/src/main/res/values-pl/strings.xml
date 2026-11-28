@@ -272,6 +272,8 @@
     <string name="dnd_denied">%1$s nie przechodzi już przez Nie przeszkadzać.</string>
     <string name="dnd_list">Przechodzą przez Nie przeszkadzać: %1$s</string>
     <string name="dnd_list_empty">Nikt nie przechodzi przez Nie przeszkadzać.</string>
+    <string name="setting_znc_push_text">Pokazuj treść w powiadomieniach ZNC</string>
+    <string name="setting_znc_push_text_desc">Domyślnie wyłączone. Pusha ZNC nie da się zaszyfrować, więc po włączeniu treść przechodzi przez serwer push, np. ntfy, gdzie jego operator może ją przeczytać. Włącz tylko, jeśli ufasz temu serwerowi lub prowadzisz go sam. Potem w sieci wybierz ponownie Skonfiguruj push ZNC. Push soju jest szyfrowany i zawsze pokazuje treść.</string>
     <string name="links_title">Linki</string>
     <string name="links_empty">Jeszcze brak linków. Publikowane linki pojawią się tu od najnowszych.</string>
     <string name="links_no_match">Brak pasujących linków.</string>

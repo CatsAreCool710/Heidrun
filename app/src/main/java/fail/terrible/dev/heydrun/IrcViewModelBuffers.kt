@@ -1357,9 +1357,13 @@ internal fun IrcViewModel.append(
         speechKind != null && (if (speechKind == "topicjoin") "topic" else speechKind) in readSettings.speechEventsOff -> false
         else -> null
     }
+    // An event only when it is one: a server's or a service's notice has no sender but is a message.
+    // In the server buffer everything is read, as a status window is, the message of the day too.
+    val isEventLine = from == null && splitKey(bufferKey).second != "*server*" &&
+        (speechKind != null || isMotd || isLocal)
     val speaks = isConnAlert || isCommandResult || kindSpeech ?: when (channelPrefsFor(bufferKey).speech) {
-        null -> readsAloud(readSettings, from, isFromMe, false)
-        fail.terrible.dev.heydrun.data.ChannelSpeech.ALL -> readsAloud(readSettings.copy(readMessagesAloud = true), from, isFromMe, false)
+        null -> readsAloud(readSettings, from, isFromMe, false, isEventLine)
+        fail.terrible.dev.heydrun.data.ChannelSpeech.ALL -> readsAloud(readSettings.copy(readMessagesAloud = true), from, isFromMe, false, isEventLine)
         fail.terrible.dev.heydrun.data.ChannelSpeech.MENTIONS -> from != null && !isFromMe && (effectiveHighlight || isPrivate)
         fail.terrible.dev.heydrun.data.ChannelSpeech.OFF -> false
     }

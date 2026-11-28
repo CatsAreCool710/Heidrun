@@ -1742,6 +1742,7 @@
     <string name="vm_status_paused_battery">Paused (battery saver)</string>
     <string name="vm_status_retrying">Retrying to connect…</string>
     <string name="vm_status_connected_to">Connected to %1$s</string>
+    <string name="vm_status_connecting_to">Connecting to %1$s</string>
     <string name="vm_status_disconnected_from">Disconnected from %1$s</string>
     <string name="vm_status_unstable_paused">Unstable - paused %1$s min</string>
     <string name="vm_status_unstable_reconnect">Unstable - reconnect paused</string>

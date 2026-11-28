@@ -1755,6 +1755,7 @@
     <string name="vm_status_paused_battery">Duraklatıldı (pil tasarrufu)</string>
     <string name="vm_status_retrying">Bağlanmak yeniden deneniyor…</string>
     <string name="vm_status_connected_to">Bağlandı: %1$s</string>
+    <string name="vm_status_connecting_to">Bağlanılıyor: %1$s</string>
     <string name="vm_status_disconnected_from">Bağlantı kesildi: %1$s</string>
     <string name="vm_status_unstable_paused">Kararsız - %1$s dakika duraklatıldı</string>
     <string name="vm_status_unstable_reconnect">Kararsız - yeniden bağlanma duraklatıldı</string>

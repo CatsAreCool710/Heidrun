@@ -84,6 +84,18 @@ class ScreenReaderSpeechTest {
     }
 
     @Test
+    fun serverAndServiceNoticesAreMessagesNotEvents() {
+        val on = UiSettings(readMessagesAloud = true, readEventsAloud = false)
+        // A NickServ or server notice has no sender, but is read as a message.
+        assertEquals(true, readsAloud(on, from = null, isFromMe = false, isConnAlert = false, isEvent = false))
+        // Joins, parts and the like wait for events to be read too.
+        assertEquals(false, readsAloud(on, from = null, isFromMe = false, isConnAlert = false, isEvent = true))
+        assertEquals(true, readsAloud(on.copy(readEventsAloud = true), from = null, isFromMe = false, isConnAlert = false, isEvent = true))
+        // With reading aloud off, neither is read.
+        assertEquals(false, readsAloud(on.copy(readMessagesAloud = false), from = null, isFromMe = false, isConnAlert = false, isEvent = false))
+    }
+
+    @Test
     fun repeatedEmojiAreCountedOrLeftOut() {
         val joy = "\uD83D\uDE02"
         val thumb = "\uD83D\uDC4D\uD83C\uDFFD"

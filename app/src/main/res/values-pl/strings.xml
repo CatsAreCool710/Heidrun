@@ -1755,6 +1755,7 @@
     <string name="vm_status_paused_battery">Wstrzymano (oszczędzanie baterii)</string>
     <string name="vm_status_retrying">Ponawianie próby połączenia…</string>
     <string name="vm_status_connected_to">Połączono z %1$s</string>
+    <string name="vm_status_connecting_to">Łączenie z %1$s</string>
     <string name="vm_status_disconnected_from">Rozłączono z %1$s</string>
     <string name="vm_status_unstable_paused">Niestabilne - wstrzymano na %1$s min</string>
     <string name="vm_status_unstable_reconnect">Niestabilne - ponowne łączenie wstrzymane</string>

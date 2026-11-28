@@ -1755,6 +1755,7 @@
     <string name="vm_status_paused_battery">Припинено (енергозбереження)</string>
     <string name="vm_status_retrying">Повторна спроба підключення…</string>
     <string name="vm_status_connected_to">Підключено до %1$s</string>
+    <string name="vm_status_connecting_to">Підключення до %1$s</string>
     <string name="vm_status_disconnected_from">Відключено від %1$s</string>
     <string name="vm_status_unstable_paused">Нестабільно - пауза %1$s хв</string>
     <string name="vm_status_unstable_reconnect">Нестабільно - перепідключення припинено</string>

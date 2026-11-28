@@ -1755,6 +1755,7 @@
     <string name="vm_status_paused_battery">En pause (économiseur de batterie)</string>
     <string name="vm_status_retrying">Nouvelle tentative de connexion…</string>
     <string name="vm_status_connected_to">Connecté à %1$s</string>
+    <string name="vm_status_connecting_to">Connexion à %1$s</string>
     <string name="vm_status_disconnected_from">Déconnecté de %1$s</string>
     <string name="vm_status_unstable_paused">Instable - en pause %1$s min</string>
     <string name="vm_status_unstable_reconnect">Instable - reconnexion en pause</string>

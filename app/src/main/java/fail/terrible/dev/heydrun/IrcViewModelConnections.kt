@@ -955,6 +955,13 @@ internal suspend fun IrcViewModel.connectNetworkInternal(netId: String, force: B
             )
         )
     }
+    // Said at once, as registering can take seconds: on the first attempt, not each retry, and not
+    // with the server buffer on screen, whose own Connecting line is read.
+    if ((reconnectAttempts[netId] ?: 0) == 0 && AppVisibility.isForeground &&
+        !(_state.value.screen == AppScreen.CHAT && _state.value.selectedBuffer == serverKey)
+    ) {
+        speakNow(appContext.getString(R.string.vm_status_connecting_to, networkDisplayName(netId)))
+    }
 
     // Pin the connection to the network it is made on, so a handoff drops the socket promptly
     // and onLost can match it. Never pinned on a VPN, whose Network objects are replaced

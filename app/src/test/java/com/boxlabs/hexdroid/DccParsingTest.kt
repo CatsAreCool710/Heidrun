@@ -20,7 +20,9 @@
 package com.boxlabs.hexdroid
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class DccParsingTest {
@@ -87,5 +89,14 @@ class DccParsingTest {
         assertEquals(1234L, o.token)
         assertEquals(true, o.secure)
         assertEquals(false, o.isPassive)
+    }
+
+    @Test
+    fun offersAreCappedPerSenderAndInAll() {
+        val three = List(3) { "net" to "Eve" }
+        assertTrue(tooManyDccOffers(three, "net", "eve"))
+        assertFalse(tooManyDccOffers(three, "net", "alice"))
+        assertFalse(tooManyDccOffers(three, "other", "eve"))
+        assertTrue(tooManyDccOffers(List(20) { "net" to "n$it" }, "net", "alice"))
     }
 }

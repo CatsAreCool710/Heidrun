@@ -64,6 +64,13 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
             }
 
             val st = _state.value
+            // Offers arrive unasked, each with a sound and a notification: a few waiting per
+            // sender and a few dozen in all, so a flood can't bury the real ones.
+            if (tooManyDccOffers(st.dccOffers.map { it.netId to it.from } + st.dccChatOffers.map { it.netId to it.from }, netId, offer0.from)) {
+                append(bufKey(netId, "*server*"), from = null, doNotify = false,
+                    text = "*** " + appContext.getString(R.string.vm_dcc_offer_dropped, offer0.from))
+                return
+            }
             _state.update { st -> st.copy(dccOffers = st.dccOffers + offer0) }
             playAppSound(AppSound.DCC_OFFER, offer0.from)
 
@@ -174,6 +181,11 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
             // De-dupe by peer + endpoint.
             val exists = st.dccChatOffers.any {
                 it.netId == netId && it.from.equals(offer0.from, ignoreCase = true) && it.ip == offer0.ip && it.port == offer0.port && it.token == offer0.token
+            }
+            if (!exists && tooManyDccOffers(st.dccOffers.map { it.netId to it.from } + st.dccChatOffers.map { it.netId to it.from }, netId, offer0.from)) {
+                append(bufKey(netId, "*server*"), from = null, doNotify = false,
+                    text = "*** " + appContext.getString(R.string.vm_dcc_offer_dropped, offer0.from))
+                return
             }
             if (!exists) {
                 _state.update { st -> st.copy(dccChatOffers = st.dccChatOffers + offer0) }
@@ -535,3 +547,12 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
         else -> Unit
     }
 }
+
+/** Most DCC offers (files and chats) one sender may have waiting, and most waiting in all. */
+internal const val DCC_OFFERS_PER_SENDER = 3
+internal const val DCC_OFFERS_MAX = 20
+
+/** Whether one more offer from [from] on [netId] is past the limits, given those [waiting] as (network, sender). */
+internal fun tooManyDccOffers(waiting: List<Pair<String, String>>, netId: String, from: String): Boolean =
+    waiting.size >= DCC_OFFERS_MAX ||
+        waiting.count { it.first == netId && it.second.equals(from, ignoreCase = true) } >= DCC_OFFERS_PER_SENDER

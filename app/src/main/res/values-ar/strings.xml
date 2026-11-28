@@ -2356,6 +2356,7 @@
     <string name="vm_dcc_auto_accept_on">‏سيتم الآن قبول ملفات DCC من %1$s تلقائياً</string>
     <string name="vm_dcc_auto_accept_off">‏لم تعد ملفات DCC من %1$s تُقبل تلقائياً</string>
     <string name="vm_dcc_auto_accepted">‏يتم قبول %2$s من %1$s تلقائياً</string>
+    <string name="vm_dcc_offer_dropped">تم تجاهل عرض DCC من %1$s: هناك عروض كثيرة بانتظارك.</string>
 
     <!-- Trusted senders screen (DCC auto-accept list). -->
     <string name="dcc_trusted_title">‏المرسلون الموثوقون</string>

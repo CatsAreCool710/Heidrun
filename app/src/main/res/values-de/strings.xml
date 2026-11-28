@@ -2356,6 +2356,7 @@
     <string name="vm_dcc_auto_accept_on">DCC-Dateien von %1$s werden jetzt automatisch angenommen</string>
     <string name="vm_dcc_auto_accept_off">DCC-Dateien von %1$s werden nicht mehr automatisch angenommen</string>
     <string name="vm_dcc_auto_accepted">%2$s von %1$s wird automatisch angenommen</string>
+    <string name="vm_dcc_offer_dropped">DCC-Angebot von %1$s ignoriert: Es warten schon zu viele.</string>
 
     <!-- Trusted senders screen (DCC auto-accept list). -->
     <string name="dcc_trusted_title">Vertrauenswürdige Absender</string>

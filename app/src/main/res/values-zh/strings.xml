@@ -2356,6 +2356,7 @@
     <string name="vm_dcc_auto_accept_on">现在会自动接受 %1$s 的 DCC 文件</string>
     <string name="vm_dcc_auto_accept_off">不再自动接受 %1$s 的 DCC 文件</string>
     <string name="vm_dcc_auto_accepted">正在自动接受 %1$s 的 %2$s</string>
+    <string name="vm_dcc_offer_dropped">已忽略来自 %1$s 的 DCC 邀请：等待中的邀请太多。</string>
 
     <!-- Trusted senders screen (DCC auto-accept list). -->
     <string name="dcc_trusted_title">信任的发送者</string>

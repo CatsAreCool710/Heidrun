@@ -413,7 +413,7 @@ internal fun ChatComposer(
                                     // conversation tabs under it are named alone.
                                     if (isServerTab) {
                                         val conText = connectionDescription(con?.connected == true, con?.connecting == true)
-                                        Box(Modifier.size(8.dp).clip(CircleShape).background(dot).semantics { contentDescription = conText })
+                                        ConnectionDot(con?.connected == true, con?.connecting == true, dot, conText)
                                         networkIconOf(keyNet)?.let { iconUrl ->
                                             var sbmp by remember(iconUrl) { mutableStateOf(RemoteImage.cached(iconUrl)) }
                                             LaunchedEffect(iconUrl) { if (sbmp == null) sbmp = RemoteImage.fetch(iconUrl) }

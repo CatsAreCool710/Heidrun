@@ -535,7 +535,7 @@ fun BufferRow(
                                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                                     modifier = Modifier.clearAndSetSemantics { contentDescription = tabSpoken },
                                 ) {
-                                    Box(Modifier.size(8.dp).clip(CircleShape).background(dot).semantics { contentDescription = conText })
+                                    ConnectionDot(con?.connected == true, con?.connecting == true, dot, conText)
                                     networkIconOf(net.id)?.let { iconUrl ->
                                         var tbmp by remember(iconUrl) { mutableStateOf(RemoteImage.cached(iconUrl)) }
                                         LaunchedEffect(iconUrl) { if (tbmp == null) tbmp = RemoteImage.fetch(iconUrl) }

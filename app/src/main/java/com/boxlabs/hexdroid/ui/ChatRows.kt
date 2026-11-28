@@ -20,6 +20,7 @@ package com.boxlabs.hexdroid.ui
 
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
 import androidx.compose.foundation.layout.Arrangement
@@ -31,6 +32,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DragHandle
@@ -52,6 +54,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.pluralStringResource
@@ -397,4 +400,19 @@ internal fun nickModeName(prefix: Char?): String? = when (prefix) {
     '%' -> stringResource(R.string.nick_mode_halfop)
     '+' -> stringResource(R.string.nick_mode_voice)
     else -> null
+}
+
+/**
+ * A network's connection as a dot that differs in shape as well as [color], so it can be told
+ * without colour: filled when connected, a ring while connecting, a small square when not.
+ * Read as [spoken].
+ */
+@Composable
+internal fun ConnectionDot(connected: Boolean, connecting: Boolean, color: androidx.compose.ui.graphics.Color, spoken: String) {
+    val m = Modifier.semantics { contentDescription = spoken }
+    when {
+        connected -> Box(m.size(8.dp).clip(CircleShape).background(color))
+        connecting -> Box(m.size(8.dp).border(2.dp, color, CircleShape))
+        else -> Box(m.size(7.dp).clip(RoundedCornerShape(1.dp)).background(color))
+    }
 }

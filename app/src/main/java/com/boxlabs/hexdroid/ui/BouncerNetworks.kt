@@ -432,8 +432,8 @@ private fun BouncerNetworkDialog(
                 Row(
                     Modifier
                         .fillMaxWidth()
-                        .toggleable(value = tls, onValueChange = { tls = it }, role = Role.Switch)
                         .focusHighlight(RoundedCornerShape(8.dp))
+                        .toggleable(value = tls, onValueChange = { tls = it }, role = Role.Switch)
                         .padding(vertical = 4.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
@@ -487,8 +487,8 @@ private fun BouncerNetworkDialog(
                     Row(
                         Modifier
                             .fillMaxWidth()
-                            .toggleable(value = importAfter, onValueChange = { importAfter = it }, role = Role.Checkbox)
                             .focusHighlight(RoundedCornerShape(8.dp))
+                            .toggleable(value = importAfter, onValueChange = { importAfter = it }, role = Role.Checkbox)
                             .padding(vertical = 4.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
@@ -542,8 +542,8 @@ private fun DeleteBouncerNetworkDialog(
                     Row(
                         Modifier
                             .fillMaxWidth()
-                            .toggleable(value = alsoProfile, onValueChange = { alsoProfile = it }, role = Role.Checkbox)
                             .focusHighlight(RoundedCornerShape(8.dp))
+                            .toggleable(value = alsoProfile, onValueChange = { alsoProfile = it }, role = Role.Checkbox)
                             .padding(vertical = 4.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {

@@ -220,8 +220,8 @@ private fun ChoiceRow(label: String, selected: Boolean, onSelect: () -> Unit) {
     Row(
         Modifier
             .fillMaxWidth()
-            .selectable(selected = selected, onClick = onSelect, role = Role.RadioButton)
             .focusHighlight(RoundedCornerShape(8.dp))
+            .selectable(selected = selected, onClick = onSelect, role = Role.RadioButton)
             .padding(vertical = 2.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {

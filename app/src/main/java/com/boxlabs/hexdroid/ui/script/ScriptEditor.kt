@@ -305,14 +305,14 @@ internal fun ScriptEditorScreen(
                     verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
-                    OutlinedTextField(
+                    KitField(
                         value = query,
                         onValueChange = { query = it },
-                        label = { Text(stringResource(R.string.editor_find_label)) },
-                        singleLine = true,
-                        keyboardOptions = KeyboardOptions(autoCorrectEnabled = false, imeAction = ImeAction.Search),
-                        keyboardActions = androidx.compose.foundation.text.KeyboardActions(onSearch = { find(true) }),
+                        label = stringResource(R.string.editor_find_label),
                         modifier = Modifier.weight(1f).tvInitialFocus(),
+                        kind = FieldKind.PLAIN,
+                        imeAction = ImeAction.Search,
+                        onImeAction = { find(true) },
                     )
                     KitButton(label = stringResource(R.string.editor_previous), onClick = { find(false) }, style = ButtonStyle.TEXT)
                     KitButton(label = stringResource(R.string.editor_next), onClick = { find(true) }, style = ButtonStyle.TEXT)

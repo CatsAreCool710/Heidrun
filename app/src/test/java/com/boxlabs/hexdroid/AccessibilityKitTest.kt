@@ -76,11 +76,9 @@ class AccessibilityKitTest {
         "ui/WelcomeScreen.kt" to 1, "ui/script/ScriptsScreen.kt" to 2,
     )
     private val rawFields = mapOf(
-        "ui/EncryptionDialog.kt" to 4, "ui/FloatingChat.kt" to 1, "ui/KitFields.kt" to 1, "ui/KitRows.kt" to 1,
-        "ui/ListScreen.kt" to 2, "ui/LogSearchDialog.kt" to 1, "ui/NetworkEditScreen.kt" to 7, "ui/RegistrationDialog.kt" to 3,
-        "ui/SettingsChat.kt" to 1, "ui/SettingsIrc.kt" to 3, "ui/SettingsNotifications.kt" to 1, "ui/SettingsParts.kt" to 2,
-        "ui/SettingsPrivacy.kt" to 2, "ui/SettingsScreen.kt" to 1, "ui/WelcomeScreen.kt" to 1, "ui/script/ScriptEditor.kt" to 1,
-        "ui/script/ScriptsScreen.kt" to 1,
+        "ui/KitFields.kt" to 1, "ui/KitRows.kt" to 1,  // the kit's own
+        "ui/FloatingChat.kt" to 1,                   // the floating window's compact message box
+        "ui/SettingsParts.kt" to 1,                  // NumberSettingField, a shared field of its own
     )
 
     private fun atMost(allowed: Map<String, Int>, found: Map<String, Int>): List<String> =

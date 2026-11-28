@@ -338,12 +338,14 @@ private fun PasteDialog(ext: String, onDismiss: () -> Unit, onConfirm: (String, 
             required = true,
             error = if (tried && name.isBlank()) nameMissing else null,
         )
-        OutlinedTextField(
-            body, { body = it }, label = { Text(stringResource(R.string.kit_required, sourceLabel)) },
-            modifier = Modifier.fillMaxWidth().height(220.dp)
-                .then(if (tried && body.isBlank()) Modifier.semantics { error(sourceMissing) } else Modifier),
-            isError = tried && body.isBlank(),
-            supportingText = if (tried && body.isBlank()) ({ Text(sourceMissing) }) else null,
+        KitField(
+            value = body,
+            onValueChange = { body = it },
+            label = sourceLabel,
+            modifier = Modifier.height(220.dp),
+            required = true,
+            error = if (tried && body.isBlank()) sourceMissing else null,
+            singleLine = false,
             textStyle = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
         )
     }

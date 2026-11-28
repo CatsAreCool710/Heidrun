@@ -14,6 +14,7 @@ Heydrun's first release under its own name: HexDroid, taken rather too far for s
 ### Screen readers and braille
 - With events read aloud, each kind (joins, parts, quits, nick changes, topics, kicks, modes) can be on or off, and Read the topic when you join reads a channel's topic and who set it as you join.
 - Ctrl+Shift+Space reads the reviewed message again and Ctrl+Shift+C copies it. Go to newest is now Ctrl+Shift+J and Review the newest Ctrl+Shift+N, off keys the screen reader and text editing use. Stop speaking interrupts the screen reader too.
+- Reactions have sounds and vibrations of their own, someone reacting to your message and your own reaction, each with its own switches. Reactions to your messages, under Notifications, off by default, also notifies you and has the screen reader say it.
 - A notice a person sends you notifies as a private message does; a service's, a bouncer's, the server's and a bot's don't.
 - Notify for every message, in a channel's settings, notifies for all of its messages, in a Channel messages category of their own; muting still wins.
 - A reply to one of your messages counts as a mention, so it notifies and sounds as one, even without your nick in it.

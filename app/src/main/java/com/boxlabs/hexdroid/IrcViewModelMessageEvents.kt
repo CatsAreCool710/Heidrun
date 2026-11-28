@@ -310,7 +310,7 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
                 r?.text ?: ev.text
             } else ev.text
             val highlight = if (fromMe) false else
-                isHighlight(netId, shownText, ev.isPrivate, targetKey) || repliesToMine(netId, targetKey, ev.replyToMsgId)
+                isHighlight(netId, shownText, ev.isPrivate, targetKey) || isMyMessage(netId, targetKey, ev.replyToMsgId)
             if (!ev.isPrivate && isChannelOnNet(netId, splitKey(targetKey).second)) {
                 noteChannelSpeaker(netId, targetKey, ev.from, ev.timeMs)
             }

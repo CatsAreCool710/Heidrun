@@ -201,6 +201,8 @@
     <string name="setting_sound_invite">Приглашения</string>
     <string name="setting_sound_kicked">Вас выгнали</string>
     <string name="setting_sound_dcc_offer">Предложения файлов и чатов</string>
+    <string name="setting_sound_reacted">Реакции на вас</string>
+    <string name="setting_sound_own_reaction">Ваши реакции</string>
     <string name="setting_sound_nick">Смена ников</string>
     <string name="setting_sound_topic">Смена темы</string>
     <string name="announce_mention">%1$s в %2$s: %3$s</string>
@@ -358,6 +360,9 @@
     <string name="notif_group_in_app">Пока Heydrun открыт</string>
     <string name="setting_notify_highlights">Упоминания и слова подсветки</string>
     <string name="setting_notify_pm">Личные сообщения</string>
+    <string name="setting_notify_reactions">Реакции на ваши сообщения</string>
+    <string name="setting_notify_reactions_desc">Сообщает, когда кто-то реагирует на написанное вами.</string>
+    <string name="reaction_to_you">%1$s отреагировал(а) %2$s на ваше сообщение</string>
     <string name="setting_repeat_alerts">Повторять оповещения</string>
     <string name="setting_repeat_alerts_desc">Если упоминание или личное сообщение остаётся непрочитанным, оповещать снова каждые 2 минуты, пока Heydrun не на экране. Прочтение, смахивание или отключение звука прекращает повторы.</string>
     <string name="repeat_never">Никогда</string>
@@ -2596,6 +2601,7 @@
     <string name="notif_channel_errors">Ошибки</string>
     <string name="notif_channel_errors_desc">Ошибки сервера и соединения, для сетей, где вы их включили.</string>
     <string name="notif_channel_scripts">Скрипты</string>
+    <string name="notif_channel_reactions">Реакции на вас</string>
     <string name="notif_channel_channel_messages">Сообщения каналов</string>
     <string name="notif_channel_scripts_desc">Уведомления, которые ваши скрипты отправляют командой notify.</string>
     <string name="notif_channel_group_networks">Сети</string>

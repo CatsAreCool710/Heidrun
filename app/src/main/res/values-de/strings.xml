@@ -201,6 +201,8 @@
     <string name="setting_sound_invite">Einladungen</string>
     <string name="setting_sound_kicked">Du wirst gekickt</string>
     <string name="setting_sound_dcc_offer">Datei- und Chatangebote</string>
+    <string name="setting_sound_reacted">Reaktionen auf dich</string>
+    <string name="setting_sound_own_reaction">Deine Reaktionen</string>
     <string name="setting_sound_nick">Nickänderungen</string>
     <string name="setting_sound_topic">Themenänderungen</string>
     <string name="announce_mention">%1$s in %2$s: %3$s</string>
@@ -358,6 +360,9 @@
     <string name="notif_group_in_app">Während Heydrun offen ist</string>
     <string name="setting_notify_highlights">Erwähnungen und Hervorhebungswörter</string>
     <string name="setting_notify_pm">Private Nachrichten</string>
+    <string name="setting_notify_reactions">Reaktionen auf deine Nachrichten</string>
+    <string name="setting_notify_reactions_desc">Sagt dir, wenn jemand auf etwas reagiert, das du geschrieben hast.</string>
+    <string name="reaction_to_you">%1$s hat mit %2$s auf deine Nachricht reagiert</string>
     <string name="setting_repeat_alerts">Hinweise wiederholen</string>
     <string name="setting_repeat_alerts_desc">Bleibt eine Erwähnung oder private Nachricht ungelesen, alle 2 Minuten erneut hinweisen, solange Heydrun nicht angezeigt wird. Lesen, Wegwischen oder Stummschalten beendet die Wiederholungen.</string>
     <string name="repeat_never">Nie</string>
@@ -2596,6 +2601,7 @@
     <string name="notif_channel_errors">Fehler</string>
     <string name="notif_channel_errors_desc">Server- und Verbindungsfehler, für Netzwerke, in denen du sie eingeschaltet hast.</string>
     <string name="notif_channel_scripts">Skripte</string>
+    <string name="notif_channel_reactions">Reaktionen auf dich</string>
     <string name="notif_channel_channel_messages">Kanalnachrichten</string>
     <string name="notif_channel_scripts_desc">Benachrichtigungen, die deine Skripte mit notify senden.</string>
     <string name="notif_channel_group_networks">Netzwerke</string>

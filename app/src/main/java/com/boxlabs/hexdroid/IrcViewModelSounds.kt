@@ -56,7 +56,7 @@ internal fun IrcViewModel.appSoundForOther(sound: AppSound, detail: String? = nu
 private val CAPTIONED = setOf(
     AppSound.MENTION, AppSound.HIGHLIGHT, AppSound.PRIVATE, AppSound.JOIN, AppSound.PART, AppSound.QUIT, AppSound.TYPING,
     AppSound.NOTIFY_ONLINE, AppSound.NOTIFY_OFFLINE, AppSound.INVITE, AppSound.KICKED, AppSound.DCC_OFFER,
-    AppSound.NICK, AppSound.TOPIC, AppSound.CONNECTED, AppSound.DISCONNECTED,
+    AppSound.NICK, AppSound.TOPIC, AppSound.CONNECTED, AppSound.DISCONNECTED, AppSound.REACTED,
 )
 
 /**

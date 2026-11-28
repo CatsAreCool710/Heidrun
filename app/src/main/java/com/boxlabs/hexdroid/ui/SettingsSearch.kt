@@ -224,6 +224,8 @@ val SETTINGS_SEARCH_INDEX: List<SettingsSearchEntry> = listOf(
         keywords = "notification highlight ping mention"),
     SettingsSearchEntry(R.string.setting_notify_pm, SettingsCategory.NOTIFICATIONS,
         keywords = "notification private message query pm"),
+    SettingsSearchEntry(R.string.setting_notify_reactions, SettingsCategory.NOTIFICATIONS,
+        keywords = "notification reaction react emoji"),
     SettingsSearchEntry(R.string.setting_repeat_alerts, SettingsCategory.NOTIFICATIONS,
         descRes = R.string.setting_repeat_alerts_desc, keywords = "repeat remind reminder again unread"),
     SettingsSearchEntry(R.string.setting_bubbles, SettingsCategory.NOTIFICATIONS,

@@ -201,6 +201,8 @@
     <string name="setting_sound_invite">Davetler</string>
     <string name="setting_sound_kicked">Atıldığınızda</string>
     <string name="setting_sound_dcc_offer">Dosya ve sohbet teklifleri</string>
+    <string name="setting_sound_reacted">Sana tepkiler</string>
+    <string name="setting_sound_own_reaction">Tepkilerin</string>
     <string name="setting_sound_nick">Takma ad değişiklikleri</string>
     <string name="setting_sound_topic">Konu değişiklikleri</string>
     <string name="announce_mention">%2$s içinde %1$s: %3$s</string>
@@ -358,6 +360,9 @@
     <string name="notif_group_in_app">Heydrun açıkken</string>
     <string name="setting_notify_highlights">Bahsedilmeler ve vurgu sözcükleri</string>
     <string name="setting_notify_pm">Özel mesajlar</string>
+    <string name="setting_notify_reactions">Mesajlarına tepkiler</string>
+    <string name="setting_notify_reactions_desc">Yazdığın bir şeye biri tepki verdiğinde haber verir.</string>
+    <string name="reaction_to_you">%1$s mesajına %2$s ile tepki verdi</string>
     <string name="setting_repeat_alerts">Uyarıları yinele</string>
     <string name="setting_repeat_alerts_desc">Bir bahsedilme ya da özel mesaj okunmadan kalırsa, Heydrun ekranda değilken her 2 dakikada bir yeniden uyar. Okumak, kapatmak ya da sessize almak yinelemeyi durdurur.</string>
     <string name="repeat_never">Hiçbir zaman</string>
@@ -2596,6 +2601,7 @@
     <string name="notif_channel_errors">Hatalar</string>
     <string name="notif_channel_errors_desc">Sunucu ve bağlantı hataları, açtığınız ağlar için.</string>
     <string name="notif_channel_scripts">Betikler</string>
+    <string name="notif_channel_reactions">Sana tepkiler</string>
     <string name="notif_channel_channel_messages">Kanal mesajları</string>
     <string name="notif_channel_scripts_desc">Betiklerinizin notify ile gönderdiği bildirimler.</string>
     <string name="notif_channel_group_networks">Ağlar</string>

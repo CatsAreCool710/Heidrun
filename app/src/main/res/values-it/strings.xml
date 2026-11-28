@@ -201,6 +201,8 @@
     <string name="setting_sound_invite">Inviti</string>
     <string name="setting_sound_kicked">Vieni espulso</string>
     <string name="setting_sound_dcc_offer">Offerte di file e chat</string>
+    <string name="setting_sound_reacted">Reazioni a te</string>
+    <string name="setting_sound_own_reaction">Le tue reazioni</string>
     <string name="setting_sound_nick">Cambi di nick</string>
     <string name="setting_sound_topic">Cambi di argomento</string>
     <string name="announce_mention">%1$s in %2$s: %3$s</string>
@@ -358,6 +360,9 @@
     <string name="notif_group_in_app">Con Heydrun aperto</string>
     <string name="setting_notify_highlights">Menzioni e parole evidenziate</string>
     <string name="setting_notify_pm">Messaggi privati</string>
+    <string name="setting_notify_reactions">Reazioni ai tuoi messaggi</string>
+    <string name="setting_notify_reactions_desc">Ti avvisa quando qualcuno reagisce a qualcosa che hai scritto.</string>
+    <string name="reaction_to_you">%1$s ha reagito con %2$s al tuo messaggio</string>
     <string name="setting_repeat_alerts">Ripeti avvisi</string>
     <string name="setting_repeat_alerts_desc">Se una menzione o un messaggio privato resta non letto, avvisa di nuovo ogni 2 minuti finché Heydrun non è sullo schermo. Leggerlo, chiuderlo o silenziarlo ferma le ripetizioni.</string>
     <string name="repeat_never">Mai</string>
@@ -2596,6 +2601,7 @@
     <string name="notif_channel_errors">Errori</string>
     <string name="notif_channel_errors_desc">Errori del server e di connessione, per le reti in cui li hai attivati.</string>
     <string name="notif_channel_scripts">Script</string>
+    <string name="notif_channel_reactions">Reazioni a te</string>
     <string name="notif_channel_channel_messages">Messaggi dei canali</string>
     <string name="notif_channel_scripts_desc">Notifiche che i tuoi script pubblicano con notify.</string>
     <string name="notif_channel_group_networks">Reti</string>

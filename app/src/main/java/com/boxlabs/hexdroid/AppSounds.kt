@@ -49,6 +49,8 @@ enum class AppSound(val res: Int, val toggle: String, val labelRes: Int) {
     INVITE(R.raw.snd_invite, "INVITE", R.string.setting_sound_invite),
     KICKED(R.raw.snd_kicked, "KICKED", R.string.setting_sound_kicked),
     DCC_OFFER(R.raw.snd_dcc_offer, "DCC_OFFER", R.string.setting_sound_dcc_offer),
+    REACTED(R.raw.snd_reacted, "REACTED", R.string.setting_sound_reacted),
+    OWN_REACTION(R.raw.snd_own_reaction, "OWN_REACTION", R.string.setting_sound_own_reaction),
     NICK(R.raw.snd_nick, "NICK", R.string.setting_sound_nick),
     TOPIC(R.raw.snd_topic, "TOPIC", R.string.setting_sound_topic),
     CONNECTED(R.raw.snd_connected, "CONNECTED", R.string.setting_sound_connected),

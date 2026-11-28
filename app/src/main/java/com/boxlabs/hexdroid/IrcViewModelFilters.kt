@@ -96,12 +96,12 @@ internal fun IrcViewModel.isHighlight(netId: String, text: String, isPrivate: Bo
     highlightKind(netId, text, isPrivate, bufferKey) != null
 
 /**
- * Whether a message replying to [replyToMsgId] in [bufferKey] answers one of yours, so it counts
- * as a mention without your nick in it, as a reply does in Discord and Element.
+ * Whether [msgId] names one of your messages loaded in [bufferKey]: a reply to it counts as a
+ * mention, as a reply does in Discord and Element, and a reaction to it can notify.
  */
-internal fun IrcViewModel.repliesToMine(netId: String, bufferKey: String, replyToMsgId: String?): Boolean {
-    if (replyToMsgId == null) return false
-    val original = _state.value.buffers[bufferKey]?.messages?.lastOrNull { it.msgId == replyToMsgId } ?: return false
+internal fun IrcViewModel.isMyMessage(netId: String, bufferKey: String, msgId: String?): Boolean {
+    if (msgId == null) return false
+    val original = _state.value.buffers[bufferKey]?.messages?.lastOrNull { it.msgId == msgId } ?: return false
     return isMyNick(netId, original.from)
 }
 

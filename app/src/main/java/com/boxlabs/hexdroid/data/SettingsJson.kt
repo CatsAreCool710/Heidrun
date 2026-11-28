@@ -170,6 +170,7 @@ internal object SettingsJson {
                 notificationsEnabled = o.optBoolean("notificationsEnabled", true),
                 notifyOnHighlights = o.optBoolean("notifyOnHighlights", true),
                 notifyOnPrivateMessages = o.optBoolean("notifyOnPrivateMessages", true),
+                notifyOnReactions = o.optBoolean("notifyOnReactions", false),
                 showConnectionStatusNotification = o.optBoolean("showConnectionStatusNotification", true),
                 keepAliveInBackground = o.optBoolean("keepAliveInBackground", true),
                 webPushEnabled = o.optBoolean("webPushEnabled", false),
@@ -396,6 +397,7 @@ internal object SettingsJson {
         o.put("notificationsEnabled", s.notificationsEnabled)
         o.put("notifyOnHighlights", s.notifyOnHighlights)
         o.put("notifyOnPrivateMessages", s.notifyOnPrivateMessages)
+        o.put("notifyOnReactions", s.notifyOnReactions)
         o.put("showConnectionStatusNotification", s.showConnectionStatusNotification)
         o.put("keepAliveInBackground", s.keepAliveInBackground)
         o.put("webPushEnabled", s.webPushEnabled)

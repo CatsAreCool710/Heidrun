@@ -201,6 +201,8 @@
     <string name="setting_sound_invite">Meghívások</string>
     <string name="setting_sound_kicked">Kirúgnak</string>
     <string name="setting_sound_dcc_offer">Fájl- és csevegésajánlatok</string>
+    <string name="setting_sound_reacted">Reakciók rád</string>
+    <string name="setting_sound_own_reaction">A reakcióid</string>
     <string name="setting_sound_nick">Becenévváltások</string>
     <string name="setting_sound_topic">Témaváltások</string>
     <string name="announce_mention">%1$s itt: %2$s: %3$s</string>
@@ -358,6 +360,9 @@
     <string name="notif_group_in_app">Amíg a Heydrun nyitva van</string>
     <string name="setting_notify_highlights">Említések és kiemelő szavak</string>
     <string name="setting_notify_pm">Privát üzenetek</string>
+    <string name="setting_notify_reactions">Reakciók az üzeneteidre</string>
+    <string name="setting_notify_reactions_desc">Szól, ha valaki reagál valamire, amit írtál.</string>
+    <string name="reaction_to_you">%1$s ezzel reagált az üzenetedre: %2$s</string>
     <string name="setting_repeat_alerts">Riasztások ismétlése</string>
     <string name="setting_repeat_alerts_desc">Ha egy említés vagy privát üzenet olvasatlan marad, 2 percenként újra riaszt, amíg a Heydrun nincs a képernyőn. Elolvasása, elvetése vagy némítása leállítja az ismétlést.</string>
     <string name="repeat_never">Soha</string>
@@ -2596,6 +2601,7 @@
     <string name="notif_channel_errors">Hibák</string>
     <string name="notif_channel_errors_desc">Szerver- és kapcsolati hibák azokon a hálózatokon, ahol bekapcsoltad őket.</string>
     <string name="notif_channel_scripts">Szkriptek</string>
+    <string name="notif_channel_reactions">Reakciók rád</string>
     <string name="notif_channel_channel_messages">Csatornaüzenetek</string>
     <string name="notif_channel_scripts_desc">Értesítések, amelyeket a szkriptjeid a notify paranccsal küldenek.</string>
     <string name="notif_channel_group_networks">Hálózatok</string>

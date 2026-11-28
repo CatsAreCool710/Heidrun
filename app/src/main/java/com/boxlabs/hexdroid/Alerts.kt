@@ -52,6 +52,8 @@ internal enum class AlertEvent(
     INVITED(AppSound.INVITE, "hexdroid_alert_invited", R.string.notif_channel_invites, R.raw.snd_invite, NotificationCompat.CATEGORY_SOCIAL),
     NOTIFY_ONLINE(AppSound.NOTIFY_ONLINE, "hexdroid_alert_notify_online", R.string.notif_channel_notify_online, R.raw.snd_notify_online, NotificationCompat.CATEGORY_SOCIAL),
     NOTIFY_OFFLINE(AppSound.NOTIFY_OFFLINE, "hexdroid_alert_notify_offline", R.string.notif_channel_notify_offline, R.raw.snd_notify_offline, NotificationCompat.CATEGORY_SOCIAL),
+    // Someone reacting to your message, with its own sound.
+    REACTED(AppSound.REACTED, "hexdroid_alert_reactions", R.string.notif_channel_reactions, R.raw.snd_reacted, NotificationCompat.CATEGORY_SOCIAL),
     // The Transfers screen shows a failure in the app; in the background it notifies.
     TRANSFER_FAILED(null, "hexdroid_alert_transfer_failed", R.string.notif_channel_transfer_failed, R.raw.snd_disconnected, NotificationCompat.CATEGORY_ERROR),
 }

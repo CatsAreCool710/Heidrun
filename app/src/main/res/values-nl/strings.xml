@@ -201,6 +201,8 @@
     <string name="setting_sound_invite">Uitnodigingen</string>
     <string name="setting_sound_kicked">Je wordt gekickt</string>
     <string name="setting_sound_dcc_offer">Bestands- en chataanbiedingen</string>
+    <string name="setting_sound_reacted">Reacties op jou</string>
+    <string name="setting_sound_own_reaction">Je reacties</string>
     <string name="setting_sound_nick">Nickwijzigingen</string>
     <string name="setting_sound_topic">Onderwerpwijzigingen</string>
     <string name="announce_mention">%1$s in %2$s: %3$s</string>
@@ -358,6 +360,9 @@
     <string name="notif_group_in_app">Terwijl Heydrun open is</string>
     <string name="setting_notify_highlights">Vermeldingen en markeerwoorden</string>
     <string name="setting_notify_pm">Privéberichten</string>
+    <string name="setting_notify_reactions">Reacties op je berichten</string>
+    <string name="setting_notify_reactions_desc">Laat het weten als iemand reageert op iets wat je schreef.</string>
+    <string name="reaction_to_you">%1$s reageerde met %2$s op je bericht</string>
     <string name="setting_repeat_alerts">Meldingen herhalen</string>
     <string name="setting_repeat_alerts_desc">Blijft een vermelding of privébericht ongelezen, dan elke 2 minuten opnieuw melden zolang Heydrun niet op het scherm staat. Lezen, wegvegen of dempen stopt het herhalen.</string>
     <string name="repeat_never">Nooit</string>
@@ -2596,6 +2601,7 @@
     <string name="notif_channel_errors">Fouten</string>
     <string name="notif_channel_errors_desc">Server- en verbindingsfouten, voor netwerken waar je ze hebt aangezet.</string>
     <string name="notif_channel_scripts">Scripts</string>
+    <string name="notif_channel_reactions">Reacties op jou</string>
     <string name="notif_channel_channel_messages">Kanaalberichten</string>
     <string name="notif_channel_scripts_desc">Meldingen die je scripts met notify plaatsen.</string>
     <string name="notif_channel_group_networks">Netwerken</string>

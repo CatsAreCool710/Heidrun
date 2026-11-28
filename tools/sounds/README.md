@@ -20,6 +20,12 @@ so it builds without SoX:
     python tools/sounds/render_highlight.py <folder>
     python tools/sounds/levels.py <folder> apply -14 -1 phone
 
+Reactions are Heydrun's own as well, also plain Python: someone reacting to your message is two
+soft plucked bell tones a fifth apart, rising, and your own reaction one shorter, lower pluck:
+
+    python tools/sounds/render_reactions.py <folder>
+    python tools/sounds/levels.py <folder> apply -14 -1 phone
+
 To rebuild them, with SoX installed:
 
     sh tools/sounds/render_irssi_sounds.sh app/src/main/res/raw

@@ -92,6 +92,10 @@ internal class AppHaptics(context: Context) {
             AppSound.INVITE -> listOf(Pulse(60, 1f, 60, spin), Pulse(60, 1f, 60, spin), Pulse(40, 1f, primitive = click))
             // Kicked yourself: three heavy thuds, the most insistent.
             AppSound.KICKED -> listOf(Pulse(100, 1f, 80, thud), Pulse(100, 1f, 80, thud), Pulse(100, 1f, primitive = thud))
+            // Someone reacting to yours: a knock, then a quick rise, as the sound's rising pair.
+            AppSound.REACTED -> listOf(Pulse(40, 0.8f, 60, click), Pulse(50, 1f, primitive = rise))
+            // Your own reaction: one light knock.
+            AppSound.OWN_REACTION -> listOf(Pulse(30, 0.6f, primitive = click))
             // A file or chat offer: a knock, a swirl, a knock.
             AppSound.DCC_OFFER -> listOf(Pulse(40, 1f, 80, click), Pulse(60, 0.7f, 80, spin), Pulse(40, 1f, primitive = click))
             // Frequent, so light: a nick change swirls, a topic change swells.

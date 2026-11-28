@@ -473,7 +473,24 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
                 timeMs = ev.timeMs,
                 isHistory = ev.isHistory,
             )
-            if (applyReaction(bufKey, reaction) != ReactionResult.MISSING) return
+            val applied = applyReaction(bufKey, reaction)
+            // Someone else reacting to your message: its sound and vibration while Heydrun is
+            // open, as their switches have them. Said and notified only with Reactions to your
+            // messages on, as Signal and WhatsApp offer it.
+            if (applied == ReactionResult.ATTACHED && ev.adding && !ev.isHistory &&
+                !isMyNick(netId, ev.fromNick) && isMyMessage(netId, bufKey, ev.msgId)
+            ) {
+                val said = appContext.getString(R.string.reaction_to_you, ev.fromNick, ev.reaction)
+                if (_state.value.settings.notifyOnReactions) {
+                    if (AppVisibility.isForeground) speakNow(said)
+                    alert(AlertEvent.REACTED, netId, title = splitKey(bufKey).second, text = said,
+                        key = "${ev.msgId}|${ev.reaction}|${ev.fromNick}", buffer = splitKey(bufKey).second,
+                        detail = ev.fromNick)
+                } else {
+                    playAppSound(AppSound.REACTED, ev.fromNick)
+                }
+            }
+            if (applied != ReactionResult.MISSING) return
             // The message is not loaded. Fetch it, then attach; say it in words only if
             // it cannot be found.
             if (reaction.parentId != null && queueReaction(bufKey, reaction)) return

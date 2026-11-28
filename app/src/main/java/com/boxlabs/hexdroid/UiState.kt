@@ -408,6 +408,8 @@ data class UiSettings(
     val notificationsEnabled: Boolean = true,
     val notifyOnHighlights: Boolean = true,
     val notifyOnPrivateMessages: Boolean = true,
+    /** Someone reacting to one of your messages alerts you. */
+    val notifyOnReactions: Boolean = false,
     val showConnectionStatusNotification: Boolean = true,
     val keepAliveInBackground: Boolean = true,
     /**

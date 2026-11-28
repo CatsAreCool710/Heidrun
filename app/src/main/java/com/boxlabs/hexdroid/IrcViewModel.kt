@@ -1348,6 +1348,7 @@ class IrcViewModel(
         val (netId, bufferName) = splitKey(key)
         val rt = runtimes[netId] ?: return
         viewModelScope.launch { rt.client.sendReaction(bufferName, msgId, emoji, remove) }
+        if (!remove) playAppSound(AppSound.OWN_REACTION)
     }
 
     /**

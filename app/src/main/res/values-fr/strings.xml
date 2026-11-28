@@ -201,6 +201,8 @@
     <string name="setting_sound_invite">Invitations</string>
     <string name="setting_sound_kicked">Vous êtes expulsé</string>
     <string name="setting_sound_dcc_offer">Offres de fichiers et de discussion</string>
+    <string name="setting_sound_reacted">Réactions à vos messages</string>
+    <string name="setting_sound_own_reaction">Vos réactions</string>
     <string name="setting_sound_nick">Changements de pseudo</string>
     <string name="setting_sound_topic">Changements de sujet</string>
     <string name="announce_mention">%1$s dans %2$s : %3$s</string>
@@ -358,6 +360,9 @@
     <string name="notif_group_in_app">Quand Heydrun est ouvert</string>
     <string name="setting_notify_highlights">Mentions et mots de surlignage</string>
     <string name="setting_notify_pm">Messages privés</string>
+    <string name="setting_notify_reactions">Réactions à vos messages</string>
+    <string name="setting_notify_reactions_desc">Vous prévient quand quelqu\'un réagit à ce que vous avez écrit.</string>
+    <string name="reaction_to_you">%1$s a réagi %2$s à votre message</string>
     <string name="setting_repeat_alerts">Répéter les alertes</string>
     <string name="setting_repeat_alerts_desc">Si une mention ou un message privé reste non lu, alerter à nouveau toutes les 2 minutes tant que Heydrun n\'est pas à l\'écran. Le lire, l\'écarter ou le mettre en sourdine arrête les répétitions.</string>
     <string name="repeat_never">Jamais</string>
@@ -2596,6 +2601,7 @@
     <string name="notif_channel_errors">Erreurs</string>
     <string name="notif_channel_errors_desc">Erreurs du serveur et de connexion, pour les réseaux où vous les avez activées.</string>
     <string name="notif_channel_scripts">Scripts</string>
+    <string name="notif_channel_reactions">Réactions à vos messages</string>
     <string name="notif_channel_channel_messages">Messages de salon</string>
     <string name="notif_channel_scripts_desc">Notifications que vos scripts publient avec notify.</string>
     <string name="notif_channel_group_networks">Réseaux</string>

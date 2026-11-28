@@ -117,6 +117,11 @@ item(key = "notif_group_alerts") { SettingsSubheading(stringResource(R.string.no
 item(key = "set_59") { SettingToggle(stringResource(R.string.setting_enable_notifications), s.notificationsEnabled) { onUpdate { copy(notificationsEnabled = !notificationsEnabled) } } }
 item(key = "set_60") { SettingToggle(stringResource(R.string.setting_notify_highlights), s.notifyOnHighlights) { onUpdate { copy(notifyOnHighlights = !notifyOnHighlights) } } }
 item(key = "set_61") { SettingToggle(stringResource(R.string.setting_notify_pm), s.notifyOnPrivateMessages) { onUpdate { copy(notifyOnPrivateMessages = !notifyOnPrivateMessages) } } }
+item(key = "notify_reactions") {
+    SettingToggle(stringResource(R.string.setting_notify_reactions), s.notifyOnReactions, description = stringResource(R.string.setting_notify_reactions_desc)) {
+        onUpdate { copy(notifyOnReactions = !notifyOnReactions) }
+    }
+}
 // Alert again for what's still unread, as Signal's Repeat alerts does.
 item(key = "repeat_alerts") {
     Column(Modifier.fillMaxWidth()) {

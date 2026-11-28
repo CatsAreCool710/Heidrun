@@ -201,6 +201,8 @@
     <string name="setting_sound_invite">招待</string>
     <string name="setting_sound_kicked">自分がキックされたとき</string>
     <string name="setting_sound_dcc_offer">ファイルとチャットの申し出</string>
+    <string name="setting_sound_reacted">あなたへのリアクション</string>
+    <string name="setting_sound_own_reaction">あなたのリアクション</string>
     <string name="setting_sound_nick">ニックネームの変更</string>
     <string name="setting_sound_topic">トピックの変更</string>
     <string name="announce_mention">%2$s の %1$s: %3$s</string>
@@ -358,6 +360,9 @@
     <string name="notif_group_in_app">Heydrun を開いている間</string>
     <string name="setting_notify_highlights">メンションとハイライト語</string>
     <string name="setting_notify_pm">プライベートメッセージ</string>
+    <string name="setting_notify_reactions">あなたのメッセージへのリアクション</string>
+    <string name="setting_notify_reactions_desc">あなたが書いたものに誰かがリアクションしたときに知らせます。</string>
+    <string name="reaction_to_you">%1$s があなたのメッセージに %2$s でリアクションしました</string>
     <string name="setting_repeat_alerts">アラートを繰り返す</string>
     <string name="setting_repeat_alerts_desc">メンションやプライベートメッセージが未読のままなら、Heydrun が画面に表示されていない間、2分ごとにもう一度知らせます。読む、閉じる、ミュートすると止まります。</string>
     <string name="repeat_never">しない</string>
@@ -2596,6 +2601,7 @@
     <string name="notif_channel_errors">エラー</string>
     <string name="notif_channel_errors_desc">サーバーと接続のエラーです。オンにしたネットワークだけで通知します。</string>
     <string name="notif_channel_scripts">スクリプト</string>
+    <string name="notif_channel_reactions">あなたへのリアクション</string>
     <string name="notif_channel_channel_messages">チャンネルのメッセージ</string>
     <string name="notif_channel_scripts_desc">スクリプトが notify で出す通知。</string>
     <string name="notif_channel_group_networks">ネットワーク</string>

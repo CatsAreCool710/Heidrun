@@ -622,7 +622,8 @@ fun IrcViewModel.scriptAppCommand(network: String?, buffer: String?, line: Strin
     if (!network.isNullOrBlank() && active != null && network != active) {
         android.util.Log.w(
             "IrcViewModel",
-            "scriptAppCommand dropped: network=$network active=$active and no origin buffer for '$cmd'"
+            // The verb only: the rest can hold a password, as an IDENTIFY does.
+            "scriptAppCommand dropped: network=$network active=$active and no origin buffer for '${cmd.trim().substringBefore(' ')}'"
         )
         return
     }

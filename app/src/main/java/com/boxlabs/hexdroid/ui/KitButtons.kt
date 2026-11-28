@@ -39,12 +39,16 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
@@ -64,6 +68,11 @@ enum class ButtonStyle { FILLED, TONAL, OUTLINED, TEXT }
  * [large] is a setup screen's main button, tall and with large text. [compact] has little padding,
  * for a button that sits in a line of text. [textStyle] sets the label's style, and
  * [contentColor] its colour on a coloured bar.
+ *
+ * While [loading], the button shows a spinner and [loadingLabel] in place of [label], and a press
+ * does nothing; it stays enabled, so keyboard and screen reader focus isn't dropped. When loading
+ * ends, [doneLabel] is said as its state for a few seconds. With a [loadingLabel], the label is a
+ * polite live region, so the change is heard without moving focus.
  */
 @Composable
 fun KitButton(
@@ -79,41 +88,69 @@ fun KitButton(
     compact: Boolean = false,
     textStyle: androidx.compose.ui.text.TextStyle? = null,
     contentColor: androidx.compose.ui.graphics.Color? = null,
+    loading: Boolean = false,
+    loadingLabel: String? = null,
+    doneLabel: String? = null,
 ) {
+    var wasLoading by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(loading) }
+    var justDone by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+    androidx.compose.runtime.LaunchedEffect(loading) {
+        if (wasLoading && !loading && doneLabel != null) {
+            justDone = true
+            wasLoading = false
+            kotlinx.coroutines.delay(4_000)
+            justDone = false
+        }
+        wasLoading = loading
+    }
+    val shownLabel = if (loading && loadingLabel != null) loadingLabel else label
+    val click: () -> Unit = { if (!loading) onClick() }
     val m = modifier
         .then(if (large) Modifier.heightIn(min = 52.dp) else Modifier)
         .focusHighlight(RoundedCornerShape(if (large) 14.dp else 50.dp))
-        .then(if (description != null) Modifier.semantics { contentDescription = description } else Modifier)
+        .then(if (description != null && !loading) Modifier.semantics { contentDescription = description } else Modifier)
+        .then(if (loadingLabel != null) Modifier.semantics {
+            // While loading, the label itself says so; a state too would read it twice.
+            if (!loading && justDone && doneLabel != null) stateDescription = doneLabel
+            liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite
+        } else Modifier)
     val error = MaterialTheme.colorScheme.error
     val shape = if (large) RoundedCornerShape(14.dp) else ButtonDefaults.shape
     val padding = if (compact) androidx.compose.foundation.layout.PaddingValues(horizontal = 8.dp, vertical = 0.dp) else ButtonDefaults.ContentPadding
     val labelStyle = textStyle ?: if (large) MaterialTheme.typography.titleMedium else androidx.compose.material3.LocalTextStyle.current
     val content: @Composable () -> Unit = {
-        if (icon != null) {
+        if (loading) {
+            // The label says it's loading; the spinner adds no reading of its own.
+            androidx.compose.material3.CircularProgressIndicator(
+                modifier = Modifier.size(16.dp).clearAndSetSemantics {},
+                strokeWidth = 2.dp,
+            )
+            Spacer(Modifier.width(8.dp))
+        } else if (icon != null) {
             // Only a picture: the label says what it does.
             Icon(icon, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(8.dp))
         }
-        Text(label, style = labelStyle)
+        Text(shownLabel, style = labelStyle)
     }
     val tint = if (destructive) error else contentColor
     when (style) {
         ButtonStyle.FILLED -> Button(
-            onClick = onClick, modifier = m, enabled = enabled, shape = shape, contentPadding = padding,
+            onClick = click, modifier = m, enabled = enabled, shape = shape, contentPadding = padding,
             colors = if (destructive) ButtonDefaults.buttonColors(containerColor = error, contentColor = MaterialTheme.colorScheme.onError)
             else ButtonDefaults.buttonColors(),
         ) { content() }
         ButtonStyle.TONAL -> androidx.compose.material3.FilledTonalButton(
-            onClick = onClick, modifier = m, enabled = enabled, shape = shape, contentPadding = padding,
+            onClick = click, modifier = m, enabled = enabled, shape = shape, contentPadding = padding,
         ) { content() }
         ButtonStyle.OUTLINED -> OutlinedButton(
-            onClick = onClick, modifier = m, enabled = enabled, shape = shape, contentPadding = padding,
+            onClick = click, modifier = m, enabled = enabled, shape = shape, contentPadding = padding,
             // Material's default outline is barely darker than a card behind it.
             border = BorderStroke(1.dp, if (destructive) error else MaterialTheme.colorScheme.outline),
             colors = if (tint != null) ButtonDefaults.outlinedButtonColors(contentColor = tint) else ButtonDefaults.outlinedButtonColors(),
         ) { content() }
         ButtonStyle.TEXT -> TextButton(
-            onClick = onClick, modifier = m, enabled = enabled, shape = shape,
+            onClick = click, modifier = m, enabled = enabled, shape = shape,
             contentPadding = if (compact) padding else ButtonDefaults.TextButtonContentPadding,
             colors = if (tint != null) ButtonDefaults.textButtonColors(contentColor = tint, disabledContentColor = tint.copy(alpha = 0.38f))
             else ButtonDefaults.textButtonColors(),

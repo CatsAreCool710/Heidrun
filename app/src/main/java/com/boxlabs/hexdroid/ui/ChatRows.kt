@@ -234,19 +234,6 @@ internal fun LoadOlderHistoryRow(
 ) {
     // One button throughout, rather than a button swapped for a spinner, so the screen
     // reader's focus stays put; it says "Loading" and then that the messages arrived.
-    var wasLoading by remember { mutableStateOf(loading) }
-    var justLoaded by remember { mutableStateOf(false) }
-    LaunchedEffect(loading) {
-        if (wasLoading && !loading) {
-            justLoaded = true
-            wasLoading = false
-            kotlinx.coroutines.delay(4_000)
-            justLoaded = false
-        }
-        wasLoading = loading
-    }
-    val loadingText = stringResource(R.string.chat_history_loading)
-    val loadedText = stringResource(R.string.chat_history_loaded)
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -254,32 +241,16 @@ internal fun LoadOlderHistoryRow(
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        // Stays enabled while loading, so keyboard and screen reader focus isn't dropped; a press
-        // then does nothing, and its text says it's loading.
-        TextButton(
-            onClick = { if (!loading) onLoad() },
-            modifier = Modifier
-                .focusHighlight(RoundedCornerShape(16.dp))
-                .semantics {
-                    // While loading, the text itself says so; a state too would read it twice.
-                    if (!loading && justLoaded) stateDescription = loadedText
-                    liveRegion = LiveRegionMode.Polite
-                },
-        ) {
-            if (loading) {
-                // The button's state already says it's loading; merged in, the spinner adds its own reading.
-                CircularProgressIndicator(
-                    modifier = Modifier.size(16.dp).clearAndSetSemantics {},
-                    strokeWidth = 2.dp,
-                    color = MaterialTheme.colorScheme.primary,
-                )
-                Spacer(Modifier.width(8.dp))
-            }
-            Text(
-                text = if (loading) loadingText else stringResource(R.string.chat_history_load_older),
-                style = MaterialTheme.typography.labelSmall,
-            )
-        }
+        // Focus stays put while it loads; it says "Loading" and then that the messages arrived.
+        KitButton(
+            label = stringResource(R.string.chat_history_load_older),
+            onClick = onLoad,
+            style = ButtonStyle.TEXT,
+            textStyle = MaterialTheme.typography.labelSmall,
+            loading = loading,
+            loadingLabel = stringResource(R.string.chat_history_loading),
+            doneLabel = stringResource(R.string.chat_history_loaded),
+        )
     }
 }
 

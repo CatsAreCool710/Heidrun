@@ -20,6 +20,7 @@
 package com.boxlabs.hexdroid
 
 import androidx.lifecycle.viewModelScope
+import com.boxlabs.hexdroid.data.ChannelPrefs
 import com.boxlabs.hexdroid.data.ChannelPrefsCodec
 import com.boxlabs.hexdroid.data.NetworkProfile
 import kotlinx.coroutines.CompletableDeferred
@@ -573,71 +574,97 @@ internal fun IrcViewModel.handleBouncerCommandResult(netId: String, ev: IrcEvent
     }
 }
 
-// ── Shared mutes (soju.im/muted) ──
+// ── Shared buffer flags (soju.im/muted, soju.im/pinned) ──
 //
-// ChannelPrefs.syncedMute holds what soju last said. When the two meet again, a server value
-// that differs from it was changed by another client and is taken; otherwise a local value that
-// differs from it was changed here and is sent.
+// Each flag's synced value (ChannelPrefs.syncedMute, syncedPin) holds what soju last said. When the
+// two meet again, a server value that differs from it was changed by another client and is taken;
+// otherwise a local value that differs from it was changed here and is sent. One sync serves every
+// flag, so mutes and pins can't drift apart in how they're kept.
 
-/** True for a buffer soju keeps metadata for: a channel or a query. */
-private fun IrcViewModel.isMuteSyncTarget(name: String): Boolean =
+/** A per-buffer flag soju shares between its clients, as metadata [key] holding 1 or 0. */
+internal enum class SojuFlag(val key: String) {
+    MUTED(SOJU_MUTED_KEY),
+    PINNED(SOJU_PINNED_KEY);
+
+    fun of(p: ChannelPrefs): Boolean = if (this == MUTED) p.muted else p.pinned
+    fun syncedOf(p: ChannelPrefs): Boolean = if (this == MUTED) p.syncedMute else p.syncedPin
+
+    companion object {
+        fun forKey(key: String): SojuFlag? = entries.firstOrNull { it.key == key }
+    }
+}
+
+/** True for a buffer soju keeps metadata and history for: a channel or a query. */
+private fun IrcViewModel.isSojuBufferTarget(name: String): Boolean =
     name.isNotBlank() && !name.startsWith("*") && !isPseudoBuffer(name) && !isDccChatBufferName(name)
 
-private fun IrcViewModel.pushSojuMute(netId: String, target: String, muted: Boolean) {
+private fun IrcViewModel.flagSync(netId: String, flag: SojuFlag): MuteSync? =
+    runtimes[netId]?.let { if (flag == SojuFlag.MUTED) it.muteSync else it.pinSync }
+
+/** [p] with [flag] set to soju's [value], soju's value remembered; a pin made elsewhere goes after the others. */
+private fun IrcViewModel.withServerFlag(key: String, p: ChannelPrefs, flag: SojuFlag, value: Boolean): ChannelPrefs = when (flag) {
+    SojuFlag.MUTED -> p.copy(muted = value, syncedMute = value)
+    SojuFlag.PINNED -> p.copy(
+        pinned = value, syncedPin = value,
+        pinOrder = when { !value -> 0; p.pinned -> p.pinOrder; else -> nextPinOrder(key) },
+    )
+}
+
+private fun IrcViewModel.pushSojuFlag(netId: String, target: String, flag: SojuFlag, on: Boolean) {
     val client = runtimes[netId]?.client ?: return
     viewModelScope.launch {
-        runCatching { client.sendMetadata(target, "SET", "$SOJU_MUTED_KEY ${if (muted) "1" else "0"}") }
+        runCatching { client.sendMetadata(target, "SET", "${flag.key} ${if (on) "1" else "0"}") }
     }
 }
 
-/** The user changed the mute on [bufferKey]: tell soju, once the two are in step. */
-internal fun IrcViewModel.shareSojuMute(bufferKey: String, muted: Boolean) {
+/** The user changed [flag] on [bufferKey]: tell soju, once the two are in step. */
+internal fun IrcViewModel.shareSojuFlag(bufferKey: String, flag: SojuFlag, on: Boolean) {
     val (netId, name) = splitKey(bufferKey)
-    if (runtimes[netId]?.muteSync?.done != true || !isMuteSyncTarget(name)) return
-    pushSojuMute(netId, name, muted)
+    if (flagSync(netId, flag)?.done != true || !isSojuBufferTarget(name)) return
+    pushSojuFlag(netId, name, flag, on)
 }
 
-/** A soju.im/muted value for [target]: collected until the subscription is confirmed, then applied. */
-internal fun IrcViewModel.noteSojuMuted(netId: String, target: String, value: String?) {
-    val sync = runtimes[netId]?.muteSync ?: return
-    val muted = value == "1"
+/** soju's value of [flag] for [target]: collected until the subscription is confirmed, then applied. */
+internal fun IrcViewModel.noteSojuFlag(netId: String, flag: SojuFlag, target: String, value: String?) {
+    val sync = flagSync(netId, flag) ?: return
+    val on = value == "1"
     if (!sync.done) {
-        sync.listed[casefoldText(netId, target)] = target to muted
+        sync.listed[casefoldText(netId, target)] = target to on
         return
     }
-    if (!isMuteSyncTarget(target)) return
+    if (!isSojuBufferTarget(target)) return
     val key = resolveBufferKey(netId, target)
     val p = channelPrefsFor(key)
-    if (p.muted != muted || p.syncedMute != muted) storeChannelPrefs(key, p.copy(muted = muted, syncedMute = muted))
+    if (flag.of(p) != on || flag.syncedOf(p) != on) storeChannelPrefs(key, withServerFlag(key, p, flag, on))
 }
 
 /**
- * soju confirmed the soju.im/muted subscription after listing every target it holds a value
- * for. Reconcile those with the mutes kept here.
+ * soju confirmed the subscription to [flag] after listing every target it holds a value for.
+ * Reconcile those with what's kept here.
  */
-internal fun IrcViewModel.finishMuteSync(netId: String) {
-    val sync = runtimes[netId]?.muteSync ?: return
+internal fun IrcViewModel.finishFlagSync(netId: String, flag: SojuFlag) {
+    val sync = flagSync(netId, flag) ?: return
     if (sync.done) return
     sync.done = true
     val targets = LinkedHashMap<String, String>()
     for ((fold, entry) in sync.listed) targets[fold] = entry.first
     val prefix = ChannelPrefsCodec.keyFor("$netId::")
     for ((key, p) in _state.value.channelPrefs) {
-        if (!key.startsWith(prefix) || !(p.muted || p.syncedMute)) continue
+        if (!key.startsWith(prefix) || !(flag.of(p) || flag.syncedOf(p))) continue
         val name = key.substring(prefix.length)
         targets.putIfAbsent(casefoldText(netId, name), name)
     }
     for ((fold, name) in targets) {
-        if (!isMuteSyncTarget(name)) continue
-        // soju lists only targets with something set, so one it left out is unmuted there.
+        if (!isSojuBufferTarget(name)) continue
+        // soju lists only targets with something set, so one it left out is off there.
         val server = sync.listed[fold]?.second ?: false
         val key = resolveBufferKey(netId, name)
         val p = channelPrefsFor(key)
         when {
-            server != p.syncedMute -> if (p.muted != server || p.syncedMute != server) {
-                storeChannelPrefs(key, p.copy(muted = server, syncedMute = server))
+            server != flag.syncedOf(p) -> if (flag.of(p) != server || flag.syncedOf(p) != server) {
+                storeChannelPrefs(key, withServerFlag(key, p, flag, server))
             }
-            p.muted != p.syncedMute -> pushSojuMute(netId, name, p.muted)
+            flag.of(p) != flag.syncedOf(p) -> pushSojuFlag(netId, name, flag, flag.of(p))
         }
     }
     sync.listed.clear()
@@ -660,70 +687,6 @@ internal fun IrcViewModel.applySojuSharing(netId: String, before: NetworkProfile
     }
     switched(SOJU_MUTED_KEY, before.sojuShareMutes, after.sojuShareMutes, rt.muteSync)
     switched(SOJU_PINNED_KEY, before.sojuSharePins, after.sojuSharePins, rt.pinSync)
-}
-
-// ── Shared pins (soju.im/pinned) ──
-//
-// As mutes are: ChannelPrefs.syncedPin holds what soju last said, and whichever side differs
-// from it was the one changed while the two were apart.
-
-private fun IrcViewModel.pushSojuPin(netId: String, target: String, pinned: Boolean) {
-    val client = runtimes[netId]?.client ?: return
-    viewModelScope.launch {
-        runCatching { client.sendMetadata(target, "SET", "$SOJU_PINNED_KEY ${if (pinned) "1" else "0"}") }
-    }
-}
-
-/** The user pinned or unpinned [bufferKey]: tell soju, once the two are in step. */
-internal fun IrcViewModel.shareSojuPin(bufferKey: String, pinned: Boolean) {
-    val (netId, name) = splitKey(bufferKey)
-    if (runtimes[netId]?.pinSync?.done != true || !isMuteSyncTarget(name)) return
-    pushSojuPin(netId, name, pinned)
-}
-
-/** A soju.im/pinned value for [target]: collected until the subscription is confirmed, then applied. */
-internal fun IrcViewModel.noteSojuPinned(netId: String, target: String, value: String?) {
-    val sync = runtimes[netId]?.pinSync ?: return
-    val pinned = value == "1"
-    if (!sync.done) {
-        sync.listed[casefoldText(netId, target)] = target to pinned
-        return
-    }
-    if (!isMuteSyncTarget(target)) return
-    val key = resolveBufferKey(netId, target)
-    val p = channelPrefsFor(key)
-    if (p.pinned != pinned || p.syncedPin != pinned) {
-        storeChannelPrefs(key, p.copy(pinned = pinned, syncedPin = pinned, pinOrder = if (pinned && !p.pinned) nextPinOrder(key) else p.pinOrder))
-    }
-}
-
-/** soju confirmed the soju.im/pinned subscription: reconcile its pins with those kept here. */
-internal fun IrcViewModel.finishPinSync(netId: String) {
-    val sync = runtimes[netId]?.pinSync ?: return
-    if (sync.done) return
-    sync.done = true
-    val targets = LinkedHashMap<String, String>()
-    for ((fold, entry) in sync.listed) targets[fold] = entry.first
-    val prefix = ChannelPrefsCodec.keyFor("$netId::")
-    for ((key, p) in _state.value.channelPrefs) {
-        if (!key.startsWith(prefix) || !(p.pinned || p.syncedPin)) continue
-        val name = key.substring(prefix.length)
-        targets.putIfAbsent(casefoldText(netId, name), name)
-    }
-    for ((fold, name) in targets) {
-        if (!isMuteSyncTarget(name)) continue
-        // soju lists only targets with something set, so one it left out is unpinned there.
-        val server = sync.listed[fold]?.second ?: false
-        val key = resolveBufferKey(netId, name)
-        val p = channelPrefsFor(key)
-        when {
-            server != p.syncedPin -> if (p.pinned != server || p.syncedPin != server) {
-                storeChannelPrefs(key, p.copy(pinned = server, syncedPin = server, pinOrder = if (server && !p.pinned) nextPinOrder(key) else p.pinOrder))
-            }
-            p.pinned != p.syncedPin -> pushSojuPin(netId, name, p.pinned)
-        }
-    }
-    sync.listed.clear()
 }
 
 // ── Searching soju's history (soju.im/search) ──
@@ -752,13 +715,13 @@ internal suspend fun IrcViewModel.startServerSearches(
         if (st.connections[netId]?.connected != true) continue
         if (!rt.client.hasCap("soju.im/search") || rt.client.bouncerNetId == null) continue
         if (scope == LogSearchScope.BUFFER) {
-            if (isMuteSyncTarget(scopeBuffer)) targets += netId to scopeBuffer
+            if (isSojuBufferTarget(scopeBuffer)) targets += netId to scopeBuffer
             continue
         }
         st.buffers.entries
             .mapNotNull { (key, buf) ->
                 val (nid, name) = splitKey(key)
-                if (nid != netId || !isMuteSyncTarget(name)) null
+                if (nid != netId || !isSojuBufferTarget(name)) null
                 else Triple(netId, name, buf.messages.lastOrNull()?.timeMs ?: 0L)
             }
             .sortedByDescending { it.third }

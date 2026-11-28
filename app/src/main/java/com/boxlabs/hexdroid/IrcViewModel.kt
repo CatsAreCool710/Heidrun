@@ -2872,8 +2872,8 @@ fun startAddNetwork() {
             else -> nextPinOrder(bufferKey)
         }
         storeChannelPrefs(bufferKey, prefs.copy(syncedMute = before.syncedMute, syncedPin = before.syncedPin, pinOrder = order))
-        if (prefs.muted != before.muted) shareSojuMute(bufferKey, prefs.muted)
-        if (prefs.pinned != before.pinned) shareSojuPin(bufferKey, prefs.pinned)
+        if (prefs.muted != before.muted) shareSojuFlag(bufferKey, SojuFlag.MUTED, prefs.muted)
+        if (prefs.pinned != before.pinned) shareSojuFlag(bufferKey, SojuFlag.PINNED, prefs.pinned)
     }
 
     /**

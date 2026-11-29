@@ -682,7 +682,7 @@
     <string name="tour_replay_title">Tour opnieuw afspelen</string>
     <string name="tour_replay_body">Je kunt de rondleiding altijd opnieuw starten via Instellingen, bij Introductierondleiding. Kies Klaar om te eindigen.</string>
     <string name="tour_a11y_title">Schermlezers en toetsenborden</string>
-    <string name="tour_a11y_body">Instellingen, Toegankelijkheid kan nieuwe berichten voorlezen, zeggen wie er typt, en ondertiteling, een flits bij vermeldingen en grotere aanraakgebieden toevoegen. Geluiden en trillen staan onder Meldingen. Met een toetsenbord lezen Ctrl+Shift+1 tot Ctrl+Shift+0 recente berichten voor, gaat Ctrl+Shift+A naar het volgende gesprek met activiteit, toont Meta+/ de sneltoetsen en wijzigt /set elke instelling. De gebruikershandleiding beschrijft alles.</string>
+    <string name="tour_a11y_body">Instellingen, Toegankelijkheid kan nieuwe berichten voorlezen, zeggen wie er typt, en ondertiteling, een flits bij vermeldingen en grotere aanraakgebieden toevoegen. De eigen geluiden en trillingen van Heydrun staan onder Geluiden in de app, meldingsgeluiden onder Meldingen. Met een toetsenbord lezen Ctrl+Shift+1 tot Ctrl+Shift+0 recente berichten voor, gaat Ctrl+Shift+A naar het volgende gesprek met activiteit, toont Meta+/ de sneltoetsen en wijzigt /set elke instelling. De gebruikershandleiding beschrijft alles.</string>
 
     <!-- Language names -->
     <!-- <string name="lang_en" translatable="false">English</string> -->

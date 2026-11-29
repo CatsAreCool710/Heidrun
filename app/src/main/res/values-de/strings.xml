@@ -682,7 +682,7 @@
     <string name="tour_replay_title">Diese Tour wiederholen</string>
     <string name="tour_replay_body">Du kannst den Rundgang jederzeit in den Einstellungen unter Einführungstour erneut starten. Wähle Fertig zum Beenden.</string>
     <string name="tour_a11y_title">Screenreader und Tastaturen</string>
-    <string name="tour_a11y_body">Einstellungen, Barrierefreiheit kann neue Nachrichten vorlesen, sagen, wer tippt, und Untertitel, einen Blitz bei Erwähnungen und größere Tippflächen hinzufügen. Töne und Vibration findest du unter Benachrichtigungen. Mit einer Tastatur lesen Strg+Umschalt+1 bis Strg+Umschalt+0 die letzten Nachrichten, Strg+Umschalt+A wechselt zur nächsten Unterhaltung mit Aktivität, Meta+/ listet die Kürzel auf und /set ändert jede Einstellung. Das Benutzerhandbuch listet alles auf.</string>
+    <string name="tour_a11y_body">Einstellungen, Barrierefreiheit kann neue Nachrichten vorlesen, sagen, wer tippt, und Untertitel, einen Blitz bei Erwähnungen und größere Tippflächen hinzufügen. Heydruns eigene Töne und Vibrationen findest du unter Töne in der App, Benachrichtigungstöne unter Benachrichtigungen. Mit einer Tastatur lesen Strg+Umschalt+1 bis Strg+Umschalt+0 die letzten Nachrichten, Strg+Umschalt+A wechselt zur nächsten Unterhaltung mit Aktivität, Meta+/ listet die Kürzel auf und /set ändert jede Einstellung. Das Benutzerhandbuch listet alles auf.</string>
 
     <!-- Language names -->
     <!-- <string name="lang_en" translatable="false">English</string> -->

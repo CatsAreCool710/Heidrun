@@ -682,7 +682,7 @@
     <string name="tour_replay_title">Ripeti questo tour</string>
     <string name="tour_replay_body">Puoi riavviare la guida quando vuoi da Impostazioni, alla voce Tour introduttivo. Scegli Fatto per terminare.</string>
     <string name="tour_a11y_title">Screen reader e tastiere</string>
-    <string name="tour_a11y_body">Impostazioni, Accessibilità può leggere ad alta voce i nuovi messaggi, dire chi sta scrivendo e aggiungere didascalie, un lampo per le menzioni e aree di tocco più grandi. Suoni e vibrazione sono in Notifiche. Con una tastiera, Ctrl+Maiusc+1 a Ctrl+Maiusc+0 leggono i messaggi recenti, Ctrl+Maiusc+A va alla conversazione successiva con attività, Meta+/ elenca le scorciatoie e /set cambia qualsiasi impostazione. La guida utente elenca tutto.</string>
+    <string name="tour_a11y_body">Impostazioni, Accessibilità può leggere ad alta voce i nuovi messaggi, dire chi sta scrivendo e aggiungere didascalie, un lampo per le menzioni e aree di tocco più grandi. I suoni e le vibrazioni di Heydrun sono in Suoni dell\'app, i suoni di notifica in Notifiche. Con una tastiera, Ctrl+Maiusc+1 a Ctrl+Maiusc+0 leggono i messaggi recenti, Ctrl+Maiusc+A va alla conversazione successiva con attività, Meta+/ elenca le scorciatoie e /set cambia qualsiasi impostazione. La guida utente elenca tutto.</string>
 
     <!-- Language names -->
     <!-- <string name="lang_en" translatable="false">English</string> -->

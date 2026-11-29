@@ -682,7 +682,7 @@
     <string name="tour_replay_title">Powtórz przewodnik</string>
     <string name="tour_replay_body">Przewodnik możesz uruchomić ponownie w dowolnym momencie w Ustawieniach, w sekcji Przewodnik. Wybierz Gotowe, aby zakończyć.</string>
     <string name="tour_a11y_title">Czytniki ekranu i klawiatury</string>
-    <string name="tour_a11y_body">Ustawienia, Ułatwienia dostępu mogą czytać nowe wiadomości na głos, mówić, kto pisze, i dodać napisy, błysk przy wzmiankach oraz większe obszary dotyku. Dźwięki i wibracje są w Powiadomieniach. Na klawiaturze Ctrl+Shift+1 do Ctrl+Shift+0 czytają ostatnie wiadomości, Ctrl+Shift+A przechodzi do następnej rozmowy z aktywnością, Meta+/ pokazuje skróty, a /set zmienia dowolne ustawienie. Przewodnik użytkownika opisuje wszystko.</string>
+    <string name="tour_a11y_body">Ustawienia, Ułatwienia dostępu mogą czytać nowe wiadomości na głos, mówić, kto pisze, i dodać napisy, błysk przy wzmiankach oraz większe obszary dotyku. Własne dźwięki i wibracje Heydrun są w Dźwiękach w aplikacji, a dźwięki powiadomień w Powiadomieniach. Na klawiaturze Ctrl+Shift+1 do Ctrl+Shift+0 czytają ostatnie wiadomości, Ctrl+Shift+A przechodzi do następnej rozmowy z aktywnością, Meta+/ pokazuje skróty, a /set zmienia dowolne ustawienie. Przewodnik użytkownika opisuje wszystko.</string>
 
     <!-- Language names -->
     <!-- <string name="lang_en" translatable="false">English</string> -->

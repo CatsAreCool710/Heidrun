@@ -682,7 +682,7 @@
     <string name="tour_replay_title">Bemutató újrakezdése</string>
     <string name="tour_replay_body">Az áttekintést bármikor újrakezdheted a Beállításokban, a Bemutató résznél. Befejezéshez válaszd a Kész gombot.</string>
     <string name="tour_a11y_title">Képernyőolvasók és billentyűzetek</string>
-    <string name="tour_a11y_body">A Beállítások, Kisegítő lehetőségek felolvashatja az új üzeneteket, megmondhatja, ki gépel, és feliratokat, említéskor villanást és nagyobb érintési területeket adhat. A hangok és a rezgés az Értesítésekben vannak. Billentyűzettel a Ctrl+Shift+1–Ctrl+Shift+0 felolvassa a legutóbbi üzeneteket, a Ctrl+Shift+A a következő aktív beszélgetésre ugrik, a Meta+/ felsorolja a billentyűparancsokat, a /set pedig bármely beállítást megváltoztat. A felhasználói útmutató mindent felsorol.</string>
+    <string name="tour_a11y_body">A Beállítások, Kisegítő lehetőségek felolvashatja az új üzeneteket, megmondhatja, ki gépel, és feliratokat, említéskor villanást és nagyobb érintési területeket adhat. A Heydrun saját hangjai és rezgései az Alkalmazáshangok alatt vannak, az értesítési hangok az Értesítésekben. Billentyűzettel a Ctrl+Shift+1–Ctrl+Shift+0 felolvassa a legutóbbi üzeneteket, a Ctrl+Shift+A a következő aktív beszélgetésre ugrik, a Meta+/ felsorolja a billentyűparancsokat, a /set pedig bármely beállítást megváltoztat. A felhasználói útmutató mindent felsorol.</string>
 
     <!-- Language names -->
     <!-- <string name="lang_en" translatable="false">English</string> -->

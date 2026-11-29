@@ -682,7 +682,7 @@
     <string name="tour_replay_title">ツアーを再生</string>
     <string name="tour_replay_body">ウォークスルーは設定の「イントロツアー」からいつでも再実行できます。「完了」を選んで終了します。</string>
     <string name="tour_a11y_title">スクリーンリーダーとキーボード</string>
-    <string name="tour_a11y_body">設定の「ユーザー補助」では、新しいメッセージの読み上げ、入力中の人の通知、字幕、メンション時のフラッシュ、大きなタッチ領域を設定できます。音とバイブレーションは「通知」にあります。キーボードでは Ctrl+Shift+1〜Ctrl+Shift+0 で最近のメッセージを読み上げ、Ctrl+Shift+A で次の動きのある会話へ移動し、Meta+/ でショートカット一覧を表示し、/set で任意の設定を変更できます。すべてはユーザーガイドにあります。</string>
+    <string name="tour_a11y_body">設定の「ユーザー補助」では、新しいメッセージの読み上げ、入力中の人の通知、字幕、メンション時のフラッシュ、大きなタッチ領域を設定できます。Heydrun 独自の音とバイブレーションは「アプリ内サウンド」に、通知音は「通知」にあります。キーボードでは Ctrl+Shift+1〜Ctrl+Shift+0 で最近のメッセージを読み上げ、Ctrl+Shift+A で次の動きのある会話へ移動し、Meta+/ でショートカット一覧を表示し、/set で任意の設定を変更できます。すべてはユーザーガイドにあります。</string>
 
     <!-- Language names -->
     <!-- <string name="lang_en" translatable="false">English</string> -->

@@ -682,7 +682,7 @@
     <string name="tour_replay_title">Bu turu tekrar oynat</string>
     <string name="tour_replay_body">Tanıtımı istediğiniz zaman Ayarlar\'daki Tanıtım turu bölümünden tekrar başlatabilirsiniz. Bitirmek için Bitti\'yi seçin.</string>
     <string name="tour_a11y_title">Ekran okuyucular ve klavyeler</string>
-    <string name="tour_a11y_body">Ayarlar, Erişilebilirlik yeni mesajları sesli okuyabilir, kimin yazdığını söyleyebilir ve altyazı, bahsedilince flaş ve daha büyük dokunma alanları ekleyebilir. Sesler ve titreşim Bildirimler\'dedir. Klavyeyle Ctrl+Shift+1 ile Ctrl+Shift+0 son mesajları okur, Ctrl+Shift+A etkinliği olan sonraki sohbete gider, Meta+/ kısayolları listeler ve /set her ayarı değiştirir. Kullanıcı kılavuzu her şeyi listeler.</string>
+    <string name="tour_a11y_body">Ayarlar, Erişilebilirlik yeni mesajları sesli okuyabilir, kimin yazdığını söyleyebilir ve altyazı, bahsedilince flaş ve daha büyük dokunma alanları ekleyebilir. Heydrun\'ın kendi sesleri ve titreşimleri Uygulama içi sesler\'de, bildirim sesleri Bildirimler\'dedir. Klavyeyle Ctrl+Shift+1 ile Ctrl+Shift+0 son mesajları okur, Ctrl+Shift+A etkinliği olan sonraki sohbete gider, Meta+/ kısayolları listeler ve /set her ayarı değiştirir. Kullanıcı kılavuzu her şeyi listeler.</string>
 
     <!-- Language names -->
     <!-- <string name="lang_en" translatable="false">English</string> -->

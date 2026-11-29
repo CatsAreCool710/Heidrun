@@ -682,7 +682,7 @@
     <string name="tour_replay_title">Refazer este tour</string>
     <string name="tour_replay_body">Você pode executar o tutorial novamente a qualquer momento em Configurações, em Tour de introdução. Escolha Concluído para finalizar.</string>
     <string name="tour_a11y_title">Leitores de tela e teclados</string>
-    <string name="tour_a11y_body" tools:ignore="Typos">Configurações, Acessibilidade pode ler mensagens novas em voz alta, dizer quem está digitando e adicionar legendas, um flash para menções e áreas de toque maiores. Sons e vibração ficam em Notificações. Com um teclado, Ctrl+Shift+1 a Ctrl+Shift+0 leem as mensagens recentes, Ctrl+Shift+A vai para a próxima conversa com atividade, Meta+/ lista os atalhos e /set muda qualquer configuração. O guia do usuário lista tudo.</string>
+    <string name="tour_a11y_body" tools:ignore="Typos">Configurações, Acessibilidade pode ler mensagens novas em voz alta, dizer quem está digitando e adicionar legendas, um flash para menções e áreas de toque maiores. Os sons e vibrações do próprio Heydrun ficam em Sons da app, e os sons de notificação em Notificações. Com um teclado, Ctrl+Shift+1 a Ctrl+Shift+0 leem as mensagens recentes, Ctrl+Shift+A vai para a próxima conversa com atividade, Meta+/ lista os atalhos e /set muda qualquer configuração. O guia do usuário lista tudo.</string>
 
     <!-- Language names -->
     <!-- <string name="lang_en" translatable="false">English</string> -->

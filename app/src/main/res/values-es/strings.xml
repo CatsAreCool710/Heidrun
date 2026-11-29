@@ -682,7 +682,7 @@
     <string name="tour_replay_title">Repetir esta visita guiada</string>
     <string name="tour_replay_body">Puedes repetir el recorrido cuando quieras desde Ajustes, en Recorrido de introducción. Elige Listo para terminar.</string>
     <string name="tour_a11y_title">Lectores de pantalla y teclados</string>
-    <string name="tour_a11y_body">Ajustes, Accesibilidad puede leer en voz alta los mensajes nuevos, decir quién escribe y añadir subtítulos, un destello para las menciones y áreas táctiles más grandes. Los sonidos y la vibración están en Notificaciones. Con un teclado, Ctrl+Mayús+1 a Ctrl+Mayús+0 leen los mensajes recientes, Ctrl+Mayús+A va a la siguiente conversación con actividad, Meta+/ muestra los atajos y /set cambia cualquier ajuste. La guía de usuario lo recoge todo.</string>
+    <string name="tour_a11y_body">Ajustes, Accesibilidad puede leer en voz alta los mensajes nuevos, decir quién escribe y añadir subtítulos, un destello para las menciones y áreas táctiles más grandes. Los sonidos y vibraciones propios de Heydrun están en Sonidos de la app, y los de notificación en Notificaciones. Con un teclado, Ctrl+Mayús+1 a Ctrl+Mayús+0 leen los mensajes recientes, Ctrl+Mayús+A va a la siguiente conversación con actividad, Meta+/ muestra los atajos y /set cambia cualquier ajuste. La guía de usuario lo recoge todo.</string>
 
     <!-- Language names -->
     <!-- <string name="lang_en" translatable="false">English</string> -->

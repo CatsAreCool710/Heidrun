@@ -14,7 +14,14 @@ from the same notes, so what you feel follows what you hear:
     python -m venv venv && venv/bin/pip install numpy scipy
     venv/bin/python tools/sounds/render_heydrun_sounds.py app/src/main/res/raw
 
-It stops if two sounds would feel the same.
+It stops if two vibrations would have the same shape, their kinds of pulse in order, as
+strength alone is too fine to tell apart. irssi-sound's own vibrations are written out in it,
+timed from the files and rising or falling as their SoX commands do. Then it runs
+`check_haptics.py`, which lays each vibration beside the bursts it finds in its sound and warns
+where the vibration misses separate hits, as notice's four quick bursts, or runs on well past
+the sound:
+
+    venv/bin/python tools/sounds/check_haptics.py app/src/main/res/raw
 
 To rebuild irssi-sound's, with SoX installed:
 

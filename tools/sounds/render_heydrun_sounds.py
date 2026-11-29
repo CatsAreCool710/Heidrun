@@ -28,6 +28,7 @@ import subprocess
 import sys
 import tempfile
 import wave
+import zlib
 
 import numpy as np
 from scipy.signal import butter, lfilter
@@ -35,7 +36,7 @@ from scipy.signal import butter, lfilter
 RATE = 44100
 HERE = pathlib.Path(__file__).resolve().parent
 KOTLIN = HERE.parent.parent / "app/src/main/java/fail/terrible/dev/heydrun/HapticPatterns.kt"
-RNG = np.random.default_rng(7)  # the same noise every time, so a rebuild changes nothing
+RNG = np.random.default_rng(7)  # reseeded per sound by Score, so a rebuild changes nothing
 
 
 def note(name):
@@ -201,7 +202,10 @@ PULSE_MS = {"thud": 90, "click": 40, "rise": 50, "fall": 50, "slowRise": 120, "s
 class Score:
     """A sound as notes laid out in time, and the vibration those notes make."""
 
-    def __init__(self, strength):
+    def __init__(self, strength, name):
+        global RNG
+        # Each sound's own noise, so changing one sound leaves the others as they were.
+        RNG = np.random.default_rng(zlib.crc32(name.encode()))
         self.strength = strength
         self.parts = []
         self.feel = []
@@ -292,44 +296,40 @@ def heydrun_sounds():
         out[name] = (score, norm(finish(score.audio())), quiet)
 
     # Arriving and leaving: join's two triangle tones, a step more.
-    c = Score(0.7)
+    c = Score(0.7, "snd_connected")
     for at, f in ((0, 1200), (0.1, 1500), (0.2, 1800)):
         c.tone(at, f, 0.35)
     put("snd_connected", c, lambda s: fade_h(s, 0, 0.35, 0.1))
-    d = Score(1.0)
+    d = Score(1.0, "snd_disconnected")
     for at, f in ((0, 1800), (0.1, 1500), (0.2, 1200)):
         d.tone(at, f, 0.35)
     put("snd_disconnected", d, lambda s: fade_h(s, 0, 0.35, 0.1))
-    # A file or chat offer: join's tones twice, held out to you.
-    o = Score(1.0)
-    o.tone(0, 1500, 0.2).tone(0.1, 1800, 0.2).tone(0.3, 1500, 0.5).tone(0.4, 1800, 0.5)
-    put("snd_dcc_offer", o, lambda s: fade_h(s, 0, 0.5, 0.1))
 
     # Said or changed: message's layered sweeps.
-    n = Score(0.5)
+    n = Score(0.5, "snd_nick")
     n.sweep(0, note("G4"), note("D5"), 0.06).sweep(0.06, note("D5"), note("G4"), 0.06)
     put("snd_nick", n, quiet=True)
-    t = Score(0.5)
+    t = Score(0.5, "snd_topic")
     t.sweep(0, note("E4"), note("A4"), 0.2).pluck(0.2, note("E5"), 0.25, gain=0.5)
     put("snd_topic", t, lambda s: fade_h(s, 0, 0.45, 0.2), quiet=True)
-    h = Score(1.0)
+    h = Score(1.0, "snd_highlight")
     h.sweep(0, note("D4"), note("A4"), 0.07).sweep(0.12, note("D4"), note("A4"), 0.07)
     h.feel = [(0, "click"), (0.12, "click"), (0.19, "rise")]  # two knocks ending in a rise, unlike voice
     put("snd_highlight", h)
-    ty = Score(1.0)
+    ty = Score(1.0, "snd_typing")
     ty.tick(0).tick(0.1)
     put("snd_typing", ty, lambda s: highpass(s, 300), quiet=True)
     # Your status: a sweep up when given, down when taken; an operator's lands on a pluck.
-    op = Score(1.0)
-    op.sweep(0, note("C4"), note("G4"), 0.12).pluck(0.14, note("C5"), 0.4)
+    op = Score(1.0, "snd_op")
+    op.sweep(0, note("C4"), note("G4"), 0.09).sweep(0.11, note("G4"), note("C5"), 0.09).pluck(0.22, note("C5"), 0.4)
     put("snd_op", op, lambda s: fade_h(lowpass(s, 3000), 0, 0.5, 0.25))
-    de = Score(1.0)
-    de.sweep(0, note("G4"), note("C4"), 0.12).pluck(0.14, note("C3"), 0.4)
+    de = Score(1.0, "snd_deop")
+    de.sweep(0, note("C5"), note("G4"), 0.09).sweep(0.11, note("G4"), note("C4"), 0.09).pluck(0.22, note("C4"), 0.4)
     put("snd_deop", de, lambda s: fade_h(lowpass(s, 3000), 0, 0.5, 0.25))
-    v = Score(0.7)
+    v = Score(0.7, "snd_voice")
     v.sweep(0, note("E4"), note("A4"), 0.09).sweep(0.11, note("A4"), note("D5"), 0.09)
     put("snd_voice", v)
-    dv = Score(0.7)
+    dv = Score(0.7, "snd_devoice")
     dv.sweep(0, note("D5"), note("A4"), 0.09).sweep(0.11, note("A4"), note("E4"), 0.09)
     put("snd_devoice", dv)
 
@@ -337,78 +337,86 @@ def heydrun_sounds():
     def strings(s, stop, out_len, lp=3000):
         return fade_p(phaser(lowpass(s, lp)), stop, out_len)
 
-    on = Score(1.0)
-    on.pluck(0, note("C4")).pluck(0.1, note("G4"))
-    put("snd_notify_online", on, lambda s: strings(s, 0.55, 0.3))
-    off = Score(1.0)
-    off.pluck(0, note("G4")).pluck(0.1, note("C4"))
-    put("snd_notify_offline", off, lambda s: strings(s, 0.55, 0.3))
-    inv = Score(1.0)
+    # Someone you watch: a sweep landing on a pluck, up as they come online, down as they go.
+    on = Score(1.0, "snd_notify_online")
+    on.sweep(0, note("C4"), note("G4"), 0.1, gain=0.7).pluck(0.12, note("G4"))
+    put("snd_notify_online", on, lambda s: strings(s, 0.6, 0.3))
+    off = Score(1.0, "snd_notify_offline")
+    off.sweep(0, note("G4"), note("C4"), 0.1, gain=0.7).pluck(0.12, note("C4"))
+    put("snd_notify_offline", off, lambda s: strings(s, 0.6, 0.3))
+    # A file or chat offer: a quick strum up, then one note plucked twice, held out to you.
+    o = Score(1.0, "snd_dcc_offer")
+    o.run(0, ["C3", "E3", "G3", "C4", "E4", "G4"], gap=0.02).pluck(0.25, note("G4"), 0.3).pluck(0.4, note("G4"), 0.3)
+    put("snd_dcc_offer", o, lambda s: strings(s, 0.75, 0.3))
+    inv = Score(1.0, "snd_invite")
     for i, nm in enumerate(("C4", "E4", "G4", "C5")):
         inv.pluck(0.07 * i, note(nm))
     put("snd_invite", inv, lambda s: strings(s, 0.65, 0.35))
-    re = Score(0.7)
-    re.pluck(0, note("E5"), 0.3).pluck(0.07, note("B5"), 0.3)
+    re = Score(0.7, "snd_reacted")
+    re.pluck(0, note("B5"), 0.3).pluck(0.09, note("B5"), 0.3)  # a double tap
     put("snd_reacted", re, lambda s: strings(s, 0.35, 0.2, 5000))
-    own = Score(0.5)
+    own = Score(0.5, "snd_own_reaction")
     own.pluck(0, note("A4"), 0.15)
     put("snd_own_reaction", own, lambda s: strings(s, 0.15, 0.08, 5000))
-    q = Score(0.7)
+    q = Score(0.7, "snd_identify")
     q.pluck(0, note("D4")).pluck(0.12, note("A4")).pluck(0.24, note("D5"), 0.4)
     put("snd_identify", q, lambda s: strings(s, 0.65, 0.3))
-    ok = Score(1.0)
+    ok = Score(1.0, "snd_identified")
     ok.run(0, ["D3", "D4", "F#3", "F#4", "A3", "A4", "D4", "D5"])
-    ok.pluck(0.2, note("D5"))
+    ok.pluck(0.2, note("A5")).pluck(0.35, note("A5"), 0.4)
     put("snd_identified", ok, lambda s: strings(s, 0.75, 0.35))
-    bad = Score(1.0)
+    bad = Score(1.0, "snd_identify_failed")
     bad.pluck(0, note("A3")).pluck(0.15, note("D3")).knock(0.3, 8, gain=0.8)
     put("snd_identify_failed", bad, lambda s: strings(s, 0.75, 0.3))
-    m = Score(0.7)
+    m = Score(0.7, "snd_memo")
     m.pluck(0, note("B4"), 0.3).pluck(0.12, note("E5"), 0.3).pluck(0.35, note("B4"), 0.3).pluck(0.47, note("E5"), 0.3)
     put("snd_memo", m, lambda s: strings(s, 0.8, 0.3))
 
     # The server, or a door shut: quit's and notice's noise.
-    k = Score(1.0)
-    k.knock(0, 10).knock(0.15, 10).sweep(0.25, 660, 220, 0.3, gain=0.6)
-    put("snd_kicked", k, lambda s: fade_h(s, 0, 0.6, 0.15))
-    b = Score(1.0)
+    k = Score(1.0, "snd_kicked")
+    # Kicked: a knock, a fall, and the door slammed behind you.
+    k.knock(0, 10).sweep(0.12, 660, 220, 0.25, gain=0.6).knock(0.4, 8)
+    put("snd_kicked", k, lambda s: fade_h(s, 0, 0.7, 0.15))
+    b = Score(1.0, "snd_banned")
     b.slam(0, 0.25).slam(0.3, 0.25)
     put("snd_banned", b, lambda s: fade_h(s, 0, 0.9, 0.3))
-    lk = Score(1.0)
+    lk = Score(1.0, "snd_locked")
     lk.knock(0, 6).pluck(0.25, note("B5"), 0.1, gain=0.6)
     put("snd_locked", lk, lambda s: fade_h(s, 0, 0.45, 0.1))
-    ns = Score(1.0)
+    ns = Score(1.0, "snd_netsplit")
     ns.tone(0, 1800, 0.3).tone(0.1, 1500, 0.3).tone(0.2, 1200, 0.3)
     ns.slam(0.32, 0.4, gain=0.7)
     put("snd_netsplit", ns, lambda s: fade_h(s, 0, 1.2, 0.4))
-    kn = Score(0.7)
+    kn = Score(0.7, "snd_knock")
     kn.knock(0, 12).knock(0.16, 12).knock(0.32, 12)
     put("snd_knock", kn)
     return out
 
 
-# irssi-sound's own sounds, rendered by render_irssi_sounds.sh: the vibration each one's notes
-# make, written out, as (ms, level, pause after, kind).
+# irssi-sound's own sounds, rendered by render_irssi_sounds.sh: their vibrations, as
+# (ms, level, pause after, kind). The timing is measured from the files, with
+# haptics_from_audio.py; whether a pulse rises or falls comes from each sound's SoX command.
 IRSSI_PULSES = {
-    # message's quick swell into a knock; frequent, so short. Yours fall away.
-    "MESSAGE": [(40, 0.5, 0, "rise"), (30, 1.0, 0, "click")],
-    "OWN_MESSAGE": [(40, 0.7, 0, "fall")],
-    # action's long sweep up, swirling; yours sweeps down.
-    "ACTION": [(60, 0.7, 0, "spin"), (30, 1.0, 0, "click")],
-    "OWN_ACTION": [(60, 0.5, 0, "spin")],
-    # notice is noise sped into knocks: thuds.
-    "NOTICE": [(80, 0.7, 0, "thud")],
-    "OWN_NOTICE": [(60, 0.5, 0, "thud")],
-    # private's run of plucks swirls, then knocks; yours falls.
-    "PRIVATE": [(60, 0.7, 60, "spin"), (40, 1.0, 90, "click"), (40, 1.0, 0, "click")],
-    "OWN_PRIVATE": [(40, 0.7, 60, "fall"), (30, 0.7, 0, "click")],
-    # mention: the strongest, two knocks and a thud.
-    "MENTION": [(50, 1.0, 100, "click"), (50, 1.0, 100, "click"), (90, 1.0, 0, "thud")],
-    # join lands with a thud and settles; part builds up and thuds out the door; quit, which
-    # leaves the whole network, falls between two thuds.
-    "JOIN": [(100, 1.0, 0, "thud"), (50, 1.0, 0, "fall")],
-    "PART": [(50, 1.0, 0, "rise"), (100, 1.0, 0, "thud")],
-    "QUIT": [(100, 1.0, 0, "thud"), (50, 1.0, 60, "fall"), (100, 1.0, 0, "thud")],
+    # message: one 90 ms chirp, up; yours down.
+    "MESSAGE": [(50, 0.5, 0, "rise")],
+    "OWN_MESSAGE": [(50, 0.5, 0, "fall")],
+    # action: a 250 ms whoosh up from deep bass; yours down.
+    "ACTION": [(120, 0.7, 0, "slowRise")],
+    "OWN_ACTION": [(50, 0.5, 50, "fall"), (50, 0.5, 50, "fall"), (50, 0.5, 0, "fall")],
+    # notice: four bursts of noise about 65 ms apart, each swelling, like a machine gun; yours
+    # the same four, each hitting and dying away, lighter.
+    "NOTICE": [(20, 0.7, 50, "click"), (20, 0.7, 50, "click"), (20, 0.7, 50, "click"), (20, 0.7, 0, "click")],
+    "OWN_NOTICE": [(20, 1.0, 50, "tick"), (20, 1.0, 50, "tick"), (20, 1.0, 50, "tick"), (20, 1.0, 0, "tick")],
+    # private: a cascade of plucks down, ringing out; yours up.
+    "PRIVATE": [(60, 1.0, 60, "spin"), (50, 1.0, 0, "fall")],
+    "OWN_PRIVATE": [(60, 0.5, 60, "spin"), (50, 0.5, 0, "rise")],
+    # mention: half a second of two sweeps crossing, up and down at once, the strongest.
+    "MENTION": [(90, 1.0, 60, "thud"), (50, 1.0, 60, "rise"), (50, 1.0, 0, "fall")],
+    # join: two tones stepping up at 120 ms; part stepping down; kicks share part's sound.
+    "JOIN": [(40, 0.7, 80, "click"), (50, 0.7, 0, "rise")],
+    "PART": [(40, 0.7, 80, "click"), (50, 0.7, 0, "fall")],
+    # quit: an explosion, a second of overdriven roar dying away over half a second more.
+    "QUIT": [(100, 1.0, 120, "thud"), (100, 1.0, 200, "thud"), (50, 1.0, 0, "fall")],
 }
 
 
@@ -426,12 +434,14 @@ def kotlin(scores):
         lv = ("%g" % level) + "f"
         return f"Pulse({ms}, {lv}, {gap}, p.{kind})"
 
+    # Strength alone is too fine to tell two apart, under a screen reader's own taps above
+    # all, so every vibration needs its own shape: its kinds of pulse, in order.
     seen = {}
     for key, pulses in rows.items():
-        sig = tuple((k, lv) for _, lv, _, k in pulses)
-        if sig in seen:
-            sys.exit(f"{key} would feel the same as {seen[sig]}: {sig}")
-        seen[sig] = key
+        shape = tuple(k for _, _, _, k in pulses)
+        if shape in seen:
+            sys.exit(f"{key} would feel like {seen[shape]}, differing only in strength: {' '.join(shape)}")
+        seen[shape] = key
 
     lines = [
         "/*",
@@ -492,6 +502,8 @@ def main(folder):
             print(p.name, p.stat().st_size)
     KOTLIN.write_text(kotlin(scores), encoding="utf-8", newline="\n")
     print("wrote", KOTLIN.name)
+    # Each vibration beside its sound's bursts, as the files play them.
+    subprocess.run([sys.executable, str(HERE / "check_haptics.py"), str(folder)], check=True)
 
 
 if __name__ == "__main__":

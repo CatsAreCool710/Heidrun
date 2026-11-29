@@ -15,7 +15,9 @@ Heydrun is a free and open source IRC client for Android, built first for screen
 
 > **Requirements:** Android 8.0 (API 26) or higher &nbsp;·&nbsp; **License:** GPLv3
 
-> **Still in development.** Heydrun changes quickly. Some things may not work as expected, and some wording may be unclear or wrong, in English or in translation. Please [report what you find](https://github.com/CatsAreCool710/Heydrun/issues). It's written with AI help; see [How Heydrun is made](#how-heydrun-is-made).
+## Still in development
+
+Heydrun changes quickly. Some things may not work as expected, and some wording may be unclear or wrong, in English or in translation. Please [report what you find](https://github.com/CatsAreCool710/Heydrun/issues). It's written with AI help; see [How Heydrun is made](#how-heydrun-is-made).
 
 ---
 

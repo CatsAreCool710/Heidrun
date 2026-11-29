@@ -8,6 +8,11 @@ and one stylesheet, made to be read with a screen reader, a keyboard, or large t
 
     python tools/site/build.py
     python tools/site/build.py <folder>
+    python tools/site/build.py <folder> --dev
+
+With --dev, the guides are the dev branch's, published under dev/ beside the stable ones: each page
+says so, links to the stable guides, and is titled as dev. tools/site/deploy.sh builds and
+publishes both.
 
 Links between guides become links between pages; anchors keep GitHub's form, so a link to
 reference.md#highlights reaches the same heading here.
@@ -209,6 +214,7 @@ th, td { border: 1px solid var(--rule); padding: 0.5rem 0.6rem; text-align: left
 th { background: var(--nav-bg); }
 hr { border: 0; border-top: 1px solid var(--rule); margin: 2rem 0; }
 footer { border-top: 1px solid var(--rule); margin-top: 3rem; padding: 1rem; color: var(--muted); font-size: 1rem; }
+.channel { border: 2px solid var(--focus); border-radius: 6px; padding: 0.75rem 1rem; margin: 0 0 1.5rem; }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
 """
 
@@ -232,10 +238,10 @@ PAGE = """<!doctype html>
 </nav>
 </header>
 <main id="content" tabindex="-1">
-{body}
+{notice}{body}
 </main>
 <footer>
-<p>{site} is free software under the GNU General Public License, version 3 or later. <a href="https://github.com/CatsAreCool710/Heydrun">Heydrun on GitHub</a>.</p>
+<p>{site} is free software under the GNU General Public License, version 3 or later. <a href="https://github.com/CatsAreCool710/Heydrun">Heydrun on GitHub</a>. {other}</p>
 </footer>
 </body>
 </html>
@@ -265,38 +271,92 @@ def description(md):
     return SITE_NAME
 
 
-def build(out):
+# Dev guides say what they are first, and each site links to the other.
+DEV_NOTICE = ("<p class=\"channel\" role=\"note\">These guides are for Heydrun's dev builds, and may describe "
+              "what isn't in a release yet. <a href=\"{stable}\">Guides for the stable release</a>.</p>\n")
+TO_DEV = '<a href="{dev}">Guides for dev builds</a>.'
+TO_STABLE = '<a href="{stable}">Guides for the stable release</a>.'
+
+
+DEV_DOCS = ROOT / "dev-docs"
+GUIDES_ROOT = "\x01"  # stands for the way back to the guides' root until a page knows it
+
+
+def dev_order():
+    """The developer docs: README, the developers/ page, first, then the rest by name."""
+    if not DEV_DOCS.exists():
+        return []
+    rest = [p.stem for p in sorted(DEV_DOCS.glob("*.md")) if p.stem != "README"]
+    return (["README"] if (DEV_DOCS / "README.md").exists() else []) + rest
+
+
+def dev_markdown(md, branch):
+    """A developer doc's links, ready to render: README is the developers/ page, a link into
+    docs/ goes to that guide here, and a link to any other file in the repository goes to it on
+    GitHub, on [branch]."""
+    md = re.sub(r"\]\(README\.md(#[^)]*)?\)", lambda m: "](index.md%s)" % (m.group(1) or ""), md)
+    md = re.sub(r"\]\(\.\./docs/([\w-]+)\.md(#[^)]*)?\)", lambda m: "](%s%s%s)" % (
+        GUIDES_ROOT, "" if m.group(1) == "index" else m.group(1) + "/", m.group(2) or ""), md)
+    return re.sub(r"\]\(\.\./([^)\s]+)\)", lambda m: "](https://github.com/CatsAreCool710/Heydrun/blob/%s/%s)" % (
+        branch, m.group(1)), md)
+
+
+def build(out, dev=False):
     out = pathlib.Path(out)
     if out.exists():
         shutil.rmtree(out)
     out.mkdir(parents=True)
     (out / "style.css").write_text(CSS, encoding="utf-8")
     pages = order()
+    devs = dev_order()
     titles = {}
     for name in pages:
         t = []
         render((DOCS / (name + ".md")).read_text(encoding="utf-8"), 0, t)
         titles[name] = t[0] if t else name
-    for name in pages:
-        md = (DOCS / (name + ".md")).read_text(encoding="utf-8")
-        depth = 0 if name == "index" else 1
-        up = "../" * depth
-        t = []
-        body = render(md, depth, t)
-        nav = "\n".join(
-            '<li><a href="%s"%s>%s</a></li>' % (
-                (up or "./") + ("" if p == "index" else p + "/"),
-                ' aria-current="page"' if p == name else "",
-                html.escape("Home" if p == "index" else titles[p]))
-            for p in pages)
-        title = SITE_NAME + " documentation" if name == "index" else "%s - %s" % (titles[name], SITE_NAME)
+
+    def nav(up, current):
+        """The guides, then the developer docs as one entry, from a page [up] below the root."""
+        items = [((up or "./") + ("" if p == "index" else p + "/"), p, "Home" if p == "index" else titles[p]) for p in pages]
+        if devs:
+            items.append((up + "developers/", "developers", "Developers"))
+        return "\n".join('<li><a href="%s"%s>%s</a></li>' % (
+            href, ' aria-current="page"' if key == current else "", html.escape(label)) for href, key, label in items)
+
+    def write(dest, md, body, title, up, current):
+        if dev:
+            title += " (dev)"
+        # The stable guides are one folder up from the dev ones, which are in dev/.
+        stable = up + "../"
+        notice = DEV_NOTICE.format(stable=stable) if dev else ""
+        other = TO_STABLE.format(stable=stable) if dev else TO_DEV.format(dev=up + "dev/")
         page = PAGE.format(title=html.escape(title), desc=html.escape(description(md)), up=up,
-                           home=up or "./", site=SITE_NAME, nav=nav, body=body)
-        dest = out / "index.html" if name == "index" else out / name / "index.html"
+                           home=up or "./", site=SITE_NAME, nav=nav(up, current), body=body, notice=notice, other=other)
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(page, encoding="utf-8")
         print(dest.relative_to(out))
 
+    for name in pages:
+        md = (DOCS / (name + ".md")).read_text(encoding="utf-8")
+        depth = 0 if name == "index" else 1
+        up = "../" * depth
+        body = render(md, depth, [])
+        title = SITE_NAME + " documentation" if name == "index" else "%s - %s" % (titles[name], SITE_NAME)
+        write(out / "index.html" if name == "index" else out / name / "index.html", md, body, title, up, name)
+
+    # The developer docs, under developers/: links between them are rendered as the guides' are,
+    # from inside developers/.
+    for name in devs:
+        md = dev_markdown((DEV_DOCS / (name + ".md")).read_text(encoding="utf-8"), "dev" if dev else "main")
+        inner = 0 if name == "README" else 1
+        up = "../" * (inner + 1)
+        t = []
+        body = render(md, inner, t).replace(GUIDES_ROOT, up)
+        title = "%s - %s" % (t[0] if t else name, SITE_NAME)
+        dest = out / "developers" / "index.html" if name == "README" else out / "developers" / name / "index.html"
+        write(dest, md, body, title, up, "developers")
+
 
 if __name__ == "__main__":
-    build(sys.argv[1] if len(sys.argv) > 1 else ROOT / "build" / "site")
+    args = [a for a in sys.argv[1:] if a != "--dev"]
+    build(args[0] if args else ROOT / "build" / "site", dev="--dev" in sys.argv[1:])

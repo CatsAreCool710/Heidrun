@@ -1,0 +1,7 @@
+Changed:
+- Settings, Accessibility in a clearer order, with a heading for messages from other buffers
+- Read private messages from other buffers: its own switch, off by default
+
+Fixed:
+- A notice to you, such as NickServ's, now sounds wherever it lands, and a new query is announced
+- Day headings and the unread line come before their message

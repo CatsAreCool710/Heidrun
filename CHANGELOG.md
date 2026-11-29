@@ -1,6 +1,8 @@
 # Changelog
 All notable changes to Heydrun are documented here, including HexDroid's history from before the fork.
 
+## [1.8.1] Unreleased
+
 ## [1.8.0] 2026-11-28
 Heydrun's first release under its own name: HexDroid, taken rather too far for screen reader and braille users.
 

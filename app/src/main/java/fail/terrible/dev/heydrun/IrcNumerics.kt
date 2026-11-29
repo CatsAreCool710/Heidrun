@@ -229,6 +229,7 @@ internal fun IrcClient.buildNumericHandlers(
                     "LINELEN" -> v?.toIntOrNull()?.takeIf { it in 512..65535 }?.let { ll = it }
                     // WHOX is a flag token (no value): server supports extended WHO %fields,querytype
                     "WHOX" -> whoxSupported = true
+                    "NETWORK" -> if (v.equals("BitlBee", ignoreCase = true)) isBitlBee = true
                     // BOT=<char>: the user-mode letter that marks a bot; also the flag shown
                     // in WHO/WHOX replies for bots (Bot Mode spec).
                     "BOT" -> botModeChar = v?.trim()?.firstOrNull()

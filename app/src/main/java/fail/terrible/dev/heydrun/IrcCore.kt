@@ -2101,8 +2101,23 @@ class IrcClient(val config: IrcConfig) {
         return tracks.map { it.id }
     }
 
+    /**
+     * The network is BitlBee, as its ISUPPORT says (NETWORK=BitlBee), directly or through a
+     * bouncer, which passes the network's ISUPPORT on. BitlBee has no message-tags, so typing
+     * goes to and from its contacts as its own CTCP TYPING.
+     */
+    @Volatile internal var isBitlBee: Boolean = false
+
     /** Send a typing TAGMSG to [target]; [state] is "active", "paused" or "done". */
     suspend fun sendTypingStatus(target: String, state: String) {
+        if (isBitlBee) {
+            // To a contact only: not a channel, BitlBee's root or a bouncer's *status.
+            if (isChannelName(target) || target.equals("root", ignoreCase = true) || target.startsWith("*")) return
+            val n = bitlbeeTypingNumber(state) ?: return
+            if (sendBacklogMs() > 0) return
+            sendRaw("PRIVMSG $target :\u0001TYPING $n\u0001")
+            return
+        }
         // Typing is a client tag on message-tags; there is no typing capability to negotiate.
         if (!hasCap("message-tags")) return
         // A server that denies the tag strips it, leaving an empty TAGMSG the server then rejects.
@@ -2462,6 +2477,7 @@ class IrcClient(val config: IrcConfig) {
         namesRequested.clear()
         historyExpectUntil.clear()
         selfJoinServerMs.clear()
+        isBitlBee = false
         serverClockOffsetMs = 0L
         serverClockFromEcho = false
         zncLastSeen.clear()

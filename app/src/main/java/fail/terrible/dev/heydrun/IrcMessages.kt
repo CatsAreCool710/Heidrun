@@ -47,6 +47,25 @@ internal fun IrcClient.clientVar(name: String): String? = when (name) {
     else -> deviceVars?.invoke(name)
 }
 
+/**
+ * BitlBee's CTCP TYPING as Heydrun's typing states: 1 typing, 2 typed something but stopped
+ * (BitlBee's "thinking"), 0 not typing; null for anything else.
+ */
+internal fun bitlbeeTypingState(arg: String): String? = when (arg.trim().take(1)) {
+    "1" -> "active"
+    "2" -> "paused"
+    "0" -> "done"
+    else -> null
+}
+
+/** Heydrun's typing state as BitlBee's CTCP TYPING number. */
+internal fun bitlbeeTypingNumber(state: String): Int? = when (state) {
+    "active" -> 1
+    "paused" -> 2
+    "done" -> 0
+    else -> null
+}
+
 /** PART [chan], with [reason] or else the part message from Settings, its variables filled in. */
 internal fun IrcClient.partCommand(chan: String, reason: String = ""): String {
     val why = reason.ifBlank { expandClientVars(config.partMessage) { clientVar(it) } }
@@ -253,6 +272,14 @@ internal suspend fun IrcClient.onPrivmsg(
                 val ctcpArgs = if (spaceIdx > 0) ctcpContent.substring(spaceIdx + 1) else ""
                 // A replayed request is never answered, and a replayed DCC offer is stale.
                 val replayed = playbackHistory || isHeuristicHistory(buf, serverTimeMs, nowMs)
+                // BitlBee's typing, its own CTCP: shown as IRCv3 typing is, never as a request.
+                if (ctcpCmd == "TYPING") {
+                    val state = bitlbeeTypingState(ctcpArgs)
+                    if (state != null && !replayed) {
+                        send(IrcEvent.TypingStatus(target = from, nick = from, state = state, timeMs = serverTimeMs))
+                    }
+                    return
+                }
                 if (ctcpCmd != "ACTION") {
                     send(IrcEvent.CtcpRequest(from, target, ctcpCmd, ctcpArgs, isHistory = replayed))
                     if (replayed) return

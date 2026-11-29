@@ -2242,8 +2242,9 @@ class IrcViewModel(
         if (currentKey.isBlank()) return
         val (netId, bufferName) = splitKey(currentKey)
         val rt = runtimes[netId] ?: return
+        // BitlBee has no message-tags; its contacts take typing as its own CTCP TYPING.
         if (!rt.client.hasCap("draft/typing") && !rt.client.hasCap("typing")
-            && !rt.client.hasCap("message-tags")) return
+            && !rt.client.hasCap("message-tags") && !rt.client.isBitlBee) return
         // DCC: A pseudo-buffer name is not a nick or a channel, so a typing TAGMSG addressed to it comes straight back as 401.
         // Also bounces back as ERR_NOSUCHNICK. Skip silently.
         if (isPseudoBuffer(bufferName)) return

@@ -223,6 +223,7 @@ internal val IRC_COMMANDS = listOf(
 
     // Bouncer shortcuts
     IrcCommand("znc", "/znc <command>", R.string.cmd_znc),
+    IrcCommand("bitlbee", "/bitlbee <command>", R.string.cmd_bitlbee),
     IrcCommand("otr", "/otr <command>", R.string.cmd_otr),
     IrcCommand("age", "/age pending | trust <nick> | reject <nick>", R.string.cmd_age),
     IrcCommand("agm-key", "/agm-key gen | set | clear | info [target]", R.string.cmd_agm_key),
@@ -357,6 +358,23 @@ private val SUB_COMMANDS: Map<String, List<IrcCommand>> = mapOf(
         IrcCommand("FLAGS", "FLAGS <channel> <user> [flags]", R.string.cmd_as_flags),
         IrcCommand("ACCESS", "ACCESS <channel> [LIST|ADD|DEL] [user] [level]", R.string.cmd_as_access),
         IrcCommand("HELP", "HELP [command]", R.string.cmd_as_help),
+    ),
+    // BitlBee's root — its command table, root_commands.c
+    "bitlbee" to listOf(
+        IrcCommand("account", "account <add|del|list|on|off|set> [account]", R.string.cmd_bitlbee_account),
+        IrcCommand("identify", "identify <password>", R.string.cmd_bitlbee_identify),
+        IrcCommand("add", "add <account> <handle> [nick]", R.string.cmd_bitlbee_add),
+        IrcCommand("remove", "remove <nick>", R.string.cmd_bitlbee_remove),
+        IrcCommand("rename", "rename <nick> <new nick>", R.string.cmd_bitlbee_rename),
+        IrcCommand("info", "info <nick>", R.string.cmd_bitlbee_info),
+        IrcCommand("blist", "blist [all|online|offline|away]", R.string.cmd_bitlbee_blist),
+        IrcCommand("block", "block <nick>", R.string.cmd_bitlbee_block),
+        IrcCommand("allow", "allow <nick>", R.string.cmd_bitlbee_allow),
+        IrcCommand("chat", "chat <add|list|with> ...", R.string.cmd_bitlbee_chat),
+        IrcCommand("set", "set [setting] [value]", R.string.cmd_bitlbee_set),
+        IrcCommand("save", "save", R.string.cmd_bitlbee_save),
+        IrcCommand("transfer", "transfer [list|cancel|reject] [id]", R.string.cmd_bitlbee_transfer),
+        IrcCommand("help", "help [topic]", R.string.cmd_bitlbee_help),
     ),
     // ZNC *status — curated from https://wiki.znc.in/Using_commands
     "znc" to listOf(

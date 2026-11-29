@@ -136,6 +136,11 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
             val rest = parts.drop(1).joinToString(" ").trim()
             if (rest.isNotBlank()) privmsg("*status", rest)
         }
+        // BitlBee's root, which takes its commands in a private message as in &bitlbee.
+        "bitlbee" -> {
+            val rest = parts.drop(1).joinToString(" ").trim()
+            if (rest.isNotBlank()) privmsg("root", rest)
+        }
         // ZNC's playback and controlpanel modules, the same way.
         "playback" -> {
             val rest = parts.drop(1).joinToString(" ").trim()

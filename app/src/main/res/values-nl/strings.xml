@@ -397,7 +397,6 @@
     <string name="nick_dnd_deny">Niet meer doorlaten bij Niet storen</string>
     <string name="notif_group_sound">Geluid</string>
     <string name="notif_group_vibration">Trilling</string>
-    <string name="notif_group_in_app">Terwijl Heydrun open is</string>
     <string name="setting_notify_highlights">Vermeldingen en markeerwoorden</string>
     <string name="setting_notify_pm">Privéberichten</string>
     <string name="setting_notify_reactions">Reacties op je berichten</string>

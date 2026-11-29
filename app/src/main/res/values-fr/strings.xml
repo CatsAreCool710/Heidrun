@@ -397,7 +397,6 @@
     <string name="nick_dnd_deny">Ne plus laisser passer malgré Ne pas déranger</string>
     <string name="notif_group_sound">Son</string>
     <string name="notif_group_vibration">Vibration</string>
-    <string name="notif_group_in_app">Quand Heydrun est ouvert</string>
     <string name="setting_notify_highlights">Mentions et mots de surlignage</string>
     <string name="setting_notify_pm">Messages privés</string>
     <string name="setting_notify_reactions">Réactions à vos messages</string>

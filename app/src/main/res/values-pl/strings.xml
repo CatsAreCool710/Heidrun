@@ -397,7 +397,6 @@
     <string name="nick_dnd_deny">Przestań przepuszczać w trybie Nie przeszkadzać</string>
     <string name="notif_group_sound">Dźwięk</string>
     <string name="notif_group_vibration">Wibracje</string>
-    <string name="notif_group_in_app">Gdy Heydrun jest otwarty</string>
     <string name="setting_notify_highlights">Wzmianki i słowa wyróżniające</string>
     <string name="setting_notify_pm">Prywatne wiadomości</string>
     <string name="setting_notify_reactions">Reakcje na twoje wiadomości</string>

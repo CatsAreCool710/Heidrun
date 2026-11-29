@@ -397,7 +397,6 @@
     <string name="nick_dnd_deny">Bei Nicht stören nicht mehr durchlassen</string>
     <string name="notif_group_sound">Ton</string>
     <string name="notif_group_vibration">Vibration</string>
-    <string name="notif_group_in_app">Während Heydrun offen ist</string>
     <string name="setting_notify_highlights">Erwähnungen und Hervorhebungswörter</string>
     <string name="setting_notify_pm">Private Nachrichten</string>
     <string name="setting_notify_reactions">Reaktionen auf deine Nachrichten</string>

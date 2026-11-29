@@ -397,7 +397,6 @@
     <string name="nick_dnd_deny">Rahatsız etmeyinde artık geçmesin</string>
     <string name="notif_group_sound">Ses</string>
     <string name="notif_group_vibration">Titreşim</string>
-    <string name="notif_group_in_app">Heydrun açıkken</string>
     <string name="setting_notify_highlights">Bahsedilmeler ve vurgu sözcükleri</string>
     <string name="setting_notify_pm">Özel mesajlar</string>
     <string name="setting_notify_reactions">Mesajlarına tepkiler</string>

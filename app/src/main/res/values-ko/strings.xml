@@ -397,7 +397,6 @@
     <string name="nick_dnd_deny">방해 금지 통과 중지</string>
     <string name="notif_group_sound">소리</string>
     <string name="notif_group_vibration">진동</string>
-    <string name="notif_group_in_app">Heydrun이 열려 있을 때</string>
     <string name="setting_notify_highlights">멘션과 강조 단어</string>
     <string name="setting_notify_pm">개인 메시지</string>
     <string name="setting_notify_reactions">내 메시지에 대한 반응</string>

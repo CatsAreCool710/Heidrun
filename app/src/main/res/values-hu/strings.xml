@@ -397,7 +397,6 @@
     <string name="nick_dnd_deny">Átengedés megszüntetése</string>
     <string name="notif_group_sound">Hang</string>
     <string name="notif_group_vibration">Rezgés</string>
-    <string name="notif_group_in_app">Amíg a Heydrun nyitva van</string>
     <string name="setting_notify_highlights">Említések és kiemelő szavak</string>
     <string name="setting_notify_pm">Privát üzenetek</string>
     <string name="setting_notify_reactions">Reakciók az üzeneteidre</string>

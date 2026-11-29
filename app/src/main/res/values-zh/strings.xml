@@ -397,7 +397,6 @@
     <string name="nick_dnd_deny">勿扰时不再放行</string>
     <string name="notif_group_sound">声音</string>
     <string name="notif_group_vibration">振动</string>
-    <string name="notif_group_in_app">Heydrun 打开时</string>
     <string name="setting_notify_highlights">提及和高亮词</string>
     <string name="setting_notify_pm">私信</string>
     <string name="setting_notify_reactions">对你消息的回应</string>

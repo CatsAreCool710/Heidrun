@@ -397,7 +397,6 @@
     <string name="nick_dnd_deny">おやすみモード中の通知をやめる</string>
     <string name="notif_group_sound">サウンド</string>
     <string name="notif_group_vibration">バイブ</string>
-    <string name="notif_group_in_app">Heydrun を開いている間</string>
     <string name="setting_notify_highlights">メンションとハイライト語</string>
     <string name="setting_notify_pm">プライベートメッセージ</string>
     <string name="setting_notify_reactions">あなたのメッセージへのリアクション</string>

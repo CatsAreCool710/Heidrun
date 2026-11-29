@@ -397,7 +397,6 @@
     <string name="nick_dnd_deny">Не пропускати при «Не турбувати»</string>
     <string name="notif_group_sound">Звук</string>
     <string name="notif_group_vibration">Вібрація</string>
-    <string name="notif_group_in_app">Доки Heydrun відкрито</string>
     <string name="setting_notify_highlights">Згадки та слова підсвічування</string>
     <string name="setting_notify_pm">Особисті повідомлення</string>
     <string name="setting_notify_reactions">Реакції на ваші повідомлення</string>

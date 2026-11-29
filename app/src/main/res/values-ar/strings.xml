@@ -397,7 +397,6 @@
     <string name="nick_dnd_deny">إيقاف السماح بالمرور أثناء عدم الإزعاج</string>
     <string name="notif_group_sound">الصوت</string>
     <string name="notif_group_vibration">الاهتزاز</string>
-    <string name="notif_group_in_app">أثناء فتح Heydrun</string>
     <string name="setting_notify_highlights">الإشارات وكلمات التمييز</string>
     <string name="setting_notify_pm">الرسائل الخاصة</string>
     <string name="setting_notify_reactions">التفاعلات مع رسائلك</string>

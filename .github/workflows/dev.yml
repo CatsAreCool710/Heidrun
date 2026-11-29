@@ -62,9 +62,38 @@ jobs:
     env:
       VERSION: ${{ needs.apk.outputs.version }}
     steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: CHANGELOG.md
+          sparse-checkout-cone-mode: false
+
       - uses: actions/download-artifact@v8
         with:
           name: apk
+
+      # The changelog's notes not released yet, and every commit since the latest stable release.
+      # Not GitHub's own notes, which compare with the dev build before, whose tag is gone.
+      - name: Write the notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          stable=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name 2>/dev/null || true)
+          awk '/^## \[[0-9.]+\] Unreleased/ { on = 1; next } on && /^## \[/ { exit } on { print }' CHANGELOG.md \
+            > "$RUNNER_TEMP/unreleased.md"
+          {
+            echo "A development build of Heydrun, from the dev branch. It may have bugs; stable releases are the ones not marked pre-release. It updates, and is updated by, the stable app."
+            echo
+            if [ -s "$RUNNER_TEMP/unreleased.md" ] && grep -q '[^[:space:]]' "$RUNNER_TEMP/unreleased.md"; then
+              echo "## Changes since ${stable:-the last release}"
+              echo
+              cat "$RUNNER_TEMP/unreleased.md"
+              echo
+            fi
+            if [ -n "$stable" ]; then
+              echo "[Every commit since $stable]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/$stable...$GITHUB_SHA)"
+            fi
+          } > "$RUNNER_TEMP/notes.md"
+          cat "$RUNNER_TEMP/notes.md"
 
       - name: Publish pre-release
         uses: softprops/action-gh-release@v3
@@ -75,10 +104,7 @@ jobs:
           prerelease: true
           make_latest: false
           files: heydrun-v*.apk
-          generate_release_notes: true
-          body: |
-            A development build of Heydrun, from the dev branch. It may have bugs; stable releases
-            are the ones not marked pre-release. It updates, and is updated by, the stable app.
+          body_path: ${{ runner.temp }}/notes.md
 
       - name: Keep only the newest dev pre-release
         env:

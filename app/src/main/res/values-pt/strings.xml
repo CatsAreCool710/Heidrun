@@ -140,6 +140,8 @@
     <string name="speech_level_clientcrap">Notas do Heydrun</string>
     <string name="speech_level_clientcrap_desc">Alguém que se ausenta ou volta, inicia sessão ou muda de host ou de nome, e o que os scripts mostram.</string>
     <string name="a11y_group_reading">Como as mensagens são lidas</string>
+    <string name="a11y_group_voice">Voz</string>
+    <string name="a11y_group_other">Mensagens de outras conversas</string>
     <string name="a11y_group_aloud">Ler em voz alta</string>
     <string name="a11y_group_alerts">Alertas falados</string>
     <string name="a11y_group_vision">Visão</string>

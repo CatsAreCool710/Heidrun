@@ -140,6 +140,8 @@
     <string name="speech_level_clientcrap">Notities van Heydrun</string>
     <string name="speech_level_clientcrap_desc">Iemand die weggaat of terugkomt, inlogt of van host of naam verandert, en wat scripts tonen.</string>
     <string name="a11y_group_reading">Hoe berichten worden gelezen</string>
+    <string name="a11y_group_voice">Stem</string>
+    <string name="a11y_group_other">Berichten uit andere gesprekken</string>
     <string name="a11y_group_aloud">Voorlezen</string>
     <string name="a11y_group_alerts">Gesproken meldingen</string>
     <string name="a11y_group_vision">Zicht</string>

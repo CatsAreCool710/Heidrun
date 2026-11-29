@@ -140,6 +140,8 @@
     <string name="speech_level_clientcrap">ملاحظات Heydrun</string>
     <string name="speech_level_clientcrap_desc">ابتعاد أحدهم أو عودته، أو تسجيل دخوله، أو تغيير مضيفه أو اسمه، وما تعرضه السكربتات.</string>
     <string name="a11y_group_reading">كيف تُقرأ الرسائل</string>
+    <string name="a11y_group_voice">الصوت</string>
+    <string name="a11y_group_other">رسائل من المحادثات الأخرى</string>
     <string name="a11y_group_aloud">القراءة بصوت عالٍ</string>
     <string name="a11y_group_alerts">تنبيهات منطوقة</string>
     <string name="a11y_group_vision">الرؤية</string>

@@ -70,6 +70,81 @@ internal fun LazyListScope.accessibilitySettings(
 ) {
 if (onePage) item(key = "hdr_ACCESSIBILITY") { OnePageHeader(SettingsCategory.ACCESSIBILITY) }
 
+item(key = "a11y_hdr_voice") { SettingsSubheading(stringResource(R.string.a11y_group_voice)) }
+item(key = "set_70") {
+    Column(Modifier.fillMaxWidth()) {
+        ChoicePicker(
+            label = stringResource(R.string.setting_speech_engine),
+            choices = listOf(
+                SpeechEngine.SCREEN_READER to stringResource(R.string.speech_engine_screen_reader),
+                SpeechEngine.TEXT_TO_SPEECH to stringResource(R.string.speech_engine_tts),
+            ),
+            current = s.speechEngine,
+        ) { v -> onUpdate { copy(speechEngine = v) } }
+        Text(stringResource(R.string.setting_speech_engine_desc), style = MaterialTheme.typography.bodySmall)
+    }
+}
+// Heydrun's own voice only: the screen reader keeps its own speed and pitch.
+if (s.speechEngine == SpeechEngine.TEXT_TO_SPEECH) item(key = "voice_rate") {
+    val rateName = stringResource(R.string.setting_voice_rate)
+    val pitchName = stringResource(R.string.setting_voice_pitch)
+    Column(Modifier.fillMaxWidth()) {
+        Text(rateName, style = MaterialTheme.typography.titleSmall, modifier = Modifier.clearAndSetSemantics {})
+        RemoteSafeSlider(s.speechRate, { v -> onUpdate { copy(speechRate = (v * 10).roundToInt() / 10f) } }, 0.5f..3f, 0.1f, rateName, "${"%.1f".format(s.speechRate)}")
+        Text(pitchName, style = MaterialTheme.typography.titleSmall, modifier = Modifier.clearAndSetSemantics {})
+        RemoteSafeSlider(s.speechPitch, { v -> onUpdate { copy(speechPitch = (v * 10).roundToInt() / 10f) } }, 0.5f..2f, 0.1f, pitchName, "${"%.1f".format(s.speechPitch)}")
+        Text(stringResource(R.string.setting_voice_rate_desc), style = MaterialTheme.typography.bodySmall)
+    }
+}
+item(key = "a11y_hdr_aloud") { SettingsSubheading(stringResource(R.string.a11y_group_aloud)) }
+item(key = "set_67") { SettingToggle(stringResource(R.string.setting_read_messages_aloud), s.readMessagesAloud) { onUpdate { copy(readMessagesAloud = !readMessagesAloud) } } }
+if (s.readMessagesAloud) {
+    item(key = "set_69") { SettingToggle(stringResource(R.string.setting_read_own_messages_aloud), s.readOwnMessagesAloud) { onUpdate { copy(readOwnMessagesAloud = !readOwnMessagesAloud) } } }
+    item(key = "speech_busy") {
+        Column(Modifier.fillMaxWidth()) {
+            SettingToggle(stringResource(R.string.setting_busy_summary), s.speechBusySummary, description = stringResource(R.string.setting_busy_summary_desc)) {
+                onUpdate { copy(speechBusySummary = !speechBusySummary) }
+            }
+        }
+    }
+}
+if (s.readMessagesAloud) {
+    // What is read, kind by kind: irssi's message levels under plainer names. The note is about
+    // every group, so it comes before their headings rather than under the first.
+    item(key = "speech_levels_desc") {
+        Text(stringResource(R.string.speech_levels_desc), style = MaterialTheme.typography.bodySmall, modifier = Modifier.fillMaxWidth())
+    }
+    for ((group, rows) in SPEECH_LEVEL_GROUPS) {
+        item(key = "speech_levels_$group") {
+            Heading(stringResource(group), style = MaterialTheme.typography.titleSmall, fontWeight = null)
+        }
+        for (r in rows) item(key = "speech_level_${r.level.name}") {
+            SettingToggle(stringResource(r.label), r.level in s.speechLevels, description = r.desc?.let { stringResource(it) }) {
+                onUpdate { copy(speechLevels = if (r.level in speechLevels) speechLevels - r.level else speechLevels + r.level) }
+            }
+        }
+    }
+    item(key = "read_topic_join") {
+        SettingToggle(stringResource(R.string.setting_read_topic_join), s.readTopicOnJoin, description = stringResource(R.string.setting_read_topic_join_desc)) {
+            onUpdate { copy(readTopicOnJoin = !readTopicOnJoin) }
+        }
+    }
+}
+item(key = "a11y_hdr_other") { SettingsSubheading(stringResource(R.string.a11y_group_other)) }
+item(key = "announce_other") {
+    Column(Modifier.fillMaxWidth()) {
+        SettingToggle(stringResource(R.string.setting_announce_other), s.announceOtherConversations, description = stringResource(R.string.setting_announce_other_desc)) {
+            onUpdate { copy(announceOtherConversations = !announceOtherConversations) }
+        }
+    }
+}
+item(key = "read_other_private") {
+    Column(Modifier.fillMaxWidth()) {
+        SettingToggle(stringResource(R.string.setting_read_other_private), s.readOtherPrivate, description = stringResource(R.string.setting_read_other_private_desc)) {
+            onUpdate { copy(readOtherPrivate = !readOtherPrivate) }
+        }
+    }
+}
 item(key = "a11y_hdr_reading") { SettingsSubheading(stringResource(R.string.a11y_group_reading)) }
 item(key = "set_71") {
     ChoicePicker(
@@ -135,85 +210,7 @@ item(key = "speech_symbols") {
         Text(stringResource(R.string.setting_speech_symbols_desc), style = MaterialTheme.typography.bodySmall)
     }
 }
-item(key = "a11y_hdr_aloud") { SettingsSubheading(stringResource(R.string.a11y_group_aloud)) }
-item(key = "set_67") { SettingToggle(stringResource(R.string.setting_read_messages_aloud), s.readMessagesAloud) { onUpdate { copy(readMessagesAloud = !readMessagesAloud) } } }
-if (s.readMessagesAloud) {
-    item(key = "set_69") { SettingToggle(stringResource(R.string.setting_read_own_messages_aloud), s.readOwnMessagesAloud) { onUpdate { copy(readOwnMessagesAloud = !readOwnMessagesAloud) } } }
-    item(key = "speech_busy") {
-        Column(Modifier.fillMaxWidth()) {
-            SettingToggle(stringResource(R.string.setting_busy_summary), s.speechBusySummary, description = stringResource(R.string.setting_busy_summary_desc)) {
-                onUpdate { copy(speechBusySummary = !speechBusySummary) }
-            }
-        }
-    }
-}
-if (s.readMessagesAloud) {
-    // What is read, kind by kind: irssi's message levels under plainer names. The note is about
-    // every group, so it comes before their headings rather than under the first.
-    item(key = "speech_levels_desc") {
-        Text(stringResource(R.string.speech_levels_desc), style = MaterialTheme.typography.bodySmall, modifier = Modifier.fillMaxWidth())
-    }
-    for ((group, rows) in SPEECH_LEVEL_GROUPS) {
-        item(key = "speech_levels_$group") {
-            Heading(stringResource(group), style = MaterialTheme.typography.titleSmall, fontWeight = null)
-        }
-        for (r in rows) item(key = "speech_level_${r.level.name}") {
-            SettingToggle(stringResource(r.label), r.level in s.speechLevels, description = r.desc?.let { stringResource(it) }) {
-                onUpdate { copy(speechLevels = if (r.level in speechLevels) speechLevels - r.level else speechLevels + r.level) }
-            }
-        }
-    }
-    item(key = "read_topic_join") {
-        SettingToggle(stringResource(R.string.setting_read_topic_join), s.readTopicOnJoin, description = stringResource(R.string.setting_read_topic_join_desc)) {
-            onUpdate { copy(readTopicOnJoin = !readTopicOnJoin) }
-        }
-    }
-}
 item(key = "a11y_hdr_alerts") { SettingsSubheading(stringResource(R.string.a11y_group_alerts)) }
-item(key = "set_70") {
-    Column(Modifier.fillMaxWidth()) {
-        ChoicePicker(
-            label = stringResource(R.string.setting_speech_engine),
-            choices = listOf(
-                SpeechEngine.SCREEN_READER to stringResource(R.string.speech_engine_screen_reader),
-                SpeechEngine.TEXT_TO_SPEECH to stringResource(R.string.speech_engine_tts),
-            ),
-            current = s.speechEngine,
-        ) { v -> onUpdate { copy(speechEngine = v) } }
-        Text(stringResource(R.string.setting_speech_engine_desc), style = MaterialTheme.typography.bodySmall)
-    }
-}
-// Heydrun's own voice only: the screen reader keeps its own speed and pitch.
-if (s.speechEngine == SpeechEngine.TEXT_TO_SPEECH) item(key = "voice_rate") {
-    val rateName = stringResource(R.string.setting_voice_rate)
-    val pitchName = stringResource(R.string.setting_voice_pitch)
-    Column(Modifier.fillMaxWidth()) {
-        Text(rateName, style = MaterialTheme.typography.titleSmall, modifier = Modifier.clearAndSetSemantics {})
-        RemoteSafeSlider(s.speechRate, { v -> onUpdate { copy(speechRate = (v * 10).roundToInt() / 10f) } }, 0.5f..3f, 0.1f, rateName, "${"%.1f".format(s.speechRate)}")
-        Text(pitchName, style = MaterialTheme.typography.titleSmall, modifier = Modifier.clearAndSetSemantics {})
-        RemoteSafeSlider(s.speechPitch, { v -> onUpdate { copy(speechPitch = (v * 10).roundToInt() / 10f) } }, 0.5f..2f, 0.1f, pitchName, "${"%.1f".format(s.speechPitch)}")
-        Text(stringResource(R.string.setting_voice_rate_desc), style = MaterialTheme.typography.bodySmall)
-    }
-}
-item(key = "scripts_speak") {
-    SettingToggle(stringResource(R.string.setting_scripts_speak), s.scriptsCanSpeak, description = stringResource(R.string.setting_scripts_speak_desc)) {
-        onUpdate { copy(scriptsCanSpeak = !scriptsCanSpeak) }
-    }
-}
-item(key = "announce_other") {
-    Column(Modifier.fillMaxWidth()) {
-        SettingToggle(stringResource(R.string.setting_announce_other), s.announceOtherConversations, description = stringResource(R.string.setting_announce_other_desc)) {
-            onUpdate { copy(announceOtherConversations = !announceOtherConversations) }
-        }
-    }
-}
-item(key = "read_other_private") {
-    Column(Modifier.fillMaxWidth()) {
-        SettingToggle(stringResource(R.string.setting_read_other_private), s.readOtherPrivate, description = stringResource(R.string.setting_read_other_private_desc)) {
-            onUpdate { copy(readOtherPrivate = !readOtherPrivate) }
-        }
-    }
-}
 item(key = "typing_alert") {
     Column(Modifier.fillMaxWidth()) {
         ChoicePicker(
@@ -227,6 +224,11 @@ item(key = "typing_alert") {
             current = s.typingAlert,
         ) { v -> onUpdate { copy(typingAlert = v) } }
         Text(stringResource(R.string.setting_typing_alert_desc), style = MaterialTheme.typography.bodySmall)
+    }
+}
+item(key = "scripts_speak") {
+    SettingToggle(stringResource(R.string.setting_scripts_speak), s.scriptsCanSpeak, description = stringResource(R.string.setting_scripts_speak_desc)) {
+        onUpdate { copy(scriptsCanSpeak = !scriptsCanSpeak) }
     }
 }
 item(key = "a11y_hdr_vision") { SettingsSubheading(stringResource(R.string.a11y_group_vision)) }

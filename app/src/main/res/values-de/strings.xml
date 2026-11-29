@@ -140,6 +140,8 @@
     <string name="speech_level_clientcrap">Hinweise von Heydrun</string>
     <string name="speech_level_clientcrap_desc">Jemand geht weg oder kommt zurück, meldet sich an oder ändert Host oder Namen, und was Skripte ausgeben.</string>
     <string name="a11y_group_reading">Wie Nachrichten gelesen werden</string>
+    <string name="a11y_group_voice">Stimme</string>
+    <string name="a11y_group_other">Nachrichten aus anderen Unterhaltungen</string>
     <string name="a11y_group_aloud">Vorlesen</string>
     <string name="a11y_group_alerts">Gesprochene Hinweise</string>
     <string name="a11y_group_vision">Sehen</string>

@@ -140,6 +140,8 @@
     <string name="speech_level_clientcrap">A Heydrun megjegyzései</string>
     <string name="speech_level_clientcrap_desc">Valaki távol lesz vagy visszajön, bejelentkezik, vagy megváltoztatja a hosztját vagy a nevét, és amit a szkriptek kiírnak.</string>
     <string name="a11y_group_reading">Az üzenetek felolvasása</string>
+    <string name="a11y_group_voice">Hang</string>
+    <string name="a11y_group_other">Üzenetek más beszélgetésekből</string>
     <string name="a11y_group_aloud">Felolvasás</string>
     <string name="a11y_group_alerts">Hangos értesítések</string>
     <string name="a11y_group_vision">Látás</string>

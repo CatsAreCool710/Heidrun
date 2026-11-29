@@ -140,6 +140,8 @@
     <string name="speech_level_clientcrap">Heydrun のメモ</string>
     <string name="speech_level_clientcrap_desc">誰かの離席や復帰、ログイン、ホストや名前の変更と、スクリプトが表示する行。</string>
     <string name="a11y_group_reading">メッセージの読み方</string>
+    <string name="a11y_group_voice">音声</string>
+    <string name="a11y_group_other">他の会話からのメッセージ</string>
     <string name="a11y_group_aloud">読み上げ</string>
     <string name="a11y_group_alerts">音声での通知</string>
     <string name="a11y_group_vision">視覚</string>

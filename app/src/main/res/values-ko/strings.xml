@@ -140,6 +140,8 @@
     <string name="speech_level_clientcrap">Heydrun의 메모</string>
     <string name="speech_level_clientcrap_desc">누군가 자리를 비우거나 돌아오거나, 로그인하거나, 호스트나 이름을 바꾸는 것, 그리고 스크립트가 표시하는 줄입니다.</string>
     <string name="a11y_group_reading">메시지 읽는 방식</string>
+    <string name="a11y_group_voice">음성</string>
+    <string name="a11y_group_other">다른 대화의 메시지</string>
     <string name="a11y_group_aloud">소리 내어 읽기</string>
     <string name="a11y_group_alerts">음성 알림</string>
     <string name="a11y_group_vision">시각</string>

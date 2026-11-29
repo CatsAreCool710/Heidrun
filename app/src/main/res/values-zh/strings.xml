@@ -140,6 +140,8 @@
     <string name="speech_level_clientcrap">Heydrun 的提示</string>
     <string name="speech_level_clientcrap_desc">有人离开或回来、登录，或更改了主机或名字，以及脚本显示的内容。</string>
     <string name="a11y_group_reading">消息的读法</string>
+    <string name="a11y_group_voice">语音</string>
+    <string name="a11y_group_other">来自其他对话的消息</string>
     <string name="a11y_group_aloud">朗读</string>
     <string name="a11y_group_alerts">语音提醒</string>
     <string name="a11y_group_vision">视觉</string>

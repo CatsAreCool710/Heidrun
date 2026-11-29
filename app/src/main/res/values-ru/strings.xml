@@ -140,6 +140,8 @@
     <string name="speech_level_clientcrap">Заметки Heydrun</string>
     <string name="speech_level_clientcrap_desc">Кто-то отошёл или вернулся, вошёл в учётную запись, сменил хост или имя, а также то, что выводят скрипты.</string>
     <string name="a11y_group_reading">Как читаются сообщения</string>
+    <string name="a11y_group_voice">Голос</string>
+    <string name="a11y_group_other">Сообщения из других разговоров</string>
     <string name="a11y_group_aloud">Чтение вслух</string>
     <string name="a11y_group_alerts">Голосовые оповещения</string>
     <string name="a11y_group_vision">Зрение</string>

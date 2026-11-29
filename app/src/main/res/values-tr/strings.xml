@@ -140,6 +140,8 @@
     <string name="speech_level_clientcrap">Heydrun\'ın notları</string>
     <string name="speech_level_clientcrap_desc">Birinin uzaklaşması veya dönmesi, oturum açması ya da ana makinesini veya adını değiştirmesi ve betiklerin yazdıkları.</string>
     <string name="a11y_group_reading">Mesajlar nasıl okunur</string>
+    <string name="a11y_group_voice">Ses</string>
+    <string name="a11y_group_other">Diğer sohbetlerden mesajlar</string>
     <string name="a11y_group_aloud">Sesli okuma</string>
     <string name="a11y_group_alerts">Sesli uyarılar</string>
     <string name="a11y_group_vision">Görme</string>

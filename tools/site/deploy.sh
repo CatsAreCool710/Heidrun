@@ -19,7 +19,7 @@ trap 'rm -rf "$tmp"' EXIT
 git -C "$root" fetch -q origin main dev
 for branch in main dev; do
     mkdir -p "$tmp/$branch"
-    git -C "$root" archive "origin/$branch" docs tools/site | tar -x -C "$tmp/$branch"
+    git -C "$root" archive "origin/$branch" docs dev-docs tools/site | tar -x -C "$tmp/$branch"
 done
 
 # main's builder first: it starts from an empty folder.

@@ -1675,6 +1675,11 @@ class IrcViewModel(
     internal val authServNetworks: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
     /** When each network's Service auth command was last sent, so NickServ asking just after isn't answered twice. */
     internal val serviceAuthSentAtMs = java.util.concurrent.ConcurrentHashMap<String, Long>()
+    /**
+     * The user@host of the NickServ that first spoke on each connection: only it is answered by
+     * identifying again, so someone taking the nick while services are away isn't sent the password.
+     */
+    internal val nickServUserHost = java.util.concurrent.ConcurrentHashMap<String, String>()
 
     /** The account service to offer for [networkId]: AuthServ once it has spoken there, else NickServ. */
     fun accountService(networkId: String): String =

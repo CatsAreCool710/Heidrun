@@ -543,7 +543,10 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
             // wherever it lands, as in irssi-sound; the rest in the buffer on screen.
             val mine = isMyNick(netId, ev.from)
             val serviceSound = if (!replayedNotice && !ev.isServer) serviceNoticeSound(ev.from, ev.text) else null
-            if (serviceSound == AppSound.IDENTIFY) maybeIdentifyAgain(netId)
+            if (!replayedNotice && !ev.isServer && ev.from.equals("NickServ", ignoreCase = true)) {
+                ev.fromUserHost?.let { nickServUserHost.putIfAbsent(netId, it) }
+            }
+            if (serviceSound == AppSound.IDENTIFY) maybeIdentifyAgain(netId, ev.fromUserHost)
             if (snote != null) {
                 if (!replayedNotice) onServerNote(netId, snote)
             } else if (serviceSound != null) {

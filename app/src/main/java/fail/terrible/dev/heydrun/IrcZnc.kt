@@ -69,12 +69,15 @@ internal suspend fun IrcViewModel.sendServiceAuth(netId: String, client: IrcClie
 /**
  * NickServ asking you to identify after you've connected, as when services restart or you get your
  * nick back: sends the network's Service auth command again, as irssi's and HexChat's NickServ
- * scripts do. Only on the network's own nick, so a password isn't tried for someone else's; not
- * when you're logged in already; and not within [REIDENTIFY_GAP_MS] of the last time.
+ * scripts do. Only on the network's own nick, so a password isn't tried for someone else's; only
+ * when [userHost] is the NickServ that first spoke on this connection, so one who took the nick
+ * while services were away isn't sent it; not when you're logged in already; and not within
+ * [REIDENTIFY_GAP_MS] of the last time.
  */
-internal fun IrcViewModel.maybeIdentifyAgain(netId: String) {
+internal fun IrcViewModel.maybeIdentifyAgain(netId: String, userHost: String?) {
     val st = _state.value
     if (!st.settings.identifyAgainWhenAsked) return
+    if (userHost == null || !userHost.equals(nickServUserHost[netId], ignoreCase = true)) return
     val profile = st.networks.firstOrNull { it.id == netId } ?: return
     val command = profile.serviceAuthCommand?.takeIf { it.isNotBlank() } ?: return
     val conn = st.connections[netId] ?: return

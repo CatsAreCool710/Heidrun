@@ -639,6 +639,7 @@ internal suspend fun IrcClient.onNotice(
                 fromOper = msg.tags.containsKey("draft/oper") || msg.tags.containsKey("oper"),
                 fromBot = msg.tags.containsKey("bot"),
                 unrealJson = msg.tags["unrealircd.org/json-log"],
+                fromUserHost = msg.prefix?.substringAfter('!', "")?.takeIf { it.isNotEmpty() },
             )
         )
     }

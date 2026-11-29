@@ -939,6 +939,8 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                         // connection goes away.
                         maybeRegisterWebPush(netId)
 
+                        // A new connection: the NickServ that speaks first on it is the one trusted.
+                        nickServUserHost.remove(netId)
                         viewModelScope.launch {
                             // Service auth command (e.g. /msg NickServ IDENTIFY password)
                             //    Runs first, before autojoin, so channels with +r can be joined.

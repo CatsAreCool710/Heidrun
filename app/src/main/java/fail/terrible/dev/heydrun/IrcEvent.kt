@@ -316,6 +316,8 @@ data class Notice(
         val encryption: fail.terrible.dev.heydrun.crypto.E2eScheme? = null,
         /** unrealircd.org/json-log tag: UnrealIRCd's own account of a server notice, sent to opers. */
         val unrealJson: String? = null,
+        /** The sender's user@host, from the prefix; null for a server's. */
+        val fromUserHost: String? = null,
     ) : IrcEvent()
 
     data class DccOfferEvent(val offer: DccOffer) : IrcEvent()

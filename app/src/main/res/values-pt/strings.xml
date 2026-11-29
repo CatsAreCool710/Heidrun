@@ -428,6 +428,12 @@
     <string name="setting_bg_sound_android">Como outros apps</string>
     <string name="setting_bg_sound_desc">Para menções, palavras de destaque e mensagens privadas enquanto o Heydrun não está na tela. Como outros apps: decidem o modo de toque e o Não perturbe, e cada som é definido em Categorias de notificação. No volume do Heydrun: tocam no volume escolhido acima, então com o volume de acessibilidade ou de alarme você os ouve também no silencioso.</string>
     <string name="setting_bg_sound_in_app_note">Para ouvir antes os sons do Heydrun, como os definiu, ligue Reproduzir sons em segundo plano, em Definições, Sons da app.</string>
+    <string name="notif_apply_app_sounds">Usar os sons da app nas notificações</string>
+    <string name="notif_apply_app_sounds_desc">Dá às categorias de notificação do Heydrun os sons da app como os definiu, alterações e pacotes incluídos, para que uma notificação soe igual com o Heydrun fechado.</string>
+    <string name="notif_apply_app_sounds_title">Substituir os sons das notificações?</string>
+    <string name="notif_apply_app_sounds_body">O Android não deixa uma app mudar o som de uma categoria de notificação, por isso o Heydrun recria cada uma com o som da app: menções, mensagens privadas, palavras destacadas, mensagens de canal e alertas, em cada rede. Cada uma mantém importância, vibração, luz, emblema, ecrã de bloqueio e Não incomodar, mas tudo o resto que definiu nas definições do Android é reposto. Um ficheiro de som escolhido por si pode não tocar a partir de uma notificação em todos os telemóveis.</string>
+    <string name="notif_apply_app_sounds_confirm">Substituir</string>
+    <string name="notif_apply_app_sounds_done">Categorias com os sons da app: %1$d</string>
     <string name="setting_app_sounds">Sons no app</string>
     <string name="setting_app_sounds_desc">Sons curtos com o Heydrun aberto, para o que as notificações não cobrem: mensagens na conversa na tela, suas próprias mensagens, e conectar e desconectar.</string>
     <string name="settings_cat_sounds_desc">Sons e vibrações do Heydrun, para cada evento</string>

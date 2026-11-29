@@ -428,6 +428,12 @@
     <string name="setting_bg_sound_android">Zoals andere apps</string>
     <string name="setting_bg_sound_desc">Voor vermeldingen, markeerwoorden en privéberichten terwijl Heydrun niet op het scherm staat. Zoals andere apps: je belmodus en Niet storen beslissen, en elk geluid stel je in bij Meldingscategorieën. Op het volume van Heydrun: ze klinken op het volume hierboven, dus met het toegankelijkheids- of wekkervolume hoor je ze ook in stille modus.</string>
     <string name="setting_bg_sound_in_app_note">Wil je in plaats daarvan de eigen geluiden van Heydrun horen, zoals je ze hebt ingesteld, zet dan Geluiden op de achtergrond afspelen aan, in Instellingen, Geluiden in de app.</string>
+    <string name="notif_apply_app_sounds">App-geluiden voor meldingen gebruiken</string>
+    <string name="notif_apply_app_sounds_desc">Geeft de meldingscategorieën van Heydrun de app-geluiden zoals je ze hebt ingesteld, wijzigingen en geluidspakketten inbegrepen, zodat een melding ook met Heydrun gesloten hetzelfde klinkt.</string>
+    <string name="notif_apply_app_sounds_title">Meldingsgeluiden vervangen?</string>
+    <string name="notif_apply_app_sounds_body">Android laat een app het geluid van een meldingscategorie niet wijzigen, dus maakt Heydrun elke categorie opnieuw met het app-geluid: vermeldingen, privéberichten, gemarkeerde woorden, kanaalberichten en waarschuwingen, voor elk netwerk. Elke categorie houdt haar belangrijkheid, trilling, lampje, badge, vergrendelscherm en Niet storen, maar al het andere dat je in de Android-instellingen hebt ingesteld, wordt teruggezet. Een zelf gekozen geluidsbestand speelt misschien niet op elke telefoon vanuit een melding.</string>
+    <string name="notif_apply_app_sounds_confirm">Vervangen</string>
+    <string name="notif_apply_app_sounds_done">Categorieën met app-geluiden: %1$d</string>
     <string name="setting_app_sounds">Geluiden in de app</string>
     <string name="setting_app_sounds_desc">Korte geluiden terwijl Heydrun open is, voor wat meldingen niet laten weten: berichten in het gesprek op het scherm, je eigen berichten, en verbinden en verbreken.</string>
     <string name="settings_cat_sounds_desc">Eigen geluiden en trillingen van Heydrun, per gebeurtenis</string>

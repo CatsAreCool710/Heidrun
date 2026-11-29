@@ -428,6 +428,12 @@
     <string name="setting_bg_sound_android">Jak inne aplikacje</string>
     <string name="setting_bg_sound_desc">Dla wzmianek, słów wyróżniających i prywatnych wiadomości, gdy Heydrun nie jest na ekranie. Jak inne aplikacje: decyduje tryb dzwonka i Nie przeszkadzać, a każdy dźwięk ustawisz w Kategoriach powiadomień. W głośności Heydrun: grają w głośności wybranej wyżej, więc z głośnością ułatwień dostępu lub alarmu słyszysz je też w trybie cichym.</string>
     <string name="setting_bg_sound_in_app_note">Aby zamiast tego słyszeć dźwięki Heydrun tak, jak je ustawiłeś, włącz Odtwarzaj dźwięki w tle w Ustawienia, Dźwięki w aplikacji.</string>
+    <string name="notif_apply_app_sounds">Użyj dźwięków aplikacji do powiadomień</string>
+    <string name="notif_apply_app_sounds_desc">Nadaje kategoriom powiadomień Heydrun dźwięki aplikacji tak, jak je ustawiłeś, łącznie ze zmianami i pakietami, żeby powiadomienie brzmiało tak samo przy zamkniętym Heydrun.</string>
+    <string name="notif_apply_app_sounds_title">Zastąpić dźwięki powiadomień?</string>
+    <string name="notif_apply_app_sounds_body">Android nie pozwala aplikacji zmienić dźwięku kategorii powiadomień, więc Heydrun tworzy każdą od nowa z dźwiękiem aplikacji: wzmianki, prywatne wiadomości, wyróżnione słowa, wiadomości na kanałach i alerty, dla każdej sieci. Każda zachowuje ważność, wibracje, diodę, plakietkę, ekran blokady i Nie przeszkadzać, ale wszystko inne ustawione w Androidzie zostanie zresetowane. Wybrany przez ciebie plik dźwiękowy może nie grać z powiadomienia na każdym telefonie.</string>
+    <string name="notif_apply_app_sounds_confirm">Zastąp</string>
+    <string name="notif_apply_app_sounds_done">Kategorie z dźwiękami aplikacji: %1$d</string>
     <string name="setting_app_sounds">Dźwięki w aplikacji</string>
     <string name="setting_app_sounds_desc">Krótkie dźwięki przy otwartym Heydrun, dla tego, czego powiadomienia nie obejmują: wiadomości w rozmowie na ekranie, twoich własnych wiadomości oraz łączenia i rozłączania.</string>
     <string name="settings_cat_sounds_desc">Własne dźwięki i wibracje Heydrun, dla każdego zdarzenia</string>

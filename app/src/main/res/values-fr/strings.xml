@@ -428,6 +428,12 @@
     <string name="setting_bg_sound_android">Comme les autres applis</string>
     <string name="setting_bg_sound_desc">Pour les mentions, mots de surlignage et messages privés quand Heydrun n\'est pas à l\'écran. Comme les autres applis : la sonnerie et Ne pas déranger décident, et chaque son se règle dans Catégories de notifications. Au volume de Heydrun : ils jouent au volume choisi ci-dessus, donc avec le volume d\'accessibilité ou d\'alarme, vous les entendez aussi en silencieux.</string>
     <string name="setting_bg_sound_in_app_note">Pour entendre à la place les sons de Heydrun, tels que vous les avez réglés, activez Jouer les sons en arrière-plan, dans Réglages, Sons de l\'app.</string>
+    <string name="notif_apply_app_sounds">Utiliser les sons de l\'app pour les notifications</string>
+    <string name="notif_apply_app_sounds_desc">Donne aux catégories de notifications de Heydrun les sons de l\'app tels que vous les avez réglés, changements et packs compris, pour qu\'une notification sonne pareil quand Heydrun est fermé.</string>
+    <string name="notif_apply_app_sounds_title">Remplacer les sons des notifications ?</string>
+    <string name="notif_apply_app_sounds_body">Android ne permet pas à une app de changer le son d\'une catégorie de notifications, donc Heydrun recrée chacune avec le son de l\'app : mentions, messages privés, mots en surbrillance, messages des salons et alertes, pour chaque réseau. Chacune garde son importance, sa vibration, son voyant, son badge, l\'écran de verrouillage et Ne pas déranger, mais tout autre réglage fait dans Android est réinitialisé. Un fichier son que vous avez choisi peut ne pas être joué depuis une notification sur tous les téléphones.</string>
+    <string name="notif_apply_app_sounds_confirm">Remplacer</string>
+    <string name="notif_apply_app_sounds_done">Catégories dotées des sons de l\'app : %1$d</string>
     <string name="setting_app_sounds">Sons dans l\'appli</string>
     <string name="setting_app_sounds_desc">Des sons brefs quand Heydrun est ouvert, pour ce que les notifications ne couvrent pas : les messages de la conversation affichée, vos propres messages, la connexion et la déconnexion.</string>
     <string name="settings_cat_sounds_desc">Sons et vibrations de Heydrun, pour chaque événement</string>

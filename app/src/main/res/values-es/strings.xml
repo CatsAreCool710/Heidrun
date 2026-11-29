@@ -428,6 +428,12 @@
     <string name="setting_bg_sound_android">Como otras apps</string>
     <string name="setting_bg_sound_desc">Para menciones, palabras destacadas y mensajes privados mientras Heydrun no está en pantalla. Como otras apps: deciden el modo de sonido y No molestar, y cada sonido se ajusta en Categorías de notificaciones. Al volumen de Heydrun: suenan al volumen elegido arriba, así que con el de accesibilidad o el de alarma los oyes también en silencio.</string>
     <string name="setting_bg_sound_in_app_note">Para oír en su lugar los sonidos propios de Heydrun, tal como los configuraste, activa Reproducir sonidos en segundo plano, en Ajustes, Sonidos de la app.</string>
+    <string name="notif_apply_app_sounds">Usar los sonidos de la app en las notificaciones</string>
+    <string name="notif_apply_app_sounds_desc">Da a las categorías de notificaciones de Heydrun los sonidos de la app tal como los configuraste, con cambios y paquetes incluidos, para que una notificación suene igual con Heydrun cerrado.</string>
+    <string name="notif_apply_app_sounds_title">¿Sustituir los sonidos de las notificaciones?</string>
+    <string name="notif_apply_app_sounds_body">Android no deja a una app cambiar el sonido de una categoría de notificaciones, así que Heydrun la vuelve a crear con el sonido de la app: menciones, mensajes privados, palabras destacadas, mensajes de canal y avisos, en cada red. Cada una conserva importancia, vibración, luz, insignia, pantalla de bloqueo y No molestar, pero cualquier otro ajuste que le hayas hecho en Android se restablece. Un archivo de sonido elegido por ti puede no sonar en una notificación en todos los teléfonos.</string>
+    <string name="notif_apply_app_sounds_confirm">Sustituir</string>
+    <string name="notif_apply_app_sounds_done">Categorías con sonidos de la app: %1$d</string>
     <string name="setting_app_sounds">Sonidos en la app</string>
     <string name="setting_app_sounds_desc">Sonidos breves con Heydrun abierto, para lo que las notificaciones no cubren: mensajes de la conversación en pantalla, tus propios mensajes, y conectar y desconectar.</string>
     <string name="settings_cat_sounds_desc">Sonidos y vibraciones propios de Heydrun, de cada evento</string>

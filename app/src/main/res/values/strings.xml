@@ -428,6 +428,12 @@
     <string name="setting_bg_sound_android">Like other apps</string>
     <string name="setting_bg_sound_desc">For mentions, highlight words and private messages while Heydrun isn\'t on screen. Like other apps: your ringer and Do Not Disturb decide, and each sound is set in Notification categories. At Heydrun\'s sound volume: they play at the Sound volume above, so with the accessibility or alarm volume you hear them on silent too.</string>
     <string name="setting_bg_sound_in_app_note">To hear Heydrun\'s in-app sounds instead, as you\'ve set them, turn on Play sounds in the background, in Settings, In-app sounds.</string>
+    <string name="notif_apply_app_sounds">Use in-app sounds for notifications</string>
+    <string name="notif_apply_app_sounds_desc">Gives Heydrun\'s notification categories the in-app sounds as you\'ve set them, Changes and sound packs included, so a notification sounds the same with Heydrun closed.</string>
+    <string name="notif_apply_app_sounds_title">Replace notification sounds?</string>
+    <string name="notif_apply_app_sounds_body">Android doesn\'t let an app change a notification category\'s sound, so Heydrun makes each again with your in-app sound: mentions, private messages, highlight words, channel messages and alerts, for every network. Each keeps its importance, vibration, lights, badge, lock screen and Do Not Disturb settings, but anything else you set for it in Android\'s settings is reset. A sound file you chose may not play from a notification on every phone.</string>
+    <string name="notif_apply_app_sounds_confirm">Replace</string>
+    <string name="notif_apply_app_sounds_done">Notification categories given in-app sounds: %1$d</string>
     <string name="setting_app_sounds">In-app sounds</string>
     <string name="setting_app_sounds_desc">Short sounds while Heydrun is open, for what notifications don\'t cover: messages in the buffer on screen, your own messages, and connecting and disconnecting.</string>
     <string name="settings_cat_sounds_desc">Heydrun\'s own sounds and vibrations, and each event\'s</string>

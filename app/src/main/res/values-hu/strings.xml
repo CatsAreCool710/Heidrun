@@ -428,6 +428,12 @@
     <string name="setting_bg_sound_android">Mint más alkalmazások</string>
     <string name="setting_bg_sound_desc">Az említésekhez, kiemelő szavakhoz és privát üzenetekhez, amíg a Heydrun nincs a képernyőn. Mint más alkalmazások: a csengőmód és a Ne zavarjanak dönt, és minden hang az Értesítési kategóriákban állítható. A Heydrun hangerején: a fent választott hangerőn szólnak, így kisegítő vagy ébresztő hangerővel néma módban is hallod őket.</string>
     <string name="setting_bg_sound_in_app_note">Ha helyette a Heydrun saját hangjait szeretnéd hallani, ahogy beállítottad, kapcsold be a Hangok lejátszása a háttérben lehetőséget a Beállítások, Alkalmazáshangok alatt.</string>
+    <string name="notif_apply_app_sounds">Az alkalmazás hangjai az értesítésekhez</string>
+    <string name="notif_apply_app_sounds_desc">A Heydrun értesítési kategóriáit ellátja az alkalmazás hangjaival, ahogy beállítottad, a cseréket és hangcsomagokat is beleértve, hogy egy értesítés bezárt Heydrunnal is ugyanúgy szóljon.</string>
+    <string name="notif_apply_app_sounds_title">Lecseréled az értesítési hangokat?</string>
+    <string name="notif_apply_app_sounds_body">Az Android nem engedi, hogy egy alkalmazás megváltoztassa egy értesítési kategória hangját, ezért a Heydrun mindegyiket újra létrehozza az alkalmazás hangjával: említések, privát üzenetek, kiemelt szavak, csatornaüzenetek és riasztások, minden hálózatra. Mindegyik megtartja a fontosságát, rezgését, fényét, jelvényét, a zárolási képernyő és a Ne zavarjanak beállítását, de minden mást, amit az Android beállításaiban megadtál, visszaállít. Egy saját választású hangfájl nem minden telefonon szólal meg értesítésből.</string>
+    <string name="notif_apply_app_sounds_confirm">Csere</string>
+    <string name="notif_apply_app_sounds_done">Az alkalmazás hangjait kapott kategóriák: %1$d</string>
     <string name="setting_app_sounds">Alkalmazáson belüli hangok</string>
     <string name="setting_app_sounds_desc">Rövid hangok, amíg a Heydrun nyitva van, arra, amit az értesítések nem jeleznek: a képernyőn lévő beszélgetés üzenetei, a saját üzeneteid, valamint a csatlakozás és a bontás.</string>
     <string name="settings_cat_sounds_desc">A Heydrun saját hangjai és rezgései, eseményenként</string>

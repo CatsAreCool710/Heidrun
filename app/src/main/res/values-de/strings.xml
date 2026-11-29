@@ -428,6 +428,12 @@
     <string name="setting_bg_sound_android">Wie andere Apps</string>
     <string name="setting_bg_sound_desc">Für Erwähnungen, Hervorhebungswörter und private Nachrichten, während Heydrun nicht angezeigt wird. Wie andere Apps: Klingelmodus und „Bitte nicht stören“ entscheiden, und jeder Ton wird in den Benachrichtigungskategorien eingestellt. In Heydruns Lautstärke: Sie spielen in der oben gewählten Lautstärke, mit Bedienungshilfen- oder Weckerlautstärke also auch im Lautlosmodus.</string>
     <string name="setting_bg_sound_in_app_note">Um stattdessen Heydruns eigene Töne zu hören, wie du sie eingestellt hast, schalte „Töne im Hintergrund abspielen“ ein, unter Einstellungen, Töne in der App.</string>
+    <string name="notif_apply_app_sounds">Töne der App für Benachrichtigungen verwenden</string>
+    <string name="notif_apply_app_sounds_desc">Gibt Heydruns Benachrichtigungskategorien die Töne der App, wie du sie eingestellt hast, samt Änderungen und Soundpaketen, damit eine Benachrichtigung auch bei geschlossenem Heydrun gleich klingt.</string>
+    <string name="notif_apply_app_sounds_title">Benachrichtigungstöne ersetzen?</string>
+    <string name="notif_apply_app_sounds_body">Android erlaubt einer App nicht, den Ton einer Benachrichtigungskategorie zu ändern, deshalb legt Heydrun jede mit dem Ton der App neu an: Erwähnungen, private Nachrichten, Hervorhebungswörter, Kanalnachrichten und Meldungen, für jedes Netzwerk. Jede behält Wichtigkeit, Vibration, Licht, Badge, Sperrbildschirm und „Bitte nicht stören“, aber alles andere, was du in Androids Einstellungen dafür festgelegt hast, wird zurückgesetzt. Eine selbst gewählte Tondatei spielt vielleicht nicht auf jedem Telefon aus einer Benachrichtigung.</string>
+    <string name="notif_apply_app_sounds_confirm">Ersetzen</string>
+    <string name="notif_apply_app_sounds_done">Benachrichtigungskategorien mit Tönen der App: %1$d</string>
     <string name="setting_app_sounds">Töne in der App</string>
     <string name="setting_app_sounds_desc">Kurze Töne, während Heydrun offen ist, für das, was Benachrichtigungen nicht abdecken: Nachrichten in der angezeigten Unterhaltung, deine eigenen Nachrichten sowie Verbinden und Trennen.</string>
     <string name="settings_cat_sounds_desc">Heydruns eigene Töne und Vibrationen, für jedes Ereignis</string>

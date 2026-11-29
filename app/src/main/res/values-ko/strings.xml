@@ -428,6 +428,12 @@
     <string name="setting_bg_sound_android">다른 앱처럼</string>
     <string name="setting_bg_sound_desc">Heydrun이 화면에 없을 때의 멘션, 강조 단어, 개인 메시지에 적용됩니다. 다른 앱처럼: 벨소리 모드와 방해 금지 모드에 따르며, 각 소리는 알림 카테고리에서 설정합니다. Heydrun 볼륨으로: 위에서 고른 볼륨으로 재생되므로 접근성이나 알람 볼륨이면 무음일 때도 들립니다.</string>
     <string name="setting_bg_sound_in_app_note">대신 설정한 대로 Heydrun의 앱 소리를 들으려면 설정, 앱 소리에서 백그라운드에서 소리 재생을 켜세요.</string>
+    <string name="notif_apply_app_sounds">앱 소리를 알림에 사용</string>
+    <string name="notif_apply_app_sounds_desc">Heydrun의 알림 카테고리에 바꾼 소리와 사운드 팩을 포함해 설정한 앱 소리를 지정해, Heydrun을 닫아도 알림이 같은 소리로 울리게 합니다.</string>
+    <string name="notif_apply_app_sounds_title">알림 소리를 바꿀까요?</string>
+    <string name="notif_apply_app_sounds_body">Android는 앱이 알림 카테고리의 소리를 바꾸지 못하게 해서, Heydrun이 모든 네트워크의 멘션, 개인 메시지, 강조 단어, 채널 메시지, 알림 카테고리를 앱 소리로 다시 만듭니다. 중요도, 진동, 표시등, 배지, 잠금 화면, 방해 금지 설정은 유지되지만 Android 설정에서 바꾼 다른 항목은 초기화됩니다. 직접 고른 소리 파일은 휴대폰에 따라 알림에서 재생되지 않을 수 있습니다.</string>
+    <string name="notif_apply_app_sounds_confirm">바꾸기</string>
+    <string name="notif_apply_app_sounds_done">앱 소리로 바꾼 알림 카테고리: %1$d</string>
     <string name="setting_app_sounds">앱 내 소리</string>
     <string name="setting_app_sounds_desc">Heydrun이 열려 있을 때 알림이 다루지 않는 것을 짧은 소리로 알려 줍니다. 화면에 있는 대화의 메시지, 내 메시지, 연결과 연결 끊김입니다.</string>
     <string name="settings_cat_sounds_desc">Heydrun의 소리와 진동, 이벤트별</string>

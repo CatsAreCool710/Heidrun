@@ -428,6 +428,12 @@
     <string name="setting_bg_sound_android">与其他应用相同</string>
     <string name="setting_bg_sound_desc">用于 Heydrun 不在屏幕上时的提及、高亮词和私信。与其他应用相同：由铃声模式和勿扰模式决定，各声音在通知类别中设置。使用 Heydrun 的音量：按上方选择的音量播放，选无障碍或闹钟音量时静音也能听到。</string>
     <string name="setting_bg_sound_in_app_note">若想改为按你的设置听到 Heydrun 的应用内声音，请在设置的“应用内声音”中打开“在后台播放声音”。</string>
+    <string name="notif_apply_app_sounds">将应用内声音用于通知</string>
+    <string name="notif_apply_app_sounds_desc">为 Heydrun 的通知类别设置你设定的应用内声音（包括更改和声音包），这样 Heydrun 关闭时通知也是同样的声音。</string>
+    <string name="notif_apply_app_sounds_title">替换通知声音？</string>
+    <string name="notif_apply_app_sounds_body">Android 不允许应用更改通知类别的声音，因此 Heydrun 会用应用内声音重新创建每个类别：所有网络的提及、私信、高亮词、频道消息和提醒。每个类别会保留重要性、振动、指示灯、角标、锁屏和勿扰设置，但你在 Android 设置中改过的其他内容都会被重置。你自己选择的声音文件在某些手机上可能无法从通知中播放。</string>
+    <string name="notif_apply_app_sounds_confirm">替换</string>
+    <string name="notif_apply_app_sounds_done">已使用应用内声音的通知类别：%1$d</string>
     <string name="setting_app_sounds">应用内声音</string>
     <string name="setting_app_sounds_desc">Heydrun 打开时用短促的声音提示通知不涵盖的内容：屏幕上对话中的消息、你自己的消息，以及连接和断开。</string>
     <string name="settings_cat_sounds_desc">Heydrun 自己的声音和振动，按事件设置</string>

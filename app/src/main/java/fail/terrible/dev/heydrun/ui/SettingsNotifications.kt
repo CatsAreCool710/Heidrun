@@ -188,6 +188,7 @@ item(key = "notif_categories") {
         Text(stringResource(R.string.setting_notif_categories_desc), style = MaterialTheme.typography.bodySmall)
     }
 }
+item(key = "notif_apply_app_sounds") { ApplyAppSoundsButton(s) }
 item(key = "set_64") { SettingToggle(stringResource(R.string.setting_sound_highlight), s.playSoundOnHighlight) { onUpdate { copy(playSoundOnHighlight = !playSoundOnHighlight) } } }
 // The notification sounds as Android has them now, which may be the user's own choice.
 item(key = "notif_sound_preview") {
@@ -412,6 +413,41 @@ internal val SOUND_GROUPS: List<Pair<Int, List<AppSound>>> = listOf(
         AppSound.CONNECTED, AppSound.DISCONNECTED, AppSound.NOTIFY_ONLINE, AppSound.NOTIFY_OFFLINE, AppSound.DCC_OFFER,
     ),
 )
+
+/**
+ * Gives the notification categories the in-app sounds as set, after saying what it replaces and
+ * what may be reset: Android lets an app set a category's sound only by making it again.
+ */
+@androidx.compose.runtime.Composable
+private fun ApplyAppSoundsButton(s: UiSettings) {
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    val res = androidx.compose.ui.platform.LocalResources.current
+    val feedback = LocalFeedback.current
+    val scope = rememberCoroutineScope()
+    var confirm by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(false) }
+    Column(Modifier.fillMaxWidth()) {
+        KitButton(label = stringResource(R.string.notif_apply_app_sounds), onClick = { confirm = true })
+        Text(stringResource(R.string.notif_apply_app_sounds_desc), style = MaterialTheme.typography.bodySmall)
+    }
+    if (confirm) {
+        fail.terrible.dev.heydrun.ui.kit.ConfirmDialog(
+            title = stringResource(R.string.notif_apply_app_sounds_title),
+            body = stringResource(R.string.notif_apply_app_sounds_body),
+            confirmLabel = stringResource(R.string.notif_apply_app_sounds_confirm),
+            onConfirm = {
+                confirm = false
+                val chosen = s.appSoundCustom
+                scope.launch {
+                    val n = withContext(Dispatchers.IO) {
+                        runCatching { fail.terrible.dev.heydrun.NotificationHelper(ctx).applyAppSounds(chosen) }.getOrDefault(0)
+                    }
+                    feedback(res.getString(R.string.notif_apply_app_sounds_done, n))
+                }
+            },
+            onDismiss = { confirm = false },
+        )
+    }
+}
 
 /**
  * A sound pack, from a folder or a zip, sets every sound it has a file for at once, as mIRC With

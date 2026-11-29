@@ -428,6 +428,12 @@
     <string name="setting_bg_sound_android">他のアプリと同じ</string>
     <string name="setting_bg_sound_desc">Heydrun が画面に表示されていないときのメンション、ハイライト語、プライベートメッセージ用です。他のアプリと同じ: マナーモードとサイレントモードで決まり、音は通知カテゴリで設定します。Heydrun の音量で: 上で選んだ音量で鳴るので、ユーザー補助やアラームの音量ならマナーモードでも聞こえます。</string>
     <string name="setting_bg_sound_in_app_note">代わりに Heydrun のアプリ内サウンドを設定どおりに聞くには、設定のアプリ内サウンドで「バックグラウンドでサウンドを再生」をオンにしてください。</string>
+    <string name="notif_apply_app_sounds">アプリ内サウンドを通知に使う</string>
+    <string name="notif_apply_app_sounds_desc">Heydrun の通知カテゴリに、変更やサウンドパックも含めて設定どおりのアプリ内サウンドを割り当て、Heydrun を閉じていても同じ音で通知されるようにします。</string>
+    <string name="notif_apply_app_sounds_title">通知音を置き換えますか？</string>
+    <string name="notif_apply_app_sounds_body">Android ではアプリが通知カテゴリの音を変更できないため、Heydrun は各カテゴリをアプリ内サウンドで作り直します。対象はすべてのネットワークのメンション、プライベートメッセージ、ハイライトワード、チャンネルメッセージ、アラートです。重要度、バイブレーション、ライト、バッジ、ロック画面、サイレントモードの設定は引き継ぎますが、Android の設定で変えたそれ以外の項目はリセットされます。自分で選んだ音声ファイルは、機種によって通知で鳴らないことがあります。</string>
+    <string name="notif_apply_app_sounds_confirm">置き換える</string>
+    <string name="notif_apply_app_sounds_done">アプリ内サウンドにした通知カテゴリ: %1$d</string>
     <string name="setting_app_sounds">アプリ内サウンド</string>
     <string name="setting_app_sounds_desc">Heydrun を開いている間の短い音で、通知では知らせないことを伝えます。画面の会話のメッセージ、自分のメッセージ、接続と切断です。</string>
     <string name="settings_cat_sounds_desc">Heydrun のサウンドと振動（イベントごと）</string>

@@ -231,6 +231,7 @@
     <string name="setting_sound_topic">Themenänderungen</string>
     <string name="announce_mention">%1$s in %2$s: %3$s</string>
     <string name="announce_private">%1$s privat: %2$s</string>
+    <string name="announce_new_private">Neue private Unterhaltung: %1$s</string>
     <string name="unread_summary_none">Nichts ungelesen</string>
     <string name="setting_speech_order">Lesereihenfolge</string>
     <string name="speech_order_nick_first">Nick, dann Nachricht</string>

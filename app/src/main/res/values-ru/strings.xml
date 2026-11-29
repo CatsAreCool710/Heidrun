@@ -231,6 +231,7 @@
     <string name="setting_sound_topic">Смена темы</string>
     <string name="announce_mention">%1$s в %2$s: %3$s</string>
     <string name="announce_private">%1$s лично: %2$s</string>
+    <string name="announce_new_private">Новый личный разговор: %1$s</string>
     <string name="unread_summary_none">Непрочитанного нет</string>
     <string name="setting_speech_order">Порядок чтения</string>
     <string name="speech_order_nick_first">Ник, затем сообщение</string>

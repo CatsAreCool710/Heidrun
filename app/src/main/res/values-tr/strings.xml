@@ -231,6 +231,7 @@
     <string name="setting_sound_topic">Konu değişiklikleri</string>
     <string name="announce_mention">%2$s içinde %1$s: %3$s</string>
     <string name="announce_private">%1$s özel: %2$s</string>
+    <string name="announce_new_private">Yeni özel sohbet: %1$s</string>
     <string name="unread_summary_none">Okunmamış bir şey yok</string>
     <string name="setting_speech_order">Okuma sırası</string>
     <string name="speech_order_nick_first">Takma ad, sonra mesaj</string>

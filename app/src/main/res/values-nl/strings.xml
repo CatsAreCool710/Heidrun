@@ -231,6 +231,7 @@
     <string name="setting_sound_topic">Onderwerpwijzigingen</string>
     <string name="announce_mention">%1$s in %2$s: %3$s</string>
     <string name="announce_private">%1$s privé: %2$s</string>
+    <string name="announce_new_private">Nieuw privégesprek: %1$s</string>
     <string name="unread_summary_none">Niets ongelezen</string>
     <string name="setting_speech_order">Voorleesvolgorde</string>
     <string name="speech_order_nick_first">Nick, dan bericht</string>

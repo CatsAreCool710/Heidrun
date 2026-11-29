@@ -529,10 +529,14 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
                 unencrypted = !ev.isServer && arrivedUnencrypted(isMyNick(netId, ev.from), ev.isHistory, ev.encryption, ev.text) {
                     isEncryptedConversation(netId, splitKey(destKey).second)
                 },
+                noticeFrom = ev.from.takeIf { !ev.isServer && it.isNotBlank() },
             )
-            // A personal notice has sounded as a private message above.
-            if (!replayedNotice && !personalNotice && isBufferInView(destKey)) {
-                playAppSound(if (isMyNick(netId, ev.from)) AppSound.OWN_NOTICE else AppSound.NOTICE)
+            // A personal notice has sounded as a private message above. Any other notice written
+            // to you sounds wherever it lands, as in irssi-sound; the rest in the buffer on screen.
+            val mine = isMyNick(netId, ev.from)
+            if (!replayedNotice && !personalNotice &&
+                (isBufferInView(destKey) || (ev.isPrivate && !ev.isServer && !mine))) {
+                playAppSound(if (mine) AppSound.OWN_NOTICE else AppSound.NOTICE)
             }
         }
 

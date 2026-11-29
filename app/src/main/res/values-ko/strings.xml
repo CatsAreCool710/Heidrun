@@ -231,6 +231,7 @@
     <string name="setting_sound_topic">주제 변경</string>
     <string name="announce_mention">%2$s의 %1$s: %3$s</string>
     <string name="announce_private">%1$s 개인 메시지: %2$s</string>
+    <string name="announce_new_private">새 개인 대화: %1$s</string>
     <string name="unread_summary_none">읽지 않은 항목 없음</string>
     <string name="setting_speech_order">읽는 순서</string>
     <string name="speech_order_nick_first">닉네임, 그다음 메시지</string>

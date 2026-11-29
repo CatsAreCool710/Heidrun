@@ -532,7 +532,10 @@ internal fun IrcViewModel.ensureBuffer(key: String) {
             st0
         }
     }
-    if (created) splitKey(key).let { (netId, name) -> requestQueryReadMarker(netId, name) }
+    if (created) {
+        newBufferAtMs[key] = System.currentTimeMillis()
+        splitKey(key).let { (netId, name) -> requestQueryReadMarker(netId, name) }
+    }
 
     // Preload the on-disk log tail as scrollback, even with logging now off and even when the
     // server has chathistory (which usually returns far fewer messages). Later history is
@@ -1139,9 +1142,18 @@ internal fun IrcViewModel.append(
      * nothing else tells a blind user the connection has gone.
      */
     isConnAlert: Boolean = false,
+    /**
+     * Who sent this notice: notices are shown with [from] null, so this is what lets one written
+     * to you be read from another buffer, and left out by /speechignore.
+     */
+    noticeFrom: String? = null,
 ) {
     val nowMs = System.currentTimeMillis()
     val ts = timeMs ?: nowMs
+    // A buffer made just now, or by this line, has had nothing in it yet.
+    val newBufferMadeAt = newBufferAtMs.remove(bufferKey)
+    val isNewBuffer = !_state.value.buffers.containsKey(bufferKey) ||
+        (newBufferMadeAt != null && nowMs - newBufferMadeAt < NEW_BUFFER_WINDOW_MS)
 
     // A server-stamped line this old is a replay however it arrived. The short threshold
     // only affects ordering; the long one also governs logging, unread and alerts.
@@ -1370,7 +1382,7 @@ internal fun IrcViewModel.append(
     // you typed, or those let through.
     val dndQuiet = dndHolds(from, isPrivate)
     // /speechignore: shown, but not read aloud or announced.
-    val speechLeftOut = speechIgnores(readSettings.speechIgnore, from, splitKey(bufferKey).second)
+    val speechLeftOut = speechIgnores(readSettings.speechIgnore, from ?: noticeFrom, splitKey(bufferKey).second)
     if (isActivelyVisible && !isHistory && !staleLive && speaks &&
         (!dndQuiet || isConnAlert || isCommandResult) && !speechLeftOut &&
         (!isConnAlert || firstConnAlert("${splitKey(bufferKey).first}|$text"))) {
@@ -1395,19 +1407,45 @@ internal fun IrcViewModel.append(
         ((isPrivate && st.settings.notifyOnPrivateMessages) ||
             (!isPrivate && effectiveHighlight && st.settings.notifyOnHighlights && st.settings.playSoundOnHighlight))
     // Mentions and private messages from conversations not on screen, read while the app is open,
-    // with their sound, when asked for; a conversation set not to read aloud stays quiet.
+    // with their sound, when asked for; a conversation set not to read aloud stays quiet. So are
+    // notices written to you, such as NickServ's answers, as their level says; a service's answer
+    // can run to many lines, so only the first of a burst is read.
+    val announceFrom = from ?: noticeFrom
+    val serviceNotice = noticeFrom != null && !isPrivate
     if (readSettings.announceOtherConversations && !dndQuiet && !speechLeftOut && !isActivelyVisible && AppVisibility.isForeground &&
-        !isHistory && !staleLive && from != null && !isFromMe && (effectiveHighlight || isPrivate) &&
-        channelPrefsFor(bufferKey).speech != fail.terrible.dev.heydrun.data.ChannelSpeech.OFF
+        !isHistory && !staleLive && announceFrom != null && !isFromMe &&
+        channelPrefsFor(bufferKey).speech != fail.terrible.dev.heydrun.data.ChannelSpeech.OFF &&
+        (effectiveHighlight || isPrivate ||
+            (serviceNotice && level in readSettings.speechLevels && firstNoticeOfBurst("$bufferKey|$noticeFrom", nowMs)))
     ) {
         val where = splitKey(bufferKey).second
-        val line = stripIrcFormatting(text)
+        // A notice is shown as "* <NickServ> text"; it's read as the text.
+        val line = stripIrcFormatting(
+            if (noticeFrom != null) text.removePrefix("* <$noticeFrom> ").removePrefix("<$noticeFrom> ") else text
+        )
         announceForScreenReader(
-            if (isPrivate) appContext.getString(R.string.announce_private, from, line)
-            else appContext.getString(R.string.announce_mention, from, where, line)
+            if (isPrivate || serviceNotice) appContext.getString(R.string.announce_private, announceFrom, line)
+            else appContext.getString(R.string.announce_mention, announceFrom, where, line)
         )
         // With a notification on its way, its sound is played below, through the Sound channel.
-        if (!notificationWillSound) appSoundForOther(if (isPrivate) AppSound.PRIVATE else mentionSound, from)
+        if (!notificationWillSound) appSoundForOther(
+            when {
+                serviceNotice -> AppSound.NOTICE
+                isPrivate -> AppSound.PRIVATE
+                else -> mentionSound
+            },
+            announceFrom,
+        )
+    }
+    // With those not read, a private buffer opening where you aren't looking is at least said,
+    // such as "New private buffer: NickServ", whoever's line opened it.
+    if (isNewBuffer && !readSettings.announceOtherConversations && !dndQuiet && !speechLeftOut && !isActivelyVisible &&
+        AppVisibility.isForeground && !isHistory && !staleLive &&
+        !bufferName.startsWith("*") && !isPseudoBuffer(bufferName) && !isDccChatBufferName(bufferName) &&
+        !isChannelOnNet(splitKey(bufferKey).first, bufferName) &&
+        channelPrefsFor(bufferKey).speech != fail.terrible.dev.heydrun.data.ChannelSpeech.OFF
+    ) {
+        announceForScreenReader(appContext.getString(R.string.announce_new_private, bufferName))
     }
     // HIGHLIGHT for scripts: a live line from someone else that mentions you, or a private
     // message, decrypted ones only when scripts may read them.
@@ -1546,6 +1584,18 @@ internal fun IrcViewModel.append(
 
 /** How long after a typed command its local result lines are read out: see lastUserCommandAtMs. */
 private const val COMMAND_RESULT_WINDOW_MS = 3_000L
+
+/** How soon after a buffer is made its first line still counts as opening it. */
+private const val NEW_BUFFER_WINDOW_MS = 10_000L
+
+/** A sender's notices closer together than this are one burst, such as a service's help. */
+private const val NOTICE_BURST_MS = 5_000L
+
+/** Whether a notice from [key] (buffer and sender) at [nowMs] starts a new burst, noting it either way. */
+private fun IrcViewModel.firstNoticeOfBurst(key: String, nowMs: Long): Boolean {
+    val last = noticeReadAtMs.put(key, nowMs)
+    return last == null || nowMs - last > NOTICE_BURST_MS
+}
 
 /**
  * The words read for a chat line, following the speech settings: order, time, brackets, the

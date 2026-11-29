@@ -231,6 +231,7 @@
     <string name="setting_sound_topic">トピックの変更</string>
     <string name="announce_mention">%2$s の %1$s: %3$s</string>
     <string name="announce_private">%1$s（プライベート）: %2$s</string>
+    <string name="announce_new_private">新しいプライベート会話: %1$s</string>
     <string name="unread_summary_none">未読はありません</string>
     <string name="setting_speech_order">読み上げ順</string>
     <string name="speech_order_nick_first">ニック、次にメッセージ</string>

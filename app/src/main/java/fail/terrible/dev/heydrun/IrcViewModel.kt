@@ -79,6 +79,12 @@ class IrcViewModel(
     internal val scrollbackRequested: MutableSet<String> =
         java.util.Collections.newSetFromMap(java.util.concurrent.ConcurrentHashMap<String, Boolean>())
 
+    /** When each buffer was made, until its first line: a private buffer's first live line says it's new. */
+    internal val newBufferAtMs = java.util.concurrent.ConcurrentHashMap<String, Long>()
+
+    /** When each sender's notice in a buffer not on screen was last read, by buffer and sender. */
+    internal val noticeReadAtMs = java.util.concurrent.ConcurrentHashMap<String, Long>()
+
     // Start time of scrollback loading, used to insert an end-of-scrollback marker before any live messages that arrived during load.
     /**
      * Away message per network, restored on the next connection. Away is per-session on the

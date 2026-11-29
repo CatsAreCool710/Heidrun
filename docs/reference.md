@@ -52,7 +52,7 @@ Settings are grouped into categories, and the longer ones into sections with hea
 
 ## Custom aliases
 
-Your own slash commands. Give each one a name, without the `/`, and the command it runs, also without the `/`. You can also manage them with `/alias`.
+Your own slash commands. Give each one a name, without the `/`, and the command it runs, also without the `/`. You can also manage them with `/alias`. The command can use `$1` to `$9` for the words after it and `$*` for all of them, `$chan` or `$channel` for the buffer you're in, `$net` or `$network` and `$server` for the network, `$nick` or `$me` for your nick, and the [variables](#variables), such as `$model`.
 
 ## Highlights
 
@@ -67,10 +67,10 @@ A reply to one of your messages counts as a mention too, with or without your ni
 - **Scripts**: loads and manages `.hex` scripts. See [Scripting](scripting.md).
 - **Let scripts load images**: lets scripts show pictures from the internet, such as playing cards. On by default.
 - **Raw protocol log**: shows every line sent and received in a Raw buffer for each network. Passwords are hidden. Useful for reporting problems.
-- **Quit message** and **Part message**.
+- **Quit message** and **Part message**: sent when you leave a network or a channel without giving a reason, with `/quit`, `/part`, closing a channel or leaving Heydrun. Both take [variables](#variables), such as `$J` or `$model`. Through ZNC, a quit only detaches Heydrun from the bouncer, which stays on the network, so nobody there sees it; ZNC's own quit message, in its network settings, is what's shown when ZNC leaves. Networks running Solanum, such as Libera, show "Client Quit" instead of your message if you quit within five minutes of connecting.
 - **Now playing format (/np)**: what `/np` sends. The parts are `{track}` (artist - title), `{title}`, `{artist}`, `{album}` and `{player}`, the app playing it. Start with `/me` to send it as an action. Blank sends `/me is listening to {track}`.
-- **System info format (/sysinfo)**: which parts `/sysinfo` sends, and in what order, such as `{device}, {memory}`. The parts are `{app}`, `{device}`, `{cpu}`, `{memory}`, `{storage}`, `{graphics}`, `{uptime}` and `{battery}`. Blank sends all but the battery.
-- **Auto-away**: marks you away after Heydrun has been in the background for the number of minutes you choose, and back when you return. An away status you set yourself is left alone. **Also on bouncer connections** is off by default, because a bouncer usually marks you away itself.
+- **System info format (/sysinfo)**: which parts `/sysinfo` sends, and in what order, such as `{device}, {memory}`. The parts are `{app}`, `{device}`, `{cpu}`, `{memory}`, `{storage}`, `{graphics}`, `{uptime}`, `{battery}`, `{chip}`, `{display}`, `{software}`, `{network}` and `{screenreader}`. Blank sends the usual line, from `{app}` to `{uptime}`.
+- **Auto-away**: marks you away after Heydrun has been in the background for the number of minutes you choose, and back when you return. An away status you set yourself is left alone. **Away message** is what it says, and takes [variables](#variables). **Also on bouncer connections** is off by default, because a bouncer usually marks you away itself.
 - **Show connection status notification**.
 - **Keep the connection alive**: keeps Heydrun connected in the background.
 - **Connect when Heydrun starts**: on by default. When you open Heydrun, it connects the networks set to connect automatically. Off, you connect them yourself; Reconnect after device restart still connects them after a restart.
@@ -184,8 +184,8 @@ Nine groups: Voice, Read aloud, Messages from other buffers, How messages read, 
 - **Scripts can read encrypted messages**: on by default. Scripts see encrypted channels and queries as you do, so a script such as translate works there too. Off, they see none of the messages you send or receive there, so none can copy them elsewhere. Commands still reach scripts. See [Encryption](encryption.md#scripts-and-encrypted-buffers).
 - **Read receipts**: off by default. In queries, lets people know when you've read their messages, and shows when they've read yours. Shared with HexDroid, it works only when you both use Heydrun or HexDroid with this on; other clients ignore it. It isn't an IRC standard: Heydrun sends a hidden message (a TAGMSG with the `+hexdroid.org/read` tag, naming the newest message you've seen) once you're looking at the newest message with Heydrun open. It passes through the server, so whoever runs it can see when you read. Servers that refuse client tags (CLIENTTAGDENY) don't pass it on. Not to be confused with read markers, which keep your own place in step across your own devices.
 - **Answer CTCP requests**: replies to VERSION, TIME, PING and similar requests from other people's clients. Turn it off to ignore them. With it on:
-  - **VERSION reply**: your own answer to VERSION, as irssi's `ctcp_version_reply`, up to 200 characters. Blank sends Heydrun's version.
-  - **USERINFO and FINGER reply**: up to 100 characters. Blank sends your real name.
+  - **VERSION reply**: your own answer to VERSION, as irssi's `ctcp_version_reply`, up to 200 characters, with [variables](#variables) filled in, such as `Heydrun v$J on $sysname $sysrelease`. Blank sends Heydrun's version.
+  - **USERINFO and FINGER reply**: up to 100 characters, with [variables](#variables). Blank sends your real name.
 
 ## IRCv3 history
 
@@ -207,10 +207,13 @@ Nine groups: Voice, Read aloud, Messages from other buffers, How messages read, 
 
 ## Intro tour
 
-Runs the welcome tour again.
+Runs the welcome tour again: your networks, connecting, the buffer list, typing a message, More actions, settings, file transfers, screen readers and keyboards, and **Need help?**, which points to #heydrun on irc.stormux.org and offers to add Stormux back if you removed it.
 
 ## About
 
+- **Need help?**, with **Join the support channel**, #heydrun on irc.stormux.org.
+- **Documentation & Support**: the guides on Heydrun's website, among them this one, Getting started, Commands, Screen readers, Encryption, Scripting, Troubleshooting and the changelog; **Report an issue**; **Privacy policy**; and **Open website**.
+- **Licences**: Heydrun's licence, and those of the libraries, fonts and sounds it includes. **Contributors** names the people who made and tested it.
 - **Copy debug info**: copies the version, connection details, capabilities and recent errors, for a bug report. **Include recent raw lines** adds the last lines sent and received on each network, with passwords hidden. They can include messages, so read it through before sharing it publicly.
 
 ## More actions
@@ -293,6 +296,17 @@ Ergo is an IRC server, not a bouncer, but it can keep you connected while no app
 #### Bouncer commands
 
 `/znc`, `/playback`, `/controlpanel` (or `/cp`) and `/bouncerserv` (or `/bnc`) send commands to ZNC and soju, with suggestions as you type, and `/detach` leaves a channel while the bouncer stays in it. See [Commands](commands.md#bouncers).
+
+## Variables
+
+Your own CTCP replies, your quit, part and away messages, and aliases fill these in as they're sent, as irssi does. irssi's own letters come first; the rest are your phone's, read only when a message uses them, and none needs a permission Heydrun doesn't already have, so the Wi-Fi network's name and your carrier aren't among them.
+
+- `$J` (or `$j`) Heydrun's version, such as 1.8.3; `$N` your nick; `$Y` your real name; `$Z` the time, in UTC through a proxy; `$$` a dollar sign.
+- `$sysname` Android, `$sysrelease` its version, such as 16, `$sdk` its API level, such as 36, `$patch` the security patch, `$kernel` the kernel version, `$locale` your language, such as en-US.
+- `$manufacturer` and `$model`, such as samsung SM-F776U1 (Android doesn't give the name the phone is sold under), `$device` its codename, `$soc` the chip, `$sysarch` the processor type, `$cpu` the cores and processor, `$gpu` the graphics.
+- `$memory` the memory, `$storage` the free and total storage, `$resolution` and `$refresh` the screen, `$battery` the charge, such as 54%, `$uptime` how long the phone has been on, `$network` how it's online, such as Wi-Fi, and `$screenreader` the screen reader on, such as TalkBack.
+
+So `Heydrun v$J on a $manufacturer $model, $battery` might quit with "Heydrun v1.8.3 on a samsung SM-F776U1, 54%". A variable without a value, or a name Heydrun doesn't know, stays as written; in an alias it's left empty.
 
 ## Settings by command
 

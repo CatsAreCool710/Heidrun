@@ -33,6 +33,10 @@ When a ZNC profile without a network name is connected, its entry on the Network
 
 The list refreshes a moment after each change. Passwords in these commands are shown as dots where they're echoed. For anything else, such as changing a network's ident or quit message, use `/cp` (controlpanel) or ZNC's web interface.
 
+## Quitting
+
+When you quit or disconnect in Heydrun, ZNC treats it as Heydrun detaching: ZNC stays on the network, so you stay online there and your quit message isn't sent. To leave the network itself, use `/znc disconnect`; the message shown then is ZNC's own quit message, set in the network's settings in ZNC.
+
 ## Playback
 
 ZNC keeps a buffer of recent lines for each channel and private message. How Heydrun gets them is set by **Playback**, shown with Server type at ZNC bouncer. It uses ZNC's playback module, which has to be loaded on ZNC; its instructions are with the module.

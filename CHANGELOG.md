@@ -7,18 +7,24 @@ All notable changes to Heydrun are documented here, including HexDroid's history
 - Read aloud on this network, in the network editor: all messages, only mentions or off for a whole network, under each buffer's own choice.
 - Caps Lock check, on by default: after a message sent all in capitals, Heydrun asks whether Caps Lock is on.
 
+### IRC
+- Variables, as in irssi, in your own CTCP replies, quit, part and away messages, and aliases: irssi's `$J` for the version, `$N`, `$Y` and `$Z`, and your phone's, such as `$model`, `$battery`, `$network` and `$screenreader`. None needs a new permission, and each is sent only where you put it.
+- /sysinfo has new parts: `chip`, `display`, `software` (security patch, kernel and language), `network` and `screenreader`; the usual line is unchanged.
+
 ### Sound and vibration
 - Play sounds in the background, in Settings, In-app sounds, off by default: with Keep the connection alive on, Heydrun's own sounds play while it isn't on screen too, instead of notification sounds, as irssi-sound does. Android's Do Not Disturb keeps them quiet, and after the phone restarts they wait until Heydrun has been opened once, as Android 17 requires.
 - Use in-app sounds for notifications, in Settings, Notifications, under Notification categories: gives the notification categories the in-app sounds as you've set them, after asking first, as Android only lets an app change a category's sound by making it again. Importance, vibration, lights, badge, lock screen and Do Not Disturb are kept; anything else set in Android's settings is reset.
 - In-app sounds have a Settings category of their own, with each event's sound under a heading for its kind.
 - Twelve new sounds: being made an operator or given voice and losing either, being banned or finding a channel locked, a netsplit, a knock, NickServ asking you to identify, logging in or failing to, and a new memo.
 - Heydrun's own sounds are made again in irssi-sound's style, from the same four textures: two triangle tones for arriving and leaving, layered sweeps for something said or changed, plucked strings for something for you, and noise knocks for the server or a shut door.
-- Every sound's vibration now follows its notes: a tone or knock is a thud, a pluck a click, a run of plucks a spin, and a note higher or lower than the last rises or falls.
+- Every sound's vibration follows the sound: irssi-sound's are timed from the sounds themselves, and Heydrun's own come from their notes, a tone or knock a thud, a pluck a click, a run of plucks a spin, and a note higher or lower than the last a rise or a fall.
+- Sound volume and Sound level are in Settings, In-app sounds, with the sounds they set; Notifications says where each set of sounds is changed.
 - Sound packs: a folder or zip of sounds named after events sets them all at once; packs for mIRC With Speech, AdiIRC and irssi-sound work too.
 - Sounds for messages and events, in Settings, In-app sounds: the buffer on screen, as before; the buffer you're in, even in the background; or every buffer, as irssi-sound and AdiIRC play them.
 
 
 ### Fixed
+- Part message, in Settings, IRC, was never sent; `/part` without a reason and closing a channel now send it.
 - Notices and your own, being opped and voiced, and other pairs vibrated alike, differing only in strength: every event's vibration now has its own shape and follows its sound, notice four quick clicks like its machine-gun bursts. The file and chat offer has a sound of its own, no longer close to a join's, and someone quitting sounds cleaner on a phone speaker, quieter as in irssi-sound.
 - On and off, the vibration type for a phone with a simple motor, makes each pulse at least 40 ms and 60 ms apart, so they don't run together; the vibration types are described in Settings.
 - On a server whose clock is off, live messages and notices are no longer taken for replayed ones, which kept NickServ's and MemoServ's sounds quiet: Heydrun measures the server's clock from the welcome, PING and PONG, as Textual does, and behind a bouncer from the echo of each message you send.

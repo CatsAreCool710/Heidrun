@@ -12,6 +12,10 @@ If none of this helps, ask in #heydrun on irc.stormux.org, or [report the proble
 
 To see exactly what's going on, turn on Raw protocol log in Settings, under IRC. Each network then gets a Raw buffer showing every line sent and received, with passwords hidden.
 
+## Times look wrong, or messages arrive out of order
+
+A server whose clock is off stamps everyone else's messages with its own time. Heydrun shows a new message with the time it arrived, by your phone's clock, as irssi does, and keeps messages in the order they arrived, so this only shows if you turn on **Show the server's time**, in Settings, Chat, which shows the server's time instead. Heydrun also measures how far off the server's clock is, so its messages aren't taken for history played back. If one network's times are all a minute or two out, tell its admins: their server's clock needs setting.
+
 ## Heydrun disconnects in the background
 
 Android stops apps in the background to save battery. To stay connected:

@@ -137,12 +137,6 @@ internal fun IrcViewModel.readGpuRendererBestEffort(): String {
     }
 }
 
-/** The parts /sysinfo can send, by name; battery and those after it aren't in the usual line. */
-internal val SYSINFO_PARTS = listOf(
-    "app", "device", "cpu", "memory", "storage", "graphics", "uptime", "battery",
-    "chip", "display", "software", "network", "screenreader",
-)
-
 /**
  * One of the phone's variables ([CLIENT_VAR_NAMES]), worded short, read when asked; null where
  * there's no value. All come from what Android gives without asking: the network's kind needs
@@ -157,7 +151,7 @@ internal fun IrcViewModel.deviceVar(name: String): String? = runCatching {
         "sdk" -> Build.VERSION.SDK_INT.toString()
         "soc" -> chipName()
         "cpu" -> "${Runtime.getRuntime().availableProcessors()}-core ${readCpuModel().ifBlank { "CPU" }}"
-        "gpu" -> cachedGpu ?: readGpuRendererBestEffort().also { cachedGpu = it }
+        "gpu", "graphics" -> cachedGpu ?: readGpuRendererBestEffort().also { cachedGpu = it }
         "memory" -> {
             val mi = ActivityManager.MemoryInfo()
             (appContext.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager).getMemoryInfo(mi)
@@ -184,7 +178,7 @@ internal fun IrcViewModel.deviceVar(name: String): String? = runCatching {
         "uptime" -> fmtUptime(SystemClock.elapsedRealtime())
         "network" -> networkKind()
         "screenreader" -> screenReaderName()
-        else -> null
+        else -> sysinfoValue(name)
     }
 }.getOrNull()?.trim()?.takeIf { it.isNotEmpty() }
 
@@ -231,6 +225,8 @@ private val SCREEN_READERS = mapOf(
     "com.vivo.accessibility" to "Vivo Jovi Screen Reader",
     "com.coloros.accessibilityassistant" to "OPPO TalkBack",
     "com.zte.talkback" to "ZTE TalkBack",
+    "com.sarperarikan.accessimindreader" to "Accessimind Screen Reader",
+    "com.ferda.md" to "Ferda Screen Reader",
 )
 
 /**
@@ -239,6 +235,8 @@ private val SCREEN_READERS = mapOf(
  * own details from Heydrun, so the accessibility services it can see come back empty.
  */
 private fun IrcViewModel.screenReaderName(): String {
+    // With the services visible (the manifest's queries), the screen reader by its own name.
+    enabledServices().firstOrNull { it.kind == ServiceKind.SCREEN_READER }?.let { return it.name }
     val services = runCatching {
         android.provider.Settings.Secure.getString(appContext.contentResolver, android.provider.Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES)
     }.getOrNull().orEmpty().split(':').map { it.trim() }.filter { it.isNotEmpty() }
@@ -255,79 +253,360 @@ private fun IrcViewModel.screenReaderName(): String {
 }
 
 /**
- * The line /sysinfo sends: [format] with {part} placeholders filled in, or the usual line when
- * it's blank. The device is named by maker and model, never by the name the user gave the phone.
+ * A /sysinfo part: its key, as /sysinfo <part>, its switch's label, whether it's in the usual
+ * line, and whether it tells others much about you or your phone, so stays off until chosen.
  */
-internal fun IrcViewModel.buildSysInfoLine(format: String = ""): String = sysInfoLine(format, sysInfoParts())
+internal data class SysinfoPart(val key: String, val labelRes: Int, val usual: Boolean = false, val revealing: Boolean = false)
 
-private val SYSINFO_PLACEHOLDER = Regex("\\{(" + SYSINFO_PARTS.joinToString("|") + ")\\}")
+/** Every /sysinfo part, in the order they're sent. None needs a permission Heydrun doesn't have. */
+internal val SYSINFO_PART_LIST = listOf(
+    SysinfoPart("app", R.string.sysinfo_part_app, usual = true),
+    SysinfoPart("device", R.string.sysinfo_part_device, usual = true),
+    SysinfoPart("cpu", R.string.sysinfo_part_cpu, usual = true),
+    SysinfoPart("memory", R.string.sysinfo_part_memory, usual = true),
+    SysinfoPart("storage", R.string.sysinfo_part_storage, usual = true),
+    SysinfoPart("graphics", R.string.sysinfo_part_graphics, usual = true),
+    SysinfoPart("uptime", R.string.sysinfo_part_uptime, usual = true),
+    SysinfoPart("battery", R.string.sysinfo_part_battery),
+    SysinfoPart("batteryhealth", R.string.sysinfo_part_batteryhealth),
+    SysinfoPart("power", R.string.sysinfo_part_power),
+    SysinfoPart("chip", R.string.sysinfo_part_chip),
+    SysinfoPart("cpufreq", R.string.sysinfo_part_cpufreq),
+    SysinfoPart("gles", R.string.sysinfo_part_gles),
+    SysinfoPart("display", R.string.sysinfo_part_display),
+    SysinfoPart("screen", R.string.sysinfo_part_screen),
+    SysinfoPart("fold", R.string.sysinfo_part_fold),
+    SysinfoPart("hardware", R.string.sysinfo_part_hardware),
+    SysinfoPart("features", R.string.sysinfo_part_features),
+    SysinfoPart("sensors", R.string.sysinfo_part_sensors),
+    SysinfoPart("software", R.string.sysinfo_part_software),
+    SysinfoPart("sleep", R.string.sysinfo_part_sleep),
+    SysinfoPart("heydrun", R.string.sysinfo_part_heydrun),
+    // These say more about you: how you're online, through a VPN or not, and a screen reader or
+    // other aid tells of a disability. Off until chosen, as all but the usual ones are.
+    SysinfoPart("network", R.string.sysinfo_part_network, revealing = true),
+    SysinfoPart("netdetail", R.string.sysinfo_part_netdetail, revealing = true),
+    SysinfoPart("screenreader", R.string.sysinfo_part_screenreader, revealing = true),
+    SysinfoPart("accessibility", R.string.sysinfo_part_accessibility, revealing = true),
+    SysinfoPart("automation", R.string.sysinfo_part_automation, revealing = true),
+    SysinfoPart("services", R.string.sysinfo_part_services, revealing = true),
+    SysinfoPart("build", R.string.sysinfo_part_build, revealing = true),
+    SysinfoPart("baseband", R.string.sysinfo_part_baseband, revealing = true),
+    SysinfoPart("timezone", R.string.sysinfo_part_timezone, revealing = true),
+    SysinfoPart("carrier", R.string.sysinfo_part_carrier, revealing = true),
+    SysinfoPart("addresses", R.string.sysinfo_part_addresses, revealing = true),
+)
 
-/** [format] filled from [parts] in one pass, or the usual line when it's blank. */
-internal fun sysInfoLine(format: String, parts: Map<String, String>): String {
-    if (format.isBlank()) {
-        val p = parts
-        return "${p["app"]} | ${p["device"]}, ${p["cpu"]}, ${p["memory"]}, ${p["storage"]}, ${p["graphics"]}, ${p["uptime"]}"
-    }
-    return SYSINFO_PLACEHOLDER.replace(format) { parts[it.groupValues[1]].orEmpty() }
-        .replace('\r', ' ').replace('\n', ' ').trim()
+/** The parts /sysinfo can send, by key. */
+internal val SYSINFO_PARTS: List<String> = SYSINFO_PART_LIST.map { it.key }
+
+/** The parts in the usual line, switched on to start with. */
+internal val SYSINFO_USUAL: Set<String> = SYSINFO_PART_LIST.filter { it.usual }.map { it.key }.toSet()
+
+/** The line /sysinfo sends: the parts switched on, in order, the app's first and then " | ". */
+internal fun IrcViewModel.buildSysInfoLine(enabled: Set<String>): String =
+    sysInfoLine(SYSINFO_PARTS.filter { it in enabled }.mapNotNull { k -> sysInfoPart(k)?.let { k to it } })
+
+/** [parts], each as it's sent, in one line: the app's first and " | " after it, the rest by commas. */
+internal fun sysInfoLine(parts: List<Pair<String, String>>): String {
+    val app = parts.firstOrNull { it.first == "app" }?.second
+    val rest = parts.filter { it.first != "app" }.joinToString(", ") { it.second }
+    return listOfNotNull(app, rest.takeIf { it.isNotBlank() }).joinToString(" | ").replace('\r', ' ').replace('\n', ' ').trim()
 }
 
-/** Each /sysinfo part, worded as it's sent. */
-internal fun IrcViewModel.sysInfoParts(): Map<String, String> {
-    val device = "${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}".trim()
-    val api = android.os.Build.VERSION.SDK_INT
-    val release = android.os.Build.VERSION.RELEASE ?: "?"
-    val codename = android.os.Build.VERSION.CODENAME ?: "?"
-    val cpuCores = Runtime.getRuntime().availableProcessors()
-    val cpuModel = readCpuModel().ifBlank { "Unknown" }
-
-    val am = appContext.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
-    val mi = ActivityManager.MemoryInfo()
-    am.getMemoryInfo(mi)
-    val totalMem = mi.totalMem
-    val availMem = mi.availMem
-    val usedMem = (totalMem - availMem).coerceAtLeast(0L)
-
-    val stat = StatFs(android.os.Environment.getDataDirectory().absolutePath)
-    val totalStorage = stat.blockCountLong * stat.blockSizeLong
-    val freeStorage = stat.availableBlocksLong * stat.blockSizeLong
-    val usedStorage = (totalStorage - freeStorage).coerceAtLeast(0L)
-
-    val usedMemPct = if (totalMem > 0) usedMem.toDouble() / totalMem.toDouble() else 0.0
-    val usedStoPct = if (totalStorage > 0) usedStorage.toDouble() / totalStorage.toDouble() else 0.0
-
-    val uptimeMs = SystemClock.elapsedRealtime()
-    val uptime = fmtUptime(uptimeMs)
-
-    val gpu = cachedGpu ?: readGpuRendererBestEffort().also { cachedGpu = it }
-
-    val bm = appContext.getSystemService(Context.BATTERY_SERVICE) as? BatteryManager
-    val level = bm?.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY) ?: -1
-    val battery = when {
-        level !in 0..100 -> "Battery: unknown"
-        bm?.isCharging == true -> "Battery: $level%, charging"
-        else -> "Battery: $level%"
+/** One /sysinfo part, worded as it's sent, read when asked; null where the phone doesn't say. */
+internal fun IrcViewModel.sysInfoPart(key: String): String? = runCatching {
+    fun labelled(label: String, value: String?) = value?.takeIf { it.isNotBlank() }?.let { "$label: $it" }
+    when (key) {
+        "app" -> "Heydrun v${BuildConfig.VERSION_NAME}"
+        "device" -> "Device: ${Build.MANUFACTURER} ${Build.MODEL} running Android ${Build.VERSION.RELEASE} ${Build.VERSION.CODENAME} (API ${Build.VERSION.SDK_INT})"
+        "cpu" -> "CPU: ${Runtime.getRuntime().availableProcessors()}-core ${readCpuModel().ifBlank { "Unknown" }}"
+        "memory" -> {
+            val mi = ActivityManager.MemoryInfo()
+            (appContext.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager).getMemoryInfo(mi)
+            val used = (mi.totalMem - mi.availMem).coerceAtLeast(0L)
+            val pct = if (mi.totalMem > 0) used.toDouble() / mi.totalMem else 0.0
+            "Memory: ${fmtBytes(mi.totalMem)} total, ${fmtBytes(used)} (${fmtPct(pct)}) used, ${fmtBytes(mi.availMem)} (${fmtPct(1.0 - pct)}) free"
+        }
+        "storage" -> {
+            val stat = StatFs(android.os.Environment.getDataDirectory().absolutePath)
+            val total = stat.blockCountLong * stat.blockSizeLong
+            val free = stat.availableBlocksLong * stat.blockSizeLong
+            val used = (total - free).coerceAtLeast(0L)
+            val pct = if (total > 0) used.toDouble() / total else 0.0
+            "Storage: ${fmtBytes(total)} total, ${fmtBytes(used)} (${fmtPct(pct)}) used, ${fmtBytes(free)} (${fmtPct(1.0 - pct)}) free"
+        }
+        "graphics" -> "Graphics: " + (cachedGpu ?: readGpuRendererBestEffort().also { cachedGpu = it })
+        "uptime" -> "Uptime: ${fmtUptime(SystemClock.elapsedRealtime())}"
+        "battery" -> labelled("Battery", deviceVar("battery"))
+        else -> sysinfoValue(key)?.let { labelled(SYSINFO_LABELS[key] ?: key, it) }
     }
+}.getOrNull()
 
-    return mapOf(
-        "app" to "Heydrun v${BuildConfig.VERSION_NAME}",
-        "device" to "Device: $device running Android $release $codename (API $api)",
-        "cpu" to "CPU: ${cpuCores}-core $cpuModel",
-        "memory" to "Memory: ${fmtBytes(totalMem)} total, ${fmtBytes(usedMem)} (${fmtPct(usedMemPct)}) used, ${fmtBytes(availMem)} (${fmtPct(1.0 - usedMemPct)}) free",
-        "storage" to "Storage: ${fmtBytes(totalStorage)} total, ${fmtBytes(usedStorage)} (${fmtPct(usedStoPct)}) used, ${fmtBytes(freeStorage)} (${fmtPct(1.0 - usedStoPct)}) free",
-        "graphics" to "Graphics: $gpu",
-        "uptime" to "Uptime: $uptime",
-        "battery" to battery,
-        "chip" to "Chip: ${deviceVar("soc") ?: "unknown"}",
-        "display" to "Display: " + listOfNotNull(
-            deviceVar("resolution"), deviceVar("refresh"), "${appContext.resources.displayMetrics.densityDpi} dpi",
-        ).joinToString(", "),
-        "software" to "Software: " + listOfNotNull(
+/** How each part beyond the usual ones is labelled in the line sent. */
+private val SYSINFO_LABELS = mapOf(
+    "batteryhealth" to "Battery health", "power" to "Power", "chip" to "Chip", "cpufreq" to "CPU speed",
+    "gles" to "Graphics APIs", "display" to "Display", "screen" to "Screen", "fold" to "Fold",
+    "hardware" to "Hardware", "features" to "Has", "sensors" to "Sensors", "software" to "Software",
+    "sleep" to "Since restart", "network" to "Network", "netdetail" to "Connection",
+    "screenreader" to "Screen reader", "accessibility" to "Accessibility", "heydrun" to "Heydrun",
+    "automation" to "Automation", "services" to "Other accessibility services", "build" to "Build", "baseband" to "Baseband",
+    "timezone" to "Time zone", "carrier" to "Carrier", "addresses" to "Addresses",
+)
+
+/**
+ * A part's value alone, short, as its variable gives it ($fold, $services); null where there's
+ * none. Everything comes from what Android gives an app without asking.
+ */
+internal fun IrcViewModel.sysinfoValue(key: String): String? = runCatching {
+    when (key) {
+        "batteryhealth" -> {
+            val i = appContext.registerReceiver(null, android.content.IntentFilter(android.content.Intent.ACTION_BATTERY_CHANGED)) ?: return@runCatching null
+            val health = when (i.getIntExtra(BatteryManager.EXTRA_HEALTH, 0)) {
+                BatteryManager.BATTERY_HEALTH_GOOD -> "good"
+                BatteryManager.BATTERY_HEALTH_OVERHEAT -> "overheating"
+                BatteryManager.BATTERY_HEALTH_DEAD -> "dead"
+                BatteryManager.BATTERY_HEALTH_OVER_VOLTAGE -> "over voltage"
+                BatteryManager.BATTERY_HEALTH_COLD -> "cold"
+                BatteryManager.BATTERY_HEALTH_UNSPECIFIED_FAILURE -> "failing"
+                else -> null
+            }
+            val temp = i.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, Int.MIN_VALUE).takeIf { it != Int.MIN_VALUE }
+                ?.let { String.format(Locale.US, "%.1f°C", it / 10.0) }
+            val tech = i.getStringExtra(BatteryManager.EXTRA_TECHNOLOGY)
+            val cycles = if (Build.VERSION.SDK_INT >= 34) {
+                i.getIntExtra(BatteryManager.EXTRA_CYCLE_COUNT, -1).takeIf { it >= 0 }?.let { "$it cycles" }
+            } else null
+            listOfNotNull(health, temp, tech, cycles).joinToString(", ")
+        }
+        "power" -> {
+            val pm = appContext.getSystemService(android.os.PowerManager::class.java)
+            val saver = if (pm?.isPowerSaveMode == true) "battery saver on" else "battery saver off"
+            val heat = if (Build.VERSION.SDK_INT >= 29) when (pm?.currentThermalStatus) {
+                android.os.PowerManager.THERMAL_STATUS_NONE -> "running cool"
+                android.os.PowerManager.THERMAL_STATUS_LIGHT -> "running warm"
+                android.os.PowerManager.THERMAL_STATUS_MODERATE -> "running hot"
+                android.os.PowerManager.THERMAL_STATUS_SEVERE, android.os.PowerManager.THERMAL_STATUS_CRITICAL -> "overheating"
+                android.os.PowerManager.THERMAL_STATUS_EMERGENCY, android.os.PowerManager.THERMAL_STATUS_SHUTDOWN -> "about to shut down from heat"
+                else -> null
+            } else null
+            listOfNotNull(saver, heat).joinToString(", ")
+        }
+        "chip" -> chipName()
+        "cpufreq" -> {
+            val max = (0 until Runtime.getRuntime().availableProcessors()).mapNotNull { n ->
+                runCatching { File("/sys/devices/system/cpu/cpu$n/cpufreq/cpuinfo_max_freq").readText().trim().toLong() }.getOrNull()
+            }.maxOrNull()
+            max?.let { String.format(Locale.US, "up to %.2f GHz", it / 1_000_000.0) }
+        }
+        "gles" -> {
+            val am = appContext.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
+            val gl = am.deviceConfigurationInfo.glEsVersion?.let { "OpenGL ES $it" }
+            val vulkan = if (appContext.packageManager.hasSystemFeature(android.content.pm.PackageManager.FEATURE_VULKAN_HARDWARE_LEVEL)) "Vulkan" else null
+            listOfNotNull(gl, vulkan).joinToString(", ")
+        }
+        "display" -> listOfNotNull(deviceVar("resolution"), deviceVar("refresh"), "${appContext.resources.displayMetrics.densityDpi} dpi").joinToString(", ")
+        "screen" -> {
+            val display = appContext.getSystemService(android.hardware.display.DisplayManager::class.java)?.getDisplay(android.view.Display.DEFAULT_DISPLAY)
+            val mode = display?.mode
+            val metrics = appContext.resources.displayMetrics
+            val inches = mode?.let {
+                val w = it.physicalWidth / metrics.xdpi.toDouble()
+                val h = it.physicalHeight / metrics.ydpi.toDouble()
+                String.format(Locale.US, "%.1f inches", kotlin.math.sqrt(w * w + h * h))
+            }
+            @Suppress("DEPRECATION")
+            val hdr = if (display?.hdrCapabilities?.supportedHdrTypes?.isNotEmpty() == true) "HDR" else null
+            val config = appContext.resources.configuration
+            val night = config.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK
+            val dark = if (night == android.content.res.Configuration.UI_MODE_NIGHT_YES) "dark mode" else "light mode"
+            val font = "font ${kotlin.math.round(config.fontScale * 100).toInt()}%"
+            val size = "display size ${kotlin.math.round(metrics.densityDpi * 100.0 / android.util.DisplayMetrics.DENSITY_DEVICE_STABLE).toInt()}%"
+            listOfNotNull(inches, hdr, dark, font, size).joinToString(", ")
+        }
+        "fold" -> foldState()
+        "hardware" -> listOfNotNull(
+            Build.BRAND.takeIf { it.isNotBlank() }?.let { "brand $it" },
+            Build.BOARD.takeIf { it.isNotBlank() }?.let { "board $it" },
+            Build.HARDWARE.takeIf { it.isNotBlank() }?.let { "hardware $it" },
+        ).joinToString(", ")
+        "features" -> {
+            val pm = appContext.packageManager
+            listOf(
+                android.content.pm.PackageManager.FEATURE_NFC to "NFC",
+                android.content.pm.PackageManager.FEATURE_FINGERPRINT to "fingerprint",
+                android.content.pm.PackageManager.FEATURE_FACE to "face unlock",
+                android.content.pm.PackageManager.FEATURE_UWB to "UWB",
+                android.content.pm.PackageManager.FEATURE_TELEPHONY_EUICC to "eSIM",
+                android.content.pm.PackageManager.FEATURE_WIFI_AWARE to "Wi-Fi Aware",
+                android.content.pm.PackageManager.FEATURE_BLUETOOTH_LE to "Bluetooth LE",
+                android.content.pm.PackageManager.FEATURE_SENSOR_HINGE_ANGLE to "hinge",
+            ).filter { pm.hasSystemFeature(it.first) }.joinToString(", ") { it.second }
+        }
+        "sensors" -> appContext.getSystemService(android.hardware.SensorManager::class.java)
+            ?.getSensorList(android.hardware.Sensor.TYPE_ALL)?.size?.toString()
+        "software" -> listOfNotNull(
             deviceVar("patch")?.let { "security patch $it" }, deviceVar("kernel")?.let { "kernel $it" }, deviceVar("locale"),
-        ).joinToString(", "),
-        "network" to "Network: ${deviceVar("network") ?: "unknown"}",
-        "screenreader" to "Screen reader: ${deviceVar("screenreader") ?: "none"}",
-    )
+        ).joinToString(", ")
+        "sleep" -> {
+            val since = SystemClock.elapsedRealtime()
+            val awake = SystemClock.uptimeMillis()
+            "awake ${fmtPct(if (since > 0) awake.toDouble() / since else 0.0)} of ${fmtUptime(since)}"
+        }
+        "network" -> networkKind()
+        "netdetail" -> {
+            val cm = appContext.getSystemService(android.net.ConnectivityManager::class.java)
+            val caps = cm?.getNetworkCapabilities(cm.activeNetwork) ?: return@runCatching null
+            val metered = if (caps.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_NOT_METERED)) "not metered" else "metered"
+            val down = caps.linkDownstreamBandwidthKbps.takeIf { it > 0 }?.let { "${it / 1000} Mbps down" }
+            val up = caps.linkUpstreamBandwidthKbps.takeIf { it > 0 }?.let { "${it / 1000} Mbps up" }
+            listOfNotNull(metered, down, up).joinToString(", ")
+        }
+        "screenreader" -> screenReaderName()
+        "accessibility" -> accessibilityFeatures()
+        "heydrun" -> {
+            val build = if (BuildConfig.VERSION_NAME.contains("dev", ignoreCase = true)) "dev build" else "stable"
+            val running = fmtUptime(SystemClock.elapsedRealtime() - android.os.Process.getStartElapsedRealtime())
+            val st = _state.value
+            val nets = st.connections.values.count { it.connected }
+            val chans = st.buffers.keys.count { k -> splitKey(k).second.let { it.isNotEmpty() && it[0] in "#&+!" } }
+            "$build, running $running, on $nets ${if (nets == 1) "network" else "networks"}, $chans ${if (chans == 1) "channel" else "channels"}"
+        }
+        "automation" -> enabledServices().filter { it.kind == ServiceKind.AUTOMATION }.joinToString(", ") { it.name }.ifBlank { "none" }
+        "services" -> enabledServices().filter { it.kind == ServiceKind.OTHER }.joinToString(", ") { it.name }.ifBlank { "none" }
+        "build" -> listOfNotNull(Build.DISPLAY.takeIf { it.isNotBlank() }, Build.VERSION.INCREMENTAL.takeIf { it.isNotBlank() }).distinct().joinToString(", ")
+        "baseband" -> Build.getRadioVersion()
+        "timezone" -> {
+            val zone = java.time.ZoneId.systemDefault()
+            val offset = zone.rules.getOffset(java.time.Instant.now()).id.let { if (it == "Z") "+00:00" else it }
+            "${zone.id} (UTC$offset)"
+        }
+        "carrier" -> appContext.getSystemService(android.telephony.TelephonyManager::class.java)?.networkOperatorName
+        "addresses" -> {
+            val cm = appContext.getSystemService(android.net.ConnectivityManager::class.java)
+            cm?.getLinkProperties(cm.activeNetwork)?.linkAddresses?.mapNotNull { it.address?.hostAddress?.substringBefore('%') }?.joinToString(", ")
+        }
+        else -> null
+    }
+}.getOrNull()?.trim()?.takeIf { it.isNotEmpty() }
+
+/**
+ * Whether the phone folds, and how it's folded now, from its hinge angle; null on a phone that
+ * doesn't fold. The angle comes from a sensor read for at most half a second, off the main thread.
+ */
+private fun IrcViewModel.foldState(): String? {
+    if (!appContext.packageManager.hasSystemFeature(android.content.pm.PackageManager.FEATURE_SENSOR_HINGE_ANGLE)) return null
+    if (android.os.Looper.myLooper() == android.os.Looper.getMainLooper()) return "foldable"
+    val sm = appContext.getSystemService(android.hardware.SensorManager::class.java) ?: return "foldable"
+    val sensor = sm.getDefaultSensor(android.hardware.Sensor.TYPE_HINGE_ANGLE) ?: return "foldable"
+    val latch = java.util.concurrent.CountDownLatch(1)
+    var angle: Float? = null
+    val listener = object : android.hardware.SensorEventListener {
+        override fun onSensorChanged(e: android.hardware.SensorEvent) {
+            angle = e.values.firstOrNull()
+            latch.countDown()
+        }
+        override fun onAccuracyChanged(s: android.hardware.Sensor?, a: Int) {}
+    }
+    val thread = android.os.HandlerThread("hinge").apply { start() }
+    sm.registerListener(listener, sensor, android.hardware.SensorManager.SENSOR_DELAY_NORMAL, android.os.Handler(thread.looper))
+    latch.await(500, java.util.concurrent.TimeUnit.MILLISECONDS)
+    sm.unregisterListener(listener)
+    thread.quitSafely()
+    val a = angle ?: return "foldable"
+    val pose = when {
+        a < 20f -> "folded"
+        a < 160f -> "half open"
+        else -> "open"
+    }
+    return "foldable, $pose (${a.toInt()}°)"
+}
+
+/** Accessibility features on: magnification, high-contrast text, colour correction and so on. */
+private fun IrcViewModel.accessibilityFeatures(): String {
+    val cr = appContext.contentResolver
+    fun secure(key: String) = runCatching { android.provider.Settings.Secure.getInt(cr, key, 0) == 1 }.getOrDefault(false)
+    val out = mutableListOf<String>()
+    if (secure("accessibility_display_magnification_enabled")) out += "magnification"
+    if (secure("high_text_contrast_enabled")) out += "high-contrast text"
+    if (secure("accessibility_display_inversion_enabled")) out += "colour inversion"
+    if (secure("accessibility_display_daltonizer_enabled")) out += "colour correction"
+    if (secure("accessibility_captioning_enabled")) out += "captions"
+    val anim = runCatching { android.provider.Settings.Global.getFloat(cr, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f) }.getOrDefault(1f)
+    if (anim == 0f) out += "animations off"
+    // The accessibility tools on, such as Voice Access or Switch Access, by their own names.
+    enabledServices().filter { it.kind == ServiceKind.AID }.forEach { out += it.name }
+    return out.joinToString(", ").ifBlank { "none" }
+}
+
+/** What an accessibility service is for, as far as can be told. */
+internal enum class ServiceKind { SCREEN_READER, AID, AUTOMATION, OTHER }
+
+/** An accessibility service on, by its own name where Android shows it, and what it's for. */
+internal data class EnabledService(val pkg: String, val name: String, val kind: ServiceKind)
+
+/** Accessibility tools by package, where the app doesn't say so itself. */
+private val ACCESSIBILITY_AIDS = setOf(
+    "com.google.android.apps.accessibility.voiceaccess",
+    "com.google.android.accessibility.switchaccess",
+    "com.google.android.accessibility.selecttospeak",
+    "com.google.android.accessibility.brailleback",
+    "com.google.android.apps.accessibility.maui.actionblocks",
+)
+
+/** Automation apps that use an accessibility service, by package; joaomgcd's AutoApps by prefix. */
+private val AUTOMATION_APPS = mapOf(
+    "net.dinglisch.android.taskerm" to "Tasker",
+    "com.arlosoft.macrodroid" to "MacroDroid",
+    "com.llamalab.automate" to "Automate",
+    "io.github.sds100.keymapper" to "Key Mapper",
+    "flar2.homebutton" to "Button Mapper",
+    "com.jarsilio.android.autoautorotate" to "Auto Auto-Rotate",
+    "ch.gridvision.ppam.androidautomagic" to "Automagic",
+    "com.twofortyfouram.locale" to "Locale",
+    "ryey.easer" to "Easer",
+)
+
+/** Which kind [pkg] is by its package alone, where Android doesn't say. */
+internal fun serviceKindByPackage(pkg: String): ServiceKind = when {
+    pkg in SCREEN_READERS -> ServiceKind.SCREEN_READER
+    pkg in ACCESSIBILITY_AIDS -> ServiceKind.AID
+    pkg in AUTOMATION_APPS || pkg.startsWith("com.joaomgcd.") -> ServiceKind.AUTOMATION
+    else -> ServiceKind.OTHER
+}
+
+/**
+ * The accessibility services on, sorted by what they're for. Heydrun declares in its manifest
+ * that it looks for them, so Android shows it their names and what they say of themselves,
+ * which needs no permission: one giving spoken feedback is a screen reader, and one its maker
+ * marks as an accessibility tool (Android 12 and later, which Play holds them to) is one.
+ * Automation apps don't say, so they're known by package; anything else is other.
+ */
+private fun IrcViewModel.enabledServices(): List<EnabledService> {
+    val am = appContext.getSystemService(android.view.accessibility.AccessibilityManager::class.java)
+    val pm = appContext.packageManager
+    val visible = am?.getEnabledAccessibilityServiceList(android.accessibilityservice.AccessibilityServiceInfo.FEEDBACK_ALL_MASK).orEmpty()
+        .mapNotNull { info ->
+            val pkg = info.resolveInfo?.serviceInfo?.packageName ?: return@mapNotNull null
+            val name = runCatching { info.resolveInfo.loadLabel(pm).toString() }.getOrNull()?.takeIf { it.isNotBlank() }
+                ?: SCREEN_READERS[pkg] ?: AUTOMATION_APPS[pkg] ?: pkg
+            val byPackage = serviceKindByPackage(pkg)
+            val kind = when {
+                byPackage == ServiceKind.SCREEN_READER -> ServiceKind.SCREEN_READER
+                (info.feedbackType and android.accessibilityservice.AccessibilityServiceInfo.FEEDBACK_SPOKEN) != 0 &&
+                    byPackage != ServiceKind.AUTOMATION -> ServiceKind.SCREEN_READER
+                byPackage == ServiceKind.AUTOMATION -> ServiceKind.AUTOMATION
+                Build.VERSION.SDK_INT >= 31 && info.isAccessibilityTool -> ServiceKind.AID
+                else -> byPackage
+            }
+            EnabledService(pkg, name, kind)
+        }
+    if (visible.isNotEmpty()) return visible.distinctBy { it.pkg }
+    // Where the list is hidden, Android's setting of enabled services, by package.
+    return runCatching {
+        android.provider.Settings.Secure.getString(appContext.contentResolver, android.provider.Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES)
+    }.getOrNull().orEmpty().split(':').map { it.substringBefore('/').trim() }.filter { it.isNotEmpty() }.distinct()
+        .map { pkg -> EnabledService(pkg, SCREEN_READERS[pkg] ?: AUTOMATION_APPS[pkg] ?: pkg, serviceKindByPackage(pkg)) }
 }
 
 internal fun IrcViewModel.noteDebugError(netId: String, text: String) {

@@ -274,7 +274,12 @@ internal object SettingsJson {
                 // BuildConfig.
                 quitMessage = o.optString("quitMessage", UiSettings().quitMessage),
                 partMessage = o.optString("partMessage", UiSettings().partMessage),
-                sysinfoFormat = o.optString("sysinfoFormat", ""),
+                sysinfoParts = o.optJSONArray("sysinfoParts")?.let { a -> (0 until a.length()).map { a.optString(it) }.toSet() }
+                    // The format text it replaces: the parts it named, in their usual order.
+                    ?: o.optString("sysinfoFormat", "").takeIf { it.isNotBlank() }?.let { f ->
+                        Regex("""\{([a-z]+)\}""").findAll(f).map { it.groupValues[1] }.filter { it in fail.terrible.dev.heydrun.SYSINFO_PARTS }.toSet().ifEmpty { null }
+                    }
+                    ?: fail.terrible.dev.heydrun.SYSINFO_USUAL,
                 nowPlayingFormat = o.optString("nowPlayingFormat", ""),
                 scriptsReadEncrypted = o.optBoolean("scriptsReadEncrypted", true),
                 logEncrypted = o.optBoolean("logEncrypted", true),
@@ -483,7 +488,7 @@ internal object SettingsJson {
         // ctcpVersionReply intentionally not saved - always derived from BuildConfig at runtime.
         o.put("quitMessage", s.quitMessage)
         o.put("partMessage", s.partMessage)
-        o.put("sysinfoFormat", s.sysinfoFormat)
+        o.put("sysinfoParts", org.json.JSONArray(s.sysinfoParts.toList()))
         o.put("nowPlayingFormat", s.nowPlayingFormat)
         o.put("scriptsReadEncrypted", s.scriptsReadEncrypted)
         o.put("logEncrypted", s.logEncrypted)

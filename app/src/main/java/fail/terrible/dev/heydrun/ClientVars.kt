@@ -28,6 +28,10 @@ internal val CLIENT_VAR_NAMES = listOf(
     "sysname", "sysrelease", "sysarch",
     "manufacturer", "model", "device", "sdk", "soc", "cpu", "gpu", "memory", "storage",
     "resolution", "refresh", "locale", "kernel", "patch", "battery", "uptime", "network", "screenreader",
+    // As /sysinfo's parts give them.
+    "graphics", "batteryhealth", "power", "chip", "cpufreq", "gles", "display", "screen", "fold", "hardware", "features",
+    "sensors", "software", "sleep", "netdetail", "accessibility", "heydrun", "automation", "services", "build", "baseband",
+    "timezone", "carrier", "addresses",
 )
 
 // Named ones only as whole words, so "$devices" stays as written.

@@ -62,6 +62,11 @@
         <intent>
             <action android:name="android.intent.action.TTS_SERVICE" />
         </intent>
+        <!-- Accessibility services, so /sysinfo can name the screen reader and aids on by their own
+             names: Android 11 and later hide other apps otherwise. No permission is involved. -->
+        <intent>
+            <action android:name="android.accessibilityservice.AccessibilityService" />
+        </intent>
     </queries>
 
     <application

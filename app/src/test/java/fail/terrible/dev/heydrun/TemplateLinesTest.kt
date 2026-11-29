@@ -66,29 +66,39 @@ class TemplateLinesTest {
         assertEquals("np: a  /quit", NowPlayingReader.line("np: {track}", multi))
     }
 
-    private val parts = mapOf(
-        "app" to "Heydrun 1", "device" to "Maker Phone", "cpu" to "8 cores", "memory" to "4 GB",
-        "storage" to "64 GB", "graphics" to "GPU", "uptime" to "up 1h", "battery" to "50%",
-    )
-
     @Test
-    fun sysinfoBlankIsTheUsualLine() {
-        assertEquals("Heydrun 1 | Maker Phone, 8 cores, 4 GB, 64 GB, GPU, up 1h", sysInfoLine("", parts))
+    fun sysinfoPutsTheAppFirstThenTheRest() {
+        assertEquals(
+            "Heydrun 1 | Device: Maker Phone, CPU: 8 cores",
+            sysInfoLine(listOf("app" to "Heydrun 1", "device" to "Device: Maker Phone", "cpu" to "CPU: 8 cores")),
+        )
     }
 
     @Test
-    fun sysinfoFormatPicksParts() {
-        assertEquals("Maker Phone, battery 50%", sysInfoLine("{device}, battery {battery}", parts))
+    fun sysinfoWithoutTheAppIsJustTheParts() {
+        assertEquals("Device: Maker Phone, Battery: 50%", sysInfoLine(listOf("device" to "Device: Maker Phone", "battery" to "Battery: 50%")))
     }
 
     @Test
-    fun sysinfoLeavesUnknownPlaceholders() {
-        assertEquals("{gpu} GPU", sysInfoLine("{gpu} {graphics}", parts))
+    fun sysinfoIsOneLine() {
+        assertEquals("Heydrun 1 | Carrier: a b", sysInfoLine(listOf("app" to "Heydrun 1", "carrier" to "Carrier: a\nb")))
     }
 
     @Test
-    fun sysinfoValuesAreNotFilledAgain() {
-        assertEquals("{uptime}", sysInfoLine("{device}", parts + ("device" to "{uptime}")))
+    fun servicesAreSortedByWhatTheyreFor() {
+        assertEquals(ServiceKind.SCREEN_READER, serviceKindByPackage("io.github.aaron_gh.sandfly"))
+        assertEquals(ServiceKind.AID, serviceKindByPackage("com.google.android.apps.accessibility.voiceaccess"))
+        assertEquals(ServiceKind.AUTOMATION, serviceKindByPackage("net.dinglisch.android.taskerm"))
+        assertEquals(ServiceKind.AUTOMATION, serviceKindByPackage("com.joaomgcd.autoinput"))
+        assertEquals(ServiceKind.OTHER, serviceKindByPackage("com.microsoft.appmanager"))
+    }
+
+    @Test
+    fun sysinfoPartsAreUniqueAndRevealingOnesStartOff() {
+        assertEquals(SYSINFO_PARTS.size, SYSINFO_PARTS.toSet().size)
+        assertTrue(SYSINFO_PART_LIST.none { it.revealing && it.key in SYSINFO_USUAL })
+        // Every part is a variable too.
+        for (k in SYSINFO_PARTS.filter { it != "app" }) assertTrue(k, k in CLIENT_VAR_NAMES)
     }
 
     @Test

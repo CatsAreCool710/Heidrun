@@ -276,7 +276,7 @@ fun SettingsScreen(
 
     // Back closes search first, then the open category, then the screen.
     BackHandler(enabled = searchOpen || (!onePage && !railLayout && picked != null)) {
-        if (searchOpen) closeSearch() else picked = null
+        if (searchOpen) closeSearch() else picked = picked?.parent
     }
 
     val screenTitle = if (!onePage && !railLayout && current != null) stringResource(current.titleRes)
@@ -294,7 +294,7 @@ fun SettingsScreen(
                         onClick = {
                             when {
                                 searchOpen -> closeSearch()
-                                !onePage && !railLayout && picked != null -> picked = null
+                                !onePage && !railLayout && picked != null -> picked = picked?.parent
                                 else -> onBack()
                             }
                         },
@@ -490,7 +490,12 @@ fun SettingsScreen(
             }
 
             if (onePage || current == SettingsCategory.IRC) {
-                ircSettings(state, s, ctx, onUpdate, onePage, onOpenIgnoreList, onOpenScripts, onWebPushToggled, onSelectPushDistributor, showBatteryHelpDialogState)
+                ircSettings(state, s, ctx, onUpdate, onePage, onOpenIgnoreList, onOpenScripts, onWebPushToggled, onSelectPushDistributor, showBatteryHelpDialogState,
+                    onOpenSysinfo = { picked = SettingsCategory.SYSINFO })
+            }
+
+            if (onePage || current == SettingsCategory.SYSINFO) {
+                sysinfoSettings(s, onUpdate, onePage)
             }
 
             if (onePage || current == SettingsCategory.NOTIFICATIONS) {

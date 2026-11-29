@@ -76,6 +76,7 @@ internal fun LazyListScope.ircSettings(
     onWebPushToggled: (Boolean) -> Unit,
     onSelectPushDistributor: (distributor: String) -> Unit,
     showBatteryHelpDialogState: androidx.compose.runtime.MutableState<Boolean>,
+    onOpenSysinfo: () -> Unit = {},
 ) {
     var showBatteryHelpDialog by showBatteryHelpDialogState
 if (onePage) item(key = "hdr_IRC") { OnePageHeader(SettingsCategory.IRC) }
@@ -96,13 +97,12 @@ item(key = "set_49") {
         hint = stringResource(R.string.setting_message_vars_hint),
     )
 }
-item(key = "sysinfo_format") {
-    KitField(
-        value = s.sysinfoFormat,
-        onValueChange = { v -> onUpdate { copy(sysinfoFormat = v) } },
-        label = stringResource(R.string.setting_sysinfo_format),
-        hint = stringResource(R.string.setting_sysinfo_format_desc),
-    )
+// /sysinfo has a page of its own, a switch for each part; on one page it follows this one.
+if (!onePage) item(key = "sysinfo_open") {
+    Column(Modifier.fillMaxWidth()) {
+        KitButton(label = stringResource(R.string.sysinfo_title), onClick = onOpenSysinfo)
+        Text(stringResource(R.string.sysinfo_title_desc), style = MaterialTheme.typography.bodySmall)
+    }
 }
 item(key = "np_format") {
     KitField(

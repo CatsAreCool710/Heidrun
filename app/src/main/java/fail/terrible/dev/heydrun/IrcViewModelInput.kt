@@ -616,7 +616,7 @@ private suspend fun IrcViewModel.runSingleInput(
                     return
                 }
                 val line = withContext(Dispatchers.Default) {
-                    if (part != null) sysInfoParts()[part].orEmpty() else buildSysInfoLine(st.settings.sysinfoFormat)
+                    if (part != null) sysInfoPart(part).orEmpty() else buildSysInfoLine(st.settings.sysinfoParts)
                 }
                 if (line.isBlank()) return
                 if (show) {

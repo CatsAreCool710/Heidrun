@@ -139,6 +139,7 @@ import androidx.compose.material.icons.automirrored.filled.Chat
 import androidx.compose.material.icons.filled.Accessibility
 import androidx.compose.material.icons.filled.AlternateEmail
 import androidx.compose.material.icons.filled.Backup
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Dns
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Image
@@ -507,6 +508,8 @@ enum class SettingsCategory(
     val titleRes: Int,
     val summaryRes: Int,
     val icon: ImageVector,
+    /** The page this one opens from, and Back returns to; null for one in the main list. */
+    val parent: SettingsCategory? = null,
 ) {
     APPEARANCE(R.string.section_appearance, R.string.settings_cat_appearance_desc, Icons.Filled.Palette),
     CHAT(R.string.settings_cat_chat, R.string.settings_cat_chat_desc, Icons.AutoMirrored.Filled.Chat),
@@ -522,6 +525,8 @@ enum class SettingsCategory(
     HISTORY(R.string.section_ircv3_history, R.string.settings_cat_history_desc, Icons.Filled.History),
     TRANSFERS(R.string.section_file_transfers, R.string.settings_cat_transfers_desc, Icons.Filled.SwapVert),
     BACKUP(R.string.section_backup_restore, R.string.settings_cat_backup_desc, Icons.Filled.Backup),
+    // Opened from IRC.
+    SYSINFO(R.string.sysinfo_title, R.string.sysinfo_title_desc, Icons.Filled.Info, parent = IRC),
 }
 
 /**
@@ -538,7 +543,7 @@ internal fun SettingsNavPanel(
     returnTo: SettingsCategory? = null,
 ) {
     SectionRail(
-        entries = SettingsCategory.values().toList(),
+        entries = SettingsCategory.values().filter { it.parent == null },
         selected = current,
         returnTo = returnTo,
         label = { stringResource(it.titleRes) },
@@ -613,7 +618,7 @@ internal val LocalJumpedCategory = androidx.compose.runtime.compositionLocalOf<S
 internal fun OnePageJumpMenu(onJump: (SettingsCategory) -> Unit) {
     var open by remember { mutableStateOf(false) }
     MenuButton(label = stringResource(R.string.settings_go_to_section)) { close ->
-            for (c in SettingsCategory.entries) {
+            for (c in SettingsCategory.entries.filter { it.parent == null }) {
                 DropdownMenuItem(
                     text = { Text(stringResource(c.titleRes)) },
                     onClick = { close(); onJump(c) },

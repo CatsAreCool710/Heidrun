@@ -9,8 +9,11 @@ All notable changes to Heydrun are documented here, including HexDroid's history
 
 ### Sound and vibration
 - Play sounds in the background, in Settings, In-app sounds, off by default: with Keep the connection alive on, Heydrun's own sounds play while it isn't on screen too, instead of notification sounds, as irssi-sound does. Android's Do Not Disturb keeps them quiet, and after the phone restarts they wait until Heydrun has been opened once, as Android 17 requires.
+- Use in-app sounds for notifications, in Settings, Notifications, under Notification categories: gives the notification categories the in-app sounds as you've set them, after asking first, as Android only lets an app change a category's sound by making it again. Importance, vibration, lights, badge, lock screen and Do Not Disturb are kept; anything else set in Android's settings is reset.
 - In-app sounds have a Settings category of their own, with each event's sound under a heading for its kind.
-- Twelve sounds from mIRC With Speech: being made an operator or given voice and losing either, being banned or finding a channel locked, a netsplit, a knock, NickServ asking you to identify, logging in or failing to, and a new memo.
+- Twelve new sounds: being made an operator or given voice and losing either, being banned or finding a channel locked, a netsplit, a knock, NickServ asking you to identify, logging in or failing to, and a new memo.
+- Heydrun's own sounds are made again in irssi-sound's style, from the same four textures: two triangle tones for arriving and leaving, layered sweeps for something said or changed, plucked strings for something for you, and noise knocks for the server or a shut door.
+- Every sound's vibration now follows its notes: a tone or knock is a thud, a pluck a click, a run of plucks a spin, and a note higher or lower than the last rises or falls.
 - Sound packs: a folder or zip of sounds named after events sets them all at once; packs for mIRC With Speech, AdiIRC and irssi-sound work too.
 - Sounds for messages and events, in Settings, In-app sounds: the buffer on screen, as before; the buffer you're in, even in the background; or every buffer, as irssi-sound and AdiIRC play them.
 

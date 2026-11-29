@@ -4,6 +4,7 @@ All notable changes to Heydrun are documented here, including HexDroid's history
 ## [1.8.3] Unreleased
 ### Sound and vibration
 - Play sounds in the background, in Settings, Notifications, off by default: with Keep the connection alive on, Heydrun's own sounds play while it isn't on screen too, instead of notification sounds, as irssi-sound does. Android's Do Not Disturb keeps them quiet, and after the phone restarts they wait until Heydrun has been opened once, as Android 17 requires.
+- Sounds for messages and events, in Settings, Notifications: the buffer on screen, as before; the buffer you're in, even in the background; or every buffer, as irssi-sound and AdiIRC play them.
 
 
 ## [1.8.2] 2026-11-28

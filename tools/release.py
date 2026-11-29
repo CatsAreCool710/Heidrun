@@ -130,8 +130,11 @@ def release(version, date, notes_path):
     if notes_path:
         short = notes_path.read_text(encoding="utf-8").strip()
     else:
-        opening = next(line for line in notes.splitlines() if line.strip())
+        # The first line that says something, not a "### Fixed" heading.
+        opening = next((line for line in notes.splitlines() if line.strip() and not line.startswith("#")), "")
         opening = re.sub(r"^[-*] ", "", opening)
+        if len(opening) > NOTES_LIMIT - 40:
+            opening = opening[:NOTES_LIMIT - 41].rsplit(" ", 1)[0] + "…"
         short = f"{opening}\n\nSee the full changelog on GitHub."
     if len(short) > NOTES_LIMIT:
         fail(f"F-Droid's short notes are {len(short)} characters; they must be at most {NOTES_LIMIT}.")

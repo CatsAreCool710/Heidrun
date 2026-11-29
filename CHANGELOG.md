@@ -9,6 +9,7 @@ All notable changes to Heydrun are documented here, including HexDroid's history
 - In a section of the network editor, such as Connection, the button at the top that goes back to the list of sections was read as Cancel, so it seemed there was no way back but the back gesture. It's now read as Back.
 - Leaving the network editor without saving, with Cancel or Back, now asks "Discard changes?" when you've changed something, instead of losing the changes at once.
 - Turning the phone while typing, such as a braille keyboard switching to landscape, rebuilt the chat screen when it became wide enough for the buffer list beside it, so the message field lost focus and the keyboard closed. The keyboard now stays open.
+- With ZNC, Heydrun asked for playback on every channel it joined, as messages to `*playback` that ZNC copied to your other clients, so irssi opened a query for it; so did setting up push and ZNC networks. It now asks for everything once after connecting, from the newest line seen, as Textual does, and sends its own module commands with ZNC's `ZNC` command, which other clients don't see. Showing the member list no longer asks ZNC for NAMES again, which irssi printed as a member list.
 
 ## [1.8.1] 2026-11-28
 ### Screen readers and braille

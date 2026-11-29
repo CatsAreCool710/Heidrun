@@ -276,6 +276,14 @@ internal object SettingsJson {
                 // BuildConfig.
                 quitMessage = o.optString("quitMessage", UiSettings().quitMessage),
                 partMessage = o.optString("partMessage", UiSettings().partMessage),
+                snoteRead = o.optJSONArray("snoteRead")?.let { a -> (0 until a.length()).map { a.optString(it) }.toSet() }
+                    ?: fail.terrible.dev.heydrun.SNOTE_USUAL_READ,
+                snoteHidden = o.optJSONArray("snoteHidden")?.let { a -> (0 until a.length()).map { a.optString(it) }.toSet() }
+                    ?: emptySet(),
+                snoteSound = o.optJSONArray("snoteSound")?.let { a -> (0 until a.length()).map { a.optString(it) }.toSet() }
+                    ?: fail.terrible.dev.heydrun.SNOTE_USUAL_SOUND,
+                snoteNotify = o.optJSONArray("snoteNotify")?.let { a -> (0 until a.length()).map { a.optString(it) }.toSet() }
+                    ?: emptySet(),
                 sysinfoParts = o.optJSONArray("sysinfoParts")?.let { a -> (0 until a.length()).map { a.optString(it) }.toSet() }
                     // The format text it replaces: the parts it named, in their usual order.
                     ?: o.optString("sysinfoFormat", "").takeIf { it.isNotBlank() }?.let { f ->
@@ -493,6 +501,10 @@ internal object SettingsJson {
         o.put("quitMessage", s.quitMessage)
         o.put("partMessage", s.partMessage)
         o.put("sysinfoParts", org.json.JSONArray(s.sysinfoParts.toList()))
+        o.put("snoteRead", org.json.JSONArray(s.snoteRead.toList()))
+        o.put("snoteHidden", org.json.JSONArray(s.snoteHidden.toList()))
+        o.put("snoteSound", org.json.JSONArray(s.snoteSound.toList()))
+        o.put("snoteNotify", org.json.JSONArray(s.snoteNotify.toList()))
         o.put("nowPlayingFormat", s.nowPlayingFormat)
         o.put("scriptsReadEncrypted", s.scriptsReadEncrypted)
         o.put("logEncrypted", s.logEncrypted)

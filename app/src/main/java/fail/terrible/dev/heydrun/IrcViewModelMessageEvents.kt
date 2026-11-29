@@ -506,6 +506,11 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
             // IRCv3 bot tag) don't.
             val personalNotice = ev.isPrivate && !ev.isServer && !replayedNotice && !entryNotice &&
                 !ev.fromBot && !isMyNick(netId, ev.from) && !isServiceNick(ev.from)
+            // An operator's server notice, by kind, shown, read, sounded and notified as Server
+            // notices has it. Only here: the server, a bouncer and other clients still get it all.
+            val snote = if (ev.isServer && !isBouncerPseudo) recogniseServerNotice(ev.text, ev.unrealJson)
+                .takeIf { it.kind != ServerNoteKind.OTHER } else null
+            if (snote != null && snote.kind.key in st.settings.snoteHidden) return
             append(
                 destKey,
                 from = null,
@@ -530,13 +535,17 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
                     isEncryptedConversation(netId, splitKey(destKey).second)
                 },
                 noticeFrom = ev.from.takeIf { !ev.isServer && it.isNotBlank() },
+                spokenText = snote?.let { serverNoteSpoken(it) },
+                readAloud = snote == null || snote.kind.key in st.settings.snoteRead,
             )
             // A personal notice has sounded as a private message above. A service's answer with
             // a sound of its own (identify, memos) plays that; any other notice written to you sounds
             // wherever it lands, as in irssi-sound; the rest in the buffer on screen.
             val mine = isMyNick(netId, ev.from)
             val serviceSound = if (!replayedNotice && !ev.isServer) serviceNoticeSound(ev.from, ev.text) else null
-            if (serviceSound != null) {
+            if (snote != null) {
+                if (!replayedNotice) onServerNote(netId, snote)
+            } else if (serviceSound != null) {
                 playAppSoundOnce(netId, serviceSound, ev.from)
             } else if (!replayedNotice && !personalNotice &&
                 (bufferSoundsFor(destKey) || (ev.isPrivate && !ev.isServer && !mine))) {

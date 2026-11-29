@@ -10,7 +10,8 @@ from four textures, each with its own meaning, and Heydrun's own sounds use the 
 - Plucked strings in quick runs through a phaser, as private messages: something for you.
   The notify list, invites, reactions, your account and memos.
 - Pink noise through reverb and overdrive, sped up into knocks, as quit and notice: the server,
-  or a door shut. Being kicked or banned, a locked channel, a netsplit and knocking.
+  or a door shut. Being kicked or banned, a locked channel, a netsplit and knocking, and an
+  operator's server notices.
 
 Each sound is a short score of those notes, and the same score gives its vibration, so what you
 feel follows what you hear: a tone or knock is a thud, a pluck a click, a run of plucks a spin, a
@@ -390,6 +391,26 @@ def heydrun_sounds():
     kn = Score(0.7, "snd_knock")
     kn.knock(0, 12).knock(0.16, 12).knock(0.32, 12)
     put("snd_knock", kn)
+
+    # An operator's server notices: notice's quick bursts of noise, as the server speaking, then
+    # what it's about. Someone connecting or leaving: a burst and join's or part's two tones.
+    sc = Score(0.5, "snd_snote_connect")
+    sc.knock(0, 14, gain=0.6).tone(0.07, 1200, 0.2).tone(0.17, 1500, 0.3)
+    put("snd_snote_connect", sc, lambda s: fade_h(s, 0, 0.3, 0.08), quiet=True)
+    se = Score(0.5, "snd_snote_exit")
+    se.knock(0, 14, gain=0.6).tone(0.07, 1500, 0.2).tone(0.17, 1200, 0.3)
+    # Felt as the server's click before the step, so neither feels like quit or join.
+    sc.feel[0] = (0, "click")
+    se.feel[0] = (0, "click")
+    put("snd_snote_exit", se, lambda s: fade_h(s, 0, 0.3, 0.08), quiet=True)
+    # Trouble, a kill, a ban, a flood: notice's machine gun, faster, ending on a slam.
+    sa = Score(1.0, "snd_snote_alert")
+    sa.knock(0, 12).knock(0.055, 12).knock(0.11, 12).slam(0.17, 0.3, gain=0.8)
+    put("snd_snote_alert", sa, lambda s: fade_h(s, 0, 0.6, 0.2))
+    # The rest: two bursts and a sweep up, as something changed.
+    sn = Score(0.7, "snd_snote")
+    sn.knock(0, 14, gain=0.7).knock(0.065, 14, gain=0.7).sweep(0.14, note("E4"), note("A4"), 0.1, gain=0.6)
+    put("snd_snote", sn, lambda s: fade_h(s, 0, 0.3, 0.06))
     return out
 
 

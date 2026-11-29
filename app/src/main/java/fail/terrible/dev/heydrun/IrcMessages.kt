@@ -638,6 +638,7 @@ internal suspend fun IrcClient.onNotice(
                 encryption = noticeEncryption,
                 fromOper = msg.tags.containsKey("draft/oper") || msg.tags.containsKey("oper"),
                 fromBot = msg.tags.containsKey("bot"),
+                unrealJson = msg.tags["unrealircd.org/json-log"],
             )
         )
     }

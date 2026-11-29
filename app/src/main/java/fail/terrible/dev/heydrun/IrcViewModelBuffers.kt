@@ -1163,6 +1163,10 @@ internal fun IrcViewModel.append(
      * to you be read from another buffer, and left out by /speechignore.
      */
     noticeFrom: String? = null,
+    /** What's said in place of [text]: a server notice's short wording. */
+    spokenText: String? = null,
+    /** False to show the line without reading it, as a server notice set to Show only. */
+    readAloud: Boolean = true,
 ) {
     val nowMs = System.currentTimeMillis()
     val ts = timeMs ?: nowMs
@@ -1412,14 +1416,14 @@ internal fun IrcViewModel.append(
             BufferSounds.CURRENT -> bufferKey == st.selectedBuffer
             BufferSounds.ALL -> !isBufferMuted(bufferKey)
         })
-    if (speechHere && !isHistory && !staleLive && speaks &&
+    if (speechHere && !isHistory && !staleLive && speaks && readAloud &&
         (!dndQuiet || isConnAlert || isCommandResult) && !speechLeftOut &&
         (!isConnAlert || firstConnAlert("${splitKey(bufferKey).first}|$text"))) {
         // In a busy conversation, ordinary lines become a count; alerts, results and mentions
         // are always read.
         val always = isConnAlert || isCommandResult || effectiveHighlight
         if (always || !speechBusy(bufferKey)) {
-            val spokenHere = speechFor(from, text, isAction, msg.shownTimeMs(_state.value.settings.showServerTime), encryption, unencrypted)
+            val spokenHere = speechFor(from, spokenText ?: text, isAction, msg.shownTimeMs(_state.value.settings.showServerTime), encryption, unencrypted)
             val spoken = if (isActivelyVisible) spokenHere else speechWhere(bufferKey, spokenHere)
             // A script's SPEAK handler may reword it or keep it quiet; an encrypted line only
             // reaches it when scripts may read encrypted messages.

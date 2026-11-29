@@ -314,6 +314,8 @@ data class Notice(
         val replyToMsgId: String? = null,
         /** E2E scheme; see [ChatMessage.encryption]. */
         val encryption: fail.terrible.dev.heydrun.crypto.E2eScheme? = null,
+        /** unrealircd.org/json-log tag: UnrealIRCd's own account of a server notice, sent to opers. */
+        val unrealJson: String? = null,
     ) : IrcEvent()
 
     data class DccOfferEvent(val offer: DccOffer) : IrcEvent()

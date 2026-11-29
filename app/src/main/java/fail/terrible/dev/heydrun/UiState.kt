@@ -562,6 +562,11 @@ data class UiSettings(
     val npAnnounceEveryMin: Int = 3,
     /** The parts /sysinfo sends, each switched on in its own screen; the usual ones to start with. */
     val sysinfoParts: Set<String> = SYSINFO_USUAL,
+    /** Server notices, by [ServerNoteKind.key]: those read aloud, those hidden, those with a sound, those notified. */
+    val snoteRead: Set<String> = SNOTE_USUAL_READ,
+    val snoteHidden: Set<String> = emptySet(),
+    val snoteSound: Set<String> = SNOTE_USUAL_SOUND,
+    val snoteNotify: Set<String> = emptySet(),
     /** What /np sends, with {track} and the other placeholders; blank for the default. */
     val nowPlayingFormat: String = "",
     /** Scripts see messages in encrypted conversations: incoming lines, notices and what's typed. */

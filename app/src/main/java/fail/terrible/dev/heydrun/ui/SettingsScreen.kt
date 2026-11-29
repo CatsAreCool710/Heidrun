@@ -491,11 +491,16 @@ fun SettingsScreen(
 
             if (onePage || current == SettingsCategory.IRC) {
                 ircSettings(state, s, ctx, onUpdate, onePage, onOpenIgnoreList, onOpenScripts, onWebPushToggled, onSelectPushDistributor, showBatteryHelpDialogState,
-                    onOpenSysinfo = { picked = SettingsCategory.SYSINFO })
+                    onOpenSysinfo = { picked = SettingsCategory.SYSINFO },
+                    onOpenServerNotices = { picked = SettingsCategory.SNOTES })
             }
 
             if (onePage || current == SettingsCategory.SYSINFO) {
                 sysinfoSettings(s, onUpdate, onePage)
+            }
+
+            if (onePage || current == SettingsCategory.SNOTES) {
+                serverNoticeSettings(s, onUpdate, onePage)
             }
 
             if (onePage || current == SettingsCategory.NOTIFICATIONS) {

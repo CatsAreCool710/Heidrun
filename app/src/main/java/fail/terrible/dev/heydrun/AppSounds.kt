@@ -69,7 +69,12 @@ enum class AppSound(val res: Int, val toggle: String, val labelRes: Int) {
     IDENTIFY(R.raw.snd_identify, "IDENTIFY", R.string.setting_sound_identify),
     IDENTIFIED(R.raw.snd_identified, "IDENTIFIED", R.string.setting_sound_identified),
     IDENTIFY_FAILED(R.raw.snd_identify_failed, "IDENTIFY_FAILED", R.string.setting_sound_identify_failed),
-    MEMO(R.raw.snd_memo, "MEMO", R.string.setting_sound_memo);
+    MEMO(R.raw.snd_memo, "MEMO", R.string.setting_sound_memo),
+    // An operator's server notices: people connecting and leaving, trouble, and the rest.
+    SNOTE_CONNECT(R.raw.snd_snote_connect, "SNOTE_CONNECT", R.string.setting_sound_snote_connect),
+    SNOTE_EXIT(R.raw.snd_snote_exit, "SNOTE_EXIT", R.string.setting_sound_snote_exit),
+    SNOTE_ALERT(R.raw.snd_snote_alert, "SNOTE_ALERT", R.string.setting_sound_snote_alert),
+    SNOTE(R.raw.snd_snote, "SNOTE", R.string.setting_sound_snote);
 
     companion object {
         /** One entry per setting, in the order Settings lists them. */

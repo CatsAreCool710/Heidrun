@@ -527,6 +527,7 @@ enum class SettingsCategory(
     BACKUP(R.string.section_backup_restore, R.string.settings_cat_backup_desc, Icons.Filled.Backup),
     // Opened from IRC.
     SYSINFO(R.string.sysinfo_title, R.string.sysinfo_title_desc, Icons.Filled.Info, parent = IRC),
+    SNOTES(R.string.snote_title, R.string.snote_title_desc, Icons.Filled.Notifications, parent = IRC),
 }
 
 /**

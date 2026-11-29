@@ -78,6 +78,7 @@ internal fun LazyListScope.ircSettings(
     onSelectPushDistributor: (distributor: String) -> Unit,
     showBatteryHelpDialogState: androidx.compose.runtime.MutableState<Boolean>,
     onOpenSysinfo: () -> Unit = {},
+    onOpenServerNotices: () -> Unit = {},
 ) {
     var showBatteryHelpDialog by showBatteryHelpDialogState
 if (onePage) item(key = "hdr_IRC") { OnePageHeader(SettingsCategory.IRC) }
@@ -103,6 +104,12 @@ if (!onePage) item(key = "sysinfo_open") {
     Column(Modifier.fillMaxWidth()) {
         KitButton(label = stringResource(R.string.sysinfo_title), onClick = onOpenSysinfo)
         Text(stringResource(R.string.sysinfo_title_desc), style = MaterialTheme.typography.bodySmall)
+    }
+}
+if (!onePage) item(key = "snote_open") {
+    Column(Modifier.fillMaxWidth()) {
+        KitButton(label = stringResource(R.string.snote_title), onClick = onOpenServerNotices)
+        Text(stringResource(R.string.snote_title_desc), style = MaterialTheme.typography.bodySmall)
     }
 }
 item(key = "np_format") {

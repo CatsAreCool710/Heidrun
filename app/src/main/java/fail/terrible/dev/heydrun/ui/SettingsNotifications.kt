@@ -418,6 +418,9 @@ internal val SOUND_GROUPS: List<Pair<Int, List<AppSound>>> = listOf(
     R.string.sound_group_network to listOf(
         AppSound.CONNECTED, AppSound.DISCONNECTED, AppSound.NOTIFY_ONLINE, AppSound.NOTIFY_OFFLINE, AppSound.DCC_OFFER,
     ),
+    R.string.snote_title to listOf(
+        AppSound.SNOTE_CONNECT, AppSound.SNOTE_EXIT, AppSound.SNOTE_ALERT, AppSound.SNOTE,
+    ),
 )
 
 /**

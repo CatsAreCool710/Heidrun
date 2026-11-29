@@ -57,6 +57,8 @@ internal enum class AlertEvent(
     REACTED(AppSound.REACTED, "heydrun_alert_reactions", R.string.notif_channel_reactions, R.raw.snd_reacted, NotificationCompat.CATEGORY_SOCIAL),
     // The Transfers screen shows a failure in the app; in the background it notifies.
     TRANSFER_FAILED(null, "heydrun_alert_transfer_failed", R.string.notif_channel_transfer_failed, R.raw.snd_disconnected, NotificationCompat.CATEGORY_ERROR),
+    // An operator's server notice of a kind chosen to notify; its in-app sound is by kind.
+    SERVER_NOTICE(null, "heydrun_alert_server_notices", R.string.snote_title, R.raw.snd_snote_alert, NotificationCompat.CATEGORY_STATUS),
 }
 
 /**
@@ -64,7 +66,8 @@ internal enum class AlertEvent(
  * [title]. [key] tells one notification of a kind from another (a channel, a nick, a file); a
  * later alert with the same key replaces it. [buffer] is opened by a tap and, when muted, keeps
  * the notification back; [join] adds a Join button for that channel. [inAppSound] false leaves
- * the sound to the caller, where it sounds for more than this alert.
+ * the sound to the caller, where it sounds for more than this alert; [sounded] says the caller's
+ * has just played, so the notification is silent.
  */
 internal fun IrcViewModel.alert(
     event: AlertEvent,
@@ -76,6 +79,7 @@ internal fun IrcViewModel.alert(
     buffer: String? = null,
     join: String? = null,
     inAppSound: Boolean = true,
+    sounded: Boolean = false,
 ) {
     if (AppVisibility.isForeground) {
         if (inAppSound) event.sound?.let { playAppSound(it, detail) }
@@ -94,7 +98,7 @@ internal fun IrcViewModel.alert(
         if (event in NOTIFIED_WHILE_OPEN && s.notifyWhileOpen && s.notificationsEnabled && !dndOn(s.dndUntilMs) &&
             (buffer == null || !isBufferMuted(bufKey(netId, buffer)))
         ) {
-            val played = inAppSound && s.appSoundsEnabled && event.sound?.let { it.toggle !in s.appSoundsOff } == true
+            val played = sounded || inAppSound && s.appSoundsEnabled && event.sound?.let { it.toggle !in s.appSoundsOff } == true
             runCatching { notifier.notifyAlert(event, netId, buffer, title, text, key, join, silent = played) }
         }
         return
@@ -104,11 +108,11 @@ internal fun IrcViewModel.alert(
     // With Play sounds in the background on, the in-app sound, as you've set it, rather than the category's.
     val ownSound = inAppSound && event.sound != null && backgroundSoundsOn()
     if (ownSound) event.sound?.let { playAppSound(it, detail) }
-    runCatching { notifier.notifyAlert(event, netId, buffer, title, text, key, join, silent = ownSound) }
+    runCatching { notifier.notifyAlert(event, netId, buffer, title, text, key, join, silent = ownSound || sounded) }
 }
 
 /** Alerts that notify while Heydrun is open too, with While you're using Heydrun on. */
-private val NOTIFIED_WHILE_OPEN = setOf(AlertEvent.INVITED)
+private val NOTIFIED_WHILE_OPEN = setOf(AlertEvent.INVITED, AlertEvent.SERVER_NOTICE)
 
 /** Alerts said aloud while Heydrun is open; connection, login and reaction alerts say themselves. */
 private val ANNOUNCED_ALERTS = setOf(

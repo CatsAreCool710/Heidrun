@@ -427,6 +427,7 @@
     <string name="setting_bg_sound_same">In Heydruns Lautstärke</string>
     <string name="setting_bg_sound_android">Wie andere Apps</string>
     <string name="setting_bg_sound_desc">Für Erwähnungen, Hervorhebungswörter und private Nachrichten, während Heydrun nicht angezeigt wird. Wie andere Apps: Klingelmodus und „Bitte nicht stören“ entscheiden, und jeder Ton wird in den Benachrichtigungskategorien eingestellt. In Heydruns Lautstärke: Sie spielen in der oben gewählten Lautstärke, mit Bedienungshilfen- oder Weckerlautstärke also auch im Lautlosmodus.</string>
+    <string name="setting_bg_sound_in_app_note">Um stattdessen Heydruns eigene Töne zu hören, wie du sie eingestellt hast, schalte „Töne im Hintergrund abspielen“ ein, unter Einstellungen, Töne in der App.</string>
     <string name="setting_app_sounds">Töne in der App</string>
     <string name="setting_app_sounds_desc">Kurze Töne, während Heydrun offen ist, für das, was Benachrichtigungen nicht abdecken: Nachrichten in der angezeigten Unterhaltung, deine eigenen Nachrichten sowie Verbinden und Trennen.</string>
     <string name="settings_cat_sounds_desc">Heydruns eigene Töne und Vibrationen, für jedes Ereignis</string>

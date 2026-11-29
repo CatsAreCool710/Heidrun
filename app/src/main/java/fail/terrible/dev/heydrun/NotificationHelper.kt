@@ -334,7 +334,8 @@ class NotificationHelper(private val ctx: Context) {
     }
 
     /** Posts an event alert; see IrcViewModel.alert. */
-    internal fun notifyAlert(event: AlertEvent, networkId: String, buffer: String?, title: String, text: String, key: String, join: String?) {
+    /** [silent]: posted without its category's sound, when Heydrun plays its own (Play sounds in the background). */
+    internal fun notifyAlert(event: AlertEvent, networkId: String, buffer: String?, title: String, text: String, key: String, join: String?, silent: Boolean = false) {
         ensureChannels()
         ensureAlertChannels()
         val builder = NotificationCompat.Builder(ctx, event.channelId)
@@ -342,6 +343,7 @@ class NotificationHelper(private val ctx: Context) {
             .setContentTitle(title)
             .setAutoCancel(true)
             .setCategory(event.category)
+            .setSilent(silent)
         if (text.isNotBlank()) builder.setContentText(text).setStyle(NotificationCompat.BigTextStyle().bigText(text))
         openBufferPendingIntent(networkId, buffer ?: "*server*")?.let { builder.setContentIntent(it) }
         if (join != null) {

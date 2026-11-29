@@ -427,6 +427,7 @@
     <string name="setting_bg_sound_same">Au volume de Heydrun</string>
     <string name="setting_bg_sound_android">Comme les autres applis</string>
     <string name="setting_bg_sound_desc">Pour les mentions, mots de surlignage et messages privés quand Heydrun n\'est pas à l\'écran. Comme les autres applis : la sonnerie et Ne pas déranger décident, et chaque son se règle dans Catégories de notifications. Au volume de Heydrun : ils jouent au volume choisi ci-dessus, donc avec le volume d\'accessibilité ou d\'alarme, vous les entendez aussi en silencieux.</string>
+    <string name="setting_bg_sound_in_app_note">Pour entendre à la place les sons de Heydrun, tels que vous les avez réglés, activez Jouer les sons en arrière-plan, dans Réglages, Sons de l\'app.</string>
     <string name="setting_app_sounds">Sons dans l\'appli</string>
     <string name="setting_app_sounds_desc">Des sons brefs quand Heydrun est ouvert, pour ce que les notifications ne couvrent pas : les messages de la conversation affichée, vos propres messages, la connexion et la déconnexion.</string>
     <string name="settings_cat_sounds_desc">Sons et vibrations de Heydrun, pour chaque événement</string>

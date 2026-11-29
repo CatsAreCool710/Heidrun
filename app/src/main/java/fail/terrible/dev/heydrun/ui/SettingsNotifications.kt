@@ -264,6 +264,7 @@ item(key = "background_sound_route") {
             current = s.backgroundSoundRoute,
         ) { v -> onUpdate { copy(backgroundSoundRoute = v) } }
         Text(stringResource(R.string.setting_bg_sound_desc), style = MaterialTheme.typography.bodySmall)
+        Text(stringResource(R.string.setting_bg_sound_in_app_note), style = MaterialTheme.typography.bodySmall)
     }
 }
 item(key = "notif_group_vibration") { SettingsSubheading(stringResource(R.string.notif_group_vibration)) }

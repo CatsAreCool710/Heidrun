@@ -427,6 +427,7 @@
     <string name="setting_bg_sound_same">A Heydrun hangerején</string>
     <string name="setting_bg_sound_android">Mint más alkalmazások</string>
     <string name="setting_bg_sound_desc">Az említésekhez, kiemelő szavakhoz és privát üzenetekhez, amíg a Heydrun nincs a képernyőn. Mint más alkalmazások: a csengőmód és a Ne zavarjanak dönt, és minden hang az Értesítési kategóriákban állítható. A Heydrun hangerején: a fent választott hangerőn szólnak, így kisegítő vagy ébresztő hangerővel néma módban is hallod őket.</string>
+    <string name="setting_bg_sound_in_app_note">Ha helyette a Heydrun saját hangjait szeretnéd hallani, ahogy beállítottad, kapcsold be a Hangok lejátszása a háttérben lehetőséget a Beállítások, Alkalmazáshangok alatt.</string>
     <string name="setting_app_sounds">Alkalmazáson belüli hangok</string>
     <string name="setting_app_sounds_desc">Rövid hangok, amíg a Heydrun nyitva van, arra, amit az értesítések nem jeleznek: a képernyőn lévő beszélgetés üzenetei, a saját üzeneteid, valamint a csatlakozás és a bontás.</string>
     <string name="settings_cat_sounds_desc">A Heydrun saját hangjai és rezgései, eseményenként</string>

@@ -427,6 +427,7 @@
     <string name="setting_bg_sound_same">Heydrun 볼륨으로</string>
     <string name="setting_bg_sound_android">다른 앱처럼</string>
     <string name="setting_bg_sound_desc">Heydrun이 화면에 없을 때의 멘션, 강조 단어, 개인 메시지에 적용됩니다. 다른 앱처럼: 벨소리 모드와 방해 금지 모드에 따르며, 각 소리는 알림 카테고리에서 설정합니다. Heydrun 볼륨으로: 위에서 고른 볼륨으로 재생되므로 접근성이나 알람 볼륨이면 무음일 때도 들립니다.</string>
+    <string name="setting_bg_sound_in_app_note">대신 설정한 대로 Heydrun의 앱 소리를 들으려면 설정, 앱 소리에서 백그라운드에서 소리 재생을 켜세요.</string>
     <string name="setting_app_sounds">앱 내 소리</string>
     <string name="setting_app_sounds_desc">Heydrun이 열려 있을 때 알림이 다루지 않는 것을 짧은 소리로 알려 줍니다. 화면에 있는 대화의 메시지, 내 메시지, 연결과 연결 끊김입니다.</string>
     <string name="settings_cat_sounds_desc">Heydrun의 소리와 진동, 이벤트별</string>

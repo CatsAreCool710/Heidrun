@@ -427,6 +427,7 @@
     <string name="setting_bg_sound_same">Al volumen de Heydrun</string>
     <string name="setting_bg_sound_android">Como otras apps</string>
     <string name="setting_bg_sound_desc">Para menciones, palabras destacadas y mensajes privados mientras Heydrun no está en pantalla. Como otras apps: deciden el modo de sonido y No molestar, y cada sonido se ajusta en Categorías de notificaciones. Al volumen de Heydrun: suenan al volumen elegido arriba, así que con el de accesibilidad o el de alarma los oyes también en silencio.</string>
+    <string name="setting_bg_sound_in_app_note">Para oír en su lugar los sonidos propios de Heydrun, tal como los configuraste, activa Reproducir sonidos en segundo plano, en Ajustes, Sonidos de la app.</string>
     <string name="setting_app_sounds">Sonidos en la app</string>
     <string name="setting_app_sounds_desc">Sonidos breves con Heydrun abierto, para lo que las notificaciones no cubren: mensajes de la conversación en pantalla, tus propios mensajes, y conectar y desconectar.</string>
     <string name="settings_cat_sounds_desc">Sonidos y vibraciones propios de Heydrun, de cada evento</string>

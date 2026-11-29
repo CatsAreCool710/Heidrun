@@ -427,6 +427,7 @@
     <string name="setting_bg_sound_same">بمستوى صوت Heydrun</string>
     <string name="setting_bg_sound_android">مثل التطبيقات الأخرى</string>
     <string name="setting_bg_sound_desc">للإشارات وكلمات التمييز والرسائل الخاصة عندما لا يكون Heydrun على الشاشة. مثل التطبيقات الأخرى: يقرر ذلك وضع الرنين وعدم الإزعاج، ويُضبط كل صوت في فئات الإشعارات. بمستوى صوت Heydrun: تُشغَّل بمستوى الصوت المختار أعلاه، فتسمعها مع مستوى صوت إمكانية الوصول أو المنبّه حتى في الوضع الصامت.</string>
+    <string name="setting_bg_sound_in_app_note">لسماع أصوات Heydrun داخل التطبيق بدلًا من ذلك، كما ضبطتها، فعّل تشغيل الأصوات في الخلفية، في الإعدادات، الأصوات داخل التطبيق.</string>
     <string name="setting_app_sounds">الأصوات داخل التطبيق</string>
     <string name="setting_app_sounds_desc">أصوات قصيرة أثناء فتح Heydrun لما لا تغطيه الإشعارات: الرسائل في المحادثة المعروضة، ورسائلك، والاتصال وقطعه.</string>
     <string name="settings_cat_sounds_desc">أصوات Heydrun واهتزازاته، ولكل حدث صوته</string>

@@ -126,6 +126,7 @@ import androidx.compose.ui.zIndex
 import fail.terrible.dev.heydrun.loadMessageContext
 import fail.terrible.dev.heydrun.R
 import fail.terrible.dev.heydrun.UiMessage
+import fail.terrible.dev.heydrun.shownTimeMs
 import fail.terrible.dev.heydrun.UiState
 import fail.terrible.dev.heydrun.stripIrcFormatting
 import kotlinx.coroutines.flow.first
@@ -621,7 +622,7 @@ internal fun ChatMessagesPane(
                     val ts =
                         if (state.settings.showTimestamps) {
                             val style = state.settings.timestampStyle
-                            "${style.open}${timeFmt.format(Date(m.timeMs))}${style.close} "
+                            "${style.open}${timeFmt.format(Date(m.shownTimeMs(state.settings.showServerTime)))}${style.close} "
                         } else ""
                     // The per-scheme encryption badge is now rendered inside
                     // SingleMessageItem as a Material icon (InlineTextContent) from
@@ -815,7 +816,7 @@ internal fun ChatMessagesPane(
                         if (state.settings.timestampFormat.contains("ss")) "HH:mm:ss" else "HH:mm",
                         java.util.Locale.getDefault()
                     )
-                    fmt.format(java.util.Date(msg.timeMs))
+                    fmt.format(java.util.Date(msg.shownTimeMs(state.settings.showServerTime)))
                 }.getOrNull()
             }
             Surface(

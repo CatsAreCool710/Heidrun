@@ -1221,6 +1221,8 @@ internal fun IrcViewModel.append(
     val msg = UiMessage(
         id = nextUiMsgId.getAndIncrement(),
         timeMs = ts,
+        // A live line keeps when it arrived too, for showing the phone's time rather than the server's.
+        arrivedMs = if (!isHistory && !staleLive && timeMs != null) nowMs else null,
         fromHistory = isHistory,
         from = from,
         text = text,
@@ -1411,7 +1413,7 @@ internal fun IrcViewModel.append(
         // are always read.
         val always = isConnAlert || isCommandResult || effectiveHighlight
         if (always || !speechBusy(bufferKey)) {
-            val spokenHere = speechFor(from, text, isAction, ts, encryption, unencrypted)
+            val spokenHere = speechFor(from, text, isAction, msg.shownTimeMs(_state.value.settings.showServerTime), encryption, unencrypted)
             val spoken = if (isActivelyVisible) spokenHere else speechWhere(bufferKey, spokenHere)
             // A script's SPEAK handler may reword it or keep it quiet; an encrypted line only
             // reaches it when scripts may read encrypted messages.
@@ -1689,7 +1691,8 @@ internal fun IrcViewModel.speechFor(
 private val BRIEF_USERHOST = Regex("\\s*\\([^()\\s]*@[^()\\s]*\\)")
 
 /** The words read for [m], as [speechFor]. */
-fun IrcViewModel.spokenMessage(m: UiMessage): String = speechFor(m.from, m.text, m.isAction, m.timeMs, m.encryption, m.unencrypted)
+fun IrcViewModel.spokenMessage(m: UiMessage): String =
+    speechFor(m.from, m.text, m.isAction, m.shownTimeMs(_state.value.settings.showServerTime), m.encryption, m.unencrypted)
 
 /** Says [text] now through the chosen speech engine, as for reviewing messages. */
 fun IrcViewModel.speakNow(text: String) = announceForScreenReader(text)

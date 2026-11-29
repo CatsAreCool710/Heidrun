@@ -110,6 +110,8 @@
     <string name="setting_group_presence_desc">Drei oder mehr hintereinander erscheinen als eine Zeile, etwa „3 beigetreten, 1 gegangen“. Aktivieren zeigt jede einzeln.</string>
     <string name="presence_show">einzeln zeigen</string>
     <string name="setting_show_timestamps">Zeitstempel anzeigen</string>
+    <string name="setting_show_server_time">Zeit des Servers anzeigen</string>
+    <string name="setting_show_server_time_desc">Aus: Eine neue Nachricht zeigt, wann sie ankam, nach der Uhr deines Telefons, wie in irssi, damit ein Server mit falsch gehender Uhr die Nachrichten anderer nicht aus dem Takt mit deinen bringt. An: Jede Nachricht zeigt die Zeit, die der Server ihr gab, deine aus ihrem Echo, wie in Textual. Aus dem Verlauf abgespielte Nachrichten zeigen in beiden Fällen die Zeit des Servers.</string>
     <string name="setting_timestamp_format">Zeitstempelformat (Java)</string>
     <string name="setting_hide_motd">MOTD beim Verbinden ausblenden</string>
     <string name="setting_read_messages_aloud">Nachrichten vorlesen</string>

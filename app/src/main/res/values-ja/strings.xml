@@ -110,6 +110,8 @@
     <string name="setting_group_presence_desc">3 件以上続くと「3 人参加、1 人退出」のように 1 行にまとめます。実行すると各行を表示します。</string>
     <string name="presence_show">各行を表示</string>
     <string name="setting_show_timestamps">タイムスタンプを表示</string>
+    <string name="setting_show_server_time">サーバーの時刻を表示</string>
+    <string name="setting_show_server_time_desc">オフ: 新しいメッセージは、irssi と同じく、スマートフォンの時計で届いた時刻を表示します。サーバーの時計がずれていても、他の人のメッセージと自分のメッセージの順序が食い違いません。オン: Textual と同じく、すべてのメッセージにサーバーが付けた時刻を表示し、自分のメッセージはエコーの時刻を使います。履歴から再生されたメッセージはどちらの場合もサーバーの時刻を表示します。</string>
     <string name="setting_timestamp_format">タイムスタンプ形式 (Java)</string>
     <string name="setting_hide_motd">接続時にMOTDを非表示</string>
     <string name="setting_read_messages_aloud">メッセージを読み上げる</string>

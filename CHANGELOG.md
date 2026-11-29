@@ -19,6 +19,7 @@ All notable changes to Heydrun are documented here, including HexDroid's history
 
 
 ### Fixed
+- Show the server's time, in Settings, Chat, under Show timestamps, off by default: a new message shows when it arrived, by your phone's clock, as in irssi, rather than the server's time beside your own lines' phone time. On, every message shows the server's time, yours from its echo, as in Textual.
 - Messages you send no longer stay at the bottom of a channel while replies collect above them, on a server whose clock runs behind: a live line keeps the place it arrived in.
 
 ## [1.8.2] 2026-11-28

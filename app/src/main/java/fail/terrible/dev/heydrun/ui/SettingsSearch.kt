@@ -120,6 +120,8 @@ val SETTINGS_SEARCH_INDEX: List<SettingsSearchEntry> = listOf(
         keywords = "topic bar"),
     SettingsSearchEntry(R.string.setting_show_timestamps, SettingsCategory.CHAT,
         keywords = "timestamp time clock"),
+    SettingsSearchEntry(R.string.setting_show_server_time, SettingsCategory.CHAT,
+        descRes = R.string.setting_show_server_time_desc, keywords = "timestamp time clock server-time server time arrival irssi textual"),
     SettingsSearchEntry(R.string.setting_timestamp_format, SettingsCategory.CHAT,
         keywords = "timestamp time format seconds"),
     SettingsSearchEntry(R.string.setting_timestamp_style, SettingsCategory.CHAT,

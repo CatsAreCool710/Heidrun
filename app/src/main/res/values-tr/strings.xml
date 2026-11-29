@@ -110,6 +110,8 @@
     <string name="setting_group_presence_desc">Art arda üç veya daha fazlası \"3 katıldı, 1 ayrıldı\" gibi tek satır görünür. Her birini görmek için etkinleştirin.</string>
     <string name="presence_show">her birini göster</string>
     <string name="setting_show_timestamps">Zaman damgalarını göster</string>
+    <string name="setting_show_server_time">Sunucunun saatini göster</string>
+    <string name="setting_show_server_time_desc">Kapalı: yeni bir mesaj, irssi\'deki gibi telefonunun saatine göre geldiği zamanı gösterir; böylece saati yanlış bir sunucu başkalarının mesajlarını seninkilerle karıştırmaz. Açık: her mesaj sunucunun verdiği saati, seninkiler yankılarının saatini gösterir, Textual\'daki gibi. Geçmişten oynatılan mesajlar her iki durumda da sunucunun saatini gösterir.</string>
     <string name="setting_timestamp_format">Zaman biçimi (Java)</string>
     <string name="setting_hide_motd">Bağlantıda MOTD\'yi gizle</string>
     <string name="setting_read_messages_aloud">Mesajları sesli oku</string>

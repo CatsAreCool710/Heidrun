@@ -110,6 +110,8 @@
     <string name="setting_group_presence_desc">Drie of meer achter elkaar tonen als één regel, zoals \"3 binnen, 1 weg\". Activeer om ze allemaal te tonen.</string>
     <string name="presence_show">elk tonen</string>
     <string name="setting_show_timestamps">Tijdstempels tonen</string>
+    <string name="setting_show_server_time">Tijd van de server tonen</string>
+    <string name="setting_show_server_time_desc">Uit: een nieuw bericht toont wanneer het binnenkwam, volgens de klok van je telefoon, zoals in irssi, zodat een server met een verkeerde klok de berichten van anderen niet uit de pas brengt met de jouwe. Aan: elk bericht toont de tijd die de server het gaf, de jouwe die van hun echo, zoals in Textual. Berichten uit de geschiedenis tonen in beide gevallen de tijd van de server.</string>
     <string name="setting_timestamp_format">Tijdstempelopmaak (Java)</string>
     <string name="setting_hide_motd">MOTD verbergen bij verbinding</string>
     <string name="setting_read_messages_aloud">Berichten voorlezen</string>

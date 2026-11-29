@@ -110,6 +110,8 @@
     <string name="setting_group_presence_desc">연속 3개 이상은 \"3명 입장, 1명 퇴장\"처럼 한 줄로 보입니다. 실행하면 각각 보입니다.</string>
     <string name="presence_show">각각 보기</string>
     <string name="setting_show_timestamps">타임스탬프 표시</string>
+    <string name="setting_show_server_time">서버 시간 표시</string>
+    <string name="setting_show_server_time_desc">끄기: 새 메시지는 irssi처럼 휴대폰 시계로 도착한 시각을 표시하므로, 서버 시계가 틀려도 다른 사람의 메시지와 내 메시지가 어긋나지 않습니다. 켜기: Textual처럼 모든 메시지가 서버가 준 시각을 표시하고, 내 메시지는 에코의 시각을 씁니다. 기록에서 재생된 메시지는 어느 쪽이든 서버 시각을 표시합니다.</string>
     <string name="setting_timestamp_format">타임스탬프 형식 (Java)</string>
     <string name="setting_hide_motd">연결 시 MOTD 숨기기</string>
     <string name="setting_read_messages_aloud">메시지 소리 내어 읽기</string>

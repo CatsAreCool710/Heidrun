@@ -43,6 +43,10 @@ enum class AppScreen { CHAT, LIST, SETTINGS, NETWORKS, NETWORK_EDIT, TRANSFERS, 
  * UI-level message model. [id] must be unique within a buffer: it is the LazyColumn key, and
  * timestamps alone collide when several lines arrive in the same millisecond.
  */
+/** The time [this] shows and is read with: the server's, or when it arrived, as [serverTime] chooses. */
+fun UiMessage.shownTimeMs(serverTime: Boolean): Long =
+    if (serverTime) echoedMs ?: timeMs else arrivedMs ?: timeMs
+
 data class UiMessage(
     val id: Long,
     val timeMs: Long,
@@ -117,6 +121,10 @@ data class UiMessage(
     val presence: Presence? = null,
     /** Someone's message that mentions you, marked in the chat and read as a mention. */
     val isMention: Boolean = false,
+    /** When a live line from someone else arrived, by the phone's clock; null for one stamped here or replayed. */
+    val arrivedMs: Long? = null,
+    /** The server's time on the echo of a line we sent, once it comes back. */
+    val echoedMs: Long? = null,
 )
 data class UiBuffer(
     val name: String,
@@ -273,6 +281,13 @@ data class UiSettings(
     val timestampFormat: String = "HH:mm:ss",
     /** Brackets drawn around the timestamp. */
     val timestampStyle: TimestampStyle = TimestampStyle.SQUARE,
+    /**
+     * Show and read each line's time as the server stamped it, your own lines' from their echo,
+     * as Textual does. Off, as irssi has it: a live line shows when it arrived, by the phone's
+     * clock, so a server whose clock is off doesn't put others' lines out of step with yours.
+     * Replayed lines show the server's time either way.
+     */
+    val showServerTime: Boolean = false,
     /** ARGB colour for the timestamp, or null to use the message colour. */
     val timestampColorInt: Int? = null,
     /** Brackets drawn around the sender's nick. */

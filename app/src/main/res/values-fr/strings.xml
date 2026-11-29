@@ -110,6 +110,8 @@
     <string name="setting_group_presence_desc">Trois ou plus d\'affilée s\'affichent sur une ligne, comme « 3 arrivés, 1 parti ». Activez-la pour voir chacun.</string>
     <string name="presence_show">afficher chacun</string>
     <string name="setting_show_timestamps">Afficher les horodatages</string>
+    <string name="setting_show_server_time">Afficher l\'heure du serveur</string>
+    <string name="setting_show_server_time_desc">Désactivé : un nouveau message affiche son heure d\'arrivée, selon l\'horloge du téléphone, comme dans irssi, pour qu\'un serveur dont l\'horloge est décalée ne désynchronise pas les messages des autres et les vôtres. Activé : chaque message affiche l\'heure donnée par le serveur, les vôtres celle de leur écho, comme dans Textual. Les messages rejoués depuis l\'historique affichent l\'heure du serveur dans les deux cas.</string>
     <string name="setting_timestamp_format">Format d\'heure (Java)</string>
     <string name="setting_hide_motd">Masquer le MOTD à la connexion</string>
     <string name="setting_read_messages_aloud">Lire les messages à voix haute</string>

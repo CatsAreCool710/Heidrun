@@ -205,6 +205,11 @@ if (s.collectLinks) item(key = "collect_own_links") {
 }
 item(key = "chat_hdr_format") { SettingsSubheading(stringResource(R.string.chat_group_format)) }
 item(key = "set_25") { SettingToggle(stringResource(R.string.setting_show_timestamps), s.showTimestamps) { onUpdate { copy(showTimestamps = !showTimestamps) } } }
+if (s.showTimestamps) item(key = "show_server_time") {
+    SettingToggle(stringResource(R.string.setting_show_server_time), s.showServerTime, description = stringResource(R.string.setting_show_server_time_desc)) {
+        onUpdate { copy(showServerTime = !showServerTime) }
+    }
+}
 item(key = "set_26") {
     KitField(
         value = s.timestampFormat,

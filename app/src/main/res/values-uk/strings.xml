@@ -110,6 +110,8 @@
     <string name="setting_group_presence_desc">Три й більше поспіль показуються одним рядком, як «увійшли: 3, вийшли: 1». Активуйте, щоб побачити кожен.</string>
     <string name="presence_show">показати кожне</string>
     <string name="setting_show_timestamps">Показувати позначки часу</string>
+    <string name="setting_show_server_time">Показувати час сервера</string>
+    <string name="setting_show_server_time_desc">Вимкнено: нове повідомлення показує, коли воно прийшло, за годинником телефона, як в irssi, тож сервер із неправильним годинником не збиває повідомлення інших відносно ваших. Увімкнено: кожне повідомлення показує час, наданий сервером, ваші — час їхньої луни, як у Textual. Повідомлення, відтворені з історії, в обох випадках показують час сервера.</string>
     <string name="setting_timestamp_format">Формат позначки часу (Java)</string>
     <string name="setting_hide_motd">Приховувати MOTD під час підключення</string>
     <string name="setting_read_messages_aloud">Читати повідомлення вголос</string>

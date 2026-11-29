@@ -110,6 +110,8 @@
     <string name="setting_group_presence_desc">تظهر ثلاثة أو أكثر متتالية كسطر واحد، مثل «انضم 3، غادر 1». فعّله لإظهار كل واحد.</string>
     <string name="presence_show">إظهار كل واحد</string>
     <string name="setting_show_timestamps">إظهار الطوابع الزمنية</string>
+    <string name="setting_show_server_time">عرض وقت الخادم</string>
+    <string name="setting_show_server_time_desc">إيقاف: تُظهر الرسالة الجديدة وقت وصولها حسب ساعة هاتفك، كما في irssi، فلا يجعل خادم ساعته غير مضبوطة رسائل الآخرين في غير موضعها من رسائلك. تشغيل: تُظهر كل رسالة الوقت الذي منحه لها الخادم، ورسائلك من صداها، كما في Textual. الرسائل المعادة من السجل تُظهر وقت الخادم في الحالتين.</string>
     <string name="setting_timestamp_format">تنسيق الوقت (Java)</string>
     <string name="setting_hide_motd">إخفاء MOTD عند الاتصال</string>
     <string name="setting_read_messages_aloud">قراءة الرسائل بصوت عالٍ</string>

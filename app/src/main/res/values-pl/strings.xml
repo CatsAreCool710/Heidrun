@@ -110,6 +110,8 @@
     <string name="setting_group_presence_desc">Trzy lub więcej z rzędu pokazują się jako jedna linia, np. „weszło: 3, wyszło: 1”. Aktywuj, by zobaczyć każdą.</string>
     <string name="presence_show">pokaż każde</string>
     <string name="setting_show_timestamps">Pokaż znaczniki czasu</string>
+    <string name="setting_show_server_time">Pokazuj czas serwera</string>
+    <string name="setting_show_server_time_desc">Wyłączone: nowa wiadomość pokazuje, kiedy dotarła, według zegara telefonu, jak w irssi, więc serwer ze źle ustawionym zegarem nie rozstraja wiadomości innych względem twoich. Włączone: każda wiadomość pokazuje czas nadany przez serwer, twoje ten z ich echa, jak w Textual. Wiadomości odtworzone z historii w obu przypadkach pokazują czas serwera.</string>
     <string name="setting_timestamp_format">Format czasu (Java)</string>
     <string name="setting_hide_motd">Ukryj MOTD przy połączeniu</string>
     <string name="setting_read_messages_aloud">Czytaj wiadomości na głos</string>

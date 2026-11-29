@@ -411,24 +411,28 @@ internal fun IrcViewModel.stampReadMarker(key: String) {
 
 /**
  * The server echoed a message we sent to [bufferKey]. The echo is dropped as a duplicate of
- * our local copy, but it is the only one carrying the msgid, so give that id to the newest
- * unidentified line of ours with the same content. With no such line the id is still
- * recorded, so a second echo of the same message is dropped.
+ * our local copy, but it is the only one carrying the msgid and the server's time, so give
+ * them to the newest line of ours with the same content still without them. With no such
+ * line the id is still recorded, so a second echo of the same message is dropped.
  */
-internal fun IrcViewModel.attachEchoMsgId(bufferKey: String, text: String, isAction: Boolean, msgId: String?, myNick: String) {
-    val mid = msgId?.takeIf { it.isNotBlank() } ?: return
+internal fun IrcViewModel.attachEchoMsgId(bufferKey: String, text: String, isAction: Boolean, msgId: String?, myNick: String, serverMs: Long? = null) {
+    val mid = msgId?.takeIf { it.isNotBlank() }
+    if (mid == null && serverMs == null) return
     _state.update { s ->
         // Only a buffer that already exists: creating one here would open an empty
         // conversation for anything sent as a PRIVMSG under the hood, /ctcp included.
         val buf = s.buffers[bufferKey] ?: return@update s
         val idx = buf.messages.indexOfLast {
-            it.msgId == null && it.isAction == isAction && echoTextMatches(it.text, text) &&
+            (if (mid != null) it.msgId == null else it.echoedMs == null) &&
+                it.isAction == isAction && echoTextMatches(it.text, text) &&
                 it.from != null && it.from.equals(myNick, ignoreCase = true)
         }
         if (idx >= 0) {
-            val newLog = buf.log.replaceAt(idx, buf.messages[idx].copy(msgId = mid))
+            val old = buf.messages[idx]
+            val newLog = buf.log.replaceAt(idx, old.copy(msgId = mid ?: old.msgId, echoedMs = serverMs ?: old.echoedMs))
             return@update s.copy(buffers = s.buffers + (bufferKey to buf.copy(log = newLog)))
         }
+        if (mid == null) return@update s
         val seen = buf.log.seenIds.adding(mid)
         if (seen === buf.log.seenIds) return@update s
         s.copy(buffers = s.buffers + (bufferKey to buf.copy(log = buf.log.copy(seenIds = seen))))

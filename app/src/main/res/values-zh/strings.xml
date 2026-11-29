@@ -110,6 +110,8 @@
     <string name="setting_group_presence_desc">连续三条及以上显示为一行，例如“3 人加入，1 人离开”。激活它可显示每一条。</string>
     <string name="presence_show">逐条显示</string>
     <string name="setting_show_timestamps">显示时间戳</string>
+    <string name="setting_show_server_time">显示服务器时间</string>
+    <string name="setting_show_server_time_desc">关闭：新消息按手机时钟显示到达的时间，与 irssi 相同，这样服务器时钟不准时也不会让他人的消息和你的消息错开。开启：每条消息显示服务器给出的时间，你的消息使用回显的时间，与 Textual 相同。从历史记录回放的消息在两种情况下都显示服务器时间。</string>
     <string name="setting_timestamp_format">时间格式 (Java)</string>
     <string name="setting_hide_motd">连接时隐藏 MOTD</string>
     <string name="setting_read_messages_aloud">朗读消息</string>

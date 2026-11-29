@@ -110,6 +110,8 @@
     <string name="setting_group_presence_desc">Three or more in a row show as one line, such as \"3 joined, 1 left\". Activate it to show each one.</string>
     <string name="presence_show">show each</string>
     <string name="setting_show_timestamps">Show timestamps</string>
+    <string name="setting_show_server_time">Show the server\'s time</string>
+    <string name="setting_show_server_time_desc">Off: a new message shows when it arrived, by your phone\'s clock, as in irssi, so a server whose clock is off doesn\'t put others\' messages out of step with yours. On: every message shows the time the server gave it, yours from its echo, as in Textual. Messages played back from history show the server\'s time either way.</string>
     <string name="setting_timestamp_format">Timestamp format (Java)</string>
     <string name="setting_hide_motd">Hide MOTD on connect</string>
     <string name="setting_read_messages_aloud">Read messages aloud</string>

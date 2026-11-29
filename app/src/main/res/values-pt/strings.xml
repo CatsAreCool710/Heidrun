@@ -110,6 +110,8 @@
     <string name="setting_group_presence_desc">Três ou mais seguidas aparecem como uma linha, como \"3 entraram, 1 saiu\". Ative para ver cada uma.</string>
     <string name="presence_show">mostrar cada um</string>
     <string name="setting_show_timestamps">Mostrar carimbos de hora</string>
+    <string name="setting_show_server_time">Mostrar a hora do servidor</string>
+    <string name="setting_show_server_time_desc">Desligado: uma mensagem nova mostra quando chegou, pelo relógio do telemóvel, como no irssi, para que um servidor com o relógio errado não desalinhe as mensagens dos outros das suas. Ligado: cada mensagem mostra a hora que o servidor lhe deu, as suas a do eco, como no Textual. As mensagens reproduzidas do histórico mostram a hora do servidor em ambos os casos.</string>
     <string name="setting_timestamp_format">Formato de hora (Java)</string>
     <string name="setting_hide_motd">Ocultar MOTD ao conectar</string>
     <string name="setting_read_messages_aloud">Ler mensagens em voz alta</string>

@@ -276,7 +276,7 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
             val targetKey = resolveIncomingBufferKey(netId, ev.target)
 
             if (ownAnswer != null) {
-                attachEchoMsgId(targetKey, ev.text, ev.isAction, ev.msgId, my)
+                attachEchoMsgId(targetKey, ev.text, ev.isAction, ev.msgId, my, ev.timeMs)
                 return
             }
 

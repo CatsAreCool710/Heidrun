@@ -299,6 +299,7 @@
     <string name="setting_ignore_list_desc">Nascondi messaggi e offerte DCC da specifici nick (per rete).</string>
     <string name="setting_quit_message">Messaggio di uscita</string>
     <string name="setting_part_message">Messaggio di abbandono</string>
+    <string name="setting_message_vars_hint">Qui funzionano le variabili, come nelle risposte CTCP, come $J per la versione di Heydrun o $model e $battery per il telefono. Sono elencate sotto le risposte CTCP, in Privacy.</string>
     <string name="setting_auto_reconnect">Riconnessione automatica</string>
     <string name="setting_reconnect_interval">Intervallo di riconnessione (secondi)</string>
     <string name="setting_reconnect_interval_desc">Ogni quanto riprovare quando la connessione cade.</string>
@@ -1573,7 +1574,7 @@
     <string name="setting_ctcp_userinfo_reply">Risposta a USERINFO e FINGER</string>
     <string name="setting_ctcp_reply_blank">Vuoto per la versione di Heydrun</string>
     <string name="setting_ctcp_reply_blank_name">Vuoto per il tuo nome reale</string>
-    <string name="setting_ctcp_reply_vars">Entrambe le risposte possono usare le variabili di irssi: $J la versione di Heydrun, $sysname, $sysrelease e $sysarch il sistema del telefono, $N il tuo nick, $Y il tuo nome reale, $Z l\'ora e $$ il simbolo del dollaro. Per esempio: Heydrun v$J on $sysname $sysrelease.</string>
+    <string name="setting_ctcp_reply_vars">Entrambe le risposte possono usare le variabili di irssi: $J la versione di Heydrun, $sysname, $sysrelease e $sysarch il sistema del telefono, $N il tuo nick, $Y il tuo nome reale, $Z l\'ora e $$ il simbolo del dollaro; e quelle del telefono: $model, $manufacturer, $device, $sdk, $soc, $cpu, $gpu, $memory, $storage, $resolution, $refresh, $locale, $kernel, $patch, $battery, $uptime, $network, $screenreader. Per esempio: Heydrun v$J on a $manufacturer $model.</string>
     <string name="char_count">%1$d di %2$d caratteri</string>
     <string name="irc_link_query">Parlare in privato con %1$s su %2$s?</string>
     <string name="core_persistence_status">Restare connesso senza client: richiesto %1$s, in vigore %2$s</string>
@@ -2454,7 +2455,7 @@
     <string name="perm_np_desc">Permette a /np di inviare la musica o il podcast in riproduzione. Android lo chiama accesso alle notifiche; Heydrun lo usa solo per vedere cosa è in riproduzione quando scrivi /np e non conserva nulla delle notifiche di altre app. Se Android dice che l\'impostazione è limitata, apri le informazioni dell\'app Heydrun, scegli Altre opzioni, poi Consenti impostazioni limitate.</string>
     <string name="perm_allow_np">Consenti In riproduzione</string>
     <string name="setting_sysinfo_format">Formato info di sistema (/sysinfo)</string>
-    <string name="setting_sysinfo_format_desc">Quali parti invia /sysinfo e in che ordine, come {device}, {memory}. Le parti sono {app}, {device}, {cpu}, {memory}, {storage}, {graphics}, {uptime} e {battery}. Vuoto le invia tutte tranne la batteria.</string>
+    <string name="setting_sysinfo_format_desc">Quali parti invia /sysinfo e in che ordine, come {device}, {memory}. Le parti sono {app}, {device}, {cpu}, {memory}, {storage}, {graphics}, {uptime}, {battery}, {chip}, {display}, {software}, {network}, {screenreader}. Vuoto invia la riga consueta, da {app} a {uptime}.</string>
     <string name="cmd_query">Apre un buffer di messaggi privati con un utente</string>
     <string name="cmd_ns">Alias di /msg NickServ</string>
     <string name="cmd_cs">Alias di /msg ChanServ</string>

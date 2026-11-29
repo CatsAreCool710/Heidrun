@@ -85,6 +85,7 @@ item(key = "set_48") {
         value = s.quitMessage,
         onValueChange = { v -> onUpdate { copy(quitMessage = v) } },
         label = stringResource(R.string.setting_quit_message),
+        hint = stringResource(R.string.setting_message_vars_hint),
     )
 }
 item(key = "set_49") {
@@ -92,6 +93,7 @@ item(key = "set_49") {
         value = s.partMessage,
         onValueChange = { v -> onUpdate { copy(partMessage = v) } },
         label = stringResource(R.string.setting_part_message),
+        hint = stringResource(R.string.setting_message_vars_hint),
     )
 }
 item(key = "sysinfo_format") {
@@ -233,6 +235,7 @@ item(key = "set_50") {
                 onValueChange = { v -> onUpdate { copy(autoAwayMessage = v) } },
                 label = stringResource(R.string.setting_auto_away_message),
                 placeholder = stringResource(R.string.auto_away_default),
+                hint = stringResource(R.string.setting_message_vars_hint),
             )
             SettingToggle(stringResource(R.string.setting_auto_away_bouncers), s.autoAwayOnBouncers, description = stringResource(R.string.setting_auto_away_bouncers_desc)) {
                 onUpdate { copy(autoAwayOnBouncers = !autoAwayOnBouncers) }

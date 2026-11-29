@@ -299,6 +299,7 @@
     <string name="setting_ignore_list_desc">Скрыть сообщения и предложения DCC от определённых псевдонимов (для каждой сети).</string>
     <string name="setting_quit_message">Сообщение об отключении</string>
     <string name="setting_part_message">Сообщение о выходе</string>
+    <string name="setting_message_vars_hint">Здесь работают переменные, как в ответах CTCP, например $J для версии Heydrun или $model и $battery для телефона. Их список — у ответов CTCP, в «Конфиденциальности».</string>
     <string name="setting_auto_reconnect">Автоматическое переподключение</string>
     <string name="setting_reconnect_interval">Интервал переподключения (сек.)</string>
     <string name="setting_reconnect_interval_desc">Как часто повторять попытку при обрыве соединения.</string>
@@ -1573,7 +1574,7 @@
     <string name="setting_ctcp_userinfo_reply">Ответ на USERINFO и FINGER</string>
     <string name="setting_ctcp_reply_blank">Пусто: версия Heydrun</string>
     <string name="setting_ctcp_reply_blank_name">Пусто: ваше настоящее имя</string>
-    <string name="setting_ctcp_reply_vars">В обоих ответах можно использовать переменные irssi: $J — версия Heydrun, $sysname, $sysrelease и $sysarch — система телефона, $N — ваш ник, $Y — настоящее имя, $Z — время, $$ — знак доллара. Например: Heydrun v$J on $sysname $sysrelease.</string>
+    <string name="setting_ctcp_reply_vars">В обоих ответах можно использовать переменные irssi: $J — версия Heydrun, $sysname, $sysrelease и $sysarch — система телефона, $N — ваш ник, $Y — настоящее имя, $Z — время, $$ — знак доллара; и переменные телефона: $model, $manufacturer, $device, $sdk, $soc, $cpu, $gpu, $memory, $storage, $resolution, $refresh, $locale, $kernel, $patch, $battery, $uptime, $network, $screenreader. Например: Heydrun v$J on a $manufacturer $model.</string>
     <string name="char_count">%1$d из %2$d символов</string>
     <string name="irc_link_query">Написать в личку %1$s в сети %2$s?</string>
     <string name="core_persistence_status">Оставаться на связи без клиента: запрошено %1$s, действует %2$s</string>
@@ -2454,7 +2455,7 @@
     <string name="perm_np_desc">Позволяет /np отправлять играющую музыку или подкаст. Android называет это доступом к уведомлениям; Heydrun использует его только чтобы узнать, что играет, когда вы вводите /np, и ничего не хранит из уведомлений других приложений. Если Android пишет, что настройка ограничена, откройте сведения о приложении Heydrun, выберите Другие параметры, затем Разрешить ограниченные настройки.</string>
     <string name="perm_allow_np">Разрешить «Сейчас играет»</string>
     <string name="setting_sysinfo_format">Формат сведений о системе (/sysinfo)</string>
-    <string name="setting_sysinfo_format_desc">Какие части отправляет /sysinfo и в каком порядке, например {device}, {memory}. Части: {app}, {device}, {cpu}, {memory}, {storage}, {graphics}, {uptime} и {battery}. Пусто — все, кроме батареи.</string>
+    <string name="setting_sysinfo_format_desc">Какие части отправляет /sysinfo и в каком порядке, например {device}, {memory}. Части: {app}, {device}, {cpu}, {memory}, {storage}, {graphics}, {uptime}, {battery}, {chip}, {display}, {software}, {network}, {screenreader}. Пусто — обычная строка, от {app} до {uptime}.</string>
     <string name="cmd_query">Открывает буфер личных сообщений с пользователем</string>
     <string name="cmd_ns">То же, что /msg NickServ</string>
     <string name="cmd_cs">То же, что /msg ChanServ</string>

@@ -94,7 +94,8 @@ internal fun IrcViewModel.maybeApplyAutoAway(netId: String) {
     val rt = runtimes[netId] ?: return
     if (!rt.client.registered) return
     if (rt.client.isBouncer && !s.autoAwayOnBouncers) return
-    val msg = s.autoAwayMessage.trim().ifBlank { appContext.getString(R.string.auto_away_default) }
+    val msg = expandClientVars(s.autoAwayMessage.trim()) { rt.client.clientVar(it) }
+        .ifBlank { appContext.getString(R.string.auto_away_default) }
     autoAwayNets.add(netId)
     launchLogged { rt.client.handleSlashCommand("away $msg", "*server*") }
 }

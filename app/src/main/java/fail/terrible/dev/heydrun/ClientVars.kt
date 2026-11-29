@@ -1,0 +1,49 @@
+/*
+* Heydrun, an accessible IRC client for Android, based on HexDroid
+* Copyright (C) 2026 Heydrun contributors
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*
+* You should have received a copy of the GNU General Public License
+* along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+package fail.terrible.dev.heydrun
+
+/**
+ * The named variables Heydrun fills in, as irssi's expandos are: in your own CTCP replies, your
+ * quit, part and away messages, and aliases. irssi's single letters come too: $J the version
+ * ($j as well), $N the nick, $Y the real name and $Z the time. Each is read only when a message
+ * uses it, and none needs a permission Heydrun doesn't already have.
+ */
+internal val CLIENT_VAR_NAMES = listOf(
+    "sysname", "sysrelease", "sysarch",
+    "manufacturer", "model", "device", "sdk", "soc", "cpu", "gpu", "memory", "storage",
+    "resolution", "refresh", "locale", "kernel", "patch", "battery", "uptime", "network", "screenreader",
+)
+
+// Named ones only as whole words, so "$devices" stays as written.
+private val CLIENT_VAR = Regex("""\$(\$|(?:""" + CLIENT_VAR_NAMES.joinToString("|") + """)(?![A-Za-z0-9_])|[JjNYZ])""")
+
+/**
+ * [template] with its variables filled in from [lookup], which is asked only for those it has:
+ * $$ is a dollar sign, and a variable [lookup] has no value for stays as written.
+ */
+internal fun expandClientVars(template: String, lookup: (String) -> String?): String {
+    if ('$' !in template) return template
+    return CLIENT_VAR.replace(template) { m ->
+        when (val name = m.groupValues[1]) {
+            "$" -> "$"
+            "j" -> lookup("J") ?: m.value
+            else -> lookup(name) ?: m.value
+        }
+    }
+}

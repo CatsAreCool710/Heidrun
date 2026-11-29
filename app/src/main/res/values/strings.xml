@@ -299,6 +299,7 @@
     <string name="setting_ignore_list_desc">Hide messages and DCC offers from specific nicks (per network).</string>
     <string name="setting_quit_message">Quit message</string>
     <string name="setting_part_message">Part message</string>
+    <string name="setting_message_vars_hint">Variables work here, as in CTCP replies, such as $J for Heydrun\'s version or $model and $battery for your phone. They\'re listed under CTCP replies, in Privacy.</string>
     <string name="setting_auto_reconnect">Auto-reconnect</string>
     <string name="setting_reconnect_interval">Reconnect interval (seconds)</string>
     <string name="setting_reconnect_interval_desc">How often to retry when the connection drops.</string>
@@ -1557,7 +1558,7 @@
     <string name="setting_ctcp_userinfo_reply">USERINFO and FINGER reply</string>
     <string name="setting_ctcp_reply_blank">Blank for Heydrun\'s version</string>
     <string name="setting_ctcp_reply_blank_name">Blank for your real name</string>
-    <string name="setting_ctcp_reply_vars">Both replies can use irssi\'s variables: $J Heydrun\'s version, $sysname, $sysrelease and $sysarch your phone\'s system, $N your nick, $Y your real name, $Z the time and $$ a dollar sign. Such as: Heydrun v$J on $sysname $sysrelease.</string>
+    <string name="setting_ctcp_reply_vars">Both replies can use irssi\'s variables: $J Heydrun\'s version, $sysname, $sysrelease and $sysarch your phone\'s system, $N your nick, $Y your real name, $Z the time and $$ a dollar sign; and your phone\'s: $model, $manufacturer, $device, $sdk, $soc, $cpu, $gpu, $memory, $storage, $resolution, $refresh, $locale, $kernel, $patch, $battery, $uptime, $network, $screenreader. Such as: Heydrun v$J on a $manufacturer $model.</string>
     <string name="char_count">%1$d of %2$d characters</string>
     <string name="irc_link_query">Talk privately with %1$s on %2$s?</string>
     <string name="core_persistence_status">Staying connected without a client: you asked for %1$s, in effect %2$s</string>
@@ -2444,7 +2445,7 @@
     <string name="perm_np_desc">Lets /np send the music or podcast that\'s playing. Android calls this notification access; Heydrun uses it only to see what\'s playing when you type /np, and keeps nothing from other apps\' notifications. If Android says the setting is restricted, open Heydrun\'s app info, choose More options, then Allow restricted settings.</string>
     <string name="perm_allow_np">Allow now playing</string>
     <string name="setting_sysinfo_format">System info format (/sysinfo)</string>
-    <string name="setting_sysinfo_format_desc">Which parts /sysinfo sends, and in what order, such as {device}, {memory}. The parts are {app}, {device}, {cpu}, {memory}, {storage}, {graphics}, {uptime} and {battery}. Blank sends all but the battery.</string>
+    <string name="setting_sysinfo_format_desc">Which parts /sysinfo sends, and in what order, such as {device}, {memory}. The parts are {app}, {device}, {cpu}, {memory}, {storage}, {graphics}, {uptime}, {battery}, {chip}, {display}, {software}, {network}, {screenreader}. Blank sends the usual line, from {app} to {uptime}.</string>
     <string name="cmd_query">Open a query with a user</string>
     <string name="cmd_ns">Alias for /msg NickServ</string>
     <string name="cmd_cs">Alias for /msg ChanServ</string>

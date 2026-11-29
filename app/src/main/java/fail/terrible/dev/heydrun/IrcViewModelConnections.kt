@@ -863,6 +863,7 @@ internal suspend fun IrcViewModel.connectNetworkInternal(netId: String, force: B
                     ctcpRepliesEnabled = st.settings.ctcpRepliesEnabled,
                     ctcpVersionReply = st.settings.ctcpVersionReply,
                     ctcpUserinfoReply = st.settings.ctcpUserinfoReply,
+                    partMessage = st.settings.partMessage,
                     zncLastSeen = if (profile.bouncerKind != BouncerKind.PLAIN) zncLastSeen.forNetwork(netId) else emptyMap(),
                 ).let { c ->
                     // ECDSA login signs with this network's key in Android Keystore.
@@ -986,6 +987,7 @@ internal suspend fun IrcViewModel.connectNetworkInternal(netId: String, force: B
     client.ctcpIgnored = { nick, userHost -> isIgnoredSender(netId, nick, IgnoreType.CTCP, userHost) }
     // Wire localized status text into the protocol engine (and its session).
     client.strings = { id, args -> appContext.getString(id, *args) }
+    client.deviceVars = { name -> deviceVar(name) }
     client.plurals = { id, qty, args -> appContext.resources.getQuantityString(id, qty, *args) }
     // Attach the E2E codec for this network. The codec wraps the per-process
     // shared keystore (which lazily hydrates from SecretStore) and is held by

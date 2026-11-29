@@ -299,6 +299,7 @@
     <string name="setting_ignore_list_desc">隐藏特定昵称的消息和 DCC 请求（按网络）。</string>
     <string name="setting_quit_message">退出消息</string>
     <string name="setting_part_message">离开消息</string>
+    <string name="setting_message_vars_hint">这里可以像 CTCP 回复一样使用变量，例如 $J 表示 Heydrun 的版本，$model 和 $battery 表示你的手机。完整列表在隐私中的 CTCP 回复下方。</string>
     <string name="setting_auto_reconnect">自动重连</string>
     <string name="setting_reconnect_interval">重连间隔（秒）</string>
     <string name="setting_reconnect_interval_desc">连接断开后重试的频率。</string>
@@ -1573,7 +1574,7 @@
     <string name="setting_ctcp_userinfo_reply">USERINFO 和 FINGER 回复</string>
     <string name="setting_ctcp_reply_blank">留空则为 Heydrun 版本</string>
     <string name="setting_ctcp_reply_blank_name">留空则为真实姓名</string>
-    <string name="setting_ctcp_reply_vars">两个回复都可以使用 irssi 的变量：$J 是 Heydrun 的版本，$sysname、$sysrelease 和 $sysarch 是手机的系统，$N 是你的昵称，$Y 是你的真实姓名，$Z 是时间，$$ 是美元符号。例如：Heydrun v$J on $sysname $sysrelease。</string>
+    <string name="setting_ctcp_reply_vars">两个回复都可以使用 irssi 的变量：$J 是 Heydrun 的版本，$sysname、$sysrelease 和 $sysarch 是手机的系统，$N 是你的昵称，$Y 是你的真实姓名，$Z 是时间，$$ 是美元符号；还有手机的变量：$model, $manufacturer, $device, $sdk, $soc, $cpu, $gpu, $memory, $storage, $resolution, $refresh, $locale, $kernel, $patch, $battery, $uptime, $network, $screenreader。例如：Heydrun v$J on a $manufacturer $model。</string>
     <string name="char_count">%1$d/%2$d 个字符</string>
     <string name="irc_link_query">在 %2$s 上与 %1$s 私聊？</string>
     <string name="core_persistence_status">无客户端时保持连接：你的选择 %1$s，实际 %2$s</string>
@@ -2454,7 +2455,7 @@
     <string name="perm_np_desc">让 /np 能发送正在播放的音乐或播客。Android 称之为通知访问权限；Heydrun 只在你输入 /np 时用它查看正在播放的内容，不保留其他应用通知中的任何信息。如果 Android 提示该设置受限，请打开 Heydrun 的应用信息，选择更多选项，再选择允许受限设置。</string>
     <string name="perm_allow_np">允许正在播放</string>
     <string name="setting_sysinfo_format">系统信息格式 (/sysinfo)</string>
-    <string name="setting_sysinfo_format_desc">/sysinfo 发送哪些部分以及顺序，例如 {device}, {memory}。部分有 {app}、{device}、{cpu}、{memory}、{storage}、{graphics}、{uptime} 和 {battery}。留空则发送除电量外的全部。</string>
+    <string name="setting_sysinfo_format_desc">/sysinfo 发送哪些部分以及顺序，例如 {device}、{memory}。部分有 {app}, {device}, {cpu}, {memory}, {storage}, {graphics}, {uptime}, {battery}, {chip}, {display}, {software}, {network}, {screenreader}。留空则发送从 {app} 到 {uptime} 的常规内容。</string>
     <string name="cmd_query">打开与某位用户的私聊缓冲区</string>
     <string name="cmd_ns">/msg NickServ 的别名</string>
     <string name="cmd_cs">/msg ChanServ 的别名</string>

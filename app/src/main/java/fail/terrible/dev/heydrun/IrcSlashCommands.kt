@@ -49,7 +49,7 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
                 else -> arg1 ?: return
             }
             val reason = (if (hasChan) parts.drop(2) else parts.drop(1)).joinToString(" ").trim()
-            sendRaw(if (reason.isBlank()) "PART $chan" else "PART $chan :$reason")
+            sendRaw(partCommand(chan, reason))
         }
         "cycle" -> {
             val arg1 = parts.getOrNull(1)
@@ -463,7 +463,8 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
         }
         "quit" -> {
             val reason = parts.drop(1).joinToString(" ").trim()
-            sendRaw(if (reason.isBlank()) "QUIT" else "QUIT :${clampLen(reason, "QUITLEN")}")
+            val why = expandClientVars(reason) { clientVar(it) }
+            sendRaw(if (why.isBlank()) "QUIT" else "QUIT :${clampLen(why, "QUITLEN")}")
             delay(500)
             // Give time for QUIT to send before disconnect
             disconnect(reason.ifBlank { "Quitting" })

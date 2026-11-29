@@ -299,6 +299,7 @@
     <string name="setting_ignore_list_desc">Adott becenevektől származó üzenetek és DCC kérések elrejtése (hálózatonként).</string>
     <string name="setting_quit_message">Bezárási üzenet</string>
     <string name="setting_part_message">Kilépési üzenet</string>
+    <string name="setting_message_vars_hint">Itt is működnek a változók, mint a CTCP-válaszokban, például $J a Heydrun verziójához vagy $model és $battery a telefonhoz. Listájuk a CTCP-válaszoknál van, az Adatvédelem alatt.</string>
     <string name="setting_auto_reconnect">Auto-újrakapcsolódás</string>
     <string name="setting_reconnect_interval">Újrakapcsolódási időköz (másodperc)</string>
     <string name="setting_reconnect_interval_desc">Próbálkozások gyakorisága a kapcsolat megszakadásakor.</string>
@@ -1573,7 +1574,7 @@
     <string name="setting_ctcp_userinfo_reply">USERINFO- és FINGER-válasz</string>
     <string name="setting_ctcp_reply_blank">Üresen a Heydrun verziója</string>
     <string name="setting_ctcp_reply_blank_name">Üresen a valódi neved</string>
-    <string name="setting_ctcp_reply_vars">Mindkét válasz használhatja az irssi változóit: $J a Heydrun verziója, $sysname, $sysrelease és $sysarch a telefon rendszere, $N a beceneved, $Y a valódi neved, $Z az idő és $$ egy dollárjel. Például: Heydrun v$J on $sysname $sysrelease.</string>
+    <string name="setting_ctcp_reply_vars">Mindkét válasz használhatja az irssi változóit: $J a Heydrun verziója, $sysname, $sysrelease és $sysarch a telefon rendszere, $N a beceneved, $Y a valódi neved, $Z az idő és $$ egy dollárjel; valamint a telefonét: $model, $manufacturer, $device, $sdk, $soc, $cpu, $gpu, $memory, $storage, $resolution, $refresh, $locale, $kernel, $patch, $battery, $uptime, $network, $screenreader. Például: Heydrun v$J on a $manufacturer $model.</string>
     <string name="char_count">%1$d / %2$d karakter</string>
     <string name="irc_link_query">Privát beszélgetés %1$s felhasználóval (%2$s)?</string>
     <string name="core_persistence_status">Kapcsolódva maradás kliens nélkül: kérted: %1$s, érvényben: %2$s</string>
@@ -2454,7 +2455,7 @@
     <string name="perm_np_desc">Lehetővé teszi, hogy a /np elküldje a szóló zenét vagy podcastot. Az Android ezt értesítés-hozzáférésnek hívja; a Heydrun csak arra használja, hogy a /np beírásakor lássa, mi szól, és semmit sem tart meg más alkalmazások értesítéseiből. Ha az Android szerint a beállítás korlátozott, nyisd meg a Heydrun alkalmazásadatait, válaszd a További lehetőségeket, majd a Korlátozott beállítások engedélyezését.</string>
     <string name="perm_allow_np">Most szól engedélyezése</string>
     <string name="setting_sysinfo_format">Rendszerinfó formátuma (/sysinfo)</string>
-    <string name="setting_sysinfo_format_desc">Mely részeket küldje a /sysinfo, és milyen sorrendben, például {device}, {memory}. A részek: {app}, {device}, {cpu}, {memory}, {storage}, {graphics}, {uptime} és {battery}. Üresen az akkumulátor kivételével mindet küldi.</string>
+    <string name="setting_sysinfo_format_desc">Mely részeket küldi a /sysinfo és milyen sorrendben, például {device}, {memory}. A részek: {app}, {device}, {cpu}, {memory}, {storage}, {graphics}, {uptime}, {battery}, {chip}, {display}, {software}, {network}, {screenreader}. Üresen a szokásos sort küldi, {app}-tól {uptime}-ig.</string>
     <string name="cmd_query">Privát üzenetpuffer megnyitása egy felhasználóval</string>
     <string name="cmd_ns">A /msg NickServ másik neve</string>
     <string name="cmd_cs">A /msg ChanServ másik neve</string>

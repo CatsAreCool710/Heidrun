@@ -299,6 +299,7 @@
     <string name="setting_ignore_list_desc">특정 닉의 메시지와 DCC 제안을 숨깁니다 (네트워크별).</string>
     <string name="setting_quit_message">종료 메시지</string>
     <string name="setting_part_message">나가기 메시지</string>
+    <string name="setting_message_vars_hint">여기서도 CTCP 응답처럼 변수를 쓸 수 있습니다. 예: Heydrun 버전은 $J, 휴대폰은 $model, $battery. 목록은 개인정보 보호의 CTCP 응답 아래에 있습니다.</string>
     <string name="setting_auto_reconnect">자동 재연결</string>
     <string name="setting_reconnect_interval">재연결 간격 (초)</string>
     <string name="setting_reconnect_interval_desc">연결이 끊길 때 재시도 빈도.</string>
@@ -1573,7 +1574,7 @@
     <string name="setting_ctcp_userinfo_reply">USERINFO 및 FINGER 응답</string>
     <string name="setting_ctcp_reply_blank">비워 두면 Heydrun 버전</string>
     <string name="setting_ctcp_reply_blank_name">비워 두면 실명</string>
-    <string name="setting_ctcp_reply_vars">두 응답 모두 irssi 변수를 쓸 수 있습니다: $J는 Heydrun 버전, $sysname, $sysrelease, $sysarch는 휴대폰 시스템, $N은 닉네임, $Y는 실명, $Z는 시각, $$는 달러 기호입니다. 예: Heydrun v$J on $sysname $sysrelease.</string>
+    <string name="setting_ctcp_reply_vars">두 응답 모두 irssi 변수를 쓸 수 있습니다: $J는 Heydrun 버전, $sysname, $sysrelease, $sysarch는 휴대폰 시스템, $N은 닉네임, $Y는 실명, $Z는 시각, $$는 달러 기호입니다. 휴대폰 변수도 있습니다: $model, $manufacturer, $device, $sdk, $soc, $cpu, $gpu, $memory, $storage, $resolution, $refresh, $locale, $kernel, $patch, $battery, $uptime, $network, $screenreader. 예: Heydrun v$J on a $manufacturer $model.</string>
     <string name="char_count">%2$d자 중 %1$d자</string>
     <string name="irc_link_query">%2$s에서 %1$s와 개인 대화를 할까요?</string>
     <string name="core_persistence_status">클라이언트 없이 연결 유지: 요청 %1$s, 적용 %2$s</string>
@@ -2454,7 +2455,7 @@
     <string name="perm_np_desc">/np가 재생 중인 음악이나 팟캐스트를 보낼 수 있게 합니다. Android에서는 알림 접근이라고 합니다. Heydrun은 /np를 입력할 때 재생 중인 항목을 보는 데만 쓰며 다른 앱의 알림은 아무것도 보관하지 않습니다. 설정이 제한되었다고 나오면 Heydrun 앱 정보를 열고 더보기, 제한된 설정 허용을 차례로 선택하세요.</string>
     <string name="perm_allow_np">지금 재생 중 허용</string>
     <string name="setting_sysinfo_format">시스템 정보 형식 (/sysinfo)</string>
-    <string name="setting_sysinfo_format_desc">/sysinfo가 보낼 항목과 순서입니다. 예: {device}, {memory}. 항목은 {app}, {device}, {cpu}, {memory}, {storage}, {graphics}, {uptime}, {battery}입니다. 비워 두면 배터리를 뺀 모두를 보냅니다.</string>
+    <string name="setting_sysinfo_format_desc">/sysinfo가 보낼 항목과 순서입니다. 예: {device}, {memory}. 항목은 {app}, {device}, {cpu}, {memory}, {storage}, {graphics}, {uptime}, {battery}, {chip}, {display}, {software}, {network}, {screenreader}입니다. 비워 두면 {app}부터 {uptime}까지의 평소 줄을 보냅니다.</string>
     <string name="cmd_query">사용자와의 개인 메시지 버퍼를 엽니다</string>
     <string name="cmd_ns">/msg NickServ의 다른 이름</string>
     <string name="cmd_cs">/msg ChanServ의 다른 이름</string>

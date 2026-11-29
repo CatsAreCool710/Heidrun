@@ -58,6 +58,13 @@ class IrcClient(val config: IrcConfig) {
     var strings: StringLookup? = null
     /** Resolve a localized string resource with optional format args. */
     internal fun tr(id: Int, vararg args: Any?): String = strings?.invoke(id, args) ?: ""
+
+    /**
+     * The phone's variables for your own CTCP replies and part messages, such as $model or
+     * $battery, by name ([CLIENT_VAR_NAMES]); null where there's no value. Set by the app, which
+     * has the Context they need.
+     */
+    @Volatile var deviceVars: ((String) -> String?)? = null
     /**
      * Quantity lookup, set alongside [strings]. Needed because languages with more
      * than two plural forms cannot be served by gluing a number onto a fixed noun.
@@ -1658,7 +1665,9 @@ class IrcClient(val config: IrcConfig) {
 		// socket would never close — surfaces as the UI freezing on "Disconnecting…" until
 		// the OS kills the app. Dropping the QUIT silently is acceptable: the server will
 		// see a TCP close shortly and disconnect us anyway, just without a custom reason.
-		runCatching { outbound.trySend(OutboundUnit(listOf("QUIT :${clampLen(reason, "QUITLEN")}"))) }
+		// The quit message's variables, such as $J or $model, filled in as it goes.
+		val why = expandClientVars(reason) { clientVar(it) }.replace(Regex("[\r\n\u0000]"), " ").trim()
+		runCatching { outbound.trySend(OutboundUnit(listOf("QUIT :${clampLen(why, "QUITLEN")}"))) }
 
 		delay(250)
 

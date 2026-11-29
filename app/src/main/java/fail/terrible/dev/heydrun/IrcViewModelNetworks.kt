@@ -137,8 +137,93 @@ internal fun IrcViewModel.readGpuRendererBestEffort(): String {
     }
 }
 
-/** The parts /sysinfo can send, by name; battery isn't in the usual line. */
-internal val SYSINFO_PARTS = listOf("app", "device", "cpu", "memory", "storage", "graphics", "uptime", "battery")
+/** The parts /sysinfo can send, by name; battery and those after it aren't in the usual line. */
+internal val SYSINFO_PARTS = listOf(
+    "app", "device", "cpu", "memory", "storage", "graphics", "uptime", "battery",
+    "chip", "display", "software", "network", "screenreader",
+)
+
+/**
+ * One of the phone's variables ([CLIENT_VAR_NAMES]), worded short, read when asked; null where
+ * there's no value. All come from what Android gives without asking: the network's kind needs
+ * ACCESS_NETWORK_STATE, which Heydrun has to connect, and nothing here needs location or phone
+ * state, so the Wi-Fi network's name and the carrier are left out.
+ */
+internal fun IrcViewModel.deviceVar(name: String): String? = runCatching {
+    when (name) {
+        "manufacturer" -> Build.MANUFACTURER
+        "model" -> Build.MODEL
+        "device" -> Build.DEVICE
+        "sdk" -> Build.VERSION.SDK_INT.toString()
+        "soc" -> chipName()
+        "cpu" -> "${Runtime.getRuntime().availableProcessors()}-core ${readCpuModel().ifBlank { "CPU" }}"
+        "gpu" -> cachedGpu ?: readGpuRendererBestEffort().also { cachedGpu = it }
+        "memory" -> {
+            val mi = ActivityManager.MemoryInfo()
+            (appContext.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager).getMemoryInfo(mi)
+            fmtBytes(mi.totalMem)
+        }
+        "storage" -> {
+            val stat = StatFs(android.os.Environment.getDataDirectory().absolutePath)
+            "${fmtBytes(stat.availableBlocksLong * stat.blockSizeLong)} free of ${fmtBytes(stat.blockCountLong * stat.blockSizeLong)}"
+        }
+        "resolution" -> displayMode()?.let { "${it.physicalWidth}x${it.physicalHeight}" }
+        "refresh" -> displayMode()?.let { "${kotlin.math.round(it.refreshRate).toInt()} Hz" }
+        "locale" -> Locale.getDefault().toLanguageTag()
+        "kernel" -> System.getProperty("os.version")
+        "patch" -> Build.VERSION.SECURITY_PATCH
+        "battery" -> {
+            val bm = appContext.getSystemService(Context.BATTERY_SERVICE) as? BatteryManager
+            val level = bm?.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY) ?: -1
+            when {
+                level !in 0..100 -> null
+                bm?.isCharging == true -> "$level%, charging"
+                else -> "$level%"
+            }
+        }
+        "uptime" -> fmtUptime(SystemClock.elapsedRealtime())
+        "network" -> networkKind()
+        "screenreader" -> screenReaderName()
+        else -> null
+    }
+}.getOrNull()?.trim()?.takeIf { it.isNotEmpty() }
+
+/** The chip by maker and model, from Android 12; before it, the hardware name the build gives. */
+private fun chipName(): String =
+    if (Build.VERSION.SDK_INT >= 31) {
+        listOf(Build.SOC_MANUFACTURER, Build.SOC_MODEL).filter { it.isNotBlank() && !it.equals("unknown", ignoreCase = true) }
+            .joinToString(" ")
+    } else {
+        Build.HARDWARE
+    }
+
+/** The built-in display's own mode: its resolution and refresh rate, whatever the window's size. */
+private fun IrcViewModel.displayMode(): android.view.Display.Mode? =
+    appContext.getSystemService(android.hardware.display.DisplayManager::class.java)
+        ?.getDisplay(android.view.Display.DEFAULT_DISPLAY)?.mode
+
+/** How the phone is online: Wi-Fi, mobile data, Ethernet or Bluetooth, through a VPN or not. */
+private fun IrcViewModel.networkKind(): String {
+    val cm = appContext.getSystemService(android.net.ConnectivityManager::class.java) ?: return "unknown"
+    val caps = cm.getNetworkCapabilities(cm.activeNetwork) ?: return "offline"
+    val kind = when {
+        caps.hasTransport(android.net.NetworkCapabilities.TRANSPORT_WIFI) -> "Wi-Fi"
+        caps.hasTransport(android.net.NetworkCapabilities.TRANSPORT_CELLULAR) -> "mobile data"
+        caps.hasTransport(android.net.NetworkCapabilities.TRANSPORT_ETHERNET) -> "Ethernet"
+        caps.hasTransport(android.net.NetworkCapabilities.TRANSPORT_BLUETOOTH) -> "Bluetooth"
+        caps.hasTransport(android.net.NetworkCapabilities.TRANSPORT_VPN) -> "VPN"
+        else -> "online"
+    }
+    return if (kind != "VPN" && caps.hasTransport(android.net.NetworkCapabilities.TRANSPORT_VPN)) "$kind, through a VPN" else kind
+}
+
+/** The screen reader on, such as TalkBack, by its own name; "none" when no spoken one is. */
+private fun IrcViewModel.screenReaderName(): String {
+    val am = appContext.getSystemService(android.view.accessibility.AccessibilityManager::class.java) ?: return "none"
+    val spoken = am.getEnabledAccessibilityServiceList(android.accessibilityservice.AccessibilityServiceInfo.FEEDBACK_SPOKEN)
+    return spoken.firstNotNullOfOrNull { it.resolveInfo?.loadLabel(appContext.packageManager)?.toString()?.takeIf { l -> l.isNotBlank() } }
+        ?: "none"
+}
 
 /**
  * The line /sysinfo sends: [format] with {part} placeholders filled in, or the usual line when
@@ -204,6 +289,15 @@ internal fun IrcViewModel.sysInfoParts(): Map<String, String> {
         "graphics" to "Graphics: $gpu",
         "uptime" to "Uptime: $uptime",
         "battery" to battery,
+        "chip" to "Chip: ${deviceVar("soc") ?: "unknown"}",
+        "display" to "Display: " + listOfNotNull(
+            deviceVar("resolution"), deviceVar("refresh"), "${appContext.resources.displayMetrics.densityDpi} dpi",
+        ).joinToString(", "),
+        "software" to "Software: " + listOfNotNull(
+            deviceVar("patch")?.let { "security patch $it" }, deviceVar("kernel")?.let { "kernel $it" }, deviceVar("locale"),
+        ).joinToString(", "),
+        "network" to "Network: ${deviceVar("network") ?: "unknown"}",
+        "screenreader" to "Screen reader: ${deviceVar("screenreader") ?: "none"}",
     )
 }
 

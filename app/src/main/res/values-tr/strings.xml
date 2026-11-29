@@ -299,6 +299,7 @@
     <string name="setting_ignore_list_desc">Belirli takma adlardan gelen mesajları ve DCC tekliflerini gizle (ağ başına).</string>
     <string name="setting_quit_message">Çıkış mesajı</string>
     <string name="setting_part_message">Ayrılma mesajı</string>
+    <string name="setting_message_vars_hint">Burada da CTCP yanıtlarındaki gibi değişkenler çalışır; örneğin Heydrun\'ın sürümü için $J, telefonun için $model ve $battery. Listeleri Gizlilik\'te CTCP yanıtlarının altındadır.</string>
     <string name="setting_auto_reconnect">Otomatik yeniden bağlan</string>
     <string name="setting_reconnect_interval">Yeniden bağlanma aralığı (saniye)</string>
     <string name="setting_reconnect_interval_desc">Bağlantı kesildiğinde ne sıklıkla tekrar denenecek.</string>
@@ -1573,7 +1574,7 @@
     <string name="setting_ctcp_userinfo_reply">USERINFO ve FINGER yanıtı</string>
     <string name="setting_ctcp_reply_blank">Boş bırakılırsa Heydrun sürümü</string>
     <string name="setting_ctcp_reply_blank_name">Boş bırakılırsa gerçek adınız</string>
-    <string name="setting_ctcp_reply_vars">İki yanıt da irssi\'nin değişkenlerini kullanabilir: $J Heydrun\'ın sürümü, $sysname, $sysrelease ve $sysarch telefonunun sistemi, $N takma adın, $Y gerçek adın, $Z saat ve $$ dolar işareti. Örneğin: Heydrun v$J on $sysname $sysrelease.</string>
+    <string name="setting_ctcp_reply_vars">İki yanıt da irssi\'nin değişkenlerini kullanabilir: $J Heydrun\'ın sürümü, $sysname, $sysrelease ve $sysarch telefonunun sistemi, $N takma adın, $Y gerçek adın, $Z saat ve $$ dolar işareti; telefonun değişkenleri de: $model, $manufacturer, $device, $sdk, $soc, $cpu, $gpu, $memory, $storage, $resolution, $refresh, $locale, $kernel, $patch, $battery, $uptime, $network, $screenreader. Örneğin: Heydrun v$J on a $manufacturer $model.</string>
     <string name="char_count">%2$d karakterden %1$d</string>
     <string name="irc_link_query">%2$s üzerinde %1$s ile özel konuşulsun mu?</string>
     <string name="core_persistence_status">İstemci olmadan bağlı kalma: istenen %1$s, geçerli %2$s</string>
@@ -2454,7 +2455,7 @@
     <string name="perm_np_desc">/np\'nin çalan müziği veya podcast\'i göndermesini sağlar. Android buna bildirim erişimi der; Heydrun bunu yalnızca /np yazdığınızda neyin çaldığını görmek için kullanır ve diğer uygulamaların bildirimlerinden hiçbir şey saklamaz. Android ayarın kısıtlı olduğunu söylerse Heydrun\'un uygulama bilgisini açın, Diğer seçenekler\'i, ardından Kısıtlanmış ayarlara izin ver\'i seçin.</string>
     <string name="perm_allow_np">Şimdi çalıyor\'a izin ver</string>
     <string name="setting_sysinfo_format">Sistem bilgisi biçimi (/sysinfo)</string>
-    <string name="setting_sysinfo_format_desc">/sysinfo\'nun hangi bölümleri hangi sırayla gönderdiği, örneğin {device}, {memory}. Bölümler: {app}, {device}, {cpu}, {memory}, {storage}, {graphics}, {uptime} ve {battery}. Boş bırakılırsa pil dışındakilerin hepsi gönderilir.</string>
+    <string name="setting_sysinfo_format_desc">/sysinfo\'nun hangi parçaları hangi sırayla gönderdiği, örneğin {device}, {memory}. Parçalar: {app}, {device}, {cpu}, {memory}, {storage}, {graphics}, {uptime}, {battery}, {chip}, {display}, {software}, {network}, {screenreader}. Boş bırakılırsa {app}\'ten {uptime}\'a olağan satırı gönderir.</string>
     <string name="cmd_query">Bir kullanıcıyla ÖM arabelleği açar</string>
     <string name="cmd_ns">/msg NickServ için takma ad</string>
     <string name="cmd_cs">/msg ChanServ için takma ad</string>

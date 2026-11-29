@@ -29,21 +29,30 @@ import java.util.Locale
 internal const val CTCP_VERSION_REPLY_MAX = 200
 
 /**
- * What irssi's variables stand for in the user's own CTCP replies, now. The time is UTC through a
- * proxy, as the TIME reply has it, so it doesn't give away the time zone the proxy hides.
+ * What a variable stands for on this connection, now: irssi's own here, the phone's from
+ * [IrcClient.deviceVars]. The time is UTC through a proxy, as the TIME reply has it, so it
+ * doesn't give away the time zone the proxy hides. Android's Build is read defensively: off a
+ * phone, as in unit tests, it has none of these.
  */
-internal fun IrcClient.ctcpReplyValues(): CtcpReplyValues = CtcpReplyValues(
-    version = BuildConfig.VERSION_NAME,
-    sysname = "Android",
-    // Read defensively: off a phone, as in unit tests, Android's Build has none of these.
-    sysrelease = runCatching { android.os.Build.VERSION.RELEASE }.getOrNull().orEmpty(),
-    sysarch = runCatching { android.os.Build.SUPPORTED_ABIS?.firstOrNull() }.getOrNull().orEmpty(),
-    nick = currentNick,
-    realname = config.realname,
-    time = java.text.SimpleDateFormat("HH:mm", java.util.Locale.US).apply {
+internal fun IrcClient.clientVar(name: String): String? = when (name) {
+    "J" -> BuildConfig.VERSION_NAME
+    "sysname" -> "Android"
+    "sysrelease" -> runCatching { android.os.Build.VERSION.RELEASE }.getOrNull()
+    "sysarch" -> runCatching { android.os.Build.SUPPORTED_ABIS?.firstOrNull() }.getOrNull()
+    "N" -> currentNick
+    "Y" -> config.realname
+    "Z" -> java.text.SimpleDateFormat("HH:mm", java.util.Locale.US).apply {
         if (config.proxy.enabled) timeZone = java.util.TimeZone.getTimeZone("UTC")
-    }.format(java.util.Date()),
-)
+    }.format(java.util.Date())
+    else -> deviceVars?.invoke(name)
+}
+
+/** PART [chan], with [reason] or else the part message from Settings, its variables filled in. */
+internal fun IrcClient.partCommand(chan: String, reason: String = ""): String {
+    val why = reason.ifBlank { expandClientVars(config.partMessage) { clientVar(it) } }
+        .replace(Regex("[\r\n\u0000]"), " ").trim()
+    return if (why.isBlank()) "PART $chan" else "PART $chan :$why"
+}
 
 /** The longest FINGER/USERINFO reply we send; the settings field stops there too. */
 internal const val CTCP_USERINFO_REPLY_MAX = 100
@@ -287,7 +296,7 @@ internal suspend fun IrcClient.onPrivmsg(
                         // installed app version - never stale from a saved config.
                         ctcpLastReplyMs[senderKey] = now
                         // A reply of the user's own, as irssi's ctcp_version_reply, one line and short.
-                        val own = expandCtcpReply(config.ctcpVersionReply) { ctcpReplyValues() }
+                        val own = expandClientVars(config.ctcpVersionReply) { clientVar(it) }
                             .replace(Regex("[\r\n\u0000\u0001]"), " ").trim().take(CTCP_VERSION_REPLY_MAX)
                         val reply = if (own.isNotEmpty()) "VERSION $own"
                             else "VERSION Heydrun v${BuildConfig.VERSION_NAME}, based on HexDroid - https://dev.terrible.fail/heydrun"
@@ -318,7 +327,7 @@ internal suspend fun IrcClient.onPrivmsg(
                     }
                     "FINGER", "USERINFO" -> {
                         // The user's own reply, as irssi's ctcp_userinfo_reply, else the real name.
-                        val own = expandCtcpReply(config.ctcpUserinfoReply) { ctcpReplyValues() }
+                        val own = expandClientVars(config.ctcpUserinfoReply) { clientVar(it) }
                             .replace(Regex("[\r\n\u0000\u0001]"), " ").trim()
                         val safeRealname = own.ifEmpty { config.realname }.take(CTCP_USERINFO_REPLY_MAX)
                         ctcpLastReplyMs[senderKey] = now

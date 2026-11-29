@@ -299,6 +299,7 @@
     <string name="setting_ignore_list_desc">特定のニックからのメッセージとDCCオファーを非表示にします。</string>
     <string name="setting_quit_message">QUITメッセージ</string>
     <string name="setting_part_message">PARTメッセージ</string>
+    <string name="setting_message_vars_hint">ここでは CTCP 返信と同じく変数が使えます。例: Heydrun のバージョンは $J、スマートフォンは $model や $battery。一覧はプライバシーの CTCP 返信の下にあります。</string>
     <string name="setting_auto_reconnect">自動再接続</string>
     <string name="setting_reconnect_interval">再接続間隔 (秒)</string>
     <string name="setting_reconnect_interval_desc">接続が切れたときの再試行間隔。</string>
@@ -1573,7 +1574,7 @@
     <string name="setting_ctcp_userinfo_reply">USERINFO と FINGER の応答</string>
     <string name="setting_ctcp_reply_blank">空欄で Heydrun のバージョン</string>
     <string name="setting_ctcp_reply_blank_name">空欄で本名</string>
-    <string name="setting_ctcp_reply_vars">どちらの返信でも irssi の変数を使えます: $J は Heydrun のバージョン、$sysname・$sysrelease・$sysarch はスマートフォンのシステム、$N はニックネーム、$Y は本名、$Z は時刻、$$ はドル記号です。例: Heydrun v$J on $sysname $sysrelease。</string>
+    <string name="setting_ctcp_reply_vars">どちらの返信でも irssi の変数を使えます: $J は Heydrun のバージョン、$sysname・$sysrelease・$sysarch はスマートフォンのシステム、$N はニックネーム、$Y は本名、$Z は時刻、$$ はドル記号です。スマートフォンの変数もあります: $model, $manufacturer, $device, $sdk, $soc, $cpu, $gpu, $memory, $storage, $resolution, $refresh, $locale, $kernel, $patch, $battery, $uptime, $network, $screenreader。例: Heydrun v$J on a $manufacturer $model。</string>
     <string name="char_count">%2$d 文字中 %1$d 文字</string>
     <string name="irc_link_query">%2$s で %1$s と個別に話しますか?</string>
     <string name="core_persistence_status">クライアントなしで接続を維持: 希望 %1$s、適用 %2$s</string>
@@ -2454,7 +2455,7 @@
     <string name="perm_np_desc">/np で再生中の音楽やポッドキャストを送れるようにします。Android ではこれを通知へのアクセスと呼びます。Heydrun は /np と入力したときに再生中の内容を見るためだけに使い、他のアプリの通知は何も保存しません。設定が制限されていると表示されたら、Heydrun のアプリ情報を開き、その他のオプション、制限付き設定を許可 の順に選んでください。</string>
     <string name="perm_allow_np">再生中を許可</string>
     <string name="setting_sysinfo_format">システム情報の形式 (/sysinfo)</string>
-    <string name="setting_sysinfo_format_desc">/sysinfo が送る項目とその順序。例: {device}, {memory}。項目は {app}、{device}、{cpu}、{memory}、{storage}、{graphics}、{uptime}、{battery}。空欄なら電池以外をすべて送ります。</string>
+    <string name="setting_sysinfo_format_desc">/sysinfo が送る項目とその順番です。例: {device}, {memory}。項目は {app}, {device}, {cpu}, {memory}, {storage}, {graphics}, {uptime}, {battery}, {chip}, {display}, {software}, {network}, {screenreader} です。空欄なら {app} から {uptime} までのいつもの行を送ります。</string>
     <string name="cmd_query">ユーザーとの個人メッセージのバッファを開きます</string>
     <string name="cmd_ns">/msg NickServ の別名</string>
     <string name="cmd_cs">/msg ChanServ の別名</string>

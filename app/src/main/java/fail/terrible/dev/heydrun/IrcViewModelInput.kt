@@ -168,7 +168,8 @@ fun IrcViewModel.clearBuffer(bufferKey: String) {
 /**
  * Expand a user alias template (see [UiSettings.commandAliases]). Substitutes $channel/$chan
  * (current buffer), $network/$net (network name), $server (server host), $1..$9 (positional
- * args), $* (all args), $me/$nick (own nick), and $$ (a literal dollar).
+ * args), $* (all args), $me/$nick (own nick), $$ (a literal dollar), and from [vars] the
+ * variables CTCP replies have, such as $J, $model or $battery, empty where there's no value.
  */
 internal fun IrcViewModel.expandAlias(
     template: String,
@@ -177,6 +178,7 @@ internal fun IrcViewModel.expandAlias(
     myNick: String,
     network: String,
     server: String,
+    vars: (String) -> String? = { null },
 ): String {
     val args = if (argString.isBlank()) emptyList() else argString.split(Regex("\\s+"))
     return ALIAS_VAR.replace(template) { m ->
@@ -188,7 +190,9 @@ internal fun IrcViewModel.expandAlias(
             "server" -> server
             "nick", "me" -> myNick
             "*" -> argString
-            else -> args.getOrNull(tok.toInt() - 1) ?: ""
+            else -> tok.toIntOrNull()?.let { args.getOrNull(it - 1) }
+                // irssi's letters are capitals ($J, $Y, $Z); the named ones lower case.
+                ?: vars(if (tok.length == 1) tok.uppercase() else tok.lowercase()).orEmpty()
         }
     }.trim()
 }
@@ -1057,7 +1061,7 @@ private suspend fun IrcViewModel.runSingleInput(
                         pendingCloseAfterPart.add(key)
                         // Close immediately; we still send PART but suppress recreating the buffer on the echo.
                         removeBuffer(key)
-                        cli.sendRaw("PART $targetName")
+                        cli.sendRaw(cli.partCommand(targetName))
                     } else {
                         removeBuffer(key)
                     }
@@ -1121,7 +1125,7 @@ private suspend fun IrcViewModel.runSingleInput(
                         pendingCloseAfterPart.add(key)
                         // Close immediately; we still send PART but suppress recreating the buffer on the echo.
                         removeBuffer(key)
-                        cli.sendRaw("PART $targetName")
+                        cli.sendRaw(cli.partCommand(targetName))
                     } else {
                         removeBuffer(key)
                     }
@@ -1264,6 +1268,7 @@ private suspend fun IrcViewModel.runSingleInput(
                         st.connections[netId]?.myNick ?: st.myNick,
                         profile?.name ?: "",
                         profile?.host ?: "",
+                        vars = { name -> runtimes[netId]?.client?.clientVar(name) ?: deviceVar(name) },
                     )
                     // The expansion runs as a command whether or not it was written with a leading slash.
                     val asCommand = "/" + expanded.trimStart().removePrefix("/")

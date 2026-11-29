@@ -298,10 +298,12 @@ class IrcViewModel(
 
         /**
          * Matches the substitution tokens in a command-alias template: $channel, $chan,
-         * $network, $net, $server, $nick, $me, $*, $1..$9, and $$ (a literal dollar).
+         * $network, $net, $server, $nick, $me, $*, $1..$9, $$ (a literal dollar), and the
+         * variables CTCP replies and quit messages have, such as $J, $model or $battery.
          */
         val ALIAS_VAR = Regex(
-            "\\$\\$|\\$(channel|chan|network|net|server|nick|me|\\*|[1-9])(?![A-Za-z0-9])",
+            "\\$\\$|\\$(channel|chan|network|net|server|nick|me|" + CLIENT_VAR_NAMES.joinToString("|") +
+                "|[JNYZ]|\\*|[1-9])(?![A-Za-z0-9])",
             RegexOption.IGNORE_CASE,
         )
 

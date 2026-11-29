@@ -3,7 +3,7 @@ All notable changes to Heydrun are documented here, including HexDroid's history
 
 ## [1.8.1] Unreleased
 ### Fixed
-- A notice written to you, such as NickServ's answer to `/ns help`, made no sound and wasn't read when it opened a buffer you weren't looking at. It now plays the notice sound wherever it lands, as irssi-sound does, and a private buffer opening where you aren't looking is said, such as "New query with NickServ". Read private messages from other buffers, in Settings, Accessibility, off by default, also reads it, such as "NickServ privately: …": private messages, and notices written to you, a service's one line per burst. Announce mentions from other buffers now reads only mentions; if it was on, the new switch starts on too.
+- A notice written to you, such as NickServ's answer to `/ns help`, made no sound and wasn't read when it opened a buffer you weren't looking at. It now plays the notice sound wherever it lands, as irssi-sound does, and a private buffer opening where you aren't looking is said, such as "New query with NickServ". Read private messages from other buffers, in Settings, Accessibility, off by default, also reads it, such as "NickServ privately: …": private messages, and notices written to you, a service's one line per burst. Announce mentions from other buffers now reads only mentions.
 - Day headings and the first unread line were shown below the message they belong to, so a screen reader read the day's first message before its heading. They now come before it.
 
 ## [1.8.0] 2026-11-28

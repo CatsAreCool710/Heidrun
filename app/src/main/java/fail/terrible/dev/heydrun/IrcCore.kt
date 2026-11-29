@@ -1005,7 +1005,10 @@ class IrcClient(val config: IrcConfig) {
         /** The echo is dropped here: /msg, /notice and CTCP replies, which are printed when sent. */
         val suppress: Boolean,
         val multiline: Boolean,
-    )
+    ) {
+        /** When its lines were written, by the device's clock; 0 until then. */
+        @Volatile var writtenAtMs: Long = 0L
+    }
 
     /** Sends awaiting their answer, in write order. Guarded by itself. */
     private val awaitingEchoes = ArrayDeque<SendTrack>()
@@ -1026,12 +1029,44 @@ class IrcClient(val config: IrcConfig) {
     /** Records [sends] as written. Called by the writer just before their lines go out. */
     private fun noteSendsWritten(sends: List<SendTrack>) {
         if (sends.isEmpty()) return
+        val now = System.currentTimeMillis()
         synchronized(awaitingEchoes) {
             for (s in sends) {
+                s.writtenAtMs = now
                 if (awaitingEchoes.size >= MAX_AWAITING_ECHOES) awaitingEchoes.removeFirst()
                 awaitingEchoes.addLast(s)
             }
         }
+    }
+
+    // ── The server's clock ────────────────────────────────────────────────────────────────
+    // How far the server's clock is from the device's, so a line stamped a while ago by a slow
+    // server isn't taken for a replay. As Textual does, the welcome, PING and PONG say it: they
+    // are never replayed. Behind a bouncer those are the bouncer's own while chat lines carry
+    // the network's time, so the echo of a message we sent, stamped by the network and matched
+    // to when we wrote it, says it better and is kept once there is one.
+
+    /** The server's clock minus the device's, in ms. */
+    @Volatile internal var serverClockOffsetMs: Long = 0L
+    @Volatile private var serverClockFromEcho = false
+
+    /** Now, by the server's clock as far as it's known. */
+    internal fun serverNowMs(nowMs: Long = System.currentTimeMillis()): Long = nowMs + serverClockOffsetMs
+
+    /** Notes the server's time on a welcome, PING or PONG outside any batch. */
+    private fun noteServerClock(msg: IrcMessage) {
+        if (serverClockFromEcho || msg.tags["batch"] != null) return
+        if (msg.command != "001" && msg.command != "PING" && msg.command != "PONG") return
+        val serverMs = parseServerTimeMs(msg.tags) ?: return
+        serverClockOffsetMs = serverMs - System.currentTimeMillis()
+    }
+
+    /** Notes the network's time on the echo of [send], halfway between writing it and now. */
+    private fun noteEchoClock(send: SendTrack, serverMs: Long?) {
+        if (serverMs == null || send.writtenAtMs == 0L) return
+        val now = System.currentTimeMillis()
+        serverClockOffsetMs = serverMs - (send.writtenAtMs + (now - send.writtenAtMs) / 2)
+        serverClockFromEcho = true
     }
 
     /** The label of a reply: its own tag, or that of the labeled batch it arrives in. */
@@ -1053,6 +1088,7 @@ class IrcClient(val config: IrcConfig) {
         rawTarget: String,
         text: String,
         label: String?,
+        serverTimeMs: Long? = null,
     ): SendTrack? {
         val earlier = ArrayList<Long>()
         val match = synchronized(awaitingEchoes) {
@@ -1079,6 +1115,7 @@ class IrcClient(val config: IrcConfig) {
             found
         }
         if (earlier.isNotEmpty()) send(IrcEvent.SendResolved(earlier, failed = false))
+        if (match != null) noteEchoClock(match, serverTimeMs)
         return match
     }
 
@@ -1270,7 +1307,7 @@ class IrcClient(val config: IrcConfig) {
         if (until < nowMs) return false
         // Anything the server stamped before our join is a replay, whatever the device clock says.
         val joinedAt = selfJoinServerMs[key]
-        return if (joinedAt != null) timeMs < joinedAt - 1_000L else timeMs < (nowMs - 15_000L)
+        return if (joinedAt != null) timeMs < joinedAt - 1_000L else timeMs < (serverNowMs(nowMs) - 15_000L)
     }
 
     /** Parse server-time tag from IRCv3 tags (legacy `t` from znc.in/server-time-iso, or
@@ -2416,6 +2453,8 @@ class IrcClient(val config: IrcConfig) {
         namesRequested.clear()
         historyExpectUntil.clear()
         selfJoinServerMs.clear()
+        serverClockOffsetMs = 0L
+        serverClockFromEcho = false
         zncLastSeen.clear()
         openPlaybackBatches.clear()
         playbackBatchTargets.clear()
@@ -2566,6 +2605,7 @@ class IrcClient(val config: IrcConfig) {
 				val msg = parser.parse(line) ?: continue
 				if (searchBatches.isNotEmpty() && collectSearchLine(msg)) continue
 				noteSender(msg)
+				noteServerClock(msg)
 				// A line a handler can't cope with is logged and skipped. It must not end the connection:
 				// a bouncer would replay it after reconnecting, and the client would loop.
 				try {
@@ -2869,6 +2909,7 @@ class IrcClient(val config: IrcConfig) {
 										rawTarget = mlState.target,
 										text = joined,
 										label = closingLabel,
+										serverTimeMs = parseServerTimeMs(mlState.openTags),
 									)
 								} else null
 								if (mlState.command.equals("NOTICE", ignoreCase = true)) {
@@ -2924,7 +2965,7 @@ class IrcClient(val config: IrcConfig) {
 				val nowMs = System.currentTimeMillis()
 				val serverTimeMs = parseServerTimeMs(msg.tags)
 				val playbackHistory = isPlaybackHistory(msg.tags) ||
-					(openPlaybackBatches.size == 1 && serverTimeMs != null && serverTimeMs < (nowMs - 15_000L))
+					(openPlaybackBatches.size == 1 && serverTimeMs != null && serverTimeMs < (serverNowMs(nowMs) - 15_000L))
 
 				val isHistory = playbackHistory || isHeuristicHistory(null, serverTimeMs, nowMs) // Target will be set per-event
 

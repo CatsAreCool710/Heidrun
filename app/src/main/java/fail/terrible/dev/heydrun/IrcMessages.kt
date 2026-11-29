@@ -94,7 +94,7 @@ internal suspend fun IrcClient.onPrivmsg(
 
         // Our own message coming back: match it to its send.
         val ownSend = if (nickEquals(from, currentNick) && !playbackHistory) {
-            confirmEcho(notice = false, rawTarget = rawTarget, text = textRaw, label = replyLabel(msg.tags))
+            confirmEcho(notice = false, rawTarget = rawTarget, text = textRaw, label = replyLabel(msg.tags), serverTimeMs = serverTimeMs)
         } else null
 
         // echo-message for messages we sent to a bouncer pseudo-user. `*playback`
@@ -396,7 +396,7 @@ internal suspend fun IrcClient.onPrivmsg(
         // diagnosis.
         // Playback repeats ciphertexts already seen; append() deduplicates those.
         val replayedLine = playbackHistory || isHeuristicHistory(buf, serverTimeMs, nowMs) ||
-            (serverTimeMs != null && serverTimeMs < nowMs - BufferLog.REPLAY_SUSPICION_MS)
+            (serverTimeMs != null && serverTimeMs < serverNowMs(nowMs) - BufferLog.REPLAY_SUSPICION_MS)
         val codecResult = e2eCodec?.decryptIncoming(buf, rawText, currentNick, replay = replayedLine)
         val text = codecResult?.text ?: rawText
         val encryption: fail.terrible.dev.heydrun.crypto.E2eScheme? = if (otrEncrypted) {
@@ -490,7 +490,7 @@ internal suspend fun IrcClient.onNotice(
 
         // Echo of a notice we sent and already displayed
         val ownNotice = if (nickEquals(from, currentNick) && !playbackHistory) {
-            confirmEcho(notice = true, rawTarget = rawTarget, text = text, label = replyLabel(msg.tags))
+            confirmEcho(notice = true, rawTarget = rawTarget, text = text, label = replyLabel(msg.tags), serverTimeMs = serverTimeMs)
         } else null
         if (!isChannelName(target) && ownNotice?.suppress == true) return
 
@@ -557,7 +557,7 @@ internal suspend fun IrcClient.onNotice(
         val rawNoticeText = text
         val noticeLookupTarget = if (isChannel) target else from
         val noticeReplayed = playbackHistory || isHeuristicHistory(histBuf, serverTimeMs, nowMs) ||
-            (serverTimeMs != null && serverTimeMs < nowMs - BufferLog.REPLAY_SUSPICION_MS)
+            (serverTimeMs != null && serverTimeMs < serverNowMs(nowMs) - BufferLog.REPLAY_SUSPICION_MS)
         val noticeCodecResult = e2eCodec?.decryptIncoming(noticeLookupTarget, rawNoticeText, currentNick, replay = noticeReplayed)
         val noticeText = noticeCodecResult?.text ?: rawNoticeText
         val noticeEncryption: fail.terrible.dev.heydrun.crypto.E2eScheme? = noticeCodecResult?.let { r ->

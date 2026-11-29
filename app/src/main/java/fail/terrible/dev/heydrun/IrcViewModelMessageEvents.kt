@@ -371,7 +371,7 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
             // A stored notice being played back (a bouncer's buffer, chathistory), as opposed
             // to one sent just now. It keeps its own time, and the join heuristics skip it.
             val replayedNotice = ev.isHistory ||
-                (ev.timeMs != null && ev.timeMs < System.currentTimeMillis() - BufferLog.REPLAY_SUSPICION_MS)
+                (ev.timeMs != null && ev.timeMs < serverNowMs(netId) - BufferLog.REPLAY_SUSPICION_MS)
 
             // Notice routing:
             //   1. Server notices (hostname prefix) go to *server*.

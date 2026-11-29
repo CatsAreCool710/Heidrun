@@ -393,6 +393,10 @@ internal fun IrcViewModel.startInvexList(netId: String, channel: String) = start
     { copy(invexlists = it) }, { copy(invexlistLoading = it) }
 )
 
+/** Now by [netId]'s server's clock, as far as its connection knows it. */
+internal fun IrcViewModel.serverNowMs(netId: String, nowMs: Long = System.currentTimeMillis()): Long =
+    runtimes[netId]?.client?.serverNowMs(nowMs) ?: nowMs
+
 /**
  * Remember a line we are sending, so its echo is recognised and its log entry waits for it.
  * Call before showing the line. [sendIds] are what the send returned; with none (no
@@ -1169,8 +1173,9 @@ internal fun IrcViewModel.append(
 
     // A server-stamped line this old is a replay however it arrived. The short threshold
     // only affects ordering; the long one also governs logging, unread and alerts.
+    val serverNowMs = serverNowMs(splitKey(bufferKey).first, nowMs)
     val suspectReplay = isHistory ||
-        (timeMs != null && timeMs < nowMs - BufferLog.REPLAY_SUSPICION_MS)
+        (timeMs != null && timeMs < serverNowMs - BufferLog.REPLAY_SUSPICION_MS)
     val serverNow = if (!isHistory && timeMs != null) {
         newestLiveServerTimeMs.merge(splitKey(bufferKey).first, timeMs, ::maxOf)
     } else {
@@ -1281,7 +1286,8 @@ internal fun IrcViewModel.append(
             origin = origin,
             cap = cap,
             knownDuplicate = isSelfEchoReplayDuplicate,
-            nowMs = nowMs,
+            // Lines are stamped by the server, so how old one is goes by the server's clock.
+            nowMs = serverNowMs,
             floorMs = floorMs,
             skewSeconds = if (ownForDedup) BufferLog.OWN_SIGNATURE_SKEW_SECONDS else BufferLog.SIGNATURE_SKEW_SECONDS,
         )

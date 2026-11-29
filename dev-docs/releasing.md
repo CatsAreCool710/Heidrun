@@ -44,6 +44,16 @@ It runs those checks before any push to `dev` or `main`, and stops the push if t
 
 Once the release is published, run `python tools/release.py --next` on `dev`, which starts the next version's notes under `## [<next patch>] Unreleased`, and push `dev`. That's the first dev build after the release; the release commit itself isn't published again as a dev build.
 
+## The website
+
+The guides in `docs` and these developer docs are published twice: the stable release's at dev.terrible.fail/heydrun, built from `main`, and the dev builds' at dev.terrible.fail/heydrun/dev/, built from `dev`, where each page says it's for dev builds. Each links to the other, and each has the developer docs under Developers, with their links to the repository on that branch.
+
+```
+sh tools/site/deploy.sh
+```
+
+builds both from the branches as GitHub has them, so push first, and swaps the new site in on the server at once. After a release, deploy again so the stable guides catch up. To try the site locally: `python tools/site/build.py <folder>`, and `python tools/site/build.py <folder>/dev --dev`.
+
 ## Signing
 
 Both workflows sign with the same key, from the repository secrets `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_PASSWORD` and `KEY_ALIAS`. Keep that key safe: Android refuses an update signed with a different key, so losing it means everyone has to uninstall.

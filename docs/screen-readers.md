@@ -82,19 +82,10 @@ When you jump to your first unread message, to a mention, or to the message a re
 
 Settings, Accessibility has seven groups, each a heading, so heading navigation moves between them.
 
-### How messages read
+### Voice
 
-These change what you hear when you swipe to a message, what a braille display shows, and what's read aloud.
-
-- **Read order**: "Nick, then message" or "Message, then nick".
-- **Read the time**: before or after the message. The time is only read when Settings shows timestamps, under Chat & Messages.
-- **Strip brackets**: leaves out the brackets around the time and nick, in case your screen reader speaks punctuation.
-- **Custom format (advanced)**: your own wording, using `{time}`, `{nick}` and `{message}`. For example, `{nick} says {message}`. Leave it empty to use the choices above.
-- **Brief wording**: off by default. Shorter messages for a braille display and for speech: no time, no "37 of 400", and no user@host in joins, parts and quits. The screen still shows them.
-- **Read units in full**: off by default. File transfer sizes, speeds and times are read as the screen shows them, such as "823 KB/s" and "4m 30s"; many speech engines say these in full already. If yours spells them out letter by letter, turn this on to hear "823 kilobytes per second" and "4 minutes, 30 seconds", and "avg" as "average".
-- **Emoji in messages**: as the screen reader reads them, by default, which is every one. **Count repeats** reads a run of the same emoji once, with how many, such as "3 face with tears of joy", still named by your screen reader in your language; **Leave them out** skips them.
-
-Messages that mention you are read with "Mentions you", and marked on screen with a bar down the left edge and the sender in bold.
+- **Speak with**: Screen reader uses your screen reader's voice. Text-to-speech uses Android's speech engine at the accessibility volume. Android 16 deprecated the way apps ask a screen reader to speak, so if your screen reader ever stops reading new messages, choose Text-to-speech. `/tts voice` and `/tts reader` change it too.
+- **Voice speed** and **Voice pitch**: shown with Speak with set to Text-to-speech. Sliders for Heydrun's own voice, from 0.5 to 3 for speed and 0.5 to 2 for pitch, where 1 is the voice's normal; `/ttsrate` and `/ttspitch` set them by typing. Your screen reader keeps its own speed and pitch.
 
 ### Read aloud
 
@@ -142,14 +133,29 @@ Messages that mention you are read with "Mentions you", and marked on screen wit
 
 Connecting, connected and disconnected, such as "Connecting to Libera.Chat", are said wherever you are in Heydrun while it's open, so you know at once without the server buffer on screen. Connection alerts, such as a lost or restored connection, are spoken once, not repeated. They're spoken even with reading aloud off, and so are the results of a command you type, such as `/find` finding nothing.
 
-### Spoken alerts
+### Messages from other buffers
 
-- **Speak with**: Screen reader uses your screen reader's voice. Text-to-speech uses Android's speech engine at the accessibility volume. Android 16 deprecated the way apps ask a screen reader to speak, so if your screen reader ever stops reading new messages, choose Text-to-speech. `/tts voice` and `/tts reader` change it too.
-- **Voice speed** and **Voice pitch**: shown with Speak with set to Text-to-speech. Sliders for Heydrun's own voice, from 0.5 to 3 for speed and 0.5 to 2 for pitch, where 1 is the voice's normal; `/ttsrate` and `/ttspitch` set them by typing. Your screen reader keeps its own speed and pitch.
-- **Scripts can speak**: on by default. Lets scripts say things such as "your turn" aloud, through your screen reader or Heydrun's voice, while Heydrun is open and Do not disturb is off, and only a few lines at a time. Turn it off to keep scripts quiet. See [Accessible scripts](scripting-for-screen-readers.md).
 - **Announce mentions from other buffers**: off by default. While Heydrun is open, mentions from buffers you aren't looking at are read, such as "alice in #rust: hi", with their sound. So are invites, someone on your notify list coming online or going offline, and failed file transfers, when their buffer isn't on screen, and being kicked from a channel, always. Do not disturb holds them back.
 - **Read private messages from other buffers**: off by default. While Heydrun is open, private messages and notices written to you from buffers you aren't looking at are read, such as "NickServ privately: …", notices as their reading level says. A service's answer can run to many lines, so only the first line of a burst is read. Notices play the notice sound either way. A private buffer opening where you aren't looking is always said, such as "New query with NickServ", unless the message that opened it was just read, as with Announce mentions from other buffers on.
+
+### How messages read
+
+These change what you hear when you swipe to a message, what a braille display shows, and what's read aloud.
+
+- **Read order**: "Nick, then message" or "Message, then nick".
+- **Read the time**: before or after the message. The time is only read when Settings shows timestamps, under Chat & Messages.
+- **Strip brackets**: leaves out the brackets around the time and nick, in case your screen reader speaks punctuation.
+- **Custom format (advanced)**: your own wording, using `{time}`, `{nick}` and `{message}`. For example, `{nick} says {message}`. Leave it empty to use the choices above.
+- **Brief wording**: off by default. Shorter messages for a braille display and for speech: no time, no "37 of 400", and no user@host in joins, parts and quits. The screen still shows them.
+- **Read units in full**: off by default. File transfer sizes, speeds and times are read as the screen shows them, such as "823 KB/s" and "4m 30s"; many speech engines say these in full already. If yours spells them out letter by letter, turn this on to hear "823 kilobytes per second" and "4 minutes, 30 seconds", and "avg" as "average".
+- **Emoji in messages**: as the screen reader reads them, by default, which is every one. **Count repeats** reads a run of the same emoji once, with how many, such as "3 face with tears of joy", still named by your screen reader in your language; **Leave them out** skips them.
+
+Messages that mention you are read with "Mentions you", and marked on screen with a bar down the left edge and the sender in bold.
+
+### Spoken alerts
+
 - **Someone typing**: off by default. When someone starts typing to you in a query while Heydrun is open, play a soft sound, say "alice is typing", or both. Only some servers and apps send typing notices. Each buffer, channels included, can choose its own in its settings or with `/chanset typing sound`.
+- **Scripts can speak**: on by default. Lets scripts say things such as "your turn" aloud, through your screen reader or Heydrun's voice, while Heydrun is open and Do not disturb is off, and only a few lines at a time. Turn it off to keep scripts quiet. See [Accessible scripts](scripting-for-screen-readers.md).
 
 ### Vision
 

@@ -1,6 +1,8 @@
 # Changelog
 All notable changes to Heydrun are documented here, including HexDroid's history from before the fork.
 
+## [1.8.2] Unreleased
+
 ## [1.8.1] 2026-11-28
 ### Screen readers and braille
 - Settings, Accessibility is in a new order: Voice (Speak with, speed and pitch) first, then Read aloud, Messages from other buffers, under a heading of its own, How messages read, and Spoken alerts.

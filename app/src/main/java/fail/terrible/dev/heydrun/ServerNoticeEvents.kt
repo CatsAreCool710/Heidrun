@@ -69,19 +69,24 @@ internal fun IrcViewModel.serverNoteSpoken(note: ServerNote): String {
     return "$label: " + parts.joinToString(", ")
 }
 
-/** A live server notice of a kind Server notices lists: its sound and notification, as set. */
+/**
+ * A live server notice of a kind Server notices lists: its sound and notification, as set. Muting
+ * the server buffer keeps both quiet, as it does its other lines.
+ */
 internal fun IrcViewModel.onServerNote(netId: String, note: ServerNote) {
     val s = _state.value.settings
     val key = note.kind.key
     val sound = note.kind.sound
-    val wantSound = key in s.snoteSound
-    if (wantSound) playAppSound(sound, appContext.getString(note.kind.labelRes))
+    val label = appContext.getString(note.kind.labelRes)
+    val wantSound = key in s.snoteSound && !isBufferMuted(bufKey(netId, "*server*"))
+    if (wantSound) playAppSound(sound, label)
     if (key in s.snoteNotify) {
+        // Whether the sound just played, so the notification needn't sound too.
         val sounded = wantSound && s.appSoundsEnabled && sound.toggle !in s.appSoundsOff &&
-            (AppVisibility.isForeground || backgroundSoundsOn())
+            (AppVisibility.isForeground || backgroundSoundsOn()) && !dndHoldsSound(sound, label)
         alert(
             AlertEvent.SERVER_NOTICE, netId,
-            title = appContext.getString(R.string.alert_snote_title, appContext.getString(note.kind.labelRes), networkDisplayName(netId)),
+            title = appContext.getString(R.string.alert_snote_title, label, networkDisplayName(netId)),
             text = serverNoteSpoken(note),
             key = key + "|" + (note.nick ?: note.mask ?: note.target ?: ""),
             buffer = "*server*",

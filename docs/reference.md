@@ -101,7 +101,7 @@ Heydrun has two sets of sounds, changed in two places. Changing one doesn't chan
   2. Each network has its own **Mentions**, **Highlight words** and **Private messages**, listed under the network's name. Choose one.
   3. Choose **Sound** and pick a sound. Do the same for each network you want to change.
   Here you can also change vibration and importance, or turn a category off. Heydrun's **Play mention sound** and the other Play buttons play the sounds of the network you're in.
-- **In-app sounds** play while Heydrun is open: the buffer on screen, joins, connecting, and mentions, private messages and notices to you in other buffers. Change them in Settings, Notifications, under While Heydrun is open: each sound has **Change**, to use one of Android's sounds or an audio file instead, or to go back to Heydrun's.
+- **In-app sounds** play while Heydrun is open: the buffer on screen, joins, connecting, and mentions, private messages and notices to you in other buffers. Change them in Settings, In-app sounds: each sound has **Change**, to use one of Android's sounds or an audio file instead, or to go back to Heydrun's.
 
 Most messengers work the same way. Signal and WhatsApp also have their own sound setting, which replaces Android's category behind the scenes, since an app can't change a category's sound once Android has it.
 
@@ -143,7 +143,9 @@ Heydrun's own Do not disturb, at the top of Notifications. It's separate from An
 
 - **Vibrate for mentions and private messages**, with **Vibration strength**. They use the same patterns as the in-app vibrations, two knocks and a thud for a mention and a swirl and two knocks for a private message; **Preview mention** and **Preview private message** let you feel them.
 
-### While Heydrun is open
+## In-app sounds
+
+Heydrun's own sounds and vibrations have a Settings category of their own.
 
 - **In-app sounds**: off by default. Short sounds for what notifications don't cover: the buffer on screen, your own messages, and connecting and disconnecting. Once on, each kind has its own switch: new messages, messages you send, actions, your actions, notices, your notices, private messages, your private messages, mentions, highlight words, joins, parts and kicks, quits, someone typing, your notify list coming online and going offline, invites, being kicked, file and chat offers, nick changes, topic changes, connected and disconnected, reactions to you and your reactions. Being kicked, invites, offers and your notify list sound wherever you are in Heydrun; nick and topic changes, like joins, only in the buffer on screen. Joins, parts and quits sound only when their line is shown, so hidden or smart-filtered ones stay quiet.
 - **Sounds for messages and events**, shown with In-app sounds on: which buffers' messages, actions, joins, parts, quits, kicks, and nick and topic changes make their sound. **The buffer on screen**, the default; **The buffer you're in, even in the background**; or **Every buffer, as irssi-sound plays them**, the way irssi-sound and AdiIRC do. A muted buffer stays quiet unless it's on screen, and a mention or private message elsewhere sounds once, with its alert.
@@ -151,12 +153,15 @@ Heydrun's own Do not disturb, at the top of Notifications. It's separate from An
 - Each sound has **Play**, to hear it, and **Change**, to use one of Android's sounds or an audio file of your own, or to go back to Heydrun's.
 - **All sounds on** and **All sounds off**, under In-app sounds, and **All vibrations on** and **All vibrations off**, under In-app vibration, set every event's switch at once and say what they did.
 - **In-app vibration**: a different vibration for each kind of event, with or without its sound, each with its own switch and a **Preview**. **Vibration type** and **Vibration strength** set how they feel, and **Vibrate even on silent** keeps them on in silent mode. They use textures TalkBack doesn't (thuds, swirls, rises and falls), so they stand out from its taps: messages are a knock, mentions two strong knocks and a thud, private messages a swirl and two knocks, a join a heavy thud that settles, a part or kick a swell into a thud, a quit a fall between two thuds, a reaction to you a knock that rises, and your own reaction a light tap. With a screen reader on, Preview waits for its tap to finish first.
+- **Sound packs**: **Use a sound pack folder** or **Use a sound pack zip** sets every sound the pack has a file for at once, and **Use Heydrun's sounds** puts them all back. A pack is sounds named after events, such as `join.wav` or `netsplit.wav`, as mIRC With Speech's packs are; packs made for mIRC With Speech, AdiIRC and irssi-sound work too, and Heydrun's own names (`mention`, `notify_online` or `snd_notify_online`) always match. WAV, OGG, MP3, FLAC, M4A and Opus files are used. A folder is read where it is; a zip's sounds are copied into Heydrun, at most 5 MB each. Sounds a pack leaves out keep what they had.
+- **Each event's sound**, with its switch, **Play**, **Change** and vibration, under headings: Messages; Private messages and mentions; Channel events; Your place in a channel; Services and your account; and Connection, notify list and files. Besides irssi-sound's and Heydrun's own, twelve come from mIRC With Speech: being made an operator or given voice, and losing either; being banned from a channel, or a channel needing a key or an invite; a netsplit, once for its many quits; someone knocking on a channel; NickServ asking you to identify, logging in to your account (by SASL or NickServ), or the login failing; and a new memo from MemoServ.
 
 ## Accessibility
 
 Nine groups: Voice, Read aloud, Messages from other buffers, How messages read, Spoken alerts, Vision, Hearing, Interaction and Keyboard shortcuts. Each is described in [Using Heydrun with a screen reader](screen-readers.md#accessibility-settings). Also:
 
 - **Voice speed** and **Voice pitch**, under Voice: shown with Speak with set to Text-to-speech. Heydrun's own voice only, from 0.5 to 3 and 0.5 to 2, where 1 is normal; your screen reader keeps its own. Also `/ttsrate` and `/ttspitch`.
+- **Caps Lock check**, under Spoken alerts: on by default. After a message of five or more letters sent all in capitals, Heydrun says "Sent in capitals. Is Caps Lock on?", as mIRC With Speech did.
 - **Scripts can speak**, under Spoken alerts: on by default. A script's `speak` is said through your screen reader or Heydrun's voice, for a spoken cue such as "your turn", a few lines at a time at most, while Heydrun is open and Do not disturb is off. See [Accessible scripts](scripting-for-screen-readers.md).
 
 ## Logging
@@ -230,7 +235,7 @@ Each network has its own settings. Choose Edit on a network to change them. On a
 - **Post-connect commands**: commands to run once connected. **Delay before commands (seconds)** waits before running them. **Service auth command**, such as `/msg NickServ IDENTIFY password`, runs first, before channels are joined, for networks without SASL. In the additional commands, one per line, `;wait 3` at the end of a line pauses 3 seconds after it.
 - **Proxy (SOCKS/Tor)**: sends this network's connection through a SOCKS5 or SOCKS4a proxy. The Tor (Orbot) and Tor Browser choices fill in the details for Tor. Addresses are looked up through the proxy, so .onion addresses work.
 - **Character encoding**: Auto is recommended. It starts with UTF-8 and detects other encodings.
-- **Notifications**: **Notify on errors**, off by default, shows a notification for server and connection errors; a brief reconnect never notifies. **Mute highlights from** lists senders, one per line, whose messages never highlight or notify: a plain nick, an IRC wildcard (`*` and `?`), or a regular expression between slashes, such as `/^(travis|circleci)/`. Their messages still appear in the channel.
+- **Notifications**: **Notify on errors**, off by default, shows a notification for server and connection errors; a brief reconnect never notifies. **Read aloud on this network**: follow the app setting, all messages, only mentions, or off, for the network's buffers without a Read aloud choice of their own; off quiets the whole network at once. **Mute highlights from** lists senders, one per line, whose messages never highlight or notify: a plain nick, an IRC wildcard (`*` and `?`), or a regular expression between slashes, such as `/^(travis|circleci)/`. Their messages still appear in the channel.
 - **IRCv3.x Capabilities**: the IRCv3 features Heydrun asks the server for. The basic ones are on by default; **Advanced IRCv3 caps** shows the rest.
 
 ### Certificates

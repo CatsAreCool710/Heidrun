@@ -26,6 +26,11 @@ soft plucked bell tones a fifth apart, rising, and your own reaction one shorter
     python tools/sounds/render_reactions.py <folder>
     python tools/sounds/levels.py <folder> apply -14 -1 phone
 
+Twelve sounds come from mIRC With Speech's Default sound pack: op, deop, voice, devoice, banned, locked, netsplit, knock, identify, identified, identify failed and memo. Unpack its installer with innoextract, without running it, then convert and level them:
+
+    python tools/sounds/import_mws_sounds.py <MWS/Sounds/Default> <folder>
+    python tools/sounds/levels.py <folder> apply -14 -1 phone
+
 To rebuild them, with SoX installed:
 
     sh tools/sounds/render_irssi_sounds.sh app/src/main/res/raw

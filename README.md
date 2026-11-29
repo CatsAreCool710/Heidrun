@@ -121,7 +121,7 @@ The guides are in [`docs`](docs/index.md), published at [dev.terrible.fail/heydr
 Download the [latest stable release](https://github.com/CatsAreCool710/Heydrun/releases/latest).
 
 - **Stable:** the [latest release](https://github.com/CatsAreCool710/Heydrun/releases/latest) that isn't marked pre-release.
-- **Dev:** pre-releases named like `v1.8.0-dev.300` on the [releases page](https://github.com/CatsAreCool710/Heydrun/releases), built from the `dev` branch on every change. They have the newest features and fixes, and may have new bugs.
+- **Dev:** pre-releases named like `v1.8.0-dev.300` on the [releases page](https://github.com/CatsAreCool710/Heydrun/releases), built from the `dev` branch on every change. They have the newest features and fixes, and may have new bugs, or features still pretending to be bugs.
 
 Both are the same app, signed with the same key, so you can move from stable to dev, and back to the next stable release, without uninstalling.
 
@@ -190,7 +190,7 @@ Heydrun is a fork of [HexDroid](https://github.com/boxlabss/HexDroid), © boxlab
 
 Heydrun is a modified version of HexDroid, changed throughout since 23 November 2026. Its code is copyright © 2026 boxlabs and © 2026 Heydrun contributors, under the GNU General Public License, version 3 or later, as each source file says.
 
-Most of Heydrun's sounds come from [irssi-sound](https://git.stormux.org/storm/irssi-sound), by Jeremiah Ticket and Storm Dragon, released under the WTFPL.
+Most of Heydrun's sounds come from [irssi-sound](https://git.stormux.org/storm/irssi-sound), by Jeremiah Ticket and Storm Dragon, released under the WTFPL. Twelve event sounds come from [mIRC With Speech](https://sourceforge.net/projects/mircwithspeech/)'s Default sound pack.
 
 Off-the-Record uses [otr4j](https://github.com/jitsi/otr4j), under the Apache License 2.0.
 

@@ -2,9 +2,17 @@
 All notable changes to Heydrun are documented here, including HexDroid's history from before the fork.
 
 ## [1.8.3] Unreleased
+### Screen readers and braille
+- Read aloud from, under Read aloud: the buffer on screen, the buffer you're in, or every buffer, as mIRC With Speech and AdiSpeak read them, with where each line from another buffer is from, such as "In #rust, alice: hi".
+- Read aloud on this network, in the network editor: all messages, only mentions or off for a whole network, under each buffer's own choice.
+- Caps Lock check, on by default: after a message sent all in capitals, Heydrun asks whether Caps Lock is on.
+
 ### Sound and vibration
-- Play sounds in the background, in Settings, Notifications, off by default: with Keep the connection alive on, Heydrun's own sounds play while it isn't on screen too, instead of notification sounds, as irssi-sound does. Android's Do Not Disturb keeps them quiet, and after the phone restarts they wait until Heydrun has been opened once, as Android 17 requires.
-- Sounds for messages and events, in Settings, Notifications: the buffer on screen, as before; the buffer you're in, even in the background; or every buffer, as irssi-sound and AdiIRC play them.
+- Play sounds in the background, in Settings, In-app sounds, off by default: with Keep the connection alive on, Heydrun's own sounds play while it isn't on screen too, instead of notification sounds, as irssi-sound does. Android's Do Not Disturb keeps them quiet, and after the phone restarts they wait until Heydrun has been opened once, as Android 17 requires.
+- In-app sounds have a Settings category of their own, with each event's sound under a heading for its kind.
+- Twelve sounds from mIRC With Speech: being made an operator or given voice and losing either, being banned or finding a channel locked, a netsplit, a knock, NickServ asking you to identify, logging in or failing to, and a new memo.
+- Sound packs: a folder or zip of sounds named after events sets them all at once; packs for mIRC With Speech, AdiIRC and irssi-sound work too.
+- Sounds for messages and events, in Settings, In-app sounds: the buffer on screen, as before; the buffer you're in, even in the background; or every buffer, as irssi-sound and AdiIRC play them.
 
 
 ## [1.8.2] 2026-11-28

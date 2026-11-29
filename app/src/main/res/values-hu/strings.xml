@@ -469,6 +469,7 @@
     <string name="haptic_type_effects">Haptikus effektusok</string>
     <string name="haptic_type_pulses">Impulzusok</string>
     <string name="haptic_type_on_off">Be és ki</string>
+    <string name="setting_haptic_type_desc">Haptikus effektek: a telefon saját puffanásai, kattanásai, örvényei, emelkedései és esései, ahol vannak; impulzusok, ahol nincsenek. Impulzusok: különböző erősségű rövid impulzusok, olyan telefonra, amelyen nincsenek ilyen effektek. Be és ki: egyszerű, csak zümmögni képes motorhoz, minden impulzus hosszabb és távolabb esik, hogy megkülönböztethetők legyenek.</string>
     <string name="setting_haptic_silent">Rezgés néma módban is</string>
     <string name="setting_sound_messages">Új üzenetek</string>
     <string name="setting_sound_mentions">Említések</string>

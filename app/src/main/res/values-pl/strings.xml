@@ -469,6 +469,7 @@
     <string name="haptic_type_effects">Efekty haptyczne</string>
     <string name="haptic_type_pulses">Impulsy</string>
     <string name="haptic_type_on_off">Włącz i wyłącz</string>
+    <string name="setting_haptic_type_desc">Efekty haptyczne: własne uderzenia, kliknięcia, wiry, wzrosty i spadki telefonu, jeśli je ma; impulsy, jeśli nie. Impulsy: krótkie impulsy o różnej sile, dla telefonu bez tych efektów. Wł. i wył.: dla prostego silniczka, który umie tylko brzęczeć, każdy impuls dłuższy i bardziej oddalony, by dało się je odróżnić.</string>
     <string name="setting_haptic_silent">Wibruj nawet w trybie cichym</string>
     <string name="setting_sound_messages">Nowe wiadomości</string>
     <string name="setting_sound_mentions">Wzmianki</string>

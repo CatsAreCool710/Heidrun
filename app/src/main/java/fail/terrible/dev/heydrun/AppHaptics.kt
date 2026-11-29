@@ -37,6 +37,12 @@ internal data class Pulse(val ms: Long, val level: Float, val gapAfter: Long = 0
  * The phone's own effects, from API 30 (thud, spin and low tick from 31); -1 where a plain pulse
  * is right instead.
  */
+/** The shortest pulse and pause a buzzing motor makes felt, for On and off. */
+private const val ON_OFF_MIN_PULSE_MS = 40L
+private const val ON_OFF_MIN_GAP_MS = 60L
+/** The shortest pause between Pulses, as Android's haptics guidance gives it. */
+private const val PULSES_MIN_GAP_MS = 50L
+
 internal class HapticPrimitives {
     val click = if (Build.VERSION.SDK_INT >= 30) VibrationEffect.Composition.PRIMITIVE_CLICK else -1
     val tick = if (Build.VERSION.SDK_INT >= 30) VibrationEffect.Composition.PRIMITIVE_TICK else -1
@@ -100,17 +106,24 @@ internal class AppHaptics(context: Context) {
                     c.compose()
                 }
                 type == HapticType.ON_OFF || !v.hasAmplitudeControl() -> {
+                    // A motor that can only buzz rings on after it stops, so a short pulse or
+                    // pause is lost: each pulse at least 40 ms and each pause 60, longer than
+                    // the 20 to 50 ms Android's guidance says a motor rings on for.
                     val timings = ArrayList<Long>().apply { add(0) }
-                    pulses.forEach { p -> timings.add(p.ms); timings.add(p.gapAfter) }
+                    pulses.forEachIndexed { i, p ->
+                        timings.add(maxOf(p.ms, ON_OFF_MIN_PULSE_MS))
+                        timings.add(if (i == pulses.lastIndex) 0 else maxOf(p.gapAfter, ON_OFF_MIN_GAP_MS))
+                    }
                     VibrationEffect.createWaveform(timings.toLongArray(), -1)
                 }
                 else -> {
                     // Pulses, and haptic effects on phones without them.
                     val timings = ArrayList<Long>().apply { add(0) }
                     val amps = ArrayList<Int>().apply { add(0) }
-                    pulses.forEach { p ->
+                    // Pauses of 50 ms or more between pulses, as Android's guidance asks, so they're felt apart.
+                    pulses.forEachIndexed { i, p ->
                         timings.add(p.ms); amps.add((p.level * scale * 255).toInt().coerceIn(1, 255))
-                        timings.add(p.gapAfter); amps.add(0)
+                        timings.add(if (i == pulses.lastIndex) 0 else maxOf(p.gapAfter, PULSES_MIN_GAP_MS)); amps.add(0)
                     }
                     VibrationEffect.createWaveform(timings.toLongArray(), amps.toIntArray(), -1)
                 }

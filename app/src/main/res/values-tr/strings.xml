@@ -469,6 +469,7 @@
     <string name="haptic_type_effects">Dokunsal efektler</string>
     <string name="haptic_type_pulses">Darbeler</string>
     <string name="haptic_type_on_off">Açık ve kapalı</string>
+    <string name="setting_haptic_type_desc">Dokunsal efektler: telefonunda varsa kendi gümlemeleri, tıklamaları, girdapları, yükselişleri ve düşüşleri; yoksa darbeler. Darbeler: bu efektleri olmayan bir telefon için farklı güçte kısa darbeler. Aç ve kapat: yalnızca vızıldayabilen basit bir motor için, ayırt edilebilsinler diye her darbe daha uzun ve daha aralıklı.</string>
     <string name="setting_haptic_silent">Sessizde de titret</string>
     <string name="setting_sound_messages">Yeni mesajlar</string>
     <string name="setting_sound_mentions">Bahsedilmeler</string>

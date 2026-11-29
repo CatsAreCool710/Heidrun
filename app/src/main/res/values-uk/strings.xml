@@ -469,6 +469,7 @@
     <string name="haptic_type_effects">Тактильні ефекти</string>
     <string name="haptic_type_pulses">Імпульси</string>
     <string name="haptic_type_on_off">Увімк. і вимк.</string>
+    <string name="setting_haptic_type_desc">Тактильні ефекти: власні удари, клацання, завихрення, підйоми та спади телефона, де вони є; імпульси, де нема. Імпульси: короткі імпульси різної сили, для телефона без таких ефектів. Увімк. і вимк.: для простого мотора, що вміє лише дзижчати, кожен імпульс довший і далі від наступного, щоб їх розрізняти.</string>
     <string name="setting_haptic_silent">Вібрувати навіть у беззвучному режимі</string>
     <string name="setting_sound_messages">Нові повідомлення</string>
     <string name="setting_sound_mentions">Згадки</string>

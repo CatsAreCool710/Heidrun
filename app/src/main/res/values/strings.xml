@@ -469,6 +469,7 @@
     <string name="haptic_type_effects">Haptic effects</string>
     <string name="haptic_type_pulses">Pulses</string>
     <string name="haptic_type_on_off">On and off</string>
+    <string name="setting_haptic_type_desc">Haptic effects: your phone\'s own thuds, clicks, swirls, rises and falls, where it has them; pulses where it doesn\'t. Pulses: short pulses of different strengths, for a phone without those effects. On and off: for a simple motor that can only buzz, each pulse longer and further apart so they can be told apart.</string>
     <string name="setting_haptic_silent">Vibrate even on silent</string>
     <string name="setting_sound_messages">New messages</string>
     <string name="setting_sound_mentions">Mentions</string>

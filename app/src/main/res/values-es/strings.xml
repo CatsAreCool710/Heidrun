@@ -469,6 +469,7 @@
     <string name="haptic_type_effects">Efectos hápticos</string>
     <string name="haptic_type_pulses">Pulsos</string>
     <string name="haptic_type_on_off">Encendido y apagado</string>
+    <string name="setting_haptic_type_desc">Efectos hápticos: los golpes, clics, giros, subidas y bajadas propios del teléfono, donde los tiene; pulsos donde no. Pulsos: pulsos cortos de distinta fuerza, para un teléfono sin esos efectos. Encendido y apagado: para un motor sencillo que solo zumba, cada pulso más largo y más separado para distinguirlos.</string>
     <string name="setting_haptic_silent">Vibrar incluso en silencio</string>
     <string name="setting_sound_messages">Mensajes nuevos</string>
     <string name="setting_sound_mentions">Menciones</string>

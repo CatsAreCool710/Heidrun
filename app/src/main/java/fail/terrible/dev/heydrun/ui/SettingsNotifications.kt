@@ -368,6 +368,7 @@ if (s.appHapticsEnabled) {
             ),
             current = s.appHapticType,
         ) { v -> onUpdate { copy(appHapticType = v) } }
+        Text(stringResource(R.string.setting_haptic_type_desc), style = MaterialTheme.typography.bodySmall)
     }
     item(key = "app_haptic_strength") {
         VibrateIntensityPicker(current = s.appHapticStrength) { picked -> onUpdate { copy(appHapticStrength = picked) } }

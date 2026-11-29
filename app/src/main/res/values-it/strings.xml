@@ -469,6 +469,7 @@
     <string name="haptic_type_effects">Effetti aptici</string>
     <string name="haptic_type_pulses">Impulsi</string>
     <string name="haptic_type_on_off">Acceso e spento</string>
+    <string name="setting_haptic_type_desc">Effetti aptici: i colpi, clic, vortici, salite e discese propri del telefono, dove li ha; impulsi dove no. Impulsi: brevi impulsi di intensità diverse, per un telefono senza quegli effetti. Acceso e spento: per un motore semplice che sa solo ronzare, ogni impulso più lungo e più distanziato per distinguerli.</string>
     <string name="setting_haptic_silent">Vibra anche in silenzioso</string>
     <string name="setting_sound_messages">Nuovi messaggi</string>
     <string name="setting_sound_mentions">Menzioni</string>

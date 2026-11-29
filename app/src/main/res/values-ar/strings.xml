@@ -469,6 +469,7 @@
     <string name="haptic_type_effects">تأثيرات لمسية</string>
     <string name="haptic_type_pulses">نبضات</string>
     <string name="haptic_type_on_off">تشغيل وإيقاف</string>
+    <string name="setting_haptic_type_desc">تأثيرات اللمس: الدقات والنقرات والدوامات والصعود والهبوط الخاصة بهاتفك، حيث تتوفر؛ ونبضات حيث لا تتوفر. النبضات: نبضات قصيرة بقوى مختلفة، لهاتف بلا تلك التأثيرات. تشغيل وإيقاف: لمحرك بسيط لا يستطيع إلا الطنين، كل نبضة أطول وأبعد عن التالية ليمكن تمييزها.</string>
     <string name="setting_haptic_silent">الاهتزاز حتى في الوضع الصامت</string>
     <string name="setting_sound_messages">الرسائل الجديدة</string>
     <string name="setting_sound_mentions">الإشارات</string>

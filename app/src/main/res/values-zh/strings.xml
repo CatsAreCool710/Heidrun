@@ -469,6 +469,7 @@
     <string name="haptic_type_effects">触感效果</string>
     <string name="haptic_type_pulses">脉冲</string>
     <string name="haptic_type_on_off">开和关</string>
+    <string name="setting_haptic_type_desc">触感效果：在手机支持时使用其自带的重击、点击、旋转、上升和下降效果，不支持时使用脉冲。脉冲：强度不同的短脉冲，适合没有这些效果的手机。开和关：适合只能嗡嗡震动的简单马达，每个脉冲更长、间隔更大，便于区分。</string>
     <string name="setting_haptic_silent">静音时也振动</string>
     <string name="setting_sound_messages">新消息</string>
     <string name="setting_sound_mentions">提及</string>

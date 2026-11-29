@@ -469,6 +469,7 @@
     <string name="haptic_type_effects">Effets haptiques</string>
     <string name="haptic_type_pulses">Impulsions</string>
     <string name="haptic_type_on_off">Marche et arrêt</string>
+    <string name="setting_haptic_type_desc">Effets haptiques : les chocs, clics, tourbillons, montées et descentes propres au téléphone, s\'il les a ; des impulsions sinon. Impulsions : de courtes impulsions de forces différentes, pour un téléphone sans ces effets. Marche et arrêt : pour un moteur simple qui ne sait que vrombir, chaque impulsion plus longue et plus espacée pour les distinguer.</string>
     <string name="setting_haptic_silent">Vibrer même en silencieux</string>
     <string name="setting_sound_messages">Nouveaux messages</string>
     <string name="setting_sound_mentions">Mentions</string>

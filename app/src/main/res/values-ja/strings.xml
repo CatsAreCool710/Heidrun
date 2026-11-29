@@ -469,6 +469,7 @@
     <string name="haptic_type_effects">触覚エフェクト</string>
     <string name="haptic_type_pulses">パルス</string>
     <string name="haptic_type_on_off">オンとオフ</string>
+    <string name="setting_haptic_type_desc">触覚エフェクト: スマートフォンにあれば、その端末独自のドン、クリック、渦、上昇、下降を使い、なければパルスを使います。パルス: そうしたエフェクトのない端末向けに、強さの異なる短いパルス。オン・オフ: 振動しかできない簡易モーター向けに、各パルスを長く、間隔を広くして区別しやすくします。</string>
     <string name="setting_haptic_silent">マナーモードでもバイブ</string>
     <string name="setting_sound_messages">新しいメッセージ</string>
     <string name="setting_sound_mentions">メンション</string>

@@ -469,6 +469,7 @@
     <string name="haptic_type_effects">Haptische Effekte</string>
     <string name="haptic_type_pulses">Impulse</string>
     <string name="haptic_type_on_off">An und aus</string>
+    <string name="setting_haptic_type_desc">Haptische Effekte: die eigenen Schläge, Klicks, Wirbel, Anstiege und Abfälle deines Telefons, wo es sie hat, sonst Impulse. Impulse: kurze Impulse unterschiedlicher Stärke, für ein Telefon ohne diese Effekte. Ein und aus: für einen einfachen Motor, der nur brummen kann, jeder Impuls länger und mit mehr Abstand, damit man sie unterscheidet.</string>
     <string name="setting_haptic_silent">Auch im Lautlosmodus vibrieren</string>
     <string name="setting_sound_messages">Neue Nachrichten</string>
     <string name="setting_sound_mentions">Erwähnungen</string>

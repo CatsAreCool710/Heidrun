@@ -469,6 +469,7 @@
     <string name="haptic_type_effects">Haptische effecten</string>
     <string name="haptic_type_pulses">Pulsen</string>
     <string name="haptic_type_on_off">Aan en uit</string>
+    <string name="setting_haptic_type_desc">Haptische effecten: de eigen dreunen, klikken, draaiingen, stijgingen en dalingen van je telefoon, waar die ze heeft; pulsen waar niet. Pulsen: korte pulsen van verschillende sterkte, voor een telefoon zonder die effecten. Aan en uit: voor een eenvoudige motor die alleen kan zoemen, elke puls langer en verder uit elkaar zodat ze te onderscheiden zijn.</string>
     <string name="setting_haptic_silent">Ook in stille modus trillen</string>
     <string name="setting_sound_messages">Nieuwe berichten</string>
     <string name="setting_sound_mentions">Vermeldingen</string>

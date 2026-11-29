@@ -469,6 +469,7 @@
     <string name="haptic_type_effects">Efeitos hápticos</string>
     <string name="haptic_type_pulses">Pulsos</string>
     <string name="haptic_type_on_off">Liga e desliga</string>
+    <string name="setting_haptic_type_desc">Efeitos hápticos: as pancadas, cliques, rodopios, subidas e descidas do próprio telemóvel, onde os tem; impulsos onde não. Impulsos: impulsos curtos de forças diferentes, para um telemóvel sem esses efeitos. Ligar e desligar: para um motor simples que só sabe zumbir, cada impulso mais longo e mais afastado para se distinguirem.</string>
     <string name="setting_haptic_silent">Vibrar mesmo no silencioso</string>
     <string name="setting_sound_messages">Novas mensagens</string>
     <string name="setting_sound_mentions">Menções</string>

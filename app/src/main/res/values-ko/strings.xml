@@ -469,6 +469,7 @@
     <string name="haptic_type_effects">햅틱 효과</string>
     <string name="haptic_type_pulses">펄스</string>
     <string name="haptic_type_on_off">켜기와 끄기</string>
+    <string name="setting_haptic_type_desc">햅틱 효과: 휴대폰에 있으면 휴대폰 고유의 쿵, 클릭, 소용돌이, 상승, 하강을 쓰고, 없으면 펄스를 씁니다. 펄스: 그런 효과가 없는 휴대폰을 위한 세기가 다른 짧은 펄스. 켜기와 끄기: 윙윙거리기만 하는 단순한 모터를 위해 각 펄스를 길게, 간격을 넓게 해 구분되게 합니다.</string>
     <string name="setting_haptic_silent">무음일 때도 진동</string>
     <string name="setting_sound_messages">새 메시지</string>
     <string name="setting_sound_mentions">멘션</string>

@@ -419,15 +419,16 @@ internal val SOUND_GROUPS: List<Pair<Int, List<AppSound>>> = listOf(
 @androidx.compose.runtime.Composable
 private fun SoundPackButtons(onUpdate: (UiSettings.() -> UiSettings) -> Unit) {
     val ctx = androidx.compose.ui.platform.LocalContext.current
+    val res = androidx.compose.ui.platform.LocalResources.current
     val feedback = LocalFeedback.current
     val scope = rememberCoroutineScope()
     fun use(load: () -> Map<String, String>) {
         scope.launch {
             val found = withContext(Dispatchers.IO) { runCatching(load).getOrDefault(emptyMap()) }
-            if (found.isEmpty()) feedback(ctx.getString(R.string.sound_pack_none))
+            if (found.isEmpty()) feedback(res.getString(R.string.sound_pack_none))
             else {
                 onUpdate { copy(appSoundCustom = appSoundCustom + found) }
-                feedback(ctx.getString(R.string.sound_pack_set, found.size))
+                feedback(res.getString(R.string.sound_pack_set, found.size))
             }
         }
     }

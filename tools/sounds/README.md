@@ -21,7 +21,12 @@ To rebuild irssi-sound's, with SoX installed:
     sh tools/sounds/render_irssi_sounds.sh app/src/main/res/raw
     python tools/sounds/levels.py app/src/main/res/raw apply -14 -1 phone
 
-then render_heydrun_sounds.py again, as the second levels the whole folder.
+then level quit 4 dB below the rest, as irssi-sound plays it quieter and its overdriven roar
+sounds harsh on a phone speaker at full loudness, and render_heydrun_sounds.py again, as the
+second levels the whole folder:
+
+    mkdir q && mv app/src/main/res/raw/snd_quit.wav q/
+    python tools/sounds/levels.py q apply -18 -1 phone && mv q/snd_quit.wav app/src/main/res/raw/
 
 The first renders irssi-sound's sounds. Phone speakers play almost nothing below about 400 Hz,
 so the low ones (message, sent, mention, quit) are rendered with their sweep doubled two octaves

@@ -427,6 +427,13 @@
     <string name="setting_bg_sound_desc">Heydrun ekranda değilken bahsedilmeler, vurgu sözcükleri ve özel mesajlar için. Diğer uygulamalar gibi: zil modu ve Rahatsız Etmeyin karar verir, her ses Bildirim kategorilerinde ayarlanır. Heydrun\'ın ses düzeyinde: yukarıda seçilen ses düzeyinde çalar, erişilebilirlik ya da alarm ses düzeyiyle sessizde de duyarsınız.</string>
     <string name="setting_app_sounds">Uygulama içi sesler</string>
     <string name="setting_app_sounds_desc">Heydrun açıkken, bildirimlerin kapsamadığı şeyler için kısa sesler: ekrandaki konuşmadaki mesajlar, kendi mesajlarınız, bağlanma ve bağlantının kesilmesi.</string>
+    <string name="settings_cat_sounds_desc">Heydrun\'ın kendi sesleri ve titreşimleri, her olay için</string>
+    <string name="sound_group_messages">Mesajlar</string>
+    <string name="sound_group_private">Özel mesajlar ve bahsedilmeler</string>
+    <string name="sound_group_channel">Kanal olayları</string>
+    <string name="sound_group_you">Kanaldaki yerin</string>
+    <string name="sound_group_account">Servisler ve hesabın</string>
+    <string name="sound_group_network">Bağlantı, bildirim listesi ve dosyalar</string>
     <string name="setting_buffer_sounds">Mesaj ve olay sesleri</string>
     <string name="buffer_sounds_on_screen">Ekrandaki sohbet</string>
     <string name="buffer_sounds_current">Bulunduğun sohbet, arka planda da</string>

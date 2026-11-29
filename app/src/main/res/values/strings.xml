@@ -427,6 +427,13 @@
     <string name="setting_bg_sound_desc">For mentions, highlight words and private messages while Heydrun isn\'t on screen. Like other apps: your ringer and Do Not Disturb decide, and each sound is set in Notification categories. At Heydrun\'s sound volume: they play at the Sound volume above, so with the accessibility or alarm volume you hear them on silent too.</string>
     <string name="setting_app_sounds">In-app sounds</string>
     <string name="setting_app_sounds_desc">Short sounds while Heydrun is open, for what notifications don\'t cover: messages in the buffer on screen, your own messages, and connecting and disconnecting.</string>
+    <string name="settings_cat_sounds_desc">Heydrun\'s own sounds and vibrations, and each event\'s</string>
+    <string name="sound_group_messages">Messages</string>
+    <string name="sound_group_private">Private messages and mentions</string>
+    <string name="sound_group_channel">Channel events</string>
+    <string name="sound_group_you">Your place in a channel</string>
+    <string name="sound_group_account">Services and your account</string>
+    <string name="sound_group_network">Connection, notify list and files</string>
     <string name="setting_buffer_sounds">Sounds for messages and events</string>
     <string name="buffer_sounds_on_screen">The buffer on screen</string>
     <string name="buffer_sounds_current">The buffer you\'re in, even in the background</string>

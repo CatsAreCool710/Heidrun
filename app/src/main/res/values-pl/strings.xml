@@ -427,6 +427,13 @@
     <string name="setting_bg_sound_desc">Dla wzmianek, słów wyróżniających i prywatnych wiadomości, gdy Heydrun nie jest na ekranie. Jak inne aplikacje: decyduje tryb dzwonka i Nie przeszkadzać, a każdy dźwięk ustawisz w Kategoriach powiadomień. W głośności Heydrun: grają w głośności wybranej wyżej, więc z głośnością ułatwień dostępu lub alarmu słyszysz je też w trybie cichym.</string>
     <string name="setting_app_sounds">Dźwięki w aplikacji</string>
     <string name="setting_app_sounds_desc">Krótkie dźwięki przy otwartym Heydrun, dla tego, czego powiadomienia nie obejmują: wiadomości w rozmowie na ekranie, twoich własnych wiadomości oraz łączenia i rozłączania.</string>
+    <string name="settings_cat_sounds_desc">Własne dźwięki i wibracje Heydrun, dla każdego zdarzenia</string>
+    <string name="sound_group_messages">Wiadomości</string>
+    <string name="sound_group_private">Prywatne wiadomości i wzmianki</string>
+    <string name="sound_group_channel">Zdarzenia na kanale</string>
+    <string name="sound_group_you">Twoje miejsce na kanale</string>
+    <string name="sound_group_account">Usługi i twoje konto</string>
+    <string name="sound_group_network">Połączenie, lista powiadamiania i pliki</string>
     <string name="setting_buffer_sounds">Dźwięki wiadomości i zdarzeń</string>
     <string name="buffer_sounds_on_screen">Rozmowa na ekranie</string>
     <string name="buffer_sounds_current">Rozmowa, w której jesteś, także w tle</string>

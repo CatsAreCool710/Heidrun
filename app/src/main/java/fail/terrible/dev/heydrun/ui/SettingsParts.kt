@@ -33,6 +33,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.filled.ViewAgenda
 import androidx.compose.foundation.clickable
@@ -514,6 +515,7 @@ enum class SettingsCategory(
     HIGHLIGHTS(R.string.section_highlights, R.string.settings_cat_highlights_desc, Icons.Filled.AlternateEmail),
     IRC(R.string.section_irc, R.string.settings_cat_irc_desc, Icons.Filled.Dns),
     NOTIFICATIONS(R.string.section_notifications, R.string.settings_cat_notifications_desc, Icons.Filled.Notifications),
+    SOUNDS(R.string.setting_app_sounds, R.string.settings_cat_sounds_desc, Icons.AutoMirrored.Filled.VolumeUp),
     ACCESSIBILITY(R.string.section_accessibility, R.string.settings_cat_accessibility_desc, Icons.Filled.Accessibility),
     LOGGING(R.string.section_logging, R.string.settings_cat_logging_desc, Icons.AutoMirrored.Filled.Article),
     PRIVACY(R.string.section_privacy, R.string.settings_cat_privacy_desc, Icons.Filled.Lock),

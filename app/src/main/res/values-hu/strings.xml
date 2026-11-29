@@ -427,6 +427,13 @@
     <string name="setting_bg_sound_desc">Az említésekhez, kiemelő szavakhoz és privát üzenetekhez, amíg a Heydrun nincs a képernyőn. Mint más alkalmazások: a csengőmód és a Ne zavarjanak dönt, és minden hang az Értesítési kategóriákban állítható. A Heydrun hangerején: a fent választott hangerőn szólnak, így kisegítő vagy ébresztő hangerővel néma módban is hallod őket.</string>
     <string name="setting_app_sounds">Alkalmazáson belüli hangok</string>
     <string name="setting_app_sounds_desc">Rövid hangok, amíg a Heydrun nyitva van, arra, amit az értesítések nem jeleznek: a képernyőn lévő beszélgetés üzenetei, a saját üzeneteid, valamint a csatlakozás és a bontás.</string>
+    <string name="settings_cat_sounds_desc">A Heydrun saját hangjai és rezgései, eseményenként</string>
+    <string name="sound_group_messages">Üzenetek</string>
+    <string name="sound_group_private">Privát üzenetek és említések</string>
+    <string name="sound_group_channel">Csatornaesemények</string>
+    <string name="sound_group_you">A helyed egy csatornán</string>
+    <string name="sound_group_account">Szolgáltatások és a fiókod</string>
+    <string name="sound_group_network">Kapcsolat, értesítési lista és fájlok</string>
     <string name="setting_buffer_sounds">Üzenetek és események hangjai</string>
     <string name="buffer_sounds_on_screen">A képernyőn lévő beszélgetés</string>
     <string name="buffer_sounds_current">Az a beszélgetés, amelyikben vagy, a háttérben is</string>

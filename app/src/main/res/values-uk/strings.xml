@@ -427,6 +427,13 @@
     <string name="setting_bg_sound_desc">Для згадок, слів підсвічування та особистих повідомлень, коли Heydrun не на екрані. Як інші застосунки: вирішують режим дзвінка та «Не турбувати», а кожен звук налаштовується в категоріях сповіщень. На гучності Heydrun: звучать на гучності, вибраній вище, тож із гучністю спецможливостей чи будильника їх чути й у беззвучному режимі.</string>
     <string name="setting_app_sounds">Звуки в застосунку</string>
     <string name="setting_app_sounds_desc">Короткі звуки при відкритому Heydrun для того, про що не повідомляють сповіщення: повідомлення в розмові на екрані, ваші власні повідомлення, під\'єднання та від\'єднання.</string>
+    <string name="settings_cat_sounds_desc">Власні звуки й вібрації Heydrun для кожної події</string>
+    <string name="sound_group_messages">Повідомлення</string>
+    <string name="sound_group_private">Особисті повідомлення та згадки</string>
+    <string name="sound_group_channel">Події каналу</string>
+    <string name="sound_group_you">Ваше становище в каналі</string>
+    <string name="sound_group_account">Служби й ваш обліковий запис</string>
+    <string name="sound_group_network">З\'єднання, список сповіщень і файли</string>
     <string name="setting_buffer_sounds">Звуки повідомлень і подій</string>
     <string name="buffer_sounds_on_screen">Розмова на екрані</string>
     <string name="buffer_sounds_current">Розмова, у якій ви є, навіть у фоні</string>

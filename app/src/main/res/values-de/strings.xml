@@ -427,6 +427,13 @@
     <string name="setting_bg_sound_desc">Für Erwähnungen, Hervorhebungswörter und private Nachrichten, während Heydrun nicht angezeigt wird. Wie andere Apps: Klingelmodus und „Bitte nicht stören“ entscheiden, und jeder Ton wird in den Benachrichtigungskategorien eingestellt. In Heydruns Lautstärke: Sie spielen in der oben gewählten Lautstärke, mit Bedienungshilfen- oder Weckerlautstärke also auch im Lautlosmodus.</string>
     <string name="setting_app_sounds">Töne in der App</string>
     <string name="setting_app_sounds_desc">Kurze Töne, während Heydrun offen ist, für das, was Benachrichtigungen nicht abdecken: Nachrichten in der angezeigten Unterhaltung, deine eigenen Nachrichten sowie Verbinden und Trennen.</string>
+    <string name="settings_cat_sounds_desc">Heydruns eigene Töne und Vibrationen, für jedes Ereignis</string>
+    <string name="sound_group_messages">Nachrichten</string>
+    <string name="sound_group_private">Private Nachrichten und Erwähnungen</string>
+    <string name="sound_group_channel">Kanalereignisse</string>
+    <string name="sound_group_you">Deine Stellung in einem Kanal</string>
+    <string name="sound_group_account">Dienste und dein Konto</string>
+    <string name="sound_group_network">Verbindung, Benachrichtigungsliste und Dateien</string>
     <string name="setting_buffer_sounds">Töne für Nachrichten und Ereignisse</string>
     <string name="buffer_sounds_on_screen">Die Unterhaltung auf dem Bildschirm</string>
     <string name="buffer_sounds_current">Die Unterhaltung, in der du bist, auch im Hintergrund</string>

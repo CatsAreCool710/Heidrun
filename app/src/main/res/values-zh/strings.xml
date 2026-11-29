@@ -427,6 +427,13 @@
     <string name="setting_bg_sound_desc">用于 Heydrun 不在屏幕上时的提及、高亮词和私信。与其他应用相同：由铃声模式和勿扰模式决定，各声音在通知类别中设置。使用 Heydrun 的音量：按上方选择的音量播放，选无障碍或闹钟音量时静音也能听到。</string>
     <string name="setting_app_sounds">应用内声音</string>
     <string name="setting_app_sounds_desc">Heydrun 打开时用短促的声音提示通知不涵盖的内容：屏幕上对话中的消息、你自己的消息，以及连接和断开。</string>
+    <string name="settings_cat_sounds_desc">Heydrun 自己的声音和振动，按事件设置</string>
+    <string name="sound_group_messages">消息</string>
+    <string name="sound_group_private">私信和提及</string>
+    <string name="sound_group_channel">频道事件</string>
+    <string name="sound_group_you">你在频道中的身份</string>
+    <string name="sound_group_account">服务和你的账号</string>
+    <string name="sound_group_network">连接、通知列表和文件</string>
     <string name="setting_buffer_sounds">消息和事件的声音</string>
     <string name="buffer_sounds_on_screen">屏幕上的对话</string>
     <string name="buffer_sounds_current">你所在的对话（后台也算）</string>

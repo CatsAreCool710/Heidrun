@@ -427,6 +427,13 @@
     <string name="setting_bg_sound_desc">Pour les mentions, mots de surlignage et messages privés quand Heydrun n\'est pas à l\'écran. Comme les autres applis : la sonnerie et Ne pas déranger décident, et chaque son se règle dans Catégories de notifications. Au volume de Heydrun : ils jouent au volume choisi ci-dessus, donc avec le volume d\'accessibilité ou d\'alarme, vous les entendez aussi en silencieux.</string>
     <string name="setting_app_sounds">Sons dans l\'appli</string>
     <string name="setting_app_sounds_desc">Des sons brefs quand Heydrun est ouvert, pour ce que les notifications ne couvrent pas : les messages de la conversation affichée, vos propres messages, la connexion et la déconnexion.</string>
+    <string name="settings_cat_sounds_desc">Sons et vibrations de Heydrun, pour chaque événement</string>
+    <string name="sound_group_messages">Messages</string>
+    <string name="sound_group_private">Messages privés et mentions</string>
+    <string name="sound_group_channel">Événements des salons</string>
+    <string name="sound_group_you">Votre place dans un salon</string>
+    <string name="sound_group_account">Services et votre compte</string>
+    <string name="sound_group_network">Connexion, liste de suivi et fichiers</string>
     <string name="setting_buffer_sounds">Sons des messages et événements</string>
     <string name="buffer_sounds_on_screen">La conversation à l\'écran</string>
     <string name="buffer_sounds_current">La conversation où vous êtes, même en arrière-plan</string>

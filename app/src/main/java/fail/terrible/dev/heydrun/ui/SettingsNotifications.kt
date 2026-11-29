@@ -275,7 +275,21 @@ if (s.vibrateOnHighlight) {
         }
     }
 }
-item(key = "notif_group_in_app") { SettingsSubheading(stringResource(R.string.notif_group_in_app)) }
+
+}
+
+/**
+ * The In-app sounds category: Heydrun's own sounds and vibrations, which buffers sound and
+ * whether they play in the background, then each event's sound under a heading for its kind.
+ */
+internal fun LazyListScope.soundSettings(
+    s: UiSettings,
+    onUpdate: (UiSettings.() -> UiSettings) -> Unit,
+    onePage: Boolean,
+    onPreviewSound: (AppSound) -> Unit,
+    onPreviewHaptic: (AppSound) -> Unit,
+) {
+if (onePage) item(key = "hdr_SOUNDS") { OnePageHeader(SettingsCategory.SOUNDS) }
 item(key = "app_sounds") {
     Column(Modifier.fillMaxWidth()) {
         SettingToggle(stringResource(R.string.setting_app_sounds), s.appSoundsEnabled, description = stringResource(R.string.setting_app_sounds_desc)) {
@@ -356,14 +370,40 @@ if (s.appHapticsEnabled) {
     }
 }
 if (s.appSoundsEnabled || s.appHapticsEnabled) {
-    // A switch per kind of sound, each with Play and Change. Keys are the setting
-    // names, which are unique.
-    for (snd in AppSound.toggles) {
-        item(key = "app_sound_" + snd.toggle) { SoundRow(snd, s, onUpdate, onPreviewSound, onPreviewHaptic) }
+    // A switch per kind of sound, each with Play and Change, under a heading for its kind. Keys
+    // are the setting names, which are unique.
+    for ((group, sounds) in SOUND_GROUPS) {
+        item(key = "sound_group_$group") { SettingsSubheading(stringResource(group)) }
+        for (snd in sounds) {
+            item(key = "app_sound_" + snd.toggle) { SoundRow(snd, s, onUpdate, onPreviewSound, onPreviewHaptic) }
+        }
     }
 }
-
 }
+
+/** Each event's sound, by kind, in the order the In-app sounds page lists them. */
+internal val SOUND_GROUPS: List<Pair<Int, List<AppSound>>> = listOf(
+    R.string.sound_group_messages to listOf(
+        AppSound.MESSAGE, AppSound.OWN_MESSAGE, AppSound.ACTION, AppSound.OWN_ACTION, AppSound.NOTICE, AppSound.OWN_NOTICE,
+    ),
+    R.string.sound_group_private to listOf(
+        AppSound.PRIVATE, AppSound.OWN_PRIVATE, AppSound.MENTION, AppSound.HIGHLIGHT, AppSound.REACTED,
+        AppSound.OWN_REACTION, AppSound.TYPING,
+    ),
+    R.string.sound_group_channel to listOf(
+        AppSound.JOIN, AppSound.PART, AppSound.QUIT, AppSound.NICK, AppSound.TOPIC, AppSound.NETSPLIT, AppSound.KNOCK,
+    ),
+    R.string.sound_group_you to listOf(
+        AppSound.OP, AppSound.DEOP, AppSound.VOICE, AppSound.DEVOICE, AppSound.KICKED, AppSound.BANNED,
+        AppSound.LOCKED, AppSound.INVITE,
+    ),
+    R.string.sound_group_account to listOf(
+        AppSound.IDENTIFY, AppSound.IDENTIFIED, AppSound.IDENTIFY_FAILED, AppSound.MEMO,
+    ),
+    R.string.sound_group_network to listOf(
+        AppSound.CONNECTED, AppSound.DISCONNECTED, AppSound.NOTIFY_ONLINE, AppSound.NOTIFY_OFFLINE, AppSound.DCC_OFFER,
+    ),
+)
 
 /**
  * Turns every event's sound, or every event's vibration, on or off at once. Each says what it

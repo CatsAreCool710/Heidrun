@@ -497,6 +497,10 @@ fun SettingsScreen(
                 notificationSettings(state, s, ctx, onUpdate, onePage, onPreviewSound, onPreviewHaptic, onPreviewHighlightVibration)
             }
 
+            if (onePage || current == SettingsCategory.SOUNDS) {
+                soundSettings(s, onUpdate, onePage, onPreviewSound, onPreviewHaptic)
+            }
+
             if (onePage || current == SettingsCategory.ACCESSIBILITY) {
                 accessibilitySettings(state, s, ctx, onUpdate, onePage)
             }

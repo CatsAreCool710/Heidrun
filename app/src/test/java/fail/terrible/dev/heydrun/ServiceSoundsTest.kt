@@ -19,6 +19,7 @@
 
 package fail.terrible.dev.heydrun
 
+import fail.terrible.dev.heydrun.ui.SOUND_GROUPS
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -48,6 +49,13 @@ class ServiceSoundsTest {
     fun othersNoticesHaveNone() {
         assertNull(serviceNoticeSound("bob", "You are now identified"))
         assertNull(serviceNoticeSound("ChanServ", "This nickname is registered"))
+    }
+
+    @Test
+    fun theSoundsPageListsEverySoundOnce() {
+        val listed = SOUND_GROUPS.flatMap { it.second }
+        assertEquals("listed twice", listed.size, listed.toSet().size)
+        assertEquals("missing", AppSound.toggles.toSet() - listed.toSet(), emptySet<AppSound>())
     }
 
     @Test

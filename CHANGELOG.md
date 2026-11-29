@@ -8,6 +8,7 @@ All notable changes to Heydrun are documented here, including HexDroid's history
 - Caps Lock check, on by default: after a message sent all in capitals, Heydrun asks whether Caps Lock is on.
 
 ### IRC
+- BitlBee: typing works both ways with your IM contacts, as BitlBee's own TYPING messages, once `typing_notice` is on in BitlBee, directly or through ZNC; and `/bitlbee <command>` sends to its root, with its commands suggested as you type.
 - Variables, as in irssi, in your own CTCP replies, quit, part and away messages, and aliases: irssi's `$J` for the version, `$N`, `$Y` and `$Z`, and your phone's, such as `$model`, `$battery`, `$network` and `$screenreader`. None needs a new permission, and each is sent only where you put it.
 - /sysinfo has new parts: `chip`, `display`, `software` (security patch, kernel and language), `network` and `screenreader`; the usual line is unchanged.
 

@@ -225,6 +225,7 @@ These are Heydrun's own shortcuts. Each sends the rest of the line to the bounce
 | Command | What it does |
 | --- | --- |
 | `/znc <command>` | Send a command to ZNC's *status, as `/msg *status <command>` does |
+| `/bitlbee <command>` | Send a command to BitlBee's root, as typing it in `&bitlbee` does, such as `/bitlbee account on` or `/bitlbee set typing_notice true`; its commands are suggested as you type |
 | `/playback <command>` | Send a command to ZNC's playback module, `*playback` |
 | `/controlpanel <command>` | Send a command to ZNC's controlpanel module, `*controlpanel`. `/cp` for short |
 | `/bouncerserv <command>` | Send a command to soju's BouncerServ |

@@ -36,7 +36,7 @@ Heydrun is built and tested with TalkBack, for screen reader and braille users f
 - Nick completion with Tab, and command suggestions as you type `/`.
 - Your own commands, with custom aliases.
 - Ask before sending long pastes, with the option to upload them to a paste site.
-- Typing indicators and read receipts, both optional, and your own CTCP VERSION and USERINFO replies, as in irssi.
+- Typing indicators and read receipts, both optional, with BitlBee's contacts too, and your own CTCP VERSION and USERINFO replies, as in irssi.
 - Image and video previews, and web page titles, when you turn them on.
 - mIRC and ANSI colours, and text art that fits on screen.
 

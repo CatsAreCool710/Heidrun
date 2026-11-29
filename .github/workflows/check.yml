@@ -1,12 +1,12 @@
 name: Check
 
 # Unit tests, lint, and a debug build with the instrumented tests compiled, for every push and pull
-# request. dev.yml and build.yml run it first, so nothing that fails it is published.
+# request. dev.yml and build.yml run it alongside the signed build, and publish nothing that fails it.
 
 on:
   push:
-    # dev.yml and build.yml run it for dev and for release tags.
-    branches-ignore: [dev]
+    # dev.yml and build.yml run it for dev and main.
+    branches-ignore: [dev, main]
     tags-ignore: ['**']
   pull_request:
   workflow_call:
@@ -48,8 +48,11 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      # Caches Gradle and validates the wrapper jar's checksum.
+      # Caches Gradle and validates the wrapper jar's checksum. By default the cache is saved only on
+      # the default branch; dev saves its own too.
       - uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-read-only: ${{ github.ref != 'refs/heads/main' && github.ref != 'refs/heads/dev' }}
 
       - name: Run ${{ matrix.tasks }}
         run: ./gradlew ${{ matrix.tasks }} --console=plain

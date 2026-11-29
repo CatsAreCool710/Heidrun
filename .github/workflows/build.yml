@@ -1,95 +1,109 @@
 name: Build Release APK
 
-# A tag v<version> on main builds the stable release, once check.yml passes, with the signed APK
-# as its file.
+# main holds only released versions. A push to main whose version (baseVersionName in
+# app/build.gradle.kts) isn't released yet publishes it: tag v<version>, the signed APK, and that
+# version's section of CHANGELOG.md as the notes, once check.yml passes. A push whose version is
+# already released, such as a fix to the README, publishes nothing.
 
 on:
   push:
-    tags:
-      - 'v*'
-      # Dev pre-releases (v1.8.0-dev.N) are published by dev.yml, never as stable releases.
-      - '!v*-dev.*'
+    branches:
+      - main
   workflow_dispatch:
+
+concurrency:
+  # One release at a time, and never cancelled part way.
+  group: release
+  cancel-in-progress: false
 
 permissions:
   contents: read
 
 jobs:
+  version:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      release: ${{ steps.version.outputs.release }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(sed -n 's/^val baseVersionName = "\(.*\)"$/\1/p' app/build.gradle.kts)
+          if [ -z "$VERSION" ]; then
+            echo "baseVersionName wasn't found in app/build.gradle.kts." >&2
+            exit 1
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          if [ "$GITHUB_REF" != "refs/heads/main" ]; then
+            echo "Releases are made only from main, not $GITHUB_REF_NAME."
+            echo "release=false" >> "$GITHUB_OUTPUT"
+          elif gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v$VERSION" > /dev/null 2>&1; then
+            echo "v$VERSION is already released, so there's nothing to publish."
+            echo "release=false" >> "$GITHUB_OUTPUT"
+          elif ! grep -q "^## \[$VERSION\]" CHANGELOG.md; then
+            echo "CHANGELOG.md has no section for $VERSION, \"## [$VERSION] <date>\"." >&2
+            exit 1
+          else
+            echo "Releasing v$VERSION."
+            echo "release=true" >> "$GITHUB_OUTPUT"
+          fi
+
   check:
+    needs: version
+    if: needs.version.outputs.release == 'true'
     uses: ./.github/workflows/check.yml
 
-  build:
-    needs: check
+  apk:
+    needs: version
+    if: needs.version.outputs.release == 'true'
+    uses: ./.github/workflows/apk.yml
+    secrets: inherit
+
+  publish:
+    needs: [version, check, apk]
     runs-on: ubuntu-latest
     permissions:
       contents: write
     env:
-      # SHA-256 of Heydrun's signing certificate, a repository variable. When set, a build signed
-      # with any other key isn't published.
-      HEYDRUN_CERT_SHA256: ${{ vars.HEYDRUN_CERT_SHA256 }}
+      VERSION: ${{ needs.version.outputs.version }}
     steps:
       - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v8
         with:
-          # The full history: the version code is the number of commits.
-          fetch-depth: 0
+          name: apk
 
-      - uses: actions/setup-java@v6
-        with:
-          distribution: temurin
-          java-version: 21
-
-      - uses: gradle/actions/setup-gradle@v6
-
-      - name: Check the release version
-        if: startsWith(github.ref, 'refs/tags/v')
-        run: |
-          VERSION=$(./gradlew -q :app:printVersionName | tail -n 1)
-          if [ "v$VERSION" != "$GITHUB_REF_NAME" ]; then
-            echo "The tag is $GITHUB_REF_NAME, but the app's version is $VERSION." >&2
-            exit 1
-          fi
-
-      - name: Install the signing key
+      - name: Check the APK's version
         env:
-          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          BUILT: ${{ needs.apk.outputs.version }}
         run: |
-          if [ -z "$KEYSTORE_BASE64" ]; then
-            echo "The KEYSTORE_BASE64 secret is missing, so the build can't be signed and published." >&2
-            exit 1
-          fi
-          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release.keystore"
-
-      - name: Build the release APK
-        env:
-          KEYSTORE_FILE: ${{ runner.temp }}/release.keystore
-          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-        run: ./gradlew :app:assembleRelease --no-build-cache --console=plain
-
-      - name: Remove the signing key
-        if: always()
-        run: rm -f "$RUNNER_TEMP/release.keystore"
-
-      - name: Check the signing key
-        if: env.HEYDRUN_CERT_SHA256 != ''
-        run: |
-          apksigner=$(ls -d "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -n 1)
-          certs=$("$apksigner" verify --print-certs app/build/outputs/apk/release/app-release.apk)
-          if ! grep -qi "certificate SHA-256 digest: $HEYDRUN_CERT_SHA256" <<< "$certs"; then
-            echo "$certs" >&2
-            echo "The APK isn't signed with Heydrun's key, so it isn't published." >&2
+          if [ "$BUILT" != "$VERSION" ] || [ ! -f "heydrun-v$VERSION.apk" ]; then
+            echo "The APK is version $BUILT, but main's version is $VERSION." >&2
             exit 1
           fi
 
-      - name: Name the APK
+      - name: Take the notes from the changelog
         run: |
-          VERSION=$(./gradlew -q :app:printVersionName | tail -n 1)
-          mv app/build/outputs/apk/release/app-release.apk "heydrun-v$VERSION.apk"
+          awk -v v="$VERSION" '
+            index($0, "## [" v "]") == 1 { on = 1; next }
+            on && /^## \[/ { exit }
+            on { print }
+          ' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          if [ ! -s "$RUNNER_TEMP/notes.md" ]; then
+            echo "CHANGELOG.md's section for $VERSION is empty." >&2
+            exit 1
+          fi
 
-      - name: Create release
-        if: startsWith(github.ref, 'refs/tags/v')
+      - name: Publish the release
         uses: softprops/action-gh-release@v3
         with:
+          tag_name: v${{ env.VERSION }}
+          target_commitish: ${{ github.sha }}
+          name: Heydrun ${{ env.VERSION }}
+          make_latest: true
           files: heydrun-v*.apk
-          generate_release_notes: true
+          body_path: ${{ runner.temp }}/notes.md

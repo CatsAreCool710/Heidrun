@@ -172,6 +172,10 @@ If software made with AI isn't for you, that's completely fine, and no hard feel
 
 ---
 
+## Support
+
+Ask in #heydrun on irc.stormux.org (port 6697, TLS). Stormux is first in Heydrun's network list and joins #heydrun for you. Bugs and feature requests are welcome [on GitHub](https://github.com/CatsAreCool710/Heydrun/issues) too.
+
 ## Contributing
 
 Bug reports, translations and pull requests are welcome, especially from screen reader and braille users. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to report a bug, build Heydrun and make a change, and everyone taking part follows the [code of conduct](CODE_OF_CONDUCT.md). AI coding agents also have [AGENTS.md](AGENTS.md).

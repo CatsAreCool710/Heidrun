@@ -16,7 +16,7 @@ Heydrun is built and tested with TalkBack, for screen reader and braille users f
 ## Networks
 
 - Connect to several networks at once. Each has its own nick, login, channels and settings.
-- Stormux is set up already, along with other popular networks.
+- Stormux, home of Heydrun's support channel, is set up already, along with other popular networks.
 - Log in with SASL: PLAIN, SCRAM-SHA-256, SCRAM-SHA-512, EXTERNAL, which uses a client certificate, or an ECDSA key kept on the phone (ECDSA-NIST256P-CHALLENGE). Heydrun can make a certificate for each network.
 - Connect through a SOCKS proxy or Tor, including .onion addresses.
 - Use a ZNC or soju bouncer, with history replay and a separate history for each device. With soju, manage its networks from the app, load older messages, and keep your read position and mutes in step across devices; Ergo servers can keep you always on without a bouncer. With ZNC, choose per network whether to play back missed messages, everything ZNC kept, or neither; queries are played back too, your messages from other devices show up, and buffextras' joins and parts show as events. See [Using ZNC](znc.md), [Using soju](soju.md) and [Using Ergo](ergo.md).

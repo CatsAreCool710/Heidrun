@@ -2,7 +2,7 @@
 
 Heydrun is built to be used with TalkBack and other Android screen readers. This page covers what works differently from a sighted user's description of the app.
 
-If something here doesn't work with your screen reader, please [report it on GitHub](https://github.com/CatsAreCool710/Heydrun/issues). Say which screen reader and Android version you use.
+If something here doesn't work with your screen reader, please tell us in #heydrun on irc.stormux.org, or [report it on GitHub](https://github.com/CatsAreCool710/Heydrun/issues). Say which screen reader and Android version you use.
 
 ## Messages
 

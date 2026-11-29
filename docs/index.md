@@ -38,6 +38,8 @@ If software made with AI isn't for you, that's completely fine, and no hard feel
 
 ## Getting help
 
+Join #heydrun on irc.stormux.org (port 6697, TLS). Heydrun has it in its network list as Stormux.
+
 [Report problems on GitHub](https://github.com/CatsAreCool710/Heydrun/issues). If something doesn't work with your screen reader, say which screen reader and Android version you use.
 
 ## License

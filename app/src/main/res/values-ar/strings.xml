@@ -574,7 +574,7 @@
     <string name="networks_edit">تعديل</string>
     <string name="networks_add">إضافة شبكة</string>
     <string name="networks_empty_title">لا توجد شبكات بعد</string>
-    <string name="networks_empty_body">أضف شبكة للبدء.</string>
+    <string name="networks_empty_body">أضف شبكة للبدء. Stormux محطة أولى جيدة: فيها قناة دعم Heydrun‏ #heydrun.</string>
     <string name="networks_auto_connect">الاتصال التلقائي</string>
     <string name="network_edit_title">تعديل الشبكة</string>
     <string name="network_name">الاسم</string>
@@ -622,6 +622,10 @@
     <string name="tour_dcc_body">فعّل DCC لإرسال واستقبال الملفات مباشرةً بين المستخدمين. إذا كنت خلف موجّه، فإن DCC السلبي يتجنب متاعب توجيه المنافذ. ‏SDCC مدعوم أيضاً.</string>
     <string name="tour_send_file_title">إرسال ملف</string>
     <string name="tour_send_file_body">أدخل اللقب المستهدف، ثم اختر ملفاً من التخزين. تصل عروض DCC الواردة هنا أيضاً، اقبلها أو ارفضها من الإشعارات.</string>
+    <string name="tour_support_title">تحتاج إلى مساعدة؟</string>
+    <string name="tour_support_body">اتصل بـ Stormux وانضم إلى ‎#heydrun للدعم أو طلبات الميزات أو مجرد الدردشة مع مستخدمي Heydrun الآخرين.</string>
+    <string name="tour_support_fallback">Stormux ليست في قائمتك بعد: اضغط على إضافة Stormux لإضافتها، ثم اتصل وانضم إلى ‎#heydrun للدعم.</string>
+    <string name="tour_support_action">إضافة Stormux</string>
     <string name="tour_replay_title">إعادة تشغيل الجولة</string>
     <string name="tour_replay_body">يمكنك تشغيل الجولة التعريفية مجدداً في أي وقت من الإعدادات، ضمن الجولة التعريفية. اختر تم للإنهاء.</string>
     <string name="tour_a11y_title">قارئات الشاشة ولوحات المفاتيح</string>
@@ -1243,6 +1247,7 @@
     <string name="about_doc_changelog">سجل التغييرات</string>
     <string name="about_doc_changelog_desc">ملاحظات الإصدار والميزات الجديدة وإصلاحات الأخطاء وتحديثات الأمان.</string>
     <string name="about_help_title">تحتاج مساعدة؟</string>
+    <string name="about_join_support_channel">الانضمام إلى قناة الدعم</string>
     <string name="about_report_issue">الإبلاغ عن مشكلة</string>
     <string name="about_report_issue_desc">الأخطاء وطلبات الميزات على GitHub.</string>
     <string name="about_privacy_policy">سياسة الخصوصية</string>

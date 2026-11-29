@@ -2,7 +2,7 @@
 
 Heydrun is made for people who are often left out of software. Its community should be a place where everyone can take part, whatever their disability, age, background, identity or experience.
 
-This applies to the issue tracker, pull requests, and anywhere else you speak for the project.
+This applies to the issue tracker, pull requests, #heydrun at irc.stormux.org, and anywhere else you speak for the project.
 
 ## What we expect
 
@@ -23,7 +23,7 @@ This applies to the issue tracker, pull requests, and anywhere else you speak fo
 
 ## Reporting
 
-If someone's behaviour worries you, open an issue asking the maintainer to contact you privately, without the details, and tell them once they do. For something posted on GitHub, you can also use GitHub's Report content. Reports are kept as private as possible. You don't need proof, and you won't be blamed for reporting in good faith.
+If someone's behaviour worries you, ask on #heydrun at irc.stormux.org to reach the maintainer and tell them in a private message, or open an issue asking the maintainer to contact you privately, without the details, and tell them once they do. For something posted on GitHub, you can also use GitHub's Report content. Reports are kept as private as possible. You don't need proof, and you won't be blamed for reporting in good faith.
 
 ## What happens
 

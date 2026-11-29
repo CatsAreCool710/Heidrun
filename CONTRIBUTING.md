@@ -6,7 +6,7 @@ By taking part, you agree to follow the [code of conduct](CODE_OF_CONDUCT.md).
 
 ## Reporting a bug
 
-Open an issue. Please include:
+Open an issue, or ask on #heydrun at irc.stormux.org. Please include:
 
 - Your phone's model and Android version
 - Your screen reader and its version, if you use one, and whether you use a braille display

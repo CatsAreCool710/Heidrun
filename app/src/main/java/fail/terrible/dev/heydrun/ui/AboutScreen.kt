@@ -97,9 +97,11 @@ private val CARD_BG = Color(0xFF171B21)
 private val CONTENT_MAX_WIDTH = 420.dp
 
 /*
- * Fixed links: Heydrun's website
+ * Fixed links: the support channel and Heydrun's website
  *
  */
+private const val SUPPORT_IRC_URL = "ircs://irc.stormux.org:6697/heydrun"
+private const val SUPPORT_CHANNEL_LABEL = "#heydrun on irc.stormux.org"
 private const val WEBSITE_LABEL = "dev.terrible.fail/heydrun"
 private const val AUTHOR_NAME = "Terrible Fail"
 private const val AUTHOR_URL = "https://dev.terrible.fail"
@@ -324,6 +326,16 @@ private fun AboutContent(ctx: Context, website: String, sourceUrl: String, onDeb
 
     // Support
     AboutCard(accent, stringResource(R.string.about_help_title)) {
+        PrimaryButton(
+            label = stringResource(R.string.about_join_support_channel),
+            accent = accent,
+        ) { openUrl(ctx, SUPPORT_IRC_URL) }
+        Text(
+            SUPPORT_CHANNEL_LABEL,
+            style = MaterialTheme.typography.labelMedium,
+            color = Color.White.copy(alpha = 0.7f),
+        )
+        HorizontalDivider(color = Color.White.copy(alpha = 0.06f))
         LinkRow(
             title = stringResource(R.string.about_report_issue),
             subtitle = stringResource(R.string.about_report_issue_desc),

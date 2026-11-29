@@ -47,13 +47,19 @@ With Server type at IRC server, Heydrun uses Missed messages whenever the module
 
 Played-back lines are shown with the times ZNC kept for them.
 
+Closing a private message clears ZNC's copy of it too, as Textual does, so playback doesn't bring it back the next time you connect. That's for all your clients.
+
 ### buffextras
 
 ZNC's buffextras module keeps joins, parts, quits, kicks, nick changes, topics and modes in a channel's buffer, as lines from `*buffextras`. Heydrun shows them as those events, grouped, sounded and hidden like any other, rather than as messages. A ZNC set to another language words them differently, and those are shown as they come.
 
 ## Client ID
 
-With a **Client ID**, such as `phone`, ZNC logs this device in as `alice@phone/libera`. ZNC itself doesn't keep separate buffers per device, but some modules use the name, such as clientbuffer, which keeps each device's place apart. Such a module needs the client added on ZNC first; see the module's own instructions. Leave Client ID blank to share one place with your other clients.
+With a **Client ID**, such as `phone`, ZNC logs this device in as `alice@phone/libera`. ZNC itself doesn't keep separate buffers per device, but some modules use the name, such as clientbuffer, which keeps each device's place apart. Leave Client ID blank to share one place with your other clients.
+
+clientbuffer isn't part of ZNC; the maintained version is [CyberShadow's](https://github.com/CyberShadow/znc-clientbuffer). Once it's loaded, a client without a Client ID it knows gets no backlog at all, Heydrun's playback included, so give every client one first: Heydrun in Client ID, and another client in its login name, such as `alice@irssi/libera`. Loading it with `/znc LoadMod clientbuffer autoadd` adds each Client ID the first time that client connects.
+
+## Sharing ZNC with other clients
 
 Heydrun sends its own commands to ZNC's modules, such as asking for playback or setting up push, with ZNC's `ZNC` command rather than as a message to `*playback` or `*push`, so they don't open a query in your other clients, such as irssi. Commands you type, such as `/znc`, are sent as messages, as you typed them.
 

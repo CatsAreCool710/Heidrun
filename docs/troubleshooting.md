@@ -31,7 +31,7 @@ If your server supports it, Push notifications can tell you about messages witho
 
 ## My nick is taken
 
-Heydrun connects with your Alternate nick instead. If Regain primary nick is on, it keeps trying to switch back for a few minutes.
+Heydrun connects with your Alternate nick instead. If Regain primary nick is on, it keeps trying to switch back for a few minutes, except through a bouncer, which keeps the nick itself.
 
 If the nick is yours and registered, someone, or an old connection of yours, may be using it. Use `/ns GHOST nick password` or `/ns RECOVER nick password`, depending on the network's services.
 

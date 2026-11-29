@@ -81,7 +81,7 @@ A reply to one of your messages counts as a mention too, with or without your ni
   - **Message length in ZNC push**: shown with the message text on. How much of a message ZNC sends, 300 characters by default, from 50 to 1000. Choose Set up push notifications again after changing it.
 - **Load ZNC's controlpanel module without asking**: off by default. Heydrun uses ZNC's controlpanel module to add, change and delete networks and servers; when it isn't loaded, Heydrun asks before loading it, with **Don't ask again**. With this on, it loads it without asking.
 - **Rejoin on kick**: rejoins a channel after you're kicked. A second kick within 60 seconds isn't rejoined.
-- **Regain primary nick**: if your nick was taken when you connected, keeps trying to get it back for a few minutes.
+- **Regain primary nick**: if your nick was taken when you connected, keeps trying to get it back for a few minutes. Not through a bouncer, which keeps the nick itself.
 
 ## Notifications
 
@@ -217,7 +217,7 @@ Each person in the nicklist, and a nick tapped in the chat, also has **Let throu
 
 ## Network options
 
-Each network has its own settings. Choose Edit on a network to change them.
+Each network has its own settings. Choose Edit on a network to change them. On a phone the settings are in sections: choose one to open it, and the button at the top, Back, returns to the list of sections. On the list, Cancel leaves without saving, and asks "Discard changes?" first if you've changed anything; Save keeps them.
 
 - **Connection**: Network name, Host, Port, Use TLS and Server type (see [Bouncers](#bouncers)).
 - **Identity**: Nickname, Alternate nick, Username (ident) and Real name.

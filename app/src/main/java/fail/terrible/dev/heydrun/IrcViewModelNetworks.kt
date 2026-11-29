@@ -178,9 +178,17 @@ internal fun IrcViewModel.deviceVar(name: String): String? = runCatching {
         "uptime" -> fmtUptime(SystemClock.elapsedRealtime())
         "network" -> networkKind()
         "screenreader" -> screenReaderName()
-        else -> sysinfoValue(name)
+        else -> sysinfoValue(name) ?: nowPlayingVar(name)
     }
 }.getOrNull()?.trim()?.takeIf { it.isNotEmpty() }
+
+/** What's playing, as a variable: $track, $artist, $output and the rest, $playstate for /np's {state}. */
+internal fun IrcViewModel.nowPlayingVar(name: String): String? {
+    val key = if (name == "playstate") "state" else name
+    if (key !in NowPlayingReader.PLACEHOLDERS) return null
+    val np = NowPlayingReader.current(appContext) ?: return null
+    return NowPlayingReader.values(np)[key]?.takeIf { it.isNotBlank() }
+}
 
 /** The chip by maker and model, from Android 12; before it, the hardware name the build gives. */
 private fun chipName(): String =

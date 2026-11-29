@@ -2494,7 +2494,7 @@
     <string name="np_no_access">A /np-nek szüksége van az Android értesítés-hozzáférésére, hogy lássa, mi szól. Engedélyezd: Beállítások, Adatvédelem, Engedélyek áttekintése, Most szól.</string>
     <string name="np_nothing">Semmi sem szól.</string>
     <string name="setting_np_format">Most szól formátuma (/np)</string>
-    <string name="setting_np_format_desc">Amit a /np küld. A részek: {track} (előadó - cím), {title}, {artist}, {album} és {player}, a lejátszó alkalmazás. Kezdd /me-vel, hogy cselekvésként küldje. Üresen: /me is listening to {track}.</string>
+    <string name="setting_np_format_desc">Amit a /np küld. A {track} előadó - cím; a többi: {title}, {artist}, {album}, {albumartist}, {genre}, {year}, {tracknumber}, {disc}, {composer}, {show}, {length}, {position}, {remaining}, {progress}, {state}, {speed}, {player}, a lejátszó alkalmazás, {output}, ahol szól, {volume} és {link}. A lejátszó által nem adott rész kimarad, a zárójeleivel együtt. Kezdd /me-vel, hogy cselekvésként küldje. Üresen /me is listening to {track}.</string>
     <string name="perm_np_title">Most szól (nem kötelező)</string>
     <string name="perm_np_desc">Lehetővé teszi, hogy a /np elküldje a szóló zenét vagy podcastot. Az Android ezt értesítés-hozzáférésnek hívja; a Heydrun csak arra használja, hogy a /np beírásakor lássa, mi szól, és semmit sem tart meg más alkalmazások értesítéseiből. Ha az Android szerint a beállítás korlátozott, nyisd meg a Heydrun alkalmazásadatait, válaszd a További lehetőségeket, majd a Korlátozott beállítások engedélyezését.</string>
     <string name="perm_allow_np">Most szól engedélyezése</string>

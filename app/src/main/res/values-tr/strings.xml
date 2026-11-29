@@ -2494,7 +2494,7 @@
     <string name="np_no_access">/np\'nin neyin çaldığını görmesi için Android bildirim erişimi gerekir. Ayarlar, Gizlilik, İzinleri gözden geçir, Şimdi çalıyor bölümünden izin verin.</string>
     <string name="np_nothing">Hiçbir şey çalmıyor.</string>
     <string name="setting_np_format">Şimdi çalıyor biçimi (/np)</string>
-    <string name="setting_np_format_desc">/np\'nin gönderdiği. Bölümler: {track} (sanatçı - başlık), {title}, {artist}, {album} ve çalan uygulama {player}. Eylem olarak göndermek için /me ile başlayın. Boş: /me is listening to {track}.</string>
+    <string name="setting_np_format_desc">/np\'nin gönderdiği. {track} sanatçı - başlıktır; diğerleri {title}, {artist}, {album}, {albumartist}, {genre}, {year}, {tracknumber}, {disc}, {composer}, {show}, {length}, {position}, {remaining}, {progress}, {state}, {speed}, çalan uygulama {player}, duyulduğu yer {output}, {volume} ve {link}. Oynatıcının vermediği parça parantezleriyle birlikte çıkarılır. Eylem olarak göndermek için /me ile başla. Boşsa /me is listening to {track} kullanılır.</string>
     <string name="perm_np_title">Şimdi çalıyor (isteğe bağlı)</string>
     <string name="perm_np_desc">/np\'nin çalan müziği veya podcast\'i göndermesini sağlar. Android buna bildirim erişimi der; Heydrun bunu yalnızca /np yazdığınızda neyin çaldığını görmek için kullanır ve diğer uygulamaların bildirimlerinden hiçbir şey saklamaz. Android ayarın kısıtlı olduğunu söylerse Heydrun\'un uygulama bilgisini açın, Diğer seçenekler\'i, ardından Kısıtlanmış ayarlara izin ver\'i seçin.</string>
     <string name="perm_allow_np">Şimdi çalıyor\'a izin ver</string>

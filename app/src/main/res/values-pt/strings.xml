@@ -2494,7 +2494,7 @@
     <string name="np_no_access">/np precisa do acesso a notificações do Android para ver o que está tocando. Permita em Configurações, Privacidade, Revisar permissões, Tocando agora.</string>
     <string name="np_nothing">Nada está tocando.</string>
     <string name="setting_np_format">Formato de Tocando agora (/np)</string>
-    <string name="setting_np_format_desc">O que o /np envia. As partes são {track} (artista - título), {title}, {artist}, {album} e {player}, o app que está tocando. Comece com /me para enviar como ação. Vazio usa /me is listening to {track}.</string>
+    <string name="setting_np_format_desc">O que o /np envia. {track} é artista - título; os outros são {title}, {artist}, {album}, {albumartist}, {genre}, {year}, {tracknumber}, {disc}, {composer}, {show}, {length}, {position}, {remaining}, {progress}, {state}, {speed}, {player}, a app que reproduz, {output}, onde se ouve, {volume} e {link}. Uma parte que o leitor não dá é omitida, com os parênteses. Comece com /me para enviar como ação. Em branco usa /me is listening to {track}.</string>
     <string name="perm_np_title">Tocando agora (opcional)</string>
     <string name="perm_np_desc">Permite que o /np envie a música ou o podcast que está tocando. O Android chama isso de acesso a notificações; o Heydrun só o usa para ver o que está tocando quando você digita /np e não guarda nada das notificações de outros apps. Se o Android disser que a configuração é restrita, abra as informações do app Heydrun, escolha Mais opções e depois Permitir configurações restritas.</string>
     <string name="perm_allow_np">Permitir Tocando agora</string>

@@ -2494,7 +2494,7 @@
     <string name="np_no_access">يحتاج ‎/np إلى إذن الوصول إلى الإشعارات في Android ليعرف ما يُشغَّل. اسمح به من الإعدادات، الخصوصية، مراجعة الأذونات، قيد التشغيل الآن.</string>
     <string name="np_nothing">لا شيء قيد التشغيل.</string>
     <string name="setting_np_format">تنسيق قيد التشغيل الآن (/np)</string>
-    <string name="setting_np_format_desc">ما يرسله ‎/np. الأجزاء: {track} (الفنان - العنوان) و{title} و{artist} و{album} و{player}، أي التطبيق المشغِّل. ابدأ بـ ‎/me لإرساله كفعل. الفارغ يستخدم ‎/me is listening to {track}.</string>
+    <string name="setting_np_format_desc">ما يرسله /np. ‏{track} هو الفنان - العنوان؛ والبقية {title}, {artist}, {album}, {albumartist}, {genre}, {year}, {tracknumber}, {disc}, {composer}, {show}, {length}, {position}, {remaining}, {progress}, {state}, {speed}، و{player} التطبيق الذي يشغّله، و{output} مكان سماعه، و{volume} و{link}. يُحذف الجزء الذي لا يقدّمه المشغّل مع أقواسه. ابدأ بـ /me لإرساله كإجراء. الفراغ يستخدم /me is listening to {track}.</string>
     <string name="perm_np_title">قيد التشغيل الآن (اختياري)</string>
     <string name="perm_np_desc">يتيح لـ ‎/np إرسال الموسيقى أو البودكاست قيد التشغيل. يسمي Android هذا الوصول إلى الإشعارات؛ يستخدمه Heydrun فقط لمعرفة ما يُشغَّل حين تكتب ‎/np، ولا يحتفظ بشيء من إشعارات التطبيقات الأخرى. إن قال Android إن الإعداد مقيّد، افتح معلومات تطبيق Heydrun، واختر المزيد من الخيارات، ثم السماح بالإعدادات المقيدة.</string>
     <string name="perm_allow_np">السماح بقيد التشغيل الآن</string>

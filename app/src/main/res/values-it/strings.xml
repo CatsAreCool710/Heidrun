@@ -2494,7 +2494,7 @@
     <string name="np_no_access">/np ha bisogno dell\'accesso alle notifiche di Android per vedere cosa è in riproduzione. Consentilo in Impostazioni, Privacy, Rivedi autorizzazioni, In riproduzione.</string>
     <string name="np_nothing">Non è in riproduzione nulla.</string>
     <string name="setting_np_format">Formato In riproduzione (/np)</string>
-    <string name="setting_np_format_desc">Cosa invia /np. Le parti sono {track} (artista - titolo), {title}, {artist}, {album} e {player}, l\'app che lo riproduce. Inizia con /me per inviarlo come azione. Vuoto usa /me is listening to {track}.</string>
+    <string name="setting_np_format_desc">Cosa invia /np. {track} è artista - titolo; gli altri sono {title}, {artist}, {album}, {albumartist}, {genre}, {year}, {tracknumber}, {disc}, {composer}, {show}, {length}, {position}, {remaining}, {progress}, {state}, {speed}, {player}, l\'app che lo riproduce, {output}, dove si sente, {volume} e {link}. Una parte che il lettore non fornisce viene omessa, con le parentesi. Inizia con /me per inviarlo come azione. Vuoto usa /me is listening to {track}.</string>
     <string name="perm_np_title">In riproduzione (facoltativo)</string>
     <string name="perm_np_desc">Permette a /np di inviare la musica o il podcast in riproduzione. Android lo chiama accesso alle notifiche; Heydrun lo usa solo per vedere cosa è in riproduzione quando scrivi /np e non conserva nulla delle notifiche di altre app. Se Android dice che l\'impostazione è limitata, apri le informazioni dell\'app Heydrun, scegli Altre opzioni, poi Consenti impostazioni limitate.</string>
     <string name="perm_allow_np">Consenti In riproduzione</string>

@@ -2494,7 +2494,7 @@
     <string name="np_no_access">Щоб бачити, що грає, /np потрібен доступ до сповіщень Android. Дозвольте його в Налаштування, Конфіденційність, Переглянути дозволи, Зараз грає.</string>
     <string name="np_nothing">Нічого не грає.</string>
     <string name="setting_np_format">Формат «Зараз грає» (/np)</string>
-    <string name="setting_np_format_desc">Що надсилає /np. Частини: {track} (виконавець - назва), {title}, {artist}, {album} і {player} — застосунок, що грає. Почніть з /me, щоб надіслати як дію. Порожньо — /me is listening to {track}.</string>
+    <string name="setting_np_format_desc">Що надсилає /np. {track} — виконавець - назва; інші: {title}, {artist}, {album}, {albumartist}, {genre}, {year}, {tracknumber}, {disc}, {composer}, {show}, {length}, {position}, {remaining}, {progress}, {state}, {speed}, {player} — застосунок, що грає, {output} — де чути, {volume} і {link}. Частину, якої плеєр не дає, пропущено разом із дужками. Почніть з /me, щоб надіслати як дію. Порожньо — /me is listening to {track}.</string>
     <string name="perm_np_title">Зараз грає (необов’язково)</string>
     <string name="perm_np_desc">Дозволяє /np надсилати музику чи подкаст, що грає. Android називає це доступом до сповіщень; Heydrun використовує його лише щоб побачити, що грає, коли ви вводите /np, і нічого не зберігає зі сповіщень інших застосунків. Якщо Android каже, що налаштування обмежене, відкрийте інформацію про застосунок Heydrun, виберіть Інші параметри, потім Дозволити обмежені налаштування.</string>
     <string name="perm_allow_np">Дозволити «Зараз грає»</string>

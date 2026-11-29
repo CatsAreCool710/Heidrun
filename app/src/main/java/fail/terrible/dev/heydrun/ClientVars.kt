@@ -32,6 +32,9 @@ internal val CLIENT_VAR_NAMES = listOf(
     "graphics", "batteryhealth", "power", "chip", "cpufreq", "gles", "display", "screen", "fold", "hardware", "features",
     "sensors", "software", "sleep", "netdetail", "accessibility", "heydrun", "automation", "services", "build", "baseband",
     "timezone", "carrier", "addresses",
+    // What's playing, as /np has it.
+    "track", "title", "artist", "album", "player", "albumartist", "genre", "year", "tracknumber", "disc",
+    "composer", "show", "length", "position", "remaining", "progress", "playstate", "speed", "output", "volume", "link",
 )
 
 // Named ones only as whole words, so "$devices" stays as written.

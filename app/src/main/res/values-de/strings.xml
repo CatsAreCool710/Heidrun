@@ -2494,7 +2494,7 @@
     <string name="np_no_access">/np braucht Androids Benachrichtigungszugriff, um zu sehen, was läuft. Erlaube ihn unter Einstellungen, Datenschutz, Berechtigungen prüfen, Läuft gerade.</string>
     <string name="np_nothing">Es läuft nichts.</string>
     <string name="setting_np_format">Format für Läuft gerade (/np)</string>
-    <string name="setting_np_format_desc">Was /np sendet. Die Teile sind {track} (Künstler - Titel), {title}, {artist}, {album} und {player}, die abspielende App. Beginne mit /me, um es als Aktion zu senden. Leer nutzt /me is listening to {track}.</string>
+    <string name="setting_np_format_desc">Was /np sendet. {track} ist Künstler - Titel; die anderen sind {title}, {artist}, {album}, {albumartist}, {genre}, {year}, {tracknumber}, {disc}, {composer}, {show}, {length}, {position}, {remaining}, {progress}, {state}, {speed}, {player}, die App, die es abspielt, {output}, wo es zu hören ist, {volume} und {link}. Ein Teil, den der Player nicht liefert, fällt samt Klammern weg. Beginne mit /me, um es als Aktion zu senden. Leer nutzt /me is listening to {track}.</string>
     <string name="perm_np_title">Läuft gerade (optional)</string>
     <string name="perm_np_desc">Damit kann /np die laufende Musik oder den Podcast senden. Android nennt das Benachrichtigungszugriff; Heydrun nutzt ihn nur, um beim Tippen von /np zu sehen, was läuft, und behält nichts aus den Benachrichtigungen anderer Apps. Sagt Android, die Einstellung sei eingeschränkt, öffne die App-Info von Heydrun, wähle Weitere Optionen und dann Eingeschränkte Einstellungen zulassen.</string>
     <string name="perm_allow_np">Läuft gerade erlauben</string>

@@ -2494,7 +2494,7 @@
     <string name="np_no_access">/np が再生中の内容を知るには Android の通知へのアクセスが必要です。設定 › プライバシー › 権限を確認 › 再生中 で許可してください。</string>
     <string name="np_nothing">何も再生されていません。</string>
     <string name="setting_np_format">再生中の形式 (/np)</string>
-    <string name="setting_np_format_desc">/np が送る内容。項目は {track}（アーティスト - タイトル）、{title}、{artist}、{album}、{player}（再生中のアプリ）。/me で始めるとアクションとして送ります。空欄なら /me is listening to {track}。</string>
+    <string name="setting_np_format_desc">/np が送る内容です。{track} はアーティスト - タイトルです。ほかに {title}, {artist}, {album}, {albumartist}, {genre}, {year}, {tracknumber}, {disc}, {composer}, {show}, {length}, {position}, {remaining}, {progress}, {state}, {speed}、再生しているアプリの {player}、聞いている場所の {output}、{volume}、{link} があります。プレーヤーが提供しない項目は括弧ごと省かれます。/me で始めるとアクションとして送ります。空欄なら /me is listening to {track} を使います。</string>
     <string name="perm_np_title">再生中（任意）</string>
     <string name="perm_np_desc">/np で再生中の音楽やポッドキャストを送れるようにします。Android ではこれを通知へのアクセスと呼びます。Heydrun は /np と入力したときに再生中の内容を見るためだけに使い、他のアプリの通知は何も保存しません。設定が制限されていると表示されたら、Heydrun のアプリ情報を開き、その他のオプション、制限付き設定を許可 の順に選んでください。</string>
     <string name="perm_allow_np">再生中を許可</string>

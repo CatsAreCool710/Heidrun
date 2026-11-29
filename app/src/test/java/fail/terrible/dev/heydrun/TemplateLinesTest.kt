@@ -67,6 +67,27 @@ class TemplateLinesTest {
     }
 
     @Test
+    fun npFillsTheNewPlaceholdersAndTidiesEmptyOnes() {
+        val np = NowPlaying("Song", "Band", "Album", "Spotify", genre = "Rock", trackNumber = "3/12",
+            lengthMs = 225_000, positionMs = 83_000, output = "Galaxy Buds", link = "https://open.spotify.com/track/abc")
+        assertEquals("/me is listening to Band - Song (1:23/3:45) on Galaxy Buds https://open.spotify.com/track/abc",
+            NowPlayingReader.line("/me is listening to {track} ({progress}) on {output} {link}", np))
+        assertEquals("Rock, track 3/12, 2:22 left", NowPlayingReader.line("{genre}, track {tracknumber}, {remaining} left", np))
+        // Nothing to fill: no empty brackets or dangling dash.
+        val bare = NowPlaying("Song", "", "", "Player")
+        assertEquals("/me is listening to Song", NowPlayingReader.line("/me is listening to {title} - {artist} ({progress}) [{genre}]", bare))
+    }
+
+    @Test
+    fun npMakesLinksFromWhatThePlayerGives() {
+        assertEquals("https://open.spotify.com/track/4uLU6hMCjMI75M1A2tKUQC",
+            NowPlayingReader.link("com.spotify.music", "spotify:track:4uLU6hMCjMI75M1A2tKUQC", ""))
+        assertEquals("https://youtu.be/dQw4w9WgXcQ", NowPlayingReader.link("com.google.android.youtube", "dQw4w9WgXcQ", ""))
+        assertEquals("https://music.youtube.com/watch?v=dQw4w9WgXcQ", NowPlayingReader.link("com.google.android.apps.youtube.music", "dQw4w9WgXcQ", ""))
+        assertEquals("", NowPlayingReader.link("some.player", "12345", "content://x"))
+    }
+
+    @Test
     fun sysinfoPutsTheAppFirstThenTheRest() {
         assertEquals(
             "Heydrun 1 | Device: Maker Phone, CPU: 8 cores",

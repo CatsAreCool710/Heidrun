@@ -2494,7 +2494,7 @@
     <string name="np_no_access">/np necesita el acceso a notificaciones de Android para ver qué suena. Permítelo en Ajustes, Privacidad, Revisar permisos, Reproduciendo ahora.</string>
     <string name="np_nothing">No suena nada.</string>
     <string name="setting_np_format">Formato de Reproduciendo ahora (/np)</string>
-    <string name="setting_np_format_desc">Lo que envía /np. Las partes son {track} (artista - título), {title}, {artist}, {album} y {player}, la app que lo reproduce. Empieza con /me para enviarlo como acción. Vacío usa /me is listening to {track}.</string>
+    <string name="setting_np_format_desc">Lo que envía /np. {track} es artista - título; los demás son {title}, {artist}, {album}, {albumartist}, {genre}, {year}, {tracknumber}, {disc}, {composer}, {show}, {length}, {position}, {remaining}, {progress}, {state}, {speed}, {player}, la app que lo reproduce, {output}, dónde se oye, {volume} y {link}. Una parte que el reproductor no da se omite, con sus paréntesis. Empieza con /me para enviarlo como acción. En blanco usa /me is listening to {track}.</string>
     <string name="perm_np_title">Reproduciendo ahora (opcional)</string>
     <string name="perm_np_desc">Permite que /np envíe la música o el pódcast que suena. Android lo llama acceso a notificaciones; Heydrun solo lo usa para ver qué suena cuando escribes /np y no guarda nada de las notificaciones de otras apps. Si Android dice que el ajuste está restringido, abre la información de la app Heydrun, elige Más opciones y luego Permitir ajustes restringidos.</string>
     <string name="perm_allow_np">Permitir Reproduciendo ahora</string>

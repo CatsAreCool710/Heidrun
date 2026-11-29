@@ -296,6 +296,8 @@ val SETTINGS_SEARCH_INDEX: List<SettingsSearchEntry> = listOf(
         descRes = R.string.setting_mention_in_view_desc, keywords = "mention highlight sound open buffer conversation chat in app"),
     SettingsSearchEntry(R.string.setting_invites_where_you_are, SettingsCategory.NOTIFICATIONS,
         descRes = R.string.setting_invites_where_you_are_desc, keywords = "invite invited invitation join channel buffer"),
+    SettingsSearchEntry(R.string.setting_reply_names_nick, SettingsCategory.CHAT,
+        descRes = R.string.setting_reply_names_nick_desc, keywords = "reply replies quote nick irssi hexchat ircv3"),
     SettingsSearchEntry(R.string.setting_notify_while_open, SettingsCategory.NOTIFICATIONS,
         descRes = R.string.setting_notify_while_open_desc, keywords = "notification foreground open app in app banner"),
     SettingsSearchEntry(R.string.setting_announce_other, SettingsCategory.ACCESSIBILITY,

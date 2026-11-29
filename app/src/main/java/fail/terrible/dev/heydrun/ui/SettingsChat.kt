@@ -191,6 +191,11 @@ item(key = "swipe_to_reply") {
         }
     }
 }
+item(key = "reply_names_nick") {
+    SettingToggle(stringResource(R.string.setting_reply_names_nick), s.replyNamesNick, description = stringResource(R.string.setting_reply_names_nick_desc)) {
+        onUpdate { copy(replyNamesNick = !replyNamesNick) }
+    }
+}
 item(key = "set_24") { SettingToggle(stringResource(R.string.setting_show_topic_bar), s.showTopicBar) { onUpdate { copy(showTopicBar = !showTopicBar) } } }
 item(key = "set_31") { SettingToggle(stringResource(R.string.setting_hide_motd), s.hideMotdOnConnect) { onUpdate { copy(hideMotdOnConnect = !hideMotdOnConnect) } } }
 item(key = "collect_links") {

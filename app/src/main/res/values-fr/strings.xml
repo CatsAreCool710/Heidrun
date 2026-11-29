@@ -203,6 +203,8 @@
     <string name="setting_larger_targets_desc">Boutons, interrupteurs et autres commandes acceptent les touchers sur au moins 56 dp au lieu de 48, et les citations de réponse et arrivées regroupées sont plus hautes, pour des appuis moins précis.</string>
     <string name="setting_swipe_to_reply">Balayer pour répondre</string>
     <string name="setting_swipe_to_reply_desc">Balayer un message sur le côté commence une réponse. Désactivé par défaut pour qu\'un défilement n\'en lance pas par erreur ; Répondre est toujours dans les actions du message.</string>
+    <string name="setting_reply_names_nick">Nommer la personne à qui vous répondez</string>
+    <string name="setting_reply_names_nick_desc">Les réponses sont une fonction d\'IRCv3 : Heydrun, mIRC, Textual, Halloy et Goguma affichent la vôtre comme une réponse, mais irssi et HexChat n\'affichent que la ligne. Dans un salon, une réponse commence par le pseudo auquel elle répond, comme « alice: », pour que tout le monde voie à qui elle s\'adresse.</string>
     <string name="key_group">Raccourcis clavier</string>
     <string name="key_buffer_numbers">Les chiffres vont aux tampons 1 à 20 avec</string>
     <string name="key_review_numbers">Les chiffres lisent les 1 à 10 derniers messages avec</string>

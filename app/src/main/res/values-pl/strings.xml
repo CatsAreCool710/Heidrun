@@ -203,6 +203,8 @@
     <string name="setting_larger_targets_desc">Przyciski, przełączniki i inne kontrolki przyjmują dotyk na co najmniej 56 dp zamiast 48, a cytaty odpowiedzi i zgrupowane wejścia są wyższe, dla mniej precyzyjnych dotknięć.</string>
     <string name="setting_swipe_to_reply">Przesuń, by odpowiedzieć</string>
     <string name="setting_swipe_to_reply_desc">Przesunięcie wiadomości w bok zaczyna odpowiedź. Domyślnie wyłączone, by przewijanie nie zaczynało jej przypadkiem; Odpowiedz jest zawsze w działaniach wiadomości.</string>
+    <string name="setting_reply_names_nick">Podawaj, komu odpowiadasz</string>
+    <string name="setting_reply_names_nick_desc">Odpowiedzi to funkcja IRCv3: Heydrun, mIRC, Textual, Halloy i Goguma pokazują twoją jako odpowiedź, ale irssi i HexChat pokazują tylko wiersz. Na kanale odpowiedź zaczyna się od nicka, któremu odpowiadasz, np. \"alice: \", żeby wszyscy widzieli, do kogo jest.</string>
     <string name="key_group">Skróty klawiszowe</string>
     <string name="key_buffer_numbers">Klawisze cyfr przechodzą do buforów 1–20 z</string>
     <string name="key_review_numbers">Klawisze cyfr czytają ostatnie 1–10 wiadomości z</string>

@@ -203,6 +203,8 @@
     <string name="setting_larger_targets_desc">Кнопки, перемикачі та інші елементи приймають дотики на площі щонайменше 56 dp замість 48, а цитати відповідей і згруповані входи вищі — для менш точних дотиків.</string>
     <string name="setting_swipe_to_reply">Відповідь свайпом</string>
     <string name="setting_swipe_to_reply_desc">Свайп повідомлення вбік починає відповідь. Типово вимкнено, щоб прокручування не починало її випадково; «Відповісти» завжди є в діях повідомлення.</string>
+    <string name="setting_reply_names_nick">Вказувати, кому ви відповідаєте</string>
+    <string name="setting_reply_names_nick_desc">Відповіді — функція IRCv3: Heydrun, mIRC, Textual, Halloy і Goguma показують вашу відповідь як відповідь, а irssi та HexChat — лише рядок. У каналі відповідь починається з ніка, якому ви відповідаєте, наприклад \"alice: \", щоб усі бачили, кому вона.</string>
     <string name="key_group">Клавіатурні скорочення</string>
     <string name="key_buffer_numbers">Цифри переходять до буферів 1–20 з</string>
     <string name="key_review_numbers">Цифри читають останні 1–10 повідомлень з</string>

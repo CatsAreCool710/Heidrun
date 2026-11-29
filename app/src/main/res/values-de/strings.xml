@@ -203,6 +203,8 @@
     <string name="setting_larger_targets_desc">Schaltflächen, Schalter und andere Bedienelemente nehmen Berührungen auf mindestens 56 dp statt 48 an, und Antwortzitate und zusammengefasste Beitritte werden höher, für ungenauere Tipps.</string>
     <string name="setting_swipe_to_reply">Wischen zum Antworten</string>
     <string name="setting_swipe_to_reply_desc">Eine Nachricht seitlich wischen startet eine Antwort. Standardmäßig aus, damit Scrollen keine versehentlich startet; Antworten ist immer in den Aktionen der Nachricht.</string>
+    <string name="setting_reply_names_nick">Nennen, wem du antwortest</string>
+    <string name="setting_reply_names_nick_desc">Antworten sind eine IRCv3-Funktion: Heydrun, mIRC, Textual, Halloy und Goguma zeigen deine als Antwort, irssi und HexChat aber nur die Zeile. In einem Kanal beginnt eine Antwort mit dem Nick, dem sie gilt, etwa \"alice: \", damit alle sehen, für wen sie ist.</string>
     <string name="key_group">Tastenkürzel</string>
     <string name="key_buffer_numbers">Zifferntasten wechseln zu Puffer 1 bis 20 mit</string>
     <string name="key_review_numbers">Zifferntasten lesen die letzten 1 bis 10 Nachrichten mit</string>

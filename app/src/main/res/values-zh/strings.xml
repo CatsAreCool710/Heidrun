@@ -203,6 +203,8 @@
     <string name="setting_larger_targets_desc">按钮、开关等控件的触控范围至少为 56 dp（而非 48），回复引用和合并的加入行也会更高，适合不太精确的点按。</string>
     <string name="setting_swipe_to_reply">滑动回复</string>
     <string name="setting_swipe_to_reply_desc">将消息向侧边滑动会开始回复。默认关闭，以免滚动时误触；“回复”始终在消息操作中。</string>
+    <string name="setting_reply_names_nick">注明你在回复谁</string>
+    <string name="setting_reply_names_nick_desc">回复是 IRCv3 的功能：Heydrun、mIRC、Textual、Halloy 和 Goguma 会把你的回复显示为回复，但 irssi 和 HexChat 只显示这一行。在频道中，回复会以对方的昵称开头，例如 \"alice: \"，让所有人都知道是回复谁的。</string>
     <string name="key_group">键盘快捷键</string>
     <string name="key_buffer_numbers">数字键转到缓冲区 1 至 20 时按住</string>
     <string name="key_review_numbers">数字键朗读最近 1 至 10 条消息时按住</string>

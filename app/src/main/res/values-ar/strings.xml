@@ -203,6 +203,8 @@
     <string name="setting_larger_targets_desc">تستقبل الأزرار والمفاتيح وعناصر التحكم الأخرى اللمس على 56 dp على الأقل بدل 48، وتصبح اقتباسات الرد والانضمامات المجمعة أطول، للنقر الأقل دقة.</string>
     <string name="setting_swipe_to_reply">السحب للرد</string>
     <string name="setting_swipe_to_reply_desc">سحب رسالة جانبيًا يبدأ ردًا. معطّل افتراضيًا حتى لا يبدأ التمرير ردًا عن غير قصد؛ «رد» موجود دائمًا في إجراءات الرسالة.</string>
+    <string name="setting_reply_names_nick">ذكر من ترد عليه</string>
+    <string name="setting_reply_names_nick_desc">الردود ميزة من IRCv3: يعرض Heydrun وmIRC وTextual وHalloy وGoguma ردك كرد، لكن irssi وHexChat يعرضان السطر وحده. في القناة يبدأ الرد باسم من ترد عليه، مثل \"alice: \"، ليرى الجميع لمن هو.</string>
     <string name="key_group">اختصارات لوحة المفاتيح</string>
     <string name="key_buffer_numbers">تنتقل مفاتيح الأرقام إلى المخازن 1 إلى 20 مع</string>
     <string name="key_review_numbers">تقرأ مفاتيح الأرقام آخر 1 إلى 10 رسائل مع</string>

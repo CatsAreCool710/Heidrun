@@ -363,6 +363,11 @@ data class UiSettings(
     val reviewNumberModifier: NumberModifier = NumberModifier.CTRL_SHIFT,
     /** Swipe a message sideways to reply. Off by default, so scrolling can't start one; Reply is always in its actions. */
     val swipeToReply: Boolean = false,
+    /**
+     * In a channel, start a reply with the nick it answers, as Goguma does, even when the reply
+     * tag is sent: clients without IRCv3 replies, such as irssi and HexChat, show only the line.
+     */
+    val replyNamesNick: Boolean = true,
     /** A shape before each nick, the same for a nick every time, so people can be told apart without colour. */
     val nickMarkers: Boolean = false,
     /** A thicker focus outline, with a contrasting inner ring, for keyboard and switch users. */

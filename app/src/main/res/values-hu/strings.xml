@@ -203,6 +203,8 @@
     <string name="setting_larger_targets_desc">A gombok, kapcsolók és más vezérlők legalább 56 dp-n fogadják az érintést 48 helyett, a válaszidézetek és csoportosított belépések magasabbak, a pontatlanabb érintéshez.</string>
     <string name="setting_swipe_to_reply">Húzás a válaszhoz</string>
     <string name="setting_swipe_to_reply_desc">Egy üzenet oldalra húzása választ indít. Alapból ki van kapcsolva, hogy görgetéskor ne induljon véletlenül; a Válasz mindig ott van az üzenet műveleteiben.</string>
+    <string name="setting_reply_names_nick">Annak megnevezése, akinek válaszolsz</string>
+    <string name="setting_reply_names_nick_desc">A válaszok IRCv3-funkciók: a Heydrun, az mIRC, a Textual, a Halloy és a Goguma válaszként mutatja a tiédet, az irssi és a HexChat viszont csak a sort. Csatornán a válasz annak a becenevével kezdődik, akinek szól, például \"alice: \", hogy mindenki lássa, kinek szól.</string>
     <string name="key_group">Billentyűparancsok</string>
     <string name="key_buffer_numbers">A számbillentyűk az 1–20. pufferre ugranak ezzel:</string>
     <string name="key_review_numbers">A számbillentyűk az utolsó 1–10 üzenetet olvassák ezzel:</string>

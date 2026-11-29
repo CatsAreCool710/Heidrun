@@ -203,6 +203,8 @@
     <string name="setting_larger_targets_desc">ボタンやスイッチなどの操作部が 48 ではなく 56 dp 以上の範囲でタップを受け付け、返信の引用やまとめた参加行も高くなります。正確にタップしにくいときに。</string>
     <string name="setting_swipe_to_reply">スワイプで返信</string>
     <string name="setting_swipe_to_reply_desc">メッセージを横にスワイプすると返信を始めます。スクロールで誤って返信が始まらないよう既定ではオフです。返信はいつでもメッセージの操作にあります。</string>
+    <string name="setting_reply_names_nick">返信相手の名前を付ける</string>
+    <string name="setting_reply_names_nick_desc">返信は IRCv3 の機能です。Heydrun、mIRC、Textual、Halloy、Goguma ではあなたの返信が返信として表示されますが、irssi と HexChat では行だけが表示されます。チャンネルでは返信の先頭に \"alice: \" のように相手のニックネームを付け、誰宛てか全員にわかるようにします。</string>
     <string name="key_group">キーボードショートカット</string>
     <string name="key_buffer_numbers">数字キーでバッファ 1〜20 へ移動する修飾キー</string>
     <string name="key_review_numbers">数字キーで最近のメッセージ 1〜10 を読む修飾キー</string>

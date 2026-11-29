@@ -1414,7 +1414,11 @@ class IrcViewModel(
                 // reply in cleartext while the local echo still shows a padlock. privmsg
                 // also builds a single well-formed tag group (@label=…;+draft/reply=…).
                 hasReplyTagCap && msgId != null -> {
-                    val sanitised = text.replace("\r", "").replace("\n", " ")
+                    val clean = text.replace("\r", "").replace("\n", " ")
+                    // Named in a channel too, for clients that show a reply as a plain line.
+                    val sanitised = if (isChannel && from.isNotBlank() && _state.value.settings.replyNamesNick &&
+                        !clean.startsWith(from, ignoreCase = true)
+                    ) "$from: $clean" else clean
                     // The reply tag goes on the first piece only: that is what the far
                     // side's quote points at.
                     val pieces = outgoingChunks(networkId, buffer, sanitised)

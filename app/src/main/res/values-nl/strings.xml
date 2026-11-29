@@ -203,6 +203,8 @@
     <string name="setting_larger_targets_desc">Knoppen, schakelaars en andere bediening reageren op aanrakingen over minstens 56 dp in plaats van 48, en antwoordcitaten en gegroepeerde joins worden hoger, voor minder precieze tikken.</string>
     <string name="setting_swipe_to_reply">Vegen om te antwoorden</string>
     <string name="setting_swipe_to_reply_desc">Een bericht opzij vegen begint een antwoord. Standaard uit, zodat scrollen er niet per ongeluk een begint; Antwoorden staat altijd in de acties van het bericht.</string>
+    <string name="setting_reply_names_nick">Noemen op wie je reageert</string>
+    <string name="setting_reply_names_nick_desc">Reacties zijn een IRCv3-functie: Heydrun, mIRC, Textual, Halloy en Goguma tonen de jouwe als reactie, maar irssi en HexChat tonen alleen de regel. In een kanaal begint een reactie met de nick waarop ze reageert, zoals \"alice: \", zodat iedereen ziet voor wie ze is.</string>
     <string name="key_group">Sneltoetsen</string>
     <string name="key_buffer_numbers">Cijfertoetsen gaan naar buffer 1 tot 20 met</string>
     <string name="key_review_numbers">Cijfertoetsen lezen de laatste 1 tot 10 berichten met</string>

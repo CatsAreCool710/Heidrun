@@ -136,7 +136,7 @@ Connecting, connected and disconnected, such as "Connecting to Libera.Chat", are
 ### Messages from other buffers
 
 - **Announce mentions from other buffers**: off by default. While Heydrun is open, mentions from buffers you aren't looking at are read, such as "alice in #rust: hi", with their sound. So are invites, someone on your notify list coming online or going offline, and failed file transfers, when their buffer isn't on screen, and being kicked from a channel, always. Do not disturb holds them back.
-- **Read private messages from other buffers**: off by default. While Heydrun is open, private messages and notices written to you from buffers you aren't looking at are read, such as "NickServ privately: …", notices as their reading level says. A service's answer can run to many lines, so only the first line of a burst is read. Notices play the notice sound either way. A private buffer opening where you aren't looking is always said, such as "New query with NickServ", unless the message that opened it was just read, as with Announce mentions from other buffers on.
+- **Read private messages from other buffers**: off by default. While Heydrun is open, private messages and notices written to you from buffers you aren't looking at are read, such as "NickServ privately: …", notices as their reading level says. A service's answer can run to many lines, so only the first line of a burst is read. Notices play the notice sound either way. A private buffer opening where you aren't looking is always said, such as "New query with NickServ", unless the message that opened it was just read, as with this switch on.
 
 ### How messages read
 
@@ -187,7 +187,7 @@ Each chat action's key can be changed: activate one, press the new keys, and Sav
 
 ## Sounds and vibration
 
-Heydrun can play a short sound and a vibration for what happens in the buffer on screen: new messages, your own messages, actions, notices, private messages, mentions, highlight words, joins, parts and kicks, quits, someone typing, and connecting and disconnecting. Being kicked, invites, file and chat offers, and people on your notify list coming online or going offline sound wherever you are in Heydrun; nick and topic changes only in the buffer on screen. Turn them on in Settings, Notifications, under While Heydrun is open, with **In-app sounds** and **In-app vibration**. Each event has its own sound switch with **Play** and **Change**, and its own vibrate switch with **Preview**, so something can vibrate without a sound or sound without vibrating. **Sound volume** set to Accessibility volume makes the sounds follow your screen reader's volume, and play even when your phone is on vibrate or silent.
+Heydrun can play a short sound and a vibration for what happens in the buffer on screen: new messages, your own messages, actions, notices, private messages, mentions, highlight words, joins, parts and kicks, quits, someone typing, and connecting and disconnecting. Being kicked, invites, file and chat offers, notices written to you, such as NickServ's, and people on your notify list coming online or going offline sound wherever you are in Heydrun; nick and topic changes only in the buffer on screen. Turn them on in Settings, Notifications, under While Heydrun is open, with **In-app sounds** and **In-app vibration**. Each event has its own sound switch with **Play** and **Change**, and its own vibrate switch with **Preview**, so something can vibrate without a sound or sound without vibrating. **Sound volume** set to Accessibility volume makes the sounds follow your screen reader's volume, and play even when your phone is on vibrate or silent.
 
 A mention of your nick has irssi-sound's hilight sound; a highlight word has its own, two quick rising chirps, so you can tell which it was. While Heydrun is open, mentions and private messages in other buffers play the app's own sounds at the same volume too. While it isn't, their notifications follow Android's ringer and Do Not Disturb by default, as other apps' do; set **Notification sounds in the background**, under Notifications, to **At Heydrun's sound volume** to hear them at your screen reader's volume through silent mode and Do Not Disturb. Losing a connection, a failed login, being kicked or invited, your notify list and failed transfers notify while Heydrun isn't open. The sounds Android plays for notifications are separate from the in-app ones, and are changed in Notification categories, network by network; [Changing sounds](reference.md#changing-sounds) walks through it. The [settings reference](reference.md#how-sounds-and-notifications-work) explains it all.
 
@@ -199,7 +199,7 @@ Heydrun has a Do not disturb of its own, for when you want IRC quiet but your ph
 
 While it's on, Heydrun holds back:
 
-- reading new messages aloud, and announcing mentions from other buffers,
+- reading new messages aloud, reading mentions and private messages from other buffers, and saying a new query has opened,
 - its sounds and vibrations, and someone typing,
 - the flash and the camera light,
 - repeat alerts.

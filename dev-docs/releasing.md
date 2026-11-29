@@ -16,7 +16,7 @@ Heydrun has two release channels, from two branches. `main` holds only released 
 
 ## Day to day
 
-1. Work on `dev` and push. The **Build Dev Pre-release** workflow builds a signed APK, `heydrun-v<version>.apk`, and publishes it as a pre-release, once the checks pass. Only the newest dev pre-release is kept; each keeps a tag of its own, which is how Obtainium tells builds apart.
+1. Work on `dev` and push. The **Build Dev Pre-release** workflow builds a signed APK, `heydrun-v<version>.apk`, and publishes it as a pre-release, once the checks pass, with the changelog's unreleased notes and a link to every commit since the latest stable release. Only the newest dev pre-release is kept; each keeps a tag of its own, which is how Obtainium tells builds apart.
 2. Don't rebase or force-push `dev`: version codes come from commit counts, and rewriting history could make a newer build look older.
 
 ## Checks

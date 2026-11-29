@@ -152,12 +152,10 @@ Heydrun's own Do not disturb, at the top of Notifications. It's separate from An
 
 ## Accessibility
 
-Seven groups: How messages read, Read aloud, Spoken alerts, Vision, Hearing, Interaction and Keyboard shortcuts. Each is described in [Using Heydrun with a screen reader](screen-readers.md#accessibility-settings).
+Nine groups: Voice, Read aloud, Messages from other buffers, How messages read, Spoken alerts, Vision, Hearing, Interaction and Keyboard shortcuts. Each is described in [Using Heydrun with a screen reader](screen-readers.md#accessibility-settings). Also:
 
-Spoken alerts also has:
-
-- **Voice speed** and **Voice pitch**: shown with Speak with set to Text-to-speech. Heydrun's own voice only, from 0.5 to 3 and 0.5 to 2, where 1 is normal; your screen reader keeps its own. Also `/ttsrate` and `/ttspitch`.
-- **Scripts can speak**: on by default. A script's `speak` is said through your screen reader or Heydrun's voice, for a spoken cue such as "your turn", a few lines at a time at most, while Heydrun is open and Do not disturb is off. See [Accessible scripts](scripting-for-screen-readers.md).
+- **Voice speed** and **Voice pitch**, under Voice: shown with Speak with set to Text-to-speech. Heydrun's own voice only, from 0.5 to 3 and 0.5 to 2, where 1 is normal; your screen reader keeps its own. Also `/ttsrate` and `/ttspitch`.
+- **Scripts can speak**, under Spoken alerts: on by default. A script's `speak` is said through your screen reader or Heydrun's voice, for a spoken cue such as "your turn", a few lines at a time at most, while Heydrun is open and Do not disturb is off. See [Accessible scripts](scripting-for-screen-readers.md).
 
 ## Logging
 

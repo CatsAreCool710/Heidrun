@@ -219,7 +219,7 @@ line hides it; the client still acts on it internally.
 `SPEAK` works the same way on what's said rather than what's shown: `rewrite` says
 something else, `halt` says nothing, and the line in the chat stays as it was. It runs for
 lines read aloud from the buffer on screen (new messages, events, the results of commands
-you type, connection alerts), not for mentions announced from other buffers, `/speak`,
+you type, connection alerts), not for mentions and private messages read from other buffers, `/speak`,
 `/last`, `/catchup` or a script's own `speak`. `$text` is the whole spoken line, worded by
 the user's reading settings (nick, time, encryption note), so match it with `isin`, `iswm`
 or a filter such as `on SPEAK:*http*` rather than comparing it whole.

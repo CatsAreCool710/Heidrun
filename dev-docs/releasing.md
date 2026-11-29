@@ -1,16 +1,16 @@
 # Releasing Heydrun
 
-Heydrun has two release channels, from two branches.
+Heydrun has two release channels, from two branches. `main` holds only released versions; everything else happens on `dev`.
 
 | Channel | Branch | How it's published | Who gets it |
 | --- | --- | --- | --- |
 | Dev | `dev` | Every push to `dev` publishes a pre-release, `v<version>-dev.<code>` | Obtainium users with Include prereleases on, and anyone downloading it |
-| Stable | `main` | Pushing a tag `v<version>` on `main` publishes a release | Everyone, including F-Droid and IzzyOnDroid |
+| Stable | `main` | A push to `main` with a new version publishes a release, `v<version>` | Everyone, including F-Droid and IzzyOnDroid |
 
 ## Version numbers
 
 - **Version code:** the number of commits in the history, worked out at build time from `git rev-list --count HEAD`. Every dev build is higher than the one before, and a stable release made by merging `dev` into `main` is higher than every dev build in it, so the stable app can always update a dev one. Nobody numbers it by hand. Builds without git history pass `-PversionCode=N`.
-- **Version name:** `baseVersionName` in `app/build.gradle.kts`, such as `1.8.0`, for stable builds. Dev builds add `-dev.<version code>`, such as `1.8.0-dev.300`, which About and Copy debug info show.
+- **Version name:** `baseVersionName` in `app/build.gradle.kts`, such as `1.8.0`, for stable builds. Dev builds add `-dev.<version code>`, such as `1.8.0-dev.300`, which About and Copy debug info show. Once `baseVersionName` is released (its tag `v<version>` exists), dev builds are named for the next patch, such as `1.8.1-dev.310`, so they never look older than the release. Nobody has to bump `dev` after a release; set `baseVersionName` when you decide what the next release is called.
 
 `./gradlew -q :app:printVersionName` prints the stable name; add `-Pdev=true` for the dev one.
 
@@ -21,7 +21,7 @@ Heydrun has two release channels, from two branches.
 
 ## Checks
 
-The **Check** workflow runs on every push and pull request: the unit tests, lint, and a debug build with the instrumented tests compiled. Both publishing workflows run it first, so a build that fails it isn't published. Lint fails on its errors, such as a call that needs a newer Android than the minimum without a version check; its warnings don't fail the build. To run the same locally:
+The **Check** workflow runs on every push and pull request: the unit tests, lint, and a debug build with the instrumented tests compiled. On `dev` and `main` the publishing workflows run it instead, alongside the signed build (**Signed APK**, `apk.yml`), and publish nothing until both pass. The Gradle cache is saved on `dev` and `main`, so later runs reuse it. Lint fails on its errors, such as a call that needs a newer Android than the minimum without a version check; its warnings don't fail the build. To run the same locally:
 
 ```
 ./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:compileDebugAndroidTestKotlin
@@ -29,11 +29,12 @@ The **Check** workflow runs on every push and pull request: the unit tests, lint
 
 ## A stable release
 
-1. Set `baseVersionName` in `app/build.gradle.kts` to the new version, and add its notes to `CHANGELOG.md` and `fastlane/metadata/android/en-US/changelogs/<version code>.txt`.
-2. Merge `dev` into `main` (a merge, not a squash or rebase, so the commits are kept).
-3. Tag `main` with `v<version>`, such as `v1.8.0`, and push the tag. The **Build Release APK** workflow publishes the release with `heydrun-v<version>.apk`.
-4. Bump `baseVersionName` on `dev` to the next version, so dev builds after the release are named for it.
-5. Update `fastlane/metadata/fail.terrible.dev.heydrun.yml` for F-Droid with the new version name, version code and commit.
+1. On `dev`, set `baseVersionName` in `app/build.gradle.kts` to the new version. Move the Unreleased notes in `CHANGELOG.md` under `## [<version>] <date>`, leaving Unreleased empty, and write a short summary in `fastlane/metadata/android/en-US/changelogs/<version code>.txt`, under 500 characters, where the version code is the commit count of the release.
+2. Bring `main` up to `dev`: a fast-forward or a merge, not a squash or rebase, so the commits are kept. Push `main`.
+3. The **Build Release APK** workflow sees a version with no tag, runs the checks and the signed build, and publishes the release: tag `v<version>`, `heydrun-v<version>.apk`, and the changelog's section for the version as its notes. It stops if the changelog has no section for the version. A push to `main` whose version is already released publishes nothing.
+4. Update `fastlane/metadata/fail.terrible.dev.heydrun.yml` for F-Droid with the new version name, version code and commit.
+
+Pushing `dev` to the release commit doesn't publish a dev build of it; dev builds start again with the next commit.
 
 ## Signing
 

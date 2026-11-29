@@ -2132,30 +2132,35 @@ fun ChatScreen(
         )
     }
 
-    if (!isWide) {
-        ModalNavigationDrawer(
-            drawerState = drawerState,
-            // The bottom bar lists every network and buffer, so the drawer is redundant then: block the
-            // swipe-to-open gesture (the drawer button is hidden to match).
-            // Also block the open-swipe while the message input has focus: the drawer's
-            // drag zone covers the whole screen, so a rightward drag inside the input
-            // (moving the cursor, extending a selection) was opening the buffer list
-            // instead. Gestures stay enabled while the drawer is OPEN so it can always
-            // be swiped closed regardless of focus.
-            gesturesEnabled = !state.settings.networkTabsAtBottom &&
-                (drawerState.isOpen || !inputHasFocus),
-            drawerContent = {
-                // Match the landscape pane: surface colour at 1 dp tonal elevation, so both drawers
-                // are the same shade.
-                ModalDrawerSheet(
-                    drawerContainerColor = MaterialTheme.colorScheme.surface,
-                    drawerTonalElevation = 1.dp,
-                ) { BufferDrawer() }
-            }
-        ) {
-            scaffold()
+    // The chat is inside the drawer whether or not the screen is wide, so turning the phone doesn't
+    // rebuild it: rebuilt, the message field lost focus and the keyboard closed, such as a braille
+    // keyboard that turns the phone to landscape. When wide, the buffers are beside the chat
+    // instead, so the drawer is empty, closed, and can't be opened.
+    LaunchedEffect(isWide) { if (isWide && !drawerState.isClosed) drawerState.snapTo(DrawerValue.Closed) }
+    ModalNavigationDrawer(
+        drawerState = drawerState,
+        // The bottom bar lists every network and buffer, so the drawer is redundant then: block the
+        // swipe-to-open gesture (the drawer button is hidden to match).
+        // Also block the open-swipe while the message input has focus: the drawer's
+        // drag zone covers the whole screen, so a rightward drag inside the input
+        // (moving the cursor, extending a selection) was opening the buffer list
+        // instead. Gestures stay enabled while the drawer is OPEN so it can always
+        // be swiped closed regardless of focus.
+        gesturesEnabled = !isWide && !state.settings.networkTabsAtBottom &&
+            (drawerState.isOpen || !inputHasFocus),
+        drawerContent = {
+            // Match the landscape pane: surface colour at 1 dp tonal elevation, so both drawers
+            // are the same shade.
+            if (!isWide) ModalDrawerSheet(
+                drawerContainerColor = MaterialTheme.colorScheme.surface,
+                drawerTonalElevation = 1.dp,
+            ) { BufferDrawer() }
         }
+    ) {
+        scaffold()
+    }
 
+    if (!isWide) {
         // Bottom sheet mode (original behaviour) – only when overlay is disabled
         if (!state.settings.portraitNicklistOverlay && showNickSheet && isChannel) {
             // Named as a pane, so the screen reader says which sheet opened.
@@ -2171,8 +2176,6 @@ fun ChatScreen(
                     .heightIn(min = 240.dp, max = 520.dp))
             }
         }
-    } else {
-        scaffold()
     }
 
     ChannelToolsSheet(

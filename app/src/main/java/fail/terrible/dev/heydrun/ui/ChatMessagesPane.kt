@@ -426,6 +426,9 @@ internal fun ChatMessagesPane(
                     LocalListPosition provides (if (state.settings.speechBrief) null else ListPosition(displayItems.size - 1 - displayIdx, displayItems.size)),
                     LocalMessageSpeech provides messageSpeech,
                 ) {
+                    // One Column, so the heading and unread line stay above the message: a
+                    // reverseLayout list reverses the order of an item's separate children.
+                    Column {
                     // A day heading where the day changes from the message before (older).
                     val itemTime = item.firstTimeMs()
                     val olderTime = displayItems.getOrNull(displayIdx + 1)?.firstTimeMs()
@@ -718,6 +721,7 @@ internal fun ChatMessagesPane(
                     } // end DisplayItem.Single
 
                     } // end when
+                    } // end Column
                                     }
                 }
 

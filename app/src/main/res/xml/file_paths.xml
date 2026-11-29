@@ -5,4 +5,6 @@
     <files-path name="logs" path="logs/" />
     <files-path name="dcc" path="dcc/" />
     <cache-path name="dcc_out" path="dcc_out/" />
+    <!-- A zip sound pack's sounds, handed to the system to play from notification categories. -->
+    <files-path name="soundpack" path="soundpack/" />
 </paths>

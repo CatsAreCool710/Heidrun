@@ -314,7 +314,7 @@ class NotificationHelper(private val ctx: Context) {
             nm.createNotificationChannelGroup(android.app.NotificationChannelGroup(ALERT_GROUP, ctx.getString(R.string.notif_channel_group_alerts)))
             for (e in AlertEvent.entries) {
                 nm.createNotificationChannel(
-                    NotificationChannel(e.channelId, ctx.getString(e.channelName), NotificationManager.IMPORTANCE_DEFAULT).apply {
+                    NotificationChannel(versioned(e.channelId), ctx.getString(e.channelName), NotificationManager.IMPORTANCE_DEFAULT).apply {
                         group = ALERT_GROUP
                         setSound(rawSoundUri(e.raw), AudioAttributes.Builder()
                             .setUsage(AudioAttributes.USAGE_NOTIFICATION_EVENT)
@@ -338,7 +338,7 @@ class NotificationHelper(private val ctx: Context) {
     internal fun notifyAlert(event: AlertEvent, networkId: String, buffer: String?, title: String, text: String, key: String, join: String?, silent: Boolean = false) {
         ensureChannels()
         ensureAlertChannels()
-        val builder = NotificationCompat.Builder(ctx, event.channelId)
+        val builder = NotificationCompat.Builder(ctx, versioned(event.channelId))
             .setSmallIcon(if (event.category == NotificationCompat.CATEGORY_ERROR) android.R.drawable.stat_notify_error else android.R.drawable.stat_notify_chat)
             .setContentTitle(title)
             .setAutoCancel(true)
@@ -363,6 +363,94 @@ class NotificationHelper(private val ctx: Context) {
         runCatching { NotificationManagerCompat.from(ctx).cancel(alertTag(event, networkId, key), NOTIF_ID_ALERT) }
     }
 
+    // ── Category versions ─────────────────────────────────────────────────────────────────────
+    // A category's sound can't change once it's made, so applying the in-app sounds makes the next
+    // version of each category, as Signal does: base id, then _s1, _s2 and so on.
+
+    private val versions get() = ctx.getSharedPreferences("notification_channel_versions", Context.MODE_PRIVATE)
+
+    /** [base]'s current id: [base] itself, or [base]_s<version> once its sound has been replaced. */
+    internal fun versioned(base: String): String {
+        val v = versions.getInt(base, 0)
+        return if (v == 0) base else base + "_s" + v
+    }
+
+    /** The in-app sound each category with a sound stands for, by base id, for those that exist now. */
+    private fun soundCategories(nm: NotificationManager): Map<String, AppSound> {
+        val out = LinkedHashMap<String, AppSound>()
+        out[CH_HIGHLIGHT_SOUND] = AppSound.MENTION
+        out[CH_PM] = AppSound.PRIVATE
+        out[CH_HIGHLIGHT_WORD] = AppSound.HIGHLIGHT
+        out[CH_CHANNEL_MESSAGES] = AppSound.MESSAGE
+        for (e in AlertEvent.entries) {
+            out[e.channelId] = e.sound ?: AppSound.entries.firstOrNull { it.res == e.raw } ?: continue
+        }
+        // Each network's, from the categories Android has; their base is the id without _s<n>.
+        for (ch in runCatching { nm.notificationChannels }.getOrDefault(emptyList())) {
+            val base = ch.id.replace(Regex("_s\\d+$"), "")
+            if (!base.startsWith("heydrun_net_")) continue
+            when {
+                base.endsWith("_sound_v2") -> out[base] = AppSound.MENTION
+                base.endsWith("_pm_v2") -> out[base] = AppSound.PRIVATE
+                base.endsWith("_word_v1") -> out[base] = AppSound.HIGHLIGHT
+            }
+        }
+        return out
+    }
+
+    /**
+     * A sound, as the system can play it from a category: Heydrun's own as a resource, a chosen
+     * file by its content Uri, a zip pack's through the FileProvider. The system's player is
+     * granted read access; some phones' don't take it, so a chosen file may not play everywhere.
+     */
+    private fun categorySoundUri(sound: AppSound, chosen: String?): android.net.Uri {
+        if (chosen == null) return rawSoundUri(sound.res)
+        val parsed = android.net.Uri.parse(chosen)
+        val uri = if (parsed.scheme == "file") runCatching {
+            androidx.core.content.FileProvider.getUriForFile(ctx, ctx.packageName + ".fileprovider", java.io.File(parsed.path!!))
+        }.getOrNull() ?: return rawSoundUri(sound.res) else parsed
+        runCatching { ctx.grantUriPermission("com.android.systemui", uri, Intent.FLAG_GRANT_READ_URI_PERMISSION) }
+        return uri
+    }
+
+    /**
+     * Gives each of Heydrun's notification categories with a sound the in-app sound it stands
+     * for, as set ([chosen]: setting name to file, for those changed). Each is replaced by its
+     * next version, keeping what Android lets an app copy: importance, vibration, lights,
+     * badge, lock screen and Do Not Disturb. Returns how many were replaced.
+     */
+    fun applyAppSounds(chosen: Map<String, String>): Int {
+        ensureChannels()
+        ensureAlertChannels()
+        val nm = ctx.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager ?: return 0
+        var done = 0
+        for ((base, sound) in soundCategories(nm)) {
+            val oldId = versioned(base)
+            val old = nm.getNotificationChannel(oldId) ?: continue
+            val next = versions.getInt(base, 0) + 1
+            val newId = base + "_s" + next
+            val fresh = NotificationChannel(newId, old.name, old.importance).apply {
+                description = old.description
+                group = old.group
+                setSound(categorySoundUri(sound, chosen[sound.toggle]), old.audioAttributes ?: messageSoundAttributes())
+                enableVibration(old.shouldVibrate())
+                vibrationPattern = old.vibrationPattern
+                enableLights(old.shouldShowLights())
+                lightColor = old.lightColor
+                setShowBadge(old.canShowBadge())
+                lockscreenVisibility = old.lockscreenVisibility
+                setBypassDnd(old.canBypassDnd())
+            }
+            runCatching {
+                nm.createNotificationChannel(fresh)
+                nm.deleteNotificationChannel(oldId)
+                versions.edit().putInt(base, next).apply()
+                done++
+            }
+        }
+        return done
+    }
+
     /** One of Heydrun's sounds in res/raw, as a channel sound. */
     private fun rawSoundUri(res: Int): android.net.Uri =
         // By name, not number: resource numbers change as sounds are added, and a channel
@@ -381,9 +469,9 @@ class NotificationHelper(private val ctx: Context) {
     fun ensureNetworkChannels(networkName: String) {
         val nm = ctx.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager ?: return
         val silentId = networkHighlightChannelId(networkName, sound = false)
-        val soundId  = networkHighlightChannelId(networkName, sound = true)
-        val pmId     = networkPmChannelId(networkName)
-        val wordId   = networkHighlightWordChannelId(networkName)
+        val soundId  = versioned(networkHighlightChannelId(networkName, sound = true))
+        val pmId     = versioned(networkPmChannelId(networkName))
+        val wordId   = versioned(networkHighlightWordChannelId(networkName))
         // The newest channel, so a network made before it was added gets it too.
         if (nm.getNotificationChannel(wordId) != null) return  // already created
         val silent = NotificationChannel(silentId, ctx.getString(R.string.notif_channel_net_highlight_silent, networkName), NotificationManager.IMPORTANCE_DEFAULT).apply {
@@ -421,10 +509,10 @@ class NotificationHelper(private val ctx: Context) {
     fun deleteNetworkChannels(networkName: String) {
         val nm = ctx.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager ?: return
         runCatching {
-            nm.deleteNotificationChannel(networkHighlightChannelId(networkName, sound = true))
+            nm.deleteNotificationChannel(versioned(networkHighlightChannelId(networkName, sound = true)))
             nm.deleteNotificationChannel(networkHighlightChannelId(networkName, sound = false))
-            nm.deleteNotificationChannel(networkPmChannelId(networkName))
-            nm.deleteNotificationChannel(networkHighlightWordChannelId(networkName))
+            nm.deleteNotificationChannel(versioned(networkPmChannelId(networkName)))
+            nm.deleteNotificationChannel(versioned(networkHighlightWordChannelId(networkName)))
         }
     }
 
@@ -450,20 +538,20 @@ class NotificationHelper(private val ctx: Context) {
                 .build())
             enableVibration(false)
         }
-        val highlightSound = NotificationChannel(CH_HIGHLIGHT_SOUND, ctx.getString(R.string.notif_channel_highlight_sound), NotificationManager.IMPORTANCE_DEFAULT).apply {
+        val highlightSound = NotificationChannel(versioned(CH_HIGHLIGHT_SOUND), ctx.getString(R.string.notif_channel_highlight_sound), NotificationManager.IMPORTANCE_DEFAULT).apply {
             setSound(rawSoundUri(R.raw.snd_mention), messageSoundAttributes())
         }
-        val pm  = NotificationChannel(CH_PM, ctx.getString(R.string.notif_channel_pm), NotificationManager.IMPORTANCE_DEFAULT).apply {
+        val pm  = NotificationChannel(versioned(CH_PM), ctx.getString(R.string.notif_channel_pm), NotificationManager.IMPORTANCE_DEFAULT).apply {
             setSound(rawSoundUri(R.raw.snd_private), messageSoundAttributes())
         }
-        val highlightWord = NotificationChannel(CH_HIGHLIGHT_WORD, ctx.getString(R.string.notif_channel_highlight_word), NotificationManager.IMPORTANCE_DEFAULT).apply {
+        val highlightWord = NotificationChannel(versioned(CH_HIGHLIGHT_WORD), ctx.getString(R.string.notif_channel_highlight_word), NotificationManager.IMPORTANCE_DEFAULT).apply {
             setSound(rawSoundUri(R.raw.snd_highlight), messageSoundAttributes())
         }
         val dcc = NotificationChannel(CH_DCC, ctx.getString(R.string.notif_channel_dcc), NotificationManager.IMPORTANCE_HIGH)
         val error = NotificationChannel(CH_ERROR, ctx.getString(R.string.notif_channel_errors), NotificationManager.IMPORTANCE_DEFAULT).apply {
             description = ctx.getString(R.string.notif_channel_errors_desc)
         }
-        val channelMessages = NotificationChannel(CH_CHANNEL_MESSAGES, ctx.getString(R.string.notif_channel_channel_messages), NotificationManager.IMPORTANCE_DEFAULT).apply {
+        val channelMessages = NotificationChannel(versioned(CH_CHANNEL_MESSAGES), ctx.getString(R.string.notif_channel_channel_messages), NotificationManager.IMPORTANCE_DEFAULT).apply {
             setSound(rawSoundUri(R.raw.snd_message), messageSoundAttributes())
         }
         val script = NotificationChannel(CH_SCRIPT, ctx.getString(R.string.notif_channel_scripts), NotificationManager.IMPORTANCE_DEFAULT).apply {
@@ -496,16 +584,20 @@ class NotificationHelper(private val ctx: Context) {
      * Those fall back to the shared channel rather than the per-network one.
      */
     private fun highlightChannelFor(networkName: String, sound: Boolean, word: Boolean = false): String {
-        if (networkName.isBlank()) return when { !sound -> CH_HIGHLIGHT_SILENT; word -> CH_HIGHLIGHT_WORD; else -> CH_HIGHLIGHT_SOUND }
+        if (networkName.isBlank()) return when { !sound -> CH_HIGHLIGHT_SILENT; word -> versioned(CH_HIGHLIGHT_WORD); else -> versioned(CH_HIGHLIGHT_SOUND) }
         ensureNetworkChannels(networkName)
-        return if (sound && word) networkHighlightWordChannelId(networkName) else networkHighlightChannelId(networkName, sound)
+        return when {
+            sound && word -> versioned(networkHighlightWordChannelId(networkName))
+            sound -> versioned(networkHighlightChannelId(networkName, sound = true))
+            else -> networkHighlightChannelId(networkName, sound = false)
+        }
     }
 
     /** The private-message channel for [networkName]. See [highlightChannelFor]. */
     private fun pmChannelFor(networkName: String): String {
-        if (networkName.isBlank()) return CH_PM
+        if (networkName.isBlank()) return versioned(CH_PM)
         ensureNetworkChannels(networkName)
-        return networkPmChannelId(networkName)
+        return versioned(networkPmChannelId(networkName))
     }
 
     private fun actionPendingIntent(networkId: String, action: String, stableRequestCode: Int = -1): PendingIntent? {
@@ -648,7 +740,7 @@ class NotificationHelper(private val ctx: Context) {
     /** [nick] was blocked by caller ID: an Accept action sends ACCEPT without opening the app. */
     fun notifyCallerIdBlocked(networkId: String, nick: String, networkName: String) {
         ensureChannels()
-        val builder = NotificationCompat.Builder(ctx, CH_PM)
+        val builder = NotificationCompat.Builder(ctx, versioned(CH_PM))
             .setSmallIcon(android.R.drawable.stat_notify_chat)
             .setContentTitle(ctx.getString(R.string.notif_callerid_title, nick))
             .setContentText(ctx.getString(R.string.notif_callerid_text, networkName))
@@ -681,7 +773,7 @@ class NotificationHelper(private val ctx: Context) {
         if (!fail.terrible.dev.heydrun.data.NotifiedMessages.claim(ctx, msgAnchor)) return false
         ensureChannels()
         // A channel's other messages have their own category, so their sound is set apart from mentions'.
-        val channelId = channelId ?: highlightChannelFor(networkName, playSound, word)
+        val channelId = channelId?.let { versioned(it) } ?: highlightChannelFor(networkName, playSound, word)
         val loud = if (!silent && playSound) backgroundStream() else null
         postConversation(
             channelId = channelId,

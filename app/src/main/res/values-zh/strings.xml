@@ -431,6 +431,13 @@
     <string name="setting_app_sounds">应用内声音</string>
     <string name="setting_app_sounds_desc">Heydrun 打开时用短促的声音提示通知不涵盖的内容：屏幕上对话中的消息、你自己的消息，以及连接和断开。</string>
     <string name="settings_cat_sounds_desc">Heydrun 自己的声音和振动，按事件设置</string>
+    <string name="sound_pack_desc">声音包是一个文件夹或 zip，里面的声音按事件命名，例如 join.wav 或 netsplit.wav，和 mIRC With Speech 的声音包一样。为 mIRC With Speech、AdiIRC 和 irssi-sound 制作的声音包也能用。声音包里没有的声音保持不变。</string>
+    <string name="sound_pack_folder">使用声音包文件夹</string>
+    <string name="sound_pack_zip">使用声音包 zip</string>
+    <string name="sound_pack_reset">使用 Heydrun 的声音</string>
+    <string name="sound_pack_set">已从声音包设置的声音：%1$d</string>
+    <string name="sound_pack_none">该声音包中没有 Heydrun 认识的声音名称。</string>
+    <string name="sound_pack_reset_done">已恢复 Heydrun 自己的声音。</string>
     <string name="sound_group_messages">消息</string>
     <string name="sound_group_private">私信和提及</string>
     <string name="sound_group_channel">频道事件</string>

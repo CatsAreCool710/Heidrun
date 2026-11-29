@@ -70,6 +70,26 @@ class ServiceSoundsTest {
     }
 
     @Test
+    fun packFilesMatchHeydrunsAndOtherClientsNames() {
+        assertEquals(AppSound.NETSPLIT, soundForPackFile("netsplit.wav"))
+        assertEquals(AppSound.NOTIFY_ONLINE, soundForPackFile("Notify-Online.OGG"))
+        assertEquals(AppSound.IDENTIFY_FAILED, soundForPackFile("snd_identify_failed.wav"))
+        assertEquals(AppSound.MENTION, soundForPackFile("NickHighlight.wav"))
+        assertEquals(AppSound.MESSAGE, soundForPackFile("channel-message.wav"))
+        assertEquals(AppSound.OWN_MESSAGE, soundForPackFile("own_msg.mp3"))
+        assertNull(soundForPackFile("join.txt"))
+        assertNull(soundForPackFile("Intro.mp3"))
+    }
+
+    @Test
+    fun aPackPrefersHeydrunsOwnName() {
+        val m = soundPackMatches(listOf("hilight.wav", "mention.wav", "join.wav", "readme.txt"))
+        assertEquals("mention.wav", m["MENTION"])
+        assertEquals("join.wav", m["JOIN"])
+        assertEquals(2, m.size)
+    }
+
+    @Test
     fun aNetsplitsQuitReasonNamesTwoServers() {
         assertTrue(isNetsplitReason("tantalum.libera.chat zirconium.libera.chat"))
         assertTrue(isNetsplitReason("*.net *.split"))

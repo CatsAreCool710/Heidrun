@@ -21,6 +21,8 @@
 
 package fail.terrible.dev.heydrun.ui
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.lazy.LazyListScope
 import android.content.Intent
 import android.os.Build
@@ -36,6 +38,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import fail.terrible.dev.heydrun.AppSound
 import fail.terrible.dev.heydrun.AppSoundStream
@@ -56,6 +59,9 @@ import fail.terrible.dev.heydrun.ui.kit.KitButton
 import fail.terrible.dev.heydrun.ui.kit.KitField
 import fail.terrible.dev.heydrun.ui.kit.LocalFeedback
 import fail.terrible.dev.heydrun.ui.kit.SwitchRow
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /** The notifications category of the settings screen. */
 internal fun LazyListScope.notificationSettings(
@@ -325,6 +331,7 @@ item(key = "app_sounds_background") {
     )
 }
 // Every event's own switch at once, rather than thirty switches one by one.
+if (s.appSoundsEnabled) item(key = "sound_packs") { SoundPackButtons(onUpdate) }
 if (s.appSoundsEnabled) item(key = "app_sounds_all") {
     AllOnOffButtons(
         onLabel = stringResource(R.string.setting_all_sounds_on),
@@ -404,6 +411,48 @@ internal val SOUND_GROUPS: List<Pair<Int, List<AppSound>>> = listOf(
         AppSound.CONNECTED, AppSound.DISCONNECTED, AppSound.NOTIFY_ONLINE, AppSound.NOTIFY_OFFLINE, AppSound.DCC_OFFER,
     ),
 )
+
+/**
+ * A sound pack, from a folder or a zip, sets every sound it has a file for at once, as mIRC With
+ * Speech's packs do; Use Heydrun's sounds puts them all back. Each says what it did.
+ */
+@androidx.compose.runtime.Composable
+private fun SoundPackButtons(onUpdate: (UiSettings.() -> UiSettings) -> Unit) {
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    val feedback = LocalFeedback.current
+    val scope = rememberCoroutineScope()
+    fun use(load: () -> Map<String, String>) {
+        scope.launch {
+            val found = withContext(Dispatchers.IO) { runCatching(load).getOrDefault(emptyMap()) }
+            if (found.isEmpty()) feedback(ctx.getString(R.string.sound_pack_none))
+            else {
+                onUpdate { copy(appSoundCustom = appSoundCustom + found) }
+                feedback(ctx.getString(R.string.sound_pack_set, found.size))
+            }
+        }
+    }
+    val folderPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
+        if (uri != null) {
+            runCatching { ctx.contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION) }
+            use { fail.terrible.dev.heydrun.soundPackFromFolder(ctx, uri) }
+        }
+    }
+    val zipPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) use { fail.terrible.dev.heydrun.soundPackFromZip(ctx, uri) }
+    }
+    val resetLabel = stringResource(R.string.sound_pack_reset)
+    val resetDone = stringResource(R.string.sound_pack_reset_done)
+    Column(Modifier.fillMaxWidth()) {
+        Text(stringResource(R.string.sound_pack_desc), style = MaterialTheme.typography.bodySmall)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            KitButton(label = stringResource(R.string.sound_pack_folder), onClick = { folderPicker.launch(null) })
+            KitButton(label = stringResource(R.string.sound_pack_zip), onClick = {
+                zipPicker.launch(arrayOf("application/zip", "application/x-zip-compressed"))
+            })
+            KitButton(label = resetLabel, onClick = { onUpdate { copy(appSoundCustom = emptyMap()) }; feedback(resetDone) })
+        }
+    }
+}
 
 /**
  * Turns every event's sound, or every event's vibration, on or off at once. Each says what it

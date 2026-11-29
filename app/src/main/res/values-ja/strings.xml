@@ -431,6 +431,13 @@
     <string name="setting_app_sounds">アプリ内サウンド</string>
     <string name="setting_app_sounds_desc">Heydrun を開いている間の短い音で、通知では知らせないことを伝えます。画面の会話のメッセージ、自分のメッセージ、接続と切断です。</string>
     <string name="settings_cat_sounds_desc">Heydrun のサウンドと振動（イベントごと）</string>
+    <string name="sound_pack_desc">サウンドパックは、join.wav や netsplit.wav のようにイベント名を付けたサウンドのフォルダーまたは zip で、mIRC With Speech のパックと同じ形式です。mIRC With Speech、AdiIRC、irssi-sound 用のパックも使えます。パックにないサウンドはそのままです。</string>
+    <string name="sound_pack_folder">サウンドパックのフォルダーを使う</string>
+    <string name="sound_pack_zip">サウンドパックの zip を使う</string>
+    <string name="sound_pack_reset">Heydrun のサウンドを使う</string>
+    <string name="sound_pack_set">パックから設定したサウンド: %1$d</string>
+    <string name="sound_pack_none">そのパックには Heydrun が知っている名前のサウンドがありません。</string>
+    <string name="sound_pack_reset_done">Heydrun のサウンドに戻しました。</string>
     <string name="sound_group_messages">メッセージ</string>
     <string name="sound_group_private">プライベートメッセージとメンション</string>
     <string name="sound_group_channel">チャンネルのイベント</string>

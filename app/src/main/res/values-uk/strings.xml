@@ -431,6 +431,13 @@
     <string name="setting_app_sounds">Звуки в застосунку</string>
     <string name="setting_app_sounds_desc">Короткі звуки при відкритому Heydrun для того, про що не повідомляють сповіщення: повідомлення в розмові на екрані, ваші власні повідомлення, під\'єднання та від\'єднання.</string>
     <string name="settings_cat_sounds_desc">Власні звуки й вібрації Heydrun для кожної події</string>
+    <string name="sound_pack_desc">Звуковий пакет — це тека або zip зі звуками, названими за подіями, наприклад join.wav чи netsplit.wav, як у mIRC With Speech. Пакети для mIRC With Speech, AdiIRC та irssi-sound теж підходять. Звуки, яких немає в пакеті, лишаються як були.</string>
+    <string name="sound_pack_folder">Використати теку зі звуками</string>
+    <string name="sound_pack_zip">Використати zip зі звуками</string>
+    <string name="sound_pack_reset">Використати звуки Heydrun</string>
+    <string name="sound_pack_set">Звуків із пакета: %1$d</string>
+    <string name="sound_pack_none">У цьому пакеті немає звуків з іменами, відомими Heydrun.</string>
+    <string name="sound_pack_reset_done">Звуки Heydrun повернено.</string>
     <string name="sound_group_messages">Повідомлення</string>
     <string name="sound_group_private">Особисті повідомлення та згадки</string>
     <string name="sound_group_channel">Події каналу</string>

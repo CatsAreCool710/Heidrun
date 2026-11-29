@@ -431,6 +431,13 @@
     <string name="setting_app_sounds">الأصوات داخل التطبيق</string>
     <string name="setting_app_sounds_desc">أصوات قصيرة أثناء فتح Heydrun لما لا تغطيه الإشعارات: الرسائل في المحادثة المعروضة، ورسائلك، والاتصال وقطعه.</string>
     <string name="settings_cat_sounds_desc">أصوات Heydrun واهتزازاته، ولكل حدث صوته</string>
+    <string name="sound_pack_desc">حزمة الأصوات مجلد أو ملف zip فيه أصوات مسمّاة بأسماء الأحداث، مثل join.wav أو netsplit.wav، كحزم mIRC With Speech. تعمل أيضًا حزم mIRC With Speech وAdiIRC وirssi-sound. تبقى الأصوات التي لا تتضمنها الحزمة كما هي.</string>
+    <string name="sound_pack_folder">استخدام مجلد حزمة أصوات</string>
+    <string name="sound_pack_zip">استخدام ملف zip لحزمة أصوات</string>
+    <string name="sound_pack_reset">استخدام أصوات Heydrun</string>
+    <string name="sound_pack_set">الأصوات المعيّنة من الحزمة: %1$d</string>
+    <string name="sound_pack_none">لا توجد في هذه الحزمة أصوات بأسماء يعرفها Heydrun.</string>
+    <string name="sound_pack_reset_done">عادت أصوات Heydrun الخاصة.</string>
     <string name="sound_group_messages">الرسائل</string>
     <string name="sound_group_private">الرسائل الخاصة والإشارات</string>
     <string name="sound_group_channel">أحداث القناة</string>

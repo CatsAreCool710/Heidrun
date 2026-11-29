@@ -431,6 +431,13 @@
     <string name="setting_app_sounds">Uygulama içi sesler</string>
     <string name="setting_app_sounds_desc">Heydrun açıkken, bildirimlerin kapsamadığı şeyler için kısa sesler: ekrandaki konuşmadaki mesajlar, kendi mesajlarınız, bağlanma ve bağlantının kesilmesi.</string>
     <string name="settings_cat_sounds_desc">Heydrun\'ın kendi sesleri ve titreşimleri, her olay için</string>
+    <string name="sound_pack_desc">Ses paketi, join.wav ya da netsplit.wav gibi olaylara göre adlandırılmış seslerin bulunduğu bir klasör ya da zip dosyasıdır, mIRC With Speech paketleri gibi. mIRC With Speech, AdiIRC ve irssi-sound paketleri de çalışır. Pakette olmayan sesler olduğu gibi kalır.</string>
+    <string name="sound_pack_folder">Ses paketi klasörü kullan</string>
+    <string name="sound_pack_zip">Ses paketi zip dosyası kullan</string>
+    <string name="sound_pack_reset">Heydrun\'ın seslerini kullan</string>
+    <string name="sound_pack_set">Paketten ayarlanan sesler: %1$d</string>
+    <string name="sound_pack_none">O paketteki seslerin hiçbirinin adı Heydrun\'ın bildiği bir ad değil.</string>
+    <string name="sound_pack_reset_done">Heydrun\'ın kendi sesleri geri geldi.</string>
     <string name="sound_group_messages">Mesajlar</string>
     <string name="sound_group_private">Özel mesajlar ve bahsedilmeler</string>
     <string name="sound_group_channel">Kanal olayları</string>

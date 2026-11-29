@@ -431,6 +431,13 @@
     <string name="setting_app_sounds">Alkalmazáson belüli hangok</string>
     <string name="setting_app_sounds_desc">Rövid hangok, amíg a Heydrun nyitva van, arra, amit az értesítések nem jeleznek: a képernyőn lévő beszélgetés üzenetei, a saját üzeneteid, valamint a csatlakozás és a bontás.</string>
     <string name="settings_cat_sounds_desc">A Heydrun saját hangjai és rezgései, eseményenként</string>
+    <string name="sound_pack_desc">A hangcsomag egy mappa vagy zip, benne eseményekről elnevezett hangokkal, például join.wav vagy netsplit.wav, ahogy a mIRC With Speechnél. A mIRC With Speech, AdiIRC és irssi-sound csomagok is működnek. A csomagból hiányzó hangok maradnak, ahogy voltak.</string>
+    <string name="sound_pack_folder">Hangcsomag-mappa használata</string>
+    <string name="sound_pack_zip">Hangcsomag-zip használata</string>
+    <string name="sound_pack_reset">A Heydrun hangjainak használata</string>
+    <string name="sound_pack_set">A csomagból beállított hangok: %1$d</string>
+    <string name="sound_pack_none">A csomagban egy hang neve sem ismerős a Heydrunnak.</string>
+    <string name="sound_pack_reset_done">Visszaálltak a Heydrun saját hangjai.</string>
     <string name="sound_group_messages">Üzenetek</string>
     <string name="sound_group_private">Privát üzenetek és említések</string>
     <string name="sound_group_channel">Csatornaesemények</string>

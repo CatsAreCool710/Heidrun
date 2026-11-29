@@ -431,6 +431,13 @@
     <string name="setting_app_sounds">Töne in der App</string>
     <string name="setting_app_sounds_desc">Kurze Töne, während Heydrun offen ist, für das, was Benachrichtigungen nicht abdecken: Nachrichten in der angezeigten Unterhaltung, deine eigenen Nachrichten sowie Verbinden und Trennen.</string>
     <string name="settings_cat_sounds_desc">Heydruns eigene Töne und Vibrationen, für jedes Ereignis</string>
+    <string name="sound_pack_desc">Ein Soundpaket ist ein Ordner oder eine Zip-Datei mit Tönen, die nach Ereignissen benannt sind, etwa join.wav oder netsplit.wav, wie bei mIRC With Speech. Pakete für mIRC With Speech, AdiIRC und irssi-sound funktionieren auch. Töne, die ein Paket nicht hat, bleiben, wie sie waren.</string>
+    <string name="sound_pack_folder">Soundpaket-Ordner verwenden</string>
+    <string name="sound_pack_zip">Soundpaket-Zip verwenden</string>
+    <string name="sound_pack_reset">Heydruns Töne verwenden</string>
+    <string name="sound_pack_set">Aus dem Paket gesetzte Töne: %1$d</string>
+    <string name="sound_pack_none">In diesem Paket haben keine Töne Namen, die Heydrun kennt.</string>
+    <string name="sound_pack_reset_done">Heydruns eigene Töne sind zurück.</string>
     <string name="sound_group_messages">Nachrichten</string>
     <string name="sound_group_private">Private Nachrichten und Erwähnungen</string>
     <string name="sound_group_channel">Kanalereignisse</string>

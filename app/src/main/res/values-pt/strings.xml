@@ -431,6 +431,13 @@
     <string name="setting_app_sounds">Sons no app</string>
     <string name="setting_app_sounds_desc">Sons curtos com o Heydrun aberto, para o que as notificações não cobrem: mensagens na conversa na tela, suas próprias mensagens, e conectar e desconectar.</string>
     <string name="settings_cat_sounds_desc">Sons e vibrações do Heydrun, para cada evento</string>
+    <string name="sound_pack_desc">Um pacote de sons é uma pasta ou zip de sons com nomes de eventos, como join.wav ou netsplit.wav, como os do mIRC With Speech. Pacotes para mIRC With Speech, AdiIRC e irssi-sound também funcionam. Os sons que faltam no pacote ficam como estavam.</string>
+    <string name="sound_pack_folder">Usar uma pasta de sons</string>
+    <string name="sound_pack_zip">Usar um zip de sons</string>
+    <string name="sound_pack_reset">Usar os sons do Heydrun</string>
+    <string name="sound_pack_set">Sons definidos a partir do pacote: %1$d</string>
+    <string name="sound_pack_none">Nenhum som desse pacote tem um nome que o Heydrun conheça.</string>
+    <string name="sound_pack_reset_done">Os sons do Heydrun estão de volta.</string>
     <string name="sound_group_messages">Mensagens</string>
     <string name="sound_group_private">Mensagens privadas e menções</string>
     <string name="sound_group_channel">Eventos do canal</string>

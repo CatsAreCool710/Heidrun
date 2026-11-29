@@ -378,6 +378,9 @@
     <string name="setting_seconds">秒</string>
     <string name="setting_rejoin_on_kick">被踢后重新加入</string>
     <string name="setting_rejoin_on_kick_desc">在被踢出后自动重新加入频道。同一频道在 60 秒内的第二次被踢不会重新加入,以避免与 +i/+k/+b 模式形成循环。</string>
+    <string name="setting_identify_again">NickServ 要求时重新验证</string>
+    <string name="setting_identify_again_desc">连接后 NickServ 要求你验证时（例如服务重启或你取回昵称时），再次发送该网络的服务认证命令。仅在使用该网络本身的昵称且未登录时，30 秒内不会发送两次。</string>
+    <string name="vm_identifying_again">NickServ 要求验证：正在重新发送服务认证命令</string>
     <string name="setting_nick_regain">取回主昵称</string>
     <string name="setting_nick_regain_desc">因昵称被占用而使用备用昵称连接时，在几分钟内持续尝试切换回原昵称。</string>
     <string name="setting_enable_notifications">显示通知</string>

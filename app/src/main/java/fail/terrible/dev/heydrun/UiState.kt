@@ -483,6 +483,8 @@ data class UiSettings(
      * the loop case: a second kick within [AUTO_REJOIN_SUPPRESS_MS] is NOT rejoined.
      */
     val rejoinOnKick: Boolean = false,
+    /** Send a network's Service auth command again when NickServ asks you to identify after connecting. */
+    val identifyAgainWhenAsked: Boolean = true,
     /** Mentions notify with Heydrun's mention sound; off uses the silent highlight channel. */
     val playSoundOnHighlight: Boolean = true,
     val vibrateOnHighlight: Boolean = false,

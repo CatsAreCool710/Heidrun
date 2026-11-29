@@ -378,6 +378,9 @@
     <string name="setting_seconds">ثوانٍ</string>
     <string name="setting_rejoin_on_kick">إعادة الانضمام بعد الطرد</string>
     <string name="setting_rejoin_on_kick_desc">يعيد الانضمام تلقائياً إلى قناة بعد الطرد. الطرد الثاني من نفس القناة خلال 60 ثانية لا يُتبع بإعادة انضمام، لتجنب الحلقات مع أوضاع +i/+k/+b.</string>
+    <string name="setting_identify_again">التعريف مجددًا عندما يطلب NickServ</string>
+    <string name="setting_identify_again_desc">عندما يطلب منك NickServ التعريف بعد اتصالك، كما عند إعادة تشغيل الخدمات أو استعادة اسمك المستعار، يُرسَل أمر مصادقة الخدمات للشبكة مجددًا. فقط باسم الشبكة المستعار نفسه وعندما لا تكون مسجّل الدخول، وليس مرتين خلال 30 ثانية.</string>
+    <string name="vm_identifying_again">طلب NickServ تعريفك: يُرسَل أمر مصادقة الخدمات مجددًا</string>
     <string name="setting_nick_regain">استعادة النيك الأساسي</string>
     <string name="setting_nick_regain_desc">عند الاتصال بنيك بديل لأن نيكك مستخدم، يواصل المحاولة للعودة إليه لبضع دقائق.</string>
     <string name="setting_enable_notifications">إظهار الإشعارات</string>

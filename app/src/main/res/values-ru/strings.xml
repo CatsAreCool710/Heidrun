@@ -378,6 +378,9 @@
     <string name="setting_seconds">Секунд</string>
     <string name="setting_rejoin_on_kick">Возвращаться после кика</string>
     <string name="setting_rejoin_on_kick_desc">Автоматически возвращаться в канал после кика. Повторный кик с того же канала в течение 60 секунд не вызывает повторного входа, чтобы избежать циклов с режимами +i/+k/+b.</string>
+    <string name="setting_identify_again">Повторно идентифицироваться по запросу NickServ</string>
+    <string name="setting_identify_again_desc">Когда NickServ просит идентифицироваться после подключения, например после перезапуска сервисов или когда вы вернули свой ник, снова отправляется команда авторизации в сервисах для этой сети. Только с ником этой сети и если вы не вошли в аккаунт, и не дважды за 30 секунд.</string>
+    <string name="vm_identifying_again">NickServ просит идентифицироваться: команда авторизации отправляется снова</string>
     <string name="setting_nick_regain">Возвращать основной ник</string>
     <string name="setting_nick_regain_desc">Если вы подключились под запасным ником, потому что ваш занят, несколько минут продолжать попытки вернуть его.</string>
     <string name="setting_enable_notifications">Показывать уведомления</string>

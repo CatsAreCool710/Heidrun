@@ -378,6 +378,9 @@
     <string name="setting_seconds">Secondi</string>
     <string name="setting_rejoin_on_kick">Rientra dopo un kick</string>
     <string name="setting_rejoin_on_kick_desc">Rientra automaticamente in un canale dopo essere stato espulso. Un secondo kick sullo stesso canale entro 60 secondi non viene seguito da un rientro, per evitare loop contro le modalità +i/+k/+b.</string>
+    <string name="setting_identify_again">Identificati di nuovo quando NickServ lo chiede</string>
+    <string name="setting_identify_again_desc">Quando NickServ ti chiede di identificarti dopo la connessione, come al riavvio dei servizi o quando riottieni il tuo nick, invia di nuovo il comando di autenticazione ai servizi della rete. Solo con il nick della rete e se non hai effettuato l’accesso, e non due volte in 30 secondi.</string>
+    <string name="vm_identifying_again">NickServ chiede di identificarti: invio di nuovo del comando di autenticazione</string>
     <string name="setting_nick_regain">Recupera il nick principale</string>
     <string name="setting_nick_regain_desc">Se ti connetti con un nick alternativo perché il tuo è occupato, continua a provare a tornare al tuo per qualche minuto.</string>
     <string name="setting_enable_notifications">Mostra notifiche</string>

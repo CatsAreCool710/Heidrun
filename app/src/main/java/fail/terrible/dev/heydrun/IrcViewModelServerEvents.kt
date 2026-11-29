@@ -943,14 +943,7 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                             // Service auth command (e.g. /msg NickServ IDENTIFY password)
                             //    Runs first, before autojoin, so channels with +r can be joined.
                             profile?.serviceAuthCommand?.takeIf { it.isNotBlank() }?.let { cmd ->
-                                val trimmed = cmd.trim()
-                                if (trimmed.startsWith("/")) {
-                                    // Client command aliases
-                                    rt.client.handleSlashCommand(trimmed.drop(1), "*server*")
-                                } else {
-                                    // Raw IRC line
-                                    rt.client.sendRaw(trimmed)
-                                }
+                                sendServiceAuth(netId, rt.client, cmd)
                             }
 
                             // 3. Optional delay before autojoin & commands

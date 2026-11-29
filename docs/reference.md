@@ -85,6 +85,7 @@ A reply to one of your messages counts as a mention too, with or without your ni
   - **Message length in ZNC push**: shown with the message text on. How much of a message ZNC sends, 300 characters by default, from 50 to 1000. Choose Set up push notifications again after changing it.
 - **Load ZNC's controlpanel module without asking**: off by default. Heydrun uses ZNC's controlpanel module to add, change and delete networks and servers; when it isn't loaded, Heydrun asks before loading it, with **Don't ask again**. With this on, it loads it without asking.
 - **Rejoin on kick**: rejoins a channel after you're kicked. A second kick within 60 seconds isn't rejoined.
+- **Identify again when NickServ asks**: on by default. When NickServ asks you to identify after you've connected, as when services restart or you get your nick back, Heydrun sends the network's Service auth command again and says so in the server buffer. Only on the network's own nick, so a password isn't tried for someone else's nick, only when you aren't logged in, and not twice within 30 seconds.
 - **Regain primary nick**: if your nick was taken when you connected, keeps trying to get it back for a few minutes. Not through a bouncer, which keeps the nick itself.
 
 ## Notifications

@@ -378,6 +378,9 @@
     <string name="setting_seconds">Másodperc</string>
     <string name="setting_rejoin_on_kick">Visszalépés kirúgáskor</string>
     <string name="setting_rejoin_on_kick_desc">Kirúgást követő automatikus visszalépés csatornára. Ugyanazon csatornáról 60 mp-en belüli második kirúgáskor nincs visszalépés, elkerülendő a +i/+k/+b módok miatti végtelen ismétlődést.</string>
+    <string name="setting_identify_again">Újra azonosítás, ha a NickServ kéri</string>
+    <string name="setting_identify_again_desc">Ha a NickServ csatlakozás után azonosítást kér, például a szolgáltatások újraindulásakor vagy amikor visszakapod a nevedet, újra elküldi a hálózat szolgáltatás-hitelesítő parancsát. Csak a hálózat saját nevével, ha nem vagy bejelentkezve, és 30 másodpercen belül nem kétszer.</string>
+    <string name="vm_identifying_again">A NickServ azonosítást kér: a hitelesítő parancs újraküldése</string>
     <string name="setting_nick_regain">Elsődleges becenév visszaszerzése</string>
     <string name="setting_nick_regain_desc">Ha foglalt a beceneved, és tartalék becenévvel csatlakozol, néhány percig próbál visszaváltani rá.</string>
     <string name="setting_enable_notifications">Értesítések megjelenítése</string>

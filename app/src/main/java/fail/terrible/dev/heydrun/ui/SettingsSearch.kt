@@ -213,6 +213,8 @@ val SETTINGS_SEARCH_INDEX: List<SettingsSearchEntry> = listOf(
         descRes = R.string.setting_reconnect_interval_desc, keywords = "reconnect delay seconds"),
     SettingsSearchEntry(R.string.setting_rejoin_on_kick, SettingsCategory.IRC,
         descRes = R.string.setting_rejoin_on_kick_desc, keywords = "kick rejoin"),
+    SettingsSearchEntry(R.string.setting_identify_again, SettingsCategory.IRC,
+        descRes = R.string.setting_identify_again_desc, keywords = "nickserv identify login password services reidentify"),
     SettingsSearchEntry(R.string.setting_nick_regain, SettingsCategory.IRC,
         descRes = R.string.setting_nick_regain_desc, keywords = "nick regain reclaim ghost alternate fallback"),
 

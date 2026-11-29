@@ -378,6 +378,9 @@
     <string name="setting_seconds">Saniye</string>
     <string name="setting_rejoin_on_kick">Atılınca yeniden katıl</string>
     <string name="setting_rejoin_on_kick_desc">Bir kanaldan atıldıktan sonra otomatik olarak yeniden katılır. +i/+k/+b modlarına karşı döngüleri önlemek için aynı kanaldan 60 saniye içinde alınan ikinci atılma yeniden katılma denemesi yapmaz.</string>
+    <string name="setting_identify_again">NickServ istediğinde yeniden kimlik doğrula</string>
+    <string name="setting_identify_again_desc">Bağlandıktan sonra NickServ kimlik doğrulaman istediğinde, örneğin servisler yeniden başladığında ya da takma adını geri aldığında, ağın servis kimlik doğrulama komutunu yeniden gönderir. Yalnızca ağın kendi takma adıyla ve oturum açık değilken, 30 saniye içinde iki kez değil.</string>
+    <string name="vm_identifying_again">NickServ kimlik doğrulama istedi: kimlik doğrulama komutu yeniden gönderiliyor</string>
     <string name="setting_nick_regain">Birincil nick\'i geri al</string>
     <string name="setting_nick_regain_desc">Nick\'in kullanımda olduğu için yedek bir nick ile bağlandığında, birkaç dakika boyunca kendi nick\'ine dönmeyi dener.</string>
     <string name="setting_enable_notifications">Bildirimleri göster</string>

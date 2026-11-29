@@ -378,6 +378,9 @@
     <string name="setting_seconds">Secondes</string>
     <string name="setting_rejoin_on_kick">Rejoindre après un kick</string>
     <string name="setting_rejoin_on_kick_desc">Rejoindre automatiquement un canal après avoir été expulsé. Un second kick sur le même canal dans les 60 secondes n\'est pas suivi d\'une nouvelle tentative, pour éviter les boucles contre les modes +i/+k/+b.</string>
+    <string name="setting_identify_again">S’identifier à nouveau quand NickServ le demande</string>
+    <string name="setting_identify_again_desc">Quand NickServ vous demande de vous identifier après la connexion, par exemple au redémarrage des services ou quand vous récupérez votre pseudo, renvoie la commande d’authentification aux services du réseau. Seulement avec le pseudo du réseau et si vous n’êtes pas connecté à un compte, et pas deux fois en 30 secondes.</string>
+    <string name="vm_identifying_again">NickServ demande de vous identifier : envoi de votre commande d’authentification</string>
     <string name="setting_nick_regain">Récupérer le pseudo principal</string>
     <string name="setting_nick_regain_desc">Si vous vous connectez avec un pseudo de secours parce que le vôtre est pris, l\'application tente de le reprendre pendant quelques minutes.</string>
     <string name="setting_enable_notifications">Afficher les notifications</string>

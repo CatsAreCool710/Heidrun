@@ -1673,6 +1673,8 @@ class IrcViewModel(
 
     /** Networks whose account service is AuthServ (X3/srvx), learned from its notices. */
     internal val authServNetworks: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
+    /** When each network's Service auth command was last sent, so NickServ asking just after isn't answered twice. */
+    internal val serviceAuthSentAtMs = java.util.concurrent.ConcurrentHashMap<String, Long>()
 
     /** The account service to offer for [networkId]: AuthServ once it has spoken there, else NickServ. */
     fun accountService(networkId: String): String =

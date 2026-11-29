@@ -209,6 +209,7 @@ internal object SettingsJson {
                 // A new key: the old autoConnectOnStartup was saved off and never shown.
                 connectOnStart = o.optBoolean("connectOnStart", true),
                 rejoinOnKick = o.optBoolean("rejoinOnKick", false),
+                identifyAgainWhenAsked = o.optBoolean("identifyAgainWhenAsked", true),
                 playSoundOnHighlight = o.optBoolean("playSoundOnHighlight", true),
                 vibrateOnHighlight = o.optBoolean("vibrateOnHighlight", false),
                 vibrateIntensity = runCatching {
@@ -454,6 +455,7 @@ internal object SettingsJson {
         o.put("autoReconnectDelaySec", s.autoReconnectDelaySec)
         o.put("connectOnStart", s.connectOnStart)
         o.put("rejoinOnKick", s.rejoinOnKick)
+        o.put("identifyAgainWhenAsked", s.identifyAgainWhenAsked)
         o.put("playSoundOnHighlight", s.playSoundOnHighlight)
         o.put("vibrateOnHighlight", s.vibrateOnHighlight)
         o.put("vibrateIntensity", s.vibrateIntensity.name)

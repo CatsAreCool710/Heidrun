@@ -378,6 +378,9 @@
     <string name="setting_seconds">Seconden</string>
     <string name="setting_rejoin_on_kick">Opnieuw deelnemen na kick</string>
     <string name="setting_rejoin_on_kick_desc">Automatisch opnieuw deelnemen aan een kanaal na een kick. Een tweede kick in hetzelfde kanaal binnen 60 seconden wordt niet opgevolgd, om lussen tegen de modi +i/+k/+b te voorkomen.</string>
+    <string name="setting_identify_again">Opnieuw identificeren als NickServ erom vraagt</string>
+    <string name="setting_identify_again_desc">Als NickServ na het verbinden vraagt je te identificeren, zoals wanneer services herstarten of je je nick terugkrijgt, wordt het service-authenticatiecommando van het netwerk opnieuw verstuurd. Alleen met de eigen nick van het netwerk en als je niet bent ingelogd, en niet twee keer binnen 30 seconden.</string>
+    <string name="vm_identifying_again">NickServ vraagt je te identificeren: authenticatiecommando wordt opnieuw verstuurd</string>
     <string name="setting_nick_regain">Primaire nick heroveren</string>
     <string name="setting_nick_regain_desc">Als je verbindt met een alternatieve nick omdat de jouwe bezet is, wordt een paar minuten lang geprobeerd terug te wisselen.</string>
     <string name="setting_enable_notifications">Meldingen tonen</string>

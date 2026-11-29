@@ -378,6 +378,9 @@
     <string name="setting_seconds">Sekunden</string>
     <string name="setting_rejoin_on_kick">Nach Kick erneut betreten</string>
     <string name="setting_rejoin_on_kick_desc">Einen Kanal nach einem Kick automatisch wieder betreten. Ein zweiter Kick im selben Kanal innerhalb von 60 Sekunden führt zu keinem erneuten Betreten, um Schleifen bei den Modi +i/+k/+b zu vermeiden.</string>
+    <string name="setting_identify_again">Erneut identifizieren, wenn NickServ fragt</string>
+    <string name="setting_identify_again_desc">Wenn NickServ dich nach dem Verbinden auffordert, dich zu identifizieren, etwa nach einem Neustart der Services oder wenn du deinen Nick zurückbekommst, wird der Service-Anmeldebefehl des Netzwerks erneut gesendet. Nur mit dem eigenen Nick des Netzwerks und wenn du nicht angemeldet bist, und nicht zweimal innerhalb von 30 Sekunden.</string>
+    <string name="vm_identifying_again">NickServ möchte, dass du dich identifizierst: Service-Anmeldebefehl wird erneut gesendet</string>
     <string name="setting_nick_regain">Primären Nick zurückerlangen</string>
     <string name="setting_nick_regain_desc">Wenn du mit einem Ausweich-Nick verbindest, weil deiner belegt ist, wird einige Minuten lang versucht, zu ihm zurückzuwechseln.</string>
     <string name="setting_enable_notifications">Benachrichtigungen anzeigen</string>

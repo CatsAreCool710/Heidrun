@@ -20,6 +20,9 @@
 
 package fail.terrible.dev.heydrun
 
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.launch
+
 // ZNC: commands to its modules, playback requests (znc.in/playback), the buffextras module's
 // lines, and the network table *status ListNetworks prints. The state they use (zncLastSeen) is
 // IrcClient's.
@@ -50,6 +53,45 @@ internal fun serviceNoticeSound(from: String, text: String): AppSound? {
         else -> null
     }
 }
+
+/**
+ * Sends a network's Service auth command, such as /msg NickServ IDENTIFY: a /command as typed,
+ * anything else as a raw line.
+ */
+internal suspend fun IrcViewModel.sendServiceAuth(netId: String, client: IrcClient, command: String) {
+    val trimmed = command.trim()
+    if (trimmed.isEmpty()) return
+    serviceAuthSentAtMs[netId] = System.currentTimeMillis()
+    if (trimmed.startsWith("/")) client.handleSlashCommand(trimmed.drop(1), "*server*")
+    else client.sendRaw(trimmed)
+}
+
+/**
+ * NickServ asking you to identify after you've connected, as when services restart or you get your
+ * nick back: sends the network's Service auth command again, as irssi's and HexChat's NickServ
+ * scripts do. Only on the network's own nick, so a password isn't tried for someone else's; not
+ * when you're logged in already; and not within [REIDENTIFY_GAP_MS] of the last time.
+ */
+internal fun IrcViewModel.maybeIdentifyAgain(netId: String) {
+    val st = _state.value
+    if (!st.settings.identifyAgainWhenAsked) return
+    val profile = st.networks.firstOrNull { it.id == netId } ?: return
+    val command = profile.serviceAuthCommand?.takeIf { it.isNotBlank() } ?: return
+    val conn = st.connections[netId] ?: return
+    if (conn.myAccount != null) return
+    val myNick = conn.myNick ?: return
+    if (casefoldText(netId, myNick) != casefoldText(netId, profile.nick)) return
+    val now = System.currentTimeMillis()
+    if (now - (serviceAuthSentAtMs[netId] ?: 0L) < REIDENTIFY_GAP_MS) return
+    val client = runtimes[netId]?.client ?: return
+    serviceAuthSentAtMs[netId] = now
+    append(bufKey(netId, "*server*"), from = null, text = "*** " + appContext.getString(R.string.vm_identifying_again),
+        doNotify = false, isLocal = true)
+    viewModelScope.launch { sendServiceAuth(netId, client, command) }
+}
+
+/** How long after identifying NickServ's asking is taken as part of that, and not answered again. */
+private const val REIDENTIFY_GAP_MS = 30_000L
 
 /** Whether a quit's [reason] is a netsplit's: the two servers that parted, such as "a.libera.chat b.libera.chat". */
 internal fun isNetsplitReason(reason: String?): Boolean = reason != null && NETSPLIT_REASON.matches(reason.trim())

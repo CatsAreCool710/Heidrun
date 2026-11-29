@@ -1145,9 +1145,10 @@ fun IrcViewModel.reconnectNetwork(netId: String) {
  * User-requested full shutdown ("Exit").
  *
  * We aggressively suppress auto-reconnect + foreground-service restarts so the user doesn't
- * have to Force Stop the app.
+ * have to Force Stop the app. [afterwards], such as ending the process, runs once every
+ * network has sent its QUIT and closed, or after two seconds, so the quit message gets out.
  */
-fun IrcViewModel.exitApp() {
+fun IrcViewModel.exitApp(afterwards: (() -> Unit)? = null) {
     appExitRequested = true
 
     // Prevent auto-reconnect from bringing things back up while we're exiting.
@@ -1170,13 +1171,18 @@ fun IrcViewModel.exitApp() {
     runCatching { notifier.cancelConnection() }
 
     // Then disconnect everything.
-    disconnectAll()
+    val quitting = disconnectAll()
+    if (afterwards != null) {
+        appScope.launch {
+            withTimeoutOrNull(2_000L) { quitting.forEach { it.join() } }
+            withContext(Dispatchers.Main) { runCatching { afterwards() } }
+        }
+    }
 }
 
-fun IrcViewModel.disconnectAll() {
-    val netIds = runtimes.keys.toList()
-    for (id in netIds) disconnectNetwork(id)
-}
+/** Disconnects every network, each sending its QUIT; the jobs doing it, to wait for. */
+fun IrcViewModel.disconnectAll(): List<kotlinx.coroutines.Job> =
+    runtimes.keys.toList().map { disconnectNetwork(it) }
 
 /**
  * Orderly shutdown when the app is swiped from recents with background persistence off: send

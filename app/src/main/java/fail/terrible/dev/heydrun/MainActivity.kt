@@ -22,8 +22,6 @@ package fail.terrible.dev.heydrun
 import android.os.Build
 import android.os.Bundle
 import android.view.View
-import android.os.Handler
-import android.os.Looper
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import fail.terrible.dev.heydrun.ui.AppRoot
@@ -77,10 +75,8 @@ class MainActivity : ComponentActivity() {
         setContent {
             AppRoot(
                 vm,
-                onExit = {
-                    vm.exitApp()
-                    stopKeepAliveAndExitHard()
-                },
+                // Ends once every network has sent its QUIT, so the quit message gets out.
+                onExit = { vm.exitApp { stopKeepAliveAndExitHard() } },
             )
         }
     }
@@ -167,12 +163,7 @@ class MainActivity : ComponentActivity() {
                 val chan = intent.getStringExtra(NotificationHelper.EXTRA_JOIN_CHANNEL)
                 if (net != null && chan != null) vm.joinFromNotification(net, chan)
             }
-            NotificationHelper.ACTION_EXIT -> {
-                vm.exitApp()
-                Handler(Looper.getMainLooper()).postDelayed({
-                    stopKeepAliveAndExitHard()
-                }, 350)
-            }
+            NotificationHelper.ACTION_EXIT -> vm.exitApp { stopKeepAliveAndExitHard() }
         }
         vm.handleIntent(intent)
     }

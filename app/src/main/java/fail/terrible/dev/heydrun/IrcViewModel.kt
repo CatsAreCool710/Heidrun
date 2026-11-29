@@ -2070,10 +2070,10 @@ class IrcViewModel(
      * `/quit Going to lunch, back in an hour` actually send "Going to lunch,
      * back in an hour" on the wire instead of the user's default quit message.
      */
-    fun disconnectNetwork(netId: String, reasonOverride: String? = null) {
+    fun disconnectNetwork(netId: String, reasonOverride: String? = null): kotlinx.coroutines.Job {
         val quitMsg = reasonOverride?.trim()?.takeIf { it.isNotBlank() }
             ?: _state.value.settings.quitMessage.ifBlank { "Client disconnect" }
-        viewModelScope.launch {
+        return viewModelScope.launch {
             withNetLock(netId) {
             rescheduleStsOnClose(netId)
             val removedDesired = desiredConnected.remove(netId)

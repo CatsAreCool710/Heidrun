@@ -15,7 +15,7 @@ plugins {
 // workflow passes) add "-dev.<version code>", so a bug report names the exact build. Once
 // baseVersionName is released (its tag v<version> exists), dev builds are named for the next
 // patch instead, so a dev build made after 1.8.0 is 1.8.1-dev.N, not a 1.8.0 one.
-val baseVersionName = "1.8.1"
+val baseVersionName = "1.8.2"
 val isDevBuild: Boolean = providers.gradleProperty("dev").map { it == "true" }.getOrElse(false)
 val gitCommitCount: Int = runCatching {
     providers.exec { commandLine("git", "rev-list", "--count", "HEAD") }

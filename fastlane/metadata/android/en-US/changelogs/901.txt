@@ -1,0 +1,7 @@
+New:
+- A support channel, #heydrun on irc.stormux.org: Stormux joins it for you, and About has Join the support channel
+
+Fixed:
+- Network editor: Back inside a section, and Discard changes? before losing edits
+- The keyboard stays open when the phone turns
+- ZNC: playback is asked for once, and other clients no longer see Heydrun's commands

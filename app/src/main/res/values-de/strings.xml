@@ -577,7 +577,9 @@
     <string name="setting_sound_own_notices">Deine Notices</string>
     <string name="setting_sound_own_private">Deine privaten Nachrichten</string>
     <string name="setting_sound_joins">Betreten</string>
-    <string name="setting_sound_parts">Verlassen und Kicks</string>
+    <string name="setting_sound_parts">Verlassen</string>
+    <string name="setting_sound_kick">Kicks</string>
+    <string name="setting_sound_own_kick">Du kickst jemanden</string>
     <string name="setting_sound_quits">Beenden</string>
     <string name="setting_sound_sent">Gesendete Nachrichten</string>
     <string name="setting_sound_volume">Tonpegel</string>

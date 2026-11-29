@@ -577,7 +577,9 @@
     <string name="setting_sound_own_notices">Tus avisos</string>
     <string name="setting_sound_own_private">Tus mensajes privados</string>
     <string name="setting_sound_joins">Entradas</string>
-    <string name="setting_sound_parts">Salidas y expulsiones</string>
+    <string name="setting_sound_parts">Salidas</string>
+    <string name="setting_sound_kick">Expulsiones</string>
+    <string name="setting_sound_own_kick">Expulsas a alguien</string>
     <string name="setting_sound_quits">Desconexiones</string>
     <string name="setting_sound_sent">Mensajes que envías</string>
     <string name="setting_sound_volume">Nivel de los sonidos</string>

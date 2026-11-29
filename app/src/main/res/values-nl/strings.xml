@@ -577,7 +577,9 @@
     <string name="setting_sound_own_notices">Jouw notices</string>
     <string name="setting_sound_own_private">Jouw privéberichten</string>
     <string name="setting_sound_joins">Binnenkomsten</string>
-    <string name="setting_sound_parts">Vertrekken en kicks</string>
+    <string name="setting_sound_parts">Vertrekken</string>
+    <string name="setting_sound_kick">Kicks</string>
+    <string name="setting_sound_own_kick">Je kickt iemand</string>
     <string name="setting_sound_quits">Afsluitingen</string>
     <string name="setting_sound_sent">Berichten die je verstuurt</string>
     <string name="setting_sound_volume">Geluidsniveau</string>

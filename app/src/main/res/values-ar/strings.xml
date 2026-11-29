@@ -577,7 +577,9 @@
     <string name="setting_sound_own_notices">تنبيهاتك</string>
     <string name="setting_sound_own_private">رسائلك الخاصة</string>
     <string name="setting_sound_joins">الانضمامات</string>
-    <string name="setting_sound_parts">المغادرات والطرد</string>
+    <string name="setting_sound_parts">المغادرات</string>
+    <string name="setting_sound_kick">الطرد</string>
+    <string name="setting_sound_own_kick">تطرد أحدًا</string>
     <string name="setting_sound_quits">الخروج من الشبكة</string>
     <string name="setting_sound_sent">الرسائل التي ترسلها</string>
     <string name="setting_sound_volume">شدة الأصوات</string>

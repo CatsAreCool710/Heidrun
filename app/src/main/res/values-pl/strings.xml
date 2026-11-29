@@ -577,7 +577,9 @@
     <string name="setting_sound_own_notices">Twoje powiadomienia (notice)</string>
     <string name="setting_sound_own_private">Twoje prywatne wiadomości</string>
     <string name="setting_sound_joins">Dołączenia</string>
-    <string name="setting_sound_parts">Wyjścia i wyrzucenia</string>
+    <string name="setting_sound_parts">Wyjścia</string>
+    <string name="setting_sound_kick">Wyrzucenia</string>
+    <string name="setting_sound_own_kick">Wyrzucasz kogoś</string>
     <string name="setting_sound_quits">Odejścia z sieci</string>
     <string name="setting_sound_sent">Wysyłane wiadomości</string>
     <string name="setting_sound_volume">Poziom dźwięków</string>

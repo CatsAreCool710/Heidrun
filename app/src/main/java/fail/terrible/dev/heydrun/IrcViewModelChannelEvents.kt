@@ -391,8 +391,8 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
                 val kickedMe = ev.victim.equals(myNick, ignoreCase = true)
                 if (!kickedMe) smartFilter.left(chanKey, casefoldText(netId, ev.victim))
                 if (!kickedMe && !showsEvent(chanKey, ChannelEventKind.KICK)) return@run
-                // Someone else's kick sounds like a part, as in irssi-sound; being kicked
-                // yourself has its own sound, wherever you are in the app.
+                // Someone else's kick, and yours, have sounds of their own in the buffer, as
+                // parts do; being kicked yourself has its own, wherever you are in the app.
                 if (!ev.isHistory && kickedMe) alert(
                     AlertEvent.KICKED, netId,
                     title = appContext.getString(R.string.alert_kicked_title, ev.channel),
@@ -403,7 +403,10 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
                     detail = listOfNotNull(ev.channel, ev.byNick).joinToString(", "),
                     buffer = ev.channel,
                 )
-                else if (!ev.isHistory && bufferSoundsFor(chanKey)) playAppSound(AppSound.PART, ev.victim)
+                else if (!ev.isHistory && bufferSoundsFor(chanKey)) {
+                    val byMe = ev.byNick?.equals(myNick, ignoreCase = true) == true
+                    playAppSound(if (byMe) AppSound.OWN_KICK else AppSound.KICK, ev.victim)
+                }
                 val by = ev.byNick ?: "?"
                 val reason = ev.reason?.takeIf { it.isNotBlank() }
                 val msg = if (kickedMe) {

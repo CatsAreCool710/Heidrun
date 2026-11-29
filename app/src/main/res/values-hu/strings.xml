@@ -577,7 +577,9 @@
     <string name="setting_sound_own_notices">Saját értesítőid</string>
     <string name="setting_sound_own_private">Saját privát üzeneteid</string>
     <string name="setting_sound_joins">Belépések</string>
-    <string name="setting_sound_parts">Kilépések és kirúgások</string>
+    <string name="setting_sound_parts">Kilépések</string>
+    <string name="setting_sound_kick">Kirúgások</string>
+    <string name="setting_sound_own_kick">Kirúgsz valakit</string>
     <string name="setting_sound_quits">Kilépések a hálózatról</string>
     <string name="setting_sound_sent">Elküldött üzeneteid</string>
     <string name="setting_sound_volume">Hangszint</string>

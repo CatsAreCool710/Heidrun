@@ -577,7 +577,9 @@
     <string name="setting_sound_own_notices">내 공지</string>
     <string name="setting_sound_own_private">내 개인 메시지</string>
     <string name="setting_sound_joins">참여</string>
-    <string name="setting_sound_parts">나가기 및 추방</string>
+    <string name="setting_sound_parts">나가기</string>
+    <string name="setting_sound_kick">추방</string>
+    <string name="setting_sound_own_kick">내가 추방함</string>
     <string name="setting_sound_quits">종료</string>
     <string name="setting_sound_sent">보낸 메시지</string>
     <string name="setting_sound_volume">소리 크기</string>

@@ -56,6 +56,8 @@ internal fun hapticPattern(sound: AppSound, p: HapticPrimitives): List<Pulse> = 
     AppSound.IDENTIFY_FAILED -> listOf(Pulse(40, 1f, 110, p.click), Pulse(50, 1f, 100, p.fall), Pulse(90, 1f, 0, p.thud))
     AppSound.MEMO -> listOf(Pulse(40, 0.7f, 80, p.click), Pulse(50, 0.7f, 180, p.rise), Pulse(50, 0.7f, 70, p.fall), Pulse(50, 0.7f, 0, p.rise))
     AppSound.KICKED -> listOf(Pulse(90, 1f, 40, p.thud), Pulse(50, 1f, 230, p.fall), Pulse(90, 1f, 0, p.thud))
+    AppSound.KICK -> listOf(Pulse(40, 0.7f, 80, p.click), Pulse(50, 0.7f, 70, p.fall), Pulse(90, 0.7f, 40, p.thud), Pulse(90, 0.7f, 0, p.thud))
+    AppSound.OWN_KICK -> listOf(Pulse(90, 0.5f, 40, p.thud), Pulse(40, 0.5f, 80, p.click), Pulse(50, 0.5f, 0, p.fall))
     AppSound.BANNED -> listOf(Pulse(90, 1f, 210, p.thud), Pulse(90, 1f, 0, p.thud))
     AppSound.LOCKED -> listOf(Pulse(90, 1f, 160, p.thud), Pulse(40, 1f, 0, p.click))
     AppSound.NETSPLIT -> listOf(Pulse(90, 1f, 40, p.thud), Pulse(50, 1f, 50, p.fall), Pulse(50, 1f, 70, p.fall), Pulse(90, 1f, 0, p.thud))

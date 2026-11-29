@@ -577,7 +577,9 @@
     <string name="setting_sound_own_notices">Ваши уведомления (notice)</string>
     <string name="setting_sound_own_private">Ваши личные сообщения</string>
     <string name="setting_sound_joins">Входы</string>
-    <string name="setting_sound_parts">Выходы и кики</string>
+    <string name="setting_sound_parts">Выходы</string>
+    <string name="setting_sound_kick">Кики</string>
+    <string name="setting_sound_own_kick">Вы выгнали кого-то</string>
     <string name="setting_sound_quits">Выходы из сети</string>
     <string name="setting_sound_sent">Отправленные сообщения</string>
     <string name="setting_sound_volume">Уровень звуков</string>

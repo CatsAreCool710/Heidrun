@@ -72,7 +72,7 @@ internal fun IrcViewModel.appSoundForOther(sound: AppSound, detail: String? = nu
 
 /** Events whose caption says something the screen doesn't already show. */
 private val CAPTIONED = setOf(
-    AppSound.MENTION, AppSound.HIGHLIGHT, AppSound.PRIVATE, AppSound.JOIN, AppSound.PART, AppSound.QUIT, AppSound.TYPING,
+    AppSound.MENTION, AppSound.HIGHLIGHT, AppSound.PRIVATE, AppSound.JOIN, AppSound.PART, AppSound.KICK, AppSound.QUIT, AppSound.TYPING,
     AppSound.NOTIFY_ONLINE, AppSound.NOTIFY_OFFLINE, AppSound.INVITE, AppSound.KICKED, AppSound.DCC_OFFER,
     AppSound.NICK, AppSound.TOPIC, AppSound.CONNECTED, AppSound.DISCONNECTED, AppSound.REACTED,
     AppSound.OP, AppSound.DEOP, AppSound.VOICE, AppSound.DEVOICE, AppSound.BANNED, AppSound.LOCKED,

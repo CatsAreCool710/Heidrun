@@ -577,7 +577,9 @@
     <string name="setting_sound_own_notices">自分の通知メッセージ</string>
     <string name="setting_sound_own_private">自分のプライベートメッセージ</string>
     <string name="setting_sound_joins">参加</string>
-    <string name="setting_sound_parts">退出とキック</string>
+    <string name="setting_sound_parts">退出</string>
+    <string name="setting_sound_kick">キック</string>
+    <string name="setting_sound_own_kick">自分がキックしたとき</string>
     <string name="setting_sound_quits">終了</string>
     <string name="setting_sound_sent">送信したメッセージ</string>
     <string name="setting_sound_volume">サウンドのレベル</string>

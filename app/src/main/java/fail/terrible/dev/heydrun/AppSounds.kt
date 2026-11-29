@@ -44,6 +44,9 @@ enum class AppSound(val res: Int, val toggle: String, val labelRes: Int) {
     HIGHLIGHT(R.raw.snd_highlight, "HIGHLIGHT", R.string.setting_sound_highlight_words),
     JOIN(R.raw.snd_join, "JOIN", R.string.setting_sound_joins),
     PART(R.raw.snd_part, "PART", R.string.setting_sound_parts),
+    // Someone else kicked, and you kicking someone; being kicked yourself is KICKED.
+    KICK(R.raw.snd_kick, "KICK", R.string.setting_sound_kick),
+    OWN_KICK(R.raw.snd_own_kick, "OWN_KICK", R.string.setting_sound_own_kick),
     QUIT(R.raw.snd_quit, "QUIT", R.string.setting_sound_quits),
     TYPING(R.raw.snd_typing, "TYPING", R.string.setting_sound_typing),
     NOTIFY_ONLINE(R.raw.snd_notify_online, "NOTIFY_ONLINE", R.string.setting_sound_notify_online),

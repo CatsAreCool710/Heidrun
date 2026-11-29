@@ -378,6 +378,17 @@ def heydrun_sounds():
     # Kicked: a knock, a fall, and the door slammed behind you.
     k.knock(0, 10).sweep(0.12, 660, 220, 0.25, gain=0.6).knock(0.4, 8)
     put("snd_kicked", k, lambda s: fade_h(s, 0, 0.7, 0.15))
+    # Someone else kicked: part's two tones stepping down, and the door slammed behind them,
+    # banging twice; felt as part's, then the door.
+    kk = Score(0.7, "snd_kick")
+    kk.tone(0, 1800, 0.2).tone(0.12, 1500, 0.2).knock(0.24, 12, gain=0.8).knock(0.32, 14, gain=0.5)
+    kk.feel[0] = (0, "click")
+    put("snd_kick", kk, lambda s: fade_h(s, 0, 0.55, 0.15))
+    # Kicking someone yourself: your shove, then part's two tones as they go, lighter.
+    ok_ = Score(0.5, "snd_own_kick")
+    ok_.knock(0, 12, gain=0.8).tone(0.1, 1800, 0.3).tone(0.22, 1500, 0.3)
+    ok_.feel[1] = (0.1, "click")
+    put("snd_own_kick", ok_, lambda s: fade_h(s, 0, 0.45, 0.15))
     b = Score(1.0, "snd_banned")
     b.slam(0, 0.25).slam(0.3, 0.25)
     put("snd_banned", b, lambda s: fade_h(s, 0, 0.9, 0.3))
@@ -433,7 +444,7 @@ IRSSI_PULSES = {
     "OWN_PRIVATE": [(60, 0.5, 60, "spin"), (50, 0.5, 0, "rise")],
     # mention: half a second of two sweeps crossing, up and down at once, the strongest.
     "MENTION": [(90, 1.0, 60, "thud"), (50, 1.0, 60, "rise"), (50, 1.0, 0, "fall")],
-    # join: two tones stepping up at 120 ms; part stepping down; kicks share part's sound.
+    # join: two tones stepping up at 120 ms; part stepping down.
     "JOIN": [(40, 0.7, 80, "click"), (50, 0.7, 0, "rise")],
     "PART": [(40, 0.7, 80, "click"), (50, 0.7, 0, "fall")],
     # quit: an explosion, a second of overdriven roar dying away over half a second more.

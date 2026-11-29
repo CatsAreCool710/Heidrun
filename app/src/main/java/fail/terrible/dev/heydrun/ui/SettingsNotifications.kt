@@ -406,7 +406,7 @@ internal val SOUND_GROUPS: List<Pair<Int, List<AppSound>>> = listOf(
         AppSound.OWN_REACTION, AppSound.TYPING,
     ),
     R.string.sound_group_channel to listOf(
-        AppSound.JOIN, AppSound.PART, AppSound.QUIT, AppSound.NICK, AppSound.TOPIC, AppSound.NETSPLIT, AppSound.KNOCK,
+        AppSound.JOIN, AppSound.PART, AppSound.KICK, AppSound.OWN_KICK, AppSound.QUIT, AppSound.NICK, AppSound.TOPIC, AppSound.NETSPLIT, AppSound.KNOCK,
     ),
     R.string.sound_group_you to listOf(
         AppSound.OP, AppSound.DEOP, AppSound.VOICE, AppSound.DEVOICE, AppSound.KICKED, AppSound.BANNED,

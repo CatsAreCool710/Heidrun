@@ -577,7 +577,9 @@
     <string name="setting_sound_own_notices">Your notices</string>
     <string name="setting_sound_own_private">Your private messages</string>
     <string name="setting_sound_joins">Joins</string>
-    <string name="setting_sound_parts">Parts and kicks</string>
+    <string name="setting_sound_parts">Parts</string>
+    <string name="setting_sound_kick">Kicks</string>
+    <string name="setting_sound_own_kick">You kick someone</string>
     <string name="setting_sound_quits">Quits</string>
     <string name="setting_sound_sent">Messages you send</string>
     <string name="setting_sound_volume">Sound level</string>

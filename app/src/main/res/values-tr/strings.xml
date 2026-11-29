@@ -577,7 +577,9 @@
     <string name="setting_sound_own_notices">Bildirimleriniz (notice)</string>
     <string name="setting_sound_own_private">Özel mesajlarınız</string>
     <string name="setting_sound_joins">Katılmalar</string>
-    <string name="setting_sound_parts">Ayrılmalar ve atılmalar</string>
+    <string name="setting_sound_parts">Ayrılmalar</string>
+    <string name="setting_sound_kick">Atılmalar</string>
+    <string name="setting_sound_own_kick">Birini attığınızda</string>
     <string name="setting_sound_quits">Ağdan çıkışlar</string>
     <string name="setting_sound_sent">Gönderdiğiniz mesajlar</string>
     <string name="setting_sound_volume">Sesin yüksekliği</string>

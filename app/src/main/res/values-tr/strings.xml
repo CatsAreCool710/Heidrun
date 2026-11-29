@@ -425,7 +425,9 @@
     <string name="setting_mention_in_view">Açık konuşmada ses</string>
     <string name="setting_mention_in_view_desc">Ekrandaki konuşmadaki bahsedilmeler ve özel mesajlar bildirim vermez. Yine de seslerini çal, açıksa titret; uygulama içi sesler kapalı olsa bile.</string>
     <string name="setting_notify_while_open">Heydrun\'ı kullanırken</string>
-    <string name="setting_notify_while_open_desc">Diğer konuşmalardaki bahsedilmeler ve özel mesajlar, Heydrun açıkken de Heydrun\'ın ses düzeyindeki sesleriyle bildirim verir. Kapalı: uygulamadan çıkana kadar yalnızca seslerini duyarsınız.</string>
+    <string name="setting_notify_while_open_desc">Diğer konuşmalardaki bahsedilmeler ve özel mesajlar ile davetler, Heydrun açıkken de Heydrun\'ın ses düzeyindeki sesleriyle bildirim verir. Kapalı: uygulamadan çıkana kadar yalnızca seslerini duyarsınız.</string>
+    <string name="setting_invites_where_you_are">Davetleri bulunduğun konuşmada göster</string>
+    <string name="setting_invites_where_you_are_desc">Bir kanala davet, HexChat ve irssi\'nin bulunduğun pencerede gösterdiği gibi, yalnızca sunucu arabelleğinde değil ekrandaki konuşmada da görünür.</string>
     <string name="setting_bg_sound">Arka planda bildirim sesleri</string>
     <string name="setting_bg_sound_same">Heydrun\'ın ses düzeyinde</string>
     <string name="setting_bg_sound_android">Diğer uygulamalar gibi</string>

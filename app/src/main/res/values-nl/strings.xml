@@ -425,7 +425,9 @@
     <string name="setting_mention_in_view">Geluid in het open gesprek</string>
     <string name="setting_mention_in_view_desc">Vermeldingen en privéberichten in het gesprek op het scherm geven geen melding. Speel hun geluid toch af, en tril als dat aan staat, ook als geluiden in de app uit staan.</string>
     <string name="setting_notify_while_open">Terwijl je Heydrun gebruikt</string>
-    <string name="setting_notify_while_open_desc">Vermeldingen en privéberichten in andere gesprekken geven ook een melding terwijl Heydrun open is, met hun geluid op het volume van Heydrun. Uit: je hoort alleen hun geluid tot je de app verlaat.</string>
+    <string name="setting_notify_while_open_desc">Vermeldingen en privéberichten in andere gesprekken, en uitnodigingen, geven ook een melding terwijl Heydrun open is, met hun geluid op het volume van Heydrun. Uit: je hoort alleen hun geluid tot je de app verlaat.</string>
+    <string name="setting_invites_where_you_are">Uitnodigingen tonen in het gesprek waarin je bent</string>
+    <string name="setting_invites_where_you_are_desc">Een uitnodiging voor een kanaal verschijnt ook in het gesprek op het scherm, zoals HexChat en irssi die tonen in het venster waarin je bent, niet alleen in de serverbuffer.</string>
     <string name="setting_bg_sound">Meldingsgeluiden op de achtergrond</string>
     <string name="setting_bg_sound_same">Op het volume van Heydrun</string>
     <string name="setting_bg_sound_android">Zoals andere apps</string>

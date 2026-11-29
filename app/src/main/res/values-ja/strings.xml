@@ -425,7 +425,9 @@
     <string name="setting_mention_in_view">開いている会話での音</string>
     <string name="setting_mention_in_view_desc">画面の会話のメンションとプライベートメッセージは通知されません。それでも音を鳴らし、オンならバイブもします。アプリ内サウンドがオフでも鳴ります。</string>
     <string name="setting_notify_while_open">Heydrun の使用中</string>
-    <string name="setting_notify_while_open_desc">Heydrun を開いている間も、他の会話のメンションとプライベートメッセージを Heydrun の音量の音付きで通知します。オフ: アプリを離れるまでは音だけが鳴ります。</string>
+    <string name="setting_notify_while_open_desc">Heydrun を開いている間も、他の会話のメンションとプライベートメッセージ、招待を Heydrun の音量の音付きで通知します。オフ: アプリを離れるまでは音だけが鳴ります。</string>
+    <string name="setting_invites_where_you_are">招待を今いる会話に表示</string>
+    <string name="setting_invites_where_you_are_desc">チャンネルへの招待を、サーバーバッファだけでなく画面上の会話にも表示します。HexChat や irssi が今いるウィンドウに表示するのと同じです。</string>
     <string name="setting_bg_sound">バックグラウンドでの通知音</string>
     <string name="setting_bg_sound_same">Heydrun の音量で</string>
     <string name="setting_bg_sound_android">他のアプリと同じ</string>

@@ -109,6 +109,12 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
             if (_state.value.buffers.containsKey(chanKey)) {
                 append(chanKey, from = null, text = "* " + appContext.getString(R.string.vm_invited_here, ev.from), speechKind = "invite", timeMs = ev.timeMs, doNotify = false, isLocal = false)
             }
+            // And in the buffer on screen, as HexChat and irssi show an invite in the window
+            // you're in, so it's seen where you are, not only in the server buffer.
+            val onScreen = _state.value.selectedBuffer
+            if (_state.value.settings.showInvitesWhereYouAre && onScreen.isNotBlank() && onScreen != serverKey && onScreen != chanKey && splitKey(onScreen).first == netId) {
+                append(onScreen, from = null, text = line, speechKind = "invite", timeMs = ev.timeMs, doNotify = false, isLocal = false)
+            }
         }
 
         // Server-sent ERROR (fatal). IrcCore already emits Disconnected afterwards.

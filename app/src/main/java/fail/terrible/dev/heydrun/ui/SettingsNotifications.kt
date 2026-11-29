@@ -171,6 +171,11 @@ item(key = "notify_while_open") {
         }
     }
 }
+item(key = "invites_where_you_are") {
+    SettingToggle(stringResource(R.string.setting_invites_where_you_are), s.showInvitesWhereYouAre, description = stringResource(R.string.setting_invites_where_you_are_desc)) {
+        onUpdate { copy(showInvitesWhereYouAre = !showInvitesWhereYouAre) }
+    }
+}
 item(key = "notif_group_sound") { SettingsSubheading(stringResource(R.string.notif_group_sound)) }
 // Android's own settings for each notification category: sound, vibration, importance.
 item(key = "notif_categories") {

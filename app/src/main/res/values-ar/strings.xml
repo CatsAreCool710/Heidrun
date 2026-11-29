@@ -425,7 +425,9 @@
     <string name="setting_mention_in_view">صوت في المحادثة المفتوحة</string>
     <string name="setting_mention_in_view_desc">لا تصلك إشعارات للإشارات والرسائل الخاصة في المحادثة المعروضة. شغّل صوتها رغم ذلك، واهتز إن كان الاهتزاز مفعّلًا، حتى مع إيقاف الأصوات داخل التطبيق.</string>
     <string name="setting_notify_while_open">أثناء استخدام Heydrun</string>
-    <string name="setting_notify_while_open_desc">تُشعرك الإشارات والرسائل الخاصة في المحادثات الأخرى أثناء فتح Heydrun أيضًا، بصوتها على مستوى صوت Heydrun. عند الإيقاف: تسمع صوتها فقط حتى تغادر التطبيق.</string>
+    <string name="setting_notify_while_open_desc">تُشعرك الإشارات والرسائل الخاصة في المحادثات الأخرى، والدعوات، أثناء فتح Heydrun أيضًا، بصوتها على مستوى صوت Heydrun. عند الإيقاف: تسمع صوتها فقط حتى تغادر التطبيق.</string>
+    <string name="setting_invites_where_you_are">عرض الدعوات في المحادثة التي أنت فيها</string>
+    <string name="setting_invites_where_you_are_desc">تظهر الدعوة إلى قناة في المحادثة المعروضة أيضًا، كما يعرضها HexChat وirssi في النافذة التي أنت فيها، لا في مخزن الخادم وحده.</string>
     <string name="setting_bg_sound">أصوات الإشعارات في الخلفية</string>
     <string name="setting_bg_sound_same">بمستوى صوت Heydrun</string>
     <string name="setting_bg_sound_android">مثل التطبيقات الأخرى</string>

@@ -425,7 +425,9 @@
     <string name="setting_mention_in_view">Hang a megnyitott beszélgetésben</string>
     <string name="setting_mention_in_view_desc">A képernyőn lévő beszélgetés említései és privát üzenetei nem küldenek értesítést. A hangjuk mégis szóljon, és rezegjen, ha az be van kapcsolva, akkor is, ha az alkalmazáson belüli hangok ki vannak kapcsolva.</string>
     <string name="setting_notify_while_open">Heydrun használata közben</string>
-    <string name="setting_notify_while_open_desc">A más beszélgetések említései és privát üzenetei akkor is értesítenek, ha a Heydrun nyitva van, a Heydrun hangerején szóló hanggal. Ki: amíg el nem hagyod az alkalmazást, csak a hangjukat hallod.</string>
+    <string name="setting_notify_while_open_desc">A más beszélgetések említései és privát üzenetei, valamint a meghívások akkor is értesítenek, ha a Heydrun nyitva van, a Heydrun hangerején szóló hanggal. Ki: amíg el nem hagyod az alkalmazást, csak a hangjukat hallod.</string>
+    <string name="setting_invites_where_you_are">Meghívások megjelenítése abban a beszélgetésben, ahol vagy</string>
+    <string name="setting_invites_where_you_are_desc">A csatornára szóló meghívás a képernyőn lévő beszélgetésben is megjelenik, ahogy a HexChat és az irssi abban az ablakban mutatja, ahol vagy, nem csak a szerver pufferében.</string>
     <string name="setting_bg_sound">Értesítési hangok a háttérben</string>
     <string name="setting_bg_sound_same">A Heydrun hangerején</string>
     <string name="setting_bg_sound_android">Mint más alkalmazások</string>

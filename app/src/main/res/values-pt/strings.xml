@@ -425,7 +425,9 @@
     <string name="setting_mention_in_view">Som na conversa aberta</string>
     <string name="setting_mention_in_view_desc">Menções e mensagens privadas na conversa na tela não notificam você. Toque o som mesmo assim, e vibre se estiver ativado, mesmo com os sons no app desativados.</string>
     <string name="setting_notify_while_open">Enquanto você usa o Heydrun</string>
-    <string name="setting_notify_while_open_desc">Menções e mensagens privadas em outras conversas também notificam você com o Heydrun aberto, com o som no volume do Heydrun. Desativado: você só ouve o som até sair do app.</string>
+    <string name="setting_notify_while_open_desc">Menções e mensagens privadas em outras conversas, e convites, também notificam você com o Heydrun aberto, com o som no volume do Heydrun. Desativado: você só ouve o som até sair do app.</string>
+    <string name="setting_invites_where_you_are">Mostrar os convites na conversa em que está</string>
+    <string name="setting_invites_where_you_are_desc">Um convite para um canal aparece também na conversa no ecrã, como o HexChat e o irssi o mostram na janela em que está, não só no buffer do servidor.</string>
     <string name="setting_bg_sound">Sons de notificação em segundo plano</string>
     <string name="setting_bg_sound_same">No volume do Heydrun</string>
     <string name="setting_bg_sound_android">Como outros apps</string>

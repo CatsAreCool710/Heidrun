@@ -425,7 +425,9 @@
     <string name="setting_mention_in_view">当前对话中的声音</string>
     <string name="setting_mention_in_view_desc">屏幕上对话中的提及和私信不会发通知。仍然播放其声音，如已开启也会振动，即使应用内声音已关闭。</string>
     <string name="setting_notify_while_open">使用 Heydrun 时</string>
-    <string name="setting_notify_while_open_desc">Heydrun 打开时，其他对话中的提及和私信也会通知你，并以 Heydrun 的音量播放声音。关闭：在你离开应用前只会听到声音。</string>
+    <string name="setting_notify_while_open_desc">Heydrun 打开时，其他对话中的提及和私信以及邀请也会通知你，并以 Heydrun 的音量播放声音。关闭：在你离开应用前只会听到声音。</string>
+    <string name="setting_invites_where_you_are">在你所在的对话中显示邀请</string>
+    <string name="setting_invites_where_you_are_desc">频道邀请也会显示在屏幕上的对话中，就像 HexChat 和 irssi 在你所在的窗口中显示一样，而不仅是在服务器缓冲区。</string>
     <string name="setting_bg_sound">后台通知声音</string>
     <string name="setting_bg_sound_same">使用 Heydrun 的音量</string>
     <string name="setting_bg_sound_android">与其他应用相同</string>

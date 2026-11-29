@@ -425,7 +425,9 @@
     <string name="setting_mention_in_view">Ton in der offenen Unterhaltung</string>
     <string name="setting_mention_in_view_desc">Erwähnungen und private Nachrichten in der angezeigten Unterhaltung lösen keine Benachrichtigung aus. Ihren Ton trotzdem abspielen und vibrieren, wenn das an ist, auch wenn die Töne in der App aus sind.</string>
     <string name="setting_notify_while_open">Während du Heydrun benutzt</string>
-    <string name="setting_notify_while_open_desc">Erwähnungen und private Nachrichten in anderen Unterhaltungen benachrichtigen dich auch, während Heydrun offen ist, mit ihrem Ton in Heydruns Lautstärke. Aus: Du hörst nur ihren Ton, bis du die App verlässt.</string>
+    <string name="setting_notify_while_open_desc">Erwähnungen und private Nachrichten in anderen Unterhaltungen sowie Einladungen benachrichtigen dich auch, während Heydrun offen ist, mit ihrem Ton in Heydruns Lautstärke. Aus: Du hörst nur ihren Ton, bis du die App verlässt.</string>
+    <string name="setting_invites_where_you_are">Einladungen in der Unterhaltung zeigen, in der du bist</string>
+    <string name="setting_invites_where_you_are_desc">Eine Einladung in einen Kanal erscheint auch in der Unterhaltung auf dem Bildschirm, wie HexChat und irssi sie im Fenster zeigen, in dem du bist, nicht nur im Serverpuffer.</string>
     <string name="setting_bg_sound">Benachrichtigungstöne im Hintergrund</string>
     <string name="setting_bg_sound_same">In Heydruns Lautstärke</string>
     <string name="setting_bg_sound_android">Wie andere Apps</string>

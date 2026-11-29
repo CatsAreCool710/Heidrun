@@ -425,7 +425,9 @@
     <string name="setting_mention_in_view">Sound in the open buffer</string>
     <string name="setting_mention_in_view_desc">Mentions and private messages in the buffer on screen don\'t notify you. Play their sound anyway, and vibrate if that\'s on, even with in-app sounds off.</string>
     <string name="setting_notify_while_open">While you\'re using Heydrun</string>
-    <string name="setting_notify_while_open_desc">Mentions and private messages in other buffers notify you while Heydrun is open too, with their sound at Heydrun\'s volume. Off: you only hear their sound until you leave the app.</string>
+    <string name="setting_notify_while_open_desc">Mentions and private messages in other buffers, and invites, notify you while Heydrun is open too, with their sound at Heydrun\'s volume. Off: you only hear their sound until you leave the app.</string>
+    <string name="setting_invites_where_you_are">Show invites in the buffer you\'re in</string>
+    <string name="setting_invites_where_you_are_desc">An invite to a channel shows in the buffer on screen too, as HexChat and irssi show it in the window you\'re in, not only in the server buffer.</string>
     <string name="setting_bg_sound">Notification sounds in the background</string>
     <string name="setting_bg_sound_same">At Heydrun\'s sound volume</string>
     <string name="setting_bg_sound_android">Like other apps</string>

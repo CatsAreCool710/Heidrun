@@ -953,6 +953,7 @@ class IrcViewModel(
         launchExpandedNetworkIdsSync()
         launchNotificationAvatarSync()
         launchConnectionSounds()
+        launchSoundLoading()
         startAwayPolling()
         // Hydrate flap-paused state from DataStore before any connections start.
         // This must be a suspend call, so we run it in viewModelScope. It completes almost

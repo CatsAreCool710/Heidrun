@@ -179,6 +179,20 @@ internal fun IrcViewModel.isBufferInView(bufferKey: String): Boolean {
 }
 
 /**
+ * Loads the in-app sounds as soon as settings are read, with them on. Made on the first sound
+ * wanted, they were still loading as networks connected on start, and a sound more than a moment
+ * late is skipped, so the first ones, connected among them, were never heard.
+ */
+internal fun IrcViewModel.launchSoundLoading() {
+    viewModelScope.launch {
+        _state
+            .map { Triple(it.settings.appSoundsEnabled, it.settings.appSoundStream, it.settings.appSoundCustom) }
+            .distinctUntilChanged()
+            .collect { (on, stream, custom) -> if (on) appSoundsFor(stream).applyCustom(custom) }
+    }
+}
+
+/**
  * Plays the connected and disconnected sounds as networks come and go. Watches the
  * connection state rather than each place that changes it.
  */

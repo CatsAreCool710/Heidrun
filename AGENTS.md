@@ -21,7 +21,7 @@ An accessible, overengineered IRC client for Android, built first for screen rea
 - `app/src/test/`: unit tests; `TestIrcServer.kt` is a fake server for client tests
 - `docs/`: the user guides, published as the website by `tools/site/build.py`
 - `dev-docs/`: for developers: the accessibility kit, releasing, and the +AGE and +AGM protocols
-- `CHANGELOG.md`: user-visible changes, newest under Unreleased
+- `CHANGELOG.md`: user-visible changes, newest under `## [<next version>] Unreleased` on `dev`
 
 ## Build and test
 
@@ -77,7 +77,7 @@ Plain language, sentence case, as Android's own settings write it. A label start
 
 ### Docs
 
-Update the guides in `docs` and the Unreleased section of `CHANGELOG.md` when something people notice changes, including renamed settings.
+Update the guides in `docs` and the Unreleased section at the top of `CHANGELOG.md` when something people notice changes, including renamed settings.
 
 ## Before you finish
 

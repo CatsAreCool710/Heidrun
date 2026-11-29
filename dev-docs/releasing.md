@@ -29,12 +29,12 @@ The **Check** workflow runs on every push and pull request: the unit tests, lint
 
 ## A stable release
 
-1. On `dev`, with everything committed, run `python tools/release.py <version>`, such as `python tools/release.py 1.8.1`. In one commit, it sets `baseVersionName` in `app/build.gradle.kts`, moves the Unreleased notes in `CHANGELOG.md` under `## [<version>] <date>` (leaving Unreleased empty), sets the version in F-Droid's metadata, and writes F-Droid's short notes, `fastlane/metadata/android/en-US/changelogs/<version code>.txt`, drafted from the changelog unless you pass `--notes <file>`. They must be under 500 characters. To change anything, use `git commit --amend`; another commit would change the version code the notes are named for.
+1. On `dev`, with everything committed, run `python tools/release.py <version>`, such as `python tools/release.py 1.8.1`. In one commit, it sets `baseVersionName` in `app/build.gradle.kts`, turns the heading of the newest notes in `CHANGELOG.md`, `## [<next version>] Unreleased`, into `## [<version>] <date>`, so `main` never says Unreleased; it sets the version in F-Droid's metadata, and writes F-Droid's short notes, `fastlane/metadata/android/en-US/changelogs/<version code>.txt`, drafted from the changelog unless you pass `--notes <file>`. They must be under 500 characters. To change anything, use `git commit --amend`; another commit would change the version code the notes are named for.
 2. Bring `main` up to `dev` and push it: `git push origin dev:main`. Keep it a fast-forward or a merge, not a squash or rebase, so the commits are kept.
 3. The **Build Release APK** workflow sees a version with no tag, runs the checks and the signed build, and publishes the release: tag `v<version>`, `heydrun-v<version>.apk`, and the changelog's section for the version as its notes. It stops if the changelog has no section for the version. A push to `main` whose version is already released publishes nothing.
 4. Update `fastlane/metadata/fail.terrible.dev.heydrun.yml` for F-Droid with the new version name, version code and commit.
 
-Push `dev` once the release is published. Then it isn't published again as a dev build; dev builds start again with the next commit.
+Once the release is published, run `python tools/release.py --next` on `dev`, which starts the next version's notes under `## [<next patch>] Unreleased`, and push `dev`. That's the first dev build after the release; the release commit itself isn't published again as a dev build.
 
 ## Signing
 

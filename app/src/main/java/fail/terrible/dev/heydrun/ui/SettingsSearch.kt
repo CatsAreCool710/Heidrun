@@ -292,6 +292,8 @@ val SETTINGS_SEARCH_INDEX: List<SettingsSearchEntry> = listOf(
         descRes = R.string.setting_notify_while_open_desc, keywords = "notification foreground open app in app banner"),
     SettingsSearchEntry(R.string.setting_announce_other, SettingsCategory.ACCESSIBILITY,
         descRes = R.string.setting_announce_other_desc, keywords = "announce mention private message query other buffer conversation background speech"),
+    SettingsSearchEntry(R.string.setting_read_other_notices, SettingsCategory.ACCESSIBILITY,
+        descRes = R.string.setting_read_other_notices_desc, keywords = "notice nickserv chanserv service other buffer conversation background speech autospeak"),
     SettingsSearchEntry(R.string.setting_busy_summary, SettingsCategory.ACCESSIBILITY,
         descRes = R.string.setting_busy_summary_desc, keywords = "busy channel speech summary count fast flood read aloud"),
     SettingsSearchEntry(R.string.setting_speech_engine, SettingsCategory.ACCESSIBILITY,

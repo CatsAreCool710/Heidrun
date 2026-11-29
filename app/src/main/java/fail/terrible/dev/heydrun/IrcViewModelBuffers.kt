@@ -1407,17 +1407,18 @@ internal fun IrcViewModel.append(
         ((isPrivate && st.settings.notifyOnPrivateMessages) ||
             (!isPrivate && effectiveHighlight && st.settings.notifyOnHighlights && st.settings.playSoundOnHighlight))
     // Mentions and private messages from conversations not on screen, read while the app is open,
-    // with their sound, when asked for; a conversation set not to read aloud stays quiet. So are
-    // notices written to you, such as NickServ's answers, as their level says; a service's answer
-    // can run to many lines, so only the first of a burst is read.
+    // with their sound, when asked for; a conversation set not to read aloud stays quiet. Notices
+    // written to you, such as NickServ's answers, have a switch of their own, and their level; a
+    // service's answer can run to many lines, so only the first of a burst is read.
     val announceFrom = from ?: noticeFrom
     val serviceNotice = noticeFrom != null && !isPrivate
-    if (readSettings.announceOtherConversations && !dndQuiet && !speechLeftOut && !isActivelyVisible && AppVisibility.isForeground &&
+    val readsFromOther = !dndQuiet && !speechLeftOut && !isActivelyVisible && AppVisibility.isForeground &&
         !isHistory && !staleLive && announceFrom != null && !isFromMe &&
         channelPrefsFor(bufferKey).speech != fail.terrible.dev.heydrun.data.ChannelSpeech.OFF &&
-        (effectiveHighlight || isPrivate ||
-            (serviceNotice && level in readSettings.speechLevels && firstNoticeOfBurst("$bufferKey|$noticeFrom", nowMs)))
-    ) {
+        if (serviceNotice) readSettings.readOtherNotices && level in readSettings.speechLevels &&
+            firstNoticeOfBurst("$bufferKey|$noticeFrom", nowMs)
+        else readSettings.announceOtherConversations && (effectiveHighlight || isPrivate)
+    if (readsFromOther) {
         val where = splitKey(bufferKey).second
         // A notice is shown as "* <NickServ> text"; it's read as the text.
         val line = stripIrcFormatting(
@@ -1427,19 +1428,13 @@ internal fun IrcViewModel.append(
             if (isPrivate || serviceNotice) appContext.getString(R.string.announce_private, announceFrom, line)
             else appContext.getString(R.string.announce_mention, announceFrom, where, line)
         )
-        // With a notification on its way, its sound is played below, through the Sound channel.
-        if (!notificationWillSound) appSoundForOther(
-            when {
-                serviceNotice -> AppSound.NOTICE
-                isPrivate -> AppSound.PRIVATE
-                else -> mentionSound
-            },
-            announceFrom,
-        )
+        // With a notification on its way, its sound is played below, through the Sound channel. A
+        // notice has sounded where it arrived.
+        if (!notificationWillSound && !serviceNotice) appSoundForOther(if (isPrivate) AppSound.PRIVATE else mentionSound, announceFrom)
     }
-    // With those not read, a private buffer opening where you aren't looking is at least said,
-    // such as "New private buffer: NickServ", whoever's line opened it.
-    if (isNewBuffer && !readSettings.announceOtherConversations && !dndQuiet && !speechLeftOut && !isActivelyVisible &&
+    // A private buffer opening where you aren't looking is said, such as "New query with
+    // NickServ", whoever's line opened it, unless that line was just read.
+    if (isNewBuffer && !readsFromOther && !dndQuiet && !speechLeftOut && !isActivelyVisible &&
         AppVisibility.isForeground && !isHistory && !staleLive &&
         !bufferName.startsWith("*") && !isPseudoBuffer(bufferName) && !isDccChatBufferName(bufferName) &&
         !isChannelOnNet(splitKey(bufferKey).first, bufferName) &&

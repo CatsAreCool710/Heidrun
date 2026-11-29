@@ -170,6 +170,8 @@
     <string name="setting_busy_summary_desc">Quando as linhas chegam mais rápido do que podem ser lidas, uma contagem é lida quando acalma, como \"mais 12 mensagens em #linux\", em vez de cada linha. Menções são sempre lidas.</string>
     <string name="setting_announce_other">Anunciar menções de outras conversas</string>
     <string name="setting_announce_other_desc">Com o Heydrun aberto, lê menções e mensagens privadas de conversas que você não está vendo, como \"alice em #rust: oi\", com o som delas. Ctrl+Shift+S diz quantas conversas têm não lidas.</string>
+    <string name="setting_read_other_notices">Ler avisos de outras conversas</string>
+    <string name="setting_read_other_notices_desc">Com o Heydrun aberto, lê os avisos dirigidos a si, como as respostas do NickServ, das conversas que não está a ver: a primeira linha de cada série. O som de aviso toca de qualquer forma.</string>
     <string name="setting_typing_alert">Alguém digitando</string>
     <string name="setting_typing_alert_desc">Quando alguém começa a digitar para você numa conversa privada, com o Heydrun aberto. Só alguns servidores e apps enviam isso. Cada conversa, inclusive canais, pode escolher o seu nas configurações.</string>
     <string name="setting_speech_brief">Texto breve</string>
@@ -231,7 +233,7 @@
     <string name="setting_sound_topic">Mudanças de tópico</string>
     <string name="announce_mention">%1$s em %2$s: %3$s</string>
     <string name="announce_private">%1$s no privado: %2$s</string>
-    <string name="announce_new_private">Nova conversa privada: %1$s</string>
+    <string name="announce_new_private">Nova conversa com %1$s</string>
     <string name="unread_summary_none">Nada não lido</string>
     <string name="setting_speech_order">Ordem de leitura</string>
     <string name="speech_order_nick_first">Nick, depois mensagem</string>

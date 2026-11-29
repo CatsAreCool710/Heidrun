@@ -207,6 +207,13 @@ item(key = "announce_other") {
         }
     }
 }
+item(key = "read_other_notices") {
+    Column(Modifier.fillMaxWidth()) {
+        SettingToggle(stringResource(R.string.setting_read_other_notices), s.readOtherNotices, description = stringResource(R.string.setting_read_other_notices_desc)) {
+            onUpdate { copy(readOtherNotices = !readOtherNotices) }
+        }
+    }
+}
 item(key = "typing_alert") {
     Column(Modifier.fillMaxWidth()) {
         ChoicePicker(

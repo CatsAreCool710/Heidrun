@@ -170,6 +170,8 @@
     <string name="setting_busy_summary_desc">Satırlar okunabileceğinden hızlı gelirse, sakinleşince her satır yerine \"#linux içinde 12 mesaj daha\" gibi bir sayı okunur. Bahsedilmeler her zaman okunur.</string>
     <string name="setting_announce_other">Diğer sohbetlerdeki bahsedilmeleri duyur</string>
     <string name="setting_announce_other_desc">Heydrun açıkken bakmadığınız sohbetlerdeki bahsedilmeleri ve özel mesajları \"#rust içinde alice: selam\" gibi sesiyle okur. Ctrl+Shift+S kaç sohbetin okunmadığını söyler.</string>
+    <string name="setting_read_other_notices">Diğer sohbetlerdeki bildirimleri oku</string>
+    <string name="setting_read_other_notices_desc">Heydrun açıkken, NickServ\'in yanıtları gibi sana gelen bildirimleri bakmadığın sohbetlerden okur: her dizinin ilk satırını. Bildirim sesi her durumda çalar.</string>
     <string name="setting_typing_alert">Biri yazıyor</string>
     <string name="setting_typing_alert_desc">Heydrun açıkken biri özel sohbette size yazmaya başladığında. Bunu yalnızca bazı sunucular ve uygulamalar gönderir. Her sohbet, kanallar da, ayarlarında kendininkini seçebilir.</string>
     <string name="setting_speech_brief">Kısa ifade</string>
@@ -231,7 +233,7 @@
     <string name="setting_sound_topic">Konu değişiklikleri</string>
     <string name="announce_mention">%2$s içinde %1$s: %3$s</string>
     <string name="announce_private">%1$s özel: %2$s</string>
-    <string name="announce_new_private">Yeni özel sohbet: %1$s</string>
+    <string name="announce_new_private">%1$s ile yeni sohbet</string>
     <string name="unread_summary_none">Okunmamış bir şey yok</string>
     <string name="setting_speech_order">Okuma sırası</string>
     <string name="speech_order_nick_first">Takma ad, sonra mesaj</string>

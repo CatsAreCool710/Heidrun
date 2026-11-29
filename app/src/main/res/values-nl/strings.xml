@@ -170,6 +170,8 @@
     <string name="setting_busy_summary_desc">Komen regels sneller binnen dan ze voorgelezen kunnen worden, dan wordt na een stilte een aantal voorgelezen, zoals \"12 berichten meer in #linux\". Vermeldingen worden altijd voorgelezen.</string>
     <string name="setting_announce_other">Vermeldingen uit andere gesprekken aankondigen</string>
     <string name="setting_announce_other_desc">Zolang Heydrun open is, worden vermeldingen en privéberichten uit gesprekken die je niet bekijkt voorgelezen, zoals \"alice in #rust: hoi\", met hun geluid. Ctrl+Shift+S zegt hoeveel gesprekken ongelezen zijn.</string>
+    <string name="setting_read_other_notices">Mededelingen uit andere gesprekken voorlezen</string>
+    <string name="setting_read_other_notices_desc">Terwijl Heydrun open is, worden mededelingen aan jou, zoals de antwoorden van NickServ, voorgelezen uit gesprekken die je niet bekijkt: de eerste regel van elke reeks. Het mededelingsgeluid speelt hoe dan ook.</string>
     <string name="setting_typing_alert">Iemand typt</string>
     <string name="setting_typing_alert_desc">Als iemand in een privégesprek naar je begint te typen, terwijl Heydrun open is. Alleen sommige servers en apps sturen dit. Elk gesprek, ook kanalen, kan in zijn instellingen zelf kiezen.</string>
     <string name="setting_speech_brief">Beknopte bewoording</string>
@@ -231,7 +233,7 @@
     <string name="setting_sound_topic">Onderwerpwijzigingen</string>
     <string name="announce_mention">%1$s in %2$s: %3$s</string>
     <string name="announce_private">%1$s privé: %2$s</string>
-    <string name="announce_new_private">Nieuw privégesprek: %1$s</string>
+    <string name="announce_new_private">Nieuw gesprek met %1$s</string>
     <string name="unread_summary_none">Niets ongelezen</string>
     <string name="setting_speech_order">Voorleesvolgorde</string>
     <string name="speech_order_nick_first">Nick, dan bericht</string>

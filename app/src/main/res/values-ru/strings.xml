@@ -170,6 +170,8 @@
     <string name="setting_busy_summary_desc">Если строки приходят быстрее, чем их можно прочитать, после затишья читается число, например «ещё 12 сообщений в #linux», а не каждая строка. Упоминания читаются всегда.</string>
     <string name="setting_announce_other">Объявлять упоминания из других разговоров</string>
     <string name="setting_announce_other_desc">Пока Heydrun открыт, читает упоминания и личные сообщения из разговоров, которые вы не смотрите, например «alice в #rust: привет», со звуком. Ctrl+Shift+S говорит, сколько разговоров непрочитано.</string>
+    <string name="setting_read_other_notices">Читать уведомления из других разговоров</string>
+    <string name="setting_read_other_notices_desc">Пока Heydrun открыт, читает адресованные вам уведомления, например ответы NickServ, из разговоров, которые вы не смотрите: первую строку каждой серии. Звук уведомления звучит в любом случае.</string>
     <string name="setting_typing_alert">Кто-то печатает</string>
     <string name="setting_typing_alert_desc">Когда кто-то начинает писать вам в личном разговоре, пока Heydrun открыт. Это отправляют лишь некоторые серверы и приложения. Каждый разговор, и каналы тоже, может выбрать своё в настройках.</string>
     <string name="setting_speech_brief">Краткие формулировки</string>
@@ -231,7 +233,7 @@
     <string name="setting_sound_topic">Смена темы</string>
     <string name="announce_mention">%1$s в %2$s: %3$s</string>
     <string name="announce_private">%1$s лично: %2$s</string>
-    <string name="announce_new_private">Новый личный разговор: %1$s</string>
+    <string name="announce_new_private">Новый разговор с %1$s</string>
     <string name="unread_summary_none">Непрочитанного нет</string>
     <string name="setting_speech_order">Порядок чтения</string>
     <string name="speech_order_nick_first">Ник, затем сообщение</string>

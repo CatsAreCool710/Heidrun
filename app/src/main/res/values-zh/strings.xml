@@ -170,6 +170,8 @@
     <string name="setting_busy_summary_desc">当消息来得太快来不及朗读时，等安静下来后朗读数量，例如“#linux 中又有 12 条消息”，而不是逐行朗读。提及总会朗读。</string>
     <string name="setting_announce_other">播报其他对话中的提及</string>
     <string name="setting_announce_other_desc">Heydrun 打开时，朗读你未在查看的对话中的提及和私信，例如“alice 在 #rust：你好”，并播放其声音。Ctrl+Shift+S 朗读有多少对话未读。</string>
+    <string name="setting_read_other_notices">朗读其他对话中的通知</string>
+    <string name="setting_read_other_notices_desc">Heydrun 打开时，朗读发给你的通知（例如 NickServ 的回复），来自你没有在看的对话：每一连串只读第一行。无论如何都会播放通知音。</string>
     <string name="setting_typing_alert">有人正在输入</string>
     <string name="setting_typing_alert_desc">Heydrun 打开时，有人在私聊中开始给你输入。只有部分服务器和应用会发送此信息。每个对话（包括频道）都可在其设置中自行选择。</string>
     <string name="setting_speech_brief">简洁措辞</string>
@@ -231,7 +233,7 @@
     <string name="setting_sound_topic">主题变更</string>
     <string name="announce_mention">%1$s 在 %2$s：%3$s</string>
     <string name="announce_private">%1$s 私信：%2$s</string>
-    <string name="announce_new_private">新的私聊对话：%1$s</string>
+    <string name="announce_new_private">与 %1$s 的新对话</string>
     <string name="unread_summary_none">没有未读</string>
     <string name="setting_speech_order">朗读顺序</string>
     <string name="speech_order_nick_first">先昵称，后消息</string>

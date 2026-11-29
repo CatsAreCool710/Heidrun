@@ -170,6 +170,8 @@
     <string name="setting_busy_summary_desc">عندما تصل الأسطر أسرع من قراءتها، تُقرأ أعدادها عند الهدوء، مثل «12 رسالة أخرى في ‎#linux»، بدلاً من كل سطر. تُقرأ الإشارات دائمًا.</string>
     <string name="setting_announce_other">الإعلان عن الإشارات من المحادثات الأخرى</string>
     <string name="setting_announce_other_desc">أثناء فتح Heydrun، تُقرأ الإشارات والرسائل الخاصة من المحادثات التي لا تنظر إليها، مثل «alice في ‎#rust: مرحبًا»، مع صوتها. يقرأ Ctrl+Shift+S عدد المحادثات غير المقروءة.</string>
+    <string name="setting_read_other_notices">قراءة الإشعارات من المحادثات الأخرى</string>
+    <string name="setting_read_other_notices_desc">أثناء فتح Heydrun، تُقرأ الإشعارات الموجّهة إليك، مثل ردود NickServ، من المحادثات التي لا تنظر إليها: السطر الأول من كل دفعة. ويُشغَّل صوت الإشعار في كل الأحوال.</string>
     <string name="setting_typing_alert">شخص يكتب</string>
     <string name="setting_typing_alert_desc">عندما يبدأ أحدهم الكتابة إليك في محادثة خاصة، أثناء فتح Heydrun. ترسل ذلك بعض الخوادم والتطبيقات فقط. يمكن لكل محادثة، والقنوات أيضًا، اختيار ما يخصها في إعداداتها.</string>
     <string name="setting_speech_brief">صياغة موجزة</string>
@@ -231,7 +233,7 @@
     <string name="setting_sound_topic">تغييرات الموضوع</string>
     <string name="announce_mention">%1$s في %2$s: %3$s</string>
     <string name="announce_private">%1$s بشكل خاص: %2$s</string>
-    <string name="announce_new_private">محادثة خاصة جديدة: %1$s</string>
+    <string name="announce_new_private">محادثة جديدة مع %1$s</string>
     <string name="unread_summary_none">لا يوجد شيء غير مقروء</string>
     <string name="setting_speech_order">ترتيب القراءة</string>
     <string name="speech_order_nick_first">الاسم ثم الرسالة</string>

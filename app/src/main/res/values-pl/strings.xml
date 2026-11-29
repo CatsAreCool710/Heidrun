@@ -170,6 +170,8 @@
     <string name="setting_busy_summary_desc">Gdy wiersze przychodzą szybciej, niż można je przeczytać, po uspokojeniu czytana jest liczba, np. „12 więcej wiadomości w #linux”, zamiast każdego wiersza. Wzmianki są zawsze czytane.</string>
     <string name="setting_announce_other">Ogłaszaj wzmianki z innych rozmów</string>
     <string name="setting_announce_other_desc">Gdy Heydrun jest otwarty, czyta wzmianki i prywatne wiadomości z rozmów, których nie oglądasz, np. „alice w #rust: cześć”, z ich dźwiękiem. Ctrl+Shift+S mówi, ile rozmów jest nieprzeczytanych.</string>
+    <string name="setting_read_other_notices">Czytaj powiadomienia z innych rozmów</string>
+    <string name="setting_read_other_notices_desc">Gdy Heydrun jest otwarty, czyta powiadomienia skierowane do ciebie, takie jak odpowiedzi NickServ, z rozmów, na które nie patrzysz: pierwszy wiersz każdej serii. Dźwięk powiadomienia gra tak czy inaczej.</string>
     <string name="setting_typing_alert">Ktoś pisze</string>
     <string name="setting_typing_alert_desc">Gdy ktoś zaczyna do ciebie pisać w rozmowie prywatnej, gdy Heydrun jest otwarty. Wysyłają to tylko niektóre serwery i aplikacje. Każda rozmowa, także kanały, może wybrać własne w ustawieniach.</string>
     <string name="setting_speech_brief">Zwięzłe sformułowania</string>
@@ -231,7 +233,7 @@
     <string name="setting_sound_topic">Zmiany tematu</string>
     <string name="announce_mention">%1$s w %2$s: %3$s</string>
     <string name="announce_private">%1$s prywatnie: %2$s</string>
-    <string name="announce_new_private">Nowa rozmowa prywatna: %1$s</string>
+    <string name="announce_new_private">Nowa rozmowa z %1$s</string>
     <string name="unread_summary_none">Brak nieprzeczytanych</string>
     <string name="setting_speech_order">Kolejność odczytu</string>
     <string name="speech_order_nick_first">Nick, potem wiadomość</string>

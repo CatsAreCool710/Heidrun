@@ -170,6 +170,8 @@
     <string name="setting_busy_summary_desc">Kommen Zeilen schneller, als sie gelesen werden können, wird nach einer Pause eine Zahl vorgelesen, etwa „12 weitere Nachrichten in #linux“, statt jeder Zeile. Erwähnungen werden immer vorgelesen.</string>
     <string name="setting_announce_other">Erwähnungen aus anderen Unterhaltungen ansagen</string>
     <string name="setting_announce_other_desc">Solange Heydrun offen ist, werden Erwähnungen und private Nachrichten aus anderen Unterhaltungen vorgelesen, etwa „alice in #rust: hi“, mit ihrem Ton. Strg+Alt+S sagt, wie viele Unterhaltungen ungelesen sind.</string>
+    <string name="setting_read_other_notices">Hinweise aus anderen Unterhaltungen vorlesen</string>
+    <string name="setting_read_other_notices_desc">Während Heydrun geöffnet ist, werden an dich gerichtete Hinweise, etwa die Antworten von NickServ, aus Unterhaltungen vorgelesen, die du gerade nicht ansiehst: jeweils die erste Zeile. Der Hinweiston spielt so oder so.</string>
     <string name="setting_typing_alert">Jemand tippt</string>
     <string name="setting_typing_alert_desc">Wenn jemand in einer privaten Unterhaltung an dich zu tippen beginnt, solange Heydrun offen ist. Nur manche Server und Apps senden das. Jede Unterhaltung, auch Kanäle, kann in ihren Einstellungen eigenes wählen.</string>
     <string name="setting_speech_brief">Kurze Formulierung</string>
@@ -231,7 +233,7 @@
     <string name="setting_sound_topic">Themenänderungen</string>
     <string name="announce_mention">%1$s in %2$s: %3$s</string>
     <string name="announce_private">%1$s privat: %2$s</string>
-    <string name="announce_new_private">Neue private Unterhaltung: %1$s</string>
+    <string name="announce_new_private">Neue Unterhaltung mit %1$s</string>
     <string name="unread_summary_none">Nichts ungelesen</string>
     <string name="setting_speech_order">Lesereihenfolge</string>
     <string name="speech_order_nick_first">Nick, dann Nachricht</string>

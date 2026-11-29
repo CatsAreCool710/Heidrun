@@ -170,6 +170,8 @@
     <string name="setting_busy_summary_desc">Ha a sorok gyorsabban jönnek, mint ahogy felolvashatók, a csend után egy szám hangzik el, például „még 12 üzenet itt: #linux”, minden sor helyett. Az említések mindig elhangzanak.</string>
     <string name="setting_announce_other">Más beszélgetések említéseinek bemondása</string>
     <string name="setting_announce_other_desc">Amíg a Heydrun nyitva van, felolvassa a nem nézett beszélgetések említéseit és privát üzeneteit, például „alice itt: #rust: szia”, a hangjukkal. A Ctrl+Shift+S megmondja, hány beszélgetés olvasatlan.</string>
+    <string name="setting_read_other_notices">Más beszélgetések értesítéseinek felolvasása</string>
+    <string name="setting_read_other_notices_desc">Amíg a Heydrun nyitva van, felolvassa a neked szóló értesítéseket, például a NickServ válaszait, azokból a beszélgetésekből, amelyeket nem nézel: minden sorozat első sorát. Az értesítés hangja mindenképp megszólal.</string>
     <string name="setting_typing_alert">Valaki gépel</string>
     <string name="setting_typing_alert_desc">Amikor valaki privát beszélgetésben írni kezd neked, amíg a Heydrun nyitva van. Csak néhány szerver és alkalmazás küldi ezt. Minden beszélgetés, a csatornák is, a saját beállításaiban választhat.</string>
     <string name="setting_speech_brief">Tömör megfogalmazás</string>
@@ -231,7 +233,7 @@
     <string name="setting_sound_topic">Témaváltások</string>
     <string name="announce_mention">%1$s itt: %2$s: %3$s</string>
     <string name="announce_private">%1$s privátban: %2$s</string>
-    <string name="announce_new_private">Új privát beszélgetés: %1$s</string>
+    <string name="announce_new_private">Új beszélgetés vele: %1$s</string>
     <string name="unread_summary_none">Nincs olvasatlan</string>
     <string name="setting_speech_order">Felolvasási sorrend</string>
     <string name="speech_order_nick_first">Név, majd üzenet</string>

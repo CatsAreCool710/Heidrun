@@ -19,6 +19,8 @@ All notable changes to Heydrun are documented here, including HexDroid's history
 
 
 ### Fixed
+- Notices and your own, being opped and voiced, and other pairs vibrated alike, differing only in strength: every event's vibration now has its own shape and follows its sound, notice four quick clicks like its machine-gun bursts. The file and chat offer has a sound of its own, no longer close to a join's, and someone quitting sounds cleaner on a phone speaker, quieter as in irssi-sound.
+- On and off, the vibration type for a phone with a simple motor, makes each pulse at least 40 ms and 60 ms apart, so they don't run together; the vibration types are described in Settings.
 - On a server whose clock is off, live messages and notices are no longer taken for replayed ones, which kept NickServ's and MemoServ's sounds quiet: Heydrun measures the server's clock from the welcome, PING and PONG, as Textual does, and behind a bouncer from the echo of each message you send.
 - Show the server's time, in Settings, Chat, under Show timestamps, off by default: a new message shows when it arrived, by your phone's clock, as in irssi, rather than the server's time beside your own lines' phone time. On, every message shows the server's time, yours from its echo, as in Textual.
 - Messages you send no longer stay at the bottom of a channel while replies collect above them, on a server whose clock runs behind: a live line keeps the place it arrived in.

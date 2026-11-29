@@ -543,6 +543,7 @@ class IrcSession(private val config: IrcConfig, private val rng: SecureRandom) {
 
         // pre-away: allows AWAY before 001 welcome. Still a work in progress: draft name only.
         if (config.capPrefs.preAway) req += "draft/pre-away"
+        if (config.capPrefs.unrealJsonLog) req += "unrealircd.org/json-log"
 
         // Message ids (the msgid tag) aren't a capability: they come with message-tags.
 

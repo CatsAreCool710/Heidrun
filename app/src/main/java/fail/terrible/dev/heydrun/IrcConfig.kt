@@ -73,6 +73,11 @@ data class CapPrefs(
      */
     val preAway: Boolean = true,
     /**
+     * unrealircd.org/json-log: UnrealIRCd 6 attaches each server notice's event as JSON, for
+     * IRC operators only. Only this connection's notices gain it; through a bouncer it isn't offered.
+     */
+    val unrealJsonLog: Boolean = true,
+    /**
      * soju.im/read: soju's proprietary read-marker (parallel to draft/read-marker).
      * Requesting both ensures read position syncs on soju-based bouncers.
      */

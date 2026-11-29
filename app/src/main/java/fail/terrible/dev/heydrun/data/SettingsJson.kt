@@ -598,6 +598,7 @@ internal object SettingsJson {
                             sojuNoImplicitNames = o.optBoolean("cap_sojuNoImplicitNames", true),
                             standardReplies = o.optBoolean("cap_standardReplies", true),
                             preAway = o.optBoolean("cap_preAway", true),
+                            unrealJsonLog = o.optBoolean("cap_unrealJsonLog", true),
                             sojuRead = o.optBoolean("cap_sojuRead", true),
                             whox = o.optBoolean("cap_whox", true),
                             channelRename = o.optBoolean("cap_channelRename", true),
@@ -770,6 +771,7 @@ internal object SettingsJson {
             o.put("cap_sojuNoImplicitNames", n.caps.sojuNoImplicitNames)
             o.put("cap_standardReplies", n.caps.standardReplies)
             o.put("cap_preAway", n.caps.preAway)
+            o.put("cap_unrealJsonLog", n.caps.unrealJsonLog)
             o.put("cap_sojuRead", n.caps.sojuRead)
             o.put("cap_whox", n.caps.whox)
             o.put("cap_channelRename", n.caps.channelRename)

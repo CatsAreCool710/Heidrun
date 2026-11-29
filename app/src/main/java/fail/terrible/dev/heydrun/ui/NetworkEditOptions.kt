@@ -281,6 +281,7 @@ internal fun ColumnScope.Ircv3Section(
     var capTypingIndicator by f::capTypingIndicator
     var capStandardReplies by f::capStandardReplies
     var capPreAway by f::capPreAway
+    var capUnrealJsonLog by f::capUnrealJsonLog
     var capWhox by f::capWhox
     var capChannelRename by f::capChannelRename
     var capExtendedMonitor by f::capExtendedMonitor
@@ -346,6 +347,7 @@ internal fun ColumnScope.Ircv3Section(
                 CapSwitch("typing", capTypingIndicator) { capTypingIndicator = it }
                 CapSwitch("standard-replies", capStandardReplies, alias = "draft/standard-replies") { capStandardReplies = it }
                 CapSwitch("pre-away", capPreAway, alias = "draft/pre-away") { capPreAway = it }
+                CapSwitch("unrealircd.org/json-log", capUnrealJsonLog) { capUnrealJsonLog = it }
                 CapSwitch("WHOX (005)", capWhox) { capWhox = it }
 
                 if (isBouncer) {

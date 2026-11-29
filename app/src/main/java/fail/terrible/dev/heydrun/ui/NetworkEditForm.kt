@@ -136,6 +136,7 @@ internal class NetworkEditForm(n0: NetworkProfile) {
     var capTypingIndicator by mutableStateOf(n0.caps.typingIndicator)
     var capStandardReplies by mutableStateOf(n0.caps.standardReplies)
     var capPreAway by mutableStateOf(n0.caps.preAway)
+    var capUnrealJsonLog by mutableStateOf(n0.caps.unrealJsonLog)
     var capWhox by mutableStateOf(n0.caps.whox)
     var capChannelRename by mutableStateOf(n0.caps.channelRename)
     var capExtendedMonitor by mutableStateOf(n0.caps.extendedMonitor)
@@ -194,6 +195,7 @@ internal class NetworkEditForm(n0: NetworkProfile) {
             typingIndicator = capTypingIndicator,
             standardReplies = capStandardReplies,
             preAway = capPreAway,
+            unrealJsonLog = capUnrealJsonLog,
             whox = capWhox,
             sojuRead = capSojuRead,
             sojuNoImplicitNames = capSojuNoImplicitNames,

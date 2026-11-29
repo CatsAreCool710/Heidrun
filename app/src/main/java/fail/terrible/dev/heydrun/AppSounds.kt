@@ -116,7 +116,7 @@ internal class AppSounds(context: Context, stream: AppSoundStream) {
     @Volatile private var pendingPreview: Pair<Int, Float>? = null
     /**
      * Sounds asked for before they had loaded, by sound id: the volume, and when. The player is
-     * made on the first sound wanted, so that one always arrives while everything still loads.
+     * made as settings are read, so this is mostly a sound wanted in the moments after.
      */
     private val pendingPlays = ConcurrentHashMap<Int, Pair<Float, Long>>()
 

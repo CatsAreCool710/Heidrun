@@ -595,7 +595,7 @@ class IrcViewModel(
     internal val ttsSpeaker by lazy { TtsSpeaker(appContext) }
     /** The app's vibrations, one for each kind of event. */
     internal val appHaptics by lazy { AppHaptics(appContext) }
-    /** The app's own sounds, for the volume they follow; made the first time one is wanted. */
+    /** The app's own sounds, for the volume they follow; made as settings are read, with them on. */
     private var soundPlayer: Pair<AppSoundStream, AppSounds>? = null
 
     /** The sound player for [stream], replacing one made for another: its audio type is fixed. */

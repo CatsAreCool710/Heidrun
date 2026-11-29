@@ -232,11 +232,14 @@ fun NetworkEditScreen(
                     Heading(screenTitle, style = androidx.compose.material3.LocalTextStyle.current, fontWeight = null)
                 },
                 navigationIcon = {
+                    // In a section it goes back to the list of sections, so it's read as Back, as in
+                    // Settings; on the list it leaves the editor without saving, so it's Cancel.
+                    val inSection = !onePage && !railLayout && open != null
                     IconButton(
-                        onClick = { if (!onePage && !railLayout && open != null) picked = null else onCancel() },
+                        onClick = { if (inSection) picked = null else onCancel() },
                         modifier = Modifier.tvInitialFocus().focusHighlight(),
                     ) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.cancel))
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(if (inSection) R.string.back else R.string.cancel))
                     }
                 },
                 actions = {

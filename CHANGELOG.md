@@ -5,6 +5,8 @@ All notable changes to Heydrun are documented here, including HexDroid's history
 ### Heydrun
 - Heydrun has a support channel, #heydrun on irc.stormux.org. Stormux, first in the network list, joins it for you; the intro tour has a Need help? step pointing to it, which offers to add Stormux back if you removed it; and About has Join the support channel.
 
+### Fixed
+- In a section of the network editor, such as Connection, the button at the top that goes back to the list of sections was read as Cancel, so it seemed there was no way back but the back gesture. It's now read as Back.
 
 ## [1.8.1] 2026-11-28
 ### Screen readers and braille

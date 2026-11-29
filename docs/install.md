@@ -4,10 +4,10 @@ Heydrun runs on Android 8.0 and newer, on phones, tablets, Chromebooks and Andro
 
 ## Download
 
-Heydrun's APKs are on its [releases page on GitHub](https://github.com/CatsAreCool710/Heydrun/releases). There are two kinds:
+Heydrun's APKs are on GitHub. There are two kinds:
 
-- **Stable**: the latest release that isn't marked pre-release. Choose this one if you're not sure.
-- **Dev**: pre-releases named like `v1.8.0-dev.300`, built from the `dev` branch on every change. They have the newest features and fixes, and may have new bugs.
+- **Stable**: the [latest release](https://github.com/CatsAreCool710/Heydrun/releases/latest), which isn't marked pre-release. Choose this one if you're not sure.
+- **Dev**: pre-releases named like `v1.8.0-dev.300` on the [releases page](https://github.com/CatsAreCool710/Heydrun/releases), built from the `dev` branch on every change. They have the newest features and fixes, and may have new bugs.
 
 Both are the same app, signed with the same key, so you can move from stable to dev, and back to the next stable release, without uninstalling and without losing your settings.
 

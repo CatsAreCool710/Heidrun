@@ -118,10 +118,10 @@ The guides are in [`docs`](docs/index.md), published at [dev.terrible.fail/heydr
 
 ## Install
 
-Heydrun's APKs are on the [releases page](https://github.com/CatsAreCool710/Heydrun/releases).
+Download the [latest stable release](https://github.com/CatsAreCool710/Heydrun/releases/latest).
 
-- **Stable:** the latest release that isn't marked pre-release.
-- **Dev:** pre-releases named like `v1.8.0-dev.300`, built from the `dev` branch on every change. They have the newest features and fixes, and may have new bugs.
+- **Stable:** the [latest release](https://github.com/CatsAreCool710/Heydrun/releases/latest) that isn't marked pre-release.
+- **Dev:** pre-releases named like `v1.8.0-dev.300` on the [releases page](https://github.com/CatsAreCool710/Heydrun/releases), built from the `dev` branch on every change. They have the newest features and fixes, and may have new bugs.
 
 Both are the same app, signed with the same key, so you can move from stable to dev, and back to the next stable release, without uninstalling.
 

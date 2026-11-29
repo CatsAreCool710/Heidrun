@@ -29,12 +29,12 @@ The **Check** workflow runs on every push and pull request: the unit tests, lint
 
 ## A stable release
 
-1. On `dev`, set `baseVersionName` in `app/build.gradle.kts` to the new version. Move the Unreleased notes in `CHANGELOG.md` under `## [<version>] <date>`, leaving Unreleased empty, and write a short summary in `fastlane/metadata/android/en-US/changelogs/<version code>.txt`, under 500 characters, where the version code is the commit count of the release.
-2. Bring `main` up to `dev`: a fast-forward or a merge, not a squash or rebase, so the commits are kept. Push `main`.
+1. On `dev`, with everything committed, run `python tools/release.py <version>`, such as `python tools/release.py 1.8.1`. In one commit, it sets `baseVersionName` in `app/build.gradle.kts`, moves the Unreleased notes in `CHANGELOG.md` under `## [<version>] <date>` (leaving Unreleased empty), sets the version in F-Droid's metadata, and writes F-Droid's short notes, `fastlane/metadata/android/en-US/changelogs/<version code>.txt`, drafted from the changelog unless you pass `--notes <file>`. They must be under 500 characters. To change anything, use `git commit --amend`; another commit would change the version code the notes are named for.
+2. Bring `main` up to `dev` and push it: `git push origin dev:main`. Keep it a fast-forward or a merge, not a squash or rebase, so the commits are kept.
 3. The **Build Release APK** workflow sees a version with no tag, runs the checks and the signed build, and publishes the release: tag `v<version>`, `heydrun-v<version>.apk`, and the changelog's section for the version as its notes. It stops if the changelog has no section for the version. A push to `main` whose version is already released publishes nothing.
 4. Update `fastlane/metadata/fail.terrible.dev.heydrun.yml` for F-Droid with the new version name, version code and commit.
 
-Pushing `dev` to the release commit doesn't publish a dev build of it; dev builds start again with the next commit.
+Push `dev` once the release is published. Then it isn't published again as a dev build; dev builds start again with the next commit.
 
 ## Signing
 

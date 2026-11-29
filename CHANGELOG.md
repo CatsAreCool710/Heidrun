@@ -7,6 +7,7 @@ All notable changes to Heydrun are documented here, including HexDroid's history
 
 ### Fixed
 - In a section of the network editor, such as Connection, the button at the top that goes back to the list of sections was read as Cancel, so it seemed there was no way back but the back gesture. It's now read as Back.
+- Leaving the network editor without saving, with Cancel or Back, now asks "Discard changes?" when you've changed something, instead of losing the changes at once.
 
 ## [1.8.1] 2026-11-28
 ### Screen readers and braille

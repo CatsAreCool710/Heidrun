@@ -62,8 +62,10 @@ import fail.terrible.dev.heydrun.connection.ProxyType
 import androidx.compose.ui.res.stringResource
 import fail.terrible.dev.heydrun.R
 import fail.terrible.dev.heydrun.ui.kit.ButtonStyle
+import fail.terrible.dev.heydrun.ui.kit.DialogAction
 import fail.terrible.dev.heydrun.ui.kit.Heading
 import fail.terrible.dev.heydrun.ui.kit.KitButton
+import fail.terrible.dev.heydrun.ui.kit.KitDialog
 import fail.terrible.dev.heydrun.ui.kit.announced
 import fail.terrible.dev.heydrun.ui.kit.focusHighlight
 import fail.terrible.dev.heydrun.ui.kit.pageKeyScroll
@@ -221,6 +223,28 @@ fun NetworkEditScreen(
     // Back closes the open section first, then the editor.
     BackHandler(enabled = !onePage && !railLayout && open != null) { picked = null }
 
+    // Leaving without saving asks first when something was changed. It's compared as Save would
+    // write it against a fresh form of the saved network, so a field Save tidies up isn't a change.
+    val defaultName = stringResource(R.string.network_default_name)
+    var confirmDiscard by remember { mutableStateOf(false) }
+    fun hasChanges(): Boolean =
+        f.port != n0.port.toString() || f.pendingPemUri != null || f.pendingCertUri != null ||
+            f.pendingKeyUri != null || f.removeClientCert ||
+            runCatching { f.toProfile(n0, n0.port, defaultName) != NetworkEditForm(n0).toProfile(n0, n0.port, defaultName) }
+                .getOrDefault(true)
+    fun leave() { if (hasChanges()) confirmDiscard = true else onCancel() }
+    BackHandler(enabled = onePage || railLayout || open == null) { leave() }
+    if (confirmDiscard) {
+        KitDialog(
+            title = stringResource(R.string.editor_discard_title),
+            onDismiss = { confirmDiscard = false },
+            dismissLabel = stringResource(R.string.editor_keep_editing),
+            confirm = DialogAction(stringResource(R.string.editor_discard), destructive = true) { confirmDiscard = false; onCancel() },
+        ) {
+            Text(stringResource(R.string.editor_discard_body, f.name.ifBlank { n0.name }))
+        }
+    }
+
     val screenTitle = if (!onePage && !railLayout && section != null) stringResource(section.titleRes)
         else stringResource(R.string.network_edit_title)
     // The pane title has the screen reader say which screen or section opened.
@@ -236,7 +260,7 @@ fun NetworkEditScreen(
                     // Settings; on the list it leaves the editor without saving, so it's Cancel.
                     val inSection = !onePage && !railLayout && open != null
                     IconButton(
-                        onClick = { if (inSection) picked = null else onCancel() },
+                        onClick = { if (inSection) picked = null else leave() },
                         modifier = Modifier.tvInitialFocus().focusHighlight(),
                     ) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(if (inSection) R.string.back else R.string.cancel))

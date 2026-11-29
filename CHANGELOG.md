@@ -24,6 +24,7 @@ All notable changes to Heydrun are documented here, including HexDroid's history
 
 
 ### Fixed
+- Exit could end Heydrun before your quit message was sent; it now waits for every network's, up to two seconds.
 - Part message, in Settings, IRC, was never sent; `/part` without a reason and closing a channel now send it.
 - Notices and your own, being opped and voiced, and other pairs vibrated alike, differing only in strength: every event's vibration now has its own shape and follows its sound, notice four quick clicks like its machine-gun bursts. The file and chat offer has a sound of its own, no longer close to a join's, and someone quitting sounds cleaner on a phone speaker, quieter as in irssi-sound.
 - On and off, the vibration type for a phone with a simple motor, makes each pulse at least 40 ms and 60 ms apart, so they don't run together; the vibration types are described in Settings.

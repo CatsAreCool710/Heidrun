@@ -56,6 +56,7 @@ Heydrun supports a wide range of IRCv3 features, including chat history, read ma
 
 - Kick, ban, quiet, op and voice with commands or menus, and see the ban, quiet and exception lists.
 - An IRCop tools screen and commands for network operators.
+- Server notices for IRC operators, told apart by kind on UnrealIRCd, InspIRCd, Solanum and Ergo (people connecting and leaving, kills, bans, floods, netsplits and more): each shown and read, shown only or hidden, with its own sound and notification. Only in Heydrun, so your bouncer and other clients still get them all.
 
 ## File transfers
 

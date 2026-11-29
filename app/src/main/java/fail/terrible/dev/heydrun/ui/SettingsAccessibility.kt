@@ -100,6 +100,22 @@ item(key = "a11y_hdr_aloud") { SettingsSubheading(stringResource(R.string.a11y_g
 item(key = "set_67") { SettingToggle(stringResource(R.string.setting_read_messages_aloud), s.readMessagesAloud) { onUpdate { copy(readMessagesAloud = !readMessagesAloud) } } }
 if (s.readMessagesAloud) {
     item(key = "set_69") { SettingToggle(stringResource(R.string.setting_read_own_messages_aloud), s.readOwnMessagesAloud) { onUpdate { copy(readOwnMessagesAloud = !readOwnMessagesAloud) } } }
+    // Which buffers are read: the one on screen, the one you're in, or all, as mIRC With Speech and
+    // AdiSpeak read them.
+    item(key = "speech_buffers") {
+        Column(Modifier.fillMaxWidth()) {
+            ChoicePicker(
+                label = stringResource(R.string.setting_speech_buffers),
+                choices = listOf(
+                    fail.terrible.dev.heydrun.BufferSounds.ON_SCREEN to stringResource(R.string.buffer_sounds_on_screen),
+                    fail.terrible.dev.heydrun.BufferSounds.CURRENT to stringResource(R.string.speech_buffers_current),
+                    fail.terrible.dev.heydrun.BufferSounds.ALL to stringResource(R.string.speech_buffers_all),
+                ),
+                current = s.speechBuffers,
+            ) { v -> onUpdate { copy(speechBuffers = v) } }
+            Text(stringResource(R.string.setting_speech_buffers_desc), style = MaterialTheme.typography.bodySmall)
+        }
+    }
     item(key = "speech_busy") {
         Column(Modifier.fillMaxWidth()) {
             SettingToggle(stringResource(R.string.setting_busy_summary), s.speechBusySummary, description = stringResource(R.string.setting_busy_summary_desc)) {

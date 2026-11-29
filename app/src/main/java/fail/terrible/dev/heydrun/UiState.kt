@@ -480,6 +480,11 @@ data class UiSettings(
     val appSoundsInBackground: Boolean = false,
     /** Which buffers' message and event sounds play; see [BufferSounds]. The one on screen by default. */
     val bufferSounds: BufferSounds = BufferSounds.ON_SCREEN,
+    /**
+     * Which buffers are read aloud while Heydrun is open, as for [bufferSounds]: lines from a buffer
+     * not on screen say where they're from. The one on screen by default.
+     */
+    val speechBuffers: BufferSounds = BufferSounds.ON_SCREEN,
     /** [AppSound.toggle]s turned off. Kept as the ones off, so a new sound starts on. */
     val appSoundsOff: Set<String> = emptySet(),
     /**

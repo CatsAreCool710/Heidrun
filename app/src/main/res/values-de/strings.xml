@@ -113,6 +113,14 @@
     <string name="setting_timestamp_format">Zeitstempelformat (Java)</string>
     <string name="setting_hide_motd">MOTD beim Verbinden ausblenden</string>
     <string name="setting_read_messages_aloud">Nachrichten vorlesen</string>
+    <string name="setting_speech_buffers">Vorlesen aus</string>
+    <string name="speech_buffers_current">Die Unterhaltung, in der du bist, auch auf anderen Bildschirmen</string>
+    <string name="speech_buffers_all">Jede Unterhaltung, mit Angabe, woher jede Zeile kommt</string>
+    <string name="setting_speech_buffers_desc">Welche Unterhaltungen vorgelesen werden, solange Heydrun geöffnet ist. Eine Zeile aus einer Unterhaltung, die nicht auf dem Bildschirm ist, beginnt mit ihrer Herkunft, etwa „In #rust, alice: hi“. Die Vorlese-Einstellung jeder Unterhaltung gilt weiterhin, und stummgeschaltete Unterhaltungen bleiben bei „Jede Unterhaltung“ still.</string>
+    <string name="speech_in">In %1$s, %2$s</string>
+    <string name="speech_in_on">In %1$s auf %2$s, %3$s</string>
+    <string name="speech_privately">Privat, %1$s</string>
+    <string name="speech_privately_on">Privat auf %1$s, %2$s</string>
     <string name="setting_read_notices_aloud">Private Notices</string>
     <string name="setting_read_notices_aloud_desc">Notices von Personen und Diensten wie NickServ und ChanServ, die so mit dir sprechen.</string>
     <string name="setting_read_server_notices_aloud">Server-Notices</string>

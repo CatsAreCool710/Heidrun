@@ -113,6 +113,14 @@
     <string name="setting_timestamp_format">تنسيق الوقت (Java)</string>
     <string name="setting_hide_motd">إخفاء MOTD عند الاتصال</string>
     <string name="setting_read_messages_aloud">قراءة الرسائل بصوت عالٍ</string>
+    <string name="setting_speech_buffers">القراءة بصوت عالٍ من</string>
+    <string name="speech_buffers_current">المحادثة التي أنت فيها، حتى في الشاشات الأخرى</string>
+    <string name="speech_buffers_all">كل المحادثات، مع ذكر مصدر كل سطر</string>
+    <string name="setting_speech_buffers_desc">أي المحادثات تُقرأ بصوت عالٍ أثناء فتح Heydrun. يبدأ السطر القادم من محادثة غير معروضة بمصدره، مثل «في ‎#rust، alice: مرحبًا». يبقى خيار القراءة الخاص بكل محادثة ساريًا، وتبقى المحادثات المكتومة صامتة عند اختيار كل المحادثات.</string>
+    <string name="speech_in">في %1$s، %2$s</string>
+    <string name="speech_in_on">في %1$s على %2$s، %3$s</string>
+    <string name="speech_privately">بشكل خاص، %1$s</string>
+    <string name="speech_privately_on">بشكل خاص على %1$s، %2$s</string>
     <string name="setting_read_notices_aloud">الإشعارات الخاصة</string>
     <string name="setting_read_notices_aloud_desc">الإشعارات من الأشخاص والخدمات، مثل NickServ وChanServ، التي تخاطبك بهذه الطريقة.</string>
     <string name="setting_read_server_notices_aloud">إشعارات الخادم</string>

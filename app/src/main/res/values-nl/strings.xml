@@ -113,6 +113,14 @@
     <string name="setting_timestamp_format">Tijdstempelopmaak (Java)</string>
     <string name="setting_hide_motd">MOTD verbergen bij verbinding</string>
     <string name="setting_read_messages_aloud">Berichten voorlezen</string>
+    <string name="setting_speech_buffers">Voorlezen uit</string>
+    <string name="speech_buffers_current">Het gesprek waarin je bent, ook op andere schermen</string>
+    <string name="speech_buffers_all">Elk gesprek, met waar elke regel vandaan komt</string>
+    <string name="setting_speech_buffers_desc">Welke gesprekken worden voorgelezen terwijl Heydrun open is. Een regel uit een gesprek dat niet op het scherm staat, begint met waar die vandaan komt, zoals \"In #rust, alice: hoi\". De voorleeskeuze van elk gesprek blijft gelden, en gedempte gesprekken blijven stil bij elk gesprek.</string>
+    <string name="speech_in">In %1$s, %2$s</string>
+    <string name="speech_in_on">In %1$s op %2$s, %3$s</string>
+    <string name="speech_privately">Privé, %1$s</string>
+    <string name="speech_privately_on">Privé op %1$s, %2$s</string>
     <string name="setting_read_notices_aloud">Privénotices</string>
     <string name="setting_read_notices_aloud_desc">Notices van mensen en diensten, zoals NickServ en ChanServ, die zo met je praten.</string>
     <string name="setting_read_server_notices_aloud">Servernotices</string>

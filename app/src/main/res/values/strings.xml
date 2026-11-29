@@ -113,6 +113,14 @@
     <string name="setting_timestamp_format">Timestamp format (Java)</string>
     <string name="setting_hide_motd">Hide MOTD on connect</string>
     <string name="setting_read_messages_aloud">Read messages aloud</string>
+    <string name="setting_speech_buffers">Read aloud from</string>
+    <string name="speech_buffers_current">The buffer you\'re in, even on other screens</string>
+    <string name="speech_buffers_all">Every buffer, saying where each line is from</string>
+    <string name="setting_speech_buffers_desc">Which buffers are read aloud while Heydrun is open. A line from a buffer not on screen starts with where it\'s from, such as \"In #rust, alice: hi\". Each buffer\'s own Read aloud choice still applies, and muted buffers stay quiet with every buffer.</string>
+    <string name="speech_in">In %1$s, %2$s</string>
+    <string name="speech_in_on">In %1$s on %2$s, %3$s</string>
+    <string name="speech_privately">Privately, %1$s</string>
+    <string name="speech_privately_on">Privately on %1$s, %2$s</string>
     <string name="setting_read_notices_aloud">Private notices</string>
     <string name="setting_read_notices_aloud_desc">Notices from people and services, such as NickServ and ChanServ, which talk to you this way.</string>
     <string name="setting_read_server_notices_aloud">Server notices</string>

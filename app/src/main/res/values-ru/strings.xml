@@ -113,6 +113,14 @@
     <string name="setting_timestamp_format">Формат времени (Java)</string>
     <string name="setting_hide_motd">Скрывать MOTD при подключении</string>
     <string name="setting_read_messages_aloud">Читать сообщения вслух</string>
+    <string name="setting_speech_buffers">Читать вслух из</string>
+    <string name="speech_buffers_current">Разговор, в котором вы находитесь, даже на других экранах</string>
+    <string name="speech_buffers_all">Все разговоры, с указанием, откуда каждая строка</string>
+    <string name="setting_speech_buffers_desc">Какие разговоры читаются вслух, пока Heydrun открыт. Строка из разговора не на экране начинается с того, откуда она, например «В #rust, alice: привет». Настройка чтения каждого разговора по-прежнему действует, а заглушённые разговоры молчат и при выборе всех разговоров.</string>
+    <string name="speech_in">В %1$s, %2$s</string>
+    <string name="speech_in_on">В %1$s в %2$s, %3$s</string>
+    <string name="speech_privately">Лично, %1$s</string>
+    <string name="speech_privately_on">Лично в %1$s, %2$s</string>
     <string name="setting_read_notices_aloud">Личные уведомления</string>
     <string name="setting_read_notices_aloud_desc">Уведомления от людей и служб, таких как NickServ и ChanServ, которые так с вами общаются.</string>
     <string name="setting_read_server_notices_aloud">Уведомления сервера</string>

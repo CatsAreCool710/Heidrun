@@ -113,6 +113,14 @@
     <string name="setting_timestamp_format">Format czasu (Java)</string>
     <string name="setting_hide_motd">Ukryj MOTD przy połączeniu</string>
     <string name="setting_read_messages_aloud">Czytaj wiadomości na głos</string>
+    <string name="setting_speech_buffers">Czytaj na głos z</string>
+    <string name="speech_buffers_current">Rozmowa, w której jesteś, także na innych ekranach</string>
+    <string name="speech_buffers_all">Każda rozmowa, z informacją, skąd jest każdy wiersz</string>
+    <string name="setting_speech_buffers_desc">Które rozmowy są czytane na głos, gdy Heydrun jest otwarty. Wiersz z rozmowy, której nie ma na ekranie, zaczyna się od tego, skąd jest, np. „W #rust, alice: cześć”. Ustawienie czytania każdej rozmowy nadal obowiązuje, a wyciszone rozmowy pozostają ciche przy każdej rozmowie.</string>
+    <string name="speech_in">W %1$s, %2$s</string>
+    <string name="speech_in_on">W %1$s na %2$s, %3$s</string>
+    <string name="speech_privately">Prywatnie, %1$s</string>
+    <string name="speech_privately_on">Prywatnie na %1$s, %2$s</string>
     <string name="setting_read_notices_aloud">Prywatne powiadomienia</string>
     <string name="setting_read_notices_aloud_desc">Powiadomienia od osób i usług, takich jak NickServ i ChanServ, które tak się z tobą komunikują.</string>
     <string name="setting_read_server_notices_aloud">Powiadomienia serwera</string>

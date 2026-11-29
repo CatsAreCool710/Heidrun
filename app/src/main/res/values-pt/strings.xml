@@ -113,6 +113,14 @@
     <string name="setting_timestamp_format">Formato de hora (Java)</string>
     <string name="setting_hide_motd">Ocultar MOTD ao conectar</string>
     <string name="setting_read_messages_aloud">Ler mensagens em voz alta</string>
+    <string name="setting_speech_buffers">Ler em voz alta de</string>
+    <string name="speech_buffers_current">A conversa em que está, mesmo noutros ecrãs</string>
+    <string name="speech_buffers_all">Todas as conversas, dizendo de onde vem cada linha</string>
+    <string name="setting_speech_buffers_desc">Quais conversas são lidas em voz alta com o Heydrun aberto. Uma linha de uma conversa que não está no ecrã começa por dizer de onde vem, como \"Em #rust, alice: olá\". A opção de leitura de cada conversa continua a valer, e as silenciadas ficam caladas com todas as conversas.</string>
+    <string name="speech_in">Em %1$s, %2$s</string>
+    <string name="speech_in_on">Em %1$s em %2$s, %3$s</string>
+    <string name="speech_privately">Em privado, %1$s</string>
+    <string name="speech_privately_on">Em privado em %1$s, %2$s</string>
     <string name="setting_read_notices_aloud">Avisos privados</string>
     <string name="setting_read_notices_aloud_desc">Avisos de pessoas e serviços, como o NickServ e o ChanServ, que falam consigo assim.</string>
     <string name="setting_read_server_notices_aloud">Avisos do servidor</string>

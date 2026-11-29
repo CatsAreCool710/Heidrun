@@ -113,6 +113,14 @@
     <string name="setting_timestamp_format">时间格式 (Java)</string>
     <string name="setting_hide_motd">连接时隐藏 MOTD</string>
     <string name="setting_read_messages_aloud">朗读消息</string>
+    <string name="setting_speech_buffers">朗读来源</string>
+    <string name="speech_buffers_current">你所在的对话（在其他屏幕上也算）</string>
+    <string name="speech_buffers_all">所有对话（说明每行来自哪里）</string>
+    <string name="setting_speech_buffers_desc">Heydrun 打开时朗读哪些对话。来自不在屏幕上的对话的行会先说明来源，例如“在 #rust，alice：你好”。每个对话自己的朗读选择仍然有效，选择所有对话时，已静音的对话仍保持安静。</string>
+    <string name="speech_in">在 %1$s，%2$s</string>
+    <string name="speech_in_on">在 %2$s 的 %1$s，%3$s</string>
+    <string name="speech_privately">私聊，%1$s</string>
+    <string name="speech_privately_on">在 %1$s 私聊，%2$s</string>
     <string name="setting_read_notices_aloud">私人通知</string>
     <string name="setting_read_notices_aloud_desc">来自他人和 NickServ、ChanServ 等服务的通知，服务就是这样与你交流的。</string>
     <string name="setting_read_server_notices_aloud">服务器通知</string>

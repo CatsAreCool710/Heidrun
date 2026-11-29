@@ -1395,14 +1395,24 @@ internal fun IrcViewModel.append(
     val dndQuiet = dndHolds(from, isPrivate)
     // /speechignore: shown, but not read aloud or announced.
     val speechLeftOut = speechIgnores(readSettings.speechIgnore, from ?: noticeFrom, splitKey(bufferKey).second)
-    if (isActivelyVisible && !isHistory && !staleLive && speaks &&
+    // Read from the buffer in view, and from others as Read aloud from says, while Heydrun is open,
+    // as a screen reader only speaks for the app on screen. A line from elsewhere says where it's
+    // from; connection alerts, copied into every buffer, are read once as they are.
+    val speechHere = isActivelyVisible || (AppVisibility.isForeground && !isConnAlert &&
+        when (readSettings.speechBuffers) {
+            BufferSounds.ON_SCREEN -> false
+            BufferSounds.CURRENT -> bufferKey == st.selectedBuffer
+            BufferSounds.ALL -> !isBufferMuted(bufferKey)
+        })
+    if (speechHere && !isHistory && !staleLive && speaks &&
         (!dndQuiet || isConnAlert || isCommandResult) && !speechLeftOut &&
         (!isConnAlert || firstConnAlert("${splitKey(bufferKey).first}|$text"))) {
         // In a busy conversation, ordinary lines become a count; alerts, results and mentions
         // are always read.
         val always = isConnAlert || isCommandResult || effectiveHighlight
         if (always || !speechBusy(bufferKey)) {
-            val spoken = speechFor(from, text, isAction, ts, encryption, unencrypted)
+            val spokenHere = speechFor(from, text, isAction, ts, encryption, unencrypted)
+            val spoken = if (isActivelyVisible) spokenHere else speechWhere(bufferKey, spokenHere)
             // A script's SPEAK handler may reword it or keep it quiet; an encrypted line only
             // reaches it when scripts may read encrypted messages.
             val said = if (mayShareDecrypted(encryption, readSettings.scriptsReadEncrypted))
@@ -1424,7 +1434,9 @@ internal fun IrcViewModel.append(
     // first of a burst is read.
     val announceFrom = from ?: noticeFrom
     val serviceNotice = noticeFrom != null && !isPrivate
-    val readsFromOther = !dndQuiet && !speechLeftOut && !isActivelyVisible && AppVisibility.isForeground &&
+    // Not when Read aloud from has read it already.
+    val readsFromOther = !(speechHere && speaks) &&
+        !dndQuiet && !speechLeftOut && !isActivelyVisible && AppVisibility.isForeground &&
         !isHistory && !staleLive && announceFrom != null && !isFromMe &&
         channelPrefsFor(bufferKey).speech != fail.terrible.dev.heydrun.data.ChannelSpeech.OFF &&
         if (isPrivate || serviceNotice) readSettings.readOtherPrivate &&
@@ -1593,6 +1605,26 @@ internal fun IrcViewModel.append(
                 if (posted && ownSound) playAlertSound(AppSound.MESSAGE, from)
             }
         }
+    }
+}
+
+/**
+ * [spoken], for a buffer not on screen, with where it's from first: "In #rust, alice: hi", or
+ * "Privately, bob: hi", with the network too when it isn't the one in view.
+ */
+private fun IrcViewModel.speechWhere(bufferKey: String, spoken: String): String {
+    val st = _state.value
+    val (netId, name) = splitKey(bufferKey)
+    val viewNet = splitKey(st.selectedBuffer).first
+    val netName = st.networks.firstOrNull { it.id == netId }?.name ?: netId
+    val net = netName.takeIf { viewNet.isNotBlank() && viewNet != netId }
+    return when {
+        name == "*server*" -> appContext.getString(R.string.speech_in, netName, spoken)
+        isChannelOnNet(netId, name) ->
+            if (net != null) appContext.getString(R.string.speech_in_on, name, net, spoken)
+            else appContext.getString(R.string.speech_in, name, spoken)
+        net != null -> appContext.getString(R.string.speech_privately_on, net, spoken)
+        else -> appContext.getString(R.string.speech_privately, spoken)
     }
 }
 

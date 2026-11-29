@@ -113,6 +113,14 @@
     <string name="setting_timestamp_format">タイムスタンプ形式 (Java)</string>
     <string name="setting_hide_motd">接続時にMOTDを非表示</string>
     <string name="setting_read_messages_aloud">メッセージを読み上げる</string>
+    <string name="setting_speech_buffers">読み上げる会話</string>
+    <string name="speech_buffers_current">今いる会話（他の画面でも）</string>
+    <string name="speech_buffers_all">すべての会話（各行の出どころを読み上げ）</string>
+    <string name="setting_speech_buffers_desc">Heydrun を開いている間に読み上げる会話。画面にない会話の行は「#rust で alice: こんにちは」のように、出どころから読み上げます。各会話の読み上げ設定はそのまま有効で、ミュートした会話はすべての会話を選んでも読み上げません。</string>
+    <string name="speech_in">%1$s で、%2$s</string>
+    <string name="speech_in_on">%2$s の %1$s で、%3$s</string>
+    <string name="speech_privately">個人宛て、%1$s</string>
+    <string name="speech_privately_on">%1$s で個人宛て、%2$s</string>
     <string name="setting_read_notices_aloud">個人宛ての NOTICE</string>
     <string name="setting_read_notices_aloud_desc">人や NickServ、ChanServ などのサービスからの NOTICE。サービスはこの方法で話しかけます。</string>
     <string name="setting_read_server_notices_aloud">サーバーの NOTICE</string>

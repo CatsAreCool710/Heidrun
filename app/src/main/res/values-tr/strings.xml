@@ -113,6 +113,14 @@
     <string name="setting_timestamp_format">Zaman biçimi (Java)</string>
     <string name="setting_hide_motd">Bağlantıda MOTD\'yi gizle</string>
     <string name="setting_read_messages_aloud">Mesajları sesli oku</string>
+    <string name="setting_speech_buffers">Sesli okunacak yer</string>
+    <string name="speech_buffers_current">Bulunduğun sohbet, diğer ekranlarda da</string>
+    <string name="speech_buffers_all">Her sohbet, her satırın nereden geldiğini söyleyerek</string>
+    <string name="setting_speech_buffers_desc">Heydrun açıkken hangi sohbetlerin sesli okunacağı. Ekranda olmayan bir sohbetten gelen satır, \"#rust içinde, alice: selam\" gibi nereden geldiğiyle başlar. Her sohbetin kendi okuma seçimi geçerli olmaya devam eder, sessize alınan sohbetler her sohbette de sessiz kalır.</string>
+    <string name="speech_in">%1$s içinde, %2$s</string>
+    <string name="speech_in_on">%2$s üzerinde %1$s içinde, %3$s</string>
+    <string name="speech_privately">Özelden, %1$s</string>
+    <string name="speech_privately_on">%1$s üzerinde özelden, %2$s</string>
     <string name="setting_read_notices_aloud">Özel bildirimler</string>
     <string name="setting_read_notices_aloud_desc">Kişilerden ve NickServ, ChanServ gibi hizmetlerden gelen bildirimler; hizmetler seninle böyle konuşur.</string>
     <string name="setting_read_server_notices_aloud">Sunucu bildirimleri</string>

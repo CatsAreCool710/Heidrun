@@ -1545,10 +1545,12 @@ internal fun IrcViewModel.append(
         val net = st.networks.firstOrNull { it.id == netId }
         // While Heydrun is open, every sound is the app's own, on the Sound channel chosen in
         // Settings: the notification is posted silently and the alert sound is played here.
-        // In the background, the notification's channel sounds, as Android has it set.
+        // In the background, the notification's channel sounds, as Android has it set, unless
+        // Play sounds in the background is on: then the app's own sound, as while open.
         val inApp = AppVisibility.isForeground
+        val ownSound = inApp || backgroundSoundsOn()
         // Do not disturb: the notification still comes, without sound, vibration or repeats.
-        val postSilent = inApp || dndQuiet
+        val postSilent = ownSound || dndQuiet
         when {
             // Errors: opt-in per network, dedicated error notification, never a chat ping.
             isError -> {
@@ -1563,9 +1565,8 @@ internal fun IrcViewModel.append(
                 // A false return means a Web Push already alerted for this message
                 val posted = runCatching { notifier.notifyPm(netId, bufferForNotif, preview, msg.id, notifTitle, from = senderNick, originalText = originalSnippet, msgAnchor = msgAnchor, networkName = netDisplayName, body = notifBody, timeMs = ts, selfName = selfNick, silent = postSilent) }
                     .getOrDefault(false)
-                if (posted && inApp) {
-                    playAlertSound(AppSound.PRIVATE, from)
-                } else if (posted && !dndQuiet && st.settings.vibrateOnHighlight) {
+                if (posted && ownSound) playAlertSound(AppSound.PRIVATE, from)
+                if (posted && !inApp && !dndQuiet && st.settings.vibrateOnHighlight) {
                     runCatching { vibrateForHighlight(st.settings.vibrateIntensity, private = true) }
                 }
                 if (posted && !inApp && !dndQuiet) scheduleRepeatAlerts(bufferKey, privateMessage = true)
@@ -1573,9 +1574,8 @@ internal fun IrcViewModel.append(
             effectiveHighlight && st.settings.notifyOnHighlights -> {
                 val posted = runCatching { notifier.notifyHighlight(netId, bufferForNotif, preview, st.settings.playSoundOnHighlight, msg.id, notifTitle, from = senderNick, originalText = originalSnippet, msgAnchor = msgAnchor, networkName = netDisplayName, body = notifBody, timeMs = ts, selfName = selfNick, silent = postSilent, word = mentionSound == AppSound.HIGHLIGHT) }
                     .getOrDefault(false)
-                if (posted && inApp && st.settings.playSoundOnHighlight) {
-                    playAlertSound(mentionSound, from)
-                } else if (posted && !dndQuiet && st.settings.vibrateOnHighlight) {
+                if (posted && ownSound && st.settings.playSoundOnHighlight) playAlertSound(mentionSound, from)
+                if (posted && !inApp && !dndQuiet && st.settings.vibrateOnHighlight) {
                     runCatching { vibrateForHighlight(st.settings.vibrateIntensity) }
                 }
                 if (posted && !inApp && !dndQuiet) scheduleRepeatAlerts(bufferKey, privateMessage = false)
@@ -1584,7 +1584,7 @@ internal fun IrcViewModel.append(
             !isPrivate && from != null && !isFromMe && channelPrefsFor(bufferKey).notifyAll -> {
                 val posted = runCatching { notifier.notifyHighlight(netId, bufferForNotif, preview, true, msg.id, notifTitle, from = senderNick, originalText = originalSnippet, msgAnchor = msgAnchor, networkName = netDisplayName, body = notifBody, timeMs = ts, selfName = selfNick, silent = postSilent, channelId = fail.terrible.dev.heydrun.NotificationHelper.CH_CHANNEL_MESSAGES) }
                     .getOrDefault(false)
-                if (posted && inApp) playAlertSound(AppSound.MESSAGE, from)
+                if (posted && ownSound) playAlertSound(AppSound.MESSAGE, from)
             }
         }
     }

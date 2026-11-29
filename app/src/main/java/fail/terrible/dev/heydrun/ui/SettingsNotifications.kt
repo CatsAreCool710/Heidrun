@@ -55,6 +55,7 @@ import fail.terrible.dev.heydrun.ui.kit.ChoicePicker
 import fail.terrible.dev.heydrun.ui.kit.KitButton
 import fail.terrible.dev.heydrun.ui.kit.KitField
 import fail.terrible.dev.heydrun.ui.kit.LocalFeedback
+import fail.terrible.dev.heydrun.ui.kit.SwitchRow
 
 /** The notifications category of the settings screen. */
 internal fun LazyListScope.notificationSettings(
@@ -281,6 +282,18 @@ item(key = "app_sounds") {
             onUpdate { copy(appSoundsEnabled = !appSoundsEnabled) }
         }
     }
+}
+item(key = "app_sounds_background") {
+    // Android plays an app's sound in the background only from a foreground service, which
+    // Keep the connection alive is, so this waits for it.
+    SwitchRow(
+        label = stringResource(R.string.setting_app_sounds_background),
+        checked = s.appSoundsInBackground,
+        onCheckedChange = { want -> onUpdate { copy(appSoundsInBackground = want) } },
+        description = stringResource(R.string.setting_app_sounds_background_desc),
+        enabled = s.keepAliveInBackground,
+        disabledReason = stringResource(R.string.kit_turn_on_first, stringResource(R.string.setting_keep_alive)),
+    )
 }
 // Every event's own switch at once, rather than thirty switches one by one.
 if (s.appSoundsEnabled) item(key = "app_sounds_all") {

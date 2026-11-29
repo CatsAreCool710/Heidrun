@@ -466,6 +466,12 @@ data class UiSettings(
      * screen, your own sent messages, and connections coming and going. Off by default.
      */
     val appSoundsEnabled: Boolean = false,
+    /**
+     * Heydrun's own sounds while it isn't on screen too, instead of notification sounds: those
+     * that play wherever you are in Heydrun. Needs [keepAliveInBackground], as Android only lets
+     * an app in the background play sound from a foreground service. Off by default.
+     */
+    val appSoundsInBackground: Boolean = false,
     /** [AppSound.toggle]s turned off. Kept as the ones off, so a new sound starts on. */
     val appSoundsOff: Set<String> = emptySet(),
     /**

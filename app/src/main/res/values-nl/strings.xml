@@ -419,6 +419,8 @@
     <string name="setting_bg_sound_desc">Voor vermeldingen, markeerwoorden en privéberichten terwijl Heydrun niet op het scherm staat. Zoals andere apps: je belmodus en Niet storen beslissen, en elk geluid stel je in bij Meldingscategorieën. Op het volume van Heydrun: ze klinken op het volume hierboven, dus met het toegankelijkheids- of wekkervolume hoor je ze ook in stille modus.</string>
     <string name="setting_app_sounds">Geluiden in de app</string>
     <string name="setting_app_sounds_desc">Korte geluiden terwijl Heydrun open is, voor wat meldingen niet laten weten: berichten in het gesprek op het scherm, je eigen berichten, en verbinden en verbreken.</string>
+    <string name="setting_app_sounds_background">Geluiden op de achtergrond afspelen</string>
+    <string name="setting_app_sounds_background_desc">De eigen geluiden van Heydrun klinken ook als het niet op het scherm staat, in plaats van meldingsgeluiden: vermeldingen, privéberichten, mededelingen aan jou, uitnodigingen, eruit geschopt worden, je meldingslijst en verbinden en verbreken. Niet storen van Android houdt ze stil. Na het herstarten van de telefoon wachten ze tot je Heydrun één keer hebt geopend.</string>
     <string name="setting_app_haptics">Trilling in de app</string>
     <string name="setting_app_haptics_desc">Een andere trilling voor elk soort gebeurtenis, met of zonder het geluid ervan. Zet elk soort hieronder aan of uit.</string>
     <string name="setting_all_sounds_on">Alle geluiden aan</string>

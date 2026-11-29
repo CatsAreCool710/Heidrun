@@ -28,15 +28,32 @@ import kotlinx.coroutines.launch
  * Plays [sound], and its vibration, as far as the app's sounds and vibrations and that kind of
  * event are on, while the app is in the foreground: in the background, notifications do it.
  */
+/**
+ * Whether Heydrun's own sounds play while it isn't on screen: Play sounds in the background is on,
+ * Keep the connection alive is running (Android 17 lets an app in the background play sound only
+ * from a foreground service), and Android's Do Not Disturb isn't on.
+ */
+internal fun IrcViewModel.backgroundSoundsOn(): Boolean {
+    val s = _state.value.settings
+    if (!s.appSoundsInBackground || !s.keepAliveInBackground || !KeepAliveService.isRunning) return false
+    val nm = appContext.getSystemService(android.app.NotificationManager::class.java) ?: return true
+    val filter = nm.currentInterruptionFilter
+    return filter == android.app.NotificationManager.INTERRUPTION_FILTER_ALL ||
+        filter == android.app.NotificationManager.INTERRUPTION_FILTER_UNKNOWN
+}
+
 internal fun IrcViewModel.playAppSound(sound: AppSound, detail: String? = null) {
     val s = _state.value.settings
-    if (!AppVisibility.isForeground) return
+    // In the background, only with Play sounds in the background on, and without vibrating:
+    // notifications still vibrate as Android has them set.
+    val inApp = AppVisibility.isForeground
+    if (!inApp && !backgroundSoundsOn()) return
     captionSound(sound, detail)
     // Do not disturb: shown as a caption, but not sounded or felt.
     if (dndHoldsSound(sound, detail)) return
     // Sound and vibration each have their own switch per event.
     val withSound = s.appSoundsEnabled && sound.toggle !in s.appSoundsOff
-    val withHaptic = s.appHapticsEnabled && sound.toggle !in s.appHapticsOff
+    val withHaptic = inApp && s.appHapticsEnabled && sound.toggle !in s.appHapticsOff
     if (!withSound && !withHaptic) return
     if (System.currentTimeMillis() < ownSoundQuietUntilMs && sound == AppSound.OWN_MESSAGE) return
     if (withSound) {
@@ -79,7 +96,8 @@ internal fun IrcViewModel.captionSound(sound: AppSound, detail: String?) {
  */
 internal fun IrcViewModel.playAlertSound(sound: AppSound, detail: String? = null) {
     val s = _state.value.settings
-    if (!AppVisibility.isForeground) return
+    val inApp = AppVisibility.isForeground
+    if (!inApp && !backgroundSoundsOn()) return
     captionSound(sound, detail)
     if (dndHoldsSound(sound, detail)) return
     if (!(s.appSoundsEnabled && sound.toggle in s.appSoundsOff)) {
@@ -88,7 +106,8 @@ internal fun IrcViewModel.playAlertSound(sound: AppSound, detail: String? = null
         player.play(sound, s.appSoundVolume)
     }
     val haptic = if (s.appHapticsEnabled) sound.toggle !in s.appHapticsOff else s.vibrateOnHighlight
-    if (haptic) appHaptics.play(sound, s.appHapticType, s.appHapticStrength, s.appHapticWhenSilent)
+    // In the background the alert's own vibration is played where it's posted.
+    if (haptic && inApp) appHaptics.play(sound, s.appHapticType, s.appHapticStrength, s.appHapticWhenSilent)
 }
 
 /** "Unread: 3 buffers, 1 with mentions", for Ctrl+Alt+S. */

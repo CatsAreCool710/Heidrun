@@ -419,6 +419,8 @@
     <string name="setting_bg_sound_desc">用于 Heydrun 不在屏幕上时的提及、高亮词和私信。与其他应用相同：由铃声模式和勿扰模式决定，各声音在通知类别中设置。使用 Heydrun 的音量：按上方选择的音量播放，选无障碍或闹钟音量时静音也能听到。</string>
     <string name="setting_app_sounds">应用内声音</string>
     <string name="setting_app_sounds_desc">Heydrun 打开时用短促的声音提示通知不涵盖的内容：屏幕上对话中的消息、你自己的消息，以及连接和断开。</string>
+    <string name="setting_app_sounds_background">在后台播放声音</string>
+    <string name="setting_app_sounds_background_desc">Heydrun 不在屏幕上时，也会用它自己的声音代替通知音：提及、私信、发给你的通知、邀请、被踢出、你的通知列表，以及连接和断开。Android 的勿扰模式会让它们静音。手机重启后，要等你打开一次 Heydrun 才会响。</string>
     <string name="setting_app_haptics">应用内振动</string>
     <string name="setting_app_haptics_desc">每种事件都有不同的振动，可带或不带声音。可在下方逐项开关。</string>
     <string name="setting_all_sounds_on">打开所有声音</string>

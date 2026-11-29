@@ -419,6 +419,8 @@
     <string name="setting_bg_sound_desc">Heydrun が画面に表示されていないときのメンション、ハイライト語、プライベートメッセージ用です。他のアプリと同じ: マナーモードとサイレントモードで決まり、音は通知カテゴリで設定します。Heydrun の音量で: 上で選んだ音量で鳴るので、ユーザー補助やアラームの音量ならマナーモードでも聞こえます。</string>
     <string name="setting_app_sounds">アプリ内サウンド</string>
     <string name="setting_app_sounds_desc">Heydrun を開いている間の短い音で、通知では知らせないことを伝えます。画面の会話のメッセージ、自分のメッセージ、接続と切断です。</string>
+    <string name="setting_app_sounds_background">バックグラウンドでサウンドを再生</string>
+    <string name="setting_app_sounds_background_desc">Heydrun が画面に表示されていないときも、通知音の代わりに Heydrun 独自のサウンドを再生します。メンション、プライベートメッセージ、あなた宛ての通知、招待、キック、通知リスト、接続と切断です。Android のサイレントモード中は鳴りません。スマートフォンの再起動後は、Heydrun を一度開くまで鳴りません。</string>
     <string name="setting_app_haptics">アプリ内バイブ</string>
     <string name="setting_app_haptics_desc">イベントの種類ごとに違うバイブを、音の有無にかかわらず鳴らします。種類ごとのオン・オフは下にあります。</string>
     <string name="setting_all_sounds_on">すべての音をオン</string>

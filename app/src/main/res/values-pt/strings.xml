@@ -419,6 +419,8 @@
     <string name="setting_bg_sound_desc">Para menções, palavras de destaque e mensagens privadas enquanto o Heydrun não está na tela. Como outros apps: decidem o modo de toque e o Não perturbe, e cada som é definido em Categorias de notificação. No volume do Heydrun: tocam no volume escolhido acima, então com o volume de acessibilidade ou de alarme você os ouve também no silencioso.</string>
     <string name="setting_app_sounds">Sons no app</string>
     <string name="setting_app_sounds_desc">Sons curtos com o Heydrun aberto, para o que as notificações não cobrem: mensagens na conversa na tela, suas próprias mensagens, e conectar e desconectar.</string>
+    <string name="setting_app_sounds_background">Reproduzir sons em segundo plano</string>
+    <string name="setting_app_sounds_background_desc">Os sons do Heydrun tocam também quando não está no ecrã, em vez dos sons das notificações: menções, mensagens privadas, avisos dirigidos a si, convites, expulsões, a sua lista de avisos e a ligação e o fim da ligação. O modo Não incomodar do Android silencia-os. Depois de reiniciar o telemóvel, esperam até ter aberto o Heydrun uma vez.</string>
     <string name="setting_app_haptics">Vibração no app</string>
     <string name="setting_app_haptics_desc">Uma vibração diferente para cada tipo de evento, com ou sem o seu som. Ative ou desative cada tipo abaixo.</string>
     <string name="setting_all_sounds_on">Todos os sons ligados</string>

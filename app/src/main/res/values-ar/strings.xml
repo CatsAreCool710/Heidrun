@@ -419,6 +419,8 @@
     <string name="setting_bg_sound_desc">للإشارات وكلمات التمييز والرسائل الخاصة عندما لا يكون Heydrun على الشاشة. مثل التطبيقات الأخرى: يقرر ذلك وضع الرنين وعدم الإزعاج، ويُضبط كل صوت في فئات الإشعارات. بمستوى صوت Heydrun: تُشغَّل بمستوى الصوت المختار أعلاه، فتسمعها مع مستوى صوت إمكانية الوصول أو المنبّه حتى في الوضع الصامت.</string>
     <string name="setting_app_sounds">الأصوات داخل التطبيق</string>
     <string name="setting_app_sounds_desc">أصوات قصيرة أثناء فتح Heydrun لما لا تغطيه الإشعارات: الرسائل في المحادثة المعروضة، ورسائلك، والاتصال وقطعه.</string>
+    <string name="setting_app_sounds_background">تشغيل الأصوات في الخلفية</string>
+    <string name="setting_app_sounds_background_desc">تُشغَّل أصوات Heydrun الخاصة أيضًا عندما لا يكون على الشاشة، بدلًا من أصوات الإشعارات: الإشارات والرسائل الخاصة والإشعارات الموجّهة إليك والدعوات والطرد وقائمة التنبيه والاتصال وقطعه. يُبقيها وضع عدم الإزعاج في Android صامتة. بعد إعادة تشغيل الهاتف، تنتظر حتى تفتح Heydrun مرة واحدة.</string>
     <string name="setting_app_haptics">الاهتزاز داخل التطبيق</string>
     <string name="setting_app_haptics_desc">اهتزاز مختلف لكل نوع من الأحداث، مع صوته أو من دونه. شغّل كل نوع أو أوقفه أدناه.</string>
     <string name="setting_all_sounds_on">تشغيل كل الأصوات</string>

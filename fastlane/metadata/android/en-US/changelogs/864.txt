@@ -1,0 +1,13 @@
+Heydrun's first release under its own name: HexDroid, rebuilt for screen reader and braille users.
+
+New:
+- Messages read aloud, with irssi-style reading levels
+- Spoken connection alerts and announced mentions
+- Sounds and vibrations for events and reactions
+- irssi-style keys and commands
+- Off-the-Record encryption
+- Links list
+- Better ZNC, soju and Ergo support
+- Labels, headings and actions throughout
+
+See the full changelog on GitHub.

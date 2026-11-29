@@ -231,18 +231,6 @@ item(key = "set_57") {
         )
     }
 }
-item(key = "identify_again") {
-    Column(Modifier.fillMaxWidth()) {
-        SettingToggle(stringResource(R.string.setting_identify_again), s.identifyAgainWhenAsked) {
-            onUpdate { copy(identifyAgainWhenAsked = !identifyAgainWhenAsked) }
-        }
-        Text(
-            stringResource(R.string.setting_identify_again_desc),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-    }
-}
 item(key = "set_58") {
     Column(Modifier.fillMaxWidth()) {
         SettingToggle(stringResource(R.string.setting_nick_regain), s.nickRegainEnabled) {

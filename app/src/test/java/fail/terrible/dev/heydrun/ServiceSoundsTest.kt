@@ -97,4 +97,23 @@ class ServiceSoundsTest {
         assertFalse(isNetsplitReason("Quit: bye"))
         assertFalse(isNetsplitReason(null))
     }
+
+    @Test
+    fun nickServByTheNameTheNetworkGives() {
+        assertEquals(AppSound.IDENTIFY, serviceNoticeSound("NS", "This nickname is registered.", nickServ = "NS"))
+        assertNull(serviceNoticeSound("NickServ", "This nickname is registered.", nickServ = "NS"))
+    }
+
+    @Test
+    fun onlyTheNetworksOwnNickServIsAnswered() {
+        // None set: the one that spoke first after connecting.
+        assertTrue(isTrustedNickServ("", "NickServ@services.libera.chat", "nickserv@Services.Libera.Chat"))
+        assertFalse(isTrustedNickServ("", "NickServ@services.libera.chat", "NickServ@user/mallory"))
+        assertFalse(isTrustedNickServ("", null, "NickServ@services.libera.chat"))
+        // A user@host, or a host alone.
+        assertTrue(isTrustedNickServ("NickServ@services.libera.chat", null, "NickServ@services.libera.chat"))
+        assertFalse(isTrustedNickServ("NickServ@services.libera.chat", null, "other@services.libera.chat"))
+        assertTrue(isTrustedNickServ("services.libera.chat", "x@elsewhere", "NickServ@services.libera.chat"))
+        assertFalse(isTrustedNickServ("services.libera.chat", "NickServ@user/mallory", "NickServ@user/mallory"))
+    }
 }

@@ -967,6 +967,11 @@
     <string name="network_command_delay_desc">So viele Sekunden nach dem Verbinden warten, bevor Befehle ausgeführt werden</string>
     <string name="network_service_auth_label">Dienst-Authentifizierungsbefehl</string>
     <string name="network_service_auth_hint">z. B. /msg NickServ IDENTIFY passwort</string>
+    <string name="network_identify_again_bouncer">Bei einem Bouncer zunächst aus, da dessen eigenes NickServ-Modul das dort übernehmen kann.</string>
+    <string name="network_nickserv_host_label">Services-Host</string>
+    <string name="network_nickserv_host_hint">Nur NickServ von diesem user@host oder Host wird geantwortet, etwa NickServ@services.libera.chat. Leer, um dem NickServ zu vertrauen, der sich nach dem Verbinden zuerst meldet.</string>
+    <string name="network_nickserv_name_label">Name von NickServ</string>
+    <string name="network_nickserv_name_hint">Der Nick des Konto-Dienstes im Netzwerk, falls er nicht NickServ heißt, für seine Töne und das erneute Identifizieren. Leer für NickServ.</string>
     <string name="network_commands_hint">Ein Befehl pro Zeile. Hänge ;wait N an, um nach dieser Zeile N Sekunden zu pausieren, z. B. /msg NickServ identify pass ;wait 3</string>
     <string name="network_commands_vars">Variablen wie $model werden eingesetzt, außer in Zeilen, die anmelden.</string>
     <string name="network_no_network_selected">Kein Netzwerk ausgewählt</string>

@@ -209,7 +209,6 @@ internal object SettingsJson {
                 // A new key: the old autoConnectOnStartup was saved off and never shown.
                 connectOnStart = o.optBoolean("connectOnStart", true),
                 rejoinOnKick = o.optBoolean("rejoinOnKick", false),
-                identifyAgainWhenAsked = o.optBoolean("identifyAgainWhenAsked", true),
                 playSoundOnHighlight = o.optBoolean("playSoundOnHighlight", true),
                 vibrateOnHighlight = o.optBoolean("vibrateOnHighlight", false),
                 vibrateIntensity = runCatching {
@@ -455,7 +454,6 @@ internal object SettingsJson {
         o.put("autoReconnectDelaySec", s.autoReconnectDelaySec)
         o.put("connectOnStart", s.connectOnStart)
         o.put("rejoinOnKick", s.rejoinOnKick)
-        o.put("identifyAgainWhenAsked", s.identifyAgainWhenAsked)
         o.put("playSoundOnHighlight", s.playSoundOnHighlight)
         o.put("vibrateOnHighlight", s.vibrateOnHighlight)
         o.put("vibrateIntensity", s.vibrateIntensity.name)
@@ -680,6 +678,9 @@ internal object SettingsJson {
     
                         autoCommandDelaySeconds = o.optInt("autoCommandDelaySeconds", 0),
                         serviceAuthCommand = o.optString("serviceAuthCommand", "").takeIf { it.isNotBlank() },
+                        identifyAgain = if (o.has("identifyAgain") && !o.isNull("identifyAgain")) o.optBoolean("identifyAgain") else null,
+                        nickServName = o.optString("nickServName", ""),
+                        nickServHost = o.optString("nickServHost", ""),
                         autoCommandsText = o.optString("autoCommandsText", ""),
     
                         encoding = o.optString("encoding", "auto"),
@@ -829,6 +830,9 @@ internal object SettingsJson {
 
             o.put("autoCommandDelaySeconds", n.autoCommandDelaySeconds)
             o.put("serviceAuthCommand", n.serviceAuthCommand ?: "")
+            n.identifyAgain?.let { o.put("identifyAgain", it) }
+            o.put("nickServName", n.nickServName)
+            o.put("nickServHost", n.nickServHost)
             o.put("autoCommandsText", n.autoCommandsText)
 
             o.put("encoding", n.encoding)

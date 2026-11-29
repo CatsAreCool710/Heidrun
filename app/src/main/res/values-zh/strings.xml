@@ -967,6 +967,11 @@
     <string name="network_command_delay_desc">连接后等待此秒数再执行命令</string>
     <string name="network_service_auth_label">服务认证命令</string>
     <string name="network_service_auth_hint">例如 /msg NickServ IDENTIFY 密码</string>
+    <string name="network_identify_again_bouncer">在 bouncer 上默认关闭，因为它自己的 NickServ 模块可以在那里完成。</string>
+    <string name="network_nickserv_host_label">服务主机</string>
+    <string name="network_nickserv_host_hint">只回应来自此 user@host 或主机的 NickServ，例如 NickServ@services.libera.chat。留空则信任连接后第一个发言的 NickServ。</string>
+    <string name="network_nickserv_name_label">NickServ 的名字</string>
+    <string name="network_nickserv_name_hint">网络账号服务不叫 NickServ 时它的昵称，用于其提示音和重新认证。留空即 NickServ。</string>
     <string name="network_commands_hint">每行一条命令。在行末添加 ;wait N 可暂停 N 秒，例如: /msg NickServ identify pass ;wait 3</string>
     <string name="network_commands_vars">$model 等变量会被填入，登录的行除外。</string>
     <string name="network_no_network_selected">未选择网络</string>

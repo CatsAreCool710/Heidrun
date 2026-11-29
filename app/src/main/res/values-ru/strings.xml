@@ -967,6 +967,11 @@
     <string name="network_command_delay_desc">Подождать столько секунд после подключения перед выполнением команд</string>
     <string name="network_service_auth_label">Команда аутентификации службы</string>
     <string name="network_service_auth_hint">напр. /msg NickServ IDENTIFY пароль</string>
+    <string name="network_identify_again_bouncer">Для баунсера изначально выключено: его собственный модуль NickServ может делать это сам.</string>
+    <string name="network_nickserv_host_label">Хост сервисов</string>
+    <string name="network_nickserv_host_hint">Отвечать только NickServ с этого user@host или хоста, например NickServ@services.libera.chat. Пусто — доверять NickServ, который первым заговорит после подключения.</string>
+    <string name="network_nickserv_name_label">Имя NickServ</string>
+    <string name="network_nickserv_name_hint">Ник службы учётных записей сети, если это не NickServ, — для её звуков и повторной идентификации. Пусто — NickServ.</string>
     <string name="network_commands_hint">Одна команда на строку. Добавьте ;wait N для паузы N секунд, напр. /msg NickServ identify pass ;wait 3</string>
     <string name="network_commands_vars">Переменные вроде $model подставляются, кроме строк входа.</string>
     <string name="network_no_network_selected">Сеть не выбрана</string>

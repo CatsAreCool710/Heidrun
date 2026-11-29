@@ -21,6 +21,7 @@
 package fail.terrible.dev.heydrun
 
 import androidx.lifecycle.viewModelScope
+import fail.terrible.dev.heydrun.data.NetworkProfile
 import kotlinx.coroutines.launch
 
 // ZNC: commands to its modules, playback requests (znc.in/playback), the buffextras module's
@@ -38,15 +39,15 @@ private val NETSPLIT_REASON = Regex("^[\\w*-]+(?:\\.[\\w*-]+)+ [\\w*-]+(?:\\.[\\
 
 /**
  * The sound for a notice from [from], when it's one of the services' answers with a sound of
- * its own: NickServ asking you to identify, accepting or refusing the password, or MemoServ saying
+ * its own, NickServ being called [nickServ] on the network: NickServ asking you to identify, accepting or refusing the password, or MemoServ saying
  * there's a new memo. Null for any other notice.
  */
-internal fun serviceNoticeSound(from: String, text: String): AppSound? {
+internal fun serviceNoticeSound(from: String, text: String, nickServ: String = "NickServ"): AppSound? {
     val who = from.lowercase(java.util.Locale.ROOT)
     val t = stripIrcFormatting(text)
     return when {
         who == "memoserv" && MEMOSERV_NEW.containsMatchIn(t) -> AppSound.MEMO
-        who != "nickserv" -> null
+        who != nickServ.lowercase(java.util.Locale.ROOT) -> null
         NICKSERV_FAILED.containsMatchIn(t) -> AppSound.IDENTIFY_FAILED
         NICKSERV_IDENTIFIED.containsMatchIn(t) -> AppSound.IDENTIFIED
         NICKSERV_IDENTIFY.containsMatchIn(t) -> AppSound.IDENTIFY
@@ -77,9 +78,9 @@ internal suspend fun IrcViewModel.sendServiceAuth(netId: String, client: IrcClie
  */
 internal fun IrcViewModel.maybeIdentifyAgain(netId: String, userHost: String?) {
     val st = _state.value
-    if (!st.settings.identifyAgainWhenAsked) return
-    if (userHost == null || !userHost.equals(nickServUserHost[netId], ignoreCase = true)) return
     val profile = st.networks.firstOrNull { it.id == netId } ?: return
+    if (!profile.identifiesAgain) return
+    if (userHost == null || !isTrustedNickServ(profile.nickServHost, nickServUserHost[netId], userHost)) return
     val command = profile.serviceAuthCommand?.takeIf { it.isNotBlank() } ?: return
     val conn = st.connections[netId] ?: return
     if (conn.myAccount != null) return
@@ -92,6 +93,23 @@ internal fun IrcViewModel.maybeIdentifyAgain(netId: String, userHost: String?) {
     append(bufKey(netId, "*server*"), from = null, text = "*** " + appContext.getString(R.string.vm_identifying_again),
         doNotify = false, isLocal = true)
     viewModelScope.launch { sendServiceAuth(netId, client, command) }
+}
+
+/** The network's NickServ, by the nick its profile gives, NickServ when it gives none. */
+internal val NetworkProfile.nickServ: String get() = nickServName.trim().ifBlank { "NickServ" }
+
+/** Whether NickServ's asking is answered here: as the profile has it, else not through a bouncer. */
+internal val NetworkProfile.identifiesAgain: Boolean get() = identifyAgain ?: !isBouncer
+
+/**
+ * Whether a NickServ from [userHost] is the network's own: from the [configured] user@host or
+ * host, or, with none set, from the one [firstSeen] after connecting.
+ */
+internal fun isTrustedNickServ(configured: String, firstSeen: String?, userHost: String): Boolean {
+    val want = configured.trim()
+    if (want.isEmpty()) return userHost.equals(firstSeen, ignoreCase = true)
+    return if ('@' in want) userHost.equals(want, ignoreCase = true)
+    else userHost.substringAfter('@').equals(want, ignoreCase = true)
 }
 
 /** How long after identifying NickServ's asking is taken as part of that, and not answered again. */

@@ -967,6 +967,11 @@
     <string name="network_command_delay_desc">Seconden wachten na verbinden voor uitvoeren opdrachten</string>
     <string name="network_service_auth_label">Serviceauthenticatieopdracht</string>
     <string name="network_service_auth_hint">bijv. /msg NickServ IDENTIFY wachtwoord</string>
+    <string name="network_identify_again_bouncer">Bij een bouncer eerst uit, omdat diens eigen NickServ-module het daar kan doen.</string>
+    <string name="network_nickserv_host_label">Host van de services</string>
+    <string name="network_nickserv_host_hint">Alleen NickServ van deze user@host of host krijgt antwoord, zoals NickServ@services.libera.chat. Leeg om de NickServ te vertrouwen die na het verbinden als eerste spreekt.</string>
+    <string name="network_nickserv_name_label">Naam van NickServ</string>
+    <string name="network_nickserv_name_hint">De nick van de accountdienst van het netwerk, als die geen NickServ heet, voor de geluiden en opnieuw identificeren. Leeg voor NickServ.</string>
     <string name="network_commands_hint">Één commando per regel. Voeg ;wait N toe voor N seconden wachten, bijv. /msg NickServ identify pass ;wait 3</string>
     <string name="network_commands_vars">Variabelen zoals $model worden ingevuld, behalve in regels die inloggen.</string>
     <string name="network_no_network_selected">Geen netwerk geselecteerd</string>

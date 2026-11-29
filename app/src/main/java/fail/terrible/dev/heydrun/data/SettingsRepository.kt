@@ -772,6 +772,18 @@ data class NetworkProfile(
     // Post-connect commands
     val autoCommandDelaySeconds: Int = 0,
     val serviceAuthCommand: String? = null,
+    /**
+     * Send [serviceAuthCommand] again when NickServ asks you to identify after connecting; null for
+     * the usual, on except through a bouncer, whose own module (ZNC's nickserv) can do it there.
+     */
+    val identifyAgain: Boolean? = null,
+    /** The account service's nick where it isn't NickServ, as ZNC's NickServName; blank for NickServ. */
+    val nickServName: String = "",
+    /**
+     * The services' user@host, or host, that NickServ is answered from, as irssi's nickserv.pl has
+     * it; blank to trust the NickServ that first speaks after connecting.
+     */
+    val nickServHost: String = "",
     val autoCommandsText: String = "",
 
     /**

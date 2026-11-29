@@ -157,6 +157,10 @@ internal class NetworkEditForm(n0: NetworkProfile) {
     // Post-connect commands
     var postDelayText by mutableStateOf(n0.autoCommandDelaySeconds.toString())
     var serviceAuthCommand by mutableStateOf(n0.serviceAuthCommand ?: "")
+    /** Null until switched: then the usual, on except through a bouncer, follows Is a bouncer. */
+    var identifyAgain by mutableStateOf(n0.identifyAgain)
+    var nickServName by mutableStateOf(n0.nickServName)
+    var nickServHost by mutableStateOf(n0.nickServHost)
     var autoCommandsText by mutableStateOf(n0.autoCommandsText)
 
     /** [n0] with this form's values, [portNumber] already checked. */
@@ -252,6 +256,9 @@ internal class NetworkEditForm(n0: NetworkProfile) {
             sojuSharePins = sojuSharePins,
             autoCommandDelaySeconds = postDelayText.toIntOrNull() ?: 0,
             serviceAuthCommand = serviceAuthCommand.trim().takeIf { it.isNotBlank() },
+            identifyAgain = identifyAgain,
+            nickServName = nickServName.trim(),
+            nickServHost = nickServHost.trim(),
             autoCommandsText = autoCommandsText,
             encoding = encoding,
             proxyType = proxyType,

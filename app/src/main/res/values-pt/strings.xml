@@ -967,6 +967,11 @@
     <string name="network_command_delay_desc">Aguardar estes segundos após ligar antes de executar comandos</string>
     <string name="network_service_auth_label">Comando de autenticação de serviço</string>
     <string name="network_service_auth_hint">ex. /msg NickServ IDENTIFY palavra-passe</string>
+    <string name="network_identify_again_bouncer">Desligado no início num bouncer, cujo próprio módulo NickServ pode fazê-lo lá.</string>
+    <string name="network_nickserv_host_label">Host dos serviços</string>
+    <string name="network_nickserv_host_hint">Só se responde ao NickServ deste user@host ou host, como NickServ@services.libera.chat. Vazio para confiar no NickServ que fala primeiro após ligar.</string>
+    <string name="network_nickserv_name_label">Nome do NickServ</string>
+    <string name="network_nickserv_name_hint">O nick do serviço de contas da rede, se não for NickServ, para os seus sons e para identificar de novo. Vazio para NickServ.</string>
     <string name="network_commands_hint">Um comando por linha. Adicione ;wait N para aguardar N segundos, ex. /msg NickServ identify pass ;wait 3</string>
     <string name="network_commands_vars">Variáveis como $model são preenchidas, exceto nas linhas que fazem login.</string>
     <string name="network_no_network_selected">Nenhuma rede selecionada</string>

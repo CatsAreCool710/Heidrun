@@ -967,6 +967,11 @@
     <string name="network_command_delay_desc">انتظر هذه الثواني بعد الاتصال قبل تنفيذ الأوامر</string>
     <string name="network_service_auth_label">أمر مصادقة الخدمة</string>
     <string name="network_service_auth_hint">مثال: /msg NickServ IDENTIFY كلمة_المرور</string>
+    <string name="network_identify_again_bouncer">متوقف في البداية على الوسيط (bouncer)، إذ يمكن لوحدة NickServ الخاصة به أن تفعل ذلك هناك.</string>
+    <string name="network_nickserv_host_label">مضيف الخدمات</string>
+    <string name="network_nickserv_host_hint">لا يُرد إلا على NickServ من هذا user@host أو المضيف، مثل NickServ@services.libera.chat. اتركه فارغًا للوثوق بأول NickServ يتحدث بعد الاتصال.</string>
+    <string name="network_nickserv_name_label">اسم NickServ</string>
+    <string name="network_nickserv_name_hint">اسم خدمة الحسابات في الشبكة إن لم يكن NickServ، لأصواتها ولإعادة التعريف. اتركه فارغًا لـ NickServ.</string>
     <string name="network_commands_hint">سطر واحد لكل أمر. أضف ;wait N للانتظار N ثانية، مثلاً: /msg NickServ identify pass ;wait 3</string>
     <string name="network_commands_vars">تُملأ المتغيرات مثل $model، إلا في أسطر تسجيل الدخول.</string>
     <string name="network_no_network_selected">لم يتم اختيار شبكة</string>

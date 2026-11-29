@@ -954,6 +954,11 @@
     <string name="network_command_delay_desc">Wait this many seconds after connecting before running commands</string>
     <string name="network_service_auth_label">Service auth command</string>
     <string name="network_service_auth_hint">Such as /msg NickServ IDENTIFY password</string>
+    <string name="network_identify_again_bouncer">Off to start with on a bouncer, whose own NickServ module can do it there.</string>
+    <string name="network_nickserv_host_label">Services host</string>
+    <string name="network_nickserv_host_hint">Only NickServ from this user@host or host is answered, such as NickServ@services.libera.chat. Blank to trust the NickServ that first speaks after connecting.</string>
+    <string name="network_nickserv_name_label">NickServ\'s name</string>
+    <string name="network_nickserv_name_hint">The nick of the network\'s account service, where it isn\'t NickServ, for its sounds and identifying again. Blank for NickServ.</string>
     <string name="network_commands_hint">One command per line. Add ;wait N to pause N seconds after that line, such as /msg NickServ identify pass ;wait 3</string>
     <string name="network_commands_vars">Variables such as $model are filled in, except in lines that log in.</string>
     <string name="network_no_network_selected">No network selected</string>

@@ -967,6 +967,11 @@
     <string name="network_command_delay_desc">Parancsok futtatása előtt, kapcsolódást követően, várakozás ennyi másodpercig</string>
     <string name="network_service_auth_label">Szolgáltatás hitelesítési parancs</string>
     <string name="network_service_auth_hint">pl. /msg NickServ IDENTIFY jelszó</string>
+    <string name="network_identify_again_bouncer">Bouncer esetén alapból ki van kapcsolva, mert ott a saját NickServ modulja is megteheti.</string>
+    <string name="network_nickserv_host_label">Szolgáltatások hosztja</string>
+    <string name="network_nickserv_host_hint">Csak az erről a user@host címről vagy hosztról érkező NickServ kap választ, például NickServ@services.libera.chat. Üresen a csatlakozás után elsőként megszólaló NickServ a megbízható.</string>
+    <string name="network_nickserv_name_label">A NickServ neve</string>
+    <string name="network_nickserv_name_hint">A hálózat fiókszolgáltatásának beceneve, ha nem NickServ, a hangjaihoz és az újraazonosításhoz. Üresen NickServ.</string>
     <string name="network_commands_hint">Soronként egy parancs. Majd fűzd hozzá a sorhoz: ;wait N egy N másodperces szünethez, pl. /msg NickServ identify jelszó ;wait 3</string>
     <string name="network_commands_vars">A változók, például a $model, kitöltődnek, kivéve a bejelentkező sorokban.</string>
     <string name="network_no_network_selected">Nincs választott hálózat</string>

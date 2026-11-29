@@ -967,6 +967,11 @@
     <string name="network_command_delay_desc">接続後にコマンドを実行するまで待機する秒数</string>
     <string name="network_service_auth_label">サービス認証コマンド</string>
     <string name="network_service_auth_hint">例: /msg NickServ IDENTIFY パスワード</string>
+    <string name="network_identify_again_bouncer">バウンサーでは最初はオフです。バウンサー自身の NickServ モジュールがそれを行えます。</string>
+    <string name="network_nickserv_host_label">サービスのホスト</string>
+    <string name="network_nickserv_host_hint">この user@host またはホストからの NickServ にだけ応答します（例: NickServ@services.libera.chat）。空欄なら接続後に最初に話した NickServ を信頼します。</string>
+    <string name="network_nickserv_name_label">NickServ の名前</string>
+    <string name="network_nickserv_name_hint">ネットワークのアカウントサービスが NickServ でない場合のニック。サウンドと再認証に使います。空欄なら NickServ。</string>
     <string name="network_commands_hint">1行に1コマンド。;wait N を末尾に付けるとN秒待機します。例: /msg NickServ identify pass ;wait 3</string>
     <string name="network_commands_vars">$model などの変数は埋め込まれます。ログインする行は除きます。</string>
     <string name="network_no_network_selected">ネットワークが選択されていません</string>

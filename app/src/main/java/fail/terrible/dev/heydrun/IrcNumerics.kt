@@ -77,7 +77,7 @@ internal fun IrcClient.buildNumericHandlers(
         val fallback = currentNick   // the nick the server registered us with
         // Let SASL/services nick-reclaim and a fast ghost ping-timeout settle first.
         delay(ConnectionConstants.NICK_RECLAIM_INITIAL_DELAY_MS)
-        if (userClosing || !nickRegainEnabled || !nickEquals(currentNick, fallback)) return
+        if (userClosing || !nickRegainEnabled || isBouncer || !nickEquals(currentNick, fallback)) return
         if (nickEquals(currentNick, target)) {
             send(IrcEvent.ServerText("*** " + tr(R.string.core_regained_nick, target), code = "NICK"))
             return
@@ -146,7 +146,9 @@ internal fun IrcClient.buildNumericHandlers(
             }
             // If the server handed us a fallback nick (the configured nick was taken,
             // often our own ghost session lingering after a reconnect), try to reclaim it.
-            if (nickRegainEnabled && !nickEquals(me, config.nick)) {
+            // Not through a bouncer, which keeps the nick itself, as Textual doesn't: there it
+            // fought the bouncer and the other clients sharing the nick.
+            if (nickRegainEnabled && !isBouncer && !nickEquals(me, config.nick)) {
                 launch { runNickReclaim() }
             }
             // Polls the notify list with ISON on servers with neither MONITOR nor WATCH.

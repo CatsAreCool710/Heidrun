@@ -13,7 +13,7 @@ plugins {
 //
 // The version name is baseVersionName for stable builds. Dev builds (-Pdev=true, as the dev
 // workflow passes) add "-dev.<version code>", so a bug report names the exact build.
-val baseVersionName = "1.7.9"
+val baseVersionName = "1.8.0"
 val isDevBuild: Boolean = providers.gradleProperty("dev").map { it == "true" }.getOrElse(false)
 val gitCommitCount: Int = runCatching {
     providers.exec { commandLine("git", "rev-list", "--count", "HEAD") }

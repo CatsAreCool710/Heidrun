@@ -1,0 +1,52 @@
+# Line endings: every text file is stored with LF, and checked out with the line endings the
+# machine prefers (core.autocrlf), except the scripts below, which need theirs everywhere.
+* text=auto
+
+# Run by a shell, so LF on every machine, Windows included.
+*.sh            text eol=lf
+gradlew         text eol=lf
+tools/hooks/*   text eol=lf
+
+# Run by Windows, so CRLF.
+*.bat           text eol=crlf
+*.cmd           text eol=crlf
+
+# Text, with Git's diffs for the language where it has them.
+*.kt            text diff=kotlin
+*.kts           text diff=kotlin
+*.java          text diff=java
+*.py            text diff=python
+*.pl            text diff=perl
+*.md            text diff=markdown
+*.html          text diff=html
+*.css           text diff=css
+*.xml           text
+*.json          text
+*.yml           text
+*.yaml          text
+*.toml          text
+*.properties    text
+*.pro           text
+*.txt           text
+*.hex           text
+
+# Binary: never converted or merged as text.
+*.png           binary
+*.jpg           binary
+*.jpeg          binary
+*.webp          binary
+*.gif           binary
+*.ico           binary
+*.wav           binary
+*.ogg           binary
+*.mp3           binary
+*.ttf           binary
+*.otf           binary
+*.woff          binary
+*.woff2         binary
+*.jar           binary
+*.apk           binary
+*.aab           binary
+*.zip           binary
+*.keystore      binary
+*.jks           binary

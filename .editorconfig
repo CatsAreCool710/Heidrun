@@ -1,0 +1,23 @@
+# Editor settings, which Android Studio and most editors follow. They describe the style the code
+# already has; line endings are left to .gitattributes. See CONTRIBUTING.md.
+root = true
+
+[*]
+charset = utf-8
+indent_style = space
+indent_size = 4
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.{yml,yaml}]
+indent_size = 2
+
+# Two spaces at the end of a line are a line break in Markdown.
+[*.md]
+trim_trailing_whitespace = false
+
+[{gradlew,*.sh,tools/hooks/*}]
+end_of_line = lf
+
+[*.{bat,cmd}]
+end_of_line = crlf

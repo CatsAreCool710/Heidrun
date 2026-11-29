@@ -2495,6 +2495,17 @@
     <string name="np_nothing">Er speelt niets.</string>
     <string name="setting_np_format">Opmaak van Nu aan het spelen (/np)</string>
     <string name="setting_np_format_desc">Wat /np stuurt. {track} is artiest - titel; de andere zijn {title}, {artist}, {album}, {albumartist}, {genre}, {year}, {tracknumber}, {disc}, {composer}, {show}, {length}, {position}, {remaining}, {progress}, {state}, {speed}, {player}, de app die het afspeelt, {output}, waar het klinkt, {volume} en {link}. Een deel dat de speler niet geeft, valt weg, met zijn haakjes. Begin met /me om het als actie te sturen. Leeg gebruikt /me is listening to {track}.</string>
+    <string name="setting_np_announce_after">Melden nadat het speelde</string>
+    <string name="setting_np_announce_every">Hoogstens één keer per</string>
+    <string name="setting_np_announce_desc">Voor gesprekken met Melden wat er speelt, in hun instellingen of met /np auto: wat er speelt wordt daar in het /np-formaat gezegd als het nummer wisselt, zodra het zo lang speelde, zodat een overgeslagen nummer niet gemeld wordt, en nooit twee keer achter elkaar of tijdens een pauze.</string>
+    <string name="np_after_now">Meteen</string>
+    <string name="np_after_seconds">%1$d seconden</string>
+    <string name="np_every_minutes">%1$d minuten</string>
+    <string name="np_every_track">Elk nummer</string>
+    <string name="channel_settings_announce_np">Melden wat er speelt</string>
+    <string name="channel_settings_announce_np_desc">Hier zeggen wat er speelt als het nummer wisselt, in je /np-formaat. Wanneer en hoe vaak stel je in bij Instellingen, IRC.</string>
+    <string name="np_auto_on">Dit gesprek meldt nu wat er speelt.</string>
+    <string name="np_auto_off">Dit gesprek meldt niet meer wat er speelt.</string>
     <string name="perm_np_title">Nu aan het spelen (optioneel)</string>
     <string name="perm_np_desc">Hiermee kan /np de muziek of podcast versturen die speelt. Android noemt dit meldingstoegang; Heydrun gebruikt het alleen om te zien wat er speelt als je /np typt, en bewaart niets uit meldingen van andere apps. Zegt Android dat de instelling beperkt is, open dan de app-info van Heydrun, kies Meer opties en daarna Beperkte instellingen toestaan.</string>
     <string name="perm_allow_np">Nu aan het spelen toestaan</string>

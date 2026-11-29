@@ -88,6 +88,7 @@ fun ChannelSettingsDialog(
     var typing by remember { mutableStateOf(prefs.typing) }
     var pinned by remember { mutableStateOf(prefs.pinned) }
     var notifyAll by remember { mutableStateOf(prefs.notifyAll) }
+    var announceNp by remember { mutableStateOf(prefs.announceNowPlaying) }
 
     // From the stored settings, so what this dialog doesn't show, such as a pin's place, is kept.
     fun current() = prefs.copy(
@@ -99,6 +100,7 @@ fun ChannelSettingsDialog(
         typing = typing,
         pinned = pinned,
         notifyAll = notifyAll,
+        announceNowPlaying = announceNp,
     )
 
     KitDialog(
@@ -137,6 +139,8 @@ fun ChannelSettingsDialog(
             SwitchRow(stringResource(R.string.channel_settings_notify_all), notifyAll, { notifyAll = it },
                 description = stringResource(R.string.channel_settings_notify_all_desc))
         }
+        SwitchRow(stringResource(R.string.channel_settings_announce_np), announceNp, { announceNp = it },
+            description = stringResource(R.string.channel_settings_announce_np_desc))
         // What this conversation reads aloud, whatever the app-wide setting.
         HorizontalDivider()
         Heading(stringResource(R.string.channel_settings_speech))

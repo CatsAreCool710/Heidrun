@@ -2495,6 +2495,17 @@
     <string name="np_nothing">Nic nie gra.</string>
     <string name="setting_np_format">Format Teraz odtwarzane (/np)</string>
     <string name="setting_np_format_desc">Co wysyła /np. {track} to wykonawca - tytuł; pozostałe to {title}, {artist}, {album}, {albumartist}, {genre}, {year}, {tracknumber}, {disc}, {composer}, {show}, {length}, {position}, {remaining}, {progress}, {state}, {speed}, {player}, aplikacja odtwarzająca, {output}, gdzie słychać, {volume} i {link}. Część, której odtwarzacz nie podaje, zostaje pominięta wraz z nawiasami. Zacznij od /me, by wysłać to jako akcję. Puste używa /me is listening to {track}.</string>
+    <string name="setting_np_announce_after">Ogłaszaj po odtworzeniu przez</string>
+    <string name="setting_np_announce_every">Najwyżej raz na</string>
+    <string name="setting_np_announce_desc">Dla rozmów z włączonym Ogłaszaj, co gra, w ich ustawieniach lub przez /np auto: to, co gra, jest tam podawane w formacie /np przy zmianie utworu, gdy gra już tyle czasu, więc pominięty nie jest, i nigdy dwa razy z rzędu ani podczas pauzy.</string>
+    <string name="np_after_now">Od razu</string>
+    <string name="np_after_seconds">%1$d s</string>
+    <string name="np_every_minutes">%1$d min</string>
+    <string name="np_every_track">Każdy utwór</string>
+    <string name="channel_settings_announce_np">Ogłaszaj, co gra</string>
+    <string name="channel_settings_announce_np_desc">Podawaj tu, co gra, przy zmianie utworu, w twoim formacie /np. Kiedy i jak często, ustawisz w Ustawienia, IRC.</string>
+    <string name="np_auto_on">Ta rozmowa ogłasza teraz, co gra.</string>
+    <string name="np_auto_off">Ta rozmowa już nie ogłasza, co gra.</string>
     <string name="perm_np_title">Teraz odtwarzane (opcjonalnie)</string>
     <string name="perm_np_desc">Pozwala /np wysłać grającą muzykę lub podcast. Android nazywa to dostępem do powiadomień; Heydrun używa go tylko, by po wpisaniu /np zobaczyć, co gra, i nie zachowuje niczego z powiadomień innych aplikacji. Jeśli Android mówi, że ustawienie jest ograniczone, otwórz informacje o aplikacji Heydrun, wybierz Więcej opcji, a potem Zezwól na ustawienia z ograniczeniami.</string>
     <string name="perm_allow_np">Zezwól na Teraz odtwarzane</string>

@@ -2495,6 +2495,17 @@
     <string name="np_nothing">没有正在播放的内容。</string>
     <string name="setting_np_format">正在播放格式 (/np)</string>
     <string name="setting_np_format_desc">/np 发送的内容。{track} 是艺术家 - 标题；其他有 {title}, {artist}, {album}, {albumartist}, {genre}, {year}, {tracknumber}, {disc}, {composer}, {show}, {length}, {position}, {remaining}, {progress}, {state}, {speed}、正在播放的应用 {player}、播放位置 {output}、{volume} 和 {link}。播放器未提供的部分会连同括号一起省略。以 /me 开头会作为动作发送。留空则使用 /me is listening to {track}。</string>
+    <string name="setting_np_announce_after">播放多久后公布</string>
+    <string name="setting_np_announce_every">最多每隔</string>
+    <string name="setting_np_announce_desc">对于在设置中或用 /np auto 开启“公布正在播放”的对话：曲目切换并播放这么久后，会以 /np 格式在那里说出正在播放的内容，跳过的曲目不会公布，也不会连续两次或在暂停时公布。</string>
+    <string name="np_after_now">立即</string>
+    <string name="np_after_seconds">%1$d 秒</string>
+    <string name="np_every_minutes">%1$d 分钟</string>
+    <string name="np_every_track">每首</string>
+    <string name="channel_settings_announce_np">公布正在播放</string>
+    <string name="channel_settings_announce_np_desc">曲目切换时，在这里以你的 /np 格式说出正在播放的内容。时机和频率在设置的 IRC 中设置。</string>
+    <string name="np_auto_on">此对话现在会公布正在播放的内容。</string>
+    <string name="np_auto_off">此对话不再公布正在播放的内容。</string>
     <string name="perm_np_title">正在播放（可选）</string>
     <string name="perm_np_desc">让 /np 能发送正在播放的音乐或播客。Android 称之为通知访问权限；Heydrun 只在你输入 /np 时用它查看正在播放的内容，不保留其他应用通知中的任何信息。如果 Android 提示该设置受限，请打开 Heydrun 的应用信息，选择更多选项，再选择允许受限设置。</string>
     <string name="perm_allow_np">允许正在播放</string>

@@ -2495,6 +2495,17 @@
     <string name="np_nothing">Ничего не играет.</string>
     <string name="setting_np_format">Формат «Сейчас играет» (/np)</string>
     <string name="setting_np_format_desc">Что отправляет /np. {track} — исполнитель - название; остальные: {title}, {artist}, {album}, {albumartist}, {genre}, {year}, {tracknumber}, {disc}, {composer}, {show}, {length}, {position}, {remaining}, {progress}, {state}, {speed}, {player} — приложение, которое играет, {output} — где слышно, {volume} и {link}. Часть, которую плеер не сообщает, опускается вместе со скобками. Начните с /me, чтобы отправить как действие. Пусто — /me is listening to {track}.</string>
+    <string name="setting_np_announce_after">Объявлять после воспроизведения</string>
+    <string name="setting_np_announce_every">Не чаще раза в</string>
+    <string name="setting_np_announce_desc">Для разговоров с «Объявлять, что играет», в их настройках или через /np auto: что играет, говорится там в формате /np при смене трека, после этого времени воспроизведения, чтобы пропущенный не объявлялся, и никогда дважды подряд или на паузе.</string>
+    <string name="np_after_now">Сразу</string>
+    <string name="np_after_seconds">%1$d с</string>
+    <string name="np_every_minutes">%1$d мин</string>
+    <string name="np_every_track">Каждый трек</string>
+    <string name="channel_settings_announce_np">Объявлять, что играет</string>
+    <string name="channel_settings_announce_np_desc">Говорить здесь, что играет, при смене трека, в вашем формате /np. Когда и как часто, задаётся в «Настройки», IRC.</string>
+    <string name="np_auto_on">Этот разговор теперь объявляет, что играет.</string>
+    <string name="np_auto_off">Этот разговор больше не объявляет, что играет.</string>
     <string name="perm_np_title">Сейчас играет (необязательно)</string>
     <string name="perm_np_desc">Позволяет /np отправлять играющую музыку или подкаст. Android называет это доступом к уведомлениям; Heydrun использует его только чтобы узнать, что играет, когда вы вводите /np, и ничего не хранит из уведомлений других приложений. Если Android пишет, что настройка ограничена, откройте сведения о приложении Heydrun, выберите Другие параметры, затем Разрешить ограниченные настройки.</string>
     <string name="perm_allow_np">Разрешить «Сейчас играет»</string>

@@ -747,8 +747,22 @@ private suspend fun IrcViewModel.runSingleInput(
             "np", "nowplaying" -> {
                 // What's playing, through the template; -show shows it here only. A template
                 // that isn't a command goes through /say, so a title can't become one.
-                val show = cmdLine.substringAfter(' ', "").trim().equals("-show", ignoreCase = true)
+                val arg = cmdLine.substringAfter(' ', "").trim()
+                val show = arg.equals("-show", ignoreCase = true)
                 val info = { t: String -> append(currentKey, from = null, text = "*** $t", isLocal = true, doNotify = false) }
+                // /np auto [on|off]: whether this buffer says what's playing as it changes.
+                if (arg.split(Regex("\\s+")).firstOrNull().equals("auto", ignoreCase = true)) {
+                    val prefs = channelPrefsFor(currentKey)
+                    val want = when (arg.split(Regex("\\s+")).getOrNull(1)?.lowercase()) {
+                        "on" -> true
+                        "off" -> false
+                        else -> !prefs.announceNowPlaying
+                    }
+                    setChannelPrefs(currentKey, prefs.copy(announceNowPlaying = want))
+                    info(appContext.getString(if (want) R.string.np_auto_on else R.string.np_auto_off))
+                    if (want && !NowPlayingReader.hasAccess(appContext)) info(appContext.getString(R.string.np_no_access))
+                    return
+                }
                 if (!NowPlayingReader.hasAccess(appContext)) {
                     info(appContext.getString(R.string.np_no_access))
                     return

@@ -2495,6 +2495,17 @@
     <string name="np_nothing">No suena nada.</string>
     <string name="setting_np_format">Formato de Reproduciendo ahora (/np)</string>
     <string name="setting_np_format_desc">Lo que envía /np. {track} es artista - título; los demás son {title}, {artist}, {album}, {albumartist}, {genre}, {year}, {tracknumber}, {disc}, {composer}, {show}, {length}, {position}, {remaining}, {progress}, {state}, {speed}, {player}, la app que lo reproduce, {output}, dónde se oye, {volume} y {link}. Una parte que el reproductor no da se omite, con sus paréntesis. Empieza con /me para enviarlo como acción. En blanco usa /me is listening to {track}.</string>
+    <string name="setting_np_announce_after">Anunciar cuando haya sonado</string>
+    <string name="setting_np_announce_every">Como mucho una vez cada</string>
+    <string name="setting_np_announce_desc">Para las conversaciones con Anunciar lo que suena, en sus ajustes o con /np auto: lo que suena se dice allí con el formato de /np al cambiar de pista, cuando lleva sonando este tiempo, para no anunciar las que saltas, y nunca dos veces seguidas ni en pausa.</string>
+    <string name="np_after_now">En seguida</string>
+    <string name="np_after_seconds">%1$d segundos</string>
+    <string name="np_every_minutes">%1$d minutos</string>
+    <string name="np_every_track">Cada pista</string>
+    <string name="channel_settings_announce_np">Anunciar lo que suena</string>
+    <string name="channel_settings_announce_np_desc">Decir aquí lo que suena al cambiar de pista, con tu formato de /np. Cuándo y con qué frecuencia se ajusta en Ajustes, IRC.</string>
+    <string name="np_auto_on">Esta conversación ahora anuncia lo que suena.</string>
+    <string name="np_auto_off">Esta conversación ya no anuncia lo que suena.</string>
     <string name="perm_np_title">Reproduciendo ahora (opcional)</string>
     <string name="perm_np_desc">Permite que /np envíe la música o el pódcast que suena. Android lo llama acceso a notificaciones; Heydrun solo lo usa para ver qué suena cuando escribes /np y no guarda nada de las notificaciones de otras apps. Si Android dice que el ajuste está restringido, abre la información de la app Heydrun, elige Más opciones y luego Permitir ajustes restringidos.</string>
     <string name="perm_allow_np">Permitir Reproduciendo ahora</string>

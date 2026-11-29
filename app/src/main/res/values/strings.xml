@@ -2485,6 +2485,17 @@
     <string name="np_nothing">Nothing is playing.</string>
     <string name="setting_np_format">Now playing format (/np)</string>
     <string name="setting_np_format_desc">What /np sends. {track} is artist - title; the others are {title}, {artist}, {album}, {albumartist}, {genre}, {year}, {tracknumber}, {disc}, {composer}, {show}, {length}, {position}, {remaining}, {progress}, {state}, {speed}, {player}, the app playing it, {output}, where it\'s heard, {volume} and {link}. A part the player doesn\'t give is left out, with its brackets. Start with /me to send it as an action. Blank uses /me is listening to {track}.</string>
+    <string name="setting_np_announce_after">Announce once it has played</string>
+    <string name="setting_np_announce_every">At most once every</string>
+    <string name="setting_np_announce_desc">For buffers set to Announce what\'s playing, in their settings or with /np auto: what\'s playing is said there through the /np format when a track changes, once it has played this long, so one you skip isn\'t, and never twice running or while paused.</string>
+    <string name="np_after_now">Right away</string>
+    <string name="np_after_seconds">%1$d seconds</string>
+    <string name="np_every_minutes">%1$d minutes</string>
+    <string name="np_every_track">Every track</string>
+    <string name="channel_settings_announce_np">Announce what\'s playing</string>
+    <string name="channel_settings_announce_np_desc">Say here what\'s playing when the track changes, through your /np format. When, and how often, is set in Settings, IRC.</string>
+    <string name="np_auto_on">This buffer now announces what\'s playing.</string>
+    <string name="np_auto_off">This buffer no longer announces what\'s playing.</string>
     <string name="perm_np_title">Now playing (optional)</string>
     <string name="perm_np_desc">Lets /np send the music or podcast that\'s playing. Android calls this notification access; Heydrun uses it only to see what\'s playing when you type /np, and keeps nothing from other apps\' notifications. If Android says the setting is restricted, open Heydrun\'s app info, choose More options, then Allow restricted settings.</string>
     <string name="perm_allow_np">Allow now playing</string>

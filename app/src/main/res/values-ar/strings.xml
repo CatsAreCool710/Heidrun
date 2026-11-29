@@ -2495,6 +2495,17 @@
     <string name="np_nothing">لا شيء قيد التشغيل.</string>
     <string name="setting_np_format">تنسيق قيد التشغيل الآن (/np)</string>
     <string name="setting_np_format_desc">ما يرسله /np. ‏{track} هو الفنان - العنوان؛ والبقية {title}, {artist}, {album}, {albumartist}, {genre}, {year}, {tracknumber}, {disc}, {composer}, {show}, {length}, {position}, {remaining}, {progress}, {state}, {speed}، و{player} التطبيق الذي يشغّله، و{output} مكان سماعه، و{volume} و{link}. يُحذف الجزء الذي لا يقدّمه المشغّل مع أقواسه. ابدأ بـ /me لإرساله كإجراء. الفراغ يستخدم /me is listening to {track}.</string>
+    <string name="setting_np_announce_after">الإعلان بعد تشغيله لمدة</string>
+    <string name="setting_np_announce_every">مرة واحدة على الأكثر كل</string>
+    <string name="setting_np_announce_desc">للمحادثات المضبوطة على الإعلان عمّا يُشغَّل، من إعداداتها أو باستخدام /np auto: يُقال ما يُشغَّل فيها بتنسيق /np عند تغيّر المقطع، بعد تشغيله هذه المدة، فلا يُعلن عمّا تتخطاه، ولا مرتين متتاليتين ولا أثناء الإيقاف المؤقت.</string>
+    <string name="np_after_now">فورًا</string>
+    <string name="np_after_seconds">%1$d ثانية</string>
+    <string name="np_every_minutes">%1$d دقائق</string>
+    <string name="np_every_track">كل مقطع</string>
+    <string name="channel_settings_announce_np">الإعلان عمّا يُشغَّل</string>
+    <string name="channel_settings_announce_np_desc">قل هنا ما يُشغَّل عند تغيّر المقطع، بتنسيق /np الخاص بك. يُضبط متى وكم مرة في الإعدادات، IRC.</string>
+    <string name="np_auto_on">هذه المحادثة تعلن الآن عمّا يُشغَّل.</string>
+    <string name="np_auto_off">لم تعد هذه المحادثة تعلن عمّا يُشغَّل.</string>
     <string name="perm_np_title">قيد التشغيل الآن (اختياري)</string>
     <string name="perm_np_desc">يتيح لـ ‎/np إرسال الموسيقى أو البودكاست قيد التشغيل. يسمي Android هذا الوصول إلى الإشعارات؛ يستخدمه Heydrun فقط لمعرفة ما يُشغَّل حين تكتب ‎/np، ولا يحتفظ بشيء من إشعارات التطبيقات الأخرى. إن قال Android إن الإعداد مقيّد، افتح معلومات تطبيق Heydrun، واختر المزيد من الخيارات، ثم السماح بالإعدادات المقيدة.</string>
     <string name="perm_allow_np">السماح بقيد التشغيل الآن</string>

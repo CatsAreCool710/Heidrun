@@ -220,6 +220,8 @@ internal object SettingsJson {
                 appSoundsInBackground = o.optBoolean("appSoundsInBackground", false),
                 capsLockCheck = o.optBoolean("capsLockCheck", true),
                 showInvitesWhereYouAre = o.optBoolean("showInvitesWhereYouAre", true),
+                npAnnounceAfterSec = o.optInt("npAnnounceAfterSec", 30),
+                npAnnounceEveryMin = o.optInt("npAnnounceEveryMin", 3),
                 showServerTime = o.optBoolean("showServerTime", false),
                 speechBuffers = runCatching { fail.terrible.dev.heydrun.BufferSounds.valueOf(o.optString("speechBuffers", "ON_SCREEN")) }
                     .getOrDefault(fail.terrible.dev.heydrun.BufferSounds.ON_SCREEN),
@@ -453,6 +455,8 @@ internal object SettingsJson {
         o.put("speechBuffers", s.speechBuffers.name)
         o.put("capsLockCheck", s.capsLockCheck)
         o.put("showInvitesWhereYouAre", s.showInvitesWhereYouAre)
+        o.put("npAnnounceAfterSec", s.npAnnounceAfterSec)
+        o.put("npAnnounceEveryMin", s.npAnnounceEveryMin)
         o.put("showServerTime", s.showServerTime)
         o.put("appSoundsOff", JSONArray(s.appSoundsOff.sorted()))
         o.put("appHapticsOff", JSONArray(s.appHapticsOff.sorted()))

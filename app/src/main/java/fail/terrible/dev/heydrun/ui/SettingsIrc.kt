@@ -58,6 +58,7 @@ import fail.terrible.dev.heydrun.UiSettings
 import fail.terrible.dev.heydrun.UiState
 import kotlin.math.roundToInt
 import fail.terrible.dev.heydrun.ui.kit.ButtonStyle
+import fail.terrible.dev.heydrun.ui.kit.ChoicePicker
 import fail.terrible.dev.heydrun.ui.kit.FieldKind
 import fail.terrible.dev.heydrun.ui.kit.KitButton
 import fail.terrible.dev.heydrun.ui.kit.KitField
@@ -112,6 +113,26 @@ item(key = "np_format") {
         placeholder = NowPlayingReader.DEFAULT_FORMAT,
         hint = stringResource(R.string.setting_np_format_desc),
     )
+}
+// When buffers set to announce what's playing say it, and how often at most.
+item(key = "np_announce") {
+    Column(Modifier.fillMaxWidth()) {
+        ChoicePicker(
+            label = stringResource(R.string.setting_np_announce_after),
+            choices = listOf(0, 15, 30, 60, 120).map { sec ->
+                sec to if (sec == 0) stringResource(R.string.np_after_now) else stringResource(R.string.np_after_seconds, sec)
+            },
+            current = s.npAnnounceAfterSec,
+        ) { v -> onUpdate { copy(npAnnounceAfterSec = v) } }
+        ChoicePicker(
+            label = stringResource(R.string.setting_np_announce_every),
+            choices = listOf(0, 1, 2, 3, 5, 10, 15).map { min ->
+                min to if (min == 0) stringResource(R.string.np_every_track) else stringResource(R.string.np_every_minutes, min)
+            },
+            current = s.npAnnounceEveryMin,
+        ) { v -> onUpdate { copy(npAnnounceEveryMin = v) } }
+        Text(stringResource(R.string.setting_np_announce_desc), style = MaterialTheme.typography.bodySmall)
+    }
 }
 item(key = "irc_hdr_connection") { SettingsSubheading(stringResource(R.string.irc_group_connection)) }
 item(key = "set_52") {

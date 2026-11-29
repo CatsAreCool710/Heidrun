@@ -556,6 +556,10 @@ data class UiSettings(
     val quitMessage: String = "Heydrun, an accessible IRC client for Android - https://dev.terrible.fail/heydrun",
     val partMessage: String = "Leaving",
     /** Which parts /sysinfo sends and in what order, with {part} placeholders; blank for the usual line. */
+    /** For buffers announcing what's playing: how long a track plays before it's announced, so a skipped one isn't. */
+    val npAnnounceAfterSec: Int = 30,
+    /** And at most once every this many minutes in each buffer. */
+    val npAnnounceEveryMin: Int = 3,
     /** The parts /sysinfo sends, each switched on in its own screen; the usual ones to start with. */
     val sysinfoParts: Set<String> = SYSINFO_USUAL,
     /** What /np sends, with {track} and the other placeholders; blank for the default. */

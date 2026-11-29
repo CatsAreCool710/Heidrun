@@ -68,9 +68,11 @@ data class ChannelPrefs(
     val pinOrder: Int = 0,
     /** Every message here notifies, not only mentions, unless the conversation is muted. */
     val notifyAll: Boolean = false,
+    /** Say here what's playing when the track changes, as /np would. */
+    val announceNowPlaying: Boolean = false,
 ) {
     val isDefault: Boolean get() = !muted && highlightWords.isEmpty() && events == null && !syncedMute && mutedUntilMs <= 0L && speech == null && typing == null &&
-        !pinned && !syncedPin && !notifyAll
+        !pinned && !syncedPin && !notifyAll && !announceNowPlaying
 
     /** True when notifications from this buffer are silenced at [nowMs]. */
     fun isMutedAt(nowMs: Long): Boolean = muted || mutedUntilMs > nowMs
@@ -117,6 +119,7 @@ object ChannelPrefsCodec {
             if (p.pinned && p.pinOrder != 0) o.put("pinOrder", p.pinOrder)
             if (p.syncedPin) o.put("syncedPin", true)
             if (p.notifyAll) o.put("notifyAll", true)
+            if (p.announceNowPlaying) o.put("announceNowPlaying", true)
             if (p.mutedUntilMs > 0L) o.put("mutedUntilMs", p.mutedUntilMs)
             p.speech?.let { o.put("speech", it.name) }
             p.typing?.let { o.put("typing", it.name) }
@@ -170,6 +173,7 @@ object ChannelPrefsCodec {
                 pinOrder = o.optInt("pinOrder", 0),
                 syncedPin = o.optBoolean("syncedPin", false),
                 notifyAll = o.optBoolean("notifyAll", false),
+                announceNowPlaying = o.optBoolean("announceNowPlaying", false),
                 mutedUntilMs = o.optLong("mutedUntilMs", 0L),
                 speech = o.optString("speech", "").takeIf { it.isNotBlank() }
                     ?.let { runCatching { ChannelSpeech.valueOf(it) }.getOrNull() },

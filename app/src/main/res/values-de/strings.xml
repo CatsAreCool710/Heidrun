@@ -419,6 +419,11 @@
     <string name="setting_bg_sound_desc">Für Erwähnungen, Hervorhebungswörter und private Nachrichten, während Heydrun nicht angezeigt wird. Wie andere Apps: Klingelmodus und „Bitte nicht stören“ entscheiden, und jeder Ton wird in den Benachrichtigungskategorien eingestellt. In Heydruns Lautstärke: Sie spielen in der oben gewählten Lautstärke, mit Bedienungshilfen- oder Weckerlautstärke also auch im Lautlosmodus.</string>
     <string name="setting_app_sounds">Töne in der App</string>
     <string name="setting_app_sounds_desc">Kurze Töne, während Heydrun offen ist, für das, was Benachrichtigungen nicht abdecken: Nachrichten in der angezeigten Unterhaltung, deine eigenen Nachrichten sowie Verbinden und Trennen.</string>
+    <string name="setting_buffer_sounds">Töne für Nachrichten und Ereignisse</string>
+    <string name="buffer_sounds_on_screen">Die Unterhaltung auf dem Bildschirm</string>
+    <string name="buffer_sounds_current">Die Unterhaltung, in der du bist, auch im Hintergrund</string>
+    <string name="buffer_sounds_all">Jede Unterhaltung, wie irssi-sound sie abspielt</string>
+    <string name="setting_buffer_sounds_desc">Welche Unterhaltungen ihre Töne für Nachrichten, Aktionen, Betreten, Verlassen, Beenden, Rauswürfe sowie Nick- und Themenänderungen abspielen. Jede Unterhaltung ist in großen Kanälen laut; schalte unten einzelne Töne ab oder stummschalte eine Unterhaltung. Wenn Heydrun nicht auf dem Bildschirm ist, spielen sie nur mit „Töne im Hintergrund abspielen“.</string>
     <string name="setting_app_sounds_background">Töne im Hintergrund abspielen</string>
     <string name="setting_app_sounds_background_desc">Heydruns eigene Töne spielen auch, wenn es nicht auf dem Bildschirm ist, statt der Benachrichtigungstöne: Erwähnungen, private Nachrichten, Hinweise an dich, Einladungen, Rauswürfe, deine Benachrichtigungsliste sowie Verbinden und Trennen. „Bitte nicht stören“ von Android hält sie still. Nach einem Neustart des Telefons warten sie, bis du Heydrun einmal geöffnet hast.</string>
     <string name="setting_app_haptics">Vibration in der App</string>

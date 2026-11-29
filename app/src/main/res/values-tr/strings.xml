@@ -419,6 +419,11 @@
     <string name="setting_bg_sound_desc">Heydrun ekranda değilken bahsedilmeler, vurgu sözcükleri ve özel mesajlar için. Diğer uygulamalar gibi: zil modu ve Rahatsız Etmeyin karar verir, her ses Bildirim kategorilerinde ayarlanır. Heydrun\'ın ses düzeyinde: yukarıda seçilen ses düzeyinde çalar, erişilebilirlik ya da alarm ses düzeyiyle sessizde de duyarsınız.</string>
     <string name="setting_app_sounds">Uygulama içi sesler</string>
     <string name="setting_app_sounds_desc">Heydrun açıkken, bildirimlerin kapsamadığı şeyler için kısa sesler: ekrandaki konuşmadaki mesajlar, kendi mesajlarınız, bağlanma ve bağlantının kesilmesi.</string>
+    <string name="setting_buffer_sounds">Mesaj ve olay sesleri</string>
+    <string name="buffer_sounds_on_screen">Ekrandaki sohbet</string>
+    <string name="buffer_sounds_current">Bulunduğun sohbet, arka planda da</string>
+    <string name="buffer_sounds_all">Her sohbet, irssi-sound\'un çaldığı gibi</string>
+    <string name="setting_buffer_sounds_desc">Hangi sohbetlerin mesaj, eylem, katılma, ayrılma, çıkma, atılma ile takma ad ve konu değişikliği seslerini çalacağı. Her sohbet büyük kanallarda gürültülüdür; aşağıdan tek tek sesleri kapat ya da bir sohbeti sessize al. Heydrun ekranda değilken yalnızca Sesleri arka planda çal açıkken çalarlar.</string>
     <string name="setting_app_sounds_background">Sesleri arka planda çal</string>
     <string name="setting_app_sounds_background_desc">Heydrun ekranda değilken de bildirim sesleri yerine kendi sesleri çalar: bahsedilmeler, özel mesajlar, sana gelen bildirimler, davetler, atılma, bildirim listen ve bağlanma ile bağlantının kesilmesi. Android\'in Rahatsız Etmeyin modu onları susturur. Telefon yeniden başlatıldıktan sonra Heydrun\'ı bir kez açana kadar beklerler.</string>
     <string name="setting_app_haptics">Uygulama içi titreşim</string>

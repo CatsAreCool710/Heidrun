@@ -419,6 +419,11 @@
     <string name="setting_bg_sound_desc">Pour les mentions, mots de surlignage et messages privés quand Heydrun n\'est pas à l\'écran. Comme les autres applis : la sonnerie et Ne pas déranger décident, et chaque son se règle dans Catégories de notifications. Au volume de Heydrun : ils jouent au volume choisi ci-dessus, donc avec le volume d\'accessibilité ou d\'alarme, vous les entendez aussi en silencieux.</string>
     <string name="setting_app_sounds">Sons dans l\'appli</string>
     <string name="setting_app_sounds_desc">Des sons brefs quand Heydrun est ouvert, pour ce que les notifications ne couvrent pas : les messages de la conversation affichée, vos propres messages, la connexion et la déconnexion.</string>
+    <string name="setting_buffer_sounds">Sons des messages et événements</string>
+    <string name="buffer_sounds_on_screen">La conversation à l\'écran</string>
+    <string name="buffer_sounds_current">La conversation où vous êtes, même en arrière-plan</string>
+    <string name="buffer_sounds_all">Toutes les conversations, comme irssi-sound les joue</string>
+    <string name="setting_buffer_sounds_desc">Les conversations dont les messages, actions, arrivées, départs, déconnexions, expulsions et changements de pseudo et de sujet jouent leur son. Toutes les conversations, c\'est bruyant dans les grands salons ; désactivez des sons un par un plus bas, ou mettez une conversation en sourdine. Quand Heydrun n\'est pas à l\'écran, ils ne jouent qu\'avec Jouer les sons en arrière-plan activé.</string>
     <string name="setting_app_sounds_background">Jouer les sons en arrière-plan</string>
     <string name="setting_app_sounds_background_desc">Les sons propres à Heydrun sont joués aussi quand il n\'est pas à l\'écran, à la place des sons de notification : mentions, messages privés, notices qui vous sont adressées, invitations, expulsions, votre liste de suivi, connexion et déconnexion. Le mode Ne pas déranger d\'Android les rend silencieux. Après un redémarrage du téléphone, ils attendent que vous ayez ouvert Heydrun une fois.</string>
     <string name="setting_app_haptics">Vibration dans l\'appli</string>

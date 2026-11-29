@@ -28,6 +28,12 @@ import kotlinx.collections.immutable.PersistentList
 /** What happens when someone starts typing to you: nothing, a sound, it's said, or both. */
 enum class TypingAlert { OFF, SOUND, SPEAK, BOTH }
 
+/**
+ * Which buffers' messages and events make their sound: the one on screen, the one you're in even
+ * while Heydrun isn't on screen, or every buffer, as irssi-sound plays them.
+ */
+enum class BufferSounds { ON_SCREEN, CURRENT, ALL }
+
 /** Which comings and goings a line records, so runs of them can be folded into one. */
 enum class Presence { JOIN, PART, QUIT }
 
@@ -472,6 +478,8 @@ data class UiSettings(
      * an app in the background play sound from a foreground service. Off by default.
      */
     val appSoundsInBackground: Boolean = false,
+    /** Which buffers' message and event sounds play; see [BufferSounds]. The one on screen by default. */
+    val bufferSounds: BufferSounds = BufferSounds.ON_SCREEN,
     /** [AppSound.toggle]s turned off. Kept as the ones off, so a new sound starts on. */
     val appSoundsOff: Set<String> = emptySet(),
     /**

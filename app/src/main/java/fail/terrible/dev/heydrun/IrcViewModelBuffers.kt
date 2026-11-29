@@ -1483,8 +1483,10 @@ internal fun IrcViewModel.append(
     ) {
         viewModelScope.launch { blinkCameraLight(appContext) }
     }
-    // Sounds for the conversation on screen, where notifications stay quiet.
-    if (isActivelyVisible && !isHistory && !staleLive && from != null) {
+    // Sounds for the conversation on screen, where notifications stay quiet, and for others as
+    // Sounds for messages and events says. A mention or private message elsewhere sounds once,
+    // with its notification or announcement, not here as well.
+    if ((isActivelyVisible || bufferSoundsFor(bufferKey)) && !isHistory && !staleLive && from != null) {
         when {
             // Our own lines sound once, as they're sent, not again when the server echoes them.
             isFromMe -> if (isLocal) playAppSound(when {
@@ -1493,9 +1495,13 @@ internal fun IrcViewModel.append(
                 else -> AppSound.OWN_MESSAGE
             })
             // No notification here, so a mention or private message still sounds, as set.
-            effectiveHighlight -> if (st.settings.mentionSoundInView && !isBufferMuted(bufferKey)) playAlertSound(mentionSound, from) else playAppSound(mentionSound, from)
+            effectiveHighlight -> if (isActivelyVisible) {
+                if (st.settings.mentionSoundInView && !isBufferMuted(bufferKey)) playAlertSound(mentionSound, from) else playAppSound(mentionSound, from)
+            }
             isAction -> playAppSound(AppSound.ACTION)
-            isPrivate -> if (st.settings.mentionSoundInView && !isBufferMuted(bufferKey)) playAlertSound(AppSound.PRIVATE, from) else playAppSound(AppSound.PRIVATE, from)
+            isPrivate -> if (isActivelyVisible) {
+                if (st.settings.mentionSoundInView && !isBufferMuted(bufferKey)) playAlertSound(AppSound.PRIVATE, from) else playAppSound(AppSound.PRIVATE, from)
+            }
             else -> playAppSound(AppSound.MESSAGE)
         }
     }

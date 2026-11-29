@@ -143,6 +143,21 @@ fun IrcViewModel.previewAppHaptic(sound: AppSound) {
 }
 
 /** Whether [bufferKey] is the conversation on screen, with the app in the foreground. */
+/**
+ * Whether [bufferKey]'s messages and events make their sound, by Sounds for messages and events:
+ * the buffer on screen, the buffer you're in even while Heydrun isn't on screen, or every buffer,
+ * as irssi-sound plays them. A muted buffer is quiet unless it's on screen. While Heydrun isn't on
+ * screen they play only with Play sounds in the background on (see [playAppSound]).
+ */
+internal fun IrcViewModel.bufferSoundsFor(bufferKey: String): Boolean {
+    if (isBufferInView(bufferKey)) return true
+    return when (_state.value.settings.bufferSounds) {
+        BufferSounds.ON_SCREEN -> false
+        BufferSounds.CURRENT -> _state.value.selectedBuffer == bufferKey && !isBufferMuted(bufferKey)
+        BufferSounds.ALL -> !isBufferMuted(bufferKey)
+    }
+}
+
 internal fun IrcViewModel.isBufferInView(bufferKey: String): Boolean {
     val st = _state.value
     return st.selectedBuffer == bufferKey && st.screen == AppScreen.CHAT && AppVisibility.isForeground

@@ -283,6 +283,21 @@ item(key = "app_sounds") {
         }
     }
 }
+// Which buffers sound: the one on screen, the one you're in, or all, as irssi-sound plays them.
+if (s.appSoundsEnabled) item(key = "buffer_sounds") {
+    Column(Modifier.fillMaxWidth()) {
+        ChoicePicker(
+            label = stringResource(R.string.setting_buffer_sounds),
+            choices = listOf(
+                fail.terrible.dev.heydrun.BufferSounds.ON_SCREEN to stringResource(R.string.buffer_sounds_on_screen),
+                fail.terrible.dev.heydrun.BufferSounds.CURRENT to stringResource(R.string.buffer_sounds_current),
+                fail.terrible.dev.heydrun.BufferSounds.ALL to stringResource(R.string.buffer_sounds_all),
+            ),
+            current = s.bufferSounds,
+        ) { v -> onUpdate { copy(bufferSounds = v) } }
+        Text(stringResource(R.string.setting_buffer_sounds_desc), style = MaterialTheme.typography.bodySmall)
+    }
+}
 item(key = "app_sounds_background") {
     // Android plays an app's sound in the background only from a foreground service, which
     // Keep the connection alive is, so this waits for it.

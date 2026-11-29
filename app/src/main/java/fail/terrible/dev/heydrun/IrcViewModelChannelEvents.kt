@@ -138,7 +138,7 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
             val joinShown = if (isSelfJoin) showsEvent(chanKey, ChannelEventKind.JOIN)
                 else showsOthersEvent(netId, chanKey, ChannelEventKind.JOIN, ev.nick, ev.timeMs)
             // Sounds follow what's shown, so hidden or smart-filtered joins stay quiet.
-            if (joinShown && !ev.isHistory && isBufferInView(chanKey)) playAppSound(AppSound.JOIN, ev.nick)
+            if (joinShown && !ev.isHistory && bufferSoundsFor(chanKey)) playAppSound(AppSound.JOIN, ev.nick)
             val holdJoin = !joinShown && !isSelfJoin && showsEvent(chanKey, ChannelEventKind.JOIN) && smartFilterOn(chanKey) &&
                 !isIgnoredSender(netId, ev.nick, IgnoreType.EVENTS, ev.userHost)
             if ((joinShown || holdJoin) && !(ev.isHistory && isSelfJoin)) {
@@ -328,7 +328,7 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
 
             val partShown = if (isMe) showsEvent(chanKey, ChannelEventKind.PART)
                 else showsOthersEvent(netId, chanKey, ChannelEventKind.PART, ev.nick, ev.timeMs)
-            if (partShown && !ev.isHistory && isBufferInView(chanKey)) playAppSound(AppSound.PART, ev.nick)
+            if (partShown && !ev.isHistory && bufferSoundsFor(chanKey)) playAppSound(AppSound.PART, ev.nick)
             if (!isMe) smartFilter.left(chanKey, casefoldText(netId, ev.nick))
             if (partShown) {
                 val msg = if (isMe) {
@@ -403,7 +403,7 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
                     detail = listOfNotNull(ev.channel, ev.byNick).joinToString(", "),
                     buffer = ev.channel,
                 )
-                else if (!ev.isHistory && isBufferInView(chanKey)) playAppSound(AppSound.PART, ev.victim)
+                else if (!ev.isHistory && bufferSoundsFor(chanKey)) playAppSound(AppSound.PART, ev.victim)
                 val by = ev.byNick ?: "?"
                 val reason = ev.reason?.takeIf { it.isNotBlank() }
                 val msg = if (kickedMe) {
@@ -520,7 +520,7 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
                 else showsOthersEvent(netId, k, ChannelEventKind.QUIT, ev.nick, ev.timeMs)
             }
             if (!isMeQuit) for (k in targets) smartFilter.left(k, foldedNick)
-            if (!ev.isHistory && !ownReplay && shownTargets.any { isBufferInView(it) }) playAppSound(AppSound.QUIT, ev.nick)
+            if (!ev.isHistory && !ownReplay && shownTargets.any { bufferSoundsFor(it) }) playAppSound(AppSound.QUIT, ev.nick)
             if (shownTargets.isNotEmpty() && !ownReplay) {
                 val host = ev.userHost ?: "*!*@*"
                 val line = if (st0.settings.hideHostnames) {
@@ -640,7 +640,7 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
             setTopic(chanKey, ev.topic)
             if (ev.setter != null && !isMyNick(netId, ev.setter)) noteChannelSpeaker(netId, chanKey, ev.setter, ev.timeMs)
             if (!ev.isHistory && showsEvent(chanKey, ChannelEventKind.TOPIC)) {
-                if (isBufferInView(chanKey) && (ev.setter == null || !isMyNick(netId, ev.setter))) playAppSound(AppSound.TOPIC, ev.setter)
+                if (bufferSoundsFor(chanKey) && (ev.setter == null || !isMyNick(netId, ev.setter))) playAppSound(AppSound.TOPIC, ev.setter)
                 // Append a status line so the change is visible in the buffer.
                 val topicText = ev.topic?.takeIf { it.isNotBlank() } ?: "(topic cleared)"
                 val line = if (ev.setter != null)

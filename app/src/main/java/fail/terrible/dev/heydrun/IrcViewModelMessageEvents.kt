@@ -535,7 +535,7 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
             // to you sounds wherever it lands, as in irssi-sound; the rest in the buffer on screen.
             val mine = isMyNick(netId, ev.from)
             if (!replayedNotice && !personalNotice &&
-                (isBufferInView(destKey) || (ev.isPrivate && !ev.isServer && !mine))) {
+                (bufferSoundsFor(destKey) || (ev.isPrivate && !ev.isServer && !mine))) {
                 playAppSound(if (mine) AppSound.OWN_NOTICE else AppSound.NOTICE)
             }
         }

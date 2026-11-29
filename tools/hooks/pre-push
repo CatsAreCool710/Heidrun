@@ -8,7 +8,7 @@
 # In an emergency, git push --no-verify skips it; CI still won't publish a build that fails.
 
 checked=""
-while read -r local_ref local_sha remote_ref remote_sha; do
+while read -r _ local_sha remote_ref _; do
     case "$remote_ref" in
         refs/heads/dev|refs/heads/main)
             # Deleting a branch has nothing to check.
@@ -32,6 +32,13 @@ fi
 if [ -z "$JAVA_HOME" ]; then
     for jbr in "/c/Program Files/Android/Android Studio/jbr" "/Applications/Android Studio.app/Contents/jbr/Contents/Home" "/opt/android-studio/jbr"; do
         if [ -d "$jbr" ]; then JAVA_HOME="$jbr"; export JAVA_HOME; break; fi
+    done
+fi
+
+# The Android SDK where Android Studio puts it, where neither ANDROID_HOME nor local.properties says.
+if [ -z "$ANDROID_HOME" ] && [ -z "$ANDROID_SDK_ROOT" ] && ! grep -qs '^sdk.dir=' local.properties; then
+    for sdk in "${LOCALAPPDATA:+$(cygpath -u "$LOCALAPPDATA" 2>/dev/null)/Android/Sdk}" "$HOME/Library/Android/sdk" "$HOME/Android/Sdk"; do
+        if [ -n "$sdk" ] && [ -d "$sdk" ]; then ANDROID_HOME="$sdk"; export ANDROID_HOME; break; fi
     done
 fi
 

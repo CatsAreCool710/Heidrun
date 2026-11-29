@@ -220,6 +220,7 @@ private fun IrcViewModel.networkKind(): String {
 /** Screen readers by package, as /sysinfo names them. */
 private val SCREEN_READERS = mapOf(
     "com.google.android.marvin.talkback" to "TalkBack",
+    "io.github.aaron_gh.sandfly" to "SandFly",
     "com.android.talkback" to "TalkBack",
     "com.samsung.android.accessibility.talkback" to "TalkBack",
     "com.samsung.accessibility" to "Samsung TalkBack",
@@ -238,10 +239,12 @@ private val SCREEN_READERS = mapOf(
  * own details from Heydrun, so the accessibility services it can see come back empty.
  */
 private fun IrcViewModel.screenReaderName(): String {
-    val enabled = runCatching {
+    val services = runCatching {
         android.provider.Settings.Secure.getString(appContext.contentResolver, android.provider.Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES)
-    }.getOrNull().orEmpty().split(':').map { it.substringBefore('/').trim() }.filter { it.isNotEmpty() }
-    enabled.firstNotNullOfOrNull { SCREEN_READERS[it] }?.let { return it }
+    }.getOrNull().orEmpty().split(':').map { it.trim() }.filter { it.isNotEmpty() }
+    services.firstNotNullOfOrNull { SCREEN_READERS[it.substringBefore('/')] }?.let { return it }
+    // Another screen reader built on TalkBack runs its TalkBackService.
+    if (services.any { it.substringAfter('/').endsWith("TalkBackService") }) return "TalkBack"
     val am = appContext.getSystemService(android.view.accessibility.AccessibilityManager::class.java)
     // One Heydrun can see, by its own label.
     am?.getEnabledAccessibilityServiceList(android.accessibilityservice.AccessibilityServiceInfo.FEEDBACK_SPOKEN)

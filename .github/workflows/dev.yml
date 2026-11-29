@@ -10,6 +10,16 @@ on:
   push:
     branches:
       - dev
+    # A push that changes only what isn't in the app, such as the changelog's next heading, the
+    # guides or the site and release tools, builds nothing; its notes reach the next dev build.
+    # A push touching anything else builds as usual.
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+      - 'dev-docs/**'
+      - 'tools/**'
+      - 'fastlane/**'
+      - '.github/ISSUE_TEMPLATE/**'
   workflow_dispatch:
 
 concurrency:

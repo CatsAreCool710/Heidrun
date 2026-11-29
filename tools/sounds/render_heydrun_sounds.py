@@ -184,14 +184,14 @@ def noise_knock(k, level_db=-20):
 
 
 def noise_slam(dur):
-    """irssi-sound's quit, shortened: a burst of pink noise with its reverb tail, overdriven."""
+    """irssi-sound's quit, shortened: a burst of pink noise with its reverb tail, overdriven, bass and all."""
     s = fade_h(pink(dur), 0, dur, dur)
-    return norm(highpass(riaa(overdrive(reverb(pad(s, dur)))), 300))
+    return norm(riaa(overdrive(reverb(pad(s, dur)))))
 
 
 def layered(f0, f1, dur):
-    """irssi-sound's message: a triangle sweep with a quieter one two octaves up, deep bass trimmed."""
-    return norm(highpass(0.6 * tri(f0, f1, dur) + 0.4 * tri(4 * f0, 4 * f1, dur), 150))
+    """irssi-sound's message: a triangle sweep with a quieter one two octaves up, for phone speakers."""
+    return norm(0.6 * tri(f0, f1, dur) + 0.4 * tri(4 * f0, 4 * f1, dur))
 
 
 # ── Scores ──────────────────────────────────────────────────────────────────────────────────
@@ -516,8 +516,8 @@ def main(folder):
         for name, (_, audio, quiet) in scores.items():
             write_wav(tmp / ("quiet" if quiet else "normal") / (name + ".wav"), audio)
         levels = str(HERE / "levels.py")
-        subprocess.run([sys.executable, levels, str(tmp / "normal"), "apply", "-14", "-1", "phone"], check=True, stdout=subprocess.DEVNULL)
-        subprocess.run([sys.executable, levels, str(tmp / "quiet"), "apply", "-18", "-1", "phone"], check=True, stdout=subprocess.DEVNULL)
+        subprocess.run([sys.executable, levels, str(tmp / "normal"), "apply", "-14", "-1", "both"], check=True, stdout=subprocess.DEVNULL)
+        subprocess.run([sys.executable, levels, str(tmp / "quiet"), "apply", "-18", "-1", "both"], check=True, stdout=subprocess.DEVNULL)
         for p in sorted(tmp.glob("*/*.wav")):
             shutil.copy(p, folder / p.name)
             print(p.name, p.stat().st_size)

@@ -38,7 +38,19 @@ def phone(s, rate):
     return highpass(highpass(s, rate), rate)
 
 
+# How much louder than the target a sound may play across the full range, as headphones play it:
+# about where message and mention, low sweeps, sit.
+HEADPHONE_ROOM = 5.0
+
+
 def stats(s, rate, weighted=False):
+    """Peak and active RMS in dBFS. weighted: "phone" as a phone speaker plays it; "both" that, or
+    the full range, as headphones play it, less [HEADPHONE_ROOM], whichever is louder, so a sound
+    with real bass, as quit, doesn't boom in headphones."""
+    if weighted == "both":
+        pk, full = stats(s, rate)
+        _, ph = stats(s, rate, weighted="phone")
+        return pk, max(ph, full - HEADPHONE_ROOM)
     peak = max(abs(x) for x in s)
     if weighted:
         s = phone(s, rate)
@@ -66,8 +78,9 @@ def write(p, rate, s):
 
 
 files = sorted(folder.glob("snd_*.wav"))
-# "phone" as the last argument measures loudness as a phone speaker plays it.
-WEIGHTED = sys.argv[-1] == "phone"
+# "phone" as the last argument measures loudness as a phone speaker plays it; "both" that, kept
+# within HEADPHONE_ROOM of the target across the full range, as headphones play it.
+WEIGHTED = sys.argv[-1] if sys.argv[-1] in ("phone", "both") else False
 apply = len(sys.argv) > 2 and sys.argv[2] == "apply"
 target = float(sys.argv[3]) if apply else None
 ceiling = float(sys.argv[4]) if apply else None

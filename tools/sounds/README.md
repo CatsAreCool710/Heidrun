@@ -23,26 +23,24 @@ the sound:
 
     venv/bin/python tools/sounds/check_haptics.py app/src/main/res/raw
 
-To rebuild irssi-sound's, with SoX installed:
+To rebuild irssi-sound's, with SoX installed, render and level them in a folder of their own,
+so the other sounds keep their levels, quit 4 dB below the rest as irssi-sound plays it quieter,
+then move them in and render_heydrun_sounds.py again:
 
-    sh tools/sounds/render_irssi_sounds.sh app/src/main/res/raw
-    python tools/sounds/levels.py app/src/main/res/raw apply -14 -1 phone
+    mkdir i q && sh tools/sounds/render_irssi_sounds.sh i && mv i/snd_quit.wav q/
+    python tools/sounds/levels.py i apply -14 -1 both && python tools/sounds/levels.py q apply -18 -1 both
+    mv i/*.wav q/*.wav app/src/main/res/raw/
 
-then level quit 4 dB below the rest, as irssi-sound plays it quieter and its overdriven roar
-sounds harsh on a phone speaker at full loudness, and render_heydrun_sounds.py again, as the
-second levels the whole folder:
+Phone speakers play almost nothing below about 400 Hz, so the low ones (message, sent, mention,
+quit) are rendered with their sweep doubled two octaves up as well, for a phone speaker, and
+keep their own bass, for headphones and bigger speakers. levels.py evens out loudness as a phone
+speaker plays it (400 Hz high-pass), to -14 dB RMS with peaks no higher than -1 dBFS, softly
+limiting the few peaks that would clip; with `both`, no sound plays more than 5 dB above that
+across the full range, as headphones play it, so one with real bass, as quit, doesn't boom
+there, though a phone speaker plays it quieter.
 
-    mkdir q && mv app/src/main/res/raw/snd_quit.wav q/
-    python tools/sounds/levels.py q apply -18 -1 phone && mv q/snd_quit.wav app/src/main/res/raw/
-
-The first renders irssi-sound's sounds. Phone speakers play almost nothing below about 400 Hz,
-so the low ones (message, sent, mention, quit) are rendered with their sweep doubled two octaves
-up and the deep bass trimmed; the ear still hears the original pitch. The second evens out
-loudness as a phone speaker plays it (400 Hz high-pass), to -14 dB RMS with peaks no higher than
--1 dBFS, softly limiting the few peaks that would clip.
-
-`python tools/sounds/levels.py app/src/main/res/raw phone` shows each sound's peak and
-phone-speaker loudness without changing anything.
+`python tools/sounds/levels.py app/src/main/res/raw both` shows each sound's peak and loudness
+without changing anything; `phone` or no last word for a phone speaker's or the full range's alone.
 
 The About screen's bloom chime is soft bell tones in F major, made by `render_bloom.sh`
 and levelled 2 dB below the rest:

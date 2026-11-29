@@ -663,6 +663,9 @@
     <string name="chat_reaction_add">Añadir tu reacción</string>
     <string name="chat_reaction_remove">Quitar tu reacción</string>
     <string name="chat_reaction_yours">Has reaccionado</string>
+    <string name="chat_reactions_summary">Reacciones: %1$s</string>
+    <string name="chat_reacted_with">Reaccionaste con %1$s</string>
+    <string name="chat_reaction_removed">Quitaste tu reacción %1$s</string>
     <string name="chat_reply_not_loaded">Respondiendo a un mensaje anterior</string>
 
     <!-- Network screens -->

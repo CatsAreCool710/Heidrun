@@ -663,6 +663,9 @@
     <string name="chat_reaction_add">내 반응 추가</string>
     <string name="chat_reaction_remove">내 반응 삭제</string>
     <string name="chat_reaction_yours">반응함</string>
+    <string name="chat_reactions_summary">반응: %1$s</string>
+    <string name="chat_reacted_with">%1$s(으)로 반응했습니다</string>
+    <string name="chat_reaction_removed">%1$s 반응을 취소했습니다</string>
     <string name="chat_reply_not_loaded">이전 메시지에 대한 답장</string>
 
     <!-- Network screens -->

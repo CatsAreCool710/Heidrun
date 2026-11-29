@@ -663,6 +663,9 @@
     <string name="chat_reaction_add">Jouw reactie toevoegen</string>
     <string name="chat_reaction_remove">Jouw reactie verwijderen</string>
     <string name="chat_reaction_yours">Je hebt gereageerd</string>
+    <string name="chat_reactions_summary">Reacties: %1$s</string>
+    <string name="chat_reacted_with">Gereageerd met %1$s</string>
+    <string name="chat_reaction_removed">Je reactie %1$s verwijderd</string>
     <string name="chat_reply_not_loaded">Antwoord op een eerder bericht</string>
 
     <!-- Network screens -->

@@ -663,6 +663,9 @@
     <string name="chat_reaction_add">Добавить свою реакцию</string>
     <string name="chat_reaction_remove">Убрать свою реакцию</string>
     <string name="chat_reaction_yours">Вы отреагировали</string>
+    <string name="chat_reactions_summary">Реакции: %1$s</string>
+    <string name="chat_reacted_with">Вы отреагировали: %1$s</string>
+    <string name="chat_reaction_removed">Ваша реакция %1$s удалена</string>
     <string name="chat_reply_not_loaded">Ответ на более раннее сообщение</string>
 
     <!-- Network screens -->

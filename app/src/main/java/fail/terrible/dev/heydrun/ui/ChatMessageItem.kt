@@ -247,6 +247,8 @@ internal fun SingleMessageItem(
     val reduceMotion = LocalReduceMotion.current
     // The same words read-aloud uses, so swiping and listening agree (order, time, brackets).
     val spokenText = LocalMessageSpeech.current?.invoke(m)
+    // Its reactions, said with it, as Google Messages does: "Reactions: ❤, reacted by you, Cait".
+    val reactionsSaid = reactionsSummary(m.reactions, myNick)
     // After a jump lands here, focus comes here too: a FocusRequester for keyboards and remotes,
     // with the focused property below for screen readers on a touch screen, where a row can't
     // take input focus.
@@ -535,7 +537,7 @@ internal fun SingleMessageItem(
                     // A held message is only dimmed on screen; say it is still sending.
                     // "37 of 400": where this message is in the backlog.
                     listPosition?.let { collectionItemInfo = CollectionItemInfo(it.row, 1, 0, 1) }
-                    if (spokenText != null && !copyRangeMode) contentDescription = spokenText
+                    if (spokenText != null && !copyRangeMode) contentDescription = spokenText + (reactionsSaid?.let { ". $it" } ?: "")
                     if (m.pending) stateDescription = sendingLabel
                     else if (m.failed) stateDescription = notDeliveredLabel
                     else if (isFindCurrent) stateDescription = findCurrentLabel
@@ -877,6 +879,25 @@ internal fun ReactionDetailsSheet(
             }
         }
     }
+}
+
+/**
+ * A message's reactions in words, for what a screen reader says of it: the most used first,
+ * and you first among those who reacted, as "you". Null with none.
+ */
+@Composable
+private fun reactionsSummary(reactions: Map<String, Set<String>>, myNick: String?): String? {
+    if (reactions.isEmpty()) return null
+    val res = androidx.compose.ui.platform.LocalResources.current
+    val you = stringResource(R.string.chat_reaction_you)
+    fun isMe(nick: String) = myNick != null && nick.equals(myNick, ignoreCase = true)
+    val each = reactions.entries
+        .sortedWith(compareByDescending<Map.Entry<String, Set<String>>> { it.value.size }.thenBy { it.key })
+        .joinToString("; ") { (text, nicks) ->
+            val names = nicks.sortedBy { !isMe(it) }.map { if (isMe(it)) you else it }
+            res.getString(R.string.chat_reaction_cd, text, names.joinToString(", "))
+        }
+    return stringResource(R.string.chat_reactions_summary, each)
 }
 
 /**

@@ -663,6 +663,9 @@
     <string name="chat_reaction_add">Reakciód hozzáadása</string>
     <string name="chat_reaction_remove">Reakciód eltávolítása</string>
     <string name="chat_reaction_yours">Reagáltál</string>
+    <string name="chat_reactions_summary">Reakciók: %1$s</string>
+    <string name="chat_reacted_with">Reagáltál ezzel: %1$s</string>
+    <string name="chat_reaction_removed">Eltávolítottad a(z) %1$s reakciódat</string>
     <string name="chat_reply_not_loaded">Válasz egy korábbi üzenetre</string>
 
     <!-- Network screens -->

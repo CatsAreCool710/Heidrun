@@ -663,6 +663,9 @@
     <string name="chat_reaction_add">Tepkini ekle</string>
     <string name="chat_reaction_remove">Tepkini kaldır</string>
     <string name="chat_reaction_yours">Tepki verdin</string>
+    <string name="chat_reactions_summary">Tepkiler: %1$s</string>
+    <string name="chat_reacted_with">%1$s ile tepki verdin</string>
+    <string name="chat_reaction_removed">%1$s tepkin kaldırıldı</string>
     <string name="chat_reply_not_loaded">Daha önceki bir mesaja yanıt</string>
 
     <!-- Network screens -->

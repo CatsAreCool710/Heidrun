@@ -663,6 +663,9 @@
     <string name="chat_reaction_add">أضف تفاعلك</string>
     <string name="chat_reaction_remove">أزل تفاعلك</string>
     <string name="chat_reaction_yours">تفاعلت</string>
+    <string name="chat_reactions_summary">التفاعلات: %1$s</string>
+    <string name="chat_reacted_with">تفاعلت بـ %1$s</string>
+    <string name="chat_reaction_removed">أُزيل تفاعلك %1$s</string>
     <string name="chat_reply_not_loaded">رد على رسالة سابقة</string>
 
     <!-- Network screens -->

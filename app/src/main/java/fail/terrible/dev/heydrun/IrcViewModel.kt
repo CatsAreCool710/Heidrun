@@ -1365,6 +1365,9 @@ class IrcViewModel(
         val rt = runtimes[netId] ?: return
         viewModelScope.launch { rt.client.sendReaction(bufferName, msgId, emoji, remove) }
         if (!remove) playAppSound(AppSound.OWN_REACTION)
+        // Said at once, as Google Messages says "Reacted with heart": the chip only changes when
+        // the server echoes it, and a screen reader says nothing of that.
+        speakNow(appContext.getString(if (remove) R.string.chat_reaction_removed else R.string.chat_reacted_with, emoji))
     }
 
     /**

@@ -663,6 +663,9 @@
     <string name="chat_reaction_add">添加你的回应</string>
     <string name="chat_reaction_remove">移除你的回应</string>
     <string name="chat_reaction_yours">你已回应</string>
+    <string name="chat_reactions_summary">回应：%1$s</string>
+    <string name="chat_reacted_with">已用 %1$s 回应</string>
+    <string name="chat_reaction_removed">已移除你的 %1$s 回应</string>
     <string name="chat_reply_not_loaded">回复一条较早的消息</string>
 
     <!-- Network screens -->

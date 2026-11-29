@@ -118,22 +118,6 @@ internal suspend fun IrcClient.onJoin(
                 }
             }
 
-            // znc.in/playback: request only messages we missed since last seen.
-            // Sends: PRIVMSG *playback :PLAY <buffer> <lastSeen> <now>
-            //
-            // Skip when chanHist is true: a JOIN arriving as part of the bouncer's
-            // own buffer playback represents our PRIOR session, not the current one.
-            // Firing PLAY against it re-requests history we're already in the middle
-            // of receiving and produces duplicate lines.
-            if (nickEquals(nick, currentNick)
-                && isBouncer
-                && irc.hasCap("znc.in/playback")
-                && !chanHist
-            ) {
-                zncPlay(chan, zncPlayFrom(chan))
-                historyExpectUntil[casefold(chan)] = nowMs + 15_000L
-            }
-
             // The member WHO that fills in hosts, accounts and away state is sent by the
             // ViewModel once the member list is in, so it can skip large channels.
         }

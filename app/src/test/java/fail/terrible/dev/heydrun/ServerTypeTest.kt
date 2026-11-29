@@ -84,7 +84,7 @@ class ServerTypeTest {
         assertEquals(BouncerKind.ZNC, h.client.detectedBouncer)
         assertTrue(h.client.isBouncer)
         // The playback module is used, as it is for a network set to ZNC.
-        h.server.expect { it == "PRIVMSG *playback :LIST" }
+        h.server.expect { it == "ZNC *playback PLAY * 0" }
     }
 
     @Test
@@ -100,7 +100,7 @@ class ServerTypeTest {
         assertNull(h.client.detectedBouncer)
         assertFalse(h.client.isBouncer)
         h.sync("done")
-        assertFalse(h.server.pending().any { it.startsWith("PRIVMSG *playback") })
+        assertFalse(h.server.pending().any { it.contains("playback", ignoreCase = true) })
     }
 
     @Test

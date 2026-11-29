@@ -202,6 +202,14 @@ internal fun redactRawLine(line: String): String {
                 else -> "$tagPrefix$leader$rawVerb $target :$cmd <hidden>"
             }
         }
+        // ZNC's own command to a module, ZNC *push set message_uri <secret>, as the bouncer
+        // commands above are masked (see zncCommandLine).
+        verb == "ZNC" -> {
+            val target = args.substringBefore(' ')
+            val text = args.substringAfter(' ', "")
+            val masked = maskBouncerSecrets(target, text)
+            if (masked != text) "$tagPrefix$leader$rawVerb $target $masked" else line
+        }
         // draft/account-registration.
         verb == "REGISTER" || verb == "VERIFY" -> hide(args.substringBefore(' '))
         // JOIN <channels> <keys>, as sent. A received JOIN's second parameter is an account.

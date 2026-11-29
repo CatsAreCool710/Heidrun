@@ -20,24 +20,39 @@
 
 package fail.terrible.dev.heydrun
 
-// ZNC: playback requests (znc.in/playback), the buffextras module's lines, and the network table
-// *status ListNetworks prints. The state they use (zncLastSeen, zncListUntilMs) is IrcClient's.
+// ZNC: commands to its modules, playback requests (znc.in/playback), the buffextras module's
+// lines, and the network table *status ListNetworks prints. The state they use (zncLastSeen) is
+// IrcClient's.
 
-/** Asks ZNC to play [buffer] from [from], then to clear it if the network says so. */
-internal suspend fun IrcClient.zncPlay(buffer: String, from: Double) {
-    sendBackground("PRIVMSG *playback :PLAY $buffer ${zncTime(from)}")
-    // ZNC sends the whole playback before it reads the next command, so this clears
-    // only what was just played.
-    if (config.zncClearAfterPlayback) sendBackground("PRIVMSG *playback :CLEAR $buffer")
+/** The key in IrcClient.historyExpectUntil standing for every buffer, once ZNC's playback is asked for. */
+internal const val ALL_BUFFERS = "*"
+
+/**
+ * ZNC's own command for [command] to the module [module]: `ZNC *playback PLAY * 0`. The words go
+ * as they are, with no colon added: ZNC joins them again into the module's command line, with a
+ * colon only where the line had one. Null when there's nothing to send.
+ */
+internal fun zncCommandLine(module: String, command: String): String? {
+    val words = command.replace("\r", "").replace("\n", " ").trim()
+    if (words.isEmpty()) return null
+    return "ZNC *${module.removePrefix("*")} $words"
 }
 
-/** Where playback of [buffer] starts, in epoch seconds, under [IrcConfig.zncPlayback]. */
-internal fun IrcClient.zncPlayFrom(buffer: String): Double {
-    if (config.zncPlayback == ZncPlayback.ALL) return 0.0
-    zncLastSeen[casefold(buffer)]?.let { return it }
-    val key = casefold(buffer)
-    return config.zncLastSeen.entries.firstOrNull { casefold(it.key) == key }?.value ?: 0.0
+/**
+ * Asks ZNC's playback module, once after connecting, for what it held back while this client
+ * was away: every channel and query at once, from the newest line seen on this network, as
+ * Textual does, or all of it under [ZncPlayback.ALL]. Then clears it if the network says so;
+ * ZNC sends the whole playback before it reads the next command, so only what was played goes.
+ */
+internal suspend fun IrcClient.zncPlayAll() {
+    val from = if (config.zncPlayback == ZncPlayback.ALL) 0.0 else zncNewestSeen()
+    zncCommandLine("*playback", "PLAY * ${zncTime(from)}")?.let { sendBackground(it) }
+    if (config.zncClearAfterPlayback) zncCommandLine("*playback", "CLEAR *")?.let { sendBackground(it) }
 }
+
+/** The newest line seen on this network, in epoch seconds, now or saved from before; 0 for none. */
+internal fun IrcClient.zncNewestSeen(): Double =
+    (zncLastSeen.values + config.zncLastSeen.values).maxOrNull() ?: 0.0
 
 /**
  * A playback time as ZNC's playback module reads it: epoch seconds with milliseconds. A

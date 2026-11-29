@@ -298,7 +298,7 @@ internal fun IrcViewModel.refreshBouncerNetworksImpl(parentNetId: String) {
     // As set for the network, or as the default Server type, IRC server, detected it.
     val cmd = when (bouncerOf(parentNetId)) {
         BouncerKind.SOJU -> "BOUNCER LISTNETWORKS"
-        BouncerKind.ZNC -> "PRIVMSG *status :ListNetworks"
+        BouncerKind.ZNC -> "ZNC *status ListNetworks"
         else -> return
     }
     // Neither bouncer reports a network removed while this client was away, so the reply

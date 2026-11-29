@@ -1172,12 +1172,6 @@ class IrcClient(val config: IrcConfig) {
     /** znc.in/playback last-seen timestamps. Key = [casefold]ed buffer name. Value = epoch seconds. */
     internal val zncLastSeen = mutableMapOf<String, Double>()
 
-    /**
-     * Until when `*playback` lines of the form "name from to" answer the LIST sent after
-     * connecting, and so are used to play private buffers rather than shown. Epoch ms.
-     */
-    internal var zncListUntilMs = 0L
-
     /** Open IRCv3 znc.in/playback batch IDs — messages tagged with these are historical. */
     private val openPlaybackBatches = mutableSetOf<String>()
 
@@ -1271,7 +1265,8 @@ class IrcClient(val config: IrcConfig) {
     internal fun isHeuristicHistory(target: String?, timeMs: Long?, nowMs: Long): Boolean {
         if (target.isNullOrBlank() || timeMs == null) return false
         val key = casefold(target)
-        val until = historyExpectUntil[key] ?: 0L
+        // Expected for this buffer, or for all of them after ZNC's playback was asked for.
+        val until = maxOf(historyExpectUntil[key] ?: 0L, historyExpectUntil[ALL_BUFFERS] ?: 0L)
         if (until < nowMs) return false
         // Anything the server stamped before our join is a replay, whatever the device clock says.
         val joinedAt = selfJoinServerMs[key]
@@ -1681,6 +1676,15 @@ class IrcClient(val config: IrcConfig) {
      * queries and refreshes, which can wait.
      */
     suspend fun sendBackground(line: String) = sendBackground(line, who = null)
+
+    /**
+     * Sends [command] to the ZNC module [module], such as `*status` or `*push`, as ZNC's own ZNC
+     * command (see [zncCommandLine]). Unlike a PRIVMSG to the module, ZNC doesn't copy it to the
+     * network's other clients, where it opened a query for the module, in irssi for one.
+     */
+    suspend fun zncCommand(module: String, command: String) {
+        zncCommandLine(module, command)?.let { sendRaw(it) }
+    }
 
     private suspend fun sendBackground(line: String, who: WhoRequest?) {
         val sanitized = line.replace("\r", "").replace("\n", " ").replace("\u0000", "").trim()
@@ -2413,7 +2417,6 @@ class IrcClient(val config: IrcConfig) {
         historyExpectUntil.clear()
         selfJoinServerMs.clear()
         zncLastSeen.clear()
-        zncListUntilMs = 0L
         openPlaybackBatches.clear()
         playbackBatchTargets.clear()
         openNetsplitBatches.clear()

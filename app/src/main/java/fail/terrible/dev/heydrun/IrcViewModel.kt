@@ -1317,6 +1317,10 @@ class IrcViewModel(
 		if (rt.whoDeferred.remove(fold)) {
 			launchLogged { rt.client.refreshChannelWho(buf) }
 		}
+		// On ZNC the list is kept up to date from joins, parts and the rest, as Textual keeps
+		// it. Asking again sends the answer to the network's other clients too, where irssi
+		// printed the channel's names, unless ZNC's route_replies module is loaded.
+		if (!force && bouncerOf(netId) == BouncerKind.ZNC && !st.nicklists[key].isNullOrEmpty()) return
 		val now = SystemClock.elapsedRealtime()
 		val last = rt.lastNamesRefreshAtMs[fold] ?: 0L
 		if (!force && (now - last) < 5_000L) return

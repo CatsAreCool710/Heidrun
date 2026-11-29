@@ -138,6 +138,9 @@ class BouncerExtrasTest {
         assertEquals("PRIVMSG BouncerServ :sasl set-plain -network \"n\" \"u\" ••••••",
             redactRawLine("PRIVMSG BouncerServ :sasl set-plain -network \"n\" \"u\" \"pw\""))
         assertEquals("PRIVMSG *push :set message_uri ••••••", redactRawLine("PRIVMSG *push :set message_uri https://x/?hxk=k"))
+        // The same, sent as ZNC's own command, as Heydrun sends its module commands.
+        assertEquals("ZNC *push set message_uri ••••••", redactRawLine("ZNC *push set message_uri https://x/?hxk=k"))
+        assertEquals("ZNC *playback PLAY * 0", redactRawLine("ZNC *playback PLAY * 0"))
         // A /msg typed to the bouncer, as echoed in the buffer it was typed in.
         assertEquals("set secret ••••••", redactServiceText("*push", "set secret abc"))
         // controlpanel repeats the password in its answer, shown and logged.

@@ -151,12 +151,12 @@ internal fun IrcClient.buildNumericHandlers(
             }
             // Polls the notify list with ISON on servers with neither MONITOR nor WATCH.
             launch { isonLoop() }
-            // znc.in/playback holds back private buffers as well as channels. Channels are
-            // played as each JOIN arrives; ask which private buffers ZNC holds, and play those
-            // as the LIST answers.
+            // znc.in/playback holds back channels and queries alike: ask for all of it once, now
+            // that ZNC has sent the channels it's in. Lines without a playback batch around them
+            // are taken as history for a while (see isHeuristicHistory).
             if (isBouncer && sessionRef?.hasCap("znc.in/playback") == true) {
-                zncListUntilMs = System.currentTimeMillis() + 15_000L
-                sendBackground("PRIVMSG *playback :LIST")
+                historyExpectUntil[ALL_BUFFERS] = System.currentTimeMillis() + 15_000L
+                zncPlayAll()
             }
         },
 

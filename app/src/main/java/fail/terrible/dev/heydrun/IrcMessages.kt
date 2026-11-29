@@ -89,22 +89,6 @@ internal suspend fun IrcClient.onPrivmsg(
                 if (epochSecs != null) zncLastSeen[casefold(bufName)] = epochSecs
                 return  // Internal plumbing only — never shown.
             }
-            // A row of the LIST sent after connecting: "<buffer> <from> <to>". Channels
-            // are played on JOIN; play private buffers that have anything newer.
-            if (parts.size == 3 && nowMs < zncListUntilMs) {
-                val newest = parts[2].toDoubleOrNull()
-                if (newest != null && parts[1].toDoubleOrNull() != null) {
-                    val name = parts[0]
-                    if (!isChannelName(name)) {
-                        val from = zncPlayFrom(name)
-                        if (newest > from) {
-                            zncPlay(name, from)
-                            historyExpectUntil[casefold(name)] = nowMs + 15_000L
-                        }
-                    }
-                    return
-                }
-            }
             // Anything else: fall through.
         }
 

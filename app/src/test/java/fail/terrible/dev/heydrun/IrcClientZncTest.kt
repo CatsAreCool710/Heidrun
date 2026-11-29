@@ -23,6 +23,7 @@ package fail.terrible.dev.heydrun
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -39,52 +40,44 @@ class IrcClientZncTest {
     @After
     fun tearDown() = harnesses.forEach { it.close() }
 
-    private fun IrcTestHarness.playback(text: String) =
-        server.send(":*playback!znc@znc.in PRIVMSG me :$text")
-
     @Test
-    fun privateBuffersArePlayedFromWhenTheyWereLastSeen() {
-        val h = znc(seen = mapOf("bob" to 1000.0, "dave" to 600.0))
-        h.server.expect { it == "PRIVMSG *playback :LIST" }
-        h.playback("#chan 900 1200")
-        h.playback("bob 900.5 1200.25")
-        h.playback("carol 100 500")
-        h.playback("dave 100 500")
-        h.sync("listed")
-        // Waited for, not read once: on a slow machine the client's lines can reach the server
-        // after it has handled the marker.
-        val play = { it: String -> it.startsWith("PRIVMSG *playback :PLAY") }
-        // Channels wait for their JOIN; dave has nothing newer than when last seen.
-        assertEquals("PRIVMSG *playback :PLAY bob 1000.001", h.server.expect(play))
-        assertEquals("PRIVMSG *playback :PLAY carol 0", h.server.expect(play))
-        // The answer to a later PING comes next, with no PLAY for dave before it.
+    fun everythingIsPlayedOnceFromTheNewestLineSeen() {
+        val h = znc(seen = mapOf("bob" to 1000.0, "#chan" to 1200.25))
+        // One request for every channel and query, as Textual makes, and as ZNC's own command,
+        // which ZNC doesn't copy to the network's other clients as it does a PRIVMSG.
+        val playback = { it: String -> it.contains("playback", ignoreCase = true) }
+        assertEquals("ZNC *playback PLAY * 1200.251", h.server.expect(playback))
+        // Joining a channel asks for nothing more: the answer to a later PING comes next.
+        h.server.send(":me!u@h JOIN #chan")
         h.server.send("PING :done")
-        assertEquals("PONG :done", h.server.expect { play(it) || it.startsWith("PONG") })
-        // The LIST answers are used, not shown.
-        assertFalse(h.events.any { it is IrcEvent.Notice && it.text.contains("900") })
+        assertEquals("PONG :done", h.server.expect { playback(it) || it.startsWith("PONG") })
     }
 
     @Test
-    fun aChannelIsPlayedOnJoinFromWhenItWasLastSeen() {
-        val h = znc(seen = mapOf("#chan" to 1700000000.5))
-        h.server.send(":me!u@h JOIN #Chan")
-        assertEquals("PRIVMSG *playback :PLAY #Chan 1700000000.501",
-            h.server.expect { it.startsWith("PRIVMSG *playback :PLAY") })
+    fun aFirstConnectionPlaysEverything() {
+        val h = znc()
+        assertEquals("ZNC *playback PLAY * 0", h.server.expect { it.startsWith("ZNC *playback") })
     }
 
     @Test
     fun everythingPlaysFromTheStart() {
         val h = znc(mode = ZncPlayback.ALL, seen = mapOf("#chan" to 1000.0))
-        h.server.send(":me!u@h JOIN #chan")
-        assertEquals("PRIVMSG *playback :PLAY #chan 0", h.server.expect { it.startsWith("PRIVMSG *playback :PLAY") })
+        assertEquals("ZNC *playback PLAY * 0", h.server.expect { it.startsWith("ZNC *playback") })
     }
 
     @Test
-    fun clearingAfterPlaybackFollowsEachPlay() {
+    fun clearingAfterPlaybackFollowsThePlay() {
         val h = znc(clear = true)
-        h.server.send(":me!u@h JOIN #chan")
-        assertEquals("PRIVMSG *playback :PLAY #chan 0", h.server.expect { it.startsWith("PRIVMSG *playback :PLAY") })
-        assertEquals("PRIVMSG *playback :CLEAR #chan", h.server.expect { it.startsWith("PRIVMSG *playback :") })
+        assertEquals("ZNC *playback PLAY * 0", h.server.expect { it.startsWith("ZNC *playback") })
+        assertEquals("ZNC *playback CLEAR *", h.server.expect { it.startsWith("ZNC *playback") })
+    }
+
+    @Test
+    fun zncCommandsKeepTheirWords() {
+        assertEquals("ZNC *push set message_uri https://example.org/up?a=b",
+            zncCommandLine("*push", "set message_uri https://example.org/up?a=b"))
+        assertEquals("ZNC *status ListNetworks", zncCommandLine("status", " ListNetworks\n"))
+        assertNull(zncCommandLine("*status", "  "))
     }
 
     @Test
@@ -93,7 +86,7 @@ class IrcClientZncTest {
         h.server.send(":me!u@h JOIN #chan")
         h.sync("joined")
         assertFalse(h.client.hasCap("znc.in/playback"))
-        assertFalse(h.server.pending().any { it.contains("*playback") })
+        assertFalse(h.server.pending().any { it.contains("playback", ignoreCase = true) })
     }
 
     @Test

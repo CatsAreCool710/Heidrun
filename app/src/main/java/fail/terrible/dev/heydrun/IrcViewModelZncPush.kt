@@ -90,7 +90,7 @@ internal fun IrcViewModel.startZncPushSetup(netId: String, mode: ZncPushMode, ch
     zncPushSetups[netId] = setup
     zncPushProgress(netId, appContext.getString(R.string.push_znc_checking))
     armZncPushTimer(netId, setup, ZNC_PUSH_NO_ANSWER_MS)
-    launchLogged { c.privmsg("*status", "ListMods") }
+    launchLogged { c.zncCommand("*status", "ListMods") }
 }
 
 private fun IrcViewModel.armZncPushTimer(netId: String, setup: ZncPushSetup, ms: Long) {
@@ -165,15 +165,15 @@ private fun IrcViewModel.configureZncPush(netId: String, setup: ZncPushSetup) {
     if (forAccount) unloadZncPushCopies(netId, setup)
     viewModelScope.launch {
         val sent = runCatching {
-            c.privmsg("*push", "set message_uri $uri")
-            c.privmsg("*push", "set message_uri_post yes")
+            c.zncCommand("*push", "set message_uri $uri")
+            c.zncCommand("*push", "set message_uri_post yes")
             // Only while no client is connected: Heydrun tells you itself while it is, and a
             // ZNC push has no message id to tell the two apart.
-            c.privmsg("*push", "set client_count_less_than 1")
+            c.zncCommand("*push", "set client_count_less_than 1")
             // With the text asked for: znc-push cuts {message} to message_length, 100 by
             // default; the length chosen in Settings, 300 unless changed.
-            if (s.zncPushText) c.privmsg("*push", "set message_length ${s.zncPushTextLength.coerceIn(50, 1000)}")
-            c.privmsg("*push", "set service url")
+            if (s.zncPushText) c.zncCommand("*push", "set message_length ${s.zncPushTextLength.coerceIn(50, 1000)}")
+            c.zncCommand("*push", "set service url")
         }.isSuccess
         if (!sent) { zncPushSay(netId, appContext.getString(R.string.vm_not_connected)); return@launch }
         recordZncPushMode(netId, setup.mode)
@@ -199,12 +199,12 @@ private fun IrcViewModel.unloadZncPushCopies(netId: String, setup: ZncPushSetup)
     val group = if (here == null) emptyList() else nets.filter { it.id != netId && it.sameZncAccountAs(here) }
     // An explicit --type: without one, UnloadMod takes push's default, network, and with
     // none loaded there just says so.
-    if (setup.loadedForNetwork) launchLogged { c.privmsg("*status", "UnloadMod --type=network push") }
+    if (setup.loadedForNetwork) launchLogged { c.zncCommand("*status", "UnloadMod --type=network push") }
     val unreachable = mutableListOf<String>()
     for (other in group) {
         val oc = runtimes[other.id]?.client
         if (oc != null && hasLiveConnection(other.id)) {
-            launchLogged { oc.privmsg("*status", "UnloadMod --type=network push") }
+            launchLogged { oc.zncCommand("*status", "UnloadMod --type=network push") }
         } else if (other.zncPushMode == ZncPushMode.NETWORK) {
             unreachable += other.name
         }
@@ -348,7 +348,7 @@ private fun IrcViewModel.setZncPushMode(netId: String, mode: ZncPushMode) {
 fun IrcViewModel.testZncPush(netId: String) {
     val c = runtimes[netId]?.client ?: run { zncPushSay(netId, appContext.getString(R.string.vm_not_connected)); return }
     speakRepliesFrom(netId, "*push")
-    launchLogged { c.privmsg("*push", "send test") }
+    launchLogged { c.zncCommand("*push", "send test") }
     zncPushSay(netId, appContext.getString(R.string.push_znc_test_sent))
 }
 
@@ -356,7 +356,7 @@ fun IrcViewModel.testZncPush(netId: String) {
 fun IrcViewModel.turnOffZncPush(netId: String) {
     val c = runtimes[netId]?.client ?: run { zncPushSay(netId, appContext.getString(R.string.vm_not_connected)); return }
     val forAccount = _state.value.networks.firstOrNull { it.id == netId }?.zncPushMode == ZncPushMode.USER
-    launchLogged { c.privmsg("*status", "UnloadMod --type=${if (forAccount) "user" else "network"} push") }
+    launchLogged { c.zncCommand("*status", "UnloadMod --type=${if (forAccount) "user" else "network"} push") }
     zncPushSay(netId, appContext.getString(if (forAccount) R.string.push_znc_off_user else R.string.push_znc_off))
     setZncPushMode(netId, ZncPushMode.NONE)
 }
@@ -387,7 +387,7 @@ internal fun IrcViewModel.loadZncPush(netId: String, setup: ZncPushSetup) {
     setup.phase = ZncPushSetup.Phase.LOADING
     zncPushProgress(netId, appContext.getString(if (forAccount) R.string.push_znc_loading_user else R.string.push_znc_loading))
     // A plain LoadMod loads znc-push for this network, its default.
-    launchLogged { c.privmsg("*status", if (forAccount) "LoadMod --type=user push" else "LoadMod push") }
+    launchLogged { c.zncCommand("*status", if (forAccount) "LoadMod --type=user push" else "LoadMod push") }
     // Only for this setup: a newer one started meanwhile isn't settled by its answer.
     val current = { zncPushSetups[netId] === setup }
     awaitBouncer(
@@ -457,6 +457,6 @@ internal fun IrcViewModel.repointZncPush() {
         if (n.zncPushMode == ZncPushMode.NONE || !hasLiveConnection(n.id) || n.id in pendingZncPushSetup) continue
         val c = runtimes[n.id]?.client ?: continue
         val uri = zncPushUri(endpoint, pm.zncSecret(appContext), n.id, withText = s.zncPushText, zncNetwork = n.zncPushMode == ZncPushMode.USER)
-        launchLogged { c.privmsg("*push", "set message_uri $uri") }
+        launchLogged { c.zncCommand("*push", "set message_uri $uri") }
     }
 }

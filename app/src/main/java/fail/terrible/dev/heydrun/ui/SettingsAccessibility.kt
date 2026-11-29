@@ -207,10 +207,10 @@ item(key = "announce_other") {
         }
     }
 }
-item(key = "read_other_notices") {
+item(key = "read_other_private") {
     Column(Modifier.fillMaxWidth()) {
-        SettingToggle(stringResource(R.string.setting_read_other_notices), s.readOtherNotices, description = stringResource(R.string.setting_read_other_notices_desc)) {
-            onUpdate { copy(readOtherNotices = !readOtherNotices) }
+        SettingToggle(stringResource(R.string.setting_read_other_private), s.readOtherPrivate, description = stringResource(R.string.setting_read_other_private_desc)) {
+            onUpdate { copy(readOtherPrivate = !readOtherPrivate) }
         }
     }
 }

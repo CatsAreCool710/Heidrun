@@ -169,9 +169,9 @@
     <string name="setting_busy_summary">活発な会話を要約</string>
     <string name="setting_busy_summary_desc">読み上げが追いつかないほど行が届く場合、落ち着いてから「#linux に新着 12 件」のように件数を読み上げます。メンションは常に読み上げます。</string>
     <string name="setting_announce_other">他の会話のメンションを読み上げる</string>
-    <string name="setting_announce_other_desc">Heydrun を開いている間、表示していない会話のメンションとプライベートメッセージを「#rust の alice: こんにちは」のように、サウンド付きで読み上げます。Ctrl+Shift+S で未読の会話数を読み上げます。</string>
-    <string name="setting_read_other_notices">他の会話の通知を読み上げる</string>
-    <string name="setting_read_other_notices_desc">Heydrun を開いている間、NickServ の返答など、あなた宛ての通知を、見ていない会話から読み上げます。ひと続きの最初の行だけです。通知音はどちらの場合も鳴ります。</string>
+    <string name="setting_announce_other_desc">Heydrun を開いている間、表示していない会話のメンションを「#rust の alice: こんにちは」のように、サウンド付きで読み上げます。Ctrl+Shift+S で未読の会話数を読み上げます。</string>
+    <string name="setting_read_other_private">他の会話のプライベートメッセージを読み上げる</string>
+    <string name="setting_read_other_private_desc">Heydrun を開いている間、見ていない会話から、プライベートメッセージとあなた宛ての通知を「NickServ からの個人宛: …」のように読み上げます。サービスの返答は、ひと続きにつき 1 行だけ読み上げます。</string>
     <string name="setting_typing_alert">誰かが入力中</string>
     <string name="setting_typing_alert_desc">Heydrun を開いている間、プライベート会話で誰かが入力を始めたとき。一部のサーバーとアプリだけが送信します。各会話（チャンネルも）は設定で個別に選べます。</string>
     <string name="setting_speech_brief">簡潔な表現</string>

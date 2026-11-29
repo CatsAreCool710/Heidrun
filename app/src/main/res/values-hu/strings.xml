@@ -169,9 +169,9 @@
     <string name="setting_busy_summary">Forgalmas beszélgetések összegzése</string>
     <string name="setting_busy_summary_desc">Ha a sorok gyorsabban jönnek, mint ahogy felolvashatók, a csend után egy szám hangzik el, például „még 12 üzenet itt: #linux”, minden sor helyett. Az említések mindig elhangzanak.</string>
     <string name="setting_announce_other">Más beszélgetések említéseinek bemondása</string>
-    <string name="setting_announce_other_desc">Amíg a Heydrun nyitva van, felolvassa a nem nézett beszélgetések említéseit és privát üzeneteit, például „alice itt: #rust: szia”, a hangjukkal. A Ctrl+Shift+S megmondja, hány beszélgetés olvasatlan.</string>
-    <string name="setting_read_other_notices">Más beszélgetések értesítéseinek felolvasása</string>
-    <string name="setting_read_other_notices_desc">Amíg a Heydrun nyitva van, felolvassa a neked szóló értesítéseket, például a NickServ válaszait, azokból a beszélgetésekből, amelyeket nem nézel: minden sorozat első sorát. Az értesítés hangja mindenképp megszólal.</string>
+    <string name="setting_announce_other_desc">Amíg a Heydrun nyitva van, felolvassa a nem nézett beszélgetések említéseit, például „alice itt: #rust: szia”, a hangjukkal. A Ctrl+Shift+S megmondja, hány beszélgetés olvasatlan.</string>
+    <string name="setting_read_other_private">Más beszélgetések privát üzeneteinek felolvasása</string>
+    <string name="setting_read_other_private_desc">Amíg a Heydrun nyitva van, felolvassa a privát üzeneteket és a neked szóló értesítéseket azokból a beszélgetésekből, amelyeket nem nézel, például „NickServ privátban: …”. Egy szolgáltatás válaszából sorozatonként egy sort olvas fel.</string>
     <string name="setting_typing_alert">Valaki gépel</string>
     <string name="setting_typing_alert_desc">Amikor valaki privát beszélgetésben írni kezd neked, amíg a Heydrun nyitva van. Csak néhány szerver és alkalmazás küldi ezt. Minden beszélgetés, a csatornák is, a saját beállításaiban választhat.</string>
     <string name="setting_speech_brief">Tömör megfogalmazás</string>

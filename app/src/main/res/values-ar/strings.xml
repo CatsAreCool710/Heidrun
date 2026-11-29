@@ -169,9 +169,9 @@
     <string name="setting_busy_summary">تلخيص المحادثات المزدحمة</string>
     <string name="setting_busy_summary_desc">عندما تصل الأسطر أسرع من قراءتها، تُقرأ أعدادها عند الهدوء، مثل «12 رسالة أخرى في ‎#linux»، بدلاً من كل سطر. تُقرأ الإشارات دائمًا.</string>
     <string name="setting_announce_other">الإعلان عن الإشارات من المحادثات الأخرى</string>
-    <string name="setting_announce_other_desc">أثناء فتح Heydrun، تُقرأ الإشارات والرسائل الخاصة من المحادثات التي لا تنظر إليها، مثل «alice في ‎#rust: مرحبًا»، مع صوتها. يقرأ Ctrl+Shift+S عدد المحادثات غير المقروءة.</string>
-    <string name="setting_read_other_notices">قراءة الإشعارات من المحادثات الأخرى</string>
-    <string name="setting_read_other_notices_desc">أثناء فتح Heydrun، تُقرأ الإشعارات الموجّهة إليك، مثل ردود NickServ، من المحادثات التي لا تنظر إليها: السطر الأول من كل دفعة. ويُشغَّل صوت الإشعار في كل الأحوال.</string>
+    <string name="setting_announce_other_desc">أثناء فتح Heydrun، تُقرأ الإشارات من المحادثات التي لا تنظر إليها، مثل «alice في ‎#rust: مرحبًا»، مع صوتها. يقرأ Ctrl+Shift+S عدد المحادثات غير المقروءة.</string>
+    <string name="setting_read_other_private">قراءة الرسائل الخاصة من المحادثات الأخرى</string>
+    <string name="setting_read_other_private_desc">أثناء فتح Heydrun، تُقرأ الرسائل الخاصة والإشعارات الموجّهة إليك من المحادثات التي لا تنظر إليها، مثل «NickServ بشكل خاص: …». يُقرأ من رد الخدمة سطر واحد لكل دفعة.</string>
     <string name="setting_typing_alert">شخص يكتب</string>
     <string name="setting_typing_alert_desc">عندما يبدأ أحدهم الكتابة إليك في محادثة خاصة، أثناء فتح Heydrun. ترسل ذلك بعض الخوادم والتطبيقات فقط. يمكن لكل محادثة، والقنوات أيضًا، اختيار ما يخصها في إعداداتها.</string>
     <string name="setting_speech_brief">صياغة موجزة</string>

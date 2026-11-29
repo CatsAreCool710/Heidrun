@@ -169,9 +169,9 @@
     <string name="setting_busy_summary">汇总繁忙的对话</string>
     <string name="setting_busy_summary_desc">当消息来得太快来不及朗读时，等安静下来后朗读数量，例如“#linux 中又有 12 条消息”，而不是逐行朗读。提及总会朗读。</string>
     <string name="setting_announce_other">播报其他对话中的提及</string>
-    <string name="setting_announce_other_desc">Heydrun 打开时，朗读你未在查看的对话中的提及和私信，例如“alice 在 #rust：你好”，并播放其声音。Ctrl+Shift+S 朗读有多少对话未读。</string>
-    <string name="setting_read_other_notices">朗读其他对话中的通知</string>
-    <string name="setting_read_other_notices_desc">Heydrun 打开时，朗读发给你的通知（例如 NickServ 的回复），来自你没有在看的对话：每一连串只读第一行。无论如何都会播放通知音。</string>
+    <string name="setting_announce_other_desc">Heydrun 打开时，朗读你未在查看的对话中的提及，例如“alice 在 #rust：你好”，并播放其声音。Ctrl+Shift+S 朗读有多少对话未读。</string>
+    <string name="setting_read_other_private">朗读其他对话中的私信</string>
+    <string name="setting_read_other_private_desc">Heydrun 打开时，朗读你没有在看的对话中的私信和发给你的通知，例如“NickServ 私下：…”。服务的回复每一连串只读一行。</string>
     <string name="setting_typing_alert">有人正在输入</string>
     <string name="setting_typing_alert_desc">Heydrun 打开时，有人在私聊中开始给你输入。只有部分服务器和应用会发送此信息。每个对话（包括频道）都可在其设置中自行选择。</string>
     <string name="setting_speech_brief">简洁措辞</string>

@@ -169,9 +169,9 @@
     <string name="setting_busy_summary">바쁜 대화 요약</string>
     <string name="setting_busy_summary_desc">읽을 수 있는 것보다 빨리 줄이 오면, 조용해진 뒤 \"#linux에 메시지 12개 더\"처럼 개수를 읽습니다. 멘션은 항상 읽습니다.</string>
     <string name="setting_announce_other">다른 대화의 멘션 알리기</string>
-    <string name="setting_announce_other_desc">Heydrun이 열려 있는 동안 보고 있지 않은 대화의 멘션과 개인 메시지를 \"#rust의 alice: 안녕\"처럼 소리와 함께 읽습니다. Ctrl+Shift+S는 읽지 않은 대화 수를 읽습니다.</string>
-    <string name="setting_read_other_notices">다른 대화의 알림 읽기</string>
-    <string name="setting_read_other_notices_desc">Heydrun이 열려 있는 동안 NickServ의 답변처럼 나에게 온 알림을, 보고 있지 않은 대화에서 읽습니다. 연속된 알림은 첫 줄만 읽습니다. 알림 소리는 어느 경우든 납니다.</string>
+    <string name="setting_announce_other_desc">Heydrun이 열려 있는 동안 보고 있지 않은 대화의 멘션을 \"#rust의 alice: 안녕\"처럼 소리와 함께 읽습니다. Ctrl+Shift+S는 읽지 않은 대화 수를 읽습니다.</string>
+    <string name="setting_read_other_private">다른 대화의 개인 메시지 읽기</string>
+    <string name="setting_read_other_private_desc">Heydrun이 열려 있는 동안 보고 있지 않은 대화의 개인 메시지와 나에게 온 알림을 \"NickServ 개인: …\"처럼 읽습니다. 서비스의 답변은 연속된 알림마다 한 줄만 읽습니다.</string>
     <string name="setting_typing_alert">누군가 입력 중</string>
     <string name="setting_typing_alert_desc">Heydrun이 열려 있을 때 개인 대화에서 누군가 입력을 시작하면 알립니다. 일부 서버와 앱만 이를 보냅니다. 각 대화(채널 포함)는 설정에서 따로 고를 수 있습니다.</string>
     <string name="setting_speech_brief">간결한 표현</string>

@@ -132,7 +132,9 @@ internal object SettingsJson {
                 }.getOrNull()?.takeIf { it != fail.terrible.dev.heydrun.SpeechTime.OFF } ?: fail.terrible.dev.heydrun.SpeechTime.BEFORE,
                 speechBusySummary = o.optBoolean("speechBusySummary", false),
                 announceOtherConversations = o.optBoolean("announceOtherConversations", false),
-                readOtherNotices = o.optBoolean("readOtherNotices", false),
+                // Private messages were read with mentions until they had a switch of their own.
+                readOtherPrivate = if (o.has("readOtherPrivate")) o.optBoolean("readOtherPrivate", false)
+                    else o.optBoolean("announceOtherConversations", false) || o.optBoolean("readOtherNotices", false),
                 speechBrief = o.optBoolean("speechBrief", false),
                 readUnitsInFull = o.optBoolean("readUnitsInFull", false),
                 flashOnMention = o.optBoolean("flashOnMention", false),
@@ -370,7 +372,7 @@ internal object SettingsJson {
         o.put("speechEngine", s.speechEngine.name)
         o.put("speechBusySummary", s.speechBusySummary)
         o.put("announceOtherConversations", s.announceOtherConversations)
-        o.put("readOtherNotices", s.readOtherNotices)
+        o.put("readOtherPrivate", s.readOtherPrivate)
         o.put("speechBrief", s.speechBrief)
         o.put("readUnitsInFull", s.readUnitsInFull)
         o.put("flashOnMention", s.flashOnMention)

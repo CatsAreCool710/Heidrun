@@ -169,9 +169,9 @@
     <string name="setting_busy_summary">Drukke gesprekken samenvatten</string>
     <string name="setting_busy_summary_desc">Komen regels sneller binnen dan ze voorgelezen kunnen worden, dan wordt na een stilte een aantal voorgelezen, zoals \"12 berichten meer in #linux\". Vermeldingen worden altijd voorgelezen.</string>
     <string name="setting_announce_other">Vermeldingen uit andere gesprekken aankondigen</string>
-    <string name="setting_announce_other_desc">Zolang Heydrun open is, worden vermeldingen en privéberichten uit gesprekken die je niet bekijkt voorgelezen, zoals \"alice in #rust: hoi\", met hun geluid. Ctrl+Shift+S zegt hoeveel gesprekken ongelezen zijn.</string>
-    <string name="setting_read_other_notices">Mededelingen uit andere gesprekken voorlezen</string>
-    <string name="setting_read_other_notices_desc">Terwijl Heydrun open is, worden mededelingen aan jou, zoals de antwoorden van NickServ, voorgelezen uit gesprekken die je niet bekijkt: de eerste regel van elke reeks. Het mededelingsgeluid speelt hoe dan ook.</string>
+    <string name="setting_announce_other_desc">Zolang Heydrun open is, worden vermeldingen uit gesprekken die je niet bekijkt voorgelezen, zoals \"alice in #rust: hoi\", met hun geluid. Ctrl+Shift+S zegt hoeveel gesprekken ongelezen zijn.</string>
+    <string name="setting_read_other_private">Privéberichten uit andere gesprekken voorlezen</string>
+    <string name="setting_read_other_private_desc">Terwijl Heydrun open is, worden privéberichten en mededelingen aan jou voorgelezen uit gesprekken die je niet bekijkt, zoals \"NickServ privé: …\". Van het antwoord van een dienst wordt per reeks één regel gelezen.</string>
     <string name="setting_typing_alert">Iemand typt</string>
     <string name="setting_typing_alert_desc">Als iemand in een privégesprek naar je begint te typen, terwijl Heydrun open is. Alleen sommige servers en apps sturen dit. Elk gesprek, ook kanalen, kan in zijn instellingen zelf kiezen.</string>
     <string name="setting_speech_brief">Beknopte bewoording</string>

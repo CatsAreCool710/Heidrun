@@ -169,9 +169,9 @@
     <string name="setting_busy_summary">Сводка для оживлённых разговоров</string>
     <string name="setting_busy_summary_desc">Если строки приходят быстрее, чем их можно прочитать, после затишья читается число, например «ещё 12 сообщений в #linux», а не каждая строка. Упоминания читаются всегда.</string>
     <string name="setting_announce_other">Объявлять упоминания из других разговоров</string>
-    <string name="setting_announce_other_desc">Пока Heydrun открыт, читает упоминания и личные сообщения из разговоров, которые вы не смотрите, например «alice в #rust: привет», со звуком. Ctrl+Shift+S говорит, сколько разговоров непрочитано.</string>
-    <string name="setting_read_other_notices">Читать уведомления из других разговоров</string>
-    <string name="setting_read_other_notices_desc">Пока Heydrun открыт, читает адресованные вам уведомления, например ответы NickServ, из разговоров, которые вы не смотрите: первую строку каждой серии. Звук уведомления звучит в любом случае.</string>
+    <string name="setting_announce_other_desc">Пока Heydrun открыт, читает упоминания из разговоров, которые вы не смотрите, например «alice в #rust: привет», со звуком. Ctrl+Shift+S говорит, сколько разговоров непрочитано.</string>
+    <string name="setting_read_other_private">Читать личные сообщения из других разговоров</string>
+    <string name="setting_read_other_private_desc">Пока Heydrun открыт, читает личные сообщения и адресованные вам уведомления из разговоров, которые вы не смотрите, например «NickServ лично: …». Из ответа службы читается одна строка на серию.</string>
     <string name="setting_typing_alert">Кто-то печатает</string>
     <string name="setting_typing_alert_desc">Когда кто-то начинает писать вам в личном разговоре, пока Heydrun открыт. Это отправляют лишь некоторые серверы и приложения. Каждый разговор, и каналы тоже, может выбрать своё в настройках.</string>
     <string name="setting_speech_brief">Краткие формулировки</string>

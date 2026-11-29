@@ -169,9 +169,9 @@
     <string name="setting_busy_summary">Riassumi le conversazioni affollate</string>
     <string name="setting_busy_summary_desc">Quando le righe arrivano più velocemente di quanto si possano leggere, si legge un conteggio quando si calma, come «12 messaggi in più in #linux», invece di ogni riga. Le menzioni sono sempre lette.</string>
     <string name="setting_announce_other">Annuncia le menzioni da altre conversazioni</string>
-    <string name="setting_announce_other_desc">Con Heydrun aperto, legge menzioni e messaggi privati delle conversazioni che non stai guardando, come «alice in #rust: ciao», con il loro suono. Ctrl+Shift+S dice quante conversazioni hanno non letti.</string>
-    <string name="setting_read_other_notices">Leggi gli avvisi da altre conversazioni</string>
-    <string name="setting_read_other_notices_desc">Con Heydrun aperto, legge gli avvisi rivolti a te, come le risposte di NickServ, dalle conversazioni che non stai guardando: la prima riga di ogni raffica. Il suono dell\'avviso viene riprodotto comunque.</string>
+    <string name="setting_announce_other_desc">Con Heydrun aperto, legge le menzioni delle conversazioni che non stai guardando, come «alice in #rust: ciao», con il loro suono. Ctrl+Shift+S dice quante conversazioni hanno non letti.</string>
+    <string name="setting_read_other_private">Leggi i messaggi privati da altre conversazioni</string>
+    <string name="setting_read_other_private_desc">Con Heydrun aperto, legge i messaggi privati e gli avvisi rivolti a te dalle conversazioni che non stai guardando, come «NickServ in privato: …». Della risposta di un servizio si legge una riga per raffica.</string>
     <string name="setting_typing_alert">Qualcuno scrive</string>
     <string name="setting_typing_alert_desc">Quando qualcuno inizia a scriverti in privato, con Heydrun aperto. Solo alcuni server e app lo inviano. Ogni conversazione, anche i canali, può scegliere il proprio nelle impostazioni.</string>
     <string name="setting_speech_brief">Formulazione breve</string>

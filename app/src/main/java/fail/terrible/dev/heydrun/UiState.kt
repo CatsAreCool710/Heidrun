@@ -327,13 +327,13 @@ data class UiSettings(
     val readTopicOnJoin: Boolean = false,
     /** When lines come faster than they can be read, read a count instead; mentions still read. Off by default. */
     val speechBusySummary: Boolean = false,
-    /** While the app is open, read mentions and private messages from conversations not on screen. */
+    /** While the app is open, read mentions from conversations not on screen. */
     val announceOtherConversations: Boolean = false,
     /**
-     * While the app is open, read notices written to you, such as NickServ's answers, from
-     * conversations not on screen: the first line of each burst. Off by default, as irssi-autospeak.
+     * While the app is open, read private messages and notices written to you, such as NickServ's
+     * answers, from conversations not on screen; a service's, the first line of each burst.
      */
-    val readOtherNotices: Boolean = false,
+    val readOtherPrivate: Boolean = false,
     /** Keys chosen for chat actions, by ChatAction id: "ctrl+alt+47", or "" for none. Missing ones use their default. */
     val keyBindings: Map<String, String> = emptyMap(),
     /** The modifier held with the number keys to go to buffers 1 to 20. */

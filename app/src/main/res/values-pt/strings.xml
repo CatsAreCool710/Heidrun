@@ -169,9 +169,9 @@
     <string name="setting_busy_summary">Resumir conversas movimentadas</string>
     <string name="setting_busy_summary_desc">Quando as linhas chegam mais rápido do que podem ser lidas, uma contagem é lida quando acalma, como \"mais 12 mensagens em #linux\", em vez de cada linha. Menções são sempre lidas.</string>
     <string name="setting_announce_other">Anunciar menções de outras conversas</string>
-    <string name="setting_announce_other_desc">Com o Heydrun aberto, lê menções e mensagens privadas de conversas que você não está vendo, como \"alice em #rust: oi\", com o som delas. Ctrl+Shift+S diz quantas conversas têm não lidas.</string>
-    <string name="setting_read_other_notices">Ler avisos de outras conversas</string>
-    <string name="setting_read_other_notices_desc">Com o Heydrun aberto, lê os avisos dirigidos a si, como as respostas do NickServ, das conversas que não está a ver: a primeira linha de cada série. O som de aviso toca de qualquer forma.</string>
+    <string name="setting_announce_other_desc">Com o Heydrun aberto, lê menções de conversas que você não está vendo, como \"alice em #rust: oi\", com o som delas. Ctrl+Shift+S diz quantas conversas têm não lidas.</string>
+    <string name="setting_read_other_private">Ler mensagens privadas de outras conversas</string>
+    <string name="setting_read_other_private_desc">Com o Heydrun aberto, lê as mensagens privadas e os avisos dirigidos a si das conversas que não está a ver, como \"NickServ em privado: …\". Da resposta de um serviço é lida uma linha por série.</string>
     <string name="setting_typing_alert">Alguém digitando</string>
     <string name="setting_typing_alert_desc">Quando alguém começa a digitar para você numa conversa privada, com o Heydrun aberto. Só alguns servidores e apps enviam isso. Cada conversa, inclusive canais, pode escolher o seu nas configurações.</string>
     <string name="setting_speech_brief">Texto breve</string>

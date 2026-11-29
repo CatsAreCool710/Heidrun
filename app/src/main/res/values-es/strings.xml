@@ -169,9 +169,9 @@
     <string name="setting_busy_summary">Resumir conversaciones con mucha actividad</string>
     <string name="setting_busy_summary_desc">Cuando las líneas llegan más rápido de lo que se pueden leer, se lee un recuento al calmarse, como «12 mensajes más en #linux», en lugar de cada línea. Las menciones siempre se leen.</string>
     <string name="setting_announce_other">Anunciar menciones de otras conversaciones</string>
-    <string name="setting_announce_other_desc">Con Heydrun abierto, lee menciones y mensajes privados de conversaciones que no estás viendo, como «alice en #rust: hola», con su sonido. Ctrl+Shift+S dice cuántas conversaciones tienen mensajes sin leer.</string>
-    <string name="setting_read_other_notices">Leer avisos de otras conversaciones</string>
-    <string name="setting_read_other_notices_desc">Con Heydrun abierto, lee los avisos dirigidos a ti, como las respuestas de NickServ, de las conversaciones que no estás mirando: la primera línea de cada tanda. El sonido de aviso suena de todos modos.</string>
+    <string name="setting_announce_other_desc">Con Heydrun abierto, lee menciones de conversaciones que no estás viendo, como «alice en #rust: hola», con su sonido. Ctrl+Shift+S dice cuántas conversaciones tienen mensajes sin leer.</string>
+    <string name="setting_read_other_private">Leer mensajes privados de otras conversaciones</string>
+    <string name="setting_read_other_private_desc">Con Heydrun abierto, lee los mensajes privados y los avisos dirigidos a ti de las conversaciones que no estás mirando, como «NickServ en privado: …». De la respuesta de un servicio se lee una línea por tanda.</string>
     <string name="setting_typing_alert">Alguien escribe</string>
     <string name="setting_typing_alert_desc">Cuando alguien empieza a escribirte en una conversación privada, con Heydrun abierto. Solo algunos servidores y apps lo envían. Cada conversación, también los canales, puede elegir lo suyo en sus ajustes.</string>
     <string name="setting_speech_brief">Redacción breve</string>

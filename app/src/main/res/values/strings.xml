@@ -169,9 +169,9 @@
     <string name="setting_busy_summary">Summarise busy buffers</string>
     <string name="setting_busy_summary_desc">When lines come faster than they can be read, read a count once it quiets down, such as \"12 more messages in #linux\", instead of every line. Mentions are always read.</string>
     <string name="setting_announce_other">Announce mentions from other buffers</string>
-    <string name="setting_announce_other_desc">While Heydrun is open, read mentions and private messages from buffers you aren\'t looking at, such as \"alice in #rust: hi\", with their sound. Ctrl+Shift+S reads how many buffers are unread.</string>
-    <string name="setting_read_other_notices">Read notices from other buffers</string>
-    <string name="setting_read_other_notices_desc">While Heydrun is open, read notices written to you, such as NickServ\'s answers, from buffers you aren\'t looking at: the first line of each burst. They play the notice sound either way.</string>
+    <string name="setting_announce_other_desc">While Heydrun is open, read mentions from buffers you aren\'t looking at, such as \"alice in #rust: hi\", with their sound. Ctrl+Shift+S reads how many buffers are unread.</string>
+    <string name="setting_read_other_private">Read private messages from other buffers</string>
+    <string name="setting_read_other_private_desc">While Heydrun is open, read private messages and notices written to you from buffers you aren\'t looking at, such as \"NickServ privately: …\". A service\'s answer is read one line per burst.</string>
     <string name="setting_typing_alert">Someone typing</string>
     <string name="setting_typing_alert_desc">When someone starts typing to you in a query, while Heydrun is open. Only some servers and apps send this. Each buffer, channels too, can choose its own in its settings.</string>
     <string name="setting_speech_brief">Brief wording</string>

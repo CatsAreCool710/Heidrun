@@ -169,9 +169,9 @@
     <string name="setting_busy_summary">Résumer les conversations chargées</string>
     <string name="setting_busy_summary_desc">Quand les lignes arrivent plus vite qu\'elles ne peuvent être lues, un décompte est lu au calme, comme « 12 messages de plus dans #linux », au lieu de chaque ligne. Les mentions sont toujours lues.</string>
     <string name="setting_announce_other">Annoncer les mentions des autres conversations</string>
-    <string name="setting_announce_other_desc">Quand Heydrun est ouvert, lit les mentions et messages privés des conversations que vous ne regardez pas, comme « alice dans #rust : salut », avec leur son. Ctrl+Shift+S dit combien de conversations ont des non-lus.</string>
-    <string name="setting_read_other_notices">Lire les notices des autres conversations</string>
-    <string name="setting_read_other_notices_desc">Quand Heydrun est ouvert, lit les notices qui vous sont adressées, comme les réponses de NickServ, depuis les conversations que vous ne regardez pas : la première ligne de chaque salve. Le son de notice est joué dans tous les cas.</string>
+    <string name="setting_announce_other_desc">Quand Heydrun est ouvert, lit les mentions des conversations que vous ne regardez pas, comme « alice dans #rust : salut », avec leur son. Ctrl+Shift+S dit combien de conversations ont des non-lus.</string>
+    <string name="setting_read_other_private">Lire les messages privés des autres conversations</string>
+    <string name="setting_read_other_private_desc">Quand Heydrun est ouvert, lit les messages privés et les notices qui vous sont adressées depuis les conversations que vous ne regardez pas, comme « NickServ en privé : … ». De la réponse d\'un service, une ligne par salve est lue.</string>
     <string name="setting_typing_alert">Quelqu\'un écrit</string>
     <string name="setting_typing_alert_desc">Quand quelqu\'un commence à vous écrire en privé, Heydrun ouvert. Seuls certains serveurs et applis l\'envoient. Chaque conversation, salons compris, peut choisir le sien dans ses réglages.</string>
     <string name="setting_speech_brief">Formulation brève</string>

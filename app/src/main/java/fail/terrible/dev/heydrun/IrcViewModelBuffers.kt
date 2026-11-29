@@ -1406,18 +1406,19 @@ internal fun IrcViewModel.append(
     val notificationWillSound = notifyNow && !isError &&
         ((isPrivate && st.settings.notifyOnPrivateMessages) ||
             (!isPrivate && effectiveHighlight && st.settings.notifyOnHighlights && st.settings.playSoundOnHighlight))
-    // Mentions and private messages from conversations not on screen, read while the app is open,
-    // with their sound, when asked for; a conversation set not to read aloud stays quiet. Notices
-    // written to you, such as NickServ's answers, have a switch of their own, and their level; a
-    // service's answer can run to many lines, so only the first of a burst is read.
+    // Mentions, and private messages and notices written to you, from conversations not on screen,
+    // read while the app is open, each when asked for; a conversation set not to read aloud stays
+    // quiet. Notices follow their level, and a service's answer can run to many lines, so only the
+    // first of a burst is read.
     val announceFrom = from ?: noticeFrom
     val serviceNotice = noticeFrom != null && !isPrivate
     val readsFromOther = !dndQuiet && !speechLeftOut && !isActivelyVisible && AppVisibility.isForeground &&
         !isHistory && !staleLive && announceFrom != null && !isFromMe &&
         channelPrefsFor(bufferKey).speech != fail.terrible.dev.heydrun.data.ChannelSpeech.OFF &&
-        if (serviceNotice) readSettings.readOtherNotices && level in readSettings.speechLevels &&
-            firstNoticeOfBurst("$bufferKey|$noticeFrom", nowMs)
-        else readSettings.announceOtherConversations && (effectiveHighlight || isPrivate)
+        if (isPrivate || serviceNotice) readSettings.readOtherPrivate &&
+            (noticeFrom == null || level in readSettings.speechLevels) &&
+            (!serviceNotice || firstNoticeOfBurst("$bufferKey|$noticeFrom", nowMs))
+        else readSettings.announceOtherConversations && effectiveHighlight
     if (readsFromOther) {
         val where = splitKey(bufferKey).second
         // A notice is shown as "* <NickServ> text"; it's read as the text.

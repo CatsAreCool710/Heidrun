@@ -2,39 +2,26 @@
 
 Most of Heydrun's sounds are irssi-sound's (https://git.stormux.org/storm/irssi-sound), by
 Jeremiah Ticket and Storm Dragon, released under the WTFPL, rendered from its SoX commands.
-Connected, disconnected and typing are Heydrun's own, and so are the sounds for events
-irssi-sound has none for: notify list online and offline, invites, being kicked, file and chat
-offers, nick changes and topic changes. Those are in `render_heydrun_sounds.sh`, levelled like
-the rest, nick and topic changes 4 dB quieter as they come often:
+Every other sound is Heydrun's own, made in irssi-sound's style from the same four textures:
+two triangle tones a step apart, as join and part; triangle sweeps layered two octaves up, as
+message and mention; plucked strings in runs through a phaser, as private messages; and pink
+noise through reverb and overdrive, sped up into knocks, as quit and notice. Each event takes
+the texture whose meaning fits it. `render_heydrun_sounds.py` builds SoX's pieces in numpy, so
+it runs without SoX, levels its sounds with levels.py as the rest are (nick, topic and typing
+4 dB quieter, as they come often), and writes every sound's vibration to `HapticPatterns.kt`
+from the same notes, so what you feel follows what you hear:
 
-    sh tools/sounds/render_heydrun_sounds.sh <folder>
-    python tools/sounds/levels.py <folder> apply -14 -1 phone
+    python -m venv venv && venv/bin/pip install numpy scipy
+    venv/bin/python tools/sounds/render_heydrun_sounds.py app/src/main/res/raw
 
-Typing is in the same script; it's levelled
-with nick and topic changes, 4 dB below the rest.
+It stops if two sounds would feel the same.
 
-irssi-sound has one sound for irssi's hilight, which Heydrun keeps for your nick being mentioned.
-A highlight word has Heydrun's own relative of it, two quick rising chirps, made in plain Python
-so it builds without SoX:
-
-    python tools/sounds/render_highlight.py <folder>
-    python tools/sounds/levels.py <folder> apply -14 -1 phone
-
-Reactions are Heydrun's own as well, also plain Python: someone reacting to your message is two
-soft plucked bell tones a fifth apart, rising, and your own reaction one shorter, lower pluck:
-
-    python tools/sounds/render_reactions.py <folder>
-    python tools/sounds/levels.py <folder> apply -14 -1 phone
-
-Twelve sounds come from mIRC With Speech's Default sound pack: op, deop, voice, devoice, banned, locked, netsplit, knock, identify, identified, identify failed and memo. Unpack its installer with innoextract, without running it, then convert and level them:
-
-    python tools/sounds/import_mws_sounds.py <MWS/Sounds/Default> <folder>
-    python tools/sounds/levels.py <folder> apply -14 -1 phone
-
-To rebuild them, with SoX installed:
+To rebuild irssi-sound's, with SoX installed:
 
     sh tools/sounds/render_irssi_sounds.sh app/src/main/res/raw
     python tools/sounds/levels.py app/src/main/res/raw apply -14 -1 phone
+
+then render_heydrun_sounds.py again, as the second levels the whole folder.
 
 The first renders irssi-sound's sounds. Phone speakers play almost nothing below about 400 Hz,
 so the low ones (message, sent, mention, quit) are rendered with their sweep doubled two octaves

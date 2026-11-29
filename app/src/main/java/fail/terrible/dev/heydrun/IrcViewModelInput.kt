@@ -1062,6 +1062,7 @@ private suspend fun IrcViewModel.runSingleInput(
                         removeBuffer(key)
                     }
                 } else {
+                    clearZncQuery(netId, targetName)
                     removeBuffer(key)
                 }
                 return
@@ -1125,6 +1126,7 @@ private suspend fun IrcViewModel.runSingleInput(
                         removeBuffer(key)
                     }
                 } else {
+                    clearZncQuery(targetNet, targetName)
                     removeBuffer(key)
                 }
                 return

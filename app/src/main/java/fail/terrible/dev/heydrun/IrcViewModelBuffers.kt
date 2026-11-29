@@ -792,6 +792,18 @@ internal fun IrcViewModel.renameBufferState(from: String, to: String) {
     }
 }
 
+/**
+ * Closing a query on ZNC clears ZNC's copy of it too, as Textual does, so the next playback
+ * doesn't bring it back. Channels are left to their PART; ZNC's *status and the like, and DCC
+ * chats, aren't queries.
+ */
+internal fun IrcViewModel.clearZncQuery(netId: String, name: String) {
+    val c = runtimes[netId]?.client ?: return
+    if (bouncerOf(netId) != BouncerKind.ZNC || !c.hasCap("znc.in/playback")) return
+    if (name.startsWith("*") || isPseudoBuffer(name) || isDccChatBufferName(name) || isChannelOnNet(netId, name)) return
+    launchLogged { c.zncCommand("*playback", "CLEAR $name") }
+}
+
 internal fun IrcViewModel.removeBuffer(key: String) {
     // If this is a DCC CHAT buffer, close the underlying session.
     val (_, name) = splitKey(key)

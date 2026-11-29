@@ -113,6 +113,9 @@
     <string name="setting_timestamp_format">Zaman biçimi (Java)</string>
     <string name="setting_hide_motd">Bağlantıda MOTD\'yi gizle</string>
     <string name="setting_read_messages_aloud">Mesajları sesli oku</string>
+    <string name="setting_caps_lock_check">Caps Lock denetimi</string>
+    <string name="setting_caps_lock_check_desc">Tamamen büyük harfle bir mesaj gönderdiğinde Heydrun, mIRC With Speech\'in yaptığı gibi Caps Lock\'un açık olup olmadığını sorar.</string>
+    <string name="caps_lock_check">Büyük harfle gönderildi. Caps Lock açık mı?</string>
     <string name="setting_speech_buffers">Sesli okunacak yer</string>
     <string name="speech_buffers_current">Bulunduğun sohbet, diğer ekranlarda da</string>
     <string name="speech_buffers_all">Her sohbet, her satırın nereden geldiğini söyleyerek</string>

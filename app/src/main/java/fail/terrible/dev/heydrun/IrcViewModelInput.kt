@@ -1352,6 +1352,11 @@ private suspend fun IrcViewModel.runSingleInput(
         }
     }
 
+    // All in capitals, as Caps Lock left on writes: said as it goes, as mIRC With Speech asks.
+    if (fromUser && st.settings.capsLockCheck && looksLikeCapsLock(textBody)) {
+        speakNow(appContext.getString(R.string.caps_lock_check))
+    }
+
     // Sending the message ends our typing state for receivers, so no "done" follows it.
     typingDoneJob?.cancel()
     typingDoneJob = null
@@ -1386,6 +1391,15 @@ private suspend fun IrcViewModel.runSingleInput(
             append(currentKey, from = myNick, text = chunk, isLocal = true, encryption = sendEncryption)
         }
     }
+}
+
+/**
+ * Whether [text] looks typed with Caps Lock on: at least five letters, every one a capital. Scripts
+ * without capitals, such as Chinese, never do.
+ */
+internal fun looksLikeCapsLock(text: String): Boolean {
+    val letters = stripIrcFormatting(text).filter { it.isLetter() }
+    return letters.length >= 5 && letters.all { it.isUpperCase() }
 }
 
 /**

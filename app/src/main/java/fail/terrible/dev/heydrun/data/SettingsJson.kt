@@ -217,6 +217,7 @@ internal object SettingsJson {
                 }.getOrDefault(fail.terrible.dev.heydrun.VibrateIntensity.MEDIUM),
                 appSoundsEnabled = o.optBoolean("appSoundsEnabled", false),
                 appSoundsInBackground = o.optBoolean("appSoundsInBackground", false),
+                capsLockCheck = o.optBoolean("capsLockCheck", true),
                 speechBuffers = runCatching { fail.terrible.dev.heydrun.BufferSounds.valueOf(o.optString("speechBuffers", "ON_SCREEN")) }
                     .getOrDefault(fail.terrible.dev.heydrun.BufferSounds.ON_SCREEN),
                 bufferSounds = runCatching { fail.terrible.dev.heydrun.BufferSounds.valueOf(o.optString("bufferSounds", "ON_SCREEN")) }
@@ -441,6 +442,7 @@ internal object SettingsJson {
         o.put("appSoundsInBackground", s.appSoundsInBackground)
         o.put("bufferSounds", s.bufferSounds.name)
         o.put("speechBuffers", s.speechBuffers.name)
+        o.put("capsLockCheck", s.capsLockCheck)
         o.put("appSoundsOff", JSONArray(s.appSoundsOff.sorted()))
         o.put("appHapticsOff", JSONArray(s.appHapticsOff.sorted()))
         o.put("mentionSoundInView", s.mentionSoundInView)

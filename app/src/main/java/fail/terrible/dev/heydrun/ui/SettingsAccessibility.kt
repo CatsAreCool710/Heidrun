@@ -242,6 +242,11 @@ item(key = "typing_alert") {
         Text(stringResource(R.string.setting_typing_alert_desc), style = MaterialTheme.typography.bodySmall)
     }
 }
+item(key = "caps_lock_check") {
+    SettingToggle(stringResource(R.string.setting_caps_lock_check), s.capsLockCheck, description = stringResource(R.string.setting_caps_lock_check_desc)) {
+        onUpdate { copy(capsLockCheck = !capsLockCheck) }
+    }
+}
 item(key = "scripts_speak") {
     SettingToggle(stringResource(R.string.setting_scripts_speak), s.scriptsCanSpeak, description = stringResource(R.string.setting_scripts_speak_desc)) {
         onUpdate { copy(scriptsCanSpeak = !scriptsCanSpeak) }

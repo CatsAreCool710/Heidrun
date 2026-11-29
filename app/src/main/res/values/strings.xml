@@ -113,6 +113,9 @@
     <string name="setting_timestamp_format">Timestamp format (Java)</string>
     <string name="setting_hide_motd">Hide MOTD on connect</string>
     <string name="setting_read_messages_aloud">Read messages aloud</string>
+    <string name="setting_caps_lock_check">Caps Lock check</string>
+    <string name="setting_caps_lock_check_desc">When you send a message all in capitals, Heydrun asks whether Caps Lock is on, as mIRC With Speech did.</string>
+    <string name="caps_lock_check">Sent in capitals. Is Caps Lock on?</string>
     <string name="setting_speech_buffers">Read aloud from</string>
     <string name="speech_buffers_current">The buffer you\'re in, even on other screens</string>
     <string name="speech_buffers_all">Every buffer, saying where each line is from</string>

@@ -113,6 +113,9 @@
     <string name="setting_timestamp_format">تنسيق الوقت (Java)</string>
     <string name="setting_hide_motd">إخفاء MOTD عند الاتصال</string>
     <string name="setting_read_messages_aloud">قراءة الرسائل بصوت عالٍ</string>
+    <string name="setting_caps_lock_check">التحقق من Caps Lock</string>
+    <string name="setting_caps_lock_check_desc">عندما ترسل رسالة كلها بأحرف كبيرة، يسألك Heydrun إن كان Caps Lock مفعّلًا، كما كان يفعل mIRC With Speech.</string>
+    <string name="caps_lock_check">أُرسلت بأحرف كبيرة. هل Caps Lock مفعّل؟</string>
     <string name="setting_speech_buffers">القراءة بصوت عالٍ من</string>
     <string name="speech_buffers_current">المحادثة التي أنت فيها، حتى في الشاشات الأخرى</string>
     <string name="speech_buffers_all">كل المحادثات، مع ذكر مصدر كل سطر</string>

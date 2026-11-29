@@ -113,6 +113,9 @@
     <string name="setting_timestamp_format">Format d\'heure (Java)</string>
     <string name="setting_hide_motd">Masquer le MOTD à la connexion</string>
     <string name="setting_read_messages_aloud">Lire les messages à voix haute</string>
+    <string name="setting_caps_lock_check">Vérifier le verrouillage majuscules</string>
+    <string name="setting_caps_lock_check_desc">Quand vous envoyez un message tout en majuscules, Heydrun demande si le verrouillage majuscules est activé, comme le faisait mIRC With Speech.</string>
+    <string name="caps_lock_check">Envoyé en majuscules. Le verrouillage majuscules est-il activé ?</string>
     <string name="setting_speech_buffers">Lire à voix haute depuis</string>
     <string name="speech_buffers_current">La conversation où vous êtes, même sur d\'autres écrans</string>
     <string name="speech_buffers_all">Toutes les conversations, en disant d\'où vient chaque ligne</string>

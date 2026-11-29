@@ -485,6 +485,8 @@ data class UiSettings(
      * not on screen say where they're from. The one on screen by default.
      */
     val speechBuffers: BufferSounds = BufferSounds.ON_SCREEN,
+    /** Say "Is Caps Lock on?" after a message sent all in capitals, as mIRC With Speech asks. On by default. */
+    val capsLockCheck: Boolean = true,
     /** [AppSound.toggle]s turned off. Kept as the ones off, so a new sound starts on. */
     val appSoundsOff: Set<String> = emptySet(),
     /**

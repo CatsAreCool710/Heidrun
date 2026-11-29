@@ -59,6 +59,17 @@ class ServiceSoundsTest {
     }
 
     @Test
+    fun capitalsAloneLookLikeCapsLock() {
+        assertTrue(looksLikeCapsLock("HELLO EVERYONE"))
+        assertTrue(looksLikeCapsLock("\u0002WHERE ARE YOU?\u0002"))
+        assertFalse(looksLikeCapsLock("Hello everyone"))
+        assertFalse(looksLikeCapsLock("OK"))
+        assertFalse(looksLikeCapsLock("NASA and ESA"))
+        assertFalse(looksLikeCapsLock("你好你好你好"))
+        assertFalse(looksLikeCapsLock("12345 !!!"))
+    }
+
+    @Test
     fun aNetsplitsQuitReasonNamesTwoServers() {
         assertTrue(isNetsplitReason("tantalum.libera.chat zirconium.libera.chat"))
         assertTrue(isNetsplitReason("*.net *.split"))

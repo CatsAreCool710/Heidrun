@@ -113,6 +113,9 @@
     <string name="setting_timestamp_format">Tijdstempelopmaak (Java)</string>
     <string name="setting_hide_motd">MOTD verbergen bij verbinding</string>
     <string name="setting_read_messages_aloud">Berichten voorlezen</string>
+    <string name="setting_caps_lock_check">Caps Lock controleren</string>
+    <string name="setting_caps_lock_check_desc">Als je een bericht helemaal in hoofdletters stuurt, vraagt Heydrun of Caps Lock aan staat, zoals mIRC With Speech deed.</string>
+    <string name="caps_lock_check">In hoofdletters verstuurd. Staat Caps Lock aan?</string>
     <string name="setting_speech_buffers">Voorlezen uit</string>
     <string name="speech_buffers_current">Het gesprek waarin je bent, ook op andere schermen</string>
     <string name="speech_buffers_all">Elk gesprek, met waar elke regel vandaan komt</string>

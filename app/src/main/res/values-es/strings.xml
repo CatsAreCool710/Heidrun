@@ -113,6 +113,9 @@
     <string name="setting_timestamp_format">Formato de hora (Java)</string>
     <string name="setting_hide_motd">Ocultar MOTD al conectar</string>
     <string name="setting_read_messages_aloud">Leer los mensajes en voz alta</string>
+    <string name="setting_caps_lock_check">Comprobar Bloq Mayús</string>
+    <string name="setting_caps_lock_check_desc">Cuando envías un mensaje todo en mayúsculas, Heydrun pregunta si Bloq Mayús está activado, como hacía mIRC With Speech.</string>
+    <string name="caps_lock_check">Enviado en mayúsculas. ¿Está activado Bloq Mayús?</string>
     <string name="setting_speech_buffers">Leer en voz alta de</string>
     <string name="speech_buffers_current">La conversación en la que estás, también en otras pantallas</string>
     <string name="speech_buffers_all">Todas las conversaciones, diciendo de dónde es cada línea</string>

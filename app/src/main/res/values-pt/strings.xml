@@ -113,6 +113,9 @@
     <string name="setting_timestamp_format">Formato de hora (Java)</string>
     <string name="setting_hide_motd">Ocultar MOTD ao conectar</string>
     <string name="setting_read_messages_aloud">Ler mensagens em voz alta</string>
+    <string name="setting_caps_lock_check">Verificar Caps Lock</string>
+    <string name="setting_caps_lock_check_desc">Quando envia uma mensagem toda em maiúsculas, o Heydrun pergunta se o Caps Lock está ligado, como fazia o mIRC With Speech.</string>
+    <string name="caps_lock_check">Enviado em maiúsculas. O Caps Lock está ligado?</string>
     <string name="setting_speech_buffers">Ler em voz alta de</string>
     <string name="speech_buffers_current">A conversa em que está, mesmo noutros ecrãs</string>
     <string name="speech_buffers_all">Todas as conversas, dizendo de onde vem cada linha</string>

@@ -113,6 +113,9 @@
     <string name="setting_timestamp_format">タイムスタンプ形式 (Java)</string>
     <string name="setting_hide_motd">接続時にMOTDを非表示</string>
     <string name="setting_read_messages_aloud">メッセージを読み上げる</string>
+    <string name="setting_caps_lock_check">Caps Lock の確認</string>
+    <string name="setting_caps_lock_check_desc">すべて大文字のメッセージを送ると、mIRC With Speech と同じように Caps Lock がオンか確認します。</string>
+    <string name="caps_lock_check">大文字で送信しました。Caps Lock がオンになっていませんか？</string>
     <string name="setting_speech_buffers">読み上げる会話</string>
     <string name="speech_buffers_current">今いる会話（他の画面でも）</string>
     <string name="speech_buffers_all">すべての会話（各行の出どころを読み上げ）</string>

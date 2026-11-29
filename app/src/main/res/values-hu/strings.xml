@@ -113,6 +113,9 @@
     <string name="setting_timestamp_format">Időbélyeg formátum (Java)</string>
     <string name="setting_hide_motd">MOTD elrejtése kapcsolódáskor</string>
     <string name="setting_read_messages_aloud">Üzenetek felolvasása</string>
+    <string name="setting_caps_lock_check">Caps Lock ellenőrzése</string>
+    <string name="setting_caps_lock_check_desc">Ha csupa nagybetűs üzenetet küldesz, a Heydrun megkérdezi, be van-e kapcsolva a Caps Lock, ahogy a mIRC With Speech tette.</string>
+    <string name="caps_lock_check">Nagybetűvel küldve. Be van kapcsolva a Caps Lock?</string>
     <string name="setting_speech_buffers">Felolvasás innen</string>
     <string name="speech_buffers_current">Az a beszélgetés, amelyikben vagy, más képernyőkön is</string>
     <string name="speech_buffers_all">Minden beszélgetés, megmondva, honnan jön a sor</string>

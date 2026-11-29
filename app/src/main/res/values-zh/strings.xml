@@ -113,6 +113,9 @@
     <string name="setting_timestamp_format">时间格式 (Java)</string>
     <string name="setting_hide_motd">连接时隐藏 MOTD</string>
     <string name="setting_read_messages_aloud">朗读消息</string>
+    <string name="setting_caps_lock_check">大写锁定检查</string>
+    <string name="setting_caps_lock_check_desc">当你发送全部大写的消息时，Heydrun 会像 mIRC With Speech 那样询问大写锁定是否打开。</string>
+    <string name="caps_lock_check">已用大写发送。大写锁定是否打开？</string>
     <string name="setting_speech_buffers">朗读来源</string>
     <string name="speech_buffers_current">你所在的对话（在其他屏幕上也算）</string>
     <string name="speech_buffers_all">所有对话（说明每行来自哪里）</string>

@@ -113,6 +113,9 @@
     <string name="setting_timestamp_format">Формат позначки часу (Java)</string>
     <string name="setting_hide_motd">Приховувати MOTD під час підключення</string>
     <string name="setting_read_messages_aloud">Читати повідомлення вголос</string>
+    <string name="setting_caps_lock_check">Перевірка Caps Lock</string>
+    <string name="setting_caps_lock_check_desc">Якщо ви надішлете повідомлення лише великими літерами, Heydrun запитає, чи не ввімкнено Caps Lock, як це робив mIRC With Speech.</string>
+    <string name="caps_lock_check">Надіслано великими літерами. Чи не ввімкнено Caps Lock?</string>
     <string name="setting_speech_buffers">Читати вголос з</string>
     <string name="speech_buffers_current">Розмова, у якій ви є, навіть на інших екранах</string>
     <string name="speech_buffers_all">Усі розмови, з указанням, звідки кожен рядок</string>

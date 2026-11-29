@@ -25,6 +25,7 @@ All notable changes to Heydrun are documented here, including HexDroid's history
 
 
 ### Fixed
+- An invite while Heydrun was open only added a line to the server buffer, so someone in a channel saw nothing. It now shows in the buffer you're in too, as in HexChat and irssi, with Show invites in the buffer you're in, and notifies with its Join button, with While you're using Heydrun; both are on by default.
 - Exit could end Heydrun before your quit message was sent; it now waits for every network's, up to two seconds.
 - Part message, in Settings, IRC, was never sent; `/part` without a reason and closing a channel now send it.
 - Notices and your own, being opped and voiced, and other pairs vibrated alike, differing only in strength: every event's vibration now has its own shape and follows its sound, notice four quick clicks like its machine-gun bursts. The file and chat offer has a sound of its own, no longer close to a join's, and someone quitting sounds cleaner on a phone speaker, quieter as in irssi-sound.

@@ -125,7 +125,8 @@ Heydrun's own Do not disturb, at the top of Notifications. It's separate from An
 - **Notify for every message**, in **Channel settings**: every message in that channel notifies, not only mentions, in its own Channel messages category with the message sound. Muting the channel still silences it.
 - **Notify list**: a notification when someone on a network's notify list comes online or goes offline. Add people with `/notify nick`. It works on every server: by MONITOR where the server offers it, otherwise WATCH, otherwise by asking once a minute (ISON), so there someone may show as online up to a minute late.
 - **Conversation bubbles**: message notifications can open the conversation as a floating bubble.
-- **While you're using Heydrun**: on by default. Mentions and private messages in other buffers notify you while Heydrun is open too, posted silently while the app plays the sound. Off, you only hear the sound until you leave the app.
+- **While you're using Heydrun**: on by default. Mentions and private messages in other buffers, and invites, notify you while Heydrun is open too, posted silently while the app plays the sound. Off, you only hear the sound until you leave the app.
+- **Show invites in the buffer you're in**: on by default. An invite to a channel shows in the buffer on screen too, as HexChat and irssi show it in the window you're in, not only in the server buffer.
 
 ### Sound
 

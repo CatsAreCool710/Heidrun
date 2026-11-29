@@ -96,7 +96,7 @@ data class BufferLog(
             return Insert.Duplicate(base.remembering(msg.msgId, sig))
         }
 
-        val placed = place(messages, msg, origin, floorMs)
+        val placed = place(messages, msg, origin, floorMs, nowMs)
         return Insert.Added(
             copy(
                 messages = placed,
@@ -385,10 +385,12 @@ data class BufferLog(
         const val OWN_SIGNATURE_SKEW_SECONDS = 60L
 
         /**
-         * How far out of order a live message may be and still keep its arrival position.
-         * Reordering ordinary clock jitter would make lines jump around for no benefit.
+         * How far in the past a live message may be stamped, by the device's clock, and still
+         * keep its arrival position. Measured from now, not from the newest line: our own lines
+         * carry the device's time and others' the server's, and a server clock a minute behind
+         * would otherwise slide every reply above the lines we just sent.
          */
-        const val LIVE_REORDER_TOLERANCE_MS = 30_000L
+        const val LIVE_KEEP_ARRIVAL_MS = 10 * 60_000L
 
         /**
          * How far in the past a message must be stamped before it is treated as a possible
@@ -451,11 +453,12 @@ data class BufferLog(
             msg: UiMessage,
             origin: MessageOrigin,
             floorMs: Long? = null,
+            nowMs: Long = System.currentTimeMillis(),
         ): PersistentList<UiMessage> {
             if (list.isEmpty()) return list.adding(msg)
             val newest = list[list.size - 1].timeMs
             if (msg.timeMs >= newest) return list.adding(msg)
-            if (origin == MessageOrigin.LIVE && msg.timeMs > newest - LIVE_REORDER_TOLERANCE_MS) {
+            if (origin == MessageOrigin.LIVE && msg.timeMs > nowMs - LIVE_KEEP_ARRIVAL_MS) {
                 return list.adding(msg)
             }
             val floor = floorMs ?: Long.MIN_VALUE

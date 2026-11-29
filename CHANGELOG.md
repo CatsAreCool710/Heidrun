@@ -18,6 +18,9 @@ All notable changes to Heydrun are documented here, including HexDroid's history
 - Sounds for messages and events, in Settings, In-app sounds: the buffer on screen, as before; the buffer you're in, even in the background; or every buffer, as irssi-sound and AdiIRC play them.
 
 
+### Fixed
+- Messages you send no longer stay at the bottom of a channel while replies collect above them, on a server whose clock runs behind: a live line keeps the place it arrived in.
+
 ## [1.8.2] 2026-11-28
 ### Heydrun
 - Heydrun has a support channel, #heydrun on irc.stormux.org. Stormux, first in the network list, joins it for you; the intro tour has a Need help? step pointing to it, which offers to add Stormux back if you removed it; and About has Join the support channel.

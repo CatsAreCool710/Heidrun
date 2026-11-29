@@ -88,6 +88,15 @@ internal fun IrcViewModel.alert(
         ) {
             speakNow(if (text.isBlank()) title else "$title. $text")
         }
+        // An invite while Heydrun is open has nothing to show it but a line in the server buffer
+        // and a sound that's off by default, so it notifies as mentions do with While you're
+        // using Heydrun on, its Join button there; silent when the in-app sound just played.
+        if (event in NOTIFIED_WHILE_OPEN && s.notifyWhileOpen && s.notificationsEnabled && !dndOn(s.dndUntilMs) &&
+            (buffer == null || !isBufferMuted(bufKey(netId, buffer)))
+        ) {
+            val played = inAppSound && s.appSoundsEnabled && event.sound?.let { it.toggle !in s.appSoundsOff } == true
+            runCatching { notifier.notifyAlert(event, netId, buffer, title, text, key, join, silent = played) }
+        }
         return
     }
     if (!_state.value.settings.notificationsEnabled) return
@@ -97,6 +106,9 @@ internal fun IrcViewModel.alert(
     if (ownSound) event.sound?.let { playAppSound(it, detail) }
     runCatching { notifier.notifyAlert(event, netId, buffer, title, text, key, join, silent = ownSound) }
 }
+
+/** Alerts that notify while Heydrun is open too, with While you're using Heydrun on. */
+private val NOTIFIED_WHILE_OPEN = setOf(AlertEvent.INVITED)
 
 /** Alerts said aloud while Heydrun is open; connection, login and reaction alerts say themselves. */
 private val ANNOUNCED_ALERTS = setOf(

@@ -968,6 +968,7 @@
     <string name="network_service_auth_label">Szolgáltatás hitelesítési parancs</string>
     <string name="network_service_auth_hint">pl. /msg NickServ IDENTIFY jelszó</string>
     <string name="network_commands_hint">Soronként egy parancs. Majd fűzd hozzá a sorhoz: ;wait N egy N másodperces szünethez, pl. /msg NickServ identify jelszó ;wait 3</string>
+    <string name="network_commands_vars">A változók, például a $model, kitöltődnek, kivéve a bejelentkező sorokban.</string>
     <string name="network_no_network_selected">Nincs választott hálózat</string>
     <string name="network_undo_remove">Törlés visszavonása</string>
 

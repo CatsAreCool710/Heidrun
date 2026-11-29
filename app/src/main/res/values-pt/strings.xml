@@ -968,6 +968,7 @@
     <string name="network_service_auth_label">Comando de autenticação de serviço</string>
     <string name="network_service_auth_hint">ex. /msg NickServ IDENTIFY palavra-passe</string>
     <string name="network_commands_hint">Um comando por linha. Adicione ;wait N para aguardar N segundos, ex. /msg NickServ identify pass ;wait 3</string>
+    <string name="network_commands_vars">Variáveis como $model são preenchidas, exceto nas linhas que fazem login.</string>
     <string name="network_no_network_selected">Nenhuma rede selecionada</string>
     <string name="network_undo_remove">Desfazer remoção</string>
 

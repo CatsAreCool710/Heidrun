@@ -968,6 +968,7 @@
     <string name="network_service_auth_label">Dienst-Authentifizierungsbefehl</string>
     <string name="network_service_auth_hint">z. B. /msg NickServ IDENTIFY passwort</string>
     <string name="network_commands_hint">Ein Befehl pro Zeile. Hänge ;wait N an, um nach dieser Zeile N Sekunden zu pausieren, z. B. /msg NickServ identify pass ;wait 3</string>
+    <string name="network_commands_vars">Variablen wie $model werden eingesetzt, außer in Zeilen, die anmelden.</string>
     <string name="network_no_network_selected">Kein Netzwerk ausgewählt</string>
     <string name="network_undo_remove">Entfernen rückgängig machen</string>
 

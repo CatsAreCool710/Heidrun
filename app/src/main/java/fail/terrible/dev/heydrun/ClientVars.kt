@@ -20,7 +20,7 @@ package fail.terrible.dev.heydrun
 
 /**
  * The named variables Heydrun fills in, as irssi's expandos are: in your own CTCP replies, your
- * quit, part and away messages, and aliases. irssi's single letters come too: $J the version
+ * quit, part and away messages, aliases, and Post-connect commands. irssi's single letters come too: $J the version
  * ($j as well), $N the nick, $Y the real name and $Z the time. Each is read only when a message
  * uses it, and none needs a permission Heydrun doesn't already have.
  */
@@ -39,6 +39,16 @@ internal val CLIENT_VAR_NAMES = listOf(
 
 // Named ones only as whole words, so "$devices" stays as written.
 private val CLIENT_VAR = Regex("""\$(\$|(?:""" + CLIENT_VAR_NAMES.joinToString("|") + """)(?![A-Za-z0-9_])|[JjNYZ])""")
+
+// A Post-connect line that logs in: IDENTIFY, LOGIN, AUTH or PASS as a word.
+private val LOGIN_LINE = Regex("""\b(?:IDENTIFY|LOGIN|AUTH|PASS)\b""", RegexOption.IGNORE_CASE)
+
+/**
+ * A Post-connect command with its variables filled in, as in a quit message; a line that logs in
+ * is sent as written, so a password with $ in it isn't changed.
+ */
+internal fun performLineVars(line: String, lookup: (String) -> String?): String =
+    if (LOGIN_LINE.containsMatchIn(line)) line else expandClientVars(line, lookup)
 
 /**
  * [template] with its variables filled in from [lookup], which is asked only for those it has:

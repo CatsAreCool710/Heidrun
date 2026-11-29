@@ -968,6 +968,7 @@
     <string name="network_service_auth_label">Servis kimlik doğrulama komutu</string>
     <string name="network_service_auth_hint">ör. /msg NickServ IDENTIFY şifre</string>
     <string name="network_commands_hint">Satır başına bir komut. N saniye beklemek için ;wait N ekleyin, örn. /msg NickServ identify pass ;wait 3</string>
+    <string name="network_commands_vars">$model gibi değişkenler doldurulur, oturum açan satırlar hariç.</string>
     <string name="network_no_network_selected">Ağ seçilmedi</string>
     <string name="network_undo_remove">Kaldırmayı geri al</string>
 

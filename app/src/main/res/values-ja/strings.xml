@@ -968,6 +968,7 @@
     <string name="network_service_auth_label">サービス認証コマンド</string>
     <string name="network_service_auth_hint">例: /msg NickServ IDENTIFY パスワード</string>
     <string name="network_commands_hint">1行に1コマンド。;wait N を末尾に付けるとN秒待機します。例: /msg NickServ identify pass ;wait 3</string>
+    <string name="network_commands_vars">$model などの変数は埋め込まれます。ログインする行は除きます。</string>
     <string name="network_no_network_selected">ネットワークが選択されていません</string>
     <string name="network_undo_remove">削除を元に戻す</string>
 

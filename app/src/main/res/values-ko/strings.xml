@@ -968,6 +968,7 @@
     <string name="network_service_auth_label">서비스 인증 명령</string>
     <string name="network_service_auth_hint">예: /msg NickServ IDENTIFY 비밀번호</string>
     <string name="network_commands_hint">한 줄에 명령어 하나. ;wait N을 추가하면 N초 대기합니다. 예: /msg NickServ identify pass ;wait 3</string>
+    <string name="network_commands_vars">$model 같은 변수는 채워지며, 로그인하는 줄은 예외입니다.</string>
     <string name="network_no_network_selected">선택된 네트워크 없음</string>
     <string name="network_undo_remove">제거 취소</string>
 

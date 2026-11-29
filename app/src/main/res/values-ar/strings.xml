@@ -968,6 +968,7 @@
     <string name="network_service_auth_label">أمر مصادقة الخدمة</string>
     <string name="network_service_auth_hint">مثال: /msg NickServ IDENTIFY كلمة_المرور</string>
     <string name="network_commands_hint">سطر واحد لكل أمر. أضف ;wait N للانتظار N ثانية، مثلاً: /msg NickServ identify pass ;wait 3</string>
+    <string name="network_commands_vars">تُملأ المتغيرات مثل $model، إلا في أسطر تسجيل الدخول.</string>
     <string name="network_no_network_selected">لم يتم اختيار شبكة</string>
     <string name="network_undo_remove">التراجع عن الإزالة</string>
 

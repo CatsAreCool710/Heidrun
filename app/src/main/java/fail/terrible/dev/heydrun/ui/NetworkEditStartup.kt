@@ -132,7 +132,7 @@ internal fun ColumnScope.PostCommandsSection(
             value = autoCommandsText,
             onValueChange = { autoCommandsText = it },
             label = stringResource(R.string.network_section_postcmds),
-            hint = stringResource(R.string.network_commands_hint),
+            hint = stringResource(R.string.network_commands_hint) + " " + stringResource(R.string.network_commands_vars),
             singleLine = false,
             minLines = 3,
         )

@@ -991,8 +991,11 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                                     val waitMatch = waitRegex.find(rawLine)
                                     val waitMs = waitMatch?.groupValues?.get(1)?.toLongOrNull()
                                         ?.coerceIn(1L, 300L)?.times(1000L) ?: 0L
-                                    val cmd = if (waitMatch != null) rawLine.substring(0, waitMatch.range.first).trim()
+                                    val typed = if (waitMatch != null) rawLine.substring(0, waitMatch.range.first).trim()
                                               else rawLine
+                                    // Variables filled in, as in quit messages, except in a line that logs in,
+                                    // whose password may have a $ in it.
+                                    val cmd = performLineVars(typed) { rt.client.clientVar(it) }
 
                                     if (cmd.isNotEmpty()) {
                                         if (cmd.startsWith("/")) {

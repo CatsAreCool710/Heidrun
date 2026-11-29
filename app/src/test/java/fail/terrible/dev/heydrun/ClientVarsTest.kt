@@ -56,4 +56,11 @@ class ClientVarsTest {
         assertEquals(listOf("model"), asked)
         assertTrue("gpu" !in asked)
     }
+
+    @Test
+    fun postConnectLinesFillVariablesButNotLogins() {
+        assertEquals("/me is on a SM-F776U1", performLineVars("/me is on a \$model", ::lookup))
+        assertEquals("/msg NickServ IDENTIFY pa\$\$Nword", performLineVars("/msg NickServ IDENTIFY pa\$\$Nword", ::lookup))
+        assertEquals("PASS se\$model", performLineVars("PASS se\$model", ::lookup))
+    }
 }

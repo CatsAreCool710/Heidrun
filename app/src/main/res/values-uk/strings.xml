@@ -968,6 +968,7 @@
     <string name="network_service_auth_label">Команда автентифікації в сервісах</string>
     <string name="network_service_auth_hint">напр., /msg NickServ IDENTIFY password</string>
     <string name="network_commands_hint">Одна команда в рядку. Додайте ;wait N, щоб зробити паузу N секунд після цього рядка, напр. /msg NickServ identify pass ;wait 3</string>
+    <string name="network_commands_vars">Змінні на кшталт $model підставляються, крім рядків входу.</string>
     <string name="network_no_network_selected">Мережу не вибрано</string>
     <string name="network_undo_remove">Скасувати видалення</string>
 

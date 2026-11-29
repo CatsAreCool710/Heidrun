@@ -751,6 +751,12 @@ data class NetworkProfile(
     val notifyOnErrors: Boolean = false,
 
     /**
+     * What this network reads aloud, for its buffers without a choice of their own: all
+     * messages, only mentions, or nothing. Null follows the app setting.
+     */
+    val speech: ChannelSpeech? = null,
+
+    /**
      * Sender masks that never highlight or notify on this network; their messages still appear.
      * Each entry matches the nick case-insensitively as a plain nick, an IRC glob (`*`, `?`) or a
      * /regex/. Invalid regexes are ignored.

@@ -1384,7 +1384,7 @@ internal fun IrcViewModel.append(
     val levelRead = effectiveHighlight || level in readSettings.speechLevels ||
         (speechKind == "topicjoin" && readSettings.readTopicOnJoin)
     // A conversation's own Read aloud choice overrides the app-wide one.
-    val speaks = isConnAlert || isCommandResult || when (channelPrefsFor(bufferKey).speech) {
+    val speaks = isConnAlert || isCommandResult || when (speechChoiceFor(bufferKey)) {
         null -> readsAloud(readSettings, isFromMe, false, levelRead)
         fail.terrible.dev.heydrun.data.ChannelSpeech.ALL -> readsAloud(readSettings.copy(readMessagesAloud = true), isFromMe, false, levelRead)
         fail.terrible.dev.heydrun.data.ChannelSpeech.MENTIONS -> !isFromMe && (effectiveHighlight || isPrivate)
@@ -1438,7 +1438,7 @@ internal fun IrcViewModel.append(
     val readsFromOther = !(speechHere && speaks) &&
         !dndQuiet && !speechLeftOut && !isActivelyVisible && AppVisibility.isForeground &&
         !isHistory && !staleLive && announceFrom != null && !isFromMe &&
-        channelPrefsFor(bufferKey).speech != fail.terrible.dev.heydrun.data.ChannelSpeech.OFF &&
+        speechChoiceFor(bufferKey) != fail.terrible.dev.heydrun.data.ChannelSpeech.OFF &&
         if (isPrivate || serviceNotice) readSettings.readOtherPrivate &&
             (noticeFrom == null || level in readSettings.speechLevels) &&
             (!serviceNotice || firstNoticeOfBurst("$bufferKey|$noticeFrom", nowMs))
@@ -1463,7 +1463,7 @@ internal fun IrcViewModel.append(
         AppVisibility.isForeground && !isHistory && !staleLive &&
         !bufferName.startsWith("*") && !isPseudoBuffer(bufferName) && !isDccChatBufferName(bufferName) &&
         !isChannelOnNet(splitKey(bufferKey).first, bufferName) &&
-        channelPrefsFor(bufferKey).speech != fail.terrible.dev.heydrun.data.ChannelSpeech.OFF
+        speechChoiceFor(bufferKey) != fail.terrible.dev.heydrun.data.ChannelSpeech.OFF
     ) {
         announceForScreenReader(appContext.getString(R.string.announce_new_private, bufferName))
     }

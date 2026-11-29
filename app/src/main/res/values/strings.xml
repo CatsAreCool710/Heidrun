@@ -1054,6 +1054,8 @@
     <string name="network_section_notifications">Notifications</string>
     <string name="network_notify_errors_label">Notify on errors</string>
     <string name="network_notify_errors_desc">Show a notification for server and connection errors. Off by default; transient reconnects never notify.</string>
+    <string name="network_speech">Read aloud on this network</string>
+    <string name="network_speech_desc">What this network\'s buffers read aloud, unless a buffer has its own choice in its settings. Off quiets the whole network at once.</string>
     <string name="network_highlight_ignore_label">Mute highlights from</string>
     <string name="network_highlight_ignore_hint">Such as GitHub, *-bot or /^(travis|circleci)/, one per line</string>
     <string name="network_highlight_ignore_desc">One sender per line whose messages should never highlight or notify. Use a plain nick, an IRC wildcard (* and ?), or a regular expression wrapped in /slashes/. Messages still appear in their channel.</string>

@@ -640,6 +640,8 @@ internal object SettingsJson {
                         } ?: emptyList(),
     
                         notifyOnErrors = o.optBoolean("notifyOnErrors", false),
+                        speech = o.optString("speech", "").takeIf { it.isNotEmpty() }
+                            ?.let { runCatching { ChannelSpeech.valueOf(it) }.getOrNull() },
                         highlightIgnoreMasks = o.optJSONArray("highlightIgnoreMasks")?.let { hm ->
                             (0 until hm.length()).mapNotNull { j ->
                                 hm.optString(j)?.trim()?.takeIf { it.isNotBlank() }
@@ -789,6 +791,7 @@ internal object SettingsJson {
             o.put("dccAutoAccept", JSONArray(n.dccAutoAcceptNicks))
             if (n.notifyList.isNotEmpty()) o.put("notifyList", JSONArray(n.notifyList))
             o.put("notifyOnErrors", n.notifyOnErrors)
+            n.speech?.let { o.put("speech", it.name) }
             if (n.highlightIgnoreMasks.isNotEmpty()) {
                 o.put("highlightIgnoreMasks", JSONArray(n.highlightIgnoreMasks))
             }

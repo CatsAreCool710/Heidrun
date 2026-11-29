@@ -1066,6 +1066,8 @@
     <string name="network_section_notifications">Powiadomienia</string>
     <string name="network_notify_errors_label">Powiadamiaj o błędach</string>
     <string name="network_notify_errors_desc">Pokazuje powiadomienie o błędach serwera i połączenia. Domyślnie wyłączone; chwilowe ponowne połączenia nigdy nie powiadamiają.</string>
+    <string name="network_speech">Czytanie na głos w tej sieci</string>
+    <string name="network_speech_desc">Co czytają na głos rozmowy w tej sieci, chyba że rozmowa ma własny wybór w ustawieniach. Wyłączenie wycisza od razu całą sieć.</string>
     <string name="network_highlight_ignore_label">Wycisz podświetlenia od</string>
     <string name="network_highlight_ignore_hint">np. GitHub, *-bot lub /^(travis|circleci)/ [Jeden na wiersz]</string>
     <string name="network_highlight_ignore_desc">Jeden nadawca na wiersz, którego wiadomości nigdy nie mają podświetlać ani powiadamiać. Użyj zwykłego nicka, symbolu wieloznacznego IRC (* i ?) albo wyrażenia regularnego w /ukośnikach/. Wiadomości nadal pojawiają się na swoim kanale.</string>

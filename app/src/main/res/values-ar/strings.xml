@@ -1066,6 +1066,8 @@
     <string name="network_section_notifications">الإشعارات</string>
     <string name="network_notify_errors_label">الإشعار عند الأخطاء</string>
     <string name="network_notify_errors_desc">إظهار إشعار لأخطاء الخادم والاتصال. معطّل افتراضياً؛ ولا تُشعر إعادة الاتصال المؤقتة أبداً.</string>
+    <string name="network_speech">القراءة بصوت عالٍ على هذه الشبكة</string>
+    <string name="network_speech_desc">ما تقرؤه محادثات هذه الشبكة بصوت عالٍ، ما لم يكن لمحادثة خيارها الخاص في إعداداتها. يُسكت خيار الإيقاف الشبكة كلها دفعة واحدة.</string>
     <string name="network_highlight_ignore_label">كتم الإبرازات من</string>
     <string name="network_highlight_ignore_hint">مثال: GitHub، *-bot أو ‎/^(travis|circleci)/ [واحد في كل سطر]</string>
     <string name="network_highlight_ignore_desc">مُرسل واحد في كل سطر يجب ألا تُبرز رسائله أو تُشعر أبداً. استخدم نيك عادياً أو حرف بدل IRC (* و ?) أو تعبيراً نمطياً بين شرطتين مائلتين. تظل الرسائل ظاهرة في قناتها.</string>

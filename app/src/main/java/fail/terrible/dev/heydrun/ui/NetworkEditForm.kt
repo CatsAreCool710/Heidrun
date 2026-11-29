@@ -78,6 +78,7 @@ internal class NetworkEditForm(n0: NetworkProfile) {
     var showInSidebar by mutableStateOf(n0.showInSidebar)
     var autoReconnect by mutableStateOf(n0.autoReconnect)
     var notifyOnErrors by mutableStateOf(n0.notifyOnErrors)
+    var speech by mutableStateOf(n0.speech)
     var highlightIgnoreText by mutableStateOf(n0.highlightIgnoreMasks.joinToString("\n"))
     // Server type: how Heydrun treats the server, stored as isBouncer and bouncerKind.
     var serverType by mutableStateOf(fail.terrible.dev.heydrun.ServerType.of(n0.isBouncer, n0.bouncerKind))
@@ -233,6 +234,7 @@ internal class NetworkEditForm(n0: NetworkProfile) {
             showInSidebar = showInSidebar,
             autoReconnect = autoReconnect,
             notifyOnErrors = notifyOnErrors,
+            speech = speech,
             highlightIgnoreMasks = highlightIgnoreText
                 .split("\n")
                 .map { it.trim() }

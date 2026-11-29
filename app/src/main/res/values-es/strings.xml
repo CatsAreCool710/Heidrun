@@ -1066,6 +1066,8 @@
     <string name="network_section_notifications">Notificaciones</string>
     <string name="network_notify_errors_label">Notificar los errores</string>
     <string name="network_notify_errors_desc">Mostrar una notificación para los errores de servidor y de conexión. Desactivado por defecto; las reconexiones pasajeras nunca notifican.</string>
+    <string name="network_speech">Leer en voz alta en esta red</string>
+    <string name="network_speech_desc">Lo que leen en voz alta las conversaciones de esta red, salvo que una tenga su propia opción en sus ajustes. Desactivado silencia toda la red a la vez.</string>
     <string name="network_highlight_ignore_label">Silenciar menciones de</string>
     <string name="network_highlight_ignore_hint">p. ej. GitHub, *-bot, o /^(travis|circleci)/ [uno por línea]</string>
     <string name="network_highlight_ignore_desc">Un remitente por línea cuyos mensajes nunca deben resaltar ni notificar. Usa un nick simple, un comodín de IRC (* y ?), o una expresión regular entre /barras/. Los mensajes siguen apareciendo en su canal.</string>

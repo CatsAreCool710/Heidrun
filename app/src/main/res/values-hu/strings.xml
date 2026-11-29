@@ -1066,6 +1066,8 @@
     <string name="network_section_notifications">Értesítések</string>
     <string name="network_notify_errors_label">Értesítés hibákról</string>
     <string name="network_notify_errors_desc">Szerver és kapcsolati hibákról értesít. Alapból ki van kapcsolva; az átmeneti újrakapcsolódásokról sosincs értesítés.</string>
+    <string name="network_speech">Felolvasás ezen a hálózaton</string>
+    <string name="network_speech_desc">Mit olvasnak fel ennek a hálózatnak a beszélgetései, hacsak egy beszélgetésnek nincs saját beállítása. A Ki egyszerre elnémítja az egész hálózatot.</string>
     <string name="network_highlight_ignore_label">Kiemelések némítása tőle:</string>
     <string name="network_highlight_ignore_hint">pl. GitHub, *-bot, vagy /^(travis|circleci)/ [Soronként egy]</string>
     <string name="network_highlight_ignore_desc">Soronként egy küldő, melynek üzeneteiről nem lesz értesítés, sem kiemelés. Lehet sima becenév, IRC helyettesítő karakter (* és ?), vagy /perjelek/ közé csomagolt reguláris kifejezés. Az üzenetek továbbra is megjelennek az adott csatornán.</string>

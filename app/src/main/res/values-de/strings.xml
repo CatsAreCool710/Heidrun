@@ -1066,6 +1066,8 @@
     <string name="network_section_notifications">Benachrichtigungen</string>
     <string name="network_notify_errors_label">Bei Fehlern benachrichtigen</string>
     <string name="network_notify_errors_desc">Zeigt eine Benachrichtigung bei Server- und Verbindungsfehlern. Standardmäßig aus; vorübergehende Wiederverbindungen benachrichtigen nie.</string>
+    <string name="network_speech">Vorlesen in diesem Netzwerk</string>
+    <string name="network_speech_desc">Was die Unterhaltungen dieses Netzwerks vorlesen, außer eine Unterhaltung hat in ihren Einstellungen eine eigene Wahl. Aus macht das ganze Netzwerk auf einmal still.</string>
     <string name="network_highlight_ignore_label">Highlights stummschalten von</string>
     <string name="network_highlight_ignore_hint">z. B. GitHub, *-bot oder /^(travis|circleci)/ [eines pro Zeile]</string>
     <string name="network_highlight_ignore_desc">Ein Absender pro Zeile, dessen Nachrichten nie hervorheben oder benachrichtigen sollen. Nutze einen einfachen Nick, einen IRC-Platzhalter (* und ?) oder einen regulären Ausdruck in /Schrägstrichen/. Die Nachrichten erscheinen weiterhin in ihrem Kanal.</string>

@@ -1066,6 +1066,8 @@
     <string name="network_section_notifications">通知</string>
     <string name="network_notify_errors_label">出错时通知</string>
     <string name="network_notify_errors_desc">为服务器和连接错误显示通知。默认关闭；临时重连不会通知。</string>
+    <string name="network_speech">在此网络上朗读</string>
+    <string name="network_speech_desc">此网络中各对话朗读的内容，除非某个对话在其设置中有自己的选择。关闭可一次让整个网络安静。</string>
     <string name="network_highlight_ignore_label">屏蔽以下发送者的高亮</string>
     <string name="network_highlight_ignore_hint">例如 GitHub、*-bot 或 /^(travis|circleci)/ [每行一个]</string>
     <string name="network_highlight_ignore_desc">每行填写一个发送者，其消息不会触发高亮或通知。可使用普通昵称、IRC 通配符（* 和 ?），或用 /斜杠/ 包裹的正则表达式。消息本身仍会显示在所在频道中。</string>

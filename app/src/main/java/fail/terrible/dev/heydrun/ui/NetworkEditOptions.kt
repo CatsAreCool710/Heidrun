@@ -207,6 +207,7 @@ internal fun ColumnScope.NotificationsSection(
 ) {
     var notifyOnErrors by f::notifyOnErrors
     var highlightIgnoreText by f::highlightIgnoreText
+    var speech by f::speech
 
     CardSection(stringResource(R.string.network_section_notifications), visible = visible) {
         SwitchRow(
@@ -214,6 +215,24 @@ internal fun ColumnScope.NotificationsSection(
             checked = notifyOnErrors,
             onCheckedChange = { notifyOnErrors = it },
             description = stringResource(R.string.network_notify_errors_desc),
+        )
+
+        // What this network reads aloud, as mIRC With Speech can quiet a whole server; a buffer's
+        // own choice comes first.
+        ChoicePicker(
+            label = stringResource(R.string.network_speech),
+            choices = listOf(
+                null to stringResource(R.string.speech_follow),
+                fail.terrible.dev.heydrun.data.ChannelSpeech.ALL to stringResource(R.string.speech_all),
+                fail.terrible.dev.heydrun.data.ChannelSpeech.MENTIONS to stringResource(R.string.speech_mentions),
+                fail.terrible.dev.heydrun.data.ChannelSpeech.OFF to stringResource(R.string.speech_off),
+            ),
+            current = speech,
+        ) { v -> speech = v }
+        Text(
+            stringResource(R.string.network_speech_desc),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
         )
 
         Text(

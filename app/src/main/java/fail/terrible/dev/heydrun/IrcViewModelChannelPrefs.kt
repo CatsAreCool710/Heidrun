@@ -31,6 +31,13 @@ import kotlinx.coroutines.launch
  */
 
 /** The settings stored for [bufferKey], or the defaults. */
+/**
+ * What [bufferKey] reads aloud: its own choice, else its network's, else null for the app setting.
+ */
+internal fun IrcViewModel.speechChoiceFor(bufferKey: String): fail.terrible.dev.heydrun.data.ChannelSpeech? =
+    channelPrefsFor(bufferKey).speech
+        ?: splitKey(bufferKey).first.let { netId -> _state.value.networks.firstOrNull { it.id == netId }?.speech }
+
 fun IrcViewModel.channelPrefsFor(bufferKey: String): ChannelPrefs =
     _state.value.channelPrefs[ChannelPrefsCodec.keyFor(bufferKey)] ?: ChannelPrefs()
 

@@ -1066,6 +1066,8 @@
     <string name="network_section_notifications">通知</string>
     <string name="network_notify_errors_label">エラー時に通知</string>
     <string name="network_notify_errors_desc">サーバーエラーと接続エラーを通知します。既定ではオフで、一時的な再接続は通知しません。</string>
+    <string name="network_speech">このネットワークでの読み上げ</string>
+    <string name="network_speech_desc">このネットワークの会話で読み上げる内容。会話ごとの設定があればそちらが優先されます。オフにするとネットワーク全体を一度に静かにできます。</string>
     <string name="network_highlight_ignore_label">ハイライトをミュートする送信者</string>
     <string name="network_highlight_ignore_hint">例: GitHub、*-bot、/^(travis|circleci)/ [1行に1つ]</string>
     <string name="network_highlight_ignore_desc">ハイライトも通知もさせない送信者を1行に1つ記述します。通常のニック、IRCのワイルドカード (* と ?)、/スラッシュ/ で囲んだ正規表現が使えます。メッセージ自体はチャンネルに表示されます。</string>

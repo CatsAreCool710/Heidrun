@@ -1066,6 +1066,8 @@
     <string name="network_section_notifications">Bildirimler</string>
     <string name="network_notify_errors_label">Hatalarda bildir</string>
     <string name="network_notify_errors_desc">Sunucu ve bağlantı hataları için bildirim gösterir. Varsayılan olarak kapalıdır; geçici yeniden bağlanmalar hiçbir zaman bildirim üretmez.</string>
+    <string name="network_speech">Bu ağda sesli okuma</string>
+    <string name="network_speech_desc">Bu ağın sohbetlerinin sesli okuyacakları; bir sohbetin ayarlarında kendi seçimi yoksa. Kapalı, tüm ağı bir anda susturur.</string>
     <string name="network_highlight_ignore_label">Vurguları sustur</string>
     <string name="network_highlight_ignore_hint">örn. GitHub, *-bot veya /^(travis|circleci)/ [Her satıra bir tane]</string>
     <string name="network_highlight_ignore_desc">Mesajları hiçbir zaman vurgulanmaması veya bildirim üretmemesi gereken göndericiler, her satıra bir tane. Düz bir nick, IRC joker karakteri (* ve ?) ya da /eğik çizgiler/ arasına alınmış düzenli ifade kullanın. Mesajlar kendi kanalında görünmeye devam eder.</string>

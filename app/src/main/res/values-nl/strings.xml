@@ -1066,6 +1066,8 @@
     <string name="network_section_notifications">Meldingen</string>
     <string name="network_notify_errors_label">Melden bij fouten</string>
     <string name="network_notify_errors_desc">Toont een melding bij server- en verbindingsfouten. Standaard uit; tijdelijke herverbindingen melden nooit.</string>
+    <string name="network_speech">Voorlezen op dit netwerk</string>
+    <string name="network_speech_desc">Wat de gesprekken van dit netwerk voorlezen, tenzij een gesprek een eigen keuze heeft in zijn instellingen. Uit maakt het hele netwerk in één keer stil.</string>
     <string name="network_highlight_ignore_label">Highlights dempen van</string>
     <string name="network_highlight_ignore_hint">bijv. GitHub, *-bot of /^(travis|circleci)/ [Eén per regel]</string>
     <string name="network_highlight_ignore_desc">Eén afzender per regel wiens berichten nooit mogen highlighten of melden. Gebruik een gewone nick, een IRC-jokerteken (* en ?) of een reguliere expressie tussen /slashes/. De berichten blijven gewoon in hun kanaal staan.</string>

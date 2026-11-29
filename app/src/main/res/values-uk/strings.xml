@@ -1066,6 +1066,8 @@
     <string name="network_section_notifications">Сповіщення</string>
     <string name="network_notify_errors_label">Сповіщати про помилки</string>
     <string name="network_notify_errors_desc">Показувати сповіщення про помилки сервера та з\'єднання. Типово вимкнено; тимчасові перепідключення ніколи не сповіщають.</string>
+    <string name="network_speech">Читання вголос у цій мережі</string>
+    <string name="network_speech_desc">Що читають уголос розмови цієї мережі, якщо в розмови немає власного налаштування. «Вимк.» глушить одразу всю мережу.</string>
     <string name="network_highlight_ignore_label">Не виділяти від</string>
     <string name="network_highlight_ignore_hint">напр. GitHub, *-bot або /^(travis|circleci)/ [по одному в рядку]</string>
     <string name="network_highlight_ignore_desc">По одному відправнику в рядку, чиї повідомлення ніколи не мають виділятися чи сповіщати. Використовуйте звичайний нік, шаблон IRC (* і ?) або регулярний вираз у /слешах/. Повідомлення все одно з\'являються у своєму каналі.</string>

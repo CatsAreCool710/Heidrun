@@ -1573,6 +1573,7 @@
     <string name="setting_ctcp_userinfo_reply">USERINFO と FINGER の応答</string>
     <string name="setting_ctcp_reply_blank">空欄で Heydrun のバージョン</string>
     <string name="setting_ctcp_reply_blank_name">空欄で本名</string>
+    <string name="setting_ctcp_reply_vars">どちらの返信でも irssi の変数を使えます: $J は Heydrun のバージョン、$sysname・$sysrelease・$sysarch はスマートフォンのシステム、$N はニックネーム、$Y は本名、$Z は時刻、$$ はドル記号です。例: Heydrun v$J on $sysname $sysrelease。</string>
     <string name="char_count">%2$d 文字中 %1$d 文字</string>
     <string name="irc_link_query">%2$s で %1$s と個別に話しますか?</string>
     <string name="core_persistence_status">クライアントなしで接続を維持: 希望 %1$s、適用 %2$s</string>

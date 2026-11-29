@@ -1573,6 +1573,7 @@
     <string name="setting_ctcp_userinfo_reply">USERINFO 和 FINGER 回复</string>
     <string name="setting_ctcp_reply_blank">留空则为 Heydrun 版本</string>
     <string name="setting_ctcp_reply_blank_name">留空则为真实姓名</string>
+    <string name="setting_ctcp_reply_vars">两个回复都可以使用 irssi 的变量：$J 是 Heydrun 的版本，$sysname、$sysrelease 和 $sysarch 是手机的系统，$N 是你的昵称，$Y 是你的真实姓名，$Z 是时间，$$ 是美元符号。例如：Heydrun v$J on $sysname $sysrelease。</string>
     <string name="char_count">%1$d/%2$d 个字符</string>
     <string name="irc_link_query">在 %2$s 上与 %1$s 私聊？</string>
     <string name="core_persistence_status">无客户端时保持连接：你的选择 %1$s，实际 %2$s</string>

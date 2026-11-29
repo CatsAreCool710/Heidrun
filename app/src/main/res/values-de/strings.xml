@@ -1573,6 +1573,7 @@
     <string name="setting_ctcp_userinfo_reply">Antwort auf USERINFO und FINGER</string>
     <string name="setting_ctcp_reply_blank">Leer für die Version von Heydrun</string>
     <string name="setting_ctcp_reply_blank_name">Leer für deinen echten Namen</string>
+    <string name="setting_ctcp_reply_vars">Beide Antworten können irssis Variablen verwenden: $J Heydruns Version, $sysname, $sysrelease und $sysarch das System deines Telefons, $N dein Nick, $Y dein echter Name, $Z die Uhrzeit und $$ ein Dollarzeichen. Zum Beispiel: Heydrun v$J on $sysname $sysrelease.</string>
     <string name="char_count">%1$d von %2$d Zeichen</string>
     <string name="irc_link_query">Privat mit %1$s auf %2$s schreiben?</string>
     <string name="core_persistence_status">Ohne Client verbunden bleiben: gewünscht %1$s, gilt %2$s</string>

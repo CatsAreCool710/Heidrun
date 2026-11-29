@@ -1557,6 +1557,7 @@
     <string name="setting_ctcp_userinfo_reply">USERINFO and FINGER reply</string>
     <string name="setting_ctcp_reply_blank">Blank for Heydrun\'s version</string>
     <string name="setting_ctcp_reply_blank_name">Blank for your real name</string>
+    <string name="setting_ctcp_reply_vars">Both replies can use irssi\'s variables: $J Heydrun\'s version, $sysname, $sysrelease and $sysarch your phone\'s system, $N your nick, $Y your real name, $Z the time and $$ a dollar sign. Such as: Heydrun v$J on $sysname $sysrelease.</string>
     <string name="char_count">%1$d of %2$d characters</string>
     <string name="irc_link_query">Talk privately with %1$s on %2$s?</string>
     <string name="core_persistence_status">Staying connected without a client: you asked for %1$s, in effect %2$s</string>

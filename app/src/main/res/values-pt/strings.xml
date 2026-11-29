@@ -1573,6 +1573,7 @@
     <string name="setting_ctcp_userinfo_reply">Resposta a USERINFO e FINGER</string>
     <string name="setting_ctcp_reply_blank">Em branco para a versão do Heydrun</string>
     <string name="setting_ctcp_reply_blank_name">Em branco para o seu nome real</string>
+    <string name="setting_ctcp_reply_vars">As duas respostas podem usar as variáveis do irssi: $J a versão do Heydrun, $sysname, $sysrelease e $sysarch o sistema do telemóvel, $N o seu nick, $Y o seu nome real, $Z a hora e $$ um cifrão. Por exemplo: Heydrun v$J on $sysname $sysrelease.</string>
     <string name="char_count">%1$d de %2$d caracteres</string>
     <string name="irc_link_query">Falar em privado com %1$s em %2$s?</string>
     <string name="core_persistence_status">Manter ligação sem cliente: pediu %1$s, em vigor %2$s</string>

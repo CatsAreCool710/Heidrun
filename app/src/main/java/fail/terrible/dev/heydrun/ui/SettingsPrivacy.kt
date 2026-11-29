@@ -129,6 +129,10 @@ if (s.ctcpRepliesEnabled) {
             maxLength = CTCP_USERINFO_REPLY_MAX,
         )
     }
+    // irssi's variables, which both replies fill in.
+    item(key = "ctcp_reply_vars") {
+        Text(stringResource(R.string.setting_ctcp_reply_vars), style = MaterialTheme.typography.bodySmall)
+    }
 }
 
 }

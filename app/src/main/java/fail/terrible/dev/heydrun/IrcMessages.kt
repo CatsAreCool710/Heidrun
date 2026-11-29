@@ -28,6 +28,23 @@ import java.util.Locale
 /** The longest CTCP VERSION reply of the user's own we send; the settings field stops there too. */
 internal const val CTCP_VERSION_REPLY_MAX = 200
 
+/**
+ * What irssi's variables stand for in the user's own CTCP replies, now. The time is UTC through a
+ * proxy, as the TIME reply has it, so it doesn't give away the time zone the proxy hides.
+ */
+internal fun IrcClient.ctcpReplyValues(): CtcpReplyValues = CtcpReplyValues(
+    version = BuildConfig.VERSION_NAME,
+    sysname = "Android",
+    // Read defensively: off a phone, as in unit tests, Android's Build has none of these.
+    sysrelease = runCatching { android.os.Build.VERSION.RELEASE }.getOrNull().orEmpty(),
+    sysarch = runCatching { android.os.Build.SUPPORTED_ABIS?.firstOrNull() }.getOrNull().orEmpty(),
+    nick = currentNick,
+    realname = config.realname,
+    time = java.text.SimpleDateFormat("HH:mm", java.util.Locale.US).apply {
+        if (config.proxy.enabled) timeZone = java.util.TimeZone.getTimeZone("UTC")
+    }.format(java.util.Date()),
+)
+
 /** The longest FINGER/USERINFO reply we send; the settings field stops there too. */
 internal const val CTCP_USERINFO_REPLY_MAX = 100
 
@@ -270,7 +287,8 @@ internal suspend fun IrcClient.onPrivmsg(
                         // installed app version - never stale from a saved config.
                         ctcpLastReplyMs[senderKey] = now
                         // A reply of the user's own, as irssi's ctcp_version_reply, one line and short.
-                        val own = config.ctcpVersionReply.replace(Regex("[\r\n\u0000\u0001]"), " ").trim().take(CTCP_VERSION_REPLY_MAX)
+                        val own = expandCtcpReply(config.ctcpVersionReply) { ctcpReplyValues() }
+                            .replace(Regex("[\r\n\u0000\u0001]"), " ").trim().take(CTCP_VERSION_REPLY_MAX)
                         val reply = if (own.isNotEmpty()) "VERSION $own"
                             else "VERSION Heydrun v${BuildConfig.VERSION_NAME}, based on HexDroid - https://dev.terrible.fail/heydrun"
                         sendCtcpReply(safeSender, reply)
@@ -300,7 +318,8 @@ internal suspend fun IrcClient.onPrivmsg(
                     }
                     "FINGER", "USERINFO" -> {
                         // The user's own reply, as irssi's ctcp_userinfo_reply, else the real name.
-                        val own = config.ctcpUserinfoReply.replace(Regex("[\r\n\u0000\u0001]"), " ").trim()
+                        val own = expandCtcpReply(config.ctcpUserinfoReply) { ctcpReplyValues() }
+                            .replace(Regex("[\r\n\u0000\u0001]"), " ").trim()
                         val safeRealname = own.ifEmpty { config.realname }.take(CTCP_USERINFO_REPLY_MAX)
                         ctcpLastReplyMs[senderKey] = now
                         val reply = "$ctcpCmd $safeRealname"

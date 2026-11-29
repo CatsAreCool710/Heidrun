@@ -1573,6 +1573,7 @@
     <string name="setting_ctcp_userinfo_reply">Ответ на USERINFO и FINGER</string>
     <string name="setting_ctcp_reply_blank">Пусто: версия Heydrun</string>
     <string name="setting_ctcp_reply_blank_name">Пусто: ваше настоящее имя</string>
+    <string name="setting_ctcp_reply_vars">В обоих ответах можно использовать переменные irssi: $J — версия Heydrun, $sysname, $sysrelease и $sysarch — система телефона, $N — ваш ник, $Y — настоящее имя, $Z — время, $$ — знак доллара. Например: Heydrun v$J on $sysname $sysrelease.</string>
     <string name="char_count">%1$d из %2$d символов</string>
     <string name="irc_link_query">Написать в личку %1$s в сети %2$s?</string>
     <string name="core_persistence_status">Оставаться на связи без клиента: запрошено %1$s, действует %2$s</string>

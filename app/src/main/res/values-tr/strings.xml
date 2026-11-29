@@ -1573,6 +1573,7 @@
     <string name="setting_ctcp_userinfo_reply">USERINFO ve FINGER yanıtı</string>
     <string name="setting_ctcp_reply_blank">Boş bırakılırsa Heydrun sürümü</string>
     <string name="setting_ctcp_reply_blank_name">Boş bırakılırsa gerçek adınız</string>
+    <string name="setting_ctcp_reply_vars">İki yanıt da irssi\'nin değişkenlerini kullanabilir: $J Heydrun\'ın sürümü, $sysname, $sysrelease ve $sysarch telefonunun sistemi, $N takma adın, $Y gerçek adın, $Z saat ve $$ dolar işareti. Örneğin: Heydrun v$J on $sysname $sysrelease.</string>
     <string name="char_count">%2$d karakterden %1$d</string>
     <string name="irc_link_query">%2$s üzerinde %1$s ile özel konuşulsun mu?</string>
     <string name="core_persistence_status">İstemci olmadan bağlı kalma: istenen %1$s, geçerli %2$s</string>

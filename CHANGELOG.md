@@ -25,6 +25,7 @@ All notable changes to Heydrun are documented here, including HexDroid's history
 
 
 ### Fixed
+- A reply in a channel showed in irssi and HexChat, which don't support IRCv3 replies, as a plain line with no sign of whom it answered. Name who you're replying to, in Settings, Chat, on by default, starts it with their nick.
 - An invite while Heydrun was open only added a line to the server buffer, so someone in a channel saw nothing. It now shows in the buffer you're in too, as in HexChat and irssi, with Show invites in the buffer you're in, and notifies with its Join button, with While you're using Heydrun; both are on by default.
 - Exit could end Heydrun before your quit message was sent; it now waits for every network's, up to two seconds.
 - Part message, in Settings, IRC, was never sent; `/part` without a reason and closing a channel now send it.

@@ -32,6 +32,7 @@ All notable changes to Heydrun are documented here, including HexDroid's history
 
 
 ### Fixed
+- In-app sounds play from the start: with networks connecting as Heydrun opened, no sound, the connected sound included, played until they had connected, as the sounds were still loading.
 - Reacting to a message said nothing to a screen reader, and the message was read without its reactions, so a heart you'd added went unnoticed. Reacting now says "Reacted with" and the reaction, and a message is read with its reactions, yours first, as Google Messages does.
 - A reply in a channel showed in irssi and HexChat, which don't support IRCv3 replies, as a plain line with no sign of whom it answered. Name who you're replying to, in Settings, Chat, on by default, starts it with their nick.
 - An invite while Heydrun was open only added a line to the server buffer, so someone in a channel saw nothing. It now shows in the buffer you're in too, as in HexChat and irssi, with Show invites in the buffer you're in, and notifies with its Join button, with While you're using Heydrun; both are on by default.

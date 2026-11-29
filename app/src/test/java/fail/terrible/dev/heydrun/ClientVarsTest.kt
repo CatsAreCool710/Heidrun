@@ -62,5 +62,9 @@ class ClientVarsTest {
         assertEquals("/me is on a SM-F776U1", performLineVars("/me is on a \$model", ::lookup))
         assertEquals("/msg NickServ IDENTIFY pa\$\$Nword", performLineVars("/msg NickServ IDENTIFY pa\$\$Nword", ::lookup))
         assertEquals("PASS se\$model", performLineVars("PASS se\$model", ::lookup))
+        assertEquals("/oper admin pa\$Nword", performLineVars("/oper admin pa\$Nword", ::lookup))
+        assertEquals("/msg NickServ GHOST me pa\$\$", performLineVars("/msg NickServ GHOST me pa\$\$", ::lookup))
+        // OperServ isn't OPER as a word.
+        assertEquals("/msg OperServ STATS on a SM-F776U1", performLineVars("/msg OperServ STATS on a \$model", ::lookup))
     }
 }

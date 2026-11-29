@@ -40,12 +40,17 @@ internal val CLIENT_VAR_NAMES = listOf(
 // Named ones only as whole words, so "$devices" stays as written.
 private val CLIENT_VAR = Regex("""\$(\$|(?:""" + CLIENT_VAR_NAMES.joinToString("|") + """)(?![A-Za-z0-9_])|[JjNYZ])""")
 
-// A Post-connect line that logs in: IDENTIFY, LOGIN, AUTH or PASS as a word.
-private val LOGIN_LINE = Regex("""\b(?:IDENTIFY|LOGIN|AUTH|PASS)\b""", RegexOption.IGNORE_CASE)
+// A Post-connect line with a password in it, by its command as a word: logging in (IDENTIFY, ID,
+// LOGIN, AUTH, PASS), becoming an operator (OPER), taking a nick back (GHOST, REGAIN, RECOVER,
+// RELEASE) or UnrealIRCd's VHOST.
+private val LOGIN_LINE = Regex(
+    """\b(?:IDENTIFY|ID|LOGIN|AUTH|PASS|OPER|GHOST|REGAIN|RECOVER|RELEASE|VHOST)\b""",
+    RegexOption.IGNORE_CASE,
+)
 
 /**
- * A Post-connect command with its variables filled in, as in a quit message; a line that logs in
- * is sent as written, so a password with $ in it isn't changed.
+ * A Post-connect command with its variables filled in, as in a quit message; a line with a
+ * password in it is sent as written, so a password with $ in it isn't changed.
  */
 internal fun performLineVars(line: String, lookup: (String) -> String?): String =
     if (LOGIN_LINE.containsMatchIn(line)) line else expandClientVars(line, lookup)

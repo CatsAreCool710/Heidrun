@@ -428,7 +428,7 @@
     <string name="setting_bg_sound">Arka planda bildirim sesleri</string>
     <string name="setting_bg_sound_same">Heydrun\'ın ses düzeyinde</string>
     <string name="setting_bg_sound_android">Diğer uygulamalar gibi</string>
-    <string name="setting_bg_sound_desc">Heydrun ekranda değilken bahsedilmeler, vurgu sözcükleri ve özel mesajlar için. Diğer uygulamalar gibi: zil modu ve Rahatsız Etmeyin karar verir, her ses Bildirim kategorilerinde ayarlanır. Heydrun\'ın ses düzeyinde: yukarıda seçilen ses düzeyinde çalar, erişilebilirlik ya da alarm ses düzeyiyle sessizde de duyarsınız.</string>
+    <string name="setting_bg_sound_desc">Heydrun ekranda değilken bahsedilmeler, vurgulanan sözcükler ve özel mesajlar için. Diğer uygulamalar gibi: zil ve Rahatsız Etmeyin karar verir, her ses Bildirim kategorilerinde ayarlanır. Heydrun\'ın ses düzeyinde: Uygulama içi seslerde ayarlanan ses düzeyinde çalarlar; erişilebilirlik ya da alarm ses düzeyiyle sessizde de duyarsın.</string>
     <string name="setting_bg_sound_in_app_note">Bunların yerine Heydrun\'ın uygulama içi seslerini ayarladığın gibi duymak için Ayarlar, Uygulama içi sesler altında Sesleri arka planda çal\'ı aç.</string>
     <string name="notif_apply_app_sounds">Uygulama içi sesleri bildirimlerde kullan</string>
     <string name="notif_apply_app_sounds_desc">Heydrun\'ın bildirim kategorilerine, değişiklikler ve ses paketleri dahil, ayarladığın uygulama içi sesleri verir; böylece Heydrun kapalıyken de bildirim aynı ses çıkarır.</string>
@@ -437,7 +437,7 @@
     <string name="notif_apply_app_sounds_confirm">Değiştir</string>
     <string name="notif_apply_app_sounds_done">Uygulama sesleri verilen kategoriler: %1$d</string>
     <string name="setting_app_sounds">Uygulama içi sesler</string>
-    <string name="setting_app_sounds_desc">Heydrun açıkken, bildirimlerin kapsamadığı şeyler için kısa sesler: ekrandaki konuşmadaki mesajlar, kendi mesajlarınız, bağlanma ve bağlantının kesilmesi.</string>
+    <string name="setting_app_sounds_desc">Heydrun\'ın mesajlar ve olaylar için kendi kısa sesleri; her birinin aşağıda anahtarı, Çal ve Değiştir düğmesi var. Heydrun açıkken, aşağıda seçtiğin arabelleklerden çalarlar; Sesleri arka planda çal ile açık değilken de çalarlar.</string>
     <string name="settings_cat_sounds_desc">Heydrun\'ın kendi sesleri ve titreşimleri, her olay için</string>
     <string name="sound_pack_desc">Ses paketi, join.wav ya da netsplit.wav gibi olaylara göre adlandırılmış seslerin bulunduğu bir klasör ya da zip dosyasıdır, mIRC With Speech paketleri gibi. mIRC With Speech, AdiIRC ve irssi-sound paketleri de çalışır. Pakette olmayan sesler olduğu gibi kalır.</string>
     <string name="sound_pack_folder">Ses paketi klasörü kullan</string>
@@ -510,7 +510,7 @@
     <string name="sound_stream_alarm_desc">Sessizde ve genellikle Rahatsız Etmeyin\'de bile çalar. Yüksek olabilir.</string>
     <string name="setting_notif_categories">Bildirim kategorileri</string>
     <string name="setting_notif_categories_desc">Heydrun için Android ayarlarını açar. Orada her ağın kendi Bahsedilmeler, Vurgu sözcükleri ve Özel mesajlar kategorisi vardır; her birinin kendi sesi, titreşimi ve önemi olur ve hepsi kapatılabilir.</string>
-    <string name="notif_sounds_explain">Heydrun\'ın iki ses grubu vardır. Bildirim sesleri Heydrun ekranda değilken çalar ve bunları Android tutar: aşağıdaki Bildirim kategorilerinden telefonunuzdaki herhangi bir sesle değiştirin. Uygulama içi sesler Heydrun açıkken çalar ve bunları «Heydrun açıkken» altında değiştirirsiniz. Birini değiştirmek diğerini değiştirmez.</string>
+    <string name="notif_sounds_explain">Heydrun\'ın iki ses takımı vardır. Bildirim sesleri, Heydrun ekranda değilken bildirimleriyle birlikte çalar ve Android tarafından tutulur: aşağıdaki Bildirim kategorilerinde telefonundaki herhangi bir sesi seçerek değiştirebilir ya da Uygulama içi sesleri bildirimlerde kullan ile onlara Heydrun\'ın seslerini verebilirsin. Uygulama içi sesler Heydrun\'ın kendi sesleridir ve ses düzeyleriyle birlikte Ayarlar, Uygulama içi sesler altında ayarlanır; orada Sesleri arka planda çal açıksa bildirim seslerinin yerine bunlar çalar.</string>
     <string name="sound_play">Çal</string>
     <string name="sound_play_cd">%1$s sesini çal</string>
     <string name="sound_change">Değiştir</string>

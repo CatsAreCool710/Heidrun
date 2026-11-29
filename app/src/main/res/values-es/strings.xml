@@ -428,7 +428,7 @@
     <string name="setting_bg_sound">Sonidos de notificación en segundo plano</string>
     <string name="setting_bg_sound_same">Al volumen de Heydrun</string>
     <string name="setting_bg_sound_android">Como otras apps</string>
-    <string name="setting_bg_sound_desc">Para menciones, palabras destacadas y mensajes privados mientras Heydrun no está en pantalla. Como otras apps: deciden el modo de sonido y No molestar, y cada sonido se ajusta en Categorías de notificaciones. Al volumen de Heydrun: suenan al volumen elegido arriba, así que con el de accesibilidad o el de alarma los oyes también en silencio.</string>
+    <string name="setting_bg_sound_desc">Para menciones, palabras destacadas y mensajes privados cuando Heydrun no está en pantalla. Como otras apps: deciden el timbre y No molestar, y cada sonido se configura en Categorías de notificaciones. Con el volumen de Heydrun: suenan con el volumen elegido en Sonidos de la app, así que con el de accesibilidad o alarma también los oyes en silencio.</string>
     <string name="setting_bg_sound_in_app_note">Para oír en su lugar los sonidos propios de Heydrun, tal como los configuraste, activa Reproducir sonidos en segundo plano, en Ajustes, Sonidos de la app.</string>
     <string name="notif_apply_app_sounds">Usar los sonidos de la app en las notificaciones</string>
     <string name="notif_apply_app_sounds_desc">Da a las categorías de notificaciones de Heydrun los sonidos de la app tal como los configuraste, con cambios y paquetes incluidos, para que una notificación suene igual con Heydrun cerrado.</string>
@@ -437,7 +437,7 @@
     <string name="notif_apply_app_sounds_confirm">Sustituir</string>
     <string name="notif_apply_app_sounds_done">Categorías con sonidos de la app: %1$d</string>
     <string name="setting_app_sounds">Sonidos en la app</string>
-    <string name="setting_app_sounds_desc">Sonidos breves con Heydrun abierto, para lo que las notificaciones no cubren: mensajes de la conversación en pantalla, tus propios mensajes, y conectar y desconectar.</string>
+    <string name="setting_app_sounds_desc">Los sonidos cortos propios de Heydrun para mensajes y eventos, cada uno con su interruptor, Reproducir y Cambiar abajo. Suenan con Heydrun abierto, de los búferes que elijas abajo, y con Reproducir sonidos en segundo plano, también cuando no lo está.</string>
     <string name="settings_cat_sounds_desc">Sonidos y vibraciones propios de Heydrun, de cada evento</string>
     <string name="sound_pack_desc">Un paquete de sonidos es una carpeta o un zip con sonidos con nombres de eventos, como join.wav o netsplit.wav, como los de mIRC With Speech. También sirven los paquetes de mIRC With Speech, AdiIRC e irssi-sound. Los sonidos que falten en el paquete se quedan como estaban.</string>
     <string name="sound_pack_folder">Usar una carpeta de sonidos</string>
@@ -510,7 +510,7 @@
     <string name="sound_stream_alarm_desc">Suena incluso en silencio y, normalmente, en No molestar. Puede ser fuerte.</string>
     <string name="setting_notif_categories">Categorías de notificaciones</string>
     <string name="setting_notif_categories_desc">Abre los ajustes de Android para Heydrun. Allí cada red tiene sus propias Menciones, Palabras destacadas y Mensajes privados, cada una con su sonido, vibración e importancia, y cualquiera se puede desactivar.</string>
-    <string name="notif_sounds_explain">Heydrun tiene dos grupos de sonidos. Los sonidos de notificación suenan cuando Heydrun no está en pantalla y los guarda Android: cámbialos abajo en Categorías de notificaciones, donde puedes elegir cualquier sonido del teléfono. Los sonidos en la app suenan con Heydrun abierto y se cambian en «Con Heydrun abierto». Cambiar unos no cambia los otros.</string>
+    <string name="notif_sounds_explain">Heydrun tiene dos conjuntos de sonidos. Los sonidos de notificación suenan con las notificaciones de Heydrun cuando no está en pantalla, y Android los guarda: cámbialos abajo, en Categorías de notificaciones, donde puedes elegir cualquier sonido del teléfono, o dales los sonidos de la app con Usar los sonidos de la app en las notificaciones. Los sonidos de la app son los propios de Heydrun, configurados en Ajustes, Sonidos de la app, con su volumen; con Reproducir sonidos en segundo plano activado allí, suenan en lugar de los de notificación.</string>
     <string name="sound_play">Reproducir</string>
     <string name="sound_play_cd">Reproducir el sonido de %1$s</string>
     <string name="sound_change">Cambiar</string>

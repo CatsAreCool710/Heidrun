@@ -428,7 +428,7 @@
     <string name="setting_bg_sound">Meldingsgeluiden op de achtergrond</string>
     <string name="setting_bg_sound_same">Op het volume van Heydrun</string>
     <string name="setting_bg_sound_android">Zoals andere apps</string>
-    <string name="setting_bg_sound_desc">Voor vermeldingen, markeerwoorden en privéberichten terwijl Heydrun niet op het scherm staat. Zoals andere apps: je belmodus en Niet storen beslissen, en elk geluid stel je in bij Meldingscategorieën. Op het volume van Heydrun: ze klinken op het volume hierboven, dus met het toegankelijkheids- of wekkervolume hoor je ze ook in stille modus.</string>
+    <string name="setting_bg_sound_desc">Voor vermeldingen, gemarkeerde woorden en privéberichten als Heydrun niet op het scherm staat. Zoals andere apps: je beltoon en Niet storen beslissen, en elk geluid stel je in bij Meldingscategorieën. Op het volume van Heydrun: ze klinken op het volume dat bij Geluiden in de app is ingesteld, dus met het toegankelijkheids- of wekkervolume hoor je ze ook op stil.</string>
     <string name="setting_bg_sound_in_app_note">Wil je in plaats daarvan de eigen geluiden van Heydrun horen, zoals je ze hebt ingesteld, zet dan Geluiden op de achtergrond afspelen aan, in Instellingen, Geluiden in de app.</string>
     <string name="notif_apply_app_sounds">App-geluiden voor meldingen gebruiken</string>
     <string name="notif_apply_app_sounds_desc">Geeft de meldingscategorieën van Heydrun de app-geluiden zoals je ze hebt ingesteld, wijzigingen en geluidspakketten inbegrepen, zodat een melding ook met Heydrun gesloten hetzelfde klinkt.</string>
@@ -437,7 +437,7 @@
     <string name="notif_apply_app_sounds_confirm">Vervangen</string>
     <string name="notif_apply_app_sounds_done">Categorieën met app-geluiden: %1$d</string>
     <string name="setting_app_sounds">Geluiden in de app</string>
-    <string name="setting_app_sounds_desc">Korte geluiden terwijl Heydrun open is, voor wat meldingen niet laten weten: berichten in het gesprek op het scherm, je eigen berichten, en verbinden en verbreken.</string>
+    <string name="setting_app_sounds_desc">De eigen korte geluiden van Heydrun voor berichten en gebeurtenissen, elk met schakelaar, Afspelen en Wijzigen hieronder. Ze klinken terwijl Heydrun open is, uit de buffers die je hieronder kiest, en met Geluiden op de achtergrond afspelen ook als het niet open is.</string>
     <string name="settings_cat_sounds_desc">Eigen geluiden en trillingen van Heydrun, per gebeurtenis</string>
     <string name="sound_pack_desc">Een geluidspakket is een map of zip met geluiden die naar gebeurtenissen zijn genoemd, zoals join.wav of netsplit.wav, zoals bij mIRC With Speech. Pakketten voor mIRC With Speech, AdiIRC en irssi-sound werken ook. Geluiden die een pakket niet heeft, blijven zoals ze waren.</string>
     <string name="sound_pack_folder">Map met geluiden gebruiken</string>
@@ -510,7 +510,7 @@
     <string name="sound_stream_alarm_desc">Speelt ook op stil en meestal bij Niet storen. Het kan luid zijn.</string>
     <string name="setting_notif_categories">Meldingscategorieën</string>
     <string name="setting_notif_categories_desc">Opent de Android-instellingen voor Heydrun. Elk netwerk heeft daar eigen Vermeldingen, Markeerwoorden en Privéberichten, elk met een eigen geluid, trilling en belang, en elk kan uit.</string>
-    <string name="notif_sounds_explain">Heydrun heeft twee soorten geluiden. Meldingsgeluiden klinken als Heydrun niet op het scherm staat, en Android beheert ze: wijzig ze hieronder bij Meldingscategorieën, waar je elk geluid op je telefoon kunt kiezen. Geluiden in de app klinken terwijl Heydrun open is, en die wijzig je onder ‘Terwijl Heydrun open is’. Het ene wijzigen verandert het andere niet.</string>
+    <string name="notif_sounds_explain">Heydrun heeft twee soorten geluiden. Meldingsgeluiden klinken bij de meldingen van Heydrun als het niet op het scherm staat, en Android beheert ze: wijzig ze hieronder in Meldingscategorieën, waar je elk geluid op je telefoon kunt kiezen, of geef ze de geluiden van Heydrun met App-geluiden voor meldingen gebruiken. Geluiden in de app zijn die van Heydrun zelf, ingesteld in Instellingen, Geluiden in de app, met hun volume; staat daar Geluiden op de achtergrond afspelen aan, dan klinken ze in plaats van meldingsgeluiden.</string>
     <string name="sound_play">Afspelen</string>
     <string name="sound_play_cd">Geluid voor %1$s afspelen</string>
     <string name="sound_change">Wijzigen</string>

@@ -428,7 +428,7 @@
     <string name="setting_bg_sound">Sons de notificação em segundo plano</string>
     <string name="setting_bg_sound_same">No volume do Heydrun</string>
     <string name="setting_bg_sound_android">Como outros apps</string>
-    <string name="setting_bg_sound_desc">Para menções, palavras de destaque e mensagens privadas enquanto o Heydrun não está na tela. Como outros apps: decidem o modo de toque e o Não perturbe, e cada som é definido em Categorias de notificação. No volume do Heydrun: tocam no volume escolhido acima, então com o volume de acessibilidade ou de alarme você os ouve também no silencioso.</string>
+    <string name="setting_bg_sound_desc">Para menções, palavras destacadas e mensagens privadas quando o Heydrun não está no ecrã. Como outras apps: decidem o toque e o Não incomodar, e cada som define-se em Categorias de notificação. No volume do Heydrun: tocam no volume definido em Sons da app, por isso com o volume de acessibilidade ou de alarme também os ouve em silêncio.</string>
     <string name="setting_bg_sound_in_app_note">Para ouvir antes os sons do Heydrun, como os definiu, ligue Reproduzir sons em segundo plano, em Definições, Sons da app.</string>
     <string name="notif_apply_app_sounds">Usar os sons da app nas notificações</string>
     <string name="notif_apply_app_sounds_desc">Dá às categorias de notificação do Heydrun os sons da app como os definiu, alterações e pacotes incluídos, para que uma notificação soe igual com o Heydrun fechado.</string>
@@ -437,7 +437,7 @@
     <string name="notif_apply_app_sounds_confirm">Substituir</string>
     <string name="notif_apply_app_sounds_done">Categorias com os sons da app: %1$d</string>
     <string name="setting_app_sounds">Sons no app</string>
-    <string name="setting_app_sounds_desc">Sons curtos com o Heydrun aberto, para o que as notificações não cobrem: mensagens na conversa na tela, suas próprias mensagens, e conectar e desconectar.</string>
+    <string name="setting_app_sounds_desc">Os sons curtos do próprio Heydrun para mensagens e eventos, cada um com o seu interruptor, Reproduzir e Alterar abaixo. Tocam com o Heydrun aberto, dos buffers que escolher abaixo, e com Reproduzir sons em segundo plano, também quando não está.</string>
     <string name="settings_cat_sounds_desc">Sons e vibrações do Heydrun, para cada evento</string>
     <string name="sound_pack_desc">Um pacote de sons é uma pasta ou zip de sons com nomes de eventos, como join.wav ou netsplit.wav, como os do mIRC With Speech. Pacotes para mIRC With Speech, AdiIRC e irssi-sound também funcionam. Os sons que faltam no pacote ficam como estavam.</string>
     <string name="sound_pack_folder">Usar uma pasta de sons</string>
@@ -510,7 +510,7 @@
     <string name="sound_stream_alarm_desc">Toca mesmo no silencioso e, geralmente, em Não perturbe. Pode ser alto.</string>
     <string name="setting_notif_categories">Categorias de notificação</string>
     <string name="setting_notif_categories_desc">Abre as configurações do Android para o Heydrun. Lá cada rede tem suas próprias Menções, Palavras de destaque e Mensagens privadas, cada uma com som, vibração e importância próprios, e qualquer uma pode ser desativada.</string>
-    <string name="notif_sounds_explain">O Heydrun tem dois conjuntos de sons. Os sons de notificação tocam quando o Heydrun não está na tela e ficam com o Android: mude-os abaixo em Categorias de notificação, onde você pode escolher qualquer som do telefone. Os sons no app tocam com o Heydrun aberto e são mudados em «Com o Heydrun aberto». Mudar um não muda o outro.</string>
+    <string name="notif_sounds_explain">O Heydrun tem dois conjuntos de sons. Os sons de notificação tocam com as notificações do Heydrun quando não está no ecrã, e é o Android que os guarda: altere-os abaixo em Categorias de notificação, onde pode escolher qualquer som do telemóvel, ou dê-lhes os sons da app com Usar os sons da app nas notificações. Os sons da app são os do próprio Heydrun, definidos em Definições, Sons da app, com o seu volume; com Reproduzir sons em segundo plano ligado aí, tocam em vez dos sons de notificação.</string>
     <string name="sound_play">Tocar</string>
     <string name="sound_play_cd">Tocar o som de %1$s</string>
     <string name="sound_change">Alterar</string>

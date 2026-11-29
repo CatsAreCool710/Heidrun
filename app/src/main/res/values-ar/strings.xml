@@ -428,7 +428,7 @@
     <string name="setting_bg_sound">أصوات الإشعارات في الخلفية</string>
     <string name="setting_bg_sound_same">بمستوى صوت Heydrun</string>
     <string name="setting_bg_sound_android">مثل التطبيقات الأخرى</string>
-    <string name="setting_bg_sound_desc">للإشارات وكلمات التمييز والرسائل الخاصة عندما لا يكون Heydrun على الشاشة. مثل التطبيقات الأخرى: يقرر ذلك وضع الرنين وعدم الإزعاج، ويُضبط كل صوت في فئات الإشعارات. بمستوى صوت Heydrun: تُشغَّل بمستوى الصوت المختار أعلاه، فتسمعها مع مستوى صوت إمكانية الوصول أو المنبّه حتى في الوضع الصامت.</string>
+    <string name="setting_bg_sound_desc">للإشارات والكلمات المميزة والرسائل الخاصة حين لا يكون Heydrun على الشاشة. مثل التطبيقات الأخرى: يقرر الرنين وعدم الإزعاج، ويُضبط كل صوت في فئات الإشعارات. بمستوى صوت Heydrun: تُشغَّل بمستوى الصوت المضبوط في الأصوات داخل التطبيق، فإذا اخترت مستوى صوت إمكانية الوصول أو المنبه تسمعها في الوضع الصامت أيضًا.</string>
     <string name="setting_bg_sound_in_app_note">لسماع أصوات Heydrun داخل التطبيق بدلًا من ذلك، كما ضبطتها، فعّل تشغيل الأصوات في الخلفية، في الإعدادات، الأصوات داخل التطبيق.</string>
     <string name="notif_apply_app_sounds">استخدام أصوات التطبيق للإشعارات</string>
     <string name="notif_apply_app_sounds_desc">يمنح فئات إشعارات Heydrun أصوات التطبيق كما ضبطتها، بما فيها التغييرات وحزم الأصوات، فيبدو الإشعار نفسه وHeydrun مغلق.</string>
@@ -437,7 +437,7 @@
     <string name="notif_apply_app_sounds_confirm">استبدال</string>
     <string name="notif_apply_app_sounds_done">فئات الإشعارات التي حصلت على أصوات التطبيق: %1$d</string>
     <string name="setting_app_sounds">الأصوات داخل التطبيق</string>
-    <string name="setting_app_sounds_desc">أصوات قصيرة أثناء فتح Heydrun لما لا تغطيه الإشعارات: الرسائل في المحادثة المعروضة، ورسائلك، والاتصال وقطعه.</string>
+    <string name="setting_app_sounds_desc">أصوات Heydrun القصيرة الخاصة بالرسائل والأحداث، لكل منها مفتاح وتشغيل وتغيير أدناه. تُشغَّل وHeydrun مفتوح، من المخازن التي تختارها أدناه، ومع تشغيل الأصوات في الخلفية تُشغَّل وهو مغلق أيضًا.</string>
     <string name="settings_cat_sounds_desc">أصوات Heydrun واهتزازاته، ولكل حدث صوته</string>
     <string name="sound_pack_desc">حزمة الأصوات مجلد أو ملف zip فيه أصوات مسمّاة بأسماء الأحداث، مثل join.wav أو netsplit.wav، كحزم mIRC With Speech. تعمل أيضًا حزم mIRC With Speech وAdiIRC وirssi-sound. تبقى الأصوات التي لا تتضمنها الحزمة كما هي.</string>
     <string name="sound_pack_folder">استخدام مجلد حزمة أصوات</string>
@@ -510,7 +510,7 @@
     <string name="sound_stream_alarm_desc">يعمل حتى في الوضع الصامت، وعادةً في «عدم الإزعاج». قد يكون مرتفعًا.</string>
     <string name="setting_notif_categories">فئات الإشعارات</string>
     <string name="setting_notif_categories_desc">يفتح إعدادات Android لـ Heydrun. لكل شبكة هناك فئات الإشارات وكلمات التمييز والرسائل الخاصة، ولكل منها صوتها واهتزازها وأهميتها، ويمكن إيقاف أيٍّ منها.</string>
-    <string name="notif_sounds_explain">لدى Heydrun مجموعتان من الأصوات. تُشغَّل أصوات الإشعارات عندما لا يكون Heydrun على الشاشة، ويحتفظ بها Android: غيّرها في فئات الإشعارات أدناه، حيث يمكنك اختيار أي صوت على هاتفك. تُشغَّل الأصوات داخل التطبيق أثناء فتح Heydrun، وتغيّرها تحت «أثناء فتح Heydrun». تغيير إحداهما لا يغيّر الأخرى.</string>
+    <string name="notif_sounds_explain">لدى Heydrun مجموعتان من الأصوات. أصوات الإشعارات تُشغَّل مع إشعارات Heydrun حين لا يكون على الشاشة، ويحفظها Android: غيّرها في فئات الإشعارات أدناه، حيث يمكنك اختيار أي صوت على هاتفك، أو امنحها أصوات Heydrun داخل التطبيق باستخدام أصوات التطبيق للإشعارات. الأصوات داخل التطبيق هي أصوات Heydrun الخاصة، وتُضبط في الإعدادات، الأصوات داخل التطبيق، مع مستوى صوتها؛ وإذا فعّلت هناك تشغيل الأصوات في الخلفية فإنها تُشغَّل بدلًا من أصوات الإشعارات.</string>
     <string name="sound_play">تشغيل</string>
     <string name="sound_play_cd">تشغيل صوت %1$s</string>
     <string name="sound_change">تغيير</string>

@@ -428,7 +428,7 @@
     <string name="setting_bg_sound">Notification sounds in the background</string>
     <string name="setting_bg_sound_same">At Heydrun\'s sound volume</string>
     <string name="setting_bg_sound_android">Like other apps</string>
-    <string name="setting_bg_sound_desc">For mentions, highlight words and private messages while Heydrun isn\'t on screen. Like other apps: your ringer and Do Not Disturb decide, and each sound is set in Notification categories. At Heydrun\'s sound volume: they play at the Sound volume above, so with the accessibility or alarm volume you hear them on silent too.</string>
+    <string name="setting_bg_sound_desc">For mentions, highlight words and private messages while Heydrun isn\'t on screen. Like other apps: your ringer and Do Not Disturb decide, and each sound is set in Notification categories. At Heydrun\'s sound volume: they play at the Sound volume set in In-app sounds, so with the accessibility or alarm volume you hear them on silent too.</string>
     <string name="setting_bg_sound_in_app_note">To hear Heydrun\'s in-app sounds instead, as you\'ve set them, turn on Play sounds in the background, in Settings, In-app sounds.</string>
     <string name="notif_apply_app_sounds">Use in-app sounds for notifications</string>
     <string name="notif_apply_app_sounds_desc">Gives Heydrun\'s notification categories the in-app sounds as you\'ve set them, Changes and sound packs included, so a notification sounds the same with Heydrun closed.</string>
@@ -437,7 +437,7 @@
     <string name="notif_apply_app_sounds_confirm">Replace</string>
     <string name="notif_apply_app_sounds_done">Notification categories given in-app sounds: %1$d</string>
     <string name="setting_app_sounds">In-app sounds</string>
-    <string name="setting_app_sounds_desc">Short sounds while Heydrun is open, for what notifications don\'t cover: messages in the buffer on screen, your own messages, and connecting and disconnecting.</string>
+    <string name="setting_app_sounds_desc">Heydrun\'s own short sounds for messages and events, each with its switch, Play and Change below. They play while Heydrun is open, from the buffers you choose below, and with Play sounds in the background, while it isn\'t too.</string>
     <string name="settings_cat_sounds_desc">Heydrun\'s own sounds and vibrations, and each event\'s</string>
     <string name="sound_pack_desc">A sound pack is a folder or zip of sounds named after events, such as join.wav or netsplit.wav, as mIRC With Speech\'s are. Packs for mIRC With Speech, AdiIRC and irssi-sound work too. Sounds a pack leaves out keep what they had.</string>
     <string name="sound_pack_folder">Use a sound pack folder</string>
@@ -510,7 +510,7 @@
     <string name="sound_stream_alarm_desc">Plays even on silent and, usually, in Do Not Disturb. It can be loud.</string>
     <string name="setting_notif_categories">Notification categories</string>
     <string name="setting_notif_categories_desc">Opens Android\'s settings for Heydrun. Each network has its own Mentions, Highlight words and Private messages there, each with its own sound, vibration and importance, and any of them can be turned off.</string>
-    <string name="notif_sounds_explain">Heydrun has two sets of sounds. Notification sounds play while Heydrun isn\'t on screen, and Android keeps them: change them in Notification categories, below, where you can pick any sound on your phone. In-app sounds play while Heydrun is open, and you change them under While Heydrun is open. Changing one doesn\'t change the other.</string>
+    <string name="notif_sounds_explain">Heydrun has two sets of sounds. Notification sounds play with Heydrun\'s notifications while it isn\'t on screen, and Android keeps them: change them in Notification categories, below, where you can pick any sound on your phone, or give them Heydrun\'s in-app sounds with Use in-app sounds for notifications. In-app sounds are Heydrun\'s own, set in Settings, In-app sounds, with their volume; with Play sounds in the background on there, they play instead of notification sounds.</string>
     <string name="sound_play">Play</string>
     <string name="sound_play_cd">Play the %1$s sound</string>
     <string name="sound_change">Change</string>

@@ -428,7 +428,7 @@
     <string name="setting_bg_sound">Sons des notifications en arrière-plan</string>
     <string name="setting_bg_sound_same">Au volume de Heydrun</string>
     <string name="setting_bg_sound_android">Comme les autres applis</string>
-    <string name="setting_bg_sound_desc">Pour les mentions, mots de surlignage et messages privés quand Heydrun n\'est pas à l\'écran. Comme les autres applis : la sonnerie et Ne pas déranger décident, et chaque son se règle dans Catégories de notifications. Au volume de Heydrun : ils jouent au volume choisi ci-dessus, donc avec le volume d\'accessibilité ou d\'alarme, vous les entendez aussi en silencieux.</string>
+    <string name="setting_bg_sound_desc">Pour les mentions, les mots en surbrillance et les messages privés quand Heydrun n\'est pas à l\'écran. Comme les autres apps : la sonnerie et Ne pas déranger décident, et chaque son se règle dans Catégories de notifications. Au volume de Heydrun : ils jouent au volume choisi dans Sons de l\'app, donc avec le volume d\'accessibilité ou d\'alarme vous les entendez aussi en silencieux.</string>
     <string name="setting_bg_sound_in_app_note">Pour entendre à la place les sons de Heydrun, tels que vous les avez réglés, activez Jouer les sons en arrière-plan, dans Réglages, Sons de l\'app.</string>
     <string name="notif_apply_app_sounds">Utiliser les sons de l\'app pour les notifications</string>
     <string name="notif_apply_app_sounds_desc">Donne aux catégories de notifications de Heydrun les sons de l\'app tels que vous les avez réglés, changements et packs compris, pour qu\'une notification sonne pareil quand Heydrun est fermé.</string>
@@ -437,7 +437,7 @@
     <string name="notif_apply_app_sounds_confirm">Remplacer</string>
     <string name="notif_apply_app_sounds_done">Catégories dotées des sons de l\'app : %1$d</string>
     <string name="setting_app_sounds">Sons dans l\'appli</string>
-    <string name="setting_app_sounds_desc">Des sons brefs quand Heydrun est ouvert, pour ce que les notifications ne couvrent pas : les messages de la conversation affichée, vos propres messages, la connexion et la déconnexion.</string>
+    <string name="setting_app_sounds_desc">Les sons courts de Heydrun pour les messages et les événements, chacun avec son interrupteur, Écouter et Changer ci-dessous. Ils jouent quand Heydrun est ouvert, pour les tampons choisis ci-dessous, et avec Jouer les sons en arrière-plan, aussi quand il ne l\'est pas.</string>
     <string name="settings_cat_sounds_desc">Sons et vibrations de Heydrun, pour chaque événement</string>
     <string name="sound_pack_desc">Un pack de sons est un dossier ou un zip de sons nommés d\'après les événements, comme join.wav ou netsplit.wav, comme ceux de mIRC With Speech. Les packs pour mIRC With Speech, AdiIRC et irssi-sound marchent aussi. Les sons absents du pack restent tels quels.</string>
     <string name="sound_pack_folder">Utiliser un dossier de sons</string>
@@ -510,7 +510,7 @@
     <string name="sound_stream_alarm_desc">Sonne même en silencieux et, en général, en Ne pas déranger. Il peut être fort.</string>
     <string name="setting_notif_categories">Catégories de notifications</string>
     <string name="setting_notif_categories_desc">Ouvre les paramètres d\'Android pour Heydrun. Chaque réseau y a ses propres Mentions, Mots de surlignage et Messages privés, chacun avec son son, sa vibration et son importance, et chacun peut être désactivé.</string>
-    <string name="notif_sounds_explain">Heydrun a deux groupes de sons. Les sons des notifications jouent quand Heydrun n\'est pas à l\'écran, et Android les garde : changez-les ci-dessous dans Catégories de notifications, où vous pouvez choisir n\'importe quel son du téléphone. Les sons dans l\'appli jouent quand Heydrun est ouvert, et se changent sous « Quand Heydrun est ouvert ». Changer les uns ne change pas les autres.</string>
+    <string name="notif_sounds_explain">Heydrun a deux jeux de sons. Les sons de notification accompagnent les notifications de Heydrun quand il n\'est pas à l\'écran, et Android les garde : changez-les ci-dessous dans Catégories de notifications, où vous pouvez choisir n\'importe quel son du téléphone, ou donnez-leur les sons de l\'app avec Utiliser les sons de l\'app pour les notifications. Les sons de l\'app sont ceux de Heydrun, réglés dans Réglages, Sons de l\'app, avec leur volume ; avec Jouer les sons en arrière-plan activé là-bas, ils remplacent les sons de notification.</string>
     <string name="sound_play">Écouter</string>
     <string name="sound_play_cd">Écouter le son « %1$s »</string>
     <string name="sound_change">Changer</string>

@@ -428,7 +428,7 @@
     <string name="setting_bg_sound">Értesítési hangok a háttérben</string>
     <string name="setting_bg_sound_same">A Heydrun hangerején</string>
     <string name="setting_bg_sound_android">Mint más alkalmazások</string>
-    <string name="setting_bg_sound_desc">Az említésekhez, kiemelő szavakhoz és privát üzenetekhez, amíg a Heydrun nincs a képernyőn. Mint más alkalmazások: a csengőmód és a Ne zavarjanak dönt, és minden hang az Értesítési kategóriákban állítható. A Heydrun hangerején: a fent választott hangerőn szólnak, így kisegítő vagy ébresztő hangerővel néma módban is hallod őket.</string>
+    <string name="setting_bg_sound_desc">Említésekhez, kiemelt szavakhoz és privát üzenetekhez, amikor a Heydrun nincs a képernyőn. Mint más alkalmazások: a csengő és a Ne zavarjanak dönt, és minden hang az Értesítési kategóriákban állítható. A Heydrun hangerején: az Alkalmazáshangok alatt beállított hangerőn szólnak, így kisegítő vagy ébresztési hangerővel néma módban is hallod őket.</string>
     <string name="setting_bg_sound_in_app_note">Ha helyette a Heydrun saját hangjait szeretnéd hallani, ahogy beállítottad, kapcsold be a Hangok lejátszása a háttérben lehetőséget a Beállítások, Alkalmazáshangok alatt.</string>
     <string name="notif_apply_app_sounds">Az alkalmazás hangjai az értesítésekhez</string>
     <string name="notif_apply_app_sounds_desc">A Heydrun értesítési kategóriáit ellátja az alkalmazás hangjaival, ahogy beállítottad, a cseréket és hangcsomagokat is beleértve, hogy egy értesítés bezárt Heydrunnal is ugyanúgy szóljon.</string>
@@ -437,7 +437,7 @@
     <string name="notif_apply_app_sounds_confirm">Csere</string>
     <string name="notif_apply_app_sounds_done">Az alkalmazás hangjait kapott kategóriák: %1$d</string>
     <string name="setting_app_sounds">Alkalmazáson belüli hangok</string>
-    <string name="setting_app_sounds_desc">Rövid hangok, amíg a Heydrun nyitva van, arra, amit az értesítések nem jeleznek: a képernyőn lévő beszélgetés üzenetei, a saját üzeneteid, valamint a csatlakozás és a bontás.</string>
+    <string name="setting_app_sounds_desc">A Heydrun saját rövid hangjai üzenetekhez és eseményekhez, mindegyik kapcsolóval, Lejátszás és Csere gombbal alább. Akkor szólnak, amikor a Heydrun nyitva van, az alább választott pufferekből, és a Hangok lejátszása a háttérben beállítással akkor is, amikor nincs.</string>
     <string name="settings_cat_sounds_desc">A Heydrun saját hangjai és rezgései, eseményenként</string>
     <string name="sound_pack_desc">A hangcsomag egy mappa vagy zip, benne eseményekről elnevezett hangokkal, például join.wav vagy netsplit.wav, ahogy a mIRC With Speechnél. A mIRC With Speech, AdiIRC és irssi-sound csomagok is működnek. A csomagból hiányzó hangok maradnak, ahogy voltak.</string>
     <string name="sound_pack_folder">Hangcsomag-mappa használata</string>
@@ -510,7 +510,7 @@
     <string name="sound_stream_alarm_desc">Néma módban és többnyire Ne zavarjanak alatt is szól. Hangos lehet.</string>
     <string name="setting_notif_categories">Értesítési kategóriák</string>
     <string name="setting_notif_categories_desc">Megnyitja a Heydrun Android-beállításait. Ott minden hálózatnak saját Említések, Kiemelő szavak és Privát üzenetek kategóriája van, mindegyiknek saját hangja, rezgése és fontossága, és bármelyik kikapcsolható.</string>
-    <string name="notif_sounds_explain">A Heydrunnak két hangkészlete van. Az értesítési hangok akkor szólnak, amikor a Heydrun nincs a képernyőn, és az Android tárolja őket: lent, az Értesítési kategóriákban módosíthatod, ahol bármelyik hangot választhatod a telefonról. Az alkalmazáson belüli hangok akkor szólnak, amíg a Heydrun nyitva van, és az „Amíg a Heydrun nyitva van” alatt módosíthatod őket. Az egyik módosítása nem változtatja meg a másikat.</string>
+    <string name="notif_sounds_explain">A Heydrunnak kétféle hangja van. Az értesítési hangok a Heydrun értesítéseivel szólnak, amikor nincs a képernyőn, és az Android tárolja őket: alább, az Értesítési kategóriákban módosíthatod őket, ahol a telefon bármely hangját választhatod, vagy megadhatod nekik az alkalmazás hangjait Az alkalmazás hangjai az értesítésekhez gombbal. Az alkalmazáshangok a Heydrun sajátjai, a Beállítások, Alkalmazáshangok alatt állíthatók, a hangerejükkel együtt; ha ott be van kapcsolva a Hangok lejátszása a háttérben, az értesítési hangok helyett ezek szólnak.</string>
     <string name="sound_play">Lejátszás</string>
     <string name="sound_play_cd">%1$s hang lejátszása</string>
     <string name="sound_change">Módosítás</string>

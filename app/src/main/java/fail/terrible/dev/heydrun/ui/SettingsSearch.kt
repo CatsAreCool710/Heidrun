@@ -247,6 +247,10 @@ val SETTINGS_SEARCH_INDEX: List<SettingsSearchEntry> = listOf(
         descRes = R.string.setting_open_first_unread_desc, keywords = "unread first open buffer conversation jump start"),
     SettingsSearchEntry(R.string.setting_app_sounds, SettingsCategory.SOUNDS,
         descRes = R.string.setting_app_sounds_desc, keywords = "sound audio earcon beep tone in-app"),
+    SettingsSearchEntry(R.string.setting_sound_stream, SettingsCategory.SOUNDS,
+        keywords = "volume channel stream accessibility media alarm notification silent vibrate loud"),
+    SettingsSearchEntry(R.string.setting_sound_volume, SettingsCategory.SOUNDS,
+        keywords = "volume loudness level quiet loud"),
     SettingsSearchEntry(R.string.vibration_intensity, SettingsCategory.NOTIFICATIONS,
         keywords = "vibrate haptic strength"),
 

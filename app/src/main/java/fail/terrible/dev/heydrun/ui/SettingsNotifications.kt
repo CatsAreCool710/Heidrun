@@ -175,7 +175,7 @@ item(key = "notif_group_sound") { SettingsSubheading(stringResource(R.string.not
 // Android's own settings for each notification category: sound, vibration, importance.
 item(key = "notif_categories") {
     Column(Modifier.fillMaxWidth()) {
-        // Two sets of sounds, changed in two places, which isn't obvious.
+        // Two sets of sounds, set in two places, which isn't obvious.
         Text(stringResource(R.string.notif_sounds_explain), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(bottom = 8.dp))
         KitButton(label = stringResource(R.string.setting_notif_categories), onClick = {
                 fail.terrible.dev.heydrun.NotificationHelper(ctx).ensureChannels()
@@ -215,43 +215,6 @@ item(key = "mention_in_view") {
         SettingToggle(stringResource(R.string.setting_mention_in_view), s.mentionSoundInView, description = stringResource(R.string.setting_mention_in_view_desc)) {
             onUpdate { copy(mentionSoundInView = !mentionSoundInView) }
         }
-    }
-}
-item(key = "app_sound_stream") {
-    Column(Modifier.fillMaxWidth()) {
-        ChoicePicker(
-            label = stringResource(R.string.setting_sound_stream),
-            choices = listOf(
-                AppSoundStream.NOTIFICATION to stringResource(R.string.sound_stream_notification),
-                AppSoundStream.MEDIA to stringResource(R.string.sound_stream_media),
-                AppSoundStream.ACCESSIBILITY to stringResource(R.string.sound_stream_accessibility),
-                AppSoundStream.ALARM to stringResource(R.string.sound_stream_alarm),
-            ),
-            current = s.appSoundStream,
-        ) { v -> onUpdate { copy(appSoundStream = v) } }
-        // What the chosen channel means: its volume, and when it stays quiet.
-        Text(
-            stringResource(
-                when (s.appSoundStream) {
-                    AppSoundStream.NOTIFICATION -> R.string.sound_stream_notification_desc
-                    AppSoundStream.MEDIA -> R.string.sound_stream_media_desc
-                    AppSoundStream.ACCESSIBILITY -> R.string.sound_stream_accessibility_desc
-                    AppSoundStream.ALARM -> R.string.sound_stream_alarm_desc
-                }
-            ),
-            style = MaterialTheme.typography.bodySmall,
-        )
-    }
-}
-// How mention, highlight word and private message alerts sound, whether or not the other
-// in-app sounds are on: the volume and channel, then the same while Heydrun isn't open.
-item(key = "app_sound_volume") {
-    val volumeLabel = stringResource(R.string.setting_sound_volume)
-    val volumeValue = "${(s.appSoundVolume * 100).toInt()}%"
-    Column(Modifier.fillMaxWidth()) {
-        Text(volumeLabel, style = MaterialTheme.typography.titleSmall, modifier = Modifier.clearAndSetSemantics {})
-        RemoteSafeSlider(s.appSoundVolume, { v -> onUpdate { copy(appSoundVolume = v) } }, 0f..1f, 0.1f,
-            volumeLabel, volumeValue, steps = 9)
     }
 }
 item(key = "background_sound_route") {
@@ -303,6 +266,43 @@ item(key = "app_sounds") {
         SettingToggle(stringResource(R.string.setting_app_sounds), s.appSoundsEnabled, description = stringResource(R.string.setting_app_sounds_desc)) {
             onUpdate { copy(appSoundsEnabled = !appSoundsEnabled) }
         }
+    }
+}
+// The volume Heydrun's own sounds play at, shown with them off too: the sound in the open
+// buffer and notification sounds at Heydrun's sound volume use it.
+item(key = "app_sound_stream") {
+    Column(Modifier.fillMaxWidth()) {
+        ChoicePicker(
+            label = stringResource(R.string.setting_sound_stream),
+            choices = listOf(
+                AppSoundStream.NOTIFICATION to stringResource(R.string.sound_stream_notification),
+                AppSoundStream.MEDIA to stringResource(R.string.sound_stream_media),
+                AppSoundStream.ACCESSIBILITY to stringResource(R.string.sound_stream_accessibility),
+                AppSoundStream.ALARM to stringResource(R.string.sound_stream_alarm),
+            ),
+            current = s.appSoundStream,
+        ) { v -> onUpdate { copy(appSoundStream = v) } }
+        // What the chosen channel means: its volume, and when it stays quiet.
+        Text(
+            stringResource(
+                when (s.appSoundStream) {
+                    AppSoundStream.NOTIFICATION -> R.string.sound_stream_notification_desc
+                    AppSoundStream.MEDIA -> R.string.sound_stream_media_desc
+                    AppSoundStream.ACCESSIBILITY -> R.string.sound_stream_accessibility_desc
+                    AppSoundStream.ALARM -> R.string.sound_stream_alarm_desc
+                }
+            ),
+            style = MaterialTheme.typography.bodySmall,
+        )
+    }
+}
+item(key = "app_sound_volume") {
+    val volumeLabel = stringResource(R.string.setting_sound_volume)
+    val volumeValue = "${(s.appSoundVolume * 100).toInt()}%"
+    Column(Modifier.fillMaxWidth()) {
+        Text(volumeLabel, style = MaterialTheme.typography.titleSmall, modifier = Modifier.clearAndSetSemantics {})
+        RemoteSafeSlider(s.appSoundVolume, { v -> onUpdate { copy(appSoundVolume = v) } }, 0f..1f, 0.1f,
+            volumeLabel, volumeValue, steps = 9)
     }
 }
 // Which buffers sound: the one on screen, the one you're in, or all, as irssi-sound plays them.

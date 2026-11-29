@@ -34,7 +34,10 @@ You need JDK 17 and the Android SDK; Android Studio includes both.
 ```bash
 ./gradlew assembleDebug          # build a debug APK
 ./gradlew testDebugUnitTest      # run the unit tests
+./gradlew lintDebug              # run lint, which CI fails on errors
 ```
+
+If you push to `dev` yourself, `git config core.hooksPath tools/hooks` makes Git run the same checks as CI before every push to `dev` or `main`, and stop it if they fail.
 
 The debug build is a separate app, `fail.terrible.dev.heydrun.debug`, so it installs beside a release one and you can try a change without touching your everyday settings.
 

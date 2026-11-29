@@ -27,6 +27,14 @@ The **Check** workflow runs on every push and pull request: the unit tests, lint
 ./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:compileDebugAndroidTestKotlin
 ```
 
+So nothing that fails them is pushed to `dev` or `main` at all, turn on the pre-push hook in `tools/hooks`, once per clone:
+
+```
+git config core.hooksPath tools/hooks
+```
+
+It runs those checks before any push to `dev` or `main`, and stops the push if they fail. It refuses to run with uncommitted changes, since the checks wouldn't then test what's pushed. Pushes to other branches aren't checked. `git push --no-verify` skips it in an emergency; CI still won't publish a build that fails.
+
 ## A stable release
 
 1. On `dev`, with everything committed, run `python tools/release.py <version>`, such as `python tools/release.py 1.8.1`. In one commit, it sets `baseVersionName` in `app/build.gradle.kts`, turns the heading of the newest notes in `CHANGELOG.md`, `## [<next version>] Unreleased`, into `## [<version>] <date>`, so `main` never says Unreleased; it sets the version in F-Droid's metadata, and writes F-Droid's short notes, `fastlane/metadata/android/en-US/changelogs/<version code>.txt`, drafted from the changelog unless you pass `--notes <file>`. They must be under 500 characters. To change anything, use `git commit --amend`; another commit would change the version code the notes are named for.

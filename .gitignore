@@ -1,26 +1,55 @@
-*.iml
-.gradle
-/local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
-.DS_Store
-/build
+# Gradle and build output
+.gradle/
+build/
 /captures
 .externalNativeBuild
 .cxx
-local.properties
-
 # Kotlin's compiler state
 .kotlin/
+# Built apps, which belong on the releases page, not in the repository
+*.apk
+*.aab
+*.apks
+output-metadata.json
 
-# Signing keys and their passwords: never commit them
+# The SDK's location on this machine
+local.properties
+
+# Signing keys and their passwords, and other secrets: never commit them
 *.jks
 *.keystore
+*.p12
+*.pfx
+*.pem
+*.key
 keystore.properties
+signing.properties
+.env
+.env.*
+google-services.json
+
+# Android Studio and other editors (settings shared on purpose go in .editorconfig)
+*.iml
+.idea/
+.vscode/
+*.swp
+*~
+
+# Python, for the website builder and tools
+__pycache__/
+*.py[cod]
+.venv/
+
+# Logs, crash and heap dumps
+*.log
+hs_err_pid*
+replay_pid*
+*.hprof
+
+# Operating systems' own files
+.DS_Store
+Thumbs.db
+desktop.ini
 
 # Claude Code's local settings
 .claude/settings.local.json

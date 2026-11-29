@@ -79,6 +79,9 @@ class IrcViewModel(
     internal val scrollbackRequested: MutableSet<String> =
         java.util.Collections.newSetFromMap(java.util.concurrent.ConcurrentHashMap<String, Boolean>())
 
+    /** When each once-only sound last played, by network and sound (see playAppSoundOnce). */
+    internal val soundOnceAtMs = java.util.concurrent.ConcurrentHashMap<String, Long>()
+
     /** When each buffer was made, until its first line: a private buffer's first live line says it's new. */
     internal val newBufferAtMs = java.util.concurrent.ConcurrentHashMap<String, Long>()
 

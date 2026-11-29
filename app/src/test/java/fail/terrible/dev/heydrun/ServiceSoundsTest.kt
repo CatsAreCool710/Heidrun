@@ -1,0 +1,61 @@
+/*
+* Heydrun, an accessible IRC client for Android, based on HexDroid
+* Copyright (C) 2026 Heydrun contributors
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*
+* You should have received a copy of the GNU General Public License
+* along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+
+package fail.terrible.dev.heydrun
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/** Which services' notices and which quits have the sounds taken from mIRC With Speech. */
+class ServiceSoundsTest {
+
+    @Test
+    fun nickServsAnswersHaveTheirSounds() {
+        assertEquals(AppSound.IDENTIFY, serviceNoticeSound("NickServ", "This nickname is registered. Please choose a different nickname, or identify via /msg NickServ IDENTIFY <password>"))
+        assertEquals(AppSound.IDENTIFIED, serviceNoticeSound("NickServ", "You are now identified for \u0002alice\u0002."))
+        assertEquals(AppSound.IDENTIFIED, serviceNoticeSound("nickserv", "Password accepted - you are now recognized."))
+        assertEquals(AppSound.IDENTIFY_FAILED, serviceNoticeSound("NickServ", "Invalid password for alice."))
+        assertNull(serviceNoticeSound("NickServ", "Information on alice (account alice):"))
+    }
+
+    @Test
+    fun memoServsNewMemoHasItsSound() {
+        assertEquals(AppSound.MEMO, serviceNoticeSound("MemoServ", "You have 2 new memos."))
+        assertEquals(AppSound.MEMO, serviceNoticeSound("MemoServ", "You have a new memo from bob."))
+        assertNull(serviceNoticeSound("MemoServ", "Memo 1 has been deleted."))
+    }
+
+    @Test
+    fun othersNoticesHaveNone() {
+        assertNull(serviceNoticeSound("bob", "You are now identified"))
+        assertNull(serviceNoticeSound("ChanServ", "This nickname is registered"))
+    }
+
+    @Test
+    fun aNetsplitsQuitReasonNamesTwoServers() {
+        assertTrue(isNetsplitReason("tantalum.libera.chat zirconium.libera.chat"))
+        assertTrue(isNetsplitReason("*.net *.split"))
+        assertFalse(isNetsplitReason("Ping timeout: 240 seconds"))
+        assertFalse(isNetsplitReason("Quit: bye"))
+        assertFalse(isNetsplitReason(null))
+    }
+}

@@ -75,6 +75,8 @@ private val CAPTIONED = setOf(
     AppSound.MENTION, AppSound.HIGHLIGHT, AppSound.PRIVATE, AppSound.JOIN, AppSound.PART, AppSound.QUIT, AppSound.TYPING,
     AppSound.NOTIFY_ONLINE, AppSound.NOTIFY_OFFLINE, AppSound.INVITE, AppSound.KICKED, AppSound.DCC_OFFER,
     AppSound.NICK, AppSound.TOPIC, AppSound.CONNECTED, AppSound.DISCONNECTED, AppSound.REACTED,
+    AppSound.OP, AppSound.DEOP, AppSound.VOICE, AppSound.DEVOICE, AppSound.BANNED, AppSound.LOCKED,
+    AppSound.NETSPLIT, AppSound.KNOCK, AppSound.IDENTIFY, AppSound.IDENTIFIED, AppSound.IDENTIFY_FAILED, AppSound.MEMO,
 )
 
 /**
@@ -143,6 +145,19 @@ fun IrcViewModel.previewAppHaptic(sound: AppSound) {
 }
 
 /** Whether [bufferKey] is the conversation on screen, with the app in the foreground. */
+/**
+ * Plays [sound] for [netId] at most once in [windowMs], for what can arrive twice or in a burst:
+ * a login said by both the server and NickServ, or a netsplit's many quits.
+ */
+internal fun IrcViewModel.playAppSoundOnce(netId: String, sound: AppSound, detail: String? = null, windowMs: Long = 5_000L) {
+    val now = System.currentTimeMillis()
+    val key = "$netId|${sound.name}"
+    val last = soundOnceAtMs[key]
+    if (last != null && now - last < windowMs) return
+    soundOnceAtMs[key] = now
+    playAppSound(sound, detail)
+}
+
 /**
  * Whether [bufferKey]'s messages and events make their sound, by Sounds for messages and events:
  * the buffer on screen, the buffer you're in even while Heydrun isn't on screen, or every buffer,

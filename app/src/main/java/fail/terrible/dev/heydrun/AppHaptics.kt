@@ -107,6 +107,24 @@ internal class AppHaptics(context: Context) {
             // Connecting swells up and lands; disconnecting drops away.
             AppSound.CONNECTED -> listOf(Pulse(120, 0.7f, 0, slowRise), Pulse(40, 1f, primitive = click))
             AppSound.DISCONNECTED -> listOf(Pulse(60, 1f, 40, fall), Pulse(100, 1f, primitive = thud))
+            // Your status: rising when given, falling when taken.
+            AppSound.OP -> listOf(Pulse(50, 1f, 60, rise), Pulse(40, 1f, primitive = click))
+            AppSound.DEOP -> listOf(Pulse(50, 1f, 60, fall), Pulse(40, 1f, primitive = click))
+            AppSound.VOICE -> listOf(Pulse(50, 0.7f, primitive = rise))
+            AppSound.DEVOICE -> listOf(Pulse(50, 0.7f, primitive = fall))
+            // Turned away at the door: heavy thuds.
+            AppSound.BANNED -> listOf(Pulse(100, 1f, 80, thud), Pulse(100, 1f, primitive = thud))
+            AppSound.LOCKED -> listOf(Pulse(100, 1f, 60, thud), Pulse(40, 1f, primitive = click))
+            // Servers splitting apart: two quick falls.
+            AppSound.NETSPLIT -> listOf(Pulse(50, 1f, 60, fall), Pulse(50, 1f, primitive = fall))
+            // A knock, as it sounds: three knocks.
+            AppSound.KNOCK -> listOf(Pulse(30, 1f, 80, click), Pulse(30, 1f, 80, click), Pulse(30, 1f, primitive = click))
+            // Your account: asked, a swirl; logged in, a rise and a click; refused, two thuds.
+            AppSound.IDENTIFY -> listOf(Pulse(60, 0.7f, primitive = spin))
+            AppSound.IDENTIFIED -> listOf(Pulse(60, 1f, 40, rise), Pulse(40, 1f, primitive = click))
+            AppSound.IDENTIFY_FAILED -> listOf(Pulse(80, 1f, 80, thud), Pulse(80, 1f, primitive = thud))
+            // A memo: a knock and a swirl.
+            AppSound.MEMO -> listOf(Pulse(40, 1f, 60, click), Pulse(60, 0.7f, primitive = spin))
         }
     }
 

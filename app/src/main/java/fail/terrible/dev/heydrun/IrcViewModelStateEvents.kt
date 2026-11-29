@@ -57,6 +57,8 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
             val isMe = casefoldText(netId, ev.nick) == casefoldText(netId, myNick)
             if (isMe) {
                 val acct = ev.account.takeIf { it != "*" && it.isNotBlank() }
+                // Logged in, by SASL or NickServ; NickServ may say so too, so once.
+                if (acct != null && _state.value.connections[netId]?.myAccount == null) playAppSoundOnce(netId, AppSound.IDENTIFIED, acct)
                 setNetConn(netId) { it.copy(myAccount = acct) }
             }
             val line = when {

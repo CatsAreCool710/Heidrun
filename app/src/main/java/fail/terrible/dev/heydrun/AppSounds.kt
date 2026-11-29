@@ -26,8 +26,9 @@ import java.util.concurrent.ConcurrentHashMap
 
 /**
  * Heydrun's sounds. Most are irssi-sound's, by Jeremiah Ticket and Storm Dragon, rendered from
- * its SoX commands; connected and disconnected are Heydrun's own. [toggle] is the setting that
- * turns the sound on or off, shared by sounds that go together, and [labelRes] names it.
+ * its SoX commands; connected and disconnected are Heydrun's own; channel status, joining, netsplit,
+ * knock, account and memo sounds are mIRC With Speech's. [toggle] is the setting that turns the
+ * sound on or off, shared by sounds that go together, and [labelRes] names it.
  */
 enum class AppSound(val res: Int, val toggle: String, val labelRes: Int) {
     MESSAGE(R.raw.snd_message, "MESSAGE", R.string.setting_sound_messages),
@@ -55,7 +56,20 @@ enum class AppSound(val res: Int, val toggle: String, val labelRes: Int) {
     NICK(R.raw.snd_nick, "NICK", R.string.setting_sound_nick),
     TOPIC(R.raw.snd_topic, "TOPIC", R.string.setting_sound_topic),
     CONNECTED(R.raw.snd_connected, "CONNECTED", R.string.setting_sound_connected),
-    DISCONNECTED(R.raw.snd_disconnected, "DISCONNECTED", R.string.setting_sound_disconnected);
+    DISCONNECTED(R.raw.snd_disconnected, "DISCONNECTED", R.string.setting_sound_disconnected),
+    // mIRC With Speech's Default pack: your status in a channel, joining refused, the network, services.
+    OP(R.raw.snd_op, "OP", R.string.setting_sound_op),
+    DEOP(R.raw.snd_deop, "DEOP", R.string.setting_sound_deop),
+    VOICE(R.raw.snd_voice, "VOICE", R.string.setting_sound_voice),
+    DEVOICE(R.raw.snd_devoice, "DEVOICE", R.string.setting_sound_devoice),
+    BANNED(R.raw.snd_banned, "BANNED", R.string.setting_sound_banned),
+    LOCKED(R.raw.snd_locked, "LOCKED", R.string.setting_sound_locked),
+    NETSPLIT(R.raw.snd_netsplit, "NETSPLIT", R.string.setting_sound_netsplit),
+    KNOCK(R.raw.snd_knock, "KNOCK", R.string.setting_sound_knock),
+    IDENTIFY(R.raw.snd_identify, "IDENTIFY", R.string.setting_sound_identify),
+    IDENTIFIED(R.raw.snd_identified, "IDENTIFIED", R.string.setting_sound_identified),
+    IDENTIFY_FAILED(R.raw.snd_identify_failed, "IDENTIFY_FAILED", R.string.setting_sound_identify_failed),
+    MEMO(R.raw.snd_memo, "MEMO", R.string.setting_sound_memo);
 
     companion object {
         /** One entry per setting, in the order Settings lists them. */

@@ -359,6 +359,7 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                     is IrcEvent.PersistenceStatus -> setNetConn(netId) { it.copy(alwaysOn = ev.alwaysOn) }
                     is IrcEvent.AuthFailed -> {
                         noteDebugError(netId, "Auth failed (${ev.source}): ${ev.reason}")
+                        playAppSoundOnce(netId, AppSound.IDENTIFY_FAILED)
                         /**
                          * Auth failures:
                          *   PASS (464): the server rejects the connection; halt auto-reconnect.
@@ -505,6 +506,8 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                     }
                     is IrcEvent.ServerText -> {
                         val code = ev.code
+                        // RPL_KNOCK: someone asking to be let into a channel you can invite to.
+                        if (code == "710") playAppSound(AppSound.KNOCK)
                         val rt = runtimes[netId]
                         val motdCodes = setOf("375","372","376","422")
                         val hideMotd = _state.value.settings.hideMotdOnConnect
@@ -579,6 +582,11 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                     }
 
                     is IrcEvent.JoinError -> {
+                        // Turned away: banned, or the channel wants a key or an invite.
+                        when (ev.code) {
+                            "474" -> playAppSound(AppSound.BANNED, ev.channel)
+                            "473", "475" -> playAppSound(AppSound.LOCKED, ev.channel)
+                        }
                         val st = _state.value
                         val chanKey = resolveBufferKey(netId, ev.channel)
                         val dest = when {

@@ -549,6 +549,10 @@ internal fun scriptSoundNamed(name: String): AppSound? = when (name.lowercase(ja
     "topic" -> AppSound.TOPIC; "typing" -> AppSound.TYPING; "invite" -> AppSound.INVITE
     "kick" -> AppSound.KICKED; "dcc" -> AppSound.DCC_OFFER; "online" -> AppSound.NOTIFY_ONLINE
     "offline" -> AppSound.NOTIFY_OFFLINE; "connected" -> AppSound.CONNECTED; "disconnected" -> AppSound.DISCONNECTED
+    "op" -> AppSound.OP; "deop" -> AppSound.DEOP; "voice" -> AppSound.VOICE; "devoice" -> AppSound.DEVOICE
+    "banned" -> AppSound.BANNED; "locked" -> AppSound.LOCKED; "netsplit" -> AppSound.NETSPLIT; "knock" -> AppSound.KNOCK
+    "identify" -> AppSound.IDENTIFY; "identified" -> AppSound.IDENTIFIED; "identifyfailed" -> AppSound.IDENTIFY_FAILED
+    "memo" -> AppSound.MEMO
     else -> null
 }
 

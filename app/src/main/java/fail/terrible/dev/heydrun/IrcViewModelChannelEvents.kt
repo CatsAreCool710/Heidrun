@@ -520,7 +520,9 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
                 else showsOthersEvent(netId, k, ChannelEventKind.QUIT, ev.nick, ev.timeMs)
             }
             if (!isMeQuit) for (k in targets) smartFilter.left(k, foldedNick)
-            if (!ev.isHistory && !ownReplay && shownTargets.any { bufferSoundsFor(it) }) playAppSound(AppSound.QUIT, ev.nick)
+            // A netsplit's quits sound once, as a netsplit, wherever you are; others as quits.
+            if (!ev.isHistory && !ownReplay && isNetsplitReason(reason)) playAppSoundOnce(netId, AppSound.NETSPLIT, reason, windowMs = 30_000L)
+            else if (!ev.isHistory && !ownReplay && shownTargets.any { bufferSoundsFor(it) }) playAppSound(AppSound.QUIT, ev.nick)
             if (shownTargets.isNotEmpty() && !ownReplay) {
                 val host = ev.userHost ?: "*!*@*"
                 val line = if (st0.settings.hideHostnames) {
@@ -677,6 +679,11 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
                         else -> null
                     }
                     if (named != null) scriptEvent(named, netId, ev.channel, ev.byNick, isMe = isMe, fields = fields)
+                    // Your own status changing, wherever you are, as mIRC With Speech sounds it.
+                    if (isMe) when (letter) {
+                        'o' -> playAppSound(if (ev.adding) AppSound.OP else AppSound.DEOP, ev.byNick)
+                        'v' -> playAppSound(if (ev.adding) AppSound.VOICE else AppSound.DEVOICE, ev.byNick)
+                    }
                 }
             }
         }

@@ -679,7 +679,7 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
                         else -> null
                     }
                     if (named != null) scriptEvent(named, netId, ev.channel, ev.byNick, isMe = isMe, fields = fields)
-                    // Your own status changing, wherever you are, as mIRC With Speech sounds it.
+                    // Your own status changing, wherever you are.
                     if (isMe) when (letter) {
                         'o' -> playAppSound(if (ev.adding) AppSound.OP else AppSound.DEOP, ev.byNick)
                         'v' -> playAppSound(if (ev.adding) AppSound.VOICE else AppSound.DEVOICE, ev.byNick)

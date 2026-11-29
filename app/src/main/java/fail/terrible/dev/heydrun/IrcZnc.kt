@@ -34,8 +34,8 @@ private val MEMOSERV_NEW = Regex("you have (?:\\d+ )?new memos?|new memo from", 
 private val NETSPLIT_REASON = Regex("^[\\w*-]+(?:\\.[\\w*-]+)+ [\\w*-]+(?:\\.[\\w*-]+)+$")
 
 /**
- * The sound for a notice from [from], when it's one of the services' answers mIRC With Speech
- * sounded: NickServ asking you to identify, accepting or refusing the password, or MemoServ saying
+ * The sound for a notice from [from], when it's one of the services' answers with a sound of
+ * its own: NickServ asking you to identify, accepting or refusing the password, or MemoServ saying
  * there's a new memo. Null for any other notice.
  */
 internal fun serviceNoticeSound(from: String, text: String): AppSound? {

@@ -26,7 +26,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Which services' notices and which quits have the sounds taken from mIRC With Speech. */
+/** Which services' notices and which quits have sounds of their own. */
 class ServiceSoundsTest {
 
     @Test

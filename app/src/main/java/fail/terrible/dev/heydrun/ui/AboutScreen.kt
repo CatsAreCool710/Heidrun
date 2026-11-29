@@ -126,7 +126,6 @@ private val CREDITS: List<CreditGroup> = listOf(
         R.string.about_credits_thanks,
         listOf(
             Credit("irssi-sound", "Sounds, by Jeremiah Ticket and Storm Dragon", "https://git.stormux.org/storm/irssi-sound"),
-            Credit("mIRC With Speech", "Twelve event sounds, from its Default sound pack", "https://sourceforge.net/projects/mircwithspeech/"),
         ),
     ),
 )

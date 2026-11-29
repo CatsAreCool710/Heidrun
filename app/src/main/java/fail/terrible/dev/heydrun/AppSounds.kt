@@ -26,8 +26,8 @@ import java.util.concurrent.ConcurrentHashMap
 
 /**
  * Heydrun's sounds. Most are irssi-sound's, by Jeremiah Ticket and Storm Dragon, rendered from
- * its SoX commands; connected and disconnected are Heydrun's own; channel status, joining, netsplit,
- * knock, account and memo sounds are mIRC With Speech's. [toggle] is the setting that turns the
+ * its SoX commands; the rest are Heydrun's own, made in its style by
+ * tools/sounds/render_heydrun_sounds.py. [toggle] is the setting that turns the
  * sound on or off, shared by sounds that go together, and [labelRes] names it.
  */
 enum class AppSound(val res: Int, val toggle: String, val labelRes: Int) {
@@ -57,7 +57,7 @@ enum class AppSound(val res: Int, val toggle: String, val labelRes: Int) {
     TOPIC(R.raw.snd_topic, "TOPIC", R.string.setting_sound_topic),
     CONNECTED(R.raw.snd_connected, "CONNECTED", R.string.setting_sound_connected),
     DISCONNECTED(R.raw.snd_disconnected, "DISCONNECTED", R.string.setting_sound_disconnected),
-    // mIRC With Speech's Default pack: your status in a channel, joining refused, the network, services.
+    // Your status in a channel, joining refused, the network, services.
     OP(R.raw.snd_op, "OP", R.string.setting_sound_op),
     DEOP(R.raw.snd_deop, "DEOP", R.string.setting_sound_deop),
     VOICE(R.raw.snd_voice, "VOICE", R.string.setting_sound_voice),

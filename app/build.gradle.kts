@@ -12,7 +12,9 @@ plugins {
 // verifiers have; -PversionCode=N overrides it where there's no history.
 //
 // The version name is baseVersionName for stable builds. Dev builds (-Pdev=true, as the dev
-// workflow passes) add "-dev.<version code>", so a bug report names the exact build.
+// workflow passes) add "-dev.<version code>", so a bug report names the exact build. Once
+// baseVersionName is released (its tag v<version> exists), dev builds are named for the next
+// patch instead, so a dev build made after 1.8.0 is 1.8.1-dev.N, not a 1.8.0 one.
 val baseVersionName = "1.8.0"
 val isDevBuild: Boolean = providers.gradleProperty("dev").map { it == "true" }.getOrElse(false)
 val gitCommitCount: Int = runCatching {
@@ -23,7 +25,15 @@ val appVersionCode: Int = providers.gradleProperty("versionCode").map { it.toInt
     .getOrElse(gitCommitCount)
     // Never below the last hand-numbered release, 37.
     .coerceAtLeast(38)
-val appVersionName: String = if (isDevBuild) "$baseVersionName-dev.$appVersionCode" else baseVersionName
+val isBaseReleased: Boolean = isDevBuild && runCatching {
+    providers.exec { commandLine("git", "tag", "--list", "v$baseVersionName") }
+        .standardOutput.asText.get().isNotBlank()
+}.getOrDefault(false)
+val devBaseVersionName: String = if (!isBaseReleased) baseVersionName else
+    baseVersionName.split(".").let { parts ->
+        (parts.dropLast(1) + (parts.last().toInt() + 1).toString()).joinToString(".")
+    }
+val appVersionName: String = if (isDevBuild) "$devBaseVersionName-dev.$appVersionCode" else baseVersionName
 
 /** Prints the version name, for the release workflows to name tags and files. */
 tasks.register("printVersionName") {

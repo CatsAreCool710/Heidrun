@@ -190,6 +190,13 @@ internal class VmHarness(
 
 
     fun close() {
+        // Settings the test changed are written on the main thread, then by the store. A write
+        // left half done holds up the next test's, so both are finished first: the looper run,
+        // then a write of nothing, which the store does after any before it.
+        runCatching {
+            shadowOf(Looper.getMainLooper()).idle()
+            suspending { repo.updateSettings { it } }
+        }
         runCatching { vm.disconnectNetwork(netId) }
         server.close()
         AppVisibility.isForeground = false

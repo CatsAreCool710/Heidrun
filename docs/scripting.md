@@ -389,6 +389,8 @@ alias brag {
 }
 ```
 
+**About you and others:** `$address(nick[,network])` (their `nick!user@host`, once seen; use it with `$mask`) · `$account` (your services account) or `$account(nick[,network])` (theirs, where the server says) · `$away` (`true` or `false`) and `$awaymsg` (your away message) · `$chanmodes(#chan[,network])` (such as `+nt`) · `$lag` (milliseconds, when measured) · `$server` (the address you're connected to) · `$sysinfo` (the line /sysinfo sends) or `$sysinfo(part)` (one part, such as `cpu` or `battery`). A part that says more about you, such as `network` or `screenreader`, is empty unless it's switched on in Settings, Extras, Sysinfo, as /sysinfo sends it. `$account`, `$away`, `$awaymsg`, `$lag`, `$server` and `$sysinfo` need no brackets, but an event's own field of that name comes first.
+
 **Misc:** `$setting(key)` (host settings; e.g. `applang`/`lang` → device language
 code such as `en`) · `$json(body,path)` (§10) · `$urlencode(s)`
 

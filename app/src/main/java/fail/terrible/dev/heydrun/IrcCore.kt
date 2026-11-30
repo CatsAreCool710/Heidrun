@@ -539,6 +539,9 @@ class IrcClient(val config: IrcConfig) {
 
     private fun knownUser(nick: String): KnownUser? = synchronized(knownUsers) { knownUsers[casefold(nick)] }
 
+    /** The services account [nick] was last seen logged in to, or null when unknown or none. */
+    fun accountOf(nick: String): String? = knownUser(nick)?.account
+
     /** The last seen `user@host` of [nick], or null when either part is unknown. */
     fun userHostOf(nick: String): String? {
         val k = knownUser(nick) ?: return null

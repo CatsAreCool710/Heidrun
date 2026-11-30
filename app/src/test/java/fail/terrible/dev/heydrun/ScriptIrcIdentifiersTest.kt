@@ -67,6 +67,9 @@ class ScriptIrcIdentifiersTest {
                 "usercount" -> if (args[0] == "#a") "12" else "3"
                 "isop" -> (args[1] == "#a").toString()
                 "topic" -> "Welcome"
+                "server" -> "irc.example.org"
+                "away" -> "true"
+                "sysinfo" -> if (args.isEmpty()) "Heydrun v1" else "part ${args[0]}"
                 else -> ""
             }
         }
@@ -99,5 +102,19 @@ class ScriptIrcIdentifiersTest {
             "brag",
         )
         assertEquals(listOf("2 networks, 2 channels, op in 1, 15 people", "#a11y", "me alice Welcome"), echoed)
+    }
+
+    @Test
+    fun someNeedNoBrackets() {
+        run(
+            """
+            alias where {
+              echo ${'$'}chan on ${'$'}server, away ${'$'}away
+              echo ${'$'}chan ${'$'}sysinfo / ${'$'}sysinfo(cpu)
+            }
+            """.trimIndent(),
+            "where",
+        )
+        assertEquals(listOf("on irc.example.org, away true", "Heydrun v1 / part cpu"), echoed)
     }
 }

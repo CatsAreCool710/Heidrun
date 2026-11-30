@@ -773,6 +773,40 @@ fun IrcViewModel.scriptIrcValue(network: String?, name: String, args: List<Strin
                 else -> true
             }.toString()
         }
+        // $address(nick): their nick!user@host, when it's been seen.
+        "address" -> {
+            val nick = args.getOrNull(0)?.trim().orEmpty()
+            val net = scriptNetOf(args.getOrNull(1), network) ?: return ""
+            runtimes[net]?.client?.userHostOf(nick)?.let { "$nick!$it" }.orEmpty()
+        }
+        // $account: yours; $account(nick): theirs, as account-notify and account tags have told.
+        "account" -> {
+            val nick = args.getOrNull(0)?.trim().orEmpty()
+            val net = scriptNetOf(args.getOrNull(1), network) ?: return ""
+            if (nick.isEmpty()) st.connections[net]?.myAccount.orEmpty()
+            else runtimes[net]?.client?.accountOf(nick).orEmpty()
+        }
+        "away", "awaymsg" -> {
+            val net = scriptNetOf(args.getOrNull(0), network) ?: return if (name == "away") "false" else ""
+            if (name == "away") (net in awayMessages).toString() else awayMessages[net].orEmpty()
+        }
+        "chanmodes" -> {
+            val chan = args.getOrNull(0)?.trim().orEmpty()
+            val net = scriptNetOf(args.getOrNull(1), network) ?: return ""
+            st.buffers.entries.firstOrNull { (k, _) ->
+                val (n, b) = splitKey(k); n == net && casefoldText(net, b) == casefoldText(net, chan)
+            }?.value?.modeString.orEmpty()
+        }
+        "lag" -> scriptNetOf(args.getOrNull(0), network)?.let { st.connections[it]?.lagMs?.toString() }.orEmpty()
+        "server" -> scriptNetOf(args.getOrNull(0), network)?.let { n -> st.networks.firstOrNull { it.id == n }?.host }.orEmpty()
+        // $sysinfo: the line /sysinfo sends; $sysinfo(part): one part. A part that says more about
+        // you only when it's switched on in Sysinfo, as /sysinfo itself sends it.
+        "sysinfo" -> {
+            val key = args.getOrNull(0)?.trim()?.lowercase().orEmpty()
+            if (key.isEmpty()) return buildSysInfoLine(st.settings.sysinfoParts)
+            val part = SYSINFO_PART_LIST.firstOrNull { it.key == key } ?: return ""
+            if (part.revealing && key !in st.settings.sysinfoParts) "" else sysInfoPart(key).orEmpty()
+        }
         else -> ""
     }
 }

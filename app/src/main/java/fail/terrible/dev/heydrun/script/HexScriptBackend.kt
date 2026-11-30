@@ -618,7 +618,7 @@ class HexScriptBackend : ScriptBackend {
         }
         if (name.startsWith("age.") || name.startsWith("media.") || name.startsWith("screen.")) return cb.capability(name, emptyList()) to after
         if (aliases.containsKey(name.lowercase())) return (callUser(name, emptyList(), env)?.asStr() ?: "") to after
-        if (name in IRC_BARE) return callIdVal(name, emptyList(), env).asStr() to after
+        if (name in IRC_BARE && name !in env.fields) return callIdVal(name, emptyList(), env).asStr() to after
         if (name == "0") return env.args.size.toString() to after
         clockValue(name)?.let { return it to after }
         return (env.fields[name] ?: "") to after
@@ -1033,7 +1033,7 @@ class HexScriptBackend : ScriptBackend {
                 }
             }
             // $networks and $chans need no brackets, and are lists where a list is wanted.
-            if (after == t.length && name in IRC_BARE) return callIdVal(name, emptyList(), env)
+            if (after == t.length && name in IRC_BARE && name !in env.fields) return callIdVal(name, emptyList(), env)
         }
         return HexVal.Str(expand(t, env))
     }
@@ -1128,10 +1128,13 @@ class HexScriptBackend : ScriptBackend {
     private companion object {
         /** $networks, $chans([network]), $nicks(#chan[, network]): lists. */
         val IRC_LISTS = setOf("networks", "chans", "nicks")
-        /** $usercount, $topic, $isop, $ishop, $isvoice, $ison: one value each. */
-        val IRC_VALUES = setOf("usercount", "topic", "isop", "ishop", "isvoice", "ison")
-        /** Those that work without brackets too. */
-        val IRC_BARE = setOf("networks", "chans")
+        /** $usercount, $topic, $isop and the rest: one value each. */
+        val IRC_VALUES = setOf(
+            "usercount", "topic", "isop", "ishop", "isvoice", "ison",
+            "address", "account", "away", "awaymsg", "chanmodes", "lag", "server", "sysinfo",
+        )
+        /** Those that work without brackets too, unless the event has a field of that name. */
+        val IRC_BARE = setOf("networks", "chans", "account", "away", "awaymsg", "lag", "server", "sysinfo")
         /** In the order they're looked for: two-character ones before the one-character ones they start with. */
         val COMPARISON_OPS = listOf("===", "!==", "==", "!=", "<=", ">=", "<", ">", "isin", "iswm")
         val WHITESPACE = Regex("\\s+")

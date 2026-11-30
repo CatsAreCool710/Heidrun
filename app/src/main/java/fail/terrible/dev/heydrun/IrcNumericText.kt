@@ -49,6 +49,11 @@ internal fun IrcClient.formatNumeric(msg: IrcMessage): String? {
     // based on the mircColorsEnabled setting.
     val motdCodes = setOf("372", "375", "376")
     val t = msg.trailing?.let { if (code in motdCodes) it else stripIrcFormatting(it) }
+    // The reply as the server sent it, its words after what it names, "alice is now on your
+    // accept list"; null when it sent no words, for Heydrun's own wording then.
+    fun asSent(): String? = t?.takeIf { it.isNotBlank() }?.let { words ->
+        (msg.params.drop(1).map { stripIrcFormatting(it) }.filter { it.isNotBlank() } + words).joinToString(" ")
+    }
 
     return when (code) {
         // MOTD - pass raw text so colours/formatting are preserved for the renderer
@@ -68,6 +73,7 @@ internal fun IrcClient.formatNumeric(msg: IrcMessage): String? {
             // Typical: :server 396 <nick> <hiddenHost> :is now your hidden host
             val hidden = p(1)
             when {
+                hidden != null && !t.isNullOrBlank() -> "$hidden $t"
                 hidden != null -> tr(R.string.core_hidden_host, hidden)
                 t != null -> t
                 else -> null
@@ -103,9 +109,10 @@ internal fun IrcClient.formatNumeric(msg: IrcMessage): String? {
         "328" -> t?.let { tr(R.string.core_channel_url, it) }
         "329" -> {
             val ts = (p(2) ?: t)?.toLongOrNull()?.times(1000L)
+            // In the phone's own way of writing a date and time.
             val date = ts?.let {
-                val sdf = SimpleDateFormat("EEE MMM dd HH:mm:ss yyyy", Locale.getDefault())
-                sdf.format(java.util.Date(it))
+                java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.MEDIUM, java.text.DateFormat.MEDIUM, Locale.getDefault())
+                    .format(java.util.Date(it))
             } ?: tr(R.string.core_unknown)
             tr(R.string.core_channel_created, date)
         }
@@ -125,13 +132,13 @@ internal fun IrcClient.formatNumeric(msg: IrcMessage): String? {
             val user = p(2) ?: "?"
             val host = p(3) ?: "?"
             val real = t ?: ""
-            "$nick is $user@$host ${if (real.isBlank()) "" else "($real)"}"
+            tr(R.string.core_whois_is, nick, "$user@$host") + if (real.isBlank()) "" else " ($real)"
         }
         "312" -> {
             val nick = p(1) ?: return null
             val server = p(2) ?: "?"
             val info = t ?: ""
-            "$nick using $server ${if (info.isBlank()) "" else "($info)"}"
+            tr(R.string.core_whois_using, nick, server) + if (info.isBlank()) "" else " ($info)"
         }
         "313" -> {
             val nick = p(1) ?: return null
@@ -235,10 +242,10 @@ internal fun IrcClient.formatNumeric(msg: IrcMessage): String? {
         // Common errors
         "401" -> t ?: tr(R.string.core_err_no_such_nick_channel)
         "402" -> t ?: tr(R.string.core_err_no_such_server)
-        "403" -> p(1)?.takeIf { it.isNotBlank() }?.let { tr(R.string.core_err_no_such_channel_named, it) } ?: (t ?: tr(R.string.core_err_no_such_channel))
+        "403" -> asSent() ?: p(1)?.takeIf { it.isNotBlank() }?.let { tr(R.string.core_err_no_such_channel_named, it) } ?: tr(R.string.core_err_no_such_channel)
         "404" -> t ?: tr(R.string.core_err_cannot_send_to_channel)
         "406" -> t ?: tr(R.string.core_err_no_such_nickname)
-        "421" -> p(1)?.takeIf { it.isNotBlank() }?.let { tr(R.string.core_err_unknown_command_named, it) } ?: (t ?: tr(R.string.core_err_unknown_command))
+        "421" -> asSent() ?: p(1)?.takeIf { it.isNotBlank() }?.let { tr(R.string.core_err_unknown_command_named, it) } ?: tr(R.string.core_err_unknown_command)
         "433" -> t ?: tr(R.string.core_err_nick_in_use)
         "442" -> t ?: tr(R.string.core_not_on_channel)
         "461" -> t ?: tr(R.string.core_err_not_enough_params)
@@ -255,19 +262,20 @@ internal fun IrcClient.formatNumeric(msg: IrcMessage): String? {
 
         // CALLERID (user mode +g, on Solanum, Charybdis, Hybrid and others): private messages
         // only from people on the accept list.
-        "718" -> p(1)?.let { nick -> tr(R.string.core_callerid_blocked, nick, p(2) ?: "", nick) }
-        "717" -> p(1)?.let { tr(R.string.core_callerid_informed, it) }
-        "716" -> p(1)?.let { tr(R.string.core_callerid_target, it) }
-        "281" -> p(1)?.let { tr(R.string.core_accept_entry, it) }
-        "282" -> tr(R.string.core_accept_end)
-        "456" -> tr(R.string.core_accept_full)
-        "457" -> p(1)?.let { tr(R.string.core_accept_exists, it) }
-        "458" -> p(1)?.let { tr(R.string.core_accept_not, it) }
+        // The server's words where it sends them; Heydrun's wording, naming the command, otherwise.
+        "718" -> asSent() ?: p(1)?.let { nick -> tr(R.string.core_callerid_blocked, nick, p(2) ?: "", nick) }
+        "717" -> asSent() ?: p(1)?.let { tr(R.string.core_callerid_informed, it) }
+        "716" -> asSent() ?: p(1)?.let { tr(R.string.core_callerid_target, it) }
+        "281" -> asSent() ?: p(1)?.let { tr(R.string.core_accept_entry, it) }
+        "282" -> asSent() ?: tr(R.string.core_accept_end)
+        "456" -> asSent() ?: tr(R.string.core_accept_full)
+        "457" -> asSent() ?: p(1)?.let { tr(R.string.core_accept_exists, it) }
+        "458" -> asSent() ?: p(1)?.let { tr(R.string.core_accept_not, it) }
 
         // SILENCE: the server's own ignore list.
-        "271" -> (p(2) ?: p(1))?.let { tr(R.string.core_silence_entry, it) }
-        "272" -> tr(R.string.core_silence_end)
-        "511" -> tr(R.string.core_silence_full, p(1) ?: "")
+        "271" -> asSent() ?: (p(2) ?: p(1))?.let { tr(R.string.core_silence_entry, it) }
+        "272" -> asSent() ?: tr(R.string.core_silence_end)
+        "511" -> asSent() ?: tr(R.string.core_silence_full, p(1) ?: "")
 
         // Generic fallback
         else -> {

@@ -623,7 +623,9 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
             if (!st0.settings.hideTopicOnEntry) {
                 val whenStr = ev.setAtMs?.let {
                     try {
-                        java.text.SimpleDateFormat("EEE MMM dd HH:mm:ss yyyy", java.util.Locale.US).format(java.util.Date(it))
+                        // In the phone's own way of writing a date and time.
+                        java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.MEDIUM, java.text.DateFormat.MEDIUM, java.util.Locale.getDefault())
+                            .format(java.util.Date(it))
                     } catch (_: Throwable) {
                         java.util.Date(it).toString()
                     }

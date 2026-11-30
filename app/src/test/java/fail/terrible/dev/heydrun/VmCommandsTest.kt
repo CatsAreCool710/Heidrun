@@ -84,10 +84,11 @@ class VmCommandsTest : VmTest() {
         val h = app()
         h.type("/hilight pizza")
         h.waitFor { h.said("pizza highlights you now") }
-        assertEquals(listOf("pizza"), h.vm.state.value.settings.extraHighlightWords)
+        // Said as the change is made; the setting is saved a moment later.
+        h.waitFor { h.vm.state.value.settings.extraHighlightWords == listOf("pizza") }
         h.type("/hilight -pizza")
         h.waitFor { h.said("pizza no longer highlights you") }
-        assertTrue(h.vm.state.value.settings.extraHighlightWords.isEmpty())
+        h.waitFor { h.vm.state.value.settings.extraHighlightWords.isEmpty() }
     }
 
     @Test

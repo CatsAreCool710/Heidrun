@@ -834,8 +834,11 @@ internal fun IrcViewModel.requestClose(key: String, parted: Boolean = false) {
             viewModelScope.launch {
                 val kept = runCatching { withContext(historyLane) { history.oldest(netId, name) != null } }.getOrDefault(false)
                 // Nothing kept, nothing to ask about.
-                if (!kept) finishClose(key, deleteHistory = false, parted)
-                else _state.update { it.copy(closeAsk = CloseAsk(key, parted)) }
+                if (!kept) return@launch finishClose(key, deleteHistory = false, parted)
+                // One asked about at a time; the rest wait their turn rather than replace it.
+                val ask = CloseAsk(key, parted)
+                if (_state.value.closeAsk == null) _state.update { it.copy(closeAsk = ask) }
+                else if (_state.value.closeAsk?.key != key && closeAsks.none { it.key == key }) closeAsks.addLast(ask)
             }
         }
     }
@@ -843,13 +846,17 @@ internal fun IrcViewModel.requestClose(key: String, parted: Boolean = false) {
 
 /** Closes [key], deleting its kept history with [deleteHistory]; see [requestClose]. */
 fun IrcViewModel.finishClose(key: String, deleteHistory: Boolean, parted: Boolean) {
-    _state.update { if (it.closeAsk?.key == key) it.copy(closeAsk = null) else it }
+    nextCloseAsk(key)
     val (netId, name) = splitKey(key)
     if (deleteHistory) viewModelScope.launch(historyLane) { runCatching { history.forget(netId, name) } }
     if (isChannelOnNet(netId, name)) {
         val cli = runtimes[netId]?.client
-        if (cli != null && !parted) {
+        // Whether you're still in it now, which may have changed while you were asked.
+        val me = _state.value.connections[netId]?.myNick ?: _state.value.myNick
+        val inIt = _state.value.nicklists[key]?.any { sameNick(netId, parseNickWithPrefixes(netId, it).first, me) } == true
+        if (cli != null && !parted && inIt) {
             pendingCloseAfterPart.add(key)
+            if (deleteHistory) deleteOnPartEcho.add(key)
             // Close immediately; we still send PART but suppress recreating the buffer on the echo.
             removeBuffer(key)
             launchLogged { cli.sendRaw(cli.partCommand(name)) }
@@ -864,7 +871,16 @@ fun IrcViewModel.finishClose(key: String, deleteHistory: Boolean, parted: Boolea
 
 /** The close asked about wasn't wanted after all: the conversation stays as it is. */
 fun IrcViewModel.cancelClose() {
-    _state.update { it.copy(closeAsk = null) }
+    nextCloseAsk(_state.value.closeAsk?.key)
+}
+
+/** The close of [answered] is settled: the next waiting is asked about, if any. */
+private fun IrcViewModel.nextCloseAsk(answered: String?) {
+    closeAsks.removeAll { it.key == answered }
+    _state.update { st ->
+        if (answered != null && st.closeAsk?.key != answered) st
+        else st.copy(closeAsk = closeAsks.removeFirstOrNull())
+    }
 }
 
 internal fun IrcViewModel.removeBuffer(key: String) {

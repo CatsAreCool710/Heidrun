@@ -782,6 +782,12 @@ class IrcViewModel(
     internal val keptHistoryDone: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
     /** Lines kept since the history's limits were last applied; touched on [historyLane] only. */
     internal var keptSinceTidy = 0
+    /** Channels you parted yourself, until their part comes back, for Close the buffer when you part. */
+    internal val ownParts: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
+    /** Closes asked about, waiting while another is. */
+    internal val closeAsks = ArrayDeque<CloseAsk>()
+    /** Channels closed with their history deleted, until their part comes back: lines that came between go too. */
+    internal val deleteOnPartEcho: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
     /** Per-conversation settings have been read, for scrollback to wait on. */
     @Volatile internal var channelPrefsLoaded = false
     /** The network used last has been read, so it takes over only from the list's first choice. */

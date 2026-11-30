@@ -311,6 +311,10 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
                 chatHistory.releaseCatchup(leftKey)
                 leftChannelAtMs[leftKey] = ev.timeMs ?: System.currentTimeMillis()
                 val pendingKey = popPendingCloseForChannel(netId, ev.channel)
+                // Closed with its history deleted: what came in before the part went too.
+                if (pendingKey != null && deleteOnPartEcho.remove(pendingKey)) {
+                    viewModelScope.launch(historyLane) { runCatching { history.forget(netId, splitKey(pendingKey).second) } }
+                }
                 // User explicitly left - remove from reconnect rejoin list.
                 runtimes[netId]?.let { forgetManualJoin(netId, it, ev.channel) }
                 if (pendingKey != null) {
@@ -325,7 +329,9 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
                     )
                     return
                 }
-                closeAfter = !ev.isHistory && st0.settings.partClosesBuffer
+                // Only a part you asked for: not detaching from a bouncer, nor the server parting you.
+                val mine = ownParts.remove(leftKey)
+                closeAfter = !ev.isHistory && mine && st0.settings.partClosesBuffer
             }
 
             val chanKey = resolveBufferKey(netId, ev.channel)

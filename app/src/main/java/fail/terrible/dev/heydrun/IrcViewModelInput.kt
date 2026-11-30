@@ -1418,6 +1418,12 @@ private suspend fun IrcViewModel.runSingleInput(
                     append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_not_connected), isLocal = true, doNotify = false)
                     return
                 }
+                // A part of your own, so Close the buffer when you part closes it when it's done.
+                if (cmd == "part") {
+                    val arg1 = cmdLine.substringAfter(' ', "").trim().substringBefore(' ').takeIf { it.isNotBlank() }
+                    val chan = arg1?.takeIf { isChannelOnNet(netId, it) } ?: bufferName.takeIf { it != "*server*" }
+                    chan?.let { ownParts.add(resolveBufferKey(netId, it)) }
+                }
                 // Let the IRC client handle it
                 c.handleSlashCommand(cmdLine, bufferName)
                 return

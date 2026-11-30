@@ -294,16 +294,44 @@ class VmHistoryTest : VmTest() {
     fun partingClosesTheBufferOnlyWhenChosen() {
         val h = app()
         h.join("#a", "bob")
+        h.vm.sendInput("/part", h.vm.bufKey(h.netId, "#a"))
         h.hear(":me!u@h PART #a")
         assertTrue(h.buffer("#a") != null)
         h.vm.updateSettings { copy(partClosesBuffer = true) }
         h.join("#b", "bob")
+        h.vm.sendInput("/part", h.vm.bufKey(h.netId, "#b"))
         h.hear(":me!u@h PART #b")
         h.waitFor { h.buffer("#b") == null }
+        // A part you didn't ask for, such as a bouncer's detach, leaves it open.
+        h.join("#d", "bob")
+        h.hear(":me!u@h PART #d :detach")
+        assertTrue(h.buffer("#d") != null)
         // A kick never closes it.
         h.join("#c", "bob")
         h.hear(":bob!b@h KICK #c me :bye")
         assertTrue(h.buffer("#c") != null)
+    }
+
+    @Test
+    fun closesAskedAboutWaitTheirTurn() {
+        val h = app { copy(keepHistory = true, closedHistory = ClosedHistory.ASK) }
+        for (c in listOf("#x", "#y")) {
+            h.join(c, "bob")
+            h.hear(":bob!b@h PRIVMSG $c :hi $c")
+            h.waitFor { h.kept(c).isNotEmpty() }
+        }
+        val x = h.vm.bufKey(h.netId, "#x")
+        val y = h.vm.bufKey(h.netId, "#y")
+        h.vm.sendInput("/close", x)
+        h.waitFor { h.vm.state.value.closeAsk?.key == x }
+        h.vm.sendInput("/close", y)
+        h.hear(":srv NOTICE me :settle")
+        assertEquals(x, h.vm.state.value.closeAsk?.key)
+        h.vm.finishClose(x, deleteHistory = false, parted = false)
+        h.waitFor { h.vm.state.value.closeAsk?.key == y }
+        h.vm.cancelClose()
+        h.waitFor { h.vm.state.value.closeAsk == null }
+        assertTrue(h.buffer("#y") != null)
     }
 
     @Test

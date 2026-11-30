@@ -24,6 +24,7 @@ import android.net.NetworkCapabilities
 import android.os.Looper
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityManager
+import androidx.lifecycle.ViewModelStore
 import androidx.test.core.app.ApplicationProvider
 import fail.terrible.dev.heydrun.data.NetworkProfile
 import fail.terrible.dev.heydrun.data.SettingsRepository
@@ -47,6 +48,9 @@ internal class VmHarness(
     val ctx: Application = ApplicationProvider.getApplicationContext()
     val repo = SettingsRepository(ctx)
     val vm = IrcViewModel(repo, ctx)
+    // Held as an activity would hold it, so closing clears it: its coroutines, connection and
+    // script threads stop, rather than piling up over a run until the shared threads run out.
+    private val store = ViewModelStore().also { it.put("vm", vm) }
     val netId = "test"
 
     init {
@@ -198,6 +202,7 @@ internal class VmHarness(
             suspending { repo.updateSettings { it } }
         }
         runCatching { vm.disconnectNetwork(netId) }
+        runCatching { store.clear() }
         server.close()
         AppVisibility.isForeground = false
         AppVisibility.isActivityStarted = false

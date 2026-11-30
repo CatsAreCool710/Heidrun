@@ -780,7 +780,7 @@
     <string name="settings_cat_keyboard">Toetsenbord</string>
     <string name="settings_cat_keyboard_desc">Sneltoetsen naar buffers, om berichten te lezen en per toets</string>
     <string name="settings_cat_extras">Extra\'s</string>
-    <string name="settings_cat_extras_desc">Systeeminfo, nu aan het spelen, scripts en aliassen</string>
+    <string name="settings_cat_extras_desc">Systeeminfo, nu aan het spelen en scripts</string>
     <string name="settings_cat_media_files">Media en bestanden</string>
     <string name="settings_cat_history_logs">Geschiedenis en logboeken</string>
     <string name="extras_group_np">Nu aan het spelen</string>
@@ -2176,6 +2176,11 @@
     <string name="settings_alias_name">Aliasnaam (zonder “/”)</string>
     <string name="settings_alias_expansion">Uitbreiding (één commando, zonder “/”)</string>
     <string name="settings_add_alias">Alias toevoegen</string>
+    <string name="settings_cat_aliases">Aliassen</string>
+    <string name="settings_cat_aliases_desc">Je eigen opdrachten, elk voor andere</string>
+    <string name="settings_alias_new">Nieuwe alias</string>
+    <string name="settings_alias_taken">Je hebt al een /%1$s.</string>
+    <string name="settings_alias_help">In de opdracht is $channel de buffer waarin je bent, $network of $server het netwerk, $1 tot $9 de woorden die je erna typt, $* ze allemaal, en $me je nick. Bijvoorbeeld bl met msg *backlog $channel $1 laat je /bl 50 typen.</string>
     <string name="settings_scripts">Scripts</string>
     <string name="settings_scripts_desc">.hex-scripts laden en beheren (spellen, hulpmiddelen, eigen commando\'s).</string>
     <string name="script_screen_title">Script</string>

@@ -780,7 +780,7 @@
     <string name="settings_cat_keyboard">Clavier</string>
     <string name="settings_cat_keyboard_desc">Raccourcis vers les tampons, pour lire les messages et de chaque touche</string>
     <string name="settings_cat_extras">Extras</string>
-    <string name="settings_cat_extras_desc">Infos système, lecture en cours, scripts et alias</string>
+    <string name="settings_cat_extras_desc">Infos système, lecture en cours et scripts</string>
     <string name="settings_cat_media_files">Médias et fichiers</string>
     <string name="settings_cat_history_logs">Historique et journaux</string>
     <string name="extras_group_np">Lecture en cours</string>
@@ -2176,6 +2176,11 @@
     <string name="settings_alias_name">Nom de l\'alias (sans « / »)</string>
     <string name="settings_alias_expansion">Expansion (une commande, sans « / »)</string>
     <string name="settings_add_alias">Ajouter un alias</string>
+    <string name="settings_cat_aliases">Alias</string>
+    <string name="settings_cat_aliases_desc">Vos propres commandes, chacune pour d’autres</string>
+    <string name="settings_alias_new">Nouvel alias</string>
+    <string name="settings_alias_taken">Vous avez déjà un /%1$s.</string>
+    <string name="settings_alias_help">Dans la commande, $channel est le tampon où vous êtes, $network ou $server le réseau, $1 à $9 les mots tapés après, $* tous ces mots, et $me votre pseudo. Par exemple, bl avec msg *backlog $channel $1 vous permet de taper /bl 50.</string>
     <string name="settings_scripts">Scripts</string>
     <string name="settings_scripts_desc">Charger et gérer les scripts .hex (jeux, outils, commandes personnalisées).</string>
     <string name="script_screen_title">Script</string>

@@ -780,7 +780,7 @@
     <string name="settings_cat_keyboard">Клавиатура</string>
     <string name="settings_cat_keyboard_desc">Сочетания для буферов, чтения сообщений и каждой клавиши</string>
     <string name="settings_cat_extras">Дополнительно</string>
-    <string name="settings_cat_extras_desc">Сведения о системе, сейчас играет, скрипты и псевдонимы</string>
+    <string name="settings_cat_extras_desc">Сведения о системе, сейчас играет и скрипты</string>
     <string name="settings_cat_media_files">Медиа и файлы</string>
     <string name="settings_cat_history_logs">История и журналы</string>
     <string name="extras_group_np">Сейчас играет</string>
@@ -2176,6 +2176,11 @@
     <string name="settings_alias_name">Имя алиаса (без “/”)</string>
     <string name="settings_alias_expansion">Расшифровка (команда, без “/”)</string>
     <string name="settings_add_alias">Добавить алиас</string>
+    <string name="settings_cat_aliases">Алиасы</string>
+    <string name="settings_cat_aliases_desc">Свои команды, заменяющие другие</string>
+    <string name="settings_alias_new">Новый алиас</string>
+    <string name="settings_alias_taken">У вас уже есть /%1$s.</string>
+    <string name="settings_alias_help">В команде $channel — буфер, в котором вы, $network или $server — сеть, $1–$9 — слова, набранные после неё, $* — все они, $me — ваш ник. Например, bl с msg *backlog $channel $1 позволяет набрать /bl 50.</string>
     <string name="settings_scripts">Скрипты</string>
     <string name="settings_scripts_desc">Загрузка и управление скриптами .hex (игры, инструменты, свои команды).</string>
     <string name="script_screen_title">Скрипт</string>

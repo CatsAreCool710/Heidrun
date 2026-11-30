@@ -214,7 +214,7 @@ val SETTINGS_SEARCH_INDEX: List<SettingsSearchEntry> = listOf(
         descRes = R.string.setting_previews_wifi_only_desc, keywords = "wifi mobile data preview"),
 
     // Aliases
-    SettingsSearchEntry(R.string.settings_custom_aliases, SettingsCategory.EXTRAS,
+    SettingsSearchEntry(R.string.settings_custom_aliases, SettingsCategory.ALIASES,
         keywords = "alias command shortcut slash"),
 
     // Highlights

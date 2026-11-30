@@ -35,6 +35,7 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.Code
 import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.filled.Keyboard
 import androidx.compose.material.icons.filled.ViewAgenda
@@ -530,6 +531,8 @@ enum class SettingsCategory(
     IRC(R.string.settings_cat_connection, R.string.settings_cat_irc_desc, Icons.Filled.Dns),
     // What Heydrun does beyond chatting: /sysinfo, /np, scripts and aliases.
     EXTRAS(R.string.settings_cat_extras, R.string.settings_cat_extras_desc, Icons.Filled.AutoAwesome),
+    // Your own commands, on a page of their own rather than inside Extras.
+    ALIASES(R.string.settings_cat_aliases, R.string.settings_cat_aliases_desc, Icons.Filled.Code),
     PRIVACY(R.string.section_privacy, R.string.settings_cat_privacy_desc, Icons.Filled.Lock),
     // Media previews, and file transfers.
     MEDIA(R.string.settings_cat_media_files, R.string.settings_cat_media_desc, Icons.Filled.Image),

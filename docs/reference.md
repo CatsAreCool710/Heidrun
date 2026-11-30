@@ -229,13 +229,16 @@ What Heydrun does beyond chatting.
 - **Scripts can speak**: on by default. A script's `speak` is said through your screen reader or Heydrun's voice, for a spoken cue such as "your turn", a few lines at a time at most, while Heydrun is open and Do not disturb is off. See [Accessible scripts](scripting-for-screen-readers.md).
 - **Scripts can read encrypted messages**: on by default. Scripts see encrypted channels and queries as you do, so a script such as translate works there too. Off, they see none of the messages you send or receive there, so none can copy them elsewhere. Commands still reach scripts. See [Encryption](encryption.md#scripts-and-encrypted-buffers).
 
-### Custom aliases
-
-Your own slash commands. Give each one a name, without the `/`, and the command it runs, also without the `/`. You can also manage them with `/alias`. The command can use `$1` to `$9` for the words after it, `$2-` for the second word on, `$*` for all of them and `$$` for a dollar sign, `$chan` or `$channel` for the buffer you're in, `$net` or `$network` and `$server` for the network, `$nick` or `$me` for your nick, and the [variables](#variables), such as `$model`. A command that uses none of the words gets what you typed added after it. Heydrun starts with some aliases of its own; see [Default aliases](commands.md#default-aliases).
-
 ### Troubleshooting
 
 - **Raw protocol log**: off by default. Shows every line sent and received in a Raw buffer for each network. Passwords are hidden. Useful for reporting problems.
+
+
+## Aliases
+
+Its own page in Settings. **Add an alias**, at the top, opens a page with the alias's name and the command it runs, and **Save**. Each alias is a button, read as its name and command, that opens its page, where it can be changed, or taken away with **Remove**, last.
+
+Your own slash commands. Give each one a name, without the `/`, and the command it runs, also without the `/`. You can also manage them with `/alias`. The command can use `$1` to `$9` for the words after it, `$2-` for the second word on, `$*` for all of them and `$$` for a dollar sign, `$chan` or `$channel` for the buffer you're in, `$net` or `$network` and `$server` for the network, `$nick` or `$me` for your nick, and the [variables](#variables), such as `$model`. A command that uses none of the words gets what you typed added after it. Heydrun starts with some aliases of its own; see [Default aliases](commands.md#default-aliases).
 
 ## Privacy
 

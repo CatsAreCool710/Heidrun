@@ -780,7 +780,7 @@
     <string name="settings_cat_keyboard">Tastatur</string>
     <string name="settings_cat_keyboard_desc">Kürzel zu Puffern, zum Vorlesen von Nachrichten und für jede Taste</string>
     <string name="settings_cat_extras">Extras</string>
-    <string name="settings_cat_extras_desc">Systeminfo, aktuelle Wiedergabe, Skripte und Aliase</string>
+    <string name="settings_cat_extras_desc">Systeminfo, Now Playing und Skripte</string>
     <string name="settings_cat_media_files">Medien und Dateien</string>
     <string name="settings_cat_history_logs">Verlauf und Protokolle</string>
     <string name="extras_group_np">Aktuelle Wiedergabe</string>
@@ -2176,6 +2176,11 @@
     <string name="settings_alias_name">Aliasname (ohne “/”)</string>
     <string name="settings_alias_expansion">Ersetzung (ein Befehl, ohne “/”)</string>
     <string name="settings_add_alias">Alias hinzufügen</string>
+    <string name="settings_cat_aliases">Aliase</string>
+    <string name="settings_cat_aliases_desc">Eigene Befehle, die für andere stehen</string>
+    <string name="settings_alias_new">Neuer Alias</string>
+    <string name="settings_alias_taken">Du hast schon ein /%1$s.</string>
+    <string name="settings_alias_help">Im Befehl steht $channel für den Puffer, in dem du bist, $network oder $server für das Netzwerk, $1 bis $9 für die danach getippten Wörter, $* für alle und $me für deinen Nick. Zum Beispiel lässt dich bl mit msg *backlog $channel $1 /bl 50 tippen.</string>
     <string name="settings_scripts">Skripte</string>
     <string name="settings_scripts_desc">.hex-Skripte laden und verwalten (Spiele, Werkzeuge, eigene Befehle).</string>
     <string name="script_screen_title">Skript</string>

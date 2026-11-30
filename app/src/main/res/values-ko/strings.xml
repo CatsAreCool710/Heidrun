@@ -780,7 +780,7 @@
     <string name="settings_cat_keyboard">키보드</string>
     <string name="settings_cat_keyboard_desc">버퍼 이동, 메시지 읽기, 각 키의 단축키</string>
     <string name="settings_cat_extras">추가 기능</string>
-    <string name="settings_cat_extras_desc">시스템 정보, 지금 재생 중, 스크립트, 별칭</string>
+    <string name="settings_cat_extras_desc">시스템 정보, 지금 재생 중, 스크립트</string>
     <string name="settings_cat_media_files">미디어 및 파일</string>
     <string name="settings_cat_history_logs">기록 및 로그</string>
     <string name="extras_group_np">지금 재생 중</string>
@@ -2176,6 +2176,11 @@
     <string name="settings_alias_name">별칭 이름 (“/” 제외)</string>
     <string name="settings_alias_expansion">확장 (명령 하나, “/” 제외)</string>
     <string name="settings_add_alias">별칭 추가</string>
+    <string name="settings_cat_aliases">별칭</string>
+    <string name="settings_cat_aliases_desc">다른 명령을 대신하는 나만의 명령</string>
+    <string name="settings_alias_new">새 별칭</string>
+    <string name="settings_alias_taken">/%1$s이(가) 이미 있습니다.</string>
+    <string name="settings_alias_help">명령에서 $channel은 지금 있는 버퍼, $network 또는 $server는 네트워크, $1부터 $9는 뒤에 입력한 단어, $*는 그 전부, $me는 내 닉네임입니다. 예를 들어 bl을 msg *backlog $channel $1로 하면 /bl 50을 입력할 수 있습니다.</string>
     <string name="settings_scripts">스크립트</string>
     <string name="settings_scripts_desc">.hex 스크립트를 불러오고 관리합니다 (게임, 도구, 사용자 명령).</string>
     <string name="script_screen_title">스크립트</string>

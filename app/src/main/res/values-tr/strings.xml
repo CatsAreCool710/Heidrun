@@ -780,7 +780,7 @@
     <string name="settings_cat_keyboard">Klavye</string>
     <string name="settings_cat_keyboard_desc">Arabelleklere, mesaj okumaya ve her tuşa kısayollar</string>
     <string name="settings_cat_extras">Ekstralar</string>
-    <string name="settings_cat_extras_desc">Sistem bilgisi, şimdi çalan, betikler ve takma adlar</string>
+    <string name="settings_cat_extras_desc">Sistem bilgisi, şimdi çalan ve betikler</string>
     <string name="settings_cat_media_files">Medya ve dosyalar</string>
     <string name="settings_cat_history_logs">Geçmiş ve günlükler</string>
     <string name="extras_group_np">Şimdi çalan</string>
@@ -2175,7 +2175,12 @@
     <string name="settings_no_aliases">Henüz takma komut yok.</string>
     <string name="settings_alias_name">Takma komut adı (“/” olmadan)</string>
     <string name="settings_alias_expansion">Açılım (bir komut, “/” olmadan)</string>
-    <string name="settings_add_alias">Takma komut ekle</string>
+    <string name="settings_add_alias">Takma ad ekle</string>
+    <string name="settings_cat_aliases">Takma adlar</string>
+    <string name="settings_cat_aliases_desc">Başka komutların yerine geçen kendi komutların</string>
+    <string name="settings_alias_new">Yeni takma ad</string>
+    <string name="settings_alias_taken">Zaten bir /%1$s var.</string>
+    <string name="settings_alias_help">Komutta $channel bulunduğun arabellek, $network veya $server ağ, $1 ile $9 arası ondan sonra yazılan kelimeler, $* hepsi, $me de takma adındır. Örneğin bl ile msg *backlog $channel $1, /bl 50 yazmanı sağlar.</string>
     <string name="settings_scripts">Betikler</string>
     <string name="settings_scripts_desc">.hex betiklerini yükleyin ve yönetin (oyunlar, araçlar, özel komutlar).</string>
     <string name="script_screen_title">Betik</string>

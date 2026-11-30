@@ -127,8 +127,6 @@ item(key = "scripts_read_encrypted") {
     }
 }
 
-
-aliasSettings(state, s, ctx, onUpdate, onePage)
 item(key = "extras_hdr_trouble") { SettingsSubheading(stringResource(R.string.extras_group_trouble)) }
 item(key = "set_47") {
     Card(Modifier.fillMaxWidth()) {

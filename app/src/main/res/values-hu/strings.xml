@@ -780,7 +780,7 @@
     <string name="settings_cat_keyboard">Billentyűzet</string>
     <string name="settings_cat_keyboard_desc">Gyorsbillentyűk pufferekhez, üzenetek felolvasásához és minden gombhoz</string>
     <string name="settings_cat_extras">Extrák</string>
-    <string name="settings_cat_extras_desc">Rendszerinformáció, most szól, szkriptek és aliasok</string>
+    <string name="settings_cat_extras_desc">Rendszerinformáció, most játszott és szkriptek</string>
     <string name="settings_cat_media_files">Média és fájlok</string>
     <string name="settings_cat_history_logs">Előzmények és naplók</string>
     <string name="extras_group_np">Most szól</string>
@@ -2176,6 +2176,11 @@
     <string name="settings_alias_name">Alias neve (“/” nélkül)</string>
     <string name="settings_alias_expansion">Kifejtés (egy parancs, “/” nélkül)</string>
     <string name="settings_add_alias">Alias hozzáadása</string>
+    <string name="settings_cat_aliases">Aliasok</string>
+    <string name="settings_cat_aliases_desc">Saját parancsaid, mindegyik másokat helyettesít</string>
+    <string name="settings_alias_new">Új alias</string>
+    <string name="settings_alias_taken">Már van /%1$s.</string>
+    <string name="settings_alias_help">A parancsban a $channel az a puffer, amelyben vagy, a $network vagy $server a hálózat, a $1–$9 az utána gépelt szavak, a $* mindegyik, a $me pedig a neved. Például a bl és msg *backlog $channel $1 párossal beírhatod: /bl 50.</string>
     <string name="settings_scripts">Szkriptek</string>
     <string name="settings_scripts_desc">.hex szkriptek betöltése és kezelése (játékok, eszközök, egyéni parancsok).</string>
     <string name="script_screen_title">Szkript</string>

@@ -780,7 +780,7 @@
     <string name="settings_cat_keyboard">键盘</string>
     <string name="settings_cat_keyboard_desc">缓冲区、朗读消息和各按键的快捷键</string>
     <string name="settings_cat_extras">附加功能</string>
-    <string name="settings_cat_extras_desc">系统信息、正在播放、脚本和别名</string>
+    <string name="settings_cat_extras_desc">系统信息、正在播放和脚本</string>
     <string name="settings_cat_media_files">媒体和文件</string>
     <string name="settings_cat_history_logs">历史记录和日志</string>
     <string name="extras_group_np">正在播放</string>
@@ -2176,6 +2176,11 @@
     <string name="settings_alias_name">别名（不含「/」）</string>
     <string name="settings_alias_expansion">展开内容（一条命令，不含「/」）</string>
     <string name="settings_add_alias">添加别名</string>
+    <string name="settings_cat_aliases">别名</string>
+    <string name="settings_cat_aliases_desc">你自己的命令，每个代表其他命令</string>
+    <string name="settings_alias_new">新别名</string>
+    <string name="settings_alias_taken">你已有 /%1$s。</string>
+    <string name="settings_alias_help">在命令中，$channel 是你所在的缓冲区，$network 或 $server 是网络，$1 到 $9 是其后输入的词，$* 是全部，$me 是你的昵称。例如，bl 对应 msg *backlog $channel $1，即可输入 /bl 50。</string>
     <string name="settings_scripts">脚本</string>
     <string name="settings_scripts_desc">加载和管理 .hex 脚本（游戏、工具、自定义命令）。</string>
     <string name="script_screen_title">脚本</string>

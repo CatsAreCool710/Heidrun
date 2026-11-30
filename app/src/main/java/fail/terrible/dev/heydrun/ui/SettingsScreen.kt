@@ -622,6 +622,10 @@ fun SettingsScreen(
                 extrasSettings(state, s, ctx, onUpdate, onePage, onOpenScripts, onOpenSysinfo = { picked = SettingsCategory.SYSINFO })
             }
 
+            if (onePage || current == SettingsCategory.ALIASES) {
+                aliasSettings(state, s, ctx, onUpdate, onePage)
+            }
+
             if (onePage || current == SettingsCategory.SYSINFO) {
                 sysinfoSettings(s, onUpdate, onePage, sysinfoValues)
             }

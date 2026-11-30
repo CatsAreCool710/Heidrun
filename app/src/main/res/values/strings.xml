@@ -784,7 +784,7 @@
     <string name="settings_cat_keyboard">Keyboard</string>
     <string name="settings_cat_keyboard_desc">Shortcuts to buffers, to reading messages, and each key\'s own</string>
     <string name="settings_cat_extras">Extras</string>
-    <string name="settings_cat_extras_desc">System info, now playing, scripts and aliases</string>
+    <string name="settings_cat_extras_desc">System info, now playing and scripts</string>
     <string name="settings_cat_media_files">Media and files</string>
     <string name="settings_cat_history_logs">History and logs</string>
     <string name="extras_group_np">Now playing</string>
@@ -2162,7 +2162,12 @@
     <string name="settings_no_aliases">No aliases yet.</string>
     <string name="settings_alias_name">Alias name (no “/”)</string>
     <string name="settings_alias_expansion">Expansion (a command, no “/”)</string>
-    <string name="settings_add_alias">Add alias</string>
+    <string name="settings_add_alias">Add an alias</string>
+    <string name="settings_cat_aliases">Aliases</string>
+    <string name="settings_cat_aliases_desc">Your own commands, each standing for others</string>
+    <string name="settings_alias_new">New alias</string>
+    <string name="settings_alias_taken">You have a /%1$s already.</string>
+    <string name="settings_alias_help">In the command, $channel is the buffer you\'re in, $network or $server the network, $1 to $9 the words typed after it, $* all of them, and $me your nick. For example, bl with msg *backlog $channel $1 lets you type /bl 50.</string>
     <string name="settings_scripts">Scripts</string>
     <string name="settings_scripts_desc">Load and manage .hex scripts (games, tools, custom commands).</string>
     <string name="script_screen_title">Script</string>

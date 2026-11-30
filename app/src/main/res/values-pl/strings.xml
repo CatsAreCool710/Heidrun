@@ -780,7 +780,7 @@
     <string name="settings_cat_keyboard">Klawiatura</string>
     <string name="settings_cat_keyboard_desc">Skróty do buforów, czytania wiadomości i każdego klawisza</string>
     <string name="settings_cat_extras">Dodatki</string>
-    <string name="settings_cat_extras_desc">Informacje o systemie, teraz odtwarzane, skrypty i aliasy</string>
+    <string name="settings_cat_extras_desc">Informacje o systemie, teraz odtwarzane i skrypty</string>
     <string name="settings_cat_media_files">Multimedia i pliki</string>
     <string name="settings_cat_history_logs">Historia i logi</string>
     <string name="extras_group_np">Teraz odtwarzane</string>
@@ -2176,6 +2176,11 @@
     <string name="settings_alias_name">Nazwa aliasu (bez “/”)</string>
     <string name="settings_alias_expansion">Rozwinięcie (jedno polecenie, bez “/”)</string>
     <string name="settings_add_alias">Dodaj alias</string>
+    <string name="settings_cat_aliases">Aliasy</string>
+    <string name="settings_cat_aliases_desc">Własne polecenia zastępujące inne</string>
+    <string name="settings_alias_new">Nowy alias</string>
+    <string name="settings_alias_taken">Masz już /%1$s.</string>
+    <string name="settings_alias_help">W poleceniu $channel to bufor, w którym jesteś, $network lub $server to sieć, $1 do $9 to słowa wpisane po nim, $* wszystkie z nich, a $me to twój nick. Na przykład bl z msg *backlog $channel $1 pozwala wpisać /bl 50.</string>
     <string name="settings_scripts">Skrypty</string>
     <string name="settings_scripts_desc">Wczytywanie skryptów .hex i zarządzanie nimi (gry, narzędzia, własne polecenia).</string>
     <string name="script_screen_title">Skrypt</string>

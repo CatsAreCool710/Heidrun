@@ -780,7 +780,7 @@
     <string name="settings_cat_keyboard">لوحة المفاتيح</string>
     <string name="settings_cat_keyboard_desc">اختصارات للمخازن ولقراءة الرسائل ولكل مفتاح</string>
     <string name="settings_cat_extras">إضافات</string>
-    <string name="settings_cat_extras_desc">معلومات النظام، ما يُشغَّل الآن، النصوص البرمجية والأسماء المستعارة</string>
+    <string name="settings_cat_extras_desc">معلومات النظام، وما يُشغَّل الآن، والسكربتات</string>
     <string name="settings_cat_media_files">الوسائط والملفات</string>
     <string name="settings_cat_history_logs">السجل والسجلات</string>
     <string name="extras_group_np">يُشغَّل الآن</string>
@@ -2175,7 +2175,12 @@
     <string name="settings_no_aliases">لا توجد اختصارات بعد.</string>
     <string name="settings_alias_name">اسم الاختصار (بدون “/”)</string>
     <string name="settings_alias_expansion">التوسيع (أمر واحد، بدون “/”)</string>
-    <string name="settings_add_alias">إضافة اختصار</string>
+    <string name="settings_add_alias">إضافة اسم مستعار</string>
+    <string name="settings_cat_aliases">الأسماء المستعارة</string>
+    <string name="settings_cat_aliases_desc">أوامرك الخاصة، كل منها ينوب عن أوامر أخرى</string>
+    <string name="settings_alias_new">اسم مستعار جديد</string>
+    <string name="settings_alias_taken">لديك /%1$s مسبقًا.</string>
+    <string name="settings_alias_help">في الأمر، $channel هو المخزن المؤقت الذي أنت فيه، و$network أو $server الشبكة، و$1 إلى $9 الكلمات المكتوبة بعده، و$* جميعها، و$me اسمك المستعار. مثلًا، bl مع msg *backlog $channel $1 يتيح لك كتابة /bl 50.</string>
     <string name="settings_scripts">السكربتات</string>
     <string name="settings_scripts_desc">تحميل وإدارة سكربتات .hex (ألعاب وأدوات وأوامر مخصصة).</string>
     <string name="script_screen_title">نص برمجي</string>

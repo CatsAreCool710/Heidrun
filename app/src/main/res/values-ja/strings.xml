@@ -780,7 +780,7 @@
     <string name="settings_cat_keyboard">キーボード</string>
     <string name="settings_cat_keyboard_desc">バッファーへの移動、メッセージの読み上げ、各キーのショートカット</string>
     <string name="settings_cat_extras">その他の機能</string>
-    <string name="settings_cat_extras_desc">システム情報、再生中、スクリプト、エイリアス</string>
+    <string name="settings_cat_extras_desc">システム情報、再生中、スクリプト</string>
     <string name="settings_cat_media_files">メディアとファイル</string>
     <string name="settings_cat_history_logs">履歴とログ</string>
     <string name="extras_group_np">再生中</string>
@@ -2176,6 +2176,11 @@
     <string name="settings_alias_name">エイリアス名 (「/」なし)</string>
     <string name="settings_alias_expansion">展開後 (コマンド1つ、「/」なし)</string>
     <string name="settings_add_alias">エイリアスを追加</string>
+    <string name="settings_cat_aliases">エイリアス</string>
+    <string name="settings_cat_aliases_desc">ほかのコマンドの代わりになる自分のコマンド</string>
+    <string name="settings_alias_new">新しいエイリアス</string>
+    <string name="settings_alias_taken">/%1$s はすでにあります。</string>
+    <string name="settings_alias_help">コマンドでは、$channel は今いるバッファー、$network か $server はネットワーク、$1 から $9 は後に入力した語、$* はそのすべて、$me は自分のニックです。例えば bl を msg *backlog $channel $1 にすると /bl 50 と入力できます。</string>
     <string name="settings_scripts">スクリプト</string>
     <string name="settings_scripts_desc">.hex スクリプトの読み込みと管理 (ゲーム、ツール、カスタムコマンド)。</string>
     <string name="script_screen_title">スクリプト</string>

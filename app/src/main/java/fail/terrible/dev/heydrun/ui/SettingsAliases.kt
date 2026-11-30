@@ -17,28 +17,21 @@
 * along with this program.  If not, see <http://www.gnu.org/licenses/>.
 */
 
-@file:OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
-
 package fail.terrible.dev.heydrun.ui
 
-import androidx.compose.foundation.lazy.LazyListScope
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -46,10 +39,15 @@ import fail.terrible.dev.heydrun.R
 import fail.terrible.dev.heydrun.UiSettings
 import fail.terrible.dev.heydrun.UiState
 import fail.terrible.dev.heydrun.ui.kit.ButtonStyle
+import fail.terrible.dev.heydrun.ui.kit.Heading
 import fail.terrible.dev.heydrun.ui.kit.KitButton
 import fail.terrible.dev.heydrun.ui.kit.KitField
 
-/** The aliases category of the settings screen. */
+/**
+ * Aliases: a button for each, under Add an alias, as the scripts are listed; each opens a page
+ * of its own, with its name and command, Save, and Remove last. Back goes to the list, on the
+ * alias it came from.
+ */
 internal fun LazyListScope.aliasSettings(
     state: UiState,
     s: UiSettings,
@@ -57,71 +55,92 @@ internal fun LazyListScope.aliasSettings(
     onUpdate: (UiSettings.() -> UiSettings) -> Unit,
     onePage: Boolean,
 ) {
-item(key = "hdr_ALIASES") { SettingsSubheading(stringResource(R.string.settings_custom_aliases)) }
-item(key = "set_41") {
-    Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)) {
-        Text(
-            "Define your own commands. In the expansion use \$channel (current buffer), " +
-            "\$network/\$server, \$1–\$9 (arguments), \$* (all arguments), \$me (your nick). " +
-            "Example: name “bl”, expansion “msg *backlog \$channel \$1” lets you type /bl 50.",
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+    if (onePage) item(key = "hdr_ALIASES") { OnePageHeader(SettingsCategory.ALIASES) }
+    item(key = "aliases") { AliasesPage(s.commandAliases, onUpdate) }
+}
+
+/** The list, or one alias's page: "" while adding one, its name while editing it. */
+@Composable
+private fun AliasesPage(aliases: Map<String, String>, onUpdate: (UiSettings.() -> UiSettings) -> Unit) {
+    var editing by rememberSaveable { mutableStateOf<String?>(null) }
+    var returnTo by rememberSaveable { mutableStateOf<String?>(null) }
+    BackHandler(enabled = editing != null) { editing = null }
+    val open = editing
+    if (open != null) {
+        AliasEditor(
+            name = open,
+            expansion = aliases[open].orEmpty(),
+            taken = aliases.keys - open,
+            onSave = { name, expansion ->
+                onUpdate { copy(commandAliases = commandAliases - open + (name to expansion)) }
+                returnTo = name
+                editing = null
+            },
+            onRemove = {
+                onUpdate { copy(commandAliases = commandAliases - open) }
+                returnTo = null
+                editing = null
+            },
         )
-        Spacer(Modifier.height(8.dp))
-
-        val aliases = s.commandAliases.toSortedMap()
+        return
+    }
+    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        KitButton(label = stringResource(R.string.settings_add_alias), onClick = { editing = "" }, style = ButtonStyle.FILLED)
+        Text(stringResource(R.string.settings_alias_help), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         if (aliases.isEmpty()) {
-            Text(stringResource(R.string.settings_no_aliases), style = MaterialTheme.typography.bodySmall)
-        } else {
-            aliases.forEach { (name, expansion) ->
-                Row(
-                    modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text("/$name", style = MaterialTheme.typography.bodyMedium)
-                        Text(
-                            expansion,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                    KitButton(label = stringResource(R.string.remove), onClick = { onUpdate { copy(commandAliases = commandAliases - name) } }, style = ButtonStyle.TEXT)
-                }
-            }
+            Text(stringResource(R.string.settings_no_aliases), style = MaterialTheme.typography.bodyMedium)
         }
+        for ((name, expansion) in aliases.toSortedMap()) {
+            SectionRow(
+                label = "/$name",
+                summary = expansion,
+                onClick = { returnTo = name; editing = name },
+                takeFocus = returnTo == name,
+                onFocusTaken = { returnTo = null },
+            )
+        }
+    }
+}
 
-        Spacer(Modifier.height(8.dp))
-        var newName by remember { mutableStateOf("") }
-        var newExpansion by remember { mutableStateOf("") }
+/** One alias: its name and the command it stands for, Save, and Remove last for one already made. */
+@Composable
+private fun AliasEditor(
+    name: String,
+    expansion: String,
+    taken: Set<String>,
+    onSave: (String, String) -> Unit,
+    onRemove: () -> Unit,
+) {
+    var newName by rememberSaveable(name) { mutableStateOf(name) }
+    var newExpansion by rememberSaveable(name) { mutableStateOf(expansion) }
+    val cleanName = newName.trim().removePrefix("/").lowercase()
+    val nameOk = cleanName.isNotBlank() && cleanName.none { it.isWhitespace() || it == '/' }
+    val clash = cleanName in taken
+    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Heading(if (name.isEmpty()) stringResource(R.string.settings_alias_new) else "/$name")
         KitField(
             value = newName,
             onValueChange = { newName = it },
             label = stringResource(R.string.settings_alias_name),
+            hint = if (clash) stringResource(R.string.settings_alias_taken, cleanName) else null,
         )
-        Spacer(Modifier.height(4.dp))
         KitField(
             value = newExpansion,
             onValueChange = { newExpansion = it },
             label = stringResource(R.string.settings_alias_expansion),
+            hint = stringResource(R.string.settings_alias_help),
         )
-        Spacer(Modifier.height(4.dp))
-        val cleanName = newName.trim().removePrefix("/").lowercase()
-        val valid = cleanName.isNotBlank() && newExpansion.isNotBlank() &&
-            cleanName.none { it.isWhitespace() || it == '/' }
         KitButton(
-            label = stringResource(R.string.settings_add_alias),
-            onClick = {
-                val name = cleanName
-                val expansion = newExpansion.trim()
-                onUpdate { copy(commandAliases = commandAliases + (name to expansion)) }
-                newName = ""
-                newExpansion = ""
-            },
-            enabled = valid,
+            label = stringResource(R.string.save),
+            onClick = { onSave(cleanName, newExpansion.trim()) },
+            enabled = nameOk && !clash && newExpansion.isNotBlank(),
             style = ButtonStyle.FILLED,
         )
+        if (name.isNotEmpty()) {
+            KitButton(
+                label = stringResource(R.string.remove), onClick = onRemove,
+                description = stringResource(R.string.remove_named, "/$name"), style = ButtonStyle.TEXT, destructive = true,
+            )
+        }
     }
-}
-
 }

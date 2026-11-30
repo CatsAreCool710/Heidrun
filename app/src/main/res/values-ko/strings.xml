@@ -2582,6 +2582,7 @@
     <string name="cmd_raw">서버에 원시 IRC 줄을 보냅니다</string>
     <string name="cmd_quote">/raw의 다른 이름 — 서버에 원시 IRC 줄을 보냅니다</string>
     <string name="cmd_sysinfo">휴대전화 정보 또는 일부를 보냅니다(예: /sysinfo memory). -show는 나에게만 표시</string>
+    <string name="cmd_hexeval">/hexeval $calc(6 * 7)처럼 스크립트 식을 계산해 결과를 나에게만 표시</string>
     <string name="sysinfo_unknown_part">/sysinfo에는 %1$s 항목이 없습니다. 항목: app, device, cpu, memory, storage, graphics, uptime, battery.</string>
     <string name="cmd_np">재생 중인 음악이나 팟캐스트를 보냅니다. -show는 나에게만 표시</string>
     <string name="np_no_access">/np가 재생 중인 항목을 보려면 Android 알림 접근 권한이 필요합니다. 설정, 개인정보, 권한 검토, 지금 재생 중에서 허용하세요.</string>

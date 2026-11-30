@@ -208,6 +208,7 @@ internal val IRC_COMMANDS = listOf(
     IrcCommand("quote", "/quote <command>", R.string.cmd_quote),
     IrcCommand("np", "/np [-show]", R.string.cmd_np),
     IrcCommand("nowplaying", "/nowplaying [-show]", R.string.cmd_np),
+    IrcCommand("hexeval", "/hexeval <expression>", R.string.cmd_hexeval),
     IrcCommand("sysinfo", "/sysinfo [app | device | cpu | memory | storage | graphics | uptime | battery] [-show]", R.string.cmd_sysinfo),
 
     // Query / services shorthands

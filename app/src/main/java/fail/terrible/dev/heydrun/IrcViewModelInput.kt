@@ -605,6 +605,15 @@ private suspend fun IrcViewModel.runSingleInput(
                 }
                 return
             }
+            "hexeval" -> {
+                // /hexeval <expression>: what it works out to, as a script would; shown only here.
+                val expr = cmdLine.substringAfter(' ', "").trim()
+                val text = if (expr.isEmpty()) appContext.getString(R.string.cmd_hexeval)
+                    else "$expr = " + scriptEngine.evaluate(expr, netId, bufferName)
+                append(currentKey, from = null, text = "*** $text", isLocal = true, doNotify = false)
+                return
+            }
+
             "sysinfo" -> {
                 // /sysinfo [part] [-show]: one part, or the line the format setting makes;
                 // -show shows it here without sending it.

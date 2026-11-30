@@ -151,6 +151,7 @@ Register with `on <EVENT> {... }`. Event names are case-insensitive.
 | event | fires when | notes |
 |---|---|---|
 | `LOAD` | after every (re)load of the scripts | set up globals, register sidebar launchers here |
+| `UNLOAD` | before the scripts are reloaded, as when one is added, changed, switched off or removed | tidy up, say goodbye; LOAD follows. Use `set -p` for what should last |
 | `TEXT` | an **incoming** chat line arrives | can transform or suppress it (see below). Not for lines you send from this device (that's INPUT); your own lines from another client, such as through a bouncer, arrive with `$isme` true |
 | `ACTION` | like TEXT but for `/me` actions | |
 | `INPUT` | you press send in the input box, before the line is processed | can transform/suppress it; `/commands` included (`$iscmd`). Lines sent by scripts, buttons and menus don't trigger it |
@@ -181,6 +182,10 @@ Register with `on <EVENT> {... }`. Event names are case-insensitive.
 | `BUFFER` | you move to another buffer | `$chan` and `$network` are the buffer you moved to; `$text` is empty. Not when Heydrun opens or comes to the front (see APPACTIVE) |
 | `DND` | Heydrun's Do not disturb turns on or off, however it was done | `$text` is `on` or `off`, so `on DND:off` runs only as it ends; `$chan` is the buffer you're in |
 | `URL` | a link is added to the Links list | `$url` is the link, `$text` the whole message, `$nick` who posted it, `$chan` where. Once for each link in a line. Only while **Collect links** is on, so only for live lines, and your own only with **Include your own links**; links in encrypted buffers only while Log encrypted messages is on. An `on URL:<pattern>` filter matches `$text`, so `on URL:*youtube*` works |
+| `AWAY` | you go away or come back, or someone does, on servers with away-notify | `$nick`, `$away` is `true` or `false`, `$text` the away message, `$isme` when it's you. Not for a changed message |
+| `ACCOUNT` | someone logs in to or out of their services account, you included, on servers with account-notify | `$nick`, `$account` (empty when logged out), `$isme` |
+| `WALLOPS` | a wallops, globops, locops or operwall arrives | `$text` the line as shown, `$code` which of them |
+| `OPEN` | someone else opens a private conversation with you | `$nick`, `$text` their first line; once, when the query is made. Encrypted first lines only while Scripts can read encrypted messages is on |
 | `SIGNAL:<name>` | a `signal`, `timer`, or HTTP callback fires `<name>` | your own async plumbing |
 
 Optional glob filter: `on TEXT:*help*` only runs when the text matches the glob
@@ -404,6 +409,10 @@ alias brag {
 ```
 
 **About you and others:** `$address(nick[,network])` (their `nick!user@host`, once seen; use it with `$mask`) · `$account` (your services account) or `$account(nick[,network])` (theirs, where the server says) · `$away` (`true` or `false`) and `$awaymsg` (your away message) · `$chanmodes(#chan[,network])` (such as `+nt`) · `$lag` (milliseconds, when measured) · `$server` (the address you're connected to) · `$sysinfo` (the line /sysinfo sends) or `$sysinfo(part)` (one part, such as `cpu` or `battery`). A part that says more about you, such as `network` or `screenreader`, is empty unless it's switched on in Settings, Extras, Sysinfo, as /sysinfo sends it. `$account`, `$away`, `$awaymsg`, `$lag`, `$server` and `$sysinfo` need no brackets, but an event's own field of that name comes first.
+
+**Trying it out:** type `/hexeval` and an expression, such as `/hexeval $calc(6 * 7)` or
+`/hexeval $mask($address(alice), 2)`, to see what it gives, shown only to you; a list or map
+shows as JSON. It runs as in a script in the buffer you're in, so `$chan` and your aliases work.
 
 **Misc:** `$setting(key)` (host settings; e.g. `applang`/`lang` → device language
 code such as `en`) · `$json(body,path)` (§10) · `$urlencode(s)`

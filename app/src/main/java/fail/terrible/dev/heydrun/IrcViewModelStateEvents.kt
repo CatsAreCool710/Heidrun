@@ -61,6 +61,8 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
                 if (acct != null && _state.value.connections[netId]?.myAccount == null) playAppSoundOnce(netId, AppSound.IDENTIFIED, acct)
                 setNetConn(netId) { it.copy(myAccount = acct) }
             }
+            scriptEvent("ACCOUNT", netId, "", ev.nick, ev.account.takeIf { it != "*" }.orEmpty(), isMe,
+                fields = mapOf("account" to ev.account.takeIf { it != "*" }.orEmpty()))
             val line = when {
                 ev.account == "*" -> if (isMe) "* " + appContext.getString(R.string.vm_ev_you_logged_out)
                                      else "* " + appContext.getString(R.string.vm_ev_logged_out, ev.nick)
@@ -156,6 +158,11 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
             }
             val fold = casefoldText(netId, ev.nick)
             val wasAway = awayMap.containsKey(fold)
+            // Going away or coming back, not a changed message.
+            if (wasAway != (ev.awayMessage != null)) {
+                scriptEvent("AWAY", netId, "", ev.nick, ev.awayMessage.orEmpty(), isMyNick(netId, ev.nick),
+                    fields = mapOf("away" to (ev.awayMessage != null).toString()))
+            }
             val suppressAnnouncement = _state.value.settings.hideAwayNotify
             if (ev.awayMessage != null) {
                 // Nick set or changed away message.
@@ -281,6 +288,8 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
         is IrcEvent.SelfAwayChanged -> {
             if (ev.message == null) awayMessages.remove(netId)
             else awayMessages[netId] = ev.message
+            scriptEvent("AWAY", netId, "", _state.value.connections[netId]?.myNick, ev.message.orEmpty(), isMe = true,
+                fields = mapOf("away" to (ev.message != null).toString()))
         }
 
         is IrcEvent.HistoryBatchStart -> {

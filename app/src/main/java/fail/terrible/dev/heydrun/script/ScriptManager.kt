@@ -210,6 +210,8 @@ class ScriptManager(
 
     /** Drop everything and re-load all enabled scripts; refresh per-script status; fire LOAD. */
     fun reloadAll() {
+        // `on UNLOAD {}` runs before the scripts go, as LOAD runs after they come back.
+        engine.dispatch("UNLOAD", EventData(network = "", buffer = ""))
         engine.resetHandlers()
         errors.clear()
         val disabled = disabledSet()

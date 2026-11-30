@@ -106,6 +106,15 @@ class HexScriptBackend : ScriptBackend {
         runBody(block.body, envForEvent(event, cb, owners[block], userInitiated = true))
     }
 
+    override fun evaluate(expr: String, network: String, buffer: String): String {
+        val env = envForEvent(EventData(network = network, buffer = buffer), cb, null, userInitiated = true)
+        // A list or map shows as JSON, so its shape can be seen.
+        return when (val v = evalVal(expr, env)) {
+            is HexVal.Str -> v.s
+            else -> JsonLite.write(v)
+        }
+    }
+
     private val CHANNEL_EVENTS = setOf(
         "JOIN", "PART", "KICK", "MODE", "OP", "DEOP", "VOICE", "DEVOICE", "HELP", "DEHELP",
         "BAN", "UNBAN", "RAWMODE", "TOPIC", "INVITE",
@@ -127,6 +136,7 @@ class HexScriptBackend : ScriptBackend {
         "NOTICE", "CONNECT", "DISCONNECT", "OP", "DEOP", "VOICE", "DEVOICE", "HELP", "DEHELP",
         "BAN", "UNBAN", "RAWMODE", "TOPIC", "INVITE", "CTCP", "CTCPREPLY", "SNOTICE", "NOTIFY",
         "UNOTIFY", "APPACTIVE", "FILERCVD", "FILESENT", "SPEAK", "HIGHLIGHT", "TYPING", "BUFFER", "DND", "URL",
+        "UNLOAD", "AWAY", "ACCOUNT", "WALLOPS", "OPEN",
     )
 
     private fun filterMatches(block: HexBlock, text: String): Boolean {

@@ -531,6 +531,7 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                             bufKey(netId, "*server*")
                         }
                         val isMotdLine = code == "372"
+                        if (code in WALLOPS_CODES) scriptEvent("WALLOPS", netId, "*server*", text = ev.text, fields = mapOf("code" to code.orEmpty()))
                         // Script NUMERIC hook: lets a script rewrite or drop server output before it
                         // is printed, which is how a user filters the WHOIS numerics they don't want.
                         // Only the printing is skipped on halt; the bookkeeping below still runs.
@@ -1193,3 +1194,6 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
         else -> Unit
     }
 }
+
+/** Server text that's a wallops or one of its kin, raised to scripts as WALLOPS. */
+private val WALLOPS_CODES = setOf("WALLOPS", "GLOBOPS", "LOCOPS", "OPERWALL")

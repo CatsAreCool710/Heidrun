@@ -2582,6 +2582,7 @@
     <string name="cmd_raw">サーバーに生の IRC 行を送ります</string>
     <string name="cmd_quote">/raw の別名 — サーバーに生の IRC 行を送ります</string>
     <string name="cmd_sysinfo">スマホの情報またはその一部を送信（例: /sysinfo memory）。-show は自分にだけ表示</string>
+    <string name="cmd_hexeval">/hexeval $calc(6 * 7) のようにスクリプトの式を計算し、結果を自分にだけ表示</string>
     <string name="sysinfo_unknown_part">/sysinfo に %1$s という項目はありません。項目: app, device, cpu, memory, storage, graphics, uptime, battery。</string>
     <string name="cmd_np">再生中の音楽やポッドキャストを送信。-show は自分にだけ表示</string>
     <string name="np_no_access">/np が再生中の内容を知るには Android の通知へのアクセスが必要です。設定 › プライバシー › 権限を確認 › 再生中 で許可してください。</string>

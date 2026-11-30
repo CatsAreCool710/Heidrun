@@ -199,6 +199,12 @@ class ScriptEngine(
         return true
     }
 
+    /** What [expr] works out to, as a script would, for /hexeval; a failure is said as for a script. */
+    fun evaluate(expr: String, network: String?, buffer: String?): String {
+        if (!started) start()
+        return guarded("/hexeval", "") { withCtx(network, buffer) { backend.evaluate(expr, network.orEmpty(), buffer.orEmpty()) } }
+    }
+
     /** Generic notify event (JOIN/PART/QUIT/NOTICE/...). Wire from the matching handleEvent branches. */
     fun dispatch(eventName: String, event: EventData) {
         if (!started) return

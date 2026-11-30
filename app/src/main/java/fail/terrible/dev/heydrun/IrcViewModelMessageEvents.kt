@@ -280,7 +280,13 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
                 return
             }
 
+            // A conversation someone else opened, for `on OPEN`.
+            val opening = ev.isPrivate && !fromMe && !ev.isHistory && targetKey !in _state.value.buffers
             ensureBuffer(targetKey)
+            if (opening) {
+                scriptEvent("OPEN", netId, splitKey(targetKey).second, ev.from,
+                    if (mayShareDecrypted(ev.encryption, st.settings.scriptsReadEncrypted)) ev.text else "", isPrivate = true)
+            }
             // Clear this nick's typing indicator when they send a message (implicit "done").
             if (!fromMe) {
                 _state.update { st ->

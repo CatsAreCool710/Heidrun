@@ -93,6 +93,16 @@ class HexTimersAndSavedTest {
     }
 
     @Test
+    fun hexevalWorksOutAnExpression() {
+        val h = Hex("t" to "alias double { return §calc(§1 * 2) }")
+        assertEquals("42", h.engine.evaluate("§calc(6 * 7)".replace('§', '$'), "net", "#chan"))
+        assertEquals("""["a","b"]""", h.engine.evaluate("§list(a, b)".replace('§', '$'), "net", "#chan"))
+        // Aliases are functions too, and the context is the buffer it was typed in.
+        assertEquals("10", h.engine.evaluate("§double(5)".replace('§', '$'), "net", "#chan"))
+        assertEquals("#chan", h.engine.evaluate("§chan".replace('§', '$'), "net", "#chan"))
+    }
+
+    @Test
     fun eachScriptKeepsItsOwn() {
         val h = Hex("one" to "alias a { set -p %x 1 }", "two" to "alias b { set -p %y 2 }")
         h.cmd("a"); h.cmd("b")

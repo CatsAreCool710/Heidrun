@@ -111,6 +111,8 @@
     <string name="setting_group_presence_desc">Három vagy több egymás után egy sorként jelenik meg, például „3 belépett, 1 kilépett”. Aktiválva mindet mutatja.</string>
     <string name="setting_fold_netsplits">Hálózati szakadások egy sorban</string>
     <string name="setting_fold_netsplits_desc">Alapból ki. Ha a szerverek szétválnak, mindenki kilépése egy sorban jelenik meg, mindegyik nevével, és az újracsatlakozásuk is, amikor a szerverek újra összekapcsolódnak. A taglisták mindkét esetben frissülnek.</string>
+    <string name="setting_fold_long_messages">Hosszú üzenetek összecsukása</string>
+    <string name="setting_fold_long_messages_desc">Alapból be. A 8 sornál hosszabb üzenet az első 8 sort mutatja, a többihez Továbbiak gombbal. Mindig teljesen felolvassa.</string>
     <string name="presence_show">mind mutatása</string>
     <string name="setting_show_timestamps">Időbélyegek megjelenítése</string>
     <string name="setting_show_server_time">A szerver idejének megjelenítése</string>

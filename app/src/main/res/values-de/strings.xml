@@ -111,6 +111,8 @@
     <string name="setting_group_presence_desc">Drei oder mehr hintereinander erscheinen als eine Zeile, etwa „3 beigetreten, 1 gegangen“. Aktivieren zeigt jede einzeln.</string>
     <string name="setting_fold_netsplits">Netsplits in einer Zeile zusammenfassen</string>
     <string name="setting_fold_netsplits_desc">Standardmäßig aus. Wenn sich Server trennen, erscheinen alle Quits als eine Zeile mit allen Namen, ebenso die Joins, wenn sie sich wieder verbinden. Die Mitgliederlisten werden so oder so aktualisiert.</string>
+    <string name="setting_fold_long_messages">Lange Nachrichten einklappen</string>
+    <string name="setting_fold_long_messages_desc">Standardmäßig an. Eine Nachricht mit mehr als 8 Zeilen zeigt die ersten 8 und „Mehr anzeigen“ für den Rest. Vorgelesen wird sie immer ganz.</string>
     <string name="presence_show">einzeln zeigen</string>
     <string name="setting_show_timestamps">Zeitstempel anzeigen</string>
     <string name="setting_show_server_time">Zeit des Servers anzeigen</string>

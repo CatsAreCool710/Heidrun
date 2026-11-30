@@ -111,6 +111,8 @@
     <string name="setting_group_presence_desc">Trzy lub więcej z rzędu pokazują się jako jedna linia, np. „weszło: 3, wyszło: 1”. Aktywuj, by zobaczyć każdą.</string>
     <string name="setting_fold_netsplits">Zwijaj netsplity do jednego wiersza</string>
     <string name="setting_fold_netsplits_desc">Domyślnie wyłączone. Gdy serwery się rozdzielą, wyjścia wszystkich pokazują się w jednym wierszu z ich nickami, a powroty, gdy serwery się połączą. Listy członków aktualizują się w obu przypadkach.</string>
+    <string name="setting_fold_long_messages">Zwijaj długie wiadomości</string>
+    <string name="setting_fold_long_messages_desc">Domyślnie włączone. Wiadomość dłuższa niż 8 wierszy pokazuje pierwsze 8 i Pokaż więcej dla reszty. Zawsze jest czytana w całości.</string>
     <string name="presence_show">pokaż każde</string>
     <string name="setting_show_timestamps">Pokaż znaczniki czasu</string>
     <string name="setting_show_server_time">Pokazuj czas serwera</string>

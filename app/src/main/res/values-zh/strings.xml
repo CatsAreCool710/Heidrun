@@ -111,6 +111,8 @@
     <string name="setting_group_presence_desc">连续三条及以上显示为一行，例如“3 人加入，1 人离开”。激活它可显示每一条。</string>
     <string name="setting_fold_netsplits">将网络分裂合并为一行</string>
     <string name="setting_fold_netsplits_desc">默认关闭。服务器分裂时，所有人的退出显示为一行并列出所有昵称，服务器重新连接时的加入也一样。成员列表无论如何都会更新。</string>
+    <string name="setting_fold_long_messages">折叠长消息</string>
+    <string name="setting_fold_long_messages_desc">默认打开。超过 8 行的消息只显示前 8 行，其余用“显示更多”展开。朗读时始终读全文。</string>
     <string name="presence_show">逐条显示</string>
     <string name="setting_show_timestamps">显示时间戳</string>
     <string name="setting_show_server_time">显示服务器时间</string>

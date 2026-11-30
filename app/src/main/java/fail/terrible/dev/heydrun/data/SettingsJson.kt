@@ -190,6 +190,7 @@ internal object SettingsJson {
                 colorChannelEvents = o.optBoolean("colorChannelEvents", true),
                 groupPresence = o.optBoolean("groupPresence", false),
                 foldNetsplits = o.optBoolean("foldNetsplits", false),
+                foldLongMessages = o.optBoolean("foldLongMessages", true),
                 hideAwayNotify = o.optBoolean("hideAwayNotify", false),
 
                 highlightOnNick = o.optBoolean("highlightOnNick", true),
@@ -472,6 +473,7 @@ internal object SettingsJson {
         o.put("colorChannelEvents", s.colorChannelEvents)
         o.put("groupPresence", s.groupPresence)
         o.put("foldNetsplits", s.foldNetsplits)
+        o.put("foldLongMessages", s.foldLongMessages)
         o.put("hideAwayNotify", s.hideAwayNotify)
 
         o.put("highlightOnNick", s.highlightOnNick)

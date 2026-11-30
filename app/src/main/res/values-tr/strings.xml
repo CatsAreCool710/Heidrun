@@ -111,6 +111,8 @@
     <string name="setting_group_presence_desc">Art arda üç veya daha fazlası \"3 katıldı, 1 ayrıldı\" gibi tek satır görünür. Her birini görmek için etkinleştirin.</string>
     <string name="setting_fold_netsplits">Ağ ayrılmalarını tek satırda topla</string>
     <string name="setting_fold_netsplits_desc">Varsayılan olarak kapalı. Sunucular ayrıldığında herkesin çıkışı hepsinin adını içeren tek satırda, sunucular yeniden birleştiğinde katılımları da öyle gösterilir. Üye listeleri her iki durumda da güncellenir.</string>
+    <string name="setting_fold_long_messages">Uzun mesajları daralt</string>
+    <string name="setting_fold_long_messages_desc">Varsayılan olarak açık. 8 satırdan uzun bir mesaj ilk 8 satırı ve kalanı için Daha fazla göster\'i gösterir. Her zaman tamamı okunur.</string>
     <string name="presence_show">her birini göster</string>
     <string name="setting_show_timestamps">Zaman damgalarını göster</string>
     <string name="setting_show_server_time">Sunucunun saatini göster</string>

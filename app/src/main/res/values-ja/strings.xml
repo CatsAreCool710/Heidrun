@@ -111,6 +111,8 @@
     <string name="setting_group_presence_desc">3 件以上続くと「3 人参加、1 人退出」のように 1 行にまとめます。実行すると各行を表示します。</string>
     <string name="setting_fold_netsplits">ネットスプリットを 1 行にまとめる</string>
     <string name="setting_fold_netsplits_desc">既定はオフ。サーバーが分裂すると、全員の切断を全員の名前を挙げた 1 行で表示し、再接続時の参加も同様にします。メンバー一覧はどちらでも更新されます。</string>
+    <string name="setting_fold_long_messages">長いメッセージを折りたたむ</string>
+    <string name="setting_fold_long_messages_desc">既定はオン。8 行を超えるメッセージは最初の 8 行と「さらに表示」を出します。読み上げは常に全文です。</string>
     <string name="presence_show">各行を表示</string>
     <string name="setting_show_timestamps">タイムスタンプを表示</string>
     <string name="setting_show_server_time">サーバーの時刻を表示</string>

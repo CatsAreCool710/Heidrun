@@ -111,6 +111,8 @@
     <string name="setting_group_presence_desc">Три и более подряд показываются одной строкой, например «вошли: 3, вышли: 1». Активируйте, чтобы увидеть каждую.</string>
     <string name="setting_fold_netsplits">Сворачивать нетсплиты в одну строку</string>
     <string name="setting_fold_netsplits_desc">По умолчанию выключено. Когда серверы разделяются, выходы всех показываются одной строкой со всеми никами, а при воссоединении — их входы. Списки участников обновляются в любом случае.</string>
+    <string name="setting_fold_long_messages">Сворачивать длинные сообщения</string>
+    <string name="setting_fold_long_messages_desc">По умолчанию включено. Сообщение длиннее 8 строк показывает первые 8 и «Показать ещё» для остального. Читается всегда целиком.</string>
     <string name="presence_show">показать каждое</string>
     <string name="setting_show_timestamps">Показывать метки времени</string>
     <string name="setting_show_server_time">Показывать время сервера</string>

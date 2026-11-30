@@ -693,6 +693,7 @@ internal fun ChatMessagesPane(
                         mircColorsEnabled = state.settings.mircColorsEnabled,
                         ansiColorsEnabled = state.settings.ansiColorsEnabled,
                         imagePreviewsEnabled = state.settings.imagePreviewsEnabled && selNetUnproxied,
+                        foldLongMessages = state.settings.foldLongMessages,
                         imagePreviewsWifiOnly = state.settings.imagePreviewsWifiOnly,
                         linkPreviewsEnabled = state.settings.linkPreviewsEnabled && selNetUnproxied,
                         nickColor = nickColor,

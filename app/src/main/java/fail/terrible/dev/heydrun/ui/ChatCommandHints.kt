@@ -778,7 +778,6 @@ internal fun NickHints(
     val matches = remember(prefix, nicks) {
         nicks.filter { base(it).startsWith(prefix, ignoreCase = true) }
              .sortedWith(compareBy { base(it).lowercase() })
-             .take(16)
     }
 
     val suggestionsTitle = stringResource(R.string.chat_command_suggestions)

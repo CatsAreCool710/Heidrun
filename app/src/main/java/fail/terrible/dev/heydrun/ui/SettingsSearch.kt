@@ -120,6 +120,8 @@ val SETTINGS_SEARCH_INDEX: List<SettingsSearchEntry> = listOf(
         descRes = R.string.setting_reply_quote_untagged_desc, keywords = "reply quote replies answer"),
     SettingsSearchEntry(R.string.snote_short, SettingsCategory.SNOTES,
         descRes = R.string.snote_short_desc, keywords = "server notice snote short read speech oper"),
+    SettingsSearchEntry(R.string.setting_fold_long_messages, SettingsCategory.CHAT,
+        descRes = R.string.setting_fold_long_messages_desc, keywords = "long multiline fold collapse show more lines"),
     SettingsSearchEntry(R.string.setting_fold_netsplits, SettingsCategory.CHAT,
         descRes = R.string.setting_fold_netsplits_desc, keywords = "netsplit netjoin split fold collapse quit join"),
     SettingsSearchEntry(R.string.setting_show_topic_bar, SettingsCategory.APPEARANCE,

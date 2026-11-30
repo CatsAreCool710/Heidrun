@@ -111,6 +111,8 @@
     <string name="setting_group_presence_desc">Три й більше поспіль показуються одним рядком, як «увійшли: 3, вийшли: 1». Активуйте, щоб побачити кожен.</string>
     <string name="setting_fold_netsplits">Згортати нетспліти в один рядок</string>
     <string name="setting_fold_netsplits_desc">Типово вимкнено. Коли сервери розділяються, виходи всіх показано одним рядком з усіма ніками, а під час возз’єднання — їхні входи. Списки учасників оновлюються в будь-якому разі.</string>
+    <string name="setting_fold_long_messages">Згортати довгі повідомлення</string>
+    <string name="setting_fold_long_messages_desc">Типово ввімкнено. Повідомлення довше 8 рядків показує перші 8 і «Показати більше» для решти. Читається завжди повністю.</string>
     <string name="presence_show">показати кожне</string>
     <string name="setting_show_timestamps">Показувати позначки часу</string>
     <string name="setting_show_server_time">Показувати час сервера</string>

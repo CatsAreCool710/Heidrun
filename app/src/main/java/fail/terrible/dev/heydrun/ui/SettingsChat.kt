@@ -177,6 +177,11 @@ item(key = "group_presence") {
         }
     }
 }
+item(key = "fold_long_messages") {
+    SettingToggle(stringResource(R.string.setting_fold_long_messages), s.foldLongMessages, description = stringResource(R.string.setting_fold_long_messages_desc)) {
+        onUpdate { copy(foldLongMessages = !foldLongMessages) }
+    }
+}
 item(key = "fold_netsplits") {
     SettingToggle(stringResource(R.string.setting_fold_netsplits), s.foldNetsplits, description = stringResource(R.string.setting_fold_netsplits_desc)) {
         onUpdate { copy(foldNetsplits = !foldNetsplits) }

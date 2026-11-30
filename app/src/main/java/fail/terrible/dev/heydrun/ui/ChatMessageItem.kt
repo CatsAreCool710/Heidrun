@@ -193,6 +193,8 @@ internal fun SingleMessageItem(
     mircColorsEnabled: Boolean,
     ansiColorsEnabled: Boolean,
     imagePreviewsEnabled: Boolean,
+    /** Long messages show their first lines with Show more; the whole of each is always read. */
+    foldLongMessages: Boolean = true,
     imagePreviewsWifiOnly: Boolean,
     /** Show the linked page's title under the message. */
     linkPreviewsEnabled: Boolean = false,
@@ -372,7 +374,7 @@ internal fun SingleMessageItem(
     // Collapse multiline messages to the first COLLAPSE_LINES and offer to expand.
     val bodyLineCount = remember(m.text) { m.text.count { it == '\n' } + 1 }
     val isTv = isTvDevice()
-    val collapsible = m.multiline && bodyLineCount > COLLAPSE_LINES
+    val collapsible = foldLongMessages && m.multiline && bodyLineCount > COLLAPSE_LINES
     val hiddenLines = bodyLineCount - COLLAPSE_LINES
     val bodyText = remember(m.text, collapsible, isExpanded) {
         if (collapsible && !isExpanded) {

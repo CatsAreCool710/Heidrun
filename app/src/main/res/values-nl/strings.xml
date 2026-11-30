@@ -111,6 +111,8 @@
     <string name="setting_group_presence_desc">Drie of meer achter elkaar tonen als één regel, zoals \"3 binnen, 1 weg\". Activeer om ze allemaal te tonen.</string>
     <string name="setting_fold_netsplits">Netsplits samenvoegen tot één regel</string>
     <string name="setting_fold_netsplits_desc">Standaard uit. Als servers splitsen, verschijnen ieders quits als één regel met alle namen, en hun joins als de servers weer verbinden. De ledenlijsten worden hoe dan ook bijgewerkt.</string>
+    <string name="setting_fold_long_messages">Lange berichten inklappen</string>
+    <string name="setting_fold_long_messages_desc">Standaard aan. Een bericht van meer dan 8 regels toont de eerste 8, met Meer tonen voor de rest. Het wordt altijd helemaal voorgelezen.</string>
     <string name="presence_show">elk tonen</string>
     <string name="setting_show_timestamps">Tijdstempels tonen</string>
     <string name="setting_show_server_time">Tijd van de server tonen</string>

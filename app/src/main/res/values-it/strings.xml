@@ -111,6 +111,8 @@
     <string name="setting_group_presence_desc">Tre o più di fila appaiono come una riga, come «3 entrati, 1 uscito». Attivala per vederli tutti.</string>
     <string name="setting_fold_netsplits">Raggruppa i netsplit in una riga</string>
     <string name="setting_fold_netsplits_desc">Disattivato per impostazione predefinita. Quando i server si separano, le uscite di tutti appaiono in una riga che li nomina tutti, e i rientri quando i server si ricollegano. Gli elenchi dei membri si aggiornano comunque.</string>
+    <string name="setting_fold_long_messages">Comprimi i messaggi lunghi</string>
+    <string name="setting_fold_long_messages_desc">Attivo per impostazione predefinita. Un messaggio di oltre 8 righe mostra le prime 8, con Mostra altro per il resto. Viene sempre letto per intero.</string>
     <string name="presence_show">mostra ciascuno</string>
     <string name="setting_show_timestamps">Mostra orari</string>
     <string name="setting_show_server_time">Mostra l\'ora del server</string>

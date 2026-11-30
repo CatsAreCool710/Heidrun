@@ -432,6 +432,8 @@ data class UiSettings(
     val groupPresence: Boolean = false,
     /** A netsplit's quits, or a netjoin's joins, as one line naming everyone; off shows each as sent. */
     val foldNetsplits: Boolean = false,
+    /** A long multi-line message shows its first lines and Show more; read in full either way. */
+    val foldLongMessages: Boolean = true,
     /** Channel events left out of chat. Your own nick changes and kicks always show. */
     val hideJoins: Boolean = false,
     val hideParts: Boolean = false,

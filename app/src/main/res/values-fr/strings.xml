@@ -111,6 +111,8 @@
     <string name="setting_group_presence_desc">Trois ou plus d\'affilée s\'affichent sur une ligne, comme « 3 arrivés, 1 parti ». Activez-la pour voir chacun.</string>
     <string name="setting_fold_netsplits">Regrouper les netsplits sur une ligne</string>
     <string name="setting_fold_netsplits_desc">Désactivé par défaut. Quand des serveurs se séparent, les départs de chacun s’affichent sur une ligne qui les nomme tous, et leurs retours quand les serveurs se rejoignent. Les listes de membres se mettent à jour dans les deux cas.</string>
+    <string name="setting_fold_long_messages">Replier les longs messages</string>
+    <string name="setting_fold_long_messages_desc">Activé par défaut. Un message de plus de 8 lignes affiche les 8 premières, avec Afficher plus pour le reste. Il est toujours lu en entier.</string>
     <string name="presence_show">afficher chacun</string>
     <string name="setting_show_timestamps">Afficher les horodatages</string>
     <string name="setting_show_server_time">Afficher l\'heure du serveur</string>

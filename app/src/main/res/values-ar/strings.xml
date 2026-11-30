@@ -111,6 +111,8 @@
     <string name="setting_group_presence_desc">تظهر ثلاثة أو أكثر متتالية كسطر واحد، مثل «انضم 3، غادر 1». فعّله لإظهار كل واحد.</string>
     <string name="setting_fold_netsplits">دمج انقسامات الشبكة في سطر واحد</string>
     <string name="setting_fold_netsplits_desc">متوقف افتراضيًا. عند انقسام الخوادم، تظهر مغادرة الجميع في سطر واحد يذكرهم كلهم، وكذلك انضمامهم عند عودة الخوادم. تتحدّث قوائم الأعضاء في الحالتين.</string>
+    <string name="setting_fold_long_messages">طي الرسائل الطويلة</string>
+    <string name="setting_fold_long_messages_desc">مفعّل افتراضيًا. تُظهر الرسالة الأطول من 8 أسطر أول 8 منها مع زر عرض المزيد. تُقرأ دائمًا كاملة.</string>
     <string name="presence_show">إظهار كل واحد</string>
     <string name="setting_show_timestamps">إظهار الطوابع الزمنية</string>
     <string name="setting_show_server_time">عرض وقت الخادم</string>

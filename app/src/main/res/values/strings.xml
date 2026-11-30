@@ -111,6 +111,8 @@
     <string name="setting_group_presence_desc">Three or more in a row show as one line, such as \"3 joined, 1 left\". Activate it to show each one.</string>
     <string name="setting_fold_netsplits">Fold netsplits into one line</string>
     <string name="setting_fold_netsplits_desc">Off by default. When servers split, everyone\'s quits show as one line naming them all, and their joins when the servers rejoin. Member lists update either way.</string>
+    <string name="setting_fold_long_messages">Fold long messages</string>
+    <string name="setting_fold_long_messages_desc">On by default. A message of more than 8 lines shows its first 8, with Show more for the rest. It\'s always read in full.</string>
     <string name="presence_show">show each</string>
     <string name="setting_show_timestamps">Show timestamps</string>
     <string name="setting_show_server_time">Show the server\'s time</string>

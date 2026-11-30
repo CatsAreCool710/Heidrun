@@ -111,6 +111,8 @@
     <string name="setting_group_presence_desc">Tres o más seguidas se muestran como una línea, como «3 entraron, 1 salió». Actívala para ver cada una.</string>
     <string name="setting_fold_netsplits">Agrupar las divisiones de red en una línea</string>
     <string name="setting_fold_netsplits_desc">Desactivado de forma predeterminada. Cuando los servidores se separan, las salidas de todos aparecen en una línea con todos los nombres, y sus entradas cuando se reúnen. Las listas de miembros se actualizan igualmente.</string>
+    <string name="setting_fold_long_messages">Plegar mensajes largos</string>
+    <string name="setting_fold_long_messages_desc">Activado de forma predeterminada. Un mensaje de más de 8 líneas muestra las 8 primeras y Mostrar más para el resto. Siempre se lee completo.</string>
     <string name="presence_show">mostrar cada uno</string>
     <string name="setting_show_timestamps">Mostrar marcas de tiempo</string>
     <string name="setting_show_server_time">Mostrar la hora del servidor</string>

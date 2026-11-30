@@ -52,6 +52,8 @@ internal class FakeIrcServer(private val caps: String, private val welcome: List
     private val socket = ServerSocket(0)
     val port: Int get() = socket.localPort
     private lateinit var out: BufferedWriter
+    // Set once [out] is: the client can count itself connected before this thread has made it.
+    private val ready = java.util.concurrent.CountDownLatch(1)
     private val received = LinkedBlockingQueue<String>()
 
     init {
@@ -59,11 +61,15 @@ internal class FakeIrcServer(private val caps: String, private val welcome: List
             val s = runCatching { socket.accept() }.getOrNull() ?: return@thread
             val reader = BufferedReader(InputStreamReader(s.getInputStream(), Charsets.UTF_8))
             out = BufferedWriter(OutputStreamWriter(s.getOutputStream(), Charsets.UTF_8))
+            ready.countDown()
             while (true) handle(reader.readLine() ?: break)
         }
     }
 
-    fun send(line: String) = synchronized(this) { out.write(line + "\r\n"); out.flush() }
+    fun send(line: String) {
+        check(ready.await(TEST_TIMEOUT_MS, java.util.concurrent.TimeUnit.MILLISECONDS)) { "no client connected" }
+        synchronized(this) { out.write(line + "\r\n"); out.flush() }
+    }
 
     private fun handle(line: String) {
         val cmd = line.split(' ').dropWhile { it.startsWith("@") }.firstOrNull()

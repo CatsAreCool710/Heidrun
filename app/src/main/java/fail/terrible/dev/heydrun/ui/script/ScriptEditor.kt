@@ -259,12 +259,11 @@ internal fun ScriptEditorScreen(
             // The status line: what the last command found, shown, and said as an announcement a
             // moment later. A live region was talked over: choosing Where am I or Read line closes
             // the menu, and the screen reader reads where focus lands instead.
-            val view = androidx.compose.ui.platform.LocalView.current
+            val feedback = fail.terrible.dev.heydrun.ui.kit.LocalFeedback.current
             LaunchedEffect(statusSeq) {
                 if (status.isEmpty()) return@LaunchedEffect
                 kotlinx.coroutines.delay(400)
-                @Suppress("DEPRECATION") // Still read by TalkBack, and queued rather than dropped.
-                view.announceForAccessibility(status)
+                feedback(status)
             }
             if (status.isNotEmpty()) {
                 Text(

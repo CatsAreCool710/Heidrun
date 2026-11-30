@@ -616,6 +616,10 @@
     <string name="setting_buffer_sounds_desc">Welke gesprekken het geluid laten horen van berichten, acties, binnenkomen, vertrekken, afsluiten, eruit schoppen en nick- en onderwerpwijzigingen. Elk gesprek is druk in grote kanalen; zet hieronder losse geluiden uit, of demp een gesprek. Als Heydrun niet op het scherm staat, klinken ze alleen met Geluiden op de achtergrond afspelen aan.</string>
     <string name="setting_app_sounds_background">Geluiden op de achtergrond afspelen</string>
     <string name="setting_app_sounds_background_desc">De eigen geluiden van Heydrun klinken ook als het niet op het scherm staat, in plaats van meldingsgeluiden: vermeldingen, privéberichten, mededelingen aan jou, uitnodigingen, eruit geschopt worden, je meldingslijst en verbinden en verbreken. Niet storen van Android houdt ze stil. Na het herstarten van de telefoon wachten ze tot je Heydrun één keer hebt geopend.</string>
+    <string name="setting_app_sounds_android_dnd">Als Android\'s Niet storen aan staat</string>
+    <string name="android_dnd_sounds_follow">Volgen</string>
+    <string name="android_dnd_sounds_play">Toch afspelen</string>
+    <string name="setting_app_sounds_android_dnd_desc">De geluiden van Heydrun op de achtergrond terwijl Niet storen of een modus als Slapen op je telefoon aan staat. Volgen, de standaard, houdt ze stil, tenzij je Heydrun in de Android-instellingen door Niet storen laat. Het eigen Niet storen van Heydrun dempt ze hoe dan ook.</string>
     <string name="setting_app_haptics">Trilling in de app</string>
     <string name="setting_app_haptics_desc">Een andere trilling voor elk soort gebeurtenis, met of zonder het geluid ervan. Zet elk soort hieronder aan of uit.</string>
     <string name="setting_all_sounds_on">Alle geluiden aan</string>

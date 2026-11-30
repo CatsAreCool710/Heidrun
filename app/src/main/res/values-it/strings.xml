@@ -616,6 +616,10 @@
     <string name="setting_buffer_sounds_desc">Quali conversazioni riproducono il suono di messaggi, azioni, entrate, uscite, disconnessioni, espulsioni e cambi di nick e argomento. Tutte le conversazioni sono rumorose nei canali grandi; disattiva i singoli suoni qui sotto o silenzia una conversazione. Quando Heydrun non è sullo schermo, suonano solo con Riproduci i suoni in background attivo.</string>
     <string name="setting_app_sounds_background">Riproduci i suoni in background</string>
     <string name="setting_app_sounds_background_desc">I suoni di Heydrun vengono riprodotti anche quando non è sullo schermo, al posto di quelli delle notifiche: menzioni, messaggi privati, avvisi rivolti a te, inviti, espulsioni, la tua lista di notifica e connessione e disconnessione. La modalità Non disturbare di Android li silenzia. Dopo il riavvio del telefono, aspettano che tu abbia aperto Heydrun una volta.</string>
+    <string name="setting_app_sounds_android_dnd">Quando il Non disturbare di Android è attivo</string>
+    <string name="android_dnd_sounds_follow">Rispettarlo</string>
+    <string name="android_dnd_sounds_play">Riproduci comunque</string>
+    <string name="setting_app_sounds_android_dnd_desc">I suoni di Heydrun in background mentre il Non disturbare del telefono o una modalità come Riposo è attiva. Rispettarlo, l’impostazione predefinita, li tiene in silenzio, a meno che tu non abbia lasciato passare Heydrun nelle impostazioni di Android. Il Non disturbare di Heydrun li silenzia comunque.</string>
     <string name="setting_app_haptics">Vibrazione nell\'app</string>
     <string name="setting_app_haptics_desc">Una vibrazione diversa per ogni tipo di evento, con o senza il suo suono. Attiva o disattiva ogni tipo qui sotto.</string>
     <string name="setting_all_sounds_on">Tutti i suoni attivi</string>

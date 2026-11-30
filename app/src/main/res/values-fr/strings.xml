@@ -616,6 +616,10 @@
     <string name="setting_buffer_sounds_desc">Les conversations dont les messages, actions, arrivées, départs, déconnexions, expulsions et changements de pseudo et de sujet jouent leur son. Toutes les conversations, c\'est bruyant dans les grands salons ; désactivez des sons un par un plus bas, ou mettez une conversation en sourdine. Quand Heydrun n\'est pas à l\'écran, ils ne jouent qu\'avec Jouer les sons en arrière-plan activé.</string>
     <string name="setting_app_sounds_background">Jouer les sons en arrière-plan</string>
     <string name="setting_app_sounds_background_desc">Les sons propres à Heydrun sont joués aussi quand il n\'est pas à l\'écran, à la place des sons de notification : mentions, messages privés, notices qui vous sont adressées, invitations, expulsions, votre liste de suivi, connexion et déconnexion. Le mode Ne pas déranger d\'Android les rend silencieux. Après un redémarrage du téléphone, ils attendent que vous ayez ouvert Heydrun une fois.</string>
+    <string name="setting_app_sounds_android_dnd">Quand le Ne pas déranger d’Android est activé</string>
+    <string name="android_dnd_sounds_follow">Le respecter</string>
+    <string name="android_dnd_sounds_play">Jouer quand même</string>
+    <string name="setting_app_sounds_android_dnd_desc">Les sons de Heydrun en arrière-plan, pendant que le Ne pas déranger du téléphone ou un mode comme Sommeil est activé. Le respecter, par défaut, les garde silencieux, sauf si vous avez autorisé Heydrun dans les réglages d’Android. Le Ne pas déranger de Heydrun les coupe dans tous les cas.</string>
     <string name="setting_app_haptics">Vibration dans l\'appli</string>
     <string name="setting_app_haptics_desc">Une vibration différente pour chaque type d\'événement, avec ou sans son son. Activez ou désactivez chaque type ci-dessous.</string>
     <string name="setting_all_sounds_on">Tous les sons activés</string>

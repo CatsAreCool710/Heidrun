@@ -47,7 +47,13 @@ internal fun IrcViewModel.backgroundSoundsOffWhy(): String? {
     if (!s.keepAliveInBackground) return "Keep the connection alive is off"
     if (!KeepAliveService.isRunning) return "the keep-alive service isn't running"
     val nm = appContext.getSystemService(android.app.NotificationManager::class.java) ?: return null
-    return when (nm.currentInterruptionFilter) {
+    val filter = nm.currentInterruptionFilter
+    if (filter == android.app.NotificationManager.INTERRUPTION_FILTER_ALL || filter == android.app.NotificationManager.INTERRUPTION_FILTER_UNKNOWN) return null
+    // Chosen to play through it, or let through it in Android's settings, where a phone lets an
+    // app override Do Not Disturb.
+    if (s.appSoundsAndroidDnd == AndroidDndSounds.PLAY) return null
+    if (runCatching { nm.notificationChannels.any { it.canBypassDnd() } }.getOrDefault(false)) return null
+    return when (filter) {
         android.app.NotificationManager.INTERRUPTION_FILTER_ALL, android.app.NotificationManager.INTERRUPTION_FILTER_UNKNOWN -> null
         android.app.NotificationManager.INTERRUPTION_FILTER_PRIORITY -> "Android's Do Not Disturb or a mode is on (priority only)"
         android.app.NotificationManager.INTERRUPTION_FILTER_ALARMS -> "Android's Do Not Disturb or a mode is on (alarms only)"

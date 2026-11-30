@@ -616,6 +616,10 @@
     <string name="setting_buffer_sounds_desc">哪些对话会为消息、动作、加入、离开、退出、踢出以及昵称和主题变更播放声音。所有对话在大频道里会很吵；可以在下面单独关闭某些声音，或把对话静音。Heydrun 不在屏幕上时，只有打开“在后台播放声音”才会响。</string>
     <string name="setting_app_sounds_background">在后台播放声音</string>
     <string name="setting_app_sounds_background_desc">Heydrun 不在屏幕上时，也会用它自己的声音代替通知音：提及、私信、发给你的通知、邀请、被踢出、你的通知列表，以及连接和断开。Android 的勿扰模式会让它们静音。手机重启后，要等你打开一次 Heydrun 才会响。</string>
+    <string name="setting_app_sounds_android_dnd">Android 勿扰模式开启时</string>
+    <string name="android_dnd_sounds_follow">遵循</string>
+    <string name="android_dnd_sounds_play">照样播放</string>
+    <string name="setting_app_sounds_android_dnd_desc">手机开启勿扰模式或睡眠等模式时，Heydrun 在后台的声音。默认的“遵循”会让它们保持安静，除非你在 Android 设置中允许 Heydrun 绕过勿扰。Heydrun 自己的勿扰模式在两种情况下都会让它们静音。</string>
     <string name="setting_app_haptics">应用内振动</string>
     <string name="setting_app_haptics_desc">每种事件都有不同的振动，可带或不带声音。可在下方逐项开关。</string>
     <string name="setting_all_sounds_on">打开所有声音</string>

@@ -232,6 +232,7 @@ internal object SettingsJson {
                 }.getOrDefault(fail.terrible.dev.heydrun.VibrateIntensity.MEDIUM),
                 appSoundsEnabled = o.optBoolean("appSoundsEnabled", false),
                 appSoundsInBackground = o.optBoolean("appSoundsInBackground", false),
+                appSoundsAndroidDnd = runCatching { fail.terrible.dev.heydrun.AndroidDndSounds.valueOf(o.optString("appSoundsAndroidDnd", "FOLLOW")) }.getOrDefault(fail.terrible.dev.heydrun.AndroidDndSounds.FOLLOW),
                 capsLockCheck = o.optBoolean("capsLockCheck", true),
                 // Once a switch for the buffer you're in.
                 invitesShown = runCatching { fail.terrible.dev.heydrun.ShownWhere.valueOf(o.optString("invitesShown")) }
@@ -526,6 +527,7 @@ internal object SettingsJson {
         o.put("vibrateIntensity", s.vibrateIntensity.name)
         o.put("appSoundsEnabled", s.appSoundsEnabled)
         o.put("appSoundsInBackground", s.appSoundsInBackground)
+        o.put("appSoundsAndroidDnd", s.appSoundsAndroidDnd.name)
         o.put("bufferSounds", s.bufferSounds.name)
         o.put("speechBuffers", s.speechBuffers.name)
         o.put("capsLockCheck", s.capsLockCheck)

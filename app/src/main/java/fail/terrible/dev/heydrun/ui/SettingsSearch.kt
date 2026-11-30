@@ -358,6 +358,8 @@ val SETTINGS_SEARCH_INDEX: List<SettingsSearchEntry> = listOf(
         descRes = R.string.setting_speech_buffers_desc, keywords = "read aloud speech every channel all buffers mirc with speech adispeak speak other buffers"),
     SettingsSearchEntry(R.string.setting_buffer_sounds, SettingsCategory.SOUNDS,
         descRes = R.string.setting_buffer_sounds_desc, keywords = "sound every channel all buffers irssi-sound chatter join part message events"),
+    SettingsSearchEntry(R.string.setting_app_sounds_android_dnd, SettingsCategory.SOUNDS,
+        descRes = R.string.setting_app_sounds_android_dnd_desc, keywords = "do not disturb dnd mode sleep bypass override quiet silence background sounds"),
     SettingsSearchEntry(R.string.setting_app_sounds_background, SettingsCategory.SOUNDS,
         descRes = R.string.setting_app_sounds_background_desc, keywords = "sound background screen off pocket irssi-sound in-app sounds keep alive"),
     SettingsSearchEntry(R.string.setting_read_other_private, SettingsCategory.ACCESSIBILITY,

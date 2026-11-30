@@ -616,6 +616,10 @@
     <string name="setting_buffer_sounds_desc">Które rozmowy odtwarzają dźwięki wiadomości, akcji, wejść, wyjść, rozłączeń, wyrzuceń oraz zmian nicka i tematu. Każda rozmowa to dużo dźwięków w dużych kanałach; wyłącz pojedyncze dźwięki poniżej albo wycisz rozmowę. Gdy Heydrun nie jest na ekranie, grają tylko przy włączonym Odtwarzaj dźwięki w tle.</string>
     <string name="setting_app_sounds_background">Odtwarzaj dźwięki w tle</string>
     <string name="setting_app_sounds_background_desc">Własne dźwięki Heydrun grają także wtedy, gdy nie jest na ekranie, zamiast dźwięków powiadomień: wzmianki, prywatne wiadomości, powiadomienia do ciebie, zaproszenia, wyrzucenie, twoja lista powiadamiania oraz łączenie i rozłączanie. Tryb Nie przeszkadzać w Androidzie je wycisza. Po ponownym uruchomieniu telefonu czekają, aż raz otworzysz Heydrun.</string>
+    <string name="setting_app_sounds_android_dnd">Gdy Nie przeszkadzać w Androidzie jest włączone</string>
+    <string name="android_dnd_sounds_follow">Stosuj się</string>
+    <string name="android_dnd_sounds_play">Odtwarzaj mimo to</string>
+    <string name="setting_app_sounds_android_dnd_desc">Dźwięki Heydrun w tle, gdy w telefonie jest włączone Nie przeszkadzać lub tryb taki jak Sen. Stosuj się, domyślnie, wycisza je, chyba że w ustawieniach Androida przepuszczasz Heydrun. Własne Nie przeszkadzać Heydrun wycisza je w obu przypadkach.</string>
     <string name="setting_app_haptics">Wibracje w aplikacji</string>
     <string name="setting_app_haptics_desc">Inna wibracja dla każdego rodzaju zdarzenia, z jego dźwiękiem lub bez. Każdy rodzaj włączysz lub wyłączysz poniżej.</string>
     <string name="setting_all_sounds_on">Wszystkie dźwięki włączone</string>

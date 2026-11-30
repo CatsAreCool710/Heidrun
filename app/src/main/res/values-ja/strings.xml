@@ -616,6 +616,10 @@
     <string name="setting_buffer_sounds_desc">どの会話で、メッセージ、アクション、参加、退出、切断、キック、ニックネームやトピックの変更のサウンドを鳴らすか。すべての会話にすると大きなチャンネルではにぎやかです。下で個別のサウンドをオフにするか、会話をミュートしてください。Heydrun が画面にないときは、「バックグラウンドでサウンドを再生」がオンのときだけ鳴ります。</string>
     <string name="setting_app_sounds_background">バックグラウンドでサウンドを再生</string>
     <string name="setting_app_sounds_background_desc">Heydrun が画面に表示されていないときも、通知音の代わりに Heydrun 独自のサウンドを再生します。メンション、プライベートメッセージ、あなた宛ての通知、招待、キック、通知リスト、接続と切断です。Android のサイレントモード中は鳴りません。スマートフォンの再起動後は、Heydrun を一度開くまで鳴りません。</string>
+    <string name="setting_app_sounds_android_dnd">Android のおやすみモードがオンのとき</string>
+    <string name="android_dnd_sounds_follow">従う</string>
+    <string name="android_dnd_sounds_play">それでも鳴らす</string>
+    <string name="setting_app_sounds_android_dnd_desc">電話のおやすみモードや睡眠などのモードがオンのときの、Heydrun のバックグラウンドの音です。既定の「従う」では、Android の設定で Heydrun を許可していない限り鳴りません。Heydrun 自身のおやすみモードはどちらでも消音します。</string>
     <string name="setting_app_haptics">アプリ内バイブ</string>
     <string name="setting_app_haptics_desc">イベントの種類ごとに違うバイブを、音の有無にかかわらず鳴らします。種類ごとのオン・オフは下にあります。</string>
     <string name="setting_all_sounds_on">すべての音をオン</string>

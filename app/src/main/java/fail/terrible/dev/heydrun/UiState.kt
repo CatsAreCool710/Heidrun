@@ -32,6 +32,13 @@ enum class TypingAlert { OFF, SOUND, SPEAK, BOTH }
  * Which buffers' messages and events make their sound: the one on screen, the one you're in even
  * while Heydrun isn't on screen, or every buffer.
  */
+/**
+ * Heydrun's own sounds in the background while Android's Do Not Disturb, or a mode such as Sleep,
+ * is on: [FOLLOW] stays quiet unless Heydrun is let through it in Android's settings, [PLAY]
+ * plays anyway. They aren't on a channel Android's Do Not Disturb silences, so Heydrun asks it.
+ */
+enum class AndroidDndSounds { FOLLOW, PLAY }
+
 enum class BufferSounds { ON_SCREEN, CURRENT, ALL }
 
 /** Which comings and goings a line records, so runs of them can be folded into one. */
@@ -583,6 +590,8 @@ data class UiSettings(
      * an app in the background play sound from a foreground service. Off by default.
      */
     val appSoundsInBackground: Boolean = false,
+    /** What Heydrun's sounds in the background do while Android's Do Not Disturb, or a mode, is on. */
+    val appSoundsAndroidDnd: AndroidDndSounds = AndroidDndSounds.FOLLOW,
     /** Which buffers' message and event sounds play; see [BufferSounds]. The one on screen by default. */
     val bufferSounds: BufferSounds = BufferSounds.ON_SCREEN,
     /**

@@ -616,6 +616,10 @@
     <string name="setting_buffer_sounds_desc">Quais conversas tocam o som das mensagens, ações, entradas, saídas, desconexões, expulsões e mudanças de nick e de tópico. Todas as conversas é barulhento em canais grandes; desligue sons individuais abaixo, ou silencie uma conversa. Quando o Heydrun não está no ecrã, só tocam com Reproduzir sons em segundo plano ligado.</string>
     <string name="setting_app_sounds_background">Reproduzir sons em segundo plano</string>
     <string name="setting_app_sounds_background_desc">Os sons do Heydrun tocam também quando não está no ecrã, em vez dos sons das notificações: menções, mensagens privadas, avisos dirigidos a si, convites, expulsões, a sua lista de avisos e a ligação e o fim da ligação. O modo Não incomodar do Android silencia-os. Depois de reiniciar o telemóvel, esperam até ter aberto o Heydrun uma vez.</string>
+    <string name="setting_app_sounds_android_dnd">Quando o Não incomodar do Android está ativo</string>
+    <string name="android_dnd_sounds_follow">Respeitar</string>
+    <string name="android_dnd_sounds_play">Tocar mesmo assim</string>
+    <string name="setting_app_sounds_android_dnd_desc">Os sons do Heydrun em segundo plano enquanto o Não incomodar do telemóvel ou um modo como Dormir está ativo. Respeitar, a predefinição, mantém-nos em silêncio, a não ser que tenha deixado o Heydrun passar nas definições do Android. O Não incomodar do próprio Heydrun silencia-os em qualquer caso.</string>
     <string name="setting_app_haptics">Vibração no app</string>
     <string name="setting_app_haptics_desc">Uma vibração diferente para cada tipo de evento, com ou sem o seu som. Ative ou desative cada tipo abaixo.</string>
     <string name="setting_all_sounds_on">Todos os sons ligados</string>

@@ -616,6 +616,10 @@
     <string name="setting_buffer_sounds_desc">Які розмови відтворюють звуки повідомлень, дій, входів, виходів, від\'єднань, вилучень і зміни ніка та теми. Усі розмови — це гамірно у великих каналах; вимкніть окремі звуки нижче або заглушіть розмову. Коли Heydrun не на екрані, вони звучать лише з увімкненим «Відтворювати звуки у фоні».</string>
     <string name="setting_app_sounds_background">Відтворювати звуки у фоні</string>
     <string name="setting_app_sounds_background_desc">Власні звуки Heydrun лунають і тоді, коли його немає на екрані, замість звуків сповіщень: згадки, особисті повідомлення, адресовані вам сповіщення, запрошення, вилучення, ваш список сповіщень, під\'єднання й від\'єднання. Режим «Не турбувати» в Android їх вимикає. Після перезапуску телефона вони чекають, доки ви один раз відкриєте Heydrun.</string>
+    <string name="setting_app_sounds_android_dnd">Коли в Android увімкнено «Не турбувати»</string>
+    <string name="android_dnd_sounds_follow">Дотримуватися</string>
+    <string name="android_dnd_sounds_play">Відтворювати все одно</string>
+    <string name="setting_app_sounds_android_dnd_desc">Звуки Heydrun у фоні, поки на телефоні ввімкнено «Не турбувати» або режим на кшталт «Сну». «Дотримуватися», типово, лишає їх тихими, якщо ви не дозволили Heydrun обходити його в налаштуваннях Android. Власне «Не турбувати» Heydrun вимикає їх у будь-якому разі.</string>
     <string name="setting_app_haptics">Вібрація в застосунку</string>
     <string name="setting_app_haptics_desc">Своя вібрація для кожного виду подій, зі звуком чи без нього. Кожен вид вмикається й вимикається нижче.</string>
     <string name="setting_all_sounds_on">Усі звуки увімк.</string>

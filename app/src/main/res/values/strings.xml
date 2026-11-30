@@ -616,6 +616,10 @@
     <string name="setting_buffer_sounds_desc">Which buffers\' messages, actions, joins, parts, quits, kicks, and nick and topic changes make their sound. Every buffer is busy in large channels; turn single sounds off below, or mute a buffer. While Heydrun isn\'t on screen, they play only with Play sounds in the background on.</string>
     <string name="setting_app_sounds_background">Play sounds in the background</string>
     <string name="setting_app_sounds_background_desc">Heydrun\'s own sounds play while it isn\'t on screen too, instead of notification sounds: mentions, private messages, notices to you, invites, being kicked, your notify list, and connecting and disconnecting. Android\'s Do Not Disturb keeps them quiet. After the phone restarts, they wait until you\'ve opened Heydrun once.</string>
+    <string name="setting_app_sounds_android_dnd">When Android\'s Do Not Disturb is on</string>
+    <string name="android_dnd_sounds_follow">Follow it</string>
+    <string name="android_dnd_sounds_play">Play anyway</string>
+    <string name="setting_app_sounds_android_dnd_desc">Heydrun\'s sounds in the background, while your phone\'s Do Not Disturb or a mode such as Sleep is on. Follow it, the default, keeps them quiet, unless you\'ve let Heydrun through Do Not Disturb in Android\'s settings. Heydrun\'s own Do not disturb silences them either way.</string>
     <string name="setting_app_haptics">In-app vibration</string>
     <string name="setting_app_haptics_desc">A different vibration for each kind of event, with or without its sound. Turn each kind on or off below.</string>
     <string name="setting_all_sounds_on">All sounds on</string>

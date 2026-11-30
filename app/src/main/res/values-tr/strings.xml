@@ -616,6 +616,10 @@
     <string name="setting_buffer_sounds_desc">Hangi sohbetlerin mesaj, eylem, katılma, ayrılma, çıkma, atılma ile takma ad ve konu değişikliği seslerini çalacağı. Her sohbet büyük kanallarda gürültülüdür; aşağıdan tek tek sesleri kapat ya da bir sohbeti sessize al. Heydrun ekranda değilken yalnızca Sesleri arka planda çal açıkken çalarlar.</string>
     <string name="setting_app_sounds_background">Sesleri arka planda çal</string>
     <string name="setting_app_sounds_background_desc">Heydrun ekranda değilken de bildirim sesleri yerine kendi sesleri çalar: bahsedilmeler, özel mesajlar, sana gelen bildirimler, davetler, atılma, bildirim listen ve bağlanma ile bağlantının kesilmesi. Android\'in Rahatsız Etmeyin modu onları susturur. Telefon yeniden başlatıldıktan sonra Heydrun\'ı bir kez açana kadar beklerler.</string>
+    <string name="setting_app_sounds_android_dnd">Android\'in Rahatsız Etmeyin modu açıkken</string>
+    <string name="android_dnd_sounds_follow">Ona uy</string>
+    <string name="android_dnd_sounds_play">Yine de çal</string>
+    <string name="setting_app_sounds_android_dnd_desc">Telefonun Rahatsız Etmeyin modu ya da Uyku gibi bir mod açıkken Heydrun\'ın arka plan sesleri. Varsayılan olan Ona uy, Android ayarlarında Heydrun\'a izin vermediysen onları sessiz tutar. Heydrun\'ın kendi Rahatsız Etmeyin modu her durumda onları susturur.</string>
     <string name="setting_app_haptics">Uygulama içi titreşim</string>
     <string name="setting_app_haptics_desc">Her olay türü için, sesiyle ya da sessiz, farklı bir titreşim. Her türü aşağıdan açıp kapatın.</string>
     <string name="setting_all_sounds_on">Tüm sesler açık</string>

@@ -348,7 +348,7 @@ private suspend fun IrcViewModel.runSingleInput(
             }
             "window" -> {
                 // /window <n>, /window goto <name>, /window next | prev, /window list,
-                // /window close, as in irssi. Numbers follow the conversation list.
+                // /window close closes this buffer. Numbers follow the conversation list.
                 val order = conversationOrder
                 val args = cmdLine.substringAfter(' ', "").trim()
                 val sub = args.substringBefore(' ').lowercase()
@@ -605,6 +605,46 @@ private suspend fun IrcViewModel.runSingleInput(
                 }
                 return
             }
+            "script" -> {
+                // /script list | load <name> | unload <name> | reload | install <name>
+                val words = cmdLine.substringAfter(' ', "").trim().split(Regex("\\s+")).filter { it.isNotBlank() }
+                val sub = words.firstOrNull()?.lowercase() ?: "list"
+                val name = words.getOrNull(1)?.removeSuffix(".hex")
+                fun say(text: String) = append(currentKey, from = null, text = "*** $text", isLocal = true, doNotify = false)
+                val installed = scriptManager.list()
+                when (sub) {
+                    "list" -> if (installed.isEmpty()) say(appContext.getString(R.string.script_cmd_none)) else for (s in installed) {
+                        val how = when {
+                            !s.enabled -> appContext.getString(R.string.script_cmd_off)
+                            s.error != null -> appContext.getString(R.string.script_cmd_failed, s.error)
+                            else -> appContext.getString(R.string.script_cmd_on)
+                        }
+                        say(s.name.removeSuffix(".hex") + (s.catalogueVersion?.let { " $it" } ?: "") + ": " + how)
+                    }
+                    "load", "unload" -> {
+                        val s = installed.firstOrNull { it.name == "$name.hex" }
+                        if (name == null) say(appContext.getString(R.string.script_cmd_usage))
+                        else if (s == null) say(appContext.getString(R.string.script_cmd_unknown, name))
+                        else {
+                            setScriptEnabled(s.name, sub == "load")
+                            val error = scriptManager.list().firstOrNull { it.name == s.name }?.error
+                            say(when {
+                                sub == "unload" -> appContext.getString(R.string.script_cmd_unloaded, name)
+                                error != null -> appContext.getString(R.string.script_cmd_load_failed, name, error)
+                                else -> appContext.getString(R.string.script_cmd_loaded, name)
+                            })
+                        }
+                    }
+                    "reload" -> {
+                        reloadScripts()
+                        say(appContext.getString(R.string.script_cmd_reloaded))
+                    }
+                    "install" -> if (name == null) say(appContext.getString(R.string.script_cmd_usage)) else installScriptNamed(name, currentKey)
+                    else -> say(appContext.getString(R.string.script_cmd_usage))
+                }
+                return
+            }
+
             "hexeval" -> {
                 // /hexeval <expression>: what it works out to, as a script would; shown only here.
                 val expr = cmdLine.substringAfter(' ', "").trim()
@@ -1380,7 +1420,7 @@ private suspend fun IrcViewModel.runSingleInput(
         }
     }
 
-    // All in capitals, as Caps Lock left on writes: said as it goes, as mIRC With Speech asks.
+    // All in capitals, as Caps Lock left on writes: said as it goes, so it can be put right.
     if (fromUser && st.settings.capsLockCheck && looksLikeCapsLock(textBody)) {
         speakNow(appContext.getString(R.string.caps_lock_check))
     }

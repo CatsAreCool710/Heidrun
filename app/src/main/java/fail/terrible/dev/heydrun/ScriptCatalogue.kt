@@ -189,22 +189,51 @@ fun IrcViewModel.loadScriptCatalogue() {
 fun IrcViewModel.installCatalogueScript(script: CatalogueScript) {
     _scriptCatalogue.value = _scriptCatalogue.value.copy(installing = script.name, message = null)
     viewModelScope.launch {
-        val result = withContext(Dispatchers.IO) { runCatching { fetchLimited(script.url, MAX_SCRIPT_BYTES) } }
-        val message = result.fold(
-            onSuccess = { bytes ->
-                if (sha256Hex(bytes) != script.sha256) {
-                    appContext.getString(R.string.catalogue_err_checksum, script.name)
-                } else {
-                    beforeScriptReload()
-                    val updating = scriptManager.read("${script.name}.hex") != null
-                    scriptManager.installFromCatalogue(script.name, String(bytes, Charsets.UTF_8), script.version)
-                    refreshScripts()
-                    appContext.getString(if (updating) R.string.catalogue_updated else R.string.catalogue_installed, script.name)
-                }
-            },
-            onFailure = { appContext.getString(R.string.catalogue_err_download, script.name, it.message ?: "") },
-        )
+        val message = installFromCatalogue(script)
         _scriptCatalogue.value = _scriptCatalogue.value.copy(installing = null, message = message)
+    }
+}
+
+/** The install itself, saying how it went. */
+private suspend fun IrcViewModel.installFromCatalogue(script: CatalogueScript): String {
+    val result = withContext(Dispatchers.IO) { runCatching { fetchLimited(script.url, MAX_SCRIPT_BYTES) } }
+    return result.fold(
+        onSuccess = { bytes ->
+            if (sha256Hex(bytes) != script.sha256) {
+                appContext.getString(R.string.catalogue_err_checksum, script.name)
+            } else {
+                beforeScriptReload()
+                val updating = scriptManager.read("${script.name}.hex") != null
+                scriptManager.installFromCatalogue(script.name, String(bytes, Charsets.UTF_8), script.version)
+                refreshScripts()
+                appContext.getString(if (updating) R.string.catalogue_updated else R.string.catalogue_installed, script.name)
+            }
+        },
+        onFailure = { appContext.getString(R.string.catalogue_err_download, script.name, it.message ?: "") },
+    )
+}
+
+/**
+ * /script install <name>: the first repository offering [name], Heydrun's own first, installed
+ * as Browse scripts installs it; how it went is said in [bufferKey]. Someone's own script of the
+ * same name is never replaced.
+ */
+fun IrcViewModel.installScriptNamed(name: String, bufferKey: String) {
+    fun say(text: String) = append(bufferKey, from = null, text = "*** $text", isLocal = true, doNotify = false)
+    viewModelScope.launch {
+        val repos = listOf(OFFICIAL_SCRIPT_REPO) + scriptManager.repos().map { ScriptRepo(it.first, it.second) }
+        var found: CatalogueScript? = null
+        for (repo in repos) {
+            val parsed = withContext(Dispatchers.IO) {
+                runCatching { parseCatalogue(String(fetchLimited(repo.url, MAX_INDEX_BYTES), Charsets.UTF_8), repo) }.getOrNull()
+            }
+            found = parsed?.first?.firstOrNull { it.name == name }
+            if (found != null) break
+        }
+        val script = found ?: return@launch say(appContext.getString(R.string.script_cmd_not_found, name))
+        val mine = scriptManager.list().firstOrNull { it.name == "$name.hex" }
+        if (mine != null && mine.catalogueVersion == null) return@launch say(appContext.getString(R.string.catalogue_own_same_name, name))
+        say(installFromCatalogue(script))
     }
 }
 

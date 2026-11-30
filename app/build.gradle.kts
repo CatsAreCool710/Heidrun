@@ -35,6 +35,16 @@ val devBaseVersionName: String = if (!isBaseReleased) baseVersionName else
     }
 val appVersionName: String = if (isDevBuild) "$devBaseVersionName-dev.$appVersionCode" else baseVersionName
 
+// The commit a build is made from, when it was committed, and whether tracked files had changes
+// on top, for bug reports and the About screen. Each is the same for anyone building that commit,
+// so reproducible builds still match; the time a build was made would not be, so it isn't kept.
+fun gitOut(vararg args: String): String = runCatching {
+    providers.exec { commandLine("git", *args) }.standardOutput.asText.get().trim()
+}.getOrDefault("")
+val gitCommit: String = gitOut("rev-parse", "--short=12", "HEAD").ifEmpty { "unknown" }
+val gitCommitTime: Long = gitOut("log", "-1", "--format=%ct").toLongOrNull() ?: 0L
+val gitDirty: Boolean = gitOut("status", "--porcelain", "--untracked-files=no").isNotEmpty()
+
 /** Prints the version name, for the release workflows to name tags and files. */
 tasks.register("printVersionName") {
     val name = appVersionName
@@ -49,6 +59,10 @@ android {
         targetSdk = 37
         versionCode = appVersionCode
         versionName = appVersionName
+        buildConfigField("String", "GIT_COMMIT", "\"$gitCommit\"")
+        buildConfigField("long", "GIT_COMMIT_TIME", "${gitCommitTime}L")
+        buildConfigField("boolean", "GIT_DIRTY", "$gitDirty")
+        buildConfigField("boolean", "DEV_BUILD", "$isDevBuild")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     // Release signing

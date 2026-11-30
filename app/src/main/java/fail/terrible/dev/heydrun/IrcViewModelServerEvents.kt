@@ -1107,7 +1107,8 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                         // Where the smart filter left out the line but holds their join, the line is
                         // held with it.
                         val shownTargets = targets.filter { k ->
-                            val shown = if (isMe) showsEvent(k, ChannelEventKind.NICK)
+                            // Your own is always shown, as the setting says.
+                            val shown = if (isMe) true
                                 else showsOthersEvent(netId, k, ChannelEventKind.NICK, ev.oldNick, ev.timeMs)
                             if (!shown && !isMe && showsEvent(k, ChannelEventKind.NICK) && smartFilterOn(k) &&
                                 !isIgnoredSender(netId, ev.oldNick, IgnoreType.EVENTS)) {

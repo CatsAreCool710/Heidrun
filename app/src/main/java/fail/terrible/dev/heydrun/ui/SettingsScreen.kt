@@ -297,6 +297,12 @@ fun SettingsScreen(
     // view and takes the screen reader's focus for a moment.
     var goneTo by remember { mutableStateOf<SettingTarget?>(null) }
     var targetKey by remember { mutableStateOf<String?>(null) }
+    // Gives the row [key] the screen reader's focus for a moment, as going to a setting does.
+    suspend fun focusRow(key: String) {
+        targetKey = key
+        kotlinx.coroutines.delay(1500)
+        if (targetKey == key) targetKey = null
+    }
 
     // Search spans every category, so while it is open the field and its results
     // replace both panes. Picking a result opens the category holding that setting.
@@ -743,7 +749,13 @@ fun SettingsScreen(
             confirmLabel = stringResource(R.string.delete),
             onConfirm = {
                 confirmDeleteClosed = null
-                onDeleteClosed(c) { logsScope.launch { closedConversations = onListClosed(); historyBytes = onMeasureHistory() } }
+                onDeleteClosed(c) {
+                    logsScope.launch {
+                        closedConversations = onListClosed(); historyBytes = onMeasureHistory()
+                        // Its row is gone: the screen reader goes to the list's heading, or the next one.
+                        focusRow(if (closedConversations.isNullOrEmpty()) "history_all_hdr" else "closed_hdr")
+                    }
+                }
             },
             onDismiss = { confirmDeleteClosed = null },
         )
@@ -756,7 +768,7 @@ fun SettingsScreen(
             confirmLabel = stringResource(R.string.delete),
             onConfirm = {
                 confirmDeleteHistory = false
-                onDeleteHistory { logsScope.launch { historyBytes = onMeasureHistory(); closedConversations = onListClosed() } }
+                onDeleteHistory { logsScope.launch { historyBytes = onMeasureHistory(); closedConversations = onListClosed(); focusRow("history_all_hdr") } }
             },
             onDismiss = { confirmDeleteHistory = false },
         )

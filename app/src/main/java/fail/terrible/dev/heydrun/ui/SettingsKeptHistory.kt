@@ -119,7 +119,7 @@ internal fun LazyListScope.keptHistorySettings(
     // Conversations closed with their history kept, as Quassel keeps parted buffers: open one
     // again, save it as text, or delete it. A deleted network's can be saved or deleted, not opened.
     if (!closed.isNullOrEmpty()) {
-        item(key = "closed_hdr") { SettingsSubheading(stringResource(R.string.closed_conversations)) }
+        item(key = "closed_hdr") { SettingsSubheading(stringResource(R.string.closed_conversations), Modifier.settingTarget("closed_hdr")) }
         for (c in closed) item(key = "closed_${c.netId}_${c.buffer}") {
             Column(Modifier.fillMaxWidth()) {
                 val name = stringResource(R.string.closed_conversation_on, c.buffer, c.network ?: stringResource(R.string.closed_network_gone))
@@ -138,7 +138,7 @@ internal fun LazyListScope.keptHistorySettings(
         }
     }
     // What it all takes and a way to save or delete it, with history on or off: turning it off keeps what's kept.
-    item(key = "history_all_hdr") { SettingsSubheading(stringResource(R.string.history_all_heading)) }
+    item(key = "history_all_hdr") { SettingsSubheading(stringResource(R.string.history_all_heading), Modifier.settingTarget("history_all_hdr")) }
     item(key = "history_size") {
         val bytes = historyBytes
         if (bytes != null) Column(Modifier.fillMaxWidth()) {

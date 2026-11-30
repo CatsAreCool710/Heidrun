@@ -1041,6 +1041,7 @@ fun ChatScreen(
 
     // Fresh listState per buffer — each buffer independently remembers its scroll position.
     val listState = remember(selected) { LazyListState() }
+    val srOn = fail.terrible.dev.heydrun.ui.kit.screenReaderOn()
 
     // Track whether the user has deliberately scrolled up to read history.
     // Reset to false on every buffer switch so new buffers start in auto-scroll mode.
@@ -1324,7 +1325,7 @@ fun ChatScreen(
                 val page = listState.layoutInfo.viewportSize.height * state.settings.pageSize.fraction
                 scope.launch {
                     runCatching { listState.scrollByMotion(reduceMotion, if (ev.key == Key.PageUp) page else -page) }
-                    readTopLine()
+                    if (srOn) readTopLine()
                 }
                 true
             }

@@ -597,8 +597,8 @@ internal fun IntroTourCard(onRunTour: () -> Unit) {
 
 /** A heading within a settings section, so heading navigation can move between groups. */
 @Composable
-internal fun SettingsSubheading(text: String) {
-    Heading(text, modifier = Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 2.dp), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary, fontWeight = null)
+internal fun SettingsSubheading(text: String, modifier: Modifier = Modifier) {
+    Heading(text, modifier = modifier.fillMaxWidth().padding(top = 12.dp, bottom = 2.dp), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary, fontWeight = null)
 }
 
 @Composable

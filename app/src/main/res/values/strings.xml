@@ -535,10 +535,12 @@
     <string name="setting_invites_where_you_are_desc">An invite to a channel always shows in the server buffer. It can show in the buffer you\'re in too, as HexChat and irssi show it in the window you\'re in, or in every buffer of its network.</string>
     <string name="notif_group_invites">Invites</string>
     <string name="setting_ask_invites">Ask to join</string>
-    <string name="setting_ask_invites_desc">While Heydrun is open, an invite asks whether to join, with Join and Decline. Declining only closes it: IRC doesn\'t tell the person who invited you.</string>
+    <string name="setting_ask_invites_desc">While Heydrun is open, an invite asks whether to join, with Join and Ignore. Ignore only closes it: IRC doesn\'t tell the person who invited you. You can also ignore their further invites, and undo that in the ignore list.</string>
     <string name="invite_prompt_title">Invite to %1$s</string>
     <string name="invite_prompt_body">%1$s invites you to %2$s on %3$s.</string>
-    <string name="invite_decline">Decline</string>
+    <string name="invite_ignore">Ignore</string>
+    <string name="invite_ignore_more">Ignore further invites from %1$s</string>
+    <string name="vm_ignoring_invites">Ignoring invites from %1$s</string>
     <string name="setting_bg_sound">Notification sounds in the background</string>
     <string name="setting_bg_sound_same">At Heydrun\'s sound volume</string>
     <string name="setting_bg_sound_android">Like other apps</string>

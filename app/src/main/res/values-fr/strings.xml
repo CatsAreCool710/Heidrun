@@ -535,10 +535,12 @@
     <string name="setting_invites_where_you_are_desc">Une invitation à un salon s\'affiche toujours dans le tampon du serveur. Elle peut aussi s\'afficher dans le tampon où vous êtes, comme HexChat et irssi l\'affichent dans la fenêtre où vous êtes, ou dans chaque tampon de son réseau.</string>
     <string name="notif_group_invites">Invitations</string>
     <string name="setting_ask_invites">Demander s\'il faut rejoindre</string>
-    <string name="setting_ask_invites_desc">Quand Heydrun est ouvert, une invitation demande s\'il faut rejoindre, avec Rejoindre et Refuser. Refuser la ferme seulement : IRC ne prévient pas la personne qui vous a invité.</string>
+    <string name="setting_ask_invites_desc">Quand Heydrun est ouvert, une invitation demande s\'il faut rejoindre, avec Rejoindre et Ignorer. Ignorer la ferme seulement : IRC ne prévient pas la personne qui vous a invité. Vous pouvez aussi ignorer ses prochaines invitations, et l\'annuler dans la liste des ignorés.</string>
     <string name="invite_prompt_title">Invitation à %1$s</string>
     <string name="invite_prompt_body">%1$s vous invite à %2$s sur %3$s.</string>
-    <string name="invite_decline">Refuser</string>
+    <string name="invite_ignore">Ignorer</string>
+    <string name="invite_ignore_more">Ignorer les prochaines invitations de %1$s</string>
+    <string name="vm_ignoring_invites">Invitations de %1$s ignorées</string>
     <string name="setting_bg_sound">Sons des notifications en arrière-plan</string>
     <string name="setting_bg_sound_same">Au volume de Heydrun</string>
     <string name="setting_bg_sound_android">Comme les autres applis</string>

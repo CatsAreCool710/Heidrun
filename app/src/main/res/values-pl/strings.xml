@@ -535,10 +535,12 @@
     <string name="setting_invites_where_you_are_desc">Zaproszenie na kanał zawsze pojawia się w buforze serwera. Może pojawić się także w buforze, w którym jesteś, tak jak HexChat i irssi pokazują je w bieżącym oknie, albo w każdym buforze jego sieci.</string>
     <string name="notif_group_invites">Zaproszenia</string>
     <string name="setting_ask_invites">Pytaj o dołączenie</string>
-    <string name="setting_ask_invites_desc">Gdy Heydrun jest otwarty, zaproszenie pyta, czy dołączyć, z przyciskami Dołącz i Odrzuć. Odrzucenie tylko je zamyka: IRC nie informuje zapraszającego.</string>
+    <string name="setting_ask_invites_desc">Gdy Heydrun jest otwarty, zaproszenie pyta, czy dołączyć, z przyciskami Dołącz i Ignoruj. Ignorowanie tylko je zamyka: IRC nie informuje zapraszającego. Możesz też ignorować kolejne zaproszenia od tej osoby i cofnąć to na liście ignorowanych.</string>
     <string name="invite_prompt_title">Zaproszenie na %1$s</string>
     <string name="invite_prompt_body">%1$s zaprasza cię na %2$s w %3$s.</string>
-    <string name="invite_decline">Odrzuć</string>
+    <string name="invite_ignore">Ignoruj</string>
+    <string name="invite_ignore_more">Ignoruj kolejne zaproszenia od %1$s</string>
+    <string name="vm_ignoring_invites">Ignorowanie zaproszeń od %1$s</string>
     <string name="setting_bg_sound">Dźwięki powiadomień w tle</string>
     <string name="setting_bg_sound_same">W głośności Heydrun</string>
     <string name="setting_bg_sound_android">Jak inne aplikacje</string>

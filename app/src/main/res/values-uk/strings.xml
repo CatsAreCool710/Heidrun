@@ -535,10 +535,12 @@
     <string name="setting_invites_where_you_are_desc">Запрошення на канал завжди показується в буфері сервера. Його можна показувати й у буфері, де ви зараз, як HexChat та irssi показують його в поточному вікні, або в усіх буферах його мережі.</string>
     <string name="notif_group_invites">Запрошення</string>
     <string name="setting_ask_invites">Питати про вхід</string>
-    <string name="setting_ask_invites_desc">Поки Heydrun відкрито, запрошення питає, чи увійти, з кнопками «Увійти» та «Відхилити». Відхилення лише закриває його: IRC не повідомляє того, хто запросив.</string>
+    <string name="setting_ask_invites_desc">Поки Heydrun відкрито, запрошення питає, чи увійти, з кнопками «Увійти» та «Ігнорувати». Це лише закриває його: IRC не повідомляє того, хто запросив. Можна також ігнорувати подальші запрошення й скасувати це у списку ігнорованих.</string>
     <string name="invite_prompt_title">Запрошення до %1$s</string>
     <string name="invite_prompt_body">%1$s запрошує вас до %2$s у %3$s.</string>
-    <string name="invite_decline">Відхилити</string>
+    <string name="invite_ignore">Ігнорувати</string>
+    <string name="invite_ignore_more">Ігнорувати подальші запрошення від %1$s</string>
+    <string name="vm_ignoring_invites">Запрошення від %1$s ігноруються</string>
     <string name="setting_bg_sound">Звуки сповіщень у фоні</string>
     <string name="setting_bg_sound_same">На гучності Heydrun</string>
     <string name="setting_bg_sound_android">Як інші застосунки</string>

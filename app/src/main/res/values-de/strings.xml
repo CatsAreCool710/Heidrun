@@ -535,10 +535,12 @@
     <string name="setting_invites_where_you_are_desc">Eine Einladung in einen Kanal erscheint immer im Serverpuffer. Sie kann auch im Puffer erscheinen, in dem du bist, wie HexChat und irssi sie im aktuellen Fenster zeigen, oder in jedem Puffer ihres Netzwerks.</string>
     <string name="notif_group_invites">Einladungen</string>
     <string name="setting_ask_invites">Fragen, ob beitreten</string>
-    <string name="setting_ask_invites_desc">Solange Heydrun geöffnet ist, fragt eine Einladung, ob du beitreten willst, mit Beitreten und Ablehnen. Ablehnen schließt sie nur: IRC teilt es der einladenden Person nicht mit.</string>
+    <string name="setting_ask_invites_desc">Solange Heydrun geöffnet ist, fragt eine Einladung, ob du beitreten willst, mit Beitreten und Ignorieren. Ignorieren schließt sie nur: IRC teilt es der einladenden Person nicht mit. Du kannst auch weitere Einladungen der Person ignorieren und das in der Ignorierliste rückgängig machen.</string>
     <string name="invite_prompt_title">Einladung in %1$s</string>
     <string name="invite_prompt_body">%1$s lädt dich in %2$s auf %3$s ein.</string>
-    <string name="invite_decline">Ablehnen</string>
+    <string name="invite_ignore">Ignorieren</string>
+    <string name="invite_ignore_more">Weitere Einladungen von %1$s ignorieren</string>
+    <string name="vm_ignoring_invites">Einladungen von %1$s werden ignoriert</string>
     <string name="setting_bg_sound">Benachrichtigungstöne im Hintergrund</string>
     <string name="setting_bg_sound_same">In Heydruns Lautstärke</string>
     <string name="setting_bg_sound_android">Wie andere Apps</string>

@@ -535,10 +535,12 @@
     <string name="setting_invites_where_you_are_desc">频道邀请总是显示在服务器缓冲区。也可以像 HexChat 和 irssi 在当前窗口中显示那样显示在当前缓冲区，或显示在其网络的所有缓冲区。</string>
     <string name="notif_group_invites">邀请</string>
     <string name="setting_ask_invites">询问是否加入</string>
-    <string name="setting_ask_invites_desc">Heydrun 打开时，邀请会询问是否加入，提供“加入”和“拒绝”。拒绝只是关闭它：IRC 不会告知邀请你的人。</string>
+    <string name="setting_ask_invites_desc">Heydrun 打开时，邀请会询问是否加入，提供“加入”和“忽略”。忽略只是关闭它：IRC 不会告知邀请你的人。你也可以忽略其之后的邀请，并在忽略列表中撤销。</string>
     <string name="invite_prompt_title">%1$s 的邀请</string>
     <string name="invite_prompt_body">%1$s 邀请你加入 %3$s 上的 %2$s。</string>
-    <string name="invite_decline">拒绝</string>
+    <string name="invite_ignore">忽略</string>
+    <string name="invite_ignore_more">忽略 %1$s 之后的邀请</string>
+    <string name="vm_ignoring_invites">正在忽略 %1$s 的邀请</string>
     <string name="setting_bg_sound">后台通知声音</string>
     <string name="setting_bg_sound_same">使用 Heydrun 的音量</string>
     <string name="setting_bg_sound_android">与其他应用相同</string>

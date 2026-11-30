@@ -865,16 +865,19 @@ fun AppRoot(
         }
     }
 
-    // An invite, with Ask to join on: Join, or Decline, which only closes it.
+    // An invite, with Ask to join on: Join, or Ignore, which only closes it; and, if ticked, the
+    // inviter's further invites are ignored, which the ignore list can undo.
     state.invitePrompts.firstOrNull()?.let { p ->
         val netName = state.networks.firstOrNull { it.id == p.netId }?.name?.takeIf { it.isNotBlank() } ?: p.netId
+        var ignoreMore by remember(p) { mutableStateOf(false) }
         KitDialog(
             title = stringResource(R.string.invite_prompt_title, p.channel),
-            onDismiss = { vm.answerInvite(false) },
-            confirm = DialogAction(stringResource(R.string.list_join_button), onClick = { vm.answerInvite(true) }),
-            dismissLabel = stringResource(R.string.invite_decline),
+            onDismiss = { vm.answerInvite(false, ignoreMore) },
+            confirm = DialogAction(stringResource(R.string.list_join_button), onClick = { vm.answerInvite(true, ignoreMore) }),
+            dismissLabel = stringResource(R.string.invite_ignore),
         ) {
             Text(stringResource(R.string.invite_prompt_body, p.from, p.channel, netName))
+            CheckRow(stringResource(R.string.invite_ignore_more, p.from), ignoreMore, { ignoreMore = it })
         }
     }
 

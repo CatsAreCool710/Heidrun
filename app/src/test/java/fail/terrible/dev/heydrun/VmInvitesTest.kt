@@ -84,7 +84,23 @@ class VmInvitesTest : VmTest() {
     }
 
     @Test
-    fun declineOnlyCloses() {
+    fun ignoringFurtherInvitesIgnoresOnlyTheirInvites() {
+        val h = inD { copy(askInvites = true) }
+        h.hear(invite)
+        h.vm.answerInvite(false, ignoreMore = true)
+        val net = h.vm.state.value.networks.first { it.id == h.netId }
+        assertEquals(listOf("alice"), net.ignoredNicks)
+        assertEquals(setOf(fail.terrible.dev.heydrun.data.IgnoreType.INVITES), net.ignoreLevels["alice"])
+        // Another invite from alice is dropped; her messages still come through.
+        h.hear(":alice!a@h INVITE me #other")
+        assertTrue(h.lines("*server*").none { "#other" in it })
+        assertTrue(h.vm.state.value.invitePrompts.isEmpty())
+        h.hear(":alice!a@h PRIVMSG #d :still here")
+        assertTrue(h.lines("#d").any { "still here" in it })
+    }
+
+    @Test
+    fun ignoreOnlyCloses() {
         val h = inD { copy(askInvites = true) }
         h.hear(invite)
         h.vm.answerInvite(false)

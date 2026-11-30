@@ -535,10 +535,12 @@
     <string name="setting_invites_where_you_are_desc">Een uitnodiging voor een kanaal verschijnt altijd in de serverbuffer. Ze kan ook verschijnen in de buffer waarin je bent, zoals HexChat en irssi die in het huidige venster tonen, of in elke buffer van het netwerk.</string>
     <string name="notif_group_invites">Uitnodigingen</string>
     <string name="setting_ask_invites">Vragen om deel te nemen</string>
-    <string name="setting_ask_invites_desc">Terwijl Heydrun open is, vraagt een uitnodiging of je wilt deelnemen, met Deelnemen en Weigeren. Weigeren sluit hem alleen: IRC laat het de uitnodiger niet weten.</string>
+    <string name="setting_ask_invites_desc">Terwijl Heydrun open is, vraagt een uitnodiging of je wilt deelnemen, met Deelnemen en Negeren. Negeren sluit hem alleen: IRC laat het de uitnodiger niet weten. Je kunt ook verdere uitnodigingen negeren, en dat in de negeerlijst ongedaan maken.</string>
     <string name="invite_prompt_title">Uitnodiging voor %1$s</string>
     <string name="invite_prompt_body">%1$s nodigt je uit voor %2$s op %3$s.</string>
-    <string name="invite_decline">Weigeren</string>
+    <string name="invite_ignore">Negeren</string>
+    <string name="invite_ignore_more">Verdere uitnodigingen van %1$s negeren</string>
+    <string name="vm_ignoring_invites">Uitnodigingen van %1$s worden genegeerd</string>
     <string name="setting_bg_sound">Meldingsgeluiden op de achtergrond</string>
     <string name="setting_bg_sound_same">Op het volume van Heydrun</string>
     <string name="setting_bg_sound_android">Zoals andere apps</string>

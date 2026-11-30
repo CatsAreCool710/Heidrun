@@ -535,10 +535,12 @@
     <string name="setting_invites_where_you_are_desc">تظهر دعوة القناة دائمًا في مخزن الخادم. ويمكن أن تظهر أيضًا في المخزن الذي أنت فيه، كما يعرضها HexChat وirssi في النافذة التي أنت فيها، أو في كل مخازن شبكتها.</string>
     <string name="notif_group_invites">الدعوات</string>
     <string name="setting_ask_invites">اسأل قبل الانضمام</string>
-    <string name="setting_ask_invites_desc">أثناء فتح Heydrun، تسأل الدعوة عن الانضمام، مع «انضمام» و«رفض». الرفض يغلقها فقط: لا يخبر IRC من دعاك.</string>
+    <string name="setting_ask_invites_desc">أثناء فتح Heydrun، تسأل الدعوة عن الانضمام، مع «انضمام» و«تجاهل». التجاهل يغلقها فقط: لا يخبر IRC من دعاك. يمكنك أيضًا تجاهل دعواته القادمة، والتراجع عن ذلك في قائمة التجاهل.</string>
     <string name="invite_prompt_title">دعوة إلى %1$s</string>
     <string name="invite_prompt_body">يدعوك %1$s إلى %2$s على %3$s.</string>
-    <string name="invite_decline">رفض</string>
+    <string name="invite_ignore">تجاهل</string>
+    <string name="invite_ignore_more">تجاهل الدعوات القادمة من %1$s</string>
+    <string name="vm_ignoring_invites">يتم تجاهل الدعوات من %1$s</string>
     <string name="setting_bg_sound">أصوات الإشعارات في الخلفية</string>
     <string name="setting_bg_sound_same">بمستوى صوت Heydrun</string>
     <string name="setting_bg_sound_android">مثل التطبيقات الأخرى</string>

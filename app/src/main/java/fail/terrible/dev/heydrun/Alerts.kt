@@ -159,16 +159,20 @@ fun IrcViewModel.joinFromNotification(netId: String, channel: String) {
     sendInput("/join $channel", bufKey(netId, "*server*"))
 }
 
-/** The invite prompt's answer: join, or only close it, as IRC has no way to decline. */
-fun IrcViewModel.answerInvite(join: Boolean) {
+/**
+ * The invite prompt's answer: join, or ignore it, which only closes it, as IRC has no way to
+ * decline. With [ignoreMore], the inviter's further invites are ignored too.
+ */
+fun IrcViewModel.answerInvite(join: Boolean, ignoreMore: Boolean = false) {
     val p = _state.value.invitePrompts.firstOrNull() ?: return
     dropInvitePrompt(p.netId, p.channel)
+    if (ignoreMore) ignoreInvitesFrom(p.netId, p.from)
     if (join) joinFromNotification(p.netId, p.channel)
     else runCatching { notifier.cancelAlert(AlertEvent.INVITED, p.netId, p.channel) }
 }
 
-/** Declined from its notification, so it doesn't ask again in the app. */
-fun IrcViewModel.declineInviteFromNotification(netId: String, channel: String) = dropInvitePrompt(netId, channel)
+/** Ignored from its notification, so it doesn't ask again in the app. */
+fun IrcViewModel.ignoreInviteFromNotification(netId: String, channel: String) = dropInvitePrompt(netId, channel)
 
 private fun IrcViewModel.dropInvitePrompt(netId: String, channel: String) {
     _state.update { s -> s.copy(invitePrompts = s.invitePrompts.filterNot { it.netId == netId && it.channel.equals(channel, ignoreCase = true) }) }

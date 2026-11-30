@@ -163,7 +163,7 @@ class NotificationHelper(private val ctx: Context) {
         const val ACTION_ACCEPT_DCC       = "action_accept_dcc"
         const val ACTION_DECLINE_DCC      = "fail.terrible.dev.heydrun.DECLINE_DCC"
         const val ACTION_ACCEPT_CALLER    = "fail.terrible.dev.heydrun.ACCEPT_CALLER"
-        const val ACTION_DECLINE_INVITE   = "fail.terrible.dev.heydrun.DECLINE_INVITE"
+        const val ACTION_IGNORE_INVITE    = "fail.terrible.dev.heydrun.IGNORE_INVITE"
         const val EXTRA_DCC_FROM          = "extra_dcc_from"
         const val EXTRA_DCC_FILENAME      = "extra_dcc_filename"
 
@@ -356,14 +356,14 @@ class NotificationHelper(private val ctx: Context) {
             safePi { PendingIntent.getActivity(ctx, nextPiRequestCode(), i, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE) }
                 ?.let { builder.addAction(0, ctx.getString(R.string.list_join_button), it) }
             // Only closes it, without opening the app: IRC has no way to decline.
-            val decline = Intent(ctx, NotificationReplyReceiver::class.java)
-                .setAction(ACTION_DECLINE_INVITE)
+            val ignore = Intent(ctx, NotificationReplyReceiver::class.java)
+                .setAction(ACTION_IGNORE_INVITE)
                 .putExtra(EXTRA_NETWORK_ID, networkId)
                 .putExtra(EXTRA_JOIN_CHANNEL, join)
-            safePi { PendingIntent.getBroadcast(ctx, nextPiRequestCode(), decline, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE) }
+            safePi { PendingIntent.getBroadcast(ctx, nextPiRequestCode(), ignore, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE) }
                 ?.let {
                     builder.addAction(
-                        NotificationCompat.Action.Builder(0, ctx.getString(R.string.invite_decline), it)
+                        NotificationCompat.Action.Builder(0, ctx.getString(R.string.invite_ignore), it)
                             .setShowsUserInterface(false)
                             .build()
                     )

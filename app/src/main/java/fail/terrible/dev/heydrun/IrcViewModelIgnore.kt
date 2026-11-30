@@ -47,6 +47,29 @@ fun IrcViewModel.ignoreNick(netId: String, nick: String) {
     append(dest, from = null, text = "*** " + appContext.getString(R.string.vm_ignoring, base), isLocal = true, doNotify = false)
 }
 
+/**
+ * Ignores [nick]'s invites on [netId], and nothing else of theirs: an entry of its own, or invites
+ * added to the one they have. Undone in the ignore list, as any entry.
+ */
+fun IrcViewModel.ignoreInvitesFrom(netId: String, nick: String) {
+    val base = canonicalIgnoreNick(nick) ?: return
+    val net = _state.value.networks.firstOrNull { it.id == netId } ?: return
+    val key = IgnoreRules.key(base)
+    val existing = net.ignoredNicks.firstOrNull { IgnoreRules.key(it) == key }
+    val types = if (existing != null) IgnoreRules.typesFor(net.ignoreLevels, existing) + IgnoreType.INVITES else setOf(IgnoreType.INVITES)
+    val updated = net.copy(
+        ignoredNicks = if (existing != null) net.ignoredNicks else net.ignoredNicks + base,
+        ignoreLevels = if (types == IgnoreRules.DEFAULT_TYPES) net.ignoreLevels - key else net.ignoreLevels + (key to types),
+    )
+    if (updated == net) return
+    updateNetworkInState(updated)
+    syncSilence(netId)
+    viewModelScope.launch { repo.upsertNetwork(updated) }
+    val sel = _state.value.selectedBuffer
+    val dest = if (sel.isNotBlank() && splitKey(sel).first == netId) sel else bufKey(netId, "*server*")
+    append(dest, from = null, text = "*** " + appContext.getString(R.string.vm_ignoring_invites, base), isLocal = true, doNotify = false)
+}
+
 /** Sets what the ignore entry [mask] drops on [netId]. The default set is stored as no entry. */
 fun IrcViewModel.setIgnoreTypes(netId: String, mask: String, types: Set<IgnoreType>) {
     val st = _state.value

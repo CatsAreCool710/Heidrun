@@ -535,10 +535,12 @@
     <string name="setting_invites_where_you_are_desc">Un invito a un canale compare sempre nel buffer del server. Può comparire anche nel buffer in cui sei, come HexChat e irssi lo mostrano nella finestra in cui sei, o in ogni buffer della sua rete.</string>
     <string name="notif_group_invites">Inviti</string>
     <string name="setting_ask_invites">Chiedi se entrare</string>
-    <string name="setting_ask_invites_desc">Mentre Heydrun è aperto, un invito chiede se entrare, con Entra e Rifiuta. Rifiutare lo chiude soltanto: IRC non lo dice a chi ti ha invitato.</string>
+    <string name="setting_ask_invites_desc">Mentre Heydrun è aperto, un invito chiede se entrare, con Entra e Ignora. Ignora lo chiude soltanto: IRC non lo dice a chi ti ha invitato. Puoi anche ignorare i suoi inviti successivi, e annullarlo nella lista degli ignorati.</string>
     <string name="invite_prompt_title">Invito a %1$s</string>
     <string name="invite_prompt_body">%1$s ti invita in %2$s su %3$s.</string>
-    <string name="invite_decline">Rifiuta</string>
+    <string name="invite_ignore">Ignora</string>
+    <string name="invite_ignore_more">Ignora altri inviti da %1$s</string>
+    <string name="vm_ignoring_invites">Inviti da %1$s ignorati</string>
     <string name="setting_bg_sound">Suoni delle notifiche in background</string>
     <string name="setting_bg_sound_same">Al volume di Heydrun</string>
     <string name="setting_bg_sound_android">Come le altre app</string>

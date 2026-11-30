@@ -535,10 +535,12 @@
     <string name="setting_invites_where_you_are_desc">チャンネルへの招待は常にサーバーバッファに表示されます。HexChat や irssi が今いるウィンドウに表示するように今いるバッファにも、またはそのネットワークのすべてのバッファにも表示できます。</string>
     <string name="notif_group_invites">招待</string>
     <string name="setting_ask_invites">参加するか確認</string>
-    <string name="setting_ask_invites_desc">Heydrun を開いている間、招待は「参加」と「辞退」で参加するか確認します。辞退は閉じるだけで、IRC は招待した人に知らせません。</string>
+    <string name="setting_ask_invites_desc">Heydrun を開いている間、招待は「参加」と「無視」で参加するか確認します。無視は閉じるだけで、IRC は招待した人に知らせません。今後の招待を無視することもでき、無視リストで元に戻せます。</string>
     <string name="invite_prompt_title">%1$s への招待</string>
     <string name="invite_prompt_body">%1$s があなたを %3$s の %2$s に招待しています。</string>
-    <string name="invite_decline">辞退</string>
+    <string name="invite_ignore">無視</string>
+    <string name="invite_ignore_more">%1$s からの今後の招待を無視</string>
+    <string name="vm_ignoring_invites">%1$s からの招待を無視しています</string>
     <string name="setting_bg_sound">バックグラウンドでの通知音</string>
     <string name="setting_bg_sound_same">Heydrun の音量で</string>
     <string name="setting_bg_sound_android">他のアプリと同じ</string>

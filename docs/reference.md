@@ -119,7 +119,7 @@ Heydrun's own sounds and vibrations have a Settings category of their own.
 - **Show timestamps**, **Timestamp format (Java)**, **Timestamp colour**, **Timestamp brackets** and **Nick brackets**. The time is read aloud only while Show timestamps is on, in the format shown, before or after the message, or not at all, as **Read the time** says; that setting is under Accessibility, greyed out while timestamps aren't shown.
 - **Show the server's time**, under Show timestamps: off by default, so a new message shows when it arrived by your phone's clock, and a server whose clock is off doesn't put others' messages out of step with yours. On, every message shows the time the server gave it, yours from its echo. Messages played back from history show the server's time either way. Read aloud uses the same time.
 - **Hide MOTD on connect**: hides the server's message of the day.
-- **Collect links**: off by default. Keeps the links people post, on every network, in a **Links** list, opened from More actions or with `/urls`. The newest 200 are kept, newest first, until Heydrun closes; a link posted again moves back to the top. Links in encrypted buffers are kept only while **Log encrypted messages**, in Settings, History and logs, is on. **Include your own links**, shown once it's on, keeps the ones you post too. See [The Links list](screen-readers.md#the-links-list).
+- **Collect links**: off by default. Keeps the links people post, on every network, in a **Links** list, opened from More actions or with `/urls`. The newest 200 are kept, newest first, until Heydrun closes; a link posted again moves back to the top. Links in encrypted buffers are kept only while **Keep encrypted messages**, in Settings, History and logs, is on. **Include your own links**, shown once it's on, keeps the ones you post too. See [The Links list](screen-readers.md#the-links-list).
 - **Open buffers at the first unread message**: a buffer with unread messages opens at the first of them instead of the newest. Jump to unread does the same at any time.
 - **Swipe to reply**: off by default, so scrolling can't start a reply by accident. Reply is always in each message's actions.
 - **Name who you're replying to**: on by default. Replies are an IRCv3 feature, and clients without it show only the line. So in a channel, a reply starts with the nick it answers, such as "alice: ", and everyone sees who it's for. Not in private messages, or when you've started with their nick yourself.
@@ -228,9 +228,19 @@ Your own slash commands. Give each one a name, without the `/`, and the command 
 
 ## History and logs
 
-- **Enable logging** and **Log server buffer**.
-- **Log encrypted messages**: off by default, so messages in encrypted channels and queries are kept out of the chat logs, and they won't be in the scrollback when you reopen Heydrun. On, they go into the logs as readable text, like any other, where anyone who gets hold of your logs can read them. See [Encryption](encryption.md#chat-logs-and-encrypted-buffers).
-- **Log folder**: Heydrun's own storage, or a folder you choose.
+The welcome screen asks about the first three settings here; they can be changed at any time.
+
+### Kept history
+
+- **Keep history**: off by default. Keeps every conversation on your phone, in Heydrun's own storage where no other app can read it, so a buffer opens with what was said before Heydrun last closed, and reaching the top of a buffer shows the lines before. Once nothing older is kept, a server or bouncer that keeps history is asked for more, as before. Each line is kept once, however it arrives, with its time, sender and kind, so it shows and is read just as it was. Your own command results, the server buffer and messages not yet sent aren't kept. A message its sender deletes is replaced in the history with the deletion notice. Turning it off keeps what's kept until you delete it.
+- **Keep history for (days)**: 90 by default; 0 keeps it forever.
+- **Delete history**: deletes the kept history for every network, after asking. Deleting a network deletes its history too.
+- **Keep encrypted messages**: off by default, so messages in encrypted channels and queries are kept out of both the history and the chat logs, and they won't be there when you scroll back after a restart. On, they're kept as readable text, like any other, where anyone who gets hold of them can read them. See [Encryption](encryption.md#chat-logs-and-encrypted-buffers).
+
+### Text logs
+
+- **Enable logging** and **Log server buffer**: a plain text file for each conversation, to export or read in other apps. With Keep history off, a buffer opens with the end of its log instead.
+- **Log folder**: Heydrun's own storage, or a folder you choose. Other apps that can read that folder can read the logs.
 - **Export logs** and **Delete logs**.
 - **Keep logs for (days)**: how long logs are kept. 0 keeps them forever.
 - **Lines kept per buffer**: how many lines each buffer keeps. The default is 800.

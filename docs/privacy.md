@@ -9,7 +9,8 @@ This page lists everything Heydrun stores and everything it sends, and where.
 - Your networks and settings, including passwords you save for networks.
 - Encryption keys and the identities of people you talk to with +AGE.
 - Certificates Heydrun makes for logging in with SASL EXTERNAL.
-- Chat logs, if you turn on logging. Logging is off by default. Logs are kept in Heydrun's own storage, or in a folder you choose, for as long as you set under Retention days. Messages in encrypted channels and queries are logged as readable text unless you turn off Log encrypted messages.
+- Kept history, if you turn on Keep history, which is off by default: your conversations, in Heydrun's own storage, for as long as you set.
+- Chat logs, if you turn on logging. Logging is off by default. Logs are kept in Heydrun's own storage, or in a folder you choose, for as long as you set under Keep logs for. Messages in encrypted channels and queries are kept out of both the history and the logs unless you turn on Keep encrypted messages.
 
 These stay on your phone unless you export a backup or logs yourself. Uninstalling Heydrun deletes them, except logs saved to a folder you chose.
 

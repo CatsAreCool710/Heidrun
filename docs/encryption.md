@@ -56,6 +56,8 @@ Heydrun uses [otr4j](https://github.com/jitsi/otr4j) for OTR, under the Apache L
 
 For FiSH, you and the other person type the same Passphrase. Use at least 12 characters, since short passphrases are easy to guess.
 
+Heydrun sends FiSH in its CBC mode. Messages in the older ECB mode are refused, with a line in their place saying so, unless **Read FiSH messages in the older ECB mode** is on, in Settings, Privacy: ECB shows when parts of a message repeat, so turn it on only for someone whose client can't send CBC.
+
 ## Messages that weren't encrypted
 
 In a channel or query with encryption on, a message someone sent without it is marked with an open padlock and [not encrypted], which screen readers say first. It may be from someone without the key, or a client that isn't set up for it. Anyone on the network could read it, and could have written it.

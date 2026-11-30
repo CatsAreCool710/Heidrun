@@ -121,7 +121,14 @@
     <string name="setting_show_timestamps">Pokaż znaczniki czasu</string>
     <string name="setting_show_server_time">Pokazuj czas serwera</string>
     <string name="setting_show_server_time_desc">Wyłączone: nowa wiadomość pokazuje czas nadejścia według zegara telefonu, więc serwer ze złym zegarem nie rozsynchronizuje wiadomości innych z twoimi. Włączone: każda wiadomość pokazuje czas nadany przez serwer, twoje czas z echa. Wiadomości odtwarzane z historii w obu przypadkach pokazują czas serwera.</string>
-    <string name="setting_timestamp_format">Format czasu (Java)</string>
+    <string name="setting_timestamp_format">Własny format</string>
+    <string name="setting_timestamp_format_hint">Wzorzec daty Javy, np. HH:mm:ss lub h:mm a</string>
+    <string name="setting_time_format">Format czasu</string>
+    <string name="time_format_phone">Jak w telefonie: %1$s</string>
+    <string name="time_format_24">24-godzinny: %1$s</string>
+    <string name="time_format_12">12-godzinny: %1$s</string>
+    <string name="time_format_custom">Własny</string>
+    <string name="setting_time_seconds">Pokazuj sekundy</string>
     <string name="setting_hide_motd">Ukryj MOTD przy połączeniu</string>
     <string name="setting_read_messages_aloud">Czytaj wiadomości na głos</string>
     <string name="setting_caps_lock_check">Sprawdzanie Caps Lock</string>

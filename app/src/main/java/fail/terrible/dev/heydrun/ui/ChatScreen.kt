@@ -308,6 +308,7 @@ import fail.terrible.dev.heydrun.splitBufferKey
 import fail.terrible.dev.heydrun.spokenMessage
 import fail.terrible.dev.heydrun.stripIrcFormatting
 import fail.terrible.dev.heydrun.supportsChatHistory
+import fail.terrible.dev.heydrun.timePattern
 import fail.terrible.dev.heydrun.ui.components.LagBar
 import fail.terrible.dev.heydrun.ui.theme.LocalAccentColors
 import fail.terrible.dev.heydrun.ui.theme.fontFamilyForChoice
@@ -629,13 +630,10 @@ fun ChatScreen(
         }
     }
 
-    val timeFmt = remember(state.settings.timestampFormat) {
-        try {
-            SimpleDateFormat(state.settings.timestampFormat, Locale.getDefault())
-        } catch (_: Throwable) {
-            SimpleDateFormat("HH:mm:ss", Locale.getDefault())
-        }
-    }
+    // As the phone does follows its 12- or 24-hour setting, read again as the screen is drawn.
+    val phone24 = android.text.format.DateFormat.is24HourFormat(LocalContext.current)
+    val timePattern = state.settings.timePattern(phone24)
+    val timeFmt = remember(timePattern) { fail.terrible.dev.heydrun.timeFormatter(timePattern) }
 
     val selConn = state.connections[selNetId]
     val isChannel = selBufName.firstOrNull()?.let { it in (selConn?.chanTypes ?: LIKELY_CHANNEL_PREFIXES) } == true

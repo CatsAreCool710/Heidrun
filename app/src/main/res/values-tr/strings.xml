@@ -121,7 +121,14 @@
     <string name="setting_show_timestamps">Zaman damgalarını göster</string>
     <string name="setting_show_server_time">Sunucunun saatini göster</string>
     <string name="setting_show_server_time_desc">Kapalı: yeni bir ileti, telefonunuzun saatine göre geldiği zamanı gösterir; böylece saati yanlış bir sunucu başkalarının iletilerini sizinkilerden kaydırmaz. Açık: her ileti sunucunun verdiği zamanı, sizinkiler yankılarının zamanını gösterir. Geçmişten oynatılan iletiler her iki durumda da sunucu zamanını gösterir.</string>
-    <string name="setting_timestamp_format">Zaman biçimi (Java)</string>
+    <string name="setting_timestamp_format">Özel biçim</string>
+    <string name="setting_timestamp_format_hint">Bir Java tarih kalıbı, örneğin HH:mm:ss ya da h:mm a</string>
+    <string name="setting_time_format">Saat biçimi</string>
+    <string name="time_format_phone">Telefondaki gibi: %1$s</string>
+    <string name="time_format_24">24 saat: %1$s</string>
+    <string name="time_format_12">12 saat: %1$s</string>
+    <string name="time_format_custom">Özel</string>
+    <string name="setting_time_seconds">Saniyeleri göster</string>
     <string name="setting_hide_motd">Bağlantıda MOTD\'yi gizle</string>
     <string name="setting_read_messages_aloud">Mesajları sesli oku</string>
     <string name="setting_caps_lock_check">Caps Lock denetimi</string>

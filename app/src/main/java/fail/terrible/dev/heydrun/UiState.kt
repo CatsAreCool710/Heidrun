@@ -193,6 +193,29 @@ enum class TimestampStyle(val open: String, val close: String) {
     NONE("", ""),
 }
 
+/** How the chat writes a line's time: as the phone does, 24- or 12-hour, or a pattern of your own. */
+enum class TimeFormat { PHONE, H24, H12, CUSTOM }
+
+/**
+ * The pattern the chat writes times in, and reads them aloud in: [phone24] is whether the phone
+ * uses the 24-hour clock, for As the phone does. With [withSeconds], seconds as the setting says.
+ */
+fun UiSettings.timePattern(phone24: Boolean, withSeconds: Boolean = timeSeconds): String {
+    fun h24() = if (withSeconds) "HH:mm:ss" else "HH:mm"
+    fun h12() = if (withSeconds) "h:mm:ss a" else "h:mm a"
+    return when (timeFormat) {
+        TimeFormat.CUSTOM -> timestampFormat
+        TimeFormat.H24 -> h24()
+        TimeFormat.H12 -> h12()
+        TimeFormat.PHONE -> if (phone24) h24() else h12()
+    }
+}
+
+/** A formatter for [pattern], or for 24-hour time when [pattern] isn't one. */
+fun timeFormatter(pattern: String): java.text.SimpleDateFormat =
+    runCatching { java.text.SimpleDateFormat(pattern, java.util.Locale.getDefault()) }
+        .getOrElse { java.text.SimpleDateFormat("HH:mm:ss", java.util.Locale.getDefault()) }
+
 /** How a sender's nick is marked in the chat: <nick>, [nick], nick: and so on. */
 enum class NickStyle(val open: String, val close: String) {
     ANGLE("<", ">"),
@@ -311,6 +334,10 @@ data class UiSettings(
     // independent of the drawer's tree/tabs mode. Tapping a network jumps to it.
     val networkTabsAtBottom: Boolean = false,
     val showTimestamps: Boolean = true,
+    /** How times are written; [timestampFormat] is the pattern for [TimeFormat.CUSTOM]. */
+    val timeFormat: TimeFormat = TimeFormat.PHONE,
+    /** Seconds in the time, for every format but a custom one. */
+    val timeSeconds: Boolean = true,
     val timestampFormat: String = "HH:mm:ss",
     /** Brackets drawn around the timestamp. */
     val timestampStyle: TimestampStyle = TimestampStyle.SQUARE,
@@ -363,7 +390,7 @@ data class UiSettings(
     /** With [readMessagesAloud], your own messages and actions are read too. */
     val readOwnMessagesAloud: Boolean = false,
     val speechOrder: SpeechOrder = SpeechOrder.NICK_FIRST,
-    /** Read only while [showTimestamps] is on, in [timestampFormat], the format the chat shows. */
+    /** Read only while [showTimestamps] is on, in the format the chat shows (see [timePattern]). */
     val speechTime: SpeechTime = SpeechTime.BEFORE,
     val speechEngine: SpeechEngine = SpeechEngine.SCREEN_READER,
     /** Keeps the screen from turning off, so a long message or a run of them is read to the end. */

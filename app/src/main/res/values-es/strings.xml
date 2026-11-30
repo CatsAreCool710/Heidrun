@@ -121,7 +121,14 @@
     <string name="setting_show_timestamps">Mostrar marcas de tiempo</string>
     <string name="setting_show_server_time">Mostrar la hora del servidor</string>
     <string name="setting_show_server_time_desc">Desactivado: un mensaje nuevo muestra cuándo llegó, según el reloj de tu teléfono, para que un servidor con el reloj mal no desordene los mensajes de otros respecto a los tuyos. Activado: cada mensaje muestra la hora que le dio el servidor, los tuyos la de su eco. Los mensajes del historial muestran la hora del servidor en ambos casos.</string>
-    <string name="setting_timestamp_format">Formato de hora (Java)</string>
+    <string name="setting_timestamp_format">Formato propio</string>
+    <string name="setting_timestamp_format_hint">Un patrón de fecha de Java, como HH:mm:ss o h:mm a</string>
+    <string name="setting_time_format">Formato de hora</string>
+    <string name="time_format_phone">Como el teléfono: %1$s</string>
+    <string name="time_format_24">24 horas: %1$s</string>
+    <string name="time_format_12">12 horas: %1$s</string>
+    <string name="time_format_custom">Propio</string>
+    <string name="setting_time_seconds">Mostrar segundos</string>
     <string name="setting_hide_motd">Ocultar MOTD al conectar</string>
     <string name="setting_read_messages_aloud">Leer los mensajes en voz alta</string>
     <string name="setting_caps_lock_check">Comprobar Bloq Mayús</string>

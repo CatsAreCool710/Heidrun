@@ -121,7 +121,14 @@
     <string name="setting_show_timestamps">Показувати позначки часу</string>
     <string name="setting_show_server_time">Показувати час сервера</string>
     <string name="setting_show_server_time_desc">Вимк.: нове повідомлення показує час надходження за годинником телефона, тож сервер із неточним годинником не збиває порядок чужих повідомлень відносно ваших. Увімк.: кожне повідомлення показує час, який дав сервер, ваші — час відлуння. Повідомлення з історії в обох випадках показують час сервера.</string>
-    <string name="setting_timestamp_format">Формат позначки часу (Java)</string>
+    <string name="setting_timestamp_format">Власний формат</string>
+    <string name="setting_timestamp_format_hint">Шаблон дати Java, наприклад HH:mm:ss або h:mm a</string>
+    <string name="setting_time_format">Формат часу</string>
+    <string name="time_format_phone">Як у телефоні: %1$s</string>
+    <string name="time_format_24">24-годинний: %1$s</string>
+    <string name="time_format_12">12-годинний: %1$s</string>
+    <string name="time_format_custom">Власний</string>
+    <string name="setting_time_seconds">Показувати секунди</string>
     <string name="setting_hide_motd">Приховувати MOTD під час підключення</string>
     <string name="setting_read_messages_aloud">Читати повідомлення вголос</string>
     <string name="setting_caps_lock_check">Перевірка Caps Lock</string>

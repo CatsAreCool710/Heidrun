@@ -129,6 +129,7 @@ import fail.terrible.dev.heydrun.UiMessage
 import fail.terrible.dev.heydrun.shownTimeMs
 import fail.terrible.dev.heydrun.UiState
 import fail.terrible.dev.heydrun.stripIrcFormatting
+import fail.terrible.dev.heydrun.timePattern
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
@@ -811,13 +812,12 @@ internal fun ChatMessagesPane(
             val unreadCount = buf?.unread ?: 0
             // Find the timestamp of the oldest unread message for the "since HH:mm" label.
             val firstUnreadMsg = reversedMessages.getOrNull(unreadScrollTarget)
+            val phone24 = android.text.format.DateFormat.is24HourFormat(androidx.compose.ui.platform.LocalContext.current)
             val sinceTime = firstUnreadMsg?.let { msg ->
                 runCatching {
-                    val fmt = java.text.SimpleDateFormat(
-                        if (state.settings.timestampFormat.contains("ss")) "HH:mm:ss" else "HH:mm",
-                        java.util.Locale.getDefault()
-                    )
-                    fmt.format(java.util.Date(msg.shownTimeMs(state.settings.showServerTime)))
+                    // In the chat's own time format.
+                    fail.terrible.dev.heydrun.timeFormatter(state.settings.timePattern(phone24))
+                        .format(java.util.Date(msg.shownTimeMs(state.settings.showServerTime)))
                 }.getOrNull()
             }
             Surface(

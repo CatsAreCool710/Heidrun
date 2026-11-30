@@ -24,6 +24,7 @@ import fail.terrible.dev.heydrun.ChatFontStyle
 import fail.terrible.dev.heydrun.ClosedHistory
 import fail.terrible.dev.heydrun.SaslConfig
 import fail.terrible.dev.heydrun.SaslMechanism
+import fail.terrible.dev.heydrun.TimeFormat
 import fail.terrible.dev.heydrun.UiSettings
 import org.json.JSONArray
 import org.json.JSONObject
@@ -71,6 +72,8 @@ internal object SettingsJson {
 
                 showTimestamps = o.optBoolean("showTimestamps", true),
                 timestampFormat = o.optString("timestampFormat", "HH:mm:ss"),
+                timeFormat = runCatching { TimeFormat.valueOf(o.optString("timeFormat", "PHONE")) }.getOrDefault(TimeFormat.PHONE),
+                timeSeconds = o.optBoolean("timeSeconds", true),
                 timestampStyle = runCatching {
                     fail.terrible.dev.heydrun.TimestampStyle.valueOf(
                         o.optString("timestampStyle", fail.terrible.dev.heydrun.TimestampStyle.SQUARE.name)
@@ -416,6 +419,8 @@ internal object SettingsJson {
 
         o.put("showTimestamps", s.showTimestamps)
         o.put("timestampFormat", s.timestampFormat)
+        o.put("timeFormat", s.timeFormat.name)
+        o.put("timeSeconds", s.timeSeconds)
         o.put("timestampStyle", s.timestampStyle.name)
         if (s.timestampColorInt != null) o.put("timestampColorInt", s.timestampColorInt) else o.remove("timestampColorInt")
         o.put("nickStyle", s.nickStyle.name)

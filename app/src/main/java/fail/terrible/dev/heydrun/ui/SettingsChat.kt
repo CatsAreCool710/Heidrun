@@ -69,7 +69,9 @@ import androidx.compose.ui.semantics.semantics
 import fail.terrible.dev.heydrun.PasteService
 import fail.terrible.dev.heydrun.UiSettings
 import fail.terrible.dev.heydrun.UiState
+import fail.terrible.dev.heydrun.timePattern
 import fail.terrible.dev.heydrun.ui.kit.ButtonStyle
+import fail.terrible.dev.heydrun.ui.kit.ChoicePicker
 import fail.terrible.dev.heydrun.ui.kit.FieldKind
 import fail.terrible.dev.heydrun.ui.kit.KitButton
 import fail.terrible.dev.heydrun.ui.kit.KitField
@@ -254,12 +256,34 @@ if (s.showTimestamps) item(key = "show_server_time") {
         onUpdate { copy(showServerTime = !showServerTime) }
     }
 }
-item(key = "set_26") {
-    KitField(
-        value = s.timestampFormat,
-        onValueChange = { v -> onUpdate { copy(timestampFormat = v) } },
-        label = stringResource(R.string.setting_timestamp_format),
-    )
+// How times are written: as the phone does, 24- or 12-hour, or a pattern; each choice says how it looks.
+if (s.showTimestamps) item(key = "set_26") {
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    val sample = remember { java.util.Calendar.getInstance().apply { set(2026, 0, 1, 14, 5, 9) }.time }
+    fun shown(f: fail.terrible.dev.heydrun.TimeFormat) = fail.terrible.dev.heydrun.timeFormatter(
+        s.copy(timeFormat = f).timePattern(android.text.format.DateFormat.is24HourFormat(ctx))).format(sample)
+    Column(Modifier.fillMaxWidth()) {
+        ChoicePicker(
+            label = stringResource(R.string.setting_time_format),
+            choices = listOf(
+                fail.terrible.dev.heydrun.TimeFormat.PHONE to stringResource(R.string.time_format_phone, shown(fail.terrible.dev.heydrun.TimeFormat.PHONE)),
+                fail.terrible.dev.heydrun.TimeFormat.H24 to stringResource(R.string.time_format_24, shown(fail.terrible.dev.heydrun.TimeFormat.H24)),
+                fail.terrible.dev.heydrun.TimeFormat.H12 to stringResource(R.string.time_format_12, shown(fail.terrible.dev.heydrun.TimeFormat.H12)),
+                fail.terrible.dev.heydrun.TimeFormat.CUSTOM to stringResource(R.string.time_format_custom),
+            ),
+            current = s.timeFormat,
+        ) { v -> onUpdate { copy(timeFormat = v) } }
+        if (s.timeFormat == fail.terrible.dev.heydrun.TimeFormat.CUSTOM) {
+            KitField(
+                value = s.timestampFormat,
+                onValueChange = { v -> onUpdate { copy(timestampFormat = v) } },
+                label = stringResource(R.string.setting_timestamp_format),
+                hint = stringResource(R.string.setting_timestamp_format_hint),
+            )
+        } else {
+            SettingToggle(stringResource(R.string.setting_time_seconds), s.timeSeconds) { onUpdate { copy(timeSeconds = !timeSeconds) } }
+        }
+    }
 }
 if (s.showTimestamps) item(key = "set_27") { TimestampStylePicker(s.timestampStyle) { v -> onUpdate { copy(timestampStyle = v) } } }
 if (s.showTimestamps) item(key = "set_28") {

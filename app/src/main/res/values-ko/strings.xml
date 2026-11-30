@@ -121,7 +121,14 @@
     <string name="setting_show_timestamps">타임스탬프 표시</string>
     <string name="setting_show_server_time">서버 시간 표시</string>
     <string name="setting_show_server_time_desc">끔: 새 메시지는 휴대폰 시계로 도착한 시각을 보여 주므로, 시계가 틀린 서버 때문에 다른 사람의 메시지가 내 메시지와 어긋나지 않습니다. 켬: 모든 메시지는 서버가 준 시각을, 내 메시지는 에코의 시각을 보여 줍니다. 기록에서 다시 재생된 메시지는 어느 쪽이든 서버 시각입니다.</string>
-    <string name="setting_timestamp_format">타임스탬프 형식 (Java)</string>
+    <string name="setting_timestamp_format">사용자 지정 형식</string>
+    <string name="setting_timestamp_format_hint">Java 날짜 패턴(예: HH:mm:ss, h:mm a)</string>
+    <string name="setting_time_format">시간 형식</string>
+    <string name="time_format_phone">휴대폰 설정대로: %1$s</string>
+    <string name="time_format_24">24시간제: %1$s</string>
+    <string name="time_format_12">12시간제: %1$s</string>
+    <string name="time_format_custom">사용자 지정</string>
+    <string name="setting_time_seconds">초 표시</string>
     <string name="setting_hide_motd">연결 시 MOTD 숨기기</string>
     <string name="setting_read_messages_aloud">메시지 소리 내어 읽기</string>
     <string name="setting_caps_lock_check">Caps Lock 확인</string>

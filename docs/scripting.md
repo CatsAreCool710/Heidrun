@@ -124,9 +124,10 @@ args are whatever was passed to `signal`/`timer`/`http.*` as trailing context.
 
 ### Escaping
 Write a literal dollar with `$$` and a literal percent with `%%`. A **lone** sigil that
-is not followed by a name character is also taken literally, so `50%` and `cost $5 today`
+is not followed by a name character is also taken literally, so `50%` and `a $ sign`
 survive as written, and `%` means modulo inside `$calc(...)` rather than being read as an
-empty variable. (A sigil is only an expression when a letter, digit or `_` follows it.)
+empty variable. (A sigil is only an expression when a letter, digit or `_` follows it, so
+`$5` is the fifth argument: write `cost $$5` for a price.)
 
 ---
 
@@ -346,7 +347,7 @@ script sigil). An invalid pattern makes `re_match`/`re_find`/`re_group` return e
 > surprise you later.
 
 **Collections:** `$list(…)` `$map(k,v,k,v,…)` `$get(coll,key)` `$len(coll)`
-`$keys(map)` `$values(map)` `$has(coll,key)`→bool `$sort(coll)` `$reverse(coll)`
+`$keys(map)` `$values(map)` `$has(coll,key)`→bool (a map's key, or an item in a list) `$sort(coll)` `$reverse(coll)`
 `$join(list[,sep])` `$split(s[,sep])` `$slice(coll,from,to)` `$concat(…)`
 `$find(list,item)`→index `$count(coll,item)` `$sum(list)` `$range(lo,hi)`
 `$pick(list)` (random element) `$shuffle(list)` `$tojson(value)`
@@ -410,7 +411,9 @@ if (!(%started == 1 && %ishost == 0)) {... }
 ```
 
 Function-call parens inside a comparison ($get, $len,...) are unaffected; a group is
-recognised only when a `(...)` pair spans one whole `&&`/`||` term.
+recognised only when a `(...)` pair spans one whole `&&`/`||` term. An operator inside a
+call's arguments or a quoted string isn't the comparison: `$replace(%s,==,-) == x` compares
+the result with `x`.
 
 ---
 
@@ -418,7 +421,8 @@ recognised only when a `(...)` pair spans one whole `&&`/`||` term.
 
 - `return` leave the current handler/alias.
 - `halt` suppress the current event's line (TEXT/ACTION/INPUT) and stop.
-- `foreach %item %collection {... }` iterate a list's items, or a map's keys.
+- `foreach %item %collection {... }` iterate a list's items, a map's keys, or the words of text,
+  however many spaces apart. The collection may be a call, such as `foreach %w $split(%line) {... }`.
 - `while (<cond>) {... }` loop while the condition (§6) holds; `break`/`continue` apply.
   There is no built-in iteration cap, so a `while` is bounded only by the step/time budget
   (§12) make sure the condition can become false.
@@ -453,7 +457,7 @@ push %seats bob
 set %stack $map()
 setat %stack alice 1000
 echo $chan $get(%stack, alice)     ; 1000
-foreach %p %stack { echo $chan $p = $get(%stack,%p) }
+foreach %p %stack { echo $chan %p = $get(%stack,%p) }
 ```
 
 `$tojson(%stack)` serialises to JSON (strings JSON reads as a number, such as `12` or

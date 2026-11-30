@@ -1,0 +1,153 @@
+/*
+* Heydrun, an accessible IRC client for Android, based on HexDroid
+* Copyright (C) 2026 Heydrun contributors
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*
+* You should have received a copy of the GNU General Public License
+* along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+package fail.terrible.dev.heydrun
+
+import kotlinx.coroutines.withContext
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/** A server that keeps history, as soju and Ergo do: what's fetched on joining, scrolling back and catching up, and reactions. */
+class VmChatHistoryTest : VmTest() {
+    private val caps = "echo-message batch server-time message-tags draft/chathistory"
+    private val iso = java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'").withZone(java.time.ZoneOffset.UTC)
+    private var batches = 0
+
+    /** The history request for [target] other than the ones already answered. */
+    private fun request(h: VmHarness, target: String, seen: Int): String {
+        h.waitFor { h.server.pending().count { it.startsWith("CHATHISTORY ") && " $target " in it } > seen }
+        return h.server.pending().filter { it.startsWith("CHATHISTORY ") && " $target " in it }[seen]
+    }
+
+    /** A chathistory batch for [target] of [lines], each (time, text), from bob. */
+    private fun reply(h: VmHarness, target: String, lines: List<Pair<Long, String>>) {
+        val id = "b${++batches}"
+        h.server.send(":srv BATCH +$id chathistory $target")
+        lines.forEachIndexed { i, (t, text) ->
+            h.server.send("@batch=$id;time=${iso.format(java.time.Instant.ofEpochMilli(t))};msgid=$id-$i :bob!b@h PRIVMSG $target :$text")
+        }
+        h.hear(":srv BATCH -$id")
+    }
+
+    /** True when [req] is anchored on the message [msgId] or its time [ms], whichever the app chose. */
+    private fun anchoredOn(req: String, msgId: String, ms: Long) =
+        " msgid=$msgId " in req || " timestamp=${iso.format(java.time.Instant.ofEpochMilli(ms))} " in req
+
+    private fun gapText(h: VmHarness) = h.ctx.getString(R.string.vm_history_gap)
+
+    @Test
+    fun joiningFetchesTheLatestInOrder() {
+        val h = app(caps = caps)
+        h.join("#c", "bob")
+        assertTrue(request(h, "#c", 0).startsWith("CHATHISTORY LATEST #c * "))
+        val t = System.currentTimeMillis() - 60_000
+        reply(h, "#c", listOf(t to "one", t + 1000 to "two", t + 2000 to "three"))
+        val shown = h.lines("#c").filter { it in setOf("one", "two", "three") }
+        assertEquals(listOf("one", "two", "three"), shown)
+        assertFalse(h.buffer("#c")!!.historyGapOpen)
+    }
+
+    @Test
+    fun scrollingBackFetchesOlderAboveAndStopsAtTheStart() {
+        val h = app(caps = caps)
+        h.join("#c", "bob")
+        request(h, "#c", 0)
+        val t = System.currentTimeMillis() - 60_000
+        reply(h, "#c", listOf(t to "one", t + 1000 to "two"))
+        val key = h.vm.bufKey(h.netId, "#c")
+
+        h.vm.loadOlderHistory(key)
+        val before = request(h, "#c", 1)
+        // Before the oldest line shown, by its id or its time.
+        assertTrue(before, before.startsWith("CHATHISTORY BEFORE #c ") && anchoredOn(before, "b1-0", t))
+        reply(h, "#c", listOf(t - 2000 to "older a", t - 1000 to "older b"))
+        val shown = h.lines("#c").filter { it.startsWith("older") || it == "one" || it == "two" }
+        assertEquals(listOf("older a", "older b", "one", "two"), shown)
+
+        // An empty page: nothing older, and the button goes.
+        h.vm.loadOlderHistory(key)
+        request(h, "#c", 2)
+        reply(h, "#c", emptyList())
+        h.waitFor { h.buffer("#c")!!.historyExhausted }
+    }
+
+    /** A channel with lines kept from before, joined on a server that keeps history. */
+    private fun joinWithKept(): Pair<VmHarness, Long> {
+        val h = app(caps = caps) { copy(keepHistory = true) }
+        val kept = System.currentTimeMillis() - 3_600_000
+        h.suspending {
+            withContext(h.vm.historyLane) {
+                h.vm.history.add(h.netId, "#c", UiMessage(id = 0, timeMs = kept, from = "bob", text = "kept line", msgId = "k1"))
+            }
+        }
+        h.join("#c", "bob")
+        h.waitFor { h.lines("#c").contains("kept line") }
+        return h to kept
+    }
+
+    @Test
+    fun catchingUpFollowsOnFromWhatWasKeptUntilAShortPage() {
+        val (h, kept) = joinWithKept()
+        val first = request(h, "#c", 0)
+        assertTrue(first, first.startsWith("CHATHISTORY AFTER #c ") && anchoredOn(first, "k1", kept))
+        val limit = first.substringAfterLast(' ').toInt()
+        // A full page: there's more, asked for after its newest line.
+        val page = (1..limit).map { kept + it * 1000L to "missed $it" }
+        reply(h, "#c", page)
+        val second = request(h, "#c", 1)
+        assertTrue(second, anchoredOn(second, "b$batches-${limit - 1}", page.last().first))
+        // A short one: caught up, with no gap left.
+        reply(h, "#c", listOf(page.last().first + 1000 to "last missed"))
+        h.waitFor { h.lines("#c").contains("last missed") }
+        assertFalse(h.buffer("#c")!!.historyGapOpen)
+        assertTrue(h.lines("#c").none { it == gapText(h) })
+    }
+
+    @Test
+    fun aCatchUpThatNeverEndsMarksTheGap() {
+        val (h, kept) = joinWithKept()
+        var at = kept
+        for (round in 0 until ChatHistoryController.MAX_CATCHUP_ROUNDS) {
+            val req = request(h, "#c", round)
+            val limit = req.substringAfterLast(' ').toInt()
+            reply(h, "#c", (1..limit).map { at + it * 1000L to "r$round-$it" })
+            at += limit * 1000L
+        }
+        h.waitFor { h.buffer("#c")!!.historyGapOpen }
+        assertTrue(h.lines("#c").contains(gapText(h)))
+        // No seventh request: the gap waits for the buffer to be opened again.
+        assertEquals(ChatHistoryController.MAX_CATCHUP_ROUNDS,
+            h.server.pending().count { it.startsWith("CHATHISTORY ") && " #c " in it })
+    }
+
+    @Test
+    fun aReactionLandsOnItsMessage() {
+        val h = app(caps = caps)
+        h.join("#c", "bob", "carol")
+        h.hear("@msgid=m1 :bob!b@h PRIVMSG #c :hello")
+        h.hear("@+draft/react=👍;+draft/reply=m1 :carol!c@h TAGMSG #c")
+        h.waitFor { h.buffer("#c")!!.messages.any { it.msgId == "m1" && it.reactions.isNotEmpty() } }
+        val m = h.buffer("#c")!!.messages.first { it.msgId == "m1" }
+        assertEquals(setOf("carol"), m.reactions["👍"])
+        // Taken back, it's gone.
+        h.hear("@+draft/unreact=👍;+draft/reply=m1 :carol!c@h TAGMSG #c")
+        h.waitFor { h.buffer("#c")!!.messages.first { it.msgId == "m1" }.reactions.isEmpty() }
+    }
+}

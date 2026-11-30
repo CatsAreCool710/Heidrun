@@ -1907,6 +1907,19 @@
     <string name="vm_react_no_tags">此服务器不支持表态（没有 message-tags 能力）</string>
     <string name="vm_react_no_msgid">/%1$s 未能找到带服务器 msgId 的 %2$s - 服务器可能不支持 message-tags</string>
     <string name="vm_find_usage">用法：/find &lt;text&gt;</string>
+    <string name="find_no_older">没有更早的匹配</string>
+    <string name="vm_lastlog_usage">用法：/lastlog [-before N] [-after N] [-count] [-case] &lt;文本&gt; [数量]</string>
+    <string name="vm_lastlog_count">匹配的行：%1$d</string>
+    <string name="vm_lastlog_newest">%2$d 个匹配中最新的 %1$d 个：</string>
+    <string name="vm_lastlog_start">%1$s 的 lastlog：</string>
+    <string name="vm_lastlog_end">lastlog 结束</string>
+    <string name="vm_scrollback_usage">用法：/scrollback goto &lt;14:05 | 2026-11-30 | 11-30 14:05&gt; | home | end | clear</string>
+    <string name="vm_scrollback_nothing">此对话中从那时起没有保存任何内容。</string>
+    <string name="cmd_lastlog">在此列出包含该文本的行（来自已加载和已保存的内容），如 irssi 的 /lastlog</string>
+    <string name="cmd_scrollback">跳到此对话中的某个时间或日期、开头或结尾，并加载已保存的内容</string>
+    <string name="menu_find">在对话中查找</string>
+    <string name="find_go">查找</string>
+    <string name="find_text">要查找的文本或昵称</string>
     <string name="vm_gsearch_usage">用法：/gsearch &lt;text&gt;</string>
     <string name="vm_no_matches_buffers">在 %2$s 个缓冲区中没有与「%1$s」匹配的结果</string>
     <string name="vm_found_matches">找到 %1$s 条与「%2$s」匹配的结果 - 可用 /gsearch 浮层跳转</string>
@@ -1994,6 +2007,7 @@
     <string name="vm_names_none">%1$s 的 NAMES：（无）</string>
     <string name="vm_names_users">用户 %1$s</string>
     <string name="vm_names_total">%1$s: 共 %2$d 个昵称 [%3$d 个 op，%4$d 个 halfop，%5$d 个 voice，%6$d 个普通]</string>
+
     <string name="vm_log_write_failed">%1$s 的日志写入失败：%2$s</string>
     <string name="vm_dcc_lan_perm">来自 %1$s 的 DCC：需要本地网络权限（Android 17 及以上）。请在 设置 → 应用 → Heydrun → 权限 中授予。</string>
     <string name="vm_dcc_accepted_passive">已接受被动 DCC 请求：%1$s（正在 %2$s 上监听）%3$s</string>
@@ -2614,6 +2628,7 @@
     <string name="cmd_knock">向仅限邀请的频道申请邀请</string>
     <string name="cmd_list">列出服务器上的所有频道</string>
     <string name="cmd_names">列出频道中的用户</string>
+
     <string name="cmd_clear">清空当前缓冲区</string>
     <string name="cmd_close">关闭当前缓冲区</string>
     <string name="cmd_window">按编号或名称转到缓冲区</string>

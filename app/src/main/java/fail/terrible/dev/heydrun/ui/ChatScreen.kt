@@ -843,6 +843,7 @@ fun ChatScreen(
     var showEncryptionDialog by conversationUi::showEncryptionDialog
     var showChannelSettings by conversationUi::showChannelSettings
     var showLogSearch by ui::showLogSearch
+    var showFind by ui::showFind
     // Metadata editor and guided account-registration dialogs. Keyed to the selected
     // network so switching networks dismisses a stale dialog.
     val networkUi = remember(selNetId) { NetworkUiState() }
@@ -1676,6 +1677,7 @@ fun ChatScreen(
             onShowEncryptionDialogChange = { showEncryptionDialog = it },
             onShowIrcOpToolsChange = { showIrcOpTools = it },
             onShowLogSearchChange = { showLogSearch = it },
+            onShowFindChange = { showFind = it },
             onShowMetadataEditorChange = { showMetadataEditor = it },
             showNickSheet = showNickSheet,
             onShowNickSheetChange = { showNickSheet = it },
@@ -2289,6 +2291,27 @@ fun ChatScreen(
             viewModel = viewModel,
             onDismiss = { showEncryptionDialog = false },
         )
+    }
+
+    // Find in conversation: the text, then the find bar moves through the matches, older ones
+    // brought in from the kept history.
+    if (showFind && viewModel != null && selected.isNotBlank()) {
+        var findText by remember { mutableStateOf(state.findOverlay?.query.orEmpty()) }
+        val go = { if (findText.isNotBlank()) { viewModel.searchFromToolbar(findText); showFind = false } }
+        fail.terrible.dev.heydrun.ui.kit.KitDialog(
+            title = stringResource(R.string.menu_find),
+            onDismiss = { showFind = false },
+            confirm = fail.terrible.dev.heydrun.ui.kit.DialogAction(stringResource(R.string.find_go)) { go() },
+            contentTakesFocus = true,
+        ) {
+            fail.terrible.dev.heydrun.ui.kit.KitField(
+                value = findText,
+                onValueChange = { findText = it },
+                label = stringResource(R.string.find_text),
+                imeAction = androidx.compose.ui.text.input.ImeAction.Search,
+                onImeAction = { go() },
+            )
+        }
     }
 
     if (showLogSearch && viewModel != null) {

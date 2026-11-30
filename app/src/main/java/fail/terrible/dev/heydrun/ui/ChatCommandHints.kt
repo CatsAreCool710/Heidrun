@@ -127,6 +127,8 @@ internal val IRC_COMMANDS = listOf(
     IrcCommand("grep", "/grep <text>", R.string.cmd_grep),
     IrcCommand("search", "/search <text>", R.string.cmd_search),
     IrcCommand("gsearch", "/gsearch <text>", R.string.cmd_gsearch),
+    IrcCommand("lastlog", "/lastlog [-before N] [-after N] [-count] [-case] <text> [count]", R.string.cmd_lastlog),
+    IrcCommand("scrollback", "/scrollback goto <time or date> | home | end | clear", R.string.cmd_scrollback),
     IrcCommand("gfind", "/gfind <text>", R.string.cmd_gfind),
 
     // User & nick

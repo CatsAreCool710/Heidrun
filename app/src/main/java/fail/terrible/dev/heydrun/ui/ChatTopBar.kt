@@ -159,6 +159,7 @@ internal fun ChatTopBar(
     onShowEncryptionDialogChange: (Boolean) -> Unit,
     onShowIrcOpToolsChange: (Boolean) -> Unit,
     onShowLogSearchChange: (Boolean) -> Unit,
+    onShowFindChange: (Boolean) -> Unit = {},
     onShowMetadataEditorChange: (Boolean) -> Unit,
     showNickSheet: Boolean,
     onShowNickSheetChange: (Boolean) -> Unit,
@@ -531,6 +532,8 @@ internal fun ChatTopBar(
                             }
                             // The Links list, as an IRC client's URL catcher.
                             finding += MenuEntry(stringResource(R.string.links_title)) { onOverflowExpandedChange(false); viewModel.openLinks() }
+                            // This conversation, its lines loaded and kept; then every conversation's history.
+                            finding += MenuEntry(stringResource(R.string.menu_find)) { onOverflowExpandedChange(false); onShowFindChange(true) }
                             finding += MenuEntry(stringResource(R.string.menu_search_logs)) { onOverflowExpandedChange(false); onShowLogSearchChange(true) }
                         }
                         finding += MenuEntry(stringResource(R.string.menu_channel_list)) { onOverflowExpandedChange(false); onOpenList() }

@@ -1907,6 +1907,19 @@
     <string name="vm_react_no_tags">このサーバーはリアクションに対応していません (message-tags 機能なし)</string>
     <string name="vm_react_no_msgid">/%1$s はサーバー msgId を持つ %2$s を見つけられませんでした - サーバーが message-tags に対応していない可能性があります</string>
     <string name="vm_find_usage">使い方: /find &lt;text&gt;</string>
+    <string name="find_no_older">これより古い一致はありません</string>
+    <string name="vm_lastlog_usage">使い方: /lastlog [-before N] [-after N] [-count] [-case] &lt;テキスト&gt; [件数]</string>
+    <string name="vm_lastlog_count">一致した行: %1$d</string>
+    <string name="vm_lastlog_newest">%2$d 件中、新しい %1$d 件:</string>
+    <string name="vm_lastlog_start">%1$s の lastlog:</string>
+    <string name="vm_lastlog_end">lastlog の終わり</string>
+    <string name="vm_scrollback_usage">使い方: /scrollback goto &lt;14:05 | 2026-11-30 | 11-30 14:05&gt; | home | end | clear</string>
+    <string name="vm_scrollback_nothing">この会話にはその時点以降の保存がありません。</string>
+    <string name="cmd_lastlog">このテキストを含む行を、読み込み済みと保存済みから一覧表示（irssi の /lastlog と同様）</string>
+    <string name="cmd_scrollback">この会話の日時、最初、最後へ移動し、保存分を読み込む</string>
+    <string name="menu_find">会話内を検索</string>
+    <string name="find_go">検索</string>
+    <string name="find_text">検索するテキストまたはニック</string>
     <string name="vm_gsearch_usage">使い方: /gsearch &lt;text&gt;</string>
     <string name="vm_no_matches_buffers">%2$s 個のバッファに「%1$s」に一致する結果はありません</string>
     <string name="vm_found_matches">「%2$s」に一致する結果が %1$s 件見つかりました - /gsearch のオーバーレイで移動できます</string>
@@ -1994,6 +2007,7 @@
     <string name="vm_names_none">%1$s の NAMES: (なし)</string>
     <string name="vm_names_users">ユーザー %1$s</string>
     <string name="vm_names_total">%1$s: 合計 %2$d 人 [op %3$d、halfop %4$d、voice %5$d、通常 %6$d]</string>
+
     <string name="vm_log_write_failed">%1$s のログ書き込みに失敗しました: %2$s</string>
     <string name="vm_dcc_lan_perm">%1$s からの DCC: ローカルネットワークの権限が必要です (Android 17 以降)。設定 → アプリ → Heydrun → 権限 で許可してください。</string>
     <string name="vm_dcc_accepted_passive">パッシブ DCC の申し出を受け入れました: %1$s (%2$s で待機中)%3$s</string>
@@ -2614,6 +2628,7 @@
     <string name="cmd_knock">招待制チャンネルへの招待を求めます</string>
     <string name="cmd_list">サーバーのすべてのチャンネルを一覧表示します</string>
     <string name="cmd_names">チャンネルのユーザーを一覧表示します</string>
+
     <string name="cmd_clear">現在のバッファを消去します</string>
     <string name="cmd_close">現在のバッファを閉じます</string>
     <string name="cmd_window">番号か名前でバッファに移動</string>

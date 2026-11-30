@@ -1907,6 +1907,19 @@
     <string name="vm_react_no_tags">Dieser Server unterstützt keine Reaktionen (keine message-tags-Cap)</string>
     <string name="vm_react_no_msgid">/%1$s konnte %2$s mit einer Server-msgId nicht finden - der Server unterstützt message-tags möglicherweise nicht</string>
     <string name="vm_find_usage">Verwendung: /find &lt;text&gt;</string>
+    <string name="find_no_older">Keine älteren Treffer</string>
+    <string name="vm_lastlog_usage">Verwendung: /lastlog [-before N] [-after N] [-count] [-case] &lt;Text&gt; [Anzahl]</string>
+    <string name="vm_lastlog_count">Passende Zeilen: %1$d</string>
+    <string name="vm_lastlog_newest">Die neuesten %1$d von %2$d Treffern:</string>
+    <string name="vm_lastlog_start">Lastlog für %1$s:</string>
+    <string name="vm_lastlog_end">Ende von lastlog</string>
+    <string name="vm_scrollback_usage">Verwendung: /scrollback goto &lt;14:05 | 2026-11-30 | 11-30 14:05&gt; | home | end | clear</string>
+    <string name="vm_scrollback_nothing">Ab dann ist in dieser Unterhaltung nichts gespeichert.</string>
+    <string name="cmd_lastlog">Die Zeilen hier mit dem Text auflisten, aus Geladenem und Gespeichertem, wie irssis /lastlog</string>
+    <string name="cmd_scrollback">Zu einer Uhrzeit oder einem Datum in dieser Unterhaltung, ihrem Anfang oder Ende gehen und Gespeichertes laden</string>
+    <string name="menu_find">In Unterhaltung suchen</string>
+    <string name="find_go">Suchen</string>
+    <string name="find_text">Gesuchter Text oder Nick</string>
     <string name="vm_gsearch_usage">Verwendung: /gsearch &lt;text&gt;</string>
     <string name="vm_no_matches_buffers">Keine Treffer für \"%1$s\" in %2$s Puffern</string>
     <string name="vm_found_matches">%1$s Treffer für \"%2$s\" gefunden - nutze die /gsearch-Überlagerung zum Navigieren</string>
@@ -1994,6 +2007,7 @@
     <string name="vm_names_none">NAMES für %1$s: (keine)</string>
     <string name="vm_names_users">Benutzer %1$s</string>
     <string name="vm_names_total">%1$s: Insgesamt %2$d Nicks [%3$d Ops, %4$d Halfops, %5$d Voices, %6$d normal]</string>
+
     <string name="vm_log_write_failed">Protokollschreiben für %1$s fehlgeschlagen: %2$s</string>
     <string name="vm_dcc_lan_perm">DCC von %1$s: Berechtigung für lokale Netzwerke erforderlich (Android 17+). Erteile sie unter Einstellungen → Apps → Heydrun → Berechtigungen.</string>
     <string name="vm_dcc_accepted_passive">Passives DCC-Angebot angenommen: %1$s (lausche auf %2$s)%3$s</string>
@@ -2614,6 +2628,7 @@
     <string name="cmd_knock">Bittet um eine Einladung in einen Kanal mit Einladungspflicht</string>
     <string name="cmd_list">Listet alle Kanäle auf dem Server auf</string>
     <string name="cmd_names">Listet die Benutzer eines Kanals auf</string>
+
     <string name="cmd_clear">Leert den aktuellen Puffer</string>
     <string name="cmd_close">Schließt den aktuellen Puffer</string>
     <string name="cmd_window">Zu einem Puffer nach Nummer oder Name wechseln</string>

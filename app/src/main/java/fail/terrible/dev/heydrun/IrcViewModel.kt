@@ -650,6 +650,7 @@ class IrcViewModel(
         val st = _state.value
         val currentKey = st.selectedBuffer.takeIf { it.isNotBlank() } ?: return
         val (netId, _) = splitKey(currentKey)
+        if (!global) return startFind(currentKey, q)
         val matches: List<UiMessage> = if (global) {
             st.buffers
                 .filter { (k, _) -> splitKey(k).first == netId }
@@ -1396,6 +1397,12 @@ class IrcViewModel(
     fun closeFindOverlay() { _state.update { st -> st.copy(findOverlay = null) } }
     fun findNavigate(delta: Int) {
         val ov = _state.value.findOverlay ?: return
+        // Back past the oldest match loaded: the next older one in the kept history.
+        if (ov.currentIndex + delta < 0 && !ov.bufferKey.startsWith("GLOBAL:")) {
+            val oldest = _state.value.buffers[ov.bufferKey]?.messages?.firstOrNull { !it.isSessionDivider }?.timeMs
+            findOlderKept(ov.bufferKey, ov.query, oldest) { feedback(appContext.getString(R.string.find_no_older), Feedback.RESULT) }
+            return
+        }
         val newIdx = (ov.currentIndex + delta).coerceIn(0, ov.matchIds.lastIndex)
         _state.update { st -> st.copy(findOverlay = ov.copy(currentIndex = newIdx)) }
     }

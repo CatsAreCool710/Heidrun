@@ -61,6 +61,7 @@ internal class ChatScreenState {
     var opsBanType by mutableStateOf("h")
     var showTopicQuickEdit by mutableStateOf(false)
     var showLogSearch by mutableStateOf(false)
+    var showFind by mutableStateOf(false)
     var overflowExpanded by mutableStateOf(false)
     var launcherExpanded by mutableStateOf(false)
     var showEmojiPicker by mutableStateOf(false)

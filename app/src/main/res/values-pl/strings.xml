@@ -1907,6 +1907,19 @@
     <string name="vm_react_no_tags">Ten serwer nie obsługuje reakcji (brak możliwości message-tags)</string>
     <string name="vm_react_no_msgid">/%1$s nie znalazło %2$s z serwerowym msgId - serwer może nie obsługiwać message-tags</string>
     <string name="vm_find_usage">Użycie: /find &lt;text&gt;</string>
+    <string name="find_no_older">Brak starszych trafień</string>
+    <string name="vm_lastlog_usage">Użycie: /lastlog [-before N] [-after N] [-count] [-case] &lt;tekst&gt; [liczba]</string>
+    <string name="vm_lastlog_count">Pasujące wiersze: %1$d</string>
+    <string name="vm_lastlog_newest">Najnowsze %1$d z %2$d trafień:</string>
+    <string name="vm_lastlog_start">Lastlog dla %1$s:</string>
+    <string name="vm_lastlog_end">Koniec lastlog</string>
+    <string name="vm_scrollback_usage">Użycie: /scrollback goto &lt;14:05 | 2026-11-30 | 11-30 14:05&gt; | home | end | clear</string>
+    <string name="vm_scrollback_nothing">Od tego momentu w tej rozmowie nic nie zachowano.</string>
+    <string name="cmd_lastlog">Wypisz tu wiersze z tekstem, z wczytanych i zachowanych, jak /lastlog w irssi</string>
+    <string name="cmd_scrollback">Przejdź do czasu lub daty w tej rozmowie, jej początku lub końca, wczytując zachowane</string>
+    <string name="menu_find">Znajdź w rozmowie</string>
+    <string name="find_go">Znajdź</string>
+    <string name="find_text">Tekst lub nick do znalezienia</string>
     <string name="vm_gsearch_usage">Użycie: /gsearch &lt;text&gt;</string>
     <string name="vm_no_matches_buffers">Brak wyników dla \"%1$s\" w buforach: %2$s</string>
     <string name="vm_found_matches">Znaleziono wyniki dla \"%2$s\": %1$s - użyj nakładki /gsearch do nawigacji</string>
@@ -1994,6 +2007,7 @@
     <string name="vm_names_none">NAMES dla %1$s: (brak)</string>
     <string name="vm_names_users">Użytkownicy %1$s</string>
     <string name="vm_names_total">%1$s: Razem %2$d nicków [%3$d opów, %4$d halfopów, %5$d voice, %6$d zwykłych]</string>
+
     <string name="vm_log_write_failed">Zapis dziennika nie powiódł się dla %1$s: %2$s</string>
     <string name="vm_dcc_lan_perm">DCC od %1$s: wymagane uprawnienie do sieci lokalnej (Android 17+). Przyznaj je w Ustawienia → Aplikacje → Heydrun → Uprawnienia.</string>
     <string name="vm_dcc_accepted_passive">Zaakceptowano pasywną ofertę DCC: %1$s (nasłuchiwanie na %2$s)%3$s</string>
@@ -2614,6 +2628,7 @@
     <string name="cmd_knock">Prosi o zaproszenie na kanał tylko dla zaproszonych</string>
     <string name="cmd_list">Wyświetla wszystkie kanały na serwerze</string>
     <string name="cmd_names">Wyświetla użytkowników kanału</string>
+
     <string name="cmd_clear">Czyści bieżący bufor</string>
     <string name="cmd_close">Zamyka bieżący bufor</string>
     <string name="cmd_window">Przejdź do bufora według numeru lub nazwy</string>

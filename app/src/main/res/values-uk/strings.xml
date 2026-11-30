@@ -1907,6 +1907,19 @@
     <string name="vm_react_no_tags">Цей сервер не підтримує реакції (немає можливості message-tags)</string>
     <string name="vm_react_no_msgid">/%1$s не вдалося знайти %2$s із серверним msgId - можливо, сервер не підтримує message-tags</string>
     <string name="vm_find_usage">Використання: /find &lt;text&gt;</string>
+    <string name="find_no_older">Старіших збігів немає</string>
+    <string name="vm_lastlog_usage">Використання: /lastlog [-before N] [-after N] [-count] [-case] &lt;текст&gt; [кількість]</string>
+    <string name="vm_lastlog_count">Збіжних рядків: %1$d</string>
+    <string name="vm_lastlog_newest">Найновіші %1$d з %2$d збігів:</string>
+    <string name="vm_lastlog_start">Lastlog для %1$s:</string>
+    <string name="vm_lastlog_end">Кінець lastlog</string>
+    <string name="vm_scrollback_usage">Використання: /scrollback goto &lt;14:05 | 2026-11-30 | 11-30 14:05&gt; | home | end | clear</string>
+    <string name="vm_scrollback_nothing">Відтоді в цій розмові нічого не збережено.</string>
+    <string name="cmd_lastlog">Перелічити тут рядки з текстом із завантаженого й збереженого, як /lastlog в irssi</string>
+    <string name="cmd_scrollback">Перейти до часу чи дати в цій розмові, до початку чи кінця, завантаживши збережене</string>
+    <string name="menu_find">Знайти в розмові</string>
+    <string name="find_go">Знайти</string>
+    <string name="find_text">Текст або нік для пошуку</string>
     <string name="vm_gsearch_usage">Використання: /gsearch &lt;text&gt;</string>
     <string name="vm_no_matches_buffers">Немає збігів для \"%1$s\" у %2$s буферах</string>
     <string name="vm_found_matches">Знайдено збігів для \"%2$s\": %1$s - скористайтеся накладкою /gsearch для переходу</string>
@@ -1994,6 +2007,7 @@
     <string name="vm_names_none">NAMES для %1$s: (немає)</string>
     <string name="vm_names_users">Користувачі %1$s</string>
     <string name="vm_names_total">%1$s: Усього %2$d ніків [%3$d опів, %4$d напівопів, %5$d з голосом, %6$d звичайних]</string>
+
     <string name="vm_log_write_failed">Не вдалося записати журнал для %1$s: %2$s</string>
     <string name="vm_dcc_lan_perm">DCC від %1$s: потрібен дозвіл на доступ до локальної мережі (Android 17+). Надайте його в Налаштування → Застосунки → Heydrun → Дозволи.</string>
     <string name="vm_dcc_accepted_passive">Пасивну пропозицію DCC прийнято: %1$s (прослуховування на %2$s)%3$s</string>
@@ -2614,6 +2628,7 @@
     <string name="cmd_knock">Просить запрошення до каналу лише за запрошеннями</string>
     <string name="cmd_list">Показує всі канали сервера</string>
     <string name="cmd_names">Показує користувачів каналу</string>
+
     <string name="cmd_clear">Очищає поточний буфер</string>
     <string name="cmd_close">Закриває поточний буфер</string>
     <string name="cmd_window">Перейти до буфера за номером або назвою</string>

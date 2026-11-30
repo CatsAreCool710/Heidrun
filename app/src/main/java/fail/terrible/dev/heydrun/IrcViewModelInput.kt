@@ -793,25 +793,12 @@ private suspend fun IrcViewModel.runSingleInput(
                     append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_find_usage), isLocal = true, doNotify = false)
                     return
                 }
-                val msgs = _state.value.buffers[currentKey]?.messages.orEmpty()
-                val matches = msgs.filter {
-                    it.text.contains(query, ignoreCase = true) ||
-                        it.from?.contains(query, ignoreCase = true) == true
-                }
-                if (matches.isEmpty()) {
-                    append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_no_matches, query), isLocal = true, doNotify = false)
-                    return
-                }
-                _state.update { st -> st.copy(
-                    findOverlay = FindOverlay(
-                        query = query,
-                        matchIds = matches.map { it.id },
-                        currentIndex = matches.lastIndex,
-                        bufferKey = currentKey,
-                    )
-                ) }
+                // The lines loaded, then the history kept.
+                startFind(currentKey, query)
                 return
             }
+            "lastlog" -> { lastlogCommand(currentKey, cmdLine.substringAfter(' ', "")); return }
+            "scrollback" -> { scrollbackCommand(currentKey, cmdLine.substringAfter(' ', "")); return }
 
             "gsearch", "gfind" -> {
                 // Global search across all loaded buffers on the current network.

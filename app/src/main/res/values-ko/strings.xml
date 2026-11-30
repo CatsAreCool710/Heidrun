@@ -1907,6 +1907,19 @@
     <string name="vm_react_no_tags">이 서버는 반응을 지원하지 않습니다 (message-tags 기능 없음)</string>
     <string name="vm_react_no_msgid">/%1$s이(가) 서버 msgId를 가진 %2$s을(를) 찾지 못했습니다 - 서버가 message-tags를 지원하지 않을 수 있습니다</string>
     <string name="vm_find_usage">사용법: /find &lt;text&gt;</string>
+    <string name="find_no_older">더 오래된 일치 항목이 없습니다</string>
+    <string name="vm_lastlog_usage">사용법: /lastlog [-before N] [-after N] [-count] [-case] &lt;텍스트&gt; [개수]</string>
+    <string name="vm_lastlog_count">일치하는 줄: %1$d</string>
+    <string name="vm_lastlog_newest">%2$d개 중 최근 %1$d개:</string>
+    <string name="vm_lastlog_start">%1$s의 lastlog:</string>
+    <string name="vm_lastlog_end">lastlog 끝</string>
+    <string name="vm_scrollback_usage">사용법: /scrollback goto &lt;14:05 | 2026-11-30 | 11-30 14:05&gt; | home | end | clear</string>
+    <string name="vm_scrollback_nothing">이 대화에는 그 이후로 보관된 내용이 없습니다.</string>
+    <string name="cmd_lastlog">텍스트가 있는 줄을 불러온 것과 보관된 것에서 나열(irssi의 /lastlog처럼)</string>
+    <string name="cmd_scrollback">이 대화의 시간이나 날짜, 처음이나 끝으로 이동하며 보관된 내용을 불러옴</string>
+    <string name="menu_find">대화에서 찾기</string>
+    <string name="find_go">찾기</string>
+    <string name="find_text">찾을 텍스트나 닉</string>
     <string name="vm_gsearch_usage">사용법: /gsearch &lt;text&gt;</string>
     <string name="vm_no_matches_buffers">버퍼 %2$s개에서 \"%1$s\"에 대한 결과가 없습니다</string>
     <string name="vm_found_matches">\"%2$s\"에 대한 결과 %1$s개를 찾았습니다 - /gsearch 오버레이로 이동하세요</string>
@@ -1994,6 +2007,7 @@
     <string name="vm_names_none">%1$s의 NAMES: (없음)</string>
     <string name="vm_names_users">사용자 %1$s</string>
     <string name="vm_names_total">%1$s: 총 %2$d명 [op %3$d, halfop %4$d, voice %5$d, 일반 %6$d]</string>
+
     <string name="vm_log_write_failed">%1$s의 로그 기록에 실패했습니다: %2$s</string>
     <string name="vm_dcc_lan_perm">%1$s의 DCC: 로컬 네트워크 권한이 필요합니다 (Android 17 이상). 설정 → 앱 → Heydrun → 권한에서 허용하세요.</string>
     <string name="vm_dcc_accepted_passive">수동 DCC 제안을 수락했습니다: %1$s (%2$s에서 대기 중)%3$s</string>
@@ -2614,6 +2628,7 @@
     <string name="cmd_knock">초대 전용 채널에 초대를 요청합니다</string>
     <string name="cmd_list">서버의 모든 채널을 표시합니다</string>
     <string name="cmd_names">채널의 사용자를 표시합니다</string>
+
     <string name="cmd_clear">현재 버퍼를 지웁니다</string>
     <string name="cmd_close">현재 버퍼를 닫습니다</string>
     <string name="cmd_window">번호나 이름으로 버퍼로 이동</string>

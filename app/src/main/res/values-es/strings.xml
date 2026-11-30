@@ -1907,6 +1907,19 @@
     <string name="vm_react_no_tags">Este servidor no admite reacciones (sin capacidad message-tags)</string>
     <string name="vm_react_no_msgid">/%1$s no encontró %2$s con un msgId del servidor: puede que el servidor no admita message-tags</string>
     <string name="vm_find_usage">Uso: /find &lt;texto&gt;</string>
+    <string name="find_no_older">No hay coincidencias más antiguas</string>
+    <string name="vm_lastlog_usage">Uso: /lastlog [-before N] [-after N] [-count] [-case] &lt;texto&gt; [cantidad]</string>
+    <string name="vm_lastlog_count">Líneas que coinciden: %1$d</string>
+    <string name="vm_lastlog_newest">Las %1$d coincidencias más recientes de %2$d:</string>
+    <string name="vm_lastlog_start">Lastlog de %1$s:</string>
+    <string name="vm_lastlog_end">Fin de lastlog</string>
+    <string name="vm_scrollback_usage">Uso: /scrollback goto &lt;14:05 | 2026-11-30 | 11-30 14:05&gt; | home | end | clear</string>
+    <string name="vm_scrollback_nothing">No hay nada guardado desde entonces en esta conversación.</string>
+    <string name="cmd_lastlog">Listar aquí las líneas con el texto, de lo cargado y guardado, como /lastlog de irssi</string>
+    <string name="cmd_scrollback">Ir a una hora o fecha de esta conversación, su inicio o su final, cargando lo guardado</string>
+    <string name="menu_find">Buscar en la conversación</string>
+    <string name="find_go">Buscar</string>
+    <string name="find_text">Texto o nick que buscar</string>
     <string name="vm_gsearch_usage">Uso: /gsearch &lt;texto&gt;</string>
     <string name="vm_no_matches_buffers">Sin resultados para «%1$s» en %2$s búferes</string>
     <string name="vm_found_matches">%1$s resultados encontrados para «%2$s» - usa la superposición /gsearch para navegar</string>
@@ -1994,6 +2007,7 @@
     <string name="vm_names_none">NAMES de %1$s: (ninguno)</string>
     <string name="vm_names_users">Usuarios %1$s</string>
     <string name="vm_names_total">%1$s: Total de %2$d nicks [%3$d ops, %4$d halfops, %5$d voces, %6$d normales]</string>
+
     <string name="vm_log_write_failed">Falló la escritura del registro de %1$s: %2$s</string>
     <string name="vm_dcc_lan_perm">DCC de %1$s: se necesita permiso de red local (Android 17+). Concédelo en Ajustes → Aplicaciones → Heydrun → Permisos.</string>
     <string name="vm_dcc_accepted_passive">Oferta DCC pasiva aceptada: %1$s (escuchando en %2$s)%3$s</string>
@@ -2614,6 +2628,7 @@
     <string name="cmd_knock">Pide una invitación a un canal solo por invitación</string>
     <string name="cmd_list">Lista todos los canales del servidor</string>
     <string name="cmd_names">Lista los usuarios de un canal</string>
+
     <string name="cmd_clear">Limpia el búfer actual</string>
     <string name="cmd_close">Cierra el búfer actual</string>
     <string name="cmd_window">Ir a un búfer por número o nombre</string>

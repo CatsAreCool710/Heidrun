@@ -1907,6 +1907,19 @@
     <string name="vm_react_no_tags">Ce serveur ne prend pas en charge les réactions (capacité message-tags absente)</string>
     <string name="vm_react_no_msgid">/%1$s n\'a pas trouvé %2$s avec un msgId serveur - le serveur ne prend peut-être pas en charge message-tags</string>
     <string name="vm_find_usage">Utilisation : /find &lt;texte&gt;</string>
+    <string name="find_no_older">Aucune correspondance plus ancienne</string>
+    <string name="vm_lastlog_usage">Utilisation : /lastlog [-before N] [-after N] [-count] [-case] &lt;texte&gt; [nombre]</string>
+    <string name="vm_lastlog_count">Lignes correspondantes : %1$d</string>
+    <string name="vm_lastlog_newest">Les %1$d correspondances les plus récentes sur %2$d :</string>
+    <string name="vm_lastlog_start">Lastlog pour %1$s :</string>
+    <string name="vm_lastlog_end">Fin du lastlog</string>
+    <string name="vm_scrollback_usage">Utilisation : /scrollback goto &lt;14:05 | 2026-11-30 | 11-30 14:05&gt; | home | end | clear</string>
+    <string name="vm_scrollback_nothing">Rien n’est conservé à partir de ce moment dans cette conversation.</string>
+    <string name="cmd_lastlog">Lister ici les lignes contenant le texte, chargées et conservées, comme /lastlog d’irssi</string>
+    <string name="cmd_scrollback">Aller à une heure ou une date de cette conversation, à son début ou sa fin, en chargeant ce qui est conservé</string>
+    <string name="menu_find">Rechercher dans la conversation</string>
+    <string name="find_go">Rechercher</string>
+    <string name="find_text">Texte ou pseudo à trouver</string>
     <string name="vm_gsearch_usage">Utilisation : /gsearch &lt;texte&gt;</string>
     <string name="vm_no_matches_buffers">Aucun résultat pour « %1$s » dans %2$s tampons</string>
     <string name="vm_found_matches">%1$s résultats trouvés pour « %2$s » - utilisez la superposition /gsearch pour naviguer</string>
@@ -1994,6 +2007,7 @@
     <string name="vm_names_none">NAMES pour %1$s : (aucun)</string>
     <string name="vm_names_users">Utilisateurs %1$s</string>
     <string name="vm_names_total">%1$s : Total de %2$d pseudos [%3$d ops, %4$d halfops, %5$d voix, %6$d normaux]</string>
+
     <string name="vm_log_write_failed">Échec de l\'écriture du journal pour %1$s : %2$s</string>
     <string name="vm_dcc_lan_perm">DCC de %1$s : autorisation réseau local requise (Android 17+). Accordez-la dans Paramètres → Applications → Heydrun → Autorisations.</string>
     <string name="vm_dcc_accepted_passive">Offre DCC passive acceptée : %1$s (écoute sur %2$s)%3$s</string>
@@ -2614,6 +2628,7 @@
     <string name="cmd_knock">Demande une invitation pour un canal sur invitation</string>
     <string name="cmd_list">Liste tous les canaux du serveur</string>
     <string name="cmd_names">Liste les utilisateurs d\'un canal</string>
+
     <string name="cmd_clear">Vide le tampon actuel</string>
     <string name="cmd_close">Ferme le tampon actuel</string>
     <string name="cmd_window">Aller à un tampon par numéro ou par nom</string>

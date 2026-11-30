@@ -201,6 +201,45 @@ class VmHistoryTest : VmTest() {
     }
 
     @Test
+    fun findLastlogAndScrollbackReachTheKeptHistory() {
+        val h = app { copy(keepHistory = true, maxScrollbackLines = 100) }
+        val then = System.currentTimeMillis() - 3_600_000L
+        h.suspending {
+            withContext(h.vm.historyLane) {
+                for (i in 0 until 300) h.vm.history.add(h.netId, "#old", UiMessage(id = 0, timeMs = then + i * 1000L, from = "bob", text = if (i == 10) "the hidden word" else "line $i"))
+            }
+        }
+        h.join("#old", "bob")
+        val key = h.vm.bufKey(h.netId, "#old")
+        h.waitFor { h.lines("#old").contains("line 299") }
+        assertTrue(h.lines("#old").none { it == "the hidden word" })
+        // /find with nothing loaded: from the kept history.
+        h.vm.sendInput("/find hidden", key)
+        h.waitFor { h.vm.state.value.findOverlay?.matchIds?.isNotEmpty() == true }
+        assertTrue(h.lines("#old").contains("the hidden word"))
+        // /lastlog lists it with a line either side.
+        h.vm.sendInput("/lastlog -before 1 -after 1 hidden", key)
+        h.waitFor { h.lines("#old").any { it.endsWith("<bob> the hidden word") } }
+        assertTrue(h.lines("#old").any { it.endsWith("<bob> line 9") })
+        h.vm.sendInput("/lastlog -count line", key)
+        h.waitFor { h.lines("#old").any { it.startsWith("*** Lines that match: ") } }
+        // /sb home goes to the first line kept.
+        h.vm.sendInput("/sb home", key)
+        h.waitFor { h.lines("#old").contains("line 0") }
+    }
+
+    @Test
+    fun scrollbackTimesAreReadAsIrssiReadsThem() {
+        val zone = java.time.ZoneOffset.UTC
+        val today = java.time.LocalDate.of(2026, 11, 30)
+        fun at(s: String) = java.time.LocalDateTime.parse(s).toInstant(zone).toEpochMilli()
+        assertEquals(at("2026-11-30T14:05:00"), parseScrollbackTime("14:05", zone, today))
+        assertEquals(at("2026-11-02T00:00:00"), parseScrollbackTime("2026-11-02", zone, today))
+        assertEquals(at("2026-11-02T09:30:00"), parseScrollbackTime("11-02 09:30", zone, today))
+        assertEquals(null, parseScrollbackTime("yesterday", zone, today))
+    }
+
+    @Test
     fun commandResultsAndTheServerBufferAreNotKept() {
         val h = app { copy(keepHistory = true) }
         h.hear(":srv NOTICE me :server says hi")

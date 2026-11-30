@@ -755,6 +755,7 @@ val DEFAULT_ALIASES: Map<String, String> = linkedMapOf(
     "j" to "/join \$*",
     "q" to "/query \$*",
     "w" to "/window \$*",
+    "sb" to "/scrollback \$*",
     "win" to "/window \$*",
     "wc" to "/close",
     "n" to "/names \$*",

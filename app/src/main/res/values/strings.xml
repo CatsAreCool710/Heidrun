@@ -1894,6 +1894,19 @@
     <string name="vm_react_no_tags">This server doesn\'t support reactions (no message-tags cap)</string>
     <string name="vm_react_no_msgid">/%1$s couldn\'t find %2$s with a server msgId - the server may not support message-tags</string>
     <string name="vm_find_usage">Usage: /find &lt;text&gt;</string>
+    <string name="find_no_older">No older matches</string>
+    <string name="vm_lastlog_usage">Usage: /lastlog [-before N] [-after N] [-count] [-case] &lt;text&gt; [count]</string>
+    <string name="vm_lastlog_count">Lines that match: %1$d</string>
+    <string name="vm_lastlog_newest">The newest %1$d of %2$d matches:</string>
+    <string name="vm_lastlog_start">Lastlog for %1$s:</string>
+    <string name="vm_lastlog_end">End of lastlog</string>
+    <string name="vm_scrollback_usage">Usage: /scrollback goto &lt;14:05 | 2026-11-30 | 11-30 14:05&gt; | home | end | clear</string>
+    <string name="vm_scrollback_nothing">Nothing is kept from then on in this conversation.</string>
+    <string name="cmd_lastlog">List the lines here that have the text, from what\'s loaded and kept, as irssi\'s /lastlog</string>
+    <string name="cmd_scrollback">Go to a time or date in this conversation, its start or end, loading what\'s kept</string>
+    <string name="menu_find">Find in conversation</string>
+    <string name="find_go">Find</string>
+    <string name="find_text">Text or nick to find</string>
     <string name="vm_gsearch_usage">Usage: /gsearch &lt;text&gt;</string>
     <string name="vm_no_matches_buffers">No matches for \"%1$s\" across %2$s buffers</string>
     <string name="vm_found_matches">Found %1$s matches for \"%2$s\" - use /gsearch overlay to navigate</string>
@@ -1981,6 +1994,7 @@
     <string name="vm_names_none">NAMES for %1$s: (none)</string>
     <string name="vm_names_users">Users %1$s</string>
     <string name="vm_names_total">%1$s: Total of %2$d nicks [%3$d ops, %4$d halfops, %5$d voices, %6$d normal]</string>
+
     <string name="vm_log_write_failed">Log write failed for %1$s: %2$s</string>
     <string name="vm_dcc_lan_perm">DCC from %1$s: local network permission required (Android 17+). Grant it in Settings → Apps → Heydrun → Permissions.</string>
     <string name="vm_dcc_accepted_passive">Accepted passive DCC offer: %1$s (listening on %2$s)%3$s</string>
@@ -2604,6 +2618,7 @@
     <string name="cmd_knock">Ask for an invite to an invite-only channel</string>
     <string name="cmd_list">List all channels on the server</string>
     <string name="cmd_names">List users in a channel</string>
+
     <string name="cmd_clear">Clear current buffer</string>
     <string name="cmd_close">Close the current buffer</string>
     <string name="cmd_window">Go to a buffer by number or name</string>

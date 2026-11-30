@@ -1907,6 +1907,19 @@
     <string name="vm_react_no_tags">Ez a kiszolgáló nem támogatja a reakciókat (nincs message-tags képesség)</string>
     <string name="vm_react_no_msgid">A /%1$s nem találta meg ezt: %2$s kiszolgálói msgId értékkel - lehet, hogy a kiszolgáló nem támogatja a message-tags képességet</string>
     <string name="vm_find_usage">Használat: /find &lt;text&gt;</string>
+    <string name="find_no_older">Nincs régebbi találat</string>
+    <string name="vm_lastlog_usage">Használat: /lastlog [-before N] [-after N] [-count] [-case] &lt;szöveg&gt; [darab]</string>
+    <string name="vm_lastlog_count">Egyező sorok: %1$d</string>
+    <string name="vm_lastlog_newest">A %2$d találatból a legújabb %1$d:</string>
+    <string name="vm_lastlog_start">Lastlog ehhez: %1$s</string>
+    <string name="vm_lastlog_end">Lastlog vége</string>
+    <string name="vm_scrollback_usage">Használat: /scrollback goto &lt;14:05 | 2026-11-30 | 11-30 14:05&gt; | home | end | clear</string>
+    <string name="vm_scrollback_nothing">Ettől kezdve semmi sincs megőrizve ebben a beszélgetésben.</string>
+    <string name="cmd_lastlog">Az ittenti, szöveget tartalmazó sorok listázása a betöltöttből és megőrzöttből, mint az irssi /lastlog</string>
+    <string name="cmd_scrollback">Ugrás a beszélgetés egy időpontjára vagy dátumára, elejére vagy végére, a megőrzött betöltésével</string>
+    <string name="menu_find">Keresés a beszélgetésben</string>
+    <string name="find_go">Keresés</string>
+    <string name="find_text">Keresett szöveg vagy nick</string>
     <string name="vm_gsearch_usage">Használat: /gsearch &lt;text&gt;</string>
     <string name="vm_no_matches_buffers">Nincs találat erre: \"%1$s\" %2$s pufferben</string>
     <string name="vm_found_matches">%1$s találat erre: \"%2$s\" - a navigáláshoz használd a /gsearch réteget</string>
@@ -1994,6 +2007,7 @@
     <string name="vm_names_none">NAMES ehhez: %1$s: (nincs)</string>
     <string name="vm_names_users">Felhasználók %1$s</string>
     <string name="vm_names_total">%1$s: Összesen %2$d nick [%3$d op, %4$d halfop, %5$d voice, %6$d normál]</string>
+
     <string name="vm_log_write_failed">A naplóírás nem sikerült ehhez: %1$s: %2$s</string>
     <string name="vm_dcc_lan_perm">DCC tőle: %1$s: helyi hálózati engedély szükséges (Android 17+). Add meg itt: Beállítások → Alkalmazások → Heydrun → Engedélyek.</string>
     <string name="vm_dcc_accepted_passive">Passzív DCC ajánlat elfogadva: %1$s (figyelés ezen: %2$s)%3$s</string>
@@ -2614,6 +2628,7 @@
     <string name="cmd_knock">Meghívás kérése csak meghívásos csatornára</string>
     <string name="cmd_list">A kiszolgáló összes csatornájának listázása</string>
     <string name="cmd_names">Egy csatorna felhasználóinak listázása</string>
+
     <string name="cmd_clear">A jelenlegi puffer törlése</string>
     <string name="cmd_close">A jelenlegi puffer bezárása</string>
     <string name="cmd_window">Ugrás pufferre szám vagy név alapján</string>

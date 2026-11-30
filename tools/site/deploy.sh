@@ -10,6 +10,10 @@
 # HEYDRUN_SITE_HOST and HEYDRUN_SITE_PATH name the server and folder, by default
 # root@kuupiaq.social and /var/www/dev.terrible.fail/heydrun. The new site is copied beside the
 # old one and swapped in at once, so nobody is served half of it.
+#
+# With HEYDRUN_SITE_RECEIVE=1, as the site workflow runs it, the site is only sent: the host is
+# the heydrun-deploy account, whose key runs nothing but tools/site/receive.sh on the server, which
+# does the swapping (see dev-docs/site-deploy.md).
 set -eu
 
 host=${HEYDRUN_SITE_HOST:-root@kuupiaq.social}
@@ -33,6 +37,12 @@ scripts_repo=${HEYDRUN_SCRIPTS_REPO:-https://github.com/CatsAreCool710/heydrun-s
 git clone -q --depth 1 "$scripts_repo" "$tmp/scripts"
 python "$tmp/scripts/tools/heydrun_scripts.py" build "$tmp/site/scripts" --css-href ../style.css --home ../
 echo "Built $(find "$tmp/site" -name index.html | wc -l) pages."
+
+if [ "${HEYDRUN_SITE_RECEIVE:-}" = 1 ]; then
+    tar -C "$tmp/site" -cf - . | ssh "$host"
+    echo "Sent to $host, which publishes it."
+    exit 0
+fi
 
 # The folder is filled in here, before the commands reach the server.
 # shellcheck disable=SC2029

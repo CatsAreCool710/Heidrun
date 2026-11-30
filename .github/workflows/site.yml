@@ -1,0 +1,63 @@
+name: Site
+
+# Builds and publishes dev.terrible.fail/heydrun: the home page, the guides (main's and dev's) and
+# the script catalogue, as tools/site/deploy.sh does. On a push to main or dev that changes the
+# guides or the site's builder, once a day for the script catalogue, and when asked.
+#
+# It signs in as heydrun-deploy, whose key may only run tools/site/receive.sh on the server, so this
+# workflow can publish the site and do nothing else there (see dev-docs/site-deploy.md). The key
+# and the server's host key are the SITE_DEPLOY_KEY and SITE_KNOWN_HOSTS secrets.
+
+on:
+  push:
+    branches: [main, dev]
+    paths:
+      - 'docs/**'
+      - 'dev-docs/**'
+      - 'tools/site/**'
+      - '.github/workflows/site.yml'
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+
+# One publish at a time, the newest winning.
+concurrency:
+  group: site
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    # Only the real repository has the secrets; a fork's copy does nothing.
+    if: github.repository == 'CatsAreCool710/Heydrun'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Trust only the server's own key
+        env:
+          KNOWN_HOSTS: ${{ secrets.SITE_KNOWN_HOSTS }}
+          DEPLOY_KEY: ${{ secrets.SITE_DEPLOY_KEY }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/heydrun_deploy
+          chmod 600 ~/.ssh/known_hosts ~/.ssh/heydrun_deploy
+          printf 'Host kuupiaq.social\n  IdentityFile ~/.ssh/heydrun_deploy\n  IdentitiesOnly yes\n  StrictHostKeyChecking yes\n' > ~/.ssh/config
+      - name: Build and publish
+        env:
+          HEYDRUN_SITE_HOST: heydrun-deploy@kuupiaq.social
+          HEYDRUN_SITE_RECEIVE: "1"
+        run: |
+          git remote set-url origin "https://github.com/${{ github.repository }}"
+          sh tools/site/deploy.sh
+      - name: Forget the key
+        if: always()
+        run: rm -f ~/.ssh/heydrun_deploy

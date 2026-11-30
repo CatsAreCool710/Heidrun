@@ -105,6 +105,8 @@ These read the same in any handler:
 | `$ctime` | the current Unix time, in seconds |
 | `$ticks` | milliseconds from a steady clock, for measuring intervals; only differences between readings mean anything |
 | `$time` | the local time as `HH:mm:ss` |
+| `$date` | today's date as `yyyy-MM-dd` |
+| `$asctime` | the local date and time, as mIRC writes it: `Fri Nov 29 14:30:00 2026` |
 | `$screen.landscape` / `$screen.tv` | `1` or `0` |
 | `$screen.width` / `$screen.height` | the display size in dp, for choosing a `view` layout |
 | `$screen.reader` | `1` while a screen reader using explore by touch, such as TalkBack, is on, otherwise `0` |
@@ -321,7 +323,20 @@ are trimmed, a separator with surrounding spaces can't be passed literally - e.g
 **String:** `$len(s)` `$lower(s)` `$upper(s)` `$left(s,n)` `$right(s,n)`
 `$substr(s,start[,len])` `$replace(s,find,to)` `$trim(s)` `$contains(s,sub)`→bool
 `$indexof(s,sub)` `$repeat(s,n)` `$pad(s,n[,ch])` `$padleft(s,n[,ch])`
-`$capitalize(s)` `$title(s)`
+`$capitalize(s)` `$title(s)` `$strip(s)` (IRC colours and formatting taken out)
+`$chr(n)` (the character with code point n) `$asc(c)` (its code point)
+`$plural(n,word[,plural])` (`$plural(3, channel)` is `3 channels`, `$plural(1, person, people)` is `1 person`)
+
+**Choosing:** `$iif(condition, then, else)` reads the condition as `if` does and gives one
+side; only that side is worked out, so `$iif(%n > 0, $calc(10 / %n), none)` never divides by zero.
+
+**Time:** `$date(pattern)` and `$asctime([ctime][,pattern])` format with a java.time pattern
+(`yyyy-MM-dd HH:mm`); a pattern that isn't one gives empty. `$duration(seconds[,short])` is
+`1 day 2 hours 5 seconds`, or `1d 2h 5s` with `short`.
+
+**IRC:** `$mask(nick!user@host, type)` makes a ban mask by mIRC's types: 0 `*!user@host`,
+1 `*!*user@host`, 2 `*!*@host` (the default), 3 `*!*user@*.domain`, 4 `*!*@*.domain`;
+5 to 9 are the same with the nick kept.
 
 A negative `n` counts from the other end, as in mIRC: `$left(s,-2)` is all but the last
 two characters and `$right(s,-2)` all but the first two.
@@ -392,7 +407,9 @@ else {... }
 ```
 
 Comparison operators: `==` `!=` `<` `>` `<=` `>=`. If both sides parse as numbers
-they compare numerically, otherwise lexically. Also:
+they compare numerically, otherwise lexically. `==` and `!=` ignore case, as IRC does with
+nicks and channels, so `$nick == nickserv` matches NickServ; `===` and `!==` compare exactly.
+Also:
 
 - `isin` - `a isin b` is true when `b` contains the substring `a`
 - `iswm` - wildcard match, e.g. `$text iswm hello*`

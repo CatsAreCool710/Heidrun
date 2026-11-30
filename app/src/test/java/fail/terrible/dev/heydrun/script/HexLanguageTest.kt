@@ -241,4 +241,53 @@ class HexLanguageTest {
         assertTrue(ctime.toLong() > 1_700_000_000)
         assertTrue(Regex("""\d\d:\d\d:\d\d""").matches(time))
     }
+
+    @Test
+    fun datesAndTimes() {
+        assertTrue(Regex("""\d{4}-\d\d-\d\d""").matches(eval("§date")))
+        assertEquals(eval("§date"), eval("§date(yyyy-MM-dd)"))
+        assertTrue(Regex("""\w{3} \w{3} \d\d \d\d:\d\d:\d\d \d{4}""").matches(eval("§asctime")))
+        // A fixed moment, formatted in the phone's own time zone.
+        val at = java.time.Instant.ofEpochSecond(1_000_000_000).atZone(java.time.ZoneId.systemDefault())
+        assertEquals(at.year.toString(), eval("§asctime(1000000000, yyyy)"))
+        assertEquals("", eval("§asctime(1000000000, bbb)"))
+    }
+
+    @Test
+    fun durationsInWordsOrShort() {
+        assertEquals("1 day 1 hour 1 second", eval("§duration(90001)"))
+        assertEquals("2 minutes 5 seconds", eval("§duration(125)"))
+        assertEquals("1w 2d", eval("§duration(777600, short)"))
+        assertEquals("0 seconds", eval("§duration(0)"))
+    }
+
+    @Test
+    fun charactersAndFormatting() {
+        assertEquals("A", eval("§chr(65)"))
+        assertEquals("65", eval("§asc(A)"))
+        assertEquals("ツ", eval("§chr(12484)"))
+        assertEquals("", eval("§chr(-1)"))
+        assertEquals("bold red", eval("§strip(\u0002bold\u0002 \u000304red\u0003)"))
+    }
+
+    @Test
+    fun plurals() {
+        assertEquals("1 channel", eval("§plural(1, channel)"))
+        assertEquals("3 channels", eval("§plural(3, channel)"))
+        assertEquals("2 people", eval("§plural(2, person, people)"))
+        assertEquals("0 networks", eval("§plural(0, network)"))
+    }
+
+    @Test
+    fun banMasksByMircsTypes() {
+        val a = "bob!~bob@host.example.com"
+        assertEquals("*!~bob@host.example.com", eval("§mask($a, 0)"))
+        assertEquals("*!*bob@host.example.com", eval("§mask($a, 1)"))
+        assertEquals("*!*@host.example.com", eval("§mask($a, 2)"))
+        assertEquals("*!*bob@*.example.com", eval("§mask($a, 3)"))
+        assertEquals("*!*@*.example.com", eval("§mask($a, 4)"))
+        assertEquals("bob!*@host.example.com", eval("§mask($a, 7)"))
+        assertEquals("*!*@192.0.2.*", eval("§mask(x!y@192.0.2.7, 4)"))
+        assertEquals("not an address", eval("§mask(not an address, 2)"))
+    }
 }

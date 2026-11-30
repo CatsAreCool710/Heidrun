@@ -542,8 +542,11 @@ class HexScriptBackend : ScriptBackend {
     private fun compare(l: String, r: String, op: String): Boolean {
         val ln = l.toDoubleOrNull(); val rn = r.toDoubleOrNull()
         return when (op) {
-            "==" -> l == r
-            "!=" -> l != r
+            // Ignoring case, as nicks and channels are compared on IRC; === and !== are exact.
+            "==" -> if (ln != null && rn != null) ln == rn else l.equals(r, ignoreCase = true)
+            "!=" -> if (ln != null && rn != null) ln != rn else !l.equals(r, ignoreCase = true)
+            "===" -> l == r
+            "!==" -> l != r
             "isin" -> r.contains(l)
             "iswm" -> glob(r, l)
             "<" -> if (ln != null && rn != null) ln < rn else l < r
@@ -629,7 +632,59 @@ class HexScriptBackend : ScriptBackend {
         "ctime" -> (System.currentTimeMillis() / 1000).toString()
         "ticks" -> (System.nanoTime() / 1_000_000).toString()
         "time" -> java.time.LocalTime.now().withNano(0).toString().let { if (it.length == 5) "$it:00" else it }
+        "date" -> java.time.LocalDate.now().toString()
+        "asctime" -> asctime(System.currentTimeMillis() / 1000, null)
         else -> null
+    }
+
+    /**
+     * Unix time [secs] as local date and time, by a java.time [pattern] (`yyyy-MM-dd HH:mm`), or as
+     * mIRC's `Fri Nov 29 14:30:00 2026` without one; empty for a pattern that isn't one.
+     */
+    private fun asctime(secs: Long, pattern: String?): String = runCatching {
+        val t = java.time.Instant.ofEpochSecond(secs).atZone(java.time.ZoneId.systemDefault())
+        java.time.format.DateTimeFormatter.ofPattern(pattern ?: "EEE MMM dd HH:mm:ss yyyy", java.util.Locale.ROOT).format(t)
+    }.getOrDefault("")
+
+    /**
+     * [secs] in words, "1 day 2 hours 5 seconds", leaving out what's zero; with [short], "1d 2h 5s".
+     * Words read well aloud, which is why they're the default.
+     */
+    private fun duration(secs: Long, short: Boolean): String {
+        var s = maxOf(0L, secs)
+        val parts = ArrayList<String>()
+        for ((unit, size, abbr) in listOf(Triple("week", 604_800L, "w"), Triple("day", 86_400L, "d"),
+            Triple("hour", 3_600L, "h"), Triple("minute", 60L, "m"), Triple("second", 1L, "s"))) {
+            val n = s / size; s %= size
+            if (n > 0) parts += if (short) "$n$abbr" else "$n $unit" + if (n == 1L) "" else "s"
+        }
+        return parts.joinToString(" ").ifEmpty { if (short) "0s" else "0 seconds" }
+    }
+
+    /**
+     * A ban mask for `nick!user@host`, by mIRC's types: 0 `*!user@host`, 1 `*!*user@host`,
+     * 2 `*!*@host`, 3 `*!*user@*.domain`, 4 `*!*@*.domain`; 5 to 9 the same with the nick kept.
+     * An address that isn't one comes back as it is.
+     */
+    private fun mask(address: String, type: Int): String {
+        val bang = address.indexOf('!'); val at = address.indexOf('@')
+        if (bang <= 0 || at < bang) return address
+        val nick = if (type in 5..9) address.substring(0, bang) else "*"
+        val user = address.substring(bang + 1, at).trimStart('~')
+        val host = address.substring(at + 1)
+        // The host's domain: an IPv4 address loses its last part, a name its first.
+        val domain = when {
+            host.matches(Regex("\\d+\\.\\d+\\.\\d+\\.\\d+")) -> host.substringBeforeLast('.') + ".*"
+            host.count { it == '.' } >= 2 -> "*." + host.substringAfter('.')
+            else -> host
+        }
+        return when (type % 5) {
+            0 -> "$nick!${address.substring(bang + 1, at)}@$host"
+            1 -> "$nick!*$user@$host"
+            2 -> "$nick!*@$host"
+            3 -> "$nick!*$user@$domain"
+            else -> "$nick!*@$domain"
+        }
     }
 
     private fun positional(env: Env, from: Int, to: Int): String {
@@ -671,6 +726,15 @@ class HexScriptBackend : ScriptBackend {
         "ceil" -> HexVal.num(kotlin.math.ceil(a.getOrNull(0)?.toDoubleOrNull() ?: 0.0)).asStr()
         "pow" -> HexVal.num(Math.pow(a.getOrNull(0)?.toDoubleOrNull() ?: 0.0, a.getOrNull(1)?.toDoubleOrNull() ?: 0.0)).asStr()
         "clamp" -> { val x = a.getOrNull(0)?.toDoubleOrNull() ?: 0.0; val lo = a.getOrNull(1)?.toDoubleOrNull() ?: 0.0; val hi = a.getOrNull(2)?.toDoubleOrNull() ?: 0.0; HexVal.num(x.coerceIn(minOf(lo, hi), maxOf(lo, hi))).asStr() }
+        "strip" -> fail.terrible.dev.heydrun.stripIrcFormatting(a.getOrNull(0) ?: "")
+        "chr" -> a.getOrNull(0)?.toIntOrNull()?.takeIf { Character.isValidCodePoint(it) && it > 0 }?.let { String(Character.toChars(it)) } ?: ""
+        "asc" -> a.getOrNull(0)?.takeIf { it.isNotEmpty() }?.codePointAt(0)?.toString() ?: ""
+        // $plural(3, channel) is "3 channels"; $plural(1, person, people) is "1 person".
+        "plural" -> { val n = a.getOrNull(0)?.toDoubleOrNull() ?: 0.0; val one = a.getOrNull(1) ?: ""; "${HexVal.num(n).asStr()} ${if (n == 1.0) one else a.getOrNull(2) ?: one + "s"}" }
+        "date" -> if (a.isEmpty()) java.time.LocalDate.now().toString() else asctime(System.currentTimeMillis() / 1000, a[0])
+        "asctime" -> asctime(a.getOrNull(0)?.toLongOrNull() ?: (System.currentTimeMillis() / 1000), a.getOrNull(1)?.takeIf { it.isNotEmpty() })
+        "duration" -> duration(a.getOrNull(0)?.toDoubleOrNull()?.toLong() ?: 0L, a.getOrNull(1) == "short")
+        "mask" -> mask(a.getOrNull(0) ?: "", a.getOrNull(1)?.toIntOrNull()?.coerceIn(0, 9) ?: 2)
         "re_match" -> { val r = reOf(a.getOrNull(1) ?: ""); (r != null && r.containsMatchIn((a.getOrNull(0) ?: "").take(RE_MAX))).toString() }
         "re_find" -> { val r = reOf(a.getOrNull(1) ?: ""); r?.find((a.getOrNull(0) ?: "").take(RE_MAX))?.value ?: "" }
         "re_group" -> { val r = reOf(a.getOrNull(1) ?: ""); val n = a.getOrNull(2)?.toIntOrNull() ?: 0; r?.find((a.getOrNull(0) ?: "").take(RE_MAX))?.groupValues?.getOrNull(n) ?: "" }
@@ -1052,6 +1116,8 @@ class HexScriptBackend : ScriptBackend {
             "pick" -> { val l = (v(0) as? HexVal.Lst)?.items; if (l.isNullOrEmpty()) HexVal.Str("") else l[kotlin.random.Random.Default.nextInt(l.size)] }
             "shuffle" -> HexVal.Lst(((v(0) as? HexVal.Lst)?.items?.toMutableList() ?: mutableListOf()).also { it.shuffle() })
             "tojson" -> HexVal.Str(JsonLite.write(v(0)))
+            // $iif(condition, then, else): the condition as `if` reads it; only the chosen side is worked out.
+            "iif" -> if (argExprs.isNotEmpty() && evalCond(argExprs[0], env)) v(1) else v(2)
             // Where you are on IRC: networks, channels and the people in them, from the host.
             in IRC_LISTS -> HexVal.Lst(cb.ircList(name, argExprs.map { expandArg(it, env) }).map { HexVal.Str(it) as HexVal }.toMutableList())
             in IRC_VALUES -> HexVal.Str(cb.ircValue(name, argExprs.map { expandArg(it, env) }))
@@ -1067,7 +1133,7 @@ class HexScriptBackend : ScriptBackend {
         /** Those that work without brackets too. */
         val IRC_BARE = setOf("networks", "chans")
         /** In the order they're looked for: two-character ones before the one-character ones they start with. */
-        val COMPARISON_OPS = listOf("==", "!=", "<=", ">=", "<", ">", "isin", "iswm")
+        val COMPARISON_OPS = listOf("===", "!==", "==", "!=", "<=", ">=", "<", ">", "isin", "iswm")
         val WHITESPACE = Regex("\\s+")
     }
 

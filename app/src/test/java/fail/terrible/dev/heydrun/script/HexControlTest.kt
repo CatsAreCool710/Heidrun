@@ -124,4 +124,31 @@ class HexControlTest {
     fun commentsAreIgnored() {
         assertEquals(listOf("a"), run("; a comment\necho -a a ; and another"))
     }
+
+    @Test
+    fun doubleEqualsIgnoresCaseAndTripleIsExact() {
+        assertEquals(true, cond("NickServ == nickserv"))
+        assertEquals(false, cond("NickServ != nickserv"))
+        assertEquals(false, cond("NickServ === nickserv"))
+        assertEquals(true, cond("NickServ !== nickserv"))
+        assertEquals(true, cond("abc === abc"))
+        // Numbers as numbers.
+        assertEquals(true, cond("1 == 1.0"))
+    }
+
+    @Test
+    fun iifChoosesAndWorksOutOnlyTheChosenSide() {
+        assertEquals(listOf("big", "small"), run("""
+            set %n 5
+            echo -a §iif(%n > 3, big, small)
+            echo -a §iif(%n > 9, big, small)
+        """))
+        // The side not chosen isn't run: its alias would have echoed.
+        val h = Hex("t" to """
+            alias noisy { echo -a ran | return x }
+            alias t { echo -a §iif(1 == 1, kept, §noisy) }
+        """)
+        h.cmd("t")
+        assertEquals(listOf("kept"), h.out)
+    }
 }

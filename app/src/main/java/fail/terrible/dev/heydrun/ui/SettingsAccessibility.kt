@@ -84,15 +84,17 @@ item(key = "set_70") {
         Text(stringResource(R.string.setting_speech_engine_desc), style = MaterialTheme.typography.bodySmall)
     }
 }
-// Heydrun's own voice only: the screen reader keeps its own speed and pitch.
-if (s.speechEngine == SpeechEngine.TEXT_TO_SPEECH) item(key = "voice_rate") {
+// Heydrun's own voice only: the screen reader keeps its own speed and pitch, so greyed out with it.
+item(key = "voice_rate") {
     val rateName = stringResource(R.string.setting_voice_rate)
     val pitchName = stringResource(R.string.setting_voice_pitch)
+    val notVoice = if (s.speechEngine == SpeechEngine.TEXT_TO_SPEECH) null
+        else stringResource(R.string.kit_choose_first, stringResource(R.string.setting_speech_engine), stringResource(R.string.speech_engine_tts))
     Column(Modifier.fillMaxWidth()) {
         Text(rateName, style = MaterialTheme.typography.titleSmall, modifier = Modifier.clearAndSetSemantics {})
-        RemoteSafeSlider(s.speechRate, { v -> onUpdate { copy(speechRate = (v * 10).roundToInt() / 10f) } }, 0.5f..3f, 0.1f, rateName, "${"%.1f".format(s.speechRate)}")
+        RemoteSafeSlider(s.speechRate, { v -> onUpdate { copy(speechRate = (v * 10).roundToInt() / 10f) } }, 0.5f..3f, 0.1f, rateName, "${"%.1f".format(s.speechRate)}", disabledReason = notVoice)
         Text(pitchName, style = MaterialTheme.typography.titleSmall, modifier = Modifier.clearAndSetSemantics {})
-        RemoteSafeSlider(s.speechPitch, { v -> onUpdate { copy(speechPitch = (v * 10).roundToInt() / 10f) } }, 0.5f..2f, 0.1f, pitchName, "${"%.1f".format(s.speechPitch)}")
+        RemoteSafeSlider(s.speechPitch, { v -> onUpdate { copy(speechPitch = (v * 10).roundToInt() / 10f) } }, 0.5f..2f, 0.1f, pitchName, "${"%.1f".format(s.speechPitch)}", disabledReason = notVoice)
         Text(stringResource(R.string.setting_voice_rate_desc), style = MaterialTheme.typography.bodySmall)
     }
 }
@@ -112,8 +114,10 @@ item(key = "keep_screen_on") {
         Text(stringResource(R.string.setting_keep_screen_on_desc), style = MaterialTheme.typography.bodySmall)
     }
 }
-if (s.readMessagesAloud) {
-    item(key = "set_69") { SettingToggle(stringResource(R.string.setting_read_own_messages_aloud), s.readOwnMessagesAloud) { onUpdate { copy(readOwnMessagesAloud = !readOwnMessagesAloud) } } }
+// Greyed out with reading aloud off; the long list of what's read further down only shows with it on.
+run {
+    val aloud = s.readMessagesAloud
+    item(key = "set_69") { SettingToggle(stringResource(R.string.setting_read_own_messages_aloud), s.readOwnMessagesAloud, disabledReason = turnOnFirst(aloud, R.string.setting_read_messages_aloud)) { onUpdate { copy(readOwnMessagesAloud = !readOwnMessagesAloud) } } }
     // Which buffers are read: the one on screen, the one you're in, or all.
     item(key = "speech_buffers") {
         Column(Modifier.fillMaxWidth()) {
@@ -125,13 +129,20 @@ if (s.readMessagesAloud) {
                     fail.terrible.dev.heydrun.BufferSounds.ALL to stringResource(R.string.speech_buffers_all),
                 ),
                 current = s.speechBuffers,
+                enabled = aloud,
+                disabledReason = turnOnFirst(aloud, R.string.setting_read_messages_aloud),
             ) { v -> onUpdate { copy(speechBuffers = v) } }
             Text(stringResource(R.string.setting_speech_buffers_desc), style = MaterialTheme.typography.bodySmall)
         }
     }
+    item(key = "read_topic_join") {
+        SettingToggle(stringResource(R.string.setting_read_topic_join), s.readTopicOnJoin, description = stringResource(R.string.setting_read_topic_join_desc), disabledReason = turnOnFirst(aloud, R.string.setting_read_messages_aloud)) {
+            onUpdate { copy(readTopicOnJoin = !readTopicOnJoin) }
+        }
+    }
     item(key = "speech_busy") {
         Column(Modifier.fillMaxWidth()) {
-            SettingToggle(stringResource(R.string.setting_busy_summary), s.speechBusySummary, description = stringResource(R.string.setting_busy_summary_desc)) {
+            SettingToggle(stringResource(R.string.setting_busy_summary), s.speechBusySummary, description = stringResource(R.string.setting_busy_summary_desc), disabledReason = turnOnFirst(aloud, R.string.setting_read_messages_aloud)) {
                 onUpdate { copy(speechBusySummary = !speechBusySummary) }
             }
         }
@@ -151,11 +162,6 @@ if (s.readMessagesAloud) {
             SettingToggle(stringResource(r.label), r.level in s.speechLevels, description = r.desc?.let { stringResource(it) }) {
                 onUpdate { copy(speechLevels = if (r.level in speechLevels) speechLevels - r.level else speechLevels + r.level) }
             }
-        }
-    }
-    item(key = "read_topic_join") {
-        SettingToggle(stringResource(R.string.setting_read_topic_join), s.readTopicOnJoin, description = stringResource(R.string.setting_read_topic_join_desc)) {
-            onUpdate { copy(readTopicOnJoin = !readTopicOnJoin) }
         }
     }
 }
@@ -183,16 +189,25 @@ item(key = "set_71") {
             SpeechOrder.MESSAGE_FIRST to stringResource(R.string.speech_order_message_first),
         ),
         current = s.speechOrder,
+        // A custom format places the nick itself.
+        enabled = s.speechTemplate.isBlank(),
+        disabledReason = stringResource(R.string.kit_not_used_while_filled, stringResource(R.string.setting_speech_template)),
     ) { v -> onUpdate { copy(speechOrder = v) } }
 }
-if (s.showTimestamps) item {
+// The time is read only while the chat shows it.
+item(key = "speech_time") {
+    val timeOff = if (s.showTimestamps) null
+        else stringResource(R.string.kit_turn_on_first_in, stringResource(R.string.setting_show_timestamps), stringResource(R.string.settings_cat_chat))
     ChoicePicker(
         label = stringResource(R.string.setting_speech_time),
         choices = listOf(
+            SpeechTime.OFF to stringResource(R.string.speech_time_off),
             SpeechTime.BEFORE to stringResource(R.string.speech_time_before),
             SpeechTime.AFTER to stringResource(R.string.speech_time_after),
         ),
         current = s.speechTime,
+        enabled = timeOff == null,
+        disabledReason = timeOff,
     ) { v -> onUpdate { copy(speechTime = v) } }
 }
 item(key = "set_72") {

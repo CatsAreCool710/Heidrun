@@ -70,12 +70,12 @@ item(key = "set_16") {
     }
 }
 
-if (s.imagePreviewsEnabled || s.linkPreviewsEnabled) {
-    item(key = "set_17") {
-        Column(Modifier.fillMaxWidth()) {
-            SettingToggle(stringResource(R.string.setting_previews_wifi_only), s.imagePreviewsWifiOnly, description = stringResource(R.string.setting_previews_wifi_only_desc), modifier = Modifier.padding(bottom = 8.dp)) {
-                onUpdate { copy(imagePreviewsWifiOnly = !imagePreviewsWifiOnly) }
-            }
+item(key = "set_17") {
+    Column(Modifier.fillMaxWidth()) {
+        val noPreviews = if (s.imagePreviewsEnabled || s.linkPreviewsEnabled) null
+            else stringResource(R.string.kit_turn_on_either, stringResource(R.string.setting_image_previews), stringResource(R.string.setting_link_previews))
+        SettingToggle(stringResource(R.string.setting_previews_wifi_only), s.imagePreviewsWifiOnly, description = stringResource(R.string.setting_previews_wifi_only_desc), modifier = Modifier.padding(bottom = 8.dp), disabledReason = noPreviews) {
+            onUpdate { copy(imagePreviewsWifiOnly = !imagePreviewsWifiOnly) }
         }
     }
 }

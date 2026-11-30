@@ -36,6 +36,10 @@
     <string name="kit_needed">%1$s이(가) 필요합니다.</string>
     <string name="kit_field_problem">%1$s: %2$s</string>
     <string name="kit_turn_on_first">먼저 \'%1$s\'을(를) 켜세요.</string>
+    <string name="kit_turn_on_first_in">먼저 %2$s에서 “%1$s”을(를) 켜세요.</string>
+    <string name="kit_turn_on_either">먼저 “%1$s” 또는 “%2$s”을(를) 켜세요.</string>
+    <string name="kit_not_used_while_filled">“%1$s”에 내용이 있는 동안에는 쓰이지 않습니다.</string>
+    <string name="kit_choose_first">먼저 “%1$s”에서 “%2$s”을(를) 고르세요.</string>
     <string name="save">저장</string>
     <string name="delete">삭제</string>
     <string name="close">닫기</string>
@@ -192,7 +196,7 @@
     <string name="setting_typing_alert">누군가 입력 중</string>
     <string name="setting_typing_alert_desc">Heydrun이 열려 있을 때 개인 대화에서 누군가 입력을 시작하면 알립니다. 일부 서버와 앱만 이를 보냅니다. 각 대화(채널 포함)는 설정에서 따로 고를 수 있습니다.</string>
     <string name="setting_speech_brief">간결한 표현</string>
-    <string name="setting_speech_brief_desc">점자 디스플레이와 음성을 위해 메시지를 짧게 합니다. 시간, \"400개 중 37\", 입장·퇴장·종료의 user@host를 뺍니다. 화면에는 계속 보입니다.</string>
+    <string name="setting_speech_brief_desc">점자 디스플레이와 음성을 위해 메시지를 짧게 합니다. \"400개 중 37\", 입장·퇴장·종료의 user@host를 뺍니다. 화면에는 계속 보입니다.</string>
     <string name="setting_units_in_full">단위를 줄이지 않고 읽기</string>
     <string name="setting_units_in_full_desc">파일 전송의 크기, 속도, 시간을 \"초당 823킬로바이트\", \"4분 30초\"처럼 단어로 읽고, \"KB/s\" 같은 글자로 읽지 않습니다. 화면에는 짧은 형태가 그대로 표시됩니다.</string>
     <string name="setting_flash_mention">멘션 시 화면 깜박임</string>
@@ -260,6 +264,7 @@
     <string name="setting_speech_time">시간 읽어 주기</string>
     <string name="speech_time_before">메시지 앞</string>
     <string name="speech_time_after">메시지 뒤</string>
+    <string name="speech_time_off">읽지 않음</string>
     <string name="setting_speech_strip_brackets">괄호 빼기</string>
     <string name="setting_speech_strip_brackets_desc">시간과 닉네임 주위의 괄호를 뺍니다. 화면 낭독기가 문장 부호를 읽는다면 꺼서 들을 수 있습니다.</string>
     <string name="setting_speech_template">사용자 지정 형식(고급)</string>

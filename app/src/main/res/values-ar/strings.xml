@@ -36,6 +36,10 @@
     <string name="kit_needed">%1$s مطلوب.</string>
     <string name="kit_field_problem">%1$s: %2$s</string>
     <string name="kit_turn_on_first">شغّل «%1$s» أولًا.</string>
+    <string name="kit_turn_on_first_in">شغّل „%1$s“ أولًا، ضمن %2$s.</string>
+    <string name="kit_turn_on_either">شغّل „%1$s“ أو „%2$s“ أولًا.</string>
+    <string name="kit_not_used_while_filled">لا يُستخدم ما دام „%1$s“ غير فارغ.</string>
+    <string name="kit_choose_first">اختر „%2$s“ في „%1$s“ أولًا.</string>
     <string name="save">حفظ</string>
     <string name="delete">حذف</string>
     <string name="close">إغلاق</string>
@@ -192,7 +196,7 @@
     <string name="setting_typing_alert">شخص يكتب</string>
     <string name="setting_typing_alert_desc">عندما يبدأ أحدهم الكتابة إليك في محادثة خاصة، أثناء فتح Heydrun. ترسل ذلك بعض الخوادم والتطبيقات فقط. يمكن لكل محادثة، والقنوات أيضًا، اختيار ما يخصها في إعداداتها.</string>
     <string name="setting_speech_brief">صياغة موجزة</string>
-    <string name="setting_speech_brief_desc">رسائل أقصر لأسطر برايل والكلام: بلا وقت، وبلا «37 من 400»، وبلا user@host في الانضمام والمغادرة والخروج. تبقى ظاهرة على الشاشة.</string>
+    <string name="setting_speech_brief_desc">رسائل أقصر لأسطر برايل والكلام: بلا «37 من 400»، وبلا user@host في الانضمام والمغادرة والخروج. تبقى ظاهرة على الشاشة.</string>
     <string name="setting_units_in_full">قراءة الوحدات كاملة</string>
     <string name="setting_units_in_full_desc">تُقرأ أحجام نقل الملفات وسرعاتها وأوقاتها كلمات، مثل \"823 كيلوبايت في الثانية\" و\"4 دقائق و30 ثانية\"، لا حروفًا مثل \"KB/s\". وتبقى الشاشة تعرض الصيغة المختصرة.</string>
     <string name="setting_flash_mention">وميض للإشارات</string>
@@ -260,6 +264,7 @@
     <string name="setting_speech_time">قراءة الوقت</string>
     <string name="speech_time_before">قبل الرسالة</string>
     <string name="speech_time_after">بعد الرسالة</string>
+    <string name="speech_time_off">لا تقرأه</string>
     <string name="setting_speech_strip_brackets">إزالة الأقواس</string>
     <string name="setting_speech_strip_brackets_desc">يحذف الأقواس حول الوقت والاسم. أوقفه لسماعها إذا كان قارئ الشاشة ينطق علامات الترقيم.</string>
     <string name="setting_speech_template">تنسيق مخصص (متقدم)</string>

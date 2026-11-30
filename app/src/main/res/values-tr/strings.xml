@@ -36,6 +36,10 @@
     <string name="kit_needed">Gerekli: %1$s.</string>
     <string name="kit_field_problem">%1$s: %2$s</string>
     <string name="kit_turn_on_first">Önce “%1$s” seçeneğini aç.</string>
+    <string name="kit_turn_on_first_in">Önce %2$s altında “%1$s” seçeneğini açın.</string>
+    <string name="kit_turn_on_either">Önce “%1$s” veya “%2$s” seçeneğini açın.</string>
+    <string name="kit_not_used_while_filled">“%1$s” doluyken kullanılmaz.</string>
+    <string name="kit_choose_first">Önce “%1$s” altında “%2$s” seçin.</string>
     <string name="save">Kaydet</string>
     <string name="delete">Sil</string>
     <string name="close">Kapat</string>
@@ -192,7 +196,7 @@
     <string name="setting_typing_alert">Biri yazıyor</string>
     <string name="setting_typing_alert_desc">Heydrun açıkken biri özel sohbette size yazmaya başladığında. Bunu yalnızca bazı sunucular ve uygulamalar gönderir. Her sohbet, kanallar da, ayarlarında kendininkini seçebilir.</string>
     <string name="setting_speech_brief">Kısa ifade</string>
-    <string name="setting_speech_brief_desc">Braille ekranlar ve konuşma için daha kısa: saat yok, \"400\'de 37\" yok, katılma/ayrılma/çıkışlarda user@host yok. Ekran yine gösterir.</string>
+    <string name="setting_speech_brief_desc">Braille ekranlar ve konuşma için daha kısa: \"400\'de 37\" yok, katılma/ayrılma/çıkışlarda user@host yok. Ekran yine gösterir.</string>
     <string name="setting_units_in_full">Birimleri tam oku</string>
     <string name="setting_units_in_full_desc">Dosya aktarımlarının boyutu, hızı ve süresi \"saniyede 823 kilobayt\" ve \"4 dakika 30 saniye\" gibi sözcüklerle okunur, \"KB/s\" gibi harflerle okunmaz. Ekranda kısa biçim gösterilmeye devam eder.</string>
     <string name="setting_flash_mention">Bahsedilince ekranı yak</string>
@@ -260,6 +264,7 @@
     <string name="setting_speech_time">Saati oku</string>
     <string name="speech_time_before">Mesajdan önce</string>
     <string name="speech_time_after">Mesajdan sonra</string>
+    <string name="speech_time_off">Okuma</string>
     <string name="setting_speech_strip_brackets">Parantezleri çıkar</string>
     <string name="setting_speech_strip_brackets_desc">Saat ve takma adın etrafındaki parantezleri atlar. Ekran okuyucunuz noktalama işaretlerini okuyorsa duymak için kapatın.</string>
     <string name="setting_speech_template">Özel biçim (gelişmiş)</string>

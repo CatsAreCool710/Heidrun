@@ -36,6 +36,10 @@
     <string name="kit_needed">Потрібно вказати: %1$s.</string>
     <string name="kit_field_problem">%1$s: %2$s</string>
     <string name="kit_turn_on_first">Спершу увімкніть «%1$s».</string>
+    <string name="kit_turn_on_first_in">Спершу увімкніть «%1$s» у розділі %2$s.</string>
+    <string name="kit_turn_on_either">Спершу увімкніть «%1$s» або «%2$s».</string>
+    <string name="kit_not_used_while_filled">Не використовується, поки заповнено «%1$s».</string>
+    <string name="kit_choose_first">Спершу виберіть «%2$s» у «%1$s».</string>
     <string name="save">Зберегти</string>
     <string name="delete">Видалити</string>
     <string name="close">Закрити</string>
@@ -192,7 +196,7 @@
     <string name="setting_typing_alert">Хтось друкує</string>
     <string name="setting_typing_alert_desc">Коли хтось починає писати вам в особистій розмові, поки Heydrun відкритий. Це надсилають лише деякі сервери й застосунки. Кожна розмова, і канали теж, може вибрати своє в налаштуваннях.</string>
     <string name="setting_speech_brief">Стислі формулювання</string>
-    <string name="setting_speech_brief_desc">Коротше для брайлівських дисплеїв і мовлення: без часу, без «37 з 400» і без user@host у входах і виходах. На екрані вони лишаються.</string>
+    <string name="setting_speech_brief_desc">Коротше для брайлівських дисплеїв і мовлення: без «37 з 400» і без user@host у входах і виходах. На екрані вони лишаються.</string>
     <string name="setting_units_in_full">Читати одиниці повністю</string>
     <string name="setting_units_in_full_desc">Розміри, швидкість і час передавання файлів читаються словами, наприклад «823 кілобайти за секунду» і «4 хвилини 30 секунд», а не літерами на кшталт «КБ/с». На екрані лишається короткий запис.</string>
     <string name="setting_flash_mention">Спалах при згадках</string>
@@ -260,6 +264,7 @@
     <string name="setting_speech_time">Читати час</string>
     <string name="speech_time_before">Перед повідомленням</string>
     <string name="speech_time_after">Після повідомлення</string>
+    <string name="speech_time_off">Не читати</string>
     <string name="setting_speech_strip_brackets">Прибирати дужки</string>
     <string name="setting_speech_strip_brackets_desc">Не читає дужки навколо часу та ніка. Вимкніть, щоб чути їх, якщо програма зчитування з екрана вимовляє розділові знаки.</string>
     <string name="setting_speech_template">Власний формат (додатково)</string>

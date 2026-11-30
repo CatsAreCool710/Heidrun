@@ -36,6 +36,10 @@
     <string name="kit_needed">%1$s is needed.</string>
     <string name="kit_field_problem">%1$s: %2$s</string>
     <string name="kit_turn_on_first">Turn on “%1$s” first.</string>
+    <string name="kit_turn_on_first_in">Turn on “%1$s”, under %2$s, first.</string>
+    <string name="kit_turn_on_either">Turn on “%1$s” or “%2$s” first.</string>
+    <string name="kit_not_used_while_filled">Not used while “%1$s” is filled in.</string>
+    <string name="kit_choose_first">Choose “%2$s” under “%1$s” first.</string>
     <string name="save">Save</string>
     <string name="delete">Delete</string>
     <string name="close">Close</string>
@@ -192,7 +196,7 @@
     <string name="setting_typing_alert">Someone typing</string>
     <string name="setting_typing_alert_desc">When someone starts typing to you in a query, while Heydrun is open. Only some servers and apps send this. Each buffer, channels too, can choose its own in its settings.</string>
     <string name="setting_speech_brief">Brief wording</string>
-    <string name="setting_speech_brief_desc">Shorter messages for braille displays and speech: no time, no \"37 of 400\", and no user@host in joins, parts and quits. The screen still shows them.</string>
+    <string name="setting_speech_brief_desc">Shorter messages for braille displays and speech: no \"37 of 400\", and no user@host in joins, parts and quits. The screen still shows them.</string>
     <string name="setting_units_in_full">Read units in full</string>
     <string name="setting_units_in_full_desc">File transfer sizes, speeds and times are read as words, such as \"823 kilobytes per second\" and \"4 minutes, 30 seconds\", not as letters such as \"KB/s\". The screen still shows the short form.</string>
     <string name="setting_flash_mention">Flash for mentions</string>
@@ -260,6 +264,7 @@
     <string name="setting_speech_time">Read the time</string>
     <string name="speech_time_before">Before the message</string>
     <string name="speech_time_after">After the message</string>
+    <string name="speech_time_off">Don\'t read it</string>
     <string name="setting_speech_strip_brackets">Strip brackets</string>
     <string name="setting_speech_strip_brackets_desc">Leaves out the brackets around the time and nick. Turn off to hear them, if your screen reader speaks punctuation.</string>
     <string name="setting_speech_template">Custom format (advanced)</string>

@@ -36,6 +36,10 @@
     <string name="kit_needed">Serve: %1$s.</string>
     <string name="kit_field_problem">%1$s: %2$s</string>
     <string name="kit_turn_on_first">Attiva prima «%1$s».</string>
+    <string name="kit_turn_on_first_in">Attiva prima «%1$s», in %2$s.</string>
+    <string name="kit_turn_on_either">Attiva prima «%1$s» o «%2$s».</string>
+    <string name="kit_not_used_while_filled">Non usato finché «%1$s» è compilato.</string>
+    <string name="kit_choose_first">Scegli prima «%2$s» in «%1$s».</string>
     <string name="save">Salva</string>
     <string name="delete">Elimina</string>
     <string name="close">Chiudi</string>
@@ -192,7 +196,7 @@
     <string name="setting_typing_alert">Qualcuno scrive</string>
     <string name="setting_typing_alert_desc">Quando qualcuno inizia a scriverti in privato, con Heydrun aperto. Solo alcuni server e app lo inviano. Ogni conversazione, anche i canali, può scegliere il proprio nelle impostazioni.</string>
     <string name="setting_speech_brief">Formulazione breve</string>
-    <string name="setting_speech_brief_desc">Messaggi più brevi per barre braille e voce: senza ora, senza «37 di 400» e senza user@host in ingressi, uscite e disconnessioni. Lo schermo li mostra ancora.</string>
+    <string name="setting_speech_brief_desc">Messaggi più brevi per barre braille e voce: senza «37 di 400» e senza user@host in ingressi, uscite e disconnessioni. Lo schermo li mostra ancora.</string>
     <string name="setting_units_in_full">Leggi le unità per esteso</string>
     <string name="setting_units_in_full_desc">Dimensioni, velocità e tempi dei trasferimenti vengono letti per esteso, ad esempio \"823 kilobyte al secondo\" e \"4 minuti e 30 secondi\", non come lettere come \"KB/s\". Lo schermo mostra ancora la forma breve.</string>
     <string name="setting_flash_mention">Lampeggio per le menzioni</string>
@@ -260,6 +264,7 @@
     <string name="setting_speech_time">Leggi l\'ora</string>
     <string name="speech_time_before">Prima del messaggio</string>
     <string name="speech_time_after">Dopo il messaggio</string>
+    <string name="speech_time_off">Non leggerla</string>
     <string name="setting_speech_strip_brackets">Togli le parentesi</string>
     <string name="setting_speech_strip_brackets_desc">Omette le parentesi intorno all\'ora e al nick. Disattiva per sentirle, se il tuo lettore di schermo legge la punteggiatura.</string>
     <string name="setting_speech_template">Formato personalizzato (avanzato)</string>

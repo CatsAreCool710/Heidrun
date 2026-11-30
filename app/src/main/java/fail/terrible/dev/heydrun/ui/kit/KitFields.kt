@@ -87,7 +87,10 @@ fun KitField(
     enabled: Boolean = true,
     announceError: Boolean = false,
     dense: Boolean = false,
+    disabledReason: String? = null,
 ) {
+    // Greyed out, why takes the hint's place, read with the field.
+    @Suppress("NAME_SHADOWING") val hint = if (!enabled && disabledReason != null) disabledReason else hint
     var shown by rememberSaveable { mutableStateOf(false) }
     val keyboard = when (kind) {
         FieldKind.TEXT -> KeyboardOptions(imeAction = imeAction)
@@ -157,6 +160,7 @@ fun KitNumberField(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     hint: String? = null,
+    disabledReason: String? = null,
 ) {
     var text by androidx.compose.runtime.remember(value) { mutableStateOf(value.toString()) }
     var focused by androidx.compose.runtime.remember { mutableStateOf(false) }
@@ -182,6 +186,7 @@ fun KitNumberField(
         imeAction = ImeAction.Done,
         onImeAction = { focusManager.clearFocus() },
         enabled = enabled,
+        disabledReason = disabledReason,
     )
 }
 

@@ -36,6 +36,10 @@
     <string name="kit_needed">Нужно указать: %1$s.</string>
     <string name="kit_field_problem">%1$s: %2$s</string>
     <string name="kit_turn_on_first">Сначала включите «%1$s».</string>
+    <string name="kit_turn_on_first_in">Сначала включите «%1$s» в разделе %2$s.</string>
+    <string name="kit_turn_on_either">Сначала включите «%1$s» или «%2$s».</string>
+    <string name="kit_not_used_while_filled">Не используется, пока заполнено «%1$s».</string>
+    <string name="kit_choose_first">Сначала выберите «%2$s» в «%1$s».</string>
     <string name="save">Сохранить</string>
     <string name="delete">Удалить</string>
     <string name="close">Закрыть</string>
@@ -192,7 +196,7 @@
     <string name="setting_typing_alert">Кто-то печатает</string>
     <string name="setting_typing_alert_desc">Когда кто-то начинает писать вам в личном разговоре, пока Heydrun открыт. Это отправляют лишь некоторые серверы и приложения. Каждый разговор, и каналы тоже, может выбрать своё в настройках.</string>
     <string name="setting_speech_brief">Краткие формулировки</string>
-    <string name="setting_speech_brief_desc">Короче для брайлевских дисплеев и речи: без времени, без «37 из 400» и без user@host во входах и выходах. На экране они остаются.</string>
+    <string name="setting_speech_brief_desc">Короче для брайлевских дисплеев и речи: без «37 из 400» и без user@host во входах и выходах. На экране они остаются.</string>
     <string name="setting_units_in_full">Читать единицы полностью</string>
     <string name="setting_units_in_full_desc">Размеры, скорость и время передачи файлов читаются словами, например «823 килобайта в секунду» и «4 минуты 30 секунд», а не буквами вроде «КБ/с». На экране остаётся краткая запись.</string>
     <string name="setting_flash_mention">Вспышка при упоминаниях</string>
@@ -260,6 +264,7 @@
     <string name="setting_speech_time">Читать время</string>
     <string name="speech_time_before">Перед сообщением</string>
     <string name="speech_time_after">После сообщения</string>
+    <string name="speech_time_off">Не читать</string>
     <string name="setting_speech_strip_brackets">Убирать скобки</string>
     <string name="setting_speech_strip_brackets_desc">Не читает скобки вокруг времени и ника. Выключите, чтобы слышать их, если программа чтения с экрана произносит знаки препинания.</string>
     <string name="setting_speech_template">Свой формат (дополнительно)</string>

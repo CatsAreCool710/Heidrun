@@ -36,6 +36,10 @@
     <string name="kit_needed">Wymagane: %1$s.</string>
     <string name="kit_field_problem">%1$s: %2$s</string>
     <string name="kit_turn_on_first">Najpierw włącz „%1$s”.</string>
+    <string name="kit_turn_on_first_in">Najpierw włącz „%1$s” w sekcji %2$s.</string>
+    <string name="kit_turn_on_either">Najpierw włącz „%1$s” lub „%2$s”.</string>
+    <string name="kit_not_used_while_filled">Nieużywane, gdy „%1$s” jest wypełnione.</string>
+    <string name="kit_choose_first">Najpierw wybierz „%2$s” w „%1$s”.</string>
     <string name="save">Zapisz</string>
     <string name="delete">Usuń</string>
     <string name="close">Zamknij</string>
@@ -192,7 +196,7 @@
     <string name="setting_typing_alert">Ktoś pisze</string>
     <string name="setting_typing_alert_desc">Gdy ktoś zaczyna do ciebie pisać w rozmowie prywatnej, gdy Heydrun jest otwarty. Wysyłają to tylko niektóre serwery i aplikacje. Każda rozmowa, także kanały, może wybrać własne w ustawieniach.</string>
     <string name="setting_speech_brief">Zwięzłe sformułowania</string>
-    <string name="setting_speech_brief_desc">Krótsze wiadomości dla monitorów brajlowskich i mowy: bez godziny, bez „37 z 400” i bez user@host przy wejściach i wyjściach. Ekran nadal je pokazuje.</string>
+    <string name="setting_speech_brief_desc">Krótsze wiadomości dla monitorów brajlowskich i mowy: bez „37 z 400” i bez user@host przy wejściach i wyjściach. Ekran nadal je pokazuje.</string>
     <string name="setting_units_in_full">Czytaj pełne nazwy jednostek</string>
     <string name="setting_units_in_full_desc">Rozmiary, prędkości i czasy przesyłania plików są czytane słowami, np. „823 kilobajty na sekundę” i „4 minuty, 30 sekund”, a nie literami jak „KB/s”. Na ekranie nadal widać skróty.</string>
     <string name="setting_flash_mention">Błysk przy wzmiankach</string>
@@ -260,6 +264,7 @@
     <string name="setting_speech_time">Odczytuj godzinę</string>
     <string name="speech_time_before">Przed wiadomością</string>
     <string name="speech_time_after">Po wiadomości</string>
+    <string name="speech_time_off">Nie czytaj</string>
     <string name="setting_speech_strip_brackets">Usuń nawiasy</string>
     <string name="setting_speech_strip_brackets_desc">Pomija nawiasy wokół godziny i nicka. Wyłącz, aby je słyszeć, jeśli czytnik ekranu czyta interpunkcję.</string>
     <string name="setting_speech_template">Własny format (zaawansowane)</string>

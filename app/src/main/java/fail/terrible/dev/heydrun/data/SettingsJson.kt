@@ -130,10 +130,8 @@ internal object SettingsJson {
                     )
                 }.getOrDefault(fail.terrible.dev.heydrun.SpeechOrder.NICK_FIRST),
                 speechTime = runCatching {
-                    fail.terrible.dev.heydrun.SpeechTime.valueOf(
-                        o.optString("speechTime", fail.terrible.dev.heydrun.SpeechTime.BEFORE.name)
-                    )
-                }.getOrNull()?.takeIf { it != fail.terrible.dev.heydrun.SpeechTime.OFF } ?: fail.terrible.dev.heydrun.SpeechTime.BEFORE,
+                    fail.terrible.dev.heydrun.SpeechTime.valueOf(o.optString("speechTime", fail.terrible.dev.heydrun.SpeechTime.BEFORE.name))
+                }.getOrDefault(fail.terrible.dev.heydrun.SpeechTime.BEFORE),
                 speechBusySummary = o.optBoolean("speechBusySummary", false),
                 announceOtherConversations = o.optBoolean("announceOtherConversations", false),
                 readOtherPrivate = o.optBoolean("readOtherPrivate", false),

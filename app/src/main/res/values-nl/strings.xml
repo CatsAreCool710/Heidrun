@@ -36,6 +36,10 @@
     <string name="kit_needed">%1$s is nodig.</string>
     <string name="kit_field_problem">%1$s: %2$s</string>
     <string name="kit_turn_on_first">Zet eerst ‘%1$s’ aan.</string>
+    <string name="kit_turn_on_first_in">Zet eerst ‘%1$s’ aan, onder %2$s.</string>
+    <string name="kit_turn_on_either">Zet eerst ‘%1$s’ of ‘%2$s’ aan.</string>
+    <string name="kit_not_used_while_filled">Niet gebruikt zolang ‘%1$s’ is ingevuld.</string>
+    <string name="kit_choose_first">Kies eerst ‘%2$s’ bij ‘%1$s’.</string>
     <string name="save">Opslaan</string>
     <string name="delete">Verwijderen</string>
     <string name="close">Sluiten</string>
@@ -192,7 +196,7 @@
     <string name="setting_typing_alert">Iemand typt</string>
     <string name="setting_typing_alert_desc">Als iemand in een privégesprek naar je begint te typen, terwijl Heydrun open is. Alleen sommige servers en apps sturen dit. Elk gesprek, ook kanalen, kan in zijn instellingen zelf kiezen.</string>
     <string name="setting_speech_brief">Beknopte bewoording</string>
-    <string name="setting_speech_brief_desc">Kortere berichten voor brailleleesregels en spraak: geen tijd, geen \"37 van 400\" en geen user@host bij joins, parts en quits. Het scherm toont ze nog.</string>
+    <string name="setting_speech_brief_desc">Kortere berichten voor brailleleesregels en spraak: geen \"37 van 400\" en geen user@host bij joins, parts en quits. Het scherm toont ze nog.</string>
     <string name="setting_units_in_full">Eenheden voluit lezen</string>
     <string name="setting_units_in_full_desc">Groottes, snelheden en tijden van bestandsoverdrachten worden als woorden voorgelezen, zoals \"823 kilobyte per seconde\" en \"4 minuten, 30 seconden\", niet als letters zoals \"KB/s\". Het scherm toont nog steeds de korte vorm.</string>
     <string name="setting_flash_mention">Flitsen bij vermeldingen</string>
@@ -260,6 +264,7 @@
     <string name="setting_speech_time">Tijd voorlezen</string>
     <string name="speech_time_before">Voor het bericht</string>
     <string name="speech_time_after">Na het bericht</string>
+    <string name="speech_time_off">Niet voorlezen</string>
     <string name="setting_speech_strip_brackets">Haakjes weglaten</string>
     <string name="setting_speech_strip_brackets_desc">Laat de haakjes rond de tijd en nick weg. Zet uit om ze te horen, als je schermlezer leestekens uitspreekt.</string>
     <string name="setting_speech_template">Eigen indeling (geavanceerd)</string>

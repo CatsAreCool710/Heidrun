@@ -36,6 +36,10 @@
     <string name="kit_needed">%1$s est nécessaire.</string>
     <string name="kit_field_problem">%1$s : %2$s</string>
     <string name="kit_turn_on_first">Activez d’abord « %1$s ».</string>
+    <string name="kit_turn_on_first_in">Activez d’abord « %1$s », dans %2$s.</string>
+    <string name="kit_turn_on_either">Activez d’abord « %1$s » ou « %2$s ».</string>
+    <string name="kit_not_used_while_filled">Inutilisé tant que « %1$s » est rempli.</string>
+    <string name="kit_choose_first">Choisissez d’abord « %2$s » dans « %1$s ».</string>
     <string name="save">Enregistrer</string>
     <string name="delete">Supprimer</string>
     <string name="close">Fermer</string>
@@ -192,7 +196,7 @@
     <string name="setting_typing_alert">Quelqu\'un écrit</string>
     <string name="setting_typing_alert_desc">Quand quelqu\'un commence à vous écrire en privé, Heydrun ouvert. Seuls certains serveurs et applis l\'envoient. Chaque conversation, salons compris, peut choisir le sien dans ses réglages.</string>
     <string name="setting_speech_brief">Formulation brève</string>
-    <string name="setting_speech_brief_desc">Messages plus courts pour les plages braille et la parole : sans heure, sans « 37 sur 400 » et sans user@host dans les arrivées, départs et déconnexions. L\'écran les affiche toujours.</string>
+    <string name="setting_speech_brief_desc">Messages plus courts pour les plages braille et la parole : sans « 37 sur 400 » et sans user@host dans les arrivées, départs et déconnexions. L\'écran les affiche toujours.</string>
     <string name="setting_units_in_full">Lire les unités en entier</string>
     <string name="setting_units_in_full_desc">Les tailles, vitesses et durées des transferts sont lues en toutes lettres, par exemple « 823 kilo-octets par seconde » et « 4 minutes et 30 secondes », et non lettre par lettre comme « Ko/s ». L’écran garde la forme courte.</string>
     <string name="setting_flash_mention">Flash pour les mentions</string>
@@ -260,6 +264,7 @@
     <string name="setting_speech_time">Lire l\'heure</string>
     <string name="speech_time_before">Avant le message</string>
     <string name="speech_time_after">Après le message</string>
+    <string name="speech_time_off">Ne pas la lire</string>
     <string name="setting_speech_strip_brackets">Retirer les crochets</string>
     <string name="setting_speech_strip_brackets_desc">Omet les crochets autour de l\'heure et du pseudo. Désactivez pour les entendre si votre lecteur d\'écran lit la ponctuation.</string>
     <string name="setting_speech_template">Format personnalisé (avancé)</string>

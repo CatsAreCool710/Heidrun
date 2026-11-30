@@ -36,6 +36,10 @@
     <string name="kit_needed">需要填写%1$s。</string>
     <string name="kit_field_problem">%1$s：%2$s</string>
     <string name="kit_turn_on_first">请先开启“%1$s”。</string>
+    <string name="kit_turn_on_first_in">请先在%2$s中打开“%1$s”。</string>
+    <string name="kit_turn_on_either">请先打开“%1$s”或“%2$s”。</string>
+    <string name="kit_not_used_while_filled">填写了“%1$s”时不使用。</string>
+    <string name="kit_choose_first">请先在“%1$s”中选择“%2$s”。</string>
     <string name="save">保存</string>
     <string name="delete">删除</string>
     <string name="close">关闭</string>
@@ -192,7 +196,7 @@
     <string name="setting_typing_alert">有人正在输入</string>
     <string name="setting_typing_alert_desc">Heydrun 打开时，有人在私聊中开始给你输入。只有部分服务器和应用会发送此信息。每个对话（包括频道）都可在其设置中自行选择。</string>
     <string name="setting_speech_brief">简洁措辞</string>
-    <string name="setting_speech_brief_desc">为盲文显示器和语音缩短消息：不含时间、不含“400 条中的第 37 条”，加入/离开/退出中不含 user@host。屏幕上仍会显示。</string>
+    <string name="setting_speech_brief_desc">为盲文显示器和语音缩短消息：不含“400 条中的第 37 条”，加入/离开/退出中不含 user@host。屏幕上仍会显示。</string>
     <string name="setting_units_in_full">完整朗读单位</string>
     <string name="setting_units_in_full_desc">文件传输的大小、速度和时间以文字朗读，例如“每秒 823 千字节”和“4 分 30 秒”，而不是逐个读出“KB/s”这样的字母。屏幕上仍显示简写。</string>
     <string name="setting_flash_mention">提及时闪烁</string>
@@ -260,6 +264,7 @@
     <string name="setting_speech_time">朗读时间</string>
     <string name="speech_time_before">在消息之前</string>
     <string name="speech_time_after">在消息之后</string>
+    <string name="speech_time_off">不朗读</string>
     <string name="setting_speech_strip_brackets">去掉括号</string>
     <string name="setting_speech_strip_brackets_desc">省略时间和昵称周围的括号。如果你的屏幕阅读器会读标点，关闭后就能听到。</string>
     <string name="setting_speech_template">自定义格式（高级）</string>

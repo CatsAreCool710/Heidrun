@@ -471,15 +471,22 @@ internal fun RemoteSafeSlider(
     name: String,
     spoken: String,
     steps: Int = 0,
+    disabledReason: String? = null,
 ) {
+    // Greyed out while [disabledReason] is given, which is read with its value and shown under it.
+    val enabled = disabledReason == null
+    val state = if (enabled) spoken else "$spoken, $disabledReason"
     if (!isTvDevice()) {
         Slider(
             value = value,
             onValueChange = onValueChange,
             valueRange = range,
             steps = steps,
-            modifier = Modifier.fillMaxWidth().semantics { contentDescription = name; stateDescription = spoken },
+            enabled = enabled,
+            modifier = Modifier.fillMaxWidth().semantics { contentDescription = name; stateDescription = state },
         )
+        if (!enabled) Text(disabledReason!!, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.clearAndSetSemantics {})
         return
     }
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
@@ -487,9 +494,9 @@ internal fun RemoteSafeSlider(
         // Both stay enabled, doing nothing at the end of the range: a disabled button can't keep
         // focus, so the remote would lose its place. Each says the value, which the screen
         // reader reads out as it changes on the button in focus.
-        StepButton(symbol = "−", description = stringResource(R.string.a11y_decrease, name), state = spoken, onClick = { onValueChange((value - step).coerceIn(range.start, range.endInclusive)) })
-        Text(spoken, modifier = Modifier.weight(1f).clearAndSetSemantics {}, textAlign = TextAlign.Center)
-        StepButton(symbol = "+", description = stringResource(R.string.a11y_increase, name), state = spoken, onClick = { onValueChange((value + step).coerceIn(range.start, range.endInclusive)) })
+        StepButton(symbol = "−", description = stringResource(R.string.a11y_decrease, name), state = state, onClick = { if (enabled) onValueChange((value - step).coerceIn(range.start, range.endInclusive)) })
+        Text(if (enabled) spoken else state, modifier = Modifier.weight(1f).clearAndSetSemantics {}, textAlign = TextAlign.Center)
+        StepButton(symbol = "+", description = stringResource(R.string.a11y_increase, name), state = state, onClick = { if (enabled) onValueChange((value + step).coerceIn(range.start, range.endInclusive)) })
     }
 }
 
@@ -666,16 +673,23 @@ internal fun LanguagePicker(currentCode: String?, onPick: (String) -> Unit) {
 }
 
 
+/** Why a setting is greyed out until another, [label], is [on]: "Turn on “…” first."; null once it is. */
+@Composable
+internal fun turnOnFirst(on: Boolean, label: Int): String? =
+    if (on) null else stringResource(R.string.kit_turn_on_first, stringResource(label))
+
 @Composable
 internal fun SettingToggle(
     label: String,
     checked: Boolean,
     description: String? = null,
     modifier: Modifier = Modifier,
+    disabledReason: String? = null,
     onClick: () -> Unit,
 ) {
     // The kit's switch row: label, description and state read as one item, the whole row tappable.
-    SwitchRow(label, checked, { onClick() }, modifier, description = description)
+    // Greyed out while [disabledReason] is given, which says why.
+    SwitchRow(label, checked, { onClick() }, modifier, description = description, enabled = disabledReason == null, disabledReason = disabledReason)
 }
 
 /**
@@ -913,7 +927,7 @@ internal fun ChatFormatPreview(
 }
 
 @Composable
-internal fun TimestampStylePicker(current: TimestampStyle, onPick: (TimestampStyle) -> Unit) {
+internal fun TimestampStylePicker(current: TimestampStyle, disabledReason: String? = null, onPick: (TimestampStyle) -> Unit) {
     // Show the brackets themselves rather than naming them, since the name of a
     // bracket is less recognisable than the bracket.
     fun label(style: TimestampStyle): String =
@@ -922,6 +936,8 @@ internal fun TimestampStylePicker(current: TimestampStyle, onPick: (TimestampSty
         label = stringResource(R.string.setting_timestamp_style),
         choices = TimestampStyle.values().map { it to label(it) },
         current = current,
+        enabled = disabledReason == null,
+        disabledReason = disabledReason,
         onPick = onPick,
     )
 }
@@ -937,7 +953,7 @@ internal fun NickStylePicker(current: NickStyle, onPick: (NickStyle) -> Unit) {
 }
 
 @Composable
-internal fun VibrateIntensityPicker(current: VibrateIntensity, onPick: (VibrateIntensity) -> Unit) {
+internal fun VibrateIntensityPicker(current: VibrateIntensity, disabledReason: String? = null, onPick: (VibrateIntensity) -> Unit) {
     ChoicePicker(
         label = stringResource(R.string.vibration_intensity),
         choices = listOf(
@@ -946,6 +962,8 @@ internal fun VibrateIntensityPicker(current: VibrateIntensity, onPick: (VibrateI
             VibrateIntensity.HIGH to stringResource(R.string.vibration_high),
         ),
         current = current,
+        enabled = disabledReason == null,
+        disabledReason = disabledReason,
         onPick = onPick,
     )
 }

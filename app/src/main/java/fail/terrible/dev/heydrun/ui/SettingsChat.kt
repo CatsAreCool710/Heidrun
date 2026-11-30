@@ -202,15 +202,17 @@ item(key = "collect_links") {
         onUpdate { copy(collectLinks = !collectLinks) }
     }
 }
-if (s.collectLinks) item(key = "collect_own_links") {
-    SettingToggle(stringResource(R.string.setting_collect_own_links), s.collectOwnLinks) {
+item(key = "collect_own_links") {
+    SettingToggle(stringResource(R.string.setting_collect_own_links), s.collectOwnLinks,
+        disabledReason = turnOnFirst(s.collectLinks, R.string.setting_collect_links)) {
         onUpdate { copy(collectOwnLinks = !collectOwnLinks) }
     }
 }
 item(key = "chat_hdr_format") { SettingsSubheading(stringResource(R.string.chat_group_format)) }
 item(key = "set_25") { SettingToggle(stringResource(R.string.setting_show_timestamps), s.showTimestamps) { onUpdate { copy(showTimestamps = !showTimestamps) } } }
-if (s.showTimestamps) item(key = "show_server_time") {
-    SettingToggle(stringResource(R.string.setting_show_server_time), s.showServerTime, description = stringResource(R.string.setting_show_server_time_desc)) {
+item(key = "show_server_time") {
+    SettingToggle(stringResource(R.string.setting_show_server_time), s.showServerTime, description = stringResource(R.string.setting_show_server_time_desc),
+        disabledReason = turnOnFirst(s.showTimestamps, R.string.setting_show_timestamps)) {
         onUpdate { copy(showServerTime = !showServerTime) }
     }
 }
@@ -221,7 +223,10 @@ item(key = "set_26") {
         label = stringResource(R.string.setting_timestamp_format),
     )
 }
-item(key = "set_27") { TimestampStylePicker(s.timestampStyle) { v -> onUpdate { copy(timestampStyle = v) } } }
+item(key = "set_27") {
+    TimestampStylePicker(s.timestampStyle,
+        disabledReason = turnOnFirst(s.showTimestamps, R.string.setting_show_timestamps)) { v -> onUpdate { copy(timestampStyle = v) } }
+}
 item(key = "set_28") {
     var showPicker by remember { mutableStateOf(false) }
     val tsColor = s.timestampColorInt?.let { Color(it) }
@@ -252,6 +257,10 @@ item(key = "set_28") {
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            // Greyed out, as there's no time to colour.
+            turnOnFirst(s.showTimestamps, R.string.setting_show_timestamps)?.let { why ->
+                Text(why, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
         }
         Row(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -269,11 +278,11 @@ item(key = "set_28") {
                         .border(1.5.dp, MaterialTheme.colorScheme.outline, CircleShape)
                         .focusHighlight(CircleShape)
                         .semantics { contentDescription = pickLabel; stateDescription = swatchHex }
-                        .clickable(role = Role.Button) { showPicker = true }
+                        .clickable(enabled = s.showTimestamps, role = Role.Button) { showPicker = true }
                 )
-                KitButton(label = stringResource(R.string.setting_own_nick_colour_reset), onClick = { onUpdate { copy(timestampColorInt = null) } }, style = ButtonStyle.TEXT)
+                KitButton(label = stringResource(R.string.setting_own_nick_colour_reset), onClick = { onUpdate { copy(timestampColorInt = null) } }, style = ButtonStyle.TEXT, enabled = s.showTimestamps)
             } else {
-                KitButton(label = stringResource(R.string.setting_own_nick_colour_pick), onClick = { showPicker = true })
+                KitButton(label = stringResource(R.string.setting_own_nick_colour_pick), onClick = { showPicker = true }, enabled = s.showTimestamps)
             }
         }
     }
@@ -299,6 +308,7 @@ item(key = "set_39") {
             onCommit = { n -> onUpdate { copy(pasteGuardLines = n) } },
             label = stringResource(R.string.setting_paste_guard_lines),
             enabled = s.pasteGuardEnabled,
+            disabledReason = turnOnFirst(s.pasteGuardEnabled, R.string.setting_paste_guard),
             modifier = Modifier.widthIn(max = 220.dp),
         )
     }

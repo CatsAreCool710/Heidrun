@@ -30,6 +30,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.collapse
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.semantics.expand
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
@@ -45,11 +46,13 @@ import androidx.compose.ui.text.buildAnnotatedString
  * named [label] showing [value], instead of an edit box, say whether it's [expanded], and
  * double-tapping runs [onToggle]. Touch and D-pad still reach the field inside.
  */
-fun Modifier.dropdownSemantics(label: String, value: String, expanded: Boolean, onToggle: () -> Unit): Modifier =
+fun Modifier.dropdownSemantics(label: String, value: String, expanded: Boolean, disabledReason: String? = null, onToggle: () -> Unit): Modifier =
     clearAndSetSemantics {
         contentDescription = label
-        stateDescription = value
+        // Greyed out: read as disabled, with why after the value, and nothing to open.
+        stateDescription = if (disabledReason != null) "$value, $disabledReason" else value
         role = Role.DropdownList
+        if (disabledReason != null) { disabled(); return@clearAndSetSemantics }
         onClick { onToggle(); true }
         if (expanded) collapse { onToggle(); true } else expand { onToggle(); true }
     }
@@ -59,14 +62,16 @@ fun Modifier.dropdownSemantics(label: String, value: String, expanded: Boolean, 
  * screen reader reads it in a voice that can say it. The name and value go in as text, which
  * keeps that language; a description would lose it.
  */
-fun Modifier.dropdownSemantics(label: String, value: AnnotatedString, expanded: Boolean, onToggle: () -> Unit): Modifier =
+fun Modifier.dropdownSemantics(label: String, value: AnnotatedString, expanded: Boolean, disabledReason: String? = null, onToggle: () -> Unit): Modifier =
     clearAndSetSemantics {
         text = buildAnnotatedString {
             append(label)
             append(", ")
             append(value)
+            if (disabledReason != null) { append(", "); append(disabledReason) }
         }
         role = Role.DropdownList
+        if (disabledReason != null) { disabled(); return@clearAndSetSemantics }
         onClick { onToggle(); true }
         if (expanded) collapse { onToggle(); true } else expand { onToggle(); true }
     }

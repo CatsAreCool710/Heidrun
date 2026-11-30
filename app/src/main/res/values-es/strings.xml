@@ -36,6 +36,10 @@
     <string name="kit_needed">Falta: %1$s.</string>
     <string name="kit_field_problem">%1$s: %2$s</string>
     <string name="kit_turn_on_first">Activa primero «%1$s».</string>
+    <string name="kit_turn_on_first_in">Activa primero «%1$s», en %2$s.</string>
+    <string name="kit_turn_on_either">Activa primero «%1$s» o «%2$s».</string>
+    <string name="kit_not_used_while_filled">No se usa mientras «%1$s» tenga texto.</string>
+    <string name="kit_choose_first">Elige primero «%2$s» en «%1$s».</string>
     <string name="save">Guardar</string>
     <string name="delete">Eliminar</string>
     <string name="close">Cerrar</string>
@@ -192,7 +196,7 @@
     <string name="setting_typing_alert">Alguien escribe</string>
     <string name="setting_typing_alert_desc">Cuando alguien empieza a escribirte en una conversación privada, con Heydrun abierto. Solo algunos servidores y apps lo envían. Cada conversación, también los canales, puede elegir lo suyo en sus ajustes.</string>
     <string name="setting_speech_brief">Redacción breve</string>
-    <string name="setting_speech_brief_desc">Mensajes más cortos para líneas braille y voz: sin hora, sin «37 de 400» y sin user@host en entradas, salidas y desconexiones. La pantalla los sigue mostrando.</string>
+    <string name="setting_speech_brief_desc">Mensajes más cortos para líneas braille y voz: sin «37 de 400» y sin user@host en entradas, salidas y desconexiones. La pantalla los sigue mostrando.</string>
     <string name="setting_units_in_full">Leer las unidades completas</string>
     <string name="setting_units_in_full_desc">Los tamaños, velocidades y tiempos de las transferencias se leen como palabras, por ejemplo \"823 kilobytes por segundo\" y \"4 minutos y 30 segundos\", no como letras como \"KB/s\". La pantalla sigue mostrando la forma corta.</string>
     <string name="setting_flash_mention">Destello con menciones</string>
@@ -260,6 +264,7 @@
     <string name="setting_speech_time">Leer la hora</string>
     <string name="speech_time_before">Antes del mensaje</string>
     <string name="speech_time_after">Después del mensaje</string>
+    <string name="speech_time_off">No leerla</string>
     <string name="setting_speech_strip_brackets">Quitar corchetes</string>
     <string name="setting_speech_strip_brackets_desc">Omite los corchetes alrededor de la hora y el nick. Desactívalo para oírlos si tu lector de pantalla lee la puntuación.</string>
     <string name="setting_speech_template">Formato personalizado (avanzado)</string>

@@ -36,6 +36,10 @@
     <string name="kit_needed">%1$s が必要です。</string>
     <string name="kit_field_problem">%1$s：%2$s</string>
     <string name="kit_turn_on_first">先に「%1$s」をオンにしてください。</string>
+    <string name="kit_turn_on_first_in">先に%2$sの「%1$s」をオンにしてください。</string>
+    <string name="kit_turn_on_either">先に「%1$s」か「%2$s」をオンにしてください。</string>
+    <string name="kit_not_used_while_filled">「%1$s」に入力がある間は使われません。</string>
+    <string name="kit_choose_first">先に「%1$s」で「%2$s」を選んでください。</string>
     <string name="save">保存</string>
     <string name="delete">削除</string>
     <string name="close">閉じる</string>
@@ -192,7 +196,7 @@
     <string name="setting_typing_alert">誰かが入力中</string>
     <string name="setting_typing_alert_desc">Heydrun を開いている間、プライベート会話で誰かが入力を始めたとき。一部のサーバーとアプリだけが送信します。各会話（チャンネルも）は設定で個別に選べます。</string>
     <string name="setting_speech_brief">簡潔な表現</string>
-    <string name="setting_speech_brief_desc">点字ディスプレイと音声向けに短くします。時刻、「400 件中 37」、参加・退出・切断の user@host を省きます。画面には表示されたままです。</string>
+    <string name="setting_speech_brief_desc">点字ディスプレイと音声向けに短くします。「400 件中 37」、参加・退出・切断の user@host を省きます。画面には表示されたままです。</string>
     <string name="setting_units_in_full">単位を省略せずに読み上げる</string>
     <string name="setting_units_in_full_desc">ファイル転送のサイズ、速度、時間を「823 キロバイト毎秒」「4 分 30 秒」のように言葉で読み上げ、「KB/s」のような文字では読みません。画面には短い表記のまま表示されます。</string>
     <string name="setting_flash_mention">メンションで画面を点滅</string>
@@ -260,6 +264,7 @@
     <string name="setting_speech_time">時刻を読み上げる</string>
     <string name="speech_time_before">メッセージの前</string>
     <string name="speech_time_after">メッセージの後</string>
+    <string name="speech_time_off">読まない</string>
     <string name="setting_speech_strip_brackets">括弧を省く</string>
     <string name="setting_speech_strip_brackets_desc">時刻とニックの周りの括弧を省きます。スクリーンリーダーが句読点を読む場合、オフにすると読み上げられます。</string>
     <string name="setting_speech_template">カスタム形式（詳細）</string>

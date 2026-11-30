@@ -1673,8 +1673,8 @@ internal fun IrcViewModel.speechFor(
     unencrypted: Boolean = false,
 ): String {
     val s = _state.value.settings
-    // The time is read only while the chat shows it, and not in brief wording.
-    val timePlace = if (s.showTimestamps && !s.speechBrief) s.speechTime else SpeechTime.OFF
+    // The time is read only while the chat shows it, where Read the time says.
+    val timePlace = if (s.showTimestamps) s.speechTime else SpeechTime.OFF
     val time = if (timePlace != SpeechTime.OFF || "{time}" in s.speechTemplate) {
         val format = runCatching { java.text.SimpleDateFormat(s.timestampFormat, java.util.Locale.getDefault()) }
             .getOrElse { java.text.SimpleDateFormat("HH:mm:ss", java.util.Locale.getDefault()) }

@@ -36,6 +36,10 @@
     <string name="kit_needed">Szükséges: %1$s.</string>
     <string name="kit_field_problem">%1$s: %2$s</string>
     <string name="kit_turn_on_first">Előbb kapcsold be ezt: „%1$s”.</string>
+    <string name="kit_turn_on_first_in">Előbb kapcsold be ezt: „%1$s” (%2$s).</string>
+    <string name="kit_turn_on_either">Előbb kapcsold be ezt: „%1$s” vagy „%2$s”.</string>
+    <string name="kit_not_used_while_filled">Nincs használatban, amíg ez ki van töltve: „%1$s”.</string>
+    <string name="kit_choose_first">Előbb válaszd ezt: „%2$s” itt: „%1$s”.</string>
     <string name="save">Mentés</string>
     <string name="delete">Törlés</string>
     <string name="close">Bezár</string>
@@ -192,7 +196,7 @@
     <string name="setting_typing_alert">Valaki gépel</string>
     <string name="setting_typing_alert_desc">Amikor valaki privát beszélgetésben írni kezd neked, amíg a Heydrun nyitva van. Csak néhány szerver és alkalmazás küldi ezt. Minden beszélgetés, a csatornák is, a saját beállításaiban választhat.</string>
     <string name="setting_speech_brief">Tömör megfogalmazás</string>
-    <string name="setting_speech_brief_desc">Rövidebb üzenetek Braille-kijelzőhöz és beszédhez: idő, „37 / 400” és user@host nélkül a belépéseknél, kilépéseknél. A képernyő továbbra is mutatja őket.</string>
+    <string name="setting_speech_brief_desc">Rövidebb üzenetek Braille-kijelzőhöz és beszédhez: „37 / 400” és user@host nélkül a belépéseknél, kilépéseknél. A képernyő továbbra is mutatja őket.</string>
     <string name="setting_units_in_full">Mértékegységek teljes kiolvasása</string>
     <string name="setting_units_in_full_desc">A fájlátvitelek mérete, sebessége és ideje szavakkal hangzik el, például „823 kilobájt másodpercenként” és „4 perc 30 másodperc”, nem betűkként, mint a „KB/s”. A képernyőn továbbra is a rövid alak látszik.</string>
     <string name="setting_flash_mention">Villanás említéskor</string>
@@ -260,6 +264,7 @@
     <string name="setting_speech_time">Idő felolvasása</string>
     <string name="speech_time_before">Az üzenet előtt</string>
     <string name="speech_time_after">Az üzenet után</string>
+    <string name="speech_time_off">Ne olvassa fel</string>
     <string name="setting_speech_strip_brackets">Zárójelek elhagyása</string>
     <string name="setting_speech_strip_brackets_desc">Elhagyja a zárójeleket az idő és a név körül. Kapcsolja ki, hogy hallja őket, ha a képernyőolvasó felolvassa az írásjeleket.</string>
     <string name="setting_speech_template">Egyéni formátum (haladó)</string>

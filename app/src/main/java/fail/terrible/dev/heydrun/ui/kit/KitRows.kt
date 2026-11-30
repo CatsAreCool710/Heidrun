@@ -166,12 +166,18 @@ internal fun <T> ChoicePicker(
     modifier: Modifier = Modifier,
     shown: String? = null,
     tvFirstFocus: Boolean = false,
+    enabled: Boolean = true,
+    disabledReason: String? = null,
     onPick: (T) -> Unit,
-) = AnnotatedChoicePicker(label, choices.map { it.first to androidx.compose.ui.text.AnnotatedString(it.second) }, current, modifier, shown, null, tvFirstFocus, onPick)
+) = AnnotatedChoicePicker(
+    label, choices.map { it.first to androidx.compose.ui.text.AnnotatedString(it.second) }, current, modifier, shown, null, tvFirstFocus,
+    enabled = enabled, disabledReason = disabledReason, onPick = onPick,
+)
 
 /**
  * [ChoicePicker] whose labels carry spans, such as each language's name read in that language.
  * [spoken] is what a screen reader says for the field's value, when it differs from [shown].
+ * Not [enabled], it's greyed out and says why, [disabledReason], under it and with its value.
  */
 @OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
@@ -183,20 +189,26 @@ internal fun <T> AnnotatedChoicePicker(
     shown: String? = null,
     spoken: androidx.compose.ui.text.AnnotatedString? = null,
     tvFirstFocus: Boolean = false,
+    enabled: Boolean = true,
+    disabledReason: String? = null,
     onPick: (T) -> Unit,
 ) {
     var expanded by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(false) }
+    if (!enabled) expanded = false
     val currentLabel = choices.firstOrNull { it.first == current }?.second
     val currentText = shown ?: currentLabel?.text.orEmpty()
-    androidx.compose.material3.ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = !expanded }) {
-        val semantics = if (spoken != null) Modifier.dropdownSemantics(label, spoken, expanded) { expanded = !expanded }
-        else Modifier.dropdownSemantics(label, currentText, expanded) { expanded = !expanded }
+    val why = disabledReason.takeIf { !enabled }
+    androidx.compose.material3.ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { if (enabled) expanded = !expanded }) {
+        val semantics = if (spoken != null) Modifier.dropdownSemantics(label, spoken, expanded, why) { expanded = !expanded }
+        else Modifier.dropdownSemantics(label, currentText, expanded, why) { expanded = !expanded }
         androidx.compose.foundation.layout.Box(modifier.then(semantics)) {
             androidx.compose.material3.OutlinedTextField(
                 value = currentText,
                 onValueChange = {},
                 readOnly = true,
+                enabled = enabled,
                 label = { Text(label) },
+                supportingText = why?.let { w -> { Text(w) } },
                 // The arrow shows it opens a list; screen readers hear that from the drop-down role.
                 trailingIcon = { androidx.compose.material3.ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
                 modifier = Modifier
@@ -205,7 +217,7 @@ internal fun <T> AnnotatedChoicePicker(
                     .focusHighlight(RoundedCornerShape(4.dp))
                     // The anchor opens its menu from a tap detector, so a remote or keyboard
                     // select toggles it here.
-                    .dpadActivate { expanded = !expanded }
+                    .dpadActivate { if (enabled) expanded = !expanded }
                     .menuAnchor(androidx.compose.material3.ExposedDropdownMenuAnchorType.PrimaryNotEditable)
             )
         }

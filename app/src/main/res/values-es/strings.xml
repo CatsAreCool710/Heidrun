@@ -2799,6 +2799,9 @@
     <string name="np_every_track">Cada pista</string>
     <string name="channel_settings_announce_np">Anunciar lo que suena</string>
     <string name="channel_settings_announce_np_desc">Decir aquí lo que suena al cambiar de pista, con tu formato de /np. Cuándo y con qué frecuencia se ajusta en Ajustes, IRC.</string>
+    <string name="channel_settings_history">Historial guardado</string>
+    <string name="channel_history_always">Guardar siempre esta conversación</string>
+    <string name="channel_history_never">No guardar nunca esta conversación</string>
     <string name="np_auto_on">Esta conversación ahora anuncia lo que suena.</string>
     <string name="np_auto_off">Esta conversación ya no anuncia lo que suena.</string>
     <string name="perm_np_title">Reproduciendo ahora (opcional)</string>

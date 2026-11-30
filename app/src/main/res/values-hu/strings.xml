@@ -2799,6 +2799,9 @@
     <string name="np_every_track">Minden szám</string>
     <string name="channel_settings_announce_np">Annak bejelentése, ami szól</string>
     <string name="channel_settings_announce_np_desc">Itt elmondja, ami szól, amikor a szám vált, a /np formátumoddal. Hogy mikor és milyen gyakran, a Beállítások, IRC alatt állítható.</string>
+    <string name="channel_settings_history">Megőrzött előzmények</string>
+    <string name="channel_history_always">Ezt a beszélgetést mindig megőrzi</string>
+    <string name="channel_history_never">Ezt a beszélgetést soha nem őrzi meg</string>
     <string name="np_auto_on">Ez a beszélgetés mostantól bejelenti, ami szól.</string>
     <string name="np_auto_off">Ez a beszélgetés már nem jelenti be, ami szól.</string>
     <string name="perm_np_title">Most szól (nem kötelező)</string>

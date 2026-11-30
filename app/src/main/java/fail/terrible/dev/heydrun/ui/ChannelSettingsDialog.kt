@@ -89,6 +89,7 @@ fun ChannelSettingsDialog(
     var pinned by remember { mutableStateOf(prefs.pinned) }
     var notifyAll by remember { mutableStateOf(prefs.notifyAll) }
     var announceNp by remember { mutableStateOf(prefs.announceNowPlaying) }
+    var history by remember { mutableStateOf(prefs.history) }
 
     // From the stored settings, so what this dialog doesn't show, such as a pin's place, is kept.
     fun current() = prefs.copy(
@@ -101,6 +102,7 @@ fun ChannelSettingsDialog(
         pinned = pinned,
         notifyAll = notifyAll,
         announceNowPlaying = announceNp,
+        history = history,
     )
 
     KitDialog(
@@ -142,6 +144,18 @@ fun ChannelSettingsDialog(
         }
         SwitchRow(stringResource(R.string.channel_settings_announce_np), announceNp, { announceNp = it },
             description = stringResource(R.string.channel_settings_announce_np_desc))
+        // Whether this conversation is kept to scroll back through, whatever Keep history says.
+        HorizontalDivider()
+        Heading(stringResource(R.string.channel_settings_history))
+        RadioGroup(
+            listOf(
+                Choice(null, stringResource(R.string.speech_follow)),
+                Choice(true, stringResource(R.string.channel_history_always)),
+                Choice(false, stringResource(R.string.channel_history_never)),
+            ),
+            history,
+            onSelect = { history = it },
+        )
         // What this conversation reads aloud, whatever the app-wide setting.
         HorizontalDivider()
         Heading(stringResource(R.string.channel_settings_speech))

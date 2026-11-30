@@ -2799,6 +2799,9 @@
     <string name="np_every_track">Каждый трек</string>
     <string name="channel_settings_announce_np">Объявлять, что играет</string>
     <string name="channel_settings_announce_np_desc">Говорить здесь, что играет, при смене трека, в вашем формате /np. Когда и как часто, задаётся в «Настройки», IRC.</string>
+    <string name="channel_settings_history">Сохранённая история</string>
+    <string name="channel_history_always">Всегда сохранять эту беседу</string>
+    <string name="channel_history_never">Никогда не сохранять эту беседу</string>
     <string name="np_auto_on">Этот разговор теперь объявляет, что играет.</string>
     <string name="np_auto_off">Этот разговор больше не объявляет, что играет.</string>
     <string name="perm_np_title">Сейчас играет (необязательно)</string>

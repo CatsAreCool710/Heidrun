@@ -2799,6 +2799,9 @@
     <string name="np_every_track">Każdy utwór</string>
     <string name="channel_settings_announce_np">Ogłaszaj, co gra</string>
     <string name="channel_settings_announce_np_desc">Podawaj tu, co gra, przy zmianie utworu, w twoim formacie /np. Kiedy i jak często, ustawisz w Ustawienia, IRC.</string>
+    <string name="channel_settings_history">Zachowana historia</string>
+    <string name="channel_history_always">Zawsze zachowuj tę rozmowę</string>
+    <string name="channel_history_never">Nigdy nie zachowuj tej rozmowy</string>
     <string name="np_auto_on">Ta rozmowa ogłasza teraz, co gra.</string>
     <string name="np_auto_off">Ta rozmowa już nie ogłasza, co gra.</string>
     <string name="perm_np_title">Teraz odtwarzane (opcjonalnie)</string>

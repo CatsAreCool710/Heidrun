@@ -2799,6 +2799,9 @@
     <string name="np_every_track">매 곡</string>
     <string name="channel_settings_announce_np">재생 중인 곡 알리기</string>
     <string name="channel_settings_announce_np_desc">곡이 바뀌면 여기서 /np 형식으로 재생 중인 곡을 알립니다. 언제, 얼마나 자주는 설정, IRC에서 정합니다.</string>
+    <string name="channel_settings_history">보관된 기록</string>
+    <string name="channel_history_always">이 대화 항상 보관</string>
+    <string name="channel_history_never">이 대화 보관하지 않기</string>
     <string name="np_auto_on">이 대화에서 이제 재생 중인 곡을 알립니다.</string>
     <string name="np_auto_off">이 대화에서 더 이상 재생 중인 곡을 알리지 않습니다.</string>
     <string name="perm_np_title">지금 재생 중(선택)</string>

@@ -117,7 +117,7 @@ internal val IRC_COMMANDS = listOf(
     IrcCommand("close", "/close", R.string.cmd_close),
     IrcCommand("set", "/set [name] [value] | -default <name>", R.string.cmd_set),
     IrcCommand("toggle", "/toggle <name> [on|off]", R.string.cmd_toggle),
-    IrcCommand("chanset", "/chanset [speech|mute|highlight|typing|pin] [value]", R.string.cmd_chanset),
+    IrcCommand("chanset", "/chanset [speech|mute|highlight|typing|pin|history] [value]", R.string.cmd_chanset),
     IrcCommand("pin", "/pin [up | down]", R.string.cmd_pin),
     IrcCommand("unpin", "/unpin", R.string.cmd_unpin),
     IrcCommand("window", "/window <number> | <name> | next | prev | list | close", R.string.cmd_window),

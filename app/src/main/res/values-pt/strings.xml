@@ -2799,6 +2799,9 @@
     <string name="np_every_track">Cada faixa</string>
     <string name="channel_settings_announce_np">Anunciar o que está a tocar</string>
     <string name="channel_settings_announce_np_desc">Dizer aqui o que está a tocar quando a faixa muda, com o seu formato do /np. Quando e com que frequência define-se em Definições, IRC.</string>
+    <string name="channel_settings_history">Histórico guardado</string>
+    <string name="channel_history_always">Guardar sempre esta conversa</string>
+    <string name="channel_history_never">Nunca guardar esta conversa</string>
     <string name="np_auto_on">Esta conversa passa a anunciar o que está a tocar.</string>
     <string name="np_auto_off">Esta conversa deixa de anunciar o que está a tocar.</string>
     <string name="perm_np_title">Tocando agora (opcional)</string>

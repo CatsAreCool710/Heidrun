@@ -2789,6 +2789,9 @@
     <string name="np_every_track">Every track</string>
     <string name="channel_settings_announce_np">Announce what\'s playing</string>
     <string name="channel_settings_announce_np_desc">Say here what\'s playing when the track changes, through your /np format. When, and how often, is set in Settings, IRC.</string>
+    <string name="channel_settings_history">Kept history</string>
+    <string name="channel_history_always">Always keep this conversation</string>
+    <string name="channel_history_never">Never keep this conversation</string>
     <string name="np_auto_on">This buffer now announces what\'s playing.</string>
     <string name="np_auto_off">This buffer no longer announces what\'s playing.</string>
     <string name="perm_np_title">Now playing (optional)</string>

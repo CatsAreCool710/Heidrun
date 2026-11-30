@@ -2799,6 +2799,9 @@
     <string name="np_every_track">Ogni brano</string>
     <string name="channel_settings_announce_np">Annuncia cosa suona</string>
     <string name="channel_settings_announce_np_desc">Dire qui cosa suona quando il brano cambia, con il tuo formato /np. Quando e ogni quanto si imposta in Impostazioni, IRC.</string>
+    <string name="channel_settings_history">Cronologia conservata</string>
+    <string name="channel_history_always">Conserva sempre questa conversazione</string>
+    <string name="channel_history_never">Non conservare mai questa conversazione</string>
     <string name="np_auto_on">Questa conversazione ora annuncia cosa suona.</string>
     <string name="np_auto_off">Questa conversazione non annuncia più cosa suona.</string>
     <string name="perm_np_title">In riproduzione (facoltativo)</string>

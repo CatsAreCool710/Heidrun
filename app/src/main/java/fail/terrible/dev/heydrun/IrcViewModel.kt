@@ -1165,7 +1165,7 @@ class IrcViewModel(
                     }.getOrDefault(emptyList<LogSearchHit>() to false)
                 }
                 // The kept history too, less what the logs found already.
-                val kept = if (!st.settings.keepHistory) emptyList() else searchKeptHistory(
+                val kept = searchKeptHistory(
                     query,
                     netId.takeIf { scope != LogSearchScope.ALL && it.isNotBlank() },
                     bufName.takeIf { scope == LogSearchScope.BUFFER && it.isNotBlank() },

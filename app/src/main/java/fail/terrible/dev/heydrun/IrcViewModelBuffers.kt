@@ -565,7 +565,7 @@ internal fun IrcViewModel.ensureBuffer(key: String) {
             // (SAF permission lost after a restore, a partly corrupted file). A failure only
             // means no scrollback preload.
             // With Keep history on, the kept lines, as they were shown; otherwise the log's.
-            val kept = if (!st.settings.keepHistory) null else try {
+            val kept = if (!keepsHistory(key)) null else try {
                 withContext(historyLane) { history.lines(netId, bufferName, maxLines, { nextUiMsgId.getAndIncrement() }, messagesOnly = st.settings.historyMessagesOnly) }
             } catch (t: Throwable) {
                 android.util.Log.w("IrcViewModel", "Scrollback preload failed for $key", t)
@@ -632,7 +632,7 @@ internal fun IrcViewModel.ensureBuffer(key: String) {
                     // The divider closes the block, so it goes on the end of what was added.
                     val alreadyDivided = merged.log.messages.any { it.isSessionDivider }
                     val withDivider =
-                        if ((st.settings.loggingEnabled || st.settings.keepHistory) && !alreadyDivided) {
+                        if ((st.settings.loggingEnabled || keepsHistory(liveKey)) && !alreadyDivided) {
                             merged.log.insertDividerAt(
                                 merged.at + merged.added,
                                 scrollbackDivider(newestLogged),
@@ -1412,7 +1412,7 @@ internal fun IrcViewModel.append(
 
     // Kept history: what was shown, live or replayed, but not our own notes such as command
     // results, nor a line still waiting to go out.
-    if (logged && !pending && st.settings.keepHistory && !(isLocal && from == null) &&
+    if (logged && !pending && keepsHistory(bufferKey) && !(isLocal && from == null) &&
         !isPseudoBuffer(splitKey(bufferKey).second) && mayShareDecrypted(encryption, st.settings.logEncrypted)
     ) {
         keepInHistory(bufferKey, msg, isFromMe, event = presence != null || speechKind in HISTORY_EVENT_KINDS)

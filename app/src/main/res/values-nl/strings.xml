@@ -2799,6 +2799,9 @@
     <string name="np_every_track">Elk nummer</string>
     <string name="channel_settings_announce_np">Melden wat er speelt</string>
     <string name="channel_settings_announce_np_desc">Hier zeggen wat er speelt als het nummer wisselt, in je /np-formaat. Wanneer en hoe vaak stel je in bij Instellingen, IRC.</string>
+    <string name="channel_settings_history">Bewaarde geschiedenis</string>
+    <string name="channel_history_always">Dit gesprek altijd bewaren</string>
+    <string name="channel_history_never">Dit gesprek nooit bewaren</string>
     <string name="np_auto_on">Dit gesprek meldt nu wat er speelt.</string>
     <string name="np_auto_off">Dit gesprek meldt niet meer wat er speelt.</string>
     <string name="perm_np_title">Nu aan het spelen (optioneel)</string>

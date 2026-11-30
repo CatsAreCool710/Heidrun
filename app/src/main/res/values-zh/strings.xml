@@ -2799,6 +2799,9 @@
     <string name="np_every_track">每首</string>
     <string name="channel_settings_announce_np">公布正在播放</string>
     <string name="channel_settings_announce_np_desc">曲目切换时，在这里以你的 /np 格式说出正在播放的内容。时机和频率在设置的 IRC 中设置。</string>
+    <string name="channel_settings_history">保存的历史</string>
+    <string name="channel_history_always">始终保存此对话</string>
+    <string name="channel_history_never">从不保存此对话</string>
     <string name="np_auto_on">此对话现在会公布正在播放的内容。</string>
     <string name="np_auto_off">此对话不再公布正在播放的内容。</string>
     <string name="perm_np_title">正在播放（可选）</string>

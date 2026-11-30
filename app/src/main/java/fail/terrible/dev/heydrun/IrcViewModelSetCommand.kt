@@ -157,18 +157,20 @@ private fun IrcViewModel.setScriptOptionCommand(name: String, value: String, tog
     say("$shownName = ${optionShown(now)}")
 }
 
-/** /chanset [name [value]] for the conversation in [bufferKey]: speech, mute, highlight, typing, pin. */
+/** /chanset [name [value]] for the conversation in [bufferKey]: speech, mute, highlight, typing, pin, history. */
 internal fun IrcViewModel.chansetCommand(bufferKey: String, args: String, say: (String) -> Unit) {
     val p = channelPrefsFor(bufferKey)
     val name = args.trim().substringBefore(' ').lowercase()
     val value = args.trim().substringAfter(' ', "").trim()
     fun speechShown() = p.speech?.name ?: "DEFAULT"
+    fun historyShown() = p.history?.let { shown(it) } ?: "DEFAULT"
     fun showAll() {
         say("speech = ${speechShown()}")
         say("mute = ${shown(p.muted)}")
         say("highlight = ${p.highlightWords.joinToString(" ")}")
         say("typing = ${p.typing?.name ?: "DEFAULT"}")
         say("pin = ${shown(p.pinned)}")
+        say("history = ${historyShown()}")
     }
     when (name) {
         "" -> showAll()
@@ -215,6 +217,13 @@ internal fun IrcViewModel.chansetCommand(bufferKey: String, args: String, say: (
             val on = parseBool(value) ?: run { say(appContext.getString(R.string.set_bad_value, value, "pin")); return }
             setChannelPrefs(bufferKey, p.copy(pinned = on))
             say("pin = ${shown(on)}")
+        }
+        "history" -> {
+            if (value.isEmpty()) { say("history = ${historyShown()}"); return }
+            val h = if (value.equals("default", true)) null
+                else parseBool(value) ?: run { say(appContext.getString(R.string.set_bad_value, value, "history")); return }
+            setChannelPrefs(bufferKey, p.copy(history = h))
+            say("history = ${h?.let { shown(it) } ?: "DEFAULT"}")
         }
         else -> say(appContext.getString(R.string.set_unknown, name))
     }

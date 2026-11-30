@@ -143,6 +143,26 @@ class VmHistoryTest : VmTest() {
     }
 
     @Test
+    fun aConversationCanBeLeftOutOrKeptAlone() {
+        val h = app { copy(keepHistory = true) }
+        h.join("#busy", "bob")
+        h.join("#mine", "bob")
+        h.vm.sendInput("/chanset history off", h.vm.bufKey(h.netId, "#busy"))
+        h.hear(":bob!b@h PRIVMSG #busy :noise")
+        h.hear(":bob!b@h PRIVMSG #mine :kept")
+        h.waitFor { h.kept("#mine").contains("kept") }
+        assertTrue(h.kept("#busy").none { it == "noise" })
+
+        // With Keep history off, only the conversations chosen are kept.
+        h.vm.updateSettings { copy(keepHistory = false) }
+        h.vm.sendInput("/chanset history on", h.vm.bufKey(h.netId, "#mine"))
+        h.hear(":bob!b@h PRIVMSG #mine :still kept")
+        h.hear(":bob!b@h PRIVMSG #busy :not kept")
+        h.waitFor { h.kept("#mine").contains("still kept") }
+        assertTrue(h.kept("#busy").none { it == "not kept" })
+    }
+
+    @Test
     fun commandResultsAndTheServerBufferAreNotKept() {
         val h = app { copy(keepHistory = true) }
         h.hear(":srv NOTICE me :server says hi")

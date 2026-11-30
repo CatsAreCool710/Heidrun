@@ -118,7 +118,7 @@ internal fun IrcViewModel.applyReaction(bufKey: String, r: PendingReaction): Rea
         )))
     }
     // The kept copy follows, so it has them after a restart too.
-    if (result == ReactionResult.ATTACHED && _state.value.settings.keepHistory) {
+    if (result == ReactionResult.ATTACHED && keepsHistory(bufKey)) {
         val now = _state.value.buffers[bufKey]?.messages?.lastOrNull { it.msgId == parentId }?.reactions.orEmpty()
         val (netId, name) = splitKey(bufKey)
         viewModelScope.launch(historyLane) { runCatching { history.setReactions(netId, name, parentId, now) } }
@@ -461,7 +461,7 @@ fun IrcViewModel.loadOlderHistory(key: String) {
     if (isPseudoBuffer(bufferName) || isDccChatBufferName(bufferName)) return
     // Kept history first: it's there at once, even with no connection. The server is asked
     // once nothing older is kept.
-    if (st.settings.keepHistory && key !in keptHistoryDone) return loadOlderKept(key)
+    if (keepsHistory(key) && key !in keptHistoryDone) return loadOlderKept(key)
     val rt = runtimes[netId] ?: return
     if (!rt.client.supportsChatHistory()) return
 
@@ -605,12 +605,16 @@ internal suspend fun IrcViewModel.searchKeptHistory(query: LogSearch.Query, netI
     }.take(limit)
 }
 
+/** True when [key]'s history is kept: as its own setting says, or as Keep history does. */
+internal fun IrcViewModel.keepsHistory(key: String): Boolean =
+    channelPrefsFor(key).history ?: _state.value.settings.keepHistory
+
 /** True when [key] has older lines to offer: kept on the phone, or from a server that keeps them. */
 fun IrcViewModel.canLoadOlder(key: String?): Boolean {
     if (key == null) return false
     val bufferName = splitKey(key).second
     if (isPseudoBuffer(bufferName) || isDccChatBufferName(bufferName)) return false
-    return (_state.value.settings.keepHistory && key !in keptHistoryDone) || supportsChatHistory(key)
+    return (keepsHistory(key) && key !in keptHistoryDone) || supportsChatHistory(key)
 }
 
 fun IrcViewModel.supportsChatHistory(key: String?): Boolean {

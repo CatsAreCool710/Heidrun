@@ -20,8 +20,10 @@ own shows them as switches under it, once it's on.
 
 When a newer version is in the catalogue, Browse scripts offers **Update**. If you've edited the
 script since you installed it, the button says the update replaces your edits. A script of your own
-with the same name as one in the catalogue is never replaced. A script taken out of the catalogue is
-listed with the reason, so you can decide whether to keep it.
+with the same name as one in the catalogue is never replaced. A script taken out of the catalogue says so,
+with the reason, both in Browse scripts and under it on the Scripts screen, so you can decide whether
+to keep it. For that, the Scripts screen reads the catalogue once when it opens, if you have a script from
+it; with none, nothing is fetched until you open Browse scripts.
 
 ## Repositories
 

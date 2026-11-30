@@ -122,6 +122,12 @@ fun ScriptsScreen(
 ) {
     var pasting by remember { mutableStateOf(false) }
     var browsing by remember { mutableStateOf(false) }
+    // With scripts from a catalogue installed, its list is read once on opening, so a script it
+    // has taken out says so here, and updates are seen. Nothing is fetched without one.
+    val fromCatalogue = state.scripts.any { it.catalogueVersion != null }
+    androidx.compose.runtime.LaunchedEffect(fromCatalogue) {
+        if (fromCatalogue && catalogue.scripts.isEmpty() && catalogue.removed.isEmpty() && !catalogue.loading) onBrowse()
+    }
 
     // Browse scripts, which reads the catalogues only once it's opened.
     if (browsing) {
@@ -180,7 +186,8 @@ fun ScriptsScreen(
                 } else {
                     items(state.scripts, key = { it.name }) { s ->
                         Box(Modifier.padding(horizontal = 12.dp)) {
-                            ScriptRow(s, onToggle, onRemove, onEdit = { editingName = it }, onOption = onOption, onOptionValue = onOptionValue)
+                            ScriptRow(s, onToggle, onRemove, onEdit = { editingName = it }, onOption = onOption, onOptionValue = onOptionValue,
+                                takenOut = catalogue.removed.firstOrNull { r -> s.catalogueVersion != null && "${r.name}.hex" == s.name })
                         }
                     }
                 }
@@ -254,6 +261,8 @@ private fun ScriptRow(
     onEdit: (String) -> Unit = {},
     onOption: (String, String, Boolean) -> Unit = { _, _, _ -> },
     onOptionValue: (String, String, String) -> Unit = { _, _, _ -> },
+    /** Why the catalogue it came from has taken it out, if it has. */
+    takenOut: fail.terrible.dev.heydrun.CatalogueRemoved? = null,
 ) {
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(12.dp)) {
@@ -269,6 +278,14 @@ private fun ScriptRow(
                     }
                     Spacer(Modifier.height(4.dp))
                     StatusPill(s)
+                    // Read with the switch, as Browse scripts says it: taken out, by whom, and why.
+                    takenOut?.let { r ->
+                        Text(
+                            stringResource(R.string.catalogue_removed_line, r.name, r.repo.name, r.reason),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = if (r.critical) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
                 },
             )
             // Its own options, as its header offers them, while it's on.

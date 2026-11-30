@@ -783,6 +783,9 @@
     <string name="network_port">Port</string>
     <string name="network_allow_invalid_certs">Érvénytelen tanúsítványok jóváhagyása</string>
     <string name="network_pinned_cert_label">Rögzített tanúsítvány ujjlenyomatai (TOFU)</string>
+    <string name="network_first_cert_label">Elfogadandó tanúsítvány</string>
+    <string name="network_first_cert_desc">Az első kapcsolódás a bejelentkezés előtt leállt. Ellenőrizd ezt az ujjlenyomatot a szerver üzemeltetőjével; elfogadása után újra kapcsolódik, és a későbbi kapcsolatoknak ugyanezt a tanúsítványt kell mutatniuk.</string>
+    <string name="network_trust_first_cert">Tanúsítvány elfogadása</string>
     <string name="network_pinned_cert_dormant">A TOFU rögzítés csak akkor lép életbe, ha az \"Érvénytelen tanúsítványok jóváhagyása\" be van kapcsolva. Az alábbi ujjlenyomatok referenciaként szolgálnak; a jelenlegi kapcsolatot a rendszer hitelesítésszolgáltatói lánca ellenőrzi.</string>
     <string name="network_reset_pinned_cert">Visszaállítás &amp; újrarögzítés (mindent töröl)</string>
     <string name="network_sts_active_label">STS házirend aktív</string>
@@ -1835,6 +1838,7 @@
     <string name="core_nick_erroneous_give_up">A szerver a(z) %1$s nicknevet sem fogadja el. Módosítsd a nicknevet a hálózat beállításaiban.</string>
     <string name="core_nick_taken">A(z) %1$s nicknév már foglalt.</string>
     <string name="core_netsplit">%1$s%2$s — érintett: %3$s</string>
+    <string name="core_disconnect_tls_unconfirmed">Leállítva: a szerver tanúsítványa még nincs elfogadva</string>
     <string name="core_fish_ecb_refused">[Nem látható: titkosított üzenet a FiSH régi ECB módjában. Olvasásukhoz kapcsold be a „FiSH-üzenetek olvasása a régi ECB módban” beállítást a Beállítások, Adatvédelem alatt.]</string>
     <string name="core_whois_is">%1$s: %2$s</string>
     <string name="core_whois_using">%1$s szervere: %2$s</string>
@@ -1920,6 +1924,7 @@
     <string name="vm_halted_tls">Az automatikus újracsatlakozás leállt: a TLS hiba valószínűleg nem oldódik meg magától. Módosítsd a tanúsítványokra vonatkozó bizalmi beállításokat, majd csatlakozz újra kézzel.</string>
     <string name="vm_halted_unreachable">Az automatikus újracsatlakozás leállt: a kiszolgáló nem érhető el (a gépnév nem oldható fel, vagy a port zárva van). Ellenőrizd a kiszolgálót és a portot a Hálózati beállításokban, majd csatlakozz újra kézzel.</string>
     <string name="vm_tls_tofu_pinned">TLS: A tanúsítvány ujjlenyomata megtanulva és rögzítve (TOFU). A további kapcsolatok ezt fogják ellenőrizni: %1$s</string>
+    <string name="vm_cert_first_seen">Első kapcsolódás egy szerverhez, amelynek tanúsítványát nem ellenőrzi: a bejelentkezés előtt leállt, így jelszó nem ment el. A tanúsítvány ujjlenyomata: %1$s. Ellenőrizd a szerver üzemeltetőjével, majd nyisd meg a hálózat beállításait, és válaszd a Tanúsítvány elfogadása lehetőséget.</string>
     <string name="vm_cert_hostname_mismatch">A tanúsítvány gépneve nem egyezik! Kapcsolódás ide: %1$s, de a tanúsítványt erre állították ki: %2$s - A kapcsolat elutasítva. Az automatikus újracsatlakozás leállt. Ha ez a kívánt szerver, és csak rosszul beállított vagy régi tanúsítványa van, nyisd meg a hálózat beállításait, és koppints a „Tanúsítványnevek elfogadása” gombra. Ha erre nem számítottál, ne fogadd el: lehet, hogy valaki lehallgatja a kapcsolatot.</string>
 
     <!-- IrcViewModel DCC/bouncer/channel status -->

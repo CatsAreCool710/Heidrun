@@ -301,16 +301,15 @@ internal fun IrcClient.openSocket(): Socket {
                 )
             }
         } else {
-            // Learning path: best-effort. Only reached when allowInvalidCerts is on AND
-            // no pin is stored yet - exactly the "first connect to a self-signed bouncer"
-            // case TOFU is designed for.
-            runCatching {
-                val peerCerts = ss.session.peerCertificates
-                val leaf = peerCerts.firstOrNull() as? java.security.cert.X509Certificate
-                if (leaf != null) {
-                    learnedFingerprint = computeFingerprintSha256(leaf)
-                }
-            }
+            // First sight of a server whose certificate isn't checked (allowInvalidCerts, no pin
+            // yet): nothing is sent, not the server password, SASL or NickServ, until the user
+            // has seen its fingerprint and trusted it. The connection ends here.
+            val fp = runCatching {
+                (ss.session.peerCertificates.firstOrNull() as? java.security.cert.X509Certificate)?.let(::computeFingerprintSha256)
+            }.getOrNull()
+            runCatching { ss.close() }
+            runCatching { rawSocket.close() }
+            throw TlsFingerprintUnconfirmedException(fp ?: "")
         }
 
         // Capture basic session info for UI (cipher/protocol/cert subject).
@@ -514,6 +513,10 @@ private class InsecureTrustManager : X509TrustManager {
  * them to the user via [IrcEvent.TlsFingerprintChanged]. This is a distinct type (not a
  * plain IOException) so the flow can recognise it without string-matching the message.
  */
+/** A first connection to a server whose certificate isn't checked, stopped until its [actual] fingerprint is trusted. */
+internal class TlsFingerprintUnconfirmedException(val actual: String) :
+    java.io.IOException("TLS certificate not yet trusted: $actual")
+
 internal class TlsFingerprintMismatchException(
     val stored: String,
     val actual: String,

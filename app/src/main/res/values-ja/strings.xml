@@ -783,6 +783,9 @@
     <string name="network_port">ポート</string>
     <string name="network_allow_invalid_certs">無効な証明書を許可</string>
     <string name="network_pinned_cert_label">ピン留めされた証明書のフィンガープリント (TOFU)</string>
+    <string name="network_first_cert_label">信頼する証明書</string>
+    <string name="network_first_cert_desc">初回の接続はログイン前に止めました。このフィンガープリントをサーバーの管理者に確認してください。信頼すると接続し直し、以後の接続は同じ証明書でなければなりません。</string>
+    <string name="network_trust_first_cert">この証明書を信頼</string>
     <string name="network_pinned_cert_dormant">休止中 — TOFU ピン留めは「無効な証明書を許可」がオンのときのみ有効になります。下記のフィンガープリントは参照用に保持されており、現在の接続はシステム CA チェーンで検証されます。</string>
     <string name="network_reset_pinned_cert">リセットして再ピン留め (すべてクリア)</string>
     <string name="network_sts_active_label">STSポリシー有効</string>
@@ -1835,6 +1838,7 @@
     <string name="core_nick_erroneous_give_up">サーバーはニックネーム %1$s も受け付けません。このネットワークの設定でニックネームを変更してください。</string>
     <string name="core_nick_taken">ニックネーム %1$s は既に使われています。</string>
     <string name="core_netsplit">%1$s%2$s — 影響: %3$s</string>
+    <string name="core_disconnect_tls_unconfirmed">停止: サーバーの証明書をまだ信頼していません</string>
     <string name="core_fish_ecb_refused">[非表示: FiSH の古い ECB モードで暗号化されたメッセージ。読むには、設定のプライバシーで「古い ECB モードの FiSH メッセージを読む」をオンにしてください。]</string>
     <string name="core_whois_is">%1$s は %2$s</string>
     <string name="core_whois_using">%1$s のサーバー: %2$s</string>
@@ -1920,6 +1924,7 @@
     <string name="vm_halted_tls">自動再接続を停止しました: TLS のエラーは自然には解消しません。証明書の信頼設定を調整してから手動で再接続してください。</string>
     <string name="vm_halted_unreachable">自動再接続を停止しました: サーバーに到達できません (ホスト名が解決できないか、ポートが閉じています)。ネットワーク設定でホストとポートを確認してから手動で再接続してください。</string>
     <string name="vm_tls_tofu_pinned">TLS: 証明書のフィンガープリントを記録してピン留めしました (TOFU)。今後の接続では次を検証します: %1$s</string>
+    <string name="vm_cert_first_seen">証明書を検査しないサーバーへの初回接続です。ログイン前に止めたため、パスワードは送っていません。証明書のフィンガープリントは %1$s です。サーバーの管理者に確認してから、このネットワークの設定を開き「この証明書を信頼」を選んでください。</string>
     <string name="vm_cert_hostname_mismatch">証明書のホスト名が一致しません！ %1$s に接続しましたが、証明書の発行先は %2$s です - 接続を拒否しました。自動再接続を停止しました。目的のサーバーで、証明書の設定ミスや古い証明書が原因なだけであれば、ネットワーク設定を開いて「これらの証明書名を信頼する」をタップしてください。心当たりがない場合は受け入れないでください: 誰かが接続を傍受している可能性があります。</string>
 
     <!-- IrcViewModel DCC/bouncer/channel status -->

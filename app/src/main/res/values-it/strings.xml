@@ -783,6 +783,9 @@
     <string name="network_port">Porta</string>
     <string name="network_allow_invalid_certs">Consenti certificati non validi</string>
     <string name="network_pinned_cert_label">Impronte certificati fissati (TOFU)</string>
+    <string name="network_first_cert_label">Certificato da accettare</string>
+    <string name="network_first_cert_desc">La prima connessione si è fermata prima dell’accesso. Verifica questa impronta con chi gestisce il server; fidarsi riconnette, e le connessioni successive dovranno mostrare lo stesso certificato.</string>
+    <string name="network_trust_first_cert">Fidati di questo certificato</string>
     <string name="network_pinned_cert_dormant">Inattivo — il pinning TOFU si attiva solo quando \"Consenti certificati non validi\" è abilitato. Le impronte qui sotto sono conservate come riferimento; la connessione corrente è verificata invece dalla catena CA di sistema.</string>
     <string name="network_reset_pinned_cert">Reimposta e rifissa (cancella tutto)</string>
     <string name="network_sts_active_label">Criterio STS attivo</string>
@@ -1835,6 +1838,7 @@
     <string name="core_nick_erroneous_give_up">Il server non accetta nemmeno il nick %1$s. Cambia il nick nelle impostazioni di questa rete.</string>
     <string name="core_nick_taken">Il nick %1$s è già in uso.</string>
     <string name="core_netsplit">%1$s%2$s — %3$s coinvolti</string>
+    <string name="core_disconnect_tls_unconfirmed">Interrotto: il certificato del server non è ancora accettato</string>
     <string name="core_fish_ecb_refused">[Non mostrato: un messaggio cifrato nella vecchia modalità ECB di FiSH. Per leggerli, attiva «Leggi i messaggi FiSH nella vecchia modalità ECB» in Impostazioni, Privacy.]</string>
     <string name="core_whois_is">%1$s è %2$s</string>
     <string name="core_whois_using">%1$s usa %2$s</string>
@@ -1920,6 +1924,7 @@
     <string name="vm_halted_tls">Riconnessione automatica interrotta: è improbabile che un errore TLS si risolva da sé. Modifica le impostazioni di fiducia dei certificati, poi riconnettiti manualmente.</string>
     <string name="vm_halted_unreachable">Riconnessione automatica interrotta: server non raggiungibile (il nome host non si risolve o la porta è chiusa). Controlla host e porta nelle impostazioni di rete, poi riconnettiti manualmente.</string>
     <string name="vm_tls_tofu_pinned">TLS: impronta del certificato appresa e fissata (TOFU). Le connessioni future verificheranno: %1$s</string>
+    <string name="vm_cert_first_seen">Prima connessione a un server il cui certificato non viene verificato: interrotta prima dell’accesso, quindi non è stata inviata alcuna password. L’impronta del certificato è %1$s. Verificala con chi gestisce il server, poi apri le impostazioni di questa rete e scegli Fidati di questo certificato.</string>
     <string name="vm_cert_hostname_mismatch">Nome host del certificato non corrispondente! Connesso a %1$s ma il certificato è emesso per: %2$s - Connessione rifiutata. Riconnessione automatica interrotta. Se è il server che intendevi e ha solo un certificato configurato male o datato, apri le impostazioni della rete e tocca «Considera attendibili questi nomi del certificato». Se non te lo aspettavi, non accettarlo: qualcuno potrebbe intercettare la connessione.</string>
 
     <!-- IrcViewModel DCC/bouncer/channel status -->

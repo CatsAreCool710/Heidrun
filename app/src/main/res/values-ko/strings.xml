@@ -783,6 +783,9 @@
     <string name="network_port">포트</string>
     <string name="network_allow_invalid_certs">잘못된 인증서 허용</string>
     <string name="network_pinned_cert_label">고정된 인증서 지문 (TOFU)</string>
+    <string name="network_first_cert_label">신뢰할 인증서</string>
+    <string name="network_first_cert_desc">첫 연결은 로그인 전에 멈췄습니다. 이 지문을 서버 운영자에게 확인하세요. 신뢰하면 다시 연결되며, 이후 연결은 같은 인증서를 보여야 합니다.</string>
+    <string name="network_trust_first_cert">이 인증서 신뢰</string>
     <string name="network_pinned_cert_dormant">휴면 — TOFU 고정은 \"잘못된 인증서 허용\"이 켜져 있을 때만 작동합니다. 아래 지문은 참조용으로 보관되며, 현재 연결은 시스템 CA 체인으로 검증됩니다.</string>
     <string name="network_reset_pinned_cert">초기화 후 재고정 (모두 지움)</string>
     <string name="network_sts_active_label">STS 정책 활성</string>
@@ -1835,6 +1838,7 @@
     <string name="core_nick_erroneous_give_up">서버가 닉네임 %1$s도 받아들이지 않습니다. 이 네트워크 설정에서 닉네임을 바꾸세요.</string>
     <string name="core_nick_taken">닉네임 %1$s은(는) 이미 사용 중입니다.</string>
     <string name="core_netsplit">%1$s%2$s — 영향받음: %3$s</string>
+    <string name="core_disconnect_tls_unconfirmed">중지됨: 서버 인증서를 아직 신뢰하지 않습니다</string>
     <string name="core_fish_ecb_refused">[표시 안 함: FiSH의 이전 ECB 방식으로 암호화된 메시지. 읽으려면 설정, 개인정보에서 \"이전 ECB 방식의 FiSH 메시지 읽기\"를 켜세요.]</string>
     <string name="core_whois_is">%1$s: %2$s</string>
     <string name="core_whois_using">%1$s 서버: %2$s</string>
@@ -1920,6 +1924,7 @@
     <string name="vm_halted_tls">자동 재연결이 중단되었습니다: TLS 오류는 저절로 해결되지 않습니다. 인증서 신뢰 설정을 조정한 뒤 수동으로 재연결하세요.</string>
     <string name="vm_halted_unreachable">자동 재연결이 중단되었습니다: 서버에 연결할 수 없습니다 (호스트 이름이 조회되지 않거나 포트가 닫혀 있습니다). 네트워크 설정에서 호스트와 포트를 확인한 뒤 수동으로 재연결하세요.</string>
     <string name="vm_tls_tofu_pinned">TLS: 인증서 지문을 학습하여 고정했습니다 (TOFU). 이후 연결에서는 다음을 확인합니다: %1$s</string>
+    <string name="vm_cert_first_seen">인증서를 확인하지 않는 서버에 처음 연결했습니다. 로그인 전에 멈췄으므로 비밀번호는 보내지 않았습니다. 인증서 지문은 %1$s입니다. 서버 운영자에게 확인한 뒤 이 네트워크 설정에서 \"이 인증서 신뢰\"를 고르세요.</string>
     <string name="vm_cert_hostname_mismatch">인증서 호스트 이름 불일치! %1$s에 연결했지만 인증서는 %2$s에 발급되었습니다 - 연결을 거부했습니다. 자동 재연결을 중지했습니다. 원래 접속하려던 서버이고 인증서 설정이 잘못되었거나 오래된 것뿐이라면, 네트워크 설정을 열고 \'이 인증서 이름 신뢰\'를 누르세요. 예상하지 못한 일이라면 허용하지 마세요: 누군가 연결을 가로채고 있을 수 있습니다.</string>
 
     <!-- IrcViewModel DCC/bouncer/channel status -->

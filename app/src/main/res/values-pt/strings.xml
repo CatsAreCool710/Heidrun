@@ -783,6 +783,9 @@
     <string name="network_port">Porta</string>
     <string name="network_allow_invalid_certs">Permitir certificados inválidos</string>
     <string name="network_pinned_cert_label">Impressões digitais de certificados fixadas (TOFU)</string>
+    <string name="network_first_cert_label">Certificado a confiar</string>
+    <string name="network_first_cert_desc">A primeira conexão parou antes do login. Confira esta impressão digital com quem administra o servidor; confiar conecta de novo, e as próximas conexões precisarão mostrar o mesmo certificado.</string>
+    <string name="network_trust_first_cert">Confiar neste certificado</string>
     <string name="network_pinned_cert_dormant">Adormecido — a fixação TOFU só é ativada quando \"Permitir certificados inválidos\" está ligado. As impressões digitais abaixo são guardadas para referência; a ligação atual é verificada pela cadeia de CA do sistema.</string>
     <string name="network_reset_pinned_cert">Restaurar e refixar (limpa tudo)</string>
     <string name="network_sts_active_label">Política STS ativa</string>
@@ -1835,6 +1838,7 @@
     <string name="core_nick_erroneous_give_up">O servidor também não aceita o nick %1$s. Altere o nick nas configurações desta rede.</string>
     <string name="core_nick_taken">O nick %1$s já está em uso.</string>
     <string name="core_netsplit">%1$s%2$s — %3$s afetados</string>
+    <string name="core_disconnect_tls_unconfirmed">Parado: o certificado do servidor ainda não é confiável</string>
     <string name="core_fish_ecb_refused">[Não exibida: uma mensagem criptografada no antigo modo ECB do FiSH. Para lê-las, ative Ler mensagens FiSH no antigo modo ECB, em Configurações, Privacidade.]</string>
     <string name="core_whois_is">%1$s é %2$s</string>
     <string name="core_whois_using">%1$s usando %2$s</string>
@@ -1920,6 +1924,7 @@
     <string name="vm_halted_tls">Religação automática interrompida: é pouco provável que um erro de TLS se resolva sozinho. Ajuste as definições de confiança nos certificados e depois religue manualmente.</string>
     <string name="vm_halted_unreachable">Religação automática interrompida: servidor inacessível (o nome não é resolvido ou a porta está fechada). Verifique o servidor e a porta nas definições de rede e depois religue manualmente.</string>
     <string name="vm_tls_tofu_pinned">TLS: impressão digital do certificado aprendida e fixada (TOFU). As ligações futuras verificarão: %1$s</string>
+    <string name="vm_cert_first_seen">Primeira conexão a um servidor cujo certificado não é verificado: parou antes do login, então nenhuma senha foi enviada. A impressão digital do certificado é %1$s. Confira com quem administra o servidor, depois abra as configurações desta rede e escolha Confiar neste certificado.</string>
     <string name="vm_cert_hostname_mismatch">O nome de anfitrião do certificado não coincide! Ligado a %1$s, mas o certificado foi emitido para: %2$s - Ligação recusada. Religação automática parada. Se for o servidor pretendido e tiver apenas um certificado mal configurado ou antigo, abra as definições da rede e toque em «Confiar nestes nomes do certificado». Se não estava à espera disto, não aceite: alguém pode estar a intercetar a ligação.</string>
 
     <!-- IrcViewModel DCC/bouncer/channel status -->

@@ -816,6 +816,8 @@ data class NetConnState(
      * in NetworkEditScreen
      */
     val tlsPinMismatch: Boolean = false,
+    /** A first connection's certificate fingerprint, waiting to be trusted before anything is sent. */
+    val tlsPinFirstSeenFp: String? = null,
     /**
      * The actual fingerprint the server presented at the most recent mismatch, stashed so
      * the edit screen can offer "Trust this server too" without re-deriving it. Cleared on

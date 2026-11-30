@@ -395,6 +395,9 @@ enum class DisconnectCode {
     /** Presented certificate no longer matches the stored TOFU fingerprint. */
     TLS_FINGERPRINT_CHANGED,
 
+    /** A first connection stopped until the server's certificate fingerprint is trusted. */
+    TLS_FINGERPRINT_UNCONFIRMED,
+
     /** Certificate is valid but was not issued for the host we connected to. */
     TLS_HOSTNAME_MISMATCH,
 

@@ -783,6 +783,9 @@
     <string name="network_port">Port</string>
     <string name="network_allow_invalid_certs">Geçersiz sertifikalara izin ver</string>
     <string name="network_pinned_cert_label">Sabitlenmiş sertifika parmak izleri (TOFU)</string>
+    <string name="network_first_cert_label">Güvenilecek sertifika</string>
+    <string name="network_first_cert_desc">İlk bağlantı giriş yapmadan önce durduruldu. Bu parmak izini sunucuyu yönetenle doğrula; güvenmek yeniden bağlanır ve sonraki bağlantılar aynı sertifikayı göstermelidir.</string>
+    <string name="network_trust_first_cert">Bu sertifikaya güven</string>
     <string name="network_pinned_cert_dormant">Uyku modunda — TOFU sabitlemesi yalnızca \"Geçersiz sertifikalara izin ver\" açıkken etkindir. Aşağıdaki parmak izleri referans olarak saklanır; mevcut bağlantı sistem CA zinciri ile doğrulanır.</string>
     <string name="network_reset_pinned_cert">Sıfırla ve yeniden sabitle (tümünü temizler)</string>
     <string name="network_sts_active_label">STS politikası etkin</string>
@@ -1835,6 +1838,7 @@
     <string name="core_nick_erroneous_give_up">Sunucu %1$s takma adını da kabul etmiyor. Bu ağın ayarlarından takma adı değiştirin.</string>
     <string name="core_nick_taken">%1$s takma adı zaten kullanılıyor.</string>
     <string name="core_netsplit">%1$s%2$s — etkilenen: %3$s</string>
+    <string name="core_disconnect_tls_unconfirmed">Durduruldu: sunucunun sertifikasına henüz güvenilmiyor</string>
     <string name="core_fish_ecb_refused">[Gösterilmedi: FiSH\'in eski ECB modunda şifrelenmiş bir mesaj. Okumak için Ayarlar, Gizlilik altında Eski ECB modundaki FiSH mesajlarını oku seçeneğini aç.]</string>
     <string name="core_whois_is">%1$s: %2$s</string>
     <string name="core_whois_using">%1$s sunucusu: %2$s</string>
@@ -1920,6 +1924,7 @@
     <string name="vm_halted_tls">Otomatik yeniden bağlanma durduruldu: TLS hatasının kendiliğinden düzelmesi olası değildir. Sertifika güven ayarlarını değiştirip elle yeniden bağlanın.</string>
     <string name="vm_halted_unreachable">Otomatik yeniden bağlanma durduruldu: sunucuya ulaşılamıyor (ana makine adı çözümlenmiyor veya bağlantı noktası kapalı). Ağ Ayarları bölümünde ana makineyi ve bağlantı noktasını denetleyip elle yeniden bağlanın.</string>
     <string name="vm_tls_tofu_pinned">TLS: Sertifika parmak izi öğrenildi ve sabitlendi (TOFU). Sonraki bağlantılar şunu doğrulayacak: %1$s</string>
+    <string name="vm_cert_first_seen">Sertifikası denetlenmeyen bir sunucuya ilk bağlantı: giriş yapmadan önce durduruldu, bu yüzden parola gönderilmedi. Sertifika parmak izi %1$s. Sunucuyu yönetenle doğrula, sonra bu ağın ayarlarını açıp Bu sertifikaya güven\'i seç.</string>
     <string name="vm_cert_hostname_mismatch">Sertifika ana makine adı uyuşmuyor! %1$s adresine bağlanıldı ancak sertifika şunun için verilmiş: %2$s - Bağlantı reddedildi. Otomatik yeniden bağlanma durduruldu. Bağlanmak istediğiniz sunucu buysa ve yalnızca yanlış yapılandırılmış ya da eski bir sertifikası varsa, ağ ayarlarını açıp \'Bu sertifika adlarına güven\' düğmesine dokunun. Bunu beklemiyorsanız kabul etmeyin: biri bağlantıyı ele geçiriyor olabilir.</string>
 
     <!-- IrcViewModel DCC/bouncer/channel status -->

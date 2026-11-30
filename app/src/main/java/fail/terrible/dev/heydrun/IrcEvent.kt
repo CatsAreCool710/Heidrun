@@ -42,6 +42,8 @@ sealed class IrcEvent {
      * The caller should persist [fingerprint] in the network profile for future verification.
      */
     data class TlsFingerprintLearned(val fingerprint: String) : IrcEvent()
+    /** A first connection stopped before logging in: [fingerprint] waits to be trusted. */
+    data class TlsFingerprintFirstSeen(val fingerprint: String) : IrcEvent()
     /**
      * The host doesn't match the certificate's identities and the profile hasn't accepted them; the
      * connection is refused. [sans] lists the SAN names, SAN IPs and subject CN.

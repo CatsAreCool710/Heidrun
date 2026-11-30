@@ -783,6 +783,9 @@
     <string name="network_port">المنفذ</string>
     <string name="network_allow_invalid_certs">السماح بالشهادات غير الصالحة</string>
     <string name="network_pinned_cert_label">بصمات الشهادات المثبتة (TOFU)</string>
+    <string name="network_first_cert_label">شهادة للوثوق بها</string>
+    <string name="network_first_cert_desc">توقف الاتصال الأول قبل تسجيل الدخول. تحقق من هذه البصمة مع من يدير الخادم؛ الوثوق بها يعيد الاتصال، ويجب أن تُظهر الاتصالات اللاحقة الشهادة نفسها.</string>
+    <string name="network_trust_first_cert">الوثوق بهذه الشهادة</string>
     <string name="network_pinned_cert_dormant">خامل — تثبيت TOFU يعمل فقط عند تفعيل \"السماح بالشهادات غير الصالحة\". البصمات أدناه محفوظة للمرجعية؛ يتم التحقق من الاتصال الحالي عبر سلسلة CA الخاصة بالنظام.</string>
     <string name="network_reset_pinned_cert">إعادة الضبط وإعادة التثبيت (يمسح الكل)</string>
     <string name="network_sts_active_label">سياسة STS مفعّلة</string>
@@ -1835,6 +1838,7 @@
     <string name="core_nick_erroneous_give_up">لا يقبل الخادم الاسم المستعار %1$s أيضًا. غيّر الاسم المستعار في إعدادات هذه الشبكة.</string>
     <string name="core_nick_taken">الاسم المستعار %1$s مستخدم بالفعل.</string>
     <string name="core_netsplit">‏%1$s%2$s — المتأثرون: %3$s</string>
+    <string name="core_disconnect_tls_unconfirmed">توقف: شهادة الخادم ليست موثوقة بعد</string>
     <string name="core_fish_ecb_refused">[غير معروضة: رسالة مشفرة بنمط ECB القديم في FiSH. لقراءتها، شغّل قراءة رسائل FiSH بنمط ECB القديم في الإعدادات، الخصوصية.]</string>
     <string name="core_whois_is">%1$s هو %2$s</string>
     <string name="core_whois_using">%1$s يستخدم %2$s</string>
@@ -1920,6 +1924,7 @@
     <string name="vm_halted_tls">أُوقفت إعادة الاتصال التلقائية: من غير المرجّح أن يُحل خطأ TLS من تلقاء نفسه. عدّل إعدادات الثقة بالشهادات، ثم أعد الاتصال يدوياً.</string>
     <string name="vm_halted_unreachable">أُوقفت إعادة الاتصال التلقائية: الخادم غير قابل للوصول (اسم المضيف لا يُحل أو المنفذ مغلق). تحقّق من المضيف والمنفذ في إعدادات الشبكة، ثم أعد الاتصال يدوياً.</string>
     <string name="vm_tls_tofu_pinned">‏TLS: تم تعلّم بصمة الشهادة وتثبيتها (TOFU). ستتحقق الاتصالات المستقبلية من: %1$s</string>
+    <string name="vm_cert_first_seen">أول اتصال بخادم لا تُفحص شهادته: توقف قبل تسجيل الدخول، فلم تُرسل أي كلمة مرور. بصمة شهادته %1$s. تحقق منها مع من يدير الخادم، ثم افتح إعدادات هذه الشبكة واختر الوثوق بهذه الشهادة.</string>
     <string name="vm_cert_hostname_mismatch">عدم تطابق اسم المضيف في الشهادة! متصل بـ %1$s لكن الشهادة صادرة لـ: %2$s - رُفض الاتصال. أُوقفت إعادة الاتصال التلقائية. إذا كان هذا هو الخادم الذي تقصده وكانت شهادته مضبوطة بشكل خاطئ أو قديمة فحسب، فافتح إعدادات الشبكة واضغط «الوثوق بأسماء الشهادة هذه». إذا لم تكن تتوقع ذلك فلا تقبله: قد يكون هناك من يعترض الاتصال.</string>
 
     <!-- IrcViewModel DCC/bouncer/channel status -->

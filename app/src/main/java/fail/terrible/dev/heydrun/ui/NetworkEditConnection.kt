@@ -62,6 +62,8 @@ internal fun ColumnScope.ConnectionSection(
     visible: Boolean,
     state: UiState,
     onSave: (NetworkProfile, ClientCertDraft?, Boolean) -> Unit,
+    /** Trust the certificate a first connection to this network showed, and connect. */
+    onTrustFirstCert: (networkId: String) -> Unit = {},
     stsPolicyActive: Boolean,
     onClearStsPolicy: (() -> Unit)?,
     onSetAlwaysOn: (networkId: String, on: Boolean) -> Unit,
@@ -261,6 +263,16 @@ internal fun ColumnScope.ConnectionSection(
                 }
             }
 
+            // A first connection stopped before logging in: the fingerprint to check, and trust.
+            state.connections[n0.id]?.tlsPinFirstSeenFp?.let { firstFp ->
+                HorizontalDivider()
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(stringResource(R.string.network_first_cert_label), style = MaterialTheme.typography.labelMedium)
+                    Text(firstFp, style = MaterialTheme.typography.bodySmall.copy(fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace))
+                    Text(stringResource(R.string.network_first_cert_desc), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    KitButton(label = stringResource(R.string.network_trust_first_cert), onClick = { onTrustFirstCert(n0.id) }, modifier = Modifier.fillMaxWidth())
+                }
+            }
             val storedFp = n0.tlsTofuFingerprint
             val extraFps = n0.tlsTofuFingerprints
             if (storedFp != null || extraFps.isNotEmpty()) {

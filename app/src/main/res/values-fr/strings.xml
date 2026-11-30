@@ -783,6 +783,9 @@
     <string name="network_port">Port</string>
     <string name="network_allow_invalid_certs">Autoriser les certificats invalides</string>
     <string name="network_pinned_cert_label">Empreintes de certificats épinglées (TOFU)</string>
+    <string name="network_first_cert_label">Certificat à approuver</string>
+    <string name="network_first_cert_desc">La première connexion s’est arrêtée avant l’identification. Vérifiez cette empreinte auprès de qui gère le serveur ; faire confiance reconnecte, et les connexions suivantes devront présenter le même certificat.</string>
+    <string name="network_trust_first_cert">Faire confiance à ce certificat</string>
     <string name="network_pinned_cert_dormant">Dormant — l\'épinglage TOFU ne s\'active que lorsque \"Autoriser les certificats invalides\" est activé. Les empreintes ci-dessous sont conservées pour référence ; la connexion actuelle est vérifiée par la chaîne CA du système.</string>
     <string name="network_reset_pinned_cert">Réinitialiser et ré-épingler (tout effacer)</string>
     <string name="network_sts_active_label">Politique STS active</string>
@@ -1835,6 +1838,7 @@
     <string name="core_nick_erroneous_give_up">Le serveur n\'accepte pas non plus le pseudo %1$s. Changez le pseudo dans les paramètres de ce réseau.</string>
     <string name="core_nick_taken">Le pseudo %1$s est déjà utilisé.</string>
     <string name="core_netsplit">%1$s%2$s — %3$s concernés</string>
+    <string name="core_disconnect_tls_unconfirmed">Arrêté : le certificat du serveur n’est pas encore approuvé</string>
     <string name="core_fish_ecb_refused">[Non affiché : un message chiffré dans l’ancien mode ECB de FiSH. Pour les lire, activez « Lire les messages FiSH en ancien mode ECB » dans Réglages, Confidentialité.]</string>
     <string name="core_whois_is">%1$s est %2$s</string>
     <string name="core_whois_using">%1$s via %2$s</string>
@@ -1920,6 +1924,7 @@
     <string name="vm_halted_tls">Reconnexion automatique interrompue : l\'erreur TLS a peu de chances de se résoudre seule. Ajustez les paramètres de confiance des certificats, puis reconnectez-vous manuellement.</string>
     <string name="vm_halted_unreachable">Reconnexion automatique interrompue : serveur injoignable (le nom d\'hôte ne se résout pas ou le port est fermé). Vérifiez l\'hôte et le port dans les paramètres du réseau, puis reconnectez-vous manuellement.</string>
     <string name="vm_tls_tofu_pinned">TLS : empreinte du certificat apprise et épinglée (TOFU). Les prochaines connexions vérifieront : %1$s</string>
+    <string name="vm_cert_first_seen">Première connexion à un serveur dont le certificat n’est pas vérifié : arrêtée avant l’identification, aucun mot de passe n’a donc été envoyé. L’empreinte de son certificat est %1$s. Vérifiez-la auprès de qui gère le serveur, puis ouvrez les réglages de ce réseau et choisissez Faire confiance à ce certificat.</string>
     <string name="vm_cert_hostname_mismatch">Nom d\'hôte du certificat non concordant ! Connecté à %1$s mais le certificat est émis pour : %2$s - Connexion refusée. Reconnexion automatique arrêtée. S\'il s\'agit bien du serveur voulu et qu\'il a simplement un certificat mal configuré ou ancien, ouvrez les paramètres du réseau et appuyez sur « Faire confiance à ces noms de certificat ». Si vous ne vous y attendiez pas, ne l\'acceptez pas : quelqu\'un intercepte peut-être la connexion.</string>
 
     <!-- IrcViewModel DCC/bouncer/channel status -->

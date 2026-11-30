@@ -783,6 +783,9 @@
     <string name="network_port">Puerto</string>
     <string name="network_allow_invalid_certs">Permitir certificados inválidos</string>
     <string name="network_pinned_cert_label">Huellas digitales de certificados ancladas (TOFU)</string>
+    <string name="network_first_cert_label">Certificado por confiar</string>
+    <string name="network_first_cert_desc">La primera conexión se detuvo antes de iniciar sesión. Comprueba esta huella con quien administra el servidor; confiar vuelve a conectar, y las conexiones posteriores deben mostrar el mismo certificado.</string>
+    <string name="network_trust_first_cert">Confiar en este certificado</string>
     <string name="network_pinned_cert_dormant">Inactivo — el anclaje TOFU solo se activa cuando \"Permitir certificados no válidos\" está activado. Las huellas digitales a continuación se conservan como referencia; la conexión actual se verifica mediante la cadena de CA del sistema.</string>
     <string name="network_reset_pinned_cert">Restablecer y volver a anclar (borra todo)</string>
     <string name="network_sts_active_label">Política STS activa</string>
@@ -1835,6 +1838,7 @@
     <string name="core_nick_erroneous_give_up">El servidor tampoco acepta el nick %1$s. Cambia el nick en los ajustes de esta red.</string>
     <string name="core_nick_taken">El nick %1$s ya está en uso.</string>
     <string name="core_netsplit">%1$s%2$s — %3$s afectados</string>
+    <string name="core_disconnect_tls_unconfirmed">Detenido: aún no se confía en el certificado del servidor</string>
     <string name="core_fish_ecb_refused">[No se muestra: un mensaje cifrado en el antiguo modo ECB de FiSH. Para leerlos, activa Leer mensajes FiSH en el antiguo modo ECB, en Ajustes, Privacidad.]</string>
     <string name="core_whois_is">%1$s es %2$s</string>
     <string name="core_whois_using">%1$s usa %2$s</string>
@@ -1920,6 +1924,7 @@
     <string name="vm_halted_tls">Reconexión automática detenida: es poco probable que el error TLS se resuelva solo. Ajusta la confianza en certificados y reconecta manualmente.</string>
     <string name="vm_halted_unreachable">Reconexión automática detenida: servidor inaccesible (el nombre no resuelve o el puerto está cerrado). Revisa el host y el puerto en los ajustes de red y reconecta manualmente.</string>
     <string name="vm_tls_tofu_pinned">TLS: huella del certificado aprendida y fijada (TOFU). Las próximas conexiones verificarán: %1$s</string>
+    <string name="vm_cert_first_seen">Primera conexión a un servidor cuyo certificado no se comprueba: se detuvo antes de iniciar sesión, así que no se envió ninguna contraseña. La huella de su certificado es %1$s. Compruébala con quien administra el servidor y luego abre los ajustes de esta red y elige Confiar en este certificado.</string>
     <string name="vm_cert_hostname_mismatch">¡El nombre de host del certificado no coincide! Conectado a %1$s pero el certificado está emitido para: %2$s - Conexión rechazada. Reconexión automática detenida. Si es el servidor que querías y simplemente tiene un certificado mal configurado o antiguo, abre los ajustes de la red y toca «Confiar en estos nombres del certificado». Si no lo esperabas, no lo aceptes: alguien podría estar interceptando la conexión.</string>
 
     <!-- IrcViewModel DCC/bouncer/channel status -->

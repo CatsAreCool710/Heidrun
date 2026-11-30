@@ -2263,6 +2263,14 @@ class IrcClient(val config: IrcConfig) {
                 )
                 return@channelFlow
             }
+            if (t is TlsFingerprintUnconfirmedException) {
+                send(IrcEvent.TlsFingerprintFirstSeen(t.actual))
+                sendDisconnectedOnce(
+                    tr(R.string.core_disconnect_tls_unconfirmed),
+                    DisconnectCode.TLS_FINGERPRINT_UNCONFIRMED,
+                )
+                return@channelFlow
+            }
             if (t is TlsHostnameMismatchException) {
                 send(IrcEvent.TlsHostnameMismatch(expected = t.expected, sans = t.identities))
                 sendDisconnectedOnce(

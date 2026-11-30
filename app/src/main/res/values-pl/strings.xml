@@ -783,6 +783,9 @@
     <string name="network_port">Port</string>
     <string name="network_allow_invalid_certs">Zezwalaj na nieważne certyfikaty</string>
     <string name="network_pinned_cert_label">Przypięte odciski certyfikatów (TOFU)</string>
+    <string name="network_first_cert_label">Certyfikat do zaufania</string>
+    <string name="network_first_cert_desc">Pierwsze połączenie zatrzymano przed zalogowaniem. Sprawdź ten odcisk z administratorem serwera; zaufanie łączy ponownie, a kolejne połączenia muszą pokazać ten sam certyfikat.</string>
+    <string name="network_trust_first_cert">Zaufaj temu certyfikatowi</string>
     <string name="network_pinned_cert_dormant">Uśpione — przypinanie TOFU działa tylko, gdy włączone jest \"Zezwalaj na nieprawidłowe certyfikaty\". Odciski poniżej są przechowywane jako referencja; bieżące połączenie jest weryfikowane przez systemowy łańcuch CA.</string>
     <string name="network_reset_pinned_cert">Resetuj i przypnij ponownie (czyści wszystko)</string>
     <string name="network_sts_active_label">Zasada STS aktywna</string>
@@ -1835,6 +1838,7 @@
     <string name="core_nick_erroneous_give_up">Serwer nie przyjmuje też nicka %1$s. Zmień nick w ustawieniach tej sieci.</string>
     <string name="core_nick_taken">Nick %1$s jest już zajęty.</string>
     <string name="core_netsplit">%1$s%2$s — dotyczy: %3$s</string>
+    <string name="core_disconnect_tls_unconfirmed">Zatrzymano: certyfikat serwera nie jest jeszcze zaufany</string>
     <string name="core_fish_ecb_refused">[Nie pokazano: zaszyfrowana wiadomość w starym trybie ECB FiSH. Aby je czytać, włącz „Czytaj wiadomości FiSH w starym trybie ECB” w Ustawieniach, Prywatność.]</string>
     <string name="core_whois_is">%1$s to %2$s</string>
     <string name="core_whois_using">%1$s przez %2$s</string>
@@ -1920,6 +1924,7 @@
     <string name="vm_halted_tls">Automatyczne łączenie zatrzymane: błąd TLS raczej sam nie zniknie. Zmień ustawienia zaufania do certyfikatów, a następnie połącz się ręcznie.</string>
     <string name="vm_halted_unreachable">Automatyczne łączenie zatrzymane: serwer nieosiągalny (nazwa hosta nie jest rozwiązywana lub port jest zamknięty). Sprawdź host i port w ustawieniach sieci, a następnie połącz się ręcznie.</string>
     <string name="vm_tls_tofu_pinned">TLS: Odcisk palca certyfikatu zapamiętany i przypięty (TOFU). Kolejne połączenia będą sprawdzać: %1$s</string>
+    <string name="vm_cert_first_seen">Pierwsze połączenie z serwerem, którego certyfikat nie jest sprawdzany: zatrzymano przed zalogowaniem, więc nie wysłano hasła. Odcisk certyfikatu to %1$s. Sprawdź go z administratorem serwera, a potem otwórz ustawienia tej sieci i wybierz Zaufaj temu certyfikatowi.</string>
     <string name="vm_cert_hostname_mismatch">Niezgodna nazwa hosta w certyfikacie! Połączono z %1$s, ale certyfikat wystawiono dla: %2$s - Połączenie odrzucone. Automatyczne ponowne łączenie zatrzymane. Jeśli to właściwy serwer, który ma po prostu źle skonfigurowany lub przestarzały certyfikat, otwórz ustawienia sieci i dotknij „Ufaj tym nazwom certyfikatu”. Jeśli się tego nie spodziewasz, nie akceptuj: ktoś może przechwytywać połączenie.</string>
 
     <!-- IrcViewModel DCC/bouncer/channel status -->

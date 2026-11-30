@@ -58,7 +58,7 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                             // and "Trust this server too" buttons hide on the next render. Stashed
                             // actual-fp is dropped because it's now either in the trust set or has
                             // been superseded by a full reset.
-                            it.copy(connecting = false, connected = true, status = appContext.getString(R.string.vm_status_connected_to, ev.server), lagMs = null, tlsPinMismatch = false, tlsPinMismatchActualFp = null, tlsHostnameMismatchIdentities = null)
+                            it.copy(connecting = false, connected = true, status = appContext.getString(R.string.vm_status_connected_to, ev.server), lagMs = null, tlsPinMismatch = false, tlsPinMismatchActualFp = null, tlsPinFirstSeenFp = null, tlsHostnameMismatchIdentities = null)
                         }
                         // Arm the history divider for this network's existing query buffers: bouncer
                         // playback delivers PMs without a JOIN, so the JOIN handler's arming doesn't cover
@@ -477,6 +477,17 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                         append(
                             serverKey(netId), from = "TLS WARNING", isHighlight = true,
                             text = "⚠️  " + appContext.getString(R.string.vm_cert_hostname_mismatch, ev.expected, sansStr0)
+                        )
+                    }
+
+                    is IrcEvent.TlsFingerprintFirstSeen -> {
+                        // Nothing was sent: the user trusts the fingerprint first, from the
+                        // network's settings, which connects again.
+                        authBlockedReconnect.add(netId)
+                        setNetConn(netId) { it.copy(tlsPinFirstSeenFp = ev.fingerprint.ifBlank { null }) }
+                        append(
+                            serverKey(netId), from = "TLS", isHighlight = true,
+                            text = "*** " + appContext.getString(R.string.vm_cert_first_seen, ev.fingerprint.ifBlank { "?" }),
                         )
                     }
 
@@ -1217,3 +1228,25 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
 
 /** Server text that's a wallops or one of its kin, raised to scripts as WALLOPS. */
 private val WALLOPS_CODES = setOf("WALLOPS", "GLOBOPS", "LOCOPS", "OPERWALL")
+
+/**
+ * Trust the certificate a first connection to [netId] showed: pin it, as the edit screen's copy
+ * too so saving that can't undo it, and connect again, logging in this time.
+ */
+fun IrcViewModel.trustFirstCertificate(netId: String) {
+    val fp = _state.value.connections[netId]?.tlsPinFirstSeenFp ?: return
+    viewModelScope.launch {
+        runCatching { repo.updateNetworkProfile(netId) { it.copy(tlsTofuFingerprint = fp) } }
+            .onFailure { t ->
+                append(serverKey(netId), from = null, text = "*** " + appContext.getString(R.string.vm_tls_persist_fail, t.message), doNotify = false)
+                return@launch
+            }
+        _state.update { st ->
+            val editing = st.editingNetwork?.takeIf { it.id == netId }?.copy(tlsTofuFingerprint = fp) ?: st.editingNetwork
+            st.copy(editingNetwork = editing)
+        }
+        setNetConn(netId) { it.copy(tlsPinFirstSeenFp = null) }
+        append(serverKey(netId), from = null, text = "*** " + appContext.getString(R.string.vm_tls_tofu_pinned, fp), doNotify = false)
+        connectNetwork(netId, force = true, clearAuthBlock = true)
+    }
+}

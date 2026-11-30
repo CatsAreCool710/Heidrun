@@ -148,6 +148,7 @@ import fail.terrible.dev.heydrun.splitBufferKey
 import fail.terrible.dev.heydrun.startDccChat
 import fail.terrible.dev.heydrun.sysinfoPreview
 import fail.terrible.dev.heydrun.testZncPush
+import fail.terrible.dev.heydrun.trustFirstCertificate
 import fail.terrible.dev.heydrun.turnOffZncPush
 import fail.terrible.dev.heydrun.ui.script.ScriptsScreen
 import fail.terrible.dev.heydrun.ui.script.ScriptViewHost
@@ -610,6 +611,7 @@ fun AppRoot(
                     state = state,
                     onCancel = vm::cancelEditNetwork,
                     onSave = vm::saveEditingNetwork,
+                    onTrustFirstCert = vm::trustFirstCertificate,
                     stsPolicyActive = state.editingNetwork?.host
                         ?.let { vm.hasActiveStsPolicy(it) } == true,
                     onClearStsPolicy = {

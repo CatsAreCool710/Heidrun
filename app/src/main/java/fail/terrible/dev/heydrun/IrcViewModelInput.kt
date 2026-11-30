@@ -215,8 +215,11 @@ internal fun IrcViewModel.sendInputInternal(
     targetKey: String? = null,
     fromUser: Boolean = false,
     pasteConfirmed: Boolean = false,
+    /** Said for the user, as by a script: what it sends waits for what they type. */
+    automatic: Boolean = false,
 ) {
-    viewModelScope.launch { runInput(raw, aliasDepth, targetKey, fromUser, pasteConfirmed) }
+    val context = if (automatic) IrcClient.AutomaticSend() else kotlin.coroutines.EmptyCoroutineContext
+    viewModelScope.launch(context) { runInput(raw, aliasDepth, targetKey, fromUser, pasteConfirmed) }
 }
 
 /**

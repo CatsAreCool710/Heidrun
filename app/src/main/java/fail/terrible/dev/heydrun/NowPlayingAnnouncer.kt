@@ -169,7 +169,8 @@ internal fun IrcViewModel.startNowPlayingAnnouncer() = viewModelScope.launch(Dis
                 val line = NowPlayingReader.line(format, np)
                 if (line.isBlank()) continue
                 val command = if (NowPlayingReader.isCommand(format)) line else "/say $line"
-                for (key in step.to) withContext(Dispatchers.Main) {
+                // An announcement waits for what the user types.
+                for (key in step.to) withContext(Dispatchers.Main + IrcClient.AutomaticSend()) {
                     runCatching { runInput(command, 1, key, fromUser = false, pasteConfirmed = true) }
                 }
             }

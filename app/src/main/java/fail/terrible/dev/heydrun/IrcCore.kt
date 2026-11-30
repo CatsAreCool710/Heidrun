@@ -21,6 +21,7 @@ package fail.terrible.dev.heydrun
 
 import fail.terrible.dev.heydrun.connection.ConnectionConstants
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.channels.ProducerScope
 import kotlinx.coroutines.delay
@@ -199,6 +200,11 @@ class IrcClient(val config: IrcConfig) {
         val paced: Boolean = true,
         /** Sent only when nothing the user typed is waiting: automatic queries and refreshes. */
         val background: Boolean = false,
+        /**
+         * Said for the user rather than by them, by a script or an announcement: after what they
+         * type, before the background queries. See [AutomaticSend].
+         */
+        val automatic: Boolean = false,
         /** A MODE query the UI makes, whose reply isn't printed. */
         val silentModeQuery: Boolean = false,
         /** The WHO these lines send, recorded as they are written. */
@@ -210,7 +216,10 @@ class IrcClient(val config: IrcConfig) {
     /** Outbound queue for what the user sends, and everything else not marked background. */
     private val outbound = Channel<OutboundUnit>(capacity = 300)
 
-    /** Outbound queue for automatic queries; drained only when [outbound] is empty. */
+    /** Outbound queue for what scripts and announcements say; drained when [outbound] is empty. */
+    private val outboundAutomatic = Channel<OutboundUnit>(capacity = 300)
+
+    /** Outbound queue for automatic queries; drained only when the other two are empty. */
     private val outboundBackground = Channel<OutboundUnit>(capacity = 300)
 
     /**
@@ -219,7 +228,7 @@ class IrcClient(val config: IrcConfig) {
      * matching line or slightly reorder the survivors.
      */
     fun purgeOutbound(pred: (String) -> Boolean) {
-        for (lane in listOf(outbound, outboundBackground)) {
+        for (lane in listOf(outbound, outboundAutomatic, outboundBackground)) {
             val survivors = ArrayList<OutboundUnit>()
             while (true) {
                 val unit = lane.tryReceive().getOrNull() ?: break
@@ -240,7 +249,7 @@ class IrcClient(val config: IrcConfig) {
     @Volatile private var queuedDueAtMs = 0L
 
     private fun noteQueued(unit: OutboundUnit) {
-        if (unit.background) return
+        if (unit.background || unit.automatic) return
         val now = System.currentTimeMillis()
         synchronized(queuedPaceLock) {
             if (!registered || isBouncer || safeRate) {
@@ -276,6 +285,15 @@ class IrcClient(val config: IrcConfig) {
             for (len in lineLengths) clock += floodPenaltyMs + len * floodPerCharMs
             return (clock - floodBurstMs - now).coerceAtLeast(0L)
         }
+    }
+
+    /**
+     * Marks the sends made in a coroutine as automatic, said for the user by a script or an
+     * announcement rather than typed: they go after what the user types, as WeeChat's queues
+     * do, so a busy script never holds up a reply.
+     */
+    class AutomaticSend : kotlin.coroutines.AbstractCoroutineContextElement(AutomaticSend) {
+        companion object Key : kotlin.coroutines.CoroutineContext.Key<AutomaticSend>
     }
 
     // Outbound flood pacing (applied in the writer loop). IRC servers charge a per-line penalty of
@@ -1708,6 +1726,7 @@ class IrcClient(val config: IrcConfig) {
 		socket = null
 		runCatching { s?.close() }
 		runCatching { outbound.close() }
+		runCatching { outboundAutomatic.close() }
 		runCatching { outboundBackground.close() }
 	}
 
@@ -1783,9 +1802,15 @@ class IrcClient(val config: IrcConfig) {
         if (sanitized.isNotEmpty()) enqueue(OutboundUnit(sanitized, paced = false, sends = sends))
     }
 
-    private suspend fun enqueue(unit: OutboundUnit) {
+    private suspend fun enqueue(queued: OutboundUnit) {
+        // Sent under [AutomaticSend], as by a script: it waits for what the user types.
+        val unit = if (!queued.background && currentCoroutineContext()[AutomaticSend] != null) queued.copy(automatic = true) else queued
         noteQueued(unit)
-        val lane = if (unit.background) outboundBackground else outbound
+        val lane = when {
+            unit.background -> outboundBackground
+            unit.automatic -> outboundAutomatic
+            else -> outbound
+        }
         // trySend rather than send: forceClose() may already have closed the channel on a
         // disconnecting client. A line that can't be queued is dropped, since the connection is
         // gone or saturated.
@@ -2385,12 +2410,17 @@ class IrcClient(val config: IrcConfig) {
             var heldBack: OutboundUnit? = null
             try {
                 while (true) {
+                    // What the user typed, then what scripts and announcements say, then the
+                    // background queries: a held-back automatic line before another one.
                     val unit = jumped?.also { jumped = null }
                         ?: outbound.tryReceive().getOrNull()
+                        ?: heldBack?.takeIf { !it.background }?.also { heldBack = null }
+                        ?: outboundAutomatic.tryReceive().getOrNull()
                         ?: heldBack?.also { heldBack = null }
                         ?: select<OutboundUnit?> {
                             // select favours the first clause, so typed lines go first.
                             outbound.onReceiveCatching { it.getOrNull() }
+                            outboundAutomatic.onReceiveCatching { it.getOrNull() }
                             outboundBackground.onReceiveCatching { it.getOrNull() }
                         }
                         ?: break
@@ -2406,7 +2436,7 @@ class IrcClient(val config: IrcConfig) {
                         } else floodPenaltyMs
                         val ahead = if (unit.paced) floodClock + cost - now - floodBurstMs else 0L
                         if (ahead > 0) {
-                            if (unit.background) {
+                            if (unit.background || unit.automatic) {
                                 // Wait, but let a typed line that arrives meanwhile go first.
                                 val typed = withTimeoutOrNull(ahead) { outbound.receiveCatching() }
                                 if (typed != null) {

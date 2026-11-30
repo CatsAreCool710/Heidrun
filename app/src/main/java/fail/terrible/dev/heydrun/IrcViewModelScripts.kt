@@ -666,8 +666,9 @@ fun IrcViewModel.scriptEcho(network: String?, buffer: String?, from: String?, te
 fun IrcViewModel.scriptSendMessage(network: String?, buffer: String, text: String) {
     val net = network ?: _state.value.activeNetworkId ?: return
     val rt = runtimes[net] ?: return
-    // Script output is generated rather than typed, so it often runs long.
-    viewModelScope.launch {
+    // Script output is generated rather than typed, so it often runs long, and it goes after
+    // what the user types.
+    viewModelScope.launch(IrcClient.AutomaticSend()) {
         runCatching {
             // With echo-message the server's copy shows the line; without it, it is shown here.
             // An +AGE target refuses plain sends, so nothing is shown for one.
@@ -692,7 +693,7 @@ fun IrcViewModel.scriptSendRaw(network: String?, line: String) {
     if (rt == null) {
         return
     }
-    launchLogged { rt.client.sendRaw(line) }
+    launchLogged { withContext(IrcClient.AutomaticSend()) { rt.client.sendRaw(line) } }
 }
 
 fun IrcViewModel.scriptNick(network: String?): String? {
@@ -847,8 +848,9 @@ fun IrcViewModel.scriptAppCommand(network: String?, buffer: String?, line: Strin
     // Run the command against the network and buffer the dispatch came from, not whichever
     // buffer is selected.
     val originKey = if (!network.isNullOrBlank() && !buffer.isNullOrBlank()) bufKey(network, buffer) else null
+    // A script's commands go after what the user types, as its messages do.
     if (originKey != null && _state.value.buffers.containsKey(originKey)) {
-        sendInput(raw, originKey)
+        sendInputInternal(raw, 0, originKey, automatic = true)
         return
     }
     // No resolvable origin buffer (e.g. a signal raised with no buffer context). Falling back to
@@ -863,7 +865,7 @@ fun IrcViewModel.scriptAppCommand(network: String?, buffer: String?, line: Strin
         )
         return
     }
-    sendInput(raw)
+    sendInputInternal(raw, 0, automatic = true)
 }
 
 // ── What the UI calls: managing scripts, their file picks and views ──

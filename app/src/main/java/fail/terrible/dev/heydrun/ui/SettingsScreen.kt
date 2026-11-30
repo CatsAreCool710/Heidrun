@@ -252,7 +252,7 @@ fun SettingsScreen(
     var picked by rememberSaveable { mutableStateOf<SettingsCategory?>(null) }
     // The category last opened, so the list puts focus back on it when the user returns.
     var lastPicked by rememberSaveable { mutableStateOf<SettingsCategory?>(null) }
-    val current = if (railLayout) (picked ?: SettingsCategory.APPEARANCE) else picked
+    val current = if (railLayout) (picked ?: SettingsCategory.entries.first()) else picked
 
     // One page: every category in one continuous list. The tour points at the category
     // panel, so it runs in the categorised layout.
@@ -476,66 +476,67 @@ fun SettingsScreen(
             with(IndexingListScope(this, headingIndex)) {
             if (onePage) item(key = "one_page_jump") { OnePageJumpMenu { jumpTo = it } }
             if (onePage) item(key = "set_1") { IntroTourCard(onRunTour) }
-            if (onePage || current == SettingsCategory.APPEARANCE) {
-                appearanceSettings(state, s, ctx, onUpdate, onePage, uiFontPicker, chatFontPicker)
+            if (onePage || current == SettingsCategory.ACCESSIBILITY) {
+                accessibilitySettings(state, s, ctx, onUpdate, onePage)
             }
 
-            if (onePage || current == SettingsCategory.MEDIA) {
-                mediaSettings(state, s, ctx, onUpdate, onePage)
+            if (onePage || current == SettingsCategory.KEYBOARD) {
+                keyboardSettings(state, s, ctx, onUpdate, onePage)
             }
 
-            if (onePage || current == SettingsCategory.CHAT) {
-                chatSettings(state, s, ctx, onUpdate, onePage)
-            }
-
-            if (onePage || current == SettingsCategory.ALIASES) {
-                aliasSettings(state, s, ctx, onUpdate, onePage)
-            }
-
-            if (onePage || current == SettingsCategory.HIGHLIGHTS) {
+            if (onePage || current == SettingsCategory.NOTIFICATIONS) {
+                notificationSettings(state, s, ctx, onUpdate, onePage, onPreviewSound, onPreviewHaptic, onPreviewHighlightVibration)
                 highlightSettings(state, s, ctx, onUpdate, onePage)
-            }
-
-            if (onePage || current == SettingsCategory.IRC) {
-                ircSettings(state, s, ctx, onUpdate, onePage, onOpenIgnoreList, onOpenScripts, onWebPushToggled, onSelectPushDistributor, showBatteryHelpDialogState,
-                    onOpenSysinfo = { picked = SettingsCategory.SYSINFO },
-                    onOpenServerNotices = { picked = SettingsCategory.SNOTES })
-            }
-
-            if (onePage || current == SettingsCategory.SYSINFO) {
-                sysinfoSettings(s, onUpdate, onePage, sysinfoValues)
+                // Server notices has a page of its own; on one page it follows this one.
+                if (!onePage) item(key = "snote_open") {
+                    Column(Modifier.fillMaxWidth()) {
+                        KitButton(label = stringResource(R.string.snote_title), onClick = { picked = SettingsCategory.SNOTES })
+                        Text(stringResource(R.string.snote_title_desc), style = MaterialTheme.typography.bodySmall)
+                    }
+                }
             }
 
             if (onePage || current == SettingsCategory.SNOTES) {
                 serverNoticeSettings(s, onUpdate, onePage)
             }
 
-            if (onePage || current == SettingsCategory.NOTIFICATIONS) {
-                notificationSettings(state, s, ctx, onUpdate, onePage, onPreviewSound, onPreviewHaptic, onPreviewHighlightVibration)
-            }
-
             if (onePage || current == SettingsCategory.SOUNDS) {
                 soundSettings(s, onUpdate, onePage, onPreviewSound, onPreviewHaptic)
             }
 
-            if (onePage || current == SettingsCategory.ACCESSIBILITY) {
-                accessibilitySettings(state, s, ctx, onUpdate, onePage)
+            if (onePage || current == SettingsCategory.CHAT) {
+                chatSettings(state, s, ctx, onUpdate, onePage)
+            }
+
+            if (onePage || current == SettingsCategory.APPEARANCE) {
+                appearanceSettings(state, s, ctx, onUpdate, onePage, uiFontPicker, chatFontPicker)
+                paneLayoutSettings(s, onUpdate)
+            }
+
+            if (onePage || current == SettingsCategory.IRC) {
+                ircSettings(state, s, ctx, onUpdate, onePage, onWebPushToggled, onSelectPushDistributor, showBatteryHelpDialogState)
+            }
+
+            if (onePage || current == SettingsCategory.EXTRAS) {
+                extrasSettings(state, s, ctx, onUpdate, onePage, onOpenScripts, onOpenSysinfo = { picked = SettingsCategory.SYSINFO })
+            }
+
+            if (onePage || current == SettingsCategory.SYSINFO) {
+                sysinfoSettings(s, onUpdate, onePage, sysinfoValues)
+            }
+
+            if (onePage || current == SettingsCategory.PRIVACY) {
+                privacySettings(state, s, ctx, onUpdate, onePage, onOpenIgnoreList)
+            }
+
+            if (onePage || current == SettingsCategory.MEDIA) {
+                mediaSettings(state, s, ctx, onUpdate, onePage)
+                transferSettings(state, s, ctx, onUpdate, onePage, dccFolderPicker)
             }
 
             if (onePage || current == SettingsCategory.LOGGING) {
                 loggingSettings(state, s, ctx, onUpdate, onePage, logsBytesState, confirmDeleteLogsState, exportLogsLauncher, folderPicker)
-            }
-
-            if (onePage || current == SettingsCategory.PRIVACY) {
-                privacySettings(state, s, ctx, onUpdate, onePage)
-            }
-
-            if (onePage || current == SettingsCategory.HISTORY) {
                 historySettings(state, s, ctx, onUpdate, onePage)
-            }
-
-            if (onePage || current == SettingsCategory.TRANSFERS) {
-                transferSettings(state, s, ctx, onUpdate, onePage, dccFolderPicker)
             }
 
             if (onePage || current == SettingsCategory.BACKUP) {

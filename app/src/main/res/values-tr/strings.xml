@@ -78,14 +78,11 @@
     <string name="chat_group_messages">Mesajlar</string>
     <string name="chat_group_format">Saat ve rumuzlar</string>
     <string name="section_highlights">Vurgulamalar</string>
-    <string name="section_irc">IRC</string>
     <string name="irc_group_sent">Gönderdiğiniz mesajlar</string>
     <string name="irc_group_connection">Bağlantı</string>
-    <string name="irc_group_tools">Araçlar</string>
     <string name="section_notifications">Bildirimler</string>
-    <string name="section_logging">Günlük</string>
     <string name="section_privacy">Gizlilik</string>
-    <string name="section_ircv3_history">IRCv3 Geçmişi</string>
+    <string name="section_ircv3_history">Sunucu geçmişi</string>
     <string name="section_file_transfers">Dosya aktarımları</string>
     <string name="setting_colorise_nicks">Takma adları renklendir</string>
     <string name="setting_own_nick_colour_title">Kendi nick rengin</string>
@@ -654,16 +651,22 @@
     <!-- Settings categories -->
     <string name="settings_cat_chat">Sohbet ve mesajlar</string>
     <string name="settings_cat_appearance_desc">Dil, tema, yazı tipleri, metin boyutu, düzen</string>
-    <string name="settings_cat_chat_desc">Renkler, zaman damgaları, olaylar, kenar çubukları, uzun yapıştırmalar</string>
-    <string name="settings_cat_media_desc">Görsel, bağlantı ve avatar önizlemeleri</string>
-    <string name="settings_cat_aliases_desc">Kendi eğik çizgi komutlarınız</string>
-    <string name="settings_cat_highlights_desc">Sizi uyaran kelimeler</string>
-    <string name="settings_cat_irc_desc">Bağlantı, uzakta, çıkış mesajları, yok sayma listesi, betikler</string>
-    <string name="settings_cat_notifications_desc">Uyarılar, ses ve titreşim</string>
-    <string name="settings_cat_logging_desc">Sohbet günlükleri, klasör ve saklama</string>
-    <string name="settings_cat_privacy_desc">İzinler, bağlantı onayı, yazma, okundu bilgisi, CTCP yanıtları</string>
-    <string name="settings_cat_history_desc">Sunucu tarafı geçmiş oynatma</string>
-    <string name="settings_cat_transfers_desc">DCC gönderme, alma ve bağlantı noktaları</string>
+    <string name="settings_cat_chat_desc">Renkler, zaman damgaları, olaylar ve uzun yapıştırmalar</string>
+    <string name="settings_cat_media_desc">Önizlemeler, avatarlar ve dosya aktarımı</string>
+    <string name="settings_cat_irc_desc">Bağlanma, uzakta, çıkış mesajları, bouncer\'lar ve push</string>
+    <string name="settings_cat_connection">Bağlantı</string>
+    <string name="settings_cat_keyboard">Klavye</string>
+    <string name="settings_cat_keyboard_desc">Arabelleklere, mesaj okumaya ve her tuşa kısayollar</string>
+    <string name="settings_cat_extras">Ekstralar</string>
+    <string name="settings_cat_extras_desc">Sistem bilgisi, şimdi çalan, betikler ve takma adlar</string>
+    <string name="settings_cat_media_files">Medya ve dosyalar</string>
+    <string name="settings_cat_history_logs">Geçmiş ve günlükler</string>
+    <string name="extras_group_np">Şimdi çalan</string>
+    <string name="extras_group_trouble">Sorun giderme</string>
+    <string name="irc_group_push">Push ve bouncer\'lar</string>
+    <string name="settings_cat_notifications_desc">Uyarılar, vurgular, sunucu bildirimleri, ses ve titreşim</string>
+    <string name="settings_cat_logging_desc">Sohbet günlükleri ve sunucudan geçmiş</string>
+    <string name="settings_cat_privacy_desc">İzinler, yoksayma listesi, bağlantılar, yazma, okundu bilgisi, CTCP yanıtları</string>
     <string name="settings_cat_backup_desc">Ayarlarınızı dışa aktarın veya geri yükleyin</string>
     <string name="settings_go_to_section">Bölüme git</string>
 
@@ -1275,7 +1278,6 @@
     <string name="theme_terminal">Terminal</string>
     <string name="theme_high_contrast_dark">Yüksek karşıtlık koyu</string>
     <string name="theme_high_contrast_light">Yüksek karşıtlık açık</string>
-    <string name="section_media_previews">Medya Önizlemeleri</string>
     <string name="setting_image_previews">Resim ve video önizlemelerini etkinleştir</string>
     <string name="setting_image_previews_desc">Sohbete gönderilen resimler ve YouTube bağlantıları için önizlemelere izin ver. Twitter/X bağlantıları fxtwitter.com aracılığıyla çözümlenir - Önizlemeler otomatik değildir.</string>
     <string name="setting_avatars">Avatarları göster</string>

@@ -21,9 +21,11 @@
 
 package fail.terrible.dev.heydrun.ui
 
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Card
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -32,6 +34,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -50,8 +53,23 @@ internal fun LazyListScope.privacySettings(
     ctx: android.content.Context,
     onUpdate: (UiSettings.() -> UiSettings) -> Unit,
     onePage: Boolean,
+    onOpenIgnoreList: () -> Unit,
 ) {
 if (onePage) item(key = "hdr_PRIVACY") { OnePageHeader(SettingsCategory.PRIVACY) }
+item(key = "set_44") {
+    Card(Modifier.fillMaxWidth()) {
+        Row(
+            Modifier.fillMaxWidth().padding(12.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(R.string.setting_ignore_list), style = MaterialTheme.typography.titleSmall)
+                Text(stringResource(R.string.setting_ignore_list_desc), style = MaterialTheme.typography.bodySmall)
+            }
+            KitButton(label = stringResource(R.string.manage), onClick = onOpenIgnoreList)
+        }
+    }
+}
 
 // First, as Android's own privacy settings put their permission manager: the permissions
 // screen again, with what each permission is for.
@@ -102,14 +120,6 @@ item(key = "set_82") {
         }
     }
 }
-item(key = "scripts_read_encrypted") {
-    Column(Modifier.fillMaxWidth()) {
-        SettingToggle(stringResource(R.string.setting_scripts_read_encrypted), s.scriptsReadEncrypted, description = stringResource(R.string.setting_scripts_read_encrypted_desc), modifier = Modifier.padding(bottom = 8.dp)) {
-            onUpdate { copy(scriptsReadEncrypted = !scriptsReadEncrypted) }
-        }
-    }
-}
-
 if (s.ctcpRepliesEnabled) {
     item(key = "ctcp_version_reply") {
         KitField(

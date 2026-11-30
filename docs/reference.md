@@ -2,90 +2,17 @@
 
 Settings are grouped into categories, and the longer ones into sections with headings, so a screen reader's heading navigation moves between them. To see every category on one page, choose One page at the top of Settings instead of Categories; **Go to section**, at the top, jumps to any category, and the screen reader lands on its heading. Settings also has a search.
 
-## Appearance
+## Accessibility
 
-### Language and theme
+Eight groups: Voice, Read aloud, Messages from other buffers, How messages read, Spoken alerts, Vision, Hearing and Interaction. Keyboard shortcuts have a page of their own, [Keyboard](#keyboard). Each is described in [Using Heydrun with a screen reader](screen-readers.md#accessibility-settings). Also:
 
-- **Language**: Heydrun's language, or System to follow your phone.
-- **Theme**: Dark, Light, Matrix, Terminal, High contrast dark, High contrast light, or System default. The high-contrast themes put full-strength text on pure black or white, with one strong colour and an outline round every control; every pairing is at least 7:1.
-- **Accent colour**: one of several colours, Wallpaper colours, or Custom.
+- **Keep the screen on**, under Read aloud: off by default. So the screen doesn't turn off during a long message or a run of them. **While reading aloud** keeps it on until about ten seconds after the last line Heydrun had read should have been said, reckoned from each line's length, as the screen reader doesn't say when it's done; **While Heydrun is open** keeps it on all the time Heydrun is on screen. Only while Heydrun is on screen, as Android allows, and it uses more battery.
+- **Voice speed** and **Voice pitch**, under Voice: shown with Speak with set to Text-to-speech. Heydrun's own voice only, from 0.5 to 3 and 0.5 to 2, where 1 is normal; your screen reader keeps its own. Also `/ttsrate` and `/ttspitch`.
+- **Caps Lock check**, under Spoken alerts: on by default. After a message of five or more letters sent all in capitals, Heydrun says "Sent in capitals. Is Caps Lock on?", as mIRC With Speech did.
 
-### Text
+## Keyboard
 
-- **App font** and **Chat font**: Open Sans, Inter, Monospace, Atkinson Hyperlegible, or a font file of your own. Atkinson Hyperlegible, from the Braille Institute, draws easily confused letters (I, l and 1; O and 0; b, d, p and q) so they're told apart at a glance. **Chat font style** sets regular, bold, italic or bold italic.
-- **Font size**: the size of chat text, from 60% to 200%. Reset to 100% puts it back.
-- **Chat line spacing**: the space between one message and the next.
-- **Font line height**: the space between the lines of one long message.
-- **Nicklist text size**: makes the nicklist's text larger or smaller; widening the nicklist still enlarges it too.
-
-### Layout
-
-- **Compact mode**: a slimmer top bar, with smaller buttons and title, for more room for messages. Buttons still take touches over the usual area.
-- **Network tabs**: the buffer list shows one network at a time, picked from tabs along the top, instead of every network in one long list. A screen reader reads each tab as its name, its connection and any unread messages.
-- **Buffer bar above the message box**: switch networks and buffers from a bar just above where you type, in place of the menu button and the buffer list.
-
-## Chat & Messages
-
-- **Colourise nicks**, **Show nick icons** and **My nick colour**.
-- **Enable mIRC colours** and **Enable ANSI colours**: show the colours people use in their messages.
-- **Shrink ASCII/ANSI art**: fits text art on screen.
-- **Coloured channel events**.
-- **Channel events**: a chip for each kind of event, Joins, Parts, Quits, Nick changes, Topic changes, Kicks and Mode changes, selected while it's shown. **Hide all** or **Show all** changes every one at once. Your own nick changes and kicks against you are always shown. A channel can have its own choice in **Channel settings**: **Same as Settings**, or **Custom for this channel**.
-- **Show topic bar**.
-- **Show timestamps**, **Timestamp format (Java)**, **Timestamp colour**, **Timestamp brackets** and **Nick brackets**.
-- **Show the server's time**, under Show timestamps: off by default, as in irssi, so a new message shows when it arrived by your phone's clock, and a server whose clock is off doesn't put others' messages out of step with yours. On, every message shows the time the server gave it, yours from its echo, as in Textual. Messages played back from history show the server's time either way. Read aloud uses the same time.
-- **Hide MOTD on connect**: hides the server's message of the day.
-- **Collect links**: off by default. Keeps the links people post, on every network, in a **Links** list, opened from More actions or with `/urls`. The newest 200 are kept, newest first, until Heydrun closes; a link posted again moves back to the top. Links in encrypted buffers are kept only while **Log encrypted messages**, in Settings, Logging, is on. **Include your own links**, shown once it's on, keeps the ones you post too. See [The Links list](screen-readers.md#the-links-list).
-- **Open buffers at the first unread message**: a buffer with unread messages opens at the first of them instead of the newest. Jump to unread does the same at any time.
-- **Swipe to reply**: off by default, so scrolling can't start a reply by accident. Reply is always in each message's actions.
-- **Name who you're replying to**: on by default. Replies are an IRCv3 feature: Heydrun, mIRC, Textual, Halloy and Goguma show yours as a reply, but irssi and HexChat show only the line. So in a channel, a reply starts with the nick it answers, such as "alice: ", and everyone sees who it's for. Not in private messages, or when you've started with their nick yourself.
-- Hiding events: **Hide hostnames in join/part/quit messages**, **Hide topic on entry**, and **Hide away/back messages**. **Smart filter** shows joins, parts, quits and nick changes only for people who spoke recently, within the number of minutes you choose. If someone speaks soon after joining, their join is shown then. **Group joins, parts and quits**, off by default, shows three or more in a row as one line, such as "3 joined, 1 left"; activate it to show each one.
-- **Landscape layout**: **Show buffer list by default** and **Show nicklist by default**. **Buffer list width** and **Nicklist width** set how wide each pane is, as a share of the screen, the same as dragging the divider beside it.
-- **Portrait layout**: **Side pane nicklist** shows the nicklist as a side pane instead of a popup, and **Nicklist width** sets how wide it is.
-- **Long pastes**: **Ask before sending long pastes** asks what to do when a message would go out as many lines: send them, join them into one line, or upload them as a paste. **Ask above this many lines** sets when it asks. **Paste service** is where pastes are uploaded. The default is pastebin.cloud.
-
-## Media previews
-
-- **Enable image & video previews**: allows previews for images and YouTube links. Previews load only when you ask for them.
-- **Link previews**: shows the title of a linked web page under the message. Heydrun fetches the page itself, so the site sees your IP address.
-- **Show avatars**: shows the pictures people set for themselves, in the nicklist and in notifications. Heydrun fetches them from the address each person chose, so those sites see your IP address. Never on a network that uses a proxy.
-- **Wi-Fi only**: loads previews only on Wi-Fi.
-
-## Custom aliases
-
-Your own slash commands. Give each one a name, without the `/`, and the command it runs, also without the `/`. You can also manage them with `/alias`. The command can use `$1` to `$9` for the words after it and `$*` for all of them, `$chan` or `$channel` for the buffer you're in, `$net` or `$network` and `$server` for the network, `$nick` or `$me` for your nick, and the [variables](#variables), such as `$model`.
-
-## Highlights
-
-- **Highlight on nick**: a message containing your nick counts as a mention.
-- **Extra highlight words (one per line)**: other words that count as mentions.
-
-A reply to one of your messages counts as a mention too, with or without your nick in it, on servers that send replies (`+draft/reply`).
-
-## IRC
-
-- **Ignore list**: hides messages and DCC offers from the nicks you choose, per network. On servers that offer SILENCE (UnrealIRCd, InspIRCd, Hybrid and others), anyone you ignore completely in private, as `/ignore` does by default, is also blocked on the server, so their private messages, notices and invites never reach your phone at all. If the server's list is full, the rest are ignored on your phone only.
-- **Scripts**: loads and manages `.hex` scripts. See [Scripting](scripting.md).
-- **Let scripts load images**: lets scripts show pictures from the internet, such as playing cards. On by default.
-- **Raw protocol log**: shows every line sent and received in a Raw buffer for each network. Passwords are hidden. Useful for reporting problems.
-- **Quit message** and **Part message**: sent when you leave a network or a channel without giving a reason, with `/quit`, `/part`, closing a channel or leaving Heydrun. Both take [variables](#variables), such as `$J` or `$model`. Through ZNC, a quit only detaches Heydrun from the bouncer, which stays on the network, so nobody there sees it; ZNC's own quit message, in its network settings, is what's shown when ZNC leaves. Networks running Solanum, such as Libera, show "Client Quit" instead of your message if you quit within five minutes of connecting.
-- **Now playing format (/np)**: what `/np` sends. `{track}` is artist - title; the other parts are `{title}`, `{artist}`, `{album}`, `{albumartist}`, `{genre}`, `{year}`, `{tracknumber}`, `{disc}`, `{composer}`, `{show}` (often a podcast's name), `{length}`, `{position}`, `{remaining}`, `{progress}` (such as 1:23/3:45), `{state}`, `{speed}`, `{player}` (the app playing it), `{output}` (where it's heard, such as headphones by name), `{volume}` and `{link}` (a Spotify or YouTube link, where the player gives one). A part the player doesn't give is left out, with its brackets. Start with `/me` to send it as an action. Blank uses `/me is listening to {track}`. Each part is a [variable](#variables) too, `$playstate` for `{state}`.
-- **Announce once it has played** and **At most once every**: for buffers set to **Announce what's playing**, in their settings or with `/np auto`, as AMIP does in mIRC. What's playing is said there through the format when the track changes, after it has played 30 seconds by default, so one you skip isn't, never twice running or while paused, and in each buffer at most once every 3 minutes by default.
-- **System info (/sysinfo)** opens a page of its own, with a switch for each part `/sysinfo` sends, in the order it sends them, and **Back to the usual parts**. Under each switch, and read with it, is what that part sends from your phone, such as "Sends: Cameras: back 50 MP, back 12 MP, front 10 MP", so you know before turning it on. The usual ones are on to start with: Heydrun's version, phone and Android version, processor, memory, storage, graphics, and time since restart. Off until you turn them on: battery charge, battery health, temperature and cycles, battery saver and heat, chip, processor speed, OpenGL ES and Vulkan, resolution, refresh rate and density, screen size, HDR, dark mode, text size and how long the screen waits before turning off, how many screens and each one's size, resolution and top refresh rate (from Android 16 QPR2 a flip or fold phone's other screen too, while it's off), whether the phone folds and how, brand, board and hardware, NFC, fingerprint, UWB, dual SIM, AV1 video and other hardware, number of sensors, cameras and their megapixels, the vibration motor and how many of its eight effects it plays, One UI version on a Samsung, security patch, Google Play system update, kernel and language, time awake since restart, and Heydrun's build, running time, networks and channels. Under **Parts that reveal more**, also off until chosen: how you're online, metered and link speed, screen reader, accessibility features and tools (such as Voice Access), automation apps (such as Tasker), other services using accessibility (such as Phone Link), where sound can play (speaker, wired, Bluetooth, USB or a hearing aid, by kind, never by name), keyboards attached such as a braille display's keys, the keyboard you type with, developer options with USB and wireless debugging, build number and bootloader, baseband version, time zone, mobile carrier and IP addresses. None needs a permission. `/sysinfo` with a part's name sends just that one; each part is a [variable](#variables) too.
-- **Server notices**, for IRC operators, opens a page of its own: what Heydrun does with each kind of server notice the server sends you, on UnrealIRCd, InspIRCd, Solanum (Libera, OFTC) and Ergo. Under People: someone connecting, someone leaving, nick changes and a whois on you; Operators: oper up, a failed oper attempt, oper override and rehash; Bans and kills: kills, bans (K-, G-, Z- and D-Lines and the like), bans removed and floods; Servers: netsplits and servers linking. Each is **Show and read aloud**, **Show only** or **Hide**, with its own **sound** and **notification** switches. To start with, people connecting, leaving and changing nick are shown only and make no sound, the rest are shown, read and sounded, and none notifies; **Back to the usual** puts that back. A notice is read short, such as "Kill: spammer, by alice, Spamming" or "alice is now bob". A notification is in its own Server notices category, and with While you're using Heydrun on it notifies while Heydrun is open too. This is only in Heydrun: nothing is changed on the server, such as your snomasks, so your bouncer and other clients, such as irssi, still get every notice. Reading aloud also needs Server notices on under Read aloud, in Accessibility, and notices not listed here are shown and read as before. On UnrealIRCd, Heydrun asks for `unrealircd.org/json-log`, which UnrealIRCd 6 gives operators by default, and tells each kind by the server's own name for it; elsewhere it goes by the words.
-- **Auto-away**: marks you away after Heydrun has been in the background for the number of minutes you choose, and back when you return. An away status you set yourself is left alone. **Away message** is what it says, and takes [variables](#variables). **Also on bouncer connections** is off by default, because a bouncer usually marks you away itself.
-- **Show connection status notification**.
-- **Keep the connection alive**: keeps Heydrun connected in the background.
-- **Connect when Heydrun starts**: on by default. When you open Heydrun, it connects the networks set to connect automatically. Off, you connect them yourself; Reconnect after device restart still connects them after a restart.
-- **Reconnect after device restart**: reconnects networks marked auto-connect after your phone restarts, without opening the app. Needs Keep the connection alive, and says so while that's off. **Wait for Wi-Fi** holds the connection until Wi-Fi is up.
-- **Auto-reconnect** and **Reconnect interval (seconds)**: whether and how often to retry when the connection drops.
-- **Push notifications**: lets servers that support it deliver messages through a push app, such as ntfy, so you can be notified without keeping a connection open. Without a push app installed, the switch is off and says one is needed.
-  - **Load ZNC's push module without asking**: shown with Push notifications on, and off by default. Heydrun asks before loading ZNC's push module on your ZNC; with this on, it loads it without asking. See [Push notifications through ZNC](znc-push.md).
-  - **Show message text in ZNC push**: shown with Push notifications on, and off by default. ZNC's push isn't encrypted, so with this on the message text passes your push server, such as ntfy, where whoever runs it can read it. Turn it on only for a push server you trust or run yourself. After changing it, choose **Set up push notifications** in the ZNC network's settings again. soju's and Ergo's pushes are encrypted and always show the text.
-  - **Message length in ZNC push**: shown with the message text on. How much of a message ZNC sends, 300 characters by default, from 50 to 1000. Choose Set up push notifications again after changing it.
-- **Load ZNC's controlpanel module without asking**: off by default. Heydrun uses ZNC's controlpanel module to add, change and delete networks and servers; when it isn't loaded, Heydrun asks before loading it, with **Don't ask again**. With this on, it loads it without asking.
-- **Rejoin on kick**: rejoins a channel after you're kicked. A second kick within 60 seconds isn't rejoined.
-- **Regain primary nick**: if your nick was taken when you connected, keeps trying to get it back for a few minutes. Not through a bouncer, which keeps the nick itself.
+The keyboard shortcuts: which keys with the number keys go to buffers 1 to 20, and which read the last 1 to 10 messages, each action's own key, and **Reset all keyboard shortcuts**.
 
 ## Notifications
 
@@ -125,7 +52,7 @@ Heydrun's own Do not disturb, at the top of Notifications. It's separate from An
 - **Repeat alerts**: Never by default. If a mention or private message stays unread, Heydrun alerts again every 2 minutes, up to the number of times you choose, while it isn't on screen. Reading, dismissing or muting the buffer stops the repeats, and a newer message starts the count again.
 - **Pin a buffer** to the top of its network, after the server buffer: **Pin to top** in More actions or in Channel settings or Query settings, or `/pin`; **Unpin** or `/unpin` undoes it. A pinned buffer shows a pin, read as "Pinned". New pins go after the others; **Move pin up** and **Move pin down** in More actions, or `/pin up` and `/pin down`, change the order, which stays on this phone. With a screen reader, a buffer's actions in the buffer list also have them, named for the buffer: **Pin #heydrun**, **Move #heydrun up** and **Move #heydrun down**.
 - **Mute a buffer** from **Channel settings** or **Query settings**, in More actions: Off, for 1 hour, 8 hours, 1 day or 1 week, or until you turn it back on. A notification's Mute for 1 hour does the first. A timed mute shows when it ends.
-- **Announce what's playing**, in **Channel settings** or **Query settings**, or `/np auto`: says what's playing there when the track changes, through the Now playing format, as set under Now playing format in Settings, IRC. Off by default.
+- **Announce what's playing**, in **Channel settings** or **Query settings**, or `/np auto`: says what's playing there when the track changes, through the Now playing format, as set under Now playing format in Settings, Extras. Off by default.
 - **Notify for every message**, in **Channel settings**: every message in that channel notifies, not only mentions, in its own Channel messages category with the message sound. Muting the channel still silences it.
 - **Notify list**: a notification when someone on a network's notify list comes online or goes offline. Add people with `/notify nick`. It works on every server: by MONITOR where the server offers it, otherwise WATCH, otherwise by asking once a minute (ISON), so there someone may show as online up to a minute late.
 - **Conversation bubbles**: message notifications can open the conversation as a floating bubble.
@@ -144,6 +71,17 @@ Heydrun's own Do not disturb, at the top of Notifications. It's separate from An
 
 - **Vibrate for mentions and private messages**, with **Vibration strength**. They use the same patterns as the in-app vibrations, a thud, a rise and a fall for a mention and a swirl and a fall for a private message; **Preview mention** and **Preview private message** let you feel them.
 
+### Highlights
+
+- **Highlight on nick**: a message containing your nick counts as a mention.
+- **Extra highlight words (one per line)**: other words that count as mentions.
+
+A reply to one of your messages counts as a mention too, with or without your nick in it, on servers that send replies (`+draft/reply`).
+
+### Server notices
+
+- **Server notices**, for IRC operators, opens a page of its own: what Heydrun does with each kind of server notice the server sends you, on UnrealIRCd, InspIRCd, Solanum (Libera, OFTC) and Ergo. Under People: someone connecting, someone leaving, nick changes and a whois on you; Operators: oper up, a failed oper attempt, oper override and rehash; Bans and kills: kills, bans (K-, G-, Z- and D-Lines and the like), bans removed and floods; Servers: netsplits and servers linking. Each is **Show and read aloud**, **Show only** or **Hide**, with its own **sound** and **notification** switches. To start with, people connecting, leaving and changing nick are shown only and make no sound, the rest are shown, read and sounded, and none notifies; **Back to the usual** puts that back. A notice is read short, such as "Kill: spammer, by alice, Spamming" or "alice is now bob". A notification is in its own Server notices category, and with While you're using Heydrun on it notifies while Heydrun is open too. This is only in Heydrun: nothing is changed on the server, such as your snomasks, so your bouncer and other clients, such as irssi, still get every notice. Reading aloud also needs Server notices on under Read aloud, in Accessibility, and notices not listed here are shown and read as before. On UnrealIRCd, Heydrun asks for `unrealircd.org/json-log`, which UnrealIRCd 6 gives operators by default, and tells each kind by the server's own name for it; elsewhere it goes by the words.
+
 ## In-app sounds
 
 Heydrun's own sounds and vibrations have a Settings category of their own.
@@ -154,7 +92,7 @@ Heydrun's own sounds and vibrations have a Settings category of their own.
   - **Accessibility volume**: your screen reader's volume, so one control sets both. Plays on vibrate or silent, and in Do Not Disturb.
   - **Alarm volume**: plays on silent and usually in Do Not Disturb. It can be loud.
 - **Sound level** sets how loud Heydrun's sounds are within that volume. The sounds are all the same loudness.
-- **In-app sounds**: off by default. Heydrun's own short sounds for messages and events, played while Heydrun is open, from the buffers you choose, and with Play sounds in the background, while it isn't too. Once on, each kind has its own switch: new messages, messages you send, actions, your actions, notices, your notices, private messages, your private messages, mentions, highlight words, joins, parts, kicks, kicking someone yourself, quits, someone typing, your notify list coming online and going offline, invites, being kicked, file and chat offers, nick changes, topic changes, connected and disconnected, reactions to you and your reactions. Being kicked, invites, offers and your notify list sound wherever you are in Heydrun; nick and topic changes, like joins, only in the buffer on screen. Joins, parts and quits sound only when their line is shown, so hidden or smart-filtered ones stay quiet. An operator's server notices have four sounds, as Server notices in Settings, IRC turns them on kind by kind: someone connecting, someone leaving, trouble (a kill, a ban, a flood or a failed oper attempt), and the rest; a netsplit has the netsplit sound. They sound wherever you are in Heydrun.
+- **In-app sounds**: off by default. Heydrun's own short sounds for messages and events, played while Heydrun is open, from the buffers you choose, and with Play sounds in the background, while it isn't too. Once on, each kind has its own switch: new messages, messages you send, actions, your actions, notices, your notices, private messages, your private messages, mentions, highlight words, joins, parts, kicks, kicking someone yourself, quits, someone typing, your notify list coming online and going offline, invites, being kicked, file and chat offers, nick changes, topic changes, connected and disconnected, reactions to you and your reactions. Being kicked, invites, offers and your notify list sound wherever you are in Heydrun; nick and topic changes, like joins, only in the buffer on screen. Joins, parts and quits sound only when their line is shown, so hidden or smart-filtered ones stay quiet. An operator's server notices have four sounds, as Server notices in Settings, Notifications turns them on kind by kind: someone connecting, someone leaving, trouble (a kill, a ban, a flood or a failed oper attempt), and the rest; a netsplit has the netsplit sound. They sound wherever you are in Heydrun.
 - **Sounds for messages and events**, shown with In-app sounds on: which buffers' messages, actions, joins, parts, quits, kicks, and nick and topic changes make their sound. **The buffer on screen**, the default; **The buffer you're in, even in the background**; or **Every buffer, as irssi-sound plays them**, the way irssi-sound and AdiIRC do. A muted buffer stays quiet unless it's on screen, and a mention or private message elsewhere sounds once, with its alert.
 - **Play sounds in the background**: off by default, and needs Keep the connection alive. Heydrun's own sounds play while it isn't on screen too, instead of notification sounds, on the same Sound channel: mentions, private messages, notices to you, invites, being kicked, your notify list, and connecting and disconnecting. The buffer you're in, or every buffer, sounds too if Sounds for messages and events says so, and notifications still vibrate as Android has them set. Android's Do Not Disturb keeps them quiet. Android 17 lets an app play sound in the background only from a foreground service started while it was open, so after the phone restarts they wait until you've opened Heydrun once.
 - Each sound has **Play**, to hear it, and **Change**, to use one of Android's sounds or an audio file of your own, or to go back to Heydrun's.
@@ -163,16 +101,122 @@ Heydrun's own sounds and vibrations have a Settings category of their own.
 - **Sound packs**: **Use a sound pack folder** or **Use a sound pack zip** sets every sound the pack has a file for at once, and **Use Heydrun's sounds** puts them all back. A pack is sounds named after events, such as `join.wav` or `netsplit.wav`, as mIRC With Speech's packs are; packs made for mIRC With Speech, AdiIRC and irssi-sound work too, and Heydrun's own names (`mention`, `notify_online` or `snd_notify_online`) always match. WAV, OGG, MP3, FLAC, M4A and Opus files are used. A folder is read where it is; a zip's sounds are copied into Heydrun, at most 5 MB each. Sounds a pack leaves out keep what they had.
 - **Each event's sound**, with its switch, **Play**, **Change** and vibration, under headings: Messages; Private messages and mentions; Channel events; Your place in a channel; Services and your account; Connection, notify list and files; and Server notices. Besides irssi-sound's, Heydrun has its own, in irssi-sound's style: being made an operator or given voice, and losing either; being banned from a channel, or a channel needing a key or an invite; a netsplit, once for its many quits; someone knocking on a channel; NickServ asking you to identify, logging in to your account (by SASL or NickServ), or the login failing; a new memo from MemoServ; and an operator's server notices: a burst of noise, as the server's notice, then join's or part's two tones as someone connects or leaves, a quick volley ending in a slam for trouble, and a sweep up for the rest.
 
-## Accessibility
+## Chat & Messages
 
-Nine groups: Voice, Read aloud, Messages from other buffers, How messages read, Spoken alerts, Vision, Hearing, Interaction and Keyboard shortcuts. Each is described in [Using Heydrun with a screen reader](screen-readers.md#accessibility-settings). Also:
+- **Colourise nicks**, **Show nick icons** and **My nick colour**.
+- **Enable mIRC colours** and **Enable ANSI colours**: show the colours people use in their messages.
+- **Shrink ASCII/ANSI art**: fits text art on screen.
+- **Coloured channel events**.
+- **Channel events**: a chip for each kind of event, Joins, Parts, Quits, Nick changes, Topic changes, Kicks and Mode changes, selected while it's shown. **Hide all** or **Show all** changes every one at once. Your own nick changes and kicks against you are always shown. A channel can have its own choice in **Channel settings**: **Same as Settings**, or **Custom for this channel**.
+- **Show timestamps**, **Timestamp format (Java)**, **Timestamp colour**, **Timestamp brackets** and **Nick brackets**.
+- **Show the server's time**, under Show timestamps: off by default, as in irssi, so a new message shows when it arrived by your phone's clock, and a server whose clock is off doesn't put others' messages out of step with yours. On, every message shows the time the server gave it, yours from its echo, as in Textual. Messages played back from history show the server's time either way. Read aloud uses the same time.
+- **Hide MOTD on connect**: hides the server's message of the day.
+- **Collect links**: off by default. Keeps the links people post, on every network, in a **Links** list, opened from More actions or with `/urls`. The newest 200 are kept, newest first, until Heydrun closes; a link posted again moves back to the top. Links in encrypted buffers are kept only while **Log encrypted messages**, in Settings, History and logs, is on. **Include your own links**, shown once it's on, keeps the ones you post too. See [The Links list](screen-readers.md#the-links-list).
+- **Open buffers at the first unread message**: a buffer with unread messages opens at the first of them instead of the newest. Jump to unread does the same at any time.
+- **Swipe to reply**: off by default, so scrolling can't start a reply by accident. Reply is always in each message's actions.
+- **Name who you're replying to**: on by default. Replies are an IRCv3 feature: Heydrun, mIRC, Textual, Halloy and Goguma show yours as a reply, but irssi and HexChat show only the line. So in a channel, a reply starts with the nick it answers, such as "alice: ", and everyone sees who it's for. Not in private messages, or when you've started with their nick yourself.
+- Hiding events: **Hide hostnames in join/part/quit messages**, **Hide topic on entry**, and **Hide away/back messages**. **Smart filter** shows joins, parts, quits and nick changes only for people who spoke recently, within the number of minutes you choose. If someone speaks soon after joining, their join is shown then. **Group joins, parts and quits**, off by default, shows three or more in a row as one line, such as "3 joined, 1 left"; activate it to show each one.
+- **Long pastes**: **Ask before sending long pastes** asks what to do when a message would go out as many lines: send them, join them into one line, or upload them as a paste. **Ask above this many lines** sets when it asks. **Paste service** is where pastes are uploaded. The default is pastebin.cloud.
 
-- **Keep the screen on**, under Read aloud: off by default. So the screen doesn't turn off during a long message or a run of them. **While reading aloud** keeps it on until about ten seconds after the last line Heydrun had read should have been said, reckoned from each line's length, as the screen reader doesn't say when it's done; **While Heydrun is open** keeps it on all the time Heydrun is on screen. Only while Heydrun is on screen, as Android allows, and it uses more battery.
-- **Voice speed** and **Voice pitch**, under Voice: shown with Speak with set to Text-to-speech. Heydrun's own voice only, from 0.5 to 3 and 0.5 to 2, where 1 is normal; your screen reader keeps its own. Also `/ttsrate` and `/ttspitch`.
-- **Caps Lock check**, under Spoken alerts: on by default. After a message of five or more letters sent all in capitals, Heydrun says "Sent in capitals. Is Caps Lock on?", as mIRC With Speech did.
-- **Scripts can speak**, under Spoken alerts: on by default. A script's `speak` is said through your screen reader or Heydrun's voice, for a spoken cue such as "your turn", a few lines at a time at most, while Heydrun is open and Do not disturb is off. See [Accessible scripts](scripting-for-screen-readers.md).
+## Appearance
 
-## Logging
+### Language and theme
+
+- **Language**: Heydrun's language, or System to follow your phone.
+- **Theme**: Dark, Light, Matrix, Terminal, High contrast dark, High contrast light, or System default. The high-contrast themes put full-strength text on pure black or white, with one strong colour and an outline round every control; every pairing is at least 7:1.
+- **Accent colour**: one of several colours, Wallpaper colours, or Custom.
+
+### Text
+
+- **App font** and **Chat font**: Open Sans, Inter, Monospace, Atkinson Hyperlegible, or a font file of your own. Atkinson Hyperlegible, from the Braille Institute, draws easily confused letters (I, l and 1; O and 0; b, d, p and q) so they're told apart at a glance. **Chat font style** sets regular, bold, italic or bold italic.
+- **Font size**: the size of chat text, from 60% to 200%. Reset to 100% puts it back.
+- **Chat line spacing**: the space between one message and the next.
+- **Font line height**: the space between the lines of one long message.
+- **Nicklist text size**: makes the nicklist's text larger or smaller; widening the nicklist still enlarges it too.
+
+### Layout
+
+- **Compact mode**: a slimmer top bar, with smaller buttons and title, for more room for messages. Buttons still take touches over the usual area.
+- **Network tabs**: the buffer list shows one network at a time, picked from tabs along the top, instead of every network in one long list. A screen reader reads each tab as its name, its connection and any unread messages.
+- **Buffer bar above the message box**: switch networks and buffers from a bar just above where you type, in place of the menu button and the buffer list.
+- **Show topic bar**.
+- **Landscape layout**: **Show buffer list by default** and **Show nicklist by default**. **Buffer list width** and **Nicklist width** set how wide each pane is, as a share of the screen, the same as dragging the divider beside it.
+- **Portrait layout**: **Side pane nicklist** shows the nicklist as a side pane instead of a popup, and **Nicklist width** sets how wide it is.
+
+## Connection
+
+- **Quit message** and **Part message**: sent when you leave a network or a channel without giving a reason, with `/quit`, `/part`, closing a channel or leaving Heydrun. Both take [variables](#variables), such as `$J` or `$model`. Through ZNC, a quit only detaches Heydrun from the bouncer, which stays on the network, so nobody there sees it; ZNC's own quit message, in its network settings, is what's shown when ZNC leaves. Networks running Solanum, such as Libera, show "Client Quit" instead of your message if you quit within five minutes of connecting.
+- **Auto-away**: marks you away after Heydrun has been in the background for the number of minutes you choose, and back when you return. An away status you set yourself is left alone. **Away message** is what it says, and takes [variables](#variables). **Also on bouncer connections** is off by default, because a bouncer usually marks you away itself.
+- **Show connection status notification**.
+- **Keep the connection alive**: keeps Heydrun connected in the background.
+- **Connect when Heydrun starts**: on by default. When you open Heydrun, it connects the networks set to connect automatically. Off, you connect them yourself; Reconnect after device restart still connects them after a restart.
+- **Reconnect after device restart**: reconnects networks marked auto-connect after your phone restarts, without opening the app. Needs Keep the connection alive, and says so while that's off. **Wait for Wi-Fi** holds the connection until Wi-Fi is up.
+- **Auto-reconnect** and **Reconnect interval (seconds)**: whether and how often to retry when the connection drops.
+- **Push notifications**: lets servers that support it deliver messages through a push app, such as ntfy, so you can be notified without keeping a connection open. Without a push app installed, the switch is off and says one is needed.
+  - **Load ZNC's push module without asking**: shown with Push notifications on, and off by default. Heydrun asks before loading ZNC's push module on your ZNC; with this on, it loads it without asking. See [Push notifications through ZNC](znc-push.md).
+  - **Show message text in ZNC push**: shown with Push notifications on, and off by default. ZNC's push isn't encrypted, so with this on the message text passes your push server, such as ntfy, where whoever runs it can read it. Turn it on only for a push server you trust or run yourself. After changing it, choose **Set up push notifications** in the ZNC network's settings again. soju's and Ergo's pushes are encrypted and always show the text.
+  - **Message length in ZNC push**: shown with the message text on. How much of a message ZNC sends, 300 characters by default, from 50 to 1000. Choose Set up push notifications again after changing it.
+- **Load ZNC's controlpanel module without asking**: off by default. Heydrun uses ZNC's controlpanel module to add, change and delete networks and servers; when it isn't loaded, Heydrun asks before loading it, with **Don't ask again**. With this on, it loads it without asking.
+- **Rejoin on kick**: rejoins a channel after you're kicked. A second kick within 60 seconds isn't rejoined.
+- **Regain primary nick**: if your nick was taken when you connected, keeps trying to get it back for a few minutes. Not through a bouncer, which keeps the nick itself.
+
+## Extras
+
+What Heydrun does beyond chatting.
+
+### System info
+
+- **System info (/sysinfo)** opens a page of its own, with a switch for each part `/sysinfo` sends, in the order it sends them, and **Back to the usual parts**. Under each switch, and read with it, is what that part sends from your phone, such as "Sends: Cameras: back 50 MP, back 12 MP, front 10 MP", so you know before turning it on. The usual ones are on to start with: Heydrun's version, phone and Android version, processor, memory, storage, graphics, and time since restart. Off until you turn them on: battery charge, battery health, temperature and cycles, battery saver and heat, chip, processor speed, OpenGL ES and Vulkan, resolution, refresh rate and density, screen size, HDR, dark mode, text size and how long the screen waits before turning off, how many screens and each one's size, resolution and top refresh rate (from Android 16 QPR2 a flip or fold phone's other screen too, while it's off), whether the phone folds and how, brand, board and hardware, NFC, fingerprint, UWB, dual SIM, AV1 video and other hardware, number of sensors, cameras and their megapixels, the vibration motor and how many of its eight effects it plays, One UI version on a Samsung, security patch, Google Play system update, kernel and language, time awake since restart, and Heydrun's build, running time, networks and channels. Under **Parts that reveal more**, also off until chosen: how you're online, metered and link speed, screen reader, accessibility features and tools (such as Voice Access), automation apps (such as Tasker), other services using accessibility (such as Phone Link), where sound can play (speaker, wired, Bluetooth, USB or a hearing aid, by kind, never by name), keyboards attached such as a braille display's keys, the keyboard you type with, developer options with USB and wireless debugging, build number and bootloader, baseband version, time zone, mobile carrier and IP addresses. None needs a permission. `/sysinfo` with a part's name sends just that one; each part is a [variable](#variables) too.
+
+### Now playing
+
+- **Now playing format (/np)**: what `/np` sends. `{track}` is artist - title; the other parts are `{title}`, `{artist}`, `{album}`, `{albumartist}`, `{genre}`, `{year}`, `{tracknumber}`, `{disc}`, `{composer}`, `{show}` (often a podcast's name), `{length}`, `{position}`, `{remaining}`, `{progress}` (such as 1:23/3:45), `{state}`, `{speed}`, `{player}` (the app playing it), `{output}` (where it's heard, such as headphones by name), `{volume}` and `{link}` (a Spotify or YouTube link, where the player gives one). A part the player doesn't give is left out, with its brackets. Start with `/me` to send it as an action. Blank uses `/me is listening to {track}`. Each part is a [variable](#variables) too, `$playstate` for `{state}`.
+- **Announce once it has played** and **At most once every**: for buffers set to **Announce what's playing**, in their settings or with `/np auto`, as AMIP does in mIRC. What's playing is said there through the format when the track changes, after it has played 30 seconds by default, so one you skip isn't, never twice running or while paused, and in each buffer at most once every 3 minutes by default.
+
+### Scripts
+
+- **Scripts**: loads and manages `.hex` scripts. See [Scripting](scripting.md).
+- **Let scripts load images**: lets scripts show pictures from the internet, such as playing cards. On by default.
+- **Scripts can speak**: on by default. A script's `speak` is said through your screen reader or Heydrun's voice, for a spoken cue such as "your turn", a few lines at a time at most, while Heydrun is open and Do not disturb is off. See [Accessible scripts](scripting-for-screen-readers.md).
+- **Scripts can read encrypted messages**: on by default. Scripts see encrypted channels and queries as you do, so a script such as translate works there too. Off, they see none of the messages you send or receive there, so none can copy them elsewhere. Commands still reach scripts. See [Encryption](encryption.md#scripts-and-encrypted-buffers).
+
+### Custom aliases
+
+Your own slash commands. Give each one a name, without the `/`, and the command it runs, also without the `/`. You can also manage them with `/alias`. The command can use `$1` to `$9` for the words after it and `$*` for all of them, `$chan` or `$channel` for the buffer you're in, `$net` or `$network` and `$server` for the network, `$nick` or `$me` for your nick, and the [variables](#variables), such as `$model`.
+
+### Troubleshooting
+
+- **Raw protocol log**: shows every line sent and received in a Raw buffer for each network. Passwords are hidden. Useful for reporting problems.
+
+## Privacy
+
+- **Ignore list**: hides messages and DCC offers from the nicks you choose, per network. On servers that offer SILENCE (UnrealIRCd, InspIRCd, Hybrid and others), anyone you ignore completely in private, as `/ignore` does by default, is also blocked on the server, so their private messages, notices and invites never reach your phone at all. If the server's list is full, the rest are ignored on your phone only.
+- **Review permissions**: opens the permissions screen again, with what each permission is for: notifications, staying connected, and devices on your network.
+- **Ask before opening IRC links**: an `irc://` or `ircs://` link from a web page or another app asks before it connects to a saved network or joins a channel.
+- **Send typing indicators**: lets others see when you're typing. Off by default.
+- **Show others' typing indicators**.
+  On BitlBee, which says so as it connects, directly or through ZNC, typing works with your IM contacts too, as BitlBee's own `TYPING` messages, both ways, once BitlBee is set to send them: `/bitlbee set typing_notice true`, then `/bitlbee save`. A contact who has typed something and stopped shows as pausing.
+- **Read receipts**: off by default. In queries, lets people know when you've read their messages, and shows when they've read yours. Shared with HexDroid, it works only when you both use Heydrun or HexDroid with this on; other clients ignore it. It isn't an IRC standard: Heydrun sends a hidden message (a TAGMSG with the `+hexdroid.org/read` tag, naming the newest message you've seen) once you're looking at the newest message with Heydrun open. It passes through the server, so whoever runs it can see when you read. Servers that refuse client tags (CLIENTTAGDENY) don't pass it on. Not to be confused with read markers, which keep your own place in step across your own devices.
+- **Answer CTCP requests**: replies to VERSION, TIME, PING and similar requests from other people's clients. Turn it off to ignore them. With it on:
+  - **VERSION reply**: your own answer to VERSION, as irssi's `ctcp_version_reply`, up to 200 characters, with [variables](#variables) filled in, such as `Heydrun v$J on $sysname $sysrelease`. Blank sends Heydrun's version.
+  - **USERINFO and FINGER reply**: up to 100 characters, with [variables](#variables). Blank sends your real name.
+
+## Media and files
+
+- **Enable image & video previews**: allows previews for images and YouTube links. Previews load only when you ask for them.
+- **Link previews**: shows the title of a linked web page under the message. Heydrun fetches the page itself, so the site sees your IP address.
+- **Show avatars**: shows the pictures people set for themselves, in the nicklist and in notifications. Heydrun fetches them from the address each person chose, so those sites see your IP address. Never on a network that uses a proxy.
+- **Wi-Fi only**: loads previews only on Wi-Fi.
+
+### File transfers
+
+- **Enable DCC**.
+- **Use SDCC (TLS encryption)**: encrypts the files and chats you start. The other person's client must support it too.
+- **Download folder**.
+- **Lowest incoming port** and **Highest incoming port**: the ports Heydrun listens on for transfers.
+- **Trusted senders**, on the File transfers screen: nicks whose file offers are accepted without asking, so transfers can finish while you're away. The list is per network and ignores case. You can also choose **Auto-accept files** on a person in the nicklist, or by tapping their name in chat, and **Stop auto-accepting** to undo it. Only trust people you know: a nick isn't an identity, and someone else can take it once its owner disconnects. Only files that state a size of up to 1 GB are accepted unattended; larger ones, and ones with no size, wait for you. A sender can have three offers waiting at once, and there can be twenty in all; more are ignored, with a note in the server buffer.
+
+## History and logs
 
 - **Enable logging** and **Log server buffer**.
 - **Log encrypted messages**: on by default. Messages in encrypted channels and queries go into chat logs as readable text, like any other. Off, they're kept out of the logs, but they won't be in the scrollback when you reopen Heydrun. See [Encryption](encryption.md#chat-logs-and-encrypted-buffers).
@@ -181,31 +225,10 @@ Nine groups: Voice, Read aloud, Messages from other buffers, How messages read, 
 - **Keep logs for (days)**: how long logs are kept. 0 keeps them forever.
 - **Lines kept per buffer**: how many lines each buffer keeps. The default is 800.
 
-## Privacy
-
-- **Review permissions**: opens the permissions screen again, with what each permission is for: notifications, staying connected, and devices on your network.
-- **Ask before opening IRC links**: an `irc://` or `ircs://` link from a web page or another app asks before it connects to a saved network or joins a channel.
-- **Send typing indicators**: lets others see when you're typing. Off by default.
-- **Show others' typing indicators**.
-  On BitlBee, which says so as it connects, directly or through ZNC, typing works with your IM contacts too, as BitlBee's own `TYPING` messages, both ways, once BitlBee is set to send them: `/bitlbee set typing_notice true`, then `/bitlbee save`. A contact who has typed something and stopped shows as pausing.
-- **Scripts can read encrypted messages**: on by default. Scripts see encrypted channels and queries as you do, so a script such as translate works there too. Off, they see none of the messages you send or receive there, so none can copy them elsewhere. Commands still reach scripts. See [Encryption](encryption.md#scripts-and-encrypted-buffers).
-- **Read receipts**: off by default. In queries, lets people know when you've read their messages, and shows when they've read yours. Shared with HexDroid, it works only when you both use Heydrun or HexDroid with this on; other clients ignore it. It isn't an IRC standard: Heydrun sends a hidden message (a TAGMSG with the `+hexdroid.org/read` tag, naming the newest message you've seen) once you're looking at the newest message with Heydrun open. It passes through the server, so whoever runs it can see when you read. Servers that refuse client tags (CLIENTTAGDENY) don't pass it on. Not to be confused with read markers, which keep your own place in step across your own devices.
-- **Answer CTCP requests**: replies to VERSION, TIME, PING and similar requests from other people's clients. Turn it off to ignore them. With it on:
-  - **VERSION reply**: your own answer to VERSION, as irssi's `ctcp_version_reply`, up to 200 characters, with [variables](#variables) filled in, such as `Heydrun v$J on $sysname $sysrelease`. Blank sends Heydrun's version.
-  - **USERINFO and FINGER reply**: up to 100 characters, with [variables](#variables). Blank sends your real name.
-
-## IRCv3 history
+### Server history
 
 - **History fetch limit**: how many past messages to fetch when you join a channel, on servers that keep history. 0 turns it off.
 - **Count fetched history as unread** and **Trigger notifications for fetched history**.
-
-## File transfers
-
-- **Enable DCC**.
-- **Use SDCC (TLS encryption)**: encrypts the files and chats you start. The other person's client must support it too.
-- **Download folder**.
-- **Lowest incoming port** and **Highest incoming port**: the ports Heydrun listens on for transfers.
-- **Trusted senders**, on the File transfers screen: nicks whose file offers are accepted without asking, so transfers can finish while you're away. The list is per network and ignores case. You can also choose **Auto-accept files** on a person in the nicklist, or by tapping their name in chat, and **Stop auto-accepting** to undo it. Only trust people you know: a nick isn't an identity, and someone else can take it once its owner disconnects. Only files that state a size of up to 1 GB are accepted unattended; larger ones, and ones with no size, wait for you. A sender can have three offers waiting at once, and there can be twenty in all; more are ignored, with a note in the server buffer.
 
 ## Backup & Restore
 
@@ -285,7 +308,7 @@ The guides [Using ZNC](znc.md), [Using soju](soju.md) and [Using Ergo](ergo.md) 
 - **Playback**: shown for ZNC. With ZNC's playback module loaded, **Missed messages**, the default, plays each channel and query from the last line Heydrun saw in it, even after Heydrun was closed. **Everything ZNC kept** plays the whole of each buffer every time you connect. **Off** doesn't use the module, so ZNC replays its buffers its own way.
 - **Clear ZNC's copy after playback**: once a buffer is played here, ZNC forgets those lines, for all your clients. Leave it off if you also use ZNC from another device.
 - **Client ID**: ZNC logs this device in as `user@phone/network`, which modules such as clientbuffer use to keep this device's place apart from your other clients'.
-- **Set up push notifications**: shown while connected to ZNC. Asks whether to set up ZNC's push module for this network only or for all networks on the ZNC account, then asks ZNC which modules are loaded, loads push if needed and points it at your push app; ZNC's answers appear in the server buffer. **Show the commands**, in the same dialog, writes those commands into the server buffer to send by hand instead. The network's settings then say how push is set up. The message text is left out unless **Show message text in ZNC push** is on, in Settings, IRC. See [Push notifications through ZNC](znc-push.md).
+- **Set up push notifications**: shown while connected to ZNC. Asks whether to set up ZNC's push module for this network only or for all networks on the ZNC account, then asks ZNC which modules are loaded, loads push if needed and points it at your push app; ZNC's answers appear in the server buffer. **Show the commands**, in the same dialog, writes those commands into the server buffer to send by hand instead. The network's settings then say how push is set up. The message text is left out unless **Show message text in ZNC push** is on, in Settings, Connection. See [Push notifications through ZNC](znc-push.md).
 
 Heydrun also shows your messages from other clients, and buffextras' lines as the events they were. See [Using ZNC](znc.md) for all of it.
 

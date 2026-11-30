@@ -78,14 +78,11 @@
     <string name="chat_group_messages">Mensajes</string>
     <string name="chat_group_format">Hora y nicks</string>
     <string name="section_highlights">Resaltados</string>
-    <string name="section_irc">IRC</string>
     <string name="irc_group_sent">Mensajes que envías</string>
     <string name="irc_group_connection">Conexión</string>
-    <string name="irc_group_tools">Herramientas</string>
     <string name="section_notifications">Notificaciones</string>
-    <string name="section_logging">Registro</string>
     <string name="section_privacy">Privacidad</string>
-    <string name="section_ircv3_history">Historial IRCv3</string>
+    <string name="section_ircv3_history">Historial del servidor</string>
     <string name="section_file_transfers">Transferencias de archivos</string>
     <string name="setting_colorise_nicks">Colorear nicks</string>
     <string name="setting_own_nick_colour_title">Color de tu nick</string>
@@ -654,16 +651,22 @@
     <!-- Settings categories -->
     <string name="settings_cat_chat">Chat y mensajes</string>
     <string name="settings_cat_appearance_desc">Idioma, tema, fuentes, tamaño del texto, diseño</string>
-    <string name="settings_cat_chat_desc">Colores, marcas de tiempo, eventos, barras laterales, pegados largos</string>
-    <string name="settings_cat_media_desc">Vistas previas de imágenes, enlaces y avatares</string>
-    <string name="settings_cat_aliases_desc">Tus propios comandos de barra</string>
-    <string name="settings_cat_highlights_desc">Palabras que te avisan</string>
-    <string name="settings_cat_irc_desc">Conexión, ausencia, mensajes de salida, lista de ignorados, scripts</string>
-    <string name="settings_cat_notifications_desc">Avisos, sonido y vibración</string>
-    <string name="settings_cat_logging_desc">Registros de chat, carpeta y retención</string>
-    <string name="settings_cat_privacy_desc">Permisos, avisos de enlaces, escritura, confirmaciones de lectura, respuestas CTCP</string>
-    <string name="settings_cat_history_desc">Reproducción del historial del servidor</string>
-    <string name="settings_cat_transfers_desc">Envío y recepción DCC, y puertos</string>
+    <string name="settings_cat_chat_desc">Colores, marcas de tiempo, eventos y pegados largos</string>
+    <string name="settings_cat_media_desc">Vistas previas, avatares y transferencias</string>
+    <string name="settings_cat_irc_desc">Conexión, ausencia, mensajes de salida, bouncers y push</string>
+    <string name="settings_cat_connection">Conexión</string>
+    <string name="settings_cat_keyboard">Teclado</string>
+    <string name="settings_cat_keyboard_desc">Atajos a búferes, para leer mensajes y de cada tecla</string>
+    <string name="settings_cat_extras">Extras</string>
+    <string name="settings_cat_extras_desc">Información del sistema, reproduciendo, scripts y alias</string>
+    <string name="settings_cat_media_files">Multimedia y archivos</string>
+    <string name="settings_cat_history_logs">Historial y registros</string>
+    <string name="extras_group_np">Reproduciendo</string>
+    <string name="extras_group_trouble">Solución de problemas</string>
+    <string name="irc_group_push">Push y bouncers</string>
+    <string name="settings_cat_notifications_desc">Alertas, menciones, avisos del servidor, sonido y vibración</string>
+    <string name="settings_cat_logging_desc">Registros de chat e historial del servidor</string>
+    <string name="settings_cat_privacy_desc">Permisos, lista de ignorados, enlaces, escritura, confirmaciones de lectura, respuestas CTCP</string>
     <string name="settings_cat_backup_desc">Exporta o restaura tus ajustes</string>
     <string name="settings_go_to_section">Ir a la sección</string>
 
@@ -1275,7 +1278,6 @@
     <string name="theme_terminal">Terminal</string>
     <string name="theme_high_contrast_dark">Alto contraste oscuro</string>
     <string name="theme_high_contrast_light">Alto contraste claro</string>
-    <string name="section_media_previews">Vistas previas de medios</string>
     <string name="setting_image_previews">Activar vistas previas de imágenes y vídeos</string>
     <string name="setting_image_previews_desc">Permitir vistas previas de imágenes y enlaces de YouTube publicados en el chat. Los enlaces de Twitter/X se resuelven a través de fxtwitter.com - Las vistas previas no son automáticas.</string>
     <string name="setting_avatars">Mostrar avatares</string>

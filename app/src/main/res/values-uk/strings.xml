@@ -78,14 +78,11 @@
     <string name="chat_group_messages">Повідомлення</string>
     <string name="chat_group_format">Час і ніки</string>
     <string name="section_highlights">Виділення</string>
-    <string name="section_irc">IRC</string>
     <string name="irc_group_sent">Ваші повідомлення</string>
     <string name="irc_group_connection">З\'єднання</string>
-    <string name="irc_group_tools">Інструменти</string>
     <string name="section_notifications">Сповіщення</string>
-    <string name="section_logging">Журналювання</string>
     <string name="section_privacy">Приватність</string>
-    <string name="section_ircv3_history">Історія IRCv3</string>
+    <string name="section_ircv3_history">Історія сервера</string>
     <string name="section_file_transfers">Передавання файлів</string>
     <string name="setting_colorise_nicks">Розфарбовувати ніки</string>
     <string name="setting_own_nick_colour_title">Колір власного ніка</string>
@@ -654,16 +651,22 @@
     <!-- Settings categories -->
     <string name="settings_cat_chat">Чат і повідомлення</string>
     <string name="settings_cat_appearance_desc">Мова, тема, шрифти, розмір тексту, розташування</string>
-    <string name="settings_cat_chat_desc">Кольори, час, події, бічні панелі, довгі вставлення</string>
-    <string name="settings_cat_media_desc">Попередній перегляд зображень, посилань і аватарів</string>
-    <string name="settings_cat_aliases_desc">Ваші власні слеш-команди</string>
-    <string name="settings_cat_highlights_desc">Слова, які вас сповіщають</string>
-    <string name="settings_cat_irc_desc">З’єднання, відсутність, повідомлення виходу, список ігнорування, скрипти</string>
-    <string name="settings_cat_notifications_desc">Сповіщення, звук і вібрація</string>
-    <string name="settings_cat_logging_desc">Журнали чату, тека та зберігання</string>
-    <string name="settings_cat_privacy_desc">Дозволи, перевірка посилань, набір тексту, звіти про прочитання, відповіді CTCP</string>
-    <string name="settings_cat_history_desc">Відтворення історії з сервера</string>
-    <string name="settings_cat_transfers_desc">Надсилання й отримання DCC, порти</string>
+    <string name="settings_cat_chat_desc">Кольори, позначки часу, події та довгі вставки</string>
+    <string name="settings_cat_media_desc">Попередній перегляд, аватари та передавання файлів</string>
+    <string name="settings_cat_irc_desc">Підключення, відсутність, повідомлення виходу, баунсери та push</string>
+    <string name="settings_cat_connection">Підключення</string>
+    <string name="settings_cat_keyboard">Клавіатура</string>
+    <string name="settings_cat_keyboard_desc">Скорочення для буферів, читання повідомлень і кожної клавіші</string>
+    <string name="settings_cat_extras">Додатково</string>
+    <string name="settings_cat_extras_desc">Відомості про систему, зараз грає, скрипти й псевдоніми</string>
+    <string name="settings_cat_media_files">Медіа та файли</string>
+    <string name="settings_cat_history_logs">Історія та журнали</string>
+    <string name="extras_group_np">Зараз грає</string>
+    <string name="extras_group_trouble">Усунення несправностей</string>
+    <string name="irc_group_push">Push і баунсери</string>
+    <string name="settings_cat_notifications_desc">Сповіщення, згадки, серверні повідомлення, звук і вібрація</string>
+    <string name="settings_cat_logging_desc">Журнали чатів та історія з сервера</string>
+    <string name="settings_cat_privacy_desc">Дозволи, список ігнорування, посилання, набір тексту, звіти про прочитання, відповіді CTCP</string>
     <string name="settings_cat_backup_desc">Експорт або відновлення налаштувань</string>
     <string name="settings_go_to_section">Перейти до розділу</string>
 
@@ -1275,7 +1278,6 @@
     <string name="theme_terminal">Terminal</string>
     <string name="theme_high_contrast_dark">Висока контрастність, темна</string>
     <string name="theme_high_contrast_light">Висока контрастність, світла</string>
-    <string name="section_media_previews">Попередній перегляд медіа</string>
     <string name="setting_image_previews">Увімкнути перегляд зображень &amp; відео</string>
     <string name="setting_image_previews_desc">Дозволити попередній перегляд зображень і посилань YouTube, надісланих у чат. Посилання Twitter/X розпізнаються через fxtwitter.com - перегляд не відбувається автоматично.</string>
     <string name="setting_avatars">Показувати аватари</string>

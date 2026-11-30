@@ -78,14 +78,11 @@
     <string name="chat_group_messages">Wiadomości</string>
     <string name="chat_group_format">Czas i nicki</string>
     <string name="section_highlights">Podświetlenia</string>
-    <string name="section_irc">IRC</string>
     <string name="irc_group_sent">Wysyłane wiadomości</string>
     <string name="irc_group_connection">Połączenie</string>
-    <string name="irc_group_tools">Narzędzia</string>
     <string name="section_notifications">Powiadomienia</string>
-    <string name="section_logging">Logowanie</string>
     <string name="section_privacy">Prywatność</string>
-    <string name="section_ircv3_history">Historia IRCv3</string>
+    <string name="section_ircv3_history">Historia serwera</string>
     <string name="section_file_transfers">Przesyłanie plików</string>
     <string name="setting_colorise_nicks">Koloruj nicki</string>
     <string name="setting_own_nick_colour_title">Kolor własnego nicka</string>
@@ -654,16 +651,22 @@
     <!-- Settings categories -->
     <string name="settings_cat_chat">Czat i wiadomości</string>
     <string name="settings_cat_appearance_desc">Język, motyw, czcionki, rozmiar tekstu, układ</string>
-    <string name="settings_cat_chat_desc">Kolory, znaczniki czasu, zdarzenia, panele boczne, długie wklejenia</string>
-    <string name="settings_cat_media_desc">Podglądy obrazów, linków i awatarów</string>
-    <string name="settings_cat_aliases_desc">Twoje własne komendy ze slashem</string>
-    <string name="settings_cat_highlights_desc">Słowa, które Cię powiadamiają</string>
-    <string name="settings_cat_irc_desc">Połączenie, nieobecność, wiadomości wyjścia, lista ignorowanych, skrypty</string>
-    <string name="settings_cat_notifications_desc">Alerty, dźwięk i wibracje</string>
-    <string name="settings_cat_logging_desc">Logi czatu, folder i przechowywanie</string>
-    <string name="settings_cat_privacy_desc">Uprawnienia, sprawdzanie linków, pisanie, potwierdzenia odczytu, odpowiedzi CTCP</string>
-    <string name="settings_cat_history_desc">Odtwarzanie historii po stronie serwera</string>
-    <string name="settings_cat_transfers_desc">Wysyłanie i odbieranie DCC oraz porty</string>
+    <string name="settings_cat_chat_desc">Kolory, znaczniki czasu, zdarzenia i długie wklejenia</string>
+    <string name="settings_cat_media_desc">Podglądy, awatary i przesyłanie plików</string>
+    <string name="settings_cat_irc_desc">Łączenie, nieobecność, komunikaty wyjścia, bouncery i push</string>
+    <string name="settings_cat_connection">Połączenie</string>
+    <string name="settings_cat_keyboard">Klawiatura</string>
+    <string name="settings_cat_keyboard_desc">Skróty do buforów, czytania wiadomości i każdego klawisza</string>
+    <string name="settings_cat_extras">Dodatki</string>
+    <string name="settings_cat_extras_desc">Informacje o systemie, teraz odtwarzane, skrypty i aliasy</string>
+    <string name="settings_cat_media_files">Multimedia i pliki</string>
+    <string name="settings_cat_history_logs">Historia i logi</string>
+    <string name="extras_group_np">Teraz odtwarzane</string>
+    <string name="extras_group_trouble">Rozwiązywanie problemów</string>
+    <string name="irc_group_push">Push i bouncery</string>
+    <string name="settings_cat_notifications_desc">Alerty, wyróżnienia, powiadomienia serwera, dźwięk i wibracje</string>
+    <string name="settings_cat_logging_desc">Logi czatu i historia z serwera</string>
+    <string name="settings_cat_privacy_desc">Uprawnienia, lista ignorowanych, linki, pisanie, potwierdzenia odczytu, odpowiedzi CTCP</string>
     <string name="settings_cat_backup_desc">Eksportuj lub przywróć ustawienia</string>
     <string name="settings_go_to_section">Przejdź do sekcji</string>
 
@@ -1275,7 +1278,6 @@
     <string name="theme_terminal">Terminal</string>
     <string name="theme_high_contrast_dark">Wysoki kontrast ciemny</string>
     <string name="theme_high_contrast_light">Wysoki kontrast jasny</string>
-    <string name="section_media_previews">Podglądy mediów</string>
     <string name="setting_image_previews">Włącz podglądy obrazów i filmów</string>
     <string name="setting_image_previews_desc">Zezwalaj na podglądy obrazów i linków YouTube zamieszczonych na czacie. Linki Twitter/X są rozwiązywane przez fxtwitter.com - Podglądy nie są automatyczne.</string>
     <string name="setting_avatars">Pokazuj awatary</string>

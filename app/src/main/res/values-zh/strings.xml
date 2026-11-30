@@ -78,14 +78,11 @@
     <string name="chat_group_messages">消息</string>
     <string name="chat_group_format">时间和昵称</string>
     <string name="section_highlights">高亮</string>
-    <string name="section_irc">IRC</string>
     <string name="irc_group_sent">你发送的消息</string>
     <string name="irc_group_connection">连接</string>
-    <string name="irc_group_tools">工具</string>
     <string name="section_notifications">通知</string>
-    <string name="section_logging">日志</string>
     <string name="section_privacy">隐私</string>
-    <string name="section_ircv3_history">IRCv3 历史</string>
+    <string name="section_ircv3_history">服务器历史记录</string>
     <string name="section_file_transfers">文件传输</string>
     <string name="setting_colorise_nicks">为昵称着色</string>
     <string name="setting_own_nick_colour_title">我的昵称颜色</string>
@@ -654,16 +651,22 @@
     <!-- Settings categories -->
     <string name="settings_cat_chat">聊天与消息</string>
     <string name="settings_cat_appearance_desc">语言、主题、字体、文字大小、布局</string>
-    <string name="settings_cat_chat_desc">颜色、时间戳、事件、侧边栏、长粘贴</string>
-    <string name="settings_cat_media_desc">图片、链接和头像预览</string>
-    <string name="settings_cat_aliases_desc">你自己的斜杠命令</string>
-    <string name="settings_cat_highlights_desc">会提醒你的关键词</string>
-    <string name="settings_cat_irc_desc">连接、离开、退出消息、忽略列表、脚本</string>
-    <string name="settings_cat_notifications_desc">提醒、声音和振动</string>
-    <string name="settings_cat_logging_desc">聊天日志、文件夹和保留时长</string>
-    <string name="settings_cat_privacy_desc">权限、链接确认、输入状态、已读回执、CTCP 回复</string>
-    <string name="settings_cat_history_desc">服务器端历史回放</string>
-    <string name="settings_cat_transfers_desc">DCC 发送、接收和端口</string>
+    <string name="settings_cat_chat_desc">颜色、时间戳、事件和长粘贴</string>
+    <string name="settings_cat_media_desc">预览、头像和文件传输</string>
+    <string name="settings_cat_irc_desc">连接、离开、退出消息、bouncer 和推送</string>
+    <string name="settings_cat_connection">连接</string>
+    <string name="settings_cat_keyboard">键盘</string>
+    <string name="settings_cat_keyboard_desc">缓冲区、朗读消息和各按键的快捷键</string>
+    <string name="settings_cat_extras">附加功能</string>
+    <string name="settings_cat_extras_desc">系统信息、正在播放、脚本和别名</string>
+    <string name="settings_cat_media_files">媒体和文件</string>
+    <string name="settings_cat_history_logs">历史记录和日志</string>
+    <string name="extras_group_np">正在播放</string>
+    <string name="extras_group_trouble">故障排除</string>
+    <string name="irc_group_push">推送和 bouncer</string>
+    <string name="settings_cat_notifications_desc">提醒、高亮、服务器通知、声音和振动</string>
+    <string name="settings_cat_logging_desc">聊天日志和服务器历史</string>
+    <string name="settings_cat_privacy_desc">权限、忽略列表、链接检查、输入状态、已读回执、CTCP 回复</string>
     <string name="settings_cat_backup_desc">导出或恢复你的设置</string>
     <string name="settings_go_to_section">转到分区</string>
 
@@ -1275,7 +1278,6 @@
     <string name="theme_terminal">终端</string>
     <string name="theme_high_contrast_dark">高对比度深色</string>
     <string name="theme_high_contrast_light">高对比度浅色</string>
-    <string name="section_media_previews">媒体预览</string>
     <string name="setting_image_previews">启用图片和视频预览</string>
     <string name="setting_image_previews_desc">允许预览聊天中发布的图片和 YouTube 链接。Twitter/X 链接通过 fxtwitter.com 解析 - 预览不会自动加载。</string>
     <string name="setting_avatars">显示头像</string>

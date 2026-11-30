@@ -78,14 +78,11 @@
     <string name="chat_group_messages">Üzenetek</string>
     <string name="chat_group_format">Idő és becenevek</string>
     <string name="section_highlights">Kiemelések</string>
-    <string name="section_irc">IRC</string>
     <string name="irc_group_sent">Elküldött üzenetek</string>
     <string name="irc_group_connection">Kapcsolat</string>
-    <string name="irc_group_tools">Eszközök</string>
     <string name="section_notifications">Értesítések</string>
-    <string name="section_logging">Naplózás</string>
     <string name="section_privacy">Adatvédelem</string>
-    <string name="section_ircv3_history">IRCv3 Előzmény</string>
+    <string name="section_ircv3_history">Szerverelőzmények</string>
     <string name="section_file_transfers">Fájlátvitelek</string>
     <string name="setting_colorise_nicks">Becenév színezés</string>
     <string name="setting_own_nick_colour_title">Becenevem színe</string>
@@ -654,16 +651,22 @@
     <!-- Settings categories -->
     <string name="settings_cat_chat">Csevegés és üzenetek</string>
     <string name="settings_cat_appearance_desc">Nyelv, téma, betűtípusok, szövegméret, elrendezés</string>
-    <string name="settings_cat_chat_desc">Színek, időbélyegek, események, oldalsávok, hosszú beillesztések</string>
-    <string name="settings_cat_media_desc">Kép-, link- és profilkép-előnézetek</string>
-    <string name="settings_cat_aliases_desc">Saját perjeles parancsok</string>
-    <string name="settings_cat_highlights_desc">Szavak, amelyek értesítenek</string>
-    <string name="settings_cat_irc_desc">Kapcsolat, távollét, kilépési üzenetek, tiltólista, szkriptek</string>
-    <string name="settings_cat_notifications_desc">Riasztások, hang és rezgés</string>
-    <string name="settings_cat_logging_desc">Csevegésnaplók, mappa és megőrzés</string>
-    <string name="settings_cat_privacy_desc">Engedélyek, linkellenőrzés, gépelés, olvasási visszaigazolás, CTCP-válaszok</string>
-    <string name="settings_cat_history_desc">Kiszolgálóoldali előzmények lejátszása</string>
-    <string name="settings_cat_transfers_desc">DCC küldés, fogadás és portok</string>
+    <string name="settings_cat_chat_desc">Színek, időbélyegek, események és hosszú beillesztések</string>
+    <string name="settings_cat_media_desc">Előnézetek, avatarok és fájlátvitel</string>
+    <string name="settings_cat_irc_desc">Csatlakozás, távollét, kilépő üzenetek, bouncerek és push</string>
+    <string name="settings_cat_connection">Kapcsolat</string>
+    <string name="settings_cat_keyboard">Billentyűzet</string>
+    <string name="settings_cat_keyboard_desc">Gyorsbillentyűk pufferekhez, üzenetek felolvasásához és minden gombhoz</string>
+    <string name="settings_cat_extras">Extrák</string>
+    <string name="settings_cat_extras_desc">Rendszerinformáció, most szól, szkriptek és aliasok</string>
+    <string name="settings_cat_media_files">Média és fájlok</string>
+    <string name="settings_cat_history_logs">Előzmények és naplók</string>
+    <string name="extras_group_np">Most szól</string>
+    <string name="extras_group_trouble">Hibaelhárítás</string>
+    <string name="irc_group_push">Push és bouncerek</string>
+    <string name="settings_cat_notifications_desc">Értesítések, kiemelések, szerverüzenetek, hang és rezgés</string>
+    <string name="settings_cat_logging_desc">Csevegési naplók és előzmények a szerverről</string>
+    <string name="settings_cat_privacy_desc">Engedélyek, mellőzési lista, linkek, gépelés, olvasási visszaigazolás, CTCP-válaszok</string>
     <string name="settings_cat_backup_desc">Beállítások exportálása vagy visszaállítása</string>
     <string name="settings_go_to_section">Ugrás szakaszhoz</string>
 
@@ -1275,7 +1278,6 @@
     <string name="theme_terminal">Terminal</string>
     <string name="theme_high_contrast_dark">Nagy kontraszt, sötét</string>
     <string name="theme_high_contrast_light">Nagy kontraszt, világos</string>
-    <string name="section_media_previews">Média Előnézet</string>
     <string name="setting_image_previews">Kép &amp; videó előnézet bekapcsolása</string>
     <string name="setting_image_previews_desc">Csevegésben közzétett kép és YouTube link előnézet engedélyezése. A Twitter/X linkek feloldása fxtwitter.com-on keresztül történik - Az előnézet nem automatikus.</string>
     <string name="setting_avatars">Profilképek megjelenítése</string>

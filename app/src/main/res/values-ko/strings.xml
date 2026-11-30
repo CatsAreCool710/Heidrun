@@ -78,14 +78,11 @@
     <string name="chat_group_messages">메시지</string>
     <string name="chat_group_format">시간과 닉네임</string>
     <string name="section_highlights">강조 표시</string>
-    <string name="section_irc">IRC</string>
     <string name="irc_group_sent">보내는 메시지</string>
     <string name="irc_group_connection">연결</string>
-    <string name="irc_group_tools">도구</string>
     <string name="section_notifications">알림</string>
-    <string name="section_logging">로그</string>
     <string name="section_privacy">개인정보</string>
-    <string name="section_ircv3_history">IRCv3 기록</string>
+    <string name="section_ircv3_history">서버 기록</string>
     <string name="section_file_transfers">파일 전송</string>
     <string name="setting_colorise_nicks">닉 색상 표시</string>
     <string name="setting_own_nick_colour_title">내 닉 색상</string>
@@ -654,16 +651,22 @@
     <!-- Settings categories -->
     <string name="settings_cat_chat">채팅 및 메시지</string>
     <string name="settings_cat_appearance_desc">언어, 테마, 글꼴, 글자 크기, 레이아웃</string>
-    <string name="settings_cat_chat_desc">색상, 타임스탬프, 이벤트, 사이드바, 긴 붙여넣기</string>
-    <string name="settings_cat_media_desc">이미지, 링크, 아바타 미리보기</string>
-    <string name="settings_cat_aliases_desc">나만의 슬래시 명령어</string>
-    <string name="settings_cat_highlights_desc">나를 부르는 단어</string>
-    <string name="settings_cat_irc_desc">연결, 자리 비움, 종료 메시지, 무시 목록, 스크립트</string>
-    <string name="settings_cat_notifications_desc">알림, 소리, 진동</string>
-    <string name="settings_cat_logging_desc">채팅 로그, 폴더, 보관 기간</string>
-    <string name="settings_cat_privacy_desc">권한, 링크 확인, 입력 중 표시, 읽음 확인, CTCP 응답</string>
-    <string name="settings_cat_history_desc">서버 측 기록 재생</string>
-    <string name="settings_cat_transfers_desc">DCC 보내기, 받기, 포트</string>
+    <string name="settings_cat_chat_desc">색, 타임스탬프, 이벤트, 긴 붙여넣기</string>
+    <string name="settings_cat_media_desc">미리보기, 아바타, 파일 전송</string>
+    <string name="settings_cat_irc_desc">연결, 자리 비움, 종료 메시지, 바운서, 푸시</string>
+    <string name="settings_cat_connection">연결</string>
+    <string name="settings_cat_keyboard">키보드</string>
+    <string name="settings_cat_keyboard_desc">버퍼 이동, 메시지 읽기, 각 키의 단축키</string>
+    <string name="settings_cat_extras">추가 기능</string>
+    <string name="settings_cat_extras_desc">시스템 정보, 지금 재생 중, 스크립트, 별칭</string>
+    <string name="settings_cat_media_files">미디어 및 파일</string>
+    <string name="settings_cat_history_logs">기록 및 로그</string>
+    <string name="extras_group_np">지금 재생 중</string>
+    <string name="extras_group_trouble">문제 해결</string>
+    <string name="irc_group_push">푸시 및 바운서</string>
+    <string name="settings_cat_notifications_desc">알림, 하이라이트, 서버 공지, 소리, 진동</string>
+    <string name="settings_cat_logging_desc">채팅 로그와 서버 기록</string>
+    <string name="settings_cat_privacy_desc">권한, 무시 목록, 링크 확인, 입력 중, 읽음 확인, CTCP 응답</string>
     <string name="settings_cat_backup_desc">설정 내보내기 또는 복원</string>
     <string name="settings_go_to_section">섹션으로 이동</string>
 
@@ -1275,7 +1278,6 @@
     <string name="theme_terminal">터미널</string>
     <string name="theme_high_contrast_dark">고대비 어둡게</string>
     <string name="theme_high_contrast_light">고대비 밝게</string>
-    <string name="section_media_previews">미디어 미리보기</string>
     <string name="setting_image_previews">이미지 및 동영상 미리보기 사용</string>
     <string name="setting_image_previews_desc">채팅에 게시된 이미지와 YouTube 링크의 미리보기를 허용합니다. Twitter/X 링크는 fxtwitter.com을 통해 확인됩니다 - 미리보기는 자동으로 표시되지 않습니다.</string>
     <string name="setting_avatars">아바타 표시</string>

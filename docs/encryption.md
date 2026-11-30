@@ -70,7 +70,7 @@ Scripts see encrypted channels and queries as you do, so a script such as transl
 
 ## Chat logs and encrypted buffers
 
-When logging is on, messages in encrypted channels and queries are written to the chat logs as readable text, like any other. Anyone who gets hold of your logs can read them. To keep them out, turn off **Log encrypted messages** in Settings, Logging. They then won't be in the scrollback when you reopen Heydrun, though a server or bouncer that keeps history can still send them again.
+When logging is on, messages in encrypted channels and queries are written to the chat logs as readable text, like any other. Anyone who gets hold of your logs can read them. To keep them out, turn off **Log encrypted messages** in Settings, History and logs. They then won't be in the scrollback when you reopen Heydrun, though a server or bouncer that keeps history can still send them again.
 
 ## How it works
 

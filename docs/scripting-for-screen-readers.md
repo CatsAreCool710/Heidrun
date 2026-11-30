@@ -273,7 +273,7 @@ Whose turn it is matters most in a game. Put it in a live text while the game is
 
 ## Testing
 
-Turn your script on in Settings, IRC, Scripts, and reload it after each change.
+Turn your script on in Settings, Extras, Scripts, and reload it after each change.
 
 ### With TalkBack
 

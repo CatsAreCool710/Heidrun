@@ -44,7 +44,7 @@ internal fun LazyListScope.highlightSettings(
     onUpdate: (UiSettings.() -> UiSettings) -> Unit,
     onePage: Boolean,
 ) {
-if (onePage) item(key = "hdr_HIGHLIGHTS") { OnePageHeader(SettingsCategory.HIGHLIGHTS) }
+item(key = "hdr_HIGHLIGHTS") { SettingsSubheading(stringResource(R.string.section_highlights)) }
 
 item(key = "set_42") { SettingToggle(stringResource(R.string.setting_highlight_on_nick), s.highlightOnNick) { onUpdate { copy(highlightOnNick = !highlightOnNick) } } }
 

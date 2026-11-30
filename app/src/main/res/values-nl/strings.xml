@@ -78,14 +78,11 @@
     <string name="chat_group_messages">Berichten</string>
     <string name="chat_group_format">Tijd en nicks</string>
     <string name="section_highlights">Markeringen</string>
-    <string name="section_irc">IRC</string>
     <string name="irc_group_sent">Berichten die je stuurt</string>
     <string name="irc_group_connection">Verbinding</string>
-    <string name="irc_group_tools">Hulpmiddelen</string>
     <string name="section_notifications">Meldingen</string>
-    <string name="section_logging">Logboek</string>
     <string name="section_privacy">Privacy</string>
-    <string name="section_ircv3_history">IRCv3 geschiedenis</string>
+    <string name="section_ircv3_history">Servergeschiedenis</string>
     <string name="section_file_transfers">Bestandsoverdrachten</string>
     <string name="setting_colorise_nicks">Nicks inkleuren</string>
     <string name="setting_own_nick_colour_title">Eigen nicknaam-kleur</string>
@@ -654,16 +651,22 @@
     <!-- Settings categories -->
     <string name="settings_cat_chat">Chat &amp; berichten</string>
     <string name="settings_cat_appearance_desc">Taal, thema, lettertypen, tekstgrootte, indeling</string>
-    <string name="settings_cat_chat_desc">Kleuren, tijdstempels, gebeurtenissen, zijbalken, lange plaksels</string>
-    <string name="settings_cat_media_desc">Voorbeelden van afbeeldingen, links en avatars</string>
-    <string name="settings_cat_aliases_desc">Je eigen slash-commando\'s</string>
-    <string name="settings_cat_highlights_desc">Woorden die je attenderen</string>
-    <string name="settings_cat_irc_desc">Verbinding, afwezig, quitberichten, negeerlijst, scripts</string>
-    <string name="settings_cat_notifications_desc">Meldingen, geluid en trillen</string>
-    <string name="settings_cat_logging_desc">Chatlogboeken, map en bewaartermijn</string>
-    <string name="settings_cat_privacy_desc">Machtigingen, linkcontrole, typen, leesbevestigingen, CTCP-antwoorden</string>
-    <string name="settings_cat_history_desc">Geschiedenisweergave vanaf de server</string>
-    <string name="settings_cat_transfers_desc">DCC verzenden, ontvangen en poorten</string>
+    <string name="settings_cat_chat_desc">Kleuren, tijdstempels, gebeurtenissen en lange plakacties</string>
+    <string name="settings_cat_media_desc">Voorbeelden, avatars en bestandsoverdracht</string>
+    <string name="settings_cat_irc_desc">Verbinden, afwezig, quit-berichten, bouncers en push</string>
+    <string name="settings_cat_connection">Verbinding</string>
+    <string name="settings_cat_keyboard">Toetsenbord</string>
+    <string name="settings_cat_keyboard_desc">Sneltoetsen naar buffers, om berichten te lezen en per toets</string>
+    <string name="settings_cat_extras">Extra\'s</string>
+    <string name="settings_cat_extras_desc">Systeeminfo, nu aan het spelen, scripts en aliassen</string>
+    <string name="settings_cat_media_files">Media en bestanden</string>
+    <string name="settings_cat_history_logs">Geschiedenis en logboeken</string>
+    <string name="extras_group_np">Nu aan het spelen</string>
+    <string name="extras_group_trouble">Probleemoplossing</string>
+    <string name="irc_group_push">Push en bouncers</string>
+    <string name="settings_cat_notifications_desc">Meldingen, markeringen, servermeldingen, geluid en trillen</string>
+    <string name="settings_cat_logging_desc">Chatlogboeken en geschiedenis van de server</string>
+    <string name="settings_cat_privacy_desc">Rechten, negeerlijst, links, typen, leesbevestigingen, CTCP-antwoorden</string>
     <string name="settings_cat_backup_desc">Instellingen exporteren of herstellen</string>
     <string name="settings_go_to_section">Naar onderdeel</string>
 
@@ -1275,7 +1278,6 @@
     <string name="theme_terminal">Terminal</string>
     <string name="theme_high_contrast_dark">Hoog contrast donker</string>
     <string name="theme_high_contrast_light">Hoog contrast licht</string>
-    <string name="section_media_previews">Mediavoorbeelden</string>
     <string name="setting_image_previews">Afbeeldings- en videovoorbeelden inschakelen</string>
     <string name="setting_image_previews_desc">Voorbeelden toestaan voor afbeeldingen en YouTube-links in de chat. Twitter/X-links worden verwerkt via fxtwitter.com - Voorbeelden zijn niet automatisch.</string>
     <string name="setting_avatars">Avatars tonen</string>

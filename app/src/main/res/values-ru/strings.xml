@@ -78,14 +78,11 @@
     <string name="chat_group_messages">Сообщения</string>
     <string name="chat_group_format">Время и ники</string>
     <string name="section_highlights">Выделения</string>
-    <string name="section_irc">IRC</string>
     <string name="irc_group_sent">Ваши сообщения</string>
     <string name="irc_group_connection">Соединение</string>
-    <string name="irc_group_tools">Инструменты</string>
     <string name="section_notifications">Уведомления</string>
-    <string name="section_logging">Журналирование</string>
     <string name="section_privacy">Конфиденциальность</string>
-    <string name="section_ircv3_history">История IRCv3</string>
+    <string name="section_ircv3_history">История сервера</string>
     <string name="section_file_transfers">Передача файлов</string>
     <string name="setting_colorise_nicks">Раскрашивать псевдонимы</string>
     <string name="setting_own_nick_colour_title">Цвет своего ника</string>
@@ -654,16 +651,22 @@
     <!-- Settings categories -->
     <string name="settings_cat_chat">Чат и сообщения</string>
     <string name="settings_cat_appearance_desc">Язык, тема, шрифты, размер текста, раскладка</string>
-    <string name="settings_cat_chat_desc">Цвета, время, события, боковые панели, длинные вставки</string>
-    <string name="settings_cat_media_desc">Превью изображений, ссылок и аватаров</string>
-    <string name="settings_cat_aliases_desc">Ваши собственные слэш-команды</string>
-    <string name="settings_cat_highlights_desc">Слова, по которым вас уведомляют</string>
-    <string name="settings_cat_irc_desc">Подключение, отсутствие, сообщения выхода, игнор-лист, скрипты</string>
-    <string name="settings_cat_notifications_desc">Оповещения, звук и вибрация</string>
-    <string name="settings_cat_logging_desc">Журналы чата, папка и хранение</string>
-    <string name="settings_cat_privacy_desc">Разрешения, проверка ссылок, набор текста, отчёты о прочтении, ответы CTCP</string>
-    <string name="settings_cat_history_desc">Воспроизведение истории с сервера</string>
-    <string name="settings_cat_transfers_desc">Отправка и приём DCC, порты</string>
+    <string name="settings_cat_chat_desc">Цвета, отметки времени, события и длинные вставки</string>
+    <string name="settings_cat_media_desc">Превью, аватары и передача файлов</string>
+    <string name="settings_cat_irc_desc">Подключение, отсутствие, сообщения выхода, баунсеры и push</string>
+    <string name="settings_cat_connection">Подключение</string>
+    <string name="settings_cat_keyboard">Клавиатура</string>
+    <string name="settings_cat_keyboard_desc">Сочетания для буферов, чтения сообщений и каждой клавиши</string>
+    <string name="settings_cat_extras">Дополнительно</string>
+    <string name="settings_cat_extras_desc">Сведения о системе, сейчас играет, скрипты и псевдонимы</string>
+    <string name="settings_cat_media_files">Медиа и файлы</string>
+    <string name="settings_cat_history_logs">История и журналы</string>
+    <string name="extras_group_np">Сейчас играет</string>
+    <string name="extras_group_trouble">Устранение неполадок</string>
+    <string name="irc_group_push">Push и баунсеры</string>
+    <string name="settings_cat_notifications_desc">Оповещения, упоминания, серверные уведомления, звук и вибрация</string>
+    <string name="settings_cat_logging_desc">Журналы чатов и история с сервера</string>
+    <string name="settings_cat_privacy_desc">Разрешения, список игнора, ссылки, набор текста, отчёты о прочтении, ответы CTCP</string>
     <string name="settings_cat_backup_desc">Экспорт или восстановление настроек</string>
     <string name="settings_go_to_section">Перейти к разделу</string>
 
@@ -1275,7 +1278,6 @@
     <string name="theme_terminal">Терминал</string>
     <string name="theme_high_contrast_dark">Высокая контрастность, тёмная</string>
     <string name="theme_high_contrast_light">Высокая контрастность, светлая</string>
-    <string name="section_media_previews">Медиапревью</string>
     <string name="setting_image_previews">Включить превью изображений и видео</string>
     <string name="setting_image_previews_desc">Разрешить превью изображений и ссылок YouTube в чате. Ссылки Twitter/X разрешаются через fxtwitter.com - Превью не загружаются автоматически.</string>
     <string name="setting_avatars">Показывать аватары</string>

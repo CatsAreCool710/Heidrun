@@ -78,14 +78,11 @@
     <string name="chat_group_messages">メッセージ</string>
     <string name="chat_group_format">時刻とニックネーム</string>
     <string name="section_highlights">ハイライト</string>
-    <string name="section_irc">IRC</string>
     <string name="irc_group_sent">送信するメッセージ</string>
     <string name="irc_group_connection">接続</string>
-    <string name="irc_group_tools">ツール</string>
     <string name="section_notifications">通知</string>
-    <string name="section_logging">ログ</string>
     <string name="section_privacy">プライバシー</string>
-    <string name="section_ircv3_history">IRCv3履歴</string>
+    <string name="section_ircv3_history">サーバーの履歴</string>
     <string name="section_file_transfers">ファイル転送</string>
     <string name="setting_colorise_nicks">ニックを色付け</string>
     <string name="setting_own_nick_colour_title">自分のニックの色</string>
@@ -654,16 +651,22 @@
     <!-- Settings categories -->
     <string name="settings_cat_chat">チャットとメッセージ</string>
     <string name="settings_cat_appearance_desc">言語、テーマ、フォント、文字サイズ、レイアウト</string>
-    <string name="settings_cat_chat_desc">色、タイムスタンプ、イベント、サイドバー、長い貼り付け</string>
-    <string name="settings_cat_media_desc">画像、リンク、アバターのプレビュー</string>
-    <string name="settings_cat_aliases_desc">自分のスラッシュコマンド</string>
-    <string name="settings_cat_highlights_desc">通知されるキーワード</string>
-    <string name="settings_cat_irc_desc">接続、離席、終了メッセージ、無視リスト、スクリプト</string>
-    <string name="settings_cat_notifications_desc">アラート、音、バイブレーション</string>
-    <string name="settings_cat_logging_desc">チャットログ、フォルダ、保存期間</string>
-    <string name="settings_cat_privacy_desc">権限、リンクの確認、入力中表示、既読通知、CTCP 応答</string>
-    <string name="settings_cat_history_desc">サーバー側履歴の再生</string>
-    <string name="settings_cat_transfers_desc">DCCの送受信とポート</string>
+    <string name="settings_cat_chat_desc">色、タイムスタンプ、イベント、長い貼り付け</string>
+    <string name="settings_cat_media_desc">プレビュー、アバター、ファイル転送</string>
+    <string name="settings_cat_irc_desc">接続、離席、終了メッセージ、バウンサー、プッシュ</string>
+    <string name="settings_cat_connection">接続</string>
+    <string name="settings_cat_keyboard">キーボード</string>
+    <string name="settings_cat_keyboard_desc">バッファーへの移動、メッセージの読み上げ、各キーのショートカット</string>
+    <string name="settings_cat_extras">その他の機能</string>
+    <string name="settings_cat_extras_desc">システム情報、再生中、スクリプト、エイリアス</string>
+    <string name="settings_cat_media_files">メディアとファイル</string>
+    <string name="settings_cat_history_logs">履歴とログ</string>
+    <string name="extras_group_np">再生中</string>
+    <string name="extras_group_trouble">トラブルシューティング</string>
+    <string name="irc_group_push">プッシュとバウンサー</string>
+    <string name="settings_cat_notifications_desc">通知、ハイライト、サーバー通知、音、バイブレーション</string>
+    <string name="settings_cat_logging_desc">チャットログとサーバーからの履歴</string>
+    <string name="settings_cat_privacy_desc">権限、無視リスト、リンク確認、入力中表示、既読、CTCP 応答</string>
     <string name="settings_cat_backup_desc">設定のエクスポートと復元</string>
     <string name="settings_go_to_section">セクションへ移動</string>
 
@@ -1275,7 +1278,6 @@
     <string name="theme_terminal">ターミナル</string>
     <string name="theme_high_contrast_dark">ハイコントラスト（ダーク）</string>
     <string name="theme_high_contrast_light">ハイコントラスト（ライト）</string>
-    <string name="section_media_previews">メディアプレビュー</string>
     <string name="setting_image_previews">画像・動画プレビューを有効にする</string>
     <string name="setting_image_previews_desc">チャットに投稿された画像や YouTube リンクのプレビューを許可します。Twitter/X のリンクは fxtwitter.com を通じて解決されます - プレビューは自動では表示されません。</string>
     <string name="setting_avatars">アバターを表示</string>

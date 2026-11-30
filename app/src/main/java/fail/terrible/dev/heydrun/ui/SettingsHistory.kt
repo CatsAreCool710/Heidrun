@@ -46,7 +46,7 @@ internal fun LazyListScope.historySettings(
     onUpdate: (UiSettings.() -> UiSettings) -> Unit,
     onePage: Boolean,
 ) {
-if (onePage) item(key = "hdr_HISTORY") { OnePageHeader(SettingsCategory.HISTORY) }
+item(key = "hdr_HISTORY") { SettingsSubheading(stringResource(R.string.section_ircv3_history)) }
 
 item(key = "set_83") {
     Column(Modifier.fillMaxWidth()) {

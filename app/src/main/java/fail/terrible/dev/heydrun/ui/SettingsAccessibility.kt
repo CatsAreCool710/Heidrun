@@ -261,11 +261,6 @@ item(key = "caps_lock_check") {
         onUpdate { copy(capsLockCheck = !capsLockCheck) }
     }
 }
-item(key = "scripts_speak") {
-    SettingToggle(stringResource(R.string.setting_scripts_speak), s.scriptsCanSpeak, description = stringResource(R.string.setting_scripts_speak_desc)) {
-        onUpdate { copy(scriptsCanSpeak = !scriptsCanSpeak) }
-    }
-}
 item(key = "a11y_hdr_vision") { SettingsSubheading(stringResource(R.string.a11y_group_vision)) }
 // Shortcuts to the Appearance settings low vision needs most, kept in step with them.
 item(key = "a11y_high_contrast") {
@@ -364,7 +359,17 @@ item(key = "larger_targets") {
         }
     }
 }
-item(key = "a11y_hdr_keys") { SettingsSubheading(stringResource(R.string.key_group)) }
+}
+
+/** The keyboard category: shortcuts for going to buffers and reading messages, and each key's own. */
+internal fun LazyListScope.keyboardSettings(
+    state: UiState,
+    s: UiSettings,
+    ctx: android.content.Context,
+    onUpdate: (UiSettings.() -> UiSettings) -> Unit,
+    onePage: Boolean,
+) {
+if (onePage) item(key = "hdr_KEYBOARD") { OnePageHeader(SettingsCategory.KEYBOARD) }
 item(key = "keys_buffer_numbers") {
     ChoicePicker(
         label = stringResource(R.string.key_buffer_numbers),

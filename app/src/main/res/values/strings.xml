@@ -78,14 +78,11 @@
     <string name="chat_group_messages">Messages</string>
     <string name="chat_group_format">Time and nicks</string>
     <string name="section_highlights">Highlights</string>
-    <string name="section_irc">IRC</string>
     <string name="irc_group_sent">Messages you send</string>
     <string name="irc_group_connection">Connection</string>
-    <string name="irc_group_tools">Tools</string>
     <string name="section_notifications">Notifications</string>
-    <string name="section_logging">Logging</string>
     <string name="section_privacy">Privacy</string>
-    <string name="section_ircv3_history">IRCv3 history</string>
+    <string name="section_ircv3_history">Server history</string>
     <string name="section_file_transfers">File transfers</string>
     <string name="setting_colorise_nicks">Colourise nicks</string>
     <string name="setting_own_nick_colour_title">My nick colour</string>
@@ -658,16 +655,22 @@
     <!-- Settings categories -->
     <string name="settings_cat_chat">Chat &amp; Messages</string>
     <string name="settings_cat_appearance_desc">Language, theme, fonts, text size, layout</string>
-    <string name="settings_cat_chat_desc">Colours, timestamps, events, sidebars, long pastes</string>
-    <string name="settings_cat_media_desc">Image, link and avatar previews</string>
-    <string name="settings_cat_aliases_desc">Your own slash commands</string>
-    <string name="settings_cat_highlights_desc">Words that ping you</string>
-    <string name="settings_cat_irc_desc">Connection, away, quit messages, ignore list, scripts</string>
-    <string name="settings_cat_notifications_desc">Alerts, sound and vibration</string>
-    <string name="settings_cat_logging_desc">Chat logs, folder and retention</string>
-    <string name="settings_cat_privacy_desc">Permissions, link checks, typing, read receipts, CTCP replies</string>
-    <string name="settings_cat_history_desc">Server-side history playback</string>
-    <string name="settings_cat_transfers_desc">DCC sending, receiving and ports</string>
+    <string name="settings_cat_chat_desc">Colours, timestamps, events and long pastes</string>
+    <string name="settings_cat_media_desc">Previews, avatars and file transfers</string>
+    <string name="settings_cat_irc_desc">Connecting, away, quit messages, bouncers and push</string>
+    <string name="settings_cat_connection">Connection</string>
+    <string name="settings_cat_keyboard">Keyboard</string>
+    <string name="settings_cat_keyboard_desc">Shortcuts to buffers, to reading messages, and each key\'s own</string>
+    <string name="settings_cat_extras">Extras</string>
+    <string name="settings_cat_extras_desc">System info, now playing, scripts and aliases</string>
+    <string name="settings_cat_media_files">Media and files</string>
+    <string name="settings_cat_history_logs">History and logs</string>
+    <string name="extras_group_np">Now playing</string>
+    <string name="extras_group_trouble">Troubleshooting</string>
+    <string name="irc_group_push">Push and bouncers</string>
+    <string name="settings_cat_notifications_desc">Alerts, highlights, server notices, sound and vibration</string>
+    <string name="settings_cat_logging_desc">Chat logs, and history from the server</string>
+    <string name="settings_cat_privacy_desc">Permissions, ignore list, link checks, typing, read receipts, CTCP replies</string>
     <string name="settings_cat_backup_desc">Export or restore your settings</string>
     <string name="settings_go_to_section">Go to section</string>
 
@@ -1262,7 +1265,6 @@
     <string name="theme_terminal">Terminal</string>
     <string name="theme_high_contrast_dark">High contrast dark</string>
     <string name="theme_high_contrast_light">High contrast light</string>
-    <string name="section_media_previews">Media previews</string>
     <string name="setting_image_previews">Enable image &amp; video previews</string>
     <string name="setting_image_previews_desc">Allow previews for images and YouTube links posted in chat. Twitter and X links are looked up through fxtwitter.com. Previews load only when you ask.</string>
     <string name="setting_avatars">Show avatars</string>

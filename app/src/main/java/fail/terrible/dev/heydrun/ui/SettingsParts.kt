@@ -34,7 +34,9 @@ import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
+import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.GridView
+import androidx.compose.material.icons.filled.Keyboard
 import androidx.compose.material.icons.filled.ViewAgenda
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -511,23 +513,25 @@ enum class SettingsCategory(
     /** The page this one opens from, and Back returns to; null for one in the main list. */
     val parent: SettingsCategory? = null,
 ) {
-    APPEARANCE(R.string.section_appearance, R.string.settings_cat_appearance_desc, Icons.Filled.Palette),
-    CHAT(R.string.settings_cat_chat, R.string.settings_cat_chat_desc, Icons.AutoMirrored.Filled.Chat),
-    MEDIA(R.string.section_media_previews, R.string.settings_cat_media_desc, Icons.Filled.Image),
-    ALIASES(R.string.settings_custom_aliases, R.string.settings_cat_aliases_desc, Icons.Filled.Terminal),
-    HIGHLIGHTS(R.string.section_highlights, R.string.settings_cat_highlights_desc, Icons.Filled.AlternateEmail),
-    IRC(R.string.section_irc, R.string.settings_cat_irc_desc, Icons.Filled.Dns),
+    ACCESSIBILITY(R.string.section_accessibility, R.string.settings_cat_accessibility_desc, Icons.Filled.Accessibility),
+    KEYBOARD(R.string.settings_cat_keyboard, R.string.settings_cat_keyboard_desc, Icons.Filled.Keyboard),
+    // Highlights and Server notices with it, as they're about what alerts you.
     NOTIFICATIONS(R.string.section_notifications, R.string.settings_cat_notifications_desc, Icons.Filled.Notifications),
     SOUNDS(R.string.setting_app_sounds, R.string.settings_cat_sounds_desc, Icons.AutoMirrored.Filled.VolumeUp),
-    ACCESSIBILITY(R.string.section_accessibility, R.string.settings_cat_accessibility_desc, Icons.Filled.Accessibility),
-    LOGGING(R.string.section_logging, R.string.settings_cat_logging_desc, Icons.AutoMirrored.Filled.Article),
+    CHAT(R.string.settings_cat_chat, R.string.settings_cat_chat_desc, Icons.AutoMirrored.Filled.Chat),
+    APPEARANCE(R.string.section_appearance, R.string.settings_cat_appearance_desc, Icons.Filled.Palette),
+    IRC(R.string.settings_cat_connection, R.string.settings_cat_irc_desc, Icons.Filled.Dns),
+    // What Heydrun does beyond chatting: /sysinfo, /np, scripts and aliases.
+    EXTRAS(R.string.settings_cat_extras, R.string.settings_cat_extras_desc, Icons.Filled.AutoAwesome),
     PRIVACY(R.string.section_privacy, R.string.settings_cat_privacy_desc, Icons.Filled.Lock),
-    HISTORY(R.string.section_ircv3_history, R.string.settings_cat_history_desc, Icons.Filled.History),
-    TRANSFERS(R.string.section_file_transfers, R.string.settings_cat_transfers_desc, Icons.Filled.SwapVert),
+    // Media previews, and file transfers.
+    MEDIA(R.string.settings_cat_media_files, R.string.settings_cat_media_desc, Icons.Filled.Image),
+    // Logs kept on the phone, and history from the server.
+    LOGGING(R.string.settings_cat_history_logs, R.string.settings_cat_logging_desc, Icons.AutoMirrored.Filled.Article),
     BACKUP(R.string.section_backup_restore, R.string.settings_cat_backup_desc, Icons.Filled.Backup),
-    // Opened from IRC.
-    SYSINFO(R.string.sysinfo_title, R.string.sysinfo_title_desc, Icons.Filled.Info, parent = IRC),
-    SNOTES(R.string.snote_title, R.string.snote_title_desc, Icons.Filled.Notifications, parent = IRC),
+    // Opened from Extras and Notifications.
+    SYSINFO(R.string.sysinfo_title, R.string.sysinfo_title_desc, Icons.Filled.Info, parent = EXTRAS),
+    SNOTES(R.string.snote_title, R.string.snote_title_desc, Icons.Filled.Notifications, parent = NOTIFICATIONS),
 }
 
 /**

@@ -21,12 +21,12 @@ With Server type at IRC server, once Ergo has shown it offers always-on, the net
 
 ## History and read markers
 
-- When you join, Heydrun fetches recent messages from Ergo, up to the **History fetch limit** in Settings, IRCv3 history. **Load older messages**, at the top of a buffer, fetches earlier ones.
+- When you join, Heydrun fetches recent messages from Ergo, up to the **History fetch limit** in Settings, History and logs. **Load older messages**, at the top of a buffer, fetches earlier ones.
 - Where you've read up to is kept on the server, so a buffer you've read on another device stops counting as unread here, and its notification is removed.
 
 ## Push notifications
 
-Ergo can tell your phone about mentions and private messages while Heydrun isn't connected, through a push app that works with UnifiedPush, such as ntfy. Turn on **Push notifications** in Settings, IRC, then connect. Ergo encrypts each push, so your push app's server can't read it.
+Ergo can tell your phone about mentions and private messages while Heydrun isn't connected, through a push app that works with UnifiedPush, such as ntfy. Turn on **Push notifications** in Settings, Connection, then connect. Ergo encrypts each push, so your push app's server can't read it.
 
 Ergo pushes only while it keeps you connected, so push needs always-on. After giving Ergo this phone's push address, Heydrun checks, and if always-on is off it says to type `/persistence on`.
 

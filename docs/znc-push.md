@@ -55,7 +55,7 @@ Some people have found that push loaded for the whole account stopped notifying 
 
 If you have a push app that works with UnifiedPush, such as ntfy, Heydrun can do steps 2 and 4 to 6 for you:
 
-1. Turn on **Push notifications** in Settings, IRC.
+1. Turn on **Push notifications** in Settings, Connection.
 2. While connected to ZNC, open the network's settings. Under Connection, with Server type at ZNC bouncer, or at IRC server once ZNC is detected, choose **Set up push notifications**.
 3. Choose **This network only** or **All networks on this ZNC account**. All networks is marked recommended when Heydrun has more than one network from the same ZNC account, which it tells by the server, port and ZNC username.
 4. Choose **Set up**.
@@ -63,7 +63,7 @@ If you have a push app that works with UnifiedPush, such as ntfy, Heydrun can do
 Heydrun then talks to ZNC for you, and ZNC's answers appear in the server buffer:
 
 - It asks `*status` which modules are loaded (`ListMods`).
-- If push isn't loaded, it asks you before loading it the way you chose, showing the command, with **Don't ask again** to skip asking from then on, as does **Load ZNC's push module without asking** in Settings, IRC. Choose Don't load and nothing on ZNC changes. If ZNC can't load it, because the module isn't installed or your ZNC user isn't allowed to load modules, Heydrun shows ZNC's reason.
+- If push isn't loaded, it asks you before loading it the way you chose, showing the command, with **Don't ask again** to skip asking from then on, as does **Load ZNC's push module without asking** in Settings, Connection. Choose Don't load and nothing on ZNC changes. If ZNC can't load it, because the module isn't installed or your ZNC user isn't allowed to load modules, Heydrun shows ZNC's reason.
 - For all networks, once push is loaded for the account, it unloads any copy loaded for a single network, on each of the account's networks that's connected, so a failed load leaves push as it was. Any that aren't connected are listed, with the command to send there.
 - For this network only, if push is already loaded for the whole account, it changes nothing and says so, since those settings are shared by every network.
 - It sends push its settings: your push app's address with a random key only this phone knows, and pushing only while no client is connected. The service goes last, as until it's set znc-push reports an error for every mention.
@@ -74,7 +74,7 @@ Heydrun understands ZNC's answers in English. If ZNC uses another language, or H
 
 These pushes pass through your push app's server unencrypted, unlike soju's and Ergo's, so by default Heydrun asks only for who and where: the notification says "alice mentioned you in #rust" without the message.
 
-To see the message too, turn on **Show message text in ZNC push**, under Push notifications in Settings, IRC, then choose Set up push notifications again. The text then passes your push server readable, so whoever runs that server, such as ntfy.sh, can read it. Turn it on only for a push server you trust or run yourself. Heydrun asks ZNC for up to 300 characters of each message, as ZNC otherwise cuts it at 100; **Message length in ZNC push**, just below, changes that, from 50 to 1000. Some ZNC builds put the text in the address they post to as well as in the post, so it can also end up in the push server's logs. Your push app's address alone isn't enough to fake one, because pushes without the key are ignored. The key is part of the address ZNC posts to, which ZNC and the push server can see, so anyone who can read those could send false alerts. With the message text off, they never see what was said.
+To see the message too, turn on **Show message text in ZNC push**, under Push notifications in Settings, Connection, then choose Set up push notifications again. The text then passes your push server readable, so whoever runs that server, such as ntfy.sh, can read it. Turn it on only for a push server you trust or run yourself. Heydrun asks ZNC for up to 300 characters of each message, as ZNC otherwise cuts it at 100; **Message length in ZNC push**, just below, changes that, from 50 to 1000. Some ZNC builds put the text in the address they post to as well as in the post, so it can also end up in the push server's logs. Your push app's address alone isn't enough to fake one, because pushes without the key are ignored. The key is part of the address ZNC posts to, which ZNC and the push server can see, so anyone who can read those could send false alerts. With the message text off, they never see what was said.
 
 To do it by hand instead, with an ntfy topic of your own and the message included, follow the steps below.
 

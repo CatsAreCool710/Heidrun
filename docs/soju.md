@@ -46,7 +46,7 @@ soju's answer, such as Added "libera" to the bouncer, or why it refused, is show
 
 soju keeps each channel's and private message's history, and Heydrun fetches it as you need it:
 
-- When you join, or reconnect, Heydrun fetches recent messages, up to the **History fetch limit** in Settings, IRCv3 history.
+- When you join, or reconnect, Heydrun fetches recent messages, up to the **History fetch limit** in Settings, History and logs.
 - **Load older messages**, at the top of a buffer, fetches earlier ones. Scrolling to the top does the same.
 - **Search logs**, in More actions, searches soju's history as well as the logs on your phone, for the buffers the search covers. Results from soju are marked Bouncer, a result already in your logs is shown once, and opening one fetches the messages around it if they aren't in the scrollback.
 
@@ -73,7 +73,7 @@ The rest is kept on this phone only: Heydrun's settings, each buffer's other set
 soju can tell your phone about mentions and private messages while Heydrun isn't connected, through a push app that works with UnifiedPush, such as ntfy.
 
 1. Install a push app, such as ntfy.
-2. Turn on **Push notifications** in Settings, IRC, and choose your push app if you have more than one.
+2. Turn on **Push notifications** in Settings, Connection, and choose your push app if you have more than one.
 3. Connect to soju. Heydrun gives soju this phone's push address each time it connects.
 
 soju encrypts each push, so your push app's server can't read it. Heydrun shows it as a notification and doesn't add it to the buffer: the message itself arrives when Heydrun next connects. An encrypted message, such as +AGE, shows as "Encrypted message". Pushes follow Heydrun's Do not disturb. Turning Push notifications off tells every server you're connected to to stop.

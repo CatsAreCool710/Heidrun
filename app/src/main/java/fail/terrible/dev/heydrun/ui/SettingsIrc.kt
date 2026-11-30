@@ -65,20 +65,16 @@ import fail.terrible.dev.heydrun.ui.kit.KitField
 import fail.terrible.dev.heydrun.ui.kit.KitNumberField
 import fail.terrible.dev.heydrun.ui.kit.SwitchRow
 
-/** The irc category of the settings screen. */
+/** Connection: messages you send on leaving, connecting and staying connected, away, bouncers and push. */
 internal fun LazyListScope.ircSettings(
     state: UiState,
     s: UiSettings,
     ctx: android.content.Context,
     onUpdate: (UiSettings.() -> UiSettings) -> Unit,
     onePage: Boolean,
-    onOpenIgnoreList: () -> Unit,
-    onOpenScripts: () -> Unit,
     onWebPushToggled: (Boolean) -> Unit,
     onSelectPushDistributor: (distributor: String) -> Unit,
     showBatteryHelpDialogState: androidx.compose.runtime.MutableState<Boolean>,
-    onOpenSysinfo: () -> Unit = {},
-    onOpenServerNotices: () -> Unit = {},
 ) {
     var showBatteryHelpDialog by showBatteryHelpDialogState
 if (onePage) item(key = "hdr_IRC") { OnePageHeader(SettingsCategory.IRC) }
@@ -98,48 +94,6 @@ item(key = "set_49") {
         label = stringResource(R.string.setting_part_message),
         hint = stringResource(R.string.setting_message_vars_hint),
     )
-}
-// /sysinfo has a page of its own, a switch for each part; on one page it follows this one.
-if (!onePage) item(key = "sysinfo_open") {
-    Column(Modifier.fillMaxWidth()) {
-        KitButton(label = stringResource(R.string.sysinfo_title), onClick = onOpenSysinfo)
-        Text(stringResource(R.string.sysinfo_title_desc), style = MaterialTheme.typography.bodySmall)
-    }
-}
-if (!onePage) item(key = "snote_open") {
-    Column(Modifier.fillMaxWidth()) {
-        KitButton(label = stringResource(R.string.snote_title), onClick = onOpenServerNotices)
-        Text(stringResource(R.string.snote_title_desc), style = MaterialTheme.typography.bodySmall)
-    }
-}
-item(key = "np_format") {
-    KitField(
-        value = s.nowPlayingFormat,
-        onValueChange = { v -> onUpdate { copy(nowPlayingFormat = v) } },
-        label = stringResource(R.string.setting_np_format),
-        placeholder = NowPlayingReader.DEFAULT_FORMAT,
-        hint = stringResource(R.string.setting_np_format_desc),
-    )
-}
-// When buffers set to announce what's playing say it, and how often at most.
-item(key = "np_announce") {
-    Column(Modifier.fillMaxWidth()) {
-        ChoicePicker(
-            label = stringResource(R.string.setting_np_announce_after),
-            choices = listOf(0, 15, 30, 60, 120).map { sec ->
-                sec to if (sec == 0) stringResource(R.string.np_after_now) else stringResource(R.string.np_after_seconds, sec)
-            },
-            current = s.npAnnounceAfterSec,
-        ) { v -> onUpdate { copy(npAnnounceAfterSec = v) } }
-        ChoicePicker(
-            label = stringResource(R.string.setting_np_announce_every),
-            choices = listOf(0, 1, 2, 3, 5, 10, 15).map { min ->
-                min to if (min == 0) stringResource(R.string.np_every_track) else stringResource(R.string.np_every_minutes, min)
-            },
-            current = s.npAnnounceEveryMin,
-        ) { v -> onUpdate { copy(npAnnounceEveryMin = v) } }
-        Text(stringResource(R.string.setting_np_announce_desc), style = MaterialTheme.typography.bodySmall)
-    }
 }
 item(key = "irc_hdr_connection") { SettingsSubheading(stringResource(R.string.irc_group_connection)) }
 item(key = "set_52") {
@@ -271,6 +225,7 @@ item(key = "set_50") {
         }
     }
 }
+item(key = "irc_hdr_push") { SettingsSubheading(stringResource(R.string.irc_group_push)) }
 item(key = "set_55") {
     // Web Push. Needs both a distributor app on the device and a server that supports the extension
     val distributors = remember { fail.terrible.dev.heydrun.push.WebPushManager.availableDistributors(ctx) }
@@ -338,53 +293,6 @@ item(key = "set_55") {
 item(key = "set_55_cp") {
     SettingToggle(stringResource(R.string.setting_znc_autoload_cp), s.zncAutoLoadControlpanel, description = stringResource(R.string.setting_znc_autoload_cp_desc)) {
         onUpdate { copy(zncAutoLoadControlpanel = !zncAutoLoadControlpanel) }
-    }
-}
-item(key = "irc_hdr_tools") { SettingsSubheading(stringResource(R.string.irc_group_tools)) }
-item(key = "set_44") {
-    Card(Modifier.fillMaxWidth()) {
-        Row(
-            Modifier.fillMaxWidth().padding(12.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column(Modifier.weight(1f)) {
-                Text(stringResource(R.string.setting_ignore_list), style = MaterialTheme.typography.titleSmall)
-                Text(stringResource(R.string.setting_ignore_list_desc), style = MaterialTheme.typography.bodySmall)
-            }
-            KitButton(label = stringResource(R.string.manage), onClick = onOpenIgnoreList)
-        }
-    }
-}
-item(key = "set_45") {
-    Card(Modifier.fillMaxWidth()) {
-        Row(
-            Modifier.fillMaxWidth().padding(12.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column(Modifier.weight(1f)) {
-                Text(stringResource(R.string.settings_scripts), style = MaterialTheme.typography.titleSmall)
-                Text(stringResource(R.string.settings_scripts_desc), style = MaterialTheme.typography.bodySmall)
-            }
-            KitButton(label = stringResource(R.string.manage), onClick = onOpenScripts)
-        }
-    }
-}
-item(key = "set_46") {
-    Column(Modifier.fillMaxWidth()) {
-        SettingToggle(stringResource(R.string.setting_script_images), s.scriptImagesEnabled, description = stringResource(R.string.setting_script_images_desc)) {
-            onUpdate { copy(scriptImagesEnabled = !scriptImagesEnabled) }
-        }
-    }
-}
-item(key = "set_47") {
-    Card(Modifier.fillMaxWidth()) {
-        SwitchRow(
-            label = stringResource(R.string.settings_raw_log),
-            checked = s.rawLog,
-            onCheckedChange = { want -> onUpdate { copy(rawLog = want) } },
-            modifier = Modifier.padding(12.dp),
-            description = stringResource(R.string.settings_raw_log_desc),
-        )
     }
 }
 

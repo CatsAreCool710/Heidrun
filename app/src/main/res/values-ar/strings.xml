@@ -78,14 +78,11 @@
     <string name="chat_group_messages">الرسائل</string>
     <string name="chat_group_format">الوقت والأسماء</string>
     <string name="section_highlights">التمييز</string>
-    <string name="section_irc">IRC</string>
     <string name="irc_group_sent">الرسائل التي ترسلها</string>
     <string name="irc_group_connection">الاتصال</string>
-    <string name="irc_group_tools">الأدوات</string>
     <string name="section_notifications">الإشعارات</string>
-    <string name="section_logging">السجلات</string>
     <string name="section_privacy">الخصوصية</string>
-    <string name="section_ircv3_history">سجل IRCv3</string>
+    <string name="section_ircv3_history">سجل الخادم</string>
     <string name="section_file_transfers">نقل الملفات</string>
     <string name="setting_colorise_nicks">تلوين الأسماء المستعارة</string>
     <string name="setting_own_nick_colour_title">لون اسم المستخدم الخاص بك</string>
@@ -654,16 +651,22 @@
     <!-- Settings categories -->
     <string name="settings_cat_chat">الدردشة والرسائل</string>
     <string name="settings_cat_appearance_desc">اللغة والسمة والخطوط وحجم النص والتخطيط</string>
-    <string name="settings_cat_chat_desc">الألوان والطوابع الزمنية والأحداث والأشرطة الجانبية واللصق الطويل</string>
-    <string name="settings_cat_media_desc">معاينات الصور والروابط والصور الرمزية</string>
-    <string name="settings_cat_aliases_desc">أوامرك الخاصة بالشرطة المائلة</string>
-    <string name="settings_cat_highlights_desc">الكلمات التي تنبّهك</string>
-    <string name="settings_cat_irc_desc">الاتصال والغياب ورسائل الخروج وقائمة التجاهل والنصوص البرمجية</string>
-    <string name="settings_cat_notifications_desc">التنبيهات والصوت والاهتزاز</string>
-    <string name="settings_cat_logging_desc">سجلات الدردشة والمجلد ومدة الاحتفاظ</string>
-    <string name="settings_cat_privacy_desc">الأذونات والتحقق من الروابط والكتابة وإيصالات القراءة وردود CTCP</string>
-    <string name="settings_cat_history_desc">تشغيل السجل من الخادم</string>
-    <string name="settings_cat_transfers_desc">إرسال واستقبال DCC والمنافذ</string>
+    <string name="settings_cat_chat_desc">الألوان والطوابع الزمنية والأحداث واللصق الطويل</string>
+    <string name="settings_cat_media_desc">المعاينات والصور الرمزية ونقل الملفات</string>
+    <string name="settings_cat_irc_desc">الاتصال والغياب ورسائل الخروج والوسطاء والإشعارات الفورية</string>
+    <string name="settings_cat_connection">الاتصال</string>
+    <string name="settings_cat_keyboard">لوحة المفاتيح</string>
+    <string name="settings_cat_keyboard_desc">اختصارات للمخازن ولقراءة الرسائل ولكل مفتاح</string>
+    <string name="settings_cat_extras">إضافات</string>
+    <string name="settings_cat_extras_desc">معلومات النظام، ما يُشغَّل الآن، النصوص البرمجية والأسماء المستعارة</string>
+    <string name="settings_cat_media_files">الوسائط والملفات</string>
+    <string name="settings_cat_history_logs">السجل والسجلات</string>
+    <string name="extras_group_np">يُشغَّل الآن</string>
+    <string name="extras_group_trouble">استكشاف الأخطاء</string>
+    <string name="irc_group_push">الإشعارات الفورية والوسطاء</string>
+    <string name="settings_cat_notifications_desc">التنبيهات والإشارات وإشعارات الخادم والصوت والاهتزاز</string>
+    <string name="settings_cat_logging_desc">سجلات الدردشة والسجل من الخادم</string>
+    <string name="settings_cat_privacy_desc">الأذونات وقائمة التجاهل وفحص الروابط والكتابة وإيصالات القراءة وردود CTCP</string>
     <string name="settings_cat_backup_desc">تصدير الإعدادات أو استعادتها</string>
     <string name="settings_go_to_section">الانتقال إلى قسم</string>
 
@@ -1275,7 +1278,6 @@
     <string name="theme_terminal">تيرمينال</string>
     <string name="theme_high_contrast_dark">تباين عالٍ داكن</string>
     <string name="theme_high_contrast_light">تباين عالٍ فاتح</string>
-    <string name="section_media_previews">معاينات الوسائط</string>
     <string name="setting_image_previews">تمكين معاينات الصور والفيديو</string>
     <string name="setting_image_previews_desc">السماح بمعاينات الصور وروابط YouTube المنشورة في الدردشة. تُحلّ روابط Twitter/X عبر fxtwitter.com - المعاينات ليست تلقائية.</string>
     <string name="setting_avatars">إظهار الصور الرمزية</string>

@@ -57,7 +57,7 @@ internal fun LazyListScope.aliasSettings(
     onUpdate: (UiSettings.() -> UiSettings) -> Unit,
     onePage: Boolean,
 ) {
-if (onePage) item(key = "hdr_ALIASES") { OnePageHeader(SettingsCategory.ALIASES) }
+item(key = "hdr_ALIASES") { SettingsSubheading(stringResource(R.string.settings_custom_aliases)) }
 item(key = "set_41") {
     Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)) {
         Text(

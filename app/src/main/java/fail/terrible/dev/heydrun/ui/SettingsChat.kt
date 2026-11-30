@@ -196,7 +196,6 @@ item(key = "reply_names_nick") {
         onUpdate { copy(replyNamesNick = !replyNamesNick) }
     }
 }
-item(key = "set_24") { SettingToggle(stringResource(R.string.setting_show_topic_bar), s.showTopicBar) { onUpdate { copy(showTopicBar = !showTopicBar) } } }
 item(key = "set_31") { SettingToggle(stringResource(R.string.setting_hide_motd), s.hideMotdOnConnect) { onUpdate { copy(hideMotdOnConnect = !hideMotdOnConnect) } } }
 item(key = "collect_links") {
     SettingToggle(stringResource(R.string.setting_collect_links), s.collectLinks, description = stringResource(R.string.setting_collect_links_desc)) {
@@ -287,6 +286,49 @@ item(key = "set_30") {
         nickStyle = s.nickStyle,
     )
 }
+item(key = "set_38") { SettingsSubheading(stringResource(R.string.section_paste_guard)) }
+item(key = "set_39") {
+    Column(Modifier.fillMaxWidth()) {
+        SettingToggle(stringResource(R.string.setting_paste_guard), s.pasteGuardEnabled, description = stringResource(R.string.setting_paste_guard_desc)) {
+            onUpdate { copy(pasteGuardEnabled = !pasteGuardEnabled) }
+        }
+        Spacer(Modifier.height(8.dp))
+        KitNumberField(
+            value = s.pasteGuardLines,
+            range = 1..50,
+            onCommit = { n -> onUpdate { copy(pasteGuardLines = n) } },
+            label = stringResource(R.string.setting_paste_guard_lines),
+            enabled = s.pasteGuardEnabled,
+            modifier = Modifier.widthIn(max = 220.dp),
+        )
+    }
+}
+item(key = "set_40") {
+    Column(Modifier.fillMaxWidth()) {
+        Text(stringResource(R.string.setting_paste_service_desc), style = MaterialTheme.typography.bodySmall)
+        Spacer(Modifier.height(4.dp))
+        val urlOk = s.pasteServiceUrl.isBlank() || PasteService.isUsable(s.pasteServiceUrl)
+        // The field's own label, so a screen reader names it (a title above isn't tied to it).
+        KitField(
+            value = s.pasteServiceUrl,
+            onValueChange = { v -> onUpdate { copy(pasteServiceUrl = v.trim()) } },
+            label = stringResource(R.string.setting_paste_service),
+            placeholder = "https://paste.example/api.php",
+            kind = FieldKind.HOST,
+            error = if (urlOk) null else stringResource(R.string.setting_paste_service_https),
+            imeAction = ImeAction.Done,
+        )
+    }
+}
+
+}
+
+/** Where the panes show in landscape and portrait and how wide, and the topic bar: on Appearance, under Layout. */
+internal fun LazyListScope.paneLayoutSettings(
+    s: UiSettings,
+    onUpdate: (UiSettings.() -> UiSettings) -> Unit,
+) {
+item(key = "set_24") { SettingToggle(stringResource(R.string.setting_show_topic_bar), s.showTopicBar) { onUpdate { copy(showTopicBar = !showTopicBar) } } }
 item(key = "set_33") { SettingsSubheading(stringResource(R.string.section_landscape)) }
 item(key = "set_34") { SettingToggle(stringResource(R.string.setting_show_buffers_default), s.defaultShowBufferList) { onUpdate { copy(defaultShowBufferList = !defaultShowBufferList) } } }
 item(key = "set_35") { SettingToggle(stringResource(R.string.setting_show_nicklist_default), s.defaultShowNickList) { onUpdate { copy(defaultShowNickList = !defaultShowNickList) } } }
@@ -333,39 +375,4 @@ item(key = "pane_w_nicks_portrait") {
         RemoteSafeSlider(frac, { v -> onUpdate { copy(portraitNickPaneFrac = v) } }, 0.20f..0.55f, 0.02f, name, spoken)
     }
 }
-item(key = "set_38") { SettingsSubheading(stringResource(R.string.section_paste_guard)) }
-item(key = "set_39") {
-    Column(Modifier.fillMaxWidth()) {
-        SettingToggle(stringResource(R.string.setting_paste_guard), s.pasteGuardEnabled, description = stringResource(R.string.setting_paste_guard_desc)) {
-            onUpdate { copy(pasteGuardEnabled = !pasteGuardEnabled) }
-        }
-        Spacer(Modifier.height(8.dp))
-        KitNumberField(
-            value = s.pasteGuardLines,
-            range = 1..50,
-            onCommit = { n -> onUpdate { copy(pasteGuardLines = n) } },
-            label = stringResource(R.string.setting_paste_guard_lines),
-            enabled = s.pasteGuardEnabled,
-            modifier = Modifier.widthIn(max = 220.dp),
-        )
-    }
-}
-item(key = "set_40") {
-    Column(Modifier.fillMaxWidth()) {
-        Text(stringResource(R.string.setting_paste_service_desc), style = MaterialTheme.typography.bodySmall)
-        Spacer(Modifier.height(4.dp))
-        val urlOk = s.pasteServiceUrl.isBlank() || PasteService.isUsable(s.pasteServiceUrl)
-        // The field's own label, so a screen reader names it (a title above isn't tied to it).
-        KitField(
-            value = s.pasteServiceUrl,
-            onValueChange = { v -> onUpdate { copy(pasteServiceUrl = v.trim()) } },
-            label = stringResource(R.string.setting_paste_service),
-            placeholder = "https://paste.example/api.php",
-            kind = FieldKind.HOST,
-            error = if (urlOk) null else stringResource(R.string.setting_paste_service_https),
-            imeAction = ImeAction.Done,
-        )
-    }
-}
-
 }

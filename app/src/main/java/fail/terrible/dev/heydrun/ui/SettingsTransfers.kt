@@ -56,7 +56,7 @@ internal fun LazyListScope.transferSettings(
     onePage: Boolean,
     dccFolderPicker: androidx.activity.result.ActivityResultLauncher<Uri?>,
 ) {
-if (onePage) item(key = "hdr_TRANSFERS") { OnePageHeader(SettingsCategory.TRANSFERS) }
+item(key = "hdr_TRANSFERS") { SettingsSubheading(stringResource(R.string.section_file_transfers)) }
 
 item(key = "set_86") { SettingToggle(stringResource(R.string.setting_enable_dcc), s.dccEnabled) { onUpdate { copy(dccEnabled = !dccEnabled) } } }
 

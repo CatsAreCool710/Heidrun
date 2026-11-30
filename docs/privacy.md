@@ -26,7 +26,7 @@ Heydrun connects only to the IRC servers you set up, or through the proxy you ch
 - That you're typing, if you turn on Send typing indicators. Off by default.
 - That you've read a private message, if you turn on Read receipts. Off by default. Only other Heydrun and HexDroid users see it, but it passes through the server, so whoever runs it can see when you read.
 - Your phone's details, when you type `/sysinfo`, and what's playing, when you type `/np`. Nothing is sent on its own.
-- The parts of `/sysinfo` you switch on, in Settings, IRC, System info. Those that tell others more, such as your screen reader and accessibility services, how you're online, your time zone, carrier and IP addresses, are off until you turn them on.
+- The parts of `/sysinfo` you switch on, in Settings, Extras, System info. Those that tell others more, such as your screen reader and accessibility services, how you're online, your time zone, carrier and IP addresses, are off until you turn them on.
 - Whatever [variables](reference.md#variables) you put in your CTCP replies, quit, part and away messages or aliases, such as your phone's model, battery or screen reader. None is in them unless you add it.
 
 What happens to your messages after that depends on the network. Many networks keep history, and other people may log channels.

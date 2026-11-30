@@ -109,6 +109,8 @@
     <string name="setting_open_first_unread_desc">عندما تحتوي المحادثة على رسائل غير مقروءة، ابدأ من أولها بدلاً من أحدثها. يفعل «الانتقال إلى غير المقروء» الشيء نفسه في أي وقت.</string>
     <string name="setting_group_presence">تجميع الانضمام والمغادرة والخروج</string>
     <string name="setting_group_presence_desc">تظهر ثلاثة أو أكثر متتالية كسطر واحد، مثل «انضم 3، غادر 1». فعّله لإظهار كل واحد.</string>
+    <string name="setting_fold_netsplits">دمج انقسامات الشبكة في سطر واحد</string>
+    <string name="setting_fold_netsplits_desc">متوقف افتراضيًا. عند انقسام الخوادم، تظهر مغادرة الجميع في سطر واحد يذكرهم كلهم، وكذلك انضمامهم عند عودة الخوادم. تتحدّث قوائم الأعضاء في الحالتين.</string>
     <string name="presence_show">إظهار كل واحد</string>
     <string name="setting_show_timestamps">إظهار الطوابع الزمنية</string>
     <string name="setting_show_server_time">عرض وقت الخادم</string>
@@ -254,8 +256,6 @@
     <string name="setting_sound_own_reaction">تفاعلاتك</string>
     <string name="setting_sound_nick">تغييرات الاسم المستعار</string>
     <string name="setting_sound_topic">تغييرات الموضوع</string>
-    <string name="announce_mention">%1$s في %2$s: %3$s</string>
-    <string name="announce_private">%1$s بشكل خاص: %2$s</string>
     <string name="announce_new_private">محادثة جديدة مع %1$s</string>
     <string name="unread_summary_none">لا يوجد شيء غير مقروء</string>
     <string name="setting_speech_order">ترتيب القراءة</string>
@@ -265,6 +265,7 @@
     <string name="speech_time_before">قبل الرسالة</string>
     <string name="speech_time_after">بعد الرسالة</string>
     <string name="speech_time_off">لا تقرأه</string>
+    <string name="tts_lines_skipped">أسطر متخطاة: %1$d.</string>
     <string name="setting_speech_strip_brackets">إزالة الأقواس</string>
     <string name="setting_speech_strip_brackets_desc">يحذف الأقواس حول الوقت والاسم. أوقفه لسماعها إذا كان قارئ الشاشة ينطق علامات الترقيم.</string>
     <string name="setting_speech_template">تنسيق مخصص (متقدم)</string>
@@ -313,6 +314,8 @@
     <string name="sysinfo_title_desc">أجزاء تفاصيل هاتفك التي يرسلها /sysinfo</string>
     <string name="snote_title">إشعارات الخادم</string>
     <string name="snote_title_desc">لمشغّلي IRC: ما يفعله كل نوع من إشعارات الخادم</string>
+    <string name="snote_short">قراءة إشعارات الخادم مختصرة</string>
+    <string name="snote_short_desc">متوقف افتراضيًا، فتُقرأ كما أرسلها الخادم. عند تشغيله يُقرأ كل منها بنوعه ومن يخصّه، مثل \"Connect: bob\"، دون المضيف والعنوان والفئة. تظل الشاشة تعرضها كاملة.</string>
     <string name="snote_intro">بصفتك مشغّل IRC، يخبرك الخادم حين يتصل الناس ويغادرون أو يُحظرون أو يُطردون، وغير ذلك. اختر ما يفعله Heydrun بكل نوع. هذا لا يغير شيئًا على الخادم: وسيطك والعملاء الآخرون يتلقون كل إشعار. القراءة بصوت عالٍ تحتاج أيضًا إلى تشغيل إشعارات الخادم في إمكانية الوصول. الإشعارات غير المذكورة هنا تُعرض وتُقرأ كما كانت.</string>
     <string name="wallops_where">أين تظهر رسائل wallops</string>
     <string name="snote_usual">العودة إلى المعتاد</string>
@@ -1828,6 +1831,8 @@
     <string name="core_nick_erroneous_give_up">لا يقبل الخادم الاسم المستعار %1$s أيضًا. غيّر الاسم المستعار في إعدادات هذه الشبكة.</string>
     <string name="core_nick_taken">الاسم المستعار %1$s مستخدم بالفعل.</string>
     <string name="core_netsplit">‏%1$s%2$s — المتأثرون: %3$s</string>
+    <string name="core_netsplit_word">انقسام الشبكة</string>
+    <string name="core_netjoin_word">عودة الشبكة</string>
 
     <!-- IrcViewModel command/feedback status -->
     <string name="vm_no_matches">لا نتائج مطابقة لـ \"%1$s\"</string>

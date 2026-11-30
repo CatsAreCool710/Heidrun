@@ -109,6 +109,8 @@
     <string name="setting_open_first_unread_desc">Quand une conversation a des messages non lus, commencer au premier plutôt qu\'au plus récent. Aller aux non lus fait de même à tout moment.</string>
     <string name="setting_group_presence">Regrouper les arrivées, départs et déconnexions</string>
     <string name="setting_group_presence_desc">Trois ou plus d\'affilée s\'affichent sur une ligne, comme « 3 arrivés, 1 parti ». Activez-la pour voir chacun.</string>
+    <string name="setting_fold_netsplits">Regrouper les netsplits sur une ligne</string>
+    <string name="setting_fold_netsplits_desc">Désactivé par défaut. Quand des serveurs se séparent, les départs de chacun s’affichent sur une ligne qui les nomme tous, et leurs retours quand les serveurs se rejoignent. Les listes de membres se mettent à jour dans les deux cas.</string>
     <string name="presence_show">afficher chacun</string>
     <string name="setting_show_timestamps">Afficher les horodatages</string>
     <string name="setting_show_server_time">Afficher l\'heure du serveur</string>
@@ -254,8 +256,6 @@
     <string name="setting_sound_own_reaction">Vos réactions</string>
     <string name="setting_sound_nick">Changements de pseudo</string>
     <string name="setting_sound_topic">Changements de sujet</string>
-    <string name="announce_mention">%1$s dans %2$s : %3$s</string>
-    <string name="announce_private">%1$s en privé : %2$s</string>
     <string name="announce_new_private">Nouvelle conversation avec %1$s</string>
     <string name="unread_summary_none">Rien de non lu</string>
     <string name="setting_speech_order">Ordre de lecture</string>
@@ -265,6 +265,7 @@
     <string name="speech_time_before">Avant le message</string>
     <string name="speech_time_after">Après le message</string>
     <string name="speech_time_off">Ne pas la lire</string>
+    <string name="tts_lines_skipped">Lignes sautées : %1$d.</string>
     <string name="setting_speech_strip_brackets">Retirer les crochets</string>
     <string name="setting_speech_strip_brackets_desc">Omet les crochets autour de l\'heure et du pseudo. Désactivez pour les entendre si votre lecteur d\'écran lit la ponctuation.</string>
     <string name="setting_speech_template">Format personnalisé (avancé)</string>
@@ -313,6 +314,8 @@
     <string name="sysinfo_title_desc">Les détails du téléphone que /sysinfo envoie</string>
     <string name="snote_title">Notices du serveur</string>
     <string name="snote_title_desc">Pour les opérateurs IRC : ce que fait chaque type de notice du serveur</string>
+    <string name="snote_short">Lire les notices du serveur en abrégé</string>
+    <string name="snote_short_desc">Désactivé par défaut : elles sont lues telles que le serveur les envoie. Activé, chacune est lue comme son type et la personne, par exemple « Connect: bob », sans l’hôte, l’adresse ni la classe. L’écran les affiche toujours en entier.</string>
     <string name="snote_intro">En tant qu\'opérateur IRC, le serveur vous prévient quand des gens se connectent et partent, sont bannis ou tués, et plus encore. Choisissez ce que Heydrun fait de chaque type. Rien ne change sur le serveur : votre bouncer et vos autres clients reçoivent toujours chaque notice. La lecture à voix haute demande aussi les notices du serveur activées dans Accessibilité. Les notices non listées ici sont affichées et lues comme avant.</string>
     <string name="wallops_where">Où s\'affichent les wallops</string>
     <string name="snote_usual">Revenir aux réglages habituels</string>
@@ -1828,6 +1831,8 @@
     <string name="core_nick_erroneous_give_up">Le serveur n\'accepte pas non plus le pseudo %1$s. Changez le pseudo dans les paramètres de ce réseau.</string>
     <string name="core_nick_taken">Le pseudo %1$s est déjà utilisé.</string>
     <string name="core_netsplit">%1$s%2$s — %3$s concernés</string>
+    <string name="core_netsplit_word">Netsplit</string>
+    <string name="core_netjoin_word">Netjoin</string>
 
     <!-- IrcViewModel command/feedback status -->
     <string name="vm_no_matches">Aucun résultat pour « %1$s »</string>

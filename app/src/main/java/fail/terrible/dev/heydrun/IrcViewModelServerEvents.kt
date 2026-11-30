@@ -517,6 +517,9 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                         val rt = runtimes[netId]
                         val motdCodes = setOf("375","372","376","422")
                         val hideMotd = _state.value.settings.hideMotdOnConnect
+                        // The one line for a netsplit or netjoin, only while it stands for the quits
+                        // and joins themselves.
+                        if ((code == "NETSPLIT" || code == "NETJOIN") && !_state.value.settings.foldNetsplits) return
                         val now = System.currentTimeMillis()
                         val manualMotdActive = rt?.manualMotdAtMs?.let { it != 0L && now - it < 60_000L } == true
                         // Never suppress bouncer MOTD - it contains useful status (e.g. which upstream networks are connected).

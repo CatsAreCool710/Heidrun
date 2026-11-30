@@ -109,6 +109,8 @@
     <string name="setting_open_first_unread_desc">Ha a beszélgetésben olvasatlan üzenetek vannak, az elsőnél kezd a legújabb helyett. Az Ugrás az olvasatlanra bármikor ugyanezt teszi.</string>
     <string name="setting_group_presence">Belépések, kilépések és lecsatlakozások csoportosítása</string>
     <string name="setting_group_presence_desc">Három vagy több egymás után egy sorként jelenik meg, például „3 belépett, 1 kilépett”. Aktiválva mindet mutatja.</string>
+    <string name="setting_fold_netsplits">Hálózati szakadások egy sorban</string>
+    <string name="setting_fold_netsplits_desc">Alapból ki. Ha a szerverek szétválnak, mindenki kilépése egy sorban jelenik meg, mindegyik nevével, és az újracsatlakozásuk is, amikor a szerverek újra összekapcsolódnak. A taglisták mindkét esetben frissülnek.</string>
     <string name="presence_show">mind mutatása</string>
     <string name="setting_show_timestamps">Időbélyegek megjelenítése</string>
     <string name="setting_show_server_time">A szerver idejének megjelenítése</string>
@@ -254,8 +256,6 @@
     <string name="setting_sound_own_reaction">A reakcióid</string>
     <string name="setting_sound_nick">Becenévváltások</string>
     <string name="setting_sound_topic">Témaváltások</string>
-    <string name="announce_mention">%1$s itt: %2$s: %3$s</string>
-    <string name="announce_private">%1$s privátban: %2$s</string>
     <string name="announce_new_private">Új beszélgetés vele: %1$s</string>
     <string name="unread_summary_none">Nincs olvasatlan</string>
     <string name="setting_speech_order">Felolvasási sorrend</string>
@@ -265,6 +265,7 @@
     <string name="speech_time_before">Az üzenet előtt</string>
     <string name="speech_time_after">Az üzenet után</string>
     <string name="speech_time_off">Ne olvassa fel</string>
+    <string name="tts_lines_skipped">Kihagyott sorok: %1$d.</string>
     <string name="setting_speech_strip_brackets">Zárójelek elhagyása</string>
     <string name="setting_speech_strip_brackets_desc">Elhagyja a zárójeleket az idő és a név körül. Kapcsolja ki, hogy hallja őket, ha a képernyőolvasó felolvassa az írásjeleket.</string>
     <string name="setting_speech_template">Egyéni formátum (haladó)</string>
@@ -313,6 +314,8 @@
     <string name="sysinfo_title_desc">A telefon mely adatait küldi a /sysinfo</string>
     <string name="snote_title">Szerverüzenetek</string>
     <string name="snote_title_desc">IRC-operátoroknak: mit tegyen az egyes szerverüzenet-fajták</string>
+    <string name="snote_short">Szerverüzenetek rövidített felolvasása</string>
+    <string name="snote_short_desc">Alapból ki, így úgy hangzanak el, ahogy a szerver küldte. Bekapcsolva mindegyik a fajtájaként és az érintettként hangzik el, például „Connect: bob”, a gazdagép, a cím és az osztály nélkül. A képernyő továbbra is teljesen mutatja.</string>
     <string name="snote_intro">IRC-operátorként a szerver szól, ha valaki csatlakozik vagy kilép, kitiltják vagy kidobják, és még sok mást. Válaszd ki, mit tegyen a Heydrun az egyes fajtákkal. Ez semmit sem változtat a szerveren: a bouncered és más kliensek továbbra is minden értesítést megkapnak. A felolvasáshoz a Kisegítő lehetőségekben is be kell kapcsolni a szerverértesítéseket. Az itt nem szereplő értesítések a korábbiak szerint jelennek meg és hangzanak el.</string>
     <string name="wallops_where">Hol jelennek meg a wallopsok</string>
     <string name="snote_usual">Vissza a szokásoshoz</string>
@@ -1828,6 +1831,8 @@
     <string name="core_nick_erroneous_give_up">A szerver a(z) %1$s nicknevet sem fogadja el. Módosítsd a nicknevet a hálózat beállításaiban.</string>
     <string name="core_nick_taken">A(z) %1$s nicknév már foglalt.</string>
     <string name="core_netsplit">%1$s%2$s — érintett: %3$s</string>
+    <string name="core_netsplit_word">Hálózati szakadás</string>
+    <string name="core_netjoin_word">Hálózati újracsatlakozás</string>
 
     <!-- IrcViewModel command/feedback status -->
     <string name="vm_no_matches">Nincs találat erre: \"%1$s\"</string>

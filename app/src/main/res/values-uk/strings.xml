@@ -109,6 +109,8 @@
     <string name="setting_open_first_unread_desc">Якщо в розмові є непрочитані, починати з першого з них, а не з найновішого. «До непрочитаних» робить те саме будь-коли.</string>
     <string name="setting_group_presence">Групувати входи, виходи та відключення</string>
     <string name="setting_group_presence_desc">Три й більше поспіль показуються одним рядком, як «увійшли: 3, вийшли: 1». Активуйте, щоб побачити кожен.</string>
+    <string name="setting_fold_netsplits">Згортати нетспліти в один рядок</string>
+    <string name="setting_fold_netsplits_desc">Типово вимкнено. Коли сервери розділяються, виходи всіх показано одним рядком з усіма ніками, а під час возз’єднання — їхні входи. Списки учасників оновлюються в будь-якому разі.</string>
     <string name="presence_show">показати кожне</string>
     <string name="setting_show_timestamps">Показувати позначки часу</string>
     <string name="setting_show_server_time">Показувати час сервера</string>
@@ -254,8 +256,6 @@
     <string name="setting_sound_own_reaction">Ваші реакції</string>
     <string name="setting_sound_nick">Зміни ніків</string>
     <string name="setting_sound_topic">Зміни теми</string>
-    <string name="announce_mention">%1$s у %2$s: %3$s</string>
-    <string name="announce_private">%1$s особисто: %2$s</string>
     <string name="announce_new_private">Нова розмова з %1$s</string>
     <string name="unread_summary_none">Непрочитаного немає</string>
     <string name="setting_speech_order">Порядок читання</string>
@@ -265,6 +265,7 @@
     <string name="speech_time_before">Перед повідомленням</string>
     <string name="speech_time_after">Після повідомлення</string>
     <string name="speech_time_off">Не читати</string>
+    <string name="tts_lines_skipped">Пропущено рядків: %1$d.</string>
     <string name="setting_speech_strip_brackets">Прибирати дужки</string>
     <string name="setting_speech_strip_brackets_desc">Не читає дужки навколо часу та ніка. Вимкніть, щоб чути їх, якщо програма зчитування з екрана вимовляє розділові знаки.</string>
     <string name="setting_speech_template">Власний формат (додатково)</string>
@@ -313,6 +314,8 @@
     <string name="sysinfo_title_desc">Які відомості про телефон надсилає /sysinfo</string>
     <string name="snote_title">Сповіщення сервера</string>
     <string name="snote_title_desc">Для операторів IRC: що робити з кожним видом сповіщень сервера</string>
+    <string name="snote_short">Читати серверні сповіщення скорочено</string>
+    <string name="snote_short_desc">Типово вимкнено, тож вони читаються так, як їх надіслав сервер. Якщо ввімкнути, кожне читається як вид і хто, наприклад «Connect: bob», без хоста, адреси й класу. На екрані вони лишаються повністю.</string>
     <string name="snote_intro">Як оператору IRC сервер повідомляє вам, коли люди підключаються й виходять, отримують бан чи kill, і не тільки. Виберіть, що Heydrun робить із кожним видом. На сервері нічого не змінюється: ваш баунсер та інші клієнти й далі отримують кожне повідомлення. Для читання вголос також треба ввімкнути сповіщення сервера в Спеціальних можливостях. Сповіщення не з цього списку показуються й читаються як раніше.</string>
     <string name="wallops_where">Де показувати wallops</string>
     <string name="snote_usual">Повернути звичайні</string>
@@ -1828,6 +1831,8 @@
     <string name="core_nick_erroneous_give_up">Сервер не приймає і нік %1$s. Змініть нік у налаштуваннях цієї мережі.</string>
     <string name="core_nick_taken">Нік %1$s уже зайнятий.</string>
     <string name="core_netsplit">%1$s%2$s — зачеплено: %3$s</string>
+    <string name="core_netsplit_word">Нетспліт</string>
+    <string name="core_netjoin_word">Нетджойн</string>
 
     <!-- IrcViewModel command/feedback status -->
     <string name="vm_no_matches">Немає збігів для \"%1$s\"</string>

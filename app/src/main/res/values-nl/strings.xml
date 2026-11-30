@@ -109,6 +109,8 @@
     <string name="setting_open_first_unread_desc">Heeft een gesprek ongelezen berichten, begin dan bij het eerste in plaats van het nieuwste. Naar ongelezen springen doet dit altijd.</string>
     <string name="setting_group_presence">Joins, parts en quits groeperen</string>
     <string name="setting_group_presence_desc">Drie of meer achter elkaar tonen als één regel, zoals \"3 binnen, 1 weg\". Activeer om ze allemaal te tonen.</string>
+    <string name="setting_fold_netsplits">Netsplits samenvoegen tot één regel</string>
+    <string name="setting_fold_netsplits_desc">Standaard uit. Als servers splitsen, verschijnen ieders quits als één regel met alle namen, en hun joins als de servers weer verbinden. De ledenlijsten worden hoe dan ook bijgewerkt.</string>
     <string name="presence_show">elk tonen</string>
     <string name="setting_show_timestamps">Tijdstempels tonen</string>
     <string name="setting_show_server_time">Tijd van de server tonen</string>
@@ -254,8 +256,6 @@
     <string name="setting_sound_own_reaction">Je reacties</string>
     <string name="setting_sound_nick">Nickwijzigingen</string>
     <string name="setting_sound_topic">Onderwerpwijzigingen</string>
-    <string name="announce_mention">%1$s in %2$s: %3$s</string>
-    <string name="announce_private">%1$s privé: %2$s</string>
     <string name="announce_new_private">Nieuw gesprek met %1$s</string>
     <string name="unread_summary_none">Niets ongelezen</string>
     <string name="setting_speech_order">Voorleesvolgorde</string>
@@ -265,6 +265,7 @@
     <string name="speech_time_before">Voor het bericht</string>
     <string name="speech_time_after">Na het bericht</string>
     <string name="speech_time_off">Niet voorlezen</string>
+    <string name="tts_lines_skipped">Overgeslagen regels: %1$d.</string>
     <string name="setting_speech_strip_brackets">Haakjes weglaten</string>
     <string name="setting_speech_strip_brackets_desc">Laat de haakjes rond de tijd en nick weg. Zet uit om ze te horen, als je schermlezer leestekens uitspreekt.</string>
     <string name="setting_speech_template">Eigen indeling (geavanceerd)</string>
@@ -313,6 +314,8 @@
     <string name="sysinfo_title_desc">Welke gegevens van je telefoon /sysinfo stuurt</string>
     <string name="snote_title">Servermeldingen</string>
     <string name="snote_title_desc">Voor IRC-operators: wat elk soort servermelding doet</string>
+    <string name="snote_short">Servermeldingen ingekort voorlezen</string>
+    <string name="snote_short_desc">Standaard uit, zodat ze worden voorgelezen zoals de server ze stuurde. Aan wordt elk voorgelezen als soort en wie, zoals ‘Connect: bob’, zonder host, adres en klasse. Het scherm toont ze nog volledig.</string>
     <string name="snote_intro">Als IRC-operator meldt de server je wanneer mensen verbinden en vertrekken, verbannen of gekilld worden, en meer. Kies wat Heydrun met elk soort doet. Op de server verandert niets: je bouncer en andere clients krijgen nog steeds elke melding. Voorlezen vraagt ook Servermeldingen aan in Toegankelijkheid. Meldingen die hier niet staan worden getoond en voorgelezen zoals voorheen.</string>
     <string name="wallops_where">Waar wallops verschijnen</string>
     <string name="snote_usual">Terug naar het gebruikelijke</string>
@@ -1828,6 +1831,8 @@
     <string name="core_nick_erroneous_give_up">De server accepteert ook de nick %1$s niet. Wijzig de nick in de instellingen van dit netwerk.</string>
     <string name="core_nick_taken">De nick %1$s is al in gebruik.</string>
     <string name="core_netsplit">%1$s%2$s — %3$s getroffen</string>
+    <string name="core_netsplit_word">Netsplit</string>
+    <string name="core_netjoin_word">Netjoin</string>
 
     <!-- IrcViewModel command/feedback status -->
     <string name="vm_no_matches">Geen resultaten voor \"%1$s\"</string>

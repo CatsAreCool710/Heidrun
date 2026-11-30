@@ -67,6 +67,11 @@ internal fun LazyListScope.serverNoticeSettings(
             onUpdate { copy(snoteRead = SNOTE_USUAL_READ, snoteHidden = emptySet(), snoteSound = SNOTE_USUAL_SOUND, snoteNotify = emptySet(), snoteHere = emptySet(), snoteEverywhere = emptySet()) }
         })
     }
+    item(key = "snote_short") {
+        SettingToggle(stringResource(R.string.snote_short), s.snoteShort, description = stringResource(R.string.snote_short_desc)) {
+            onUpdate { copy(snoteShort = !snoteShort) }
+        }
+    }
     item(key = "wallops_where") {
         ShownWherePicker(stringResource(R.string.wallops_where), s.wallopsShown) { pick -> onUpdate { copy(wallopsShown = pick) } }
     }

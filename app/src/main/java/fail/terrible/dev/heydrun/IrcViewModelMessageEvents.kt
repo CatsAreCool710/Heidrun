@@ -554,7 +554,7 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
                     isEncryptedConversation(netId, splitKey(destKey).second)
                 },
                 noticeFrom = ev.from.takeIf { !ev.isServer && it.isNotBlank() },
-                spokenText = snote?.let { serverNoteSpoken(it) },
+                spokenText = snote?.takeIf { st.settings.snoteShort }?.let { serverNoteSpoken(it) },
                 readAloud = snoteRead && !readInCopy,
             )
             // Not unread, notified or logged: the server buffer has it.
@@ -567,7 +567,7 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
                     isLocal = true,
                     timeMs = ev.timeMs,
                     doNotify = false,
-                    spokenText = snote?.let { serverNoteSpoken(it) },
+                    spokenText = snote?.takeIf { st.settings.snoteShort }?.let { serverNoteSpoken(it) },
                     readAloud = snoteRead && key == st.selectedBuffer,
                     logged = false,
                 )

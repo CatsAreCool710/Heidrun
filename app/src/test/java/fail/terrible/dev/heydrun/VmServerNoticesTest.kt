@@ -44,14 +44,19 @@ class VmServerNoticesTest : VmTest() {
     }
 
     @Test
-    fun itsReadShort() {
+    fun itsReadAsSentUnlessShortened() {
         val h = app()
         h.look("*server*")
         h.newSpeech()
         h.hear(connect)
         val said = h.newSpeech()
-        assertTrue(said.toString(), said.any { "alice" in it })
-        assertTrue(said.toString(), said.none { "*** Notice" in it })
+        assertTrue(said.toString(), said.any { "Client connecting: alice" in it && "192.0.2.4" in it })
+
+        h.vm.updateSettings { copy(snoteShort = true) }
+        h.hear(connect)
+        val short = h.newSpeech()
+        assertTrue(short.toString(), short.any { "alice" in it })
+        assertTrue(short.toString(), short.none { "*** Notice" in it || "192.0.2.4" in it })
     }
 
     @Test

@@ -372,6 +372,8 @@ data class Notice(
         val realname: String? = null,
         /** For our own live join: the key we sent with the JOIN, or null if none. */
         val key: String? = null,
+        /** Part of a netjoin: the people rejoining after a netsplit, which can be shown as one line. */
+        val netsplit: Boolean = false,
     ) : IrcEvent()
     data class Parted(val channel: String, val nick: String, val userHost: String? = null, val reason: String?, val timeMs: Long? = null, val isHistory: Boolean = false) : IrcEvent()
     /**
@@ -385,6 +387,8 @@ data class Notice(
         val timeMs: Long? = null,
         val isHistory: Boolean = false,
         val historyChannel: String? = null,
+        /** Part of a netsplit, which can be shown as one line. */
+        val netsplit: Boolean = false,
     ) : IrcEvent()
 
     data class Kicked(

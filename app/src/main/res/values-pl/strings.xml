@@ -109,6 +109,8 @@
     <string name="setting_open_first_unread_desc">Gdy rozmowa ma nieprzeczytane wiadomości, zacznij od pierwszej zamiast najnowszej. Przejdź do nieprzeczytanych robi to w każdej chwili.</string>
     <string name="setting_group_presence">Grupuj wejścia, wyjścia i rozłączenia</string>
     <string name="setting_group_presence_desc">Trzy lub więcej z rzędu pokazują się jako jedna linia, np. „weszło: 3, wyszło: 1”. Aktywuj, by zobaczyć każdą.</string>
+    <string name="setting_fold_netsplits">Zwijaj netsplity do jednego wiersza</string>
+    <string name="setting_fold_netsplits_desc">Domyślnie wyłączone. Gdy serwery się rozdzielą, wyjścia wszystkich pokazują się w jednym wierszu z ich nickami, a powroty, gdy serwery się połączą. Listy członków aktualizują się w obu przypadkach.</string>
     <string name="presence_show">pokaż każde</string>
     <string name="setting_show_timestamps">Pokaż znaczniki czasu</string>
     <string name="setting_show_server_time">Pokazuj czas serwera</string>
@@ -254,8 +256,6 @@
     <string name="setting_sound_own_reaction">Twoje reakcje</string>
     <string name="setting_sound_nick">Zmiany nicku</string>
     <string name="setting_sound_topic">Zmiany tematu</string>
-    <string name="announce_mention">%1$s w %2$s: %3$s</string>
-    <string name="announce_private">%1$s prywatnie: %2$s</string>
     <string name="announce_new_private">Nowa rozmowa z %1$s</string>
     <string name="unread_summary_none">Brak nieprzeczytanych</string>
     <string name="setting_speech_order">Kolejność odczytu</string>
@@ -265,6 +265,7 @@
     <string name="speech_time_before">Przed wiadomością</string>
     <string name="speech_time_after">Po wiadomości</string>
     <string name="speech_time_off">Nie czytaj</string>
+    <string name="tts_lines_skipped">Pominięte wiersze: %1$d.</string>
     <string name="setting_speech_strip_brackets">Usuń nawiasy</string>
     <string name="setting_speech_strip_brackets_desc">Pomija nawiasy wokół godziny i nicka. Wyłącz, aby je słyszeć, jeśli czytnik ekranu czyta interpunkcję.</string>
     <string name="setting_speech_template">Własny format (zaawansowane)</string>
@@ -313,6 +314,8 @@
     <string name="sysinfo_title_desc">Które dane telefonu wysyła /sysinfo</string>
     <string name="snote_title">Powiadomienia serwera</string>
     <string name="snote_title_desc">Dla operatorów IRC: co robi każdy rodzaj powiadomienia serwera</string>
+    <string name="snote_short">Czytaj komunikaty serwera w skrócie</string>
+    <string name="snote_short_desc">Domyślnie wyłączone, więc są czytane tak, jak wysłał je serwer. Po włączeniu każdy jest czytany jako rodzaj i kogo dotyczy, np. „Connect: bob”, bez hosta, adresu i klasy. Ekran nadal pokazuje je w całości.</string>
     <string name="snote_intro">Jako operator IRC serwer informuje cię, gdy ktoś się łączy i wychodzi, dostaje bana lub killa, i nie tylko. Wybierz, co Heydrun robi z każdym rodzajem. Na serwerze nic się nie zmienia: twój bouncer i inne klienty nadal dostają każde powiadomienie. Czytanie na głos wymaga też włączenia powiadomień serwera w Ułatwieniach dostępu. Powiadomienia spoza listy są pokazywane i czytane jak dotąd.</string>
     <string name="wallops_where">Gdzie pojawiają się wallops</string>
     <string name="snote_usual">Przywróć zwykłe</string>
@@ -1828,6 +1831,8 @@
     <string name="core_nick_erroneous_give_up">Serwer nie przyjmuje też nicka %1$s. Zmień nick w ustawieniach tej sieci.</string>
     <string name="core_nick_taken">Nick %1$s jest już zajęty.</string>
     <string name="core_netsplit">%1$s%2$s — dotyczy: %3$s</string>
+    <string name="core_netsplit_word">Netsplit</string>
+    <string name="core_netjoin_word">Netjoin</string>
 
     <!-- IrcViewModel command/feedback status -->
     <string name="vm_no_matches">Brak wyników dla \"%1$s\"</string>

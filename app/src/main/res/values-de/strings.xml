@@ -109,6 +109,8 @@
     <string name="setting_open_first_unread_desc">Hat eine Unterhaltung ungelesene Nachrichten, beginne bei der ersten statt bei der neuesten. „Zu Ungelesenem springen“ tut das jederzeit.</string>
     <string name="setting_group_presence">Beitritte, Austritte und Quits zusammenfassen</string>
     <string name="setting_group_presence_desc">Drei oder mehr hintereinander erscheinen als eine Zeile, etwa „3 beigetreten, 1 gegangen“. Aktivieren zeigt jede einzeln.</string>
+    <string name="setting_fold_netsplits">Netsplits in einer Zeile zusammenfassen</string>
+    <string name="setting_fold_netsplits_desc">Standardmäßig aus. Wenn sich Server trennen, erscheinen alle Quits als eine Zeile mit allen Namen, ebenso die Joins, wenn sie sich wieder verbinden. Die Mitgliederlisten werden so oder so aktualisiert.</string>
     <string name="presence_show">einzeln zeigen</string>
     <string name="setting_show_timestamps">Zeitstempel anzeigen</string>
     <string name="setting_show_server_time">Zeit des Servers anzeigen</string>
@@ -254,8 +256,6 @@
     <string name="setting_sound_own_reaction">Deine Reaktionen</string>
     <string name="setting_sound_nick">Nickänderungen</string>
     <string name="setting_sound_topic">Themenänderungen</string>
-    <string name="announce_mention">%1$s in %2$s: %3$s</string>
-    <string name="announce_private">%1$s privat: %2$s</string>
     <string name="announce_new_private">Neue Unterhaltung mit %1$s</string>
     <string name="unread_summary_none">Nichts ungelesen</string>
     <string name="setting_speech_order">Lesereihenfolge</string>
@@ -265,6 +265,7 @@
     <string name="speech_time_before">Vor der Nachricht</string>
     <string name="speech_time_after">Nach der Nachricht</string>
     <string name="speech_time_off">Nicht vorlesen</string>
+    <string name="tts_lines_skipped">Übersprungene Zeilen: %1$d.</string>
     <string name="setting_speech_strip_brackets">Klammern entfernen</string>
     <string name="setting_speech_strip_brackets_desc">Lässt die Klammern um Uhrzeit und Nick weg. Ausschalten, um sie zu hören, wenn dein Screenreader Satzzeichen spricht.</string>
     <string name="setting_speech_template">Eigenes Format (erweitert)</string>
@@ -313,6 +314,8 @@
     <string name="sysinfo_title_desc">Welche Angaben zu deinem Telefon /sysinfo sendet</string>
     <string name="snote_title">Servermeldungen</string>
     <string name="snote_title_desc">Für IRC-Operatoren: was jede Art von Servermeldung bewirkt</string>
+    <string name="snote_short">Servermeldungen gekürzt vorlesen</string>
+    <string name="snote_short_desc">Standardmäßig aus, sodass sie so vorgelesen werden, wie der Server sie sendet. An wird jede als Art und Person gelesen, etwa „Connect: bob“, ohne Host, Adresse und Klasse. Der Bildschirm zeigt sie weiterhin vollständig.</string>
     <string name="snote_intro">Als IRC-Operator meldet dir der Server, wenn Leute sich verbinden und gehen, gebannt oder gekillt werden, und mehr. Wähle, was Heydrun mit jeder Art macht. Auf dem Server ändert das nichts: Dein Bouncer und andere Clients bekommen weiter jede Meldung. Vorlesen braucht auch Servermeldungen in Bedienungshilfen. Nicht aufgeführte Meldungen werden wie bisher gezeigt und vorgelesen.</string>
     <string name="wallops_where">Wo Wallops erscheinen</string>
     <string name="snote_usual">Zurück zum Üblichen</string>
@@ -1828,6 +1831,8 @@
     <string name="core_nick_erroneous_give_up">Der Server akzeptiert auch den Nick %1$s nicht. Ändere den Nick in den Einstellungen dieses Netzwerks.</string>
     <string name="core_nick_taken">Der Nick %1$s ist schon vergeben.</string>
     <string name="core_netsplit">%1$s%2$s — %3$s betroffen</string>
+    <string name="core_netsplit_word">Netsplit</string>
+    <string name="core_netjoin_word">Netjoin</string>
 
     <!-- IrcViewModel command/feedback status -->
     <string name="vm_no_matches">Keine Treffer für \"%1$s\"</string>

@@ -84,8 +84,8 @@ Settings, Accessibility has seven groups, each a heading, so heading navigation 
 
 ### Voice
 
-- **Speak with**: Screen reader uses your screen reader's voice. Text-to-speech uses Android's speech engine at the accessibility volume. Android 16 deprecated the way apps ask a screen reader to speak, so if your screen reader ever stops reading new messages, choose Text-to-speech. `/tts voice` and `/tts reader` change it too.
-- **Voice speed** and **Voice pitch**: shown with Speak with set to Text-to-speech. Sliders for Heydrun's own voice, from 0.5 to 3 for speed and 0.5 to 2 for pitch, where 1 is the voice's normal; `/ttsrate` and `/ttspitch` set them by typing. Your screen reader keeps its own speed and pitch.
+- **Speak with**: Screen reader uses your screen reader's voice. Text-to-speech uses Android's speech engine at the accessibility volume. It reads lines in order; when a line comes from another conversation, or more than 50 are waiting, the ones not yet read are skipped, and it says how many first: "Lines skipped: 3." Android 16 deprecated the way apps ask a screen reader to speak, so if your screen reader ever stops reading new messages, choose Text-to-speech. `/tts voice` and `/tts reader` change it too.
+- **Voice speed** and **Voice pitch**: greyed out unless Speak with is set to Text-to-speech. Sliders for Heydrun's own voice, from 0.5 to 3 for speed and 0.5 to 2 for pitch, where 1 is the voice's normal; `/ttsrate` and `/ttspitch` set them by typing. Your screen reader keeps its own speed and pitch.
 
 ### Read aloud
 
@@ -136,8 +136,8 @@ Connecting, connected and disconnected, such as "Connecting to Libera.Chat", are
 
 ### Messages from other buffers
 
-- **Announce mentions from other buffers**: off by default. While Heydrun is open, mentions from buffers you aren't looking at are read, such as "alice in #rust: hi", with their sound. So are invites, someone on your notify list coming online or going offline, and failed file transfers, when their buffer isn't on screen, and being kicked from a channel, always. Do not disturb holds them back.
-- **Read private messages from other buffers**: off by default. While Heydrun is open, private messages and notices written to you from buffers you aren't looking at are read, such as "NickServ privately: …", notices as their reading level says. A service's answer can run to many lines, so only the first line of a burst is read. Notices play the notice sound either way. A private buffer opening where you aren't looking is always said, such as "New query with NickServ", unless the message that opened it was just read, as with this switch on.
+- **Announce mentions from other buffers**: off by default. While Heydrun is open, mentions from buffers you aren't looking at are read, such as "In #rust, alice: hi", worded by the settings in How messages read, with their sound. So are invites, someone on your notify list coming online or going offline, and failed file transfers, when their buffer isn't on screen, and being kicked from a channel, always. Do not disturb holds them back.
+- **Read private messages from other buffers**: off by default. While Heydrun is open, private messages and notices written to you from buffers you aren't looking at are read, such as "Privately, NickServ: …", notices as their reading level says, worded by the settings in How messages read, as a line in view is. Every line of a service's answer is read; with **Summarise busy conversations** on, a flood of them becomes a count. Notices play the notice sound either way. A private buffer opening where you aren't looking is always said, such as "New query with NickServ", unless the message that opened it was just read, as with this switch on.
 
 ### How messages read
 

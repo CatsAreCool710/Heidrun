@@ -1456,19 +1456,18 @@ internal fun IrcViewModel.append(
         !isHistory && !staleLive && announceFrom != null && !isFromMe &&
         speechChoiceFor(bufferKey) != fail.terrible.dev.heydrun.data.ChannelSpeech.OFF &&
         if (isPrivate || serviceNotice) readSettings.readOtherPrivate &&
-            (noticeFrom == null || level in readSettings.speechLevels) &&
-            (!serviceNotice || firstNoticeOfBurst("$bufferKey|$noticeFrom", nowMs))
+            (noticeFrom == null || level in readSettings.speechLevels)
         else readSettings.announceOtherConversations && effectiveHighlight
-    if (readsFromOther) {
-        val where = splitKey(bufferKey).second
-        // A notice is shown as "* <NickServ> text"; it's read as the text.
-        val line = stripIrcFormatting(
-            if (noticeFrom != null) text.removePrefix("* <$noticeFrom> ").removePrefix("<$noticeFrom> ") else text
-        )
-        announceForScreenReader(
-            if (isPrivate || serviceNotice) appContext.getString(R.string.announce_private, announceFrom, line)
-            else appContext.getString(R.string.announce_mention, announceFrom, where, line)
-        )
+    // Read as a line in view is, by the same settings, with where it's from first; a flood of
+    // notices becomes a count when Busy summary is on, as any busy conversation does.
+    if (readsFromOther && (effectiveHighlight || !speechBusy(bufferKey))) {
+        // A notice is shown as "* <NickServ> text"; it's read as the text, from its sender.
+        val line = if (noticeFrom != null) text.removePrefix("* <$noticeFrom> ").removePrefix("<$noticeFrom> ") else text
+        val spoken = speechWhere(bufferKey, speechFor(announceFrom, line, isAction, msg.shownTimeMs(_state.value.settings.showServerTime), encryption, unencrypted))
+        val said = if (mayShareDecrypted(encryption, readSettings.scriptsReadEncrypted))
+            scriptEngine.onSpeak(splitKey(bufferKey).first, splitKey(bufferKey).second, announceFrom, spoken, isPrivate, isMine = false)
+        else fail.terrible.dev.heydrun.script.TextResult(spoken, false)
+        if (!said.halted && said.text.isNotBlank()) announceForScreenReader(said.text, bufferKey)
         // With a notification on its way, its sound is played below, through the Sound channel. A
         // notice has sounded where it arrived.
         if (!notificationWillSound && !serviceNotice) appSoundForOther(if (isPrivate) AppSound.PRIVATE else mentionSound, announceFrom)
@@ -1649,15 +1648,6 @@ private const val COMMAND_RESULT_WINDOW_MS = 3_000L
 
 /** How soon after a buffer is made its first line still counts as opening it. */
 private const val NEW_BUFFER_WINDOW_MS = 10_000L
-
-/** A sender's notices closer together than this are one burst, such as a service's help. */
-private const val NOTICE_BURST_MS = 5_000L
-
-/** Whether a notice from [key] (buffer and sender) at [nowMs] starts a new burst, noting it either way. */
-private fun IrcViewModel.firstNoticeOfBurst(key: String, nowMs: Long): Boolean {
-    val last = noticeReadAtMs.put(key, nowMs)
-    return last == null || nowMs - last > NOTICE_BURST_MS
-}
 
 /**
  * The words read for a chat line, following the speech settings: order, time, brackets, the

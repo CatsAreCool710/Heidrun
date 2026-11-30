@@ -109,6 +109,8 @@
     <string name="setting_open_first_unread_desc">When a buffer has unread messages, start at the first of them instead of the newest. Jump to unread does the same at any time.</string>
     <string name="setting_group_presence">Group joins, parts and quits</string>
     <string name="setting_group_presence_desc">Three or more in a row show as one line, such as \"3 joined, 1 left\". Activate it to show each one.</string>
+    <string name="setting_fold_netsplits">Fold netsplits into one line</string>
+    <string name="setting_fold_netsplits_desc">Off by default. When servers split, everyone\'s quits show as one line naming them all, and their joins when the servers rejoin. Member lists update either way.</string>
     <string name="presence_show">show each</string>
     <string name="setting_show_timestamps">Show timestamps</string>
     <string name="setting_show_server_time">Show the server\'s time</string>
@@ -254,8 +256,6 @@
     <string name="setting_sound_own_reaction">Your reactions</string>
     <string name="setting_sound_nick">Nick changes</string>
     <string name="setting_sound_topic">Topic changes</string>
-    <string name="announce_mention">%1$s in %2$s: %3$s</string>
-    <string name="announce_private">%1$s privately: %2$s</string>
     <string name="announce_new_private">New query with %1$s</string>
     <string name="unread_summary_none">Nothing unread</string>
     <string name="setting_speech_order">Read order</string>
@@ -265,6 +265,7 @@
     <string name="speech_time_before">Before the message</string>
     <string name="speech_time_after">After the message</string>
     <string name="speech_time_off">Don\'t read it</string>
+    <string name="tts_lines_skipped">Lines skipped: %1$d.</string>
     <string name="setting_speech_strip_brackets">Strip brackets</string>
     <string name="setting_speech_strip_brackets_desc">Leaves out the brackets around the time and nick. Turn off to hear them, if your screen reader speaks punctuation.</string>
     <string name="setting_speech_template">Custom format (advanced)</string>
@@ -313,6 +314,8 @@
     <string name="sysinfo_title_desc">Which parts of your phone\'s details /sysinfo sends</string>
     <string name="snote_title">Server notices</string>
     <string name="snote_title_desc">For IRC operators: what each kind of server notice does</string>
+    <string name="snote_short">Read server notices shortened</string>
+    <string name="snote_short_desc">Off by default, so they\'re read as the server sent them. On, each is read as its kind and who, such as \"Connect: bob\", leaving out the host, address and class. The screen still shows them in full.</string>
     <string name="snote_intro">As an IRC operator, the server tells you when people connect and leave, are banned or killed, and more. Choose what Heydrun does with each kind. This changes nothing on the server: your bouncer and other clients still get every notice. Reading aloud also needs Server notices on in Accessibility. Notices not listed here are shown and read as before.</string>
     <string name="wallops_where">Where wallops show</string>
     <string name="snote_usual">Back to the usual</string>
@@ -1812,6 +1815,8 @@
     <string name="core_nick_erroneous_give_up">The server doesn\'t accept the nick %1$s either. Change the nick in this network\'s settings.</string>
     <string name="core_nick_taken">The nick %1$s is already in use.</string>
     <string name="core_netsplit">%1$s%2$s — %3$s affected</string>
+    <string name="core_netsplit_word">Netsplit</string>
+    <string name="core_netjoin_word">Netjoin</string>
     <string name="core_nick_change_refused">The server will not let you change nick: %1$s</string>
     <string name="core_ctcp_reply_disabled">Ignored CTCP %1$s from %2$s (replies are off)</string>
     <string name="push_invite">%1$s invited you to %2$s</string>

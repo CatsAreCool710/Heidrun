@@ -109,6 +109,8 @@
     <string name="setting_open_first_unread_desc">未読メッセージがある会話は、最新ではなく最初の未読から表示します。「未読へ移動」でいつでも同じことができます。</string>
     <string name="setting_group_presence">参加・退出・切断をまとめる</string>
     <string name="setting_group_presence_desc">3 件以上続くと「3 人参加、1 人退出」のように 1 行にまとめます。実行すると各行を表示します。</string>
+    <string name="setting_fold_netsplits">ネットスプリットを 1 行にまとめる</string>
+    <string name="setting_fold_netsplits_desc">既定はオフ。サーバーが分裂すると、全員の切断を全員の名前を挙げた 1 行で表示し、再接続時の参加も同様にします。メンバー一覧はどちらでも更新されます。</string>
     <string name="presence_show">各行を表示</string>
     <string name="setting_show_timestamps">タイムスタンプを表示</string>
     <string name="setting_show_server_time">サーバーの時刻を表示</string>
@@ -254,8 +256,6 @@
     <string name="setting_sound_own_reaction">あなたのリアクション</string>
     <string name="setting_sound_nick">ニックネームの変更</string>
     <string name="setting_sound_topic">トピックの変更</string>
-    <string name="announce_mention">%2$s の %1$s: %3$s</string>
-    <string name="announce_private">%1$s（プライベート）: %2$s</string>
     <string name="announce_new_private">%1$s との新しい会話</string>
     <string name="unread_summary_none">未読はありません</string>
     <string name="setting_speech_order">読み上げ順</string>
@@ -265,6 +265,7 @@
     <string name="speech_time_before">メッセージの前</string>
     <string name="speech_time_after">メッセージの後</string>
     <string name="speech_time_off">読まない</string>
+    <string name="tts_lines_skipped">スキップした行: %1$d。</string>
     <string name="setting_speech_strip_brackets">括弧を省く</string>
     <string name="setting_speech_strip_brackets_desc">時刻とニックの周りの括弧を省きます。スクリーンリーダーが句読点を読む場合、オフにすると読み上げられます。</string>
     <string name="setting_speech_template">カスタム形式（詳細）</string>
@@ -313,6 +314,8 @@
     <string name="sysinfo_title_desc">/sysinfo が送るスマートフォンの情報</string>
     <string name="snote_title">サーバー通知</string>
     <string name="snote_title_desc">IRC オペレーター向け: サーバー通知の種類ごとの扱い</string>
+    <string name="snote_short">サーバー通知を短く読み上げる</string>
+    <string name="snote_short_desc">既定はオフで、サーバーが送ったとおりに読み上げます。オンにすると、種類と対象だけを「Connect: bob」のように読み、ホスト、アドレス、クラスは省きます。画面には全文が表示されたままです。</string>
     <string name="snote_intro">IRC オペレーターには、人の接続や退出、BAN や KILL などをサーバーが知らせます。種類ごとに Heydrun の動作を選んでください。サーバー側は何も変わりません。バウンサーや他のクライアントには引き続きすべての通知が届きます。読み上げにはユーザー補助でサーバー通知をオンにする必要もあります。ここにない通知はこれまでどおり表示・読み上げされます。</string>
     <string name="wallops_where">wallops の表示場所</string>
     <string name="snote_usual">いつもの設定に戻す</string>
@@ -1828,6 +1831,8 @@
     <string name="core_nick_erroneous_give_up">サーバーはニックネーム %1$s も受け付けません。このネットワークの設定でニックネームを変更してください。</string>
     <string name="core_nick_taken">ニックネーム %1$s は既に使われています。</string>
     <string name="core_netsplit">%1$s%2$s — 影響: %3$s</string>
+    <string name="core_netsplit_word">ネットスプリット</string>
+    <string name="core_netjoin_word">ネットジョイン</string>
 
     <!-- IrcViewModel command/feedback status -->
     <string name="vm_no_matches">「%1$s」に一致する結果はありません</string>

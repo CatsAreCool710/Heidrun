@@ -109,6 +109,8 @@
     <string name="setting_open_first_unread_desc">对话有未读消息时，从第一条未读开始，而不是从最新一条。“跳到未读”可随时执行同样操作。</string>
     <string name="setting_group_presence">合并加入、离开和退出</string>
     <string name="setting_group_presence_desc">连续三条及以上显示为一行，例如“3 人加入，1 人离开”。激活它可显示每一条。</string>
+    <string name="setting_fold_netsplits">将网络分裂合并为一行</string>
+    <string name="setting_fold_netsplits_desc">默认关闭。服务器分裂时，所有人的退出显示为一行并列出所有昵称，服务器重新连接时的加入也一样。成员列表无论如何都会更新。</string>
     <string name="presence_show">逐条显示</string>
     <string name="setting_show_timestamps">显示时间戳</string>
     <string name="setting_show_server_time">显示服务器时间</string>
@@ -254,8 +256,6 @@
     <string name="setting_sound_own_reaction">你的回应</string>
     <string name="setting_sound_nick">昵称变更</string>
     <string name="setting_sound_topic">主题变更</string>
-    <string name="announce_mention">%1$s 在 %2$s：%3$s</string>
-    <string name="announce_private">%1$s 私信：%2$s</string>
     <string name="announce_new_private">与 %1$s 的新对话</string>
     <string name="unread_summary_none">没有未读</string>
     <string name="setting_speech_order">朗读顺序</string>
@@ -265,6 +265,7 @@
     <string name="speech_time_before">在消息之前</string>
     <string name="speech_time_after">在消息之后</string>
     <string name="speech_time_off">不朗读</string>
+    <string name="tts_lines_skipped">已跳过 %1$d 行。</string>
     <string name="setting_speech_strip_brackets">去掉括号</string>
     <string name="setting_speech_strip_brackets_desc">省略时间和昵称周围的括号。如果你的屏幕阅读器会读标点，关闭后就能听到。</string>
     <string name="setting_speech_template">自定义格式（高级）</string>
@@ -313,6 +314,8 @@
     <string name="sysinfo_title_desc">/sysinfo 发送手机的哪些信息</string>
     <string name="snote_title">服务器通知</string>
     <string name="snote_title_desc">供 IRC 管理员使用：每种服务器通知的处理方式</string>
+    <string name="snote_short">简短朗读服务器通知</string>
+    <string name="snote_short_desc">默认关闭，按服务器发送的原样朗读。打开后，每条只读出类型和对象，例如“Connect: bob”，省略主机、地址和类别。屏幕上仍显示完整内容。</string>
     <string name="snote_intro">作为 IRC 管理员，服务器会在有人连接和离开、被封禁或被踢出等时通知你。选择 Heydrun 如何处理每一类。这不会改变服务器上的任何东西：你的 bouncer 和其他客户端仍会收到每条通知。朗读还需要在无障碍中打开服务器通知。这里未列出的通知照旧显示和朗读。</string>
     <string name="wallops_where">wallops 的显示位置</string>
     <string name="snote_usual">恢复默认</string>
@@ -1828,6 +1831,8 @@
     <string name="core_nick_erroneous_give_up">服务器也不接受昵称 %1$s。请在此网络的设置中更改昵称。</string>
     <string name="core_nick_taken">昵称 %1$s 已被使用。</string>
     <string name="core_netsplit">%1$s%2$s — 受影响：%3$s</string>
+    <string name="core_netsplit_word">网络分裂</string>
+    <string name="core_netjoin_word">网络重连</string>
 
     <!-- IrcViewModel command/feedback status -->
     <string name="vm_no_matches">没有与「%1$s」匹配的结果</string>

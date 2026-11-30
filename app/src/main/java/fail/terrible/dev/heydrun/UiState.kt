@@ -428,6 +428,8 @@ data class UiSettings(
     val speechStripBrackets: Boolean = true,
     /** Fold three or more joins, parts and quits in a row into one line, such as "3 joined, 1 left". */
     val groupPresence: Boolean = false,
+    /** A netsplit's quits, or a netjoin's joins, as one line naming everyone; off shows each as sent. */
+    val foldNetsplits: Boolean = false,
     /** Channel events left out of chat. Your own nick changes and kicks always show. */
     val hideJoins: Boolean = false,
     val hideParts: Boolean = false,
@@ -608,6 +610,8 @@ data class UiSettings(
      */
     val snoteRead: Set<String> = SNOTE_USUAL_READ,
     val snoteHidden: Set<String> = emptySet(),
+    /** Server notices read shortened, "Connect: bob", rather than as the server sent them. */
+    val snoteShort: Boolean = false,
     val snoteSound: Set<String> = SNOTE_USUAL_SOUND,
     val snoteNotify: Set<String> = emptySet(),
     val snoteHere: Set<String> = emptySet(),

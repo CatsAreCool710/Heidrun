@@ -61,7 +61,8 @@ internal class TtsSpeaker(private val context: Context) {
         val flush = key != null && lastKey != null && key != lastKey
         lastKey = key ?: lastKey
         if (ready) {
-            if (say(text, flush || pending.get() >= MAX_BACKLOG)) return true
+            val cut = if (flush || pending.get() >= MAX_BACKLOG) pending.get() else 0
+            if (say(skippedFirst(cut, text), flush || pending.get() >= MAX_BACKLOG)) return true
             // The engine refused the line (its service died or restarted): drop it so the next
             // line starts a new one, and let the caller use the screen reader for this one.
             runCatching { tts?.shutdown() }
@@ -69,9 +70,11 @@ internal class TtsSpeaker(private val context: Context) {
             ready = false
             return false
         }
-        if (flush) { dropped += waiting.size; waiting.clear() }
-        if (waiting.size >= MAX_BACKLOG) { waiting.removeAt(0); dropped++ }
-        waiting.add(text)
+        var cut = 0
+        if (flush) { cut += waiting.size; waiting.clear() }
+        if (waiting.size >= MAX_BACKLOG) { waiting.removeAt(0); cut++ }
+        dropped += cut
+        waiting.add(skippedFirst(cut, text))
         if (tts == null) {
             failedAtMs = 0L
             tts = TextToSpeech(context.applicationContext) { status -> onInit(status) }
@@ -126,6 +129,10 @@ internal class TtsSpeaker(private val context: Context) {
         waiting.clear()
     }
 
+    /** [text], after how many lines were skipped to reach it, "Lines skipped: 3", when any were. */
+    private fun skippedFirst(cut: Int, text: String): String =
+        if (cut <= 0) text else context.getString(R.string.tts_lines_skipped, cut) + " " + text
+
     /** Hands [text] to the engine; false when it refused it. */
     private fun say(text: String, flush: Boolean): Boolean {
         val engine = tts ?: return false
@@ -146,8 +153,8 @@ internal class TtsSpeaker(private val context: Context) {
     }
 
     private companion object {
-        /** Lines that may wait to be spoken before older ones are dropped. */
-        const val MAX_BACKLOG = 5
+        /** Lines that may wait to be spoken before older ones are skipped, saying how many. */
+        const val MAX_BACKLOG = 50
         /** How long after the engine failed to start before trying it again. */
         const val RETRY_AFTER_MS = 60_000L
     }

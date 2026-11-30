@@ -60,16 +60,15 @@ internal suspend fun IrcClient.handleMessageCommand(
 
             "QUIT" -> {
                 val nick = msg.prefixNick() ?: return
-                // Suppress QUIT events that are part of a netsplit batch - emit one collapsed line instead.
+                // A QUIT in a netsplit batch is still a quit, for the member lists; it's also kept
+                // for the one line naming everyone, shown in its place if Fold netsplits is on.
                 val batchId = msg.tags["batch"]
-                if (batchId != null && openNetsplitBatches[batchId] == "netsplit") {
-                    netsplitBuffer.getOrPut(batchId) { mutableListOf() }.add(msg)
-                    return
-                }
+                val inSplit = batchId != null && openNetsplitBatches[batchId] == "netsplit"
+                if (inSplit) netsplitBuffer.getOrPut(batchId!!) { mutableListOf() }.add(msg)
                 val userHost = msg.prefix?.substringAfter('!', missingDelimiterValue = "")
                     ?.takeIf { it.isNotBlank() }
                 val reason = msg.trailing ?: msg.params.getOrNull(0)
-                send(IrcEvent.Quit(nick = nick, userHost = userHost, reason = reason, timeMs = serverTimeMs, isHistory = playbackHistory, historyChannel = playbackChannelFor(msg.tags)))
+                send(IrcEvent.Quit(nick = nick, userHost = userHost, reason = reason, timeMs = serverTimeMs, isHistory = playbackHistory, historyChannel = playbackChannelFor(msg.tags), netsplit = inSplit))
             }
 
             "WALLOPS", "GLOBOPS", "LOCOPS", "OPERWALL", "SNOTICE" -> {

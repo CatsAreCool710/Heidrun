@@ -177,6 +177,11 @@ item(key = "group_presence") {
         }
     }
 }
+item(key = "fold_netsplits") {
+    SettingToggle(stringResource(R.string.setting_fold_netsplits), s.foldNetsplits, description = stringResource(R.string.setting_fold_netsplits_desc)) {
+        onUpdate { copy(foldNetsplits = !foldNetsplits) }
+    }
+}
 item(key = "open_first_unread") {
     Column(Modifier.fillMaxWidth()) {
         SettingToggle(stringResource(R.string.setting_open_first_unread), s.openAtFirstUnread, description = stringResource(R.string.setting_open_first_unread_desc)) {

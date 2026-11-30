@@ -2992,13 +2992,12 @@ class IrcClient(val config: IrcConfig) {
 						if (batchType != null) {
 							val buffered = netsplitBuffer.remove(id)
 							if (!buffered.isNullOrEmpty()) {
-								val verb = if (batchType == "netsplit") "Netsplit" else "Netjoin"
-								val servers = msg.params.drop(2).joinToString(" ↔ ").ifBlank {
-									buffered.flatMap { it.params.drop(0) }.distinct().joinToString(" ↔ ")
-								}
-								val count = buffered.size
+								// Everyone in it by nick, and the two servers, in words rather than an arrow.
+								val verb = tr(if (batchType == "netsplit") R.string.core_netsplit_word else R.string.core_netjoin_word)
+								val servers = msg.params.drop(2).filter { it.isNotBlank() }.joinToString(", ")
 								val serverInfo = if (servers.isNotBlank()) " ($servers)" else ""
-								send(IrcEvent.ServerText("*** " + tr(R.string.core_netsplit, verb, serverInfo, "$count user${if (count == 1) "" else "s"}"), code = batchType.uppercase()))
+								val nicks = buffered.mapNotNull { it.prefixNick() }.distinct().joinToString(", ")
+								send(IrcEvent.ServerText("*** " + tr(R.string.core_netsplit, verb, serverInfo, nicks), code = batchType.uppercase()))
 							}
 						}
 					}

@@ -39,12 +39,11 @@ internal suspend fun IrcClient.onJoin(
             ?: msg.trailing?.takeIf { isChannelName(it) }
             ?: return
 
-        // Suppress JOIN events that are part of a netjoin batch - emit one collapsed line instead.
+        // A JOIN in a netjoin batch is still a join, for the member lists; it's also kept for the
+        // one line naming everyone, shown in its place if Fold netsplits is on.
         val batchId = msg.tags["batch"]
-        if (batchId != null && openNetsplitBatches[batchId] == "netjoin") {
-            netsplitBuffer.getOrPut(batchId) { mutableListOf() }.add(msg)
-            return
-        }
+        val inJoin = batchId != null && openNetsplitBatches[batchId] == "netjoin"
+        if (inJoin) netsplitBuffer.getOrPut(batchId!!) { mutableListOf() }.add(msg)
 
         // JOIN may include a comma-separated list (JOIN #a,#b). Emit one event per channel.
         val chans = chanRaw
@@ -77,6 +76,7 @@ internal suspend fun IrcClient.onJoin(
                     userHost = userHost,
                     timeMs = serverTimeMs,
                     isHistory = chanHist,
+                    netsplit = inJoin,
                     account = extAccount,
                     realname = extRealname,
                     key = joinKey,

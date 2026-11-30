@@ -188,6 +188,7 @@ internal object SettingsJson {
                 hideHostnames = o.optBoolean("hideHostnames", false),
                 colorChannelEvents = o.optBoolean("colorChannelEvents", true),
                 groupPresence = o.optBoolean("groupPresence", false),
+                foldNetsplits = o.optBoolean("foldNetsplits", false),
                 hideAwayNotify = o.optBoolean("hideAwayNotify", false),
 
                 highlightOnNick = o.optBoolean("highlightOnNick", true),
@@ -291,6 +292,7 @@ internal object SettingsJson {
                 partMessage = o.optString("partMessage", UiSettings().partMessage),
                 snoteRead = o.optJSONArray("snoteRead")?.let { a -> (0 until a.length()).map { a.optString(it) }.toSet() }
                     ?: fail.terrible.dev.heydrun.SNOTE_USUAL_READ,
+                snoteShort = o.optBoolean("snoteShort", false),
                 snoteHidden = o.optJSONArray("snoteHidden")?.let { a -> (0 until a.length()).map { a.optString(it) }.toSet() }
                     ?: emptySet(),
                 snoteSound = o.optJSONArray("snoteSound")?.let { a -> (0 until a.length()).map { a.optString(it) }.toSet() }
@@ -466,6 +468,7 @@ internal object SettingsJson {
         o.put("hideHostnames", s.hideHostnames)
         o.put("colorChannelEvents", s.colorChannelEvents)
         o.put("groupPresence", s.groupPresence)
+        o.put("foldNetsplits", s.foldNetsplits)
         o.put("hideAwayNotify", s.hideAwayNotify)
 
         o.put("highlightOnNick", s.highlightOnNick)
@@ -546,6 +549,7 @@ internal object SettingsJson {
         o.put("sysinfoSeparator", s.sysinfoSeparator.name)
         o.put("snoteRead", org.json.JSONArray(s.snoteRead.toList()))
         o.put("snoteHidden", org.json.JSONArray(s.snoteHidden.toList()))
+        o.put("snoteShort", s.snoteShort)
         o.put("snoteSound", org.json.JSONArray(s.snoteSound.toList()))
         o.put("snoteNotify", org.json.JSONArray(s.snoteNotify.toList()))
         o.put("snoteHere", org.json.JSONArray(s.snoteHere.toList()))

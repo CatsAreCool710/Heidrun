@@ -135,11 +135,13 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
             // at us, so "Now talking on #chan" printed once live and again from history.
             // Someone else's join under the smart filter is held rather than shown, unless
             // they spoke here recently.
-            val joinShown = if (isSelfJoin) showsEvent(chanKey, ChannelEventKind.JOIN)
+            // A netjoin folded into one line shows no join of its own.
+            val folded = ev.netsplit && st0.settings.foldNetsplits
+            val joinShown = !folded && if (isSelfJoin) showsEvent(chanKey, ChannelEventKind.JOIN)
                 else showsOthersEvent(netId, chanKey, ChannelEventKind.JOIN, ev.nick, ev.timeMs)
             // Sounds follow what's shown, so hidden or smart-filtered joins stay quiet.
             if (joinShown && !ev.isHistory && bufferSoundsFor(chanKey)) playAppSound(AppSound.JOIN, ev.nick)
-            val holdJoin = !joinShown && !isSelfJoin && showsEvent(chanKey, ChannelEventKind.JOIN) && smartFilterOn(chanKey) &&
+            val holdJoin = !folded && !joinShown && !isSelfJoin && showsEvent(chanKey, ChannelEventKind.JOIN) && smartFilterOn(chanKey) &&
                 !isIgnoredSender(netId, ev.nick, IgnoreType.EVENTS, ev.userHost)
             if ((joinShown || holdJoin) && !(ev.isHistory && isSelfJoin)) {
                 val myNick = myNickJ
@@ -518,7 +520,9 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
             val ownReplay = ev.isHistory &&
                 isOwnNickForReplay(netId, ev.nick, st0.connections[netId]?.myNick ?: st0.myNick)
             val isMeQuit = casefoldText(netId, ev.nick) == casefoldText(netId, st0.connections[netId]?.myNick ?: st0.myNick)
-            val shownTargets = targets.filter { k ->
+            // A netsplit folded into one line shows no quit of its own.
+            val folded = ev.netsplit && st0.settings.foldNetsplits
+            val shownTargets = if (folded) emptyList() else targets.filter { k ->
                 if (isMeQuit) showsEvent(k, ChannelEventKind.QUIT)
                 else showsOthersEvent(netId, k, ChannelEventKind.QUIT, ev.nick, ev.timeMs)
             }

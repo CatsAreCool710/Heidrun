@@ -688,6 +688,12 @@
     <string name="setting_history_size">L’historique occupe %1$s</string>
     <string name="setting_history_none">Aucun historique conservé pour l’instant</string>
     <string name="setting_history_delete">Supprimer l’historique</string>
+    <string name="closed_conversations">Conversations fermées</string>
+    <string name="closed_conversation_on">%1$s sur %2$s</string>
+    <string name="closed_network_gone">un réseau supprimé depuis</string>
+    <string name="closed_open">Ouvrir</string>
+    <string name="closed_delete_title">Supprimer l’historique de %1$s ?</string>
+    <string name="closed_delete_body">Son historique conservé est supprimé définitivement. C’est irréversible.</string>
     <string name="setting_closed_history">À la fermeture d’une conversation, son historique</string>
     <string name="closed_history_keep">Est conservé</string>
     <string name="closed_history_delete">Est supprimé</string>

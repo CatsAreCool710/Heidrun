@@ -688,6 +688,12 @@
     <string name="setting_history_size">Geçmiş %1$s kullanıyor</string>
     <string name="setting_history_none">Henüz saklanan geçmiş yok</string>
     <string name="setting_history_delete">Geçmişi sil</string>
+    <string name="closed_conversations">Kapatılan konuşmalar</string>
+    <string name="closed_conversation_on">%2$s üzerinde %1$s</string>
+    <string name="closed_network_gone">sonradan silinen bir ağ</string>
+    <string name="closed_open">Aç</string>
+    <string name="closed_delete_title">%1$s geçmişi silinsin mi?</string>
+    <string name="closed_delete_body">Saklanan geçmiş kalıcı olarak silinir. Geri alınamaz.</string>
     <string name="setting_closed_history">Bir konuşma kapatıldığında geçmişi</string>
     <string name="closed_history_keep">Saklanır</string>
     <string name="closed_history_delete">Silinir</string>

@@ -688,6 +688,12 @@
     <string name="setting_history_size">La cronologia occupa %1$s</string>
     <string name="setting_history_none">Nessuna cronologia conservata per ora</string>
     <string name="setting_history_delete">Elimina la cronologia</string>
+    <string name="closed_conversations">Conversazioni chiuse</string>
+    <string name="closed_conversation_on">%1$s su %2$s</string>
+    <string name="closed_network_gone">una rete poi eliminata</string>
+    <string name="closed_open">Apri</string>
+    <string name="closed_delete_title">Eliminare la cronologia di %1$s?</string>
+    <string name="closed_delete_body">La cronologia conservata viene eliminata per sempre. Non si può annullare.</string>
     <string name="setting_closed_history">Alla chiusura di una conversazione, la sua cronologia</string>
     <string name="closed_history_keep">Viene conservata</string>
     <string name="closed_history_delete">Viene eliminata</string>

@@ -135,6 +135,10 @@ fun SettingsScreen(
     /** Bytes the kept history takes. */
     onMeasureHistory: suspend () -> Long = { 0L },
     onExportHistory: (Uri) -> Unit = {},
+    onListClosed: suspend () -> List<fail.terrible.dev.heydrun.ClosedConversation> = { emptyList() },
+    onOpenClosed: (fail.terrible.dev.heydrun.ClosedConversation) -> Unit = {},
+    onExportClosed: (Uri, fail.terrible.dev.heydrun.ClosedConversation) -> Unit = { _, _ -> },
+    onDeleteClosed: (fail.terrible.dev.heydrun.ClosedConversation, () -> Unit) -> Unit = { _, _ -> },
     onDeleteHistory: (onDone: () -> Unit) -> Unit = {},
     onImportBackup: (Uri) -> Unit = {},
     /** Restore again once the passphrase for a backup's passwords is known, or without them. */
@@ -193,6 +197,11 @@ fun SettingsScreen(
     val confirmDeleteHistoryState = remember { mutableStateOf(false) }
     var confirmDeleteHistory by confirmDeleteHistoryState
     LaunchedEffect(s.keepHistory) { historyBytes = onMeasureHistory() }
+    // Closed conversations with history kept, read when Kept history opens and after one goes.
+    var closedConversations by remember { mutableStateOf<List<fail.terrible.dev.heydrun.ClosedConversation>?>(null) }
+    var exportingClosed by remember { mutableStateOf<fail.terrible.dev.heydrun.ClosedConversation?>(null) }
+    var confirmDeleteClosed by remember { mutableStateOf<fail.terrible.dev.heydrun.ClosedConversation?>(null) }
+    val exportClosedLauncher = rememberConversationExport { uri -> exportingClosed?.let { onExportClosed(uri, it) } }
     val exportHistoryLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.CreateDocument("application/zip")
     ) { uri: Uri? ->
@@ -276,6 +285,9 @@ fun SettingsScreen(
     // One page: every category in one continuous list. The tour points at the category
     // panel, so it runs in the categorised layout.
     val onePage = s.settingsOnePage && !tourActive
+    LaunchedEffect(current, onePage) {
+        if (onePage || current == SettingsCategory.KEPT_HISTORY) closedConversations = onListClosed()
+    }
     var jumpTo by remember { mutableStateOf<SettingsCategory?>(null) }
     // Where each one-page heading sits in the list, noted as the list is built, so a jump goes
     // straight there instead of paging down until the heading appears.
@@ -624,7 +636,15 @@ fun SettingsScreen(
             }
 
             if (onePage || current == SettingsCategory.KEPT_HISTORY) {
-                keptHistorySettings(s, ctx, onUpdate, onePage, historyBytesState, confirmDeleteHistoryState, exportHistoryLauncher)
+                keptHistorySettings(s, ctx, onUpdate, onePage, historyBytesState, confirmDeleteHistoryState, exportHistoryLauncher,
+                    closed = closedConversations,
+                    onOpenClosed = onOpenClosed,
+                    onExportClosed = { c ->
+                        exportingClosed = c
+                        exportClosedLauncher.launchPicker(ctx, conversationFileName(c.network ?: c.netId, c.buffer))
+                    },
+                    onDeleteClosed = { c -> confirmDeleteClosed = c },
+                )
             }
 
             if (onePage || current == SettingsCategory.BACKUP) {
@@ -713,6 +733,19 @@ fun SettingsScreen(
                 onDeleteLogs { logsScope.launch { logsBytes = onMeasureLogs() } }
             },
             onDismiss = { confirmDeleteLogs = false },
+        )
+    }
+
+    confirmDeleteClosed?.let { c ->
+        ConfirmDialog(
+            title = stringResource(R.string.closed_delete_title, c.buffer),
+            body = stringResource(R.string.closed_delete_body),
+            confirmLabel = stringResource(R.string.delete),
+            onConfirm = {
+                confirmDeleteClosed = null
+                onDeleteClosed(c) { logsScope.launch { closedConversations = onListClosed(); historyBytes = onMeasureHistory() } }
+            },
+            onDismiss = { confirmDeleteClosed = null },
         )
     }
 

@@ -688,6 +688,12 @@
     <string name="setting_history_size">Historia zajmuje %1$s</string>
     <string name="setting_history_none">Brak zachowanej historii</string>
     <string name="setting_history_delete">Usuń historię</string>
+    <string name="closed_conversations">Zamknięte rozmowy</string>
+    <string name="closed_conversation_on">%1$s w %2$s</string>
+    <string name="closed_network_gone">usuniętej sieci</string>
+    <string name="closed_open">Otwórz</string>
+    <string name="closed_delete_title">Usunąć historię %1$s?</string>
+    <string name="closed_delete_body">Zachowana historia zostanie trwale usunięta. Nie można tego cofnąć.</string>
     <string name="setting_closed_history">Po zamknięciu rozmowy jej historia</string>
     <string name="closed_history_keep">Zostaje zachowana</string>
     <string name="closed_history_delete">Zostaje usunięta</string>

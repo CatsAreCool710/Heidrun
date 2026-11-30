@@ -688,6 +688,12 @@
     <string name="setting_history_size">기록이 %1$s 사용 중</string>
     <string name="setting_history_none">아직 보관된 기록이 없습니다</string>
     <string name="setting_history_delete">기록 삭제</string>
+    <string name="closed_conversations">닫은 대화</string>
+    <string name="closed_conversation_on">%2$s의 %1$s</string>
+    <string name="closed_network_gone">삭제된 네트워크</string>
+    <string name="closed_open">열기</string>
+    <string name="closed_delete_title">%1$s의 기록을 삭제할까요?</string>
+    <string name="closed_delete_body">보관된 기록이 영구 삭제됩니다. 되돌릴 수 없습니다.</string>
     <string name="setting_closed_history">대화를 닫을 때 그 기록</string>
     <string name="closed_history_keep">보관</string>
     <string name="closed_history_delete">삭제</string>

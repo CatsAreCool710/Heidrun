@@ -688,6 +688,12 @@
     <string name="setting_history_size">История занимает %1$s</string>
     <string name="setting_history_none">История пока не сохранена</string>
     <string name="setting_history_delete">Удалить историю</string>
+    <string name="closed_conversations">Закрытые беседы</string>
+    <string name="closed_conversation_on">%1$s в %2$s</string>
+    <string name="closed_network_gone">удалённой сети</string>
+    <string name="closed_open">Открыть</string>
+    <string name="closed_delete_title">Удалить историю %1$s?</string>
+    <string name="closed_delete_body">Сохранённая история будет удалена навсегда. Это нельзя отменить.</string>
     <string name="setting_closed_history">При закрытии беседы её история</string>
     <string name="closed_history_keep">Сохраняется</string>
     <string name="closed_history_delete">Удаляется</string>

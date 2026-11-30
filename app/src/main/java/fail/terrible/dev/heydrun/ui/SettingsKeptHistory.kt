@@ -47,6 +47,10 @@ internal fun LazyListScope.keptHistorySettings(
     historyBytesState: androidx.compose.runtime.MutableState<Long?>,
     confirmDeleteHistoryState: androidx.compose.runtime.MutableState<Boolean>,
     exportHistoryLauncher: androidx.activity.result.ActivityResultLauncher<String>,
+    closed: List<fail.terrible.dev.heydrun.ClosedConversation>?,
+    onOpenClosed: (fail.terrible.dev.heydrun.ClosedConversation) -> Unit,
+    onExportClosed: (fail.terrible.dev.heydrun.ClosedConversation) -> Unit,
+    onDeleteClosed: (fail.terrible.dev.heydrun.ClosedConversation) -> Unit,
 ) {
     val historyBytes by historyBytesState
     var confirmDeleteHistory by confirmDeleteHistoryState
@@ -111,6 +115,22 @@ internal fun LazyListScope.keptHistorySettings(
             ),
             current = s.closedHistory,
         ) { v -> onUpdate { copy(closedHistory = v) } }
+    }
+    // Conversations closed with their history kept, as Quassel keeps parted buffers: open one
+    // again, save it as text, or delete it. A deleted network's can be saved or deleted, not opened.
+    if (!closed.isNullOrEmpty()) {
+        item(key = "closed_hdr") { SettingsSubheading(stringResource(R.string.closed_conversations)) }
+        for (c in closed) item(key = "closed_${c.netId}_${c.buffer}") {
+            Column(Modifier.fillMaxWidth()) {
+                Text(stringResource(R.string.closed_conversation_on, c.buffer, c.network ?: stringResource(R.string.closed_network_gone)))
+                androidx.compose.foundation.layout.FlowRow(horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)) {
+                    // Not for a deleted network's, which the line above names as one.
+                    KitButton(label = stringResource(R.string.closed_open), onClick = { onOpenClosed(c) }, enabled = c.network != null)
+                    KitButton(label = stringResource(R.string.setting_history_export), onClick = { onExportClosed(c) })
+                    KitButton(label = stringResource(R.string.setting_history_delete), onClick = { onDeleteClosed(c) }, destructive = true)
+                }
+            }
+        }
     }
     // What it takes and a way to delete it, with history on or off: turning it off keeps what's kept.
     item(key = "history_size") {

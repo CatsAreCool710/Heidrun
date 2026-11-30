@@ -688,6 +688,12 @@
     <string name="setting_history_size">履歴の使用量: %1$s</string>
     <string name="setting_history_none">まだ履歴はありません</string>
     <string name="setting_history_delete">履歴を削除</string>
+    <string name="closed_conversations">閉じた会話</string>
+    <string name="closed_conversation_on">%2$s の %1$s</string>
+    <string name="closed_network_gone">削除済みのネットワーク</string>
+    <string name="closed_open">開く</string>
+    <string name="closed_delete_title">%1$s の履歴を削除しますか？</string>
+    <string name="closed_delete_body">保存された履歴は完全に削除されます。元に戻せません。</string>
     <string name="setting_closed_history">会話を閉じたときの履歴</string>
     <string name="closed_history_keep">保存する</string>
     <string name="closed_history_delete">削除する</string>

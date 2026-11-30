@@ -688,6 +688,12 @@
     <string name="setting_history_size">历史占用 %1$s</string>
     <string name="setting_history_none">尚未保存历史</string>
     <string name="setting_history_delete">删除历史</string>
+    <string name="closed_conversations">已关闭的对话</string>
+    <string name="closed_conversation_on">%2$s 上的 %1$s</string>
+    <string name="closed_network_gone">已删除的网络</string>
+    <string name="closed_open">打开</string>
+    <string name="closed_delete_title">删除 %1$s 的历史？</string>
+    <string name="closed_delete_body">保存的历史将被永久删除，无法撤销。</string>
     <string name="setting_closed_history">关闭对话时，其历史</string>
     <string name="closed_history_keep">保留</string>
     <string name="closed_history_delete">删除</string>

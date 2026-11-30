@@ -688,6 +688,12 @@
     <string name="setting_history_size">Der Verlauf belegt %1$s</string>
     <string name="setting_history_none">Noch kein Verlauf gespeichert</string>
     <string name="setting_history_delete">Verlauf löschen</string>
+    <string name="closed_conversations">Geschlossene Unterhaltungen</string>
+    <string name="closed_conversation_on">%1$s in %2$s</string>
+    <string name="closed_network_gone">einem inzwischen gelöschten Netzwerk</string>
+    <string name="closed_open">Öffnen</string>
+    <string name="closed_delete_title">Verlauf von %1$s löschen?</string>
+    <string name="closed_delete_body">Der gespeicherte Verlauf wird endgültig gelöscht. Das lässt sich nicht rückgängig machen.</string>
     <string name="setting_closed_history">Beim Schließen einer Unterhaltung ihr Verlauf</string>
     <string name="closed_history_keep">Bleibt gespeichert</string>
     <string name="closed_history_delete">Wird gelöscht</string>

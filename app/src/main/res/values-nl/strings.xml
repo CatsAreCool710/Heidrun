@@ -688,6 +688,12 @@
     <string name="setting_history_size">Geschiedenis gebruikt %1$s</string>
     <string name="setting_history_none">Nog geen geschiedenis bewaard</string>
     <string name="setting_history_delete">Geschiedenis verwijderen</string>
+    <string name="closed_conversations">Gesloten gesprekken</string>
+    <string name="closed_conversation_on">%1$s op %2$s</string>
+    <string name="closed_network_gone">een inmiddels verwijderd netwerk</string>
+    <string name="closed_open">Openen</string>
+    <string name="closed_delete_title">Geschiedenis van %1$s verwijderen?</string>
+    <string name="closed_delete_body">De bewaarde geschiedenis wordt definitief verwijderd. Dit kan niet ongedaan worden.</string>
     <string name="setting_closed_history">Bij het sluiten van een gesprek, de geschiedenis</string>
     <string name="closed_history_keep">Blijft bewaard</string>
     <string name="closed_history_delete">Wordt verwijderd</string>

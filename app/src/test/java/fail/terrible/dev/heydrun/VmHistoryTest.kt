@@ -318,6 +318,29 @@ class VmHistoryTest : VmTest() {
     }
 
     @Test
+    fun closedConversationsAreListedOpenedAndDeleted() {
+        val h = app { copy(keepHistory = true) }
+        h.join("#open", "bob")
+        h.suspending {
+            withContext(h.vm.historyLane) {
+                h.vm.history.add(h.netId, "#open", UiMessage(id = 0, timeMs = 1000, from = "bob", text = "here"))
+                h.vm.history.add(h.netId, "#shut", UiMessage(id = 0, timeMs = 1000, from = "bob", text = "kept words"))
+                h.vm.history.add("gone", "#lost", UiMessage(id = 0, timeMs = 1000, from = "eve", text = "old"))
+            }
+        }
+        val closed = h.suspending { h.vm.closedConversations() }
+        assertEquals(listOf("#shut", "#lost"), closed.map { it.buffer }.sortedDescending())
+        assertEquals(null, closed.single { it.netId == "gone" }.network)
+        h.vm.openClosedConversation(closed.single { it.buffer == "#shut" })
+        h.waitFor { h.lines("#shut").contains("kept words") }
+        var done = false
+        h.vm.deleteClosedConversation(closed.single { it.netId == "gone" }) { done = true }
+        h.waitFor { done }
+        // Both left are open now, and the deleted network's is gone.
+        assertEquals(emptyList<String>(), h.suspending { h.vm.closedConversations() }.map { it.buffer })
+    }
+
+    @Test
     fun commandResultsAndTheServerBufferAreNotKept() {
         val h = app { copy(keepHistory = true) }
         h.hear(":srv NOTICE me :server says hi")

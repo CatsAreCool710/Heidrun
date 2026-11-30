@@ -688,6 +688,12 @@
     <string name="setting_history_size">History uses %1$s</string>
     <string name="setting_history_none">No history kept yet</string>
     <string name="setting_history_delete">Delete history</string>
+    <string name="closed_conversations">Closed conversations</string>
+    <string name="closed_conversation_on">%1$s on %2$s</string>
+    <string name="closed_network_gone">a network since deleted</string>
+    <string name="closed_open">Open</string>
+    <string name="closed_delete_title">Delete the history of %1$s?</string>
+    <string name="closed_delete_body">Its kept history is deleted for good. This can\'t be undone.</string>
     <string name="setting_closed_history">When you close a conversation, its history</string>
     <string name="closed_history_keep">Is kept</string>
     <string name="closed_history_delete">Is deleted</string>

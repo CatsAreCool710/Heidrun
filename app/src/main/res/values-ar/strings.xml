@@ -688,6 +688,12 @@
     <string name="setting_history_size">يستخدم السجل %1$s</string>
     <string name="setting_history_none">لم يُحفظ أي سجل بعد</string>
     <string name="setting_history_delete">حذف السجل</string>
+    <string name="closed_conversations">المحادثات المغلقة</string>
+    <string name="closed_conversation_on">%1$s على %2$s</string>
+    <string name="closed_network_gone">شبكة حُذفت</string>
+    <string name="closed_open">فتح</string>
+    <string name="closed_delete_title">حذف سجل %1$s؟</string>
+    <string name="closed_delete_body">يُحذف سجلها المحفوظ نهائيًا. لا يمكن التراجع عن ذلك.</string>
     <string name="setting_closed_history">عند إغلاق محادثة، سجلها</string>
     <string name="closed_history_keep">تُحفظ</string>
     <string name="closed_history_delete">تُحذف</string>

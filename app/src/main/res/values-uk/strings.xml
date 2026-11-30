@@ -688,6 +688,12 @@
     <string name="setting_history_size">Історія займає %1$s</string>
     <string name="setting_history_none">Історію ще не збережено</string>
     <string name="setting_history_delete">Видалити історію</string>
+    <string name="closed_conversations">Закриті розмови</string>
+    <string name="closed_conversation_on">%1$s у %2$s</string>
+    <string name="closed_network_gone">видаленій мережі</string>
+    <string name="closed_open">Відкрити</string>
+    <string name="closed_delete_title">Видалити історію %1$s?</string>
+    <string name="closed_delete_body">Збережена історія буде видалена назавжди. Це не можна скасувати.</string>
     <string name="setting_closed_history">Під час закриття розмови її історія</string>
     <string name="closed_history_keep">Зберігається</string>
     <string name="closed_history_delete">Видаляється</string>

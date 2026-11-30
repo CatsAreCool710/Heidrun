@@ -688,6 +688,12 @@
     <string name="setting_history_size">Az előzmények %1$s helyet foglalnak</string>
     <string name="setting_history_none">Még nincs megőrzött előzmény</string>
     <string name="setting_history_delete">Előzmények törlése</string>
+    <string name="closed_conversations">Bezárt beszélgetések</string>
+    <string name="closed_conversation_on">%1$s, %2$s</string>
+    <string name="closed_network_gone">azóta törölt hálózat</string>
+    <string name="closed_open">Megnyitás</string>
+    <string name="closed_delete_title">Törlöd ennek az előzményeit: %1$s?</string>
+    <string name="closed_delete_body">A megőrzött előzmények véglegesen törlődnek. Nem vonható vissza.</string>
     <string name="setting_closed_history">Beszélgetés bezárásakor az előzményei</string>
     <string name="closed_history_keep">Megmarad</string>
     <string name="closed_history_delete">Törlődik</string>

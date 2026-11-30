@@ -247,6 +247,9 @@ enum class SpeechEngine { SCREEN_READER, TEXT_TO_SPEECH }
  */
 enum class ShownWhere { SERVER, HERE, EVERYWHERE }
 
+/** A conversation with history kept and no buffer open: on [netId], named [network] while that's still here. */
+data class ClosedConversation(val netId: String, val buffer: String, val network: String?)
+
 /** What closing a conversation does with its kept history. */
 enum class ClosedHistory { KEEP, DELETE, ASK }
 

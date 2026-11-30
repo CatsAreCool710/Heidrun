@@ -688,6 +688,12 @@
     <string name="setting_history_size">O histórico ocupa %1$s</string>
     <string name="setting_history_none">Ainda não há histórico guardado</string>
     <string name="setting_history_delete">Apagar histórico</string>
+    <string name="closed_conversations">Conversas fechadas</string>
+    <string name="closed_conversation_on">%1$s em %2$s</string>
+    <string name="closed_network_gone">uma rede entretanto apagada</string>
+    <string name="closed_open">Abrir</string>
+    <string name="closed_delete_title">Apagar o histórico de %1$s?</string>
+    <string name="closed_delete_body">O histórico guardado é apagado de vez. Não pode ser desfeito.</string>
     <string name="setting_closed_history">Ao fechar uma conversa, o histórico</string>
     <string name="closed_history_keep">É guardado</string>
     <string name="closed_history_delete">É apagado</string>

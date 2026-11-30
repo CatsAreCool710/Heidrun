@@ -1804,6 +1804,34 @@ class IrcViewModel(
         }
     }
 
+    /** The conversations with history kept and no buffer open, by network then name. */
+    suspend fun closedConversations(): List<ClosedConversation> {
+        val kept = runCatching { withContext(historyLane) { history.conversations() } }.getOrDefault(emptyList())
+        val st = _state.value
+        val open = st.buffers.keys.map { k -> splitKey(k).let { (n, b) -> n to b.lowercase() } }.toSet()
+        return kept.filter { it !in open }.map { (netId, buffer) ->
+            ClosedConversation(netId, buffer, st.networks.firstOrNull { it.id == netId }?.name)
+        }.sortedWith(compareBy({ it.network ?: it.netId }, { it.buffer }))
+    }
+
+    /** Opens a closed conversation with its kept history, when its network is still here. */
+    fun openClosedConversation(c: ClosedConversation) {
+        if (_state.value.networks.none { it.id == c.netId }) return
+        setActiveNetwork(c.netId)
+        val key = resolveBufferKey(c.netId, c.buffer)
+        ensureBuffer(key)
+        openBuffer(key)
+    }
+
+    /** Deletes a closed conversation's kept history, then calls [onDone] on the main thread. */
+    fun deleteClosedConversation(c: ClosedConversation, onDone: () -> Unit = {}) {
+        viewModelScope.launch {
+            val ok = withContext(historyLane) { runCatching { history.forget(c.netId, c.buffer) }.isSuccess }
+            logsToast(if (ok) R.string.setting_history_deleted else R.string.setting_history_delete_failed)
+            onDone()
+        }
+    }
+
     /** Writes one conversation's kept history into [uri], a document the user chose to create, as text. */
     fun exportConversation(uri: android.net.Uri, netId: String, buffer: String) {
         viewModelScope.launch {

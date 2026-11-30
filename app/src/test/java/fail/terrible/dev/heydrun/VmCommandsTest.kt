@@ -1,0 +1,125 @@
+/*
+* Heydrun, an accessible IRC client for Android, based on HexDroid
+* Copyright (C) 2026 Heydrun contributors
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*
+* You should have received a copy of the GNU General Public License
+* along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+package fail.terrible.dev.heydrun
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/** The commands other clients have: /help, /echo, /timer, /allchan, /describe, /onotice, /hilight, /filter, /window and more. */
+class VmCommandsTest : VmTest() {
+    private fun VmHarness.type(line: String, where: String = "*server*") = vm.sendInput(line, vm.bufKey(netId, where))
+    private fun VmHarness.said(text: String, where: String = "*server*") = lines(where).any { text in it }
+
+    @Test
+    fun helpListsAndExplains() {
+        val h = app()
+        h.type("/help")
+        h.waitFor { h.said("Commands: ") }
+        h.type("/help join")
+        h.waitFor { h.said("/join") }
+        h.type("/help nothing")
+        h.waitFor { h.said("There's no /nothing") }
+    }
+
+    @Test
+    fun echoAndCap() {
+        val h = app()
+        h.type("/echo just for me")
+        h.waitFor { h.lines("*server*").any { it == "just for me" } }
+        h.type("/cap")
+        h.waitFor { h.said("echo-message") }
+    }
+
+    @Test
+    fun aTimerRunsAndStops() {
+        val h = app()
+        h.type("/timer ping 2 1 /raw PING x")
+        h.waitFor { h.said("Timer ping runs") }
+        h.type("/timer")
+        h.waitFor { h.said("ping: every 1 seconds") }
+        h.type("/timer ping off")
+        h.waitFor { h.said("Timer ping is stopped") }
+        assertTrue(h.vm.commandTimers.isEmpty())
+    }
+
+    @Test
+    fun commandsTheServerHears() {
+        val h = app()
+        h.join("#c", "bob")
+        h.join("#d", "bob")
+        h.type("/allchan /me waves", "#c")
+        h.sent { it == "PRIVMSG #c :\u0001ACTION waves\u0001" }
+        h.sent { it == "PRIVMSG #d :\u0001ACTION waves\u0001" }
+        h.type("/describe bob grins", "#c")
+        h.sent { it == "PRIVMSG bob :\u0001ACTION grins\u0001" }
+        h.type("/action #d nods", "#c")
+        h.sent { it == "PRIVMSG #d :\u0001ACTION nods\u0001" }
+        h.type("/onotice ops only", "#c")
+        h.sent { it == "NOTICE @#c :ops only" }
+        h.type("/halfop bob", "#c")
+        h.sent { it == "MODE #c +h bob" }
+        h.type("/whowas carol")
+        h.sent { it == "WHOWAS carol" }
+    }
+
+    @Test
+    fun hilightWords() {
+        val h = app()
+        h.type("/hilight pizza")
+        h.waitFor { h.said("pizza highlights you now") }
+        assertEquals(listOf("pizza"), h.vm.state.value.settings.extraHighlightWords)
+        h.type("/hilight -pizza")
+        h.waitFor { h.said("pizza no longer highlights you") }
+        assertTrue(h.vm.state.value.settings.extraHighlightWords.isEmpty())
+    }
+
+    @Test
+    fun aFilterHidesOthersMessagesOnly() {
+        val h = app()
+        h.join("#c", "alice")
+        h.type("/filter *buy now*")
+        h.waitFor { h.said("are hidden") }
+        h.hear(":alice!a@h PRIVMSG #c :BUY NOW cheap things")
+        h.hear(":alice!a@h PRIVMSG #c :a real message")
+        assertTrue(h.lines("#c").toString(), h.lines("#c").none { "cheap things" in it })
+        assertTrue(h.lines("#c").any { "a real message" in it })
+        h.type("/filter clear")
+        h.waitFor { h.said("Every filter is removed") }
+    }
+
+    @Test
+    fun windowGoesByNameAndSaysWhere() {
+        val h = app()
+        h.join("#rust", "alice")
+        h.join("#kotlin", "alice")
+        h.look("#kotlin")
+        h.newSpeech()
+        h.type("/window rus", "#kotlin")
+        h.waitFor { h.vm.state.value.selectedBuffer == h.vm.bufKey(h.netId, "#rust") }
+        h.waitFor { h.newSpeech().any { "#rust on Test" in it } }
+    }
+
+    @Test
+    fun dccListWithNothingOffered() {
+        val h = app()
+        h.type("/dcc list")
+        h.waitFor { h.said("Nothing is on offer") }
+    }
+}

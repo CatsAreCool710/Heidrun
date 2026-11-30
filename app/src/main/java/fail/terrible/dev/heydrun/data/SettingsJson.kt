@@ -44,6 +44,10 @@ private fun parseFontChoice(raw: String?, fallback: fail.terrible.dev.heydrun.Fo
  */
 internal object SettingsJson {
 
+    /** The default aliases a saved settings [o] says were already offered. */
+    private fun aliasesSeen(o: JSONObject): Set<String> =
+        o.optJSONArray("aliasDefaultsSeen")?.let { a -> (0 until a.length()).map { a.optString(it) }.filter { it.isNotBlank() }.toSet() } ?: emptySet()
+
     // Settings JSON
     internal fun parseSettings(json: String?): UiSettings {
         if (json.isNullOrBlank()) return UiSettings()
@@ -228,6 +232,8 @@ internal object SettingsJson {
                         else fail.terrible.dev.heydrun.ShownWhere.SERVER
                     },
                 askInvites = o.optBoolean("askInvites", false),
+                lineFilters = o.optJSONArray("lineFilters")?.let { a -> (0 until a.length()).map { a.optString(it) }.filter { it.isNotBlank() } }
+                    ?: emptyList(),
                 autoJoinInvites = o.optBoolean("autoJoinInvites", false),
                 npAnnounceAfterSec = o.optInt("npAnnounceAfterSec", 30),
                 npAnnounceEveryMin = o.optInt("npAnnounceEveryMin", 3),
@@ -369,14 +375,18 @@ internal object SettingsJson {
                 autoAwayMinutes = o.optInt("autoAwayMinutes", 10).coerceIn(1, 240),
                 autoAwayMessage = o.optString("autoAwayMessage", ""),
                 autoAwayOnBouncers = o.optBoolean("autoAwayOnBouncers", false),
-                commandAliases = o.optJSONObject("commandAliases")?.let { ao ->
+                commandAliases = (o.optJSONObject("commandAliases")?.let { ao ->
                     buildMap {
                         ao.keys().forEach { k ->
                             val v = ao.optString(k, "")
                             if (k.isNotBlank() && v.isNotBlank()) put(k.lowercase(), v)
                         }
                     }
-                } ?: emptyMap(),
+                } ?: emptyMap()).let { mine ->
+                    // A default alias not offered before is added once; one removed since stays removed.
+                    mine + fail.terrible.dev.heydrun.DEFAULT_ALIASES.filterKeys { it !in aliasesSeen(o) && it !in mine }
+                },
+                aliasDefaultsSeen = aliasesSeen(o) + fail.terrible.dev.heydrun.DEFAULT_ALIASES.keys,
             )
         } catch (_: Throwable) {
             UiSettings()
@@ -490,6 +500,7 @@ internal object SettingsJson {
         o.put("capsLockCheck", s.capsLockCheck)
         o.put("invitesShown", s.invitesShown.name)
         o.put("askInvites", s.askInvites)
+        o.put("lineFilters", org.json.JSONArray(s.lineFilters))
         o.put("autoJoinInvites", s.autoJoinInvites)
         o.put("npAnnounceAfterSec", s.npAnnounceAfterSec)
         o.put("npAnnounceEveryMin", s.npAnnounceEveryMin)
@@ -592,6 +603,7 @@ internal object SettingsJson {
         o.put("autoAwayMinutes", s.autoAwayMinutes)
         o.put("autoAwayMessage", s.autoAwayMessage)
         o.put("autoAwayOnBouncers", s.autoAwayOnBouncers)
+        o.put("aliasDefaultsSeen", JSONArray(s.aliasDefaultsSeen.sorted()))
         o.put("commandAliases", JSONObject().apply {
             s.commandAliases.forEach { (k, v) -> put(k, v) }
         })

@@ -460,6 +460,8 @@ data class UiSettings(
 
     val highlightOnNick: Boolean = true,
     val extraHighlightWords: List<String> = emptyList(),
+    /** /filter's patterns: others' messages matching one aren't shown. */
+    val lineFilters: List<String> = emptyList(),
 
     val notificationsEnabled: Boolean = true,
     val notifyOnHighlights: Boolean = true,
@@ -717,8 +719,49 @@ data class UiSettings(
     val autoAwayMessage: String = "",
     /** Also set auto-away on bouncer connections. */
     val autoAwayOnBouncers: Boolean = false,
-    /** User-defined command aliases */
-    val commandAliases: Map<String, String> = emptyMap(),
+    /** Command aliases, name to the command it runs: the defaults to start with, then yours. */
+    val commandAliases: Map<String, String> = DEFAULT_ALIASES,
+    /** The default aliases already offered, so one someone removed isn't put back. */
+    val aliasDefaultsSeen: Set<String> = DEFAULT_ALIASES.keys,
+)
+
+/**
+ * The aliases Heydrun starts with: the shortcuts IRC clients have long shipped as aliases, which
+ * anyone can change or remove with /alias, and bring back with /alias defaults. Real features are
+ * built in; these only name another command.
+ */
+val DEFAULT_ALIASES: Map<String, String> = linkedMapOf(
+    "j" to "/join \$*",
+    "q" to "/query \$*",
+    "w" to "/window \$*",
+    "win" to "/window \$*",
+    "wc" to "/close",
+    "n" to "/names \$*",
+    "nicks" to "/names \$*",
+    "m" to "/msg \$*",
+    "leave" to "/part \$*",
+    "exit" to "/quit \$*",
+    "bye" to "/quit \$*",
+    "signoff" to "/quit \$*",
+    "umode" to "/mode \$me \$*",
+    "wi" to "/whois \$*",
+    "wii" to "/whois \$1 \$1",
+    "ww" to "/whowas \$*",
+    "chat" to "/dcc chat \$*",
+    "t" to "/topic \$*",
+    "k" to "/kick \$*",
+    "ub" to "/unban \$*",
+    "c" to "/clear",
+    "describe" to "/ctcp \$1 ACTION \$2-",
+    "action" to "/ctcp \$1 ACTION \$2-",
+    "onotice" to "/notice @\$channel \$*",
+    "wallchops" to "/notice @\$channel \$*",
+    "hop" to "/halfop \$*",
+    "dehop" to "/dehalfop \$*",
+    "anick" to "/allserv /nick \$*",
+    "aaway" to "/allserv /away \$*",
+    "shelp" to "/quote HELP \$*",
+    "sv" to "/say Heydrun \$J",
 )
 
 data class NetConnState(

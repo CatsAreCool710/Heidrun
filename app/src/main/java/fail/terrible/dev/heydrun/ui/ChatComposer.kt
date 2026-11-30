@@ -508,9 +508,17 @@ internal fun ChatComposer(
                     .sorted()
                     .map { IrcCommand(it, "/$it", description = scriptCmdLabel) }
             }
+            // Your aliases, each with what it runs, exactly as written.
+            val aliases = viewModel?.state?.value?.settings?.commandAliases ?: emptyMap()
+            val aliasLabel = stringResource(R.string.cmd_alias_hint, "%s")
+            val aliasHints = remember(aliases, aliasLabel) {
+                aliases.filterKeys { a -> IRC_COMMANDS.none { c -> c.name.equals(a, ignoreCase = true) } }
+                    .toSortedMap()
+                    .map { (name, runs) -> IrcCommand(name, "/$name", description = aliasLabel.replace("%s", runs.trim())) }
+            }
             CommandHints(
                 query = cmdQuery,
-                scriptCommands = scriptCmdHints,
+                scriptCommands = aliasHints + scriptCmdHints,
                 onPick = { completion ->
                     input = TextFieldValue(completion, TextRange(completion.length))
                 }

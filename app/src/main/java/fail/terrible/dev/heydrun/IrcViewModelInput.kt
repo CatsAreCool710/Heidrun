@@ -168,8 +168,9 @@ fun IrcViewModel.clearBuffer(bufferKey: String) {
 /**
  * Expand a user alias template (see [UiSettings.commandAliases]). Substitutes $channel/$chan
  * (current buffer), $network/$net (network name), $server (server host), $1..$9 (positional
- * args), $* (all args), $me/$nick (own nick), $$ (a literal dollar), and from [vars] the
- * variables CTCP replies have, such as $J, $model or $battery, empty where there's no value.
+ * args), $2- (from the second on), $* (all args), $me/$nick (own nick), $$ (a literal dollar),
+ * and from [vars] the variables CTCP replies have, such as $J, $model or $battery, empty where
+ * there's no value. A template that takes no arguments has what was typed added after it.
  */
 internal fun IrcViewModel.expandAlias(
     template: String,
@@ -190,12 +191,16 @@ internal fun IrcViewModel.expandAlias(
             "server" -> server
             "nick", "me" -> myNick
             "*" -> argString
-            else -> tok.toIntOrNull()?.let { args.getOrNull(it - 1) }
+            else -> tok.removeSuffix("-").toIntOrNull()?.takeIf { tok.endsWith("-") }?.let { args.drop(it - 1).joinToString(" ") }
+                ?: tok.toIntOrNull()?.let { args.getOrNull(it - 1) }
                 // irssi's letters are capitals ($J, $Y, $Z); the named ones lower case.
                 ?: vars(if (tok.length == 1) tok.uppercase() else tok.lowercase()).orEmpty()
         }
-    }.trim()
+    }.trim().let { if (argString.isBlank() || ALIAS_ARGS.containsMatchIn(template)) it else "$it $argString" }
 }
+
+/** Whether a template takes the arguments itself: $*, $1 and the rest. */
+private val ALIAS_ARGS = Regex("\\$(\\*|[1-9])")
 
 /**
  * [targetKey] dispatches the command against a specific buffer instead of the selected one, so a
@@ -278,14 +283,6 @@ private suspend fun IrcViewModel.runSingleInput(
         val cmdLine = strippedForCommandCheck.drop(1).trim()
         val cmd = cmdLine.substringBefore(' ').lowercase()
 
-        // irssi's short forms.
-        val shortFor = when (cmd) { "j" -> "join"; "q" -> "query"; "wc" -> "close"; "win", "w" -> "window"; else -> null }
-        if (shortFor != null) {
-            val rest = cmdLine.substringAfter(' ', "")
-            runInput("/" + shortFor + (if (rest.isNotBlank()) " $rest" else ""), aliasDepth, currentKey, fromUser, pasteConfirmed)
-            return
-        }
-
         // Records a typed /join so the JOIN handler switches to the channel even during
         // post-reconnect suppression. Only the channel list of /join #a,#b [key] is used.
         if (cmd == "join") {
@@ -346,40 +343,50 @@ private suspend fun IrcViewModel.runSingleInput(
                 chansetCommand(currentKey, cmdLine.substringAfter(' ', ""), say)
                 return
             }
-            "window" -> {
-                // /window <n>, /window goto <name>, /window next | prev, /window list,
-                // /window close closes this buffer. Numbers follow the conversation list.
-                val order = conversationOrder
+            "window", "buffer" -> {
+                // /window <n>, /window goto <name> or just /window <name>, /window next | prev,
+                // /window list, /window close closes this buffer. Numbers follow the conversation
+                // list. Each move says where you are, as the screen alone may not.
+                // The conversation list's order, or the buffers as they are when it isn't on screen.
+                val order = conversationOrder.ifEmpty { _state.value.buffers.keys.toList() }
                 val args = cmdLine.substringAfter(' ', "").trim()
                 val sub = args.substringBefore(' ').lowercase()
                 val arg = args.substringAfter(' ', "").trim()
                 val say = { t: String -> append(currentKey, from = null, text = "*** $t", isLocal = true, doNotify = false) }
+                fun go(k: String) {
+                    openBuffer(k)
+                    speakNow(spokenBufferName(k))
+                }
                 fun step(by: Int) {
                     if (order.isEmpty()) return
                     val i = order.indexOf(currentKey).coerceAtLeast(0)
-                    openBuffer(order[(i + by).mod(order.size)])
+                    go(order[(i + by).mod(order.size)])
                 }
                 fun nameOf(k: String): String {
                     val (n, b) = splitKey(k)
                     return if (b == "*server*") (_state.value.networks.firstOrNull { it.id == n }?.name ?: n) else b
                 }
+                fun goTo(name: String) {
+                    val want = name.lowercase()
+                    // The exact name first, then one that starts with it, then one containing it.
+                    val hit = order.firstOrNull { nameOf(it).lowercase() == want }
+                        ?: order.firstOrNull { nameOf(it).lowercase().trimStart('#', '&').startsWith(want.trimStart('#', '&')) }
+                        ?: order.firstOrNull { nameOf(it).lowercase().contains(want.trimStart('#', '&')) }
+                    if (hit != null) go(hit) else say(appContext.getString(R.string.window_no_such, name))
+                }
                 when {
-                    sub.toIntOrNull() != null -> order.getOrNull(sub.toInt() - 1)?.let { openBuffer(it) }
+                    sub.toIntOrNull() != null -> order.getOrNull(sub.toInt() - 1)?.let { go(it) }
                         ?: say(appContext.getString(R.string.window_no_such, sub))
                     sub == "next" || sub == "n" -> step(1)
                     sub == "prev" || sub == "previous" || sub == "p" -> step(-1)
                     sub == "close" || sub == "kill" -> runInput("/close", aliasDepth, currentKey, fromUser, pasteConfirmed)
                     sub == "list" || sub.isEmpty() -> say(order.withIndex().joinToString(", ") { (i, k) -> "${i + 1} ${nameOf(k)}" })
                     sub == "goto" || sub == "g" -> {
-                        val want = arg.lowercase()
-                        if (want.isEmpty()) { say(appContext.getString(R.string.window_usage)); return }
-                        // The exact name first, then one that starts with it, then one containing it.
-                        val hit = order.firstOrNull { nameOf(it).lowercase() == want }
-                            ?: order.firstOrNull { nameOf(it).lowercase().trimStart('#', '&').startsWith(want.trimStart('#', '&')) }
-                            ?: order.firstOrNull { nameOf(it).lowercase().contains(want.trimStart('#', '&')) }
-                        if (hit != null) openBuffer(hit) else say(appContext.getString(R.string.window_no_such, arg))
+                        if (arg.isEmpty()) { say(appContext.getString(R.string.window_usage)); return }
+                        goTo(arg)
                     }
-                    else -> say(appContext.getString(R.string.window_usage))
+                    // A name on its own goes there too.
+                    else -> goTo(args)
                 }
                 return
             }
@@ -590,6 +597,12 @@ private suspend fun IrcViewModel.runSingleInput(
                             }
                         }
                     }
+                    "defaults", "missing" -> {
+                        // The default aliases someone removed, back; their own changes are kept.
+                        val missing = DEFAULT_ALIASES.filterKeys { it !in st.settings.commandAliases }
+                        if (missing.isNotEmpty()) updateSettings { copy(commandAliases = commandAliases + missing) }
+                        info("*** " + appContext.getString(R.string.vm_alias_defaults, missing.size))
+                    }
                     "remove", "rm", "del", "delete" -> {
                         val name = subArg.substringBefore(' ').trim().removePrefix("/").lowercase()
                         when {
@@ -605,6 +618,21 @@ private suspend fun IrcViewModel.runSingleInput(
                 }
                 return
             }
+            "help" -> { helpCommand(currentKey, cmdLine.substringAfter(' ', "")); return }
+            "echo" -> {
+                cmdLine.substringAfter(' ', "").takeIf { it.isNotBlank() }?.let {
+                    append(currentKey, from = null, text = it, isLocal = true, doNotify = false)
+                }
+                return
+            }
+            "timer" -> { timerCommand(currentKey, cmdLine.substringAfter(' ', "")); return }
+            "allserv" -> { allservCommand(currentKey, cmdLine.substringAfter(' ', "")); return }
+            "allchan" -> { allchanCommand(netId, currentKey, cmdLine.substringAfter(' ', "")); return }
+            "cap" -> { capCommand(netId, currentKey); return }
+            "reconnect" -> { reconnectNetwork(netId); return }
+            "hilight", "dehilight" -> { hilightCommand(currentKey, cmd, cmdLine.substringAfter(' ', "")); return }
+            "filter" -> { filterCommand(currentKey, cmdLine.substringAfter(' ', "")); return }
+
             "script" -> {
                 // /script list | load <name> | unload <name> | reload | install <name>
                 val words = cmdLine.substringAfter(' ', "").trim().split(Regex("\\s+")).filter { it.isNotBlank() }
@@ -933,6 +961,20 @@ private suspend fun IrcViewModel.runSingleInput(
                 c.sendRaw(line)
                 return
             }
+            "nlist" -> {
+                // Shows or hides the nick list beside the chat; on or off says which.
+                val want = when (cmdLine.substringAfter(' ', "").trim().lowercase()) {
+                    "on", "show" -> true
+                    "off", "hide" -> false
+                    else -> !_state.value.showNickList
+                }
+                if (want != _state.value.showNickList) toggleNickList()
+                val said = appContext.getString(if (want) R.string.vm_nlist_shown else R.string.vm_nlist_hidden)
+                append(currentKey, from = null, text = "*** $said", isLocal = true, doNotify = false)
+                speakNow(said)
+                return
+            }
+
             "names" -> {
                 if (c == null) {
                     append(currentKey, from = null, text = "*** " + appContext.getString(R.string.vm_not_connected), isLocal = true, doNotify = false)
@@ -1201,7 +1243,8 @@ private suspend fun IrcViewModel.runSingleInput(
 
             "dcc" -> {
                 // /dcc chat|schat <nick>, /dcc send <nick> [type], /dcc accept|reject [nick],
-                // /dcc close [nick]. The nick defaults to the peer of the DCC chat or query typed in.
+                // /dcc get [nick] [file], /dcc list, /dcc close [nick]. The nick defaults to the
+                // peer of the DCC chat or query typed in.
                 val rest = cmdLine.substringAfter(' ', "").trim()
                 val sub = rest.substringBefore(' ').lowercase(Locale.ROOT)
                 val args = rest.substringAfter(' ', "").trim().split(Regex("\\s+")).filter { it.isNotBlank() }
@@ -1243,6 +1286,23 @@ private suspend fun IrcViewModel.runSingleInput(
                             sub == "accept" -> acceptDccChat(offer)
                             else -> rejectDccChat(offer)
                         }
+                    }
+                    "get" -> {
+                        // A file someone offered: theirs, or the one named, else the latest.
+                        val file = args.getOrNull(1)
+                        val offer = _state.value.dccOffers.lastOrNull {
+                            it.netId == netId && (nick.isBlank() || it.from.equals(nick, ignoreCase = true)) &&
+                                (file == null || it.filename.equals(file, ignoreCase = true))
+                        }
+                        if (offer == null) say(appContext.getString(R.string.vm_dcc_no_file_offer)) else acceptDcc(offer)
+                    }
+                    "list" -> {
+                        val st = _state.value
+                        val files = st.dccOffers.filter { it.netId == netId }
+                        val chats = st.dccChatOffers.filter { it.netId == netId }
+                        if (files.isEmpty() && chats.isEmpty()) say(appContext.getString(R.string.vm_dcc_list_none))
+                        for (o in files) say(appContext.getString(R.string.vm_dcc_list_file, o.from, o.filename, fmtBytes(o.size)))
+                        for (o in chats) say(appContext.getString(R.string.vm_dcc_list_chat, o.from))
                     }
                     "close" -> {
                         if (nick.isBlank()) {

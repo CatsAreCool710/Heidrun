@@ -1262,6 +1262,8 @@ internal fun IrcViewModel.append(
     val isFromMe = from != null && (
         (myNick != null && from.equals(myNick, ignoreCase = true)) || isRecentOwnNick(selfNetId, from)
     )
+    // /filter: someone else's message matching a pattern isn't shown, read or kept.
+    if (from != null && !isFromMe && !isLocal && lineFiltered(_state.value.settings.lineFilters, text)) return
     val isSelfEchoReplayDuplicate =
         isFromMe && isHistory && consumeSelfSendIfMatch(bufferKey, text, isAction)
     // Our own line as far as matching a replay goes. A replay may carry the nick we used

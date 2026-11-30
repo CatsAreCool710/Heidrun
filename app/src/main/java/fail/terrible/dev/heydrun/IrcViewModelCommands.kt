@@ -1,0 +1,213 @@
+/*
+* Heydrun, an accessible IRC client for Android, based on HexDroid
+* Copyright (C) 2026 Heydrun contributors
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*
+* You should have received a copy of the GNU General Public License
+* along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+package fail.terrible.dev.heydrun
+
+import androidx.lifecycle.viewModelScope
+import fail.terrible.dev.heydrun.ui.IRC_COMMANDS
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+
+/**
+ * Commands that act on Heydrun rather than the server: /help, /echo, /timer, /allserv, /allchan,
+ * /cap, /hilight and /filter.
+ */
+
+private fun IrcViewModel.say(key: String, text: String) =
+    append(key, from = null, text = "*** $text", isLocal = true, doNotify = false)
+
+/** /help: every command; /help <command>: how it's typed and what it does. */
+internal fun IrcViewModel.helpCommand(key: String, arg: String) {
+    val name = arg.trim().removePrefix("/").lowercase().substringBefore(' ')
+    val scripts = if (scriptEngineDelegate.isInitialized()) scriptEngine.commandNames().sorted() else emptyList()
+    val aliases = _state.value.settings.commandAliases
+    if (name.isEmpty()) {
+        say(key, appContext.getString(R.string.vm_help_list, IRC_COMMANDS.map { it.name }.distinct().sorted().joinToString(", ")))
+        if (aliases.isNotEmpty()) say(key, appContext.getString(R.string.vm_help_aliases, aliases.keys.sorted().joinToString(", ")))
+        if (scripts.isNotEmpty()) say(key, appContext.getString(R.string.vm_help_scripts, scripts.joinToString(", ")))
+        say(key, appContext.getString(R.string.vm_help_more))
+        return
+    }
+    val c = IRC_COMMANDS.firstOrNull { it.name == name }
+    val text = when {
+        c != null -> c.usage + ": " + (c.descriptionRes?.let { appContext.getString(it) } ?: c.description.orEmpty())
+        name in aliases -> appContext.getString(R.string.vm_help_alias, name, aliases.getValue(name))
+        name in scripts -> scriptHelp(name) ?: appContext.getString(R.string.vm_help_script_command, name)
+        else -> appContext.getString(R.string.vm_help_unknown, name)
+    }
+    say(key, text)
+}
+
+/** What a script says of [command] in its header, as `; @help command What it does`, if anything. */
+internal fun IrcViewModel.scriptHelp(command: String): String? =
+    scriptManager.list().asSequence().mapNotNull { scriptManager.read(it.name) }
+        .mapNotNull { src -> Regex("(?m)^;+\\s*@help\\s+/?" + Regex.escape(command) + "\\s+(\\S.*)$").find(src)?.groupValues?.get(1)?.trim() }
+        .firstOrNull()?.let { "/$command: $it" }
+
+/**
+ * A buffer as said on moving to it: its name and network, and how many unread lines and mentions
+ * it has, when it has any.
+ */
+internal fun IrcViewModel.spokenBufferName(key: String): String {
+    val (netId, name) = splitKey(key)
+    val st = _state.value
+    val shown = if (name == "*server*") appContext.getString(R.string.window_server_buffer) else name
+    val buf = st.buffers[key]
+    val unread = buf?.unread ?: 0
+    val mentions = buf?.highlights ?: 0
+    return if (unread > 0 || mentions > 0) appContext.getString(R.string.window_spoken_counts, shown, networkDisplayName(netId), unread, mentions)
+    else appContext.getString(R.string.window_spoken, shown, networkDisplayName(netId))
+}
+
+/** /cap: the IRCv3 capabilities in use on this network, without asking the server again. */
+internal fun IrcViewModel.capCommand(netId: String, key: String) {
+    val caps = runtimes[netId]?.client?.enabledCaps().orEmpty().sorted()
+    say(key, if (caps.isEmpty()) appContext.getString(R.string.vm_cap_none) else appContext.getString(R.string.vm_cap_list, caps.joinToString(", ")))
+}
+
+/** The command [arg] as typed, with its slash; null for one that would run /allserv or /allchan again. */
+private fun commandOf(arg: String): String? {
+    val c = arg.trim().let { if (it.startsWith("/")) it else "/$it" }
+    val name = c.drop(1).substringBefore(' ').lowercase()
+    return c.takeIf { c.length > 1 && name !in setOf("allserv", "allchan") }
+}
+
+/** /allserv <command>: the command on every connected network, as typed in its server buffer. */
+internal fun IrcViewModel.allservCommand(key: String, arg: String) {
+    val command = commandOf(arg) ?: return say(key, appContext.getString(R.string.vm_allserv_usage))
+    for (net in _state.value.connections.filterValues { it.connected }.keys) sendInput(command, bufKey(net, "*server*"))
+}
+
+/** /allchan <command>: the command in every channel on this network. */
+internal fun IrcViewModel.allchanCommand(netId: String, key: String, arg: String) {
+    val command = commandOf(arg) ?: return say(key, appContext.getString(R.string.vm_allchan_usage))
+    for (chan in conversationKeys(netId).filter { isChannelOnNet(netId, splitKey(it).second) }) sendInput(command, chan)
+}
+
+/** A command run every [seconds], [times] times or with 0 until stopped, from where it was started. */
+internal class CommandTimer(val seconds: Int, val times: Int, val command: String, val job: Job) {
+    @Volatile var ran = 0
+}
+
+/**
+ * /timer: the timers running. /timer <name> <times> <seconds> <command>: run the command every so
+ * many seconds, that many times, or 0 for until stopped. /timer <name> off, or /timer off for all.
+ */
+internal fun IrcViewModel.timerCommand(key: String, arg: String) {
+    val words = arg.trim().split(Regex("\\s+")).filter { it.isNotBlank() }
+    when {
+        words.isEmpty() -> {
+            if (commandTimers.isEmpty()) return say(key, appContext.getString(R.string.vm_timer_none))
+            for ((name, t) in commandTimers) {
+                val left = if (t.times == 0) appContext.getString(R.string.vm_timer_forever) else (t.times - t.ran).toString()
+                say(key, appContext.getString(R.string.vm_timer_line, name, t.seconds, left, t.command))
+            }
+        }
+        words.size == 1 && words[0].equals("off", ignoreCase = true) -> {
+            commandTimers.values.forEach { it.job.cancel() }
+            commandTimers.clear()
+            say(key, appContext.getString(R.string.vm_timer_all_stopped))
+        }
+        words.size == 2 && words[1].equals("off", ignoreCase = true) -> {
+            val t = commandTimers.remove(words[0]) ?: return say(key, appContext.getString(R.string.vm_timer_unknown, words[0]))
+            t.job.cancel()
+            say(key, appContext.getString(R.string.vm_timer_stopped, words[0]))
+        }
+        words.size >= 4 && words[1].toIntOrNull() != null && words[2].toIntOrNull() != null -> {
+            val name = words[0]
+            val times = words[1].toInt().coerceIn(0, 10_000)
+            val seconds = words[2].toInt().coerceIn(1, 86_400)
+            val command = arg.trim().split(Regex("\\s+"), limit = 4)[3].let { if (it.startsWith("/")) it else "/say $it" }
+            commandTimers.remove(name)?.job?.cancel()
+            lateinit var timer: CommandTimer
+            val job = viewModelScope.launch {
+                while (timer.times == 0 || timer.ran < timer.times) {
+                    delay(seconds * 1000L)
+                    timer.ran++
+                    sendInput(command, key)
+                }
+                commandTimers.remove(name, timer)
+            }
+            timer = CommandTimer(seconds, times, command, job)
+            commandTimers[name] = timer
+            say(key, appContext.getString(R.string.vm_timer_started, name, command, seconds))
+        }
+        else -> say(key, appContext.getString(R.string.vm_timer_usage))
+    }
+}
+
+/** /hilight: the words that highlight you; /hilight <word> adds one, /hilight -<word> or /dehilight <word> removes it. */
+internal fun IrcViewModel.hilightCommand(key: String, cmd: String, arg: String) {
+    val word = arg.trim()
+    val words = _state.value.settings.extraHighlightWords
+    val removing = cmd == "dehilight" || word.startsWith("-")
+    val w = word.removePrefix("-").trim()
+    when {
+        w.isEmpty() && !removing -> say(key, if (words.isEmpty()) appContext.getString(R.string.vm_hilight_none)
+            else appContext.getString(R.string.vm_hilight_list, words.joinToString(", ")))
+        w.isEmpty() -> say(key, appContext.getString(R.string.vm_hilight_usage))
+        removing -> {
+            if (words.none { it.equals(w, ignoreCase = true) }) return say(key, appContext.getString(R.string.vm_hilight_not_there, w))
+            updateSettings { copy(extraHighlightWords = extraHighlightWords.filterNot { it.equals(w, ignoreCase = true) }) }
+            say(key, appContext.getString(R.string.vm_hilight_removed, w))
+        }
+        else -> {
+            if (words.none { it.equals(w, ignoreCase = true) }) updateSettings { copy(extraHighlightWords = extraHighlightWords + w) }
+            say(key, appContext.getString(R.string.vm_hilight_added, w))
+        }
+    }
+}
+
+/**
+ * /filter: the patterns that hide messages; /filter <pattern> adds one, /filter -<pattern> removes
+ * it, /filter clear removes them all. A pattern is matched against a message's text, ignoring case;
+ * * stands for anything. Only others' messages are hidden, never yours or Heydrun's own lines.
+ */
+internal fun IrcViewModel.filterCommand(key: String, arg: String) {
+    val p = arg.trim()
+    val filters = _state.value.settings.lineFilters
+    when {
+        p.isEmpty() -> say(key, if (filters.isEmpty()) appContext.getString(R.string.vm_filter_none)
+            else appContext.getString(R.string.vm_filter_list, filters.joinToString(", ")))
+        p.equals("clear", ignoreCase = true) -> {
+            updateSettings { copy(lineFilters = emptyList()) }
+            say(key, appContext.getString(R.string.vm_filter_cleared))
+        }
+        p.startsWith("-") -> {
+            val pattern = p.drop(1).trim()
+            if (filters.none { it == pattern }) return say(key, appContext.getString(R.string.vm_filter_not_there, pattern))
+            updateSettings { copy(lineFilters = lineFilters - pattern) }
+            say(key, appContext.getString(R.string.vm_filter_removed, pattern))
+        }
+        else -> {
+            if (p !in filters) updateSettings { copy(lineFilters = lineFilters + p) }
+            say(key, appContext.getString(R.string.vm_filter_added, p))
+        }
+    }
+}
+
+/** Whether [text] matches one of [filters], as /filter has them. */
+internal fun lineFiltered(filters: List<String>, text: String): Boolean {
+    if (filters.isEmpty()) return false
+    val plain = stripIrcFormatting(text)
+    return filters.any { f ->
+        val rx = f.split('*').joinToString(".*") { Regex.escape(it) }
+        Regex("(?is)" + if (f.contains('*')) "^$rx$" else ".*$rx.*").matches(plain)
+    }
+}

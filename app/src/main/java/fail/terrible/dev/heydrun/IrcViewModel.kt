@@ -303,7 +303,7 @@ class IrcViewModel(
          */
         val ALIAS_VAR = Regex(
             "\\$\\$|\\$(channel|chan|network|net|server|nick|me|" + CLIENT_VAR_NAMES.joinToString("|") +
-                "|[JNYZ]|\\*|[1-9])(?![A-Za-z0-9])",
+                "|[JNYZ]|\\*|[1-9]-?)(?![A-Za-z0-9])",
             RegexOption.IGNORE_CASE,
         )
 
@@ -1941,6 +1941,8 @@ class IrcViewModel(
         fail.terrible.dev.heydrun.script.ScriptsUiState(emptyList(), "hex")
     )
     val scriptsState: kotlinx.coroutines.flow.StateFlow<fail.terrible.dev.heydrun.script.ScriptsUiState> = _scriptsState
+    /** /timer's timers, by name. */
+    internal val commandTimers = java.util.concurrent.ConcurrentHashMap<String, CommandTimer>()
     /** Browse scripts: the repositories' catalogues, read only when it's opened. */
     internal val _scriptCatalogue = kotlinx.coroutines.flow.MutableStateFlow(ScriptCatalogueState())
     val scriptCatalogue: kotlinx.coroutines.flow.StateFlow<ScriptCatalogueState> = _scriptCatalogue

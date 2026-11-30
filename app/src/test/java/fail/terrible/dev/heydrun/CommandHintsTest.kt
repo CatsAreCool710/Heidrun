@@ -44,10 +44,9 @@ class CommandHintsTest {
 
     @Test
     fun everyHandledCommandHasAHint() {
+        // Short forms such as /j are default aliases, which show in the hints as aliases.
         val handled = branches("IrcViewModelInput.kt", "        when (cmd) {\n            \"age\"", 12) +
-            branches("IrcSlashCommands.kt", "    when (cmd) {", 8) +
-            // The short forms, turned into the long ones before either.
-            setOf("j", "q", "wc", "win", "w")
+            branches("IrcSlashCommands.kt", "    when (cmd) {", 8)
         assertTrue(handled.size > 100)
         val hinted = IRC_COMMANDS.map { it.name }.toSet()
         assertEquals(emptyList<String>(), handled.filterNot { it in hinted }.sorted())

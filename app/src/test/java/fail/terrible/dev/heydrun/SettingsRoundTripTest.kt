@@ -145,6 +145,19 @@ class SettingsRoundTripTest {
     }
 
     @Test
+    fun defaultAliasesComeOnceAndARemovedOneStaysRemoved() {
+        // Settings from before the defaults: they're added, yours kept.
+        val before = SettingsJson.parseSettings("""{"commandAliases":{"hi":"/say hello"}}""")
+        assertEquals("/say hello", before.commandAliases["hi"])
+        assertEquals("/msg \$*", before.commandAliases["m"])
+        // One removed since isn't put back.
+        val removed = before.copy(commandAliases = before.commandAliases - "m")
+        val again = SettingsJson.parseSettings(SettingsJson.toSettingsJson(removed).toString())
+        assertTrue(!again.commandAliases.containsKey("m"))
+        assertTrue(again.commandAliases.containsKey("j") || again.commandAliases.containsKey("n"))
+    }
+
+    @Test
     fun theOldInviteSwitchCarriesOver() {
         assertEquals(ShownWhere.HERE, SettingsJson.parseSettings("""{"showInvitesWhereYouAre":true}""").invitesShown)
         assertEquals(ShownWhere.SERVER, SettingsJson.parseSettings("""{"showInvitesWhereYouAre":false}""").invitesShown)

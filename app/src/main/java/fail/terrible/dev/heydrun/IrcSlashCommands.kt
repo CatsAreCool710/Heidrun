@@ -517,7 +517,7 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
                    }
             sendRaw("INVITE $nick $chan")
         }
-        "op", "deop", "voice", "devoice" -> {
+        "op", "deop", "voice", "devoice", "halfop", "dehalfop" -> {
             val nick = parts.getOrNull(1)
             if (nick.isNullOrBlank()) {
                 commandEvents.send(IrcEvent.Notice(from = "*", target = currentBuffer,
@@ -534,6 +534,7 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
                    }
             val mode = when (cmd) {
                 "op" -> "+o"; "deop" -> "-o"; "voice" -> "+v"; "devoice" -> "-v"
+                "halfop" -> "+h"; "dehalfop" -> "-h"
                 else -> return  // unreachable; satisfies the when-expression exhaustiveness check
             }
             sendRaw("MODE $chan $mode $nick")

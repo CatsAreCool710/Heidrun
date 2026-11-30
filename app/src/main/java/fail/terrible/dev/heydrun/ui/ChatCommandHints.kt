@@ -102,7 +102,6 @@ internal val IRC_COMMANDS = listOf(
 
     // Channels
     IrcCommand("join", "/join <channel> [key]", R.string.cmd_join),
-    IrcCommand("j", "/j <channel> [key]", R.string.cmd_join),
     IrcCommand("part", "/part [channel] [reason]", R.string.cmd_part),
     IrcCommand("detach", "/detach [channel]", R.string.cmd_detach),
     IrcCommand("cycle", "/cycle [channel]", R.string.cmd_cycle),
@@ -115,15 +114,13 @@ internal val IRC_COMMANDS = listOf(
     // Buffer management
     IrcCommand("clear", "/clear", R.string.cmd_clear),
     IrcCommand("close", "/close", R.string.cmd_close),
-    IrcCommand("wc", "/wc", R.string.cmd_close),
     IrcCommand("set", "/set [name] [value] | -default <name>", R.string.cmd_set),
     IrcCommand("toggle", "/toggle <name> [on|off]", R.string.cmd_toggle),
     IrcCommand("chanset", "/chanset [speech|mute|highlight|typing|pin] [value]", R.string.cmd_chanset),
     IrcCommand("pin", "/pin [up | down]", R.string.cmd_pin),
     IrcCommand("unpin", "/unpin", R.string.cmd_unpin),
-    IrcCommand("window", "/window <number> | goto <name> | next | prev | list | close", R.string.cmd_window),
-    IrcCommand("win", "/win <number> | goto <name> | next | prev | list | close", R.string.cmd_window),
-    IrcCommand("w", "/w <number> | goto <name> | next | prev | list | close", R.string.cmd_window),
+    IrcCommand("window", "/window <number> | <name> | next | prev | list | close", R.string.cmd_window),
+    IrcCommand("buffer", "/buffer <number> | <name> | next | prev | list | close", R.string.cmd_window),
     IrcCommand("closekey", "/closekey <net::buffer>", R.string.cmd_closekey),
     IrcCommand("find", "/find <text>", R.string.cmd_find),
     IrcCommand("grep", "/grep <text>", R.string.cmd_grep),
@@ -181,7 +178,7 @@ internal val IRC_COMMANDS = listOf(
     IrcCommand("dns", "/dns <host|ip>", R.string.cmd_dns),
 
     // DCC
-    IrcCommand("dcc", "/dcc chat|schat|send <nick>", R.string.cmd_dcc),
+    IrcCommand("dcc", "/dcc chat|schat|send <nick> | get [nick] [file] | accept|reject|close [nick] | list", R.string.cmd_dcc),
 
     // IRC operator
     IrcCommand("oper", "/oper <user> <password>", R.string.cmd_oper),
@@ -209,12 +206,29 @@ internal val IRC_COMMANDS = listOf(
     IrcCommand("np", "/np [-show]", R.string.cmd_np),
     IrcCommand("nowplaying", "/nowplaying [-show]", R.string.cmd_np),
     IrcCommand("script", "/script [list | load <name> | unload <name> | reload | install <name>]", R.string.cmd_script),
+    IrcCommand("help", "/help [command]", R.string.cmd_help),
+    IrcCommand("nlist", "/nlist [on | off]", R.string.cmd_nlist),
+    IrcCommand("echo", "/echo <text>", R.string.cmd_echo),
+    IrcCommand("timer", "/timer [<name> <times> <seconds> <command> | <name> off | off]", R.string.cmd_timer),
+    IrcCommand("allserv", "/allserv <command>", R.string.cmd_allserv),
+    IrcCommand("allchan", "/allchan <command>", R.string.cmd_allchan),
+    IrcCommand("hilight", "/hilight [word | -word]", R.string.cmd_hilight),
+    IrcCommand("dehilight", "/dehilight <word>", R.string.cmd_dehilight),
+    IrcCommand("filter", "/filter [pattern | -pattern | clear]", R.string.cmd_filter),
+    IrcCommand("cap", "/cap", R.string.cmd_cap),
+    IrcCommand("reconnect", "/reconnect", R.string.cmd_reconnect),
+    IrcCommand("halfop", "/halfop <nick> [#channel]", R.string.cmd_halfop),
+    IrcCommand("dehalfop", "/dehalfop <nick> [#channel]", R.string.cmd_dehalfop),
+    IrcCommand("whowas", "/whowas <nick>", R.string.cmd_whowas),
+    IrcCommand("lusers", "/lusers", R.string.cmd_lusers),
+    IrcCommand("stats", "/stats <letter>", R.string.cmd_stats),
+    IrcCommand("links", "/links", R.string.cmd_links),
+    IrcCommand("map", "/map", R.string.cmd_map),
     IrcCommand("hexeval", "/hexeval <expression>", R.string.cmd_hexeval),
     IrcCommand("sysinfo", "/sysinfo [app | device | cpu | memory | storage | graphics | uptime | battery] [-show]", R.string.cmd_sysinfo),
 
     // Query / services shorthands
     IrcCommand("query", "/query <nick> [message]", R.string.cmd_query),
-    IrcCommand("q", "/q <nick> [message]", R.string.cmd_query),
     IrcCommand("ns", "/ns <command>", R.string.cmd_ns),
     IrcCommand("cs", "/cs <command>", R.string.cmd_cs),
     IrcCommand("as", "/as <command>", R.string.cmd_as),

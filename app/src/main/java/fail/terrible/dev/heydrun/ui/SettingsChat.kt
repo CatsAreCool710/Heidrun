@@ -200,6 +200,9 @@ item(key = "reply_names_nick") {
     SettingToggle(stringResource(R.string.setting_reply_names_nick), s.replyNamesNick, description = stringResource(R.string.setting_reply_names_nick_desc)) {
         onUpdate { copy(replyNamesNick = !replyNamesNick) }
     }
+    SettingToggle(stringResource(R.string.setting_reply_quote_untagged), s.replyQuoteUntagged, description = stringResource(R.string.setting_reply_quote_untagged_desc)) {
+        onUpdate { copy(replyQuoteUntagged = !replyQuoteUntagged) }
+    }
 }
 item(key = "set_31") { SettingToggle(stringResource(R.string.setting_hide_motd), s.hideMotdOnConnect) { onUpdate { copy(hideMotdOnConnect = !hideMotdOnConnect) } } }
 item(key = "collect_links") {

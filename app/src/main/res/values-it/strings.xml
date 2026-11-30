@@ -213,6 +213,8 @@
     <string name="setting_swipe_to_reply_desc">Scorrere un messaggio di lato avvia una risposta. Disattivato per impostazione predefinita, così lo scorrimento non ne avvia una per sbaglio; Rispondi è sempre tra le azioni del messaggio.</string>
     <string name="setting_reply_names_nick">Nomina a chi stai rispondendo</string>
     <string name="setting_reply_names_nick_desc">Le risposte sono una funzione IRCv3: i client che le supportano mostrano la tua come risposta, gli altri solo la riga. In un canale una risposta inizia con il nick a cui risponde, come \"alice: \", così tutti vedono a chi è rivolta.</string>
+    <string name="setting_reply_quote_untagged">Cita il messaggio dove le risposte non sono supportate</string>
+    <string name="setting_reply_quote_untagged_desc">Disattivato per impostazione predefinita. Su un server che non può collegare una risposta al suo messaggio, ciò che invii inizia con l’inizio di quel messaggio, ad esempio «alice: (are you around…) - yes», così gli altri capiscono a cosa rispondi. Disattivato, viene inviato come lo hai scritto, dopo il nick se Indica a chi rispondi è attivo.</string>
     <string name="key_group">Scorciatoie da tastiera</string>
     <string name="key_buffer_numbers">I tasti numerici vanno ai buffer da 1 a 20 con</string>
     <string name="key_review_numbers">I tasti numerici leggono gli ultimi 1–10 messaggi con</string>
@@ -1831,6 +1833,8 @@
     <string name="core_nick_erroneous_give_up">Il server non accetta nemmeno il nick %1$s. Cambia il nick nelle impostazioni di questa rete.</string>
     <string name="core_nick_taken">Il nick %1$s è già in uso.</string>
     <string name="core_netsplit">%1$s%2$s — %3$s coinvolti</string>
+    <string name="core_whois_is">%1$s è %2$s</string>
+    <string name="core_whois_using">%1$s usa %2$s</string>
     <string name="core_netsplit_word">Netsplit</string>
     <string name="core_netjoin_word">Netjoin</string>
 

@@ -213,6 +213,8 @@
     <string name="setting_swipe_to_reply_desc">Deslizar uma mensagem para o lado começa uma resposta. Desligado por padrão, para que rolar não comece uma sem querer; Responder está sempre nas ações da mensagem.</string>
     <string name="setting_reply_names_nick">Nomear a quem responde</string>
     <string name="setting_reply_names_nick_desc">Respostas são um recurso do IRCv3: os clientes que as suportam mostram a sua como resposta, e os outros só a linha. Num canal, uma resposta começa com o nick a que responde, como \"alice: \", para todos verem a quem se dirige.</string>
+    <string name="setting_reply_quote_untagged">Citar a mensagem onde respostas não são suportadas</string>
+    <string name="setting_reply_quote_untagged_desc">Desativado por padrão. Num servidor que não liga uma resposta à mensagem, o que você envia começa com o início dessa mensagem, como \"alice: (are you around…) - yes\", para que os outros saibam a que você respondeu. Desativado, é enviado como você digitou, depois do apelido se Dizer a quem responde estiver ativado.</string>
     <string name="key_group">Atalhos de teclado</string>
     <string name="key_buffer_numbers">As teclas numéricas vão aos buffers 1 a 20 com</string>
     <string name="key_review_numbers" tools:ignore="Typos">As teclas numéricas leem as últimas 1 a 10 mensagens com</string>
@@ -1831,6 +1833,8 @@
     <string name="core_nick_erroneous_give_up">O servidor também não aceita o nick %1$s. Altere o nick nas configurações desta rede.</string>
     <string name="core_nick_taken">O nick %1$s já está em uso.</string>
     <string name="core_netsplit">%1$s%2$s — %3$s afetados</string>
+    <string name="core_whois_is">%1$s é %2$s</string>
+    <string name="core_whois_using">%1$s usando %2$s</string>
     <string name="core_netsplit_word">Netsplit</string>
     <string name="core_netjoin_word">Netjoin</string>
 

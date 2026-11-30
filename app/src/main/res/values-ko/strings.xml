@@ -213,6 +213,8 @@
     <string name="setting_swipe_to_reply_desc">메시지를 옆으로 밀면 답장을 시작합니다. 스크롤하다 실수로 시작되지 않도록 기본적으로 꺼져 있습니다. 답장은 항상 메시지 작업에 있습니다.</string>
     <string name="setting_reply_names_nick">답장하는 상대 이름 붙이기</string>
     <string name="setting_reply_names_nick_desc">답글은 IRCv3 기능입니다. 지원하는 클라이언트는 답글로, 그렇지 않은 클라이언트는 줄만 보여 줍니다. 채널에서는 누구에게 하는 말인지 모두 알 수 있도록 답글이 \"alice: \"처럼 상대 닉으로 시작합니다.</string>
+    <string name="setting_reply_quote_untagged">답장이 지원되지 않는 곳에서는 메시지 인용</string>
+    <string name="setting_reply_quote_untagged_desc">기본은 꺼짐. 답장을 원래 메시지에 연결하지 못하는 서버에서는 보내는 글이 그 메시지의 앞부분으로 시작합니다. 예: \"alice: (are you around…) - yes\". 다른 사람이 무엇에 답했는지 알 수 있게 합니다. 끄면 입력한 그대로 보내고, 답장 상대 이름 붙이기가 켜져 있으면 닉 뒤에 붙입니다.</string>
     <string name="key_group">키보드 단축키</string>
     <string name="key_buffer_numbers">숫자 키로 버퍼 1~20 이동 시 함께 누를 키</string>
     <string name="key_review_numbers">숫자 키로 최근 메시지 1~10 읽기 시 함께 누를 키</string>
@@ -1831,6 +1833,8 @@
     <string name="core_nick_erroneous_give_up">서버가 닉네임 %1$s도 받아들이지 않습니다. 이 네트워크 설정에서 닉네임을 바꾸세요.</string>
     <string name="core_nick_taken">닉네임 %1$s은(는) 이미 사용 중입니다.</string>
     <string name="core_netsplit">%1$s%2$s — 영향받음: %3$s</string>
+    <string name="core_whois_is">%1$s: %2$s</string>
+    <string name="core_whois_using">%1$s 서버: %2$s</string>
     <string name="core_netsplit_word">넷스플릿</string>
     <string name="core_netjoin_word">넷조인</string>
 

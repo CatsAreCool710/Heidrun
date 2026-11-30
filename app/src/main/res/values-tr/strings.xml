@@ -213,6 +213,8 @@
     <string name="setting_swipe_to_reply_desc">Bir mesajı yana kaydırmak yanıt başlatır. Kaydırırken yanlışlıkla başlamasın diye varsayılan olarak kapalıdır; Yanıtla her zaman mesajın işlemlerindedir.</string>
     <string name="setting_reply_names_nick">Kime yanıt verdiğini belirt</string>
     <string name="setting_reply_names_nick_desc">Yanıtlar bir IRCv3 özelliğidir: destekleyen istemciler sizinkini yanıt olarak, diğerleri yalnızca satır olarak gösterir. Bir kanalda yanıt, herkes kime olduğunu görsün diye \"alice: \" gibi yanıtladığı takma adla başlar.</string>
+    <string name="setting_reply_quote_untagged">Yanıtların desteklenmediği yerde mesajı alıntıla</string>
+    <string name="setting_reply_quote_untagged_desc">Varsayılan olarak kapalı. Yanıtı mesajına bağlayamayan bir sunucuda gönderdiğin şey o mesajın başıyla başlar, örneğin \"alice: (are you around…) - yes\", böylece diğerleri neye yanıt verdiğini anlar. Kapalıyken yazdığın gibi gönderilir; Kime yanıt verdiğini belirt açıksa takma addan sonra.</string>
     <string name="key_group">Klavye kısayolları</string>
     <string name="key_buffer_numbers">Rakam tuşları 1–20 arabelleklere şununla gider:</string>
     <string name="key_review_numbers">Rakam tuşları son 1–10 mesajı şununla okur:</string>
@@ -1831,6 +1833,8 @@
     <string name="core_nick_erroneous_give_up">Sunucu %1$s takma adını da kabul etmiyor. Bu ağın ayarlarından takma adı değiştirin.</string>
     <string name="core_nick_taken">%1$s takma adı zaten kullanılıyor.</string>
     <string name="core_netsplit">%1$s%2$s — etkilenen: %3$s</string>
+    <string name="core_whois_is">%1$s: %2$s</string>
+    <string name="core_whois_using">%1$s sunucusu: %2$s</string>
     <string name="core_netsplit_word">Ağ ayrılması</string>
     <string name="core_netjoin_word">Ağ birleşmesi</string>
 

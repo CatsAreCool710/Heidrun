@@ -394,6 +394,8 @@ data class UiSettings(
      * clients without IRCv3 replies show only the line.
      */
     val replyNamesNick: Boolean = true,
+    /** Where replies aren't supported, a reply starts with a quote of the message it answers. */
+    val replyQuoteUntagged: Boolean = false,
     /** A shape before each nick, the same for a nick every time, so people can be told apart without colour. */
     val nickMarkers: Boolean = false,
     /** A thicker focus outline, with a contrasting inner ring, for keyboard and switch users. */

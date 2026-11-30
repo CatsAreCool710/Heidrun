@@ -213,6 +213,8 @@
     <string name="setting_swipe_to_reply_desc">将消息向侧边滑动会开始回复。默认关闭，以免滚动时误触；“回复”始终在消息操作中。</string>
     <string name="setting_reply_names_nick">注明你在回复谁</string>
     <string name="setting_reply_names_nick_desc">回复是 IRCv3 功能：支持的客户端会把你的消息显示为回复，其他客户端只显示该行。在频道里，回复会以对方昵称开头，如 \"alice: \"，让大家知道是回复谁。</string>
+    <string name="setting_reply_quote_untagged">在不支持回复的地方引用消息</string>
+    <string name="setting_reply_quote_untagged_desc">默认关闭。在无法把回复关联到原消息的服务器上，你发送的内容会以那条消息的开头开始，例如“alice: (are you around…) - yes”，让别人知道你回复的是什么。关闭后按你输入的原样发送；若打开了“说明回复的对象”，则放在昵称之后。</string>
     <string name="key_group">键盘快捷键</string>
     <string name="key_buffer_numbers">数字键转到缓冲区 1 至 20 时按住</string>
     <string name="key_review_numbers">数字键朗读最近 1 至 10 条消息时按住</string>
@@ -1831,6 +1833,8 @@
     <string name="core_nick_erroneous_give_up">服务器也不接受昵称 %1$s。请在此网络的设置中更改昵称。</string>
     <string name="core_nick_taken">昵称 %1$s 已被使用。</string>
     <string name="core_netsplit">%1$s%2$s — 受影响：%3$s</string>
+    <string name="core_whois_is">%1$s 是 %2$s</string>
+    <string name="core_whois_using">%1$s 使用 %2$s</string>
     <string name="core_netsplit_word">网络分裂</string>
     <string name="core_netjoin_word">网络重连</string>
 

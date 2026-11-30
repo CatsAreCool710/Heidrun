@@ -213,6 +213,8 @@
     <string name="setting_swipe_to_reply_desc">Een bericht opzij vegen begint een antwoord. Standaard uit, zodat scrollen er niet per ongeluk een begint; Antwoorden staat altijd in de acties van het bericht.</string>
     <string name="setting_reply_names_nick">Noemen op wie je reageert</string>
     <string name="setting_reply_names_nick_desc">Antwoorden zijn een IRCv3-functie: clients die ze ondersteunen tonen de jouwe als antwoord, andere alleen de regel. In een kanaal begint een antwoord met de nick waarop het antwoordt, zoals \"alice: \", zodat iedereen ziet voor wie het is.</string>
+    <string name="setting_reply_quote_untagged">Bericht citeren waar antwoorden niet worden ondersteund</string>
+    <string name="setting_reply_quote_untagged_desc">Standaard uit. Op een server die een antwoord niet aan het bericht kan koppelen, begint wat je stuurt met het begin van dat bericht, zoals ‘alice: (are you around…) - yes’, zodat anderen zien waarop je antwoordt. Uit wordt het verstuurd zoals je het typte, na de nick als ‘Noem wie je antwoordt’ aan staat.</string>
     <string name="key_group">Sneltoetsen</string>
     <string name="key_buffer_numbers">Cijfertoetsen gaan naar buffer 1 tot 20 met</string>
     <string name="key_review_numbers">Cijfertoetsen lezen de laatste 1 tot 10 berichten met</string>
@@ -1831,6 +1833,8 @@
     <string name="core_nick_erroneous_give_up">De server accepteert ook de nick %1$s niet. Wijzig de nick in de instellingen van dit netwerk.</string>
     <string name="core_nick_taken">De nick %1$s is al in gebruik.</string>
     <string name="core_netsplit">%1$s%2$s — %3$s getroffen</string>
+    <string name="core_whois_is">%1$s is %2$s</string>
+    <string name="core_whois_using">%1$s via %2$s</string>
     <string name="core_netsplit_word">Netsplit</string>
     <string name="core_netjoin_word">Netjoin</string>
 

@@ -213,6 +213,8 @@
     <string name="setting_swipe_to_reply_desc">Balayer un message sur le côté commence une réponse. Désactivé par défaut pour qu\'un défilement n\'en lance pas par erreur ; Répondre est toujours dans les actions du message.</string>
     <string name="setting_reply_names_nick">Nommer la personne à qui vous répondez</string>
     <string name="setting_reply_names_nick_desc">Les réponses sont une fonction d\'IRCv3 : les clients qui les prennent en charge affichent la vôtre comme réponse, les autres seulement la ligne. Dans un salon, une réponse commence par le pseudo auquel elle répond, comme « alice: », pour que tous voient à qui elle s\'adresse.</string>
+    <string name="setting_reply_quote_untagged">Citer le message là où les réponses ne sont pas prises en charge</string>
+    <string name="setting_reply_quote_untagged_desc">Désactivé par défaut. Sur un serveur qui ne sait pas relier une réponse à son message, ce que vous envoyez commence par le début de ce message, par exemple « alice: (are you around…) - yes », pour que les autres voient à quoi vous répondez. Désactivé, c’est envoyé tel que tapé, après le pseudo si Nommer la personne à qui vous répondez est activé.</string>
     <string name="key_group">Raccourcis clavier</string>
     <string name="key_buffer_numbers">Les chiffres vont aux tampons 1 à 20 avec</string>
     <string name="key_review_numbers">Les chiffres lisent les 1 à 10 derniers messages avec</string>
@@ -1831,6 +1833,8 @@
     <string name="core_nick_erroneous_give_up">Le serveur n\'accepte pas non plus le pseudo %1$s. Changez le pseudo dans les paramètres de ce réseau.</string>
     <string name="core_nick_taken">Le pseudo %1$s est déjà utilisé.</string>
     <string name="core_netsplit">%1$s%2$s — %3$s concernés</string>
+    <string name="core_whois_is">%1$s est %2$s</string>
+    <string name="core_whois_using">%1$s via %2$s</string>
     <string name="core_netsplit_word">Netsplit</string>
     <string name="core_netjoin_word">Netjoin</string>
 

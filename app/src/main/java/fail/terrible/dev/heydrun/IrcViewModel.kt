@@ -1444,6 +1444,10 @@ class IrcViewModel(
                     }
                     sanitised
                 }
+                // Without reply-tag support, unless Quote the message is off: sent as typed, with
+                // the nick first in a channel when Name who you're replying to is on.
+                !_state.value.settings.replyQuoteUntagged ->
+                    if (isChannel && from.isNotBlank() && _state.value.settings.replyNamesNick) "$from: $text" else text
                 // Channel without reply-tag support: prepend "Nick: (quote..) - reply"
                 isChannel && from.isNotBlank() && originalText.isNotBlank() -> {
                     val quote = originalText.take(60).let { if (originalText.length > 60) "$it…" else it }

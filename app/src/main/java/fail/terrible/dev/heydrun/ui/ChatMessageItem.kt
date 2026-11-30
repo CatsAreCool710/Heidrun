@@ -236,11 +236,12 @@ internal fun SingleMessageItem(
     val mentionColor = MaterialTheme.colorScheme.tertiary
     // Visual only: what a screen reader says comes from spokenText, without the shape.
     val markers = LocalNickMarkers.current
-    val linkUrls = remember(m.text) { messageUrls(m.text).distinct().take(3).toList() }
+    // Every link and #channel in it, each an action, as each can be tapped in the line.
+    val linkUrls = remember(m.text) { messageUrls(m.text).distinct().toList() }
     val linkLabels = linkUrls.map { stringResource(R.string.chat_open_link, it) }
     // A sighted user taps the nick or a #channel in the line; these are the same as actions.
     val nickActionsLabel = fromNick?.takeIf { !m.isMotd }?.let { stringResource(R.string.chat_user_options, baseNick(it)) }
-    val channels = remember(m.text) { messageChannels(m.text).distinct().take(3) }
+    val channels = remember(m.text) { messageChannels(m.text).distinct().toList() }
     val channelLabels = channels.map { stringResource(R.string.chat_join_channel, it) }
     val findCurrentLabel = stringResource(R.string.chat_find_current)
     val listPosition = LocalListPosition.current

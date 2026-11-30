@@ -1320,7 +1320,9 @@ fun ChatScreen(
         val m = messages.getOrNull(if (reviewPos in messages.indices) reviewPos else messages.size - 1) ?: run {
             viewModel?.speakNow(noMessagesText); return
         }
-        val text = (m.from?.let { "<$it> " } ?: "") + stripIrcFormatting(m.text)
+        // With the chat's own nick brackets.
+        val style = state.settings.nickStyle
+        val text = (m.from?.let { "${style.open}$it${style.close} " } ?: "") + stripIrcFormatting(m.text)
         copyText(reviewClipboard, text, confirmation = null)
         viewModel?.speakNow(copiedText)
     }

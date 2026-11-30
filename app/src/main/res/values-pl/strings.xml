@@ -213,6 +213,8 @@
     <string name="setting_swipe_to_reply_desc">Przesunięcie wiadomości w bok zaczyna odpowiedź. Domyślnie wyłączone, by przewijanie nie zaczynało jej przypadkiem; Odpowiedz jest zawsze w działaniach wiadomości.</string>
     <string name="setting_reply_names_nick">Podawaj, komu odpowiadasz</string>
     <string name="setting_reply_names_nick_desc">Odpowiedzi to funkcja IRCv3: klienty, które ją obsługują, pokazują twoją jako odpowiedź, inne tylko linię. Na kanale odpowiedź zaczyna się od nicku adresata, np. \"alice: \", by wszyscy widzieli, do kogo jest.</string>
+    <string name="setting_reply_quote_untagged">Cytuj wiadomość tam, gdzie odpowiedzi nie są obsługiwane</string>
+    <string name="setting_reply_quote_untagged_desc">Domyślnie wyłączone. Na serwerze, który nie łączy odpowiedzi z wiadomością, to, co wysyłasz, zaczyna się od początku tej wiadomości, np. „alice: (are you around…) - yes”, by inni wiedzieli, na co odpowiadasz. Po wyłączeniu wysyłane jest tak, jak wpisano, po nicku, jeśli „Podaj, komu odpowiadasz” jest włączone.</string>
     <string name="key_group">Skróty klawiszowe</string>
     <string name="key_buffer_numbers">Klawisze cyfr przechodzą do buforów 1–20 z</string>
     <string name="key_review_numbers">Klawisze cyfr czytają ostatnie 1–10 wiadomości z</string>
@@ -1831,6 +1833,8 @@
     <string name="core_nick_erroneous_give_up">Serwer nie przyjmuje też nicka %1$s. Zmień nick w ustawieniach tej sieci.</string>
     <string name="core_nick_taken">Nick %1$s jest już zajęty.</string>
     <string name="core_netsplit">%1$s%2$s — dotyczy: %3$s</string>
+    <string name="core_whois_is">%1$s to %2$s</string>
+    <string name="core_whois_using">%1$s przez %2$s</string>
     <string name="core_netsplit_word">Netsplit</string>
     <string name="core_netjoin_word">Netjoin</string>
 

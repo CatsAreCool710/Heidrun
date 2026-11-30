@@ -213,6 +213,8 @@
     <string name="setting_swipe_to_reply_desc">Свайп повідомлення вбік починає відповідь. Типово вимкнено, щоб прокручування не починало її випадково; «Відповісти» завжди є в діях повідомлення.</string>
     <string name="setting_reply_names_nick">Вказувати, кому ви відповідаєте</string>
     <string name="setting_reply_names_nick_desc">Відповіді — функція IRCv3: клієнти з їхньою підтримкою показують вашу як відповідь, решта — лише рядок. У каналі відповідь починається з ніка адресата, наприклад \"alice: \", щоб усі бачили, кому вона.</string>
+    <string name="setting_reply_quote_untagged">Цитувати повідомлення, де відповіді не підтримуються</string>
+    <string name="setting_reply_quote_untagged_desc">Типово вимкнено. На сервері, що не пов’язує відповідь із повідомленням, надіслане починається з початку того повідомлення, наприклад «alice: (are you around…) - yes», щоб інші бачили, на що ви відповіли. Якщо вимкнути, надсилається як набрано, після ніка, якщо ввімкнено «Називати, кому відповідаєте».</string>
     <string name="key_group">Клавіатурні скорочення</string>
     <string name="key_buffer_numbers">Цифри переходять до буферів 1–20 з</string>
     <string name="key_review_numbers">Цифри читають останні 1–10 повідомлень з</string>
@@ -1831,6 +1833,8 @@
     <string name="core_nick_erroneous_give_up">Сервер не приймає і нік %1$s. Змініть нік у налаштуваннях цієї мережі.</string>
     <string name="core_nick_taken">Нік %1$s уже зайнятий.</string>
     <string name="core_netsplit">%1$s%2$s — зачеплено: %3$s</string>
+    <string name="core_whois_is">%1$s — %2$s</string>
+    <string name="core_whois_using">%1$s через %2$s</string>
     <string name="core_netsplit_word">Нетспліт</string>
     <string name="core_netjoin_word">Нетджойн</string>
 

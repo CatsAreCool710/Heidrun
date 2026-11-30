@@ -609,7 +609,7 @@ internal fun ChatComposer(
                 )
                 val replyText = buildString {
                     if (replyTarget.from != null) append("${replyTarget.from}: ")
-                    append(stripIrcFormatting(replyTarget.text).take(80))
+                    append(shortened(stripIrcFormatting(replyTarget.text), REPLY_QUOTE_CHARS))
                 }
                 Text(
                     text = replyText,

@@ -213,6 +213,8 @@
     <string name="setting_swipe_to_reply_desc">Свайп сообщения в сторону начинает ответ. По умолчанию выключено, чтобы прокрутка не начинала ответ случайно; «Ответить» всегда есть в действиях сообщения.</string>
     <string name="setting_reply_names_nick">Указывать, кому вы отвечаете</string>
     <string name="setting_reply_names_nick_desc">Ответы — функция IRCv3: клиенты с их поддержкой показывают ваш как ответ, остальные — только строку. В канале ответ начинается с ника адресата, например \"alice: \", чтобы все видели, кому он.</string>
+    <string name="setting_reply_quote_untagged">Цитировать сообщение, где ответы не поддерживаются</string>
+    <string name="setting_reply_quote_untagged_desc">По умолчанию выключено. На сервере, который не связывает ответ с сообщением, отправленное начинается с начала того сообщения, например «alice: (are you around…) - yes», чтобы другие видели, на что вы ответили. Если выключить, отправляется как набрано, после ника, если включено «Называть, кому отвечаете».</string>
     <string name="key_group">Сочетания клавиш</string>
     <string name="key_buffer_numbers">Цифры переходят к буферам 1–20 с</string>
     <string name="key_review_numbers">Цифры читают последние 1–10 сообщений с</string>
@@ -1831,6 +1833,8 @@
     <string name="core_nick_erroneous_give_up">Сервер не принимает и ник %1$s. Измените ник в настройках этой сети.</string>
     <string name="core_nick_taken">Ник %1$s уже занят.</string>
     <string name="core_netsplit">%1$s%2$s — затронуто: %3$s</string>
+    <string name="core_whois_is">%1$s — %2$s</string>
+    <string name="core_whois_using">%1$s через %2$s</string>
     <string name="core_netsplit_word">Нетсплит</string>
     <string name="core_netjoin_word">Нетджойн</string>
 

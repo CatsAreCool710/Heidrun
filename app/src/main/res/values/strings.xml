@@ -213,6 +213,8 @@
     <string name="setting_swipe_to_reply_desc">Swiping a message sideways starts a reply. Off by default, so scrolling can\'t start one by accident; Reply is always in the message\'s actions.</string>
     <string name="setting_reply_names_nick">Name who you\'re replying to</string>
     <string name="setting_reply_names_nick_desc">Replies are an IRCv3 feature: clients that support them show yours as a reply, and others show only the line. In a channel, a reply starts with the nick it answers, such as \"alice: \", so everyone sees who it\'s for.</string>
+    <string name="setting_reply_quote_untagged">Quote the message where replies aren\'t supported</string>
+    <string name="setting_reply_quote_untagged_desc">Off by default. On a server that can\'t link a reply to its message, what you send starts with the start of that message, such as \"alice: (are you around…) - yes\", so others can tell what you answered. Off, it\'s sent as you typed it, after the nick when Name who you\'re replying to is on.</string>
     <string name="key_group">Keyboard shortcuts</string>
     <string name="key_buffer_numbers">Number keys go to buffers 1 to 20 with</string>
     <string name="key_review_numbers">Number keys read the last 1 to 10 messages with</string>
@@ -1815,6 +1817,8 @@
     <string name="core_nick_erroneous_give_up">The server doesn\'t accept the nick %1$s either. Change the nick in this network\'s settings.</string>
     <string name="core_nick_taken">The nick %1$s is already in use.</string>
     <string name="core_netsplit">%1$s%2$s — %3$s affected</string>
+    <string name="core_whois_is">%1$s is %2$s</string>
+    <string name="core_whois_using">%1$s using %2$s</string>
     <string name="core_netsplit_word">Netsplit</string>
     <string name="core_netjoin_word">Netjoin</string>
     <string name="core_nick_change_refused">The server will not let you change nick: %1$s</string>

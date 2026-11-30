@@ -194,16 +194,19 @@ internal fun ReplyQuote(
     onFetch: (() -> Unit)? = null,
 ) {
     val entry = msgIdToText[replyToMsgId]  // O(1)
+    // Shown cut to a line's worth, with "…" where it's cut; read in full.
+    val quoted = entry?.let { stripIrcFormatting(it.second) }.orEmpty()
+    val shortQuote = shortened(quoted, REPLY_QUOTE_CHARS)
     val label = when {
         entry == null          -> "↩ " + stringResource(R.string.chat_reply_not_loaded)
-        entry.first != null    -> "↩ ${entry.first}: ${stripIrcFormatting(entry.second).take(80)}"
-        else                   -> "↩ ${stripIrcFormatting(entry.second).take(80)}"
+        entry.first != null    -> "↩ ${entry.first}: $shortQuote"
+        else                   -> "↩ $shortQuote"
     }
     // Read without the arrow, as "In reply to alice: hi", and its tap named.
     val spoken = when {
         entry == null          -> stringResource(R.string.chat_in_reply_to, stringResource(R.string.chat_reply_not_loaded))
-        entry.first != null    -> stringResource(R.string.chat_in_reply_to_from, entry.first!!, stripIrcFormatting(entry.second).take(80))
-        else                   -> stringResource(R.string.chat_in_reply_to, stripIrcFormatting(entry.second).take(80))
+        entry.first != null    -> stringResource(R.string.chat_in_reply_to_from, entry.first!!, quoted)
+        else                   -> stringResource(R.string.chat_in_reply_to, quoted)
     }
     val goLabel = stringResource(R.string.chat_go_to_original)
     Text(
@@ -399,3 +402,10 @@ internal fun ConnectionDot(connected: Boolean, connecting: Boolean, color: andro
         else -> Box(m.size(7.dp).clip(RoundedCornerShape(1.dp)).background(color))
     }
 }
+
+/** How much of a replied-to message a reply shows before "…"; the whole of it is read. */
+internal const val REPLY_QUOTE_CHARS = 80
+
+/** [text] cut to [max] characters with "…" where it's cut, so a cut never looks like the end. */
+internal fun shortened(text: String, max: Int): String =
+    if (text.length <= max) text else text.take(max).trimEnd() + "…"

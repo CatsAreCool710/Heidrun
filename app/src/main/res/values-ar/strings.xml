@@ -213,6 +213,8 @@
     <string name="setting_swipe_to_reply_desc">سحب رسالة جانبيًا يبدأ ردًا. معطّل افتراضيًا حتى لا يبدأ التمرير ردًا عن غير قصد؛ «رد» موجود دائمًا في إجراءات الرسالة.</string>
     <string name="setting_reply_names_nick">ذكر من ترد عليه</string>
     <string name="setting_reply_names_nick_desc">الردود ميزة من IRCv3: العملاء الذين يدعمونها يعرضون ردك ردًا، والآخرون يعرضون السطر فقط. في القناة يبدأ الرد باسم من يجيبه، مثل \"alice: \"، ليرى الجميع لمن هو.</string>
+    <string name="setting_reply_quote_untagged">اقتباس الرسالة حيث لا تُدعم الردود</string>
+    <string name="setting_reply_quote_untagged_desc">متوقف افتراضيًا. على خادم لا يربط الرد برسالته، يبدأ ما ترسله ببداية تلك الرسالة، مثل \"alice: (are you around…) - yes\"، ليعرف الآخرون ما الذي أجبت عنه. عند إيقافه يُرسل كما كتبته، بعد اللقب إن كان خيار تسمية من ترد عليه مفعّلًا.</string>
     <string name="key_group">اختصارات لوحة المفاتيح</string>
     <string name="key_buffer_numbers">تنتقل مفاتيح الأرقام إلى المخازن 1 إلى 20 مع</string>
     <string name="key_review_numbers">تقرأ مفاتيح الأرقام آخر 1 إلى 10 رسائل مع</string>
@@ -1831,6 +1833,8 @@
     <string name="core_nick_erroneous_give_up">لا يقبل الخادم الاسم المستعار %1$s أيضًا. غيّر الاسم المستعار في إعدادات هذه الشبكة.</string>
     <string name="core_nick_taken">الاسم المستعار %1$s مستخدم بالفعل.</string>
     <string name="core_netsplit">‏%1$s%2$s — المتأثرون: %3$s</string>
+    <string name="core_whois_is">%1$s هو %2$s</string>
+    <string name="core_whois_using">%1$s يستخدم %2$s</string>
     <string name="core_netsplit_word">انقسام الشبكة</string>
     <string name="core_netjoin_word">عودة الشبكة</string>
 

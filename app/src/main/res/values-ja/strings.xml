@@ -213,6 +213,8 @@
     <string name="setting_swipe_to_reply_desc">メッセージを横にスワイプすると返信を始めます。スクロールで誤って返信が始まらないよう既定ではオフです。返信はいつでもメッセージの操作にあります。</string>
     <string name="setting_reply_names_nick">返信相手の名前を付ける</string>
     <string name="setting_reply_names_nick_desc">返信は IRCv3 の機能です。対応するクライアントは返信として、それ以外は行だけを表示します。チャンネルでは、誰宛てか全員にわかるよう、返信は \"alice: \" のように相手のニックで始まります。</string>
+    <string name="setting_reply_quote_untagged">返信に対応していない所ではメッセージを引用</string>
+    <string name="setting_reply_quote_untagged_desc">既定はオフ。返信をメッセージに結び付けられないサーバーでは、送る文の先頭にそのメッセージの冒頭が付きます（例: 「alice: (are you around…) - yes」）。何への返事か他の人に分かるようにするためです。オフにすると入力したとおりに送ります。「返信相手の名前を付ける」がオンならニックの後に続けます。</string>
     <string name="key_group">キーボードショートカット</string>
     <string name="key_buffer_numbers">数字キーでバッファ 1〜20 へ移動する修飾キー</string>
     <string name="key_review_numbers">数字キーで最近のメッセージ 1〜10 を読む修飾キー</string>
@@ -1831,6 +1833,8 @@
     <string name="core_nick_erroneous_give_up">サーバーはニックネーム %1$s も受け付けません。このネットワークの設定でニックネームを変更してください。</string>
     <string name="core_nick_taken">ニックネーム %1$s は既に使われています。</string>
     <string name="core_netsplit">%1$s%2$s — 影響: %3$s</string>
+    <string name="core_whois_is">%1$s は %2$s</string>
+    <string name="core_whois_using">%1$s のサーバー: %2$s</string>
     <string name="core_netsplit_word">ネットスプリット</string>
     <string name="core_netjoin_word">ネットジョイン</string>
 

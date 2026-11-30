@@ -213,6 +213,8 @@
     <string name="setting_swipe_to_reply_desc">Deslizar un mensaje hacia el lado inicia una respuesta. Desactivado por defecto para que al desplazarte no empieces una sin querer; Responder siempre está en las acciones del mensaje.</string>
     <string name="setting_reply_names_nick">Nombrar a quién respondes</string>
     <string name="setting_reply_names_nick_desc">Las respuestas son una función de IRCv3: los clientes que las admiten muestran la tuya como respuesta y los demás solo la línea. En un canal, una respuesta empieza con el nick al que responde, como \"alice: \", para que todos vean a quién va.</string>
+    <string name="setting_reply_quote_untagged">Citar el mensaje donde no se admiten respuestas</string>
+    <string name="setting_reply_quote_untagged_desc">Desactivado de forma predeterminada. En un servidor que no puede enlazar una respuesta a su mensaje, lo que envías empieza con el inicio de ese mensaje, como «alice: (are you around…) - yes», para que los demás sepan a qué respondes. Desactivado, se envía tal como lo escribiste, tras el apodo si Nombrar a quién respondes está activado.</string>
     <string name="key_group">Atajos de teclado</string>
     <string name="key_buffer_numbers">Las teclas numéricas van a los búferes 1 a 20 con</string>
     <string name="key_review_numbers">Las teclas numéricas leen los últimos 1 a 10 mensajes con</string>
@@ -1831,6 +1833,8 @@
     <string name="core_nick_erroneous_give_up">El servidor tampoco acepta el nick %1$s. Cambia el nick en los ajustes de esta red.</string>
     <string name="core_nick_taken">El nick %1$s ya está en uso.</string>
     <string name="core_netsplit">%1$s%2$s — %3$s afectados</string>
+    <string name="core_whois_is">%1$s es %2$s</string>
+    <string name="core_whois_using">%1$s usa %2$s</string>
     <string name="core_netsplit_word">División de red</string>
     <string name="core_netjoin_word">Reunión de red</string>
 

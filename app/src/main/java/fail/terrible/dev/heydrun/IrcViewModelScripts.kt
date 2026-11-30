@@ -491,7 +491,8 @@ fun IrcViewModel.scriptSpeak(text: String, interrupt: Boolean) {
     val s = _state.value.settings
     if (!s.scriptsCanSpeak || dndActive() || !AppVisibility.isForeground) return
     if (!scriptSpeechAllowed(System.currentTimeMillis())) return
-    val line = stripIrcFormatting(text).take(500)
+    // A script's line is cut at 500 characters, with "…" so the cut is heard.
+    val line = fail.terrible.dev.heydrun.ui.shortened(stripIrcFormatting(text), 500)
     android.os.Handler(android.os.Looper.getMainLooper()).post {
         if (interrupt) stopSpeaking()
         speakNow(line)

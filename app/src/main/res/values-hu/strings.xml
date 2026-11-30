@@ -213,6 +213,8 @@
     <string name="setting_swipe_to_reply_desc">Egy üzenet oldalra húzása választ indít. Alapból ki van kapcsolva, hogy görgetéskor ne induljon véletlenül; a Válasz mindig ott van az üzenet műveleteiben.</string>
     <string name="setting_reply_names_nick">Annak megnevezése, akinek válaszolsz</string>
     <string name="setting_reply_names_nick_desc">A válaszok IRCv3-funkciók: az ezt támogató kliensek válaszként mutatják a tiédet, a többiek csak a sort. Csatornán a válasz annak a nevével kezdődik, akinek szól, például \"alice: \", hogy mindenki lássa, kinek szól.</string>
+    <string name="setting_reply_quote_untagged">Az üzenet idézése, ahol a válasz nem támogatott</string>
+    <string name="setting_reply_quote_untagged_desc">Alapból ki. Olyan szerveren, amely nem tudja a választ az üzenethez kötni, amit küldesz, az üzenet elejével kezdődik, például „alice: (are you around…) - yes”, hogy mások lássák, mire válaszolsz. Kikapcsolva úgy megy el, ahogy begépelted, a becenév után, ha a „Nevezd meg, kinek válaszolsz” be van kapcsolva.</string>
     <string name="key_group">Billentyűparancsok</string>
     <string name="key_buffer_numbers">A számbillentyűk az 1–20. pufferre ugranak ezzel:</string>
     <string name="key_review_numbers">A számbillentyűk az utolsó 1–10 üzenetet olvassák ezzel:</string>
@@ -1831,6 +1833,8 @@
     <string name="core_nick_erroneous_give_up">A szerver a(z) %1$s nicknevet sem fogadja el. Módosítsd a nicknevet a hálózat beállításaiban.</string>
     <string name="core_nick_taken">A(z) %1$s nicknév már foglalt.</string>
     <string name="core_netsplit">%1$s%2$s — érintett: %3$s</string>
+    <string name="core_whois_is">%1$s: %2$s</string>
+    <string name="core_whois_using">%1$s szervere: %2$s</string>
     <string name="core_netsplit_word">Hálózati szakadás</string>
     <string name="core_netjoin_word">Hálózati újracsatlakozás</string>
 

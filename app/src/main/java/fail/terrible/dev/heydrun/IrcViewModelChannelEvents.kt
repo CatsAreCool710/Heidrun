@@ -373,7 +373,13 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
                 val st1 = _state.value
                 removeNickFromChannel(netId, chanKey, ev.nick)
                 if (!isMe) forgetAwayIfUnseen(netId, ev.nick)
-                val updated = rebuildNicklist(netId, chanKey)
+                // Leaving yourself empties the list, as being kicked does: no one in it is seen
+                // from here any more, so their quits and nick changes aren't shown in it.
+                if (isMe) {
+                    chanNickCase[chanKey] = mutableMapOf()
+                    chanNickStatus[chanKey] = mutableMapOf()
+                }
+                val updated = if (isMe) emptyList() else rebuildNicklist(netId, chanKey)
                 // Clear any pending typing indicator for the parted nick,
                 // and cancel the expiry coroutine so it doesn't linger for 30 s.
                 val bufAfterPart = st1.buffers[chanKey]

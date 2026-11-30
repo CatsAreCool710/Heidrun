@@ -22,6 +22,7 @@ package fail.terrible.dev.heydrun
 import android.content.Context
 import android.media.AudioAttributes
 import android.media.SoundPool
+import androidx.annotation.VisibleForTesting
 import java.util.concurrent.ConcurrentHashMap
 
 /**
@@ -92,7 +93,9 @@ enum class AppSound(val res: Int, val toggle: String, val labelRes: Int) {
  * rather than played later than that.
  */
 internal class AppSounds(context: Context, stream: AppSoundStream) {
-    private val pool = SoundPool.Builder()
+    /** Visible to tests, which hear what was played through it. */
+    @VisibleForTesting
+    internal val pool = SoundPool.Builder()
         .setMaxStreams(4)
         .setAudioAttributes(
             AudioAttributes.Builder()

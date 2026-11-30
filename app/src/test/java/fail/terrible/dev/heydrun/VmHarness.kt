@@ -1,0 +1,175 @@
+/*
+* Heydrun, an accessible IRC client for Android, based on HexDroid
+* Copyright (C) 2026 Heydrun contributors
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*
+* You should have received a copy of the GNU General Public License
+* along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+package fail.terrible.dev.heydrun
+
+import android.app.Application
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
+import android.os.Looper
+import android.view.accessibility.AccessibilityEvent
+import android.view.accessibility.AccessibilityManager
+import androidx.test.core.app.ApplicationProvider
+import fail.terrible.dev.heydrun.data.NetworkProfile
+import fail.terrible.dev.heydrun.data.SettingsRepository
+import kotlinx.coroutines.runBlocking
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.shadows.ShadowNetworkCapabilities
+
+/**
+ * The real view model, on Robolectric, connected to a [FakeIrcServer]: what the server says goes
+ * through the whole app, and the test reads the state the screens would show. The main looper is
+ * run while waiting, as the app's main thread would run it.
+ */
+internal class VmHarness(
+    caps: String = "echo-message",
+    welcome: List<String> = DEFAULT_WELCOME,
+    /** Settings to start with, before connecting. */
+    settings: UiSettings.() -> UiSettings = { this },
+    profile: NetworkProfile.() -> NetworkProfile = { this },
+) {
+    val server = FakeIrcServer(caps, welcome)
+    val ctx: Application = ApplicationProvider.getApplicationContext()
+    val repo = SettingsRepository(ctx)
+    val vm = IrcViewModel(repo, ctx)
+    val netId = "test"
+
+    init {
+        online(ctx)
+        // Heydrun on screen, with a screen reader on, so what it reads is announced.
+        AppVisibility.isForeground = true
+        AppVisibility.isActivityStarted = true
+        shadowOf(ctx.getSystemService(AccessibilityManager::class.java)).setEnabled(true)
+        val net = NetworkProfile(
+            id = netId, name = "Test", host = "127.0.0.1", port = server.port,
+            useTls = false, allowInsecurePlaintext = true, allowInvalidCerts = false,
+            nick = "me", altNick = null, username = "u", realname = "r",
+            saslEnabled = false, saslMechanism = SaslMechanism.PLAIN, caps = CapPrefs(), autoJoin = emptyList(),
+            autoClientCert = false,
+        ).profile()
+        suspending { repo.upsertNetwork(net) }
+        waitFor { vm.state.value.settingsLoaded && vm.state.value.networks.any { it.id == netId } }
+        // From the defaults: the store lasts the whole run, so an earlier test's settings are in it.
+        vm.updateSettings { UiSettings().settings() }
+        vm.connectNetwork(netId)
+        waitFor { vm.state.value.connections[netId]?.connected == true }
+        soundsLoaded()
+    }
+
+    /** The sound player, with every sound loaded, as Robolectric never finishes loading one itself. */
+    private fun soundsLoaded() {
+        val pool = shadowOf(vm.appSoundsFor(vm.state.value.settings.appSoundStream).pool)
+        for (sound in AppSound.entries) pool.notifyResourceLoaded(sound.res, true)
+    }
+
+    /** True when [sound] has played since the last [clearSounds]. */
+    fun played(sound: AppSound): Boolean =
+        shadowOf(vm.appSoundsFor(vm.state.value.settings.appSoundStream).pool).wasResourcePlayed(sound.res)
+
+    fun clearSounds() = shadowOf(vm.appSoundsFor(vm.state.value.settings.appSoundStream).pool).clearPlayed()
+
+    private var speechSeen = 0
+
+    /** What was read aloud since the last call. */
+    fun newSpeech(): List<String> {
+        val all = shadowOf(ctx.getSystemService(AccessibilityManager::class.java)).sentAccessibilityEvents
+            .filter { it.eventType == AccessibilityEvent.TYPE_ANNOUNCEMENT }
+            .map { it.text.joinToString(" ") }
+        return all.drop(speechSeen).also { speechSeen = all.size }
+    }
+
+    /** Opens [name] on screen, as tapping it would. */
+    fun look(name: String) {
+        val key = vm.bufKey(netId, name)
+        vm.openBuffer(key)
+        waitFor { vm.state.value.selectedBuffer == key && vm.state.value.screen == AppScreen.CHAT }
+    }
+
+    /**
+     * Robolectric's network carries nothing, and the app waits for one with internet. A VPN, as
+     * the app doesn't pin its connection to one, so it reaches the server by plain Java.
+     */
+    private fun online(ctx: Application) {
+        val cm = ctx.getSystemService(ConnectivityManager::class.java)
+        val caps = ShadowNetworkCapabilities.newInstance()
+        shadowOf(caps).addTransportType(NetworkCapabilities.TRANSPORT_VPN)
+        for (c in listOf(NetworkCapabilities.NET_CAPABILITY_INTERNET, NetworkCapabilities.NET_CAPABILITY_VALIDATED, NetworkCapabilities.NET_CAPABILITY_NOT_METERED)) {
+            shadowOf(caps).addCapability(c)
+        }
+        shadowOf(cm).setNetworkCapabilities(cm.activeNetwork, caps)
+    }
+
+    /** Runs the main looper until [cond] holds. */
+    fun waitFor(timeoutMs: Long = TEST_TIMEOUT_MS, cond: () -> Boolean) {
+        val deadline = System.currentTimeMillis() + timeoutMs
+        while (true) {
+            // Android's clock moves with ours, so what the app schedules for later comes due.
+            shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofMillis(10))
+            if (cond()) return
+            check(System.currentTimeMillis() < deadline) { "timed out waiting; " + describe() }
+            Thread.sleep(5)
+        }
+    }
+
+    /**
+     * Runs [block] off the main thread, running the main looper meanwhile: the view model's own
+     * coroutines run there, and a write of ours may wait behind theirs.
+     */
+    fun <T> suspending(block: suspend () -> T): T {
+        val result = java.util.concurrent.atomic.AtomicReference<Result<T>?>(null)
+        kotlin.concurrent.thread(isDaemon = true) { result.set(runCatching { runBlocking { block() } }) }
+        waitFor { result.get() != null }
+        return result.get()!!.getOrThrow()
+    }
+
+    /** What the app looks like now, for a test that timed out. */
+    fun describe(): String {
+        val st = vm.state.value
+        return "connection=${st.connections[netId]} plaintextWarning=${st.plaintextWarningNetworkId} " +
+            "localNetworkWarning=${st.localNetworkWarningNetworkId} server=${lines("*server*").takeLast(10)} " +
+            "fromClient=${server.pending()}"
+    }
+
+    /** A line from the server, then everything it set off on the main thread. */
+    fun hear(line: String) {
+        server.send(line)
+        // A NOTICE after it, waited for, so everything before it has been handled.
+        val marker = "sync-${System.nanoTime()}"
+        server.send(":srv NOTICE me :$marker")
+        waitFor { vm.state.value.buffers.values.any { b -> b.messages.any { marker in it.text } } }
+    }
+
+    fun buffer(name: String): UiBuffer? = vm.state.value.buffers[vm.bufKey(netId, name)]
+
+    /** The text of each line in [name], formatting and markers as shown. */
+    fun lines(name: String): List<String> = buffer(name)?.messages?.map { it.text }.orEmpty()
+
+    /** Joins [channel], as the server says we did. */
+    fun join(channel: String, vararg others: String) {
+        hear(":me!u@h JOIN $channel")
+        if (others.isNotEmpty()) hear(":srv 353 me = $channel :me ${others.joinToString(" ")}")
+    }
+
+
+    fun close() {
+        runCatching { vm.disconnectNetwork(netId) }
+        server.close()
+        AppVisibility.isForeground = false
+        AppVisibility.isActivityStarted = false
+    }
+}

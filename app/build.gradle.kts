@@ -148,6 +148,11 @@ android {
             signingConfig = if (signingRequested) signingConfigs.getByName("release") else null
         }
     }
+    testOptions {
+        // Robolectric reads the app's own strings and resources.
+        unitTests.isIncludeAndroidResources = true
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
@@ -218,6 +223,10 @@ dependencies {
     // The real org.json for unit tests: Android's own is a stub there that throws, so code that
     // saves or reads JSON can be tested. Same API as the platform's.
     testImplementation("org.json:json:20250517")
+    // Runs Android code on the JVM, so tests can drive the whole view model against a fake IRC
+    // server. Tests only: none of it ships in the app.
+    testImplementation(libs.robolectric)
+    testImplementation(libs.androidx.test.core)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(platform(libs.androidx.compose.bom))

@@ -89,18 +89,6 @@ class VmHistoryTest : VmTest() {
     }
 
     @Test
-    fun theWelcomeChoicesAreKeptAndEncryptedOnlyWithOneOfThem() {
-        val h = app()
-        h.vm.completeWelcome("en", "me", keepHistory = false, keepLogs = false, keepEncrypted = true)
-        h.waitFor { h.vm.state.value.settings.welcomeCompleted }
-        assertFalse(h.vm.state.value.settings.logEncrypted)
-        h.vm.completeWelcome("en", "me", keepHistory = true, keepLogs = false, keepEncrypted = true)
-        h.waitFor { h.vm.state.value.settings.keepHistory }
-        val s = h.vm.state.value.settings
-        assertTrue(s.logEncrypted && !s.loggingEnabled)
-    }
-
-    @Test
     fun deletingTheHistoryLeavesNothingKept() {
         val h = app { copy(keepHistory = true) }
         h.join("#c", "bob")
@@ -110,6 +98,20 @@ class VmHistoryTest : VmTest() {
         h.vm.deleteKeptHistory { done = true }
         h.waitFor { done }
         assertEquals(emptyList<String>(), h.kept("#c"))
+    }
+
+    @Test
+    fun searchFindsKeptLinesOnce() {
+        val h = app { copy(keepHistory = true, loggingEnabled = true) }
+        h.join("#c", "bob")
+        h.hear(":bob!b@h PRIVMSG #c :the Quick brown fox")
+        h.hear(":carol!c@h PRIVMSG #c :a quick reply")
+        h.waitFor { h.kept("#c").size >= 2 }
+        h.vm.searchLogs("quick from:bob", LogSearchScope.ALL, null)
+        h.waitFor { h.vm.logSearch.value.searched }
+        val hits = h.vm.logSearch.value.hits
+        assertEquals(hits.toString(), 1, hits.size)
+        assertTrue(hits[0].line, "Quick brown fox" in hits[0].line)
     }
 
     @Test

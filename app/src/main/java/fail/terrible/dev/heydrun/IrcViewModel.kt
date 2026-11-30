@@ -1156,11 +1156,21 @@ class IrcViewModel(
             val server = ArrayList<ServerSearch>()
             try {
                 server += startServerSearches(query, scope, bufferKey)
-                val (hits, more) = withContext(Dispatchers.IO) {
+                val (logHits, logMore) = withContext(Dispatchers.IO) {
                     runCatching {
                         logs.search(query, networkFilter, bufferFilter, folder, cancelled = { !job.isActive })
                     }.getOrDefault(emptyList<LogSearchHit>() to false)
                 }
+                // The kept history too, less what the logs found already.
+                val kept = if (!st.settings.keepHistory) emptyList() else searchKeptHistory(
+                    query,
+                    netId.takeIf { scope != LogSearchScope.ALL && it.isNotBlank() },
+                    bufName.takeIf { scope == LogSearchScope.BUFFER && it.isNotBlank() },
+                )
+                val inLogs = logHits.mapTo(HashSet()) { it.networkDir.lowercase() + "\u0000" + it.buffer.lowercase() + "\u0000" + it.line }
+                val keptNew = kept.filter { it.networkDir.lowercase() + "\u0000" + it.buffer.lowercase() + "\u0000" + it.line !in inLogs }
+                val hits = LogSearch.newestFirst(logHits + keptNew, 300)
+                val more = logMore || logHits.size + keptNew.size > 300
                 if (!job.isActive) return@launch
                 _logSearch.value = LogSearchState(
                     running = false, query = raw, hits = hits, truncated = more, searched = true,

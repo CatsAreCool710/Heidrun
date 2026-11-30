@@ -577,6 +577,27 @@ private fun IrcViewModel.loadOlderKept(key: String) {
     }
 }
 
+/**
+ * Lines of the kept history that match [query], as log search hits: on [netId] only and in
+ * [buffer] only when given. Narrowed by its longest word and sender, then matched as a log is.
+ */
+internal suspend fun IrcViewModel.searchKeptHistory(query: LogSearch.Query, netId: String?, buffer: String?, limit: Int = 300): List<LogSearchHit> {
+    val longest = query.terms.maxByOrNull { it.length }.orEmpty()
+    val found = runCatching {
+        withContext(historyLane) { history.search(longest, limit * 4, { 0L }, netId, buffer, sender = query.fromTyped) }
+    }.getOrDefault(emptyList())
+    val networks = _state.value.networks
+    return found.mapNotNull { f ->
+        val netName = networks.firstOrNull { it.id == f.netId }?.name ?: return@mapNotNull null
+        val m = f.line
+        val line = formatLogLine(m.timeMs, m.from, m.text, m.isAction)
+        if (!LogSearch.matches(query, line)) return@mapNotNull null
+        // The buffer as the logs name it, so the same line from both is seen as one.
+        val shownBuffer = LogSearch.bufferForFileName(logs.bufferFileName(f.buffer))
+        LogSearchHit(logs.networkDirName(netName), shownBuffer, 0, line, emptyList(), emptyList(), netId = f.netId, msgId = m.msgId)
+    }.take(limit)
+}
+
 /** True when [key] has older lines to offer: kept on the phone, or from a server that keeps them. */
 fun IrcViewModel.canLoadOlder(key: String?): Boolean {
     if (key == null) return false

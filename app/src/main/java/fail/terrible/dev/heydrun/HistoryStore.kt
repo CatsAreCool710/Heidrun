@@ -96,10 +96,11 @@ class HistoryStore(context: Context?, name: String? = FILE_NAME) {
             .asReversed()
     }
 
-    /** Lines of every buffer whose text contains [query], ignoring case, newest first. */
-    fun search(query: String, limit: Int, nextId: () -> Long, netId: String? = null, buffer: String? = null): List<Found> {
+    /** Lines of every buffer whose text contains [query], ignoring case, newest first; from [sender] only, with one. */
+    fun search(query: String, limit: Int, nextId: () -> Long, netId: String? = null, buffer: String? = null, sender: String? = null): List<Found> {
         val where = StringBuilder("text LIKE ? ESCAPE '\\'")
         val args = mutableListOf("%" + query.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%")
+        if (sender != null) { where.append(" AND sender = ? COLLATE NOCASE"); args.add(sender) }
         if (netId != null) { where.append(" AND net = ?"); args.add(netId) }
         if (buffer != null) { where.append(" AND buffer = ?"); args.add(buffer.lowercase()) }
         // LIKE ignores case for English letters only, so the text is checked again here for the rest.

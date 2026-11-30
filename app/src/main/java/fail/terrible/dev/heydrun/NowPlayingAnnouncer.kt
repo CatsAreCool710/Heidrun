@@ -85,6 +85,49 @@ private class NowPlayingWatcher(private val ctx: Context) {
 }
 
 /**
+ * When what's playing is said, kept apart from the player so it can be tested: a track is said
+ * once it has played [afterMs], so one skipped past isn't; never the same one twice running nor
+ * while paused; and in each buffer at most once every [everyMs].
+ */
+internal class NowPlayingGate {
+    /** What to do now: nothing, look again at [at] (elapsed time), or say it in [to]. */
+    sealed interface Step {
+        object Nothing : Step
+        data class WaitUntil(val at: Long) : Step
+        data class Announce(val to: List<String>) : Step
+    }
+
+    private var candidate: String? = null
+    private var since = 0L
+    private var lastKey: String? = null
+    private val lastAt = HashMap<String, Long>()
+
+    /** Nothing is waiting: no buffer announces, or what's playing can't be read. */
+    fun reset() { candidate = null }
+
+    /**
+     * What to do about track [key] (null when nothing plays), [playing] or paused, for the
+     * buffers [targets], at elapsed time [now].
+     */
+    fun step(key: String?, playing: Boolean, targets: List<String>, now: Long, afterMs: Long, everyMs: Long): Step {
+        if (key == null || !playing) {
+            candidate = null
+            return Step.Nothing
+        }
+        if (key != candidate) {
+            candidate = key
+            since = now
+        }
+        if (key == lastKey) return Step.Nothing
+        if (now - since < afterMs) return Step.WaitUntil(since + afterMs)
+        lastKey = key
+        val to = targets.filter { now - (lastAt[it] ?: Long.MIN_VALUE / 2) >= everyMs }
+        to.forEach { lastAt[it] = now }
+        return Step.Announce(to)
+    }
+}
+
+/**
  * Says what's playing in the buffers set to: through the /np template, when a track has played
  * for [UiSettings.npAnnounceAfterSec], so one skipped past isn't, never the same track twice
  * running nor while paused, and in each buffer at most once every [UiSettings.npAnnounceEveryMin]
@@ -94,10 +137,7 @@ private class NowPlayingWatcher(private val ctx: Context) {
  */
 internal fun IrcViewModel.startNowPlayingAnnouncer() = viewModelScope.launch(Dispatchers.Default) {
     val watcher = NowPlayingWatcher(appContext)
-    var candidate: String? = null
-    var since = 0L
-    var lastKey: String? = null
-    val lastAt = HashMap<String, Long>()
+    val gate = NowPlayingGate()
     // When the track being waited on will have played long enough; null when none is.
     var dueAt: Long? = null
     watcher.attach()
@@ -112,37 +152,28 @@ internal fun IrcViewModel.startNowPlayingAnnouncer() = viewModelScope.launch(Dis
             channelPrefsFor(key).announceNowPlaying && runtimes[splitKey(key).first]?.client?.registered == true
         }
         if (targets.isEmpty() || !NowPlayingReader.hasAccess(appContext)) {
-            candidate = null
+            gate.reset()
             continue
         }
         val np = runCatching { NowPlayingReader.current(appContext) }.getOrNull()
-        if (np == null || !np.playing) {
-            candidate = null
-            continue
-        }
-        val now = SystemClock.elapsedRealtime()
-        if (np.key != candidate) {
-            candidate = np.key
-            since = now
-        }
-        if (np.key == lastKey) continue
-        val after = st.settings.npAnnounceAfterSec * 1000L
-        if (now - since < after) {
-            dueAt = since + after
-            continue
-        }
-        lastKey = np.key
-        val format = st.settings.nowPlayingFormat
-        val line = NowPlayingReader.line(format, np)
-        if (line.isBlank()) continue
-        val command = if (NowPlayingReader.isCommand(format)) line else "/say $line"
-        val every = st.settings.npAnnounceEveryMin.coerceAtLeast(0) * 60_000L
-        for (key in targets) {
-            if (now - (lastAt[key] ?: Long.MIN_VALUE / 2) < every) continue
-            lastAt[key] = now
-            withContext(Dispatchers.Main) {
-                runCatching { runInput(command, 1, key, fromUser = false, pasteConfirmed = true) }
+        val step = gate.step(
+            np?.key, np?.playing == true, targets, SystemClock.elapsedRealtime(),
+            afterMs = st.settings.npAnnounceAfterSec * 1000L,
+            everyMs = st.settings.npAnnounceEveryMin.coerceAtLeast(0) * 60_000L,
+        )
+        when (step) {
+            is NowPlayingGate.Step.WaitUntil -> dueAt = step.at
+            is NowPlayingGate.Step.Announce -> {
+                if (np == null) continue
+                val format = st.settings.nowPlayingFormat
+                val line = NowPlayingReader.line(format, np)
+                if (line.isBlank()) continue
+                val command = if (NowPlayingReader.isCommand(format)) line else "/say $line"
+                for (key in step.to) withContext(Dispatchers.Main) {
+                    runCatching { runInput(command, 1, key, fromUser = false, pasteConfirmed = true) }
+                }
             }
+            NowPlayingGate.Step.Nothing -> Unit
         }
     }
 }

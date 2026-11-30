@@ -354,6 +354,7 @@
     <string name="sysinfo_part_gles">OpenGL ES と Vulkan</string>
     <string name="sysinfo_part_display">解像度、リフレッシュレート、密度</string>
     <string name="sysinfo_part_screen">画面サイズ、HDR、ダークモード、文字サイズ</string>
+    <string name="sysinfo_part_screens">画面の数とそれぞれのサイズ</string>
     <string name="sysinfo_part_fold">折りたたみ、開いているか閉じているか</string>
     <string name="sysinfo_part_hardware">ブランド、ボード、ハードウェア</string>
     <string name="sysinfo_part_features">NFC、指紋、UWB などのハードウェア</string>

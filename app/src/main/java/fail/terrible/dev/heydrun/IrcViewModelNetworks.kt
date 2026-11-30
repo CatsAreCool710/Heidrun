@@ -283,6 +283,7 @@ internal val SYSINFO_PART_LIST = listOf(
     SysinfoPart("gles", R.string.sysinfo_part_gles),
     SysinfoPart("display", R.string.sysinfo_part_display),
     SysinfoPart("screen", R.string.sysinfo_part_screen),
+    SysinfoPart("screens", R.string.sysinfo_part_screens),
     SysinfoPart("fold", R.string.sysinfo_part_fold),
     SysinfoPart("hardware", R.string.sysinfo_part_hardware),
     SysinfoPart("features", R.string.sysinfo_part_features),
@@ -354,7 +355,7 @@ internal fun IrcViewModel.sysInfoPart(key: String): String? = runCatching {
 /** How each part beyond the usual ones is labelled in the line sent. */
 private val SYSINFO_LABELS = mapOf(
     "batteryhealth" to "Battery health", "power" to "Power", "chip" to "Chip", "cpufreq" to "CPU speed",
-    "gles" to "Graphics APIs", "display" to "Display", "screen" to "Screen", "fold" to "Fold",
+    "gles" to "Graphics APIs", "display" to "Display", "screen" to "Screen", "screens" to "Screens", "fold" to "Fold",
     "hardware" to "Hardware", "features" to "Has", "sensors" to "Sensors", "software" to "Software",
     "sleep" to "Since restart", "network" to "Network", "netdetail" to "Connection",
     "screenreader" to "Screen reader", "accessibility" to "Accessibility", "heydrun" to "Heydrun",
@@ -432,6 +433,7 @@ internal fun IrcViewModel.sysinfoValue(key: String): String? = runCatching {
             val size = "display size ${kotlin.math.round(metrics.densityDpi * 100.0 / android.util.DisplayMetrics.DENSITY_DEVICE_STABLE).toInt()}%"
             listOfNotNull(inches, hdr, dark, font, size).joinToString(", ")
         }
+        "screens" -> screensInfo()
         "fold" -> foldState()
         "hardware" -> listOfNotNull(
             Build.BRAND.takeIf { it.isNotBlank() }?.let { "brand $it" },
@@ -502,6 +504,36 @@ internal fun IrcViewModel.sysinfoValue(key: String): String? = runCatching {
  * Whether the phone folds, and how it's folded now, from its hinge angle; null on a phone that
  * doesn't fold. The angle comes from a sensor read for at most half a second, off the main thread.
  */
+/**
+ * How many screens, and each one's size, resolution and top refresh rate, and whether it's off.
+ * From Android 16 QPR2, every built-in screen, the one that's off too, as a flip phone's cover
+ * screen while it's open; before, the screens that are on. External ones are counted too.
+ */
+@Suppress("DEPRECATION") // getRealMetrics: its dpi is the screen's own, as WindowMetrics doesn't give.
+private fun IrcViewModel.screensInfo(): String? {
+    val dm = appContext.getSystemService(android.hardware.display.DisplayManager::class.java) ?: return null
+    // DisplayManager.DISPLAY_CATEGORY_BUILT_IN_DISPLAYS, by its value: earlier Android lists none for it.
+    val builtIn = runCatching { dm.getDisplays("android.hardware.display.category.BUILT_IN_DISPLAYS").toList() }
+        .getOrDefault(emptyList())
+    val builtInIds = builtIn.map { it.displayId }.toSet()
+    val screens = (builtIn + dm.displays.toList()).distinctBy { it.displayId }
+    if (screens.isEmpty()) return null
+    val each = screens.map { d ->
+        val mode = d.mode
+        val m = android.util.DisplayMetrics().also { d.getRealMetrics(it) }
+        val inches = if (m.xdpi > 0 && m.ydpi > 0) {
+            val w = mode.physicalWidth / m.xdpi.toDouble()
+            val h = mode.physicalHeight / m.ydpi.toDouble()
+            String.format(Locale.US, "%.1f inches", kotlin.math.sqrt(w * w + h * h))
+        } else null
+        val hz = d.supportedModes.maxOfOrNull { it.refreshRate }?.let { "up to ${kotlin.math.round(it).toInt()} Hz" }
+        val off = if (d.state == android.view.Display.STATE_OFF) "off" else null
+        val external = if (builtIn.isNotEmpty() && d.displayId !in builtInIds) "external" else null
+        listOfNotNull(external, inches, "${mode.physicalWidth}x${mode.physicalHeight}", hz, off).joinToString(", ")
+    }
+    return (if (screens.size == 1) "1 screen: " else "${screens.size} screens: ") + each.joinToString("; ")
+}
+
 private fun IrcViewModel.foldState(): String? {
     if (!appContext.packageManager.hasSystemFeature(android.content.pm.PackageManager.FEATURE_SENSOR_HINGE_ANGLE)) return null
     if (android.os.Looper.myLooper() == android.os.Looper.getMainLooper()) return "foldable"

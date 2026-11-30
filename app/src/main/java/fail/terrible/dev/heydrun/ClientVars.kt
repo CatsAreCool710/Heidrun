@@ -29,7 +29,7 @@ internal val CLIENT_VAR_NAMES = listOf(
     "manufacturer", "model", "device", "sdk", "soc", "cpu", "gpu", "memory", "storage",
     "resolution", "refresh", "locale", "kernel", "patch", "battery", "uptime", "network", "screenreader",
     // As /sysinfo's parts give them.
-    "graphics", "batteryhealth", "power", "chip", "cpufreq", "gles", "display", "screen", "fold", "hardware", "features",
+    "graphics", "batteryhealth", "power", "chip", "cpufreq", "gles", "display", "screen", "screens", "fold", "hardware", "features",
     "sensors", "software", "sleep", "netdetail", "accessibility", "heydrun", "automation", "services", "build", "baseband",
     "timezone", "carrier", "addresses",
     // What's playing, as /np has it.

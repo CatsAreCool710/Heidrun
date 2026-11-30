@@ -354,6 +354,7 @@
     <string name="sysinfo_part_gles">OpenGL ES et Vulkan</string>
     <string name="sysinfo_part_display">Résolution, fréquence et densité</string>
     <string name="sysinfo_part_screen">Taille d\'écran, HDR, mode sombre et taille du texte</string>
+    <string name="sysinfo_part_screens">Nombre d\'écrans et taille de chacun</string>
     <string name="sysinfo_part_fold">Pliable, ouvert ou plié</string>
     <string name="sysinfo_part_hardware">Marque, carte et matériel</string>
     <string name="sysinfo_part_features">NFC, empreinte, UWB et autre matériel</string>

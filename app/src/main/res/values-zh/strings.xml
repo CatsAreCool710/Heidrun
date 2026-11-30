@@ -354,6 +354,7 @@
     <string name="sysinfo_part_gles">OpenGL ES 和 Vulkan</string>
     <string name="sysinfo_part_display">分辨率、刷新率和密度</string>
     <string name="sysinfo_part_screen">屏幕尺寸、HDR、深色模式和文字大小</string>
+    <string name="sysinfo_part_screens">屏幕数量及各自尺寸</string>
     <string name="sysinfo_part_fold">折叠屏，展开或合上</string>
     <string name="sysinfo_part_hardware">品牌、主板和硬件</string>
     <string name="sysinfo_part_features">NFC、指纹、UWB 等硬件</string>

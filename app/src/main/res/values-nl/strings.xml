@@ -354,6 +354,7 @@
     <string name="sysinfo_part_gles">OpenGL ES en Vulkan</string>
     <string name="sysinfo_part_display">Resolutie, verversingssnelheid en dichtheid</string>
     <string name="sysinfo_part_screen">Schermgrootte, HDR, donkere modus en tekstgrootte</string>
+    <string name="sysinfo_part_screens">Aantal schermen en de grootte van elk</string>
     <string name="sysinfo_part_fold">Vouwbaar, open of dicht</string>
     <string name="sysinfo_part_hardware">Merk, bord en hardware</string>
     <string name="sysinfo_part_features">NFC, vingerafdruk, UWB en andere hardware</string>

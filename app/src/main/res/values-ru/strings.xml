@@ -354,6 +354,7 @@
     <string name="sysinfo_part_gles">OpenGL ES и Vulkan</string>
     <string name="sysinfo_part_display">Разрешение, частота и плотность</string>
     <string name="sysinfo_part_screen">Размер экрана, HDR, тёмная тема и размер текста</string>
+    <string name="sysinfo_part_screens">Число экранов и размер каждого</string>
     <string name="sysinfo_part_fold">Складной, открыт или сложен</string>
     <string name="sysinfo_part_hardware">Бренд, плата и оборудование</string>
     <string name="sysinfo_part_features">NFC, отпечаток, UWB и другое оборудование</string>

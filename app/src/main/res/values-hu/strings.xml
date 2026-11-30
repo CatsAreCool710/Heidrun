@@ -354,6 +354,7 @@
     <string name="sysinfo_part_gles">OpenGL ES és Vulkan</string>
     <string name="sysinfo_part_display">Felbontás, frissítési gyakoriság és sűrűség</string>
     <string name="sysinfo_part_screen">Képernyőméret, HDR, sötét mód és szövegméret</string>
+    <string name="sysinfo_part_screens">Képernyők száma és mérete</string>
     <string name="sysinfo_part_fold">Hajtható, nyitva vagy összecsukva</string>
     <string name="sysinfo_part_hardware">Márka, alaplap és hardver</string>
     <string name="sysinfo_part_features">NFC, ujjlenyomat, UWB és egyéb hardver</string>

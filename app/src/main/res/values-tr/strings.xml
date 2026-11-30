@@ -354,6 +354,7 @@
     <string name="sysinfo_part_gles">OpenGL ES ve Vulkan</string>
     <string name="sysinfo_part_display">Çözünürlük, yenileme hızı ve yoğunluk</string>
     <string name="sysinfo_part_screen">Ekran boyutu, HDR, karanlık mod ve yazı boyutu</string>
+    <string name="sysinfo_part_screens">Ekran sayısı ve her birinin boyutu</string>
     <string name="sysinfo_part_fold">Katlanabilir, açık ya da kapalı</string>
     <string name="sysinfo_part_hardware">Marka, kart ve donanım</string>
     <string name="sysinfo_part_features">NFC, parmak izi, UWB ve diğer donanım</string>

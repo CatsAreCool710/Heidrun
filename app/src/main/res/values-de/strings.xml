@@ -354,6 +354,7 @@
     <string name="sysinfo_part_gles">OpenGL ES und Vulkan</string>
     <string name="sysinfo_part_display">Auflösung, Bildrate und Pixeldichte</string>
     <string name="sysinfo_part_screen">Bildschirmgröße, HDR, dunkler Modus und Textgröße</string>
+    <string name="sysinfo_part_screens">Anzahl der Bildschirme und ihre Größen</string>
     <string name="sysinfo_part_fold">Faltbar, offen oder zugeklappt</string>
     <string name="sysinfo_part_hardware">Marke, Platine und Hardware</string>
     <string name="sysinfo_part_features">NFC, Fingerabdruck, UWB und andere Hardware</string>

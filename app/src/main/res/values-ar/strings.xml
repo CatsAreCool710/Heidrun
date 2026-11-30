@@ -354,6 +354,7 @@
     <string name="sysinfo_part_gles">OpenGL ES وVulkan</string>
     <string name="sysinfo_part_display">الدقة ومعدل التحديث والكثافة</string>
     <string name="sysinfo_part_screen">حجم الشاشة وHDR والوضع الداكن وحجم النص</string>
+    <string name="sysinfo_part_screens">عدد الشاشات وحجم كل منها</string>
     <string name="sysinfo_part_fold">الطي، مفتوح أو مطوي</string>
     <string name="sysinfo_part_hardware">العلامة واللوحة والعتاد</string>
     <string name="sysinfo_part_features">NFC والبصمة وUWB وعتاد آخر</string>

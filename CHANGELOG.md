@@ -8,6 +8,7 @@ All notable changes to Heydrun are documented here, including HexDroid's history
 - Caps Lock check, on by default: after a message sent all in capitals, Heydrun asks whether Caps Lock is on.
 
 ### IRC
+- /sysinfo's Screens part, and $screens: how many screens and each one's size, resolution and top refresh rate, and whether it's off; from Android 16 QPR2, a flip or fold phone's other screen too, while it's off. No permission needed.
 - /np has more of what's playing: album artist, genre, year, track and disc number, composer, show, length, position, time left and progress, playing or paused, speed, where it's heard, volume, and a Spotify or YouTube link; one the player doesn't give leaves no empty brackets. Each is a variable too.
 - Announce what's playing, per buffer, in its settings or with /np auto, as AMIP does: what's playing is said there when the track changes, once it has played a while, never twice running or while paused, and at most once every few minutes, as set in Settings, IRC.
 - BitlBee: typing works both ways with your IM contacts, as BitlBee's own TYPING messages, once `typing_notice` is on in BitlBee, directly or through ZNC; and `/bitlbee <command>` sends to its root, with its commands suggested as you type.

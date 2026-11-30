@@ -354,6 +354,7 @@
     <string name="sysinfo_part_gles">OpenGL ES와 Vulkan</string>
     <string name="sysinfo_part_display">해상도, 주사율, 밀도</string>
     <string name="sysinfo_part_screen">화면 크기, HDR, 다크 모드, 글자 크기</string>
+    <string name="sysinfo_part_screens">화면 수와 각 화면의 크기</string>
     <string name="sysinfo_part_fold">폴더블, 펼침 또는 접힘</string>
     <string name="sysinfo_part_hardware">브랜드, 보드, 하드웨어</string>
     <string name="sysinfo_part_features">NFC, 지문, UWB 등 하드웨어</string>

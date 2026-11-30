@@ -61,6 +61,16 @@ internal fun IrcViewModel.noteSpeech(how: String, text: String) {
 
 private const val MAX_SPEECH_NOTES = 20
 
+/** Notes a sound asked for, [sound], and what became of it, [outcome], for the debug report. */
+internal fun IrcViewModel.noteSound(sound: String, outcome: String) {
+    synchronized(soundNotes) {
+        soundNotes.addLast(IrcViewModel.SpeechNote(System.currentTimeMillis(), outcome, sound))
+        while (soundNotes.size > MAX_SOUND_NOTES) soundNotes.removeFirst()
+    }
+}
+
+private const val MAX_SOUND_NOTES = 30
+
 fun IrcViewModel.buildDebugInfo(parts: DebugParts): String {
     val st = _state.value
     val s = st.settings
@@ -114,6 +124,11 @@ fun IrcViewModel.buildDebugInfo(parts: DebugParts): String {
 
     out.appendLine()
     out.appendLine("Sounds: ${if (s.appSoundsEnabled) "on" else "off"}, ${s.appSoundStream}, volume ${(s.appSoundVolume * 100).toInt()}%, loaded ${soundsLoaded() ?: "not yet"}")
+    out.appendLine("  In the background: ${s.appSoundsInBackground}, keep alive ${s.keepAliveInBackground}, service running ${KeepAliveService.isRunning}, now ${backgroundSoundsOn()}")
+    // Each sound asked for lately, and what became of it: no words of anyone's, only its kind.
+    val sounds = synchronized(soundNotes) { soundNotes.toList() }
+    if (sounds.isEmpty()) out.appendLine("  None asked for since Heydrun started")
+    for (n in sounds) out.appendLine("  ${clock(n.timeMs)} ${n.text}: ${n.how}")
 
     val scripts = runCatching { scriptManager.list() }.getOrDefault(emptyList())
     out.appendLine()

@@ -76,6 +76,8 @@ class IrcViewModel(
     internal val recentErrors = ArrayDeque<DebugError>()
     /** What was read aloud lately and how, oldest first, for the debug report. Guarded by itself. */
     internal val speechNotes = ArrayDeque<SpeechNote>()
+    /** Sounds asked for lately, and whether each played or why not, for the debug report. Guarded by itself. */
+    internal val soundNotes = ArrayDeque<SpeechNote>()
     /** Each network's connections since Heydrun started, for the debug report. */
     internal val netHistory = java.util.concurrent.ConcurrentHashMap<String, NetHistory>()
 

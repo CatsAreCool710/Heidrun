@@ -31,6 +31,20 @@ class VmServerNoticesTest : VmTest() {
 
     private fun VmHarness.server() = lines("*server*")
 
+    /** UnrealIRCd 6's own form, as stormux sends it, with the connect and exit sounds turned on. */
+    @Test
+    fun unrealircdConnectsAndExitsSoundWhenTurnedOn() {
+        val h = app { copy(appSoundsEnabled = true, snoteSound = snoteSound + connectKey + ServerNoteKind.EXIT.key) }
+        h.look("*server*")
+        h.clearSounds()
+        h.hear(":yggdrasil.stormux.org NOTICE me :connect.LOCAL_CLIENT_CONNECT [info] Client connecting: Miss_Goat_ (Miss_Goat@208-107-83-91-dynamic.midco.net) [208.107.83.91] [vhost: BlackOps-5372A010.midco.net] [class: clients] [reputation: 100]")
+        assertTrue(h.server().toString(), h.server().any { "Client connecting: Miss_Goat_" in it })
+        assertTrue("connect sound", h.played(AppSound.SNOTE_CONNECT))
+        h.clearSounds()
+        h.hear(":yggdrasil.stormux.org NOTICE me :connect.LOCAL_CLIENT_DISCONNECT [info] Client exiting: Caitybug (caitybug@74.244.91.242) [74.244.91.242] (Ping timeout: 180 seconds)")
+        assertTrue("exit sound", h.played(AppSound.SNOTE_EXIT))
+    }
+
     @Test
     fun connectingIsShownAndReadButNotSoundedToStartWith() {
         val h = app { copy(appSoundsEnabled = true) }

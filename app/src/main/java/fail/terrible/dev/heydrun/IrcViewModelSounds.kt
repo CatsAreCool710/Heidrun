@@ -47,14 +47,15 @@ internal fun IrcViewModel.playAppSound(sound: AppSound, detail: String? = null) 
     // In the background, only with Play sounds in the background on, and without vibrating:
     // notifications still vibrate as Android has them set.
     val inApp = AppVisibility.isForeground
-    if (!inApp && !backgroundSoundsOn()) return
+    if (!inApp && !backgroundSoundsOn()) return noteSound(sound.name, "not played: in the background without background sounds")
     captionSound(sound, detail)
     // Do not disturb: shown as a caption, but not sounded or felt.
-    if (dndHoldsSound(sound, detail)) return
+    if (dndHoldsSound(sound, detail)) return noteSound(sound.name, "not played: Do not disturb")
     // Sound and vibration each have their own switch per event.
     val withSound = s.appSoundsEnabled && sound.toggle !in s.appSoundsOff
     val withHaptic = inApp && s.appHapticsEnabled && sound.toggle !in s.appHapticsOff
-    if (!withSound && !withHaptic) return
+    if (!withSound && !withHaptic) return noteSound(sound.name, "not played: its sound and vibration are off")
+    noteSound(sound.name, if (withSound) "played" + (if (inApp) "" else " in the background") else "vibrated only")
     if (System.currentTimeMillis() < ownSoundQuietUntilMs && sound == AppSound.OWN_MESSAGE) return
     if (withSound) {
         val player = appSoundsFor(s.appSoundStream)

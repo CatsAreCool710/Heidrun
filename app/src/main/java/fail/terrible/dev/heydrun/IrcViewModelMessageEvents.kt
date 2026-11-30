@@ -589,8 +589,10 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
                 ev.fromUserHost?.let { nickServUserHost.putIfAbsent(netId, it) }
             }
             if (serviceSound == AppSound.IDENTIFY) maybeIdentifyAgain(netId, ev.fromUserHost)
+            if (ev.isServer && !isBouncerPseudo && snote == null) noteSound("server notice", "not recognised as a kind with a sound")
             if (snote != null) {
                 if (!replayedNotice) onServerNote(netId, snote)
+                else noteSound(snote.kind.sound.name, "not played: taken for a replay (server time ${ev.timeMs}, server now ${serverNowMs(netId)})")
             } else if (serviceSound != null) {
                 playAppSoundOnce(netId, serviceSound, ev.from)
             } else if (!replayedNotice && !personalNotice &&

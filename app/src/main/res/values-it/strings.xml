@@ -1954,7 +1954,7 @@
     <string name="vm_lastlog_newest">Le %1$d corrispondenze più recenti su %2$d:</string>
     <string name="vm_lastlog_start">Lastlog per %1$s:</string>
     <string name="vm_lastlog_end">Fine di lastlog</string>
-    <string name="vm_scrollback_usage">Uso: /scrollback goto &lt;14:05 | 2026-11-30 | 11-30 14:05&gt; | home | end | clear</string>
+    <string name="vm_scrollback_usage">Uso: /scrollback goto &lt;14:05 | 2026-11-30 | 11-30 14:05&gt; | home | end | older | clear</string>
     <string name="vm_scrollback_nothing">Da allora non c’è nulla di conservato in questa conversazione.</string>
     <string name="cmd_lastlog">Elenca qui le righe con il testo, da ciò che è caricato e conservato, come /lastlog di irssi</string>
     <string name="cmd_scrollback">Vai a un’ora o data di questa conversazione, all’inizio o alla fine, caricando ciò che è conservato</string>
@@ -3113,6 +3113,7 @@
     <string name="chat_history_load_older">Carica messaggi precedenti</string>
     <string name="chat_history_loading">Caricamento dei messaggi precedenti…</string>
     <string name="chat_history_loaded">Messaggi precedenti caricati</string>
+    <string name="chat_history_none_older">Nessun messaggio più vecchio</string>
     <string name="push_invite">%1$s ti ha invitato in %2$s</string>
     <string name="setting_webpush">Notifiche push</string>
     <string name="setting_webpush_desc">Consente ai server compatibili di consegnare i messaggi tramite un distributore push, così ricevi le notifiche senza tenere aperta una connessione.</string>

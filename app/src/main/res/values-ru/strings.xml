@@ -1954,7 +1954,7 @@
     <string name="vm_lastlog_newest">Последние %1$d из %2$d совпадений:</string>
     <string name="vm_lastlog_start">Lastlog для %1$s:</string>
     <string name="vm_lastlog_end">Конец lastlog</string>
-    <string name="vm_scrollback_usage">Использование: /scrollback goto &lt;14:05 | 2026-11-30 | 11-30 14:05&gt; | home | end | clear</string>
+    <string name="vm_scrollback_usage">Использование: /scrollback goto &lt;14:05 | 2026-11-30 | 11-30 14:05&gt; | home | end | older | clear</string>
     <string name="vm_scrollback_nothing">С того момента в этой беседе ничего не сохранено.</string>
     <string name="cmd_lastlog">Перечислить здесь строки с текстом из загруженного и сохранённого, как /lastlog в irssi</string>
     <string name="cmd_scrollback">Перейти к времени или дате в этой беседе, к началу или концу, загрузив сохранённое</string>
@@ -3113,6 +3113,7 @@
     <string name="chat_history_load_older">Загрузить старые сообщения</string>
     <string name="chat_history_loading">Загрузка старых сообщений…</string>
     <string name="chat_history_loaded">Старые сообщения загружены</string>
+    <string name="chat_history_none_older">Более старых сообщений нет</string>
     <string name="push_invite">%1$s пригласил вас в %2$s</string>
     <string name="setting_webpush">Push-уведомления</string>
     <string name="setting_webpush_desc">Позволяет серверам с поддержкой этой функции доставлять сообщения через push-распространитель, чтобы получать уведомления без постоянного соединения.</string>

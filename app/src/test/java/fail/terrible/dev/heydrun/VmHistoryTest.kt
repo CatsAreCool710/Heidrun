@@ -451,6 +451,21 @@ class VmHistoryTest : VmTest() {
     }
 
     @Test
+    fun olderLinesCanBeAskedForFromAnywhere() {
+        val h = app { copy(keepHistory = true, maxScrollbackLines = 100) }
+        val then = System.currentTimeMillis() - 3_600_000L
+        h.suspending {
+            withContext(h.vm.historyLane) {
+                for (i in 0 until 130) h.vm.history.add(h.netId, "#o", UiMessage(id = 0, timeMs = then + i * 1000L, from = "bob", text = "line $i"))
+            }
+        }
+        h.join("#o", "bob")
+        h.waitFor { h.lines("#o").contains("line 129") }
+        h.vm.sendInput("/sb older", h.vm.bufKey(h.netId, "#o"))
+        h.waitFor { h.lines("#o").contains("line 0") }
+    }
+
+    @Test
     fun commandResultsAndTheServerBufferAreNotKept() {
         val h = app { copy(keepHistory = true) }
         h.hear(":srv NOTICE me :server says hi")

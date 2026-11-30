@@ -1954,7 +1954,7 @@
     <string name="vm_lastlog_newest">De nieuwste %1$d van %2$d treffers:</string>
     <string name="vm_lastlog_start">Lastlog voor %1$s:</string>
     <string name="vm_lastlog_end">Einde van lastlog</string>
-    <string name="vm_scrollback_usage">Gebruik: /scrollback goto &lt;14:05 | 2026-11-30 | 11-30 14:05&gt; | home | end | clear</string>
+    <string name="vm_scrollback_usage">Gebruik: /scrollback goto &lt;14:05 | 2026-11-30 | 11-30 14:05&gt; | home | end | older | clear</string>
     <string name="vm_scrollback_nothing">Vanaf dan is er niets bewaard in dit gesprek.</string>
     <string name="cmd_lastlog">De regels hier met de tekst tonen, uit wat geladen en bewaard is, zoals irssi’s /lastlog</string>
     <string name="cmd_scrollback">Naar een tijd of datum in dit gesprek gaan, het begin of einde, en bewaarde laden</string>
@@ -3113,6 +3113,7 @@
     <string name="chat_history_load_older">Oudere berichten laden</string>
     <string name="chat_history_loading">Oudere berichten laden…</string>
     <string name="chat_history_loaded">Oudere berichten geladen</string>
+    <string name="chat_history_none_older">Geen oudere berichten</string>
     <string name="push_invite">%1$s heeft je uitgenodigd voor %2$s</string>
     <string name="setting_webpush">Pushmeldingen</string>
     <string name="setting_webpush_desc">Laat servers die dit ondersteunen berichten bezorgen via een pushdistributeur, zodat je meldingen krijgt zonder een verbinding open te houden.</string>

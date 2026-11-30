@@ -1954,7 +1954,7 @@
     <string name="vm_lastlog_newest">أحدث %1$d من %2$d نتيجة:</string>
     <string name="vm_lastlog_start">سجل آخر الأسطر لـ %1$s:</string>
     <string name="vm_lastlog_end">نهاية سجل آخر الأسطر</string>
-    <string name="vm_scrollback_usage">الاستخدام: ‎/scrollback goto &lt;14:05 | 2026-11-30 | 11-30 14:05&gt; | home | end | clear</string>
+    <string name="vm_scrollback_usage">الاستخدام: ‎/scrollback goto &lt;14:05 | 2026-11-30 | 11-30 14:05&gt; | home | end | older | clear</string>
     <string name="vm_scrollback_nothing">لا شيء محفوظ من ذلك الوقت في هذه المحادثة.</string>
     <string name="cmd_lastlog">سرد الأسطر هنا التي تحوي النص، مما حُمّل وحُفظ، مثل ‎/lastlog في irssi</string>
     <string name="cmd_scrollback">الانتقال إلى وقت أو تاريخ في هذه المحادثة أو بدايتها أو نهايتها مع تحميل المحفوظ</string>
@@ -3113,6 +3113,7 @@
     <string name="chat_history_load_older">تحميل الرسائل الأقدم</string>
     <string name="chat_history_loading">جارٍ تحميل الرسائل الأقدم…</string>
     <string name="chat_history_loaded">تم تحميل الرسائل الأقدم</string>
+    <string name="chat_history_none_older">لا توجد رسائل أقدم</string>
     <string name="push_invite">دعاك %1$s إلى %2$s</string>
     <string name="setting_webpush">الإشعارات الفورية</string>
     <string name="setting_webpush_desc">يتيح للخوادم التي تدعم ذلك تسليم الرسائل عبر موزّع إشعارات، فتصلك التنبيهات دون إبقاء اتصال مفتوح.</string>

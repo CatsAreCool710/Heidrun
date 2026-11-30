@@ -1954,7 +1954,7 @@
     <string name="vm_lastlog_newest">%2$d eşleşmeden en yeni %1$d tanesi:</string>
     <string name="vm_lastlog_start">%1$s için lastlog:</string>
     <string name="vm_lastlog_end">lastlog sonu</string>
-    <string name="vm_scrollback_usage">Kullanım: /scrollback goto &lt;14:05 | 2026-11-30 | 11-30 14:05&gt; | home | end | clear</string>
+    <string name="vm_scrollback_usage">Kullanım: /scrollback goto &lt;14:05 | 2026-11-30 | 11-30 14:05&gt; | home | end | older | clear</string>
     <string name="vm_scrollback_nothing">Bu konuşmada o andan itibaren saklanan bir şey yok.</string>
     <string name="cmd_lastlog">Metni içeren satırları yüklenen ve saklananlardan burada listele, irssi\'nin /lastlog\'u gibi</string>
     <string name="cmd_scrollback">Bu konuşmada bir saate, tarihe, başına ya da sonuna git, saklananı yükleyerek</string>
@@ -3113,6 +3113,7 @@
     <string name="chat_history_load_older">Daha eski iletileri yükle</string>
     <string name="chat_history_loading">Daha eski iletiler yükleniyor…</string>
     <string name="chat_history_loaded">Eski mesajlar yüklendi</string>
+    <string name="chat_history_none_older">Daha eski mesaj yok</string>
     <string name="push_invite">%1$s seni %2$s kanalına davet etti</string>
     <string name="setting_webpush">Anlık bildirimler</string>
     <string name="setting_webpush_desc">Destekleyen sunucuların iletileri bir anlık bildirim dağıtıcısı üzerinden göndermesine izin verir; böylece bağlantıyı açık tutmadan bildirim alırsın.</string>

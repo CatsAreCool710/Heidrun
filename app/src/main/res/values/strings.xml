@@ -1941,7 +1941,7 @@
     <string name="vm_lastlog_newest">The newest %1$d of %2$d matches:</string>
     <string name="vm_lastlog_start">Lastlog for %1$s:</string>
     <string name="vm_lastlog_end">End of lastlog</string>
-    <string name="vm_scrollback_usage">Usage: /scrollback goto &lt;14:05 | 2026-11-30 | 11-30 14:05&gt; | home | end | clear</string>
+    <string name="vm_scrollback_usage">Usage: /scrollback goto &lt;14:05 | 2026-11-30 | 11-30 14:05&gt; | home | end | older | clear</string>
     <string name="vm_scrollback_nothing">Nothing is kept from then on in this conversation.</string>
     <string name="cmd_lastlog">List the lines here that have the text, from what\'s loaded and kept, as irssi\'s /lastlog</string>
     <string name="cmd_scrollback">Go to a time or date in this conversation, its start or end, loading what\'s kept</string>
@@ -2575,6 +2575,7 @@
     <string name="chat_history_load_older">Load older messages</string>
     <string name="chat_history_loading">Loading older messages…</string>
     <string name="chat_history_loaded">Older messages loaded</string>
+    <string name="chat_history_none_older">No older messages</string>
     <string name="chat_fmt_bold">B</string>
     <string name="chat_fmt_italic">I</string>
     <string name="chat_fmt_underline">U</string>

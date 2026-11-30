@@ -139,8 +139,9 @@ private const val LASTLOG_KEPT_LINES = 20_000
 private const val LASTLOG_MAX = 500
 
 /**
- * /scrollback goto <time or date> | home | end | clear, as irssi's: goes to that moment in
- * [key], loading the history kept from there; home, to the oldest kept; end, to the newest.
+ * /scrollback goto <time or date> | home | end | older | clear, as irssi's: goes to that moment in
+ * [key], loading the history kept from there; home, to the oldest kept; end, to the newest;
+ * older loads the page before what's loaded, as the button at the top does.
  */
 internal fun IrcViewModel.scrollbackCommand(key: String, args: String) {
     val say = { t: String -> append(key, from = null, text = "*** $t", isLocal = true, doNotify = false) }
@@ -165,6 +166,7 @@ internal fun IrcViewModel.scrollbackCommand(key: String, args: String) {
             goFrom(oldest)
         }
         "end" -> _state.value.buffers[key]?.messages?.lastOrNull { !it.isSessionDivider }?.let { goToLine(key, it) }
+        "older" -> loadOlderAndSay(key)
         "clear" -> sendInput("/clear", key)
         else -> say(appContext.getString(R.string.vm_scrollback_usage))
     }

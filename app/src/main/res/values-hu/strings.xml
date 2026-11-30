@@ -1954,7 +1954,7 @@
     <string name="vm_lastlog_newest">A %2$d találatból a legújabb %1$d:</string>
     <string name="vm_lastlog_start">Lastlog ehhez: %1$s</string>
     <string name="vm_lastlog_end">Lastlog vége</string>
-    <string name="vm_scrollback_usage">Használat: /scrollback goto &lt;14:05 | 2026-11-30 | 11-30 14:05&gt; | home | end | clear</string>
+    <string name="vm_scrollback_usage">Használat: /scrollback goto &lt;14:05 | 2026-11-30 | 11-30 14:05&gt; | home | end | older | clear</string>
     <string name="vm_scrollback_nothing">Ettől kezdve semmi sincs megőrizve ebben a beszélgetésben.</string>
     <string name="cmd_lastlog">Az ittenti, szöveget tartalmazó sorok listázása a betöltöttből és megőrzöttből, mint az irssi /lastlog</string>
     <string name="cmd_scrollback">Ugrás a beszélgetés egy időpontjára vagy dátumára, elejére vagy végére, a megőrzött betöltésével</string>
@@ -3113,6 +3113,7 @@
     <string name="chat_history_load_older">Régebbi üzenetek betöltése</string>
     <string name="chat_history_loading">Régebbi üzenetek betöltése…</string>
     <string name="chat_history_loaded">Régebbi üzenetek betöltve</string>
+    <string name="chat_history_none_older">Nincsenek régebbi üzenetek</string>
     <string name="push_invite">%1$s meghívott ide: %2$s</string>
     <string name="setting_webpush">Push-értesítések</string>
     <string name="setting_webpush_desc">Lehetővé teszi, hogy az ezt támogató kiszolgálók push-elosztón keresztül kézbesítsék az üzeneteket, így nyitva tartott kapcsolat nélkül is kapsz értesítést.</string>

@@ -1954,7 +1954,7 @@
     <string name="vm_lastlog_newest">%2$d 个匹配中最新的 %1$d 个：</string>
     <string name="vm_lastlog_start">%1$s 的 lastlog：</string>
     <string name="vm_lastlog_end">lastlog 结束</string>
-    <string name="vm_scrollback_usage">用法：/scrollback goto &lt;14:05 | 2026-11-30 | 11-30 14:05&gt; | home | end | clear</string>
+    <string name="vm_scrollback_usage">用法：/scrollback goto &lt;14:05 | 2026-11-30 | 11-30 14:05&gt; | home | end | older | clear</string>
     <string name="vm_scrollback_nothing">此对话中从那时起没有保存任何内容。</string>
     <string name="cmd_lastlog">在此列出包含该文本的行（来自已加载和已保存的内容），如 irssi 的 /lastlog</string>
     <string name="cmd_scrollback">跳到此对话中的某个时间或日期、开头或结尾，并加载已保存的内容</string>
@@ -3113,6 +3113,7 @@
     <string name="chat_history_load_older">加载更早的消息</string>
     <string name="chat_history_loading">正在加载更早的消息…</string>
     <string name="chat_history_loaded">已加载较早的消息</string>
+    <string name="chat_history_none_older">没有更早的消息</string>
     <string name="push_invite">%1$s 邀请你加入 %2$s</string>
     <string name="setting_webpush">推送通知</string>
     <string name="setting_webpush_desc">让支持该功能的服务器通过推送分发器发送消息，无需保持连接也能收到通知。</string>

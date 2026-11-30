@@ -34,6 +34,17 @@ import java.util.Date
 import android.os.Build
 import kotlinx.coroutines.job
 
+/**
+ * Loads [key]'s older lines, as the button at the top does, and says when they're in or that
+ * there are none: from More actions or /scrollback older, away from the button and its own words.
+ */
+fun IrcViewModel.loadOlderAndSay(key: String) {
+    if (!canLoadOlder(key)) return feedback(appContext.getString(R.string.chat_history_none_older), Feedback.RESULT)
+    sayOlderLoaded.add(key)
+    feedback(appContext.getString(R.string.chat_history_loading), Feedback.PROGRESS)
+    loadOlderHistory(key)
+}
+
 /** Set [key]'s history flags in one update. */
 internal fun IrcViewModel.setHistoryFlags(key: String, loading: Boolean, exhausted: Boolean) {
     _state.update { st ->
@@ -45,6 +56,10 @@ internal fun IrcViewModel.setHistoryFlags(key: String, loading: Boolean, exhaust
                 historyExhausted = exhausted,
             ))
         )
+    }
+    // Asked for away from the button: what came of it is said.
+    if (!loading && sayOlderLoaded.remove(key)) {
+        feedback(appContext.getString(if (exhausted) R.string.chat_history_none_older else R.string.chat_history_loaded), Feedback.RESULT)
     }
 }
 

@@ -95,6 +95,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import fail.terrible.dev.heydrun.bouncerOf
 import fail.terrible.dev.heydrun.bufferKey
+import fail.terrible.dev.heydrun.canLoadOlder
+import fail.terrible.dev.heydrun.loadOlderAndSay
 import fail.terrible.dev.heydrun.moveBufferPin
 import fail.terrible.dev.heydrun.openLinks
 import fail.terrible.dev.heydrun.openMentions
@@ -534,6 +536,11 @@ internal fun ChatTopBar(
                             finding += MenuEntry(stringResource(R.string.links_title)) { onOverflowExpandedChange(false); viewModel.openLinks() }
                             // This conversation, its lines loaded and kept; then every conversation's history.
                             finding += MenuEntry(stringResource(R.string.menu_find)) { onOverflowExpandedChange(false); onShowFindChange(true) }
+                            // As the button at the top of the conversation, without going up to it.
+                            val sel = state.selectedBuffer
+                            if (sel.isNotBlank() && viewModel.canLoadOlder(sel)) {
+                                finding += MenuEntry(stringResource(R.string.chat_history_load_older)) { onOverflowExpandedChange(false); viewModel.loadOlderAndSay(sel) }
+                            }
                             finding += MenuEntry(stringResource(if (state.settings.keepHistory) R.string.history_search_title else R.string.menu_search_logs)) { onOverflowExpandedChange(false); onShowLogSearchChange(true) }
                         }
                         finding += MenuEntry(stringResource(R.string.menu_channel_list)) { onOverflowExpandedChange(false); onOpenList() }

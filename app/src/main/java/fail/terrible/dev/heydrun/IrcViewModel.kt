@@ -781,6 +781,8 @@ class IrcViewModel(
     internal val keptHistoryDone: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
     /** Lines kept since the history's limits were last applied; touched on [historyLane] only. */
     internal var keptSinceTidy = 0
+    /** Buffers whose older lines were asked for from More actions or a command, to say when they're in. */
+    internal val sayOlderLoaded: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
     /** Channels you parted yourself, until their part comes back, for Close the buffer when you part. */
     internal val ownParts: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
     /** Closes asked about, waiting while another is. */

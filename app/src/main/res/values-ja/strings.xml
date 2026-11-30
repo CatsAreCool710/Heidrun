@@ -1954,7 +1954,7 @@
     <string name="vm_lastlog_newest">%2$d 件中、新しい %1$d 件:</string>
     <string name="vm_lastlog_start">%1$s の lastlog:</string>
     <string name="vm_lastlog_end">lastlog の終わり</string>
-    <string name="vm_scrollback_usage">使い方: /scrollback goto &lt;14:05 | 2026-11-30 | 11-30 14:05&gt; | home | end | clear</string>
+    <string name="vm_scrollback_usage">使い方: /scrollback goto &lt;14:05 | 2026-11-30 | 11-30 14:05&gt; | home | end | older | clear</string>
     <string name="vm_scrollback_nothing">この会話にはその時点以降の保存がありません。</string>
     <string name="cmd_lastlog">このテキストを含む行を、読み込み済みと保存済みから一覧表示（irssi の /lastlog と同様）</string>
     <string name="cmd_scrollback">この会話の日時、最初、最後へ移動し、保存分を読み込む</string>
@@ -3113,6 +3113,7 @@
     <string name="chat_history_load_older">過去のメッセージを読み込む</string>
     <string name="chat_history_loading">過去のメッセージを読み込んでいます…</string>
     <string name="chat_history_loaded">以前のメッセージを読み込みました</string>
+    <string name="chat_history_none_older">これより古いメッセージはありません</string>
     <string name="push_invite">%1$s さんが %2$s に招待しました</string>
     <string name="setting_webpush">プッシュ通知</string>
     <string name="setting_webpush_desc">対応するサーバーがプッシュディストリビューター経由でメッセージを配信できるようにします。接続を維持しなくても通知を受け取れます。</string>

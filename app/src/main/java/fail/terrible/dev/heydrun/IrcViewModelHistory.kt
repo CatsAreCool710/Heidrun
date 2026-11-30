@@ -26,6 +26,7 @@ import fail.terrible.dev.heydrun.IrcViewModel.ReactionResult
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -452,6 +453,9 @@ fun IrcViewModel.loadOlderHistory(key: String) {
 
     val (netId, bufferName) = splitKey(key)
     if (isPseudoBuffer(bufferName) || isDccChatBufferName(bufferName)) return
+    // Kept history first: it's there at once, even with no connection. The server is asked
+    // once nothing older is kept.
+    if (st.settings.keepHistory && key !in keptHistoryDone) return loadOlderKept(key)
     val rt = runtimes[netId] ?: return
     if (!rt.client.supportsChatHistory()) return
 
@@ -545,6 +549,42 @@ fun IrcViewModel.loadMessageContext(
  * True when [key]'s network negotiated chathistory, so a backfill request would actually
  * be answered. Read by the chat view to decide whether to offer the control at all.
  */
+/**
+ * The page of kept history just older than the top of [key], put above it. With none older
+ * kept, the server is asked instead where it keeps history.
+ */
+private fun IrcViewModel.loadOlderKept(key: String) {
+    val (netId, bufferName) = splitKey(key)
+    val oldest = _state.value.buffers[key]?.messages?.firstOrNull { !it.isSessionDivider }?.timeMs
+    setHistoryFlags(key, loading = true, exhausted = false)
+    viewModelScope.launch {
+        val page = runCatching {
+            withContext(historyLane) {
+                history.lines(netId, bufferName, ChatHistoryController.PAGE_SIZE, { nextUiMsgId.getAndIncrement() }, beforeMs = oldest)
+            }
+        }.getOrDefault(emptyList())
+        var added = 0
+        if (page.isNotEmpty()) _state.update { st ->
+            val buf = st.buffers[key] ?: return@update st
+            val merged = buf.log.insertBlock(page, isOwn = ownLinePredicate(netId))
+            added = merged.added
+            st.copy(buffers = st.buffers + (key to buf.copy(log = merged.log)))
+        }
+        if (added == 0) keptHistoryDone.add(key)
+        val serverToo = supportsChatHistory(key)
+        setHistoryFlags(key, loading = false, exhausted = added == 0 && !serverToo)
+        if (added == 0 && serverToo) loadOlderHistory(key)
+    }
+}
+
+/** True when [key] has older lines to offer: kept on the phone, or from a server that keeps them. */
+fun IrcViewModel.canLoadOlder(key: String?): Boolean {
+    if (key == null) return false
+    val bufferName = splitKey(key).second
+    if (isPseudoBuffer(bufferName) || isDccChatBufferName(bufferName)) return false
+    return (_state.value.settings.keepHistory && key !in keptHistoryDone) || supportsChatHistory(key)
+}
+
 fun IrcViewModel.supportsChatHistory(key: String?): Boolean {
     if (key == null) return false
     val (netId, bufferName) = splitKey(key)

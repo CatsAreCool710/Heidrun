@@ -777,6 +777,8 @@ class IrcViewModel(
     internal val history by lazy { HistoryStore(appContext) }
     /** One at a time, in order: a line is kept before the next is looked up. */
     internal val historyLane = kotlinx.coroutines.Dispatchers.IO.limitedParallelism(1)
+    /** Buffers whose kept history has been paged back to its start, so older lines come from the server. */
+    internal val keptHistoryDone: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
 
     /**
      * Shared E2E keystore. One instance per ViewModel (and therefore per app process),

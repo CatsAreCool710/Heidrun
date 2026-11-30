@@ -20,6 +20,7 @@ package fail.terrible.dev.heydrun
 
 import kotlinx.coroutines.withContext
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -57,6 +58,34 @@ class VmHistoryTest : VmTest() {
         h.sent { it.startsWith("PRIVMSG #c :hi all") }
         h.hear(":me!u@h PRIVMSG #c :hi all")
         assertEquals(1, h.kept("#c").count { it == "hi all" })
+    }
+
+    @Test
+    fun aChannelOpensWithWhatWasKeptAndPagesBackThroughIt() {
+        val h = app { copy(keepHistory = true, maxScrollbackLines = 100) }
+        val day = 24L * 60 * 60 * 1000
+        val start = System.currentTimeMillis() - day
+        h.suspending {
+            withContext(h.vm.historyLane) {
+                for (i in 1..160) h.vm.history.add(h.netId, "#old", UiMessage(id = 0, timeMs = start + i * 1000L, from = "bob", text = "kept $i", msgId = "k$i"))
+            }
+        }
+        h.join("#old", "bob")
+        val key = h.vm.bufKey(h.netId, "#old")
+        fun kept() = h.lines("#old").filter { it.startsWith("kept ") }
+        h.waitFor { kept().size == 100 }
+        assertEquals("kept 61", kept().first())
+        assertTrue(h.vm.canLoadOlder(key))
+
+        h.vm.loadOlderHistory(key)
+        h.waitFor { kept().size == 150 }
+        h.vm.loadOlderHistory(key)
+        h.waitFor { kept().size == 160 }
+        assertEquals((1..160).map { "kept $it" }, kept())
+        // Nothing older is kept, and this server keeps no history: there's no more to offer.
+        h.vm.loadOlderHistory(key)
+        h.waitFor { h.buffer("#old")?.historyExhausted == true }
+        assertFalse(h.vm.canLoadOlder(key))
     }
 
     @Test

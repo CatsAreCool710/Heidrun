@@ -288,6 +288,7 @@ import fail.terrible.dev.heydrun.actionFor
 import fail.terrible.dev.heydrun.addToNotifyList
 import fail.terrible.dev.heydrun.bufferKey
 import fail.terrible.dev.heydrun.bufferKeyFor
+import fail.terrible.dev.heydrun.canLoadOlder
 import fail.terrible.dev.heydrun.channelPrefsFor
 import fail.terrible.dev.heydrun.loadMessageContext
 import fail.terrible.dev.heydrun.openMentions
@@ -1049,7 +1050,7 @@ fun ChatScreen(
         val buf = state.buffers[selected]
         buf != null &&
             !buf.historyExhausted &&
-            viewModel?.supportsChatHistory(selected) == true
+            viewModel?.canLoadOlder(selected) == true
     }
 
     // Auto-load when the top scrolls into view. Derived from the layout rather than a

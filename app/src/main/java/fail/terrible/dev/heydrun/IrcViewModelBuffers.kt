@@ -564,14 +564,22 @@ internal fun IrcViewModel.ensureBuffer(key: String) {
             // Outer try around the scrollback pipeline: reading and parsing a log can throw
             // (SAF permission lost after a restore, a partly corrupted file). A failure only
             // means no scrollback preload.
-            val lines = try {
+            // With Keep history on, the kept lines, as they were shown; otherwise the log's.
+            val kept = if (!st.settings.keepHistory) null else try {
+                withContext(historyLane) { history.lines(netId, bufferName, maxLines, { nextUiMsgId.getAndIncrement() }) }
+            } catch (t: Throwable) {
+                android.util.Log.w("IrcViewModel", "Scrollback preload failed for $key", t)
+                scrollbackRequested.remove(load.key)
+                return@launch
+            }
+            val lines = if (kept != null) emptyList() else try {
                 logs.readTail(netName, bufferName, maxLines, st.settings.logFolderUri)
             } catch (t: Throwable) {
                 android.util.Log.w("IrcViewModel", "Scrollback preload failed for $key", t)
                 scrollbackRequested.remove(load.key)
                 return@launch
             }
-            if (lines.isEmpty()) {
+            if (kept == null && lines.isEmpty()) {
                 // Allow a later retry if a log is created after the buffer exists.
                 scrollbackRequested.remove(load.key)
 
@@ -586,9 +594,9 @@ internal fun IrcViewModel.ensureBuffer(key: String) {
             val firstReal = stamps.firstOrNull { it != null }
             var carried = firstReal ?: (System.currentTimeMillis() - lines.size.toLong() * 1000L)
             val resolved = stamps.map { st -> st?.also { carried = it } ?: carried }
-            val loaded = lines.mapIndexedNotNull { idx, line ->
+            val loaded = (kept ?: lines.mapIndexedNotNull { idx, line ->
                 parseLogLineToUiMessage(line, fallbackTimeMs = resolved[idx])
-            }.filterNot { isStaleTopicBanner(it) }
+            }).filterNot { isStaleTopicBanner(it) }
             if (loaded.isEmpty()) {
                 // Lines were read but none survived parsing, so nothing is known about this
                 // buffer's history yet. Allow a retry, as the empty-file path above does,
@@ -624,7 +632,7 @@ internal fun IrcViewModel.ensureBuffer(key: String) {
                     // The divider closes the block, so it goes on the end of what was added.
                     val alreadyDivided = merged.log.messages.any { it.isSessionDivider }
                     val withDivider =
-                        if (st.settings.loggingEnabled && !alreadyDivided) {
+                        if ((st.settings.loggingEnabled || st.settings.keepHistory) && !alreadyDivided) {
                             merged.log.insertDividerAt(
                                 merged.at + merged.added,
                                 scrollbackDivider(newestLogged),

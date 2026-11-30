@@ -67,6 +67,8 @@
         <intent>
             <action android:name="android.accessibilityservice.AccessibilityService" />
         </intent>
+        <!-- Google Play system update, for /sysinfo's software part: its date is this package's version. -->
+        <package android:name="com.google.android.modulemetadata" />
     </queries>
 
     <application

@@ -40,6 +40,8 @@ internal fun LazyListScope.sysinfoSettings(
     s: UiSettings,
     onUpdate: (UiSettings.() -> UiSettings) -> Unit,
     onePage: Boolean,
+    /** What each part sends from this phone, by key; null while it's still being read. */
+    preview: Map<String, String?>? = null,
 ) {
     if (onePage) item(key = "hdr_SYSINFO") { OnePageHeader(SettingsCategory.SYSINFO) }
     item(key = "sysinfo_intro") {
@@ -52,20 +54,32 @@ internal fun LazyListScope.sysinfoSettings(
     }
     item(key = "sysinfo_hdr_parts") { SettingsSubheading(stringResource(R.string.sysinfo_group_parts)) }
     for (part in SYSINFO_PART_LIST.filter { !it.revealing }) {
-        item(key = "sysinfo_" + part.key) { PartSwitch(part.key, part.labelRes, s, onUpdate) }
+        item(key = "sysinfo_" + part.key) { PartSwitch(part.key, part.labelRes, s, onUpdate, preview) }
     }
     item(key = "sysinfo_hdr_revealing") { SettingsSubheading(stringResource(R.string.sysinfo_group_revealing)) }
     item(key = "sysinfo_revealing_note") {
         Text(stringResource(R.string.sysinfo_revealing_note), style = MaterialTheme.typography.bodySmall)
     }
     for (part in SYSINFO_PART_LIST.filter { it.revealing }) {
-        item(key = "sysinfo_" + part.key) { PartSwitch(part.key, part.labelRes, s, onUpdate) }
+        item(key = "sysinfo_" + part.key) { PartSwitch(part.key, part.labelRes, s, onUpdate, preview) }
     }
 }
 
 @androidx.compose.runtime.Composable
-private fun PartSwitch(key: String, labelRes: Int, s: UiSettings, onUpdate: (UiSettings.() -> UiSettings) -> Unit) {
-    SettingToggle(stringResource(labelRes), key in s.sysinfoParts) {
+private fun PartSwitch(
+    key: String,
+    labelRes: Int,
+    s: UiSettings,
+    onUpdate: (UiSettings.() -> UiSettings) -> Unit,
+    preview: Map<String, String?>?,
+) {
+    // What it sends from this phone, read with the switch, so it's known before it's turned on.
+    val sends = when {
+        preview == null -> stringResource(R.string.sysinfo_sends_reading)
+        preview[key] == null -> stringResource(R.string.sysinfo_sends_nothing)
+        else -> stringResource(R.string.sysinfo_sends, preview[key].orEmpty())
+    }
+    SettingToggle(stringResource(labelRes), key in s.sysinfoParts, description = sends) {
         onUpdate { copy(sysinfoParts = if (key in sysinfoParts) sysinfoParts - key else sysinfoParts + key) }
     }
 }

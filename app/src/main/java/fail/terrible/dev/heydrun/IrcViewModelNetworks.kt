@@ -288,6 +288,8 @@ internal val SYSINFO_PART_LIST = listOf(
     SysinfoPart("hardware", R.string.sysinfo_part_hardware),
     SysinfoPart("features", R.string.sysinfo_part_features),
     SysinfoPart("sensors", R.string.sysinfo_part_sensors),
+    SysinfoPart("cameras", R.string.sysinfo_part_cameras),
+    SysinfoPart("haptics", R.string.sysinfo_part_haptics),
     SysinfoPart("software", R.string.sysinfo_part_software),
     SysinfoPart("sleep", R.string.sysinfo_part_sleep),
     SysinfoPart("heydrun", R.string.sysinfo_part_heydrun),
@@ -299,6 +301,13 @@ internal val SYSINFO_PART_LIST = listOf(
     SysinfoPart("accessibility", R.string.sysinfo_part_accessibility, revealing = true),
     SysinfoPart("automation", R.string.sysinfo_part_automation, revealing = true),
     SysinfoPart("services", R.string.sysinfo_part_services, revealing = true),
+    // A hearing aid among them tells of a disability; a braille display's keys, or a braille
+    // keyboard, too.
+    SysinfoPart("audio", R.string.sysinfo_part_audio, revealing = true),
+    SysinfoPart("keyboards", R.string.sysinfo_part_keyboards, revealing = true),
+    SysinfoPart("keyboard", R.string.sysinfo_part_keyboard, revealing = true),
+    // Whether the phone can be reached over USB or Wi-Fi debugging.
+    SysinfoPart("developer", R.string.sysinfo_part_developer, revealing = true),
     SysinfoPart("build", R.string.sysinfo_part_build, revealing = true),
     SysinfoPart("baseband", R.string.sysinfo_part_baseband, revealing = true),
     SysinfoPart("timezone", R.string.sysinfo_part_timezone, revealing = true),
@@ -356,7 +365,8 @@ internal fun IrcViewModel.sysInfoPart(key: String): String? = runCatching {
 private val SYSINFO_LABELS = mapOf(
     "batteryhealth" to "Battery health", "power" to "Power", "chip" to "Chip", "cpufreq" to "CPU speed",
     "gles" to "Graphics APIs", "display" to "Display", "screen" to "Screen", "screens" to "Screens", "fold" to "Fold",
-    "hardware" to "Hardware", "features" to "Has", "sensors" to "Sensors", "software" to "Software",
+    "hardware" to "Hardware", "features" to "Has", "sensors" to "Sensors", "cameras" to "Cameras", "haptics" to "Vibration",
+    "audio" to "Audio out", "keyboards" to "Keyboards attached", "keyboard" to "Typing with", "developer" to "Developer", "software" to "Software",
     "sleep" to "Since restart", "network" to "Network", "netdetail" to "Connection",
     "screenreader" to "Screen reader", "accessibility" to "Accessibility", "heydrun" to "Heydrun",
     "automation" to "Automation", "services" to "Other accessibility services", "build" to "Build", "baseband" to "Baseband",
@@ -431,7 +441,7 @@ internal fun IrcViewModel.sysinfoValue(key: String): String? = runCatching {
             val dark = if (night == android.content.res.Configuration.UI_MODE_NIGHT_YES) "dark mode" else "light mode"
             val font = "font ${kotlin.math.round(config.fontScale * 100).toInt()}%"
             val size = "display size ${kotlin.math.round(metrics.densityDpi * 100.0 / android.util.DisplayMetrics.DENSITY_DEVICE_STABLE).toInt()}%"
-            listOfNotNull(inches, hdr, dark, font, size).joinToString(", ")
+            listOfNotNull(inches, hdr, dark, font, size, screenTimeout()).joinToString(", ")
         }
         "screens" -> screensInfo()
         "fold" -> foldState()
@@ -451,12 +461,19 @@ internal fun IrcViewModel.sysinfoValue(key: String): String? = runCatching {
                 android.content.pm.PackageManager.FEATURE_WIFI_AWARE to "Wi-Fi Aware",
                 android.content.pm.PackageManager.FEATURE_BLUETOOTH_LE to "Bluetooth LE",
                 android.content.pm.PackageManager.FEATURE_SENSOR_HINGE_ANGLE to "hinge",
-            ).filter { pm.hasSystemFeature(it.first) }.joinToString(", ") { it.second }
+            ).filter { pm.hasSystemFeature(it.first) }.map { it.second }.plus(listOfNotNull(dualSim(), av1Video())).joinToString(", ")
         }
+        "cameras" -> camerasInfo()
+        "haptics" -> hapticsInfo()
+        "audio" -> audioOutInfo()
+        "keyboards" -> physicalKeyboards()
+        "keyboard" -> typingKeyboard()
+        "developer" -> developerInfo()
         "sensors" -> appContext.getSystemService(android.hardware.SensorManager::class.java)
             ?.getSensorList(android.hardware.Sensor.TYPE_ALL)?.size?.toString()
         "software" -> listOfNotNull(
-            deviceVar("patch")?.let { "security patch $it" }, deviceVar("kernel")?.let { "kernel $it" }, deviceVar("locale"),
+            oneUiVersion(), deviceVar("patch")?.let { "security patch $it" }, playSystemUpdate(),
+            deviceVar("kernel")?.let { "kernel $it" }, deviceVar("locale"),
         ).joinToString(", ")
         "sleep" -> {
             val since = SystemClock.elapsedRealtime()
@@ -484,7 +501,10 @@ internal fun IrcViewModel.sysinfoValue(key: String): String? = runCatching {
         }
         "automation" -> enabledServices().filter { it.kind == ServiceKind.AUTOMATION }.joinToString(", ") { it.name }.ifBlank { "none" }
         "services" -> enabledServices().filter { it.kind == ServiceKind.OTHER }.joinToString(", ") { it.name }.ifBlank { "none" }
-        "build" -> listOfNotNull(Build.DISPLAY.takeIf { it.isNotBlank() }, Build.VERSION.INCREMENTAL.takeIf { it.isNotBlank() }).distinct().joinToString(", ")
+        "build" -> listOfNotNull(
+            Build.DISPLAY.takeIf { it.isNotBlank() }, Build.VERSION.INCREMENTAL.takeIf { it.isNotBlank() },
+            Build.BOOTLOADER.takeIf { it.isNotBlank() && it != Build.UNKNOWN }?.let { "bootloader $it" },
+        ).distinct().joinToString(", ")
         "baseband" -> Build.getRadioVersion()
         "timezone" -> {
             val zone = java.time.ZoneId.systemDefault()

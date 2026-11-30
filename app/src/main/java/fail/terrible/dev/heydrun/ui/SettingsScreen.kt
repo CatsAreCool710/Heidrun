@@ -141,6 +141,8 @@ fun SettingsScreen(
     onPreviewSound: (AppSound) -> Unit = {},
     onPreviewHaptic: (AppSound) -> Unit = {},
     onPreviewHighlightVibration: (Boolean) -> Unit = {},
+    /** What each /sysinfo part sends from this phone, for System info to show; read off the main thread. */
+    sysinfoPreview: suspend () -> Map<String, String?> = { emptyMap() },
 ) {
     val s = state.settings
     val ctx = LocalContext.current
@@ -453,6 +455,11 @@ fun SettingsScreen(
                 if (railLayout) VerticalDivider()
             }
 
+            // What each /sysinfo part sends, read once System info is shown.
+            val sysinfoShown = onePage || current == SettingsCategory.SYSINFO
+            val sysinfoValues by androidx.compose.runtime.produceState<Map<String, String?>?>(null, sysinfoShown) {
+                if (sysinfoShown) value = sysinfoPreview()
+            }
             if (onePage || current != null) {
             CompositionLocalProvider(LocalJumpedCategory provides jumpedTo) {
             LazyColumn(
@@ -496,7 +503,7 @@ fun SettingsScreen(
             }
 
             if (onePage || current == SettingsCategory.SYSINFO) {
-                sysinfoSettings(s, onUpdate, onePage)
+                sysinfoSettings(s, onUpdate, onePage, sysinfoValues)
             }
 
             if (onePage || current == SettingsCategory.SNOTES) {

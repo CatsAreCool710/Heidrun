@@ -140,6 +140,7 @@ import fail.terrible.dev.heydrun.showZncPushCommands
 import fail.terrible.dev.heydrun.sojuClientCertCommand
 import fail.terrible.dev.heydrun.splitBufferKey
 import fail.terrible.dev.heydrun.startDccChat
+import fail.terrible.dev.heydrun.sysinfoPreview
 import fail.terrible.dev.heydrun.testZncPush
 import fail.terrible.dev.heydrun.turnOffZncPush
 import fail.terrible.dev.heydrun.ui.script.ScriptsScreen
@@ -661,6 +662,9 @@ fun AppRoot(
                     onPreviewSound = { vm.previewAppSound(it) },
                     onPreviewHaptic = { vm.previewAppHaptic(it) },
                     onPreviewHighlightVibration = { vm.previewHighlightVibration(it) },
+                    sysinfoPreview = {
+                        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { vm.sysinfoPreview() }
+                    },
                 )
 
                 AppScreen.SCRIPTS -> {

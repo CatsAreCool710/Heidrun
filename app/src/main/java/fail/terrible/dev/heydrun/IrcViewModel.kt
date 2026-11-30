@@ -381,8 +381,6 @@ class IrcViewModel(
         var manualMotdAtMs: Long = 0L,
         var myNick: String = client.config.nick,
 		val namesRequests: MutableMap<String, NamesRequest> = mutableMapOf(),
-		// Throttled to avoid spamming the server when the nicklist opens/closes rapidly.
-		val lastNamesRefreshAtMs: MutableMap<String, Long> = java.util.concurrent.ConcurrentHashMap(),
         /** Channels just joined whose member WHO waits for the join's member list, by names fold. */
         val whoAfterJoin: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet(),
         /** Channels too large for a WHO on join, which get one when their member list is shown. */
@@ -1364,7 +1362,14 @@ class IrcViewModel(
 		launchLogged { rt.client.refreshChannelWho(base) }
 	}
 
-	fun refreshNicklistForSelectedBuffer(force: Boolean = false) {
+	/**
+	 * The nick list is being shown for the selected channel. Its people are kept up to date from
+	 * the join's list and every join, part, quit, kick, nick and mode since, as irssi, HexChat and
+	 * WeeChat keep theirs, so the server isn't asked for them again: through a bouncer the answer
+	 * would go to its other clients too. A large channel's WHO, put off when it was joined, is sent
+	 * now, the first time.
+	 */
+	fun refreshNicklistForSelectedBuffer() {
 		val st = _state.value
 		val key = st.selectedBuffer
 		if (key.isBlank()) return
@@ -1372,33 +1377,10 @@ class IrcViewModel(
 		if (netId.isBlank()) return
 		val buf = stripStatusMsgPrefix(netId, rawBuf)
 		if (!isChannelOnNet(netId, buf)) return
-		val conn = st.connections[netId]
-		if (conn?.connected != true) return
+		if (st.connections[netId]?.connected != true) return
 		val rt = runtimes[netId] ?: return
-
-		val fold = namesKeyFold(buf)
-		// A large channel's member WHO, skipped on join, runs the first time its list is shown.
-		if (rt.whoDeferred.remove(fold)) {
+		if (rt.whoDeferred.remove(namesKeyFold(buf))) {
 			launchLogged { rt.client.refreshChannelWho(buf) }
-		}
-		// On ZNC the list is kept up to date from joins, parts and the rest. Asking again
-		// sends the answer to the network's other clients too, which may print the channel's
-		// names, unless ZNC's route_replies module is loaded.
-		if (!force && bouncerOf(netId) == BouncerKind.ZNC && !st.nicklists[key].isNullOrEmpty()) return
-		val now = SystemClock.elapsedRealtime()
-		val last = rt.lastNamesRefreshAtMs[fold] ?: 0L
-		if (!force && (now - last) < 5_000L) return
-		rt.lastNamesRefreshAtMs[fold] = now
-
-		rt.namesRequests[fold]?.let { inFlight ->
-			if ((now - inFlight.createdAtMs) < 12_000L) return
-			rt.namesRequests.remove(fold)
-		}
-		val replyKey = resolveBufferKey(netId, buf)
-		ensureBuffer(replyKey)
-		rt.namesRequests[fold] = NamesRequest(replyBufferKey = replyKey, printToBuffer = false)
-		viewModelScope.launch {
-			runCatching { rt.client.sendBackground("NAMES $buf") }
 		}
 	}
 

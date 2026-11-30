@@ -77,6 +77,17 @@ class VmCommandsTest : VmTest() {
     }
 
     @Test
+    fun openingTheNickListDoesntAskTheServerAgain() {
+        val h = app()
+        h.join("#c", "me", "bob")
+        h.hear(":srv 366 me #c :End of /NAMES list.")
+        h.look("#c")
+        h.vm.refreshNicklistForSelectedBuffer()
+        h.hear(":srv NOTICE me :after")
+        assertTrue(h.server.pending().toString(), h.server.pending().none { it.startsWith("NAMES") })
+    }
+
+    @Test
     fun echoAndCap() {
         val h = app()
         h.type("/echo just for me")

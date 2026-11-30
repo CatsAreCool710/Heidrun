@@ -97,7 +97,6 @@ import fail.terrible.dev.heydrun.ui.kit.KitButton
 import fail.terrible.dev.heydrun.ui.kit.KitDialog
 import fail.terrible.dev.heydrun.ui.kit.KitField
 import fail.terrible.dev.heydrun.ui.kit.MenuButton
-import fail.terrible.dev.heydrun.ui.kit.announced
 import fail.terrible.dev.heydrun.ui.kit.focusHighlight
 import fail.terrible.dev.heydrun.ui.kit.tvInitialFocus
 
@@ -257,16 +256,23 @@ internal fun ScriptEditorScreen(
                 .consumeWindowInsets(pad)
                 .imePadding()
         ) {
-            // The status line: what the last command found, read out as it changes.
+            // The status line: what the last command found, shown, and said as an announcement a
+            // moment later. A live region was talked over: choosing Where am I or Read line closes
+            // the menu, and the screen reader reads where focus lands instead.
+            val view = androidx.compose.ui.platform.LocalView.current
+            LaunchedEffect(statusSeq) {
+                if (status.isEmpty()) return@LaunchedEffect
+                kotlinx.coroutines.delay(400)
+                @Suppress("DEPRECATION") // Still read by TalkBack, and queued rather than dropped.
+                view.announceForAccessibility(status)
+            }
             if (status.isNotEmpty()) {
-                val spoken = if (statusSeq % 2 == 0) status else "$status "
                 Text(
                     status,
                     style = MaterialTheme.typography.bodyMedium,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 12.dp, vertical = 6.dp)
-                        .announced(spoken),
+                        .padding(horizontal = 12.dp, vertical = 6.dp),
                 )
             }
             // A load error, with the way to its line.

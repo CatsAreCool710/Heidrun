@@ -422,6 +422,18 @@ internal fun SingleMessageItem(
         // With a spoken version set on the row, the line as drawn is hidden from screen readers,
         // or they read both. Its links, channels and nick are the row's actions.
         val shownText = if (spokenText != null && !copyRangeMode) Modifier.clearAndSetSemantics { } else Modifier
+        // What the drawn line marks, said with the spoken version that replaces it: an operator's
+        // star and a bot's icon first, then the display name, who relayed it (so a bridged nick
+        // can't pass as a person), and whether it was read.
+        val saidBefore = listOfNotNull(
+            stringResource(R.string.chat_oper_prefix).takeIf { m.fromOper },
+            stringResource(R.string.chat_bot_prefix).takeIf { m.fromBot },
+        ).joinToString("") { it.trim() + " " }
+        val saidAfter = listOfNotNull(
+            displayName?.let { "($it)" },
+            m.relayedBy?.let { stringResource(R.string.chat_relayed_via, it) },
+            readLabel.takeIf { readByPeer },
+        ).joinToString("") { ", $it" }
         // Whether the message itself, not a link inside it, has keyboard focus.
         var messageFocused by remember { mutableStateOf(false) }
         Box(
@@ -537,7 +549,7 @@ internal fun SingleMessageItem(
                     // A held message is only dimmed on screen; say it is still sending.
                     // "37 of 400": where this message is in the backlog.
                     listPosition?.let { collectionItemInfo = CollectionItemInfo(it.row, 1, 0, 1) }
-                    if (spokenText != null && !copyRangeMode) contentDescription = spokenText + (reactionsSaid?.let { ". $it" } ?: "")
+                    if (spokenText != null && !copyRangeMode) contentDescription = saidBefore + spokenText + saidAfter + (reactionsSaid?.let { ". $it" } ?: "")
                     if (m.pending) stateDescription = sendingLabel
                     else if (m.failed) stateDescription = notDeliveredLabel
                     else if (isFindCurrent) stateDescription = findCurrentLabel

@@ -50,8 +50,13 @@ class ScreenReaderSpeechTest {
     @Test
     fun actionsAndEventsKeepTheirShape() {
         assertEquals("alice waves", line("alice", "waves", isAction = true, order = SpeechOrder.MESSAGE_FIRST))
-        assertEquals("bob has joined #chan", line(null, "* bob has joined #chan"))
-        assertEquals("14:05:12, bob has joined #chan", line(null, "* bob has joined #chan", timePlace = SpeechTime.BEFORE))
+        // Read as shown, the star too: the screen reader's punctuation setting decides if it's said.
+        assertEquals("* bob has joined #chan", line(null, "* bob has joined #chan"))
+        assertEquals("14:05:12, * bob has joined #chan", line(null, "* bob has joined #chan", timePlace = SpeechTime.BEFORE))
+        // A notice's sender loses its brackets with Strip brackets on, as a nick does, and keeps them off.
+        assertEquals("NickServ: hi", line(null, "<NickServ> hi"))
+        assertEquals("* NickServ: hi", line(null, "* <NickServ> hi"))
+        assertEquals("<NickServ> hi", line(null, "<NickServ> hi", nickStyle = NickStyle.ANGLE))
         assertEquals("alice waves", line("alice", "waves", isAction = true, template = "{message} from {nick}"))
     }
 

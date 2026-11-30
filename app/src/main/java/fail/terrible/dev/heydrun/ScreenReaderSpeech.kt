@@ -29,6 +29,9 @@ internal fun encryptionPrefixRes(scheme: fail.terrible.dev.heydrun.crypto.E2eSch
 
 private val SPEECH_PLACEHOLDER = Regex("""\{(time|nick|message)\}""")
 
+/** A notice's sender at the start of its line, "<NickServ> ", after the "* " some lines start with. */
+private val NOTICE_SENDER = Regex("""^(\* )?<([^<>\s]+)> """)
+
 /**
  * The line the screen reader reads aloud for a chat line. [from] is null for an event line,
  * [text] has its IRC formatting stripped already, and [time] is formatted the way the chat
@@ -136,7 +139,9 @@ internal fun spokenLine(
     timeStyle: TimestampStyle? = null,
 ): String {
     val body = when {
-        from == null -> text.trimStart('*', ' ')
+        // An event or notice line read as shown, "* bob has joined"; with brackets stripped, a
+        // notice's sender as a nick is, "NickServ: hi".
+        from == null -> if (nickStyle == null) NOTICE_SENDER.replace(text) { "${it.groupValues[1]}${it.groupValues[2]}: " } else text
         isAction -> "$from $text"
         template.isNotBlank() -> return SPEECH_PLACEHOLDER.replace(template) { match ->
             when (match.groupValues[1]) {

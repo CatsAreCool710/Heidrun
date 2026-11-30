@@ -145,7 +145,7 @@ These change what you hear when you swipe to a message, what a braille display s
 
 - **Read order**: "Nick, then message" or "Message, then nick".
 - **Read the time**: before the message, after it, or **Don't read it**, in the format the chat shows it. The time is read only while **Show timestamps** is on, under Chat & Messages, so what you hear matches what's on screen. While it's off, this setting is greyed out and says so.
-- **Strip brackets**: leaves out the brackets around the time and nick, in case your screen reader speaks punctuation.
+- **Strip brackets**: leaves out the brackets around the time and nick, and around a notice's sender, read as "NickServ: hi", in case your screen reader speaks punctuation. Event lines are read as shown, "* bob has joined" with its star, so your screen reader's punctuation setting decides what you hear.
 - **Custom format (advanced)**: your own wording, using `{time}`, `{nick}` and `{message}`. For example, `{nick} says {message}`. Leave it empty to use the choices above.
 - **Brief wording**: off by default. Shorter messages for a braille display and for speech: no "37 of 400", and no user@host in joins, parts and quits. The screen still shows them.
 - **Read units in full**: off by default. File transfer sizes, speeds and times are read as the screen shows them, such as "823 KB/s" and "4m 30s"; many speech engines say these in full already. If yours spells them out letter by letter, turn this on to hear "823 kilobytes per second" and "4 minutes, 30 seconds", and "avg" as "average".

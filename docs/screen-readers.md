@@ -144,7 +144,7 @@ Connecting, connected and disconnected, such as "Connecting to Libera.Chat", are
 These change what you hear when you swipe to a message, what a braille display shows, and what's read aloud.
 
 - **Read order**: "Nick, then message" or "Message, then nick".
-- **Read the time**: before or after the message. The time is only read when Settings shows timestamps, under Chat & Messages.
+- **Read the time**: before or after the message, in the format the chat shows it. The time is read only while **Show timestamps** is on, under Chat & Messages, so what you hear matches what's on screen; this setting only appears while it's on. To hear messages without the time, turn off Show timestamps.
 - **Strip brackets**: leaves out the brackets around the time and nick, in case your screen reader speaks punctuation.
 - **Custom format (advanced)**: your own wording, using `{time}`, `{nick}` and `{message}`. For example, `{nick} says {message}`. Leave it empty to use the choices above.
 - **Brief wording**: off by default. Shorter messages for a braille display and for speech: no time, no "37 of 400", and no user@host in joins, parts and quits. The screen still shows them.

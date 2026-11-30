@@ -442,8 +442,8 @@ fun AppRoot(
         // Welcome screen gate: shown before everything else on first launch.
         if (showWelcome) {
             WelcomeScreen(
-                onContinue = { langCode, nick ->
-                    vm.completeWelcome(langCode, nick)
+                onContinue = { langCode, nick, keepHistory, keepLogs, keepEncrypted ->
+                    vm.completeWelcome(langCode, nick, keepHistory, keepLogs, keepEncrypted)
                     welcomeCompletedThisSession = true
                 }
             )
@@ -661,6 +661,8 @@ fun AppRoot(
                     onMeasureLogs = vm::internalLogsSize,
                     onExportLogs = vm::exportInternalLogs,
                     onDeleteLogs = vm::deleteInternalLogs,
+                    onMeasureHistory = vm::keptHistorySize,
+                    onDeleteHistory = vm::deleteKeptHistory,
                     onImportBackup = { uri -> vm.importBackup(uri) },
                     onRestoreBackup = { uri, passphrase, withoutPasswords -> vm.restoreBackup(uri, passphrase, withoutPasswords) },
                     onCancelRestore = vm::cancelRestore,

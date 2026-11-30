@@ -51,6 +51,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.core.os.LocaleListCompat
 import fail.terrible.dev.heydrun.R
+import fail.terrible.dev.heydrun.ui.kit.SwitchRow
 import java.util.Locale
 import fail.terrible.dev.heydrun.ui.kit.AnnotatedChoicePicker
 import fail.terrible.dev.heydrun.ui.kit.ButtonStyle
@@ -112,7 +113,7 @@ private val NICK_REGEX = Regex("^[A-Za-z_\\\\\\[\\]{}^`|][A-Za-z0-9_\\\\\\[\\]{}
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun WelcomeScreen(
-    onContinue: (languageCode: String, nick: String) -> Unit,
+    onContinue: (languageCode: String, nick: String, keepHistory: Boolean, keepLogs: Boolean, keepEncrypted: Boolean) -> Unit,
 ) {
     val context = LocalContext.current
     val res = LocalResources.current
@@ -126,6 +127,9 @@ fun WelcomeScreen(
     var selectedLang by remember { mutableStateOf(deviceLang) }
     var nick by remember { mutableStateOf("") }
     var nickError by remember { mutableStateOf<String?>(null) }
+    var keepHistory by remember { mutableStateOf(false) }
+    var keepLogs by remember { mutableStateOf(false) }
+    var keepEncrypted by remember { mutableStateOf(false) }
     var showContent by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) { showContent = true }
@@ -147,7 +151,7 @@ fun WelcomeScreen(
             !NICK_REGEX.matches(trimmed) -> nickError = res.getString(R.string.welcome_nick_error_invalid)
             else -> {
                 applyLocale(context, selectedLang)
-                onContinue(selectedLang, trimmed)
+                onContinue(selectedLang, trimmed, keepHistory, keepLogs, keepEncrypted)
             }
         }
     }
@@ -221,6 +225,28 @@ fun WelcomeScreen(
                         imeAction = ImeAction.Done,
                         onImeAction = { submit() },
                     )
+
+                    // Whether conversations are kept, asked once here: all off unless chosen.
+                    Spacer(Modifier.height(24.dp))
+                    Text(
+                        stringResource(R.string.welcome_keeping_heading),
+                        style = MaterialTheme.typography.titleMedium,
+                        modifier = Modifier.fillMaxWidth().semantics { heading() },
+                    )
+                    Text(
+                        stringResource(R.string.welcome_keeping_intro),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
+                    )
+                    SwitchRow(stringResource(R.string.setting_keep_history), keepHistory, { keepHistory = it },
+                        description = stringResource(R.string.setting_keep_history_desc))
+                    SwitchRow(stringResource(R.string.welcome_keep_logs), keepLogs, { keepLogs = it },
+                        description = stringResource(R.string.welcome_keep_logs_desc))
+                    SwitchRow(stringResource(R.string.setting_log_encrypted), keepEncrypted && (keepHistory || keepLogs), { keepEncrypted = it },
+                        description = stringResource(R.string.setting_log_encrypted_desc),
+                        enabled = keepHistory || keepLogs,
+                        disabledReason = stringResource(R.string.kit_turn_on_either, stringResource(R.string.setting_keep_history), stringResource(R.string.welcome_keep_logs)))
 
                     Spacer(Modifier.height(24.dp))
                 }

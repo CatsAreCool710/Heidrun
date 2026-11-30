@@ -130,8 +130,11 @@ class HistoryStore(context: Context?, name: String? = FILE_NAME) {
         if (buffer == null) db.delete("lines", "net = ?", arrayOf(netId))
         else db.delete("lines", "net = ? AND buffer = ?", arrayOf(netId, buffer.lowercase()))
 
-    /** Forgets every line. */
-    fun forgetAll() { db.delete("lines", null, null) }
+    /** Forgets every line, and gives the space back. */
+    fun forgetAll() {
+        db.delete("lines", null, null)
+        db.execSQL("VACUUM")
+    }
 
     /** How many lines are kept. */
     fun count(): Long = android.database.DatabaseUtils.queryNumEntries(db, "lines")

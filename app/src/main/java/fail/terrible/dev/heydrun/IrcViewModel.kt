@@ -1561,12 +1561,15 @@ class IrcViewModel(
         updateSettings { copy(permissionsStepDone = true) }
     }
 
-    fun completeWelcome(languageCode: String, nick: String) {
+    fun completeWelcome(languageCode: String, nick: String, keepHistory: Boolean = false, keepLogs: Boolean = false, keepEncrypted: Boolean = false) {
         updateAllDefaultNetworkNicks(nick)
         updateSettings {
             copy(
                 welcomeCompleted = true,
-                appLanguage = languageCode
+                appLanguage = languageCode,
+                keepHistory = keepHistory,
+                loggingEnabled = keepLogs,
+                logEncrypted = keepEncrypted && (keepHistory || keepLogs),
             )
         }
     }
@@ -1742,6 +1745,25 @@ class IrcViewModel(
         viewModelScope.launch {
             val ok = withContext(Dispatchers.IO) { runCatching { logs.deleteInternalLogs() }.isSuccess }
             logsToast(if (ok) R.string.setting_logs_deleted else R.string.setting_logs_delete_failed)
+            onDone()
+        }
+    }
+
+    /** Bytes the kept history takes, its database and any journal beside it. */
+    suspend fun keptHistorySize(): Long = withContext(Dispatchers.IO) {
+        val db = appContext.getDatabasePath(HistoryStore.FILE_NAME)
+        listOf(db, java.io.File(db.path + "-journal"), java.io.File(db.path + "-wal")).sumOf { if (it.isFile) it.length() else 0L }
+    }
+
+    /**
+     * Delete the whole kept history, then call [onDone] on the main thread. Lines already on
+     * screen stay until their buffer closes.
+     */
+    fun deleteKeptHistory(onDone: () -> Unit = {}) {
+        viewModelScope.launch {
+            val ok = withContext(historyLane) { runCatching { history.forgetAll() }.isSuccess }
+            keptHistoryDone.clear()
+            logsToast(if (ok) R.string.setting_history_deleted else R.string.setting_history_delete_failed)
             onDone()
         }
     }

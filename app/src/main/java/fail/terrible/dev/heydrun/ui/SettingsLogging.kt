@@ -67,14 +67,57 @@ internal fun LazyListScope.loggingSettings(
     confirmDeleteLogsState: androidx.compose.runtime.MutableState<Boolean>,
     exportLogsLauncher: androidx.activity.result.ActivityResultLauncher<String>,
     folderPicker: androidx.activity.result.ActivityResultLauncher<Uri?>,
+    historyBytesState: androidx.compose.runtime.MutableState<Long?>,
+    confirmDeleteHistoryState: androidx.compose.runtime.MutableState<Boolean>,
 ) {
     var logsBytes by logsBytesState
     var confirmDeleteLogs by confirmDeleteLogsState
+    val historyBytes by historyBytesState
+    var confirmDeleteHistory by confirmDeleteHistoryState
 if (onePage) item(key = "hdr_LOGGING") { OnePageHeader(SettingsCategory.LOGGING) }
+
+// The history kept to scroll back through, then the text logs.
+item(key = "history_hdr") { SettingsSubheading(stringResource(R.string.settings_history_heading)) }
+item(key = "keep_history") {
+    SettingToggle(stringResource(R.string.setting_keep_history), s.keepHistory, description = stringResource(R.string.setting_keep_history_desc)) {
+        onUpdate { copy(keepHistory = !keepHistory) }
+    }
+}
+item(key = "history_days") {
+    KitNumberField(
+        value = s.historyDays,
+        range = 0..3650,
+        onCommit = { n -> onUpdate { copy(historyDays = n) } },
+        label = stringResource(R.string.setting_history_days),
+        hint = stringResource(R.string.setting_retention_days_hint),
+        enabled = s.keepHistory,
+        disabledReason = turnOnFirst(s.keepHistory, R.string.setting_keep_history),
+    )
+}
+// What it takes and a way to delete it, with history on or off: turning it off keeps what's kept.
+item(key = "history_size") {
+    val bytes = historyBytes
+    if (bytes != null) Column(Modifier.fillMaxWidth()) {
+        Text(
+            if (bytes == 0L) stringResource(R.string.setting_history_none)
+            else stringResource(R.string.setting_history_size, android.text.format.Formatter.formatShortFileSize(ctx, bytes)),
+            style = MaterialTheme.typography.bodySmall,
+        )
+        if (bytes > 0L) KitButton(label = stringResource(R.string.setting_history_delete), onClick = { confirmDeleteHistory = true })
+    }
+}
+// For both: decrypted lines go into neither unless this is on.
+item(key = "log_encrypted") {
+    SettingToggle(stringResource(R.string.setting_log_encrypted), s.logEncrypted, description = stringResource(R.string.setting_log_encrypted_desc),
+        disabledReason = if (s.keepHistory || s.loggingEnabled) null
+            else stringResource(R.string.kit_turn_on_either, stringResource(R.string.setting_keep_history), stringResource(R.string.setting_enable_logging))) {
+        onUpdate { copy(logEncrypted = !logEncrypted) }
+    }
+}
+item(key = "logs_hdr") { SettingsSubheading(stringResource(R.string.settings_logs_heading)) }
 
 item(key = "set_74") { SettingToggle(stringResource(R.string.setting_enable_logging), s.loggingEnabled) { onUpdate { copy(loggingEnabled = !loggingEnabled) } } }
 item(key = "set_75") { SettingToggle(stringResource(R.string.setting_log_server), s.logServerBuffer) { onUpdate { copy(logServerBuffer = !logServerBuffer) } } }
-item(key = "log_encrypted") { SettingToggle(stringResource(R.string.setting_log_encrypted), s.logEncrypted, description = stringResource(R.string.setting_log_encrypted_desc)) { onUpdate { copy(logEncrypted = !logEncrypted) } } }
 
 item(key = "set_76") {
     val label = if (s.logFolderUri.isNullOrBlank()) stringResource(R.string.setting_log_internal) else stringResource(R.string.setting_log_custom)

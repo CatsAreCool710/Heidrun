@@ -130,6 +130,9 @@ fun SettingsScreen(
     onMeasureLogs: suspend () -> Long = { 0L },
     onExportLogs: (Uri) -> Unit = {},
     onDeleteLogs: (onDone: () -> Unit) -> Unit = {},
+    /** Bytes the kept history takes. */
+    onMeasureHistory: suspend () -> Long = { 0L },
+    onDeleteHistory: (onDone: () -> Unit) -> Unit = {},
     onImportBackup: (Uri) -> Unit = {},
     /** Restore again once the passphrase for a backup's passwords is known, or without them. */
     onRestoreBackup: (Uri, String?, Boolean) -> Unit = { _, _, _ -> },
@@ -182,6 +185,11 @@ fun SettingsScreen(
     // Measured with or without a chosen folder: logs written to app storage before a folder was
     // picked stay there, and need the same way out.
     LaunchedEffect(s.logFolderUri) { logsBytes = onMeasureLogs() }
+    val historyBytesState = remember { mutableStateOf<Long?>(null) }
+    var historyBytes by historyBytesState
+    val confirmDeleteHistoryState = remember { mutableStateOf(false) }
+    var confirmDeleteHistory by confirmDeleteHistoryState
+    LaunchedEffect(s.keepHistory) { historyBytes = onMeasureHistory() }
     val exportLogsLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.CreateDocument("application/zip")
     ) { uri: Uri? ->
@@ -584,7 +592,7 @@ fun SettingsScreen(
             }
 
             if (onePage || current == SettingsCategory.LOGGING) {
-                loggingSettings(state, s, ctx, onUpdate, onePage, logsBytesState, confirmDeleteLogsState, exportLogsLauncher, folderPicker)
+                loggingSettings(state, s, ctx, onUpdate, onePage, logsBytesState, confirmDeleteLogsState, exportLogsLauncher, folderPicker, historyBytesState, confirmDeleteHistoryState)
                 historySettings(state, s, ctx, onUpdate, onePage)
             }
 
@@ -674,6 +682,19 @@ fun SettingsScreen(
                 onDeleteLogs { logsScope.launch { logsBytes = onMeasureLogs() } }
             },
             onDismiss = { confirmDeleteLogs = false },
+        )
+    }
+
+    if (confirmDeleteHistory) {
+        ConfirmDialog(
+            title = stringResource(R.string.setting_history_delete_title),
+            body = stringResource(R.string.setting_history_delete_body),
+            confirmLabel = stringResource(R.string.delete),
+            onConfirm = {
+                confirmDeleteHistory = false
+                onDeleteHistory { logsScope.launch { historyBytes = onMeasureHistory() } }
+            },
+            onDismiss = { confirmDeleteHistory = false },
         )
     }
 

@@ -89,6 +89,30 @@ class VmHistoryTest : VmTest() {
     }
 
     @Test
+    fun theWelcomeChoicesAreKeptAndEncryptedOnlyWithOneOfThem() {
+        val h = app()
+        h.vm.completeWelcome("en", "me", keepHistory = false, keepLogs = false, keepEncrypted = true)
+        h.waitFor { h.vm.state.value.settings.welcomeCompleted }
+        assertFalse(h.vm.state.value.settings.logEncrypted)
+        h.vm.completeWelcome("en", "me", keepHistory = true, keepLogs = false, keepEncrypted = true)
+        h.waitFor { h.vm.state.value.settings.keepHistory }
+        val s = h.vm.state.value.settings
+        assertTrue(s.logEncrypted && !s.loggingEnabled)
+    }
+
+    @Test
+    fun deletingTheHistoryLeavesNothingKept() {
+        val h = app { copy(keepHistory = true) }
+        h.join("#c", "bob")
+        h.hear(":bob!b@h PRIVMSG #c :hello")
+        h.waitFor { h.kept("#c").isNotEmpty() }
+        var done = false
+        h.vm.deleteKeptHistory { done = true }
+        h.waitFor { done }
+        assertEquals(emptyList<String>(), h.kept("#c"))
+    }
+
+    @Test
     fun commandResultsAndTheServerBufferAreNotKept() {
         val h = app { copy(keepHistory = true) }
         h.hear(":srv NOTICE me :server says hi")

@@ -3241,7 +3241,7 @@
     <string name="log_search_title">Kayıtlarda ara</string>
     <string name="history_search_title">Geçmişte ara</string>
     <string name="log_search_hint">Mesaj ara</string>
-    <string name="log_search_help">Tüm sözcükler geçmelidir. Bir ifadeyi tırnak içine alın, bir kişinin mesajları için from:nick kullanın.</string>
+    <string name="log_search_help">Tüm kelimeler geçmelidir. Bir ifadeyi tırnak içine al; bir kişinin mesajları için from:nick, bir konuşma için in:#kanal kullan.</string>
     <string name="log_search_scope_network">Bu ağ</string>
     <string name="log_search_scope_all">Tüm ağlar</string>
     <string name="log_search_results">Sonuç: %1$d</string>

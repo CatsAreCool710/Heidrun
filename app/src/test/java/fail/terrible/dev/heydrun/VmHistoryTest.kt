@@ -466,6 +466,21 @@ class VmHistoryTest : VmTest() {
     }
 
     @Test
+    fun searchInOneConversation() {
+        val h = app { copy(keepHistory = true) }
+        h.join("#a", "bob")
+        h.join("#b", "bob")
+        h.hear(":bob!b@h PRIVMSG #a :shared word here")
+        h.hear(":bob!b@h PRIVMSG #b :shared word there")
+        h.waitFor { h.kept("#a").isNotEmpty() && h.kept("#b").isNotEmpty() }
+        h.vm.searchLogs("shared in:#b", LogSearchScope.NETWORK, h.vm.bufKey(h.netId, "#a"))
+        h.waitFor { h.vm.logSearch.value.searched }
+        val hits = h.vm.logSearch.value.hits
+        assertEquals(hits.toString(), 1, hits.size)
+        assertTrue("there" in hits[0].line)
+    }
+
+    @Test
     fun commandResultsAndTheServerBufferAreNotKept() {
         val h = app { copy(keepHistory = true) }
         h.hear(":srv NOTICE me :server says hi")

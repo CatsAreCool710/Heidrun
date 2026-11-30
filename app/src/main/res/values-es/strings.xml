@@ -3241,7 +3241,7 @@
     <string name="log_search_title">Buscar en los registros</string>
     <string name="history_search_title">Buscar en el historial</string>
     <string name="log_search_hint">Buscar mensajes</string>
-    <string name="log_search_help">Deben aparecer todas las palabras. Pon una frase entre comillas y usa from:nick para los mensajes de una persona.</string>
+    <string name="log_search_help">Deben aparecer todas las palabras. Pon una frase entre comillas, usa from:nick para los mensajes de una persona e in:#canal para una conversación.</string>
     <string name="log_search_scope_network">Esta red</string>
     <string name="log_search_scope_all">Todas las redes</string>
     <string name="log_search_results">Resultados: %1$d</string>

@@ -3223,7 +3223,7 @@
     <string name="log_search_title">Search logs</string>
     <string name="history_search_title">Search history</string>
     <string name="log_search_hint">Search messages</string>
-    <string name="log_search_help">All words must appear. Put a phrase in quotes, and use from:nick for one person\'s messages.</string>
+    <string name="log_search_help">All words must appear. Put a phrase in quotes, use from:nick for one person\'s messages, and in:#channel for one conversation.</string>
     <string name="log_search_scope_network">This network</string>
     <string name="log_search_scope_all">All networks</string>
     <string name="log_search_results">Results: %1$d</string>

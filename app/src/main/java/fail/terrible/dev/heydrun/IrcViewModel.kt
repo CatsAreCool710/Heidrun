@@ -1173,7 +1173,7 @@ class IrcViewModel(
      * Search the logs for [raw], in [bufferKey]'s log, its network's logs, or all of them. The
      * result arrives in [logSearch].
      */
-    fun searchLogs(raw: String, scope: LogSearchScope, bufferKey: String?) {
+    fun searchLogs(raw: String, chosenScope: LogSearchScope, chosenKey: String?) {
         logSearchJob?.cancel()
         val query = LogSearch.parse(raw)
         if (query.isEmpty) {
@@ -1181,10 +1181,17 @@ class IrcViewModel(
             return
         }
         val st = _state.value
+        val chosenNet = chosenKey?.takeIf { it.contains("::") }?.let { splitKey(it).first }
+        // in:#channel: that conversation, on the network searched, or of that name on every one.
+        val inBuffer = query.inBuffer
+        val scope = if (inBuffer != null && chosenScope != LogSearchScope.ALL && chosenNet != null) LogSearchScope.BUFFER else chosenScope
+        val bufferKey = if (inBuffer != null && chosenNet != null) resolveBufferKey(chosenNet, inBuffer) else chosenKey
         val (netId, bufName) = bufferKey?.takeIf { it.contains("::") }?.let { splitKey(it) } ?: ("" to "")
         val netName = st.networks.firstOrNull { it.id == netId }?.name
         val networkFilter = if (scope == LogSearchScope.ALL || netName == null) null else netName
-        val bufferFilter = if (scope == LogSearchScope.BUFFER && netName != null && bufName.isNotBlank()) bufName else null
+        val bufferFilter = inBuffer ?: if (scope == LogSearchScope.BUFFER && netName != null && bufName.isNotBlank()) bufName else null
+        // Every network's conversation of that name, the bouncer's included, when searching everywhere.
+        fun inIt(h: LogSearchHit) = inBuffer == null || h.buffer.equals(inBuffer, ignoreCase = true)
         val folder = st.settings.logFolderUri
         _logSearch.value = LogSearchState(running = true, query = raw)
         logSearchJob = viewModelScope.launch {
@@ -1202,11 +1209,11 @@ class IrcViewModel(
                 val kept = searchKeptHistory(
                     query,
                     netId.takeIf { scope != LogSearchScope.ALL && it.isNotBlank() },
-                    bufName.takeIf { scope == LogSearchScope.BUFFER && it.isNotBlank() },
+                    inBuffer ?: bufName.takeIf { scope == LogSearchScope.BUFFER && it.isNotBlank() },
                 )
                 val inLogs = logHits.mapTo(HashSet()) { it.networkDir.lowercase() + "\u0000" + it.buffer.lowercase() + "\u0000" + it.line }
                 val keptNew = kept.filter { it.networkDir.lowercase() + "\u0000" + it.buffer.lowercase() + "\u0000" + it.line !in inLogs }
-                val hits = LogSearch.newestFirst(logHits + keptNew, 300)
+                val hits = LogSearch.newestFirst((logHits + keptNew).filter(::inIt), 300)
                 val more = logMore || logHits.size + keptNew.size > 300
                 if (!job.isActive) return@launch
                 _logSearch.value = LogSearchState(
@@ -1217,7 +1224,7 @@ class IrcViewModel(
                 val (all, answered, truncated) = finishServerSearches(query, server, hits, more)
                 if (job.isActive) {
                     _logSearch.value = LogSearchState(
-                        running = false, query = raw, hits = all, truncated = truncated, searched = true,
+                        running = false, query = raw, hits = all.filter(::inIt), truncated = truncated, searched = true,
                         serverSearched = answered,
                     )
                 }

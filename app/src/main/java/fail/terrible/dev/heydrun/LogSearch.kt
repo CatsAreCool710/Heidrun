@@ -55,15 +55,19 @@ data class LogSearchHit(
  */
 object LogSearch {
 
-    /** A parsed query. [fromTyped] is [from] as typed, before lowercasing. */
-    class Query(val terms: List<String>, val from: String?, val fromTyped: String? = from) {
-        val isEmpty: Boolean get() = terms.isEmpty() && from == null
+    /**
+     * A parsed query. [fromTyped] is [from] as typed, before lowercasing. [inBuffer], from
+     * in:#channel, is the conversation to look in, as typed.
+     */
+    class Query(val terms: List<String>, val from: String?, val fromTyped: String? = from, val inBuffer: String? = null) {
+        val isEmpty: Boolean get() = terms.isEmpty() && from == null && inBuffer == null
     }
 
     fun parse(raw: String): Query {
         val terms = mutableListOf<String>()
         var from: String? = null
         var fromTyped: String? = null
+        var inBuffer: String? = null
         var i = 0
         val s = raw.trim()
         while (i < s.length) {
@@ -82,12 +86,14 @@ object LogSearch {
                 fromTyped = word.substring(5).trimStart('<', '@', '+', '%', '&', '~').trimEnd('>', ':', ',')
                     .takeIf { it.isNotEmpty() }
                 from = fromTyped?.lowercase(Locale.ROOT)
+            } else if (word.startsWith("in:", ignoreCase = true) && word.length > 3) {
+                inBuffer = word.substring(3).trimEnd(',', ':')
             } else {
                 terms += word.lowercase(Locale.ROOT)
             }
             i = end
         }
-        return Query(terms, from, fromTyped)
+        return Query(terms, from, fromTyped, inBuffer)
     }
 
     /** The message part of a log line: everything after the timestamp's tab. */

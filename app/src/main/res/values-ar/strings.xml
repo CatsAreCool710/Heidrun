@@ -685,7 +685,7 @@
     <string name="setting_log_formatting">الاحتفاظ بالألوان والتنسيق</string>
     <string name="setting_log_day_changed">أسطر تغيّر اليوم في السجلات</string>
     <string name="setting_log_day_changed_desc">مفعّل افتراضيًا. يحصل الملف غير المقسّم حسب اليوم على سطر irssi ‏«--- Day changed Mon Nov 30 2026» عند كتابة أول سطر من يوم جديد.</string>
-    <string name="log_day_changed_daily">لكل يوم ملفه الخاص.</string>
+    <string name="log_day_changed_daily">«ملف سجل جديد» مضبوط على كل يوم، فلكل يوم ملفه.</string>
     <string name="setting_log_formatting_desc">متوقف افتراضيًا: السجلات نص عادي. عند التفعيل تبقى رموز ألوان IRC والخط العريض، كما يستطيع irssi، لعارض يُظهرها.</string>
     <string name="setting_log_split">ملف سجل جديد</string>
     <string name="log_split_none">واحد لكل محادثة</string>
@@ -707,6 +707,10 @@
     <string name="setting_history_size">يستخدم السجل %1$s</string>
     <string name="setting_history_none">لم يُحفظ أي سجل بعد</string>
     <string name="setting_history_delete">حذف السجل</string>
+    <string name="history_all_heading">كل السجل المحفوظ</string>
+    <string name="setting_history_export_all">تصدير كل السجل</string>
+    <string name="setting_history_delete_all">حذف كل السجل</string>
+    <string name="closed_deleted">حُذف سجل %1$s</string>
     <string name="closed_conversations">المحادثات المغلقة</string>
     <string name="closed_conversation_on">%1$s على %2$s</string>
     <string name="closed_network_gone">شبكة حُذفت</string>
@@ -1956,6 +1960,9 @@
     <string name="cmd_scrollback">الانتقال إلى وقت أو تاريخ في هذه المحادثة أو بدايتها أو نهايتها مع تحميل المحفوظ</string>
     <string name="menu_find">البحث في المحادثة</string>
     <string name="find_go">بحث</string>
+    <string name="find_text_needed">اكتب النص أو الاسم أولًا.</string>
+    <string name="find_searching_older">جارٍ البحث في السجل المحفوظ…</string>
+    <string name="find_last_match">آخر نتيجة</string>
     <string name="find_text">نص أو اسم للبحث عنه</string>
     <string name="vm_gsearch_usage">الاستخدام: ‎/gsearch &lt;text&gt;</string>
     <string name="vm_no_matches_buffers">لا نتائج مطابقة لـ \"%1$s\" في %2$s مخزناً مؤقتاً</string>

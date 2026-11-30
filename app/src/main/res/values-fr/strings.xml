@@ -685,7 +685,7 @@
     <string name="setting_log_formatting">Garder couleurs et mise en forme</string>
     <string name="setting_log_day_changed">Lignes de changement de jour dans les journaux</string>
     <string name="setting_log_day_changed_desc">Activé par défaut. Un fichier non découpé par jour reçoit la ligne d’irssi « --- Day changed Mon Nov 30 2026 » à la première ligne d’un nouveau jour.</string>
-    <string name="log_day_changed_daily">Chaque jour a son propre fichier.</string>
+    <string name="log_day_changed_daily">« Nouveau fichier journal » est sur Chaque jour : chaque jour a son fichier.</string>
     <string name="setting_log_formatting_desc">Désactivé par défaut : les journaux sont en texte brut. Activé, les codes de couleur et de gras d’IRC restent, comme irssi peut les garder, pour une visionneuse qui les affiche.</string>
     <string name="setting_log_split">Nouveau fichier journal</string>
     <string name="log_split_none">Un par conversation</string>
@@ -707,6 +707,10 @@
     <string name="setting_history_size">L’historique occupe %1$s</string>
     <string name="setting_history_none">Aucun historique conservé pour l’instant</string>
     <string name="setting_history_delete">Supprimer l’historique</string>
+    <string name="history_all_heading">Tout l’historique conservé</string>
+    <string name="setting_history_export_all">Exporter tout l’historique</string>
+    <string name="setting_history_delete_all">Supprimer tout l’historique</string>
+    <string name="closed_deleted">Historique de %1$s supprimé</string>
     <string name="closed_conversations">Conversations fermées</string>
     <string name="closed_conversation_on">%1$s sur %2$s</string>
     <string name="closed_network_gone">un réseau supprimé depuis</string>
@@ -1956,6 +1960,9 @@
     <string name="cmd_scrollback">Aller à une heure ou une date de cette conversation, à son début ou sa fin, en chargeant ce qui est conservé</string>
     <string name="menu_find">Rechercher dans la conversation</string>
     <string name="find_go">Rechercher</string>
+    <string name="find_text_needed">Tapez d’abord le texte ou le pseudo.</string>
+    <string name="find_searching_older">Recherche dans l’historique conservé…</string>
+    <string name="find_last_match">Dernière correspondance</string>
     <string name="find_text">Texte ou pseudo à trouver</string>
     <string name="vm_gsearch_usage">Utilisation : /gsearch &lt;texte&gt;</string>
     <string name="vm_no_matches_buffers">Aucun résultat pour « %1$s » dans %2$s tampons</string>

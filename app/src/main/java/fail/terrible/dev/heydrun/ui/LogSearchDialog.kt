@@ -193,7 +193,7 @@ fun LogSearchDialog(
                         search.searched && search.hits.isEmpty() -> Column {
                             val none = stringResource(R.string.log_search_none)
                             Text(none, modifier = Modifier.announcedWhenSettled(none))
-                            if (!loggingEnabled && search.serverSearched == 0) {
+                            if (!loggingEnabled && !keepHistory && search.serverSearched == 0) {
                                 Text(
                                     stringResource(R.string.log_search_logging_off),
                                     style = MaterialTheme.typography.bodySmall,

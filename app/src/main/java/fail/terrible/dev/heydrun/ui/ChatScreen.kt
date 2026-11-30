@@ -2295,17 +2295,21 @@ fun ChatScreen(
     // brought in from the kept history.
     if (showFind && viewModel != null && selected.isNotBlank()) {
         var findText by remember { mutableStateOf(state.findOverlay?.query.orEmpty()) }
+        val findFocus = remember { androidx.compose.ui.focus.FocusRequester() }
+        LaunchedEffect(Unit) { runCatching { findFocus.requestFocus() } }
         val go = { if (findText.isNotBlank()) { viewModel.searchFromToolbar(findText); showFind = false } }
         fail.terrible.dev.heydrun.ui.kit.KitDialog(
             title = stringResource(R.string.menu_find),
             onDismiss = { showFind = false },
-            confirm = fail.terrible.dev.heydrun.ui.kit.DialogAction(stringResource(R.string.find_go)) { go() },
+            confirm = fail.terrible.dev.heydrun.ui.kit.DialogAction(stringResource(R.string.find_go),
+                blockedBy = if (findText.isBlank()) stringResource(R.string.find_text_needed) else null) { go() },
             contentTakesFocus = true,
         ) {
             fail.terrible.dev.heydrun.ui.kit.KitField(
                 value = findText,
                 onValueChange = { findText = it },
                 label = stringResource(R.string.find_text),
+                modifier = Modifier.focusRequester(findFocus),
                 imeAction = androidx.compose.ui.text.input.ImeAction.Search,
                 onImeAction = { go() },
             )
@@ -2329,6 +2333,8 @@ fun ChatScreen(
         val netName = state.networks.firstOrNull { it.id == selNet }?.name ?: selNet
         val ctx = LocalContext.current
         val exportConversation = rememberConversationExport { uri -> viewModel.exportConversation(uri, selNet, selName) }
+        // Offered only when something of it is kept.
+        val hasKept by androidx.compose.runtime.produceState(false, selected) { value = viewModel.hasKeptHistory(selected) }
         ChannelSettingsDialog(
             name = selBufName,
             isChannel = isChannel,
@@ -2339,7 +2345,7 @@ fun ChatScreen(
                 showChannelSettings = false
             },
             onDismiss = { showChannelSettings = false },
-            onExportHistory = { exportConversation.launchPicker(ctx, conversationFileName(netName, selName)) },
+            onExportHistory = if (!hasKept) null else ({ exportConversation.launchPicker(ctx, conversationFileName(netName, selName)) }),
         )
     }
 

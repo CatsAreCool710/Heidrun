@@ -92,7 +92,7 @@ item(key = "log_encrypted") {
 }
 item(key = "logs_hdr") { SettingsSubheading(stringResource(R.string.settings_logs_heading)) }
 
-item(key = "set_74") { SettingToggle(stringResource(R.string.setting_enable_logging), s.loggingEnabled, reveals = true) { onUpdate { copy(loggingEnabled = !loggingEnabled) } } }
+item(key = "set_74") { SettingToggle(stringResource(R.string.setting_enable_logging), s.loggingEnabled, modifier = Modifier.settingTarget("set_74"), reveals = true) { onUpdate { copy(loggingEnabled = !loggingEnabled) } } }
 // What's logged and how, shown once logging is on.
 if (s.loggingEnabled) {
     item(key = "set_75") { SettingToggle(stringResource(R.string.setting_log_server), s.logServerBuffer) { onUpdate { copy(logServerBuffer = !logServerBuffer) } } }
@@ -102,12 +102,6 @@ if (s.loggingEnabled) {
     }
     item(key = "log_formatting") {
         SettingToggle(stringResource(R.string.setting_log_formatting), s.logFormatting, description = stringResource(R.string.setting_log_formatting_desc)) { onUpdate { copy(logFormatting = !logFormatting) } }
-    }
-    item(key = "log_day_changed") {
-        SettingToggle(stringResource(R.string.setting_log_day_changed), s.logDayChanged, description = stringResource(R.string.setting_log_day_changed_desc),
-            disabledReason = if (s.logSplit == LogSplit.DAY) stringResource(R.string.log_day_changed_daily) else null) {
-            onUpdate { copy(logDayChanged = !logDayChanged) }
-        }
     }
     item(key = "log_split") {
         ChoicePicker(
@@ -119,6 +113,12 @@ if (s.loggingEnabled) {
             ),
             current = s.logSplit,
         ) { v -> onUpdate { copy(logSplit = v) } }
+    }
+    item(key = "log_day_changed") {
+        SettingToggle(stringResource(R.string.setting_log_day_changed), s.logDayChanged, description = stringResource(R.string.setting_log_day_changed_desc),
+            disabledReason = if (s.logSplit == LogSplit.DAY) stringResource(R.string.log_day_changed_daily) else null) {
+            onUpdate { copy(logDayChanged = !logDayChanged) }
+        }
     }
 }
 

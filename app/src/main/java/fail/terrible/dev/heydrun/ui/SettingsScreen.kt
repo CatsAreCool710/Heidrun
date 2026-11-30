@@ -756,7 +756,7 @@ fun SettingsScreen(
             confirmLabel = stringResource(R.string.delete),
             onConfirm = {
                 confirmDeleteHistory = false
-                onDeleteHistory { logsScope.launch { historyBytes = onMeasureHistory() } }
+                onDeleteHistory { logsScope.launch { historyBytes = onMeasureHistory(); closedConversations = onListClosed() } }
             },
             onDismiss = { confirmDeleteHistory = false },
         )

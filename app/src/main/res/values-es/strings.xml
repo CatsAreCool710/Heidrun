@@ -685,7 +685,7 @@
     <string name="setting_log_formatting">Conservar colores y formato</string>
     <string name="setting_log_day_changed">Líneas de cambio de día en los registros</string>
     <string name="setting_log_day_changed_desc">Activado de forma predeterminada. Un archivo no dividido por días recibe la línea de irssi «--- Day changed Mon Nov 30 2026» al escribir la primera línea de un nuevo día.</string>
-    <string name="log_day_changed_daily">Cada día tiene su propio archivo.</string>
+    <string name="log_day_changed_daily">«Nuevo archivo de registro» está en Cada día, así que cada día tiene su archivo.</string>
     <string name="setting_log_formatting_desc">Desactivado de forma predeterminada: los registros son texto plano. Activado, se mantienen los códigos de color y negrita de IRC, como puede irssi, para un visor que los muestre.</string>
     <string name="setting_log_split">Nuevo archivo de registro</string>
     <string name="log_split_none">Uno por conversación</string>
@@ -707,6 +707,10 @@
     <string name="setting_history_size">El historial ocupa %1$s</string>
     <string name="setting_history_none">Aún no hay historial guardado</string>
     <string name="setting_history_delete">Borrar historial</string>
+    <string name="history_all_heading">Todo el historial guardado</string>
+    <string name="setting_history_export_all">Exportar todo el historial</string>
+    <string name="setting_history_delete_all">Borrar todo el historial</string>
+    <string name="closed_deleted">Historial de %1$s borrado</string>
     <string name="closed_conversations">Conversaciones cerradas</string>
     <string name="closed_conversation_on">%1$s en %2$s</string>
     <string name="closed_network_gone">una red ya eliminada</string>
@@ -1956,6 +1960,9 @@
     <string name="cmd_scrollback">Ir a una hora o fecha de esta conversación, su inicio o su final, cargando lo guardado</string>
     <string name="menu_find">Buscar en la conversación</string>
     <string name="find_go">Buscar</string>
+    <string name="find_text_needed">Escribe antes el texto o el nick.</string>
+    <string name="find_searching_older">Buscando en el historial guardado…</string>
+    <string name="find_last_match">Última coincidencia</string>
     <string name="find_text">Texto o nick que buscar</string>
     <string name="vm_gsearch_usage">Uso: /gsearch &lt;texto&gt;</string>
     <string name="vm_no_matches_buffers">Sin resultados para «%1$s» en %2$s búferes</string>

@@ -685,7 +685,7 @@
     <string name="setting_log_formatting">Kleuren en opmaak behouden</string>
     <string name="setting_log_day_changed">Dagwissel-regels in logs</string>
     <string name="setting_log_day_changed_desc">Standaard aan. Een bestand dat niet per dag is gesplitst krijgt irssi’s “--- Day changed Mon Nov 30 2026” bij de eerste regel van een nieuwe dag.</string>
-    <string name="log_day_changed_daily">Elke dag heeft een eigen bestand.</string>
+    <string name="log_day_changed_daily">‘Nieuw logbestand’ staat op Elke dag, dus elke dag heeft een eigen bestand.</string>
     <string name="setting_log_formatting_desc">Standaard uit: logs zijn platte tekst. Aan blijven de kleur- en vetcodes van IRC staan, zoals irssi ze kan bewaren, voor een viewer die ze toont.</string>
     <string name="setting_log_split">Nieuw logbestand</string>
     <string name="log_split_none">Eén per gesprek</string>
@@ -707,6 +707,10 @@
     <string name="setting_history_size">Geschiedenis gebruikt %1$s</string>
     <string name="setting_history_none">Nog geen geschiedenis bewaard</string>
     <string name="setting_history_delete">Geschiedenis verwijderen</string>
+    <string name="history_all_heading">Alle bewaarde geschiedenis</string>
+    <string name="setting_history_export_all">Alle geschiedenis exporteren</string>
+    <string name="setting_history_delete_all">Alle geschiedenis verwijderen</string>
+    <string name="closed_deleted">Geschiedenis van %1$s verwijderd</string>
     <string name="closed_conversations">Gesloten gesprekken</string>
     <string name="closed_conversation_on">%1$s op %2$s</string>
     <string name="closed_network_gone">een inmiddels verwijderd netwerk</string>
@@ -1956,6 +1960,9 @@
     <string name="cmd_scrollback">Naar een tijd of datum in dit gesprek gaan, het begin of einde, en bewaarde laden</string>
     <string name="menu_find">Zoeken in gesprek</string>
     <string name="find_go">Zoeken</string>
+    <string name="find_text_needed">Typ eerst de tekst of nick.</string>
+    <string name="find_searching_older">Zoeken in de bewaarde geschiedenis…</string>
+    <string name="find_last_match">Laatste treffer</string>
     <string name="find_text">Te zoeken tekst of nick</string>
     <string name="vm_gsearch_usage">Gebruik: /gsearch &lt;text&gt;</string>
     <string name="vm_no_matches_buffers">Geen resultaten voor \"%1$s\" in %2$s buffers</string>

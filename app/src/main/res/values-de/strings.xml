@@ -685,7 +685,7 @@
     <string name="setting_log_formatting">Farben und Formatierung behalten</string>
     <string name="setting_log_day_changed">Tageswechsel-Zeilen in Protokollen</string>
     <string name="setting_log_day_changed_desc">Standardmäßig an. Eine nicht nach Tagen geteilte Datei bekommt irssis „--- Day changed Mon Nov 30 2026“, wenn die erste Zeile eines neuen Tages geschrieben wird.</string>
-    <string name="log_day_changed_daily">Jeder Tag hat eine eigene Datei.</string>
+    <string name="log_day_changed_daily">„Neue Protokolldatei“ ist auf Jeden Tag gestellt, jeder Tag hat also eine eigene Datei.</string>
     <string name="setting_log_formatting_desc">Standardmäßig aus: Protokolle sind reiner Text. An bleiben IRCs Farb- und Fettcodes drin, wie irssi sie behalten kann, für einen Betrachter, der sie zeigt.</string>
     <string name="setting_log_split">Neue Protokolldatei</string>
     <string name="log_split_none">Eine pro Unterhaltung</string>
@@ -707,6 +707,10 @@
     <string name="setting_history_size">Der Verlauf belegt %1$s</string>
     <string name="setting_history_none">Noch kein Verlauf gespeichert</string>
     <string name="setting_history_delete">Verlauf löschen</string>
+    <string name="history_all_heading">Gesamter gespeicherter Verlauf</string>
+    <string name="setting_history_export_all">Gesamten Verlauf exportieren</string>
+    <string name="setting_history_delete_all">Gesamten Verlauf löschen</string>
+    <string name="closed_deleted">Verlauf von %1$s gelöscht</string>
     <string name="closed_conversations">Geschlossene Unterhaltungen</string>
     <string name="closed_conversation_on">%1$s in %2$s</string>
     <string name="closed_network_gone">einem inzwischen gelöschten Netzwerk</string>
@@ -1956,6 +1960,9 @@
     <string name="cmd_scrollback">Zu einer Uhrzeit oder einem Datum in dieser Unterhaltung, ihrem Anfang oder Ende gehen und Gespeichertes laden</string>
     <string name="menu_find">In Unterhaltung suchen</string>
     <string name="find_go">Suchen</string>
+    <string name="find_text_needed">Gib zuerst den Text oder Nick ein.</string>
+    <string name="find_searching_older">Suche im gespeicherten Verlauf …</string>
+    <string name="find_last_match">Letzter Treffer</string>
     <string name="find_text">Gesuchter Text oder Nick</string>
     <string name="vm_gsearch_usage">Verwendung: /gsearch &lt;text&gt;</string>
     <string name="vm_no_matches_buffers">Keine Treffer für \"%1$s\" in %2$s Puffern</string>

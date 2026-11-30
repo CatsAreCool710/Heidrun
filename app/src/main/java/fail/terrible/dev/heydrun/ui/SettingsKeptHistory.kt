@@ -122,17 +122,23 @@ internal fun LazyListScope.keptHistorySettings(
         item(key = "closed_hdr") { SettingsSubheading(stringResource(R.string.closed_conversations)) }
         for (c in closed) item(key = "closed_${c.netId}_${c.buffer}") {
             Column(Modifier.fillMaxWidth()) {
-                Text(stringResource(R.string.closed_conversation_on, c.buffer, c.network ?: stringResource(R.string.closed_network_gone)))
+                val name = stringResource(R.string.closed_conversation_on, c.buffer, c.network ?: stringResource(R.string.closed_network_gone))
+                Text(name)
+                // Each read with the conversation it's for, as the same buttons are on every row.
+                val open = stringResource(R.string.closed_open)
+                val export = stringResource(R.string.setting_history_export)
+                val delete = stringResource(R.string.setting_history_delete)
                 androidx.compose.foundation.layout.FlowRow(horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)) {
-                    // Not for a deleted network's, which the line above names as one.
-                    KitButton(label = stringResource(R.string.closed_open), onClick = { onOpenClosed(c) }, enabled = c.network != null)
-                    KitButton(label = stringResource(R.string.setting_history_export), onClick = { onExportClosed(c) })
-                    KitButton(label = stringResource(R.string.setting_history_delete), onClick = { onDeleteClosed(c) }, destructive = true)
+                    // A deleted network's can't be opened, which the line above says.
+                    if (c.network != null) KitButton(label = open, onClick = { onOpenClosed(c) }, description = "$open, $name")
+                    KitButton(label = export, onClick = { onExportClosed(c) }, description = "$export, $name")
+                    KitButton(label = delete, onClick = { onDeleteClosed(c) }, destructive = true, description = "$delete, $name")
                 }
             }
         }
     }
-    // What it takes and a way to delete it, with history on or off: turning it off keeps what's kept.
+    // What it all takes and a way to save or delete it, with history on or off: turning it off keeps what's kept.
+    item(key = "history_all_hdr") { SettingsSubheading(stringResource(R.string.history_all_heading)) }
     item(key = "history_size") {
         val bytes = historyBytes
         if (bytes != null) Column(Modifier.fillMaxWidth()) {
@@ -143,11 +149,11 @@ internal fun LazyListScope.keptHistorySettings(
             )
             // As text, a file for each conversation, to read elsewhere or keep.
             if (bytes > 0L) androidx.compose.foundation.layout.FlowRow(horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)) {
-                KitButton(label = stringResource(R.string.setting_history_export), onClick = {
+                KitButton(label = stringResource(R.string.setting_history_export_all), onClick = {
                     val ts = java.time.LocalDateTime.now().format(java.time.format.DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss"))
                     exportHistoryLauncher.launchPicker(ctx, "heydrun_history_$ts.zip")
                 })
-                KitButton(label = stringResource(R.string.setting_history_delete), onClick = { confirmDeleteHistory = true })
+                KitButton(label = stringResource(R.string.setting_history_delete_all), onClick = { confirmDeleteHistory = true }, destructive = true)
             }
         }
     }

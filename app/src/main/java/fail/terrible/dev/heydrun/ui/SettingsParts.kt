@@ -732,6 +732,8 @@ internal object SettingTargets {
     val appHaptics = SettingTarget(SettingsCategory.SOUNDS, "app_haptics")
     val ctcpReplies = SettingTarget(SettingsCategory.PRIVACY, "set_82")
     val dcc = SettingTarget(SettingsCategory.MEDIA, "set_86")
+    val keepHistory = SettingTarget(SettingsCategory.KEPT_HISTORY, "keep_history")
+    val logging = SettingTarget(SettingsCategory.LOGGING, "set_74")
 }
 
 /**

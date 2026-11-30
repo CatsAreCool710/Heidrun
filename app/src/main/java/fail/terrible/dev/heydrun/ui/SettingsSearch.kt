@@ -480,6 +480,17 @@ private val SEARCH_NEEDS: Map<Int, SearchNeed> = mapOf(
     R.string.vibration_intensity to SearchNeed.Setting(R.string.setting_vibrate_highlight, SettingTargets.vibrateHighlight) { it.vibrateOnHighlight },
     R.string.setting_buffer_sounds to SearchNeed.Setting(R.string.setting_app_sounds, SettingTargets.appSounds) { it.appSoundsEnabled },
     R.string.setting_haptic_silent to SearchNeed.Setting(R.string.setting_app_haptics, SettingTargets.appHaptics) { it.appHapticsEnabled },
+    R.string.setting_time_format to timestampsNeed,
+    R.string.setting_time_seconds to timestampsNeed,
+    R.string.setting_history_days to keepHistoryNeed,
+    R.string.setting_history_events_sooner to keepHistoryNeed,
+    R.string.setting_history_max_mb to keepHistoryNeed,
+    R.string.setting_history_messages_only to keepHistoryNeed,
+    R.string.setting_log_split to loggingNeed,
+    R.string.setting_log_events to loggingNeed,
+    R.string.setting_log_queries to loggingNeed,
+    R.string.setting_log_formatting to loggingNeed,
+    R.string.setting_log_day_changed to loggingNeed,
     R.string.setting_dcc_secure to dccNeed,
     R.string.setting_download_folder to dccNeed,
     R.string.setting_incoming_port_min to dccNeed,
@@ -488,6 +499,8 @@ private val SEARCH_NEEDS: Map<Int, SearchNeed> = mapOf(
 private val readAloudNeed get() = SearchNeed.Setting(R.string.setting_read_messages_aloud, SettingTargets.readAloud) { it.readMessagesAloud }
 private val timestampsNeed get() = SearchNeed.Setting(R.string.setting_show_timestamps, SettingTargets.showTimestamps) { it.showTimestamps }
 private val pushNeed get() = SearchNeed.Setting(R.string.setting_webpush, SettingTargets.webPush) { it.webPushEnabled }
+private val keepHistoryNeed get() = SearchNeed.Setting(R.string.setting_keep_history, SettingTargets.keepHistory) { it.keepHistory }
+private val loggingNeed get() = SearchNeed.Setting(R.string.setting_enable_logging, SettingTargets.logging) { it.loggingEnabled }
 private val dccNeed get() = SearchNeed.Setting(R.string.setting_enable_dcc, SettingTargets.dcc) { it.dccEnabled }
 
 /** What [entry] needs before its screen shows it, if anything. */

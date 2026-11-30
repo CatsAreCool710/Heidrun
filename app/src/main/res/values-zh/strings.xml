@@ -685,7 +685,7 @@
     <string name="setting_log_formatting">保留颜色和格式</string>
     <string name="setting_log_day_changed">日志中的日期变更行</string>
     <string name="setting_log_day_changed_desc">默认打开。未按天拆分的文件在新一天的第一行写入时，会加入 irssi 的「--- Day changed Mon Nov 30 2026」。</string>
-    <string name="log_day_changed_daily">每天都有单独的文件。</string>
+    <string name="log_day_changed_daily">「新日志文件」设为每天，因此每天都有单独的文件。</string>
     <string name="setting_log_formatting_desc">默认关闭：日志为纯文本。打开后会像 irssi 一样保留 IRC 的颜色和粗体代码，供能显示它们的查看器使用。</string>
     <string name="setting_log_split">新日志文件</string>
     <string name="log_split_none">每个对话一个</string>
@@ -707,6 +707,10 @@
     <string name="setting_history_size">历史占用 %1$s</string>
     <string name="setting_history_none">尚未保存历史</string>
     <string name="setting_history_delete">删除历史</string>
+    <string name="history_all_heading">所有保存的历史</string>
+    <string name="setting_history_export_all">导出全部历史</string>
+    <string name="setting_history_delete_all">删除全部历史</string>
+    <string name="closed_deleted">已删除 %1$s 的历史</string>
     <string name="closed_conversations">已关闭的对话</string>
     <string name="closed_conversation_on">%2$s 上的 %1$s</string>
     <string name="closed_network_gone">已删除的网络</string>
@@ -1956,6 +1960,9 @@
     <string name="cmd_scrollback">跳到此对话中的某个时间或日期、开头或结尾，并加载已保存的内容</string>
     <string name="menu_find">在对话中查找</string>
     <string name="find_go">查找</string>
+    <string name="find_text_needed">请先输入要查找的文本或昵称。</string>
+    <string name="find_searching_older">正在保存的历史中查找…</string>
+    <string name="find_last_match">最后一个匹配</string>
     <string name="find_text">要查找的文本或昵称</string>
     <string name="vm_gsearch_usage">用法：/gsearch &lt;text&gt;</string>
     <string name="vm_no_matches_buffers">在 %2$s 个缓冲区中没有与「%1$s」匹配的结果</string>

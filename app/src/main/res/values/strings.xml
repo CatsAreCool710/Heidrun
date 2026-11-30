@@ -685,7 +685,7 @@
     <string name="setting_log_formatting">Keep colours and formatting</string>
     <string name="setting_log_day_changed">Day changed lines in logs</string>
     <string name="setting_log_day_changed_desc">On by default. A file not split by day gets irssi\'s \"--- Day changed Mon Nov 30 2026\" as a new day\'s first line is written.</string>
-    <string name="log_day_changed_daily">Each day has a file of its own.</string>
+    <string name="log_day_changed_daily">“New log file” is Each day, so each day has a file of its own.</string>
     <string name="setting_log_formatting_desc">Off by default: logs are plain text. On, IRC\'s colour and bold codes stay in, as irssi can keep them, for a viewer that shows them.</string>
     <string name="setting_log_split">New log file</string>
     <string name="log_split_none">One for each conversation</string>
@@ -707,6 +707,10 @@
     <string name="setting_history_size">History uses %1$s</string>
     <string name="setting_history_none">No history kept yet</string>
     <string name="setting_history_delete">Delete history</string>
+    <string name="history_all_heading">All kept history</string>
+    <string name="setting_history_export_all">Export all history</string>
+    <string name="setting_history_delete_all">Delete all history</string>
+    <string name="closed_deleted">History of %1$s deleted</string>
     <string name="closed_conversations">Closed conversations</string>
     <string name="closed_conversation_on">%1$s on %2$s</string>
     <string name="closed_network_gone">a network since deleted</string>
@@ -1943,6 +1947,9 @@
     <string name="cmd_scrollback">Go to a time or date in this conversation, its start or end, loading what\'s kept</string>
     <string name="menu_find">Find in conversation</string>
     <string name="find_go">Find</string>
+    <string name="find_text_needed">Type the text or nick to find first.</string>
+    <string name="find_searching_older">Looking in the kept history…</string>
+    <string name="find_last_match">Last match</string>
     <string name="find_text">Text or nick to find</string>
     <string name="vm_gsearch_usage">Usage: /gsearch &lt;text&gt;</string>
     <string name="vm_no_matches_buffers">No matches for \"%1$s\" across %2$s buffers</string>

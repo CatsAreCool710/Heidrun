@@ -685,7 +685,7 @@
     <string name="setting_log_formatting">Színek és formázás megtartása</string>
     <string name="setting_log_day_changed">Napváltás sorok a naplókban</string>
     <string name="setting_log_day_changed_desc">Alapból be. A naponta nem bontott fájl megkapja az irssi „--- Day changed Mon Nov 30 2026” sorát, amikor egy új nap első sora íródik.</string>
-    <string name="log_day_changed_daily">Minden napnak saját fájlja van.</string>
+    <string name="log_day_changed_daily">Az „Új naplófájl” beállítás Naponta, így minden napnak saját fájlja van.</string>
     <string name="setting_log_formatting_desc">Alapból ki: a naplók egyszerű szövegek. Bekapcsolva az IRC szín- és félkövér kódjai megmaradnak, ahogy az irssi is megtarthatja, egy megjelenítő számára.</string>
     <string name="setting_log_split">Új naplófájl</string>
     <string name="log_split_none">Beszélgetésenként egy</string>
@@ -707,6 +707,10 @@
     <string name="setting_history_size">Az előzmények %1$s helyet foglalnak</string>
     <string name="setting_history_none">Még nincs megőrzött előzmény</string>
     <string name="setting_history_delete">Előzmények törlése</string>
+    <string name="history_all_heading">Az összes megőrzött előzmény</string>
+    <string name="setting_history_export_all">Az összes előzmény exportálása</string>
+    <string name="setting_history_delete_all">Az összes előzmény törlése</string>
+    <string name="closed_deleted">%1$s előzményei törölve</string>
     <string name="closed_conversations">Bezárt beszélgetések</string>
     <string name="closed_conversation_on">%1$s, %2$s</string>
     <string name="closed_network_gone">azóta törölt hálózat</string>
@@ -1956,6 +1960,9 @@
     <string name="cmd_scrollback">Ugrás a beszélgetés egy időpontjára vagy dátumára, elejére vagy végére, a megőrzött betöltésével</string>
     <string name="menu_find">Keresés a beszélgetésben</string>
     <string name="find_go">Keresés</string>
+    <string name="find_text_needed">Előbb írd be a szöveget vagy a nicket.</string>
+    <string name="find_searching_older">Keresés a megőrzött előzményekben…</string>
+    <string name="find_last_match">Utolsó találat</string>
     <string name="find_text">Keresett szöveg vagy nick</string>
     <string name="vm_gsearch_usage">Használat: /gsearch &lt;text&gt;</string>
     <string name="vm_no_matches_buffers">Nincs találat erre: \"%1$s\" %2$s pufferben</string>

@@ -160,6 +160,9 @@ fun ChannelSettingsDialog(
             history,
             onSelect = { history = it },
         )
+        if (onExportHistory != null) {
+            fail.terrible.dev.heydrun.ui.kit.KitButton(label = stringResource(R.string.setting_history_export), onClick = onExportHistory)
+        }
         // Whether this conversation goes in the text logs, whatever Enable logging says.
         Heading(stringResource(R.string.channel_settings_log))
         RadioGroup(
@@ -171,9 +174,6 @@ fun ChannelSettingsDialog(
             log,
             onSelect = { log = it },
         )
-        if (onExportHistory != null) {
-            fail.terrible.dev.heydrun.ui.kit.KitButton(label = stringResource(R.string.setting_history_export), onClick = onExportHistory)
-        }
         // What this conversation reads aloud, whatever the app-wide setting.
         HorizontalDivider()
         Heading(stringResource(R.string.channel_settings_speech))

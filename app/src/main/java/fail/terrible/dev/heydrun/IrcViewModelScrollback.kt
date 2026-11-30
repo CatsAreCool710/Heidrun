@@ -47,7 +47,9 @@ internal fun IrcViewModel.startFind(key: String, query: String) {
         return
     }
     findOlderKept(key, query, beforeMs = null) {
-        append(key, from = null, text = "*** " + appContext.getString(R.string.vm_no_matches, query), isLocal = true, doNotify = false)
+        val none = appContext.getString(R.string.vm_no_matches, query)
+        append(key, from = null, text = "*** $none", isLocal = true, doNotify = false)
+        feedback(none, Feedback.RESULT)
     }
 }
 
@@ -58,6 +60,7 @@ internal fun IrcViewModel.startFind(key: String, query: String) {
 internal fun IrcViewModel.findOlderKept(key: String, query: String, beforeMs: Long?, onNone: () -> Unit) {
     if (!keepsHistory(key)) return onNone()
     val (netId, bufferName) = splitKey(key)
+    feedback(appContext.getString(R.string.find_searching_older), Feedback.PROGRESS)
     viewModelScope.launch {
         val hit = runCatching {
             withContext(historyLane) { history.search(query, 1, { 0L }, netId, bufferName, beforeMs = beforeMs) }

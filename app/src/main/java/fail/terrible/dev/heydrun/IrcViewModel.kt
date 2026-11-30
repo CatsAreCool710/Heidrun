@@ -1409,6 +1409,11 @@ class IrcViewModel(
             findOlderKept(ov.bufferKey, ov.query, oldest) { feedback(appContext.getString(R.string.find_no_older), Feedback.RESULT) }
             return
         }
+        // Past the newest: said, as nothing moves.
+        if (ov.currentIndex + delta > ov.matchIds.lastIndex) {
+            feedback(appContext.getString(R.string.find_last_match), Feedback.RESULT)
+            return
+        }
         val newIdx = (ov.currentIndex + delta).coerceIn(0, ov.matchIds.lastIndex)
         _state.update { st -> st.copy(findOverlay = ov.copy(currentIndex = newIdx)) }
     }
@@ -1804,6 +1809,12 @@ class IrcViewModel(
         }
     }
 
+    /** Whether anything of [key] is kept in the history. */
+    suspend fun hasKeptHistory(key: String): Boolean {
+        val (netId, name) = splitKey(key)
+        return runCatching { withContext(historyLane) { history.oldest(netId, name) != null } }.getOrDefault(false)
+    }
+
     /** The conversations with history kept and no buffer open, by network then name. */
     suspend fun closedConversations(): List<ClosedConversation> {
         val kept = runCatching { withContext(historyLane) { history.conversations() } }.getOrDefault(emptyList())
@@ -1827,7 +1838,8 @@ class IrcViewModel(
     fun deleteClosedConversation(c: ClosedConversation, onDone: () -> Unit = {}) {
         viewModelScope.launch {
             val ok = withContext(historyLane) { runCatching { history.forget(c.netId, c.buffer) }.isSuccess }
-            logsToast(if (ok) R.string.setting_history_deleted else R.string.setting_history_delete_failed)
+            if (ok) feedback(appContext.getString(R.string.closed_deleted, c.buffer), Feedback.RESULT)
+            else logsToast(R.string.setting_history_delete_failed)
             onDone()
         }
     }

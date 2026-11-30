@@ -685,7 +685,7 @@
     <string name="setting_log_formatting">色と書式を残す</string>
     <string name="setting_log_day_changed">ログに日付変更行を入れる</string>
     <string name="setting_log_day_changed_desc">既定はオン。日ごとに分けないファイルには、新しい日の最初の行の前に irssi の「--- Day changed Mon Nov 30 2026」が入ります。</string>
-    <string name="log_day_changed_daily">日ごとに別のファイルです。</string>
+    <string name="log_day_changed_daily">「新しいログファイル」が毎日なので、日ごとに別のファイルです。</string>
     <string name="setting_log_formatting_desc">既定はオフで、ログはプレーンテキストです。オンにすると irssi と同様に IRC の色や太字のコードを残し、表示できるビューアーで使えます。</string>
     <string name="setting_log_split">新しいログファイル</string>
     <string name="log_split_none">会話ごとに 1 つ</string>
@@ -707,6 +707,10 @@
     <string name="setting_history_size">履歴の使用量: %1$s</string>
     <string name="setting_history_none">まだ履歴はありません</string>
     <string name="setting_history_delete">履歴を削除</string>
+    <string name="history_all_heading">保存した履歴すべて</string>
+    <string name="setting_history_export_all">履歴をすべて書き出す</string>
+    <string name="setting_history_delete_all">履歴をすべて削除</string>
+    <string name="closed_deleted">%1$s の履歴を削除しました</string>
     <string name="closed_conversations">閉じた会話</string>
     <string name="closed_conversation_on">%2$s の %1$s</string>
     <string name="closed_network_gone">削除済みのネットワーク</string>
@@ -1956,6 +1960,9 @@
     <string name="cmd_scrollback">この会話の日時、最初、最後へ移動し、保存分を読み込む</string>
     <string name="menu_find">会話内を検索</string>
     <string name="find_go">検索</string>
+    <string name="find_text_needed">先に検索するテキストかニックを入力してください。</string>
+    <string name="find_searching_older">保存した履歴を検索中…</string>
+    <string name="find_last_match">最後の一致</string>
     <string name="find_text">検索するテキストまたはニック</string>
     <string name="vm_gsearch_usage">使い方: /gsearch &lt;text&gt;</string>
     <string name="vm_no_matches_buffers">%2$s 個のバッファに「%1$s」に一致する結果はありません</string>

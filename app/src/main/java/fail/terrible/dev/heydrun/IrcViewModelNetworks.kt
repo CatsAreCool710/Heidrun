@@ -323,12 +323,12 @@ internal val SYSINFO_USUAL: Set<String> = SYSINFO_PART_LIST.filter { it.usual }.
 
 /** The line /sysinfo sends: the parts switched on, in order, the app's first and then " | ". */
 internal fun IrcViewModel.buildSysInfoLine(enabled: Set<String>): String =
-    sysInfoLine(SYSINFO_PARTS.filter { it in enabled }.mapNotNull { k -> sysInfoPart(k)?.let { k to it } })
+    sysInfoLine(SYSINFO_PARTS.filter { it in enabled }.mapNotNull { k -> sysInfoPart(k)?.let { k to it } }, _state.value.settings.sysinfoSeparator.sep)
 
-/** [parts], each as it's sent, in one line: the app's first and " | " after it, the rest by commas. */
-internal fun sysInfoLine(parts: List<Pair<String, String>>): String {
+/** [parts], each as it's sent, in one line: the app's first and " | " after it, the rest by [sep]. */
+internal fun sysInfoLine(parts: List<Pair<String, String>>, sep: String = ", "): String {
     val app = parts.firstOrNull { it.first == "app" }?.second
-    val rest = parts.filter { it.first != "app" }.joinToString(", ") { it.second }
+    val rest = parts.filter { it.first != "app" }.joinToString(sep) { it.second }
     return listOfNotNull(app, rest.takeIf { it.isNotBlank() }).joinToString(" | ").replace('\r', ' ').replace('\n', ' ').trim()
 }
 
@@ -342,17 +342,13 @@ internal fun IrcViewModel.sysInfoPart(key: String): String? = runCatching {
         "memory" -> {
             val mi = ActivityManager.MemoryInfo()
             (appContext.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager).getMemoryInfo(mi)
-            val used = (mi.totalMem - mi.availMem).coerceAtLeast(0L)
-            val pct = if (mi.totalMem > 0) used.toDouble() / mi.totalMem else 0.0
-            "Memory: ${fmtBytes(mi.totalMem)} total, ${fmtBytes(used)} (${fmtPct(pct)}) used, ${fmtBytes(mi.availMem)} (${fmtPct(1.0 - pct)}) free"
+            "Memory: " + fmtAmounts(mi.totalMem, mi.availMem)
         }
         "storage" -> {
             val stat = StatFs(android.os.Environment.getDataDirectory().absolutePath)
             val total = stat.blockCountLong * stat.blockSizeLong
             val free = stat.availableBlocksLong * stat.blockSizeLong
-            val used = (total - free).coerceAtLeast(0L)
-            val pct = if (total > 0) used.toDouble() / total else 0.0
-            "Storage: ${fmtBytes(total)} total, ${fmtBytes(used)} (${fmtPct(pct)}) used, ${fmtBytes(free)} (${fmtPct(1.0 - pct)}) free"
+            "Storage: " + fmtAmounts(total, free)
         }
         "graphics" -> "Graphics: " + (cachedGpu ?: readGpuRendererBestEffort().also { cachedGpu = it })
         "uptime" -> "Uptime: ${fmtUptime(SystemClock.elapsedRealtime())}"
@@ -391,7 +387,11 @@ internal fun IrcViewModel.sysinfoValue(key: String): String? = runCatching {
                 else -> null
             }
             val temp = i.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, Int.MIN_VALUE).takeIf { it != Int.MIN_VALUE }
-                ?.let { String.format(Locale.US, "%.1f°C", it / 10.0) }
+                ?.let { tenths ->
+                    val c = tenths / 10.0
+                    if (_state.value.settings.sysinfoFahrenheit) String.format(Locale.US, "%.1f°F", c * 9 / 5 + 32)
+                    else String.format(Locale.US, "%.1f°C", c)
+                }
             val tech = i.getStringExtra(BatteryManager.EXTRA_TECHNOLOGY)
             val cycles = if (Build.VERSION.SDK_INT >= 34) {
                 i.getIntExtra(BatteryManager.EXTRA_CYCLE_COUNT, -1).takeIf { it >= 0 }?.let { "$it cycles" }
@@ -690,26 +690,50 @@ internal fun IrcViewModel.readCpuModel(): String {
     }.getOrDefault("")
 }
 
+/** A size as /sysinfo writes it: GB or MB counted in 1024s, in 1000s, or GiB and MiB, as set. */
 internal fun IrcViewModel.fmtBytes(b: Long): String {
-    val gb = 1024.0 * 1024.0 * 1024.0
-    val mb = 1024.0 * 1024.0
+    val s = _state.value.settings
+    val k = if (s.sysinfoSizes == SysinfoSizes.GB_1000) 1000.0 else 1024.0
+    val (g, m) = if (s.sysinfoSizes == SysinfoSizes.GIB) "GiB" to "MiB" else "GB" to "MB"
     return when {
-        b >= gb -> String.format(Locale.US, "%.1fGB", b / gb)
-        b >= mb -> String.format(Locale.US, "%.0fMB", b / mb)
+        b >= k * k * k -> String.format(Locale.US, "%.${s.sysinfoDecimals.coerceIn(0, 2)}f%s", b / (k * k * k), g)
+        b >= k * k -> String.format(Locale.US, "%.0f%s", b / (k * k), m)
         else -> "${b}B"
     }
 }
 
 internal fun IrcViewModel.fmtPct(v: Double): String =
-    String.format(Locale.US, "%.1f%%", (v * 100.0).coerceIn(0.0, 100.0))
+    String.format(Locale.US, "%.${_state.value.settings.sysinfoDecimals.coerceIn(0, 2)}f%%", (v * 100.0).coerceIn(0.0, 100.0))
 
-internal fun IrcViewModel.fmtUptime(ms: Long): String {
+/** Memory's or storage's [total] and [free], as much of them as set: the total, used and free, and their percentages. */
+internal fun IrcViewModel.fmtAmounts(total: Long, free: Long): String {
+    val used = (total - free).coerceAtLeast(0L)
+    val pct = if (total > 0) used.toDouble() / total else 0.0
+    return when (_state.value.settings.sysinfoAmounts) {
+        SysinfoAmounts.TOTAL -> fmtBytes(total)
+        SysinfoAmounts.USED_FREE -> "${fmtBytes(total)} total, ${fmtBytes(used)} used, ${fmtBytes(free)} free"
+        SysinfoAmounts.PERCENT -> "${fmtBytes(total)} total, ${fmtBytes(used)} (${fmtPct(pct)}) used, ${fmtBytes(free)} (${fmtPct(1.0 - pct)}) free"
+    }
+}
+
+/** A length of time as /sysinfo writes it: "2d 3h 4m 5s", without the seconds, or "2 days, 3 hours, 4 minutes". */
+internal fun IrcViewModel.fmtUptime(ms: Long): String = fmtDuration(ms, _state.value.settings.sysinfoUptime)
+
+internal fun fmtDuration(ms: Long, style: SysinfoUptime): String {
     val s = ms / 1000
     val days = s / 86400
     val h = (s % 86400) / 3600
     val m = (s % 3600) / 60
     val sec = s % 60
-    return if (days > 0) "${days}d ${h}h ${m}m ${sec}s" else "${h}h ${m}m ${sec}s"
+    return when (style) {
+        SysinfoUptime.SHORT -> if (days > 0) "${days}d ${h}h ${m}m ${sec}s" else "${h}h ${m}m ${sec}s"
+        SysinfoUptime.NO_SECONDS -> if (days > 0) "${days}d ${h}h ${m}m" else "${h}h ${m}m"
+        SysinfoUptime.LONG -> {
+            fun n(v: Long, one: String) = "$v $one" + if (v == 1L) "" else "s"
+            listOfNotNull(n(days, "day").takeIf { days > 0 }, n(h, "hour").takeIf { days > 0 || h > 0 }, n(m, "minute"))
+                .joinToString(", ")
+        }
+    }
 }
 
 fun IrcViewModel.setNetworkAutoConnect(netId: String, enabled: Boolean) {

@@ -241,6 +241,18 @@ enum class SpeechTime { OFF, BEFORE, AFTER }
  */
 enum class SpeechEngine { SCREEN_READER, TEXT_TO_SPEECH }
 
+/** /sysinfo's sizes: GB counted in 1024s, as it always was; in 1000s, as Android's Settings shows storage; or GiB. */
+enum class SysinfoSizes { GB_1024, GB_1000, GIB }
+
+/** /sysinfo's memory and storage: the total, or with used and free, or with their percentages too. */
+enum class SysinfoAmounts { TOTAL, USED_FREE, PERCENT }
+
+/** /sysinfo's times: "2d 3h 4m 5s", without seconds, or in words. */
+enum class SysinfoUptime { SHORT, NO_SECONDS, LONG }
+
+/** Between /sysinfo's parts: commas, bars or bullets. */
+enum class SysinfoSeparator(val sep: String) { COMMAS(", "), BARS(" | "), BULLETS(" • ") }
+
 /** When the screen stays on while Heydrun is on screen: never, while it reads aloud, or always. */
 enum class KeepScreenOn { OFF, WHILE_READING, WHILE_OPEN }
 
@@ -567,6 +579,13 @@ data class UiSettings(
     val npAnnounceEveryMin: Int = 3,
     /** The parts /sysinfo sends, each switched on in its own screen; the usual ones to start with. */
     val sysinfoParts: Set<String> = SYSINFO_USUAL,
+    /** How /sysinfo writes its values; each as it always was to start with. */
+    val sysinfoSizes: SysinfoSizes = SysinfoSizes.GB_1024,
+    val sysinfoDecimals: Int = 1,
+    val sysinfoAmounts: SysinfoAmounts = SysinfoAmounts.PERCENT,
+    val sysinfoUptime: SysinfoUptime = SysinfoUptime.SHORT,
+    val sysinfoFahrenheit: Boolean = false,
+    val sysinfoSeparator: SysinfoSeparator = SysinfoSeparator.COMMAS,
     /** Server notices, by [ServerNoteKind.key]: those read aloud, those hidden, those with a sound, those notified. */
     val snoteRead: Set<String> = SNOTE_USUAL_READ,
     val snoteHidden: Set<String> = emptySet(),

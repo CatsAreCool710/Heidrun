@@ -457,7 +457,8 @@ fun SettingsScreen(
 
             // What each /sysinfo part sends, read once System info is shown.
             val sysinfoShown = onePage || current == SettingsCategory.SYSINFO
-            val sysinfoValues by androidx.compose.runtime.produceState<Map<String, String?>?>(null, sysinfoShown) {
+            val sysinfoFormat = listOf(s.sysinfoSizes, s.sysinfoDecimals, s.sysinfoAmounts, s.sysinfoUptime, s.sysinfoFahrenheit, s.sysinfoSeparator)
+            val sysinfoValues by androidx.compose.runtime.produceState<Map<String, String?>?>(null, sysinfoShown, sysinfoFormat) {
                 if (sysinfoShown) value = sysinfoPreview()
             }
             if (onePage || current != null) {

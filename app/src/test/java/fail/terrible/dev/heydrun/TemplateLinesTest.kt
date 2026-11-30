@@ -106,6 +106,22 @@ class TemplateLinesTest {
     }
 
     @Test
+    fun sysinfoPartsAreSeparatedAsChosen() {
+        assertEquals("Heydrun 1 | CPU: 8 • GPU: x", sysInfoLine(listOf("app" to "Heydrun 1", "cpu" to "CPU: 8", "gpu" to "GPU: x"), SysinfoSeparator.BULLETS.sep))
+    }
+
+    @Test
+    fun timesAreWrittenAsChosen() {
+        // 2 days, 3 hours, 4 minutes and 5 seconds.
+        val ms = ((2 * 86400 + 3 * 3600 + 4 * 60 + 5) * 1000).toLong()
+        assertEquals("2d 3h 4m 5s", fmtDuration(ms, SysinfoUptime.SHORT))
+        assertEquals("2d 3h 4m", fmtDuration(ms, SysinfoUptime.NO_SECONDS))
+        assertEquals("2 days, 3 hours, 4 minutes", fmtDuration(ms, SysinfoUptime.LONG))
+        assertEquals("1 hour, 1 minute", fmtDuration(3_660_000L, SysinfoUptime.LONG))
+        assertEquals("0h 0m 5s", fmtDuration(5_000L, SysinfoUptime.SHORT))
+    }
+
+    @Test
     fun servicesAreSortedByWhatTheyreFor() {
         assertEquals(ServiceKind.SCREEN_READER, serviceKindByPackage("io.github.aaron_gh.sandfly"))
         assertEquals(ServiceKind.AID, serviceKindByPackage("com.google.android.apps.accessibility.voiceaccess"))

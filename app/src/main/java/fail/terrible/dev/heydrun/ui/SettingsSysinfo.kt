@@ -52,6 +52,8 @@ internal fun LazyListScope.sysinfoSettings(
     item(key = "sysinfo_usual") {
         KitButton(label = stringResource(R.string.sysinfo_usual), onClick = { onUpdate { copy(sysinfoParts = SYSINFO_USUAL) } })
     }
+    item(key = "sysinfo_hdr_format") { SettingsSubheading(stringResource(R.string.sysinfo_group_format)) }
+    item(key = "sysinfo_format") { FormatPickers(s, onUpdate) }
     item(key = "sysinfo_hdr_parts") { SettingsSubheading(stringResource(R.string.sysinfo_group_parts)) }
     for (part in SYSINFO_PART_LIST.filter { !it.revealing }) {
         item(key = "sysinfo_" + part.key) { PartSwitch(part.key, part.labelRes, s, onUpdate, preview) }
@@ -62,6 +64,56 @@ internal fun LazyListScope.sysinfoSettings(
     }
     for (part in SYSINFO_PART_LIST.filter { it.revealing }) {
         item(key = "sysinfo_" + part.key) { PartSwitch(part.key, part.labelRes, s, onUpdate, preview) }
+    }
+}
+
+/** How /sysinfo writes its values, as other clients' sysinfo scripts let you choose. */
+@androidx.compose.runtime.Composable
+private fun FormatPickers(s: UiSettings, onUpdate: (UiSettings.() -> UiSettings) -> Unit) {
+    Column(Modifier.fillMaxWidth()) {
+        fail.terrible.dev.heydrun.ui.kit.ChoicePicker(
+            label = stringResource(R.string.sysinfo_sizes),
+            choices = listOf(
+                fail.terrible.dev.heydrun.SysinfoSizes.GB_1024 to stringResource(R.string.sysinfo_sizes_1024),
+                fail.terrible.dev.heydrun.SysinfoSizes.GB_1000 to stringResource(R.string.sysinfo_sizes_1000),
+                fail.terrible.dev.heydrun.SysinfoSizes.GIB to "GiB",
+            ),
+            current = s.sysinfoSizes,
+        ) { v -> onUpdate { copy(sysinfoSizes = v) } }
+        fail.terrible.dev.heydrun.ui.kit.ChoicePicker(
+            label = stringResource(R.string.sysinfo_decimals),
+            choices = listOf(0 to "0", 1 to "1", 2 to "2"),
+            current = s.sysinfoDecimals,
+        ) { v -> onUpdate { copy(sysinfoDecimals = v) } }
+        fail.terrible.dev.heydrun.ui.kit.ChoicePicker(
+            label = stringResource(R.string.sysinfo_amounts),
+            choices = listOf(
+                fail.terrible.dev.heydrun.SysinfoAmounts.TOTAL to stringResource(R.string.sysinfo_amounts_total),
+                fail.terrible.dev.heydrun.SysinfoAmounts.USED_FREE to stringResource(R.string.sysinfo_amounts_used),
+                fail.terrible.dev.heydrun.SysinfoAmounts.PERCENT to stringResource(R.string.sysinfo_amounts_percent),
+            ),
+            current = s.sysinfoAmounts,
+        ) { v -> onUpdate { copy(sysinfoAmounts = v) } }
+        // Sent in English, as /sysinfo is, so shown as it's sent.
+        fail.terrible.dev.heydrun.ui.kit.ChoicePicker(
+            label = stringResource(R.string.sysinfo_part_uptime),
+            choices = fail.terrible.dev.heydrun.SysinfoUptime.entries.map { it to fail.terrible.dev.heydrun.fmtDuration(183_845_000L, it) },
+            current = s.sysinfoUptime,
+        ) { v -> onUpdate { copy(sysinfoUptime = v) } }
+        fail.terrible.dev.heydrun.ui.kit.ChoicePicker(
+            label = stringResource(R.string.sysinfo_temperature),
+            choices = listOf(false to "°C", true to "°F"),
+            current = s.sysinfoFahrenheit,
+        ) { v -> onUpdate { copy(sysinfoFahrenheit = v) } }
+        fail.terrible.dev.heydrun.ui.kit.ChoicePicker(
+            label = stringResource(R.string.sysinfo_between),
+            choices = listOf(
+                fail.terrible.dev.heydrun.SysinfoSeparator.COMMAS to stringResource(R.string.sysinfo_between_commas),
+                fail.terrible.dev.heydrun.SysinfoSeparator.BARS to stringResource(R.string.sysinfo_between_bars),
+                fail.terrible.dev.heydrun.SysinfoSeparator.BULLETS to stringResource(R.string.sysinfo_between_bullets),
+            ),
+            current = s.sysinfoSeparator,
+        ) { v -> onUpdate { copy(sysinfoSeparator = v) } }
     }
 }
 

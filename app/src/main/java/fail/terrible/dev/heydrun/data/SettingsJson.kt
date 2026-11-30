@@ -292,6 +292,16 @@ internal object SettingsJson {
                         Regex("""\{([a-z]+)\}""").findAll(f).map { it.groupValues[1] }.filter { it in fail.terrible.dev.heydrun.SYSINFO_PARTS }.toSet().ifEmpty { null }
                     }
                     ?: fail.terrible.dev.heydrun.SYSINFO_USUAL,
+                sysinfoSizes = runCatching { fail.terrible.dev.heydrun.SysinfoSizes.valueOf(o.optString("sysinfoSizes", "GB_1024")) }
+                    .getOrDefault(fail.terrible.dev.heydrun.SysinfoSizes.GB_1024),
+                sysinfoDecimals = o.optInt("sysinfoDecimals", 1).coerceIn(0, 2),
+                sysinfoAmounts = runCatching { fail.terrible.dev.heydrun.SysinfoAmounts.valueOf(o.optString("sysinfoAmounts", "PERCENT")) }
+                    .getOrDefault(fail.terrible.dev.heydrun.SysinfoAmounts.PERCENT),
+                sysinfoUptime = runCatching { fail.terrible.dev.heydrun.SysinfoUptime.valueOf(o.optString("sysinfoUptime", "SHORT")) }
+                    .getOrDefault(fail.terrible.dev.heydrun.SysinfoUptime.SHORT),
+                sysinfoFahrenheit = o.optBoolean("sysinfoFahrenheit", false),
+                sysinfoSeparator = runCatching { fail.terrible.dev.heydrun.SysinfoSeparator.valueOf(o.optString("sysinfoSeparator", "COMMAS")) }
+                    .getOrDefault(fail.terrible.dev.heydrun.SysinfoSeparator.COMMAS),
                 nowPlayingFormat = o.optString("nowPlayingFormat", ""),
                 scriptsReadEncrypted = o.optBoolean("scriptsReadEncrypted", true),
                 logEncrypted = o.optBoolean("logEncrypted", true),
@@ -504,6 +514,12 @@ internal object SettingsJson {
         o.put("quitMessage", s.quitMessage)
         o.put("partMessage", s.partMessage)
         o.put("sysinfoParts", org.json.JSONArray(s.sysinfoParts.toList()))
+        o.put("sysinfoSizes", s.sysinfoSizes.name)
+        o.put("sysinfoDecimals", s.sysinfoDecimals)
+        o.put("sysinfoAmounts", s.sysinfoAmounts.name)
+        o.put("sysinfoUptime", s.sysinfoUptime.name)
+        o.put("sysinfoFahrenheit", s.sysinfoFahrenheit)
+        o.put("sysinfoSeparator", s.sysinfoSeparator.name)
         o.put("snoteRead", org.json.JSONArray(s.snoteRead.toList()))
         o.put("snoteHidden", org.json.JSONArray(s.snoteHidden.toList()))
         o.put("snoteSound", org.json.JSONArray(s.snoteSound.toList()))

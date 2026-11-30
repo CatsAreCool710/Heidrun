@@ -1024,6 +1024,8 @@ class IrcViewModel(
                 val currentUnreadable = logs.unreadableTreeUrisFlow.value
                 val newUnreadable = !s.logFolderUri.isNullOrBlank() &&
                     currentUnreadable.contains(s.logFolderUri)
+                val firstLoad = !_state.value.settingsLoaded
+                logs.split = s.logSplit
                 _state.update { st -> st.copy(
                     settings = s,
                     settingsLoaded = true,
@@ -1045,6 +1047,8 @@ class IrcViewModel(
                 // Retention sweep, off the collector's thread since on SAF it is several IPC calls
                 // per file. Only runs when the policy or folder changes, because settings emit on
                 // every preference change.
+                // Buffers made before Settings were read get their scrollback now.
+                if (firstLoad) _state.value.buffers.keys.forEach { ensureBuffer(it) }
                 val purgeKey = Triple(s.loggingEnabled, s.retentionDays, s.logFolderUri)
                 if (s.loggingEnabled && purgeKey != lastPurgeKey) {
                     lastPurgeKey = purgeKey

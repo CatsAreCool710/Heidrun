@@ -119,8 +119,9 @@ class HistoryStore(context: Context?, name: String? = FILE_NAME) {
     }
 
     /** The lines around [timeMs] in [buffer] on [netId]: [before] before it and [after] from it on, oldest first. */
-    fun around(netId: String, buffer: String, timeMs: Long, before: Int, after: Int, nextId: () -> Long): List<UiMessage> =
-        lines(netId, buffer, before, nextId, beforeMs = timeMs) + lines(netId, buffer, after, nextId, fromMs = timeMs)
+    fun around(netId: String, buffer: String, timeMs: Long, before: Int, after: Int, nextId: () -> Long, messagesOnly: Boolean = false): List<UiMessage> =
+        lines(netId, buffer, before, nextId, beforeMs = timeMs, messagesOnly = messagesOnly) +
+            lines(netId, buffer, after, nextId, fromMs = timeMs, messagesOnly = messagesOnly)
 
     /** The oldest kept moment in [buffer] on [netId], or null with nothing kept. */
     fun oldest(netId: String, buffer: String): Long? =

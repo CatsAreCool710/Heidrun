@@ -147,6 +147,7 @@ internal fun IrcViewModel.startAwayPolling() {
  */
 fun IrcViewModel.clearBuffer(bufferKey: String) {
     chatHistory.forget(bufferKey)
+    keptHistoryDone.remove(bufferKey)
     historyAnchors.remove(bufferKey)
     sessionFirstLive.remove(bufferKey)
     catchupAnchorMs.remove(bufferKey)

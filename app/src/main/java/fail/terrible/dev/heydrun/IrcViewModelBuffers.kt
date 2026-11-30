@@ -549,6 +549,9 @@ internal fun IrcViewModel.ensureBuffer(key: String) {
     // deduplicated in append(); the merge allows ±3 s of timestamp skew.
     val st = _state.value
     val buf0 = st.buffers[key] ?: return
+    // Not before Settings are read: whether history or the log is read, and from where, depends
+    // on them. Buffers made before then are read once they are.
+    if (!st.settingsLoaded) return
     if (!scrollbackRequested.add(key)) return
 
     val (netId, bufferName) = splitKey(key)
@@ -564,21 +567,19 @@ internal fun IrcViewModel.ensureBuffer(key: String) {
             // Outer try around the scrollback pipeline: reading and parsing a log can throw
             // (SAF permission lost after a restore, a partly corrupted file). A failure only
             // means no scrollback preload.
-            // With Keep history on, the kept lines, as they were shown; otherwise the log's.
-            val kept = if (!keepsHistory(key)) null else try {
-                withContext(historyLane) { history.lines(netId, bufferName, maxLines, { nextUiMsgId.getAndIncrement() }, messagesOnly = st.settings.historyMessagesOnly) }
+            // With Keep history on, the kept lines, as they were shown; the log's when nothing is
+            // kept there yet, as for the server buffer, which never is, or history just turned on.
+            val read: Pair<List<UiMessage>?, List<String>> = try {
+                val fromHistory = if (!keepsHistory(key) || isPseudoBuffer(bufferName)) null else
+                    withContext(historyLane) { history.lines(netId, bufferName, maxLines, { nextUiMsgId.getAndIncrement() }, messagesOnly = st.settings.historyMessagesOnly) }
+                        .takeIf { it.isNotEmpty() }
+                fromHistory to (if (fromHistory != null) emptyList() else logs.readTail(netName, bufferName, maxLines, st.settings.logFolderUri))
             } catch (t: Throwable) {
                 android.util.Log.w("IrcViewModel", "Scrollback preload failed for $key", t)
                 scrollbackRequested.remove(load.key)
                 return@launch
             }
-            val lines = if (kept != null) emptyList() else try {
-                logs.readTail(netName, bufferName, maxLines, st.settings.logFolderUri)
-            } catch (t: Throwable) {
-                android.util.Log.w("IrcViewModel", "Scrollback preload failed for $key", t)
-                scrollbackRequested.remove(load.key)
-                return@launch
-            }
+            val (kept, lines) = read
             if (kept == null && lines.isEmpty()) {
                 // Allow a later retry if a log is created after the buffer exists.
                 scrollbackRequested.remove(load.key)
@@ -608,7 +609,8 @@ internal fun IrcViewModel.ensureBuffer(key: String) {
             withContext(Dispatchers.Main) {
                 val liveKey = load.key
                 val newestLogged = loaded.maxOf { it.timeMs }
-                loaded.filter { it.timeMs <= loadStartMs - 2_000L }.maxOfOrNull { it.timeMs }
+                // Only what was read from the log says what the log already has.
+                if (kept == null) loaded.filter { it.timeMs <= loadStartMs - 2_000L }.maxOfOrNull { it.timeMs }
                     ?.let { loggedBeforeConnectMs.merge(liveKey, it, ::maxOf) }
                 var blockAdded = false
                 _state.update { st ->
@@ -876,6 +878,7 @@ internal fun IrcViewModel.removeBuffer(key: String) {
     scrollbackRequested.remove(key)
     scrollbackLoads.remove(key)
     scrollbackFloorMs.remove(key)
+    keptHistoryDone.remove(key)
     smartFilter.forgetBuffer(key)
     runCatching { notifier.removeConversation(splitKey(key).first, name) }
     dropPendingReactions(key)
@@ -1875,7 +1878,6 @@ internal fun IrcViewModel.writeLogLine(
     val netName = st.networks.firstOrNull { it.id == netId }?.name ?: "network"
     val logLine = formatLogLine(ts, from, text, isAction, keepFormatting = s.logFormatting)
     val logFolderUri = s.logFolderUri
-    logs.split = s.logSplit
     // Old logs go as the days pass, not only when Heydrun starts.
     val today = java.time.LocalDate.now()
     if (today != lastLogSweepDay) {

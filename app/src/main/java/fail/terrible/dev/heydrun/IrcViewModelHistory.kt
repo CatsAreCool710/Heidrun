@@ -561,15 +561,25 @@ fun IrcViewModel.loadMessageContext(
  */
 private fun IrcViewModel.loadOlderKept(key: String) {
     val (netId, bufferName) = splitKey(key)
-    val oldest = _state.value.buffers[key]?.messages?.firstOrNull { !it.isSessionDivider }?.timeMs
+    val loaded = _state.value.buffers[key]?.messages.orEmpty()
+    val oldest = loaded.firstOrNull { !it.isSessionDivider }?.timeMs
+    // The lines loaded at that very moment, which the page takes again and leaves out.
+    val sameMoment = if (oldest == null) 0 else loaded.count { it.timeMs == oldest }
     setHistoryFlags(key, loading = true, exhausted = false)
     viewModelScope.launch {
+        // Up to and including the oldest line's moment, so lines sharing it aren't skipped; those
+        // already loaded are recognised and left out.
         val page = runCatching {
             withContext(historyLane) {
-                history.lines(netId, bufferName, ChatHistoryController.PAGE_SIZE, { nextUiMsgId.getAndIncrement() }, beforeMs = oldest,
+                history.lines(netId, bufferName, ChatHistoryController.PAGE_SIZE + sameMoment, { nextUiMsgId.getAndIncrement() }, beforeMs = oldest?.plus(1),
                     messagesOnly = _state.value.settings.historyMessagesOnly)
             }
-        }.getOrDefault(emptyList())
+        }.getOrNull()
+        // A failed read, or the buffer gone meanwhile, says nothing about what's kept.
+        if (page == null || _state.value.buffers[key] == null) {
+            setHistoryFlags(key, loading = false, exhausted = false)
+            return@launch
+        }
         var added = 0
         if (page.isNotEmpty()) _state.update { st ->
             val buf = st.buffers[key] ?: return@update st
@@ -650,7 +660,8 @@ internal fun IrcViewModel.loadKeptAround(key: String, timeMs: Long, found: (Bool
     viewModelScope.launch {
         val lines = runCatching {
             withContext(historyLane) {
-                history.around(netId, bufferName, timeMs, KEPT_CONTEXT_LINES, KEPT_CONTEXT_LINES, { nextUiMsgId.getAndIncrement() })
+                history.around(netId, bufferName, timeMs, KEPT_CONTEXT_LINES, KEPT_CONTEXT_LINES, { nextUiMsgId.getAndIncrement() },
+                    messagesOnly = _state.value.settings.historyMessagesOnly)
             }
         }.getOrDefault(emptyList())
         if (lines.isNotEmpty()) _state.update { st ->

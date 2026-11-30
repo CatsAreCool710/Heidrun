@@ -377,6 +377,32 @@ class VmHistoryTest : VmTest() {
     }
 
     @Test
+    fun withNothingKeptYetABufferOpensWithItsLog() {
+        val h = app { copy(keepHistory = true) }
+        val dir = java.io.File(java.io.File(h.ctx.filesDir, "logs"), h.vm.logs.networkDirName("Test")).apply { mkdirs() }
+        java.io.File(dir, h.vm.logs.bufferFileName("#logged")).writeText("2026-01-02 10:00:00\t<bob> from the log\n")
+        h.join("#logged", "bob")
+        h.waitFor { h.lines("#logged").contains("from the log") }
+    }
+
+    @Test
+    fun pagingBackKeepsLinesThatShareAMoment() {
+        val h = app { copy(keepHistory = true, maxScrollbackLines = 100) }
+        val t = System.currentTimeMillis() - 3_600_000L
+        h.suspending {
+            withContext(h.vm.historyLane) {
+                // 150 lines, the oldest 60 all in the same millisecond.
+                for (i in 0 until 150) h.vm.history.add(h.netId, "#same", UiMessage(id = 0, timeMs = if (i < 60) t else t + i * 1000L, from = "bob", text = "line $i"))
+            }
+        }
+        h.join("#same", "bob")
+        val key = h.vm.bufKey(h.netId, "#same")
+        h.waitFor { h.lines("#same").count { it.startsWith("line ") } == 100 }
+        repeat(3) { h.vm.loadOlderHistory(key); h.waitFor { h.buffer("#same")?.historyLoading == false } }
+        h.waitFor { h.lines("#same").count { it.startsWith("line ") } == 150 }
+    }
+
+    @Test
     fun commandResultsAndTheServerBufferAreNotKept() {
         val h = app { copy(keepHistory = true) }
         h.hear(":srv NOTICE me :server says hi")

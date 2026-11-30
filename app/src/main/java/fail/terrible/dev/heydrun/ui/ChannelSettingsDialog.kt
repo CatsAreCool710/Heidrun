@@ -124,7 +124,8 @@ fun ChannelSettingsDialog(
         val timed = !muted && mutedUntil > System.currentTimeMillis()
         if (timed) {
             // The pause in effect, with its date when it doesn't end today: what is, not a choice.
-            val untilText = remember(mutedUntil) { muteEndText(mutedUntil) }
+            val ctx = androidx.compose.ui.platform.LocalContext.current
+            val untilText = remember(mutedUntil) { fail.terrible.dev.heydrun.untilText(ctx, mutedUntil) }
             Text(stringResource(R.string.channel_settings_muted_until, untilText))
         }
         Column(Modifier.selectableGroup()) {
@@ -204,16 +205,7 @@ private val MUTE_LENGTHS = listOf(
     R.string.mute_1w to 7 * 24 * 60 * 60_000L,
 )
 
-/** When a timed mute ends: the time today, else the date and time. */
-internal fun muteEndText(untilMs: Long): String {
-    val end = java.util.Calendar.getInstance().apply { timeInMillis = untilMs }
-    val now = java.util.Calendar.getInstance()
-    val today = end.get(java.util.Calendar.YEAR) == now.get(java.util.Calendar.YEAR) &&
-        end.get(java.util.Calendar.DAY_OF_YEAR) == now.get(java.util.Calendar.DAY_OF_YEAR)
-    val format = if (today) java.text.DateFormat.getTimeInstance(java.text.DateFormat.SHORT)
-        else java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.MEDIUM, java.text.DateFormat.SHORT)
-    return format.format(java.util.Date(untilMs))
-}
+
 
 /**
  * A choice of how long to pause notifications. Choosing a length starts the pause rather than

@@ -1234,15 +1234,7 @@ class HexScriptBackend : ScriptBackend {
         return parts
     }
 
-    private fun glob(pattern: String, text: String): Boolean {
-        val rx = StringBuilder("(?i)^")
-        for (c in pattern) when (c) {
-            '*' -> rx.append(".*"); '?' -> rx.append('.')
-            else -> rx.append(Regex.escape(c.toString()))
-        }
-        rx.append('$')
-        return Regex(rx.toString()).matches(text)
-    }
+    private fun glob(pattern: String, text: String): Boolean = fail.terrible.dev.heydrun.data.NotifyMasks.matchIrcGlob(pattern, text)
 }
 
 /** Abort for the step/time budget (uncatchable by scripts since they have no try/catch). */

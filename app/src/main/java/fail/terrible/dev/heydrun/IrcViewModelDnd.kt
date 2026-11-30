@@ -19,7 +19,6 @@
 
 package fail.terrible.dev.heydrun
 
-import android.text.format.DateUtils
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -46,10 +45,7 @@ internal fun IrcViewModel.dndHoldsSound(sound: AppSound, detail: String?): Boole
         dndHolds(detail, isPrivate = sound == AppSound.PRIVATE)
 
 /** When Do not disturb ends, in words: "14:30", or a date and time when it isn't today. */
-internal fun IrcViewModel.dndUntilText(untilMs: Long): String =
-    DateUtils.formatDateTime(appContext, untilMs,
-        if (DateUtils.isToday(untilMs)) DateUtils.FORMAT_SHOW_TIME
-        else DateUtils.FORMAT_SHOW_TIME or DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_ABBREV_MONTH)
+internal fun IrcViewModel.dndUntilText(untilMs: Long): String = untilText(appContext, untilMs)
 
 /** What Do not disturb is doing now, in words. */
 internal fun IrcViewModel.dndStatusText(): String {

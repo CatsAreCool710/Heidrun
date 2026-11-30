@@ -34,19 +34,24 @@ object NotifyMasks {
         nick?.trim()?.withoutNickPrefix()?.takeIf { it.isNotBlank() }
 
     /** Match an IRC-style glob pattern (*, ?) against [input], case-insensitive. */
-    fun matchIrcGlob(pattern: String, input: String): Boolean {
-        val regex = buildString {
-            append("(?i)\\A")
-            for (ch in pattern) {
-                when (ch) {
-                    '*' -> append(".*")
-                    '?' -> append(".")
-                    else -> append(Regex.escape(ch.toString()))
-                }
+    fun matchIrcGlob(pattern: String, input: String): Boolean = globRegex(pattern).matches(input)
+
+    /** Patterns made into regexes once, as the same few masks are matched against every line. */
+    private val globs = java.util.concurrent.ConcurrentHashMap<String, Regex>()
+
+    /** [pattern] as a regex: `*` any run, `?` any one character, the rest as written, ignoring case. */
+    fun globRegex(pattern: String): Regex {
+        globs[pattern]?.let { return it }
+        if (globs.size > 512) globs.clear()
+        val rx = buildString {
+            append("(?is)")
+            for (ch in pattern) when (ch) {
+                '*' -> append(".*")
+                '?' -> append(".")
+                else -> append(Regex.escape(ch.toString()))
             }
-            append("\\z")
         }
-        return Regex(regex).containsMatchIn(input)
+        return Regex(rx).also { globs[pattern] = it }
     }
 
     /**

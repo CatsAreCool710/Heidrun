@@ -83,9 +83,7 @@ item(key = "dnd_main") {
     val status = when {
         !on -> null
         until == fail.terrible.dev.heydrun.DND_UNTIL_OFF -> stringResource(R.string.dnd_on)
-        else -> stringResource(R.string.dnd_on_until, android.text.format.DateUtils.formatDateTime(ctx, until,
-            if (android.text.format.DateUtils.isToday(until)) android.text.format.DateUtils.FORMAT_SHOW_TIME
-            else android.text.format.DateUtils.FORMAT_SHOW_TIME or android.text.format.DateUtils.FORMAT_SHOW_DATE))
+        else -> stringResource(R.string.dnd_on_until, fail.terrible.dev.heydrun.untilText(ctx, until))
     }
     SettingToggle(
         stringResource(R.string.dnd_title), on,

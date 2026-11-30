@@ -190,7 +190,7 @@ internal fun IrcViewModel.chansetCommand(bufferKey: String, args: String, say: (
             parseMuteLength(value)?.let { ms ->
                 val until = System.currentTimeMillis() + ms
                 setChannelPrefs(bufferKey, p.copy(muted = false, mutedUntilMs = until))
-                say("mute = " + appContext.getString(R.string.channel_settings_muted_until, fail.terrible.dev.heydrun.ui.muteEndText(until)))
+                say("mute = " + appContext.getString(R.string.channel_settings_muted_until, untilText(appContext, until)))
                 return
             }
             val on = parseBool(value) ?: run { say(appContext.getString(R.string.set_bad_value, value, "mute")); return }

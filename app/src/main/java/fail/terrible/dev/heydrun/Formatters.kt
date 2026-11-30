@@ -86,3 +86,12 @@ internal fun spokenDuration(seconds: Long): String {
     }
     return spokenUnits().formatMeasures(*listOfNotNull(big, small).toTypedArray())
 }
+
+/**
+ * When something set for a while ends, such as Do not disturb or a mute: the time if it's today,
+ * else the date and time, in the phone's own way and its 12- or 24-hour clock.
+ */
+internal fun untilText(context: android.content.Context, untilMs: Long): String =
+    android.text.format.DateUtils.formatDateTime(context, untilMs,
+        if (android.text.format.DateUtils.isToday(untilMs)) android.text.format.DateUtils.FORMAT_SHOW_TIME
+        else android.text.format.DateUtils.FORMAT_SHOW_TIME or android.text.format.DateUtils.FORMAT_SHOW_DATE or android.text.format.DateUtils.FORMAT_ABBREV_MONTH)

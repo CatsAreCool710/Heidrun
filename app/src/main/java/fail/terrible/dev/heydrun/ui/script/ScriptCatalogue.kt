@@ -18,6 +18,7 @@
 
 package fail.terrible.dev.heydrun.ui.script
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -25,7 +26,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.material3.Card
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -35,6 +38,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -44,8 +48,10 @@ import fail.terrible.dev.heydrun.R
 import fail.terrible.dev.heydrun.ScriptCatalogueState
 import fail.terrible.dev.heydrun.ScriptRepo
 import fail.terrible.dev.heydrun.script.ScriptInfo
+import fail.terrible.dev.heydrun.ui.SectionRow
 import fail.terrible.dev.heydrun.ui.SettingsSubheading
 import fail.terrible.dev.heydrun.ui.kit.ButtonStyle
+import fail.terrible.dev.heydrun.ui.kit.ChoicePicker
 import fail.terrible.dev.heydrun.ui.kit.Heading
 import fail.terrible.dev.heydrun.ui.kit.KitButton
 import fail.terrible.dev.heydrun.ui.kit.KitField
@@ -53,9 +59,21 @@ import fail.terrible.dev.heydrun.ui.kit.announced
 import fail.terrible.dev.heydrun.ui.kit.tvInitialFocus
 import fail.terrible.dev.heydrun.versionHigher
 
+/** The categories in the order they're listed; a repository's own come after them. */
+private val CATEGORY_ORDER = listOf("fun", "games", "text", "tools", "channel", "media")
+
+/** Scripts listed under no category of their own. */
+private const val OTHER = "other"
+
+/** A script's key on this screen: its repository and its name. */
+private fun CatalogueScript.key() = repo.url + "\n" + name
+
 /**
- * Browse scripts: each repository's scripts, what they do and reach, and Install or Update, then
- * the repositories themselves, and installing from a link. Everything installs switched off.
+ * Browse scripts, in three pages so a screen reader has little to go through on each: the list,
+ * one button a script under a heading for each category, with a category to show and a search;
+ * a script's own page, with what it does and reaches and Install, Update, Turn on or off and
+ * Remove; and the repositories with installing from a link. Back goes up a page, and to the
+ * script last opened.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -68,84 +86,264 @@ internal fun ScriptCatalogueScreen(
     onInstallLink: (String) -> Unit,
     onAddRepo: (String) -> Unit,
     onRemoveRepo: (String) -> Unit,
+    onToggle: (name: String, enabled: Boolean) -> Unit,
+    onRemove: (name: String) -> Unit,
+    onUpdateAll: (List<CatalogueScript>) -> Unit = {},
 ) {
+    // "list", "script" or "sources", and the script open or last opened, by key.
+    var page by rememberSaveable { mutableStateOf("list") }
+    var openKey by rememberSaveable { mutableStateOf<String?>(null) }
+    var returnTo by rememberSaveable { mutableStateOf<String?>(null) }
+    var category by rememberSaveable { mutableStateOf<String?>(null) }
+    var query by rememberSaveable { mutableStateOf("") }
+    val listState = rememberLazyListState()
+    val open = state.scripts.firstOrNull { it.key() == openKey }
+    // A script gone from its catalogue while open: back to the list.
+    if (page == "script" && open == null && !state.loading) page = "list"
+    fun up() { page = "list" }
+    BackHandler(enabled = page != "list") { up() }
+
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Heading(stringResource(R.string.catalogue_title), style = androidx.compose.material3.LocalTextStyle.current, fontWeight = null) },
-                navigationIcon = { KitButton(label = stringResource(R.string.back), onClick = onBack, modifier = Modifier.tvInitialFocus(), style = ButtonStyle.TEXT) },
-                actions = { KitButton(label = stringResource(R.string.scripts_reload), onClick = onReload, style = ButtonStyle.TEXT, enabled = !state.loading) },
+                title = {
+                    val t = when (page) {
+                        "script" -> open?.name.orEmpty()
+                        "sources" -> stringResource(R.string.catalogue_sources)
+                        else -> stringResource(R.string.catalogue_title)
+                    }
+                    Heading(t, style = androidx.compose.material3.LocalTextStyle.current, fontWeight = null)
+                },
+                navigationIcon = {
+                    KitButton(label = stringResource(R.string.back), onClick = { if (page == "list") onBack() else up() },
+                        modifier = Modifier.tvInitialFocus(), style = ButtonStyle.TEXT)
+                },
+                actions = {
+                    if (page == "list") KitButton(label = stringResource(R.string.scripts_reload), onClick = onReload, style = ButtonStyle.TEXT, enabled = !state.loading)
+                },
             )
         },
     ) { pad ->
-        val loading = stringResource(R.string.catalogue_loading)
-        LazyColumn(
-            Modifier.fillMaxSize().padding(pad),
-            contentPadding = PaddingValues(12.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            item(key = "note") { Text(stringResource(R.string.catalogue_off_note), style = MaterialTheme.typography.bodyMedium) }
-            state.message?.let { m -> item(key = "message") { Text(m, color = MaterialTheme.colorScheme.primary, modifier = Modifier.announced(m)) } }
-            if (state.loading) item(key = "loading") { Text(loading, modifier = Modifier.announced(loading)) }
-            for (repo in state.repos) {
-                item(key = "repo:" + repo.url) {
-                    Column {
-                        SettingsSubheading(repo.name)
-                        if (!repo.official) Text(stringResource(R.string.catalogue_unreviewed), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
-                        state.errors[repo.url]?.let { Text(stringResource(R.string.catalogue_repo_error, it), color = MaterialTheme.colorScheme.error) }
-                    }
-                }
-                val scripts = state.scripts.filter { it.repo == repo }
-                if (scripts.isEmpty() && !state.loading && repo.url !in state.errors) {
-                    item(key = "none:" + repo.url) { Text(stringResource(R.string.catalogue_none)) }
-                }
-                for (s in scripts) {
-                    item(key = "s:" + repo.url + s.name) { ScriptCard(s, installed.firstOrNull { it.name == "${s.name}.hex" }, state, onInstall) }
-                }
+        when {
+            page == "script" && open != null -> ScriptPage(
+                open, installed.firstOrNull { it.name == "${open.name}.hex" }, state,
+                onInstall, onToggle, onRemove, Modifier.padding(pad),
+            )
+            page == "sources" -> Column(
+                Modifier.fillMaxSize().padding(pad).verticalScroll(rememberScrollState()).padding(12.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp),
+            ) {
+                Repositories(state.repos, state.errors, onAddRepo, onRemoveRepo)
+                FromLink(onInstallLink, busy = state.installing != null)
             }
-            // Installed scripts a repository has since taken out, and why.
-            val gone = state.removed.filter { r -> installed.any { it.name == "${r.name}.hex" && it.catalogueVersion != null } }
-            if (gone.isNotEmpty()) {
-                item(key = "removed") {
-                    Column {
-                        SettingsSubheading(stringResource(R.string.catalogue_removed_heading))
-                        for (r in gone) {
-                            Text(
-                                stringResource(R.string.catalogue_removed_line, r.name, r.repo.name, r.reason),
-                                color = if (r.critical) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface,
-                            )
-                        }
-                    }
-                }
-            }
-            item(key = "repos") { Repositories(state.repos, onAddRepo, onRemoveRepo) }
-            item(key = "link") { FromLink(onInstallLink, busy = state.installing != null) }
+            else -> ScriptList(
+                state, installed, category, { category = it }, query, { query = it }, returnTo, { returnTo = null },
+                onOpen = { s -> openKey = s.key(); returnTo = s.key(); page = "script" },
+                onSources = { page = "sources" },
+                onUpdateAll = onUpdateAll,
+                listState = listState, modifier = Modifier.padding(pad),
+            )
         }
     }
 }
 
 @Composable
-private fun ScriptCard(s: CatalogueScript, mine: ScriptInfo?, state: ScriptCatalogueState, onInstall: (CatalogueScript) -> Unit) {
-    Card(Modifier.fillMaxWidth()) {
-        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Heading(stringResource(R.string.catalogue_name_version, s.name, s.version))
-            Text(s.description)
-            if (s.authors.isNotEmpty()) Text(stringResource(R.string.catalogue_by, s.authors.joinToString(", ")), style = MaterialTheme.typography.bodySmall)
-            Text(stringResource(R.string.catalogue_licence, s.license), style = MaterialTheme.typography.bodySmall)
-            if (s.commands.isNotEmpty()) Text(stringResource(R.string.catalogue_commands, s.commands.joinToString(" ") { "/$it" }), style = MaterialTheme.typography.bodySmall)
-            Text(usesText(s.uses), style = MaterialTheme.typography.bodySmall)
-            val busy = state.installing == s.name
-            when {
-                mine == null -> KitButton(label = stringResource(R.string.catalogue_install), onClick = { onInstall(s) },
-                    description = stringResource(R.string.catalogue_install_named, s.name), loading = busy, enabled = state.installing == null)
-                // Someone's own script of the same name is never replaced from here.
-                mine.catalogueVersion == null -> Text(stringResource(R.string.catalogue_own_same_name, s.name), style = MaterialTheme.typography.bodySmall)
-                versionHigher(s.version, mine.catalogueVersion) -> KitButton(
+private fun ScriptList(
+    state: ScriptCatalogueState,
+    installed: List<ScriptInfo>,
+    category: String?,
+    onCategory: (String?) -> Unit,
+    query: String,
+    onQuery: (String) -> Unit,
+    returnTo: String?,
+    onReturned: () -> Unit,
+    onOpen: (CatalogueScript) -> Unit,
+    onSources: () -> Unit,
+    onUpdateAll: (List<CatalogueScript>) -> Unit,
+    listState: androidx.compose.foundation.lazy.LazyListState,
+    modifier: Modifier,
+) {
+    val loading = stringResource(R.string.catalogue_loading)
+    fun cats(s: CatalogueScript) = s.categories.ifEmpty { listOf(OTHER) }
+    val present = state.scripts.flatMap { cats(it) }.distinct()
+    val order = CATEGORY_ORDER.filter { it in present } + present.filter { it !in CATEGORY_ORDER && it != OTHER }.sorted() +
+        listOf(OTHER).filter { it in present }
+    val q = query.trim()
+    val shown = state.scripts.filter { s ->
+        (category == null || category in cats(s)) &&
+            (q.isEmpty() || s.name.contains(q, ignoreCase = true) || s.description.contains(q, ignoreCase = true))
+    }
+    LazyColumn(
+        modifier.fillMaxSize(),
+        state = listState,
+        contentPadding = PaddingValues(12.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        item(key = "note") { Text(stringResource(R.string.catalogue_off_note), style = MaterialTheme.typography.bodyMedium) }
+        state.message?.let { m -> item(key = "message") { Text(m, color = MaterialTheme.colorScheme.primary, modifier = Modifier.announced(m)) } }
+        if (state.loading) item(key = "loading") { Text(loading, modifier = Modifier.announced(loading)) }
+        // Updates, near the top: all at once, but not over someone's edits, which are left to
+        // update one at a time with the warning that they'll be replaced.
+        val updates = state.scripts.mapNotNull { s ->
+            installed.firstOrNull { it.name == "${s.name}.hex" }
+                ?.takeIf { it.catalogueVersion != null && versionHigher(s.version, it.catalogueVersion) }?.let { s to it.edited }
+        }.distinctBy { it.first.name }
+        val updatable = updates.filterNot { it.second }.map { it.first }
+        if (updates.isNotEmpty()) {
+            item(key = "updates") {
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    SettingsSubheading(stringResource(R.string.catalogue_updates_heading))
+                    Text(stringResource(R.string.catalogue_updates_for, updates.joinToString(", ") { it.first.name }))
+                    if (updatable.isNotEmpty()) KitButton(
+                        label = stringResource(R.string.catalogue_update_all), onClick = { onUpdateAll(updatable) },
+                        loading = state.installing != null, enabled = state.installing == null,
+                    )
+                    if (updates.any { it.second }) Text(stringResource(R.string.catalogue_update_all_edited), style = MaterialTheme.typography.bodySmall)
+                }
+            }
+        }
+        // Installed scripts a repository has since taken out, and why: first, as it matters most.
+        val gone = state.removed.filter { r -> installed.any { it.name == "${r.name}.hex" && it.catalogueVersion != null } }
+        if (gone.isNotEmpty()) {
+            item(key = "removed") {
+                Column {
+                    SettingsSubheading(stringResource(R.string.catalogue_removed_heading))
+                    for (r in gone) {
+                        Text(
+                            stringResource(R.string.catalogue_removed_line, r.name, r.repo.name, r.reason),
+                            color = if (r.critical) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface,
+                        )
+                    }
+                }
+            }
+        }
+        for (repo in state.repos) {
+            state.errors[repo.url]?.let { e ->
+                item(key = "err:" + repo.url) { Text(repo.name + ": " + stringResource(R.string.catalogue_repo_error, e), color = MaterialTheme.colorScheme.error) }
+            }
+        }
+        if (state.scripts.isNotEmpty()) {
+            item(key = "category") {
+                ChoicePicker(
+                    label = stringResource(R.string.catalogue_category),
+                    choices = listOf<Pair<String?, String>>(null to stringResource(R.string.catalogue_all)) +
+                        order.map { it to categoryLabel(it) },
+                    current = category,
+                ) { onCategory(it) }
+            }
+            item(key = "search") {
+                KitField(value = query, onValueChange = onQuery, label = stringResource(R.string.catalogue_search),
+                    modifier = Modifier.fillMaxWidth())
+            }
+        }
+        for (c in order) {
+            if (category != null && c != category) continue
+            val inIt = shown.filter { c in cats(it) }
+            if (inIt.isEmpty()) continue
+            item(key = "h:$c") { SettingsSubheading(categoryLabel(c)) }
+            for (s in inIt) {
+                item(key = "s:$c:" + s.key()) {
+                    val mine = installed.firstOrNull { it.name == "${s.name}.hex" }
+                    val from = if (s.repo.official) null else s.repo.name
+                    SectionRow(
+                        label = s.name,
+                        summary = listOfNotNull(stateText(s, mine), from).joinToString(", "),
+                        onClick = { onOpen(s) },
+                        // The first heading it's under takes focus back, when it's under two.
+                        takeFocus = returnTo == s.key() && c == order.first { it in cats(s) },
+                        onFocusTaken = onReturned,
+                    )
+                }
+            }
+        }
+        if (shown.isEmpty() && !state.loading) {
+            item(key = "none") {
+                Text(stringResource(if (state.scripts.isEmpty()) R.string.catalogue_none else R.string.catalogue_no_match))
+            }
+        }
+        item(key = "sources") {
+            KitButton(label = stringResource(R.string.catalogue_sources), onClick = onSources,
+                modifier = Modifier.padding(top = 12.dp))
+        }
+    }
+}
+
+/** Where a catalogue script stands here: not installed, someone's own of that name, an update, or on or off. */
+@Composable
+private fun stateText(s: CatalogueScript, mine: ScriptInfo?): String = when {
+    mine == null -> stringResource(R.string.catalogue_state_not_installed)
+    mine.catalogueVersion == null -> stringResource(R.string.catalogue_state_own)
+    versionHigher(s.version, mine.catalogueVersion) -> stringResource(R.string.catalogue_state_update)
+    mine.enabled -> stringResource(R.string.catalogue_state_on)
+    else -> stringResource(R.string.catalogue_state_off)
+}
+
+/** A category's name as shown; one Heydrun doesn't know is shown as the repository wrote it. */
+@Composable
+internal fun categoryLabel(id: String): String = when (id) {
+    "fun" -> stringResource(R.string.script_cat_fun)
+    "games" -> stringResource(R.string.script_cat_games)
+    "text" -> stringResource(R.string.script_cat_text)
+    "tools" -> stringResource(R.string.script_cat_tools)
+    "channel" -> stringResource(R.string.script_cat_channel)
+    "media" -> stringResource(R.string.script_cat_media)
+    OTHER -> stringResource(R.string.script_cat_other)
+    else -> id.replaceFirstChar { it.uppercase() }
+}
+
+/** One script: what it is and does, what it reaches, and what can be done with it here. */
+@Composable
+private fun ScriptPage(
+    s: CatalogueScript,
+    mine: ScriptInfo?,
+    state: ScriptCatalogueState,
+    onInstall: (CatalogueScript) -> Unit,
+    onToggle: (String, Boolean) -> Unit,
+    onRemove: (String) -> Unit,
+    modifier: Modifier,
+) {
+    Column(
+        modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(12.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Heading(stringResource(R.string.catalogue_name_version, s.name, s.version))
+        Text(s.description)
+        if (s.categories.isNotEmpty()) Text(stringResource(R.string.catalogue_category_line, s.categories.map { categoryLabel(it) }.joinToString(", ")))
+        if (s.authors.isNotEmpty()) Text(stringResource(R.string.catalogue_by, s.authors.joinToString(", ")))
+        Text(stringResource(R.string.catalogue_licence, s.license))
+        Text(stringResource(R.string.catalogue_from_repo, s.repo.name))
+        if (!s.repo.official) Text(stringResource(R.string.catalogue_unreviewed), color = MaterialTheme.colorScheme.error)
+        Text(usesText(s.uses))
+        if (s.commands.isNotEmpty()) {
+            SettingsSubheading(stringResource(R.string.catalogue_commands_heading))
+            for (c in s.commands) {
+                // Each command with what it does, as the script's own help says.
+                Text(s.help[c]?.let { "/$c: $it" } ?: "/$c")
+            }
+        }
+        SettingsSubheading(stringResource(R.string.catalogue_here_heading))
+        val busy = state.installing == s.name
+        val file = "${s.name}.hex"
+        when {
+            mine == null -> KitButton(label = stringResource(R.string.catalogue_install), onClick = { onInstall(s) },
+                description = stringResource(R.string.catalogue_install_named, s.name), loading = busy, enabled = state.installing == null)
+            // Someone's own script of the same name is never replaced from here.
+            mine.catalogueVersion == null -> Text(stringResource(R.string.catalogue_own_same_name, s.name))
+            else -> {
+                Text(stateText(s, mine))
+                if (versionHigher(s.version, mine.catalogueVersion)) KitButton(
                     label = stringResource(if (mine.edited) R.string.catalogue_update_edited else R.string.catalogue_update, s.version),
                     onClick = { onInstall(s) }, description = stringResource(R.string.catalogue_update_named, s.name, s.version),
                     loading = busy, enabled = state.installing == null, destructive = mine.edited,
                 )
-                else -> Text(stringResource(R.string.catalogue_installed_badge), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                KitButton(
+                    label = stringResource(if (mine.enabled) R.string.catalogue_turn_off else R.string.catalogue_turn_on),
+                    onClick = { onToggle(file, !mine.enabled) },
+                )
+                KitButton(
+                    label = stringResource(R.string.remove), onClick = { onRemove(file) },
+                    description = stringResource(R.string.remove_named, s.name), style = ButtonStyle.TEXT, destructive = true,
+                )
             }
         }
     }
@@ -169,12 +367,14 @@ private fun usesText(uses: List<String>): String {
 }
 
 @Composable
-private fun Repositories(repos: List<ScriptRepo>, onAdd: (String) -> Unit, onRemove: (String) -> Unit) {
+private fun Repositories(repos: List<ScriptRepo>, errors: Map<String, String>, onAdd: (String) -> Unit, onRemove: (String) -> Unit) {
     var url by remember { mutableStateOf("") }
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         SettingsSubheading(stringResource(R.string.catalogue_repos))
         for (r in repos) {
             Text(r.name + if (r.official) "" else " (" + r.url + ")")
+            if (!r.official) Text(stringResource(R.string.catalogue_unreviewed), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+            errors[r.url]?.let { Text(stringResource(R.string.catalogue_repo_error, it), color = MaterialTheme.colorScheme.error) }
             if (!r.official) KitButton(label = stringResource(R.string.remove), onClick = { onRemove(r.url) },
                 description = stringResource(R.string.catalogue_remove_repo, r.name), style = ButtonStyle.TEXT, destructive = true)
         }

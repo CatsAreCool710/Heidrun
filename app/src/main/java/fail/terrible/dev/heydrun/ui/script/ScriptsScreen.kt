@@ -116,6 +116,7 @@ fun ScriptsScreen(
     catalogue: fail.terrible.dev.heydrun.ScriptCatalogueState = fail.terrible.dev.heydrun.ScriptCatalogueState(),
     onBrowse: () -> Unit = {},
     onInstallFromCatalogue: (fail.terrible.dev.heydrun.CatalogueScript) -> Unit = {},
+    onUpdateAllFromCatalogue: (List<fail.terrible.dev.heydrun.CatalogueScript>) -> Unit = {},
     onInstallLink: (String) -> Unit = {},
     onAddRepo: (String) -> Unit = {},
     onRemoveRepo: (String) -> Unit = {},
@@ -140,6 +141,9 @@ fun ScriptsScreen(
             onInstallLink = onInstallLink,
             onAddRepo = onAddRepo,
             onRemoveRepo = onRemoveRepo,
+            onToggle = onToggle,
+            onRemove = onRemove,
+            onUpdateAll = onUpdateAllFromCatalogue,
         )
         return
     }
@@ -274,7 +278,7 @@ private fun ScriptRow(
                 extra = {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         ExtBadge(s.ext)
-                        if (s.game) GameBadge()
+                        if ("games" in s.categories) GameBadge()
                     }
                     Spacer(Modifier.height(4.dp))
                     StatusPill(s)

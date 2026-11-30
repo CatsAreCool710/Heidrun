@@ -19,23 +19,22 @@
 
 package fail.terrible.dev.heydrun
 
-import fail.terrible.dev.heydrun.script.isGameScript
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertTrue
+import fail.terrible.dev.heydrun.script.scriptCategories
+import org.junit.Assert.assertEquals
 import org.junit.Test
 
-/** A script's ; @game header. */
-class GameScriptTest {
+/** What a script's header says it is, from its ; @category lines. */
+class ScriptCategoriesTest {
     @Test
-    fun theHeaderMarksAGame() {
-        assertTrue(isGameScript("; @game\n; Blackjack\non LOAD { }"))
-        assertTrue(isGameScript("\n;; Dice\n;; @Game: a dice game\nalias roll { }"))
+    fun theHeaderSaysWhatItIs() {
+        assertEquals(listOf("games"), scriptCategories("; @name blackjack\n; @category games\non LOAD { }"))
+        assertEquals(listOf("fun", "text"), scriptCategories("\n;; @Category Fun Text\n;; @category fun\nalias x { }"))
     }
 
     @Test
-    fun anythingElseIsNot() {
-        assertFalse(isGameScript("on LOAD { }\n; @game"))
-        assertFalse(isGameScript("; @gamer\nalias x { }"))
-        assertFalse(isGameScript(""))
+    fun onlyTheCommentsItStartsWith() {
+        assertEquals(emptyList<String>(), scriptCategories("on LOAD { }\n; @category games"))
+        assertEquals(emptyList<String>(), scriptCategories("; @categoryx games\nalias x { }"))
+        assertEquals(emptyList<String>(), scriptCategories(""))
     }
 }

@@ -176,6 +176,7 @@ import fail.terrible.dev.heydrun.ui.tour.IntroTourActionId
 import androidx.compose.ui.platform.LocalWindowInfo
 import fail.terrible.dev.heydrun.unignoreNick
 import fail.terrible.dev.heydrun.unignoreNotifications
+import fail.terrible.dev.heydrun.updateCatalogueScripts
 import kotlinx.coroutines.delay
 import fail.terrible.dev.heydrun.ui.tour.LocalTourRegistry
 import fail.terrible.dev.heydrun.ui.tour.LocalTourEvents
@@ -744,6 +745,7 @@ fun AppRoot(
                         catalogue = catalogue,
                         onBrowse = { vm.loadScriptCatalogue() },
                         onInstallFromCatalogue = { vm.installCatalogueScript(it) },
+                        onUpdateAllFromCatalogue = { vm.updateCatalogueScripts(it) },
                         onInstallLink = { vm.installScriptFromLink(it) },
                         onAddRepo = { vm.addScriptRepo(it) },
                         onRemoveRepo = { vm.removeScriptRepo(it) },

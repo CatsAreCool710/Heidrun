@@ -32,7 +32,8 @@ data class ScriptInfo(
     val catalogueVersion: String? = null,
     /** Changed since it came from the catalogue, so an update would replace someone's edits. */
     val edited: Boolean = false,
-    val game: Boolean = false,   // true = its header says "; @game" (see isGameScript)
+    /** What it is, from its header's @category lines (see scriptCategories). */
+    val categories: List<String> = emptyList(),
     /** The switches its header offers (see scriptOptions), with how each is set now. */
     val options: List<ScriptOption> = emptyList(),
 ) {
@@ -173,7 +174,7 @@ class ScriptManager(
             val record = catalogueRecord(name)
             ScriptInfo(name, engine.scriptExtension, enabled = name !in disabled, error = errors[name],
                 catalogueVersion = record?.first, edited = record != null && record.second != sha256(source),
-                game = isGameScript(source), options = scriptOptions(source).map { o ->
+                categories = scriptCategories(source), options = scriptOptions(source).map { o ->
                     if (o.kind == ScriptOption.Kind.SWITCH) o.copy(on = optionOn(name, o)) else o.copy(value = savedOption(name, o.name) ?: o.value)
                 })
         }
@@ -333,15 +334,18 @@ private val OPTION_LINE = Regex(
 )
 
 /**
- * Whether [source] says it's a game: a `; @game` comment among its first lines, before any code.
- * A game is listed as one, and its view (with `game` on its root) keeps its animations.
+ * What [source] says it is: the words of its `; @category` lines among the comments it starts
+ * with, before any code, in lower case. One in `games` is listed as a game.
  */
-internal fun isGameScript(source: String): Boolean {
-    for (line in source.lineSequence().take(20)) {
+internal fun scriptCategories(source: String): List<String> {
+    val out = mutableListOf<String>()
+    for (line in source.lineSequence()) {
         val t = line.trim()
         if (t.isEmpty()) continue
-        if (!t.startsWith(";")) return false
-        if (Regex("^;+\\s*@game\\b", RegexOption.IGNORE_CASE).containsMatchIn(t)) return true
+        if (!t.startsWith(";")) break
+        CATEGORY_LINE.find(t)?.let { m -> out += m.groupValues[1].split(Regex("\\s+")).filter { it.isNotBlank() }.map { it.lowercase() } }
     }
-    return false
+    return out.distinct()
 }
+
+private val CATEGORY_LINE = Regex("^;+\\s*@category\\s+(.+)$", RegexOption.IGNORE_CASE)

@@ -45,7 +45,10 @@ data class CatalogueScript(
     val license: String,
     val commands: List<String>,
     val uses: List<String>,
-    val game: Boolean,
+    /** What it is, as its @category says: fun, games, text, tools, channel, media, or a repository's own. */
+    val categories: List<String>,
+    /** What each of its commands does, by command, from its @help. */
+    val help: Map<String, String>,
     /** Where the script is, already made absolute against the index's address. */
     val url: String,
     val sha256: String,
@@ -98,7 +101,9 @@ internal fun parseCatalogue(json: String, repo: ScriptRepo): Pair<List<Catalogue
             repo = repo, name = name, version = s.optString("version"), description = s.optString("description"),
             authors = strings(s.optJSONArray("authors")), license = s.optString("license"),
             commands = strings(s.optJSONArray("commands")), uses = strings(s.optJSONArray("uses")),
-            game = s.optBoolean("game"), url = url, sha256 = sha, size = s.optInt("size"),
+            categories = strings(s.optJSONArray("categories")).map { it.lowercase() },
+            help = s.optJSONObject("help")?.let { h -> h.keys().asSequence().associateWith { h.optString(it) }.filterValues { it.isNotBlank() } }.orEmpty(),
+            url = url, sha256 = sha, size = s.optInt("size"),
         )
     }
     val removed = (0 until (o.optJSONArray("removed")?.length() ?: 0)).mapNotNull { i ->
@@ -191,6 +196,23 @@ fun IrcViewModel.installCatalogueScript(script: CatalogueScript) {
     viewModelScope.launch {
         val message = installFromCatalogue(script)
         _scriptCatalogue.value = _scriptCatalogue.value.copy(installing = null, message = message)
+    }
+}
+
+/**
+ * Update [scripts] one after another, as each would be updated alone, then say how each went.
+ * Browse scripts leaves out those someone has edited, whose edits an update would replace.
+ */
+fun IrcViewModel.updateCatalogueScripts(scripts: List<CatalogueScript>) {
+    if (scripts.isEmpty()) return
+    _scriptCatalogue.value = _scriptCatalogue.value.copy(installing = scripts.first().name, message = null)
+    viewModelScope.launch {
+        val said = mutableListOf<String>()
+        for (s in scripts) {
+            _scriptCatalogue.value = _scriptCatalogue.value.copy(installing = s.name)
+            said += installFromCatalogue(s)
+        }
+        _scriptCatalogue.value = _scriptCatalogue.value.copy(installing = null, message = said.joinToString("\n"))
     }
 }
 

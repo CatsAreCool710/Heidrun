@@ -1301,7 +1301,7 @@ private suspend fun IrcViewModel.runSingleInput(
                         val files = st.dccOffers.filter { it.netId == netId }
                         val chats = st.dccChatOffers.filter { it.netId == netId }
                         if (files.isEmpty() && chats.isEmpty()) say(appContext.getString(R.string.vm_dcc_list_none))
-                        for (o in files) say(appContext.getString(R.string.vm_dcc_list_file, o.from, o.filename, fmtBytes(o.size)))
+                        for (o in files) say(appContext.getString(R.string.vm_dcc_list_file, o.from, o.filename, formatBytes(o.size)))
                         for (o in chats) say(appContext.getString(R.string.vm_dcc_list_chat, o.from))
                     }
                     "close" -> {

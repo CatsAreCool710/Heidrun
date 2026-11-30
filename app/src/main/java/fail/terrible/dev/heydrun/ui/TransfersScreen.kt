@@ -21,9 +21,13 @@
 
 package fail.terrible.dev.heydrun.ui
 
-import android.icu.text.MeasureFormat
-import android.icu.util.Measure
-import android.icu.util.MeasureUnit
+import fail.terrible.dev.heydrun.formatBytes
+import fail.terrible.dev.heydrun.formatEta
+import fail.terrible.dev.heydrun.formatSpeed
+import fail.terrible.dev.heydrun.spokenBytes
+import fail.terrible.dev.heydrun.spokenDuration
+import fail.terrible.dev.heydrun.spokenSpeed
+import fail.terrible.dev.heydrun.ui.kit.announced
 import fail.terrible.dev.heydrun.ui.tour.TourTarget
 import fail.terrible.dev.heydrun.ui.tour.tourTarget
 
@@ -111,8 +115,6 @@ import fail.terrible.dev.heydrun.DccSendMode
 import fail.terrible.dev.heydrun.DccTransferState
 import fail.terrible.dev.heydrun.R
 import fail.terrible.dev.heydrun.UiState
-import java.text.FieldPosition
-import java.util.Locale
 import fail.terrible.dev.heydrun.ui.kit.ButtonStyle
 import fail.terrible.dev.heydrun.ui.kit.ChoiceMenuItem
 import fail.terrible.dev.heydrun.ui.kit.Heading
@@ -127,69 +129,9 @@ import fail.terrible.dev.heydrun.ui.kit.focusHighlight
 private val DONE_GREEN = Color(0xFF4CAF50)
 private val DONE_GREEN_ON_LIGHT = Color(0xFF2E7D32)
 
-/** Format a byte count into a human-readable string: "1.4 MB", "823 KB", etc. */
-private fun formatBytes(bytes: Long): String = when {
-    bytes >= 1_073_741_824L -> "%.1f GB".format(bytes / 1_073_741_824.0)
-    bytes >= 1_048_576L     -> "%.1f MB".format(bytes / 1_048_576.0)
-    bytes >= 1_024L         -> "%.1f KB".format(bytes / 1_024.0)
-    else                    -> "$bytes B"
-}
-
-/** Format bytes-per-second into KB/s or MB/s. */
-private fun formatSpeed(bytesPerSec: Double): String = when {
-    bytesPerSec >= 1_048_576.0 -> "%.1f MB/s".format(bytesPerSec / 1_048_576.0)
-    bytesPerSec >= 1_024.0     -> "%.0f KB/s".format(bytesPerSec / 1_024.0)
-    else                        -> "${bytesPerSec.toLong()} B/s"
-}
-
-/** Format remaining seconds as "1h 23m", "4m 30s", "<1s". */
-private fun formatEta(seconds: Long): String = when {
-    seconds <= 0   -> "<1s"
-    seconds < 60   -> "${seconds}s"
-    seconds < 3600 -> "${seconds / 60}m ${seconds % 60}s"
-    else           -> "${seconds / 3600}h ${(seconds % 3600) / 60}m"
-}
-
-/*
- * The sizes, speeds and times above in words, for a screen reader, which reads "KB/s" or
- * "4m 30s" out as letters. Android names the units in the device's language.
- */
-private fun spokenUnits(): MeasureFormat =
-    MeasureFormat.getInstance(Locale.getDefault(), MeasureFormat.FormatWidth.WIDE)
-
-private fun oneDecimal(v: Double): Double = Math.round(v * 10) / 10.0
-
 /** Reads as [spoken] in place of the text shown, when there is one. */
 private fun Modifier.spokenAs(spoken: String?): Modifier =
     if (spoken == null) this else semantics { contentDescription = spoken }
-
-/** "1.4 megabytes", as [formatBytes] shows "1.4 MB". */
-private fun spokenBytes(bytes: Long): String = spokenUnits().format(when {
-    bytes >= 1_073_741_824L -> Measure(oneDecimal(bytes / 1_073_741_824.0), MeasureUnit.GIGABYTE)
-    bytes >= 1_048_576L     -> Measure(oneDecimal(bytes / 1_048_576.0), MeasureUnit.MEGABYTE)
-    bytes >= 1_024L         -> Measure(oneDecimal(bytes / 1_024.0), MeasureUnit.KILOBYTE)
-    else                    -> Measure(bytes, MeasureUnit.BYTE)
-})
-
-/** "823 kilobytes per second", as [formatSpeed] shows "823 KB/s". */
-private fun spokenSpeed(bytesPerSec: Double): String {
-    val amount = when {
-        bytesPerSec >= 1_048_576.0 -> Measure(oneDecimal(bytesPerSec / 1_048_576.0), MeasureUnit.MEGABYTE)
-        bytesPerSec >= 1_024.0     -> Measure(Math.round(bytesPerSec / 1_024.0), MeasureUnit.KILOBYTE)
-        else                       -> Measure(bytesPerSec.toLong(), MeasureUnit.BYTE)
-    }
-    return spokenUnits().formatMeasurePerUnit(amount, MeasureUnit.SECOND, StringBuilder(), FieldPosition(0)).toString()
-}
-
-/** "4 minutes, 30 seconds", as [formatEta] shows "4m 30s"; under a second is said as 1 second. */
-private fun spokenDuration(seconds: Long): String {
-    val (big, small) = when {
-        seconds < 60   -> null to Measure(seconds.coerceAtLeast(1), MeasureUnit.SECOND)
-        seconds < 3600 -> Measure(seconds / 60, MeasureUnit.MINUTE) to (seconds % 60).takeIf { it > 0 }?.let { Measure(it, MeasureUnit.SECOND) }
-        else           -> Measure(seconds / 3600, MeasureUnit.HOUR) to ((seconds % 3600) / 60).takeIf { it > 0 }?.let { Measure(it, MeasureUnit.MINUTE) }
-    }
-    return spokenUnits().formatMeasures(*listOfNotNull(big, small).toTypedArray())
-}
 
 /** True while a transfer is neither finished nor failed. */
 private fun DccTransferState.isRunning(): Boolean = when (this) {
@@ -438,10 +380,7 @@ private fun TransferCard(
                         color = doneGreen,
                         // Read out as it finishes, not only when focus reaches it.
                         // A live region is only read reliably with its text as contentDescription too (issue 225780131).
-                        modifier = Modifier.weight(1f).semantics {
-                            contentDescription = completeSpoken
-                            liveRegion = LiveRegionMode.Polite
-                        },
+                        modifier = Modifier.weight(1f).announced(completeSpoken),
                     )
                     IconButton(
                         onClick = onClear,
@@ -471,10 +410,7 @@ private fun TransferCard(
                         errorText,
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.error,
-                        modifier = Modifier.weight(1f).semantics {
-                            contentDescription = errorText
-                            liveRegion = LiveRegionMode.Polite
-                        },
+                        modifier = Modifier.weight(1f).announced(errorText),
                     )
                     IconButton(
                         onClick = onClear,

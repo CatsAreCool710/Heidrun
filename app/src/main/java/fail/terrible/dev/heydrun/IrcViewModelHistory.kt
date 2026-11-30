@@ -117,6 +117,12 @@ internal fun IrcViewModel.applyReaction(bufKey: String, r: PendingReaction): Rea
             log = buf.log.replaceAt(idx, target.copy(reactions = nextReactions))
         )))
     }
+    // The kept copy follows, so it has them after a restart too.
+    if (result == ReactionResult.ATTACHED && _state.value.settings.keepHistory) {
+        val now = _state.value.buffers[bufKey]?.messages?.lastOrNull { it.msgId == parentId }?.reactions.orEmpty()
+        val (netId, name) = splitKey(bufKey)
+        viewModelScope.launch(historyLane) { runCatching { history.setReactions(netId, name, parentId, now) } }
+    }
     return result
 }
 

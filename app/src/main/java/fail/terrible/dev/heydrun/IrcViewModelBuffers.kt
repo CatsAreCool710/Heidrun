@@ -1415,7 +1415,7 @@ internal fun IrcViewModel.append(
     if (logged && !pending && st.settings.keepHistory && !(isLocal && from == null) &&
         !isPseudoBuffer(splitKey(bufferKey).second) && mayShareDecrypted(encryption, st.settings.logEncrypted)
     ) {
-        keepInHistory(bufferKey, msg, isFromMe)
+        keepInHistory(bufferKey, msg, isFromMe, event = presence != null || speechKind in HISTORY_EVENT_KINDS)
     }
 
     // notifications
@@ -1775,12 +1775,18 @@ private fun IrcViewModel.announceForScreenReader(text: String, key: String? = nu
     runCatching { manager.sendAccessibilityEvent(event) }
 }
 
+/**
+ * The kinds of line kept as events, which Delete events sooner deletes before what people said:
+ * people coming and going, nick and mode changes, the topic shown on joining, and CTCPs.
+ */
+internal val HISTORY_EVENT_KINDS = setOf("join", "part", "quit", "nick", "mode", "topicjoin", "ctcp")
+
 /** Keeps [msg] in [bufferKey]'s history, on its lane, so the line reaches the screen first. */
-internal fun IrcViewModel.keepInHistory(bufferKey: String, msg: UiMessage, own: Boolean) {
+internal fun IrcViewModel.keepInHistory(bufferKey: String, msg: UiMessage, own: Boolean, event: Boolean = false) {
     val (netId, bufferName) = splitKey(bufferKey)
     val skew = if (own) HistoryStore.OWN_SKEW_MS else HistoryStore.SKEW_MS
     viewModelScope.launch(historyLane) {
-        runCatching { history.add(netId, bufferName, msg, skew) }
+        runCatching { history.add(netId, bufferName, msg, skew, event) }
             .onFailure { android.util.Log.w("IrcViewModel", "Couldn't keep a line in history", it) }
     }
 }

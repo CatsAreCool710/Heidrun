@@ -115,6 +115,19 @@ class VmHistoryTest : VmTest() {
     }
 
     @Test
+    fun joinsAreKeptAsEventsAndMentionsAsMentions() {
+        val h = app { copy(keepHistory = true) }
+        h.join("#c", "bob")
+        h.hear(":carol!c@h JOIN #c")
+        h.hear(":bob!b@h PRIVMSG #c :me: look")
+        h.waitFor { h.kept("#c").size >= 2 }
+        val messages = h.suspending { withContext(h.vm.historyLane) { h.vm.history.lines(h.netId, "#c", 50, { 0L }, messagesOnly = true).map { it.text } } }
+        assertTrue(messages.toString(), messages.none { "carol" in it } && "me: look" in messages)
+        val mentions = h.suspending { withContext(h.vm.historyLane) { h.vm.history.mentions(10, { 0L }).map { it.line.text } } }
+        assertEquals(listOf("me: look"), mentions)
+    }
+
+    @Test
     fun commandResultsAndTheServerBufferAreNotKept() {
         val h = app { copy(keepHistory = true) }
         h.hear(":srv NOTICE me :server says hi")

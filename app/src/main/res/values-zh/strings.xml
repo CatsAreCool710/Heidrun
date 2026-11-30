@@ -3149,6 +3149,7 @@
     <string name="debug_info_check">公开分享前请先通读一遍。</string>
     <string name="debug_info_copy">复制</string>
     <string name="debug_info_copied">已复制调试信息</string>
+    <string name="backup_no_networks">此备份没有网络，因此保留了你的网络。要移除它们，请在“网络”中删除。</string>
     <string name="debug_info_save">保存到文件</string>
     <string name="debug_info_saved">已保存调试信息</string>
     <string name="debug_info_save_failed">无法保存调试信息</string>

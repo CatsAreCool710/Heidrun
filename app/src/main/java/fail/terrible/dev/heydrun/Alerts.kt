@@ -145,7 +145,7 @@ fun IrcViewModel.pinSojuClientCert(netId: String) {
 
 /** soju's pinned certificates, from the network editor: [arg] is list, or delete for this phone's. */
 fun IrcViewModel.sojuClientCertCommand(netId: String, arg: String) {
-    sendInput("/clientcert $arg", bufKey(netId, "*server*"))
+    sendInput("/clientcert $arg", serverKey(netId))
     // soju's answer is a CLIENTCERT line, shown in the server buffer; say that it was asked.
     feedback(appContext.getString(R.string.bouncer_serv_sent), Feedback.RESULT)
 }
@@ -153,10 +153,10 @@ fun IrcViewModel.sojuClientCertCommand(netId: String, arg: String) {
 /** Join from an invite notification's Join button. */
 fun IrcViewModel.joinFromNotification(netId: String, channel: String) {
     // A channel name only: one word, starting with a channel prefix.
-    if (channel.isBlank() || channel.any { it.isWhitespace() || it == ',' } || channel.first() !in "#&!+") return
+    if (channel.isBlank() || channel.any { it.isWhitespace() || it == ',' } || channel.first() !in LIKELY_CHANNEL_PREFIXES) return
     dropInvitePrompt(netId, channel)
     runCatching { notifier.cancelAlert(AlertEvent.INVITED, netId, channel) }
-    sendInput("/join $channel", bufKey(netId, "*server*"))
+    sendInput("/join $channel", serverKey(netId))
 }
 
 /**

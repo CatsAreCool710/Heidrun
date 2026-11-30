@@ -158,7 +158,7 @@ internal fun IrcViewModel.scheduleFlapResume(netId: String, delayMs: Long) {
             conn?.connected != true && conn?.connecting != true
         ) {
             append(
-                bufKey(netId, "*server*"), from = null,
+                serverKey(netId), from = null,
                 text = "*** " + appContext.getString(R.string.status_cooldown_over),
                 doNotify = false
             )
@@ -413,7 +413,7 @@ internal fun IrcViewModel.registerNetworkCallback() {
                     for (netId in snapshot) {
                         val conn = st.connections[netId]
                         if (conn?.connected == true || conn?.connecting == true) {
-                            val serverKey = bufKey(netId, "*server*")
+                            val serverKey = serverKey(netId)
                             val lostText = if (autoReconnectAllowed(netId)) R.string.status_network_lost else R.string.status_disconnected
                             append(serverKey, from = null, text = "*** " + appContext.getString(lostText), doNotify = false)
                             noNetworkNotice.add(netId)
@@ -430,7 +430,7 @@ internal fun IrcViewModel.registerNetworkCallback() {
                         val conn = st.connections[netId]
                         val ridingLostNet = runtimes[netId]?.boundNetwork == network
                         if (ridingLostNet && (conn?.connected == true || conn?.connecting == true)) {
-                            val serverKey = bufKey(netId, "*server*")
+                            val serverKey = serverKey(netId)
                             val changedText = if (autoReconnectAllowed(netId)) R.string.status_network_changed else R.string.status_disconnected
                             append(serverKey, from = null, text = "*** " + appContext.getString(changedText), doNotify = false)
                             dropConnectionForNetworkLoss(netId, waitingText = appContext.getString(R.string.vm_status_reconnecting))
@@ -462,7 +462,7 @@ internal fun IrcViewModel.registerNetworkCallback() {
         val msg = "*** " + appContext.getString(R.string.vm_netcallback_failed, e.message ?: e.javaClass.simpleName)
         viewModelScope.launch {
             for (netId in _state.value.networks.map { it.id }) {
-                append(bufKey(netId, "*server*"), from = null, text = msg, doNotify = false)
+                append(serverKey(netId), from = null, text = msg, doNotify = false)
             }
         }
     }
@@ -486,7 +486,7 @@ internal fun IrcViewModel.reconnectDesiredDisconnected() {
             if (netId !in deferredConnects && !autoReconnectAllowed(netId)) continue
             val conn = st.connections[netId]
             if (conn?.connected != true && conn?.connecting != true) {
-                val serverKey = bufKey(netId, "*server*")
+                val serverKey = serverKey(netId)
                 if (noNetworkNotice.remove(netId)) {
                     append(serverKey, from = null, text = "*** " + appContext.getString(R.string.status_network_available_reconnect), doNotify = false)
                 }
@@ -627,7 +627,7 @@ internal fun IrcViewModel.appendConnStatus(
     val appendedFresh: Boolean = synchronized(connStatusLock) {
         val now = System.currentTimeMillis()
         val key = "${from ?: ""}|$text"
-        val bufferKey = bufKey(netId, "*server*")
+        val bufferKey = serverKey(netId)
         val prev = lastConnStatusLine[netId]
 
         if (prev != null && prev.key == key && now - prev.lastSeenMs < CONN_STATUS_DEDUP_WINDOW_MS) {
@@ -907,7 +907,7 @@ internal suspend fun IrcViewModel.connectNetworkInternal(netId: String, force: B
 
     ensureServerBuffer(netId)
 
-    val serverKey = bufKey(netId, "*server*")
+    val serverKey = serverKey(netId)
 
     if (cfg.useTls && !cfgBase.useTls) {
         append(serverKey, from = null,
@@ -1052,7 +1052,7 @@ internal suspend fun IrcViewModel.connectNetworkInternal(netId: String, force: B
                         runCatching { handleEvent(netId, ev) }
                             .onFailure { t ->
                                 val msg = (t.message ?: t::class.java.simpleName)
-                                append(bufKey(netId, "*server*"), from = "CLIENT", text = appContext.getString(R.string.vm_event_handler_error, msg), isHighlight = true)
+                                append(serverKey(netId), from = "CLIENT", text = appContext.getString(R.string.vm_event_handler_error, msg), isHighlight = true)
                             }
                     }
                 }
@@ -1064,7 +1064,7 @@ internal suspend fun IrcViewModel.connectNetworkInternal(netId: String, force: B
                 withContext(Dispatchers.Main.immediate) {
                     runCatching {
                         append(
-                            bufKey(netId, "*server*"),
+                            serverKey(netId),
                             from = "CLIENT",
                             text = "*** " + appContext.getString(R.string.vm_conn_error, msg),
                             isHighlight = true,
@@ -1100,7 +1100,7 @@ internal suspend fun IrcViewModel.connectNetworkInternal(netId: String, force: B
 
             // True fallback path: do the cleanup the Disconnected handler would have
             // done, then schedule reconnect.
-            append(bufKey(netId, "*server*"), from = null, text = "*** " + appContext.getString(R.string.status_disconnected), doNotify = false)
+            append(serverKey(netId), from = null, text = "*** " + appContext.getString(R.string.status_disconnected), doNotify = false)
             setNetConn(netId) { it.copy(connected = false, connecting = false, status = appContext.getString(R.string.vm_status_disconnected)) }
             if (_state.value.activeNetworkId == netId) clearConnectionNotification()
 
@@ -1285,7 +1285,7 @@ internal fun IrcViewModel.scheduleAutoReconnect(netId: String) {
     // loop, flooding the server log and hitting bouncer rate limits or IRCd bans.
     // The user must explicitly reconnect (or fix the profile) to clear the block.
     if (netId in authBlockedReconnect) {
-        val serverKey = bufKey(netId, "*server*")
+        val serverKey = serverKey(netId)
         append(serverKey, from = null,
             text = "*** " + appContext.getString(R.string.vm_reconnect_halted_auth),
             doNotify = false)
@@ -1295,7 +1295,7 @@ internal fun IrcViewModel.scheduleAutoReconnect(netId: String) {
     // One job per network. Started only once registered, so a loop that ends at once
     // doesn't leave a finished job in the map.
     autoReconnectJobs.remove(netId)?.cancel()
-    val serverKey = bufKey(netId, "*server*")
+    val serverKey = serverKey(netId)
     val reconnectJob = viewModelScope.launch(Dispatchers.Default, start = CoroutineStart.LAZY) {
         // Outer guard: the loop body touches state, notifications, logs, the wakelock and the
         // socket, and any of them can throw on some devices. A failure is logged and the next

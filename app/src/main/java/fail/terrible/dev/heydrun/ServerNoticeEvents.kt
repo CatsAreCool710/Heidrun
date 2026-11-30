@@ -78,7 +78,7 @@ internal fun IrcViewModel.onServerNote(netId: String, note: ServerNote) {
     val key = note.kind.key
     val sound = note.kind.sound
     val label = appContext.getString(note.kind.labelRes)
-    val wantSound = key in s.snoteSound && !isBufferMuted(bufKey(netId, "*server*"))
+    val wantSound = key in s.snoteSound && !isBufferMuted(serverKey(netId))
     if (wantSound) playAppSound(sound, label)
     if (key in s.snoteNotify) {
         // Whether the sound just played, so the notification needn't sound too.

@@ -43,7 +43,7 @@ fun IrcViewModel.ignoreNick(netId: String, nick: String) {
     viewModelScope.launch { repo.upsertNetwork(updated) }
     val sel = _state.value.selectedBuffer
     val (selNet, _) = splitKey(sel)
-    val dest = if (sel.isNotBlank() && selNet == netId) sel else bufKey(netId, "*server*")
+    val dest = if (sel.isNotBlank() && selNet == netId) sel else serverKey(netId)
     append(dest, from = null, text = "*** " + appContext.getString(R.string.vm_ignoring, base), isLocal = true, doNotify = false)
 }
 
@@ -66,7 +66,7 @@ fun IrcViewModel.ignoreInvitesFrom(netId: String, nick: String) {
     syncSilence(netId)
     viewModelScope.launch { repo.upsertNetwork(updated) }
     val sel = _state.value.selectedBuffer
-    val dest = if (sel.isNotBlank() && splitKey(sel).first == netId) sel else bufKey(netId, "*server*")
+    val dest = if (sel.isNotBlank() && splitKey(sel).first == netId) sel else serverKey(netId)
     append(dest, from = null, text = "*** " + appContext.getString(R.string.vm_ignoring_invites, base), isLocal = true, doNotify = false)
 }
 
@@ -95,7 +95,7 @@ fun IrcViewModel.unignoreNick(netId: String, nick: String) {
     viewModelScope.launch { repo.upsertNetwork(updated) }
     val sel = _state.value.selectedBuffer
     val (selNet, _) = splitKey(sel)
-    val dest = if (sel.isNotBlank() && selNet == netId) sel else bufKey(netId, "*server*")
+    val dest = if (sel.isNotBlank() && selNet == netId) sel else serverKey(netId)
     append(dest, from = null, text = "*** " + appContext.getString(R.string.vm_unignored, base), isLocal = true, doNotify = false)
 }
 
@@ -118,7 +118,7 @@ fun IrcViewModel.ignoreNotifications(netId: String, nick: String) {
     viewModelScope.launch { repo.upsertNetwork(updated) }
     val sel = _state.value.selectedBuffer
     val (selNet, _) = splitKey(sel)
-    val dest = if (sel.isNotBlank() && selNet == netId) sel else bufKey(netId, "*server*")
+    val dest = if (sel.isNotBlank() && selNet == netId) sel else serverKey(netId)
     append(dest, from = null, text = "*** " + appContext.getString(R.string.vm_notif_muted, base), isLocal = true, doNotify = false)
 }
 
@@ -136,7 +136,7 @@ fun IrcViewModel.unignoreNotifications(netId: String, nick: String) {
     viewModelScope.launch { repo.upsertNetwork(updated) }
     val sel = _state.value.selectedBuffer
     val (selNet, _) = splitKey(sel)
-    val dest = if (sel.isNotBlank() && selNet == netId) sel else bufKey(netId, "*server*")
+    val dest = if (sel.isNotBlank() && selNet == netId) sel else serverKey(netId)
     append(dest, from = null, text = "*** " + appContext.getString(R.string.vm_notif_unmuted, base), isLocal = true, doNotify = false)
 }
 

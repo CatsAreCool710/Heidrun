@@ -3149,6 +3149,7 @@
     <string name="debug_info_check">Revísalo antes de compartirlo en público.</string>
     <string name="debug_info_copy">Copiar</string>
     <string name="debug_info_copied">Información de depuración copiada</string>
+    <string name="backup_no_networks">Esta copia no tiene redes, así que se conservaron las tuyas. Para quitarlas, bórralas en Redes.</string>
     <string name="debug_info_save">Guardar en archivo</string>
     <string name="debug_info_saved">Información de depuración guardada</string>
     <string name="debug_info_save_failed">No se pudo guardar la información de depuración</string>

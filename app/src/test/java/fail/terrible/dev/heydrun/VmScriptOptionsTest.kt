@@ -63,7 +63,7 @@ class VmScriptOptionsTest : VmTest() {
         h.vm.scriptManager.install("counter.hex", counter)
         h.vm.scriptManager.setEnabled("counter.hex", true)
         fun read(v: String) = h.vm.scriptEngine.evaluate("%$v", h.netId, "*server*")
-        fun type(line: String) = h.vm.sendInput(line, h.vm.bufKey(h.netId, "*server*"))
+        fun type(line: String) = h.vm.sendInput(line, serverKey(h.netId))
         fun said(text: String) = h.lines("*server*").any { text in it }
 
         assertEquals("5", read("count"))

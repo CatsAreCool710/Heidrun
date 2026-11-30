@@ -40,10 +40,10 @@ class VmScriptValuesTest : VmTest() {
     fun awayAndBack() {
         val h = app()
         assertEquals("false", h.value("away"))
-        h.vm.sendInput("/away out for lunch", h.vm.bufKey(h.netId, "*server*"))
+        h.vm.sendInput("/away out for lunch", serverKey(h.netId))
         h.waitFor { h.value("away") == "true" }
         assertEquals("out for lunch", h.value("awaymsg"))
-        h.vm.sendInput("/back", h.vm.bufKey(h.netId, "*server*"))
+        h.vm.sendInput("/back", serverKey(h.netId))
         h.waitFor { h.value("away") == "false" }
     }
 

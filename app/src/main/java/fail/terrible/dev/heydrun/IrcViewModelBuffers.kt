@@ -135,7 +135,7 @@ internal suspend fun IrcViewModel.postReplaySummary(netId: String, tally: Replay
     if (!replayTallies.remove(netId, tally)) return
     val (lines, buffers) = synchronized(tally) { tally.lines to tally.buffers.size }
     val res = appContext.resources
-    val serverKey = bufKey(netId, "*server*")
+    val serverKey = serverKey(netId)
     append(serverKey, from = null, doNotify = false, text = "*** " + appContext.getString(
         R.string.vm_replay_summary,
         res.getQuantityString(R.plurals.vm_replay_messages, lines, lines),
@@ -335,8 +335,11 @@ internal fun IrcViewModel.normalizeIncomingBufferName(netId: String, raw: String
     return t
 }
 
+/** [netId]'s channel types, as its server said, or the protocol's until it has. */
+internal fun IrcViewModel.chanTypesFor(netId: String): String = runtimes[netId]?.support?.chantypes ?: DEFAULT_CHANTYPES
+
 internal fun IrcViewModel.isChannelOnNet(netId: String, name: String): Boolean {
-    val chantypes = runtimes[netId]?.support?.chantypes ?: "#&"
+    val chantypes = chanTypesFor(netId)
     return name.isNotBlank() && chantypes.any { name.startsWith(it) }
 }
 
@@ -522,7 +525,7 @@ internal fun IrcViewModel.setNetConn(netId: String, f: (NetConnState) -> NetConn
 // Buffer + message helpers
 
 internal fun IrcViewModel.ensureServerBuffer(netId: String) {
-    ensureBuffer(bufKey(netId, "*server*"))
+    ensureBuffer(serverKey(netId))
 }
 
 internal fun IrcViewModel.ensureBuffer(key: String) {
@@ -743,7 +746,7 @@ internal fun IrcViewModel.currentBufferOrServer(netId: String): String {
         val (selNet, selBuf) = splitKey(selected)
         if (selNet == netId && !isDccChatBufferName(selBuf)) return selected
     }
-    return bufKey(netId, "*server*")
+    return serverKey(netId)
 }
 
 /**
@@ -858,7 +861,7 @@ internal fun IrcViewModel.removeBuffer(key: String) {
 
         val newSelected = if (st0.selectedBuffer == key) {
             val (netId, _) = splitKey(key)
-            val serverKey = bufKey(netId, "*server*")
+            val serverKey = serverKey(netId)
             when {
                 newBuffers.containsKey(serverKey) -> serverKey
                 newBuffers.isNotEmpty() -> newBuffers.keys.first()
@@ -1762,7 +1765,7 @@ internal fun IrcViewModel.writeLogLine(
         // when the server buffer is logged, so a failing folder cannot loop.
         if (err != null && bufferName != "*server*") {
             withContext(Dispatchers.Main.immediate) {
-                append(bufKey(netId, "*server*"), from = null, text = "*** " + appContext.getString(R.string.vm_log_write_failed, bufferName, err), isLocal = true, doNotify = false)
+                append(serverKey(netId), from = null, text = "*** " + appContext.getString(R.string.vm_log_write_failed, bufferName, err), isLocal = true, doNotify = false)
             }
         }
     }

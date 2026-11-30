@@ -3136,6 +3136,7 @@
     <string name="debug_info_check">Read it through before sharing it publicly.</string>
     <string name="debug_info_copy">Copy</string>
     <string name="debug_info_copied">Debug info copied</string>
+    <string name="backup_no_networks">This backup has no networks, so your networks were kept. To remove them, delete them in Networks.</string>
     <string name="debug_info_save">Save to file</string>
     <string name="debug_info_saved">Debug info saved</string>
     <string name="debug_info_save_failed">Couldn\'t save the debug info</string>

@@ -3149,6 +3149,7 @@
     <string name="debug_info_check">Relisez-le avant de le partager publiquement.</string>
     <string name="debug_info_copy">Copier</string>
     <string name="debug_info_copied">Infos de débogage copiées</string>
+    <string name="backup_no_networks">Cette sauvegarde ne contient aucun réseau, les vôtres ont donc été conservés. Pour les retirer, supprimez-les dans Réseaux.</string>
     <string name="debug_info_save">Enregistrer dans un fichier</string>
     <string name="debug_info_saved">Infos de débogage enregistrées</string>
     <string name="debug_info_save_failed">Impossible d’enregistrer les infos de débogage</string>

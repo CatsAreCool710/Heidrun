@@ -3149,6 +3149,7 @@
     <string name="debug_info_check">Rileggilo prima di condividerlo pubblicamente.</string>
     <string name="debug_info_copy">Copia</string>
     <string name="debug_info_copied">Informazioni di debug copiate</string>
+    <string name="backup_no_networks">Questo backup non contiene reti, quindi le tue sono state mantenute. Per rimuoverle, eliminale in Reti.</string>
     <string name="debug_info_save">Salva su file</string>
     <string name="debug_info_saved">Info di debug salvate</string>
     <string name="debug_info_save_failed">Impossibile salvare le info di debug</string>

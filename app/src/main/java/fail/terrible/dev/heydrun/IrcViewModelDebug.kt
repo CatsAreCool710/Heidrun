@@ -158,7 +158,7 @@ fun IrcViewModel.buildDebugInfo(parts: DebugParts): String {
             out.appendLine("  Pending send: ${rt.client.sendBacklogMs()} ms")
         }
         val keys = st.buffers.keys.filter { it.startsWith("${net.id}::") }
-        val chantypes = rt?.support?.chantypes ?: "#&"
+        val chantypes = chanTypesFor(net.id)
         out.appendLine("  Buffers: ${keys.size}, channels: ${keys.count { splitKey(it).second.firstOrNull()?.let { c -> c in chantypes } == true }}")
     }
     val errors = synchronized(recentErrors) { recentErrors.toList() }
@@ -190,7 +190,7 @@ fun IrcViewModel.buildDebugInfo(parts: DebugParts): String {
         names.nick(net.nick)
         net.altNick?.let { names.nick(it) }
         runtimes[net.id]?.myNick?.let { names.nick(it) }
-        val chantypes = runtimes[net.id]?.support?.chantypes ?: "#&"
+        val chantypes = chanTypesFor(net.id)
         for (key in st.buffers.keys.filter { it.startsWith("${net.id}::") }) {
             val name = splitKey(key).second
             if (name.startsWith("*")) continue

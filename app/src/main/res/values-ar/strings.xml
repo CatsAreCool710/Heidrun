@@ -3149,6 +3149,7 @@
     <string name="debug_info_check">راجعها قبل مشاركتها علناً.</string>
     <string name="debug_info_copy">نسخ</string>
     <string name="debug_info_copied">تم نسخ معلومات التصحيح</string>
+    <string name="backup_no_networks">لا تحتوي هذه النسخة الاحتياطية على شبكات، لذا أُبقيت شبكاتك. لإزالتها، احذفها من الشبكات.</string>
     <string name="debug_info_save">حفظ في ملف</string>
     <string name="debug_info_saved">حُفظت معلومات التصحيح</string>
     <string name="debug_info_save_failed">تعذّر حفظ معلومات التصحيح</string>

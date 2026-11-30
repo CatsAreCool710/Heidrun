@@ -56,7 +56,7 @@ internal fun IrcViewModel.doAcceptDccCommon(offer: DccOffer, resumeFrom: Partial
         // Ask now, as connecting to a server on the network does; accepting goes on if allowed,
         // and only a refusal is explained.
         askDccLanPermission(then = { doAcceptDccCommon(offer, resumeFrom) }, denied = {
-            append(bufKey(offer.netId.ifBlank { st.activeNetworkId ?: "" }, "*server*"),
+            append(serverKey(offer.netId.ifBlank { st.activeNetworkId ?: "" }),
                 from = null,
                 text = "*** " + appContext.getString(R.string.vm_dcc_lan_perm, offer.from),
                 isHighlight = true)
@@ -89,7 +89,7 @@ internal fun IrcViewModel.doAcceptDccCommon(offer: DccOffer, resumeFrom: Partial
         _state.update { st -> st.copy(dccTransfers = st.dccTransfers.filterNot {
             it is DccTransferState.Incoming && it.offer == offer
         }) }
-        append(bufKey(netId, "*server*"), from = null,
+        append(serverKey(netId), from = null,
             text = "*** " + appContext.getString(R.string.vm_dcc_passive_proxy, offer.from),
             isHighlight = true)
         return
@@ -102,7 +102,7 @@ internal fun IrcViewModel.doAcceptDccCommon(offer: DccOffer, resumeFrom: Partial
         _state.update { st -> st.copy(dccTransfers = st.dccTransfers.filterNot {
             it is DccTransferState.Incoming && it.offer == offer
         }) }
-        append(bufKey(netId, "*server*"), from = null,
+        append(serverKey(netId), from = null,
             text = "*** " + appContext.getString(R.string.vm_dcc_refuse_private, offer.from, offer.ip),
             isHighlight = true)
         return
@@ -175,7 +175,7 @@ internal fun IrcViewModel.doAcceptDccCommon(offer: DccOffer, resumeFrom: Partial
                         val payload = "DCC $verb $name $addrField $port $size $tokenStr"
                         c.ctcp(offer.from, payload)
                         val resumeNote = if (effectiveOffset > 0L) " (resuming from ${effectiveOffset} bytes)" else ""
-                        append(bufKey(netId, "*server*"), from = null, text = "*** " + appContext.getString(R.string.vm_dcc_accepted_passive, offer.filename, port.toString(), resumeNote), doNotify = false)
+                        append(serverKey(netId), from = null, text = "*** " + appContext.getString(R.string.vm_dcc_accepted_passive, offer.filename, port.toString(), resumeNote), doNotify = false)
                     }
                 ) { got, _ ->
                     updateIncoming(offer) { it.copy(received = got) }
@@ -269,7 +269,7 @@ internal suspend fun IrcViewModel.negotiateResumeOrZero(
     val tokenField = if (offer.isPassive) " ${offer.token}" else ""
     val resumePayload = "DCC RESUME $name $portField ${partial.receivedBytes}$tokenField"
     c.ctcp(offer.from, resumePayload)
-    append(bufKey(netId, "*server*"), from = null,
+    append(serverKey(netId), from = null,
         text = "*** " + appContext.getString(R.string.vm_dcc_resume_requested, offer.filename, partial.receivedBytes.toString()),
         doNotify = false)
 
@@ -280,13 +280,13 @@ internal suspend fun IrcViewModel.negotiateResumeOrZero(
         // block boundaries.
         val agreed = accept.position.coerceIn(0L, partial.receivedBytes)
         if (agreed != partial.receivedBytes) {
-            append(bufKey(netId, "*server*"), from = null,
+            append(serverKey(netId), from = null,
                 text = "*** " + appContext.getString(R.string.vm_dcc_resume_agreed, agreed.toString(), partial.receivedBytes.toString()),
                 doNotify = false)
         }
         agreed
     } catch (_: TimeoutCancellationException) {
-        append(bufKey(netId, "*server*"), from = null,
+        append(serverKey(netId), from = null,
             text = "*** " + appContext.getString(R.string.vm_dcc_resume_none, offer.from),
             doNotify = false)
         0L
@@ -435,11 +435,11 @@ fun IrcViewModel.startDccChatFlow(targetNick: String, secure: Boolean? = null, n
     val netId = netIdArg ?: st.activeNetworkId ?: return
     val rt = runtimes[netId] ?: return
     val c = rt.client
-    val peer = targetNick.trim().trimStart('~', '&', '@', '%', '+')
+    val peer = targetNick.trim().withoutNickPrefix()
     if (peer.isBlank()) return
 
     if (!st.settings.dccEnabled) {
-        append(bufKey(netId, "*server*"), from = "DCC", text = appContext.getString(R.string.vm_dcc_disabled), isHighlight = true)
+        append(serverKey(netId), from = "DCC", text = appContext.getString(R.string.vm_dcc_disabled), isHighlight = true)
         return
     }
 
@@ -472,7 +472,7 @@ fun IrcViewModel.startDccChatFlow(targetNick: String, secure: Boolean? = null, n
                 onClient = { addrField, port ->
                     val payload = "DCC $chatVerb chat $addrField $port"
                     c.ctcp(peer, payload)
-                    append(bufKey(netId, "*server*"), from = null, text = "*** " + appContext.getString(R.string.vm_dcc_chat_sent, secureLabel, peer, port.toString()), doNotify = false)
+                    append(serverKey(netId), from = null, text = "*** " + appContext.getString(R.string.vm_dcc_chat_sent, secureLabel, peer, port.toString()), doNotify = false)
                 }
             )
             startDccChatSession(netId, peer, key, socket)
@@ -504,10 +504,10 @@ internal fun IrcViewModel.sendDccFile(uri: android.net.Uri, targetNick: String, 
     val rt = runtimes[netId] ?: return
     val c = rt.client
     if (targetNick.isBlank()) return
-    val target = targetNick.trimStart('~', '&', '@', '%', '+')
+    val target = targetNick.withoutNickPrefix()
 
     if (!_state.value.settings.dccEnabled) {
-        append(bufKey(netId, "*server*"), from = "DCC", text = appContext.getString(R.string.vm_dcc_disabled), isHighlight = true)
+        append(serverKey(netId), from = "DCC", text = appContext.getString(R.string.vm_dcc_disabled), isHighlight = true)
         return
     }
 
@@ -519,7 +519,7 @@ internal fun IrcViewModel.sendDccFile(uri: android.net.Uri, targetNick: String, 
         val statusKey = statusKeyArg?.takeIf { _state.value.buffers.containsKey(it) } ?: run {
             val targetKey = resolveBufferKey(netId, target)
             if (_state.value.buffers.containsKey(targetKey)) targetKey
-            else bufKey(netId, "*server*")
+            else serverKey(netId)
         }
         try {
             val prepared = prepareDccSendFile(uri)
@@ -970,7 +970,7 @@ fun IrcViewModel.setDccAutoAccept(netId: String, nick: String, enabled: Boolean)
     viewModelScope.launch { repo.upsertNetwork(updated) }
     val sel = _state.value.selectedBuffer
     val (selNet, _) = splitKey(sel)
-    val dest = if (sel.isNotBlank() && selNet == netId) sel else bufKey(netId, "*server*")
+    val dest = if (sel.isNotBlank() && selNet == netId) sel else serverKey(netId)
     val msg = if (enabled) R.string.vm_dcc_auto_accept_on else R.string.vm_dcc_auto_accept_off
     append(dest, from = null, text = "*** " + appContext.getString(msg, base), isLocal = true, doNotify = false)
 }
@@ -1049,13 +1049,13 @@ fun IrcViewModel.rejectDcc(offer: DccOffer) {
     // unlinks the partial file and drops the registry entry.
     val baseName = offer.filename.substringAfterLast('/').substringAfterLast('\\')
     dccPartials.removeAndDeleteFile(offer.from, baseName, offer.size)
-    append(bufKey(netId, "*server*"), from = null, text = "*** " + appContext.getString(R.string.vm_dcc_rejected, offer.filename), doNotify = false)
+    append(serverKey(netId), from = null, text = "*** " + appContext.getString(R.string.vm_dcc_rejected, offer.filename), doNotify = false)
 }
 
 fun IrcViewModel.rejectDccChat(offer: DccChatOffer) {
     _state.update { st -> st.copy(dccChatOffers = st.dccChatOffers.filterNot { it == offer }) }
     val netId = offer.netId.takeIf { it.isNotBlank() } ?: _state.value.activeNetworkId ?: return
-    append(bufKey(netId, "*server*"), from = null, text = "*** " + appContext.getString(R.string.vm_dcc_chat_rejected, offer.from), doNotify = false)
+    append(serverKey(netId), from = null, text = "*** " + appContext.getString(R.string.vm_dcc_chat_rejected, offer.from), doNotify = false)
 }
 
 fun IrcViewModel.startDccChat(targetNick: String) = startDccChatFlow(targetNick)
@@ -1074,10 +1074,10 @@ fun IrcViewModel.requestDccSendPick(
 ) {
     val st = _state.value
     val netId = netIdArg ?: st.activeNetworkId ?: return
-    val nick = targetNick.trim().trimStart('~', '&', '@', '%', '+')
+    val nick = targetNick.trim().withoutNickPrefix()
     if (nick.isBlank()) return
     if (!st.settings.dccEnabled) {
-        append(bufKey(netId, "*server*"), from = "DCC", text = appContext.getString(R.string.vm_dcc_disabled), isHighlight = true)
+        append(serverKey(netId), from = "DCC", text = appContext.getString(R.string.vm_dcc_disabled), isHighlight = true)
         return
     }
     _dccSendPick.value = DccSendPick(
@@ -1107,7 +1107,7 @@ fun IrcViewModel.dccSendPickResult(uri: android.net.Uri?) {
 fun IrcViewModel.dccSendPickUnavailable() {
     val pick = _dccSendPick.value ?: return
     _dccSendPick.value = null
-    append(bufKey(pick.netId, "*server*"), from = "DCC", text = appContext.getString(R.string.no_file_picker), isHighlight = true)
+    append(serverKey(pick.netId), from = "DCC", text = appContext.getString(R.string.no_file_picker), isHighlight = true)
 }
 
 /**

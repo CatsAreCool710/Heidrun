@@ -39,7 +39,7 @@ class VmScriptEventsTest : VmTest() {
     @Test
     fun goingAwayAndComingBack() {
         val h = watched()
-        h.vm.sendInput("/away lunch", h.vm.bufKey(h.netId, "*server*"))
+        h.vm.sendInput("/away lunch", serverKey(h.netId))
         h.waitFor { h.said("away me true lunch") }
         h.hear(":alice!a@h AWAY :brb")
         assertTrue(h.lines("*server*").toString(), h.said("away alice true brb"))

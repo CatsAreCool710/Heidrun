@@ -496,7 +496,7 @@ internal fun IrcViewModel.sysinfoValue(key: String): String? = runCatching {
             val running = fmtUptime(SystemClock.elapsedRealtime() - android.os.Process.getStartElapsedRealtime())
             val st = _state.value
             val nets = st.connections.values.count { it.connected }
-            val chans = st.buffers.keys.count { k -> splitKey(k).second.let { it.isNotEmpty() && it[0] in "#&+!" } }
+            val chans = st.buffers.keys.count { k -> splitKey(k).second.let { it.isNotEmpty() && it[0] in LIKELY_CHANNEL_PREFIXES } }
             "$build, running $running, on $nets ${if (nets == 1) "network" else "networks"}, $chans ${if (chans == 1) "channel" else "channels"}"
         }
         "automation" -> enabledServices().filter { it.kind == ServiceKind.AUTOMATION }.joinToString(", ") { it.name }.ifBlank { "none" }

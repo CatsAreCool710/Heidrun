@@ -314,7 +314,7 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
                 runtimes[netId]?.let { forgetManualJoin(netId, it, ev.channel) }
                 if (pendingKey != null) {
                     append(
-                        bufKey(netId, "*server*"),
+                        serverKey(netId),
                         from = null,
                         text = "*** " + appContext.getString(R.string.vm_left_channel, ev.channel),
                         isLocal = suppressUnread,
@@ -726,7 +726,7 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
                 val msg = ev.message ?: appContext.getString(R.string.vm_ev_list_ratelimited)
                 _state.update { it.copy(listInProgress = false, listTryAgainMessage = msg) }
             }
-            append(bufKey(netId, "*server*"), from = null,
+            append(serverKey(netId), from = null,
                 text = "*** " + appContext.getString(R.string.vm_command_error, ev.command, ev.message ?: appContext.getString(R.string.vm_try_again)),
                 doNotify = false, isLocal = true)
         }

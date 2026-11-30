@@ -790,7 +790,7 @@ data class NetConnState(
      */
     val listModes: String = "bqeI",
     /** Channel prefixes from ISUPPORT CHANTYPES. Until it arrives, every common prefix counts. */
-    val chanTypes: String = "#&!+",
+    val chanTypes: String = LIKELY_CHANNEL_PREFIXES,
     /** PREFIX modes and their symbols from ISUPPORT, highest rank first. */
     val prefixModes: String = "qaohv",
     val prefixSymbols: String = "~&@%+",
@@ -1197,6 +1197,24 @@ fun NetConnState.watchStatus(nick: String): Boolean? = when (fold(nick)) {
 
 /** The key of buffer [name] on network [netId], as buffers, prefs and notifications are kept by. */
 fun bufferKey(netId: String, name: String): String = "$netId::$name"
+
+/** The name of each network's server buffer, where its status and server text go. */
+const val SERVER_BUFFER = "*server*"
+
+/** The key of [netId]'s server buffer. */
+fun serverKey(netId: String): String = bufferKey(netId, SERVER_BUFFER)
+
+/** Channel types until the server's ISUPPORT says, as the protocol has them: # and &. */
+const val DEFAULT_CHANTYPES = "#&"
+
+/** Every channel type in use, for guessing at a name with no server to ask, as in a notification. */
+const val LIKELY_CHANNEL_PREFIXES = "#&!+"
+
+/** The mode prefixes a member list puts before a nick: owner, admin, op, half-op, voice. */
+const val NICK_PREFIXES = "~&@%+"
+
+/** This nick without the member-list prefixes before it: "@alice" as "alice". */
+fun String.withoutNickPrefix(): String = trimStart(*NICK_PREFIXES.toCharArray())
 
 /** [key] as its network id and buffer name; "unknown" stands for a key with no network. */
 fun splitBufferKey(key: String): Pair<String, String> {

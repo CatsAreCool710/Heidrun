@@ -3149,6 +3149,7 @@
     <string name="debug_info_check">Просмотрите текст, прежде чем публиковать его.</string>
     <string name="debug_info_copy">Копировать</string>
     <string name="debug_info_copied">Отладочная информация скопирована</string>
+    <string name="backup_no_networks">В этой резервной копии нет сетей, поэтому ваши сети сохранены. Чтобы убрать их, удалите их в разделе «Сети».</string>
     <string name="debug_info_save">Сохранить в файл</string>
     <string name="debug_info_saved">Отладочные сведения сохранены</string>
     <string name="debug_info_save_failed">Не удалось сохранить отладочные сведения</string>

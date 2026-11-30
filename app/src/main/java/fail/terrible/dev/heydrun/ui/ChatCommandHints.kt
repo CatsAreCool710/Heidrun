@@ -60,6 +60,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import fail.terrible.dev.heydrun.R
 import fail.terrible.dev.heydrun.ui.kit.focusHighlight
+import fail.terrible.dev.heydrun.withoutNickPrefix
 
 /** Commands with a short description shown in the hint popup. */
 internal data class IrcCommand(
@@ -761,7 +762,7 @@ internal fun NickHints(
     onPick: (String) -> Unit // called with the replacement text (already stripped of @-prefix)
 ) {
     // Strip mode-prefix characters for matching; preserve original for display.
-    fun base(n: String) = n.trimStart('~', '&', '@', '%', '+')
+    fun base(n: String) = n.withoutNickPrefix()
 
     val matches = remember(prefix, nicks) {
         nicks.filter { base(it).startsWith(prefix, ignoreCase = true) }

@@ -3149,6 +3149,7 @@
     <string name="debug_info_check">공개적으로 공유하기 전에 내용을 확인하세요.</string>
     <string name="debug_info_copy">복사</string>
     <string name="debug_info_copied">디버그 정보를 복사했습니다</string>
+    <string name="backup_no_networks">이 백업에는 네트워크가 없어서 기존 네트워크를 그대로 두었습니다. 지우려면 네트워크에서 삭제하세요.</string>
     <string name="debug_info_save">파일로 저장</string>
     <string name="debug_info_saved">디버그 정보를 저장했습니다</string>
     <string name="debug_info_save_failed">디버그 정보를 저장하지 못했습니다</string>

@@ -19,6 +19,7 @@
 
 package fail.terrible.dev.heydrun.data
 
+import fail.terrible.dev.heydrun.withoutNickPrefix
 import java.util.Locale
 
 /** What an ignore entry drops. */
@@ -68,7 +69,7 @@ object IgnoreRules {
      */
     fun matches(pattern: String, nick: String, userHost: String?, fold: (String) -> String = { it }): Boolean {
         val p = fold(pattern.trim())
-        val base = fold(nick.trim().trimStart('~', '&', '@', '%', '+'))
+        val base = fold(nick.trim().withoutNickPrefix())
         if (p.isEmpty() || base.isEmpty()) return false
         return when {
             isHostMask(p) -> NotifyMasks.matchIrcGlob(p, "$base!${userHost?.takeIf { it.contains('@') } ?: "*@*"}")

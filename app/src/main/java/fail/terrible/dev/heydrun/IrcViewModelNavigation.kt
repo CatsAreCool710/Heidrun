@@ -79,7 +79,7 @@ internal fun IrcViewModel.parseIrcUri(raw: String): IrcUri? {
     val targets = pieces.filterNot { it.lowercase() in urlFlags }.filter { isIrcName(it) }
     val nick = targets.firstOrNull()?.takeIf { "isnick" in flags }
     val channels = if (nick != null) emptyList()
-        else targets.map { ch -> if (ch[0] in "#&+!") ch else "#$ch" }
+        else targets.map { ch -> if (ch[0] in LIKELY_CHANNEL_PREFIXES) ch else "#$ch" }
 
     val channelKey = (uri.getQueryParameter("key") ?: uri.getQueryParameter("pass"))?.takeIf { isLinkKey(it) }
     val serverPassword = uri.userInfo?.split(":", limit = 2)?.getOrNull(1)

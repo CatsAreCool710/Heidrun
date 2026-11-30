@@ -252,7 +252,7 @@ internal fun IrcViewModel.checkZncPushCoverage(netId: String) {
         }
         group.any { it.zncPushMode == ZncPushMode.NETWORK } && zncPushReminded.add(netId) -> {
             val names = group.filter { it.zncPushMode == ZncPushMode.NETWORK }.joinToString(", ") { it.name }
-            append(bufKey(netId, "*server*"), from = null, text = "*** " + appContext.getString(R.string.push_znc_not_here, names),
+            append(serverKey(netId), from = null, text = "*** " + appContext.getString(R.string.push_znc_not_here, names),
                 isLocal = true, doNotify = false)
         }
     }
@@ -298,7 +298,7 @@ fun IrcViewModel.showZncPushCommands(netId: String, mode: ZncPushMode) {
         zncPushSay(netId, appContext.getString(R.string.push_znc_asking))
         return
     }
-    val key = bufKey(netId, "*server*")
+    val key = serverKey(netId)
     zncPushSay(netId, appContext.getString(
         if (mode == ZncPushMode.USER) R.string.push_znc_commands_intro_user else R.string.push_znc_commands_intro))
     for (cmd in cmds) append(key, from = null, text = cmd, isLocal = true, doNotify = false)

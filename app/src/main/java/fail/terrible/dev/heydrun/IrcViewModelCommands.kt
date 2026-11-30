@@ -91,7 +91,7 @@ private fun commandOf(arg: String): String? {
 /** /allserv <command>: the command on every connected network, as typed in its server buffer. */
 internal fun IrcViewModel.allservCommand(key: String, arg: String) {
     val command = commandOf(arg) ?: return say(key, appContext.getString(R.string.vm_allserv_usage))
-    for (net in _state.value.connections.filterValues { it.connected }.keys) sendInput(command, bufKey(net, "*server*"))
+    for (net in _state.value.connections.filterValues { it.connected }.keys) sendInput(command, serverKey(net))
 }
 
 /** /allchan <command>: the command in every channel on this network. */

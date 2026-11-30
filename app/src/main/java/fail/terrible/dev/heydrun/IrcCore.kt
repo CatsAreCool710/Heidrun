@@ -409,7 +409,7 @@ class IrcClient(val config: IrcConfig) {
     @Volatile private var lastInboundAtMs: Long = 0L
 
     // ISUPPORT-derived server features (defaults are RFC1459-ish)
-    @Volatile internal var chantypes: String = "#&"
+    @Volatile internal var chantypes: String = DEFAULT_CHANTYPES
     @Volatile internal var caseMapping: String = "rfc1459"
     @Volatile internal var statusMsg: String? = null
     @Volatile internal var chanModes: String? = null

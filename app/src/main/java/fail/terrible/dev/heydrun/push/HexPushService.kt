@@ -20,6 +20,7 @@
 package fail.terrible.dev.heydrun.push
 
 import fail.terrible.dev.heydrun.IrcParser
+import fail.terrible.dev.heydrun.LIKELY_CHANNEL_PREFIXES
 import fail.terrible.dev.heydrun.NotificationHelper
 import fail.terrible.dev.heydrun.isBufferActivelyVisible
 import fail.terrible.dev.heydrun.networkDisplayName
@@ -123,7 +124,7 @@ class HexPushService : PushService() {
         val context = fields["c"]?.takeIf { it.isNotBlank() } ?: from
         val policy = PushNotifyPolicy.read(applicationContext)
         if (!policy.notificationsEnabled) return
-        val isChannel = context.first() in "#&!+"
+        val isChannel = context.first() in LIKELY_CHANNEL_PREFIXES
         // Who and where, unless the text was asked for: it passed the push server readable,
         // so it's shown only with Show message text in ZNC push on.
         val text = fields["m"]?.takeIf { policy.zncPushText && it.isNotBlank() }

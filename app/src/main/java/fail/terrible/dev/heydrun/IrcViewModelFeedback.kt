@@ -35,7 +35,7 @@ enum class Feedback { PROGRESS, RESULT, ERROR }
 /** Tell the user [text], as [kind] says; see [Feedback]. */
 internal fun IrcViewModel.feedback(text: String, kind: Feedback, netId: String? = null) {
     if (text.isBlank()) return
-    netId?.let { append(bufKey(it, "*server*"), from = null, text = "*** $text", isLocal = true, doNotify = false) }
+    netId?.let { append(serverKey(it), from = null, text = "*** $text", isLocal = true, doNotify = false) }
     if (AppVisibility.isForeground && feedbackMessages.tryEmit(text)) return
     toastText(text)
 }

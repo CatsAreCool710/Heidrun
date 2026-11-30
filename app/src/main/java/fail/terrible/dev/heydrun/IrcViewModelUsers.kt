@@ -147,7 +147,7 @@ internal fun IrcViewModel.canonicalIgnoreNick(raw: String): String? {
         return token.takeIf { it.isNotBlank() }
     }
     // Plain nick: strip mode prefix and trailing punctuation.
-    val base = token.trimEnd(':', ',').trimStart('~','&','@','%','+')
+    val base = token.trimEnd(':', ',').withoutNickPrefix()
     if (base.isBlank() || base == "." || base == "..") return null
     val cleaned = base.replace(Regex("[\u0000-\u001F\u007F]"), "").trim()
     return cleaned.takeIf { it.isNotBlank() }

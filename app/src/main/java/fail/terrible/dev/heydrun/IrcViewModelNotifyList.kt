@@ -69,7 +69,7 @@ fun IrcViewModel.monitorAvailable(netId: String): Boolean? {
 
 /** Adds [nick] to [netId]'s notify list and starts watching it on a live connection. */
 fun IrcViewModel.addToNotifyList(netId: String, nick: String) {
-    val clean = nick.trim().trimStart('~', '&', '@', '%', '+')
+    val clean = nick.trim().withoutNickPrefix()
     if (clean.isEmpty() || ' ' in clean || ',' in clean) return
     if (isOnNotifyList(netId, clean)) return
     viewModelScope.launch {
@@ -197,7 +197,7 @@ internal fun IrcViewModel.notifyCallerIdBlocked(netId: String, nick: String) {
 fun IrcViewModel.acceptCallerFromNotification(netId: String, nick: String) {
     val client = runtimes[netId]?.client ?: return
     viewModelScope.launch { client.sendRaw("ACCEPT $nick") }
-    append(bufKey(netId, "*server*"), from = null, doNotify = false,
+    append(serverKey(netId), from = null, doNotify = false,
         text = "*** " + appContext.getString(R.string.vm_callerid_accepted, nick))
 }
 

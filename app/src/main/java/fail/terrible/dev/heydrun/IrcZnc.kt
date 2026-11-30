@@ -89,7 +89,7 @@ internal fun IrcViewModel.maybeIdentifyAgain(netId: String, userHost: String?) {
     if (now - (serviceAuthSentAtMs[netId] ?: 0L) < REIDENTIFY_GAP_MS) return
     val client = runtimes[netId]?.client ?: return
     serviceAuthSentAtMs[netId] = now
-    append(bufKey(netId, "*server*"), from = null, text = "*** " + appContext.getString(R.string.vm_identifying_again),
+    append(serverKey(netId), from = null, text = "*** " + appContext.getString(R.string.vm_identifying_again),
         doNotify = false, isLocal = true)
     viewModelScope.launch { sendServiceAuth(netId, client, command) }
 }

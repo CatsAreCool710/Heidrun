@@ -282,6 +282,7 @@ import androidx.compose.material3.BadgedBox
 import fail.terrible.dev.heydrun.ChatAction
 import fail.terrible.dev.heydrun.ChatFontStyle
 import fail.terrible.dev.heydrun.KeyCombo
+import fail.terrible.dev.heydrun.LIKELY_CHANNEL_PREFIXES
 import fail.terrible.dev.heydrun.SlashInput
 import fail.terrible.dev.heydrun.actionFor
 import fail.terrible.dev.heydrun.addToNotifyList
@@ -488,7 +489,7 @@ fun ChatScreen(
                 .filter { key ->
                     val (_, name) = splitBufferKey(key)
                     when {
-                        state.channelsOnly -> name.firstOrNull()?.let { it in (chanTypesByNet[netId] ?: "#&!+") } == true
+                        state.channelsOnly -> name.firstOrNull()?.let { it in (chanTypesByNet[netId] ?: LIKELY_CHANNEL_PREFIXES) } == true
                         else -> true
                     }
                 }
@@ -636,7 +637,7 @@ fun ChatScreen(
     }
 
     val selConn = state.connections[selNetId]
-    val isChannel = selBufName.firstOrNull()?.let { it in (selConn?.chanTypes ?: "#&!+") } == true
+    val isChannel = selBufName.firstOrNull()?.let { it in (selConn?.chanTypes ?: LIKELY_CHANNEL_PREFIXES) } == true
 
     /** True for a one-to-one conversation: not a channel, server or DCC pseudo buffer. */
     val isPrivateMessage = !isChannel &&

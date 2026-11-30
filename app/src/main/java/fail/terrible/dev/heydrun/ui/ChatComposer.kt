@@ -153,6 +153,7 @@ import fail.terrible.dev.heydrun.stripIrcFormatting
 import fail.terrible.dev.heydrun.ui.theme.LocalAccentColors
 import fail.terrible.dev.heydrun.ui.tour.TourTarget
 import fail.terrible.dev.heydrun.ui.tour.tourTarget
+import fail.terrible.dev.heydrun.withoutNickPrefix
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import fail.terrible.dev.heydrun.data.Draft
@@ -271,7 +272,7 @@ internal fun ChatComposer(
     fun completeNick(backwards: Boolean): Boolean {
         if (completionNicks.isEmpty()) return false
 
-        fun bare(n: String) = n.trimStart('~', '&', '@', '%', '+')
+        fun bare(n: String) = n.withoutNickPrefix()
 
         // Non-null only while the field still holds exactly what the last completion
         // left, so an edit in between starts a fresh completion rather than cycling

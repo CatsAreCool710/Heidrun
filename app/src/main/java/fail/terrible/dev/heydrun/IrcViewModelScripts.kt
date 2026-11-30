@@ -734,7 +734,7 @@ fun IrcViewModel.scriptIrcList(network: String?, name: String, args: List<String
         "networks" -> st.networks.filter { st.connections[it.id]?.connected == true }.map { it.name }
         "chans" -> {
             val net = scriptNetOf(args.getOrNull(0), network) ?: return emptyList()
-            st.nicklists.keys.map { splitKey(it) }.filter { (n, b) -> n == net && b.isNotEmpty() && b[0] in "#&+!" }.map { it.second }.sorted()
+            st.nicklists.keys.map { splitKey(it) }.filter { (n, b) -> n == net && b.isNotEmpty() && b[0] in LIKELY_CHANNEL_PREFIXES }.map { it.second }.sorted()
         }
         "nicks" -> {
             val chan = args.getOrNull(0)?.trim().orEmpty()

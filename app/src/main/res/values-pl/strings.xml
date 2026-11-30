@@ -3149,6 +3149,7 @@
     <string name="debug_info_check">Przeczytaj całość, zanim udostępnisz ją publicznie.</string>
     <string name="debug_info_copy">Kopiuj</string>
     <string name="debug_info_copied">Skopiowano informacje diagnostyczne</string>
+    <string name="backup_no_networks">Ta kopia nie zawiera sieci, więc twoje sieci zostały zachowane. Aby je usunąć, skasuj je w Sieciach.</string>
     <string name="debug_info_save">Zapisz do pliku</string>
     <string name="debug_info_saved">Zapisano informacje diagnostyczne</string>
     <string name="debug_info_save_failed">Nie udało się zapisać informacji diagnostycznych</string>

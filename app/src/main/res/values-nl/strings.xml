@@ -3149,6 +3149,7 @@
     <string name="debug_info_check">Lees het door voordat je het openbaar deelt.</string>
     <string name="debug_info_copy">Kopiëren</string>
     <string name="debug_info_copied">Debuginfo gekopieerd</string>
+    <string name="backup_no_networks">Deze back-up bevat geen netwerken, dus je netwerken zijn behouden. Verwijder ze bij Netwerken om ze weg te halen.</string>
     <string name="debug_info_save">Opslaan als bestand</string>
     <string name="debug_info_saved">Debuginfo opgeslagen</string>
     <string name="debug_info_save_failed">Kon de debuginfo niet opslaan</string>

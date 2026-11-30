@@ -3149,6 +3149,7 @@
     <string name="debug_info_check">Olvasd át, mielőtt nyilvánosan megosztod.</string>
     <string name="debug_info_copy">Másolás</string>
     <string name="debug_info_copied">Hibakeresési adatok másolva</string>
+    <string name="backup_no_networks">Ebben a mentésben nincs hálózat, ezért a tieid megmaradtak. Eltávolításukhoz töröld őket a Hálózatokban.</string>
     <string name="debug_info_save">Mentés fájlba</string>
     <string name="debug_info_saved">Hibakeresési adatok mentve</string>
     <string name="debug_info_save_failed">A hibakeresési adatok mentése nem sikerült</string>

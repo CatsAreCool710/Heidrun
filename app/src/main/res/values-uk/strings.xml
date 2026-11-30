@@ -3149,6 +3149,7 @@
     <string name="debug_info_check">Перегляньте текст, перш ніж публікувати його.</string>
     <string name="debug_info_copy">Копіювати</string>
     <string name="debug_info_copied">Діагностичні дані скопійовано</string>
+    <string name="backup_no_networks">У цій резервній копії немає мереж, тож ваші мережі збережено. Щоб прибрати їх, видаліть їх у розділі «Мережі».</string>
     <string name="debug_info_save">Зберегти у файл</string>
     <string name="debug_info_saved">Діагностичні дані збережено</string>
     <string name="debug_info_save_failed">Не вдалося зберегти діагностичні дані</string>

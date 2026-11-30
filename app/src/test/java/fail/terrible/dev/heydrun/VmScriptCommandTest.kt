@@ -24,7 +24,7 @@ import org.junit.Test
 
 /** /script: listing scripts, and turning one on and off, as the Scripts screen does. */
 class VmScriptCommandTest : VmTest() {
-    private fun VmHarness.type(line: String) = vm.sendInput(line, vm.bufKey(netId, "*server*"))
+    private fun VmHarness.type(line: String) = vm.sendInput(line, serverKey(netId))
     private fun VmHarness.said(text: String) = lines("*server*").any { text in it }
     private fun VmHarness.enabled(name: String) = vm.scriptManager.list().first { it.name == "$name.hex" }.enabled
 

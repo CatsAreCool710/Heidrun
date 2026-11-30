@@ -3149,6 +3149,7 @@
     <string name="debug_info_check">Lies es durch, bevor du es öffentlich teilst.</string>
     <string name="debug_info_copy">Kopieren</string>
     <string name="debug_info_copied">Debug-Infos kopiert</string>
+    <string name="backup_no_networks">Diese Sicherung enthält keine Netzwerke, daher wurden deine behalten. Um sie zu entfernen, lösche sie unter Netzwerke.</string>
     <string name="debug_info_save">In Datei speichern</string>
     <string name="debug_info_saved">Debug-Infos gespeichert</string>
     <string name="debug_info_save_failed">Debug-Infos konnten nicht gespeichert werden</string>

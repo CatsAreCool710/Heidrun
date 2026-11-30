@@ -112,7 +112,7 @@ class VmInvitesTest : VmTest() {
         val h = inD { copy(autoJoinInvites = true) }
         h.vm.ignoreInvitesFrom(h.netId, "alice")
         h.hear(invite)
-        h.vm.sendInput("/raw ISON marker", h.vm.bufKey(h.netId, "*server*"))
+        h.vm.sendInput("/raw ISON marker", serverKey(h.netId))
         h.sent { "ISON marker" in it }
         assertTrue(h.server.pending().toString(), h.server.pending().none { "JOIN #secret" in it })
     }
@@ -124,7 +124,7 @@ class VmInvitesTest : VmTest() {
         h.vm.answerInvite(false)
         assertTrue(h.vm.state.value.invitePrompts.isEmpty())
         // Nothing is sent: no JOIN goes out before a line sent after it.
-        h.vm.sendInput("/raw ISON marker", h.vm.bufKey(h.netId, "*server*"))
+        h.vm.sendInput("/raw ISON marker", serverKey(h.netId))
         h.sent { "ISON marker" in it }
         assertTrue(h.server.pending().toString(), h.server.pending().none { "JOIN #secret" in it })
     }

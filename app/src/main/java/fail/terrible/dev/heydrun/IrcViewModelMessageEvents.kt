@@ -68,7 +68,7 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
             // Offers arrive unasked, each with a sound and a notification: a few waiting per
             // sender and a few dozen in all, so a flood can't bury the real ones.
             if (tooManyDccOffers(st.dccOffers.map { it.netId to it.from } + st.dccChatOffers.map { it.netId to it.from }, netId, offer0.from)) {
-                append(bufKey(netId, "*server*"), from = null, speechKind = "dcc", doNotify = false,
+                append(serverKey(netId), from = null, speechKind = "dcc", doNotify = false,
                     text = "*** " + appContext.getString(R.string.vm_dcc_offer_dropped, offer0.from))
                 return
             }
@@ -85,14 +85,14 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
                 && getPartialFor(offer0) == null
                 && !dccBlockedByLanPermission(offer0)
             ) {
-                append(bufKey(netId, "*server*"), from = null, speechKind = "dcc",
+                append(serverKey(netId), from = null, speechKind = "dcc",
                     text = "*** " + appContext.getString(
                         R.string.vm_dcc_auto_accepted, offer0.from, offer0.filename))
                 acceptDcc(offer0)
                 return
             }
 
-            append(bufKey(netId, "*server*"), from = null, speechKind = "dcc", text = "*** " + appContext.getString(R.string.vm_dcc_incoming, offer0.from, offer0.filename))
+            append(serverKey(netId), from = null, speechKind = "dcc", text = "*** " + appContext.getString(R.string.vm_dcc_incoming, offer0.from, offer0.filename))
             if (st.settings.notificationsEnabled) {
                 notifier.notifyDccIncomingFile(netId, offer0.from, baseName)
             }
@@ -119,13 +119,13 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
                 }
             }
             if (match == null) {
-                append(bufKey(netId, "*server*"), from = null, speechKind = "dcc",
+                append(serverKey(netId), from = null, speechKind = "dcc",
                     text = "*** " + appContext.getString(R.string.vm_dcc_resume_nomatch, from, baseName),
                     doNotify = false)
                 return
             }
             if (r.position < 0L || r.position >= match.size) {
-                append(bufKey(netId, "*server*"), from = null, speechKind = "dcc",
+                append(serverKey(netId), from = null, speechKind = "dcc",
                     text = "*** " + appContext.getString(R.string.vm_dcc_resume_oor, from, r.position.toString(), match.size.toString()),
                     doNotify = false)
                 return
@@ -142,7 +142,7 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
             val tokenField = if (r.token != null) " ${r.token}" else if (match.token != null) " ${match.token}" else ""
             val payload = "DCC ACCEPT $name ${r.port} ${r.position}$tokenField"
             launchLogged { c.ctcp(from, payload) }
-            append(bufKey(netId, "*server*"), from = null, speechKind = "dcc",
+            append(serverKey(netId), from = null, speechKind = "dcc",
                 text = "*** " + appContext.getString(R.string.vm_dcc_resume_honour, from, r.position.toString()),
                 doNotify = false)
             // Don't blow up if multiple RESUMEs arrive (unusual but not illegal).
@@ -187,7 +187,7 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
                 it.netId == netId && it.from.equals(offer0.from, ignoreCase = true) && it.ip == offer0.ip && it.port == offer0.port && it.token == offer0.token
             }
             if (!exists && tooManyDccOffers(st.dccOffers.map { it.netId to it.from } + st.dccChatOffers.map { it.netId to it.from }, netId, offer0.from)) {
-                append(bufKey(netId, "*server*"), from = null, speechKind = "dcc", doNotify = false,
+                append(serverKey(netId), from = null, speechKind = "dcc", doNotify = false,
                     text = "*** " + appContext.getString(R.string.vm_dcc_offer_dropped, offer0.from))
                 return
             }
@@ -199,7 +199,7 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
                 val chatKey = findDccChatKey(netId, offer0.from)
                 ensureBuffer(chatKey)
                 append(
-                    bufKey(netId, "*server*"),
+                    serverKey(netId),
                     from = null, speechKind = "dcc",
                     text = "*** " + appContext.getString(R.string.vm_dcc_chat_incoming, offer0.from),
                     doNotify = false
@@ -227,7 +227,7 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
             if (pendingKey != null) {
                 // We tried to part/close a channel we're not in; drop the buffer anyway.
                 removeBuffer(pendingKey)
-                append(bufKey(netId, "*server*"), from = null, text = "*** " + appContext.getString(R.string.vm_closed_buffer, chan), doNotify = false)
+                append(serverKey(netId), from = null, text = "*** " + appContext.getString(R.string.vm_closed_buffer, chan), doNotify = false)
             }
         }
         is IrcEvent.ChatMessage -> {
@@ -389,7 +389,7 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
             //   5. Everything else goes to the selected buffer on this network, or *server*.
             // Rules 3 and 4 never create a buffer.
             fun firstMentionedKnownChannelKey(): String? {
-                val chantypes = runtimes[netId]?.support?.chantypes ?: "#&"
+                val chantypes = chanTypesFor(netId)
                 val text = ev.text
                 var i = 0
                 while (i < text.length) {
@@ -472,8 +472,8 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
             }
 
             val destKey = when {
-                ev.isServer -> bufKey(netId, "*server*")
-                targetIsServerBuffer -> bufKey(netId, "*server*")
+                ev.isServer -> serverKey(netId)
+                targetIsServerBuffer -> serverKey(netId)
                 isChanTarget -> resolveBufferKey(netId, normTarget)
                 else -> {
                     replyParentBufferKey()
@@ -484,7 +484,7 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
                             val sel = st.selectedBuffer
                             val (selNet, _) = splitKey(sel)
                             if (sel.isNotBlank() && selNet == netId) sel
-                            else bufKey(netId, "*server*")
+                            else serverKey(netId)
                         }
                 }
             }
@@ -601,7 +601,7 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
             val st = _state.value
             val sel = st.selectedBuffer
             val (selNet, _) = splitKey(sel)
-            val destKey = if (sel.isNotBlank() && selNet == netId) sel else bufKey(netId, "*server*")
+            val destKey = if (sel.isNotBlank() && selNet == netId) sel else serverKey(netId)
             ensureBuffer(destKey)
 
             val text = when (ev.command.uppercase()) {

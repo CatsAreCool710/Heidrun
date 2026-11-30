@@ -3149,6 +3149,7 @@
     <string name="debug_info_check">公開する前に内容を確認してください。</string>
     <string name="debug_info_copy">コピー</string>
     <string name="debug_info_copied">デバッグ情報をコピーしました</string>
+    <string name="backup_no_networks">このバックアップにはネットワークがないため、今のネットワークは残しました。消すには「ネットワーク」で削除してください。</string>
     <string name="debug_info_save">ファイルに保存</string>
     <string name="debug_info_saved">デバッグ情報を保存しました</string>
     <string name="debug_info_save_failed">デバッグ情報を保存できませんでした</string>

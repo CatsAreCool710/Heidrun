@@ -180,7 +180,7 @@ internal fun IrcViewModel.detachBouncer(netId: String): BouncerKind? =
 
 /** A `BOUNCER NETWORK` line or ZNC ListNetworks row: merge it into what [netId]'s bouncer reported. */
 internal fun IrcViewModel.handleBouncerNetwork(netId: String, ev: IrcEvent.BouncerNetwork) {
-    val serverKey = bufKey(netId, "*server*")
+    val serverKey = serverKey(netId)
     val prev = _state.value.bouncerNetworks[netId]?.get(ev.networkId)
 
     if (ev.removed) {
@@ -270,7 +270,7 @@ private fun IrcViewModel.followBouncerNetwork(netId: String, upstream: BouncerUp
                     }
                 }
                 renamedTo?.let { display ->
-                    append(bufKey(netId, "*server*"), from = null,
+                    append(serverKey(netId), from = null,
                         text = "*** " + appContext.getString(R.string.vm_bouncer_renamed, old, name, display),
                         doNotify = false, isLocal = true)
                 }

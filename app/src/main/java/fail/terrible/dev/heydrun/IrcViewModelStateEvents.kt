@@ -46,7 +46,7 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
                 append(k, from = null, text = line, timeMs = ev.timeMs, doNotify = false, isLocal = true)
             }
             if (affectedChannels.isEmpty()) {
-                append(bufKey(netId, "*server*"), from = null, text = line, timeMs = ev.timeMs, doNotify = false, isLocal = true)
+                append(serverKey(netId), from = null, text = line, timeMs = ev.timeMs, doNotify = false, isLocal = true)
             }
         }
 
@@ -71,7 +71,7 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
             }
             // Surface in channels where this nick is visible and its open query, or server buffer
             val affected = nickLineBuffers(netId, ev.nick, casefoldText(netId, ev.nick))
-            val targets = if (affected.isNotEmpty()) affected else listOf(bufKey(netId, "*server*"))
+            val targets = if (affected.isNotEmpty()) affected else listOf(serverKey(netId))
             for (k in targets) {
                 append(k, from = null, text = line, timeMs = ev.timeMs, doNotify = false, isLocal = true)
             }
@@ -85,7 +85,7 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
             val line = if (isMe) "* " + appContext.getString(R.string.vm_ev_your_realname_now, ev.newRealname)
                        else "* " + appContext.getString(R.string.vm_ev_realname_changed, ev.nick, ev.newRealname)
             val affected = nickLineBuffers(netId, ev.nick, casefoldText(netId, ev.nick))
-            val targets = if (affected.isNotEmpty()) affected else listOf(bufKey(netId, "*server*"))
+            val targets = if (affected.isNotEmpty()) affected else listOf(serverKey(netId))
             for (k in targets) {
                 append(k, from = null, text = line, timeMs = ev.timeMs, doNotify = false, isLocal = true)
             }
@@ -95,7 +95,7 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
         is IrcEvent.InviteReceived -> {
             if (isIgnoredSender(netId, ev.from, IgnoreType.INVITES)) return
             scriptEvent("INVITE", netId, "", ev.from, fields = mapOf("chan" to ev.channel))
-            val serverKey = bufKey(netId, "*server*")
+            val serverKey = serverKey(netId)
             val line = "* " + appContext.getString(R.string.vm_ev_invited_you, ev.from, ev.channel)
             append(serverKey, from = null, text = line, speechKind = "invite", timeMs = ev.timeMs, doNotify = false, isLocal = false, isHighlight = true)
             alert(
@@ -134,7 +134,7 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
         is IrcEvent.ServerError -> {
             // The server's goodbye to our own QUIT: its words, without calling it an error.
             if (ev.goodbye) {
-                append(bufKey(netId, "*server*"), from = null, text = "*** ${ev.message}", doNotify = false, isLocal = false)
+                append(serverKey(netId), from = null, text = "*** ${ev.message}", doNotify = false, isLocal = false)
                 return
             }
             // Stash for the imminent Disconnected handler. IrcCore may report the
@@ -197,11 +197,11 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
 
         // CAP NEW / CAP DEL - already logged by IrcSession via EmitStatus; just re-surface as server text.
         is IrcEvent.CapNew -> {
-            val serverKey = bufKey(netId, "*server*")
+            val serverKey = serverKey(netId)
             append(serverKey, from = null, text = "*** " + appContext.getString(R.string.vm_caps_added, ev.caps.joinToString(" ")), doNotify = false, isLocal = true)
         }
         is IrcEvent.CapDel -> {
-            val serverKey = bufKey(netId, "*server*")
+            val serverKey = serverKey(netId)
             append(serverKey, from = null, text = "*** " + appContext.getString(R.string.vm_caps_removed, ev.caps.joinToString(" ")), doNotify = false, isLocal = true)
         }
 
@@ -223,7 +223,7 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
             // MONITOR: a watched nick came online or went offline.
             // Show a brief status line in the server buffer (and PM buffer if open).
             val statusLine = if (ev.online) "*** " + appContext.getString(R.string.vm_ev_monitor_online, ev.nick) else "*** " + appContext.getString(R.string.vm_ev_monitor_offline, ev.nick)
-            val serverKey = bufKey(netId, "*server*")
+            val serverKey = serverKey(netId)
             playAppSound(if (ev.online) AppSound.NOTIFY_ONLINE else AppSound.NOTIFY_OFFLINE, ev.nick)
             append(serverKey, from = null, text = statusLine, doNotify = false, isLocal = true, timeMs = ev.timeMs)
             // Also show in the PM buffer for that nick, if it exists.
@@ -384,7 +384,7 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
         is IrcEvent.WebPushFailed -> {
             if (ev.subcommand.equals("REGISTER", true) && webPushFailureNotice.add(netId)) {
                 append(
-                    bufKey(netId, "*server*"),
+                    serverKey(netId),
                     from = null,
                     text = "*** " + appContext.getString(
                         R.string.vm_webpush_failed, ev.code, ev.message,

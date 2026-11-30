@@ -3149,6 +3149,7 @@
     <string name="debug_info_check">Herkese açık paylaşmadan önce baştan sona okuyun.</string>
     <string name="debug_info_copy">Kopyala</string>
     <string name="debug_info_copied">Hata ayıklama bilgisi kopyalandı</string>
+    <string name="backup_no_networks">Bu yedekte ağ yok, bu yüzden ağların korundu. Kaldırmak için Ağlar\'da sil.</string>
     <string name="debug_info_save">Dosyaya kaydet</string>
     <string name="debug_info_saved">Hata ayıklama bilgisi kaydedildi</string>
     <string name="debug_info_save_failed">Hata ayıklama bilgisi kaydedilemedi</string>

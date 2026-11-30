@@ -38,7 +38,7 @@ class VmIdentifyTest : VmTest() {
 
     /** Nothing identifying has gone out by the time a line sent after it has. */
     private fun VmHarness.sentNoIdentify() {
-        vm.sendInput("/raw ISON marker", vm.bufKey(netId, "*server*"))
+        vm.sendInput("/raw ISON marker", serverKey(netId))
         sent { "ISON marker" in it }
         assertTrue(server.pending().toString(), server.pending().none { "IDENTIFY" in it })
     }

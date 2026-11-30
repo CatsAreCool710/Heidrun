@@ -57,6 +57,7 @@ import fail.terrible.dev.heydrun.KeyCombo
 import fail.terrible.dev.heydrun.R
 import fail.terrible.dev.heydrun.ui.kit.DialogAction
 import fail.terrible.dev.heydrun.ui.kit.KitDialog
+import fail.terrible.dev.heydrun.ui.kit.announced
 import fail.terrible.dev.heydrun.ui.kit.focusHighlight
 
 /**
@@ -119,10 +120,7 @@ internal fun KeyCaptureDialog(
                 heardText,
                 style = MaterialTheme.typography.titleMedium,
                 // A live region is only read reliably with its text as contentDescription too (issue 225780131).
-                modifier = Modifier.padding(top = 12.dp).semantics {
-                    contentDescription = heardText
-                    liveRegion = LiveRegionMode.Polite
-                },
+                modifier = Modifier.padding(top = 12.dp).announced(heardText),
             )
         }
     }

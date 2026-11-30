@@ -19,6 +19,8 @@
 
 package fail.terrible.dev.heydrun.data
 
+import fail.terrible.dev.heydrun.withoutNickPrefix
+
 /**
  * Matching for NetworkProfile.highlightIgnoreMasks.
  *
@@ -29,7 +31,7 @@ object NotifyMasks {
 
     /** [nick] with any channel status prefix removed, or null when it is blank. */
     fun bareNick(nick: String?): String? =
-        nick?.trim()?.trimStart('~', '&', '@', '%', '+')?.takeIf { it.isNotBlank() }
+        nick?.trim()?.withoutNickPrefix()?.takeIf { it.isNotBlank() }
 
     /** Match an IRC-style glob pattern (*, ?) against [input], case-insensitive. */
     fun matchIrcGlob(pattern: String, input: String): Boolean {

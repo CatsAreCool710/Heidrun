@@ -97,6 +97,7 @@ import fail.terrible.dev.heydrun.ui.kit.KitButton
 import fail.terrible.dev.heydrun.ui.kit.KitDialog
 import fail.terrible.dev.heydrun.ui.kit.KitField
 import fail.terrible.dev.heydrun.ui.kit.MenuButton
+import fail.terrible.dev.heydrun.ui.kit.announced
 import fail.terrible.dev.heydrun.ui.kit.focusHighlight
 import fail.terrible.dev.heydrun.ui.kit.tvInitialFocus
 
@@ -265,10 +266,7 @@ internal fun ScriptEditorScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 12.dp, vertical = 6.dp)
-                        .semantics {
-                            contentDescription = spoken
-                            liveRegion = LiveRegionMode.Polite
-                        },
+                        .announced(spoken),
                 )
             }
             // A load error, with the way to its line.

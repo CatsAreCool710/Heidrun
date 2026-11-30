@@ -508,11 +508,7 @@ class SettingsRepository(private val ctx: Context) {
                 // would just delete networks manually instead of round-tripping a file).
                 // The user can still wipe networks manually via Settings > Reset.
                 if (oldNetworks.isNotEmpty() && restoredNetworks.isEmpty()) {
-                    throw IllegalArgumentException(
-                        "Backup contains zero networks; refusing to replace your existing " +
-                        "${oldNetworks.size} network(s). If you want to clear all networks, " +
-                        "delete them manually in Network Settings."
-                    )
+                    throw IllegalArgumentException(ctx.getString(fail.terrible.dev.heydrun.R.string.backup_no_networks))
                 }
 
                 // Capture any cleartext passwords that came in via legacy v1/v2 backups so

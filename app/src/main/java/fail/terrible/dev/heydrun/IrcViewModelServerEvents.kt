@@ -63,7 +63,7 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                         // Arm the history divider for this network's existing query buffers: bouncer
                         // playback delivers PMs without a JOIN, so the JOIN handler's arming doesn't cover
                         // them. Channels are armed by their replayed JOINs.
-                        val chantypes = runtimes[netId]?.support?.chantypes ?: "#&+!"
+                        val chantypes = runtimes[netId]?.support?.chantypes ?: LIKELY_CHANNEL_PREFIXES
                         val pmKeys = _state.value.buffers.keys.filter { k ->
                             val (nid, bn) = splitKey(k)
                             nid == netId && !isPseudoBuffer(bn) && (bn.firstOrNull() !in chantypes.toSet())
@@ -173,7 +173,7 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                             }
                             if (q.size >= ConnectionConstants.FLAP_THRESHOLD && !flapPaused.contains(netId)) {
                                 markFlapPaused(netId)
-                                val serverKey = bufKey(netId, "*server*")
+                                val serverKey = serverKey(netId)
                                 append(serverKey, from = null, text = "*** " + appContext.getString(
                                     R.string.vm_flap_paused,
                                     q.size,
@@ -329,7 +329,7 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                             }
                         }
                         append(
-                            key ?: bufKey(netId, "*server*"),
+                            key ?: serverKey(netId),
                             from = null,
                             doNotify = false,
                             text = "*** " + appContext.getString(R.string.vm_multiline_rejected, ev.code, ev.reason),
@@ -430,12 +430,12 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                             try {
                                 repo.updateNetworkProfile(netId) { it.copy(tlsTofuFingerprint = fp) }
                                 append(
-                                    bufKey(netId, "*server*"), from = null,
+                                    serverKey(netId), from = null,
                                     text = "*** " + appContext.getString(R.string.vm_tls_tofu_pinned, fp),
                                     doNotify = false
                                 )
                             } catch (t: Throwable) {
-                                append(bufKey(netId, "*server*"), from = null,
+                                append(serverKey(netId), from = null,
                                     text = "*** " + appContext.getString(R.string.vm_tls_persist_fail, t.message), doNotify = false)
                             }
                         }
@@ -463,7 +463,7 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                                 connectNetwork(netId, force = true, clearAuthBlock = true)
                             }
                             append(
-                                bufKey(netId, "*server*"), from = "TLS", isHighlight = true,
+                                serverKey(netId), from = "TLS", isHighlight = true,
                                 text = "*** " + appContext.getString(R.string.vm_cert_hostname_grace, ev.expected, sansStr0)
                             )
                             return
@@ -475,7 +475,7 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                             it.copy(tlsHostnameMismatchIdentities = ev.sans)
                         }
                         append(
-                            bufKey(netId, "*server*"), from = "TLS WARNING", isHighlight = true,
+                            serverKey(netId), from = "TLS WARNING", isHighlight = true,
                             text = "⚠️  " + appContext.getString(R.string.vm_cert_hostname_mismatch, ev.expected, sansStr0)
                         )
                     }
@@ -491,7 +491,7 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                             it.copy(tlsPinMismatch = true, tlsPinMismatchActualFp = ev.actual)
                         }
                         append(
-                            bufKey(netId, "*server*"), from = "TLS WARNING", isHighlight = true,
+                            serverKey(netId), from = "TLS WARNING", isHighlight = true,
                             text = "⚠️  " + appContext.getString(R.string.vm_cert_changed, ev.stored, ev.actual)
                         )
                     }
@@ -537,7 +537,7 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                         val targetKey = if (!ev.bufferName.isNullOrBlank() && ev.bufferName != "*server*") {
                             resolveBufferKey(netId, ev.bufferName)
                         } else {
-                            bufKey(netId, "*server*")
+                            serverKey(netId)
                         }
                         val isMotdLine = code == "372"
                         if (code in WALLOPS_CODES) scriptEvent("WALLOPS", netId, "*server*", text = ev.text, fields = mapOf("code" to code.orEmpty()))
@@ -613,7 +613,7 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                         val dest = when {
                             st.buffers.containsKey(chanKey) -> chanKey
                             splitKey(st.selectedBuffer).first == netId -> st.selectedBuffer
-                            else -> bufKey(netId, "*server*")
+                            else -> serverKey(netId)
                         }
                         append(dest, from = null, text = "*** ${ev.message}", doNotify = false)
                     }
@@ -623,7 +623,7 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                         // ev.silent: the ops drawer refreshes modes when it opens, and printing that
                         // reply left a "* Mode #chan +nt" line behind on every open.
                         if (!ev.silent) {
-                            val dest = if (st.buffers.containsKey(chanKey)) chanKey else bufKey(netId, "*server*")
+                            val dest = if (st.buffers.containsKey(chanKey)) chanKey else serverKey(netId)
                             append(dest, from = null, text = "* " + appContext.getString(R.string.vm_mode_change, ev.channel, ev.modes), doNotify = false)
                         }
                         // Store mode string so Channel Tools can show/toggle modes, and the title bar
@@ -639,7 +639,7 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                     }
 
                     is IrcEvent.YoureOper -> {
-                        append(bufKey(netId, "*server*"), from = null, text = "*** ${ev.message}", doNotify = false)
+                        append(serverKey(netId), from = null, text = "*** ${ev.message}", doNotify = false)
                         setNetConn(netId) { it.copy(isIrcOper = true) }
                     }
                     is IrcEvent.YoureDeOpered -> {
@@ -808,7 +808,7 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                                 if (dur == 0L) {
                                     if (stsPolicies.remove(hostKey) != null) {
                                         persistStsPolicies()
-                                        append(bufKey(netId, "*server*"), from = null,
+                                        append(serverKey(netId), from = null,
                                             text = "*** " + appContext.getString(R.string.vm_sts_cleared, hostKey),
                                             doNotify = false)
                                     }
@@ -823,7 +823,7 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                                     )
                                     persistStsPolicies()
                                     if (prev == null) {
-                                        append(bufKey(netId, "*server*"), from = null,
+                                        append(serverKey(netId), from = null,
                                             text = "*** " + appContext.getString(R.string.vm_sts_stored, hostKey, dur.toString()),
                                             doNotify = false)
                                     }
@@ -835,7 +835,7 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                             // The policy itself is persisted only once the secure connection
                             // confirms it with a duration.
                             val upgradePort: Int = ev.port
-                            append(bufKey(netId, "*server*"), from = null,
+                            append(serverKey(netId), from = null,
                                 text = "*** " + appContext.getString(R.string.vm_sts_upgrade, upgradePort.toString()),
                                 doNotify = false)
                             stsUpgradePorts[netId] = upgradePort
@@ -883,7 +883,7 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                         maybeSendNotifyList(netId)
                         maybeApplyAutoAway(netId)
                         maybeApplyDndAway(netId)
-                        append(bufKey(netId, "*server*"), from = null, text = "*** " + appContext.getString(R.string.vm_registered_as, ev.nick), doNotify = false)
+                        append(serverKey(netId), from = null, text = "*** " + appContext.getString(R.string.vm_registered_as, ev.nick), doNotify = false)
                         // After a reconnect (backoff attempts > 0), announce it in every channel and query
                         // buffer. Done before the dedup reset.
                         val wasReconnect = (reconnectAttempts[netId] ?: 0) > 0
@@ -973,7 +973,7 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                             //    Gives services time to identify/cloak before joining channels.
                             val delaySec = profile?.autoCommandDelaySeconds ?: 0
                             if (delaySec > 0) {
-                                append(bufKey(netId, "*server*"), from = null,
+                                append(serverKey(netId), from = null,
                                     text = "*** " + appContext.getString(R.string.vm_waiting_autojoin, delaySec.toString()), doNotify = false)
                                 delay(delaySec * 1000L)
                             }
@@ -1029,7 +1029,7 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                                     }
 
                                     if (waitMs > 0) {
-                                        append(bufKey(netId, "*server*"), from = null,
+                                        append(serverKey(netId), from = null,
                                             text = "*** " + appContext.getString(R.string.vm_waiting, (waitMs / 1000).toString()), doNotify = false)
                                         delay(waitMs)
                                     }
@@ -1120,7 +1120,7 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                         // If we couldn't attribute this nick to any channel buffers, surface it in the server buffer.
                         if (targets.isEmpty() && (isMe || (!st0.settings.hideNickChanges && !isIgnoredSender(netId, ev.oldNick, IgnoreType.EVENTS)))) {
                             append(
-                                bufKey(netId, "*server*"),
+                                serverKey(netId),
                                 from = null,
                                 text = lineColoured,
                                 isLocal = suppressUnread,

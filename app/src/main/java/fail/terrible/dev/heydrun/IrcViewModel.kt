@@ -351,7 +351,7 @@ class IrcViewModel(
     )
 
     data class NetSupport(
-        val chantypes: String = "#&",
+        val chantypes: String = DEFAULT_CHANTYPES,
         val caseMapping: String = "rfc1459",
         val prefixModes: String = "qaohv",
         val prefixSymbols: String = "~&@%+",
@@ -1065,7 +1065,7 @@ class IrcViewModel(
                 _state.value = next
                 active?.let { ensureServerBuffer(it) }
                 if (st.selectedBuffer.isBlank() && active != null) {
-                    _state.update { st -> st.copy(selectedBuffer = bufKey(active, "*server*"), screen = AppScreen.NETWORKS) }
+                    _state.update { st -> st.copy(selectedBuffer = serverKey(active), screen = AppScreen.NETWORKS) }
                 }
                 syncPushNotifyPolicy()
                 maybeAutoConnect()
@@ -1405,7 +1405,7 @@ class IrcViewModel(
             // whitelist it explicitly via CLIENTTAGDENY=*,-draft/reply but we don't
             // need to parse that. message-tags is the correct gate.
             val hasReplyTagCap = client.hasCap("message-tags")
-            val isChannel      = buffer.isNotEmpty() && buffer[0] in "#&+!"
+            val isChannel      = buffer.isNotEmpty() && buffer[0] in LIKELY_CHANNEL_PREFIXES
 
             // +AGE: sent over the encrypted session, which carries no reply tag.
             if (ageOn(networkId, buffer)) {
@@ -2069,7 +2069,7 @@ class IrcViewModel(
                 // host or a missing local-network permission.
                 val st = _state.value
                 if (st.plaintextWarningNetworkId == null && st.localNetworkWarningNetworkId == null) {
-                    openBuffer(bufKey(netId, "*server*"))
+                    openBuffer(serverKey(netId))
                 }
             }
         }
@@ -2202,7 +2202,7 @@ class IrcViewModel(
                     if (autoReconnectJobs.containsKey(netId)) continue
                     val cur = _state.value.connections[netId]
                     if (cur?.connecting == true || cur?.connected == true) continue
-                    append(bufKey(netId, "*server*"), from = null, text = "*** " + appContext.getString(R.string.status_resuming), doNotify = false)
+                    append(serverKey(netId), from = null, text = "*** " + appContext.getString(R.string.status_resuming), doNotify = false)
                     connectNetwork(netId, force = true)
                 }
             }

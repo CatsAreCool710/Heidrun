@@ -67,6 +67,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import fail.terrible.dev.heydrun.LIKELY_CHANNEL_PREFIXES
 import fail.terrible.dev.heydrun.R
 import fail.terrible.dev.heydrun.UiState
 import fail.terrible.dev.heydrun.bouncerOf
@@ -111,7 +112,7 @@ internal fun BufferRowItem(
     val (rowNet, rowName) = splitKey(key)
     val rowConn = state.connections[rowNet]
     val watched = rowName.isNotBlank() && !rowName.startsWith("*") && !rowName.startsWith("DCCCHAT:") &&
-        rowName.first() !in (rowConn?.chanTypes ?: "#&!+") &&
+        rowName.first() !in (rowConn?.chanTypes ?: LIKELY_CHANNEL_PREFIXES) &&
         state.networks.firstOrNull { it.id == rowNet }?.notifyList.orEmpty().any { rowConn != null && rowConn.fold(it) == rowConn.fold(rowName) }
     val presence: Boolean? = when {
         !watched || rowConn?.connected != true -> null

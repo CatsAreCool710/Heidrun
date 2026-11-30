@@ -128,6 +128,7 @@ import fail.terrible.dev.heydrun.NickStyle
 import fail.terrible.dev.heydrun.R
 import fail.terrible.dev.heydrun.UiMessage
 import fail.terrible.dev.heydrun.encryptionPrefixRes
+import fail.terrible.dev.heydrun.withoutNickPrefix
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import fail.terrible.dev.heydrun.ui.kit.focusHighlight
@@ -219,7 +220,7 @@ internal fun SingleMessageItem(
 ) {
     val fromNick = m.from
     // Local copy of ChatScreen's baseNick — strips IRC mode prefixes from a display nick.
-    fun baseNick(display: String) = display.trimStart('~', '&', '@', '%', '+')
+    fun baseNick(display: String) = display.withoutNickPrefix()
     val swipeOffsetX = remember { Animatable(0f) }
     val canSwipeReply = fromNick != null && !m.isMotd
     val actionsLabel = stringResource(R.string.chat_message_actions)

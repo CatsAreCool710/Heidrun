@@ -42,6 +42,7 @@ class NotificationReplyReceiver : BroadcastReceiver() {
                 NotificationHelper.ACTION_MUTE_FOR -> handleMute(ctx, intent)
                 NotificationHelper.ACTION_DECLINE_DCC -> handleDeclineDcc(ctx, intent)
                 NotificationHelper.ACTION_ACCEPT_CALLER -> handleAcceptCaller(ctx, intent)
+                NotificationHelper.ACTION_DECLINE_INVITE -> handleDeclineInvite(ctx, intent)
                 else -> handleReply(ctx, intent)
             }
         } catch (t: Throwable) {
@@ -64,6 +65,14 @@ class NotificationReplyReceiver : BroadcastReceiver() {
         val nick = intent.getStringExtra(NotificationHelper.EXTRA_FROM)?.takeIf { it.isNotBlank() && ' ' !in it } ?: return
         androidx.core.app.NotificationManagerCompat.from(ctx).cancel(NotificationHelper.notifTagFor(netId, "callerid:" + nick.lowercase(java.util.Locale.ROOT)), NotificationHelper.NOTIF_ID_WATCHED)
         (ctx.applicationContext as? HeydrunApp)?.ircViewModelOrNull?.acceptCallerFromNotification(netId, nick)
+    }
+
+    /** Closes an invite's notification, and its prompt in the app. */
+    private fun handleDeclineInvite(ctx: Context, intent: Intent) {
+        val netId = intent.getStringExtra(NotificationHelper.EXTRA_NETWORK_ID) ?: return
+        val channel = intent.getStringExtra(NotificationHelper.EXTRA_JOIN_CHANNEL) ?: return
+        NotificationHelper(ctx).cancelAlert(AlertEvent.INVITED, netId, channel)
+        (ctx.applicationContext as? HeydrunApp)?.ircViewModelOrNull?.declineInviteFromNotification(netId, channel)
     }
 
     /** Rejects an incoming file offer from its notification, and clears the notification. */

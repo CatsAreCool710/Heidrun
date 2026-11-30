@@ -109,11 +109,19 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
             if (_state.value.buffers.containsKey(chanKey)) {
                 append(chanKey, from = null, text = "* " + appContext.getString(R.string.vm_invited_here, ev.from), speechKind = "invite", timeMs = ev.timeMs, doNotify = false, isLocal = false)
             }
-            // And in the buffer on screen, as HexChat and irssi show an invite in the window
-            // you're in, so it's seen where you are, not only in the server buffer.
-            val onScreen = _state.value.selectedBuffer
-            if (_state.value.settings.showInvitesWhereYouAre && onScreen.isNotBlank() && onScreen != serverKey && onScreen != chanKey && splitKey(onScreen).first == netId) {
-                append(onScreen, from = null, text = line, speechKind = "invite", timeMs = ev.timeMs, doNotify = false, isLocal = false)
+            // And as Where invites show says: in the buffer on screen, as HexChat and irssi show an
+            // invite in the window you're in, or in every buffer; read once, in the one on screen.
+            val st = _state.value
+            for (key in alsoShownIn(netId, st.settings.invitesShown)) {
+                if (key == chanKey) continue
+                append(key, from = null, text = line, speechKind = "invite", timeMs = ev.timeMs, doNotify = false, isLocal = true,
+                    readAloud = key == st.selectedBuffer, logged = false)
+            }
+            // Ask to join, while Heydrun is open, for an invite just sent rather than one played back.
+            val live = ev.timeMs == null || System.currentTimeMillis() - ev.timeMs < INVITE_PROMPT_WINDOW_MS
+            if (st.settings.askInvites && AppVisibility.isForeground && live) {
+                val prompt = InvitePrompt(netId, ev.from, ev.channel)
+                _state.update { s -> if (s.invitePrompts.any { it.netId == netId && it.channel.equals(ev.channel, ignoreCase = true) }) s else s.copy(invitePrompts = s.invitePrompts + prompt) }
             }
         }
 

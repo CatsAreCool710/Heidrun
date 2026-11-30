@@ -247,6 +247,9 @@ enum class SpeechEngine { SCREEN_READER, TEXT_TO_SPEECH }
  */
 enum class ShownWhere { SERVER, HERE, EVERYWHERE }
 
+/** An invite to [channel] on [netId] from [from], asking whether to join. */
+data class InvitePrompt(val netId: String, val from: String, val channel: String)
+
 /** /sysinfo's sizes: GB counted in 1024s, as it always was; in 1000s, as Android's Settings shows storage; or GiB. */
 enum class SysinfoSizes { GB_1024, GB_1000, GIB }
 
@@ -540,7 +543,9 @@ data class UiSettings(
     /** Post notifications for other conversations while Heydrun is open; when off, only their sound plays. */
     val notifyWhileOpen: Boolean = true,
     /** Show an invite in the buffer on screen too, as HexChat and irssi do, not only in the server buffer. */
-    val showInvitesWhereYouAre: Boolean = true,
+    /** Where an invite shows besides the server buffer; and whether it asks to join, while Heydrun is open. */
+    val invitesShown: ShownWhere = ShownWhere.HERE,
+    val askInvites: Boolean = false,
     /** How mention, highlight word and private message notifications sound while Heydrun isn't open. */
     val backgroundSoundRoute: BackgroundSoundRoute = BackgroundSoundRoute.ANDROID,
     /** Events whose vibration is off, by the same names as [appSoundsOff]; separate, so one can vibrate without a sound. */
@@ -1070,6 +1075,8 @@ data class UiState(
     val dccLanPermissionAsk: Boolean = false,
     /** The question about an IRC link from another app, shown while it waits for an answer. */
     val ircLinkPrompt: String? = null,
+    /** Invites asking whether to join, with Ask to join on: the first is shown. */
+    val invitePrompts: List<InvitePrompt> = emptyList(),
 
     val dccOffers: List<DccOffer> = emptyList(),
     val dccChatOffers: List<DccChatOffer> = emptyList(),

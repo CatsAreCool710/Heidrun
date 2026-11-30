@@ -531,8 +531,14 @@
     <string name="setting_mention_in_view_desc">Ekrandaki konuşmadaki bahsedilmeler ve özel mesajlar bildirim vermez. Yine de seslerini çal, açıksa titret; uygulama içi sesler kapalı olsa bile.</string>
     <string name="setting_notify_while_open">Heydrun\'ı kullanırken</string>
     <string name="setting_notify_while_open_desc">Diğer konuşmalardaki bahsedilmeler ve özel mesajlar ile davetler, Heydrun açıkken de Heydrun\'ın ses düzeyindeki sesleriyle bildirim verir. Kapalı: uygulamadan çıkana kadar yalnızca seslerini duyarsınız.</string>
-    <string name="setting_invites_where_you_are">Davetleri bulunduğun konuşmada göster</string>
-    <string name="setting_invites_where_you_are_desc">Bir kanala davet, HexChat ve irssi\'nin bulunduğun pencerede gösterdiği gibi, yalnızca sunucu arabelleğinde değil ekrandaki konuşmada da görünür.</string>
+    <string name="setting_invites_where_you_are">Davetler nerede gösterilir</string>
+    <string name="setting_invites_where_you_are_desc">Bir kanal daveti her zaman sunucu arabelleğinde gösterilir. HexChat ve irssi\'nin bulunduğunuz pencerede gösterdiği gibi bulunduğunuz arabellekte de ya da ağının her arabelleğinde de gösterilebilir.</string>
+    <string name="notif_group_invites">Davetler</string>
+    <string name="setting_ask_invites">Katılmayı sor</string>
+    <string name="setting_ask_invites_desc">Heydrun açıkken bir davet, Katıl ve Reddet ile katılıp katılmayacağınızı sorar. Reddetmek yalnızca kapatır: IRC sizi davet edene bildirmez.</string>
+    <string name="invite_prompt_title">%1$s daveti</string>
+    <string name="invite_prompt_body">%1$s sizi %3$s üzerindeki %2$s kanalına davet ediyor.</string>
+    <string name="invite_decline">Reddet</string>
     <string name="setting_bg_sound">Arka planda bildirim sesleri</string>
     <string name="setting_bg_sound_same">Heydrun\'ın ses düzeyinde</string>
     <string name="setting_bg_sound_android">Diğer uygulamalar gibi</string>

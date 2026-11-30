@@ -531,8 +531,14 @@
     <string name="setting_mention_in_view_desc">屏幕上对话中的提及和私信不会发通知。仍然播放其声音，如已开启也会振动，即使应用内声音已关闭。</string>
     <string name="setting_notify_while_open">使用 Heydrun 时</string>
     <string name="setting_notify_while_open_desc">Heydrun 打开时，其他对话中的提及和私信以及邀请也会通知你，并以 Heydrun 的音量播放声音。关闭：在你离开应用前只会听到声音。</string>
-    <string name="setting_invites_where_you_are">在你所在的对话中显示邀请</string>
-    <string name="setting_invites_where_you_are_desc">频道邀请也会显示在屏幕上的对话中，就像 HexChat 和 irssi 在你所在的窗口中显示一样，而不仅是在服务器缓冲区。</string>
+    <string name="setting_invites_where_you_are">邀请的显示位置</string>
+    <string name="setting_invites_where_you_are_desc">频道邀请总是显示在服务器缓冲区。也可以像 HexChat 和 irssi 在当前窗口中显示那样显示在当前缓冲区，或显示在其网络的所有缓冲区。</string>
+    <string name="notif_group_invites">邀请</string>
+    <string name="setting_ask_invites">询问是否加入</string>
+    <string name="setting_ask_invites_desc">Heydrun 打开时，邀请会询问是否加入，提供“加入”和“拒绝”。拒绝只是关闭它：IRC 不会告知邀请你的人。</string>
+    <string name="invite_prompt_title">%1$s 的邀请</string>
+    <string name="invite_prompt_body">%1$s 邀请你加入 %3$s 上的 %2$s。</string>
+    <string name="invite_decline">拒绝</string>
     <string name="setting_bg_sound">后台通知声音</string>
     <string name="setting_bg_sound_same">使用 Heydrun 的音量</string>
     <string name="setting_bg_sound_android">与其他应用相同</string>

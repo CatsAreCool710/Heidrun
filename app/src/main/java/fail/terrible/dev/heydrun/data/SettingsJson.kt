@@ -221,7 +221,13 @@ internal object SettingsJson {
                 appSoundsEnabled = o.optBoolean("appSoundsEnabled", false),
                 appSoundsInBackground = o.optBoolean("appSoundsInBackground", false),
                 capsLockCheck = o.optBoolean("capsLockCheck", true),
-                showInvitesWhereYouAre = o.optBoolean("showInvitesWhereYouAre", true),
+                // Once a switch for the buffer you're in.
+                invitesShown = runCatching { fail.terrible.dev.heydrun.ShownWhere.valueOf(o.optString("invitesShown")) }
+                    .getOrElse {
+                        if (o.optBoolean("showInvitesWhereYouAre", true)) fail.terrible.dev.heydrun.ShownWhere.HERE
+                        else fail.terrible.dev.heydrun.ShownWhere.SERVER
+                    },
+                askInvites = o.optBoolean("askInvites", false),
                 npAnnounceAfterSec = o.optInt("npAnnounceAfterSec", 30),
                 npAnnounceEveryMin = o.optInt("npAnnounceEveryMin", 3),
                 showServerTime = o.optBoolean("showServerTime", false),
@@ -479,7 +485,8 @@ internal object SettingsJson {
         o.put("bufferSounds", s.bufferSounds.name)
         o.put("speechBuffers", s.speechBuffers.name)
         o.put("capsLockCheck", s.capsLockCheck)
-        o.put("showInvitesWhereYouAre", s.showInvitesWhereYouAre)
+        o.put("invitesShown", s.invitesShown.name)
+        o.put("askInvites", s.askInvites)
         o.put("npAnnounceAfterSec", s.npAnnounceAfterSec)
         o.put("npAnnounceEveryMin", s.npAnnounceEveryMin)
         o.put("showServerTime", s.showServerTime)

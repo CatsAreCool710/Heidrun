@@ -531,8 +531,14 @@
     <string name="setting_mention_in_view_desc">Згадки та особисті повідомлення в розмові на екрані не дають сповіщень. Усе одно відтворювати їхній звук і вібрувати, якщо це ввімкнено, навіть коли звуки в застосунку вимкнено.</string>
     <string name="setting_notify_while_open">Під час роботи з Heydrun</string>
     <string name="setting_notify_while_open_desc">Згадки та особисті повідомлення в інших розмовах, а також запрошення сповіщають і при відкритому Heydrun, зі звуком на гучності Heydrun. Вимк.: доки ви не вийдете із застосунку, чути лише їхній звук.</string>
-    <string name="setting_invites_where_you_are">Показувати запрошення в розмові, де ви є</string>
-    <string name="setting_invites_where_you_are_desc">Запрошення до каналу з\'являється і в розмові на екрані, як HexChat та irssi показують його у вікні, де ви є, а не лише в буфері сервера.</string>
+    <string name="setting_invites_where_you_are">Де показувати запрошення</string>
+    <string name="setting_invites_where_you_are_desc">Запрошення на канал завжди показується в буфері сервера. Його можна показувати й у буфері, де ви зараз, як HexChat та irssi показують його в поточному вікні, або в усіх буферах його мережі.</string>
+    <string name="notif_group_invites">Запрошення</string>
+    <string name="setting_ask_invites">Питати про вхід</string>
+    <string name="setting_ask_invites_desc">Поки Heydrun відкрито, запрошення питає, чи увійти, з кнопками «Увійти» та «Відхилити». Відхилення лише закриває його: IRC не повідомляє того, хто запросив.</string>
+    <string name="invite_prompt_title">Запрошення до %1$s</string>
+    <string name="invite_prompt_body">%1$s запрошує вас до %2$s у %3$s.</string>
+    <string name="invite_decline">Відхилити</string>
     <string name="setting_bg_sound">Звуки сповіщень у фоні</string>
     <string name="setting_bg_sound_same">На гучності Heydrun</string>
     <string name="setting_bg_sound_android">Як інші застосунки</string>

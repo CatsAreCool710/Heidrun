@@ -143,4 +143,11 @@ class SettingsRoundTripTest {
         assertEquals(d, SettingsJson.parseSettings(null))
         assertTrue(fields.isNotEmpty())
     }
+
+    @Test
+    fun theOldInviteSwitchCarriesOver() {
+        assertEquals(ShownWhere.HERE, SettingsJson.parseSettings("""{"showInvitesWhereYouAre":true}""").invitesShown)
+        assertEquals(ShownWhere.SERVER, SettingsJson.parseSettings("""{"showInvitesWhereYouAre":false}""").invitesShown)
+        assertEquals(ShownWhere.EVERYWHERE, SettingsJson.parseSettings("""{"invitesShown":"EVERYWHERE","showInvitesWhereYouAre":false}""").invitesShown)
+    }
 }

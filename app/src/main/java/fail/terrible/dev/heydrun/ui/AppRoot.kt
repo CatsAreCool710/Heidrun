@@ -74,6 +74,7 @@ import fail.terrible.dev.heydrun.acceptDcc
 import fail.terrible.dev.heydrun.acceptDccResume
 import fail.terrible.dev.heydrun.addZncNetwork
 import fail.terrible.dev.heydrun.addZncServer
+import fail.terrible.dev.heydrun.answerInvite
 import fail.terrible.dev.heydrun.answerZncLoad
 import fail.terrible.dev.heydrun.cancelIncomingDcc
 import fail.terrible.dev.heydrun.cancelOutgoingDcc
@@ -861,6 +862,19 @@ fun AppRoot(
             // What else happens once it's loaded, so agreeing covers it.
             if (p.module == "push" && p.forAccount) Text(stringResource(R.string.znc_load_push_user_copies))
             CheckRow(stringResource(R.string.znc_load_dont_ask), dontAsk, { dontAsk = it })
+        }
+    }
+
+    // An invite, with Ask to join on: Join, or Decline, which only closes it.
+    state.invitePrompts.firstOrNull()?.let { p ->
+        val netName = state.networks.firstOrNull { it.id == p.netId }?.name?.takeIf { it.isNotBlank() } ?: p.netId
+        KitDialog(
+            title = stringResource(R.string.invite_prompt_title, p.channel),
+            onDismiss = { vm.answerInvite(false) },
+            confirm = DialogAction(stringResource(R.string.list_join_button), onClick = { vm.answerInvite(true) }),
+            dismissLabel = stringResource(R.string.invite_decline),
+        ) {
+            Text(stringResource(R.string.invite_prompt_body, p.from, p.channel, netName))
         }
     }
 

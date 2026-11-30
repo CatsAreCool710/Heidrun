@@ -21,6 +21,7 @@ package fail.terrible.dev.heydrun
 
 import androidx.core.app.NotificationCompat
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 /**
@@ -153,6 +154,26 @@ fun IrcViewModel.sojuClientCertCommand(netId: String, arg: String) {
 fun IrcViewModel.joinFromNotification(netId: String, channel: String) {
     // A channel name only: one word, starting with a channel prefix.
     if (channel.isBlank() || channel.any { it.isWhitespace() || it == ',' } || channel.first() !in "#&!+") return
+    dropInvitePrompt(netId, channel)
     runCatching { notifier.cancelAlert(AlertEvent.INVITED, netId, channel) }
     sendInput("/join $channel", bufKey(netId, "*server*"))
 }
+
+/** The invite prompt's answer: join, or only close it, as IRC has no way to decline. */
+fun IrcViewModel.answerInvite(join: Boolean) {
+    val p = _state.value.invitePrompts.firstOrNull() ?: return
+    dropInvitePrompt(p.netId, p.channel)
+    if (join) joinFromNotification(p.netId, p.channel)
+    else runCatching { notifier.cancelAlert(AlertEvent.INVITED, p.netId, p.channel) }
+}
+
+/** Declined from its notification, so it doesn't ask again in the app. */
+fun IrcViewModel.declineInviteFromNotification(netId: String, channel: String) = dropInvitePrompt(netId, channel)
+
+private fun IrcViewModel.dropInvitePrompt(netId: String, channel: String) {
+    _state.update { s -> s.copy(invitePrompts = s.invitePrompts.filterNot { it.netId == netId && it.channel.equals(channel, ignoreCase = true) }) }
+}
+
+/** How old an invite may be and still ask to join: older, it was played back. */
+internal const val INVITE_PROMPT_WINDOW_MS = 60_000L
+

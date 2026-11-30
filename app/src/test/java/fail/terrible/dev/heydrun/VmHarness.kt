@@ -93,6 +93,15 @@ internal class VmHarness(
         return all.drop(speechSeen).also { speechSeen = all.size }
     }
 
+    /**
+     * The first line the app has sent that matches [pred], once it has, without taking it. The
+     * main looper runs meanwhile, as what the app sends often starts there.
+     */
+    fun sent(pred: (String) -> Boolean): String {
+        waitFor { server.pending().any(pred) }
+        return server.pending().first(pred)
+    }
+
     /** Opens [name] on screen, as tapping it would. */
     fun look(name: String) {
         val key = vm.bufKey(netId, name)

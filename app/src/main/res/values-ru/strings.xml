@@ -531,8 +531,14 @@
     <string name="setting_mention_in_view_desc">Упоминания и личные сообщения в разговоре на экране не дают уведомлений. Всё равно проигрывать их звук и вибрировать, если это включено, даже при выключенных звуках в приложении.</string>
     <string name="setting_notify_while_open">Во время работы с Heydrun</string>
     <string name="setting_notify_while_open_desc">Упоминания и личные сообщения в других разговорах, а также приглашения приходят уведомлениями и при открытом Heydrun, со звуком на громкости Heydrun. Выкл.: пока вы не выйдете из приложения, слышен только их звук.</string>
-    <string name="setting_invites_where_you_are">Показывать приглашения в разговоре, где вы находитесь</string>
-    <string name="setting_invites_where_you_are_desc">Приглашение в канал появляется и в разговоре на экране, как HexChat и irssi показывают его в окне, где вы находитесь, а не только в буфере сервера.</string>
+    <string name="setting_invites_where_you_are">Где показывать приглашения</string>
+    <string name="setting_invites_where_you_are_desc">Приглашение на канал всегда показывается в буфере сервера. Его можно показывать и в буфере, в котором вы находитесь, как HexChat и irssi показывают его в текущем окне, или во всех буферах его сети.</string>
+    <string name="notif_group_invites">Приглашения</string>
+    <string name="setting_ask_invites">Спрашивать о входе</string>
+    <string name="setting_ask_invites_desc">Пока Heydrun открыт, приглашение спрашивает, войти ли, с кнопками «Войти» и «Отклонить». Отклонение только закрывает его: IRC не сообщает пригласившему.</string>
+    <string name="invite_prompt_title">Приглашение в %1$s</string>
+    <string name="invite_prompt_body">%1$s приглашает вас в %2$s на %3$s.</string>
+    <string name="invite_decline">Отклонить</string>
     <string name="setting_bg_sound">Звуки уведомлений в фоне</string>
     <string name="setting_bg_sound_same">На громкости Heydrun</string>
     <string name="setting_bg_sound_android">Как другие приложения</string>

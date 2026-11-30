@@ -531,8 +531,14 @@
     <string name="setting_mention_in_view_desc">Wzmianki i prywatne wiadomości w rozmowie na ekranie nie dają powiadomienia. Mimo to odtwarzaj ich dźwięk i wibruj, jeśli to włączone, nawet gdy dźwięki w aplikacji są wyłączone.</string>
     <string name="setting_notify_while_open">Podczas korzystania z Heydrun</string>
     <string name="setting_notify_while_open_desc">Wzmianki i prywatne wiadomości w innych rozmowach oraz zaproszenia powiadamiają cię także przy otwartym Heydrun, z dźwiękiem w głośności Heydrun. Wyłączone: do wyjścia z aplikacji słyszysz tylko ich dźwięk.</string>
-    <string name="setting_invites_where_you_are">Pokazuj zaproszenia w rozmowie, w której jesteś</string>
-    <string name="setting_invites_where_you_are_desc">Zaproszenie na kanał pojawia się też w rozmowie na ekranie, tak jak HexChat i irssi pokazują je w oknie, w którym jesteś, a nie tylko w buforze serwera.</string>
+    <string name="setting_invites_where_you_are">Gdzie pojawiają się zaproszenia</string>
+    <string name="setting_invites_where_you_are_desc">Zaproszenie na kanał zawsze pojawia się w buforze serwera. Może pojawić się także w buforze, w którym jesteś, tak jak HexChat i irssi pokazują je w bieżącym oknie, albo w każdym buforze jego sieci.</string>
+    <string name="notif_group_invites">Zaproszenia</string>
+    <string name="setting_ask_invites">Pytaj o dołączenie</string>
+    <string name="setting_ask_invites_desc">Gdy Heydrun jest otwarty, zaproszenie pyta, czy dołączyć, z przyciskami Dołącz i Odrzuć. Odrzucenie tylko je zamyka: IRC nie informuje zapraszającego.</string>
+    <string name="invite_prompt_title">Zaproszenie na %1$s</string>
+    <string name="invite_prompt_body">%1$s zaprasza cię na %2$s w %3$s.</string>
+    <string name="invite_decline">Odrzuć</string>
     <string name="setting_bg_sound">Dźwięki powiadomień w tle</string>
     <string name="setting_bg_sound_same">W głośności Heydrun</string>
     <string name="setting_bg_sound_android">Jak inne aplikacje</string>

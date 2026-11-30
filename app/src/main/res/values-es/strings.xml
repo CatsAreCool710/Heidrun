@@ -531,8 +531,14 @@
     <string name="setting_mention_in_view_desc">Las menciones y los mensajes privados de la conversación en pantalla no te notifican. Reproduce su sonido igualmente, y vibra si está activado, aunque los sonidos en la app estén desactivados.</string>
     <string name="setting_notify_while_open">Mientras usas Heydrun</string>
     <string name="setting_notify_while_open_desc">Las menciones y los mensajes privados de otras conversaciones, y las invitaciones, te avisan también con Heydrun abierto, con su sonido al volumen de Heydrun. Desactivado: solo oyes su sonido hasta que sales de la app.</string>
-    <string name="setting_invites_where_you_are">Mostrar las invitaciones en la conversación en la que estás</string>
-    <string name="setting_invites_where_you_are_desc">Una invitación a un canal aparece también en la conversación en pantalla, como HexChat e irssi la muestran en la ventana en la que estás, no solo en el búfer del servidor.</string>
+    <string name="setting_invites_where_you_are">Dónde aparecen las invitaciones</string>
+    <string name="setting_invites_where_you_are_desc">Una invitación a un canal siempre aparece en el búfer del servidor. También puede aparecer en el búfer en el que estás, como HexChat e irssi la muestran en la ventana en la que estás, o en todos los búferes de su red.</string>
+    <string name="notif_group_invites">Invitaciones</string>
+    <string name="setting_ask_invites">Preguntar si unirse</string>
+    <string name="setting_ask_invites_desc">Mientras Heydrun está abierto, una invitación pregunta si unirte, con Unirse y Rechazar. Rechazar solo la cierra: IRC no se lo dice a quien te invitó.</string>
+    <string name="invite_prompt_title">Invitación a %1$s</string>
+    <string name="invite_prompt_body">%1$s te invita a %2$s en %3$s.</string>
+    <string name="invite_decline">Rechazar</string>
     <string name="setting_bg_sound">Sonidos de notificación en segundo plano</string>
     <string name="setting_bg_sound_same">Al volumen de Heydrun</string>
     <string name="setting_bg_sound_android">Como otras apps</string>

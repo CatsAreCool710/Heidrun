@@ -531,8 +531,14 @@
     <string name="setting_mention_in_view_desc">Le menzioni e i messaggi privati nella conversazione sullo schermo non ti avvisano. Riproduci comunque il loro suono, e vibra se attivo, anche con i suoni nell\'app disattivati.</string>
     <string name="setting_notify_while_open">Mentre usi Heydrun</string>
     <string name="setting_notify_while_open_desc">Le menzioni e i messaggi privati delle altre conversazioni, e gli inviti, ti avvisano anche con Heydrun aperto, con il loro suono al volume di Heydrun. Disattivo: senti solo il loro suono finché non esci dall\'app.</string>
-    <string name="setting_invites_where_you_are">Mostra gli inviti nella conversazione in cui sei</string>
-    <string name="setting_invites_where_you_are_desc">Un invito in un canale compare anche nella conversazione sullo schermo, come HexChat e irssi lo mostrano nella finestra in cui sei, non solo nel buffer del server.</string>
+    <string name="setting_invites_where_you_are">Dove compaiono gli inviti</string>
+    <string name="setting_invites_where_you_are_desc">Un invito a un canale compare sempre nel buffer del server. Può comparire anche nel buffer in cui sei, come HexChat e irssi lo mostrano nella finestra in cui sei, o in ogni buffer della sua rete.</string>
+    <string name="notif_group_invites">Inviti</string>
+    <string name="setting_ask_invites">Chiedi se entrare</string>
+    <string name="setting_ask_invites_desc">Mentre Heydrun è aperto, un invito chiede se entrare, con Entra e Rifiuta. Rifiutare lo chiude soltanto: IRC non lo dice a chi ti ha invitato.</string>
+    <string name="invite_prompt_title">Invito a %1$s</string>
+    <string name="invite_prompt_body">%1$s ti invita in %2$s su %3$s.</string>
+    <string name="invite_decline">Rifiuta</string>
     <string name="setting_bg_sound">Suoni delle notifiche in background</string>
     <string name="setting_bg_sound_same">Al volume di Heydrun</string>
     <string name="setting_bg_sound_android">Come le altre app</string>

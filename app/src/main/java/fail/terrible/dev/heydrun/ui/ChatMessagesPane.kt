@@ -434,8 +434,17 @@ internal fun ChatMessagesPane(
                     // A day heading where the day changes from the message before (older).
                     val itemTime = item.firstTimeMs()
                     val olderTime = displayItems.getOrNull(displayIdx + 1)?.firstTimeMs()
-                    if (itemTime != null && (olderTime == null || !sameDay(itemTime, olderTime))) {
-                        DayHeader(itemTime)
+                    if (itemTime != null && (olderTime == null || !sameDay(itemTime, olderTime)) &&
+                        state.settings.dayChange != fail.terrible.dev.heydrun.DayChange.OFF) {
+                        // irssi's line has the time in front as the chat shows it, as irssi prints it.
+                        val irssi = state.settings.dayChange == fail.terrible.dev.heydrun.DayChange.IRSSI
+                        val stamp = if (irssi && state.settings.showTimestamps) {
+                            val style = state.settings.timestampStyle
+                            val midnight = java.time.Instant.ofEpochMilli(itemTime).atZone(java.time.ZoneId.systemDefault()).toLocalDate()
+                                .atStartOfDay(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli()
+                            "${style.open}${timeFmt.format(Date(midnight))}${style.close} "
+                        } else ""
+                        DayHeader(itemTime, irssi = irssi, stamp = stamp)
                     }
                     if (displayIdx == unreadDisplayIdx) {
                         UnreadSeparator(buf?.unread ?: 0)

@@ -285,6 +285,17 @@ if (s.showTimestamps) item(key = "set_26") {
         }
     }
 }
+item(key = "day_change") {
+    ChoicePicker(
+        label = stringResource(R.string.setting_day_change),
+        choices = listOf(
+            fail.terrible.dev.heydrun.DayChange.HEADING to stringResource(R.string.day_change_heading),
+            fail.terrible.dev.heydrun.DayChange.IRSSI to stringResource(R.string.day_change_irssi),
+            fail.terrible.dev.heydrun.DayChange.OFF to stringResource(R.string.day_change_off),
+        ),
+        current = s.dayChange,
+    ) { v -> onUpdate { copy(dayChange = v) } }
+}
 if (s.showTimestamps) item(key = "set_27") { TimestampStylePicker(s.timestampStyle) { v -> onUpdate { copy(timestampStyle = v) } } }
 if (s.showTimestamps) item(key = "set_28") {
     var showPicker by remember { mutableStateOf(false) }

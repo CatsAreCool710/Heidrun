@@ -683,6 +683,9 @@
     <string name="setting_log_events">Belépések, kilépések, távozások naplózása</string>
     <string name="setting_log_events_desc">Alapból be. A nick- és módváltásokkal, a belépéskori témával és a CTCP-kkel.</string>
     <string name="setting_log_formatting">Színek és formázás megtartása</string>
+    <string name="setting_log_day_changed">Napváltás sorok a naplókban</string>
+    <string name="setting_log_day_changed_desc">Alapból be. A naponta nem bontott fájl megkapja az irssi „--- Day changed Mon Nov 30 2026” sorát, amikor egy új nap első sora íródik.</string>
+    <string name="log_day_changed_daily">Minden napnak saját fájlja van.</string>
     <string name="setting_log_formatting_desc">Alapból ki: a naplók egyszerű szövegek. Bekapcsolva az IRC szín- és félkövér kódjai megmaradnak, ahogy az irssi is megtarthatja, egy megjelenítő számára.</string>
     <string name="setting_log_split">Új naplófájl</string>
     <string name="log_split_none">Beszélgetésenként egy</string>
@@ -2568,6 +2571,11 @@
          colour swatch, so they are translated, not fixed glyphs. -->
     <string name="chat_unread_divider">"  olvasatlan  "</string>
     <string name="chat_day_today">Ma</string>
+    <string name="chat_day_changed">Új nap: %1$s</string>
+    <string name="setting_day_change">Napváltások</string>
+    <string name="day_change_heading">Címsor: Ma, Tegnap vagy a dátum</string>
+    <string name="day_change_irssi">Ahogy az irssi: Új nap: 2026. nov. 30.</string>
+    <string name="day_change_off">Nem jelenik meg</string>
     <string name="chat_day_yesterday">Tegnap</string>
     <string name="chat_fmt_bold">F</string>
     <string name="chat_fmt_italic">D</string>

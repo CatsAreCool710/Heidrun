@@ -311,9 +311,12 @@ internal fun UnreadSeparator(count: Int = 0) {
  * navigation then moves through the backlog a day at a time.
  */
 @Composable
-internal fun DayHeader(timeMs: Long) {
+internal fun DayHeader(timeMs: Long, irssi: Boolean = false, stamp: String = "") {
     val ctx = androidx.compose.ui.platform.LocalContext.current
     val label = when {
+        // As irssi writes it, "Day changed to 30 Nov 2026", in this language's words.
+        irssi -> stamp + stringResource(R.string.chat_day_changed, java.time.Instant.ofEpochMilli(timeMs).atZone(java.time.ZoneId.systemDefault())
+            .format(java.time.format.DateTimeFormatter.ofPattern("d MMM yyyy", java.util.Locale.getDefault())))
         android.text.format.DateUtils.isToday(timeMs) -> stringResource(R.string.chat_day_today)
         android.text.format.DateUtils.isToday(timeMs + android.text.format.DateUtils.DAY_IN_MILLIS) -> stringResource(R.string.chat_day_yesterday)
         else -> android.text.format.DateUtils.formatDateTime(

@@ -683,6 +683,9 @@
     <string name="setting_log_events">입장, 퇴장, 종료 기록</string>
     <string name="setting_log_events_desc">기본은 켜짐. 닉과 모드 변경, 입장 시 주제, CTCP도 포함.</string>
     <string name="setting_log_formatting">색과 서식 유지</string>
+    <string name="setting_log_day_changed">로그에 날짜 변경 줄</string>
+    <string name="setting_log_day_changed_desc">기본은 켜짐. 날짜별로 나누지 않은 파일에는 새 날의 첫 줄을 쓸 때 irssi의 \"--- Day changed Mon Nov 30 2026\"이 들어갑니다.</string>
+    <string name="log_day_changed_daily">날마다 자체 파일이 있습니다.</string>
     <string name="setting_log_formatting_desc">기본은 꺼짐으로 로그는 일반 텍스트입니다. 켜면 irssi처럼 IRC 색과 굵게 코드를 남겨, 이를 표시하는 뷰어에서 볼 수 있습니다.</string>
     <string name="setting_log_split">새 로그 파일</string>
     <string name="log_split_none">대화마다 하나</string>
@@ -2568,6 +2571,11 @@
          colour swatch, so they are translated, not fixed glyphs. -->
     <string name="chat_unread_divider">"  읽지 않음  "</string>
     <string name="chat_day_today">오늘</string>
+    <string name="chat_day_changed">날짜 변경: %1$s</string>
+    <string name="setting_day_change">날짜 변경</string>
+    <string name="day_change_heading">제목: 오늘, 어제 또는 날짜</string>
+    <string name="day_change_irssi">irssi처럼: 날짜 변경: 2026년 11월 30일</string>
+    <string name="day_change_off">표시 안 함</string>
     <string name="chat_day_yesterday">어제</string>
     <string name="chat_fmt_bold">굵게</string>
     <string name="chat_fmt_italic">기울임</string>

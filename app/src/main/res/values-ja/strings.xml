@@ -683,6 +683,9 @@
     <string name="setting_log_events">入室・退室・終了を記録</string>
     <string name="setting_log_events_desc">既定はオン。ニックやモードの変更、入室時のトピック、CTCP も含みます。</string>
     <string name="setting_log_formatting">色と書式を残す</string>
+    <string name="setting_log_day_changed">ログに日付変更行を入れる</string>
+    <string name="setting_log_day_changed_desc">既定はオン。日ごとに分けないファイルには、新しい日の最初の行の前に irssi の「--- Day changed Mon Nov 30 2026」が入ります。</string>
+    <string name="log_day_changed_daily">日ごとに別のファイルです。</string>
     <string name="setting_log_formatting_desc">既定はオフで、ログはプレーンテキストです。オンにすると irssi と同様に IRC の色や太字のコードを残し、表示できるビューアーで使えます。</string>
     <string name="setting_log_split">新しいログファイル</string>
     <string name="log_split_none">会話ごとに 1 つ</string>
@@ -2568,6 +2571,11 @@
          colour swatch, so they are translated, not fixed glyphs. -->
     <string name="chat_unread_divider">"  未読  "</string>
     <string name="chat_day_today">今日</string>
+    <string name="chat_day_changed">日付が変わりました: %1$s</string>
+    <string name="setting_day_change">日付の変わり目</string>
+    <string name="day_change_heading">見出し: 今日、昨日、または日付</string>
+    <string name="day_change_irssi">irssi と同様: 日付が変わりました: 2026年11月30日</string>
+    <string name="day_change_off">表示しない</string>
     <string name="chat_day_yesterday">昨日</string>
     <string name="chat_fmt_bold">太字</string>
     <string name="chat_fmt_italic">斜体</string>

@@ -2622,6 +2622,8 @@ class IrcViewModel(
     internal val logLane = kotlinx.coroutines.Dispatchers.IO.limitedParallelism(1)
     /** The day the logs were last swept of lines past their days. */
     @Volatile internal var lastLogSweepDay: java.time.LocalDate? = null
+    /** The day each conversation's log was last written on, for its "Day changed" line; on [logLane]. */
+    internal val lastLoggedDay = HashMap<String, java.time.LocalDate>()
 
     /** When each nick's away status was last looked up for its nick sheet, by network and nick. */
     internal val nickAwayLookups: MutableMap<String, Long> = java.util.concurrent.ConcurrentHashMap()

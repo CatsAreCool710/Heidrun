@@ -273,6 +273,9 @@ enum class ShownWhere { SERVER, HERE, EVERYWHERE }
 /** A conversation with history kept and no buffer open: on [netId], named [network] while that's still here. */
 data class ClosedConversation(val netId: String, val buffer: String, val network: String?)
 
+/** How the chat marks a new day with a heading: Today, Yesterday or the date; irssi's "Day changed to" line; or not at all. */
+enum class DayChange { HEADING, IRSSI, OFF }
+
 /** How logs are split into files: one for each conversation, or a new one each day or month. */
 enum class LogSplit { NONE, DAY, MONTH }
 
@@ -344,6 +347,8 @@ data class UiSettings(
     val timestampFormat: String = "HH:mm:ss",
     /** Brackets drawn around the timestamp. */
     val timestampStyle: TimestampStyle = TimestampStyle.SQUARE,
+    /** How a new day is marked between the lines of a conversation. */
+    val dayChange: DayChange = DayChange.HEADING,
     /**
      * Show and read each line's time as the server stamped it, your own lines' from their echo,
      * Off by default: a live line shows when it arrived, by the phone's
@@ -621,6 +626,8 @@ data class UiSettings(
     val logQueries: Boolean = true,
     /** Colours, bold and the like are kept in the logs as IRC sends them, rather than taken out. */
     val logFormatting: Boolean = false,
+    /** A log file not split by day gets irssi's "--- Day changed" line as a new day starts. */
+    val logDayChanged: Boolean = true,
     val retentionDays: Int = 14,
     val logFolderUri: String? = null,
     val maxScrollbackLines: Int = 800,

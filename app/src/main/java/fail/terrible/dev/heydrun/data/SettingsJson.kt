@@ -22,6 +22,7 @@ package fail.terrible.dev.heydrun.data
 import fail.terrible.dev.heydrun.CapPrefs
 import fail.terrible.dev.heydrun.ChatFontStyle
 import fail.terrible.dev.heydrun.ClosedHistory
+import fail.terrible.dev.heydrun.DayChange
 import fail.terrible.dev.heydrun.LogSplit
 import fail.terrible.dev.heydrun.SaslConfig
 import fail.terrible.dev.heydrun.SaslMechanism
@@ -280,6 +281,8 @@ internal object SettingsJson {
                 logEvents = o.optBoolean("logEvents", true),
                 logQueries = o.optBoolean("logQueries", true),
                 logFormatting = o.optBoolean("logFormatting", false),
+                logDayChanged = o.optBoolean("logDayChanged", true),
+                dayChange = runCatching { DayChange.valueOf(o.optString("dayChange", "HEADING")) }.getOrDefault(DayChange.HEADING),
                 keepHistory = o.optBoolean("keepHistory", false),
                 historyDays = o.optInt("historyDays", 90),
                 historyEventsSooner = o.optBoolean("historyEventsSooner", false),
@@ -550,6 +553,8 @@ internal object SettingsJson {
         o.put("logEvents", s.logEvents)
         o.put("logQueries", s.logQueries)
         o.put("logFormatting", s.logFormatting)
+        o.put("logDayChanged", s.logDayChanged)
+        o.put("dayChange", s.dayChange.name)
         o.put("keepHistory", s.keepHistory)
         o.put("historyDays", s.historyDays)
         o.put("historyEventsSooner", s.historyEventsSooner)

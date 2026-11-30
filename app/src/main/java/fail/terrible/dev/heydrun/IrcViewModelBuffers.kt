@@ -1024,6 +1024,8 @@ internal fun IrcViewModel.statusLineFirstWords(): Set<String> {
 internal fun IrcViewModel.parseLogLineToUiMessage(line: String, fallbackTimeMs: Long): UiMessage? {
     val trimmed = line.trimEnd()
     if (trimmed.isBlank()) return null
+    // irssi's "--- Day changed" lines mark the file, not the conversation.
+    if (trimmed.startsWith(LOG_DAY_CHANGED)) return null
 
     var timeMs = fallbackTimeMs
     var body = trimmed
@@ -1880,7 +1882,9 @@ internal fun IrcViewModel.writeLogLine(
         lastLogSweepDay = today
         if (s.retentionDays > 0) scope.launch(logLane) { runCatching { logs.purgeOlderThan(s.retentionDays, logFolderUri) } }
     }
+    val dayLine = s.logDayChanged && s.logSplit != LogSplit.DAY
     scope.launch(logLane) {
+        if (dayLine) logDayChangedLine(bufferKey, netName, bufferName, ts, logFolderUri)
         val err = runCatching {
             logs.append(netName, bufferName, logLine, logFolderUri)
         }.getOrElse { t -> t.message ?: t::class.java.simpleName }
@@ -1891,6 +1895,27 @@ internal fun IrcViewModel.writeLogLine(
                 append(serverKey(netId), from = null, text = "*** " + appContext.getString(R.string.vm_log_write_failed, bufferName, err), isLocal = true, doNotify = false)
             }
         }
+    }
+}
+
+/** How irssi starts the line that marks a new day in a log. */
+internal const val LOG_DAY_CHANGED = "--- Day changed "
+
+/**
+ * Before the first line of a new day in [bufferKey]'s log, irssi's "--- Day changed Mon Nov 30
+ * 2026". The day last written is read from the log the first time, then remembered. On [logLane].
+ */
+internal fun IrcViewModel.logDayChangedLine(bufferKey: String, netName: String, bufferName: String, ts: Long, logFolderUri: String?) {
+    val day = java.time.Instant.ofEpochMilli(ts).atZone(java.time.ZoneId.systemDefault()).toLocalDate()
+    val last = lastLoggedDay[bufferKey] ?: runCatching {
+        logs.readTail(netName, bufferName, 1, logFolderUri).lastOrNull()?.let { logLineTimeMs(it) }
+            ?.let { java.time.Instant.ofEpochMilli(it).atZone(java.time.ZoneId.systemDefault()).toLocalDate() }
+    }.getOrNull()
+    lastLoggedDay[bufferKey] = day
+    if (last != null && day.isAfter(last)) {
+        // In English, as irssi writes it.
+        val text = LOG_DAY_CHANGED + day.format(java.time.format.DateTimeFormatter.ofPattern("EEE MMM dd yyyy", java.util.Locale.US))
+        runCatching { logs.append(netName, bufferName, text, logFolderUri) }
     }
 }
 

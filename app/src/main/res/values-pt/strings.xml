@@ -683,6 +683,9 @@
     <string name="setting_log_events">Registar entradas, saídas e desconexões</string>
     <string name="setting_log_events_desc">Ativado por padrão. Com mudanças de nick e modo, o tópico ao entrar e os CTCP.</string>
     <string name="setting_log_formatting">Manter cores e formatação</string>
+    <string name="setting_log_day_changed">Linhas de mudança de dia nos registos</string>
+    <string name="setting_log_day_changed_desc">Ativado por padrão. Um ficheiro não dividido por dia recebe a linha do irssi «--- Day changed Mon Nov 30 2026» na primeira linha de um novo dia.</string>
+    <string name="log_day_changed_daily">Cada dia tem o seu próprio ficheiro.</string>
     <string name="setting_log_formatting_desc">Desativado por padrão: os registos são texto simples. Ativado, os códigos de cor e negrito do IRC ficam, como o irssi pode guardar, para um visualizador que os mostre.</string>
     <string name="setting_log_split">Novo ficheiro de registo</string>
     <string name="log_split_none">Um por conversa</string>
@@ -2568,6 +2571,11 @@
          colour swatch, so they are translated, not fixed glyphs. -->
     <string name="chat_unread_divider">"  não lidas  "</string>
     <string name="chat_day_today">Hoje</string>
+    <string name="chat_day_changed">O dia mudou para %1$s</string>
+    <string name="setting_day_change">Mudanças de dia</string>
+    <string name="day_change_heading">Um título: Hoje, Ontem ou a data</string>
+    <string name="day_change_irssi">Como o irssi: O dia mudou para 30 nov 2026</string>
+    <string name="day_change_off">Não mostrado</string>
     <string name="chat_day_yesterday">Ontem</string>
     <string name="chat_fmt_bold">N</string>
     <string name="chat_fmt_italic">I</string>

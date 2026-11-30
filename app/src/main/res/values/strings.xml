@@ -683,6 +683,9 @@
     <string name="setting_log_events">Log joins, parts and quits</string>
     <string name="setting_log_events_desc">On by default. With nick and mode changes, the topic on joining and CTCPs.</string>
     <string name="setting_log_formatting">Keep colours and formatting</string>
+    <string name="setting_log_day_changed">Day changed lines in logs</string>
+    <string name="setting_log_day_changed_desc">On by default. A file not split by day gets irssi\'s \"--- Day changed Mon Nov 30 2026\" as a new day\'s first line is written.</string>
+    <string name="log_day_changed_daily">Each day has a file of its own.</string>
     <string name="setting_log_formatting_desc">Off by default: logs are plain text. On, IRC\'s colour and bold codes stay in, as irssi can keep them, for a viewer that shows them.</string>
     <string name="setting_log_split">New log file</string>
     <string name="log_split_none">One for each conversation</string>
@@ -2555,6 +2558,11 @@
          colour swatch, so they are translated, not fixed glyphs. -->
     <string name="chat_unread_divider">"  unread  "</string>
     <string name="chat_day_today">Today</string>
+    <string name="chat_day_changed">Day changed to %1$s</string>
+    <string name="setting_day_change">Day changes</string>
+    <string name="day_change_heading">A heading: Today, Yesterday or the date</string>
+    <string name="day_change_irssi">As irssi does: Day changed to 30 Nov 2026</string>
+    <string name="day_change_off">Not shown</string>
     <string name="chat_day_yesterday">Yesterday</string>
     <string name="chat_history_load_older">Load older messages</string>
     <string name="chat_history_loading">Loading older messages…</string>

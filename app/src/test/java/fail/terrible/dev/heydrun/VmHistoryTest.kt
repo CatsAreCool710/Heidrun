@@ -360,6 +360,23 @@ class VmHistoryTest : VmTest() {
     }
 
     @Test
+    fun aNewDayInALogGetsIrssisLineAndIsSkippedReadingBack() {
+        val h = app { copy(loggingEnabled = true) }
+        val yesterday = java.time.LocalDate.now().minusDays(1)
+        val dir = java.io.File(java.io.File(h.ctx.filesDir, "logs"), h.vm.logs.networkDirName("Test")).apply { mkdirs() }
+        java.io.File(dir, h.vm.logs.bufferFileName("#d")).writeText("$yesterday 10:00:00\t<bob> before\n")
+        h.join("#d", "bob")
+        h.hear(":bob!b@h PRIVMSG #d :after")
+        fun log() = h.suspending { withContext(h.vm.logLane) { h.vm.logs.readTail("Test", "#d", 10, null) } }
+        h.waitFor { log().any { "after" in it } }
+        val lines = log()
+        // After yesterday's last line and before today's first.
+        val day = lines.indexOfFirst { it.startsWith("--- Day changed ") }
+        assertTrue(lines.toString(), day == 1 && "before" in lines[0] && lines.drop(2).any { "after" in it })
+        assertEquals(null, h.vm.parseLogLineToUiMessage(lines[day], 0L))
+    }
+
+    @Test
     fun commandResultsAndTheServerBufferAreNotKept() {
         val h = app { copy(keepHistory = true) }
         h.hear(":srv NOTICE me :server says hi")

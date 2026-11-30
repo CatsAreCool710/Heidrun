@@ -103,6 +103,12 @@ if (s.loggingEnabled) {
     item(key = "log_formatting") {
         SettingToggle(stringResource(R.string.setting_log_formatting), s.logFormatting, description = stringResource(R.string.setting_log_formatting_desc)) { onUpdate { copy(logFormatting = !logFormatting) } }
     }
+    item(key = "log_day_changed") {
+        SettingToggle(stringResource(R.string.setting_log_day_changed), s.logDayChanged, description = stringResource(R.string.setting_log_day_changed_desc),
+            disabledReason = if (s.logSplit == LogSplit.DAY) stringResource(R.string.log_day_changed_daily) else null) {
+            onUpdate { copy(logDayChanged = !logDayChanged) }
+        }
+    }
     item(key = "log_split") {
         ChoicePicker(
             label = stringResource(R.string.setting_log_split),

@@ -2155,7 +2155,7 @@
     <string name="clear_named">Borrar %1$s</string>
     <string name="cancel_named">Cancelar %1$s</string>
     <string name="add">Añadir</string>
-    <string name="about_logo_desc">Logotipo de Heydrun: una mariposa morfo azul en un bocadillo lavanda sobre morado oscuro. Sus alas superiores azules son dos bocadillos, el izquierdo con la letra h en braille; sus alas inferiores redondas, rosa y morado, tienen radios como ruedas; sus antenas emiten ondas de sonido; y una rosa roja forma la cola del bocadillo grande.</string>
+    <string name="about_logo_desc">Logotipo de Heydrun: una mariposa morfo azul en un bocadillo lavanda sobre morado oscuro. Sus alas superiores azules son dos bocadillos, el izquierdo con la letra h en braille; sus alas inferiores redondas y azules tienen radios como ruedas; sus antenas emiten ondas de sonido; y una rosa roja forma la cola del bocadillo grande.</string>
     <string name="netedit_port_range">El puerto debe estar entre 1 y 65535</string>
     <string name="netedit_sasl_external">EXTERNAL (certificado de cliente)</string>
     <string name="netedit_sasl_ecdsa">Clave ECDSA (ECDSA-NIST256P-CHALLENGE)</string>

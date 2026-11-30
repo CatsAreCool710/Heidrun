@@ -395,7 +395,7 @@ HOME = """<!doctype html>
 </header>
 <main id="content" tabindex="-1">
 <h1>Heydrun</h1>
-<p class="logo"><img src="logo.png" width="192" height="192" alt="Heydrun&#39;s logo: a blue morpho butterfly in a lavender speech bubble on deep purple. Its blue upper wings are two speech bubbles, the left one with the braille letter h; its round pink and purple lower wings have spokes like wheels; its antennae send out sound waves; and a red rose makes the big bubble&#39;s tail."></p>
+<p class="logo"><img src="logo.png" width="192" height="192" alt="Heydrun&#39;s logo: a blue morpho butterfly in a lavender speech bubble on deep purple. Its blue upper wings are two speech bubbles, the left one with the braille letter h; its round blue lower wings have spokes like wheels; its antennae send out sound waves; and a red rose makes the big bubble&#39;s tail."></p>
 <p>Heydrun is a free and open source IRC client for Android, built first for screen reader and braille
 users. It talks, plays sounds, vibrates, and has a setting for nearly everything, which you can also
 change by typing. It is based on <a href="https://github.com/boxlabss/HexDroid">HexDroid</a> by boxlabs,

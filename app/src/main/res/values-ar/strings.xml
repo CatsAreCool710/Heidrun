@@ -2155,7 +2155,7 @@
     <string name="clear_named">مسح %1$s</string>
     <string name="cancel_named">إلغاء %1$s</string>
     <string name="add">إضافة</string>
-    <string name="about_logo_desc">شعار Heydrun: فراشة مورفو زرقاء في فقاعة كلام بلون الخزامى على أرجواني داكن. جناحاها العلويان الأزرقان فقاعتا كلام، في اليسرى حرف h بطريقة برايل؛ وجناحاها السفليان المستديران بالوردي والأرجواني فيهما أشعة كالعجلات؛ وقرناها يرسلان موجات صوت؛ ووردة حمراء تصنع ذيل الفقاعة الكبيرة.</string>
+    <string name="about_logo_desc">شعار Heydrun: فراشة مورفو زرقاء في فقاعة كلام بلون الخزامى على أرجواني داكن. جناحاها العلويان الأزرقان فقاعتا كلام، في اليسرى حرف h بطريقة برايل؛ وجناحاها السفليان المستديران الأزرقان فيهما أشعة كالعجلات؛ وقرناها يرسلان موجات صوت؛ ووردة حمراء تصنع ذيل الفقاعة الكبيرة.</string>
     <string name="netedit_port_range">يجب أن يكون المنفذ بين 1 و 65535</string>
     <string name="netedit_sasl_external">‏EXTERNAL (شهادة العميل)</string>
     <string name="netedit_sasl_ecdsa">مفتاح ECDSA ‏(ECDSA-NIST256P-CHALLENGE)</string>

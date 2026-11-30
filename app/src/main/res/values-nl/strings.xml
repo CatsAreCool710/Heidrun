@@ -2155,7 +2155,7 @@
     <string name="clear_named">%1$s wissen</string>
     <string name="cancel_named">%1$s annuleren</string>
     <string name="add">Toevoegen</string>
-    <string name="about_logo_desc">Logo van Heydrun: een blauwe morphovlinder in een lavendelkleurig tekstballonnetje op diep paars. De blauwe bovenvleugels zijn twee tekstballonnetjes, de linker met de brailleletter h; de ronde roze en paarse ondervleugels hebben spaken als wielen; de voelsprieten zenden geluidsgolven uit; en een rode roos vormt de punt van het grote ballonnetje.</string>
+    <string name="about_logo_desc">Logo van Heydrun: een blauwe morphovlinder in een lavendelkleurig tekstballonnetje op diep paars. De blauwe bovenvleugels zijn twee tekstballonnetjes, de linker met de brailleletter h; de ronde blauwe ondervleugels hebben spaken als wielen; de voelsprieten zenden geluidsgolven uit; en een rode roos vormt de punt van het grote ballonnetje.</string>
     <string name="netedit_port_range">De poort moet tussen 1 en 65535 liggen</string>
     <string name="netedit_sasl_external">EXTERNAL (clientcertificaat)</string>
     <string name="netedit_sasl_ecdsa">ECDSA-sleutel (ECDSA-NIST256P-CHALLENGE)</string>

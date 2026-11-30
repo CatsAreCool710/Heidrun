@@ -5,12 +5,12 @@
       <stop offset="1" stop-color="#55CCFF"/>
     </linearGradient>
     <radialGradient id="lowL" cx="47.5" cy="61" r="8" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#8E44D9"/>
-      <stop offset="1" stop-color="#FF6FB8"/>
+      <stop offset="0" stop-color="#1B2F9E"/>
+      <stop offset="1" stop-color="#55CCFF"/>
     </radialGradient>
     <radialGradient id="lowR" cx="60.5" cy="61" r="8" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#8E44D9"/>
-      <stop offset="1" stop-color="#FF6FB8"/>
+      <stop offset="0" stop-color="#1B2F9E"/>
+      <stop offset="1" stop-color="#55CCFF"/>
     </radialGradient>
     <!-- One speech-bubble wing, its tail at the lower right -->
     <path id="bwing" d="M0,-8.5 C7.5,-8.5 12,-4.8 12,0 C12,1 11.8,1.8 11.5,2.6 L14.5,4.5 L9.4,5.8 C7,7.7 3.8,8.7 0,8.7 C-7.5,8.7 -12,4.8 -12,0 C-12,-4.8 -7.5,-8.5 0,-8.5 Z"/>
@@ -45,8 +45,8 @@
   <circle cx="40" cy="45" r="1.2" fill="#FFFFFF"/>
   <circle cx="72" cy="41" r="1.2" fill="#FFFFFF"/>
   <!-- Lower wings: round, pink to purple, with spokes like wheels -->
-  <circle cx="47.5" cy="61" r="7.5" fill="url(#lowL)" stroke="#5B1E8C" stroke-width="0.8"/>
-  <circle cx="60.5" cy="61" r="7.5" fill="url(#lowR)" stroke="#5B1E8C" stroke-width="0.8"/>
+  <circle cx="47.5" cy="61" r="7.5" fill="url(#lowL)" stroke="#0E1740" stroke-width="0.8"/>
+  <circle cx="60.5" cy="61" r="7.5" fill="url(#lowR)" stroke="#0E1740" stroke-width="0.8"/>
   <g stroke="#FFD3EC" stroke-width="0.6" stroke-linecap="round" opacity="0.85">
     <path d="M47.5,61 L47.5,54.2 M47.5,61 L53.9,58.9 M47.5,61 L51.5,66.5 M47.5,61 L43.5,66.5 M47.5,61 L41.1,58.9"/>
     <path d="M60.5,61 L60.5,54.2 M60.5,61 L66.9,58.9 M60.5,61 L64.5,66.5 M60.5,61 L56.5,66.5 M60.5,61 L54.1,58.9"/>

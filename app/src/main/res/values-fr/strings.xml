@@ -2155,7 +2155,7 @@
     <string name="clear_named">Effacer %1$s</string>
     <string name="cancel_named">Annuler %1$s</string>
     <string name="add">Ajouter</string>
-    <string name="about_logo_desc">Logo de Heydrun : un papillon morpho bleu dans une bulle de dialogue lavande sur fond violet profond. Ses ailes supérieures bleues sont deux bulles, la gauche portant la lettre h en braille ; ses ailes inférieures rondes, roses et violettes, ont des rayons comme des roues ; ses antennes émettent des ondes sonores ; et une rose rouge forme la pointe de la grande bulle.</string>
+    <string name="about_logo_desc">Logo de Heydrun : un papillon morpho bleu dans une bulle de dialogue lavande sur fond violet profond. Ses ailes supérieures bleues sont deux bulles, la gauche portant la lettre h en braille ; ses ailes inférieures rondes et bleues ont des rayons comme des roues ; ses antennes émettent des ondes sonores ; et une rose rouge forme la pointe de la grande bulle.</string>
     <string name="netedit_port_range">Le port doit être compris entre 1 et 65535</string>
     <string name="netedit_sasl_external">EXTERNAL (certificat client)</string>
     <string name="netedit_sasl_ecdsa">Clé ECDSA (ECDSA-NIST256P-CHALLENGE)</string>

@@ -2155,7 +2155,7 @@
     <string name="clear_named">%1$s をクリア</string>
     <string name="cancel_named">%1$s をキャンセル</string>
     <string name="add">追加</string>
-    <string name="about_logo_desc">Heydrun のロゴ：濃い紫の上に、ラベンダー色の吹き出しの中の青いモルフォチョウ。青い前翅は 2 つの吹き出しで、左には点字の h。丸いピンクと紫の後翅には車輪のようなスポーク。触角からは音の波。赤いバラが大きな吹き出しのしっぽになっています。</string>
+    <string name="about_logo_desc">Heydrun のロゴ：濃い紫の上に、ラベンダー色の吹き出しの中の青いモルフォチョウ。青い前翅は 2 つの吹き出しで、左には点字の h。丸い青い後翅には車輪のようなスポーク。触角からは音の波。赤いバラが大きな吹き出しのしっぽになっています。</string>
     <string name="netedit_port_range">ポートは 1〜65535 の範囲で指定してください</string>
     <string name="netedit_sasl_external">EXTERNAL (クライアント証明書)</string>
     <string name="netedit_sasl_ecdsa">ECDSA 鍵（ECDSA-NIST256P-CHALLENGE）</string>

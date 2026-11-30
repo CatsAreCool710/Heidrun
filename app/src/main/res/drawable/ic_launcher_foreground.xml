@@ -86,10 +86,10 @@
     <path
         android:fillColor="#FFFFFF"
         android:pathData="M39,38.2 a1.2,1.2 0 1,0 2.4,0 a1.2,1.2 0 1,0 -2.4,0 Z M39,42.2 a1.2,1.2 0 1,0 2.4,0 a1.2,1.2 0 1,0 -2.4,0 Z M43,42.2 a1.2,1.2 0 1,0 2.4,0 a1.2,1.2 0 1,0 -2.4,0 Z M66.6,38.2 a1.2,1.2 0 1,0 2.4,0 a1.2,1.2 0 1,0 -2.4,0 Z" />
-    <!-- Lower wings: round, pink to purple, with spokes like wheels -->
+    <!-- Lower wings: round, morpho blue like the upper, with spokes like wheels -->
     <path
         android:pathData="M40,59 a7.5,7.5 0 1,0 15,0 a7.5,7.5 0 1,0 -15,0 Z"
-        android:strokeColor="#5B1E8C"
+        android:strokeColor="#0E1740"
         android:strokeWidth="0.8">
         <aapt:attr name="android:fillColor">
             <gradient
@@ -97,14 +97,14 @@
                 android:centerX="47.5"
                 android:centerY="59"
                 android:gradientRadius="8">
-                <item android:offset="0" android:color="#FF8E44D9" />
-                <item android:offset="1" android:color="#FFFF6FB8" />
+                <item android:offset="0" android:color="#FF1B2F9E" />
+                <item android:offset="1" android:color="#FF55CCFF" />
             </gradient>
         </aapt:attr>
     </path>
     <path
         android:pathData="M53,59 a7.5,7.5 0 1,0 15,0 a7.5,7.5 0 1,0 -15,0 Z"
-        android:strokeColor="#5B1E8C"
+        android:strokeColor="#0E1740"
         android:strokeWidth="0.8">
         <aapt:attr name="android:fillColor">
             <gradient
@@ -112,8 +112,8 @@
                 android:centerX="60.5"
                 android:centerY="59"
                 android:gradientRadius="8">
-                <item android:offset="0" android:color="#FF8E44D9" />
-                <item android:offset="1" android:color="#FFFF6FB8" />
+                <item android:offset="0" android:color="#FF1B2F9E" />
+                <item android:offset="1" android:color="#FF55CCFF" />
             </gradient>
         </aapt:attr>
     </path>

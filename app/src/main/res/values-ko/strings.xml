@@ -2155,7 +2155,7 @@
     <string name="clear_named">%1$s 지우기</string>
     <string name="cancel_named">%1$s 취소</string>
     <string name="add">추가</string>
-    <string name="about_logo_desc">Heydrun 로고: 짙은 보라색 위 라벤더색 말풍선 안의 파란 모르포나비. 파란 윗날개는 두 개의 말풍선이며 왼쪽에는 점자 h가 있습니다. 둥근 분홍·보라 아랫날개에는 바퀴 같은 살이 있고, 더듬이에서는 음파가 나오며, 빨간 장미가 큰 말풍선의 꼬리를 이룹니다.</string>
+    <string name="about_logo_desc">Heydrun 로고: 짙은 보라색 위 라벤더색 말풍선 안의 파란 모르포나비. 파란 윗날개는 두 개의 말풍선이며 왼쪽에는 점자 h가 있습니다. 둥근 파란 아랫날개에는 바퀴 같은 살이 있고, 더듬이에서는 음파가 나오며, 빨간 장미가 큰 말풍선의 꼬리를 이룹니다.</string>
     <string name="netedit_port_range">포트는 1에서 65535 사이여야 합니다</string>
     <string name="netedit_sasl_external">EXTERNAL (클라이언트 인증서)</string>
     <string name="netedit_sasl_ecdsa">ECDSA 키(ECDSA-NIST256P-CHALLENGE)</string>

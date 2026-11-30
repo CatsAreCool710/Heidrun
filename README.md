@@ -2,7 +2,7 @@
 
 <div align="center">
 
-<img src="branding/heydrun_logo_1024.png" width="160" height="160" alt="Heydrun's logo: a blue morpho butterfly in a lavender speech bubble on deep purple. Its blue upper wings are two speech bubbles, the left one with the braille letter h; its round pink and purple lower wings have spokes like wheels; its antennae send out sound waves; and a red rose makes the big bubble's tail.">
+<img src="branding/heydrun_logo_1024.png" width="160" height="160" alt="Heydrun's logo: a blue morpho butterfly in a lavender speech bubble on deep purple. Its blue upper wings are two speech bubbles, the left one with the braille letter h; its round blue lower wings have spokes like wheels; its antennae send out sound waves; and a red rose makes the big bubble's tail.">
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 [![Android](https://img.shields.io/badge/Android-8.0%2B-green.svg)](https://developer.android.com)

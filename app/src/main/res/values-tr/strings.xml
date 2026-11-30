@@ -239,6 +239,11 @@
     <string name="key_unread_summary">Okunmamışları söyle</string>
     <string name="key_first_unread">İlk okunmamış mesaja git</string>
     <string name="key_newest">En yeni mesaja git</string>
+    <string name="key_oldest">Saklanan en eski mesaja git</string>
+    <string name="setting_page_size">Page Up ve Page Down kaydırma miktarı</string>
+    <string name="page_size_full">Tam bir ekran</string>
+    <string name="page_size_keep_line">Bir ekran, bir satır görünür kalır</string>
+    <string name="page_size_half">Yarım ekran</string>
     <string name="key_prev_active">Etkinliği olan önceki arabellek</string>
     <string name="key_review_previous">Önceki mesajı oku</string>
     <string name="key_review_next">Sonraki mesajı oku</string>

@@ -239,6 +239,11 @@
     <string name="key_unread_summary">说出未读内容</string>
     <string name="key_first_unread">跳到第一条未读消息</string>
     <string name="key_newest">跳到最新消息</string>
+    <string name="key_oldest">跳到最早保存的消息</string>
+    <string name="setting_page_size">Page Up 和 Page Down 的移动量</string>
+    <string name="page_size_full">一整屏</string>
+    <string name="page_size_keep_line">一屏，保留一行</string>
+    <string name="page_size_half">半屏</string>
     <string name="key_prev_active">上一个有动态的缓冲区</string>
     <string name="key_review_previous">朗读上一条消息</string>
     <string name="key_review_next">朗读下一条消息</string>

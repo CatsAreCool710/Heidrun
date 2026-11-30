@@ -290,6 +290,7 @@ import fail.terrible.dev.heydrun.bufferKey
 import fail.terrible.dev.heydrun.bufferKeyFor
 import fail.terrible.dev.heydrun.canLoadOlder
 import fail.terrible.dev.heydrun.channelPrefsFor
+import fail.terrible.dev.heydrun.goToOldest
 import fail.terrible.dev.heydrun.loadMessageContext
 import fail.terrible.dev.heydrun.openMentions
 import fail.terrible.dev.heydrun.otrStateWords
@@ -1213,6 +1214,18 @@ fun ChatScreen(
         return true
     }
 
+    /** Reads the line at the top of the screen, where paging landed: the newest-first list's last item shown. */
+    fun readTopLine() {
+        val shown = listState.layoutInfo.visibleItemsInfo.sortedByDescending { it.index }
+        for (item in shown) {
+            // A line's key holds its id: "S:<id>", and a block's its first line's, "A:<id>:<n>".
+            val id = (item.key as? String)?.split(':')?.getOrNull(1)?.toLongOrNull() ?: continue
+            val m = messages.firstOrNull { it.id == id } ?: continue
+            viewModel?.let { it.speakNow(it.spokenMessage(m)) }
+            return
+        }
+    }
+
     // Conversations in buffer list order, for moving between them from the keyboard.
     val orderedKeys = state.networks.flatMap { n ->
         buffersByNet[n.id]?.let { g -> listOfNotNull(g.serverKey) + g.others } ?: emptyList()
@@ -1294,6 +1307,7 @@ fun ChatScreen(
                 ChatAction.UNREAD_SUMMARY -> viewModel?.speakUnreadSummary()
                 ChatAction.FIRST_UNREAD -> jumpToFirstUnread()
                 ChatAction.NEWEST -> scope.launch { runCatching { listState.scrollToItemMotion(reduceMotion, 0) } }
+                ChatAction.OLDEST -> viewModel?.goToOldest(selected)
                 ChatAction.STOP_SPEAKING -> viewModel?.stopSpeaking()
                 ChatAction.REVIEW_PREVIOUS, ChatAction.REVIEW_NEXT, ChatAction.REVIEW_NEWEST,
                 ChatAction.REVIEW_REPEAT, ChatAction.REVIEW_COPY -> Unit
@@ -1305,9 +1319,13 @@ fun ChatScreen(
             ctrl && ev.key == Key.PageUp -> { goToRelative(-1); true }
             ctrl && ev.key == Key.Tab -> { goToRelative(if (shift) -1 else 1); true }
             !ctrl && !alt && (ev.key == Key.PageUp || ev.key == Key.PageDown) -> {
-                // The list is newest-first, so older messages are a positive scroll.
-                val page = listState.layoutInfo.viewportSize.height * 0.9f
-                scope.launch { runCatching { listState.scrollByMotion(reduceMotion, if (ev.key == Key.PageUp) page else -page) } }
+                // The list is newest-first, so older messages are a positive scroll. As far as Page
+                // Up and Page Down move says, then the line now at the top is read, as you'd see it.
+                val page = listState.layoutInfo.viewportSize.height * state.settings.pageSize.fraction
+                scope.launch {
+                    runCatching { listState.scrollByMotion(reduceMotion, if (ev.key == Key.PageUp) page else -page) }
+                    readTopLine()
+                }
                 true
             }
             else -> false

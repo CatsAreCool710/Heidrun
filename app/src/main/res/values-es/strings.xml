@@ -239,6 +239,11 @@
     <string name="key_unread_summary">Decir lo no leído</string>
     <string name="key_first_unread">Ir al primer mensaje sin leer</string>
     <string name="key_newest">Ir al mensaje más reciente</string>
+    <string name="key_oldest">Ir al mensaje guardado más antiguo</string>
+    <string name="setting_page_size">Re Pág y Av Pág se mueven</string>
+    <string name="page_size_full">Una pantalla entera</string>
+    <string name="page_size_keep_line">Una pantalla, dejando una línea a la vista</string>
+    <string name="page_size_half">Media pantalla</string>
     <string name="key_prev_active">Búfer anterior con actividad</string>
     <string name="key_review_previous">Leer el mensaje anterior</string>
     <string name="key_review_next">Leer el mensaje siguiente</string>

@@ -239,6 +239,11 @@
     <string name="key_unread_summary">未読を読み上げる</string>
     <string name="key_first_unread">最初の未読メッセージへ</string>
     <string name="key_newest">最新のメッセージへ</string>
+    <string name="key_oldest">保存した最古のメッセージへ移動</string>
+    <string name="setting_page_size">Page Up と Page Down の移動量</string>
+    <string name="page_size_full">1 画面分</string>
+    <string name="page_size_keep_line">1 画面分、1 行を残す</string>
+    <string name="page_size_half">半画面分</string>
     <string name="key_prev_active">前の動きのあるバッファ</string>
     <string name="key_review_previous">前のメッセージを読む</string>
     <string name="key_review_next">次のメッセージを読む</string>

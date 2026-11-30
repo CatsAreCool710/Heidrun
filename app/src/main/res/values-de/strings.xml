@@ -239,6 +239,11 @@
     <string name="key_unread_summary">Ungelesenes ansagen</string>
     <string name="key_first_unread">Zur ersten ungelesenen Nachricht</string>
     <string name="key_newest">Zur neuesten Nachricht</string>
+    <string name="key_oldest">Zur ältesten gespeicherten Nachricht</string>
+    <string name="setting_page_size">Bild auf und Bild ab bewegen um</string>
+    <string name="page_size_full">Einen ganzen Bildschirm</string>
+    <string name="page_size_keep_line">Einen Bildschirm, eine Zeile bleibt sichtbar</string>
+    <string name="page_size_half">Einen halben Bildschirm</string>
     <string name="key_prev_active">Vorheriger Puffer mit Aktivität</string>
     <string name="key_review_previous">Vorherige Nachricht lesen</string>
     <string name="key_review_next">Nächste Nachricht lesen</string>

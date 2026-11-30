@@ -399,6 +399,17 @@ item(key = "keys_review_numbers") {
         current = s.reviewNumberModifier,
     ) { v -> onUpdate { copy(reviewNumberModifier = v) } }
 }
+item(key = "keys_page_size") {
+    ChoicePicker(
+        label = stringResource(R.string.setting_page_size),
+        choices = listOf(
+            fail.terrible.dev.heydrun.PageSize.FULL to stringResource(R.string.page_size_full),
+            fail.terrible.dev.heydrun.PageSize.KEEP_LINE to stringResource(R.string.page_size_keep_line),
+            fail.terrible.dev.heydrun.PageSize.HALF to stringResource(R.string.page_size_half),
+        ),
+        current = s.pageSize,
+    ) { v -> onUpdate { copy(pageSize = v) } }
+}
 for (action in fail.terrible.dev.heydrun.ChatAction.entries) {
     item(key = "key_" + action.id) {
         var capturing by remember { mutableStateOf(false) }

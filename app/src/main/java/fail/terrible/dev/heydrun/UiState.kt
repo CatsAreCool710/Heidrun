@@ -276,6 +276,9 @@ data class ClosedConversation(val netId: String, val buffer: String, val network
 /** How the chat marks a new day with a heading: Today, Yesterday or the date; irssi's "Day changed to" line; or not at all. */
 enum class DayChange { HEADING, IRSSI, OFF }
 
+/** How far Page Up and Page Down move: a whole screen, a screen keeping a line in view, or half a screen. */
+enum class PageSize(val fraction: Float) { FULL(1f), KEEP_LINE(0.9f), HALF(0.5f) }
+
 /** How logs are split into files: one for each conversation, or a new one each day or month. */
 enum class LogSplit { NONE, DAY, MONTH }
 
@@ -347,6 +350,8 @@ data class UiSettings(
     val timestampFormat: String = "HH:mm:ss",
     /** Brackets drawn around the timestamp. */
     val timestampStyle: TimestampStyle = TimestampStyle.SQUARE,
+    /** How far Page Up and Page Down move through a conversation. */
+    val pageSize: PageSize = PageSize.FULL,
     /** How a new day is marked between the lines of a conversation. */
     val dayChange: DayChange = DayChange.HEADING,
     /**

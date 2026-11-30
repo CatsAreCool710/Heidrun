@@ -140,6 +140,8 @@ val SETTINGS_SEARCH_INDEX: List<SettingsSearchEntry> = listOf(
         descRes = R.string.setting_log_formatting_desc, keywords = "log colours colors bold formatting codes strip"),
     SettingsSearchEntry(R.string.setting_closed_history, SettingsCategory.KEPT_HISTORY,
         keywords = "history close closed conversation buffer delete keep ask part"),
+    SettingsSearchEntry(R.string.setting_page_size, SettingsCategory.KEYBOARD,
+        keywords = "page up down paging scroll screen half irssi keyboard"),
     SettingsSearchEntry(R.string.setting_time_format, SettingsCategory.CHAT,
         keywords = "time format 12 24 hour clock am pm seconds timestamp phone"),
     SettingsSearchEntry(R.string.setting_time_seconds, SettingsCategory.CHAT,

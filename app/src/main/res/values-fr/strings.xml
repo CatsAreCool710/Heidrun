@@ -239,6 +239,11 @@
     <string name="key_unread_summary">Dire les non-lus</string>
     <string name="key_first_unread">Aller au premier message non lu</string>
     <string name="key_newest">Aller au message le plus récent</string>
+    <string name="key_oldest">Aller au plus ancien message conservé</string>
+    <string name="setting_page_size">Page précédente et Page suivante avancent de</string>
+    <string name="page_size_full">Un écran entier</string>
+    <string name="page_size_keep_line">Un écran, en gardant une ligne visible</string>
+    <string name="page_size_half">Un demi-écran</string>
     <string name="key_prev_active">Tampon précédent avec activité</string>
     <string name="key_review_previous">Lire le message précédent</string>
     <string name="key_review_next">Lire le message suivant</string>

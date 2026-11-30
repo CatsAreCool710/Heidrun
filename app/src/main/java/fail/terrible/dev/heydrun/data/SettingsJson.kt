@@ -24,6 +24,7 @@ import fail.terrible.dev.heydrun.ChatFontStyle
 import fail.terrible.dev.heydrun.ClosedHistory
 import fail.terrible.dev.heydrun.DayChange
 import fail.terrible.dev.heydrun.LogSplit
+import fail.terrible.dev.heydrun.PageSize
 import fail.terrible.dev.heydrun.SaslConfig
 import fail.terrible.dev.heydrun.SaslMechanism
 import fail.terrible.dev.heydrun.TimeFormat
@@ -283,6 +284,7 @@ internal object SettingsJson {
                 logFormatting = o.optBoolean("logFormatting", false),
                 logDayChanged = o.optBoolean("logDayChanged", true),
                 dayChange = runCatching { DayChange.valueOf(o.optString("dayChange", "HEADING")) }.getOrDefault(DayChange.HEADING),
+                pageSize = runCatching { PageSize.valueOf(o.optString("pageSize", "FULL")) }.getOrDefault(PageSize.FULL),
                 keepHistory = o.optBoolean("keepHistory", false),
                 historyDays = o.optInt("historyDays", 90),
                 historyEventsSooner = o.optBoolean("historyEventsSooner", false),
@@ -555,6 +557,7 @@ internal object SettingsJson {
         o.put("logFormatting", s.logFormatting)
         o.put("logDayChanged", s.logDayChanged)
         o.put("dayChange", s.dayChange.name)
+        o.put("pageSize", s.pageSize.name)
         o.put("keepHistory", s.keepHistory)
         o.put("historyDays", s.historyDays)
         o.put("historyEventsSooner", s.historyEventsSooner)

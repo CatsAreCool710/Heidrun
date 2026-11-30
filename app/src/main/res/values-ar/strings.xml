@@ -239,6 +239,11 @@
     <string name="key_unread_summary">قول غير المقروء</string>
     <string name="key_first_unread">الانتقال إلى أول رسالة غير مقروءة</string>
     <string name="key_newest">الانتقال إلى أحدث رسالة</string>
+    <string name="key_oldest">الانتقال إلى أقدم رسالة محفوظة</string>
+    <string name="setting_page_size">مقدار تحريك مفتاحي Page Up وPage Down</string>
+    <string name="page_size_full">شاشة كاملة</string>
+    <string name="page_size_keep_line">شاشة مع إبقاء سطر ظاهر</string>
+    <string name="page_size_half">نصف شاشة</string>
     <string name="key_prev_active">المخزن السابق ذو النشاط</string>
     <string name="key_review_previous">قراءة الرسالة السابقة</string>
     <string name="key_review_next">قراءة الرسالة التالية</string>

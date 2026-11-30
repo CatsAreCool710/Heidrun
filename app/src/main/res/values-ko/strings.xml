@@ -239,6 +239,11 @@
     <string name="key_unread_summary">읽지 않은 항목 말하기</string>
     <string name="key_first_unread">첫 읽지 않은 메시지로 이동</string>
     <string name="key_newest">최신 메시지로 이동</string>
+    <string name="key_oldest">보관된 가장 오래된 메시지로 이동</string>
+    <string name="setting_page_size">Page Up과 Page Down 이동 범위</string>
+    <string name="page_size_full">한 화면 전체</string>
+    <string name="page_size_keep_line">한 화면, 한 줄은 남김</string>
+    <string name="page_size_half">반 화면</string>
     <string name="key_prev_active">이전 활동 버퍼</string>
     <string name="key_review_previous">이전 메시지 읽기</string>
     <string name="key_review_next">다음 메시지 읽기</string>

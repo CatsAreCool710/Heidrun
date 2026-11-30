@@ -239,6 +239,11 @@
     <string name="key_unread_summary">Ongelezen zeggen</string>
     <string name="key_first_unread">Naar het eerste ongelezen bericht</string>
     <string name="key_newest">Naar het nieuwste bericht</string>
+    <string name="key_oldest">Naar het oudste bewaarde bericht</string>
+    <string name="setting_page_size">Page Up en Page Down verschuiven</string>
+    <string name="page_size_full">Een heel scherm</string>
+    <string name="page_size_keep_line">Een scherm, met een regel in beeld</string>
+    <string name="page_size_half">Een half scherm</string>
     <string name="key_prev_active">Vorige buffer met activiteit</string>
     <string name="key_review_previous">Vorig bericht lezen</string>
     <string name="key_review_next">Volgend bericht lezen</string>

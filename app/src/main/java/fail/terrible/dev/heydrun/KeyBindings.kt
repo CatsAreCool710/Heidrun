@@ -91,6 +91,9 @@ enum class ChatAction(val id: String, val labelRes: Int, val default: KeyCombo) 
     // Not Ctrl+End: SandFly's default keymap takes it outside text fields, and in the message
     // field it moves to the end of the text. Next to Ctrl+J, the first unread.
     NEWEST("newest", R.string.key_newest, KeyCombo(ctrl = true, shift = true, keyCode = KeyEvent.KEYCODE_J)),
+    // The other end, as irssi's Ctrl+Home: the oldest line kept, loaded from the history. Not
+    // Ctrl+Home, which moves to the start of the text being typed.
+    OLDEST("oldest", R.string.key_oldest, KeyCombo(ctrl = true, shift = true, keyCode = KeyEvent.KEYCODE_K)),
     STOP_SPEAKING("stop_speaking", R.string.review_stop, KeyCombo(ctrl = true, keyCode = KeyEvent.KEYCODE_SPACE)),
     // Reviewing messages from the message field, one at a time.
     REVIEW_PREVIOUS("review_previous", R.string.key_review_previous, KeyCombo(ctrl = true, shift = true, keyCode = KeyEvent.KEYCODE_DPAD_UP)),

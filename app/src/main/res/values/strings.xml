@@ -239,6 +239,11 @@
     <string name="key_unread_summary">Say what\'s unread</string>
     <string name="key_first_unread">Jump to the first unread message</string>
     <string name="key_newest">Jump to the newest message</string>
+    <string name="key_oldest">Go to the oldest message kept</string>
+    <string name="setting_page_size">Page Up and Page Down move</string>
+    <string name="page_size_full">A whole screen</string>
+    <string name="page_size_keep_line">A screen, keeping a line in view</string>
+    <string name="page_size_half">Half a screen</string>
     <string name="key_prev_active">Previous buffer with activity</string>
     <string name="key_review_previous">Read the message before</string>
     <string name="key_review_next">Read the message after</string>

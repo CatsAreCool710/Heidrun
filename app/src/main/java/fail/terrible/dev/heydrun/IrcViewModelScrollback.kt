@@ -172,6 +172,9 @@ internal fun IrcViewModel.scrollbackCommand(key: String, args: String) {
     }
 }
 
+/** Goes to the oldest line kept of [key], as /scrollback home does. */
+fun IrcViewModel.goToOldest(key: String) = scrollbackCommand(key, "home")
+
 /**
  * A moment as /scrollback goto takes it, as irssi does: "14:05" today, "2026-11-30", "11-30" this
  * year, or a date and a time; null when it isn't one.

@@ -239,6 +239,11 @@
     <string name="key_unread_summary">Сказати про непрочитане</string>
     <string name="key_first_unread">До першого непрочитаного</string>
     <string name="key_newest">До найновішого повідомлення</string>
+    <string name="key_oldest">До найстаршого збереженого повідомлення</string>
+    <string name="setting_page_size">Page Up і Page Down прокручують на</string>
+    <string name="page_size_full">Цілий екран</string>
+    <string name="page_size_keep_line">Екран, лишаючи рядок на виду</string>
+    <string name="page_size_half">Пів екрана</string>
     <string name="key_prev_active">Попередній активний буфер</string>
     <string name="key_review_previous">Прочитати попереднє повідомлення</string>
     <string name="key_review_next">Прочитати наступне повідомлення</string>

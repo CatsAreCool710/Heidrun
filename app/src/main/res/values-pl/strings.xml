@@ -239,6 +239,11 @@
     <string name="key_unread_summary">Powiedz, co nieprzeczytane</string>
     <string name="key_first_unread">Przejdź do pierwszej nieprzeczytanej</string>
     <string name="key_newest">Przejdź do najnowszej wiadomości</string>
+    <string name="key_oldest">Przejdź do najstarszej zachowanej wiadomości</string>
+    <string name="setting_page_size">Page Up i Page Down przewijają o</string>
+    <string name="page_size_full">Cały ekran</string>
+    <string name="page_size_keep_line">Ekran, z jednym wierszem w widoku</string>
+    <string name="page_size_half">Pół ekranu</string>
     <string name="key_prev_active">Poprzedni aktywny bufor</string>
     <string name="key_review_previous">Czytaj poprzednią wiadomość</string>
     <string name="key_review_next">Czytaj następną wiadomość</string>

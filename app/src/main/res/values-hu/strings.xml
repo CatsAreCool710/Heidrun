@@ -239,6 +239,11 @@
     <string name="key_unread_summary">Olvasatlanok bemondása</string>
     <string name="key_first_unread">Ugrás az első olvasatlan üzenetre</string>
     <string name="key_newest">Ugrás a legújabb üzenetre</string>
+    <string name="key_oldest">Ugrás a legrégebbi megőrzött üzenetre</string>
+    <string name="setting_page_size">A Page Up és Page Down lapozása</string>
+    <string name="page_size_full">Egy teljes képernyő</string>
+    <string name="page_size_keep_line">Egy képernyő, egy sor látható marad</string>
+    <string name="page_size_half">Fél képernyő</string>
     <string name="key_prev_active">Előző aktív puffer</string>
     <string name="key_review_previous">Előző üzenet felolvasása</string>
     <string name="key_review_next">Következő üzenet felolvasása</string>

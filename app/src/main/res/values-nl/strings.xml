@@ -2466,6 +2466,7 @@
     <string name="vm_ev_message_deleted_reason">(bericht verwijderd door %1$s: %2$s)</string>
     <string name="vm_history_divider">── Chatgeschiedenis, Laatste bericht: %1$s ──</string>
     <string name="vm_history_gap">── Sommige oudere berichten ontbreken nog. Open dit gesprek opnieuw om ze verder te laden ──</string>
+    <string name="vm_kept_gap">── Tussen hier en de volgende regel zijn meer berichten bewaard. Zoek of ga naar een tijd om ze te zien ──</string>
 
     <!-- IrcViewModel: notifications -->
     <string name="vm_notif_networks">%1$d netwerken: %2$s</string>

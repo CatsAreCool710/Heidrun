@@ -651,20 +651,42 @@ internal fun IrcViewModel.writeKeptHistoryZip(out: java.io.OutputStream) {
  */
 internal fun IrcViewModel.loadKeptAround(key: String, timeMs: Long, found: (Boolean) -> Unit = {}) {
     val (netId, bufferName) = splitKey(key)
+    val messagesOnly = _state.value.settings.historyMessagesOnly
+    // The oldest line loaded: a moment before it is joined to it, every kept line between
+    // loaded too, so there's no gap between what was gone to and the rest.
+    val oldestLoaded = _state.value.buffers[key]?.messages?.firstOrNull { !it.isSessionDivider }?.timeMs
     viewModelScope.launch {
-        val lines = runCatching {
+        val read = runCatching {
             withContext(historyLane) {
-                history.around(netId, bufferName, timeMs, KEPT_CONTEXT_LINES, KEPT_CONTEXT_LINES, { nextUiMsgId.getAndIncrement() },
-                    messagesOnly = _state.value.settings.historyMessagesOnly)
+                val next = { nextUiMsgId.getAndIncrement() }
+                if (oldestLoaded == null || timeMs >= oldestLoaded) {
+                    history.around(netId, bufferName, timeMs, KEPT_CONTEXT_LINES, KEPT_CONTEXT_LINES, next, messagesOnly = messagesOnly) to false
+                } else {
+                    val before = history.lines(netId, bufferName, KEPT_CONTEXT_LINES, next, beforeMs = timeMs, messagesOnly = messagesOnly)
+                    val between = history.lines(netId, bufferName, KEPT_FILL_LINES, next, fromMs = timeMs, beforeMs = oldestLoaded + 1, messagesOnly = messagesOnly)
+                    // More than that: what's still missing is marked, not passed over in silence.
+                    (before + between) to (between.size >= KEPT_FILL_LINES)
+                }
             }
-        }.getOrDefault(emptyList())
+        }.getOrNull()
+        val lines = read?.first.orEmpty()
         if (lines.isNotEmpty()) _state.update { st ->
             val buf = st.buffers[key] ?: return@update st
-            st.copy(buffers = st.buffers + (key to buf.copy(log = buf.log.insertBlock(lines, isOwn = ownLinePredicate(netId)).log)))
+            val merged = buf.log.insertBlock(lines, isOwn = ownLinePredicate(netId))
+            val log = if (read?.second == true && merged.added > 0) {
+                merged.log.insertDividerAt(merged.at + merged.added, UiMessage(
+                    id = nextUiMsgId.getAndIncrement(), timeMs = lines.last().timeMs, from = null,
+                    text = appContext.getString(R.string.vm_kept_gap),
+                ))
+            } else merged.log
+            st.copy(buffers = st.buffers + (key to buf.copy(log = log)))
         }
         found(lines.isNotEmpty())
     }
 }
+
+/** The most kept lines loaded to join a moment gone to with what's loaded. */
+internal const val KEPT_FILL_LINES = 5000
 
 /** How many kept lines are loaded either side of one gone to. */
 internal const val KEPT_CONTEXT_LINES = 50

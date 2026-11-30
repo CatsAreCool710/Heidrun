@@ -2466,6 +2466,7 @@
     <string name="vm_ev_message_deleted_reason">(az üzenetet törölte: %1$s: %2$s)</string>
     <string name="vm_history_divider">── Csevegési előzmények, Utolsó üzenet: %1$s ──</string>
     <string name="vm_history_gap">── Néhány régebbi üzenet még hiányzik. Nyisd meg újra ezt a beszélgetést a betöltésük folytatásához ──</string>
+    <string name="vm_kept_gap">── Innen a következő sorig további üzenetek vannak megőrizve. Keress vagy ugorj egy időpontra a megtekintésükhöz ──</string>
 
     <!-- IrcViewModel: notifications -->
     <string name="vm_notif_networks">%1$d hálózat: %2$s</string>

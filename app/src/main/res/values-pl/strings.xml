@@ -2466,6 +2466,7 @@
     <string name="vm_ev_message_deleted_reason">(wiadomość usunięta przez %1$s: %2$s)</string>
     <string name="vm_history_divider">── Historia rozmowy, Ostatnia wiadomość: %1$s ──</string>
     <string name="vm_history_gap">── Nadal brakuje niektórych starszych wiadomości. Otwórz tę rozmowę ponownie, aby kontynuować ich wczytywanie ──</string>
+    <string name="vm_kept_gap">── Między tym miejscem a następnym wierszem jest więcej zachowanych wiadomości. Wyszukaj lub przejdź do czasu, by je zobaczyć ──</string>
 
     <!-- IrcViewModel: notifications -->
     <string name="vm_notif_networks">Sieci (%1$d): %2$s</string>

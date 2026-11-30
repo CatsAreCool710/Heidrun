@@ -2453,6 +2453,7 @@
     <string name="vm_ev_message_deleted_reason">(message deleted by %1$s: %2$s)</string>
     <string name="vm_history_divider">── Chat history, Last message: %1$s ──</string>
     <string name="vm_history_gap">── Some older messages are still missing. Reopen this buffer to keep loading them ──</string>
+    <string name="vm_kept_gap">── More messages are kept between here and the next line. Search or go to a time to see them ──</string>
 
     <!-- IrcViewModel: notifications -->
     <string name="vm_notif_networks" tools:ignore="PluralsCandidate">%1$d networks: %2$s</string>

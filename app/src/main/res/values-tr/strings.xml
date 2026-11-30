@@ -2466,6 +2466,7 @@
     <string name="vm_ev_message_deleted_reason">(mesaj %1$s tarafından silindi: %2$s)</string>
     <string name="vm_history_divider">── Sohbet geçmişi, Son mesaj: %1$s ──</string>
     <string name="vm_history_gap">── Bazı eski mesajlar hâlâ eksik. Yüklemeye devam etmek için bu sohbeti yeniden açın ──</string>
+    <string name="vm_kept_gap">── Burası ile sonraki satır arasında saklanan başka mesajlar var. Görmek için ara ya da bir saate git ──</string>
 
     <!-- IrcViewModel: notifications -->
     <string name="vm_notif_networks">%1$d ağ: %2$s</string>

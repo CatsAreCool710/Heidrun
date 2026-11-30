@@ -431,6 +431,26 @@ class VmHistoryTest : VmTest() {
     }
 
     @Test
+    fun goingToAnOldMomentLeavesNoGapToWhatsLoaded() {
+        val h = app { copy(keepHistory = true, maxScrollbackLines = 100) }
+        val then = System.currentTimeMillis() - 3_600_000L
+        h.suspending {
+            withContext(h.vm.historyLane) {
+                for (i in 0 until 400) h.vm.history.add(h.netId, "#long", UiMessage(id = 0, timeMs = then + i * 1000L, from = "bob", text = "line $i"))
+            }
+        }
+        h.join("#long", "bob")
+        h.waitFor { h.lines("#long").contains("line 399") }
+        assertTrue(h.lines("#long").none { it == "line 100" })
+        // To line 120: everything from just before it to the newest is there, in order.
+        h.vm.sendInput("/sb goto ${java.time.Instant.ofEpochMilli(then + 120_000L).atZone(java.time.ZoneId.systemDefault()).toLocalTime().withNano(0)}", h.vm.bufKey(h.netId, "#long"))
+        h.waitFor { h.lines("#long").contains("line 120") }
+        val kept = h.lines("#long").filter { it.startsWith("line ") }.map { it.removePrefix("line ").toInt() }
+        assertEquals((kept.first()..399).toList(), kept)
+        assertTrue(kept.first() <= 120)
+    }
+
+    @Test
     fun commandResultsAndTheServerBufferAreNotKept() {
         val h = app { copy(keepHistory = true) }
         h.hear(":srv NOTICE me :server says hi")

@@ -2466,6 +2466,7 @@
     <string name="vm_ev_message_deleted_reason">(%1$s이(가) 메시지를 삭제함: %2$s)</string>
     <string name="vm_history_divider">── 대화 기록, 마지막 메시지: %1$s ──</string>
     <string name="vm_history_gap">── 일부 이전 메시지가 아직 없습니다. 이 대화를 다시 열면 계속 불러옵니다 ──</string>
+    <string name="vm_kept_gap">── 여기와 다음 줄 사이에 보관된 메시지가 더 있습니다. 검색하거나 시간으로 이동해 보세요 ──</string>
 
     <!-- IrcViewModel: notifications -->
     <string name="vm_notif_networks">네트워크 %1$d개: %2$s</string>

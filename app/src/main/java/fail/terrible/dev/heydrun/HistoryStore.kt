@@ -117,7 +117,7 @@ class HistoryStore(context: Context?, name: String? = FILE_NAME) {
         if (beforeMs != null) { where.append(" AND time < ?"); args.add(beforeMs.toString()) }
         if (fromMs != null) { where.append(" AND time >= ?"); args.add(fromMs.toString()) }
         if (messagesOnly) where.append(" AND event = 0")
-        val forward = fromMs != null && beforeMs == null
+        val forward = fromMs != null
         val found = db.query("lines", COLUMNS, where.toString(), args.toTypedArray(), null, null,
             if (forward) "time ASC, id ASC" else "time DESC, id DESC", limit.toString())
             .use { c -> buildList { while (c.moveToNext()) add(read(c, nextId)) } }

@@ -117,9 +117,12 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
                 append(key, from = null, text = line, speechKind = "invite", timeMs = ev.timeMs, doNotify = false, isLocal = true,
                     readAloud = key == st.selectedBuffer, logged = false)
             }
-            // Ask to join, while Heydrun is open, for an invite just sent rather than one played back.
+            // Joined at once, or asked about while Heydrun is open, for an invite just sent rather
+            // than one played back.
             val live = ev.timeMs == null || System.currentTimeMillis() - ev.timeMs < INVITE_PROMPT_WINDOW_MS
-            if (st.settings.askInvites && AppVisibility.isForeground && live) {
+            if (st.settings.autoJoinInvites && live) {
+                joinFromNotification(netId, ev.channel)
+            } else if (st.settings.askInvites && AppVisibility.isForeground && live) {
                 val prompt = InvitePrompt(netId, ev.from, ev.channel)
                 _state.update { s -> if (s.invitePrompts.any { it.netId == netId && it.channel.equals(ev.channel, ignoreCase = true) }) s else s.copy(invitePrompts = s.invitePrompts + prompt) }
             }

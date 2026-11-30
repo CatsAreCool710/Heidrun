@@ -100,6 +100,24 @@ class VmInvitesTest : VmTest() {
     }
 
     @Test
+    fun autoJoinJoinsWithoutAsking() {
+        val h = inD { copy(autoJoinInvites = true, askInvites = true) }
+        h.hear(invite)
+        h.sent { it == "JOIN #secret" }
+        assertTrue(h.vm.state.value.invitePrompts.isEmpty())
+    }
+
+    @Test
+    fun autoJoinDoesntJoinForAnIgnoredInviter() {
+        val h = inD { copy(autoJoinInvites = true) }
+        h.vm.ignoreInvitesFrom(h.netId, "alice")
+        h.hear(invite)
+        h.vm.sendInput("/raw ISON marker", h.vm.bufKey(h.netId, "*server*"))
+        h.sent { "ISON marker" in it }
+        assertTrue(h.server.pending().toString(), h.server.pending().none { "JOIN #secret" in it })
+    }
+
+    @Test
     fun ignoreOnlyCloses() {
         val h = inD { copy(askInvites = true) }
         h.hear(invite)

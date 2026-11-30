@@ -536,6 +536,8 @@
     <string name="notif_group_invites">Invitations</string>
     <string name="setting_ask_invites">Demander s\'il faut rejoindre</string>
     <string name="setting_ask_invites_desc">Quand Heydrun est ouvert, une invitation demande s\'il faut rejoindre, avec Rejoindre et Ignorer. Ignorer la ferme seulement : IRC ne prévient pas la personne qui vous a invité. Vous pouvez aussi ignorer ses prochaines invitations, et l\'annuler dans la liste des ignorés.</string>
+    <string name="setting_auto_join_invites">Rejoindre les salons où l\'on vous invite</string>
+    <string name="setting_auto_join_invites_desc">Rejoint un salon dès qu\'on vous y invite, comme mIRC, KVIrc et Textual savent le faire, sans demander. Pas pour les invitations ignorées. Désactivé au départ, car n\'importe qui peut vous inviter n\'importe où.</string>
     <string name="invite_prompt_title">Invitation à %1$s</string>
     <string name="invite_prompt_body">%1$s vous invite à %2$s sur %3$s.</string>
     <string name="invite_ignore">Ignorer</string>

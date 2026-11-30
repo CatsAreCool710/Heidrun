@@ -228,6 +228,7 @@ internal object SettingsJson {
                         else fail.terrible.dev.heydrun.ShownWhere.SERVER
                     },
                 askInvites = o.optBoolean("askInvites", false),
+                autoJoinInvites = o.optBoolean("autoJoinInvites", false),
                 npAnnounceAfterSec = o.optInt("npAnnounceAfterSec", 30),
                 npAnnounceEveryMin = o.optInt("npAnnounceEveryMin", 3),
                 showServerTime = o.optBoolean("showServerTime", false),
@@ -487,6 +488,7 @@ internal object SettingsJson {
         o.put("capsLockCheck", s.capsLockCheck)
         o.put("invitesShown", s.invitesShown.name)
         o.put("askInvites", s.askInvites)
+        o.put("autoJoinInvites", s.autoJoinInvites)
         o.put("npAnnounceAfterSec", s.npAnnounceAfterSec)
         o.put("npAnnounceEveryMin", s.npAnnounceEveryMin)
         o.put("showServerTime", s.showServerTime)

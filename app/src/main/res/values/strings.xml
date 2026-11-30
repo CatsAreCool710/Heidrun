@@ -536,6 +536,8 @@
     <string name="notif_group_invites">Invites</string>
     <string name="setting_ask_invites">Ask to join</string>
     <string name="setting_ask_invites_desc">While Heydrun is open, an invite asks whether to join, with Join and Ignore. Ignore only closes it: IRC doesn\'t tell the person who invited you. You can also ignore their further invites, and undo that in the ignore list.</string>
+    <string name="setting_auto_join_invites">Join channels you\'re invited to</string>
+    <string name="setting_auto_join_invites_desc">Joins a channel as soon as you\'re invited, as mIRC, KVIrc and Textual can, without asking. Not for invites you ignore. Off to start with, as anyone can invite you anywhere.</string>
     <string name="invite_prompt_title">Invite to %1$s</string>
     <string name="invite_prompt_body">%1$s invites you to %2$s on %3$s.</string>
     <string name="invite_ignore">Ignore</string>

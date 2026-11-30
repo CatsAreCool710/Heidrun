@@ -536,6 +536,8 @@
     <string name="notif_group_invites">Inviti</string>
     <string name="setting_ask_invites">Chiedi se entrare</string>
     <string name="setting_ask_invites_desc">Mentre Heydrun è aperto, un invito chiede se entrare, con Entra e Ignora. Ignora lo chiude soltanto: IRC non lo dice a chi ti ha invitato. Puoi anche ignorare i suoi inviti successivi, e annullarlo nella lista degli ignorati.</string>
+    <string name="setting_auto_join_invites">Entra nei canali in cui sei invitato</string>
+    <string name="setting_auto_join_invites_desc">Entra in un canale appena vieni invitato, come sanno fare mIRC, KVIrc e Textual, senza chiedere. Non per gli inviti che ignori. Disattivato all\'inizio, perché chiunque può invitarti ovunque.</string>
     <string name="invite_prompt_title">Invito a %1$s</string>
     <string name="invite_prompt_body">%1$s ti invita in %2$s su %3$s.</string>
     <string name="invite_ignore">Ignora</string>

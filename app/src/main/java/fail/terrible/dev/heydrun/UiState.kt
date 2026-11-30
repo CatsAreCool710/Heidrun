@@ -546,6 +546,8 @@ data class UiSettings(
     /** Where an invite shows besides the server buffer; and whether it asks to join, while Heydrun is open. */
     val invitesShown: ShownWhere = ShownWhere.HERE,
     val askInvites: Boolean = false,
+    /** Joins at once instead, as mIRC's Auto-join channel on invite: off, as anyone can invite you anywhere. */
+    val autoJoinInvites: Boolean = false,
     /** How mention, highlight word and private message notifications sound while Heydrun isn't open. */
     val backgroundSoundRoute: BackgroundSoundRoute = BackgroundSoundRoute.ANDROID,
     /** Events whose vibration is off, by the same names as [appSoundsOff]; separate, so one can vibrate without a sound. */

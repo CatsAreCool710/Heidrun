@@ -536,6 +536,8 @@
     <string name="notif_group_invites">招待</string>
     <string name="setting_ask_invites">参加するか確認</string>
     <string name="setting_ask_invites_desc">Heydrun を開いている間、招待は「参加」と「無視」で参加するか確認します。無視は閉じるだけで、IRC は招待した人に知らせません。今後の招待を無視することもでき、無視リストで元に戻せます。</string>
+    <string name="setting_auto_join_invites">招待されたチャンネルに参加</string>
+    <string name="setting_auto_join_invites_desc">mIRC、KVIrc、Textual のように、招待されるとすぐに確認なしでチャンネルに参加します。無視している招待には適用されません。誰でもどこへでも招待できるため、最初はオフです。</string>
     <string name="invite_prompt_title">%1$s への招待</string>
     <string name="invite_prompt_body">%1$s があなたを %3$s の %2$s に招待しています。</string>
     <string name="invite_ignore">無視</string>

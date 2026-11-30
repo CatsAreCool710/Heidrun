@@ -296,6 +296,8 @@ val SETTINGS_SEARCH_INDEX: List<SettingsSearchEntry> = listOf(
         descRes = R.string.setting_mention_in_view_desc, keywords = "mention highlight sound open buffer conversation chat in app"),
     SettingsSearchEntry(R.string.setting_invites_where_you_are, SettingsCategory.NOTIFICATIONS,
         descRes = R.string.setting_invites_where_you_are_desc, keywords = "invite invited invitation join channel buffer every all active window"),
+    SettingsSearchEntry(R.string.setting_auto_join_invites, SettingsCategory.NOTIFICATIONS,
+        descRes = R.string.setting_auto_join_invites_desc, keywords = "invite invited invitation join auto automatically mirc"),
     SettingsSearchEntry(R.string.setting_ask_invites, SettingsCategory.NOTIFICATIONS,
         descRes = R.string.setting_ask_invites_desc, keywords = "invite invited invitation join decline accept ask prompt dialog"),
     SettingsSearchEntry(R.string.setting_reply_names_nick, SettingsCategory.CHAT,

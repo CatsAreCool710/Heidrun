@@ -181,6 +181,11 @@ item(key = "invites_where_you_are") {
         Text(stringResource(R.string.setting_invites_where_you_are_desc), style = MaterialTheme.typography.bodySmall)
     }
 }
+item(key = "auto_join_invites") {
+    SettingToggle(stringResource(R.string.setting_auto_join_invites), s.autoJoinInvites, description = stringResource(R.string.setting_auto_join_invites_desc)) {
+        onUpdate { copy(autoJoinInvites = !autoJoinInvites) }
+    }
+}
 item(key = "ask_invites") {
     SettingToggle(stringResource(R.string.setting_ask_invites), s.askInvites, description = stringResource(R.string.setting_ask_invites_desc)) {
         onUpdate { copy(askInvites = !askInvites) }

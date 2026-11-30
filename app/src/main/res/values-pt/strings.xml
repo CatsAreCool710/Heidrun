@@ -108,12 +108,12 @@
     <string name="presence_show">mostrar cada um</string>
     <string name="setting_show_timestamps">Mostrar carimbos de hora</string>
     <string name="setting_show_server_time">Mostrar a hora do servidor</string>
-    <string name="setting_show_server_time_desc">Desligado: uma mensagem nova mostra quando chegou, pelo relógio do telemóvel, como no irssi, para que um servidor com o relógio errado não desalinhe as mensagens dos outros das suas. Ligado: cada mensagem mostra a hora que o servidor lhe deu, as suas a do eco, como no Textual. As mensagens reproduzidas do histórico mostram a hora do servidor em ambos os casos.</string>
+    <string name="setting_show_server_time_desc">Desativado: uma mensagem nova mostra quando chegou, pelo relógio do telefone, para que um servidor com relógio errado não desalinhe as mensagens dos outros das suas. Ativado: cada mensagem mostra a hora dada pelo servidor, as suas a do eco. Mensagens reproduzidas do histórico mostram a hora do servidor em ambos os casos.</string>
     <string name="setting_timestamp_format">Formato de hora (Java)</string>
     <string name="setting_hide_motd">Ocultar MOTD ao conectar</string>
     <string name="setting_read_messages_aloud">Ler mensagens em voz alta</string>
     <string name="setting_caps_lock_check">Verificar Caps Lock</string>
-    <string name="setting_caps_lock_check_desc">Quando envia uma mensagem toda em maiúsculas, o Heydrun pergunta se o Caps Lock está ligado, como fazia o mIRC With Speech.</string>
+    <string name="setting_caps_lock_check_desc">Quando você envia uma mensagem toda em maiúsculas, o Heydrun pergunta se o Caps Lock está ativado.</string>
     <string name="caps_lock_check">Enviado em maiúsculas. O Caps Lock está ligado?</string>
     <string name="setting_speech_buffers">Ler em voz alta de</string>
     <string name="speech_buffers_current">A conversa em que está, mesmo noutros ecrãs</string>
@@ -206,7 +206,7 @@
     <string name="setting_swipe_to_reply">Deslizar para responder</string>
     <string name="setting_swipe_to_reply_desc">Deslizar uma mensagem para o lado começa uma resposta. Desligado por padrão, para que rolar não comece uma sem querer; Responder está sempre nas ações da mensagem.</string>
     <string name="setting_reply_names_nick">Nomear a quem responde</string>
-    <string name="setting_reply_names_nick_desc">As respostas são uma funcionalidade do IRCv3: o Heydrun, o mIRC, o Textual, o Halloy e o Goguma mostram a sua como resposta, mas o irssi e o HexChat mostram só a linha. Num canal, uma resposta começa com o nick a que responde, como \"alice: \", para que todos vejam a quem se dirige.</string>
+    <string name="setting_reply_names_nick_desc">Respostas são um recurso do IRCv3: os clientes que as suportam mostram a sua como resposta, e os outros só a linha. Num canal, uma resposta começa com o nick a que responde, como \"alice: \", para todos verem a quem se dirige.</string>
     <string name="key_group">Atalhos de teclado</string>
     <string name="key_buffer_numbers">As teclas numéricas vão aos buffers 1 a 20 com</string>
     <string name="key_review_numbers" tools:ignore="Typos">As teclas numéricas leem as últimas 1 a 10 mensagens com</string>
@@ -308,7 +308,7 @@
     <string name="sysinfo_title_desc">Que dados do telemóvel o /sysinfo envia</string>
     <string name="snote_title">Avisos do servidor</string>
     <string name="snote_title_desc">Para operadores de IRC: o que cada tipo de aviso do servidor faz</string>
-    <string name="snote_intro">Como operador de IRC, o servidor avisa quando as pessoas se conectam e saem, são banidas ou recebem kill, e mais. Escolha o que o Heydrun faz com cada tipo. Nada muda no servidor: o seu bouncer e outros clientes, como o irssi, continuam a receber todos os avisos. Para ler em voz alta, Avisos do servidor também precisa estar ativado em Acessibilidade. Os avisos que não estão aqui são mostrados e lidos como antes.</string>
+    <string name="snote_intro">Como operador de IRC, o servidor avisa quando pessoas se conectam e saem, são banidas ou derrubadas, e mais. Escolha o que o Heydrun faz com cada tipo. Nada muda no servidor: seu bouncer e outros clientes continuam recebendo cada aviso. Ler em voz alta também exige os avisos do servidor ativados em Acessibilidade. Avisos que não estão aqui são mostrados e lidos como antes.</string>
     <string name="snote_usual">Voltar ao habitual</string>
     <string name="snote_group_people">Pessoas</string>
     <string name="snote_group_opers">Operadores</string>
@@ -532,12 +532,12 @@
     <string name="setting_notify_while_open">Enquanto você usa o Heydrun</string>
     <string name="setting_notify_while_open_desc">Menções e mensagens privadas em outras conversas, e convites, também notificam você com o Heydrun aberto, com o som no volume do Heydrun. Desativado: você só ouve o som até sair do app.</string>
     <string name="setting_invites_where_you_are">Onde os convites aparecem</string>
-    <string name="setting_invites_where_you_are_desc">Um convite para um canal sempre aparece no buffer do servidor. Ele também pode aparecer no buffer em que você está, como o HexChat e o irssi o mostram na janela em que você está, ou em todos os buffers da rede.</string>
+    <string name="setting_invites_where_you_are_desc">Um convite para um canal sempre aparece no buffer do servidor. Ele também pode aparecer no buffer em que você está, ou em todos os buffers da rede.</string>
     <string name="notif_group_invites">Convites</string>
     <string name="setting_ask_invites">Perguntar se deseja entrar</string>
     <string name="setting_ask_invites_desc">Enquanto o Heydrun está aberto, um convite pergunta se deseja entrar, com Entrar e Ignorar. Ignorar apenas o fecha: o IRC não avisa quem convidou você. Você também pode ignorar os próximos convites dessa pessoa, e desfazer isso na lista de ignorados.</string>
     <string name="setting_auto_join_invites">Entrar nos canais para os quais você é convidado</string>
-    <string name="setting_auto_join_invites_desc">Entra em um canal assim que você é convidado, como o mIRC, o KVIrc e o Textual podem fazer, sem perguntar. Não para convites que você ignora. Desativado no início, pois qualquer pessoa pode convidar você para qualquer lugar.</string>
+    <string name="setting_auto_join_invites_desc">Entra em um canal assim que você é convidado, sem perguntar. Não para convites que você ignora. Desativado no início, pois qualquer pessoa pode convidar você para qualquer lugar.</string>
     <string name="invite_prompt_title">Convite para %1$s</string>
     <string name="invite_prompt_body">%1$s convida você para %2$s em %3$s.</string>
     <string name="invite_ignore">Ignorar</string>
@@ -573,7 +573,7 @@
     <string name="setting_buffer_sounds">Sons de mensagens e eventos</string>
     <string name="buffer_sounds_on_screen">A conversa no ecrã</string>
     <string name="buffer_sounds_current">A conversa em que está, mesmo em segundo plano</string>
-    <string name="buffer_sounds_all">Todas as conversas, como o irssi-sound as reproduz</string>
+    <string name="buffer_sounds_all">Todos os buffers</string>
     <string name="setting_buffer_sounds_desc">Quais conversas tocam o som das mensagens, ações, entradas, saídas, desconexões, expulsões e mudanças de nick e de tópico. Todas as conversas é barulhento em canais grandes; desligue sons individuais abaixo, ou silencie uma conversa. Quando o Heydrun não está no ecrã, só tocam com Reproduzir sons em segundo plano ligado.</string>
     <string name="setting_app_sounds_background">Reproduzir sons em segundo plano</string>
     <string name="setting_app_sounds_background_desc">Os sons do Heydrun tocam também quando não está no ecrã, em vez dos sons das notificações: menções, mensagens privadas, avisos dirigidos a si, convites, expulsões, a sua lista de avisos e a ligação e o fim da ligação. O modo Não incomodar do Android silencia-os. Depois de reiniciar o telemóvel, esperam até ter aberto o Heydrun uma vez.</string>
@@ -2547,10 +2547,10 @@
     <string name="cmd_names">Lista os utilizadores de um canal</string>
     <string name="cmd_clear">Limpa o buffer atual</string>
     <string name="cmd_close">Fecha o buffer atual</string>
-    <string name="cmd_window">Ir para uma conversa por número ou nome, como no irssi</string>
+    <string name="cmd_window">Ir para um buffer por número ou nome</string>
     <string name="window_no_such">Nenhuma conversa %1$s</string>
     <string name="window_usage">Uso: /window &lt;número&gt;, /window goto &lt;nome&gt;, /window next, /window prev, /window list, /window close</string>
-    <string name="cmd_set">Ver ou mudar uma configuração, como no irssi</string>
+    <string name="cmd_set">Mostrar ou alterar uma configuração</string>
     <string name="cmd_toggle">Inverter uma configuração liga/desliga</string>
     <string name="cmd_chanset">Ver ou mudar as configurações desta conversa</string>
     <string name="set_usage">Uso: /toggle name [on|off]</string>

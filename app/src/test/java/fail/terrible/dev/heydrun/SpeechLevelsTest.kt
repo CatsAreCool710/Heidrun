@@ -45,7 +45,7 @@ class SpeechLevelsTest {
     }
 
     @Test
-    fun levelsChangeAsIrssiChangesThem() {
+    fun levelsAreAddedAndTakenAway() {
         val d = DEFAULT_SPEECH_LEVELS
         assertEquals(d + SpeechLevel.JOINS - SpeechLevel.CRAP, changeSpeechLevels(d, "+JOINS -CRAP"))
         // Plain names say the whole set.

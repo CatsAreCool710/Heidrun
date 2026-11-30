@@ -4,11 +4,11 @@
 
 Heydrun is built and tested with TalkBack, for screen reader and braille users first. See [Using Heydrun with a screen reader](screen-readers.md).
 
-- New messages read aloud through the screen reader or a voice of its own, in the wording you choose, per buffer, with busy buffers summarised. What's read is chosen kind by kind, as irssi's message levels, from channel messages and notices to joins and server replies. Mentions and private messages from other buffers, a new query opening, and someone typing can be announced.
+- New messages read aloud through the screen reader or a voice of its own, in the wording you choose, per buffer, with busy buffers summarised. What's read is chosen kind by kind, from channel messages and notices to joins and server replies. Mentions and private messages from other buffers, a new query opening, and someone typing can be announced.
 - Messages read the same when swiped to or on a braille display, with Brief wording and emoji counted or left out. Days and the first unread are headings; mentions are marked.
 - Every message has screen reader actions, as do buffers and the people in the nicklist. Every control has a spoken name, and focus follows you when you jump and comes back when a sheet closes.
 - irssi-style keys and commands, on Ctrl so they don't clash with screen readers, Ctrl+Shift+1 to Ctrl+Shift+0 to read recent messages, and every shortcut adjustable and listed in Android's shortcuts list (Meta+/).
-- Speech commands, as in mIRC With Speech: `/ftts`, `/speak`, `/stfu`, `/last`, `/catchup`, `/unread`, `/speechignore`, `/spell`, `/count`, `/lag` and more, and Heydrun's own voice's speed and pitch.
+- Speech commands: `/ftts`, `/speak`, `/stfu`, `/last`, `/catchup`, `/unread`, `/speechignore`, `/spell`, `/count`, `/lag` and more, and Heydrun's own voice's speed and pitch.
 - Heydrun's own Do not disturb, for a while or until turned off, with private messages and chosen nicks let through, and away set if you like. See [Do not disturb](screen-readers.md#do-not-disturb).
 - Sounds and a distinct vibration for each event, each with its own switch and preview.
 - High contrast themes, text up to 200%, Atkinson Hyperlegible, bold text, shapes before nicks, captions for sounds, a flash and the camera light for mentions, and larger touch targets.
@@ -32,11 +32,11 @@ Heydrun is built and tested with TalkBack, for screen reader and braille users f
 - Search one buffer with `/find`, or every buffer on a network with `/gsearch`.
 - Search the saved logs, and a soju bouncer's history, from More actions, Search logs: in this buffer, this network, or everywhere. Each result shows its line with the lines around it, and opens the buffer at that line.
 - A list of the messages that mention you, with `/mentions`.
-- A Links list of what people post, across every network, like other IRC clients' URL catchers, when you turn it on: open, copy or share a link, or go to its message. `/url` opens the newest.
+- A Links list of what people post, across every network, when you turn it on: open, copy or share a link, or go to its message. `/url` opens the newest.
 - Nick completion with Tab, and command suggestions as you type `/`.
 - Your own commands, with custom aliases.
 - Ask before sending long pastes, with the option to upload them to a paste site.
-- Typing indicators and read receipts, both optional, with BitlBee's contacts too, and your own CTCP VERSION and USERINFO replies, as in irssi.
+- Typing indicators and read receipts, both optional, with BitlBee's contacts too, and your own CTCP VERSION and USERINFO replies.
 - Image and video previews, and web page titles, when you turn them on.
 - mIRC and ANSI colours, and text art that fits on screen.
 

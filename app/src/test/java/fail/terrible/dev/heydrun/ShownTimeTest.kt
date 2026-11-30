@@ -21,7 +21,7 @@ package fail.terrible.dev.heydrun
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
-/** Which time a line shows: when it arrived, as irssi has it, or the server's, as Textual does. */
+/** Which time a line shows: when it arrived, or the server's. */
 class ShownTimeTest {
 
     private val serverSlow = UiMessage(id = 1, timeMs = 1_000_000L, from = "dan", text = "hi", arrivedMs = 1_100_000L)

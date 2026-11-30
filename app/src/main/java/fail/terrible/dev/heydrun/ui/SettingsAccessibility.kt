@@ -114,8 +114,7 @@ item(key = "keep_screen_on") {
 }
 if (s.readMessagesAloud) {
     item(key = "set_69") { SettingToggle(stringResource(R.string.setting_read_own_messages_aloud), s.readOwnMessagesAloud) { onUpdate { copy(readOwnMessagesAloud = !readOwnMessagesAloud) } } }
-    // Which buffers are read: the one on screen, the one you're in, or all, as mIRC With Speech and
-    // AdiSpeak read them.
+    // Which buffers are read: the one on screen, the one you're in, or all.
     item(key = "speech_buffers") {
         Column(Modifier.fillMaxWidth()) {
             ChoicePicker(
@@ -139,7 +138,7 @@ if (s.readMessagesAloud) {
     }
 }
 if (s.readMessagesAloud) {
-    // What is read, kind by kind: irssi's message levels under plainer names. The note is about
+    // What is read, kind by kind: the levels /set speech_levels takes, under plainer names. The note is about
     // every group, so it comes before their headings rather than under the first.
     item(key = "speech_levels_desc") {
         Text(stringResource(R.string.speech_levels_desc), style = MaterialTheme.typography.bodySmall, modifier = Modifier.fillMaxWidth())

@@ -797,7 +797,7 @@ internal fun IrcViewModel.renameBufferState(from: String, to: String) {
 }
 
 /**
- * Closing a query on ZNC clears ZNC's copy of it too, as Textual does, so the next playback
+ * Closing a query on ZNC clears ZNC's copy of it too, so the next playback
  * doesn't bring it back. Channels are left to their PART; ZNC's *status and the like, and DCC
  * chats, aren't queries.
  */
@@ -1391,7 +1391,7 @@ internal fun IrcViewModel.append(
     val readSettings = st.settings
     val isCommandResult = isLocal && from == null && !isHistory &&
         nowMs - lastUserCommandAtMs < COMMAND_RESULT_WINDOW_MS
-    // Each kind of line is read or not as its level says, as irssi's levels; mentions always are,
+    // Each kind of line is read or not as its level says; mentions always are,
     // and the topic on joining can be read with topic changes not.
     val bufferName = splitKey(bufferKey).second
     val level = speechLevelOf(speechKind, from, isAction, bufferName, isChannelOnNet(splitKey(bufferKey).first, bufferName), isLocal)

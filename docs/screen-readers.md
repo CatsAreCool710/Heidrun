@@ -42,7 +42,7 @@ You can hear recent messages without leaving the message field. They're read the
 
 ## Speech commands
 
-These work from the message field, like any command, and say their answer aloud. Most are as in mIRC With Speech, AddiSpeak and the MUD clients made for screen readers.
+These work from the message field, like any command, and say their answer aloud.
 
 | Command | What it does |
 | --- | --- |
@@ -90,20 +90,20 @@ Settings, Accessibility has seven groups, each a heading, so heading navigation 
 ### Read aloud
 
 - **Read messages aloud**, on by default: speaks new lines in the buffer on screen, while Heydrun is open. Lines fetched from history aren't read. Once it's on:
-- **Read aloud from**: the buffer on screen, by default; **the buffer you're in, even on other screens**; or **every buffer**, as mIRC With Speech and AdiSpeak read them. A line from a buffer not on screen starts with where it's from, such as "In #rust, alice: hi" or "Privately, bob: hi", with the network when it isn't the one in view. It works while Heydrun is open, as a screen reader only speaks for the app on screen. Each buffer's own Read aloud choice still applies, and so does each network's, **Read aloud on this network** in the network editor, so a whole network can be quiet at once. With every buffer, muted buffers stay quiet, and what it reads isn't announced again by the other-buffer switches.
+- **Read aloud from**: the buffer on screen, by default; **the buffer you're in, even on other screens**; or **every buffer**. A line from a buffer not on screen starts with where it's from, such as "In #rust, alice: hi" or "Privately, bob: hi", with the network when it isn't the one in view. It works while Heydrun is open, as a screen reader only speaks for the app on screen. Each buffer's own Read aloud choice still applies, and so does each network's, **Read aloud on this network** in the network editor, so a whole network can be quiet at once. With every buffer, muted buffers stay quiet, and what it reads isn't announced again by the other-buffer switches.
   - **Also read your own messages and actions**.
   - **Summarise busy buffers**: off by default. When lines come faster than they can be read, Heydrun reads a count once it quiets down, such as "12 more messages in #linux", instead of every line. Mentions are always read.
-  - **What's read**, kind by kind, in four groups. These are irssi's message levels under plainer names. Mentions of you are always read, and a line that isn't read still shows in the chat.
+  - **What's read**, kind by kind, in four groups. `/set speech_levels` knows them by irssi's level names. Mentions of you are always read, and a line that isn't read still shows in the chat.
     - **Messages read aloud**, all on by default: Channel messages, Private messages, Actions (written with `/me`), Channel notices (such as a channel's greeting as you join), Private notices (from people, and from services such as NickServ and ChanServ), CTCP replies, and File transfers and direct chats.
     - **Server lines read aloud**, all on by default: Server replies (WHOIS, the message of the day, and the rest), Server notices (the server's own, including an operator's server notices, which Server notices in Settings, Notifications reads short and kind by kind), Wallops, and Invitations.
-    - **Heydrun's lines read aloud**: Heydrun's notices and errors, such as connecting and what went wrong, on by default; and Heydrun's notes, off by default: someone going away, logging in or changing their host, and what scripts echo. In a network's server buffer these notes count as notices, so it reads everything, as irssi's status window does.
+    - **Heydrun's lines read aloud**: Heydrun's notices and errors, such as connecting and what went wrong, on by default; and Heydrun's notes, off by default: someone going away, logging in or changing their host, and what scripts echo. In a network's server buffer these notes count as notices, so it reads everything.
     - **Events read aloud**, all off by default: joins, parts, quits, nick changes, topic changes, kicks and mode changes.
   - **Read the topic when you join**: off by default. A channel's topic, and who set it, are read as you join, even with topic changes not read.
 - **Each buffer's own choice**: in a channel's or query's settings, or with `/chanset speech`, **Read aloud** can follow the app setting, read all messages, read only mentions (channels), or be off. So a busy channel can read only mentions while queries read everything.
 
 #### Reading levels by command
 
-`/set speech_levels` says which are read, by irssi's names, and changes them the way irssi changes a level setting:
+`/set speech_levels` says which are read, by irssi's level names, and changes them:
 
 - `/set speech_levels +JOINS +PARTS` reads joins and parts as well.
 - `/set speech_levels -CRAP` stops reading server replies.
@@ -155,7 +155,7 @@ Messages that mention you are read with "Mentions you", and marked on screen wit
 
 ### Spoken alerts
 
-- **Caps Lock check**: on by default. After a message sent all in capitals, Heydrun says "Sent in capitals. Is Caps Lock on?", as mIRC With Speech did.
+- **Caps Lock check**: on by default. After a message sent all in capitals, Heydrun says "Sent in capitals. Is Caps Lock on?", so a message shouted by accident is caught.
 - **Someone typing**: off by default. When someone starts typing to you in a query while Heydrun is open, play a soft sound, say "alice is typing", or both. Only some servers and apps send typing notices. Each buffer, channels included, can choose its own in its settings or with `/chanset typing sound`.
 - **Scripts can speak**: on by default. Lets scripts say things such as "your turn" aloud, through your screen reader or Heydrun's voice, while Heydrun is open and Do not disturb is off, and only a few lines at a time. Turn it off to keep scripts quiet. See [Accessible scripts](scripting-for-screen-readers.md).
 
@@ -189,7 +189,7 @@ Each chat action's key can be changed: activate one, press the new keys, and Sav
 
 ## Sounds and vibration
 
-Heydrun can play a short sound and a vibration for what happens in the buffer on screen: new messages, your own messages, actions, notices, private messages, mentions, highlight words, joins, parts, kicks, kicking someone yourself, quits, someone typing, and connecting and disconnecting. Being kicked, invites, file and chat offers, notices written to you, such as NickServ's, and people on your notify list coming online or going offline sound wherever you are in Heydrun; nick and topic changes only in the buffer on screen. Turn them on in Settings, In-app sounds, with **In-app sounds** and **In-app vibration**; each event's sound is listed there under a heading for its kind, with Play and Change, and a sound pack can change many at once. Heydrun's own sounds, in irssi-sound's style, cover what it has none for, including being opped, deopped, voiced or devoiced, being banned or finding a channel locked, a netsplit, a knock, NickServ asking you to identify, logging in or failing to, and a new memo; these sound wherever you are. **Sounds for messages and events** chooses whose messages and events sound: the buffer on screen, the buffer you're in even in the background, or every buffer, as irssi-sound plays them. With **Play sounds in the background** and Keep the connection alive on, the ones that play wherever you are, and mentions and private messages, play while Heydrun isn't on screen too, as irssi-sound does, instead of notification sounds. Each event has its own sound switch with **Play** and **Change**, and its own vibrate switch with **Preview**, so something can vibrate without a sound or sound without vibrating. **Sound volume** set to Accessibility volume makes the sounds follow your screen reader's volume, and play even when your phone is on vibrate or silent.
+Heydrun can play a short sound and a vibration for what happens in the buffer on screen: new messages, your own messages, actions, notices, private messages, mentions, highlight words, joins, parts, kicks, kicking someone yourself, quits, someone typing, and connecting and disconnecting. Being kicked, invites, file and chat offers, notices written to you, such as NickServ's, and people on your notify list coming online or going offline sound wherever you are in Heydrun; nick and topic changes only in the buffer on screen. Turn them on in Settings, In-app sounds, with **In-app sounds** and **In-app vibration**; each event's sound is listed there under a heading for its kind, with Play and Change, and a sound pack can change many at once. Heydrun's own sounds, in irssi-sound's style, cover what it has none for, including being opped, deopped, voiced or devoiced, being banned or finding a channel locked, a netsplit, a knock, NickServ asking you to identify, logging in or failing to, and a new memo; these sound wherever you are. **Sounds for messages and events** chooses whose messages and events sound: the buffer on screen, the buffer you're in even in the background, or every buffer. With **Play sounds in the background** and Keep the connection alive on, the ones that play wherever you are, and mentions and private messages, play while Heydrun isn't on screen too, instead of notification sounds. Each event has its own sound switch with **Play** and **Change**, and its own vibrate switch with **Preview**, so something can vibrate without a sound or sound without vibrating. **Sound volume** set to Accessibility volume makes the sounds follow your screen reader's volume, and play even when your phone is on vibrate or silent.
 
 A mention of your nick has irssi-sound's hilight sound; a highlight word has its own, two quick rising chirps, so you can tell which it was. While Heydrun is open, mentions and private messages in other buffers play the app's own sounds at the same volume too. While it isn't, their notifications follow Android's ringer and Do Not Disturb by default, as other apps' do; set **Notification sounds in the background**, under Notifications, to **At Heydrun's sound volume** to hear them at your screen reader's volume through silent mode and Do Not Disturb. Losing a connection, a failed login, being kicked or invited, your notify list and failed transfers notify while Heydrun isn't open. The sounds Android plays for notifications are separate from the in-app ones, and are changed in Notification categories, network by network; [Changing sounds](reference.md#changing-sounds) walks through it. The [settings reference](reference.md#how-sounds-and-notifications-work) explains it all.
 
@@ -262,7 +262,7 @@ Text fields have labels, and open the right keyboard: a number pad for ports, an
 
 ## Keyboards
 
-With a Bluetooth or USB keyboard, Heydrun's keys are irssi-style: the same ideas as irssi, held with Ctrl rather than Alt. Screen readers keep Alt for themselves (TalkBack's and SandFly's shortcut key is Alt unless you change it), so keys with Alt would never reach Heydrun; none of them claims Ctrl without its own key held.
+With a Bluetooth or USB keyboard, Heydrun's keys are irssi-style, held with Ctrl rather than Alt. Screen readers keep Alt for themselves (TalkBack's and SandFly's shortcut key is Alt unless you change it), so keys with Alt would never reach Heydrun; none of them claims Ctrl without its own key held.
 
 | Key | What it does |
 | --- | --- |

@@ -682,8 +682,7 @@ internal fun IrcViewModel.sendDccFile(uri: android.net.Uri, targetNick: String, 
 
             // With a proxy active we can't listen for an inbound connection, so an ACTIVE
             // send (where the peer dials us) is impossible. Force PASSIVE — we dial the
-            // peer outbound through the proxy instead. This mirrors how mIRC behind a
-            // SOCKS firewall falls back to reverse/passive DCC. If the user explicitly
+            // peer outbound through the proxy instead. If the user explicitly
             // pinned ACTIVE, tell them why we're overriding.
             val effectiveMode = if (sendProxy.enabled && mode != DccSendMode.PASSIVE) {
                 if (mode == DccSendMode.ACTIVE) {

@@ -41,7 +41,7 @@ When you quit or disconnect in Heydrun, ZNC treats it as Heydrun detaching: ZNC 
 
 ZNC keeps a buffer of recent lines for each channel and private message. How Heydrun gets them is set by **Playback**, shown with Server type at ZNC bouncer. It uses ZNC's playback module, which has to be loaded on ZNC; its instructions are with the module.
 
-- **Missed messages**, the default: once Heydrun has connected, it asks for every channel and private message at once, from the newest line it saw on that network, as Textual does. Heydrun remembers that place across restarts, so a reconnect doesn't repeat what you've read. Private messages are played too, which ZNC otherwise holds back. Joining a channel later doesn't ask again.
+- **Missed messages**, the default: once Heydrun has connected, it asks for every channel and private message at once, from the newest line it saw on that network. Heydrun remembers that place across restarts, so a reconnect doesn't repeat what you've read. Private messages are played too, which ZNC otherwise holds back. Joining a channel later doesn't ask again.
 - **Everything ZNC kept**: the whole of each buffer, every time you connect.
 - **Off**: Heydrun doesn't use the module, and ZNC plays its buffers its own way.
 
@@ -51,7 +51,7 @@ With Server type at IRC server, Heydrun uses Missed messages whenever the module
 
 Played-back lines are shown with the times ZNC kept for them.
 
-Closing a private message clears ZNC's copy of it too, as Textual does, so playback doesn't bring it back the next time you connect. That's for all your clients.
+Closing a private message clears ZNC's copy of it too, so playback doesn't bring it back the next time you connect. That's for all your clients.
 
 ### buffextras
 
@@ -65,7 +65,7 @@ clientbuffer isn't part of ZNC; the maintained version is [CyberShadow's](https:
 
 ## Sharing ZNC with other clients
 
-Heydrun sends its own commands to ZNC's modules, such as asking for playback or setting up push, with ZNC's `ZNC` command rather than as a message to `*playback` or `*push`, so they don't open a query in your other clients, such as irssi. Commands you type, such as `/znc`, are sent as messages, as you typed them.
+Heydrun sends its own commands to ZNC's modules, such as asking for playback or setting up push, with ZNC's `ZNC` command rather than as a message to `*playback` or `*push`, so they don't open a query in your other clients. Commands you type, such as `/znc`, are sent as messages, as you typed them.
 
 Without ZNC's route_replies module, ZNC sends the answer to a request such as WHO, NAMES or a channel's modes to every client, so another client may show a member list or WHO reply it didn't ask for. Heydrun keeps its member lists from joins, parts and the rest rather than asking for NAMES again, but it still asks for some of these when it joins. Loading route_replies (`/znc LoadMod route_replies`) sends each answer only to the client that asked; it needs nothing from Heydrun.
 

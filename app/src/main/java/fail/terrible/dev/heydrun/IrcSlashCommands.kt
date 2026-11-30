@@ -144,8 +144,8 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
             if (rest.isNotBlank()) privmsg("BotServ", rest)
         }
         // ZNC bouncer control: /znc <command> → PRIVMSG *status :<command>
-        // ZNC's own clients have used this shorthand for years; supporting it keeps muscle
-        // memory from HexChat / Quassel etc. working. Modules can be addressed with their
+        // ZNC users have typed this shorthand for years, so it works here too. Modules can be
+        // addressed with their
         // own pseudo-user (/msg *clientbuffer ..., /msg *playback ...) the long way.
         "znc" -> {
             val rest = typedFrom(1).trim()
@@ -696,9 +696,8 @@ internal suspend fun IrcClient.runSlashCommand(cmdLine: String, currentBuffer: S
         }
         "raw", "quote" -> {
             // /raw and /quote are aliases — both send the rest of the line verbatim to
-            // the server. /quote is the more traditional IRC name (mIRC, irssi, weechat
-            // all use it); /raw is the descriptive variant some clients prefer. Both
-            // are supported so muscle memory from any other client works here.
+            // the server. /quote is the traditional IRC name and /raw the descriptive
+            // one. Both are supported so whichever a user is used to works here.
             val line = typedFrom(1)
             if (line.isNotBlank()) {
                 val words = line.trim().split(' ').filter { it.isNotEmpty() }

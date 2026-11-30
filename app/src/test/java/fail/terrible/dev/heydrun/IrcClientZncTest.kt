@@ -43,7 +43,7 @@ class IrcClientZncTest {
     @Test
     fun everythingIsPlayedOnceFromTheNewestLineSeen() {
         val h = znc(seen = mapOf("bob" to 1000.0, "#chan" to 1200.25))
-        // One request for every channel and query, as Textual makes, and as ZNC's own command,
+        // One request for every channel and query, and as ZNC's own command,
         // which ZNC doesn't copy to the network's other clients as it does a PRIVMSG.
         val playback = { it: String -> it.contains("playback", ignoreCase = true) }
         assertEquals("ZNC *playback PLAY * 1200.251", h.server.expect(playback))

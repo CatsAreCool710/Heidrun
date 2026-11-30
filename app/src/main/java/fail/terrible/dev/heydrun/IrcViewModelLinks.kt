@@ -28,8 +28,8 @@ import kotlinx.coroutines.flow.update
 import fail.terrible.dev.heydrun.ui.kit.copyText
 
 /*
- * The Links list: every link posted this session, across all networks, newest first, as mIRC's
- * URL catcher, HexChat's URL Grabber and Konversation's URL Catcher keep them. Optional, and
+ * The Links list: every link posted this session, across all networks, newest first, so a
+ * link seen earlier is easy to find again. Optional, and
  * kept only while Heydrun runs.
  */
 

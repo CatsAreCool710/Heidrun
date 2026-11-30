@@ -23,7 +23,7 @@ import fail.terrible.dev.heydrun.data.ChannelSpeech
 import java.util.Locale
 
 /*
- * Speech commands, as mIRC With Speech, AddiSpeak and the screen reader MUD clients have them:
+ * Speech commands, for using Heydrun by ear:
  * turning reading aloud on and off, speaking, stopping, reading back, and quick facts read out.
  */
 

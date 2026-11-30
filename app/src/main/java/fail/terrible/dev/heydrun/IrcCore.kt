@@ -1051,7 +1051,7 @@ class IrcClient(val config: IrcConfig) {
 
     // ── The server's clock ────────────────────────────────────────────────────────────────
     // How far the server's clock is from the device's, so a line stamped a while ago by a slow
-    // server isn't taken for a replay. As Textual does, the welcome, PING and PONG say it: they
+    // server isn't taken for a replay. The welcome, PING and PONG say it, as they
     // are never replayed. Behind a bouncer those are the bouncer's own while chat lines carry
     // the network's time, so the echo of a message we sent, stamped by the network and matched
     // to when we wrote it, says it better and is kept once there is one.
@@ -1729,7 +1729,7 @@ class IrcClient(val config: IrcConfig) {
     /**
      * Sends [command] to the ZNC module [module], such as `*status` or `*push`, as ZNC's own ZNC
      * command (see [zncCommandLine]). Unlike a PRIVMSG to the module, ZNC doesn't copy it to the
-     * network's other clients, where it opened a query for the module, in irssi for one.
+     * network's other clients, where it would open a query for the module.
      */
     suspend fun zncCommand(module: String, command: String) {
         zncCommandLine(module, command)?.let { sendRaw(it) }

@@ -786,7 +786,7 @@ internal fun ChatComposer(
                             }
                             if (n > 0) { reviewLast(n); return@onPreviewKeyEvent true }
                         }
-                        // irssi's line editing: Ctrl+A and Ctrl+E to the start and end, Ctrl+U
+                        // Line editing keys: Ctrl+A and Ctrl+E to the start and end, Ctrl+U
                         // deletes to the start, Ctrl+W the word before the cursor. Ctrl+B,
                         // Ctrl+K, Ctrl+_ and Ctrl+O put in bold, colour, underline and reset.
                         if (ev.isCtrlPressed && !ev.isAltPressed && !ev.isShiftPressed) {
@@ -801,7 +801,7 @@ internal fun ChatComposer(
                             }
                             when (ev.key) {
                                 Key.A -> {
-                                    // Once to the start, as in irssi; twice quickly to select all.
+                                    // Once to the start; twice quickly to select all.
                                     val now = System.currentTimeMillis()
                                     if (now - lastCtrlAMs < 500) {
                                         input = TextFieldValue(t, androidx.compose.ui.text.TextRange(0, t.length))

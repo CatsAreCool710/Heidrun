@@ -146,8 +146,8 @@ internal fun IrcClient.buildNumericHandlers(
             }
             // If the server handed us a fallback nick (the configured nick was taken,
             // often our own ghost session lingering after a reconnect), try to reclaim it.
-            // Not through a bouncer, which keeps the nick itself, as Textual doesn't: there it
-            // fought the bouncer and the other clients sharing the nick.
+            // Not through a bouncer, which keeps the nick itself: there it
+            // would fight the bouncer and the other clients sharing the nick.
             if (nickRegainEnabled && !isBouncer && !nickEquals(me, config.nick)) {
                 launch { runNickReclaim() }
             }

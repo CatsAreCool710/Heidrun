@@ -29,7 +29,7 @@ import java.util.Locale
 internal const val CTCP_VERSION_REPLY_MAX = 200
 
 /**
- * What a variable stands for on this connection, now: irssi's own here, the phone's from
+ * What a variable stands for on this connection, now: the irssi ones here, the phone's from
  * [IrcClient.deviceVars]. The time is UTC through a proxy, as the TIME reply has it, so it
  * doesn't give away the time zone the proxy hides. Android's Build is read defensively: off a
  * phone, as in unit tests, it has none of these.
@@ -322,7 +322,7 @@ internal suspend fun IrcClient.onPrivmsg(
                         // Build the reply at call time so it always reflects the
                         // installed app version - never stale from a saved config.
                         ctcpLastReplyMs[senderKey] = now
-                        // A reply of the user's own, as irssi's ctcp_version_reply, one line and short.
+                        // A reply of the user's own, one line and short.
                         val own = expandClientVars(config.ctcpVersionReply) { clientVar(it) }
                             .replace(Regex("[\r\n\u0000\u0001]"), " ").trim().take(CTCP_VERSION_REPLY_MAX)
                         val reply = if (own.isNotEmpty()) "VERSION $own"
@@ -353,7 +353,7 @@ internal suspend fun IrcClient.onPrivmsg(
                         return
                     }
                     "FINGER", "USERINFO" -> {
-                        // The user's own reply, as irssi's ctcp_userinfo_reply, else the real name.
+                        // The user's own reply, else the real name.
                         val own = expandClientVars(config.ctcpUserinfoReply) { clientVar(it) }
                             .replace(Regex("[\r\n\u0000\u0001]"), " ").trim()
                         val safeRealname = own.ifEmpty { config.realname }.take(CTCP_USERINFO_REPLY_MAX)

@@ -200,7 +200,7 @@ For `/ban`, `/kb` and `/mute`, the letter chooses what the ban matches: `h` the 
 | `/quote <command>` | Alias for /raw — send a raw IRC line to the server |
 | `/sysinfo [part] [-show]` | Post your phone's details to the buffer: the parts switched on in Settings, Extras, System info, by default the app version, device and Android version, processor, memory, storage, graphics and uptime. A part's name, such as `battery`, `fold`, `screenreader` or `services`, sends just that one, on or off; `-show` shows it to you without sending it. The device is named by maker and model, never by the name you gave the phone. |
 | `/flip` | Flip a table |
-| `/set [name] [value]` | List settings, or one setting, or change it, as in irssi: `/set group_presence on`. `/set -default <name>` resets one |
+| `/set [name] [value]` | List settings, or one setting, or change it: `/set group_presence on`. `/set -default <name>` resets one |
 | `/toggle <name> [on\|off]` | Turn an on/off setting the other way |
 | `/chanset [speech\|mute\|highlight\|typing\|pin] [value]` | Show or change this buffer's own settings. `mute` takes on, off, or a length such as `30m`, `8h`, `1d` or `1w`; `pin` takes on or off. |
 | `/pin`, `/unpin` | Pin this channel or query to the top of its network in the buffer list, after the server buffer, or unpin it. `/pin up` and `/pin down` move it among the network's pins. |

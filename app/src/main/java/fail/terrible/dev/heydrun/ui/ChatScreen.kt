@@ -1212,7 +1212,7 @@ fun ChatScreen(
         val target = (if (forward) withMention else null) ?: order.firstOrNull { (state.buffers[it]?.unread ?: 0) > 0 }
         if (target != null) onSelectBuffer(target)
     }
-    /** The first conversation of the next network, as irssi's Ctrl+X. */
+    /** The first conversation of the next network (Ctrl+X). */
     fun goToNextNetwork() {
         val nets = state.networks.map { it.id }.filter { !buffersByNet[it]?.let { g -> listOfNotNull(g.serverKey) + g.others }.isNullOrEmpty() }
         if (nets.size < 2) return
@@ -1221,7 +1221,7 @@ fun ChatScreen(
         buffersByNet[next]?.let { g -> (listOfNotNull(g.serverKey) + g.others).firstOrNull() }?.let(onSelectBuffer)
     }
     /**
-     * Chat-wide keys, irssi-style but on Ctrl, which screen readers leave alone (TalkBack and
+     * Chat-wide keys, on Ctrl, which screen readers leave alone (TalkBack and
      * SandFly hold Alt): Ctrl+1 to Ctrl+0 and Ctrl+Alt+1 to Ctrl+Alt+0 for buffers 1 to 20,
      * Ctrl+N / Ctrl+P to the next or previous, Ctrl+X to the next network, Ctrl+Shift+A to the
      * next with activity, Ctrl+G to go to one by name. Each can be changed in Settings, Keyboard
@@ -1232,7 +1232,7 @@ fun ChatScreen(
         val ctrl = ev.isCtrlPressed
         val alt = ev.isAltPressed
         val shift = ev.isShiftPressed
-        // irssi's window keys: Alt+1 to Alt+0 are 1 to 10, Alt+Q to Alt+O are 11 to 20 (the
+        // Window keys: Alt+1 to Alt+0 are 1 to 10, Alt+Q to Alt+O are 11 to 20 (the
         // modifier can be changed in Settings).
         val settings = state.settings
         val numbers = settings.bufferNumberModifier
@@ -1246,7 +1246,7 @@ fun ChatScreen(
             Key.Y -> 16; Key.U -> 17; Key.I -> 18; Key.O -> 19
             else -> 0
         }
-        // 1 to 10 on the number row; 11 to 20 on irssi's letter row (Alt) or the number row with Alt added (Ctrl).
+        // 1 to 10 on the number row; 11 to 20 on the letter row (Alt) or the number row with Alt added (Ctrl).
         val windowNumber = when {
             digit > 0 && numbers.matches(ctrl, alt, shift) -> digit
             numbers.upperRowIsLetters && letter > 0 && numbers.matches(ctrl, alt, shift) -> letter

@@ -595,7 +595,7 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
             setTopic(chanKey, ev.topic)
 
             if (!st0.settings.hideTopicOnEntry) {
-                // mIRC-style join/topic info line, stamped locally. A replayed server-time
+                // The topic line shown on joining, stamped locally. A replayed server-time
                 // tag would sort it into the scrollback and collide with the logged copy.
                 val topicText = ev.topic ?: ""
                 val msg = "* " + appContext.getString(R.string.vm_ev_topic_is, ev.channel, topicText)
@@ -669,12 +669,12 @@ internal fun IrcViewModel.handleChannelEvent(netId: String, ev: IrcEvent) {
                         "mode" to (if (ev.adding) "+" else "-") + letter,
                         "victim" to ev.nick,
                         "prefix" to ev.prefix.toString(),
-                        // mIRC's names for the affected nick
+                        // The names mIRC scripts use for the affected nick
                         "opnick" to ev.nick, "vnick" to ev.nick, "hnick" to ev.nick,
                     )
                     val isMe = isMyNick(netId, ev.nick)
                     scriptEvent("MODE", netId, ev.channel, ev.byNick, isMe = isMe, fields = fields)
-                    // mIRC's per-status events
+                    // The per-status events mIRC scripts use
                     val named = when (letter) {
                         'o' -> if (ev.adding) "OP" else "DEOP"
                         'v' -> if (ev.adding) "VOICE" else "DEVOICE"

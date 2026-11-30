@@ -69,11 +69,10 @@ internal suspend fun IrcViewModel.sendServiceAuth(netId: String, client: IrcClie
 
 /**
  * NickServ asking you to identify after you've connected, as when services restart or you get your
- * nick back: sends the network's Service auth command again, as irssi's nickserv.pl and ZNC's
- * nickserv module do (HexChat identifies only on connecting). Only on the network's own nick, so a
- * password isn't tried for someone else's; only when [userHost] is the NickServ that first spoke
- * on this connection, so one who took the nick while services were away isn't sent it, as
- * nickserv.pl answers only the services host it's given; not when you're logged in already; and
+ * nick back: sends the network's Service auth command again, as ZNC's nickserv module does.
+ * Only on the network's own nick, so a password isn't tried for someone else's; only when
+ * [userHost] is the NickServ that first spoke on this connection, or the services host set for
+ * the network, so one who took the nick while services were away isn't sent it; not when you're logged in already; and
  * not within [REIDENTIFY_GAP_MS] of the last time.
  */
 internal fun IrcViewModel.maybeIdentifyAgain(netId: String, userHost: String?) {
@@ -134,8 +133,8 @@ internal fun zncCommandLine(module: String, command: String): String? {
 
 /**
  * Asks ZNC's playback module, once after connecting, for what it held back while this client
- * was away: every channel and query at once, from the newest line seen on this network, as
- * Textual does, or all of it under [ZncPlayback.ALL]. Then clears it if the network says so;
+ * was away: every channel and query at once, from the newest line seen on this network,
+ * or all of it under [ZncPlayback.ALL]. Then clears it if the network says so;
  * ZNC sends the whole playback before it reads the next command, so only what was played goes.
  */
 internal suspend fun IrcClient.zncPlayAll() {

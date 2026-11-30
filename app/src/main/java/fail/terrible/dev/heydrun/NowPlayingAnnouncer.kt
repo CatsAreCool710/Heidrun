@@ -30,7 +30,7 @@ import kotlinx.coroutines.withContext
 private const val NP_CHECK_MS = 10_000L
 
 /**
- * Says what's playing in the buffers set to, as AMIP does in mIRC: through the /np template,
+ * Says what's playing in the buffers set to: through the /np template,
  * when a track has played for [UiSettings.npAnnounceAfterSec], so one skipped past isn't, never
  * the same track twice running nor while paused, and in each buffer at most once every
  * [UiSettings.npAnnounceEveryMin] minutes, so a channel isn't flooded. Only connected buffers,

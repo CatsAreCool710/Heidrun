@@ -20,7 +20,7 @@ package fail.terrible.dev.heydrun
 
 // Server notices an IRC operator sees: who connects and leaves, kills, bans, links and floods.
 // Each server words them its own way; these are the ways in Solanum (Libera, OFTC), InspIRCd,
-// UnrealIRCd 6 and the UnrealIRCd 4 and 5 mIRC With Speech read, and Ergo, from their source.
+// UnrealIRCd 4, 5 and 6, and Ergo, from their source.
 // UnrealIRCd 6 also names each event (connect.LOCAL_CLIENT_CONNECT) and, to an operator with
 // unrealircd.org/json-log, attaches it as JSON, which say it surer than the words.
 // Recognising one changes nothing on the server: what's shown, read, played or notified is
@@ -40,7 +40,7 @@ val SNOTE_KINDS: List<ServerNoteKind> = ServerNoteKind.entries - ServerNoteKind.
 /** The busiest, people coming and going and changing nick, without a sound to start with. */
 private val SNOTE_BUSY = setOf(ServerNoteKind.CONNECT, ServerNoteKind.EXIT, ServerNoteKind.NICK)
 
-/** The kinds read aloud to start with: all, as irssi's status window shows them all. */
+/** The kinds read aloud to start with: all, so an operator misses none until choosing. */
 val SNOTE_USUAL_READ: Set<String> = SNOTE_KINDS.map { it.key }.toSet()
 
 /** The kinds with a sound to start with. */
@@ -228,7 +228,7 @@ private val PATTERNS: List<Pair<Regex, (MatchResult) -> ServerNote>> = listOf(
     // Ergo: x removed K-Line for mask; x killed N clients with a KLINE
     Regex("""^(\S+) removed ([KD]-Line) for (\S+)""") to { m -> note(ServerNoteKind.UNBAN, m, by = 1, banType = 2, mask = 3) },
     Regex("""^(\S+) \[[^\]]*] killed \d+ clients? with a ([KD]LINE)""") to { m -> note(ServerNoteKind.BAN, m, by = 1, banType = 2) },
-    // UnrealIRCd 4 and 5, as mIRC With Speech read: Temporary/Permanent/Global K-Line added for x
+    // UnrealIRCd 4 and 5: Temporary/Permanent/Global K-Line added for x
     Regex("""^(?:Temporary |Permanent |Global |Expiring )?(\S+-?Line|Shun|Spamfilter) added for (\S+)""", RegexOption.IGNORE_CASE) to { m ->
         note(ServerNoteKind.BAN, m, banType = 1, mask = 2)
     },

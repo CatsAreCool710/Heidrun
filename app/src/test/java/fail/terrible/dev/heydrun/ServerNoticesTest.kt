@@ -97,7 +97,7 @@ class ServerNoticesTest {
     }
 
     @Test
-    fun olderUnrealircdAsMircWithSpeechRead() {
+    fun olderUnrealircdNoticesAreRecognised() {
         check("*** Notice -- Client connecting on port 6697: alice (al@host.example) [clients] [secure TLS_AES]",
             CONNECT, "nick" to "alice", "host" to "host.example")
         check("*** Notice -- Client exiting: alice (al@host.example) [Quit: bye]", EXIT, "nick" to "alice", "reason" to "Quit: bye")

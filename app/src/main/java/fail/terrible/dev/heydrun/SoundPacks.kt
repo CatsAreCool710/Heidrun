@@ -26,8 +26,8 @@ import java.io.File
 import java.util.Locale
 import java.util.zip.ZipInputStream
 
-// Sound packs: a folder or zip of sounds named after events, as mIRC With Speech's packs are, set
-// on Heydrun's sounds all at once. A sound the pack leaves out keeps what it had.
+// Sound packs: a folder or zip of sounds named after events, set on Heydrun's sounds all at
+// once. A sound the pack leaves out keeps what it had.
 
 /** The audio files a pack may hold. */
 private val PACK_EXTENSIONS = setOf("wav", "ogg", "mp3", "flac", "m4a", "opus")

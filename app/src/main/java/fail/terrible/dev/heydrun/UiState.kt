@@ -30,7 +30,7 @@ enum class TypingAlert { OFF, SOUND, SPEAK, BOTH }
 
 /**
  * Which buffers' messages and events make their sound: the one on screen, the one you're in even
- * while Heydrun isn't on screen, or every buffer, as irssi-sound plays them.
+ * while Heydrun isn't on screen, or every buffer.
  */
 enum class BufferSounds { ON_SCREEN, CURRENT, ALL }
 
@@ -242,8 +242,8 @@ enum class SpeechTime { OFF, BEFORE, AFTER }
 enum class SpeechEngine { SCREEN_READER, TEXT_TO_SPEECH }
 
 /**
- * Where a line for the network shows: the server buffer only; also the buffer you're in, as irssi's
- * status window and active window; or every channel and query of that network as well.
+ * Where a line for the network shows: the server buffer only; also the buffer you're in, so it's
+ * seen where you are; or every channel and query of that network as well.
  */
 enum class ShownWhere { SERVER, HERE, EVERYWHERE }
 
@@ -307,7 +307,7 @@ data class UiSettings(
     val timestampStyle: TimestampStyle = TimestampStyle.SQUARE,
     /**
      * Show and read each line's time as the server stamped it, your own lines' from their echo,
-     * as Textual does. Off, as irssi has it: a live line shows when it arrived, by the phone's
+     * Off by default: a live line shows when it arrived, by the phone's
      * clock, so a server whose clock is off doesn't put others' lines out of step with yours.
      * Replayed lines show the server's time either way.
      */
@@ -349,7 +349,7 @@ data class UiSettings(
     val hideMotdOnConnect: Boolean = false,
     /** The screen reader reads new messages in the open buffer aloud, as announcements. */
     val readMessagesAloud: Boolean = true,
-    /** With [readMessagesAloud], the kinds of line read aloud, as irssi's message levels; mentions always are. */
+    /** With [readMessagesAloud], the kinds of line read aloud; mentions always are. */
     val speechLevels: Set<SpeechLevel> = DEFAULT_SPEECH_LEVELS,
     /** With [readMessagesAloud], your own messages and actions are read too. */
     val readOwnMessagesAloud: Boolean = false,
@@ -390,8 +390,8 @@ data class UiSettings(
     /** Swipe a message sideways to reply. Off by default, so scrolling can't start one; Reply is always in its actions. */
     val swipeToReply: Boolean = false,
     /**
-     * In a channel, start a reply with the nick it answers, as Goguma does, even when the reply
-     * tag is sent: clients without IRCv3 replies, such as irssi and HexChat, show only the line.
+     * In a channel, start a reply with the nick it answers, even when the reply tag is sent:
+     * clients without IRCv3 replies show only the line.
      */
     val replyNamesNick: Boolean = true,
     /** A shape before each nick, the same for a nick every time, so people can be told apart without colour. */
@@ -531,7 +531,7 @@ data class UiSettings(
      * not on screen say where they're from. The one on screen by default.
      */
     val speechBuffers: BufferSounds = BufferSounds.ON_SCREEN,
-    /** Say "Is Caps Lock on?" after a message sent all in capitals, as mIRC With Speech asks. On by default. */
+    /** Say "Is Caps Lock on?" after a message sent all in capitals. On by default. */
     val capsLockCheck: Boolean = true,
     /** [AppSound.toggle]s turned off. Kept as the ones off, so a new sound starts on. */
     val appSoundsOff: Set<String> = emptySet(),
@@ -542,11 +542,11 @@ data class UiSettings(
     val mentionSoundInView: Boolean = true,
     /** Post notifications for other conversations while Heydrun is open; when off, only their sound plays. */
     val notifyWhileOpen: Boolean = true,
-    /** Show an invite in the buffer on screen too, as HexChat and irssi do, not only in the server buffer. */
+    /** Show an invite in the buffer on screen too, not only in the server buffer. */
     /** Where an invite shows besides the server buffer; and whether it asks to join, while Heydrun is open. */
     val invitesShown: ShownWhere = ShownWhere.HERE,
     val askInvites: Boolean = false,
-    /** Joins at once instead, as mIRC's Auto-join channel on invite: off, as anyone can invite you anywhere. */
+    /** Joins at once instead: off, as anyone can invite you anywhere. */
     val autoJoinInvites: Boolean = false,
     /** How mention, highlight word and private message notifications sound while Heydrun isn't open. */
     val backgroundSoundRoute: BackgroundSoundRoute = BackgroundSoundRoute.ANDROID,
@@ -628,9 +628,9 @@ data class UiSettings(
      * replied to, so a stranger cannot learn the client, the platform or the clock.
      */
     val ctcpRepliesEnabled: Boolean = true,
-    /** Own CTCP VERSION reply, as irssi's ctcp_version_reply; blank for Heydrun's. */
+    /** Own CTCP VERSION reply; blank for Heydrun's. */
     val ctcpVersionReply: String = "",
-    /** Own CTCP USERINFO and FINGER reply, as irssi's ctcp_userinfo_reply; blank for the real name. */
+    /** Own CTCP USERINFO and FINGER reply; blank for the real name. */
     val ctcpUserinfoReply: String = "",
     /** Switch back to the configured nick after connecting on a fallback. */
     val nickRegainEnabled: Boolean = true,

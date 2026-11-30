@@ -228,7 +228,7 @@ fun BufferRow(
             val otherKeys = grouped?.others ?: emptyList()
 
             // A network is expanded unless its id is in the collapsed set.
-            // Empty set (default) = all expanded, matching HexChat behaviour.
+            // Empty set (default) = all expanded, so every buffer shows at first.
             val expanded = nId !in state.collapsedNetworkIds
 
             if (state.channelsOnly) {

@@ -26,7 +26,7 @@ When in doubt, echo. A line in the chat can be found again with a swipe, `/last`
 
 An echo is a local line, like Heydrun's own command results. An echo into the buffer on screen within a few seconds of a command you typed is read aloud as that command's result, as Heydrun's own are: even with reading aloud off, and during Do not disturb. So a script's answer to its own command, such as `/roll`, is heard at once.
 
-Any other echo is one of Heydrun's notes, as irssi prints a script's output, so it's read aloud only when **Read messages aloud** and **Heydrun's notes**, under Heydrun's lines read aloud, are both on. In a server buffer it's one of Heydrun's notices, which are read by default. Otherwise a screen reader user finds the line the way they find any other: by swiping to it, or with `/last` or Ctrl+Shift+1.
+Any other echo is one of Heydrun's notes, so it's read aloud only when **Read messages aloud** and **Heydrun's notes**, under Heydrun's lines read aloud, are both on. In a server buffer it's one of Heydrun's notices, which are read by default. Otherwise a screen reader user finds the line the way they find any other: by swiping to it, or with `/last` or Ctrl+Shift+1.
 
 So for the answer to something the person just did, such as a command or a button, either:
 

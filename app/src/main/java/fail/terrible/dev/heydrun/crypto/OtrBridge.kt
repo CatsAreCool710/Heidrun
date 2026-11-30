@@ -357,7 +357,7 @@ class OtrBridge(
         fun format(fp: String): String =
             fp.filter { !it.isWhitespace() }.uppercase(Locale.ROOT).chunked(8).joinToString(" ")
 
-        /** An action travels inside OTR as "/me ...", as Pidgin and irssi-otr send it. */
+        /** An action travels inside OTR as "/me ...", so OTR clients such as irssi-otr read it as one. */
         internal fun toOtrText(text: String): String =
             if (text.startsWith("\u0001ACTION ") && text.endsWith("\u0001") && text.length > 9) {
                 "/me " + text.substring(8, text.length - 1)

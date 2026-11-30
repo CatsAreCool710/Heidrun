@@ -135,8 +135,8 @@ fun IrcViewModel.clearE2eKeyForTarget(networkId: String, target: String) {
 }
 
 /**
- * Set a Blowfish key for [target] from a passphrase used directly as the key, as HexChat's
- * fishlim does, so both clients derive the same key. Passphrases over 56 bytes are rejected
+ * Set a Blowfish key for [target] from a passphrase used directly as the key, the way HexChat's
+ * fishlim takes it, so keys made with it match. Passphrases over 56 bytes are rejected
  * rather than truncated. Returns the key info, or a failure reason.
  */
 fun IrcViewModel.setE2eBlowfishPassphrase(networkId: String, target: String, passphrase: String): E2eImportResult {
@@ -152,7 +152,7 @@ fun IrcViewModel.setE2eBlowfishPassphrase(networkId: String, target: String, pas
         // The "key bytes" surfaced to the dialog for Blowfish are the
         // passphrase the user typed. Showing them back is useful for the
         // "reveal key" flow so the user can re-copy the passphrase for
-        // their HexChat-using friend later.
+        // the friend they share it with later.
         E2eImportResult.Success(E2eKeyInfo(
             fail.terrible.dev.heydrun.crypto.E2eScheme.BLOWFISH, fp,
             android.util.Base64.encodeToString(raw, android.util.Base64.NO_WRAP or android.util.Base64.NO_PADDING),

@@ -46,7 +46,7 @@ class CommandHintsTest {
     fun everyHandledCommandHasAHint() {
         val handled = branches("IrcViewModelInput.kt", "        when (cmd) {\n            \"age\"", 12) +
             branches("IrcSlashCommands.kt", "    when (cmd) {", 8) +
-            // irssi's short forms, turned into the long ones before either.
+            // The short forms, turned into the long ones before either.
             setOf("j", "q", "wc", "win", "w")
         assertTrue(handled.size > 100)
         val hinted = IRC_COMMANDS.map { it.name }.toSet()

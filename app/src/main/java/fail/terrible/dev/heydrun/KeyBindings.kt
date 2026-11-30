@@ -82,7 +82,7 @@ enum class ChatAction(val id: String, val labelRes: Int, val default: KeyCombo) 
     NEXT_BUFFER("next_buffer", R.string.key_next_buffer, KeyCombo(ctrl = true, keyCode = KeyEvent.KEYCODE_N)),
     PREV_BUFFER("prev_buffer", R.string.key_prev_buffer, KeyCombo(ctrl = true, keyCode = KeyEvent.KEYCODE_P)),
     NEXT_ACTIVE("next_active", R.string.key_next_active, KeyCombo(ctrl = true, shift = true, keyCode = KeyEvent.KEYCODE_A)),
-    // No key by default: irssi has none, and Alt+Shift+Up, the obvious one, is a screen reader's.
+    // No key by default: Alt+Shift+Up, the obvious one, is a screen reader's.
     PREV_ACTIVE("prev_active", R.string.key_prev_active, KeyCombo(keyCode = KeyEvent.KEYCODE_UNKNOWN)),
     NEXT_NETWORK("next_network", R.string.key_next_network, KeyCombo(ctrl = true, keyCode = KeyEvent.KEYCODE_X)),
     GO_TO("go_to", R.string.switcher_title, KeyCombo(ctrl = true, keyCode = KeyEvent.KEYCODE_G)),
@@ -97,7 +97,7 @@ enum class ChatAction(val id: String, val labelRes: Int, val default: KeyCombo) 
     REVIEW_NEXT("review_next", R.string.key_review_next, KeyCombo(ctrl = true, shift = true, keyCode = KeyEvent.KEYCODE_DPAD_DOWN)),
     // Not Ctrl+Shift+End, which selects to the end of the text being typed.
     REVIEW_NEWEST("review_newest", R.string.key_review_newest, KeyCombo(ctrl = true, shift = true, keyCode = KeyEvent.KEYCODE_N)),
-    // Read the reviewed message again, and copy it, as AddiSpeak has them.
+    // Read the reviewed message again, and copy it.
     REVIEW_REPEAT("review_repeat", R.string.key_review_repeat, KeyCombo(ctrl = true, shift = true, keyCode = KeyEvent.KEYCODE_SPACE)),
     REVIEW_COPY("review_copy", R.string.key_review_copy, KeyCombo(ctrl = true, shift = true, keyCode = KeyEvent.KEYCODE_C)),
     ;
@@ -112,7 +112,7 @@ enum class NumberModifier(val label: String?) {
     ALT("Alt"), CTRL("Ctrl"), CTRL_ALT("Ctrl+Alt"), ALT_SHIFT("Alt+Shift"), CTRL_SHIFT("Ctrl+Shift"), OFF(null);
 
     /**
-     * Buffers 11 to 20: with Alt in the modifier, irssi's letter row Q to O; otherwise the number
+     * Buffers 11 to 20: with Alt in the modifier, the letter row Q to O; otherwise the number
      * row with Alt added, so Ctrl gives Ctrl+Alt+1 to Ctrl+Alt+0.
      */
     val upperRowIsLetters: Boolean get() = this == ALT || this == ALT_SHIFT || this == CTRL_ALT

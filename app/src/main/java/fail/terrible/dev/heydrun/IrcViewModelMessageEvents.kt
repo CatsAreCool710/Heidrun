@@ -574,7 +574,7 @@ internal fun IrcViewModel.handleMessageEvent(netId: String, ev: IrcEvent) {
             }
             // A personal notice has sounded as a private message above. A service's answer with
             // a sound of its own (identify, memos) plays that; any other notice written to you sounds
-            // wherever it lands, as in irssi-sound; the rest in the buffer on screen.
+            // wherever it lands; the rest in the buffer on screen.
             val mine = isMyNick(netId, ev.from)
             val nickServ = st.networks.firstOrNull { it.id == netId }?.nickServ ?: "NickServ"
             val serviceSound = if (!replayedNotice && !ev.isServer) serviceNoticeSound(ev.from, ev.text, nickServ) else null

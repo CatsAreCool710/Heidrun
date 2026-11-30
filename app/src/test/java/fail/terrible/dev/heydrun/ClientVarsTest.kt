@@ -34,7 +34,7 @@ class ClientVarsTest {
     private fun lookup(name: String): String? { asked += name; return values[name] }
 
     @Test
-    fun irssisOwnDefaultReadsAsItDoes() {
+    fun theUsualReplyReadsAsItShould() {
         assertEquals("Heydrun v1.8.3 - running on Android arm64-v8a", expandClientVars("Heydrun v\$J - running on \$sysname \$sysarch", ::lookup))
     }
 

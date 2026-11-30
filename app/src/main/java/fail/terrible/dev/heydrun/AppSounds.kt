@@ -175,7 +175,7 @@ internal class AppSounds(context: Context, stream: AppSoundStream) {
     }
 
     /**
-     * Plays [sound] at [volume] (0 to 1). Like irssi-sound's flood protection, the same sound
+     * Plays [sound] at [volume] (0 to 1). To protect against floods, the same sound
      * plays at most every 250 ms, so a busy channel or a netsplit doesn't become a din.
      */
     fun play(sound: AppSound, volume: Float) {

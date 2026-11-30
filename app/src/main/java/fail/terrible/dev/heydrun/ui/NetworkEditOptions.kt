@@ -217,8 +217,8 @@ internal fun ColumnScope.NotificationsSection(
             description = stringResource(R.string.network_notify_errors_desc),
         )
 
-        // What this network reads aloud, as mIRC With Speech can quiet a whole server; a buffer's
-        // own choice comes first.
+        // What this network reads aloud, so a whole server can be quieted; a buffer's own choice
+        // comes first.
         ChoicePicker(
             label = stringResource(R.string.network_speech),
             choices = listOf(

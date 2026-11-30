@@ -24,7 +24,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /*
- * /set, /toggle and /chanset, as in irssi. Settings are named in snake_case from the keys they
+ * /set, /toggle and /chanset. Settings are named in snake_case from the keys they
  * are saved under (groupPresence is group_presence), so every setting can be read and changed
  * without a list to keep up to date. A change goes through the saved form and back, so a value
  * the setting can't take falls back the way a damaged settings file would, and is reported.
@@ -78,7 +78,7 @@ internal fun IrcViewModel.setCommand(args: String, toggle: Boolean, say: (String
     }
     val key = values.keys.firstOrNull { folded(it) == folded(name) }
     if (key == null) {
-        // No exact name: list the ones containing it, as irssi does.
+        // No exact name: list the ones containing it.
         val matches = values.keys.filter { folded(it).contains(folded(name)) }.sortedBy { snake(it) }
         if (matches.isEmpty() || toggle || reset || value.isNotEmpty()) say(appContext.getString(R.string.set_unknown, name))
         else matches.forEach { k -> say("${snake(k)} = ${shown(values[k])}") }
@@ -89,7 +89,7 @@ internal fun IrcViewModel.setCommand(args: String, toggle: Boolean, say: (String
 
     val newValue: Any = when {
         reset -> repo.toSettingsJson(UiSettings()).opt(key) ?: run { say(appContext.getString(R.string.set_unknown, name)); return }
-        // Reading levels change as irssi's do: +JOINS -QUITS, plain names, ALL, NONE or DEFAULT.
+        // Reading levels take changes: +JOINS -QUITS, plain names, ALL, NONE or DEFAULT.
         key == "speechLevels" && !toggle -> changeSpeechLevels(_state.value.settings.speechLevels, value)
             ?.let { speechLevelsText(it) }
             ?: run { say(appContext.getString(R.string.set_bad_value, value, snake(key))); return }

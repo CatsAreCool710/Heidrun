@@ -977,7 +977,7 @@ internal fun IrcViewModel.handleServerEvent(netId: String, ev: IrcEvent) {
                                 rt.client.sendRaw(if (c.key.isNullOrBlank()) "JOIN ${c.channel}" else "JOIN ${c.channel} ${c.key}")
                             }
 
-                            // 5. Post-connect commands (one per line, like mIRC's Perform)
+                            // 5. Post-connect commands (one per line)
                             //    Supports both /slash commands and raw IRC lines.
                             //    Per-command delay: append  ;wait N  or  ;wait Ns  to a line
                             //    (e.g. "/msg NickServ identify pass ;wait 3") to pause N seconds

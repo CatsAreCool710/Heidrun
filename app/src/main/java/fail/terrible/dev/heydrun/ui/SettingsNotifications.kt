@@ -325,7 +325,7 @@ item(key = "app_sound_volume") {
             volumeLabel, volumeValue, steps = 9)
     }
 }
-// Which buffers sound: the one on screen, the one you're in, or all, as irssi-sound plays them.
+// Which buffers sound: the one on screen, the one you're in, or all.
 if (s.appSoundsEnabled) item(key = "buffer_sounds") {
     Column(Modifier.fillMaxWidth()) {
         ChoicePicker(
@@ -474,8 +474,8 @@ private fun ApplyAppSoundsButton(s: UiSettings) {
 }
 
 /**
- * A sound pack, from a folder or a zip, sets every sound it has a file for at once, as mIRC With
- * Speech's packs do; Use Heydrun's sounds puts them all back. Each says what it did.
+ * A sound pack, from a folder or a zip, sets every sound it has a file for at once;
+ * Use Heydrun's sounds puts them all back. Each says what it did.
  */
 @androidx.compose.runtime.Composable
 private fun SoundPackButtons(onUpdate: (UiSettings.() -> UiSettings) -> Unit) {

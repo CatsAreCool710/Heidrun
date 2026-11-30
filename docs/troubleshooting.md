@@ -14,7 +14,7 @@ To see exactly what's going on, turn on Raw protocol log in Settings, under IRC.
 
 ## Times look wrong, or messages arrive out of order
 
-A server whose clock is off stamps everyone else's messages with its own time. Heydrun shows a new message with the time it arrived, by your phone's clock, as irssi does, and keeps messages in the order they arrived, so this only shows if you turn on **Show the server's time**, in Settings, Chat, which shows the server's time instead. Heydrun also measures how far off the server's clock is, so its messages aren't taken for history played back. If one network's times are all a minute or two out, tell its admins: their server's clock needs setting.
+A server whose clock is off stamps everyone else's messages with its own time. Heydrun shows a new message with the time it arrived, by your phone's clock, and keeps messages in the order they arrived, so this only shows if you turn on **Show the server's time**, in Settings, Chat, which shows the server's time instead. Heydrun also measures how far off the server's clock is, so its messages aren't taken for history played back. If one network's times are all a minute or two out, tell its admins: their server's clock needs setting.
 
 ## Heydrun disconnects in the background
 
@@ -50,7 +50,7 @@ If the nick is yours and registered, someone, or an old connection of yours, may
 When you send a file or start a DCC chat, the other person's client connects to your phone. On mobile data, and on most Wi-Fi networks, your phone can't accept incoming connections, so sending fails even though receiving works.
 
 - On your own Wi-Fi, forward the ports set in Lowest incoming port and Highest incoming port to your phone.
-- Set DCC send mode to Passive, so the other person's client listens and your phone connects to it. This works for files and chats, if their client supports passive DCC, as HexChat, irssi and KVIrc do. Through a proxy, Heydrun always offers passive.
+- Set DCC send mode to Passive, so the other person's client listens and your phone connects to it. This works for files and chats, if their client supports passive DCC. Through a proxy, Heydrun always offers passive.
 - Receiving needs your phone to reach the sender. If their network blocks incoming connections, their client may offer passive (reverse) DCC instead, which Heydrun accepts.
 - Encrypted transfers (SDCC) only work if both clients support them.
 

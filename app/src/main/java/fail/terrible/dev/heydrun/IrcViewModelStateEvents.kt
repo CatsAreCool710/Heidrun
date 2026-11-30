@@ -111,8 +111,8 @@ internal fun IrcViewModel.handleStateEvent(netId: String, ev: IrcEvent) {
             if (_state.value.buffers.containsKey(chanKey)) {
                 append(chanKey, from = null, text = "* " + appContext.getString(R.string.vm_invited_here, ev.from), speechKind = "invite", timeMs = ev.timeMs, doNotify = false, isLocal = false)
             }
-            // And as Where invites show says: in the buffer on screen, as HexChat and irssi show an
-            // invite in the window you're in, or in every buffer; read once, in the one on screen.
+            // And as Where invites show says: in the buffer on screen, so you see an invite
+            // where you are, or in every buffer; read once, in the one on screen.
             val st = _state.value
             for (key in alsoShownIn(netId, st.settings.invitesShown)) {
                 if (key == chanKey) continue

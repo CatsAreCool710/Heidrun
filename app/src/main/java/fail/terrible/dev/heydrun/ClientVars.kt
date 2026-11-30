@@ -19,8 +19,8 @@
 package fail.terrible.dev.heydrun
 
 /**
- * The named variables Heydrun fills in, as irssi's expandos are: in your own CTCP replies, your
- * quit, part and away messages, aliases, and Post-connect commands. irssi's single letters come too: $J the version
+ * The named variables Heydrun fills in: in your own CTCP replies, your quit, part and away
+ * messages, aliases, and Post-connect commands. irssi's single letters work too: $J the version
  * ($j as well), $N the nick, $Y the real name and $Z the time. Each is read only when a message
  * uses it, and none needs a permission Heydrun doesn't already have.
  */

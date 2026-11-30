@@ -120,7 +120,7 @@ internal suspend fun IrcClient.handleMessageCommand(
             "ERROR" -> {
                 val message = msg.trailing ?: msg.params.joinToString(" ")
                 // After our own QUIT, ERROR is the server's goodbye ("Closing Link: ... (Client
-                // Quit)"), not an error. Shown in its own words, as irssi and HexChat do, and the
+                // Quit)"), not an error. Shown in its own words, and the
                 // disconnect is ours, said once as Disconnected.
                 if (userClosing) {
                     send(IrcEvent.ServerError(message, goodbye = true))

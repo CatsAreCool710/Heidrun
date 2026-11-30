@@ -160,8 +160,8 @@ internal fun IrcViewModel.playAppSoundOnce(netId: String, sound: AppSound, detai
 
 /**
  * Whether [bufferKey]'s messages and events make their sound, by Sounds for messages and events:
- * the buffer on screen, the buffer you're in even while Heydrun isn't on screen, or every buffer,
- * as irssi-sound plays them. A muted buffer is quiet unless it's on screen. While Heydrun isn't on
+ * the buffer on screen, the buffer you're in even while Heydrun isn't on screen, or every buffer.
+ * A muted buffer is quiet unless it's on screen. While Heydrun isn't on
  * screen they play only with Play sounds in the background on (see [playAppSound]).
  */
 internal fun IrcViewModel.bufferSoundsFor(bufferKey: String): Boolean {

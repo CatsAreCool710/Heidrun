@@ -780,8 +780,7 @@ data class NetworkProfile(
     /** The account service's nick where it isn't NickServ, as ZNC's NickServName; blank for NickServ. */
     val nickServName: String = "",
     /**
-     * The services' user@host, or host, that NickServ is answered from, as irssi's nickserv.pl has
-     * it; blank to trust the NickServ that first speaks after connecting.
+     * The services' user@host, or host, that NickServ is answered from; blank to trust the NickServ that first speaks after connecting.
      */
     val nickServHost: String = "",
     val autoCommandsText: String = "",

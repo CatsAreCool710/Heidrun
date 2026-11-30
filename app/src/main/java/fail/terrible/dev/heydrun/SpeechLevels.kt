@@ -53,7 +53,7 @@ enum class SpeechLevel(val readByDefault: Boolean, vararg val aliases: String) {
 /** The levels a fresh install reads aloud. */
 val DEFAULT_SPEECH_LEVELS: Set<SpeechLevel> = SpeechLevel.entries.filter { it.readByDefault }.toSet()
 
-/** The channel events, which irssi users keep quiet most often. */
+/** The channel events, the kinds most often kept quiet. */
 val EVENT_SPEECH_LEVELS: Set<SpeechLevel> = setOf(
     SpeechLevel.JOINS, SpeechLevel.PARTS, SpeechLevel.QUITS, SpeechLevel.NICKS,
     SpeechLevel.KICKS, SpeechLevel.MODES, SpeechLevel.TOPICS,
@@ -69,7 +69,7 @@ internal fun speechLevelNamed(word: String): SpeechLevel? {
 }
 
 /**
- * [current] changed as irssi changes a level setting: `+JOINS -QUITS` adds and removes, plain
+ * [current] changed by a level setting in irssi's form: `+JOINS -QUITS` adds and removes, plain
  * names replace the whole set, and ALL, NONE and DEFAULT stand for those sets. Null when a word
  * names no level.
  */

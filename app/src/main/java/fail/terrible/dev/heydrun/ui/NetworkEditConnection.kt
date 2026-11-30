@@ -442,7 +442,7 @@ internal fun ColumnScope.ConnectionSection(
                 )
             }
         }
-        // Buffer mutes and pins shared with soju's other clients, such as goguma.
+        // Buffer mutes and pins shared with soju's other clients.
         if (serverType == fail.terrible.dev.heydrun.ServerType.SOJU ||
             (serverType == fail.terrible.dev.heydrun.ServerType.DETECT && liveConn?.detectedBouncer == "soju")
         ) {

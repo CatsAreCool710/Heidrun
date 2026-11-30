@@ -25,7 +25,7 @@ trap 'rm -rf "$tmp"' EXIT
 git -C "$root" fetch -q origin main dev
 for branch in main dev; do
     mkdir -p "$tmp/$branch"
-    git -C "$root" archive "origin/$branch" docs dev-docs tools/site | tar -x -C "$tmp/$branch"
+    git -C "$root" archive "origin/$branch" docs dev-docs tools/site branding | tar -x -C "$tmp/$branch"
 done
 
 # The guides, main's first, as each builder starts its folder empty; then the home page, which

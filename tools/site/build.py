@@ -30,8 +30,9 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 DOCS = ROOT / "docs"
-# The app icon for the browser tab, and the logo for the home page.
-ICON = ROOT / "app/src/main/res/drawable-nodpi/heydrun_icon.png"
+# The app icon for the browser tab, and the logo for the home page, from branding/, which
+# deploy.sh takes out of each branch along with the guides.
+ICON = ROOT / "branding/heydrun_icon.png"
 LOGO = ROOT / "branding/heydrun_logo_1024.png"
 SITE_NAME = "Heydrun"
 

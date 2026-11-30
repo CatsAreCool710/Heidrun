@@ -33,8 +33,10 @@ abstract class VmTest {
         profile: fail.terrible.dev.heydrun.data.NetworkProfile.() -> fail.terrible.dev.heydrun.data.NetworkProfile = { this },
         /** The capabilities the test server offers. */
         caps: String = "echo-message",
+        /** What the test server says once logged in. */
+        welcome: List<String> = DEFAULT_WELCOME,
         settings: UiSettings.() -> UiSettings = { this },
-    ) = VmHarness(caps = caps, settings = settings, profile = profile).also { harnesses += it }
+    ) = VmHarness(caps = caps, welcome = welcome, settings = settings, profile = profile).also { harnesses += it }
 
     @After
     fun tearDown() = harnesses.forEach { it.close() }

@@ -35,6 +35,12 @@ All notable changes to Heydrun are documented here, including HexDroid's history
 - Read aloud on this network, in the network editor: all messages, only mentions or off for a whole network, under each buffer's own choice.
 - Caps Lock check, on by default: after a message sent all in capitals, Heydrun asks whether Caps Lock is on.
 
+### Scripts
+- Browse scripts is a short list: one button for each script, its name, summary and whether it's installed, under a heading for each category, with a category to show and a search. Each opens a page of its own with what it does, its commands and their help, what it reaches, and Install, Update, Turn on or off and Remove. Repositories and installing from a link have their own page, and Update all updates every script you haven't changed.
+- Scripts have categories, Fun, Games, Text effects, Tools, Channel moderation and Music and media, and a short summary. A script in Games has the Game badge, in place of @game.
+- Sixteen new scripts in the catalogue: rps, roulette, hangman and slots; fortune, quote and karma; smallcaps; calc, seen, weather, define, remind and tell; greet and poll.
+- The script language: a built-in function or field comes before a script's alias of the same name, so a script's /calc no longer takes $calc() from every script. unsetat takes an entry out of a map or list. A ; straight after text is text, so a message can have one; a note after code still needs a space before it. An alias used without brackets gives back its list or map.
+
 ### IRC
 - What you type goes before what scripts and now-playing announcements send, so a busy script never holds up your reply. And each network has a Sending pace, in its Connection settings: as most servers expect (the default, as before), more carefully, faster, or off.
 - Scripts can see where you are on IRC: `$networks`, `$chans`, `$nicks(#chan)`, `$usercount`, `$topic`, and `$isop`, `$ishop`, `$isvoice` and `$ison` for a nick in a channel, as mIRC scripts can, so a brag script can count your channels, ops and people.

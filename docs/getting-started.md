@@ -4,6 +4,8 @@
 
 The first time you open Heydrun, it asks for your language and a nickname. Your nickname is used on all the built-in networks. Heydrun takes up to 16 characters here. IRC itself has no single limit: the original standard allowed 9, and each network now sets its own and tells Heydrun when you connect. On a network with a lower limit, the server cuts your nickname short or asks for another, and Heydrun follows.
 
+Under Keeping conversations, it also offers **Keep history**, to keep conversations on the phone to scroll back through, **Keep text logs**, and **Keep encrypted messages**. All three are off to start with. You can change them later in Settings, History and logs.
+
 Next, the Permissions screen offers these. Nothing is asked until you choose it:
 
 - **Notifications**: choose Allow, and Android asks whether Heydrun may show notifications. Allow it if you want to hear about mentions and private messages while Heydrun is in the background.

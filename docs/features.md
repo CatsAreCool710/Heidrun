@@ -30,14 +30,16 @@ Heydrun is built and tested with TalkBack, for screen reader and braille users f
 - Replies, emoji reactions and message deletion, on servers that support them, and Send again for a message the server refused.
 - Upload a file from the message field, on servers that offer it, such as soju and Ergo.
 - Search one buffer with `/find`, or every buffer on a network with `/gsearch`.
-- Find in conversation, in More actions or with `/find`: moves through the matches in the buffer, and past the oldest one loaded into the history kept on your phone. `/lastlog` lists them, as irssi's does, and `/scrollback goto` goes to a time or date.
+- Find in conversation, in More actions or with `/find`: moves through the matches in the buffer, and past the oldest one loaded into the history kept on your phone. `/lastlog` lists them, and `/scrollback goto` goes to a time or date.
 - Search the kept history, the saved logs, and a soju bouncer's history, from More actions, Search history (Search logs without kept history): in this buffer, this network, or everywhere, including channels you've left and networks you've deleted. Each result shows its line with the lines around it, and opens the buffer at that line.
-- A list of the messages that mention you, with `/mentions`.
+- A list of the messages that mention you, with `/mentions`, kept across restarts with Keep history on.
+- Keep history on your phone, off to start with, so a buffer opens with what was said before and scrolls back through it: for as many days as you choose, with events going sooner and a size limit if you like, and each conversation kept or left out. A conversation you close keeps its history, loses it, or asks; closed ones are listed to open again, export or delete. Export it all, or one conversation, as text.
 - A Links list of what people post, across every network, when you turn it on: open, copy or share a link, or go to its message. `/url` opens the newest.
 - Nick completion with Tab, and command suggestions as you type `/`.
 - Your own commands, with custom aliases.
 - Ask before sending long pastes, with the option to upload them to a paste site.
 - Typing indicators and read receipts, both optional, with BitlBee's contacts too, and your own CTCP VERSION and USERINFO replies.
+- Times as the phone shows them, 24- or 12-hour, with or without seconds, or your own format, and the day's change as a heading or as a line.
 - Image and video previews, and web page titles, when you turn them on.
 - mIRC and ANSI colours, and text art that fits on screen.
 
@@ -73,7 +75,7 @@ Scripts can show things, get your attention with a notification, a flash, a vibr
 ## And more
 
 - Themes, fonts and text sizes.
-- Chat logs, with export.
+- Chat logs, a file for each conversation or one for each day or month, kept as long as you choose, with export.
 - Backup and restore of your networks and settings, including backups made by HexDroid.
 - English and 15 other languages.
 - Phones, tablets, Chromebooks and Android TV.

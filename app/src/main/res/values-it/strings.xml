@@ -121,6 +121,8 @@
     <string name="setting_show_timestamps">Mostra orari</string>
     <string name="setting_show_server_time">Mostra l\'ora del server</string>
     <string name="setting_show_server_time_desc">Disattivato: un nuovo messaggio mostra quando è arrivato, secondo l\'orologio del telefono, così un server con l\'orologio sbagliato non sfasa i messaggi degli altri rispetto ai tuoi. Attivato: ogni messaggio mostra l\'ora data dal server, i tuoi quella della loro eco. I messaggi riprodotti dalla cronologia mostrano l\'ora del server in entrambi i casi.</string>
+    <string name="setting_time_when_changed">Mostra l’ora solo quando cambia</string>
+    <string name="setting_time_when_changed_desc">Una riga con la stessa ora della precedente lascia l’ora vuota, e le righe restano allineate. Ciò che viene letto ad alta voce non cambia.</string>
     <string name="setting_timestamp_format">Formato personalizzato</string>
     <string name="setting_timestamp_format_hint">Uno schema di data Java, come HH:mm:ss o h:mm a</string>
     <string name="setting_time_format">Formato dell’ora</string>

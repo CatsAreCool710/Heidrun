@@ -121,6 +121,8 @@
     <string name="setting_show_timestamps">Időbélyegek megjelenítése</string>
     <string name="setting_show_server_time">A szerver idejének megjelenítése</string>
     <string name="setting_show_server_time_desc">Ki: egy új üzenet azt mutatja, mikor érkezett, a telefon órája szerint, így egy rosszul járó órájú szerver nem keveri össze mások üzeneteit a tieiddel. Be: minden üzenet a szervertől kapott időt mutatja, a tieid a visszhangjukét. Az előzményekből visszajátszott üzenetek mindkét esetben a szerver idejét mutatják.</string>
+    <string name="setting_time_when_changed">Az idő csak változáskor látszik</string>
+    <string name="setting_time_when_changed_desc">Az előzővel azonos idejű sor üresen hagyja az időt, így a sorok egymás alatt maradnak. A felolvasás nem változik.</string>
     <string name="setting_timestamp_format">Saját formátum</string>
     <string name="setting_timestamp_format_hint">Java dátumminta, például HH:mm:ss vagy h:mm a</string>
     <string name="setting_time_format">Időformátum</string>

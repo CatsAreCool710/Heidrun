@@ -121,6 +121,8 @@
     <string name="setting_show_timestamps">Zaman damgalarını göster</string>
     <string name="setting_show_server_time">Sunucunun saatini göster</string>
     <string name="setting_show_server_time_desc">Kapalı: yeni bir ileti, telefonunuzun saatine göre geldiği zamanı gösterir; böylece saati yanlış bir sunucu başkalarının iletilerini sizinkilerden kaydırmaz. Açık: her ileti sunucunun verdiği zamanı, sizinkiler yankılarının zamanını gösterir. Geçmişten oynatılan iletiler her iki durumda da sunucu zamanını gösterir.</string>
+    <string name="setting_time_when_changed">Saati yalnızca değiştiğinde göster</string>
+    <string name="setting_time_when_changed_desc">Öncekiyle aynı saatteki satır saati boş bırakır, satırlar hizalı kalır. Sesli okunan değişmez.</string>
     <string name="setting_timestamp_format">Özel biçim</string>
     <string name="setting_timestamp_format_hint">Bir Java tarih kalıbı, örneğin HH:mm:ss ya da h:mm a</string>
     <string name="setting_time_format">Saat biçimi</string>

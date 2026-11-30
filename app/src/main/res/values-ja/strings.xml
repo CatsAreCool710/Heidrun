@@ -121,6 +121,8 @@
     <string name="setting_show_timestamps">タイムスタンプを表示</string>
     <string name="setting_show_server_time">サーバーの時刻を表示</string>
     <string name="setting_show_server_time_desc">オフ: 新しいメッセージは電話の時計で届いた時刻を表示するので、時計のずれたサーバーでも他の人のメッセージが自分のものとずれません。オン: 各メッセージはサーバーが付けた時刻を、自分のものはエコーの時刻を表示します。履歴から再生されたメッセージはどちらでもサーバーの時刻です。</string>
+    <string name="setting_time_when_changed">時刻が変わったときだけ表示</string>
+    <string name="setting_time_when_changed_desc">前の行と同じ時刻の行は時刻を空白にし、行の位置はそろったままです。読み上げ内容は変わりません。</string>
     <string name="setting_timestamp_format">カスタム形式</string>
     <string name="setting_timestamp_format_hint">Java の日付パターン（例: HH:mm:ss、h:mm a）</string>
     <string name="setting_time_format">時刻の形式</string>

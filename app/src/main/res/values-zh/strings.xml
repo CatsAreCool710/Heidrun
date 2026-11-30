@@ -121,6 +121,8 @@
     <string name="setting_show_timestamps">显示时间戳</string>
     <string name="setting_show_server_time">显示服务器时间</string>
     <string name="setting_show_server_time_desc">关：新消息按手机时钟显示到达时间，这样时钟不准的服务器不会让他人的消息与你的错位。开：每条消息显示服务器给出的时间，你的消息显示其回显的时间。从历史记录回放的消息两种情况下都显示服务器时间。</string>
+    <string name="setting_time_when_changed">仅在时间变化时显示</string>
+    <string name="setting_time_when_changed_desc">与上一行时间相同的行会留空时间，各行仍保持对齐。朗读内容不变。</string>
     <string name="setting_timestamp_format">自定义格式</string>
     <string name="setting_timestamp_format_hint">Java 日期模式，例如 HH:mm:ss 或 h:mm a</string>
     <string name="setting_time_format">时间格式</string>

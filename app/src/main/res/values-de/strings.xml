@@ -121,6 +121,8 @@
     <string name="setting_show_timestamps">Zeitstempel anzeigen</string>
     <string name="setting_show_server_time">Zeit des Servers anzeigen</string>
     <string name="setting_show_server_time_desc">Aus: Eine neue Nachricht zeigt, wann sie ankam, nach der Uhr deines Telefons, sodass ein Server mit falscher Uhr die Nachrichten anderer nicht gegen deine verschiebt. An: Jede Nachricht zeigt die Zeit, die der Server ihr gab, deine aus ihrem Echo. Aus dem Verlauf abgespielte Nachrichten zeigen in beiden Fällen die Serverzeit.</string>
+    <string name="setting_time_when_changed">Uhrzeit nur zeigen, wenn sie sich ändert</string>
+    <string name="setting_time_when_changed_desc">Eine Zeile mit derselben Uhrzeit wie die davor lässt die Uhrzeit leer, die Zeilen bleiben bündig. Was vorgelesen wird, ändert sich nicht.</string>
     <string name="setting_timestamp_format">Eigenes Format</string>
     <string name="setting_timestamp_format_hint">Ein Java-Datumsmuster, etwa HH:mm:ss oder h:mm a</string>
     <string name="setting_time_format">Zeitformat</string>

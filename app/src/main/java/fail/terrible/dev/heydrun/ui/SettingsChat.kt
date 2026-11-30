@@ -297,6 +297,11 @@ item(key = "day_change") {
     ) { v -> onUpdate { copy(dayChange = v) } }
 }
 if (s.showTimestamps) item(key = "set_27") { TimestampStylePicker(s.timestampStyle) { v -> onUpdate { copy(timestampStyle = v) } } }
+if (s.showTimestamps) item(key = "time_when_changed") {
+    SettingToggle(stringResource(R.string.setting_time_when_changed), s.timeOnlyWhenChanged, description = stringResource(R.string.setting_time_when_changed_desc)) {
+        onUpdate { copy(timeOnlyWhenChanged = !timeOnlyWhenChanged) }
+    }
+}
 if (s.showTimestamps) item(key = "set_28") {
     var showPicker by remember { mutableStateOf(false) }
     val tsColor = s.timestampColorInt?.let { Color(it) }

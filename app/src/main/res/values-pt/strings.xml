@@ -121,6 +121,8 @@
     <string name="setting_show_timestamps">Mostrar carimbos de hora</string>
     <string name="setting_show_server_time">Mostrar a hora do servidor</string>
     <string name="setting_show_server_time_desc">Desativado: uma mensagem nova mostra quando chegou, pelo relógio do telefone, para que um servidor com relógio errado não desalinhe as mensagens dos outros das suas. Ativado: cada mensagem mostra a hora dada pelo servidor, as suas a do eco. Mensagens reproduzidas do histórico mostram a hora do servidor em ambos os casos.</string>
+    <string name="setting_time_when_changed">Mostrar a hora só quando muda</string>
+    <string name="setting_time_when_changed_desc">Uma linha à mesma hora da anterior deixa a hora em branco, e as linhas continuam alinhadas. O que é lido em voz alta não muda.</string>
     <string name="setting_timestamp_format">Formato próprio</string>
     <string name="setting_timestamp_format_hint">Um padrão de data Java, como HH:mm:ss ou h:mm a</string>
     <string name="setting_time_format">Formato da hora</string>

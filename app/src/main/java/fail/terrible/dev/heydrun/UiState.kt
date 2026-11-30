@@ -343,6 +343,8 @@ data class UiSettings(
     // independent of the drawer's tree/tabs mode. Tapping a network jumps to it.
     val networkTabsAtBottom: Boolean = false,
     val showTimestamps: Boolean = true,
+    /** A line at the same time as the one before it leaves its time blank, in its place. */
+    val timeOnlyWhenChanged: Boolean = false,
     /** How times are written; [timestampFormat] is the pattern for [TimeFormat.CUSTOM]. */
     val timeFormat: TimeFormat = TimeFormat.PHONE,
     /** Seconds in the time, for every format but a custom one. */

@@ -121,6 +121,8 @@
     <string name="setting_show_timestamps">Afficher les horodatages</string>
     <string name="setting_show_server_time">Afficher l\'heure du serveur</string>
     <string name="setting_show_server_time_desc">Désactivé : un nouveau message affiche son heure d\'arrivée, selon l\'horloge du téléphone, pour qu\'un serveur mal réglé ne décale pas les messages des autres par rapport aux vôtres. Activé : chaque message affiche l\'heure donnée par le serveur, les vôtres celle de leur écho. Les messages rejoués depuis l\'historique affichent l\'heure du serveur dans les deux cas.</string>
+    <string name="setting_time_when_changed">Afficher l’heure seulement quand elle change</string>
+    <string name="setting_time_when_changed_desc">Une ligne à la même heure que la précédente laisse l’heure vide, et les lignes restent alignées. Ce qui est lu à voix haute ne change pas.</string>
     <string name="setting_timestamp_format">Format personnalisé</string>
     <string name="setting_timestamp_format_hint">Un motif de date Java, comme HH:mm:ss ou h:mm a</string>
     <string name="setting_time_format">Format de l’heure</string>

@@ -121,6 +121,8 @@
     <string name="setting_show_timestamps">Показувати позначки часу</string>
     <string name="setting_show_server_time">Показувати час сервера</string>
     <string name="setting_show_server_time_desc">Вимк.: нове повідомлення показує час надходження за годинником телефона, тож сервер із неточним годинником не збиває порядок чужих повідомлень відносно ваших. Увімк.: кожне повідомлення показує час, який дав сервер, ваші — час відлуння. Повідомлення з історії в обох випадках показують час сервера.</string>
+    <string name="setting_time_when_changed">Показувати час, лише коли він змінюється</string>
+    <string name="setting_time_when_changed_desc">Рядок із тим самим часом, що й попередній, лишає час порожнім, а рядки — рівними. Читання вголос не змінюється.</string>
     <string name="setting_timestamp_format">Власний формат</string>
     <string name="setting_timestamp_format_hint">Шаблон дати Java, наприклад HH:mm:ss або h:mm a</string>
     <string name="setting_time_format">Формат часу</string>

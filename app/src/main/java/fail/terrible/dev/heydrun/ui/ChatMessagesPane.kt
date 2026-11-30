@@ -637,6 +637,14 @@ internal fun ChatMessagesPane(
                     // The per-scheme encryption badge is now rendered inside
                     // SingleMessageItem as a Material icon (InlineTextContent) from
                     // m.encryption, so nothing scheme-specific is baked into `ts` here.
+                    // The same time as the line before, as shown: kept in place but not drawn, so the
+                    // lines stay lined up. What's read is the line's own speech, so it's unchanged.
+                    val sameTimeAsBefore = ts.isNotEmpty() && state.settings.timeOnlyWhenChanged &&
+                        (displayItems.getOrNull(displayIdx + 1) as? DisplayItem.Single)?.msg?.let { older ->
+                            sameDay(older.shownTimeMs(state.settings.showServerTime), m.shownTimeMs(state.settings.showServerTime)) &&
+                                timeFmt.format(Date(older.shownTimeMs(state.settings.showServerTime))) ==
+                                timeFmt.format(Date(m.shownTimeMs(state.settings.showServerTime)))
+                        } == true
                     val isFindMatch = findOverlay != null &&
                         (findOverlay.bufferKey == selected || findOverlay.bufferKey.startsWith("GLOBAL:")) &&
                         findOverlay.matchIds.contains(m.id)
@@ -650,7 +658,7 @@ internal fun ChatMessagesPane(
                         readByPeer = readByPeer,
                         ts = ts,
                         nickStyle = state.settings.nickStyle,
-                        timestampColor = state.settings.timestampColorInt?.let { Color(it) },
+                        timestampColor = if (sameTimeAsBefore) Color.Transparent else state.settings.timestampColorInt?.let { Color(it) },
                         isFlickering = flickerMsgId == m.id,
                         flickerAlpha = { flickerAlpha.value },
                         isFindMatch = isFindMatch,

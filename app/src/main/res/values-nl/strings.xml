@@ -121,6 +121,8 @@
     <string name="setting_show_timestamps">Tijdstempels tonen</string>
     <string name="setting_show_server_time">Tijd van de server tonen</string>
     <string name="setting_show_server_time_desc">Uit: een nieuw bericht toont wanneer het aankwam, volgens de klok van je telefoon, zodat een server met een verkeerde klok berichten van anderen niet verschuift ten opzichte van de jouwe. Aan: elk bericht toont de tijd die de server gaf, de jouwe die van hun echo. Uit de geschiedenis afgespeelde berichten tonen in beide gevallen de servertijd.</string>
+    <string name="setting_time_when_changed">Tijd alleen tonen als die verandert</string>
+    <string name="setting_time_when_changed_desc">Een regel met dezelfde tijd als de vorige laat de tijd leeg, zodat de regels uitgelijnd blijven. Wat wordt voorgelezen verandert niet.</string>
     <string name="setting_timestamp_format">Eigen opmaak</string>
     <string name="setting_timestamp_format_hint">Een Java-datumpatroon, zoals HH:mm:ss of h:mm a</string>
     <string name="setting_time_format">Tijdnotatie</string>

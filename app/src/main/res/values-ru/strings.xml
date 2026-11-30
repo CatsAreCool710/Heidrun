@@ -121,6 +121,8 @@
     <string name="setting_show_timestamps">Показывать метки времени</string>
     <string name="setting_show_server_time">Показывать время сервера</string>
     <string name="setting_show_server_time_desc">Выкл.: новое сообщение показывает время прихода по часам телефона, чтобы сервер с неточными часами не сбивал порядок чужих сообщений относительно ваших. Вкл.: каждое сообщение показывает время, данное сервером, ваши — время эха. Сообщения из истории в обоих случаях показывают время сервера.</string>
+    <string name="setting_time_when_changed">Показывать время, только когда оно меняется</string>
+    <string name="setting_time_when_changed_desc">У строки с тем же временем, что и у предыдущей, время остаётся пустым, а строки — ровными. Чтение вслух не меняется.</string>
     <string name="setting_timestamp_format">Свой формат</string>
     <string name="setting_timestamp_format_hint">Шаблон даты Java, например HH:mm:ss или h:mm a</string>
     <string name="setting_time_format">Формат времени</string>

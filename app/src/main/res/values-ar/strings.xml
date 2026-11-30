@@ -121,6 +121,8 @@
     <string name="setting_show_timestamps">إظهار الطوابع الزمنية</string>
     <string name="setting_show_server_time">عرض وقت الخادم</string>
     <string name="setting_show_server_time_desc">إيقاف: تظهر الرسالة الجديدة بوقت وصولها حسب ساعة هاتفك، فلا يجعل خادمٌ ساعته غير مضبوطة رسائلَ الآخرين في غير موضعها من رسائلك. تشغيل: تظهر كل رسالة بالوقت الذي أعطاه الخادم، ورسائلك من صداها. الرسائل المعادة من السجل تظهر بوقت الخادم في الحالتين.</string>
+    <string name="setting_time_when_changed">إظهار الوقت فقط عند تغيّره</string>
+    <string name="setting_time_when_changed_desc">السطر الذي له وقت السطر السابق نفسه يترك الوقت فارغًا، فتبقى الأسطر متحاذية. لا يتغير ما يُقرأ بصوت عالٍ.</string>
     <string name="setting_timestamp_format">تنسيق مخصص</string>
     <string name="setting_timestamp_format_hint">نمط تاريخ Java، مثل HH:mm:ss أو h:mm a</string>
     <string name="setting_time_format">تنسيق الوقت</string>

@@ -58,6 +58,8 @@ class HeydrunApp : Application() {
     @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
     override fun onCreate() {
         super.onCreate()
+        // First, so a crash while starting is kept too.
+        LastCrash.install(this)
         repo = SettingsRepository(applicationContext)
 
         // Smart selection off: the platform TextClassifier throws on some selection ranges (block

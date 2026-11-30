@@ -101,5 +101,13 @@ class ScreenReaderSpeechTest {
         assertEquals("ok $thumb $joy", speakableSymbols("ok $thumb $joy", SpeechSymbols.COUNT))
         assertEquals("ha $joy", speakableSymbols("ha $joy", SpeechSymbols.SCREEN_READER))
         assertEquals("plain text, unchanged", speakableSymbols("plain text, unchanged", SpeechSymbols.DROP))
+        // Only the emoji and a space beside it go; symbols that aren't emoji, and the rest of the
+        // line's spacing, stay as written.
+        assertEquals("a b", speakableSymbols("a $joy b", SpeechSymbols.DROP))
+        assertEquals("wow thanks", speakableSymbols("wow ❤️ thanks", SpeechSymbols.DROP))
+        assertEquals("done ✓", speakableSymbols("done ✓", SpeechSymbols.DROP))
+        assertEquals("★ star ⌘", speakableSymbols("★ star ⌘", SpeechSymbols.DROP))
+        assertEquals("two  spaces stay $joy", speakableSymbols("two  spaces stay $joy", SpeechSymbols.COUNT))
+        assertEquals("hi", speakableSymbols("$joy hi", SpeechSymbols.DROP))
     }
 }

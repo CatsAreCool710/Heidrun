@@ -37,8 +37,19 @@ private val SPEECH_PLACEHOLDER = Regex("""\{(time|nick|message)\}""")
  * lines always follow [order] and [timePlace]. [nickStyle] and [timeStyle] are the chat's
  * brackets, kept around the nick and time, or null to leave them out.
  */
-private fun isEmojiPart(cp: Int): Boolean =
-    cp in 0x1F000..0x1FAFF || cp in 0x2600..0x27BF || cp in 0x2B00..0x2BFF || cp in 0x2300..0x23FF
+/**
+ * Whether [cp], followed by [next], is an emoji: anything in the emoji planes, and an older symbol
+ * (such as ⌚ or ❤) only when it's drawn as one, by default or with the emoji selector after it.
+ * Symbols such as ✓, ★, ⌘ or ⬅ are left as text.
+ */
+private fun isEmojiPart(cp: Int, next: Int = -1): Boolean =
+    cp in 0x1F000..0x1FAFF ||
+        ((cp in 0x2300..0x23FF || cp in 0x2600..0x27BF || cp in 0x2B00..0x2BFF) &&
+            (next == 0xFE0F || drawnAsEmoji(cp)))
+
+/** Whether [cp] is drawn as an emoji by default; false where Android's ICU isn't there to say. */
+private fun drawnAsEmoji(cp: Int): Boolean =
+    runCatching { android.icu.lang.UCharacter.hasBinaryProperty(cp, android.icu.lang.UProperty.EMOJI_PRESENTATION) }.getOrDefault(false)
 
 /** Joiners, variation selectors, skin tones and keycap marks, which say nothing on their own. */
 private fun isEmojiModifier(cp: Int): Boolean =
@@ -57,10 +68,12 @@ internal fun speakableSymbols(text: String, mode: SpeechSymbols): String {
     var last: String? = null
     var repeat = 0
     var changed = false
+    // Left out, an emoji takes one space beside it with it, and nothing else.
+    var justDropped = false
     fun flushRun() {
         val c = last ?: return
         if (mode == SpeechSymbols.COUNT) out.append(if (repeat > 1) "$repeat $c" else c)
-        else changed = true
+        else { changed = true; justDropped = true }
         last = null
         repeat = 0
     }
@@ -72,13 +85,19 @@ internal fun speakableSymbols(text: String, mode: SpeechSymbols): String {
     }
     var i = 0
     var joining = false
+    fun nextAt(at: Int) = if (at < text.length) text.codePointAt(at) else -1
+    fun emojiAt(at: Int): Boolean {
+        if (at >= text.length) return false
+        val c = text.codePointAt(at)
+        return isEmojiPart(c, nextAt(at + Character.charCount(c)))
+    }
     while (i < text.length) {
         val cp = text.codePointAt(i)
         i += Character.charCount(cp)
         when {
             cp == 0x200D -> { cluster.appendCodePoint(cp); joining = true }
             isEmojiModifier(cp) && cluster.isNotEmpty() -> cluster.appendCodePoint(cp)
-            isEmojiPart(cp) -> {
+            isEmojiPart(cp, nextAt(i)) -> {
                 if (!joining) endCluster()
                 cluster.appendCodePoint(cp)
                 joining = false
@@ -86,9 +105,14 @@ internal fun speakableSymbols(text: String, mode: SpeechSymbols): String {
             else -> {
                 endCluster()
                 // A space between repeats doesn't break the run.
-                if (cp == ' '.code && last != null && i < text.length && isEmojiPart(text.codePointAt(i))) continue
+                if (cp == ' '.code && last != null && emojiAt(i)) continue
                 flushRun()
                 joining = false
+                if (mode == SpeechSymbols.DROP && justDropped && cp == ' '.code && (out.isEmpty() || out.endsWith(' '))) {
+                    justDropped = false
+                    continue
+                }
+                justDropped = false
                 out.appendCodePoint(cp)
             }
         }
@@ -96,7 +120,8 @@ internal fun speakableSymbols(text: String, mode: SpeechSymbols): String {
     endCluster()
     flushRun()
     if (!changed) return text
-    return out.toString().replace(Regex(" {2,}"), " ").replace(Regex(" ([,.!?;:])"), "$1").trim()
+    // "done ✓"-style endings: no space left where the emoji was, unless the line ended in one.
+    return if (mode == SpeechSymbols.DROP && text.lastOrNull()?.isWhitespace() != true) out.trimEnd().toString() else out.toString()
 }
 
 internal fun spokenLine(
